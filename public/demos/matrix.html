@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matrix Mixing & Eigenvectors</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f5f3;
+    --text: #1a1a18;
+    --text2: #6b6b65;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --teal: #1D9E75;
+    --teal-dark: #0F6E56;
+    --amber: #EF9F27;
+    --coral: #D85A30;
+    --radius: 10px;
+    --font: 'Georgia', serif;
+    --mono: 'Courier New', monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg2: #252522;
+      --text: #e8e6df;
+      --text2: #9c9a92;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.2);
+    }
+  }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1.5rem;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-size: 1.45rem;
+    font-weight: normal;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+
+  .subtitle {
+    font-size: 0.875rem;
+    color: var(--text2);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  canvas {
+    width: 100%;
+    display: block;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    background: var(--bg);
+  }
+
+  .legend {
+    display: flex;
+    gap: 18px;
+    margin: 10px 0 14px;
+    font-size: 12px;
+    color: var(--text2);
+    flex-wrap: wrap;
+    align-items: center;
+    font-family: var(--mono);
+  }
+
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend .swatch {
+    display: inline-block;
+    width: 22px;
+    height: 2px;
+  }
+
+  .legend .swatch.dashed {
+    border-top: 1.5px dashed rgba(128,128,128,0.55);
+    height: 0;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 10px 0;
+  }
+
+  .ctrl-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 5px;
+    font-family: var(--mono);
+  }
+
+  .ctrl-group label b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  input[type=range] {
+    width: 100%;
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+
+  .bottom-row {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .matrix-display {
+    font-family: var(--mono);
+    font-size: 14px;
+    background: var(--bg2);
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    border: 0.5px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .matrix-display .label { color: var(--text2); }
+
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 3px 14px;
+    text-align: right;
+  }
+
+  .eig-info {
+    font-size: 12px;
+    color: var(--text2);
+    background: var(--bg2);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    flex: 1;
+    border-left: 2px solid var(--amber);
+    min-width: 200px;
+    font-family: var(--mono);
+    line-height: 1.6;
+  }
+
+  .eig-info strong { color: var(--text); font-weight: normal; }
+
+  @media (max-width: 500px) {
+    .controls { grid-template-columns: 1fr; }
+    .bottom-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Matrix Mixing &amp; Eigenvectors</h1>
+<p class="subtitle">A symmetric matrix M mixes the x and y directions — until you find its natural axes.</p>
+
+<canvas id="mtx"></canvas>
+
+<div class="legend">
+  <span><span class="swatch dashed"></span>Unit circle</span>
+  <span><span class="swatch" style="background:#1D9E75"></span>Transformed ellipse</span>
+  <span><span class="swatch" style="background:#5DCAA5"></span>Where axes land (mixed)</span>
+  <span><span class="swatch" style="background:#EF9F27"></span>Eigenvectors (unmixed)</span>
+</div>
+
+<div class="controls">
+  <div class="ctrl-group">
+    <label>x-scale &nbsp;<b>a</b> = <span id="va">2.0</span></label>
+    <input type="range" id="sa" min="0.3" max="3" step="0.1" value="2">
+  </div>
+  <div class="ctrl-group">
+    <label>y-scale &nbsp;<b>d</b> = <span id="vd">1.5</span></label>
+    <input type="range" id="sd" min="0.3" max="3" step="0.1" value="1.5">
+  </div>
+  <div class="ctrl-group">
+    <label>mixing &nbsp;<b>b</b> = <span id="vb">1.0</span></label>
+    <input type="range" id="sb" min="-2.5" max="2.5" step="0.1" value="1">
+  </div>
+</div>
+
+<div class="bottom-row">
+  <div class="matrix-display">
+    <span class="label">M =</span>
+    <div class="matrix-grid">
+      <span id="m11">2.0</span><span id="m12">1.0</span>
+      <span id="m21">1.0</span><span id="m22">1.5</span>
+    </div>
+  </div>
+  <div class="eig-info" id="eiginfo"></div>
+</div>
+
+<script>
+const cv = document.getElementById('mtx');
+const ctx = cv.getContext('2d');
+let W, H, sc, dpr;
+
+function setup() {
+  dpr = window.devicePixelRatio || 1;
+  W = cv.getBoundingClientRect().width || 600;
+  H = Math.max(300, Math.min(420, W * 0.65));
+  cv.width = W * dpr;
+  cv.height = H * dpr;
+  cv.style.height = H + 'px';
+  ctx.scale(dpr, dpr);
+  sc = Math.min(W, H) / 7;
+}
+
+function toS(x, y) { return [W/2 + x*sc, H/2 - y*sc]; }
+
+function arrow(x1, y1, x2, y2, col, lw) {
+  const [sx1,sy1] = toS(x1,y1), [sx2,sy2] = toS(x2,y2);
+  const dx = sx2-sx1, dy = sy2-sy1, len = Math.sqrt(dx*dx+dy*dy);
+  if (len < 3) return;
+  ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw || 1.5;
+  ctx.beginPath(); ctx.moveTo(sx1,sy1); ctx.lineTo(sx2,sy2); ctx.stroke();
+  const a = Math.atan2(dy,dx), hs = 9;
+  ctx.beginPath();
+  ctx.moveTo(sx2, sy2);
+  ctx.lineTo(sx2 - hs*Math.cos(a-0.38), sy2 - hs*Math.sin(a-0.38));
+  ctx.lineTo(sx2 - hs*Math.cos(a+0.38), sy2 - hs*Math.sin(a+0.38));
+  ctx.closePath(); ctx.fill();
+}
+
+function norm(v) {
+  const n = Math.sqrt(v[0]*v[0]+v[1]*v[1]);
+  return n < 1e-9 ? [1,0] : [v[0]/n, v[1]/n];
+}
+
+// Detect dark mode
+function isDark() {
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function gridColor() { return isDark() ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'; }
+function axisColor() { return isDark() ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.18)'; }
+function labelColor() { return isDark() ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'; }
+function textPrimary() { return isDark() ? '#e8e6df' : '#1a1a18'; }
+
+function draw() {
+  const a = +document.getElementById('sa').value;
+  const d = +document.getElementById('sd').value;
+  const b = +document.getElementById('sb').value;
+
+  document.getElementById('va').textContent = a.toFixed(1);
+  document.getElementById('vd').textContent = d.toFixed(1);
+  document.getElementById('vb').textContent = b.toFixed(1);
+  document.getElementById('m11').textContent = a.toFixed(1);
+  document.getElementById('m12').textContent = b.toFixed(1);
+  document.getElementById('m21').textContent = b.toFixed(1);
+  document.getElementById('m22').textContent = d.toFixed(1);
+
+  ctx.clearRect(0,0,W,H);
+
+  // Faint background grid
+  ctx.strokeStyle = gridColor(); ctx.lineWidth = 0.5; ctx.setLineDash([]);
+  for (let i = -5; i <= 5; i++) {
+    ctx.beginPath();
+    const [x1,y1] = toS(i,-5), [x2,y2] = toS(i,5);
+    ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    ctx.beginPath();
+    const [x3,y3] = toS(-5,i), [x4,y4] = toS(5,i);
+    ctx.moveTo(x3,y3); ctx.lineTo(x4,y4); ctx.stroke();
+  }
+
+  // Transformed grid
+  ctx.strokeStyle = 'rgba(29,158,117,0.09)'; ctx.lineWidth = 0.5;
+  for (let i = -5; i <= 5; i++) {
+    ctx.beginPath();
+    let [sx,sy] = toS(a*i+b*(-5), b*i+d*(-5)); ctx.moveTo(sx,sy);
+    for (let j = -5; j <= 5; j += 0.5) {
+      [sx,sy] = toS(a*i+b*j, b*i+d*j); ctx.lineTo(sx,sy);
+    }
+    ctx.stroke();
+    ctx.beginPath();
+    [sx,sy] = toS(a*(-5)+b*i, b*(-5)+d*i); ctx.moveTo(sx,sy);
+    for (let j = -5; j <= 5; j += 0.5) {
+      [sx,sy] = toS(a*j+b*i, b*j+d*i); ctx.lineTo(sx,sy);
+    }
+    ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = axisColor(); ctx.lineWidth = 1; ctx.setLineDash([]);
+  ctx.beginPath();
+  const [ax1,ay1] = toS(-4.5,0), [ax2,ay2] = toS(4.5,0);
+  ctx.moveTo(ax1,ay1); ctx.lineTo(ax2,ay2); ctx.stroke();
+  ctx.beginPath();
+  const [ax3,ay3] = toS(0,-4.5), [ax4,ay4] = toS(0,4.5);
+  ctx.moveTo(ax3,ay3); ctx.lineTo(ax4,ay4); ctx.stroke();
+
+  // Unit circle (dashed)
+  ctx.strokeStyle = isDark() ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)';
+  ctx.lineWidth = 1.5; ctx.setLineDash([5,5]);
+  ctx.beginPath();
+  for (let t = 0; t <= Math.PI*2+0.01; t += 0.02) {
+    const [sx,sy] = toS(Math.cos(t), Math.sin(t));
+    t === 0 ? ctx.moveTo(sx,sy) : ctx.lineTo(sx,sy);
+  }
+  ctx.stroke(); ctx.setLineDash([]);
+
+  // Transformed ellipse
+  ctx.strokeStyle = '#1D9E75'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let t = 0; t <= Math.PI*2+0.01; t += 0.02) {
+    const x = Math.cos(t), y = Math.sin(t);
+    const [sx,sy] = toS(a*x+b*y, b*x+d*y);
+    t === 0 ? ctx.moveTo(sx,sy) : ctx.lineTo(sx,sy);
+  }
+  ctx.stroke();
+
+  // Original basis vectors (faint)
+  arrow(0,0,1,0,'rgba(128,128,128,0.35)',1.5);
+  arrow(0,0,0,1,'rgba(128,128,128,0.35)',1.5);
+
+  // Transformed basis vectors (columns of M)
+  arrow(0,0,a,b,'#5DCAA5',2.5);
+  arrow(0,0,b,d,'#0F6E56',2.5);
+
+  // Axis labels
+  ctx.font = '12px monospace';
+  ctx.fillStyle = labelColor();
+  const [lx,ly] = toS(1.1,0.05); ctx.fillText('x̂',lx,ly);
+  const [ly2x,ly2y] = toS(0.05,1.1); ctx.fillText('ŷ',ly2x,ly2y);
+  ctx.fillStyle = '#5DCAA5';
+  const [c1x,c1y] = toS(a+0.15,b); ctx.fillText('M·x̂',c1x,c1y);
+  ctx.fillStyle = '#0F6E56';
+  const [c2x,c2y] = toS(b+0.12,d+0.1); ctx.fillText('M·ŷ',c2x,c2y);
+
+  // Eigendecomposition (symmetric matrix)
+  const tr = a + d;
+  const disc = Math.sqrt(Math.max(0, ((a-d)/2)**2 + b*b));
+  const l1 = tr/2 + disc, l2 = tr/2 - disc;
+  let v1, v2;
+  if (Math.abs(b) > 1e-5) {
+    v1 = norm([b, l1-a]);
+    v2 = norm([b, l2-a]);
+  } else {
+    v1 = a >= d ? [1,0] : [0,1];
+    v2 = a >= d ? [0,1] : [1,0];
+  }
+
+  // Dashed eigenvector lines (full span through origin)
+  const eLen = 2.2;
+  ctx.strokeStyle = 'rgba(239,159,39,0.5)'; ctx.lineWidth = 1.5; ctx.setLineDash([5,4]);
+  ctx.beginPath();
+  const [dv1ax,dv1ay] = toS(-v1[0]*eLen,-v1[1]*eLen), [dv1bx,dv1by] = toS(v1[0]*eLen,v1[1]*eLen);
+  ctx.moveTo(dv1ax,dv1ay); ctx.lineTo(dv1bx,dv1by); ctx.stroke();
+  ctx.strokeStyle = 'rgba(216,90,48,0.5)'; ctx.setLineDash([5,4]);
+  ctx.beginPath();
+  const [dv2ax,dv2ay] = toS(-v2[0]*eLen,-v2[1]*eLen), [dv2bx,dv2by] = toS(v2[0]*eLen,v2[1]*eLen);
+  ctx.moveTo(dv2ax,dv2ay); ctx.lineTo(dv2bx,dv2by); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Scaled eigenvectors: M·v = λ·v
+  const MAX = 3.5;
+  const sl1 = Math.max(-MAX, Math.min(MAX, l1));
+  const sl2 = Math.max(-MAX, Math.min(MAX, l2));
+  arrow(0,0, v1[0]*sl1, v1[1]*sl1, '#EF9F27', 2.5);
+  if (Math.abs(sl2) > 0.15) arrow(0,0, v2[0]*sl2, v2[1]*sl2, '#D85A30', 2.5);
+
+  // Lambda labels
+  ctx.font = 'bold 12px monospace';
+  ctx.fillStyle = '#EF9F27';
+  const [lv1x,lv1y] = toS(v1[0]*sl1*1.18+0.05, v1[1]*sl1*1.18);
+  ctx.fillText('λ₁='+l1.toFixed(2), lv1x, lv1y);
+  if (Math.abs(sl2) > 0.15) {
+    ctx.fillStyle = '#D85A30';
+    const [lv2x,lv2y] = toS(v2[0]*sl2*1.18+0.05, v2[1]*sl2*1.18);
+    ctx.fillText('λ₂='+l2.toFixed(2), lv2x, lv2y);
+  }
+
+  // Info box
+  document.getElementById('eiginfo').innerHTML =
+    `v₁ = [${v1[0].toFixed(2)}, ${v1[1].toFixed(2)}] &nbsp;·&nbsp; ` +
+    `v₂ = [${v2[0].toFixed(2)}, ${v2[1].toFixed(2)}]<br>` +
+    `<strong>The ellipse axes align exactly with v₁ and v₂.</strong> ` +
+    `Try sliding b→0 to watch the mixing disappear.`;
+}
+
+setTimeout(() => { setup(); draw(); }, 30);
+['sa','sd','sb'].forEach(id => document.getElementById(id).addEventListener('input', draw));
+window.addEventListener('resize', () => { setup(); draw(); });
+</script>
+</body>
+</html>
