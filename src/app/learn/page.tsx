@@ -13,6 +13,16 @@ export default function LearnPage() {
         </p>
       </header>
       <div className="grid gap-4 md:grid-cols-2">
+          <Link
+          href="/learn/math-for-ai"
+          className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+        >
+          <h2 className="mb-1 text-sm font-semibold text-slate-50">
+            Math for AI
+          </h2>
+          Vectors, dot products, chain rule, eigenvectors, and more — with
+          interactive intuition.
+        </Link>
         <Link
           href="/learn/machine-learning"
           className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
@@ -42,16 +52,7 @@ export default function LearnPage() {
           Practical systems: serving, monitoring, and shipping AI into
           products.
         </Link>
-        <Link
-          href="/learn/math-for-ai"
-          className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
-        >
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Math for AI
-          </h2>
-          Vectors, dot products, chain rule, eigenvectors, and more — with
-          interactive intuition.
-        </Link>
+      
         <Link
           href="/learn/ai-specializations"
           className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"

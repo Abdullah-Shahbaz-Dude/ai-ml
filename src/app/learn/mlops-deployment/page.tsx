@@ -1,4 +1,9 @@
+import Link from "next/link";
+import { getLearnSectionTopics } from "@/lib/content/learn";
+
 export default function MlopsDeploymentPage() {
+  const topics = getLearnSectionTopics("mlops-deployment");
+
   return (
     <section className="space-y-6">
       <header className="space-y-2">
@@ -14,42 +19,21 @@ export default function MlopsDeploymentPage() {
         </p>
       </header>
 
-      <div className="space-y-4 text-sm text-slate-200">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Model serving &amp; FastAPI
-          </h2>
-          How to wrap models behind clean HTTP endpoints, batch vs. streaming,
-          and latency considerations.
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Docker &amp; containerization
-          </h2>
-          Packaging dependencies so your models behave the same locally and in
-          the cloud.
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Monitoring &amp; logging
-          </h2>
-          Watching distributions, drift, and errors so you know when a deployed
-          model is failing.
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            CI/CD for ML
-          </h2>
-          Automating tests, training pipelines, and safe rollouts with versioned
-          models.
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Production checklists
-          </h2>
-          A practical list of things to verify before you ship a model to real
-          users.
-        </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {topics.map((topic) => (
+          <Link
+            key={topic.slug}
+            href={`/learn/mlops-deployment/${topic.slug}`}
+            className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+          >
+            <h2 className="mb-1 text-sm font-semibold text-slate-50">
+              {topic.frontmatter.title}
+            </h2>
+            <p className="text-xs text-slate-300">
+              {topic.frontmatter.description}
+            </p>
+          </Link>
+        ))}
       </div>
     </section>
   );

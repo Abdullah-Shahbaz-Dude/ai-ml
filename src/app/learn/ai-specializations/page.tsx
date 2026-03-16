@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { getLearnSectionTopics } from "@/lib/content/learn";
+
 export default function AiSpecializationsPage() {
   return (
     <section className="space-y-6">
@@ -15,34 +18,20 @@ export default function AiSpecializationsPage() {
       </header>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Computer Vision
-          </h2>
-          Image classification, detection, and segmentation built on top of
-          convolutions and modern architectures.
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Natural Language Processing
-          </h2>
-          From word embeddings to transformers and LLMs that read and write
-          text.
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Generative AI
-          </h2>
-          VAEs, GANs, diffusion, and autoregressive models that create images,
-          audio, and text.
-        </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200">
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
-            Reinforcement Learning
-          </h2>
-          Agents that learn by acting in an environment and optimizing long‑term
-          reward.
-        </div>
+        {getLearnSectionTopics("ai-specializations").map((topic) => (
+          <Link
+            key={topic.slug}
+            href={`/learn/ai-specializations/${topic.slug}`}
+            className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+          >
+            <h2 className="mb-1 text-sm font-semibold text-slate-50">
+              {topic.frontmatter.title}
+            </h2>
+            <p className="text-xs text-slate-300">
+              {topic.frontmatter.description}
+            </p>
+          </Link>
+        ))}
       </div>
     </section>
   );
