@@ -12,10 +12,10 @@ export default function VideosIndexPage() {
   return (
     <section className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
           Videos
         </h1>
-        <p className="max-w-2xl text-sm text-slate-300">
+        <p className="max-w-2xl text-sm text-slate-600">
           Short, focused explanations paired with posts and projects.
         </p>
       </header>
@@ -25,10 +25,10 @@ export default function VideosIndexPage() {
           <Link
             key={v.slug}
             href={`/videos/${v.slug}`}
-            className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 shadow-sm shadow-slate-950/50 transition hover:-translate-y-0.5 hover:border-emerald-400/70 hover:bg-slate-900"
+            className="rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm shadow-slate-200/60 transition hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-slate-100"
           >
-            <h2 className="text-sm font-semibold text-slate-50">{v.title}</h2>
-            <p className="mt-2 text-sm text-slate-300">{v.description}</p>
+            <h2 className="text-sm font-semibold text-slate-900">{v.title}</h2>
+            <p className="mt-2 text-sm text-slate-600">{v.description}</p>
           </Link>
         ))}
       </div>

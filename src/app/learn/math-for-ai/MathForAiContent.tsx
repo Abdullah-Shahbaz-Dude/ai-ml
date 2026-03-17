@@ -62,7 +62,7 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 border-b border-slate-800 pb-4">
+      <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 pb-4">
         <div className="flex flex-1 flex-wrap items-center gap-2">
           {CATEGORIES.map(({ slug, label }) => {
             const href = slug ? `/learn/math-for-ai?category=${slug}` : "/learn/math-for-ai";
@@ -73,8 +73,8 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
                 href={href}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50"
-                    : "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                    ? "bg-emerald-100 text-emerald-700 ring-1 ring-emerald-300"
+                    : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
                 }`}
               >
                 {label}
@@ -88,7 +88,7 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
             placeholder="Search topics..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-1 focus:ring-emerald-500/50"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
             aria-label="Search topics"
           />
           <button
@@ -96,8 +96,8 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
             onClick={() => setContentsOpen((o) => !o)}
             className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
               contentsOpen
-                ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/50"
-                : "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                ? "bg-emerald-100 text-emerald-700 ring-1 ring-emerald-300"
+                : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
             }`}
             aria-expanded={contentsOpen}
             aria-label="Toggle contents list"
@@ -110,7 +110,7 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
       <div className="relative flex gap-6">
         {contentsOpen && (
           <aside
-            className="sticky top-4 w-56 shrink-0 rounded-xl border border-slate-800 bg-slate-900/80 p-3"
+            className="sticky top-4 w-56 shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-3"
             aria-label="Topics list"
           >
             <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-slate-500">
@@ -124,7 +124,7 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
                   <Link
                     key={item.slug}
                     href={`/learn/math-for-ai/${item.slug}`}
-                    className="rounded-md px-2 py-1.5 text-sm text-slate-300 hover:bg-slate-800 hover:text-slate-100"
+                    className="rounded-md px-2 py-1.5 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   >
                     {item.frontmatter.title}
                   </Link>
@@ -140,12 +140,12 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
               <Link
                 key={item.slug}
                 href={`/learn/math-for-ai/${item.slug}`}
-                className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+                className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
               >
-                <h2 className="mb-1 text-sm font-semibold text-slate-50">
+                <h2 className="mb-1 text-sm font-semibold text-slate-900">
                   {item.frontmatter.title}
                 </h2>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-slate-600">
                   {item.frontmatter.description}
                 </p>
               </Link>

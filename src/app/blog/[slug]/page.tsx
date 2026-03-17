@@ -7,13 +7,13 @@ export default function BlogPostPage({ params }: Props) {
 
   return (
     <section className="space-y-3">
-      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-300/80">
+      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">
         Blog
       </p>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
         {slug.replaceAll("-", " ")}
       </h1>
-      <p className="max-w-2xl text-sm text-slate-300">
+      <p className="max-w-2xl text-sm text-slate-600">
         Placeholder. Next step: render from MDX with breadcrumbs, metadata row,
         series navigation, TOC sidebar, related posts, and newsletter signup.
       </p>

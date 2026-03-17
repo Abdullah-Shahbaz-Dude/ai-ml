@@ -4,10 +4,10 @@ export default function LearnPage() {
   return (
     <section className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-50">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
           Learn
         </h1>
-        <p className="max-w-2xl text-sm text-slate-300">
+        <p className="max-w-2xl text-sm text-slate-600">
           A structured path through machine learning, deep learning, AI
           engineering, RAG, and the math that holds it all together.
         </p>
@@ -15,9 +15,9 @@ export default function LearnPage() {
       <div className="grid gap-4 md:grid-cols-2">
           <Link
           href="/learn/math-for-ai"
-          className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
             Math for AI
           </h2>
           Vectors, dot products, chain rule, eigenvectors, and more — with
@@ -25,9 +25,9 @@ export default function LearnPage() {
         </Link>
         <Link
           href="/learn/machine-learning"
-          className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
             Machine Learning
           </h2>
           Core concepts, loss and optimization, classic algorithms, evaluation,
@@ -35,18 +35,18 @@ export default function LearnPage() {
         </Link>
         <Link
           href="/learn/deep-learning"
-          className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
             Deep Learning
           </h2>
           Neural networks, training, CNNs, transformers, and generative models.
         </Link>
         <Link
           href="/learn/ai-engineering"
-          className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
             AI Engineering
           </h2>
           Practical systems: serving, monitoring, and shipping AI into
@@ -55,9 +55,9 @@ export default function LearnPage() {
       
         <Link
           href="/learn/ai-specializations"
-          className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
             AI Specializations
           </h2>
           Computer Vision, NLP, Generative AI, Reinforcement Learning — the
@@ -65,9 +65,9 @@ export default function LearnPage() {
         </Link>
         <Link
           href="/learn/mlops-deployment"
-          className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-sm text-slate-200 shadow-sm shadow-slate-950/50 hover:border-emerald-400/70 hover:bg-slate-900"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
-          <h2 className="mb-1 text-sm font-semibold text-slate-50">
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
             MLOps &amp; Deployment
           </h2>
           Model serving, FastAPI, Docker, monitoring, CI/CD for ML, taking
