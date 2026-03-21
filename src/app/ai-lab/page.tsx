@@ -1,4 +1,9 @@
+import Link from "next/link";
+import { getCategories } from "@/lib/ai-lab/catalog";
+
 export default function AiLabPage() {
+  const categories = getCategories();
+
   return (
     <section className="space-y-8">
       <header className="space-y-2">
@@ -9,60 +14,35 @@ export default function AiLabPage() {
           AI LAB – interactive intuition
         </h1>
         <p className="max-w-2xl text-sm text-slate-600">
-          A sandbox for visualizing the math and mechanics behind Machine
-          Learning and AI. This is where interactive demos live.
+          A sandbox for visualizing the math and mechanics behind machine
+          learning and AI. Browse by category, then topic, to open each
+          visualization.
         </p>
       </header>
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-slate-900">
-          Matrix mixing &amp; eigenvectors
-        </h2>
-        <p className="max-w-2xl text-sm text-slate-600">
-          Your original matrix demo, embedded here. Move the sliders to see how
-          a symmetric matrix stretches and rotates space, and how eigenvectors
-          become the “unmixed” axes.
-        </p>
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 shadow-lg shadow-slate-200/60">
-          <div className="aspect-[16/11] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
-            <iframe
-              src="/demos/matrix.html"
-              title="Matrix Mixing & Eigenvectors"
-              className="h-full w-full"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold text-slate-900">
-          Coming soon to the lab
-        </h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-            <h3 className="mb-1 text-sm font-semibold text-slate-900">
-              Gradient Descent Surface
-            </h3>
-            Visualize a 3D loss surface and watch gradient descent walk across
-            it step by step.
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-            <h3 className="mb-1 text-sm font-semibold text-slate-900">
-              Neural Network Training
-            </h3>
-            See activations, weights, and loss evolve as a tiny network trains
-            on a toy dataset.
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700">
-            <h3 className="mb-1 text-sm font-semibold text-slate-900">
-              Attention Maps
-            </h3>
-            Explore how attention weights move across a short sequence in a
-            toy transformer layer.
-          </div>
-        </div>
+      <section className="space-y-4">
+        <h2 className="text-sm font-semibold text-slate-900">Categories</h2>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {categories.map((cat) => (
+            <li key={cat.slug}>
+              <Link
+                href={`/ai-lab/${cat.slug}`}
+                className="block rounded-xl border border-slate-200 bg-slate-50 p-4 shadow-sm transition hover:border-emerald-200 hover:shadow-md"
+              >
+                <h3 className="text-sm font-semibold text-slate-900">
+                  {cat.title}
+                </h3>
+                {cat.description ? (
+                  <p className="mt-1 text-xs text-slate-600">{cat.description}</p>
+                ) : null}
+                <p className="mt-2 text-[11px] font-medium text-emerald-600">
+                  Open topics →
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </section>
   );
 }
-

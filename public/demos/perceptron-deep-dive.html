@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perceptron Deep Dive</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f1efe8;
+    --color-text-primary: #1a1a18;
+    --color-text-secondary: #5f5e5a;
+    --color-text-tertiary: #888780;
+    --color-border-tertiary: rgba(0,0,0,0.12);
+    --color-border-secondary: rgba(0,0,0,0.22);
+    --font-sans: 'Georgia', sans-serif;
+    --font-mono: 'Courier New', monospace;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background-primary: #1e1e1c;
+      --color-background-secondary: #2c2c2a;
+      --color-text-primary: #e2e0d6;
+      --color-text-secondary: #9c9a92;
+      --color-text-tertiary: #6e6d68;
+      --color-border-tertiary: rgba(255,255,255,0.1);
+      --color-border-secondary: rgba(255,255,255,0.18);
+    }
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+    padding: 2rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  h1 { font-size: 20px; font-weight: 500; margin-bottom: 0.25rem; }
+  .subtitle { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1.5rem; }
+  * { box-sizing: border-box; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab { padding: 6px 14px; font-size: 13px; border: 0.5px solid var(--color-border-secondary); border-radius: 20px; cursor: pointer; background: transparent; color: var(--color-text-secondary); transition: all .15s; font-family: var(--font-sans); }
+  .tab.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: transparent; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  canvas { border: 0.5px solid var(--color-border-tertiary); border-radius: 8px; display: block; cursor: crosshair; width: 100%; max-width: 560px; }
+  .row { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 13px; color: var(--color-text-secondary); }
+  .row label { min-width: 80px; }
+  .row input[type=range] { flex: 1; accent-color: #534AB7; }
+  .row span { min-width: 50px; text-align: right; color: var(--color-text-primary); font-size: 13px; font-weight: 500; }
+  .eq { font-family: var(--font-mono); font-size: 13px; background: var(--color-background-secondary); padding: 8px 14px; border-radius: 8px; border-left: 3px solid #7F77DD; color: var(--color-text-primary); margin: 10px 0; }
+  .hint { font-size: 12px; color: var(--color-text-tertiary); margin: 6px 0 12px; line-height: 1.6; }
+  .stat-row { display: flex; gap: 12px; margin: 10px 0; }
+  .stat { background: var(--color-background-secondary); border-radius: 8px; padding: 8px 14px; flex: 1; text-align: center; }
+  .stat-val { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .stat-lbl { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+  button.btn { padding: 6px 16px; font-size: 13px; border: 0.5px solid var(--color-border-secondary); border-radius: 6px; background: transparent; color: var(--color-text-primary); cursor: pointer; font-family: var(--font-sans); }
+  button.btn:hover { background: var(--color-background-secondary); }
+  button.btn-primary { background: var(--color-text-primary); color: var(--color-background-primary); border-color: transparent; }
+  .anim-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+  .step-box { font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); border-radius: 6px; padding: 6px 10px; }
+  .step-box.highlight { border-left: 3px solid #EF9F27; color: var(--color-text-primary); }
+</style>
+</head>
+<body>
+<h1>Perceptron — Deep Dive</h1>
+<p class="subtitle">Interactive explorer: geometry, anatomy, learning rule, and XOR limitation</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('geometry')">1 · Geometry</button>
+  <button class="tab" onclick="switchTab('anatomy')">2 · Anatomy</button>
+  <button class="tab" onclick="switchTab('learning')">3 · Learning Rule</button>
+  <button class="tab" onclick="switchTab('limits')">4 · XOR Problem</button>
+</div>
+
+<div id="tab-geometry" class="panel active">
+  <p class="hint">The perceptron draws a line in input space. Points on one side → class 1, other side → class 0. Drag the sliders to rotate and shift the boundary.</p>
+  <canvas id="cvGeo" width="560" height="320"></canvas>
+  <div class="row"><label>Weight w₁</label><input type="range" id="w1" min="-3" max="3" step="0.1" value="1" oninput="drawGeo()"><span id="w1v">1.0</span></div>
+  <div class="row"><label>Weight w₂</label><input type="range" id="w2" min="-3" max="3" step="0.1" value="1" oninput="drawGeo()"><span id="w2v">1.0</span></div>
+  <div class="row"><label>Bias b</label><input type="range" id="bias" min="-3" max="3" step="0.1" value="0" oninput="drawGeo()"><span id="biasv">0.0</span></div>
+  <div class="eq" id="eqGeo">z = 1.0·x₁ + 1.0·x₂ + 0.0</div>
+  <p class="hint">The weight vector <b>w</b> = (w₁, w₂) is drawn in orange — it is always <b>perpendicular</b> to the decision boundary. This is the key geometric fact.</p>
+</div>
+
+<div id="tab-anatomy" class="panel">
+  <p class="hint">Click any part of the diagram to learn more.</p>
+  <canvas id="cvAnat" width="560" height="280"></canvas>
+  <div id="anatInfo" class="eq" style="min-height:48px">Click a node above to inspect it.</div>
+</div>
+
+<div id="tab-learning" class="panel">
+  <p class="hint">Watch the perceptron learn. It makes a prediction, checks if it's wrong, then nudges its boundary toward the mistake.</p>
+  <canvas id="cvLearn" width="560" height="280"></canvas>
+  <div class="stat-row">
+    <div class="stat"><div class="stat-val" id="lEpoch">0</div><div class="stat-lbl">epoch</div></div>
+    <div class="stat"><div class="stat-val" id="lErr">–</div><div class="stat-lbl">last error</div></div>
+    <div class="stat"><div class="stat-val" id="lAcc">–</div><div class="stat-lbl">accuracy</div></div>
+    <div class="stat"><div class="stat-val" id="lMis">–</div><div class="stat-lbl">misclassified</div></div>
+  </div>
+  <div class="anim-row">
+    <button class="btn btn-primary" onclick="learnStep()">Step →</button>
+    <button class="btn" onclick="learnRun()">Run ▶</button>
+    <button class="btn" onclick="learnReset()">Reset</button>
+    <input type="range" id="lr" min="0.05" max="1" step="0.05" value="0.3" style="flex:1;accent-color:#534AB7">
+    <span style="font-size:12px;color:var(--color-text-secondary)">η = <span id="lrv">0.30</span></span>
+  </div>
+  <div id="learnLog" class="step-box" style="margin-top:8px;min-height:36px"></div>
+  <div class="eq" style="margin-top:6px">w ← w + η·(y − ŷ)·x</div>
+</div>
+
+<div id="tab-limits" class="panel">
+  <p class="hint">XOR cannot be solved by any single straight line — the perceptron's fundamental limitation.</p>
+  <canvas id="cvXor" width="560" height="300"></canvas>
+  <div class="anim-row" style="margin-top:10px">
+    <button class="btn btn-primary" onclick="xorTry()">Try to learn XOR ▶</button>
+    <button class="btn" onclick="xorReset()">Reset</button>
+    <span id="xorStatus" style="font-size:13px;color:var(--color-text-secondary)"></span>
+  </div>
+  <div id="xorLog" class="step-box" style="margin-top:8px;min-height:32px"></div>
+  <p class="hint" style="margin-top:12px">The fix: stack two perceptrons → hidden layer → the network can learn non-linear boundaries. That is the leap from a single perceptron to a neural network.</p>
+</div>
+
+<script>
+const isDark = matchMedia('(prefers-color-scheme:dark)').matches;
+const C = (id) => document.getElementById(id);
+const ctx = (id) => C(id).getContext('2d');
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active', ['geometry','anatomy','learning','limits'][i]===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  C('tab-'+name).classList.add('active');
+  if(name==='anatomy') drawAnat();
+  if(name==='learning') drawLearn();
+  if(name==='limits') drawXor();
+}
+
+const geoPoints = [
+  {x:1.5,y:2,cls:1},{x:2,y:2.5,cls:1},{x:2.5,y:1.8,cls:1},{x:1.8,y:3,cls:1},{x:3,y:2.5,cls:1},
+  {x:-1.5,y:-1,cls:0},{x:-2,y:-2,cls:0},{x:-1,y:-2,cls:0},{x:-2.5,y:-1.5,cls:0},{x:-1,y:-1.5,cls:0}
+];
+
+function toCanvasGeo(x,y,W,H){ return [(x+4)/8*W, H-(y+4)/8*H]; }
+
+function drawGeo(){
+  const cv=C('cvGeo'), g=ctx('cvGeo'), W=cv.width, H=cv.height;
+  const w1=+C('w1').value, w2=+C('w2').value, b=+C('bias').value;
+  C('w1v').textContent=w1.toFixed(1); C('w2v').textContent=w2.toFixed(1); C('biasv').textContent=b.toFixed(1);
+  C('eqGeo').textContent=`z = ${w1.toFixed(1)}·x₁ + ${w2.toFixed(1)}·x₂ + ${b.toFixed(1)}`;
+  g.clearRect(0,0,W,H);
+  g.strokeStyle=isDark?'rgba(255,255,255,0.05)':'rgba(0,0,0,0.06)'; g.lineWidth=0.5;
+  for(let i=0;i<=8;i++){
+    g.beginPath(); g.moveTo(i/8*W,0); g.lineTo(i/8*W,H); g.stroke();
+    g.beginPath(); g.moveTo(0,i/8*H); g.lineTo(W,i/8*H); g.stroke();
+  }
+  g.strokeStyle=isDark?'rgba(255,255,255,0.2)':'rgba(0,0,0,0.15)'; g.lineWidth=1;
+  const [ox,oy]=toCanvasGeo(0,0,W,H);
+  g.beginPath(); g.moveTo(0,oy); g.lineTo(W,oy); g.stroke();
+  g.beginPath(); g.moveTo(ox,0); g.lineTo(ox,H); g.stroke();
+  g.strokeStyle='#534AB7'; g.lineWidth=2;
+  g.beginPath();
+  if(Math.abs(w2)>0.01){
+    const x0=-4, y0=-(w1*x0+b)/w2, x1=4, y1=-(w1*x1+b)/w2;
+    g.moveTo(...toCanvasGeo(x0,y0,W,H)); g.lineTo(...toCanvasGeo(x1,y1,W,H));
+  } else {
+    const x0=-b/w1; const [cx]=toCanvasGeo(x0,0,W,H);
+    g.moveTo(cx,0); g.lineTo(cx,H);
+  }
+  g.stroke();
+  const scale=40;
+  const [wx,wy]=toCanvasGeo(0,0,W,H);
+  const we=[wx+w1*scale, wy-w2*scale];
+  g.strokeStyle='#BA7517'; g.lineWidth=2;
+  g.beginPath(); g.moveTo(wx,wy); g.lineTo(we[0],we[1]); g.stroke();
+  const ang=Math.atan2(wy-we[1], we[0]-wx);
+  g.fillStyle='#BA7517';
+  g.beginPath(); g.moveTo(we[0],we[1]);
+  g.lineTo(we[0]-10*Math.cos(ang-0.4),we[1]+10*Math.sin(ang-0.4));
+  g.lineTo(we[0]-10*Math.cos(ang+0.4),we[1]+10*Math.sin(ang+0.4));
+  g.closePath(); g.fill();
+  g.fillStyle='#BA7517'; g.font='bold 12px monospace'; g.fillText('w', we[0]+8, we[1]-6);
+  geoPoints.forEach(p=>{
+    const [cx,cy]=toCanvasGeo(p.x,p.y,W,H);
+    const z=w1*p.x+w2*p.y+b;
+    const correct=(z>=0&&p.cls===1)||(z<0&&p.cls===0);
+    g.beginPath(); g.arc(cx,cy,7,0,Math.PI*2);
+    g.fillStyle=p.cls===1?'#185FA5':'#993C1D';
+    g.globalAlpha=correct?1:0.4; g.fill(); g.globalAlpha=1;
+    if(!correct){ g.strokeStyle='#E24B4A'; g.lineWidth=2; g.stroke(); }
+  });
+  g.font='12px sans-serif';
+  g.fillStyle='#185FA5'; g.beginPath(); g.arc(16,16,5,0,Math.PI*2); g.fill();
+  g.fillStyle=isDark?'#B5D4F4':'#185FA5'; g.fillText('Class 1',26,20);
+  g.fillStyle='#993C1D'; g.beginPath(); g.arc(90,16,5,0,Math.PI*2); g.fill();
+  g.fillStyle=isDark?'#F5C4B3':'#993C1D'; g.fillText('Class 0',100,20);
+  g.fillStyle='#534AB7'; g.fillText('— boundary',152,20);
+  g.fillStyle='#BA7517'; g.fillText('→ weight vector w',240,20);
+}
+drawGeo();
+
+const anatItems = [
+  {id:'inp', label:'Inputs x₁, x₂, x₃', info:'Raw feature values. Each xᵢ is a real number — e.g. pixel intensity, sensor reading, measurement.'},
+  {id:'wgt', label:'Weights wᵢ', info:'Each connection has a weight wᵢ. Large |wᵢ| = this input matters a lot. Sign = direction of influence. These are learned from data.'},
+  {id:'sum', label:'Weighted sum Σ', info:'Computes z = w·x + b = Σ wᵢxᵢ + b. This is a dot product — measuring alignment between w and x in feature space.'},
+  {id:'bias', label:'Bias b', info:'A learned offset that shifts the decision boundary away from the origin. Without it, the boundary is forced to pass through 0.'},
+  {id:'act', label:'Step function', info:'Output 1 if z ≥ 0, else 0. This hard threshold has no gradient (almost everywhere) — why modern networks use sigmoid or ReLU instead.'},
+  {id:'out', label:'Output ŷ', info:'The predicted class label: 0 or 1. Compare with true label y to compute the error (y − ŷ) used in the learning rule.'}
+];
+
+function drawAnat(){
+  const cv=C('cvAnat'), g=ctx('cvAnat'), W=cv.width, H=cv.height;
+  g.clearRect(0,0,W,H);
+  const txt=isDark?'#c2c0b6':'#3d3d3a';
+  const brd=isDark?'rgba(255,255,255,0.15)':'rgba(0,0,0,0.12)';
+
+  const inputs=[{y:60},{y:140},{y:220}];
+  inputs.forEach((inp,i)=>{
+    g.beginPath(); g.arc(60,inp.y,22,0,Math.PI*2);
+    g.fillStyle=isDark?'#0C447C':'#E6F1FB'; g.fill();
+    g.strokeStyle='#185FA5'; g.lineWidth=1; g.stroke();
+    g.fillStyle=isDark?'#B5D4F4':'#185FA5'; g.font='13px sans-serif';
+    g.textAlign='center'; g.fillText('x'+(i+1),60,inp.y+5);
+  });
+  inputs.forEach((inp,i)=>{
+    g.beginPath(); g.moveTo(82,inp.y); g.lineTo(218,140);
+    g.strokeStyle='#EF9F27'; g.lineWidth=1.5; g.stroke();
+    g.fillStyle=isDark?'#FAC775':'#854F0B'; g.font='12px sans-serif';
+    g.textAlign='center'; g.fillText('w'+(i+1), 140, inp.y+((140-inp.y)*0.4)-4);
+  });
+  g.beginPath(); g.arc(220,230,18,0,Math.PI*2);
+  g.fillStyle=isDark?'#3B3489':'#EEEDFE'; g.fill();
+  g.strokeStyle='#534AB7'; g.lineWidth=1; g.stroke();
+  g.fillStyle=isDark?'#CECBF6':'#534AB7'; g.font='13px sans-serif';
+  g.textAlign='center'; g.fillText('b',220,235);
+  g.beginPath(); g.moveTo(220,212); g.lineTo(240,160);
+  g.strokeStyle='#7F77DD'; g.lineWidth=1.5; g.setLineDash([4,3]); g.stroke(); g.setLineDash([]);
+
+  g.beginPath(); g.arc(240,140,26,0,Math.PI*2);
+  g.fillStyle=isDark?'#27500A':'#EAF3DE'; g.fill();
+  g.strokeStyle='#3B6D11'; g.lineWidth=1; g.stroke();
+  g.fillStyle=isDark?'#C0DD97':'#3B6D11'; g.font='14px sans-serif';
+  g.textAlign='center'; g.fillText('Σ',240,145);
+
+  g.beginPath(); g.moveTo(266,140); g.lineTo(330,140);
+  g.strokeStyle=brd; g.lineWidth=1.5; g.stroke();
+  g.fillStyle=brd; g.beginPath(); g.moveTo(330,140); g.lineTo(322,136); g.lineTo(322,144); g.closePath(); g.fill();
+
+  g.fillStyle=isDark?'#2C2C2A':'#F1EFE8';
+  g.strokeStyle=brd; g.lineWidth=0.5;
+  g.beginPath(); g.roundRect(334,110,80,60,8); g.fill(); g.stroke();
+  g.fillStyle=txt; g.font='12px monospace';
+  g.textAlign='center'; g.fillText('z≥0?',374,138);
+  g.font='11px sans-serif'; g.fillStyle=isDark?'#9c9a92':'#73726c';
+  g.fillText('1 : 0',374,155);
+  g.strokeStyle='#534AB7'; g.lineWidth=1.5;
+  g.beginPath(); g.moveTo(340,130); g.lineTo(372,130); g.lineTo(372,120); g.lineTo(410,120); g.stroke();
+
+  g.beginPath(); g.moveTo(414,140); g.lineTo(470,140);
+  g.strokeStyle=brd; g.lineWidth=1.5; g.stroke();
+  g.fillStyle=brd; g.beginPath(); g.moveTo(470,140); g.lineTo(462,136); g.lineTo(462,144); g.closePath(); g.fill();
+
+  g.beginPath(); g.arc(494,140,22,0,Math.PI*2);
+  g.fillStyle=isDark?'#712B13':'#FAECE7'; g.fill();
+  g.strokeStyle='#993C1D'; g.lineWidth=1; g.stroke();
+  g.fillStyle=isDark?'#F5C4B3':'#993C1D'; g.font='13px sans-serif';
+  g.textAlign='center'; g.fillText('ŷ',494,145);
+
+  [{x:60,t:'Inputs'},{x:140,t:'Weights'},{x:240,t:'Sum+Bias'},{x:374,t:'Activation'},{x:494,t:'Output'}].forEach(l=>{
+    g.fillStyle=isDark?'rgba(255,255,255,0.35)':'rgba(0,0,0,0.35)'; g.font='11px sans-serif';
+    g.textAlign='center'; g.fillText(l.t,l.x,258);
+  });
+
+  cv._zones=[
+    {x:38,y:38,w:44,h:180,id:'inp'},{x:110,y:50,w:80,h:180,id:'wgt'},
+    {x:214,y:114,w:52,h:52,id:'sum'},{x:200,y:212,w:40,h:36,id:'bias'},
+    {x:330,y:106,w:88,h:68,id:'act'},{x:472,y:118,w:44,h:44,id:'out'}
+  ];
+}
+
+C('cvAnat').onclick=function(e){
+  const r=this.getBoundingClientRect();
+  const scaleX=this.width/r.width, scaleY=this.height/r.height;
+  const mx=(e.clientX-r.left)*scaleX, my=(e.clientY-r.top)*scaleY;
+  const hit=this._zones?.find(z=>mx>=z.x&&mx<=z.x+z.w&&my>=z.y&&my<=z.y+z.h);
+  if(hit){ const item=anatItems.find(a=>a.id===hit.id); C('anatInfo').textContent=item?`${item.label}: ${item.info}`:''; }
+};
+
+const trainPts=[
+  {x:2,y:1,y_true:1},{x:1.5,y:2.5,y_true:1},{x:3,y:1.5,y_true:1},{x:2.5,y:2,y_true:1},
+  {x:-2,y:-1,y_true:0},{x:-1.5,y:-2,y_true:0},{x:-3,y:-1,y_true:0},{x:-1,y:-2.5,y_true:0}
+];
+let lw=[0.01,0.01], lb=0, lEpoch=0, lPtr=0, lRunTimer=null;
+function sign(z){ return z>=0?1:0; }
+
+function drawLearn(){
+  const cv=C('cvLearn'), g=ctx('cvLearn'), W=cv.width, H=cv.height;
+  g.clearRect(0,0,W,H);
+  g.strokeStyle=isDark?'rgba(255,255,255,0.04)':'rgba(0,0,0,0.05)'; g.lineWidth=0.5;
+  for(let i=0;i<=8;i++){
+    g.beginPath(); g.moveTo(i/8*W,0); g.lineTo(i/8*W,H); g.stroke();
+    g.beginPath(); g.moveTo(0,i/8*H); g.lineTo(W,i/8*H); g.stroke();
+  }
+  const [w1,w2]=lw, b=lb;
+  g.strokeStyle='#534AB7'; g.lineWidth=2; g.beginPath();
+  if(Math.abs(w2)>0.01){
+    g.moveTo(...toCanvasGeo(-4,-(w1*-4+b)/w2,W,H)); g.lineTo(...toCanvasGeo(4,-(w1*4+b)/w2,W,H));
+  } else if(Math.abs(w1)>0.01){
+    const [cx]=toCanvasGeo(-b/w1,0,W,H); g.moveTo(cx,0); g.lineTo(cx,H);
+  }
+  g.stroke();
+  trainPts.forEach(p=>{
+    const [cx,cy]=toCanvasGeo(p.x,p.y,W,H);
+    const yhat=sign(w1*p.x+w2*p.y+b);
+    g.beginPath(); g.arc(cx,cy,8,0,Math.PI*2);
+    g.fillStyle=p.y_true===1?'#185FA5':'#993C1D';
+    g.globalAlpha=(yhat===p.y_true)?1:0.35; g.fill(); g.globalAlpha=1;
+    if(yhat!==p.y_true){
+      g.strokeStyle='#E24B4A'; g.lineWidth=2.5; g.stroke();
+      g.strokeStyle='#E24B4A'; g.lineWidth=1.5;
+      g.beginPath(); g.moveTo(cx-5,cy-5); g.lineTo(cx+5,cy+5); g.stroke();
+      g.beginPath(); g.moveTo(cx+5,cy-5); g.lineTo(cx-5,cy+5); g.stroke();
+    }
+  });
+  const mis=trainPts.filter(p=>sign(w1*p.x+w2*p.y+b)!==p.y_true).length;
+  C('lEpoch').textContent=lEpoch; C('lErr').textContent=mis===0?'none':mis;
+  C('lAcc').textContent=Math.round((1-mis/trainPts.length)*100)+'%'; C('lMis').textContent=mis;
+  C('lrv').textContent=(+C('lr').value).toFixed(2);
+}
+
+function learnStep(){
+  const eta=+C('lr').value, p=trainPts[lPtr%trainPts.length];
+  const yhat=sign(lw[0]*p.x+lw[1]*p.y+lb), err=p.y_true-yhat;
+  if(err!==0){
+    lw=[lw[0]+eta*err*p.x, lw[1]+eta*err*p.y]; lb+=eta*err;
+    C('learnLog').innerHTML=`Point (${p.x},${p.y}): predicted ${yhat}, true ${p.y_true} → error=${err}, updating weights`;
+    C('learnLog').classList.add('highlight');
+  } else {
+    C('learnLog').innerHTML=`Point (${p.x},${p.y}): correct ✓ — no update needed`;
+    C('learnLog').classList.remove('highlight');
+  }
+  lPtr++; if(lPtr%trainPts.length===0) lEpoch++; drawLearn();
+}
+
+function learnRun(){
+  if(lRunTimer) return;
+  lRunTimer=setInterval(()=>{
+    learnStep();
+    const mis=trainPts.filter(p=>sign(lw[0]*p.x+lw[1]*p.y+lb)!==p.y_true).length;
+    if(mis===0){ clearInterval(lRunTimer); lRunTimer=null; C('learnLog').textContent='Converged! All points classified correctly.'; }
+  },180);
+}
+function learnReset(){
+  clearInterval(lRunTimer); lRunTimer=null;
+  lw=[0.01,0.01]; lb=0; lEpoch=0; lPtr=0;
+  C('learnLog').textContent=''; C('learnLog').classList.remove('highlight'); drawLearn();
+}
+
+const xorPts=[
+  {x:-1.5,y:-1.5,y_true:0},{x:1.5,y:1.5,y_true:0},
+  {x:-1.5,y:1.5,y_true:1},{x:1.5,y:-1.5,y_true:1}
+];
+let xw=[0.01,0.01], xb=0, xEpoch=0, xTimer=null;
+
+function drawXor(){
+  const cv=C('cvXor'), g=ctx('cvXor'), W=cv.width, H=cv.height;
+  g.clearRect(0,0,W,H);
+  g.strokeStyle=isDark?'rgba(255,255,255,0.04)':'rgba(0,0,0,0.05)'; g.lineWidth=0.5;
+  for(let i=0;i<=8;i++){
+    g.beginPath(); g.moveTo(i/8*W,0); g.lineTo(i/8*W,H); g.stroke();
+    g.beginPath(); g.moveTo(0,i/8*H); g.lineTo(W,i/8*H); g.stroke();
+  }
+  const [w1,w2]=xw, b=xb;
+  g.strokeStyle='#534AB7'; g.lineWidth=2; g.beginPath();
+  if(Math.abs(w2)>0.01){
+    g.moveTo(...toCanvasGeo(-4,-(w1*-4+b)/w2,W,H)); g.lineTo(...toCanvasGeo(4,-(w1*4+b)/w2,W,H));
+  } else if(Math.abs(w1)>0.01){
+    const [cx]=toCanvasGeo(-b/w1,0,W,H); g.moveTo(cx,0); g.lineTo(cx,H);
+  }
+  g.stroke();
+  xorPts.forEach(p=>{
+    const [cx,cy]=toCanvasGeo(p.x,p.y,W,H);
+    const yhat=sign(w1*p.x+w2*p.y+b);
+    g.beginPath(); g.arc(cx,cy,10,0,Math.PI*2);
+    g.fillStyle=p.y_true===1?'#185FA5':'#993C1D';
+    g.globalAlpha=(yhat===p.y_true)?1:0.3; g.fill(); g.globalAlpha=1;
+    g.strokeStyle=p.y_true===1?'#185FA5':'#993C1D'; g.lineWidth=1.5; g.stroke();
+    g.fillStyle='#fff'; g.font='bold 12px sans-serif';
+    g.textAlign='center'; g.fillText(p.y_true===1?'1':'0',cx,cy+4);
+  });
+  const mis=xorPts.filter(p=>sign(w1*p.x+w2*p.y+b)!==p.y_true).length;
+  C('xorStatus').textContent=`Epoch ${xEpoch} · Misclassified: ${mis}/4`;
+  if(xEpoch>=80&&mis>0) C('xorLog').textContent='Cannot converge. No straight line can separate XOR — the perceptron keeps oscillating between equally bad solutions.';
+}
+
+function xorTry(){
+  if(xTimer) return;
+  xTimer=setInterval(()=>{
+    xorPts.forEach(p=>{
+      const yhat=sign(xw[0]*p.x+xw[1]*p.y+xb), err=p.y_true-yhat;
+      if(err!==0){ xw=[xw[0]+0.3*err*p.x, xw[1]+0.3*err*p.y]; xb+=0.3*err; }
+    });
+    xEpoch++; drawXor();
+    if(xEpoch>=100){ clearInterval(xTimer); xTimer=null; }
+  }, 120);
+}
+function xorReset(){
+  clearInterval(xTimer); xTimer=null;
+  xw=[0.01,0.01]; xb=0; xEpoch=0;
+  C('xorLog').textContent=''; C('xorStatus').textContent=''; drawXor();
+}
+</script>
+</body>
+</html>
