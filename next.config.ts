@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
   experimental: {
     mdxRs: false,
   },
+  transpilePackages: ["@mdx-js/react"],
   async rewrites() {
     return [
       // Error overlay / Monaco may request stackframe.js with a relative URL
