@@ -35,10 +35,24 @@ export default function PracticeIDE({ question }: Props) {
   const [questionPosition, setQuestionPosition] = useState({ x: 0, y: 20 });
   const [sidebarWidth, setSidebarWidth] = useState(320);
   const [questionHeight, setQuestionHeight] = useState(300);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    // Set initial position on client side
-    setQuestionPosition({ x: window.innerWidth - 420, y: 20 });
+    // Set initial position on client side and detect mobile
+    const checkMobile = () => {
+      const mobile = window.innerWidth < 768;
+      setIsMobile(mobile);
+      if (mobile) {
+        setSidebarWidth(window.innerWidth);
+        setQuestionHeight(200);
+      } else {
+        setQuestionPosition({ x: window.innerWidth - 420, y: 20 });
+      }
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   const handleSidebarResize = useCallback((e: React.MouseEvent) => {
@@ -182,60 +196,60 @@ export default function PracticeIDE({ question }: Props) {
     return (
       <div className="fixed inset-0 bg-slate-900 text-white flex flex-col z-50">
         {/* Top Toolbar */}
-        <div className="flex items-center justify-between bg-slate-800 border-b border-slate-700 px-4 py-2">
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
+        <div className="flex items-center justify-between bg-slate-800 border-b border-slate-700 px-2 sm:px-4 py-2">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+            <div className="hidden sm:flex items-center gap-2">
               <div className="w-3 h-3 rounded-full bg-red-500"></div>
               <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
               <div className="w-3 h-3 rounded-full bg-green-500"></div>
             </div>
-            <h1 className="text-sm font-medium text-slate-300">
-              {question.title} - Python IDE
+            <h1 className="text-xs sm:text-sm font-medium text-slate-300 truncate">
+              {isMobile ? question.title : `${question.title} - Python IDE`}
             </h1>
           </div>
           
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setIsFullscreen(false)}
-              className="rounded-md bg-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-600"
+              className="rounded-md bg-slate-700 px-2 sm:px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-600"
             >
-              Exit Fullscreen
+              {isMobile ? "Exit" : "Exit Fullscreen"}
             </button>
             <button
               type="button"
               onClick={() => setShowQuestion(!showQuestion)}
-              className="rounded-md bg-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-600"
+              className="rounded-md bg-slate-700 px-2 sm:px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-600"
             >
-              {showQuestion ? "Hide" : "Show"} Problem
+              {showQuestion ? "Hide" : "Show"} {isMobile ? "" : "Problem"}
             </button>
             <button
               type="button"
               onClick={handleRun}
               disabled={running}
-              className="rounded-md bg-emerald-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-1"
+              className="rounded-md bg-emerald-600 px-2 sm:px-4 py-1.5 text-xs font-medium text-white hover:bg-emerald-700 disabled:opacity-50 flex items-center gap-1"
             >
               {running ? (
                 <>
                   <div className="animate-spin rounded-full h-3 w-3 border border-white border-t-transparent"></div>
-                  Running...
+                  {!isMobile && "Running..."}
                 </>
               ) : (
-                <>▶ Run</>
+                <>▶ {isMobile ? "" : "Run"}</>
               )}
             </button>
             <button
               type="button"
               onClick={handleSubmit}
               disabled={running}
-              className="rounded-md bg-blue-600 px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+              className="rounded-md bg-blue-600 px-2 sm:px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-50"
             >
               Submit
             </button>
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-md bg-slate-700 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-600"
+              className="rounded-md bg-slate-700 px-2 sm:px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-600"
             >
               Reset
             </button>
@@ -243,10 +257,10 @@ export default function PracticeIDE({ question }: Props) {
         </div>
 
         {/* Main Content Area */}
-        <div className="flex-1 flex">
+        <div className={`flex-1 ${isMobile ? 'flex flex-col' : 'flex'}`}>
           {/* Code Editor */}
-          <div className="flex-1 flex flex-col min-w-0">
-            <div className="bg-slate-800 border-b border-slate-700 px-4 py-2">
+          <div className={`${isMobile ? 'flex-1' : 'flex-1'} flex flex-col min-w-0`}>
+            <div className="bg-slate-800 border-b border-slate-700 px-2 sm:px-4 py-2">
               <span className="text-xs text-slate-400">main.py</span>
             </div>
             <div className="flex-1">
@@ -257,62 +271,77 @@ export default function PracticeIDE({ question }: Props) {
                 onChange={(v) => setCode(v ?? "")}
                 theme="vs-dark"
                 options={{
-                  minimap: { enabled: true },
-                  fontSize: 14,
+                  minimap: { enabled: !isMobile },
+                  fontSize: isMobile ? 12 : 14,
                   scrollBeyondLastLine: false,
                   automaticLayout: true,
                   wordWrap: "on",
                   lineNumbers: "on",
                   folding: true,
                   bracketPairColorization: { enabled: true },
+                  glyphMargin: !isMobile,
+                  lineDecorationsWidth: isMobile ? 0 : undefined,
+                  lineNumbersMinChars: isMobile ? 3 : undefined,
                 }}
               />
             </div>
           </div>
 
-          {/* Resize Handle - Between Editor and Sidebar */}
-          <div 
-            className="w-1 bg-slate-600 hover:bg-slate-400 cursor-ew-resize shrink-0 transition-colors"
-            onMouseDown={handleSidebarResize}
-          />
+          {/* Resize Handle - Between Editor and Sidebar (Desktop only) */}
+          {!isMobile && (
+            <div 
+              className="w-1 bg-slate-600 hover:bg-slate-400 cursor-ew-resize shrink-0 transition-colors"
+              onMouseDown={handleSidebarResize}
+            />
+          )}
 
           {/* Right Sidebar - Split between Question and Console */}
           <div 
-            className="bg-slate-800 flex flex-col overflow-hidden shrink-0"
-            style={{ width: sidebarWidth }}
+            className={`bg-slate-800 flex flex-col overflow-hidden shrink-0 ${
+              isMobile ? 'border-t border-slate-700' : ''
+            }`}
+            style={{ 
+              width: isMobile ? '100%' : sidebarWidth,
+              height: isMobile ? '40%' : 'auto'
+            }}
           >
             
             {/* Question Panel */}
             {showQuestion && (
               <div 
                 className="bg-slate-700 border-b border-slate-600 flex flex-col overflow-hidden relative"
-                style={{ height: questionHeight }}
+                style={{ 
+                  height: isMobile ? 'auto' : questionHeight,
+                  maxHeight: isMobile ? '50%' : undefined
+                }}
               >
                 {/* Question Header */}
-                <div className="bg-slate-600 border-b border-slate-500 px-4 py-2 flex items-center justify-between">
-                  <div>
-                    <h3 className="font-semibold text-sm text-white">{question.title}</h3>
+                <div className="bg-slate-600 border-b border-slate-500 px-2 sm:px-4 py-2 flex items-center justify-between">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-semibold text-xs sm:text-sm text-white truncate">{question.title}</h3>
                     <p className="text-xs text-slate-300 capitalize">{question.difficulty}</p>
                   </div>
                   <button
                     onClick={() => setShowQuestion(false)}
-                    className="text-slate-400 hover:text-slate-200 text-lg leading-none"
+                    className="text-slate-400 hover:text-slate-200 text-lg leading-none ml-2 shrink-0"
                   >
                     ×
                   </button>
                 </div>
                 
-                {/* Question Resize Handle */}
-                <div 
-                  className="absolute bottom-0 left-0 right-0 h-2 cursor-ns-resize bg-slate-600 hover:bg-slate-400 z-10 opacity-50 hover:opacity-100 transition-opacity"
-                  onMouseDown={handleQuestionResize}
-                />
+                {/* Question Resize Handle (Desktop only) */}
+                {!isMobile && (
+                  <div 
+                    className="absolute bottom-0 left-0 right-0 h-2 cursor-ns-resize bg-slate-600 hover:bg-slate-400 z-10 opacity-50 hover:opacity-100 transition-opacity"
+                    onMouseDown={handleQuestionResize}
+                  />
+                )}
                 
                 {/* Question Content */}
                 <div className="flex-1 overflow-y-auto overflow-x-hidden bg-white text-slate-900">
-                  <div className="p-4">
+                  <div className="p-2 sm:p-4">
                     <div className="prose prose-sm max-w-none">
-                      <div className="whitespace-pre-wrap text-sm leading-relaxed">
+                      <div className="whitespace-pre-wrap text-xs sm:text-sm leading-relaxed">
                         {question.description}
                       </div>
                       
@@ -349,12 +378,12 @@ export default function PracticeIDE({ question }: Props) {
 
             {/* Console Panel */}
             <div className="flex-1 flex flex-col overflow-hidden">
-              <div className="bg-slate-700 border-b border-slate-600 px-4 py-2">
+              <div className="bg-slate-700 border-b border-slate-600 px-2 sm:px-4 py-2">
                 <span className="text-xs font-medium text-slate-300">CONSOLE</span>
               </div>
-              <div className="flex-1 p-4 overflow-y-auto overflow-x-auto bg-slate-800">
+              <div className="flex-1 p-2 sm:p-4 overflow-y-auto overflow-x-auto bg-slate-800">
                 {output.length === 0 ? (
-                  <div className="text-slate-500 text-sm">
+                  <div className="text-slate-500 text-xs sm:text-sm">
                     Run your code to see output here...
                   </div>
                 ) : (
@@ -366,7 +395,7 @@ export default function PracticeIDE({ question }: Props) {
                       return (
                         <div
                           key={i}
-                          className={`text-sm font-mono ${
+                          className={`text-xs sm:text-sm font-mono break-words ${
                             line.type === "stderr"
                               ? "text-red-400"
                               : line.type === "error"

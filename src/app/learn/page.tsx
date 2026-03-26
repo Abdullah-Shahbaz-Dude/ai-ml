@@ -8,30 +8,46 @@ export default function LearnPage() {
           Learn
         </h1>
         <p className="max-w-2xl text-sm text-slate-600">
-          A comprehensive learning path from Python fundamentals to advanced AI engineering, 
-          covering programming, mathematics, machine learning, and software engineering practices.
+          A structured learning journey from mathematics and Python fundamentals to production AI systems. 
+          Featuring our unique strength in interactive mathematics, plus comprehensive coverage of data handling, 
+          machine learning, generative AI, and production engineering.
         </p>
       </header>
       <div className="grid gap-4 md:grid-cols-2">
-        <Link
-          href="/learn/python"
-          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
-        >
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">
-            Python Programming
-          </h2>
-          Master Python fundamentals and advanced concepts for AI and data science applications.
-        </Link>
+        {/* 1. Mathematics for Machine Learning */}
         <Link
           href="/learn/math-for-ai"
           className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
           <h2 className="mb-1 text-sm font-semibold text-slate-900">
-            Math for AI
+            Mathematics for Machine Learning
           </h2>
-          Vectors, dot products, chain rule, eigenvectors, and more — with
-          interactive intuition.
+          Vectors, dot products, chain rule, eigenvectors, and more — with interactive intuition.
         </Link>
+
+        {/* 2. Python Fundamentals */}
+        <Link
+          href="/learn/python"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
+        >
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
+            Python Fundamentals
+          </h2>
+          Master Python programming essentials and advanced concepts for AI and data science applications.
+        </Link>
+
+        {/* 3. Data Handling for AI */}
+        <Link
+          href="/learn/data-handling"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
+        >
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
+            Data Handling for AI
+          </h2>
+          Practical data preprocessing, cleaning, and manipulation techniques for AI projects.
+        </Link>
+
+        {/* 4. Machine Learning */}
         <Link
           href="/learn/machine-learning"
           className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
@@ -39,9 +55,10 @@ export default function LearnPage() {
           <h2 className="mb-1 text-sm font-semibold text-slate-900">
             Machine Learning
           </h2>
-          Core concepts, loss and optimization, classic algorithms, evaluation,
-          and regularization.
+          Core concepts, loss and optimization, classic algorithms, evaluation, and regularization.
         </Link>
+
+        {/* 5. Deep Learning */}
         <Link
           href="/learn/deep-learning"
           className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
@@ -49,18 +66,32 @@ export default function LearnPage() {
           <h2 className="mb-1 text-sm font-semibold text-slate-900">
             Deep Learning
           </h2>
-          Neural networks, training, CNNs, transformers, and generative models.
+          Neural networks, training, CNNs, transformers, and advanced architectures.
         </Link>
+
+        {/* 6. Generative AI & LLMs */}
         <Link
-          href="/learn/ai-engineering"
+          href="/learn/generative-ai-llms"
           className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
           <h2 className="mb-1 text-sm font-semibold text-slate-900">
-            AI Engineering
+            Generative AI & LLMs
           </h2>
-          Practical systems: serving, monitoring, and shipping AI into
-          products.
+          Large Language Models, prompt engineering, fine-tuning, and generative AI applications.
         </Link>
+
+        {/* 7. AI Engineering & Production */}
+        <Link
+          href="/learn/ai-engineering-production"
+          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
+        >
+          <h2 className="mb-1 text-sm font-semibold text-slate-900">
+            AI Engineering & Production
+          </h2>
+          MLOps, deployment, software engineering, DSA, and production systems for AI.
+        </Link>
+
+        {/* 8. AI Specializations */}
         <Link
           href="/learn/ai-specializations"
           className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
@@ -68,36 +99,7 @@ export default function LearnPage() {
           <h2 className="mb-1 text-sm font-semibold text-slate-900">
             AI Specializations
           </h2>
-          Computer Vision, NLP, Generative AI, Reinforcement Learning — the
-          applied tracks.
-        </Link>
-        <Link
-          href="/learn/mlops-deployment"
-          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
-        >
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">
-            MLOps &amp; Deployment
-          </h2>
-          Model serving, FastAPI, Docker, monitoring, CI/CD for ML, taking
-          models to production.
-        </Link>
-        <Link
-          href="/learn/dsa"
-          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
-        >
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">
-            Data Structures &amp; Algorithms
-          </h2>
-          Master essential DSA concepts with focus on AI and machine learning applications.
-        </Link>
-        <Link
-          href="/learn/software-engineering-for-ai"
-          className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
-        >
-          <h2 className="mb-1 text-sm font-semibold text-slate-900">
-            Software Engineering for AI
-          </h2>
-          Learn software engineering best practices for building robust, scalable AI systems.
+          Computer Vision, Natural Language Processing, and other applied AI tracks.
         </Link>
       </div>
     </section>
