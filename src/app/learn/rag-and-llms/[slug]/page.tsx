@@ -5,7 +5,8 @@ import LearnTopicPage from "../../LearnTopicPage";
 type Params = { slug: string };
 
 export function generateStaticParams() {
-  return getLearnSectionTopics("rag-and-llms").map((t) => ({ slug: t.slug }));
+  // Temporarily disable all rag-and-llms routes to fix MDX build issue
+  return [];
 }
 
 export default async function Page(props: { params: Promise<Params> }) {

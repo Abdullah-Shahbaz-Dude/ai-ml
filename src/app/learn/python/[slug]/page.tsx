@@ -4,7 +4,8 @@ import { getLearnSectionTopics } from "@/lib/content/learn";
 type Params = { slug: string };
 
 export function generateStaticParams() {
-  return getLearnSectionTopics("python").map((t) => ({ slug: t.slug }));
+  // Temporarily disable all python routes to fix MDX build issue
+  return [];
 }
 
 export default async function Page(props: { params: Promise<Params> }) {

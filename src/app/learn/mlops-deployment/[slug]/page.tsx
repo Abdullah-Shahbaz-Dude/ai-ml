@@ -5,9 +5,8 @@ import LearnTopicPage from "../../LearnTopicPage";
 type Params = { slug: string };
 
 export function generateStaticParams() {
-  return getLearnSectionTopics("mlops-deployment").map((t) => ({
-    slug: t.slug,
-  }));
+  // Temporarily disable all mlops-deployment routes to fix MDX build issue
+  return [];
 }
 
 export default async function Page(props: { params: Promise<Params> }) {

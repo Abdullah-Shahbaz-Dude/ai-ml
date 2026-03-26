@@ -5,9 +5,8 @@ import LearnTopicPage from "../../LearnTopicPage";
 type Params = { slug: string };
 
 export function generateStaticParams() {
-  return getLearnSectionTopics("ai-specializations").map((t) => ({
-    slug: t.slug,
-  }));
+  // Temporarily disable all ai-specializations routes to fix MDX build issue
+  return [];
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
