@@ -11,9 +11,10 @@ export function generateStaticParams() {
 
 export default async function Page(props: { params: Promise<Params> }) {
   const { slug } = await props.params;
-  const topics = getLearnSectionTopics("ai-specializations");
-  const meta = topics.find((t) => t.slug === slug);
-  if (!meta) notFound();
+  // Temporarily disabled to avoid MDX processing
+  // const topics = getLearnSectionTopics("ai-specializations");
+  // const meta = topics.find((t) => t.slug === slug);
+  // if (!meta) notFound();
 
   // Temporarily disabled MDX import
   // const MDX = await import(

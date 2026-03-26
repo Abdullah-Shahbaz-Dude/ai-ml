@@ -11,14 +11,12 @@ export function generateStaticParams() {
 
 export default async function Page(props: { params: Promise<Params> }) {
   const { slug } = await props.params;
-  const topics = getLearnSectionTopics("ai-engineering");
-  const meta = topics.find((t) => t.slug === slug);
-  if (!meta) notFound();
+  
+  // Temporarily disabled to avoid MDX processing
+  // const topics = getLearnSectionTopics("ai-engineering");
+  // const meta = topics.find((t) => t.slug === slug);
+  // if (!meta) notFound();
 
-  // Temporarily disabled MDX import
-  // const MDX = await import(
-  //   `../../../../../content/learn/ai-engineering/${slug}.mdx`
-  // );
   return (
     <div className="p-8 text-center">
       <h1 className="text-2xl font-bold text-slate-900">Content Temporarily Unavailable</h1>
