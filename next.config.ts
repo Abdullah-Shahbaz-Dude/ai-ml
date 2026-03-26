@@ -1,20 +1,10 @@
 import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
-
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: [],
-    rehypePlugins: [],
-  },
-});
 
 const nextConfig: NextConfig = {
-  pageExtensions: ["ts", "tsx", "mdx"],
+  pageExtensions: ["ts", "tsx"],
   experimental: {
     mdxRs: false,
   },
-  transpilePackages: ["@mdx-js/react"],
   async rewrites() {
     return [
       // Error overlay / Monaco may request stackframe.js with a relative URL
@@ -27,4 +17,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withMDX(nextConfig);
+export default nextConfig;

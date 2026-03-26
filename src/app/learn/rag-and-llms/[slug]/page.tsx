@@ -15,14 +15,14 @@ export default async function Page(props: { params: Promise<Params> }) {
   const meta = topics.find((t) => t.slug === slug);
   if (!meta) notFound();
 
-  const MDX = await import(
-    `../../../../../content/learn/rag-and-llms/${slug}.mdx`
-  );
+  // Temporarily disabled MDX import
+  // const MDX = await import(
+  //   `../../../../../content/learn/rag-and-llms/${slug}.mdx`
+  // );
   return (
-    <LearnTopicPage
-      Content={MDX.default}
-      meta={meta}
-      sectionLabel="RAG & LLMs"
-    />
+    <div className="p-8 text-center">
+      <h1 className="text-2xl font-bold text-slate-900">Content Temporarily Unavailable</h1>
+      <p className="mt-4 text-slate-600">This section is being updated. Please check back soon.</p>
+    </div>
   );
 }
