@@ -17,13 +17,15 @@ export type LearnTopicMeta = {
 };
 
 const LEARN_SECTIONS = [
+  "python",
+  "math-for-ai",
   "machine-learning",
   "deep-learning",
   "ai-engineering",
-  "rag-and-llms",
-  "math-for-ai",
   "ai-specializations",
   "mlops-deployment",
+  "dsa",
+  "software-engineering-for-ai",
 ] as const;
 
 export type LearnSectionSlug = (typeof LEARN_SECTIONS)[number];

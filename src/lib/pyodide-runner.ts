@@ -3,7 +3,7 @@
  * Load Pyodide from CDN, then run code with optional stdin and capture stdout/stderr.
  */
 
-const PYODIDE_CDN = "https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js";
+const PYODIDE_CDN = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
 const DEFAULT_TIMEOUT_MS = 10_000;
 
 export type RunResult = {
@@ -52,10 +52,16 @@ function getLoadPyodide(): (opts?: { stdout?: (s: string) => void; stderr?: (s: 
 export async function getPyodide(): Promise<PyodideInstance> {
   if (pyodidePromise) return pyodidePromise;
   pyodidePromise = (async () => {
-    await loadScript(PYODIDE_CDN);
-    const loadPyodide = getLoadPyodide();
-    const pyodide = await loadPyodide();
-    return pyodide as PyodideInstance;
+    try {
+      await loadScript(PYODIDE_CDN);
+      const loadPyodide = getLoadPyodide();
+      const pyodide = await loadPyodide();
+      return pyodide as PyodideInstance;
+    } catch (error) {
+      // Reset promise on error so we can retry
+      pyodidePromise = null;
+      throw error;
+    }
   })();
   return pyodidePromise;
 }
@@ -82,32 +88,43 @@ export async function runCode(
   stdin = "",
   timeoutMs = DEFAULT_TIMEOUT_MS
 ): Promise<RunResult> {
-  const pyodide = await getPyodide();
-
-  let stdout = "";
-  let stderr = "";
-
-  pyodide.setStdout({ batched: (s: string) => { stdout += s + "\n"; } });
-  pyodide.setStderr({ batched: (s: string) => { stderr += s + "\n"; } });
-  pyodide.setStdin(createStdinHandler(stdin));
-
-  const run = () => pyodide.runPythonAsync(code);
-
-  const timeout = new Promise<never>((_, reject) => {
-    setTimeout(() => reject(new Error("Execution timed out")), timeoutMs);
-  });
-
   try {
-    await Promise.race([run(), timeout]);
-    return { stdout: stdout.trimEnd(), stderr: stderr.trimEnd() };
+    const pyodide = await getPyodide();
+
+    let stdout = "";
+    let stderr = "";
+
+    pyodide.setStdout({ batched: (s: string) => { stdout += s + "\n"; } });
+    pyodide.setStderr({ batched: (s: string) => { stderr += s + "\n"; } });
+    pyodide.setStdin(createStdinHandler(stdin));
+
+    const run = () => pyodide.runPythonAsync(code);
+
+    const timeout = new Promise<never>((_, reject) => {
+      setTimeout(() => reject(new Error("Execution timed out")), timeoutMs);
+    });
+
+    try {
+      await Promise.race([run(), timeout]);
+      return { stdout: stdout.trimEnd(), stderr: stderr.trimEnd() };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      const isTimeout = message.includes("timed out");
+      return {
+        stdout: stdout.trimEnd(),
+        stderr: stderr.trimEnd(),
+        error: message,
+        timedOut: isTimeout,
+      };
+    }
   } catch (err) {
+    // Handle Pyodide loading errors
     const message = err instanceof Error ? err.message : String(err);
-    const isTimeout = message.includes("timed out");
     return {
-      stdout: stdout.trimEnd(),
-      stderr: stderr.trimEnd(),
-      error: message,
-      timedOut: isTimeout,
+      stdout: "",
+      stderr: "",
+      error: `Failed to initialize Python environment: ${message}`,
+      timedOut: false,
     };
   }
 }

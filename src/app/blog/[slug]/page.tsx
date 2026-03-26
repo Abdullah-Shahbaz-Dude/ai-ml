@@ -1,9 +1,9 @@
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
-export default function BlogPostPage({ params }: Props) {
-  const { slug } = params;
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
 
   return (
     <section className="space-y-3">

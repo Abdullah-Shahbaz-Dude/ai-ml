@@ -1,9 +1,9 @@
 type Props = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
-export default function VideoPage({ params }: Props) {
-  const { slug } = params;
+export default async function VideoPage({ params }: Props) {
+  const { slug } = await params;
   return (
     <section className="space-y-3">
       <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">

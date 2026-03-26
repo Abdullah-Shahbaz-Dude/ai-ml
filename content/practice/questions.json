@@ -1,16 +1,58 @@
 {
   "categories": [
-    { "id": "math-for-ai", "name": "Math for AI" },
-    { "id": "machine-learning", "name": "Machine Learning" },
-    { "id": "deep-learning", "name": "Deep Learning" }
+    {
+      "id": "math-for-ai",
+      "name": "Math for AI"
+    },
+    {
+      "id": "machine-learning",
+      "name": "Machine Learning"
+    },
+    {
+      "id": "deep-learning",
+      "name": "Deep Learning"
+    },
+    {
+      "id": "python",
+      "name": "Python"
+    }
   ],
   "sections": [
-    { "id": "vectors", "name": "Vectors", "categoryId": "math-for-ai" },
-    { "id": "dot-product", "name": "Dot product", "categoryId": "math-for-ai" },
-    { "id": "core-concepts", "name": "Core concepts", "categoryId": "machine-learning" },
-    { "id": "loss-optimization", "name": "Loss & optimization", "categoryId": "machine-learning" },
-    { "id": "neural-networks", "name": "Neural networks", "categoryId": "deep-learning" },
-    { "id": "backprop", "name": "Backpropagation", "categoryId": "deep-learning" }
+    {
+      "id": "vectors",
+      "name": "Vectors",
+      "categoryId": "math-for-ai"
+    },
+    {
+      "id": "dot-product",
+      "name": "Dot product",
+      "categoryId": "math-for-ai"
+    },
+    {
+      "id": "core-concepts",
+      "name": "Core concepts",
+      "categoryId": "machine-learning"
+    },
+    {
+      "id": "loss-optimization",
+      "name": "Loss & optimization",
+      "categoryId": "machine-learning"
+    },
+    {
+      "id": "neural-networks",
+      "name": "Neural networks",
+      "categoryId": "deep-learning"
+    },
+    {
+      "id": "backprop",
+      "name": "Backpropagation",
+      "categoryId": "deep-learning"
+    },
+    {
+      "id": "oop",
+      "name": "OOP",
+      "categoryId": "python"
+    }
   ],
   "questions": [
     {
@@ -22,9 +64,18 @@
       "sectionId": "dot-product",
       "starterCode": "# Read two lines of space-separated numbers\na = list(map(float, input().split()))\nb = list(map(float, input().split()))\n\n# Compute dot product and print result\nresult = sum(x * y for x, y in zip(a, b))\nprint(result)",
       "testCases": [
-        { "input": "1 2 3\n4 5 6", "expectedOutput": "32" },
-        { "input": "0 0\n1 1", "expectedOutput": "0" },
-        { "input": "1 0 0\n1 0 0", "expectedOutput": "1" }
+        {
+          "input": "1 2 3\n4 5 6",
+          "expectedOutput": "32"
+        },
+        {
+          "input": "0 0\n1 1",
+          "expectedOutput": "0"
+        },
+        {
+          "input": "1 0 0\n1 0 0",
+          "expectedOutput": "1"
+        }
       ]
     },
     {
@@ -36,9 +87,18 @@
       "sectionId": "vectors",
       "starterCode": "import math\n\nline = input().split()\nvec = list(map(float, line))\n\n# L2 norm: sqrt(sum of squares)\nnorm = math.sqrt(sum(x*x for x in vec))\nprint(round(norm, 2))",
       "testCases": [
-        { "input": "3 4", "expectedOutput": "5.0" },
-        { "input": "1 0", "expectedOutput": "1.0" },
-        { "input": "1 1 1 1", "expectedOutput": "2.0" }
+        {
+          "input": "3 4",
+          "expectedOutput": "5.0"
+        },
+        {
+          "input": "1 0",
+          "expectedOutput": "1.0"
+        },
+        {
+          "input": "1 1 1 1",
+          "expectedOutput": "2.0"
+        }
       ]
     },
     {
@@ -50,8 +110,14 @@
       "sectionId": "loss-optimization",
       "starterCode": "pred = list(map(float, input().split()))\ntarget = list(map(float, input().split()))\n\nn = len(pred)\nmse = sum((p - t)**2 for p, t in zip(pred, target)) / n\nprint(round(mse, 4))",
       "testCases": [
-        { "input": "1 2 3\n1 2 4", "expectedOutput": "0.3333" },
-        { "input": "0 0\n0 0", "expectedOutput": "0.0" }
+        {
+          "input": "1 2 3\n1 2 4",
+          "expectedOutput": "0.3333"
+        },
+        {
+          "input": "0 0\n0 0",
+          "expectedOutput": "0.0"
+        }
       ]
     },
     {
@@ -63,8 +129,14 @@
       "sectionId": "neural-networks",
       "starterCode": "import math\n\nx = float(input())\n\ndef sigmoid(z):\n    return 1 / (1 + math.exp(-z))\n\nprint(round(sigmoid(x), 4))",
       "testCases": [
-        { "input": "0", "expectedOutput": "0.5" },
-        { "input": "1", "expectedOutput": "0.7311" }
+        {
+          "input": "0",
+          "expectedOutput": "0.5"
+        },
+        {
+          "input": "1",
+          "expectedOutput": "0.7311"
+        }
       ]
     },
     {
@@ -76,8 +148,464 @@
       "sectionId": "neural-networks",
       "starterCode": "nums = list(map(float, input().split()))\n\nrelu = [max(0, x) for x in nums]\nprint(' '.join(str(int(x) if x == int(x) else x) for x in relu))",
       "testCases": [
-        { "input": "-1 0 2 3", "expectedOutput": "0 0 2 3" },
-        { "input": "1 2 3", "expectedOutput": "1 2 3" }
+        {
+          "input": "-1 0 2 3",
+          "expectedOutput": "0 0 2 3"
+        },
+        {
+          "input": "1 2 3",
+          "expectedOutput": "1 2 3"
+        }
+      ]
+    },
+    {
+      "id": "oop-01-bank-account",
+      "title": "Bank Account System",
+      "description": "Create a `BankAccount` class with attributes like `account_number`, `holder_name`, and `balance`.\n\nAdd methods `deposit(amount)` and `withdraw(amount)` (prevent negative balance). Create two account objects and perform transactions.\n\n**OOP Focus:** Class, objects, attributes, methods, and basic encapsulation.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-02-student-management",
+      "title": "Student Management",
+      "description": "Design a `Student` class with `name`, `roll_number`, `age`, and `grades` (a list).\n\nInclude a method to calculate average grade and display student details. Instantiate multiple students.\n\n**OOP Focus:** Constructor, instance variables, and basic encapsulation.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-03-car-basics",
+      "title": "Car Basics",
+      "description": "Model a `Car` class with `make`, `model`, `year`, and `fuel_level`.\n\nAdd methods `start_engine()`, `drive(distance)`, and `refuel(amount)`. Create a few car objects and simulate a short trip.\n\n**OOP Focus:** Simple behavior modeling with method calls and state changes.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-04-library-book",
+      "title": "Library Book",
+      "description": "Build a `Book` class with `title`, `author`, `isbn`, and `is_available` (boolean).\n\nMethods: `borrow()` and `return_book()`. Create a small library of books and borrow/return some.\n\n**OOP Focus:** Object state changes driven by methods.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-05-employee-salary",
+      "title": "Employee Salary",
+      "description": "Create an `Employee` class with `name`, `id`, and `base_salary`.\n\nAdd a method to calculate net salary after 10% tax deduction. Display details for multiple employees.\n\n**OOP Focus:** Methods with calculations and clean attribute management.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-06-rectangle-geometry",
+      "title": "Rectangle Geometry",
+      "description": "Design a `Rectangle` class with `width` and `height`.\n\nInclude methods to calculate `area()`, `perimeter()`, and check if it is a square. Create different rectangles.\n\n**OOP Focus:** Basic math in an object-oriented model.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-07-dog-breeds",
+      "title": "Dog Breeds",
+      "description": "Model a `Dog` class with `name`, `breed`, and `age`.\n\nAdd methods `bark()`, `eat()`, and `get_human_age()`. Create objects for different breeds.\n\n**OOP Focus:** Real-life entity modeling with behavior methods.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-08-mobile-phone",
+      "title": "Mobile Phone",
+      "description": "Create a `Phone` class with `brand`, `model`, and `battery_level`.\n\nMethods: `make_call(contact)`, `send_message(contact, text)`, and `charge(minutes)`. Simulate daily usage.\n\n**OOP Focus:** Multiple methods operating on shared state.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-09-shopping-item",
+      "title": "Shopping Item",
+      "description": "Build an `Item` class with `name`, `price`, and `quantity`.\n\nMethods: `total_cost()` and `apply_discount(percentage)`. Create a shopping cart scenario with multiple items.\n\n**OOP Focus:** Simple calculations and encapsulated pricing logic.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-10-person-details",
+      "title": "Person Details",
+      "description": "Design a `Person` class with `name`, `age`, and `address`.\n\nAdd a method `introduce()` that prints or returns an introduction. Create family members and have them introduce.\n\n**OOP Focus:** Constructor and string representation-like behavior.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "beginner",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-11-vehicle-hierarchy",
+      "title": "Vehicle Hierarchy",
+      "description": "Create a base `Vehicle` class with common attributes like `speed` and `fuel`.\n\nDerive `Car`, `Bike`, and `Truck` classes that inherit and add specific features (e.g., `Car` has `num_doors`). Override a `move()` method differently for each subclass.\n\n**OOP Focus:** Inheritance basics.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "easy",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-12-shape-polymorphism",
+      "title": "Shape Polymorphism",
+      "description": "Design an abstract `Shape` with a `calculate_area()` method.\n\nCreate `Circle`, `Rectangle`, and `Triangle` subclasses that implement it differently.\n\nStore different shapes in a list and compute the total area.\n\n**OOP Focus:** Polymorphism via method overriding.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "easy",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-13-bank-account-types",
+      "title": "Bank Account Types",
+      "description": "Extend the beginner `BankAccount` with subclasses `SavingsAccount` (adds interest) and `CheckingAccount` (allows overdraft).\n\nDemonstrate polymorphic behavior when processing transactions.\n\n**OOP Focus:** Inheritance plus overriding.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "easy",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-14-animal-kingdom",
+      "title": "Animal Kingdom",
+      "description": "Create a base `Animal` class with methods `eat()` and `sleep()`.\n\nSubclasses: `Mammal`, `Bird`, `Fish` with specific behaviors (e.g., `Bird` can `fly()`).\n\nUse polymorphism to make all animals perform a daily routine.\n\n**OOP Focus:** Method overriding.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "easy",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-15-employee-roles",
+      "title": "Employee Roles",
+      "description": "Create a base `Employee` with a method `calculate_salary()`.\n\nSubclasses: `Manager` (bonus), `Developer` (overtime), `Intern` (stipend).\n\nStore employees in a list and calculate total payroll using polymorphism.\n\n**OOP Focus:** Real-world role hierarchy.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "easy",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-16-ecommerce-product",
+      "title": "E-commerce Product",
+      "description": "Create a `Product` base class with `price` and a `display()` method.\n\nSubclasses: `Electronics` (warranty) and `Clothing` (size).\n\nAdd a `Cart` class that holds products and calculates the total with discounts.\n\n**OOP Focus:** Composition plus inheritance.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "medium",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-17-payment-system",
+      "title": "Payment System",
+      "description": "Design an interface/abstract class `Payment` with a method `process(amount)`.\n\nImplement `CreditCard`, `PayPal`, and `Cash`.\n\nUse polymorphism to process different payments in an online store.\n\n**OOP Focus:** Abstraction via interfaces.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "medium",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-18-school-system",
+      "title": "School System",
+      "description": "Create a `Person` base class and derive `Student` and `Teacher`.\n\n`Teacher` has subjects taught; `Student` has enrolled courses.\n\nAdd a `School` class that manages both.\n\n**OOP Focus:** Multiple inheritance or composition (model the relationships clearly).\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "medium",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-19-media-player",
+      "title": "Media Player",
+      "description": "Create a base `Media` class with methods `play()` and `pause()`.\n\nSubclasses: `Audio` and `Video` with extra features (e.g., `Audio` controls volume, `Video` controls brightness).\n\nCreate a playlist using polymorphism.\n\n**OOP Focus:** Overloading and overriding patterns (as supported by your language).\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "medium",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-20-restaurant-menu",
+      "title": "Restaurant Menu",
+      "description": "Build a `MenuItem` base with `name` and `price`.\n\nSubclasses: `Appetizer`, `MainCourse`, `Dessert` with specific preparation methods.\n\nCreate an `Order` class that aggregates items and computes the bill with taxes.\n\n**OOP Focus:** Aggregation and polymorphism.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "medium",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-21-library-management",
+      "title": "Library Management System",
+      "description": "Design classes for `Book`, `Member`, `Librarian`, and `Transaction`.\n\nUse inheritance for different book types (Fiction, Reference) and polymorphism for borrowing rules.\n\nInclude due dates and fines.\n\n**OOP Focus:** Multi-class relationships.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-22-shopping-cart-discounts",
+      "title": "Online Shopping Cart with Discounts",
+      "description": "Create a `Product` hierarchy, a `ShoppingCart`, and discount strategies (percentage discounts, buy-one-get-one).\n\nUse composition and the strategy pattern so new discount rules can be added without rewriting the cart logic.\n\n**OOP Focus:** Design patterns basics.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-23-notification-system",
+      "title": "Notification System",
+      "description": "Create an abstract `Notifier` with `send(message)`.\n\nImplement `EmailNotifier`, `SMSNotifier`, and `PushNotifier`.\n\nAllow dynamic switching and add logging. Handle failures gracefully.\n\n**OOP Focus:** Abstraction plus polymorphism in a real application flow.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-24-game-character-system",
+      "title": "Game Character System",
+      "description": "Build a base `Character` class with `health` and `attack`.\n\nSubclasses: `Warrior`, `Mage`, and `Archer` with unique abilities.\n\nUse composition for `Weapon` and `Armor`. Implement a battle simulation using polymorphism.\n\n**OOP Focus:** Composition over inheritance.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-25-banking-system-transactions",
+      "title": "Banking System with Accounts & Transactions",
+      "description": "Model multiple account types, transaction history, interest calculation, and transfer between accounts.\n\nEnforce rules like minimum balance using encapsulation. Add auditing for every transaction.\n\n**OOP Focus:** Encapsulation plus complex inheritance.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-26-hospital-patient-management",
+      "title": "Hospital Patient Management",
+      "description": "Create classes for `Person` -> `Patient`, `Doctor`, and `Appointment`.\n\nUse interfaces for billable entities. Handle different departments with polymorphism.\n\n**OOP Focus:** Real-world domain modeling.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-27-file-system-simulator",
+      "title": "File System Simulator",
+      "description": "Model `File`, `Folder`, and `Drive` using composition (folders contain files/folders).\n\nAdd operations like `copy()`, `delete()`, and `search()`.\n\nSupport different file types (Text, Image).\n\n**OOP Focus:** Recursive composition.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-28-ride-sharing-app",
+      "title": "Ride-Sharing App (Uber-like)",
+      "description": "Create a `Vehicle` hierarchy (Car, Bike, Van), plus `Driver`, `Rider`, and `Ride`.\n\nImplement fare calculation with polymorphism based on vehicle type and distance.\n\nAdd matching logic.\n\n**OOP Focus:** Advanced polymorphism plus composition.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-29-social-media-post-system",
+      "title": "Social Media Post System",
+      "description": "Model `User`, `Post` (TextPost, ImagePost, VideoPost), `Comment`, and `Like`.\n\nUse inheritance for post types and an observer-like approach for notifications on interactions.\n\nFocus on SOLID principles while keeping the model extensible.\n\n**OOP Focus:** Complex relationships and SOLID principles.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
+      ]
+    },
+    {
+      "id": "oop-30-ecommerce-platform-backend",
+      "title": "E-commerce Platform Backend",
+      "description": "Design a backend-like model with `User` (Customer, Admin), a `Product` hierarchy, `Order`, and `PaymentGateway`.\n\nApply composition for cart logic. Use a Factory to create orders, and ensure extensibility for new product categories or payment methods.\n\nHandle edge cases like refunds and inventory.\n\n**OOP Focus:** Full system design with OOP principles.\n\n**Note:** This is statement-only in the current Practice version; stdout should be empty.",
+      "difficulty": "hard",
+      "categoryId": "python",
+      "sectionId": "oop",
+      "starterCode": "# Statement-only OOP exercise\n# Implement the requested classes and behaviors in your language.\n# This placeholder version intentionally prints nothing.\n",
+      "testCases": [
+        {
+          "input": "",
+          "expectedOutput": ""
+        }
       ]
     }
   ]
