@@ -4,28 +4,35 @@ import MathCategoryClient from "./MathCategoryClient";
 
 type Params = { slug: string };
 
-// Math for AI categories data
+// Math for AI categories data - updated to match new structure
 const MATH_CATEGORIES = [
-  {
-    slug: "calculus",
-    title: "Calculus",
-    description: "Master calculus concepts essential for machine learning optimization.",
-    topics: ["Derivatives", "Integrals", "Chain Rule", "Partial Derivatives", "Gradients", "Optimization", "Limits", "Continuity", "Applications of Derivatives", "Multivariable Calculus"],
+  { 
+    slug: "linear-algebra", 
+    title: "Linear Algebra",
+    description: "Understanding vectors, vector addition, scalar multiplication, and geometric interpretations.",
+    topics: ["Vectors & Matrices", "Matrix Operations", "Eigenvalues & Eigenvectors", "SVD", "Matrix Decomposition", "Vector Spaces", "Linear Transformations", "Dot Products", "Matrix Calculus"],
     color: "emerald"
   },
-  {
-    slug: "linear-algebra",
-    title: "Linear Algebra",
-    description: "Learn linear algebra fundamentals for data science and machine learning.",
-    topics: ["Vectors", "Matrices", "Eigenvalues", "Eigenvectors", "Matrix Operations", "Linear Transformations", "Vector Spaces", "Determinants", "Singular Value Decomposition"],
+  { 
+    slug: "calculus", 
+    title: "Calculus",
+    description: "Single-variable calculus, derivative rules, and applications to optimization.",
+    topics: ["Derivatives", "Partial Derivatives", "Gradients", "Chain Rule", "Optimization", "Multivariable Calculus", "Vector Calculus", "Lagrange Multipliers", "Taylor Series"],
     color: "blue"
   },
-  {
-    slug: "statistics",
-    title: "Statistics",
-    description: "Understand statistical concepts for data analysis and machine learning.",
-    topics: ["Probability", "Distributions", "Bayes Theorem", "Hypothesis Testing", "Regression", "Correlation", "Sampling", "Confidence Intervals", "Statistical Inference"],
+  { 
+    slug: "probability-statistics", 
+    title: "Probability & Statistics",
+    description: "Sample spaces, events, probability axioms, and conditional probability.",
+    topics: ["Probability Theory", "Distributions", "Bayes' Theorem", "Statistical Inference", "Hypothesis Testing", "Regression Analysis", "Information Theory", "Monte Carlo Methods", "Bayesian Statistics"],
     color: "purple"
+  },
+  { 
+    slug: "optimization", 
+    title: "Optimization",
+    description: "Batch, stochastic, and mini-batch gradient descent with convergence analysis.",
+    topics: ["Gradient Descent", "Convex Optimization", "Constrained Optimization", "Linear Programming", "Nonlinear Optimization", "Stochastic Optimization", "Evolutionary Algorithms", "Global Optimization", "Numerical Methods"],
+    color: "orange"
   }
 ];
 

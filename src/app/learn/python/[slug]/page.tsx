@@ -4,56 +4,35 @@ import PythonCategoryClient from "./PythonCategoryClient";
 
 type Params = { slug: string };
 
-// Python categories data
+// Python categories data - updated to match new structure
 const PYTHON_CATEGORIES = [
-  {
-    slug: "basics",
-    title: "Python Basics",
-    description: "Start your Python journey with syntax, variables, data types, and control structures.",
-    topics: ["Syntax & Variables", "Data Types", "Conditionals", "Loops", "Functions", "Exception Handling"],
+  { 
+    slug: "fundamentals", 
+    title: "Python Fundamentals",
+    description: "Master Python syntax, variable assignment, naming conventions, and basic programming concepts.",
+    topics: ["Syntax & Variables", "Data Types", "Control Flow", "Functions", "Exception Handling", "File I/O", "Modules & Packages", "Standard Library", "Best Practices"],
     color: "emerald"
   },
-  {
-    slug: "data-structures",
+  { 
+    slug: "data-structures", 
     title: "Data Structures",
-    description: "Master Python's built-in data structures and string manipulation techniques.",
-    topics: ["Lists & Tuples", "Dictionaries & Sets", "Strings & Methods"],
+    description: "List operations, methods, slicing, and when to use tuples vs lists.",
+    topics: ["Lists & Tuples", "Dictionaries & Sets", "Strings & Methods", "Collections Module", "Data Manipulation", "Comprehensions", "Iterators", "Generators", "Advanced Structures"],
     color: "blue"
   },
-  {
-    slug: "advanced",
-    title: "Advanced Python",
-    description: "Dive into object-oriented programming, decorators, and advanced Python concepts.",
-    topics: ["Classes & Objects", "Modules & Packages", "File I/O", "Decorators", "Generators", "Context Managers"],
+  { 
+    slug: "oop-advanced", 
+    title: "OOP & Advanced Python",
+    description: "Classes, objects, attributes, methods, and OOP principles in Python.",
+    topics: ["Classes & Objects", "Inheritance", "Polymorphism", "Decorators", "Context Managers", "Metaclasses", "Descriptors", "Design Patterns", "Async Programming"],
     color: "purple"
   },
-  {
-    slug: "frameworks",
-    title: "Web Frameworks",
-    description: "Build web applications and APIs with popular Python frameworks.",
-    topics: ["Django Framework", "Flask Framework", "FastAPI"],
+  { 
+    slug: "web-data-science", 
+    title: "Web & Data Science",
+    description: "Building web applications, routing, templates, and RESTful APIs with Flask.",
+    topics: ["Web Frameworks", "APIs & REST", "Database Integration", "Data Analysis", "Machine Learning", "Web Scraping", "Testing", "Deployment", "DevOps"],
     color: "orange"
-  },
-  {
-    slug: "databases",
-    title: "Databases",
-    description: "Connect Python to databases and manage data persistence.",
-    topics: ["SQLite & SQL", "PostgreSQL & MySQL", "MongoDB & NoSQL"],
-    color: "yellow"
-  },
-  {
-    slug: "testing",
-    title: "Testing",
-    description: "Write robust tests and ensure code quality with testing frameworks.",
-    topics: ["Unit Testing", "Pytest Framework", "Mocking & Test Doubles"],
-    color: "red"
-  },
-  {
-    slug: "ai-ml",
-    title: "AI & Machine Learning",
-    description: "Use Python for data science, machine learning, and AI applications.",
-    topics: ["NumPy Arrays", "Pandas DataFrames", "Data Visualization", "Scikit-learn", "TensorFlow & Keras"],
-    color: "indigo"
   }
 ];
 
@@ -66,7 +45,7 @@ const getFirstTopicContent = (categorySlug: string) => {
   
   // Sample content based on category
   const contentMap: { [key: string]: any } = {
-    "basics": {
+    "fundamentals": {
       title: "Syntax & Variables",
       content: `
 # Python Syntax & Variables
