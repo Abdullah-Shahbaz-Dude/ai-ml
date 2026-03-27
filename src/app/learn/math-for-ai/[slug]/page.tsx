@@ -1,31 +1,180 @@
 import { notFound } from "next/navigation";
-import { getLearnSectionTopics } from "@/lib/content/learn";
-import LearnTopicPage from "../../LearnTopicPage";
+import { Suspense } from "react";
+import MathCategoryClient from "./MathCategoryClient";
 
 type Params = { slug: string };
 
+// Math for AI categories data
+const MATH_CATEGORIES = [
+  {
+    slug: "calculus",
+    title: "Calculus",
+    description: "Master calculus concepts essential for machine learning optimization.",
+    topics: ["Derivatives", "Integrals", "Chain Rule", "Partial Derivatives", "Gradients", "Optimization", "Limits", "Continuity", "Applications of Derivatives", "Multivariable Calculus"],
+    color: "emerald"
+  },
+  {
+    slug: "linear-algebra",
+    title: "Linear Algebra",
+    description: "Learn linear algebra fundamentals for data science and machine learning.",
+    topics: ["Vectors", "Matrices", "Eigenvalues", "Eigenvectors", "Matrix Operations", "Linear Transformations", "Vector Spaces", "Determinants", "Singular Value Decomposition"],
+    color: "blue"
+  },
+  {
+    slug: "statistics",
+    title: "Statistics",
+    description: "Understand statistical concepts for data analysis and machine learning.",
+    topics: ["Probability", "Distributions", "Bayes Theorem", "Hypothesis Testing", "Regression", "Correlation", "Sampling", "Confidence Intervals", "Statistical Inference"],
+    color: "purple"
+  }
+];
+
+// Chapters data for each category
+const CHAPTERS_DATA = {
+  "calculus": [
+    {
+      title: "Limits and Continuity",
+      description: "Understanding the fundamental concept of limits and continuous functions in calculus.",
+      slug: "limits-continuity"
+    },
+    {
+      title: "Derivatives",
+      description: "Learn differentiation rules, applications, and geometric interpretation of derivatives.",
+      slug: "derivatives"
+    },
+    {
+      title: "Chain Rule",
+      description: "Master the chain rule for composite functions and its applications in machine learning.",
+      slug: "chain-rule"
+    },
+    {
+      title: "Partial Derivatives",
+      description: "Multivariable calculus: partial derivatives and their role in optimization.",
+      slug: "partial-derivatives"
+    },
+    {
+      title: "Gradients and Optimization",
+      description: "Gradient vectors, directional derivatives, and optimization techniques for AI.",
+      slug: "gradients-optimization"
+    },
+    {
+      title: "Integrals",
+      description: "Integration techniques and applications in probability and machine learning.",
+      slug: "integrals"
+    },
+    {
+      title: "Multivariable Calculus",
+      description: "Advanced calculus concepts for functions of multiple variables.",
+      slug: "multivariable-calculus"
+    }
+  ],
+  "linear-algebra": [
+    {
+      title: "Vectors and Vector Operations",
+      description: "Introduction to vectors, dot products, cross products, and vector spaces.",
+      slug: "vectors-operations"
+    },
+    {
+      title: "Matrices and Matrix Operations",
+      description: "Matrix arithmetic, multiplication, and properties essential for machine learning.",
+      slug: "matrices-operations"
+    },
+    {
+      title: "Linear Transformations",
+      description: "Understanding how matrices represent linear transformations and their applications.",
+      slug: "linear-transformations"
+    },
+    {
+      title: "Eigenvalues and Eigenvectors",
+      description: "Eigendecomposition and its crucial role in dimensionality reduction and PCA.",
+      slug: "eigenvalues-eigenvectors"
+    },
+    {
+      title: "Singular Value Decomposition",
+      description: "SVD and its applications in data compression and recommendation systems.",
+      slug: "svd"
+    },
+    {
+      title: "Determinants and Matrix Properties",
+      description: "Determinants, matrix rank, and invertibility in machine learning contexts.",
+      slug: "determinants-properties"
+    },
+    {
+      title: "Vector Spaces and Basis",
+      description: "Abstract vector spaces, linear independence, and basis vectors.",
+      slug: "vector-spaces-basis"
+    }
+  ],
+  "statistics": [
+    {
+      title: "Probability Fundamentals",
+      description: "Basic probability theory, conditional probability, and probability rules.",
+      slug: "probability-fundamentals"
+    },
+    {
+      title: "Probability Distributions",
+      description: "Common distributions: normal, binomial, Poisson, and their applications in ML.",
+      slug: "probability-distributions"
+    },
+    {
+      title: "Bayes' Theorem",
+      description: "Bayesian inference and its fundamental role in machine learning algorithms.",
+      slug: "bayes-theorem"
+    },
+    {
+      title: "Statistical Inference",
+      description: "Estimation, confidence intervals, and drawing conclusions from data.",
+      slug: "statistical-inference"
+    },
+    {
+      title: "Hypothesis Testing",
+      description: "Statistical tests, p-values, and significance testing in data science.",
+      slug: "hypothesis-testing"
+    },
+    {
+      title: "Regression Analysis",
+      description: "Linear and logistic regression: the foundation of predictive modeling.",
+      slug: "regression-analysis"
+    },
+    {
+      title: "Correlation and Causation",
+      description: "Understanding relationships between variables and causal inference.",
+      slug: "correlation-causation"
+    },
+    {
+      title: "Sampling and Experimental Design",
+      description: "Sampling methods and designing experiments for reliable statistical analysis.",
+      slug: "sampling-experimental-design"
+    }
+  ]
+};
+
 export function generateStaticParams() {
-  // Temporarily disable all math-for-ai routes to fix MDX build issue
-  return [];
+  return MATH_CATEGORIES.map((category) => ({
+    slug: category.slug,
+  }));
 }
 
-export default async function Page(props: { params: Promise<Params> }) {
-  const { slug } = await props.params;
+export default async function MathCategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   
-  // Temporarily disabled to avoid MDX processing
-  // const topics = getLearnSectionTopics("math-for-ai");
-  // const meta = topics.find((t) => t.slug === slug);
-  // if (!meta) notFound();
+  const category = MATH_CATEGORIES.find(c => c.slug === slug);
+  
+  if (!category) {
+    notFound();
+  }
 
-  // Temporarily disabled MDX import
-  // const MDX = await import(
-  //   `../../../../../content/learn/math-for-ai/${slug}.mdx`
-  // );
+  const chapters = CHAPTERS_DATA[slug as keyof typeof CHAPTERS_DATA] || [];
+
   return (
-    <div className="p-8 text-center">
-      <h1 className="text-2xl font-bold text-slate-900">Content Temporarily Unavailable</h1>
-      <p className="mt-4 text-slate-600">This section is being updated. Please check back soon.</p>
-    </div>
+    <Suspense fallback={<div>Loading...</div>}>
+      <MathCategoryClient 
+        category={category}
+        categories={MATH_CATEGORIES}
+        chapters={chapters}
+        currentSlug={slug}
+      />
+    </Suspense>
   );
 }
 

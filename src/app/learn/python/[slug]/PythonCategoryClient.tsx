@@ -125,7 +125,7 @@ export default function PythonCategoryClient({
   return (
     <div className="min-h-screen" style={{ marginTop: '0', paddingTop: '0' }}>
       {/* Add space for main nav */}
-      <div className="h-16 w-full"></div>
+      <div className="h-20 w-full"></div>
       
       {/* Python Categories Navigation - Full width, positioned directly below main nav */}
       <div 
@@ -133,7 +133,7 @@ export default function PythonCategoryClient({
           isScrolled ? 'shadow-sm' : ''
         }`} 
         style={{ 
-          top: hideMainNav ? '0px' : '64px', // 64px is typical main nav height
+          top: hideMainNav ? '0px' : '88px', // More spacing for main nav
           marginTop: '0', 
           paddingTop: '0',
           transition: 'top 0.3s ease-in-out'
@@ -184,8 +184,8 @@ export default function PythonCategoryClient({
       {contentsOpen && (
         <aside className="fixed left-0 w-48 bg-slate-50 border-r border-slate-200 p-3 shadow-sm z-30"
           style={{ 
-            top: hideMainNav ? '48px' : '112px',
-            height: hideMainNav ? 'calc(100vh - 48px)' : 'calc(100vh - 112px)'
+            top: hideMainNav ? '48px' : '136px',
+            height: hideMainNav ? 'calc(100vh - 48px)' : 'calc(100vh - 136px)'
           }}
         >
           <div className="mb-3">

@@ -155,9 +155,6 @@ export default function PythonPage() {
                     <p className="text-sm text-slate-600 mb-2">
                       {category.description}
                     </p>
-                    <p className="text-xs text-slate-500">
-                      {category.topics.length} topics
-                    </p>
                   </div>
                   <svg className="h-5 w-5 text-slate-400 hover:text-emerald-500 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
