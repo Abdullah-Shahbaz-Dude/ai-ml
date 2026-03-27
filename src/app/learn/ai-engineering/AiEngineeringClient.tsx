@@ -6,9 +6,9 @@ import { useMemo, useState } from "react";
 
 const CATEGORIES = [
   { 
-    slug: "mlops-production", 
-    label: "MLOps & Production",
-    topics: ["CI/CD for ML", "Model Versioning", "Experiment Tracking", "Model Registry", "Pipeline Orchestration", "Infrastructure as Code", "Containerization", "Kubernetes", "Model Serving"],
+    slug: "mlops-workflows", 
+    label: "MLOps & Workflows",
+    topics: ["CI/CD for ML", "Model Versioning", "Experiment Tracking", "Model Registry", "Pipeline Orchestration", "Infrastructure as Code", "Automated Testing", "Workflow Management", "Version Control"],
     chapters: [
       {
         title: "MLOps Fundamentals",
@@ -16,29 +16,29 @@ const CATEGORIES = [
         slug: "mlops-fundamentals"
       },
       {
-        title: "Model Versioning & Registry", 
-        description: "MLflow, DVC, and managing model artifacts, experiments, and metadata at scale.",
-        slug: "model-versioning-registry"
-      },
-      {
         title: "ML Pipeline Orchestration",
         description: "Kubeflow, Airflow, and building automated ML pipelines for training and inference.",
         slug: "ml-pipeline-orchestration"
       },
       {
-        title: "Containerization for ML",
-        description: "Docker, Kubernetes, and containerizing ML applications for scalable deployment.",
-        slug: "containerization-ml"
-      },
-      {
-        title: "Infrastructure as Code",
-        description: "Terraform, CloudFormation, and managing ML infrastructure with code.",
-        slug: "infrastructure-as-code"
-      },
-      {
         title: "Experiment Tracking & Management",
-        description: "Weights & Biases, Neptune, and systematic experiment management for ML projects.",
+        description: "MLflow, Weights & Biases, and systematic experiment management for ML projects.",
         slug: "experiment-tracking-management"
+      },
+      {
+        title: "Automated ML Testing",
+        description: "Unit testing for ML, data validation, model testing, and continuous integration practices.",
+        slug: "automated-ml-testing"
+      },
+      {
+        title: "Infrastructure as Code for ML",
+        description: "Terraform, CloudFormation, and managing ML infrastructure with version control.",
+        slug: "infrastructure-as-code-ml"
+      },
+      {
+        title: "ML Workflow Orchestration",
+        description: "Advanced workflow management, dependency handling, and complex ML pipeline design.",
+        slug: "ml-workflow-orchestration"
       },
       {
         title: "Model Serving Architecture",
@@ -187,12 +187,59 @@ const CATEGORIES = [
         slug: "cloud-native-ai-architecture"
       }
     ]
+  },
+  { 
+    slug: "production-systems", 
+    label: "Production Systems",
+    topics: ["Containerization", "Kubernetes", "Cloud Platforms", "Model Serving", "Auto-scaling", "Load Balancing", "Monitoring", "Security", "Performance"],
+    chapters: [
+      {
+        title: "Containerization for ML",
+        description: "Docker, Kubernetes, and containerizing ML applications for scalable deployment.",
+        slug: "containerization-ml"
+      },
+      {
+        title: "Cloud ML Platforms",
+        description: "AWS SageMaker, GCP Vertex AI, Azure ML, and building cloud-native ML solutions.",
+        slug: "cloud-ml-platforms"
+      },
+      {
+        title: "Model Serving & APIs",
+        description: "FastAPI, Flask, gRPC, and building production ML APIs with proper error handling.",
+        slug: "model-serving-apis"
+      },
+      {
+        title: "Advanced Deployment Strategies",
+        description: "Blue-green deployments, canary releases, A/B testing, and safe model rollout strategies.",
+        slug: "advanced-deployment-strategies"
+      },
+      {
+        title: "Container Orchestration for ML",
+        description: "Kubernetes operators, Helm charts, and orchestrating ML workloads at enterprise scale.",
+        slug: "container-orchestration-ml"
+      },
+      {
+        title: "Production Monitoring & Alerting",
+        description: "Prometheus, Grafana, and comprehensive monitoring for production ML systems.",
+        slug: "production-monitoring-alerting"
+      },
+      {
+        title: "High-Availability ML Systems",
+        description: "Redundancy, failover strategies, and building fault-tolerant ML infrastructure.",
+        slug: "high-availability-ml-systems"
+      },
+      {
+        title: "Enterprise ML Security",
+        description: "Authentication, authorization, encryption, and securing ML systems in enterprise environments.",
+        slug: "enterprise-ml-security"
+      }
+    ]
   }
 ] as const;
 
 export default function AiEngineeringClient() {
   const searchParams = useSearchParams();
-  const categoryParam = searchParams.get("category") ?? "mlops-production"; // Default to mlops-production
+  const categoryParam = searchParams.get("category") ?? "mlops-workflows"; // Default to mlops-workflows
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
 
   const toggleCategory = (slug: string) => {
@@ -219,8 +266,8 @@ export default function AiEngineeringClient() {
           AI Engineering
         </h1>
         <p className="max-w-2xl text-sm text-slate-600">
-          Turning models into products — serving, evaluation in production, monitoring, and cost/latency tradeoffs.
-          Master the engineering practices for building production-ready AI systems in 2026.
+          Complete AI Engineering: from MLOps workflows to production systems. Master deployment, scaling, 
+          monitoring, and architecture patterns for building enterprise-grade AI applications in 2026.
         </p>
       </header>
 

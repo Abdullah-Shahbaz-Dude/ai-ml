@@ -4,13 +4,13 @@ import AiEngineeringCategoryClient from "./AiEngineeringCategoryClient";
 
 type Params = { slug: string };
 
-// Define categories data
+// Define categories data - merged comprehensive AI Engineering
 const CATEGORIES = [
   { 
-    slug: "mlops-production", 
-    title: "MLOps & Production",
+    slug: "mlops-workflows", 
+    title: "MLOps & Workflows",
     description: "CI/CD for ML, model versioning, pipeline orchestration, and production workflows.",
-    topics: ["CI/CD for ML", "Model Versioning", "Experiment Tracking", "Model Registry", "Pipeline Orchestration", "Infrastructure as Code", "Containerization", "Kubernetes", "Model Serving"],
+    topics: ["CI/CD for ML", "Model Versioning", "Experiment Tracking", "Model Registry", "Pipeline Orchestration", "Infrastructure as Code", "Automated Testing", "Workflow Management", "Version Control"],
     color: "emerald",
     chapters: [
       {
@@ -53,7 +53,7 @@ const CATEGORIES = [
   { 
     slug: "deployment-scaling", 
     title: "Deployment & Scaling",
-    description: "Model serving, API design, load balancing, and scalable inference systems.",
+    description: "Model serving, API design, load balancing, and scaling ML applications.",
     topics: ["Model Serving", "API Design", "Load Balancing", "Auto-scaling", "Edge Deployment", "Batch Processing", "Real-time Inference", "Caching Strategies", "Performance Optimization"],
     color: "blue",
     chapters: [
