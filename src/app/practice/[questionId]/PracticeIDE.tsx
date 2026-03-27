@@ -395,7 +395,7 @@ export default function PracticeIDE({ question }: Props) {
                       return (
                         <div
                           key={i}
-                          className={`text-xs sm:text-sm font-mono break-words ${
+                          className={`text-xs sm:text-sm font-mono break-all ${
                             line.type === "stderr"
                               ? "text-red-400"
                               : line.type === "error"

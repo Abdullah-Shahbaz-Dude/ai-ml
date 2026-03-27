@@ -22,7 +22,6 @@ type Props = {
 export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category") ?? "";
-  const [searchQuery, setSearchQuery] = useState("");
   const [contentsOpen, setContentsOpen] = useState(false);
 
   const allItems: TopicItem[] = useMemo(() => {
@@ -39,7 +38,7 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
     return list;
   }, [topics, showMatrixDemo]);
 
-  const filteredByCategory = useMemo(() => {
+  const filteredItems = useMemo(() => {
     if (!categoryParam) return allItems;
     const cat = (t: TopicItem) => "category" in t.frontmatter && (t.frontmatter as { category?: string }).category;
     if (categoryParam === "linear-algebra") {
@@ -49,16 +48,6 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
     }
     return allItems.filter((t) => cat(t) === categoryParam);
   }, [allItems, categoryParam]);
-
-  const filteredItems = useMemo(() => {
-    if (!searchQuery.trim()) return filteredByCategory;
-    const q = searchQuery.trim().toLowerCase();
-    return filteredByCategory.filter(
-      (t) =>
-        t.frontmatter.title.toLowerCase().includes(q) ||
-        t.frontmatter.description.toLowerCase().includes(q)
-    );
-  }, [filteredByCategory, searchQuery]);
 
   return (
     <>
@@ -83,14 +72,6 @@ export default function MathForAiContent({ topics, showMatrixDemo }: Props) {
           })}
         </div>
         <div className="flex items-center gap-2">
-          <input
-            type="search"
-            placeholder="Search topics..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-            aria-label="Search topics"
-          />
           <button
             type="button"
             onClick={() => setContentsOpen((o) => !o)}
