@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import AiEngineeringCategoryClient from "./AiEngineeringCategoryClient";
 
 type Params = { slug: string };
@@ -211,11 +212,13 @@ export default async function Page(props: { params: Promise<Params> }) {
   if (!category) notFound();
 
   return (
-    <AiEngineeringCategoryClient
-      category={category}
-      categories={CATEGORIES}
-      chapters={category.chapters}
-      currentSlug={slug}
-    />
+    <Suspense fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}>
+      <AiEngineeringCategoryClient
+        category={category}
+        categories={CATEGORIES}
+        chapters={category.chapters}
+        currentSlug={slug}
+      />
+    </Suspense>
   );
 }

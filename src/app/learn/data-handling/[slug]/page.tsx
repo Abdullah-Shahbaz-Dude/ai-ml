@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import DataHandlingCategoryClient from "./DataHandlingCategoryClient";
 
 type Params = { slug: string };
@@ -201,11 +202,13 @@ export default async function Page(props: { params: Promise<Params> }) {
   if (!category) notFound();
 
   return (
-    <DataHandlingCategoryClient
-      category={category}
-      categories={CATEGORIES}
-      chapters={category.chapters}
-      currentSlug={slug}
-    />
+    <Suspense fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}>
+      <DataHandlingCategoryClient
+        category={category}
+        categories={CATEGORIES}
+        chapters={category.chapters}
+        currentSlug={slug}
+      />
+    </Suspense>
   );
 }
