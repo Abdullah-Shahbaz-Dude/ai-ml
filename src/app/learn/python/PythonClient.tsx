@@ -228,6 +228,7 @@ export default function PythonClient() {
               <Link
                 key={slug}
                 href={href}
+                scroll={false}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                   isActive
                     ? "bg-emerald-100 text-emerald-700 ring-1 ring-emerald-300"
@@ -243,17 +244,18 @@ export default function PythonClient() {
 
       <div className="relative flex gap-6">
         <aside
-          className="sticky top-4 w-64 shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-4"
+          className="sticky top-20 w-64 shrink-0 rounded-xl border border-slate-200 bg-slate-50 p-4 self-start max-h-[calc(100vh-6rem)] flex flex-col"
           aria-label="Categories list"
         >
           <p className="mb-3 text-[11px] font-medium uppercase tracking-wider text-slate-500">
             Python Categories
           </p>
-          <nav className="space-y-2">
+          <nav className="space-y-2 overflow-y-auto flex-1">
             {CATEGORIES.map((category) => (
               <div key={category.slug} className="space-y-1">
                 <Link
                   href={`/learn/python?category=${category.slug}`}
+                  scroll={false}
                   className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                     category.slug === categoryParam
                       ? 'bg-emerald-100 text-emerald-700'
@@ -270,6 +272,7 @@ export default function PythonClient() {
                         <Link
                           key={index}
                           href={`/learn/python?category=${category.slug}&topic=${encodeURIComponent(topic)}`}
+                          scroll={false}
                           className="block text-xs text-slate-500 hover:text-emerald-600 hover:font-medium transition-all duration-200"
                         >
                           • {topic}
