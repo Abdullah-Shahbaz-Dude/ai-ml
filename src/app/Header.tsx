@@ -17,68 +17,531 @@ const NAV_LINKS = [
 // Comprehensive search data - all content across the website
 const SEARCH_DATA = [
   // Python Fundamentals
-  { title: "Python Syntax & Variables", description: "Basic syntax, variables, comments, and Python fundamentals", category: "Python Basics", url: "/learn/python/python-syntax", keywords: ["python", "syntax", "variables", "basics", "fundamentals", "comments"] },
-  { title: "Data Types & Type Casting", description: "Numbers, strings, booleans, and type conversion in Python", category: "Python Basics", url: "/learn/python/data-types", keywords: ["data", "types", "casting", "numbers", "strings", "booleans", "conversion"] },
-  { title: "Conditionals", description: "If, elif, else statements and conditional logic", category: "Python Basics", url: "/learn/python/conditionals", keywords: ["conditionals", "if", "elif", "else", "logic", "statements"] },
-  { title: "Loops", description: "For loops, while loops, and loop control statements", category: "Python Basics", url: "/learn/python/loops", keywords: ["loops", "for", "while", "iteration", "control"] },
-  { title: "Functions", description: "Function definition, parameters, return values, and scope", category: "Python Basics", url: "/learn/python/functions", keywords: ["functions", "parameters", "return", "scope", "definition"] },
-  { title: "Exception Handling", description: "Try, except, finally blocks and error handling", category: "Python Basics", url: "/learn/python/exception-handling", keywords: ["exception", "handling", "try", "except", "finally", "error"] },
-  { title: "Lists & Tuples", description: "Working with ordered collections and their methods", category: "Python Data Structures", url: "/learn/python/lists-tuples", keywords: ["lists", "tuples", "collections", "ordered", "methods"] },
-  { title: "Dictionaries & Sets", description: "Key-value pairs and unique collections in Python", category: "Python Data Structures", url: "/learn/python/dictionaries-sets", keywords: ["dictionaries", "sets", "key", "value", "unique", "collections"] },
-  { title: "Strings & String Methods", description: "String manipulation, formatting, and regular expressions", category: "Python Data Structures", url: "/learn/python/strings", keywords: ["strings", "manipulation", "formatting", "regex", "expressions"] },
-  { title: "Classes & Objects", description: "Object-oriented programming, inheritance, and polymorphism", category: "Advanced Python", url: "/learn/python/oop-classes", keywords: ["classes", "objects", "oop", "inheritance", "polymorphism"] },
-  { title: "Modules & Packages", description: "Creating and importing modules, package management with pip", category: "Advanced Python", url: "/learn/python/modules-packages", keywords: ["modules", "packages", "import", "pip", "management"] },
-  { title: "File I/O", description: "Reading and writing files, working with different file formats", category: "Advanced Python", url: "/learn/python/file-io", keywords: ["file", "io", "reading", "writing", "formats"] },
-  { title: "Decorators", description: "Function decorators, class decorators, and advanced patterns", category: "Advanced Python", url: "/learn/python/decorators", keywords: ["decorators", "function", "class", "patterns", "advanced"] },
-  { title: "Generators & Iterators", description: "Creating custom iterators and memory-efficient generators", category: "Advanced Python", url: "/learn/python/generators-iterators", keywords: ["generators", "iterators", "custom", "memory", "efficient"] },
-  { title: "Context Managers", description: "With statements, custom context managers, and resource management", category: "Advanced Python", url: "/learn/python/context-managers", keywords: ["context", "managers", "with", "resource", "management"] },
-  { title: "Lambda & Higher-Order Functions", description: "Anonymous functions, map, filter, reduce, and functional programming", category: "Advanced Python", url: "/learn/python/lambda-functions", keywords: ["lambda", "anonymous", "map", "filter", "reduce", "functional"] },
-  { title: "Django Framework", description: "Web development with Django, models, views, and templates", category: "Python Frameworks", url: "/learn/python/django-basics", keywords: ["django", "web", "development", "models", "views", "templates"] },
-  { title: "Flask Framework", description: "Lightweight web framework for building APIs and web apps", category: "Python Frameworks", url: "/learn/python/flask-basics", keywords: ["flask", "lightweight", "web", "framework", "apis", "apps"] },
-  { title: "FastAPI", description: "Modern, fast web framework for building APIs with Python", category: "Python Frameworks", url: "/learn/python/fastapi", keywords: ["fastapi", "modern", "fast", "web", "framework", "apis"] },
-  { title: "SQLite & SQL Basics", description: "Database operations, SQL queries, and SQLite integration", category: "Python Databases", url: "/learn/python/sqlite-basics", keywords: ["sqlite", "sql", "database", "queries", "integration"] },
-  { title: "PostgreSQL & MySQL", description: "Working with relational databases and ORMs", category: "Python Databases", url: "/learn/python/postgresql-mysql", keywords: ["postgresql", "mysql", "relational", "databases", "orm"] },
-  { title: "MongoDB & NoSQL", description: "Document databases and NoSQL operations with Python", category: "Python Databases", url: "/learn/python/mongodb", keywords: ["mongodb", "nosql", "document", "databases", "operations"] },
-  { title: "Unit Testing", description: "Writing tests with unittest, assertions, and test organization", category: "Python Testing", url: "/learn/python/unittest", keywords: ["unit", "testing", "unittest", "assertions", "organization"] },
-  { title: "Pytest Framework", description: "Advanced testing with pytest, fixtures, and test automation", category: "Python Testing", url: "/learn/python/pytest", keywords: ["pytest", "testing", "fixtures", "automation", "advanced"] },
-  { title: "Mocking & Test Doubles", description: "Mock objects, patching, and testing external dependencies", category: "Python Testing", url: "/learn/python/mocking-testing", keywords: ["mocking", "test", "doubles", "mock", "patching", "dependencies"] },
-  { title: "NumPy Arrays", description: "Numerical computing, array operations, and mathematical functions", category: "AI & ML", url: "/learn/python/numpy-arrays", keywords: ["numpy", "arrays", "numerical", "computing", "mathematical", "functions"] },
-  { title: "Pandas DataFrames", description: "Data manipulation, analysis, and cleaning with pandas", category: "AI & ML", url: "/learn/python/pandas-dataframes", keywords: ["pandas", "dataframes", "data", "manipulation", "analysis", "cleaning"] },
-  { title: "Data Visualization", description: "Creating plots and charts with matplotlib and seaborn", category: "AI & ML", url: "/learn/python/matplotlib-seaborn", keywords: ["visualization", "plots", "charts", "matplotlib", "seaborn"] },
-  { title: "Scikit-learn", description: "Machine learning algorithms and model building", category: "AI & ML", url: "/learn/python/scikit-learn", keywords: ["scikit", "learn", "machine", "learning", "algorithms", "models"] },
-  { title: "TensorFlow & Keras", description: "Deep learning frameworks for neural networks", category: "AI & ML", url: "/learn/python/tensorflow-keras", keywords: ["tensorflow", "keras", "deep", "learning", "neural", "networks"] },
-  { title: "Jupyter Notebooks", description: "Interactive development environment for data science", category: "AI & ML", url: "/learn/python/jupyter-notebooks", keywords: ["jupyter", "notebooks", "interactive", "development", "data", "science"] },
+  {
+    title: "Python Syntax & Variables",
+    description: "Basic syntax, variables, comments, and Python fundamentals",
+    category: "Python Basics",
+    url: "/learn/python/python-syntax",
+    keywords: [
+      "python",
+      "syntax",
+      "variables",
+      "basics",
+      "fundamentals",
+      "comments",
+    ],
+  },
+  {
+    title: "Data Types & Type Casting",
+    description: "Numbers, strings, booleans, and type conversion in Python",
+    category: "Python Basics",
+    url: "/learn/python/data-types",
+    keywords: [
+      "data",
+      "types",
+      "casting",
+      "numbers",
+      "strings",
+      "booleans",
+      "conversion",
+    ],
+  },
+  {
+    title: "Conditionals",
+    description: "If, elif, else statements and conditional logic",
+    category: "Python Basics",
+    url: "/learn/python/conditionals",
+    keywords: ["conditionals", "if", "elif", "else", "logic", "statements"],
+  },
+  {
+    title: "Loops",
+    description: "For loops, while loops, and loop control statements",
+    category: "Python Basics",
+    url: "/learn/python/loops",
+    keywords: ["loops", "for", "while", "iteration", "control"],
+  },
+  {
+    title: "Functions",
+    description: "Function definition, parameters, return values, and scope",
+    category: "Python Basics",
+    url: "/learn/python/functions",
+    keywords: ["functions", "parameters", "return", "scope", "definition"],
+  },
+  {
+    title: "Exception Handling",
+    description: "Try, except, finally blocks and error handling",
+    category: "Python Basics",
+    url: "/learn/python/exception-handling",
+    keywords: ["exception", "handling", "try", "except", "finally", "error"],
+  },
+  {
+    title: "Lists & Tuples",
+    description: "Working with ordered collections and their methods",
+    category: "Python Data Structures",
+    url: "/learn/python/lists-tuples",
+    keywords: ["lists", "tuples", "collections", "ordered", "methods"],
+  },
+  {
+    title: "Dictionaries & Sets",
+    description: "Key-value pairs and unique collections in Python",
+    category: "Python Data Structures",
+    url: "/learn/python/dictionaries-sets",
+    keywords: ["dictionaries", "sets", "key", "value", "unique", "collections"],
+  },
+  {
+    title: "Strings & String Methods",
+    description: "String manipulation, formatting, and regular expressions",
+    category: "Python Data Structures",
+    url: "/learn/python/strings",
+    keywords: ["strings", "manipulation", "formatting", "regex", "expressions"],
+  },
+  {
+    title: "Classes & Objects",
+    description: "Object-oriented programming, inheritance, and polymorphism",
+    category: "Advanced Python",
+    url: "/learn/python/oop-classes",
+    keywords: ["classes", "objects", "oop", "inheritance", "polymorphism"],
+  },
+  {
+    title: "Modules & Packages",
+    description: "Creating and importing modules, package management with pip",
+    category: "Advanced Python",
+    url: "/learn/python/modules-packages",
+    keywords: ["modules", "packages", "import", "pip", "management"],
+  },
+  {
+    title: "File I/O",
+    description:
+      "Reading and writing files, working with different file formats",
+    category: "Advanced Python",
+    url: "/learn/python/file-io",
+    keywords: ["file", "io", "reading", "writing", "formats"],
+  },
+  {
+    title: "Decorators",
+    description: "Function decorators, class decorators, and advanced patterns",
+    category: "Advanced Python",
+    url: "/learn/python/decorators",
+    keywords: ["decorators", "function", "class", "patterns", "advanced"],
+  },
+  {
+    title: "Generators & Iterators",
+    description: "Creating custom iterators and memory-efficient generators",
+    category: "Advanced Python",
+    url: "/learn/python/generators-iterators",
+    keywords: ["generators", "iterators", "custom", "memory", "efficient"],
+  },
+  {
+    title: "Context Managers",
+    description:
+      "With statements, custom context managers, and resource management",
+    category: "Advanced Python",
+    url: "/learn/python/context-managers",
+    keywords: ["context", "managers", "with", "resource", "management"],
+  },
+  {
+    title: "Lambda & Higher-Order Functions",
+    description:
+      "Anonymous functions, map, filter, reduce, and functional programming",
+    category: "Advanced Python",
+    url: "/learn/python/lambda-functions",
+    keywords: ["lambda", "anonymous", "map", "filter", "reduce", "functional"],
+  },
+  {
+    title: "Django Framework",
+    description: "Web development with Django, models, views, and templates",
+    category: "Python Frameworks",
+    url: "/learn/python/django-basics",
+    keywords: ["django", "web", "development", "models", "views", "templates"],
+  },
+  {
+    title: "Flask Framework",
+    description: "Lightweight web framework for building APIs and web apps",
+    category: "Python Frameworks",
+    url: "/learn/python/flask-basics",
+    keywords: ["flask", "lightweight", "web", "framework", "apis", "apps"],
+  },
+  {
+    title: "FastAPI",
+    description: "Modern, fast web framework for building APIs with Python",
+    category: "Python Frameworks",
+    url: "/learn/python/fastapi",
+    keywords: ["fastapi", "modern", "fast", "web", "framework", "apis"],
+  },
+  {
+    title: "SQLite & SQL Basics",
+    description: "Database operations, SQL queries, and SQLite integration",
+    category: "Python Databases",
+    url: "/learn/python/sqlite-basics",
+    keywords: ["sqlite", "sql", "database", "queries", "integration"],
+  },
+  {
+    title: "PostgreSQL & MySQL",
+    description: "Working with relational databases and ORMs",
+    category: "Python Databases",
+    url: "/learn/python/postgresql-mysql",
+    keywords: ["postgresql", "mysql", "relational", "databases", "orm"],
+  },
+  {
+    title: "MongoDB & NoSQL",
+    description: "Document databases and NoSQL operations with Python",
+    category: "Python Databases",
+    url: "/learn/python/mongodb",
+    keywords: ["mongodb", "nosql", "document", "databases", "operations"],
+  },
+  {
+    title: "Unit Testing",
+    description:
+      "Writing tests with unittest, assertions, and test organization",
+    category: "Python Testing",
+    url: "/learn/python/unittest",
+    keywords: ["unit", "testing", "unittest", "assertions", "organization"],
+  },
+  {
+    title: "Pytest Framework",
+    description: "Advanced testing with pytest, fixtures, and test automation",
+    category: "Python Testing",
+    url: "/learn/python/pytest",
+    keywords: ["pytest", "testing", "fixtures", "automation", "advanced"],
+  },
+  {
+    title: "Mocking & Test Doubles",
+    description: "Mock objects, patching, and testing external dependencies",
+    category: "Python Testing",
+    url: "/learn/python/mocking-testing",
+    keywords: [
+      "mocking",
+      "test",
+      "doubles",
+      "mock",
+      "patching",
+      "dependencies",
+    ],
+  },
+  {
+    title: "NumPy Arrays",
+    description:
+      "Numerical computing, array operations, and mathematical functions",
+    category: "AI & ML",
+    url: "/learn/python/numpy-arrays",
+    keywords: [
+      "numpy",
+      "arrays",
+      "numerical",
+      "computing",
+      "mathematical",
+      "functions",
+    ],
+  },
+  {
+    title: "Pandas DataFrames",
+    description: "Data manipulation, analysis, and cleaning with pandas",
+    category: "AI & ML",
+    url: "/learn/python/pandas-dataframes",
+    keywords: [
+      "pandas",
+      "dataframes",
+      "data",
+      "manipulation",
+      "analysis",
+      "cleaning",
+    ],
+  },
+  {
+    title: "Data Visualization",
+    description: "Creating plots and charts with matplotlib and seaborn",
+    category: "AI & ML",
+    url: "/learn/python/matplotlib-seaborn",
+    keywords: ["visualization", "plots", "charts", "matplotlib", "seaborn"],
+  },
+  {
+    title: "Scikit-learn",
+    description: "Machine learning algorithms and model building",
+    category: "AI & ML",
+    url: "/learn/python/scikit-learn",
+    keywords: [
+      "scikit",
+      "learn",
+      "machine",
+      "learning",
+      "algorithms",
+      "models",
+    ],
+  },
+  {
+    title: "TensorFlow & Keras",
+    description: "Deep learning frameworks for neural networks",
+    category: "AI & ML",
+    url: "/learn/python/tensorflow-keras",
+    keywords: ["tensorflow", "keras", "deep", "learning", "neural", "networks"],
+  },
+  {
+    title: "Jupyter Notebooks",
+    description: "Interactive development environment for data science",
+    category: "AI & ML",
+    url: "/learn/python/jupyter-notebooks",
+    keywords: [
+      "jupyter",
+      "notebooks",
+      "interactive",
+      "development",
+      "data",
+      "science",
+    ],
+  },
 
   // AI Specializations
-  { title: "Computer Vision Basics", description: "Introduction to image processing, pixel manipulation, and basic computer vision concepts", category: "Computer Vision", url: "/learn/ai-specializations/computer-vision-basics", keywords: ["computer", "vision", "image", "processing", "pixel", "manipulation"] },
-  { title: "CNN Architectures", description: "Convolutional Neural Networks: LeNet, AlexNet, VGG, ResNet, and modern architectures", category: "Computer Vision", url: "/learn/ai-specializations/cnn-architectures", keywords: ["cnn", "convolutional", "neural", "networks", "lenet", "alexnet", "vgg", "resnet"] },
-  { title: "Object Detection", description: "YOLO, R-CNN, and modern object detection algorithms for real-world applications", category: "Computer Vision", url: "/learn/ai-specializations/object-detection", keywords: ["object", "detection", "yolo", "rcnn", "algorithms", "applications"] },
-  { title: "NLP Fundamentals", description: "Text preprocessing, tokenization, and basic natural language processing concepts", category: "Natural Language Processing", url: "/learn/ai-specializations/nlp-fundamentals", keywords: ["nlp", "text", "preprocessing", "tokenization", "natural", "language"] },
-  { title: "Transformers & Attention", description: "Understanding attention mechanisms, transformer architecture, and BERT/GPT models", category: "Natural Language Processing", url: "/learn/ai-specializations/transformers-attention", keywords: ["transformers", "attention", "mechanisms", "bert", "gpt", "models"] },
-  { title: "Sentiment Analysis", description: "Building sentiment classifiers and understanding text emotion detection", category: "Natural Language Processing", url: "/learn/ai-specializations/sentiment-analysis", keywords: ["sentiment", "analysis", "classifiers", "emotion", "detection", "text"] },
+  {
+    title: "Computer Vision Basics",
+    description:
+      "Introduction to image processing, pixel manipulation, and basic computer vision concepts",
+    category: "Computer Vision",
+    url: "/learn/ai-specializations/computer-vision-basics",
+    keywords: [
+      "computer",
+      "vision",
+      "image",
+      "processing",
+      "pixel",
+      "manipulation",
+    ],
+  },
+  {
+    title: "CNN Architectures",
+    description:
+      "Convolutional Neural Networks: LeNet, AlexNet, VGG, ResNet, and modern architectures",
+    category: "Computer Vision",
+    url: "/learn/ai-specializations/cnn-architectures",
+    keywords: [
+      "cnn",
+      "convolutional",
+      "neural",
+      "networks",
+      "lenet",
+      "alexnet",
+      "vgg",
+      "resnet",
+    ],
+  },
+  {
+    title: "Object Detection",
+    description:
+      "YOLO, R-CNN, and modern object detection algorithms for real-world applications",
+    category: "Computer Vision",
+    url: "/learn/ai-specializations/object-detection",
+    keywords: [
+      "object",
+      "detection",
+      "yolo",
+      "rcnn",
+      "algorithms",
+      "applications",
+    ],
+  },
+  {
+    title: "NLP Fundamentals",
+    description:
+      "Text preprocessing, tokenization, and basic natural language processing concepts",
+    category: "Natural Language Processing",
+    url: "/learn/ai-specializations/nlp-fundamentals",
+    keywords: [
+      "nlp",
+      "text",
+      "preprocessing",
+      "tokenization",
+      "natural",
+      "language",
+    ],
+  },
+  {
+    title: "Transformers & Attention",
+    description:
+      "Understanding attention mechanisms, transformer architecture, and BERT/GPT models",
+    category: "Natural Language Processing",
+    url: "/learn/ai-specializations/transformers-attention",
+    keywords: [
+      "transformers",
+      "attention",
+      "mechanisms",
+      "bert",
+      "gpt",
+      "models",
+    ],
+  },
+  {
+    title: "Sentiment Analysis",
+    description:
+      "Building sentiment classifiers and understanding text emotion detection",
+    category: "Natural Language Processing",
+    url: "/learn/ai-specializations/sentiment-analysis",
+    keywords: [
+      "sentiment",
+      "analysis",
+      "classifiers",
+      "emotion",
+      "detection",
+      "text",
+    ],
+  },
 
   // Math for AI
-  { title: "Dot Product", description: "Geometric intuition for the dot product and its role in similarity and projections", category: "Math for AI", url: "/learn/math-for-ai/dot-product", keywords: ["dot", "product", "geometric", "intuition", "similarity", "projections"] },
-  { title: "Gradients", description: "Direction of steepest ascent and why gradient descent works", category: "Math for AI", url: "/learn/math-for-ai/gradients", keywords: ["gradients", "steepest", "ascent", "gradient", "descent", "optimization"] },
-  { title: "Probability Basics", description: "Sample spaces, random variables, and distributions used in ML", category: "Math for AI", url: "/learn/math-for-ai/probability-basics", keywords: ["probability", "sample", "spaces", "random", "variables", "distributions"] },
-  { title: "Vectors", description: "Geometric intuition for vectors as points and arrows in space", category: "Math for AI", url: "/learn/math-for-ai/vectors", keywords: ["vectors", "geometric", "intuition", "points", "arrows", "space"] },
+  {
+    title: "Dot Product",
+    description:
+      "Geometric intuition for the dot product and its role in similarity and projections",
+    category: "Math for AI",
+    url: "/learn/math-for-ai/dot-product",
+    keywords: [
+      "dot",
+      "product",
+      "geometric",
+      "intuition",
+      "similarity",
+      "projections",
+    ],
+  },
+  {
+    title: "Gradients",
+    description: "Direction of steepest ascent and why gradient descent works",
+    category: "Math for AI",
+    url: "/learn/math-for-ai/gradients",
+    keywords: [
+      "gradients",
+      "steepest",
+      "ascent",
+      "gradient",
+      "descent",
+      "optimization",
+    ],
+  },
+  {
+    title: "Probability Basics",
+    description:
+      "Sample spaces, random variables, and distributions used in ML",
+    category: "Math for AI",
+    url: "/learn/math-for-ai/probability-basics",
+    keywords: [
+      "probability",
+      "sample",
+      "spaces",
+      "random",
+      "variables",
+      "distributions",
+    ],
+  },
+  {
+    title: "Vectors",
+    description:
+      "Geometric intuition for vectors as points and arrows in space",
+    category: "Math for AI",
+    url: "/learn/math-for-ai/vectors",
+    keywords: [
+      "vectors",
+      "geometric",
+      "intuition",
+      "points",
+      "arrows",
+      "space",
+    ],
+  },
 
   // Practice Questions
-  { title: "Implement Dot Product", description: "Write a function to calculate the dot product of two vectors", category: "Practice", url: "/practice/dot-product", keywords: ["implement", "dot", "product", "vectors", "calculate", "function"] },
-  { title: "Matrix Multiplication", description: "Implement matrix multiplication algorithm", category: "Practice", url: "/practice/matrix-multiplication", keywords: ["matrix", "multiplication", "algorithm", "implement"] },
-  { title: "Linear Regression", description: "Build a simple linear regression model from scratch", category: "Practice", url: "/practice/linear-regression", keywords: ["linear", "regression", "model", "scratch", "build"] },
-  { title: "Binary Search", description: "Implement binary search algorithm", category: "Practice", url: "/practice/binary-search", keywords: ["binary", "search", "algorithm", "implement"] },
-  { title: "Sorting Algorithms", description: "Implement various sorting algorithms", category: "Practice", url: "/practice/sorting", keywords: ["sorting", "algorithms", "implement", "various"] },
+  {
+    title: "Implement Dot Product",
+    description: "Write a function to calculate the dot product of two vectors",
+    category: "Practice",
+    url: "/practice/dot-product",
+    keywords: [
+      "implement",
+      "dot",
+      "product",
+      "vectors",
+      "calculate",
+      "function",
+    ],
+  },
+  {
+    title: "Matrix Multiplication",
+    description: "Implement matrix multiplication algorithm",
+    category: "Practice",
+    url: "/practice/matrix-multiplication",
+    keywords: ["matrix", "multiplication", "algorithm", "implement"],
+  },
+  {
+    title: "Linear Regression",
+    description: "Build a simple linear regression model from scratch",
+    category: "Practice",
+    url: "/practice/linear-regression",
+    keywords: ["linear", "regression", "model", "scratch", "build"],
+  },
+  {
+    title: "Binary Search",
+    description: "Implement binary search algorithm",
+    category: "Practice",
+    url: "/practice/binary-search",
+    keywords: ["binary", "search", "algorithm", "implement"],
+  },
+  {
+    title: "Sorting Algorithms",
+    description: "Implement various sorting algorithms",
+    category: "Practice",
+    url: "/practice/sorting",
+    keywords: ["sorting", "algorithms", "implement", "various"],
+  },
 
   // Blog Posts (example)
-  { title: "Getting Started with AI", description: "A beginner's guide to artificial intelligence", category: "Blog", url: "/blog/getting-started-ai", keywords: ["getting", "started", "ai", "artificial", "intelligence", "beginner", "guide"] },
-  { title: "Python vs JavaScript", description: "Comparing two popular programming languages", category: "Blog", url: "/blog/python-vs-javascript", keywords: ["python", "javascript", "comparing", "programming", "languages"] },
-  { title: "Machine Learning Trends", description: "Latest trends in machine learning and AI", category: "Blog", url: "/blog/ml-trends", keywords: ["machine", "learning", "trends", "latest", "ai"] },
+  {
+    title: "Getting Started with AI",
+    description: "A beginner's guide to artificial intelligence",
+    category: "Blog",
+    url: "/blog/getting-started-ai",
+    keywords: [
+      "getting",
+      "started",
+      "ai",
+      "artificial",
+      "intelligence",
+      "beginner",
+      "guide",
+    ],
+  },
+  {
+    title: "Python vs JavaScript",
+    description: "Comparing two popular programming languages",
+    category: "Blog",
+    url: "/blog/python-vs-javascript",
+    keywords: ["python", "javascript", "comparing", "programming", "languages"],
+  },
+  {
+    title: "Machine Learning Trends",
+    description: "Latest trends in machine learning and AI",
+    category: "Blog",
+    url: "/blog/ml-trends",
+    keywords: ["machine", "learning", "trends", "latest", "ai"],
+  },
 
   // Projects (example)
-  { title: "Chatbot Project", description: "Build an AI-powered chatbot", category: "Projects", url: "/projects/chatbot", keywords: ["chatbot", "project", "ai", "powered", "build"] },
-  { title: "Image Classifier", description: "Create an image classification model", category: "Projects", url: "/projects/image-classifier", keywords: ["image", "classifier", "classification", "model", "create"] },
-  { title: "Recommendation System", description: "Build a movie recommendation system", category: "Projects", url: "/projects/recommendation-system", keywords: ["recommendation", "system", "movie", "build"] },
+  {
+    title: "Chatbot Project",
+    description: "Build an AI-powered chatbot",
+    category: "Projects",
+    url: "/projects/chatbot",
+    keywords: ["chatbot", "project", "ai", "powered", "build"],
+  },
+  {
+    title: "Image Classifier",
+    description: "Create an image classification model",
+    category: "Projects",
+    url: "/projects/image-classifier",
+    keywords: ["image", "classifier", "classification", "model", "create"],
+  },
+  {
+    title: "Recommendation System",
+    description: "Build a movie recommendation system",
+    category: "Projects",
+    url: "/projects/recommendation-system",
+    keywords: ["recommendation", "system", "movie", "build"],
+  },
 ];
 
 export default function Header() {
@@ -91,48 +554,58 @@ export default function Header() {
   const searchResults = searchQuery.trim()
     ? SEARCH_DATA.filter((item) => {
         const query = searchQuery.toLowerCase().trim();
-        
+
         // Search in title (highest priority)
         if (item.title.toLowerCase().includes(query)) return true;
-        
+
         // Search in description
         if (item.description.toLowerCase().includes(query)) return true;
-        
+
         // Search in category
         if (item.category.toLowerCase().includes(query)) return true;
-        
+
         // Search in keywords array
-        if (item.keywords.some(keyword => keyword.toLowerCase().includes(query))) return true;
-        
+        if (
+          item.keywords.some((keyword) => keyword.toLowerCase().includes(query))
+        )
+          return true;
+
         // Search for partial matches in any word
-        const searchWords = query.split(' ').filter(word => word.length > 0);
-        return searchWords.some(searchWord => {
-          return item.title.toLowerCase().includes(searchWord) ||
-                 item.description.toLowerCase().includes(searchWord) ||
-                 item.category.toLowerCase().includes(searchWord) ||
-                 item.keywords.some(keyword => keyword.toLowerCase().includes(searchWord));
+        const searchWords = query.split(" ").filter((word) => word.length > 0);
+        return searchWords.some((searchWord) => {
+          return (
+            item.title.toLowerCase().includes(searchWord) ||
+            item.description.toLowerCase().includes(searchWord) ||
+            item.category.toLowerCase().includes(searchWord) ||
+            item.keywords.some((keyword) =>
+              keyword.toLowerCase().includes(searchWord),
+            )
+          );
         });
       })
-      .sort((a, b) => {
-        // Sort by relevance: exact title matches first, then partial matches
-        const query = searchQuery.toLowerCase().trim();
-        const aTitle = a.title.toLowerCase();
-        const bTitle = b.title.toLowerCase();
-        
-        if (aTitle.includes(query) && !bTitle.includes(query)) return -1;
-        if (!aTitle.includes(query) && bTitle.includes(query)) return 1;
-        if (aTitle.startsWith(query) && !bTitle.startsWith(query)) return -1;
-        if (!aTitle.startsWith(query) && bTitle.startsWith(query)) return 1;
-        
-        return 0;
-      })
-      .slice(0, 8) // Show more results
+        .sort((a, b) => {
+          // Sort by relevance: exact title matches first, then partial matches
+          const query = searchQuery.toLowerCase().trim();
+          const aTitle = a.title.toLowerCase();
+          const bTitle = b.title.toLowerCase();
+
+          if (aTitle.includes(query) && !bTitle.includes(query)) return -1;
+          if (!aTitle.includes(query) && bTitle.includes(query)) return 1;
+          if (aTitle.startsWith(query) && !bTitle.startsWith(query)) return -1;
+          if (!aTitle.startsWith(query) && bTitle.startsWith(query)) return 1;
+
+          return 0;
+        })
+        .slice(0, 8) // Show more results
     : [];
 
   // Close search on outside click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+      if (
+        searchRef.current &&
+        !searchRef.current.contains(event.target as Node)
+      ) {
         setSearchOpen(false);
       }
     };
@@ -159,12 +632,12 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:py-5">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-semibold tracking-tight text-slate-800 shadow-sm shadow-slate-200/60"
+          className="flex shrink-0 items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold tracking-tight text-slate-800 shadow-sm shadow-slate-200/60"
         >
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-linear-to-tr from-emerald-500 via-emerald-600 to-teal-600 text-[11px] font-bold text-white">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-linear-to-tr from-emerald-500 via-emerald-600 to-teal-600 text-sm font-bold text-white">
             λ
           </span>
           <span className="hidden sm:inline">First Principles AI</span>
@@ -177,13 +650,23 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="w-full flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-500 hover:border-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-500 hover:border-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
             >
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <svg
+                className="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
               </svg>
               <span className="flex-1 text-left">Search everything...</span>
-              <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 text-xs text-slate-500">
+              <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2 py-1 text-sm text-slate-500">
                 <span>⌘</span>K
               </kbd>
             </button>
@@ -196,7 +679,7 @@ export default function Header() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search everything..."
-                  className="w-full rounded-lg border border-emerald-500 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="w-full rounded-lg border border-emerald-500 bg-white px-4 py-2.5 text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   autoFocus
                 />
               </div>
@@ -208,14 +691,19 @@ export default function Header() {
             <div className="absolute top-full left-0 right-0 mt-1 max-h-96 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg z-50">
               {searchQuery.trim() === "" ? (
                 <div className="p-4 text-center text-sm text-slate-500">
-                  <div className="mb-2">🔍 Start typing to search across all content...</div>
+                  <div className="mb-2">
+                    🔍 Start typing to search across all content...
+                  </div>
                   <div className="text-xs text-slate-400">
-                    Search works across titles, descriptions, categories, and keywords
+                    Search works across titles, descriptions, categories, and
+                    keywords
                   </div>
                 </div>
               ) : searchResults.length === 0 ? (
                 <div className="p-4 text-center text-sm text-slate-500">
-                  <div className="mb-2">No results found for "{searchQuery}"</div>
+                  <div className="mb-2">
+                    No results found for "{searchQuery}"
+                  </div>
                   <div className="text-xs text-slate-400">
                     Try different keywords or check spelling
                   </div>
@@ -223,7 +711,8 @@ export default function Header() {
               ) : (
                 <div className="py-2">
                   <div className="px-4 py-2 text-xs text-slate-400 border-b border-slate-100">
-                    {searchResults.length} result{searchResults.length !== 1 ? 's' : ''} found
+                    {searchResults.length} result
+                    {searchResults.length !== 1 ? "s" : ""} found
                   </div>
                   {searchResults.map((result, index) => (
                     <Link
@@ -248,22 +737,38 @@ export default function Header() {
                               {result.category}
                             </span>
                             <span className="text-xs text-slate-400">
-                              {result.url.includes('/learn/') ? '📚 Learn' : 
-                               result.url.includes('/practice/') ? '💻 Practice' :
-                               result.url.includes('/blog/') ? '📝 Blog' :
-                               result.url.includes('/projects/') ? '🚀 Projects' : '📄'}
+                              {result.url.includes("/learn/")
+                                ? "📚 Learn"
+                                : result.url.includes("/practice/")
+                                  ? "💻 Practice"
+                                  : result.url.includes("/blog/")
+                                    ? "📝 Blog"
+                                    : result.url.includes("/projects/")
+                                      ? "🚀 Projects"
+                                      : "📄"}
                             </span>
                           </div>
                         </div>
-                        <svg className="h-4 w-4 text-slate-400 shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                        <svg
+                          className="h-4 w-4 text-slate-400 shrink-0 mt-1"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={2}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M9 5l7 7-7 7"
+                          />
                         </svg>
                       </div>
                     </Link>
                   ))}
                   {searchResults.length >= 8 && (
                     <div className="px-4 py-2 text-xs text-slate-400 text-center border-t border-slate-100">
-                      Showing top 8 results. Try more specific keywords for better results.
+                      Showing top 8 results. Try more specific keywords for
+                      better results.
                     </div>
                   )}
                 </div>
@@ -274,7 +779,7 @@ export default function Header() {
 
         {/* Desktop nav: visible from md up */}
         <nav
-          className="hidden flex-1 items-center justify-end gap-4 text-[11px] font-medium text-slate-600 md:flex md:gap-5 lg:gap-6"
+          className="hidden flex-1 items-center justify-end gap-4 text-sm font-medium text-slate-600 md:flex md:gap-5 lg:gap-6"
           aria-label="Main navigation"
         >
           {NAV_LINKS.map(({ href, label }) => (
@@ -292,17 +797,37 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 md:hidden"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 md:hidden"
           aria-expanded={menuOpen}
           aria-label="Toggle menu"
         >
           {menuOpen ? (
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            <svg
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           ) : (
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            <svg
+              className="h-6 w-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={2}
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
             </svg>
           )}
         </button>
@@ -320,7 +845,7 @@ export default function Header() {
                 <Link
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
+                  className="block rounded-lg px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
                 >
                   {label}
                 </Link>
