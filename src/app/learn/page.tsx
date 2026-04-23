@@ -89,7 +89,7 @@ export default function LearnPage() {
 
         {/* 7. AI Engineering & Production */}
         <Link
-          href="/learn/ai-engineering-production"
+          href="/learn/ai-engineering"
           className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-base text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
         >
           <h2 className="mb-1 text-base font-semibold text-slate-900">

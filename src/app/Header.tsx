@@ -445,6 +445,34 @@ const SEARCH_DATA = [
     ],
   },
 
+  // AI Engineering & Production
+  {
+    title: "YAML: The Language of Configuration",
+    description:
+      "YAML essentials, syntax patterns, and where it shows up in real-world engineering (CI/CD, Docker Compose, Kubernetes).",
+    category: "AI Engineering & Production",
+    url: "/learn/ai-engineering/yaml",
+    keywords: [
+      "yaml",
+      "yml",
+      "configuration",
+      "config",
+      "devops",
+      "ci",
+      "cd",
+      "ci/cd",
+      "github actions",
+      "gitlab",
+      "docker compose",
+      "kubernetes",
+      "k8s",
+      "openapi",
+      "swagger",
+      "ansible",
+      "cloudformation",
+    ],
+  },
+
   // Practice Questions
   {
     title: "Implement Dot Product",

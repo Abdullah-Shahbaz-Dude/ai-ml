@@ -25,32 +25,34 @@ interface Props {
   currentSlug: string;
 }
 
-export default function MathCategoryClient({ 
-  category, 
-  categories, 
+export default function MathCategoryClient({
+  category,
+  categories,
   chapters,
-  currentSlug 
+  currentSlug,
 }: Props) {
   const searchParams = useSearchParams();
-  const topicParam = searchParams.get('topic');
-  
+  const topicParam = searchParams.get("topic");
+
   const [isScrolled, setIsScrolled] = useState(false);
   const [selectedChapter, setSelectedChapter] = useState(() => {
     // Find the chapter index from URL parameter
     if (topicParam) {
-      const chapterIndex = chapters.findIndex(chapter => chapter.title === topicParam);
+      const chapterIndex = chapters.findIndex(
+        (chapter) => chapter.title === topicParam,
+      );
       return chapterIndex !== -1 ? chapterIndex : 0;
     }
     return 0;
   });
-  const [contentsOpen, setContentsOpen] = useState(false);
+  const [contentsOpen, setContentsOpen] = useState(true);
   const [hideMainNav, setHideMainNav] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       setIsScrolled(currentScrollY > 50);
-      
+
       // Hide main nav when scrolling down past 100px
       if (currentScrollY > 100) {
         setHideMainNav(true);
@@ -59,16 +61,19 @@ export default function MathCategoryClient({
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Hide/show main navigation based on scroll and make it fixed
   useEffect(() => {
-    const mainNav = document.querySelector('header') || document.querySelector('nav') || document.querySelector('[role="banner"]');
+    const mainNav =
+      document.querySelector("header") ||
+      document.querySelector("nav") ||
+      document.querySelector('[role="banner"]');
     const body = document.body;
     const html = document.documentElement;
-    
+
     if (mainNav) {
       // Store original styles
       const originalPosition = mainNav.style.position;
@@ -79,32 +84,32 @@ export default function MathCategoryClient({
       const originalWidth = mainNav.style.width;
       const originalMargin = mainNav.style.margin;
       const originalPadding = mainNav.style.padding;
-      
+
       // Store body/html original styles
       const originalBodyMargin = body.style.marginTop;
       const originalHtmlMargin = html.style.marginTop;
-      
+
       // Remove any top margins/padding that might cause gaps
-      body.style.marginTop = '0';
-      html.style.marginTop = '0';
-      
+      body.style.marginTop = "0";
+      html.style.marginTop = "0";
+
       // Make main nav fixed and positioned correctly
-      mainNav.style.position = 'fixed';
-      mainNav.style.top = '0';
-      mainNav.style.left = '0';
-      mainNav.style.right = '0';
-      mainNav.style.width = '100%';
-      mainNav.style.zIndex = '50';
-      mainNav.style.margin = '0';
-      
+      mainNav.style.position = "fixed";
+      mainNav.style.top = "0";
+      mainNav.style.left = "0";
+      mainNav.style.right = "0";
+      mainNav.style.width = "100%";
+      mainNav.style.zIndex = "50";
+      mainNav.style.margin = "0";
+
       if (hideMainNav) {
-        mainNav.style.transform = 'translateY(-100%)';
-        mainNav.style.transition = 'transform 0.3s ease-in-out';
+        mainNav.style.transform = "translateY(-100%)";
+        mainNav.style.transition = "transform 0.3s ease-in-out";
       } else {
-        mainNav.style.transform = 'translateY(0)';
-        mainNav.style.transition = 'transform 0.3s ease-in-out';
+        mainNav.style.transform = "translateY(0)";
+        mainNav.style.transition = "transform 0.3s ease-in-out";
       }
-      
+
       // Cleanup function to restore original styles when component unmounts
       return () => {
         if (mainNav) {
@@ -124,20 +129,20 @@ export default function MathCategoryClient({
   }, [hideMainNav]);
 
   return (
-    <div className="min-h-screen" style={{ marginTop: '0', paddingTop: '0' }}>
+    <div className="min-h-screen" style={{ marginTop: "0", paddingTop: "0" }}>
       {/* Add space for main nav */}
-      <div className="h-20 w-full"></div>
-      
+      <div className="h-24 w-full"></div>
+
       {/* Math Categories Navigation - Full width, positioned directly below main nav */}
-      <div 
+      <div
         className={`fixed left-0 right-0 w-full z-40 bg-white border-b border-slate-200 ${
-          isScrolled ? 'shadow-sm' : ''
-        }`} 
-        style={{ 
-          top: hideMainNav ? '0px' : '88px', // 88px spacing to prevent overlap
-          marginTop: '0', 
-          paddingTop: '0',
-          transition: 'top 0.3s ease-in-out'
+          isScrolled ? "shadow-sm " : ""
+        }`}
+        style={{
+          top: hideMainNav ? "0px" : "96px", // 88px spacing to prevent overlap
+          marginTop: "0",
+          paddingTop: "10px",
+          transition: "top 0.3s ease-in-out",
         }}
       >
         <div className="w-full px-4 sm:px-6 lg:px-8">
@@ -153,10 +158,20 @@ export default function MathCategoryClient({
               aria-expanded={contentsOpen}
               aria-label="Toggle contents list"
             >
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              <svg
+                className="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
               </svg>
-              {contentsOpen ? 'Hide' : 'Contents'}
+              {contentsOpen ? "Hide" : "Contents"}
             </button>
             <div className="flex items-center space-x-6">
               {categories.map((cat) => (
@@ -165,8 +180,8 @@ export default function MathCategoryClient({
                   href={`/learn/math-for-ai/${cat.slug}`}
                   className={`text-sm font-medium transition-colors ${
                     cat.slug === currentSlug
-                      ? 'text-emerald-600 border-b-2 border-emerald-600'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? "text-emerald-600 border-b-2 border-emerald-600"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   {cat.title}
@@ -180,13 +195,14 @@ export default function MathCategoryClient({
 
       {/* Add space for fixed Math nav */}
       <div className="h-12"></div>
-      
+
       {/* Contents Sidebar - Fixed to left edge of screen */}
       {contentsOpen && (
-        <aside className="fixed left-0 w-48 bg-slate-50 border-r border-slate-200 p-3 shadow-sm z-30"
-          style={{ 
-            top: hideMainNav ? '48px' : '136px',
-            height: hideMainNav ? 'calc(100vh - 48px)' : 'calc(100vh - 136px)'
+        <aside
+          className="fixed left-0 w-48 bg-slate-50 border-r border-slate-200 p-3 shadow-sm z-30"
+          style={{
+            top: hideMainNav ? "48px" : "144px",
+            height: hideMainNav ? "calc(100vh - 48px)" : "calc(100vh - 144px)",
           }}
         >
           <div className="mb-3">
@@ -201,8 +217,8 @@ export default function MathCategoryClient({
                 onClick={() => setSelectedChapter(index)}
                 className={`w-full text-left rounded-md px-3 py-2 text-sm transition-colors ${
                   selectedChapter === index
-                    ? 'bg-emerald-100 text-emerald-700 font-medium'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                    ? "bg-emerald-100 text-emerald-700 font-medium"
+                    : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
                 {chapter.title}
@@ -216,74 +232,97 @@ export default function MathCategoryClient({
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center space-x-2 text-sm font-medium uppercase tracking-wider text-emerald-600 mb-6">
-          <Link href="/learn" className="hover:text-emerald-800 transition-colors">
+          <Link
+            href="/learn"
+            className="hover:text-emerald-800 transition-colors"
+          >
             Learn
           </Link>
           <span>/</span>
-          <span className="text-emerald-600">
-            {category.title}
-          </span>
+          <span className="text-emerald-600">{category.title}</span>
         </nav>
 
         <article className="prose prose-slate max-w-none">
-            <div className="space-y-6">
-              <div>
-                <h1 className="text-3xl font-bold text-slate-900 mb-4">
-                  {chapters[selectedChapter]?.title}
-                </h1>
-                <div className="space-y-4">
-                  <p className="text-slate-700">
-                    {chapters[selectedChapter]?.description}
+          <div className="space-y-6">
+            <div>
+              <h1 className="text-3xl font-bold text-slate-900 mb-4">
+                {chapters[selectedChapter]?.title}
+              </h1>
+              <div className="space-y-4">
+                <p className="text-slate-700">
+                  {chapters[selectedChapter]?.description}
+                </p>
+
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-900 mb-3">
+                    Overview
+                  </h2>
+                  <p className="text-slate-700 mb-3">
+                    This section covers{" "}
+                    {chapters[selectedChapter]?.title.toLowerCase()} in{" "}
+                    {category.title.toLowerCase()}.
                   </p>
-                  
-                  <div>
-                    <h2 className="text-xl font-semibold text-slate-900 mb-3">Overview</h2>
-                    <p className="text-slate-700 mb-3">
-                      This section covers {chapters[selectedChapter]?.title.toLowerCase()} in {category.title.toLowerCase()}.
-                    </p>
-                    <div className="bg-slate-900 rounded-lg p-4 overflow-x-auto">
-                      <pre className="text-sm text-slate-100">
-                        <code>{`# Example for ${chapters[selectedChapter]?.title}
+                  <div className="bg-slate-900 rounded-lg p-4 overflow-x-auto">
+                    <pre className="text-sm text-slate-100">
+                      <code>{`# Example for ${chapters[selectedChapter]?.title}
 # Mathematical concepts and applications`}</code>
-                      </pre>
-                    </div>
+                    </pre>
                   </div>
+                </div>
 
-                  <div>
-                    <h2 className="text-xl font-semibold text-slate-900 mb-3">Key Concepts</h2>
-                    <p className="text-slate-700 mb-3">Important mathematical concepts you'll learn:</p>
-                    <ul className="list-disc list-inside space-y-1 text-slate-700 mb-3">
-                      <li><strong>Fundamental Theory</strong>: Core mathematical principles</li>
-                      <li><strong>Practical Applications</strong>: Real-world AI/ML applications</li>
-                      <li><strong>Problem Solving</strong>: Step-by-step solution techniques</li>
-                      <li><strong>Implementation</strong>: Code examples and exercises</li>
-                    </ul>
-                    <div className="bg-slate-900 rounded-lg p-4 overflow-x-auto">
-                      <pre className="text-sm text-slate-100">
-                        <code>{`# Mathematical implementation
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-900 mb-3">
+                    Key Concepts
+                  </h2>
+                  <p className="text-slate-700 mb-3">
+                    Important mathematical concepts you'll learn:
+                  </p>
+                  <ul className="list-disc list-inside space-y-1 text-slate-700 mb-3">
+                    <li>
+                      <strong>Fundamental Theory</strong>: Core mathematical
+                      principles
+                    </li>
+                    <li>
+                      <strong>Practical Applications</strong>: Real-world AI/ML
+                      applications
+                    </li>
+                    <li>
+                      <strong>Problem Solving</strong>: Step-by-step solution
+                      techniques
+                    </li>
+                    <li>
+                      <strong>Implementation</strong>: Code examples and
+                      exercises
+                    </li>
+                  </ul>
+                  <div className="bg-slate-900 rounded-lg p-4 overflow-x-auto">
+                    <pre className="text-sm text-slate-100">
+                      <code>{`# Mathematical implementation
 # Practical examples coming soon`}</code>
-                      </pre>
-                    </div>
+                    </pre>
                   </div>
+                </div>
 
-                  <div>
-                    <h2 className="text-xl font-semibold text-slate-900 mb-3">Getting Started</h2>
-                    <ul className="list-disc list-inside space-y-1 text-slate-700 mb-3">
-                      <li>Review the mathematical foundations</li>
-                      <li>Work through provided examples</li>
-                      <li>Practice with exercises and problems</li>
-                      <li>Apply concepts to AI/ML projects</li>
-                    </ul>
-                    <div className="bg-slate-900 rounded-lg p-4 overflow-x-auto">
-                      <pre className="text-sm text-slate-100">
-                        <code>{`# Step-by-step mathematical guide
+                <div>
+                  <h2 className="text-xl font-semibold text-slate-900 mb-3">
+                    Getting Started
+                  </h2>
+                  <ul className="list-disc list-inside space-y-1 text-slate-700 mb-3">
+                    <li>Review the mathematical foundations</li>
+                    <li>Work through provided examples</li>
+                    <li>Practice with exercises and problems</li>
+                    <li>Apply concepts to AI/ML projects</li>
+                  </ul>
+                  <div className="bg-slate-900 rounded-lg p-4 overflow-x-auto">
+                    <pre className="text-sm text-slate-100">
+                      <code>{`# Step-by-step mathematical guide
 # Detailed content coming soon`}</code>
-                      </pre>
-                    </div>
+                    </pre>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
         </article>
       </div>
     </div>
