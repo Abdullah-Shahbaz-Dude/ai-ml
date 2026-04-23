@@ -659,29 +659,29 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:py-5">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-full items-center justify-between gap-6 px-6 py-3 lg:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold tracking-tight text-slate-800 shadow-sm shadow-slate-200/60"
+          className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tighter text-indigo-800"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-linear-to-tr from-emerald-500 via-emerald-600 to-teal-600 text-sm font-bold text-white">
-            λ
-          </span>
           <span className="hidden sm:inline">First Principles AI</span>
           <span className="inline sm:hidden">FPAI</span>
         </Link>
 
         {/* Global Search */}
-        <div className="relative flex-1 max-w-md mx-4" ref={searchRef}>
+        <div
+          className="relative hidden flex-1 max-w-md lg:block"
+          ref={searchRef}
+        >
           <div className="relative">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="w-full flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-base text-slate-500 hover:border-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="flex w-full items-center gap-2 rounded-full bg-slate-100/50 px-4 py-1.5 text-xs text-slate-500 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
             >
               <svg
-                className="h-5 w-5"
+                className="h-4 w-4 text-slate-400"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -693,8 +693,8 @@ export default function Header() {
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                 />
               </svg>
-              <span className="flex-1 text-left">Search everything...</span>
-              <kbd className="hidden sm:inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2 py-1 text-sm text-slate-500">
+              <span className="flex-1 text-left">Search insights...</span>
+              <kbd className="hidden sm:inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white/70 px-2 py-1 text-[10px] text-slate-500">
                 <span>⌘</span>K
               </kbd>
             </button>
@@ -706,8 +706,8 @@ export default function Header() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search everything..."
-                  className="w-full rounded-lg border border-emerald-500 bg-white px-4 py-2.5 text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  placeholder="Search insights..."
+                  className="w-full rounded-full border border-indigo-500 bg-white px-4 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
                   autoFocus
                 />
               </div>
@@ -716,7 +716,7 @@ export default function Header() {
 
           {/* Search Results Dropdown */}
           {searchOpen && (
-            <div className="absolute top-full left-0 right-0 mt-1 max-h-96 overflow-y-auto rounded-lg border border-slate-200 bg-white shadow-lg z-50">
+            <div className="absolute top-full left-0 right-0 mt-2 max-h-96 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg z-50">
               {searchQuery.trim() === "" ? (
                 <div className="p-4 text-center text-sm text-slate-500">
                   <div className="mb-2">
@@ -761,7 +761,7 @@ export default function Header() {
                             {result.description}
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-800">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800">
                               {result.category}
                             </span>
                             <span className="text-xs text-slate-400">
@@ -807,14 +807,14 @@ export default function Header() {
 
         {/* Desktop nav: visible from md up */}
         <nav
-          className="hidden flex-1 items-center justify-end gap-4 text-sm font-medium text-slate-600 md:flex md:gap-5 lg:gap-6"
+          className="hidden flex-1 items-center justify-end gap-6 text-sm font-medium text-slate-600 md:flex"
           aria-label="Main navigation"
         >
-          {NAV_LINKS.map(({ href, label }) => (
+          {NAV_LINKS.slice(0, 4).map(({ href, label }) => (
             <Link
               key={href}
               href={href}
-              className="whitespace-nowrap hover:text-emerald-600"
+              className="whitespace-nowrap transition-colors hover:text-indigo-600"
             >
               {label}
             </Link>
@@ -825,7 +825,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 md:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/70 text-slate-600 transition-colors hover:bg-slate-100 md:hidden"
           aria-expanded={menuOpen}
           aria-label="Toggle menu"
         >
@@ -864,7 +864,7 @@ export default function Header() {
       {/* Mobile nav: dropdown when menu open */}
       {menuOpen && (
         <nav
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+          className="border-t border-slate-200 bg-white px-6 py-4 md:hidden"
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-1">
@@ -873,7 +873,7 @@ export default function Header() {
                 <Link
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-4 py-2.5 text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
+                  className="block rounded-lg px-4 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-indigo-600"
                 >
                   {label}
                 </Link>

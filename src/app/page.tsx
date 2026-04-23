@@ -2,303 +2,234 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <section className="space-y-12">
-      <div className="grid gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)] md:items-center">
-        <div className="space-y-4">
-          <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Learning AI in public by dev
-          </p>
-          <h1 className="text-balance text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
-            First Principles AI
-            <span className="block text-emerald-600">
-              from vectors to transformers.
+    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12">
+      <main className="relative">
+        <section className="relative flex h-[921px] items-center justify-center overflow-hidden bg-slate-950">
+          <div className="absolute inset-0 opacity-40">
+            <img
+              alt="Master the Theory of Intelligence"
+              className="h-full w-full object-cover grayscale"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfPq-5VGZtgD1XDJtRfGe5oekSqYrVkK8UIMZukiwmO4Q0iZFOcwbfxvmp8zfx9HClig3gtjonb7jGnWUy2sC7lzi9_nx8BVoVrNI_qXhTag2-sD102ZYKhzmbK5nSGYPZVStzcHaX-57Vdz1SYkjzfnhxFR1jPCfepZJhzCBDGRMC4a8ylHRALCSQxS8qhTtJvgpA3uANxctV3DoxUJUKKkgFA1sDSmrcO7WF0-KDhslQozxTDlNl-JSR0tyvu6KLgzvOqRikKzkJ"
+            />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/50" />
+          <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
+            <span className="mb-6 block text-[12px] font-semibold uppercase tracking-[0.2em] text-indigo-200/80">
+              Advanced Research Hub
             </span>
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-slate-600">
-            This site is a living notebook of my journey from physics to AI
-            engineering. Every post is built from first principles: start with
-            the math and intuition, then layer on code and projects.
-          </p>
-        </div>
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-lg shadow-slate-200/60">
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-slate-500">
-            Start here
-          </p>
-          <ol className="space-y-2 text-xs text-slate-700">
-            <li>
-              1. Read the three core math posts: vectors, dot product, chain
-              rule.
-            </li>
-            <li>
-              2. Follow the gradient descent series to see optimization as
-              geometry.
-            </li>
-            <li>3. Play with the matrix mixing demo under Math for AI.</li>
-            <li>
-              4. Move into neural networks, backprop, and deep learning
-              projects.
-            </li>
-          </ol>
-        </div>
-      </div>
+            <h1 className="mb-8 text-6xl font-semibold tracking-tight text-white md:text-8xl leading-none">
+              Master the{" "}
+              <span className="italic font-serif text-indigo-300">Theory</span>{" "}
+              of Intelligence.
+            </h1>
+            <p className="mx-auto mb-12 max-w-2xl text-xl leading-relaxed text-slate-300 md:text-2xl">
+              A sanctuary for deep learning, exploring the intersection of
+              biological cognitive science and synthetic architectures.
+            </p>
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Link
+                href="/learn"
+                className="rounded-full bg-indigo-700 px-8 py-4 text-lg font-medium text-white shadow-xl shadow-indigo-700/20 transition-all hover:scale-105 active:scale-95"
+              >
+                Explore Tracks
+              </Link>
+              <Link
+                href="/about"
+                className="rounded-full border border-white/20 bg-white/10 px-8 py-4 text-lg font-medium text-white backdrop-blur-md transition-all hover:bg-white/20"
+              >
+                Join the Lab
+              </Link>
+            </div>
+          </div>
+          <div className="absolute bottom-12 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-white/40">
+            <span className="text-[10px] font-semibold uppercase tracking-widest">
+              Scroll to Discover
+            </span>
+            <div className="h-12 w-px bg-gradient-to-b from-white/40 to-transparent" />
+          </div>
+        </section>
 
-      {/* Learning Categories - Beautiful Gradient Icon Cards */}
-      <div className="space-y-6">
-        <div className="text-center space-y-2">
-          <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-            Explore Learning Paths
-          </h2>
-          <p className="text-sm text-slate-600 max-w-2xl mx-auto">
-            Comprehensive AI education from fundamentals to production. Choose
-            your learning journey.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-          {/* 1. Python - Foundation (Beginner) */}
-          <Link
-            href="/learn/python"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-yellow-500 via-yellow-600 to-orange-600 p-4 text-white shadow-lg shadow-yellow-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/40"
-          >
-            <div className="relative z-10 flex flex-col items-center space-y-2">
-              <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
-                  />
-                </svg>
+        <section className="mx-auto max-w-6xl px-6 py-20">
+          <div className="grid auto-rows-[240px] grid-cols-1 gap-6 md:grid-cols-12">
+            <div className="glass-card group relative overflow-hidden rounded-xl md:col-span-8 md:row-span-2">
+              <div className="absolute inset-0">
+                <img
+                  alt="Core Curriculum"
+                  className="h-full w-full object-cover opacity-10 transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_8fRPH4wOYCZ7NlUHVQYe0FwI-T_HNNHweYD4HFEdwhJlv6RSh8XaW2gKPwPb13WAWK0T_L7Y509O4DZtY3hT2aVD6Z3IsQl-c2CeA-h-aAPDngoU2w4EtnD-thc-JVLnI1tCIKs0kg4qBEEB38VgXVyh_3Af-01PUGBkM4gTiqIPOEytwKGHTcoyfr_tZHm_Vjkqd9E4jRSqt5e-bq9HIAFrbOfEhu8yTxgFAxoOFAhOGf7fkW3ugs95hDAsyaSI2DekOcf3oMaD"
+                />
               </div>
-              <div className="text-center">
-                <h3 className="text-xs font-semibold">Python</h3>
-                <p className="text-[10px] opacity-90">Foundation</p>
+              <div className="relative flex h-full flex-col justify-end p-10">
+                <div className="mb-auto">
+                  <span className="text-[12px] font-semibold uppercase tracking-[0.18em] text-indigo-700">
+                    Pathways 01
+                  </span>
+                </div>
+                <h2 className="mb-4 text-4xl font-semibold tracking-tight text-slate-900">
+                  Neural Architectures
+                </h2>
+                <p className="mb-6 max-w-md text-lg leading-relaxed text-slate-600">
+                  From perceptrons to transformers. A comprehensive journey
+                  through the structural foundations of modern cognition.
+                </p>
+                <Link
+                  href="/learn/deep-learning"
+                  className="flex items-center gap-2 text-sm font-semibold text-indigo-700 transition-transform group-hover:translate-x-2"
+                >
+                  View Syllabus <span aria-hidden>→</span>
+                </Link>
               </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </Link>
 
-          {/* 2. Math for AI - Mathematical Foundation */}
-          <Link
-            href="/learn/math-for-ai"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-pink-500 via-pink-600 to-rose-700 p-4 text-white shadow-lg shadow-pink-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-pink-500/40"
-          >
-            <div className="relative z-10 flex flex-col items-center space-y-2">
-              <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"
-                  />
-                </svg>
+            <div className="glass-card flex flex-col justify-between rounded-xl p-8 md:col-span-4">
+              <div>
+                <div className="mb-4 text-indigo-700">science</div>
+                <h3 className="mb-2 text-xl font-semibold text-slate-900">
+                  Research Lab
+                </h3>
+                <p className="text-sm text-slate-500">
+                  Collaborative sandboxes for testing experimental models.
+                </p>
               </div>
-              <div className="text-center">
-                <h3 className="text-xs font-semibold">Math for AI</h3>
-                <p className="text-[10px] opacity-90">Foundation</p>
+              <div className="flex items-center -space-x-2">
+                <div className="h-8 w-8 overflow-hidden rounded-full border-2 border-white bg-slate-200">
+                  <img
+                    alt="Researcher 1"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbgllG_PG7kLTEY9M7M4o-eyfV5sAQdsOH5BNg6KFfDZAA4i7mAhTvQUS1yOra_0wHIFcRKq5XvLyV3n0038_ILENODTgbOE3gq2MJ4gzvkE6hxFSZxTwEy5zr6e9TM40j-KM2Yk181UQva2upzpmqi17BBqVCRiD9IkcipRT_rtEV28xh1Yb-Boyc4J9VaCzTgpgFoS8OtLNn7uNLM22SfOvH9U7OLSC-73rCO76i6BLehphSoCTSsDpPIE0EeLtD2j1AhpwNT-HX"
+                  />
+                </div>
+                <div className="h-8 w-8 overflow-hidden rounded-full border-2 border-white bg-slate-200">
+                  <img
+                    alt="Researcher 2"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpO3IrwG80bg3X75rDRMaLE8vBK1MwjCI2eBGqAKCiGYSh0c--RJzzhhGT7n1LXQdKGqHCz-aoyRoxWZrC_jRinNULnRd6m_7weqC062SQf4FVhMd7PW6V3W4BNJjNQ8VHm-xdxYWf4HJ5KE5txewLo9h-y5cCI_-1SQrm6URzrxnewZ9GljRWUi1szd02Q_jMIfDO22o4GoUJE8rh8Y0Ul0yg1Nn717mPyaXfP3CrOzyeq6uxhw99zHSiUKj4EFOKBKZyWIz7SwVw"
+                  />
+                </div>
+                <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-indigo-100 text-[10px] font-bold text-indigo-700">
+                  +12
+                </div>
               </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </Link>
 
-          {/* 3. Data Handling - Data Skills */}
-          <Link
-            href="/learn/data-handling"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-blue-500 via-blue-600 to-cyan-700 p-4 text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-blue-500/40"
-          >
-            <div className="relative z-10 flex flex-col items-center space-y-2">
-              <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                  />
-                </svg>
+            <div className="glass-card flex flex-col justify-between rounded-xl p-8 md:col-span-4">
+              <div>
+                <div className="mb-4 text-indigo-700">auto_stories</div>
+                <h3 className="mb-2 text-xl font-semibold text-slate-900">
+                  Lexicon
+                </h3>
+                <p className="text-sm text-slate-500">
+                  An exhaustive database of terminology and mathematical
+                  definitions.
+                </p>
               </div>
-              <div className="text-center">
-                <h3 className="text-xs font-semibold">Data Handling</h3>
-                <p className="text-[10px] opacity-90">Processing</p>
+              <Link
+                href="/papers"
+                className="w-full rounded-lg border border-slate-200 py-2 text-center text-xs font-semibold uppercase tracking-wider text-slate-700 transition-colors hover:bg-slate-50"
+              >
+                Open Library
+              </Link>
+            </div>
+
+            <div className="relative flex flex-col justify-center overflow-hidden rounded-xl bg-indigo-700 p-8 text-white md:col-span-4">
+              <div className="absolute -bottom-8 -right-8 opacity-10">
+                school
+              </div>
+              <h3 className="mb-2 text-2xl font-semibold">Scholar Program</h3>
+              <p className="mb-6 text-sm text-indigo-100">
+                Apply for the 2024 Fellowship in Synthetic Intelligence.
+              </p>
+              <Link
+                href="/roadmap"
+                className="text-sm underline decoration-indigo-300 underline-offset-4"
+              >
+                Learn More
+              </Link>
+            </div>
+
+            <div className="glass-card flex items-center gap-10 rounded-xl p-8 md:col-span-8">
+              <div className="hidden h-32 w-32 flex-shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100 sm:block">
+                <img
+                  alt="Algorithm Spotlight"
+                  className="h-full w-full object-cover"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzDLTfGtEN458__ds03YF4OVBg2qQjN-07t0nfwL__1gg_YpBMYv7F8r7I9C-U8bF_9La9mp7bK1BN9h1UoDbtIwx_LZgZrfmeP7MxuBiUrghJdGqgroN0lfz5kVFEBmekzVl9_2gHkGnr5WfXGVD_UbPcs7ZLt2tavZn7mGyd3kqPcVM-cSsFiH6EAbPfuYJxZCeoGzLcnZDcMOo9Q2apBAd4mpfR3j272qYkdwHuLXgl9ucC8G1QkYL7i7vJYtTa4ENX9Uny3Hae"
+                />
+              </div>
+              <div>
+                <span className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                  Daily Insight
+                </span>
+                <h3 className="mb-2 text-2xl font-semibold text-slate-900">
+                  The Geometry of Latent Space
+                </h3>
+                <p className="line-clamp-2 text-sm text-slate-600">
+                  Exploring how high-dimensional vectors organize conceptual
+                  relationships in modern large language models.
+                </p>
+                <div className="mt-4 flex items-center gap-4 text-xs font-semibold text-slate-400">
+                  <span>12 min read</span>
+                  <span>4.2k scholars</span>
+                </div>
               </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </Link>
+          </div>
+        </section>
 
-          {/* 4. Machine Learning - Core ML */}
-          <Link
-            href="/learn/machine-learning"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 via-emerald-600 to-teal-700 p-4 text-white shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/40"
-          >
-            <div className="relative z-10 flex flex-col items-center space-y-2">
-              <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                  />
-                </svg>
+        <section className="border-y border-slate-200 py-12">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 text-center md:grid-cols-4">
+            <div>
+              <div className="text-3xl font-semibold text-indigo-700">
+                850k+
               </div>
-              <div className="text-center">
-                <h3 className="text-xs font-semibold">Machine Learning</h3>
-                <p className="text-[10px] opacity-90">Core ML</p>
+              <div className="mt-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                Papers Indexed
               </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </Link>
-
-          {/* 5. Deep Learning - Advanced ML */}
-          <Link
-            href="/learn/deep-learning"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-red-500 via-red-600 to-rose-700 p-4 text-white shadow-lg shadow-red-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-red-500/40"
-          >
-            <div className="relative z-10 flex flex-col items-center space-y-2">
-              <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13 10V3L4 14h7v7l9-11h-7z"
-                  />
-                </svg>
-              </div>
-              <div className="text-center">
-                <h3 className="text-xs font-semibold">Deep Learning</h3>
-                <p className="text-[10px] opacity-90">Neural Nets</p>
+            <div>
+              <div className="text-3xl font-semibold text-indigo-700">120+</div>
+              <div className="mt-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                Active Tracks
               </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </Link>
-
-          {/* 6. AI Specializations - Domain Expertise */}
-          <Link
-            href="/learn/ai-specializations"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-purple-500 via-purple-600 to-indigo-700 p-4 text-white shadow-lg shadow-purple-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-purple-500/40"
-          >
-            <div className="relative z-10 flex flex-col items-center space-y-2">
-              <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                  />
-                </svg>
-              </div>
-              <div className="text-center">
-                <h3 className="text-xs font-semibold">AI Specializations</h3>
-                <p className="text-[10px] opacity-90">CV & NLP</p>
+            <div>
+              <div className="text-3xl font-semibold text-indigo-700">42</div>
+              <div className="mt-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                Global Labs
               </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </Link>
-
-          {/* 7. Generative AI & LLMs - Cutting Edge */}
-          <Link
-            href="/learn/generative-ai-llms"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-500 via-orange-600 to-amber-700 p-4 text-white shadow-lg shadow-orange-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-orange-500/40"
-          >
-            <div className="relative z-10 flex flex-col items-center space-y-2">
-              <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                  />
-                </svg>
-              </div>
-              <div className="text-center">
-                <h3 className="text-xs font-semibold">Generative AI</h3>
-                <p className="text-[10px] opacity-90">LLMs & GPT</p>
+            <div>
+              <div className="text-3xl font-semibold text-indigo-700">15k</div>
+              <div className="mt-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
+                Certifications
               </div>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </Link>
+          </div>
+        </section>
 
-          {/* 8. AI Engineering - Production Expert */}
-          <Link
-            href="/learn/ai-engineering"
-            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-600 via-slate-700 to-gray-800 p-4 text-white shadow-lg shadow-slate-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-slate-500/40"
-          >
-            <div className="relative z-10 flex flex-col items-center space-y-2">
-              <div className="rounded-xl bg-white/20 p-2 backdrop-blur-sm">
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-              </div>
-              <div className="text-center">
-                <h3 className="text-xs font-semibold">AI Engineering</h3>
-                <p className="text-[10px] opacity-90">Production</p>
-              </div>
+        <section className="px-6 py-20 text-center">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="mb-6 text-4xl font-semibold tracking-tight text-slate-900">
+              Ready to advance human knowledge?
+            </h2>
+            <p className="mb-10 text-xl leading-relaxed text-slate-600">
+              Join a global collective of scholars, engineers, and philosophers
+              dedicated to the rigorous study of intelligence in all its forms.
+            </p>
+            <div className="inline-flex flex-col gap-6 sm:flex-row">
+              <Link
+                href="/learn"
+                className="rounded-full bg-indigo-700 px-12 py-4 font-semibold text-white shadow-lg shadow-indigo-700/30 transition-transform hover:-translate-y-1"
+              >
+                Create Account
+              </Link>
+              <Link
+                href="/about"
+                className="rounded-full border border-slate-200 px-12 py-4 font-semibold text-slate-800 transition-colors hover:bg-slate-50"
+              >
+                Request a Demo
+              </Link>
             </div>
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-          </Link>
-        </div>
-      </div>
-    </section>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
