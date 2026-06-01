@@ -1,0 +1,41 @@
+---
+title: "Client-Side Crash"
+description: "How huge datasets crash browsers: DOM overload, RAM exhaustion, and mobile limits."
+date: "2026-04-17"
+readingTime: "7 min"
+tags: ["frontend", "performance", "pagination"]
+---
+
+A **Client-Side Crash** is the final point of failure when you send too much data to a user.
+
+Common outcomes:
+
+- frozen tab
+- mobile app killed by OS
+- Chrome "Aw, Snap!"
+
+---
+
+## 1) DOM overload
+
+Rendering thousands of elements triggers heavy layout/reflow/repaint work.
+
+---
+
+## 2) RAM exhaustion
+
+Huge JSON payloads fill memory; garbage collection thrashes until the tab dies.
+
+---
+
+## 3) Mobile constraint
+
+Phones have aggressive resource limits and will kill heavy apps.
+
+---
+
+## Cure: pagination + virtualization
+
+Pagination reduces data size.
+
+For long lists, **virtual scrolling/windowing** renders only visible rows.

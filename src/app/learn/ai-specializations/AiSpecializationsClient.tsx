@@ -3,6 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import CourseIndexClient from "../components/CourseIndexClient";
 
+import type { LearnTopicMeta } from "@/lib/content/learn";
+
 const CATEGORIES = [
   {
     slug: "computer-vision",
@@ -130,20 +132,46 @@ const CATEGORIES = [
   },
 ] as const;
 
-export default function AiSpecializationsClient() {
+export default function AiSpecializationsClient({
+  topics,
+}: {
+  topics: LearnTopicMeta[];
+}) {
   const searchParams = useSearchParams();
-  const categoryParam = searchParams.get("category") ?? "computer-vision"; // Default to computer-vision
 
-  const modules = CATEGORIES.map((cat, index) => ({
-    numberLabel: String(index + 1).padStart(2, "0"),
-    title: cat.label,
-    open: cat.slug === categoryParam,
-    lessons: cat.chapters.map((ch, i) => ({
-      label: `LESSON ${index + 1}.${i + 1}`,
-      title: ch.title,
-      href: `/learn/ai-specializations/${cat.slug}?topic=${encodeURIComponent(ch.title)}`,
-    })),
-  }));
+  const grouped = topics.reduce<Record<string, LearnTopicMeta[]>>((acc, t) => {
+    const cat = t.frontmatter.category ?? "general";
+    (acc[cat] ??= []).push(t);
+    return acc;
+  }, {});
+
+  const categoryOrder = ["computer-vision", "nlp", "general"];
+  const moduleKeys = Array.from(
+    new Set([...categoryOrder, ...Object.keys(grouped)]),
+  ).filter((k) => (grouped[k]?.length ?? 0) > 0);
+
+  const categoryParam =
+    searchParams.get("category") ?? moduleKeys[0] ?? "general";
+
+  const modules = moduleKeys.map((key, moduleIndex) => {
+    const items = grouped[key] ?? [];
+    return {
+      numberLabel: String(moduleIndex + 1).padStart(2, "0"),
+      title:
+        key === "nlp"
+          ? "Natural Language Processing"
+          : key
+              .split("-")
+              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+              .join(" "),
+      open: key === categoryParam,
+      lessons: items.map((t, lessonIndex) => ({
+        label: `LESSON ${moduleIndex + 1}.${lessonIndex + 1}`,
+        title: t.frontmatter.title || t.slug,
+        href: `/learn/ai-specializations/${key}/${t.slug}`,
+      })),
+    };
+  });
 
   return (
     <CourseIndexClient

@@ -3,6 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import CourseIndexClient from "../components/CourseIndexClient";
 
+import type { LearnTopicMeta } from "@/lib/content/learn";
+
 const CATEGORIES = [
   {
     slug: "data-preprocessing",
@@ -248,20 +250,50 @@ const CATEGORIES = [
   },
 ] as const;
 
-export default function DataHandlingClient() {
+export default function DataHandlingClient({
+  topics,
+}: {
+  topics: LearnTopicMeta[];
+}) {
   const searchParams = useSearchParams();
-  const categoryParam = searchParams.get("category") ?? "data-preprocessing"; // Default to data-preprocessing
 
-  const modules = CATEGORIES.map((cat, index) => ({
-    numberLabel: String(index + 1).padStart(2, "0"),
-    title: cat.label,
-    open: cat.slug === categoryParam,
-    lessons: cat.chapters.map((ch, i) => ({
-      label: `LESSON ${index + 1}.${i + 1}`,
-      title: ch.title,
-      href: `/learn/data-handling/${cat.slug}?topic=${encodeURIComponent(ch.title)}`,
-    })),
-  }));
+  const grouped = topics.reduce<Record<string, LearnTopicMeta[]>>((acc, t) => {
+    const cat = t.frontmatter.category ?? "general";
+    (acc[cat] ??= []).push(t);
+    return acc;
+  }, {});
+
+  const categoryOrder = [
+    "data-preprocessing",
+    "feature-engineering",
+    "big-data-ai",
+    "data-visualization",
+    "general",
+  ];
+
+  const moduleKeys = Array.from(
+    new Set([...categoryOrder, ...Object.keys(grouped)]),
+  ).filter((k) => (grouped[k]?.length ?? 0) > 0);
+
+  const categoryParam =
+    searchParams.get("category") ?? moduleKeys[0] ?? "general";
+
+  const modules = moduleKeys.map((key, moduleIndex) => {
+    const items = grouped[key] ?? [];
+    return {
+      numberLabel: String(moduleIndex + 1).padStart(2, "0"),
+      title: key
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" "),
+      open: key === categoryParam,
+      lessons: items.map((t, lessonIndex) => ({
+        label: `LESSON ${moduleIndex + 1}.${lessonIndex + 1}`,
+        title: t.frontmatter.title || t.slug,
+        href: `/learn/data-handling/${key}/${t.slug}`,
+      })),
+    };
+  });
 
   return (
     <CourseIndexClient
