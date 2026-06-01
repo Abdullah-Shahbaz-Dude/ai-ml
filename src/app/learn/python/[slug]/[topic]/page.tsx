@@ -23,18 +23,17 @@ export default async function Page(props: { params: Promise<Params> }) {
   const { slug, topic } = await props.params;
 
   const topics = getLearnSectionTopics("python");
-  const meta = topics.find((t) => t.slug === topic);
+  const meta = topics.find(
+    (t) => t.slug === topic && (t.frontmatter.category ?? "") === slug,
+  );
   if (!meta) notFound();
-
-  if ((meta.frontmatter.category ?? "") !== slug) {
-    notFound();
-  }
 
   const mdxPath = path.join(
     process.cwd(),
     "content",
     "learn",
     "python",
+    slug,
     `${topic}.mdx`,
   );
 

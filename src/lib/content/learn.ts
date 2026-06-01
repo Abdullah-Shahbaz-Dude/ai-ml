@@ -9,6 +9,10 @@ export type LearnTopicFrontmatter = {
   tags?: string[];
   /** Math for AI: "calculus" | "linear-algebra" | "statistics" */
   category?: string;
+  /** Order of this lesson within its category (1, 2, 3...). */
+  order?: number;
+  /** Order of the category/module in the index (1, 2, 3...). */
+  categoryOrder?: number;
 };
 
 export type LearnTopicMeta = {
@@ -56,28 +60,60 @@ function parseFrontmatter(raw: string): LearnTopicFrontmatter {
         }
       }
       if (key.trim() === "category") frontmatter.category = value;
+      if (key.trim() === "order") {
+        const n = Number(value);
+        if (!Number.isNaN(n)) frontmatter.order = n;
+      }
+      if (key.trim() === "categoryOrder") {
+        const n = Number(value);
+        if (!Number.isNaN(n)) frontmatter.categoryOrder = n;
+      }
     }
   }
 
   return frontmatter;
 }
 
-export function getLearnSectionTopics(
-  sectionSlug: string
-): LearnTopicMeta[] {
+export function getLearnSectionTopics(sectionSlug: string): LearnTopicMeta[] {
   const baseDir = path.join(process.cwd(), "content", "learn", sectionSlug);
   if (!fs.existsSync(baseDir)) return [];
 
-  const files = fs
-    .readdirSync(baseDir)
-    .filter((file) => file.endsWith(".mdx"));
+  const entries = fs.readdirSync(baseDir, { withFileTypes: true });
+  const topics: LearnTopicMeta[] = [];
 
-  return files.map((file) => {
-    const slug = file.replace(/\.mdx?$/, "");
-    const fullPath = path.join(baseDir, file);
+  // Flat files: content/learn/<section>/*.mdx
+  for (const entry of entries) {
+    if (!entry.isFile()) continue;
+    if (!entry.name.endsWith(".mdx")) continue;
+
+    const slug = entry.name.replace(/\.mdx?$/, "");
+    const fullPath = path.join(baseDir, entry.name);
     const raw = fs.readFileSync(fullPath, "utf8");
     const frontmatter = parseFrontmatter(raw);
     if (!frontmatter.title) frontmatter.title = slug;
-    return { slug, frontmatter };
-  });
+    topics.push({ slug, frontmatter });
+  }
+
+  // Folder categories: content/learn/<section>/<category>/*.mdx
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    if (entry.name.startsWith(".")) continue;
+
+    const categoryDir = path.join(baseDir, entry.name);
+    const files = fs
+      .readdirSync(categoryDir, { withFileTypes: true })
+      .filter((f) => f.isFile() && f.name.endsWith(".mdx"));
+
+    for (const file of files) {
+      const slug = file.name.replace(/\.mdx?$/, "");
+      const fullPath = path.join(categoryDir, file.name);
+      const raw = fs.readFileSync(fullPath, "utf8");
+      const frontmatter = parseFrontmatter(raw);
+      if (!frontmatter.category) frontmatter.category = entry.name;
+      if (!frontmatter.title) frontmatter.title = slug;
+      topics.push({ slug, frontmatter });
+    }
+  }
+
+  return topics;
 }

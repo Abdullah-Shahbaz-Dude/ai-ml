@@ -274,13 +274,45 @@ export default function PythonClient({ topics }: { topics: LearnTopicMeta[] }) {
   ];
   const moduleKeys = Array.from(
     new Set([...categoryOrder, ...Object.keys(grouped)]),
-  ).filter((k) => (grouped[k]?.length ?? 0) > 0);
+  )
+    .filter((k) => (grouped[k]?.length ?? 0) > 0)
+    .sort((a, b) => {
+      const aVals = (grouped[a] ?? [])
+        .map((t) => t.frontmatter.categoryOrder)
+        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
+      const bVals = (grouped[b] ?? [])
+        .map((t) => t.frontmatter.categoryOrder)
+        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
+
+      const aExplicit = aVals.length > 0 ? Math.min(...aVals) : undefined;
+      const bExplicit = bVals.length > 0 ? Math.min(...bVals) : undefined;
+      if (typeof aExplicit === "number" || typeof bExplicit === "number") {
+        return (aExplicit ?? 1e9) - (bExplicit ?? 1e9);
+      }
+
+      const aIdx = categoryOrder.indexOf(a);
+      const bIdx = categoryOrder.indexOf(b);
+      if (aIdx !== -1 || bIdx !== -1)
+        return (aIdx === -1 ? 1e9 : aIdx) - (bIdx === -1 ? 1e9 : bIdx);
+
+      return a.localeCompare(b);
+    });
 
   const categoryParam =
     searchParams.get("category") ?? moduleKeys[0] ?? "general";
 
   const modules = moduleKeys.map((key, moduleIndex) => {
     const items = grouped[key] ?? [];
+    const sortedItems = [...items].sort((a, b) => {
+      const aOrder = a.frontmatter.order;
+      const bOrder = b.frontmatter.order;
+      if (typeof aOrder === "number" || typeof bOrder === "number") {
+        return (aOrder ?? 1e9) - (bOrder ?? 1e9);
+      }
+      const aTitle = a.frontmatter.title || a.slug;
+      const bTitle = b.frontmatter.title || b.slug;
+      return aTitle.localeCompare(bTitle);
+    });
     return {
       numberLabel: String(moduleIndex + 1).padStart(2, "0"),
       title:
@@ -293,8 +325,8 @@ export default function PythonClient({ topics }: { topics: LearnTopicMeta[] }) {
                 .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
                 .join(" "),
       open: key === categoryParam,
-      lessons: items.map((t, lessonIndex) => ({
-        label: `LESSON ${moduleIndex + 1}.${lessonIndex + 1}`,
+      lessons: sortedItems.map((t, lessonIndex) => ({
+        label: `LESSON ${moduleIndex + 1}.${t.frontmatter.order ?? lessonIndex + 1}`,
         title: t.frontmatter.title || t.slug,
         href: `/learn/python/${key}/${t.slug}`,
       })),

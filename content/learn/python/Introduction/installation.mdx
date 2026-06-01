@@ -1,0 +1,276 @@
+---
+title: "Installation"
+description: "Learn how to install Python on your computer"
+categoryOrder: 2
+order: 3
+---
+
+Here’s a detailed, step-by-step guide to get your computer ready for Python coding — whether you're on Windows, macOS, or Linux.
+
+---
+
+:::tabs{default="windows"}
+
+:::tab{value="windows" label="Windows"}
+
+## Install Python (Windows)
+
+1. Go to [python.org/downloads](https://python.org/downloads)
+2. Click the yellow **Download Python** button (latest version)
+3. Run the installer
+4. **IMPORTANT:** Check the box at the bottom that says **"Add Python to PATH"**
+5. Click **Install Now**
+   :::
+
+:::tab{value="macos" label="macOS"}
+
+## Install Python (macOS)
+
+- Option A (easiest): Install from python.org (same as Windows)
+- Option B (recommended for devs): Install **Homebrew** first, then:
+
+```bash
+brew install python
+```
+
+:::
+
+:::tab{value="linux" label="Linux"}
+
+## Install Python (Linux)
+
+```bash
+sudo apt update
+sudo apt install python3 python3-pip python3-venv
+```
+
+:::
+
+:::
+
+## Step 1: Check if Python is already installed
+
+Open a terminal (Command Prompt on Windows, Terminal on macOS/Linux) and type:
+
+```bash
+python --version
+```
+
+or
+
+```bash
+python3 --version
+```
+
+- If you see something like `Python 3.10.x` or higher, you’re good.
+- If not, or if you see a version below 3.8, install Python.
+
+---
+
+## Step 2: Install Python
+
+### **Windows**
+
+1. Go to [python.org/downloads](https://python.org/downloads)
+2. Click the yellow **Download Python** button (latest version)
+3. Run the installer
+4. **IMPORTANT:** Check the box at the bottom that says **"Add Python to PATH"**
+5. Click **Install Now**
+
+### **macOS**
+
+- Option A (easiest): Install from python.org (same as Windows)
+- Option B (recommended for devs): Install **Homebrew** first, then:
+  ```bash
+  brew install python
+  ```
+
+### **Linux (Ubuntu/Debian)**
+
+```bash
+sudo apt update
+sudo apt install python3 python3-pip python3-venv
+```
+
+---
+
+## Step 3: Verify installation
+
+Open a **new** terminal and run:
+
+```bash
+python --version   # or python3 --version
+```
+
+Also check pip (Python package manager):
+
+```bash
+pip --version   # or pip3 --version
+```
+
+---
+
+## Step 4: Choose a code editor or IDE
+
+### **For beginners (simplest)**
+
+- **VS Code** (free, most popular)
+  - Download from [code.visualstudio.com](https://code.visualstudio.com)
+  - Install the **Python extension** by Microsoft
+
+### **For pure Python projects**
+
+- **PyCharm Community Edition** (free, full-featured IDE)
+
+### **For quick scripts & learning**
+
+- **IDLE** (comes with Python) — very basic but works
+- **Thonny** — great for absolute beginners
+
+### **For online (no install)**
+
+- **Replit**, **Google Colab**, or **GitHub Codespaces**
+
+---
+
+## Step 5: Set up a project folder & virtual environment
+
+### Create a workspace
+
+```bash
+mkdir python-projects
+cd python-projects
+```
+
+### Create a virtual environment (keeps dependencies clean)
+
+- **Windows:**
+  ```bash
+  python -m venv myenv
+  myenv\Scripts\activate
+  ```
+- **macOS/Linux:**
+  ```bash
+  python3 -m venv myenv
+  source myenv/bin/activate
+  ```
+
+You’ll see `(myenv)` in your terminal — that means it’s active.
+
+---
+
+## Step 6: Install essential packages
+
+With your virtual environment active, install common packages:
+
+```bash
+pip install requests numpy pandas matplotlib jupyter
+```
+
+These are useful for:
+
+- `requests` – web calls
+- `numpy` / `pandas` – data handling
+- `matplotlib` – plotting
+- `jupyter` – notebook interface
+
+---
+
+## Step 7: Write and run your first script
+
+### Using an editor (VS Code)
+
+1. Create a new file `hello.py`
+2. Write:
+   ```python
+   print("Hello, Python!")
+   name = input("What's your name? ")
+   print(f"Nice to meet you, {name}!")
+   ```
+3. Save the file
+4. Run by clicking the **play button** or in terminal:
+   ```bash
+   python hello.py
+   ```
+
+### Using terminal only
+
+```bash
+echo 'print("Hello, World!")' > test.py
+python test.py
+```
+
+---
+
+## Step 8: Optional but recommended tools
+
+| Tool        | Purpose                  | Install command       |
+| ----------- | ------------------------ | --------------------- |
+| **black**   | Auto-formats code        | `pip install black`   |
+| **pylint**  | Checks code quality      | `pip install pylint`  |
+| **pytest**  | Runs tests               | `pip install pytest`  |
+| **ipython** | Better interactive shell | `pip install ipython` |
+
+---
+
+## Step 9: Set up Git (version control)
+
+1. Download from [git-scm.com](https://git-scm.com)
+2. Configure:
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "your.email@example.com"
+   ```
+3. Basic usage in your project folder:
+   ```bash
+   git init
+   git add .
+   git commit -m "First commit"
+   ```
+
+---
+
+## Step 10: Test your full setup
+
+Create a small but real script:
+
+**calc.py**
+
+```python
+def add(a, b):
+    return a + b
+
+if __name__ == "__main__":
+    x = float(input("Enter first number: "))
+    y = float(input("Enter second number: "))
+    print(f"Sum: {add(x, y)}")
+```
+
+Run it. Then try modifying it and running again.
+
+---
+
+## Summary checklist ✅
+
+- [ ] Python 3.8+ installed and working
+- [ ] `pip` works
+- [ ] Code editor (VS Code or PyCharm) installed
+- [ ] Python extension added to editor
+- [ ] Virtual environment created and activated
+- [ ] First `.py` script runs
+- [ ] Git installed (optional but helpful)
+
+---
+
+## Next steps after setup
+
+1. Learn basics: variables, loops, functions, lists
+2. Practice with small projects (calculator, to-do list)
+3. Install packages as needed (`pip install package-name`)
+4. Learn to debug using `print()` or VS Code debugger
+
+Let me know if you want a separate guide for a specific OS or editor!
+
+## install-python-windows
+
+skjfh

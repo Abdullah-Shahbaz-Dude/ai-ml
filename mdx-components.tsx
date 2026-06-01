@@ -1,9 +1,12 @@
 import type { MDXComponents } from "mdx/types";
 import CodeBlock from "@/app/learn/components/CodeBlock";
+import Tabs, { Tab } from "@/app/learn/components/Tabs";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     ...components,
+    Tabs,
+    Tab,
     h2: (props) => (
       <h2
         {...props}

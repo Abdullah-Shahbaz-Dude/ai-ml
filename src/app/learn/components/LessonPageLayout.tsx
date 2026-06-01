@@ -67,13 +67,22 @@ export default function LessonPageLayout({
 }: Props) {
   const toc = extractToc(markdown);
 
-  const currentIdx = topicsInCategory.findIndex(
-    (t) => t.slug === currentTopicSlug,
-  );
-  const prev = currentIdx > 0 ? topicsInCategory[currentIdx - 1] : undefined;
+  const sortedTopics = [...topicsInCategory].sort((a, b) => {
+    const aOrder = a.frontmatter.order;
+    const bOrder = b.frontmatter.order;
+    if (typeof aOrder === "number" || typeof bOrder === "number") {
+      return (aOrder ?? 1e9) - (bOrder ?? 1e9);
+    }
+    const aTitle = a.frontmatter.title || a.slug;
+    const bTitle = b.frontmatter.title || b.slug;
+    return aTitle.localeCompare(bTitle);
+  });
+
+  const currentIdx = sortedTopics.findIndex((t) => t.slug === currentTopicSlug);
+  const prev = currentIdx > 0 ? sortedTopics[currentIdx - 1] : undefined;
   const next =
-    currentIdx >= 0 && currentIdx < topicsInCategory.length - 1
-      ? topicsInCategory[currentIdx + 1]
+    currentIdx >= 0 && currentIdx < sortedTopics.length - 1
+      ? sortedTopics[currentIdx + 1]
       : undefined;
 
   return (
@@ -99,7 +108,7 @@ export default function LessonPageLayout({
         </div>
 
         <nav className="flex-grow space-y-1 overflow-y-auto">
-          {topicsInCategory.map((t) => {
+          {sortedTopics.map((t) => {
             const active = t.slug === currentTopicSlug;
             const href = `/learn/${sectionSlug}/${categorySlug}/${t.slug}`;
             return (
