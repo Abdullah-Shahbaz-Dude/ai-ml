@@ -1,11 +1,11 @@
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import path from "node:path";
-import ReactMarkdown from "react-markdown";
 import { getLearnSectionTopics } from "@/lib/content/learn";
 import LessonPageLayout, {
   slugifyHeading,
 } from "@/app/learn/components/LessonPageLayout";
+import LessonMarkdown from "@/app/learn/components/LessonMarkdown";
 
 type Params = { slug: string; topic: string };
 
@@ -65,20 +65,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         meta={meta}
         markdown={missingMarkdown}
       >
-        <ReactMarkdown
-          components={{
-            h2: (props) => {
-              const txt = String(props.children ?? "");
-              return <h2 id={headingId(txt)}>{props.children}</h2>;
-            },
-            h3: (props) => {
-              const txt = String(props.children ?? "");
-              return <h3 id={headingId(txt)}>{props.children}</h3>;
-            },
-          }}
-        >
-          {missingMarkdown}
-        </ReactMarkdown>
+        <LessonMarkdown markdown={missingMarkdown} headingId={headingId} />
       </LessonPageLayout>
     );
   }
@@ -95,20 +82,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       meta={meta}
       markdown={content}
     >
-      <ReactMarkdown
-        components={{
-          h2: (props) => {
-            const txt = String(props.children ?? "");
-            return <h2 id={headingId(txt)}>{props.children}</h2>;
-          },
-          h3: (props) => {
-            const txt = String(props.children ?? "");
-            return <h3 id={headingId(txt)}>{props.children}</h3>;
-          },
-        }}
-      >
-        {content}
-      </ReactMarkdown>
+      <LessonMarkdown markdown={content} headingId={headingId} />
     </LessonPageLayout>
   );
 }

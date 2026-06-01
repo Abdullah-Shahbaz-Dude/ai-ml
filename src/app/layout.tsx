@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Lexend, Newsreader } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "./Header";
 
-const uiFont = Lexend({ subsets: ["latin"], variable: "--font-ui" });
-const articleFont = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-article",
-});
+const uiFont = Inter({ subsets: ["latin"], variable: "--font-ui" });
+const articleFont = Inter({ subsets: ["latin"], variable: "--font-article" });
 
 export const metadata: Metadata = {
   title: "First Principles AI",

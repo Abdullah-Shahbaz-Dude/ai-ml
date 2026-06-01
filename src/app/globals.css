@@ -39,8 +39,6 @@ html {
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-ui: var(--font-geist-sans);
-  --font-article: var(--font-geist-sans);
 }
 
 body {
@@ -52,6 +50,8 @@ body {
 .prose {
   max-width: 65ch;
   line-height: 1.75;
+  font-family: var(--font-article);
+  font-size: 20px;
 }
 
 .prose h1 {
@@ -64,18 +64,32 @@ body {
 
 .prose h2 {
   margin: 1.6em 0 0.6em;
-  font-size: 1.5rem;
-  line-height: 1.25;
+  font-size: 2rem;
+  line-height: 1.3;
   font-weight: 700;
-  color: #0f172a;
+  color: #1e1b4b;
 }
 
 .prose h3 {
   margin: 1.4em 0 0.5em;
-  font-size: 1.25rem;
-  line-height: 1.3;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #1e1b4b;
+}
+
+.prose h2 {
+  padding-top: 0.4rem;
+}
+
+.prose h2::after {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: 2px;
+  margin-top: 0.6rem;
+  background: rgba(55, 48, 163, 0.18);
+  border-radius: 999px;
 }
 
 .prose h2,
@@ -98,6 +112,10 @@ body {
   color: #312e81;
 }
 
+.prose strong {
+  color: #0f172a;
+}
+
 .prose ul,
 .prose ol {
   margin: 1em 0;
@@ -112,7 +130,7 @@ body {
 .prose hr {
   margin: 2em 0;
   border: 0;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid rgba(226, 232, 240, 0.9);
 }
 
 .prose blockquote {
@@ -126,12 +144,15 @@ body {
 
 .prose pre {
   margin: 1.2em 0;
-  padding: 1rem;
+  padding: 1.1rem 1.25rem;
   overflow-x: auto;
-  border-radius: 0.75rem;
-  border: 1px solid #0f172a;
-  background: #0b1220;
-  color: #e5e7eb;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: #f8fafc;
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  color: #0f172a;
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -160,10 +181,80 @@ body {
 .prose :not(pre) > code {
   padding: 0.15rem 0.35rem;
   border-radius: 0.4rem;
-  border: 1px solid #e2e8f0;
-  background: #f1f5f9;
-  color: #0f172a;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  background: rgba(238, 242, 255, 0.7);
+  color: #312e81;
   font-size: 0.9em;
+}
+
+.prose img {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+.prose figure {
+  margin: 2rem 0;
+}
+
+.prose figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: #64748b;
+  font-style: italic;
+  text-align: center;
+}
+
+.prose table {
+  width: 100%;
+  margin: 1.6rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+}
+
+.prose thead th {
+  background: rgba(241, 245, 249, 0.75);
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(238, 242, 255, 0.35);
+}
+
+.prose.prose-slate h2,
+.prose.prose-slate h3 {
+  color: #1f108e;
+}
+
+.prose.prose-slate p,
+.prose.prose-slate li {
+  color: #475569;
+}
+
+.prose.prose-slate a {
+  color: #1f108e;
+}
+
+.prose.prose-slate a:hover {
+  color: #3730a3;
 }
 
 .hero-gradient {

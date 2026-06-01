@@ -141,8 +141,8 @@ export default function LessonPageLayout({
         </div>
       </aside>
 
-      <main className="ml-64 flex-grow bg-white min-h-screen">
-        <div className="max-w-[850px] mx-auto px-12 py-12">
+      <main className="ml-64 flex-grow bg-white min-h-screen xl:mr-64">
+        <div className="max-w-[980px] mx-auto px-10 py-12">
           <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-8">
             <span>Learn</span>
             <span className="material-symbols-outlined text-[14px]">
