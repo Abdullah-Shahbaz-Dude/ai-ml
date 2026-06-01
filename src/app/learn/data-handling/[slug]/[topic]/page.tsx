@@ -3,6 +3,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import ReactMarkdown from "react-markdown";
 import { getLearnSectionTopics } from "@/lib/content/learn";
+import LessonPageLayout, {
+  slugifyHeading,
+} from "@/app/learn/components/LessonPageLayout";
 
 type Params = { slug: string; topic: string };
 
@@ -35,62 +38,77 @@ export default async function Page(props: { params: Promise<Params> }) {
     `${topic}.mdx`,
   );
 
+  const topicsInCategory = topics.filter(
+    (t) => (t.frontmatter.category ?? "") === slug,
+  );
+
+  const headingSeen = new Map<string, number>();
+  const headingId = (text: string) => {
+    const base = slugifyHeading(text);
+    const count = (headingSeen.get(base) ?? 0) + 1;
+    headingSeen.set(base, count);
+    return count > 1 ? `${base}-${count}` : base;
+  };
+
   let raw = "";
   try {
     raw = await fs.readFile(mdxPath, "utf8");
   } catch {
+    const missingMarkdown = `## Content coming soon\n\nCreate this file to publish the lesson:\n\n\`\`\`\n${mdxPath}\n\`\`\``;
     return (
-      <div className="min-h-[calc(100vh-64px)] bg-[#f7f9fb] px-4 py-10 sm:py-12">
-        <div className="mx-auto w-full max-w-4xl">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60 sm:p-10">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              Learn / Data Handling / {slug}
-            </div>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
-              {meta.frontmatter.title}
-            </h1>
-            {meta.frontmatter.description ? (
-              <p className="mt-2 text-slate-600">{meta.frontmatter.description}</p>
-            ) : null}
-
-            <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6">
-              <div className="text-sm font-semibold text-slate-900">Content coming soon</div>
-              <div className="mt-2 text-sm text-slate-600">
-                Create this file to publish the lesson:
-              </div>
-              <pre className="mt-3 overflow-x-auto rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-700">
-                {mdxPath}
-              </pre>
-            </div>
-          </div>
-        </div>
-      </div>
+      <LessonPageLayout
+        sectionLabel="Data Handling"
+        sectionSlug="data-handling"
+        categorySlug={slug}
+        topicsInCategory={topicsInCategory}
+        currentTopicSlug={topic}
+        meta={meta}
+        markdown={missingMarkdown}
+      >
+        <ReactMarkdown
+          components={{
+            h2: (props) => {
+              const txt = String(props.children ?? "");
+              return <h2 id={headingId(txt)}>{props.children}</h2>;
+            },
+            h3: (props) => {
+              const txt = String(props.children ?? "");
+              return <h3 id={headingId(txt)}>{props.children}</h3>;
+            },
+          }}
+        >
+          {missingMarkdown}
+        </ReactMarkdown>
+      </LessonPageLayout>
     );
   }
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
 
   return (
-    <div className="min-h-[calc(100vh-64px)] bg-[#f7f9fb] px-4 py-10 sm:py-12">
-      <div className="mx-auto w-full max-w-4xl">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-200/60 sm:p-10">
-          <div className="mb-6">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              Learn / Data Handling / {slug}
-            </div>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">
-              {meta.frontmatter.title}
-            </h1>
-            {meta.frontmatter.description ? (
-              <p className="mt-2 text-slate-600">{meta.frontmatter.description}</p>
-            ) : null}
-          </div>
-
-          <article className="prose prose-lg dark:prose-invert">
-            <ReactMarkdown>{content}</ReactMarkdown>
-          </article>
-        </div>
-      </div>
-    </div>
+    <LessonPageLayout
+      sectionLabel="Data Handling"
+      sectionSlug="data-handling"
+      categorySlug={slug}
+      topicsInCategory={topicsInCategory}
+      currentTopicSlug={topic}
+      meta={meta}
+      markdown={content}
+    >
+      <ReactMarkdown
+        components={{
+          h2: (props) => {
+            const txt = String(props.children ?? "");
+            return <h2 id={headingId(txt)}>{props.children}</h2>;
+          },
+          h3: (props) => {
+            const txt = String(props.children ?? "");
+            return <h3 id={headingId(txt)}>{props.children}</h3>;
+          },
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </LessonPageLayout>
   );
 }

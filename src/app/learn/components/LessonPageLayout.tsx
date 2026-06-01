@@ -1,0 +1,264 @@
+import type { LearnTopicMeta } from "@/lib/content/learn";
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+type TocItem = {
+  depth: number;
+  id: string;
+  text: string;
+};
+
+export function slugifyHeading(text: string) {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+export function extractToc(markdown: string): TocItem[] {
+  const lines = markdown.split("\n");
+  const toc: TocItem[] = [];
+  const seen = new Map<string, number>();
+
+  for (const line of lines) {
+    const m = /^(#{2,3})\s+(.+?)\s*$/.exec(line);
+    if (!m) continue;
+    const depth = m[1].length;
+    const text = m[2].replace(/`/g, "").trim();
+    let id = slugifyHeading(text);
+    const count = (seen.get(id) ?? 0) + 1;
+    seen.set(id, count);
+    if (count > 1) id = `${id}-${count}`;
+    toc.push({ depth, id, text });
+  }
+
+  return toc;
+}
+
+function titleFromSlug(slug: string) {
+  return slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+type Props = {
+  sectionLabel: string;
+  sectionSlug: string;
+  categorySlug: string;
+  topicsInCategory: LearnTopicMeta[];
+  currentTopicSlug: string;
+  meta?: LearnTopicMeta;
+  markdown: string;
+  children: ReactNode;
+};
+
+export default function LessonPageLayout({
+  sectionLabel,
+  sectionSlug,
+  categorySlug,
+  topicsInCategory,
+  currentTopicSlug,
+  meta,
+  markdown,
+  children,
+}: Props) {
+  const toc = extractToc(markdown);
+
+  const currentIdx = topicsInCategory.findIndex(
+    (t) => t.slug === currentTopicSlug,
+  );
+  const prev = currentIdx > 0 ? topicsInCategory[currentIdx - 1] : undefined;
+  const next =
+    currentIdx >= 0 && currentIdx < topicsInCategory.length - 1
+      ? topicsInCategory[currentIdx + 1]
+      : undefined;
+
+  return (
+    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12 flex bg-[#f7f9fb]">
+      <aside className="fixed left-0 top-[60px] h-[calc(100vh-60px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col pt-4 pb-8 font-[var(--font-ui)] text-sm">
+        <div className="px-6 mb-8">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="relative w-12 h-12 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
+              <span className="material-symbols-outlined text-indigo-800">
+                school
+              </span>
+              <div className="absolute top-0 left-0 w-full h-1 bg-indigo-700" />
+            </div>
+            <div>
+              <h4 className="text-indigo-900 font-bold uppercase tracking-widest text-[10px]">
+                {sectionLabel}
+              </h4>
+              <p className="text-slate-500 text-[11px]">
+                {titleFromSlug(categorySlug)}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <nav className="flex-grow space-y-1 overflow-y-auto">
+          {topicsInCategory.map((t) => {
+            const active = t.slug === currentTopicSlug;
+            const href = `/learn/${sectionSlug}/${categorySlug}/${t.slug}`;
+            return (
+              <Link
+                key={t.slug}
+                href={href}
+                className={
+                  active
+                    ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
+                    : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all"
+                }
+              >
+                <span
+                  className="material-symbols-outlined text-lg"
+                  style={
+                    active ? { fontVariationSettings: "'FILL' 1" } : undefined
+                  }
+                >
+                  menu_book
+                </span>
+                <span className="truncate">
+                  {t.frontmatter.title ?? t.slug}
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="mt-auto border-t border-slate-200 pt-4">
+          <Link
+            className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
+            href={`/learn/${sectionSlug}`}
+          >
+            <span className="material-symbols-outlined text-lg">
+              arrow_back
+            </span>
+            <span>Back to syllabus</span>
+          </Link>
+        </div>
+      </aside>
+
+      <main className="ml-64 flex-grow bg-white min-h-screen">
+        <div className="max-w-[850px] mx-auto px-12 py-12">
+          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-8">
+            <span>Learn</span>
+            <span className="material-symbols-outlined text-[14px]">
+              chevron_right
+            </span>
+            <Link
+              href={`/learn/${sectionSlug}`}
+              className="hover:text-indigo-600 transition-colors"
+            >
+              {sectionLabel}
+            </Link>
+            <span className="material-symbols-outlined text-[14px]">
+              chevron_right
+            </span>
+            <span className="text-indigo-700">
+              {titleFromSlug(categorySlug)}
+            </span>
+          </div>
+
+          <header className="mb-12">
+            <h1 className="text-[40px] leading-[1.2] tracking-[-0.02em] font-semibold text-slate-900 mb-4">
+              {meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug)}
+            </h1>
+            <div className="flex flex-wrap items-center gap-6 text-slate-500">
+              {meta?.frontmatter.readingTime ? (
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-sm">
+                    schedule
+                  </span>
+                  <span className="text-sm">
+                    {meta.frontmatter.readingTime}
+                  </span>
+                </div>
+              ) : null}
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm">
+                  auto_stories
+                </span>
+                <span className="text-sm">Academic Material</span>
+              </div>
+            </div>
+            {meta?.frontmatter.description ? (
+              <p className="mt-6 text-[20px] leading-[1.7] text-slate-600 font-[var(--font-article)]">
+                {meta.frontmatter.description}
+              </p>
+            ) : null}
+          </header>
+
+          <article className="prose prose-slate prose-lg max-w-none">
+            {children}
+          </article>
+
+          <div className="mt-20 flex justify-between items-center pt-10 border-t border-slate-200">
+            {prev ? (
+              <Link
+                href={`/learn/${sectionSlug}/${categorySlug}/${prev.slug}`}
+                className="flex items-center gap-3 text-slate-500 hover:text-indigo-700 transition-all"
+              >
+                <span className="material-symbols-outlined">arrow_back</span>
+                <div className="text-left">
+                  <div className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
+                    Previous
+                  </div>
+                  <div className="font-semibold text-sm">
+                    {prev.frontmatter.title ?? prev.slug}
+                  </div>
+                </div>
+              </Link>
+            ) : (
+              <div />
+            )}
+
+            {next ? (
+              <Link
+                href={`/learn/${sectionSlug}/${categorySlug}/${next.slug}`}
+                className="flex items-center gap-3 text-indigo-700 hover:text-indigo-900 transition-all text-right"
+              >
+                <div className="text-right">
+                  <div className="text-[10px] uppercase font-bold tracking-widest text-indigo-400">
+                    Next Lesson
+                  </div>
+                  <div className="font-semibold text-sm">
+                    {next.frontmatter.title ?? next.slug}
+                  </div>
+                </div>
+                <span className="material-symbols-outlined">arrow_forward</span>
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      </main>
+
+      <aside className="hidden xl:block w-64 fixed right-0 top-[60px] h-[calc(100vh-60px)] pt-12 px-6">
+        <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-6">
+          On this page
+        </h5>
+        <nav className="space-y-3 border-l border-slate-100">
+          {toc.length === 0 ? (
+            <div className="pl-4 text-xs text-slate-400">No headings yet</div>
+          ) : (
+            toc.map((item) => (
+              <a
+                key={`${item.id}-${item.depth}`}
+                className={
+                  item.depth === 2
+                    ? "block pl-4 text-xs font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
+                    : "block pl-6 text-xs font-medium text-slate-500 hover:text-indigo-700 transition-colors"
+                }
+                href={`#${item.id}`}
+              >
+                {item.text}
+              </a>
+            ))
+          )}
+        </nav>
+      </aside>
+    </div>
+  );
+}
