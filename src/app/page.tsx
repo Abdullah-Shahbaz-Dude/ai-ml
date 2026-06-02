@@ -4,18 +4,18 @@ export default function Home() {
   return (
     <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 -mb-10 overflow-x-hidden sm:-mt-12 sm:-mb-12">
       <main className="relative">
-        <section className="relative flex h-[93vh] flex-col items-center justify-center overflow-hidden bg-slate-50">
+        <section className="relative flex min-h-[93vh] flex-col items-center justify-center overflow-hidden bg-slate-50 py-12 md:h-[93vh] md:py-0">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-slate-50 to-fuchsia-50" />
           <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-            <h1 className="mb-8 text-6xl font-semibold tracking-tight text-slate-900 md:text-8xl leading-none">
+            <h1 className="mb-6 text-4xl font-semibold leading-none tracking-tight text-slate-900 sm:text-6xl md:mb-8 md:text-8xl">
               Master the{" "}
               <span className="italic font-serif text-indigo-600">Theory</span>{" "}
               of Intelligence.
             </h1>
-            <h1 className="mx-auto max-w-2xl font-bold text-xl leading-relaxed text-indigo-900 md:text-2xl mt-20">
+            <h1 className="mx-auto mt-10 max-w-2xl text-base font-bold leading-relaxed text-indigo-900 sm:text-xl md:mt-20 md:text-2xl">
               Explore Learning Paths
             </h1>
-            <p>
+            <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
               Comprehensive AI education from fundamentals to production. Choose
               your learning journey.
             </p>
