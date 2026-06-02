@@ -1,0 +1,57 @@
+---
+title: "Indexing"
+description: "How database indexes speed up queries (and the trade-offs)."
+date: "2026-04-17"
+readingTime: "8 min"
+tags: ["database", "sql", "performance"]
+---
+
+In databases, **indexing** is a technique used to quickly locate and access data without scanning every row.
+
+Think of it like the index at the back of a textbook: you jump straight to the page instead of flipping through everything.
+
+---
+
+## How It Works
+
+When you create an index on a column (or set of columns), the database builds a separate data structure (often a **B-Tree**) that stores:
+
+- the indexed value
+- a pointer to the matching row
+
+### Without an index (full table scan)
+
+The database checks rows one by one until it finds a match.
+
+### With an index
+
+The database searches the organized index and jumps directly to the row.
+
+---
+
+## Common Types of Indexes
+
+| Type | Description |
+| --- | --- |
+| Primary Index | Automatically created for a primary key. Ensures uniqueness. |
+| Unique Index | Prevents duplicate values (e.g. email). |
+| Clustered Index | Controls physical row order (usually one per table). |
+| Non-Clustered Index | Separate structure from table rows; many allowed. |
+
+---
+
+## The Trade-Off: Speed vs Storage
+
+Indexes speed up **READs**, but they add cost:
+
+- **Write performance:** inserts/updates/deletes must update indexes too.
+- **Storage space:** indexes consume disk.
+
+---
+
+## Example SQL
+
+```sql
+CREATE INDEX idx_user_email
+ON users(email);
+```

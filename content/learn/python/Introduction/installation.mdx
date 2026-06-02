@@ -1,0 +1,188 @@
+---
+title: "Installation"
+description: "Learn how to install Python on your computer"
+categoryOrder: 2
+order: 3
+---
+
+### Recommended Way (2026)
+
+- **Latest Version**: **Python 3.14.5** (as of June 2026)
+
+- Always download from the **official website**: [https://www.python.org/downloads/](https://www.python.org/downloads/)
+
+---
+
+### 1. **Windows**
+
+1. Go to [python.org/downloads](https://www.python.org/downloads/)
+
+![Add Python to PATH](/python/image.png)
+
+2. Click on **"Download Python 3.14.5"** (it usually auto-detects Windows)
+
+3. Download the **Windows installer (64-bit)** (`python-3.14.5-amd64.exe`)
+
+#### During Installation:
+
+- **Important**: Check the box **"Add python.exe to PATH"** (at the bottom)
+
+- Click **"Install Now"** (recommended)
+
+- Or choose **"Customize installation"** if you want to change location
+
+4. Wait for installation to finish → Click **Close**
+
+#### Verify Installation:
+
+Open **Command Prompt** and type:
+
+```cmd
+
+python --version
+
+```
+
+or
+
+```cmd
+
+python -V
+
+```
+
+You should see `Python 3.14.5`
+
+---
+
+### 2. **macOS**
+
+#### Method A: Official Installer (Recommended for beginners)
+
+1. Go to [python.org/downloads](https://www.python.org/downloads/)
+
+2. Download **macOS installer** (`python-3.14.5-macos11.pkg`)
+
+3. Open the downloaded `.pkg` file and follow the installer
+
+4. After installation, open **Terminal** and run:
+
+```bash
+
+python3 --version
+
+```
+
+#### Method B: Using Homebrew (Best for developers)
+
+```bash
+
+# Install Homebrew first (if not installed)
+
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+
+
+# Install Python
+
+brew install python
+
+```
+
+---
+
+### 3. **Linux**
+
+#### Ubuntu / Debian / Linux Mint
+
+```bash
+
+sudo apt update
+
+sudo apt install python3 python3-pip python3-venv -y
+
+```
+
+#### Fedora / RHEL / Rocky Linux
+
+```bash
+
+sudo dnf install python3 python3-pip -y
+
+```
+
+#### Arch Linux / Manjaro
+
+```bash
+
+sudo pacman -S python python-pip
+
+```
+
+#### Verify:
+
+```bash
+
+python3 --version
+
+pip3 --version
+
+```
+
+---
+
+### After Installation – Must-Do Steps
+
+1. **Update pip** (Python's package manager):
+
+```bash
+
+python -m pip install --upgrade pip
+
+```
+
+2. **Install virtual environment tool** (highly recommended):
+
+```bash
+
+python -m pip install virtualenv
+
+```
+
+3. **Test Python**:
+
+Open terminal/cmd and type `python` (or `python3` on Linux/macOS), then:
+
+```python
+
+print("Hello, Python!")
+
+```
+
+Type `exit()` to quit.
+
+---
+
+### Bonus Tips
+
+- **Use VS Code** as editor (best for Python)
+
+- Install **Python extension** in VS Code
+
+- Always use **virtual environments** for projects:
+
+```bash
+
+python -m venv myproject
+
+# Windows: myproject\Scripts\activate
+
+# macOS/Linux: source myproject/bin/activate
+
+```
+
+Would you like me to give you the installation steps for a **specific operating system** in more detail? Just tell me:
+
+- Windows / macOS / Linux
+
+- Or if you want it for **Anaconda/Miniconda** instead.

@@ -1,0 +1,61 @@
+---
+title: "FastAPI Authentication (JWT)"
+description: "OAuth2 password flow with JWT: hashing, token issuance, and route protection."
+date: "2026-04-17"
+readingTime: "12 min"
+tags: ["fastapi", "backend", "security", "jwt"]
+---
+
+Implementing authentication in a FastAPI application with a PostgreSQL backend commonly follows **OAuth2 password flow** with **JWT**.
+
+---
+
+## High-level workflow
+
+1. client sends username/password
+2. server validates user + password hash
+3. server issues JWT
+4. client sends JWT in `Authorization: Bearer ...`
+5. server validates token signature + expiry
+
+---
+
+## Core components
+
+### Database layer
+
+- store **hashed passwords**, never raw passwords
+- tables like `users(id, username, hashed_password, ...)`
+
+### Password hashing
+
+Use `passlib[bcrypt]`:
+
+- verify: `verify(plain, hashed)`
+- hash: `hash(password)`
+
+### JWT handling
+
+Common library: `python-jose`.
+
+A JWT contains:
+
+- header
+- payload (claims like `sub`, `exp`)
+- signature (protects integrity)
+
+### FastAPI utilities
+
+FastAPI provides `OAuth2PasswordBearer` to extract and validate tokens.
+
+---
+
+## Protecting routes
+
+```python
+@app.get("/users/me")
+def read_users_me(current_user: User = Depends(get_current_user)):
+    return current_user
+```
+
+`get_current_user` becomes the gatekeeper and returns `401` if token is invalid.
