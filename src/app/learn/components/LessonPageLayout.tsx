@@ -1,21 +1,16 @@
+"use client";
+
 import type { LearnTopicMeta } from "@/lib/content/learn";
+import { slugifyHeading } from "@/lib/slugifyHeading";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useState } from "react";
 
 type TocItem = {
   depth: number;
   id: string;
   text: string;
 };
-
-export function slugifyHeading(text: string) {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
-}
 
 export function extractToc(markdown: string): TocItem[] {
   const lines = markdown.split("\n");
@@ -66,6 +61,7 @@ export default function LessonPageLayout({
   children,
 }: Props) {
   const toc = extractToc(markdown);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const sortedTopics = [...topicsInCategory].sort((a, b) => {
     const aOrder = a.frontmatter.order;
@@ -86,8 +82,8 @@ export default function LessonPageLayout({
       : undefined;
 
   return (
-    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12 flex bg-[#f7f9fb]">
-      <aside className="fixed left-0 top-[60px] h-[calc(100vh-60px)] w-64 bg-slate-50 border-r border-slate-200 flex flex-col pt-4 pb-8 font-[var(--font-ui)] text-sm">
+    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 flex bg-[#f7f9fb] sm:-mt-12">
+      <aside className="fixed left-0 top-[60px] hidden h-[calc(100vh-60px)] w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex">
         <div className="px-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="relative w-12 h-12 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
@@ -150,8 +146,99 @@ export default function LessonPageLayout({
         </div>
       </aside>
 
-      <main className="ml-64 flex-grow bg-white min-h-screen xl:mr-64">
-        <div className="max-w-[980px] mx-auto px-10 py-12">
+      <main className="relative flex-grow bg-white min-h-screen md:ml-64 xl:mr-64">
+        {mobileNavOpen ? (
+          <button
+            type="button"
+            aria-label="Close navigation"
+            className="absolute inset-0 z-40 bg-black/30 md:hidden"
+            onClick={() => setMobileNavOpen(false)}
+          />
+        ) : null}
+
+        <aside
+          className={
+            mobileNavOpen
+              ? "absolute left-0 top-0 z-50 flex h-full w-80 max-w-[85vw] flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 text-sm md:hidden"
+              : "hidden"
+          }
+        >
+          <div className="px-6 mb-6 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="relative w-10 h-10 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
+                <span className="material-symbols-outlined text-indigo-800">
+                  school
+                </span>
+                <div className="absolute top-0 left-0 w-full h-1 bg-indigo-700" />
+              </div>
+              <div>
+                <h4 className="text-indigo-900 font-bold uppercase tracking-widest text-[10px]">
+                  {sectionLabel}
+                </h4>
+                <p className="text-slate-500 text-[11px]">
+                  {titleFromSlug(categorySlug)}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              aria-label="Close navigation"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700"
+              onClick={() => setMobileNavOpen(false)}
+            >
+              <span className="material-symbols-outlined text-[18px]">
+                close
+              </span>
+            </button>
+          </div>
+
+          <nav className="flex-grow space-y-1 overflow-y-auto">
+            {sortedTopics.map((t) => {
+              const active = t.slug === currentTopicSlug;
+              const href = `/learn/${sectionSlug}/${categorySlug}/${t.slug}`;
+              return (
+                <Link
+                  key={t.slug}
+                  href={href}
+                  onClick={() => setMobileNavOpen(false)}
+                  className={
+                    active
+                      ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
+                      : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all"
+                  }
+                >
+                  <span
+                    className="material-symbols-outlined text-lg"
+                    style={
+                      active ? { fontVariationSettings: "'FILL' 1" } : undefined
+                    }
+                  >
+                    menu_book
+                  </span>
+                  <span className="truncate">
+                    {t.frontmatter.title ?? t.slug}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="mt-auto border-t border-slate-200 pt-4">
+            <Link
+              className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
+              href={`/learn/${sectionSlug}`}
+              onClick={() => setMobileNavOpen(false)}
+            >
+              <span className="material-symbols-outlined text-lg">
+                arrow_back
+              </span>
+              <span>Back to syllabus</span>
+            </Link>
+          </div>
+        </aside>
+
+        <div className="max-w-[980px] mx-auto px-3 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
           <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-8">
             <span>Learn</span>
             <span className="material-symbols-outlined text-[14px]">
@@ -169,6 +256,19 @@ export default function LessonPageLayout({
             <span className="text-indigo-700">
               {titleFromSlug(categorySlug)}
             </span>
+          </div>
+
+          <div className="mb-6 md:hidden">
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700"
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <span className="material-symbols-outlined text-[18px]">
+                menu
+              </span>
+              <span>Contents</span>
+            </button>
           </div>
 
           <header className="mb-12">

@@ -2,9 +2,8 @@ import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { getLearnSectionTopics } from "@/lib/content/learn";
-import LessonPageLayout, {
-  slugifyHeading,
-} from "@/app/learn/components/LessonPageLayout";
+import { slugifyHeading } from "@/lib/slugifyHeading";
+import LessonPageLayout from "@/app/learn/components/LessonPageLayout";
 import LessonMarkdown from "@/app/learn/components/LessonMarkdown";
 
 type Params = { slug: string; topic: string };
