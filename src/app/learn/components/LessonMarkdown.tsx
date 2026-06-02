@@ -1,0 +1,227 @@
+import remarkGfm from "remark-gfm";
+import ReactMarkdown from "react-markdown";
+import CodeBlock from "@/app/learn/components/CodeBlock";
+import Tabs, { Tab } from "@/app/learn/components/Tabs";
+
+type Props = {
+  markdown: string;
+  headingId: (text: string) => string;
+};
+
+function normalizeText(children: unknown): string {
+  if (typeof children === "string") return children;
+  if (Array.isArray(children)) return children.map(normalizeText).join("");
+  if (
+    children &&
+    typeof children === "object" &&
+    "props" in (children as any)
+  ) {
+    return normalizeText((children as any).props?.children);
+  }
+  return "";
+}
+
+type ParsedBlock =
+  | { type: "markdown"; content: string }
+  | {
+      type: "tabs";
+      defaultValue?: string;
+      tabs: Array<{ value?: string; label?: string; content: string }>;
+    };
+
+function parseTabsBlocks(markdown: string): ParsedBlock[] {
+  const lines = markdown.split("\n");
+  const blocks: ParsedBlock[] = [];
+
+  let i = 0;
+  let buffer: string[] = [];
+
+  const flushBuffer = () => {
+    const content = buffer.join("\n").trimEnd();
+    if (content.length) blocks.push({ type: "markdown", content });
+    buffer = [];
+  };
+
+  while (i < lines.length) {
+    const line = lines[i].replace(/\r$/, "");
+    const tabsStart = line.match(/^\s*:::tabs\{([^}]*)\}\s*$/);
+    if (!tabsStart) {
+      buffer.push(line);
+      i += 1;
+      continue;
+    }
+
+    flushBuffer();
+
+    const attrs = tabsStart[1] ?? "";
+    const defaultMatch = attrs.match(
+      /default\s*=\s*"([^"]+)"|default\s*=\s*'([^']+)'/,
+    );
+    const defaultValue = defaultMatch?.[1] ?? defaultMatch?.[2];
+
+    i += 1;
+    const tabs: Array<{ value?: string; label?: string; content: string }> = [];
+
+    while (
+      i < lines.length &&
+      !lines[i].replace(/\r$/, "").match(/^\s*:::\s*$/)
+    ) {
+      const current = lines[i].replace(/\r$/, "");
+      const tabStart = current.match(/^\s*:::tab\{([^}]*)\}\s*$/);
+      if (!tabStart) {
+        i += 1;
+        continue;
+      }
+
+      const tabAttrs = tabStart[1] ?? "";
+      const valueMatch = tabAttrs.match(
+        /value\s*=\s*"([^"]+)"|value\s*=\s*'([^']+)'/,
+      );
+      const labelMatch = tabAttrs.match(
+        /label\s*=\s*"([^"]+)"|label\s*=\s*'([^']+)'/,
+      );
+      const value = valueMatch?.[1] ?? valueMatch?.[2];
+      const label = labelMatch?.[1] ?? labelMatch?.[2];
+
+      i += 1;
+      const tabLines: string[] = [];
+      while (
+        i < lines.length &&
+        !lines[i].replace(/\r$/, "").match(/^\s*:::\s*$/)
+      ) {
+        tabLines.push(lines[i].replace(/\r$/, ""));
+        i += 1;
+      }
+
+      if (
+        i < lines.length &&
+        lines[i].replace(/\r$/, "").match(/^\s*:::\s*$/)
+      ) {
+        i += 1;
+      }
+
+      tabs.push({ value, label, content: tabLines.join("\n").trim() });
+    }
+
+    if (i < lines.length && lines[i].replace(/\r$/, "").match(/^\s*:::\s*$/)) {
+      i += 1;
+    }
+
+    blocks.push({ type: "tabs", defaultValue, tabs });
+  }
+
+  flushBuffer();
+  return blocks;
+}
+
+export default function LessonMarkdown({ markdown, headingId }: Props) {
+  const normalized = markdown
+    .replace(/^\s*#\s+.*\n+/, "")
+    .replace(/^\s*\n+/, "");
+
+  const parsed = parseTabsBlocks(normalized);
+
+  const mdComponents = {
+    h2: (props: any) => {
+      const txt = normalizeText(props.children);
+      return <h2 id={headingId(txt)}>{props.children}</h2>;
+    },
+    h3: (props: any) => {
+      const txt = normalizeText(props.children);
+      return <h3 id={headingId(txt)}>{props.children}</h3>;
+    },
+    hr: () => <hr className="my-10" />,
+    img: (props: any) => (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        {...props}
+        className={
+          "my-10 w-full rounded-2xl border border-slate-200 shadow-[0_16px_40px_rgba(15,23,42,0.08)]"
+        }
+        alt={props.alt ?? ""}
+      />
+    ),
+    table: ({ children }: any) => (
+      <div className="not-prose my-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
+        <table className="w-full border-collapse text-sm">{children}</table>
+      </div>
+    ),
+    thead: ({ children }: any) => (
+      <thead className="bg-slate-50/80 text-slate-900">{children}</thead>
+    ),
+    th: ({ children }: any) => (
+      <th className="px-4 py-3 text-left font-semibold">{children}</th>
+    ),
+    td: ({ children }: any) => (
+      <td className="px-4 py-3 align-top text-slate-700">{children}</td>
+    ),
+    pre: (props: any) => {
+      const child = Array.isArray(props.children)
+        ? props.children[0]
+        : props.children;
+      const className = (child as any)?.props?.className as string | undefined;
+      const code = normalizeText((child as any)?.props?.children);
+      const language = className?.startsWith("language-")
+        ? className.replace("language-", "")
+        : undefined;
+
+      if (language || className) {
+        return <CodeBlock code={code} language={language} />;
+      }
+
+      return (
+        <pre className="my-8 overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50 px-5 py-5 text-[13px] leading-relaxed text-slate-900 shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
+          {props.children}
+        </pre>
+      );
+    },
+    code: (props: any) => {
+      const inline = !props.className;
+      if (inline) {
+        return (
+          <code className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[0.92em] text-slate-900">
+            {props.children}
+          </code>
+        );
+      }
+      return <code {...props} />;
+    },
+  };
+
+  return (
+    <>
+      {parsed.map((block, idx) => {
+        if (block.type === "markdown") {
+          return (
+            <ReactMarkdown
+              key={`md-${idx}`}
+              remarkPlugins={[remarkGfm]}
+              components={mdComponents as any}
+            >
+              {block.content}
+            </ReactMarkdown>
+          );
+        }
+
+        return (
+          <Tabs key={`tabs-${idx}`} defaultValue={block.defaultValue}>
+            {block.tabs.map((t, tIdx) => (
+              <Tab
+                key={`${t.value ?? tIdx}`}
+                value={t.value ?? String(tIdx)}
+                label={t.label ?? t.value ?? `Tab ${tIdx + 1}`}
+              >
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  components={mdComponents as any}
+                >
+                  {t.content}
+                </ReactMarkdown>
+              </Tab>
+            ))}
+          </Tabs>
+        );
+      })}
+    </>
+  );
+}

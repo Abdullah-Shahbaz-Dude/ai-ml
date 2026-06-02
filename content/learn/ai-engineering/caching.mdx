@@ -1,0 +1,47 @@
+---
+title: "Caching"
+description: "Caching basics: cache hits/misses, where to cache, and invalidation."
+date: "2026-04-17"
+readingTime: "12 min"
+tags: ["backend", "performance", "redis", "caching"]
+---
+
+At its core, **caching** is storing copies of data in a faster place (a cache) so future requests are faster.
+
+---
+
+## Hit vs Miss
+
+When a system needs data:
+
+1. check cache
+2. **cache hit:** return immediately
+3. **cache miss:** fetch from source (DB/API)
+4. store result back into cache
+
+---
+
+## Why use caching?
+
+- speed
+- reduced backend load
+- cost efficiency
+
+---
+
+## Common caching locations
+
+| Type | Location | Purpose |
+| --- | --- | --- |
+| Browser cache | user device | static assets |
+| CDN cache | edge servers | global performance |
+| DB/query cache | server RAM | fast repeated queries |
+| CPU cache | processor | instruction/data speed |
+
+---
+
+## The hard part: invalidation
+
+Stale cache is dangerous when data changes.
+
+A common approach is **TTL** (time-to-live), where cached entries expire automatically.

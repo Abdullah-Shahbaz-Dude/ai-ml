@@ -1,14 +1,16 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
+/** @type {import('@next/mdx').NextConfigWithMDX} */
 const nextConfig: NextConfig = {
-  pageExtensions: ["ts", "tsx"],
+  pageExtensions: ["ts", "tsx", "md", "mdx"],
+
   experimental: {
-    mdxRs: false,
+    mdxRs: true,
   },
+
   async rewrites() {
     return [
-      // Error overlay / Monaco may request stackframe.js with a relative URL
-      // from /practice/[id], resulting in /practice/stackframe.js (404).
       {
         source: "/practice/stackframe.js",
         destination: "/stackframe.js",
@@ -17,4 +19,14 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withMDX = createMDX({
+  extension: /\.mdx?$/,
+  options: {
+    remarkPlugins: [],
+    rehypePlugins: [],
+    // This is key - don't pass complex objects here
+    providerImportSource: "next-mdx-import-source-file",
+  },
+});
+
+export default withMDX(nextConfig);

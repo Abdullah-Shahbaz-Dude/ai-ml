@@ -1,14 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f7f9fb;
   --foreground: #0f172a;
   --foreground-muted: #475569;
   --border: #e2e8f0;
 }
 
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
 html {
   font-size: 18px;
+  overflow-x: hidden;
 }
 
 @theme inline {
@@ -21,5 +43,253 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+}
+
+.prose {
+  max-width: 65ch;
+  line-height: 1.75;
+  font-family: var(--font-article);
+  font-size: 20px;
+}
+
+.prose h1 {
+  margin: 0 0 0.9em;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.prose h2 {
+  margin: 1.6em 0 0.6em;
+  font-size: 2rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #1e1b4b;
+}
+
+.prose h3 {
+  margin: 1.4em 0 0.5em;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: #1e1b4b;
+}
+
+.prose h2 {
+  padding-top: 0.4rem;
+}
+
+.prose h2::after {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: 2px;
+  margin-top: 0.6rem;
+  background: rgba(55, 48, 163, 0.18);
+  border-radius: 999px;
+}
+
+.prose h2,
+.prose h3 {
+  scroll-margin-top: 90px;
+}
+
+.prose p {
+  margin: 0.9em 0;
+  color: #334155;
+}
+
+.prose a {
+  color: #4338ca;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: #312e81;
+}
+
+.prose strong {
+  color: #0f172a;
+}
+
+.prose ul,
+.prose ol {
+  margin: 1em 0;
+  padding-left: 1.25em;
+  color: #334155;
+}
+
+.prose li {
+  margin: 0.35em 0;
+}
+
+.prose hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding: 0.75em 1em;
+  border-left: 4px solid #c7d2fe;
+  background: #eef2ff;
+  border-radius: 0.75rem;
+  color: #334155;
+}
+
+.prose pre {
+  margin: 1.2em 0;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  background: #f8fafc;
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  color: #0f172a;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.prose code {
+  font-family: var(
+    --font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
+}
+
+.prose :not(pre) > code {
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  background: rgba(238, 242, 255, 0.7);
+  color: #312e81;
+  font-size: 0.9em;
+}
+
+.prose img {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+.prose figure {
+  margin: 2rem 0;
+}
+
+.prose figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: #64748b;
+  font-style: italic;
+  text-align: center;
+}
+
+.prose table {
+  width: 100%;
+  margin: 1.6rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+}
+
+.prose thead th {
+  background: rgba(241, 245, 249, 0.75);
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose tbody tr:hover {
+  background: rgba(238, 242, 255, 0.35);
+}
+
+.prose.prose-slate h2,
+.prose.prose-slate h3 {
+  color: #1f108e;
+}
+
+.prose.prose-slate p,
+.prose.prose-slate li {
+  color: #475569;
+}
+
+.prose.prose-slate a {
+  color: #1f108e;
+}
+
+.prose.prose-slate a:hover {
+  color: #3730a3;
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(195, 192, 255, 0.15),
+      transparent
+    ),
+    radial-gradient(circle at bottom left, rgba(55, 48, 163, 0.05), transparent);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.course-masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-auto-rows: 200px;
+  gap: 24px;
+}
+
+.course-masonry-item-tall {
+  grid-row: span 2;
+}
+
+.course-masonry-item-wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 767px) {
+  .course-masonry-item-wide {
+    grid-column: span 1;
+  }
 }

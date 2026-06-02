@@ -1,51 +1,95 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import PythonCategoryClient from "./PythonCategoryClient";
+import CourseCatalogClient from "../../components/CourseCatalogClient";
 
 type Params = { slug: string };
 
 // Python categories data - updated to match new structure
 const PYTHON_CATEGORIES = [
-  { 
-    slug: "fundamentals", 
+  {
+    slug: "fundamentals",
     title: "Python Fundamentals",
-    description: "Master Python syntax, variable assignment, naming conventions, and basic programming concepts.",
-    topics: ["Syntax & Variables", "Data Types", "Control Flow", "Functions", "Exception Handling", "File I/O", "Modules & Packages", "Standard Library", "Best Practices"],
-    color: "emerald"
+    description:
+      "Master Python syntax, variable assignment, naming conventions, and basic programming concepts.",
+    topics: [
+      "Syntax & Variables",
+      "Data Types",
+      "Control Flow",
+      "Functions",
+      "Exception Handling",
+      "File I/O",
+      "Modules & Packages",
+      "Standard Library",
+      "Best Practices",
+    ],
+    color: "emerald",
   },
-  { 
-    slug: "data-structures", 
+  {
+    slug: "data-structures",
     title: "Data Structures",
-    description: "List operations, methods, slicing, and when to use tuples vs lists.",
-    topics: ["Lists & Tuples", "Dictionaries & Sets", "Strings & Methods", "Collections Module", "Data Manipulation", "Comprehensions", "Iterators", "Generators", "Advanced Structures"],
-    color: "blue"
+    description:
+      "List operations, methods, slicing, and when to use tuples vs lists.",
+    topics: [
+      "Lists & Tuples",
+      "Dictionaries & Sets",
+      "Strings & Methods",
+      "Collections Module",
+      "Data Manipulation",
+      "Comprehensions",
+      "Iterators",
+      "Generators",
+      "Advanced Structures",
+    ],
+    color: "blue",
   },
-  { 
-    slug: "oop-advanced", 
+  {
+    slug: "oop-advanced",
     title: "OOP & Advanced Python",
-    description: "Classes, objects, attributes, methods, and OOP principles in Python.",
-    topics: ["Classes & Objects", "Inheritance", "Polymorphism", "Decorators", "Context Managers", "Metaclasses", "Descriptors", "Design Patterns", "Async Programming"],
-    color: "purple"
+    description:
+      "Classes, objects, attributes, methods, and OOP principles in Python.",
+    topics: [
+      "Classes & Objects",
+      "Inheritance",
+      "Polymorphism",
+      "Decorators",
+      "Context Managers",
+      "Metaclasses",
+      "Descriptors",
+      "Design Patterns",
+      "Async Programming",
+    ],
+    color: "purple",
   },
-  { 
-    slug: "web-data-science", 
+  {
+    slug: "web-data-science",
     title: "Web & Data Science",
-    description: "Building web applications, routing, templates, and RESTful APIs with Flask.",
-    topics: ["Web Frameworks", "APIs & REST", "Database Integration", "Data Analysis", "Machine Learning", "Web Scraping", "Testing", "Deployment", "DevOps"],
-    color: "orange"
-  }
+    description:
+      "Building web applications, routing, templates, and RESTful APIs with Flask.",
+    topics: [
+      "Web Frameworks",
+      "APIs & REST",
+      "Database Integration",
+      "Data Analysis",
+      "Machine Learning",
+      "Web Scraping",
+      "Testing",
+      "Deployment",
+      "DevOps",
+    ],
+    color: "orange",
+  },
 ];
 
 // Sample content for the first topic
 const getFirstTopicContent = (categorySlug: string) => {
-  const category = PYTHON_CATEGORIES.find(c => c.slug === categorySlug);
+  const category = PYTHON_CATEGORIES.find((c) => c.slug === categorySlug);
   if (!category) return null;
 
   const firstTopic = category.topics[0];
-  
+
   // Sample content based on category
   const contentMap: { [key: string]: any } = {
-    "fundamentals": {
+    fundamentals: {
       title: "Syntax & Variables",
       content: `
 # Python Syntax & Variables
@@ -98,7 +142,7 @@ _private_var = "secret"
 # 2nd_name = "invalid"  # Cannot start with number
 # class = "invalid"     # Cannot use keywords
 \`\`\`
-      `
+      `,
     },
     "data-structures": {
       title: "Lists & Tuples",
@@ -154,13 +198,15 @@ y = coordinates[1]  # 20
 # Tuple unpacking
 x, y = coordinates
 \`\`\`
-      `
-    }
+      `,
+    },
   };
 
   return {
     title: firstTopic,
-    content: contentMap[categorySlug]?.content || `# ${firstTopic}\n\nContent for ${firstTopic} will be available soon.`
+    content:
+      contentMap[categorySlug]?.content ||
+      `# ${firstTopic}\n\nContent for ${firstTopic} will be available soon.`,
   };
 };
 
@@ -170,24 +216,52 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function PythonCategoryPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function PythonCategoryPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  
-  const category = PYTHON_CATEGORIES.find(c => c.slug === slug);
-  
+
+  const category = PYTHON_CATEGORIES.find((c) => c.slug === slug);
+
   if (!category) {
     notFound();
   }
 
-  const firstTopicContent = getFirstTopicContent(slug);
+  const topicChapters = (category.topics || []).map((t) => ({
+    title: t,
+    description: category.description,
+    slug: t
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, ""),
+  }));
 
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <PythonCategoryClient 
-        category={category}
-        categories={PYTHON_CATEGORIES}
-        firstTopicContent={firstTopicContent}
-        currentSlug={slug}
+      <CourseCatalogClient
+        brandLabel="ScholarAI"
+        sidebarTitle="Course Catalog"
+        sidebarSubtitle="Python Series"
+        sidebarItems={[
+          {
+            label: "All Courses",
+            href: "/learn/python",
+            active: false,
+            icon: "school",
+          },
+          ...PYTHON_CATEGORIES.map((c) => ({
+            label: c.title,
+            href: `/learn/python/${c.slug}`,
+            active: c.slug === slug,
+            icon: "code",
+          })),
+        ]}
+        pageTitle="Visual Exploration"
+        pageDescription="Discover our curated library of Python modules. Each path is designed for clarity, depth, and scholarly excellence."
+        chapters={topicChapters}
+        baseHref={`/learn/python/${slug}`}
       />
     </Suspense>
   );

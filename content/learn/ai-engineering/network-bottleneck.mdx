@@ -1,0 +1,49 @@
+---
+title: "Network Bottleneck"
+description: "Why huge payloads feel slow: bandwidth limits, parsing, packet loss, and costs."
+date: "2026-04-17"
+readingTime: "8 min"
+tags: ["backend", "performance", "networking"]
+---
+
+A **Network Bottleneck** is the "straw" your data must travel through.
+
+If you try to send a 50MB JSON response to a user on slow mobile internet, it will feel broken.
+
+![Network bottleneck diagram](/obsidian/Pasted%20image%2020260407150521.png)
+
+---
+
+## 1) Throughput & bandwidth
+
+Every network has a maximum bandwidth (Mbps/Gbps). If the payload is big, transfer time becomes seconds to minutes.
+
+---
+
+## 2) Serialization & parsing
+
+Even after transfer:
+
+- server must serialize rows into JSON
+- browser must parse JSON back into objects
+
+Large payloads cost CPU.
+
+---
+
+## 3) Packet loss
+
+Big downloads are more sensitive to packet loss and retransmits, especially on unstable connections.
+
+---
+
+## 4) Cost and data caps
+
+- cloud providers charge for egress
+- users pay for data
+
+---
+
+## Summary
+
+Pagination keeps payload sizes consistent, which keeps apps reliable.
