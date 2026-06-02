@@ -146,7 +146,7 @@ export default function LessonPageLayout({
         </div>
       </aside>
 
-      <main className="relative flex-grow bg-white min-h-screen md:ml-64 xl:mr-64">
+      <main className="relative min-w-0 flex-grow bg-white min-h-screen md:ml-64 xl:mr-64">
         {mobileNavOpen ? (
           <button
             type="button"
@@ -238,7 +238,7 @@ export default function LessonPageLayout({
           </div>
         </aside>
 
-        <div className="max-w-[980px] mx-auto px-3 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
+        <div className="max-w-[980px] mx-auto px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
           <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-8">
             <span>Learn</span>
             <span className="material-symbols-outlined text-[14px]">
@@ -272,7 +272,7 @@ export default function LessonPageLayout({
           </div>
 
           <header className="mb-12">
-            <h1 className="text-[40px] leading-[1.2] tracking-[-0.02em] font-semibold text-slate-900 mb-4">
+            <h1 className="text-3xl leading-[1.2] tracking-[-0.02em] font-semibold text-slate-900 mb-4 sm:text-[40px]">
               {meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug)}
             </h1>
             <div className="flex flex-wrap items-center gap-6 text-slate-500">
@@ -294,17 +294,17 @@ export default function LessonPageLayout({
               </div>
             </div>
             {meta?.frontmatter.description ? (
-              <p className="mt-6 text-[20px] leading-[1.7] text-slate-600">
+              <p className="mt-6 text-base leading-[1.7] text-slate-600 sm:text-[20px]">
                 {meta.frontmatter.description}
               </p>
             ) : null}
           </header>
 
-          <article className="prose prose-slate prose-lg max-w-none">
+          <article className="prose prose-slate max-w-none break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
             {children}
           </article>
 
-          <div className="mt-20 flex justify-between items-center pt-10 border-t border-slate-200">
+          <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">
             {prev ? (
               <Link
                 href={`/learn/${sectionSlug}/${categorySlug}/${prev.slug}`}
@@ -327,7 +327,7 @@ export default function LessonPageLayout({
             {next ? (
               <Link
                 href={`/learn/${sectionSlug}/${categorySlug}/${next.slug}`}
-                className="flex items-center gap-3 text-indigo-700 hover:text-indigo-900 transition-all text-right"
+                className="flex items-center gap-3 text-indigo-700 hover:text-indigo-900 transition-all text-right sm:justify-end"
               >
                 <div className="text-right">
                   <div className="text-[10px] uppercase font-bold tracking-widest text-indigo-400">
