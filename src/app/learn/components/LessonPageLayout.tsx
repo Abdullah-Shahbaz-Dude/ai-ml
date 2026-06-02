@@ -194,7 +194,7 @@ export default function LessonPageLayout({
               </div>
             </div>
             {meta?.frontmatter.description ? (
-              <p className="mt-6 text-[20px] leading-[1.7] text-slate-600 font-[var(--font-article)]">
+              <p className="mt-6 text-[20px] leading-[1.7] text-slate-600">
                 {meta.frontmatter.description}
               </p>
             ) : null}

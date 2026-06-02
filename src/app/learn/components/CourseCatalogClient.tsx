@@ -72,13 +72,11 @@ export default function CourseCatalogClient({
   }, [chapters]);
 
   return (
-    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12 min-h-screen bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900">
+    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12 min-h-screen bg-[#f7f9fb] text-slate-900">
       <aside className="fixed left-0 top-0 hidden h-full w-64 flex-col space-y-2 border-r border-slate-200 bg-slate-50 pt-20 pb-8 lg:flex">
         <div className="mb-6 px-6">
-          <h2 className="font-[var(--font-ui)] text-lg font-black text-slate-900">
-            {sidebarTitle}
-          </h2>
-          <p className="font-[var(--font-ui)] text-[10px] uppercase tracking-widest text-slate-500">
+          <h2 className="text-lg font-black text-slate-900">{sidebarTitle}</h2>
+          <p className="text-[10px] uppercase tracking-widest text-slate-500">
             {sidebarSubtitle}
           </p>
         </div>
@@ -90,8 +88,8 @@ export default function CourseCatalogClient({
               href={item.href}
               className={
                 item.active
-                  ? "flex items-center gap-3 bg-indigo-50/50 px-6 py-3 font-[var(--font-ui)] text-xs font-bold uppercase tracking-widest text-indigo-900 border-l-4 border-indigo-700 transition-all"
-                  : "flex items-center gap-3 px-6 py-3 font-[var(--font-ui)] text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
+                  ? "flex items-center gap-3 bg-indigo-50/50 px-6 py-3 text-xs font-bold uppercase tracking-widest text-indigo-900 border-l-4 border-indigo-700 transition-all"
+                  : "flex items-center gap-3 px-6 py-3 text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
               }
             >
               <span className="material-symbols-outlined">
@@ -105,14 +103,14 @@ export default function CourseCatalogClient({
         <div className="mt-auto space-y-1">
           <Link
             href="#"
-            className="flex items-center gap-3 px-6 py-3 font-[var(--font-ui)] text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
+            className="flex items-center gap-3 px-6 py-3 text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
           >
             <span className="material-symbols-outlined">settings</span>
             Settings
           </Link>
           <Link
             href="#"
-            className="flex items-center gap-3 px-6 py-3 font-[var(--font-ui)] text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
+            className="flex items-center gap-3 px-6 py-3 text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
           >
             <span className="material-symbols-outlined">help</span>
             Support
@@ -123,10 +121,10 @@ export default function CourseCatalogClient({
       <main className="min-h-screen px-8 pb-16 pt-24 lg:ml-64">
         <div className="mx-auto max-w-[1280px]">
           <header className="mb-12">
-            <h1 className="font-[var(--font-ui)] text-[40px] font-semibold tracking-[-0.02em] text-indigo-900 mb-4">
+            <h1 className="text-[40px] font-semibold tracking-[-0.02em] text-indigo-900 mb-4">
               {pageTitle}
             </h1>
-            <p className="max-w-2xl font-[var(--font-article)] text-[20px] leading-[1.7] text-slate-600">
+            <p className="max-w-2xl text-[20px] leading-[1.7] text-slate-600">
               {pageDescription}
             </p>
           </header>
@@ -141,13 +139,13 @@ export default function CourseCatalogClient({
                     className="course-masonry-item-wide relative flex cursor-pointer items-center justify-between overflow-hidden bg-indigo-700 p-8 group"
                   >
                     <div className="z-10 max-w-md text-white">
-                      <span className="mb-2 block font-[var(--font-ui)] text-[12px] font-semibold uppercase tracking-[0.05em] text-indigo-200">
+                      <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.05em] text-indigo-200">
                         Deep Architecture
                       </span>
-                      <h3 className="font-[var(--font-ui)] text-[24px] font-medium leading-[1.4] mb-4">
+                      <h3 className="text-[24px] font-medium leading-[1.4] mb-4">
                         {ch.title}
                       </h3>
-                      <span className="inline-flex rounded-lg bg-white px-6 py-2 font-[var(--font-ui)] text-sm font-bold text-indigo-900">
+                      <span className="inline-flex rounded-lg bg-white px-6 py-2 text-sm font-bold text-indigo-900">
                         Begin Journey
                       </span>
                     </div>
@@ -177,7 +175,7 @@ export default function CourseCatalogClient({
                       <span className="material-symbols-outlined mb-4 text-4xl">
                         visibility
                       </span>
-                      <h3 className="font-[var(--font-ui)] text-[24px] font-medium leading-[1.4]">
+                      <h3 className="text-[24px] font-medium leading-[1.4]">
                         {ch.title}
                       </h3>
                     </div>

@@ -4,6 +4,7 @@ import {
   getSections,
 } from "@/lib/content/practice";
 import PracticeList from "./PracticeList";
+import CatalogShell from "../components/CatalogShell";
 
 export default function PracticePage() {
   const categories = getCategories();
@@ -11,10 +12,17 @@ export default function PracticePage() {
   const questions = getQuestions();
 
   return (
-    <PracticeList
-      categories={categories}
-      sections={sections}
-      questions={questions}
-    />
+    <CatalogShell
+      activeHref="/practice"
+      title="Practice"
+      subtitle="Exercises"
+      icon="terminal"
+    >
+      <PracticeList
+        categories={categories}
+        sections={sections}
+        questions={questions}
+      />
+    </CatalogShell>
   );
 }

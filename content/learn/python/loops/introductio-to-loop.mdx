@@ -1,0 +1,111 @@
+**The N+1 Problem** is one of the most common performance issues in Object-Relational Mapping (ORM) frameworks like Hibernate (Java), SQLAlchemy (Python), Entity Framework (.NET), Eloquent (Laravel), etc.
+
+### What is the N+1 Problem?
+
+It happens when your code executes **1 query to fetch a list of N parent records**, and then **N additional queries** (one for each parent) to fetch their related child records.
+
+Total queries = **N + 1**
+
+This leads to terrible performance when N is large (e.g., 100, 1000+), turning what should be 2–3 fast queries into hundreds or thousands of slow database round-trips.
+
+### Simple Example
+
+Imagine you have two tables:
+
+- `users` (id, name)
+- `posts` (id, user_id, title)
+
+You want to show a list of users with their posts.
+
+#### Bad Code (Causes N+1 Problem)
+
+```python
+# SQLAlchemy example
+users = session.query(User).all()          # 1 query → fetches N users
+
+for user in users:
+    print(user.posts)                      # N queries → one for each user's posts
+```
+
+What actually happens in the database:
+
+1. `SELECT * FROM users`
+2. `SELECT * FROM posts WHERE user_id = 1`
+3. `SELECT * FROM posts WHERE user_id = 2`
+4. ...
+5. `SELECT * FROM posts WHERE user_id = N`
+
+→ **N+1 queries**
+
+### How to Fix the N+1 Problem
+
+There are several solutions, depending on the ORM:
+
+#### 1. **Eager Loading** (Most Common Fix)
+
+Fetch the related data **in the same query** using JOINs.
+
+**SQLAlchemy:**
+[[in python]]
+
+```python
+users = session.query(User).options(joinedload(User.posts)).all()
+# or
+users = session.query(User).options(selectinload(User.posts)).all()  # often better
+```
+
+**Hibernate (JPA):**
+
+```java
+@Query("SELECT u FROM User u LEFT JOIN FETCH u.posts")
+List<User> findAllWithPosts();
+```
+
+**Django ORM:**
+
+```python
+User.objects.prefetch_related('posts').all()
+```
+
+**Laravel Eloquent:**
+
+```php
+User::with('posts')->get();
+```
+
+#### 2. **Batch Loading** (when you can't use eager loading)
+
+Useful in GraphQL, complex scenarios, or when using DataLoaders.
+
+#### 3. **DTOs / Projections**
+
+Instead of loading full entities with relationships, select only the data you need in one query.
+
+### Real-World Impact
+
+| Number of Users (N) | Queries without fix | Queries with fix |
+| ------------------- | ------------------- | ---------------- |
+| 10                  | 11                  | 1–2              |
+| 100                 | 101                 | 1–2              |
+| 1000                | 1001                | 1–3              |
+
+Even with just 50–100 records, the difference can be **seconds vs milliseconds**.
+
+### Other Names / Variations
+
+- **1+N Problem** (same thing)
+- **Cartesian Product Problem** (when using `JOIN FETCH` incorrectly with collections — can cause duplicate results)
+- **Select N+1**
+
+### Quick Tips to Avoid It
+
+- Always check the SQL logs when developing (most ORMs have a way to log queries).
+- Be suspicious of loops that access relationships.
+- Use `EXPLAIN` or query profilers in production.
+- In GraphQL — always use **DataLoader** pattern.
+
+Would you like me to show the N+1 problem with a specific framework (Django, Spring Boot, Laravel, etc.) with full code examples?
+
+```python
+What actually happens in the database:
+```
