@@ -19,12 +19,12 @@ export default async function AcademyPhysicsPage({ params }: Props) {
           open: true,
           lessons: [
             {
-              label: "LESSON 1.1",
+              label: "1.1",
               title: "Introduction",
               href: `/academy/${grade}/physics/foundations/introduction`,
             },
             {
-              label: "LESSON 1.2",
+              label: "1.2",
               title: "Units & Measurements",
               href: `/academy/${grade}/physics/foundations/units-and-measurements`,
             },
@@ -35,12 +35,12 @@ export default async function AcademyPhysicsPage({ params }: Props) {
           title: "Core Concepts",
           lessons: [
             {
-              label: "LESSON 2.1",
+              label: "2.1",
               title: "Motion Basics",
               href: `/academy/${grade}/physics/core-concepts/motion-basics`,
             },
             {
-              label: "LESSON 2.2",
+              label: "2.2",
               title: "Force & Laws",
               href: `/academy/${grade}/physics/core-concepts/force-and-laws`,
             },

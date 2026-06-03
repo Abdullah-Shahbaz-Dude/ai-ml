@@ -11,7 +11,7 @@ export default function AcademyLayout({
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 lg:px-8">
           <div className="flex items-center gap-3">
             <Link
-              href="/"
+              href="/academy"
               className="flex items-center gap-2 text-sm font-bold tracking-tight text-indigo-800"
             >
               <span className="material-symbols-outlined text-[20px] leading-none">
@@ -20,27 +20,59 @@ export default function AcademyLayout({
               <span>Accedmy</span>
             </Link>
           </div>
+          <nav className="hidden items-center gap-6 sm:flex">
+            <div className="relative group">
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-indigo-800"
+              >
+                <span>Matric</span>
+                <span className="material-symbols-outlined text-[18px] leading-none">
+                  expand_more
+                </span>
+              </button>
+              <div className="invisible absolute right-0 top-full z-50 mt-0 w-44 rounded-2xl border border-slate-200 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.10)] opacity-0 transition group-hover:visible group-hover:opacity-100">
+                <Link
+                  href="/academy/9th"
+                  className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                >
+                  9th
+                </Link>
+                <Link
+                  href="/academy/10th"
+                  className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                >
+                  10th
+                </Link>
+              </div>
+            </div>
 
-          <div className="flex items-center gap-2">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              <span className="material-symbols-outlined text-[18px] leading-none">
-                home
-              </span>
-              <span className="hidden sm:inline">Home</span>
-            </Link>
-            <Link
-              href="/learn"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              <span className="material-symbols-outlined text-[18px] leading-none">
-                arrow_back
-              </span>
-              <span className="hidden sm:inline">Back</span>
-            </Link>
-          </div>
+            <div className="relative group">
+              <button
+                type="button"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-indigo-800"
+              >
+                <span>FSc / ICS</span>
+                <span className="material-symbols-outlined text-[18px] leading-none">
+                  expand_more
+                </span>
+              </button>
+              <div className="invisible absolute right-0 top-full z-50 mt-0 w-44 rounded-2xl border border-slate-200 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.10)] opacity-0 transition group-hover:visible group-hover:opacity-100">
+                <Link
+                  href="/academy/11th"
+                  className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                >
+                  11th
+                </Link>
+                <Link
+                  href="/academy/12th"
+                  className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                >
+                  12th
+                </Link>
+              </div>
+            </div>
+          </nav>
         </div>
       </header>
 

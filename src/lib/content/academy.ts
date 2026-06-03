@@ -197,6 +197,7 @@ export function getAcademySubjectModules(
       const lessonSlug = file.name.replace(/\.mdx?$/, "");
       const raw = fs.readFileSync(path.join(unitDir, file.name), "utf8");
       const fm = parseFrontmatter(raw);
+      if ((fm as any)?.hidden === true) continue;
       const code = parseLessonCodeFromSlug(lessonSlug);
       const order = typeof fm.order === "number" ? fm.order : undefined;
       lessons.push({
@@ -227,8 +228,7 @@ export function getAcademySubjectModules(
 
     const moduleLessons: AcademyCourseIndexLesson[] = lessons.map((l, idx) => {
       const lessonCode =
-        l.lessonCode ??
-        (typeof moduleNum === "number" ? `${moduleNum}.${idx + 1}` : undefined);
+        typeof moduleNum === "number" ? `${moduleNum}.${idx + 1}` : undefined;
       return {
         label: lessonCode ? `LESSON ${lessonCode}` : "LESSON",
         title: l.title,
