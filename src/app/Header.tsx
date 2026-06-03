@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 
 const NAV_LINKS = [
   { href: "/learn", label: "Learn" },
+  { href: "/academy", label: "Accedmy" },
   { href: "/blog", label: "Blog" },
   { href: "/projects", label: "Projects" },
   { href: "/ai-lab", label: "AI LAB" },
@@ -573,6 +575,15 @@ const SEARCH_DATA = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  const pathParts = (pathname ?? "").split("/").filter(Boolean);
+  if (pathParts[0] === "academy") {
+    return null;
+  }
+  if (pathParts[0] === "learn" && pathParts.length >= 4) {
+    return null;
+  }
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
