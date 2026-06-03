@@ -1,5 +1,7 @@
 import remarkGfm from "remark-gfm";
 import ReactMarkdown from "react-markdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 import CodeBlock from "@/app/learn/components/CodeBlock";
 import Tabs, { Tab } from "@/app/learn/components/Tabs";
 
@@ -195,7 +197,8 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
           return (
             <ReactMarkdown
               key={`md-${idx}`}
-              remarkPlugins={[remarkGfm]}
+              remarkPlugins={[remarkGfm, remarkMath]}
+              rehypePlugins={[rehypeKatex]}
               components={mdComponents as any}
             >
               {block.content}
@@ -212,7 +215,8 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
                 label={t.label ?? t.value ?? `Tab ${tIdx + 1}`}
               >
                 <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
+                  remarkPlugins={[remarkGfm, remarkMath]}
+                  rehypePlugins={[rehypeKatex]}
                   components={mdComponents as any}
                 >
                   {t.content}
