@@ -4,7 +4,7 @@ import type { LearnTopicMeta } from "@/lib/content/learn";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type TocItem = {
   depth: number;
@@ -62,6 +62,65 @@ export default function LessonPageLayout({
 }: Props) {
   const toc = extractToc(markdown);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [activeTocId, setActiveTocId] = useState<string | null>(
+    toc[0]?.id ?? null,
+  );
+
+  useEffect(() => {
+    if (toc.length === 0) return;
+
+    const els = toc
+      .map((t) => document.getElementById(t.id))
+      .filter((el): el is HTMLElement => !!el);
+    if (els.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length === 0) return;
+
+        const withTop = visible
+          .map((e) => ({
+            id: (e.target as HTMLElement).id,
+            top: e.boundingClientRect.top,
+          }))
+          .filter((e) => !!e.id);
+        if (withTop.length === 0) return;
+
+        // Prefer the heading closest to the top of the viewport.
+        // If none are below the top (top >= 0), use the one closest above it.
+        const below = withTop
+          .filter((e) => e.top >= 0)
+          .sort((a, b) => a.top - b.top);
+        const best =
+          below[0] ?? withTop.sort((a, b) => b.top - a.top)[0] ?? null;
+        if (best?.id) setActiveTocId(best.id);
+      },
+      {
+        root: null,
+        threshold: [0],
+        rootMargin: "0px 0px -70% 0px",
+      },
+    );
+
+    for (const el of els) observer.observe(el);
+    const onScroll = () => {
+      const scrollEl = document.documentElement;
+      const bottomGap =
+        scrollEl.scrollHeight - (scrollEl.scrollTop + scrollEl.clientHeight);
+      if (bottomGap <= 2) {
+        const last = toc[toc.length - 1];
+        if (last?.id) setActiveTocId(last.id);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [toc]);
 
   const sortedTopics = [...topicsInCategory].sort((a, b) => {
     const aOrder = a.frontmatter.order;
@@ -83,7 +142,7 @@ export default function LessonPageLayout({
 
   return (
     <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 flex bg-[#f7f9fb] sm:-mt-12">
-      <aside className="fixed left-0 top-[60px] hidden h-[calc(100vh-60px)] w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex">
+      <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex">
         <div className="px-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="relative w-12 h-12 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
@@ -344,7 +403,7 @@ export default function LessonPageLayout({
         </div>
       </main>
 
-      <aside className="hidden xl:block w-64 fixed right-0 top-[60px] h-[calc(100vh-60px)] pt-12 px-6">
+      <aside className="hidden xl:block w-64 fixed right-0 top-0 h-screen pt-12 px-6">
         <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-6">
           On this page
         </h5>
@@ -357,10 +416,15 @@ export default function LessonPageLayout({
                 key={`${item.id}-${item.depth}`}
                 className={
                   item.depth === 2
-                    ? "block pl-4 text-xs font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
-                    : "block pl-6 text-xs font-medium text-slate-500 hover:text-indigo-700 transition-colors"
+                    ? activeTocId === item.id
+                      ? "block pl-4 pr-2 py-1 text-xs font-semibold text-indigo-900 bg-indigo-50 transition-colors"
+                      : "block pl-4 pr-2 py-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
+                    : activeTocId === item.id
+                      ? "block pl-6 pr-2 py-1 text-xs font-medium text-indigo-900 bg-indigo-50 transition-colors"
+                      : "block pl-6 pr-2 py-1 text-xs font-medium text-slate-500 hover:text-indigo-700 transition-colors"
                 }
                 href={`#${item.id}`}
+                onClick={() => setActiveTocId(item.id)}
               >
                 {item.text}
               </a>
