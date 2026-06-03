@@ -239,6 +239,16 @@ body {
   background: rgba(238, 242, 255, 0.35);
 }
 
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.prose .katex-display > .katex {
+  white-space: nowrap;
+}
+
 .prose.prose-slate h2,
 .prose.prose-slate h3 {
   color: #1f108e;
