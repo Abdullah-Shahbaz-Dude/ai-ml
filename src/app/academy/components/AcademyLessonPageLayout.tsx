@@ -296,7 +296,7 @@ export default function AcademyLessonPageLayout({
           </div>
         </aside>
 
-        <div className="max-w-[980px] mx-auto px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
+        <div className="max-w-[980px] mx-auto px-5 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
           <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-8">
             <Link
               href="/academy"
