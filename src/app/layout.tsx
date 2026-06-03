@@ -8,7 +8,23 @@ import Header from "./Header";
 const uiFont = Inter({ subsets: ["latin"], variable: "--font-ui" });
 const articleFont = Inter({ subsets: ["latin"], variable: "--font-article" });
 
+function normalizeSiteUrl(input: string) {
+  const trimmed = input.trim().replace(/\/+$/, "");
+  if (!trimmed) return trimmed;
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+}
+
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL
+      ? normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL)
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000",
+  ),
   title: "First Principles AI",
   description:
     "A first-principles learning path for Machine Learning, Deep Learning, and AI engineering.",
