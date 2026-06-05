@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import katex from "katex";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import type { AcademyTopicMeta } from "@/lib/content/academy";
 
@@ -10,6 +11,68 @@ type TocItem = {
   id: string;
   text: string;
 };
+
+type SideNavItem = {
+  label: string;
+  href: string;
+  active?: boolean;
+  indent?: boolean;
+};
+
+function renderNavLabel(label: string) {
+  const raw = String(label ?? "").trim();
+  if (!raw) return raw;
+
+  const block = raw.match(/\$\$([\s\S]+?)\$\$/);
+  if (block) {
+    const before = raw.slice(0, block.index ?? 0).trimEnd();
+    const expr = (block[1] ?? "").trim();
+    const after = raw.slice((block.index ?? 0) + block[0].length).trimStart();
+
+    const html = katex.renderToString(expr, {
+      throwOnError: false,
+      displayMode: false,
+      strict: "ignore",
+    });
+
+    return (
+      <span className="min-w-0">
+        {before ? <span className="mr-1">{before}</span> : null}
+        <span
+          className="inline-block max-w-full overflow-hidden text-ellipsis align-bottom"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+        {after ? <span className="ml-1">{after}</span> : null}
+      </span>
+    );
+  }
+
+  const inline = raw.match(/\$([^$\n]+)\$/);
+  if (inline) {
+    const before = raw.slice(0, inline.index ?? 0).trimEnd();
+    const expr = (inline[1] ?? "").trim();
+    const after = raw.slice((inline.index ?? 0) + inline[0].length).trimStart();
+
+    const html = katex.renderToString(expr, {
+      throwOnError: false,
+      displayMode: false,
+      strict: "ignore",
+    });
+
+    return (
+      <span className="min-w-0">
+        {before ? <span className="mr-1">{before}</span> : null}
+        <span
+          className="inline-block max-w-full overflow-hidden text-ellipsis align-bottom"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+        {after ? <span className="ml-1">{after}</span> : null}
+      </span>
+    );
+  }
+
+  return raw;
+}
 
 function titleFromSlug(slug: string) {
   const ex = slug.match(/^exercise-(\d+)-(\d+)$/i);
@@ -56,6 +119,8 @@ type Props = {
   meta?: AcademyTopicMeta;
   markdown: string;
   tocItems?: TocItem[];
+  sideNavTitle?: string;
+  sideNavItems?: SideNavItem[];
   footerNav?: React.ReactNode;
   children: React.ReactNode;
 };
@@ -69,6 +134,8 @@ export default function AcademyLessonPageLayout({
   meta,
   markdown,
   tocItems,
+  sideNavTitle,
+  sideNavItems,
   footerNav,
   children,
 }: Props) {
@@ -185,6 +252,19 @@ export default function AcademyLessonPageLayout({
       ? sortedTopics[currentIdx + 1]
       : undefined;
 
+  const effectiveSideNavTitle = sideNavTitle ?? titleFromSlug(categorySlug);
+  const effectiveSideNavItems: SideNavItem[] =
+    sideNavItems && sideNavItems.length > 0
+      ? sideNavItems
+      : sortedTopics.map((t) => {
+          const active = t.slug === currentTopicSlug;
+          return {
+            label: t.frontmatter.title ?? t.slug,
+            href: `/academy/${grade}/${subject}/${categorySlug}/${t.slug}`,
+            active,
+          };
+        });
+
   return (
     <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 flex bg-[#f7f9fb] sm:-mt-12">
       <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex">
@@ -201,20 +281,19 @@ export default function AcademyLessonPageLayout({
                 {grade.toUpperCase()} · {subject.toUpperCase()}
               </h4>
               <p className="text-slate-500 text-[11px]">
-                {titleFromSlug(categorySlug)}
+                {effectiveSideNavTitle}
               </p>
             </div>
           </div>
         </div>
 
         <nav className="flex-grow space-y-1 overflow-y-auto">
-          {sortedTopics.map((t) => {
-            const active = t.slug === currentTopicSlug;
-            const href = `/academy/${grade}/${subject}/${categorySlug}/${t.slug}`;
+          {effectiveSideNavItems.map((item) => {
+            const active = !!item.active;
             return (
               <Link
-                key={t.slug}
-                href={href}
+                key={item.href}
+                href={item.href}
                 className={
                   active
                     ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
@@ -229,8 +308,13 @@ export default function AcademyLessonPageLayout({
                 >
                   menu_book
                 </span>
-                <span className="truncate">
-                  {t.frontmatter.title ?? t.slug}
+                <span className="flex min-w-0 items-center gap-2">
+                  {item.indent ? (
+                    <span className="text-slate-300" aria-hidden>
+                      •
+                    </span>
+                  ) : null}
+                  <span className="truncate">{renderNavLabel(item.label)}</span>
                 </span>
               </Link>
             );
@@ -280,7 +364,7 @@ export default function AcademyLessonPageLayout({
                   {grade.toUpperCase()} · {subject.toUpperCase()}
                 </h4>
                 <p className="text-slate-500 text-[11px]">
-                  {titleFromSlug(categorySlug)}
+                  {effectiveSideNavTitle}
                 </p>
               </div>
             </div>
@@ -298,13 +382,12 @@ export default function AcademyLessonPageLayout({
           </div>
 
           <nav className="flex-grow space-y-1 overflow-y-auto">
-            {sortedTopics.map((t) => {
-              const active = t.slug === currentTopicSlug;
-              const href = `/academy/${grade}/${subject}/${categorySlug}/${t.slug}`;
+            {effectiveSideNavItems.map((item) => {
+              const active = !!item.active;
               return (
                 <Link
-                  key={t.slug}
-                  href={href}
+                  key={item.href}
+                  href={item.href}
                   onClick={() => setMobileNavOpen(false)}
                   className={
                     active
@@ -320,8 +403,15 @@ export default function AcademyLessonPageLayout({
                   >
                     menu_book
                   </span>
-                  <span className="truncate">
-                    {t.frontmatter.title ?? t.slug}
+                  <span className="flex min-w-0 items-center gap-2">
+                    {item.indent ? (
+                      <span className="text-slate-300" aria-hidden>
+                        •
+                      </span>
+                    ) : null}
+                    <span className="truncate">
+                      {renderNavLabel(item.label)}
+                    </span>
                   </span>
                 </Link>
               );
@@ -498,7 +588,7 @@ export default function AcademyLessonPageLayout({
                 href={`#${item.id}`}
                 onClick={() => setActiveTocId(item.id)}
               >
-                {item.text}
+                {renderNavLabel(item.text)}
               </a>
             ))
           )}
