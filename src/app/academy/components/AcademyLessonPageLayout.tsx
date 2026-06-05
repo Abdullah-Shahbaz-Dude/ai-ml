@@ -117,6 +117,8 @@ type Props = {
   topicsInCategory: AcademyTopicMeta[];
   currentTopicSlug: string;
   meta?: AcademyTopicMeta;
+  headerTitle?: string;
+  headerDescription?: string;
   markdown: string;
   tocItems?: TocItem[];
   sideNavTitle?: string;
@@ -132,6 +134,8 @@ export default function AcademyLessonPageLayout({
   topicsInCategory,
   currentTopicSlug,
   meta,
+  headerTitle,
+  headerDescription,
   markdown,
   tocItems,
   sideNavTitle,
@@ -144,6 +148,10 @@ export default function AcademyLessonPageLayout({
   const displayTitle = normalizeExerciseTitle(
     meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug),
   );
+
+  const effectiveTitle = headerTitle ?? displayTitle;
+  const effectiveDescription =
+    headerDescription ?? meta?.frontmatter.description ?? "";
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activeTocId, setActiveTocId] = useState<string | null>(
@@ -490,7 +498,7 @@ export default function AcademyLessonPageLayout({
 
           <header className="mb-12">
             <h1 className="text-3xl leading-[1.2] tracking-[-0.02em] font-semibold text-slate-900 mb-4 sm:text-[40px]">
-              {displayTitle}
+              {effectiveTitle}
             </h1>
             <div className="flex flex-wrap items-center gap-6 text-slate-500">
               {meta?.frontmatter.readingTime ? (
@@ -510,9 +518,9 @@ export default function AcademyLessonPageLayout({
                 <span className="text-sm">Academic Material</span>
               </div>
             </div>
-            {meta?.frontmatter.description ? (
+            {effectiveDescription ? (
               <p className="mt-6 text-base leading-[1.7] text-slate-600 sm:text-[20px]">
-                {meta.frontmatter.description}
+                {renderNavLabel(effectiveDescription)}
               </p>
             ) : null}
           </header>

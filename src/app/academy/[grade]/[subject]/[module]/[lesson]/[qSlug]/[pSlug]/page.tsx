@@ -10,6 +10,7 @@ import { getAcademySubjectTopics } from "@/lib/content/academy";
 type QuestionsManifest = {
   questions?: Array<{
     number: number;
+    statement?: string;
     parts?: Array<{ label: string; text: string }>;
   }>;
 };
@@ -221,6 +222,9 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   const question = (manifest?.questions ?? []).find((x) => x.number === qNum);
   const parts = question?.parts ?? [];
+
+  const headerTitle = `Question ${qNum}`;
+  const headerDescription = String(question?.statement ?? "").trim();
   const partIndex = parts.findIndex((p) => {
     const label = String(p?.label ?? "").trim();
     if (!label) return false;
@@ -366,6 +370,8 @@ export default async function Page(props: { params: Promise<Params> }) {
       topicsInCategory={topicsInCategory}
       currentTopicSlug={onDiskLesson}
       markdown={content}
+      headerTitle={headerTitle}
+      headerDescription={headerDescription}
       footerNav={footerNav}
       sideNavTitle={sideNavTitle}
       sideNavItems={sideNavItems}
