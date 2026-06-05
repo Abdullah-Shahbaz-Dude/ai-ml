@@ -20,7 +20,13 @@ async function resolveModuleDir(
   subject: string,
   moduleParam: string,
 ): Promise<string> {
-  const baseDir = path.join(process.cwd(), "content", "academy", grade, subject);
+  const baseDir = path.join(
+    process.cwd(),
+    "content",
+    "academy",
+    grade,
+    subject,
+  );
   const direct = path.join(baseDir, moduleParam);
   try {
     const st = await fs.stat(direct);
@@ -100,30 +106,40 @@ export default async function Page(props: { params: Promise<Params> }) {
   const safePart = partLabel.replace(/[^a-z0-9_-]/gi, "");
   if (!safePart) notFound();
 
-  const mdxPath = path.join(
+  const mdxPathPrimary = path.join(
     unitDirAbs,
     onDiskLesson,
     `q${qNum}`,
     `p-${safePart}.mdx`,
   );
+  const mdxPathFallback = path.join(
+    unitDirAbs,
+    onDiskLesson,
+    `q${qNum}`,
+    `${safePart}.mdx`,
+  );
 
   let raw = "";
   try {
-    raw = await fs.readFile(mdxPath, "utf8");
+    raw = await fs.readFile(mdxPathPrimary, "utf8");
   } catch {
-    const missingMarkdown = `## Part solution coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPath}\n\`\`\``;
-    return (
-      <AcademyLessonPageLayout
-        grade={grade}
-        subject={subject}
-        categorySlug={module}
-        topicsInCategory={topicsInCategory}
-        currentTopicSlug={onDiskLesson}
-        markdown={missingMarkdown}
-      >
-        <AcademyLessonMarkdownClient markdown={missingMarkdown} />
-      </AcademyLessonPageLayout>
-    );
+    try {
+      raw = await fs.readFile(mdxPathFallback, "utf8");
+    } catch {
+      const missingMarkdown = `## Part solution coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPathPrimary}\n\`\`\``;
+      return (
+        <AcademyLessonPageLayout
+          grade={grade}
+          subject={subject}
+          categorySlug={module}
+          topicsInCategory={topicsInCategory}
+          currentTopicSlug={onDiskLesson}
+          markdown={missingMarkdown}
+        >
+          <AcademyLessonMarkdownClient markdown={missingMarkdown} />
+        </AcademyLessonPageLayout>
+      );
+    }
   }
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");

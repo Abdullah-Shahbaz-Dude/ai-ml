@@ -45,6 +45,34 @@ type QuestionsManifest = {
   }>;
 };
 
+function romanToInt(raw: string): number | null {
+  const s = String(raw ?? "")
+    .trim()
+    .toUpperCase();
+  if (!s) return null;
+  if (!/^[IVXLCDM]+$/.test(s)) return null;
+
+  const map: Record<string, number> = {
+    I: 1,
+    V: 5,
+    X: 10,
+    L: 50,
+    C: 100,
+    D: 500,
+    M: 1000,
+  };
+
+  let total = 0;
+  for (let i = 0; i < s.length; i += 1) {
+    const cur = map[s[i]];
+    const next = i + 1 < s.length ? map[s[i + 1]] : 0;
+    if (!cur) return null;
+    if (next > cur) total -= cur;
+    else total += cur;
+  }
+  return total > 0 ? total : null;
+}
+
 async function fileExists(absPath: string) {
   try {
     await fs.stat(absPath);
@@ -129,7 +157,7 @@ export async function GET() {
             for (const q of questions) {
               if (typeof q?.number !== "number") continue;
 
-              const qUrl = `${lessonUrl}/q/${q.number}`;
+              const qUrl = `${lessonUrl}/q${q.number}`;
               urls.add(qUrl);
               urls.add(`${qUrl}/theory`);
 
@@ -137,7 +165,16 @@ export async function GET() {
               for (const p of parts) {
                 const label = String(p?.label ?? "").trim();
                 if (!label) continue;
-                urls.add(`${qUrl}/p/${encodeURIComponent(label)}`);
+
+                const roman = romanToInt(label);
+                const numeric = Number(label);
+                const partSeg = Number.isFinite(numeric)
+                  ? `p${numeric}`
+                  : typeof roman === "number"
+                    ? `p${roman}`
+                    : `p${encodeURIComponent(label)}`;
+
+                urls.add(`${qUrl}/${partSeg}`);
               }
             }
           }
