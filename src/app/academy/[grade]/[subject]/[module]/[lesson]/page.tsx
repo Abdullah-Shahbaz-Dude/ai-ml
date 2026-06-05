@@ -161,6 +161,11 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   if (questions) {
     const tocMarkdown = "## Questions";
+    const tocItems = questions.map((q) => ({
+      depth: 2,
+      id: `question-${q.number}`,
+      text: `Question ${q.number}`,
+    }));
     return (
       <AcademyLessonPageLayout
         grade={grade}
@@ -170,6 +175,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         currentTopicSlug={onDiskLesson}
         meta={meta}
         markdown={tocMarkdown}
+        tocItems={tocItems}
       >
         <ExerciseQuestionList
           grade={grade}

@@ -249,6 +249,11 @@ body {
   white-space: nowrap;
 }
 
+li[id^="question-"]:target {
+  background: rgba(238, 242, 255, 0.7);
+  box-shadow: inset 3px 0 0 rgba(67, 56, 202, 0.55);
+}
+
 .prose.prose-slate h2,
 .prose.prose-slate h3 {
   color: #1f108e;

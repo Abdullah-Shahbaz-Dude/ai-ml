@@ -12,10 +12,19 @@ type TocItem = {
 };
 
 function titleFromSlug(slug: string) {
+  const ex = slug.match(/^exercise-(\d+)-(\d+)$/i);
+  if (ex) return `Exercise ${ex[1]}.${ex[2]}`;
+
   return slug
     .split("-")
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
+}
+
+function normalizeExerciseTitle(title: string) {
+  const m = title.match(/^\s*exercise\s+(\d+)\s*[-\s]\s*(\d+)\s*$/i);
+  if (!m) return title;
+  return `Exercise ${m[1]}.${m[2]}`;
 }
 
 function extractToc(markdown: string): TocItem[] {
@@ -46,6 +55,8 @@ type Props = {
   currentTopicSlug: string;
   meta?: AcademyTopicMeta;
   markdown: string;
+  tocItems?: TocItem[];
+  footerNav?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -57,9 +68,15 @@ export default function AcademyLessonPageLayout({
   currentTopicSlug,
   meta,
   markdown,
+  tocItems,
+  footerNav,
   children,
 }: Props) {
-  const toc = extractToc(markdown);
+  const toc = tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
+
+  const displayTitle = normalizeExerciseTitle(
+    meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug),
+  );
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activeTocId, setActiveTocId] = useState<string | null>(
@@ -120,6 +137,35 @@ export default function AcademyLessonPageLayout({
       window.removeEventListener("scroll", onScroll);
     };
   }, [toc]);
+
+  useEffect(() => {
+    const scrollToHash = () => {
+      const hash = window.location.hash;
+      const id = hash.startsWith("#") ? hash.slice(1) : hash;
+      if (!id) return;
+
+      let attempts = 0;
+      const maxAttempts = 12;
+
+      const tryScroll = () => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ block: "start" });
+          return;
+        }
+
+        attempts += 1;
+        if (attempts >= maxAttempts) return;
+        window.setTimeout(tryScroll, 50);
+      };
+
+      tryScroll();
+    };
+
+    scrollToHash();
+    window.addEventListener("hashchange", scrollToHash);
+    return () => window.removeEventListener("hashchange", scrollToHash);
+  }, []);
 
   const sortedTopics = [...topicsInCategory].sort((a, b) => {
     const aOrder = a.frontmatter.order;
@@ -194,12 +240,12 @@ export default function AcademyLessonPageLayout({
         <div className="mt-auto border-t border-slate-200 pt-4">
           <Link
             className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
-            href={`/academy/${grade}`}
+            href={`/academy/${grade}/${subject}`}
           >
             <span className="material-symbols-outlined text-lg">
               arrow_back
             </span>
-            <span>Back to subjects</span>
+            <span>Back</span>
           </Link>
         </div>
       </aside>
@@ -285,13 +331,13 @@ export default function AcademyLessonPageLayout({
           <div className="mt-auto border-t border-slate-200 pt-4">
             <Link
               className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
-              href={`/academy/${grade}`}
+              href={`/academy/${grade}/${subject}`}
               onClick={() => setMobileNavOpen(false)}
             >
               <span className="material-symbols-outlined text-lg">
                 arrow_back
               </span>
-              <span>Back to subjects</span>
+              <span>Back</span>
             </Link>
           </div>
         </aside>
@@ -328,6 +374,15 @@ export default function AcademyLessonPageLayout({
             <span className="text-indigo-700">
               {titleFromSlug(categorySlug)}
             </span>
+            <span className="material-symbols-outlined text-[14px]">
+              chevron_right
+            </span>
+            <Link
+              href={`/academy/${grade}/${subject}/${categorySlug}/${currentTopicSlug}`}
+              className="text-indigo-700 hover:text-indigo-900 transition-colors"
+            >
+              {displayTitle}
+            </Link>
           </div>
 
           <div className="mb-6 md:hidden">
@@ -345,7 +400,7 @@ export default function AcademyLessonPageLayout({
 
           <header className="mb-12">
             <h1 className="text-3xl leading-[1.2] tracking-[-0.02em] font-semibold text-slate-900 mb-4 sm:text-[40px]">
-              {meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug)}
+              {displayTitle}
             </h1>
             <div className="flex flex-wrap items-center gap-6 text-slate-500">
               {meta?.frontmatter.readingTime ? (
@@ -376,43 +431,47 @@ export default function AcademyLessonPageLayout({
             {children}
           </article>
 
-          <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">
-            {prev ? (
-              <Link
-                href={`/academy/${grade}/${subject}/${categorySlug}/${prev.slug}`}
-                className="flex items-center gap-3 text-slate-500 hover:text-indigo-700 transition-all"
-              >
-                <span className="material-symbols-outlined">arrow_back</span>
-                <div className="text-left">
-                  <div className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
-                    Previous
+          {footerNav ?? (
+            <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">
+              {prev ? (
+                <Link
+                  href={`/academy/${grade}/${subject}/${categorySlug}/${prev.slug}`}
+                  className="flex items-center gap-3 text-slate-500 hover:text-indigo-700 transition-all"
+                >
+                  <span className="material-symbols-outlined">arrow_back</span>
+                  <div className="text-left">
+                    <div className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
+                      Previous
+                    </div>
+                    <div className="font-semibold text-sm">
+                      {prev.frontmatter.title ?? prev.slug}
+                    </div>
                   </div>
-                  <div className="font-semibold text-sm">
-                    {prev.frontmatter.title ?? prev.slug}
-                  </div>
-                </div>
-              </Link>
-            ) : (
-              <div />
-            )}
+                </Link>
+              ) : (
+                <div />
+              )}
 
-            {next ? (
-              <Link
-                href={`/academy/${grade}/${subject}/${categorySlug}/${next.slug}`}
-                className="flex items-center gap-3 text-indigo-700 hover:text-indigo-900 transition-all text-right sm:justify-end"
-              >
-                <div className="text-right">
-                  <div className="text-[10px] uppercase font-bold tracking-widest text-indigo-400">
-                    Next Lesson
+              {next ? (
+                <Link
+                  href={`/academy/${grade}/${subject}/${categorySlug}/${next.slug}`}
+                  className="flex items-center gap-3 text-indigo-700 hover:text-indigo-900 transition-all text-right sm:justify-end"
+                >
+                  <div className="text-right">
+                    <div className="text-[10px] uppercase font-bold tracking-widest text-indigo-400">
+                      Next Lesson
+                    </div>
+                    <div className="font-semibold text-sm">
+                      {next.frontmatter.title ?? next.slug}
+                    </div>
                   </div>
-                  <div className="font-semibold text-sm">
-                    {next.frontmatter.title ?? next.slug}
-                  </div>
-                </div>
-                <span className="material-symbols-outlined">arrow_forward</span>
-              </Link>
-            ) : null}
-          </div>
+                  <span className="material-symbols-outlined">
+                    arrow_forward
+                  </span>
+                </Link>
+              ) : null}
+            </div>
+          )}
         </div>
       </main>
 
