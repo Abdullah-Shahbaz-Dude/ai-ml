@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import path from "node:path";
+import Link from "next/link";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
@@ -146,6 +147,17 @@ export default async function Page(props: { params: Promise<Params> }) {
   const headerTitle = `Question ${qNum}`;
   const headerDescription = String(question?.statement ?? "").trim();
 
+  const questionNumbers = (manifest?.questions ?? [])
+    .map((q) => q.number)
+    .filter((n): n is number => Number.isFinite(n) && n > 0)
+    .sort((a, b) => a - b);
+  const qIndex = questionNumbers.indexOf(qNum);
+  const prevQ = qIndex > 0 ? questionNumbers[qIndex - 1] : null;
+  const nextQ =
+    qIndex >= 0 && qIndex < questionNumbers.length - 1
+      ? questionNumbers[qIndex + 1]
+      : null;
+
   const baseQuestionHref = `/academy/${grade}/${subject}/${module}/${onDiskLesson}/q${qNum}`;
 
   const romanToInt = (raw: string): number | null => {
@@ -238,6 +250,43 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
 
+  const footerNav =
+    prevQ || nextQ ? (
+      <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">
+        {prevQ ? (
+          <Link
+            href={`/academy/${grade}/${subject}/${module}/${onDiskLesson}/q${prevQ}`}
+            className="flex items-center gap-3 text-slate-500 hover:text-indigo-700 transition-all"
+          >
+            <span className="material-symbols-outlined">arrow_back</span>
+            <div className="text-left">
+              <div className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
+                Previous Question
+              </div>
+              <div className="font-semibold text-sm">Question {prevQ}</div>
+            </div>
+          </Link>
+        ) : (
+          <div />
+        )}
+
+        {nextQ ? (
+          <Link
+            href={`/academy/${grade}/${subject}/${module}/${onDiskLesson}/q${nextQ}`}
+            className="flex items-center gap-3 text-indigo-700 hover:text-indigo-900 transition-all text-right sm:justify-end"
+          >
+            <div className="text-right">
+              <div className="text-[10px] uppercase font-bold tracking-widest text-indigo-400">
+                Next Question
+              </div>
+              <div className="font-semibold text-sm">Question {nextQ}</div>
+            </div>
+            <span className="material-symbols-outlined">arrow_forward</span>
+          </Link>
+        ) : null}
+      </div>
+    ) : undefined;
+
   return (
     <AcademyLessonPageLayout
       grade={grade}
@@ -248,6 +297,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       markdown={content}
       headerTitle={headerTitle}
       headerDescription={headerDescription}
+      footerNav={footerNav}
       sideNavTitle={sideNavTitle}
       sideNavItems={sideNavItems}
     >

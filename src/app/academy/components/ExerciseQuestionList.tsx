@@ -68,6 +68,23 @@ export default function ExerciseQuestionList({
           {questions.map((q) => {
             const questionHref = `/academy/${grade}/${subject}/${module}/${lesson}/q${q.number}`;
             const theoryHref = `${questionHref}/theory`;
+            const parts = q.parts ?? [];
+
+            const firstPartHref = (() => {
+              const first = parts[0];
+              const labelRaw = String(first?.label ?? "").trim();
+              if (!labelRaw) return null;
+              const roman = romanToInt(labelRaw);
+              const numeric = Number(labelRaw);
+              const partSeg = Number.isFinite(numeric)
+                ? `p${numeric}`
+                : typeof roman === "number"
+                  ? `p${roman}`
+                  : `p${encodeURIComponent(labelRaw)}`;
+              return `${questionHref}/${partSeg}`;
+            })();
+
+            const solutionHref = firstPartHref ?? questionHref;
 
             return (
               <li
@@ -81,16 +98,15 @@ export default function ExerciseQuestionList({
                       Question {q.number}
                     </div>
 
-                    <Link
-                      href={questionHref}
-                      className="mt-1 block text-[16px] font-semibold text-slate-900 hover:text-indigo-700"
-                    >
-                      {q.statement}
-                    </Link>
+                    <div className="mt-1 text-[16px] font-semibold leading-snug text-indigo-900 [&_*]:!text-indigo-900">
+                      <AcademyLessonMarkdownClient
+                        markdown={String(q.statement ?? "").trim()}
+                      />
+                    </div>
 
-                    {q.parts && q.parts.length > 0 ? (
+                    {parts.length > 0 ? (
                       <div className="mt-3 space-y-1 text-[14px] text-slate-700">
-                        {q.parts.map((p) => {
+                        {parts.map((p) => {
                           const labelRaw = String(p.label ?? "").trim();
                           const roman = romanToInt(labelRaw);
                           const numeric = Number(labelRaw);
@@ -105,13 +121,13 @@ export default function ExerciseQuestionList({
                             <Link
                               key={p.label}
                               href={`${questionHref}/${partSeg}`}
-                              className="flex gap-2 rounded-lg px-2 py-1 -mx-2 hover:bg-indigo-50/50"
+                              className="flex items-baseline gap-2 rounded-lg px-2 py-1 -mx-2 no-underline hover:no-underline hover:bg-indigo-50/50"
                               aria-label={`Open Question ${q.number} part ${p.label} solution`}
                             >
                               <span className="w-10 shrink-0 font-semibold text-slate-500">
                                 ({p.label})
                               </span>
-                              <span className="min-w-0">
+                              <span className="min-w-0 [&_p]:m-0 [&_p]:inline [&_p]:leading-snug">
                                 <AcademyLessonMarkdownClient
                                   markdown={String(p.text ?? "").trim()}
                                 />
@@ -125,7 +141,7 @@ export default function ExerciseQuestionList({
 
                   <div className="flex shrink-0 items-center gap-2">
                     <Link
-                      href={questionHref}
+                      href={solutionHref}
                       className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
                     >
                       Solution
