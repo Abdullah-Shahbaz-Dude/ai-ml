@@ -14,6 +14,13 @@ type QuestionsManifest = {
   }>;
 };
 
+type SideNavItem = {
+  label: string;
+  href: string;
+  active?: boolean;
+  indent?: boolean;
+};
+
 type Params = {
   grade: string;
   subject: string;
@@ -249,6 +256,30 @@ export default async function Page(props: { params: Promise<Params> }) {
     return `${baseQuestionHref}/${partSeg}`;
   };
 
+  const sideNavTitle = `Question ${qNum}`;
+  const sideNavItems: SideNavItem[] = [
+    {
+      label: "Solution",
+      href: baseQuestionHref,
+    },
+    {
+      label: "Theory",
+      href: `${baseQuestionHref}/theory`,
+    },
+    ...parts.map((p) => {
+      const href = makePartHref(p.label);
+      const active = href.endsWith(`/${String(pSlug)}`);
+      const preview = String(p.text ?? "").trim();
+      const short = preview ? preview.replace(/\s+/g, " ") : "";
+      return {
+        label: short ? `(${p.label}) ${short}` : `(${p.label})`,
+        href,
+        active,
+        indent: true,
+      };
+    }),
+  ];
+
   const footerNav =
     prevPart || nextPart ? (
       <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">
@@ -336,6 +367,8 @@ export default async function Page(props: { params: Promise<Params> }) {
       currentTopicSlug={onDiskLesson}
       markdown={content}
       footerNav={footerNav}
+      sideNavTitle={sideNavTitle}
+      sideNavItems={sideNavItems}
     >
       <AcademyLessonMarkdownClient markdown={content} />
     </AcademyLessonPageLayout>
