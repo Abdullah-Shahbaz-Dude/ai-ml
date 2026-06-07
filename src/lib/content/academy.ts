@@ -148,9 +148,10 @@ function titleFromSlug(slug: string) {
 
 function parseLessonCodeFromSlug(slug: string): string | undefined {
   // Expected patterns like: 1-1-foo, 1.1-foo, 1_1_foo
-  const m = slug.match(/^(\d+)[-_.](\d+)(?:[-_.].*)?$/);
+  // Also supports: 1-8-1-foo (=> 1.8.1)
+  const m = slug.match(/^(\d+)[-_.](\d+)(?:[-_.](\d+))?(?:[-_.].*)?$/);
   if (!m) return undefined;
-  return `${m[1]}.${m[2]}`;
+  return m[3] ? `${m[1]}.${m[2]}.${m[3]}` : `${m[1]}.${m[2]}`;
 }
 
 export function getAcademySubjectModules(
@@ -214,10 +215,15 @@ export function getAcademySubjectModules(
       if (ao !== bo) return ao - bo;
 
       if (a.lessonCode && b.lessonCode) {
-        const [am, an] = a.lessonCode.split(".").map(Number);
-        const [bm, bn] = b.lessonCode.split(".").map(Number);
-        if (am !== bm) return am - bm;
-        if (an !== bn) return an - bn;
+        const ap = a.lessonCode.split(".").map((x) => Number(x));
+        const bp = b.lessonCode.split(".").map((x) => Number(x));
+
+        const len = Math.max(ap.length, bp.length);
+        for (let i = 0; i < len; i += 1) {
+          const av = ap[i] ?? 0;
+          const bv = bp[i] ?? 0;
+          if (av !== bv) return av - bv;
+        }
       }
 
       return a.lessonSlug.localeCompare(b.lessonSlug);
@@ -228,7 +234,8 @@ export function getAcademySubjectModules(
 
     const moduleLessons: AcademyCourseIndexLesson[] = lessons.map((l, idx) => {
       const lessonCode =
-        typeof moduleNum === "number" ? `${moduleNum}.${idx + 1}` : undefined;
+        l.lessonCode ??
+        (typeof moduleNum === "number" ? `${moduleNum}.${idx + 1}` : undefined);
       return {
         label: lessonCode ? `LESSON ${lessonCode}` : "LESSON",
         title: l.title,
