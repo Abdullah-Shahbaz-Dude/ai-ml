@@ -1,0 +1,16 @@
+---
+title: "Exercise 1.1 — Question 9 (Theory)"
+description: "Theory: use remainder mod 4 to simplify i^n."
+---
+
+## Theory
+
+Write `n = 4q + r` where `r` is the remainder when dividing by 4.
+
+Then:
+
+```text
+i^n = i^{4q+r} = (i^4)^q i^r = 1^q i^r = i^r
+```
+
+So the value depends only on `r = 0,1,2,3`.
