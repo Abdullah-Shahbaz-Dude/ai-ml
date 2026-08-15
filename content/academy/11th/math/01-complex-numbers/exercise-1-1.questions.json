@@ -4,72 +4,69 @@
       "number": 1,
       "statement": "Find the multiplicative inverse of each complex number.",
       "parts": [
-        { "label": "i", "text": "(-4, 7)" },
-        { "label": "ii", "text": "(\u221a2, -\u221a5)" },
-        { "label": "iii", "text": "(1, 0)" }
+        { "label": "i", "text": "$(-4, 7)$" },
+        { "label": "ii", "text": "$(\\sqrt{2}, -\\sqrt{5})$" },
+        { "label": "iii", "text": "$(1, 0)$" }
       ]
     },
     {
       "number": 2,
       "statement": "Separate the real and imaginary parts (write as a + bi).",
       "parts": [
-        { "label": "i", "text": "(2 - 7i) / (4 + 5i)" },
-        { "label": "ii", "text": "((-2 + 3i)^2) / (1 + i)" },
-        { "label": "iii", "text": "i / (1 + i)" },
-        { "label": "iv", "text": "((4 + 3i)^2) / (4 - 3i)" }
+        { "label": "i", "text": "$\\dfrac{2-7i}{4+5i}$" },
+        { "label": "ii", "text": "$\\dfrac{(-2+3i)^2}{1+i}$" },
+        { "label": "iii", "text": "$\\dfrac{i}{1+i}$" },
+        { "label": "iv", "text": "$\\dfrac{(4+3i)^2}{4-3i}$" }
       ]
     },
     {
       "number": 3,
-      "statement": "Prove that a complex number equals its conjugate if and only if it is real.",
+      "statement": "Prove that $z=\\bar{z}$ if and only if $z$ is real.",
       "parts": []
     },
     {
       "number": 4,
-      "statement": "For z in C, show the following identities.",
+      "statement": "For $z \\in \\mathbb{C}$, show the following identities.",
       "parts": [
-        { "label": "i", "text": "(z + z\u0304)/2 = Re(z)" },
-        { "label": "ii", "text": "(z - z\u0304)/(2i) = Im(z)" },
-        { "label": "iii", "text": "|z|^2 = z\u00b7z\u0304" }
+        {
+          "label": "i",
+          "text": "$\\dfrac{z+\\bar{z}}{2}=\\operatorname{Re}(z)$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\dfrac{z-\\bar{z}}{2i}=\\operatorname{Im}(z)$"
+        },
+        { "label": "iii", "text": "$|z|^2=z\\,\\bar{z}$" }
       ]
     },
     {
       "number": 5,
-      "statement": "Given z1, z2, z3, express a required expression in the form a + bi.",
-      "parts": [
-        {
-          "label": "",
-          "text": "If z1 = 2 + i, z2 = 3 - 2i, z3 = 1 + 3i, express (z1 z3)/z2 in the form a + bi."
-        }
-      ]
+      "statement": "If $z_1=2+i$, $z_2=3-2i$, $z_3=1+3i$, express $\\dfrac{z_1z_3}{z_2}$ in the form $a+ib$.",
+      "parts": []
     },
     {
       "number": 6,
-      "statement": "If z1 and z2 are given, evaluate the following.",
+      "statement": "If $z_1=2+7i$ and $z_2=-5+3i$, evaluate the following.",
       "parts": [
-        {
-          "label": "",
-          "text": "Let z1 = 2 + 7i and z2 = -5 + 3i. Evaluate:"
-        },
-        { "label": "i", "text": "|2z1 - 4z2|" },
-        { "label": "ii", "text": "|3z1 + 2z2|" },
-        { "label": "iii", "text": "|-7z2 + 2z2\u0304|" },
-        { "label": "iv", "text": "(z1 + z2)^3" }
+        { "label": "i", "text": "$|2z_1-4z_2|$" },
+        { "label": "ii", "text": "$|3z_1+2z_2|$" },
+        { "label": "iii", "text": "$|-7z_2+2\\bar{z_2}|$" },
+        { "label": "iv", "text": "$|(z_1+z_2)^3|$" }
       ]
     },
     {
       "number": 7,
-      "statement": "Show that a given expression involving powers of i equals 0 (for all n in N).",
+      "statement": "Show that $i^{n+1}+i^{n+2}+i^{n+3}+i^{n+4}=0$, for all $n\\in\\mathbb{N}$.",
       "parts": []
     },
     {
       "number": 8,
-      "statement": "Find the least positive value of n satisfying a complex-number condition.",
+      "statement": "Find the least positive value of $n$, if $\\left(\\dfrac{1+i}{1-i}\\right)^{2n}=1$.",
       "parts": []
     },
     {
       "number": 9,
-      "statement": "Show that a statement about i^r holds for n in N with a remainder condition.",
+      "statement": "Show that for $n\\in\\mathbb{N}$, $n>4$, we have $i^n=i^r$, where $r$ is the remainder when $n$ is divided by $4$.",
       "parts": []
     }
   ]

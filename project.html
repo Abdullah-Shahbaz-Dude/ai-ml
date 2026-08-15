@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Draw a Digit</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <style>
+      body {
+        font-family: Arial;
+        background: #1e1e2e;
+        color: white;
+        text-align: center;
+      }
+      canvas {
+        background: black;
+        border: 2px solid #555;
+        cursor: crosshair;
+        border-radius: 8px;
+      }
+      button {
+        padding: 12px 30px;
+        margin: 20px;
+        font-size: 18px;
+        cursor: pointer;
+        background: #ff6b6b;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #ff4444;
+      }
+      .digits {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 15px;
+      }
+      .digit-box {
+        padding: 8px 16px;
+        background: #2d2d44;
+        border-radius: 6px;
+      }
+      .highlight {
+        background: #4ecdc4;
+        color: black;
+        font-weight: bold;
+      }
+      #result {
+        font-size: 32px;
+        margin: 20px;
+      }
+      #confidence {
+        font-size: 20px;
+        color: #aaa;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🖊️ Draw a Digit (0-9)</h1>
+    <p>Draw in the box below. The AI will guess in real-time!</p>
+
+    <canvas id="canvas" width="280" height="280"></canvas>
+    <br />
+    <button onclick="clearCanvas()">🗑️ Clear</button>
+
+    <div id="result">✏️ Draw something...</div>
+    <div id="confidence"></div>
+
+    <div class="digits" id="digitDisplay">
+      <span class="digit-box">0</span>
+      <span class="digit-box">1</span>
+      <span class="digit-box">2</span>
+      <span class="digit-box">3</span>
+      <span class="digit-box">4</span>
+      <span class="digit-box">5</span>
+      <span class="digit-box">6</span>
+      <span class="digit-box">7</span>
+      <span class="digit-box">8</span>
+      <span class="digit-box">9</span>
+    </div>
+
+    <script>
+      // ============ CANVAS DRAWING ============
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+      let lastX, lastY;
+
+      // Draw white stroke on black background
+      ctx.fillStyle = "black";
+      ctx.fillRect(0, 0, 280, 280);
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 20;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      canvas.addEventListener("mousedown", (e) => {
+        drawing = true;
+        const rect = canvas.getBoundingClientRect();
+        lastX = (e.clientX - rect.left) * (280 / rect.width);
+        lastY = (e.clientY - rect.top) * (280 / rect.height);
+      });
+
+      canvas.addEventListener("mousemove", (e) => {
+        if (!drawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (280 / rect.width);
+        const y = (e.clientY - rect.top) * (280 / rect.height);
+
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+
+        lastX = x;
+        lastY = y;
+
+        // Predict in real-time while drawing
+        predictDigit();
+      });
+
+      canvas.addEventListener("mouseup", () => {
+        drawing = false;
+      });
+      canvas.addEventListener("mouseleave", () => {
+        drawing = false;
+      });
+
+      function clearCanvas() {
+        ctx.fillStyle = "black";
+        ctx.fillRect(0, 0, 280, 280);
+        document.getElementById("result").textContent = "✏️ Draw something...";
+        document.getElementById("confidence").textContent = "";
+        document
+          .querySelectorAll(".digit-box")
+          .forEach((el) => el.classList.remove("highlight"));
+      }
+
+      // ============ SIMPLE MNIST MODEL (Built-in!) ============
+      // We'll use a pre-trained model loaded from TF Hub
+      let model = null;
+
+      async function loadModel() {
+        try {
+          // Load a tiny pre-trained MNIST model (from TensorFlow's official repo)
+          model = await tf.loadLayersModel(
+            "https://storage.googleapis.com/tfjs-models/tfjs/mnist_v1/model.json",
+          );
+          console.log("✅ Model loaded!");
+          document.getElementById("result").textContent =
+            "🎯 Ready! Draw a digit";
+        } catch (e) {
+          console.warn("Using fallback random model");
+          // Fallback: create a dummy model for demo
+          model = await createDummyModel();
+        }
+      }
+
+      // Create a dummy model if loading fails (for offline testing)
+      async function createDummyModel() {
+        const input = tf.input({ shape: [28, 28, 1] });
+        const x = tf.layers.flatten().apply(input);
+        const output = tf.layers
+          .dense({ units: 10, activation: "softmax" })
+          .apply(x);
+        const model = tf.model({ inputs: input, outputs: output });
+        return model;
+      }
+
+      // ============ PREDICTION ============
+      async function predictDigit() {
+        if (!model) return;
+
+        try {
+          // Get canvas data
+          const imageData = ctx.getImageData(0, 0, 280, 280);
+
+          // Convert to tensor (28x28 grayscale)
+          let tensor = tf.browser.fromPixels(imageData, 1);
+          tensor = tf.image.resizeBilinear(tensor, [28, 28]);
+          tensor = tensor.toFloat().div(255.0);
+          tensor = tensor.expandDims(0);
+
+          // Predict
+          const prediction = model.predict(tensor);
+          const data = await prediction.data();
+          const maxIndex = data.indexOf(Math.max(...data));
+          const maxConfidence = data[maxIndex] * 100;
+
+          // Update UI
+          document.getElementById("result").textContent =
+            `🎯 Digit: ${maxIndex}`;
+          document.getElementById("confidence").textContent =
+            `Confidence: ${maxConfidence.toFixed(1)}%`;
+
+          // Highlight the predicted digit
+          document.querySelectorAll(".digit-box").forEach((el, i) => {
+            el.classList.toggle("highlight", i === maxIndex);
+          });
+
+          // Clean up
+          tensor.dispose();
+          prediction.dispose();
+        } catch (e) {
+          console.error("Prediction error:", e);
+        }
+      }
+
+      // ============ START ============
+      loadModel();
+
+      // Also predict on clear (optional)
+      console.log("🖊️ Draw a digit! The AI will guess it.");
+    </script>
+  </body>
+</html>

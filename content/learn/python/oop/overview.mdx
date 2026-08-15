@@ -1,0 +1,95 @@
+---
+title: "Object-Oriented Programming (OOP)"
+description: "Why OOP? Classes vs objects. __init__. Instance variables and methods. Example: build a Particle class."
+category: "oop"
+order: 1
+categoryOrder: 8
+---
+
+## Object-Oriented Programming (OOP)
+
+OOP is a way of writing programs by modeling **real things** (like a student, a bank account, a shopping cart, or a game character) as **objects**.
+
+An object bundles two things together:
+
+- **Data** (attributes) like `name`, `balance`, `position`.
+- **Behavior** (methods) like `deposit()`, `move()`, `print_receipt()`.
+
+This style becomes more helpful as your project grows, because you can keep related code in one place.
+
+---
+
+## Why OOP is Useful (Beginner View)
+
+- **Organization**: instead of many loose variables and functions, you group them into a class.
+- **Reusability**: you define a class once, then create many objects from it.
+- **Maintainability**: when something changes, you usually update a single class rather than many scattered places.
+- **Safety**: you can add checks inside methods so your data doesn’t become invalid.
+
+---
+
+## The Basic Vocabulary
+
+- **Class**: a blueprint (definition).
+- **Object (instance)**: a real thing built from the blueprint.
+- **`__init__` (constructor)**: runs when an object is created; used to set starting values.
+- **Instance attributes**: values that belong to one specific object.
+- **Methods**: functions that belong to a class and operate on an object’s data.
+
+---
+
+## A Real, Doable Example: A `Particle` You Can Simulate
+
+This is a small example you can actually run and extend later (physics, games, animations).
+
+```python
+import math
+
+
+class Particle:
+    def __init__(self, x, y, vx, vy, mass=1.0):
+        self.x = float(x)
+        self.y = float(y)
+        self.vx = float(vx)
+        self.vy = float(vy)
+        self.mass = float(mass)
+
+    def speed(self):
+        return math.sqrt(self.vx ** 2 + self.vy ** 2)
+
+    def move(self, dt=1.0):
+        self.x += self.vx * dt
+        self.y += self.vy * dt
+
+    def apply_force(self, fx, fy, dt=1.0):
+        # F = m*a  =>  a = F/m
+        ax = fx / self.mass
+        ay = fy / self.mass
+        self.vx += ax * dt
+        self.vy += ay * dt
+
+
+p = Particle(x=0, y=0, vx=3, vy=4, mass=2)
+print(p.speed())  # 5.0
+
+p.apply_force(fx=2, fy=0, dt=1)
+p.move(dt=2)
+print(p.x, p.y, p.vx, p.vy)
+```
+
+What to notice:
+
+- `p` is an **object**.
+- `x`, `y`, `vx`, `vy` are **attributes** stored inside the object.
+- `move()` and `apply_force()` are **methods**.
+- All particle-related logic stays inside `Particle`.
+
+---
+
+## What You’ll Learn Next (Roadmap)
+
+- **Classes & objects** (designing and creating them)
+- **Encapsulation** (protecting data; exposing safe methods)
+- **Inheritance** (reusing and extending existing classes)
+- **Polymorphism** (same method name, different behavior)
+- **Abstraction** (hiding details and exposing a clean interface)

@@ -265,41 +265,37 @@ export default function PythonClient({ topics }: { topics: LearnTopicMeta[] }) {
     return acc;
   }, {});
 
-  const categoryOrder = [
-    "fundamentals",
-    "data-structures",
-    "oop-advanced",
-    "web-data-science",
-    "general",
-  ];
-  const moduleKeys = Array.from(
-    new Set([...categoryOrder, ...Object.keys(grouped)]),
-  )
-    .filter((k) => (grouped[k]?.length ?? 0) > 0)
-    .sort((a, b) => {
-      const aVals = (grouped[a] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-      const bVals = (grouped[b] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
+  const moduleDefs = [
+    { key: "the-sandbox", title: "Chapter 1: The Sandbox" },
+    { key: "atoms-of-data", title: "Chapter 2: The Atoms of Data" },
+    { key: "controlling-the-flow", title: "Chapter 3: Controlling the Flow" },
+    {
+      key: "collections-bags-of-data",
+      title: "Chapter 4: Collections - Bags of Data",
+    },
+    { key: "mapping-reality", title: "Chapter 5: Mapping Reality" },
+    {
+      key: "functions-reusable-logic",
+      title: "Chapter 6: Functions - Reusable Logic",
+    },
+    {
+      key: "advanced-function-mechanics",
+      title: "Chapter 7: Advanced Function Mechanics",
+    },
+    {
+      key: "oop",
+      title: "Chapter 8: Object-Oriented Programming (OOP)",
+    },
+    { key: "error-handling", title: "Chapter 10: Error Handling" },
+    { key: "file-io", title: "Chapter 11: File I/O" },
+    { key: "capstone-project", title: "Chapter 12: Capstone Project" },
+  ] as const;
 
-      const aExplicit = aVals.length > 0 ? Math.min(...aVals) : undefined;
-      const bExplicit = bVals.length > 0 ? Math.min(...bVals) : undefined;
-      if (typeof aExplicit === "number" || typeof bExplicit === "number") {
-        return (aExplicit ?? 1e9) - (bExplicit ?? 1e9);
-      }
+  const moduleKeys = moduleDefs
+    .map((m) => m.key)
+    .filter((k) => (grouped[k]?.length ?? 0) > 0);
 
-      const aIdx = categoryOrder.indexOf(a);
-      const bIdx = categoryOrder.indexOf(b);
-      if (aIdx !== -1 || bIdx !== -1)
-        return (aIdx === -1 ? 1e9 : aIdx) - (bIdx === -1 ? 1e9 : bIdx);
-
-      return a.localeCompare(b);
-    });
-
-  const categoryParam =
-    searchParams.get("category") ?? moduleKeys[0] ?? "general";
+  const categoryParam = searchParams.get("category") ?? moduleKeys[0];
 
   const modules = moduleKeys.map((key, moduleIndex) => {
     const items = grouped[key] ?? [];
@@ -313,17 +309,16 @@ export default function PythonClient({ topics }: { topics: LearnTopicMeta[] }) {
       const bTitle = b.frontmatter.title || b.slug;
       return aTitle.localeCompare(bTitle);
     });
+
+    const moduleTitle =
+      moduleDefs.find((m) => m.key === key)?.title ??
+      key
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ");
     return {
       numberLabel: String(moduleIndex + 1).padStart(2, "0"),
-      title:
-        key === "oop-advanced"
-          ? "OOP & Advanced Python"
-          : key === "web-data-science"
-            ? "Web & Data Science"
-            : key
-                .split("-")
-                .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                .join(" "),
+      title: moduleTitle,
       open: key === categoryParam,
       lessons: sortedItems.map((t, lessonIndex) => ({
         label: `LESSON ${moduleIndex + 1}.${t.frontmatter.order ?? lessonIndex + 1}`,
