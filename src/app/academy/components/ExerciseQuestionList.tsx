@@ -120,7 +120,7 @@ export default function ExerciseQuestionList({
                           return (
                             <Link
                               key={p.label}
-                              href={`${questionHref}/${partSeg}`}
+                              href={questionHref}
                               className="flex items-baseline gap-2 rounded-lg px-2 py-1 -mx-2 no-underline hover:no-underline hover:bg-indigo-50/50"
                               aria-label={`Open Question ${q.number} part ${p.label} solution`}
                             >
