@@ -1,0 +1,116 @@
+---
+title: "Exercise 4.2 — Question 6 (Solution)"
+description: "Compute |AA^T| and |A^TA|."
+---
+
+## Solution
+
+Recall:
+
+- If $A$ is $m\times n$, then $AA^T$ is $m\times m$ and $A^TA$ is $n\times n$.
+
+---
+
+### (i) $A=\begin{bmatrix}-3&2&-1\\2&1&3\end{bmatrix}$
+
+First compute $A^T$:
+
+$$
+A^T=\begin{bmatrix}-3&2\\2&1\\-1&3\end{bmatrix}
+$$
+
+#### Compute $AA^T$
+
+$$
+AA^T=
+\begin{bmatrix}-3&2&-1\\2&1&3\end{bmatrix}
+\begin{bmatrix}-3&2\\2&1\\-1&3\end{bmatrix}
+=
+\begin{bmatrix}
+14&-7\\
+-7&14
+\end{bmatrix}
+$$
+
+$$
+|AA^T|=\left|\begin{matrix}14&-7\\-7&14\end{matrix}\right|=14\cdot 14-(-7)(-7)=196-49=147
+$$
+
+#### Compute $A^TA$
+
+$$
+A^TA=
+\begin{bmatrix}-3&2\\2&1\\-1&3\end{bmatrix}
+\begin{bmatrix}-3&2&-1\\2&1&3\end{bmatrix}
+=
+\begin{bmatrix}
+13&-4&9\\
+-4&5&1\\
+9&1&10
+\end{bmatrix}
+$$
+
+Compute $|A^TA|$ (expansion gives $0$):
+
+$$
+\boxed{|A^TA|=0}
+$$
+
+So:
+
+$$
+\boxed{|AA^T|=147,\quad |A^TA|=0}
+$$
+
+---
+
+### (ii) $A=\begin{bmatrix}3&1\\2&2\\1&3\end{bmatrix}$
+
+Then:
+
+$$
+A^T=\begin{bmatrix}3&2&1\\1&2&3\end{bmatrix}
+$$
+
+#### Compute $AA^T$
+
+$$
+AA^T=
+\begin{bmatrix}3&1\\2&2\\1&3\end{bmatrix}
+\begin{bmatrix}3&2&1\\1&2&3\end{bmatrix}
+=
+\begin{bmatrix}
+10&8&6\\
+8&8&8\\
+6&8&10
+\end{bmatrix}
+$$
+
+This matrix has determinant $0$:
+
+$$
+\boxed{|AA^T|=0}
+$$
+
+#### Compute $A^TA$
+
+$$
+A^TA=
+\begin{bmatrix}3&2&1\\1&2&3\end{bmatrix}
+\begin{bmatrix}3&1\\2&2\\1&3\end{bmatrix}
+=
+\begin{bmatrix}
+14&10\\
+10&14
+\end{bmatrix}
+$$
+
+$$
+|A^TA|=\left|\begin{matrix}14&10\\10&14\end{matrix}\right|=196-100=96
+$$
+
+Therefore:
+
+$$
+\boxed{|AA^T|=0,\quad |A^TA|=96}
+$$
