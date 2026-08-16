@@ -4,72 +4,198 @@
       "number": 1,
       "statement": "Find the limit of the following sequences if exists:",
       "parts": [
-        { "label": "i", "text": "\\( a_n = \\dfrac{2n+3}{n+1} \\)" },
-        { "label": "ii", "text": "\\( b_n = \\dfrac{2n+3}{n^2+1} \\)" },
-        { "label": "iii", "text": "\\( c_n = \\dfrac{5n^2}{2n+3} \\)" },
-        { "label": "iv", "text": "\\( d_n = \\dfrac{n^2 - 3n + 1}{2n^2 + n + 4} \\)" }
+        {
+          "label": "i",
+          "text": "$a_n = \\dfrac{2n+3}{n+1}$"
+        },
+        {
+          "label": "ii",
+          "text": "$b_n = \\dfrac{2n+3}{n^2+1}$"
+        },
+        {
+          "label": "iii",
+          "text": "$c_n = \\dfrac{5n^2}{2n+3}$"
+        },
+        {
+          "label": "iv",
+          "text": "$d_n = \\dfrac{n^2 - 3n + 1}{2n^2 + n + 4}$"
+        }
       ]
     },
     {
       "number": 2,
       "statement": "Evaluate each limit by using theorems of limits:",
       "parts": [
-        { "label": "i", "text": "\\( \\lim_{x \\to 3}(2x + 4) \\)" },
-        { "label": "ii", "text": "\\( \\lim_{x \\to 1}(3x^2 - 2x + 4) \\)" },
-        { "label": "iii", "text": "\\( \\lim_{x \\to 5}\\sqrt{x^2 + x + 4} \\)" },
-        { "label": "iv", "text": "\\( \\lim_{x \\to 2}\\sqrt{x^2 + 4} \\)" },
-        { "label": "v", "text": "\\( \\lim_{x \\to 2}(\\sqrt{x^3 + 1} - \\sqrt{x^2 + 5}) \\)" },
-        { "label": "vi", "text": "\\( \\lim_{x \\to 2}\\dfrac{2x^3 + 5x}{3x - 2} \\)" }
+        {
+          "label": "i",
+          "text": "$\\lim_{x \\to 3}(2x + 4)$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\lim_{x \\to 1}(3x^2 - 2x + 4)$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\lim_{x \\to 5}\\sqrt{x^2 + x + 4}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\lim_{x \\to 2}\\sqrt{x^2 + 4}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\lim_{x \\to 2}(\\sqrt{x^3 + 1} - \\sqrt{x^2 + 5})$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\lim_{x \\to 2}\\dfrac{2x^3 + 5x}{3x - 2}$"
+        }
       ]
     },
     {
       "number": 3,
       "statement": "Evaluate each limit by using algebraic techniques:",
       "parts": [
-        { "label": "i", "text": "\\( \\lim_{x \\to 1}\\dfrac{x^3 - x}{x + 1} \\)" },
-        { "label": "ii", "text": "\\( \\lim_{x \\to 3}\\left(\\dfrac{x^2 - 5x + 6}{x^2 - 2x - 3}\\right) \\)" },
-        { "label": "iii", "text": "\\( \\lim_{x \\to 2}\\left(\\dfrac{x^3 - 8}{x^2 - 5x + 6}\\right) \\)" },
-        { "label": "iv", "text": "\\( \\lim_{x \\to 1}\\dfrac{x^3 - 3x^2 + 3x - 1}{x^3 - x} \\)" },
-        { "label": "v", "text": "\\( \\lim_{x \\to 2}\\left(\\dfrac{x^3 - 6x^2 + 12x - 8}{x^3 - 4x}\\right) \\)" },
-        { "label": "vi", "text": "\\( \\lim_{x \\to 1}\\left(\\dfrac{x^4 - 1}{x^2 - 3x + 2}\\right) \\)" },
-        { "label": "vii", "text": "\\( \\lim_{x \\to 2}\\dfrac{x - 2}{\\sqrt{x + 2} - \\sqrt{6 - x}} \\)" },
-        { "label": "viii", "text": "\\( \\lim_{h \\to 0}\\dfrac{\\sqrt{x + h} - \\sqrt{x}}{h} \\)" },
-        { "label": "ix", "text": "\\( \\lim_{x \\to a}\\dfrac{x^n - a^n}{x^m - a^m} \\)" }
+        {
+          "label": "i",
+          "text": "$\\lim_{x \\to 1}\\dfrac{x^3 - x}{x + 1}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\lim_{x \\to 3}\\left(\\dfrac{x^2 - 5x + 6}{x^2 - 2x - 3}\\right)$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\lim_{x \\to 2}\\left(\\dfrac{x^3 - 8}{x^2 - 5x + 6}\\right)$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\lim_{x \\to 1}\\dfrac{x^3 - 3x^2 + 3x - 1}{x^3 - x}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\lim_{x \\to 2}\\left(\\dfrac{x^3 - 6x^2 + 12x - 8}{x^3 - 4x}\\right)$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\lim_{x \\to 1}\\left(\\dfrac{x^4 - 1}{x^2 - 3x + 2}\\right)$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\lim_{x \\to 2}\\dfrac{x - 2}{\\sqrt{x + 2} - \\sqrt{6 - x}}$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\lim_{h \\to 0}\\dfrac{\\sqrt{x + h} - \\sqrt{x}}{h}$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\lim_{x \\to a}\\dfrac{x^n - a^n}{x^m - a^m}$"
+        }
       ]
     },
     {
       "number": 4,
       "statement": "Evaluate the following limits:",
       "parts": [
-        { "label": "i", "text": "\\( \\lim_{x \\to 0}\\dfrac{\\sin 5x}{x} \\)" },
-        { "label": "ii", "text": "\\( \\lim_{x \\to 0}\\dfrac{\\sin x^2}{x} \\)" },
-        { "label": "iii", "text": "\\( \\lim_{\\theta \\to 0}\\dfrac{1 - \\cos\\theta}{\\sin\\theta} \\)" },
-        { "label": "iv", "text": "\\( \\lim_{x \\to \\frac{\\pi}{4}}\\dfrac{\\sin x - \\cos x}{x - \\frac{\\pi}{4}} \\)" },
-        { "label": "v", "text": "\\( \\lim_{x \\to 0}\\dfrac{\\cos ax - \\cos bx}{x^2} \\)" },
-        { "label": "vi", "text": "\\( \\lim_{x \\to \\frac{\\pi}{4}}\\dfrac{\\tan x - 1}{x - \\frac{\\pi}{4}} \\)" },
-        { "label": "vii", "text": "\\( \\lim_{x \\to 0}\\dfrac{1 - \\cos 2x}{x^2} \\)" },
-        { "label": "viii", "text": "\\( \\lim_{x \\to 0}\\dfrac{\\cos ax - \\cos bx}{\\cos cx - \\cos dx} \\)" },
-        { "label": "ix", "text": "\\( \\lim_{x \\to 1}\\dfrac{x^3 - 1}{x^2 - 1} \\)" },
-        { "label": "x", "text": "\\( \\lim_{x \\to 3}\\dfrac{x^2 - x\\log x + 3\\log x - 9}{x - 3} \\)" },
-        { "label": "xi", "text": "\\( \\lim_{x \\to 0}\\dfrac{x(2^x - 1)}{1 - \\cos x} \\)" }
+        {
+          "label": "i",
+          "text": "$\\lim_{x \\to 0}\\dfrac{\\sin 5x}{x}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\lim_{x \\to 0}\\dfrac{\\sin x^2}{x}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\lim_{\\theta \\to 0}\\dfrac{1 - \\cos\\theta}{\\sin\\theta}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\lim_{x \\to \\frac{\\pi}{4}}\\dfrac{\\sin x - \\cos x}{x - \\frac{\\pi}{4}}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\lim_{x \\to 0}\\dfrac{\\cos ax - \\cos bx}{x^2}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\lim_{x \\to \\frac{\\pi}{4}}\\dfrac{\\tan x - 1}{x - \\frac{\\pi}{4}}$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\lim_{x \\to 0}\\dfrac{1 - \\cos 2x}{x^2}$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\lim_{x \\to 0}\\dfrac{\\cos ax - \\cos bx}{\\cos cx - \\cos dx}$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\lim_{x \\to 1}\\dfrac{x^3 - 1}{x^2 - 1}$"
+        },
+        {
+          "label": "x",
+          "text": "$\\lim_{x \\to 3}\\dfrac{x^2 - x\\log x + 3\\log x - 9}{x - 3}$"
+        },
+        {
+          "label": "xi",
+          "text": "$\\lim_{x \\to 0}\\dfrac{x(2^x - 1)}{1 - \\cos x}$"
+        }
       ]
     },
     {
       "number": 5,
-      "statement": "Express each limit in terms of \( e \).",
+      "statement": "Express each limit in terms of $e$.",
       "parts": [
-        { "label": "i", "text": "\\( \\lim_{n \\to \\infty}\\left(1 + \\dfrac{1}{n}\\right)^{2n} \\)" },
-        { "label": "ii", "text": "\\( \\lim_{n \\to +\\infty}\\left(1 + \\dfrac{1}{n}\\right)^{\\frac{n}{2}} \\)" },
-        { "label": "iii", "text": "\\( \\lim_{n \\to +\\infty}\\left(1 - \\dfrac{1}{n}\\right)^n \\)" },
-        { "label": "iv", "text": "\\( \\lim_{n \\to +\\infty}\\left(1 + \\dfrac{1}{3n}\\right)^n \\)" },
-        { "label": "v", "text": "\\( \\lim_{n \\to +\\infty}\\left(1 + \\dfrac{4}{n}\\right)^n \\)" },
-        { "label": "vi", "text": "\\( \\lim_{x \\to 0}(1 + 3x)^{\\frac{2}{x}} \\)" },
-        { "label": "vii", "text": "\\( \\lim_{x \\to 0}(1 + 2x^2)^{\\frac{1}{x^2}} \\)" },
-        { "label": "viii", "text": "\\( \\lim_{x \\to 0}\\dfrac{e^{ax} - e^{bx}}{abx} \\)" },
-        { "label": "ix", "text": "\\( \\lim_{x \\to \\infty}\\left(\\dfrac{x}{1 + x}\\right)^x \\)" },
-        { "label": "x", "text": "\\( \\lim_{x \\to 0}\\dfrac{e^x - 1}{e^x + 1} \\), \\( x < 0 \\)" },
-        { "label": "xi", "text": "\\( \\lim_{x \\to 0}\\dfrac{e^x - 1}{e^x + 1} \\), \\( x > 0 \\)" },
-        { "label": "xii", "text": "\\( \\lim_{x \\to 2}\\dfrac{e^x - e^2}{x - 2} \\)" }
+        {
+          "label": "i",
+          "text": "$\\lim_{n \\to \\infty}\\left(1 + \\dfrac{1}{n}\\right)^{2n}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\lim_{n \\to +\\infty}\\left(1 + \\dfrac{1}{n}\\right)^{\\frac{n}{2}}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\lim_{n \\to +\\infty}\\left(1 - \\dfrac{1}{n}\\right)^n$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\lim_{n \\to +\\infty}\\left(1 + \\dfrac{1}{3n}\\right)^n$"
+        },
+        {
+          "label": "v",
+          "text": "$\\lim_{n \\to +\\infty}\\left(1 + \\dfrac{4}{n}\\right)^n$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\lim_{x \\to 0}(1 + 3x)^{\\frac{2}{x}}$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\lim_{x \\to 0}(1 + 2x^2)^{\\frac{1}{x^2}}$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\lim_{x \\to 0}\\dfrac{e^{ax} - e^{bx}}{abx}$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\lim_{x \\to \\infty}\\left(\\dfrac{x}{1 + x}\\right)^x$"
+        },
+        {
+          "label": "x",
+          "text": "$\\lim_{x \\to 0}\\dfrac{e^x - 1}{e^x + 1}$, $x < 0$"
+        },
+        {
+          "label": "xi",
+          "text": "$\\lim_{x \\to 0}\\dfrac{e^x - 1}{e^x + 1}$, $x > 0$"
+        },
+        {
+          "label": "xii",
+          "text": "$\\lim_{x \\to 2}\\dfrac{e^x - e^2}{x - 2}$"
+        }
       ]
     }
   ]

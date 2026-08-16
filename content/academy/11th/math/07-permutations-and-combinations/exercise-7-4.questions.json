@@ -4,39 +4,69 @@
       "number": 1,
       "statement": "Evaluate the following:",
       "parts": [
-        { "label": "i", "text": "\\( {}^{50}C_{30} \\)" },
-        { "label": "ii", "text": "\\( {}^{1000}C_0 \\)" },
-        { "label": "iii", "text": "\\( {}^{10}C_7 \\)" },
-        { "label": "iv", "text": "\\( {}^{20}C_{17} \\)" }
+        {
+          "label": "i",
+          "text": "${}^{50}C_{30}$"
+        },
+        {
+          "label": "ii",
+          "text": "${}^{1000}C_0$"
+        },
+        {
+          "label": "iii",
+          "text": "${}^{10}C_7$"
+        },
+        {
+          "label": "iv",
+          "text": "${}^{20}C_{17}$"
+        }
       ]
     },
     {
       "number": 2,
       "statement": "",
       "parts": [
-        { "label": "i", "text": "If \( {}^3C_2 : {}^nC_2 = 15 : 1 \), find \( n \)." },
-        { "label": "ii", "text": "If \( {}^nP_r = 120 \) and \( {}^nC_r = 20 \), find \( r \)." }
+        {
+          "label": "i",
+          "text": "If ${}^3C_2 : {}^nC_2 = 15 : 1$, find $n$."
+        },
+        {
+          "label": "ii",
+          "text": "If ${}^nP_r = 120$ and ${}^nC_r = 20$, find $r$."
+        }
       ]
     },
     {
       "number": 3,
-      "statement": "Find the values of \( n \) and \( r \), when",
+      "statement": "Find the values of $n$ and $r$, when",
       "parts": [
-        { "label": "i", "text": "\\( {}^nC_r = 56 \\), \\( {}^nP_r = 336 \\)" },
-        { "label": "ii", "text": "\\( {}^{n-1}C_{r-1} : {}^nC_r : {}^nC_r = 1 : 3 : 7 \\)" }
+        {
+          "label": "i",
+          "text": "${}^nC_r = 56$, ${}^nP_r = 336$"
+        },
+        {
+          "label": "ii",
+          "text": "${}^{n-1}C_{r-1} : {}^nC_r : {}^nC_r = 1 : 3 : 7$"
+        }
       ]
     },
     {
       "number": 4,
       "statement": "Prove that",
       "parts": [
-        { "label": "i", "text": "\\( {}^nC_r + {}^nC_{r-1} = {}^{n+1}C_r \\)" },
-        { "label": "ii", "text": "\\( r \\cdot {}^nC_r = (n-r+1) \\cdot {}^nC_{r-1} \\)" }
+        {
+          "label": "i",
+          "text": "${}^nC_r + {}^nC_{r-1} = {}^{n+1}C_r$"
+        },
+        {
+          "label": "ii",
+          "text": "$r \\cdot {}^nC_r = (n-r+1) \\cdot {}^nC_{r-1}$"
+        }
       ]
     },
     {
       "number": 5,
-      "statement": "Prove that product of \( r \) consecutive integers is divisible by \( r! \)."
+      "statement": "Prove that product of $r$ consecutive integers is divisible by $r!$."
     },
     {
       "number": 6,
@@ -58,10 +88,22 @@
       "number": 10,
       "statement": "A bag contains 8 red balls and 7 green balls. Find the total number of possible ways in which five balls are selected in a way:",
       "parts": [
-        { "label": "i", "text": "3 red and 2 green" },
-        { "label": "ii", "text": "1 red and 4 green" },
-        { "label": "iii", "text": "4 red and 1 green" },
-        { "label": "iv", "text": "all the red balls" }
+        {
+          "label": "i",
+          "text": "3 red and 2 green"
+        },
+        {
+          "label": "ii",
+          "text": "1 red and 4 green"
+        },
+        {
+          "label": "iii",
+          "text": "4 red and 1 green"
+        },
+        {
+          "label": "iv",
+          "text": "all the red balls"
+        }
       ]
     },
     {
@@ -92,9 +134,18 @@
       "number": 17,
       "statement": "There are 6 men and 8 women members of a club. How many committees of seven can be formed:",
       "parts": [
-        { "label": "i", "text": "with 3 women" },
-        { "label": "ii", "text": "with at most 3 women" },
-        { "label": "iii", "text": "with at least 5 women" }
+        {
+          "label": "i",
+          "text": "with 3 women"
+        },
+        {
+          "label": "ii",
+          "text": "with at most 3 women"
+        },
+        {
+          "label": "iii",
+          "text": "with at least 5 women"
+        }
       ]
     },
     {
@@ -103,18 +154,30 @@
     },
     {
       "number": 19,
-      "statement": "Consider a cryptographic system that generates an 8-character password. Each character in the password can be either a lowercase letter (\( a-f \)) or a digit (\( 0-5 \)). How many passwords can be generated if each password must contain exactly 5 lowercase letters and 3 digits:",
+      "statement": "Consider a cryptographic system that generates an 8-character password. Each character in the password can be either a lowercase letter ($a-f$) or a digit ($0-5$). How many passwords can be generated if each password must contain exactly 5 lowercase letters and 3 digits:",
       "parts": [
-        { "label": "a", "text": "with repetition allowed" },
-        { "label": "b", "text": "without repetition" }
+        {
+          "label": "a",
+          "text": "with repetition allowed"
+        },
+        {
+          "label": "b",
+          "text": "without repetition"
+        }
       ]
     },
     {
       "number": 20,
       "statement": "On Defense Day, Teacher I compiles a list of 10 distinct national songs, while Teacher II prepares a separate list of 10 different national songs (with no overlap between the two lists). The principal needs to select 3 songs from Teacher I's list, and 3 songs from Teacher II's list. Determine the number of possible selection methods when:",
       "parts": [
-        { "label": "i", "text": "the order/sequence of the selected songs is important." },
-        { "label": "ii", "text": "the order/sequence of the selected songs is not important." }
+        {
+          "label": "i",
+          "text": "the order/sequence of the selected songs is important."
+        },
+        {
+          "label": "ii",
+          "text": "the order/sequence of the selected songs is not important."
+        }
       ]
     }
   ]

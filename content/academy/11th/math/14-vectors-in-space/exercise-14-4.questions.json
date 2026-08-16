@@ -4,58 +4,85 @@
       "number": 1,
       "statement": "Find the volume of parallelepiped for which the given vectors are three edges",
       "parts": [
-        { "label": "i", "text": "\\( \\mathbf{u} = 3\\mathbf{i} + 2\\mathbf{k}; \\; \\mathbf{v} = \\mathbf{i} + 2\\mathbf{j} + \\mathbf{k}; \\; \\mathbf{w} = -\\mathbf{j} + 4\\mathbf{k} \\)" },
-        { "label": "ii", "text": "\\( \\mathbf{u} = \\mathbf{i} - 4\\mathbf{j} - \\mathbf{k}; \\; \\mathbf{v} = \\mathbf{i} - \\mathbf{j} - 2\\mathbf{k}; \\; \\mathbf{w} = 2\\mathbf{i} - 3\\mathbf{j} + \\mathbf{k} \\)" },
-        { "label": "iii", "text": "\\( \\mathbf{u} = \\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k}; \\; \\mathbf{v} = 2\\mathbf{i} - \\mathbf{j} - \\mathbf{k}; \\; \\mathbf{w} = \\mathbf{j} + \\mathbf{k} \\)" }
+        {
+          "label": "i",
+          "text": "$\\mathbf{u} = 3\\mathbf{i} + 2\\mathbf{k};\\; \\mathbf{v} = \\mathbf{i} + 2\\mathbf{j} + \\mathbf{k};\\; \\mathbf{w} = -\\mathbf{j} + 4\\mathbf{k}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\mathbf{u} = \\mathbf{i} - 4\\mathbf{j} - \\mathbf{k};\\; \\mathbf{v} = \\mathbf{i} - \\mathbf{j} - 2\\mathbf{k};\\; \\mathbf{w} = 2\\mathbf{i} - 3\\mathbf{j} + \\mathbf{k}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\mathbf{u} = \\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k};\\; \\mathbf{v} = 2\\mathbf{i} - \\mathbf{j} - \\mathbf{k};\\; \\mathbf{w} = \\mathbf{j} + \\mathbf{k}$"
+        }
       ]
     },
     {
       "number": 2,
-      "statement": "Verify that \\( \\mathbf{a} \\cdot \\mathbf{b} \\times \\mathbf{c} = \\mathbf{b} \\cdot \\mathbf{c} \\times \\mathbf{a} = \\mathbf{c} \\cdot \\mathbf{a} \\times \\mathbf{b} \\) If \\( \\mathbf{a} = 3\\mathbf{i} - \\mathbf{j} + 5\\mathbf{k}; \\; \\mathbf{b} = 4\\mathbf{i} + 3\\mathbf{j} - 2\\mathbf{k} \\) and \\( \\mathbf{c} = 2\\mathbf{i} + 5\\mathbf{j} + \\mathbf{k} \\)."
+      "statement": "Verify that $\\mathbf{a} \\cdot (\\mathbf{b} \\times \\mathbf{c}) = \\mathbf{b} \\cdot (\\mathbf{c} \\times \\mathbf{a}) = \\mathbf{c} \\cdot (\\mathbf{a} \\times \\mathbf{b})$ If $\\mathbf{a} = 3\\mathbf{i} - \\mathbf{j} + 5\\mathbf{k};\\; \\mathbf{b} = 4\\mathbf{i} + 3\\mathbf{j} - 2\\mathbf{k}$ and $\\mathbf{c} = 2\\mathbf{i} + 5\\mathbf{j} + \\mathbf{k}$."
     },
     {
       "number": 3,
-      "statement": "Prove that the vectors \\( \\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k} \\), \\( -2\\mathbf{i} + 3\\mathbf{j} - 4\\mathbf{k} \\) and \\( \\mathbf{i} - 3\\mathbf{j} + 5\\mathbf{k} \\) are coplanar."
+      "statement": "Prove that the vectors $\\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k}$, $-2\\mathbf{i} + 3\\mathbf{j} - 4\\mathbf{k}$ and $\\mathbf{i} - 3\\mathbf{j} + 5\\mathbf{k}$ are coplanar."
     },
     {
       "number": 4,
-      "statement": "Find the constant \\( \\alpha \\) such that the vectors are coplanar.",
+      "statement": "Find the constant $\\alpha$ such that the vectors are coplanar.",
       "parts": [
-        { "label": "i", "text": "\\( \\mathbf{i} - \\mathbf{j} + \\mathbf{k} \\), \\( \\mathbf{i} - 2\\mathbf{j} - 3\\mathbf{k} \\) and \\( 3\\mathbf{i} - \\alpha\\mathbf{j} + 5\\mathbf{k} \\)" },
-        { "label": "ii", "text": "\\( \\mathbf{i} - 2\\alpha\\mathbf{j} - \\mathbf{k} \\), \\( \\mathbf{i} - 2\\mathbf{j} + 2\\mathbf{k} \\) and \\( \\alpha\\mathbf{i} - 2\\mathbf{j} + \\mathbf{k} \\)" }
+        {
+          "label": "i",
+          "text": "$\\mathbf{i} - \\mathbf{j} + \\mathbf{k}$, $\\mathbf{i} - 2\\mathbf{j} - 3\\mathbf{k}$ and $3\\mathbf{i} - \\alpha\\mathbf{j} + 5\\mathbf{k}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\mathbf{i} - 2\\alpha\\mathbf{j} - \\mathbf{k}$, $\\mathbf{i} - 2\\mathbf{j} + 2\\mathbf{k}$ and $\\alpha\\mathbf{i} - 2\\mathbf{j} + \\mathbf{k}$"
+        }
       ]
     },
     {
       "number": 5,
-      "statement": "Prove that the points whose position vectors are \\( A(-6\\mathbf{i} + 3\\mathbf{j} + 2\\mathbf{k}) \\), \\( B(3\\mathbf{i} - 2\\mathbf{j} + 4\\mathbf{k}) \\), \\( C(5\\mathbf{i} + 7\\mathbf{j} + 3\\mathbf{k}) \\), \\( D(-13\\mathbf{i} + 17\\mathbf{j} - \\mathbf{k}) \\) are coplanar."
+      "statement": "Prove that the points whose position vectors are $A(-6\\mathbf{i} + 3\\mathbf{j} + 2\\mathbf{k})$, $B(3\\mathbf{i} - 2\\mathbf{j} + 4\\mathbf{k})$, $C(5\\mathbf{i} + 7\\mathbf{j} + 3\\mathbf{k})$, $D(-13\\mathbf{i} + 17\\mathbf{j} - \\mathbf{k})$ are coplanar."
     },
     {
       "number": 6,
       "statement": "",
       "parts": [
-        { "label": "a", "text": "Find the value of: (i) \\( 2\\mathbf{i} \\times 2\\mathbf{j} \\cdot \\mathbf{k} \\) (ii) \\( 3\\mathbf{j} \\cdot \\mathbf{k} \\times \\mathbf{i} \\) (iii) \\( [\\mathbf{k}\\,\\mathbf{i}\\,\\mathbf{j}] \\) (iv) \\( [\\mathbf{i}\\,\\mathbf{i}\\,\\mathbf{k}] \\)" },
-        { "label": "b", "text": "Prove that \\( \\mathbf{u} \\cdot (\\mathbf{v} \\times \\mathbf{w}) + \\mathbf{v} \\cdot (\\mathbf{w} \\times \\mathbf{u}) + \\mathbf{w} \\cdot (\\mathbf{u} \\times \\mathbf{v}) = 3\\mathbf{u} \\cdot (\\mathbf{v} \\times \\mathbf{w}) \\)" }
+        {
+          "label": "a",
+          "text": "Find the value of: (i) $2\\mathbf{i} \\times 2\\mathbf{j} \\cdot \\mathbf{k}$ (ii) $3\\mathbf{j} \\cdot (\\mathbf{k} \\times \\mathbf{i})$ (iii) $[\\mathbf{k}\\,\\mathbf{i}\\,\\mathbf{j}]$ (iv) $[\\mathbf{i}\\,\\mathbf{i}\\,\\mathbf{k}]$"
+        },
+        {
+          "label": "b",
+          "text": "Prove that $\\mathbf{u} \\cdot (\\mathbf{v} \\times \\mathbf{w}) + \\mathbf{v} \\cdot (\\mathbf{w} \\times \\mathbf{u}) + \\mathbf{w} \\cdot (\\mathbf{u} \\times \\mathbf{v}) = 3\\mathbf{u} \\cdot (\\mathbf{v} \\times \\mathbf{w})$"
+        }
       ]
     },
     {
       "number": 7,
       "statement": "Find volume of tetrahedron with the vertices",
       "parts": [
-        { "label": "i", "text": "\\( (0, 1, 2) \\), \\( (3, 2, 1) \\), \\( (1, 2, 1) \\) and \\( (5, 5, 6) \\)" },
-        { "label": "ii", "text": "\\( (2, 1, 8) \\), \\( (3, 2, 9) \\), \\( (2, 1, 4) \\) and \\( (3, 3, 10) \\)" }
+        {
+          "label": "i",
+          "text": "$(0, 1, 2)$, $(3, 2, 1)$, $(1, 2, 1)$ and $(5, 5, 6)$"
+        },
+        {
+          "label": "ii",
+          "text": "$(2, 1, 8)$, $(3, 2, 9)$, $(2, 1, 4)$ and $(3, 3, 10)$"
+        }
       ]
     },
     {
       "number": 8,
-      "statement": "Prove that the points whose position vectors are \\( A(3\\mathbf{i} + 2\\mathbf{j} - \\mathbf{k}) \\), \\( B(\\mathbf{i} - 2\\mathbf{j} + \\mathbf{k}) \\), \\( C(6\\mathbf{i} + 4\\mathbf{j} - 2\\mathbf{k}) \\), \\( D(9\\mathbf{i} + 6\\mathbf{j} - 3\\mathbf{k}) \\) are coplanar."
+      "statement": "Prove that the points whose position vectors are $A(3\\mathbf{i} + 2\\mathbf{j} - \\mathbf{k})$, $B(\\mathbf{i} - 2\\mathbf{j} + \\mathbf{k})$, $C(6\\mathbf{i} + 4\\mathbf{j} - 2\\mathbf{k})$, $D(9\\mathbf{i} + 6\\mathbf{j} - 3\\mathbf{k})$ are coplanar."
     },
     {
       "number": 9,
-      "statement": "Prove that for any three non-zero vectors \\( \\mathbf{u}, \\mathbf{v} \\) and \\( \\mathbf{w} \\) \\( (\\mathbf{u} + \\mathbf{v}) \\cdot [(\\mathbf{v} + \\mathbf{w}) \\times (\\mathbf{w} + \\mathbf{u})] = 2[\\mathbf{u}\\,\\mathbf{v}\\,\\mathbf{w}] \\)."
+      "statement": "Prove that for any three non-zero vectors $\\mathbf{u}$, $\\mathbf{v}$ and $\\mathbf{w}$, $(\\mathbf{u} + \\mathbf{v}) \\cdot [(\\mathbf{v} + \\mathbf{w}) \\times (\\mathbf{w} + \\mathbf{u})] = 2[\\mathbf{u}\\,\\mathbf{v}\\,\\mathbf{w}]$."
     },
     {
       "number": 10,
-      "statement": "Consider a parallelepiped determined by the vector \\( \\mathbf{u} = 2\\mathbf{i} + 4\\mathbf{j} - 3\\mathbf{k} \\), \\( \\mathbf{v} = 5\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k} \\) and \\( \\mathbf{w} = 4\\mathbf{i} - 7\\mathbf{j} - 2\\mathbf{k} \\). If the base of the parallelepiped is define by the vectors \\( \\mathbf{u} \\) and \\( \\mathbf{v} \\) then find the height of the parallelepiped."
+      "statement": "Consider a parallelepiped determined by the vector $\\mathbf{u} = 2\\mathbf{i} + 4\\mathbf{j} - 3\\mathbf{k}$, $\\mathbf{v} = 5\\mathbf{i} - 3\\mathbf{j} + 6\\mathbf{k}$ and $\\mathbf{w} = 4\\mathbf{i} - 7\\mathbf{j} - 2\\mathbf{k}$. If the base of the parallelepiped is define by the vectors $\\mathbf{u}$ and $\\mathbf{v}$ then find the height of the parallelepiped."
     },
     {
       "number": 11,
@@ -67,18 +94,24 @@
     },
     {
       "number": 13,
-      "statement": "The vector \\( \\mathbf{u} = 50\\mathbf{i} + 75\\mathbf{j} + 65\\mathbf{k} \\) shows how many belts, pants, and shirts were sold at a store. The vector \\( \\mathbf{w} = 1500\\mathbf{i} + 3500\\mathbf{j} + 3000\\mathbf{k} \\) shows the price (in rupees) of each item. Find \\( \\mathbf{u} \\cdot \\mathbf{w} \\) and explain what the result tells us in real life."
+      "statement": "The vector $\\mathbf{u} = 50\\mathbf{i} + 75\\mathbf{j} + 65\\mathbf{k}$ shows how many belts, pants, and shirts were sold at a store. The vector $\\mathbf{w} = 1500\\mathbf{i} + 3500\\mathbf{j} + 3000\\mathbf{k}$ shows the price (in rupees) of each item. Find $\\mathbf{u} \\cdot \\mathbf{w}$ and explain what the result tells us in real life."
     },
     {
       "number": 14,
-      "statement": "A force \\( \\mathbf{F} = (20, -10, 30)\\,\\mathrm{N} \\) is applied at a point \\( P(2, -1, 4) \\) in 3D space. The pivot point is at \\( M(1, 2, -3) \\). Calculate the torque produced by this force about the pivot point \\( M \\)."
+      "statement": "A force $\\mathbf{F} = (20, -10, 30)\\,\\mathrm{N}$ is applied at a point $P(2, -1, 4)$ in 3D space. The pivot point is at $M(1, 2, -3)$. Calculate the torque produced by this force about the pivot point $M$."
     },
     {
       "number": 15,
       "statement": "An electric shop sells three types of appliances: Fans, Heaters, and Ovens. The monthly sales quantities are 500 units of Fans, 300 units of Heaters and 200 units of Ovens. The profit per unit for each appliance is Rs 500 for Fans, Rs 400 for Heaters, and Rs 2,000 for Ovens.",
       "parts": [
-        { "label": "a", "text": "Represent the monthly sales quantities and the profit per unit as vectors." },
-        { "label": "b", "text": "Calculate the total monthly profit using vector operations." }
+        {
+          "label": "a",
+          "text": "Represent the monthly sales quantities and the profit per unit as vectors."
+        },
+        {
+          "label": "b",
+          "text": "Calculate the total monthly profit using vector operations."
+        }
       ]
     }
   ]

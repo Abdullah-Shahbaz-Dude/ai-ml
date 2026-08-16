@@ -2,44 +2,65 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Determine the left hand limit and the right hand limit and then find limit of the following functions when \( x \\to c \).",
+      "statement": "Determine the left hand limit and the right hand limit and then find limit of the following functions when $x \\to c$.",
       "parts": [
-        { "label": "i", "text": "\\( f(x) = 2x^2 + x - 5 \\), \\( c = 1 \\)" },
-        { "label": "ii", "text": "\\( f(x) = \\dfrac{x^2 - 9}{x - 3} \\), \\( c = -3 \\)" },
-        { "label": "iii", "text": "\\( f(x) = |x - 5| \\), \\( c = 5 \\)" }
+        {
+          "label": "i",
+          "text": "$f(x) = 2x^2 + x - 5$, $c = 1$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = \\dfrac{x^2 - 9}{x - 3}$, $c = -3$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x) = |x - 5|$, $c = 5$"
+        }
       ]
     },
     {
       "number": 2,
-      "statement": "Discuss the continuity of \( f(x) \) at \( x = c \)",
+      "statement": "Discuss the continuity of $f(x)$ at $x = c$",
       "parts": [
-        { "label": "i", "text": "\\( f(x) = \\begin{cases} 2x + 5 & \\text{if } x \\le 2 \\\\ 4x + 1 & \\text{if } x > 2 \\end{cases} \\), \\( c = 2 \\)" },
-        { "label": "ii", "text": "\\( f(x) = \\begin{cases} 3x - 1 & \\text{if } x < 1 \\\\ 4 & \\text{if } x = 1 \\\\ 2x & \\text{if } x > 1 \\end{cases} \\), \\( c = 1 \\)" }
+        {
+          "label": "i",
+          "text": "$f(x) = \\begin{cases} 2x + 5 & \\text{if } x \\le 2 \\\\ 4x + 1 & \\text{if } x > 2 \\end{cases}$, $c = 2$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = \\begin{cases} 3x - 1 & \\text{if } x < 1 \\\\ 4 & \\text{if } x = 1 \\\\ 2x & \\text{if } x > 1 \\end{cases}$, $c = 1$"
+        }
       ]
     },
     {
       "number": 3,
-      "statement": "If \( f(x) = \\begin{cases} 3x & \\text{if } x \\le -2 \\\\ x^2 - 1 & \\text{if } -2 < x < 2 \\\\ 3 & \\text{if } x \\ge 2 \\end{cases} \). Discuss continuity at \( x = 2 \) and \( x = -2 \)."
+      "statement": "If $f(x) = \\begin{cases} 3x & \\text{if } x \\le -2 \\\\ x^2 - 1 & \\text{if } -2 < x < 2 \\\\ 3 & \\text{if } x \\ge 2 \\end{cases}$. Discuss continuity at $x = 2$ and $x = -2$."
     },
     {
       "number": 4,
-      "statement": "If \( f(x) = \\begin{cases} x + 2 & x \\le -1 \\\\ c + 2 & x > -1 \\end{cases} \), find “\( c \)” so that \( \\lim_{x \\to -1} f(x) \) exists."
+      "statement": "If $f(x) = \\begin{cases} x + 2 & x \\le -1 \\\\ c + 2 & x > -1 \\end{cases}$, find “$c$” so that $\\lim_{x \\to -1} f(x)$ exists."
     },
     {
       "number": 5,
-      "statement": "Find the values of \( m \) and \( n \), so that given function \( f \) is continuous at \( x = 3 \)",
+      "statement": "Find the values of $m$ and $n$, so that given function $f$ is continuous at $x = 3$",
       "parts": [
-        { "label": "i", "text": "\\( f(x) = \\begin{cases} mx & \\text{if } x < 3 \\\\ n & \\text{if } x = 3 \\\\ -2x + 9 & \\text{if } x > 3 \\end{cases} \\)" },
-        { "label": "ii", "text": "\\( f(x) = \\begin{cases} mx & \\text{if } x < 3 \\\\ x^2 & \\text{if } x \\ge 3 \\end{cases} \\)" }
+        {
+          "label": "i",
+          "text": "$f(x) = \\begin{cases} mx & \\text{if } x < 3 \\\\ n & \\text{if } x = 3 \\\\ -2x + 9 & \\text{if } x > 3 \\end{cases}$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = \\begin{cases} mx & \\text{if } x < 3 \\\\ x^2 & \\text{if } x \\ge 3 \\end{cases}$"
+        }
       ]
     },
     {
       "number": 6,
-      "statement": "\\( f(x) = \\begin{cases} \\dfrac{\\sqrt{2x + 5} - \\sqrt{x + 7}}{x - 2} & , x \\ne 2 \\\\ k & , x = 2 \\end{cases} \\). Find value of \( k \) so that \( f \) is continuous at \( x = 2 \)."
+      "statement": "$f(x) = \\begin{cases} \\dfrac{\\sqrt{2x + 5} - \\sqrt{x + 7}}{x - 2} & , x \\ne 2 \\\\ k & , x = 2 \\end{cases}$. Find value of $k$ so that $f$ is continuous at $x = 2$."
     },
     {
       "number": 7,
-      "statement": "Given the function \( f(x) = \\begin{cases} 2x + 3, & x \\le 1 \\\\ -x + 4, & x > 1 \\end{cases} \). Discuss the limit and continuity at \( x = 1 \)."
+      "statement": "Given the function $f(x) = \\begin{cases} 2x + 3, & x \\le 1 \\\\ -x + 4, & x > 1 \\end{cases}$. Discuss the limit and continuity at $x = 1$."
     }
   ]
 }

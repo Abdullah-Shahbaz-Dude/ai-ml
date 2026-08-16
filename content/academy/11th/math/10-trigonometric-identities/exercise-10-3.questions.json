@@ -2,49 +2,112 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Find the values of \\( \\sin 2\\alpha \\), \\( \\cos 2\\alpha \\) and \\( \\tan 2\\alpha \\), when:",
+      "statement": "Find the values of $\\sin 2\\alpha$, $\\cos 2\\alpha$ and $\\tan 2\\alpha$, when:",
       "parts": [
-        { "label": "i", "text": "\\( \\sin\\alpha = \\dfrac{3}{5} \\)" },
-        { "label": "ii", "text": "\\( \\cos\\alpha = \\dfrac{4}{5} \\), where \\( 0 < \\alpha < \\dfrac{\\pi}{2} \\)" }
+        {
+          "label": "i",
+          "text": "$\\sin\\alpha = \\dfrac{3}{5}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\cos\\alpha = \\dfrac{4}{5}$, where $0 < \\alpha < \\dfrac{\\pi}{2}$"
+        }
       ]
     },
     {
       "number": 2,
       "statement": "Prove the following identities:",
       "parts": [
-        { "label": "i", "text": "\\( \\cot\\alpha - \\tan\\alpha = 2\\cot 2\\alpha \\)" },
-        { "label": "ii", "text": "\\( \\dfrac{\\sin 2\\alpha}{1 + \\cos 2\\alpha} = \\tan\\alpha \\)" },
-        { "label": "iii", "text": "\\( \\dfrac{1 - \\cos\\alpha}{\\sin\\alpha} = \\tan\\dfrac{\\alpha}{2} \\)" },
-        { "label": "iv", "text": "\\( \\dfrac{\\cos\\alpha - \\sin\\alpha}{\\cos\\alpha + \\sin\\alpha} = \\sec 2\\alpha - \\tan 2\\alpha \\)" },
-        { "label": "v", "text": "\\( \\sqrt{\\dfrac{1 + \\sin\\alpha}{1 - \\sin\\alpha}} = \\dfrac{\\sin\\dfrac{\\alpha}{2} + \\cos\\dfrac{\\alpha}{2}}{\\sin\\dfrac{\\alpha}{2} - \\cos\\dfrac{\\alpha}{2}} \\)" },
-        { "label": "vi", "text": "\\( \\dfrac{\\operatorname{cosec}\\theta + 2\\operatorname{cosec} 2\\theta}{\\sec\\theta} = \\cot\\dfrac{\\theta}{2} \\)" },
-        { "label": "vii", "text": "\\( 1 + \\tan\\alpha \\tan 2\\alpha = \\sec 2\\alpha \\)" },
-        { "label": "viii", "text": "\\( \\dfrac{2\\sin\\theta \\sin 2\\theta}{\\cos\\theta + \\cos 3\\theta} = \\tan 2\\theta \\tan\\theta \\)" },
-        { "label": "ix", "text": "\\( \\dfrac{\\sin 3\\theta}{\\sin\\theta} - \\dfrac{\\cos 3\\theta}{\\cos\\theta} = 2 \\)" },
-        { "label": "x", "text": "\\( \\dfrac{\\cos 3\\theta}{\\cos\\theta} + \\dfrac{\\sin 3\\theta}{\\sin\\theta} = 4\\cos 2\\theta \\)" },
-        { "label": "xi", "text": "\\( \\dfrac{\\tan\\dfrac{\\theta}{2} + \\cot\\dfrac{\\theta}{2}}{\\cot\\dfrac{\\theta}{2} - \\tan\\dfrac{\\theta}{2}} = \\sec\\theta \\)" },
-        { "label": "xii", "text": "\\( \\dfrac{\\sin 3\\theta}{\\cos\\theta} + \\dfrac{\\cos 3\\theta}{\\sin\\theta} = 2\\cot 2\\theta \\)" },
-        { "label": "xiii", "text": "\\( \\dfrac{3 + \\cos 4\\theta}{1 - \\cos 4\\theta} = \\dfrac{1}{2}(\\tan^2\\theta + \\cot^2\\theta) \\)" },
-        { "label": "xiv", "text": "\\( \\dfrac{1 + \\sin 2\\theta}{1 - \\sin 2\\theta} = \\tan\\left(\\dfrac{\\pi}{4} + \\theta\\right) \\)" },
-        { "label": "xv", "text": "\\( \\cos^2\\dfrac{\\pi}{8} + \\cos^2\\dfrac{3\\pi}{8} + \\cos^2\\dfrac{5\\pi}{8} + \\cos^2\\dfrac{7\\pi}{8} = 2 \\)" }
+        {
+          "label": "i",
+          "text": "$\\cot\\alpha - \\tan\\alpha = 2\\cot 2\\alpha$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\dfrac{\\sin 2\\alpha}{1 + \\cos 2\\alpha} = \\tan\\alpha$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\dfrac{1 - \\cos\\alpha}{\\sin\\alpha} = \\tan\\dfrac{\\alpha}{2}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\dfrac{\\cos\\alpha - \\sin\\alpha}{\\cos\\alpha + \\sin\\alpha} = \\sec 2\\alpha - \\tan 2\\alpha$"
+        },
+        {
+          "label": "v",
+          "text": "$\\sqrt{\\dfrac{1 + \\sin\\alpha}{1 - \\sin\\alpha}} = \\dfrac{\\sin\\dfrac{\\alpha}{2} + \\cos\\dfrac{\\alpha}{2}}{\\sin\\dfrac{\\alpha}{2} - \\cos\\dfrac{\\alpha}{2}}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\dfrac{\\operatorname{cosec}\\theta + 2\\operatorname{cosec} 2\\theta}{\\sec\\theta} = \\cot\\dfrac{\\theta}{2}$"
+        },
+        {
+          "label": "vii",
+          "text": "$1 + \\tan\\alpha \\tan 2\\alpha = \\sec 2\\alpha$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\dfrac{2\\sin\\theta \\sin 2\\theta}{\\cos\\theta + \\cos 3\\theta} = \\tan 2\\theta \\tan\\theta$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\dfrac{\\sin 3\\theta}{\\sin\\theta} - \\dfrac{\\cos 3\\theta}{\\cos\\theta} = 2$"
+        },
+        {
+          "label": "x",
+          "text": "$\\dfrac{\\cos 3\\theta}{\\cos\\theta} + \\dfrac{\\sin 3\\theta}{\\sin\\theta} = 4\\cos 2\\theta$"
+        },
+        {
+          "label": "xi",
+          "text": "$\\dfrac{\\tan\\dfrac{\\theta}{2} + \\cot\\dfrac{\\theta}{2}}{\\cot\\dfrac{\\theta}{2} - \\tan\\dfrac{\\theta}{2}} = \\sec\\theta$"
+        },
+        {
+          "label": "xii",
+          "text": "$\\dfrac{\\sin 3\\theta}{\\cos\\theta} + \\dfrac{\\cos 3\\theta}{\\sin\\theta} = 2\\cot 2\\theta$"
+        },
+        {
+          "label": "xiii",
+          "text": "$\\dfrac{3 + \\cos 4\\theta}{1 - \\cos 4\\theta} = \\dfrac{1}{2}(\\tan^2\\theta + \\cot^2\\theta)$"
+        },
+        {
+          "label": "xiv",
+          "text": "$\\dfrac{1 + \\sin 2\\theta}{1 - \\sin 2\\theta} = \\tan\\left(\\dfrac{\\pi}{4} + \\theta\\right)$"
+        },
+        {
+          "label": "xv",
+          "text": "$\\cos^2\\dfrac{\\pi}{8} + \\cos^2\\dfrac{3\\pi}{8} + \\cos^2\\dfrac{5\\pi}{8} + \\cos^2\\dfrac{7\\pi}{8} = 2$"
+        }
       ]
     },
     {
       "number": 3,
-      "statement": "Show that: \\( 2\\cos\\theta = \\sqrt{2 + \\sqrt{2 + 2\\cos 4\\theta}} \\)."
+      "statement": "Show that: $2\\cos\\theta = \\sqrt{2 + \\sqrt{2 + 2\\cos 4\\theta}}$."
     },
     {
       "number": 4,
-      "statement": "Reduce \\( \\sin^4\\theta \\) to an expression involving only function of multiples of \\( \\theta \\), raised to the first power."
+      "statement": "Reduce $\\sin^4\\theta$ to an expression involving only function of multiples of $\\theta$, raised to the first power."
     },
     {
       "number": 5,
-      "statement": "Find the values of \\( \\sin\\theta \\) and \\( \\cos\\theta \\) without using table or calculator, when \\( \\theta \\) is:",
+      "statement": "Find the values of $\\sin\\theta$ and $\\cos\\theta$ without using table or calculator, when $\\theta$ is:",
       "parts": [
-        { "label": "i", "text": "\\( 18^\\circ \\)" },
-        { "label": "ii", "text": "\\( 36^\\circ \\)" },
-        { "label": "iii", "text": "\\( 54^\\circ \\)" },
-        { "label": "iv", "text": "\\( 72^\\circ \\)" }
+        {
+          "label": "i",
+          "text": "$18^\\circ$"
+        },
+        {
+          "label": "ii",
+          "text": "$36^\\circ$"
+        },
+        {
+          "label": "iii",
+          "text": "$54^\\circ$"
+        },
+        {
+          "label": "iv",
+          "text": "$72^\\circ$"
+        }
       ]
     }
   ]
