@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export type CourseIndexLesson = {
   label: string;
@@ -39,6 +40,9 @@ type Props = {
   courseTitle: string;
   courseDescription: string;
   modules: CourseIndexModule[];
+  sidebarFullHeight?: boolean;
+  sectionTitle?: boolean;
+  moduleColumns?: 1 | 2;
 };
 
 function clamp(n: number, min: number, max: number) {
@@ -219,6 +223,87 @@ function LessonItem({ lesson }: { lesson: LessonNode }) {
   );
 }
 
+function ModuleList({
+  modules,
+  startIndex,
+  compact,
+  openModuleId,
+  onToggleModule,
+}: {
+  modules: CourseIndexModule[];
+  startIndex: number;
+  compact?: boolean;
+  openModuleId?: string | null;
+  onToggleModule?: (id: string) => void;
+}) {
+  return (
+    <div className={compact ? "flex h-full min-h-0 flex-col gap-2" : "space-y-4"}>
+      {modules.map((m, i) => {
+        const moduleIndex = startIndex + i;
+        const num = m.numberLabel || format2(moduleIndex + 1);
+        const id = `${num}-${m.title}`;
+        const isOpen = compact ? openModuleId === id : !!m.open;
+        return (
+          <details
+            key={id}
+            id={`module-${id}`}
+            className="group scroll-mt-14 overflow-hidden rounded-xl border border-slate-200 bg-white"
+            open={isOpen}
+          >
+            <summary
+              className={
+                compact
+                  ? "flex min-h-[calc((100dvh-8.5rem)/7)] cursor-pointer list-none items-center justify-between gap-8 px-8 py-5 transition-colors hover:bg-slate-50"
+                  : "flex cursor-pointer list-none items-center justify-between p-6 transition-colors hover:bg-slate-50"
+              }
+              onClick={
+                compact && onToggleModule
+                  ? (e) => {
+                      e.preventDefault();
+                      onToggleModule(id);
+                    }
+                  : undefined
+              }
+            >
+              <div
+                className={
+                  compact
+                    ? "flex min-w-0 items-center gap-4"
+                    : "flex items-center gap-4"
+                }
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-900">
+                  {num}
+                </span>
+                <h3
+                  className={
+                    compact
+                      ? "min-w-0 truncate whitespace-nowrap text-[24px] font-medium leading-[1.4] text-indigo-900"
+                      : "text-[24px] font-medium leading-[1.4] text-indigo-900"
+                  }
+                >
+                  {m.title}
+                </h3>
+              </div>
+              <span className="material-symbols-outlined shrink-0 text-slate-400 transition-transform group-open:rotate-180">
+                expand_more
+              </span>
+            </summary>
+
+            <div className="px-6 pb-6 pt-2">
+              <ul className="ml-10 space-y-0 border-l-2 border-slate-100">
+                {buildLessonTree(m.lessons).map((lesson) => (
+                  <LessonItem key={lesson.href} lesson={lesson} />
+                ))}
+              </ul>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function CourseIndexClient({
   sidebarKicker,
   sidebarTitle,
@@ -229,13 +314,45 @@ export default function CourseIndexClient({
   courseTitle,
   courseDescription,
   modules,
+  sidebarFullHeight = false,
+  sectionTitle = false,
+  moduleColumns = 1,
 }: Props) {
   const pct = clamp(progressPct, 0, 100);
+  const twoCols = moduleColumns === 2;
+  const splitAt = Math.ceil(modules.length / 2);
+  const [openModuleId, setOpenModuleId] = useState<string | null>(null);
+  const fillHeight = twoCols && !openModuleId;
+
+  useEffect(() => {
+    if (!openModuleId) return;
+    const el = document.getElementById(`module-${openModuleId}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [openModuleId]);
 
   return (
-    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12 bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900">
-      <div className="flex min-h-screen">
-        <aside className="fixed left-0 top-16 hidden h-[calc(100vh-64px)] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex">
+    <div
+      className={
+        twoCols
+          ? fillHeight
+            ? "flex h-full min-h-0 flex-col overflow-hidden bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
+            : "min-h-full bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
+          : "relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900 sm:-mt-12"
+      }
+    >
+      <div
+        className={
+          twoCols && fillHeight ? "flex min-h-0 flex-1" : "flex min-h-screen"
+        }
+      >
+        <aside
+          className={
+            sidebarFullHeight
+              ? "fixed left-0 top-0 z-[60] hidden h-screen w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
+              : "fixed left-0 top-16 hidden h-[calc(100vh-64px)] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
+          }
+        >
           <div className="mb-6 px-6">
             <div className="mb-2 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
@@ -306,61 +423,102 @@ export default function CourseIndexClient({
           </div>
         </aside>
 
-        <main className="flex-grow p-4 md:ml-64 md:p-12">
-          <div className="mx-auto max-w-[800px]">
-            <header className="mb-20">
-              <div className="mb-4 flex items-center gap-2">
-                <span className="rounded bg-indigo-100 px-2 py-1 text-[12px] font-semibold uppercase text-indigo-800">
-                  {courseMetaKickerLeft}
-                </span>
-                <span className="text-sm text-slate-500">
-                  {courseMetaKickerRight}
-                </span>
-              </div>
-              <h1 className="mb-4 text-[40px] font-semibold tracking-[-0.02em] text-indigo-950">
-                {courseTitle}
-              </h1>
-              <p className="max-w-2xl font-[var(--font-article)] text-[20px] leading-[1.7] text-slate-600">
-                {courseDescription}
-              </p>
-            </header>
-
-            <section className="space-y-4">
-              {modules.map((m, moduleIndex) => {
-                const num = m.numberLabel || format2(moduleIndex + 1);
-                return (
-                  <details
-                    key={`${num}-${m.title}`}
-                    className="group overflow-hidden rounded-xl border border-slate-200 bg-white"
-                    open={m.open}
-                  >
-                    <summary className="flex cursor-pointer list-none items-center justify-between p-6 transition-colors hover:bg-slate-50">
-                      <div className="flex items-center gap-4">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-900">
-                          {num}
-                        </span>
-                        <h3 className="text-[24px] font-medium leading-[1.4] text-indigo-900">
-                          {m.title}
-                        </h3>
-                      </div>
-                      <span className="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180">
-                        expand_more
+        <main
+          className={
+            twoCols
+              ? fillHeight
+                ? "flex min-h-0 flex-1 flex-col overflow-hidden p-4 md:ml-64 md:px-16 md:py-6"
+                : "flex-grow overflow-y-auto p-4 md:ml-64 md:px-16 md:py-6"
+              : "flex-grow p-4 md:ml-64 md:p-12"
+          }
+        >
+          <div
+            className={
+              twoCols
+                ? fillHeight
+                  ? "flex min-h-0 w-full flex-1 flex-col"
+                  : "w-full"
+                : "mx-auto max-w-[800px]"
+            }
+          >
+            {courseMetaKickerLeft ||
+            courseMetaKickerRight ||
+            courseTitle ||
+            courseDescription ? (
+              <header
+                className={
+                  sectionTitle || !(courseTitle || courseDescription)
+                    ? "mb-8"
+                    : "mb-20"
+                }
+              >
+                {courseMetaKickerLeft || courseMetaKickerRight ? (
+                  <div className="mb-4 flex items-center gap-2">
+                    {courseMetaKickerLeft ? (
+                      <span className="rounded bg-indigo-100 px-2 py-1 text-[12px] font-semibold uppercase text-indigo-800">
+                        {courseMetaKickerLeft}
                       </span>
-                    </summary>
+                    ) : null}
+                    {courseMetaKickerRight ? (
+                      <span className="text-sm text-slate-500">
+                        {courseMetaKickerRight}
+                      </span>
+                    ) : null}
+                  </div>
+                ) : null}
+                {courseTitle ? (
+                  <h1
+                    className={
+                      sectionTitle
+                        ? "text-sm font-semibold uppercase tracking-[0.08em] text-slate-500"
+                        : "mb-4 text-[40px] font-semibold tracking-[-0.02em] text-indigo-950"
+                    }
+                  >
+                    {courseTitle}
+                  </h1>
+                ) : null}
+                {courseDescription ? (
+                  <p className="max-w-2xl font-[var(--font-article)] text-[20px] leading-[1.7] text-slate-600">
+                    {courseDescription}
+                  </p>
+                ) : null}
+              </header>
+            ) : null}
 
-                    <div className="px-6 pb-6 pt-2">
-                      <ul className="ml-10 space-y-0 border-l-2 border-slate-100">
-                        {buildLessonTree(m.lessons).map((lesson) => (
-                          <LessonItem key={lesson.href} lesson={lesson} />
-                        ))}
-                      </ul>
-                    </div>
-                  </details>
-                );
-              })}
+            <section className={twoCols && fillHeight ? "min-h-0 flex-1" : undefined}>
+              {twoCols ? (
+                <div
+                  className={
+                    fillHeight
+                      ? "grid h-full min-h-0 grid-cols-1 gap-3 md:grid-cols-2 md:gap-4"
+                      : "grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4"
+                  }
+                >
+                  <ModuleList
+                    modules={modules.slice(0, splitAt)}
+                    startIndex={0}
+                    compact
+                    openModuleId={openModuleId}
+                    onToggleModule={(id) =>
+                      setOpenModuleId((current) => (current === id ? null : id))
+                    }
+                  />
+                  <ModuleList
+                    modules={modules.slice(splitAt)}
+                    startIndex={splitAt}
+                    compact
+                    openModuleId={openModuleId}
+                    onToggleModule={(id) =>
+                      setOpenModuleId((current) => (current === id ? null : id))
+                    }
+                  />
+                </div>
+              ) : (
+                <ModuleList modules={modules} startIndex={0} />
+              )}
             </section>
 
-            <div className="h-20" />
+            {twoCols ? null : <div className="h-30" />}
           </div>
         </main>
       </div>

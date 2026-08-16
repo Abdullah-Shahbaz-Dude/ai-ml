@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Inter } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import Header from "./Header";
+import Footer from "./Footer";
 
 const uiFont = Inter({ subsets: ["latin"], variable: "--font-ui" });
 const articleFont = Inter({ subsets: ["latin"], variable: "--font-article" });
@@ -57,39 +57,7 @@ export default function RootLayout({
         <main className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
           {children}
         </main>
-        <footer className="border-t border-slate-200 bg-white/80 backdrop-blur-md py-6">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
-            <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-              © 2026 First Principles AI. All rights reserved.
-            </div>
-            <div className="flex gap-6 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-              <Link
-                className="hover:text-indigo-700 transition-colors"
-                href="/about"
-              >
-                About
-              </Link>
-              <Link
-                className="hover:text-indigo-700 transition-colors"
-                href="/about"
-              >
-                Privacy
-              </Link>
-              <Link
-                className="hover:text-indigo-700 transition-colors"
-                href="/about"
-              >
-                Terms
-              </Link>
-              <Link
-                className="hover:text-indigo-700 transition-colors"
-                href="/about"
-              >
-                Cookies
-              </Link>
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

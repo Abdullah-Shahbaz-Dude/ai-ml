@@ -3,6 +3,7 @@
 import CourseIndexClient, {
   type CourseIndexModule,
 } from "../../learn/components/CourseIndexClient";
+import { useAcademyHeaderLabel } from "./AcademyShell";
 
 type Props = {
   grade: string;
@@ -12,15 +13,18 @@ type Props = {
 };
 
 export default function AcademySubjectIndexClient({
-  grade,
   subjectTitle,
   subjectKicker,
   modules,
 }: Props) {
+  useAcademyHeaderLabel(
+    `${modules.length} ${modules.length === 1 ? "Chapter" : "Chapters"}`,
+  );
+
   return (
     <CourseIndexClient
       sidebarKicker={subjectKicker}
-      sidebarTitle="Module Index"
+      sidebarTitle={subjectTitle}
       progressPct={0}
       sidebarNav={[
         {
@@ -34,11 +38,14 @@ export default function AcademySubjectIndexClient({
         { label: "Quizzes", icon: "quiz", href: "/academy" },
         { label: "Resources", icon: "folder_open", href: "/academy" },
       ]}
-      courseMetaKickerLeft="Academic Track"
-      courseMetaKickerRight={`${grade} • ${modules.reduce((acc, m) => acc + m.lessons.length, 0)} Lessons`}
-      courseTitle={subjectTitle}
-      courseDescription="Complete theory, chapter-wise practice, and solved questions."
+      courseMetaKickerLeft=""
+      courseMetaKickerRight=""
+      courseTitle=""
+      courseDescription=""
       modules={modules}
+      sidebarFullHeight
+      sectionTitle
+      moduleColumns={2}
     />
   );
 }
