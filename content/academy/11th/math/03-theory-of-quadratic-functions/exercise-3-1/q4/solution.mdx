@@ -1,0 +1,242 @@
+---
+title: "Exercise 3.1 — Question 4 (Solution)"
+description: "Solve absolute value quadratic equations and inequalities."
+---
+
+## Solution
+
+Use the facts:
+
+- $|A|=b\ (b\ge 0) \Rightarrow A=b\ \text{or}\ A=-b$
+- $|A|<b\ (b>0) \Rightarrow -b<A<b$
+- $|A|>b\ (b\ge 0) \Rightarrow A>b\ \text{or}\ A<-b$
+
+---
+
+### (i) $|x^2+1|=5$
+
+$$
+ x^2+1=5\ \text{or}\ x^2+1=-5
+$$
+
+Second gives no real solution.
+
+$$
+ x^2=4\Rightarrow x=\pm 2
+$$
+
+$$
+\boxed{x=\pm 2}
+$$
+
+---
+
+### (ii) $|x^2+5x+4|=0$
+
+Absolute value is zero only if the expression is zero:
+
+$$
+ x^2+5x+4=0\Rightarrow (x+1)(x+4)=0
+$$
+
+$$
+\boxed{x=-1,\,-4}
+$$
+
+---
+
+### (iii) $|x^2-6x+8|=4$
+
+$$
+ x^2-6x+8=4\ \text{or}\ x^2-6x+8=-4
+$$
+
+First:
+
+$$
+ x^2-6x+4=0\Rightarrow x=\frac{6\pm\sqrt{36-16}}{2}=3\pm\sqrt{5}
+$$
+
+Second:
+
+$$
+ x^2-6x+12=0\quad(\Delta=36-48<0)\Rightarrow \text{no real roots}
+$$
+
+$$
+\boxed{x=3\pm\sqrt{5}}
+$$
+
+---
+
+### (iv) $|3x^2-7x+2|=x^2-x+1$
+
+Since $x^2-x+1>0$ for all real $x$, we can use cases:
+
+$$
+\begin{aligned}
+ 3x^2-7x+2&=x^2-x+1\\
+ -\left(3x^2-7x+2\right)&=x^2-x+1
+\end{aligned}
+$$
+
+Case 1:
+
+$$
+\begin{aligned}
+ 2x^2-6x+1&=0\\
+ x&=\frac{6\pm\sqrt{36-8}}{4}=\frac{3\pm\sqrt{7}}{2}
+\end{aligned}
+$$
+
+Case 2:
+
+$$
+\begin{aligned}
+ -3x^2+7x-2&=x^2-x+1\\
+ -4x^2+8x-3&=0\\
+ 4x^2-8x+3&=0\\
+ x&=\frac{8\pm\sqrt{64-48}}{8}=\frac{8\pm 4}{8}
+\end{aligned}
+$$
+
+So $x=\frac{1}{2}$ or $x=\frac{3}{2}$.
+
+$$
+\boxed{x=\frac{3-\sqrt{7}}{2},\;\frac{3+\sqrt{7}}{2},\;\frac{1}{2},\;\frac{3}{2}}
+$$
+
+---
+
+### (v) $|x^2-4|<5$
+
+$$
+ -5<x^2-4<5
+$$
+
+$$
+ -1<x^2<9
+$$
+
+Since $x^2\ge 0$, we only need $x^2<9$:
+
+$$
+ -3<x<3
+$$
+
+$$
+\boxed{(-3,3)}
+$$
+
+---
+
+### (vi) $|x^2-3x+2|>4$
+
+$$
+ x^2-3x+2>4\ \text{or}\ x^2-3x+2<-4
+$$
+
+First:
+
+$$
+ x^2-3x-2>0
+$$
+
+Roots of $x^2-3x-2=0$ are:
+
+$$
+ x=\frac{3\pm\sqrt{17}}{2}
+$$
+
+Since the parabola opens upward, $>0$ outside the roots:
+
+$$
+ x<\frac{3-\sqrt{17}}{2}\ \text{or}\ x>\frac{3+\sqrt{17}}{2}
+$$
+
+Second:
+
+$$
+ x^2-3x+6<0\quad(\Delta=9-24<0)\Rightarrow \text{no solutions}
+$$
+
+$$
+\boxed{(-\infty,\frac{3-\sqrt{17}}{2})\cup(\frac{3+\sqrt{17}}{2},\infty)}
+$$
+
+---
+
+### (vii) $|x^2-5x+6|\le x+2$
+
+Since $|\cdot|\ge 0$, we must have $x+2\ge 0\Rightarrow x\ge -2$.
+
+Let $A=x^2-5x+6=(x-2)(x-3)$.
+
+- If $A\ge 0$ (i.e. $x\le 2$ or $x\ge 3$), then $|A|=A$:
+
+$$
+ A\le x+2\Rightarrow x^2-6x+4\le 0
+$$
+
+Roots: $x=3\pm\sqrt{5}$, so solution is:
+
+$$
+ 3-\sqrt{5}\le x\le 3+\sqrt{5}
+$$
+
+Intersecting with $x\le 2$ or $x\ge 3$ keeps:
+
+$$
+ [3-\sqrt{5},2]\cup[3,3+\sqrt{5}]
+$$
+
+- If $A<0$ (i.e. $2<x<3$), then $|A|=-A$:
+
+$$
+ -A\le x+2\Rightarrow x^2-4x+8\ge 0
+$$
+
+This is always true, so all $2<x<3$ works.
+
+Combine all parts:
+
+$$
+\boxed{[3-\sqrt{5},\,3+\sqrt{5}]}
+$$
+
+---
+
+### (viii) $|2x^2-3x-5|<4$
+
+Let $A=2x^2-3x-5$.
+
+$$
+ -4<A<4
+$$
+
+So:
+
+$$
+\begin{aligned}
+ 2x^2-3x-5&<4\Rightarrow 2x^2-3x-9<0\\
+ 2x^2-3x-5&>-4\Rightarrow 2x^2-3x-1>0
+\end{aligned}
+$$
+
+1) $2x^2-3x-9<0$ has roots $x=-\frac{3}{2}$ and $x=3$, so:
+
+$$
+ -\frac{3}{2}<x<3
+$$
+
+2) $2x^2-3x-1>0$ has roots $x=\frac{3\pm\sqrt{17}}{4}$, so:
+
+$$
+ x<\frac{3-\sqrt{17}}{4}\ \text{or}\ x>\frac{3+\sqrt{17}}{4}
+$$
+
+Intersect with $\left(-\frac{3}{2},3\right)$:
+
+$$
+\boxed{\left(-\frac{3}{2},\frac{3-\sqrt{17}}{4}\right)\cup\left(\frac{3+\sqrt{17}}{4},3\right)}
+$$
