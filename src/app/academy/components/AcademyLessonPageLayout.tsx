@@ -135,10 +135,8 @@ export default function AcademyLessonPageLayout({
   currentTopicSlug,
   meta,
   headerTitle,
-  headerDescription,
   markdown,
   tocItems,
-  sideNavTitle,
   sideNavItems,
   footerNav,
   children,
@@ -150,8 +148,6 @@ export default function AcademyLessonPageLayout({
   );
 
   const effectiveTitle = headerTitle ?? displayTitle;
-  const effectiveDescription =
-    headerDescription ?? meta?.frontmatter.description ?? "";
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activeTocId, setActiveTocId] = useState<string | null>(
@@ -260,7 +256,6 @@ export default function AcademyLessonPageLayout({
       ? sortedTopics[currentIdx + 1]
       : undefined;
 
-  const effectiveSideNavTitle = sideNavTitle ?? titleFromSlug(categorySlug);
   const effectiveSideNavItems: SideNavItem[] =
     sideNavItems && sideNavItems.length > 0
       ? sideNavItems
@@ -274,8 +269,8 @@ export default function AcademyLessonPageLayout({
         });
 
   return (
-    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 flex bg-[#f7f9fb] sm:-mt-12">
-      <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex">
+    <div className="flex min-h-full bg-[#f7f9fb]">
+      <aside className="fixed left-0 top-0 z-[60] hidden h-screen w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex">
         <div className="px-6 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="relative w-12 h-12 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
@@ -289,7 +284,7 @@ export default function AcademyLessonPageLayout({
                 {grade.toUpperCase()} · {subject.toUpperCase()}
               </h4>
               <p className="text-slate-500 text-[11px]">
-                {effectiveSideNavTitle}
+                {effectiveTitle}
               </p>
             </div>
           </div>
@@ -372,7 +367,7 @@ export default function AcademyLessonPageLayout({
                   {grade.toUpperCase()} · {subject.toUpperCase()}
                 </h4>
                 <p className="text-slate-500 text-[11px]">
-                  {effectiveSideNavTitle}
+                  {effectiveTitle}
                 </p>
               </div>
             </div>
@@ -440,15 +435,15 @@ export default function AcademyLessonPageLayout({
           </div>
         </aside>
 
-        <div className="max-w-[980px] mx-auto px-5 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
-          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-8">
+        <div className="fixed top-10 left-0 right-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur-md md:left-64 xl:right-64">
+          <div className="flex items-center justify-start gap-1 overflow-x-auto px-3 py-1 text-[10px] font-medium uppercase tracking-[0.04em] text-slate-400">
             <Link
               href="/academy"
               className="hover:text-indigo-600 transition-colors"
             >
               Accedmy
             </Link>
-            <span className="material-symbols-outlined text-[14px]">
+            <span className="material-symbols-outlined text-[12px]">
               chevron_right
             </span>
             <Link
@@ -457,7 +452,7 @@ export default function AcademyLessonPageLayout({
             >
               {grade}
             </Link>
-            <span className="material-symbols-outlined text-[14px]">
+            <span className="material-symbols-outlined text-[12px]">
               chevron_right
             </span>
             <Link
@@ -466,13 +461,13 @@ export default function AcademyLessonPageLayout({
             >
               {subject}
             </Link>
-            <span className="material-symbols-outlined text-[14px]">
+            <span className="material-symbols-outlined text-[12px]">
               chevron_right
             </span>
             <span className="text-indigo-700">
               {titleFromSlug(categorySlug)}
             </span>
-            <span className="material-symbols-outlined text-[14px]">
+            <span className="material-symbols-outlined text-[12px]">
               chevron_right
             </span>
             <Link
@@ -482,7 +477,10 @@ export default function AcademyLessonPageLayout({
               {displayTitle}
             </Link>
           </div>
+        </div>
+        <div className="h-8 shrink-0" aria-hidden="true" />
 
+        <div className="max-w-[980px] mx-auto px-5 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
           <div className="mb-6 md:hidden">
             <button
               type="button"
@@ -495,35 +493,6 @@ export default function AcademyLessonPageLayout({
               <span>Contents</span>
             </button>
           </div>
-
-          <header className="mb-12">
-            <h1 className="text-3xl leading-[1.2] tracking-[-0.02em] font-semibold text-slate-900 mb-4 sm:text-[40px]">
-              {effectiveTitle}
-            </h1>
-            <div className="flex flex-wrap items-center gap-6 text-slate-500">
-              {meta?.frontmatter.readingTime ? (
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm">
-                    schedule
-                  </span>
-                  <span className="text-sm">
-                    {meta.frontmatter.readingTime}
-                  </span>
-                </div>
-              ) : null}
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-sm">
-                  auto_stories
-                </span>
-                <span className="text-sm">Academic Material</span>
-              </div>
-            </div>
-            {effectiveDescription ? (
-              <p className="mt-6 text-base leading-[1.7] text-slate-600 sm:text-[20px]">
-                {renderNavLabel(effectiveDescription)}
-              </p>
-            ) : null}
-          </header>
 
           <article className="prose prose-slate max-w-none break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
             {children}
@@ -573,7 +542,7 @@ export default function AcademyLessonPageLayout({
         </div>
       </main>
 
-      <aside className="hidden xl:block w-64 fixed right-0 top-0 h-screen pt-12 px-6">
+      <aside className="hidden xl:block w-64 fixed right-0 top-10 z-40 h-[calc(100vh-2.5rem)] px-6 pt-4">
         <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-6">
           On this page
         </h5>

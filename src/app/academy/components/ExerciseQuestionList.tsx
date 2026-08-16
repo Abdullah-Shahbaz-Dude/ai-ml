@@ -57,15 +57,12 @@ export default function ExerciseQuestionList({
 }: Props) {
   return (
     <div className="not-prose">
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
-        <div className="border-b border-slate-200 px-6 py-4">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-500">
-            Questions
-          </h2>
-        </div>
+      <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-500">
+        Questions
+      </h2>
 
-        <ol className="divide-y divide-slate-200">
-          {questions.map((q) => {
+      <ol className="mt-6 divide-y divide-slate-200">
+        {questions.map((q) => {
             const questionHref = `/academy/${grade}/${subject}/${module}/${lesson}/q${q.number}`;
             const theoryHref = `${questionHref}/theory`;
             const parts = q.parts ?? [];
@@ -90,7 +87,7 @@ export default function ExerciseQuestionList({
               <li
                 key={q.number}
                 id={`question-${q.number}`}
-                className="px-6 py-5 scroll-mt-16"
+                className="scroll-mt-16 py-5 first:pt-0"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
@@ -157,8 +154,7 @@ export default function ExerciseQuestionList({
               </li>
             );
           })}
-        </ol>
-      </div>
+      </ol>
     </div>
   );
 }
