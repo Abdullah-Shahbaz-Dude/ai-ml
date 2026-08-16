@@ -2,58 +2,103 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Use mathematical induction to prove the following formulae for every positive integer \( n \).",
+      "statement": "Use mathematical induction to prove the following formulae for every positive integer $n$.",
       "parts": [
-        { "label": "i", "text": "\\( \\log x^n = n \\log x \\), where \( x \) is positive" },
-        { "label": "ii", "text": "\\( 2 + 5 + 8 + \\cdots + (3n-1) = \\dfrac{n}{2}(3n+1) \\)" },
-        { "label": "iii", "text": "\\( 2 + (2+5) + (2+5+8) + \\cdots + \\dfrac{n}{2}(3n+1) = \\dfrac{n}{4}(n+1)^2 \\)" },
-        { "label": "iv", "text": "\\( 2 + 6 + 18 + \\cdots + 2 \\times 3^{n-1} = 3^n - 1 \\)" },
-        { "label": "v", "text": "\\( 1\\times 3 + 2\\times 5 + 3\\times 7 + \\cdots + n\\times(2n+1) = \\dfrac{n(n+1)(4n+5)}{6} \\)" },
-        { "label": "vi", "text": "\\( \\dfrac{1}{1\\times 2} + \\dfrac{1}{2\\times 3} + \\dfrac{1}{3\\times 4} + \\cdots + \\dfrac{1}{n(n+1)} = 1 - \\dfrac{1}{n+1} \\)" },
-        { "label": "vii", "text": "\\( r + r^2 + r^3 + \\cdots + r^n = \\dfrac{r(1-r^n)}{1-r} \\), \\( (r \\neq 1) \\)" },
-        { "label": "viii", "text": "\\( a + (a+d) + (a+2d) + \\cdots + [a+(n-1)d] = \\dfrac{n}{2}[2a+(n-1)d] \\)" },
-        { "label": "ix", "text": "\\( a_n = a_1 + (n-1)d \\) when \( a_1, a_1+d, a_1+2d, \\ldots \) form an A.P." },
-        { "label": "x", "text": "\\( a_n = a_1 r^{n-1} \\) when \( a_1, a_1 r, a_1 r^2, \\ldots \) form a G.P." },
-        { "label": "xi", "text": "\\( \\dbinom{3}{3} + \\dbinom{4}{3} + \\dbinom{5}{3} + \\cdots + \\dbinom{n+2}{3} = \\dbinom{n+3}{4} \\)" },
-        { "label": "xii", "text": "The sum of first \( n \) odd natural numbers is \( n^2 \\)." }
+        {
+          "label": "i",
+          "text": "$\\log x^n = n \\log x$, where $x$ is positive"
+        },
+        {
+          "label": "ii",
+          "text": "$2 + 5 + 8 + \\cdots + (3n-1) = \\dfrac{n}{2}(3n+1)$"
+        },
+        {
+          "label": "iii",
+          "text": "$2 + (2+5) + (2+5+8) + \\cdots + \\dfrac{n}{2}(3n+1) = \\dfrac{n}{4}(n+1)^2$"
+        },
+        {
+          "label": "iv",
+          "text": "$2 + 6 + 18 + \\cdots + 2 \\times 3^{n-1} = 3^n - 1$"
+        },
+        {
+          "label": "v",
+          "text": "$1\\times 3 + 2\\times 5 + 3\\times 7 + \\cdots + n\\times(2n+1) = \\dfrac{n(n+1)(4n+5)}{6}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\dfrac{1}{1\\times 2} + \\dfrac{1}{2\\times 3} + \\dfrac{1}{3\\times 4} + \\cdots + \\dfrac{1}{n(n+1)} = 1 - \\dfrac{1}{n+1}$"
+        },
+        {
+          "label": "vii",
+          "text": "$r + r^2 + r^3 + \\cdots + r^n = \\dfrac{r(1-r^n)}{1-r}$, $(r \\neq 1)$"
+        },
+        {
+          "label": "viii",
+          "text": "$a + (a+d) + (a+2d) + \\cdots + [a+(n-1)d] = \\dfrac{n}{2}[2a+(n-1)d]$"
+        },
+        {
+          "label": "ix",
+          "text": "$a_n = a_1 + (n-1)d$ when $a_1, a_1+d, a_1+2d, \\ldots$ form an A.P."
+        },
+        {
+          "label": "x",
+          "text": "$a_n = a_1 r^{n-1}$ when $a_1, a_1 r, a_1 r^2, \\ldots$ form a G.P."
+        },
+        {
+          "label": "xi",
+          "text": "$\\dbinom{3}{3} + \\dbinom{4}{3} + \\dbinom{5}{3} + \\cdots + \\dbinom{n+2}{3} = \\dbinom{n+3}{4}$"
+        },
+        {
+          "label": "xii",
+          "text": "The sum of first $n$ odd natural numbers is $n^2$."
+        }
       ]
     },
     {
       "number": 2,
-      "statement": "Prove by mathematical induction that for all positive integral values of \( n \)",
+      "statement": "Prove by mathematical induction that for all positive integral values of $n$",
       "parts": [
-        { "label": "i", "text": "\\( n^2 + n \\) is divisible by 2" },
-        { "label": "ii", "text": "\\( 5^n - 2^n \\) is divisible by 3" },
-        { "label": "iii", "text": "\\( 8 \\times 10^n - 2 \\) is divisible by 6" }
+        {
+          "label": "i",
+          "text": "$n^2 + n$ is divisible by 2"
+        },
+        {
+          "label": "ii",
+          "text": "$5^n - 2^n$ is divisible by 3"
+        },
+        {
+          "label": "iii",
+          "text": "$8 \\times 10^n - 2$ is divisible by 6"
+        }
       ]
     },
     {
       "number": 3,
-      "statement": "Prove that \( \\sum_{k=1}^{n} r^k = \\dfrac{r^{n+1}-1}{r-1} \), whenever \( n \) is a positive integer."
+      "statement": "Prove that $\\sum_{k=1}^{n} r^k = \\dfrac{r^{n+1}-1}{r-1}$, whenever $n$ is a positive integer."
     },
     {
       "number": 4,
-      "statement": "\\( x - y \\) is a factor of \( x^n - y^n \\) for all positive integral values of \( n \), \\( (x \\neq y) \\)."
+      "statement": "$x - y$ is a factor of $x^n - y^n$ for all positive integral values of $n$, $(x \\neq y)$."
     },
     {
       "number": 5,
-      "statement": "\\( n! > 2^n - 1 \\) for integral values of \( n \\ge 4 \\)."
+      "statement": "$n! > 2^n - 1$ for integral values of $n \\ge 4$."
     },
     {
       "number": 6,
-      "statement": "\\( 4^n > 3^n + 2^{n-1} \\) for integral values of \( n \\ge 2 \\)."
+      "statement": "$4^n > 3^n + 2^{n-1}$ for integral values of $n \\ge 2$."
     },
     {
       "number": 7,
-      "statement": "\\( 1 + nx \\le (1+x)^n \\) for \( n \\ge 2 \) and \( x > -1 \\)."
+      "statement": "$1 + nx \\le (1+x)^n$ for $n \\ge 2$ and $x > -1$."
     },
     {
       "number": 8,
-      "statement": "Aliza invests Rs. 1,000,000 in a business that promises a 6% return compounded annually. Prove by mathematical induction that the amount of money after \( n \) years is \( 1,000,000(1.06)^n \\)."
+      "statement": "Aliza invests Rs. 1,000,000 in a business that promises a 6% return compounded annually. Prove by mathematical induction that the amount of money after $n$ years is $1,000,000(1.06)^n$."
     },
     {
       "number": 9,
-      "statement": "A bank offers an investment with an annual interest rate \( r \). If \( P \) rupees are invested, the amount after \( n \) years is given by: \( A(n) = P(1+r)^n \). Prove by induction that this formula holds for all \( n \\ge 0 \\)."
+      "statement": "A bank offers an investment with an annual interest rate $r$. If $P$ rupees are invested, the amount after $n$ years is given by: $A(n) = P(1+r)^n$. Prove by induction that this formula holds for all $n \\ge 0$."
     },
     {
       "number": 10,
@@ -61,11 +106,11 @@
     },
     {
       "number": 11,
-      "statement": "Prove by mathematical induction that if Ali takes a loan of Rs. 2,000,000 and pays Rs. 50,000 at the end of each year, the remaining balance after \( n \) years is \( R_n = 2,000,000 - 50,000n \\)."
+      "statement": "Prove by mathematical induction that if Ali takes a loan of Rs. 2,000,000 and pays Rs. 50,000 at the end of each year, the remaining balance after $n$ years is $R_n = 2,000,000 - 50,000n$."
     },
     {
       "number": 12,
-      "statement": "If Salman starts savings with Rs. 5,000 and saves an additional Rs. 1,000 at the end of every month, derive a formula \( S(n) \) for his total savings after \( n \) months. Prove the correctness of your formula using mathematical induction."
+      "statement": "If Salman starts savings with Rs. 5,000 and saves an additional Rs. 1,000 at the end of every month, derive a formula $S(n)$ for his total savings after $n$ months. Prove the correctness of your formula using mathematical induction."
     }
   ]
 }
