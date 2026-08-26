@@ -1,0 +1,45 @@
+---
+title: "Wheatstone Bridge"
+description: "Balance condition R₁/R₂ = R₃/R₄ and measurement of unknown resistance."
+order: 917
+---
+
+## 9.17 Wheatstone Bridge
+
+It is an electric circuit. The Wheatstone bridge circuit shown in Fig. 9.31 consists of four resistances $R_{1}$, $R_{2}$, $R_{3}$, and $R_{4}$ connected in such a way so as to form a mesh **ABCDA**. A battery is connected between points $A$ and $C$. A sensitive galvanometer of resistance $R_{g}$ is connected between points $B$ and $D$. If the switch $S$ is closed, a current will flow through the galvanometer. We have to determine the condition under which no current flows through the galvanometer even after the switch is closed. For this purpose, we analyse this circuit using Kirchhoff's second rule. We consider two loops **ABDA** and **BCDB** and assume anticlockwise loop currents $I_{1}$ and $I_{2}$ through the loops respectively. The Kirchhoff's second rule as applied to loop **ABDA** gives:
+
+$$
+-I_{1}R_{1} - (I_{1} - I_{2})R_{g} - I_{1}R_{3} = 0 \quad \ldots (9.49)
+$$
+
+Similarly, by applying the Kirchhoff's second rule to loop **BCDB**, we have:
+
+$$
+-I_{2}R_{2} - I_{2}R_{4} - (I_{2} - I_{1})R_{g} = 0 \quad \ldots (9.50)
+$$
+
+The current flowing through the galvanometer will be zero if, $I_{1} - I_{2} = 0$ or $I_{1} = I_{2}$. With this condition Eq. 9.49 and Eq. 9.50 reduce to:
+
+$$
+-I_{1}R_{1} = I_{1}R_{3} \quad \ldots (9.51)
+$$
+
+and
+
+$$
+-I_{2}R_{2} = I_{2}R_{4} \quad \ldots (9.52)
+$$
+
+Dividing Eq. 9.51 by Eq. 9.52, we have:
+
+$$
+\frac{-I_{1}R_{1}}{-I_{2}R_{2}} = \frac{I_{1}R_{3}}{I_{2}R_{4}} \quad \ldots (9.53)
+$$
+
+As $I_{1} = I_{2}$, therefore:
+
+$$
+\frac{R_{1}}{R_{2}} = \frac{R_{3}}{R_{4}} \quad \ldots (9.54)
+$$
+
+Thus, whenever the condition of Eq. 9.54 is satisfied, no current flows through the galvanometer and it shows no deflection, or conversely when the galvanometer in the Wheatstone bridge circuit shows no deflection, Eq. 9.54 is satisfied. If we connect three resistances $R_{1}$, $R_{2}$ and $R_{3}$ of known adjustable values and a fourth resistance $R_{4}$ of unknown value and the resistances $R_{1}$, $R_{2}$ and $R_{3}$ are so adjusted that the galvanometer shows no deflection, then from the known resistances $R_{1}$, $R_{2}$ and $R_{3}$, the unknown resistance $R_{4}$ can be determined by using Eq. 9.54.

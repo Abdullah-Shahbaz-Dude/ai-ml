@@ -5,9 +5,11 @@ import path from "node:path";
 import { getAcademySubjectTopics } from "@/lib/content/academy";
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
-import ExerciseQuestionList, {
+import ExerciseQuestionList from "@/app/academy/components/ExerciseQuestionList";
+import {
+  questionPartId,
   type ExerciseQuestion,
-} from "@/app/academy/components/ExerciseQuestionList";
+} from "@/app/academy/components/exerciseQuestions";
 
 type Params = {
   grade: string;
@@ -165,6 +167,14 @@ export default async function Page(props: { params: Promise<Params> }) {
       depth: 2,
       id: `question-${q.number}`,
       text: `Question ${q.number}`,
+      children:
+        q.parts && q.parts.length > 0
+          ? q.parts.map((p) => ({
+              depth: 3,
+              id: questionPartId(q.number, p.label),
+              text: `(${p.label})`,
+            }))
+          : undefined,
     }));
     return (
       <AcademyLessonPageLayout

@@ -1,0 +1,165 @@
+---
+title: "Angular Measurements"
+description: "Radian, angular displacement, velocity and acceleration, and their linear counterparts."
+order: 301
+---
+
+## 3.1 Angular Measurements
+
+Consider an angle subtended at the centre $O$ of a circle by an arc $AB$ as shown in Fig. 3.1. If the length of the arc $AB$ is equal to the radius $r$ of the circle, then the angle is called **one radian**. It is the SI unit of angular measurement and its symbol is "rad".
+
+### Angular Displacement
+
+Consider the motion of a single particle $P$ of mass $m$ in a circular path of radius $r$. Suppose this motion is taking place by attaching the particle $P$ at the end of a massless rigid rod of length $r$ whose other end is pivoted at the centre $O$ of the circular path, as shown in Fig. 3.2 (a). As the particle is moving on the circular path, the rod $OP$ rotates in the plane of the circle. The axis of rotation passes through the pivot $O$ and is normal to the plane of rotation. Consider a system of axes as shown in Fig. 3.2 (b). The $z$-axis is taken along the axis of rotation with the pivot $O$ as origin of coordinates. Axes $x$ and $y$ are taken in the plane of rotation. While $OP$ is rotating, suppose at any instant $t$, its position is $OP_{1}$, making angle $\theta$ with $x$-axis. At a later time $t + \Delta t$, let its position be $OP_{2}$ making angle $\theta + \Delta\theta$ with $x$-axis (Fig. 3.2-c).
+
+Angle $\Delta\theta$ defines the **angular displacement** of $OP$ during the time interval $\Delta t$. For very small values of $\Delta\theta$, the angular displacement is a vector quantity.
+
+The angular displacement $\Delta\theta$ is assigned a positive sign when the sense of rotation of $OP$ is counter clock wise.
+
+The direction associated with $\Delta\theta$ is along the axis of rotation and is given by **right hand rule** as shown in Fig 3.2 (d) which states that:
+
+- Grasp the axis of rotation in right hand with fingers curling in the direction of rotation; the thumb points in the direction of angular displacement.
+
+Three units are generally used to express angular displacement, namely degrees, revolution and radian. Consider an arc of length $S$ of a circle of radius $r$ (Fig. 3.3) which subtends an angle $\theta$ at the centre of the circle. Its value in radians (rad) is given as:
+
+$$
+\theta = \frac{S}{r}
+$$
+
+or
+
+$$
+S = r\theta \quad (\text{where }\theta\text{ is in radian}) \quad \ldots (3.1)
+$$
+
+If $OP$ is rotating, the point $P$ covers a distance $S = 2\pi r$ in one revolution of $P$. In radian, it would be:
+
+$$
+\frac{S}{r} = \frac{2\pi r}{r} = 2\pi
+$$
+
+So
+
+$$
+1\,\text{revolution} = 2\pi\,\mathrm{rad} = 360^{\circ}
+$$
+
+or
+
+$$
+1\,\mathrm{rad} = \frac{360^{\circ}}{2\pi} = 57.3^{\circ}
+$$
+
+### Angular Velocity
+
+Very often, we are interested in knowing how fast or how slow a body is rotating. It is determined by its **angular velocity** defined as the rate at which the angular displacement is changing with time. Referring to Fig. 3.2(c), if $\Delta\theta$ is the angular displacement during the time interval $\Delta t$, the average angular velocity $\omega_{\mathrm{av}}$ during this interval is given by:
+
+$$
+\omega_{\mathrm{av}} = \frac{\Delta\theta}{\Delta t} \quad \ldots (3.2)
+$$
+
+The instantaneous angular velocity $\omega$ is the limit of the ratio $\Delta\theta/\Delta t$ as $\Delta t$ approaches to zero.
+
+Thus
+
+$$
+\omega = \lim_{\Delta t \to 0} \frac{\Delta\theta}{\Delta t} \quad \ldots (3.3)
+$$
+
+In the limit when $\Delta t$ approaches zero, the angular displacement would be infinitesimally small. So, it would be a vector quantity and the angular velocity as defined by Eq. 3.3 would also be a vector. Its direction is along the axis of rotation and is given by right hand rule as described earlier.
+
+Angular velocity is measured in radians per second which is the SI unit. Sometimes it is also given in terms of revolution per minute (rpm).
+
+### Angular Acceleration
+
+When we switch on an electric fan, we notice that its angular velocity goes on increasing till it becomes uniform. We say that it has an angular acceleration. We define **angular acceleration** as the rate of change of angular velocity. If $\omega_{i}$ and $\omega_{f}$ are the values of instantaneous velocity of a rotating body at instants $t_{i}$ and $t_{f}$, the average angular acceleration during the interval $t_{f} - t_{i}$ is given by:
+
+$$
+\alpha_{\mathrm{av}} = \frac{\omega_{f} - \omega_{i}}{t_{f} - t_{i}} = \frac{\Delta\omega}{\Delta t} \quad \ldots (3.4)
+$$
+
+The instantaneous angular acceleration is the limit of the ratio $\Delta\omega/\Delta t$ as $\Delta t$ approaches zero. Therefore, instantaneous angular acceleration $\alpha$ is given by:
+
+$$
+\alpha = \lim_{\Delta t \to 0} \frac{\Delta\omega}{\Delta t} \quad \ldots (3.5)
+$$
+
+The angular acceleration is also a vector quantity whose magnitude is given by Eq. 3.5 and its direction is along the axis of rotation. Angular acceleration is expressed in $\mathrm{rad\,s^{-2}}$.
+
+Till now we have been considering the motion of a particle $P$ on a circular path. The point $P$ was fixed at the end of a rotating massless rigid rod. Now consider the rotation of a rigid body as shown in Fig. 3.4. Imagine a point $P$ on the rigid body. Line $OP$ is the perpendicular dropped from $P$ on the axis of rotation usually referred as the reference line. As the body rotates, line $OP$ also rotates with the same angular velocity and angular acceleration. Thus, the rotation of a rigid body can be described by the rotation of the reference line $OP$ and all the terms that we defined with the help of rotating line $OP$ are also valid for the rotational motion of a rigid body. Henceforth, while dealing with rotation of a rigid body, we will replace it by its reference line $OP$.
+
+### Relation between Angular and Linear Velocities
+
+Consider a rigid body rotating about $z$-axis with an angular velocity $\omega$ as shown in Fig. 3.5 (a).
+
+Imagine a point $P$ in the rigid body at a perpendicular distance $r$ from the axis of rotation. $OP$ represents the reference line of the rigid body. As the body rotates, the point $P$ moves along a circle of radius $r$ with a linear velocity $v$ whereas the line $OP$ rotates with angular velocity $\omega$ as shown in Fig. 3.5 (b). We are interested in finding out the relation between $\omega$ and $v$. As the axis of rotation is fixed, so the direction of $\omega$ always remains the same and can be manipulated as a scalar. As regards the linear velocity of the point $P$, let us consider only its magnitude which can also be treated as a scalar.
+
+Suppose during the course of its motion, the point $P$ moves through a distance $P_{1}P_{2} = \Delta S$ in a time interval $\Delta t$ during which reference line $OP$ covers an angular displacement $\Delta\theta$ radian. So, $\Delta S$ and $\Delta\theta$ are related by Eq. 3.1a:
+
+$$
+\Delta S = r\,\Delta\theta
+$$
+
+Dividing both sides by $\Delta t$:
+
+$$
+\frac{\Delta S}{\Delta t} = r \left(\frac{\Delta\theta}{\Delta t}\right) \quad \ldots (3.6)
+$$
+
+In the limit when $\Delta t \to 0$ the ratio $\Delta S/\Delta t$ represents $v$, the magnitude of the linear velocity with which point $P$ is moving on the circumference of the circle. Similarly $\Delta\theta/\Delta t$ represents the angular velocity $\omega$ of the reference line $OP$. So, Eq. 3.6 becomes:
+
+$$
+v = r\omega \quad \ldots (3.7)
+$$
+
+From Fig. 3.5(b), it can be seen that the point $P$ is moving along the arc $P_{1}P_{2}$. In the limit when $\Delta t \to 0$, the length of arc $P_{1}P_{2}$ becomes very small and its direction represents the direction of tangent to the circle at point $P_{1}$. Thus, the velocity with which point $P$ is moving on the circumference of the circle has a magnitude $v$ and its direction is always along the tangent to the circle at that point. That is why, the linear velocity of the point $P$ is also known as **tangential velocity**.
+
+Similarly, Eq. 3.7 shows that if the reference line $OP$ is rotating with an angular acceleration $\alpha$, the point $P$ will also have a linear or tangential acceleration $a_{T}$. Using Eq. 3.7 it can be shown that the two accelerations are related by:
+
+$$
+a_{T} = r\alpha \quad \ldots (3.8)
+$$
+
+Eqs. 3.7 and 3.8 show that on a rotating body, points that are at different distances from the axis do not have the same speed or acceleration, but all points on a rigid body rotating about a fixed axis do have the same angular displacement, angular speed and angular acceleration at any instant. Thus, by the use of angular variables, we can describe the motion of the entire body in a simple way.
+
+### Equations of Angular Motion
+
+The equations (3.2, 3.3, 3.4 and 3.5) of angular motion are exactly analogous to those in linear motion if $\theta$, $\omega$ and $\alpha$ be replaced by $S$, $v$ and $a$, respectively. As the other equations of linear motion were obtained by algebraic manipulation of these equations, it follows that analogous equations will also apply to angular motion. Given below are angular equations together with their linear counterparts.
+
+| Linear Equations | Angular Equations |
+|---|---|
+| $v_{f} = v_{i} + at$ | $\omega_{f} = \omega_{i} + \alpha t$ $\ldots (3.9)$ |
+| $2aS = v_{f}^{2} - v_{i}^{2}$ | $2\alpha\theta = \omega_{f}^{2} - \omega_{i}^{2}$ $\ldots (3.10)$ |
+| $S = v_{i}t + \tfrac{1}{2}at^{2}$ | $\theta = \omega_{i}t + \tfrac{1}{2}\alpha t^{2}$ $\ldots (3.11)$ |
+
+The angular equations 3.9 to 3.11 hold true only in the case when the axis of rotation is fixed, so that all the angular vectors have the same direction. Hence, they can be manipulated as scalars.
+
+### Example 3.1
+
+An electric fan rotating at $3\,\mathrm{rev\,s^{-1}}$ is switched off. It comes to rest in $18.0\,\mathrm{s}$. Assuming deceleration to be uniform, find its value. How many revolutions did it turn before coming to rest?
+
+**Solution**
+
+In this problem, we have:
+
+$\omega_{i} = 3.0\,\mathrm{rev\,s^{-1}}$, $\omega_{f} = 0$, $t = 18.0\,\mathrm{s}$ and $\alpha = ?$ $\theta = ?$
+
+From Eq. 3.9, we have:
+
+$$
+\alpha = \frac{\omega_{f} - \omega_{i}}{t} = \frac{(0 - 3.0)\,\mathrm{rev\,s^{-1}}}{18.0\,\mathrm{s}} = -0.167\,\mathrm{rev\,s^{-2}}
+$$
+
+and from Eq 3.11, we have:
+
+$$
+\theta = \omega_{i}t + \tfrac{1}{2}\alpha t^{2}
+$$
+
+$$
+= 3.0\,\mathrm{rev\,s^{-1}} \times 18.0\,\mathrm{s} + \tfrac{1}{2}(-0.167\,\mathrm{rev\,s^{-2}}) \times (18.0\,\mathrm{s})^{2}
+$$
+
+$$
+\mathbf{= 27\,\mathrm{rev}}
+$$

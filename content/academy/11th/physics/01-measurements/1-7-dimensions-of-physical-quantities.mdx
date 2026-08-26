@@ -1,13 +1,138 @@
 ---
 title: "Dimensions of Physical Quantities"
-description: "Coming soon."
+description: "Dimensional formulas, homogeneity of equations, and deriving a formula for centripetal force."
 order: 107
 ---
 
 ## 1.7 Dimensions of Physical Quantities
 
+Any physical quantity can be described by certain familiar properties such as length, mass, time, temperature, electric current, etc. These measurable properties are called **dimensions**.
+
+Dimensions deal with the qualitative nature of a physical quantity in terms of fundamental quantities. The quantities such as length, depth, height, diameter, light year are all measured in metre and denoted by the same dimension, basically known as length given by symbol **$L$** written within square brackets **$[L]$**.
+
+Similarly, the other fundamental quantities, mass, time, electric current and temperature are denoted by specific symbols:
+
+- Mass: **$[M]$**
+- Time: **$[T]$**
+- Electric current: **$[A]$**
+- Temperature: **$[\theta]$**
+
+These five dimensions have been chosen as being basic because they are easy to measure in experiments.
+
+The dimensions of other quantities indicate how they are related to the basic quantities and are combination of fundamental dimensions.
+
+For example, speed $v$ is measured in metres per second, so it has the dimensions of length $[L]$ divided by time $[T]$:
+
+$$
+[v] = [L]/[T] = [L][T^{-1}] = [LT^{-1}]
+$$
+
+As the acceleration $a = \Delta v/\Delta t$
+
+Dimensions of acceleration are:
+
+$$
+[a] = [v]/[T] = [LT^{-1}]/[T] = [LT^{-2}]
+$$
+
+Also, dimensions of force can be written as:
+
+$$
+[F] = [m][a] = [M][LT^{-2}] = [MLT^{-2}]
+$$
+
+By the use of dimensionality, we can check the **homogeneity (correctness)** of a physical equation, and also, we can **derive formula** for a physical quantity.
+
 ### Homogeneity of Physical Equations
+
+The correctness of an equation can be checked by showing that the dimensions of quantities on both sides of the equation are the same. This is known as **principle of homogeneity**.
+
+Suppose a car starts from rest ($v_{0} = 0$) and covers a distance $S$ in time $t$ moving with an acceleration $a$. The equation of motion is given by:
+
+$$
+S = v_{0}t + \tfrac{1}{2}at^{2}
+$$
+
+or $S = \tfrac{1}{2}at^{2}$
+
+Numerical factors like $\tfrac{1}{2}$ have no dimensions, so they can be ignored. By putting the dimensions of both sides of the equation:
+
+$$
+[S] = [a][t^{2}]
+$$
+
+Writing the symbols of dimensions:
+
+$$
+[L] = [LT^{-2}][T^{2}]
+$$
+
+$$
+[L] = [LT^{-2}T^{2}]
+$$
+
+or **$[L] = [L]$**
+
+This shows that dimensions on both sides of equation are the same, therefore, the equation is **dimensionally correct**.
 
 ### Derivation of a Formula
 
+Dimensionality can be used to derive a possible formula for a physical quantity by correct estimation of various factors on which the quantity depends.
+
+### Example 1.4
+
+Derive a formula for the **centripetal force** required to keep an object moving along a circle with uniform speed. Assuming that centripetal force depends on mass of the object, radius of the circle and uniform speed.
+
+**Solution**
+
+As force depends on mass $m$ of the object, radius $r$ of the circle and uniform speed $v$, we can write:
+
+$$
+F = (\mathrm{constant})\, m^{a} v^{b} r^{c} \quad \ldots (i)
+$$
+
+where the exponents (powers) $a$, $b$ and $c$ are to be determined. By the principle of homogeneity, the dimensions on both sides of the equation should be the same.
+
+Since constant has no dimension so by ignoring it, we write the above equation in terms of dimensions as:
+
+$$
+[F] = [m^{a}][v^{b}][r^{c}]
+$$
+
+$$
+[MLT^{-2}] = [M]^{a} [LT^{-1}]^{b} [L]^{c}
+$$
+
+$$
+[MLT^{-2}] = [M]^{a} [L]^{b} [T]^{-b} [L]^{c}
+$$
+
+$$
+[MLT^{-2}] = [M^{a} L^{b+c} T^{-b}] \quad \ldots (ii)
+$$
+
+Comparing the powers of dimensions on both sides of the above equation, we have:
+
+$a = 1$
+
+$b + c = 1$
+
+$-b = -2$
+
+Solving the above equations, we have: $a = 1$, $b = 2$, $c = -1$
+
+Putting the values of $a$, $b$ and $c$ in equation (i), we have:
+
+$$
+F = (\mathrm{constant})\, m^{1} v^{2} r^{-1}
+$$
+
+or **$F = (\mathrm{constant})\, mv^{2}/r$**
+
+The numerical value of the constant cannot be determined by dimensional analysis. However, it can be found by experiments. In the above equation, numerical value of the constant happens to be "$1$", so the equation reduces to:
+
+**$F = mv^{2}/r$**
+
 ### Limitations in Dimensional Analysis
+
+The dimensional method cannot identify where an equation is wrong. Even if an equation is proved correct, we can only say the equation **might be correct**, for the reason that the method does not provide a check on any numerical factor or constant. That can only be determined by experiments or plotting some suitable graph between the variables.

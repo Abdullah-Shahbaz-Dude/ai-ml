@@ -1,19 +1,325 @@
 ---
 title: "Equations of Motions"
-description: "Coming soon."
+description: "The three kinematic equations, algebraic and graphical derivations, and Examples 2.2–2.4."
 order: 204
 ---
 
 ## 2.4 Equations of Motions
 
+Equations of motion can be used to describe the motion of an object in terms of its three kinematic variables: velocity $v$, position $S$ and time $t$. There are three ways to pair these variables up: velocity-time, position-time and velocity-position. In this order, they are called first equation of motion, second equation of motion and third equation of motion, respectively.
+
+These equations of motion can only be applied to those objects, which are moving in a straight line with constant acceleration.
+
 ### Derivation of First Equation of Motion
+
+Suppose a body is moving with uniform acceleration along a straight line with an initial velocity $v_{i}$. Suppose its velocity changes from initial value $v_{i}$ to a final value $v_{r}$ in time interval $t$. Then the acceleration produced in the body during this time interval is given as:
+
+$$
+a = \frac{v_{r} - v_{i}}{t}
+$$
+
+Rearranging, we can write
+
+$$
+v_{r} - v_{i} = at
+$$
+
+$$
+v_{r} = v_{i} + at \quad \ldots (2.11)
+$$
+
+This is the first equation of motion. It correlates the final velocity attained by a body with initial velocity and the time interval $t$, when moving with constant acceleration $a$.
 
 ### Derivation of First Equation of Motion By Graphical Method
 
+First equation of motion can be derived using velocity-time graph for an object moving with initial velocity $v_{i}$ and constant acceleration $a$.
+
+Let the velocity of a body at point $A$ be $v_{i}$, which changes to $v_{r}$ at point $B$ in time interval $t$ as shown in Fig. 2.5. A perpendicular $BD$ is drawn from point $B$ to $x$-axis and another perpendicular $BE$ from $B$ on $y$-axis, such that
+
+$OA = v_{i}$ = Initial velocity of the body
+
+$OE = DB = v_{r}$ = Final velocity of the body
+
+From the graph, it can be observed that:
+
+$DB = DC + CB$
+
+$DB = OA + CB$ (As $OA = DC$)
+
+Therefore
+
+$$
+v_{r} = v_{i} + CB \quad \ldots (2.12)
+$$
+
+The value of $CB$ in the above equation can be determined by taking the slope of line $AB$, which is equal to acceleration $a$.
+
+$$
+a = \frac{CB}{AC}
+$$
+
+As $AC = t$
+
+So $a = CB/t$
+
+or $BC = at$ $\ldots (2.13)$
+
+Combining Eqs. (2.12) and (2.13), we have
+
+$$
+v_{r} = v_{i} + at
+$$
+
+This is the first equation of motion.
+
 ### Derivation of Second Equation of Motion
+
+Suppose a body is moving with uniform acceleration $a$ along a straight line with an initial velocity $v_{i}$, which become $v_{r}$ after time interval $t$. Let it covers a distance $S$ in a particular direction during time $t$, then using the definition of velocity as rate of change of displacement, we can write
+
+Velocity = Displacement / Time
+
+or
+
+Displacement = Velocity $\times$ Time
+
+If velocity of the body is not constant, we can use average velocity instead of velocity.
+
+Thus
+
+Displacement = Average velocity $\times$ Time
+
+$$
+S = \left[\frac{v_{i} + v_{r}}{2}\right] \times t
+$$
+
+Using first equation of motion, $v_{r} = v_{i} + at$
+
+$$
+S = \left[\frac{v_{i} + v_{i} + at}{2}\right] \times t
+$$
+
+$$
+S = \left[\frac{2v_{i} + at}{2}\right] \times t
+$$
+
+$$
+2S = 2v_{i}t + at^{2}
+$$
+
+$$
+S = v_{i}t + \tfrac{1}{2}at^{2} \quad \ldots (2.14)
+$$
+
+This is the second equation of motion.
 
 ### Derivation of Second Equation of Motion by Graphical Method
 
+Second equation of motion can be derived using velocity-time graph for a body moving with initial velocity $v_{i}$, which attains a final value $v_{r}$ in time interval $t$. While moving with constant acceleration $a$, it covers a displacement $S$ in time $t$.
+
+It can be seen from the graph that distance travelled by the body is, $S = v \times t$.
+
+Also
+
+$$
+S = \text{Area of the figure } OABD
+$$
+
+$$
+S = (\text{Area of the rectangle } OACD) + (\text{Area of the triangle } ABC)
+$$
+
+$$
+S = (OA \times OD) + \tfrac{1}{2}(AC \times BC)
+$$
+
+As $OA = v_{i}$ and $OD = AC = t$
+
+So, the above equation becomes:
+
+$$
+S = v_{i}t + \tfrac{1}{2}(t \times BC)
+$$
+
+Here $BC = at$ (From graphical representation of first equation of motion). By putting this value in the above equation, we have
+
+$$
+S = v_{i}t + \tfrac{1}{2}(t \times at)
+$$
+
+$$
+S = v_{i}t + \tfrac{1}{2}at^{2}
+$$
+
+This is the second equation of motion.
+
 ### Derivation of Third Equation of Motion
 
+Consider a body moving along a straight line with an initial velocity $v_{i}$, which attains a final value $v_{r}$ in time $t$. Let the displacement of the body be $S$ during this time interval. Then, we can write:
+
+$$
+S = \left[\frac{v_{i} + v_{r}}{2}\right] \times t
+$$
+
+$$
+2S = (v_{i} + v_{r}) \times t \quad \ldots (2.15)
+$$
+
+Using the first equation of motion:
+
+$$
+v_{r} = v_{i} + at
+$$
+
+or
+
+$$
+t = \frac{v_{r} - v_{i}}{a}
+$$
+
+Putting the value of $t$ in Eq. (2.15)
+
+$$
+2S = (v_{i} + v_{r}) \times \left[\frac{v_{r} - v_{i}}{a}\right]
+$$
+
+$$
+2aS = v_{r}^{2} - v_{i}^{2}
+$$
+
+This is the third equation of motion.
+
 ### Derivation of Third Equation of Motion by Graphical Method
+
+In the speed-time graph shown in the figure, the total distance $S$ travelled by a body is given by the area $OABD$ under the graph, such that
+
+$$
+S = \tfrac{1}{2}(\text{Sum of parallel sides}) \times \text{Height}
+$$
+
+$$
+S = \tfrac{1}{2}(OA + BD) \times OD
+$$
+
+Since $OA = v_{i}$, $BD = v_{r}$ and $OD = t$
+
+The above equation becomes:
+
+$$
+S = \tfrac{1}{2}(v_{i} + v_{r}) \times t
+$$
+
+From first equation of motion,
+
+$$
+t = \frac{v_{r} - v_{i}}{a}
+$$
+
+Putting $t$ in above equation
+
+$$
+S = \tfrac{1}{2}(v_{i} + v_{r}) \times \left[\frac{v_{r} - v_{i}}{a}\right]
+$$
+
+$$
+2aS = v_{r}^{2} - v_{i}^{2} \quad \ldots (2.16)
+$$
+
+This is the third equation of motion.
+
+The equations of motion are useful in solving the problems relating to linear motion with uniform acceleration, when an object moves along a straight line. If its direction of motion does not change, then all the vector quantities can be manipulated like scalars. In such cases, initial velocity is taken as positive. A negative sign is assigned to quantities where direction is opposite to that of initial velocity. In the absence of air resistance, all objects in free fall at the surface of the Earth, move towards the Earth with a uniform acceleration. This acceleration is known as **acceleration due to gravity**, denoted by **$g$** and its average value at the Earth surface is taken as $9.8\,\mathrm{m/s^{2}}$ in the downward direction. The equation for uniformly accelerated motion can also be applied to free fall motion of the object by replacing $a$ by $g$.
+
+### Example 2.2
+
+A car travelling at $10\,\mathrm{m\,s^{-1}}$ accelerates uniformly at $2\,\mathrm{m\,s^{-2}}$. Calculate its velocity after $5\,\mathrm{s}$.
+
+**Solution**
+
+$v_{i} = 10\,\mathrm{m\,s^{-1}}$
+
+$a = 2\,\mathrm{m\,s^{-2}}$
+
+$t = 5\,\mathrm{s}$
+
+$v_{r} = ?$
+
+Using first equation of motion, we can write
+
+$$
+v_{r} = v_{i} + at
+$$
+
+$$
+v_{r} = 10\,\mathrm{m\,s^{-1}} + 2\,\mathrm{m\,s^{-2}} \times 5\,\mathrm{s}
+$$
+
+$$
+v_{r} = 10\,\mathrm{m\,s^{-1}} + 10\,\mathrm{m\,s^{-1}}
+$$
+
+$$
+\mathbf{v_{r} = 20\,\mathrm{m\,s^{-1}}}
+$$
+
+### Example 2.3
+
+A car travels with initial velocity of $15\,\mathrm{m\,s^{-1}}$. It accelerates at a rate of $2\,\mathrm{m\,s^{-2}}$ for $4$ seconds. Find the displacement of the car.
+
+**Solution**
+
+$v_{i} = 15\,\mathrm{m\,s^{-1}}$
+
+$a = 2\,\mathrm{m\,s^{-2}}$
+
+$t = 4\,\mathrm{s}$
+
+Displacement $S = ?$
+
+By using 2nd equation of motion
+
+$$
+S = v_{i}t + \tfrac{1}{2}at^{2}
+$$
+
+Putting the values
+
+$$
+S = (15\,\mathrm{m\,s^{-1}} \times 4\,\mathrm{s}) + \tfrac{1}{2}(2\,\mathrm{m\,s^{-2}})(4\,\mathrm{s})^{2}
+$$
+
+$$
+\mathbf{S = 76\,\mathrm{m}}
+$$
+
+### Example 2.4
+
+In a short distance race, a contestant in a car starts from rest and reaches the velocity of $300\,\mathrm{km\,h^{-1}}$, after covering a distance of $0.45\,\mathrm{km}$ at a constant acceleration. Find this constant acceleration.
+
+**Solution**
+
+Initial velocity = $v_{i} = 0$
+
+Final velocity = $v_{r} = 300\,\mathrm{km\,h^{-1}}$
+
+$$
+v_{r} = \frac{300 \times 1000}{60 \times 60}\,\mathrm{m\,s^{-1}} = 83.33\,\mathrm{m\,s^{-1}}
+$$
+
+Distance covered = $S = 0.45\,\mathrm{km} = 0.45 \times 1000\,\mathrm{m} = 450\,\mathrm{m}$
+
+Using third equation of motion, we have
+
+$$
+v_{r}^{2} - v_{i}^{2} = 2aS
+$$
+
+$$
+(83.33\,\mathrm{m\,s^{-1}})^{2} - (0)^{2} = 2 \times a \times 450\,\mathrm{m}
+$$
+
+$$
+a = \frac{6943.88\,\mathrm{m^{2}s^{-2}}}{900\,\mathrm{m}}
+$$
+
+$$
+\mathbf{a = 7.72\,\mathrm{m\,s^{-2}}}
+$$
