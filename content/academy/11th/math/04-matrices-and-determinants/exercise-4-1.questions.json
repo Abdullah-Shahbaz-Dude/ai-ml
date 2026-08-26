@@ -1,0 +1,87 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "If $A=[a_{ij}]_{3\\times 3}$, then show that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$I_3A=A$"
+        },
+        {
+          "label": "ii",
+          "text": "$AI_3=A$"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "statement": "If $A=\\begin{bmatrix}0&-1&2\\\\3&2&1\\\\-1&0&4\\end{bmatrix}$, $B=\\begin{bmatrix}2&1&-1\\\\1&2&4\\\\-1&2&1\\end{bmatrix}$ and $C=\\begin{bmatrix}1&0&-2\\\\-1&5&0\\\\3&4&-1\\end{bmatrix}$, then find:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A-B$"
+        },
+        {
+          "label": "ii",
+          "text": "$B-C$"
+        },
+        {
+          "label": "iii",
+          "text": "$(A-B)-C$"
+        },
+        {
+          "label": "iv",
+          "text": "$A-(B-C)$"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "statement": "If $A=\\begin{bmatrix}-i&2i\\\\1&-i\\end{bmatrix}$, $B=\\begin{bmatrix}-i&1\\\\2i&1\\end{bmatrix}$ and $C=\\begin{bmatrix}2i&2i\\\\-i&i\\end{bmatrix}$, then show that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(AB)C=A(BC)$"
+        },
+        {
+          "label": "ii",
+          "text": "$A(B+C)=AB+AC$"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "statement": "If $A$ and $B$ are square matrices of the same order, then explain why in general:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(A+B)^2\\ne A^2+2AB+B^2$"
+        },
+        {
+          "label": "ii",
+          "text": "$(A-B)^2\\ne A^2-2AB+B^2$"
+        },
+        {
+          "label": "iii",
+          "text": "$(A+B)(A-B)\\ne A^2-B^2$"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "statement": "If $A=\\begin{bmatrix}-1&2&3\\\\1&0&2\\\\-3&5&3\\end{bmatrix}$, then find $A+A^T$, $A-A^T$, $AA^T$, $A^TA$ and $(A^T)^T$.",
+      "parts": []
+    },
+    {
+      "number": 6,
+      "statement": "Solve the matrix equation $A^2-5A+4I-X=0$ if $A=\\begin{bmatrix}2&0&1\\\\2&1&3\\\\1&-1&0\\end{bmatrix}$.",
+      "parts": []
+    },
+    {
+      "number": 7,
+      "statement": "If $A$ and $B$ are two matrices such that $AB=B$ and $BA=A$, show that $A^2+B^2=A+B$.",
+      "parts": []
+    }
+  ]
+}

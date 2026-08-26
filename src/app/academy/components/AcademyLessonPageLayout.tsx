@@ -10,7 +10,15 @@ type TocItem = {
   depth: number;
   id: string;
   text: string;
+  children?: TocItem[];
 };
+
+function flattenToc(items: TocItem[]): TocItem[] {
+  return items.flatMap((item) => [
+    item,
+    ...(item.children ? flattenToc(item.children) : []),
+  ]);
+}
 
 type SideNavItem = {
   label: string;
@@ -84,6 +92,17 @@ function titleFromSlug(slug: string) {
     .join(" ");
 }
 
+function subjectDisplayName(subject: string) {
+  const names: Record<string, string> = {
+    math: "Mathematics",
+    physics: "Physics",
+    chemistry: "Chemistry",
+    biology: "Biology",
+    computer: "Computer",
+  };
+  return names[subject.toLowerCase()] ?? titleFromSlug(subject);
+}
+
 function normalizeExerciseTitle(title: string) {
   const m = title.match(/^\s*exercise\s+(\d+)\s*[-\s]\s*(\d+)\s*$/i);
   if (!m) return title;
@@ -134,11 +153,8 @@ export default function AcademyLessonPageLayout({
   topicsInCategory,
   currentTopicSlug,
   meta,
-  headerTitle,
-  headerDescription,
   markdown,
   tocItems,
-  sideNavTitle,
   sideNavItems,
   footerNav,
   children,
@@ -149,9 +165,7 @@ export default function AcademyLessonPageLayout({
     meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug),
   );
 
-  const effectiveTitle = headerTitle ?? displayTitle;
-  const effectiveDescription =
-    headerDescription ?? meta?.frontmatter.description ?? "";
+  const sidebarSubjectTitle = `${subjectDisplayName(subject)} (${grade})`;
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activeTocId, setActiveTocId] = useState<string | null>(
@@ -161,10 +175,14 @@ export default function AcademyLessonPageLayout({
   useEffect(() => {
     if (toc.length === 0) return;
 
-    const els = toc
+    const flatToc = flattenToc(toc);
+    const depthById = new Map(flatToc.map((t) => [t.id, t.depth]));
+    const els = flatToc
       .map((t) => document.getElementById(t.id))
       .filter((el): el is HTMLElement => !!el);
     if (els.length === 0) return;
+
+    const scrollRoot = document.getElementById("academy-scroll");
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -175,19 +193,22 @@ export default function AcademyLessonPageLayout({
           .map((e) => ({
             id: (e.target as HTMLElement).id,
             top: e.boundingClientRect.top,
+            depth: depthById.get((e.target as HTMLElement).id) ?? 0,
           }))
           .filter((e) => !!e.id);
         if (withTop.length === 0) return;
 
         const below = withTop
           .filter((e) => e.top >= 0)
-          .sort((a, b) => a.top - b.top);
+          .sort((a, b) => b.depth - a.depth || a.top - b.top);
         const best =
-          below[0] ?? withTop.sort((a, b) => b.top - a.top)[0] ?? null;
+          below[0] ??
+          withTop.sort((a, b) => b.depth - a.depth || b.top - a.top)[0] ??
+          null;
         if (best?.id) setActiveTocId(best.id);
       },
       {
-        root: null,
+        root: scrollRoot,
         threshold: [0],
         rootMargin: "0px 0px -70% 0px",
       },
@@ -200,7 +221,7 @@ export default function AcademyLessonPageLayout({
       const bottomGap =
         scrollEl.scrollHeight - (scrollEl.scrollTop + scrollEl.clientHeight);
       if (bottomGap <= 2) {
-        const last = toc[toc.length - 1];
+        const last = flatToc[flatToc.length - 1];
         if (last?.id) setActiveTocId(last.id);
       }
     };
@@ -260,7 +281,6 @@ export default function AcademyLessonPageLayout({
       ? sortedTopics[currentIdx + 1]
       : undefined;
 
-  const effectiveSideNavTitle = sideNavTitle ?? titleFromSlug(categorySlug);
   const effectiveSideNavItems: SideNavItem[] =
     sideNavItems && sideNavItems.length > 0
       ? sideNavItems
@@ -274,24 +294,33 @@ export default function AcademyLessonPageLayout({
         });
 
   return (
-    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 flex bg-[#f7f9fb] sm:-mt-12">
-      <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex">
-        <div className="px-6 mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="relative w-12 h-12 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
-              <span className="material-symbols-outlined text-indigo-800">
-                school
+    <div className="flex min-h-full bg-[#f7f9fb]">
+      <aside className="fixed left-0 top-0 z-[60] hidden h-screen w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex">
+        <div className="mb-6 px-6">
+          <div className="mb-2 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
+              <span
+                className="material-symbols-outlined text-white"
+                style={{ fontVariationSettings: '"FILL" 1' }}
+              >
+                terminal
               </span>
-              <div className="absolute top-0 left-0 w-full h-1 bg-indigo-700" />
             </div>
             <div>
-              <h4 className="text-indigo-900 font-bold uppercase tracking-widest text-[10px]">
-                {grade.toUpperCase()} · {subject.toUpperCase()}
-              </h4>
-              <p className="text-slate-500 text-[11px]">
-                {effectiveSideNavTitle}
-              </p>
+              <div className="text-xs font-black uppercase text-slate-500">
+                {subject}
+              </div>
+              <div className="font-bold text-indigo-900">
+                {sidebarSubjectTitle}
+              </div>
             </div>
+          </div>
+
+          <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-slate-200">
+            <div className="h-full bg-indigo-900" style={{ width: "0%" }} />
+          </div>
+          <div className="mt-1 text-[10px] font-bold text-slate-500">
+            0% COMPLETED
           </div>
         </div>
 
@@ -304,18 +333,11 @@ export default function AcademyLessonPageLayout({
                 href={item.href}
                 className={
                   active
-                    ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
-                    : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all"
+                    ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-3 font-semibold text-indigo-800 transition-colors duration-150"
+                    : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
                 }
               >
-                <span
-                  className="material-symbols-outlined text-lg"
-                  style={
-                    active ? { fontVariationSettings: "'FILL' 1" } : undefined
-                  }
-                >
-                  menu_book
-                </span>
+                <span className="material-symbols-outlined">menu_book</span>
                 <span className="flex min-w-0 items-center gap-2">
                   {item.indent ? (
                     <span className="text-slate-300" aria-hidden>
@@ -329,20 +351,38 @@ export default function AcademyLessonPageLayout({
           })}
         </nav>
 
-        <div className="mt-auto border-t border-slate-200 pt-4">
+        <div className="mt-auto space-y-1 px-6">
+          <button
+            type="button"
+            className="mb-4 w-full rounded-lg bg-indigo-900 py-2.5 font-bold text-white transition-colors hover:bg-indigo-700"
+          >
+            View Certificate
+          </button>
           <Link
-            className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
+            href="#"
+            className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+          >
+            <span className="material-symbols-outlined">settings</span>
+            Settings
+          </Link>
+          <Link
+            href="#"
+            className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+          >
+            <span className="material-symbols-outlined">contact_support</span>
+            Support
+          </Link>
+          <Link
+            className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
             href={`/academy/${grade}/${subject}`}
           >
-            <span className="material-symbols-outlined text-lg">
-              arrow_back
-            </span>
-            <span>Back</span>
+            <span className="material-symbols-outlined">arrow_back</span>
+            Back
           </Link>
         </div>
       </aside>
 
-      <main className="relative min-w-0 flex-grow bg-white min-h-screen md:ml-64 xl:mr-64">
+      <main className="relative min-w-0 flex-grow bg-[#f7f9fb] min-h-screen md:ml-64 xl:mr-64">
         {mobileNavOpen ? (
           <button
             type="button"
@@ -359,21 +399,23 @@ export default function AcademyLessonPageLayout({
               : "hidden"
           }
         >
-          <div className="px-6 mb-6 flex items-center justify-between">
+          <div className="mb-6 flex items-center justify-between px-6">
             <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
-                <span className="material-symbols-outlined text-indigo-800">
-                  school
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
+                <span
+                  className="material-symbols-outlined text-white"
+                  style={{ fontVariationSettings: '"FILL" 1' }}
+                >
+                  terminal
                 </span>
-                <div className="absolute top-0 left-0 w-full h-1 bg-indigo-700" />
               </div>
               <div>
-                <h4 className="text-indigo-900 font-bold uppercase tracking-widest text-[10px]">
-                  {grade.toUpperCase()} · {subject.toUpperCase()}
-                </h4>
-                <p className="text-slate-500 text-[11px]">
-                  {effectiveSideNavTitle}
-                </p>
+                <div className="text-xs font-black uppercase text-slate-500">
+                  {subject}
+                </div>
+                <div className="font-bold text-indigo-900">
+                  {sidebarSubjectTitle}
+                </div>
               </div>
             </div>
 
@@ -399,18 +441,11 @@ export default function AcademyLessonPageLayout({
                   onClick={() => setMobileNavOpen(false)}
                   className={
                     active
-                      ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
-                      : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all"
+                      ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-3 font-semibold text-indigo-800 transition-colors duration-150"
+                      : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
                   }
                 >
-                  <span
-                    className="material-symbols-outlined text-lg"
-                    style={
-                      active ? { fontVariationSettings: "'FILL' 1" } : undefined
-                    }
-                  >
-                    menu_book
-                  </span>
+                  <span className="material-symbols-outlined">menu_book</span>
                   <span className="flex min-w-0 items-center gap-2">
                     {item.indent ? (
                       <span className="text-slate-300" aria-hidden>
@@ -426,29 +461,49 @@ export default function AcademyLessonPageLayout({
             })}
           </nav>
 
-          <div className="mt-auto border-t border-slate-200 pt-4">
+          <div className="mt-auto space-y-1 px-6">
+            <button
+              type="button"
+              className="mb-4 w-full rounded-lg bg-indigo-900 py-2.5 font-bold text-white transition-colors hover:bg-indigo-700"
+            >
+              View Certificate
+            </button>
             <Link
-              className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
+              href="#"
+              onClick={() => setMobileNavOpen(false)}
+              className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+            >
+              <span className="material-symbols-outlined">settings</span>
+              Settings
+            </Link>
+            <Link
+              href="#"
+              onClick={() => setMobileNavOpen(false)}
+              className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+            >
+              <span className="material-symbols-outlined">contact_support</span>
+              Support
+            </Link>
+            <Link
+              className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
               href={`/academy/${grade}/${subject}`}
               onClick={() => setMobileNavOpen(false)}
             >
-              <span className="material-symbols-outlined text-lg">
-                arrow_back
-              </span>
-              <span>Back</span>
+              <span className="material-symbols-outlined">arrow_back</span>
+              Back
             </Link>
           </div>
         </aside>
 
-        <div className="max-w-[980px] mx-auto px-5 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
-          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-8">
+        <div className="sticky top-0 z-30 border-b border-slate-200 bg-[#f7f9fb]">
+          <div className="flex items-center justify-start gap-1 overflow-x-auto px-3 py-1 text-[10px] font-medium uppercase tracking-[0.04em] text-slate-400">
             <Link
               href="/academy"
               className="hover:text-indigo-600 transition-colors"
             >
               Accedmy
             </Link>
-            <span className="material-symbols-outlined text-[14px]">
+            <span className="material-symbols-outlined text-[12px]">
               chevron_right
             </span>
             <Link
@@ -457,7 +512,7 @@ export default function AcademyLessonPageLayout({
             >
               {grade}
             </Link>
-            <span className="material-symbols-outlined text-[14px]">
+            <span className="material-symbols-outlined text-[12px]">
               chevron_right
             </span>
             <Link
@@ -466,13 +521,13 @@ export default function AcademyLessonPageLayout({
             >
               {subject}
             </Link>
-            <span className="material-symbols-outlined text-[14px]">
+            <span className="material-symbols-outlined text-[12px]">
               chevron_right
             </span>
             <span className="text-indigo-700">
               {titleFromSlug(categorySlug)}
             </span>
-            <span className="material-symbols-outlined text-[14px]">
+            <span className="material-symbols-outlined text-[12px]">
               chevron_right
             </span>
             <Link
@@ -482,7 +537,9 @@ export default function AcademyLessonPageLayout({
               {displayTitle}
             </Link>
           </div>
+        </div>
 
+        <div className="w-full px-5 pt-3 pb-8 sm:px-6 md:px-16 md:pt-3 md:pb-12">
           <div className="mb-6 md:hidden">
             <button
               type="button"
@@ -495,35 +552,6 @@ export default function AcademyLessonPageLayout({
               <span>Contents</span>
             </button>
           </div>
-
-          <header className="mb-12">
-            <h1 className="text-3xl leading-[1.2] tracking-[-0.02em] font-semibold text-slate-900 mb-4 sm:text-[40px]">
-              {effectiveTitle}
-            </h1>
-            <div className="flex flex-wrap items-center gap-6 text-slate-500">
-              {meta?.frontmatter.readingTime ? (
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-sm">
-                    schedule
-                  </span>
-                  <span className="text-sm">
-                    {meta.frontmatter.readingTime}
-                  </span>
-                </div>
-              ) : null}
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-sm">
-                  auto_stories
-                </span>
-                <span className="text-sm">Academic Material</span>
-              </div>
-            </div>
-            {effectiveDescription ? (
-              <p className="mt-6 text-base leading-[1.7] text-slate-600 sm:text-[20px]">
-                {renderNavLabel(effectiveDescription)}
-              </p>
-            ) : null}
-          </header>
 
           <article className="prose prose-slate max-w-none break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
             {children}
@@ -573,7 +601,7 @@ export default function AcademyLessonPageLayout({
         </div>
       </main>
 
-      <aside className="hidden xl:block w-64 fixed right-0 top-0 h-screen pt-12 px-6">
+      <aside className="hidden xl:block w-64 fixed right-0 top-10 z-40 h-[calc(100vh-2.5rem)] bg-[#f7f9fb] px-6 pt-4">
         <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-6">
           On this page
         </h5>
@@ -581,24 +609,80 @@ export default function AcademyLessonPageLayout({
           {toc.length === 0 ? (
             <div className="pl-4 text-xs text-slate-400">No headings yet</div>
           ) : (
-            toc.map((item) => (
-              <a
-                key={`${item.id}-${item.depth}`}
-                className={
-                  item.depth === 2
-                    ? activeTocId === item.id
-                      ? "block pl-4 pr-2 py-1 text-xs font-semibold text-indigo-900 bg-indigo-50 transition-colors"
-                      : "block pl-4 pr-2 py-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
-                    : activeTocId === item.id
-                      ? "block pl-6 pr-2 py-1 text-xs font-medium text-indigo-900 bg-indigo-50 transition-colors"
-                      : "block pl-6 pr-2 py-1 text-xs font-medium text-slate-500 hover:text-indigo-700 transition-colors"
-                }
-                href={`#${item.id}`}
-                onClick={() => setActiveTocId(item.id)}
-              >
-                {renderNavLabel(item.text)}
-              </a>
-            ))
+            toc.map((item) => {
+              const children = item.children ?? [];
+              const parentActive =
+                activeTocId === item.id ||
+                children.some((child) => child.id === activeTocId);
+              const parentClass =
+                item.depth === 2
+                  ? parentActive
+                    ? "text-xs font-semibold text-indigo-900"
+                    : "text-xs font-semibold text-indigo-700 hover:text-indigo-900"
+                  : parentActive
+                    ? "text-xs font-medium text-indigo-900"
+                    : "text-xs font-medium text-slate-500 hover:text-indigo-700";
+
+              if (children.length === 0) {
+                return (
+                  <a
+                    key={`${item.id}-${item.depth}`}
+                    className={
+                      item.depth === 2
+                        ? activeTocId === item.id
+                          ? "block pl-4 pr-2 py-1 text-xs font-semibold text-indigo-900 bg-indigo-50 transition-colors"
+                          : "block pl-4 pr-2 py-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
+                        : activeTocId === item.id
+                          ? "block pl-6 pr-2 py-1 text-xs font-medium text-indigo-900 bg-indigo-50 transition-colors"
+                          : "block pl-6 pr-2 py-1 text-xs font-medium text-slate-500 hover:text-indigo-700 transition-colors"
+                    }
+                    href={`#${item.id}`}
+                    onClick={() => setActiveTocId(item.id)}
+                  >
+                    {renderNavLabel(item.text)}
+                  </a>
+                );
+              }
+
+              return (
+                <details
+                  key={`${item.id}-${item.depth}`}
+                  className="group/toc"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-1 py-1 pl-4 pr-1">
+                    <a
+                      className={`${parentClass} min-w-0 truncate transition-colors`}
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveTocId(item.id);
+                      }}
+                    >
+                      {renderNavLabel(item.text)}
+                    </a>
+                    <span className="material-symbols-outlined shrink-0 text-[16px] text-slate-400 transition-transform group-open/toc:rotate-180">
+                      expand_more
+                    </span>
+                  </summary>
+                  <div className="mt-1 space-y-1">
+                    {children.map((child) => (
+                      <a
+                        key={child.id}
+                        className={
+                          activeTocId === child.id
+                            ? "block pl-6 pr-2 py-1 text-xs font-medium text-indigo-900 bg-indigo-50 transition-colors"
+                            : "block pl-6 pr-2 py-1 text-xs font-medium text-slate-500 hover:text-indigo-700 transition-colors"
+                        }
+                        href={`#${child.id}`}
+                        onClick={() => setActiveTocId(child.id)}
+                      >
+                        {renderNavLabel(child.text)}
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              );
+            })
           )}
         </nav>
       </aside>

@@ -1,0 +1,100 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Expand the following upto 4 terms, taking the values of $x$ such that the expansion in each case is valid:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(1+x)^{-1/3}$"
+        },
+        {
+          "label": "ii",
+          "text": "$(4-3x)^{1/2}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\dfrac{(1-x)^{-1}}{(1+x)^2}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\dfrac{\\sqrt{1+2x}}{1-x}$"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "statement": "Find the coefficient of $x^n$ in the expansion of:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\dfrac{1+x^2}{(1+x)^2}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\dfrac{(1+x)^2}{(1-x)^2}$"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "statement": "If $x$ is so small that its square and higher powers can be neglected, then show that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\dfrac{1-x}{\\sqrt{1+x}} \\approx 1 - \\dfrac{3}{2}x$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\dfrac{\\sqrt{1+2x}}{\\sqrt{1-x}} \\approx 1 + \\dfrac{3}{2}x$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\dfrac{(9+7x)^{1/2} - (16+3x)^{1/4}}{4+5x} \\approx \\dfrac{1}{4} - \\dfrac{17}{384}x$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\dfrac{\\sqrt{4+x}}{(1-x)^3} \\approx 2 + \\dfrac{25}{4}x$"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "statement": "If $x$ is so small that its cube and higher power can be neglected, show that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\sqrt{1-x-2x^2} \\approx 1 - \\dfrac{1}{2}x - \\dfrac{9}{8}x^2$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\sqrt{\\dfrac{1+x}{1-x}} \\approx 1 + x + \\dfrac{1}{2}x^2$"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "statement": "If $x$ is very nearly equal to 1, then prove that $px^p - qx^q \\approx (p-q)x^{p+q}$."
+    },
+    {
+      "number": 6,
+      "statement": "Identify the following series as binomial expansion and find the sum. $1 - \\dfrac{1}{2}\\left(\\dfrac{1}{4}\\right) + \\dfrac{1\\cdot 3}{2!}\\left(\\dfrac{1}{4}\\right)^2 - \\dfrac{1\\cdot 3\\cdot 5}{3!}\\left(\\dfrac{1}{4}\\right)^3 + \\cdots$"
+    },
+    {
+      "number": 7,
+      "statement": "Use binomial theorem to show that $1 + \\dfrac{1}{4} + \\dfrac{1\\cdot 3}{4\\cdot 8} + \\dfrac{1\\cdot 3\\cdot 5}{4\\cdot 8\\cdot 12} + \\cdots = \\sqrt{2}$."
+    },
+    {
+      "number": 8,
+      "statement": "If $y = \\dfrac{1}{3} + \\dfrac{1\\cdot 3}{2!}\\left(\\dfrac{1}{3}\\right)^2 + \\dfrac{1\\cdot 3\\cdot 5}{3!}\\left(\\dfrac{1}{3}\\right)^3 + \\cdots$ prove that $y^2 + 2y - 2 = 0$."
+    },
+    {
+      "number": 9,
+      "statement": "If $2y = \\dfrac{1}{2^2} + \\dfrac{1\\cdot 3}{2!}\\cdot \\dfrac{1}{2^4} + \\dfrac{1\\cdot 3\\cdot 5}{3!}\\cdot \\dfrac{1}{2^6} + \\cdots$, prove that $4y^2 + 4y - 1 = 0$."
+    },
+    {
+      "number": 10,
+      "statement": "Show that the coefficient of $x^r$ in $\\dfrac{x}{(1-px)(1-qx)}$ is $\\dfrac{p^r - q^r}{p-q}$."
+    }
+  ]
+}

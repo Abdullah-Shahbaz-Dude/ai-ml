@@ -1,5 +1,15 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
+import {
+  questionPartId,
+  type ExerciseQuestion,
+} from "@/app/academy/components/exerciseQuestions";
+
+export type { ExerciseQuestion, ExerciseQuestionPart } from "@/app/academy/components/exerciseQuestions";
+export { questionPartId } from "@/app/academy/components/exerciseQuestions";
 
 function romanToInt(raw: string): number | null {
   const s = String(raw ?? "")
@@ -29,17 +39,6 @@ function romanToInt(raw: string): number | null {
   return total > 0 ? total : null;
 }
 
-export type ExerciseQuestionPart = {
-  label: string;
-  text: string;
-};
-
-export type ExerciseQuestion = {
-  number: number;
-  statement: string;
-  parts?: ExerciseQuestionPart[];
-};
-
 type Props = {
   grade: string;
   subject: string;
@@ -55,17 +54,25 @@ export default function ExerciseQuestionList({
   lesson,
   questions,
 }: Props) {
+  const [activePartId, setActivePartId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      const id = window.location.hash.replace(/^#/, "");
+      setActivePartId(id || null);
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   return (
     <div className="not-prose">
-      <div className="rounded-2xl border border-slate-200 bg-white shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
-        <div className="border-b border-slate-200 px-6 py-4">
-          <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-500">
-            Questions
-          </h2>
-        </div>
+      <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-500">
+        Questions
+      </h2>
 
-        <ol className="divide-y divide-slate-200">
-          {questions.map((q) => {
+      <ol className="mt-3 divide-y divide-slate-200">
+        {questions.map((q) => {
             const questionHref = `/academy/${grade}/${subject}/${module}/${lesson}/q${q.number}`;
             const theoryHref = `${questionHref}/theory`;
             const parts = q.parts ?? [];
@@ -90,7 +97,7 @@ export default function ExerciseQuestionList({
               <li
                 key={q.number}
                 id={`question-${q.number}`}
-                className="px-6 py-5 scroll-mt-16"
+                className="scroll-mt-16 py-5 first:pt-0"
               >
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="min-w-0">
@@ -117,11 +124,18 @@ export default function ExerciseQuestionList({
                               ? `p${roman}`
                               : `p${encodeURIComponent(labelRaw)}`;
 
+                          const partId = questionPartId(q.number, labelRaw);
+
                           return (
                             <Link
                               key={p.label}
-                              href={`${questionHref}/${partSeg}`}
-                              className="flex items-baseline gap-2 rounded-lg px-2 py-1 -mx-2 no-underline hover:no-underline hover:bg-indigo-50/50"
+                              id={partId}
+                              href={questionHref}
+                              className={
+                                activePartId === partId
+                                  ? "flex scroll-mt-24 items-baseline gap-2 rounded-lg px-2 py-1 -mx-2 no-underline hover:no-underline bg-indigo-50 ring-1 ring-indigo-200"
+                                  : "flex scroll-mt-24 items-baseline gap-2 rounded-lg px-2 py-1 -mx-2 no-underline hover:no-underline hover:bg-indigo-50/50"
+                              }
                               aria-label={`Open Question ${q.number} part ${p.label} solution`}
                             >
                               <span className="w-10 shrink-0 font-semibold text-slate-500">
@@ -157,8 +171,7 @@ export default function ExerciseQuestionList({
               </li>
             );
           })}
-        </ol>
-      </div>
+      </ol>
     </div>
   );
 }

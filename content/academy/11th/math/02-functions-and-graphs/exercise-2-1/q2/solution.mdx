@@ -1,0 +1,95 @@
+---
+title: "Exercise 2.1 — Question 2 (Solution)"
+description: "Compute and simplify the difference quotient."
+---
+
+## Solution
+
+We simplify:
+
+$$
+\frac{f(a+h)-f(a)}{h}
+$$
+
+---
+
+### (i) $f(x)=4x+7$
+
+$$
+\begin{aligned}
+ f(a+h)&=4(a+h)+7=4a+4h+7\\
+ f(a)&=4a+7
+\end{aligned}
+$$
+
+$$
+\frac{f(a+h)-f(a)}{h}=\frac{(4a+4h+7)-(4a+7)}{h}=\frac{4h}{h}=4
+$$
+
+$$
+\boxed{4}
+$$
+
+---
+
+### (ii) $f(x)=\sin x$
+
+$$
+\frac{f(a+h)-f(a)}{h}=\frac{\sin(a+h)-\sin a}{h}
+$$
+
+Using $\sin u-\sin v=2\cos\left(\frac{u+v}{2}\right)\sin\left(\frac{u-v}{2}\right)$:
+
+$$
+\sin(a+h)-\sin a=2\cos\left(a+\frac{h}{2}\right)\sin\left(\frac{h}{2}\right)
+$$
+
+So:
+
+$$
+\frac{\sin(a+h)-\sin a}{h}=\cos\left(a+\frac{h}{2}\right)\cdot\frac{\sin(h/2)}{h/2}
+$$
+
+$$
+\boxed{\cos\left(a+\frac{h}{2}\right)\cdot\frac{\sin(h/2)}{h/2}}
+$$
+
+---
+
+### (iii) $f(x)=x^2+x^2-1=2x^2-1$
+
+$$
+\begin{aligned}
+ f(a+h)&=2(a+h)^2-1=2(a^2+2ah+h^2)-1\\
+ &=2a^2+4ah+2h^2-1\\
+ f(a)&=2a^2-1
+\end{aligned}
+$$
+
+$$
+\frac{f(a+h)-f(a)}{h}=\frac{(2a^2+4ah+2h^2-1)-(2a^2-1)}{h}=\frac{4ah+2h^2}{h}=4a+2h
+$$
+
+$$
+\boxed{4a+2h}
+$$
+
+---
+
+### (iv) $f(x)=\tan x$
+
+$$
+\frac{f(a+h)-f(a)}{h}=\frac{\tan(a+h)-\tan a}{h}
+$$
+
+Using $\tan\alpha-\tan\beta=\dfrac{\sin(\alpha-\beta)}{\cos\alpha\cos\beta}$:
+
+$$
+\tan(a+h)-\tan a=\frac{\sin h}{\cos(a+h)\cos a}
+$$
+
+So:
+
+$$
+\boxed{\frac{\tan(a+h)-\tan a}{h}=\frac{\sin h}{h\cos(a+h)\cos a}}
+$$

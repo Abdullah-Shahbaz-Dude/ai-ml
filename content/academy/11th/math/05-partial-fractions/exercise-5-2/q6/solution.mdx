@@ -1,0 +1,35 @@
+---
+title: "Exercise 5.2 — Question 6 (Solution)"
+description: "Resolve into partial fractions."
+---
+
+## Solution
+
+$$
+\frac{6x^4+40x^2}{(4-x^2)(x^2+4)^2}
+$$
+
+Note $4-x^2=-(x^2-4)=-(x-2)(x+2)$. So:
+
+$$
+\frac{6x^4+40x^2}{(4-x^2)(x^2+4)^2}=-\frac{6x^4+40x^2}{(x-2)(x+2)(x^2+4)^2}
+$$
+
+Let:
+
+$$
+-\frac{6x^4+40x^2}{(x-2)(x+2)(x^2+4)^2}
+=\frac{A}{x-2}+\frac{B}{x+2}+\frac{Cx+D}{x^2+4}+\frac{Ex+F}{(x^2+4)^2}
+$$
+
+Solving gives:
+
+$$
+A=-1,\quad B=1,\quad C=0,\quad D=-2,\quad E=0,\quad F=-8
+$$
+
+Hence:
+
+$$
+\boxed{\frac{6x^4+40x^2}{(4-x^2)(x^2+4)^2}=-\frac{1}{x-2}+\frac{1}{x+2}-\frac{2}{x^2+4}-\frac{8}{(x^2+4)^2}}
+$$

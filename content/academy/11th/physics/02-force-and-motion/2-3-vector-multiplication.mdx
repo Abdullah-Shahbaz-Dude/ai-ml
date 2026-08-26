@@ -1,0 +1,155 @@
+---
+title: "Vector Multiplication"
+description: "Scalar (dot) and vector (cross) products, their properties, torque and magnetic force."
+order: 203
+---
+
+## 2.3 Vector Multiplication
+
+There are two types of vector multiplications. The product of these two types are known as scalar product and vector product.
+
+If the product of two vectors results in a scalar quantity, it is called scalar product while if the product of two vectors results in a vector quantity, it is called vector product.
+
+### Scalar (Dot) Product
+
+The scalar product of two vectors $\mathbf{A}$ and $\mathbf{B}$ is written as $\mathbf{A}\cdot\mathbf{B}$ and is defined as:
+
+$$
+\mathbf{A}\cdot\mathbf{B} = AB\cos\theta \quad \ldots (2.6)
+$$
+
+where $A$ and $B$ are the magnitudes of vectors $\mathbf{A}$ and $\mathbf{B}$ and $\theta$ is the angle between them.
+
+For physical interpretation of dot product of two vectors $\mathbf{A}$ and $\mathbf{B}$, these are first brought to a common origin (Fig.2.2-a) then,
+
+$$
+\mathbf{A}\cdot\mathbf{B} = A(\text{projection of }\mathbf{B}\text{ on }\mathbf{A})
+$$
+
+or
+
+$$
+\mathbf{A}\cdot\mathbf{B} = A(\text{magnitude of component of }\mathbf{B}\text{ in the direction of }\mathbf{A}),\ \text{Fig.2.2(b)}
+$$
+
+$$
+= A(B\cos\theta) = AB\cos\theta
+$$
+
+**Similarly**
+
+$$
+\mathbf{B}\cdot\mathbf{A} = B(A\cos\theta) = BA\cos\theta
+$$
+
+This type of product when we consider the work done by a force $\mathbf{F}$ whose point of application moves a distance $d$ in a direction making an angle $\theta$ with the line of action of $F$, as shown in Fig.2.3.
+
+Work done = (Effective component of force in the direction of motion) $\times$ Distance moved
+
+$$
+= (F\cos\theta)\,d = Fd\cos\theta
+$$
+
+**Using vector notation:**
+
+$$
+\mathbf{F}\cdot\mathbf{d} = Fd\cos\theta = \text{Work done}
+$$
+
+#### Characteristics of Scalar Product
+
+1. Since $\mathbf{A}\cdot\mathbf{B} = AB\cos\theta$ and $\mathbf{B}\cdot\mathbf{A} = BA\cos\theta = AB\cos\theta$, hence, $\mathbf{A}\cdot\mathbf{B} = \mathbf{B}\cdot\mathbf{A}$. The order of multiplication is irrelevant. In other words, scalar product is commutative.
+
+2. The scalar product of two mutually perpendicular vectors ($\theta = 90^{\circ}$) is zero.
+
+$$
+\mathbf{A}\cdot\mathbf{B} = AB\cos 90^{\circ} = 0
+$$
+
+3. The scalar product of two parallel vectors is equal to the product of their magnitudes. Thus, for parallel vectors ($\theta = 0^{\circ}$):
+
+$$
+\mathbf{A}\cdot\mathbf{B} = AB\cos 0^{\circ} = AB
+$$
+
+For antiparallel vectors ($\theta = 180^{\circ}$):
+
+$$
+\mathbf{A}\cdot\mathbf{B} = AB\cos 180^{\circ} = -AB
+$$
+
+4. The self product of a vector $\mathbf{A}$ is equal to square of its magnitude.
+
+$$
+\mathbf{A}\cdot\mathbf{A} = AA\cos 0^{\circ} = A^{2}
+$$
+
+5. Scalar product of two vectors $\mathbf{A}$ and $\mathbf{B}$ in terms of their rectangular components:
+
+$$
+\mathbf{A}\cdot\mathbf{B} = A_{x}B_{x} + A_{y}B_{y} + A_{z}B_{z} \quad \ldots (2.7)
+$$
+
+Equation (2.6) can be used to find the angle between two vectors. Since,
+
+$$
+\mathbf{A}\cdot\mathbf{B} = AB\cos\theta = A_{x}B_{x} + A_{y}B_{y} + A_{z}B_{z}
+$$
+
+Therefore
+
+$$
+\cos\theta = \frac{A_{x}B_{x} + A_{y}B_{y} + A_{z}B_{z}}{AB} \quad \ldots (2.8)
+$$
+
+### Vector (Cross) Product
+
+The vector product of two vectors $\mathbf{A}$ and $\mathbf{B}$, is a vector which is defined as:
+
+$$
+\mathbf{A}\times\mathbf{B} = AB\sin\theta\,\hat{n} \quad \ldots (2.9)
+$$
+
+where $\hat{n}$ is a unit vector perpendicular to the plane containing $\mathbf{A}$ and $\mathbf{B}$ as shown in Fig. 2.4 (a). Its direction can be determined by right hand rule. For that purpose, place together the tail of vectors $\mathbf{A}$ and $\mathbf{B}$ to define the plane of vectors $\mathbf{A}$ and $\mathbf{B}$. The direction of the product vector is perpendicular to this plane. Rotate the First vector $\mathbf{A}$ into $\mathbf{B}$ through the smaller of the two possible angles and curl the fingers of the right hand in the direction of rotation, keeping the thumb erect. The direction of the product vector will be along the erect thumb, as shown in the Fig 2.4 (b). Because of this direction rule, $\mathbf{B}\times\mathbf{A}$ is a vector opposite in sign to $\mathbf{A}\times\mathbf{B}$ (Fig. 2.4-c). Hence,
+
+$$
+\mathbf{A}\times\mathbf{B} = -\mathbf{B}\times\mathbf{A} \quad \ldots (2.10)
+$$
+
+#### Characteristics of Cross Product
+
+1. Since $\mathbf{A}\times\mathbf{B}$ is not the same as $\mathbf{B}\times\mathbf{A}$, the cross product is non commutative. So,
+
+$$
+\mathbf{A}\times\mathbf{B} \neq \mathbf{B}\times\mathbf{A}
+$$
+
+2. The cross product of two perpendicular vectors ($\theta = 90^{\circ}$) has maximum magnitude.
+
+$$
+\mathbf{A}\times\mathbf{B} = AB\sin 90^{\circ}\,\hat{n} = AB\,\hat{n}
+$$
+
+3. The cross product of two parallel or anti-parallel vectors is a null vector, because for such vectors $\theta = 0^{\circ}$ or $180^{\circ}$. Hence,
+
+$$
+\mathbf{A}\times\mathbf{B} = AB\sin 0^{\circ}\,\hat{n} = 0 \quad \text{or} \quad \mathbf{A}\times\mathbf{B} = AB\sin 180^{\circ}\,\hat{n} = 0
+$$
+
+As a consequence $\mathbf{A}\times\mathbf{A} = 0$ ($\theta = 0^{\circ}$)
+
+4. The magnitude of $\mathbf{A}\times\mathbf{B}$ is equal to the area of the parallelogram formed with $\mathbf{A}$ and $\mathbf{B}$ as two adjacent sides (Fig.2.4-d).
+
+#### Examples of Vector Product
+
+i. When a force $\mathbf{F}$ is applied on a rigid body at a point whose position vector is $\mathbf{r}$ from any point on the axis about which the body rotates, then the turning effect of the force called the torque $\boldsymbol{\tau}$ is given by the vector product of $\mathbf{r}$ and $\mathbf{F}$:
+
+$$
+\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F}
+$$
+
+ii. The force $\mathbf{F}$ on a particle of charge $q$ and velocity $\mathbf{v}$ in a magnetic field of strength $\mathbf{B}$ is given by vector product of $\mathbf{v}$ and $\mathbf{B}$:
+
+$$
+\mathbf{F} = q(\mathbf{v}\times\mathbf{B})
+$$

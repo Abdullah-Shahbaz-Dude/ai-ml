@@ -1,0 +1,64 @@
+---
+title: "Exercise 4.1 — Question 6 (Solution)"
+description: "Solve for X in a matrix polynomial equation."
+---
+
+## Solution
+
+Given:
+
+$$
+A^2-5A+4I-X=0,\qquad
+A=\begin{bmatrix}2&0&1\\2&1&3\\1&-1&0\end{bmatrix}
+$$
+
+Rearrange:
+
+$$
+X=A^2-5A+4I
+$$
+
+---
+
+### Step 1: Compute $A^2$
+
+$$
+A^2=A\cdot A=
+\begin{bmatrix}2&0&1\\2&1&3\\1&-1&0\end{bmatrix}
+\begin{bmatrix}2&0&1\\2&1&3\\1&-1&0\end{bmatrix}
+=
+\begin{bmatrix}5&-1&2\\9&-2&5\\0&-1&-2\end{bmatrix}
+$$
+
+### Step 2: Compute $-5A$
+
+$$
+-5A=
+\begin{bmatrix}-10&0&-5\\-10&-5&-15\\-5&5&0\end{bmatrix}
+$$
+
+### Step 3: Compute $4I$
+
+$$
+4I=\begin{bmatrix}4&0&0\\0&4&0\\0&0&4\end{bmatrix}
+$$
+
+### Step 4: Add to get $X$
+
+$$
+\begin{aligned}
+X&=A^2-5A+4I\\
+&=
+\begin{bmatrix}5&-1&2\\9&-2&5\\0&-1&-2\end{bmatrix}
++
+\begin{bmatrix}-10&0&-5\\-10&-5&-15\\-5&5&0\end{bmatrix}
++
+\begin{bmatrix}4&0&0\\0&4&0\\0&0&4\end{bmatrix}\\
+&=
+\begin{bmatrix}-1&-1&-3\\-1&-3&-10\\-5&4&2\end{bmatrix}
+\end{aligned}
+$$
+
+$$
+\boxed{X=\begin{bmatrix}-1&-1&-3\\-1&-3&-10\\-5&4&2\end{bmatrix}}
+$$
