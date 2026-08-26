@@ -1,13 +1,195 @@
 ---
 title: "Projectile Motion"
-description: "Coming soon."
+description: "Two-dimensional motion under gravity: height, time of flight, range, and Example 2.6."
 order: 206
 ---
 
 ## 2.6 Projectile Motion
 
+Uptill now we have been studying the motion of a particle along a straight line i.e., motion in one dimension. Now we consider the motion of a ball, when it is thrown horizontally from certain height. It is observed that the ball travels forward as well as falls downward, until it strikes something such as ground. Suppose that the ball leaves the hand of the thrower at point $A$ (Fig 2.8-a) and that its velocity at that instant is completely horizontal. Let this velocity be $v_{x}$. According to Newton's first law of motion, there will be no acceleration in horizontal direction, unless a horizontally directed force acts on the ball. Ignoring the air friction, only force acting on the ball during flight is the force of gravity. There is no horizontal force acting on it. So, its horizontal velocity will remain unchanged and will be $v_{x}$, until the ball hits the ground. The horizontal motion of ball is simple. The ball moves with constant horizontal velocity component. Hence, horizontal distance $x$ is given by
+
+$$
+x = v_{x}t \quad \ldots (2.17)
+$$
+
+The vertical motion of the ball is also not complicated. It will accelerate downward under the force of gravity and hence $a = g$. This vertical motion is the same as for a freely falling body. Since initial vertical velocity is zero, hence, vertical distance $y$, using Eq. 2.14 is given by
+
+$$
+y = \tfrac{1}{2}gt^{2}
+$$
+
+It is not necessary that an object should be thrown with some initial velocity in the horizontal direction. A football kicked off by a player; a ball thrown by a cricketer and a missile fired from a launching pad, all projected at some angles with the horizontal, are called projectiles.
+
+**Projectile motion is two dimensional motion under constant acceleration due to gravity.**
+
+In such cases, the motion of a projectile can be studied easily by resolving it into horizontal and vertical components which are independent of each other. Suppose that a projectile is fired in a direction angle $\theta$ with the horizontal by velocity $v_{i}$, as shown in Fig.2.8(b). Let components of velocity $v_{x}$ along the horizontal and vertical directions be $v_{i}\cos\theta$ and $v_{i}\sin\theta$, respectively. The horizontal acceleration is $a_{x} = 0$ because we have neglected air resistance and no other force is acting along this direction, whereas the vertical acceleration is $a_{y} = g$. Hence, the horizontal component $v_{x}$ remains constant and at any time $t$, we have
+
+$$
+v_{x} = v_{i}\cos\theta \quad \ldots (2.18)
+$$
+
+Now we consider the vertical motion. The initial vertical component of the velocity is $v_{i}\sin\theta$ in the upward direction.
+
+The vertical component $v_{y}$ at any instant $t$ can be determined by considering the upward motion of projectile as free fall motion ($a_{y} = -g$). Using 1st equation of motion:
+
+$$
+v_{y} = v_{i}\sin\theta - gt \quad \ldots (2.19)
+$$
+
+The magnitude of velocity at any instant is:
+
+$$
+v = \sqrt{v_{x}^{2} + v_{y}^{2}} \quad \ldots (2.20)
+$$
+
+The angle $\phi$ which this resultant velocity makes with the horizontal can be found from
+
+$$
+\tan\phi = \frac{v_{y}}{v_{x}} \quad \ldots (2.21)
+$$
+
+In projectile motion one may wish to determine the height to which the projectile rises, the time of flight and horizontal range. These are described below.
+
 ### Height of the Projectile
+
+In order to determine the maximum height the projectile attains, we use the equation of motion:
+
+$$
+2aS = v_{r}^{2} - v_{i}^{2}
+$$
+
+As body moves upward, $a = -g$, the initial vertical velocity $v_{i} = v_{i}\sin\theta$ and final velocity $v_{r} = 0$, because the body comes to rest after reaching the highest point. Since $S =$ height $= h$
+
+$$
+-2gh = 0 - v_{i}^{2}\sin^{2}\theta
+$$
+
+or
+
+$$
+h = \frac{v_{i}^{2}\sin^{2}\theta}{2g} \quad \ldots (2.22)
+$$
+
+The height of projectile will be reduced in presence of air resistance. In the presence of air resistance, the upward velocity of the projectile will decrease and hence its height will also decrease during time $t$.
 
 ### Time of Flight
 
+The time taken by body to cover the distance from the place of its projection to the place where it hits the ground is called the time of flight.
+
+This can be obtained by taking $S = h = 0$, because body goes up and comes back to the same level, thus covering no vertical distance. If the body is projecting with velocity $v_{i}$, making angle $\theta$ with the horizontal, then its vertical component will be $v_{i}\sin\theta$. Hence, the equation of motion is:
+
+$$
+S = v_{i}t + \tfrac{1}{2}gt^{2}
+$$
+
+$$
+0 = v_{i}\sin\theta\, t - \tfrac{1}{2}gt^{2}
+$$
+
+$$
+t = \frac{2v_{i}\sin\theta}{g} \quad \ldots (2.23)
+$$
+
+where $t$ is the time of flight of the projectile when it is projected from the ground.
+
 ### Range of the Projectile
+
+Maximum distance which a projectile covers in the horizontal direction is called the range of the projectile.
+
+To determine the range $R$ of the projectile, we multiply the horizontal component of the velocity of projection with total time taken by the body to hit the ground after leaving the point of projection. Thus,
+
+$$
+R = v_{x} \times t
+$$
+
+or
+
+$$
+R = v_{i}\cos\theta \times \frac{2v_{i}\sin\theta}{g}
+$$
+
+or
+
+$$
+R = \left(\frac{v_{i}^{2}}{g}\right) \cdot 2\sin\theta\cos\theta
+$$
+
+As $2\sin\theta\cos\theta = \sin 2\theta$, thus, the range of the projectile depends upon the velocity of projection and the angle of projection.
+
+Therefore
+
+$$
+R = \left(\frac{v_{i}^{2}}{g}\right)\sin 2\theta \quad \ldots (2.24)
+$$
+
+For maximum range $R$, the factor $\sin 2\theta = 1$, so
+
+$$
+2\theta = \sin^{-1}(1) \quad \text{or} \quad 2\theta = 90^{\circ} \quad \text{or} \quad \theta = 45^{\circ}
+$$
+
+Air resistance will slow down projectile forward motion, reducing its velocity $v$. The reduction in $v$ will result in a decrease in the range of projectile.
+
+Furthermore, air resistance is not constant throughout the flight of the object. As the object slows down, the air resistance experienced by it also decreases. This means that the object retards more slowly and accelerates more slowly as it falls down. This results in a trajectory that is not perfectly parabolic but is skewed, with steeper descent than ascent.
+
+**Do you know?**
+
+> For an angle less than $45^{\circ}$, the height reached by the projectile and the range both will be less. When the angle of projection is larger than $45^{\circ}$, the height attained will be more but the ranges are again less.
+
+### Example 2.6
+
+A ball is thrown with a speed of $30\,\mathrm{m\,s^{-1}}$ in a direction $30^{\circ}$ above the horizon. Determine the height to which it rises, the time of flight and the horizontal range.
+
+**Solution**
+
+Initially
+
+$$
+v_{x} = v_{i}\cos\theta = 30\,\mathrm{m\,s^{-1}} \times \cos 30^{\circ} = 25.98\,\mathrm{m\,s^{-1}}
+$$
+
+$$
+v_{y} = v_{i}\sin\theta = 30\,\mathrm{m\,s^{-1}} \times \sin 30^{\circ} = 15\,\mathrm{m\,s^{-1}}
+$$
+
+As the time of flight, is
+
+$$
+t = \frac{2v_{i}\sin\theta}{g}
+$$
+
+$$
+= \frac{(2 \times 30\,\mathrm{m\,s^{-1}} \times 0.5)}{9.8\,\mathrm{m\,s^{-2}}}
+$$
+
+$$
+= \frac{(2 \times 15\,\mathrm{m\,s^{-1}})}{9.8\,\mathrm{m\,s^{-2}}} = 3.1\,\mathrm{s}
+$$
+
+So
+
+$$
+h = \frac{v_{i}^{2}\sin^{2}\theta}{2g}
+$$
+
+$$
+= \frac{(30\,\mathrm{m\,s^{-1}})^{2}(0.5)^{2}}{19.6\,\mathrm{m\,s^{-2}}}
+$$
+
+$$
+= 11.5\,\mathrm{m}
+$$
+
+So
+
+$$
+R = \left(\frac{v_{i}^{2}}{g}\right)\sin 2\theta = \left(\frac{v_{i}^{2}}{g}\right)\sin 60^{\circ}
+$$
+
+$$
+R = \frac{(30\,\mathrm{m\,s^{-1}})^{2} \times 0.866}{9.8\,\mathrm{m\,s^{-2}}}
+$$
+
+$$
+= 79.53\,\mathrm{m}
+$$

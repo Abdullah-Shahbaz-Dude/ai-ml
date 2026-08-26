@@ -1,17 +1,135 @@
 ---
 title: "Elastic and Inelastic Collisions"
-description: "Coming soon."
+description: "Elastic vs inelastic collisions, one-dimensional elastic cases, and Example 2.9."
 order: 208
 ---
 
 ## 2.8 Elastic and Inelastic Collisions
 
+When a tennis ball is dropped on the floor vertically, it may not rebound to its initial height. It is because, a portion of K.E. is lost, partly due to friction as the molecules in the ball move past one another when the ball distorts and partly due to its change into heat and sound energies. Similar is the case when two tennis balls collide with certain velocities, their final kinetic energy may be less than the total initial kinetic energy.
+
+A collision in which the K.E. of the system is not conserved, is called **inelastic collision**.
+
+Under certain special conditions, no kinetic energy is lost in the collision or impact on hitting the floor. Such type of collision is said to be **elastic collision**.
+
+For example, when a hard ball is dropped onto a marble floor, it rebounds to very nearly the initial height. It loses negligible amount of energy in the collision with the floor. It is to be noted that momentum and total energy are conserved in all types of collisions. However, the K.E. is conserved only if it is an elastic collision.
+
 ### Elastic Collisions in One Dimension
+
+Consider two smooth, non-rotating balls of masses $m_{1}$ and $m_{2}$ moving initially with velocities $v_{1}$ and $v_{2}$ respectively, in the same direction. They collide and after collision, they move along the same straight line without rotation. Let their velocities after the collision be $v_{1}'$ and $v_{2}'$ respectively, as shown in Fig.(2.10).
+
+We take the positive direction of the velocity and momentum to the right. By applying the law of conservation of momentum we have
+
+$$
+(m_{1}v_{1} + m_{2}v_{2}) = (m_{1}v_{1}' + m_{2}v_{2}')
+$$
+
+$$
+m_{1}(v_{1} - v_{1}') = m_{2}(v_{2} - v_{2}') \quad \ldots (2.29)
+$$
+
+As the collision is elastic, so the K.E. is conserved. From the conservation of K.E., we have
+
+$$
+\tfrac{1}{2}m_{1}v_{1}^{2} + \tfrac{1}{2}m_{2}v_{2}^{2} = \tfrac{1}{2}m_{1}v_{1}'^{2} + \tfrac{1}{2}m_{2}v_{2}'^{2}
+$$
+
+or
+
+$$
+m_{1}(v_{1}^{2} - v_{1}'^{2}) = m_{2}(v_{2}^{2} - v_{2}'^{2})
+$$
+
+or
+
+$$
+m_{1}(v_{1} + v_{1}')(v_{1} - v_{1}') = m_{2}(v_{2} + v_{2}')(v_{2} - v_{2}') \quad \ldots (2.30)
+$$
+
+Dividing Eq. (2.29) by (2.30)
+
+$$
+(v_{1} + v_{1}') = (v_{2} + v_{2}') \quad \ldots (2.31)
+$$
+
+or
+
+$$
+(v_{1} - v_{2}) = (v_{2}' - v_{1}') = -(v_{1}' - v_{2}')
+$$
+
+We note that, before collision $(v_{1} - v_{2})$ is the velocity of first ball relative to the second ball. Similarly $(v_{1}' - v_{2}')$ is the velocity of the first ball relative to the second ball after collision. It means that relative velocities before and after the collision has the same magnitude but are reversed after the collision. In other words, the magnitude of relative velocity of approach is equal to the magnitude of relative velocity of separation.
+
+In equations (2.29) and (2.30) $m_{1}$, $m_{2}$, $v_{1}$, $v_{2}$ and $v_{2}'$ are known quantities. We solve these equations to find the values of $v_{1}'$ and $v_{2}'$ which are unknown. The results are
+
+$$
+v_{1}' = \left[\frac{m_{1} - m_{2}}{m_{1} + m_{2}}\right]v_{1} + \left[\frac{2m_{2}}{m_{1} + m_{2}}\right]v_{2} \quad \ldots (2.32)
+$$
+
+$$
+v_{2}' = \left[\frac{2m_{1}}{m_{1} + m_{2}}\right]v_{1} + \left[\frac{m_{2} - m_{1}}{m_{1} + m_{2}}\right]v_{2} \quad \ldots (2.33)
+$$
+
+There are some cases of special interest, which are discussed below:
 
 #### (I) When m₁ = m₂
 
+From Eq. (2.32) and (2.33), we find that
+
+$$
+v_{1}' = v_{2} \quad \text{and} \quad v_{2}' = v_{1}
+$$
+
+(as shown in Fig. 2.11)
+
 #### (II) When m₁ = m₂ and v₂ = 0
+
+In this case, the mass $m_{2}$ be at rest, and $v_{2} = 0$, then Eqs. (2.32) and (2.33) give
+
+$$
+v_{1}' = 0 ;\quad v_{2}' = v_{1}
+$$
+
+When $m_{1} = m_{2}$ then ball of mass $m_{1}$ after collision will come to a stop and $m_{2}$ will take off with the velocity that $m_{1}$ originally had, as shown in Fig.(2.12). Thus when a billiard ball $m_{1}$ moving on a table collides with exactly similar ball $m_{2}$ at rest, the ball $m_{1}$ stops while $m_{2}$ begins to move with the same velocity, with which $m_{1}$ was moving initially.
 
 #### (III) When a light body collides with a massive body at rest
 
+In this case initial velocity $v_{2} = 0$ and $m_{2} \gg m_{1}$. Under these conditions $m_{1}$ can be neglected as compared to $m_{2}$. From Eq. (2.33) and (2.32), we have $v_{1}' = -v_{1}$ and $v_{2}' = 0$.
+
+The result is shown in Fig. (2.13). This means that $m_{1}$ will bounce back with the same velocity while $m_{2}$ will remain stationary. This fact is used by the squash player.
+
 #### (IV) When a massive body collides with light stationary body
+
+In this case, $m_{1} \gg m_{2}$ and $v_{2} = 0$, so $m_{2}$ can be neglected in Eq. (2.32) and (2.33). This gives $v_{1}' \approx v_{1}$ and $v_{2}' \approx 2v_{1}$. Thus, after the collision, there is practically no change in the velocity of massive body, but the lighter one bounces off in the forward direction with approximately twice the velocity of the incident body, as shown in Fig. (2.14).
+
+### Example 2.9
+
+A $70\,\mathrm{g}$ ball collides with another ball of mass $140\,\mathrm{g}$. The initial velocity of the first ball is $9\,\mathrm{m\,s^{-1}}$ to the right while the second ball is at rest. If the collision were perfectly elastic. What would be the velocity of the two balls after the collision?
+
+**Solution**
+
+$m_{1} = 70\,\mathrm{g}$, $v_{1} = 9\,\mathrm{m\,s^{-1}}$, $v_{2} = 0$
+
+$m_{2} = 140\,\mathrm{g}$, $v_{1}' = ?$, $v_{2}' = ?$
+
+We know that:
+
+$$
+v_{1}' = \left[\frac{m_{1} - m_{2}}{m_{1} + m_{2}}\right]v_{1}
+$$
+
+$$
+= \left[\frac{70\,\mathrm{g} - 140\,\mathrm{g}}{70\,\mathrm{g} + 140\,\mathrm{g}}\right] \times 9\,\mathrm{m\,s^{-1}} = -3\,\mathrm{m\,s^{-1}}
+$$
+
+$$
+v_{2}' = \left[\frac{2m_{1}}{m_{1} + m_{2}}\right]v_{1}
+$$
+
+$$
+= \left[\frac{(2 \times 70\,\mathrm{g})}{70\,\mathrm{g} + 140\,\mathrm{g}}\right] \times 9\,\mathrm{m\,s^{-1}}
+$$
+
+$$
+= 6\,\mathrm{m\,s^{-1}}
+$$
