@@ -1,0 +1,193 @@
+---
+title: "Basic Statistical Concepts"
+description: "Mean, median, mode, variance, standard deviation, and probability."
+order: 501
+---
+
+## 5.1 Basic Statistical Concepts
+
+Statistics is a branch of mathematics that helps us understand and analyze data. By using statistics, we can summarize large sets of information in a simple way, making it easier to draw conclusions. By using statistics large sets of information can be summarized in simple way making it easier to analyze and draw conclusions.
+
+### 5.1.1 Measures of Central Tendency
+
+Measures of central tendency help us identify the "center" or typical value in a dataset. There are three main measures of central tendency: mean, median, and mode. These measures give us a sense of the average or most common values of a dataset.
+
+**Mean**
+
+The mean is the average of all the numbers in a dataset. To calculate the mean, we add all the numbers together and then divide the sum by the total number of values.
+
+**Example:** Imagine $5$ students scored $50$, $60$, $70$, $80$, and $90$ in a test. The mean score is calculated by adding all the scores and then dividing by the number of students:
+
+$$
+\text{Mean} = \frac{50 + 60 + 70 + 80 + 90}{5} = 70
+$$
+
+**Median**
+
+The median is the middle value in a dataset when the numbers are arranged in order. If there is an odd number of values, the median is the exact middle number. If there is an even number of values, the median is the average of the two middle numbers.
+
+**Example:** Using the same test scores: $50$, $60$, $70$, $80$, and $90$. When we arrange these scores in ascending order (which they already are), the middle value is $70$. Therefore, the median score is $70$.
+
+**Example with Even Number of values:** If the scores were $50$, $60$, $70$, and $80$, we would take the average of the two middle scores ($60$ and $70$):
+
+$$
+\text{Median} = \frac{(60 + 70)}{2} = 65 \text{, so the median is } 65.
+$$
+
+The median helps us understand the middle point of the data.
+
+**Mode**
+
+The mode is the number that appears most often in a data set. There can be more than one mode if multiple numbers appear with the same highest frequency. The mode helps us identify the most frequent or common value in the data.
+
+**Example:** If $5$ students scored $50$, $60$, $70$, $70$, and $90$, the number $70$ appears twice, while all other numbers appear only once. Therefore, the mode is $70$.
+
+**Example with Multiple Modes:** If the scores were $50$, $60$, $70$, $70$, $60$, and $90$, both $60$ and $70$ appear twice. So, there are two modes: $60$ and $70$.
+
+### 5.1.2 Measures of Dispersion
+
+Measures of dispersion tell us how spread out or scattered the data is. Two common measures of dispersion are variance and standard deviation. These help us understand whether the data points are close to the average (mean) or spread far from it.
+
+#### 5.1.2.1 Variance
+
+The variance shows how much the numbers in a data set differ from the mean. A higher variance means that the numbers are more spread out, while a lower variance means that the numbers are closer to the mean. To calculate variance, we use the following mathematical formula:
+
+$$
+\text{Variance } (\sigma^{2}) = \frac{1}{N} \sum_{i=1}^{N} (x_{i} - \mu)^{2}
+$$
+
+Where: $x_{i}$ represents each individual value in the data set, $\mu$ is the mean of the data set, and $N$ is the total number of values in the data set.
+
+**Example:** For the following two classes find out which class is more spread out by calculating their variance?
+
+- Class A: $50$, $52$, $55$, $57$, $60$
+- Class B: $30$, $45$, $55$, $75$, $90$
+
+**Steps involved in variance calculations:**
+
+**Step 1: Variance for Class A**
+
+Given Scores = $50$, $52$, $55$, $57$, $60$
+
+**Step 1.1: Compute the Mean ($\mu$)**
+
+$$
+\mu = \frac{50 + 52 + 55 + 57 + 60}{5} = \frac{274}{5} = 54.8
+$$
+
+**Step 1.2: Compute Each Squared Deviation $(x_{i} - \mu)^{2}$**
+
+| $x_{i}$ | $x_{i} - \mu$ | $(x_{i} - \mu)^{2}$ |
+|---|---|---|
+| $50$ | $50 - 54.8 = -4.8$ | $23.04$ |
+| $52$ | $52 - 54.8 = -2.8$ | $7.84$ |
+| $55$ | $55 - 54.8 = 0.2$ | $0.04$ |
+| $57$ | $57 - 54.8 = 2.2$ | $4.84$ |
+| $60$ | $60 - 54.8 = 5.2$ | $27.04$ |
+
+**Step 1.3: Compute Variance**
+
+$$
+\text{Variance } (\sigma^{2}) = \frac{23.04 + 7.84 + 0.04 + 4.84 + 27.04}{5}
+$$
+
+$$
+\sigma^{2} = \frac{62.8}{5} = 12.56
+$$
+
+**Step 2: Variance for Class B**
+
+Given Scores: $30$, $45$, $55$, $75$, $90$
+
+$$
+\mu = \frac{30 + 45 + 55 + 75 + 90}{5} = \frac{295}{5} = 59
+$$
+
+| $x_{i}$ | $x_{i} - \mu$ | $(x_{i} - \mu)^{2}$ |
+|---|---|---|
+| $30$ | $30 - 59 = -29$ | $841$ |
+| $45$ | $45 - 59 = -14$ | $196$ |
+| $55$ | $55 - 59 = -4$ | $16$ |
+| $75$ | $75 - 59 = 16$ | $256$ |
+| $90$ | $90 - 59 = 31$ | $961$ |
+
+**Step 2.3: Compute Variance**
+
+$$
+\sigma^{2} = \frac{841 + 196 + 16 + 256 + 961}{5} = \frac{2270}{5} = 454
+$$
+
+- **Variance of Class A:** $12.56$
+- **Variance of Class B:** $454$
+
+This confirms that Class B has a much higher variance, meaning the scores are more spread out compared to Class A.
+
+#### 5.1.2.2 Standard Deviation
+
+It is similar to variance but provides a more practical and interpretable value because it is in the same unit as the original data. The standard deviation tells us how spread out the numbers are in relation to the mean. The standard deviation is simply the square root of the variance. To calculate standard deviation, we use the following mathematical formula.
+
+$$
+\text{Standard Deviation} = \sigma = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (x_{i} - \mu)^{2}}
+$$
+
+Where: $x_{i}$ represents each individual value in the data set, $\mu$ is the mean of the dataset, and $N$ is the total number of values in the data set.
+
+**Calculating Standard Deviation:**
+
+**Class A:**
+
+$$
+\text{Standard Deviation} = \sqrt{12.56} = 3.55
+$$
+
+**Class B:**
+
+$$
+\text{Standard Deviation} = \sqrt{454} = 21.26
+$$
+
+The standard deviation for Class A is approximately $3.55$, while for Class B, it is about $21.26$. This means that Class A's scores are closely packed around the mean, whereas Class B's scores are more widely scattered. The standard deviation helps us easily understand how much variation exists in a dataset.
+
+### 5.1.3 Introduction to Probability
+
+Probability is the study of how likely an event is to happen. It helps us make predictions based on known information.
+
+**Example:** Consider flipping a coin. There are two possible outcomes: heads or tails. Since both outcomes are equally likely, the probability of getting heads is $50\%$ (or $1/2$), and the probability of getting tails is also $50\%$.
+
+We can express this mathematically as:
+
+$$
+\text{Probability} = \frac{\text{Number of favorable outcomes}}{\text{Total number of outcomes}}
+$$
+
+In the case of the coin flip:
+
+- Probability of heads = $1/2$
+- Probability of tails = $1/2$
+
+Probability is not just for coin flips. It is used in many areas, such as predicting the weather, making business decisions, or even predicting outcomes in sports like cricket.
+
+**Tidbits**
+
+> Statistics can help us understand patterns in data, leading to better decision-making in various fields, from healthcare to marketing!
+
+**Class Activity**
+
+**Instructions:** You will analyze a small dataset, calculate measures of central tendency (mean, median, mode), and measures of dispersion (variance and standard deviation).
+
+1. **Collect Data:** Imagine you are surveying your classmates about the number of hours they spend on homework in a week. Gather data from $10$ classmates. Record the number of hours (use reasonable values, e.g., between $0$ to $20$ hours).
+
+2. **Calculate Measures of Central Tendency:**
+   - Mean: Calculate the average number of hours spent on homework.
+   - Median: Determine the middle value when the hours are arranged in order.
+   - Mode: Identify which number appears most frequently in your data.
+
+3. **Calculate Measures of Dispersion:**
+   - Variance: Use the appropriate formula to calculate variance based on your data.
+   - Standard Deviation: Calculate the standard deviation using the variance obtained.
+
+4. **Reflect:** Write a brief reflection ($3$-$4$ sentences) on what these calculations reveal about your classmates' study habits.
+
+**DO YOU KNOW?**
+
+> Statistics is used in many everyday activities, such as predicting weather patterns or analyzing sports performance.

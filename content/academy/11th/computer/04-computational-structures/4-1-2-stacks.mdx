@@ -1,0 +1,43 @@
+---
+title: "Stacks"
+description: "LIFO stacks with push and pop operations."
+order: 40102
+---
+
+## 4.1.2 Stacks
+
+A stack is a simple data structure where you can only add or remove items from one end, known as the "top". Both insertion and deletion of elements occur at this top end. A stack operates on the Last-In, First-Out (LIFO) principle, meaning that the most recently added element is the first one to be removed.
+
+**Figure 4.1: Stack of Books**
+
+- Top of the stack
+- Books stacked one on another
+- Last book placed is the first book removed
+
+### 4.1.2.1 Stack Operations
+
+There are two basic operations in a stack:
+
+- **Push Operation:** Push means adding an item to the top of the stack.
+- **Pop Operation:** Pop means removing the item from the top of the stack.
+
+```python
+# Create an empty stack of books
+stack_of_books = []
+print("Initial stack:", stack_of_books)  # Empty stack
+
+# Add books to the stack (push operation)
+print("\n Adding books to the stack (push operation):")
+stack_of_books.append('Book A')
+print("Stack after pushing 'Book A':", stack_of_books)
+stack_of_books.append('Book B')
+print("Stack after pushing 'Book B':", stack_of_books)
+
+# Remove the top book from the stack (pop operation)
+print("\nDeletion of top book (pop operation):")
+top_book = stack_of_books.pop()
+print("Removed book:", top_book)
+print("Stack after popping the top book:", stack_of_books)
+```
+
+The code creates an empty stack to hold books. It then adds books ("Book A" and "Book B") one by one to the top of the stack. Finally, it removes the top book "Book B" from the stack, showing how the last book added is the first one taken off.
