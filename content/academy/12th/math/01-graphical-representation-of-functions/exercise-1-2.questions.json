@@ -1,0 +1,73 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Which of the following functions are algebraic?",
+      "parts": [
+        { "label": "i", "text": "$f(x) = \\sec x$" },
+        { "label": "ii", "text": "$g(x) = \\dfrac{2x - 3}{x + 1}$" },
+        { "label": "iii", "text": "$h(x) = \\sqrt{x^2 + 2x}$" },
+        { "label": "iv", "text": "$k(x) = \\dfrac{e^x - e^{-x}}{2}$" },
+        { "label": "v", "text": "$r(x) = (x - 1)^3$" }
+      ]
+    },
+    {
+      "number": 2,
+      "statement": "Which of the following functions are transcendental?",
+      "parts": [
+        { "label": "i", "text": "$f(x) = \\dfrac{1}{x}$" },
+        { "label": "ii", "text": "$g(x) = \\cot x$" },
+        { "label": "iii", "text": "$h(x) = e^{2x} + \\sqrt{x^2 + 2x}$" },
+        { "label": "iv", "text": "$k(x) = \\dfrac{e^x + e^{-x}}{2}$" },
+        { "label": "v", "text": "$r(x) = (x - 1)^{-\\frac{3}{2}}$" }
+      ]
+    },
+    {
+      "number": 3,
+      "statement": "Which of the following functions are fundamental transcendental functions?",
+      "parts": [
+        { "label": "i", "text": "$f(x) = e^x + \\cos x$" },
+        { "label": "ii", "text": "$g(x) = \\sin x$" },
+        { "label": "iii", "text": "$h(x) = e^{2x}$" },
+        { "label": "iv", "text": "$k(x) = \\dfrac{e^x - e^{-x}}{2}$" },
+        { "label": "v", "text": "$r(x) = 15^x$" }
+      ]
+    },
+    {
+      "number": 4,
+      "statement": "Which of the following functions are non-fundamental transcendental functions?",
+      "parts": [
+        { "label": "i", "text": "$f(x) = e^{2x}$" },
+        { "label": "ii", "text": "$g(x) = \\cos x$" },
+        { "label": "iii", "text": "$h(x) = 2^x$" },
+        { "label": "iv", "text": "$k(x) = \\cos x^2$" },
+        { "label": "v", "text": "$r(x) = 2^{-x}$" }
+      ]
+    },
+    {
+      "number": 5,
+      "statement": "Discuss domain, range, and graph of the function $f(x) = \\left(\\dfrac{1}{3}\\right)^x$.",
+      "parts": []
+    },
+    {
+      "number": 6,
+      "statement": "Prove the following hyperbolic identities.",
+      "parts": [
+        { "label": "i", "text": "$1 - \\tanh^2 x = \\sech^2 x$" },
+        { "label": "ii", "text": "$\\csch^2 x = \\coth^2 x - 1$" },
+        { "label": "iii", "text": "$\\sinh 2x = 2 \\sinh x \\cosh x$" },
+        { "label": "iv", "text": "$\\cosh 2x = \\cosh^2 x + \\sinh^2 x$" }
+      ]
+    },
+    {
+      "number": 7,
+      "statement": "Prove the following inverse hyperbolic formulae.",
+      "parts": [
+        { "label": "i", "text": "$\\tanh^{-1} x = \\dfrac{1}{2} \\ln\\left(\\dfrac{1 + x}{1 - x}\\right),\\; x \\neq 1$" },
+        { "label": "ii", "text": "$\\coth^{-1} x = \\dfrac{1}{2} \\ln\\left(\\dfrac{1 + x}{1 - x}\\right),\\; x \\neq 1$" },
+        { "label": "iii", "text": "$\\sech^{-1} x = \\ln\\left(\\dfrac{1 + \\sqrt{1 - x^2}}{x}\\right),\\; x \\neq 0$" },
+        { "label": "iv", "text": "$\\csch^{-1} x = \\ln\\left(\\dfrac{1}{x} + \\sqrt{\\dfrac{1}{x^2} + 1}\\right),\\; x \\neq 0$" }
+      ]
+    }
+  ]
+}
