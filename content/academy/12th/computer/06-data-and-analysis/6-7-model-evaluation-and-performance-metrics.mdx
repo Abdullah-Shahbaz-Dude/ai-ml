@@ -1,0 +1,94 @@
+---
+title: "Model Evaluation and Performance Metrics"
+description: "Accuracy, precision, recall, and F1-score."
+order: 107
+---
+
+## 6.7 Model Evaluation and Performance Metrics
+
+Model evaluation is a process of checking how well a machine learning model performs. It measures the quality of predictions made by the model using test data that was not used during training. This helps in identifying the strengths and weaknesses of the model. Performance metrics are measures used to evaluate how well a model is working. Different metrics are used depending on the type of problem, discussed below:
+
+**DO YOU KNOW?**
+
+> A model with high accuracy may still give wrong results in some cases. That is why other measures like precision and recall are used. Proper evaluation helps understand the real performance of a model.
+
+### Accuracy and Error
+
+Accuracy shows how many predictions are correct out of the total predictions. It is measured as a percentage. High accuracy means better performance. The error shows incorrect predictions. Error rate is the opposite of accuracy. Accuracy alone may be misleading sometimes. Balanced data gives better accuracy results. Error analysis helps find mistakes. Both measures are important for evaluation. The accuracy equation is:
+
+$$
+\text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}
+$$
+
+- TP (True Positives): Number of correctly predicted positive instances.
+- TN (True Negatives): Number of correctly predicted negative instances.
+- FP (False Positives): Number of incorrectly predicted positive instances.
+- FN (False Negatives): Number of incorrectly predicted negative instances.
+
+### Precision and Recall
+
+Precision measures how many predicted positive results are actually correct. Recall measures how many actual positive cases are correctly identified. Precision focuses on correctness. Recall focuses on completeness. High precision reduces false results. High recall reduces missed cases.
+
+**Precision Equation:**
+
+$$
+\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}}
+$$
+
+- TP (True Positives): Correctly predicted positive instances.
+- FP (False Positives): Incorrectly predicted positive instances.
+
+**Recall Equation:**
+
+$$
+\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}}
+$$
+
+- TP (True Positives): Correctly predicted positive instances.
+- FN (False Negatives): Incorrectly predicted negative instances.
+
+### F1-Score
+
+F1-Score is the balance between precision and recall. It gives a single performance score. F-measure is useful when the data is unbalanced. It balances correctness and completeness. A higher F-measure means better performance. It avoids relying on accuracy alone. F1-score is commonly used in evaluation. It gives a fair comparison.
+
+**F1-Score Equation:**
+
+$$
+\text{F1-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}}
+$$
+
+- Precision: The proportion of positive predictions that are actually correct.
+- Recall: The proportion of actual positive instances that are correctly identified.
+
+**Example:** Suppose we are given the following values:
+
+TP (True Positives) $= 40$
+TN (True Negatives) $= 50$
+FP (False Positives) $= 10$
+FN (False Negatives) $= 5$
+
+Now, let's calculate Precision, Recall, and F1-Score based on these values.
+
+Precision:
+
+$$
+\text{Precision} = \frac{\text{TP}}{\text{TP} + \text{FP}} = \frac{40}{40 + 10} = \frac{40}{50} = 0.8
+$$
+
+Recall:
+
+$$
+\text{Recall} = \frac{\text{TP}}{\text{TP} + \text{FN}} = \frac{40}{40 + 5} = \frac{40}{45} = 0.8889
+$$
+
+F1-Score:
+
+$$
+\text{F1-Score} = 2 \times \frac{\text{Precision} \times \text{Recall}}{\text{Precision} + \text{Recall}} = 2 \times \frac{0.8 \times 0.8889}{0.8 + 0.8889} = 2 \times \frac{0.7111}{1.6889} = 0.8421
+$$
+
+Final Results:
+
+Precision $= 0.8$
+Recall $= 0.8889$
+F1-Score $= 0.8421$

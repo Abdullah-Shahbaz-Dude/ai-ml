@@ -1,0 +1,41 @@
+---
+title: "Network Models and Layers"
+description: "Layered communication and the seven-layer OSI model."
+order: 106
+---
+
+## 1.6 Network Models and Layers
+
+Network models explain how data moves from one device to another in an organized way. These models divide communication into different layers. Each layer performs a specific task in data transmission (as shown in Figure 1.13). Layered models make networks easier to understand and manage. They also help in troubleshooting network problems. Network models are used as standards in networking.
+
+**DO YOU KNOW?**
+
+> Network models are used to understand complex network communication in simple steps.
+
+### Network Layers
+
+Network layers divide the communication process into smaller parts. Each layer has a specific responsibility. Data passes through these layers step by step. This structure makes network design simple and organized. Changes in one layer do not affect other layers. Layered communication improves reliability and control.
+
+### OSI Model (Open Systems Interconnection)
+
+The OSI model stands for Open Systems Interconnection. It is a standard model used to understand network communication. The OSI model has seven layers. Each layer performs a different function. This model is used for learning and designing networks. It helps different systems communicate properly.
+
+*(Figure 1.13: OSI Model on the Sender Side Showing Data Flow from the Application Layer to the Physical Layer)*
+
+### Functions of OSI Model Layers
+
+Each OSI layer has a specific role in data communication. The physical layer sends raw data signals. The data link layer controls error-free transfer. The network layer handles routing of data. The transport layer ensures reliable delivery. The session, presentation, and application layers support user interaction and data formatting.
+
+**TIDBIT**
+
+> Lower layers handle physical data transfer. Middle layers manage routing and delivery. Upper layers support user applications. Each layer works independently. Together, they ensure proper communication.
+
+Each OSI layer has a specific role in data communication:
+
+1. **Physical Layer:** Sends raw data as electrical, optical, or radio signals over the medium. It defines hardware aspects such as cables, connectors, voltage levels, and data transmission
+2. **Data Link Layer:** Ensures error-free data transfer between directly connected nodes. It handles framing, error detection/correction, and controls access to the shared transmission medium.
+3. **Network Layer:** Responsible for routing data from source to destination across different networks. It manages logical addressing (IP addresses) and determines the best path for data delivery.
+4. **Transport Layer:** Provides reliable and ordered delivery of data between devices. It performs error recovery, flow control, and segmentation of data into smaller units.
+5. **Session Layer:** Establishes, maintains, and terminates communication sessions between applications. It manages session checkpoints and recovery in case of interruptions.
+6. **Presentation Layer:** Translates data into a format understandable by the application layer. It handles data encryption, compression, and format conversion.
+7. **Application Layer:** Provides services directly to end users and applications. It supports protocols like HTTP, FTP, and email services for communication and data exchange.

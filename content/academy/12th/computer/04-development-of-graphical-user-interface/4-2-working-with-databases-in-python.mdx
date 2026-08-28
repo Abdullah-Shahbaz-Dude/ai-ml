@@ -1,0 +1,176 @@
+---
+title: "Working with Databases in Python"
+description: "Entities, SQL, sqlite3 connections, and CRUD operations."
+order: 102
+---
+
+## 4.2 Working with Databases in Python
+
+Working with databases in Python involves storing and managing data using database systems. Python programs can connect to databases to insert, retrieve, update, and delete data. Databases allow applications to handle large amounts of information efficiently. Using databases helps maintain data accuracy and consistency. Python supports database operations through built-in and external libraries.
+
+**DO YOU KNOW?**
+
+> Databases allow programs to store large amounts of information safely and retrieve it quickly when needed.
+
+### Introduction to Databases
+
+A database is an organized collection of data stored in a structured format. It allows data to be stored securely and supports efficient retrieval. Databases can support secure storage of information. Databases are commonly used in many types of software applications.
+
+**Entity:** An entity is a real-world object, person, place, event, or concept about which data is stored in a database.
+
+**Example:** Student, Teacher, Course, Book, Employee
+
+**Attribute:** An attribute is a property or characteristic of an entity. It describes specific information about an entity.
+
+**Example:** For the entity Student, attributes can be:
+
+- Student Name
+- Roll Number
+- Class
+- Age
+
+**Relationship:** A relationship shows how two or more entities are connected with each other.
+
+**Example:** A Student enrolls in a Course. Here, enrolls in is the relationship between Student and Course.
+
+**Identifier:** An identifier is an attribute that uniquely identifies each record or object of an entity.
+
+**Example:** For the entity Student, Roll Number can be used as an identifier because each student has a unique roll number.
+
+### Understanding Databases
+
+Databases store important data required for application operation. They allow applications to manage large data sets effectively. Key database concepts are:
+
+- **Relational Database:** A database that stores data in tables (rows and columns) and links them using relationships.
+- **Table:** A collection of related data organised in rows (records) and columns (fields) (as shown in Figure 4.3).
+- **Column:** A property or characteristic of an entity (e.g., name, age).
+- **Primary Key:** A unique identifier for each record in a table.
+- **Foreign Key:** A field that links one table to another by referring to the primary key of another table.
+
+*(Figure 4.3: Tables, Columns, Records, Fields, Primary Key, and Foreign Key Relationship)*
+
+### Overview of Relational Databases and SQL Structure
+
+Relational databases organize data into tables made of rows and columns. Each table stores related data in a structured manner. Relationships between tables are maintained using keys. SQL stands for Structured Query Language and is used to interact with databases. SQL commands help create, read, update, and delete data.
+
+### Connecting Python to a Database
+
+Connecting Python to a database allows programs to work with stored data. A database connection is required before performing any data operation. Python provides libraries that help establish this connection easily. Once connected, data can be added, retrieved, or modified. Proper connection handling ensures smooth communication between Python and the database.
+
+### Using sqlite3 or MySQL to Establish a Database Connection
+
+The sqlite3 library is built into Python and is used for small databases. It stores data in a single file on the system. MySQL is used for larger and more complex database systems. A connection is created by providing database details such as name and credentials. A successful connection allows Python to access the database.
+
+**Example:**
+
+```python
+# Import sqlite3 module
+import sqlite3
+
+# Connect to the database file named "school.db"
+# If the file does not exist, SQLite will create it automatically
+connection = sqlite3.connect("school.db")
+
+# Create a cursor object
+# Cursor is used to execute SQL queries
+cursor = connection.cursor()
+
+# Create "students" table if it does not exist
+cursor.execute("""CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT, age INTEGER, grade TEXT) """)
+
+# (Optional) Insert sample data
+cursor.execute("INSERT INTO students (name, age, grade) VALUES ('Ali', 14, '8th')")
+cursor.execute("INSERT INTO students (name, age, grade) VALUES ('Sara', 15, '9th')")
+
+# Save changes
+connection.commit()
+
+# This query selects all columns (*) from the table named "students"
+cursor.execute("SELECT * FROM students")
+
+# Fetch all records returned by the query
+# fetchall() returns a list of rows/records
+records = cursor.fetchall()
+
+# Display all records
+# Loop through each row in the records list
+for row in records:
+    # Print each row of the table
+    print(row)
+
+# Close the database connection
+connection.close()
+```
+
+- Connect to Database: Establishes a connection to the school.db SQLite database.
+- Create Cursor: Creates a cursor object to execute SQL commands.
+- Execute Query: Executes a SQL query to fetch all records from the students table.
+- Fetch and Display Data: Fetches all records and prints each row in the result.
+- Close Connection: Closes the database connection after the operation.
+
+### Executing SQL Commands From Python
+
+SQL commands are used to interact with the database from Python. Python sends these commands using a database cursor. Commands can be used to create tables or insert data. Data can also be retrieved using select queries. Executing SQL commands allows Python programs to manage database data effectively.
+
+### CRUD Operations
+
+CRUD stands for Create, Read, Update, and Delete and defines basic database actions. These operations are used to manage data stored in a database (as shown in Figure 4.4 and Table 4.1). Every database-based application depends on CRUD operations. They help maintain accurate and up-to-date information. Python uses SQL commands to perform these operations on databases.
+
+*(Figure 4.4: Diagram showing Create, Read, Update, and Delete operations on a table)*
+
+**Table 4.1: CRUD operations**
+
+| Command | Command Example | Description |
+| --- | --- | --- |
+| INSERT | `INSERT INTO students (ID, Name, Age) VALUES (1, 'John', 20);` | Adds a new record to a table. |
+| READ | `SELECT * FROM students;` | Retrieves data from a table. |
+| UPDATE | `UPDATE students SET Age = 21 WHERE ID = 1;` | Modifies an existing record in a table. |
+| DELETE | `DELETE FROM students WHERE ID = 1;` | Removes a record from a table. |
+
+### Create: Adding New Records
+
+The Create operation is used to add new data to a database table. It stores information such as names, values, or records. SQL insert commands are used for this purpose. Python sends these commands to the database. New records become part of the stored data after execution.
+
+### Read: Retrieving and Displaying Data
+
+The Read operation is used to fetch data from the database. It helps display stored records when needed. SQL select commands are commonly used for reading data. Python retrieves the results and processes them. This operation does not change the stored data.
+
+### Update: Modifying Existing Records
+
+The Update operation changes existing data in a database. It is used when stored information needs correction. SQL update commands modify selected records. Python executes these commands based on conditions. Only the specified data is changed during this process.
+
+**CLASS ACTIVITY**
+
+> Update a student's marks and display updated data.
+
+### Delete: Removing Data Safely
+
+The Delete operation removes unwanted data from a database. It helps keep the database clean and accurate. SQL delete commands are used with conditions. Python ensures only selected records are removed. Careful use prevents loss of important data.
+
+**Example:**
+
+```python
+import sqlite3
+
+# Connect to the database
+connection = sqlite3.connect("school.db")
+
+# Create a cursor object.
+cursor = connection.cursor()
+
+# Execute DELETE query (example: delete student with ID = 1)
+cursor.execute("DELETE FROM students WHERE ID = 1")
+
+# Save changes
+connection.commit()
+
+# Display confirmation
+print("Record deleted successfully")
+
+# Close the connection
+connection.close()
+```
+
+- `DELETE FROM students WHERE ID = 1` → removes a specific record
+- `connection.commit()` → saves the changes in database
+- Without `commit()`, deletion will not be permanent

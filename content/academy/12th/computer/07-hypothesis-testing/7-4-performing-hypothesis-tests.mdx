@@ -1,0 +1,97 @@
+---
+title: "Performing Hypothesis Tests"
+description: "Steps of testing, F-test, chi-square, and a numerical example."
+order: 104
+---
+
+## 7.4 Performing Hypothesis Tests
+
+Performing hypothesis tests follows a clear process (as shown in Figure 7.1). The process starts with defining hypotheses. Data is collected carefully. Test statistics are calculated. Results are compared with criteria. A decision is then made. Proper steps reduce errors. This process ensures fair testing. Hypothesis testing supports reliable conclusions.
+
+*(Figure 7.1: Hypothesis Testing Process)*
+
+**TIDBIT**
+
+> Testing follows clear steps. Data is collected and analyzed. Results are compared with criteria. Conclusions are drawn carefully. Correct tests give reliable outcomes.
+
+### Steps in Hypothesis Testing
+
+First, null and alternative hypotheses are defined. Next, a significance level is selected. Data is collected from samples. Test statistics are calculated. The p-value is found. Results are compared with the significance level. A decision is made to accept or reject.
+
+### Simple Hypothesis Testing Examples
+
+Simple examples help understand testing. One example is testing exam results. Another example is checking average height. Data is collected from samples. Results are analyzed using basic tests. Conclusions are drawn clearly. Simple examples build confidence. They explain concepts easily.
+
+### Advanced Tests: F-Test and Chi-Square Test
+
+Advanced tests handle complex data. The F-test compares variances. It is used in analysis of variance. The Chi-Square test checks relationships. It is used with categorical data. These tests support deeper analysis. They follow strict rules. Understanding them improves skills. Advanced tests expand knowledge.
+
+**F-test Example:**
+
+$$
+F = \frac{S_1^2}{S_2^2}
+$$
+
+**Where:**
+
+- $S_1^{2}$ = Variance of sample1
+- $S_2^{2}$ = Variance of sample 2
+
+**Example:**
+
+Suppose we have two groups of students:
+
+Sample 1 variance $= 16$
+Sample 2 variance $= 9$
+$F = 16/9 = 1.78$
+The calculated F-value ($1.78$) is compared with a critical value from the F-table to decide whether the variances are significantly different.
+
+**Example:**
+
+Numerical Example: Hypothesis Testing
+A school wants to check whether a new teaching method has improved students' marks. The previous average marks were $70$.
+A sample of $10$ students taught with the new method obtained the following marks:
+$72$, $75$, $78$, $74$, $77$, $80$, $76$, $79$, $81$, $78$
+
+**Step 1: State the Hypotheses**
+
+Null Hypothesis ($H_0$): The new method does not improve marks ($\mu = 70$)
+Alternative Hypothesis ($H_1$): The new method improves marks ($\mu > 70$)
+
+**Step 2: Set Significance Level**
+
+$\alpha = 0.05$
+
+**Step 3: Calculate Sample Mean**
+
+$$
+\bar{x} = \frac{\text{Sum of all values}}{n} = \frac{770}{10} = 77
+$$
+
+**Step 4: Calculate Standard Deviation**
+
+$$
+s = \sqrt{\frac{\sum(x_i - \bar{x})^2}{n-1}} = \sqrt{\frac{70}{9}} \approx 2.79
+$$
+
+**Step 5: Calculate t-value**
+
+$$
+t = \frac{\bar{x} - \mu}{s / \sqrt{n}} = \frac{77 - 70}{2.79 / \sqrt{10}} \approx \frac{7}{0.88} \approx 7.93
+$$
+
+**Step 6: Decision Rule**
+
+$\mathrm{df} = n-1 = 10-1 = 9$
+Using the t-distribution table or statistical software, the p-value for $t = 7.93$ and $\mathrm{df} = 9$ is approximately: $p = 0.00002$
+For ($\mathrm{df} = 9$), the p-value is very small ($p < 0.05$)
+
+**Step 7: Conclusion**
+
+Since
+p-value $< \alpha$
+We reject the null hypothesis.
+
+**Final Conclusion**
+
+The new teaching method significantly improves students' marks.

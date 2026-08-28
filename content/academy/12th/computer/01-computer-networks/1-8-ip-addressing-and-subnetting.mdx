@@ -1,0 +1,61 @@
+---
+title: "IP Addressing and Subnetting"
+description: "IPv4, IPv6, subnetting, and NAT."
+order: 108
+---
+
+## 1.8 IP Addressing and Subnetting
+
+An IP address is a unique number assigned to a device. IP stands for Internet Protocol. It helps identify devices on a network. Data uses IP addresses to find its destination. Every network device must have an IP address. Communication is not possible without it.
+
+### IPv4 and IPv6
+
+IPv4 is an older version of IP addressing. It uses 32-bit numeric addresses. IPv4 has a limited number of addresses. IPv6 is the newer version with 128-bit addresses. IPv6 provides more address space. It supports modern Internet needs.
+
+### IPv4
+
+Example: `192.168.1.10`
+IPv4 has 4 numbers, each $0$–$255$, separated by dots.
+Each number = $1$ Byte = $8$ bits
+Total = $32$ bits
+
+**Breakdown of IPv4**
+
+| Part | Value | What it means |
+| --- | --- | --- |
+| Network part | `192.168.1` | Identifies your local network, like "Gulshan Block Street 3" |
+| Host part | `10` | Identifies your specific device on that network, like "House #10" |
+
+**DO YOU KNOW?**
+
+> Total IPv4 addresses possible: $4.29$ billion
+
+### IPv6
+
+Example: `2001:0db8:85a3:0000:0000:8a2e:0370:7334`
+IPv6 has 8 groups of 4 hexadecimal digits, separated by colons.
+Each group = $16$ bits
+Total = $128$ bits
+
+**Breakdown of IPv6**
+
+| Part | Value | What it means |
+| --- | --- | --- |
+| Global routing prefix | `2001:0db8:85a3` | ISP/region, like "Pakistan, Sindh, Karachi" |
+| Subnet ID | `0000` | Your local network inside the ISP, like "Gulshan area" |
+| Interface ID | `0000:8a2e:0370:7334` | Your specific device, like "Your laptop" |
+
+**DO YOU KNOW?**
+
+> IPv6 addresses comprise: $2^{128} \approx 3.4 \times 10^{38}$ total addresses.
+> IPv6 will never run out; it is an astronomically massive number.
+
+### Subnetting
+
+Subnetting divides a network into smaller parts. Each part is called a subnet (as shown in Figure 1.15). It reduces network traffic. Subnetting improves performance. It increases security. Large networks use subnetting for management.
+
+*(Figure 1.15: Subnetting Example)*
+
+### Network Address Translation (NAT)
+
+NAT stands for Network Address Translation. It allows many devices to share one public IP address. NAT is performed by routers. It hides private IP addresses. This improves network security. NAT is commonly used in networks.
