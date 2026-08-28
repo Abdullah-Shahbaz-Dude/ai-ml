@@ -1,7 +1,129 @@
 ---
 title: "Graphical Representation of Software Systems"
-description: "Coming soon."
+description: "UML use case, class, sequence, and activity diagrams."
 order: 105
 ---
 
 ## 1.5 Graphical Representation of Software Systems
+
+Graphical representation of software systems involves using visual diagrams to depict various aspects of a software system's structure and behavior. This approach helps in simplifying complex systems, making it easier for developers and stakeholders to understand, communicate, and manage the system.
+
+### 1.5.2 Types of UML Diagrams
+
+In this section, we will discuss four types of UML diagrams that are given below.
+
+#### 1.5.2.1 Use Case Diagrams
+
+Use case diagrams provide a visual representation of the system's functionality from the user's perspective, helping to identify the requirements and the interactions between the users and the system.
+
+**Definition and Purpose:**
+
+A use case is a description of a set of interactions between a user (actor) and a system to achieve a specific goal. Use cases are identified based on the functionalities that the system must support to meet the user's needs. Each use case represents a complete workflow from the user's perspective, detailing the steps involved in accomplishing a particular task.
+
+Use Case Diagrams are used for several purposes:
+
+1. **Capturing Functional Requirements:** They help in identifying and documenting the functional requirements of the system.
+2. **Understanding User Interactions:** They illustrate how different users will interact with the system.
+3. **Planning and Testing:** They aid in planning the development process and in designing test cases for validating system functionalities.
+
+**Identifying Use Cases:**
+
+The process of identifying use cases involves several steps:
+
+1. **Identify Actors:** Determine the different types of users who will interact with the system. Actors can be human users or other systems.
+2. **Define Goals:** For each actor, identify their goals or what they need to accomplish using the system.
+3. **Outline Interactions:** Describe the interactions between the actors and the system to achieve these goals. Each interaction that results in a significant outcome is a potential use case.
+4. **Validate Use Cases:** Review the identified use cases with stakeholders to ensure they accurately capture the required functionalities and interactions.
+
+**Simple Use case diagram**
+
+- Borrow book
+- Return book
+- Student
+
+**Figure 1.5: Example Use Case Diagram for a Library System**
+
+**Class Activity**
+
+**Statement:** Imagine you are designing an online shopping platform. The platform allows customers to browse products, add items to their cart, and make purchases. Additionally, the platform includes features for administrators to manage product listings, process orders, and handle customer inquiries. There is also a feature for delivery personnel to update the status of deliveries.
+
+In the above class activity, you can compare your findings with the following:
+
+- **Actors:**
+  - Customer
+  - Administrator
+  - Delivery Personnel
+
+- **Use Cases:**
+  - Browse Products
+  - Add Items to Cart
+  - Make Purchase
+  - Manage Product Listings
+  - Process Orders
+  - Handle Customer Inquiries
+  - Update Delivery Status
+
+#### 1.5.2.2 Class Diagram
+
+A class diagram is like a map that shows how things are organized in a system.
+
+**Example:**
+
+In the example of organizing your room as shown in Figure 1.6:
+
+- **Room:** Represents the overall space encompassing all other elements, analogous to the main structure in a class diagram.
+- **Box:** Serves as a container within the room, akin to a class in a diagram.
+- **Attributes:** Each box contains specific items, such as a 'ToyBox' holding toys or a 'BookBox' containing books.
+- **Methods:** Boxes can perform actions like 'open' or 'close,' similar to methods in a class diagram that define what the box can do.
+- **Specific Boxes:** Examples of specialized boxes include a 'ToyBox' for toys, a 'BookBox' for books, and a 'ClothesBox' for clothes, representing distinct instances of the general 'Box' class.
+
+**Figure 1.6: Class Diagram for Organizing Your Room**
+
+- Room
+  - name: String
+  - size: String
+- Box
+  - label: String
+  - contents: String
+- ToyBox
+  - toys: List
+- BookBox
+  - books: List
+- ClothesBox
+  - clothes: List
+
+#### 1.5.2.3 Sequence Diagrams
+
+Sequence Diagrams show how objects in a system interact with each other in a particular sequence. They help in understanding the flow of messages between objects over time.
+
+**Interactions:**
+
+- **open()**: User opens each box.
+- **put toys/books/clothes inside**: User puts the respective items into the boxes.
+- **close()**: User closes each box.
+
+**Figure 1.7: Sequence diagram of the user organizing items into labeled boxes**
+
+| User | Toys Box | Books Box | Clothes Box |
+|---|---|---|---|
+| open() | | | |
+| put toys inside | | | |
+| put books inside | | | |
+| close() | | | |
+| close() | | | |
+
+#### 1.5.2.4 Activity Diagrams
+
+Activity Diagrams illustrate the flow of activities or steps in a process. They are useful for modeling the logic of complex operations.
+
+**Example:** In a restaurant management system, an activity diagram can represent the process from 'Order Placement' to 'Food Preparation' and finally to 'Order Delivery'.
+
+**Figure 1.8: Activity Diagram with Decision and Connector Symbol**
+
+### 1.5.3 Using UML to Represent Software Systems
+
+UML can be used in various stages of software development to improve understanding and communication. Here are some practical applications:
+
+- **Planning**: Use UML diagrams to map out the system's requirements and design before writing any code.
+- **Development**: Developers refer to UML diagrams to understand the structure and relationships within the system.
+- **Communication**: UML diagrams help team members, including non-technical stakeholders, to understand how the system works.

@@ -1,0 +1,72 @@
+---
+title: "Long Questions — Question 3 (Solution)"
+description: "Use Case Diagram for an online banking system."
+---
+
+## Solution
+
+**Use Case Diagram for Online Banking System**
+
+**Actors:**
+
+1. **Customer** – The bank account holder who uses online banking services.
+2. **Bank Staff** – Bank employees who manage accounts and handle customer requests.
+3. **System Administrator** – Maintains the system infrastructure and security.
+
+**Use Cases:**
+
+**Customer-Related Use Cases:**
+
+1. **View Account Balance**
+2. **Transfer Funds** (between accounts or to other banks)
+3. **View Transaction History**
+4. **Pay Bills**
+5. **Set Up Standing Orders**
+6. **Request Cheque Book**
+7. **Change Personal Details**
+8. **Report Lost/Stolen Card**
+9. **Logout**
+
+**Bank Staff-Related Use Cases:**
+
+10. **Approve New Account Requests**
+11. **View/Customer Account Details**
+12. **Process Loan Applications**
+13. **Handle Customer Complaints**
+14. **Generate Reports**
+
+**System Administrator-Related Use Cases:**
+
+15. **Manage User Accounts**
+16. **Monitor System Security**
+17. **Update System Settings**
+
+**Textual Representation:**
+
+```text
+                     ┌─────────────────────────────────────┐
+                     │       Online Banking System         │
+                     │                                     │
+     ┌─────────────────┐                    ┌──────────────┐ │
+     │   Customer      │───┐                │ View Balance │ │
+     └─────────────────┘   │     ┌──────────┤──────────────┤ │
+                           ├─────┤          │ Transfer     │ │
+     ┌─────────────────┐   │     │          │──────────────┤ │
+     │  Bank Staff     │───┼─────┤          │ Pay Bills    │ │
+     └─────────────────┘   │     │          │──────────────┤ │
+                           │     └──────────┤ Statement    │ │
+     ┌─────────────────┐   │                └──────────────┘ │
+     │ System Admin    │───┘                                 │
+     └─────────────────┘                                    │
+                                                     └──────┘
+```
+
+**Use Case Details (Example):**
+
+| Use Case | Actor | Description |
+|---|---|---|
+| **View Account Balance** | Customer | Customer checks the current balance of their account(s). |
+| **Transfer Funds** | Customer | Customer transfers money between accounts or to external accounts. |
+| **Pay Bills** | Customer | Customer pays utility bills, credit cards, etc. |
+| **Approve Account** | Bank Staff | Staff reviews and approves new customer account applications. |
+| **Manage Users** | Admin | System admin creates, modifies, or deletes user accounts. |
