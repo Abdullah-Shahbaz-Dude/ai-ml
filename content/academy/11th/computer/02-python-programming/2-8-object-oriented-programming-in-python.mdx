@@ -1,0 +1,53 @@
+---
+title: "Object-Oriented Programming in Python"
+description: "Classes, objects, and the __init__ method."
+order: 208
+---
+
+## 2.8 Object-Oriented Programming in Python
+
+Object-Oriented Programming (OOP) is a way of designing and organizing code to make it easier to manage and understand.
+
+### 2.8.1 Class and Objects
+
+A class is like a template for creating things, and an object is an actual thing created from that template. Imagine you want to make a toy car. You first need a blueprint or a template that describes how the toy car should look and function. This template includes details like:
+
+- Color
+- Size
+- Number of wheels
+- Type of material
+
+The template is not an actual toy car; it's just a plan and it represents a class. Using the template, you can create multiple toy cars. Each object is an instance of the class, meaning it follows the plan to have its own specific characteristics.
+
+#### 2.8.1.1 Defining Classes and Creating Objects
+
+In programming, we use classes as concepts to define what an object should be like.
+
+```python
+# Define a class called ToyCar
+class ToyCar:
+    # The __init__ method initializes the object with specific attributes
+    def __init__(self, color, size, wheels):
+        self.color = color   # Color of the toy car
+        self.size = size     # Size of the toy car
+        self.wheels = wheels # Number of wheels in the toy car
+
+    # Method to describe the toy car
+    def describe(self):
+        return f"This toy car is {self.color}, size {self.size}, and has {self.wheels} wheels."
+
+# Create objects of the ToyCar class
+car1 = ToyCar("red", "small", 4)
+car2 = ToyCar("blue", "large", 6)
+
+# Print descriptions of the toy cars
+print(car1.describe())
+print(car2.describe())
+```
+
+**Explanation:**
+
+- **Class Definition:** The "ToyCar" class is like the template for making toy cars. It describes what attributes a toy car should have: color, size, and wheels.
+- **Creating Objects:** "car1" and "car2" are specific toy cars object created using the ToyCar template. Each has its own unique attributes.
+- **Using Methods:** The `describe()` method allows us to get a description of the toy car.
+- **Self:** `self` is a convention used in Object-Oriented Programming (OOP) to represent the instance of a class within its methods.

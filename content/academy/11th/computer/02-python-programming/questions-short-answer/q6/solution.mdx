@@ -1,0 +1,18 @@
+---
+title: "Short Answer Questions — Question 6 (Solution)"
+description: "Default parameters in Python functions."
+---
+
+## Solution
+
+Functions can have default parameter values, which are used if no argument is provided during the function call.
+
+```python
+def greet(name="Student"):
+    return "Hello, " + name + "!"
+
+print(greet())           # Output: Hello, Student!
+print(greet("Umer"))     # Output: Hello, Umer!
+```
+
+If `greet()` is called with no argument, `name` takes the default value `"Student"`. If an argument is given, that value is used instead.

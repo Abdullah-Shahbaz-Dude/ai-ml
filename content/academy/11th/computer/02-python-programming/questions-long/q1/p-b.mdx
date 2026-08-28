@@ -1,0 +1,18 @@
+---
+title: "Long Questions — Question 1 (b)"
+description: "Evaluate the second Python expression."
+---
+
+## Solution
+
+$$
+(25 + 3 ** 4 ** 2 - 6) / (2 ** 3 + 1) - 7
+$$
+
+In Python, `**` is right-associative, so $3 ** 4 ** 2 = 3 ** (4 ** 2) = 3^{16} = 43046721$.
+
+$25 + 43046721 - 6 = 43046740$
+
+$2 ** 3 + 1 = 8 + 1 = 9$
+
+$43046740 / 9 - 7 = 4782964.111111111$
