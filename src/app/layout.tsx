@@ -25,9 +25,9 @@ export const metadata: Metadata = {
         ? `https://${process.env.VERCEL_URL}`
         : "http://localhost:3000",
   ),
-  title: "First Principles AI",
+  title: "Theory of Intelligence",
   description:
-    "A first-principles learning path for Machine Learning, Deep Learning, and AI engineering.",
+    "Learning path for Machine Learning, Deep Learning, and AI engineering.",
 };
 
 export default function RootLayout({

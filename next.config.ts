@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     mdxRs: true,
   },
 
+  outputFileTracingIncludes: {
+    "/academy/**": ["./content/academy/**/*"],
+  },
+
   async rewrites() {
     return [
       {

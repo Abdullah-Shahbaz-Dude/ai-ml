@@ -1,5 +1,10 @@
-import fs from "node:fs";
-import path from "node:path";
+import {
+  academyAbs,
+  academyExists,
+  academyJoin,
+  academyReadUtf8Sync,
+  academyReaddirSync,
+} from "@/lib/content/academyPaths";
 
 export type AcademyTopicFrontmatter = {
   title: string;
@@ -76,16 +81,10 @@ export function getAcademySubjectTopics(
   grade: string,
   subject: string,
 ): AcademyTopicMeta[] {
-  const baseDir = path.join(
-    process.cwd(),
-    "content",
-    "academy",
-    grade,
-    subject,
-  );
-  if (!fs.existsSync(baseDir)) return [];
+  const baseDir = academyAbs(grade, subject);
+  if (!academyExists(baseDir)) return [];
 
-  const entries = fs.readdirSync(baseDir, { withFileTypes: true });
+  const entries = academyReaddirSync(baseDir);
   const topics: AcademyTopicMeta[] = [];
 
   for (const entry of entries) {
@@ -93,8 +92,8 @@ export function getAcademySubjectTopics(
     if (!entry.name.endsWith(".mdx")) continue;
 
     const slug = entry.name.replace(/\.mdx?$/, "");
-    const fullPath = path.join(baseDir, entry.name);
-    const raw = fs.readFileSync(fullPath, "utf8");
+    const fullPath = academyJoin(baseDir, entry.name);
+    const raw = academyReadUtf8Sync(fullPath);
     const frontmatter = parseFrontmatter(raw);
     if (!frontmatter.title) frontmatter.title = slug;
     topics.push({ slug, frontmatter });
@@ -104,15 +103,15 @@ export function getAcademySubjectTopics(
     if (!entry.isDirectory()) continue;
     if (entry.name.startsWith(".")) continue;
 
-    const categoryDir = path.join(baseDir, entry.name);
-    const files = fs
-      .readdirSync(categoryDir, { withFileTypes: true })
-      .filter((f) => f.isFile() && f.name.endsWith(".mdx"));
+    const categoryDir = academyJoin(baseDir, entry.name);
+    const files = academyReaddirSync(categoryDir).filter(
+      (f) => f.isFile() && f.name.endsWith(".mdx"),
+    );
 
     for (const file of files) {
       const slug = file.name.replace(/\.mdx?$/, "");
-      const fullPath = path.join(categoryDir, file.name);
-      const raw = fs.readFileSync(fullPath, "utf8");
+      const fullPath = academyJoin(categoryDir, file.name);
+      const raw = academyReadUtf8Sync(fullPath);
       const frontmatter = parseFrontmatter(raw);
       if (!frontmatter.category) frontmatter.category = entry.name;
       if (!frontmatter.title) frontmatter.title = slug;
@@ -158,18 +157,12 @@ export function getAcademySubjectModules(
   grade: string,
   subject: string,
 ): AcademyCourseIndexModule[] {
-  const baseDir = path.join(
-    process.cwd(),
-    "content",
-    "academy",
-    grade,
-    subject,
-  );
-  if (!fs.existsSync(baseDir)) return [];
+  const baseDir = academyAbs(grade, subject);
+  if (!academyExists(baseDir)) return [];
 
-  const entries = fs
-    .readdirSync(baseDir, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && !e.name.startsWith("."));
+  const entries = academyReaddirSync(baseDir).filter(
+    (e) => e.isDirectory() && !e.name.startsWith("."),
+  );
 
   const hasNumberedUnits = entries.some((e) => parseNumericPrefix(e.name).num);
 
@@ -182,10 +175,10 @@ export function getAcademySubjectModules(
     const unitSlugParam = (rest || dir.name).trim();
     const unitTitle = titleFromSlug(rest || dir.name);
 
-    const unitDir = path.join(baseDir, unitSlugOnDisk);
-    const files = fs
-      .readdirSync(unitDir, { withFileTypes: true })
-      .filter((f) => f.isFile() && f.name.endsWith(".mdx"));
+    const unitDir = academyJoin(baseDir, unitSlugOnDisk);
+    const files = academyReaddirSync(unitDir).filter(
+      (f) => f.isFile() && f.name.endsWith(".mdx"),
+    );
 
     const lessons: Array<{
       lessonOrder?: number;
@@ -196,7 +189,7 @@ export function getAcademySubjectModules(
 
     for (const file of files) {
       const lessonSlug = file.name.replace(/\.mdx?$/, "");
-      const raw = fs.readFileSync(path.join(unitDir, file.name), "utf8");
+      const raw = academyReadUtf8Sync(academyJoin(unitDir, file.name));
       const fm = parseFrontmatter(raw);
       if ((fm as any)?.hidden === true) continue;
       const code = parseLessonCodeFromSlug(lessonSlug);

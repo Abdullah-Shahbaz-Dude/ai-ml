@@ -14,7 +14,7 @@ export default function Footer() {
     <footer className="border-t border-slate-200 bg-white/80 backdrop-blur-md py-6">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 md:flex-row">
         <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
-          © 2026 First Principles AI. All rights reserved.
+          © 2026 Theory of Intelligence. All rights reserved.
         </div>
         <div className="flex gap-6 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
           <Link

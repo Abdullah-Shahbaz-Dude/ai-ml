@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import logo from "./logo.png";
 
 export default function Home() {
   return (
@@ -6,6 +8,17 @@ export default function Home() {
       <main className="relative">
         <section className="relative flex min-h-[93vh] flex-col items-center justify-center overflow-hidden bg-slate-50 py-12 md:h-[93vh] md:py-0">
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-50 via-slate-50 to-fuchsia-50" />
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            aria-hidden
+          >
+            {/* <Image
+              src={logo}
+              alt=""
+              className="absolute right-[-20%] bottom-[-5%] h-[min(120vh,1000px)] w-auto max-w-none object-contain opacity-[0.16]"
+              priority
+            /> */}
+          </div>
           <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
             <h1 className="mb-6 text-4xl font-semibold leading-none tracking-tight text-slate-900 sm:text-6xl md:mb-8 md:text-8xl">
               Master the{" "}

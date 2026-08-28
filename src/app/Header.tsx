@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
+import logo from "./logo.png";
 
 const NAV_LINKS = [
   { href: "/learn", label: "Learn" },
@@ -674,10 +676,17 @@ export default function Header() {
       <div className="mx-auto flex max-w-full items-center justify-between gap-6 px-6 py-3 lg:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 text-lg font-bold tracking-tighter text-indigo-800"
+          className="flex shrink-0 items-center text-indigo-800"
+          aria-label="Theory of Intelligence"
         >
-          <span className="hidden sm:inline">First Principles AI</span>
-          <span className="inline sm:hidden">FPAI</span>
+          <Image
+            src={logo}
+            alt=""
+            width={50}
+            height={50}
+            className="h-12 w-12 object-contain"
+            priority
+          />
         </Link>
 
         {/* Global Search */}

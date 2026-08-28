@@ -1,11 +1,16 @@
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
-import path from "node:path";
 import Link from "next/link";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 import { getAcademySubjectTopics } from "@/lib/content/academy";
+import {
+  academyAbs,
+  academyJoin,
+  resolveAcademyLessonSlug,
+  resolveAcademyModuleDir,
+} from "@/lib/content/academyPaths";
 
 type QuestionsManifest = {
   questions?: Array<{
@@ -31,68 +36,6 @@ type Params = {
   pSlug: string;
 };
 
-async function resolveModuleDir(
-  grade: string,
-  subject: string,
-  moduleParam: string,
-): Promise<string> {
-  const baseDir = path.join(
-    process.cwd(),
-    "content",
-    "academy",
-    grade,
-    subject,
-  );
-  const direct = path.join(baseDir, moduleParam);
-  try {
-    const st = await fs.stat(direct);
-    if (st.isDirectory()) return moduleParam;
-  } catch {
-    // ignore
-  }
-
-  try {
-    const entries = await fs.readdir(baseDir, { withFileTypes: true });
-    const match = entries.find(
-      (e) =>
-        e.isDirectory() &&
-        (e.name === moduleParam || e.name.endsWith(`-${moduleParam}`)),
-    );
-    if (match) return match.name;
-  } catch {
-    // ignore
-  }
-
-  return moduleParam;
-}
-
-async function resolveLessonSlugInDir(
-  unitDirAbs: string,
-  lessonParam: string,
-): Promise<string> {
-  const direct = path.join(unitDirAbs, `${lessonParam}.mdx`);
-  try {
-    const st = await fs.stat(direct);
-    if (st.isFile()) return lessonParam;
-  } catch {
-    // ignore
-  }
-
-  try {
-    const entries = await fs.readdir(unitDirAbs, { withFileTypes: true });
-    const match = entries.find(
-      (e) =>
-        e.isFile() &&
-        e.name.endsWith(".mdx") &&
-        e.name.replace(/\.mdx?$/, "").endsWith(`-${lessonParam}`),
-    );
-    if (match) return match.name.replace(/\.mdx?$/, "");
-  } catch {
-    // ignore
-  }
-
-  return lessonParam;
-}
 
 function parseQuestionNumber(qSlug: string): number | null {
   const s = String(qSlug ?? "").trim();
@@ -186,31 +129,16 @@ export default async function Page(props: { params: Promise<Params> }) {
   const partLabel = parsePartLabelFromPSlug(pSlug);
   if (!partLabel) notFound();
 
-  const onDiskModule = await resolveModuleDir(grade, subject, module);
-  const unitDirAbs = path.join(
-    process.cwd(),
-    "content",
-    "academy",
-    grade,
-    subject,
-    onDiskModule,
-  );
-  const onDiskLesson = await resolveLessonSlugInDir(unitDirAbs, lesson);
+  const onDiskModule = await resolveAcademyModuleDir(grade, subject, module);
+  const unitDirAbs = academyAbs(grade, subject, onDiskModule);
+  const onDiskLesson = await resolveAcademyLessonSlug(unitDirAbs, lesson);
 
   const topics = getAcademySubjectTopics(grade, subject);
   const topicsInCategory = topics.filter(
     (t) => (t.frontmatter.category ?? "") === onDiskModule,
   );
 
-  const questionsPath = path.join(
-    process.cwd(),
-    "content",
-    "academy",
-    grade,
-    subject,
-    onDiskModule,
-    `${onDiskLesson}.questions.json`,
-  );
+  const questionsPath = academyAbs(grade, subject, onDiskModule, `${onDiskLesson}.questions.json`);
 
   let manifest: QuestionsManifest | null = null;
   try {
@@ -324,18 +252,8 @@ export default async function Page(props: { params: Promise<Params> }) {
   const safePart = partLabel.replace(/[^a-z0-9_-]/gi, "");
   if (!safePart) notFound();
 
-  const mdxPathPrimary = path.join(
-    unitDirAbs,
-    onDiskLesson,
-    `q${qNum}`,
-    `p-${safePart}.mdx`,
-  );
-  const mdxPathFallback = path.join(
-    unitDirAbs,
-    onDiskLesson,
-    `q${qNum}`,
-    `${safePart}.mdx`,
-  );
+  const mdxPathPrimary = academyJoin(unitDirAbs, onDiskLesson, `q${qNum}`, `p-${safePart}.mdx`);
+  const mdxPathFallback = academyJoin(unitDirAbs, onDiskLesson, `q${qNum}`, `${safePart}.mdx`);
 
   let raw = "";
   try {

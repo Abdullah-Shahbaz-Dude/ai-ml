@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
-import path from "node:path";
 
 import { NextResponse } from "next/server";
+import { academyAbs, academyJoin } from "@/lib/content/academyPaths";
 
 function normalizeSiteUrl(input: string) {
   const trimmed = input.trim().replace(/\/+$/, "");
@@ -89,7 +89,7 @@ export async function GET() {
   urls.add(`${siteUrl}/`);
   urls.add(`${siteUrl}/academy`);
 
-  const academyRoot = path.join(process.cwd(), "content", "academy");
+  const academyRoot = academyAbs();
 
   try {
     const gradeDirs = await fs.readdir(academyRoot, { withFileTypes: true });
@@ -101,7 +101,7 @@ export async function GET() {
       const grade = gradeDir.name;
       urls.add(`${siteUrl}/academy/${encodeURIComponent(grade)}`);
 
-      const gradeAbs = path.join(academyRoot, grade);
+      const gradeAbs = academyAbs(grade);
       const subjectDirs = await fs.readdir(gradeAbs, { withFileTypes: true });
 
       for (const subjectDir of subjectDirs) {
@@ -113,7 +113,7 @@ export async function GET() {
           `${siteUrl}/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}`,
         );
 
-        const subjectAbs = path.join(gradeAbs, subject);
+        const subjectAbs = academyAbs(grade, subject);
         const moduleDirs = await fs.readdir(subjectAbs, {
           withFileTypes: true,
         });
@@ -125,7 +125,7 @@ export async function GET() {
           const moduleOnDisk = moduleDir.name;
           const { rest } = parseNumericPrefix(moduleOnDisk);
           const moduleParam = (rest || moduleOnDisk).trim();
-          const moduleAbs = path.join(subjectAbs, moduleOnDisk);
+          const moduleAbs = academyAbs(grade, subject, moduleOnDisk);
 
           const lessonFiles = (
             await fs.readdir(moduleAbs, { withFileTypes: true })
@@ -139,7 +139,7 @@ export async function GET() {
             const lessonUrl = `${siteUrl}/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
             urls.add(lessonUrl);
 
-            const questionsAbs = path.join(
+            const questionsAbs = academyJoin(
               moduleAbs,
               `${lessonSlug}.questions.json`,
             );
