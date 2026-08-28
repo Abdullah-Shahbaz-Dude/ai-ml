@@ -23,11 +23,12 @@ type LessonNode = CourseIndexLesson & {
   children?: LessonNode[];
 };
 
-type SidebarNavItem = {
+export type SidebarNavItem = {
   label: string;
   icon: string;
-  href: string;
+  href?: string;
   active?: boolean;
+  children?: SidebarNavItem[];
 };
 
 type Props = {
@@ -43,6 +44,7 @@ type Props = {
   sidebarFullHeight?: boolean;
   sectionTitle?: boolean;
   moduleColumns?: 1 | 2;
+  emptyMessage?: string;
 };
 
 function clamp(n: number, min: number, max: number) {
@@ -104,6 +106,64 @@ function buildLessonTree(lessons: CourseIndexLesson[]): LessonNode[] {
   }
 
   return roots.filter((r) => !r.code || !isChild.has(r.code));
+}
+
+function sidebarItemKey(item: SidebarNavItem, index: number) {
+  return `${item.href ?? ""}-${item.label}-${index}`;
+}
+
+function SidebarLeafLink({
+  item,
+  nested = false,
+}: {
+  item: SidebarNavItem;
+  nested?: boolean;
+}) {
+  const href = item.href ?? "#";
+  const base = item.active
+    ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 py-3 font-semibold text-indigo-800 transition-colors duration-150"
+    : "flex items-center gap-3 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150";
+  const pad = nested ? "px-6 pl-12" : "px-6";
+
+  return (
+    <Link href={href} className={`${base} ${pad}`}>
+      {item.icon ? (
+        <span className="material-symbols-outlined">{item.icon}</span>
+      ) : null}
+      {item.label}
+    </Link>
+  );
+}
+
+function SidebarNavGroup({ item }: { item: SidebarNavItem }) {
+  const childActive = item.children?.some((c) => c.active) ?? false;
+
+  return (
+    <details className="group/nav" {...(childActive ? { open: true } : {})}>
+      <summary
+        className={
+          childActive
+            ? "flex cursor-pointer list-none items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-3 font-semibold text-indigo-800 transition-colors duration-150 [&::-webkit-details-marker]:hidden"
+            : "flex cursor-pointer list-none items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150 [&::-webkit-details-marker]:hidden"
+        }
+      >
+        <span className="material-symbols-outlined">{item.icon}</span>
+        <span className="flex-1">{item.label}</span>
+        <span className="material-symbols-outlined shrink-0 text-base text-slate-400 transition-transform group-open/nav:rotate-180">
+          expand_more
+        </span>
+      </summary>
+      <div className="py-1">
+        {item.children?.map((child, index) => (
+          <SidebarLeafLink
+            key={sidebarItemKey(child, index)}
+            item={child}
+            nested
+          />
+        ))}
+      </div>
+    </details>
+  );
 }
 
 function LessonItem({ lesson }: { lesson: LessonNode }) {
@@ -237,7 +297,7 @@ function ModuleList({
   onToggleModule?: (id: string) => void;
 }) {
   return (
-    <div className={compact ? "flex h-full min-h-0 flex-col gap-2" : "space-y-4"}>
+    <div className={compact ? "flex flex-col gap-2" : "space-y-4"}>
       {modules.map((m, i) => {
         const moduleIndex = startIndex + i;
         const num = m.numberLabel || format2(moduleIndex + 1);
@@ -317,9 +377,11 @@ export default function CourseIndexClient({
   sidebarFullHeight = false,
   sectionTitle = false,
   moduleColumns = 1,
+  emptyMessage,
 }: Props) {
   const pct = clamp(progressPct, 0, 100);
-  const twoCols = moduleColumns === 2;
+  const academyLayout = sidebarFullHeight;
+  const twoCols = moduleColumns === 2 && !academyLayout;
   const splitAt = Math.ceil(modules.length / 2);
   const [openModuleId, setOpenModuleId] = useState<string | null>(null);
   const fillHeight = twoCols && !openModuleId;
@@ -334,11 +396,13 @@ export default function CourseIndexClient({
   return (
     <div
       className={
-        twoCols
-          ? fillHeight
-            ? "flex h-full min-h-0 flex-col overflow-hidden bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
-            : "min-h-full bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
-          : "relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900 sm:-mt-12"
+        academyLayout
+          ? "min-h-full bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
+          : twoCols
+            ? fillHeight
+              ? "flex h-full min-h-0 flex-col overflow-hidden bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
+              : "min-h-full bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
+            : "relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900 sm:-mt-12"
       }
     >
       <div
@@ -383,20 +447,16 @@ export default function CourseIndexClient({
           </div>
 
           <nav className="flex-grow space-y-1">
-            {sidebarNav.map((item, index) => (
-              <Link
-                key={`${item.href}-${item.label}-${index}`}
-                href={item.href}
-                className={
-                  item.active
-                    ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-3 font-semibold text-indigo-800 transition-colors duration-150"
-                    : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
-                }
-              >
-                <span className="material-symbols-outlined">{item.icon}</span>
-                {item.label}
-              </Link>
-            ))}
+            {sidebarNav.map((item, index) =>
+              item.children && item.children.length > 0 ? (
+                <SidebarNavGroup key={sidebarItemKey(item, index)} item={item} />
+              ) : (
+                <SidebarLeafLink
+                  key={sidebarItemKey(item, index)}
+                  item={item}
+                />
+              ),
+            )}
           </nav>
 
           <div className="mt-auto space-y-1 px-6">
@@ -425,20 +485,24 @@ export default function CourseIndexClient({
 
         <main
           className={
-            twoCols
-              ? fillHeight
-                ? "flex min-h-0 flex-1 flex-col overflow-hidden p-4 md:ml-64 md:px-16 md:py-6"
-                : "flex-grow overflow-y-auto p-4 md:ml-64 md:px-16 md:py-6"
-              : "flex-grow p-4 md:ml-64 md:p-12"
+            academyLayout
+              ? "flex-grow overflow-y-auto p-4 md:ml-64 md:px-16 md:py-6"
+              : twoCols
+                ? fillHeight
+                  ? "flex min-h-0 flex-1 flex-col overflow-hidden p-4 md:ml-64 md:px-16 md:py-6"
+                  : "flex-grow overflow-y-auto p-4 md:ml-64 md:px-16 md:py-6"
+                : "flex-grow p-4 md:ml-64 md:p-12"
           }
         >
           <div
             className={
-              twoCols
-                ? fillHeight
-                  ? "flex min-h-0 w-full flex-1 flex-col"
-                  : "w-full"
-                : "mx-auto max-w-[800px]"
+              academyLayout
+                ? "w-full max-w-3xl"
+                : twoCols
+                  ? fillHeight
+                    ? "flex min-h-0 w-full flex-1 flex-col"
+                    : "w-full"
+                  : "mx-auto max-w-[800px]"
             }
           >
             {courseMetaKickerLeft ||
@@ -447,7 +511,9 @@ export default function CourseIndexClient({
             courseDescription ? (
               <header
                 className={
-                  sectionTitle || !(courseTitle || courseDescription)
+                  academyLayout ||
+                  sectionTitle ||
+                  !(courseTitle || courseDescription)
                     ? "mb-8"
                     : "mb-20"
                 }
@@ -469,9 +535,11 @@ export default function CourseIndexClient({
                 {courseTitle ? (
                   <h1
                     className={
-                      sectionTitle
-                        ? "text-sm font-semibold uppercase tracking-[0.08em] text-slate-500"
-                        : "mb-4 text-[40px] font-semibold tracking-[-0.02em] text-indigo-950"
+                      academyLayout
+                        ? "mb-4 text-[40px] font-semibold tracking-[-0.02em] text-indigo-950"
+                        : sectionTitle
+                          ? "text-sm font-semibold uppercase tracking-[0.08em] text-slate-500"
+                          : "mb-4 text-[40px] font-semibold tracking-[-0.02em] text-indigo-950"
                     }
                   >
                     {courseTitle}
@@ -486,7 +554,31 @@ export default function CourseIndexClient({
             ) : null}
 
             <section className={twoCols && fillHeight ? "min-h-0 flex-1" : undefined}>
-              {twoCols ? (
+              {modules.length === 0 ? (
+                emptyMessage ? (
+                  <p className="rounded-xl border border-slate-200 bg-white px-5 py-8 text-[16px] text-slate-600">
+                    {emptyMessage}
+                  </p>
+                ) : null
+              ) : academyLayout || !twoCols ? (
+                academyLayout ? (
+                  <div className="grid grid-cols-1 gap-3">
+                    <ModuleList
+                      modules={modules}
+                      startIndex={0}
+                      compact
+                      openModuleId={openModuleId}
+                      onToggleModule={(id) =>
+                        setOpenModuleId((current) =>
+                          current === id ? null : id,
+                        )
+                      }
+                    />
+                  </div>
+                ) : (
+                  <ModuleList modules={modules} startIndex={0} />
+                )
+              ) : (
                 <div
                   className={
                     fillHeight
@@ -513,12 +605,10 @@ export default function CourseIndexClient({
                     }
                   />
                 </div>
-              ) : (
-                <ModuleList modules={modules} startIndex={0} />
               )}
             </section>
 
-            {twoCols ? null : <div className="h-30" />}
+            {academyLayout || twoCols ? null : <div className="h-30" />}
           </div>
         </main>
       </div>

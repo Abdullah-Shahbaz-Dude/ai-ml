@@ -27,6 +27,14 @@ export function useAcademyHeaderLabel(label: string) {
   }, [label, setLabel]);
 }
 
+function academyBackHref(pathname: string): string {
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts[0] !== "academy") return "/";
+  if (parts.length <= 1) return "/";
+  if (parts.length === 2) return "/academy";
+  return `/academy/${parts[1]}`;
+}
+
 export default function AcademyShell({
   children,
 }: {
@@ -73,6 +81,15 @@ export default function AcademyShell({
         <header className="relative z-50 shrink-0 border-b border-slate-200 bg-white/80 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-1.5 lg:px-8">
             <div className="flex items-center gap-3">
+              <Link
+                href={academyBackHref(pathname ?? "")}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-800"
+              >
+                <span className="material-symbols-outlined text-[18px] leading-none">
+                  arrow_back
+                </span>
+                <span>Back</span>
+              </Link>
               {label ? (
                 <span className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-500">
                   {label}

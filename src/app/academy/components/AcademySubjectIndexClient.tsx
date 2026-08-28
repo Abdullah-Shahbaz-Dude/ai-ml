@@ -3,6 +3,7 @@
 import CourseIndexClient, {
   type CourseIndexModule,
 } from "../../learn/components/CourseIndexClient";
+import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import { useAcademyHeaderLabel } from "./AcademyShell";
 
 type Props = {
@@ -10,16 +11,139 @@ type Props = {
   subjectTitle: string;
   subjectKicker: string;
   modules: CourseIndexModule[];
+  subjectSlug: string;
+  activeView?: AcademyIndexView;
+};
+
+const VIEW_COPY: Record<
+  AcademyIndexView,
+  { title: string; description: string; emptyMessage?: string }
+> = {
+  theory: {
+    title: "Theory",
+    description:
+      "Chapter notes and explanations, in the same order as your textbook.",
+    emptyMessage: "No theory is available for this course yet.",
+  },
+  exercise: {
+    title: "Exercise",
+    description: "Textbook practice questions, grouped by chapter.",
+    emptyMessage: "No exercises are available for this course yet.",
+  },
+  examples: {
+    title: "Examples",
+    description: "Worked examples that show how each idea is applied.",
+    emptyMessage: "No examples are available for this course yet.",
+  },
+  syllabus: {
+    title: "Syllabus",
+    description: "The course outline will live here.",
+  },
+  lectures: {
+    title: "Lectures",
+    description: "Video lectures for this course will appear here.",
+    emptyMessage: "Lectures are coming soon.",
+  },
+  labs: {
+    title: "Labs",
+    description: "Lab work and practicals for this course will appear here.",
+    emptyMessage: "Labs are coming soon.",
+  },
+  quizzes: {
+    title: "Quizzes",
+    description: "Short quizzes to check your understanding will appear here.",
+    emptyMessage: "Quizzes are coming soon.",
+  },
+  resources: {
+    title: "Resources",
+    description: "Extra notes, files, and links for this course will appear here.",
+    emptyMessage: "Resources are coming soon.",
+  },
 };
 
 export default function AcademySubjectIndexClient({
+  grade,
   subjectTitle,
   subjectKicker,
   modules,
+  subjectSlug,
+  activeView = "theory",
 }: Props) {
+  const baseHref = `/academy/${grade}/${subjectSlug}`;
+  const isPhysics = subjectSlug === "physics";
+  const showExerciseNav =
+    isPhysics || subjectSlug === "math" || subjectSlug === "computer";
+  const showExamplesNav = showExerciseNav;
+  const copy = VIEW_COPY[activeView];
+  const showChapterCount =
+    activeView === "theory" ||
+    activeView === "exercise" ||
+    activeView === "examples";
+
   useAcademyHeaderLabel(
-    `${modules.length} ${modules.length === 1 ? "Chapter" : "Chapters"}`,
+    showChapterCount
+      ? `${modules.length} ${modules.length === 1 ? "Chapter" : "Chapters"}`
+      : "",
   );
+
+  const theoryItem = {
+    label: "Theory",
+    icon: "menu_book",
+    href: baseHref,
+    active: activeView === "theory",
+  };
+
+  const exerciseItem = showExerciseNav
+    ? {
+        label: "Exercise",
+        icon: "fitness_center",
+        href: isPhysics ? `${baseHref}?exercise=all` : `${baseHref}?view=exercise`,
+        active: activeView === "exercise",
+      }
+    : null;
+
+  const syllabusItem = {
+    label: "Syllabus",
+    icon: "list_alt",
+    href: `${baseHref}?view=syllabus`,
+    active: activeView === "syllabus",
+  };
+
+  const examplesItem = showExamplesNav
+    ? {
+        label: "Examples",
+        icon: "lightbulb",
+        href: `${baseHref}?view=examples`,
+        active: activeView === "examples",
+      }
+    : null;
+
+  const placeholderItems = [
+    {
+      label: "Lectures",
+      icon: "video_library",
+      href: `${baseHref}?view=lectures`,
+      active: activeView === "lectures",
+    },
+    {
+      label: "Labs",
+      icon: "terminal",
+      href: `${baseHref}?view=labs`,
+      active: activeView === "labs",
+    },
+    {
+      label: "Quizzes",
+      icon: "quiz",
+      href: `${baseHref}?view=quizzes`,
+      active: activeView === "quizzes",
+    },
+    {
+      label: "Resources",
+      icon: "folder_open",
+      href: `${baseHref}?view=resources`,
+      active: activeView === "resources",
+    },
+  ];
 
   return (
     <CourseIndexClient
@@ -27,25 +151,20 @@ export default function AcademySubjectIndexClient({
       sidebarTitle={subjectTitle}
       progressPct={0}
       sidebarNav={[
-        {
-          label: "Syllabus",
-          icon: "menu_book",
-          href: "/academy",
-          active: true,
-        },
-        { label: "Lectures", icon: "video_library", href: "/academy" },
-        { label: "Labs", icon: "terminal", href: "/academy" },
-        { label: "Quizzes", icon: "quiz", href: "/academy" },
-        { label: "Resources", icon: "folder_open", href: "/academy" },
+        syllabusItem,
+        theoryItem,
+        ...(examplesItem ? [examplesItem] : []),
+        ...(exerciseItem ? [exerciseItem] : []),
+        ...placeholderItems,
       ]}
       courseMetaKickerLeft=""
       courseMetaKickerRight=""
-      courseTitle=""
-      courseDescription=""
+      courseTitle={copy.title}
+      courseDescription={copy.description}
       modules={modules}
       sidebarFullHeight
-      sectionTitle
-      moduleColumns={2}
+      moduleColumns={1}
+      emptyMessage={copy.emptyMessage}
     />
   );
 }

@@ -5,6 +5,14 @@ import { useEffect, useState } from "react";
 import katex from "katex";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import type { AcademyTopicMeta } from "@/lib/content/academy";
+import {
+  isComputerExampleLessonSlug,
+  isComputerExerciseLessonSlug,
+  isMathExampleLessonSlug,
+  isMathExerciseLessonSlug,
+  isPhysicsExampleLessonSlug,
+  isPhysicsExerciseLessonSlug,
+} from "@/lib/content/academyExercises";
 
 type TocItem = {
   depth: number;
@@ -146,6 +154,60 @@ type Props = {
   children: React.ReactNode;
 };
 
+type LessonTopicSet = "exercise" | "examples" | "theory" | "all";
+
+function isExerciseLessonSlug(subject: string, slug: string): boolean {
+  if (subject === "physics") return isPhysicsExerciseLessonSlug(slug);
+  if (subject === "math") return isMathExerciseLessonSlug(slug);
+  if (subject === "computer") return isComputerExerciseLessonSlug(slug);
+  return false;
+}
+
+function isExampleLessonSlug(subject: string, slug: string): boolean {
+  if (subject === "physics") return isPhysicsExampleLessonSlug(slug);
+  if (subject === "math") return isMathExampleLessonSlug(slug);
+  if (subject === "computer") return isComputerExampleLessonSlug(slug);
+  return false;
+}
+
+function lessonTopicSet(subject: string, slug: string): LessonTopicSet {
+  if (subject !== "physics" && subject !== "math" && subject !== "computer") {
+    return "all";
+  }
+  if (isExerciseLessonSlug(subject, slug)) return "exercise";
+  if (isExampleLessonSlug(subject, slug)) return "examples";
+  return "theory";
+}
+
+function matchesLessonTopicSet(
+  subject: string,
+  slug: string,
+  set: LessonTopicSet,
+): boolean {
+  if (set === "all") return true;
+  if (set === "exercise") return isExerciseLessonSlug(subject, slug);
+  if (set === "examples") return isExampleLessonSlug(subject, slug);
+  return (
+    !isExerciseLessonSlug(subject, slug) && !isExampleLessonSlug(subject, slug)
+  );
+}
+
+function subjectIndexHrefForSet(
+  grade: string,
+  subject: string,
+  set: LessonTopicSet,
+): string {
+  if (set === "exercise") {
+    return subject === "physics"
+      ? `/academy/${grade}/physics?exercise=all`
+      : `/academy/${grade}/${subject}?view=exercise`;
+  }
+  if (set === "examples") {
+    return `/academy/${grade}/${subject}?view=examples`;
+  }
+  return `/academy/${grade}/${subject}`;
+}
+
 export default function AcademyLessonPageLayout({
   grade,
   subject,
@@ -263,7 +325,7 @@ export default function AcademyLessonPageLayout({
     return () => window.removeEventListener("hashchange", scrollToHash);
   }, []);
 
-  const sortedTopics = [...topicsInCategory].sort((a, b) => {
+  const sortedTopicsUnfiltered = [...topicsInCategory].sort((a, b) => {
     const aOrder = a.frontmatter.order;
     const bOrder = b.frontmatter.order;
     if (typeof aOrder === "number" || typeof bOrder === "number") {
@@ -273,6 +335,18 @@ export default function AcademyLessonPageLayout({
     const bTitle = b.frontmatter.title || b.slug;
     return aTitle.localeCompare(bTitle);
   });
+
+  const currentTopicSet = lessonTopicSet(subject, currentTopicSlug);
+
+  const sortedTopics = sortedTopicsUnfiltered.filter((t) =>
+    matchesLessonTopicSet(subject, t.slug, currentTopicSet),
+  );
+
+  const subjectIndexHref = subjectIndexHrefForSet(
+    grade,
+    subject,
+    currentTopicSet,
+  );
 
   const currentIdx = sortedTopics.findIndex((t) => t.slug === currentTopicSlug);
   const prev = currentIdx > 0 ? sortedTopics[currentIdx - 1] : undefined;
@@ -374,7 +448,7 @@ export default function AcademyLessonPageLayout({
           </Link>
           <Link
             className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
-            href={`/academy/${grade}/${subject}`}
+            href={subjectIndexHref}
           >
             <span className="material-symbols-outlined">arrow_back</span>
             Back
@@ -486,7 +560,7 @@ export default function AcademyLessonPageLayout({
             </Link>
             <Link
               className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
-              href={`/academy/${grade}/${subject}`}
+              href={subjectIndexHref}
               onClick={() => setMobileNavOpen(false)}
             >
               <span className="material-symbols-outlined">arrow_back</span>
