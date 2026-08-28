@@ -1,0 +1,41 @@
+---
+title: "Algorithm Design Techniques"
+description: "Divide and conquer, greedy algorithms, dynamic programming, and backtracking."
+order: 305
+---
+
+## 3.5 Algorithm Design Techniques
+
+Algorithm design is a critical aspect of problem-solving in computer science. It involves creating systematic methods to solve problems efficiently and effectively. There are several well-known algorithm design techniques that help in developing robust algorithms for a variety of computational problems.
+
+### 3.5.1 Divide and Conquer
+
+Divide and Conquer is a powerful algorithm design technique that works by breaking a large problem into smaller, more manageable parts. Each smaller part is solved independently, and then their solutions are combined to solve the original problem, as shown in Figure 3.6. This approach is particularly effective for problems that can be divided into similar smaller problems, making it easier to find a solution step by step.
+
+**Figure 3.6**
+
+- Divide the problem into smaller parts
+- Conquer each part independently
+- Combine the solutions
+
+Big O notation helps computer scientists understand the efficiency of an algorithm in the worst-case scenario, allowing them to predict how well it will perform as the size of the input data increases.
+
+### 3.5.2 Greedy Algorithms
+
+Greedy algorithms work by making a sequence of choices, each of which is locally optimal, with the hope that these choices will lead to a globally optimal solution. The greedy approach is often used when a problem has an optimal substructure, meaning that the optimal solution to the problem can be constructed from optimal solutions to its sub problems.
+
+**Example:** A classic example of a greedy algorithm is the Coin Change problem. Suppose you have coins of different denominations and you want to make a specific amount with the fewest coins possible. The greedy algorithm would involve choosing the largest denomination coin that does not exceed the remaining amount, then subtracting that value and repeating the process until the desired amount is achieved.
+
+**Tidbits**
+
+> Greedy algorithms are often faster and easier to implement than other techniques, but they don't always guarantee the optimal solution for every problem. Always analyze the problem to ensure that a greedy approach is appropriate.
+
+### 3.5.3 Dynamic Programming
+
+Dynamic Programming (DP) is an optimization technique used to solve problems by breaking them down into simpler subproblems and storing the results of these subproblems to avoid redundant calculations. DP is particularly useful for problems with overlapping subproblems and optimal substructure.
+
+**Example:** The Fibonacci sequence is a well-known example where DP can be applied. Instead of recalculating Fibonacci numbers repeatedly, DP stores the results of each Fibonacci number as it is computed, allowing the algorithm to retrieve these values directly when needed, significantly reducing the number of calculations.
+
+### 3.5.4 Backtracking
+
+Backtracking is a method used in solving problems where you build up a solution step by step. If you find that a particular path doesn't lead to a solution, you simply go back and try a different path. It's like trying out different routes on a map and turning back if you find that you're going the wrong way. This method is often used for problems where you need to look at all possible options, like puzzles or problems that involve different combinations.
