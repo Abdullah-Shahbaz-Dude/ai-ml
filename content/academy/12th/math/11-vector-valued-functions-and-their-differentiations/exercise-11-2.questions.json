@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Find the first-order derivatives of the following vector-valued functions with respect to $t$.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$r(t) = \\left( t^2 + 1 \\right) i + \\left( t^3 + t^2 + 3t \\right) j$"
+        },
+        {
+          "label": "ii",
+          "text": "$r(t) = \\left( t \\sin t - \\cos t \\right) i + \\left( \\cot (t) + \\ln t \\right) j + \\left( \\ln \\left( 1 + t^2 \\right) \\right) k$"
+        },
+        {
+          "label": "iii",
+          "text": "$r(t) = \\dfrac{2}{\\sqrt{1 - t^2}} i + \\dfrac{\\sqrt{3}}{1 + t^2} k$"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "statement": "Find the first-order derivatives of the following vector-valued functions with respect to $t$ at the specified values of $t$.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$r(t) = \\left( \\dfrac{t^2 + 1}{\\sin t} \\right) i + \\left( \\sqrt{t} e^t \\right) j$ at $t = \\dfrac{\\pi}{2}$"
+        },
+        {
+          "label": "ii",
+          "text": "$r(t) = \\left( t \\sqrt{t + 2} \\right) i + \\ln \\left( t + \\sqrt{t^2 + 1} \\right) j$ at $t = 0$"
+        },
+        {
+          "label": "iii",
+          "text": "$r(t) = \\arctan \\left( t \\right) i + \\dfrac{\\sin \\left( t^2 \\right)}{t} j + \\sqrt[3]{1 + t^k}$ at $t = 0$"
+        },
+        {
+          "label": "iv",
+          "text": "$r(t) = t e^{-t} i + \\cos \\left( 3t \\right) j + \\ln \\left( 1 + t^2 \\right) k$ at $t = 0$"
+        }
+      ]
+    }
+  ]
+}

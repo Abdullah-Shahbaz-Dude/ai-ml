@@ -1,0 +1,134 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Find the moment of inertia $I$ of a uniform rectangular plate $ABCD$ about the edge $AD$ when $AD = 3$, $AB = 8$, $BC = 3$, $CD = 8$ and the mass per unit area is 4.",
+      "parts": []
+    },
+    {
+      "number": 2,
+      "statement": "Find the moment of inertia of a uniform triangular lamina about its base.",
+      "parts": []
+    },
+    {
+      "number": 3,
+      "statement": "A particle moves along a straight line with acceleration $a(t) = 12t - 36\\ (\\text{m/s}^2)$ and initial velocity $v(0) = 30\\ \\text{m/s}$.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the velocity function $v(t)$."
+        },
+        {
+          "label": "b",
+          "text": "Find the displacement of the particle during the time period $1 \\leq t \\leq 6$."
+        },
+        {
+          "label": "c",
+          "text": "Find the distance traveled during this time period."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "statement": "A particle moving along a coordinate line at time $t = 0$ is at a position $2\\text{ cm}$ from the origin and traveling at a velocity of $5\\text{ cm/sec}$. If the acceleration of the particle is given by $a(t) = 3 - 4(t + 2)^{-3}$, find the velocity and the position of the particle as functions of $t$.",
+      "parts": []
+    },
+    {
+      "number": 5,
+      "statement": "A projectile is launched vertically upward from an initial height of $s_0$ feet with an initial velocity of $v_0$ ft/s. Neglecting air resistance, show that its height $s(t)$ above the ground at time $t$ is given by $s(t) = -\\dfrac{1}{2}gt^2 + v_0 t + s_0$ where $g > 0$ is the magnitude of the acceleration due to gravity.",
+      "parts": []
+    },
+    {
+      "number": 6,
+      "statement": "In a bacterial culture, the growth rate is proportional to the number of bacteria present. Initially there are 200 bacteria. After 2 hours, there are 1800 bacteria.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the number of bacteria at time $t$ hours."
+        },
+        {
+          "label": "b",
+          "text": "How many bacteria will there be after 4 hours?"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "statement": "The rate of population growth of a small city (in people per year) is modeled by $P'(t) = 800 + 60t$ where $t$ is the number of years after 2025. If the population in 2025 ($t = 0$) was 25,000 people:",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the population function $P(t)$."
+        },
+        {
+          "label": "b",
+          "text": "Estimate the population in 2035."
+        },
+        {
+          "label": "c",
+          "text": "Calculate the total population growth from 2028 to 2033."
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "statement": "Find the integer $b$ such that the average value of $f(x) = 2 + 4x - 3x^2$ on the interval $[2, b]$ equals $-7$.",
+      "parts": []
+    },
+    {
+      "number": 9,
+      "statement": "Let $f$ be continuous, $\\int_0^2 f(x)\\,dx = 5$. If the average value of $f$ on $[0, 4]$ is twice the average value of $f$ on $[0, 2]$, find $\\int_0^4 f(x)\\,dx$.",
+      "parts": []
+    },
+    {
+      "number": 10,
+      "statement": "Let $f$ be continuous, and suppose $\\int_1^3 f(x)\\,dx = 8$. If the average value of $f$ on $[1, 4]$ is three times the average value on $[3, 4]$, find $\\int_1^4 f(x)\\,dx$.",
+      "parts": []
+    },
+    {
+      "number": 11,
+      "statement": "Let $f$ be continuous and suppose $\\int_0^2 f(x)\\,dx = 10$ and $\\int_2^4 f(x)\\,dx = 6$. If the average value of $f$ on $[0, 3]$ equals the average value on $[3, 4]$, find $\\int_0^4 f(x)\\,dx$.",
+      "parts": []
+    },
+    {
+      "number": 12,
+      "statement": "A patient receives an IV bolus dose of a drug. The concentration in the blood is modeled by $C(t) = 12e^{-0.3t}\\ (\\text{mg/L})$ where $t$ is the time in hours since that dose was taken. The minimum effective concentration (MEC) is $3\\ \\text{mg/L}$. The drug is considered effective if total AUC in a 24-hour period is at least $150\\ \\text{mg}\\cdot\\text{h}/\\text{L}$.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find the time $T$ (in hours) when the concentration reaches the MEC."
+        },
+        {
+          "label": "b",
+          "text": "Calculate the AUC from $t = 0$ to $t = T$ for a single dose."
+        },
+        {
+          "label": "c",
+          "text": "Determine if one dose provides enough total AUC over 24 hours. If not, how many doses (given at intervals of $T$ hours) are needed in 24 hours to meet the requirement?"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "statement": "A patient takes a drug every 8 hours. The single-dose concentration (in mg/L) is $C(t) = 12e^{-0.2t}$, where $t$ is time in hours since that dose was taken.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Understanding Contributions: If the patient takes doses at $t = 0$, $t = 8$ and $t = 16$. Write the contribution from each dose separately at time $t = 10$ hours. Then write the total concentration at $t = 10$."
+        },
+        {
+          "label": "b",
+          "text": "Common Mistake: A student calculates concentration at $t = 10$ as $12e^{-0.2 \\times 10} \\approx 1.624\\ \\text{mg/L}$. What is wrong with this calculation?"
+        },
+        {
+          "label": "c",
+          "text": "Just Before vs Just After a Dose: Calculate (i) concentration just before the third dose at $t = 16$ hours; (ii) concentration just after the third dose at $t = 16$ hours."
+        },
+        {
+          "label": "d",
+          "text": "General Formula: Write the general formula for $C_{\\text{total}}(t)$ for $16 \\leq t \\leq 24$, i.e., after 3 doses have been given."
+        }
+      ]
+    }
+  ]
+}

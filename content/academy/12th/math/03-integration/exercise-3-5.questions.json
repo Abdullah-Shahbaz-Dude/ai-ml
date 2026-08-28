@@ -1,0 +1,196 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Evaluate the following definite integrals:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\int_{0}^{\\pi/4} (x^2 + x)\\, dx$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\int_{-2}^{3} (4x^3 + 3x^2 + 2x)\\, dx$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\int_{0}^{\\pi/2} \\sin^2 x\\, dx$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\int_{0}^{\\pi/4} \\dfrac{1}{1 + \\sin x}\\, dx$"
+        },
+        {
+          "label": "v",
+          "text": "$\\int_{0}^{\\pi/2} \\cos^3 \\theta\\, d\\theta$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\int_{0}^{1} \\dfrac{\\sqrt{x}}{1 + x}\\, dx$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\int_{0}^{\\ln(1+x)} \\dfrac{1}{1 + x^2}\\, dx$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\int_{0}^{\\pi/2} \\tan^{-1} x\\, dx$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\int_{0}^{\\pi/2} \\dfrac{\\sin^2 x}{1 + e^{\\cos x}}\\, dx$"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "statement": "Evaluate the following definite integrals:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\int_{-1}^{1} f(x)\\, dx$, where $f(x) = \\begin{cases} 5 - 3x & \\text{if } x \\leq 0 \\\\ 5 + 3x & \\text{if } x > 0 \\end{cases}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\int_{-3}^{5} f(x)\\, dx$, where $f(x) = |x - 4| + |x|$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\int_{-3}^{4} |4 - x^2|\\, dx$"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "statement": "Let $f(x) = \\begin{cases} x^2 & \\text{if } 0 \\leq x \\leq 2 \\\\ 2x + 1 & \\text{if } 2 < x \\leq 4 \\end{cases}$. Here $g(x)$ is defined as $g(x) = f(x) + f(4 - x)$. Compute $\\int_{0}^{4} g(x)\\, dx$.",
+      "parts": []
+    },
+    {
+      "number": 4,
+      "statement": "Simplify:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\int_{0}^{1} f(x)\\, dx - \\int_{0}^{2} f(x)\\, dx - \\int_{0}^{3} f(x)\\, dx + \\int_{0}^{3} f(x)\\, dx$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\int_{0}^{3} 5f(x)\\, dx - \\int_{0}^{3} 5f(4 - x)\\, dx - \\int_{0}^{5} 5f(x)\\, dx - \\int_{0}^{5} 4f(5 - x)\\, dx$"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "statement": "Prove that $\\int_{0}^{1} x^m (1-x)^n\\, dx = \\int_{0}^{1} x^n (1-x)^m\\, dx$ and hence evaluate $\\int_{0}^{1} x(1-x)^{10}\\, dx$.",
+      "parts": []
+    },
+    {
+      "number": 6,
+      "statement": "Evaluate the following definite integrals:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\int_{0}^{4} x\\sqrt{4-x}\\, dx$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\int_{0}^{1} \\dfrac{x^2}{\\sqrt{1-x}}\\, dx$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\int_{-1}^{1} \\dfrac{e^x - 1}{e^x + 1}\\, dx$"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "statement": "Let $f(x)$ be a function satisfying $f(x) + f(-x) = x^2 + x^3$ for all $x$. Evaluate the definite integral $\\int_{-2}^{2} f(x)\\, dx$.",
+      "parts": []
+    },
+    {
+      "number": 8,
+      "statement": "Let $\\int_{0}^{3} f(x)\\, dx = 20$, $\\int_{0}^{3} f(x)\\, dx = 45$. Evaluate $\\int_{0}^{3} f(x)\\, dx$.",
+      "parts": []
+    },
+    {
+      "number": 9,
+      "statement": "Given that $\\int_{0}^{3} f(x)\\, dx = 16$ and $\\int_{0}^{3} f(x)\\, dx = 12$. Evaluate the integral $\\int_{0}^{3} (2f(x) + 5)\\, dx$.",
+      "parts": []
+    },
+    {
+      "number": 10,
+      "statement": "If $f(4-x) = f(x)$, show that $\\int_{0}^{2} f(2x)\\, dx = \\int_{0}^{2} f(x)\\, dx$.",
+      "parts": []
+    },
+    {
+      "number": 11,
+      "statement": "Show that $\\int_{-1}^{1} (1-x)f\\left(1-x^2\\right)dx = \\int_{-1}^{1} f\\left(1-x^2\\right)dx$.",
+      "parts": []
+    },
+    {
+      "number": 12,
+      "statement": "If $f(a+x) + f(a-x) = 0$, show that $\\int_{0}^{2a} f(x)\\, dx = 0$.",
+      "parts": []
+    },
+    {
+      "number": 13,
+      "statement": "Show that $\\int_{-a}^{a} \\dfrac{f(x)}{1+e^x}\\, dx = \\int_{0}^{a} f(x)\\, dx$, where $f(x)$ is an even function. Hence or otherwise evaluate $\\int_{-a}^{a} \\dfrac{x^2}{1+e^x}\\, dx$.",
+      "parts": []
+    },
+    {
+      "number": 14,
+      "statement": "Given the function $f(x)$ satisfies: (i) $\\int_{0}^{4} f(x)\\, dx = 12$, (ii) $f(4-x) = f(x)$, (iii) $f(x+2) = f(x)$. Evaluate $\\int_{0}^{5} f(x)\\, dx$.",
+      "parts": []
+    },
+    {
+      "number": 15,
+      "statement": "Show that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\int_{\\pi/6}^{\\pi/3} \\ln(\\tan x)\\, dx = 0$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\int_{0}^{\\pi} \\dfrac{\\sin x \\cos x}{1+e^{\\sin x}}\\, dx = 0$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\int_{0}^{\\pi} x(x - \\pi) \\cos(x - \\pi)\\, dx = 0$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\int_{1}^{3} \\dfrac{(x - 2)^3 + 4(x - 2)}{1 + e^{(x - 2)^2}}\\, dx = 0$"
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "statement": "Evaluate the following definite integrals:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\int_{1}^{3} \\dfrac{x^2}{x^2 + (4 - x)^2}\\, dx$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\int_{0}^{\\ln 2} \\dfrac{e^x}{e^x + 2e^{-x}}\\, dx$"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "statement": "Find the indicated derivatives:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\dfrac{d}{dt} \\int_{1}^{t} \\dfrac{\\sin y}{1 + \\sqrt{y}}\\, dy$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\dfrac{d}{dx} \\int_{a}^{b} \\dfrac{1}{1 + t^2}\\, dt$"
+        }
+      ]
+    }
+  ]
+}

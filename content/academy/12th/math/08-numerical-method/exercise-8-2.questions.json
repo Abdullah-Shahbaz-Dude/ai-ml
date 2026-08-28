@@ -1,0 +1,74 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Find the real roots of the following functions correct to $3$ decimal places using the bisection method, within the specified interval of sign change.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$f(x) = x^2 \\sin(x) - 1 : [1, 2]$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = 3x - \\cos x - 1 : [0, 1]$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x) = x^4 - 2x - 10 : [1, 2]$"
+        },
+        {
+          "label": "iv",
+          "text": "$f(x) = x^3 - 3x - 10 : [2, 3]$"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "statement": "Find the real roots of nonlinear equations correct to $2$ decimal places using the Regula-Falsi method, by finding some interval of sign change if not specified.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$3x^3 - 9x^2 + 8 = 0 ; [2, 3]$"
+        },
+        {
+          "label": "ii",
+          "text": "$x^2 + 4 \\sin x = 0 ; [-2.2, -1]$"
+        },
+        {
+          "label": "iii",
+          "text": "$xe^x = 2$"
+        },
+        {
+          "label": "iv",
+          "text": "$3x + \\sin x = e^x$"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "statement": "Find the real roots of nonlinear equations using the Newton-Raphson method.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$x^3 + x^2 = 3(x + 1)$ near $x = 1$ accurate to $2$ decimal places."
+        },
+        {
+          "label": "ii",
+          "text": "$e^x = 4x$ near $x = 2$ accurate to $3$ decimal places."
+        },
+        {
+          "label": "iii",
+          "text": "$x^3 + 2x - 5 = 0$ accurate to $4$ decimal places."
+        },
+        {
+          "label": "iv",
+          "text": "$3x + \\sin x = e^x$ accurate to $3$ decimal places."
+        },
+        {
+          "label": "v",
+          "text": "$\\tan(x) = x$ around $x_0 = 4.3$ accurate to $4$ decimal places."
+        }
+      ]
+    }
+  ]
+}
