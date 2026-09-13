@@ -1,355 +1,210 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import CourseIndexClient from "../components/CourseIndexClient";
-
+import CourseIndexClient, {
+  type CourseIndexModule,
+} from "../components/CourseIndexClient";
+import type { AcademyTopicMeta } from "@/lib/content/academy";
+import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/learn";
+import {
+  academyExerciseHref,
+  academyPythonExercises,
+  academyPythonTheory,
+  advancedLearnTopics,
+  basicLessonHref,
+  intermediateLearnTopics,
+  learnLessonHref,
+} from "@/lib/content/learnPython";
 
-const CATEGORIES = [
-  {
-    slug: "fundamentals",
-    label: "Python Fundamentals",
-    topics: [
-      "Syntax & Variables",
-      "Data Types",
-      "Control Flow",
-      "Functions",
-      "Exception Handling",
-      "File I/O",
-      "Modules & Packages",
-      "Standard Library",
-      "Best Practices",
-    ],
-    chapters: [
-      {
-        title: "Python Syntax & Variables",
-        description:
-          "Master Python syntax, variable assignment, naming conventions, and basic programming concepts.",
-        slug: "python-syntax-variables",
-      },
-      {
-        title: "Data Types & Operations",
-        description:
-          "Numbers, strings, booleans, and operations. Understanding Python's dynamic typing system.",
-        slug: "data-types-operations",
-      },
-      {
-        title: "Control Flow Mastery",
-        description:
-          "Conditionals, loops, break/continue, and controlling program execution flow.",
-        slug: "control-flow-mastery",
-      },
-      {
-        title: "Functions & Scope",
-        description:
-          "Function definition, parameters, return values, scope, and functional programming concepts.",
-        slug: "functions-scope",
-      },
-      {
-        title: "Exception Handling",
-        description:
-          "Try/except blocks, custom exceptions, and robust error handling strategies.",
-        slug: "exception-handling",
-      },
-      {
-        title: "File I/O & Data Persistence",
-        description:
-          "Reading/writing files, working with different file formats, and data persistence.",
-        slug: "file-io-data-persistence",
-      },
-      {
-        title: "Modules & Packages",
-        description:
-          "Creating modules, package structure, imports, and organizing Python code.",
-        slug: "modules-packages",
-      },
-    ],
+type Props = {
+  view: AcademyIndexView;
+  learnTopics: LearnTopicMeta[];
+  academyTopics: AcademyTopicMeta[];
+};
+
+const VIEW_COPY: Record<
+  AcademyIndexView,
+  { title: string; description: string; emptyMessage?: string }
+> = {
+  theory: {
+    title: "Theory",
+    description:
+      "Chapter notes and explanations, grouped by Basic, Intermediate, and Advanced.",
+    emptyMessage: "No theory is available for this course yet.",
   },
-  {
-    slug: "data-structures",
-    label: "Data Structures",
-    topics: [
-      "Lists & Tuples",
-      "Dictionaries & Sets",
-      "Strings & Methods",
-      "Collections Module",
-      "Data Manipulation",
-      "Comprehensions",
-      "Iterators",
-      "Generators",
-      "Advanced Structures",
-    ],
-    chapters: [
-      {
-        title: "Lists & Tuples Mastery",
-        description:
-          "List operations, methods, slicing, and when to use tuples vs lists.",
-        slug: "lists-tuples-mastery",
-      },
-      {
-        title: "Dictionaries & Sets",
-        description:
-          "Dictionary operations, set theory, and efficient data lookups and operations.",
-        slug: "dictionaries-sets",
-      },
-      {
-        title: "String Manipulation",
-        description:
-          "String methods, formatting, regular expressions, and text processing techniques.",
-        slug: "string-manipulation",
-      },
-      {
-        title: "Collections Module",
-        description:
-          "Counter, defaultdict, OrderedDict, and specialized data structures.",
-        slug: "collections-module",
-      },
-      {
-        title: "List & Dict Comprehensions",
-        description:
-          "Pythonic data transformation with comprehensions and generator expressions.",
-        slug: "comprehensions",
-      },
-      {
-        title: "Iterators & Generators",
-        description:
-          "Creating iterators, generator functions, and memory-efficient data processing.",
-        slug: "iterators-generators",
-      },
-      {
-        title: "Advanced Data Structures",
-        description:
-          "Stacks, queues, trees, and implementing custom data structures in Python.",
-        slug: "advanced-data-structures",
-      },
-    ],
+  exercise: {
+    title: "Exercise",
+    description: "Textbook practice questions, grouped by level.",
+    emptyMessage: "No exercises are available for this course yet.",
   },
-  {
-    slug: "oop-advanced",
-    label: "OOP & Advanced Python",
-    topics: [
-      "Classes & Objects",
-      "Inheritance",
-      "Polymorphism",
-      "Decorators",
-      "Context Managers",
-      "Metaclasses",
-      "Descriptors",
-      "Design Patterns",
-      "Async Programming",
-    ],
-    chapters: [
-      {
-        title: "Object-Oriented Programming",
-        description:
-          "Classes, objects, attributes, methods, and OOP principles in Python.",
-        slug: "object-oriented-programming",
-      },
-      {
-        title: "Inheritance & Polymorphism",
-        description:
-          "Class inheritance, method overriding, and polymorphic behavior.",
-        slug: "inheritance-polymorphism",
-      },
-      {
-        title: "Decorators Deep Dive",
-        description:
-          "Function decorators, class decorators, and metaprogramming techniques.",
-        slug: "decorators-deep-dive",
-      },
-      {
-        title: "Context Managers",
-        description:
-          "With statements, creating context managers, and resource management.",
-        slug: "context-managers",
-      },
-      {
-        title: "Metaclasses & Descriptors",
-        description:
-          "Advanced Python features for framework development and metaprogramming.",
-        slug: "metaclasses-descriptors",
-      },
-      {
-        title: "Design Patterns in Python",
-        description:
-          "Common design patterns implemented in Python: Singleton, Factory, Observer, etc.",
-        slug: "design-patterns-python",
-      },
-      {
-        title: "Async Programming",
-        description:
-          "Asyncio, async/await, and building asynchronous Python applications.",
-        slug: "async-programming",
-      },
-      {
-        title: "Performance Optimization",
-        description:
-          "Profiling, optimization techniques, and writing efficient Python code.",
-        slug: "performance-optimization",
-      },
-    ],
+  examples: {
+    title: "Examples",
+    description: "Worked examples that show how each idea is applied.",
+    emptyMessage: "No examples are available for this course yet.",
   },
-  {
-    slug: "web-data-science",
-    label: "Web & Data Science",
-    topics: [
-      "Web Frameworks",
-      "APIs & REST",
-      "Database Integration",
-      "Data Analysis",
-      "Machine Learning",
-      "Web Scraping",
-      "Testing",
-      "Deployment",
-      "DevOps",
-    ],
-    chapters: [
-      {
-        title: "Web Development with Flask",
-        description:
-          "Building web applications, routing, templates, and RESTful APIs with Flask.",
-        slug: "web-development-flask",
-      },
-      {
-        title: "Django Framework",
-        description:
-          "Full-stack web development with Django: models, views, templates, and admin.",
-        slug: "django-framework",
-      },
-      {
-        title: "FastAPI for Modern APIs",
-        description:
-          "Building high-performance APIs with FastAPI, automatic documentation, and async support.",
-        slug: "fastapi-modern-apis",
-      },
-      {
-        title: "Database Integration",
-        description:
-          "SQLAlchemy, database connections, and working with SQL and NoSQL databases.",
-        slug: "database-integration",
-      },
-      {
-        title: "Data Analysis with Pandas",
-        description:
-          "Data manipulation, analysis, and visualization with pandas and related libraries.",
-        slug: "data-analysis-pandas",
-      },
-      {
-        title: "Machine Learning with Python",
-        description:
-          "Scikit-learn, model building, evaluation, and ML pipeline development.",
-        slug: "machine-learning-python",
-      },
-      {
-        title: "Web Scraping & Automation",
-        description:
-          "BeautifulSoup, Scrapy, and automating web interactions with Python.",
-        slug: "web-scraping-automation",
-      },
-      {
-        title: "Testing & Quality Assurance",
-        description:
-          "Pytest, unit testing, integration testing, and maintaining code quality.",
-        slug: "testing-quality-assurance",
-      },
-    ],
+  syllabus: {
+    title: "Syllabus",
+    description: "The course outline will live here.",
   },
-] as const;
+  lectures: {
+    title: "Lectures",
+    description: "Video lectures for this course will appear here.",
+    emptyMessage: "Lectures are coming soon.",
+  },
+  labs: {
+    title: "Labs",
+    description: "Lab work and practicals for this course will appear here.",
+    emptyMessage: "Labs are coming soon.",
+  },
+  quizzes: {
+    title: "Quizzes",
+    description: "Short quizzes to check your understanding will appear here.",
+    emptyMessage: "Quizzes are coming soon.",
+  },
+  resources: {
+    title: "Resources",
+    description: "Extra notes, files, and links for this course will appear here.",
+    emptyMessage: "Resources are coming soon.",
+  },
+};
 
-export default function PythonClient({ topics }: { topics: LearnTopicMeta[] }) {
-  const searchParams = useSearchParams();
+function theoryModules(
+  learnTopics: LearnTopicMeta[],
+  academyTopics: AcademyTopicMeta[],
+): CourseIndexModule[] {
+  const basic = academyPythonTheory(academyTopics);
+  const intermediate = intermediateLearnTopics(learnTopics);
+  const advanced = advancedLearnTopics(learnTopics);
 
-  const grouped = topics.reduce<Record<string, LearnTopicMeta[]>>((acc, t) => {
-    const cat = t.frontmatter.category ?? "general";
-    (acc[cat] ??= []).push(t);
-    return acc;
-  }, {});
-
-  const moduleDefs = [
-    { key: "the-sandbox", title: "Chapter 1: The Sandbox" },
-    { key: "atoms-of-data", title: "Chapter 2: The Atoms of Data" },
-    { key: "controlling-the-flow", title: "Chapter 3: Controlling the Flow" },
+  return [
     {
-      key: "collections-bags-of-data",
-      title: "Chapter 4: Collections - Bags of Data",
-    },
-    { key: "mapping-reality", title: "Chapter 5: Mapping Reality" },
-    {
-      key: "functions-reusable-logic",
-      title: "Chapter 6: Functions - Reusable Logic",
-    },
-    {
-      key: "advanced-function-mechanics",
-      title: "Chapter 7: Advanced Function Mechanics",
-    },
-    {
-      key: "oop",
-      title: "Chapter 8: Object-Oriented Programming (OOP)",
-    },
-    { key: "error-handling", title: "Chapter 10: Error Handling" },
-    { key: "file-io", title: "Chapter 11: File I/O" },
-    { key: "capstone-project", title: "Chapter 12: Capstone Project" },
-  ] as const;
-
-  const moduleKeys = moduleDefs
-    .map((m) => m.key)
-    .filter((k) => (grouped[k]?.length ?? 0) > 0);
-
-  const categoryParam = searchParams.get("category") ?? moduleKeys[0];
-
-  const modules = moduleKeys.map((key, moduleIndex) => {
-    const items = grouped[key] ?? [];
-    const sortedItems = [...items].sort((a, b) => {
-      const aOrder = a.frontmatter.order;
-      const bOrder = b.frontmatter.order;
-      if (typeof aOrder === "number" || typeof bOrder === "number") {
-        return (aOrder ?? 1e9) - (bOrder ?? 1e9);
-      }
-      const aTitle = a.frontmatter.title || a.slug;
-      const bTitle = b.frontmatter.title || b.slug;
-      return aTitle.localeCompare(bTitle);
-    });
-
-    const moduleTitle =
-      moduleDefs.find((m) => m.key === key)?.title ??
-      key
-        .split("-")
-        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-        .join(" ");
-    return {
-      numberLabel: String(moduleIndex + 1).padStart(2, "0"),
-      title: moduleTitle,
-      open: key === categoryParam,
-      lessons: sortedItems.map((t, lessonIndex) => ({
-        label: `LESSON ${moduleIndex + 1}.${t.frontmatter.order ?? lessonIndex + 1}`,
+      numberLabel: "01",
+      title: "Basic Level",
+      open: true,
+      lessons: basic.map((t, i) => ({
+        label: `LESSON 1.${i + 1}`,
         title: t.frontmatter.title || t.slug,
-        href: `/learn/python/${key}/${t.slug}`,
+        href: basicLessonHref(t.slug),
       })),
-    };
-  });
+    },
+    {
+      numberLabel: "02",
+      title: "Intermediate",
+      lessons: intermediate.map((t, i) => ({
+        label: `LESSON 2.${i + 1}`,
+        title: t.frontmatter.title || t.slug,
+        href: learnLessonHref(t.frontmatter.category ?? "", t.slug),
+      })),
+    },
+    {
+      numberLabel: "03",
+      title: "Advanced",
+      lessons: advanced.map((t, i) => ({
+        label: `LESSON 3.${i + 1}`,
+        title: t.frontmatter.title || t.slug,
+        href: learnLessonHref(t.frontmatter.category ?? "", t.slug),
+      })),
+    },
+  ].filter((m) => m.lessons.length > 0);
+}
+
+function exerciseModules(academyTopics: AcademyTopicMeta[]): CourseIndexModule[] {
+  const exercises = academyPythonExercises(academyTopics);
+  if (exercises.length === 0) return [];
+  return [
+    {
+      numberLabel: "01",
+      title: "Basic Level",
+      open: true,
+      lessons: exercises.map((t, i) => ({
+        label: `EXERCISE ${i + 1}`,
+        title: t.frontmatter.title || t.slug,
+        href: academyExerciseHref(t.slug),
+      })),
+    },
+  ];
+}
+
+export default function PythonClient({
+  view,
+  learnTopics,
+  academyTopics,
+}: Props) {
+  const copy = VIEW_COPY[view];
+  const modules =
+    view === "theory"
+      ? theoryModules(learnTopics, academyTopics)
+      : view === "exercise"
+        ? exerciseModules(academyTopics)
+        : [];
+
+  const baseHref = "/learn/python";
 
   return (
     <CourseIndexClient
       sidebarKicker="Python"
-      sidebarTitle="Module Index"
-      progressPct={20}
+      sidebarTitle="Python Programming"
+      progressPct={0}
       sidebarNav={[
         {
           label: "Syllabus",
-          icon: "menu_book",
-          href: "/learn/python",
-          active: true,
+          icon: "list_alt",
+          href: `${baseHref}?view=syllabus`,
+          active: view === "syllabus",
         },
-        { label: "Lectures", icon: "video_library", href: "/learn/python" },
-        { label: "Labs", icon: "terminal", href: "/learn/python" },
-        { label: "Quizzes", icon: "quiz", href: "/learn/python" },
-        { label: "Resources", icon: "folder_open", href: "/learn/python" },
+        {
+          label: "Theory",
+          icon: "menu_book",
+          href: baseHref,
+          active: view === "theory",
+        },
+        {
+          label: "Examples",
+          icon: "lightbulb",
+          href: `${baseHref}?view=examples`,
+          active: view === "examples",
+        },
+        {
+          label: "Exercise",
+          icon: "fitness_center",
+          href: `${baseHref}?view=exercise`,
+          active: view === "exercise",
+        },
+        {
+          label: "Lectures",
+          icon: "video_library",
+          href: `${baseHref}?view=lectures`,
+          active: view === "lectures",
+        },
+        {
+          label: "Labs",
+          icon: "terminal",
+          href: `${baseHref}?view=labs`,
+          active: view === "labs",
+        },
+        {
+          label: "Quizzes",
+          icon: "quiz",
+          href: `${baseHref}?view=quizzes`,
+          active: view === "quizzes",
+        },
+        {
+          label: "Resources",
+          icon: "folder_open",
+          href: `${baseHref}?view=resources`,
+          active: view === "resources",
+        },
       ]}
-      courseMetaKickerLeft="Advanced Track"
-      courseMetaKickerRight="24 Lessons • 8 Labs"
-      courseTitle="Python Programming"
-      courseDescription="Master Python programming from basics to advanced concepts. Essential foundation for AI, data science, web development, and modern software engineering in 2026."
+      courseMetaKickerLeft=""
+      courseMetaKickerRight=""
+      courseTitle={copy.title}
+      courseDescription={copy.description}
       modules={modules}
+      sidebarFullHeight
+      fullBleed
+      moduleColumns={1}
+      emptyMessage={copy.emptyMessage}
+      sidebarBackHref="/learn"
     />
   );
 }

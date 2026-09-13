@@ -369,6 +369,9 @@ export default function DeepLearningClient({
       courseTitle="Deep Learning"
       courseDescription="Neural networks as compositions of linear maps plus nonlinearities — and the training dynamics that make them work. Master modern architectures, training techniques, and generative AI for 2026 systems."
       modules={modules}
+      sidebarFullHeight
+      fullBleed
+      sidebarBackHref="/learn"
     />
   );
 }

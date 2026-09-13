@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 
 type NavItem = {
   label: string;
@@ -27,10 +27,6 @@ type Props = {
   baseHref: string;
 };
 
-function clamp(n: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, n));
-}
-
 export default function CourseCatalogClient({
   brandLabel,
   sidebarTitle,
@@ -41,21 +37,9 @@ export default function CourseCatalogClient({
   chapters,
   baseHref,
 }: Props) {
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const scrollTop = window.scrollY || doc.scrollTop;
-      const scrollHeight = doc.scrollHeight - doc.clientHeight;
-      const pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-      setScrollProgress(clamp(pct, 0, 100));
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const backHref =
+    sidebarItems.find((item) => item.label === "All Courses")?.href ??
+    "/learn";
 
   const masonryItems = useMemo(() => {
     return chapters.slice(0, 8).map((ch, index) => {
@@ -72,13 +56,22 @@ export default function CourseCatalogClient({
   }, [chapters]);
 
   return (
-    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12 min-h-screen bg-[#f7f9fb] text-slate-900">
-      <aside className="fixed left-0 top-0 hidden h-full w-64 flex-col space-y-2 border-r border-slate-200 bg-slate-50 pt-20 pb-8 lg:flex">
+    <div className="flex h-full min-h-0 overflow-hidden bg-[#f7f9fb] text-slate-900">
+      <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col space-y-2 border-r border-slate-200 bg-slate-50 py-6 lg:flex">
         <div className="mb-6 px-6">
           <h2 className="text-lg font-black text-slate-900">{sidebarTitle}</h2>
           <p className="text-[10px] uppercase tracking-widest text-slate-500">
             {sidebarSubtitle}
           </p>
+          <Link
+            className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+            href={backHref}
+          >
+            <span className="material-symbols-outlined text-lg">
+              arrow_back
+            </span>
+            <span>Back</span>
+          </Link>
         </div>
 
         <nav className="flex-1 space-y-1">
@@ -118,7 +111,7 @@ export default function CourseCatalogClient({
         </div>
       </aside>
 
-      <main className="min-h-screen px-8 pb-16 pt-24 lg:ml-64">
+      <main className="min-h-0 flex-1 overflow-y-auto px-8 pb-16 pt-8 lg:ml-64">
         <div className="mx-auto max-w-[1280px]">
           <header className="mb-12">
             <h1 className="text-[40px] font-semibold tracking-[-0.02em] text-indigo-900 mb-4">
@@ -190,33 +183,33 @@ export default function CourseCatalogClient({
                   href={`${baseHref}?topic=${encodeURIComponent(ch.title)}`}
                   className={
                     tall
-                      ? "course-masonry-item-tall group flex cursor-pointer flex-col justify-between border border-slate-200 bg-white p-8 transition-all hover:border-indigo-300"
-                      : "group cursor-pointer border border-slate-200 bg-white p-8 transition-all hover:border-indigo-300"
+                      ? "course-masonry-item-tall group flex h-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden border border-slate-200 bg-white p-6 transition-all hover:border-indigo-300"
+                      : "group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden border border-slate-200 bg-white p-6 transition-all hover:border-indigo-300"
                   }
                 >
                   {tall ? (
-                    <div className="space-y-6">
+                    <div className="min-w-0 space-y-4">
                       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 transition-transform group-hover:scale-110">
                         <span className="material-symbols-outlined text-4xl text-indigo-800">
                           psychology
                         </span>
                       </div>
-                      <h3 className="font-[var(--font-ui)] text-[24px] font-medium leading-[1.4] text-slate-900">
+                      <h3 className="font-[var(--font-ui)] text-balance break-words text-[22px] font-medium leading-snug text-slate-900">
                         {ch.title}
                       </h3>
-                      <p className="font-[var(--font-ui)] text-sm text-slate-600">
+                      <p className="font-[var(--font-ui)] text-sm leading-relaxed text-slate-600">
                         {ch.description}
                       </p>
                     </div>
                   ) : (
                     <>
-                      <span className="material-symbols-outlined mb-6 block text-3xl text-indigo-800">
+                      <span className="material-symbols-outlined mb-4 block shrink-0 text-3xl text-indigo-800">
                         translate
                       </span>
-                      <h3 className="mb-2 font-[var(--font-ui)] text-[24px] font-medium leading-[1.4] text-slate-900">
+                      <h3 className="mb-2 font-[var(--font-ui)] text-balance break-words text-[22px] font-medium leading-snug text-slate-900">
                         {ch.title}
                       </h3>
-                      <p className="font-[var(--font-ui)] text-sm text-slate-600">
+                      <p className="min-w-0 font-[var(--font-ui)] text-sm leading-relaxed text-slate-600">
                         {ch.description}
                       </p>
                     </>
@@ -246,13 +239,6 @@ export default function CourseCatalogClient({
       >
         <span className="material-symbols-outlined">add</span>
       </button>
-
-      <div className="fixed left-0 top-16 z-50 h-[2px] w-full bg-slate-100">
-        <div
-          className="h-full bg-indigo-900"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
     </div>
   );
 }

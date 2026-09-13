@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
-import Header from "./Header";
-import Footer from "./Footer";
+import SiteChrome from "./SiteChrome";
 
 const uiFont = Inter({ subsets: ["latin"], variable: "--font-ui" });
 const articleFont = Inter({ subsets: ["latin"], variable: "--font-article" });
@@ -50,14 +49,10 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${uiFont.variable} ${articleFont.variable} min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased`}
+        className={`${uiFont.variable} ${articleFont.variable} flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)] antialiased`}
       >
         <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_#f8fafc_0,_#f1f5f9_40%,_#fff_100%)]" />
-        <Header />
-        <main className="mx-auto max-w-6xl px-4 py-10 sm:py-12">
-          {children}
-        </main>
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

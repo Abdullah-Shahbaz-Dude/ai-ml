@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import CodeBlock from "@/app/learn/components/CodeBlock";
 import Tabs, { Tab } from "@/app/learn/components/Tabs";
+import UniformAccelerationSim from "@/app/academy/components/UniformAccelerationSim";
 
 type Props = {
   markdown: string;
@@ -23,13 +24,50 @@ function normalizeText(children: unknown): string {
   return "";
 }
 
+type SimAttrs = {
+  simType?: string;
+  vi?: number;
+  a?: number;
+  t?: number;
+  vf?: number;
+  s?: number;
+};
+
 type ParsedBlock =
   | { type: "markdown"; content: string }
   | {
       type: "tabs";
       defaultValue?: string;
       tabs: Array<{ value?: string; label?: string; content: string }>;
-    };
+    }
+  | { type: "sim"; attrs: SimAttrs };
+
+function parseAttrNumber(
+  attrs: string,
+  name: string,
+): number | undefined {
+  const match = attrs.match(
+    new RegExp(`${name}\\s*=\\s*"([^"]+)"|${name}\\s*=\\s*'([^']+)'`),
+  );
+  const raw = match?.[1] ?? match?.[2];
+  if (raw == null || raw === "") return undefined;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : undefined;
+}
+
+function parseSimAttrs(attrs: string): SimAttrs {
+  const typeMatch = attrs.match(
+    /type\s*=\s*"([^"]+)"|type\s*=\s*'([^']+)'/,
+  );
+  return {
+    simType: typeMatch?.[1] ?? typeMatch?.[2],
+    vi: parseAttrNumber(attrs, "vi"),
+    a: parseAttrNumber(attrs, "a"),
+    t: parseAttrNumber(attrs, "t"),
+    vf: parseAttrNumber(attrs, "vf"),
+    s: parseAttrNumber(attrs, "s"),
+  };
+}
 
 function parseTabsBlocks(markdown: string): ParsedBlock[] {
   const lines = markdown.split("\n");
@@ -46,6 +84,17 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
 
   while (i < lines.length) {
     const line = lines[i].replace(/\r$/, "");
+    const simStart = line.match(/^\s*:::sim\{([^}]*)\}\s*$/);
+    if (simStart) {
+      flushBuffer();
+      blocks.push({ type: "sim", attrs: parseSimAttrs(simStart[1] ?? "") });
+      i += 1;
+      if (i < lines.length && lines[i].replace(/\r$/, "").match(/^\s*:::\s*$/)) {
+        i += 1;
+      }
+      continue;
+    }
+
     const tabsStart = line.match(/^\s*:::tabs\{([^}]*)\}\s*$/);
     if (!tabsStart) {
       buffer.push(line);
@@ -204,6 +253,22 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
               {block.content}
             </ReactMarkdown>
           );
+        }
+
+        if (block.type === "sim") {
+          if (block.attrs.simType === "uniform-acceleration") {
+            return (
+              <UniformAccelerationSim
+                key={`sim-${idx}`}
+                vi={block.attrs.vi}
+                a={block.attrs.a}
+                t={block.attrs.t}
+                vf={block.attrs.vf}
+                s={block.attrs.s}
+              />
+            );
+          }
+          return null;
         }
 
         return (

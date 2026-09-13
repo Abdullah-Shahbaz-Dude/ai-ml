@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import SidebarBackLink from "@/app/components/SidebarBackLink";
 
 export type CourseIndexLesson = {
   label: string;
@@ -42,14 +43,12 @@ type Props = {
   courseDescription: string;
   modules: CourseIndexModule[];
   sidebarFullHeight?: boolean;
+  fullBleed?: boolean;
   sectionTitle?: boolean;
   moduleColumns?: 1 | 2;
   emptyMessage?: string;
+  sidebarBackHref?: string;
 };
-
-function clamp(n: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, n));
-}
 
 function format2(n: number) {
   return String(n).padStart(2, "0");
@@ -367,7 +366,7 @@ function ModuleList({
 export default function CourseIndexClient({
   sidebarKicker,
   sidebarTitle,
-  progressPct,
+  progressPct: _progressPct,
   sidebarNav,
   courseMetaKickerLeft,
   courseMetaKickerRight,
@@ -375,11 +374,12 @@ export default function CourseIndexClient({
   courseDescription,
   modules,
   sidebarFullHeight = false,
+  fullBleed = false,
   sectionTitle = false,
   moduleColumns = 1,
   emptyMessage,
+  sidebarBackHref,
 }: Props) {
-  const pct = clamp(progressPct, 0, 100);
   const academyLayout = sidebarFullHeight;
   const twoCols = moduleColumns === 2 && !academyLayout;
   const splitAt = Math.ceil(modules.length / 2);
@@ -396,7 +396,9 @@ export default function CourseIndexClient({
   return (
     <div
       className={
-        academyLayout
+        academyLayout && fullBleed
+          ? "flex h-full min-h-0 flex-col overflow-hidden bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
+          : academyLayout
           ? "min-h-full bg-[#f7f9fb] font-[var(--font-ui)] text-slate-900"
           : twoCols
             ? fillHeight
@@ -407,13 +409,17 @@ export default function CourseIndexClient({
     >
       <div
         className={
-          twoCols && fillHeight ? "flex min-h-0 flex-1" : "flex min-h-screen"
+          twoCols && fillHeight
+            ? "flex min-h-0 flex-1"
+            : fullBleed
+              ? "flex min-h-0 flex-1"
+              : "flex min-h-screen"
         }
       >
         <aside
           className={
             sidebarFullHeight
-              ? "fixed left-0 top-0 z-[60] hidden h-screen w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
+              ? "fixed left-0 top-0 hidden h-screen w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
               : "fixed left-0 top-16 hidden h-[calc(100vh-64px)] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
           }
         >
@@ -435,15 +441,17 @@ export default function CourseIndexClient({
               </div>
             </div>
 
-            <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-slate-200">
-              <div
-                className="h-full bg-indigo-900"
-                style={{ width: `${pct}%` }}
-              />
-            </div>
-            <div className="mt-1 text-[10px] font-bold text-slate-500">
-              {Math.round(pct)}% COMPLETED
-            </div>
+            {sidebarBackHref ? (
+              <SidebarBackLink
+                className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+                href={sidebarBackHref}
+              >
+                <span className="material-symbols-outlined text-lg">
+                  arrow_back
+                </span>
+                <span>Back</span>
+              </SidebarBackLink>
+            ) : null}
           </div>
 
           <nav className="flex-grow space-y-1">
@@ -486,7 +494,7 @@ export default function CourseIndexClient({
         <main
           className={
             academyLayout
-              ? "flex-grow overflow-y-auto p-4 md:ml-64 md:px-16 md:py-6"
+              ? "min-h-0 flex-1 overflow-y-auto p-4 md:ml-64 md:px-16 md:py-6"
               : twoCols
                 ? fillHeight
                   ? "flex min-h-0 flex-1 flex-col overflow-hidden p-4 md:ml-64 md:px-16 md:py-6"

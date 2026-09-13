@@ -671,8 +671,17 @@ export default function Header() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  const offsetForLearnSidebar =
+    pathname === "/learn" || pathname.startsWith("/learn/");
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md">
+    <header
+      className={
+        offsetForLearnSidebar
+          ? "sticky top-0 z-50 shrink-0 border-b border-slate-200 bg-white/80 backdrop-blur-md md:ml-64 md:w-[calc(100%-16rem)]"
+          : "sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md"
+      }
+    >
       <div className="mx-auto flex max-w-full items-center justify-between gap-6 px-6 py-3 lg:px-8">
         <Link
           href="/"

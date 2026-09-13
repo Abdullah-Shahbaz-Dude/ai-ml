@@ -5,6 +5,8 @@ export default function LearnPage() {
       title="Learn"
       subtitle="Learning Paths"
       icon="school"
+      contained
+      sidebarBackHref="/"
     >
       <LearnLandingClient />
     </CatalogShell>

@@ -13,6 +13,8 @@ type Props = {
   subtitle: string;
   icon: string;
   children: ReactNode;
+  contained?: boolean;
+  sidebarBackHref?: string;
 };
 
 const MAJOR_ITEMS: Item[] = [
@@ -28,11 +30,29 @@ export default function CatalogShell({
   subtitle,
   icon,
   children,
+  contained = false,
+  sidebarBackHref,
 }: Props) {
   return (
-    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12 bg-[#f7f9fb] text-slate-900">
-      <div className="flex min-h-screen">
-        <aside className="fixed left-0 top-16 hidden h-[calc(100vh-64px)] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex">
+    <div
+      className={
+        contained
+          ? "flex h-full min-h-0 flex-col overflow-hidden bg-[#f7f9fb] text-slate-900"
+          : "relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 sm:-mt-12 bg-[#f7f9fb] text-slate-900"
+      }
+    >
+      <div
+        className={
+          contained ? "flex min-h-0 flex-1" : "flex min-h-screen"
+        }
+      >
+        <aside
+          className={
+            contained
+              ? "fixed left-0 top-0 hidden h-screen w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
+              : "fixed left-0 top-16 hidden h-[calc(100vh-64px)] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
+          }
+        >
           <div className="mb-6 px-6">
             <div className="mb-2 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
@@ -50,6 +70,17 @@ export default function CatalogShell({
                 <div className="font-bold text-indigo-900">{subtitle}</div>
               </div>
             </div>
+            {sidebarBackHref ? (
+              <Link
+                className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+                href={sidebarBackHref}
+              >
+                <span className="material-symbols-outlined text-lg">
+                  arrow_back
+                </span>
+                <span>Back</span>
+              </Link>
+            ) : null}
           </div>
 
           <nav className="flex-grow space-y-1">
@@ -90,7 +121,15 @@ export default function CatalogShell({
           </div>
         </aside>
 
-        <main className="flex-grow p-4 md:ml-64 md:p-12">{children}</main>
+        <main
+          className={
+            contained
+              ? "min-h-0 flex-1 overflow-y-auto p-4 md:ml-64 md:p-12"
+              : "flex-grow p-4 md:ml-64 md:p-12"
+          }
+        >
+          {children}
+        </main>
       </div>
     </div>
   );

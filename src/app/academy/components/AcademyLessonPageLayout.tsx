@@ -390,12 +390,13 @@ export default function AcademyLessonPageLayout({
             </div>
           </div>
 
-          <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-slate-200">
-            <div className="h-full bg-indigo-900" style={{ width: "0%" }} />
-          </div>
-          <div className="mt-1 text-[10px] font-bold text-slate-500">
-            0% COMPLETED
-          </div>
+          <Link
+            className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+            href={subjectIndexHref}
+          >
+            <span className="material-symbols-outlined">arrow_back</span>
+            Back
+          </Link>
         </div>
 
         <nav className="flex-grow space-y-1 overflow-y-auto">
@@ -445,13 +446,6 @@ export default function AcademyLessonPageLayout({
           >
             <span className="material-symbols-outlined">contact_support</span>
             Support
-          </Link>
-          <Link
-            className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
-            href={subjectIndexHref}
-          >
-            <span className="material-symbols-outlined">arrow_back</span>
-            Back
           </Link>
         </div>
       </aside>
@@ -505,6 +499,15 @@ export default function AcademyLessonPageLayout({
             </button>
           </div>
 
+          <Link
+            className="mb-2 flex items-center gap-3 px-6 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+            href={subjectIndexHref}
+            onClick={() => setMobileNavOpen(false)}
+          >
+            <span className="material-symbols-outlined">arrow_back</span>
+            Back
+          </Link>
+
           <nav className="flex-grow space-y-1 overflow-y-auto">
             {effectiveSideNavItems.map((item) => {
               const active = !!item.active;
@@ -557,14 +560,6 @@ export default function AcademyLessonPageLayout({
             >
               <span className="material-symbols-outlined">contact_support</span>
               Support
-            </Link>
-            <Link
-              className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
-              href={subjectIndexHref}
-              onClick={() => setMobileNavOpen(false)}
-            >
-              <span className="material-symbols-outlined">arrow_back</span>
-              Back
             </Link>
           </div>
         </aside>

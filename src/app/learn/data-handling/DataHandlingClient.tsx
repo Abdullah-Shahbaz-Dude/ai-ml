@@ -357,6 +357,9 @@ export default function DataHandlingClient({
       courseTitle="Data Handling for AI"
       courseDescription="Master practical data preprocessing, cleaning, and manipulation techniques essential for AI projects. From raw data to ML-ready datasets — learn the complete data pipeline for 2026 AI systems."
       modules={modules}
+      sidebarFullHeight
+      fullBleed
+      sidebarBackHref="/learn"
     />
   );
 }

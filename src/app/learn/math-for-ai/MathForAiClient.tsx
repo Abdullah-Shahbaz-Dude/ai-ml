@@ -372,6 +372,9 @@ export default function MathForAiClient({
       courseTitle="Mathematics for AI"
       courseDescription="The mathematical foundations that keep showing up everywhere: vectors, dot products, gradients, and the geometry of matrices. Essential math concepts for understanding modern AI systems."
       modules={modules}
+      sidebarFullHeight
+      fullBleed
+      sidebarBackHref="/learn"
     />
   );
 }

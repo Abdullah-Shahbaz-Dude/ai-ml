@@ -435,6 +435,9 @@ export default function AiEngineeringClient({
       courseTitle="AI Engineering"
       courseDescription="Complete AI Engineering: from MLOps workflows to production systems. Master deployment, scaling, monitoring, and architecture patterns for building enterprise-grade AI applications in 2026."
       modules={modules}
+      sidebarFullHeight
+      fullBleed
+      sidebarBackHref="/learn"
     />
   );
 }

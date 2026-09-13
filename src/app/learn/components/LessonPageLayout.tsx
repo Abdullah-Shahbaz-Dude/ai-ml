@@ -4,7 +4,7 @@ import type { LearnTopicMeta } from "@/lib/content/learn";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type TocItem = {
   depth: number;
@@ -39,6 +39,12 @@ function titleFromSlug(slug: string) {
     .join(" ");
 }
 
+export type LessonSideNavItem = {
+  label: string;
+  href: string;
+  active?: boolean;
+};
+
 type Props = {
   sectionLabel: string;
   sectionSlug: string;
@@ -48,6 +54,11 @@ type Props = {
   meta?: LearnTopicMeta;
   markdown: string;
   children: ReactNode;
+  sideNavItems?: LessonSideNavItem[];
+  backHref?: string;
+  sidebarKicker?: string;
+  sidebarTitle?: string;
+  variant?: "default" | "academy";
 };
 
 export default function LessonPageLayout({
@@ -59,8 +70,14 @@ export default function LessonPageLayout({
   meta,
   markdown,
   children,
+  sideNavItems,
+  backHref,
+  sidebarKicker,
+  sidebarTitle,
+  variant = "default",
 }: Props) {
   const toc = extractToc(markdown);
+  const mainRef = useRef<HTMLElement>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activeTocId, setActiveTocId] = useState<string | null>(
     toc[0]?.id ?? null,
@@ -74,6 +91,7 @@ export default function LessonPageLayout({
       .filter((el): el is HTMLElement => !!el);
     if (els.length === 0) return;
 
+    const scrollRoot = mainRef.current;
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries.filter((e) => e.isIntersecting);
@@ -97,7 +115,7 @@ export default function LessonPageLayout({
         if (best?.id) setActiveTocId(best.id);
       },
       {
-        root: null,
+        root: scrollRoot,
         threshold: [0],
         rootMargin: "0px 0px -70% 0px",
       },
@@ -105,7 +123,7 @@ export default function LessonPageLayout({
 
     for (const el of els) observer.observe(el);
     const onScroll = () => {
-      const scrollEl = document.documentElement;
+      const scrollEl = scrollRoot ?? document.documentElement;
       const bottomGap =
         scrollEl.scrollHeight - (scrollEl.scrollTop + scrollEl.clientHeight);
       if (bottomGap <= 2) {
@@ -114,11 +132,12 @@ export default function LessonPageLayout({
       }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const scrollTarget: HTMLElement | Window = scrollRoot ?? window;
+    scrollTarget.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      scrollTarget.removeEventListener("scroll", onScroll);
     };
   }, [toc]);
 
@@ -133,47 +152,100 @@ export default function LessonPageLayout({
     return aTitle.localeCompare(bTitle);
   });
 
-  const currentIdx = sortedTopics.findIndex((t) => t.slug === currentTopicSlug);
-  const prev = currentIdx > 0 ? sortedTopics[currentIdx - 1] : undefined;
-  const next =
-    currentIdx >= 0 && currentIdx < sortedTopics.length - 1
-      ? sortedTopics[currentIdx + 1]
+  const derivedNav: LessonSideNavItem[] = sortedTopics.map((t) => ({
+    label: t.frontmatter.title ?? t.slug,
+    href: `/learn/${sectionSlug}/${categorySlug}/${t.slug}`,
+    active: t.slug === currentTopicSlug,
+  }));
+  const navItems =
+    sideNavItems && sideNavItems.length > 0 ? sideNavItems : derivedNav;
+  const currentNavIdx = navItems.findIndex((t) => t.active);
+  const prevNav = currentNavIdx > 0 ? navItems[currentNavIdx - 1] : undefined;
+  const nextNav =
+    currentNavIdx >= 0 && currentNavIdx < navItems.length - 1
+      ? navItems[currentNavIdx + 1]
       : undefined;
+  const indexHref = backHref ?? `/learn/${sectionSlug}`;
+  const academy = variant === "academy";
+  const kicker = sidebarKicker ?? sectionLabel;
+  const title = sidebarTitle ?? titleFromSlug(categorySlug);
 
   return (
-    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen -mt-10 flex bg-[#f7f9fb] sm:-mt-12">
-      <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex">
-        <div className="px-6 mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="relative w-12 h-12 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
-              <span className="material-symbols-outlined text-indigo-800">
-                school
-              </span>
-              <div className="absolute top-0 left-0 w-full h-1 bg-indigo-700" />
-            </div>
+    <div className="flex h-full min-h-0 overflow-hidden bg-[#f7f9fb]">
+      <aside
+        className={
+          academy
+            ? "fixed left-0 top-0 hidden h-screen w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
+            : "fixed left-0 top-0 hidden h-screen w-64 flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 font-[var(--font-ui)] text-sm md:flex"
+        }
+      >
+        <div className={academy ? "mb-6 px-6" : "px-6 mb-8"}>
+          <div className={academy ? "mb-2 flex items-center gap-3" : "flex items-center gap-3 mb-4"}>
+            {academy ? (
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
+                <span
+                  className="material-symbols-outlined text-white"
+                  style={{ fontVariationSettings: '"FILL" 1' }}
+                >
+                  terminal
+                </span>
+              </div>
+            ) : (
+              <div className="relative w-12 h-12 rounded overflow-hidden bg-indigo-100 flex items-center justify-center">
+                <span className="material-symbols-outlined text-indigo-800">
+                  school
+                </span>
+                <div className="absolute top-0 left-0 w-full h-1 bg-indigo-700" />
+              </div>
+            )}
             <div>
-              <h4 className="text-indigo-900 font-bold uppercase tracking-widest text-[10px]">
-                {sectionLabel}
-              </h4>
-              <p className="text-slate-500 text-[11px]">
-                {titleFromSlug(categorySlug)}
-              </p>
+              {academy ? (
+                <>
+                  <div className="text-xs font-black uppercase text-slate-500">
+                    {kicker}
+                  </div>
+                  <div className="font-bold text-indigo-900">{title}</div>
+                </>
+              ) : (
+                <>
+                  <h4 className="text-indigo-900 font-bold uppercase tracking-widest text-[10px]">
+                    {sectionLabel}
+                  </h4>
+                  <p className="text-slate-500 text-[11px]">
+                    {titleFromSlug(categorySlug)}
+                  </p>
+                </>
+              )}
             </div>
           </div>
+          {academy ? (
+            <Link
+              className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+              href={indexHref}
+            >
+              <span className="material-symbols-outlined text-lg">
+                arrow_back
+              </span>
+              <span>Back</span>
+            </Link>
+          ) : null}
         </div>
 
         <nav className="flex-grow space-y-1 overflow-y-auto">
-          {sortedTopics.map((t) => {
-            const active = t.slug === currentTopicSlug;
-            const href = `/learn/${sectionSlug}/${categorySlug}/${t.slug}`;
+          {navItems.map((item) => {
+            const active = !!item.active;
             return (
               <Link
-                key={t.slug}
-                href={href}
+                key={item.href}
+                href={item.href}
                 className={
-                  active
-                    ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
-                    : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all"
+                  academy
+                    ? active
+                      ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-3 font-semibold text-indigo-800 transition-colors duration-150"
+                      : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
+                    : active
+                      ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
+                      : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all"
                 }
               >
                 <span
@@ -184,28 +256,35 @@ export default function LessonPageLayout({
                 >
                   menu_book
                 </span>
-                <span className="truncate">
-                  {t.frontmatter.title ?? t.slug}
-                </span>
+                <span className="truncate">{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="mt-auto border-t border-slate-200 pt-4">
-          <Link
-            className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
-            href={`/learn/${sectionSlug}`}
-          >
-            <span className="material-symbols-outlined text-lg">
-              arrow_back
-            </span>
-            <span>Back to syllabus</span>
-          </Link>
-        </div>
+        {academy ? null : (
+          <div className="mt-auto border-t border-slate-200 pt-4">
+            <Link
+              className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
+              href={indexHref}
+            >
+              <span className="material-symbols-outlined text-lg">
+                arrow_back
+              </span>
+              <span>Back to syllabus</span>
+            </Link>
+          </div>
+        )}
       </aside>
 
-      <main className="relative min-w-0 flex-grow bg-white min-h-screen md:ml-64 xl:mr-64">
+      <main
+        ref={mainRef}
+        className={
+          academy
+            ? "relative min-h-0 min-w-0 flex-1 overflow-y-auto bg-[#f7f9fb] md:ml-64 xl:mr-64"
+            : "relative min-h-0 min-w-0 flex-1 overflow-y-auto bg-white md:ml-64 xl:mr-64"
+        }
+      >
         {mobileNavOpen ? (
           <button
             type="button"
@@ -231,12 +310,23 @@ export default function LessonPageLayout({
                 <div className="absolute top-0 left-0 w-full h-1 bg-indigo-700" />
               </div>
               <div>
-                <h4 className="text-indigo-900 font-bold uppercase tracking-widest text-[10px]">
-                  {sectionLabel}
-                </h4>
-                <p className="text-slate-500 text-[11px]">
-                  {titleFromSlug(categorySlug)}
-                </p>
+                {academy ? (
+                  <>
+                    <div className="text-xs font-black uppercase text-slate-500">
+                      {kicker}
+                    </div>
+                    <div className="font-bold text-indigo-900">{title}</div>
+                  </>
+                ) : (
+                  <>
+                    <h4 className="text-indigo-900 font-bold uppercase tracking-widest text-[10px]">
+                      {sectionLabel}
+                    </h4>
+                    <p className="text-slate-500 text-[11px]">
+                      {titleFromSlug(categorySlug)}
+                    </p>
+                  </>
+                )}
               </div>
             </div>
 
@@ -252,19 +342,35 @@ export default function LessonPageLayout({
             </button>
           </div>
 
+          {academy ? (
+            <Link
+              className="mb-2 flex items-center gap-3 px-6 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+              href={indexHref}
+              onClick={() => setMobileNavOpen(false)}
+            >
+              <span className="material-symbols-outlined text-lg">
+                arrow_back
+              </span>
+              <span>Back</span>
+            </Link>
+          ) : null}
+
           <nav className="flex-grow space-y-1 overflow-y-auto">
-            {sortedTopics.map((t) => {
-              const active = t.slug === currentTopicSlug;
-              const href = `/learn/${sectionSlug}/${categorySlug}/${t.slug}`;
+            {navItems.map((item) => {
+              const active = !!item.active;
               return (
                 <Link
-                  key={t.slug}
-                  href={href}
+                  key={item.href}
+                  href={item.href}
                   onClick={() => setMobileNavOpen(false)}
                   className={
-                    active
-                      ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
-                      : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all"
+                    academy
+                      ? active
+                        ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-3 font-semibold text-indigo-800 transition-colors duration-150"
+                        : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
+                      : active
+                        ? "flex items-center gap-3 px-6 py-3 border-l-4 border-indigo-800 bg-indigo-50/50 text-indigo-900 font-bold transition-all"
+                        : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 transition-all"
                   }
                 >
                   <span
@@ -275,36 +381,69 @@ export default function LessonPageLayout({
                   >
                     menu_book
                   </span>
-                  <span className="truncate">
-                    {t.frontmatter.title ?? t.slug}
-                  </span>
+                  <span className="truncate">{item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          <div className="mt-auto border-t border-slate-200 pt-4">
-            <Link
-              className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
-              href={`/learn/${sectionSlug}`}
-              onClick={() => setMobileNavOpen(false)}
-            >
-              <span className="material-symbols-outlined text-lg">
-                arrow_back
-              </span>
-              <span>Back to syllabus</span>
-            </Link>
-          </div>
+          {academy ? null : (
+            <div className="mt-auto border-t border-slate-200 pt-4">
+              <Link
+                className="flex items-center gap-3 px-6 py-2 text-slate-500 hover:text-indigo-600 transition-all"
+                href={indexHref}
+                onClick={() => setMobileNavOpen(false)}
+              >
+                <span className="material-symbols-outlined text-lg">
+                  arrow_back
+                </span>
+                <span>Back to syllabus</span>
+              </Link>
+            </div>
+          )}
         </aside>
 
-        <div className="max-w-[980px] mx-auto px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12">
+        {academy ? (
+          <div className="sticky top-0 z-30 border-b border-slate-200 bg-[#f7f9fb]">
+            <div className="flex items-center justify-start gap-1 overflow-x-auto px-3 py-1 text-[10px] font-medium uppercase tracking-[0.04em] text-slate-400">
+              <Link
+                href="/learn"
+                className="hover:text-indigo-600 transition-colors"
+              >
+                Learn
+              </Link>
+              <span className="material-symbols-outlined text-[12px]">
+                chevron_right
+              </span>
+              <Link
+                href={indexHref}
+                className="hover:text-indigo-600 transition-colors"
+              >
+                {sectionLabel}
+              </Link>
+              <span className="material-symbols-outlined text-[12px]">
+                chevron_right
+              </span>
+              <span className="text-indigo-700">{title}</span>
+            </div>
+          </div>
+        ) : null}
+
+        <div
+          className={
+            academy
+              ? "w-full px-5 pt-3 pb-8 sm:px-6 md:px-16 md:pt-3 md:pb-12"
+              : "max-w-[980px] mx-auto px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12"
+          }
+        >
+          {academy ? null : (
           <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-8">
             <span>Learn</span>
             <span className="material-symbols-outlined text-[14px]">
               chevron_right
             </span>
             <Link
-              href={`/learn/${sectionSlug}`}
+              href={indexHref}
               className="hover:text-indigo-600 transition-colors"
             >
               {sectionLabel}
@@ -316,6 +455,7 @@ export default function LessonPageLayout({
               {titleFromSlug(categorySlug)}
             </span>
           </div>
+          )}
 
           <div className="mb-6 md:hidden">
             <button
@@ -330,6 +470,7 @@ export default function LessonPageLayout({
             </button>
           </div>
 
+          {academy ? null : (
           <header className="mb-12">
             <h1 className="text-3xl leading-[1.2] tracking-[-0.02em] font-semibold text-slate-900 mb-4 sm:text-[40px]">
               {meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug)}
@@ -358,15 +499,16 @@ export default function LessonPageLayout({
               </p>
             ) : null}
           </header>
+          )}
 
           <article className="prose prose-slate max-w-none break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
             {children}
           </article>
 
           <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">
-            {prev ? (
+            {prevNav ? (
               <Link
-                href={`/learn/${sectionSlug}/${categorySlug}/${prev.slug}`}
+                href={prevNav.href}
                 className="flex items-center gap-3 text-slate-500 hover:text-indigo-700 transition-all"
               >
                 <span className="material-symbols-outlined">arrow_back</span>
@@ -374,27 +516,23 @@ export default function LessonPageLayout({
                   <div className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
                     Previous
                   </div>
-                  <div className="font-semibold text-sm">
-                    {prev.frontmatter.title ?? prev.slug}
-                  </div>
+                  <div className="font-semibold text-sm">{prevNav.label}</div>
                 </div>
               </Link>
             ) : (
               <div />
             )}
 
-            {next ? (
+            {nextNav ? (
               <Link
-                href={`/learn/${sectionSlug}/${categorySlug}/${next.slug}`}
+                href={nextNav.href}
                 className="flex items-center gap-3 text-indigo-700 hover:text-indigo-900 transition-all text-right sm:justify-end"
               >
                 <div className="text-right">
                   <div className="text-[10px] uppercase font-bold tracking-widest text-indigo-400">
                     Next Lesson
                   </div>
-                  <div className="font-semibold text-sm">
-                    {next.frontmatter.title ?? next.slug}
-                  </div>
+                  <div className="font-semibold text-sm">{nextNav.label}</div>
                 </div>
                 <span className="material-symbols-outlined">arrow_forward</span>
               </Link>
@@ -403,7 +541,13 @@ export default function LessonPageLayout({
         </div>
       </main>
 
-      <aside className="hidden xl:block w-64 fixed right-0 top-0 h-screen pt-12 px-6">
+      <aside
+        className={
+          academy
+            ? "hidden xl:block w-64 fixed right-0 top-16 z-30 h-[calc(100vh-64px)] bg-[#f7f9fb] px-6 pt-4"
+            : "hidden xl:block w-64 fixed right-0 top-16 h-[calc(100vh-64px)] pt-8 px-6"
+        }
+      >
         <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-6">
           On this page
         </h5>

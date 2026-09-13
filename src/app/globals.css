@@ -291,7 +291,7 @@ li[id^="question-"]:target {
 .course-masonry-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  grid-auto-rows: 200px;
+  grid-auto-rows: minmax(240px, auto);
   gap: 24px;
 }
 

@@ -235,6 +235,9 @@ export default function AiSpecializationsClient({
       courseTitle="AI Specializations"
       courseDescription="Computer Vision and Natural Language Processing — the core applied AI tracks where foundational knowledge transforms into specialized real-world systems."
       modules={modules}
+      sidebarFullHeight
+      fullBleed
+      sidebarBackHref="/learn"
     />
   );
 }

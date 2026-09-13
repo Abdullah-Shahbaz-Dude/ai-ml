@@ -122,6 +122,9 @@ export default function GenerativeAILLMsClient({
       courseTitle="Generative AI & LLMs"
       courseDescription="Learn Large Language Models, prompt engineering, RAG fundamentals, and how to build knowledge-grounded GenAI systems."
       modules={modules}
+      sidebarFullHeight
+      fullBleed
+      sidebarBackHref="/learn"
     />
   );
 }

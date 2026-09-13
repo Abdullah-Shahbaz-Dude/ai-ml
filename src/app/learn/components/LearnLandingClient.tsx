@@ -144,31 +144,35 @@ export default function LearnLandingClient() {
               href={c.href}
               className={
                 tall
-                  ? "course-masonry-item-tall group flex cursor-pointer flex-col justify-between border border-slate-200 bg-white p-8 transition-all hover:border-indigo-300"
-                  : "group cursor-pointer border border-slate-200 bg-white p-8 transition-all hover:border-indigo-300"
+                  ? "course-masonry-item-tall group flex h-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden border border-slate-200 bg-white p-6 transition-all hover:border-indigo-300"
+                  : "group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden border border-slate-200 bg-white p-6 transition-all hover:border-indigo-300"
               }
             >
               {tall ? (
-                <div className="space-y-6">
+                <div className="min-w-0 space-y-4">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 transition-transform group-hover:scale-110">
                     <span className="material-symbols-outlined text-4xl text-indigo-800">
                       {c.icon}
                     </span>
                   </div>
-                  <h3 className="text-[24px] font-medium leading-[1.4] text-slate-900">
+                  <h3 className="text-balance break-words text-[22px] font-medium leading-snug text-slate-900">
                     {c.title}
                   </h3>
-                  <p className="text-sm text-slate-600">{c.description}</p>
+                  <p className="text-sm leading-relaxed text-slate-600">
+                    {c.description}
+                  </p>
                 </div>
               ) : (
                 <>
-                  <span className="material-symbols-outlined mb-6 block text-3xl text-indigo-800">
+                  <span className="material-symbols-outlined mb-4 block shrink-0 text-3xl text-indigo-800">
                     {c.icon}
                   </span>
-                  <h3 className="mb-2 text-[24px] font-medium leading-[1.4] text-slate-900">
+                  <h3 className="mb-2 text-balance break-words text-[22px] font-medium leading-snug text-slate-900">
                     {c.title}
                   </h3>
-                  <p className="text-sm text-slate-600">{c.description}</p>
+                  <p className="min-w-0 text-sm leading-relaxed text-slate-600">
+                    {c.description}
+                  </p>
                 </>
               )}
 

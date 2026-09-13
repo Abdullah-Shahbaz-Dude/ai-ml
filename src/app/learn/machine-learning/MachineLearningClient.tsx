@@ -368,6 +368,9 @@ export default function MachineLearningClient({
       courseTitle="Machine Learning"
       courseDescription="The classical foundation: how learning is defined, trained, evaluated, and regularized. Master core concepts, loss and optimization, classic algorithms, evaluation, and regularization for 2026 AI systems."
       modules={modules}
+      sidebarFullHeight
+      fullBleed
+      sidebarBackHref="/learn"
     />
   );
 }
