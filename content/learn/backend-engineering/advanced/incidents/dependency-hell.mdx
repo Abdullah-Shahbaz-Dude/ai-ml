@@ -1,0 +1,17 @@
+---
+title: "Dependency Hell"
+description: "Incompatible library versions, diamond graphs, and supply-chain risk."
+order: 6
+---
+
+## Dependency Hell
+
+A needs lib v2, B needs v1. Or a transitive package ships malware. Lockfiles exist for this.
+
+### Why it matters
+
+“Just upgrade” can break prod. Unpinned deps can change under you on the next CI run.
+
+### How it is used
+
+Lockfiles committed. Dependabot/Renovate in small PRs. SBOM and audit for high-risk apps. Vendor less, pin more.

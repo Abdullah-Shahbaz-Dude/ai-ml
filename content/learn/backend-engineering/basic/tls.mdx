@@ -1,0 +1,17 @@
+---
+title: "TLS"
+description: "Encrypt traffic between client and server so passwords and tokens are not sent in the clear."
+order: 19
+---
+
+## TLS
+
+TLS (the modern name for HTTPS) handshakes a shared key, then encrypts the HTTP bytes. Certificates prove the server is who the client asked for.
+
+### Why it matters
+
+On plain HTTP, anyone on the path can read or change the request. Tokens leak. Users get phished onto fake hosts.
+
+### How it is used
+
+Terminate TLS at the proxy or load balancer. Redirect HTTP to HTTPS. Use managed certs (Let's Encrypt, ACM). Inside the VPC, still encrypt if you handle regulated data.

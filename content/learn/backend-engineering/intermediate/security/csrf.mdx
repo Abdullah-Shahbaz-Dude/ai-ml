@@ -1,0 +1,17 @@
+---
+title: "CSRF"
+description: "A trick where the victim's browser sends a state-changing request using their cookies."
+order: 7
+---
+
+## CSRF
+
+The user is logged into your site. A malicious page POSTs to your `/transfer` and the cookie goes along.
+
+### Why it matters
+
+Cookie-based session sites are the target. JSON APIs that require a custom header are harder to hit from a foreign page.
+
+### How it is used
+
+SameSite cookies, CSRF tokens on forms, and checking `Origin`/`Referer` on mutations. Prefer bearer tokens in headers for SPAs.

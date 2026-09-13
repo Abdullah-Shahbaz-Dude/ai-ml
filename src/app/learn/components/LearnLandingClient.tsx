@@ -63,10 +63,11 @@ export default function LearnLandingClient() {
         variant: "wide",
       },
       {
-        title: "AI Specializations",
-        description: "Computer Vision, NLP, and applied AI tracks.",
-        href: "/learn/ai-specializations",
-        icon: "visibility",
+        title: "Backend Engineering",
+        description:
+          "APIs, scale, reliability, security, and how production systems stay up.",
+        href: "/learn/backend-engineering",
+        icon: "dns",
         variant: "regular",
       },
       {

@@ -1,0 +1,17 @@
+---
+title: "IAM"
+description: "Who can do what in the cloud account and in the product: identities and roles."
+order: 1
+---
+
+## IAM
+
+Identity and Access Management: users, roles, policies. Least privilege — grant only the actions a workload needs.
+
+### Why it matters
+
+A leaked CI role with `*` on the account is a full breach. Broad IAM is the usual cloud incident.
+
+### How it is used
+
+One role per service. No long-lived access keys on laptops if SSO exists. Review unused permissions. Separate prod and dev accounts.

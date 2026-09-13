@@ -1,0 +1,17 @@
+---
+title: "Exponential Backoff"
+description: "Wait longer after each failure so retries do not hammer a recovering service."
+order: 7
+---
+
+## Exponential Backoff
+
+After failure *n*, wait about `base * 2^n` plus random jitter before the next try. Example: 200ms, 400ms, 800ms.
+
+### Why it matters
+
+If every client retries at the same instant, the recovering service dies again. Jitter spreads the load.
+
+### How it is used
+
+Pair with a max wait and a max attempt count. Use full jitter (pick a random delay up to the cap) rather than a fixed schedule.

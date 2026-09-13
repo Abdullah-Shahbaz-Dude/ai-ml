@@ -1,0 +1,17 @@
+---
+title: "Garbage Collection"
+description: "The runtime reclaims unused objects; pauses can stall your p99."
+order: 2
+---
+
+## Garbage Collection
+
+JVM, Go, Node, Python (cyclic GC) all pause or steal cores to collect.
+
+### Why it matters
+
+A 200ms GC pause is a 200ms user-facing latency spike.
+
+### How it is used
+
+Size heaps from real load. Avoid huge short-lived object graphs in the hot path. Tune only after you measure. Native languages trade GC for manual/arena care.

@@ -1,0 +1,17 @@
+---
+title: "Pessimistic Locking"
+description: "Lock the row first so others wait until you commit."
+order: 5
+---
+
+## Pessimistic Locking
+
+`SELECT ... FOR UPDATE` holds a row lock in a transaction.
+
+### Why it matters
+
+When two writers must not interleave (inventory 1 left), waiting is safer than lost updates.
+
+### How it is used
+
+Keep the transaction tiny. Locks plus slow HTTP inside the transaction = deadlock city. Timeouts on lock wait.

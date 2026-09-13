@@ -1,0 +1,78 @@
+---
+title: "Authentication"
+description: "Prove who the caller is before the API trusts the request: sessions, API keys, JWT, and OAuth."
+order: 17
+---
+
+## Authentication
+
+Authentication answers one question:
+
+> **Who are you?**
+
+The API does not yet decide what you may do. That is [authorization](/learn/backend-engineering/basic/authentication#authorization). First it must attach the request to an identity: a user, a service, or an anonymous client.
+
+You will see this next to [rate limiting](/learn/backend-engineering/basic/rate-limiting). Rate limiting caps *how often* someone can call you. Authentication says *who* that someone is. You usually do both: identify the caller, then apply a limit on that identity.
+
+### Common ways to authenticate
+
+```text
+JWT
+OAuth
+Session
+API key
+```
+
+### Session
+
+The server stores “user 42 is logged in” and gives the browser a cookie. Each request sends the cookie. The server looks up the session.
+
+- Simple to revoke: delete the session row
+- Needs a shared store (Redis or the database) if you have more than one app instance
+- Natural fit for server-rendered sites
+
+### API key
+
+A long random string the client sends in a header, for example `Authorization: Bearer sk_live_...` or `X-API-Key`.
+
+- Good for server-to-server and partner integrations
+- Hash the key at rest; show the plaintext only once
+- Treat a leaked key like a password — rotate it
+
+### JWT
+
+A signed JSON token. The API verifies the signature and reads `sub`, `exp`, and roles from the payload without a session lookup.
+
+- Scales horizontally
+- Harder to revoke until expiry — keep access tokens short
+- Full walkthrough: [JWT and OAuth](/learn/backend-engineering/basic/jwt-oauth)
+
+### OAuth
+
+The user grants your app limited access through another provider (“Sign in with Google”) or a consent screen. You receive tokens. You do not store the user’s Google password.
+
+- Standard for delegated access and social login
+- Combine with JWT or opaque tokens on *your* API
+- Details: [JWT and OAuth](/learn/backend-engineering/basic/jwt-oauth)
+
+## Authorization
+
+Authorization answers:
+
+> **What are you allowed to do?**
+
+Example:
+
+```text
+Admin → can delete users
+Teacher → cannot delete users
+```
+
+Authenticate first, then check roles or permissions. A valid login is not permission to delete the database.
+
+## How it is used
+
+1. Require HTTPS. Tokens on plain HTTP are stolen credentials.
+2. Prefer header-based credentials for APIs (`Authorization`), not tokens in query strings.
+3. After you know the identity, apply [rate limiting](/learn/backend-engineering/basic/rate-limiting) per user or API key — not only per IP.
+4. Never log raw passwords, cookies, or access tokens.

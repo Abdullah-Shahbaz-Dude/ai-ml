@@ -1,0 +1,17 @@
+---
+title: "Thread Safety"
+description: "Shared mutable state without a lock or actor model causes races."
+order: 3
+---
+
+## Thread Safety
+
+Two threads increment a counter: you can lose an update. Maps, lists, and “simple” caches are usual suspects.
+
+### Why it matters
+
+Races pass tests and fail in prod. They corrupt money and sessions.
+
+### How it is used
+
+Prefer immutability and per-request state. Use concurrent structures or a single-threaded event loop carefully. Do not share a DB connection across threads.

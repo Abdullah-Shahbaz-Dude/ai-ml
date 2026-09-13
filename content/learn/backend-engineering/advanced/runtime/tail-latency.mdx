@@ -1,0 +1,17 @@
+---
+title: "Tail Latency"
+description: "The slowest fraction of requests, often from fan-out: one slow shard ruins the page."
+order: 8
+---
+
+## Tail Latency
+
+A request that fans out to 20 shards waits for the slowest. The more hops, the worse the tail.
+
+### Why it matters
+
+This is why microservices feel slower than a monolith even when each hop is “fast.”
+
+### How it is used
+
+Hedge requests, cancel losers, cache, and reduce fan-out. Timeouts per hop. Isolate slow tenants.

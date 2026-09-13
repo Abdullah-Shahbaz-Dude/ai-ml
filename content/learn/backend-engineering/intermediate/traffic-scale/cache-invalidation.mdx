@@ -1,0 +1,17 @@
+---
+title: "Cache Invalidation"
+description: "Decide when a cached value is no longer true — the hard part of caching."
+order: 8
+---
+
+## Cache Invalidation
+
+TTL expiry, explicit delete on write, and versioned keys (`user:42:v7`) are the main strategies. There is no perfect one.
+
+### Why it matters
+
+Stale prices and permissions cause bugs users remember. Over-invalidation kills the hit rate.
+
+### How it is used
+
+Prefer key versions or short TTLs for volatile data. On write, delete the exact keys you know. For CDN, hash filenames so deploys do not need a global purge.

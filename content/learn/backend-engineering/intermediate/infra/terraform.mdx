@@ -1,0 +1,17 @@
+---
+title: "Terraform"
+description: "HashiCorp's language for declaring cloud resources and applying a plan."
+order: 4
+---
+
+## Terraform
+
+`.tf` files declare resources. `terraform plan` shows the diff. `apply` mutates the cloud. State maps addresses to real IDs.
+
+### Why it matters
+
+It is the default IaC for multi-cloud teams. State is sensitive — treat it like a database.
+
+### How it is used
+
+Remote state + lock (S3+Dynamo, Terraform Cloud). Pin provider versions. Split state so a typo in DNS does not recreate the database.

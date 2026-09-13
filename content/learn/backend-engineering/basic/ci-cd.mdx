@@ -1,0 +1,17 @@
+---
+title: "CI/CD"
+description: "Automatically test every change and deploy it when the tests pass."
+order: 12
+---
+
+## CI/CD
+
+Continuous Integration runs tests on each push. Continuous Delivery / Deployment pushes a passing build to an environment.
+
+### Why it matters
+
+Manual deploys are slow and easy to get wrong. A pipeline makes “green main” a shippable artifact.
+
+### How it is used
+
+On pull request: lint, unit tests, build the image. On main: deploy to staging, then prod with approval or an automatic canary. Keep the pipeline the only way to production.

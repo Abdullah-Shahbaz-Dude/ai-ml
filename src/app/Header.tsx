@@ -294,6 +294,23 @@ const SEARCH_DATA = [
     ],
   },
 
+  {
+    title: "Backend Engineering",
+    description:
+      "APIs, scale, reliability, security, and production systems — Basic through Advanced",
+    category: "Backend Engineering",
+    url: "/learn/backend-engineering",
+    keywords: [
+      "backend",
+      "api",
+      "kubernetes",
+      "rate limiting",
+      "load balancing",
+      "devops",
+      "production",
+    ],
+  },
+
   // AI Specializations
   {
     title: "Computer Vision Basics",

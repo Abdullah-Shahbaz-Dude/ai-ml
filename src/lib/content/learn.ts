@@ -26,6 +26,7 @@ const LEARN_SECTIONS = [
   "machine-learning",
   "deep-learning",
   "ai-engineering",
+  "backend-engineering",
   "ai-specializations",
   "mlops-deployment",
   "dsa",

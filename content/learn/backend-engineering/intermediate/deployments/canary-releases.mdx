@@ -1,0 +1,17 @@
+---
+title: "Canary Releases"
+description: "Send a small slice of traffic to the new version and watch errors before going to 100%."
+order: 3
+---
+
+## Canary Releases
+
+1% of users (or one cell) hit v2. Metrics compare canary vs baseline. Promote or abort.
+
+### Why it matters
+
+A bad release at 100% is an incident. A bad canary is a small blast radius.
+
+### How it is used
+
+Pick a representative slice, not only internal staff. Auto-abort on error-rate or latency regression. Canaries do not replace tests — they catch what tests missed.

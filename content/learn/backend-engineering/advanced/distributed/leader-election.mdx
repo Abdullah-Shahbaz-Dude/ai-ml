@@ -1,0 +1,17 @@
+---
+title: "Leader Election"
+description: "Agree which instance is allowed to do a singleton job (scheduler, primary writer)."
+order: 2
+---
+
+## Leader Election
+
+ZooKeeper, etcd, Consul, or DB leases: candidates race; one holds a lock with a TTL and heartbeats.
+
+### Why it matters
+
+Two crons billing the same invoice is a saga you did not want.
+
+### How it is used
+
+On lock loss, stop immediately. Fence tokens so a stale leader's writes are rejected. Prefer “all instances can work” when you can — election is extra failure mode.

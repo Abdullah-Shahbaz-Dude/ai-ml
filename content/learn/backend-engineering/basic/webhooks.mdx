@@ -1,0 +1,17 @@
+---
+title: "Webhooks"
+description: "Your server calls the client's URL when an event happens, instead of the client polling."
+order: 14
+---
+
+## Webhooks
+
+A webhook is an HTTP POST you send to a URL the customer registered — payment succeeded, build finished, file uploaded.
+
+### Why it matters
+
+Polling wastes requests and is slow. Push notifies the other system in seconds.
+
+### How it is used
+
+Sign the body with a shared secret (HMAC). Retry with backoff if they return 5xx. Make handlers idempotent — the same event may be delivered twice. Let users rotate the endpoint URL.

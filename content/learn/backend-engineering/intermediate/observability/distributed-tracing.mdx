@@ -1,0 +1,17 @@
+---
+title: "Distributed Tracing"
+description: "Follow one request across services with a shared trace id."
+order: 1
+---
+
+## Distributed Tracing
+
+OpenTelemetry / Jaeger / Tempo: each hop adds a span. You see where the 2s went.
+
+### Why it matters
+
+Microservices hide latency in someone else's service. Logs alone do not stitch the path.
+
+### How it is used
+
+Propagate `traceparent`. Sample in production (for example 1–10%) unless you use tail-based sampling. Trace the slow ones, not every health check.

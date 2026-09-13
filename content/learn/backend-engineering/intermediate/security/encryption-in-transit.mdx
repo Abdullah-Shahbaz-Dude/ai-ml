@@ -1,0 +1,17 @@
+---
+title: "Encryption in Transit"
+description: "TLS (and mTLS) so data is not readable on the wire."
+order: 4
+---
+
+## Encryption in Transit
+
+HTTPS to clients. TLS or mTLS between services. Encrypted DB connections.
+
+### Why it matters
+
+The public internet and even a “private” VPC can be sniffed or MITM'd.
+
+### How it is used
+
+HSTS, TLS 1.2+. Internal mesh (Istio, Linkerd) for mTLS. Disable plaintext listeners in prod.

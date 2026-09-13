@@ -147,22 +147,22 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/learn/ai-specializations"
+                href="/learn/backend-engineering"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(147,51,234,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
                 <div className="relative flex h-full flex-col">
                   <div className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-purple-200 bg-purple-100 text-purple-600">
                     <span className="material-symbols-outlined text-[20px]">
-                      memory
+                      dns
                     </span>
                   </div>
                   <div className="mt-auto">
                     <div className="text-[12px] font-semibold text-slate-900">
-                      AI
+                      Backend
                     </div>
                     <div className="text-[10px] font-semibold text-slate-600">
-                      Specializations
+                      Engineering
                     </div>
                   </div>
                 </div>

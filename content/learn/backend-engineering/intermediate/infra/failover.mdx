@@ -1,0 +1,17 @@
+---
+title: "Failover"
+description: "Promote a standby when the primary dies, and point traffic at it."
+order: 6
+---
+
+## Failover
+
+DNS, anycast, or a floating IP moves clients. For databases, a replica is promoted and the old primary is fenced.
+
+### Why it matters
+
+HA is not “we have a replica.” HA is a rehearsed promotion with a known RTO.
+
+### How it is used
+
+Health-check the primary. Automate promotion carefully (split-brain is worse than downtime). Document the human steps. Game-day it.
