@@ -12,17 +12,23 @@ export function Tab(_props: TabProps) {
   return null;
 }
 
-type TabsProps = {
-  defaultValue?: string;
-  children: React.ReactNode;
+export type TabItem = {
+  value: string;
+  label: string;
+  content: React.ReactNode;
 };
 
-export default function Tabs(props: TabsProps) {
-  const items = React.Children.toArray(props.children).flatMap((child) => {
-    if (!React.isValidElement(child)) return [];
-    if (child.type !== Tab) return [];
+type TabsProps = {
+  defaultValue?: string;
+  items?: TabItem[];
+  children?: React.ReactNode;
+};
 
-    const tabProps = child.props as TabProps;
+function itemsFromChildren(children: React.ReactNode): TabItem[] {
+  return React.Children.toArray(children).flatMap((child) => {
+    if (!React.isValidElement(child)) return [];
+    const tabProps = child.props as Partial<TabProps>;
+    if (tabProps.value == null || tabProps.label == null) return [];
     return [
       {
         value: tabProps.value,
@@ -31,6 +37,13 @@ export default function Tabs(props: TabsProps) {
       },
     ];
   });
+}
+
+export default function Tabs(props: TabsProps) {
+  const items =
+    props.items && props.items.length > 0
+      ? props.items
+      : itemsFromChildren(props.children);
 
   const initial =
     props.defaultValue && items.some((t) => t.value === props.defaultValue)
@@ -44,8 +57,8 @@ export default function Tabs(props: TabsProps) {
   if (items.length === 0) return null;
 
   return (
-    <div className="not-prose my-6">
-      <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+    <div className="not-prose my-8 w-full">
+      <div className="flex w-full items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
         {items.map((t) => {
           const isActive = t.value === active;
           return (
@@ -54,7 +67,7 @@ export default function Tabs(props: TabsProps) {
               type="button"
               onClick={() => setActive(t.value)}
               className={
-                "rounded-lg px-3 py-1.5 text-sm font-medium transition " +
+                "flex-1 rounded-lg px-4 py-2.5 text-sm font-semibold transition " +
                 (isActive
                   ? "bg-slate-900 text-white shadow"
                   : "text-slate-700 hover:bg-slate-100")
@@ -66,7 +79,7 @@ export default function Tabs(props: TabsProps) {
         })}
       </div>
 
-      <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="prose prose-slate mt-4 w-full max-w-none! rounded-2xl border border-slate-200 bg-white p-5 shadow-sm prose-base md:prose-lg prose-img:w-full">
         {activeTab?.content}
       </div>
     </div>

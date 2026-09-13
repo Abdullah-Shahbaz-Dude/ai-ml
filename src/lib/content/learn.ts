@@ -34,7 +34,7 @@ const LEARN_SECTIONS = [
 
 export type LearnSectionSlug = (typeof LEARN_SECTIONS)[number];
 
-function parseFrontmatter(raw: string): LearnTopicFrontmatter {
+export function parseLearnFrontmatter(raw: string): LearnTopicFrontmatter {
   const match = raw.match(/^---[\s\S]*?---/);
   const frontmatter: LearnTopicFrontmatter = {
     title: "",
@@ -89,7 +89,7 @@ export function getLearnSectionTopics(sectionSlug: string): LearnTopicMeta[] {
     const slug = entry.name.replace(/\.mdx?$/, "");
     const fullPath = path.join(baseDir, entry.name);
     const raw = fs.readFileSync(fullPath, "utf8");
-    const frontmatter = parseFrontmatter(raw);
+    const frontmatter = parseLearnFrontmatter(raw);
     if (!frontmatter.title) frontmatter.title = slug;
     topics.push({ slug, frontmatter });
   }
@@ -108,7 +108,7 @@ export function getLearnSectionTopics(sectionSlug: string): LearnTopicMeta[] {
       const slug = file.name.replace(/\.mdx?$/, "");
       const fullPath = path.join(categoryDir, file.name);
       const raw = fs.readFileSync(fullPath, "utf8");
-      const frontmatter = parseFrontmatter(raw);
+      const frontmatter = parseLearnFrontmatter(raw);
       if (!frontmatter.category) frontmatter.category = entry.name;
       if (!frontmatter.title) frontmatter.title = slug;
       topics.push({ slug, frontmatter });

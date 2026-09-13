@@ -9,8 +9,8 @@ import type { LearnTopicMeta } from "@/lib/content/learn";
 import {
   academyExerciseHref,
   academyPythonExercises,
-  academyPythonTheory,
   advancedLearnTopics,
+  basicLearnTopics,
   basicLessonHref,
   intermediateLearnTopics,
   learnLessonHref,
@@ -68,11 +68,8 @@ const VIEW_COPY: Record<
   },
 };
 
-function theoryModules(
-  learnTopics: LearnTopicMeta[],
-  academyTopics: AcademyTopicMeta[],
-): CourseIndexModule[] {
-  const basic = academyPythonTheory(academyTopics);
+function theoryModules(learnTopics: LearnTopicMeta[]): CourseIndexModule[] {
+  const basic = basicLearnTopics(learnTopics);
   const intermediate = intermediateLearnTopics(learnTopics);
   const advanced = advancedLearnTopics(learnTopics);
 
@@ -82,7 +79,7 @@ function theoryModules(
       title: "Basic Level",
       open: true,
       lessons: basic.map((t, i) => ({
-        label: `LESSON 1.${i + 1}`,
+        label: `LESSON ${i + 1}`,
         title: t.frontmatter.title || t.slug,
         href: basicLessonHref(t.slug),
       })),
@@ -91,7 +88,7 @@ function theoryModules(
       numberLabel: "02",
       title: "Intermediate",
       lessons: intermediate.map((t, i) => ({
-        label: `LESSON 2.${i + 1}`,
+        label: `LESSON ${i + 1}`,
         title: t.frontmatter.title || t.slug,
         href: learnLessonHref(t.frontmatter.category ?? "", t.slug),
       })),
@@ -100,7 +97,7 @@ function theoryModules(
       numberLabel: "03",
       title: "Advanced",
       lessons: advanced.map((t, i) => ({
-        label: `LESSON 3.${i + 1}`,
+        label: `LESSON ${i + 1}`,
         title: t.frontmatter.title || t.slug,
         href: learnLessonHref(t.frontmatter.category ?? "", t.slug),
       })),
@@ -133,7 +130,7 @@ export default function PythonClient({
   const copy = VIEW_COPY[view];
   const modules =
     view === "theory"
-      ? theoryModules(learnTopics, academyTopics)
+      ? theoryModules(learnTopics)
       : view === "exercise"
         ? exerciseModules(academyTopics)
         : [];

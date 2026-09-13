@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { getAcademySubjectTopics } from "@/lib/content/academy";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import { getLearnSectionTopics } from "@/lib/content/learn";
 import { academyPythonTopics } from "@/lib/content/learnPython";
+import { getPythonLearnTopics } from "@/lib/content/learnPythonContent";
 import PythonClient from "./PythonClient";
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
 
 export default async function PythonPage({ searchParams }: Props) {
   const view = resolveAcademyIndexView(await searchParams);
-  const learnTopics = getLearnSectionTopics("python");
+  const learnTopics = getPythonLearnTopics();
   const academyTopics = academyPythonTopics(
     getAcademySubjectTopics("11th", "computer"),
   );

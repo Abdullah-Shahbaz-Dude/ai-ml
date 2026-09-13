@@ -432,7 +432,7 @@ export default function LessonPageLayout({
         <div
           className={
             academy
-              ? "w-full px-5 pt-3 pb-8 sm:px-6 md:px-16 md:pt-3 md:pb-12"
+              ? "w-full px-6 pt-3 pb-8 md:px-8 md:pt-4 md:pb-12"
               : "max-w-[980px] mx-auto px-4 py-8 sm:px-6 sm:py-10 md:px-10 md:py-12"
           }
         >
@@ -501,7 +501,7 @@ export default function LessonPageLayout({
           </header>
           )}
 
-          <article className="prose prose-slate max-w-none break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
+          <article className="prose prose-slate w-full max-w-none! break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
             {children}
           </article>
 

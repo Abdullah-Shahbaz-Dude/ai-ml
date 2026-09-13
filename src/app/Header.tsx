@@ -579,12 +579,9 @@ const SEARCH_DATA = [
 export default function Header() {
   const pathname = usePathname();
   const pathParts = (pathname ?? "").split("/").filter(Boolean);
-  if (pathParts[0] === "academy") {
-    return null;
-  }
-  if (pathParts[0] === "learn" && pathParts.length >= 4) {
-    return null;
-  }
+  const hideHeader =
+    pathParts[0] === "academy" ||
+    (pathParts[0] === "learn" && pathParts.length >= 4);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -673,6 +670,8 @@ export default function Header() {
 
   const offsetForLearnSidebar =
     pathname === "/learn" || pathname.startsWith("/learn/");
+
+  if (hideHeader) return null;
 
   return (
     <header

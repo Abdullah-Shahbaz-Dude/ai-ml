@@ -6,6 +6,7 @@ export const PYTHON_ACADEMY_GRADE = "11th";
 export const PYTHON_ACADEMY_SUBJECT = "computer";
 export const PYTHON_ACADEMY_CATEGORY = "02-python-programming";
 export const PYTHON_ACADEMY_MODULE = "python-programming";
+export const BASIC_CATEGORY = "basic";
 
 export const INTERMEDIATE_CATEGORIES = [
   "the-sandbox",
@@ -34,22 +35,27 @@ export const ADVANCED_LESSON_ORDER: Array<{ category: string; slug: string }> = 
 
 export type PythonLevel = "basic" | "intermediate" | "advanced";
 
+export type PythonLearnTopic = LearnTopicMeta & {
+  level: PythonLevel;
+  filePath: string;
+};
+
 export function isAcademyPythonTheorySlug(slug: string): boolean {
   if (slug === "chapter") return false;
   if (isComputerExerciseLessonSlug(slug)) return false;
   return slug.startsWith("2-");
 }
 
+export function isBasicTheorySlug(slug: string): boolean {
+  if (slug === "chapter") return false;
+  if (isComputerExerciseLessonSlug(slug)) return false;
+  return true;
+}
+
 export function academyPythonTopics(topics: AcademyTopicMeta[]): AcademyTopicMeta[] {
   return topics.filter(
     (t) => t.frontmatter.category === PYTHON_ACADEMY_CATEGORY,
   );
-}
-
-export function academyPythonTheory(topics: AcademyTopicMeta[]): AcademyTopicMeta[] {
-  return academyPythonTopics(topics)
-    .filter((t) => isAcademyPythonTheorySlug(t.slug))
-    .sort((a, b) => (a.frontmatter.order ?? 1e9) - (b.frontmatter.order ?? 1e9));
 }
 
 const EXERCISE_SLUGS = [
@@ -68,33 +74,52 @@ export function academyPythonExercises(
   });
 }
 
-export function intermediateLearnTopics(
-  topics: LearnTopicMeta[],
-): LearnTopicMeta[] {
-  const out: LearnTopicMeta[] = [];
-  for (const cat of INTERMEDIATE_CATEGORIES) {
-    const items = topics
-      .filter((t) => t.frontmatter.category === cat)
-      .sort((a, b) => (a.frontmatter.order ?? 0) - (b.frontmatter.order ?? 0));
-    out.push(...items);
-  }
-  return out;
+export function basicLearnTopics<T extends LearnTopicMeta>(topics: T[]): T[] {
+  return topics
+    .filter(
+      (t) =>
+        t.frontmatter.category === BASIC_CATEGORY &&
+        isBasicTheorySlug(t.slug),
+    )
+    .sort((a, b) => (a.frontmatter.order ?? 1e9) - (b.frontmatter.order ?? 1e9));
 }
 
-export function advancedLearnTopics(topics: LearnTopicMeta[]): LearnTopicMeta[] {
-  const out: LearnTopicMeta[] = [];
-  for (const { category, slug } of ADVANCED_LESSON_ORDER) {
-    const t = topics.find(
-      (x) => x.slug === slug && x.frontmatter.category === category,
-    );
-    if (t) out.push(t);
-  }
-  return out;
+function categoryRank(category: string, preferred: readonly string[]) {
+  const i = preferred.indexOf(category);
+  return i === -1 ? preferred.length : i;
+}
+
+export function intermediateLearnTopics<T extends LearnTopicMeta>(
+  topics: T[],
+): T[] {
+  const items = topics.filter((t) => pythonTopicLevel(t) === "intermediate");
+  return items.sort((a, b) => {
+    const rank =
+      categoryRank(a.frontmatter.category ?? "", INTERMEDIATE_CATEGORIES) -
+      categoryRank(b.frontmatter.category ?? "", INTERMEDIATE_CATEGORIES);
+    if (rank !== 0) return rank;
+    return (a.frontmatter.order ?? 0) - (b.frontmatter.order ?? 0);
+  });
+}
+
+export function advancedLearnTopics<T extends LearnTopicMeta>(
+  topics: T[],
+): T[] {
+  const items = topics.filter((t) => pythonTopicLevel(t) === "advanced");
+  const preferred = ADVANCED_LESSON_ORDER.map((l) => `${l.category}/${l.slug}`);
+  return items.sort((a, b) => {
+    const aKey = `${a.frontmatter.category ?? ""}/${a.slug}`;
+    const bKey = `${b.frontmatter.category ?? ""}/${b.slug}`;
+    const rank = categoryRank(aKey, preferred) - categoryRank(bKey, preferred);
+    if (rank !== 0) return rank;
+    return (a.frontmatter.order ?? 0) - (b.frontmatter.order ?? 0);
+  });
 }
 
 export function pythonLevelForCategory(
   category: string,
-): Exclude<PythonLevel, "basic"> | null {
+): PythonLevel | null {
+  if (category === BASIC_CATEGORY) return "basic";
   if ((INTERMEDIATE_CATEGORIES as readonly string[]).includes(category)) {
     return "intermediate";
   }
@@ -102,6 +127,13 @@ export function pythonLevelForCategory(
     return "advanced";
   }
   return null;
+}
+
+export function pythonTopicLevel(topic: LearnTopicMeta): PythonLevel | null {
+  if ("level" in topic && typeof (topic as PythonLearnTopic).level === "string") {
+    return (topic as PythonLearnTopic).level;
+  }
+  return pythonLevelForCategory(topic.frontmatter.category ?? "");
 }
 
 export function basicLessonHref(slug: string): string {
@@ -120,20 +152,4 @@ export function pythonLevelLabel(level: PythonLevel): string {
   if (level === "basic") return "Basic Level";
   if (level === "intermediate") return "Intermediate";
   return "Advanced";
-}
-
-export function academyTopicToLearnMeta(topic: AcademyTopicMeta): LearnTopicMeta {
-  return {
-    slug: topic.slug,
-    frontmatter: {
-      title: topic.frontmatter.title,
-      description: topic.frontmatter.description,
-      date: topic.frontmatter.date,
-      readingTime: topic.frontmatter.readingTime,
-      tags: topic.frontmatter.tags,
-      category: topic.frontmatter.category,
-      order: topic.frontmatter.order,
-      categoryOrder: topic.frontmatter.categoryOrder,
-    },
-  };
 }

@@ -3,7 +3,8 @@ import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import CodeBlock from "@/app/learn/components/CodeBlock";
-import Tabs, { Tab } from "@/app/learn/components/Tabs";
+import MermaidDiagram from "@/app/learn/components/MermaidDiagram";
+import Tabs from "@/app/learn/components/Tabs";
 import UniformAccelerationSim from "@/app/academy/components/UniformAccelerationSim";
 
 type Props = {
@@ -216,6 +217,10 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
         ? className.replace("language-", "")
         : undefined;
 
+      if (language === "mermaid") {
+        return <MermaidDiagram chart={code} />;
+      }
+
       if (language || className) {
         return <CodeBlock code={code} language={language} />;
       }
@@ -272,13 +277,13 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
         }
 
         return (
-          <Tabs key={`tabs-${idx}`} defaultValue={block.defaultValue}>
-            {block.tabs.map((t, tIdx) => (
-              <Tab
-                key={`${t.value ?? tIdx}`}
-                value={t.value ?? String(tIdx)}
-                label={t.label ?? t.value ?? `Tab ${tIdx + 1}`}
-              >
+          <Tabs
+            key={`tabs-${idx}`}
+            defaultValue={block.defaultValue}
+            items={block.tabs.map((t, tIdx) => ({
+              value: t.value ?? String(tIdx),
+              label: t.label ?? t.value ?? `Tab ${tIdx + 1}`,
+              content: (
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm, remarkMath]}
                   rehypePlugins={[rehypeKatex]}
@@ -286,9 +291,9 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
                 >
                   {t.content}
                 </ReactMarkdown>
-              </Tab>
-            ))}
-          </Tabs>
+              ),
+            }))}
+          />
         );
       })}
     </>

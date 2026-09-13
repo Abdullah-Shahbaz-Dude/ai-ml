@@ -1,24 +1,30 @@
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
-import path from "node:path";
-import { getLearnSectionTopics } from "@/lib/content/learn";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import LessonPageLayout from "@/app/learn/components/LessonPageLayout";
 import LessonMarkdown from "@/app/learn/components/LessonMarkdown";
 import {
+  BASIC_CATEGORY,
   advancedLearnTopics,
   intermediateLearnTopics,
   learnLessonHref,
-  pythonLevelForCategory,
   pythonLevelLabel,
+  pythonTopicLevel,
 } from "@/lib/content/learnPython";
+import {
+  getPythonLearnTopics,
+  pythonTopicFilePath,
+} from "@/lib/content/learnPythonContent";
 
 type Params = { slug: string; topic: string };
 
 export function generateStaticParams() {
-  const topics = getLearnSectionTopics("python");
+  const topics = getPythonLearnTopics();
   return topics
-    .filter((t) => !!t.frontmatter.category)
+    .filter(
+      (t) =>
+        !!t.frontmatter.category && t.frontmatter.category !== BASIC_CATEGORY,
+    )
     .map((t) => ({
       slug: t.frontmatter.category as string,
       topic: t.slug,
@@ -27,23 +33,17 @@ export function generateStaticParams() {
 
 export default async function Page(props: { params: Promise<Params> }) {
   const { slug, topic } = await props.params;
+  if (slug === BASIC_CATEGORY) notFound();
 
-  const topics = getLearnSectionTopics("python");
+  const topics = getPythonLearnTopics();
   const meta = topics.find(
     (t) => t.slug === topic && (t.frontmatter.category ?? "") === slug,
   );
   if (!meta) notFound();
 
-  const mdxPath = path.join(
-    process.cwd(),
-    "content",
-    "learn",
-    "python",
-    slug,
-    `${topic}.mdx`,
-  );
+  const mdxPath = pythonTopicFilePath(meta);
 
-  const level = pythonLevelForCategory(slug);
+  const level = pythonTopicLevel(meta);
   const levelTopics =
     level === "intermediate"
       ? intermediateLearnTopics(topics)
