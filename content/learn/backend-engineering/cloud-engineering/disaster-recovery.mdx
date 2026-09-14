@@ -1,0 +1,18 @@
+---
+category: "cloud-engineering"
+title: "Disaster Recovery"
+description: "A written, tested plan to restore the product after a region, account, or data-loss event."
+order: 7
+---
+
+## Disaster Recovery
+
+RPO/RTO, backup locations, who declares a disaster, and the order of restore (IAM → data → apps → DNS).
+
+### Why it matters
+
+HA handles instance death. DR handles “the region is gone” or “we dropped the table.”
+
+### How it is used
+
+Backups in another account. Run a restore game day twice a year. The doc lives where on-call can open it at 3am.

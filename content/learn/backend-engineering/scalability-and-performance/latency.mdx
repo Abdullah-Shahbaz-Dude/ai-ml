@@ -1,0 +1,18 @@
+---
+category: "scalability-and-performance"
+title: "Latency"
+description: "How long one request takes: network, queue, compute, and downstream."
+order: 5
+---
+
+## Latency
+
+Breakdown: DNS + TCP + TLS + TTFB + download. On the server: queue time vs handler time.
+
+### Why it matters
+
+Users and SLOs care about time, not your CPU graph.
+
+### How it is used
+
+Measure at the edge. Separate waiting vs running. Fix the largest slice first (usually the database or a missing timeout).

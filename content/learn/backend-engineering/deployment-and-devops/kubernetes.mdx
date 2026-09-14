@@ -1,0 +1,18 @@
+---
+category: "deployment-and-devops"
+title: "Kubernetes"
+description: "Schedule containers across machines: deploy, restart, and scale them from a cluster API."
+order: 2
+---
+
+## Kubernetes
+
+Kubernetes (k8s) runs containers on a pool of nodes. You declare a Deployment; the cluster keeps that many healthy Pods.
+
+### Why it matters
+
+At more than a handful of hosts, SSH and systemd do not scale. k8s gives rolling updates, service DNS, and a common API.
+
+### How it is used
+
+Package the app as a container. Write a Deployment + Service. Use probes and resource requests. Start simple — managed GKE/EKS/AKS — before running your own control plane.

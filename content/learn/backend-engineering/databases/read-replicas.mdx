@@ -1,0 +1,18 @@
+---
+category: "databases"
+title: "Read Replicas"
+description: "Copies of the primary database that serve reads and take load off the writer."
+order: 13
+---
+
+## Read Replicas
+
+The primary takes writes. Replicas apply the same WAL/binlog and answer SELECTs. Replication lag is the catch.
+
+### Why it matters
+
+Most apps are read-heavy. Replicas scale reads without sharding yet.
+
+### How it is used
+
+Send reporting and cache-fill to replicas. Keep “read your writes” (checkout, settings) on the primary. Monitor lag; fail reads to primary if lag is too high.

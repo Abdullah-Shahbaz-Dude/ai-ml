@@ -1,0 +1,18 @@
+---
+category: "networking-and-internet"
+title: "HTTP/2 and HTTP/3"
+description: "Newer HTTP that multiplexes requests and, with HTTP/3, runs on QUIC/UDP."
+order: 15
+---
+
+## HTTP/2 and HTTP/3
+
+HTTP/2: many streams on one TLS connection. HTTP/3: QUIC avoids TCP head-of-line blocking and is friendlier on lossy mobile networks.
+
+### Why it matters
+
+Dozens of small assets on HTTP/1.1 stall. Newer protocols cut latency for web and APIs.
+
+### How it is used
+
+Enable at the CDN and load balancer. The app can often stay HTTP/1.1 on the private hop. Test gRPC (needs HTTP/2) end to end.

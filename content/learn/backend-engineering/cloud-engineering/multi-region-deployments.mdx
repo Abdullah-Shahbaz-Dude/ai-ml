@@ -1,0 +1,18 @@
+---
+category: "cloud-engineering"
+title: "Multi-Region Deployments"
+description: "Serve users from more than one geography for latency and disaster recovery."
+order: 6
+---
+
+## Multi-Region Deployments
+
+Active-passive: traffic fails over. Active-active: both regions serve, data syncs.
+
+### Why it matters
+
+One region outage (or a law) should not zero the product.
+
+### How it is used
+
+Data gravity is the hard part. Pin a user's writes to a home region or use a globally consistent store. Practice failover; DNS TTLs lie.

@@ -4,12 +4,10 @@ import { slugifyHeading } from "@/lib/slugifyHeading";
 import LessonPageLayout from "@/app/learn/components/LessonPageLayout";
 import LessonMarkdown from "@/app/learn/components/LessonMarkdown";
 import {
-  BACKEND_BASIC_CATEGORY,
-  advancedBackendTopics,
+  backendCategoryTitle,
   backendLessonHref,
-  backendLevelLabel,
-  backendTopicLevel,
-  intermediateBackendTopics,
+  isBackendCategorySlug,
+  topicsInCategory,
 } from "@/lib/content/learnBackend";
 import {
   backendTopicFilePath,
@@ -19,22 +17,15 @@ import {
 type Params = { slug: string; topic: string };
 
 export function generateStaticParams() {
-  const topics = getBackendLearnTopics();
-  return topics
-    .filter(
-      (t) =>
-        !!t.frontmatter.category &&
-        t.frontmatter.category !== BACKEND_BASIC_CATEGORY,
-    )
-    .map((t) => ({
-      slug: t.frontmatter.category as string,
-      topic: t.slug,
-    }));
+  return getBackendLearnTopics().map((t) => ({
+    slug: t.frontmatter.category as string,
+    topic: t.slug,
+  }));
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
   const { slug, topic } = await props.params;
-  if (slug === BACKEND_BASIC_CATEGORY) notFound();
+  if (!isBackendCategorySlug(slug)) notFound();
 
   const topics = getBackendLearnTopics();
   const meta = topics.find(
@@ -43,18 +34,12 @@ export default async function Page(props: { params: Promise<Params> }) {
   if (!meta) notFound();
 
   const mdxPath = backendTopicFilePath(meta);
-  const level = backendTopicLevel(meta);
-  const levelTopics =
-    level === "intermediate"
-      ? intermediateBackendTopics(topics)
-      : level === "advanced"
-        ? advancedBackendTopics(topics)
-        : topics.filter((t) => (t.frontmatter.category ?? "") === slug);
+  const levelTopics = topicsInCategory(topics, slug);
 
   const sideNavItems = levelTopics.map((t) => ({
     label: t.frontmatter.title || t.slug,
-    href: backendLessonHref(t.frontmatter.category ?? slug, t.slug),
-    active: t.slug === topic && (t.frontmatter.category ?? "") === slug,
+    href: backendLessonHref(slug, t.slug),
+    active: t.slug === topic,
   }));
 
   const headingSeen = new Map<string, number>();
@@ -75,7 +60,7 @@ export default async function Page(props: { params: Promise<Params> }) {
     sideNavItems,
     backHref: "/learn/backend-engineering" as const,
     sidebarKicker: "Backend",
-    sidebarTitle: level ? backendLevelLabel(level) : slug,
+    sidebarTitle: backendCategoryTitle(slug),
     variant: "academy" as const,
   };
 

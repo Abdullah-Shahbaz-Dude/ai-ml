@@ -1,0 +1,18 @@
+---
+category: "deployment-and-devops"
+title: "Blue-Green Deployments"
+description: "Run two full environments; switch traffic from blue to green when green is healthy."
+order: 5
+---
+
+## Blue-Green Deployments
+
+Blue is live. You deploy green, test it, then flip the balancer. Roll back by flipping back.
+
+### Why it matters
+
+Users never sit on a half-migrated fleet. Rollback is instant if schemas are compatible.
+
+### How it is used
+
+Keep both stacks sized for full load (cost). Schema changes must work with *both* binaries during the flip. Drain connections before shutting blue down.

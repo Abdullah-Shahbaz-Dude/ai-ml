@@ -6,11 +6,9 @@ import CourseIndexClient, {
 import type { LearnTopicMeta } from "@/lib/content/learn";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import {
-  advancedBackendTopics,
+  BACKEND_CATEGORIES,
   backendLessonHref,
-  basicBackendLessonHref,
-  basicBackendTopics,
-  intermediateBackendTopics,
+  topicsInCategory,
 } from "@/lib/content/learnBackend";
 
 type Props = {
@@ -25,7 +23,7 @@ const VIEW_COPY: Record<
   theory: {
     title: "Theory",
     description:
-      "Real-world backend topics, grouped by Basic, Intermediate, and Advanced.",
+      "Real-world backend topics, grouped by area — from Linux and APIs to cloud, SRE, and concurrency.",
     emptyMessage: "No theory is available for this course yet.",
   },
   exercise: {
@@ -59,46 +57,26 @@ const VIEW_COPY: Record<
   },
   resources: {
     title: "Resources",
-    description: "Extra notes, files, and links for this course will appear here.",
+    description:
+      "Extra notes, files, and links for this course will appear here.",
     emptyMessage: "Resources are coming soon.",
   },
 };
 
 function theoryModules(learnTopics: LearnTopicMeta[]): CourseIndexModule[] {
-  const basic = basicBackendTopics(learnTopics);
-  const intermediate = intermediateBackendTopics(learnTopics);
-  const advanced = advancedBackendTopics(learnTopics);
-
-  return [
-    {
-      numberLabel: "01",
-      title: "Basic Level",
-      open: true,
-      lessons: basic.map((t, i) => ({
+  return BACKEND_CATEGORIES.map((cat, index) => {
+    const lessons = topicsInCategory(learnTopics, cat.slug);
+    return {
+      numberLabel: String(index + 1).padStart(2, "0"),
+      title: cat.title,
+      open: index === 0,
+      lessons: lessons.map((t, i) => ({
         label: `LESSON ${i + 1}`,
         title: t.frontmatter.title || t.slug,
-        href: basicBackendLessonHref(t.slug),
+        href: backendLessonHref(cat.slug, t.slug),
       })),
-    },
-    {
-      numberLabel: "02",
-      title: "Intermediate",
-      lessons: intermediate.map((t, i) => ({
-        label: `LESSON ${i + 1}`,
-        title: t.frontmatter.title || t.slug,
-        href: backendLessonHref(t.frontmatter.category ?? "", t.slug),
-      })),
-    },
-    {
-      numberLabel: "03",
-      title: "Advanced",
-      lessons: advanced.map((t, i) => ({
-        label: `LESSON ${i + 1}`,
-        title: t.frontmatter.title || t.slug,
-        href: backendLessonHref(t.frontmatter.category ?? "", t.slug),
-      })),
-    },
-  ].filter((m) => m.lessons.length > 0);
+    };
+  }).filter((m) => m.lessons.length > 0);
 }
 
 export default function BackendClient({ view, learnTopics }: Props) {

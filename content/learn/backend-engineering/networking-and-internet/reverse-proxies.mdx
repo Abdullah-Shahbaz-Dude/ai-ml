@@ -1,0 +1,18 @@
+---
+category: "networking-and-internet"
+title: "Reverse Proxies"
+description: "A public-facing server that forwards requests to your app and hides internal hosts."
+order: 13
+---
+
+## Reverse Proxies
+
+A reverse proxy accepts traffic from the internet and forwards it to origin servers. nginx, Caddy, Envoy, and cloud load balancers all play this role.
+
+### Why it matters
+
+Clients never talk to app processes directly. The proxy can terminate TLS, compress responses, cache static files, and apply rate limits in one place.
+
+### How it is used
+
+Point DNS at the proxy. The proxy routes by host or path to the right service. Internal services stay on a private network.

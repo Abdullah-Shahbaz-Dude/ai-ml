@@ -1,0 +1,271 @@
+---
+category: "api-development"
+title: "cURL"
+description: "A command-line tool used to send HTTP requests to APIs, websites, and servers."
+order: 10
+---
+
+## CURL - API Testing Tool
+
+`curl` (Client URL) is a command-line tool used to send HTTP requests to APIs, websites, and servers.
+
+### Basic Syntax
+
+```bash
+curl <URL>
+```
+
+Example:
+
+```bash
+curl https://api.github.com
+```
+
+This sends a **GET** request.
+
+---
+
+## 1. GET Request
+
+```bash
+curl https://jsonplaceholder.typicode.com/users
+```
+
+Note: this link is a fake API for testing.
+
+## How to use fake API
+
+1. Go to [JSON Placeholder](https://jsonplaceholder.typicode.com/)
+2. Click on "Get a User"
+3. Copy the URL
+4. Use the URL in the `curl` command
+
+---
+
+Backend developers use this to test APIs.
+
+---
+
+use in terminal:
+open terminal and type:
+
+```bash
+curl https://jsonplaceholder.typicode.com/users
+
+```
+
+output:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Leanne Graham",
+    "username": "Bret",
+    "email": "Sincere@april.biz",
+    "address": {
+      "street": "Kulas Light",
+      "suite": "Apt. 556",
+      "city": "Gwenborough",
+      "zipcode": "92998-3874",
+      "geo": {
+        "lat": "-37.3159",
+        "lng": "81.1496"
+      }
+    },
+    "phone": "1-770-736-8031 x56442",
+    "website": "hildegard.org",
+    "company": {
+      "name": "Romaguera-Crona",
+      "catchPhrase": "Multi-layered client-server neural-net",
+      "bs": "harness real-time e-markets"
+    }
+  }
+]
+```
+
+---
+
+## 2. POST Request
+
+```bash
+curl -X POST https://api.example.com/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ali","email":"ali@example.com"}'
+```
+
+This is a POST request to create a new user.
+
+details:
+
+-X: method (POST, GET, PUT, DELETE)
+what "x" really mean? it is a flag to the command to use the method. you can mean it as "eXecutable" or "eXtract". in this case, we are using "eXecutable" to use the method.
+
+we are telling the command to use the executable POST method. this is equivalent to:
+
+```bash
+curl POST https://api.example.com/users
+```
+
+-H: headers (Content-Type: application/json) with headers we are telling the command to use the header Content-Type: application/json. this is equivalent to
+what is application mean? it is a MIME type that tells the server what type of data we are sending. in this case, we are sending JSON data.
+MIME type is a standard way to describe the type of data we are sending. it is a standard way to d to describe the type of data data we being sent.
+
+```bash
+curl -H "Content-Type: application/json" https://api.example.com/users
+```
+
+what is content-type? it is a header that tells the server what type of data we are sending. in this case, we are sending JSON data.
+
+```bash
+curl -d '{"name":"Ali","email":"ali@example.com"}' https://api.example.com/users
+```
+
+-d: data ({"name" :"Ali","email":"ali@example.com"}) with data we are telling the command to use the data {"name":"Ali","email":"ali@example.com"}. this is equivalent to:
+
+Equivalent FastAPI endpoint:
+
+```python
+@app.post("/users")
+def create_user(user: User):
+    return user
+```
+
+---
+
+## 3. PUT Request
+
+```bash
+curl -X PUT https://api.example.com/users/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Updated Name"}'
+```
+
+---
+
+## 4. DELETE Request
+
+```bash
+curl -X DELETE https://api.example.com/users/1
+```
+
+---
+
+## 5. Send JWT Token
+
+Very common in FastAPI.
+
+```bash
+curl http://localhost:8000/api/v1/me \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+```
+
+Equivalent browser request:
+
+```http
+Authorization: Bearer eyJhbGc...
+```
+
+---
+
+## 6. Login Request
+
+For OAuth2PasswordBearer:
+
+```bash
+curl -X POST http://localhost:8000/api/v1/auth/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=test@example.com&password=secret123"
+```
+
+---
+
+## 7. Upload File
+
+```bash
+curl -X POST http://localhost:8000/upload \
+  -F "file=@document.pdf"
+```
+
+FastAPI:
+
+```python
+@app.post("/upload")
+async def upload(file: UploadFile):
+    pass
+```
+
+---
+
+## 8. Pretty Print JSON
+
+```bash
+curl http://localhost:8000/users | jq
+```
+
+`jq` formats JSON nicely.
+
+---
+
+## 9. Show Response Headers
+
+```bash
+curl -I https://google.com
+```
+
+Output:
+
+```http
+HTTP/2 200
+content-type: text/html
+server: gws
+```
+
+Useful for debugging caching, CORS, redirects, etc.
+
+---
+
+## 10. Follow Redirects
+
+```bash
+curl -L https://google.com
+```
+
+Without `-L`, curl may stop at a redirect response.
+
+---
+
+## Real Backend Workflow
+
+When building a FastAPI project:
+
+```bash
+# Login
+curl -X POST http://localhost:8000/api/v1/auth/token \
+  -d "username=admin@example.com&password=123456"
+
+# Copy access token
+
+# Access protected route
+curl http://localhost:8000/api/v1/me \
+  -H "Authorization: Bearer TOKEN"
+
+# Create resource
+curl -X POST http://localhost:8000/api/v1/schools \
+  -H "Authorization: Bearer TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"ABC School"}'
+```
+
+As a backend engineer, you'll use `curl` constantly for:
+
+- Testing APIs
+- Debugging authentication
+- Uploading files
+- Checking headers
+- Verifying deployments
+- Testing rate limits
+- Verifying Nginx reverse proxy behavior
+- Checking production endpoints without a browser
+
+For your FastAPI practice project, getting comfortable with `curl`, `jq`, and browser DevTools Network tab is one of the most valuable skills you can develop.

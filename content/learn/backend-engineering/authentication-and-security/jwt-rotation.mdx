@@ -1,0 +1,18 @@
+---
+category: "authentication-and-security"
+title: "JWT Rotation"
+description: "Change signing keys on a schedule and still accept tokens signed with the previous key for a short window."
+order: 3
+---
+
+## JWT Rotation
+
+Publish a JWKS with current and previous keys. Sign new tokens with the new `kid`. After expiry of the old tokens, drop the old key.
+
+### Why it matters
+
+A stolen signing key mints infinite admins until you rotate. Rotation limits the blast.
+
+### How it is used
+
+Short access-token TTL (minutes). Rotate refresh tokens on use. Revoke families on logout or leak. Do not treat “stateless JWT” as “never revoke.”

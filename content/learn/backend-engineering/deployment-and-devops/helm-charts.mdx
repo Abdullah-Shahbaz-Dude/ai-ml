@@ -1,0 +1,18 @@
+---
+category: "deployment-and-devops"
+title: "Helm Charts"
+description: "Versioned templates for Kubernetes YAML you install as a package."
+order: 11
+---
+
+## Helm Charts
+
+A chart is templates + `values.yaml`. `helm upgrade --install` renders and applies.
+
+### Why it matters
+
+Raw YAML copy-paste diverges. Charts let you reuse the same Deployment pattern with different values per env.
+
+### How it is used
+
+Keep values in git per environment. Pin chart versions. Avoid `latest`. Understand what the chart creates before you apply a third-party one.

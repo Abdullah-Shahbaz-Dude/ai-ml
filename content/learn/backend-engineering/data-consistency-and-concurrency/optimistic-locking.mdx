@@ -1,0 +1,18 @@
+---
+category: "data-consistency-and-concurrency"
+title: "Optimistic Locking"
+description: "Write only if the version you read is still current; otherwise retry."
+order: 1
+---
+
+## Optimistic Locking
+
+Row has `version`. `UPDATE ... WHERE version = 3` returns 0 rows if someone else won. You reload and try again.
+
+### Why it matters
+
+No long locks. Works well when conflicts are rare.
+
+### How it is used
+
+Expose the version to the client (ETag). On conflict return 409. Bad for hot counters — use atomic increments or a queue instead.

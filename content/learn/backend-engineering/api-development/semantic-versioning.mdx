@@ -1,0 +1,18 @@
+---
+category: "api-development"
+title: "Semantic Versioning"
+description: "MAJOR.MINOR.PATCH so clients know if an upgrade is safe."
+order: 4
+---
+
+## Semantic Versioning
+
+SemVer: increment PATCH for fixes, MINOR for compatible features, MAJOR when you break the API.
+
+### Why it matters
+
+Package and API consumers decide whether to upgrade automatically. Lying about the number causes outages.
+
+### How it is used
+
+Tag releases `1.4.2`. Changelog the MAJOR reasons. For HTTP APIs, SemVer of the library and the URL version (`/v1`) are related but not the same — document both.

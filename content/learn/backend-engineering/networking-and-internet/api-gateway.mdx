@@ -1,0 +1,18 @@
+---
+category: "networking-and-internet"
+title: "API Gateways"
+description: "A single front door for many backend services: auth, routing, and quotas."
+order: 14
+---
+
+## API Gateways
+
+An API gateway is a reverse proxy with product features: authentication, rate limits, request transformation, and routing to microservices.
+
+### Why it matters
+
+Without a gateway, every service reimplements auth and CORS. Clients would need to know dozens of internal URLs.
+
+### How it is used
+
+The client calls one hostname. The gateway checks the token, applies a plan limit, then forwards to `users`, `orders`, or `billing`. Keep business logic in the services, not in the gateway.

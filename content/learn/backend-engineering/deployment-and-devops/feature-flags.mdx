@@ -1,0 +1,18 @@
+---
+category: "deployment-and-devops"
+title: "Feature Flags"
+description: "Turn a code path on or off at runtime without a deploy."
+order: 12
+---
+
+## Feature Flags
+
+A flag is a named boolean (or percentage) stored in a config service. Code checks `if (flags.newCheckout)`.
+
+### Why it matters
+
+You can ship dark, test on 1% of users, and kill a bad feature in seconds.
+
+### How it is used
+
+Default safe (off). Clean up flags after the rollout or the codebase becomes a maze. Do not hide security controls behind a flag a client can guess.
