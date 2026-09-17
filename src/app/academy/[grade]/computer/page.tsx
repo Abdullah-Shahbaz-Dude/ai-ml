@@ -6,6 +6,8 @@ import {
   isComputerExerciseLessonSlug,
   resolveAcademyIndexView,
 } from "@/lib/content/academyExercises";
+import { getAcademyExtras } from "@/lib/content/courseExtras";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 
 type Props = {
   params: Promise<{ grade: string }>;
@@ -31,7 +33,9 @@ export default async function AcademyComputerPage({
             lessonLabel: "EXAMPLE",
             open: false,
           })
-        : activeView === "theory"
+        : activeView === "theory" ||
+            activeView === "lectures" ||
+            activeView === "syllabus"
           ? filterModulesBySlug(
               allModules,
               (slug) =>
@@ -39,6 +43,10 @@ export default async function AcademyComputerPage({
                 !isComputerExampleLessonSlug(slug),
             )
           : [];
+
+  const extras = isCourseExtraKind(activeView)
+    ? getAcademyExtras(grade, "computer", activeView)
+    : null;
 
   return (
     <AcademySubjectIndexClient
@@ -48,6 +56,7 @@ export default async function AcademyComputerPage({
       subjectTitle={`Computer (${grade})`}
       modules={modules}
       activeView={activeView}
+      extras={extras}
     />
   );
 }

@@ -1,9 +1,9 @@
-import AcademyShell from "./components/AcademyShell";
+import AcademyChrome from "./components/AcademyChrome";
 
 export default function AcademyLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <AcademyShell>{children}</AcademyShell>;
+  return <AcademyChrome>{children}</AcademyChrome>;
 }

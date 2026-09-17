@@ -1,0 +1,227 @@
+"use client";
+
+import Link from "next/link";
+import type {
+  SyllabusAccent,
+  SyllabusNode,
+  SyllabusPhase,
+  SyllabusTrack,
+} from "@/lib/content/syllabusFromModules";
+
+export type { SyllabusNode, SyllabusPhase, SyllabusTrack, SyllabusAccent };
+
+type Props = {
+  title: string;
+  description: string;
+  tracks: SyllabusTrack[];
+  activeTrackId: string;
+  /** Base path for track tab links, e.g. `/learn/python?view=syllabus` */
+  trackHrefBase?: string;
+};
+
+const ACCENT: Record<
+  SyllabusAccent,
+  {
+    shell: string;
+    title: string;
+    section: string;
+    sectionTitle: string;
+  }
+> = {
+  blue: {
+    shell: "border-blue-300 bg-blue-50/80",
+    title: "text-blue-800",
+    section: "border-blue-200 bg-blue-100/60",
+    sectionTitle: "text-blue-800",
+  },
+  green: {
+    shell: "border-green-300 bg-green-50/80",
+    title: "text-green-800",
+    section: "border-green-300 bg-green-100/70",
+    sectionTitle: "text-green-800",
+  },
+  rose: {
+    shell: "border-rose-300 bg-rose-50/80",
+    title: "text-rose-800",
+    section: "border-rose-300 bg-rose-100/70",
+    sectionTitle: "text-rose-800",
+  },
+  indigo: {
+    shell: "border-indigo-300 bg-indigo-50/80",
+    title: "text-indigo-900",
+    section: "border-indigo-200 bg-indigo-100/60",
+    sectionTitle: "text-indigo-900",
+  },
+  amber: {
+    shell: "border-amber-300 bg-amber-50/80",
+    title: "text-amber-900",
+    section: "border-amber-200 bg-amber-100/70",
+    sectionTitle: "text-amber-900",
+  },
+};
+
+function NodeChip({ node }: { node: SyllabusNode }) {
+  const className =
+    "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-900";
+  if (node.href) {
+    return (
+      <Link href={node.href} className={className}>
+        {node.label}
+      </Link>
+    );
+  }
+  return <span className={className}>{node.label}</span>;
+}
+
+function FlowArrow() {
+  return (
+    <span
+      className="material-symbols-outlined shrink-0 text-slate-400"
+      aria-hidden
+    >
+      arrow_downward
+    </span>
+  );
+}
+
+function PhaseBlock({ phase }: { phase: SyllabusPhase }) {
+  const a = ACCENT[phase.accent];
+  return (
+    <section
+      className={`w-full overflow-hidden rounded-2xl border-2 ${a.shell} p-5 sm:p-6`}
+    >
+      <h2 className={`mb-5 text-center text-lg font-bold sm:text-xl ${a.title}`}>
+        {phase.title}
+      </h2>
+
+      {phase.flow ? (
+        <div className="mx-auto flex max-w-xs flex-col items-center gap-3">
+          {phase.flow.map((node, i) => (
+            <div
+              key={`${phase.id}-${node.label}-${i}`}
+              className="flex w-full flex-col items-center gap-3"
+            >
+              {i > 0 ? <FlowArrow /> : null}
+              <div className="w-full [&_a]:w-full [&_a]:justify-center [&_span]:w-full [&_span]:justify-center">
+                <NodeChip node={node} />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {phase.sections.length > 0 ? (
+        <div className="flex flex-col gap-4">
+          {phase.sections.map((section, sIdx) => (
+            <div
+              key={`${phase.id}-${section.number}-${section.title}`}
+              className="flex flex-col items-center gap-3"
+            >
+              {sIdx > 0 ? <FlowArrow /> : null}
+              <div className={`w-full rounded-xl border ${a.section} p-4`}>
+                <h3
+                  className={`mb-3 text-center text-sm font-bold sm:text-base ${a.sectionTitle}`}
+                >
+                  {section.number}. {section.title}
+                </h3>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {section.nodes.map((node, nIdx) => (
+                    <div
+                      key={`${section.number}-${node.label}-${nIdx}`}
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      {nIdx > 0 ? (
+                        <span
+                          className="material-symbols-outlined text-base text-slate-400"
+                          aria-hidden
+                        >
+                          arrow_forward
+                        </span>
+                      ) : null}
+                      <NodeChip node={node} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+export default function CourseSyllabusView({
+  title,
+  description,
+  tracks,
+  activeTrackId,
+  trackHrefBase,
+}: Props) {
+  const active =
+    tracks.find((t) => t.id === activeTrackId) ?? tracks[0] ?? null;
+  if (!active) return null;
+
+  const showTabs = tracks.length > 1;
+
+  return (
+    <div className="w-full max-w-4xl animate-[academy-video-in_0.4s_ease-out_both]">
+      <header className="mb-8">
+        {showTabs ? (
+          <div
+            className="mb-5 flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Syllabus tracks"
+          >
+            {tracks.map((track) => {
+              const isActive = track.id === active.id;
+              const href = trackHrefBase
+                ? `${trackHrefBase}${trackHrefBase.includes("?") ? "&" : "?"}track=${track.id}`
+                : undefined;
+              const className = isActive
+                ? "rounded-lg bg-indigo-950 px-4 py-2 text-sm font-bold tracking-wide text-white"
+                : "rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-900";
+              if (href) {
+                return (
+                  <Link
+                    key={track.id}
+                    href={href}
+                    role="tab"
+                    aria-selected={isActive}
+                    className={className}
+                  >
+                    {track.label}
+                  </Link>
+                );
+              }
+              return (
+                <span key={track.id} className={className} role="tab">
+                  {track.label}
+                </span>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="mb-3 inline-flex items-center rounded-lg bg-indigo-950 px-4 py-2 text-sm font-bold tracking-wide text-white">
+            {active.label}
+          </div>
+        )}
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          {active.title || title}
+        </h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
+          {active.description || description}
+        </p>
+      </header>
+
+      <div className="flex flex-col items-stretch gap-6">
+        {active.phases.map((phase, phaseIdx) => (
+          <div key={phase.id} className="flex flex-col items-center gap-3">
+            {phaseIdx > 0 ? <FlowArrow /> : null}
+            <PhaseBlock phase={phase} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

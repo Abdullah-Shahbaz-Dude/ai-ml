@@ -3,8 +3,16 @@
 import CourseIndexClient, {
   type CourseIndexModule,
 } from "../../learn/components/CourseIndexClient";
+import CourseExtrasView from "../../learn/components/CourseExtrasView";
+import CourseSyllabusView from "../../learn/components/CourseSyllabusView";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { AcademyVideosFile } from "@/lib/content/academyVideos";
+import type {
+  CourseExtraKind,
+  CourseExtrasFile,
+} from "@/lib/content/courseExtrasTypes";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
 import { useAcademyHeaderLabel } from "./AcademyShell";
 import AcademyLecturesView from "./AcademyLecturesView";
 
@@ -16,6 +24,7 @@ type Props = {
   subjectSlug: string;
   activeView?: AcademyIndexView;
   videos?: AcademyVideosFile | null;
+  extras?: CourseExtrasFile | null;
 };
 
 const VIEW_COPY: Record<
@@ -40,7 +49,8 @@ const VIEW_COPY: Record<
   },
   syllabus: {
     title: "Syllabus",
-    description: "The course outline will live here.",
+    description:
+      "Course roadmap by chapter. Click a lesson to open the matching notes.",
   },
   lectures: {
     title: "Lectures",
@@ -50,18 +60,18 @@ const VIEW_COPY: Record<
   },
   labs: {
     title: "Labs",
-    description: "Lab work and practicals for this course will appear here.",
-    emptyMessage: "Labs are coming soon.",
+    description:
+      "Hands-on practicals that reinforce the chapter material. Open a lab when it’s ready.",
   },
   quizzes: {
     title: "Quizzes",
-    description: "Short quizzes to check your understanding will appear here.",
-    emptyMessage: "Quizzes are coming soon.",
+    description:
+      "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
   },
   resources: {
     title: "Resources",
-    description: "Extra notes, files, and links for this course will appear here.",
-    emptyMessage: "Resources are coming soon.",
+    description:
+      "Cheatsheets, links, and extra files that support this course.",
   },
 };
 
@@ -73,6 +83,7 @@ export default function AcademySubjectIndexClient({
   subjectSlug,
   activeView = "theory",
   videos = null,
+  extras = null,
 }: Props) {
   const baseHref = `/academy/${grade}/${subjectSlug}`;
   const isPhysics = subjectSlug === "physics";
@@ -80,6 +91,11 @@ export default function AcademySubjectIndexClient({
     isPhysics || subjectSlug === "math" || subjectSlug === "computer";
   const showExamplesNav = showExerciseNav;
   const copy = VIEW_COPY[activeView];
+  const showSyllabus = activeView === "syllabus";
+  const showExtras = isCourseExtraKind(activeView);
+  const extrasKind: CourseExtraKind | null = showExtras
+    ? (activeView as CourseExtraKind)
+    : null;
   const showChapterCount =
     activeView === "theory" ||
     activeView === "exercise" ||
@@ -87,6 +103,7 @@ export default function AcademySubjectIndexClient({
     activeView === "lectures";
   const showLecturesGallery =
     activeView === "lectures" && videos != null && modules.length > 0;
+  const blankHeader = showSyllabus || showLecturesGallery || showExtras;
 
   useAcademyHeaderLabel(
     showChapterCount
@@ -167,15 +184,40 @@ export default function AcademySubjectIndexClient({
       ]}
       courseMetaKickerLeft=""
       courseMetaKickerRight=""
-      courseTitle={copy.title}
-      courseDescription={copy.description}
-      modules={showLecturesGallery ? [] : modules}
+      courseTitle={blankHeader ? "" : copy.title}
+      courseDescription={blankHeader ? "" : copy.description}
+      modules={showLecturesGallery || showSyllabus || showExtras ? [] : modules}
       sidebarFullHeight
       moduleColumns={1}
       emptyMessage={copy.emptyMessage}
-      mainMaxWidthClassName={showLecturesGallery ? "max-w-4xl" : undefined}
+      mainMaxWidthClassName={
+        showLecturesGallery || showSyllabus || showExtras
+          ? "max-w-4xl"
+          : undefined
+      }
       mainOverride={
-        showLecturesGallery && videos ? (
+        showExtras && extrasKind ? (
+          <CourseExtrasView
+            kind={extrasKind}
+            title={copy.title}
+            description={copy.description}
+            items={extras?.items ?? []}
+            courseLabel={subjectKicker}
+          />
+        ) : showSyllabus ? (
+          <CourseSyllabusView
+            title={copy.title}
+            description={copy.description}
+            tracks={[
+              syllabusTrackFromModules(modules, {
+                title: copy.title,
+                description: copy.description,
+                phaseTitle: subjectTitle,
+              }),
+            ]}
+            activeTrackId="main"
+          />
+        ) : showLecturesGallery && videos ? (
           <AcademyLecturesView
             modules={modules}
             videos={videos}

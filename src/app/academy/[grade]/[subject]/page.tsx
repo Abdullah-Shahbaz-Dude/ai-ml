@@ -17,7 +17,7 @@ export default async function AcademySubjectPage({ params }: Props) {
       <div className="mb-10">
         <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400">
           <Link href="/academy" className="hover:text-indigo-600 transition-colors">
-            Accedmy
+            Academy
           </Link>
           <span className="material-symbols-outlined text-[14px]">chevron_right</span>
           <Link

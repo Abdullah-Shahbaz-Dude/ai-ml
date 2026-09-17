@@ -15,9 +15,6 @@ export default function AcademyHomePage() {
             <h1 className="mx-auto mt-10 max-w-2xl text-base font-bold leading-relaxed text-indigo-900 sm:text-xl md:mt-20 md:text-2xl">
               Explore Academic Paths
             </h1>
-            <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              Complete theory and solved book questions for Class 9–12.
-            </p>
           </div>
 
           <div className="relative z-10 mx-auto mt-10 w-full max-w-7xl px-6">

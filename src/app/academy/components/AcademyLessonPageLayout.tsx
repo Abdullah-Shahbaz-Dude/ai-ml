@@ -582,7 +582,7 @@ export default function AcademyLessonPageLayout({
               href="/academy"
               className="hover:text-indigo-600 transition-colors"
             >
-              Accedmy
+              Academy
             </Link>
             <span className="material-symbols-outlined text-[12px]">
               chevron_right

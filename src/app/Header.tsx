@@ -7,8 +7,8 @@ import { useState, useRef, useEffect } from "react";
 import logo from "./logo.png";
 
 const NAV_LINKS = [
-  { href: "/learn", label: "Learn" },
-  { href: "/academy", label: "Accedmy" },
+  { href: "/", label: "AI/ML" },
+  { href: "/academy", label: "Academy" },
   { href: "/blog", label: "Blog" },
   { href: "/projects", label: "Projects" },
   { href: "/ai-lab", label: "AI LAB" },
@@ -597,8 +597,8 @@ export default function Header() {
   const pathname = usePathname();
   const pathParts = (pathname ?? "").split("/").filter(Boolean);
   const hideHeader =
-    pathParts[0] === "academy" ||
-    (pathParts[0] === "learn" && pathParts.length >= 4);
+    (pathParts[0] === "academy" && pathParts.length >= 3) ||
+    pathParts[0] === "learn";
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);

@@ -1,6 +1,8 @@
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
 import { getAcademySubjectModules } from "@/lib/content/academy";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
+import { getAcademyExtras } from "@/lib/content/courseExtras";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 
 type Props = {
   params: Promise<{ grade: string }>;
@@ -15,7 +17,16 @@ export default async function AcademyChemistryPage({
   const activeView = resolveAcademyIndexView(await searchParams);
 
   const allModules = getAcademySubjectModules(grade, "chemistry");
-  const modules = activeView === "theory" ? allModules : [];
+  const modules =
+    activeView === "theory" ||
+    activeView === "lectures" ||
+    activeView === "syllabus"
+      ? allModules
+      : [];
+
+  const extras = isCourseExtraKind(activeView)
+    ? getAcademyExtras(grade, "chemistry", activeView)
+    : null;
 
   return (
     <AcademySubjectIndexClient
@@ -25,6 +36,7 @@ export default async function AcademyChemistryPage({
       subjectTitle={`Chemistry (${grade})`}
       modules={modules}
       activeView={activeView}
+      extras={extras}
     />
   );
 }

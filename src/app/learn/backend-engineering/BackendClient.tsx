@@ -7,6 +7,14 @@ import type { LearnTopicMeta } from "@/lib/content/learn";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnVideosFile } from "@/lib/content/learnVideos";
 import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
+import CourseSyllabusView from "../components/CourseSyllabusView";
+import CourseExtrasView from "../components/CourseExtrasView";
+import type {
+  CourseExtraKind,
+  CourseExtrasFile,
+} from "@/lib/content/courseExtrasTypes";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
 import {
   BACKEND_CATEGORIES,
   backendLessonHref,
@@ -17,6 +25,7 @@ type Props = {
   view: AcademyIndexView;
   learnTopics: LearnTopicMeta[];
   videos?: LearnVideosFile | null;
+  extras?: CourseExtrasFile | null;
 };
 
 const VIEW_COPY: Record<
@@ -41,7 +50,8 @@ const VIEW_COPY: Record<
   },
   syllabus: {
     title: "Syllabus",
-    description: "The course outline will live here.",
+    description:
+      "Course roadmap by area — from Linux and APIs to cloud, SRE, and concurrency. Click a lesson to open it.",
   },
   lectures: {
     title: "Lectures",
@@ -51,19 +61,18 @@ const VIEW_COPY: Record<
   },
   labs: {
     title: "Labs",
-    description: "Lab work and practicals for this course will appear here.",
-    emptyMessage: "Labs are coming soon.",
+    description:
+      "Hands-on practicals that reinforce the course material. Open a lab when it’s ready.",
   },
   quizzes: {
     title: "Quizzes",
-    description: "Short quizzes to check your understanding will appear here.",
-    emptyMessage: "Quizzes are coming soon.",
+    description:
+      "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
   },
   resources: {
     title: "Resources",
     description:
-      "Extra notes, files, and links for this course will appear here.",
-    emptyMessage: "Resources are coming soon.",
+      "Cheatsheets, links, and extra files that support this course.",
   },
 };
 
@@ -87,6 +96,7 @@ export default function BackendClient({
   view,
   learnTopics,
   videos = null,
+  extras = null,
 }: Props) {
   const copy = VIEW_COPY[view];
   const theory = theoryModules(learnTopics);
@@ -94,6 +104,12 @@ export default function BackendClient({
     view === "theory" || view === "lectures" ? theory : [];
   const showLecturesGallery =
     view === "lectures" && videos != null && theory.length > 0;
+  const showSyllabus = view === "syllabus";
+  const showExtras = isCourseExtraKind(view);
+  const extrasKind: CourseExtraKind | null = showExtras
+    ? (view as CourseExtraKind)
+    : null;
+  const blankHeader = showSyllabus || showLecturesGallery || showExtras;
   const baseHref = "/learn/backend-engineering";
 
   return (
@@ -153,17 +169,42 @@ export default function BackendClient({
       ]}
       courseMetaKickerLeft=""
       courseMetaKickerRight=""
-      courseTitle={copy.title}
-      courseDescription={copy.description}
-      modules={showLecturesGallery ? [] : modules}
+      courseTitle={blankHeader ? "" : copy.title}
+      courseDescription={blankHeader ? "" : copy.description}
+      modules={showLecturesGallery || showSyllabus || showExtras ? [] : modules}
       sidebarFullHeight
       fullBleed
       moduleColumns={1}
       emptyMessage={copy.emptyMessage}
       sidebarBackHref="/learn"
-      mainMaxWidthClassName={showLecturesGallery ? "max-w-4xl" : undefined}
+      mainMaxWidthClassName={
+        showLecturesGallery || showSyllabus || showExtras
+          ? "max-w-4xl"
+          : undefined
+      }
       mainOverride={
-        showLecturesGallery && videos ? (
+        showExtras && extrasKind ? (
+          <CourseExtrasView
+            kind={extrasKind}
+            title={copy.title}
+            description={copy.description}
+            items={extras?.items ?? []}
+            courseLabel="Backend"
+          />
+        ) : showSyllabus ? (
+          <CourseSyllabusView
+            title={copy.title}
+            description={copy.description}
+            tracks={[
+              syllabusTrackFromModules(theory, {
+                title: copy.title,
+                description: copy.description,
+                phaseTitle: "Backend Engineering",
+              }),
+            ]}
+            activeTrackId="main"
+          />
+        ) : showLecturesGallery && videos ? (
           <AcademyLecturesView
             modules={theory}
             videos={videos}

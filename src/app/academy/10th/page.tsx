@@ -10,7 +10,7 @@ export default function TenthClassPage() {
             href="/academy"
             className="hover:text-indigo-600 transition-colors"
           >
-            Accedmy
+            Academy
           </Link>
           <span className="material-symbols-outlined text-[14px]">
             chevron_right

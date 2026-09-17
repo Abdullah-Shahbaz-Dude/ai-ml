@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import CourseIndexClient, {
   type CourseIndexModule,
 } from "../components/CourseIndexClient";
@@ -8,6 +9,13 @@ import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/learn";
 import type { LearnVideosFile } from "@/lib/content/learnVideos";
 import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
+import CourseSyllabusView from "../components/CourseSyllabusView";
+import CourseExtrasView from "../components/CourseExtrasView";
+import type {
+  CourseExtraKind,
+  CourseExtrasFile,
+} from "@/lib/content/courseExtrasTypes";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 import {
   academyExerciseHref,
   academyPythonExercises,
@@ -17,12 +25,17 @@ import {
   intermediateLearnTopics,
   learnLessonHref,
 } from "@/lib/content/learnPython";
+import {
+  buildPythonSyllabusTracks,
+  resolvePythonSyllabusTrack,
+} from "./pythonSyllabusData";
 
 type Props = {
   view: AcademyIndexView;
   learnTopics: LearnTopicMeta[];
   academyTopics: AcademyTopicMeta[];
   videos?: LearnVideosFile | null;
+  extras?: CourseExtrasFile | null;
 };
 
 const VIEW_COPY: Record<
@@ -47,7 +60,8 @@ const VIEW_COPY: Record<
   },
   syllabus: {
     title: "Syllabus",
-    description: "The course outline will live here.",
+    description:
+      "Learning paths for Basic, Intermediate, and Advanced Python.",
   },
   lectures: {
     title: "Lectures",
@@ -57,18 +71,18 @@ const VIEW_COPY: Record<
   },
   labs: {
     title: "Labs",
-    description: "Lab work and practicals for this course will appear here.",
-    emptyMessage: "Labs are coming soon.",
+    description:
+      "Hands-on practicals that reinforce the course material. Open a lab when it’s ready.",
   },
   quizzes: {
     title: "Quizzes",
-    description: "Short quizzes to check your understanding will appear here.",
-    emptyMessage: "Quizzes are coming soon.",
+    description:
+      "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
   },
   resources: {
     title: "Resources",
-    description: "Extra notes, files, and links for this course will appear here.",
-    emptyMessage: "Resources are coming soon.",
+    description:
+      "Cheatsheets, links, and extra files that support this course.",
   },
 };
 
@@ -131,7 +145,9 @@ export default function PythonClient({
   learnTopics,
   academyTopics,
   videos = null,
+  extras = null,
 }: Props) {
+  const searchParams = useSearchParams();
   const copy = VIEW_COPY[view];
   const theory = theoryModules(learnTopics);
   const modules =
@@ -144,6 +160,16 @@ export default function PythonClient({
           : [];
   const showLecturesGallery =
     view === "lectures" && videos != null && theory.length > 0;
+  const showSyllabus = view === "syllabus";
+  const showExtras = isCourseExtraKind(view);
+  const extrasKind: CourseExtraKind | null = showExtras
+    ? (view as CourseExtraKind)
+    : null;
+  const syllabusTracks = showSyllabus
+    ? buildPythonSyllabusTracks(learnTopics)
+    : [];
+  const activeTrackId = resolvePythonSyllabusTrack(searchParams.get("track"));
+  const blankHeader = showSyllabus || showLecturesGallery || showExtras;
 
   const baseHref = "/learn/python";
 
@@ -204,17 +230,37 @@ export default function PythonClient({
       ]}
       courseMetaKickerLeft=""
       courseMetaKickerRight=""
-      courseTitle={copy.title}
-      courseDescription={copy.description}
-      modules={showLecturesGallery ? [] : modules}
+      courseTitle={blankHeader ? "" : copy.title}
+      courseDescription={blankHeader ? "" : copy.description}
+      modules={showLecturesGallery || showSyllabus || showExtras ? [] : modules}
       sidebarFullHeight
       fullBleed
       moduleColumns={1}
       emptyMessage={copy.emptyMessage}
       sidebarBackHref="/learn"
-      mainMaxWidthClassName={showLecturesGallery ? "max-w-4xl" : undefined}
+      mainMaxWidthClassName={
+        showLecturesGallery || showSyllabus || showExtras
+          ? "max-w-4xl"
+          : undefined
+      }
       mainOverride={
-        showLecturesGallery && videos ? (
+        showExtras && extrasKind ? (
+          <CourseExtrasView
+            kind={extrasKind}
+            title={copy.title}
+            description={copy.description}
+            items={extras?.items ?? []}
+            courseLabel="Python"
+          />
+        ) : showSyllabus ? (
+          <CourseSyllabusView
+            title={copy.title}
+            description={copy.description}
+            tracks={syllabusTracks}
+            activeTrackId={activeTrackId}
+            trackHrefBase={`${baseHref}?view=syllabus`}
+          />
+        ) : showLecturesGallery && videos ? (
           <AcademyLecturesView
             modules={theory}
             videos={videos}

@@ -27,24 +27,39 @@ export function useAcademyHeaderLabel(label: string) {
   }, [label, setLabel]);
 }
 
-function academyBackHref(pathname: string): string {
+function sectionBackHref(
+  pathname: string,
+  section: "academy" | "learn",
+): string {
   const parts = pathname.split("/").filter(Boolean);
-  if (parts[0] !== "academy") return "/";
+  if (parts[0] !== section) return "/";
   if (parts.length <= 1) return "/";
-  if (parts.length === 2) return "/academy";
-  return `/academy/${parts[1]}`;
+  if (parts.length === 2) return `/${section}`;
+  return `/${section}/${parts[1]}`;
 }
+
+type Props = {
+  children: React.ReactNode;
+  brandLabel?: string;
+  brandHref?: string;
+  showGradeNav?: boolean;
+  section?: "academy" | "learn";
+};
 
 export default function AcademyShell({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+  brandLabel = "Academy",
+  brandHref = "/academy",
+  showGradeNav = true,
+  section = "academy",
+}: Props) {
   const [label, setLabel] = useState<string | null>(null);
   const value = useMemo(() => ({ label, setLabel }), [label]);
   const pathname = usePathname();
   const pathParts = (pathname ?? "").split("/").filter(Boolean);
-  const fullBleed = pathParts[0] === "academy" && pathParts.length >= 3;
+  const fullBleed =
+    pathParts[0] === section &&
+    (section === "academy" ? pathParts.length >= 3 : pathParts.length >= 2);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -77,14 +92,12 @@ export default function AcademyShell({
 
   return (
     <AcademyHeaderLabelContext.Provider value={value}>
-      <div
-        className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#f7f9fb] [--academy-header-h:2.75rem]"
-      >
+      <div className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#f7f9fb] [--academy-header-h:2.75rem]">
         <header className="relative z-50 flex h-[var(--academy-header-h)] shrink-0 items-center border-b border-slate-200 bg-white/80 backdrop-blur-md">
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-4 lg:px-8">
             <div className="flex items-center gap-3">
               <Link
-                href={academyBackHref(pathname ?? "")}
+                href={sectionBackHref(pathname ?? "", section)}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-indigo-800"
               >
                 <span className="material-symbols-outlined text-[18px] leading-none">
@@ -98,69 +111,71 @@ export default function AcademyShell({
                 </span>
               ) : (
                 <Link
-                  href="/academy"
+                  href={brandHref}
                   className="flex items-center gap-2 text-sm font-bold tracking-tight text-indigo-800"
                 >
                   <span className="material-symbols-outlined text-[18px] leading-none">
                     school
                   </span>
-                  <span>Accedmy</span>
+                  <span>{brandLabel}</span>
                 </Link>
               )}
             </div>
-            <nav className="hidden items-center gap-6 sm:flex">
-              <div className="relative group">
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-indigo-800"
-                >
-                  <span>Matric</span>
-                  <span className="material-symbols-outlined text-[18px] leading-none">
-                    expand_more
-                  </span>
-                </button>
-                <div className="invisible absolute right-0 top-full z-50 mt-0 w-44 rounded-2xl border border-slate-200 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.10)] opacity-0 transition group-hover:visible group-hover:opacity-100">
-                  <Link
-                    href="/academy/9th"
-                    className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+            {showGradeNav ? (
+              <nav className="hidden items-center gap-6 sm:flex">
+                <div className="relative group">
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-indigo-800"
                   >
-                    9th
-                  </Link>
-                  <Link
-                    href="/academy/10th"
-                    className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
-                  >
-                    10th
-                  </Link>
+                    <span>Matric</span>
+                    <span className="material-symbols-outlined text-[18px] leading-none">
+                      expand_more
+                    </span>
+                  </button>
+                  <div className="invisible absolute right-0 top-full z-50 mt-0 w-44 rounded-2xl border border-slate-200 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.10)] opacity-0 transition group-hover:visible group-hover:opacity-100">
+                    <Link
+                      href="/academy/9th"
+                      className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                    >
+                      9th
+                    </Link>
+                    <Link
+                      href="/academy/10th"
+                      className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                    >
+                      10th
+                    </Link>
+                  </div>
                 </div>
-              </div>
 
-              <div className="relative group">
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-indigo-800"
-                >
-                  <span>FSc / ICS</span>
-                  <span className="material-symbols-outlined text-[18px] leading-none">
-                    expand_more
-                  </span>
-                </button>
-                <div className="invisible absolute right-0 top-full z-50 mt-0 w-44 rounded-2xl border border-slate-200 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.10)] opacity-0 transition group-hover:visible group-hover:opacity-100">
-                  <Link
-                    href="/academy/11th"
-                    className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                <div className="relative group">
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-indigo-800"
                   >
-                    11th
-                  </Link>
-                  <Link
-                    href="/academy/12th"
-                    className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
-                  >
-                    12th
-                  </Link>
+                    <span>FSc / ICS</span>
+                    <span className="material-symbols-outlined text-[18px] leading-none">
+                      expand_more
+                    </span>
+                  </button>
+                  <div className="invisible absolute right-0 top-full z-50 mt-0 w-44 rounded-2xl border border-slate-200 bg-white p-1 shadow-[0_10px_24px_rgba(15,23,42,0.10)] opacity-0 transition group-hover:visible group-hover:opacity-100">
+                    <Link
+                      href="/academy/11th"
+                      className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                    >
+                      11th
+                    </Link>
+                    <Link
+                      href="/academy/12th"
+                      className="block rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-800"
+                    >
+                      12th
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </nav>
+              </nav>
+            ) : null}
           </div>
         </header>
         <div

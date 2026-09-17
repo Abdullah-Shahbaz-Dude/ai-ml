@@ -7,6 +7,8 @@ import {
   resolveAcademyIndexView,
 } from "@/lib/content/academyExercises";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
+import { getAcademyExtras } from "@/lib/content/courseExtras";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 
 type Props = {
   params: Promise<{ grade: string }>;
@@ -39,14 +41,17 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
             lessonLabel: "EXAMPLE",
             open: false,
           })
-        : activeView === "theory"
+        : activeView === "theory" ||
+            activeView === "lectures" ||
+            activeView === "syllabus"
           ? theoryModules(allModules)
-          : activeView === "lectures"
-            ? theoryModules(allModules)
-            : [];
+          : [];
 
   const videos =
     activeView === "lectures" ? getAcademyVideos(grade, "math") : null;
+  const extras = isCourseExtraKind(activeView)
+    ? getAcademyExtras(grade, "math", activeView)
+    : null;
 
   return (
     <AcademySubjectIndexClient
@@ -57,6 +62,7 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
       modules={modules}
       activeView={activeView}
       videos={videos}
+      extras={extras}
     />
   );
 }

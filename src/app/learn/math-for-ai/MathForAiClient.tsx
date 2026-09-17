@@ -5,6 +5,14 @@ import CourseIndexClient, {
   type CourseIndexModule,
 } from "../components/CourseIndexClient";
 import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
+import CourseSyllabusView from "../components/CourseSyllabusView";
+import CourseExtrasView from "../components/CourseExtrasView";
+import type {
+  CourseExtraKind,
+  CourseExtrasFile,
+} from "@/lib/content/courseExtrasTypes";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/learn";
 import type { LearnVideosFile } from "@/lib/content/learnVideos";
@@ -269,10 +277,12 @@ export default function MathForAiClient({
   topics,
   view = "theory",
   videos = null,
+  extras = null,
 }: {
   topics: LearnTopicMeta[];
   view?: AcademyIndexView;
   videos?: LearnVideosFile | null;
+  extras?: CourseExtrasFile | null;
 }) {
   const searchParams = useSearchParams();
 
@@ -369,6 +379,36 @@ export default function MathForAiClient({
   const showLecturesGallery =
     view === "lectures" && videos != null && lectureModules.length > 0;
   const modules = view === "lectures" ? lectureModules : topicModules;
+  const showSyllabus = view === "syllabus";
+  const showExtras = isCourseExtraKind(view);
+  const extrasKind: CourseExtraKind | null = showExtras
+    ? (view as CourseExtraKind)
+    : null;
+  const extrasCopy: Record<
+    CourseExtraKind,
+    { title: string; description: string }
+  > = {
+    labs: {
+      title: "Labs",
+      description:
+        "Hands-on practicals that reinforce the course material. Open a lab when it’s ready.",
+    },
+    quizzes: {
+      title: "Quizzes",
+      description:
+        "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
+    },
+    resources: {
+      title: "Resources",
+      description:
+        "Cheatsheets, links, and extra files that support this course.",
+    },
+  };
+  const syllabusCopy = {
+    title: "Syllabus",
+    description:
+      "Course roadmap through the mathematical foundations for AI. Click a lesson to open it.",
+  };
 
   const baseHref = "/learn/math-for-ai";
   const lecturesCopy = {
@@ -385,9 +425,15 @@ export default function MathForAiClient({
       sidebarNav={[
         {
           label: "Syllabus",
+          icon: "list_alt",
+          href: `${baseHref}?view=syllabus`,
+          active: view === "syllabus",
+        },
+        {
+          label: "Theory",
           icon: "menu_book",
           href: baseHref,
-          active: view !== "lectures",
+          active: view === "theory",
         },
         {
           label: "Lectures",
@@ -395,27 +441,79 @@ export default function MathForAiClient({
           href: `${baseHref}?view=lectures`,
           active: view === "lectures",
         },
-        { label: "Labs", icon: "terminal", href: baseHref },
-        { label: "Quizzes", icon: "quiz", href: baseHref },
-        { label: "Resources", icon: "folder_open", href: baseHref },
+        {
+          label: "Labs",
+          icon: "terminal",
+          href: `${baseHref}?view=labs`,
+          active: view === "labs",
+        },
+        {
+          label: "Quizzes",
+          icon: "quiz",
+          href: `${baseHref}?view=quizzes`,
+          active: view === "quizzes",
+        },
+        {
+          label: "Resources",
+          icon: "folder_open",
+          href: `${baseHref}?view=resources`,
+          active: view === "resources",
+        },
       ]}
-      courseMetaKickerLeft={showLecturesGallery ? "" : "Advanced Track"}
-      courseMetaKickerRight={showLecturesGallery ? "" : "24 Lessons • 8 Labs"}
+      courseMetaKickerLeft={
+        showLecturesGallery || showSyllabus || showExtras
+          ? ""
+          : "Advanced Track"
+      }
+      courseMetaKickerRight={
+        showLecturesGallery || showSyllabus || showExtras
+          ? ""
+          : "24 Lessons • 8 Labs"
+      }
       courseTitle={
-        showLecturesGallery ? lecturesCopy.title : "Mathematics for AI"
+        showSyllabus || showLecturesGallery || showExtras
+          ? ""
+          : "Mathematics for AI"
       }
       courseDescription={
-        showLecturesGallery
-          ? lecturesCopy.description
+        showSyllabus || showLecturesGallery || showExtras
+          ? ""
           : "The mathematical foundations that keep showing up everywhere: vectors, dot products, gradients, and the geometry of matrices. Essential math concepts for understanding modern AI systems."
       }
-      modules={showLecturesGallery ? [] : modules}
+      modules={
+        showLecturesGallery || showSyllabus || showExtras ? [] : modules
+      }
       sidebarFullHeight
       fullBleed
       sidebarBackHref="/learn"
-      mainMaxWidthClassName={showLecturesGallery ? "max-w-4xl" : undefined}
+      mainMaxWidthClassName={
+        showLecturesGallery || showSyllabus || showExtras
+          ? "max-w-4xl"
+          : undefined
+      }
       mainOverride={
-        showLecturesGallery && videos ? (
+        showExtras && extrasKind ? (
+          <CourseExtrasView
+            kind={extrasKind}
+            title={extrasCopy[extrasKind].title}
+            description={extrasCopy[extrasKind].description}
+            items={extras?.items ?? []}
+            courseLabel="Math for AI"
+          />
+        ) : showSyllabus ? (
+          <CourseSyllabusView
+            title={syllabusCopy.title}
+            description={syllabusCopy.description}
+            tracks={[
+              syllabusTrackFromModules(lectureModules, {
+                title: syllabusCopy.title,
+                description: syllabusCopy.description,
+                phaseTitle: "Mathematics for AI",
+              }),
+            ]}
+            activeTrackId="main"
+          />
+        ) : showLecturesGallery && videos ? (
           <AcademyLecturesView
             modules={lectureModules}
             videos={videos}

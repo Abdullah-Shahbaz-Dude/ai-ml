@@ -4,6 +4,8 @@ import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
 import { academyPythonTopics } from "@/lib/content/learnPython";
 import { getPythonLearnTopics } from "@/lib/content/learnPythonContent";
 import { getLearnVideos } from "@/lib/content/learnVideos";
+import { getLearnExtras } from "@/lib/content/courseExtras";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 import PythonClient from "./PythonClient";
 
 type Props = {
@@ -17,6 +19,9 @@ export default async function PythonPage({ searchParams }: Props) {
     getAcademySubjectTopics("11th", "computer"),
   );
   const videos = view === "lectures" ? getLearnVideos("python") : null;
+  const extras = isCourseExtraKind(view)
+    ? getLearnExtras("python", view)
+    : null;
 
   return (
     <Suspense
@@ -27,6 +32,7 @@ export default async function PythonPage({ searchParams }: Props) {
         learnTopics={learnTopics}
         academyTopics={academyTopics}
         videos={videos}
+        extras={extras}
       />
     </Suspense>
   );

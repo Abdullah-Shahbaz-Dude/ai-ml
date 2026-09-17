@@ -5,6 +5,14 @@ import CourseIndexClient, {
   type CourseIndexModule,
 } from "../components/CourseIndexClient";
 import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
+import CourseSyllabusView from "../components/CourseSyllabusView";
+import CourseExtrasView from "../components/CourseExtrasView";
+import type {
+  CourseExtraKind,
+  CourseExtrasFile,
+} from "@/lib/content/courseExtrasTypes";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/learn";
 import type { LearnVideosFile } from "@/lib/content/learnVideos";
@@ -270,10 +278,12 @@ export default function DeepLearningClient({
   topics,
   view = "theory",
   videos = null,
+  extras = null,
 }: {
   topics: LearnTopicMeta[];
   view?: AcademyIndexView;
   videos?: LearnVideosFile | null;
+  extras?: CourseExtrasFile | null;
 }) {
   const searchParams = useSearchParams();
 
@@ -362,6 +372,36 @@ export default function DeepLearningClient({
   const showLecturesGallery =
     view === "lectures" && videos != null && lectureModules.length > 0;
   const modules = view === "lectures" ? lectureModules : topicModules;
+  const showSyllabus = view === "syllabus";
+  const showExtras = isCourseExtraKind(view);
+  const extrasKind: CourseExtraKind | null = showExtras
+    ? (view as CourseExtraKind)
+    : null;
+  const extrasCopy: Record<
+    CourseExtraKind,
+    { title: string; description: string }
+  > = {
+    labs: {
+      title: "Labs",
+      description:
+        "Hands-on practicals that reinforce the course material. Open a lab when it’s ready.",
+    },
+    quizzes: {
+      title: "Quizzes",
+      description:
+        "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
+    },
+    resources: {
+      title: "Resources",
+      description:
+        "Cheatsheets, links, and extra files that support this course.",
+    },
+  };
+  const syllabusCopy = {
+    title: "Syllabus",
+    description:
+      "Course roadmap through deep learning. Click a lesson to open it.",
+  };
 
   const baseHref = "/learn/deep-learning";
   const lecturesCopy = {
@@ -378,9 +418,15 @@ export default function DeepLearningClient({
       sidebarNav={[
         {
           label: "Syllabus",
+          icon: "list_alt",
+          href: `${baseHref}?view=syllabus`,
+          active: view === "syllabus",
+        },
+        {
+          label: "Theory",
           icon: "menu_book",
           href: baseHref,
-          active: view !== "lectures",
+          active: view === "theory",
         },
         {
           label: "Lectures",
@@ -388,25 +434,79 @@ export default function DeepLearningClient({
           href: `${baseHref}?view=lectures`,
           active: view === "lectures",
         },
-        { label: "Labs", icon: "terminal", href: baseHref },
-        { label: "Quizzes", icon: "quiz", href: baseHref },
+        {
+          label: "Labs",
+          icon: "terminal",
+          href: `${baseHref}?view=labs`,
+          active: view === "labs",
+        },
+        {
+          label: "Quizzes",
+          icon: "quiz",
+          href: `${baseHref}?view=quizzes`,
+          active: view === "quizzes",
+        },
         {
           label: "Resources",
           icon: "folder_open",
-          href: baseHref,
+          href: `${baseHref}?view=resources`,
+          active: view === "resources",
         },
       ]}
-      courseMetaKickerLeft="Advanced Track"
-      courseMetaKickerRight="24 Lessons • 8 Labs"
-      courseTitle="Deep Learning"
-      courseDescription="Neural networks as compositions of linear maps plus nonlinearities — and the training dynamics that make them work. Master modern architectures, training techniques, and generative AI for 2026 systems."
-      modules={showLecturesGallery ? [] : modules}
+      courseMetaKickerLeft={
+        showLecturesGallery || showSyllabus || showExtras
+          ? ""
+          : "Advanced Track"
+      }
+      courseMetaKickerRight={
+        showLecturesGallery || showSyllabus || showExtras
+          ? ""
+          : "24 Lessons • 8 Labs"
+      }
+      courseTitle={
+        showSyllabus || showLecturesGallery || showExtras
+          ? ""
+          : "Deep Learning"
+      }
+      courseDescription={
+        showSyllabus || showLecturesGallery || showExtras
+          ? ""
+          : "Neural networks as compositions of linear maps plus nonlinearities — and the training dynamics that make them work. Master modern architectures, training techniques, and generative AI for 2026 systems."
+      }
+      modules={
+        showLecturesGallery || showSyllabus || showExtras ? [] : modules
+      }
       sidebarFullHeight
       fullBleed
       sidebarBackHref="/learn"
-      mainMaxWidthClassName={showLecturesGallery ? "max-w-4xl" : undefined}
+      mainMaxWidthClassName={
+        showLecturesGallery || showSyllabus || showExtras
+          ? "max-w-4xl"
+          : undefined
+      }
       mainOverride={
-        showLecturesGallery && videos ? (
+        showExtras && extrasKind ? (
+          <CourseExtrasView
+            kind={extrasKind}
+            title={extrasCopy[extrasKind].title}
+            description={extrasCopy[extrasKind].description}
+            items={extras?.items ?? []}
+            courseLabel="Deep Learning"
+          />
+        ) : showSyllabus ? (
+          <CourseSyllabusView
+            title={syllabusCopy.title}
+            description={syllabusCopy.description}
+            tracks={[
+              syllabusTrackFromModules(lectureModules, {
+                title: syllabusCopy.title,
+                description: syllabusCopy.description,
+                phaseTitle: "Deep Learning",
+              }),
+            ]}
+            activeTrackId="main"
+          />
+        ) : showLecturesGallery && videos ? (
           <AcademyLecturesView
             modules={lectureModules}
             videos={videos}
