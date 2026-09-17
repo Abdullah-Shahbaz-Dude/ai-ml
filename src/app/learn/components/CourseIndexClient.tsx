@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import SidebarBackLink from "@/app/components/SidebarBackLink";
 
 export type CourseIndexLesson = {
@@ -48,6 +48,10 @@ type Props = {
   moduleColumns?: 1 | 2;
   emptyMessage?: string;
   sidebarBackHref?: string;
+  /** Replaces the modules / empty-message section (e.g. Lectures gallery). */
+  mainOverride?: ReactNode;
+  /** Wider main column when showing custom content like a video grid. */
+  mainMaxWidthClassName?: string;
 };
 
 function format2(n: number) {
@@ -379,6 +383,8 @@ export default function CourseIndexClient({
   moduleColumns = 1,
   emptyMessage,
   sidebarBackHref,
+  mainOverride,
+  mainMaxWidthClassName,
 }: Props) {
   const academyLayout = sidebarFullHeight;
   const twoCols = moduleColumns === 2 && !academyLayout;
@@ -505,7 +511,7 @@ export default function CourseIndexClient({
           <div
             className={
               academyLayout
-                ? "w-full max-w-3xl"
+                ? `w-full ${mainMaxWidthClassName ?? "max-w-3xl"}`
                 : twoCols
                   ? fillHeight
                     ? "flex min-h-0 w-full flex-1 flex-col"
@@ -513,10 +519,11 @@ export default function CourseIndexClient({
                   : "mx-auto max-w-[800px]"
             }
           >
-            {courseMetaKickerLeft ||
-            courseMetaKickerRight ||
-            courseTitle ||
-            courseDescription ? (
+            {!mainOverride &&
+            (courseMetaKickerLeft ||
+              courseMetaKickerRight ||
+              courseTitle ||
+              courseDescription) ? (
               <header
                 className={
                   academyLayout ||
@@ -562,7 +569,9 @@ export default function CourseIndexClient({
             ) : null}
 
             <section className={twoCols && fillHeight ? "min-h-0 flex-1" : undefined}>
-              {modules.length === 0 ? (
+              {mainOverride ? (
+                mainOverride
+              ) : modules.length === 0 ? (
                 emptyMessage ? (
                   <p className="rounded-xl border border-slate-200 bg-white px-5 py-8 text-[16px] text-slate-600">
                     {emptyMessage}

@@ -1,9 +1,13 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import CourseIndexClient from "../components/CourseIndexClient";
-
+import CourseIndexClient, {
+  type CourseIndexModule,
+} from "../components/CourseIndexClient";
+import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
+import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/learn";
+import type { LearnVideosFile } from "@/lib/content/learnVideos";
 
 const CATEGORIES = [
   {
@@ -264,8 +268,12 @@ const CATEGORIES = [
 
 export default function MachineLearningClient({
   topics,
+  view = "theory",
+  videos = null,
 }: {
   topics: LearnTopicMeta[];
+  view?: AcademyIndexView;
+  videos?: LearnVideosFile | null;
 }) {
   const searchParams = useSearchParams();
 
@@ -311,7 +319,7 @@ export default function MachineLearningClient({
   const categoryParam =
     searchParams.get("category") ?? moduleKeys[0] ?? "general";
 
-  const modules = moduleKeys.map((key, moduleIndex) => {
+  const topicModules: CourseIndexModule[] = moduleKeys.map((key, moduleIndex) => {
     const items = grouped[key] ?? [];
     const sortedItems = [...items].sort((a, b) => {
       const aOrder = a.frontmatter.order;
@@ -338,6 +346,29 @@ export default function MachineLearningClient({
     };
   });
 
+  const chapterModules: CourseIndexModule[] = CATEGORIES.map((cat, i) => ({
+    numberLabel: String(i + 1).padStart(2, "0"),
+    title: cat.label,
+    lessons: cat.chapters.map((ch, j) => ({
+      label: `LESSON ${j + 1}`,
+      title: ch.title,
+      href: `/learn/machine-learning/${cat.slug}/${ch.slug}`,
+    })),
+  }));
+
+  const lectureModules =
+    topicModules.length > 0 ? topicModules : chapterModules;
+  const showLecturesGallery =
+    view === "lectures" && videos != null && lectureModules.length > 0;
+  const modules = view === "lectures" ? lectureModules : topicModules;
+
+  const baseHref = "/learn/machine-learning";
+  const lecturesCopy = {
+    title: "Lectures",
+    description:
+      "Watch unit-by-unit video lessons. Attach YouTube IDs in the videos JSON anytime.",
+  };
+
   return (
     <CourseIndexClient
       sidebarKicker="Machine Learning"
@@ -347,30 +378,42 @@ export default function MachineLearningClient({
         {
           label: "Syllabus",
           icon: "menu_book",
-          href: "/learn/machine-learning",
-          active: true,
+          href: baseHref,
+          active: view !== "lectures",
         },
         {
           label: "Lectures",
           icon: "video_library",
-          href: "/learn/machine-learning",
+          href: `${baseHref}?view=lectures`,
+          active: view === "lectures",
         },
-        { label: "Labs", icon: "terminal", href: "/learn/machine-learning" },
-        { label: "Quizzes", icon: "quiz", href: "/learn/machine-learning" },
+        { label: "Labs", icon: "terminal", href: baseHref },
+        { label: "Quizzes", icon: "quiz", href: baseHref },
         {
           label: "Resources",
           icon: "folder_open",
-          href: "/learn/machine-learning",
+          href: baseHref,
         },
       ]}
       courseMetaKickerLeft="Advanced Track"
       courseMetaKickerRight="24 Lessons • 8 Labs"
       courseTitle="Machine Learning"
       courseDescription="The classical foundation: how learning is defined, trained, evaluated, and regularized. Master core concepts, loss and optimization, classic algorithms, evaluation, and regularization for 2026 AI systems."
-      modules={modules}
+      modules={showLecturesGallery ? [] : modules}
       sidebarFullHeight
       fullBleed
       sidebarBackHref="/learn"
+      mainMaxWidthClassName={showLecturesGallery ? "max-w-4xl" : undefined}
+      mainOverride={
+        showLecturesGallery && videos ? (
+          <AcademyLecturesView
+            modules={lectureModules}
+            videos={videos}
+            courseTitle={lecturesCopy.title}
+            courseDescription={lecturesCopy.description}
+          />
+        ) : undefined
+      }
     />
   );
 }

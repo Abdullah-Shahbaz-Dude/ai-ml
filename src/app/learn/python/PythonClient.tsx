@@ -6,6 +6,8 @@ import CourseIndexClient, {
 import type { AcademyTopicMeta } from "@/lib/content/academy";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/learn";
+import type { LearnVideosFile } from "@/lib/content/learnVideos";
+import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
 import {
   academyExerciseHref,
   academyPythonExercises,
@@ -20,6 +22,7 @@ type Props = {
   view: AcademyIndexView;
   learnTopics: LearnTopicMeta[];
   academyTopics: AcademyTopicMeta[];
+  videos?: LearnVideosFile | null;
 };
 
 const VIEW_COPY: Record<
@@ -48,7 +51,8 @@ const VIEW_COPY: Record<
   },
   lectures: {
     title: "Lectures",
-    description: "Video lectures for this course will appear here.",
+    description:
+      "Watch unit-by-unit video lessons. Attach YouTube IDs in the videos JSON anytime.",
     emptyMessage: "Lectures are coming soon.",
   },
   labs: {
@@ -126,14 +130,20 @@ export default function PythonClient({
   view,
   learnTopics,
   academyTopics,
+  videos = null,
 }: Props) {
   const copy = VIEW_COPY[view];
+  const theory = theoryModules(learnTopics);
   const modules =
     view === "theory"
-      ? theoryModules(learnTopics)
+      ? theory
       : view === "exercise"
         ? exerciseModules(academyTopics)
-        : [];
+        : view === "lectures"
+          ? theory
+          : [];
+  const showLecturesGallery =
+    view === "lectures" && videos != null && theory.length > 0;
 
   const baseHref = "/learn/python";
 
@@ -196,12 +206,23 @@ export default function PythonClient({
       courseMetaKickerRight=""
       courseTitle={copy.title}
       courseDescription={copy.description}
-      modules={modules}
+      modules={showLecturesGallery ? [] : modules}
       sidebarFullHeight
       fullBleed
       moduleColumns={1}
       emptyMessage={copy.emptyMessage}
       sidebarBackHref="/learn"
+      mainMaxWidthClassName={showLecturesGallery ? "max-w-4xl" : undefined}
+      mainOverride={
+        showLecturesGallery && videos ? (
+          <AcademyLecturesView
+            modules={theory}
+            videos={videos}
+            courseTitle={copy.title}
+            courseDescription={copy.description}
+          />
+        ) : undefined
+      }
     />
   );
 }

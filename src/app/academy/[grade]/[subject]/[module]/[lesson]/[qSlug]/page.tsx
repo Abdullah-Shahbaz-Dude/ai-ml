@@ -11,6 +11,10 @@ import {
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
+import {
+  academyModuleUrlSlug,
+  getAcademyLessonVideo,
+} from "@/lib/content/academyVideos";
 
 type QuestionsManifest = {
   questions?: Array<{
@@ -53,6 +57,19 @@ export default async function Page(props: { params: Promise<Params> }) {
   const topics = getAcademySubjectTopics(grade, subject);
   const topicsInCategory = topics.filter(
     (t) => (t.frontmatter.category ?? "") === onDiskModule,
+  );
+
+  const lessonMeta = topics.find(
+    (t) =>
+      t.slug === onDiskLesson &&
+      (t.frontmatter.category ?? "") === onDiskModule,
+  );
+  const video = getAcademyLessonVideo(
+    grade,
+    subject,
+    academyModuleUrlSlug(module),
+    onDiskLesson,
+    String(lessonMeta?.frontmatter.title ?? "").trim() || onDiskLesson,
   );
 
   const qNum = parseQuestionNumber(qSlug);
@@ -164,6 +181,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         topicsInCategory={topicsInCategory}
         currentTopicSlug={onDiskLesson}
         markdown={missingMarkdown}
+        video={video}
       >
         <AcademyLessonMarkdownClient markdown={missingMarkdown} />
       </AcademyLessonPageLayout>
@@ -222,6 +240,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       footerNav={footerNav}
       sideNavTitle={sideNavTitle}
       sideNavItems={sideNavItems}
+      video={video}
     >
       <AcademyLessonMarkdownClient markdown={content} />
     </AcademyLessonPageLayout>

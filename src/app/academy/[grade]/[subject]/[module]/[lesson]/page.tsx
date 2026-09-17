@@ -7,6 +7,10 @@ import {
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
+import {
+  academyModuleUrlSlug,
+  getAcademyLessonVideo,
+} from "@/lib/content/academyVideos";
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 import ExerciseQuestionList from "@/app/academy/components/ExerciseQuestionList";
@@ -56,6 +60,17 @@ export default async function Page(props: { params: Promise<Params> }) {
     (t) => (t.frontmatter.category ?? "") === onDiskModule,
   );
 
+  const videoModuleSlug = academyModuleUrlSlug(module);
+  const lessonTitle =
+    String(meta.frontmatter.title ?? "").trim() || onDiskLesson;
+  const video = getAcademyLessonVideo(
+    grade,
+    subject,
+    videoModuleSlug,
+    onDiskLesson,
+    lessonTitle,
+  );
+
   let raw = "";
   try {
     raw = await fs.readFile(mdxPath, "utf8");
@@ -70,6 +85,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         currentTopicSlug={onDiskLesson}
         meta={meta}
         markdown={missingMarkdown}
+        video={video}
       >
         <AcademyLessonMarkdownClient markdown={missingMarkdown} />
       </AcademyLessonPageLayout>
@@ -114,6 +130,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         meta={meta}
         markdown={tocMarkdown}
         tocItems={tocItems}
+        video={video}
       >
         <ExerciseQuestionList
           grade={grade}
@@ -135,6 +152,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       currentTopicSlug={onDiskLesson}
       meta={meta}
       markdown={content}
+      video={video}
     >
       <AcademyLessonMarkdownClient markdown={content} />
     </AcademyLessonPageLayout>

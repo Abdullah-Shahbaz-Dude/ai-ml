@@ -3,6 +3,7 @@ import { getAcademySubjectTopics } from "@/lib/content/academy";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
 import { academyPythonTopics } from "@/lib/content/learnPython";
 import { getPythonLearnTopics } from "@/lib/content/learnPythonContent";
+import { getLearnVideos } from "@/lib/content/learnVideos";
 import PythonClient from "./PythonClient";
 
 type Props = {
@@ -15,6 +16,7 @@ export default async function PythonPage({ searchParams }: Props) {
   const academyTopics = academyPythonTopics(
     getAcademySubjectTopics("11th", "computer"),
   );
+  const videos = view === "lectures" ? getLearnVideos("python") : null;
 
   return (
     <Suspense
@@ -24,6 +26,7 @@ export default async function PythonPage({ searchParams }: Props) {
         view={view}
         learnTopics={learnTopics}
         academyTopics={academyTopics}
+        videos={videos}
       />
     </Suspense>
   );

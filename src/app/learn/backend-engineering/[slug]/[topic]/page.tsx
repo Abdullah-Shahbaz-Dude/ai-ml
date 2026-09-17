@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import LessonPageLayout from "@/app/learn/components/LessonPageLayout";
+import { getLearnLessonVideo } from "@/lib/content/learnVideos";
 import LessonMarkdown from "@/app/learn/components/LessonMarkdown";
 import {
   backendCategoryTitle,
@@ -62,6 +63,12 @@ export default async function Page(props: { params: Promise<Params> }) {
     sidebarKicker: "Backend",
     sidebarTitle: backendCategoryTitle(slug),
     variant: "academy" as const,
+    video: getLearnLessonVideo(
+      "backend-engineering",
+      slug,
+      topic,
+      meta?.frontmatter.title || topic,
+    ),
   };
 
   let raw = "";

@@ -5,6 +5,7 @@ import { slugifyHeading } from "@/lib/slugifyHeading";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import AcademyVideoCard from "@/app/academy/components/AcademyVideoCard";
 
 type TocItem = {
   depth: number;
@@ -45,6 +46,15 @@ export type LessonSideNavItem = {
   active?: boolean;
 };
 
+type LessonVideoProp = {
+  title: string;
+  youtubeId?: string | null;
+  channelUrl?: string | null;
+  thumbnailUrl?: string | null;
+  embedUrl?: string | null;
+  watchUrl?: string | null;
+};
+
 type Props = {
   sectionLabel: string;
   sectionSlug: string;
@@ -59,6 +69,7 @@ type Props = {
   sidebarKicker?: string;
   sidebarTitle?: string;
   variant?: "default" | "academy";
+  video?: LessonVideoProp | null;
 };
 
 export default function LessonPageLayout({
@@ -75,6 +86,7 @@ export default function LessonPageLayout({
   sidebarKicker,
   sidebarTitle,
   variant = "default",
+  video = null,
 }: Props) {
   const toc = extractToc(markdown);
   const mainRef = useRef<HTMLElement>(null);
@@ -504,6 +516,18 @@ export default function LessonPageLayout({
           <article className="prose prose-slate w-full max-w-none! break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
             {children}
           </article>
+
+          {video ? (
+            <AcademyVideoCard
+              variant="lesson"
+              title={video.title}
+              youtubeId={video.youtubeId}
+              channelUrl={video.channelUrl}
+              thumbnailUrl={video.thumbnailUrl}
+              embedUrl={video.embedUrl}
+              watchUrl={video.watchUrl}
+            />
+          ) : null}
 
           <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">
             {prevNav ? (

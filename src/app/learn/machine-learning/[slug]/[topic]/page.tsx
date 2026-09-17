@@ -4,6 +4,7 @@ import path from "node:path";
 import { getLearnSectionTopics } from "@/lib/content/learn";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import LessonPageLayout from "@/app/learn/components/LessonPageLayout";
+import { getLearnLessonVideo } from "@/lib/content/learnVideos";
 import LessonMarkdown from "@/app/learn/components/LessonMarkdown";
 
 type Params = { slug: string; topic: string };
@@ -49,6 +50,13 @@ export default async function Page(props: { params: Promise<Params> }) {
     return count > 1 ? `${base}-${count}` : base;
   };
 
+  const video = getLearnLessonVideo(
+    "machine-learning",
+    slug,
+    topic,
+    meta?.frontmatter.title || topic,
+  );
+
   let raw = "";
   try {
     raw = await fs.readFile(mdxPath, "utf8");
@@ -63,6 +71,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         currentTopicSlug={topic}
         meta={meta}
         markdown={missingMarkdown}
+        video={video}
       >
         <LessonMarkdown markdown={missingMarkdown} headingId={headingId} />
       </LessonPageLayout>
@@ -80,6 +89,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       currentTopicSlug={topic}
       meta={meta}
       markdown={content}
+      video={video}
     >
       <LessonMarkdown markdown={content} headingId={headingId} />
     </LessonPageLayout>

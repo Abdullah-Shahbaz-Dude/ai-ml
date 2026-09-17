@@ -13,6 +13,7 @@ import {
   isPhysicsExampleLessonSlug,
   isPhysicsExerciseLessonSlug,
 } from "@/lib/content/academyExercises";
+import AcademyVideoCard from "./AcademyVideoCard";
 
 type TocItem = {
   depth: number;
@@ -137,6 +138,15 @@ function extractToc(markdown: string): TocItem[] {
   return toc;
 }
 
+type LessonVideoProp = {
+  title: string;
+  youtubeId?: string | null;
+  channelUrl?: string | null;
+  thumbnailUrl?: string | null;
+  embedUrl?: string | null;
+  watchUrl?: string | null;
+};
+
 type Props = {
   grade: string;
   subject: string;
@@ -151,6 +161,7 @@ type Props = {
   sideNavTitle?: string;
   sideNavItems?: SideNavItem[];
   footerNav?: React.ReactNode;
+  video?: LessonVideoProp | null;
   children: React.ReactNode;
 };
 
@@ -219,6 +230,7 @@ export default function AcademyLessonPageLayout({
   tocItems,
   sideNavItems,
   footerNav,
+  video,
   children,
 }: Props) {
   const toc = tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
@@ -625,6 +637,18 @@ export default function AcademyLessonPageLayout({
           <article className="prose prose-slate max-w-none break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
             {children}
           </article>
+
+          {video ? (
+            <AcademyVideoCard
+              variant="lesson"
+              title={video.title}
+              youtubeId={video.youtubeId}
+              channelUrl={video.channelUrl}
+              thumbnailUrl={video.thumbnailUrl}
+              embedUrl={video.embedUrl}
+              watchUrl={video.watchUrl}
+            />
+          ) : null}
 
           {footerNav ?? (
             <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">

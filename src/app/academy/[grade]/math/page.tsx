@@ -6,11 +6,22 @@ import {
   isMathExerciseLessonSlug,
   resolveAcademyIndexView,
 } from "@/lib/content/academyExercises";
+import { getAcademyVideos } from "@/lib/content/academyVideos";
 
 type Props = {
   params: Promise<{ grade: string }>;
   searchParams: Promise<{ view?: string; exercise?: string }>;
 };
+
+function theoryModules(
+  allModules: ReturnType<typeof getAcademySubjectModules>,
+) {
+  return filterModulesBySlug(
+    allModules,
+    (slug) =>
+      !isMathExerciseLessonSlug(slug) && !isMathExampleLessonSlug(slug),
+  );
+}
 
 export default async function AcademyMathPage({ params, searchParams }: Props) {
   const { grade } = await params;
@@ -29,12 +40,13 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
             open: false,
           })
         : activeView === "theory"
-          ? filterModulesBySlug(
-              allModules,
-              (slug) =>
-                !isMathExerciseLessonSlug(slug) && !isMathExampleLessonSlug(slug),
-            )
-          : [];
+          ? theoryModules(allModules)
+          : activeView === "lectures"
+            ? theoryModules(allModules)
+            : [];
+
+  const videos =
+    activeView === "lectures" ? getAcademyVideos(grade, "math") : null;
 
   return (
     <AcademySubjectIndexClient
@@ -44,6 +56,7 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
       subjectTitle={`Mathematics (${grade})`}
       modules={modules}
       activeView={activeView}
+      videos={videos}
     />
   );
 }

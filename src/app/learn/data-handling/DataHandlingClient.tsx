@@ -1,9 +1,13 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import CourseIndexClient from "../components/CourseIndexClient";
-
+import CourseIndexClient, {
+  type CourseIndexModule,
+} from "../components/CourseIndexClient";
+import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
+import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/learn";
+import type { LearnVideosFile } from "@/lib/content/learnVideos";
 
 const CATEGORIES = [
   {
@@ -252,8 +256,12 @@ const CATEGORIES = [
 
 export default function DataHandlingClient({
   topics,
+  view = "theory",
+  videos = null,
 }: {
   topics: LearnTopicMeta[];
+  view?: AcademyIndexView;
+  videos?: LearnVideosFile | null;
 }) {
   const searchParams = useSearchParams();
 
@@ -300,7 +308,7 @@ export default function DataHandlingClient({
   const categoryParam =
     searchParams.get("category") ?? moduleKeys[0] ?? "general";
 
-  const modules = moduleKeys.map((key, moduleIndex) => {
+  const topicModules: CourseIndexModule[] = moduleKeys.map((key, moduleIndex) => {
     const items = grouped[key] ?? [];
     const sortedItems = [...items].sort((a, b) => {
       const aOrder = a.frontmatter.order;
@@ -327,6 +335,29 @@ export default function DataHandlingClient({
     };
   });
 
+  const chapterModules: CourseIndexModule[] = CATEGORIES.map((cat, i) => ({
+    numberLabel: String(i + 1).padStart(2, "0"),
+    title: cat.label,
+    lessons: cat.chapters.map((ch, j) => ({
+      label: `LESSON ${j + 1}`,
+      title: ch.title,
+      href: `/learn/data-handling/${cat.slug}/${ch.slug}`,
+    })),
+  }));
+
+  const lectureModules =
+    topicModules.length > 0 ? topicModules : chapterModules;
+  const showLecturesGallery =
+    view === "lectures" && videos != null && lectureModules.length > 0;
+  const modules = view === "lectures" ? lectureModules : topicModules;
+
+  const baseHref = "/learn/data-handling";
+  const lecturesCopy = {
+    title: "Lectures",
+    description:
+      "Watch unit-by-unit video lessons. Attach YouTube IDs in the videos JSON anytime.",
+  };
+
   return (
     <CourseIndexClient
       sidebarKicker="Data Handling"
@@ -336,30 +367,42 @@ export default function DataHandlingClient({
         {
           label: "Syllabus",
           icon: "menu_book",
-          href: "/learn/data-handling",
-          active: true,
+          href: baseHref,
+          active: view !== "lectures",
         },
         {
           label: "Lectures",
           icon: "video_library",
-          href: "/learn/data-handling",
+          href: `${baseHref}?view=lectures`,
+          active: view === "lectures",
         },
-        { label: "Labs", icon: "terminal", href: "/learn/data-handling" },
-        { label: "Quizzes", icon: "quiz", href: "/learn/data-handling" },
+        { label: "Labs", icon: "terminal", href: baseHref },
+        { label: "Quizzes", icon: "quiz", href: baseHref },
         {
           label: "Resources",
           icon: "folder_open",
-          href: "/learn/data-handling",
+          href: baseHref,
         },
       ]}
       courseMetaKickerLeft="Advanced Track"
       courseMetaKickerRight="24 Lessons • 8 Labs"
       courseTitle="Data Handling for AI"
       courseDescription="Master practical data preprocessing, cleaning, and manipulation techniques essential for AI projects. From raw data to ML-ready datasets — learn the complete data pipeline for 2026 AI systems."
-      modules={modules}
+      modules={showLecturesGallery ? [] : modules}
       sidebarFullHeight
       fullBleed
       sidebarBackHref="/learn"
+      mainMaxWidthClassName={showLecturesGallery ? "max-w-4xl" : undefined}
+      mainOverride={
+        showLecturesGallery && videos ? (
+          <AcademyLecturesView
+            modules={lectureModules}
+            videos={videos}
+            courseTitle={lecturesCopy.title}
+            courseDescription={lecturesCopy.description}
+          />
+        ) : undefined
+      }
     />
   );
 }
