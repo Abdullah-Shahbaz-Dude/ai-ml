@@ -1,22 +1,100 @@
 ---
-title: "Quadratic Function Basics"
-description: "Quadratic functions, standard form, and basic graph features."
+title: "3.1 Quadratic Function"
+description: "Quadratic functions, sketching parabolas, and max/min by completing the square."
 order: 1
 ---
 
-## 3.1 Quadratic function
+## Introduction
 
-A quadratic function is:
+This unit explores methods to find the maximum and minimum values of quadratic functions using completing the square and graphical analysis. It also covers the inverse of quadratic functions, determining their domain and range. Additionally, students will learn to solve absolute value quadratic equations and inequalities, as well as equations of rational, radical and exponential forms that can be reduced to quadratic equations. Finally, the unit demonstrates the practical applications of quadratic equations and inequalities in solving real-world problems.
 
-```text
-f(x) = ax^2 + bx + c,  a ≠ 0
-```
+## 3.1 Quadratic Function
 
-## 3.2 Key graph ideas
+A quadratic function is a polynomial function of degree two. It is typically expressed in the standard form
 
-- **Parabola** opens up if `a > 0`, down if `a < 0`
-- **y-intercept** is `c`
+$$
+f(x) = ax^2 + bx + c
+$$
 
-## 3.3 Vertex (preview)
+where $a$, $b$ and $c$ are real numbers, and $a \neq 0$.
 
-We’ll later compute the vertex accurately, but conceptually it’s the turning point of the parabola.
+### 3.1.1 Analyzing Quadratic Function by Sketching
+
+The graph of $f(x) = ax^2 + bx + c$ is a **parabola**. It opens upward or downward depending on the sign of $a$:
+
+- If $a > 0$, the parabola opens upward and the vertex is a **minimum** point.
+- If $a < 0$, the parabola opens downward and the vertex is a **maximum** point.
+
+The tip of the parabola is the **vertex** $(h, k)$. The vertical line through the vertex is the **axis of symmetry**. The vertex is a turning point where the graph changes direction.
+
+For sketching, find the $x$-intercept(s), $y$-intercept and vertex. Then indicate whether the vertex is a max or min and the intervals where the function is increasing or decreasing.
+
+#### Example 1
+
+Sketch and analyze $y = -x^2 - 2x + 3$.
+
+**Solution**
+
+$y$-intercept: $y = 3$ when $x = 0$.
+
+$x$-intercepts: solve $-x^2 - 2x + 3 = 0$, or $x^2 + 2x - 3 = 0$:
+
+$$
+(x + 3)(x - 1) = 0 \implies x = -3,\ x = 1
+$$
+
+Vertex:
+
+$$
+h = -\dfrac{b}{2a} = -\dfrac{-2}{2(-1)} = -1, \quad
+k = -(-1)^2 - 2(-1) + 3 = 4
+$$
+
+So the vertex $(-1, 4)$ is a maximum point. The function is increasing on $(-\infty, -1)$ and decreasing on $(-1, \infty)$.
+
+### 3.1.2 Finding Maximum and Minimum Values by Completing the Square
+
+Completing the square rewrites $f(x) = ax^2 + bx + c$ in vertex form
+
+$$
+f(x) = a(x - h)^2 + k
+$$
+
+where the vertex is $(h, k)$, with $h = -\dfrac{b}{2a}$ and $k = c - \dfrac{b^2}{4a}$.
+
+- If $a > 0$, the **minimum** value of $f$ at $x = h$ is $k$.
+- If $a < 0$, the **maximum** value of $f$ at $x = h$ is $k$.
+
+#### Example 2
+
+Find the maximum or minimum value of $f(x) = -2x^2 + 4x + 3$ by completing the square.
+
+**Solution**
+
+$$
+\begin{align*}
+f(x)
+&= -2(x^2 - 2x) + 3
+= -2(x^2 - 2x + 1 - 1) + 3 \\
+&= -2\bigl[(x - 1)^2 - 1\bigr] + 3
+= -2(x - 1)^2 + 2 + 3
+= -2(x - 1)^2 + 5
+\end{align*}
+$$
+
+Here $a = -2 < 0$, so the maximum value is $5$, which occurs when $x = 1$.
+
+#### Example 3
+
+Find the maximum or minimum value of $f(x) = x^2 - 2x - 3$.
+
+**Solution**
+
+Here $a = 1$, $b = -2$, $c = -3$:
+
+$$
+h = -\dfrac{-2}{2(1)} = 1, \quad
+k = -3 - \dfrac{(-2)^2}{4(1)} = -4
+$$
+
+Since $a = 1 > 0$, the minimum value of $f$ at $x = 1$ is $-4$.

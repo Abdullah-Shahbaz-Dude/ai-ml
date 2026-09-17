@@ -1,0 +1,142 @@
+---
+title: "1.2 Equality and Square Roots"
+description: "Equality of complex numbers and the square-root formula with worked examples."
+order: 2
+---
+
+## 1.2 Equality of Two Complex Numbers
+
+The two complex numbers $z_1 = a + bi$ and $z_2 = c + di$ are said to be equal if and only if their real and imaginary parts are equal:
+
+$$
+a + bi = c + di \Leftrightarrow a = c \land b = d
+$$
+
+#### Example 4
+
+If $(3 + 2i)(x + iy) = 5 + 12i$, where $x, y \in \mathbb{R}$, then find the values of $x$ and $y$.
+
+**Solution**
+
+$$
+\begin{align*}
+(3 + 2i)(x + iy) &= 5 + 12i \\
+3x + 3iy + 2ix + 2i^2 y &= 5 + 12i \\
+(3x - 2y) + (2x + 3y)i &= 5 + 12i
+\end{align*}
+$$
+
+Comparing real and imaginary parts:
+
+$$
+\begin{align*}
+3x - 2y &= 5 \tag{i} \\
+2x + 3y &= 12 \tag{ii}
+\end{align*}
+$$
+
+Multiply (i) by $3$ and (ii) by $2$:
+
+$$
+\begin{align*}
+9x - 6y &= 15 \\
+4x + 6y &= 24
+\end{align*}
+$$
+
+Adding:
+
+$$
+13x = 39 \implies x = 3
+$$
+
+Substitute $x = 3$ in (i):
+
+$$
+3(3) - 2y = 5 \implies 9 - 2y = 5 \implies y = 2
+$$
+
+Thus $x = 3$, $y = 2$.
+
+## 1.2.1 Square Root of a Complex Number
+
+The square root of a complex number is another complex number that, when squared, gives the original complex number.
+
+Let $w = p + iq$ be a square root of $z = x + iy$, where $p, q, x, y \in \mathbb{R}$. Then $w = \sqrt{z}$, so $w^2 = z$:
+
+$$
+(p + iq)^2 = x + iy \implies p^2 + 2pqi - q^2 = x + iy
+$$
+
+Equating real and imaginary parts:
+
+$$
+\begin{align*}
+x &= p^2 - q^2 \tag{ii} \\
+y &= 2pq \tag{iii}
+\end{align*}
+$$
+
+We know that $(p^2 + q^2)^2 = (p^2 - q^2)^2 + 4p^2 q^2$. Substituting $x = p^2 - q^2$ and $y = 2pq$:
+
+$$
+(p^2 + q^2)^2 = x^2 + y^2 \implies p^2 + q^2 = \sqrt{x^2 + y^2} \tag{iv}
+$$
+
+From (ii) and (iv):
+
+$$
+p = \pm\sqrt{\dfrac{\sqrt{x^2 + y^2} + x}{2}}, \quad
+q = \pm\sqrt{\dfrac{\sqrt{x^2 + y^2} - x}{2}}
+$$
+
+From $y = 2pq$:
+
+- $y > 0$ if $p$ and $q$ have the same sign
+- $y < 0$ if $p$ and $q$ have opposite signs
+- $y = 0$ if $p = 0$ or $q = 0$
+
+Therefore the square root of $z = x + iy$ is
+
+$$
+\sqrt{z} = \sqrt{x + iy} = \pm\left(
+\sqrt{\dfrac{\sqrt{x^2 + y^2} + x}{2}}
++ \dfrac{iy}{|y|}
+\sqrt{\dfrac{\sqrt{x^2 + y^2} - x}{2}}
+\right)
+$$
+
+or equivalently, with $|z| = \sqrt{x^2 + y^2} \ge 0$:
+
+$$
+\sqrt{z} = \pm\left(
+\sqrt{\dfrac{|z| + x}{2}}
++ \dfrac{iy}{|y|}
+\sqrt{\dfrac{|z| - x}{2}}
+\right) \tag{v}
+$$
+
+Equation (v) is the required formula for the square root of $x + iy$.
+
+#### Example 5
+
+Find the square root of the complex number $5 + 12i$.
+
+**Solution**
+
+Here $x = 5$ and $y = 12 > 0$, so $|z| = |5 + 12i| = \sqrt{5^2 + 12^2} = 13$.
+
+$$
+\begin{align*}
+\sqrt{5 + 12i}
+&= \pm\left(
+\sqrt{\dfrac{13 + 5}{2}}
++ \dfrac{12i}{12}
+\sqrt{\dfrac{13 - 5}{2}}
+\right)
+= \pm(\sqrt{9} + i\sqrt{4})
+= \pm(3 + 2i)
+\end{align*}
+$$
+
+Thus the square roots of $5 + 12i$ are $3 + 2i$ and $-3 - 2i$.

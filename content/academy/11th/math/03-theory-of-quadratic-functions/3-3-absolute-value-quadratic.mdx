@@ -1,0 +1,95 @@
+---
+title: "3.3 Absolute Value Quadratic"
+description: "Absolute value quadratic equations and inequalities."
+order: 3
+---
+
+## 3.3 Absolute Value
+
+The absolute value of $x$ is defined by
+
+$$
+|x| =
+\begin{cases}
+x & \text{if } x \ge 0 \\
+-x & \text{if } x < 0
+\end{cases}
+$$
+
+### 3.3.1 Absolute Value Quadratic Equations
+
+To solve absolute value quadratic equations, substitute candidate answers back into the original equation. Extraneous solutions may appear and must be eliminated.
+
+#### Example 5
+
+Solve $|x^2 - 4| = 5$.
+
+**Solution**
+
+$$
+x^2 - 4 = \pm 5
+$$
+
+$$
+\begin{align*}
+x^2 - 4 &= 5 \implies x^2 = 9 \implies x = \pm 3 \\
+x^2 - 4 &= -5 \implies x^2 = -1 \quad \text{(imaginary; discard for real solutions)}
+\end{align*}
+$$
+
+**Check:** $|3^2 - 4| = 5$ and $|(-3)^2 - 4| = 5$. Both valid.
+
+Solution set $= \{\pm 3\}$.
+
+### 3.3.2 Absolute Value Quadratic Inequalities
+
+These inequalities involve a quadratic expression inside absolute value bars, generally of the forms
+
+$$
+|ax^2 + bx + c| < d,\quad
+|ax^2 + bx + c| > d,\quad
+|ax^2 + bx + c| \le d,\quad
+|ax^2 + bx + c| \ge d
+$$
+
+#### Example 6
+
+Solve $|x^2 - 6x - 4| < 3$.
+
+**Solution**
+
+$$
+-3 < x^2 - 6x - 4 < 3
+$$
+
+which splits into
+
+$$
+x^2 - 6x - 1 > 0 \tag{i}, \qquad
+x^2 - 6x - 7 < 0 \tag{ii}
+$$
+
+**Inequality (i).** Roots of $x^2 - 6x - 1 = 0$:
+
+$$
+x = \dfrac{6 \pm \sqrt{36 + 4}}{2} = 3 \pm \sqrt{10}
+$$
+
+Approximately $3 - \sqrt{10} \approx -0.16$ and $3 + \sqrt{10} \approx 6.16$.
+
+Testing regions: (i) holds on $(-\infty, 3 - \sqrt{10}) \cup (3 + \sqrt{10}, \infty)$.
+
+**Inequality (ii).** Roots of $x^2 - 6x - 7 = 0$:
+
+$$
+(x + 1)(x - 7) = 0 \implies x = -1,\ x = 7
+$$
+
+Testing regions: (ii) holds on $(-1, 7)$.
+
+Intersection:
+
+$$
+\bigl[(-\infty, 3 - \sqrt{10}) \cup (3 + \sqrt{10}, \infty)\bigr] \cap (-1, 7)
+= (-1, 3 - \sqrt{10}) \cup (3 + \sqrt{10}, 7)
+$$

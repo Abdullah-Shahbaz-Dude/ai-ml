@@ -1,0 +1,87 @@
+---
+title: "12.2 Limits of Important Functions"
+description: "Algebraic limits, limits at infinity, sequences, e, exponential limits, and sandwich theorem."
+order: 2
+---
+
+## 12.2 Limits of Important Functions
+
+When substitution gives $\dfrac{0}{0}$, factor or rationalize, cancel, then take the limit.
+
+### 12.2.1 Power Difference
+
+$$
+\lim_{x \to a} \dfrac{x^n - a^n}{x - a} = n a^{n-1}
+\quad (n \in \mathbb{Z}\setminus\{0\},\; a > 0)
+$$
+
+For $n > 0$, factor $x^n - a^n = (x-a)(x^{n-1} + \cdots + a^{n-1})$. For $n = -m < 0$, reduce to the positive case.
+
+### 12.2.2 Square-Root Limit
+
+$$
+\lim_{x \to 0} \dfrac{\sqrt{x+a} - \sqrt{a}}{x} = \dfrac{1}{2\sqrt{a}} \quad (a > 0)
+$$
+
+(Rationalize the numerator.)
+
+#### Example 1
+
+**(i)** $\lim_{x \to 1} \dfrac{x^2-1}{x^2-x} = 2$
+
+**(ii)** $\lim_{x \to 3} \dfrac{x-3}{\sqrt{x}-\sqrt{3}} = 2\sqrt{3}$
+
+### 12.2.3–12.2.5 Limits at Infinity and Sequences
+
+$\lim_{x \to \infty} \dfrac{1}{x} = 0$; $\lim_{x \to -\infty} \dfrac{1}{x} = 0$.
+
+**Theorem.** For positive rational $p$: $\lim_{x \to \pm\infty} \dfrac{a}{x^p} = 0$.
+
+A sequence $\{a_n\}$ **converges** to $L$ if $\lim_{n \to \infty} a_n = L$; otherwise it **diverges** (e.g. unbounded growth or oscillation like $(-1)^n$).
+
+#### Example 2
+
+$\lim_{n \to \infty} \dfrac{2n+3}{n+1} = 2$ (divide by $n$).
+
+**Method at $\infty$:** divide numerator and denominator by the highest power of $x$ in the denominator.
+
+#### Examples 3–5
+
+- $\lim_{x \to +\infty} \dfrac{5x^4 - 10x^2 + 1}{-3x^3 + 10x^2 + 50} = -\infty$
+- $\lim_{x \to -\infty} \dfrac{4x^4 - 5x^3}{-3x^5 + 2x^2 + 1} = 0$
+- $\lim_{x \to -\infty} \dfrac{2-3x}{\sqrt{3+4x^2}} = \dfrac{3}{2}$; as $x \to +\infty$ the same form gives $-\dfrac{3}{2}$
+  (use $\sqrt{x^2} = |x|$)
+
+### 12.2.6 The Number $e$
+
+$$
+\lim_{n \to +\infty}\Bigl(1 + \dfrac{1}{n}\Bigr)^n = e \approx 2.71828\ldots
+$$
+
+**Deduction:** $\lim_{x \to 0}(1+x)^{1/x} = e$.
+
+### 12.2.7 Exponential Limit
+
+$$
+\lim_{x \to 0} \dfrac{a^x - 1}{x} = \ln a,\qquad
+\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1
+$$
+
+Also: $\lim_{x \to \infty} e^x = \infty$, $\lim_{x \to -\infty} e^x = 0$.
+
+#### Example 6
+
+$\lim_{n \to \infty}\bigl(1+\dfrac{3}{n}\bigr)^{2n} = e^6$;
+$\lim_{n \to 0}(1+2n)^{1/n} = e^2$.
+
+### 12.2.8–12.2.9 Sandwich Theorem and $\sin\theta/\theta$
+
+If $f \le g \le h$ near $c$ and $\lim f = \lim h = L$, then $\lim g = L$.
+
+For $\theta$ in radians: $\lim_{\theta \to 0} \dfrac{\sin\theta}{\theta} = 1$
+(compare areas of triangle, sector, and larger triangle; then sandwich).
+
+#### Examples 7–8
+
+$\lim_{\theta \to 0} \dfrac{\sin 7\theta}{\theta} = 7$;
+$\lim_{\theta \to 0} \dfrac{1-\cos\theta}{\theta} = 0$.

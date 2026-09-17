@@ -1,0 +1,66 @@
+---
+title: "14.4 Scalar Triple Product"
+description: "Volumes of parallelepiped and tetrahedron, coplanarity, and real-world vector applications."
+order: 4
+---
+
+## 14.4 Scalar Triple Product
+
+$\underline{u}\cdot(\underline{v}\times\underline{w})$ (also written $[\underline{u}\;\underline{v}\;\underline{w}]$). Vector triple product $\underline{u}\times(\underline{v}\times\underline{w})$ is not treated here.
+
+### 14.4.1–14.4.2 Volumes
+
+Volume of parallelepiped with edges $\underline{u},\underline{v},\underline{w}$:
+
+$$
+V = |\underline{u}\cdot(\underline{v}\times\underline{w})|
+$$
+
+and cyclic equality $(\underline{u}\times\underline{v})\cdot\underline{w}=(\underline{v}\times\underline{w})\cdot\underline{u}=(\underline{w}\times\underline{u})\cdot\underline{v}$.
+
+Volume of tetrahedron $= \dfrac{1}{6}|[\underline{u}\;\underline{v}\;\underline{w}]|$ (take absolute value).
+
+### 14.4.3 Determinant Formula
+
+$$
+\underline{u}\cdot(\underline{v}\times\underline{w}) =
+\begin{vmatrix}
+a_1 & b_1 & c_1 \\
+a_2 & b_2 & c_2 \\
+a_3 & b_3 & c_3
+\end{vmatrix}
+$$
+
+Dot and cross may be interchanged: $\underline{u}\cdot(\underline{v}\times\underline{w})=(\underline{u}\times\underline{v})\cdot\underline{w}$.
+
+#### Examples 23–26
+
+$\underline{i}\cdot(\underline{j}\times\underline{k})=1$ (and cyclic).
+
+Parallelepiped with $\underline{u}=\underline{i}+2\underline{j}-\underline{k}$, $\underline{v}=\underline{i}-2\underline{j}+3\underline{k}$, $\underline{w}=\underline{i}-7\underline{j}-4\underline{k}$: volume $48$.
+
+Tetrahedron $A(2,1,8)$, $B(3,2,9)$, $C(2,1,4)$, $D(3,3,0)$: volume $\dfrac{2}{3}$.
+
+### 14.4.4 Coplanarity
+
+$\underline{u},\underline{v},\underline{w}$ coplanar $\iff [\underline{u}\;\underline{v}\;\underline{w}]=0$. If any two arguments are equal, the triple product is $0$.
+
+#### Examples 27–28
+
+Points $A(-3,5,-4)$, $B(-1,1,1)$, $C(-1,2,2)$, $D(-3,4,-5)$ are coplanar (volume $0$).
+
+$\alpha\underline{i}+\underline{j}$, $\underline{i}+\underline{j}+3\underline{k}$, $2\underline{i}+\underline{j}-2\underline{k}$ coplanar when $\alpha=\dfrac{8}{5}$.
+
+### 14.4.5 Real-World Applications
+
+#### Example 29 (Torque)
+
+$\underline{r}=1.2\underline{i}+0.5\underline{j}$, $\underline{F}=-30\underline{j}$: $\underline{\tau}=\underline{r}\times\underline{F}=-36\underline{k}$ lb·ft.
+
+#### Example 30 (Force magnitude)
+
+$\underline{F}=[4500,3300,2140]$: $|\underline{F}|\approx 5976.59$ N.
+
+#### Example 31 (Revenue)
+
+Quantities $\underline{u}=300\underline{i}+250\underline{j}+180\underline{k}$, prices $\underline{v}=3500\underline{i}+4200\underline{j}+6840\underline{k}$: $\underline{u}\cdot\underline{v}=3{,}331{,}200$ (total revenue in rupees).

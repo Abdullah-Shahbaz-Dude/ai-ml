@@ -5,20 +5,1151 @@ description: "A command-line tool used to send HTTP requests to APIs, websites, 
 order: 10
 ---
 
-## CURL - API Testing Tool
+## 1. Introduction — What is cURL?
 
-`curl` (Client URL) is a command-line tool used to send HTTP requests to APIs, websites, and servers.
+> cURL (client URL) allows us to communicate with servers directly from the terminal.
+>
+> Instead of opening a frontend application and clicking a button to test an API, we can simply send the HTTP request ourselves.
 
-### Basic Syntax
+Show:
 
 ```bash
-curl <URL>
+curl https://example.com
+```
+
+Explain:
+
+```text
+Your computer
+     |
+     | HTTP request
+     ↓
+   Server
+     |
+     | HTTP response
+     ↓
+Your terminal
+```
+
+> Although we commonly use it for HTTP and HTTPS APIs, cURL supports many protocols.
+
+Examples:
+
+```text
+HTTP
+HTTPS
+FTP
+SFTP
+SMTP
+IMAP
+LDAP
+```
+
+---
+
+# 3. cURL vs Browser
+
+This is an important concept.
+
+Show:
+
+### Browser
+
+```text
+Browser
+   ↓
+GET /
+   ↓
+Server
+   ↓
+HTML
+   ↓
+Browser renders webpage
+```
+
+### cURL
+
+```text
+Terminal
+   ↓
+GET /
+   ↓
+Server
+   ↓
+Response
+   ↓
+Terminal
+```
+
+**Say:**
+
+> A browser is primarily designed to present information to humans. cURL is extremely useful for directly interacting with the server.
+
+For example:
+
+```bash
+curl https://api.example.com/users
+```
+
+You might receive:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Ali"
+  }
+]
+```
+
+---
+
+# 4. Your First cURL Request
+
+Start with:
+
+```bash
+curl https://httpbin.org/get
+```
+
+Explain that this sends a:
+
+```http
+GET /get HTTP/1.1
+Host: httpbin.org
+```
+
+The server responds with information about the request.
+
+Then:
+
+```bash
+curl -v https://httpbin.org/get
+```
+
+Explain `-v`:
+
+> `-v` means verbose. It lets us see what is happening underneath the request.
+
+You'll see things such as:
+
+```text
+Connected to...
+TLS...
+> GET /get HTTP/2
+> Host: ...
+> User-Agent: curl/...
+>
+< HTTP/2 200
+< content-type: application/json
+<
+{ ... }
+```
+
+This is where you connect cURL with **HTTP fundamentals**.
+
+---
+
+# 5. Understanding an HTTP Request
+
+```text
+HTTP REQUEST
+────────────────────────
+
+POST /api/users HTTP/1.1
+Host: example.com
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+    "name": "Ali",
+    "email": "ali@example.com"
+}
+```
+
+**Four major parts:**
+
+### 1. Method
+
+```http
+GET
+POST
+PUT
+PATCH
+DELETE
+```
+
+### 2. URL
+
+```text
+https://example.com/api/users
+```
+
+### 3. Headers
+
+```http
+Authorization: Bearer TOKEN
+Content-Type: application/json
+```
+
+### 4. Body
+
+```json
+{
+  "name": "Ali"
+}
+```
+
+> Almost everything we do with cURL is about controlling these four things.
+
+---
+
+# 6. GET Request
+
+Basic:
+
+```bash
+curl https://httpbin.org/get
+```
+
+With query parameters:
+
+```bash
+curl "https://httpbin.org/get?name=Ali&age=26"
+```
+
+Explain:
+
+```text
+?
+ ↓
+query starts
+
+name=Ali
+     ↓
+key=value
+
+&
+↓
+next parameter
+```
+
+So:
+
+```text
+/api/users?page=2&limit=10
+```
+
+means:
+
+```text
+page  = 2
+limit = 10
+```
+
+---
+
+# 7. POST Request
+
+Now introduce `-X`.
+
+```bash
+curl -X POST https://httpbin.org/post
+```
+
+Explain:
+
+```bash
+-X POST
+```
+
+means:
+
+> Use the POST HTTP method.
+
+But POST requests commonly contain data.
+
+---
+
+# 8. Sending JSON
+
+Use:
+
+```bash
+curl -X POST https://httpbin.org/post \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Ali",
+    "email": "ali@example.com"
+  }'
+```
+
+Break it down:
+
+```bash
+-X POST
+```
+
+HTTP method.
+
+```bash
+-H "Content-Type: application/json"
+```
+
+Header.
+
+```bash
+-d '{ ... }'
+```
+
+Request body.
+
+Explain:
+
+> This is extremely important for backend development because you're now manually constructing the same type of request that your React frontend might send.
+
+---
+
+# 9. `-H` — Headers
+
+```bash
+curl https://httpbin.org/headers \
+  -H "X-Client: MyApp"
+```
+
+Common headers:
+
+```http
+Content-Type
+Authorization
+Accept
+User-Agent
+Cookie
+X-API-Key
 ```
 
 Example:
 
 ```bash
+-H "Accept: application/json"
+```
+
+---
+
+# 10. Authentication — Bearer Token
+
+This is especially important for your backend lecture.
+
+Show:
+
+```bash
+curl https://api.example.com/users/me \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+Explain the structure:
+
+```text
+Authorization:
+        ↓
+     Bearer
+        ↓
+      TOKEN
+```
+
+Then connect it to FastAPI:
+
+```python
+oauth2_scheme = OAuth2PasswordBearer(
+    tokenUrl="auth/token"
+)
+```
+
+The client sends:
+
+```http
+Authorization: Bearer eyJhbGciOi...
+```
+
+The backend extracts the token and validates it.
+
+---
+
+# 11. API Key Authentication
+
+Example:
+
+```bash
+curl https://api.example.com/data \
+  -H "X-API-Key: YOUR_API_KEY"
+```
+
+Explain:
+
+> Authentication is not part of cURL itself. cURL simply allows us to construct the HTTP request containing whatever authentication mechanism the API requires.
+
+This is an important distinction.
+
+---
+
+# 12. POST Login Example
+
+Show a realistic backend API.
+
+Suppose our API has:
+
+```http
+POST /api/v1/auth/token
+```
+
+We can send:
+
+```bash
+curl -X POST \
+  "http://localhost:8000/api/v1/auth/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=ali@example.com&password=123456"
+```
+
+Explain:
+
+> Notice that this is not JSON.
+
+The body is:
+
+```text
+username=ali@example.com&password=123456
+```
+
+This is commonly used with OAuth2 password flows.
+
+---
+
+# 13. PUT vs PATCH
+
+Explain:
+
+```text
+PUT
+ ↓
+Usually replace/update a resource
+
+PATCH
+ ↓
+Partially update a resource
+```
+
+Example:
+
+```bash
+curl -X PUT http://localhost:8000/users/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ahmed","email":"ahmed@example.com"}'
+```
+
+PATCH:
+
+```bash
+curl -X PATCH http://localhost:8000/users/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ahmed"}'
+```
+
+---
+
+# 14. DELETE
+
+```bash
+curl -X DELETE http://localhost:8000/users/1
+```
+
+Explain:
+
+```text
+DELETE /users/1
+```
+
+The server might return:
+
+```http
+204 No Content
+```
+
+or:
+
+```http
+200 OK
+```
+
+depending on the API design.
+
+---
+
+# 15. HTTP Status Codes
+
+This is a great section for backend students.
+
+Show:
+
+```text
+2xx → Success
+3xx → Redirection
+4xx → Client error
+5xx → Server error
+```
+
+Important ones:
+
+```text
+200 OK
+201 Created
+204 No Content
+
+400 Bad Request
+401 Unauthorized
+403 Forbidden
+404 Not Found
+409 Conflict
+422 Unprocessable Content
+429 Too Many Requests
+
+500 Internal Server Error
+502 Bad Gateway
+503 Service Unavailable
+```
+
+Then demonstrate:
+
+```bash
+curl -i https://httpbin.org/status/404
+```
+
+Explain `-i`:
+
+> Include the response headers.
+
+---
+
+# 16. `-i` vs `-v`
+
+Very important distinction.
+
+### `-i`
+
+```bash
+curl -i https://example.com
+```
+
+Shows:
+
+```text
+HTTP response headers
++
+response body
+```
+
+### `-v`
+
+```bash
+curl -v https://example.com
+```
+
+Shows much more debugging information, including details about the request and connection.
+
+Say:
+
+> When debugging an API, `-v` is one of the first flags I reach for.
+
+---
+
+# 17. Following Redirects
+
+Suppose:
+
+```bash
+curl http://example.com
+```
+
+returns:
+
+```http
+301 Moved Permanently
+```
+
+Use:
+
+```bash
+curl -L http://example.com
+```
+
+Explain:
+
+```text
+-L
+ ↓
+Follow redirects
+```
+
+---
+
+# 18. Saving Response to a File
+
+```bash
+curl https://example.com -o response.html
+```
+
+or:
+
+```bash
+curl -o response.json https://api.example.com/users
+```
+
+Explain:
+
+```text
+-o
+ ↓
+output
+```
+
+You can also use:
+
+```bash
+curl -O https://example.com/file.zip
+```
+
+Difference:
+
+```text
+-o filename
+    ↓
+you choose filename
+
+-O
+    ↓
+use remote filename
+```
+
+---
+
+# 19. Cookies
+
+Show:
+
+```bash
+curl -c cookies.txt https://example.com/login
+```
+
+`-c` saves cookies.
+
+Then:
+
+```bash
+curl -b cookies.txt https://example.com/dashboard
+```
+
+`-b` sends cookies.
+
+Explain:
+
+```text
+Login
+ ↓
+Server sends cookie
+ ↓
+Save cookie
+ ↓
+Send cookie on next request
+```
+
+This connects cURL to **session-based authentication**.
+
+---
+
+# 20. Rate Limiting
+
+Now connect it to real backend engineering.
+
+Suppose API allows:
+
+```text
+100 requests/minute
+```
+
+You might receive:
+
+```http
+HTTP/1.1 429 Too Many Requests
+```
+
+Use:
+
+```bash
+curl -i https://api.example.com/data
+```
+
+Explain:
+
+> cURL itself doesn't magically implement rate limiting. We're using cURL to test how our backend behaves when requests exceed its configured limit.
+
+This is an excellent practical example.
+
+---
+
+# 21. Testing a FastAPI Backend
+
+Now switch to your own localhost.
+
+Start:
+
+```bash
+uvicorn main:app --reload
+```
+
+Then:
+
+```bash
+curl http://localhost:8000/
+```
+
+Try:
+
+```bash
+curl http://localhost:8000/docs
+```
+
+Then an API endpoint:
+
+```bash
+curl http://localhost:8000/api/v1/users
+```
+
+POST:
+
+```bash
+curl -X POST http://localhost:8000/api/v1/users \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Ali",
+    "email": "ali@example.com"
+  }'
+```
+
+Then authenticated endpoint:
+
+```bash
+curl http://localhost:8000/api/v1/me \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+```
+
+---
+
+# 22. cURL and React
+
+This is an important connection for your audience.
+
+Explain:
+
+```text
+                Same HTTP API
+                     │
+          ┌──────────┴──────────┐
+          ↓                     ↓
+       React                  cURL
+          │                     │
+          │ HTTP request        │ HTTP request
+          └──────────┬──────────┘
+                     ↓
+                  FastAPI
+                     ↓
+                 PostgreSQL
+```
+
+Tell them:
+
+> If your React application fails to call an API, cURL can help you determine whether the problem is actually in the frontend or in the backend.
+
+For example:
+
+```bash
+curl -X POST \
+  http://localhost:8000/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"test@example.com","password":"123456"}'
+```
+
+If cURL works but React doesn't, investigate the frontend, CORS, request construction, environment variables, etc.
+
+If cURL also fails, the problem is likely on the API/server side.
+
+---
+
+# 23. cURL and CORS
+
+This is a **very important real-world concept**.
+
+Say:
+
+> Here's something interesting: cURL doesn't behave like a browser with respect to CORS.
+
+Your browser may block:
+
+```text
+React
+ ↓
+API
+ ↓
+CORS restriction
+```
+
+But:
+
+```text
+Terminal
+ ↓
+cURL
+ ↓
+API
+```
+
+can still make the request.
+
+Therefore:
+
+> A successful cURL request does not automatically mean your browser frontend will be allowed to make the same request.
+
+This is a great practical lesson.
+
+---
+
+# 24. cURL and HTTPS/TLS
+
+Show:
+
+```bash
+curl -v https://example.com
+```
+
+Explain that HTTPS involves TLS.
+
+Conceptually:
+
+```text
+HTTP
+ ↓
+TLS encryption
+ ↓
+HTTPS
+```
+
+With verbose mode, you can see connection/TLS information.
+
+Tell students:
+
+> This is where networking becomes relevant. cURL isn't just an API testing tool; it can also help you investigate the network connection itself.
+
+---
+
+# 25. Timeout
+
+Never let a backend client wait forever.
+
+Example:
+
+```bash
+curl --connect-timeout 5 https://example.com
+```
+
+Connection timeout:
+
+```text
+5 seconds
+```
+
+Maximum total time:
+
+```bash
+curl --max-time 10 https://example.com
+```
+
+Explain the difference:
+
+```text
+--connect-timeout
+        ↓
+How long to establish connection
+
+--max-time
+        ↓
+Maximum total operation time
+```
+
+This is useful when discussing **production systems and reliability**.
+
+---
+
+# 26. Sending Form Data
+
+```bash
+curl -X POST \
+  https://example.com/upload \
+  -F "name=Ali"
+```
+
+For a file:
+
+```bash
+curl -X POST \
+  https://example.com/upload \
+  -F "file=@image.jpg"
+```
+
+Explain:
+
+> `-F` is useful for multipart form data, especially file uploads.
+
+This connects directly to FastAPI's:
+
+```python
+UploadFile
+```
+
+---
+
+# 27. Debugging API Problems with cURL
+
+Give students this workflow:
+
+```text
+API not working
+      ↓
+Check URL
+      ↓
+Check HTTP method
+      ↓
+Check headers
+      ↓
+Check authentication
+      ↓
+Check request body
+      ↓
+Check status code
+      ↓
+Check response
+      ↓
+Use curl -v
+```
+
+Example:
+
+```bash
+curl -v \
+  -X POST \
+  "http://localhost:8000/api/users" \
+  -H "Authorization: Bearer TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ali"}'
+```
+
+---
+
+# 28. A Complete Real-World Example
+
+Now give the audience a complete scenario.
+
+> Imagine we have a FastAPI backend where a school system sends a request to assign modules to a user.
+
+Request:
+
+```bash
+curl -X POST \
+  "https://api.example.com/api/v1/integration/users/assign-modules" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "student@example.com",
+    "school_name": "ABC School",
+    "module_ids": [
+      "module-id-1",
+      "module-id-2"
+    ]
+  }'
+```
+
+Then explain every component:
+
+```text
+POST
+ ↓
+Create/perform an action
+
+URL
+ ↓
+API endpoint
+
+Authorization
+ ↓
+Authentication
+
+Content-Type
+ ↓
+Body format
+
+JSON body
+ ↓
+Actual application data
+```
+
+Then inspect:
+
+```bash
+curl -i ...
+```
+
+And debug:
+
+```bash
+curl -v ...
+```
+
+---
+
+# 29. Useful cURL Cheat Sheet
+
+Put this at the end of the video:
+
+```bash
+# GET
+curl URL
+
+# POST
+curl -X POST URL
+
+# Headers
+curl -H "Header: value" URL
+
+# JSON body
+curl -X POST URL \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ali"}'
+
+# Bearer token
+curl URL \
+  -H "Authorization: Bearer TOKEN"
+
+# Response headers
+curl -i URL
+
+# Verbose debugging
+curl -v URL
+
+# Follow redirects
+curl -L URL
+
+# Save output
+curl -o file.json URL
+
+# File upload
+curl -F "file=@image.jpg" URL
+
+# Timeout
+curl --max-time 10 URL
+
+# Cookies
+curl -c cookies.txt URL
+curl -b cookies.txt URL
+```
+
+---
+
+# 30. Final Explanation
+
+End the lecture with:
+
+> So, what should you remember from this lecture?
+>
+> cURL is not simply a command for downloading webpages.
+>
+> For backend developers, it's a tool for directly interacting with HTTP servers.
+>
+> You can use it to:
+>
+> - send GET, POST, PUT, PATCH and DELETE requests,
+> - send JSON and form data,
+> - add headers,
+> - authenticate using tokens or API keys,
+> - upload files,
+> - work with cookies,
+> - inspect HTTP status codes,
+> - debug APIs,
+> - investigate redirects,
+> - test rate limiting,
+> - investigate networking and HTTPS,
+> - and verify whether your backend actually works independently of your frontend.
+>
+> If you're learning backend development, don't just memorize cURL commands. Understand what HTTP request each command is constructing.
+>
+> Once you understand that, cURL becomes much easier.
+
+### Recommended lecture structure
+
+```text
+cURL
+│
+├── 1. What is cURL?
+├── 2. cURL vs Browser
+├── 3. HTTP fundamentals
+├── 4. GET
+├── 5. Query parameters
+├── 6. POST
+├── 7. Headers
+├── 8. JSON body
+├── 9. Authentication
+│   ├── Bearer Token
+│   └── API Key
+├── 10. PUT / PATCH
+├── 11. DELETE
+├── 12. Status Codes
+├── 13. -i / -v
+├── 14. Redirects
+├── 15. Cookies
+├── 16. File Upload
+├── 17. Timeouts
+├── 18. Rate Limiting
+├── 19. HTTPS/TLS
+├── 20. FastAPI Testing
+├── 21. React ↔ API debugging
+└── 22. Real-world API example
+```
+
+This structure fits well into your broader **Backend → Networking → HTTP → API → Authentication → Security → Testing** learning path rather than treating cURL as an isolated command-line topic.
+
+---
+
+category: "api-development"
+
+title: "cURL"
+
+description: "A command-line tool used to send HTTP requests to APIs, websites, and servers."
+
+order: 10
+
+---
+
+### Basic Syntax
+
+```bash
+
+curl <URL>
+
+```
+
+Example:
+
+```bash
+
 curl https://api.github.com
+
 ```
 
 This sends a **GET** request.
@@ -28,7 +1159,9 @@ This sends a **GET** request.
 ## 1. GET Request
 
 ```bash
+
 curl https://jsonplaceholder.typicode.com/users
+
 ```
 
 Note: this link is a fake API for testing.
@@ -36,8 +1169,11 @@ Note: this link is a fake API for testing.
 ## How to use fake API
 
 1. Go to [JSON Placeholder](https://jsonplaceholder.typicode.com/)
+
 2. Click on "Get a User"
+
 3. Copy the URL
+
 4. Use the URL in the `curl` command
 
 ---
@@ -47,10 +1183,14 @@ Backend developers use this to test APIs.
 ---
 
 use in terminal:
+
 open terminal and type:
 
 ```bash
+
 curl https://jsonplaceholder.typicode.com/users
+
+
 
 ```
 
@@ -60,24 +1200,38 @@ output:
 [
   {
     "id": 1,
+
     "name": "Leanne Graham",
+
     "username": "Bret",
+
     "email": "Sincere@april.biz",
+
     "address": {
       "street": "Kulas Light",
+
       "suite": "Apt. 556",
+
       "city": "Gwenborough",
+
       "zipcode": "92998-3874",
+
       "geo": {
         "lat": "-37.3159",
+
         "lng": "81.1496"
       }
     },
+
     "phone": "1-770-736-8031 x56442",
+
     "website": "hildegard.org",
+
     "company": {
       "name": "Romaguera-Crona",
+
       "catchPhrase": "Multi-layered client-server neural-net",
+
       "bs": "harness real-time e-markets"
     }
   }
@@ -89,9 +1243,13 @@ output:
 ## 2. POST Request
 
 ```bash
+
 curl -X POST https://api.example.com/users \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Ali","email":"ali@example.com"}'
+
+-H "Content-Type: application/json" \
+
+-d '{"name":"Ali","email":"ali@example.com"}'
+
 ```
 
 This is a POST request to create a new user.
@@ -99,36 +1257,49 @@ This is a POST request to create a new user.
 details:
 
 -X: method (POST, GET, PUT, DELETE)
+
 what "x" really mean? it is a flag to the command to use the method. you can mean it as "eXecutable" or "eXtract". in this case, we are using "eXecutable" to use the method.
 
 we are telling the command to use the executable POST method. this is equivalent to:
 
 ```bash
+
 curl POST https://api.example.com/users
+
 ```
 
 -H: headers (Content-Type: application/json) with headers we are telling the command to use the header Content-Type: application/json. this is equivalent to
+
 what is application mean? it is a MIME type that tells the server what type of data we are sending. in this case, we are sending JSON data.
+
 MIME type is a standard way to describe the type of data we are sending. it is a standard way to d to describe the type of data data we being sent.
 
 ```bash
+
 curl -H "Content-Type: application/json" https://api.example.com/users
+
 ```
 
 what is content-type? it is a header that tells the server what type of data we are sending. in this case, we are sending JSON data.
 
 ```bash
+
 curl -d '{"name":"Ali","email":"ali@example.com"}' https://api.example.com/users
+
 ```
 
--d: data ({"name" :"Ali","email":"ali@example.com"}) with data we are telling the command to use the data {"name":"Ali","email":"ali@example.com"}. this is equivalent to:
+`-d: data ({"name":"Ali","email":"ali@example.com"})` with data we are telling the command to use the data `{"name":"Ali","email":"ali@example.com"}`. this is equivalent to:
 
 Equivalent FastAPI endpoint:
 
 ```python
+
 @app.post("/users")
+
 def create_user(user: User):
-    return user
+
+return user
+
 ```
 
 ---
@@ -136,9 +1307,13 @@ def create_user(user: User):
 ## 3. PUT Request
 
 ```bash
+
 curl -X PUT https://api.example.com/users/1 \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Updated Name"}'
+
+-H "Content-Type: application/json" \
+
+-d '{"name":"Updated Name"}'
+
 ```
 
 ---
@@ -146,7 +1321,9 @@ curl -X PUT https://api.example.com/users/1 \
 ## 4. DELETE Request
 
 ```bash
+
 curl -X DELETE https://api.example.com/users/1
+
 ```
 
 ---
@@ -156,14 +1333,19 @@ curl -X DELETE https://api.example.com/users/1
 Very common in FastAPI.
 
 ```bash
+
 curl http://localhost:8000/api/v1/me \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+
+-H "Authorization: Bearer YOUR_ACCESS_TOKEN"
+
 ```
 
 Equivalent browser request:
 
 ```http
+
 Authorization: Bearer eyJhbGc...
+
 ```
 
 ---
@@ -173,9 +1355,13 @@ Authorization: Bearer eyJhbGc...
 For OAuth2PasswordBearer:
 
 ```bash
+
 curl -X POST http://localhost:8000/api/v1/auth/token \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "username=test@example.com&password=secret123"
+
+-H "Content-Type: application/x-www-form-urlencoded" \
+
+-d "username=test@example.com&password=secret123"
+
 ```
 
 ---
@@ -183,16 +1369,23 @@ curl -X POST http://localhost:8000/api/v1/auth/token \
 ## 7. Upload File
 
 ```bash
+
 curl -X POST http://localhost:8000/upload \
-  -F "file=@document.pdf"
+
+-F "file=@document.pdf"
+
 ```
 
 FastAPI:
 
 ```python
+
 @app.post("/upload")
+
 async def upload(file: UploadFile):
-    pass
+
+pass
+
 ```
 
 ---
@@ -200,7 +1393,9 @@ async def upload(file: UploadFile):
 ## 8. Pretty Print JSON
 
 ```bash
+
 curl http://localhost:8000/users | jq
+
 ```
 
 `jq` formats JSON nicely.
@@ -210,15 +1405,21 @@ curl http://localhost:8000/users | jq
 ## 9. Show Response Headers
 
 ```bash
+
 curl -I https://google.com
+
 ```
 
 Output:
 
 ```http
+
 HTTP/2 200
+
 content-type: text/html
+
 server: gws
+
 ```
 
 Useful for debugging caching, CORS, redirects, etc.
@@ -228,7 +1429,9 @@ Useful for debugging caching, CORS, redirects, etc.
 ## 10. Follow Redirects
 
 ```bash
+
 curl -L https://google.com
+
 ```
 
 Without `-L`, curl may stop at a redirect response.
@@ -240,32 +1443,55 @@ Without `-L`, curl may stop at a redirect response.
 When building a FastAPI project:
 
 ```bash
+
 # Login
+
 curl -X POST http://localhost:8000/api/v1/auth/token \
-  -d "username=admin@example.com&password=123456"
+
+-d "username=admin@example.com&password=123456"
+
+
 
 # Copy access token
 
+
+
 # Access protected route
+
 curl http://localhost:8000/api/v1/me \
-  -H "Authorization: Bearer TOKEN"
+
+-H "Authorization: Bearer TOKEN"
+
+
 
 # Create resource
+
 curl -X POST http://localhost:8000/api/v1/schools \
-  -H "Authorization: Bearer TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"ABC School"}'
+
+-H "Authorization: Bearer TOKEN" \
+
+-H "Content-Type: application/json" \
+
+-d '{"name":"ABC School"}'
+
 ```
 
 As a backend engineer, you'll use `curl` constantly for:
 
 - Testing APIs
+
 - Debugging authentication
+
 - Uploading files
+
 - Checking headers
+
 - Verifying deployments
+
 - Testing rate limits
+
 - Verifying Nginx reverse proxy behavior
+
 - Checking production endpoints without a browser
 
 For your FastAPI practice project, getting comfortable with `curl`, `jq`, and browser DevTools Network tab is one of the most valuable skills you can develop.

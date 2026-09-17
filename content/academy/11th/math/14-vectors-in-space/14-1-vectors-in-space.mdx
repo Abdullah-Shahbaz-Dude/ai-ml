@@ -1,0 +1,69 @@
+---
+title: "14.1 Vectors in Space"
+description: "3D coordinates, vector operations, magnitude, unit vectors, distance, and direction cosines."
+order: 1
+---
+
+## Introduction
+
+This unit extends vectors to $\mathbb{R}^3$: the rectangular coordinate system, addition and scalar multiplication, then the **dot product** and **cross product**, with applications to area, work, and volume.
+
+## 14.1 Vectors (Recall)
+
+- **Scalar:** magnitude only (mass, time, speed, work, …).
+- **Vector:** magnitude and direction (displacement, velocity, force, …), drawn as $\overrightarrow{AB}$.
+
+In $\mathbb{R}^2$: $\underline{u} = [x,y]$; $\underline{u}+\underline{v} = [x_1+x_2, y_1+y_2]$; $a\underline{u} = [ax, ay]$. Equal vectors have equal components. Parallel vectors are nonzero scalar multiples of each other. Magnitude: $|\underline{u}| = \sqrt{x^2+y^2}$.
+
+### 14.1.1–14.1.3 Coordinates and Operations in Space
+
+Three mutually orthogonal axes meet at the origin (right-hand rule: $+x$ toward reader, $+y$ right, $+z$ up). A point is $P(a,b,c)$.
+
+$\mathbb{R}^3 = \{(x,y,z): x,y,z \in \mathbb{R}\}$. Position vector $\underline{u} = \overrightarrow{OP} = [x,y,z]$.
+
+- Addition: $[x,y,z] + [x',y',z'] = [x+x', y+y', z+z']$
+- Scalar: $a[x,y,z] = [ax, ay, az]$
+- $-\underline{u} = [-x,-y,-z]$; $\underline{v}-\underline{w} = \underline{v}+(-\underline{w})$; $\underline{o} = [0,0,0]$
+- Equality: components match
+
+### 14.1.4–14.1.5 Magnitude and Components
+
+$$
+|\underline{u}| = \sqrt{x^2 + y^2 + z^2}
+$$
+
+Unit vectors: $\underline{i}=[1,0,0]$, $\underline{j}=[0,1,0]$, $\underline{k}=[0,0,1]$. Then
+$\underline{u} = x\underline{i} + y\underline{j} + z\underline{k}$.
+
+Unit vector in direction of $\underline{u}$: $\hat{\underline{u}} = \dfrac{\underline{u}}{|\underline{u}|}$.
+
+#### Examples 1–3
+
+For $\underline{u}=[1,-2,3]$, $\underline{v}=[2,1,3]$, $\underline{w}=[-1,4,0]$: $\underline{v}+\underline{w}=[1,5,3]$; $|\underline{u}|=\sqrt{14}$; etc.
+
+$\hat{\underline{u}}$ for $2\underline{i}+5\underline{j}-\underline{k}$ is $\dfrac{1}{\sqrt{30}}(2\underline{i}+5\underline{j}-\underline{k})$.
+
+$2\underline{u}=\underline{v}$ and $-3\underline{u}=\underline{w}$ $\Rightarrow$ $\underline{u},\underline{v},\underline{w}$ parallel.
+
+### 14.1.6 Properties
+
+Commutative and associative addition; $\underline{u}+\underline{o}=\underline{u}$; $\underline{u}+(-\underline{u})=\underline{o}$; distributive laws for scalars.
+
+### 14.1.7 Distance
+
+$$
+|\overrightarrow{P_1P_2}| = \sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}
+$$
+
+#### Example 4
+
+Displacement between $(2,4,7)$ and $(6,1,3)$: $\sqrt{41} \approx 6.40$ m.
+
+### 14.1.8 Direction Angles and Cosines
+
+Angles $\alpha,\beta,\gamma$ between $\underline{r}=x\underline{i}+y\underline{j}+z\underline{k}$ and $\underline{i},\underline{j},\underline{k}$:
+
+$$
+\cos\alpha = \dfrac{x}{r},\quad \cos\beta = \dfrac{y}{r},\quad \cos\gamma = \dfrac{z}{r},\quad
+\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1
+$$

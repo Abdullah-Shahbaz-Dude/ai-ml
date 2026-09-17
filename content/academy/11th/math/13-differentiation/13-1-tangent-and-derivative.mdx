@@ -1,0 +1,57 @@
+---
+title: "13.1 Tangent and the Derivative"
+description: "Tangent as limit of secants; derivative as difference quotient; instantaneous velocity."
+order: 1
+---
+
+## Introduction
+
+Newton and Leibniz developed differential calculus to study instantaneous rates of change. The derivative links the slope of a tangent to instantaneous velocity and other rates.
+
+## 13.1 Tangent to a Curve
+
+For $y = f(x)$, the secant through $P(x,f(x))$ and $Q(x+\delta x, f(x+\delta x))$ has slope
+
+$$
+m_{\mathrm{sec}} = \dfrac{f(x+\delta x) - f(x)}{\delta x}
+$$
+
+As $\delta x \to 0$, $Q \to P$ and the secant becomes the **tangent**:
+
+$$
+m_{\mathrm{tan}} = \lim_{\delta x \to 0} \dfrac{f(x+\delta x) - f(x)}{\delta x}
+$$
+
+#### Example 1
+
+For $f(x) = x^2 - 2$ at $P(-1,-1)$: $m_{\mathrm{tan}} = -2$; tangent $y = -2x - 3$.
+
+## 13.2 Derivative as Limit of a Difference Quotient
+
+The **average rate of change** on $[x, x_1]$ is $\dfrac{f(x_1)-f(x)}{x_1-x}$.
+
+The **derivative** (instantaneous rate of change) is
+
+$$
+f'(x) = \lim_{\delta x \to 0} \dfrac{f(x+\delta x) - f(x)}{\delta x}
+$$
+
+when the limit exists. Then $f$ is **differentiable** at $x$; finding $f'$ is **differentiation**.
+
+### 13.2.1 Instantaneous Velocity
+
+If position is $s(t)$, average velocity on $[t,t_1]$ is $\dfrac{s(t_1)-s(t)}{t_1-t}$. Instantaneous velocity:
+
+$$
+v_{\mathrm{inst}} = \lim_{\delta t \to 0} \dfrac{s(t+\delta t) - s(t)}{\delta t} = s'(t)
+$$
+
+For $s(t) = t^2 + t$, averages from $t = 3$ approach $7$ m/s — the instantaneous velocity at $t = 3$.
+
+#### Example 2
+
+$s(t) = 4t^2 + 2t + 1$:
+
+**(a)** Average velocity on $[2,5]$: $30$ mi/h.
+
+**(b)** Instantaneous velocity at $t = 3$: $26$ mi/h.

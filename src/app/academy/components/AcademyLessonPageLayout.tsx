@@ -369,7 +369,7 @@ export default function AcademyLessonPageLayout({
 
   return (
     <div className="flex min-h-full bg-[#f7f9fb]">
-      <aside className="fixed left-0 top-0 z-[60] hidden h-screen w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex">
+      <aside className="fixed left-0 top-[var(--academy-header-h,0px)] z-40 hidden h-[calc(100vh-var(--academy-header-h,0px))] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex">
         <div className="mb-6 px-6">
           <div className="mb-2 flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
@@ -670,7 +670,7 @@ export default function AcademyLessonPageLayout({
         </div>
       </main>
 
-      <aside className="hidden xl:block w-64 fixed right-0 top-10 z-40 h-[calc(100vh-2.5rem)] bg-[#f7f9fb] px-6 pt-4">
+      <aside className="hidden xl:block w-64 fixed right-0 top-[var(--academy-header-h,2.5rem)] z-40 h-[calc(100vh-var(--academy-header-h,2.5rem))] bg-[#f7f9fb] px-6 pt-4">
         <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-6">
           On this page
         </h5>

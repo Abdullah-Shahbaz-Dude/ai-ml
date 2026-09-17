@@ -1,0 +1,65 @@
+---
+title: "4.9 Homogeneous Systems"
+description: "Homogeneous linear systems, trivial and non-trivial solutions, Gaussian elimination."
+order: 8
+---
+
+## 4.9 System of Homogeneous Linear Equations
+
+The system
+$$
+\begin{align*}
+a_{11}x_1 + a_{12}x_2 + a_{13}x_3 &= 0 \\
+a_{21}x_1 + a_{22}x_2 + a_{23}x_3 &= 0 \\
+a_{31}x_1 + a_{32}x_2 + a_{33}x_3 &= 0
+\end{align*}
+$$
+always has the solution $(0,0,0)$, so it is always consistent.
+
+- **Trivial solution:** $(0,0,0)$
+- **Non-trivial solution:** any other solution
+
+### 4.9.1 Gaussian Elimination
+
+Row-reduce the augmented matrix to echelon form, then use back-substitution.
+
+#### Example 14
+
+Solve by Gaussian elimination:
+$$
+\begin{align*}
+x + 2y + z &= 0 \\
+2x + 3y + 4z &= 0 \\
+4x + 3y + 2z &= 0
+\end{align*}
+$$
+
+**Solution**
+
+Echelon form has rank $3$ equal to the number of variables. Back-substitution gives $x = y = z = 0$: only the trivial solution.
+
+#### Example 15
+
+Solve
+$$
+\begin{align*}
+x_1 + x_2 + x_3 &= 0 \\
+x_1 - x_2 + 3x_3 &= 0 \\
+x_1 + 3x_2 - x_3 &= 0
+\end{align*}
+$$
+
+**Solution**
+
+Echelon form has a zero row; rank $<$ number of variables. With free $x_3 = t$:
+
+$$
+x_1 = -2t,\quad x_2 = t,\quad x_3 = t
+$$
+
+Infinitely many non-trivial solutions.
+
+**Rules:**
+
+1. Only trivial solution if $\operatorname{rank}(A) =$ number of variables.
+2. Non-trivial solutions if $\operatorname{rank}(A) <$ number of variables.

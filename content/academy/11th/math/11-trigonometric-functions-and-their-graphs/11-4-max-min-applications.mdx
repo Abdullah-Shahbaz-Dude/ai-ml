@@ -1,0 +1,59 @@
+---
+title: "11.5 Maximum, Minimum and Applications"
+description: "Extrema of sinusoidal functions, Ferris-wheel and tide models, and heights/distances."
+order: 4
+---
+
+## 11.5 Maximum and Minimum Values
+
+For $f(\theta) = a + b\sin(c\theta + d)$ or $a + b\cos(c\theta + d)$:
+
+- Vertical shift: $a$
+- Amplitude: $|b|$
+- Period: $\dfrac{2\pi}{|c|}$
+- Phase shift from $d$
+
+Since $|\sin| \le 1$ and $|\cos| \le 1$:
+
+$$
+M = a + |b| \quad\text{(maximum)},\qquad
+m = a - |b| \quad\text{(minimum)}
+$$
+
+Also: amplitude $= \dfrac{M - m}{2}$.
+
+For a reciprocal $1/g(\theta)$ (when $g$ keeps constant sign), max of $1/g$ is $1/m$ and min is $1/M$.
+
+#### Example 2
+
+**(i)** $2 + 3\sin x$: $M = 5$, $m = -1$.
+
+**(ii)** $5 - 2\cos 3x$: $M = 7$, $m = 3$.
+
+**(iii)** $\dfrac{1}{5-2\cos 3x}$: max $\dfrac{1}{3}$, min $\dfrac{1}{7}$.
+
+### 11.5.1 Real-World Applications
+
+#### Example 3 (Ferris wheel)
+
+Radius $45$ ft, lowest point $5$ ft above ground, period $60$ s. Model from the bottom:
+
+$$
+h(t) = -45\cos\Bigl(\dfrac{\pi}{30}t\Bigr) + 50
+$$
+
+At $t = 40$: $h(40) = 72.5$ ft.
+
+#### Example 4 (Tides)
+
+$L(t) = 8 + 4\sin\bigl(\dfrac{\pi}{6}t\bigr)$.
+
+**(a)** $L(3) = 12$ ft. **(b)** Minimum level $= 4$ ft.
+
+#### Example 5 (Heights and distances)
+
+From $100$ m above a lake, elevation of a peak is $15^\circ$ and depression of its image is $30^\circ$. Height of the peak $\approx 273$ m
+
+$$
+h = 100\cdot\dfrac{\tan 30^\circ + \tan 15^\circ}{\tan 30^\circ - \tan 15^\circ}
+$$

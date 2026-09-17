@@ -1,0 +1,175 @@
+---
+title: "1.1 Complex Numbers"
+description: "Introduction to complex numbers, conjugates, operations, ordered pairs, Argand diagram, and modulus."
+order: 1
+---
+
+## Introduction
+
+Complex numbers are an extension of the real numbers designed to solve equations that have no solutions within the realm of real numbers. The history of mathematics shows that man has been developing and enlarging his concept of number according to the saying that "Necessity is the mother of invention". In the remote past they started with the set of counting numbers and invented, by stages, the negative numbers, rational numbers, irrational numbers etc.
+
+Since the square of a positive as well as a negative number is a positive number, the square root of a negative number does not exist in the realm of real numbers. Therefore, square roots of negative numbers were given no attention for centuries. However, properties of numbers involving square roots of negative numbers have been discussed in detail and such numbers have been found useful in many branches of pure, applied, financial and computational mathematics.
+
+## 1.1 Complex Numbers
+
+The numbers of the form $z = a + ib$, where $a, b \in \mathbb{R}$ and $i = \sqrt{-1}$, are called **complex numbers**. For example, $3 + 4i$, $2 - \dfrac{5}{7}i$, $-7 - 2i$ etc. are complex numbers and the set of all complex numbers is denoted by $\mathbb{C}$.
+
+### 1.1.1 Recognition of Real and Imaginary Parts
+
+Consider the equation:
+
+$$
+x^2 + 1 = 0 \implies x^2 = -1 \implies x = \pm\sqrt{-1}
+$$
+
+$\sqrt{-1}$ does not belong to the set of real numbers. We therefore call it an **imaginary number** and denote it by $i$ (read as iota).
+
+In the complex number $z = a + ib$, $a$ is called the **real part** and $b$ is called the **imaginary part**. These are denoted by $\operatorname{Re} z$ and $\operatorname{Im} z$. For example, if $z = 3 + 4i$, then $\operatorname{Re} z = 3$ and $\operatorname{Im} z = 4$.
+
+The product of a non-zero real number and $i$ is also an imaginary number. For example, $2i$, $-3i$, $\sqrt{5}\,i$, $-\dfrac{11}{2}i$ are all imaginary numbers.
+
+> **Note.** Every real number is a complex number with $0$ as its imaginary part.
+
+### Conjugate of Complex Numbers
+
+Let $z = a + ib$ be a complex number. Then $a - ib$ is called the **complex conjugate** of $a + ib$. It is denoted by $\bar{z}$.
+
+Thus $5 - 4i$ is the complex conjugate of $5 + 4i$, and $-2 - 3i$ is the complex conjugate of $-2 + 3i$.
+
+> **Note.** A real number is self-conjugate.
+
+### 1.1.2 Operations on Complex Numbers
+
+With a view to develop the algebra of complex numbers, we state a few definitions. The symbols $a, b, c, d, k$, where used, represent real numbers.
+
+1. **Addition:** $(a + ib) + (c + id) = (a + c) + i(b + d)$
+2. **Scalar multiplication:** $k(a + ib) = ka + ikb$
+3. **Subtraction:**
+   $$
+   (a + ib) - (c + id) = (a + ib) + [-(c + id)] = (a - c) + i(b - d)
+   $$
+4. **Multiplication:**
+   $$
+   (a + ib)(c + id) = ac + iad + ibc + i^2 bd = (ac - bd) + i(ad + bc)
+   $$
+
+### 1.1.3 Complex Numbers as Ordered Pairs of Real Numbers
+
+We can define complex numbers also by using ordered pairs.
+
+Let $\mathbb{C}$ be the set of ordered pairs belonging to $\mathbb{R} \times \mathbb{R}$ which are subject to the following properties:
+
+1. $(a, b) = (c, d) \Leftrightarrow a = c \land b = d$
+2. $(a, b) + (c, d) = (a + c, b + d)$
+3. $(a, b)(c, d) = (ac - bd, ad + bc)$
+4. If $k$ is any real number, then $k(a, b) = (ka, kb)$
+
+Then $\mathbb{C}$ is called the set of complex numbers. It is easy to see that
+
+$$
+(a, b) - (c, d) = (a - c, b - d)
+$$
+
+Properties (1), (2) and (3) respectively define equality, sum and product of two complex numbers. Property (4) defines the product of a real number and a complex number.
+
+#### Example 1
+
+Find the sum, difference and product of the complex numbers $(8, 9)$ and $(5, -6)$.
+
+**Solution**
+
+$$
+\begin{align*}
+\text{Sum} &= (8 + 5,\ 9 + (-6)) = (13, 3) \\
+\text{Difference} &= (8 - 5,\ 9 - (-6)) = (3, 15) \\
+\text{Product} &= (8\cdot 5 - 9\cdot(-6),\ 8\cdot(-6) + 9\cdot 5) \\
+&= (40 + 54,\ -48 + 45) = (94, -3)
+\end{align*}
+$$
+
+### 1.1.4 Properties of the Fundamental Operations on Complex Numbers
+
+It can be verified that the set $\mathbb{C}$ satisfies all the field axioms i.e., it possesses the properties of real numbers.
+
+1. The additive identity in $\mathbb{C}$ is $(0, 0)$.
+2. Every complex number $(a, b)$ has the additive inverse $(-a, -b)$, i.e.
+   $(a, b) + (-a, -b) = (0, 0)$.
+3. The multiplicative identity is $(1, 0)$, i.e.
+   $$
+   (a, b)(1, 0) = (a\cdot 1 - b\cdot 0,\ b\cdot 1 + a\cdot 0) = (a, b)
+   $$
+4. Every non-zero complex number (i.e., not equal to $(0,0)$) has a multiplicative inverse.
+   The multiplicative inverse of $(a, b)$ is
+   $$
+   \left(\dfrac{a}{a^2 + b^2},\ \dfrac{-b}{a^2 + b^2}\right)
+   $$
+   because
+   $$
+   (a, b)\left(\dfrac{a}{a^2 + b^2},\ \dfrac{-b}{a^2 + b^2}\right) = (1, 0)
+   $$
+5. $(a, b)\big[(c, d) \pm (e, f)\big] = (a, b)(c, d) \pm (a, b)(e, f)$
+
+> **Note.** The set $\mathbb{C}$ of complex numbers does **not** satisfy the order axioms. There is no sense in saying that one complex number is greater or less than another.
+
+#### Example 2
+
+If $z_1 = (4, 2)$ and $z_2 = (3, -1)$, then find $\dfrac{z_1}{z_2}$.
+
+**Solution**
+
+$$
+\dfrac{z_1}{z_2} = \dfrac{(4, 2)}{(3, -1)} = \dfrac{4 + 2i}{3 - i}
+$$
+
+Multiply numerator and denominator by the conjugate of $3 - i$:
+
+$$
+\begin{align*}
+\dfrac{z_1}{z_2}
+&= \dfrac{4 + 2i}{3 - i} \cdot \dfrac{3 + i}{3 + i}
+= \dfrac{12 + 4i + 6i + 2i^2}{9 - i^2}
+= \dfrac{12 + 10i - 2}{9 - (-1)}
+= \dfrac{10 + 10i}{10}
+= 1 + i
+\end{align*}
+$$
+
+Thus $\dfrac{z_1}{z_2} = 1 + i$.
+
+### 1.1.5 Argand Diagram
+
+Every complex number is represented by one and only one point of the coordinate plane, and every point of the plane represents one and only one complex number. The components of the complex number are the coordinates of the point representing it.
+
+In this representation the $x$-axis is called the **real axis** and the $y$-axis is called the **imaginary axis**. The coordinate plane itself is called the **complex plane** or $z$-plane. The figure representing one or more complex numbers on the complex plane is called an **Argand diagram**.
+
+Points on the $x$-axis represent real numbers, whereas points on the $y$-axis represent imaginary numbers. In an Argand diagram, the complex number $x + iy$ is uniquely represented by the ordered pair $(x, y)$.
+
+For example, $3 + 2i$, $-2 + 2i$, $-3 - 2i$ and $2 - 2i$ correspond to $(3, 2)$, $(-2, 2)$, $(-3, -2)$ and $(2, -2)$ respectively.
+
+### Modulus of a Complex Number
+
+The real number $\sqrt{x^2 + y^2}$ is called the **modulus** of the complex number $x + iy$ and is denoted by $|x + iy|$. Geometrically, the modulus is the distance from the origin to the point representing the number.
+
+#### Example 3
+
+If $z = \dfrac{(1 + 2i)^2}{2 - i}$, then evaluate $|\bar{z}|$.
+
+**Solution**
+
+$$
+\begin{align*}
+z
+&= \dfrac{(1 + 2i)^2}{2 - i}
+= \dfrac{1 + 4i + 4i^2}{2 - i}
+= \dfrac{-3 + 4i}{2 - i} \cdot \dfrac{2 + i}{2 + i}
+= \dfrac{-6 - 3i + 8i + 4i^2}{4 - i^2}
+= \dfrac{-6 + 5i - 4}{4 - (-1)}
+= \dfrac{-10 + 5i}{5}
+\end{align*}
+$$
+
+So $z = -2 + i$, and $\bar{z} = -2 - i$.
+
+$$
+|\bar{z}| = |-2 - i| = \sqrt{(-2)^2 + (-1)^2} = \sqrt{5}
+$$

@@ -1,21 +1,45 @@
 ---
-title: "Counting Basics"
-description: "Basic counting principle as a foundation for permutations and combinations."
+title: "7.1 Fundamental Counting"
+description: "Fundamental principle of counting and factorial notation."
 order: 1
 ---
 
-## 7.1 Fundamental counting principle
+## Introduction
 
-If a task can be done in `m` ways and another task can be done in `n` ways, then doing both (in order) can be done in:
+Permutations and combinations count arrangements and selections. They appear in probability, biology (DNA sequences), computer science (passwords), and encryption.
 
-```text
-m × n ways
-```
+**History.** Cauchy is often called the father of permutations; Pascal and Fermat developed combinations; Pascal and Leibniz founded modern combinatorics.
 
-## 7.2 Quick example
+## 7.1 Fundamental Principle of Counting
 
-Choosing an outfit:
+If event $A$ can occur in $m$ ways and event $B$ in $n$ ways, then both can occur (one after another) in $m \times n$ ways.
 
-```text
-3 shirts and 2 pants => 3 × 2 = 6 outfits
-```
+**Proof sketch.** If $A = \{a_1,\ldots,a_m\}$ and $B = \{b_1,\ldots,b_n\}$, then pairs $(a_i,b_j)$ form $A \times B$ with $mn$ elements.
+
+For three events with $m$, $n$, $k$ ways: total $= m \cdot n \cdot k$.
+
+**Example.** $4$ materials and $3$ shapes $\Rightarrow$ $4 \times 3 = 12$ table choices.
+
+### Factorial
+
+$$
+n! =
+\begin{cases}
+1 & \text{if } n = 0 \\
+n(n-1)\cdots 2 \cdot 1 & \text{if } n \ge 1
+\end{cases}
+$$
+
+Also $n! = n(n-1)!$ for $n \ge 1$. (Notation introduced by Christian Kramp, 1808.)
+
+#### Example 1
+
+$\dfrac{8!}{6!} = 8 \cdot 7 = 56$.
+
+#### Example 2
+
+$8 \cdot 7 \cdot 6 \cdot 5 = \dfrac{8!}{4!}$.
+
+#### Example 3
+
+$\dfrac{9!}{6!\,3!} = 84$.

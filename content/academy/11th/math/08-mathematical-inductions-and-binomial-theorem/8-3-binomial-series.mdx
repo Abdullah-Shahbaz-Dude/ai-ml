@@ -1,0 +1,43 @@
+---
+title: "8.3 Binomial Series"
+description: "Binomial expansion for negative or fractional index when |x| < 1."
+order: 3
+---
+
+## 8.3 Binomial Theorem (Negative or Fractional Index)
+
+For $|x| < 1$ and $n$ not necessarily a positive integer:
+
+$$
+(1+x)^n = 1 + nx + \dfrac{n(n-1)}{2!}x^2 + \cdots
++ \dfrac{n(n-1)\cdots(n-r+1)}{r!}x^r + \cdots
+$$
+
+General term: $T_{r+1} = \dfrac{n(n-1)\cdots(n-r+1)}{r!}x^r$.
+
+#### Example 18
+
+For $(1+x)^{-3}$: $T_{r+1} = (-1)^r \dfrac{(r+1)(r+2)}{2}x^r$.
+
+**Particular cases:**
+
+$$
+\begin{align*}
+(1+x)^{-1} &= 1 - x + x^2 - x^3 + \cdots \\
+(1+x)^{-2} &= 1 - 2x + 3x^2 - 4x^3 + \cdots \\
+(1-x)^{-1} &= 1 + x + x^2 + x^3 + \cdots \\
+(1-x)^{-2} &= 1 + 2x + 3x^2 + \cdots
+\end{align*}
+$$
+
+#### Example 19
+
+Coefficient of $x^n$ in $\dfrac{1-x}{(1+x)^2}$ is $(-1)^n(2n+1)$.
+
+#### Example 20
+
+For small $x$ (neglect $x^3+$): $\sqrt{\dfrac{1-x}{1+x}} \approx 1 - x + \dfrac{1}{2}x^2$.
+
+#### Example 21
+
+Given series for $y$, show $5y^2 + 10y - 4 = 0$ by matching $(1+x)^n$ with $n = -\dfrac{1}{2}$, $x = -\dfrac{4}{9}$.

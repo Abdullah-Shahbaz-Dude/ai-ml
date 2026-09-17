@@ -1,18 +1,59 @@
 ---
-title: "Introduction to Matrices"
-description: "Matrix definition, order, and basic examples."
+title: "4.1 Introduction to Matrices"
+description: "Matrix definition, order, types, equality, and transpose."
 order: 1
 ---
 
-## 4.1 Matrix and its order
+## Introduction
 
-A **matrix** is a rectangular array of numbers.
+This unit introduces matrices and determinants: operations with real and complex entries, evaluating $3 \times 3$ determinants, row operations for inverse and rank, and solving homogeneous and non-homogeneous linear systems by inversion, Cramer's rule and Gaussian elimination. Applications include graphic design, cryptography and geometric transformations.
 
-Example:
+## 4.1 Matrix
 
-```text
-A = [ 1  2  3
-      0 -1  4 ]
-```
+While solving linear systems, a compact notation was introduced. The word **matrix** was first used by James Sylvester (1814–1897). Arthur Cayley (1821–1895) developed the theory. Determinants were used earlier by Chinese and Japanese mathematicians; Seki Kowa and Leibniz are credited with their invention, and Cramer used them to solve linear systems.
 
-This matrix has **2 rows** and **3 columns**, so its order is `2 × 3`.
+A rectangular array of numbers enclosed by brackets is a matrix, for example
+
+$$
+\begin{bmatrix} 2 & -1 & 3 \\ -5 & 4 & 7 \end{bmatrix}
+\quad\text{or}\quad
+\begin{bmatrix} 2 & 3 & 0 \\ 1 & -1 & 4 \\ 3 & 2 & 6 \\ 4 & 1 & -1 \end{bmatrix}
+$$
+
+Horizontal lines are **rows**; vertical lines are **columns**. The numbers are **entries** (or elements).
+
+An $m \times n$ matrix has $m$ rows and $n$ columns:
+
+$$
+A = [a_{ij}]_{m \times n} =
+\begin{bmatrix}
+a_{11} & a_{12} & \dots & a_{1n} \\
+a_{21} & a_{22} & \dots & a_{2n} \\
+\vdots & \vdots & & \vdots \\
+a_{m1} & a_{m2} & \dots & a_{mn}
+\end{bmatrix}
+$$
+
+The entry $a_{ij}$ lies in the $i$th row and $j$th column. Elements are taken from $\mathbb{R}$ or $\mathbb{C}$.
+
+> **Note.** $A$ is a **real matrix** if all entries are real.
+
+**Row matrix (row vector):** $1 \times n$ matrix, e.g. $[1\ -1\ 3\ 4]$.
+
+**Column matrix (column vector):** $m \times 1$ matrix, e.g. $\begin{bmatrix} 2 \\ -1 \\ 3 \end{bmatrix}$.
+
+**Rectangular matrix:** $m \neq n$.
+
+**Square matrix:** $m = n$. The entries $a_{11}, a_{22}, \ldots, a_{nn}$ form the **principal (main) diagonal**; $a_{1n}, a_{2,n-1}, \ldots, a_{n1}$ form the **secondary diagonal**.
+
+**Diagonal matrix:** square matrix with $a_{ij} = 0$ for $i \neq j$, and not all diagonal entries zero.
+
+**Scalar matrix:** diagonal matrix with all diagonal entries equal to the same non-zero scalar $k$.
+
+**Unit (identity) matrix** $I_n$: diagonal entries $1$, off-diagonal $0$.
+
+**Null (zero) matrix** $O$: every entry is $0$.
+
+**Equal matrices:** same order and $a_{ij} = b_{ij}$ for all $i, j$.
+
+**Transpose:** if $A$ is $m \times n$, then $A^t$ is the $n \times m$ matrix with $(A^t)_{ij} = a_{ji}$.

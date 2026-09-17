@@ -15,7 +15,7 @@ export default function CodeBlock({ code, language, title }: Props) {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1200);
+      window.setTimeout(() => setCopied(false), 1600);
     } catch {
       // ignore
     }
@@ -24,25 +24,39 @@ export default function CodeBlock({ code, language, title }: Props) {
   const label = title ?? (language ? language.toUpperCase() : "CODE");
 
   return (
-    <div className="not-prose my-8 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
-      <div className="flex items-center justify-between gap-4 border-b border-slate-200 bg-transparent px-4 py-2">
-        <div className="min-w-0 truncate font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500">
-          {label}
+    <div className="not-prose group my-8 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md">
+      <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/80 px-4 py-2.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex shrink-0 gap-1.5">
+            <span className="h-3 w-3 rounded-full bg-red-400/80" />
+            <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+            <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
+          </div>
+          <div className="h-4 w-px shrink-0 bg-slate-200" />
+          <span className="truncate font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500">
+            {label}
+          </span>
         </div>
+
         <button
           type="button"
           onClick={onCopy}
-          className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:bg-slate-50"
           aria-label="Copy code"
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[11px] font-semibold transition-all ${
+            copied
+              ? "border-emerald-200 bg-emerald-50 text-emerald-600"
+              : "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700"
+          }`}
         >
-          <span className="material-symbols-outlined text-[16px]">
-            content_copy
+          <span className="material-symbols-outlined !text-[14px] leading-none">
+            {copied ? "check" : "content_copy"}
           </span>
-          <span>{copied ? "Copied" : "Copy"}</span>
+          <span>{copied ? "Copied!" : "Copy"}</span>
         </button>
       </div>
-      <pre className="!m-0 !rounded-none !border-0 !bg-transparent !shadow-none overflow-x-auto px-5 py-4 font-mono text-[13px] leading-relaxed text-slate-900">
-        <code className="!bg-transparent p-0">{code}</code>
+
+      <pre className="!m-0 !rounded-none !border-0 !bg-transparent !p-4 !shadow-none overflow-x-auto font-mono text-[13px] leading-relaxed text-slate-800">
+        <code className="!border-0 !bg-transparent !p-0">{code}</code>
       </pre>
     </div>
   );

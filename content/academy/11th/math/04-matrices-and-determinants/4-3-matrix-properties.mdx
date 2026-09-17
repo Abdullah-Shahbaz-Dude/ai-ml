@@ -1,0 +1,40 @@
+---
+title: "4.3 Matrix Properties"
+description: "Properties of matrix addition, scalar multiplication, and multiplication."
+order: 3
+---
+
+## 4.3 Properties of Matrix Operations
+
+If $A$, $B$, $C$ are conformable for the indicated operations and $c$, $d$ are scalars:
+
+1. $A + B = B + A$ (commutative addition)
+2. $(A + B) + C = A + (B + C)$ (associative addition)
+3. $(cd)A = c(dA)$
+4. $A + O = O + A = A$ (additive identity)
+5. $IA = AI = A$ (multiplicative identity)
+6. $c(A + B) = cA + cB$ and $(c + d)A = cA + dA$
+7. $A(BC) = (AB)C$ (associative multiplication)
+8. $A(B + C) = AB + AC$ (left distributive)
+9. $(A + B)C = AC + BC$ (right distributive)
+10. $c(AB) = (cA)B = A(cB)$
+
+#### Example 3
+
+Find $AB$ and $BA$ if
+$$
+A = \begin{bmatrix} 2 & 0 & 1 \\ 1 & 4 & 2 \\ 3 & 0 & 6 \end{bmatrix},\quad
+B = \begin{bmatrix} 1 & -1 & 0 \\ 2 & 3 & -1 \\ 1 & -2 & 3 \end{bmatrix}.
+$$
+
+**Solution**
+
+$$
+AB =
+\begin{bmatrix} 3 & -4 & 3 \\ 11 & 7 & 2 \\ 9 & -15 & 18 \end{bmatrix},
+\quad
+BA =
+\begin{bmatrix} 1 & -4 & -1 \\ 4 & 12 & 2 \\ 9 & -8 & 15 \end{bmatrix}
+$$
+
+Thus $AB \neq BA$. Matrix multiplication is not commutative in general.

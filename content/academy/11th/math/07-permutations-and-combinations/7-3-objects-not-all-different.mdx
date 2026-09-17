@@ -1,0 +1,47 @@
+---
+title: "7.3 Objects Not All Different"
+description: "Permutations with repeated objects and circular permutations."
+order: 3
+---
+
+## 7.3 Permutation of Objects Not All Different
+
+If among $n$ objects there are $n_1$ alike of one kind, $n_2$ of another, etc., then
+
+$$
+\dfrac{n!}{n_1!\, n_2!\, n_3!\, \cdots}
+$$
+
+distinct arrangements (taken all at a time).
+
+#### Example 7
+
+MISSISSIPPI ($11$ letters: I×4, S×4, P×2, M×1):
+
+$$
+\dfrac{11!}{4!\,4!\,2!\,1!} = 34650
+$$
+
+### Circular Permutations
+
+**Case I — Clockwise and anticlockwise different**
+
+Rotations of the same seating are identical. For $n$ distinct objects:
+
+$$
+(n-1)!
+$$
+
+**Case II — Clockwise and anticlockwise identical** (e.g. necklace/beads)
+
+$$
+\dfrac{(n-1)!}{2}
+$$
+
+#### Example 8
+
+$4$ persons at a round table:
+
+**(i)** Directions different: $(4-1)! = 6$.
+
+**(ii)** Directions identical: $\dfrac{3!}{2} = 3$.

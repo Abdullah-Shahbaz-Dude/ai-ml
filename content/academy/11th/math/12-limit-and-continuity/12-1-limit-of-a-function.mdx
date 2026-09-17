@@ -1,0 +1,50 @@
+---
+title: "12.1 Limit of a Function"
+description: "Approaching zero, infinity, and a; concept of limit; limit theorems."
+order: 1
+---
+
+## Introduction
+
+Limits and continuity describe how functions and sequences behave near a point or at infinity — foundations for calculus, with uses in economics, finance, and the sciences.
+
+## 12.1 Limit of a Function
+
+### 12.1.1 "$x$ approaches zero"
+
+For $x_n = \dfrac{1}{n^2}$, the terms $1, \dfrac{1}{4}, \dfrac{1}{9}, \ldots$ become arbitrarily small as $n$ grows. We write $x_n \to 0$ as $n \to \infty$: the limit of the sequence is $0$.
+
+### 12.1.2 "$x$ approaches infinity"
+
+For $x_n = 10^n$, values grow without bound: $x_n \to \infty$ as $n \to \infty$.
+
+### 12.1.3 "$x$ approaches $a$"
+
+$x \to a$ means $x$ is arbitrarily close to $a$ from both sides, but $x \neq a$. Note: $x \to 0$ is not the same as $x = 0$.
+
+### 12.1.4 Concept of Limit
+
+**(I) Geometric.** Area of a regular $n$-gon inscribed in the unit circle approaches $\pi$ as $n \to \infty$.
+
+**(II) Numerical.** For $f(x) = x^3$, as $x \to 2$ from both sides, $f(x) \to 8$:
+
+$$
+\lim_{x \to 2} x^3 = 8
+$$
+
+### 12.1.5 Definition
+
+If $f$ is defined near $a$ (not necessarily at $a$) and $f(x)$ approaches a number $L$ as $x \to a$ from both sides, then $\lim_{x \to a} f(x) = L$.
+
+### 12.1.6 Theorems on Limits
+
+If $\lim_{x \to a} f(x) = L$ and $\lim_{x \to a} g(x) = M$:
+
+1. $\lim_{x \to a} x^p = a^p$ ($p > 0$); $\lim_{x \to a} c = c$
+2. Sum / difference: $\lim(f \pm g) = L \pm M$
+3. Constant multiple: $\lim(kf) = kL$
+4. Product: $\lim(fg) = LM$
+5. Quotient: $\lim\dfrac{f}{g} = \dfrac{L}{M}$ if $M \neq 0$
+6. Power: $\lim [f(x)]^n = L^n$
+
+In practice, many limits are found by substituting $x = a$ when the expression is defined.

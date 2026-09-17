@@ -1,19 +1,133 @@
 ---
-title: "Partial Fractions (Introduction)"
-description: "Why we use partial fractions and the basic idea of decomposition."
+title: "5.1 Partial Fractions Intro"
+description: "Rational fractions, proper vs improper, and Case I: non-repeated linear factors."
 order: 1
 ---
 
-## 5.1 Why partial fractions?
+## Introduction
 
-Partial fractions help us rewrite a rational expression (a fraction of polynomials) into a **sum of simpler fractions**.
+We have learnt how to add rational fractions into a single fraction. For example:
 
-## 5.2 Basic idea (preview)
+$$
+\dfrac{1}{x-1} + \dfrac{2}{x+2} = \dfrac{3x}{(x-1)(x+2)}
+$$
 
-For suitable expressions we can write:
+$$
+\dfrac{2}{x+1} + \dfrac{1}{(x+1)^2} + \dfrac{3}{x-2} = \dfrac{5x^2 + 5x - 3}{(x+1)^2(x-2)}
+$$
 
-```text
-P(x) / Q(x) = A/(x-a) + B/(x-b) + ...
-```
+In this unit we reverse that process: express a single rational fraction as a sum of simpler fractions called **partial fractions**. This is called **partial fraction resolution**, a valuable tool in calculus.
 
-We’ll learn the exact cases and method step-by-step.
+An open sentence using `$=$` is an **equation**.
+
+- **Conditional equation:** true only for particular values (e.g. $2x = 3$ when $x = \dfrac{3}{2}$).
+- **Identity:** true for all values of the variable (e.g. $(x+3)(x+4) = x^2 + 7x + 12$).
+
+The symbol $\equiv$ may be used for both equation and identity.
+
+## 5.1 Rational Fraction
+
+An expression $\dfrac{P(x)}{Q(x)}$, where $P(x)$ and $Q(x)$ are polynomials with real coefficients and $Q(x) \neq 0$, is a **rational fraction**.
+
+### 5.1.1 Proper Rational Fraction
+
+$\dfrac{P(x)}{Q(x)}$ is **proper** if $\deg P < \deg Q$. Examples: $\dfrac{3}{x+1}$, $\dfrac{2x-5}{x^2+4}$, $\dfrac{9x^2}{x^3-1}$.
+
+### 5.1.2 Improper Rational Fraction
+
+$\dfrac{P(x)}{Q(x)}$ is **improper** if $\deg P \ge \deg Q$. Examples: $\dfrac{x}{2x-3}$, $\dfrac{x^2-3}{3x+1}$.
+
+Any improper fraction can be reduced by division to a polynomial plus a proper fraction. For example:
+
+$$
+\dfrac{3x^2 + 1}{x-2} = 3x + 6 + \dfrac{13}{x-2}
+$$
+
+When a rational fraction is separated into partial fractions, the result is an **identity**.
+
+### 5.1.3 Resolution into Partial Fractions
+
+If two polynomials are equal for all $x$, they have the same degree and equal coefficients of like powers.
+
+**Main steps:**
+
+1. Ensure $\deg P < \deg Q$ (divide first if not).
+2. Factorize $Q(x)$ into irreducible factors.
+3. Write the partial-fraction form and clear the denominator.
+4. Equate coefficients of like powers of $x$.
+5. Solve for the unknown coefficients.
+
+### Case I: Non-Repeated Linear Factors
+
+If $Q(x) = (x-a_1)(x-a_2)\cdots(x-a_n)$ with distinct $a_i$, then
+
+$$
+\dfrac{P(x)}{Q(x)} = \dfrac{A_1}{x-a_1} + \dfrac{A_2}{x-a_2} + \cdots + \dfrac{A_n}{x-a_n}
+$$
+
+#### Example 1
+
+Resolve $\dfrac{7x+25}{(x+3)(x+4)}$ into partial fractions.
+
+**Solution**
+
+$$
+\dfrac{7x+25}{(x+3)(x+4)} = \dfrac{A}{x+3} + \dfrac{B}{x+4}
+\implies 7x + 25 = A(x+4) + B(x+3)
+$$
+
+Equating coefficients: $A + B = 7$, $4A + 3B = 25$ $\Rightarrow$ $A = 4$, $B = 3$.
+
+**Alternative (cover-up):** put $x = -3$ $\Rightarrow$ $A = 4$; put $x = -4$ $\Rightarrow$ $B = 3$.
+
+Hence $\dfrac{4}{x+3} + \dfrac{3}{x+4}$.
+
+#### Example 2
+
+Resolve $\dfrac{x^2-10x+13}{(x-1)(x^2-5x+6)}$ into partial fractions.
+
+**Solution**
+
+$x^2 - 5x + 6 = (x-2)(x-3)$, so
+
+$$
+\dfrac{x^2-10x+13}{(x-1)(x-2)(x-3)} = \dfrac{A}{x-1} + \dfrac{B}{x-2} + \dfrac{C}{x-3}
+$$
+
+$$
+x^2 - 10x + 13 = A(x-2)(x-3) + B(x-1)(x-3) + C(x-1)(x-2)
+$$
+
+$x = 1$ $\Rightarrow$ $A = 2$; $x = 2$ $\Rightarrow$ $B = 3$; $x = 3$ $\Rightarrow$ $C = -4$.
+
+Hence $\dfrac{2}{x-1} + \dfrac{3}{x-2} - \dfrac{4}{x-3}$.
+
+#### Example 3
+
+Resolve $\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)}$ into partial fractions.
+
+**Solution**
+
+The fraction is improper. Denominator $= 2x^3 + x^2 - 3x$. Division gives quotient $1$ and remainder $2x - 3$:
+
+$$
+\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)} = 1 + \dfrac{2x-3}{x(2x+3)(x-1)}
+$$
+
+Resolve the proper part:
+
+$$
+\dfrac{2x-3}{x(2x+3)(x-1)} = \dfrac{A}{x} + \dfrac{B}{2x+3} + \dfrac{C}{x-1}
+$$
+
+$$
+2x - 3 = A(2x+3)(x-1) + Bx(x-1) + Cx(2x+3)
+$$
+
+$x = 0$ $\Rightarrow$ $A = 1$; $x = 1$ $\Rightarrow$ $C = -\dfrac{1}{5}$; $x = -\dfrac{3}{2}$ $\Rightarrow$ $B = -\dfrac{8}{5}$.
+
+Hence
+
+$$
+1 + \dfrac{1}{x} - \dfrac{8}{5(2x+3)} - \dfrac{1}{5(x-1)}
+$$

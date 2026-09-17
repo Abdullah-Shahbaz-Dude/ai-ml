@@ -1,0 +1,69 @@
+---
+title: "14.3 Cross Product"
+description: "Vector product, determinant formula, area of parallelogram/triangle, and moment of force."
+order: 3
+---
+
+## 14.3 Cross Product or Vector Product
+
+Defined only in space. Result is a vector:
+
+$$
+\underline{u}\times\underline{v} = (|\underline{u}|\,|\underline{v}|\sin\theta)\,\underline{n}
+$$
+
+where $\underline{n}$ is a unit normal given by the **right-hand rule** ($0\le\theta\le\pi$).
+
+### 14.3.2 Parallel Vectors
+
+$\underline{u}\times\underline{v}=\underline{0}$ iff $\underline{u},\underline{v}$ are parallel (including if either is zero). Convention: zero vector is parallel to every vector.
+
+### 14.3.3–14.3.4 Basis Results and Properties
+
+$\underline{i}\times\underline{i}=\underline{j}\times\underline{j}=\underline{k}\times\underline{k}=\underline{0}$;
+$\underline{i}\times\underline{j}=\underline{k}$, $\underline{j}\times\underline{k}=\underline{i}$, $\underline{k}\times\underline{i}=\underline{j}$ (cyclic).
+
+$\underline{u}\times\underline{v}=-\underline{v}\times\underline{u}$; distributive; $(k\underline{u})\times\underline{v}=k(\underline{u}\times\underline{v})$; $\underline{u}\times\underline{u}=\underline{0}$.
+
+### 14.3.5 Determinant Formula
+
+$$
+\underline{u}\times\underline{v} =
+\begin{vmatrix}
+\underline{i} & \underline{j} & \underline{k} \\
+a_1 & b_1 & c_1 \\
+a_2 & b_2 & c_2
+\end{vmatrix}
+= (b_1c_2-c_1b_2)\underline{i}-(a_1c_2-c_1a_2)\underline{j}+(a_1b_2-b_1a_2)\underline{k}
+$$
+
+#### Example 15
+
+For $\underline{a}=2\underline{i}-\underline{j}+\underline{k}$, $\underline{b}=4\underline{i}+2\underline{j}-\underline{k}$: $\underline{a}\times\underline{b}=-\underline{i}+6\underline{j}+8\underline{k}$ (orthogonal to both).
+
+### 14.3.6 Angle via Cross Product
+
+$\sin\theta = \dfrac{|\underline{a}\times\underline{b}|}{|\underline{a}|\,|\underline{b}|}$.
+
+#### Examples 16–19
+
+Unit normal to $\underline{a}=4\underline{i}+3\underline{j}+\underline{k}$ and $\underline{b}=2\underline{i}-\underline{j}+2\underline{k}$: $\dfrac{7\underline{i}-6\underline{j}-10\underline{k}}{\sqrt{185}}$;
+$\sin\theta=\dfrac{\sqrt{185}}{3\sqrt{26}}$.
+
+Prove $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$ and the **law of sines** via cross products.
+
+$\underline{u}\times\underline{u}=\underline{0}$; $\underline{v}\times\underline{u}=-(\underline{u}\times\underline{v})$.
+
+### 14.3.7 Applications
+
+- Area of parallelogram $= |\underline{u}\times\underline{v}|$
+- Area of triangle $= \dfrac{1}{2}|\underline{u}\times\underline{v}|$
+- Moment about $O$: $\underline{r}\times\underline{F}$
+
+#### Examples 20–22
+
+Parallelogram $P(0,0,0)$, $Q(-1,2,4)$, $R(2,-1,4)$: area $\sqrt{297}$.
+
+Triangle $A(1,-1,1)$, $B(2,1,-1)$, $C(-1,1,2)$: area $\dfrac{9}{2}$; unit normal $\dfrac{1}{3}(2\underline{i}+\underline{j}+2\underline{k})$.
+
+Moment of $\overrightarrow{AB}$ about $M(-2,4,-6)$: $8\underline{i}-9\underline{j}-14\underline{k}$; magnitude $\sqrt{341}$.

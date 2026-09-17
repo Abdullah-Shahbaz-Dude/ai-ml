@@ -419,7 +419,7 @@ export default function CourseIndexClient({
         <aside
           className={
             sidebarFullHeight
-              ? "fixed left-0 top-0 hidden h-screen w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
+              ? "fixed left-0 top-[var(--academy-header-h,0px)] hidden h-[calc(100vh-var(--academy-header-h,0px))] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
               : "fixed left-0 top-16 hidden h-[calc(100vh-64px)] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
           }
         >

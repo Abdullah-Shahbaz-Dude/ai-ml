@@ -77,9 +77,11 @@ export default function AcademyShell({
 
   return (
     <AcademyHeaderLabelContext.Provider value={value}>
-      <div className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#f7f9fb]">
-        <header className="relative z-50 shrink-0 border-b border-slate-200 bg-white/80 backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-1.5 lg:px-8">
+      <div
+        className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-[#f7f9fb] [--academy-header-h:2.75rem]"
+      >
+        <header className="relative z-50 flex h-[var(--academy-header-h)] shrink-0 items-center border-b border-slate-200 bg-white/80 backdrop-blur-md">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-4 lg:px-8">
             <div className="flex items-center gap-3">
               <Link
                 href={academyBackHref(pathname ?? "")}

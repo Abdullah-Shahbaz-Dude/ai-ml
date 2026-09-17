@@ -1,0 +1,71 @@
+---
+title: "12.3 Continuity and Discontinuity"
+description: "One-sided limits, existence criterion, and continuity at a point."
+order: 3
+---
+
+## 12.3 Continuity and Discontinuity
+
+### 12.3.1 One-Sided Limits
+
+- **Left:** $\lim_{x \to c^-} f(x) = L$ — $x$ approaches $c$ with $x < c$.
+- **Right:** $\lim_{x \to c^+} f(x) = M$ — $x$ approaches $c$ with $x > c$.
+
+**Remember:** $\lim_{x \to 0^-} \dfrac{1}{x} = -\infty$, $\lim_{x \to 0^+} \dfrac{1}{x} = +\infty$.
+
+### 12.3.2 Existence Criterion
+
+$$
+\lim_{x \to c} f(x) = L \iff \lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x) = L
+$$
+
+#### Example 9
+
+$$
+f(x) =
+\begin{cases}
+2x+1 & 0 \le x \le 2 \\
+7-x & 2 < x < 4 \\
+x & 4 \le x \le 6
+\end{cases}
+$$
+
+At $x = 2$: both one-sided limits are $5$, so the limit exists and equals $5$.
+
+At $x = 4$: left limit $3$, right limit $4$ — limit **does not exist**.
+
+### 12.3.3 Continuity at a Point
+
+$f$ is **continuous** at $c$ iff:
+
+1. $f(c)$ is defined
+2. $\lim_{x \to c} f(x)$ exists
+3. $\lim_{x \to c} f(x) = f(c)$
+
+Otherwise $f$ is **discontinuous** at $c$.
+
+#### Example 10
+
+$f(x) = \dfrac{x^2-1}{x-1}$ — $f(1)$ undefined $\Rightarrow$ discontinuous at $1$.
+
+#### Example 11
+
+$f(x) = 3x^2 - 5x + 4$ — continuous at $x = 1$ since $\lim = f(1) = 2$.
+
+#### Example 12
+
+**(a)** $f(x) = \dfrac{x^2-9}{x-3}$ for $x \neq 3$, $f(3) = 6$: continuous at $3$ (limit $= 6 = f(3)$).
+
+**(b)** Same formula with $x \neq 3$ only (no value at $3$): discontinuous at $3$.
+
+#### Example 13
+
+$$
+f(x) =
+\begin{cases}
+x-1 & x < 3 \\
+2x+1 & x \ge 3
+\end{cases}
+$$
+
+$f(3) = 7$, but left limit $2 \neq$ right limit $7$ — discontinuous at $3$.

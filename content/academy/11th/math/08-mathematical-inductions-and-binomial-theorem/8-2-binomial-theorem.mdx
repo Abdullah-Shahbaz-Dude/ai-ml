@@ -1,0 +1,61 @@
+---
+title: "8.2 Binomial Theorem"
+description: "Binomial theorem for positive integral index, general term, and middle terms."
+order: 2
+---
+
+## 8.2 Binomial Theorem
+
+A **binomial** has two terms (e.g. $a+b$). For positive integer $n$:
+
+$$
+(a+b)^n = \sum_{r=0}^{n} \binom{n}{r} a^{n-r} b^r
+$$
+
+Proved by induction using Pascal's identity $\binom{k}{r} + \binom{k}{r-1} = \binom{k+1}{r}$.
+
+**Observations:**
+
+1. Number of terms $= n+1$.
+2. Exponents of $a$ and $b$ in each term sum to $n$.
+3. $\binom{n}{r} = \binom{n}{n-r}$ (symmetric coefficients).
+4. **General term:** $T_{r+1} = \binom{n}{r} a^{n-r} b^r$.
+
+#### Example 13
+
+Expand $\bigl(\dfrac{a}{2} - \dfrac{2}{a}\bigr)^6$; general term
+$T_{r+1} = (-1)^r \binom{6}{r} \bigl(\dfrac{a}{2}\bigr)^{6-2r}$.
+
+#### Example 14
+
+$(9.9)^5 = (10-0.1)^5 \approx 95099.00499$.
+
+#### Example 15
+
+In $\bigl(\dfrac{3}{2}x - \dfrac{1}{3x}\bigr)^{11}$:
+
+- Term in $x^5$: $T_4 = -\dfrac{40095}{256}x^5$
+- Fifth term: $T_5 = \dfrac{4455}{64}x^3$
+- Sixth from end: $T_7 = \dfrac{77}{16x}$
+
+### 8.2.1 Middle Term(s)
+
+- $n$ even: one middle term, $\bigl(\dfrac{n}{2}+1\bigr)$th.
+- $n$ odd: two middle terms, $\bigl(\dfrac{n+1}{2}\bigr)$th and $\bigl(\dfrac{n+3}{2}\bigr)$th.
+
+#### Example 16
+
+In $\bigl(\dfrac{x}{2} + \dfrac{2}{x^2}\bigr)^{12}$: constant term $\dfrac{495}{16}$; middle term $T_7 = \dfrac{924}{x^6}$.
+
+### 8.2.2 Deductions
+
+$$
+(1+b)^n = \sum_{r=0}^{n} \binom{n}{r} b^r, \qquad
+(1-b)^n = \sum_{r=0}^{n} (-1)^r \binom{n}{r} b^r
+$$
+
+Sum of coefficients: $2^n$. Alternating sum: $0$. Even-coefficient sum equals odd-coefficient sum.
+
+#### Example 17
+
+$\displaystyle\sum_{r=1}^{n} r\binom{n}{r} = n \cdot 2^{n-1}$.

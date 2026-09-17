@@ -1,0 +1,133 @@
+---
+title: "4.8 Non-Homogeneous Systems"
+description: "Consistent and inconsistent systems via reduced echelon, matrix inversion, and Cramer's rule."
+order: 7
+---
+
+## 4.8 System of Non-Homogeneous Linear Equations
+
+A system
+$$
+\begin{align*}
+a_1 x + b_1 y + c_1 z &= d_1 \\
+a_2 x + b_2 y + c_2 z &= d_2 \\
+a_3 x + b_3 y + c_3 z &= d_3
+\end{align*}
+$$
+is **non-homogeneous** if not all of $d_1, d_2, d_3$ are zero.
+
+- **Consistent:** unique solution or infinitely many solutions.
+- **Inconsistent:** no solution.
+
+Methods: reduced echelon form, matrix inversion, Cramer's rule.
+
+### 4.8.1 Reduced Echelon Form
+
+Form the augmented matrix, reduce to reduced echelon form, then solve by back-substitution.
+
+#### Example 11
+
+Solve and classify:
+
+**(i)**
+$$
+\begin{align*}
+2x + 5y - z &= 5 \\
+3x + 4y + 2z &= 11 \\
+x + 2y - 2z &= -3
+\end{align*}
+$$
+
+Reduced echelon form gives $x = -1$, $y = 2$, $z = 3$: unique solution, **consistent**.
+
+**(ii)**
+$$
+\begin{align*}
+x + y + 2z &= 1 \\
+2x - y + 7z &= 11 \\
+3x + 5y + 4z &= -3
+\end{align*}
+$$
+
+Reduces to $x + 3z = 4$, $y - z = -3$, $0 = 0$. With free $z = t$:
+
+$$
+x = 4 - 3t,\quad y = t - 3,\quad z = t
+$$
+
+Infinitely many solutions, **consistent**.
+
+**(iii)**
+$$
+\begin{align*}
+x - y + 2z &= 1 \\
+2x - 6y + 5z &= 7 \\
+3x + 5y + 4z &= -3
+\end{align*}
+$$
+
+Reduces to a row $0 = 4$: **inconsistent**.
+
+**Rank rules:**
+
+- Unique solution: $\operatorname{rank}(A) = \operatorname{rank}([A{:}B]) =$ number of variables.
+- Infinitely many: ranks equal but less than number of variables.
+- Inconsistent: ranks unequal.
+
+### 4.8.2 Matrix Inversion Method
+
+Write $AX = B$. If $|A| \neq 0$, then $X = A^{-1}B$.
+
+#### Example 12
+
+Solve
+$$
+\begin{align*}
+x_1 - 2x_2 + x_3 &= -4 \\
+2x_1 - 3x_2 + 2x_3 &= -6 \\
+2x_1 + 2x_2 + x_3 &= 5
+\end{align*}
+$$
+
+**Solution**
+
+$|A| = -1 \neq 0$ and
+
+$$
+A^{-1} =
+\begin{bmatrix} 7 & -4 & 1 \\ -2 & 1 & 0 \\ -10 & 6 & -1 \end{bmatrix}
+\implies
+X = A^{-1}B =
+\begin{bmatrix} 1 \\ 2 \\ -1 \end{bmatrix}
+$$
+
+Solution set $= \{(1, 2, -1)\}$.
+
+### 4.8.3 Cramer's Rule
+
+For $AX = B$ with $|A| \neq 0$,
+
+$$
+x_1 = \dfrac{|A_1|}{|A|},\quad
+x_2 = \dfrac{|A_2|}{|A|},\quad
+x_3 = \dfrac{|A_3|}{|A|}
+$$
+
+where $A_j$ is $A$ with column $j$ replaced by $B$.
+
+#### Example 13
+
+Solve
+$$
+\begin{align*}
+3x_1 + x_2 - x_3 &= -4 \\
+x_1 + x_2 - 2x_3 &= -4 \\
+-x_1 + 2x_2 - x_3 &= 1
+\end{align*}
+$$
+
+**Solution**
+
+$|A| = 9$, and Cramer's rule gives $x_1 = -1$, $x_2 = 1$, $x_3 = 2$.
+
+Solution set $= \{(-1, 1, 2)\}$.

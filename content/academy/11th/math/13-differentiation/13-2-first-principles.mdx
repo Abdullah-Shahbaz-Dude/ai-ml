@@ -1,0 +1,52 @@
+---
+title: "13.2 Differentiation from First Principles"
+description: "Derivative notation, four-step definition method, and the power rule for integer n."
+order: 2
+---
+
+## 13.3 Notation and First Principles
+
+With $y = f(x)$ and $\delta y = f(x+\delta x) - f(x)$:
+
+$$
+\dfrac{dy}{dx} = \lim_{\delta x \to 0} \dfrac{\delta y}{\delta x} = f'(x)
+$$
+
+$\dfrac{dy}{dx}$ is a single symbol (not a quotient). Other notations: Leibniz $\dfrac{dy}{dx}$, Lagrange $f'(x)$, Euler $Df(x)$.
+
+Alternate form at $x = a$:
+
+$$
+f'(a) = \lim_{x \to a} \dfrac{f(x) - f(a)}{x - a}
+$$
+
+### 13.3.2 Four Steps (ab-initio)
+
+1. Find $f(x+\delta x)$
+2. Simplify $f(x+\delta x) - f(x)$
+3. Divide by $\delta x$ and simplify
+4. Take $\lim_{\delta x \to 0}$
+
+#### Example 3
+
+**(a)** $f(x) = c \Rightarrow f'(x) = 0$
+
+**(b)** $f(x) = x^2 \Rightarrow f'(x) = 2x$
+
+#### Example 4
+
+$f(x) = \sqrt{x}$: $f'(x) = \dfrac{1}{2\sqrt{x}}$ ($x > 0$); $f'(a) = \dfrac{1}{2\sqrt{a}}$.
+
+#### Example 5
+
+$y = \dfrac{1}{x^2}$: $\dfrac{dy}{dx} = -\dfrac{2}{x^3}$; at $x = -1$, the derivative is $2$.
+
+## 13.4 Power Rule
+
+For integer $n$ (positive via binomial expansion; negative by writing $x^{-m}$):
+
+$$
+\dfrac{d}{dx}(x^n) = n x^{n-1}
+$$
+
+The rule also holds for rational $n$ (e.g. $\dfrac{d}{dx}x^{2/3} = \dfrac{2}{3}x^{-1/3}$).

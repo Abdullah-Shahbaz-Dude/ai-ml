@@ -11,6 +11,7 @@ export const BACKEND_CATEGORIES = [
   },
   { slug: "networking-and-internet", title: "Networking & Internet" },
   { slug: "api-development", title: "API Development" },
+  { slug: "fastapi", title: "FastAPI" },
   { slug: "databases", title: "Databases" },
   {
     slug: "authentication-and-security",

@@ -1,0 +1,82 @@
+---
+title: "4.2 Matrix Operations"
+description: "Addition, subtraction, scalar multiplication, and matrix multiplication."
+order: 2
+---
+
+## 4.2 Matrix Operations
+
+### 4.2.1 Addition
+
+Two matrices are conformable for addition if they have the same order. If $A = [a_{ij}]$ and $B = [b_{ij}]$ are $m \times n$, then
+
+$$
+A + B = [a_{ij} + b_{ij}]
+$$
+
+### 4.2.2 Subtraction
+
+$$
+A - B = A + (-B) = [a_{ij} - b_{ij}]
+$$
+
+#### Example 1
+
+If
+$$
+A = \begin{bmatrix} 1 & 0 & -1 & 2 \\ 3 & 1 & 2 & 5 \\ 0 & -2 & 1 & 6 \end{bmatrix},\quad
+B = \begin{bmatrix} 2 & -1 & 3 & 1 \\ 1 & 3 & -1 & 4 \\ 3 & 1 & 2 & -1 \end{bmatrix},
+$$
+show that $(A + B)^t = A^t + B^t$.
+
+**Solution**
+
+$$
+A + B =
+\begin{bmatrix} 3 & -1 & 2 & 3 \\ 4 & 4 & 1 & 9 \\ 3 & -1 & 3 & 5 \end{bmatrix},
+\quad
+(A + B)^t =
+\begin{bmatrix} 3 & 4 & 3 \\ -1 & 4 & -1 \\ 2 & 1 & 3 \\ 3 & 9 & 5 \end{bmatrix}
+$$
+
+$$
+A^t + B^t =
+\begin{bmatrix} 3 & 4 & 3 \\ -1 & 4 & -1 \\ 2 & 1 & 3 \\ 3 & 9 & 5 \end{bmatrix}
+$$
+
+Hence $(A + B)^t = A^t + B^t$.
+
+### 4.2.3 Scalar Multiplication
+
+If $k$ is a scalar and $A = [a_{ij}]$, then $kA = [ka_{ij}]$.
+
+### 4.2.4 Multiplication of Two Matrices
+
+$A$ ($m \times n$) and $B$ ($n \times p$) are conformable for $AB$; the product is $m \times p$ with
+
+$$
+c_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}
+$$
+
+In general $AB \neq BA$.
+
+#### Example 2
+
+If
+$$
+A = \begin{bmatrix} 2 & -1 & 0 \\ 1 & 2 & -3 \\ 1 & 2 & -2 \end{bmatrix},\quad
+B = \begin{bmatrix} 2 & -2 & 3 \\ -1 & -4 & 6 \\ 0 & -5 & 5 \end{bmatrix},
+$$
+compute $A^2 B$.
+
+**Solution**
+
+$$
+A^2 =
+\begin{bmatrix} 3 & -4 & 3 \\ 1 & -3 & 0 \\ 2 & -1 & -2 \end{bmatrix},
+\quad
+A^2 B =
+\begin{bmatrix} 10 & -5 & 0 \\ 5 & 10 & -15 \\ 5 & 10 & -10 \end{bmatrix}
+$$
+
+Powers: $A^2 = AA$, $A^3 = AAA$, and so on for square matrices.
