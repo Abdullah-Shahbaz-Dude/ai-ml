@@ -1,0 +1,124 @@
+---
+title: "System Recovery Options"
+description: "Safe Mode, System Restore, and bootable recovery media."
+order: 203
+---
+
+## 2.3 System Recovery Options
+
+In some cases, basic troubleshooting is not enough to fix a problem. The computer may crash, become unresponsive, or fail to start. To handle such situations, operating systems like Microsoft Windows provide special tools known as **system recovery options**. These recovery options help restore the computer to a working state without losing important data in most cases.
+
+### 2.3.1 Safe Mode
+
+Safe Mode starts Windows with only the most fundamental drivers and services. It disables unnecessary background programs and startup software, making it easier to fix problems caused by faulty apps or settings.
+
+**When and How to Use:**
+
+Safe Mode is useful when:
+
+- The system keeps crashing or restarting.
+- A program or driver is causing the computer to freeze.
+- You need to scan for malware or uninstall a recent app.
+
+**How to open Safe Mode:**
+
+- **On most systems:** Go to Settings > Update & Security > Recovery > Advanced Startup > Restart Now. Then choose Troubleshoot > Advanced Options > Startup Settings > Restart > Press **F4**.
+- **On some older systems:** Restart and press **F8** repeatedly before the Windows logo appears. Select Safe Mode and press Enter.
+
+**Safe Mode with Networking:**
+
+This version of Safe Mode includes network drivers, so you can access the internet. It is helpful when:
+
+- You need to download updates or drivers.
+- You want to use online help tools.
+- You want to run a cloud-based antivirus scan.
+
+To enter it, follow the same steps as above and press **F5** instead of F4.
+
+> **Smart Tips:**
+> - Do not change settings unless you understand their purpose.
+> - Avoid deleting system files; they may be important for Windows to work properly.
+> - Use only built-in or trusted tools to fix issues.
+> - Restart your computer normally after finishing the task.
+> - Ask for help from your teacher or IT expert if unsure.
+
+### 2.3.2 System Restore
+
+System Restore allows you to take your computer back to an earlier state without deleting personal files. It works by using **restore points**, which are saved versions of your system created before major changes.
+
+**What are Restore Points?**
+
+A restore point is like a saved snapshot of your system's settings and files. It helps you return your computer to an earlier, working condition if something goes wrong, such as after installing a faulty program or driver. Restore points are made automatically before system updates or driver installations, or manually by the user when needed.
+
+**Steps to Create a Restore Point:**
+
+1. Click the Start button and open the **Control Panel**.
+2. Go to **System and Security**, then click **System**.
+3. On the left, click **System Protection**.
+4. In the new window, under the System Protection tab, click the **Create** button.
+5. Type a name for your restore point (e.g., "Before installing printer driver") and click Create.
+6. Wait a few seconds for confirmation. Your restore point is now saved.
+
+**Steps to Use a Restore Point:**
+
+1. Open the **Control Panel**.
+2. Go to **Recovery** and click **Open System Restore**.
+3. A window will appear showing available restore points.
+4. Select the most recent restore point when your system was working fine.
+5. Click **Next**, then **Finish**.
+6. Your system will restart and restore the selected settings.
+
+### 2.3.3 Bootable Recovery Media
+
+Sometimes, a computer may stop working completely and fail to start. In such cases, normal recovery options like Safe Mode and Restore Points may not work. In this case, we use bootable recovery media to recover the system.
+
+**Understanding Bootable Media and Its Uses:**
+
+Bootable recovery media is a *USB flash drive* or *DVD* that contains important system files. It helps start the computer from an external device instead of the built-in storage. After starting the system, you can use built-in recovery tools such as:
+
+- **Startup Repair** to fix problems that prevent Windows from loading.
+- **System Restore** to go back to a working state using a restore point.
+- **Command Prompt** for advanced troubleshooting.
+- **System Reset or Reinstallation** to reinstall the operating system if needed.
+
+**When We Use Bootable Media:**
+
+We use this media in such cases where:
+
+- Safe Mode is not accessible.
+- You need to repair or reinstall the operating system.
+
+**How to Create and Use a Bootable USB:**
+
+1. Download the system image or installer from the official website of your operating system provider (e.g., Windows ISO, Linux ISO, or macOS installer).
+2. Download Rufus (a free USB tool) from its official site (https://rufus.ie/en/) for Windows. For macOS, you can use built-in tools like Terminal or Disk Utility.
+3. Plug in a USB drive (16 GB or more).
+4. Open Rufus, select the USB and the ISO file.
+5. For Windows or Linux systems, choose **GUID Partition Table (GPT)** for modern PCs and **Master Boot Record (MBR)** for older systems. Then click Start to create the bootable USB.
+
+> **Do You Know?**
+> GPT and MBR are two different ways of organizing data on a storage drive (Hard drive or SSD).
+> - **MBR** is the older system. It supports up to **2 TB** of disk size and a maximum of 4 primary partitions.
+> - **GPT** is the modern standard. It supports disks larger than 2 TB, allows over 100 partitions, and is required for UEFI-based systems.
+> That's why new computers and operating systems now prefer GPT over MBR!
+
+**How to Check the Partition Style (MBR or GPT):**
+
+1. Press **Win + X** and select **Disk Management**.
+2. Find the drive where Windows is installed (usually Disk 0).
+3. Right-click on the disk label (e.g., Disk 0), then choose **Properties**.
+4. Go to the **Volumes** tab.
+5. Look at **Partition Style**. It will show either GUID Partition Table (GPT) or Master Boot Record (MBR).
+
+> **Smart Tips:**
+> - If your computer uses GPT, but you create the USB in MBR format, it might not boot at all.
+> - The same happens if your system uses MBR and you use a GPT USB.
+
+> **Activity:** Learn how to create a bootable recovery drive using built-in Windows tools.
+> **Requirements:** A Windows 10 or 11 PC and an empty USB drive (at least 16 GB).
+> 1. Insert the USB into the computer.
+> 2. Press the Windows key, type **Recovery Drive**, and open it.
+> 3. Check "Backup system files to the recovery drive" and click Next.
+> 4. Select your USB drive and click Next (Do not click "Create" in class unless permitted).
+>
+> **Answer the question:** What does Windows say this recovery drive will help you with?

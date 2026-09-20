@@ -1,0 +1,136 @@
+---
+title: "Basic Python Syntax and Structure"
+description: "Python syntax, comments, variables, data types, input/output operations, and variable naming rules."
+order: 302
+---
+
+## 3.2 Basic Python Syntax and Structure
+
+The following Python program demonstrates the simplicity and readability of the language:
+
+```python
+print("Hello, World!")
+```
+
+In this example, the `print` function is utilized to output the message enclosed in double quotation marks. This illustrates Python's straightforward syntax, where functions like `print` are used to perform actions such as displaying text.
+
+### Python Comments
+
+Comments are lines that are not executed by the Python interpreter. They are used to provide explanations or notes for the programmer. Single-line comments start with the `#` symbol.
+
+```python
+# This is a single-line comment
+print("K2 is the second-highest mountain in the world")
+
+'''
+This is a comment.
+'''
+print("Edhi Foundation operates the world's largest volunteer ambulance network.")
+```
+
+**Output:**
+
+```
+K2 is the second-highest mountain in the world
+Edhi Foundation operates the world's largest volunteer ambulance network.
+```
+
+> **Interesting Information:** We can use `""" ... """` (Triple Quotes) in Python for multiline comments, but actually they are multiline string literals which are ignored at runtime.
+
+### 3.2.1 Variables in Python
+
+A variable in programming functions as a storage container within a computer's memory. It allows the storage of data that can be retrieved later in the code. In the example below, the variable `age` is utilized to hold numerical data. The value of a variable can change throughout the execution of a program, which is why it is referred to as a "variable":
+
+```python
+age = 71
+print("Azam lived for", age, "years")
+age = 60
+print("Iqbal lived for", age, "years")
+```
+
+**Output:**
+
+```
+Azam lived for 71 years
+Iqbal lived for 60 years
+```
+
+This example illustrates how the variable "age" is assigned different values to represent the ages of Azam and Iqbal, which are then printed as part of the output.
+
+### Variable Naming Rules in Python
+
+Variable names in Python must adhere to the following rules:
+
+- The name must begin with a letter (a-z, A-Z) or an underscore (`_`).
+- Subsequent characters can include letters, digits (0-9), or underscores (`_`).
+- Variable names are case-sensitive, meaning `age` and `Age` are considered two different variables.
+- Python's reserved keywords, such as `for`, `while`, `if`, etc., cannot be used as variable names.
+
+> **Do You Know?** Following are some of the reserved words in Python:
+> `if`, `else`, `elif`, `for`, `while`, `break`, `continue`, `and`, `or`, `not`, `in`, `is`, `True`, `False`, `None`.
+> We cannot use them as variable names.
+
+### Types of Variables
+
+In Python, you can create variables of different types to store various kinds of data. Here are some common types of variables:
+
+- **Integer (int):** Stores whole numbers. Example: `age = 17`
+- **Floating-point (float):** Stores decimal numbers. Example: `price = 19.99`
+- **String (str):** Stores text. Example: `name = "Ali"`
+- **Boolean (bool):** Stores True or False. Example: `is_student = True`
+
+### Input and Output Operations in Python
+
+Input and output operations allow you to interact with the user. You can ask the user to enter data (input) and display information to the user (output).
+
+**Input:** We use the `input()` function to get user input. The `input()` function displays a message on the screen and waits for the user to type something and press Enter. The text entered by the user is then stored in a variable. For example:
+
+```python
+name = input("Enter your name: ")
+print("Hello, " + name + "!")
+```
+
+**Output:**
+
+```
+Enter your name: Maryam Ashraf
+Hello, Maryam Ashraf!
+```
+
+This line of code asks the user to enter their name and stores it in the variable `name`.
+
+**Output:** Use the `print()` function to display information on the screen. The `print()` function takes one or more arguments and displays them.
+
+### Handling Integer and Float Inputs
+
+To handle numeric inputs, you use the `int()` or `float()` functions to convert input strings to integers or floating-point numbers.
+
+**Integer Inputs:**
+
+```python
+user_age = int(input("Enter your age: "))
+print("Your age is:", user_age)
+```
+
+**Output:**
+
+```
+Enter your age: 16
+Your age is: 16
+```
+
+**Float Inputs:**
+
+```python
+user_height = float(input("Enter your height in meters: "))
+print("Your height is", user_height, "meters")
+```
+
+**Output:**
+
+```
+Enter your height in meters: 1.5
+Your height is 1.5 meters
+```
+
+> **Important:** In Python, indentation defines the structure and scope of your code. Incorrect indentation may cause errors in your code.

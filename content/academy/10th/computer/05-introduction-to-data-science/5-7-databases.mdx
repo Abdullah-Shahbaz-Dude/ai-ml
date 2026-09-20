@@ -1,0 +1,74 @@
+---
+title: "Databases and Storing Data"
+description: "Spreadsheets vs databases, database terminology, and basic SQL queries."
+order: 507
+---
+
+## 5.7 Databases and Storing Data
+
+After cleaning a messy survey table, there is a need to store the cleaned data in a proper format (either in a spreadsheet or a database), so that it is organized, searchable, and ready to analyze. Let us explore how and where to store data.
+
+There are two main ways to store structured data:
+
+1. Spreadsheets
+2. Databases
+
+The difference between both is provided in Table 5.7.
+
+**Table 5.7: Spreadsheets vs Databases**
+
+| Method | Description | Example Tool |
+| :--- | :--- | :--- |
+| Spreadsheets | A grid of rows and columns for small datasets | Excel, Google Sheets |
+| Databases | A structured system to store and manage large data in tables | MySQL, SQLite |
+
+> **Tidbit:** Spreadsheets are good for small projects. Databases are better for big or multi-user data systems.
+
+### 5.7.1 What is a Database?
+
+A **database** is an organized collection of data. It stores data in the form of tables. Each table is like a mini spreadsheet with rows and columns. Databases help in storing, retrieving, and updating data efficiently.
+
+**Table 5.8: Database Terms — Meanings and Examples**
+
+| Term | Meaning | Example |
+| :--- | :--- | :--- |
+| Table | A group of related data | Sports Survey |
+| Record | A single entry (row) in the table | Ali's full row of data |
+| Field | A specific piece of information | Name, Sport, Frequency |
+
+> **Activity: Data Organization**
+> **Objective:** Learn how to organize cleaned data into a well-structured table using consistent formatting.
+> **Instructions:**
+> - Use the cleaned survey data you collected earlier.
+> - Create a table in your notebook with the following column headings: Roll No, Name, Favorite Sport, Time of Day, Frequency
+> - Fill in at least 5 rows of data.
+> - Keep your data aligned properly in columns.
+> - Ensure all entries are spelled correctly, capitalized properly, and free from errors.
+
+A **Database Management System (DBMS)** is software used to create, manage, and interact with databases. Examples include MySQL, SQLite, and Microsoft Access.
+
+To work with data in a database, we use a language called **Structured Query Language (SQL)**. SQL helps us add, update, delete, or retrieve data using simple commands.
+
+Some basic SQL queries are:
+
+- `SELECT * FROM Sports;` — This query shows all the data from the table named Sports.
+- `SELECT Name FROM Sports WHERE Favorite_Sport = 'Cricket';` — This query shows names of students who like cricket.
+- `INSERT INTO Sports (Name, Favorite_Sport) VALUES ('Ali', 'Football');` — This query adds a new entry.
+
+These basic SQL statements help in managing and retrieving specific data from large databases efficiently.
+
+> **Remember:**
+> - Data should be stored in a **structured** way for easy access and analysis.
+> - **Spreadsheets** are useful for small datasets.
+> - **Databases** are used for bigger and more complex data.
+> - A **table** stores data using **records (rows)** and **fields (columns)**.
+> - **SQL (Structured Query Language)** is used to work with data in relational databases.
+
+## Summary
+
+- **Spreadsheets:** Grid of rows and columns for small datasets (Excel, Google Sheets)
+- **Database:** Organized collection of data stored in tables
+- **Table:** A group of related data (like a mini-spreadsheet)
+- **Record:** A single entry (row) in a table
+- **Field:** A specific piece of information (column) in a table
+- **SQL:** Language used to work with data in relational databases

@@ -1,0 +1,143 @@
+---
+title: "Lists in Python"
+description: "Creating, accessing, modifying, and performing operations on Python lists."
+order: 404
+---
+
+## 4.4 Lists in Python
+
+In Python, a list is a versatile data structure that can hold a collection of items. You can create, access, and modify lists easily.
+
+### 4.4.1 Creating Lists
+
+A list is created by placing items inside square brackets `[ ]`, separated by commas. Lists can contain items of different types, such as numbers, strings, or even other lists.
+
+**Example:** Create a list of your favorite fruits.
+
+```python
+fruits = ["Mango", "Apple", "Banana"]
+print(fruits)
+```
+
+**Output:**
+
+```
+['Mango', 'Apple', 'Banana']
+```
+
+### 4.4.2 Accessing List Items
+
+You can access items in a list by referring to their index, starting from 0.
+
+**Example:** Access and print the second item from the list of fruits.
+
+```python
+fruits = ["Mango", "Apple", "Banana"]
+print(fruits[1])
+```
+
+**Output:**
+
+```
+Apple
+```
+
+> **Activity:**
+> Write a Python program that imports the `random` and `statistics` libraries. Use `random` to generate a list of 10 random numbers between 1 and 50. Then, use `statistics` to calculate and print the mean (average) of those numbers.
+
+### 4.4.3 Modifying a List
+
+You can modify list items by accessing them via their index and assigning a new value.
+
+**Example:** Change the first item in the list to "Orange" and add a new fruit "Pineapple".
+
+```python
+fruits = ["Mango", "Apple", "Banana"]
+fruits[0] = "Orange"
+fruits.append("Pineapple")
+print(fruits)
+```
+
+**Output:**
+
+```
+['Orange', 'Apple', 'Banana', 'Pineapple']
+```
+
+### 4.4.4 Operations on Lists
+
+Python provides several built-in methods to work with lists. Here are a few useful ones:
+
+- `append(item)` — Adds an item to the end of the list.
+- `remove(item)` — Removes the first occurrence of an item from the list.
+- `sort()` — Sorts the list in ascending order.
+- `reverse()` — Reverses the order of the list.
+
+**Example 1:** Add a new student to the list of students and print the list.
+
+```python
+students = ["Ahmed", "Sara", "Ali"]
+students.append("Hina")
+students.sort()
+print(students)
+```
+
+**Output:**
+
+```
+['Ahmed', 'Ali', 'Hina', 'Sara']
+```
+
+**Example 2:** Remove a student from the list of students.
+
+```python
+students = ["Ahmed", "Sara", "Ali", "Hina", "Sara"]
+students.remove("Sara")
+print(students)
+```
+
+**Output:**
+
+```
+['Ahmed', 'Ali', 'Hina', 'Sara']
+```
+
+**Explanation:** Only the first matching item is removed.
+
+**Example 3:** Sort a list of numbers in ascending order.
+
+```python
+numbers = [34, 12, 89, 5, 23]
+numbers.sort()
+print(numbers)
+```
+
+**Output:**
+
+```
+[5, 12, 23, 34, 89]
+```
+
+**Example 4:** Reverse the order of fruits in a list.
+
+```python
+fruits = ["Apple", "Banana", "Orange", "Mango"]
+fruits.reverse()
+print(fruits)
+```
+
+**Output:**
+
+```
+['Mango', 'Orange', 'Banana', 'Apple']
+```
+
+> **Activity:**
+> Imagine you are maintaining a list of your favorite books: `["To Kill a Mockingbird", "1984", "The Great Gatsby", "Pride and Prejudice"]`. Perform the following tasks using Python:
+> - Add a new book "Alchemist" to the list.
+> - Replace "1984" with "Brave New World".
+> - Remove "The Great Gatsby" from the list.
+> - Merge this list with another list of books: `["War and Peace", "Hamlet"]`.
+> - Print the final list of books.
+>
+> Write the Python code to execute these tasks and print the final list of books.

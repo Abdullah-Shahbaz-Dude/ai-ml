@@ -1,0 +1,185 @@
+---
+title: "Looping Constructs"
+description: "while loop, for loop, range() function, end parameter, and nested loops."
+order: 402
+---
+
+## 4.2 Looping Constructs
+
+Loops help us repeat actions, making our code more efficient and easier to read. There are two main types of loops in Python: **while** loops and **for** loops.
+
+### 4.2.1 while Loop
+
+A **while** loop runs as long as a condition is true. It checks the condition before each iteration and stops running when the condition is no longer true.
+
+```python
+# Syntax of while loop
+while condition:
+    # code to run while the condition is true
+```
+
+**Example:** Add 1 to a number until it reaches 10.
+
+```python
+number = 1
+while number < 10:
+    print(number)
+    number += 1
+```
+
+**Output:**
+
+```
+1
+2
+3
+4
+5
+6
+7
+8
+9
+```
+
+**Explanation:** In this example, the code starts with a number set to 1. The `while` loop checks if the number is less than 10. If it is, the program prints the current value of the number and then adds 1 to it. This loop continues until the number reaches 10, at which point the loop stops running.
+
+### 4.2.2 for Loop
+
+A **for** loop repeats a block of code a specific number of times. It is commonly used to iterate over a sequence (like a list, tuple, or string).
+
+```python
+# Syntax of for loop
+for variable in sequence:
+    # code to run for each element in the sequence
+```
+
+**Example:** Say "As-Salaam-Alaikum" to each friend in a list of friends.
+
+```python
+friends = ["Sami", "Raza", "Moosa"]
+for friend in friends:
+    print("Welcome to", friend)
+```
+
+**Output:**
+
+```
+Welcome to Sami
+Welcome to Raza
+Welcome to Moosa
+```
+
+### 4.2.3 range() Function
+
+We can use the **range()** function to generate a sequence of numbers, which is often used in **for** loops.
+
+```python
+# Syntax of range function
+range(stop)
+range(start, stop)
+range(start, stop, step)
+```
+
+**Example:** Print first 5 whole numbers.
+
+```python
+for i in range(5):
+    print(i)
+```
+
+**Output:**
+
+```
+0
+1
+2
+3
+4
+```
+
+### end Parameter
+
+In Python, the `end` parameter is an optional parameter of the `print()` function. By default, every `print()` in Python ends with a newline character, but you can change what gets printed at the end using the `end` parameter.
+
+**Example 1:** Print two strings on the same line using `end`.
+
+```python
+print("Azhar Shah", end=" ")
+print("Ahsan")
+# Output: Azhar Shah Ahsan
+
+print("Ayyan", end="***")
+print("Naveed")
+# Output: Ayyan***Naveed
+```
+
+**Example 2:** Print numbers from 1 to 5 on the same line.
+
+```python
+for i in range(1, 6):
+    print(i, end=" ")
+# Output: 1 2 3 4 5
+```
+
+> **Do You Know?**
+> Strings in Python are surrounded by either single quotation marks or double quotation marks. Like 'Ayyan' is the same as "Ayyan".
+
+> **Activity:**
+> 1. Write a **for** loop using **range()** to print the even numbers from 2 to 10 on a single line.
+> 2. Write a Python program that prints the first 10 multiples of 3 using a **for** loop and the **range()** function.
+
+### 4.2.4 Nested Loops
+
+Nested loops are loops inside other loops. For each iteration of the outer loop, the inner loop runs completely. We use nested loops when we need to perform repetitive tasks within tasks.
+
+**Example 1:** Nested loops for a basic number pattern.
+
+```python
+print("=== Basic Number Pattern ===")
+for i in range(3):      # Outer loop
+    for j in range(4):  # Inner loop
+        print(f"i={i}, j={j}")
+    print("---")        # Separator after each outer loop iteration
+```
+
+**Output:**
+
+```
+=== Basic Number Pattern ===
+i=0, j=0
+i=0, j=1
+i=0, j=2
+i=0, j=3
+---
+i=1, j=0
+i=1, j=1
+i=1, j=2
+i=1, j=3
+---
+i=2, j=0
+i=2, j=1
+i=2, j=2
+i=2, j=3
+---
+```
+
+**Example 2:** Nested loops to print stars in a triangular pattern.
+
+```python
+print("=== Right-Angled Triangle ===")
+n = 5
+for i in range(1, n + 1):
+    for j in range(i):      # Inner loop runs 'i' times
+        print("*", end=" ")
+    print() # New line after each row
+```
+
+**Output:**
+
+```
+*
+* *
+* * *
+* * * *
+* * * * *
+```

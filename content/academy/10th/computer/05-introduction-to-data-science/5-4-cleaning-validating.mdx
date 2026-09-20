@@ -1,0 +1,84 @@
+---
+title: "Cleaning and Validating Data"
+description: "Raw data, common errors, validation techniques, and cleaning methods."
+order: 504
+---
+
+## 5.4 Cleaning and Validating Data
+
+After collecting data, the next important step is to clean and validate it. Raw data is often messy. It may contain errors, missing values, or even wrong entries. If we use this data without checking it, our analysis will give wrong results. This step ensures that the data we analyze later is trustworthy.
+
+### Raw Data
+
+**Raw data** is the original information we collect from people, sensors, websites, or apps. It has not been checked or cleaned yet. For example, assume that 20 students filled your survey about favorite sports. Some entries may look like this:
+
+**Table 5.2: Raw Data about Favorite Sport of Students**
+
+| ID | Name | Favorite Sport | Frequency per week | Time of Day |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | Ahmad | cricket | Daily | Evening |
+| 2 | Ali | | Weekly | Afternoon |
+| 3 | Sara | Football | Daily | |
+| 4 | Sana | Footbal | Daliy | Evening |
+
+Table 5.2 contains:
+
+- Spelling errors (e.g., Footbal, Daliy)
+- Missing entries (ID 2 and 3)
+- Mixed capitalizations (e.g., cricket, Football)
+
+Such data needs cleaning.
+
+### Common Data Errors (Missing, Duplicate, Outliers)
+
+**Table 5.3: Common Issues in Raw Data**
+
+| ID | Error Type | Example |
+| :-: | :--- | :--- |
+| 1 | Missing data | Blank cells (e.g., no sport name or study time) |
+| 2 | Duplicate entries | Same student entered twice |
+| 3 | Inconsistent formats | "Cricket", "cricket", "CRICKET" |
+| 4 | Spelling mistakes | "Footbal", "Daliy" |
+| 5 | Outliers (strange values) | Frequency = 1000 times/week |
+
+### Data Validation Techniques
+
+**Data validation** means checking if the data:
+
+- Follows correct rules (e.g., only valid sport names)
+- Has the right type of values (e.g., numbers where numbers are expected)
+- Is not fake or silly
+
+**Example Validation Rule:** Only allow one of these values for "Favorite Sport": Football, Cricket, Badminton, Hockey.
+
+**Validation in Surveys:**
+
+- Use multiple choice instead of blank text boxes.
+- Make important questions required so no one skips them.
+- Use dropdowns or checkboxes to reduce spelling mistakes.
+
+> **Tidbit:** Tools like Google Sheets and Excel provide rules that can help validate data.
+
+### Data Cleaning Methods
+
+Once we find mistakes, we need to fix or remove them. This is called **data cleaning**.
+
+The following are a few basic steps to clean data:
+
+- Fix spelling errors: "Footbal" -> "Football"
+- Standardize formats: "CRICKET" -> "Cricket"
+- Remove duplicates: Delete repeated entries for the same student.
+- Handle missing values: Ask the person again OR remove the row.
+- Fix invalid data: If frequency is written as "ten hundred", fix it or remove it.
+
+### Why Cleaning Data Matters
+
+Suppose we skip this step and analyze data that includes:
+
+- Misspelled sports ("Cricket" and "Cricket")
+- Missing study times
+- Duplicates
+
+Our result might say: "Football: 3 votes, Cricket: 1 vote, Cricket: 2 votes" — this gives the wrong picture, because "Cricket" and "Cricket" are the same sport!
+
+In summary, clean data leads to smart decisions. Dirty data leads to incorrect results.

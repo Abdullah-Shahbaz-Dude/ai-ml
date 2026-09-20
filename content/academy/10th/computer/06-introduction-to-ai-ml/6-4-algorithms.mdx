@@ -1,0 +1,48 @@
+---
+title: "Supervised and Unsupervised Algorithms"
+description: "Common data science algorithms including linear regression, decision trees, and k-means clustering."
+order: 604
+---
+
+## 6.4 Supervised and Unsupervised Algorithms
+
+As stated in the previous chapter, Data Science uses various algorithms to find patterns, make predictions, or analyze large data. Choosing the right algorithm depends on the type of data and the kind of problem you are trying to solve.
+
+Some common data science algorithms are:
+
+- **Linear Regression:** Predicts future values based on a straight-line relationship (e.g., predicting student scores from study hours).
+- **Decision Trees:** Uses a tree-like model to make decisions based on yes/no questions (e.g., predicting if a customer will buy or not).
+- **K-Means (Clustering):** Groups similar items together (e.g., grouping students with similar interests).
+
+These algorithms help organizations solve real-world problems such as predicting exam results, grouping customers for better marketing, and identifying patterns in fraud or health data.
+
+> **Tidbit:** Think of an algorithm like a recipe in the kitchen. It tells the computer what ingredients (data) to use and what steps to follow to get the final dish (prediction or group).
+
+### 6.4.1 Linear Regression
+
+**Simple Linear Regression** helps us predict a value based on the relationship between two things. For example, a teacher wants to predict how well students will perform in a test based on the number of hours they studied. Here, study hours are taken as input (X) while test score is used as output (Y). Linear regression finds a line that best fits the data and helps predict marks if a student studied for, say, 6 hours.
+
+Predicting sales, temperature, or student performance based on past data are among the use cases of linear regression.
+
+**Scenario:** A teacher wants to predict student test scores based on their study hours using data provided in Table 6.5. Linear Regression draws a best-fit straight line to predict future values.
+
+**Table 6.5: Student Data**
+
+| Study Hours | Test Scores |
+| :---: | :---: |
+| 1 | 35 |
+| 2 | 40 |
+| 3 | 45 |
+| 4 | 50 |
+| 5 | 55 |
+| 6 | 60 |
+| 7 | 65 |
+| 8 | 70 |
+| 9 | 75 |
+| 10 | 80 |
+
+In this graph, blue dots are actual student scores, while the blue line shows the predicted trend. If a student studies for 6.5 hours, the model can predict their score using the line.
+
+> **Do You Know?**
+> - Simple linear regression uses just one independent variable (input) to predict one outcome.
+> - In real life, outcomes usually depend on many things. Multiple linear regression helps the computer understand more complex patterns and improve prediction accuracy.

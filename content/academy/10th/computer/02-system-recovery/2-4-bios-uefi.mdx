@@ -1,0 +1,60 @@
+---
+title: "BIOS/UEFI and Boot Process Awareness"
+description: "BIOS, UEFI, POST, boot order, and boot repair."
+order: 204
+---
+
+## 2.4 BIOS/UEFI and Boot Process Awareness
+
+When you press the power button on your computer, several hidden steps take place before the operating system (like Windows) appears on the screen. These early steps are controlled by special built-in software called **firmware**.
+
+### 2.4.1 Role of BIOS / UEFI in Computer Startup
+
+All computers have special software built into the motherboard called **firmware**. It is not stored on the hard drive and does not get deleted when the computer is turned off. Firmware gives the computer basic instructions on how to start.
+
+Two common types of firmware are:
+
+- **BIOS** — older firmware software that shows a basic, text-only menu and works with the keyboard only.
+- **UEFI** — newer type of firmware software that supports a graphical menu using both mouse and keyboard, and larger hard drives.
+
+**Role of BIOS/UEFI in Starting the Computer:**
+
+- Checks if the hardware is working correctly (like RAM, keyboard, and hard drive).
+- Finds the boot device (USB, hard disk, etc.) and starts the operating system.
+- Allows users to change system settings like date, time, and boot order.
+
+> **Do You Know?**
+> BIOS was first developed in the 1980s, while UEFI is now used in most modern computers because it is faster and more secure.
+
+### 2.4.2 The POST Test
+
+POST stands for **Power-On Self-Test**. It is the first thing the firmware does after the computer is turned on. POST checks the most important hardware to make sure everything is working properly. If all parts are fine, the computer continues to load the operating system. If something is wrong, it may beep or show an error message on the screen.
+
+**Example:** If the RAM is missing, the computer will beep continuously.
+
+### 2.4.3 Accessing BIOS and Resetting to Defaults
+
+Sometimes you need to enter BIOS/UEFI to change settings or fix problems.
+
+**How to Open BIOS/UEFI Settings:**
+
+1. Shut down your computer.
+2. Turn it on and immediately press a key like **Del, F2, F10**, or **Esc** (the correct key depends on the brand, like HP, Dell, or MSI).
+3. The BIOS or UEFI screen will appear.
+
+**Resetting to Default Settings:**
+
+If the wrong settings are saved, you can restore the system to its original state by selecting "Load Setup Defaults" or "Reset to Default" inside BIOS/UEFI settings.
+
+### 2.4.4 Boot Order and Boot Repair
+
+Boot order means the sequence in which the computer looks for a device to load the operating system. For example, it may try the USB drive first, then the hard drive.
+
+**How to Change Boot Order:**
+
+1. Enter BIOS/UEFI settings.
+2. Go to the Boot tab or menu.
+3. Move your desired device (e.g., USB) to the top of the list.
+4. Save changes and exit.
+
+Sometimes the computer cannot start due to missing files or errors. This can be fixed by using **Startup Repair** from a Windows recovery USB or DVD.

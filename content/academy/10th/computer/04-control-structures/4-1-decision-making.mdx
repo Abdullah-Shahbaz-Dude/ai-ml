@@ -1,0 +1,40 @@
+---
+title: "Decision Making"
+description: "if statement and conditional decision making in Python."
+order: 401
+---
+
+## 4.1 Decision Making
+
+Decision making in programming allows the program to choose different actions based on conditions. This is similar to how we make decisions in real life. For example, deciding whether to take an umbrella based on the weather situation. Python provides a variety of conditional statements to implement decision making.
+
+### 4.1.1 if Statement
+
+The **if** statement lets us make decisions based on conditions. If the condition is true, it runs a block of code. In Python, indentation defines the structure, block, or scope of your code. Proper indentation is mandatory. Incorrect indentation may cause an **Indentation Error**.
+
+```python
+# Syntax of if statement
+if condition:
+    # code to run if the condition is true
+```
+
+```python
+weather = "rainy"
+temperature = 10
+
+if weather == "rainy":
+    if temperature < 15:
+        print("Wear a raincoat")
+    else:
+        print("Take an umbrella")
+else:
+    print("Enjoy your day!")
+```
+
+**Output:**
+
+```
+Wear a raincoat
+```
+
+**Explanation:** In this example, the code checks if the weather is rainy. If it is, it then checks if the temperature is below 15 degrees. If both conditions are true, it prints "Wear a raincoat". If the weather is rainy but the temperature is not below 15 degrees, it prints "Take an umbrella". If the weather is not rainy, it prints "Enjoy your day!".

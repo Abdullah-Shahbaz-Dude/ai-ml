@@ -1,0 +1,142 @@
+---
+title: "Operators and Expressions"
+description: "Arithmetic, comparison, assignment, logical operators, and operator precedence in Python."
+order: 303
+---
+
+## 3.3 Operators and Expressions
+
+Operators are symbols that perform operations on operands. An expression is a combination of operators and values that produces a result. Let's explore different types of operators in Python.
+
+### 3.3.1 Arithmetic Operators
+
+Arithmetic operators are used to perform basic mathematical operations such as addition, subtraction, multiplication, division, modulus, exponentiation, and floor division.
+
+```python
+a = 10
+b = 3
+
+print(a, "+", b, "=", a + b)     # Output: 10 + 3 = 13
+print(a, "*", b, "=", a * b)     # Output: 10 * 3 = 30
+print(a, "/", b, "=", a / b)     # Output: 10 / 3 = 3.3333333333333335
+print(a, "//", b, "=", a // b)   # Output: 10 // 3 = 3
+print(a, "%", b, "=", a % b)     # Output: 10 % 3 = 1
+print(a, "**", b, "=", a ** b)   # Output: 10 ** 3 = 1000
+```
+
+### 3.3.2 Comparison Operators
+
+Comparison operators are used to compare two values or expressions. They determine the relational logic between them, such as equality, inequality, greater than, less than, and so on. These operators return a Boolean value (True or False) based on the comparison result.
+
+```python
+x = 10
+y = 5
+
+print(x, ">", y, "=", x > y)     # Output: 10 > 5 = True
+print(x, "<", y, "=", x < y)     # Output: 10 < 5 = False
+print(x, "==", y, "=", x == y)   # Output: 10 == 5 = False
+print(x, "!=", y, "=", x != y)   # Output: 10 != 5 = True
+print(x, ">=", y, "=", x >= y)   # Output: 10 >= 5 = True
+print(x, "<=", y, "=", x <= y)   # Output: 10 <= 5 = False
+```
+
+The above code demonstrates Python's comparison operators by defining two variables, `x` and `y`, and comparing them using various operators like `>`, `<`, `==`, `!=`, `>=`, and `<=`.
+
+### 3.3.3 Assignment Operators
+
+Assignment operators are used to assign values to variables. The most common assignment operator is the equal sign (`=`), which assigns the value on the right to the variable on the left. There are also compound assignment operators like `+=`, `-=`, `*=`, and `/=`, which combine arithmetic operations with assignment.
+
+```python
+a = 10
+b = 5
+
+x = a; print("a =", x)               # Output: a = 10
+a += b; print("a after addition =", a)       # Output: a = 15
+a -= b; print("a after subtraction =", a)    # Output: a = 10
+a *= b; print("a after multiplication =", a) # Output: a = 50
+a /= b; print("a after division =", a)       # Output: a = 10.0
+a //= b; print("a after floor division =", a) # Output: a = 2.0
+a %= b; print("a after modulus =", a)        # Output: a = 2.0
+a **= b; print("a after exponentiation =", a) # Output: a = 32.0
+```
+
+The above code illustrates the use of compound assignment operators in Python. It starts by assigning a value to a variable `a`, then demonstrates various assignment operations. Each operation updates the value of `a` and the results are printed.
+
+### 3.3.4 Logical Operators
+
+Logical operators are used to combine multiple conditions or expressions. The most common logical operators are `and`, `or`, and `not`. They are used to perform logical operations and return Boolean values based on the evaluation of the expressions involved.
+
+```python
+x = True
+y = False
+
+logical_and = x and y
+print(x, "and", y, "=", logical_and)   # Output: True and False = False
+
+logical_or = x or y
+print(x, "or", y, "=", logical_or)     # Output: True or False = True
+
+logical_not_x = not x
+print("not", x, "=", logical_not_x)    # Output: not True = False
+
+logical_not_y = not y
+print("not", y, "=", logical_not_y)    # Output: not False = True
+```
+
+### 3.3.5 Operator Precedence in Python
+
+Operator precedence determines the order in which operations are performed in an expression. In Python as well as in Mathematics, certain operators have higher precedence and are evaluated before others.
+
+- **Parentheses `()`:** Highest precedence. Operations inside parentheses are performed first. `(3 + 2) * 4` evaluates to `20`.
+- **Exponentiation `**`:** Performs power operations next. `2 ** 3 * 4` evaluates to `32`.
+- **Multiplication `*`, Division `/`, and Modulus `%`:** These operations come next.
+- **Addition `+` and Subtraction `-`:** These have lower precedence compared to multiplication and division.
+
+**Example:**
+
+```python
+print("=== PYTHON OPERATOR PRECEDENCE DEMONSTRATION ===\n")
+
+print("1. ARITHMETIC OPERATORS:")
+print(f"3 + 2 * 5    = {3 + 2 * 5}")   # Multiplication before addition
+print(f"(3 + 2) * 5  = {(3 + 2) * 5}") # Parentheses change order
+print(f"2 ** 3 * 4   = {2 ** 3 * 4}")  # Exponentiation before multiplication
+print(f"15 / 3 * 2   = {15 / 3 * 2}")  # Division and multiplication (left to right)
+print(f"15 // 4 + 2  = {15 // 4 + 2}") # Floor division before addition
+print(f"11 // 4 + 2  = {11 // 4 + 2}") # Floor division before addition
+print(f"17 % 5 * 2   = {17 % 5 * 2}")  # Modulo before multiplication
+```
+
+**Output:**
+
+```
+=== PYTHON OPERATOR PRECEDENCE DEMONSTRATION ===
+
+1. ARITHMETIC OPERATORS:
+3 + 2 * 5    = 13
+(3 + 2) * 5  = 25
+2 ** 3 * 4   = 32
+15 / 3 * 2   = 10.0
+15 // 4 + 2  = 5
+11 // 4 + 2  = 4
+17 % 5 * 2   = 4
+```
+
+> **Do You Know?** In Python, `f` before a string is used for string interpolation (embedding variables or expressions inside a string).
+
+> **Tidbit:** Exponentiation is right associative, meaning that when there are multiple `**` operators, Python evaluates them from right to left.
+
+## Summary
+
+- Python is a high-level, versatile programming language known for simplicity and readability.
+- It is used in web development, data analysis, and Artificial Intelligence.
+- Programming involves giving precise instructions to computers.
+- Download Python from **python.org** (latest version).
+- Installation steps: Download -> Run installer -> Check "Add Python to PATH" -> Install.
+- IDE Options: PyCharm, VS Code, IDLE.
+- Online Option: Google Colab (cloud-based, no installation).
+- Arithmetic: `+`, `-`, `*`, `/`, `//`, `%`, `**`
+- Comparison: `>`, `<`, `==`, `!=`, `>=`, `<=`
+- Assignment: `=`, `+=`, `-=`, `*=`, `/=`, `//=`, `%=`
+- Logical: `and`, `or`, `not`
+- Comments are used to improve code readability: `#`

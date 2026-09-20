@@ -1,0 +1,60 @@
+---
+title: "Evaluating Model Performance"
+description: "Confusion matrix, accuracy, and model performance evaluation in machine learning."
+order: 605
+---
+
+## 6.5 Evaluating Model Performance
+
+Once a ML model is trained (like predicting who will buy a product or whether a message is spam), we need to measure the performance of the model. This helps in deciding if the model is accurate and reliable. In this section, we will explore important performance metrics with simple definitions and examples.
+
+### 6.5.1 Confusion Matrix
+
+A **confusion matrix** is a simple table that shows how many predictions/classifications were correct or incorrect.
+
+**Table 6.6: Confusion Matrix**
+
+| | Predicted: Pass | Predicted: Fail |
+| :--- | :---: | :---: |
+| **Actual: Pass** | True Positive (TP) | False Negative (FN) |
+| **Actual: Fail** | False Positive (FP) | True Negative (TN) |
+
+- **TP** = Model predicted pass, and the student actually passed.
+- **TN** = Model predicted fail, and the student actually failed.
+- **FP** = Model predicted pass, but the student actually failed.
+- **FN** = Model predicted fail, but the student actually passed.
+
+The confusion matrix helps us understand whether a model is making classification or prediction mistakes and helps in calculating the accuracy of the model.
+
+### 6.5.2 Accuracy
+
+**Accuracy (A)** tells us how many predictions were correct out of all predictions made.
+
+It is calculated as follows:
+
+```
+Accuracy = (TP + TN) / (TP + TN + FP + FN)
+```
+
+Let us assume we have data for 15 students. In reality, 8 students passed while 7 failed. The model produced the following results:
+
+- TP = Correctly predicted pass = 7
+- TN = Correctly predicted fail = 5
+- FP = Wrongly predicted pass = 2
+- FN = Wrongly predicted fail = 1
+
+Using the formula:
+
+```
+A = (7 + 5) / (7 + 5 + 2 + 1) = 12 / 15 = 0.80 or 80%
+```
+
+## Summary
+
+- AI enables machines to perform smart tasks.
+- ML, a part of AI, allows machines to learn from data to make predictions or identify patterns without being explicitly programmed every time.
+- **Supervised Learning** (e.g., predicting student grades or customer purchases)
+- **Unsupervised Learning** (e.g., grouping people by preferences or behavior)
+- **Linear Regression** for predicting values
+- **Decision Trees** for making decisions
+- **K-Means Clustering** for finding patterns in data
