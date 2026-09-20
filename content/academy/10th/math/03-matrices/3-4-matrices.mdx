@@ -1,0 +1,239 @@
+---
+title: "3.4 Multiplication of Matrices"
+description: "Conformable multiplication, commutative and associative laws, distributive laws (continued)."
+order: 7
+---
+
+## 3.4 Multiplication of Matrices
+
+A matrix $A$ is said to be conformable for multiplication with a matrix $B$ if the number of columns of $A$ is equal to the number of rows of $B$.
+
+Thus, if $A$ and $B$ are given two matrices of order $m$-by-$n$ and $n$-by-$p$ respectively, then the product of matrices $A$ and $B$ is denoted by $AB$ and its order will be $m$-by-$p$.
+
+The order of $AB$ is $m$-by-$p$ = number of rows of $A$ by number of columns of $B$.
+
+> **Remember!**  
+> Number of rows of $A$ $\rightarrow$ $A$ $m$-by-$n$ must be same $\rightarrow$ $B$ $n$-by-$p$ $\rightarrow$ Number of columns of $B$  
+> Product $AB$ is of order $m$-by-$p$
+
+Let us explain the concept of multiplication of matrices with the help of an example from our daily life.
+
+Talmeez purchased $7$ books and $6$ pencils at the rate of Rs. $20$ and Rs. $3$ per article respectively from shop No. $1$ and he purchased same number of books and pencils at the rate of Rs. $22$ and Rs. $4$ per article respectively from Shop No. $2$. Majid purchased $5$ books and $8$ pencils from Shop No. $1$ at the same rate Talmeez purchased. Majid purchased same number of books and pencils from Shop No. $2$ at the same rate Talmeez purchased.
+
+We show their purchase in the form of tables.
+
+**Table 1**
+
+| | Books | Pencils |
+| :--- | :--- | :--- |
+| Talmeez | $7$ | $6$ |
+| Majid | $5$ | $8$ |
+
+**Table 2**
+
+| | Shop No. $1$ | Shop No. $2$ |
+| :--- | :--- | :--- |
+| Rate per book | $20$ | $22$ |
+| Rate per pencil | $3$ | $4$ |
+
+Amount paid by Talmeez at Shop No. $1$.
+
+$7 \times 20 + 6 \times 3 = 158$ rupees ...(i)
+
+Amount paid by Talmeez at Shop No. $2$
+
+$7 \times 22 + 6 \times 4 = 178$ rupees ...(ii)
+
+Amount paid by Majid at shop No. $1$
+
+$5 \times 20 + 8 \times 3 = 124$ rupees ...(iii)
+
+Amount paid by Majid at shop No. $2$
+
+$5 \times 22 + 8 \times 4 = 142$ rupees ...(iv)
+
+We show entries of the two tables in the form of matrices.
+
+**Table 1**
+
+$\begin{bmatrix} 7 & 6 \\ 5 & 8 \end{bmatrix}$
+
+**Table 2**
+
+$\begin{bmatrix} 20 & 22 \\ 3 & 4 \end{bmatrix}$
+
+Calculations given above is shown in the form of matrix.
+
+$\begin{bmatrix} 7 \times 20 + 6 \times 3 & 7 \times 22 + 6 \times 4 \\ 5 \times 20 + 8 \times 3 & 5 \times 22 + 8 \times 4 \end{bmatrix}$ see(i),(ii),(iii)and (iv)
+
+$= \begin{bmatrix} 158 & 178 \\ 124 & 142 \end{bmatrix}$
+
+For example, $A = \begin{bmatrix} 9 & 7 \\ 4 & 3 \end{bmatrix}, B = \begin{bmatrix} 2 & 6 \\ 5 & 8 \end{bmatrix}$
+
+Now, $AB = \begin{bmatrix} 9 & 7 \\ 4 & 3 \end{bmatrix} \begin{bmatrix} 2 & 6 \\ 5 & 8 \end{bmatrix}$
+
+#### Example 5
+
+If $A = \begin{bmatrix} 2 & 0 \\ 5 & -3 \end{bmatrix}, B = \begin{bmatrix} -2 \\ 1 \end{bmatrix}$, then find:  
+(i) $AB$, if possible. (ii) $BA$, if possible.
+
+**Solution** (i) Number of columns in matrix $A = 2$
+
+Number of rows in matrix $B = 2$
+
+Thus, $AB$ is possible
+
+Now $AB = \begin{bmatrix} 2 & 0 \\ 5 & -3 \end{bmatrix} \begin{bmatrix} -2 \\ 1 \end{bmatrix}$
+
+$= \begin{bmatrix} 2 \times (-2) + 0 \times 1 \\ 5 \times (-2) + (-3) \times 1 \end{bmatrix}$
+
+$= \begin{bmatrix} -4 + 0 \\ -10 - 3 \end{bmatrix} = \begin{bmatrix} -4 \\ -13 \end{bmatrix}$
+
+(ii) $BA = \begin{bmatrix} -2 \\ 1 \end{bmatrix} \begin{bmatrix} 2 & 0 \\ 5 & -3 \end{bmatrix}$
+
+Number of columns in matrix $B = 1$
+
+Number of rows in matrix $A = 2$
+
+Thus, $BA$ is not possible
+
+> **Skilled Practice!**  
+> If $A = [5 \quad 3]$ and $B = \begin{bmatrix} -2 \\ 1 \end{bmatrix}$, then find $AB$ and its order.
+
+### 3.4.1 Commutative Law of Multiplication of Matrices
+
+Consider $A = \begin{bmatrix} 5 & 2 \\ 3 & 4 \end{bmatrix}, B = \begin{bmatrix} 1 & 5 \\ 0 & -2 \end{bmatrix}$
+
+$AB = \begin{bmatrix} 5 & 2 \\ 3 & 4 \end{bmatrix} \begin{bmatrix} 1 & 5 \\ 0 & -2 \end{bmatrix}$
+
+$= \begin{bmatrix} 5 \times 1 + 2 \times 0 & 5 \times 5 + 2 \times (-2) \\ 3 \times 1 + 4 \times 0 & 3 \times 5 + 4 \times (-2) \end{bmatrix}$
+
+$= \begin{bmatrix} 5 + 0 & 25 - 4 \\ 3 + 0 & 15 - 8 \end{bmatrix} = \begin{bmatrix} 5 & 21 \\ 3 & 7 \end{bmatrix}$ ...(i)
+
+Now $BA = \begin{bmatrix} 1 & 5 \\ 0 & -2 \end{bmatrix} \begin{bmatrix} 5 & 2 \\ 3 & 4 \end{bmatrix}$
+
+$= \begin{bmatrix} 1 \times 5 + 5 \times 3 & 1 \times 2 + 5 \times 4 \\ 0 \times 5 + (-2) \times 3 & 0 \times 2 + (-2) \times 4 \end{bmatrix}$
+
+$= \begin{bmatrix} 5 + 15 & 2 + 20 \\ 0 - 6 & 0 - 8 \end{bmatrix} = \begin{bmatrix} 20 & 22 \\ -6 & -8 \end{bmatrix}$ ...(ii)
+
+From (i) and (ii), it is verified that $AB \neq BA$
+
+Thus, commutative law under multiplication does not hold in general in the multiplication of matrices.
+
+### 3.4.2 Associative Law of Multiplication of Matrices
+
+If $A, B$ and $C$ are any three matrices, then $(AB)C = A(BC)$ is called associative law of multiplication of matrices.
+
+Let $A = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}, B = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix}, C = \begin{bmatrix} 1 & 2 \\ 4 & 0 \end{bmatrix}$
+
+$AB = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix} \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix} = \begin{bmatrix} 1(2) + 0(0) & 1(1) + 0(3) \\ 2(2) + 1(0) & 2(1) + 1(3) \end{bmatrix} = \begin{bmatrix} 2 + 0 & 1 + 0 \\ 4 + 0 & 2 + 3 \end{bmatrix} = \begin{bmatrix} 2 & 1 \\ 4 & 5 \end{bmatrix}$
+
+Now, $(AB)C = \begin{bmatrix} 2 & 1 \\ 4 & 5 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 4 & 0 \end{bmatrix}$
+
+$= \begin{bmatrix} 2(1) + 1(4) & 2(2) + 1(0) \\ 4(1) + 5(4) & 4(2) + 5(0) \end{bmatrix} = \begin{bmatrix} 2 + 4 & 4 + 0 \\ 4 + 20 & 8 + 0 \end{bmatrix} = \begin{bmatrix} 6 & 4 \\ 24 & 8 \end{bmatrix}$ ...(i)
+
+$BC = \begin{bmatrix} 2 & 1 \\ 0 & 3 \end{bmatrix} \begin{bmatrix} 1 & 2 \\ 4 & 0 \end{bmatrix}$
+
+$= \begin{bmatrix} 2(1) + 1(4) & 2(2) + 1(0) \\ 0(1) + 3(4) & 0(2) + 3(0) \end{bmatrix} = \begin{bmatrix} 2 + 4 & 4 + 0 \\ 0 + 12 & 0 + 0 \end{bmatrix} = \begin{bmatrix} 6 & 4 \\ 12 & 0 \end{bmatrix}$
+
+$A(BC) = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix} \begin{bmatrix} 6 & 4 \\ 12 & 0 \end{bmatrix}$
+
+$= \begin{bmatrix} 1(6) + 0(12) & 1(4) + 0(0) \\ 2(6) + 1(12) & 2(4) + 1(0) \end{bmatrix} = \begin{bmatrix} 6 + 0 & 4 + 0 \\ 12 + 12 & 8 + 0 \end{bmatrix} = \begin{bmatrix} 6 & 4 \\ 24 & 8 \end{bmatrix}$ ...(ii)
+
+Hence, from (i) and (ii)
+
+$(AB)C = A(BC)$
+
+Associative law of multiplication of matrices holds.
+
+### 3.4.3 Distributive Laws of Multiplication Over Addition and Subtraction
+
+**(a)** Let $A, B$ and $C$ be any three matrices, then distributive laws of multiplication over addition are as follows:
+
+(i) $A(B + C) = AB + AC$ (Left distributive law over addition)  
+(ii) $(A + B)C = AC + BC$ (Right distributive law over addition)
+
+Let $A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, B = \begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix}, C = \begin{bmatrix} 1 & 0 \\ 5 & 2 \end{bmatrix}$
+
+$A(B + C) = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \left( \begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix} + \begin{bmatrix} 1 & 0 \\ 5 & 2 \end{bmatrix} \right)$
+
+$= \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 4 & 1 \\ 7 & 6 \end{bmatrix}$
+
+$= \begin{bmatrix} 1(4) + 2(7) & 1(1) + 2(6) \\ 0(4) + 1(7) & 0(1) + 1(6) \end{bmatrix}$
+
+$= \begin{bmatrix} 4 + 14 & 1 + 12 \\ 0 + 7 & 0 + 6 \end{bmatrix} = \begin{bmatrix} 18 & 13 \\ 7 & 6 \end{bmatrix}$ ...(i)
+
+$AB = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 3 & 1 \\ 2 & 4 \end{bmatrix} = \begin{bmatrix} 3 + 4 & 1 + 8 \\ 0 + 2 & 0 + 4 \end{bmatrix} = \begin{bmatrix} 7 & 9 \\ 2 & 4 \end{bmatrix}$
+
+$AC = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 5 & 2 \end{bmatrix} = \begin{bmatrix} 1 + 10 & 0 + 4 \\ 0 + 5 & 0 + 2 \end{bmatrix} = \begin{bmatrix} 11 & 4 \\ 5 & 2 \end{bmatrix}$
+
+$AB + AC = \begin{bmatrix} 7 & 9 \\ 2 & 4 \end{bmatrix} + \begin{bmatrix} 11 & 4 \\ 5 & 2 \end{bmatrix} = \begin{bmatrix} 7 + 11 & 9 + 4 \\ 2 + 5 & 4 + 2 \end{bmatrix} = \begin{bmatrix} 18 & 13 \\ 7 & 6 \end{bmatrix}$ ...(ii)
+
+Hence, from (i) and (ii)
+
+$A(B + C) = AB + AC$
+
+Similarly, we can verify right distributive law over addition.
+
+**(b)** If $A, B$ and $C$ be any three matrices, then distributive laws of multiplication over subtraction are as follows:
+
+(i) $A(B - C) = AB - AC$ (Left distributive law over subtraction)  
+(ii) $(A - B)C = AC - BC$ (Right distributive law over subtraction)
+
+Let $A = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix}, B = \begin{bmatrix} 4 & 3 \\ 1 & 2 \end{bmatrix}, C = \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$
+
+$A(B - C) = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \left( \begin{bmatrix} 4 & 3 \\ 1 & 2 \end{bmatrix} - \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix} \right)$
+
+$= \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 4 - 2 & 3 - 1 \\ 1 - 0 & 2 - 1 \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 2 & 2 \\ 1 & 1 \end{bmatrix}$
+
+$= \begin{bmatrix} 1(2) + 2(1) & 1(2) + 2(1) \\ 0(2) + 1(1) & 0(2) + 1(1) \end{bmatrix}$
+
+$= \begin{bmatrix} 2 + 2 & 2 + 2 \\ 0 + 1 & 0 + 1 \end{bmatrix} = \begin{bmatrix} 4 & 4 \\ 1 & 1 \end{bmatrix}$ ...(i)
+
+$AB = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 4 & 3 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 1(4) + 2(1) & 1(3) + 2(2) \\ 0(4) + 1(1) & 0(3) + 1(2) \end{bmatrix}$
+
+$= \begin{bmatrix} 4 + 2 & 3 + 4 \\ 0 + 1 & 0 + 2 \end{bmatrix} = \begin{bmatrix} 6 & 7 \\ 1 & 2 \end{bmatrix}$
+
+$AC = \begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 2 & 1 \\ 0 & 1 \end{bmatrix}$
+
+$= \begin{bmatrix} 1(2) + 2(0) & 1(1) + 2(1) \\ 0(2) + 1(0) & 0(1) + 1(1) \end{bmatrix}$
+
+$= \begin{bmatrix} 2 + 0 & 1 + 2 \\ 0 + 0 & 0 + 1 \end{bmatrix} = \begin{bmatrix} 2 & 3 \\ 0 & 1 \end{bmatrix}$
+
+$AB - AC = \begin{bmatrix} 6 & 7 \\ 1 & 2 \end{bmatrix} - \begin{bmatrix} 2 & 3 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 6 - 2 & 7 - 3 \\ 1 - 0 & 2 - 1 \end{bmatrix} = \begin{bmatrix} 4 & 4 \\ 1 & 1 \end{bmatrix}$ ...(ii)
+
+Hence, from (i) and (ii)
+
+$A(B - C) = AB - AC$
+
+Similarly, we can verify right distributive law over subtraction.
+
+### 3.4.4 Multiplicative Identity of a Matrix
+
+The multiplicative identity of a matrix is a matrix that, when multiplied with any matrix $A$, does not change it. i.e., $AI = IA = A$
+
+Let $A = \begin{bmatrix} 2 & 3 \\ 4 & 1 \end{bmatrix}$
+
+$AI = \begin{bmatrix} 2 & 3 \\ 4 & 1 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 2(1) + 3(0) & 2(0) + 3(1) \\ 4(1) + 1(0) & 4(0) + 1(1) \end{bmatrix} = \begin{bmatrix} 2 + 0 & 0 + 3 \\ 4 + 0 & 0 + 1 \end{bmatrix} = \begin{bmatrix} 2 & 3 \\ 4 & 1 \end{bmatrix} = A$
+
+$IA = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \begin{bmatrix} 2 & 3 \\ 4 & 1 \end{bmatrix} = \begin{bmatrix} 1(2) + 0(4) & 1(3) + 0(1) \\ 0(2) + 1(4) & 0(3) + 1(1) \end{bmatrix}$
+
+$= \begin{bmatrix} 2 + 0 & 3 + 0 \\ 0 + 4 & 0 + 1 \end{bmatrix} = \begin{bmatrix} 2 & 3 \\ 4 & 1 \end{bmatrix} = A$
+
+Hence, $I$ is multiplicative identity of a matrix $A$.
+
+## EXERCISE 3.4
+
+1. Find $AB$ and $BA$, if possible.  
+   (i) $A = \begin{bmatrix} 1 & 2 \\ -1 & 0 \end{bmatrix}, B = \begin{bmatrix} 3 & 2 \\ 1 & -1 \end{bmatrix}$ (ii) $A = [1 \quad -2], B = \begin{bmatrix} 3 \\ -4 \end{bmatrix}$  
+   (iii) $A = \begin{bmatrix} 4 \\ 4 \end{bmatrix}, B = [2 \quad 5]$ (iv) $A = \begin{bmatrix} 1 & 2 \\ -1 & 1 \\ 3 & 0 \end{bmatrix}, B = \begin{bmatrix} -1 & 4 & 1 \\ 2 & 3 & 1 \end{bmatrix}$  
+   (v) $A = \begin{bmatrix} 1 & 2 & 2 \\ 3 & 1 & 1 \end{bmatrix}, B = \begin{bmatrix} 1 & 5 \\ 2 & 4 \\ 1 & 6 \end{bmatrix}$
+
+2. Verify each statement, using $A = \begin{bmatrix} 5 & 1 \\ -1 & 4 \end{bmatrix}, B = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$ and $C = \begin{bmatrix} 5 & 1 \\ 1 & 4 \end{bmatrix}$.  
+   (i) $AB \neq BA$ (ii) $A(B - C) = AB - AC$  
+   (iii) $A(BC) = (AB)C$ (iv) $(BC)^t = C^t B^t$  
+   (v) $(B + C)A = BA + CA$
+
+3. If $\begin{bmatrix} 4 & a \\ b & 3 \end{bmatrix} \begin{bmatrix} 6 \\ 6 \end{bmatrix} = \begin{bmatrix} 6 \\ 6 \end{bmatrix}$, then find the values of $a$ and $b$.
+
+4. If $\begin{bmatrix} x & 1 \\ y & 2 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 3 & -1 \end{bmatrix} = \begin{bmatrix} 7 & -1 \\ 4 & -2 \end{bmatrix}$, then find the values of $x$ and $y$.

@@ -1,0 +1,273 @@
+---
+title: "4.1 Function"
+description: "Definition, operations, composition, inverse, vertical and horizontal line tests; EXERCISE 4.1."
+order: 1
+---
+
+## Students' Learning Outcomes
+
+After completing this unit, the students will be able to:
+- Explain operations on functions and compositions of functions.
+- Define inverse functions and demonstrate their domain and range with examples.
+- Formulate composite functions as defined by $(f \circ g)(x) = f(g(x))$.
+- Apply concepts from functions to real-world problems (such as finance, transportation and sales).
+- Plot graphs of absolute valued functions.
+- Solve absolute value linear equations and inequalities in one variable and express the solution as a range of values on a number line.
+- Apply concepts of absolute valued functions to real-world problems (such as to calculate energy wave, magnitude and distance).
+
+## INTRODUCTION
+
+This unit explores the foundational and applied concepts of functions, beginning with operations on functions and compositions of functions, enabling students to combine multiple functions and understand their interactions. Students will define inverse functions, determine their domains and ranges and illustrate these with clear examples. The unit also emphasizes the formulation and interpretation of composite functions. Students will apply function concepts to real-life contexts such as finance, transportation and sales, making mathematics practical and relevant. Additionally, the unit covers absolute value functions graphing them, solving linear equations and inequalities involving absolute values and expressing solutions on a number line.
+
+## 4.1 Function
+
+If $X$ and $Y$ are two non-empty sets, then a function from a set $X$ to a set $Y$ is a rule that assigns each element of set $X$ exactly one element in set $Y$. It is written as $f : X \rightarrow Y$, where the set $X$ is called the domain and the set $Y$ is called the co-domain of function $f$. While the range is the subset of the co-domain that contains only the actual output values produced by the function $f$.
+If $f(a) = 1$, then 1 is called image of $a$ under $f$ and $a$ is called a pre-image of 1.
+For example, $f(a) = 1, f(b) = 2, f(c) = 3, f(d) = 4$
+We can see that all elements in $X$ have only one image in $Y$. Therefore, $f$ is a function.
+Domain $X = \{a, b, c, d\}$
+Co-domain $Y = \{1, 2, 3, 4, 5\}$
+Range of $f = \{1, 2, 3, 4\}$
+The symbol $f(x)$ is often used to briefly denote a function of $x$. If $y = f(x)$, then by substituting a succession numerical value for '$x$', we can obtain a corresponding succession values for $y$ which stands for the values of the function. Hence in this connection it is sometimes conventional to call '$x$' the independent variable and '$y$' the dependent variable.
+
+> **History!**  
+> Gottfried Wilhelm Leibniz is credited with first introducing the word "function" in a mathematical context. He used the term in 1673 to describe a quantity related to a curve, such as its coordinates or slope.
+
+> **Remember!**  
+> Range is always a subset of the co-domain.
+
+#### Example 1
+
+If $f(x) = x^2 + 3x + 1$, then evaluate
+(i) $f(0)$ (ii) $f(-2)$ (iii) $f(a)$ (iv) $f(x + 1)$
+**Solution** Given that $f(x) = x^2 + 3x + 1$
+(i) $f(0) = (0)^2 + 3(0) + 1 = 1$
+(ii) $f(-2) = (-2)^2 + 3(-2) + 1$
+$= 4 - 6 + 1 = -1$
+(iii) $f(a) = a^2 + 3a + 1$
+(iv) $f(x + 1) = (x + 1)^2 + 3(x + 1) + 1$
+$= x^2 + 2x + 1 + 3x + 3 + 1$
+$= x^2 + 5x + 5$
+
+> **Skilled Practice!**  
+> If $f(x) = 2x^2 + 5x$, then find $f(x + 2)$.
+
+#### Example 2
+
+Find the domain and range of $f(x) = (x + 1)^2$.
+**Solution** As $f(0) = (0 + 1)^2 = 1; f(4) = (4 + 1)^2 = 25; f(-10) = (-10 + 1)^2 = 81;$
+$f\left(\frac{1}{2}\right) = \left(\frac{1}{2} + 1\right)^2 = \frac{9}{4}; f(\sqrt{3}) = (\sqrt{3} + 1)^2 = 7.46; f(-1) = 0$; so on
+For every real number $x, f(x) = (x + 1)^2$ is a non-negative real number. So,
+Domain $f$ = set of all real numbers ; Range $f$ = set of all non-negative real numbers.
+
+### 4.1.1 Operations on Functions
+
+Operations on functions involves performing algebraic operations (addition, subtraction, multiplication and division)
+
+#### a Addition of Functions
+
+If $f(x)$ and $g(x)$ are two functions, then their sum is written as:
+$(f + g)(x) = f(x) + g(x)$
+
+#### Example 3
+
+Let $f(x) = 2x + 3$ and $g(x) = x^2 + x + 1$. Add $f(x)$ and $g(x)$.
+**Solution** $f(x) = 2x + 3$
+$g(x) = x^2 + x + 1$
+$(f + g)(x) = f(x) + g(x)$
+$= (2x + 3) + (x^2 + x + 1) = x^2 + 3x + 4$
+
+#### b Subtraction of Functions
+
+If $f(x)$ and $g(x)$ are two functions, then their difference is written as:
+$(f - g)(x) = f(x) - g(x)$
+
+#### Example 4
+
+Let $f(x) = 5x + 2, g(x) = x^2 - 3$. Find $f(x) - g(x)$
+**Solution** $f(x) = 5x + 2$
+$g(x) = x^2 - 3$
+$(f - g)(x) = f(x) - g(x)$
+$= (5x + 2) - (x^2 - 3)$
+$= 5x + 2 - x^2 + 3 = -x^2 + 5x + 5$
+
+#### c Multiplication of Functions
+
+If $f(x)$ and $g(x)$ are two functions, then their product is written as:
+$(f \cdot g)(x) = f(x) \cdot g(x)$
+
+#### Example 5
+
+Let $f(x) = x + 1, g(x) = 2x - 3$, find $f(x) \cdot g(x)$.
+**Solution** $f(x) = x + 1$
+$g(x) = 2x - 3$
+$(f \cdot g)(x) = f(x) \cdot g(x)$
+$= (x + 1)(2x - 3) = 2x^2 - 3x + 2x - 3$
+$= 2x^2 - x - 3$
+
+#### d Division of Functions
+
+If $f(x)$ and $g(x)$ are two functions, then their quotient is written as:
+$\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}$ for $g(x) \neq 0$
+
+#### Example 6
+
+Let $f(x) = x^2 - 4, g(x) = x + 2$. Find $\left(\frac{f}{g}\right)(x)$, where $x \neq -2$
+**Solution** $f(x) = x^2 - 4$
+$g(x) = x + 2$
+$\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}$
+$= \frac{x^2 - 4}{x + 2}$
+$= \frac{(x + 2)(x - 2)}{(x + 2)} = x - 2$
+
+### 4.1.2 Composition of Functions
+
+Composition of function is a process of combining two or more functions to produce a new single function.
+The composition operator "$o$" takes two functions $f$ and $g$ and results a new function.
+Let us have a look at its definition.
+Let $f : X \rightarrow Y$ and $g : Y \rightarrow Z$ be two functions. Then the composition of $f$ and $g$ denoted by $g \circ f$ is defined as the function $g \circ f : X \rightarrow Z$ given by $g \circ f(x) = g(f(x))$
+*[Diagram of function composition]*  
+**Figure 4.2**
+*[Diagram of function composition mapping]*  
+**Figure 4.3**
+*[Diagram of function composition mapping]*  
+**Figure 4.4**
+*[Diagram of function composition mapping]*  
+**Figure 4.5**
+
+#### Example 7
+
+If $f(x) = 2x + 3, g(x) = x^2$, then find
+(i) $(f \circ g)(x)$ (ii) $(g \circ f)(x)$ (iii) $(f \circ f)(x)$ (iv) $(g \circ g)(x)$
+**Solution** $f(x) = 2x + 3, g(x) = x^2$
+(i) $(f \circ g)(x) = f(g(x))$
+$= f(x^2)$
+$= 2x^2 + 3$
+(ii) $(g \circ f)(x) = g(f(x))$
+$= g(2x + 3)$
+$(g \circ f)(x) = (2x + 3)^2$
+$= 4x^2 + 12x + 9$
+
+> **Remember!**  
+> In general, $(f \circ g)(x) \neq (g \circ f)(x)$
+
+(iii) $(f \circ f)(x) = f(f(x))$
+$= f(2x + 3)$
+$= 2(2x + 3) + 3$
+$= 4x + 9$
+(iv) $(g \circ g)(x) = g(g(x))$
+$= g(x^2)$
+$(g \circ g)(x) = (x^2)^2 = x^4$
+
+#### One-to-One Function
+
+A function $f$ is said to be one-to-one (or injective) if each input maps to a unique output.
+
+#### Onto Function
+
+A function is called onto (or surjective) if every element in the codomain has at least one pre-image in the domain.
+
+#### Bijective Function
+
+A function is called bijective if it is both one-to-one and onto.
+
+### 4.1.3 Inverse Function
+
+A function $f$ takes an input $x$ from a set $X$ and maps it to an output $y$ in a set $Y$, i.e.,
+$f : X \rightarrow Y, f(x) = y$
+Then the inverse function of $f$ denoted by $f^{-1}$, reverses this process. It takes $y$ as input and gives $x$ as output:
+$f^{-1} : Y \rightarrow X, f^{-1}(y) = x$
+*[Diagram of inverse function]*
+Domain of $f$ = Range of $f^{-1}$
+Range of $f$ = Domain of $f^{-1}$
+
+> **Note**  
+> If $y = f(x)$ then $f^{-1}(y) = x$ is called inverse of $f(x)$
+
+Let us understand it with the help of an example:
+Consider $X = \{1, 2, 3\}, Y = \{a, b, c\}$
+and $f : \{(1, a), (2, b), (3, c)\}$, then $f^{-1} : \{(a, 1), (b, 2), (c, 3)\}$
+*[Diagram of function mapping]*  
+**Figure 4.6**
+*[Diagram of inverse function mapping]*  
+**Figure 4.7**
+$f(1) = a$ $f^{-1}(a) = 1$
+$f(2) = b$ $f^{-1}(b) = 2$
+$f(3) = c$ $f^{-1}(c) = 3$
+It is important to note that a function has an inverse if and only if it is one-to-one and onto (bijective).
+
+### 4.1.4 Vertical Line Test
+
+A curve/line drawn in a graph represents a function, if every vertical line intersects the curve/line at most one point.
+*[Graph of a line]*  
+**Figure 4.8**
+Vertical line intersects at one point
+*[Graph of a parabola]*  
+**Figure 4.9**
+Vertical line intersects at one point
+*[Graph of a circle]*  
+**Figure 4.10**
+Vertical line intersects at two points
+Graphs of Figure 4.8 and Figure 4.9 represent graphs of functions and graph of Figure 4.10 does not represent the graph of a function.
+
+### 4.1.5 Horizontal Line Test
+
+If every horizontal line intersects the curve at most one point, then the graph is a one-to-one function.
+The vertical line intersects the graph of $f(x) = x^2$ at only one point, so it is the graph of a function. It fails in horizontal test, so it is not a one to one function.
+*[Graph of parabola with horizontal and vertical lines]*  
+**Figure 4.11**
+
+#### Example 8
+
+Find the inverse of $f(x) = 2x + 3$. Also find domain and range of $f^{-1}(x)$.
+**Solution** $f(x) = 2x + 3$
+$y = 2x + 3$ [Replace $f(x)$ with $y$]
+$y - 3 = 2x$
+$\therefore x = \frac{y - 3}{2}$ [Solve for $x$]
+$f^{-1}(y) = \frac{y - 3}{2}$ [$\because y = f(x) \Rightarrow f^{-1}(y) = x$]
+$f^{-1}(x) = \frac{x - 3}{2}$ [Replacing $y$ by $x$]
+$\begin{cases} \text{Domain } f(x): & \text{All real numbers} \\ \text{Range } f(x): & \text{All real numbers} \end{cases}$
+$\begin{cases} \text{Domain } f^{-1}(x): & \text{All real numbers} \\ \text{Range } f^{-1}(x): & \text{All real numbers} \end{cases}$
+
+#### Example 9
+
+If $f(x) = x^3$, find $f^{-1}(x)$. Also verify that $f(f^{-1}(x)) = f^{-1}(f(x)) = x$.
+**Solution** $f(x) = x^3$
+$y = x^3$ [Replace $f(x)$ with $y$]
+$x^3 = y$
+$x = y^{\frac{1}{3}}$ [Solve for $x$]
+$f^{-1}(y) = y^{\frac{1}{3}}$ [$y = f(x) \Rightarrow f^{-1}(y) = x$]
+$f^{-1}(x) = x^{\frac{1}{3}}$ [Replacing $y$ by $x$]
+$f(f^{-1}(x)) = f(x^{\frac{1}{3}}) = (x^{\frac{1}{3}})^3 = x$
+$f^{-1}(f(x)) = f^{-1}(x^3) = (x^3)^{\frac{1}{3}} = x$
+Hence $f(f^{-1}(x)) = f^{-1}(f(x)) = x$
+
+> **Challenge!**  
+> If $f(x) = -\frac{1}{4}x + 2$, then verify that $f(f^{-1}(x)) = f^{-1}(f(x)) = x$.
+
+## EXERCISE 4.1
+
+1. If $f(x) = 2x + 5, g(x) = 3x - 2$, then find
+(i) $f(x) + g(x)$ (ii) $f(x) - g(x)$
+2. If $f(x) = x + 2, g(x) = 2x + 4$, then find
+(i) $f(x) \cdot g(x)$ (ii) $g(x) \cdot f(x)$ (iii) $\frac{f(x)}{g(x)}$ (iv) $\frac{g(x)}{f(x)}$
+3. For the functions $f$ and $g$, find
+(a) $(f \circ g)(x)$ (b) $(g \circ f)(x)$ (c) $(f \circ f)(x)$ (d) $(g \circ g)(x)$
+Where,
+(i) $f(x) = 2x + 3$ ; $g(x) = x^3$ (ii) $f(x) = \frac{2}{x}, x \neq 0; g(x) = 2x^2 - 1$
+(iii) $f(x) = 2x - 1$ ; $g(x) = \frac{x + 1}{2}$
+4. Find the value of $k$, such that $(f \circ g)(x) = (g \circ f)(x)$, where $f(x) = 3x + 2, g(x) = 6x - k$.
+5. Given that $f(x) = 3x + 2$ and $g(x) = 2x + 3$. Find
+(i) $g(f(4))$ (ii) $f(f(3))$ (iii) $f(g(-2))$
+6. Find $f^{-1}(x)$ in each of the following:
+(i) $f(x) = 2x - 3$ (ii) $f(x) = 4x^3 - 1$
+(iii) $f(x) = \sqrt{x - 1}, x \geq 1$ (iv) $f(x) = \frac{x + 1}{3x - 2}, x \neq \frac{2}{3}$
+7. The functions $f$ and $g$ are defined such that $f(x) = 4x + 2$ and $g(x) = 6x - 18$.
+(i) Find $f^{-1}(x)$ and $g^{-1}(x)$. (ii) Find $x$ if $f^{-1}(x) = g^{-1}(x)$.
+8. Verify that $f(f^{-1}(x)) = f^{-1}(f(x)) = x$
+(i) $f(x) = x - 6$ (ii) $f(x) = 7x - 4$
+(iii) $f(x) = \frac{x - 3}{4}$ (iv) $f(x) = \frac{x - 4}{x + 2}, x \neq -2$
+9. Without finding $f^{-1}(x)$, find domain and range of $f^{-1}(x)$:
+(i) $f(x) = 12x - 3$ (ii) $f(x) = \frac{1}{2}x + 8$
+(iii) $f(x) = \frac{x}{1 + x}, x \neq -1$ (iv) $f(x) = \sqrt{x - 2}, x \geq 2$
+10. Given that $f(x) = x^2 + 9$ and $g(x) = x + 21$. Find the values of $a$ such that:
+$f(a) = g(a)$

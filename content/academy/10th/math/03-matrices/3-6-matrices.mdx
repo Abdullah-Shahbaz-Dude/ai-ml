@@ -1,0 +1,205 @@
+---
+title: "3.6 Solution of Simultaneous Linear Equations"
+description: "Matrix inversion method and Cramer's rule; EXERCISE 3.6 (OCR incomplete)."
+order: 11
+---
+
+## 3.6 Solution of Simultaneous Linear Equations
+
+A **linear equation** is an algebraic equation in which the highest power of the variable is $1$. A general form of a linear equation in two variables is:
+
+$ax + by = c$, where $a, b, c$ are real numbers, $x$ and $y$ are variables and $a, b \neq 0$.
+
+**Simultaneous linear equations** are a set of two or more linear equations with two or more variables that are solved together (simultaneously) to find a common solution.
+
+The general form of system of two linear equations in two variables is given below:
+
+$ax + by = m$
+
+$cx + dy = n$
+
+where $a, b, c, d, m$ and $n$ are real numbers.
+
+Here, we will find the solution of two simultaneous equations in two variables by the following methods:
+
+(i) Matrix Inversion Method  
+(ii) Cramer's Rule
+
+### 3.6.1 Matrix Inversion Method
+
+Let $ax + by = m$
+
+and $cx + dy = n$
+
+These equations can be written in the matrix form as: $\begin{bmatrix} ax + by \\ cx + dy \end{bmatrix} = \begin{bmatrix} m \\ n \end{bmatrix}$
+
+or $\begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} m \\ n \end{bmatrix}$ (i)
+
+Let $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}, X = \begin{bmatrix} x \\ y \end{bmatrix}$ and $B = \begin{bmatrix} m \\ n \end{bmatrix}$
+
+$|A| = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$
+
+Now if $|A| \neq 0$, then (i) can be written as:
+
+$AX = B$
+
+and $A^{-1}AX = A^{-1}B$ [pre-multiply by $A^{-1}$]
+
+$IX = A^{-1}B$ [as $A^{-1}A = I$]
+
+Thus $X = A^{-1}B$ [as $IX = X$]
+
+$X = \dfrac{\text{Adj } A}{|A|} \cdot B$
+
+$\begin{bmatrix} x \\ y \end{bmatrix} = \dfrac{\begin{bmatrix} d & -b \\ -c & a \end{bmatrix} \begin{bmatrix} m \\ n \end{bmatrix}}{ad - bc} = \dfrac{\begin{bmatrix} dm - bn \\ -cm + an \end{bmatrix}}{ad - bc} = \begin{bmatrix} \dfrac{dm - bn}{ad - bc} \\ \dfrac{an - cm}{ad - bc} \end{bmatrix}$
+
+$x = \dfrac{dm - bn}{ad - bc}, y = \dfrac{an - cm}{ad - bc}$
+
+#### Example 10
+
+Solve the following by matrix inversion method:
+
+$2x + 3y = 13$
+
+$4x - 5y = -7$
+
+**Solution** Given that $2x + 3y = 13$
+
+$4x - 5y = -7$
+
+Writing the equations in matrix form:
+
+$\begin{bmatrix} 2x + 3y \\ 4x - 5y \end{bmatrix} = \begin{bmatrix} 13 \\ -7 \end{bmatrix}$
+
+or $\begin{bmatrix} 2 & 3 \\ 4 & -5 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 13 \\ -7 \end{bmatrix}$ ...(i)
+
+Let $A = \begin{bmatrix} 2 & 3 \\ 4 & -5 \end{bmatrix}, X = \begin{bmatrix} x \\ y \end{bmatrix}$ and $B = \begin{bmatrix} 13 \\ -7 \end{bmatrix}$
+
+Then (i) can be written as
+
+$AX = B$
+
+or $X = A^{-1}B$
+
+Now $A = \begin{bmatrix} 2 & 3 \\ 4 & -5 \end{bmatrix}$
+
+$|A| = \begin{vmatrix} 2 & 3 \\ 4 & -5 \end{vmatrix}$
+
+$= (2)(-5) - (3)(4)$
+
+$= -10 - 12$
+
+$= -22 \neq 0$
+
+Adj $A = \begin{bmatrix} -5 & -3 \\ -4 & 2 \end{bmatrix}$
+
+Therefore $A^{-1} = \dfrac{1}{|A|} \text{Adj } A$
+
+$= \dfrac{1}{-22} \begin{bmatrix} -5 & -3 \\ -4 & 2 \end{bmatrix}$
+
+Now $X = A^{-1}B$ can be written as
+
+$\begin{bmatrix} x \\ y \end{bmatrix} = \dfrac{1}{-22} \begin{bmatrix} -5 & -3 \\ -4 & 2 \end{bmatrix} \begin{bmatrix} 13 \\ -7 \end{bmatrix}$
+
+$= \dfrac{1}{-22} \begin{bmatrix} (-5) \times 13 + (-3) \times (-7) \\ (-4) \times 13 + 2 \times (-7) \end{bmatrix}$
+
+$= \dfrac{1}{-22} \begin{bmatrix} -65 + 21 \\ -52 - 14 \end{bmatrix}$
+
+$= \dfrac{1}{-22} \begin{bmatrix} -44 \\ -66 \end{bmatrix}$
+
+$= \begin{bmatrix} 2 \\ 3 \end{bmatrix}$
+
+Thus $x = 2, y = 3$
+
+Solution set is $\{(2, 3)\}$
+
+> **Challenge!**  
+> Take any two linear equations in two variables and solve them by matrix inversion method.
+
+> **History!**  
+> Gabriel Cramer was a Genevan mathematician. Cramer showed promised in Mathematics from an early age. At $18$ he received his doctorate in Mathematics.  
+> In $1750$ he published Cramer's rule, giving a general formula for the solution for any unknown in linear equation system having a unique solution, in terms of determinants applied by the system. This rule is still standard.  
+> *[Image of Gabriel Cramer (July 31, 1704 - January 4, 1752)]*
+
+### 3.6.2 Cramer's Rule
+
+Consider the following system of linear equations.
+
+$ax + by = m$
+
+$cx + dy = n$
+
+These equations can be written in the matrix form as
+
+$\begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} m \\ n \end{bmatrix}$
+
+$AX = B$ ...(i)
+
+Where $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}, X = \begin{bmatrix} x \\ y \end{bmatrix}$ and $B = \begin{bmatrix} m \\ n \end{bmatrix}$
+
+If $|A| \neq 0$, then from equation (i)
+
+$A^{-1}AX = A^{-1}B$ [pre multiplication by $A^{-1}$]
+
+$IX = A^{-1}B$
+
+or $X = A^{-1}B$ [as $IX = X$]
+
+$X = \dfrac{\text{Adj } A}{|A|} \times B$ $\left[ A^{-1} = \dfrac{\text{Adj } A}{|A|} \right]$
+
+$\begin{bmatrix} x \\ y \end{bmatrix} = \dfrac{\begin{bmatrix} d & -b \\ -c & a \end{bmatrix} \begin{bmatrix} m \\ n \end{bmatrix}}{|A|}$
+
+$= \dfrac{\begin{bmatrix} dm - bn \\ -cm + an \end{bmatrix}}{|A|}$
+
+$\begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} \dfrac{dm - bn}{|A|} \\ \dfrac{-cm + an}{|A|} \end{bmatrix}$
+
+or $x = \dfrac{dm - bn}{|A|}, y = \dfrac{an - cm}{|A|}$
+
+or $x = \dfrac{\begin{vmatrix} m & b \\ n & d \end{vmatrix}}{|A|} = \dfrac{|A_x|}{|A|}, y = \dfrac{\begin{vmatrix} a & m \\ c & n \end{vmatrix}}{|A|} = \dfrac{|A_y|}{|A|}$
+
+#### Example 11
+
+Use Cramer's rule to solve the system of equations:
+
+$2x + 3y = 13$
+
+$4x - 5y = -7$
+
+**Solution** $2x + 3y = 13$
+
+$4x - 5y = -7$
+
+Matrix form of the equations is:
+
+$\begin{bmatrix} 2 & 3 \\ 4 & -5 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 13 \\ -7 \end{bmatrix}$
+
+Here, we have
+
+$A = \begin{bmatrix} 2 & 3 \\ 4 & -5 \end{bmatrix}, A_x = \begin{bmatrix} 13 & 3 \\ -7 & -5 \end{bmatrix}, A_y = \begin{bmatrix} 2 & 13 \\ 4 & -7 \end{bmatrix}$
+
+$|A| = \begin{vmatrix} 2 & 3 \\ 4 & -5 \end{vmatrix}$
+
+$= (2)(-5) - (3)(4)$
+
+$= -10 - 12$
+
+$= -22 \neq 0$
+
+$|A_x| = \begin{vmatrix} 13 & 3 \\ -7 & -5 \end{vmatrix}$ $|A_y| = \begin{vmatrix} 2 & 13 \\ 4 & -7 \end{vmatrix}$
+
+$= (13)(-5) - (3)(-7)$ $= (2)(-7) - (13)(4)$
+
+$= -65 + 21 = -44$ $= -14 - 52 = -66$
+
+$x = \dfrac{|A_x|}{|A|} = \dfrac{-44}{-22} = 2$ $y = \dfrac{|A_y|}{|A|} = \dfrac{-66}{-22} = 3$
+
+Solution set = $\{(2, 3)\}$
+
+> **Challenge!**  
+> Take any two linear equations in two variables and solve them by using Cramer's rule.
+
+## EXERCISE 3.6
+
+*[OCR incomplete — page 78 missing; only Q9 recovered]*
+
+9. The numerator of a fraction is $7$ less than the denominator. If the numerator is increased by $3$, the new fraction can be cancelled down to $\dfrac{3}{4}$. Find the original fraction by using matrices.

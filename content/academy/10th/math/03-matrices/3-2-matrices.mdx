@@ -1,0 +1,97 @@
+---
+title: "3.2 Types of Matrices"
+description: "Row, column, zero, square, rectangular, diagonal, scalar, identity, transpose, symmetric, skew-symmetric; EXERCISE 3.2."
+order: 3
+---
+
+## 3.2 Types of Matrices
+
+(i) **Row Matrix:** A matrix having only one row is called a row matrix.
+
+**For example:** $A = [0 \quad 1 \quad 4], B = [a \quad b], C = [a]$ are row matrices of order $1$-by-$3$, $1$-by-$2$ and $1$-by-$1$ respectively.
+
+(ii) **Column Matrix:** A matrix having only one column is called a column matrix.
+
+**For example:** $A = \begin{bmatrix} 3 \\ 4 \\ 5 \end{bmatrix}, B = \begin{bmatrix} a \\ b \end{bmatrix}, C = [2]$ are column matrices of order $3$-by-$1$, $2$-by-$1$ and $1$-by-$1$ respectively.
+
+(iii) **Zero matrix or Null matrix**
+
+If all the entries in a matrix are zero, it is called zero matrix or null matrix. It is represented by $O$.
+
+**For example:** $[0], \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}, \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ are zero matrices of order $1$-by-$1$, $2$-by-$2$ and $2$-by-$3$ respectively.
+
+(iv) **Square Matrix:** A matrix in which number of rows is equal to the number of columns is called a square matrix. A matrix of order $n$-by-$n$ is often referred to as a square matrix of order $n$.
+
+**For example:** $A = \begin{bmatrix} a & b & c \\ d & c & f \\ g & h & l \end{bmatrix}$ is a square matrix of order $3$.
+
+In a square matrix $A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}$
+
+$a_{11}, a_{22}, a_{33}$ are called entries of principal diagonal or main diagonal or leading diagonal.
+
+(v) **Rectangular Matrix:** If the number of rows and number of columns in a matrix are not equal, then it is called a rectangular matrix.
+
+**For example:** $A = [a \quad b], B = \begin{bmatrix} a \\ b \end{bmatrix}, C = \begin{bmatrix} 4 & 0 & 7 \\ 8 & 3 & 1 \end{bmatrix}$ are rectangular matrices.
+
+(vi) **Diagonal Matrix:** A square matrix is called a diagonal matrix if at least any one of the elements of its main diagonal is non-zero and non-diagonal elements are zero.
+
+**For example:** $A = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 4 \end{bmatrix}, B = \begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}$ are diagonal matrices of order $3$-by-$3$ and $2$-by-$2$ respectively.
+
+(vii) **Scalar Matrix:** A diagonal matrix is called a scalar matrix if all the entries in the main diagonal are the same and non-zero.
+
+**For example:** $A = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix}, B = \begin{bmatrix} 5 & 0 \\ 0 & 5 \end{bmatrix}, C = [\sqrt{3}]$ are scalar matrices of order $3$-by-$3$, $2$-by-$2$ and $1$-by-$1$ respectively.
+
+(viii) **Identity Matrix or Unit Matrix:** A scalar matrix is called an identity or unit matrix if all of its main diagonal entries are $1$.
+
+**For example:** $P = [1], Q = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}, R = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ are identity matrices of order $1$-by-$1$, $2$-by-$2$ and $3$-by-$3$ respectively. We represent these matrices as:
+
+$I_1 = [1], I_2 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}, I_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$
+
+> **Remember!**  
+> A scalar matrix and identity matrix are also diagonal matrices but all diagonal matrices are not scalar or identity matrices.
+
+(ix) **Transpose of a Matrix:** A matrix obtained from a given matrix by interchanging the rows and columns is called the transpose of the given matrix. If $A$ is a matrix, then its transpose is represented as $A^t$.
+
+**For example:** $A = \begin{bmatrix} 1 & 2 & 4 \\ 8 & 0 & 5 \end{bmatrix} \Rightarrow A^t = \begin{bmatrix} 1 & 8 \\ 2 & 0 \\ 4 & 5 \end{bmatrix}$
+
+(x) **Symmetric Matrix:** A square matrix $A$ is called symmetric if it is equal to its transpose. i.e., $A^t = A$.
+
+**For example:** If $A = \begin{bmatrix} 2 & 3 \\ 3 & 4 \end{bmatrix}$, then $A^t = \begin{bmatrix} 2 & 3 \\ 3 & 4 \end{bmatrix} = A$
+
+Thus, $A$ is a symmetric matrix.
+
+(xi) **Skew-Symmetric Matrix:** A square matrix $A$ is called skew-symmetric if $A^t = -A$.
+
+**For example:** If $B = \begin{bmatrix} 0 & -5 \\ 5 & 0 \end{bmatrix}$, then $B^t = \begin{bmatrix} 0 & 5 \\ -5 & 0 \end{bmatrix} = -B$
+
+Thus, $B$ is a skew-symmetric matrix.
+
+(xii) **Negative of a Matrix:** The negative of a matrix $A$ is obtained by multiplying each of its elements by $-1$. It is denoted by $-A$.
+
+**For example:** If $A = [3 \quad -6]$, then
+
+$-A = [-3 \quad 6]$
+
+## EXERCISE 3.2
+
+1. From the following matrices identify unit matrices, row matrices, column matrices and null matrices.  
+   $A = [5 \quad 7 \quad 8]$ , $B = [0]$ , $C = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$ ,  
+   $D = \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$ , $E = \begin{bmatrix} 6 \\ 0 \\ 8 \end{bmatrix}$ , $F = \begin{bmatrix} 7 \\ 1 \\ 9 \end{bmatrix}$
+
+2. Identify type of the given matrices as row, column, square and rectangular matrices.  
+   $A = \begin{bmatrix} 5 \\ 3 \\ 4 \end{bmatrix}$ , $B = \begin{bmatrix} 1 & 6 \\ 4 & 1 \end{bmatrix}$ , $C = \begin{bmatrix} 3 & 5 & 8 \\ 0 & 4 & -2 \end{bmatrix}$ , $D = \begin{bmatrix} 5 & -5 \\ 2 & 7 \end{bmatrix}$ ,  
+   $E = \begin{bmatrix} 3 & 2 \\ 4 & 1 \\ 5 & 0 \end{bmatrix}$ , $F = [5 \quad -3 \quad 7]$ , $G = \begin{bmatrix} 3 & 0 & 1 \\ 1 & 3 & 4 \\ 5 & 2 & -3 \end{bmatrix}$ , $H = \begin{bmatrix} 3 & 5 \\ 4 & 4 \\ 5 & 2 \end{bmatrix}$
+
+3. Identify diagonal, scalar and unit matrices.  
+   $A = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$ , $B = \begin{bmatrix} 5 & 0 \\ 0 & 5 \end{bmatrix}$ , $C = \begin{bmatrix} 3 & 0 \\ 0 & 0 \end{bmatrix}$ ,  
+   $D = \begin{bmatrix} 7 & 0 \\ 0 & 6 \end{bmatrix}$ , $E = \begin{bmatrix} 2 & 0 \\ 0 & 2 \end{bmatrix}$
+
+4. Find transpose of each of the following matrices:  
+   $A = \begin{bmatrix} 2 & 3 \\ 4 & 5 \end{bmatrix}$ , $B = \begin{bmatrix} 3 \\ 7 \\ 6 \end{bmatrix}$ , $C = [5 \quad -2 \quad 4]$ , $D = \begin{bmatrix} 2 & 5 \\ 3 & 6 \\ 4 & 7 \end{bmatrix}$
+
+5. Find negative of the following matrices:  
+   $A = \begin{bmatrix} -3 & 0 \\ 5 & 6 \end{bmatrix}$ , $B = \begin{bmatrix} -3 & 3 \\ -2 & 2 \end{bmatrix}$ , $C = \begin{bmatrix} -9 & 1 \\ 1 & -7 \end{bmatrix}$
+
+6. If $A = \begin{bmatrix} 2 & 3 \\ 4 & 5 \end{bmatrix}$ and $B = \begin{bmatrix} 7 & 6 \\ 5 & 8 \end{bmatrix}$, then verify that  
+   (i) $(A^t)^t = A$ (ii) $(B^t)^t = B$
+
+7. Show that $L = \begin{bmatrix} 2 & 3 & 4 \\ 3 & -2 & 5 \\ 4 & 5 & 0 \end{bmatrix}$ is a symmetric matrix.

@@ -1,0 +1,149 @@
+---
+title: "3.3 Algebraic Operations on Matrices"
+description: "Scalar multiplication, addition, subtraction, commutative and associative laws, additive identity and inverse; EXERCISE 3.3."
+order: 5
+---
+
+## 3.3 Algebraic Operations on Matrices
+
+Basic operations on matrices are:
+
+(i) Multiplication of a matrix by a scalar.  
+(ii) Addition / subtraction of two matrices.  
+(iii) Multiplication of two matrices.
+
+There is no concept of dividing a matrix by another matrix.
+
+### 3.3.1 Multiplication of a Matrix by a Scalar
+
+For a given matrix $A = \begin{bmatrix} a & b & c \\ d & e & f \end{bmatrix}$ and a scalar $k$, we define a new matrix $kA$ as $kA = \begin{bmatrix} ka & kb & kc \\ kd & ke & kf \end{bmatrix}$, that is, each element of $A$ has been multiplied by a scalar $k$. In particular if $k = -1$, then $-A = \begin{bmatrix} -a & -b & -c \\ -d & -e & -f \end{bmatrix}$.
+
+### 3.3.2 Addition of Matrices
+
+If $A$ and $B$ are two matrices of the **same order**, these can be added, then their sum denoted by $A + B$, is a matrix of the **same order**. They are said to be **conformable for addition**. $A + B$ is obtained by adding the **corresponding entries** of $A$ and $B$.
+
+#### Example 1
+
+If $A = \begin{bmatrix} 3 & 8 & 2 \\ 5 & 3 & 1 \\ 6 & 0 & 7 \end{bmatrix}, B = \begin{bmatrix} 4 & 1 & -2 \\ 3 & 0 & 6 \\ 2 & 3 & 4 \end{bmatrix}$, then find $A + B$ and $B + A$.
+
+**Solution** Given that $A = \begin{bmatrix} 3 & 8 & 2 \\ 5 & 3 & 1 \\ 6 & 0 & 7 \end{bmatrix}, B = \begin{bmatrix} 4 & 1 & -2 \\ 3 & 0 & 6 \\ 2 & 3 & 4 \end{bmatrix}$
+
+Order of $A = 3$-by-$3$ and order of $B = 3$-by-$3$. $A$ and $B$ are conformable for addition
+
+Now, $A + B = \begin{bmatrix} 3+4 & 8+1 & 2-2 \\ 5+3 & 3+0 & 1+6 \\ 6+2 & 0+3 & 7+4 \end{bmatrix} = \begin{bmatrix} 7 & 9 & 0 \\ 8 & 3 & 7 \\ 8 & 3 & 11 \end{bmatrix}$
+
+and $B + A = \begin{bmatrix} 4+3 & 1+8 & -2+2 \\ 3+5 & 0+3 & 6+1 \\ 2+6 & 3+0 & 4+7 \end{bmatrix} = \begin{bmatrix} 7 & 9 & 0 \\ 8 & 3 & 7 \\ 8 & 3 & 11 \end{bmatrix}$
+
+### 3.3.3 Subtraction of Matrices
+
+If $A$ and $B$ are two matrices of the **same order**, they can be subtracted and their difference is denoted as $A - B$ or $B - A$, it is again a matrix of the **same order**. They are said to be **conformable for subtraction**. $A - B$ obtained by subtracting the corresponding entries of $B$ from $A$.
+
+#### Example 2
+
+If $A = \begin{bmatrix} 5 & 9 \\ 4 & 8 \end{bmatrix}, B = \begin{bmatrix} 3 & 6 \\ 2 & 1 \end{bmatrix}$, then find $A - B$ and $B - A$.
+
+**Solution** $A = \begin{bmatrix} 5 & 9 \\ 4 & 8 \end{bmatrix}, B = \begin{bmatrix} 3 & 6 \\ 2 & 1 \end{bmatrix}$
+
+Now, $A - B = \begin{bmatrix} 5-3 & 9-6 \\ 4-2 & 8-1 \end{bmatrix} = \begin{bmatrix} 2 & 3 \\ 2 & 7 \end{bmatrix}$
+
+and $B - A = \begin{bmatrix} 3-5 & 6-9 \\ 2-4 & 1-8 \end{bmatrix} = \begin{bmatrix} -2 & -3 \\ -2 & -7 \end{bmatrix}$
+
+We see $A - B \neq B - A$
+
+#### Example 3
+
+If $A = \begin{bmatrix} 2 & 4 \\ 1 & 5 \end{bmatrix}, B = \begin{bmatrix} 3 & 4 & 1 \\ 5 & 2 & 7 \end{bmatrix}$, then find $A + B$ and $B - A$, if possible.
+
+**Solution** $A = \begin{bmatrix} 2 & 4 \\ 1 & 5 \end{bmatrix}, B = \begin{bmatrix} 3 & 4 & 1 \\ 5 & 2 & 7 \end{bmatrix}$
+
+Order of $A$ is $2$-by-$2$ and order of $B$ is $2$-by-$3$. Therefore, $A$ and $B$ are not conformable for addition and subtraction.
+
+### 3.3.4 Commutative and Associative Laws of Addition of Matrices
+
+#### a Commutative Law of Addition of Matrices
+
+For any two matrices $A$ and $B$ of same order $A + B = B + A$. This law is called commutative law of matrices with respect to addition.
+
+Let $A = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix}, B = \begin{bmatrix} 3 & 1 & 3 \\ 4 & 2 & 2 \\ 0 & -1 & 0 \end{bmatrix}$
+
+Then $A + B = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} + \begin{bmatrix} 3 & 1 & 3 \\ 4 & 2 & 2 \\ 0 & -1 & 0 \end{bmatrix}$
+
+$= \begin{bmatrix} 1+3 & 2+1 & 3+3 \\ 4+4 & 5+2 & 6+2 \\ 7+0 & 8-1 & 9+0 \end{bmatrix} = \begin{bmatrix} 4 & 3 & 6 \\ 8 & 7 & 8 \\ 7 & 7 & 9 \end{bmatrix}$ ...(i)
+
+and $B + A = \begin{bmatrix} 3 & 1 & 3 \\ 4 & 2 & 2 \\ 0 & -1 & 0 \end{bmatrix} + \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix}$
+
+$= \begin{bmatrix} 3+1 & 1+2 & 3+3 \\ 4+4 & 2+5 & 2+6 \\ 0+7 & -1+8 & 0+9 \end{bmatrix} = \begin{bmatrix} 4 & 3 & 6 \\ 8 & 7 & 8 \\ 7 & 7 & 9 \end{bmatrix}$ ...(ii)
+
+Hence, from (i) and (ii) $A + B = B + A$
+
+Commutative law of addition of matrices holds.
+
+#### b Associative Law of Addition of Matrices
+
+For any three matrices $A, B$ and $C$ of same order $(A + B) + C = A + (B + C)$. This law is called associative law of matrices with respect to addition.
+
+Let $A = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix}, B = \begin{bmatrix} 3 & 1 & 3 \\ 4 & 2 & 2 \\ 0 & -1 & 0 \end{bmatrix}, C = \begin{bmatrix} 0 & 2 & 0 \\ 3 & 0 & 3 \\ 1 & 1 & 1 \end{bmatrix}$
+
+then $(A + B) + C = \left( \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} + \begin{bmatrix} 3 & 1 & 3 \\ 4 & 2 & 2 \\ 0 & -1 & 0 \end{bmatrix} \right) + \begin{bmatrix} 0 & 2 & 0 \\ 3 & 0 & 3 \\ 1 & 1 & 1 \end{bmatrix}$
+
+$= \begin{bmatrix} 1+3 & 2+1 & 3+3 \\ 4+4 & 5+2 & 6+2 \\ 7+0 & 8-1 & 9+0 \end{bmatrix} + \begin{bmatrix} 0 & 2 & 0 \\ 3 & 0 & 3 \\ 1 & 1 & 1 \end{bmatrix}$
+
+$= \begin{bmatrix} 4 & 3 & 6 \\ 8 & 7 & 8 \\ 7 & 7 & 9 \end{bmatrix} + \begin{bmatrix} 0 & 2 & 0 \\ 3 & 0 & 3 \\ 1 & 1 & 1 \end{bmatrix} = \begin{bmatrix} 4 & 5 & 6 \\ 11 & 7 & 11 \\ 8 & 8 & 10 \end{bmatrix}$ ...(i)
+
+and $A + (B + C) = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} + \left( \begin{bmatrix} 3 & 1 & 3 \\ 4 & 2 & 2 \\ 0 & -1 & 0 \end{bmatrix} + \begin{bmatrix} 0 & 2 & 0 \\ 3 & 0 & 3 \\ 1 & 1 & 1 \end{bmatrix} \right)$
+
+$= \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} + \begin{bmatrix} 3+0 & 1+2 & 3+0 \\ 4+3 & 2+0 & 2+3 \\ 0+1 & -1+1 & 0+1 \end{bmatrix}$
+
+$= \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} + \begin{bmatrix} 3 & 3 & 3 \\ 7 & 2 & 5 \\ 1 & 0 & 1 \end{bmatrix} = \begin{bmatrix} 4 & 5 & 6 \\ 11 & 7 & 11 \\ 8 & 8 & 10 \end{bmatrix}$ ...(ii)
+
+Hence, from (i) and (ii) $(A + B) + C = A + (B + C)$
+
+Associative law of addition of matrices holds.
+
+### 3.3.5 Additive Identity of a Matrix
+
+The additive identity of a matrix is a matrix that, when added to any matrix $A$ of the same order, leaves it unchanged.
+
+Mathematically, $A + O = A = O + A$, where $O$ is the zero matrix (also called the **additive identity matrix**).
+
+Let $A = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix}, O = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$
+
+Then $A + O = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} + \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} = A$
+
+and $O + A = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} + \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} = \begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 9 \end{bmatrix} = A$
+
+### 3.3.6 Additive Inverse of a Matrix
+
+The additive inverse of a matrix $A$ is another matrix $-A$ such that
+
+$A + (-A) = O = (-A) + A$.
+
+Let $A = \begin{bmatrix} -2 & 1 & 3 \\ 4 & 2 & 0 \\ -3 & 0 & 5 \end{bmatrix}$, then $-A = \begin{bmatrix} 2 & -1 & -3 \\ -4 & -2 & 0 \\ 3 & 0 & -5 \end{bmatrix}$
+
+Now $A + (-A) = \begin{bmatrix} -2 & 1 & 3 \\ 4 & 2 & 0 \\ -3 & 0 & 5 \end{bmatrix} + \begin{bmatrix} 2 & -1 & -3 \\ -4 & -2 & 0 \\ 3 & 0 & -5 \end{bmatrix} = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} = O$
+
+$(-A) + A = \begin{bmatrix} 2 & -1 & -3 \\ -4 & -2 & 0 \\ 3 & 0 & -5 \end{bmatrix} + \begin{bmatrix} -2 & 1 & 3 \\ 4 & 2 & 0 \\ -3 & 0 & 5 \end{bmatrix} = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix} = O$
+
+Thus, $A$ and $-A$ are additive inverse of each other.
+
+## EXERCISE 3.3
+
+1. Which of the following matrices are conformable for addition and subtraction?  
+   $A = \begin{bmatrix} 3 & 4 \\ -2 & 1 \end{bmatrix}$ , $B = \begin{bmatrix} 3 \\ 4 \end{bmatrix}$ , $C = [5 \quad 2]$ , $D = \begin{bmatrix} 1 & 7 \\ 2 & 5 \end{bmatrix}$ $E = [2]$ ,  
+   $F = [7 \quad 11]$ , $G = \begin{bmatrix} a \\ b \end{bmatrix}$ , $H = [3]$ , $M = \begin{bmatrix} l \\ m \end{bmatrix}$
+
+2. If $X = \begin{bmatrix} 1 & -1 \\ -2 & 2 \end{bmatrix}, Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $Z = \begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$, then find the following:  
+   (i) $X + Y$ (ii) $Y + 7Z$ (iii) $4X - Z$  
+   (iv) $X + 2Y + 3Z$ (v) $X - 4Y + Z$ (vi) $Z - Z$
+
+3. Find the additive inverse of the following matrices:  
+   (i) $P = \begin{bmatrix} 5 \\ -7 \end{bmatrix}$ (ii) $Q = [9 \quad -3]$ (iii) $R = \begin{bmatrix} 2 & -1 \\ -2 & 3 \end{bmatrix}$ (iv) $S = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$
+
+4. If $A = \begin{bmatrix} 2 & 3 \\ -3 & 2 \end{bmatrix}, B = \begin{bmatrix} 3 & 4 \\ 5 & 6 \end{bmatrix}$ and $C = \begin{bmatrix} 1 & -2 \\ 3 & 5 \end{bmatrix}$, then verify the following:  
+   (i) $A + B = B + A$ (ii) $(A + B) + C = A + (B + C)$  
+   (iii) $(2A + B) + C = 2A + (B + C)$ (iv) $3(A + B) = 3A + 3B$
+
+5. If $A = \begin{bmatrix} 5 & 6 \\ 7 & -2 \end{bmatrix}$ and $B = \begin{bmatrix} -5 & -6 \\ -7 & 2 \end{bmatrix}$, then show that $B$ is additive inverse of $A$ and $A$ is additive inverse of $B$.
+
+6. If $A = \begin{bmatrix} 6 & -2 \\ 0 & 3 \end{bmatrix}$ and $B = \begin{bmatrix} 8 & -1 \\ 3 & 0 \end{bmatrix}$, then verify that  
+   (i) $(A + B)^t = A^t + B^t$ (ii) $(A - B)^t = A^t - B^t$

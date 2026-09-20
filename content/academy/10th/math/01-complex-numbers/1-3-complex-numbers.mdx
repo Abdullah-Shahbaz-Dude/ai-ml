@@ -1,0 +1,321 @@
+---
+title: "1.3 Complex Plane, Conjugate and Modulus"
+description: "Argand plane, conjugate properties, modulus of a complex number; EXERCISE 1.3."
+order: 5
+---
+
+## 1.3 Complex or Argand Plane
+
+A complex number $z = x + iy$ is exclusively determined by an ordered pair of real number $(x, y)$. The numbers $2 - 5i, 8$ and $-7i$ are equivalent to $(2, -5), (8, 0)$ and $(0, -7)$ respectively. In this manner, a complex number $z = x + iy$ can be represented by the point $(x, y)$ in the coordinate plane.
+
+If we consider $x$-axis as real axis and $y$-axis as imaginary axis to represent a complex number, then the $xy$-plane is called complex plane or Argand plane. It is named in honour of the Swiss mathematician Jean Argand (1768-1822).
+
+A complex number is represented not only by a point, but also by a position vector pointing from the origin to the point. The complex number, the corresponding point and the vector are all typically denoted by the same symbol, $z$. Geometrically, a complex number can be interpreted either as a point in the complex plane $C$ or as a vector in the Argand plane.
+
+*[Diagram of complex plane with point $a+ib$]*  
+Complex number as a point.  
+**Figure 1.8**
+
+*[Diagram of complex plane with vector $a+ib$]*  
+Complex number by a position vector pointing from origin to the point.  
+**Figure 1.9**
+
+Here some complex numbers are plotted on the complex plane.
+
+*[Graph of complex plane with points $-3+4i$, $4+i$, $-3i$, $3-4i$]*  
+**Figure 1.10**
+
+### 1.3.1 Conjugate of a Complex Number
+
+The conjugate of the complex number $x + iy$ is defined as the complex number $x - iy$. The complex conjugate of $z$ is denoted by $\bar{z}$. To get the conjugate of the complex number $z$, simply change $i$ by $-i$ in $z$. For instance $3 - 8i$ is the conjugate of $3 + 8i$. The product of a complex number with its conjugate is a real number.
+
+For example, $(1 + 2i)(1 - 2i) = (1)^2 - (2i)^2 = 1 + 4 = 5$
+
+### 1.3.2 Geometrical Representation of Conjugate of a Complex Number
+
+Geometrically, the conjugate of $z$ is obtained by reflecting $z$ on the real axis.
+
+*[Graph showing reflection of $-4+4i$ to $-4-4i$]*  
+**Figure 1.11**
+
+*[Graph showing reflection of $3+3i$ to $3-3i$]*  
+**Figure 1.12**
+
+> **Note**  
+> Two complex numbers, $x + iy$ and $x - iy$, are known as conjugates of each other. Conjugates are particularly useful when dividing complex numbers. By multiplying both the numerator and the denominator by the conjugate of the denominator, the complex number in the denominator can be transformed into a real number.
+
+### 1.3.3 Properties of Complex Conjugate
+
+**Property 1** For any two complex numbers $z_1$ and $z_2$, we have
+
+$$
+\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}
+$$
+
+**Proof:** Let $z_1 = x_1 + iy_1, z_2 = x_2 + iy_2$, where $x_1, y_1, x_2, y_2 \in R$
+
+Now, $z_1 + z_2 = (x_1 + iy_1) + (x_2 + iy_2)$
+
+$$
+= (x_1 + x_2) + i(y_1 + y_2)
+$$
+
+$$
+\overline{z_1 + z_2} = (x_1 + x_2) - i(y_1 + y_2) = x_1 + x_2 - iy_1 - iy_2
+$$
+
+$$
+= (x_1 - iy_1) + (x_2 - iy_2) = \overline{z_1} + \overline{z_2}
+$$
+
+#### Example 11
+
+If $z_1 = 4 + 3i, z_2 = 5 + 2i$, then prove that $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$.
+
+**Solution** $z_1 + z_2 = 4 + 3i + 5 + 2i = 9 + 5i$
+
+$\overline{z_1 + z_2} = 9 - 5i$ ... (i)
+
+$\overline{z_1} = 4 - 3i$
+
+$\overline{z_2} = 5 - 2i$
+
+$\overline{z_1} + \overline{z_2} = 4 - 3i + 5 - 2i = 9 - 5i$ ... (ii)
+
+From (i) and (ii), we get $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$
+
+**Property 2** $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$
+
+**Proof:** Let $z_1 = x_1 + iy_1$ and $z_2 = x_2 + iy_2$ where $x_1, y_1, x_2, y_2 \in R$
+
+$$
+z_1 z_2 = (x_1 + iy_1)(x_2 + iy_2) = (x_1 x_2 - y_1 y_2) + i(x_1 y_2 + y_1 x_2)
+$$
+
+Therefore: $\overline{z_1 z_2} = (x_1 x_2 - y_1 y_2) - i(x_1 y_2 + y_1 x_2)$ ... (i)
+
+and $\overline{z_1} \cdot \overline{z_2} = (x_1 - iy_1)(x_2 - iy_2)$
+
+$$
+= (x_1 x_2 - y_1 y_2) - i(x_1 y_2 + y_1 x_2) \quad \ldots\text{(ii)}
+$$
+
+From (i) and (ii), we get $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$
+
+#### Example 12
+
+If $z_1 = 3 + 4i, z_2 = 2 + 3i$, then prove that $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$.
+
+**Solution** Now, $z_1 z_2 = (3 + 4i)(2 + 3i)$
+
+$$
+= 6 + 9i + 8i + 12i^2 = 6 + 17i - 12 = -6 + 17i
+$$
+
+$\overline{z_1 z_2} = -6 - 17i$ ... (i)
+
+and $\overline{z_1} \cdot \overline{z_2} = (3 - 4i)(2 - 3i)$
+
+$$
+= 6 - 9i - 8i + 12i^2 = 6 - 9i - 8i - 12 = -6 - 17i \quad \ldots\text{(ii)}
+$$
+
+From (i) and (ii), we get $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$
+
+**Property 3** $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$, $(z_2 \neq 0)$
+
+**Proof:** Let $z_1 = x_1 + iy_1$ and $z_2 = x_2 + iy_2$
+
+Now, $\dfrac{z_1}{z_2} = \dfrac{x_1 + iy_1}{x_2 + iy_2} = \dfrac{x_1 + iy_1}{x_2 + iy_2} \times \dfrac{x_2 - iy_2}{x_2 - iy_2} = \dfrac{(x_1 x_2 + y_1 y_2) - i(x_1 y_2 - y_1 x_2)}{x_2^2 + y_2^2}$
+
+and $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{(x_1 x_2 + y_1 y_2) + i(x_1 y_2 - y_1 x_2)}{x_2^2 + y_2^2}$ ... (i)
+
+Now, $\dfrac{\overline{z_1}}{\overline{z_2}} = \dfrac{x_1 - iy_1}{x_2 - iy_2}$
+
+$$
+= \dfrac{(x_1 - iy_1)}{(x_2 - iy_2)} \times \dfrac{(x_2 + iy_2)}{(x_2 + iy_2)}
+$$
+
+$$
+= \dfrac{x_1 x_2 + ix_1 y_2 - iy_1 x_2 - i^2 y_1 y_2}{x_2^2 + y_2^2}
+$$
+
+$$
+\dfrac{\overline{z_1}}{\overline{z_2}} = \dfrac{(x_1 x_2 + y_1 y_2) + i(x_1 y_2 - y_1 x_2)}{x_2^2 + y_2^2} \quad \ldots\text{(ii)}
+$$
+
+From (i) and (ii), we get $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$
+
+#### Example 13
+
+If $z_1 = 5 + 4i, z_2 = 3 + 2i$, then prove that $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$.
+
+**Solution** $\dfrac{z_1}{z_2} = \dfrac{5 + 4i}{3 + 2i}$
+
+$$
+= \dfrac{(5 + 4i)(3 - 2i)}{(3 + 2i)(3 - 2i)} = \dfrac{15 - 10i + 12i - 8i^2}{(3)^2 - (2i)^2} = \dfrac{23 + 2i}{9 + 4}
+$$
+
+$$
+\dfrac{z_1}{z_2} = \dfrac{23 + 2i}{13} = \dfrac{23}{13} + \dfrac{2}{13}i
+$$
+
+$\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{23}{13} - \dfrac{2}{13}i$ ... (i)
+
+$$
+\dfrac{\overline{z_1}}{\overline{z_2}} = \dfrac{5 - 4i}{3 - 2i} = \dfrac{(5 - 4i)(3 + 2i)}{(3 - 2i)(3 + 2i)}
+$$
+
+$$
+= \dfrac{15 + 10i - 12i - 8i^2}{9 + 4} = \dfrac{15 - 2i + 8}{9 + 4}
+$$
+
+$$
+\dfrac{\overline{z_1}}{\overline{z_2}} = \dfrac{23 - 2i}{13} = \dfrac{23}{13} - \dfrac{2}{13}i \quad \ldots\text{(ii)}
+$$
+
+From (i) and (ii), we get $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$
+
+**Property 4** $\overline{\overline{z}} = z$
+
+**Proof:** Let $z = x + iy$
+
+Then $\overline{z} = x - iy$
+
+$\overline{\overline{z}} = x + iy = z$
+
+#### Example 14
+
+If $z = 7 + 3i$, then prove that $\overline{\overline{z}} = z$.
+
+**Solution** $z = 7 + 3i$
+
+Then $\overline{z} = 7 - 3i$
+
+$\overline{\overline{z}} = 7 + 3i = z$
+
+Hence, proved $\overline{\overline{z}} = z$
+
+> **Skilled Practice!**  
+> Take any two complex numbers and prove that:  
+> (i) $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$  
+> (ii) $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$  
+> (iii) $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$, $(z_2 \neq 0)$
+
+## 1.4 Modulus of a Complex Number
+
+Just as the absolute value of a real number measures its distance from the origin on the real number line, the modulus of a complex number measures the distance from the origin in the complex plane. Notice that the distance from the origin to the point $P(x, y)$ lies along a radial line and forms the hypotenuse of a right triangle, where the horizontal and vertical sides have length $x$ and $y$ respectively.
+
+*[Diagram of complex plane with point $P(x,y)$ and modulus]*  
+**Figure 1.13**
+
+**Definition**
+
+If $z = x + iy$, then the modulus of $z$ is denoted by $|z|$ and defined as $|z| = \sqrt{x^2 + y^2}$.
+
+For example, (i) $|i| = |0 + 1i| = \sqrt{0^2 + 1^2} = 1$
+
+(ii) $|3 - 5i| = \sqrt{(3)^2 + (-5)^2} = \sqrt{9 + 25} = \sqrt{34}$
+
+### 1.4.1 Properties of Modulus of a Complex Number
+
+**Property 1** $|z| = |\overline{z}|$
+
+**Proof:** Let $z = x + iy$
+
+Then $|z| = \sqrt{x^2 + y^2}$ ... (i)
+
+Now $\overline{z} = x - iy$
+
+$|\overline{z}| = \sqrt{(x)^2 + (-y)^2} = \sqrt{x^2 + y^2}$ ... (ii)
+
+From (i) and (ii), we get $|z| = |\overline{z}|$
+
+#### Example 15
+
+If $z = 5 + 4i$, then show that $|z| = |\overline{z}|$.
+
+**Solution** $z = 5 + 4i$
+
+$|z| = \sqrt{(5)^2 + (4)^2} = \sqrt{25 + 16} = \sqrt{41}$ ... (i)
+
+Now $\overline{z} = 5 - 4i$
+
+$|\overline{z}| = \sqrt{(5)^2 + (-4)^2} = \sqrt{25 + 16} = \sqrt{41}$ ... (ii)
+
+From (i) and (ii), we get $|z| = |\overline{z}|$
+
+**Property 2** $|z| = |-z| = |\overline{z}| = |-\overline{z}|$
+
+**Proof:** Let $z = x + iy$
+
+Then $|z| = \sqrt{x^2 + y^2}$ ... (i)
+
+$|-z| = |-x - iy| = \sqrt{(-x)^2 + (-y)^2} = \sqrt{x^2 + y^2}$ ... (ii)
+
+$\overline{z} = x - iy$
+
+$|\overline{z}| = \sqrt{x^2 + y^2}$ ... (iii)
+
+Here $\overline{z} = x - iy$ as $z = x + iy$
+
+$-\overline{z} = -x + iy$
+
+$|-\overline{z}| = \sqrt{(-x)^2 + (y)^2} = \sqrt{x^2 + y^2}$ ... (iv)
+
+From (i), (ii), (iii) and (iv), we have $|z| = |-z| = |\overline{z}| = |-\overline{z}|$
+
+**Property 3** $z\overline{z} = |z|^2$
+
+**Proof:** Let $z = x + iy$
+
+$\therefore \overline{z} = x - iy$
+
+Now $z\overline{z} = (x + iy)(x - iy)$
+
+$$
+= (x)^2 - (iy)^2 = x^2 - (i^2 \cdot y^2) = x^2 - (-y^2) \quad \text{as } i^2 = -1
+$$
+
+$$
+= x^2 + y^2 = |z|^2 \quad \text{as } |z| = \sqrt{x^2 + y^2}
+$$
+
+Hence, $z\overline{z} = |z|^2$
+
+#### Example 16
+
+If $z = 5 + 3i$, then show that $z\overline{z} = |z|^2$.
+
+**Solution** $z = 5 + 3i$
+
+$\therefore \overline{z} = 5 - 3i$
+
+$z\overline{z} = (5 + 3i)(5 - 3i) = (5)^2 - (3i)^2 = (25) - (9i^2)$
+
+$$
+= 25 - (-9) = 25 + 9 = 34 \quad \ldots\text{(i)}
+$$
+
+$|z| = \sqrt{(5)^2 + (3)^2}$
+
+$|z|^2 = [\sqrt{(5)^2 + (3)^2}]^2 = 25 + 9 = 34$ ... (ii)
+
+From (i) and (ii), we get $z\overline{z} = |z|^2$
+
+## EXERCISE 1.3
+
+1. Find the modulus of the following complex numbers:  
+   (i) $4 + 3i$ (ii) $-5 - 4i$ (iii) $\dfrac{3}{5} - \dfrac{4}{5}i$ (iv) $-\sqrt{2} - \sqrt{3}i$
+
+2. If $z_1 = 2 + 7i$ and $z_2 = 4 - 3i$, then verify that  
+   (i) $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$ (ii) $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$ (iii) $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$
+
+3. If $z = 5 - 2i$, then verify that  
+   (i) $\overline{\overline{z}} = z$ (ii) $|z| = |\overline{z}|$ (iii) $|z| = |-z|$  
+   (iv) $z\overline{z} = |z|^2$ (v) $|z| = |-\overline{z}|$
+
+4. If $z = 4 - 3i$, then verify that $|z| = |-z| = |\overline{z}| = |-\overline{z}|$.
+
+5. If $z_1 = 2 + 3i, z_2 = -1 + i$, then evaluate:  
+   (i) $Re(z_1 z_2)$ (ii) $Im(z_1 z_2)$

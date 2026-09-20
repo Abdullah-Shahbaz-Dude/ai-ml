@@ -1,0 +1,299 @@
+---
+title: "11.4 Measures of Dispersion"
+description: "Range, variance and standard deviation for ungrouped and grouped data; Examples 7–12; EXERCISE 11.2 and REVIEW EXERCISE 11."
+order: 3
+---
+
+## 11.4 Measures of Dispersion
+
+The following data shows the runs scored by two batsmen in the last 10 matches:
+Batsman A: 25, 20, 45, 93, 8, 14, 32, 87, 72, 24
+Batsman B: 33, 50, 47, 38, 45, 40, 36, 48, 37, 46
+Mean of Batsman A = $\frac{25 + 20 + 45 + 93 + 8 + 14 + 32 + 87 + 72 + 24}{10} = \frac{420}{10} = 42$
+Mean of Batsman B = $\frac{33 + 50 + 47 + 38 + 45 + 40 + 36 + 48 + 37 + 46}{10} = \frac{420}{10} = 42$
+
+**Batsman A**
+
+*[Fig. Batsman A]*
+
+**Batsman B**
+
+*[Fig. Batsman B]*
+
+Although both batsmen have the same mean score, batsman $B$'s runs are closely clustered around the mean, while batsman $A$'s scores are widely spread from 0 to 100. Therefore, to understand how the data values are spread out, we need more statistical information. For this purpose, we will study measures of dispersion.
+**Measures of dispersion** are statistical tools used to describe how spread out or scattered the values in a data set are around a central value.
+Different measures of dispersion are
+1. Range 2. Variance 3. Standard deviation
+4. Interquartile range 5. Mean deviation 6. Quartile deviation
+7. Coefficient of Variations
+In this unit, we will discuss only a few measures of dispersion.
+
+### 11.4.1 Range
+
+The difference between the highest value ($H$) and the lowest value ($L$) is called range.
+$\text{Range } (R) = H - L$
+where $H$ is the highest value and $L$ is the lowest value.
+
+#### Example 7
+
+Find the range of the following data:
+15, 22, 18, 30, 17, 25
+**Solution** Here $H = 30; L = 15$
+$\text{Range } (R) = H - L$
+$= 30 - 15 = 15$
+
+> **Skilled Practice!**  
+> What is the range of first 20 prime numbers?
+
+#### Example 8
+
+The table below shows the weekly incomes (in thousands of rupees) of a group of employees in a company. Find the range of the weekly income.
+
+| Weekly Income (Rs 1000) | Number of Employees |
+| :---: | :---: |
+| 25 – 35 | 4 |
+| 35 – 45 | 6 |
+| 45 – 55 | 5 |
+| 55 – 65 | 3 |
+
+**Solution** Here $H = 65$
+$L = 25$
+$\text{Range } (R) = H - L$
+$= 65 - 25 = 40$
+Thus, the difference between the lowest and highest weekly incomes among employees is Rs. 40,000.
+
+> **Remember!**  
+> If the frequency of initial class is zero, then the next class will be considered for the calculation of range.
+
+### 11.4.2 Variance
+
+The average of the squares of the deviations of the values from their mean is called variance. It is denoted by $\sigma^2$ (read as sigma square).
+If $x_1, x_2, \dots, x_n$ are $n$ observations, then the variance is given by
+$\sigma^2 = \frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n}$ (For ungrouped data)
+or $\sigma^2 = \frac{\sum_{i=1}^n x_i^2}{n} - \left(\frac{\sum_{i=1}^n x_i}{n}\right)^2$ (For ungrouped data)
+Let $x_1, x_2, x_3, \dots, x_n$ be the $n$ values with the frequencies $f_1, f_2, f_3, \dots, f_n$ respectively. Then,
+$\sigma^2 = \frac{\sum_{i=1}^n f_i (x_i - \bar{x})^2}{\sum_{i=1}^n f_i}$ (For grouped data)
+or $\sigma^2 = \frac{\sum_{i=1}^n f_i x_i^2}{\sum_{i=1}^n f_i} - \left(\frac{\sum_{i=1}^n f_i x_i}{\sum_{i=1}^n f_i}\right)^2$ (For grouped data)
+
+> **Note**  
+> The greater the variance, the more spread out the data; the smaller the variance, the more consistent or tightly clustered the values are around the mean.
+
+### 11.4.3 Standard Deviation
+
+Standard deviation is the positive square root of the average of the squares of deviations of the given values from their mean. It is denoted by $\sigma$.
+Standard deviation helps us understand the extent to which values differ from the mean.
+$\sigma = \sqrt{\frac{\sum_{i=1}^n (x_i - \bar{x})^2}{n}}$ (For ungrouped data)
+
+or $\sigma = \sqrt{\frac{\sum_{i=1}^n x_i^2}{n} - \left(\frac{\sum_{i=1}^n x_i}{n}\right)^2}$ (For ungrouped data)
+$\sigma = \sqrt{\frac{\sum_{i=1}^n f_i (x_i - \bar{x})^2}{\sum_{i=1}^n f_i}}$ (For grouped data)
+or $\sigma = \sqrt{\frac{\sum_{i=1}^n f_i x_i^2}{\sum_{i=1}^n f_i} - \left(\frac{\sum_{i=1}^n f_i x_i}{\sum_{i=1}^n f_i}\right)^2}$ (For grouped data)
+
+> **History!**  
+> Karl Pearson was the first person to use the word standard deviation.
+
+> **Challenge!**  
+> Can variance be negative?
+
+#### Example 9
+
+A factory produces rods with lengths (in cm):
+50.1, 49.9, 50.0, 50.2, 49.8
+Check the consistency using standard deviation.
+**Solution** $\bar{x} = \frac{50.1 + 49.9 + 50 + 50.2 + 49.8}{5} = \frac{250}{5} = 50$
+
+| $x$ | $x - \bar{x}$ | $(x - \bar{x})^2$ |
+| :---: | :---: | :---: |
+| 50.1 | 0.1 | 0.01 |
+| 49.9 | -0.1 | 0.01 |
+| 50.0 | 0 | 0.00 |
+| 50.2 | 0.2 | 0.04 |
+| 49.8 | -0.2 | 0.04 |
+| | | $\Sigma(x - \bar{x})^2 = 0.10$ |
+
+$\sigma^2 = \frac{\Sigma(x - \bar{x})^2}{n} = \frac{0.10}{5} = 0.02$
+$\sigma = \sqrt{0.02} = 0.141 cm$
+As the standard deviation is very low, this shows high consistency in rod lengths.
+
+#### Example 10
+
+The number of carpets sold in each day of a week is 13, 8, 4, 9, 7, 12, 10. Find its variance.
+**Solution**
+
+| $x$ | 13 | 8 | 4 | 9 | 7 | 12 | 10 | $\Sigma x = 63$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $x^2$ | 169 | 64 | 16 | 81 | 49 | 144 | 100 | $\Sigma x^2 = 623$ |
+
+$\sigma^2 = \frac{\Sigma x^2}{n} - \left(\frac{\Sigma x}{n}\right)^2$
+$= \frac{623}{7} - \left(\frac{63}{7}\right)^2 = 89 - 81 = 8$
+
+> **Challenge!**  
+> Can the standard deviation be more than the variance?
+
+#### Example 11
+
+A financial analyst recorded the closing share prices of several companies on a specific day and grouped them as follows:
+
+| Share prices (Rs.) | 40 – 50 | 50 – 60 | 60 – 70 | 70 – 80 | 80 – 90 | 90 – 100 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Frequency | 2 | 3 | 6 | 4 | 2 | 1 |
+
+Find the mean, variance and standard deviation. What can you conclude about the volatility in share prices?
+**Solution**
+
+| Price Range (Rs.) | $f$ | $x$ | $fx$ | $fx^2$ |
+| :---: | :---: | :---: | :---: | :---: |
+| 40 – 50 | 2 | 45 | 90 | 4050 |
+| 50 – 60 | 3 | 55 | 165 | 9075 |
+| 60 – 70 | 6 | 65 | 390 | 25350 |
+| 70 – 80 | 4 | 75 | 300 | 22500 |
+| 80 – 90 | 2 | 85 | 170 | 14450 |
+| 90 – 100 | 1 | 95 | 95 | 9025 |
+| | **$\Sigma f = 18$** | | **$\Sigma fx = 1210$** | **$\Sigma fx^2 = 84450$** |
+
+$\bar{x} = \frac{\Sigma fx}{\Sigma f} = \frac{1210}{18} = 67.22$
+$\sigma^2 = \frac{\Sigma fx^2}{\Sigma f} - \left(\frac{\Sigma fx}{\Sigma f}\right)^2 = \frac{84450}{18} - (67.22)^2$
+$= 4691.67 - 4518.52 = 173.15$
+$\sigma = \sqrt{173.15} = 13.16$
+Standard deviation of Rs. 13.16 shows moderate price volatility.
+
+#### Example 12
+
+Two students, Ali and Rooma, appeared in 5 Mathematics tests. Their score (out of 100) were as follows:
+Ali: 72, 68, 74, 70, 76
+Rooma: 72, 65, 80, 68, 75
+(i) Who performed better on average?
+(ii) Who was more consistent?
+**Solution** $\bar{x}(\text{Ali}) = \frac{\Sigma x}{n} = \frac{72 + 68 + 74 + 70 + 76}{5} = \frac{360}{5} = 72$
+$\sigma^2(\text{Ali}) = \frac{\Sigma(x - \bar{x})^2}{n}$
+$= \frac{(72 - 72)^2 + (68 - 72)^2 + (74 - 72)^2 + (70 - 72)^2 + (76 - 72)^2}{5}$
+$= \frac{(0)^2 + (-4)^2 + (2)^2 + (-2)^2 + (4)^2}{5}$
+$= \frac{0 + 16 + 4 + 4 + 16}{5} = \frac{40}{5} = 8$
+$\sigma(\text{Ali}) = \sqrt{8} = 2.83$
+$\bar{x}(\text{Rooma}) = \frac{\Sigma x}{n} = \frac{72 + 65 + 80 + 68 + 75}{5} = \frac{360}{5} = 72$
+$\sigma^2(\text{Rooma}) = \frac{\Sigma(x - \bar{x})^2}{n}$
+$= \frac{(72 - 72)^2 + (65 - 72)^2 + (80 - 72)^2 + (68 - 72)^2 + (75 - 72)^2}{5}$
+$= \frac{(0)^2 + (-7)^2 + (8)^2 + (-4)^2 + (3)^2}{5}$
+$= \frac{0 + 49 + 64 + 16 + 9}{5} = \frac{138}{5} = 27.6$
+$\sigma(\text{Rooma}) = \sqrt{27.6} = 5.25$
+(i) Since $\bar{x}(\text{Ali}) = 72, \bar{x}(\text{Rooma}) = 72$. Both performed equally on average.
+(ii) $\sigma(\text{Ali}) = 2.83, \sigma(\text{Rooma}) = 5.25$
+Hence, Ali was more consistent.
+
+> **Remember!**  
+> When comparing two data sets:
+> *   The mean tells us about the average performance.
+> *   The standard deviation tells us about the consistency.
+
+## EXERCISE 11.2
+
+1. Find the range of the following data sets:
+(i) 63, 89, 98, 125, 79, 108, 117, 60
+(ii) 43.5, 13.6, 18.9, 38.4, 61.4, 29.4
+2. If the range and the lowest value of a set of data are 46.7 and 13.4 respectively, then find the highest value.
+3. Calculate the range of the following data:
+
+| Income (in Rs.) | 4000 – 4500 | 4500 – 5000 | 5000 – 5500 | 5500 – 6000 | 6000 – 6500 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| No. of workers | 8 | 12 | 30 | 21 | 6 |
+
+4. A group of 7 workers reported the number of items they assembled in a day as:
+52, 55, 50, 53, 54, 56, 52
+Find the standard deviation and variance of the items assembled.
+5. A librarian recorded the number of visitors during 5 days of a week.
+120, 135, 130, 125, 140
+Calculate the variance and standard deviation of visitors.
+6. Find the range, variance and standard deviation of first 23 odd numbers.
+7. The rainfall recorded in various places of five districts in a week is given below. Find its variance and standard deviation.
+
+| Rainfall (in mm) | 42 | 51 | 54 | 61 | 63 | 71 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Number of places | 5 | 13 | 4 | 9 | 5 | 4 |
+
+8. Machine A Output (units): 98, 100, 102, 101, 99
+Machine B Output (units): 95, 100, 105, 90, 110
+(i) Which machine has better performance?
+(ii) Which machine is more consistent?
+9. The monthly sales (rupees in lacs) for two salespersons over 6 months are:
+**Person A:** 5.5, 5.7, 5.4, 5.6, 5.8, 5.6
+**Person B:** 5.5, 6.5, 4.5, 6.0, 5.0, 6.0
+Compare their performance and consistency.
+10. The table given below shows the daily wages of workers in a textile mill, grouped into six income brackets:
+
+| Daily Wage (Rs) | 800 – 1000 | 1000 – 1200 | 1200 – 1400 | 1400 – 1600 | 1600 – 1800 | 1800 – 2000 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Frequency | 2 | 4 | 6 | 8 | 2 | 1 |
+
+Calculate the mean, variance and standard deviation of the wages.
+11. A company forecasts monthly sales (rupees in millions): 15, 18, 14, 20, 13. Find variability in sales predictions.
+12. Unemployment rates (%) in five provinces are 5.2, 6.0, 4.8, 5.5, 6.2. Calculate standard deviation and describe is there balanced unemployment rate?
+
+13. Find variance and standard deviation:
+(i) $\Sigma x = 45, \Sigma x^2 = 421, n = 5$
+(ii) $\Sigma fx = 210, \Sigma fx^2 = 7560, \Sigma f = 6$
+(iii) $\bar{x} = 18, \Sigma fx^2 = 1670, \Sigma f = 5$
+
+## REVIEW EXERCISE 11
+
+1. Four possible answers are given for the following questions. Choose the correct answer.
+(i) __________ is used to get the cumulative frequencies.
+(a) Addition (b) square root (c) multiplication (d) division
+(ii) Second quartile represents:
+(a) mean (b) mode (c) median (d) variance
+(iii) First quartile divides the data into __________ equal parts.
+(a) Two (b) Three (c) four (d) ten
+(iv) Difference between the highest and the lowest values is called:
+(a) mean (b) variance (c) range (d) standard deviation
+(v) Scatter diagram represents a relationship between __________ variables.
+(a) five (b) two (c) three (d) four
+(vi) __________ is measure of dispersion:
+(a) mean (b) median (c) mode (d) variance
+(vii) Positive square root of variance is called:
+(a) mean (b) median (c) standard deviation (d) range
+(viii) __________ is not measure of dispersion.
+(a) range (b) arithmetic mean (c) variance (d) standard deviation
+(ix) Variance of the data 8, 8, 8, 8, 8, 8 is:
+(a) 0 (b) 16 (c) 8 (d) 48
+(x) Range of first 20 natural numbers is:
+(a) 20 (b) 10 (c) 19 (d) 30
+2. The following results for the long jump were recorded:
+
+| Distance (in cm) | 170 – 180 | 180 – 190 | 190 – 200 | 200 – 210 | 210 – 220 | 220 – 230 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $f$ | 2 | 6 | 9 | 12 | 8 | 3 |
+
+Construct the cumulative frequency polygon and locate median, $Q_1, Q_3, D_7, P_{90}$ and interquartile range on it.
+
+3. The summary statistics for a data set is given below. Show it with a box-and-whisker plot.
+
+| Min. Value | Max. Value | $Q_1$ | Median | $Q_3$ |
+| :---: | :---: | :---: | :---: | :---: |
+| 5 | 70 | 12.6 | 43 | 55.6 |
+
+4. The following table shows the weekly hours spent exercising and resting heart rate (beats per minute) for ten individuals:
+
+| Exercise Hours | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Heart Rate | 90 | 85 | 83 | 80 | 76 | 74 | 72 | 70 | 68 | 65 |
+
+(i) Plot the data on a scatter diagram and draw a line of best fit.
+(ii) State the type of correlation observed.
+(iii) Predict the heart rate of Sakeena who exercises for 6.5 hours per week.
+5. Find the range for the given data, 25 , 30 , 35 , 40 , 50 , 60 , 65 , 75
+6. Calculate range, variance and standard deviation for the following data set:
+
+| Class Interval | 0 – 5 | 5 – 10 | 10 – 15 | 15 – 20 | 20 – 25 | 25 – 30 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $f$ | 4 | 12 | 20 | 24 | 16 | 4 |
+
+7. The sum of 5 numbers is 45 and the sum of their squares is 421. Find the mean and standard deviation of the data.
+8. The monthly household expenses (rupees in thousands) of two families for 6 months were:
+**Family A:** 45, 47, 46, 48, 46, 47
+**Family B:** 38, 52, 40, 50, 42, 49
+Calculate the mean and standard deviation of the monthly expenses. Which family spends more on average? Which family has more stable expenses?
+9. The daily wages of 40 workers in a factory are grouped as follows:
+
+| Daily Wages (Rs.) | 1000-1200 | 1200-1400 | 1400-1600 | 1600-1800 | 1800-2000 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| No. of Workers | 6 | 10 | 12 | 8 | 4 |
+
+Find the mean, variance and standard deviation of the daily wages.

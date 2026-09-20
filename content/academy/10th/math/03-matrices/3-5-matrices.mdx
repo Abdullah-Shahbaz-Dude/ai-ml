@@ -1,0 +1,190 @@
+---
+title: "3.5 Multiplicative Inverse of a Matrix"
+description: "Determinant, singular matrices, adjoint, inverse; EXERCISE 3.5."
+order: 9
+---
+
+## 3.5 Multiplicative Inverse of a Matrix
+
+### 3.5.1 Determinant of a Matrix of Order 2
+
+Let $A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}$ be a matrix of order $2$. Then the determinant of $A$ is defined as:
+
+$|A| = \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{21}a_{12}$
+
+**For example,** Let $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ be a square matrix. Then $|A| = \begin{vmatrix} a & b \\ c & d \end{vmatrix} = ad - bc$ is called the determinant of matrix $A$ and $ad - bc$ is called value of determinant. We can note that the elements of $A$ and the elements of $|A|$ are the same. The brackets $[ ]$ of the matrix is replaced by two vertical lines "$| |$" in the determinant.
+
+#### Example 6
+
+Find value of the determinant of $B = \begin{bmatrix} 8 & 2 \\ 4 & 3 \end{bmatrix}$.
+
+**Solution** $|B| = \begin{vmatrix} 8 & 2 \\ 4 & 3 \end{vmatrix}$
+
+$= 8 \times 3 - 4 \times 2$
+
+$= 24 - 8 = 16$
+
+> **Remember!**  
+> The value of the determinant is not altered by changing the rows into columns and columns into rows.
+
+### 3.5.2 Singular and Non-Singular Matrices
+
+A square matrix $A$ is said to be **singular** if $|A| = 0$. A square matrix $A$ is said to be **non-singular** if $|A| \neq 0$.
+
+For example, Let $A = \begin{bmatrix} 4 & 8 \\ 2 & 4 \end{bmatrix}$
+
+Now $|A| = \begin{vmatrix} 4 & 8 \\ 2 & 4 \end{vmatrix} = 4 \times 4 - 8 \times 2 = 16 - 16 = 0$
+
+Thus, matrix $A$ is a singular matrix.
+
+For example, Let $M = \begin{bmatrix} 7 & 3 \\ 4 & 9 \end{bmatrix}$
+
+Now $|M| = \begin{vmatrix} 7 & 3 \\ 4 & 9 \end{vmatrix} = 7 \times 9 - 4 \times 3$
+
+$= 63 - 12 = 51 \neq 0$
+
+Thus, matrix $M$ is a non-singular matrix.
+
+### 3.5.3 Adjoint of a Matrix
+
+The adjoint of a square matrix is an important concept in matrix algebra, especially when finding the inverse of a matrix or solving system of linear equations.
+
+The adjoint of a square matrix $A$ of order $2$ is obtained by interchanging the diagonal elements and changing the signs of other elements. It is denoted as Adj $A$.
+
+If $A = \begin{bmatrix} 4 & 2 \\ -6 & 1 \end{bmatrix}$, then Adj $A = \begin{bmatrix} 1 & -2 \\ 6 & 4 \end{bmatrix}$
+
+### 3.5.4 Multiplicative Inverse of a Non-Singular Matrix
+
+We know $\dfrac{3}{4}$ and $\dfrac{4}{3}$ are multiplicative inverse (or reciprocal) as the product $\left(\dfrac{3}{4} \times \dfrac{4}{3}\right)$ is $1$.
+
+Similarly, if we have two square matrices of same order and their product is a unit matrix, then these matrices are called multiplicative inverse of each other.
+
+Let $A$ be any square matrix and there exists a square matrix $B$ having the same order as $A$ such that $AB = BA = I$ (a unit matrix). Then $A$ and $B$ are multiplicative inverse of each other. Hence $AA^{-1} = A^{-1}A = I$.
+
+We denote multiplicative inverse of $A$ by $A^{-1}$.
+
+> **Remember!**  
+> The inverse of a singular matrix does not exist.
+
+### 3.5.5 Adjoint Method to Find Inverse of a Square Matrix
+
+Let $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ be a non-singular matrix, then multiplicative inverse of $A$ is:
+
+$A^{-1} = \dfrac{\text{Adj } A}{|A|}$
+
+i.e., $A^{-1} = \dfrac{1}{|A|} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$
+
+#### Example 7
+
+If $A = \begin{bmatrix} 8 & 5 \\ 4 & 3 \end{bmatrix}$, then find multiplicative inverse of $A$ and verify that $AA^{-1} = A^{-1}A = I$
+
+**Solution** $A = \begin{bmatrix} 8 & 5 \\ 4 & 3 \end{bmatrix}$
+
+$|A| = \begin{vmatrix} 8 & 5 \\ 4 & 3 \end{vmatrix}$
+
+$= 8 \times 3 - 5 \times 4$
+
+$= 24 - 20 = 4 \neq 0$
+
+$A$ is a non-singular matrix, so $A^{-1}$ is possible.
+
+$A^{-1} = \dfrac{1}{|A|} \text{Adj } A$
+
+$= \dfrac{1}{4} \begin{bmatrix} 3 & -5 \\ -4 & 8 \end{bmatrix}$
+
+$A^{-1} = \begin{bmatrix} \dfrac{3}{4} & -\dfrac{5}{4} \\ -1 & 2 \end{bmatrix}$
+
+> **Challenge!**  
+> If $A = \begin{bmatrix} 2 & 1 \\ 3 & 2 \end{bmatrix}, B = \begin{bmatrix} 3 & 4 \\ 2 & 4 \end{bmatrix}$, then verify $(AB)^{-1} = B^{-1}A^{-1}$  
+> Can we say it is also a Reversal Law of Multiplicative Inverse?
+
+Let us verify that $A$ and $A^{-1}$ are multiplicative inverse of each other.
+
+and $AA^{-1} = \begin{bmatrix} 8 & 5 \\ 4 & 3 \end{bmatrix} \begin{bmatrix} \dfrac{3}{4} & -\dfrac{5}{4} \\ -1 & 2 \end{bmatrix}$
+
+$= \begin{bmatrix} 8 \times \dfrac{3}{4} + 5 \times (-1) & 8 \times \left(-\dfrac{5}{4}\right) + 5 \times 2 \\ 4 \times \dfrac{3}{4} + 3 \times (-1) & 4 \times \left(-\dfrac{5}{4}\right) + 3 \times 2 \end{bmatrix}$
+
+$= \begin{bmatrix} 6 - 5 & -10 + 10 \\ 3 - 3 & -5 + 6 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I$
+
+Now, $A^{-1}A = \dfrac{1}{4} \begin{bmatrix} 3 & -5 \\ -4 & 8 \end{bmatrix} \begin{bmatrix} 8 & 5 \\ 4 & 3 \end{bmatrix}$
+
+$= \dfrac{1}{4} \begin{bmatrix} 3 \times 8 + (-5) \times 4 & 3 \times 5 + (-5) \times 3 \\ (-4) \times 8 + 8 \times 4 & (-4) \times 5 + 8 \times 3 \end{bmatrix}$
+
+$= \dfrac{1}{4} \begin{bmatrix} 24 - 20 & 15 - 15 \\ -32 + 32 & -20 + 24 \end{bmatrix}$
+
+$= \dfrac{1}{4} \begin{bmatrix} 4 & 0 \\ 0 & 4 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I$
+
+Thus, $AA^{-1} = A^{-1}A = I$
+
+Hence, $\begin{bmatrix} 8 & 5 \\ 4 & 3 \end{bmatrix}$ and $\begin{bmatrix} \dfrac{3}{4} & -\dfrac{5}{4} \\ -1 & 2 \end{bmatrix}$ are multiplicative inverse of each other.
+
+#### Example 8
+
+Prove that $A = \begin{bmatrix} 4 & -2 \\ -6 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & \dfrac{1}{2} \\ \dfrac{3}{2} & 1 \end{bmatrix}$ are multiplicative inverse of each other.
+
+**Solution** Given that $A = \begin{bmatrix} 4 & -2 \\ -6 & 4 \end{bmatrix}, B = \begin{bmatrix} 1 & \dfrac{1}{2} \\ \dfrac{3}{2} & 1 \end{bmatrix}$
+
+Now,
+
+$AB = \begin{bmatrix} 4 & -2 \\ -6 & 4 \end{bmatrix} \begin{bmatrix} 1 & \dfrac{1}{2} \\ \dfrac{3}{2} & 1 \end{bmatrix} = \begin{bmatrix} 4 \times 1 + (-2) \times \dfrac{3}{2} & 4 \times \dfrac{1}{2} + (-2) \times 1 \\ (-6) \times 1 + 4 \times \dfrac{3}{2} & (-6) \times \dfrac{1}{2} + 4 \times 1 \end{bmatrix}$
+
+$= \begin{bmatrix} 4 - 3 & 2 - 2 \\ -6 + 6 & -3 + 4 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I$
+
+and $BA = \begin{bmatrix} 1 & \dfrac{1}{2} \\ \dfrac{3}{2} & 1 \end{bmatrix} \begin{bmatrix} 4 & -2 \\ -6 & 4 \end{bmatrix}$
+
+$= \begin{bmatrix} 1 \times 4 + \dfrac{1}{2} \times (-6) & 1 \times (-2) + \dfrac{1}{2} \times 4 \\ \dfrac{3}{2} \times 4 + 1 \times (-6) & \dfrac{3}{2} \times (-2) + 1 \times 4 \end{bmatrix}$
+
+$= \begin{bmatrix} 4 - 3 & -2 + 2 \\ 6 - 6 & -3 + 4 \end{bmatrix} = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I$
+
+Thus, $AB = BA = I$
+
+Therefore, $A = \begin{bmatrix} 4 & -2 \\ -6 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & \dfrac{1}{2} \\ \dfrac{3}{2} & 1 \end{bmatrix}$ are multiplicative inverse of each other.
+
+> **Remember!**  
+> If $A$ is a singular matrix i.e; $|A| = 0$, so in such a case, there is no inverse of matrix $A$.
+
+#### Example 9
+
+If $A = \begin{bmatrix} x & 8 \\ 5 & 10 \end{bmatrix}$ is a singular matrix, then find the value of $x$.
+
+**Solution** If $A = \begin{bmatrix} x & 8 \\ 5 & 10 \end{bmatrix}$ is a singular matrix, then $|A| = 0$
+
+Now, $|A| = \begin{vmatrix} x & 8 \\ 5 & 10 \end{vmatrix}$
+
+$= 10x - 5 \times 8 = 10x - 40$
+
+Since, $A$ is singular, therefore,
+
+$|A| = 10x - 40 = 0$
+
+i.e. $10x = 40$
+
+$\Rightarrow x = 4$
+
+> **Challenge!**  
+> Take any $2$ by $2$ matrix and check whether it is singular or non-singular. Also find its adjoint.
+
+## EXERCISE 3.5
+
+1. Find the values of each of the determinant.  
+   (i) $\begin{vmatrix} 10 & 5 \\ 4 & 6 \end{vmatrix}$ (ii) $\begin{vmatrix} -5 & 8 \\ -3 & -7 \end{vmatrix}$ (iii) $\begin{vmatrix} 3 & 8 \\ 0 & 2 \end{vmatrix}$
+
+2. Find whether the following matrices are singular or non-singular.  
+   $A = \begin{bmatrix} 5 & 3 \\ 3 & 2 \end{bmatrix}, B = \begin{bmatrix} 7 & 21 \\ 2 & 6 \end{bmatrix}, C = \begin{bmatrix} 13 & 5 \\ 7 & 3 \end{bmatrix}, D = \begin{bmatrix} 2 & 0 \\ 0 & 0 \end{bmatrix}$
+
+3. Find the value of $x$ when $A = \begin{bmatrix} x & 6 \\ 5 & 15 \end{bmatrix}$ is a singular matrix.
+
+4. Find the adjoint of the following matrices:  
+   $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}, B = \begin{bmatrix} 5 & -2 \\ 3 & 7 \end{bmatrix}, C = \begin{bmatrix} -3 & 5 \\ -3 & 2 \end{bmatrix}$
+
+5. Find multiplicative inverse of the following matrices:  
+   (i) $\begin{bmatrix} 5 & 0 \\ 0 & 5 \end{bmatrix}$ (ii) $\begin{bmatrix} -4 & 8 \\ 7 & 2 \end{bmatrix}$ (iii) $\begin{bmatrix} 40 & 8 \\ 5 & 2 \end{bmatrix}$  
+   (iv) $\begin{bmatrix} 3 & 5 \\ 5 & -3 \end{bmatrix}$ (v) $\begin{bmatrix} 10 & 8 \\ 3 & 3 \end{bmatrix}$ (vi) $\begin{bmatrix} -2 & -3 \\ 4 & 5 \end{bmatrix}$
+
+6. If $A = \begin{bmatrix} 5 & -3 \\ 2 & -1 \end{bmatrix}$, then find $A^{-1}$ and prove that $AA^{-1} = A^{-1}A = I$.
+
+7. Show that the following matrices are multiplicative inverse of each other.  
+   (i) $\begin{bmatrix} 2 & -1 \\ -3 & 2 \end{bmatrix}, \begin{bmatrix} 2 & 1 \\ 3 & 2 \end{bmatrix}$ (ii) $\begin{bmatrix} 4 & 15 \\ 2 & 8 \end{bmatrix}, \begin{bmatrix} 4 & -\dfrac{15}{2} \\ -1 & 2 \end{bmatrix}$
+
+8. Prove that $(AB)^{-1} = B^{-1}A^{-1}$, if  
+   (i) $A = \begin{bmatrix} -3 & -2 \\ 5 & 6 \end{bmatrix}, B = \begin{bmatrix} 2 & -1 \\ -3 & 2 \end{bmatrix}$ (ii) $A = \begin{bmatrix} 1 & 2 \\ 8 & 0 \end{bmatrix}, B = \begin{bmatrix} 0 & -1 \\ 5 & 2 \end{bmatrix}$

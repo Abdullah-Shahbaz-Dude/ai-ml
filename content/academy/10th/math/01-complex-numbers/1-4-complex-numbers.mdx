@@ -1,0 +1,262 @@
+---
+title: "1.5–1.6 Real/Imaginary Parts and Simultaneous Equations"
+description: "Real and imaginary parts of powers; simultaneous linear equations with complex coefficients; EXERCISE 1.4 and REVIEW EXERCISE 1."
+order: 7
+---
+
+## 1.5 Finding Real and Imaginary Parts of Complex Number of $(x + iy)^n$ and $\left(\dfrac{x_1 + iy_1}{x_2 + iy_2}\right)^n$, where $x_2 + iy_2 \neq 0$ and $n = \pm 1$ and $n = \pm 2$
+
+$(x + iy)^n$ when $n = \pm 1$
+
+Let $z = (x + iy)^n$ be a complex number.
+
+(i) For $n = 1$
+
+We have $z = (x + iy)^1 = x + iy$
+
+$Re(z) = x, Im(z) = y$
+
+(ii) For $n = -1$
+
+We have $z = (x + iy)^{-1}$
+
+$$
+= \dfrac{1}{x + iy} = \dfrac{x - iy}{(x + iy)(x - iy)} = \dfrac{x - iy}{x^2 + y^2} = \dfrac{x}{x^2 + y^2} - \dfrac{iy}{x^2 + y^2}
+$$
+
+$\therefore Re(z) = \dfrac{x}{x^2 + y^2}, Im(z) = \dfrac{-y}{x^2 + y^2}$
+
+> **Skilled Practice!**  
+> Find real and imaginary parts of $(x + iy)^n$ for $n = \pm 2$
+
+#### Example 17
+
+Find real and imaginary parts of $(4 + 3i)^{-1}$.
+
+**Solution** Let $z = (4 + 3i)^{-1}$
+
+$$
+= \dfrac{1}{4 + 3i} = \dfrac{1(4 - 3i)}{(4 + 3i)(4 - 3i)} = \dfrac{4 - 3i}{16 + 9} = \dfrac{4 - 3i}{25} = \dfrac{4}{25} - \dfrac{3}{25}i
+$$
+
+$\therefore Re(z) = \dfrac{4}{25}, Im(z) = -\dfrac{3}{25}$
+
+#### Example 18
+
+Find real and imaginary parts of $z = (4 + 3i)^{-2}$.
+
+**Solution** $z = (4 + 3i)^{-2}$
+
+$$
+= \dfrac{1}{(4 + 3i)^2} = \dfrac{1}{(4)^2 + (3i)^2 + 2(4)(3i)} = \dfrac{1}{16 - 9 + 24i} = \dfrac{1}{7 + 24i}
+$$
+
+$$
+= \dfrac{(7 - 24i)}{(7 + 24i)(7 - 24i)}
+$$
+
+> **? Do you know?**  
+> $Re(z) = \dfrac{z + \overline{z}}{2}$,  
+> $Im(z) = \dfrac{z - \overline{z}}{2i}$
+
+$$
+= \dfrac{7 - 24i}{49 + 576} = \dfrac{7 - 24i}{625} = \dfrac{7}{625} - \dfrac{24}{625}i
+$$
+
+$\therefore Re(z) = \dfrac{7}{625}, Im(z) = -\dfrac{24}{625}$
+
+#### Example 19
+
+Find real and imaginary parts of $z = \left(\dfrac{4 + 3i}{3 + 2i}\right)^{-1}$.
+
+**Solution** $z = \left(\dfrac{4 + 3i}{3 + 2i}\right)^{-1}$
+
+$$
+= \dfrac{3 + 2i}{4 + 3i} = \dfrac{(3 + 2i)(4 - 3i)}{(4 + 3i)(4 - 3i)} = \dfrac{12 - 9i + 8i - 6i^2}{(4)^2 + (3)^2} = \dfrac{12 - i + 6}{16 + 9}
+$$
+
+$$
+= \dfrac{18 - i}{25} = \dfrac{18}{25} - \dfrac{1}{25}i
+$$
+
+$\therefore Re(z) = \dfrac{18}{25}, Im(z) = -\dfrac{1}{25}$
+
+#### Example 20
+
+Find real and imaginary parts of $z = \left(\dfrac{1 + i}{1 - i}\right)^{-2}$.
+
+**Solution** $z = \left(\dfrac{1 + i}{1 - i}\right)^{-2}$
+
+$$
+= \left(\dfrac{1 - i}{1 + i}\right)^2 = \left(\dfrac{1 - i}{1 + i} \times \dfrac{1 - i}{1 - i}\right)^2 = \left(\dfrac{1 - i - i + i^2}{1^2 - i^2}\right)^2
+$$
+
+$$
+= \left(\dfrac{1 - 2i - 1}{1 + 1}\right)^2 = \left(\dfrac{-2i}{2}\right)^2 = (-i)^2 = -1
+$$
+
+$\therefore Re(z) = -1, Im(z) = 0$
+
+## 1.6 Solution of Simultaneous Linear Equations with Complex Coefficients
+
+More than one equation which are to be satisfied by the same values of the variables involved are called simultaneous equations or a system of equations.
+
+#### Example 21
+
+Solve the given simultaneous linear equations with complex coefficients for $z$ and $w$:
+
+$$
+5z - (3 + i)w = 7 - i
+$$
+
+$$
+(2 - i)z + 2i w = 4
+$$
+
+**Solution** $5z - (3 + i)w = 7 - i$ ... (i)
+
+$(2 - i)z + 2i w = 4$ ... (ii)
+
+**Step I** From equation (i), we solve for $w$ in terms of $z$.
+
+$$
+5z - (3 + i)w = 7 - i
+$$
+
+$$
+(3 + i)w = 5z - 7 + i
+$$
+
+$$
+w = \dfrac{5z - 7 + i}{3 + i} \quad \ldots\text{(iii)}
+$$
+**Step II** Put the expression of $w$ in equation (ii)
+
+$$
+(2 - i)z + 2i\left(\dfrac{5z - 7 + i}{3 + i}\right) = 4
+$$
+
+$$
+(2 - i)(3 + i)z + 2i(5z - 7 + i) = 4(3 + i)
+$$
+
+$$
+(6 + 2i - 3i - i^2)z + 10iz - 14i + 2i^2 = 12 + 4i
+$$
+
+$$
+(6 - i + 1)z + 10iz - 14i - 2 = 12 + 4i
+$$
+
+$$
+(7 - i)z + 10iz - 14i - 2 = 12 + 4i
+$$
+
+$$
+7z - iz + 10iz - 14i - 2 = 12 + 4i
+$$
+
+$$
+7z + 9iz = 12 + 4i + 14i + 2
+$$
+
+$$
+7z + 9iz = 14 + 18i
+$$
+
+$$
+z(7 + 9i) = 2(7 + 9i)
+$$
+
+$$
+z = \dfrac{2(7 + 9i)}{7 + 9i} = 2
+$$
+
+**Step III** Put $z = 2$ in (iii), we get
+
+$$
+w = \dfrac{5(2) - 7 + i}{3 + i} = \dfrac{3 + i}{3 + i} = 1
+$$
+
+Hence, $z = 2, w = 1$
+
+## EXERCISE 1.4
+
+1. Find the real and imaginary parts of the following complex numbers:  
+   (i) $(8 - 3i)^2$ (ii) $(5 + 3i)^{-1}$ (iii) $(4 - 5i)^{-1}$  
+   (iv) $(4 - 3i)^{-2}$ (v) $\left(\dfrac{3 + 2i}{4 + 3i}\right)^{-1}$ (vi) $\left(\dfrac{2 - i}{2 + i}\right)^{-2}$  
+   (vii) $\left(\dfrac{1 - 2i}{1 + i}\right)^2$
+
+2. Solve the following simultaneous linear equations with complex coefficients for $w$ and $z$:  
+   (i) $3z + (2 + i)w = 11 - i$  
+   $\quad (2 - i)z - w = -1 + i$  
+   (ii) $2z + (3 + i)w = 9 - i$  
+   $\quad -iz - i w = -1 + i$  
+   (iii) $z - 4w = 3i$  
+   $\quad 2z + 3w = 11 - 5i$  
+   (iv) $z + w = 3i$  
+   $\quad 2z + 3w = 2$  
+   (v) $2z + (3 + i)w = 1$  
+   $\quad -z - (1 - i)w = 2$
+
+## REVIEW EXERCISE 1
+
+1. Four possible answers are given for the following questions. Choose the correct answer:
+
+   (i) $i^2 + i^4 =$  
+   (a) $-1$ (b) $0$ (c) $1$ (d) $2$
+
+   (ii) Real part of $(2 - 3i)(2 + 3i)$ is:  
+   (a) $-3$ (b) $1$ (c) $4$ (d) $13$
+
+   (iii) Imaginary part of $(2 - i)(2 + i)$ is:  
+   (a) $0$ (b) $1$ (c) $7$ (d) $9$
+
+   (iv) $x + iy$ will be pure imaginary number, when:  
+   (a) $y = 0$ (b) $x = 0$ (c) $i = 0$ (d) $x = 0, y = 0$
+
+   (v) What is additive inverse of $5 - 2i$?  
+   (a) $5 + 2i$ (b) $-5 - 2i$ (c) $5 - 2i$ (d) $-5 + 2i$
+
+   (vi) What is multiplicative inverse of $z = 1 + i$?  
+   (a) $1 - i$ (b) $i$ (c) $\dfrac{1}{2} - \dfrac{1}{2}i$ (d) $-\dfrac{1}{\sqrt{2}} + \dfrac{1}{\sqrt{2}}i$
+
+   (vii) If $z = 4 - 3i$, then $z\overline{z} =$  
+   (a) $3$ (b) $9$ (c) $16$ (d) $25$
+
+   (viii) Conjugate of $9 - 4i$ is:  
+   (a) $-9 - 4i$ (b) $9 + 4i$ (c) $9 + 9i$ (d) $4 - 9i$
+
+   (ix) If $z = 4 + 4i$, then $z + \overline{z} =$  
+   (a) $8$ (b) $8 + 8i$ (c) $8i$ (d) $0$
+
+   (x) If $z = 5 + 4i$, then $|z| =$  
+   (a) $9$ (b) $25$ (c) $41$ (d) $\sqrt{41}$
+
+2. (i) Is "$0$" a complex number? Explain.  
+   (ii) What is the result of multiplying a complex number by its conjugate?  
+   (iii) State the condition for two complex numbers to be equal.
+
+3. Simplify:  
+   (i) $i^{37}$ (ii) $i^{13} \times i^{11}$ (iii) $(-i)^{-9}$  
+   (iv) $(3 - 4i)(5 - 6i)$ (v) $(3 + 4i) \div (5 - 7i)$
+
+4. Find additive and multiplicative inverse of $z = 8 + 9i$.
+
+5. If $z_1 = 3 + 4i$ and $z_2 = 2 + 3i$, then verify that  
+   (i) $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$ (ii) $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$ (iii) $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$  
+   (iv) $|z_1| = |-z_1|$ (v) $\overline{\overline{z_2}} = z_2$ (vi) $z_1 \overline{z_1} = |z_1|^2$
+
+6. If $z_1 = 5 + 4i, z_2 = 3 + 2i$, then find  
+   (i) $z_1 z_2$ (ii) $\dfrac{z_1}{z_2}$ (iii) $z_1 \overline{z_2}$ (iv) $|z_1 z_2|$
+
+7. Find real and imaginary parts of $z = (2 + 7i)^{-1}$.
+
+8. Solve the given simultaneous linear equations with complex coefficients for $z$ and $w$:  
+   $iz + (2 - i)w = 4 + i$  
+   $iz + (3 + i)w = 3 + 3i$
+
+9. Solve $(3 - 4i)(a + bi) = 1 + 0i$ and find the values of $a$ and $b$.
+
+10. Solve the equation for $x$ and $y$:  
+    $(3 - 2i)(x + yi) = 2(x - 2yi) + 2i - 1$
