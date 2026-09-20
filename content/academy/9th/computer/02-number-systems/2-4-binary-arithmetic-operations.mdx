@@ -1,0 +1,153 @@
+---
+title: "Binary Arithmetic Operations"
+description: "Binary addition, subtraction, multiplication, and division."
+order: 204
+---
+
+## 2.4 Binary Arithmetic Operations
+
+Arithmetic operations include addition, subtraction, multiplication and division, and are performed on two numbers at a time. Binary arithmetic operations are similar to decimal operations but follow binary rules. Here's a brief overview of the basic operations:
+
+### 2.4.1 Addition
+
+Binary addition uses only two digits: $0$ and $1$. Here, we will learn how to add binary numbers and how to handle the addition of negative binary numbers.
+
+**Binary Addition Rules**
+
+Binary addition follows these simple rules:
+
+1. $0 + 0 = 0$
+2. $0 + 1 = 1$
+3. $1 + 0 = 1$
+4. $1 + 1 = 0$ (with a carry of $1$ to the next higher bit)
+
+**Example of Binary Addition**
+
+**Example 1:**
+
+$$
+\begin{aligned}
+&1101 \\
++&1011 \\
+\hline
+&11000
+\end{aligned}
+$$
+
+In this example:
+
+- $1 + 1 = 0$ (carry $1$)
+- $0 + 1 + 1$ (carry) $= 0$ (carry $1$)
+- $1 + 0 + 1$ (carry) $= 0$ (carry $1$)
+- $1 + 1 + 1$ (carry) $= 1$ (carry $1$)
+
+### 2.4.2 Subtraction
+
+In binary arithmetic, subtraction can also be carried out by adding the two's complement or the value of the subtrahend to the minuend.
+
+**Example: Subtract $6$ from $9$ in Binary**
+
+Minuend $= 9_{10} = 1001_2$
+
+Subtrahend $= 6_{10} = 0110_2$
+
+**Step 1: Find the Two's Complement of the Subtrahend**
+
+- Invert the bits of $0110_2$:
+  - Inversion: $1001_2$
+- Add $1$ to the inverted number:
+  - $1001_2 + 1_2 = 1010_2 = -6_{10}$
+
+**Step 2: Add the Minuend and the Two's Complement of the Subtrahend**
+
+$$1001_2 + 1010_2 = 10011_2$$
+
+**Step 3: Discard the Carry Bit**
+
+$$10011_2 \text{ Discard carry } 0011_2 = 3_{10}$$
+
+So, $9 - 6 = 3$.
+
+### 2.4.3 Multiplication
+
+Binary numbers are base-2 numbers, consisting of only 0s and 1s. Multiplying binary numbers follows similar principles to multiplying decimal numbers, but with simpler rules. Here, we will learn how to multiply binary numbers with example.
+
+**Steps to Multiply Binary Numbers**
+
+1. Write down the binary numbers, aligning them by the least significant bit (rightmost bit).
+2. Multiply each bit of the second number by each bit of the first number, similar to the long multiplication method in decimal.
+3. Shift the partial results one place to the left for each new row, starting from the second row.
+4. Add all the partial results to get the final product.
+
+**Example**
+
+Let's multiply two binary numbers: $101_2$ and $11_2$.
+
+$$
+\begin{aligned}
+&101 \\
+\times&11 \\
+\hline
+&101 \\
+&101 \\
+\hline
+&1111
+\end{aligned}
+$$
+
+So, $101_2 \times 11_2 = 1111_2$.
+
+**Did You Know**
+
+The Central Processing Unit (CPU) of a computer performs millions of binary multiplications every second to execute complex instructions and run programs!
+
+### 2.4.4 Division
+
+Binary division is similar to decimal division but only involves two digits: $0$ and $1$. It follows steps like comparing, subtracting, and shifting, akin to long division in the decimal system.
+
+**Steps of Binary Division**
+
+1. **Compare:** Compare the divisor with the current portion of the dividend.
+2. **Subtract:** Subtract the divisor from the dividend portion if the divisor is less than or equal to the dividend.
+3. **Shift:** Shift the next binary digit from the dividend down to the remainder.
+4. **Repeat:** Repeat the process until all digits of the dividend have been used.
+
+**Example**
+
+Divide $1100_2$ by $10_2$
+
+$$
+\begin{aligned}
+10 &\overline{)1100} = 110 \\
+&-10 \\
+&\quad 10 \\
+&-10 \\
+&\quad\ \ 0
+\end{aligned}
+$$
+
+(Step 1: Compare $10$ with first two $11$, subtract $10$ from $11$)
+
+(Step 2: Bring down the next digit $0$)
+
+(Step 3: Compare $10$ with $10$, subtract $10$ from $10$)
+
+(Step 4: Bring down the next digit $0$, no more digits left)
+
+Result: $1100_2 / 10_2 = 110_2$.
+
+**Class activity**
+
+**Practicing Binary Division**
+
+**Objective:** To practice and understand binary division through hands-on examples.
+
+**Instructions:**
+
+1. Form groups of three to four students.
+2. Each group will solve the following binary division problems:
+   - (a) $10101_2 \div 10_2$
+   - (b) $11100_2 \div 11_2$
+   - $100110_2 \div 101_2$
+3. Write down each step of your division process clearly.
+4. Present your solutions to the class, explaining each step and the reasoning behind it.

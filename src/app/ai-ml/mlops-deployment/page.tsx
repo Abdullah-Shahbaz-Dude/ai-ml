@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { getLearnSectionTopics } from "@/lib/content/ai-ml";
+import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 
 export default function MlopsDeploymentPage() {
-  const topics = getLearnSectionTopics("mlops-deployment");
+  const topics = getAiMlSectionTopics("mlops-deployment");
 
   return (
     <section className="space-y-6">

@@ -1,0 +1,71 @@
+---
+title: "Data Representation in Computing Systems"
+description: "Binary encoding of whole numbers, integers, and two's complement."
+order: 202
+---
+
+## 2.2 Data Representation in Computing Systems
+
+Computers can process and store a lot of information. In the following section we will discuss numeric data representation.
+
+### 2.2.1 Binary Encoding of Integers ($\mathrm{Z}$) and Real Numbers ($\mathrm{R}$)
+
+When we store data in computers, especially numbers, it's important to understand how they are represented and stored in memory. Let's explore how different sizes of integer values are stored in 1, 2, and 4 bytes, and how both positive and negative integers are handled.
+
+### 2.2.2 Whole Numbers ($\mathrm{W}$) and Integers ($\mathrm{Z}$)
+
+Integers, also known as whole numbers, are important elements in both mathematics and computer science. Knowledge of these concepts is important for primary computations, solving problems through programming, working with data and designing algorithms.
+
+#### 2.2.2.1 Whole Numbers ($\mathrm{W}$)
+
+Whole numbers are a set of non-negative integers. They include zero and all the positive integers. Mathematically, the set of whole numbers is:
+
+$$\mathrm{W} = \{0, 1, 2, 3, \ldots\}$$
+
+In computing, whole numbers are often used to represent quantities that can't be negative. Examples include the number of students in a school, a person's age in years, and grades, provided there are no negative figures such as credit point balances.
+
+A 1-byte integer has 8 bits to store values. If all 8 bits are on, it represents the maximum value, $11111111_2$, which is $255_{10}$. If all bits are off, it represents the minimum value, $00000000_2$, which is $0_{10}$. Similarly, using 2 or 4 bytes, we get more bits to store data allowing us to store bigger values. If $n$ is the number of bits, the maximum value that can be represented is $2^n - 1$ for examples:
+
+- 1-Byte whole number (8 bits): Maximum value $= 2^8 - 1 = 255$
+- 2-Byte whole number (16 bits): Maximum value $= 2^{16} - 1 = 65{,}535$
+- 4-Byte whole number (32 bits): Maximum value $= 2^{32} - 1 = 4{,}294{,}967{,}295$
+
+#### 2.2.2.2 Integers ($\mathrm{Z}$)
+
+Integers extend the concept of whole numbers to include negative numbers. In computer programming, we call them signed integers. The set of integers is represented as:
+
+$$\mathrm{Z} = \{\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots\}$$
+
+To store both positive and negative values, one bit is reserved as the sign bit (the most significant bit). If the sign bit is ON($1$), the value is negative; otherwise, it is positive. Using this system, the maximum positive value that can be stored in a 1 byte signed integer is $(01111111)_2$, which is $127_{10}$. As the bits available to stored a value is $n-1$, hence the maximum value will be $2^{n-1} - 1$. We can use this formula to compute the maximum values for 2 and 4 bytes.
+
+Negative values are stored using two's complement, explained in the following section.
+
+#### 2.2.2.3 Negative Values and Two's Complement
+
+To store negative values, computers use a method called two's complement. To find the two's complement of a binary number, follow these steps:
+
+1. Invert all the bits (change 0s to 1s and 1s to 0s).
+2. Add 1 to the Least Significant Bit (LSB).
+
+**Example: Let's convert the decimal number $-5$ to an 8-bit binary number:**
+
+1. Start with the binary representation of $5$: $00000101_2$.
+2. Invert all the bits: $11111010_2$.
+3. Add 1: $11111010_2 + 1_2 = 11111011_2$.
+
+So, $-5$ in 8-bit two's complement is $11111011_2$.
+
+**Minimum Integer Value**
+
+For an 8-bit integer, we switch on the sign bit for the negative value and turn all bits ON. resulting in $11111111_2$. Except the first bit, we take two's complement and get $10000000$, which is $128_{10}$. Thus minimum value in 1-byte signed integer is $-128$, i.e., $-2^7$. The minimum value is computed using the formula $-2^{n-1}$, where $n$ is the total number of bits.
+
+- 2-Byte Integer (16 bits): Minimum value $= -2^{15} = -32{,}768$
+- 4-Byte Integer (32 bits): Minimum value $= -2^{31} = -2{,}147{,}483{,}648$
+
+**Did You Know**
+
+The reason we use binary and these ranges is that computers use transistors that have two states: ON ($1$) and OFF ($0$). This binary system forms the foundation of all digital computing!
+
+**Top Tip:** When working with different integer types, always check whether the data type is signed or unsigned to avoid unexpected results, especially when dealing with large values or negative numbers.
+
+Understanding how integers are stored in memory helps you appreciate the inner workings of computers and ensures you can effectively work with different data types in programming.

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import CourseCatalogClient from "../../components/CourseCatalogClient";
-import { getLearnSectionTopics } from "@/lib/content/ai-ml";
+import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 
 type Params = { slug: string };
 
@@ -54,7 +54,7 @@ export default async function Page(props: { params: Promise<Params> }) {
   const category = GENAI_CATEGORIES.find((c) => c.slug === slug);
   if (!category) notFound();
 
-  const topics = getLearnSectionTopics("generative-ai-llms");
+  const topics = getAiMlSectionTopics("generative-ai-llms");
   const topicsInCategory = topics
     .filter((t) => (t.frontmatter.category ?? "") === slug)
     .sort(

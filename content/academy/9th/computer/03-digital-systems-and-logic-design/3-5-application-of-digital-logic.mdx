@@ -1,0 +1,191 @@
+---
+title: "Application of Digital Logic"
+description: "Half-adders, full-adders, and Karnaugh maps."
+order: 305
+---
+
+## 3.5 Application of Digital Logic
+
+Digital logic is an essential aspect for the functioning of several modern electronic systems, such as computers, smart phones, and other digital gadgets. Digital logic optimize in many ways in order to create and enhance circuits meant to perform various tasks. Two important applications of digital logic are the design of adder circuits and the use of Karnaugh maps for function simplification.
+
+### 3.5.1 Half-adder and Full-adder Circuits
+
+Adder circuits are widely used in the digital circuits to perform arithmetic calculations. There are two general forms of adder circuits known as half-adders and full adders.
+
+#### 3.5.1.1 Half-adder Circuits
+
+A half adder is a basic circuitry unit that performs addition of two single-bit binary digits. It has two inputs, usually denoted as A and B, and two outputs: the sum (S) and the carry (C).
+
+**Truth Table for Half-adder:**
+
+| A | B | Sum (S) | Carry (C) |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+**Table 3.6:** Truth Table for Half-adder
+
+Boolean Expressions for Half-adder:
+
+$$S = A \oplus B$$
+
+$$C = A \cdot B$$
+
+In this case the symbol $\oplus$ represents the XOR operation. The sum output is high when only one of the inputs is high, while the carry output is high when both inputs are high.
+
+**Boolean Expressions:**
+
+Sum $= A \oplus B$
+
+CARRY $= A \cdot B$
+
+**Table 3.8:** Half-Adder Circuit
+
+#### 3.5.1.2 Full-adder Circuits
+
+A full-adder is a more complex circuit that adds three single-bit binary numbers: two bits that belong to the sum and a carry bit from a previous addition. It has three inputs, denoted as A, B, and Cin (carry input), and two outputs: called the sum (S) and the carry (Cout) with both being integer values.
+
+| A | B | Cin | Sum (S) | Carry (Cout) |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 1 |
+
+**Table 3.7:** Truth Table for Full-adder
+
+**Boolean Expressions:**
+
+Sum $= A \oplus B \oplus \text{Cin}$
+
+Carry $= (A \cdot B) + (\text{Cin} \cdot (A \oplus B))$
+
+**Table 3.9:** Full-Adder Circuit
+
+The sum output is high if the number of high inputs is odd whereas the carry output is high if the number of high inputs is at least 2.
+
+### 3.5.2 Karnaugh Map (K-Map)
+
+A Karnaugh map (K-map) is a graphical representation which can be used to solve Boolean algebra expressions and minimize a logic function where algebraic computations are not employed. It is a technique in which the truth value of Boolean function is plotted to enable the identification of patterns and to perform term combining for simplification.
+
+| Minterm | Variables Combination | Minterm Expression |
+|---|---|---|
+| m0 | A = 0, B = 0, C = 0 | $\overline{A}\overline{B}\overline{C}$ |
+| m1 | A = 0, B = 0, C = 1 | $\overline{A}\overline{B}C$ |
+| m2 | A = 0, B = 1, C = 0 | $\overline{A}B\overline{C}$ |
+| m3 | A = 0, B = 1, C = 1 | $\overline{A}BC$ |
+| m4 | A = 1, B = 0, C = 0 | $A\overline{B}\overline{C}$ |
+| m5 | A = 1, B = 0, C = 1 | $A\overline{B}C$ |
+| m6 | A = 1, B = 1, C = 0 | $AB\overline{C}$ |
+| m7 | A = 1, B = 1, C = 1 | $ABC$ |
+
+**Table 3.8:** Possible Minterms for A, B and C
+
+#### 3.5.2.1 Structure of Karnaugh Maps
+
+A K-map is a matrix where each square is a cell, which corresponds to a positioned combination. These cells are filled with '1' or '0' in reference to the truth table of the Boolean function. The size of the K-map depends on the number of variables:
+
+- 2 Variables: $2 \times 2$ grid
+- 3 Variables: $2 \times 4$ grid
+- 4 Variables: $4 \times 4$ grid least
+- 5 Variables: $4 \times 8$ grid (less common for manual simplification)
+
+Every cell in the K-map represents a minterm, and the cells in each row of the K-map differ by only one bit at any particular position, following the gray code sequence.
+
+#### 3.5.2.2 Minterms in Boolean Algebra
+
+In Boolean algebra, a minterm is a particular product term whereby every variable of the function is present in either 1 its true form or its complement. Each minterm corresponds to one and only one set of variable values that makes the Boolean function equal to true or 1.
+
+**Minterm Notation** For a Boolean function with variables A, B and C:
+
+The minterm where $A = 1$, $B = 0$ and $C = 1$ is written as $A\overline{B}C$.
+
+Consider a Boolean function $F(A,B,C)$. The possible minterms for this function are: Possible Minterms for A, B, C
+
+#### 3.5.2.3 Creating Karnaugh Maps
+
+To create a K-map, follow these steps:
+
+1. Create a grid based on the number of variables that exists in the system.
+2. Let us complete the grid using the output values in the truth table.
+3. Arrange the 1s in the grid in the largest possible groups of size 1, 2, 4, 8 and so on. Every group must have one or more 1s, must be a power of two, and they must be in a continuous rows or columns.
+
+**Example: Simplifying a Boolean Expression with a K-map**
+
+To simplify the Boolean expression $A \cdot \overline{B} + \overline{A} \cdot B + A \cdot B$ using a Karnaugh map (K-map):
+
+**1. Expression:** $A \cdot \overline{B} + \overline{A} \cdot B + A \cdot B$
+
+**Step 1: Draw the K-map Grid**
+
+For two variables A and B:
+
+| | $\overline{B} = 0$ | $B = 1$ |
+|---|---|---|
+| $\overline{A} = 0$ | 0 | 1 |
+| $A = 1$ | 1 | 1 |
+
+**Step 2: Fill in the K-map**
+
+Determine the output for each combination of A and B based on the expression:
+
+- For $A = 0$ and $B = 0$: $F = A \cdot \overline{B} + \overline{A} \cdot B + A \cdot B = 0$
+- For $A = 0$ and $B = 1$: $F = A \cdot \overline{B} + \overline{A} \cdot B + A \cdot B = 1$
+- For $A = 1$ and $B = 0$: $F = A \cdot \overline{B} + \overline{A} \cdot B + A \cdot B = 1$
+- For $A = 1$ and $B = 1$: $F = A \cdot \overline{B} + \overline{A} \cdot B + A \cdot B = 1$
+
+**Step 3: Group the 1s in the K-map**
+
+Group adjacent 1s to simplify the expression
+
+| | $\overline{B} = 0$ | $B = 1$ |
+|---|---|---|
+| $\overline{A} = 0$ | 0 | 1 |
+| $A = 1$ | 1 | 1 |
+
+**From the K-map, we can form the groups:**
+
+1. Group of two 1s in the second column: $\overline{A} \cdot B + A \cdot B$
+
+   $\overline{A} \cdot B + A \cdot B = (A + \overline{A}) \cdot B = 1 \cdot B = B$
+
+2. Group of two 1s in the second row: $A \cdot \overline{B} + A \cdot B$
+
+   $A \cdot \overline{B} + A \cdot B = (B + \overline{B}) \cdot A = 1 \cdot A = A$
+
+**Final Simplified Expression**
+
+$$F(A, B) = B + A$$
+
+**Practical Usage:**
+
+Karnaugh maps are extensively used in digital circuit design to minimize the number of gates needed for a given function. This leads to circuits that are faster, cheaper, and consume less power.
+
+**Class Activity**
+
+**Activity:** Construct a digital circuit that includes both half-adders and full-adders to add two 4-bit binary numbers. Create the truth tables, Boolean expressions, and circuit diagrams for each step.
+
+## Summary
+
+- Digital systems are the basis of the present-day electronics and computing. They process digital data in form of '0' and '1'.
+- Analog signals are continuous time varying signal.
+- ADC (Analog to Digital Converter) is the process of converting the continuous signals into discrete signals that can be processed by digital devices for example computers and smart phones.
+- DAC (Digital to Analog Converter) converts the digital signal back to the analog signal.
+- Digital logic is the basis of all digital systems. This is the technique we use to process digital information in the form of binary numbers.
+- Boolean algebra is a sub-discipline of mathematics based on operations involving binary variables.
+- In the case of AND operation the output is 1 only when both input values are 1. Otherwise, the output is 0.
+- In an OR gate, the result is 0 only when both the input values are 0. Otherwise, the output is 1.
+- The NOT operation the simplest logical operation in Boolean algebra, which accepts a single binary inputs and gives its opposite as the outputs.
+- Boolean functions are mathematical expressions that represent logical operations involving binary variables.
+- A crucial element of digital circuit design is the logic diagram, which represents the structure of the circuit by showing connections between logic gates.
+- Adder circuits are widely used in the digital electronic systems with the principal application in arithmetic operations.
+- A half-adder is a digital circuit used to compute the addition of two single-bit binary numbers.
+- A full-adder is a more complex circuit that adds three single-bit numbers: two main bits and a carry bit from a previous addition.
+- A Karnaugh map (K-map) is a graphic aid that is employed in simplification of Boolean expressions and minimizing logic functions without the used for complex algebraic operations.
+- A minterm in Boolean algebra is a specific product (AND) form of a Boolean expression that includes all of the function's variables, either in their normal or complemented form.

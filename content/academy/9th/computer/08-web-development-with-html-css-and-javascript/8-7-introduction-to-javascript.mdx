@@ -1,0 +1,319 @@
+---
+title: "Introduction to JavaScript"
+description: "Syntax, variables, data types, functions, events, forms, and interactive elements."
+order: 807
+---
+
+## 8.7 Introduction to JavaScript
+
+JavaScript is a programming language that is used to make websites interactive and engaging. It allows developers to create things like animations, games, and responsive features that react when you click buttons or move your mouse. For example, when you see a pop-up message on a web page or when an image changes when you hover over it, that's JavaScript at work. Execution of JavaScript in a flowchart is shown in Figure 8.7.
+
+**Figure 8.7:** JavaScript Execution
+
+**Did You Know**
+
+JavaScript was created in just 10 days by Brendan Eich in 1995. It was initially called Mocha, then LiveScript, and finally JavaScript.
+
+### 8.7.1 Basic Syntax and Examples
+
+Here is a simple example to display an alert message using JavaScript:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Example</title>
+</head>
+<body>
+<h1>Welcome to JavaScript</h1>
+<script>
+alert("Hello, 9th Class Students!");
+</script>
+</body>
+</html>
+```
+
+**Figure 8.8:** Alert Message Example
+
+**Class activity**
+
+**Activity: Displaying an Alert**
+
+1. Open a text editor (e.g., Notepad).
+2. Write the HTML and JavaScript code as shown above.
+3. Save the file as "index.html".
+4. Open the file in a web browser to see the alert message.
+
+### 8.7.1 Variables and Data Types
+
+In JavaScript, you can store data using variables. A variable is like a container that holds information which can be used and manipulated in your code.
+
+#### 8.7.1.1 Declaring Variables
+
+To declare a variable in JavaScript, you use the var, let, or const keyword. Here's an example using var:
+
+```html
+<script>
+var name = "Athar";
+var age = 15;
+alert("Name: " + name + ", Age: " + age);
+</script>
+```
+
+#### 8.7.1.2 Dry Run Example
+
+Let's dry-run the above script to understand how it works step-by-step:
+
+1. Declare variables: name = "Athar"; and age = 15;
+2. Display alert: alert("Name: " + name + ", Age:" + age);
+
+This will result in an alert box showing: Name: Athar, Age: 15.
+
+#### 8.7.1.3 Data Types
+
+Variables can store different types of data. Here are some common data types in JavaScript:
+
+**String:**
+
+A sequence of characters used for text.
+
+```javascript
+var name = "Athar"; // String
+```
+
+**Number:**
+
+Represents both integer and floating-point numbers.
+
+```javascript
+var age = 15; // Number
+```
+
+**Boolean:**
+
+Represents true or false values.
+
+```javascript
+var isStudent = true; // Boolean
+```
+
+**Array:**
+
+A collection of values stored in a single variable.
+
+```javascript
+var scores = [90, 85, 88]; // Array
+```
+
+**Tidbits**
+
+Always use quotes for strings and no quotes for numbers and booleans.
+
+**Did You Know**
+
+You can change the value of a variable after it has been declared. For example, age = 16; will change the value of age to 16.
+
+**Class activity**
+
+Create your own variables with different data types. For example, create a variable for your favorite color, your current grade, or whether you like coding.
+
+**Did You Know**
+
+JavaScript is the most popular programming language in the world. It is used by 95.2% of all websites, as of 2021.
+
+### 8.7.2 Functions in JavaScript
+
+Functions allow you to reuse code and perform specific tasks. They are like mini-programs that you can run whenever you need them. Let's learn how to create and use functions in JavaScript.
+
+#### 8.7.2.1 Simple Function
+
+Here's an example of a simple function that displays a greeting message:
+
+```html
+<script>
+function greet() {
+  alert("Hello, Student!");
+}
+greet(); // This calls the function to execute
+</script>
+```
+
+**In this example:**
+
+- The function greet() declares a function named greet.
+- `alert("Hello, Student!");` is the code that runs when the function is called.
+- `greet();` calls the function, displaying the alert message.
+
+#### 8.7.2.2 Function with Parameters
+
+Sometimes, you want your function to do something with input values. You can achieve this using parameters.
+
+#### 8.7.2.3 Function with Multiple Parameters
+
+You can also create functions that take multiple parameters. Here's an example:
+
+```html
+<script>
+function addNumbers(a, b) {
+  var sum = a + b;
+  alert("The sum is: " + sum);
+}
+addNumbers(5, 3); // This calls the function with the parameters 5 and 3
+</script>
+```
+
+**Tidbits**
+
+Parameters are placeholders for values that you pass to the function. You can use these values inside your function.
+
+**In this example:**
+
+- The function addNumbers(a, b) declares a function that takes two parameters, a and b.
+- `var sum = a + b;` calculates the sum of a and b.
+- `alert("The sum is: " + sum);` displays the result of the addition.
+- `addNumbers(5, 3);` calls the function with the arguments 5 and 3, resulting in the alert message "The sum is: 8".
+
+**Did You Know**
+
+Functions can take any number of parameters. You can pass different values each time you call the function.
+
+**Class activity**
+
+**Creating a Function**
+
+1. Write a function that takes a name as a parameter and displays a personalized greeting. Call the function with your name to see the greeting.
+2. Write a function that calculates the area of a rectangle given its length and width.
+
+### 8.7.3 Handling Events and User Input
+
+JavaScript allows you to make your web page interactive by handling events and user input. An event is an action that occurs when a user interacts with a webpage, like clicking a button or pressing a key.
+
+**HTML Events**
+
+HTML events are actions that occur in the browser, often triggered by user interactions. Events can be used to make web pages interactive by executing JavaScript code when a specific event occurs.
+
+**Common HTML Events**
+
+Here are some common events you might encounter:
+
+- **onclick:** Triggered when an element is clicked.
+- **onload:** Triggered when a page or an image has finished loading.
+- **onmouseover:** Triggered when the mouse pointer moves over an element.
+- **onmouseout:** Triggered when the mouse pointer moves out of an element.
+- **onkeyup:** Triggered when a key is released on the keyboard.
+
+#### 8.7.3.1 Managing Events and User Interactions with JavaScript
+
+Let us learn how to manage events and user interactions step-by-step.
+
+**Event Handlers**
+
+An event handler is a function that runs when a specific event occurs. You can attach event handlers to HTML elements to make them respond to user actions.
+
+**Example: Button Click Event**
+
+Here's an example of how to handle a button-click event:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Button Click Event</title>
+<script>
+function showMessage() {
+  alert("Button was clicked!");
+}
+</script>
+</head>
+<body>
+<button onclick="showMessage()">Click Me!</button>
+</body>
+</html>
+```
+
+**Tidbits**
+
+Use descriptive names for your functions to make your code easier to understand.
+
+### 8.7.4 Creating Interactive Elements
+
+In this section, we will learn how to make web pages interactive by developing simple programs and forms. We will also learn how to integrate JavaScript with HTML to add interactive functionality.
+
+#### 8.7.4.1 Developing Simple Programs and Forms
+
+Forms allow users to input data, which can be processed using JavaScript. Here is an example of a simple form that takes a user's name and displays a greeting message.
+
+**Example: Simple Form**
+
+Create an "index.html" file with the following content:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>Interactive Form</title>
+<script>
+function greetUser() {
+  var name = document.getElementById('name').value;
+  alert("Hello, " + name + "!");
+}
+</script>
+</head>
+<body>
+<h1>Welcome!</h1>
+<form>
+<label for="name">Enter your name:</label>
+<input type="text" id="name" name="name">
+<button type="button" onclick="greetUser()">Submit</button>
+</form>
+</body>
+</html>
+```
+
+**In this example:**
+
+- The form element contains an input field for the user to enter their name and a button to submit the form.
+- The onclick attribute of the button calls the greetUser() function when the button is clicked.
+- The greetUser() function gets the value of the input field and displays an alert with a greeting message.
+
+#### 8.7.4.2 Integrating JavaScript with HTML for Interactive Functionality
+
+JavaScript can be used to add interactive functionality to HTML elements. Let's create a simple program that changes the background color of the page when a button is clicked.
+
+**Example: Changing Background Color**
+
+Add the following content to your index.html file:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Change Background Color</title>
+<script src="script.js"></script>
+</head>
+<body>
+<h1>Welcome to the Color Changer!</h1>
+<button onclick="changeColor()">Change Background Color</button>
+</body>
+</html>
+```
+
+Add the following content to your script.js file:
+
+```javascript
+function changeColor() {
+  document.body.style.backgroundColor = "lightblue";
+}
+```
+
+**Did You Know**
+
+You can use JavaScript to change any CSS property of an HTML element, such as color, font-size, or visibility.
+
+**Class activity**
+
+Create a button that hides an element on the page when clicked. Experiment with different JavaScript functions and HTML elements.
+
+By combining JavaScript with HTML, you can create interactive and dynamic web pages that respond to user input and actions. Keep practicing to discover more ways to make your web pages engaging and interactive.

@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { parseLearnFrontmatter } from "@/lib/content/ai-ml";
+import { parseAiMlFrontmatter } from "@/lib/content/ai-ml";
 import {
   BASIC_CATEGORY,
   type PythonLearnTopic,
@@ -22,7 +22,7 @@ function readMdxTopic(
   level: PythonLevel,
 ): PythonLearnTopic {
   const raw = fs.readFileSync(filePath, "utf8");
-  const frontmatter = parseLearnFrontmatter(raw);
+  const frontmatter = parseAiMlFrontmatter(raw);
   if (!frontmatter.category) frontmatter.category = category;
   if (!frontmatter.title) frontmatter.title = slug;
   return { slug, frontmatter, level, filePath };

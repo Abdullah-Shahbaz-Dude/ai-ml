@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getLearnSectionTopics } from "@/lib/content/ai-ml";
+import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import LearnTopicPage from "../../../LearnTopicPage";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -8,13 +8,13 @@ import ReactMarkdown from "react-markdown";
 type Params = { slug: string };
 
 export function generateStaticParams() {
-  return getLearnSectionTopics("ai-engineering").map((t) => ({ slug: t.slug }));
+  return getAiMlSectionTopics("ai-engineering").map((t) => ({ slug: t.slug }));
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
   const { slug } = await props.params;
 
-  const topics = getLearnSectionTopics("ai-engineering");
+  const topics = getAiMlSectionTopics("ai-engineering");
   const meta = topics.find((t) => t.slug === slug);
   if (!meta) notFound();
 

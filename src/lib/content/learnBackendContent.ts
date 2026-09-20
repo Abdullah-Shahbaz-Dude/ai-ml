@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { parseLearnFrontmatter } from "@/lib/content/ai-ml";
+import { parseAiMlFrontmatter } from "@/lib/content/ai-ml";
 import {
   BACKEND_CATEGORIES,
-  type BackendLearnTopic,
+  type BackendAiMlTopic,
   isBackendCategorySlug,
 } from "@/lib/content/learnBackend";
 
@@ -18,16 +18,16 @@ function readMdxTopic(
   filePath: string,
   slug: string,
   category: string,
-): BackendLearnTopic {
+): BackendAiMlTopic {
   const raw = fs.readFileSync(filePath, "utf8");
-  const frontmatter = parseLearnFrontmatter(raw);
+  const frontmatter = parseAiMlFrontmatter(raw);
   if (!frontmatter.category) frontmatter.category = category;
   if (!frontmatter.title) frontmatter.title = slug;
   return { slug, frontmatter, filePath };
 }
 
-export function getBackendLearnTopics(): BackendLearnTopic[] {
-  const topics: BackendLearnTopic[] = [];
+export function getBackendLearnTopics(): BackendAiMlTopic[] {
+  const topics: BackendAiMlTopic[] = [];
 
   for (const cat of BACKEND_CATEGORIES) {
     const catDir = path.join(BACKEND_CONTENT_ROOT, cat.slug);
@@ -42,7 +42,7 @@ export function getBackendLearnTopics(): BackendLearnTopic[] {
   return topics;
 }
 
-export function backendTopicFilePath(topic: BackendLearnTopic): string {
+export function backendTopicFilePath(topic: BackendAiMlTopic): string {
   if (topic.filePath) return topic.filePath;
   const category = topic.frontmatter.category ?? "";
   if (isBackendCategorySlug(category)) {

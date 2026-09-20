@@ -1,0 +1,96 @@
+---
+title: "The Architecture of von Neumann Computers"
+description: "Components, working, characteristics, and advantages and disadvantages of Von Neumann architecture."
+order: 105
+---
+
+## 1.5 The Architecture of von Neumann Computers
+
+The Von Neumann architecture is a computer paradigm that delineates a system in which the hardware of the computer has four primary components: the memory, the Central Processing Unit (CPU), input mechanisms, and output mechanisms. This model is called the John von Neumann model, the Neumann model named in honor of the mathematician and physicist who contributed to its development during the 1940s.
+
+### 1.5.1 Components
+
+Now we will look at brief overview of the key parts that constitute the architecture of the von Neumann computer.
+
+1. **Memory:** Contains both input data and the instructions (program) required for CPU processing. For instance, consider the RAM of your computer: when a program starts it is loaded into RAM to enable faster execution compared to when it runs from the hard disk.
+2. **Central Processing Unit (CPU):** Performs addition and subtraction, and executes commands provided by the memory. The system has two main components: the Arithmetic Logic Unit (ALU) and the Control Unit (CU).
+
+   The Arithmetic Logic Unit (ALU) performs mathematical computations and logical operations.
+
+   A Control Unit (CU) is a peripheral that governs the activities of the CPU by instructing the ALU and memory to execute tasks according to the program instructions. It ensures the proper and timely execution of duties by all the other components.
+
+   When doing the calculation $2 + 2$ on a calculator application, the Arithmetic Logic Unit (ALU) handles the numerical values while the control Unit (CU) supervises the whole procedure.
+
+3. **Input Devices:** Enable users to input data and instructions into the computer system.
+
+   Illustrative examples include keyboard, mouse, and microphone. Entering text on the keyboard transmits data to the CPU for subsequent processing.
+
+4. **Output Devices:** Present or communicate the outcomes of the tasks executed by the computer.
+
+   Consider, for instance, a monitor and printer. Upon completion of data processing, the CPU transmits the outcome to the monitor for visual display.
+
+A system bus is a communication mechanism that facilitates the movement of data between components inside a computational system. It comprises:
+
+- **Data Bus:** Transports data.
+- **Address Bus:** Maintains data destination information.
+- **Control Bus:** Transports control electrical signals.
+
+**Figure 1.9:** Von Neumann computer Architecture
+
+### 1.5.2 Working
+
+The Von Neumann architecture encompasses three essential stages for a CPU to carry out instructions, namely retrieval, interpretation, execution, and storage. To demonstrate this procedure, we will use the example two-digit addition with a basic calculator application.
+
+- **Fetching:**
+
+  **Description:** The central processing unit retrieves an instruction from the computer's memory. This instruction specifies the operation to be executed by the CPU.
+
+  **Hardware Components:** Memory, CPU (Program Counter (PC), Instruction Register (IR)).
+
+  **Specification:** The Program Counter (PC) stores the memory address of the subsequent instruction. Once the address is stored in memory, the instruction located at that location is retrieved and placed into the Instruction Register (IR).
+
+- **Decoding:**
+
+  In order to determine the necessary action, the Control Unit (CU) decodes the instruction.
+
+  **Comprising Components:** Control Unit (CU).
+
+  **Detail:** The control unit (CU) decodes the opcode (operation code) of the instruction and determines the required procedures and data.
+
+- **Execution:**
+
+  **Description:** The CPU processes the instruction. When the instruction involves a computation, it is executed by the Arithmetic Logic Unit (ALU). Any task that requires transferring data between several locations is managed by the CU.
+
+  **Involved Components:** ALU, CU.
+
+  **Detail:** The Arithmetic and Logic Unit (ALU) carries out mathematical and logical calculations, while the Control Unit (CU) handles data transmission activities.
+
+- **Storing:**
+
+  **Description:** The outcome of the computation is either returned to memory or sent to an output device.
+
+  **Involved Components:** Memory and Output Device.
+
+  **Specification:** The outcome is either stored in a designated memory location or sent to an output device, such as a display.
+
+### 1.5.3 Characteristics
+
+Following are the key characteristics of the Von Neumann computer architecture
+
+1. **Single Memory Store:** Both program instructions and data are stored in the same memory space. For example in a computer game, both the game's code and the data (like scores and player positions) are stored in the same RAM.
+2. **Sequential Execution:** Instructions are processed one after another in a sequence. For example, when your computer runs a program, it follows the steps one by one in the order they are written.
+3. **Stored Program Concept:** Programs are stored in memory and can be changed by the computer. For example, when you update a software program, the new instructions replace the old ones in memory.
+
+### 1.5.4 Advantages and Disadvantages
+
+The advantages and disadvantages of Von Neumann computer architecture are discussed here.
+
+**Advantages:**
+
+- **Simplified Design:** By combining instructions and data into a single memory area, architecture is simplified.
+- **Flexibility:** Programs can be easily changed by changing memory contents.
+
+**Disadvantages:**
+
+- **The Von Neumann bottleneck** occurs when a single memory area limits the CPU's ability to retrieve instructions and data quickly.
+- **Security Risks:** Having data and instructions stored in the same area poses a problem where one program can alter another's instructions in a manner that is security risk. The Von Neumann architecture is a key important aspect of the design and structure of many computers, serving as a central model on how they operate. It is like a recipe fed into the computer, which follows it exactly ensuring that both data and instructions are properly processed. However, this model has been essential in the evolution of computing technology, despite its limitation.

@@ -1,0 +1,292 @@
+---
+title: "Styling with CSS"
+description: "CSS structure, integration, fonts, backgrounds, layouts, animations, and transitions."
+order: 806
+---
+
+## 8.6 Styling with CSS
+
+Styling with Cascading Style Sheets (CSS) is very important for improving the visual appearance of webpages and improving user experience. CSS allows web developers to control the colors, fonts, layout, and overall design of HTML elements, separating the content from the presentation. CSS offers various properties and selectors to apply styles to specific elements, enabling responsive design that automatically adjusts to different screen sizes and devices.
+
+### 8.6.1 Basic Structure of CSS
+
+The basic structure of CSS is essential for applying styles to HTML elements effectively. CSS is composed of rules that consist of selectors and declarations. Selectors specify which HTML elements the styles will apply to, while declarations define the specific styles to be applied, including properties and their corresponding values. A typical CSS rule follows this format:
+
+```css
+selector {
+  property: value;
+}
+```
+
+For example, a simple CSS rule can changes the color and size of all headings on a web page:
+
+```css
+h1 {
+  color: red;
+  font-size: 24px;
+}
+```
+
+In this example, the CSS rule targets all `<h1>` elements, setting their text color to red and font size to 24 pixels.
+
+### 8.6.2 Integrating CSS in HTML
+
+Integrating CSS with HTML is essential for styling web pages and it can be done in three primary ways: inline, internal, and external styles.
+
+1. **Inline Styles:** This method involves adding CSS directly to individual HTML elements using the style attribute. For example, `<h1 style="color: blue;">Hello World</h1>` changes the color of the heading to blue. While easy for quick changes, inline styles can make the code cluttered and less maintainable.
+2. **Internal Styles:** CSS can also be included in the `<head>` section of an HTML document using the `<style>` tag. This method allows you to define styles for the entire page without affecting others.
+
+   For instance:
+
+```html
+<style>
+h1 {
+  color: yellow;
+}
+</style>
+```
+
+3. **External Styles:** The most efficient method for larger projects is to use an external CSS file, which is linked to the HTML document with the `<link>` tag in the `<head>` section. This keeps the HTML clean and allows for easy updates across multiple pages.
+
+   **For example:**
+
+```html
+<link rel="stylesheet" href="styles.css">
+```
+
+By integrating CSS in these ways, developers can create visually appealing and well-organized web pages that enhance user experience.
+
+### 8.6.3 Styling HTML Elements with Fonts, Colors, Backgrounds
+
+**Styling Fonts**
+
+You can change the appearance of text on a web page using CSS. This includes changing the font family, size, weight, and style.
+
+**Did You Know**
+
+You can use different fonts by specifying their names in CSS. For example, you can set the font to Arial or Times New Roman.
+
+**Example of Styling Fonts**
+
+Here is how you can style the font of a paragraph:
+
+```css
+p {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  font-style: italic;
+}
+```
+
+In this example:
+
+- **font-family:** Arial, sans-serif; sets the font to Arial. If Arial is not available, it will use a generic sans-serif font.
+- **font-size:** 16px; sets the font size to 16 pixels.
+- **font-weight:** bold; makes the text bold.
+- **font-style:** italic; makes the text italic.
+
+#### 8.6.3.1 Styling Backgrounds
+
+CSS is a language used to style web pages. One of the fun that you can do with CSS is to change the background of a web page or elements on it. Here are a few ways you can style backgrounds of a web page with CSS:
+
+- **Background Color:** You can change the background color of a web page or any HTML element using the background-color property. For example, if you want a blue background, you can write:
+
+```css
+body {
+  background-color: blue;
+}
+```
+
+- **Background Image:** You can set an image as the background of a web page using the background-image property. For example:
+
+```css
+body {
+  background-image: url("your-image.jpg");
+}
+```
+
+- **Background Repeat:** Sometimes, the background image is small, and you want it to repeat across the page. You can use the background-repeat property to do this. For example:
+
+```css
+body {
+  background-image: url("your-image.jpg");
+  background-repeat: repeat;
+}
+```
+
+- **Background Position:** You can position the background image exactly where you want it using the background-position property. For example, to center the image, you can write:
+
+```css
+body {
+  background-image: url("your-image.jpg");
+  background-position: center;
+}
+```
+
+- **Background Size:** You can control the size of the background image using the background-size property. For example, to cover the entire page with the background image, you can write:
+
+```css
+body {
+  background-image: url("your-image.jpg");
+  background-size: cover;
+}
+```
+
+Using these properties, you can create colorful and appealing backgrounds for web pages.
+
+### 8.6.4 Creating Layouts and Organizing Content
+
+Creating layouts and organizing content on a web page is an important part of web design. CSS helps you arrange different parts of your web page in an organized way. Here are some basic methods to create layouts and organize content:
+
+- **Divs and Sections:** HTML elements like `<div>` and `<section>` are used to group content together. You can then use CSS to style and position them.
+
+  **For example:**
+
+```html
+<div class="container">
+<section class="header">This is the header</section>
+<section class="content">This is the main content</section>
+<section class="footer">This is the footer</section>
+</div>
+```
+
+- **CSS Grid:** The CSS Grid Layout is a powerful tool for creating complex layouts. It allows you to arrange items into rows and columns. For example:
+
+```css
+.container {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-gap: 10px;
+}
+.item {
+  padding: 20px;
+  background-color: lightgrey;
+}
+```
+
+- **CSS Flexbox:** Flexbox is another layout tool that helps in arranging items in a flexible and responsive way. It is useful for aligning items in a row or column.
+
+  **For example:**
+
+```css
+.container {
+  display: flex;
+  justify-content: space-between;
+}
+.item {
+  padding: 20px;
+  background-color: lightgrey;
+}
+```
+
+- **Positioning:** CSS positioning properties like position, top, left, right, and bottom allow you to place elements exactly where you want them on the webpage. **For example:**
+
+```css
+.box {
+  position: absolute;
+  top: 50px;
+  left: 100px;
+  width: 200px;
+  height: 100px;
+  background-color: lightblue;
+}
+```
+
+- **Margins and Padding:** Margins and padding are used to create space around and inside elements. Margins create space outside the element, while padding creates space inside the element.
+
+  **For example:**
+
+```css
+.box {
+  margin: 20px;
+  padding: 10px;
+  background-color: lightgrey;
+}
+```
+
+**Tidbits**
+
+Always test your web page in different browsers to ensure that it looks and works the same way everywhere. This helps you catch any browser-specific issues early.
+
+**Class activity**
+
+In this activity, you will practice creating a basic web page layout using HTML and CSS. Follow these steps:
+
+1. Create a new HTML file and name it "index.html".
+2. Add the basic structure of an HTML document.
+3. Inside the `<body>` tag, create a `<div>` with the class name "container".
+4. Inside the `<div>`, add three sections with class names "header", "content", and "footer".
+5. Link the CSS file to your HTML file using the `<link>` tag in the `<head>` section.
+6. Use CSS to style the .container class with a grid layout, and apply background colors to the .header, .content, and .footer sections.
+7. Test your web page in a browser to see your layout
+
+### 8.6.5 Adding Animations and Transitions Using CSS
+
+CSS animations and transitions can make your web pages more engaging by adding movement and effects. Let us learn how to use them!
+
+#### 8.6.5.1 Adding Animations
+
+CSS allows you to add animations to your web page to make it more interactive. Animations can change the way elements look or move over a period of time. Here are some basic steps to create animations with CSS:
+
+- **Define Keyframes:** Keyframes are used to specify the start and end points of an animation, as well as any intermediate steps. For example:
+
+```css
+@keyframes example {
+  from {background-color: red;}
+  to {background-color: yellow;}
+}
+```
+
+This keyframe animation changes the background color from red to yellow.
+
+- **Apply the Animation:** To apply the animation to an element, use the animation property. For example:
+
+```css
+.animated-box {
+  width: 100px;
+  height: 100px;
+  background-color: red;
+  animation-name: example;
+  animation-duration: 4s;
+}
+```
+
+This will change the background color of the box change from red to yellow for four seconds.
+
+- **Loop and Timing:** You can also set how many times the animation should repeat and its timing function. For example:
+
+```css
+.animated-box {
+  animation-iteration-count: infinite; /* Animation will repeat forever */
+  animation-timing-function: linear; /* Animation will progress at a constant speed */
+}
+```
+
+#### 8.6.5.2 Adding Transitions
+
+CSS allows you to add transitions to a web page to make changes between styles smooth and visually appealing. Transitions can change properties like color, size, or position gradually, instead of instantly. Here are some basic steps to create transitions with CSS:
+
+- **Set the Initial Style:** First, define the initial style for the element you want to animate. For example:
+
+```css
+.box {
+  width: 100px;
+  height: 100px;
+  background-color: red;
+  transition: background-color 2s, width 2s;
+}
+```
+
+This sets the initial size and color of the box, and specifies that changes to the background color and width should transition over 2 seconds.
+
+- **Define the Hover State:** Next, define the styles for the element when it is hovered over. For example:
+
+```css
+.box:hover {
+  background-color: yellow;
+  width: 200px;
+}
+```
+
+This will change the background color to yellow and double the width of the box when the mouse hovers over it.

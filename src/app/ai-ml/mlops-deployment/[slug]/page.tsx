@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getLearnSectionTopics } from "@/lib/content/ai-ml";
+import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import LearnTopicPage from "../../LearnTopicPage";
 
 type Params = { slug: string };
@@ -13,7 +13,7 @@ export default async function Page(props: { params: Promise<Params> }) {
   const { slug } = await props.params;
 
   // Temporarily disabled to avoid MDX processing
-  // const topics = getLearnSectionTopics("mlops-deployment");
+  // const topics = getAiMlSectionTopics("mlops-deployment");
   // const meta = topics.find((t) => t.slug === slug);
   // if (!meta) notFound();
 

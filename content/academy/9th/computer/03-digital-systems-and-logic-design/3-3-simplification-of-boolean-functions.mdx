@@ -1,0 +1,102 @@
+---
+title: "Simplification of Boolean Functions"
+description: "Boolean algebra rules and simplification examples."
+order: 303
+---
+
+## 3.3 Simplification of Boolean Functions
+
+Simplification of Boolean functions is a particularly important process in designing an efficient digital circuit. Such simplified functions require fewer gates making them compact in size, energy efficient and faster than the complicated ones. Simplification means applying of some Boolean algebra rules to make the functions less complicated.
+
+**Basic Boolean Algebra Rules:**
+
+Here are some fundamental Boolean algebra rules used for simplification:
+
+1. **Identity Laws**
+   - $A + 0 = A$
+   - $A \cdot 1 = A$
+2. **Null Laws**
+   - $A + 1 = 1$
+   - $A \cdot 0 = 0$
+3. **Idempotent Laws**
+   - $A + A = A$
+   - $A \cdot A = A$
+4. **Complement Laws**
+   - $A + \overline{A} = 1$
+   - $A \cdot \overline{A} = 0$
+5. **Commutative Laws**
+   - $A + B = B + A$
+   - $A \cdot B = B \cdot A$
+6. **Associative Laws**
+   - $(A + B) + C = A + (B + C)$
+   - $(A \cdot B) \cdot C = A \cdot (B \cdot C)$
+7. **Distributive Laws**
+   - $A \cdot (B + C) = (A \cdot B) + (A \cdot C)$
+   - $A + (B \cdot C) = (A + B) \cdot (A + C)$
+8. **Absorption Laws**
+   - $A + (A \cdot B) = A$
+   - $A \cdot (A + B) = A$
+9. **De Morgan's Theorems**
+   - $\overline{A + B} = \overline{A} \cdot \overline{B}$
+   - $\overline{A \cdot B} = \overline{A} + \overline{B}$
+10. **Double Negation Law**
+    - $\overline{\overline{A}} = A$
+
+### Simplification Examples
+
+**Example 1**
+
+Simplify the expression $A + \overline{A} \cdot B$.
+
+**Solution:**
+
+$$
+\begin{aligned}
+A + \overline{A} \cdot B &= (A + \overline{A}) \cdot (A + B) && \text{(Distributive Law)} \\
+&= 1 \cdot (A + B) && \text{(Complement Law)} \\
+&= A + B && \text{(Identity Law)}
+\end{aligned}
+$$
+
+**Example 2**
+
+Simplify the expression $A \cdot B + A \cdot \overline{B}$.
+
+**Solution:**
+
+$$
+\begin{aligned}
+A \cdot B + A \cdot \overline{B} &= A \cdot (B + \overline{B}) && \text{(Distributive Law)} \\
+&= A \cdot 1 && \text{(Complement Law)} \\
+&= A && \text{(Identity Law)}
+\end{aligned}
+$$
+
+**Example 3**
+
+Simplify the expression $(A + B) \cdot (A + \overline{B})$
+
+**Solution:**
+
+$$
+\begin{aligned}
+(A + B) \cdot (A + \overline{B}) &= A + (B \cdot \overline{B}) && \text{(Distributive Law)} \\
+&= A + 0 && \text{(Complement Law)} \\
+&= A && \text{(Identity Law)}
+\end{aligned}
+$$
+
+**Example 4**
+
+Simplify the expression $\overline{A} + B \cdot (A + \overline{B})$
+
+**Solution:**
+
+$$
+\begin{aligned}
+\overline{A} + B \cdot (A + \overline{B}) &= (\overline{A} + B) \cdot (\overline{A} + \overline{B}) && \text{(Distributive Law)} \\
+&= \overline{A} + (B \cdot \overline{B}) && \text{(Distributive Law)} \\
+&= \overline{A} + 0 && \text{(Complement Law)} \\
+&= \overline{A} && \text{(Identity Law)}
+\end{aligned}
+$$

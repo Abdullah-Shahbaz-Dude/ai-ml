@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
 import { getLearnExtras } from "@/lib/content/courseExtras";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
-import { getLearnSectionTopics } from "@/lib/content/ai-ml";
+import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import { getLearnVideos } from "@/lib/content/learnVideos";
 import DeepLearningClient from "./DeepLearningClient";
 
@@ -12,7 +12,7 @@ type Props = {
 
 export default async function Page({ searchParams }: Props) {
   const view = resolveAcademyIndexView(await searchParams);
-  const topics = getLearnSectionTopics("deep-learning");
+  const topics = getAiMlSectionTopics("deep-learning");
   const videos = view === "lectures" ? getLearnVideos("deep-learning") : null;
   const extras = isCourseExtraKind(view)
     ? getLearnExtras("deep-learning", view)

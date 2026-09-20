@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { getLearnSectionTopics } from "@/lib/content/ai-ml";
+import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import LessonPageLayout from "@/app/ai-ml/components/LessonPageLayout";
 import { getLearnLessonVideo } from "@/lib/content/learnVideos";
@@ -10,7 +10,7 @@ import LessonMarkdown from "@/app/ai-ml/components/LessonMarkdown";
 type Params = { slug: string; topic: string };
 
 export function generateStaticParams() {
-  const topics = getLearnSectionTopics("ai-engineering");
+  const topics = getAiMlSectionTopics("ai-engineering");
   return topics
     .filter((t) => !!t.frontmatter.category)
     .map((t) => ({
@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export default async function Page(props: { params: Promise<Params> }) {
   const { slug, topic } = await props.params;
 
-  const topics = getLearnSectionTopics("ai-engineering");
+  const topics = getAiMlSectionTopics("ai-engineering");
   const meta = topics.find((t) => t.slug === topic);
   if (!meta) notFound();
 

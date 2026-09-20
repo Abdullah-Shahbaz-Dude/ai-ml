@@ -1,0 +1,87 @@
+---
+title: "Storing Real Values in Computer Memory"
+description: "Floating-point representation, single precision, and double precision."
+order: 203
+---
+
+## 2.3 Storing Real Values in Computer Memory
+
+In computers, real values, also known as floating-point numbers, are used to represent number with fractions and/or decimals.
+
+### 2.3.1 Understanding Floating-Point Representation
+
+Floating-point numbers (real values) are represented similarly to scientific notation as given below:
+
+A floating-point number $= \text{sign} \times \text{mantissa} \times 2^{\text{exponent}}$. According to the above formula, $5.75$ is represented as $1.4375 \times 2^2$. To convert the fractional part of a real (floating-point) number from decimal (base-10) to binary (base-2), multiply the fractional part by 2 and write down the integral part of the result. Repeat this process with the new fractional part until the value of the fractional part becomes zero or until the required precision is achieved.
+
+**Steps for Conversion:**
+
+1. **Identify the Fractional Part:** Get the fractional part of the decimal number. For instance, in the number $4.625$, the integral part is $4$ and the fractional part is $0.625$.
+2. **Convert the Fractional Part to Binary:** Multiply the fractional part by 2, and write down the integer that is obtained. Repeat this process with the new fractional part till it gets to 0 or until then required number of decimal places is achieved.
+
+**Example: Converting $0.375$ to Binary**
+
+1. Identify the Fractional Part: Fractional part: $0.375$
+2. Convert the Fractional Part $0.375$ to Binary:
+   - $0.375 \times 2 = 0.75$ (Integer part: $0$)
+   - $0.75 \times 2 = 1.5$ (Integer part: $1$)
+   - $0.5 \times 2 = 1.0$ (Integer part: $1$)
+
+   The integer parts recorded are $0$, $1$, $1$.
+3. Combine the Results: Combine the binary representations of the integer parts from top to bottom:
+
+$$0.375_{10} = 0.011_2$$
+
+In computing, it is critical to express real numbers in a binary form since it facilitates computing and storage. This process involves converting both the integer (decimal) and the fractional parts of a given number into binary. Two commonly use standards for this representation are "Single precision (32-bit)" and "Double Precision (64-bit)".
+
+#### 2.3.1.1 Single Precision (32-bit)
+
+In this standard, 4 bytes (or 32 bits) are assigned where the 1st bit is the sign bit, and the next 8 bits are for the exponent and the remaining 23 bits are for the mantissa.
+
+Here the exponent can be ranged between $-126$ and $+127$.
+
+The approximate range of values from $1.4 \times 10^{-45}$ to $3.4 \times 10^{38}$.
+
+**Table 2.3:** 32-bit Floating Point Representation
+
+**Explanation:**
+
+Table 2.3 illustrates how 32-bit floating point values are represented in binary form. Each floating point value is broken down into three main components: the sign bit, the exponent, and the mantissa.
+
+1. **Grouping:** This row explains the bit allocation for the 32-bit floating point format: 1 bit for the sign, 8 bits for the exponent, and 23 bits for the mantissa.
+2. **$5.75$:** Representation: $1.4375 \times 2^2$ — Sign Bit: $0$ (positive) — Exponent: $2 + 127 = 129$, which is $10000001_2$ — Mantissa: The binary representation of $0.4375$ is $10111000000000000000000_2$
+3. **$-5.75$:** Representation: $-1.4375 \times 2^2$ — Sign Bit: $1$ (negative) — Exponent: $2 + 127 = 129$, which is $10000001_2$ — Mantissa: The binary representation of $0.4375$ is $10111000000000000000000_2$
+4. **$0.15625$:** Representation: $1.25 \times 2^{-3}$ — Sign Bit: $0$ (positive) — Exponent: $-3 + 127 = 124$, which is $01111100_2$ — Mantissa: The binary representation of $0.25$ is $01000000000000000000000_2$.
+5. **$-0.15625$:** Representation: $-1.25 \times 2^{-3}$ — Sign Bit: $1$ (negative) — Exponent: $-3 + 127 = 124$, which is $01111100_2$ — Mantissa: The binary representation of $0.25$ is $01000000000000000000000_2$.
+
+This breakdown helps illustrate how floating point values are stored and manipulated in computer systems.
+
+#### 2.3.1.2 Double Precision (64-bit)
+
+In double precision, the exponent is represented using 11 bits. The exponent is stored in a biased form, with a bias of 1023. The range of the actual exponent values can be determined as follows:
+
+- **Bias:** $1023$
+- **Exponent range:** The actual exponent values range from $-1022$ to $+1023$.
+
+Therefore, the smallest and largest possible exponent values in double-precision are:
+
+- **Minimum exponent:** $-1022$
+- **Maximum exponent:** $+1023$
+
+We can perform the same steps given for the single-precision, except the difference of the abovementioned values.
+
+**Did You Know**
+
+The smallest positive number representable in single precision is approximately $1.4 \times 10^{-45}$ and in double precision is approximately $4.9 \times 10^{-324}$!
+
+**Tidbits**
+
+When performing computation with floating point values one should also consider possible round off errors. In scientific computing, it is necessary to monitor these errors to maintain the accuracy.
+
+**Class activity**
+
+1. Write down the binary representation of the following decimal numbers: $2$, $5.7$, $25$, and $10.5$.
+2. Then, convert these binary representations to the format single precision format.
+3. After completing this operation, discuss with classmates and yourself how the degree of accuracy of the representation differs based on the size of the number?
+
+The information about how real values is stored in computer memory help us understand the precision and limitations of digital computation. With this understanding of floating-point representation, it becomes possible to control and manipulate these numbers in different ways.

@@ -1,6 +1,6 @@
-import type { AiMlTopicFrontmatter } from "@/lib/content/ai-ml";
+import type { LearnTopicMeta } from "@/lib/content/ai-ml";
 
-export type BackendAiMlTopic = AiMlTopicFrontmatter & {
+export type BackendAiMlTopic = LearnTopicMeta & {
   filePath: string;
 };
 
@@ -55,7 +55,7 @@ export function backendCategoryTitle(slug: string): string {
   return found?.title ?? slug;
 }
 
-export function topicsInCategory<T extends AiMlTopicFrontmatter>(
+export function topicsInCategory<T extends LearnTopicMeta>(
   topics: T[],
   category: string,
 ): T[] {
