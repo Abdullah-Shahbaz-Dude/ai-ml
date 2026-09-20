@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import katex from "katex";
+import AcademyTextbookPanel from "./AcademyTextbookPanel";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import type { AcademyTopicMeta } from "@/lib/content/academy";
 import {
@@ -162,6 +163,7 @@ type Props = {
   sideNavItems?: SideNavItem[];
   footerNav?: React.ReactNode;
   video?: LessonVideoProp | null;
+  textbookMarkdown?: string | null;
   children: React.ReactNode;
 };
 
@@ -231,6 +233,7 @@ export default function AcademyLessonPageLayout({
   sideNavItems,
   footerNav,
   video,
+  textbookMarkdown,
   children,
 }: Props) {
   const toc = tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
@@ -242,6 +245,7 @@ export default function AcademyLessonPageLayout({
   const sidebarSubjectTitle = `${subjectDisplayName(subject)} (${grade})`;
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [textbookOpen, setTextbookOpen] = useState(false);
   const [activeTocId, setActiveTocId] = useState<string | null>(
     toc[0]?.id ?? null,
   );
@@ -695,9 +699,26 @@ export default function AcademyLessonPageLayout({
       </main>
 
       <aside className="hidden xl:block w-64 fixed right-0 top-[var(--academy-header-h,2.5rem)] z-40 h-[calc(100vh-var(--academy-header-h,2.5rem))] bg-[#f7f9fb] px-6 pt-4">
-        <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400 mb-6">
-          On this page
-        </h5>
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400">
+            On this page
+          </h5>
+          {textbookMarkdown ? (
+            <button
+              type="button"
+              onClick={() => setTextbookOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:border-indigo-200 hover:text-indigo-700"
+            >
+              <span
+                className="material-symbols-outlined text-[16px]"
+                style={{ fontVariationSettings: '"FILL" 1' }}
+              >
+                book_2
+              </span>
+              Textbook
+            </button>
+          ) : null}
+        </div>
         <nav className="space-y-3 border-l border-slate-100">
           {toc.length === 0 ? (
             <div className="pl-4 text-xs text-slate-400">No headings yet</div>
@@ -738,10 +759,7 @@ export default function AcademyLessonPageLayout({
               }
 
               return (
-                <details
-                  key={`${item.id}-${item.depth}`}
-                  className="group/toc"
-                >
+                <details key={`${item.id}-${item.depth}`} className="group/toc">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-1 py-1 pl-4 pr-1">
                     <a
                       className={`${parentClass} min-w-0 truncate transition-colors`}
@@ -779,6 +797,15 @@ export default function AcademyLessonPageLayout({
           )}
         </nav>
       </aside>
+
+      {textbookMarkdown ? (
+        <AcademyTextbookPanel
+          isOpen={textbookOpen}
+          onClose={() => setTextbookOpen(false)}
+          title="Textbook"
+          markdown={textbookMarkdown}
+        />
+      ) : null}
     </div>
   );
 }

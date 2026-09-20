@@ -6,6 +6,8 @@ import {
   academyReaddirSync,
 } from "@/lib/content/academyPaths";
 
+const QUESTION_SLUG_PREFIX = "questions-";
+
 export type AcademyTopicFrontmatter = {
   title: string;
   description: string;
@@ -151,6 +153,58 @@ function parseLessonCodeFromSlug(slug: string): string | undefined {
   const m = slug.match(/^(\d+)[-_.](\d+)(?:[-_.](\d+))?(?:[-_.].*)?$/);
   if (!m) return undefined;
   return m[3] ? `${m[1]}.${m[2]}.${m[3]}` : `${m[1]}.${m[2]}`;
+}
+
+export async function getModuleTextbookMarkdown(
+  grade: string,
+  subject: string,
+  moduleDir: string,
+): Promise<string | null> {
+  const unitDir = academyAbs(grade, subject, moduleDir);
+  if (!academyExists(unitDir)) return null;
+
+  const textbookPath = academyJoin(unitDir, "textbook", "textbook.mdx");
+  if (academyExists(textbookPath)) {
+    const raw = academyReadUtf8Sync(textbookPath);
+    const content = raw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+    return content || null;
+  }
+
+  const entries = academyReaddirSync(unitDir).filter(
+    (e) => e.isFile() && e.name.endsWith(".mdx"),
+  );
+
+  const files = entries.map((e) => e.name.replace(/\.mdx?$/, ""));
+
+  const chapterFile = files.find((f) => f === "chapter");
+  const lessonFiles = files.filter(
+    (f) =>
+      f !== "chapter" &&
+      f !== "textbook" &&
+      !f.startsWith(QUESTION_SLUG_PREFIX) &&
+      !f.endsWith(".questions.json"),
+  );
+
+  if (chapterFile) lessonFiles.unshift(chapterFile);
+
+  lessonFiles.sort((a, b) => {
+    const rawA = academyReadUtf8Sync(academyJoin(unitDir, `${a}.mdx`));
+    const rawB = academyReadUtf8Sync(academyJoin(unitDir, `${b}.mdx`));
+    const orderA = parseFrontmatter(rawA).order ?? Number.POSITIVE_INFINITY;
+    const orderB = parseFrontmatter(rawB).order ?? Number.POSITIVE_INFINITY;
+    if (orderA !== orderB) return orderA - orderB;
+    return a.localeCompare(b);
+  });
+
+  const pieces: string[] = [];
+  for (const file of lessonFiles) {
+    const raw = academyReadUtf8Sync(academyJoin(unitDir, `${file}.mdx`));
+    const content = raw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+    if (!content) continue;
+    pieces.push(content);
+  }
+
+  return pieces.length > 0 ? pieces.join("\n\n---\n\n") : null;
 }
 
 export function getAcademySubjectModules(

@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 
-import { getAcademySubjectTopics } from "@/lib/content/academy";
+import {
+  getAcademySubjectTopics,
+  getModuleTextbookMarkdown,
+} from "@/lib/content/academy";
 import {
   academyAbs,
   resolveAcademyLessonSlug,
@@ -71,6 +74,12 @@ export default async function Page(props: { params: Promise<Params> }) {
     lessonTitle,
   );
 
+  const textbookMarkdown = await getModuleTextbookMarkdown(
+    grade,
+    subject,
+    onDiskModule,
+  );
+
   let raw = "";
   try {
     raw = await fs.readFile(mdxPath, "utf8");
@@ -86,6 +95,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         meta={meta}
         markdown={missingMarkdown}
         video={video}
+        textbookMarkdown={textbookMarkdown}
       >
         <AcademyLessonMarkdownClient markdown={missingMarkdown} />
       </AcademyLessonPageLayout>
@@ -131,6 +141,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         markdown={tocMarkdown}
         tocItems={tocItems}
         video={video}
+        textbookMarkdown={textbookMarkdown}
       >
         <ExerciseQuestionList
           grade={grade}
@@ -153,6 +164,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       meta={meta}
       markdown={content}
       video={video}
+      textbookMarkdown={textbookMarkdown}
     >
       <AcademyLessonMarkdownClient markdown={content} />
     </AcademyLessonPageLayout>
