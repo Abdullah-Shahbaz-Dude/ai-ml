@@ -4,6 +4,7 @@ import {
   filterModulesBySlug,
   isMathExampleLessonSlug,
   isMathExerciseLessonSlug,
+  isMathTheoryLessonSlug,
   resolveAcademyIndexView,
 } from "@/lib/content/academyExercises";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
@@ -18,11 +19,7 @@ type Props = {
 function theoryModules(
   allModules: ReturnType<typeof getAcademySubjectModules>,
 ) {
-  return filterModulesBySlug(
-    allModules,
-    (slug) =>
-      !isMathExerciseLessonSlug(slug) && !isMathExampleLessonSlug(slug),
-  );
+  return filterModulesBySlug(allModules, isMathTheoryLessonSlug);
 }
 
 export default async function AcademyMathPage({ params, searchParams }: Props) {

@@ -1,0 +1,265 @@
+---
+title: "6.3 Trigonometric Identities"
+description: "Pythagorean identities and proofs of fundamental trigonometric relations."
+order: 3
+---
+
+## 6.3 Trigonometric Identities
+
+### Fundamental Trigonometric Identities
+
+We shall consider some of the fundamental identities used in trigonometry. The key to these basic identities is the Pythagoras theorem in geometry.
+
+"The square of the length of the hypotenuse of a right triangle is equal to the sum of the squares of the lengths of the other two sides".
+
+$$
+c^2 = a^2 + b^2
+$$
+
+$$
+5^2 = 3^2 + 4^2
+$$
+
+$$
+25 = 9 + 16
+$$
+
+In the given figure:  
+The perpendicular equals to the length '$a$' base equals to the length '$b$', and hypotenuse equals to the length '$c$'.
+
+*[Image/Diagram: right triangle with sides $a$, $b$, $c$]*
+
+By Pythagoras Theorem, we have
+
+$$
+a^2 + b^2 = c^2 \quad \text{...(i)}
+$$
+
+$$
+\dfrac{a^2}{c^2} + \dfrac{b^2}{c^2} = \dfrac{c^2}{c^2} \quad \text{(Dividing by } c^2\text{)}
+$$
+
+$$
+\sin^2 \theta + \cos^2 \theta = 1 \quad \text{...(ii)}
+$$
+
+$$
+a^2 + b^2 = c^2
+$$
+
+$$
+\dfrac{a^2}{b^2} + \dfrac{b^2}{b^2} = \dfrac{c^2}{b^2} \quad \text{Dividing equation (i) by } b^2\text{, we have}
+$$
+
+$$
+\tan^2 \theta + 1 = \sec^2 \theta \quad \text{...(iii)}
+$$
+
+$$
+\dfrac{a^2}{a^2} + \dfrac{b^2}{a^2} = \dfrac{c^2}{a^2} \quad \text{Dividing equation (i) by } a^2\text{, we have}
+$$
+
+$$
+1 + \cot^2 \theta = \text{cosec}^2 \theta \quad \text{...(iv)}
+$$
+
+The identities (ii), (iii) and (iv) are known as Pythagoras identities.
+
+#### Example 10
+
+Show that $(\sec^2 \theta - 1) \cos^2 \theta = \sin^2 \theta$
+
+**Solution:** L.H.S $= (\sec^2 \theta - 1) \cos^2 \theta$
+
+$$
+= \tan^2 \theta \cdot \cos^2 \theta \quad (\because 1 + \tan^2 \theta = \sec^2 \theta)
+$$
+
+$$
+= \dfrac{\sin^2 \theta}{\cos^2 \theta} \cdot \cos^2 \theta \quad \left(\because \tan \theta = \dfrac{\sin \theta}{\cos \theta}\right)
+$$
+
+$$
+= \sin^2 \theta = \text{R.H.S}
+$$
+
+Hence, $(\sec^2 \theta - 1) \cos^2 \theta = \sin^2 \theta$
+
+#### Example 11
+
+Show that $\tan \theta + \cot \theta = \sec \theta \text{ cosec } \theta$
+
+**Solution:** L.H.S $= \tan \theta + \cot \theta$
+
+$$
+= \dfrac{\sin \theta}{\cos \theta} + \dfrac{\cos \theta}{\sin \theta}
+$$
+
+$$
+= \dfrac{\sin \theta \cdot \sin \theta + \cos \theta \cdot \cos \theta}{\cos \theta \cdot \sin \theta}
+$$
+
+$$
+= \dfrac{\sin^2 \theta + \cos^2 \theta}{\sin \theta \cos \theta}
+$$
+
+$$
+= \dfrac{1}{\sin \theta \cos \theta} \quad (\because \sin^2 \theta + \cos^2 \theta = 1)
+$$
+
+$$
+= \dfrac{1}{\cos \theta} \cdot \dfrac{1}{\sin \theta}
+$$
+
+$$
+= \sec \theta \cdot \text{cosec } \theta = \text{R.H.S.}
+$$
+
+Hence, $\tan \theta + \cot \theta = \sec \theta \text{ cosec } \theta$
+
+#### Example 12
+
+Show that $\dfrac{1}{\text{cosec } \theta - \cot \theta} - \dfrac{1}{\sin \theta} = \dfrac{1}{\sin \theta} - \dfrac{1}{\text{cosec } \theta + \cot \theta}$
+
+**Solution:**
+
+L.H.S $= \dfrac{1}{\text{cosec } \theta - \cot \theta} - \dfrac{1}{\sin \theta}$
+
+$$
+= \dfrac{1}{\dfrac{1}{\sin \theta} - \dfrac{\cos \theta}{\sin \theta}} - \dfrac{1}{\sin \theta}
+$$
+
+$$
+= \dfrac{\sin \theta}{1 - \cos \theta} - \dfrac{1}{\sin \theta}
+$$
+
+$$
+= \dfrac{\sin \theta(1 + \cos \theta)}{(1 - \cos \theta)(1 + \cos \theta)} - \dfrac{1}{\sin \theta}
+$$
+
+$$
+= \dfrac{\sin \theta(1 + \cos \theta)}{1 - \cos^2 \theta} - \dfrac{1}{\sin \theta}
+$$
+
+$$
+= \dfrac{\sin \theta(1 + \cos \theta)}{\sin^2 \theta} - \dfrac{1}{\sin \theta}
+$$
+
+$$
+= \dfrac{1 + \cos \theta}{\sin \theta} - \dfrac{1}{\sin \theta}
+$$
+
+$$
+= \dfrac{1 + \cos \theta - 1}{\sin \theta}
+$$
+
+$$
+= \dfrac{\cos \theta}{\sin \theta} = \cot \theta
+$$
+
+R.H.S $= \dfrac{1}{\sin \theta} - \dfrac{1}{\text{cosec } \theta + \cot \theta}$
+
+$$
+= \dfrac{1}{\sin \theta} - \dfrac{1}{\dfrac{1}{\sin \theta} + \dfrac{\cos \theta}{\sin \theta}}
+$$
+
+$$
+= \dfrac{1}{\sin \theta} - \dfrac{\sin \theta}{1 + \cos \theta}
+$$
+
+$$
+= \dfrac{1}{\sin \theta} - \dfrac{\sin \theta(1 - \cos \theta)}{(1 + \cos \theta)(1 - \cos \theta)}
+$$
+
+$$
+= \dfrac{1}{\sin \theta} - \dfrac{\sin \theta(1 - \cos \theta)}{1 - \cos^2 \theta}
+$$
+
+$$
+= \dfrac{1}{\sin \theta} - \dfrac{\sin \theta(1 - \cos \theta)}{\sin^2 \theta}
+$$
+
+$$
+= \dfrac{1}{\sin \theta} - \dfrac{1 - \cos \theta}{\sin \theta}
+$$
+
+$$
+= \dfrac{1 - 1 + \cos \theta}{\sin \theta}
+$$
+
+$$
+= \dfrac{\cos \theta}{\sin \theta} = \cot \theta
+$$
+
+Hence, L.H.S $=$ R.H.S
+
+#### Example 13
+
+Show that $\sin^6 \theta + \cos^6 \theta = 1 - 3\sin^2 \theta \cos^2 \theta$
+
+**Solution:** L.H.S $= \sin^6 \theta + \cos^6 \theta$
+
+$$
+= (\sin^2 \theta)^3 + (\cos^2 \theta)^3
+$$
+
+$$
+= (\sin^2 \theta + \cos^2 \theta)(\sin^4 \theta + \cos^4 \theta - \sin^2 \theta \cos^2 \theta)
+$$
+
+$$
+= (\sin^2 \theta + \cos^2 \theta)^2 - 2\sin^2 \theta \cos^2 \theta - \sin^2 \theta \cos^2 \theta
+$$
+
+$$
+= 1 - 3\sin^2 \theta \cos^2 \theta = \text{R.H.S}
+$$
+
+Hence, $\sin^6 \theta + \cos^6 \theta = 1 - 3\sin^2 \theta \cos^2 \theta$
+
+#### Example 14
+
+If $\tan \theta = \dfrac{3}{4}$, find the remaining trigonometric ratios, when $\theta$ lies in first quadrant.
+
+**Solution:** Given: $\tan \theta = \dfrac{3}{4} = \dfrac{a}{c}$
+
+Where, $a = 3, c = 4$
+
+By Pythagoras theorem, we have
+
+$$
+b^2 = a^2 + c^2
+$$
+
+$$
+= 9 + 16 = 25
+$$
+
+$$
+\Rightarrow b = 5
+$$
+
+Therefore, $\sin \theta = \dfrac{a}{b} = \dfrac{3}{5}$ ; $\text{cosec } \theta = \dfrac{b}{a} = \dfrac{5}{3}$
+
+$\cos \theta = \dfrac{c}{b} = \dfrac{4}{5}$ ; $\sec \theta = \dfrac{b}{c} = \dfrac{5}{4}$
+
+$\cot \theta = \dfrac{c}{a} = \dfrac{4}{3}$
+
+## EXERCISE 6.3
+
+1. If $\theta$ lies in first quadrant, find the remaining trigonometric ratios of $\theta$.  
+   (i) $\sin \theta = \dfrac{2}{3}$ (ii) $\cos \theta = \dfrac{3}{4}$ (iii) $\tan \theta = \dfrac{1}{2}$  
+   (iv) $\sec \theta = 3$ (v) $\cot \theta = \dfrac{\sqrt{3}}{2}$
+
+Prove the following trigonometric identities:  
+2. $(\sin \theta + \cos \theta)^2 = 1 + 2 \sin \theta \cos \theta$  
+3. $\dfrac{\cos \theta}{\sin \theta} = \dfrac{1}{\tan \theta}$  
+4. $\dfrac{\sin \theta}{\text{cosec } \theta} + \dfrac{\cos \theta}{\sec \theta} = 1$  
+5. $\cos^2 \theta - \sin^2 \theta = 2 \cos^2 \theta - 1$  
+6. $\cos^2 \theta - \sin^2 \theta = 1 - 2 \sin^2 \theta$  
+7. $\dfrac{1 - \sin \theta}{\cos \theta} = \dfrac{\cos \theta}{1 + \sin \theta}$  
+8. $(\sec \theta - \tan \theta)^2 = \dfrac{1 - \sin \theta}{1 + \sin \theta}$  
+9. $(\tan \theta + \cot \theta)^2 = \sec^2 \theta \text{ cosec}^2 \theta$  
+10. $\dfrac{\tan \theta + \sec \theta - 1}{\tan \theta - \sec \theta + 1} = \tan \theta + \sec \theta$  
+11. $\sin^3 \theta - \cos^3 \theta = (\sin \theta - \cos \theta)(1 + \sin \theta \cos \theta)$  
+12. $\sin^6 \theta - \cos^6 \theta = (\sin^2 \theta - \cos^2 \theta)(1 - \sin^2 \theta \cos^2 \theta)$

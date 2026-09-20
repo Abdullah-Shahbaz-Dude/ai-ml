@@ -1,4 +1,4 @@
-import type { CourseIndexModule } from "@/app/learn/components/CourseIndexClient";
+import type { CourseIndexModule } from "@/app/ai-ml/components/CourseIndexClient";
 
 export type SyllabusNode = {
   label: string;

@@ -3,11 +3,11 @@
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import Header from "./Header";
-import Footer from "./Footer";
+import Footer from "./Footer";  
 import { rememberNavPath } from "./components/SidebarBackLink";
 
 export function isLearnPath(pathname: string) {
-  return pathname === "/learn" || pathname.startsWith("/learn/");
+  return pathname === "/ai-ml" || pathname.startsWith("/ai-ml/");
 }
 
 export default function SiteChrome({ children }: { children: ReactNode }) {

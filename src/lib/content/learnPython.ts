@@ -1,6 +1,6 @@
 import type { AcademyTopicMeta } from "@/lib/content/academy";
 import { isComputerExerciseLessonSlug } from "@/lib/content/academyExercises";
-import type { LearnTopicMeta } from "@/lib/content/learn";
+import type { LearnTopicMeta } from "@/lib/content/ai-ml";
 
 export const PYTHON_ACADEMY_GRADE = "11th";
 export const PYTHON_ACADEMY_SUBJECT = "computer";
@@ -20,18 +20,19 @@ export const INTERMEDIATE_CATEGORIES = [
   "file-io",
 ] as const;
 
-export const ADVANCED_LESSON_ORDER: Array<{ category: string; slug: string }> = [
-  { category: "oop", slug: "overview" },
-  { category: "oop", slug: "Inheritance" },
-  { category: "oop", slug: "Encapsulation" },
-  { category: "oop", slug: "Polymorphism" },
-  { category: "oop", slug: "Abstraction" },
-  { category: "decorators", slug: "overview" },
-  { category: "iterators-generators", slug: "overview" },
-  { category: "type-hints", slug: "overview" },
-  { category: "async-python", slug: "overview" },
-  { category: "capstone-project", slug: "overview" },
-];
+export const ADVANCED_LESSON_ORDER: Array<{ category: string; slug: string }> =
+  [
+    { category: "oop", slug: "overview" },
+    { category: "oop", slug: "Inheritance" },
+    { category: "oop", slug: "Encapsulation" },
+    { category: "oop", slug: "Polymorphism" },
+    { category: "oop", slug: "Abstraction" },
+    { category: "decorators", slug: "overview" },
+    { category: "iterators-generators", slug: "overview" },
+    { category: "type-hints", slug: "overview" },
+    { category: "async-python", slug: "overview" },
+    { category: "capstone-project", slug: "overview" },
+  ];
 
 export type PythonLevel = "basic" | "intermediate" | "advanced";
 
@@ -52,7 +53,9 @@ export function isBasicTheorySlug(slug: string): boolean {
   return true;
 }
 
-export function academyPythonTopics(topics: AcademyTopicMeta[]): AcademyTopicMeta[] {
+export function academyPythonTopics(
+  topics: AcademyTopicMeta[],
+): AcademyTopicMeta[] {
   return topics.filter(
     (t) => t.frontmatter.category === PYTHON_ACADEMY_CATEGORY,
   );
@@ -78,10 +81,11 @@ export function basicLearnTopics<T extends LearnTopicMeta>(topics: T[]): T[] {
   return topics
     .filter(
       (t) =>
-        t.frontmatter.category === BASIC_CATEGORY &&
-        isBasicTheorySlug(t.slug),
+        t.frontmatter.category === BASIC_CATEGORY && isBasicTheorySlug(t.slug),
     )
-    .sort((a, b) => (a.frontmatter.order ?? 1e9) - (b.frontmatter.order ?? 1e9));
+    .sort(
+      (a, b) => (a.frontmatter.order ?? 1e9) - (b.frontmatter.order ?? 1e9),
+    );
 }
 
 function categoryRank(category: string, preferred: readonly string[]) {
@@ -116,9 +120,7 @@ export function advancedLearnTopics<T extends LearnTopicMeta>(
   });
 }
 
-export function pythonLevelForCategory(
-  category: string,
-): PythonLevel | null {
+export function pythonLevelForCategory(category: string): PythonLevel | null {
   if (category === BASIC_CATEGORY) return "basic";
   if ((INTERMEDIATE_CATEGORIES as readonly string[]).includes(category)) {
     return "intermediate";
@@ -130,18 +132,21 @@ export function pythonLevelForCategory(
 }
 
 export function pythonTopicLevel(topic: LearnTopicMeta): PythonLevel | null {
-  if ("level" in topic && typeof (topic as PythonLearnTopic).level === "string") {
+  if (
+    "level" in topic &&
+    typeof (topic as PythonLearnTopic).level === "string"
+  ) {
     return (topic as PythonLearnTopic).level;
   }
   return pythonLevelForCategory(topic.frontmatter.category ?? "");
 }
 
 export function basicLessonHref(slug: string): string {
-  return `/learn/python/basic/${slug}`;
+  return `/ai-ml/python/basic/${slug}`;
 }
 
 export function learnLessonHref(category: string, slug: string): string {
-  return `/learn/python/${category}/${slug}`;
+  return `/ai-ml/python/${category}/${slug}`;
 }
 
 export function academyExerciseHref(slug: string): string {

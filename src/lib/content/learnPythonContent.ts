@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { parseLearnFrontmatter } from "@/lib/content/learn";
+import { parseLearnFrontmatter } from "@/lib/content/ai-ml";
 import {
   BASIC_CATEGORY,
   type PythonLearnTopic,

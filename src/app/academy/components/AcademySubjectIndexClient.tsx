@@ -2,9 +2,9 @@
 
 import CourseIndexClient, {
   type CourseIndexModule,
-} from "../../learn/components/CourseIndexClient";
-import CourseExtrasView from "../../learn/components/CourseExtrasView";
-import CourseSyllabusView from "../../learn/components/CourseSyllabusView";
+} from "../../ai-ml/components/CourseIndexClient";
+import CourseExtrasView from "../../ai-ml/components/CourseExtrasView";
+import CourseSyllabusView from "../../ai-ml/components/CourseSyllabusView";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { AcademyVideosFile } from "@/lib/content/academyVideos";
 import type {
@@ -122,7 +122,9 @@ export default function AcademySubjectIndexClient({
     ? {
         label: "Exercise",
         icon: "fitness_center",
-        href: isPhysics ? `${baseHref}?exercise=all` : `${baseHref}?view=exercise`,
+        href: isPhysics
+          ? `${baseHref}?exercise=all`
+          : `${baseHref}?view=exercise`,
         active: activeView === "exercise",
       }
     : null;

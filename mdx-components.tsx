@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
-import CodeBlock from "@/app/learn/components/CodeBlock";
-import Tabs, { Tab } from "@/app/learn/components/Tabs";
+import CodeBlock from "@/app/ai-ml/components/CodeBlock";
+import Tabs, { Tab } from "@/app/ai-ml/components/Tabs";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {

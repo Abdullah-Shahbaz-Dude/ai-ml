@@ -18,7 +18,7 @@ type Props = {
 };
 
 const MAJOR_ITEMS: Item[] = [
-  { label: "Learn", href: "/learn", icon: "school" },
+  { label: "Learn", href: "/ai-ml", icon: "school" },
   { label: "AI Lab", href: "/ai-lab", icon: "science" },
   { label: "Papers", href: "/papers", icon: "article" },
   { label: "Practice", href: "/practice", icon: "terminal" },

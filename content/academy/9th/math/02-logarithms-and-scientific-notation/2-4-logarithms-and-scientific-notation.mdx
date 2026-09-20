@@ -1,0 +1,371 @@
+---
+title: "2.4 Laws of Logarithm"
+description: "Product, quotient, power, and change of base laws with applications."
+order: 4
+---
+
+## 2.4 Laws of Logarithm
+
+Laws of logarithm are also known as rules or properties of logarithm. These laws help to simplify logarithmic expressions and solve logarithmic equations.
+
+### 1. Product Law
+
+$$
+\log_b xy = \log_b x + \log_b y
+$$
+
+The logarithm of the product is the sum of the logarithms of the factors.
+
+**Proof:** Let $m = \log_b x$ ...(i)  
+and $n = \log_b y$ ...(ii)
+
+Express (i) and (ii) in exponential form:  
+$x = b^m$ and $y = b^n$
+
+Multiply $x$ and $y$, we get
+
+$$
+x \cdot y = b^m \cdot b^n = b^{m+n}
+$$
+
+Its logarithmic form is:
+
+$$
+\log_b xy = m + n
+$$
+
+$$
+\log_b xy = \log_b x + \log_b y \quad \text{[From (i) and (ii)]}
+$$
+
+### 2. Quotient Law
+
+$$
+\log_b \left(\dfrac{x}{y}\right) = \log_b x - \log_b y
+$$
+
+The logarithm of a quotient is the difference between the logarithms of the numerator and the denominator.
+
+**Proof:**  
+Let $m = \log_b x$ ...(i)  
+and $n = \log_b y$ ...(ii)
+
+Express (i) and (ii) in exponential form:  
+$x = b^m$ and $y = b^n$
+
+Divide $x$ by $y$, we get
+
+$$
+\dfrac{x}{y} = \dfrac{b^m}{b^n} = b^{m-n}
+$$
+
+Its logarithmic form is:
+
+$$
+\log_b \left(\dfrac{x}{y}\right) = m - n
+$$
+
+$$
+\log_b \left(\dfrac{x}{y}\right) = \log_b x - \log_b y
+$$
+
+> **Activity**  
+> - Divide the students into small groups.  
+> - Distribute the logarithmic expression cards randomly among the groups.  
+> - Each group will work together to identify which logarithmic law applies to each expression.  
+> - After completing the task, each group will present its findings.
+
+### 3. Power Law
+
+$$
+\log_b x^n = n \cdot \log_b x
+$$
+
+The logarithm of a number raised to a power is the product of the power and the logarithm of the base number.
+
+**Proof:**  
+Let $m = \log_b x$ ...(i)
+
+Its exponential form is:  
+$x = b^m$
+
+Raise both sides to the power $n$
+
+$$
+x^n = (b^m)^n = b^{mn}
+$$
+
+Its logarithmic form is:
+
+$$
+\log_b x^n = nm
+$$
+
+$$
+\log_b x^n = n \cdot \log_b x \quad \text{[From (i)]}
+$$
+
+### 4. Change of Base Law
+
+$$
+\log_b x = \dfrac{\log_a x}{\log_a b}
+$$
+
+This law allows to change the base of a logarithm from "$b$" to any other base "$a$".
+
+**Proof:** Let  
+$m = \log_b x$ ...(i)
+
+Its exponential form is:  
+$b^m = x$
+
+Taking log with base "$a$" on both sides, we get
+
+$$
+\log_a b^m = \log_a x
+$$
+
+$$
+m \log_a b = \log_a x
+$$
+
+$$
+m = \dfrac{\log_a x}{\log_a b}
+$$
+
+$$
+\log_b x = \dfrac{\log_a x}{\log_a b} \quad \text{[From (i)]}
+$$
+
+### 2.4.1 Applications of Logarithm
+
+Logarithms have a wide range of applications in many fields. Some examples are given here about the applications of logarithms.
+
+#### Example 12
+
+Expand the following using laws of logarithms:  
+(i) $\log_3(20)$ (ii) $\log_2(9)^5$ (iii) $\log_{32} 27$
+
+**Solution:**
+
+(i) $\log_3(20)$
+
+$$
+= \log_3(2 \times 2 \times 5)
+$$
+
+$$
+= \log_3(2^2 \times 5)
+$$
+
+$$
+= \log_3(2)^2 + \log_3 5
+$$
+
+$$
+= 2\log_3 2 + \log_3 5
+$$
+
+(ii) $\log_2(9)^5$
+
+$$
+= \log_2(3^2)^5
+$$
+
+$$
+= \log_2(3)^{10}
+$$
+
+$$
+= 10 \log_2 3
+$$
+
+(iii) $\log_{32} 27$
+
+$$
+= \dfrac{\log 27}{\log 32}
+$$
+
+$$
+= \dfrac{\log 3^3}{\log 2^5}
+$$
+
+$$
+= \dfrac{3 \log 3}{5 \log 2}
+$$
+
+$$
+= \dfrac{3}{5} \log_2 3
+$$
+
+#### Example 13
+
+Expand the following using laws of logarithms:  
+(i) $\log_2 \left(\dfrac{x-y}{z}\right)^3$ (ii) $\log_5 \left(\dfrac{xy}{z}\right)^8$
+
+**Solution:**
+
+(i) $\log_2 \left(\dfrac{x-y}{z}\right)^3 = 3 \log_2 \left(\dfrac{x-y}{z}\right)$
+
+$$
+= 3[\log_2(x-y) - \log_2 z]
+$$
+
+(ii) $\log_5 \left(\dfrac{xy}{z}\right)^8 = 8 \log_5 \left(\dfrac{xy}{z}\right)$
+
+$$
+= 8[\log_5(xy) - \log_5 z]
+$$
+
+$$
+= 8[\log_5 x + \log_5 y - \log_5 z]
+$$
+
+#### Example 14
+
+Write the following as a single logarithm:  
+(i) $2 \log_5 10 - \log_5 4$ (ii) $6 \log_5 x + 2 \log_5 11$
+
+**Solution:**
+
+(i) $2 \log_5 10 - \log_5 4$
+
+$$
+= \log_5(10)^2 - \log_5 4
+$$
+
+$$
+= \log_5 100 - \log_5 4
+$$
+
+$$
+= \log_5 \left(\dfrac{100}{4}\right)
+$$
+
+$$
+= \log_5 25
+$$
+
+(ii) $6 \log_5 x + 2 \log_5 11$
+
+$$
+= \log_5 x^6 + \log_5(11)^2
+$$
+
+$$
+= \log_5 x^6 + \log_5(121)
+$$
+
+$$
+= \log_5(121x^6)
+$$
+
+#### Example 15
+
+The decibel scale measures sound intensity using the formula $L = 40 \log_{10} \left(\dfrac{I}{I_o}\right)$. If a sound has an intensity ($I$) of $10^6$ times the reference intensity ($I_o$). What is the sound level in decibels?
+
+**Solution:** $L = 40 \log_{10} \left(\dfrac{I}{I_o}\right)$
+
+Put $I = 10^6 I_o$, we get
+
+$$
+L = 40 \log_{10} \left(\dfrac{10^6 I_o}{I_o}\right)
+$$
+
+$$
+L = 40 \log_{10} (10)^6
+$$
+
+$$
+L = 40 \times 6 \log_{10} 10
+$$
+
+$$
+L = 40 \times 6 \quad (\because \log_{10} 10 = 1)
+$$
+
+$$
+L = 240 \text{ decibels}
+$$
+
+> **Do you know?**  
+> $\ln (0) = \text{undefined}$  
+> $\ln (1) = 0$  
+> $\ln (e) = 1$
+
+## EXERCISE 2.4
+
+1. Without using calculator, evaluate the following:  
+   (i) $\log_2 18 - \log_2 9$ (ii) $\log_5 64 + \log_5 2$ (iii) $\dfrac{1}{3} \log_3 8 - \log_3 18$  
+   (iv) $2\log 2 + \log 25$ (v) $\dfrac{1}{3} \log_4 64 + 2 \log_5 25$ (vi) $\log_3 12 + \log_3 0.25$
+
+2. Write the following as a single logarithm:  
+   (i) $\dfrac{1}{2} \log 25 + 2 \log 3$ (ii) $\log 9 - \log \dfrac{1}{3}$  
+   (iii) $\log_5 b^2 - \log_5 b^4$ (iv) $2 \log_5 x + \log_5 y$  
+   (v) $4\log_5 x - \log_5 y + \log_5 z$ (vi) $2 \ln a + 3 \ln b - 4 \ln c$
+
+3. Expand the following using laws of logarithms:
+
+temperature at an altitude ($h$) of $500$ metres.
+
+## REVIEW EXERCISE 2
+
+1. Four options are given against each statement. Encircle the correct option.
+
+(i) The standard form of $5.2 \times 10^6$ is:  
+(a) $52{,}000$ (b) $520{,}000$ (c) $5{,}200{,}000$ (d) $52{,}000{,}000$
+
+(ii) Scientific notation of $0.00034$ is:  
+(a) $3.4 \times 10^3$ (b) $3.4 \times 10^{-4}$ (c) $3.4 \times 10^4$ (d) $3.4 \times 10^{-3}$
+
+(iii) The base of common logarithm is:  
+(a) $2$ (b) $10$ (c) $5$ (d) $e$
+
+(iv) $\log_2 2^3 =$ __________.  
+(a) $1$ (b) $2$ (c) $5$ (d) $3$
+
+(v) $\log 100 =$ __________.  
+(a) $2$ (b) $3$ (c) $10$ (d) $1$
+
+(vi) If $\log 2 = 0.3010$, then $\log 200$ is:  
+(a) $1.3010$ (b) $0.6010$ (c) $2.3010$ (d) $2.6010$
+
+(vii) $\log (0) =$ __________.  
+(a) positive (b) negative (c) zero (d) undefined
+
+(viii) $\log 10{,}000 =$  
+(a) $2$ (b) $3$ (c) $4$ (d) $5$
+
+(ix) $\log 5 + \log 3 =$ __________.  
+(a) $\log 0$ (b) $\log 2$ (c) $\log \left(\dfrac{5}{3}\right)$ (d) $\log 15$
+
+(x) $3^4 = 81$ in logarithmic form is:  
+(a) $\log_3 4 = 81$ (b) $\log_4 3 = 81$  
+(c) $\log_3 81 = 4$ (d) $\log_4 81 = 3$
+
+2. Express the following numbers in scientific notation:  
+(i) $0.000567$ (ii) $734$ (iii) $0.33 \times 10^3$
+
+3. Express the following numbers in ordinary notation:  
+(i) $2.6 \times 10^3$ (ii) $8.794 \times 10^{-4}$ (iii) $6 \times 10^{-6}$
+
+4. Express each of the following in logarithmic form:  
+(i) $3^7 = 2187$ (ii) $a^b = c$ (iii) $(12)^2 = 144$
+
+5. Express each of the following in exponential form:  
+(i) $\log_4 8 = x$ (ii) $\log_7 729 = 3$ (iii) $\log_4 1024 = 5$
+
+6. Find value of $x$ in the following:  
+(i) $\log_9 x = 0.5$ (ii) $\left(\dfrac{1}{9}\right)^{3x} = 27$ (iii) $\left(\dfrac{1}{32}\right)^{2x} = 64$
+
+7. Write the following as a single logarithm:  
+(i) $7 \log x - 3 \log y^2$ (ii) $3 \log 4 - \log 32$  
+(iii) $\dfrac{1}{3}(\log_2 8 + \log_2 27) - \log_2 3$
+
+8. Expand the following using laws of logarithms:  
+(i) $\log (x y z^6)$ (ii) $\log_3 \sqrt{m^7 n^3}$ (iii) $\log \sqrt{8x^3}$
+
+9. Find the values of the following with the help of logarithm table:  
+(i) $\sqrt[3]{68.24}$ (ii) $319.8 \times 3.543$ (iii) $\dfrac{36.12 \times 750.9}{113.2 \times 9.98}$
+
+10. In the year $2016$, the population of a city was $22$ millions and was growing at a rate of $2.5\%$ per year. The function $p(t) = 22(1.025)^t$ gives the population in millions, $t$ years after $2016$. Use the model to determine in which year the population will reach $35$ millions. Round the answer to the nearest year.

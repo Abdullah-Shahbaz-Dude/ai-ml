@@ -33,7 +33,7 @@ export default function Home() {
           <div className="relative z-10 mx-auto mt-10 w-full max-w-7xl px-6">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-8">
               <Link
-                href="/learn/python"
+                href="/ai-ml/python"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(249,115,22,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -55,7 +55,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/learn/math-for-ai"
+                href="/ai-ml/math-for-ai"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(236,72,153,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -77,7 +77,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/learn/data-handling"
+                href="/ai-ml/data-handling"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(37,99,235,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -99,7 +99,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/learn/machine-learning"
+                href="/ai-ml/machine-learning"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(16,185,129,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -121,7 +121,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/learn/deep-learning"
+                href="/ai-ml/deep-learning"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(244,63,94,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -143,7 +143,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/learn/backend-engineering"
+                href="/ai-ml/backend-engineering"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(147,51,234,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -165,7 +165,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/learn/generative-ai-llms"
+                href="/ai-ml/generative-ai-llms"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(220,38,38,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -187,7 +187,7 @@ export default function Home() {
               </Link>
 
               <Link
-                href="/learn/ai-engineering"
+                href="/ai-ml/ai-engineering"
                 className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-100/60 p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(71,85,105,0.18)] active:translate-y-0"
               >
                 <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />

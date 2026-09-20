@@ -1,6 +1,6 @@
-import type { LearnTopicMeta } from "@/lib/content/learn";
+import type { AiMlTopicFrontmatter } from "@/lib/content/ai-ml";
 
-export type BackendLearnTopic = LearnTopicMeta & {
+export type BackendAiMlTopic = AiMlTopicFrontmatter & {
   filePath: string;
 };
 
@@ -42,11 +42,11 @@ export const BACKEND_CATEGORIES = [
 
 export type BackendCategorySlug = (typeof BACKEND_CATEGORIES)[number]["slug"];
 
-const CATEGORY_SLUGS = new Set(
-  BACKEND_CATEGORIES.map((c) => c.slug as string),
-);
+const CATEGORY_SLUGS = new Set(BACKEND_CATEGORIES.map((c) => c.slug as string));
 
-export function isBackendCategorySlug(slug: string): slug is BackendCategorySlug {
+export function isBackendCategorySlug(
+  slug: string,
+): slug is BackendCategorySlug {
   return CATEGORY_SLUGS.has(slug);
 }
 
@@ -55,17 +55,19 @@ export function backendCategoryTitle(slug: string): string {
   return found?.title ?? slug;
 }
 
-export function topicsInCategory<T extends LearnTopicMeta>(
+export function topicsInCategory<T extends AiMlTopicFrontmatter>(
   topics: T[],
   category: string,
 ): T[] {
   return topics
     .filter((t) => (t.frontmatter.category ?? "") === category)
-    .sort((a, b) => (a.frontmatter.order ?? 1e9) - (b.frontmatter.order ?? 1e9));
+    .sort(
+      (a, b) => (a.frontmatter.order ?? 1e9) - (b.frontmatter.order ?? 1e9),
+    );
 }
 
 export function backendLessonHref(category: string, slug: string): string {
-  return `/learn/backend-engineering/${category}/${slug}`;
+  return `/ai-ml/backend-engineering/${category}/${slug}`;
 }
 
 export function backendTopicsByCategoryOrder<T extends LearnTopicMeta>(

@@ -1,0 +1,669 @@
+---
+title: "3.2.2 Applications & 3.3 Binary Relations"
+description: "Inclusion-exclusion applications, binary relations, and types of functions."
+order: 3
+---
+
+## Example 1
+
+Consider the adjacent Venn diagram illustrating two non-empty sets, $A$ and $B$.
+
+(a) Determine the number of elements common to sets $A$ and $B$.  
+(b) Identify all the elements exclusively in set $B$ and not in set $A$.  
+(c) Calculate the union of sets $A$ and $B$.
+
+*[Image/Diagram: adjacent Venn diagram of sets $A$ and $B$]*
+
+**Solution:** From the information provided in the Venn diagram, we have:
+
+$$
+\begin{aligned}
+U &= \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15\} \\
+A &= \{1, 2, 3, 4, 5, 6, 8\} \\
+B &= \{5, 6, 7, 8, 9, 10, 12\}
+\end{aligned}
+$$
+
+(a) The elements in both sets $A$ and $B$ are the intersection of the sets:
+
+$$
+A \cap B = \{5, 6, 8\}
+$$
+
+(b) The elements that are only in set $B$, not in set $A$, is the sets' differences.
+
+$$
+B - A = \{7, 9, 10, 12\}
+$$
+
+(c) $A \cup B = \{1, 2, 3, 4, 5, 6, 8\} \cup \{5, 6, 7, 8, 9, 10, 12\}$
+
+$$
+= \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12\}
+$$
+
+## Example 2
+
+Consider the adjacent Venn diagram representing the students enrolled in different courses in an IT institution.
+
+$U$ = Students enrolled in IT institutions  
+$A$ = Students enrolled in an Applied Robotics  
+$G$ = Students enrolled in a Game Development  
+$W$ = Students enrolled in a Web Designing
+
+(a) How many students enrolled in the applied Robotics course?  
+(b) Determine the total number of Students enrolled in a Game Development.  
+(c) How many students are enrolled in the Game development and Web designing course?  
+(d) Identify the students enrolled in Web development but not Applied Robotics.  
+(e) How many students are enrolled in IT institutions?  
+(f) How many students enrolled in all three courses?
+
+*[Image/Diagram: three-set Venn diagram for Applied Robotics, Game Development, Web Designing]*
+
+**Solution:**
+
+(a) Set $A$ represents the total number of students enrolled in the Applied Robotics program.
+
+Total $= 370 + 205 + 125 + 240 = 940$
+
+So, the total number of students in the Applied Robotics course is $940$.
+
+(b) The total number of students enrolled in a Game Development is represented by the set $G$.
+
+Total $= 205 + 125 + 270 + 425 = 1025$
+
+Thus, the Students enrolled in a Game Development is $1025$
+
+(c) Total students are enrolled in both the Game development and Web designing The course is the intersection of $G$ and $W$.
+
+$$
+G \cap W = 125 + 270 = 395
+$$
+
+Therefore, $395$ students are enrolled in both the Game development and Web designing Course.
+
+(d) The students who are enrolled in Web development but not in Applied Robotics are the sum of values $336$ and $270$ in set $W$.
+
+Total $= 336 + 270 = 606$
+
+So, there are $606$ students who enrolled in Web development courses but not in Applied Robotics.
+
+(e) The total number of students enrolled in IT institutions are represented by all the values inside the circles.
+
+Total $= 370 + 205 + 125 + 240 + 425 + 270 + 336 = 1971$
+
+There are a total of $1971$ students enrolled in IT institutions.
+
+(f) The students who enrolled in all three courses are the intersection of all the circles are represented by the value $125$.
+
+## 3.2.2 Real-World Applications
+
+In this section, we will learn to apply concepts from set theory to real-world problems, such as solving problems on classification and cataloging using Venn diagrams. We will also explore some real-life situations, such as demographic classification and categorizing products in shopping malls.
+
+For this purpose, we use the concept of cardinality of a set. The cardinality of a set is defined as the total number of elements of a set. The cardinality of a set is basically the size of the set. For a non-empty set $A$, the cardinality of a set is denoted by $n(A)$.
+
+If $A = \{1, 3, 5, 7, 9, 11\}$, then $n(A) = 6$. To find the cardinality of a set, we use the following rule called the **inclusion-exclusion principle** for two or three sets.
+
+### Principle of Inclusion and Exclusion for Two Sets
+
+Let $A$ and $B$ be finite sets, then
+
+$$
+n(A \cup B) = n(A) + n(B) - n(A \cap B)
+$$
+
+and $A \cup B$ and $A \cap B$ are also finite.
+
+### Principle of Inclusion and Exclusion for Three Sets
+
+If $A$, $B$ and $C$ are finite sets, then
+
+$$
+n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(A \cap C) - n(B \cap C) + n(A \cap B \cap C)
+$$
+
+and $A \cup B \cup C$, $A \cap B$, $A \cap C$, $B \cap C$ and $A \cap B \cap C$ are also finite.
+
+## Example 3
+
+There are $98$ secondary school students in a sports club. $58$ students join the swimming club, and $50$ join the tug-of-war club. How many students participated in both games?
+
+**Solution:** Let $U = \{\text{total student in a sports club of school}\}$  
+$A = \{\text{students who participated in swimming club}\}$  
+$B = \{\text{students who participated in tug-of-war club}\}$
+
+From the statement of problems, we have
+
+$$
+n(U) = n(A \cup B) = 98,\ n(A) = 58,\ n(B) = 50.
+$$
+
+We want to find the total number of students who participated in both clubs.
+
+$$
+n(A \cap B) = ?
+$$
+
+Using the principles of inclusion and exclusion for two sets:
+
+$$
+n(A \cup B) = n(A) + n(B) - n(A \cap B)
+$$
+
+$$
+\Rightarrow n(A \cap B) = n(A) + n(B) - n(A \cup B)
+$$
+
+$$
+= 58 + 50 - 98
+$$
+
+$$
+= 10
+$$
+
+Thus, $10$ students participated in both clubs.
+
+The adjacent Venn diagram shows the number of students in each sports club.
+
+*[Image/Diagram: Venn diagram for swimming and tug-of-war clubs]*
+
+## Example 4
+
+Mr. Saleem, a school teacher, has a small library in his house containing $150$ books. He has two main categories for these books: Islamic and science. He categorized $70$ books as Islamic books and $90$ books as science books. There are $15$ books that neither belong to the Islamic nor science books category. How many books are classified under both the Islamic and science categories?
+
+**Solution:** Let $U = \text{total number of books in library}$  
+$A = 70 \text{ books in Islamic category}$  
+$B = 90 \text{ books in Science category}$  
+$C = 15 \text{ books that do not belong to any category}$  
+$x = \text{number of books that belong to both the categories}$
+
+The adjacent Venn diagram shows the number of books that are classified under both the Islamic and science categories
+
+*[Image/Diagram: Venn diagram for Islamic and science books]*
+
+As, $n(U) = 150$
+
+So, $70 - x + x + 90 - x + 15 = 150$
+
+$$
+\Rightarrow 175 - x = 150
+$$
+
+$$
+\Rightarrow x = 25
+$$
+
+Thus, $25$ books are classified under both Islamic and science categories.
+
+## Example 5
+
+In a college, $45$ teachers teach mathematics or physics or chemistry. Here is information about teachers who teach different subjects:
+
+- $18$ teach mathematics
+- $12$ teach physics
+- $8$ teach chemistry
+- $6$ teach both mathematics and physics
+- $4$ teach both physics and chemistry
+- $2$ teach both mathematics and chemistry.
+
+How many teachers teach all three subjects?
+
+**Solution:** Let $U = \text{total number of teachers in the college}$  
+$M = \text{teachers who teach mathematics}$  
+$P = \text{teachers who teach physics}$  
+$C = \text{teachers who teach chemistry}$
+
+From the statement of problems, we have
+
+$$
+n(M \cup P \cup C) = 45,\ n(M) = 18,\ n(P) = 12,\ n(C) = 8,\ n(M \cap P) = 6,
+$$
+
+$$
+n(P \cap C) = 4,\ n(M \cap C) = 2
+$$
+
+We want to find the total number of teachers who teach all the subjects.
+
+$$
+n(M \cap P \cap C) = ?
+$$
+
+Using the principle of inclusion and exclusion for three sets:
+
+$$
+n(M \cup P \cup C) = n(M) + n(P) + n(C) - n(M \cap P) - n(P \cap C) - n(M \cap C) + n(M \cap P \cap C)
+$$
+
+$$
+\Rightarrow n(M \cap P \cap C) = n(M \cup P \cup C) - n(M) - n(P) - n(C) + n(M \cap P) + n(P \cap C) + n(M \cap C)
+$$
+
+$$
+= 45 - 18 - 12 - 8 + 6 + 4 + 2
+$$
+
+$$
+= 19
+$$
+
+Therefore $19$ teachers teach all three subjects.
+
+## Example 6
+
+A survey of $130$ customers in a shopping mall was conducted in which they were asked about buying preferences.
+
+The survey result showed the following statistics:
+
+- $57$ customers bought garments
+- $50$ customers bought cosmetics
+- $46$ customers bought electronics
+- $31$ customers purchased both garments and cosmetics
+- $25$ customers purchased both garments and electronics
+- $21$ customers purchased both cosmetics and electronics
+- $12$ customers purchased all three products i.e. garments, cosmetics, and electronics.
+
+(a) How many of the customers bought at least one of the products: garments, cosmetics or electronics?  
+(b) How many of the customers bought only one of the products: garments, Cosmetics or electronics?  
+(c) How many customers did not buy any of the three products?
+
+**Solution:** Let $U = \text{total number of customers surveyed in the shopping mall}$  
+$G = \text{Customer who bought garments}$  
+$C = \text{Customer who bought cosmetics}$  
+$E = \text{Customer who bought electronics}$
+
+From the statement of problems, we have
+
+$$
+n(U) = 130,\ n(G) = 57,\ n(C) = 50,\ n(E) = 46,\ n(G \cap C) = 31,
+$$
+
+$$
+n(G \cap E) = 25,\ n(C \cap E) = 21 \text{ and } n(G \cap C \cap E) = 12.
+$$
+
+(a) We want to find the total number of customers who have bought at least one of the products: garments, cosmetics, or electronics.
+
+We are to find $n(G \cup C \cup E)$.
+
+Using the principle of inclusion and exclusion for three sets:
+
+$$
+n(G \cup C \cup E) = n(G) + n(C) + n(E) - n(G \cap C) - n(G \cap E) - n(C \cap E) + n(G \cap C \cap E)
+$$
+
+$$
+= 57 + 50 + 46 - 31 - 25 - 21 + 12 = 88
+$$
+
+Thus, $88$ customers bought at least one of the products: garments, cosmetics, or electronics.
+
+(b) Customers who bought only garments
+
+$$
+= n(G) - n(G \cap C) - n(G \cap E) + n(G \cap C \cap E)
+$$
+
+$$
+= 57 - 31 - 25 + 12
+$$
+
+$$
+= 13
+$$
+
+Customers who bought only cosmetics
+
+$$
+= n(C) - n(G \cap C) - n(C \cap E) + n(G \cap C \cap E)
+$$
+
+$$
+= 50 - 31 - 21 + 12
+$$
+
+$$
+= 10
+$$
+
+Customers who bought only electronics
+
+$$
+= n(E) - n(G \cap E) - n(C \cap E) + n(G \cap C \cap E)
+$$
+
+$$
+= 46 - 25 - 21 + 12 = 12
+$$
+
+Therefore, the customers bought only one of the products: garments, cosmetics, or electronics $= 13 + 10 + 12 = 35$
+
+> **Challenge!**  
+> The Venn diagram above illustrates the scenario presented in Example 6. Can you provide a justification for each value within the circles?
+
+*[Image/Diagram: Venn diagram for Example 6 — garments, cosmetics, electronics]*
+
+(c) Since the total number of Customers surveyed was $130$, and $88$ customers bought at least one of the products: garments, cosmetics, or electronics. The customers who did not buy any of the three products can be calculated as:
+
+$$
+n(G \cup C \cup E)' = n(U) - n(G \cup C \cup E)
+$$
+
+$$
+= 130 - 88 = 42
+$$
+
+So, $42$ customers did not buy any of the three products.
+
+## Exercise 3.2
+
+1. Consider the universal set $U = \{x \mid x \text{ is multiple of } 2 \text{ and } 0 < x \le 30\}$,  
+   $A = \{x \mid x \text{ is a multiple of } 6\}$ and $B = \{x \mid x \text{ is a multiple of } 8\}$  
+   (i) List all elements of sets $A$ and $B$ in tabular form  
+   (ii) Find $A \cap B$ (iii) Draw a Venn diagram
+
+2. Let $U = \{x \mid x \text{ is an integer and } 0 < x \le 150\}$,  
+   $G = \{x \mid x = 2^m \text{ for integer } m\}$ and  
+   $H = \{x \mid x \text{ is a square}\}$  
+   (i) List all elements of sets $G$ and $H$ in tabular form  
+   (ii) Find $G \cup H$ (iii) Find $G \cap H$
+
+3. Consider the sets $P = \{x \mid x \text{ is a prime number and } 0 < x \le 20\}$ and  
+   $Q = \{x \mid x \text{ is a divisor of } 210 \text{ and } 0 < x \le 20\}$  
+   (i) Find $P \cap Q$ (ii) Find $P \cup Q$
+
+12. In a secondary school with $125$ students participate in at least one of the following sports: cricket, football, or hockey.
+
+- $60$ students play cricket.
+- $70$ students play football.
+- $40$ students play hockey.
+- $25$ students play both cricket and football.
+- $15$ students play both football and hockey.
+- $10$ students play both cricket and hockey.
+
+(a) How many students play all three sports?  
+(b) Draw a Venn diagram showing the distribution of sports participation in all the games.
+
+13. A survey was conducted in which $130$ people were asked about their favourite foods. The survey results showed the following information:
+
+- $40$ people said they liked nihari
+- $65$ people said they liked biryani
+- $50$ people said they liked korma
+- $20$ people said they liked nihari and biryani
+- $35$ people said they liked biryani and korma
+- $27$ people said they liked nihari and korma
+- $12$ people said they liked all three foods nihari, biryani, and korma
+
+(a) At least how many people like nihari, biryani or korma?  
+(b) How many people did not like nihari, biryani, or korma?  
+(c) How many people like only one of the following foods: nihari, biryani, or korma?  
+(d) Draw a Venn diagram.
+
+## 3.3 Binary Relations
+
+In everyday use, relation means an abstract type of connection between two persons or objects, for instance, (teacher, pupil), (mother, son), (husband, wife), (brother, sister), (friend, friend), (house, owner). In mathematics also some operations determine the relationship between two numbers, for example:
+
+$$
+> : (5, 4);\ \text{square: } (25, 5);\ \text{Square root: } (2,4);\ \text{Equal: } (2 \times 2, 4).
+$$
+
+In the above examples $>$, square, square root and equal are examples of relations.
+
+Mathematically, a relation is any set of ordered pairs. The relationship between the components of an ordered pair may or may not be mentioned.
+
+(i) Let $A$ and $B$ be two non-empty sets, then the Cartesian product is the set of all ordered pairs $(x, y)$ such that $x \in A$ and $y \in B$ and is denoted by $A \times B$.
+
+Symbolically we can write it as $A \times B = \{(x, y) \mid x \in A \text{ and } y \in B\}$.
+
+(ii) Any subset of $A \times B$ is called a binary relation, or simply a relation, from $A$ to $B$. Ordinarily a relation is denoted by the letter $r$.
+
+(iii) The set of the first elements of the ordered pairs forming a relation is called its domain. The domain of any relation $r$ is denoted as Dom $r$.
+
+(iv) The set of the second elements of the ordered pairs forming a relation is called its range. The range of any relation $r$ is denoted as Ran $r$.
+
+(v) If $A$ is a non-empty set, any subset of $A \times A$ is called a relation in $A$.
+
+### Example 7
+
+Let $c_1, c_2, c_3$ be three children and $m_1, m_2$ be two men such that the father of both $c_1, c_2$ is $m_1$ and father of $c_3$ is $m_2$. Find the relation $\{(\text{child, father})\}$
+
+**Solution:** $C = \text{Set of children} = \{c_1, c_2, c_3\}$ and $F = \text{set of fathers} = \{m_1, m_2\}$
+
+The Cartesian product of $C$ and $F$:
+
+$$
+C \times F = \{(c_1, m_1), (c_1, m_2), (c_2, m_1), (c_2, m_2), (c_3, m_1), (c_3, m_2)\}
+$$
+
+$r = \text{set of ordered pairs (child, father).}$
+
+$$
+= \{(c_1, m_1), (c_2, m_1), (c_3, m_2)\}
+$$
+
+The relation is shown diagrammatically in adjacent figure.
+
+*[Image/Diagram: relation diagram (child, father)]*
+
+### Example 8
+
+Let $A = \{1, 2, 3\}$. Determine the relation $r$ such that $x\ r\ y$ iff $x < y$. Also find domain and range.
+
+**Solution:** $A \times A = \{(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)\}$
+
+Clearly, required relation is:
+
+$$
+r = \{(1, 2), (1, 3), (2, 3)\},\ \text{Dom } r = \{1, 2\},\ \text{Range } r = \{2, 3\}
+$$
+
+### 3.3.1 Relation as Table, Ordered Pair and Graphs
+
+We have learned that a relation in mathematics is any subset of the Cartesian product, which contains all ordered pairs. Each ordered pair consists of two coordinates, $x$ and $y$. The $x$ coordinate is called abscissa, and the $y$ coordinate is ordinate, often representing an input and an output. Now, we describe the relation in three different ways.
+
+**Ordered Pairs:** A relation can be represented by a set of ordered pairs. For example, consider a water tank that starts with $1$ litre of water already inside. Each minute, $1$ additional litre of water is added to the tank. The situation can be represented by the relation $r = \{(x, y) \mid y = x + 1\}$. where $x$ is the number of minutes (time) that have passed since the filling started and $y$ is the total amount of water (in litres) in the tank.
+
+When $x = 0, y = 1$ and $x = 1, y = 2$
+
+In order pair this relation is represented as:
+
+$$
+\{(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)\}
+$$
+
+The above relation in table form can be represented as given below:
+
+**Table**
+
+| $x$ (time in minutes) | $y = x + 1$ (water in litres) |
+| :--- | :--- |
+| $0$ | $y = 0 + 1 = 1$ |
+| $1$ | $y = 1 + 1 = 2$ |
+| $2$ | $y = 2 + 1 = 3$ |
+| $3$ | $y = 3 + 1 = 4$ |
+| $4$ | $y = 4 + 1 = 5$ |
+| $5$ | $y = 5 + 1 = 6$ |
+
+**Graph:** We can also represent the relations visually by drawing a graph. To draw the diagram, we use ordered pairs. Each ordered pair $(x, y)$ is plotted as a point in the coordinate plane, where $x$ is the first element and $y$ is the second element of the ordered pair.
+
+The relation is represented graphically by the line passing through the points, $\{(0,1), (1,2), (2,3), (3,4), (4,5), (5,6)\}$ as shown in the adjacent Figure.
+
+*[Image/Diagram: graph of relation $y = x + 1$]*
+
+### 3.3.2 Function and its Domain and Range
+
+**Functions**
+
+A very important particular type of relation is a function defined as below:
+
+Let $A$ and $B$ be two non-empty sets such that:
+
+(i) $f$ is a relation from $A$ to $B$, that is, $f$ is a subset of $A \times B$
+
+(ii) Domain $f = A$
+
+(iii) First element of no two pairs of $f$ are equal, then $f$ is said to be a function from $A$ to $B$.
+
+The function $f$ is also written as:
+
+$$
+f : A \rightarrow B
+$$
+
+Which is read as $f$ is a function from $A$ to $B$. The set of all first elements of each ordered pair represents the domain of $f$, and all second elements represent the range of $f$. Here, the domain of $f$ is $A$, and the range of $f$ is $B$.
+
+If $(x, y)$ is an element of $f$ when regarded as a set of ordered pairs.
+
+We write $y = f(x)$. $y$ is called the value of $f$ for $x$ or the image of $x$ under $f$.
+
+### Example 9
+
+If $A = \{0, 1, 2, 3, 4\}$ and $B = \{3, 5, 7, 9, 11\}$, define a function $f : A \rightarrow B$,  
+$f = \{(x, y) \mid y = 2x + 3, x \in A \text{ and } y \in B\}$, Find the value of function $f$, its domain, co-domain and range.
+
+**Solution:** Given: $y = 2x + 3$ ; $x \in A$ and $y \in B$, then value of function,
+
+$$
+f = \{(0, 3), (1, 5), (2, 7), (3, 9), (4, 11)\}
+$$
+
+Dom $f = \{0, 1, 2, 3, 4\} = A$  
+$\Rightarrow$ Co-domain $f = B$ and  
+$\Rightarrow$ Range $f = \{3, 5, 7, 9, 11\} \subset B$
+
+#### Types of functions
+
+In this section we discuss different types of functions:
+
+**(i) Into Function**
+
+If a function $f : A \rightarrow B$ is such that Range $f \subset B$ i.e., Range $f \neq B$, then $f$ is said to be a function from $A$ into $B$. In Fig. (i), $f$ is clearly a function.
+
+But Range $f \neq B$. Therefore, $f$ is a function from $A$ into $B$.
+
+$$
+f = \{(1, 2), (3, 4), (5, 6)\}
+$$
+
+*[Image/Diagram: Fig. (i) — into function]*
+
+**(ii) (One - One) Function (or Injective Function)**
+
+If a function $f$ from $A$ into $B$ is such that second elements of no two of its ordered pairs are same, then it is called an injective function; the function shown in Fig. (ii) is such a function.
+
+$$
+f = \{(1, a), (2, b)\}
+$$
+
+*[Image/Diagram: Fig. (ii) — one-one / injective function]*
+
+**(iii) Onto Function (or Surjective function)**
+
+If a function $f : A \rightarrow B$ is such that Range $f = B$ i.e., every element of $B$ is the image of some element of $A$, then $f$ is called an **onto** function or a surjective function.
+
+$$
+f = \{(c_1, m_1), (c_2, m_1), (c_3, m_2)\}
+$$
+
+*[Image/Diagram: Fig. — onto / surjective function]*
+
+**(iv) (One - One) and onto Function (or Bijective Function)**
+
+A function $f$ from $A$ to $B$ is said to be a Bijective function if it is both one-one and onto. Such a function is also called ($1$ - $1$) correspondence between the sets A and B.
+
+$(a, z)$, $(b, x)$ and $(c, y)$ are the pairs of corresponding elements i.e., in this case $f = \{(a, z), (b, x), (c, y)\}$ which is a bijective function or ($1$ - $1$) correspondence between the sets $A$ and $B$.
+
+$$
+f = \{(a, z), (b, x), (c, y)\}
+$$
+
+*[Image/Diagram: Fig. — bijective function]*
+
+### 3.3.3 Notation of Function
+
+We know that set-builder notation is more suitable for infinite sets. So is the case with respect to a function comprising an infinite number of ordered pairs. Consider for instance, the function
+
+$$
+f = \{(-1, 1), (0, 0), (1, 1), (2, 4), (3, 9), (4, 16), ...\}
+$$
+
+Dom $f = \{-1, 0, 1, 2, 3, 4, ...\}$ and  
+Range $f = \{0, 1, 4, 9, 16, ...\}$
+
+This function may be written as:
+
+$$
+f = \{(x, y) \mid y = x^2, x \in N\}
+$$
+
+The mapping diagram for the function is shown in the Fig.(v).
+
+*[Image/Diagram: Fig. (v) — mapping diagram for $y = x^2$]*
+
+### 3.3.4 Linear and Quadratic Functions
+
+The function $\{(x, y) \mid y = mx + c\}$ is called a linear function because its graph (geometric representation) is a straight line. We know that an equation of the form $y = mx + c$ represents a straight line. The function $\{(x, y) \mid y = ax^2 + bx + c\}$ is called a quadratic function. We will study their geometric representation in Unit-10.
+
+### Example 10
+
+If $f(x) = 2x - 1$ and $g(x) = x^2 - 3$, then find:  
+(i) $f(1)$ (ii) $f(-3)$ (iii) $f(7)$  
+(iv) $g(1)$ (v) $g(-3)$ (vi) $g(4)$
+
+**Solution:** (i) $f(1) = 2 \times 1 - 1 = 1$ (ii) $f(-3) = 2 \times (-3) - 1 = -7$  
+(iii) $f(7) = 2 \times 7 - 1 = 13$ (iv) $g(1) = (1)^2 - 3 = -2$  
+(v) $g(-3) = (-3)^2 - 3 = 6$ (vi) $g(4) = (4)^2 - 3 = 13$
+
+### Example 11
+
+Consider $f(x) = ax + b + 3$, where $a$ and $b$ are constant numbers. If $f(1) = 4$ and $f(5) = 9$, then find the value of $a$ and $b$.
+
+**Solution:** Given function $f(x) = ax + b + 3$
+
+If $f(1) = 4$  
+Then $a \times 1 + b + 3 = 4$
+
+$$
+\Rightarrow a + b = 1 \quad \text{...(i)}
+$$
+
+Similarly, $f(5) = 9$
+
+$$
+\Rightarrow a \times 5 + b + 3 = 9
+$$
+
+$$
+\Rightarrow 5a + b = 6 \quad \text{...(ii)}
+$$
+
+Subtract equation (i) from equation (ii), we get.
+
+$$
+(5a + b) - (a + b) = 6 - 1
+$$
+
+$$
+5a + b - a - b = 5
+$$
+
+$$
+4a = 5 \Rightarrow a = \dfrac{5}{4}
+$$
+
+Substitute $a = \dfrac{5}{4}$ in the equation (i)
+
+$$
+\dfrac{5}{4} + b = 1
+$$
+
+$$
+b = 1 - \dfrac{5}{4}
+$$
+
+$$
+\Rightarrow b = -\dfrac{1}{4}
+$$
+
+Thus, $a = \dfrac{5}{4}$ and $b = -\dfrac{1}{4}$

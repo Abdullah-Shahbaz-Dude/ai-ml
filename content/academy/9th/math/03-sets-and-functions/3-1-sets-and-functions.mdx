@@ -1,0 +1,145 @@
+---
+title: "3.1 Patterns, Structures and Basic Definitions"
+description: "Mathematics as patterns and structures; sets, subsets, power set, and number sets."
+order: 1
+---
+
+## Students' Learning Outcomes
+
+At the end of the unit, the students will be able to:
+
+- Recall:
+  - Describe mathematics as the study of patterns, structure, and relationships.
+  - Identify sets and apply operations on three sets (Subsets, overlapping sets and disjoint sets), using Venn diagrams.
+- Solve problems on classification and cataloguing by using Venn diagrams for scenarios involving two sets and three sets. Further application of sets.
+- Verify and apply properties/laws of union and intersection of three sets through analytical and Venn diagram methods.
+- Apply concepts from set theory to real-world problems (such as in demographic classification, categorizing products in shopping malls)
+- Explain product, binary relations and its domain and range.
+- Recognize that a relation can be represented by a table, ordered pair and graphs.
+- Recognize notation and determine the value of a function and its domain and range.
+- Identify types of functions (into, onto, one-to-one, injective, surjective and bijective) by using Venn diagrams.
+
+## INTRODUCTION
+
+In this unit, we will revise some basic concepts of set theory and functions, beginning with mathematics as an essential study of patterns, structure, and relationships. Students will learn to identify different types of sets, the laws of union and intersection for two and three sets, and their representation using Venn diagrams. Additionally, they will apply set theory to real-world problems to enhance their understanding of demographic classification and product categorization. Classification develops an understanding of the relationship between various sets. Students will also explore binary relations and functions and their representation in various forms including tables, ordered pairs, and graphs.
+
+## 3.1 Mathematics as the Study of Patterns, Structures and Relationships
+
+Mathematics is the science of patterns, structures, and relationships, comprising various branches that explore and analyze our world's logical and quantitative aspects. The strength of mathematics is based upon relations that enhance the understanding between the patterns and structure and their generalizations. A mathematical pattern is a predictable arrangement of numbers, shapes, or symbols that follows a specific rule or relationship. Virtually, patterns are the key to learning structural knowledge involving numerical and geometrical relationships. For example, look at the following numerical pattern of the numbers
+
+| 1st term | 2nd term | 3rd term | 4th term | 5th term |
+| :--- | :--- | :--- | :--- | :--- |
+| $1$ | $4$ | $7$ | $10$ | $13$ |
+| | $+3$ | $+3$ | $+3$ | $+3$ |
+
+In the above pattern, every term is obtained by adding $3$ in the preceding term. This predictable rule or pattern extends continuously, making it a sequence where each term increases at a constant rate.
+
+Consider another example of a famous sequence $0, 1, 1, 2, 3, 5, 8, 13, 21, \ldots$ known as the Fibonacci sequence. This sequence starts with two terms, $0$ and $1$. Each term of the sequence is obtained by adding the previous two terms. The formula for the Fibonacci sequence is $F_n = F_{n-1} + F_{n-2}$, where $F_0 = 0$ and $F_1 = 1$ are the first and second terms respectively. This recursive pattern occurs more frequently in nature.
+
+The study of mathematical structure is essential for mathematical competence. A mathematical structure is typically a rule of a numerical, geometric and logical relationship that holds consistency within a specific domain. A structure is a collection of items or objects, along with particular relationships defined among them. Consider a triangle made up of smaller triangles, as illustrated in Figure (iii).
+
+*[Image/Diagram: Figure (i), Figure (ii), Figure (iii) — triangles made of smaller triangles]*
+
+The pattern of arranging smaller triangles to form a larger triangle is clear. We can easily recognize the implicit structure: the larger triangle can be seen as consisting of several rows, where each row contains a decreasing number of smaller triangles (e.g., $7$ triangles in the first row, $5$ in the second, $3$ in the third, and $1$ at the top).
+
+The repetition of the rows and the spatial relationships between the smaller triangles are critical structural features. The alignment of the smaller triangles creates a sense of congruence as each row is made up of triangles of the same size. At the same time, the arrangement illustrates parallel and perpendicular relationships when viewed in relation to the base of the larger triangle, as shown in Figure (iv). We can develop logical reasoning by understanding these patterns and structures and preparing them for more complex geometric concepts in various fields of mathematics. Similarly, we can establish a relationship between two sets when there is a correspondence between the numbers of these sets.
+
+*[Image/Diagram: Figure (iv) — alignment / parallel and perpendicular relationships]*
+
+### 3.1.1 Basic Definitions
+
+We are familiar with the notion of a **set** since the word is frequently used in everyday speech, for instance, water set, tea set and sofa set. It is a wonder that mathematicians have developed this ordinary word into a mathematical concept as much as it has become a language that is employed in most branches of modern mathematics. The study of sets helps in understanding the concept of relations, functions and especially in statistics we use sets to understand probability and other important ideas.
+
+A **set** is described as a well-defined collection of distinct objects, numbers or elements, so that we may be able to decide whether the object belongs to the collection or not.
+
+Capital letters $A, B, C, X, Y, Z$ etc., are generally used as names of sets and small letters $a, b, c, x, y, z$ etc., are used as members or elements of sets.
+
+> **Georg Cantor (1845–1918)** was a German mathematician who significantly contributed to the development of set theory, a key area in mathematics. He showed how to compare two sets by matching their members one-to-one. Cantor defined different types of infinite sets and proved that there are more real numbers than natural numbers. His proof revealed that there are many sizes of infinity. Additionally, he introduced the concepts of cardinal and ordinal numbers, along with their arithmetic operations.  
+> https://en.wikipedia.org/wiki/Georg_Cantor
+
+There are three different ways of describing a set.
+
+(i) **The Descriptive form:** A set may be described in words. For instance, the set of all vowels of the English alphabet.
+
+(ii) **The Tabular form:** A set may be described by listing its elements within brackets. If $A$ is the set mentioned above, then we may write:
+
+$$
+A = \{a, e, i, o, u\}
+$$
+
+The tabular form is also known as the Roster form.
+
+(iii) **Set-builder method:** It is sometimes more convenient or useful to employ the method of set-builder notation in specifying sets. This is done by using a symbol or letter for an arbitrary set member and stating the property common to all the members. Thus, the above set may be written as:
+
+$$
+A = \{x \mid x \text{ is a vowel of the English alphabets}\}
+$$
+
+This is read as $A$ is the set of all $x$ such that $x$ is a vowel of the English alphabets.
+
+The symbol used for membership of a set is $\in$. Thus, $a \in A$ means $a$ is an element of $A$ or $a$ belongs to $A$. $c \notin A$ means $c$ does not belong to $A$ or $c$ is not a member of $A$.
+
+Elements of a set can be anything: people, countries, rivers, objects of our thought. In algebra, we usually deal with sets of numbers. Such sets, along with their names are given below:
+
+$$
+\begin{aligned}
+N &= \text{The set of natural numbers} = \{1, 2, 3, \ldots\} \\
+W &= \text{The set of whole numbers} = \{0, 1, 2, \ldots\} \\
+Z &= \text{The set of integers} = \{0, \pm 1, \pm 2, \ldots\} \\
+O &= \text{The set of odd integers} = \{\pm 1, \pm 3, \pm 5, \ldots\} \\
+E &= \text{The set of even integers} = \{0, \pm 2, \pm 4, \ldots\} \\
+P &= \text{The set of prime numbers} = \{2, 3, 5, 7, 11, 13, 17, \ldots\} \\
+Q &= \text{The set of all rational numbers} = \left\{x \mid x = \dfrac{p}{q} \text{ where, } p, q \in Z \text{ and } q \neq 0\right\} \\
+Q' &= \text{The set of all irrational numbers} = \left\{x \mid x \neq \dfrac{p}{q},\ \text{where, } p, q \in Z \text{ and } q \neq 0\right\} \\
+R &= \text{The set of all real numbers} = Q \cup Q'
+\end{aligned}
+$$
+
+A set with only one element is called a **singleton set**. For example, $\{3\}$, $\{a\}$, and $\{\text{Saturday}\}$ are singleton sets. The set with no elements (zero number of elements) is called an **empty set, null set, or Void set**. The empty set is denoted by the symbol $\emptyset$ or $\{ \}$.
+
+> **Remember!**  
+> The set $\{0\}$ is a singleton set having zero as its only element, and not the empty set.
+
+**Equal sets:** Two sets $A$ and $B$ are equal if they have exactly the same elements or if every element of set $A$ is an element of set $B$. If two sets $A$ and $B$ are equal, we write $A = B$. Thus, the sets $\{1, 2, 3\}$ and $\{2, 1, 3\}$ are equal.
+
+**Equivalent sets:** Two sets $A$ and $B$ are equivalent if they have the same number of elements. For example, if $A = \{a, b, c, d, e\}$ and $B = \{1, 2, 3, 4, 5\}$, then $A$ and $B$ are equivalent sets. The symbol $\sim$ is used to represent equivalent sets. Thus, we can write $A \sim B$.
+
+**Subset:** If every element of a set $A$ is an element of set $B$, then $A$ is a subset of $B$. Symbolically this is written as $A \subseteq B$ ($A$ is a subset of $B$).
+
+In such a case, we say $B$ is a superset of $A$. Symbolically this is written as:  
+$B \supseteq A$ ($B$ is a superset of $A$).
+
+**Proper subset:** If $A$ is a subset of $B$ and $B$ contains at least one element that is not an element of $A$, then $A$ is said to be a proper subset of $B$. In such a case, we write:  
+$A \subset B$ ($A$ is a proper subset of $B$).
+
+**Improper subset:** If $A$ is a subset of $B$ and $A = B$, then we say that $A$ is an improper subset of $B$. From this definition, it also follows that every set $A$ is a subset of itself and is called an improper subset.
+
+For example, let $A = \{a, b, c\}$, $B = \{e, a, b\}$ and $C = \{a, b, c, d\}$, then clearly  
+$A \subset C$, $B \subset C$ but $A = B$.
+
+Notice that each of sets $A$ and $B$ is an improper subset of the other because $A = B$.
+
+> **Remember!**  
+> The subset of a set can also be stated as follows:  
+> $A \subseteq B$ iff $\forall x \in A \Rightarrow x \in B$
+
+> **Remember!**  
+> When we do not want to distinguish between proper and improper subsets, we may use the symbol $\subseteq$ for the relationship. It is easy to see that:  
+> $N \subset W \subset Z \subset Q \subset R$
+
+**Universal set:** The set that contains all objects or elements under consideration is called the universal set or the universe of discourse. It is denoted by $U$.
+
+**Power set:** The power set of a set $S$ denoted by $P(S)$ is the set containing all the possible subsets of $S$. For Example:
+
+(i) If $C = \{a, b, c, d\}$, then
+
+$$
+\begin{aligned}
+P(C) = \{&\emptyset, \{a\}, \{b\}, \{c\}, \{d\}, \{a, b\}, \{a, c\}, \{a, d\}, \{b, c\}, \{b, d\}, \{c, d\}, \\
+&\{a, b, c\}, \{a, b, d\}, \{a, c, d\}, \{b, c, d\}, \{a, b, c, d\}\}.
+\end{aligned}
+$$
+
+(ii) If $D = \{a\}$, then $P(D) = \{\emptyset, \{a\}\}$
+
+If $S$ is a finite set with $n(S) = m$ representing the number of elements of the set $S$, then $n\{P(S)\} = 2^m$ is the number of the elements of the power set.

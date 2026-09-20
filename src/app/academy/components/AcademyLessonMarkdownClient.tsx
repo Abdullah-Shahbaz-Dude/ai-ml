@@ -1,6 +1,6 @@
 "use client";
 
-import LessonMarkdown from "@/app/learn/components/LessonMarkdown";
+import LessonMarkdown from "../../ai-ml/components/LessonMarkdown";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 
 type Props = {

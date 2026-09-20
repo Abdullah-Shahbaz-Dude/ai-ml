@@ -25,7 +25,7 @@ const SEARCH_DATA = [
     title: "Python Syntax & Variables",
     description: "Basic syntax, variables, comments, and Python fundamentals",
     category: "Python Basics",
-    url: "/learn/python/python-syntax",
+    url: "/ai-ml/python/python-syntax",
     keywords: [
       "python",
       "syntax",
@@ -39,7 +39,7 @@ const SEARCH_DATA = [
     title: "Data Types & Type Casting",
     description: "Numbers, strings, booleans, and type conversion in Python",
     category: "Python Basics",
-    url: "/learn/python/data-types",
+    url: "/ai-ml/python/data-types",
     keywords: [
       "data",
       "types",
@@ -54,63 +54,63 @@ const SEARCH_DATA = [
     title: "Conditionals",
     description: "If, elif, else statements and conditional logic",
     category: "Python Basics",
-    url: "/learn/python/conditionals",
+    url: "/ai-ml/python/conditionals",
     keywords: ["conditionals", "if", "elif", "else", "logic", "statements"],
   },
   {
     title: "Loops",
     description: "For loops, while loops, and loop control statements",
     category: "Python Basics",
-    url: "/learn/python/loops",
+    url: "/ai-ml/python/loops",
     keywords: ["loops", "for", "while", "iteration", "control"],
   },
   {
     title: "Functions",
     description: "Function definition, parameters, return values, and scope",
     category: "Python Basics",
-    url: "/learn/python/functions",
+    url: "/ai-ml/python/functions",
     keywords: ["functions", "parameters", "return", "scope", "definition"],
   },
   {
     title: "Exception Handling",
     description: "Try, except, finally blocks and error handling",
     category: "Python Basics",
-    url: "/learn/python/exception-handling",
+    url: "/ai-ml/python/exception-handling",
     keywords: ["exception", "handling", "try", "except", "finally", "error"],
   },
   {
     title: "Lists & Tuples",
     description: "Working with ordered collections and their methods",
     category: "Python Data Structures",
-    url: "/learn/python/lists-tuples",
+    url: "/ai-ml/python/lists-tuples",
     keywords: ["lists", "tuples", "collections", "ordered", "methods"],
   },
   {
     title: "Dictionaries & Sets",
     description: "Key-value pairs and unique collections in Python",
     category: "Python Data Structures",
-    url: "/learn/python/dictionaries-sets",
+    url: "/ai-ml/python/dictionaries-sets",
     keywords: ["dictionaries", "sets", "key", "value", "unique", "collections"],
   },
   {
     title: "Strings & String Methods",
     description: "String manipulation, formatting, and regular expressions",
     category: "Python Data Structures",
-    url: "/learn/python/strings",
+    url: "/ai-ml/python/strings",
     keywords: ["strings", "manipulation", "formatting", "regex", "expressions"],
   },
   {
     title: "Classes & Objects",
     description: "Object-oriented programming, inheritance, and polymorphism",
     category: "Advanced Python",
-    url: "/learn/python/oop-classes",
+    url: "/ai-ml/python/oop-classes",
     keywords: ["classes", "objects", "oop", "inheritance", "polymorphism"],
   },
   {
     title: "Modules & Packages",
     description: "Creating and importing modules, package management with pip",
     category: "Advanced Python",
-    url: "/learn/python/modules-packages",
+    url: "/ai-ml/python/modules-packages",
     keywords: ["modules", "packages", "import", "pip", "management"],
   },
   {
@@ -118,21 +118,21 @@ const SEARCH_DATA = [
     description:
       "Reading and writing files, working with different file formats",
     category: "Advanced Python",
-    url: "/learn/python/file-io",
+    url: "/ai-ml/python/file-io",
     keywords: ["file", "io", "reading", "writing", "formats"],
   },
   {
     title: "Decorators",
     description: "Function decorators, class decorators, and advanced patterns",
     category: "Advanced Python",
-    url: "/learn/python/decorators",
+    url: "/ai-ml/python/decorators",
     keywords: ["decorators", "function", "class", "patterns", "advanced"],
   },
   {
     title: "Generators & Iterators",
     description: "Creating custom iterators and memory-efficient generators",
     category: "Advanced Python",
-    url: "/learn/python/generators-iterators",
+    url: "/ai-ml/python/generators-iterators",
     keywords: ["generators", "iterators", "custom", "memory", "efficient"],
   },
   {
@@ -140,7 +140,7 @@ const SEARCH_DATA = [
     description:
       "With statements, custom context managers, and resource management",
     category: "Advanced Python",
-    url: "/learn/python/context-managers",
+    url: "/ai-ml/python/context-managers",
     keywords: ["context", "managers", "with", "resource", "management"],
   },
   {
@@ -148,49 +148,49 @@ const SEARCH_DATA = [
     description:
       "Anonymous functions, map, filter, reduce, and functional programming",
     category: "Advanced Python",
-    url: "/learn/python/lambda-functions",
+    url: "/ai-ml/python/lambda-functions",
     keywords: ["lambda", "anonymous", "map", "filter", "reduce", "functional"],
   },
   {
     title: "Django Framework",
     description: "Web development with Django, models, views, and templates",
     category: "Python Frameworks",
-    url: "/learn/python/django-basics",
+    url: "/ai-ml/python/django-basics",
     keywords: ["django", "web", "development", "models", "views", "templates"],
   },
   {
     title: "Flask Framework",
     description: "Lightweight web framework for building APIs and web apps",
     category: "Python Frameworks",
-    url: "/learn/python/flask-basics",
+    url: "/ai-ml/python/flask-basics",
     keywords: ["flask", "lightweight", "web", "framework", "apis", "apps"],
   },
   {
     title: "FastAPI",
     description: "Modern, fast web framework for building APIs with Python",
     category: "Python Frameworks",
-    url: "/learn/python/fastapi",
+    url: "/ai-ml/python/fastapi",
     keywords: ["fastapi", "modern", "fast", "web", "framework", "apis"],
   },
   {
     title: "SQLite & SQL Basics",
     description: "Database operations, SQL queries, and SQLite integration",
     category: "Python Databases",
-    url: "/learn/python/sqlite-basics",
+    url: "/ai-ml/python/sqlite-basics",
     keywords: ["sqlite", "sql", "database", "queries", "integration"],
   },
   {
     title: "PostgreSQL & MySQL",
     description: "Working with relational databases and ORMs",
     category: "Python Databases",
-    url: "/learn/python/postgresql-mysql",
+    url: "/ai-ml/python/postgresql-mysql",
     keywords: ["postgresql", "mysql", "relational", "databases", "orm"],
   },
   {
     title: "MongoDB & NoSQL",
     description: "Document databases and NoSQL operations with Python",
     category: "Python Databases",
-    url: "/learn/python/mongodb",
+    url: "/ai-ml/python/mongodb",
     keywords: ["mongodb", "nosql", "document", "databases", "operations"],
   },
   {
@@ -198,21 +198,21 @@ const SEARCH_DATA = [
     description:
       "Writing tests with unittest, assertions, and test organization",
     category: "Python Testing",
-    url: "/learn/python/unittest",
+    url: "/ai-ml/python/unittest",
     keywords: ["unit", "testing", "unittest", "assertions", "organization"],
   },
   {
     title: "Pytest Framework",
     description: "Advanced testing with pytest, fixtures, and test automation",
     category: "Python Testing",
-    url: "/learn/python/pytest",
+    url: "/ai-ml/python/pytest",
     keywords: ["pytest", "testing", "fixtures", "automation", "advanced"],
   },
   {
     title: "Mocking & Test Doubles",
     description: "Mock objects, patching, and testing external dependencies",
     category: "Python Testing",
-    url: "/learn/python/mocking-testing",
+    url: "/ai-ml/python/mocking-testing",
     keywords: [
       "mocking",
       "test",
@@ -227,7 +227,7 @@ const SEARCH_DATA = [
     description:
       "Numerical computing, array operations, and mathematical functions",
     category: "AI & ML",
-    url: "/learn/python/numpy-arrays",
+    url: "/ai-ml/python/numpy-arrays",
     keywords: [
       "numpy",
       "arrays",
@@ -241,7 +241,7 @@ const SEARCH_DATA = [
     title: "Pandas DataFrames",
     description: "Data manipulation, analysis, and cleaning with pandas",
     category: "AI & ML",
-    url: "/learn/python/pandas-dataframes",
+    url: "/ai-ml/python/pandas-dataframes",
     keywords: [
       "pandas",
       "dataframes",
@@ -255,14 +255,14 @@ const SEARCH_DATA = [
     title: "Data Visualization",
     description: "Creating plots and charts with matplotlib and seaborn",
     category: "AI & ML",
-    url: "/learn/python/matplotlib-seaborn",
+    url: "/ai-ml/python/matplotlib-seaborn",
     keywords: ["visualization", "plots", "charts", "matplotlib", "seaborn"],
   },
   {
     title: "Scikit-learn",
     description: "Machine learning algorithms and model building",
     category: "AI & ML",
-    url: "/learn/python/scikit-learn",
+    url: "/ai-ml/python/scikit-learn",
     keywords: [
       "scikit",
       "learn",
@@ -276,14 +276,14 @@ const SEARCH_DATA = [
     title: "TensorFlow & Keras",
     description: "Deep learning frameworks for neural networks",
     category: "AI & ML",
-    url: "/learn/python/tensorflow-keras",
+    url: "/ai-ml/python/tensorflow-keras",
     keywords: ["tensorflow", "keras", "deep", "learning", "neural", "networks"],
   },
   {
     title: "Jupyter Notebooks",
     description: "Interactive development environment for data science",
     category: "AI & ML",
-    url: "/learn/python/jupyter-notebooks",
+    url: "/ai-ml/python/jupyter-notebooks",
     keywords: [
       "jupyter",
       "notebooks",
@@ -299,7 +299,7 @@ const SEARCH_DATA = [
     description:
       "APIs, scale, reliability, security, and production systems — Basic through Advanced",
     category: "Backend Engineering",
-    url: "/learn/backend-engineering",
+    url: "/ai-ml/backend-engineering",
     keywords: [
       "backend",
       "api",
@@ -317,7 +317,7 @@ const SEARCH_DATA = [
     description:
       "Introduction to image processing, pixel manipulation, and basic computer vision concepts",
     category: "Computer Vision",
-    url: "/learn/ai-specializations/computer-vision-basics",
+    url: "/ai-ml/ai-specializations/computer-vision-basics",
     keywords: [
       "computer",
       "vision",
@@ -332,7 +332,7 @@ const SEARCH_DATA = [
     description:
       "Convolutional Neural Networks: LeNet, AlexNet, VGG, ResNet, and modern architectures",
     category: "Computer Vision",
-    url: "/learn/ai-specializations/cnn-architectures",
+    url: "/ai-ml/ai-specializations/cnn-architectures",
     keywords: [
       "cnn",
       "convolutional",
@@ -349,7 +349,7 @@ const SEARCH_DATA = [
     description:
       "YOLO, R-CNN, and modern object detection algorithms for real-world applications",
     category: "Computer Vision",
-    url: "/learn/ai-specializations/object-detection",
+    url: "/ai-ml/ai-specializations/object-detection",
     keywords: [
       "object",
       "detection",
@@ -364,7 +364,7 @@ const SEARCH_DATA = [
     description:
       "Text preprocessing, tokenization, and basic natural language processing concepts",
     category: "Natural Language Processing",
-    url: "/learn/ai-specializations/nlp-fundamentals",
+    url: "/ai-ml/ai-specializations/nlp-fundamentals",
     keywords: [
       "nlp",
       "text",
@@ -379,7 +379,7 @@ const SEARCH_DATA = [
     description:
       "Understanding attention mechanisms, transformer architecture, and BERT/GPT models",
     category: "Natural Language Processing",
-    url: "/learn/ai-specializations/transformers-attention",
+    url: "/ai-ml/ai-specializations/transformers-attention",
     keywords: [
       "transformers",
       "attention",
@@ -394,7 +394,7 @@ const SEARCH_DATA = [
     description:
       "Building sentiment classifiers and understanding text emotion detection",
     category: "Natural Language Processing",
-    url: "/learn/ai-specializations/sentiment-analysis",
+    url: "/ai-ml/ai-specializations/sentiment-analysis",
     keywords: [
       "sentiment",
       "analysis",
@@ -411,7 +411,7 @@ const SEARCH_DATA = [
     description:
       "Geometric intuition for the dot product and its role in similarity and projections",
     category: "Math for AI",
-    url: "/learn/math-for-ai/dot-product",
+    url: "/ai-ml/math-for-ai/dot-product",
     keywords: [
       "dot",
       "product",
@@ -425,7 +425,7 @@ const SEARCH_DATA = [
     title: "Gradients",
     description: "Direction of steepest ascent and why gradient descent works",
     category: "Math for AI",
-    url: "/learn/math-for-ai/gradients",
+    url: "/ai-ml/math-for-ai/gradients",
     keywords: [
       "gradients",
       "steepest",
@@ -440,7 +440,7 @@ const SEARCH_DATA = [
     description:
       "Sample spaces, random variables, and distributions used in ML",
     category: "Math for AI",
-    url: "/learn/math-for-ai/probability-basics",
+    url: "/ai-ml/math-for-ai/probability-basics",
     keywords: [
       "probability",
       "sample",
@@ -455,7 +455,7 @@ const SEARCH_DATA = [
     description:
       "Geometric intuition for vectors as points and arrows in space",
     category: "Math for AI",
-    url: "/learn/math-for-ai/vectors",
+    url: "/ai-ml/math-for-ai/vectors",
     keywords: [
       "vectors",
       "geometric",
@@ -472,7 +472,7 @@ const SEARCH_DATA = [
     description:
       "YAML essentials, syntax patterns, and where it shows up in real-world engineering (CI/CD, Docker Compose, Kubernetes).",
     category: "AI Engineering & Production",
-    url: "/learn/ai-engineering/yaml",
+    url: "/ai-ml/ai-engineering/yaml",
     keywords: [
       "yaml",
       "yml",
@@ -499,7 +499,7 @@ const SEARCH_DATA = [
     title: "Implement Dot Product",
     description: "Write a function to calculate the dot product of two vectors",
     category: "Practice",
-    url: "/practice/dot-product",
+    url: "/ai-ml/practice/dot-product",
     keywords: [
       "implement",
       "dot",
@@ -686,7 +686,7 @@ export default function Header() {
   }, []);
 
   const offsetForLearnSidebar =
-    pathname === "/learn" || pathname.startsWith("/learn/");
+    pathname === "/ai-ml" || pathname.startsWith("/ai-ml/");
 
   if (hideHeader) return null;
 
@@ -810,7 +810,7 @@ export default function Header() {
                               {result.category}
                             </span>
                             <span className="text-xs text-slate-400">
-                              {result.url.includes("/learn/")
+                              {result.url.includes("/ai-ml/")
                                 ? "📚 Learn"
                                 : result.url.includes("/practice/")
                                   ? "💻 Practice"

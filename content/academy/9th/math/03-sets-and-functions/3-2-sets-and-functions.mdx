@@ -1,0 +1,274 @@
+---
+title: "3.2 Operations on Sets"
+description: "Union, intersection, difference, complement, Venn diagrams, and properties of three sets."
+order: 2
+---
+
+## 3.2 Operations on Sets
+
+Just as operations of addition, subtraction etc., are performed on numbers, the operations of union, intersection etc., are performed on sets. We are already familiar with them. A review of the main rules is given below:
+
+### Union of Two Sets
+
+The union of two sets $A$ and $B$, denoted by $A \cup B$, is the set of all elements which belong to $A$ or $B$. Symbolically;
+
+$$
+A \cup B = \{x \mid x \in A \lor x \in B\}.
+$$
+
+Thus if $A = \{1, 2, 3\}$, $B = \{2, 3, 4, 5\}$, then $A \cup B = \{1, 2, 3, 4, 5\}$
+
+### Intersection of Two Sets
+
+The intersection of two sets $A$ and $B$, denoted by $A \cap B$, is the set of all elements that belong to both $A$ and $B$. Symbolically:
+
+$$
+A \cap B = \{x \mid x \in A \land x \in B\}.
+$$
+
+Thus, for the above sets $A$ and $B$, $A \cap B = \{2, 3\}$.
+
+> **Remember!**  
+> The symbol $\lor$ means or.  
+> The symbol $\land$ means and.
+
+### Disjoint Sets
+
+If the intersection of two sets is the empty set, the sets are said to be disjoint. For example, if  
+$S_1$ = The set of odd natural numbers and $S_2$ = The set of even natural numbers, then $S_1$ and $S_2$ are disjoint sets. Similarly, the set of arts students and the set of science students of a college are disjoint sets.
+
+### Overlapping Sets
+
+If the intersection of two sets is non-empty but neither is a subset of the other, the sets are called overlapping sets, e.g., if  
+$L = \{2, 3, 4, 5, 6\}$ and $M = \{5, 6, 7, 8, 9, 10\}$, then $L$ and $M$ are overlapping sets.
+
+### Difference of Two Sets
+
+The difference between the sets $A$ and $B$ denoted by $A - B$, consists of all the elements that belong to $A$ but do not belong to $B$.
+
+Symbolically, $A - B = \{x \mid x \in A \land x \notin B\}$ and $B - A = \{x \mid x \in B \land x \notin A\}$
+
+For example, if $A = \{1, 2, 3, 4, 5\}$ and  
+$B = \{4, 5, 6, 7, 8, 9, 10\}$,  
+then $A - B = \{1, 2, 3\}$ and $B - A = \{6, 7, 8, 9, 10\}$.
+
+Notice that: $A - B \neq B - A$.
+
+### Complement of a Set
+
+The complement of a set $A$, denoted by $A'$ or $A^c$ relative to the universal set $U$ is the set of all elements of $U$, which do not belong to $A$. Symbolically:
+
+$$
+A' = \{x \mid x \in U \land x \notin A\}
+$$
+
+For example, if $U = Z$, then $E' = O$ and $O' = E$
+
+For example, If $U$ = Set of alphabets of English language, $C$ = Set of consonants, $W$ = Set of vowels, then $C' = W$ and $W' = C$.
+
+> **Note:**  
+> In view of the definition of complement and difference sets it is evident that for any set $A$, $A' = U - A$
+
+### 3.2.1 Identification of Sets Using Venn Diagram
+
+Venn diagrams are very useful in depicting visually the basic concepts of sets and relationships between sets. These diagrams were first used by an English logician and mathematician John Venn (1834 to 1883 A.D).
+
+In the adjoining figures, the rectangle represents the universal set $U$ and the lined circular region represents a set $A$ and the remaining portion of the rectangle represents the $A'$ or $U - A$.
+
+Below are given some more diagrams illustrating basic operations on two sets in different cases (the lined region represents the result of the relevant operation in each case shown below).
+
+**Disjoint sets**  
+$A \cup B$
+
+- $A \cap B = \emptyset$
+- $n(A \cup B) = n(A) + n(B)$
+
+**Overlapping sets**  
+$A \cup B$
+
+- $A \cap B \neq \emptyset$
+- $n(A \cup B) = n(A) + n(B) - n(A \cap B)$
+
+$A \subseteq B$  
+$A \cup B$
+
+- $A \cup B = B$
+- $n(A \cup B) = n(B)$
+
+$B \subseteq A$  
+$A \cup B$
+
+- $A \cup B = A$
+- $n(A \cup B) = n(A)$
+
+$A \cap B$
+
+- $A \cap B = \emptyset$
+- $n(A \cap B) = 0$
+
+$A \cap B$
+
+- $A \cap B \neq \emptyset$
+
+$A \cap B$
+
+- $A \cap B = A$
+- $n(A \cap B) = n(A)$
+
+$A \cap B$
+
+- $A \cap B = B$
+- $n(A \cap B) = n(B)$
+
+$A - B$
+
+- $A - B = A$
+- $n(A - B) = n(A)$
+
+$A - B$
+
+- $n(A - B) = n(A) - n(A \cap B)$
+
+$A - B$
+
+- $A - B = \emptyset$
+- $n(A - B) = 0$
+
+$A - B$
+
+- $A - B \neq \emptyset$
+- $n(A - B) = n(A) - n(B)$
+
+$B - A$
+
+- $B - A = B$
+- $n(B - A) = n(B)$
+
+$B - A$
+
+- $n(B - A) = n(B) - n(A \cap B)$
+
+$B - A$
+
+- $B - A \neq \emptyset$
+- $n(B - A) = n(B) - n(A)$
+
+$B - A$
+
+- $B - A = \emptyset$
+- $n(B - A) = 0$
+
+*[Image/Diagram: Venn diagrams for the cases above — disjoint, overlapping, subset, union, intersection, difference]*
+
+### 3.2.2 Operations on Three Sets
+
+If $A$, $B$ and $C$ are three given sets, operations of union and intersection can be performed on them in the following ways:
+
+(i) $A \cup (B \cup C)$ (ii) $(A \cup B) \cup C$ (iii) $A \cap (B \cup C)$  
+(iv) $(A \cap B) \cap C$ (v) $A \cup (B \cap C)$ (vi) $(A \cap C) \cup (B \cap C)$  
+(vii) $(A \cup B) \cap C$ (viii) $(A \cap B) \cup C$ (ix) $(A \cup C) \cap (B \cup C)$
+
+#### 3.2.2.1 Properties of union and intersection
+
+We now state the fundamental properties of union and intersection of two or three sets.
+
+**Properties**
+
+(i) $A \cup B = B \cup A$ (Commutative property of Union)  
+(ii) $A \cap B = B \cap A$ (Commutative property of Intersection)  
+(iii) $A \cup (B \cup C) = (A \cup B) \cup C$ (Associative property of Union)  
+(iv) $A \cap (B \cap C) = (A \cap B) \cap C$ (Associative property of Intersection)  
+(v) $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ (Distributivity of Union over intersection)  
+(vi) $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ (Distributivity of intersection over Union)  
+(vii) $(A \cup B)' = A' \cap B'$ (De Morgan's Laws)  
+(viii) $(A \cap B)' = A' \cup B'$
+
+#### Verification of the Properties Using Sets
+
+Let $A = \{1, 2, 3\}$, $B = \{2, 3, 4, 5\}$ and $C = \{3, 4, 5, 6, 7, 8\}$
+
+(i) $A \cup B = \{1, 2, 3\} \cup \{2, 3, 4, 5\}$ ; $B \cup A = \{2, 3, 4, 5\} \cup \{1, 2, 3\}$  
+$= \{1, 2, 3, 4, 5\}$ ; $= \{1, 2, 3, 4, 5\}$  
+$\therefore A \cup B = B \cup A$
+
+(ii) $A \cap B = \{1, 2, 3\} \cap \{2, 3, 4, 5\}$ ; $B \cap A = \{2, 3, 4, 5\} \cap \{1, 2, 3\}$  
+$= \{2, 3\}$ ; $= \{2, 3\}$  
+$\therefore A \cap B = B \cap A$
+
+(iii) and (iv) Verify yourself.
+
+(v) $A \cup (B \cap C) = \{1, 2, 3\} \cup [\{2, 3, 4, 5\} \cap \{3, 4, 5, 6, 7, 8\}]$  
+$= \{1, 2, 3\} \cup \{3, 4, 5\}$  
+$= \{1, 2, 3, 4, 5\}$ ...(i)
+
+$(A \cup B) \cap (A \cup C) = [\{1, 2, 3\} \cup \{2, 3, 4, 5\}] \cap [\{1, 2, 3\} \cup \{3, 4, 5, 6, 7, 8\}]$  
+$= \{1, 2, 3, 4, 5\} \cap \{1, 2, 3, 4, 5, 6, 7, 8\}$  
+$= \{1, 2, 3, 4, 5\}$ ...(ii)
+
+From (i) and (ii), $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$
+
+(vi) Verify yourself.
+
+(vii) Let the universal set be $U = \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$  
+$A \cup B = \{1, 2, 3\} \cup \{2, 3, 4, 5\} = \{1, 2, 3, 4, 5\}$  
+$(A \cup B)' = U - (A \cup B) = \{6, 7, 8, 9, 10\}$ ...(i)
+
+$A' = U - A = \{4, 5, 6, 7, 8, 9, 10\}$  
+$B' = U - B = \{1, 6, 7, 8, 9, 10\}$  
+$A' \cap B' = \{4, 5, 6, 7, 8, 9, 10\} \cap \{1, 6, 7, 8, 9, 10\}$  
+$= \{6, 7, 8, 9, 10\}$ ...(ii)
+
+From (i) and (ii), $(A \cup B)' = A' \cap B'$
+
+(viii) Verify yourself.
+
+#### Verification of the properties with the help of Venn diagrams
+
+(i) and (ii): Verification is very simple, therefore, do it by yourself.
+
+(iii): In Fig. (1), set $A$ is represented by a vertically lined region and $B \cup C$ is represented by a horizontally lined region. The set $A \cup (B \cup C)$ is represented by the region lined either in one way or both.
+
+In Fig. (2) $A \cup B$ is represented by a horizontally lined region and $C$ by a vertically lined region. $(A \cup B) \cup C$ is represented by the region lined in either one or both ways.
+
+From Fig (1) and (2) we can see that
+
+$$
+A \cup (B \cup C) = (A \cup B) \cup C
+$$
+
+*[Image/Diagram: Fig. (1) and Fig. (2) — associative property of union]*
+
+(iv) In Fig. (3), the doubly lined region represents $A \cap (B \cap C)$
+
+In Fig. (4), the doubly lined region represents $(A \cap B) \cap C$
+
+Since in Fig. (3) and Fig. (4), these regions are the same, therefore, $A \cap (B \cap C) = (A \cap B) \cap C$.
+
+*[Image/Diagram: Fig. (3) and Fig. (4) — associative property of intersection]*
+
+(v) In Fig. (5), $A \cup (B \cap C)$ is represented by the region which is lined horizontally or vertically or both ways.
+
+In Fig. (6), $(A \cup B) \cap (A \cup C)$ is represented by the doubly lined region.
+
+Since the two regions in Fig (5) and (6) are the same, therefore.
+
+$$
+A \cup (B \cap C) = (A \cup B) \cap (A \cup C)
+$$
+
+(vi) Verify yourselves.
+
+*[Image/Diagram: Fig. (5) and Fig. (6) — distributivity of union over intersection]*
+
+(vii) In Fig. (7), $(A \cup B)'$ is represented by a vertically lined region.
+
+In Fig. (8), the doubly lined region represents $A' \cap B'$.
+
+The two regions in Fig. (7) and (8) are the same, therefore, $(A \cup B)' = A' \cap B'$
+
+(viii) Verify yourselves.
+
+*[Image/Diagram: Fig. (7) and Fig. (8) — De Morgan's law]*
+
+> **Note:**  
+> Only overlapping sets have been considered in the Venn diagrams above. Verification for other cases can be conducted similarly.

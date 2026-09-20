@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { CourseIndexModule } from "../../learn/components/CourseIndexClient";
+import type { CourseIndexModule } from "../../ai-ml/components/CourseIndexClient";
 import type { AcademyVideosFile } from "@/lib/content/academyVideos";
 import AcademyVideoCard from "./AcademyVideoCard";
 
@@ -13,7 +13,7 @@ type Props = {
 };
 
 function videoKeyFromHref(href: string): string {
-  const learn = href.match(/^\/learn\/[^/]+\/(.+)$/);
+  const learn = href.match(/^\/ai-ml\/[^/]+\/(.+)$/);
   if (learn?.[1]) return learn[1];
   // /academy/11th/math/complex-numbers/1-1-complex-numbers → complex-numbers/1-1-...
   const academy = href.match(/^\/academy\/[^/]+\/[^/]+\/(.+)$/);

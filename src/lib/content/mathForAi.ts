@@ -2,7 +2,7 @@ import {
   getLearnSectionTopics,
   type LearnTopicFrontmatter,
   type LearnTopicMeta,
-} from "./learn";
+} from "./ai-ml";
 
 export type MathForAiFrontmatter = LearnTopicFrontmatter;
 export type MathForAiTopicMeta = LearnTopicMeta;

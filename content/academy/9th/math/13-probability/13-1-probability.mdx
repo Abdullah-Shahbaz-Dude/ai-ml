@@ -1,0 +1,429 @@
+---
+title: "13.1 Probability of Single Event"
+description: "Probability basics, complement of an event, real-life problems; EXERCISE 13.1."
+order: 1
+---
+
+## Students' Learning Outcomes
+
+At the end of the unit, the students will be able to:
+
+- Calculate the probability of a single event and the probability of an event not occurring.
+- Solve real life problems involving probability.
+- Calculate relative frequency as an estimate of probability.
+- Calculate expected frequencies.
+- Solve real life problems involving relative and expected frequencies.
+
+## INTRODUCTION
+
+In our daily life, we normally say that manufacturing companies give warranty on their products, there is chance that some product might not meet warranty time period. A person judges the chances of winning cricket match of a team based on previous performances etc. All the above statements have lack prediction with certainty. In such situations, what makes it easier for us to represent the chance of an event occurring numerically i.e., probability.
+
+Hence, Probability is the chance of occurrence of a particular event.
+
+Probability is calculated by using the given formula:
+
+$$
+\text{Probability} = \dfrac{\text{Number of favourable outcomes}}{\text{Total number of possible outcomes}}
+$$
+
+It is written as:
+
+$$
+P(A) = \dfrac{n(A)}{n(S)}
+$$
+
+$P(A) =$ Probability of an event $A$  
+$n(A) =$ Number of favourable outcomes  
+$n(S) =$ Total number of possible outcomes
+
+### Basic Concepts of Probability
+
+**Experiment:** The process which generates results e.g., tossing a coin, rolling a dice, etc. is called an experiment.
+
+> **History!**  
+> The word "probability" is derived from the Latin word "Probabilitas". It means "probity". Girolamo Cardano is known as the father of probability. He was an Italian doctor and mathematician.
+
+**Outcomes:** The results of an experiment are called outcomes e.g., the possible outcomes of tossing a coin are head or tail, the possible outcomes of rolling a dice are $1, 2, 3, 4, 5,$ or $6$.
+
+**Favourable Outcome:** An outcome which represents how many times we expect the things to be happened e.g., while tossing a coin, there is $1$ favourable outcome of getting head or tail. While rolling a dice, there are $3$ favourable outcomes of getting multiples of $2$ i.e. $\{2, 4, 6\}$
+
+**Sample Space:** The set of all possible outcomes of an experiment is called sample space. It is denoted by '$S$' e.g., while tossing a coin, the sample space will be $S = \{\text{H, T}\}$.
+
+While rolling a dice, the sample space will be $S = \{1, 2, 3, 4, 5, 6\}$.
+
+**Event:** The set of results of an experiment is called an event e.g., while rolling a dice getting even number is an event i.e., $A = \{2, 4, 6\}$; $n(A) = 3$
+
+> **Recall! Types of Events:**  
+> - **Certain event:** An event which is sure to occur. The probability of sure event is $1$.  
+> - **Impossible event:** An event cannot occur in any trial. The probability of this event is $0$.  
+> - **Likely event:** An event which will probably occur. It has greater chance to occur.  
+> - **Unlikely event:** An event which will not probably occur. It has less chance to occur.  
+> - **Equally likely events:** The events which have equal chance of occurrence. The probability of these events is $0.5$.
+
+| Impossible event | Unlikely event | Equally likely event | Likely event | Certain event |
+| --- | --- | --- | --- | --- |
+| $0$ or $0\%$ | $25\%$ | $50\%$ | $75\%$ | $100\%$ |
+
+> **Remember!**  
+> Each element of the sample space is called sample point.
+
+## 13.1 Probability of Single Event
+
+#### Example 1
+
+Abdul Raheem rolls a fair dice, what is the probability of getting the number divisible by $3$?
+
+**Solution:** When a dice is rolled, the sample space will be:  
+$S = \{1, 2, 3, 4, 5, 6\}$ ; $n(S) = 6$
+
+Let "$A$" be the event of getting the number divisible by $3$.  
+$A = \{3, 6\}$; $n(A) = 2$
+
+$$
+P(A) = \dfrac{n(A)}{n(S)} = \dfrac{2}{6} = \dfrac{1}{3}
+$$
+
+The probability of getting the number divisible by $3$ is $\dfrac{1}{3}$.
+
+> **Keep in mind**  
+> The range of probability for an event is:  
+> $0 \leq P(A) \leq 1$
+
+> **Teachers' note:**  
+> Clear the concept of all the types of events by using different colours of balls or pencils etc.
+
+#### Example 2
+
+If Zeeshan rolled two fair dice, find the probability of getting:  
+(i) Even numbers on both dice.  
+(ii) Multiples of $3$ on both dice.  
+(iii) Even number on the first dice and the number $3$ on the second dice.  
+(iv) At least the number $3$ on the first dice and number $4$ on the second dice.
+
+**Solution:** When a pair of fair dice is rolled, the sample space will be:
+
+| | $1^{st}$ | | | | | |
+| --- | --- | --- | --- | --- | --- | --- |
+| **$2^{nd}$** | **$1$** | **$2$** | **$3$** | **$4$** | **$5$** | **$6$** |
+| **$1$** | $1, 1$ | $1, 2$ | $1, 3$ | $1, 4$ | $1, 5$ | $1, 6$ |
+| **$2$** | $2, 1$ | $2, 2$ | $2, 3$ | $2, 4$ | $2, 5$ | $2, 6$ |
+| **$3$** | $3, 1$ | $3, 2$ | $3, 3$ | $3, 4$ | $3, 5$ | $3, 6$ |
+| **$4$** | $4, 1$ | $4, 2$ | $4, 3$ | $4, 4$ | $4, 5$ | $4, 6$ |
+| **$5$** | $5, 1$ | $5, 2$ | $5, 3$ | $5, 4$ | $5, 5$ | $5, 6$ |
+| **$6$** | $6, 1$ | $6, 2$ | $6, 3$ | $6, 4$ | $6, 5$ | $6, 6$ |
+
+(i) Even numbers on both dice.  
+Let "$A$" be the event of getting even numbers on both dice.  
+$A = \{(2, 2), (2, 4), (2, 6), (4, 2), (4, 4), (4, 6), (6, 2), (6, 4), (6, 6)\}$  
+$n(A) = 9; n(S) = 36$
+
+$$
+P(A) = \dfrac{n(A)}{n(S)} = \dfrac{9}{36} = \dfrac{1}{4}
+$$
+
+Thus, the probability of getting even numbers on both dice is $\dfrac{1}{4}$.
+
+(ii) Multiples of $3$ on both dice.  
+Let "$B$" be the event of getting multiples of $3$ on both dice.  
+$B = \{(3, 3), (3, 6), (6, 3), (6, 6)\}$  
+$n(B) = 4; n(S) = 36$
+
+$$
+P(B) = \dfrac{n(B)}{n(S)} = \dfrac{4}{36} = \dfrac{1}{9}
+$$
+
+Thus, the probability of getting multiples of $3$ on both dice is $\dfrac{1}{9}$.
+
+> **Try Yourself!**  
+> Can you find out the sample space when $3$ dice are rolled.
+
+(iii) Even number on the first dice and the number $3$ on the second dice.  
+Let "$C$" be the event of getting even numbers on the first dice and the number $3$ on the second dice.  
+$C = \{(2,3), (4,3), (6,3)\}$  
+$n(C) = 3; n(S) = 36$
+
+$$
+P(C) = \dfrac{n(C)}{n(S)} = \dfrac{3}{36} = \dfrac{1}{12}
+$$
+
+Thus, the probability of getting an even number on the first dice and the number $3$ on the second dice is $\dfrac{1}{12}$.
+
+(iv) At least the number $3$ on the first dice and number $4$ on the second dice.  
+Let "$D$" be the event of getting at least the number $3$ on the first dice and number $4$ on the second dice.  
+$D = \{(3, 4), (4, 4), (5, 4), (6, 4)\}$  
+$n(D) = 4; n(S) = 36$
+
+$$
+P(D) = \dfrac{n(D)}{n(S)} = \dfrac{4}{36} = \dfrac{1}{9}
+$$
+
+Thus, the probability of getting at least the number $3$ on the first dice and number $4$ on the $2^{nd}$ dice is $\dfrac{1}{9}$.
+
+## 13.2 Probability of an Event Not Occurring
+
+Sometimes, we are interested in the probability that the head will not occur while tossing a coin.
+
+Let "$A$" be the event of getting head while tossing a coin, then the event "$A'$" be the event of not getting head while tossing a coin.
+
+The probability of not getting head while tossing a coin is known as the complement of that event. It is written as $P(A')$ or $P(A^c)$.
+
+The complement of an event "$A$" is calculated by the given formula:
+
+$$
+P(A') = 1 - P(A)
+$$
+
+For example, while tossing a coin, the probability of getting a head is:
+
+$$
+P(A) = \dfrac{1}{2}
+$$
+
+> **Teachers' note:**  
+> Give more examples to explain complement of events e.g., if the desired outcome is head on a flipping coin, the complement is tail. The complement rule states that the sum of the probability of an event and its complement must be equal to $1$.
+
+and the probability of not getting a head is:
+
+$$
+P(A') = 1 - P(A) = 1 - \dfrac{1}{2} = \dfrac{1}{2}
+$$
+
+Thus, the complement of the event of getting a head is $\dfrac{1}{2}$.
+
+#### Example 3
+
+Zubair rolls a dice, what is the probability of not getting the number $6$?
+
+**Solution:** Let "$A$" be the event of getting the number $6$.  
+The sample space while rolling a dice is: $S = \{1, 2, 3, 4, 5, 6\}$  
+$n(S) = 6$  
+$A = \{6\}; n(A) = 1$
+
+$$
+P(A) = \dfrac{n(A)}{n(S)} = \dfrac{1}{6}
+$$
+
+To find out probability of not getting the number $6$, we have
+
+$$
+P(A') = 1 - P(A) = 1 - \dfrac{1}{6} = \dfrac{6 - 1}{6} = \dfrac{5}{6}
+$$
+
+Thus, the probability of not getting the number $6$ is $\dfrac{5}{6}$.
+
+> **Remember!**  
+> The sum of the probability of an event "$A$" and the probability of an event not occurring "$A'$" is always "$1$"  
+> $P(A) + P(A') = 1$
+
+#### Example 4
+
+If two fair dice are rolled. What is the probability of getting:  
+(i) not a double six  
+(ii) not the sum of both dice is $8$
+
+**Solution:** Sample space of two fair dice is given by:  
+$S = \{(1,1), (1,2), (1,3), (1,4), (1,5), (1,6), (2,1), (2,2), (2,3), (2,4), (2,5), (2,6), (3,1), (3,2), (3,3), (3,4), (3,5), (3,6), (4,1), (4,2), (4,3), (4,4), (4,5), (4,6), (5,1), (5,2), (5,3), (5,4), (5,5), (5,6), (6,1), (6,2), (6,3), (6,4), (6,5), (6,6)\}$  
+$n(S) = 36$
+
+(i) not a double six.  
+Let "$A$" be the event that a double six occurs.  
+$A = \{(6, 6)\}; n(A) = 1$
+
+$$
+P(A) = \dfrac{n(A)}{n(S)} = \dfrac{1}{36}
+$$
+
+Let "$A'$" be the event that not a double six occurs  
+As we know that
+
+$$
+P(A') = 1 - P(A) = 1 - \dfrac{1}{36} = \dfrac{36 - 1}{36} = \dfrac{35}{36}
+$$
+
+Thus, the probability of not getting the double six is $\dfrac{35}{36}$.
+
+(ii) not the sum of both dice is $8$.  
+Let "$B$" be the event that the sum of both dice is $8$.  
+$B = \{(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)\}$  
+$n(B) = 5$
+
+$$
+P(B) = \dfrac{n(B)}{n(S)} = \dfrac{5}{36}
+$$
+
+Let "$B'$" be the event not sum of both dice is $8$.
+
+$$
+P(B') = 1 - P(B) = 1 - \dfrac{5}{36} = \dfrac{36 - 5}{36} = \dfrac{31}{36}
+$$
+
+Thus, the probability of not the sum of both dice be $8$ is $\dfrac{31}{36}$.
+
+## 13.3 Real Life Problems Involving Probability
+
+#### Example 5
+
+Let $A, B$ and $C$ are three missiles and they are fired at a target. If the probabilities of hitting the target are $P(A) = \dfrac{1}{4}, P(B) = \dfrac{3}{7}, P(C) = \dfrac{5}{9}$, respectively. Find the probabilities of  
+(i) missile $A$ does not hit the target.  
+(ii) missile $B$ does not hit the target.  
+(iii) missile $C$ does not hit the target.
+
+**Solution:** (i) missile $A$ does not hit the target.  
+Since, $P(A) = \dfrac{1}{4}$  
+Let '$A'$' be the event that missile $A$ does not hit the target
+
+$$
+P(A') = 1 - P(A) = 1 - \dfrac{1}{4} = \dfrac{4 - 1}{4} = \dfrac{3}{4}
+$$
+
+Thus, the probability of missile '$A$' does not hit the target is $\dfrac{3}{4}$.
+
+(ii) missile '$B$' does not hit the target.  
+Since, $P(B) = \dfrac{3}{7}$  
+Let '$B'$' be the event missile $B$ does not hit the target
+
+$$
+P(B') = 1 - P(B) = 1 - \dfrac{3}{7} = \dfrac{7 - 3}{7} = \dfrac{4}{7}
+$$
+
+Thus, the probability of missile '$B$' does not hit the target is $\dfrac{4}{7}$.
+
+(iii) missile '$C$' does not hit the target.  
+Since, $P(C) = \dfrac{5}{9}$  
+Let '$C'$' be the event missile $C$ of not hitting the target
+
+$$
+P(C') = 1 - P(C) = 1 - \dfrac{5}{9} = \dfrac{9 - 5}{9} = \dfrac{4}{9}
+$$
+
+Thus, the probability of missile '$C$' does not hit the target is $\dfrac{4}{7}$.
+
+#### Example 6
+
+A bag contains $5$ blue balls and $8$ green balls. Find the probability of selecting at random:  
+(i) a blue ball,  
+(ii) a green ball.  
+(iii) not a green ball.
+
+**Solution:** (i) a blue ball  
+Let '$A$' be the event that the ball is blue  
+Blue balls $= n(A) = 5$  
+Total balls $= n(S) = 5 + 8 = 13$
+
+$$
+P(A) = \dfrac{n(A)}{n(S)} = \dfrac{5}{13}
+$$
+
+Thus, the probability of selecting a blue ball is $\dfrac{5}{13}$.
+
+> **Try Yourself!**  
+> Can you find out the complement of selecting a blue ball?
+
+(ii) a green ball  
+Let '$B$' be the event that ball is green  
+Green balls $= n(B) = 8$  
+Total balls $= n(S) = 5 + 8 = 13$
+
+$$
+P(B) = \dfrac{n(B)}{n(S)} = \dfrac{8}{13}
+$$
+
+Thus, the probability of selecting green ball is $\dfrac{8}{13}$.
+
+(iii) not a green ball  
+Let '$B'$' be the event that the ball is not green.
+
+$$
+P(B') = 1 - P(B) = 1 - \dfrac{8}{13} = \dfrac{13 - 8}{13} = \dfrac{5}{13}
+$$
+
+Thus, the probability of not selecting a green ball is $\dfrac{5}{13}$.
+
+> **Think!**  
+> The probability that a person $A$ will be alive $0.75$. Can you find out the complement of that event?
+
+#### Example 7
+
+A card is drawn at random, from a pack of $52$ playing cards. What is the probability of getting:  
+(i) a card of heart  
+(ii) neither spade nor heart
+
+**Solution:** (i) a card of heart  
+Total number of cards $= 52$ ; $n(S) = 52$  
+Let '$A$' be the event of selecting a card of heart.  
+Number of heart cards $= 13$ ; $n(A) = 13$
+
+$$
+P(A) = \dfrac{n(A)}{n(S)} = \dfrac{13}{52} = \dfrac{1}{4}
+$$
+
+Thus, the probability of getting a card of heart is $\dfrac{1}{4}$.
+
+**Total cards $= 52$**  
+**$4$ suits**  
+**$13$ Spades (Black)** | **$13$ Clubs (Black)** | **$13$ Hearts (Red)** | **$13$ Diamonds (Red)**  
+$1$ king | $1$ king | $1$ king | $1$ king  
+$1$ Queen | $1$ Queen | $1$ Queen | $1$ Queen  
+$1$ Jack | $1$ Jack | $1$ Jack | $1$ Jack  
+$1$ Ace | $1$ Ace | $1$ Ace | $1$ Ace  
+($2$ – $10$) cards | ($2$ – $10$) cards | ($2$ – $10$) cards | ($2$ – $10$) cards
+
+(ii) neither spade nor heart  
+Let '$B$' be the event of selecting a card of spade or heart  
+Number of spade and heart cards $= 26$ ; $n(B) = 26$
+
+$$
+P(B) = \dfrac{n(B)}{n(S)} = \dfrac{26}{52} = \dfrac{1}{2}
+$$
+
+Let '$B'$' be the event of selecting neither spade nor heart card.
+
+$$
+P(B') = 1 - P(B) = 1 - \dfrac{1}{2} = \dfrac{1}{2}
+$$
+
+Thus, the probability of getting neither spade nor heart cards is $\dfrac{1}{2}$.
+
+## EXERCISE 13.1
+
+1. Arshad rolls a dice, with sides labelled L, M, N, O, P, U. What is the probability that the dice lands on consonant?
+
+2. Shazia throws a pair of fair dice. What will be the probability of getting:  
+   (i) sum of dots is at least $4$.  
+   (ii) product of both dots is between $5$ to $10$.  
+   (iii) the difference between both the dots is equal to $4$.  
+   (iv) number at least $5$ on the first dice and the number at least $4$ on the second dice.
+
+3. One alphabet is selected at random from the word "MATHEMATICS". Find the probability of getting:  
+   (i) vowel  
+   (ii) consonant  
+   (iii) an E  
+   (iv) an A  
+   (v) not M  
+   (vi) not T
+
+4. Aslam rolled a dice. What is the probability of getting the numbers $3$ or $4$? Also find the probability of not getting the numbers $3$ or $4$.
+
+5. Abdul Hadi labelled cards from $1$ to $30$ and put them in a box. He selects a card at random. What is the probability that selected card containing:  
+   (i) the number $25$  
+   (ii) number between $17$ to $22$  
+   (iii) number at least $20$  
+   (iv) number not $27$ and $29$  
+   (v) number not between $12$ to $15$
+
+6. The probability that Ayesha will pass the examination is $0.85$. What will be the probability that Ayesha will not pass the examination?
+
+7. Taabish tossed a fair coin and rolled a fair dice once. Find the probability of the following events:  
+   (i) tail on coin and at least $4$ on dice.  
+   (ii) head on coin and the number $2,3$ on dice.  
+   (iii) head and tail on coin and the number $6$ on dice.  
+   (iv) not tail on coin and the number $5$ on dice.  
+   (v) not head on coin and the number $5$ and $2$ on dice.
+
+8. A card is selected at random from a well shuffled pack of $52$ plying cards. What will be the probability of selecting:  
+   (i) a queen  
+   (ii) neither a queen nor a jack
+
+9. A card is chosen at random from a pack of $52$ playing cards. Find the probability of getting:  
+   (i) a jack  
+   (ii) no diamond
