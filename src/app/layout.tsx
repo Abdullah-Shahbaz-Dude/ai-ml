@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import SiteChrome from "./SiteChrome";
 
 const uiFont = Inter({ subsets: ["latin"], variable: "--font-ui" });
-const articleFont = Inter({ subsets: ["latin"], variable: "--font-article" });
+const serifFont = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  style: ["normal", "italic"],
+});
+const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
 
 function normalizeSiteUrl(input: string) {
   const trimmed = input.trim().replace(/\/+$/, "");
@@ -49,7 +57,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${uiFont.variable} ${articleFont.variable} flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)] antialiased`}
+        className={`${uiFont.variable} ${serifFont.variable} ${monoFont.variable} flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)] antialiased`}
       >
         <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_#f8fafc_0,_#f1f5f9_40%,_#fff_100%)]" />
         <SiteChrome>{children}</SiteChrome>

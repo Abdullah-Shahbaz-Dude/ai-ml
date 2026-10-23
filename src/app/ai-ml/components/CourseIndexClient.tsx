@@ -131,9 +131,9 @@ function SidebarLeafLink({
   return (
     <Link href={href} className={`${base} ${pad}`}>
       {item.icon ? (
-        <span className="material-symbols-outlined">{item.icon}</span>
+        <span className="material-symbols-outlined text-lg shrink-0">{item.icon}</span>
       ) : null}
-      {item.label}
+      <span className="line-clamp-2 leading-snug">{item.label}</span>
     </Link>
   );
 }
@@ -425,31 +425,14 @@ export default function CourseIndexClient({
         <aside
           className={
             sidebarFullHeight
-              ? "fixed left-0 top-[var(--academy-header-h,0px)] hidden h-[calc(100vh-var(--academy-header-h,0px))] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
-              : "fixed left-0 top-16 hidden h-[calc(100vh-64px)] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
+              ? "fixed left-0 top-[var(--academy-header-h,0px)] z-30 hidden h-[calc(100vh-var(--academy-header-h,0px))] w-72 flex-col justify-between border-r border-slate-200 bg-slate-50 py-4 overflow-y-auto md:flex"
+              : "fixed left-0 top-16 z-30 hidden h-[calc(100vh-4rem)] w-72 flex-col justify-between border-r border-slate-200 bg-slate-50 py-4 overflow-y-auto md:flex"
           }
         >
-          <div className="mb-6 px-6">
-            <div className="mb-2 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
-                <span
-                  className="material-symbols-outlined text-white"
-                  style={{ fontVariationSettings: '"FILL" 1' }}
-                >
-                  terminal
-                </span>
-              </div>
-              <div>
-                <div className="text-xs font-black uppercase text-slate-500">
-                  {sidebarKicker}
-                </div>
-                <div className="font-bold text-indigo-900">{sidebarTitle}</div>
-              </div>
-            </div>
-
+          <div className="mb-3 shrink-0 px-6 pt-1">
             {sidebarBackHref ? (
               <SidebarBackLink
-                className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+                className="flex items-center gap-3 py-1.5 text-slate-600 hover:text-indigo-700 transition-colors duration-150 font-medium text-sm"
                 href={sidebarBackHref}
               >
                 <span className="material-symbols-outlined text-lg">
@@ -460,7 +443,7 @@ export default function CourseIndexClient({
             ) : null}
           </div>
 
-          <nav className="flex-grow space-y-1">
+          <nav className="flex-1 min-h-0 space-y-1 overflow-y-auto">
             {sidebarNav.map((item, index) =>
               item.children && item.children.length > 0 ? (
                 <SidebarNavGroup key={sidebarItemKey(item, index)} item={item} />
@@ -473,7 +456,7 @@ export default function CourseIndexClient({
             )}
           </nav>
 
-          <div className="mt-auto space-y-1 px-6">
+          <div className="mt-auto shrink-0 space-y-1 px-6 pb-6 pt-3">
             <button
               type="button"
               className="mb-4 w-full rounded-lg bg-indigo-900 py-2.5 font-bold text-white transition-colors hover:bg-indigo-700"
@@ -500,12 +483,12 @@ export default function CourseIndexClient({
         <main
           className={
             academyLayout
-              ? "min-h-0 flex-1 overflow-y-auto p-4 md:ml-64 md:px-16 md:py-6"
+              ? "min-h-0 flex-1 overflow-y-auto p-4 md:ml-72 md:px-16 md:py-6"
               : twoCols
                 ? fillHeight
-                  ? "flex min-h-0 flex-1 flex-col overflow-hidden p-4 md:ml-64 md:px-16 md:py-6"
-                  : "flex-grow overflow-y-auto p-4 md:ml-64 md:px-16 md:py-6"
-                : "flex-grow p-4 md:ml-64 md:p-12"
+                  ? "flex min-h-0 flex-1 flex-col overflow-hidden p-4 md:ml-72 md:px-16 md:py-6"
+                  : "flex-grow overflow-y-auto p-4 md:ml-72 md:px-16 md:py-6"
+                : "flex-grow p-4 md:ml-72 md:p-12"
           }
         >
           <div

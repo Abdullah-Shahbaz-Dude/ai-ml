@@ -5,21 +5,28 @@ import { useEffect, type ReactNode } from "react";
 import Header from "./Header";
 import Footer from "./Footer";  
 import { rememberNavPath } from "./components/SidebarBackLink";
+import { FloatingChatWidget } from "@/components/FloatingChatWidget";
 
 export function isLearnPath(pathname: string) {
   return pathname === "/ai-ml" || pathname.startsWith("/ai-ml/");
 }
 
+export function isLessonReaderPath(pathname: string) {
+  const parts = pathname.split("/").filter(Boolean);
+  return parts[0] === "ai-ml" && parts.length >= 3;
+}
+
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const learn = isLearnPath(pathname);
+  const isReader = isLessonReaderPath(pathname);
 
   useEffect(() => {
     rememberNavPath(pathname);
   }, [pathname]);
 
   useEffect(() => {
-    if (!learn) return;
+    if (!isReader) return;
     const html = document.documentElement;
     const { body } = document;
     const prevHtmlOverflow = html.style.overflow;
@@ -34,21 +41,24 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       html.style.overflow = prevHtmlOverflow;
       body.style.overflow = prevBodyOverflow;
     };
-  }, [learn]);
+  }, [isReader]);
 
   return (
     <>
       <Header />
       <main
         className={
-          learn
+          isReader
             ? "flex min-h-0 flex-1 flex-col overflow-hidden"
-            : "mx-auto max-w-6xl px-4 py-10 sm:py-12"
+            : learn
+              ? "flex min-h-0 flex-1 flex-col overflow-y-auto"
+              : "mx-auto max-w-6xl px-4 py-10 sm:py-12"
         }
       >
         {children}
       </main>
-      {learn ? null : <Footer />}
+      {isReader ? null : <Footer />}
+      <FloatingChatWidget />
     </>
   );
 }

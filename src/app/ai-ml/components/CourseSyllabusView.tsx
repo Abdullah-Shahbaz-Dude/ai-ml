@@ -14,9 +14,10 @@ type Props = {
   title: string;
   description: string;
   tracks: SyllabusTrack[];
-  activeTrackId: string;
+  activeTrackId?: string;
   /** Base path for track tab links, e.g. `/learn/python?view=syllabus` */
   trackHrefBase?: string;
+  continuous?: boolean;
 };
 
 const ACCENT: Record<
@@ -62,7 +63,7 @@ const ACCENT: Record<
 
 function NodeChip({ node }: { node: SyllabusNode }) {
   const className =
-    "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-900";
+    "inline-flex items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 shadow-xs transition hover:border-blue-400 hover:bg-blue-50 hover:text-blue-900";
   if (node.href) {
     return (
       <Link href={node.href} className={className}>
@@ -157,7 +158,54 @@ export default function CourseSyllabusView({
   tracks,
   activeTrackId,
   trackHrefBase,
+  continuous = false,
 }: Props) {
+  if (continuous) {
+    return (
+      <div className="w-full max-w-4xl space-y-12">
+        <header className="pb-4 border-b border-slate-200">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            {title}
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            {description}
+          </p>
+        </header>
+
+        <div className="flex flex-col items-stretch gap-12">
+          {tracks.map((track, trackIdx) => (
+            <div key={track.id} className="space-y-6">
+              <div className="flex items-center gap-3 border-b border-slate-200 pb-3">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white shrink-0">
+                  {trackIdx + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold text-slate-900">{track.label} Track</h3>
+                  <p className="text-xs text-slate-500">{track.description}</p>
+                </div>
+              </div>
+              <div className="flex flex-col items-stretch gap-6">
+                {track.phases.map((phase, phaseIdx) => (
+                  <div key={phase.id} className="flex flex-col items-center gap-3">
+                    {phaseIdx > 0 ? <FlowArrow /> : null}
+                    <PhaseBlock phase={phase} />
+                  </div>
+                ))}
+              </div>
+              {trackIdx < tracks.length - 1 ? (
+                <div className="flex justify-center py-4">
+                  <span className="material-symbols-outlined text-2xl text-blue-500">
+                    arrow_downward
+                  </span>
+                </div>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   const active =
     tracks.find((t) => t.id === activeTrackId) ?? tracks[0] ?? null;
   if (!active) return null;

@@ -20,6 +20,20 @@ const NAV_LINKS = [
 
 // Comprehensive search data - all content across the website
 const SEARCH_DATA = [
+  {
+    title: "Pakistani Board Exam Prep & SLO MCQs",
+    description: "FBISE & Punjab Boards pairing schemes, chapter-wise MCQs, guess papers and formula vault",
+    category: "Exam Prep",
+    url: "/academy/exam-prep",
+    keywords: ["exam", "prep", "board", "fbise", "punjab", "mcq", "pairing", "guess", "formula", "matric", "fsc"],
+  },
+  {
+    title: "AI & STEM Interactive Laboratory (33+ Workstations)",
+    description: "Hands-on interactive workstations for Attention, Quantization, LoRA, RAG, and Physics/Math",
+    category: "AI Lab",
+    url: "/ai-lab",
+    keywords: ["lab", "attention", "quantization", "lora", "rag", "transformer", "neural", "workstation", "interactive"],
+  },
   // Python Fundamentals
   {
     title: "Python Syntax & Variables",
@@ -598,7 +612,8 @@ export default function Header() {
   const pathParts = (pathname ?? "").split("/").filter(Boolean);
   const hideHeader =
     (pathParts[0] === "academy" && pathParts.length >= 3) ||
-    pathParts[0] === "learn";
+    pathParts[0] === "learn" ||
+    (pathParts[0] === "ai-ml" && pathParts.length >= 3);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -685,20 +700,11 @@ export default function Header() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const offsetForLearnSidebar =
-    pathname === "/ai-ml" || pathname.startsWith("/ai-ml/");
-
   if (hideHeader) return null;
 
   return (
-    <header
-      className={
-        offsetForLearnSidebar
-          ? "sticky top-0 z-50 shrink-0 border-b border-slate-200 bg-white/80 backdrop-blur-md md:ml-64 md:w-[calc(100%-16rem)]"
-          : "sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md"
-      }
-    >
-      <div className="mx-auto flex max-w-full items-center justify-between gap-6 px-6 py-3 lg:px-8">
+    <header className="sticky top-0 z-50 h-16 w-full border-b border-slate-200 bg-white/90 backdrop-blur-md">
+      <div className="mx-auto flex h-full max-w-full items-center justify-between gap-6 px-6 lg:px-8">
         <Link
           href="/"
           className="flex shrink-0 items-center text-indigo-800"

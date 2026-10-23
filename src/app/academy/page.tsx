@@ -106,6 +106,28 @@ export default function AcademyHomePage() {
                   </div>
                 </div>
               </Link>
+
+              <Link
+                href="/academy/exam-prep"
+                className="group relative flex aspect-square flex-col overflow-hidden rounded-2xl border border-amber-200 bg-amber-50/40 p-5 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_10px_40px_-10px_rgba(245,158,11,0.22)] active:translate-y-0"
+              >
+                <div className="absolute inset-0 bg-black/0 opacity-0 transition-opacity group-hover:opacity-100" />
+                <div className="relative flex h-full flex-col">
+                  <div className="mb-6 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-300 bg-amber-100 text-amber-700">
+                    <span className="material-symbols-outlined text-[20px]">
+                      fact_check
+                    </span>
+                  </div>
+                  <div className="mt-auto">
+                    <div className="text-[12px] font-semibold text-slate-900">
+                      Exam Prep
+                    </div>
+                    <div className="text-[10px] font-semibold text-amber-700">
+                      MCQs · Guess Papers
+                    </div>
+                  </div>
+                </div>
+              </Link>
             </div>
           </div>
         </section>

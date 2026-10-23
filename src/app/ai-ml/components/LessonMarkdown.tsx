@@ -229,11 +229,21 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
         </pre>
       );
     },
+    blockquote: ({ children }: any) => (
+      <blockquote className="not-prose my-8 rounded-xl border-l-4 border-blue-600 bg-blue-50/40 p-4 text-slate-800 shadow-2xs">
+        <div className="flex items-start gap-3">
+          <span className="material-symbols-outlined text-[20px] text-blue-600 mt-0.5 shrink-0">
+            lightbulb
+          </span>
+          <div className="text-[16px] leading-relaxed italic">{children}</div>
+        </div>
+      </blockquote>
+    ),
     code: (props: any) => {
       const inline = !props.className;
       if (inline) {
         return (
-          <code className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[0.92em] text-slate-900">
+          <code className="rounded-md border border-slate-200/80 bg-slate-100/80 px-1.5 py-0.5 text-[0.88em] font-mono font-medium text-slate-900">
             {props.children}
           </code>
         );

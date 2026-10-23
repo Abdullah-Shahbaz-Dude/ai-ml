@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import SidebarBackLink from "./SidebarBackLink";
 
 type Item = {
   label: string;
@@ -53,33 +54,17 @@ export default function CatalogShell({
               : "fixed left-0 top-16 hidden h-[calc(100vh-64px)] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex"
           }
         >
-          <div className="mb-6 px-6">
-            <div className="mb-2 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
-                <span
-                  className="material-symbols-outlined text-white"
-                  style={{ fontVariationSettings: '"FILL" 1' }}
-                >
-                  {icon}
-                </span>
-              </div>
-              <div>
-                <div className="text-xs font-black uppercase text-slate-500">
-                  {title}
-                </div>
-                <div className="font-bold text-indigo-900">{subtitle}</div>
-              </div>
-            </div>
+          <div className="mb-4 shrink-0 px-6 pt-1">
             {sidebarBackHref ? (
-              <Link
-                className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+              <SidebarBackLink
+                className="flex items-center gap-3 py-1.5 text-slate-600 hover:text-indigo-700 transition-colors duration-150 font-medium text-sm"
                 href={sidebarBackHref}
               >
                 <span className="material-symbols-outlined text-lg">
                   arrow_back
                 </span>
                 <span>Back</span>
-              </Link>
+              </SidebarBackLink>
             ) : null}
           </div>
 

@@ -21,6 +21,21 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
+  async redirects() {
+    return [
+      {
+        source: "/learn",
+        destination: "/ai-ml",
+        permanent: true,
+      },
+      {
+        source: "/learn/:path*",
+        destination: "/ai-ml/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 const withMDX = createMDX({

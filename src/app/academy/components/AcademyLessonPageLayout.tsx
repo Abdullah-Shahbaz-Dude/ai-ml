@@ -385,37 +385,18 @@ export default function AcademyLessonPageLayout({
 
   return (
     <div className="flex min-h-full bg-[#f7f9fb]">
-      <aside className="fixed left-0 top-[var(--academy-header-h,0px)] z-40 hidden h-[calc(100vh-var(--academy-header-h,0px))] w-64 flex-col gap-2 border-r border-slate-200 bg-slate-50 py-6 md:flex">
-        <div className="mb-6 px-6">
-          <div className="mb-2 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
-              <span
-                className="material-symbols-outlined text-white"
-                style={{ fontVariationSettings: '"FILL" 1' }}
-              >
-                terminal
-              </span>
-            </div>
-            <div>
-              <div className="text-xs font-black uppercase text-slate-500">
-                {subject}
-              </div>
-              <div className="font-bold text-indigo-900">
-                {sidebarSubjectTitle}
-              </div>
-            </div>
-          </div>
-
+      <aside className="fixed left-0 top-[var(--academy-header-h,0px)] z-40 hidden h-[calc(100vh-var(--academy-header-h,0px))] w-72 flex-col justify-between border-r border-slate-200 bg-slate-50 py-4 overflow-y-auto md:flex">
+        <div className="mb-4 shrink-0 px-6">
           <Link
-            className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+            className="flex items-center gap-3 py-1.5 text-slate-600 hover:text-indigo-700 transition-colors duration-150 font-medium text-sm"
             href={subjectIndexHref}
           >
-            <span className="material-symbols-outlined">arrow_back</span>
-            Back
+            <span className="material-symbols-outlined text-lg">arrow_back</span>
+            <span>Back</span>
           </Link>
         </div>
 
-        <nav className="flex-grow space-y-1 overflow-y-auto">
+        <nav className="flex-1 min-h-0 space-y-1 overflow-y-auto">
           {effectiveSideNavItems.map((item) => {
             const active = !!item.active;
             return (
@@ -424,25 +405,25 @@ export default function AcademyLessonPageLayout({
                 href={item.href}
                 className={
                   active
-                    ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-3 font-semibold text-indigo-800 transition-colors duration-150"
-                    : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
+                    ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-2.5 font-semibold text-indigo-800 transition-colors duration-150"
+                    : "flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
                 }
               >
-                <span className="material-symbols-outlined">menu_book</span>
+                <span className="material-symbols-outlined text-lg shrink-0">menu_book</span>
                 <span className="flex min-w-0 items-center gap-2">
                   {item.indent ? (
                     <span className="text-slate-300" aria-hidden>
                       •
                     </span>
                   ) : null}
-                  <span className="truncate">{renderNavLabel(item.label)}</span>
+                  <span className="line-clamp-2 leading-snug text-xs">{renderNavLabel(item.label)}</span>
                 </span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="mt-auto space-y-1 px-6">
+        <div className="mt-auto shrink-0 space-y-1 px-6 pb-6 pt-3">
           <button
             type="button"
             className="mb-4 w-full rounded-lg bg-indigo-900 py-2.5 font-bold text-white transition-colors hover:bg-indigo-700"
@@ -466,7 +447,7 @@ export default function AcademyLessonPageLayout({
         </div>
       </aside>
 
-      <main className="relative min-w-0 flex-grow bg-[#f7f9fb] min-h-screen md:ml-64 xl:mr-64">
+      <main className="relative min-w-0 flex-grow bg-[#f7f9fb] min-h-screen md:ml-72 xl:mr-64">
         {mobileNavOpen ? (
           <button
             type="button"
@@ -483,30 +464,20 @@ export default function AcademyLessonPageLayout({
               : "hidden"
           }
         >
-          <div className="mb-6 flex items-center justify-between px-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-700">
-                <span
-                  className="material-symbols-outlined text-white"
-                  style={{ fontVariationSettings: '"FILL" 1' }}
-                >
-                  terminal
-                </span>
-              </div>
-              <div>
-                <div className="text-xs font-black uppercase text-slate-500">
-                  {subject}
-                </div>
-                <div className="font-bold text-indigo-900">
-                  {sidebarSubjectTitle}
-                </div>
-              </div>
-            </div>
+          <div className="mb-4 flex items-center justify-between px-6 pt-2">
+            <Link
+              className="flex items-center gap-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150 font-medium text-sm"
+              href={subjectIndexHref}
+              onClick={() => setMobileNavOpen(false)}
+            >
+              <span className="material-symbols-outlined text-lg">arrow_back</span>
+              <span>Back</span>
+            </Link>
 
             <button
               type="button"
               aria-label="Close navigation"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700"
               onClick={() => setMobileNavOpen(false)}
             >
               <span className="material-symbols-outlined text-[18px]">
@@ -514,15 +485,6 @@ export default function AcademyLessonPageLayout({
               </span>
             </button>
           </div>
-
-          <Link
-            className="mb-2 flex items-center gap-3 px-6 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
-            href={subjectIndexHref}
-            onClick={() => setMobileNavOpen(false)}
-          >
-            <span className="material-symbols-outlined">arrow_back</span>
-            Back
-          </Link>
 
           <nav className="flex-grow space-y-1 overflow-y-auto">
             {effectiveSideNavItems.map((item) => {

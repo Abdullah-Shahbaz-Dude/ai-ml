@@ -1,0 +1,374 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import type { AcademyTopicMeta } from "@/lib/content/academy";
+import type { AcademyIndexView } from "@/lib/content/academyExercises";
+import type { LearnTopicMeta } from "@/lib/content/ai-ml";
+import type { LearnVideosFile } from "@/lib/content/learnVideos";
+import CourseSyllabusView from "@/app/ai-ml/components/CourseSyllabusView";
+import type {
+  CourseExtraKind,
+  CourseExtrasFile,
+} from "@/lib/content/courseExtrasTypes";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import {
+  advancedLearnTopics,
+  basicLearnTopics,
+  basicLessonHref,
+  intermediateLearnTopics,
+  learnLessonHref,
+} from "@/lib/content/learnPython";
+import { buildPythonSyllabusTracks } from "./pythonSyllabusData";
+
+type Props = {
+  view: AcademyIndexView;
+  learnTopics: LearnTopicMeta[];
+  academyTopics: AcademyTopicMeta[];
+  videos?: LearnVideosFile | null;
+  extras?: CourseExtrasFile | null;
+};
+
+export default function PythonClient({
+  view,
+  learnTopics,
+  academyTopics: _academyTopics,
+  videos = null,
+  extras = null,
+}: Props) {
+  const [activeTab, setActiveTab] = useState<"basic" | "intermediate" | "advanced">("basic");
+
+  const basic = basicLearnTopics(learnTopics);
+  const intermediate = intermediateLearnTopics(learnTopics);
+  const advanced = advancedLearnTopics(learnTopics);
+
+  const totalLessons = basic.length + intermediate.length + advanced.length;
+
+  const activeLessons =
+    activeTab === "basic"
+      ? basic.map((t, i) => ({
+          label: `LESSON ${i + 1}`,
+          title: t.frontmatter.title || t.slug,
+          href: basicLessonHref(t.slug),
+        }))
+      : activeTab === "intermediate"
+        ? intermediate.map((t, i) => ({
+            label: `LESSON ${i + 1}`,
+            title: t.frontmatter.title || t.slug,
+            href: learnLessonHref(t.frontmatter.category ?? "", t.slug),
+          }))
+        : advanced.map((t, i) => ({
+            label: `LESSON ${i + 1}`,
+            title: t.frontmatter.title || t.slug,
+            href: learnLessonHref(t.frontmatter.category ?? "", t.slug),
+          }));
+
+  const showLecturesGallery = view === "lectures" && videos != null;
+  const showSyllabus = view === "syllabus";
+  const showExtras = isCourseExtraKind(view);
+  const extrasKind: CourseExtraKind | null = showExtras
+    ? (view as CourseExtraKind)
+    : null;
+
+  const syllabusTracks = buildPythonSyllabusTracks(learnTopics);
+  const baseHref = "/python";
+
+  return (
+    <div className="w-full flex-1 min-h-0 bg-[#f7f9fb] pb-24">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+        {/* Simple, Clean Editorial Course Header */}
+        <div className="space-y-3 pb-6 border-b border-slate-200">
+          <Link
+            href="/ai-ml"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors"
+          >
+            <span className="material-symbols-outlined text-base">arrow_back</span>
+            <span>All AI/ML Courses</span>
+          </Link>
+
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+            Python for AI & Machine Learning
+          </h1>
+
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+            Master modern Python from first principles to production ML systems. Learn syntax, OOP architecture, concurrency, and PyTorch foundations with in-browser execution.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500 pt-1">
+            <span>{totalLessons} Lessons</span>
+            <span>•</span>
+            <span>3 Skill Tiers (Basic, Intermediate, Advanced)</span>
+            <span>•</span>
+            <span>In-Browser Pyodide Execution</span>
+          </div>
+        </div>
+
+        {/* Dashboard Navigation Tabs */}
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-2 overflow-x-auto">
+          <Link
+            href={baseHref}
+            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
+              view === "theory"
+                ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            }`}
+          >
+            <span className="material-symbols-outlined text-base text-blue-600">format_list_bulleted</span>
+            <span>Curriculum</span>
+          </Link>
+          <Link
+            href={`${baseHref}?view=lectures`}
+            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
+              showLecturesGallery
+                ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            }`}
+          >
+            <span className="material-symbols-outlined text-base text-blue-600">smart_display</span>
+            <span>Video Lectures</span>
+          </Link>
+          <Link
+            href={`${baseHref}?view=resources`}
+            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
+              showExtras
+                ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            }`}
+          >
+            <span className="material-symbols-outlined text-base text-blue-600">folder_open</span>
+            <span>Course Resources</span>
+          </Link>
+          <Link
+            href={`${baseHref}?view=syllabus`}
+            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
+              showSyllabus
+                ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+            }`}
+          >
+            <span className="material-symbols-outlined text-base text-blue-600">route</span>
+            <span>Continuous Syllabus</span>
+          </Link>
+        </div>
+
+        {/* Common Level Filter Switcher (Curriculum, Lectures, Resources) */}
+        {!showSyllabus ? (
+          <div className="flex flex-col gap-3 pb-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                {activeTab === "basic"
+                  ? "Basic Level"
+                  : activeTab === "intermediate"
+                    ? "Intermediate Level"
+                    : "Advanced Level"}
+              </h2>
+              <p className="text-xs font-medium text-slate-500 mt-0.5">
+                {activeLessons.length} Lessons •{" "}
+                {activeTab === "basic"
+                  ? "Variables, control flow, functions, and fundamental data structures"
+                  : activeTab === "intermediate"
+                    ? "Object-oriented design, encapsulation, inheritance, file I/O, and error handling"
+                    : "Decorators, generators, type hints, async concurrency, and ML data pipelines"}
+              </p>
+            </div>
+
+            {/* Segmented Level Selector */}
+            <div
+              className="inline-flex items-center rounded-lg bg-slate-100 p-1 text-xs font-semibold text-slate-600 shrink-0"
+              role="tablist"
+              aria-label="Course level"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveTab("basic")}
+                className={
+                  activeTab === "basic"
+                    ? "rounded-md bg-white px-3.5 py-1.5 font-bold text-blue-900 shadow-xs transition-all"
+                    : "rounded-md px-3.5 py-1.5 transition-all hover:text-slate-900"
+                }
+              >
+                Basic ({basic.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("intermediate")}
+                className={
+                  activeTab === "intermediate"
+                    ? "rounded-md bg-white px-3.5 py-1.5 font-bold text-blue-900 shadow-xs transition-all"
+                    : "rounded-md px-3.5 py-1.5 transition-all hover:text-slate-900"
+                }
+              >
+                Intermediate ({intermediate.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("advanced")}
+                className={
+                  activeTab === "advanced"
+                    ? "rounded-md bg-white px-3.5 py-1.5 font-bold text-blue-900 shadow-xs transition-all"
+                    : "rounded-md px-3.5 py-1.5 transition-all hover:text-slate-900"
+                }
+              >
+                Advanced ({advanced.length})
+              </button>
+            </div>
+          </div>
+        ) : null}
+
+        {/* 1. Curriculum View (Clean Editorial Rows) */}
+        {view === "theory" ? (
+          <div className="divide-y divide-slate-200/80">
+            {activeLessons.map((lesson, idx) => {
+              const numStr = String(idx + 1).padStart(2, "0");
+              return (
+                <Link
+                  key={lesson.href}
+                  href={lesson.href}
+                  className="group flex items-center justify-between py-4 px-3 sm:px-4 transition-all hover:bg-slate-100/60 rounded-lg hover:pl-5"
+                >
+                  <div className="flex items-baseline gap-4 min-w-0 flex-1">
+                    <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
+                      {numStr}
+                    </span>
+                    <span className="text-base sm:text-lg font-medium text-slate-800 group-hover:text-blue-900 transition-colors">
+                      {lesson.title}
+                    </span>
+                  </div>
+                  <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-blue-600 shrink-0 ml-4">
+                    arrow_forward
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {/* 2. Video Lectures View (Clean Editorial Rows, No Dropdowns or Cluttered Cards) */}
+        {showLecturesGallery ? (
+          <div className="space-y-4">
+            <div className="divide-y divide-slate-200/80">
+              {activeLessons.map((lesson, idx) => {
+                const numStr = String(idx + 1).padStart(2, "0");
+                const videoKey = lesson.href.replace(/^\/ai-ml\/python\//, "");
+                const videoEntry = videos?.videos[videoKey];
+                const hasVideo = Boolean(videoEntry?.youtubeId);
+
+                return (
+                  <Link
+                    key={lesson.href}
+                    href={`${lesson.href}?mode=video`}
+                    className="group flex items-center justify-between py-4 px-3 sm:px-4 transition-all hover:bg-slate-100/60 rounded-lg hover:pl-5"
+                  >
+                    <div className="flex items-baseline gap-4 min-w-0 flex-1">
+                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
+                        {numStr}
+                      </span>
+                      <span className="text-base sm:text-lg font-medium text-slate-800 group-hover:text-blue-900 transition-colors">
+                        {lesson.title}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0 ml-4">
+                      {hasVideo ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                          <span className="material-symbols-outlined text-[15px]">play_circle</span>
+                          <span>Watch Video</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">
+                          <span className="material-symbols-outlined text-[14px]">smart_display</span>
+                          <span>Video Mode</span>
+                        </span>
+                      )}
+                      <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-blue-600">
+                        arrow_forward
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {videos?.channelUrl ? (
+              <div className="pt-4 border-t border-slate-200 text-center">
+                <a
+                  href={videos.channelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+                >
+                  <span className="material-symbols-outlined text-base">smart_display</span>
+                  <span>View All Lectures on FirstPrinciplesAI YouTube Channel</span>
+                  <span className="material-symbols-outlined text-sm">open_in_new</span>
+                </a>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {/* 3. Course Resources View (Clean Editorial Rows) */}
+        {showExtras ? (
+          <div className="divide-y divide-slate-200/80">
+            {(extras?.items ?? []).length > 0 ? (
+              (extras?.items ?? []).map((item, idx) => {
+                const numStr = String(idx + 1).padStart(2, "0");
+                const available = item.status === "available" && Boolean(item.href);
+                return (
+                  <a
+                    key={item.href || idx}
+                    href={item.href || "#"}
+                    target={item.href?.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="group flex items-center justify-between py-4 px-3 sm:px-4 transition-all hover:bg-slate-100/60 rounded-lg hover:pl-5"
+                  >
+                    <div className="flex items-baseline gap-4 min-w-0 flex-1">
+                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
+                        {numStr}
+                      </span>
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-base sm:text-lg font-medium text-slate-800 group-hover:text-blue-900 transition-colors">
+                            {item.title}
+                          </span>
+                          {item.badge ? (
+                            <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                              {item.badge}
+                            </span>
+                          ) : null}
+                          {!available ? (
+                            <span className="rounded bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
+                              Coming soon
+                            </span>
+                          ) : null}
+                        </div>
+                        {item.description ? (
+                          <p className="text-xs text-slate-500 line-clamp-1">{item.description}</p>
+                        ) : null}
+                      </div>
+                    </div>
+                    <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-blue-600 shrink-0 ml-4">
+                      arrow_forward
+                    </span>
+                  </a>
+                );
+              })
+            ) : (
+              <div className="py-12 text-center text-sm text-slate-500">
+                No extra resources published for this level yet.
+              </div>
+            )}
+          </div>
+        ) : null}
+
+        {/* 4. Continuous Syllabus View (Unbroken Roadmap Flow Across All Tiers) */}
+        {showSyllabus ? (
+          <CourseSyllabusView
+            title="Continuous Learning Syllabus & Roadmap"
+            description="An unbroken learning path from foundational syntax through OOP architecture and advanced ML production systems."
+            tracks={syllabusTracks}
+            continuous={true}
+          />
+        ) : null}
+      </div>
+    </div>
+  );
+}
