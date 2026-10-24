@@ -1058,9 +1058,6 @@ export default function Home() {
         <section className="bg-[#f7f9fb] pt-8 pb-16 sm:pt-12 sm:pb-24 px-6">
           <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white py-16 sm:py-20 px-6 sm:px-12 text-center shadow-2xl shadow-slate-900/15 relative overflow-hidden">
             <div className="mx-auto max-w-3xl space-y-6 relative z-10">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#00D2B4]">
-                // START YOUR JOURNEY TODAY
-              </span>
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase leading-tight">
                 Build Real Intelligence.
                 <br />
@@ -1068,8 +1065,8 @@ export default function Home() {
               </h2>
               <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto font-sans leading-relaxed">
                 Join thousands of students, engineers, and researchers exploring
-                the mathematics, systems, and algorithms shaping modern artificial
-                intelligence.
+                the mathematics, systems, and algorithms shaping modern
+                artificial intelligence.
               </p>
               <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
                 <Link
