@@ -576,10 +576,10 @@ export default function LessonDiscussion({
       : "text-slate-500";
 
   const countBadgeBg = isMidnight
-    ? "bg-blue-950 text-blue-300 border border-blue-800/60"
+    ? "bg-slate-800 text-slate-200 border border-slate-700"
     : isSepia
       ? "bg-[#eedcb4] text-amber-900 border border-[#deb887]/60"
-      : "bg-blue-100/80 text-blue-800";
+      : "bg-slate-100 text-[#0F172A] border border-slate-200";
 
   const sortBarBg = isMidnight
     ? "bg-[#161f33]"
@@ -591,7 +591,7 @@ export default function LessonDiscussion({
     ? "bg-[#243048] text-white shadow-2xs font-bold"
     : isSepia
       ? "bg-[#fbf7ee] text-amber-900 shadow-2xs font-bold"
-      : "bg-white text-blue-700 shadow-2xs font-bold";
+      : "bg-[#0F172A] text-white shadow-2xs font-bold";
 
   const sortInactiveBtn = isMidnight
     ? "text-slate-400 hover:text-slate-200"
@@ -600,10 +600,10 @@ export default function LessonDiscussion({
       : "text-slate-600 hover:text-slate-900";
 
   const inputBg = isMidnight
-    ? "border-[#1e293b] bg-[#111827] text-slate-100 placeholder:text-slate-500 focus:border-blue-500 focus:bg-[#161f33]"
+    ? "border-[#1e293b] bg-[#111827] text-slate-100 placeholder:text-slate-500 focus:border-[#00D2B4] focus:bg-[#161f33]"
     : isSepia
       ? "border-[#e5d8be] bg-[#fbf7ee] text-[#292524] placeholder:text-[#a8a29e] focus:border-amber-600 focus:bg-[#fffdf9]"
-      : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white";
+      : "border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-[#0F172A] focus:bg-white";
 
   const commentCardBg = isMidnight
     ? "border-[#1e293b] bg-[#111827]/80 text-slate-200"
@@ -643,10 +643,10 @@ export default function LessonDiscussion({
 
   const tabConfig = TAB_BADGE_CONFIG[activeTab] ?? TAB_BADGE_CONFIG.theory;
   const tabBadgeStyle = isMidnight
-    ? "bg-slate-800/90 text-blue-300 border-slate-700"
+    ? "bg-slate-800/90 text-slate-200 border-slate-700"
     : isSepia
       ? "bg-[#eedcb4] text-amber-950 border-[#deb887]/70"
-      : "bg-blue-50 text-blue-700 border-blue-200/80";
+      : "bg-slate-100 text-slate-800 border-slate-200";
 
   return (
     <section
@@ -672,10 +672,10 @@ export default function LessonDiscussion({
           <div
             className={`inline-flex h-9 w-9 items-center justify-center rounded-xl shrink-0 transition-transform group-hover:scale-105 ${
               isMidnight
-                ? "bg-blue-950/80 text-blue-400"
+                ? "bg-slate-800 text-[#00D2B4]"
                 : isSepia
                   ? "bg-[#ecdcb8] text-amber-900"
-                  : "bg-blue-50 text-blue-600"
+                  : "bg-slate-100 text-[#00D2B4]"
             }`}
           >
             <span className="material-symbols-outlined text-[20px]">forum</span>
@@ -795,10 +795,10 @@ export default function LessonDiscussion({
             className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all shadow-2xs cursor-pointer ${
               isSepia
                 ? "bg-amber-800 hover:bg-amber-900 text-white disabled:opacity-40"
-                : "bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-40"
+                : "bg-[#0F172A] hover:bg-[#1E293B] text-white disabled:opacity-40 border border-[#0F172A]"
             }`}
           >
-            <span className="material-symbols-outlined text-[15px]">send</span>
+            <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">send</span>
             <span>Post Comment</span>
           </button>
         </div>
@@ -835,10 +835,10 @@ export default function LessonDiscussion({
                           <span
                             className={`inline-flex items-center rounded px-1.5 py-0.2 text-[9px] font-bold uppercase tracking-wider ${
                               isMidnight
-                                ? "bg-blue-950 text-blue-300 border border-blue-850"
+                                ? "bg-slate-800 text-slate-300 border border-slate-700"
                                 : isSepia
                                   ? "bg-[#eedcb4] text-amber-900 border border-[#deb887]/60"
-                                  : "bg-blue-50 text-blue-700 border border-blue-200/50"
+                                  : "bg-slate-100 text-slate-700 border border-slate-200"
                             }`}
                           >
                             {comment.role}
@@ -896,10 +896,10 @@ export default function LessonDiscussion({
                       setReplyText("");
                     }}
                     className={`inline-flex items-center gap-1 text-[11px] font-semibold hover:underline cursor-pointer ${
-                      isSepia ? "text-amber-800" : "text-blue-600 dark:text-blue-400"
+                      isSepia ? "text-amber-800" : "text-slate-700 hover:text-[#0F172A]"
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[14px]">
+                    <span className="material-symbols-outlined text-[14px] text-[#00D2B4]">
                       reply
                     </span>
                     <span>{isReplying ? "Cancel Reply" : "Reply"}</span>
@@ -939,7 +939,7 @@ export default function LessonDiscussion({
                         className={`rounded-lg px-3 py-2 text-xs font-bold transition-all cursor-pointer shrink-0 ${
                           isSepia
                             ? "bg-amber-800 hover:bg-amber-900 text-white disabled:opacity-40"
-                            : "bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-40"
+                            : "bg-[#0F172A] hover:bg-[#1E293B] text-white disabled:opacity-40 border border-[#0F172A]"
                         }`}
                       >
                         Reply

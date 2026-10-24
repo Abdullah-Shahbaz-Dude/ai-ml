@@ -116,13 +116,13 @@ export default function PythonClient({
         <div className="space-y-3 pb-6 border-b border-slate-200">
           <Link
             href="/ai-ml"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0F172A] transition-colors"
           >
             <span className="material-symbols-outlined text-base">arrow_back</span>
             <span>All AI/ML Courses</span>
           </Link>
 
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
             Python for AI & Machine Learning
           </h1>
 
@@ -142,7 +142,7 @@ export default function PythonClient({
           <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-blue-600 text-[18px]">
+                <span className="material-symbols-outlined text-[#00D2B4] text-[18px]">
                   school
                 </span>
                 <span className="font-bold text-slate-800">
@@ -153,13 +153,13 @@ export default function PythonClient({
                   {totalCompleted} of {totalLessons} Lessons Completed
                 </span>
               </div>
-              <span className="font-bold font-mono text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200/60">
+              <span className="font-bold font-mono text-[#0F172A] bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200">
                 {overallPercent}%
               </span>
             </div>
             <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-500 ease-out"
+                className="h-full bg-gradient-to-r from-[#0F172A] via-[#00D2B4] to-[#00D2B4] transition-all duration-500 ease-out"
                 style={{ width: `${overallPercent}%` }}
               />
             </div>
@@ -172,44 +172,44 @@ export default function PythonClient({
             href={baseHref}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
               view === "theory"
-                ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-transparent"
+                : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-100"
             }`}
           >
-            <span className="material-symbols-outlined text-base text-blue-600">format_list_bulleted</span>
+            <span className={`material-symbols-outlined text-base ${view === "theory" ? "text-[#00D2B4]" : "text-slate-500"}`}>format_list_bulleted</span>
             <span>Curriculum</span>
           </Link>
           <Link
             href={`${baseHref}?view=lectures`}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
               showLecturesGallery
-                ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-transparent"
+                : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-100"
             }`}
           >
-            <span className="material-symbols-outlined text-base text-blue-600">smart_display</span>
+            <span className={`material-symbols-outlined text-base ${showLecturesGallery ? "text-[#00D2B4]" : "text-slate-500"}`}>smart_display</span>
             <span>Video Lectures</span>
           </Link>
           <Link
             href={`${baseHref}?view=resources`}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
               showExtras
-                ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-transparent"
+                : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-100"
             }`}
           >
-            <span className="material-symbols-outlined text-base text-blue-600">folder_open</span>
+            <span className={`material-symbols-outlined text-base ${showExtras ? "text-[#00D2B4]" : "text-slate-500"}`}>folder_open</span>
             <span>Course Resources</span>
           </Link>
           <Link
             href={`${baseHref}?view=syllabus`}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
               showSyllabus
-                ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-transparent"
+                : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-100"
             }`}
           >
-            <span className="material-symbols-outlined text-base text-blue-600">route</span>
+            <span className={`material-symbols-outlined text-base ${showSyllabus ? "text-[#00D2B4]" : "text-slate-500"}`}>route</span>
             <span>Continuous Syllabus</span>
           </Link>
         </div>
@@ -246,8 +246,8 @@ export default function PythonClient({
                 onClick={() => setActiveTab("basic")}
                 className={
                   activeTab === "basic"
-                    ? "rounded-md bg-white px-3.5 py-1.5 font-bold text-blue-900 shadow-xs transition-all"
-                    : "rounded-md px-3.5 py-1.5 transition-all hover:text-slate-900"
+                    ? "rounded-md bg-[#0F172A] px-3.5 py-1.5 font-bold text-white shadow-xs transition-all"
+                    : "rounded-md px-3.5 py-1.5 transition-all text-slate-600 hover:text-[#0F172A]"
                 }
               >
                 Basic ({basic.length})
@@ -257,8 +257,8 @@ export default function PythonClient({
                 onClick={() => setActiveTab("intermediate")}
                 className={
                   activeTab === "intermediate"
-                    ? "rounded-md bg-white px-3.5 py-1.5 font-bold text-blue-900 shadow-xs transition-all"
-                    : "rounded-md px-3.5 py-1.5 transition-all hover:text-slate-900"
+                    ? "rounded-md bg-[#0F172A] px-3.5 py-1.5 font-bold text-white shadow-xs transition-all"
+                    : "rounded-md px-3.5 py-1.5 transition-all text-slate-600 hover:text-[#0F172A]"
                 }
               >
                 Intermediate ({intermediate.length})
@@ -268,8 +268,8 @@ export default function PythonClient({
                 onClick={() => setActiveTab("advanced")}
                 className={
                   activeTab === "advanced"
-                    ? "rounded-md bg-white px-3.5 py-1.5 font-bold text-blue-900 shadow-xs transition-all"
-                    : "rounded-md px-3.5 py-1.5 transition-all hover:text-slate-900"
+                    ? "rounded-md bg-[#0F172A] px-3.5 py-1.5 font-bold text-white shadow-xs transition-all"
+                    : "rounded-md px-3.5 py-1.5 transition-all text-slate-600 hover:text-[#0F172A]"
                 }
               >
                 Advanced ({advanced.length})
@@ -301,7 +301,7 @@ export default function PythonClient({
                         check_circle
                       </span>
                     ) : (
-                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
+                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-[#0F172A] transition-colors shrink-0">
                         {numStr}
                       </span>
                     )}
@@ -309,7 +309,7 @@ export default function PythonClient({
                       className={`text-base sm:text-lg transition-colors ${
                         isDone
                           ? "font-medium text-slate-800 group-hover:text-emerald-950"
-                          : "font-medium text-slate-800 group-hover:text-blue-900"
+                          : "font-medium text-slate-800 group-hover:text-[#0F172A]"
                       }`}
                     >
                       {lesson.title}
@@ -324,7 +324,7 @@ export default function PythonClient({
                         <span>Completed</span>
                       </span>
                     ) : null}
-                    <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-blue-600">
+                    <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-[#0F172A]">
                       arrow_forward
                     </span>
                   </div>
@@ -351,17 +351,17 @@ export default function PythonClient({
                     className="group flex items-center justify-between py-4 px-3 sm:px-4 transition-all hover:bg-slate-100/60 rounded-lg hover:pl-5"
                   >
                     <div className="flex items-baseline gap-4 min-w-0 flex-1">
-                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
+                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-[#0F172A] transition-colors shrink-0">
                         {numStr}
                       </span>
-                      <span className="text-base sm:text-lg font-medium text-slate-800 group-hover:text-blue-900 transition-colors">
+                      <span className="text-base sm:text-lg font-medium text-slate-800 group-hover:text-[#0F172A] transition-colors">
                         {lesson.title}
                       </span>
                     </div>
                     <div className="flex items-center gap-3 shrink-0 ml-4">
                       {hasVideo ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                          <span className="material-symbols-outlined text-[15px]">play_circle</span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-colors">
+                          <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">play_circle</span>
                           <span>Watch Video</span>
                         </span>
                       ) : (
@@ -370,7 +370,7 @@ export default function PythonClient({
                           <span>Video Mode</span>
                         </span>
                       )}
-                      <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-blue-600">
+                      <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-[#0F172A]">
                         arrow_forward
                       </span>
                     </div>
@@ -385,9 +385,9 @@ export default function PythonClient({
                   href={videos.channelUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-[#0F172A] hover:underline"
                 >
-                  <span className="material-symbols-outlined text-base">smart_display</span>
+                  <span className="material-symbols-outlined text-base text-[#00D2B4]">smart_display</span>
                   <span>View All Lectures on FirstPrinciplesAI YouTube Channel</span>
                   <span className="material-symbols-outlined text-sm">open_in_new</span>
                 </a>
@@ -412,12 +412,12 @@ export default function PythonClient({
                     className="group flex items-center justify-between py-4 px-3 sm:px-4 transition-all hover:bg-slate-100/60 rounded-lg hover:pl-5"
                   >
                     <div className="flex items-baseline gap-4 min-w-0 flex-1">
-                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
+                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-[#0F172A] transition-colors shrink-0">
                         {numStr}
                       </span>
                       <div className="space-y-0.5 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="text-base sm:text-lg font-medium text-slate-800 group-hover:text-blue-900 transition-colors">
+                          <span className="text-base sm:text-lg font-medium text-slate-800 group-hover:text-[#0F172A] transition-colors">
                             {item.title}
                           </span>
                           {item.badge ? (
@@ -436,7 +436,7 @@ export default function PythonClient({
                         ) : null}
                       </div>
                     </div>
-                    <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-blue-600 shrink-0 ml-4">
+                    <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-[#0F172A] shrink-0 ml-4">
                       arrow_forward
                     </span>
                   </a>

@@ -121,7 +121,7 @@ export default function LessonTabExamplesView({
   return (
     <div className="space-y-8">
       <header id="examples-header" className="relative border-b border-slate-200/80 pb-6 mb-6 scroll-mt-24">
-        <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
+        <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
           {lessonTitle}
         </h1>
         <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
@@ -150,9 +150,9 @@ export default function LessonTabExamplesView({
                 window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
               }
             }}
-            className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+            className="byline-comments inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F172A] hover:underline transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[15px]">forum</span>
+            <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">forum</span>
             <span>Examples Discussion</span>
           </a>
         </div>
@@ -170,11 +170,11 @@ export default function LessonTabExamplesView({
                 onClick={() => goToExample(idx)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                   isCurrent
-                    ? "bg-blue-600 text-white shadow-2xs font-bold"
+                    ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-[#0F172A]"
                     : "bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/60"
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">
+                <span className={`material-symbols-outlined text-[14px] ${isCurrent ? "text-[#00D2B4]" : ""}`}>
                   {isCurrent ? "play_circle" : "code"}
                 </span>
                 <span>Example 0{idx + 1}</span>
@@ -217,14 +217,14 @@ export default function LessonTabExamplesView({
       >
         <div className="border-b border-slate-100 bg-slate-50/70 p-5 sm:p-6">
           <div className="flex items-center justify-between gap-4">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Example 0{activeIndex + 1} of {examples.length}
             </span>
             <span className="text-xs text-slate-400 font-mono">
               example_{activeIndex + 1}.py
             </span>
           </div>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          <h2 className="font-sans text-xl sm:text-2xl font-bold text-[#0F172A] mt-1">
             {currentExample.title}
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
@@ -249,10 +249,10 @@ export default function LessonTabExamplesView({
                       );
                     }
                   }}
-                  className="inline-flex items-center gap-1 rounded bg-blue-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-blue-700 transition-colors shadow-2xs cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded bg-[#0F172A] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#1E293B] transition-colors shadow-2xs cursor-pointer"
                   title="Run this example directly in the in-page Lab tab"
                 >
-                  <span className="material-symbols-outlined text-[13px]">play_arrow</span>
+                  <span className="material-symbols-outlined text-[13px] text-[#00D2B4]">play_arrow</span>
                   <span>Run in Lab</span>
                 </button>
                 <button
@@ -281,12 +281,12 @@ export default function LessonTabExamplesView({
           </div>
 
           {/* Key Takeaway */}
-          <div className="flex items-start gap-2.5 rounded-lg bg-indigo-50/60 border border-indigo-100 p-3.5 text-xs text-indigo-950">
-            <span className="material-symbols-outlined text-[18px] text-indigo-700 mt-0.5 shrink-0">
+          <div className="flex items-start gap-2.5 rounded-lg bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-800">
+            <span className="material-symbols-outlined text-[18px] text-[#00D2B4] mt-0.5 shrink-0">
               tips_and_updates
             </span>
             <div>
-              <span className="font-bold">Key Takeaway: </span>
+              <span className="font-bold text-[#0F172A]">Key Takeaway: </span>
               {currentExample.keyTakeaway}
             </div>
           </div>
@@ -312,10 +312,10 @@ export default function LessonTabExamplesView({
             type="button"
             disabled={!hasNext}
             onClick={() => goToExample(activeIndex + 1)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <span>Next Example</span>
-            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">arrow_forward</span>
           </button>
         </div>
       </div>

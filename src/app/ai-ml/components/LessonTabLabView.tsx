@@ -95,7 +95,7 @@ print(f"Even Numbers: {evens}")
       <header id="lab-header" className="relative border-b border-slate-200/80 pb-6 mb-8 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
+            <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
               {lessonTitle}
             </h1>
             <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
@@ -111,8 +111,8 @@ print(f"Even Numbers: {evens}")
                 <>
                   <span className="byline-sep text-slate-300">•</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[15px] text-slate-400">bookmark</span>
-                    <span>{unitInfo}</span>
+                <span className="material-symbols-outlined text-[15px] text-slate-400">bookmark</span>
+                <span>{unitInfo}</span>
                   </span>
                 </>
               ) : null}
@@ -124,9 +124,9 @@ print(f"Even Numbers: {evens}")
                     window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
                   }
                 }}
-                className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+                className="byline-comments inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F172A] hover:underline transition-colors cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[15px]">forum</span>
+                <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">forum</span>
                 <span>Lab Discussion</span>
               </a>
             </div>
@@ -135,16 +135,16 @@ print(f"Even Numbers: {evens}")
           <div id="lab-resources" className="flex items-center gap-2 shrink-0 scroll-mt-24">
             <Link
               href="/ai-lab"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#0F172A] transition-all shadow-2xs"
             >
-              <span className="material-symbols-outlined text-[15px] text-blue-600">hub</span>
+              <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">hub</span>
               <span>AI Lab Studios (33+)</span>
             </Link>
             <Link
               href="/practice"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs"
             >
-              <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+              <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">open_in_new</span>
               <span>Full Monaco IDE</span>
             </Link>
           </div>
@@ -156,7 +156,7 @@ print(f"Even Numbers: {evens}")
         {/* Editor Toolbar */}
         <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
           <div className="flex items-center gap-2 font-mono text-xs text-slate-600 font-medium">
-            <span className="material-symbols-outlined text-[16px] text-blue-600">code</span>
+            <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">code</span>
             <span>scratchpad.py</span>
           </div>
 
@@ -164,7 +164,7 @@ print(f"Even Numbers: {evens}")
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 transition-all"
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 transition-all cursor-pointer"
             >
               <span className="material-symbols-outlined text-[14px]">refresh</span>
               <span>Reset</span>
@@ -173,9 +173,9 @@ print(f"Even Numbers: {evens}")
               type="button"
               onClick={handleRun}
               disabled={isRunning}
-              className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3.5 py-1 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-2xs disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] px-3.5 py-1 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs disabled:opacity-50 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[14px]">
+              <span className="material-symbols-outlined text-[14px] text-[#00D2B4]">
                 {isRunning ? "hourglass_empty" : "play_arrow"}
               </span>
               <span>{isRunning ? "Executing..." : "Run Python"}</span>

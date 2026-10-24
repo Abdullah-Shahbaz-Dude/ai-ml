@@ -186,7 +186,7 @@ export default function LessonTabExerciseView({
   return (
     <div className="space-y-8">
       <header id="exercises-header" className="relative border-b border-slate-200/80 pb-6 mb-6 scroll-mt-24">
-        <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
+        <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
           {lessonTitle}
         </h1>
         <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
@@ -215,9 +215,9 @@ export default function LessonTabExerciseView({
                 window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
               }
             }}
-            className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+            className="byline-comments inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F172A] hover:underline transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[15px]">forum</span>
+            <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">forum</span>
             <span>Exercises Discussion</span>
           </a>
         </div>
@@ -235,7 +235,7 @@ export default function LessonTabExerciseView({
                 onClick={() => goToItem(idx)}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                   isCurrent
-                    ? "bg-emerald-600 text-white shadow-2xs font-bold"
+                    ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-[#0F172A]"
                     : it.isCompleted
                     ? "bg-emerald-50 text-emerald-800 border border-emerald-200/80 hover:bg-emerald-100"
                     : "bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/60"
@@ -246,7 +246,7 @@ export default function LessonTabExerciseView({
                     check_circle
                   </span>
                 ) : (
-                  <span className="material-symbols-outlined text-[14px]">
+                  <span className={`material-symbols-outlined text-[14px] ${isCurrent ? "text-[#00D2B4]" : ""}`}>
                     {it.type === "mcq" ? "quiz" : it.type === "conceptual" ? "lightbulb" : "code"}
                   </span>
                 )}
@@ -303,7 +303,7 @@ export default function LessonTabExerciseView({
                     {current.label}
                   </span>
                 </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+                <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#0F172A]">
                   {mcq.title}
                 </h3>
                 <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
@@ -351,7 +351,7 @@ export default function LessonTabExerciseView({
 
                 {isAnswered ? (
                   <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <span className="font-bold text-slate-900">Explanation: </span>
+                    <span className="font-bold text-[#0F172A]">Explanation: </span>
                     {mcq.explanation}
                   </div>
                 ) : null}
@@ -369,14 +369,14 @@ export default function LessonTabExerciseView({
             <div>
               <div className="border-b border-slate-100 bg-slate-50/70 p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-4 mb-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     {current.tag} • Item {activeIndex + 1} of {allItems.length}
                   </span>
                   <span className="text-xs font-semibold text-slate-400 font-mono">
                     {current.label}
                   </span>
                 </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+                <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#0F172A]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
@@ -392,9 +392,9 @@ export default function LessonTabExerciseView({
                   <button
                     type="button"
                     onClick={() => toggleSolution(item.id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-all shadow-2xs"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 hover:text-[#0F172A] transition-all shadow-2xs cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[16px]">
+                    <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">
                       {isRevealed ? "visibility_off" : "visibility"}
                     </span>
                     <span>{isRevealed ? "Hide Rubric & Answer" : "Reveal Answer & Rubric"}</span>
@@ -402,8 +402,8 @@ export default function LessonTabExerciseView({
                 </div>
 
                 {isRevealed ? (
-                  <div className="rounded-xl border border-blue-200/80 bg-blue-50/40 p-5 text-xs sm:text-sm leading-relaxed text-slate-800 space-y-2">
-                    <span className="font-bold text-blue-950 block text-xs uppercase tracking-wider">
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 text-xs sm:text-sm leading-relaxed text-slate-800 space-y-2">
+                    <span className="font-bold text-[#0F172A] block text-xs uppercase tracking-wider">
                       Model Answer & Evaluation Rubric:
                     </span>
                     <p>{item.modelAnswer}</p>
@@ -422,18 +422,18 @@ export default function LessonTabExerciseView({
             <div>
               <div className="border-b border-slate-100 bg-slate-50/70 p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-4 mb-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                     {current.tag} • Item {activeIndex + 1} of {allItems.length}
                   </span>
                   <Link
                     href="/practice"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1 text-xs font-bold text-white shadow-2xs hover:bg-blue-700 transition-all"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-3.5 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-[#1E293B] transition-all"
                   >
                     <span>Open in Full IDE</span>
-                    <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                    <span className="material-symbols-outlined text-[14px] text-[#00D2B4]">open_in_new</span>
                   </Link>
                 </div>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+                <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#0F172A]">
                   {challenge.title}
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
@@ -470,10 +470,10 @@ export default function LessonTabExerciseView({
             type="button"
             disabled={!hasNext}
             onClick={() => goToItem(activeIndex + 1)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
           >
             <span>Next Item</span>
-            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+            <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">arrow_forward</span>
           </button>
         </div>
       </div>

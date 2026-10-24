@@ -135,7 +135,7 @@ export default function LessonTabQuizView({
       <header id="quiz-header" className="relative border-b border-slate-200/80 pb-6 mb-6 scroll-mt-24">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
+            <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
               {lessonTitle}
             </h1>
             <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
@@ -164,9 +164,9 @@ export default function LessonTabQuizView({
                     window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
                   }
                 }}
-                className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+                className="byline-comments inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F172A] hover:underline transition-colors cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[15px]">forum</span>
+                <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">forum</span>
                 <span>Quiz Discussion</span>
               </a>
             </div>
@@ -174,18 +174,18 @@ export default function LessonTabQuizView({
 
           {submitted ? (
             <div className="flex items-center gap-3 shrink-0">
-              <div className="rounded-xl border border-blue-200 bg-blue-50/80 px-3.5 py-1.5 text-center">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 block">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-center">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                   Score
                 </span>
-                <span className="text-sm font-bold text-blue-950">
+                <span className="text-sm font-bold text-[#0F172A]">
                   {score} / {questions.length}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all shadow-2xs"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all shadow-2xs cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[14px]">refresh</span>
                 <span>Reset</span>
@@ -208,13 +208,13 @@ export default function LessonTabQuizView({
                 onClick={() => goToItem(idx)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                   isCurrent
-                    ? "bg-purple-600 text-white shadow-2xs font-bold"
+                    ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-[#0F172A]"
                     : isAnswered
-                    ? "bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100"
+                    ? "bg-emerald-50 text-emerald-800 border border-emerald-200/80 hover:bg-emerald-100"
                     : "bg-slate-50 text-slate-700 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/60"
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">
+                <span className={`material-symbols-outlined text-[14px] ${isCurrent ? "text-[#00D2B4]" : isAnswered ? "text-emerald-600 font-bold" : ""}`}>
                   {isAnswered ? "check_circle" : "quiz"}
                 </span>
                 <span>Question 0{idx + 1}</span>
@@ -275,14 +275,14 @@ export default function LessonTabQuizView({
         >
           <div className="border-b border-slate-100 bg-slate-50/70 p-5 sm:p-6">
             <div className="flex items-center justify-between gap-4 mb-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-purple-700">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 Question 0{activeIndex + 1} of {questions.length}
               </span>
               <span className="text-xs font-semibold text-slate-400 font-mono">
                 {currentQuestion.id.toUpperCase()}
               </span>
             </div>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-slate-900">
+            <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#0F172A]">
               {currentQuestion.title}
             </h3>
             <p className="mt-2 text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
@@ -307,7 +307,7 @@ export default function LessonTabQuizView({
                   style = "border-slate-100 bg-white text-slate-400 opacity-60";
                 }
               } else if (isSelected) {
-                style = "border-purple-600 bg-purple-50/80 text-purple-950 font-semibold shadow-2xs";
+                style = "border-[#0F172A] bg-slate-100/90 text-[#0F172A] font-semibold shadow-2xs";
               }
 
               return (
@@ -335,7 +335,7 @@ export default function LessonTabQuizView({
 
             {submitted ? (
               <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200/80 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                <span className="font-bold text-slate-900">Explanation: </span>
+                <span className="font-bold text-[#0F172A]">Explanation: </span>
                 {currentQuestion.explanation}
               </div>
             ) : null}
@@ -347,7 +347,7 @@ export default function LessonTabQuizView({
               type="button"
               disabled={!hasPrev}
               onClick={() => goToItem(activeIndex - 1)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition-all shadow-2xs disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
             >
               <span className="material-symbols-outlined text-[16px]">arrow_back</span>
               <span>Previous Question</span>
@@ -357,29 +357,29 @@ export default function LessonTabQuizView({
               <button
                 type="button"
                 onClick={() => goToItem(activeIndex + 1)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-700 transition-all shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs cursor-pointer"
               >
                 <span>Next Question</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">arrow_forward</span>
               </button>
             ) : !submitted ? (
               <button
                 type="button"
                 disabled={!allAnswered}
                 onClick={handleSubmit}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-2 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <span>Submit Quiz</span>
-                <span className="material-symbols-outlined text-[16px]">check</span>
+                <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">check</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => goToItem(questions.length)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs cursor-pointer"
               >
                 <span>View Scorecard</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">arrow_forward</span>
               </button>
             )}
           </div>
@@ -387,14 +387,14 @@ export default function LessonTabQuizView({
       ) : (
         /* Scorecard Screen */
         <div id="quiz-actions" className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xs space-y-6 text-center">
-          <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-blue-600 mb-2">
+          <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-[#00D2B4] mb-2">
             <span className="material-symbols-outlined text-3xl">
               {score === questions.length ? "emoji_events" : "verified"}
             </span>
           </div>
 
           <div>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+            <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#0F172A]">
               {submitted ? "Quiz Completed!" : "Ready to Submit?"}
             </h3>
             <p className="mt-2 text-sm text-slate-600 max-w-md mx-auto">
@@ -407,11 +407,11 @@ export default function LessonTabQuizView({
           </div>
 
           {submitted ? (
-            <div className="max-w-xs mx-auto rounded-xl border border-blue-200 bg-blue-50/80 p-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-700 block">
+            <div className="max-w-xs mx-auto rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block">
                 Final Grade
               </span>
-              <span className="text-3xl font-bold text-blue-950 mt-1 block">
+              <span className="text-3xl font-bold text-[#0F172A] mt-1 block">
                 {Math.round((score / questions.length) * 100)}%
               </span>
               <span className="text-xs text-slate-600 mt-1 block">
@@ -424,7 +424,7 @@ export default function LessonTabQuizView({
             <button
               type="button"
               onClick={() => goToItem(0)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all shadow-2xs"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-all shadow-2xs cursor-pointer"
             >
               <span className="material-symbols-outlined text-[16px]">arrow_back</span>
               <span>Review Questions</span>
@@ -435,16 +435,16 @@ export default function LessonTabQuizView({
                 type="button"
                 disabled={!allAnswered}
                 onClick={handleSubmit}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-6 py-2 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
                 <span>Submit & View Results</span>
-                <span className="material-symbols-outlined text-[16px]">check</span>
+                <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">check</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-2xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-5 py-2 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-2xs cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[16px]">refresh</span>
                 <span>Retake Quiz</span>

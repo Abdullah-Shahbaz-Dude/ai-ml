@@ -124,9 +124,9 @@ export default function CodeBlock({ code, language, title }: Props) {
                 }
               }}
               title="Transfer snippet directly into interactive Lab tab"
-              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-blue-200 bg-blue-50/90 px-2 py-1 font-mono text-[11px] font-semibold text-blue-700 hover:bg-blue-100 hover:border-blue-300 transition-all shadow-2xs cursor-pointer"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-[11px] font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0F172A] transition-all shadow-2xs cursor-pointer"
             >
-              <span className="material-symbols-outlined !text-[13px] leading-none text-blue-600">
+              <span className="material-symbols-outlined !text-[13px] leading-none text-[#00D2B4]">
                 play_arrow
               </span>
               <span>Run in Lab</span>

@@ -7,7 +7,7 @@ import { useState, useRef, useEffect } from "react";
 import logo from "./logo.png";
 
 const NAV_LINKS = [
-  { href: "/ai-ml/python", label: "AI & ML" },
+  { href: "/ai-ml", label: "AI & ML" },
   { href: "/academy", label: "STEM Academy" },
   { href: "/ai-lab", label: "33+ Labs", isLab: true },
   { href: "/practice", label: "Practice Arena" },
@@ -15,6 +15,51 @@ const NAV_LINKS = [
   { href: "/blog", label: "Blog" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
+];
+
+const AIML_DROPDOWN_TRACKS = [
+  {
+    title: "Python Programming",
+    desc: "Syntax, OOP, Pyodide runtime",
+    href: "/python",
+    icon: "terminal",
+    units: "32 Units",
+  },
+  {
+    title: "Mathematics for AI",
+    desc: "Linear algebra, SVD & calculus",
+    href: "/ai-ml/math-for-ai",
+    icon: "calculate",
+    units: "28 Units",
+  },
+  {
+    title: "Machine Learning",
+    desc: "Classical models & regularization",
+    href: "/ai-ml/machine-learning",
+    icon: "psychology",
+    units: "36 Units",
+  },
+  {
+    title: "Deep Learning",
+    desc: "Neural nets, CNNs & transformers",
+    href: "/ai-ml/deep-learning",
+    icon: "hub",
+    units: "42 Units",
+  },
+  {
+    title: "Generative AI & LLMs",
+    desc: "RAG, embeddings & agentic tools",
+    href: "/ai-ml/generative-ai-llms",
+    icon: "auto_awesome",
+    units: "25 Units",
+  },
+  {
+    title: "AI Engineering & MLOps",
+    desc: "Inference, quantization & scale",
+    href: "/ai-ml/ai-engineering",
+    icon: "manufacturing",
+    units: "20 Units",
+  },
 ];
 
 // Comprehensive search data - all content across the website
@@ -643,6 +688,16 @@ export default function Header() {
   const [searchQuery, setSearchQuery] = useState("");
   const searchRef = useRef<HTMLDivElement>(null);
 
+  const [aimlDropdownOpen, setAimlDropdownOpen] = useState(false);
+  const [mobileAimlExpanded, setMobileAimlExpanded] = useState(false);
+  const aimlTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (aimlTimeoutRef.current) clearTimeout(aimlTimeoutRef.current);
+    };
+  }, []);
+
   // Advanced search filtering - searches across all fields with case-insensitive matching
   const searchResults = searchQuery.trim()
     ? SEARCH_DATA.filter((item) => {
@@ -898,6 +953,112 @@ export default function Header() {
           aria-label="Main navigation"
         >
           {NAV_LINKS.slice(0, 5).map(({ href, label, isLab }) => {
+            if (href === "/ai-ml") {
+              const active =
+                pathname === "/ai-ml" ||
+                pathname.startsWith("/ai-ml/") ||
+                pathname === "/python";
+
+              return (
+                <div
+                  key={href}
+                  className="relative"
+                  onMouseEnter={() => {
+                    if (aimlTimeoutRef.current) clearTimeout(aimlTimeoutRef.current);
+                    setAimlDropdownOpen(true);
+                  }}
+                  onMouseLeave={() => {
+                    aimlTimeoutRef.current = setTimeout(() => {
+                      setAimlDropdownOpen(false);
+                    }, 200);
+                  }}
+                >
+                  <Link
+                    href="/ai-ml"
+                    onClick={() => setAimlDropdownOpen(false)}
+                    className={`whitespace-nowrap transition-colors flex items-center gap-1 py-2 ${
+                      active
+                        ? "text-[#0F172A] font-bold"
+                        : "text-slate-700 hover:text-[#00D2B4]"
+                    }`}
+                  >
+                    <span>{label}</span>
+                    <span
+                      className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
+                        aimlDropdownOpen ? "rotate-180 text-[#00D2B4]" : "text-slate-400"
+                      }`}
+                    >
+                      expand_more
+                    </span>
+                  </Link>
+
+                  {/* Flyout Mega Menu */}
+                  {aimlDropdownOpen && (
+                    <div
+                      className="absolute top-full left-0 mt-1 w-[460px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                      onMouseEnter={() => {
+                        if (aimlTimeoutRef.current) clearTimeout(aimlTimeoutRef.current);
+                      }}
+                      onMouseLeave={() => {
+                        aimlTimeoutRef.current = setTimeout(() => {
+                          setAimlDropdownOpen(false);
+                        }, 200);
+                      }}
+                    >
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                          AI & Machine Learning Tracks
+                        </span>
+                        <Link
+                          href="/ai-ml"
+                          onClick={() => setAimlDropdownOpen(false)}
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] hover:text-[#00D2B4] transition-colors"
+                        >
+                          <span>View All 10 Tracks</span>
+                          <span>→</span>
+                        </Link>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        {AIML_DROPDOWN_TRACKS.map((t) => (
+                          <Link
+                            key={t.href}
+                            href={t.href}
+                            onClick={() => setAimlDropdownOpen(false)}
+                            className="group flex items-start gap-2.5 rounded-xl p-2.5 hover:bg-slate-50 transition-colors"
+                          >
+                            <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-all">
+                              <span className="material-symbols-outlined text-[17px]">{t.icon}</span>
+                            </div>
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors truncate">
+                                {t.title}
+                              </div>
+                              <div className="text-[10px] text-slate-500 truncate">
+                                {t.desc}
+                              </div>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+
+                      <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 p-3 rounded-b-2xl">
+                        <span className="text-slate-600 font-medium">Looking for interactive simulators?</span>
+                        <Link
+                          href="/ai-lab"
+                          onClick={() => setAimlDropdownOpen(false)}
+                          className="font-bold text-[#0F172A] hover:text-[#00D2B4] inline-flex items-center gap-1"
+                        >
+                          <span>Launch 33+ AI Labs</span>
+                          <span className="text-[#00D2B4]">→</span>
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             const active =
               pathname === href || (href !== "/" && pathname.startsWith(href));
             return (
@@ -979,23 +1140,79 @@ export default function Header() {
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-1.5">
-            {NAV_LINKS.map(({ href, label, isLab }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50 hover:text-[#00D2B4]"
-                >
-                  <span className="flex items-center gap-2">
-                    {isLab && (
-                      <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
+            {NAV_LINKS.map(({ href, label, isLab }) => {
+              if (href === "/ai-ml") {
+                return (
+                  <li key={href} className="border-b border-slate-100 pb-1 mb-1">
+                    <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50">
+                      <Link
+                        href="/ai-ml"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex-1 hover:text-[#00D2B4]"
+                      >
+                        AI & ML Curriculum Hub
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileAimlExpanded((prev) => !prev)}
+                        className="p-1 text-slate-400 hover:text-slate-800 cursor-pointer"
+                        aria-label="Toggle tracks"
+                      >
+                        <span className="material-symbols-outlined text-base">
+                          {mobileAimlExpanded ? "expand_less" : "expand_more"}
+                        </span>
+                      </button>
+                    </div>
+                    {mobileAimlExpanded && (
+                      <div className="pl-6 pr-2 py-1 space-y-1 bg-slate-50/70 rounded-xl mb-2">
+                        {AIML_DROPDOWN_TRACKS.map((t) => (
+                          <Link
+                            key={t.href}
+                            href={t.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="flex items-center justify-between py-2 text-xs font-semibold text-slate-700 hover:text-[#00D2B4]"
+                          >
+                            <span className="flex items-center gap-2">
+                              <span className="material-symbols-outlined text-[15px] text-slate-400">
+                                {t.icon}
+                              </span>
+                              <span>{t.title}</span>
+                            </span>
+                            <span className="font-mono text-[10px] text-slate-400">{t.units}</span>
+                          </Link>
+                        ))}
+                        <Link
+                          href="/ai-ml"
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-1 py-2 text-xs font-bold text-[#00D2B4] pt-2 border-t border-slate-200/60"
+                        >
+                          <span>Explore All 10 Tracks & Roadmap</span>
+                          <span>→</span>
+                        </Link>
+                      </div>
                     )}
-                    <span>{label}</span>
-                  </span>
-                  <span className="text-slate-400 font-mono text-xs">→</span>
-                </Link>
-              </li>
-            ))}
+                  </li>
+                );
+              }
+
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50 hover:text-[#00D2B4]"
+                  >
+                    <span className="flex items-center gap-2">
+                      {isLab && (
+                        <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
+                      )}
+                      <span>{label}</span>
+                    </span>
+                    <span className="text-slate-400 font-mono text-xs">→</span>
+                  </Link>
+                </li>
+              );
+            })}
             <li className="pt-2">
               <Link
                 href="/ai-lab"

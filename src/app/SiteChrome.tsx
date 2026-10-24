@@ -51,7 +51,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
           isReader
             ? "flex min-h-0 flex-1 flex-col overflow-hidden"
             : learn
-              ? "flex min-h-0 flex-1 flex-col overflow-y-auto"
+              ? "flex min-h-0 flex-1 flex-col"
               : "mx-auto max-w-6xl px-4 py-10 sm:py-12"
         }
       >

@@ -517,7 +517,7 @@ export default function LessonPageLayout({
         {/* Scroll Reading Progress Bar */}
         <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-slate-100/70 overflow-hidden pointer-events-none">
           <div
-            className="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-75 ease-out"
+            className="h-full bg-gradient-to-r from-[#0F172A] via-[#00D2B4] to-[#00D2B4] transition-all duration-75 ease-out"
             style={{ width: `${scrollProgress}%` }}
           />
         </div>
@@ -543,8 +543,8 @@ export default function LessonPageLayout({
               onClick={() => updateLeftNavOpen((v) => !v)}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
                 leftNavOpen
-                  ? "border-blue-300 bg-blue-50 text-blue-800"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700 hover:bg-blue-50/40"
+                  ? "border-slate-400 bg-slate-100 text-[#0F172A]"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
               }`}
               aria-label={
                 leftNavOpen ? "Close lessons drawer" : "Open lessons drawer"
@@ -571,13 +571,13 @@ export default function LessonPageLayout({
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
                     active
-                      ? "bg-white text-blue-700 shadow-2xs font-bold border border-slate-200"
-                      : "text-slate-600 hover:text-blue-700 hover:bg-slate-200/60"
+                      ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-[#0F172A]"
+                      : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60"
                   }`}
                 >
                   <span
                     className={`material-symbols-outlined text-[15px] ${
-                      active ? "text-blue-600" : "text-slate-500"
+                      active ? "text-[#00D2B4]" : "text-slate-500"
                     }`}
                     style={
                       active ? { fontVariationSettings: "'FILL' 1" } : undefined
@@ -599,12 +599,12 @@ export default function LessonPageLayout({
                 onClick={() => setAppearanceOpen((v) => !v)}
                 className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs cursor-pointer ${
                   appearanceOpen
-                    ? "border-blue-400 bg-blue-50 text-blue-800"
+                    ? "border-slate-400 bg-slate-100 text-[#0F172A]"
                     : theme === "midnight"
-                      ? "border-[#1e293b] bg-[#111827] text-slate-200 hover:border-blue-400"
+                      ? "border-[#1e293b] bg-[#111827] text-slate-200 hover:border-slate-500"
                       : theme === "sepia"
                         ? "border-[#e5d8be] bg-[#f5eedc] text-[#292524] hover:border-amber-400"
-                        : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
                 }`}
                 title="Reading Display & Theme"
                 aria-label="Reading appearance settings"
@@ -647,7 +647,7 @@ export default function LessonPageLayout({
                         onClick={() => updateTheme(item.id)}
                         className={`flex flex-col items-center justify-center py-2 px-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${item.bg} ${
                           theme === item.id
-                            ? "ring-2 ring-blue-500 font-bold shadow-2xs"
+                            ? "ring-2 ring-[#00D2B4] font-bold shadow-2xs"
                             : "opacity-75 hover:opacity-100"
                         }`}
                       >
@@ -675,7 +675,7 @@ export default function LessonPageLayout({
                         onClick={() => updateFontSize(item.id)}
                         className={`py-1.5 rounded-md text-[11px] font-semibold text-center transition-all cursor-pointer ${
                           fontSize === item.id
-                            ? "bg-blue-600 text-white shadow-2xs font-bold"
+                            ? "bg-[#0F172A] text-white shadow-2xs font-bold"
                             : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
                         }`}
                       >
@@ -699,10 +699,10 @@ export default function LessonPageLayout({
                         ? "bg-slate-800 text-slate-200 hover:bg-slate-700"
                         : theme === "sepia"
                           ? "bg-[#eedcb4] text-amber-950 hover:bg-[#e6d0a4]"
-                          : "bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                          : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-[#0F172A]"
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[15px] text-blue-600">center_focus_strong</span>
+                    <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">center_focus_strong</span>
                     <span>Enter Zen Mode</span>
                   </button>
                 </div>
@@ -717,10 +717,10 @@ export default function LessonPageLayout({
               aria-label="Zen Focus Mode"
               className={`hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
                 theme === "midnight"
-                  ? "border-[#1e293b] bg-[#111827] text-slate-300 hover:border-blue-400 hover:text-white"
+                  ? "border-[#1e293b] bg-[#111827] text-slate-300 hover:border-slate-500 hover:text-white"
                   : theme === "sepia"
                     ? "border-[#e5d8be] bg-[#f5eedc] text-[#292524] hover:border-amber-400"
-                    : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700 hover:bg-blue-50/40"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
               }`}
             >
               <span className="material-symbols-outlined text-[17px]">
@@ -732,9 +732,9 @@ export default function LessonPageLayout({
             <Link
               href="/practice"
               title="Open Python Sandbox"
-              className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700 hover:bg-blue-50/40 transition-all shadow-2xs shrink-0"
+              className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50 transition-all shadow-2xs shrink-0"
             >
-              <span className="material-symbols-outlined text-[17px] text-blue-600">
+              <span className="material-symbols-outlined text-[17px] text-[#00D2B4]">
                 code
               </span>
             </Link>
@@ -745,8 +745,8 @@ export default function LessonPageLayout({
               onClick={() => setRightTocOpen((v) => !v)}
               className={`relative inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs cursor-pointer ${
                 rightTocOpen
-                  ? "border-blue-300 bg-blue-50 text-blue-800"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-700 hover:bg-blue-50/40"
+                  ? "border-slate-400 bg-slate-100 text-[#0F172A]"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
               }`}
               title={rightTocOpen ? "Close Outline" : "Open Page Outline"}
               aria-label={
@@ -757,7 +757,7 @@ export default function LessonPageLayout({
                 toc
               </span>
               {currentToc.length > 0 ? (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[9px] font-bold text-white shadow-2xs">
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0F172A] px-1 text-[9px] font-bold text-[#00D2B4] shadow-2xs">
                   {currentToc.length}
                 </span>
               ) : null}
@@ -776,13 +776,13 @@ export default function LessonPageLayout({
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
                   active
-                    ? "bg-white text-blue-700 border border-blue-200 shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-blue-700 bg-transparent"
+                    ? "bg-[#0F172A] text-white border border-[#0F172A] shadow-2xs font-bold"
+                    : "text-slate-600 hover:text-[#0F172A] bg-transparent"
                 }`}
               >
                 <span
                   className={`material-symbols-outlined text-[15px] ${
-                    active ? "text-blue-600" : ""
+                    active ? "text-[#00D2B4]" : ""
                   }`}
                 >
                   {tab.icon}
@@ -826,7 +826,7 @@ export default function LessonPageLayout({
             <div className="mb-2 px-5 pt-4 shrink-0 flex items-center justify-between border-b border-slate-100 pb-3">
               <Link
                 href={indexHref}
-                className="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors duration-150"
+                className="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-150"
               >
                 <span className="material-symbols-outlined text-base">
                   arrow_back
@@ -848,7 +848,7 @@ export default function LessonPageLayout({
               <div className="mx-5 mb-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0">
                 <span>Unit {currentNavIdx + 1} of {navItems.length}</span>
                 <span className="flex items-center gap-1 text-slate-500">
-                  <span className="material-symbols-outlined text-[13px] text-blue-600">timer</span>
+                  <span className="material-symbols-outlined text-[13px] text-[#00D2B4]">timer</span>
                   ~{readTimeMinutes} min read
                 </span>
               </div>
@@ -872,8 +872,8 @@ export default function LessonPageLayout({
                     }}
                     className={`group flex items-center justify-between py-3 px-4 transition-all ${
                       active
-                        ? "bg-blue-50/60 text-blue-900 font-medium"
-                        : "text-slate-700 hover:bg-slate-50 hover:text-blue-900 hover:pl-5"
+                        ? "bg-slate-100/90 text-[#0F172A] font-semibold border-l-2 border-[#00D2B4]"
+                        : "text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] hover:pl-5"
                     }`}
                   >
                     <div className="flex items-baseline gap-3 min-w-0 flex-1">
@@ -885,8 +885,8 @@ export default function LessonPageLayout({
                         <span
                           className={`text-xs font-mono shrink-0 ${
                             active
-                              ? "font-bold text-blue-600"
-                              : "text-slate-400 group-hover:text-blue-600 transition-colors"
+                              ? "font-bold text-[#00D2B4]"
+                              : "text-slate-400 group-hover:text-[#0F172A] transition-colors"
                           }`}
                         >
                           {numStr}
@@ -895,8 +895,8 @@ export default function LessonPageLayout({
                       <span
                         className={`text-xs sm:text-[13px] leading-snug ${
                           active
-                            ? "font-semibold text-blue-900"
-                            : "font-normal text-slate-700 group-hover:text-blue-900 transition-colors"
+                            ? "font-bold text-[#0F172A]"
+                            : "font-normal text-slate-700 group-hover:text-[#0F172A] transition-colors"
                         }`}
                       >
                         {item.label}
@@ -910,8 +910,8 @@ export default function LessonPageLayout({
                       <span
                         className={`material-symbols-outlined text-[15px] shrink-0 ml-2 transition-transform ${
                           active
-                            ? "text-blue-600"
-                            : "text-slate-300 group-hover:text-blue-600 group-hover:translate-x-1"
+                            ? "text-[#00D2B4]"
+                            : "text-slate-300 group-hover:text-[#0F172A] group-hover:translate-x-1"
                         }`}
                       >
                         arrow_forward
@@ -949,7 +949,7 @@ export default function LessonPageLayout({
           {activeTab === "theory" ? (
             <div className="space-y-6">
               <header className="relative border-b border-slate-200/80 pb-6 mb-8">
-                <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
+                <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
                   {meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug)}
                 </h1>
                 {meta?.frontmatter.description ? (
@@ -980,7 +980,7 @@ export default function LessonPageLayout({
                         window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
                       }
                     }}
-                    className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+                    className="byline-comments inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F172A] hover:underline transition-colors cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[15px]">forum</span>
                     <span>Theory Discussion</span>
@@ -1042,7 +1042,7 @@ export default function LessonPageLayout({
           {activeTab === "lecture" ? (
             <div className="space-y-6">
               <header id="lecture-header" className="relative border-b border-slate-200/80 pb-6 mb-8 scroll-mt-24">
-                <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
+                <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
                   {meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug)}
                 </h1>
                 <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
@@ -1071,9 +1071,9 @@ export default function LessonPageLayout({
                         window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
                       }
                     }}
-                    className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+                    className="byline-comments inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F172A] transition-colors cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[15px]">forum</span>
+                    <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">forum</span>
                     <span>Lecture Discussion</span>
                   </a>
                 </div>
@@ -1093,10 +1093,10 @@ export default function LessonPageLayout({
                 </div>
               ) : (
                 <div id="lecture-sync" className="rounded-xl border border-slate-200 bg-white p-8 text-center space-y-4 shadow-2xs scroll-mt-24">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-[#00D2B4]">
                     <span className="material-symbols-outlined text-2xl">play_circle</span>
                   </div>
-                  <h3 className="text-base font-semibold text-slate-900">
+                  <h3 className="text-base font-bold text-[#0F172A]">
                     Video Lecture Synchronizing
                   </h3>
                   <p className="max-w-md mx-auto text-xs text-slate-600">
@@ -1105,10 +1105,10 @@ export default function LessonPageLayout({
                   <button
                     type="button"
                     onClick={() => setActiveTab("theory")}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 transition-all shadow-2xs"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-[#1E293B] border border-[#0F172A] transition-all shadow-2xs"
                   >
                     <span>Read Theory</span>
-                    <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+                    <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">arrow_forward</span>
                   </button>
                 </div>
               )}
@@ -1143,15 +1143,15 @@ export default function LessonPageLayout({
             {prevNav ? (
               <Link
                 href={prevNav.href}
-                className="group reader-nav-card flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50/20 hover:shadow-sm"
+                className="group reader-nav-card flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-slate-300 hover:shadow-md"
               >
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-blue-600 transition-colors">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#00D2B4] transition-colors">
                   <span className="material-symbols-outlined text-sm transition-transform group-hover:-translate-x-1">
                     arrow_back
                   </span>
                   <span>Previous Lesson</span>
                 </div>
-                <div className="mt-2 font-semibold text-base text-slate-900 group-hover:text-blue-950 transition-colors line-clamp-1">
+                <div className="mt-2 font-semibold text-base text-slate-900 group-hover:text-[#0F172A] transition-colors line-clamp-1">
                   {prevNav.label}
                 </div>
               </Link>
@@ -1162,15 +1162,15 @@ export default function LessonPageLayout({
             {nextNav ? (
               <Link
                 href={nextNav.href}
-                className="group reader-nav-card flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-blue-300 hover:bg-blue-50/20 hover:shadow-sm sm:text-right"
+                className="group reader-nav-card flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-slate-300 hover:shadow-md sm:text-right"
               >
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 sm:justify-end">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 group-hover:text-[#00D2B4] transition-colors sm:justify-end">
                   <span>Next Lesson</span>
                   <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
                     arrow_forward
                   </span>
                 </div>
-                <div className="mt-2 font-semibold text-base text-slate-900 group-hover:text-blue-950 transition-colors line-clamp-1">
+                <div className="mt-2 font-semibold text-base text-slate-900 group-hover:text-[#0F172A] transition-colors line-clamp-1">
                   {nextNav.label}
                 </div>
               </Link>
@@ -1208,7 +1208,7 @@ export default function LessonPageLayout({
         <div className="w-72 sm:w-80 h-full flex flex-col p-5 shrink-0">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 shrink-0">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-base text-blue-600">
+              <span className="material-symbols-outlined text-base text-[#00D2B4]">
                 toc
               </span>
               <div>
@@ -1225,7 +1225,7 @@ export default function LessonPageLayout({
                     ? "Lecture Outline"
                     : "Quiz Outline"}
                 </h5>
-                <span className="text-[10px] text-blue-600 font-medium">
+                <span className="text-[10px] text-slate-500 font-medium">
                   {READER_TABS.find((t) => t.id === activeTab)?.label} Mode • {currentToc.length} items • ~{readTimeMinutes} min
                 </span>
               </div>
@@ -1255,7 +1255,7 @@ export default function LessonPageLayout({
                         : "pl-6 pr-2 text-[11px]"
                     } ${
                       isActive
-                        ? "border-l-2 border-blue-600 font-bold text-blue-950 bg-blue-50/70"
+                        ? "border-l-2 border-[#00D2B4] font-bold text-[#0F172A] bg-slate-100/80"
                         : "border-l-2 border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300"
                     }`}
                     href={`#${item.id}`}
@@ -1286,10 +1286,10 @@ export default function LessonPageLayout({
                   }
                 }
               }}
-              className="flex items-center justify-between p-2.5 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 dark:bg-blue-950/40 dark:hover:bg-blue-900/60 text-blue-900 dark:text-blue-200 border border-blue-200/60 dark:border-blue-800/60 transition-colors text-xs font-semibold cursor-pointer"
+              className="flex items-center justify-between p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-[#0F172A] border border-slate-200 transition-colors text-xs font-semibold cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-blue-600 dark:text-blue-400">forum</span>
+                <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">forum</span>
                 <span>
                   {READER_TABS.find((t) => t.id === activeTab)?.label ?? "Lesson"} Discussion
                 </span>
@@ -1306,10 +1306,10 @@ export default function LessonPageLayout({
           <button
             type="button"
             onClick={() => setZenMode(false)}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/90 text-white px-4 py-2.5 text-xs font-semibold shadow-2xl backdrop-blur-md hover:bg-slate-800 hover:scale-105 transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-[#0F172A]/90 text-white px-4 py-2.5 text-xs font-semibold shadow-2xl backdrop-blur-md hover:bg-[#0F172A] hover:scale-105 transition-all cursor-pointer"
             title="Exit Zen Focus Mode (or press Esc)"
           >
-            <span className="material-symbols-outlined text-[16px] text-blue-400">fullscreen_exit</span>
+            <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">fullscreen_exit</span>
             <span>Exit Zen Mode (Esc)</span>
           </button>
         </div>
