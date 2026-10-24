@@ -1,20 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import katex from "katex";
+import logo from "@/app/logo.png";
 import AcademyTextbookPanel from "./AcademyTextbookPanel";
+import AcademyVideoCard from "./AcademyVideoCard";
+import LessonDiscussion from "@/app/ai-ml/components/LessonDiscussion";
+import ExerciseQuestionList from "./ExerciseQuestionList";
+import AcademyLessonMarkdownClient from "./AcademyLessonMarkdownClient";
+import SubtopicBottomNav from "./SubtopicBottomNav";
+import { splitMarkdownSubtopics, type SubtopicSection } from "@/lib/content/academySubtopics";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import type { AcademyTopicMeta } from "@/lib/content/academy";
-import {
-  isComputerExampleLessonSlug,
-  isComputerExerciseLessonSlug,
-  isMathExampleLessonSlug,
-  isMathExerciseLessonSlug,
-  isPhysicsExampleLessonSlug,
-  isPhysicsExerciseLessonSlug,
-} from "@/lib/content/academyExercises";
-import AcademyVideoCard from "./AcademyVideoCard";
+import type { ExerciseQuestion } from "./exerciseQuestions";
+import { questionPartId } from "./exerciseQuestions";
+import type { AcademyWorkedExample } from "@/lib/content/academyUnitContent";
+
+export type ReaderTheme = "paper" | "sepia" | "midnight";
+export type ReaderFontSize = "compact" | "normal" | "large";
+export type AcademyReaderTab = "theory" | "exercise" | "examples" | "lecture" | "textbook";
 
 type TocItem = {
   depth: number;
@@ -37,64 +43,66 @@ type SideNavItem = {
   indent?: boolean;
 };
 
-function renderNavLabel(label: string) {
+function renderNavLabel(label: string): ReactNode {
   const raw = String(label ?? "").trim();
   if (!raw) return raw;
 
-  const block = raw.match(/\$\$([\s\S]+?)\$\$/);
-  if (block) {
-    const before = raw.slice(0, block.index ?? 0).trimEnd();
-    const expr = (block[1] ?? "").trim();
-    const after = raw.slice((block.index ?? 0) + block[0].length).trimStart();
+  // If text contains raw LaTeX math without $, wrap it in $
+  let content = raw;
+  if (!content.includes("$") && /\\[a-zA-Z]/.test(content)) {
+    content = `$${content}$`;
+  }
 
-    const html = katex.renderToString(expr, {
-      throwOnError: false,
-      displayMode: false,
-      strict: "ignore",
-    });
+  const parts: ReactNode[] = [];
+  const regex = /\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
 
-    return (
-      <span className="min-w-0">
-        {before ? <span className="mr-1">{before}</span> : null}
+  while ((match = regex.exec(content)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(
+        <span key={`txt-${lastIndex}`}>
+          {content.slice(lastIndex, match.index)}
+        </span>,
+      );
+    }
+
+    const expr = (match[1] ?? match[2] ?? "").trim();
+    try {
+      const html = katex.renderToString(expr, {
+        throwOnError: false,
+        displayMode: false,
+        strict: "ignore",
+      });
+      parts.push(
         <span
-          className="inline-block max-w-full overflow-hidden text-ellipsis align-bottom"
+          key={`math-${match.index}`}
+          className="inline-block max-w-full overflow-hidden text-ellipsis align-middle mx-0.5 [&_.katex]:text-inherit [&_.katex]:text-[1em]"
           dangerouslySetInnerHTML={{ __html: html }}
-        />
-        {after ? <span className="ml-1">{after}</span> : null}
-      </span>
+        />,
+      );
+    } catch {
+      parts.push(<span key={`err-${match.index}`}>{expr}</span>);
+    }
+
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < content.length) {
+    parts.push(
+      <span key={`txt-${lastIndex}`}>{content.slice(lastIndex)}</span>,
     );
   }
 
-  const inline = raw.match(/\$([^$\n]+)\$/);
-  if (inline) {
-    const before = raw.slice(0, inline.index ?? 0).trimEnd();
-    const expr = (inline[1] ?? "").trim();
-    const after = raw.slice((inline.index ?? 0) + inline[0].length).trimStart();
-
-    const html = katex.renderToString(expr, {
-      throwOnError: false,
-      displayMode: false,
-      strict: "ignore",
-    });
-
-    return (
-      <span className="min-w-0">
-        {before ? <span className="mr-1">{before}</span> : null}
-        <span
-          className="inline-block max-w-full overflow-hidden text-ellipsis align-bottom"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
-        {after ? <span className="ml-1">{after}</span> : null}
-      </span>
-    );
-  }
-
-  return raw;
+  return parts.length > 0 ? <>{parts}</> : raw;
 }
 
 function titleFromSlug(slug: string) {
   const ex = slug.match(/^exercise-(\d+)-(\d+)$/i);
   if (ex) return `Exercise ${ex[1]}.${ex[2]}`;
+
+  const rev = slug.match(/^review-exercise-(\d+)$/i);
+  if (rev) return `Review Exercise ${rev[1]}`;
 
   return slug
     .split("-")
@@ -108,7 +116,7 @@ function subjectDisplayName(subject: string) {
     physics: "Physics",
     chemistry: "Chemistry",
     biology: "Biology",
-    computer: "Computer",
+    computer: "Computer Science",
   };
   return names[subject.toLowerCase()] ?? titleFromSlug(subject);
 }
@@ -158,68 +166,23 @@ type Props = {
   headerTitle?: string;
   headerDescription?: string;
   markdown: string;
+  initialTab?: AcademyReaderTab;
+  exerciseQuestions?: ExerciseQuestion[] | null;
+  exerciseMarkdown?: string | null;
+  exerciseSlug?: string | null;
+  examples?: AcademyWorkedExample[];
   tocItems?: TocItem[];
   sideNavTitle?: string;
   sideNavItems?: SideNavItem[];
+  backHref?: string;
+  backLabel?: string;
   footerNav?: React.ReactNode;
   video?: LessonVideoProp | null;
   textbookMarkdown?: string | null;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 };
 
-type LessonTopicSet = "exercise" | "examples" | "theory" | "all";
-
-function isExerciseLessonSlug(subject: string, slug: string): boolean {
-  if (subject === "physics") return isPhysicsExerciseLessonSlug(slug);
-  if (subject === "math") return isMathExerciseLessonSlug(slug);
-  if (subject === "computer") return isComputerExerciseLessonSlug(slug);
-  return false;
-}
-
-function isExampleLessonSlug(subject: string, slug: string): boolean {
-  if (subject === "physics") return isPhysicsExampleLessonSlug(slug);
-  if (subject === "math") return isMathExampleLessonSlug(slug);
-  if (subject === "computer") return isComputerExampleLessonSlug(slug);
-  return false;
-}
-
-function lessonTopicSet(subject: string, slug: string): LessonTopicSet {
-  if (subject !== "physics" && subject !== "math" && subject !== "computer") {
-    return "all";
-  }
-  if (isExerciseLessonSlug(subject, slug)) return "exercise";
-  if (isExampleLessonSlug(subject, slug)) return "examples";
-  return "theory";
-}
-
-function matchesLessonTopicSet(
-  subject: string,
-  slug: string,
-  set: LessonTopicSet,
-): boolean {
-  if (set === "all") return true;
-  if (set === "exercise") return isExerciseLessonSlug(subject, slug);
-  if (set === "examples") return isExampleLessonSlug(subject, slug);
-  return (
-    !isExerciseLessonSlug(subject, slug) && !isExampleLessonSlug(subject, slug)
-  );
-}
-
-function subjectIndexHrefForSet(
-  grade: string,
-  subject: string,
-  set: LessonTopicSet,
-): string {
-  if (set === "exercise") {
-    return subject === "physics"
-      ? `/academy/${grade}/physics?exercise=all`
-      : `/academy/${grade}/${subject}?view=exercise`;
-  }
-  if (set === "examples") {
-    return `/academy/${grade}/${subject}?view=examples`;
-  }
-  return `/academy/${grade}/${subject}`;
-}
+let cachedAcademyLeftNavOpen = true;
 
 export default function AcademyLessonPageLayout({
   grade,
@@ -228,39 +191,337 @@ export default function AcademyLessonPageLayout({
   topicsInCategory,
   currentTopicSlug,
   meta,
+  headerTitle,
+  headerDescription,
   markdown,
+  initialTab = "theory",
+  exerciseQuestions,
+  exerciseMarkdown,
+  exerciseSlug,
+  examples = [],
   tocItems,
+  sideNavTitle,
   sideNavItems,
+  backHref,
+  backLabel: propBackLabel,
   footerNav,
   video,
   textbookMarkdown,
   children,
 }: Props) {
-  const toc = tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
+  const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
+  const [theme, setTheme] = useState<ReaderTheme>("paper");
+  const [fontSize, setFontSize] = useState<ReaderFontSize>("normal");
+  const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => cachedAcademyLeftNavOpen);
+  const [rightTocOpen, setRightTocOpen] = useState(false);
+  const [textbookOpen, setTextbookOpen] = useState(false);
+  const [zenMode, setZenMode] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  // Active Question and Part for the In-Tab Exercise Solver
+  const [activeExerciseQuestionNum, setActiveExerciseQuestionNum] = useState<number>(
+    () => exerciseQuestions?.[0]?.number ?? 1,
+  );
+  const [activeExercisePartLabel, setActiveExercisePartLabel] = useState<string | null>(
+    () => exerciseQuestions?.[0]?.parts?.[0]?.label ?? null,
+  );
+  const [expandedQuestionsMap, setExpandedQuestionsMap] = useState<Record<number, boolean>>(() => ({
+    1: true,
+  }));
+
+  useEffect(() => {
+    if (exerciseQuestions && exerciseQuestions.length > 0) {
+      const firstQ = exerciseQuestions[0];
+      setActiveExerciseQuestionNum(firstQ.number);
+      setActiveExercisePartLabel(firstQ.parts?.[0]?.label ?? null);
+      setExpandedQuestionsMap({ [firstQ.number]: true });
+    }
+  }, [exerciseQuestions, currentTopicSlug]);
+
+  const toggleQuestionExpanded = (qNum: number) => {
+    setExpandedQuestionsMap((prev) => ({
+      ...prev,
+      [qNum]: !prev[qNum],
+    }));
+  };
+
+  const handleSelectExerciseQuestion = (qNum: number, pLabel: string | null) => {
+    setActiveExerciseQuestionNum(qNum);
+    setActiveExercisePartLabel(pLabel);
+    setExpandedQuestionsMap((prev) => ({
+      ...prev,
+      [qNum]: true,
+    }));
+    if (activeTab !== "exercise") {
+      setActiveTab("exercise");
+    }
+    if (mainRef.current) {
+      mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const updateLeftNavOpen = (value: boolean | ((prev: boolean) => boolean)) => {
+    setLeftNavOpen((prev) => {
+      const next = typeof value === "function" ? value(prev) : value;
+      cachedAcademyLeftNavOpen = next;
+      try {
+        localStorage.setItem("academy_left_nav_open", String(next));
+      } catch {}
+      return next;
+    });
+  };
+
+  const mainRef = useRef<HTMLElement>(null);
+  const appearanceRef = useRef<HTMLDivElement>(null);
 
   const displayTitle = normalizeExerciseTitle(
-    meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug),
+    headerTitle ?? meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug),
   );
 
-  const sidebarSubjectTitle = `${subjectDisplayName(subject)} (${grade})`;
+  // Split markdown into bite-sized subtopics
+  const subtopics: SubtopicSection[] = useMemo(() => {
+    return splitMarkdownSubtopics(markdown ?? "");
+  }, [markdown]);
 
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [textbookOpen, setTextbookOpen] = useState(false);
+  const [activeSubtopicIndex, setActiveSubtopicIndex] = useState(0);
+  const [readingMode, setReadingMode] = useState<"bite-sized" | "continuous">("bite-sized");
+
+  useEffect(() => {
+    setActiveSubtopicIndex(0);
+  }, [currentTopicSlug]);
+
+  const updateReadingMode = (mode: "bite-sized" | "continuous") => {
+    setReadingMode(mode);
+    try {
+      localStorage.setItem("academy_reading_mode", mode);
+    } catch {}
+  };
+
+  const handleSelectSubtopic = (index: number) => {
+    setActiveSubtopicIndex(index);
+    if (mainRef.current) {
+      mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const currentSubtopic = subtopics[activeSubtopicIndex] ?? subtopics[0];
+
+  const readTimeMinutes = useMemo(() => {
+    if (readingMode === "bite-sized" && subtopics.length > 1 && currentSubtopic) {
+      return currentSubtopic.readTimeMinutes;
+    }
+    const wordCount = (markdown ?? "").split(/\s+/).filter(Boolean).length;
+    return Math.max(2, Math.ceil(wordCount / 180));
+  }, [markdown, readingMode, subtopics, currentSubtopic]);
+
+  // Build Dynamic TOC based on activeTab
+  const currentToc = useMemo((): TocItem[] => {
+    if (activeTab === "theory") {
+      if (readingMode === "bite-sized" && subtopics.length > 1 && currentSubtopic) {
+        return extractToc(currentSubtopic.content);
+      }
+      return tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
+    }
+
+    if (activeTab === "exercise") {
+      if (exerciseQuestions && exerciseQuestions.length > 0) {
+        return exerciseQuestions.map((q) => ({
+          depth: 2,
+          id: `question-${q.number}`,
+          text: `Question ${q.number}: ${q.statement.slice(0, 36)}`,
+          children:
+            q.parts && q.parts.length > 0
+              ? q.parts.map((p) => ({
+                  depth: 3,
+                  id: questionPartId(q.number, p.label),
+                  text: `(${p.label})`,
+                }))
+              : undefined,
+        }));
+      }
+      if (exerciseMarkdown) {
+        return extractToc(exerciseMarkdown);
+      }
+      return [];
+    }
+
+    if (activeTab === "examples") {
+      if (examples && examples.length > 0) {
+        return examples.map((ex) => ({
+          depth: 2,
+          id: ex.id,
+          text: ex.title,
+        }));
+      }
+      return [];
+    }
+
+    if (activeTab === "lecture") {
+      return [{ depth: 2, id: "lecture-player", text: "Video Walkthrough" }];
+    }
+
+    if (activeTab === "textbook" && textbookMarkdown) {
+      return extractToc(textbookMarkdown);
+    }
+
+    return [];
+  }, [activeTab, markdown, exerciseQuestions, exerciseMarkdown, examples, tocItems, textbookMarkdown]);
+
   const [activeTocId, setActiveTocId] = useState<string | null>(
-    toc[0]?.id ?? null,
+    () => currentToc[0]?.id ?? null,
   );
 
   useEffect(() => {
-    if (toc.length === 0) return;
+    setActiveTocId(currentToc[0]?.id ?? null);
+  }, [activeTab, currentToc]);
 
-    const flatToc = flattenToc(toc);
+  // Sidebar curriculum topics (filtering out redundant standalone exercise files when their theory counterpart exists)
+  const effectiveSideNavItems: SideNavItem[] = useMemo(() => {
+    if (sideNavItems && sideNavItems.length > 0) return sideNavItems;
+
+    const allSlugs = new Set(topicsInCategory.map((t) => t.slug));
+
+    const sorted = [...topicsInCategory].sort((a, b) => {
+      const aOrder = a.frontmatter.order;
+      const bOrder = b.frontmatter.order;
+      if (typeof aOrder === "number" || typeof bOrder === "number") {
+        return (aOrder ?? 1e9) - (bOrder ?? 1e9);
+      }
+      const aTitle = a.frontmatter.title || a.slug;
+      const bTitle = b.frontmatter.title || b.slug;
+      return aTitle.localeCompare(bTitle);
+    });
+
+    // Filter out `exercise-X-Y` if `X-Y-...` is already in the curriculum
+    const filtered = sorted.filter((t) => {
+      const match = t.slug.match(/^exercise-(\d+)-(\d+)$/);
+      if (match) {
+        const prefix = `${match[1]}-${match[2]}-`;
+        const hasTheoryCounterpart = Array.from(allSlugs).some((s) => s.startsWith(prefix));
+        if (hasTheoryCounterpart) return false;
+      }
+      return true;
+    });
+
+    return filtered.map((t) => ({
+      label: t.frontmatter.title ?? t.slug,
+      href: `/academy/${grade}/${subject}/${categorySlug}/${t.slug}`,
+      active: t.slug === currentTopicSlug,
+    }));
+  }, [sideNavItems, topicsInCategory, grade, subject, categorySlug, currentTopicSlug]);
+
+  const currentNavIdx = effectiveSideNavItems.findIndex((t) => t.active);
+  const prevNav = currentNavIdx > 0 ? effectiveSideNavItems[currentNavIdx - 1] : undefined;
+  const nextNav =
+    currentNavIdx >= 0 && currentNavIdx < effectiveSideNavItems.length - 1
+      ? effectiveSideNavItems[currentNavIdx + 1]
+      : undefined;
+
+  const subjectIndexHref = `/academy/${grade}/${subject}`;
+
+  // Restore saved preferences
+  useEffect(() => {
+    try {
+      const savedTheme = localStorage.getItem("academy_reader_theme") as ReaderTheme;
+      if (savedTheme === "paper" || savedTheme === "sepia" || savedTheme === "midnight") {
+        setTheme(savedTheme);
+      }
+      const savedFont = localStorage.getItem("academy_reader_font_size") as ReaderFontSize;
+      if (savedFont === "compact" || savedFont === "normal" || savedFont === "large") {
+        setFontSize(savedFont);
+      }
+      const savedCompleted = localStorage.getItem("academy_completed_lessons");
+      if (savedCompleted) {
+        setCompletedMap(JSON.parse(savedCompleted));
+      }
+      const savedMode = localStorage.getItem("academy_reading_mode");
+      if (savedMode === "bite-sized" || savedMode === "continuous") {
+        setReadingMode(savedMode);
+      }
+      const savedNav = localStorage.getItem("academy_left_nav_open");
+      if (savedNav !== null) {
+        const val = savedNav === "true";
+        cachedAcademyLeftNavOpen = val;
+        setLeftNavOpen(val);
+      } else if (window.innerWidth < 1024) {
+        cachedAcademyLeftNavOpen = false;
+        setLeftNavOpen(false);
+      }
+    } catch {}
+  }, []);
+
+  const updateTheme = (newTheme: ReaderTheme) => {
+    setTheme(newTheme);
+    try {
+      localStorage.setItem("academy_reader_theme", newTheme);
+    } catch {}
+  };
+
+  const updateFontSize = (newSize: ReaderFontSize) => {
+    setFontSize(newSize);
+    try {
+      localStorage.setItem("academy_reader_font_size", newSize);
+    } catch {}
+  };
+
+  // Close appearance popup on outside click
+  useEffect(() => {
+    if (!appearanceOpen) return;
+    const onMouseDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (appearanceRef.current && !appearanceRef.current.contains(target)) {
+        setAppearanceOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onMouseDown);
+    return () => document.removeEventListener("mousedown", onMouseDown);
+  }, [appearanceOpen]);
+
+  // Track scroll progress
+  useEffect(() => {
+    const el = mainRef.current;
+    if (!el) return;
+    const onScroll = () => {
+      const maxScroll = el.scrollHeight - el.clientHeight;
+      if (maxScroll > 0) {
+        setScrollProgress(
+          Math.min(100, Math.max(0, (el.scrollTop / maxScroll) * 100)),
+        );
+      }
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Keyboard escape
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        updateLeftNavOpen(false);
+        setRightTocOpen(false);
+        setAppearanceOpen(false);
+        setZenMode(false);
+        setTextbookOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // TOC active intersection tracking
+  useEffect(() => {
+    if (currentToc.length === 0) return;
+
+    const flatToc = flattenToc(currentToc);
     const depthById = new Map(flatToc.map((t) => [t.id, t.depth]));
     const els = flatToc
       .map((t) => document.getElementById(t.id))
       .filter((el): el is HTMLElement => !!el);
     if (els.length === 0) return;
 
-    const scrollRoot = document.getElementById("academy-scroll");
+    const scrollRoot = mainRef.current;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -294,480 +555,1099 @@ export default function AcademyLessonPageLayout({
 
     for (const el of els) observer.observe(el);
 
-    const onScroll = () => {
-      const scrollEl = document.documentElement;
-      const bottomGap =
-        scrollEl.scrollHeight - (scrollEl.scrollTop + scrollEl.clientHeight);
-      if (bottomGap <= 2) {
-        const last = flatToc[flatToc.length - 1];
-        if (last?.id) setActiveTocId(last.id);
-      }
-    };
+    return () => observer.disconnect();
+  }, [currentToc, activeTab]);
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [toc]);
-
-  useEffect(() => {
-    const scrollToHash = () => {
-      const hash = window.location.hash;
-      const id = hash.startsWith("#") ? hash.slice(1) : hash;
-      if (!id) return;
-
-      let attempts = 0;
-      const maxAttempts = 12;
-
-      const tryScroll = () => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ block: "start" });
-          return;
-        }
-
-        attempts += 1;
-        if (attempts >= maxAttempts) return;
-        window.setTimeout(tryScroll, 50);
-      };
-
-      tryScroll();
-    };
-
-    scrollToHash();
-    window.addEventListener("hashchange", scrollToHash);
-    return () => window.removeEventListener("hashchange", scrollToHash);
-  }, []);
-
-  const sortedTopicsUnfiltered = [...topicsInCategory].sort((a, b) => {
-    const aOrder = a.frontmatter.order;
-    const bOrder = b.frontmatter.order;
-    if (typeof aOrder === "number" || typeof bOrder === "number") {
-      return (aOrder ?? 1e9) - (bOrder ?? 1e9);
+  const scrollToSection = (id: string) => {
+    setActiveTocId(id);
+    const target = document.getElementById(id);
+    if (target && mainRef.current) {
+      const mainRect = mainRef.current.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const currentScroll = mainRef.current.scrollTop;
+      const targetOffset = targetRect.top - mainRect.top + currentScroll - 24;
+      mainRef.current.scrollTo({
+        top: Math.max(0, targetOffset),
+        behavior: "smooth",
+      });
     }
-    const aTitle = a.frontmatter.title || a.slug;
-    const bTitle = b.frontmatter.title || b.slug;
-    return aTitle.localeCompare(bTitle);
-  });
+  };
 
-  const currentTopicSet = lessonTopicSet(subject, currentTopicSlug);
+  const effectiveBackLabel =
+    propBackLabel?.trim() ||
+    sideNavTitle?.trim() ||
+    `${subjectDisplayName(subject)} (${grade})`;
+  const effectiveBackHref = backHref || subjectIndexHref;
 
-  const sortedTopics = sortedTopicsUnfiltered.filter((t) =>
-    matchesLessonTopicSet(subject, t.slug, currentTopicSet),
-  );
+  const hasExercises = (exerciseQuestions && exerciseQuestions.length > 0) || !!exerciseMarkdown;
+  const hasExamples = examples && examples.length > 0;
 
-  const subjectIndexHref = subjectIndexHrefForSet(
-    grade,
-    subject,
-    currentTopicSet,
-  );
-
-  const currentIdx = sortedTopics.findIndex((t) => t.slug === currentTopicSlug);
-  const prev = currentIdx > 0 ? sortedTopics[currentIdx - 1] : undefined;
-  const next =
-    currentIdx >= 0 && currentIdx < sortedTopics.length - 1
-      ? sortedTopics[currentIdx + 1]
-      : undefined;
-
-  const effectiveSideNavItems: SideNavItem[] =
-    sideNavItems && sideNavItems.length > 0
-      ? sideNavItems
-      : sortedTopics.map((t) => {
-          const active = t.slug === currentTopicSlug;
-          return {
-            label: t.frontmatter.title ?? t.slug,
-            href: `/academy/${grade}/${subject}/${categorySlug}/${t.slug}`,
-            active,
-          };
-        });
+  const tabs: Array<{
+    id: AcademyReaderTab;
+    label: string;
+    icon: string;
+    count?: number;
+  }> = [
+    { id: "theory", label: "Theory", icon: "menu_book" },
+    ...(hasExercises
+      ? [
+          {
+            id: "exercise" as AcademyReaderTab,
+            label: "Exercises",
+            icon: "edit_note",
+            count: exerciseQuestions?.length,
+          },
+        ]
+      : []),
+    ...(hasExamples
+      ? [
+          {
+            id: "examples" as AcademyReaderTab,
+            label: "Examples",
+            icon: "lightbulb",
+            count: examples.length,
+          },
+        ]
+      : []),
+    ...(video
+      ? [
+          {
+            id: "lecture" as AcademyReaderTab,
+            label: "Lecture",
+            icon: "smart_display",
+          },
+        ]
+      : []),
+    ...(textbookMarkdown
+      ? [
+          {
+            id: "textbook" as AcademyReaderTab,
+            label: "Textbook",
+            icon: "book_2",
+          },
+        ]
+      : []),
+  ];
 
   return (
-    <div className="flex min-h-full bg-[#f7f9fb]">
-      <aside className="fixed left-0 top-[var(--academy-header-h,0px)] z-40 hidden h-[calc(100vh-var(--academy-header-h,0px))] w-72 flex-col justify-between border-r border-slate-200 bg-slate-50 py-4 overflow-y-auto md:flex">
-        <div className="mb-4 shrink-0 px-6">
-          <Link
-            className="flex items-center gap-3 py-1.5 text-slate-600 hover:text-indigo-700 transition-colors duration-150 font-medium text-sm"
-            href={subjectIndexHref}
-          >
-            <span className="material-symbols-outlined text-lg">arrow_back</span>
-            <span>Back</span>
-          </Link>
-        </div>
-
-        <nav className="flex-1 min-h-0 space-y-1 overflow-y-auto">
-          {effectiveSideNavItems.map((item) => {
-            const active = !!item.active;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={
-                  active
-                    ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-2.5 font-semibold text-indigo-800 transition-colors duration-150"
-                    : "flex items-center gap-3 px-6 py-2.5 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
-                }
-              >
-                <span className="material-symbols-outlined text-lg shrink-0">menu_book</span>
-                <span className="flex min-w-0 items-center gap-2">
-                  {item.indent ? (
-                    <span className="text-slate-300" aria-hidden>
-                      •
-                    </span>
-                  ) : null}
-                  <span className="line-clamp-2 leading-snug text-xs">{renderNavLabel(item.label)}</span>
-                </span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="mt-auto shrink-0 space-y-1 px-6 pb-6 pt-3">
-          <button
-            type="button"
-            className="mb-4 w-full rounded-lg bg-indigo-900 py-2.5 font-bold text-white transition-colors hover:bg-indigo-700"
-          >
-            View Certificate
-          </button>
-          <Link
-            href="#"
-            className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
-          >
-            <span className="material-symbols-outlined">settings</span>
-            Settings
-          </Link>
-          <Link
-            href="#"
-            className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
-          >
-            <span className="material-symbols-outlined">contact_support</span>
-            Support
-          </Link>
-        </div>
-      </aside>
-
-      <main className="relative min-w-0 flex-grow bg-[#f7f9fb] min-h-screen md:ml-72 xl:mr-64">
-        {mobileNavOpen ? (
-          <button
-            type="button"
-            aria-label="Close navigation"
-            className="absolute inset-0 z-40 bg-black/30 md:hidden"
-            onClick={() => setMobileNavOpen(false)}
+    <div
+      className={`flex h-screen flex-col overflow-hidden reader-theme-${theme} ${
+        theme === "sepia"
+          ? "bg-[#fbf7ee] text-[#292524]"
+          : theme === "midnight"
+            ? "bg-[#0b0f19] text-[#f1f5f9]"
+            : "bg-[#f7f9fb] text-slate-900"
+      }`}
+    >
+      {/* Reader Top Header Bar */}
+      <header
+        className={`sticky top-0 z-40 h-14 border-b backdrop-blur-md shrink-0 w-full transition-colors ${
+          zenMode ? "hidden" : ""
+        } ${
+          theme === "sepia"
+            ? "border-[#e5d8be] bg-[#fbf7ee]/95"
+            : theme === "midnight"
+              ? "border-[#1e293b] bg-[#0b0f19]/95 text-slate-200"
+              : "border-slate-200 bg-white/95 text-slate-800"
+        }`}
+      >
+        {/* Scroll Reading Progress Bar */}
+        <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-slate-100/70 overflow-hidden pointer-events-none">
+          <div
+            className="h-full bg-gradient-to-r from-[#0F172A] via-[#00D2B4] to-[#00D2B4] transition-all duration-75 ease-out"
+            style={{ width: `${scrollProgress}%` }}
           />
-        ) : null}
+        </div>
 
-        <aside
-          className={
-            mobileNavOpen
-              ? "absolute left-0 top-0 z-50 flex h-full w-80 max-w-[85vw] flex-col border-r border-slate-200 bg-slate-50 pt-4 pb-8 text-sm md:hidden"
-              : "hidden"
-          }
-        >
-          <div className="mb-4 flex items-center justify-between px-6 pt-2">
+        <div className="relative flex h-full w-full items-center justify-between px-4 sm:px-6 lg:px-8">
+          {/* Left Brand + Lessons Drawer Toggle */}
+          <div className="flex items-center gap-3 shrink-0 z-10">
             <Link
-              className="flex items-center gap-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150 font-medium text-sm"
-              href={subjectIndexHref}
-              onClick={() => setMobileNavOpen(false)}
+              href="/"
+              className="flex shrink-0 items-center text-indigo-800 hover:opacity-80 transition-opacity"
+              aria-label="Home"
             >
-              <span className="material-symbols-outlined text-lg">arrow_back</span>
-              <span>Back</span>
+              <Image
+                src={logo}
+                alt="FirstPrinciplesAI"
+                width={34}
+                height={34}
+                className="h-8 w-8 object-contain"
+                priority
+              />
             </Link>
-
+            <div className="h-4 w-px bg-slate-200" aria-hidden="true" />
             <button
               type="button"
-              aria-label="Close navigation"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700"
-              onClick={() => setMobileNavOpen(false)}
+              onClick={() => updateLeftNavOpen((v) => !v)}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
+                leftNavOpen
+                  ? "border-slate-400 bg-slate-100 text-[#0F172A]"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
+              }`}
+              aria-label={leftNavOpen ? "Close lessons drawer" : "Open lessons drawer"}
             >
-              <span className="material-symbols-outlined text-[18px]">
-                close
+              <span className="material-symbols-outlined text-[16px] text-slate-500">
+                menu
               </span>
+              <span>Lessons</span>
             </button>
           </div>
 
-          <nav className="flex-grow space-y-1 overflow-y-auto">
-            {effectiveSideNavItems.map((item) => {
-              const active = !!item.active;
+          {/* Center Segmented Reader Tabs */}
+          <nav
+            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-xl bg-slate-100/90 p-1 border border-slate-200/80 shrink-0 shadow-2xs z-10 pointer-events-auto"
+            aria-label="Learning modes"
+          >
+            {tabs.map((tab) => {
+              const active = activeTab === tab.id;
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileNavOpen(false)}
-                  className={
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
                     active
-                      ? "flex items-center gap-3 border-l-4 border-indigo-800 bg-indigo-50 px-6 py-3 font-semibold text-indigo-800 transition-colors duration-150"
-                      : "flex items-center gap-3 px-6 py-3 text-slate-600 hover:bg-slate-100 hover:text-indigo-700 transition-colors duration-150"
-                  }
+                      ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-[#0F172A]"
+                      : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60"
+                  }`}
                 >
-                  <span className="material-symbols-outlined">menu_book</span>
-                  <span className="flex min-w-0 items-center gap-2">
-                    {item.indent ? (
-                      <span className="text-slate-300" aria-hidden>
-                        •
-                      </span>
-                    ) : null}
-                    <span className="truncate">
-                      {renderNavLabel(item.label)}
-                    </span>
+                  <span
+                    className={`material-symbols-outlined text-[15px] ${
+                      active ? "text-[#00D2B4]" : "text-slate-500"
+                    }`}
+                    style={active ? { fontVariationSettings: "'FILL' 1" } : undefined}
+                  >
+                    {tab.icon}
                   </span>
-                </Link>
+                  <span>{tab.label}</span>
+                  {tab.count !== undefined && tab.count > 0 ? (
+                    <span
+                      className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                        active
+                          ? "bg-white/20 text-[#00D2B4]"
+                          : "bg-slate-200/80 text-slate-600"
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  ) : null}
+                </button>
               );
             })}
           </nav>
 
-          <div className="mt-auto space-y-1 px-6">
+          {/* Right Controls */}
+          <div className="flex items-center gap-1.5 shrink-0 z-10">
+            {/* Reading Appearance Popover */}
+            <div ref={appearanceRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setAppearanceOpen((v) => !v)}
+                className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs cursor-pointer ${
+                  appearanceOpen
+                    ? "border-slate-400 bg-slate-100 text-[#0F172A]"
+                    : theme === "midnight"
+                      ? "border-[#1e293b] bg-[#111827] text-slate-200 hover:border-slate-500"
+                      : theme === "sepia"
+                        ? "border-[#e5d8be] bg-[#f5eedc] text-[#292524] hover:border-amber-400"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
+                }`}
+                title="Reading Display & Theme"
+                aria-label="Reading appearance settings"
+              >
+                <span className="material-symbols-outlined text-[17px]">
+                  {theme === "midnight"
+                    ? "dark_mode"
+                    : theme === "sepia"
+                      ? "auto_stories"
+                      : "palette"}
+                </span>
+              </button>
+
+              {appearanceOpen ? (
+                <div
+                  onMouseDown={(e) => e.stopPropagation()}
+                  className={`absolute right-0 top-full mt-1.5 z-50 w-52 rounded-xl border p-2.5 shadow-xl ${
+                    theme === "midnight"
+                      ? "border-[#1e293b] bg-[#111827] text-slate-200 shadow-black/60"
+                      : theme === "sepia"
+                        ? "border-[#e5d8be] bg-[#f5eedc] text-[#292524] shadow-amber-950/20"
+                        : "border-slate-200 bg-white text-slate-800 shadow-slate-200/90"
+                  }`}
+                >
+                  <div className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+                    Reading Theme
+                  </div>
+                  <div className="grid grid-cols-3 gap-1.5 mb-3">
+                    {(
+                      [
+                        { id: "paper", label: "Paper", icon: "light_mode", bg: "bg-white border-slate-200" },
+                        { id: "sepia", label: "Sepia", icon: "auto_stories", bg: "bg-[#f5eedc] border-[#e5d8be]" },
+                        { id: "midnight", label: "Dark", icon: "dark_mode", bg: "bg-[#090d16] text-white border-slate-700" },
+                      ] as const
+                    ).map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => updateTheme(item.id)}
+                        className={`flex flex-col items-center justify-center py-2 px-1 rounded-lg border text-[11px] font-semibold transition-all cursor-pointer ${item.bg} ${
+                          theme === item.id
+                            ? "ring-2 ring-[#00D2B4] font-bold shadow-2xs"
+                            : "opacity-75 hover:opacity-100"
+                        }`}
+                      >
+                        <span className="material-symbols-outlined text-[15px] mb-0.5">{item.icon}</span>
+                        <span>{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    Text Scale
+                  </div>
+                  <div className="grid grid-cols-3 gap-1 mb-3">
+                    {(
+                      [
+                        { id: "compact", label: "Small" },
+                        { id: "normal", label: "Default" },
+                        { id: "large", label: "Large" },
+                      ] as const
+                    ).map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => updateFontSize(item.id)}
+                        className={`py-1.5 rounded-md text-[11px] font-semibold text-center transition-all cursor-pointer ${
+                          fontSize === item.id
+                            ? "bg-[#0F172A] text-white shadow-2xs font-bold"
+                            : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    Focus Mode
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAppearanceOpen(false);
+                      setZenMode(true);
+                    }}
+                    className={`w-full flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                      theme === "midnight"
+                        ? "bg-slate-800 text-slate-200 hover:bg-slate-700"
+                        : theme === "sepia"
+                          ? "bg-[#eedcb4] text-amber-950 hover:bg-[#e6d0a4]"
+                          : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-[#0F172A]"
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">center_focus_strong</span>
+                    <span>Enter Zen Mode</span>
+                  </button>
+                </div>
+              ) : null}
+            </div>
+
+            {/* Zen Focus Mode Button */}
             <button
               type="button"
-              className="mb-4 w-full rounded-lg bg-indigo-900 py-2.5 font-bold text-white transition-colors hover:bg-indigo-700"
+              onClick={() => setZenMode(true)}
+              title="Zen Focus Mode"
+              aria-label="Zen Focus Mode"
+              className={`hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
+                theme === "midnight"
+                  ? "border-[#1e293b] bg-[#111827] text-slate-300 hover:border-slate-500 hover:text-white"
+                  : theme === "sepia"
+                    ? "border-[#e5d8be] bg-[#f5eedc] text-[#292524] hover:border-amber-400"
+                    : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
+              }`}
             >
-              View Certificate
+              <span className="material-symbols-outlined text-[17px]">
+                center_focus_strong
+              </span>
             </button>
-            <Link
-              href="#"
-              onClick={() => setMobileNavOpen(false)}
-              className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+
+            {/* Outline Drawer Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setRightTocOpen((v) => !v)}
+              className={`relative inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs cursor-pointer ${
+                rightTocOpen
+                  ? "border-slate-400 bg-slate-100 text-[#0F172A]"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
+              }`}
+              title={rightTocOpen ? "Close Outline" : "Open Page Outline"}
+              aria-label={rightTocOpen ? "Close outline drawer" : "Open page outline"}
             >
-              <span className="material-symbols-outlined">settings</span>
-              Settings
-            </Link>
-            <Link
-              href="#"
-              onClick={() => setMobileNavOpen(false)}
-              className="flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
-            >
-              <span className="material-symbols-outlined">contact_support</span>
-              Support
-            </Link>
+              <span className="material-symbols-outlined text-[17px] text-slate-600">
+                toc
+              </span>
+              {currentToc.length > 0 ? (
+                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0F172A] px-1 text-[9px] font-bold text-[#00D2B4] shadow-2xs">
+                  {currentToc.length}
+                </span>
+              ) : null}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Sub-Header Mode Tabs */}
+        <div className="flex md:hidden items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-slate-200 bg-slate-50/80 scrollbar-none">
+          {tabs.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
+                  active
+                    ? "bg-[#0F172A] text-white border border-[#0F172A] shadow-2xs font-bold"
+                    : "text-slate-600 hover:text-[#0F172A] bg-transparent"
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined text-[15px] ${
+                    active ? "text-[#00D2B4]" : ""
+                  }`}
+                >
+                  {tab.icon}
+                </span>
+                <span>{tab.label}</span>
+                {tab.count !== undefined && tab.count > 0 ? (
+                  <span
+                    className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                      active
+                        ? "bg-white/20 text-[#00D2B4]"
+                        : "bg-slate-200/80 text-slate-600"
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* Symmetrical 3-Column Body Below Header */}
+      <div className="flex flex-1 min-h-0 w-full overflow-hidden relative">
+        {/* Left Drawer Backdrop (Mobile only) */}
+        {leftNavOpen ? (
+          <div
+            className="fixed inset-0 top-14 z-40 bg-black/5 lg:hidden"
+            onClick={() => updateLeftNavOpen(false)}
+            aria-hidden="true"
+          />
+        ) : null}
+
+        {/* Left Navigation Sidebar / Drawer */}
+        <aside
+          className={`fixed lg:relative left-0 top-14 lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-3.5rem)] lg:h-full flex-col justify-between border-r transition-[transform,width] duration-200 ease-in-out shrink-0 overflow-hidden ${
+            zenMode ? "hidden!" : ""
+          } ${
+            theme === "sepia"
+              ? "border-[#e5d8be] bg-[#fbf7ee]"
+              : theme === "midnight"
+                ? "border-[#1e293b] bg-[#0b0f19] text-slate-200"
+                : "border-slate-200 bg-white"
+          } ${
+            leftNavOpen
+              ? "translate-x-0 w-72 sm:w-80 shadow-xl lg:shadow-none"
+              : "-translate-x-full lg:translate-x-0 w-72 sm:w-80 lg:w-0 lg:border-r-0 shadow-none pointer-events-none lg:pointer-events-auto"
+          }`}
+          aria-label="Lessons navigation drawer"
+        >
+          <div className="w-72 sm:w-80 h-full flex flex-col justify-between shrink-0">
+            <div className="mb-2 px-5 pt-4 shrink-0 flex items-center justify-between border-b border-slate-100 pb-3">
+              <Link
+                href={effectiveBackHref}
+                className="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-150"
+              >
+                <span className="material-symbols-outlined text-base">
+                  arrow_back
+                </span>
+                <span>{effectiveBackLabel}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => updateLeftNavOpen(false)}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                aria-label="Close lessons drawer"
+                title="Collapse sidebar"
+              >
+                <span className="material-symbols-outlined text-[16px]">chevron_left</span>
+              </button>
+            </div>
+
+            {currentNavIdx >= 0 ? (
+              <div className="mx-5 mb-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0">
+                <span>Unit {currentNavIdx + 1} of {effectiveSideNavItems.length}</span>
+                <span className="flex items-center gap-1 text-slate-500">
+                  <span className="material-symbols-outlined text-[13px] text-[#00D2B4]">timer</span>
+                  ~{readTimeMinutes} min read
+                </span>
+              </div>
+            ) : null}
+
+            <nav className="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-100 pb-6">
+              {effectiveSideNavItems.map((item, idx) => {
+                const active = !!item.active;
+                const numStr = String(idx + 1).padStart(2, "0");
+                const itemSlug = item.href.split("/").pop() || "";
+                const isItemCompleted = !!(completedMap[itemSlug] || completedMap[item.href]);
+
+                return (
+                  <div key={`${item.href}-${idx}`} className="flex flex-col">
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                          updateLeftNavOpen(false);
+                        }
+                      }}
+                      className={`group flex items-center justify-between py-3 px-4 transition-all ${
+                        active
+                          ? "bg-slate-100/90 text-[#0F172A] font-bold border-l-[3px] border-[#00D2B4]"
+                          : "text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] hover:pl-5"
+                      }`}
+                    >
+                      <div className="flex items-baseline gap-3 min-w-0 flex-1">
+                        {isItemCompleted ? (
+                          <span className="material-symbols-outlined text-[15px] font-bold text-emerald-600 shrink-0 self-center">
+                            check_circle
+                          </span>
+                        ) : (
+                          <span
+                            className={`text-xs font-mono shrink-0 ${
+                              active
+                                ? "font-bold text-[#00D2B4]"
+                                : "text-slate-400 group-hover:text-[#0F172A] transition-colors"
+                            }`}
+                          >
+                            {numStr}
+                          </span>
+                        )}
+                        <span
+                          className={`text-xs sm:text-[13px] leading-snug ${
+                            active
+                              ? "font-bold text-[#0F172A]"
+                              : "font-normal text-slate-700 group-hover:text-[#0F172A] transition-colors"
+                          }`}
+                        >
+                          {renderNavLabel(item.label)}
+                        </span>
+                      </div>
+                      {isItemCompleted ? (
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded shrink-0">
+                          Done
+                        </span>
+                      ) : (
+                        <span
+                          className={`material-symbols-outlined text-[15px] shrink-0 ml-2 transition-transform ${
+                            active
+                              ? "text-[#00D2B4]"
+                              : "text-slate-300 group-hover:text-[#0F172A] group-hover:translate-x-1"
+                          }`}
+                        >
+                          arrow_forward
+                        </span>
+                      )}
+                    </Link>
+
+                    {/* Subtopics Accordion Under Active Unit */}
+                    {active && subtopics.length > 1 ? (
+                      <div
+                        className={`border-t py-1.5 pl-6 pr-3 space-y-1 transition-colors ${
+                          theme === "sepia"
+                            ? "border-[#e5d8be] bg-[#f4ebd9]/70"
+                            : theme === "midnight"
+                              ? "border-[#1e293b] bg-[#111827]"
+                              : "border-slate-200/70 bg-[#F8FAFC]"
+                        }`}
+                      >
+                        {subtopics.map((sub, sIdx) => {
+                          const isSubActive =
+                            activeTab === "theory" &&
+                            activeSubtopicIndex === sIdx;
+                          return (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              onClick={() => {
+                                setActiveTab("theory");
+                                setActiveSubtopicIndex(sIdx);
+                                if (mainRef.current) {
+                                  mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
+                                }
+                                if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                                  updateLeftNavOpen(false);
+                                }
+                              }}
+                              className={`w-full flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg text-xs transition-all text-left cursor-pointer ${
+                                isSubActive
+                                  ? theme === "sepia"
+                                    ? "bg-[#fbf7ee] text-[#292524] font-bold border border-[#e0d2b7] shadow-2xs"
+                                    : theme === "midnight"
+                                      ? "bg-[#1e293b] text-[#00D2B4] font-bold border border-[#334155] shadow-2xs"
+                                      : "bg-white text-[#0F172A] font-bold border border-slate-200/90 shadow-2xs"
+                                  : theme === "sepia"
+                                    ? "text-[#574c43] hover:text-[#292524] hover:bg-[#eae0cb]/60 font-medium"
+                                    : theme === "midnight"
+                                      ? "text-slate-400 hover:text-white hover:bg-slate-800/60 font-medium"
+                                      : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50 font-medium"
+                              }`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full shrink-0 transition-colors ${
+                                  isSubActive
+                                    ? "bg-[#00D2B4] ring-2 ring-[#00D2B4]/20"
+                                    : theme === "midnight"
+                                      ? "bg-slate-600"
+                                      : "bg-slate-300"
+                                }`}
+                              />
+                              <span className="truncate">{sub.shortTitle}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </nav>
+
+            {/* Bottom Quick Links */}
+            <div className="mt-auto shrink-0 space-y-1 px-5 py-3 border-t border-slate-100 dark:border-slate-800">
+              <Link
+                href="/academy/exam-prep"
+                className="flex items-center gap-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-150"
+              >
+                <span className="material-symbols-outlined text-base text-[#00D2B4]">fact_check</span>
+                <span>Board Exam Prep</span>
+              </Link>
+              <Link
+                href="/ai-lab"
+                className="flex items-center gap-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-150"
+              >
+                <span className="material-symbols-outlined text-base text-[#00D2B4]">science</span>
+                <span>STEM Visual Labs</span>
+              </Link>
+            </div>
           </div>
         </aside>
 
-        <div className="sticky top-0 z-30 border-b border-slate-200 bg-[#f7f9fb]">
-          <div className="flex items-center justify-start gap-1 overflow-x-auto px-3 py-1 text-[10px] font-medium uppercase tracking-[0.04em] text-slate-400">
-            <Link
-              href="/academy"
-              className="hover:text-indigo-600 transition-colors"
-            >
-              Academy
-            </Link>
-            <span className="material-symbols-outlined text-[12px]">
-              chevron_right
-            </span>
-            <Link
-              href={`/academy/${grade}`}
-              className="hover:text-indigo-600 transition-colors"
-            >
-              {grade}
-            </Link>
-            <span className="material-symbols-outlined text-[12px]">
-              chevron_right
-            </span>
-            <Link
-              href={`/academy/${grade}/${subject}`}
-              className="hover:text-indigo-600 transition-colors"
-            >
-              {subject}
-            </Link>
-            <span className="material-symbols-outlined text-[12px]">
-              chevron_right
-            </span>
-            <span className="text-indigo-700">
-              {titleFromSlug(categorySlug)}
-            </span>
-            <span className="material-symbols-outlined text-[12px]">
-              chevron_right
-            </span>
-            <Link
-              href={`/academy/${grade}/${subject}/${categorySlug}/${currentTopicSlug}`}
-              className="text-indigo-700 hover:text-indigo-900 transition-colors"
-            >
-              {displayTitle}
-            </Link>
-          </div>
-        </div>
+        {/* Main Focus Reading Container */}
+        <main
+          ref={mainRef}
+          className={`relative min-h-0 min-w-0 flex-1 overflow-y-auto reader-font-${fontSize} ${
+            theme === "sepia"
+              ? "bg-[#fbf7ee]"
+              : theme === "midnight"
+                ? "bg-[#090d16]"
+                : "bg-[#f7f9fb]"
+          }`}
+        >
+          <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16">
+            {/* ARTICLE HEADER (Shared across tabs) */}
+            <header className="relative border-b border-slate-200/80 pb-6 mb-8">
+              {/* Category Kicker */}
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A890] mb-2 font-mono">
+                <span>{grade.toUpperCase()}</span>
+                <span>•</span>
+                <span>{subjectDisplayName(subject)}</span>
+                <span>•</span>
+                <span>{titleFromSlug(categorySlug)}</span>
+              </div>
 
-        <div className="w-full px-5 pt-3 pb-8 sm:px-6 md:px-16 md:pt-3 md:pb-12">
-          <div className="mb-6 md:hidden">
-            <button
-              type="button"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700"
-              onClick={() => setMobileNavOpen(true)}
-            >
-              <span className="material-symbols-outlined text-[18px]">
-                menu
-              </span>
-              <span>Contents</span>
-            </button>
-          </div>
+              <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
+                {displayTitle}
+              </h1>
 
-          <article className="prose prose-slate max-w-none break-words prose-base md:prose-lg prose-h2:text-2xl prose-h2:leading-tight md:prose-h2:text-3xl prose-h3:text-xl md:prose-h3:text-2xl">
-            {children}
-          </article>
-
-          {video ? (
-            <AcademyVideoCard
-              variant="lesson"
-              title={video.title}
-              youtubeId={video.youtubeId}
-              channelUrl={video.channelUrl}
-              thumbnailUrl={video.thumbnailUrl}
-              embedUrl={video.embedUrl}
-              watchUrl={video.watchUrl}
-            />
-          ) : null}
-
-          {footerNav ?? (
-            <div className="mt-20 flex flex-col gap-8 pt-10 border-t border-slate-200 sm:flex-row sm:items-center sm:justify-between">
-              {prev ? (
-                <Link
-                  href={`/academy/${grade}/${subject}/${categorySlug}/${prev.slug}`}
-                  className="flex items-center gap-3 text-slate-500 hover:text-indigo-700 transition-all"
-                >
-                  <span className="material-symbols-outlined">arrow_back</span>
-                  <div className="text-left">
-                    <div className="text-[10px] uppercase font-bold tracking-widest text-slate-400">
-                      Previous
-                    </div>
-                    <div className="font-semibold text-sm">
-                      {prev.frontmatter.title ?? prev.slug}
-                    </div>
-                  </div>
-                </Link>
-              ) : (
-                <div />
-              )}
-
-              {next ? (
-                <Link
-                  href={`/academy/${grade}/${subject}/${categorySlug}/${next.slug}`}
-                  className="flex items-center gap-3 text-indigo-700 hover:text-indigo-900 transition-all text-right sm:justify-end"
-                >
-                  <div className="text-right">
-                    <div className="text-[10px] uppercase font-bold tracking-widest text-indigo-400">
-                      Next Lesson
-                    </div>
-                    <div className="font-semibold text-sm">
-                      {next.frontmatter.title ?? next.slug}
-                    </div>
-                  </div>
-                  <span className="material-symbols-outlined">
-                    arrow_forward
-                  </span>
-                </Link>
+              {headerDescription || meta?.frontmatter.description ? (
+                <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
+                  {headerDescription || meta?.frontmatter.description}
+                </p>
               ) : null}
-            </div>
-          )}
-        </div>
-      </main>
 
-      <aside className="hidden xl:block w-64 fixed right-0 top-[var(--academy-header-h,2.5rem)] z-40 h-[calc(100vh-var(--academy-header-h,2.5rem))] bg-[#f7f9fb] px-6 pt-4">
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <h5 className="text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400">
-            On this page
-          </h5>
-          {textbookMarkdown ? (
-            <button
-              type="button"
-              onClick={() => setTextbookOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-colors hover:border-indigo-200 hover:text-indigo-700"
-            >
-              <span
-                className="material-symbols-outlined text-[16px]"
-                style={{ fontVariationSettings: '"FILL" 1' }}
-              >
-                book_2
-              </span>
-              Textbook
-            </button>
-          ) : null}
-        </div>
-        <nav className="space-y-3 border-l border-slate-100">
-          {toc.length === 0 ? (
-            <div className="pl-4 text-xs text-slate-400">No headings yet</div>
-          ) : (
-            toc.map((item) => {
-              const children = item.children ?? [];
-              const parentActive =
-                activeTocId === item.id ||
-                children.some((child) => child.id === activeTocId);
-              const parentClass =
-                item.depth === 2
-                  ? parentActive
-                    ? "text-xs font-semibold text-indigo-900"
-                    : "text-xs font-semibold text-indigo-700 hover:text-indigo-900"
-                  : parentActive
-                    ? "text-xs font-medium text-indigo-900"
-                    : "text-xs font-medium text-slate-500 hover:text-indigo-700";
-
-              if (children.length === 0) {
-                return (
-                  <a
-                    key={`${item.id}-${item.depth}`}
-                    className={
-                      item.depth === 2
-                        ? activeTocId === item.id
-                          ? "block pl-4 pr-2 py-1 text-xs font-semibold text-indigo-900 bg-indigo-50 transition-colors"
-                          : "block pl-4 pr-2 py-1 text-xs font-semibold text-indigo-700 hover:text-indigo-900 transition-colors"
-                        : activeTocId === item.id
-                          ? "block pl-6 pr-2 py-1 text-xs font-medium text-indigo-900 bg-indigo-50 transition-colors"
-                          : "block pl-6 pr-2 py-1 text-xs font-medium text-slate-500 hover:text-indigo-700 transition-colors"
-                    }
-                    href={`#${item.id}`}
-                    onClick={() => setActiveTocId(item.id)}
-                  >
-                    {renderNavLabel(item.text)}
-                  </a>
-                );
-              }
-
-              return (
-                <details key={`${item.id}-${item.depth}`} className="group/toc">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-1 py-1 pl-4 pr-1">
-                    <a
-                      className={`${parentClass} min-w-0 truncate transition-colors`}
-                      href={`#${item.id}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveTocId(item.id);
-                      }}
-                    >
-                      {renderNavLabel(item.text)}
-                    </a>
-                    <span className="material-symbols-outlined shrink-0 text-[16px] text-slate-400 transition-transform group-open/toc:rotate-180">
-                      expand_more
+              <div className="reader-byline mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-500 font-medium">
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="material-symbols-outlined text-[15px] text-slate-400">timer</span>
+                  <span>{readTimeMinutes} min read</span>
+                </span>
+                {currentNavIdx >= 0 ? (
+                  <>
+                    <span className="byline-sep text-slate-300">•</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="material-symbols-outlined text-[15px] text-slate-400">bookmark</span>
+                      <span>Unit {currentNavIdx + 1} of {effectiveSideNavItems.length}</span>
                     </span>
-                  </summary>
-                  <div className="mt-1 space-y-1">
-                    {children.map((child) => (
-                      <a
-                        key={child.id}
-                        className={
-                          activeTocId === child.id
-                            ? "block pl-6 pr-2 py-1 text-xs font-medium text-indigo-900 bg-indigo-50 transition-colors"
-                            : "block pl-6 pr-2 py-1 text-xs font-medium text-slate-500 hover:text-indigo-700 transition-colors"
-                        }
-                        href={`#${child.id}`}
-                        onClick={() => setActiveTocId(child.id)}
+                  </>
+                ) : null}
+                <span className="byline-sep text-slate-300">•</span>
+                <a
+                  href="#lesson-discussion"
+                  onClick={() => {
+                    if (typeof window !== "undefined") {
+                      window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
+                    }
+                  }}
+                  className="byline-comments inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F172A] hover:underline transition-colors cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[15px]">forum</span>
+                  <span>Lesson Discussion</span>
+                </a>
+              </div>
+            </header>
+
+            {/* TAB 1: THEORY */}
+            {activeTab === "theory" ? (
+              <div className="space-y-6">
+                <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
+                  {subtopics.length > 1 && currentSubtopic ? (
+                    <AcademyLessonMarkdownClient markdown={currentSubtopic.content} />
+                  ) : (
+                    children ?? <AcademyLessonMarkdownClient markdown={markdown} />
+                  )}
+                </article>
+
+                {subtopics.length > 1 ? (
+                  <SubtopicBottomNav
+                    subtopics={subtopics}
+                    currentIndex={activeSubtopicIndex}
+                    onSelect={handleSelectSubtopic}
+                    hasExercises={hasExercises}
+                    exerciseCount={exerciseQuestions?.length}
+                    theme={theme}
+                    onGoToExercises={() => {
+                      setActiveTab("exercise");
+                      if (mainRef.current) {
+                        mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
+                  />
+                ) : null}
+              </div>
+            ) : null}
+
+            {/* TAB 2: EXERCISES */}
+            {activeTab === "exercise" ? (
+              <div className="space-y-6">
+                {exerciseQuestions && exerciseQuestions.length > 0 ? (
+                  <ExerciseQuestionList
+                    grade={grade}
+                    subject={subject}
+                    module={categorySlug}
+                    lesson={currentTopicSlug}
+                    exerciseSlug={exerciseSlug || undefined}
+                    questions={exerciseQuestions}
+                    activeQuestionNumber={activeExerciseQuestionNum}
+                    activePartLabel={activeExercisePartLabel}
+                    onSelectQuestion={(qNum, partLabel) => {
+                      setActiveExerciseQuestionNum(qNum);
+                      setActiveExercisePartLabel(partLabel);
+                      setExpandedQuestionsMap((prev) => ({
+                        ...prev,
+                        [qNum]: true,
+                      }));
+                    }}
+                    onOpenOutline={() => setRightTocOpen((prev) => !prev)}
+                  />
+                ) : exerciseMarkdown ? (
+                  <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
+                    <AcademyLessonMarkdownClient markdown={exerciseMarkdown} />
+                  </article>
+                ) : (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3 shadow-2xs">
+                    <span className="material-symbols-outlined text-3xl text-slate-400">edit_note</span>
+                    <h3 className="font-bold text-[#0F172A] text-base">Exercises Synchronizing</h3>
+                    <p className="text-xs text-slate-600 max-w-sm mx-auto">
+                      Exercise practice questions for this unit are being prepared. Check back shortly!
+                    </p>
+                  </div>
+                )}
+              </div>
+            ) : null}
+
+            {/* TAB 3: WORKED EXAMPLES */}
+            {activeTab === "examples" ? (
+              <div className="space-y-6">
+                {examples && examples.length > 0 ? (
+                  <div className="space-y-6">
+                    {examples.map((ex, idx) => (
+                      <div
+                        key={ex.id}
+                        id={ex.id}
+                        className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-2xs space-y-4"
                       >
-                        {renderNavLabel(child.text)}
-                      </a>
+                        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6FAF7] text-[#00A890]">
+                            <span className="material-symbols-outlined text-[17px]">lightbulb</span>
+                          </span>
+                          <h3 className="font-bold text-base sm:text-lg text-[#0F172A] leading-snug">
+                            {ex.title}
+                          </h3>
+                        </div>
+
+                        <div className="text-slate-800 leading-relaxed">
+                          <AcademyLessonMarkdownClient markdown={ex.statement} />
+                        </div>
+
+                        {ex.solution ? (
+                          <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-5 mt-4 space-y-2">
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-[#00A890] font-mono flex items-center gap-1.5">
+                              <span className="material-symbols-outlined text-[15px]">check_circle</span>
+                              <span>Step-by-step Solution</span>
+                            </div>
+                            <div className="text-slate-700 leading-relaxed">
+                              <AcademyLessonMarkdownClient markdown={ex.solution} />
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
                     ))}
                   </div>
-                </details>
-              );
-            })
-          )}
-        </nav>
-      </aside>
+                ) : (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3 shadow-2xs">
+                    <span className="material-symbols-outlined text-3xl text-slate-400">lightbulb</span>
+                    <h3 className="font-bold text-[#0F172A] text-base">Examples Included in Theory</h3>
+                    <p className="text-xs text-slate-600 max-w-sm mx-auto">
+                      Worked examples for this topic are integrated throughout the Theory tab. Explore the theory text above.
+                    </p>
+                  </div>
+                )}
+              </div>
+            ) : null}
 
-      {textbookMarkdown ? (
-        <AcademyTextbookPanel
-          isOpen={textbookOpen}
-          onClose={() => setTextbookOpen(false)}
-          title="Textbook"
-          markdown={textbookMarkdown}
-        />
-      ) : null}
+            {/* TAB 4: LECTURE VIDEO */}
+            {activeTab === "lecture" && video ? (
+              <div className="space-y-6">
+                <div id="lecture-player" className="scroll-mt-24">
+                  <AcademyVideoCard
+                    variant="lesson"
+                    title={video.title}
+                    youtubeId={video.youtubeId}
+                    channelUrl={video.channelUrl}
+                    thumbnailUrl={video.thumbnailUrl}
+                    embedUrl={video.embedUrl}
+                    watchUrl={video.watchUrl}
+                  />
+                </div>
+              </div>
+            ) : null}
+
+            {/* TAB 5: TEXTBOOK CHAPTER */}
+            {activeTab === "textbook" && textbookMarkdown ? (
+              <div className="space-y-6">
+                <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
+                  <AcademyLessonMarkdownClient markdown={textbookMarkdown} />
+                </article>
+              </div>
+            ) : null}
+
+            {/* Discussion & Community Comments Section */}
+            <div className="mt-12">
+              <LessonDiscussion
+                key={`academy_${grade}_${subject}_${categorySlug}_${currentTopicSlug}`}
+                lessonKey={`academy_${grade}_${subject}_${categorySlug}_${currentTopicSlug}`}
+                lessonTitle={displayTitle}
+                activeTab="theory"
+                tabLabel="Lesson"
+                theme={theme}
+              />
+            </div>
+
+            {/* Rich Next / Previous Lesson Progression Cards */}
+            {footerNav ?? (
+              <div className="mt-8 grid grid-cols-1 gap-4 pt-8 border-t border-slate-200 sm:grid-cols-2">
+                {prevNav ? (
+                  <Link
+                    href={prevNav.href}
+                    className="group reader-nav-card flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-slate-300 hover:shadow-md"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#00D2B4] transition-colors">
+                      <span className="material-symbols-outlined text-sm transition-transform group-hover:-translate-x-1">
+                        arrow_back
+                      </span>
+                      <span>Previous Lesson</span>
+                    </div>
+                    <div className="mt-2 font-semibold text-base text-slate-900 group-hover:text-[#0F172A] transition-colors line-clamp-1">
+                      {renderNavLabel(prevNav.label)}
+                    </div>
+                  </Link>
+                ) : (
+                  <div className="hidden sm:block" />
+                )}
+
+                {nextNav ? (
+                  <Link
+                    href={nextNav.href}
+                    className="group reader-nav-card flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-2xs transition-all hover:border-slate-300 hover:shadow-md sm:text-right"
+                  >
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 group-hover:text-[#00D2B4] transition-colors sm:justify-end">
+                      <span>Next Lesson</span>
+                      <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+                        arrow_forward
+                      </span>
+                    </div>
+                    <div className="mt-2 font-semibold text-base text-slate-900 group-hover:text-[#0F172A] transition-colors line-clamp-1">
+                      {renderNavLabel(nextNav.label)}
+                    </div>
+                  </Link>
+                ) : null}
+              </div>
+            )}
+          </div>
+        </main>
+
+        {/* Right Drawer Backdrop (Mobile only) */}
+        {rightTocOpen ? (
+          <div
+            className="fixed inset-0 z-40 bg-black/5 lg:hidden"
+            onClick={() => setRightTocOpen(false)}
+            aria-hidden="true"
+          />
+        ) : null}
+
+        {/* Right Dynamic Outline Drawer (TOC) */}
+        <aside
+          className={`fixed lg:relative right-0 top-14 lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-3.5rem)] lg:h-full flex-col border-l transition-all duration-300 ease-in-out shrink-0 overflow-hidden ${
+            zenMode ? "hidden!" : ""
+          } ${
+            theme === "sepia"
+              ? "border-[#e5d8be] bg-[#fbf7ee]"
+              : theme === "midnight"
+                ? "border-[#1e293b] bg-[#0b0f19] text-slate-200"
+                : "border-slate-200 bg-white"
+          } ${
+            rightTocOpen
+              ? "translate-x-0 w-72 sm:w-80 shadow-xl lg:shadow-none"
+              : "translate-x-full lg:translate-x-0 w-72 sm:w-80 lg:w-0 lg:border-l-0 shadow-none"
+          }`}
+          aria-label="Outline navigation drawer"
+        >
+          <div className="w-72 sm:w-80 h-full flex flex-col p-5 shrink-0">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 shrink-0">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-base text-[#00D2B4]">
+                  toc
+                </span>
+                <div>
+                  <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-700 leading-none">
+                    {activeTab === "theory"
+                      ? "Theory Outline"
+                      : activeTab === "exercise"
+                        ? "Questions Outline"
+                        : activeTab === "examples"
+                          ? "Examples Outline"
+                          : activeTab === "lecture"
+                            ? "Lecture Outline"
+                            : "Textbook Outline"}
+                  </h5>
+                  <span className="text-[10px] text-slate-500 font-medium">
+                    {activeTab === "exercise" && exerciseQuestions && exerciseQuestions.length > 0
+                      ? `${exerciseQuestions.length} Questions`
+                      : `${currentToc.length} items • ~${readTimeMinutes} min`}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRightTocOpen(false)}
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                aria-label="Close outline drawer"
+              >
+                <span className="material-symbols-outlined text-[16px]">close</span>
+              </button>
+            </div>
+
+            <nav className="flex-1 min-h-0 space-y-1 overflow-y-auto border-l-2 border-slate-100 pr-1">
+              {activeTab === "exercise" && exerciseQuestions && exerciseQuestions.length > 0 ? (
+                <div className="space-y-1.5 pt-1">
+                  {exerciseQuestions.map((q) => {
+                    const isQuestionActive = activeExerciseQuestionNum === q.number;
+                    const isExpanded = expandedQuestionsMap[q.number] ?? isQuestionActive;
+                    const parts = q.parts ?? [];
+                    const hasParts = parts.length > 0;
+
+                    return (
+                      <div key={q.number} className="rounded-lg transition-colors">
+                        <div
+                          className={`flex items-center justify-between gap-1 py-1.5 px-2 rounded-lg text-xs transition-all ${
+                            isQuestionActive
+                              ? "bg-slate-100 font-bold text-[#0F172A] ring-1 ring-[#00D2B4]"
+                              : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleSelectExerciseQuestion(
+                                q.number,
+                                parts[0]?.label ?? null,
+                              );
+                              if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                                setRightTocOpen(false);
+                              }
+                            }}
+                            className="flex-1 flex items-baseline gap-1.5 min-w-0 text-left cursor-pointer"
+                          >
+                            <span className="font-mono font-bold text-[11px] text-[#00A890] shrink-0">
+                              Q{q.number}
+                            </span>
+                            <span className="min-w-0 text-xs line-clamp-1 leading-snug">
+                              {renderNavLabel(q.statement) || `Question ${q.number}`}
+                            </span>
+                          </button>
+
+                          {hasParts ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleQuestionExpanded(q.number);
+                              }}
+                              className="p-1 rounded hover:bg-slate-200/60 text-slate-400 hover:text-slate-700 transition-colors shrink-0 cursor-pointer"
+                              aria-label={isExpanded ? "Collapse parts" : "Expand parts"}
+                            >
+                              <span className="material-symbols-outlined text-[15px] block">
+                                {isExpanded ? "expand_more" : "chevron_right"}
+                              </span>
+                            </button>
+                          ) : null}
+                        </div>
+
+                        {/* Collapsible Sub-Questions / Parts */}
+                        {hasParts && isExpanded ? (
+                          <div className="ml-4 pl-2 my-1 border-l-2 border-slate-200 space-y-0.5">
+                            {parts.map((p) => {
+                              const isPartActive =
+                                isQuestionActive &&
+                                activeExercisePartLabel?.trim().toLowerCase() ===
+                                  p.label.trim().toLowerCase();
+
+                              return (
+                                <button
+                                  key={p.label}
+                                  type="button"
+                                  onClick={() => {
+                                    handleSelectExerciseQuestion(q.number, p.label);
+                                    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                                      setRightTocOpen(false);
+                                    }
+                                  }}
+                                  className={`w-full flex items-baseline gap-2 py-1 px-2 rounded-md text-[11px] transition-all text-left cursor-pointer ${
+                                    isPartActive
+                                      ? "bg-[#E6FAF7] font-bold text-[#00A890] ring-1 ring-[#00D2B4]"
+                                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                  }`}
+                                >
+                                  <span className="font-mono font-semibold shrink-0">
+                                    ({p.label})
+                                  </span>
+                                  <span className="min-w-0 text-xs line-clamp-1 leading-snug">
+                                    {renderNavLabel(p.text || `Part (${p.label})`)}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : currentToc.length === 0 ? (
+                <div className="pl-3 text-xs text-slate-400">No outline items available</div>
+              ) : (
+                flattenToc(currentToc).map((item, idx) => {
+                  const isActive = activeTocId === item.id;
+                  return (
+                    <a
+                      key={`${item.id}-${idx}`}
+                      className={`block py-1.5 transition-all text-xs -ml-[2px] leading-snug rounded-r ${
+                        item.depth === 2
+                          ? "pl-3.5 pr-2 font-medium"
+                          : "pl-6 pr-2 text-[11px]"
+                      } ${
+                        isActive
+                          ? "border-l-2 border-[#00D2B4] font-bold text-[#0F172A] bg-slate-100/80"
+                          : "border-l-2 border-transparent text-slate-500 hover:text-slate-900 hover:border-slate-300"
+                      }`}
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(item.id);
+                        if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                          setRightTocOpen(false);
+                        }
+                      }}
+                    >
+                      <span className="line-clamp-2">{renderNavLabel(item.text)}</span>
+                    </a>
+                  );
+                })
+              )}
+            </nav>
+
+            {/* Quick-action to Lesson Discussion */}
+            <div className="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800 shrink-0">
+              <a
+                href="#lesson-discussion"
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
+                    if (window.innerWidth < 1024) {
+                      setRightTocOpen(false);
+                    }
+                  }
+                }}
+                className="flex items-center justify-between p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-[#0F172A] border border-slate-200 transition-colors text-xs font-semibold cursor-pointer"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">forum</span>
+                  <span>Lesson Discussion</span>
+                </div>
+                <span className="material-symbols-outlined text-[14px]">arrow_downward</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        {/* Floating Zen Focus Mode Exit Pill */}
+        {zenMode ? (
+          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setZenMode(false)}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-[#0F172A]/90 text-white px-4 py-2.5 text-xs font-semibold shadow-2xl backdrop-blur-md hover:bg-[#0F172A] hover:scale-105 transition-all cursor-pointer"
+              title="Exit Zen Focus Mode (or press Esc)"
+            >
+              <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">fullscreen_exit</span>
+              <span>Exit Zen Mode (Esc)</span>
+            </button>
+          </div>
+        ) : null}
+
+        {/* Textbook Slide-Over Panel */}
+        {textbookMarkdown ? (
+          <AcademyTextbookPanel
+            isOpen={textbookOpen}
+            onClose={() => setTextbookOpen(false)}
+            title="Textbook Chapter"
+            markdown={textbookMarkdown}
+          />
+        ) : null}
+      </div>
     </div>
   );
 }

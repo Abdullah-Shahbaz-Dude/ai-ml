@@ -1,0 +1,659 @@
+"use client";
+
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+
+type SubjectInfo = {
+  slug: string;
+  title: string;
+  description: string;
+  icon: string;
+  available: boolean;
+  topicCount?: string;
+  chaptersCount?: string;
+};
+
+const GRADE_METADATA: Record<
+  string,
+  {
+    gradeName: string;
+    subheading: string;
+    description: string;
+    badge: string;
+    subjects: SubjectInfo[];
+  }
+> = {
+  "9th": {
+    gradeName: "Class 9th (Matriculation Part I)",
+    subheading: "Foundational Secondary STEM & National Curriculum",
+    description:
+      "Core secondary sciences covering physical measurements, kinematics, dynamics, algebraic factorization, matrices, and computer architecture.",
+    badge: "MATRIC PART I • FBISE & PUNJAB BOARDS",
+    subjects: [
+      {
+        slug: "physics",
+        title: "Physics",
+        description: "Physical quantities, kinematics, dynamics, gravitation, and properties of matter.",
+        icon: "science",
+        available: true,
+        chaptersCount: "9 Chapters",
+        topicCount: "35+ Lessons",
+      },
+      {
+        slug: "math",
+        title: "Mathematics",
+        description: "Matrices & determinants, real & complex numbers, logarithms, algebraic formulas, and factorizations.",
+        icon: "calculate",
+        available: true,
+        chaptersCount: "17 Chapters",
+        topicCount: "60+ Exercises",
+      },
+      {
+        slug: "computer",
+        title: "Computer Science",
+        description: "Fundamentals of computers, memory & storage, binary data representation, and computer networks.",
+        icon: "computer",
+        available: true,
+        chaptersCount: "5 Chapters",
+        topicCount: "25+ Lessons",
+      },
+      {
+        slug: "chemistry",
+        title: "Chemistry",
+        description: "Fundamentals of chemistry, atomic structure, periodic table, chemical bonding, and solutions.",
+        icon: "experiment",
+        available: true,
+        chaptersCount: "8 Chapters",
+        topicCount: "Book Notes",
+      },
+      {
+        slug: "biology",
+        title: "Biology",
+        description: "Introduction to biology, cellular biology, biodiversity, enzymes, and bioenergetics.",
+        icon: "biotech",
+        available: true,
+        chaptersCount: "9 Chapters",
+        topicCount: "Book Notes",
+      },
+    ],
+  },
+  "10th": {
+    gradeName: "Class 10th (Matriculation Part II)",
+    subheading: "Advanced Secondary Sciences & Board Examination Prep",
+    description:
+      "Complete your secondary school certificate. Master wave acoustics, geometrical optics, electrostatics, coordinate geometry, and trigonometry.",
+    badge: "MATRIC PART II • FBISE & PUNJAB BOARDS",
+    subjects: [
+      {
+        slug: "physics",
+        title: "Physics",
+        description: "Simple harmonic motion, sound waves, geometrical optics, electrostatics, electromagnetism, and atomic physics.",
+        icon: "science",
+        available: true,
+        chaptersCount: "9 Chapters",
+        topicCount: "38+ Lessons",
+      },
+      {
+        slug: "math",
+        title: "Mathematics",
+        description: "Quadratic equations, theory of quadratic equations, variations, sets & functions, and trigonometry.",
+        icon: "calculate",
+        available: true,
+        chaptersCount: "13 Chapters",
+        topicCount: "50+ Exercises",
+      },
+      {
+        slug: "computer",
+        title: "Computer Science",
+        description: "Problem solving, introduction to programming in C, control structures, and HTML web fundamentals.",
+        icon: "computer",
+        available: true,
+        chaptersCount: "5 Chapters",
+        topicCount: "28+ Lessons",
+      },
+      {
+        slug: "chemistry",
+        title: "Chemistry",
+        description: "Chemical equilibrium, acids, bases & salts, organic chemistry, hydrocarbons, and environmental chemistry.",
+        icon: "experiment",
+        available: true,
+        chaptersCount: "8 Chapters",
+        topicCount: "Book Notes",
+      },
+      {
+        slug: "biology",
+        title: "Biology",
+        description: "Gaseous exchange, homeostasis, coordination & control, reproduction, and biotechnology.",
+        icon: "biotech",
+        available: true,
+        chaptersCount: "9 Chapters",
+        topicCount: "Book Notes",
+      },
+    ],
+  },
+  "11th": {
+    gradeName: "Class 11th (Intermediate / FSc Part I)",
+    subheading: "Higher Secondary Pre-Engineering & ICS Foundations",
+    description:
+      "The rigorous gateway to engineering and artificial intelligence. Vector mechanics, rotational dynamics, matrices, and software engineering models.",
+    badge: "FSC / ICS PART I • FBISE & PUNJAB BOARDS",
+    subjects: [
+      {
+        slug: "physics",
+        title: "Physics",
+        description: "Measurements, vectors & equilibrium, motion & force, work & energy, circular motion, fluid dynamics, and thermodynamics.",
+        icon: "science",
+        available: true,
+        chaptersCount: "11 Chapters",
+        topicCount: "75+ Lessons & Exercises",
+      },
+      {
+        slug: "math",
+        title: "Mathematics",
+        description: "Number systems, sets & functions, matrices & determinants, quadratic equations, partial fractions, and trigonometry.",
+        icon: "calculate",
+        available: true,
+        chaptersCount: "14 Chapters",
+        topicCount: "85+ Solved Exercises",
+      },
+      {
+        slug: "computer",
+        title: "Computer Science",
+        description: "Overview of software development, SDLC models, algorithm analysis, computer networks, and emerging technologies.",
+        icon: "computer",
+        available: true,
+        chaptersCount: "6 Chapters",
+        topicCount: "40+ Detailed Units",
+      },
+      {
+        slug: "chemistry",
+        title: "Chemistry",
+        description: "Stoichiometry, atomic structure, chemical bonding, reaction kinetics, and electrochemistry.",
+        icon: "experiment",
+        available: true,
+        chaptersCount: "16 Chapters",
+        topicCount: "Book Notes",
+      },
+    ],
+  },
+  "12th": {
+    gradeName: "Class 12th (Intermediate / FSc Part II)",
+    subheading: "Senior Higher Secondary & Engineering Entry Preparation",
+    description:
+      "Advanced calculus, analytical geometry, electrostatics, electromagnetism, modern physics, relational databases, and structured C/C++ programming.",
+    badge: "FSC / ICS PART II • FBISE & PUNJAB BOARDS",
+    subjects: [
+      {
+        slug: "physics",
+        title: "Physics",
+        description: "Electrostatics, current electricity, electromagnetism, electromagnetic induction, alternating current, electronics, and nuclear physics.",
+        icon: "science",
+        available: true,
+        chaptersCount: "10 Chapters",
+        topicCount: "70+ Lessons & Solved Exercises",
+      },
+      {
+        slug: "math",
+        title: "Mathematics",
+        description: "Functions & limits, differentiation rules, integration calculus, introduction to analytic geometry, and linear programming.",
+        icon: "calculate",
+        available: true,
+        chaptersCount: "7 Chapters",
+        topicCount: "90+ Solved Exercises",
+      },
+      {
+        slug: "computer",
+        title: "Computer Science",
+        description: "Database basics, relational normalization, Microsoft Access, structured programming in C, loops, and pointers.",
+        icon: "computer",
+        available: true,
+        chaptersCount: "14 Chapters",
+        topicCount: "55+ Lessons",
+      },
+      {
+        slug: "chemistry",
+        title: "Chemistry",
+        description: "Periodic classification, s & p block elements, transition elements, organic chemistry, alkyl halides, and biochemistry.",
+        icon: "experiment",
+        available: true,
+        chaptersCount: "16 Chapters",
+        topicCount: "Book Notes",
+      },
+    ],
+  },
+};
+
+type ActiveGradeTab = "9th" | "10th" | "11th" | "12th" | "exam-prep";
+
+export default function AcademyHubClient() {
+  const searchParams = useSearchParams();
+  const initialGradeParam = searchParams.get("grade") as ActiveGradeTab | null;
+
+  const validGrades: ActiveGradeTab[] = ["9th", "10th", "11th", "12th", "exam-prep"];
+  const [activeTab, setActiveTab] = useState<ActiveGradeTab>(
+    initialGradeParam && validGrades.includes(initialGradeParam)
+      ? initialGradeParam
+      : "9th"
+  );
+
+  useEffect(() => {
+    const p = searchParams.get("grade") as ActiveGradeTab | null;
+    if (p && validGrades.includes(p)) {
+      setActiveTab(p);
+    }
+  }, [searchParams]);
+
+  const handleTabChange = (tab: ActiveGradeTab) => {
+    setActiveTab(tab);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("grade", tab);
+      window.history.replaceState(null, "", url.toString());
+    } catch {}
+  };
+
+  const currentGradeMeta = GRADE_METADATA[activeTab];
+
+  return (
+    <div className="w-full bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
+      <div className="relative">
+        {/* =========================================================================
+            1. MONUMENTAL HERO SECTION (EDITORIAL HOMEPAGE ALIGNED)
+           ========================================================================= */}
+        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+          <div className="mx-auto max-w-7xl">
+            {/* Top Tag Pill */}
+            <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-mono font-semibold text-slate-700 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#00D2B4]" />
+              <span>ACADEMIC RIGOR • 9TH TO 12TH & FBISE/PUNJAB BOARDS</span>
+            </div>
+
+            {/* Massive Bold Headlines (3 Lines) */}
+            <div className="space-y-1 sm:space-y-2 max-w-6xl">
+              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+                Master The
+              </h1>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+                <span>Academic</span>
+                <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
+                  theory.
+                </span>
+              </h1>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+                Excel in Boards & STEM.
+              </h1>
+            </div>
+
+            {/* Asymmetric Subtitle & Action Grid */}
+            <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
+              <div className="lg:col-span-7">
+                <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl font-sans">
+                  A first-principles curriculum covering Matriculation, Intermediate FSc,
+                  and Pakistani Board Exams with step-by-step textbook solutions,
+                  SLO-aligned MCQs, and interactive STEM simulations.
+                </p>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-3.5">
+                <a
+                  href="#grade-subjects"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
+                >
+                  <span>Select Class ({activeTab.toUpperCase()})</span>
+                  <span className="text-[#00D2B4] font-mono text-sm group-hover:translate-x-1 transition-transform">
+                    ↓
+                  </span>
+                </a>
+                <Link
+                  href="/academy/exam-prep"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] transition-all hover:bg-slate-50 shadow-sm active:scale-95 border-0 cursor-pointer"
+                >
+                  <span>Board Exam MCQs</span>
+                  <span className="text-[#00D2B4] font-mono text-xs">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            2. HIGH-TRUST METRICS BAR (CRISP WHITE WITH 4-DISCIPLINE ACCENTS)
+           ========================================================================= */}
+        <section className="border-b border-slate-200/60 bg-white py-10 px-6 font-mono shadow-2xs">
+          <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div className="border-l-[3px] border-[#00D2B4] pl-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+                4 Grades
+              </div>
+              <div className="text-xs uppercase text-slate-500 mt-1">
+                9th, 10th, 11th & 12th
+              </div>
+            </div>
+            <div className="border-l-[3px] border-[#8B5CF6] pl-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+                5 Fields
+              </div>
+              <div className="text-xs uppercase text-slate-500 mt-1">
+                Physics, Math, CS, Chem, Bio
+              </div>
+            </div>
+            <div className="border-l-[3px] border-[#FBB05B] pl-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+                550+ MCQs
+              </div>
+              <div className="text-xs uppercase text-slate-500 mt-1">
+                SLO Board Question Bank
+              </div>
+            </div>
+            <div className="border-l-[3px] border-[#3B82F6] pl-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+                100% Solved
+              </div>
+              <div className="text-xs uppercase text-slate-500 mt-1">
+                Book Questions & Derivations
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            3. DIRECT GRADE TABS & INLINE SUBJECTS EXPLORER
+           ========================================================================= */}
+        <section id="grade-subjects" className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <div className="inline-flex items-center gap-2 mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#00D2B4]" />
+                <span className="text-xs font-mono font-bold tracking-wider text-slate-400 uppercase">
+                  Curriculum Subjects
+                </span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
+                Select a Class & Subject to Study
+              </h2>
+              <p className="mt-2 text-base text-slate-600 max-w-2xl">
+                Choose your grade below to immediately view all textbook chapters, theory notes,
+                solved exercises, and board past papers without leaving this page.
+              </p>
+            </div>
+
+            {/* Direct Grade Tabs (9th, 10th, 11th, 12th, Board Exam Prep) */}
+            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/50 rounded-2xl border border-slate-200/60 self-start md:self-auto">
+              <button
+                type="button"
+                onClick={() => handleTabChange("9th")}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === "9th"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#0F172A]"
+                }`}
+              >
+                9th Class
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTabChange("10th")}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === "10th"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#0F172A]"
+                }`}
+              >
+                10th Class
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTabChange("11th")}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === "11th"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#0F172A]"
+                }`}
+              >
+                11th Class (FSc)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTabChange("12th")}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === "12th"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#0F172A]"
+                }`}
+              >
+                12th Class (FSc)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTabChange("exam-prep")}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === "exam-prep"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#0F172A]"
+                }`}
+              >
+                Board Exam Prep
+              </button>
+            </div>
+          </div>
+
+          {/* TAB CONTENT: GRADE SUBJECTS GRID */}
+          {activeTab !== "exam-prep" && currentGradeMeta ? (
+            <div>
+              {/* Selected Grade Context Header */}
+              <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+                <div>
+                  <div className="inline-flex items-center gap-2 mb-2 px-3 py-0.5 rounded-full bg-[#E6FAF7] border border-[#B3F2E9] text-xs font-mono font-bold text-[#00A890]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
+                    <span>{currentGradeMeta.badge}</span>
+                  </div>
+                  <h3 className="text-xl font-black text-[#0F172A] tracking-tight">
+                    {currentGradeMeta.gradeName}
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-0.5">
+                    {currentGradeMeta.description}
+                  </p>
+                </div>
+
+                <Link
+                  href="/academy/exam-prep"
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white px-5 py-3 text-xs font-bold text-[#0F172A] transition-all shrink-0"
+                >
+                  <span className="material-symbols-outlined text-base text-[#00D2B4]">fact_check</span>
+                  <span>{activeTab} Board MCQs & Schemes</span>
+                  <span className="font-mono text-sm text-[#00D2B4]">→</span>
+                </Link>
+              </div>
+
+              {/* Exact Subject Cards Grid Matching Screenshot */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {currentGradeMeta.subjects.map((sub) => (
+                  <div
+                    key={sub.slug}
+                    className="group flex flex-col justify-between rounded-3xl border border-slate-200/70 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5 hover:border-slate-300"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-5">
+                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] transition-colors">
+                          <span className="material-symbols-outlined text-2xl">
+                            {sub.icon}
+                          </span>
+                        </div>
+                        {sub.chaptersCount ? (
+                          <span className="font-mono text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                            {sub.chaptersCount}
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <h3 className="text-xl font-black text-[#0F172A] tracking-tight group-hover:text-[#00D2B4] transition-colors">
+                        {sub.title}
+                      </h3>
+                      {sub.topicCount ? (
+                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00A890] mt-0.5">
+                          {sub.topicCount}
+                        </div>
+                      ) : null}
+
+                      <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                        {sub.description}
+                      </p>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="mt-6 pt-5 border-t border-slate-100 space-y-2">
+                      <Link
+                        href={`/academy/${activeTab}/${sub.slug}`}
+                        className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B]"
+                      >
+                        <span>Open Subject Dashboard</span>
+                        <span className="font-mono text-sm text-[#00D2B4] group-hover:translate-x-1 transition-transform">
+                          →
+                        </span>
+                      </Link>
+
+                      <div className="flex items-center gap-1.5 pt-1">
+                        <Link
+                          href={`/academy/${activeTab}/${sub.slug}?view=theory`}
+                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition-colors"
+                        >
+                          Theory
+                        </Link>
+                        <Link
+                          href={`/academy/${activeTab}/${sub.slug}?view=exercise`}
+                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition-colors"
+                        >
+                          Exercises
+                        </Link>
+                        <Link
+                          href={`/academy/${activeTab}/${sub.slug}?view=lectures`}
+                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition-colors"
+                        >
+                          Videos
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            /* Board Exam Prep Content Card */
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#E6FAF7] border border-[#B3F2E9] text-xs font-mono font-bold text-[#00A890]">
+                    <span>FBISE ISLAMABAD</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A]">
+                    Federal Board Pairing Schemes
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600">
+                    Official paper pattern, question distributions, SLO marks breakdowns for Class 9, 10, 11, and 12.
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-slate-100">
+                  <Link
+                    href="/academy/exam-prep"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B]"
+                  >
+                    <span>View FBISE Schemes</span>
+                    <span className="font-mono text-[#00D2B4]">→</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono font-bold text-blue-700">
+                    <span>PUNJAB BOARDS</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A]">
+                    Punjab Boards Pairing Schemes
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600">
+                    BISE Lahore, Rawalpindi, Faisalabad, Gujranwala, and Multan pairing schemes and model papers.
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-slate-100">
+                  <Link
+                    href="/academy/exam-prep"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B]"
+                  >
+                    <span>View Punjab Schemes</span>
+                    <span className="font-mono text-[#00D2B4]">→</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-mono font-bold text-amber-700">
+                    <span>550+ MCQS</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A]">
+                    Interactive Board MCQ Bank
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600">
+                    Practice chapter-by-chapter past paper MCQs with real-time scoring and instant SLO rationales.
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-slate-100">
+                  <Link
+                    href="/academy/exam-prep"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B]"
+                  >
+                    <span>Launch MCQ Practice</span>
+                    <span className="font-mono text-[#00D2B4]">→</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* =========================================================================
+            4. PEDAGOGICAL BRIDGE CALLOUT: HIGH SCHOOL STEM TO AI
+           ========================================================================= */}
+        <section className="border-t border-slate-200/60 bg-[#0F172A] text-white px-6 py-20 relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#00D2B4_1px,transparent_1px)] [background-size:16px_16px]" />
+          <div className="relative mx-auto max-w-7xl flex flex-col lg:flex-row items-center justify-between gap-10">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 mb-4 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-mono font-semibold text-[#00D2B4]">
+                <span className="w-2 h-2 rounded-full bg-[#00D2B4]" />
+                <span>PEDAGOGICAL BRIDGE • FROM ACADEMICS TO ARTIFICIAL INTELLIGENCE</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+                Connect High School Science Directly to Modern AI.
+              </h2>
+              <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-sans">
+                Why study vectors? Because embeddings are high-dimensional vectors.
+                Why study derivatives? Because backpropagation is the multivariate chain rule.
+                Why study optics? Because self-attention calculates wave interference in semantic space.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+              <Link
+                href="/ai-lab"
+                className="inline-flex items-center gap-3 rounded-xl bg-[#00D2B4] px-8 py-4 text-sm font-bold text-[#0F172A] transition-all hover:bg-[#00ebd0] hover:shadow-lg hover:shadow-[#00D2B4]/20 active:scale-95"
+              >
+                <span className="material-symbols-outlined text-lg">science</span>
+                <span>Open 33+ Interactive Labs</span>
+                <span className="font-mono">→</span>
+              </Link>
+              <Link
+                href="/ai-ml"
+                className="inline-flex items-center gap-2 rounded-xl bg-slate-800 px-6 py-4 text-sm font-bold text-white transition-all hover:bg-slate-700 active:scale-95 border border-slate-700"
+              >
+                <span>View Full AI/ML Curriculum</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

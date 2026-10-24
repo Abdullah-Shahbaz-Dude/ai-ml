@@ -15,7 +15,6 @@ export default function Home() {
     string,
     {
       title: string;
-      track: string;
       href: string;
       duration: string;
       units: number;
@@ -24,7 +23,6 @@ export default function Home() {
   > = {
     "ai-beginner": {
       title: "Python Architecture & Computational Bedrock",
-      track: "Track 01",
       href: "/ai-ml/python",
       duration: "18h",
       units: 12,
@@ -32,7 +30,6 @@ export default function Home() {
     },
     "ai-intermediate": {
       title: "Linear Algebra & Geometric Spaces for AI",
-      track: "Track 02",
       href: "/ai-ml/math-for-ai",
       duration: "22h",
       units: 10,
@@ -40,7 +37,6 @@ export default function Home() {
     },
     "ai-advanced": {
       title: "Deep Learning Graphs & Transformer Attention",
-      track: "Track 05 & 06",
       href: "/ai-ml/deep-learning",
       duration: "32h",
       units: 16,
@@ -48,7 +44,6 @@ export default function Home() {
     },
     "stem-beginner": {
       title: "Secondary STEM Foundations (9th & 10th Grade)",
-      track: "STEM Track",
       href: "/academy/9th",
       duration: "Full Year",
       units: 24,
@@ -56,7 +51,6 @@ export default function Home() {
     },
     "stem-intermediate": {
       title: "Higher Secondary FSc Calculus & Vector Physics",
-      track: "FSc I & II",
       href: "/academy/11th",
       duration: "Full Year",
       units: 30,
@@ -64,7 +58,6 @@ export default function Home() {
     },
     "stem-advanced": {
       title: "FBISE & Punjab Boards Exam Prep Vault",
-      track: "Board Prep",
       href: "/academy/exam-prep",
       duration: "550+ MCQs",
       units: 18,
@@ -72,7 +65,6 @@ export default function Home() {
     },
     "lab-beginner": {
       title: "Interactive AI Lab: Matrix & Vector Visualizer",
-      track: "AI Lab",
       href: "/ai-lab",
       duration: "Self-Paced",
       units: 33,
@@ -80,7 +72,6 @@ export default function Home() {
     },
     "lab-intermediate": {
       title: "Interactive AI Lab: Attention & LoRA Workstations",
-      track: "AI Lab",
       href: "/ai-lab",
       duration: "Self-Paced",
       units: 33,
@@ -88,7 +79,6 @@ export default function Home() {
     },
     "lab-advanced": {
       title: "Interactive AI Lab: Quantization & Optimizer Arena",
-      track: "AI Lab",
       href: "/ai-lab",
       duration: "Self-Paced",
       units: 33,
@@ -96,7 +86,6 @@ export default function Home() {
     },
     "practice-beginner": {
       title: "Practice Arena: Vector Norm & Dot Product Drills",
-      track: "Practice",
       href: "/practice",
       duration: "30+ Drills",
       units: 10,
@@ -104,7 +93,6 @@ export default function Home() {
     },
     "practice-intermediate": {
       title: "Practice Arena: Mean Squared Error & Cross-Entropy",
-      track: "Practice",
       href: "/practice",
       duration: "30+ Drills",
       units: 15,
@@ -112,7 +100,6 @@ export default function Home() {
     },
     "practice-advanced": {
       title: "Practice Arena: Attention Heads & Matrix Derivatives",
-      track: "Practice",
       href: "/practice",
       duration: "30+ Drills",
       units: 20,
@@ -333,9 +320,6 @@ export default function Home() {
                   <div className="flex items-center gap-2 font-mono text-xs">
                     <span className="font-bold text-[#0F766E] uppercase">
                       Recommended for you:
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#CCFBF1] text-[#0F766E] font-bold text-[10px]">
-                      {activeRec.track}
                     </span>
                     <span className="text-slate-300">•</span>
                     <span className="text-slate-600">{activeRec.duration}</span>

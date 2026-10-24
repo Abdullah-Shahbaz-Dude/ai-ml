@@ -679,7 +679,7 @@ export default function Header() {
   const pathname = usePathname();
   const pathParts = (pathname ?? "").split("/").filter(Boolean);
   const hideHeader =
-    (pathParts[0] === "academy" && pathParts.length >= 3) ||
+    (pathParts[0] === "academy" && pathParts.length >= 4) ||
     pathParts[0] === "learn" ||
     (pathParts[0] === "ai-ml" && pathParts.length >= 3);
 

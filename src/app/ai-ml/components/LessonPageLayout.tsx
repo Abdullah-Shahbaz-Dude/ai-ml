@@ -178,6 +178,8 @@ type Props = {
   video?: LessonVideoProp | null;
 };
 
+let cachedAimlLeftNavOpen = true;
+
 export default function LessonPageLayout({
   sectionLabel,
   sectionSlug,
@@ -207,7 +209,7 @@ export default function LessonPageLayout({
   }, [markdown]);
 
   const mainRef = useRef<HTMLElement>(null);
-  const [leftNavOpen, setLeftNavOpen] = useState(false);
+  const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => cachedAimlLeftNavOpen);
   const [theme, setTheme] = useState<ReaderTheme>("paper");
   const [fontSize, setFontSize] = useState<ReaderFontSize>("normal");
   const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
@@ -312,18 +314,22 @@ export default function LessonPageLayout({
     try {
       const saved = localStorage.getItem("aiml_left_nav_open");
       if (saved !== null) {
-        setLeftNavOpen(saved === "true");
+        const val = saved === "true";
+        cachedAimlLeftNavOpen = val;
+        setLeftNavOpen(val);
         return;
       }
     } catch {}
-    if (window.innerWidth >= 1200) {
-      setLeftNavOpen(true);
+    if (window.innerWidth < 1024) {
+      cachedAimlLeftNavOpen = false;
+      setLeftNavOpen(false);
     }
   }, []);
 
   const updateLeftNavOpen = (value: boolean | ((prev: boolean) => boolean)) => {
     setLeftNavOpen((prev) => {
       const next = typeof value === "function" ? value(prev) : value;
+      cachedAimlLeftNavOpen = next;
       if (typeof window !== "undefined") {
         try {
           localStorage.setItem("aiml_left_nav_open", String(next));
@@ -851,7 +857,7 @@ export default function LessonPageLayout({
 
         {/* Left Navigation Sidebar / Drawer */}
         <aside
-          className={`fixed lg:relative left-0 top-14 lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-3.5rem)] lg:h-full flex-col justify-between border-r transition-all duration-300 ease-in-out shrink-0 overflow-hidden ${
+          className={`fixed lg:relative left-0 top-14 lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-3.5rem)] lg:h-full flex-col justify-between border-r transition-[transform,width] duration-200 ease-in-out shrink-0 overflow-hidden ${
             zenMode ? "hidden!" : ""
           } ${
             theme === "sepia"
@@ -862,7 +868,7 @@ export default function LessonPageLayout({
           } ${
             leftNavOpen
               ? "translate-x-0 w-72 sm:w-80 shadow-xl lg:shadow-none"
-              : "-translate-x-full lg:translate-x-0 w-72 sm:w-80 lg:w-0 lg:border-r-0 shadow-none"
+              : "-translate-x-full lg:translate-x-0 w-72 sm:w-80 lg:w-0 lg:border-r-0 shadow-none pointer-events-none lg:pointer-events-auto"
           }`}
           aria-label="Lessons navigation drawer"
         >
@@ -907,7 +913,7 @@ export default function LessonPageLayout({
 
                 return (
                   <Link
-                    key={item.href}
+                    key={`${item.href}-${idx}`}
                     href={item.href}
                     onClick={() => {
                       if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -1032,19 +1038,7 @@ export default function LessonPageLayout({
                 </div>
               </header>
 
-              <article className="prose prose-slate w-full max-w-none! break-words">
-                <style>{`
-                  .prose > h1:first-of-type,
-                  .prose h1:first-child,
-                  .prose > h2:first-of-type,
-                  .prose > h2:first-child {
-                    display: none !important;
-                  }
-                  .prose > :first-child {
-                    margin-top: 0 !important;
-                    padding-top: 0 !important;
-                  }
-                `}</style>
+              <article className="prose prose-slate lesson-article w-full max-w-none! break-words">
                 {children}
               </article>
             </div>
@@ -1288,11 +1282,11 @@ export default function LessonPageLayout({
             {currentToc.length === 0 ? (
               <div className="pl-3 text-xs text-slate-400">No outline items available</div>
             ) : (
-              currentToc.map((item) => {
+              currentToc.map((item, idx) => {
                 const isActive = activeTocId === item.id;
                 return (
                   <a
-                    key={`${item.id}-${item.depth}`}
+                    key={`${item.id}-${idx}`}
                     className={`block py-1.5 transition-all text-xs -ml-[2px] leading-snug rounded-r ${
                       item.depth === 2
                         ? "pl-3.5 pr-2 font-medium"

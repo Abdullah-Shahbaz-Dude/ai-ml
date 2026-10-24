@@ -14,13 +14,17 @@ import {
   academyModuleUrlSlug,
   getAcademyLessonVideo,
 } from "@/lib/content/academyVideos";
-import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
-import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
-import ExerciseQuestionList from "@/app/academy/components/ExerciseQuestionList";
 import {
-  questionPartId,
-  type ExerciseQuestion,
-} from "@/app/academy/components/exerciseQuestions";
+  extractExamplesFromMarkdown,
+  resolveAssociatedExercise,
+  resolveAssociatedTheorySlug,
+  type AcademyWorkedExample,
+} from "@/lib/content/academyUnitContent";
+import AcademyLessonPageLayout, {
+  type AcademyReaderTab,
+} from "@/app/academy/components/AcademyLessonPageLayout";
+import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
+import type { ExerciseQuestion } from "@/app/academy/components/exerciseQuestions";
 
 type Params = {
   grade: string;
@@ -45,24 +49,84 @@ export default async function Page(props: { params: Promise<Params> }) {
   );
   if (!meta) notFound();
 
-  const mdxPath = academyAbs(
-    grade,
-    subject,
-    onDiskModule,
-    `${onDiskLesson}.mdx`,
-  );
-
-  const questionsPath = academyAbs(
-    grade,
-    subject,
-    onDiskModule,
-    `${onDiskLesson}.questions.json`,
-  );
-
   const topicsInCategory = topics.filter(
     (t) => (t.frontmatter.category ?? "") === onDiskModule,
   );
 
+  const isExerciseUrl =
+    onDiskLesson.startsWith("exercise-") ||
+    onDiskLesson.startsWith("questions-") ||
+    onDiskLesson.startsWith("review-exercise");
+
+  const initialTab: AcademyReaderTab = isExerciseUrl ? "exercise" : "theory";
+
+  // Determine theory slug
+  let theoryLessonSlug = onDiskLesson;
+  if (isExerciseUrl) {
+    const counterpart = resolveAssociatedTheorySlug(
+      onDiskLesson,
+      topicsInCategory.map((t) => t.slug),
+    );
+    if (counterpart) {
+      theoryLessonSlug = counterpart;
+    }
+  }
+
+  // Read Theory MDX
+  let theoryContent = "";
+  try {
+    const theoryPath = academyAbs(
+      grade,
+      subject,
+      onDiskModule,
+      `${theoryLessonSlug}.mdx`,
+    );
+    const raw = await fs.readFile(theoryPath, "utf8");
+    theoryContent = raw.replace(/^---[\s\S]*?---\s*/m, "");
+  } catch {
+    // If not found, fallback to onDiskLesson
+    try {
+      const fallbackPath = academyAbs(
+        grade,
+        subject,
+        onDiskModule,
+        `${onDiskLesson}.mdx`,
+      );
+      const raw = await fs.readFile(fallbackPath, "utf8");
+      theoryContent = raw.replace(/^---[\s\S]*?---\s*/m, "");
+    } catch {
+      theoryContent = "## Content coming soon";
+    }
+  }
+
+  // Resolve Associated Exercise (questions & markdown)
+  const exerciseData = await resolveAssociatedExercise(
+    unitDirAbs,
+    theoryLessonSlug,
+    subject,
+  );
+
+  // Extract or load worked examples
+  let examples: AcademyWorkedExample[] = extractExamplesFromMarkdown(theoryContent);
+
+  // If no inline examples found, check if examples-*.mdx files exist in unitDirAbs
+  if (examples.length === 0) {
+    for (const exFile of ["examples-a.mdx", "examples-b.mdx", "examples.mdx"]) {
+      try {
+        const exRaw = await fs.readFile(`${unitDirAbs}/${exFile}`, "utf8");
+        const clean = exRaw.replace(/^---[\s\S]*?---\s*/m, "");
+        const extracted = extractExamplesFromMarkdown(clean);
+        if (extracted.length > 0) {
+          examples = extracted;
+          break;
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  // Video walkthrough
   const videoModuleSlug = academyModuleUrlSlug(module);
   const lessonTitle =
     String(meta.frontmatter.title ?? "").trim() || onDiskLesson;
@@ -74,85 +138,12 @@ export default async function Page(props: { params: Promise<Params> }) {
     lessonTitle,
   );
 
+  // Textbook
   const textbookMarkdown = await getModuleTextbookMarkdown(
     grade,
     subject,
     onDiskModule,
   );
-
-  let raw = "";
-  try {
-    raw = await fs.readFile(mdxPath, "utf8");
-  } catch {
-    const missingMarkdown = `## Content coming soon\n\nCreate this file to publish the lesson:\n\n\`\`\`\n${mdxPath}\n\`\`\``;
-    return (
-      <AcademyLessonPageLayout
-        grade={grade}
-        subject={subject}
-        categorySlug={module}
-        topicsInCategory={topicsInCategory}
-        currentTopicSlug={onDiskLesson}
-        meta={meta}
-        markdown={missingMarkdown}
-        video={video}
-        textbookMarkdown={textbookMarkdown}
-      >
-        <AcademyLessonMarkdownClient markdown={missingMarkdown} />
-      </AcademyLessonPageLayout>
-    );
-  }
-
-  const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
-
-  let questions: ExerciseQuestion[] | null = null;
-  try {
-    const questionsRaw = await fs.readFile(questionsPath, "utf8");
-    const parsed = JSON.parse(questionsRaw) as {
-      questions?: ExerciseQuestion[];
-    };
-    if (Array.isArray(parsed.questions)) questions = parsed.questions;
-  } catch {
-    // ignore
-  }
-
-  if (questions) {
-    const tocMarkdown = "## Questions";
-    const tocItems = questions.map((q) => ({
-      depth: 2,
-      id: `question-${q.number}`,
-      text: `Question ${q.number}`,
-      children:
-        q.parts && q.parts.length > 0
-          ? q.parts.map((p) => ({
-              depth: 3,
-              id: questionPartId(q.number, p.label),
-              text: `(${p.label})`,
-            }))
-          : undefined,
-    }));
-    return (
-      <AcademyLessonPageLayout
-        grade={grade}
-        subject={subject}
-        categorySlug={module}
-        topicsInCategory={topicsInCategory}
-        currentTopicSlug={onDiskLesson}
-        meta={meta}
-        markdown={tocMarkdown}
-        tocItems={tocItems}
-        video={video}
-        textbookMarkdown={textbookMarkdown}
-      >
-        <ExerciseQuestionList
-          grade={grade}
-          subject={subject}
-          module={module}
-          lesson={onDiskLesson}
-          questions={questions}
-        />
-      </AcademyLessonPageLayout>
-    );
-  }
 
   return (
     <AcademyLessonPageLayout
@@ -162,11 +153,16 @@ export default async function Page(props: { params: Promise<Params> }) {
       topicsInCategory={topicsInCategory}
       currentTopicSlug={onDiskLesson}
       meta={meta}
-      markdown={content}
+      markdown={theoryContent}
+      initialTab={initialTab}
+      exerciseQuestions={exerciseData.questions}
+      exerciseMarkdown={exerciseData.exerciseMarkdown}
+      exerciseSlug={exerciseData.exerciseSlug}
+      examples={examples}
       video={video}
       textbookMarkdown={textbookMarkdown}
     >
-      <AcademyLessonMarkdownClient markdown={content} />
+      <AcademyLessonMarkdownClient markdown={theoryContent} />
     </AcademyLessonPageLayout>
   );
 }

@@ -145,26 +145,21 @@ export default async function Page(props: { params: Promise<Params> }) {
   };
 
   const sideNavTitle = `Question ${qNum}`;
-  const sideNavItems: SideNavItem[] = [
-    {
-      label: "Solution",
-      href: baseQuestionHref,
-      active: true,
-    },
-    {
-      label: "Theory",
-      href: `${baseQuestionHref}/theory`,
-    },
-    ...parts.map((p) => {
-      const preview = String(p.text ?? "").trim();
-      const short = preview ? preview.replace(/\s+/g, " ") : "";
-      return {
-        label: short ? `(${p.label}) ${short}` : `(${p.label})`,
-        href: makePartHref(p.label),
-        indent: true,
-      };
-    }),
-  ];
+  const sideNavItems: SideNavItem[] =
+    parts.length > 0
+      ? parts.map((p) => {
+          const preview = String(p.text ?? "").trim();
+          const short = preview ? preview.replace(/\s+/g, " ") : "";
+          return {
+            label: short ? `(${p.label}) ${short}` : `(${p.label})`,
+            href: makePartHref(p.label),
+          };
+        })
+      : questionNumbers.map((num) => ({
+          label: `Question ${num}`,
+          href: `/academy/${grade}/${subject}/${module}/${onDiskLesson}/q${num}`,
+          active: num === qNum,
+        }));
 
   const mdxPath = academyJoin(unitDirAbs, onDiskLesson, `q${qNum}`, "solution.mdx");
 
@@ -227,6 +222,9 @@ export default async function Page(props: { params: Promise<Params> }) {
       </div>
     ) : undefined;
 
+  const exerciseLessonHref = `/academy/${grade}/${subject}/${module}/${onDiskLesson}`;
+  const exerciseBackLabel = lessonMeta?.frontmatter.title || onDiskLesson;
+
   return (
     <AcademyLessonPageLayout
       grade={grade}
@@ -238,6 +236,8 @@ export default async function Page(props: { params: Promise<Params> }) {
       headerTitle={headerTitle}
       headerDescription={headerDescription}
       footerNav={footerNav}
+      backHref={exerciseLessonHref}
+      backLabel={exerciseBackLabel}
       sideNavTitle={sideNavTitle}
       sideNavItems={sideNavItems}
       video={video}

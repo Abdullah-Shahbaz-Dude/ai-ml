@@ -12,13 +12,5 @@ export default function AcademyChrome({
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-  const parts = (pathname ?? "").split("/").filter(Boolean);
-  const useShell = parts[0] === "academy" && parts.length >= 3;
-
-  if (useShell) {
-    return <AcademyShell>{children}</AcademyShell>;
-  }
-
-  return children;
+  return <>{children}</>;
 }

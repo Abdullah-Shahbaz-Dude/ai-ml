@@ -98,6 +98,18 @@ body {
   scroll-margin-top: 90px;
 }
 
+.lesson-article > h1:first-of-type,
+.lesson-article h1:first-child,
+.lesson-article > h2:first-of-type,
+.lesson-article > h2:first-child {
+  display: none !important;
+}
+
+.lesson-article > :first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
 .prose p {
   margin: 1.25em 0;
   color: #334155;

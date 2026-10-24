@@ -1,177 +1,385 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 import {
   questionPartId,
   type ExerciseQuestion,
+  type ExerciseQuestionPart,
 } from "@/app/academy/components/exerciseQuestions";
 
 export type { ExerciseQuestion, ExerciseQuestionPart } from "@/app/academy/components/exerciseQuestions";
 export { questionPartId } from "@/app/academy/components/exerciseQuestions";
-
-function romanToInt(raw: string): number | null {
-  const s = String(raw ?? "")
-    .trim()
-    .toUpperCase();
-  if (!s) return null;
-  if (!/^[IVXLCDM]+$/.test(s)) return null;
-
-  const map: Record<string, number> = {
-    I: 1,
-    V: 5,
-    X: 10,
-    L: 50,
-    C: 100,
-    D: 500,
-    M: 1000,
-  };
-
-  let total = 0;
-  for (let i = 0; i < s.length; i += 1) {
-    const cur = map[s[i]];
-    const next = i + 1 < s.length ? map[s[i + 1]] : 0;
-    if (!cur) return null;
-    if (next > cur) total -= cur;
-    else total += cur;
-  }
-  return total > 0 ? total : null;
-}
 
 type Props = {
   grade: string;
   subject: string;
   module: string;
   lesson: string;
+  exerciseSlug?: string;
   questions: ExerciseQuestion[];
+  activeQuestionNumber?: number;
+  activePartLabel?: string | null;
+  onSelectQuestion?: (questionNumber: number, partLabel: string | null) => void;
+  onOpenOutline?: () => void;
 };
 
 export default function ExerciseQuestionList({
-  grade,
-  subject,
-  module,
-  lesson,
   questions,
+  activeQuestionNumber: controlledQNum,
+  activePartLabel: controlledPartLabel,
+  onSelectQuestion,
+  onOpenOutline,
 }: Props) {
-  const [activePartId, setActivePartId] = useState<string | null>(null);
+  const [internalQNum, setInternalQNum] = useState<number>(() => questions[0]?.number ?? 1);
+  const [internalPartLabel, setInternalPartLabel] = useState<string | null>(
+    () => questions[0]?.parts?.[0]?.label ?? null,
+  );
+  const [showTheory, setShowTheory] = useState<boolean>(false);
 
+  // Sync with controlled props if supplied
+  const currentQNum = controlledQNum !== undefined ? controlledQNum : internalQNum;
+  const currentPartLabel = controlledPartLabel !== undefined ? controlledPartLabel : internalPartLabel;
+
+  // Sync with window.location.hash on initial mount and hashchange
   useEffect(() => {
-    const sync = () => {
-      const id = window.location.hash.replace(/^#/, "");
-      setActivePartId(id || null);
+    const syncFromHash = () => {
+      const hash = window.location.hash.replace(/^#/, "");
+      if (!hash) return;
+
+      const partMatch = hash.match(/^question-(\d+)-part-(.+)$/);
+      if (partMatch) {
+        const qNum = parseInt(partMatch[1], 10);
+        const pLabel = partMatch[2];
+        if (onSelectQuestion) {
+          onSelectQuestion(qNum, pLabel);
+        } else {
+          setInternalQNum(qNum);
+          setInternalPartLabel(pLabel);
+        }
+        return;
+      }
+
+      const qMatch = hash.match(/^question-(\d+)$/);
+      if (qMatch) {
+        const qNum = parseInt(qMatch[1], 10);
+        const targetQ = questions.find((q) => q.number === qNum);
+        const pLabel = targetQ?.parts?.[0]?.label ?? null;
+        if (onSelectQuestion) {
+          onSelectQuestion(qNum, pLabel);
+        } else {
+          setInternalQNum(qNum);
+          setInternalPartLabel(pLabel);
+        }
+      }
     };
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, [questions, onSelectQuestion]);
+
+  const currentIndex = useMemo(() => {
+    const idx = questions.findIndex((q) => q.number === currentQNum);
+    return idx >= 0 ? idx : 0;
+  }, [questions, currentQNum]);
+
+  const currentQuestion: ExerciseQuestion | undefined = questions[currentIndex] ?? questions[0];
+  const parts = currentQuestion?.parts ?? [];
+
+  const currentPartIndex = useMemo(() => {
+    if (!parts.length) return -1;
+    if (!currentPartLabel) return 0;
+    const idx = parts.findIndex(
+      (p) => p.label.trim().toLowerCase() === currentPartLabel.trim().toLowerCase(),
+    );
+    return idx >= 0 ? idx : 0;
+  }, [parts, currentPartLabel]);
+
+  const currentPart: ExerciseQuestionPart | undefined =
+    parts.length > 0 ? parts[currentPartIndex] ?? parts[0] : undefined;
+
+  const handleSelectQuestion = (qNum: number, pLabel: string | null) => {
+    if (onSelectQuestion) {
+      onSelectQuestion(qNum, pLabel);
+    } else {
+      setInternalQNum(qNum);
+      setInternalPartLabel(pLabel);
+    }
+    setShowTheory(false);
+  };
+
+  const handleSelectPart = (pLabel: string) => {
+    if (currentQuestion) {
+      handleSelectQuestion(currentQuestion.number, pLabel);
+    }
+  };
+
+  const handlePrevQuestion = () => {
+    if (currentIndex > 0) {
+      const prevQ = questions[currentIndex - 1];
+      handleSelectQuestion(prevQ.number, prevQ.parts?.[0]?.label ?? null);
+    }
+  };
+
+  const handleNextQuestion = () => {
+    if (currentIndex < questions.length - 1) {
+      const nextQ = questions[currentIndex + 1];
+      handleSelectQuestion(nextQ.number, nextQ.parts?.[0]?.label ?? null);
+    }
+  };
+
+  const handleStepPrevious = () => {
+    if (parts.length > 0 && currentPartIndex > 0) {
+      handleSelectPart(parts[currentPartIndex - 1].label);
+    } else if (currentIndex > 0) {
+      const prevQ = questions[currentIndex - 1];
+      const prevParts = prevQ.parts ?? [];
+      const lastPart = prevParts.length > 0 ? prevParts[prevParts.length - 1].label : null;
+      handleSelectQuestion(prevQ.number, lastPart);
+    }
+  };
+
+  const handleStepNext = () => {
+    if (parts.length > 0 && currentPartIndex < parts.length - 1) {
+      handleSelectPart(parts[currentPartIndex + 1].label);
+    } else if (currentIndex < questions.length - 1) {
+      const nextQ = questions[currentIndex + 1];
+      handleSelectQuestion(nextQ.number, nextQ.parts?.[0]?.label ?? null);
+    }
+  };
+
+  if (!questions || questions.length === 0) {
+    return (
+      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500">
+        No questions available for this exercise.
+      </div>
+    );
+  }
+
+  const activeSolution =
+    currentPart?.solutionMarkdown ||
+    currentQuestion?.solutionMarkdown ||
+    null;
+
   return (
-    <div className="not-prose">
-      <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-slate-500">
-        Questions
-      </h2>
+    <div className="not-prose space-y-6">
+      {/* Top Controls Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-xs font-bold text-slate-700">
+            <span className="material-symbols-outlined text-[15px] text-[#00A890]">quiz</span>
+            <span>
+              Question {currentIndex + 1} of {questions.length}
+            </span>
+          </span>
 
-      <ol className="mt-3 divide-y divide-slate-200">
-        {questions.map((q) => {
-            const questionHref = `/academy/${grade}/${subject}/${module}/${lesson}/q${q.number}`;
-            const theoryHref = `${questionHref}/theory`;
-            const parts = q.parts ?? [];
+          {currentQuestion && (
+            <span className="hidden sm:inline text-xs text-slate-600 font-medium">
+              (Total {questions.length} Questions in Exercise)
+            </span>
+          )}
+        </div>
 
-            const firstPartHref = (() => {
-              const first = parts[0];
-              const labelRaw = String(first?.label ?? "").trim();
-              if (!labelRaw) return null;
-              const roman = romanToInt(labelRaw);
-              const numeric = Number(labelRaw);
-              const partSeg = Number.isFinite(numeric)
-                ? `p${numeric}`
-                : typeof roman === "number"
-                  ? `p${roman}`
-                  : `p${encodeURIComponent(labelRaw)}`;
-              return `${questionHref}/${partSeg}`;
-            })();
+        <div className="flex items-center gap-2">
+          {/* All Questions Button -> Opens Outline Drawer */}
+          {onOpenOutline && (
+            <button
+              type="button"
+              onClick={onOpenOutline}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-2xs transition-all cursor-pointer hover:border-[#00D2B4]"
+              title="Open all questions in outline drawer"
+              aria-label="Open all questions outline"
+            >
+              <span className="material-symbols-outlined text-[15px] text-[#00A890]">toc</span>
+              <span>All Questions ({questions.length})</span>
+            </button>
+          )}
 
-            const solutionHref = firstPartHref ?? questionHref;
+          {/* Quick Prev / Next Question Buttons */}
+          <div className="inline-flex items-center gap-1">
+            <button
+              type="button"
+              disabled={currentIndex <= 0}
+              onClick={handlePrevQuestion}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              title="Previous Question"
+              aria-label="Previous Question"
+            >
+              <span className="material-symbols-outlined text-sm">arrow_back</span>
+            </button>
+            <button
+              type="button"
+              disabled={currentIndex >= questions.length - 1}
+              onClick={handleNextQuestion}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              title="Next Question"
+              aria-label="Next Question"
+            >
+              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
-            return (
-              <li
-                key={q.number}
-                id={`question-${q.number}`}
-                className="scroll-mt-16 py-5 first:pt-0"
-              >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="min-w-0">
-                    <div className="text-[13px] font-semibold text-slate-500">
-                      Question {q.number}
-                    </div>
+      {/* FOCUSED INTERACTIVE SOLVER VIEW */}
+      {currentQuestion ? (
+        <div className="space-y-6">
+          {/* Question Statement Card */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0F172A] text-white font-mono text-xs font-bold">
+                  Q{currentQuestion.number}
+                </span>
+                <h3 className="font-bold text-base sm:text-lg text-[#0F172A] leading-snug">
+                  Question {currentQuestion.number}
+                </h3>
+              </div>
 
-                    <div className="mt-1 text-[16px] font-semibold leading-snug text-indigo-900 [&_*]:!text-indigo-900">
-                      <AcademyLessonMarkdownClient
-                        markdown={String(q.statement ?? "").trim()}
-                      />
-                    </div>
+              {currentQuestion.theoryMarkdown ? (
+                <button
+                  type="button"
+                  onClick={() => setShowTheory((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                    showTheory
+                      ? "border-[#00D2B4] bg-[#E6FAF7] text-[#00A890]"
+                      : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[15px]">menu_book</span>
+                  <span>{showTheory ? "Hide Theory" : "View Theory"}</span>
+                </button>
+              ) : null}
+            </div>
 
-                    {parts.length > 0 ? (
-                      <div className="mt-3 space-y-1 text-[14px] text-slate-700">
-                        {parts.map((p) => {
-                          const labelRaw = String(p.label ?? "").trim();
-                          const roman = romanToInt(labelRaw);
-                          const numeric = Number(labelRaw);
+            {/* Question Statement Body */}
+            <div className="text-[16px] font-medium text-[#0F172A] leading-relaxed [&_*]:!text-[#0F172A]">
+              <AcademyLessonMarkdownClient markdown={currentQuestion.statement} />
+            </div>
 
-                          const partSeg = Number.isFinite(numeric)
-                            ? `p${numeric}`
-                            : typeof roman === "number"
-                              ? `p${roman}`
-                              : `p${encodeURIComponent(labelRaw)}`;
+            {/* Optional Theory Accordion */}
+            {showTheory && currentQuestion.theoryMarkdown ? (
+              <div className="rounded-xl border border-[#00D2B4]/40 bg-[#F0FDFB] p-5 space-y-2 mt-3">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A890]">
+                  <span className="material-symbols-outlined text-base">school</span>
+                  <span>Key Concepts & Formula Reference</span>
+                </div>
+                <div className="text-slate-800 text-sm leading-relaxed">
+                  <AcademyLessonMarkdownClient markdown={currentQuestion.theoryMarkdown} />
+                </div>
+              </div>
+            ) : null}
 
-                          const partId = questionPartId(q.number, labelRaw);
-
-                          return (
-                            <Link
-                              key={p.label}
-                              id={partId}
-                              href={questionHref}
-                              className={
-                                activePartId === partId
-                                  ? "flex scroll-mt-24 items-baseline gap-2 rounded-lg px-2 py-1 -mx-2 no-underline hover:no-underline bg-indigo-50 ring-1 ring-indigo-200"
-                                  : "flex scroll-mt-24 items-baseline gap-2 rounded-lg px-2 py-1 -mx-2 no-underline hover:no-underline hover:bg-indigo-50/50"
-                              }
-                              aria-label={`Open Question ${q.number} part ${p.label} solution`}
-                            >
-                              <span className="w-10 shrink-0 font-semibold text-slate-500">
-                                ({p.label})
-                              </span>
-                              <span className="min-w-0 [&_p]:m-0 [&_p]:inline [&_p]:leading-snug">
-                                <AcademyLessonMarkdownClient
-                                  markdown={String(p.text ?? "").trim()}
-                                />
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    ) : null}
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-2">
-                    <Link
-                      href={solutionHref}
-                      className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-                    >
-                      Solution
-                    </Link>
-                    <Link
-                      href={theoryHref}
-                      className="inline-flex items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-100"
-                    >
-                      Theory
-                    </Link>
+            {/* Active Part Statement (if question has sub-parts, navigated via Outline) */}
+            {parts.length > 0 && currentPart ? (
+              <div className="pt-4 border-t border-slate-100">
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-baseline gap-3">
+                  <span className="font-mono font-bold text-sm text-[#00A890] shrink-0">
+                    ({currentPart.label})
+                  </span>
+                  <div className="text-[15px] font-semibold text-slate-900 [&_p]:m-0 [&_p]:inline">
+                    <AcademyLessonMarkdownClient markdown={currentPart.text} />
                   </div>
                 </div>
-              </li>
-            );
-          })}
-      </ol>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Direct In-Tab Step-by-Step Solution Card */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-2xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6FAF7] text-[#00A890]">
+                  <span className="material-symbols-outlined text-[17px]">check_circle</span>
+                </span>
+                <div>
+                  <h4 className="font-bold text-base text-[#0F172A] leading-snug">
+                    Step-by-Step Solution
+                  </h4>
+                  <p className="text-[11px] text-slate-600 font-mono">
+                    Question {currentQuestion.number}
+                    {currentPart ? ` • Part (${currentPart.label})` : ""}
+                  </p>
+                </div>
+              </div>
+
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+                <span className="material-symbols-outlined text-[13px]">verified</span>
+                <span>Verified Answer</span>
+              </span>
+            </div>
+
+            {/* Render KaTeX Solution Content */}
+            {activeSolution ? (
+              <div className="pt-2 text-slate-800 leading-relaxed [&_*]:!text-[#0F172A] [&_.katex-display]:my-4 overflow-x-auto">
+                <AcademyLessonMarkdownClient markdown={activeSolution} />
+              </div>
+            ) : (
+              <div className="rounded-xl bg-slate-50 p-6 text-center text-slate-500 text-sm space-y-2">
+                <span className="material-symbols-outlined text-2xl text-slate-400">sync</span>
+                <p>Detailed steps for this part are synchronizing. Refer to the question theory or main exercise text.</p>
+              </div>
+            )}
+          </div>
+
+          {/* Bottom Stepper: Next / Previous Part or Question */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200">
+            <button
+              type="button"
+              disabled={currentIndex === 0 && currentPartIndex <= 0}
+              onClick={handleStepPrevious}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] shadow-2xs transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-sm">arrow_back</span>
+              <span>
+                {parts.length > 0 && currentPartIndex > 0
+                  ? `Previous: Part (${parts[currentPartIndex - 1].label})`
+                  : currentIndex > 0
+                    ? `Previous: Question ${questions[currentIndex - 1].number}`
+                    : "At First Question"}
+              </span>
+            </button>
+
+            {onOpenOutline ? (
+              <div className="text-xs text-slate-600 font-medium">
+                Click{" "}
+                <button
+                  type="button"
+                  onClick={onOpenOutline}
+                  className="text-slate-800 font-bold hover:text-[#00A890] underline underline-offset-2 cursor-pointer"
+                >
+                  All Questions Outline
+                </button>{" "}
+                to jump directly to any question or sub-part
+              </div>
+            ) : (
+              <div className="text-xs text-slate-600 font-medium">
+                Use the right Outline drawer to jump to any question or sub-question
+              </div>
+            )}
+
+            <button
+              type="button"
+              disabled={
+                currentIndex >= questions.length - 1 &&
+                (parts.length === 0 || currentPartIndex >= parts.length - 1)
+              }
+              onClick={handleStepNext}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-[#0F172A] bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1E293B] shadow-2xs transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <span>
+                {parts.length > 0 && currentPartIndex < parts.length - 1
+                  ? `Next: Part (${parts[currentPartIndex + 1].label})`
+                  : currentIndex < questions.length - 1
+                    ? `Next: Question ${questions[currentIndex + 1].number}`
+                    : "Finished All Questions"}
+              </span>
+              <span className="material-symbols-outlined text-sm">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

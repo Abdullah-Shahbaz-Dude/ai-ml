@@ -53,20 +53,22 @@ const SUBJECTS: SubjectCard[] = [
 function SubjectCardBody({ subject }: { subject: SubjectCard }) {
   return (
     <>
-      <span className="material-symbols-outlined mb-6 block text-3xl text-indigo-800">
-        {subject.icon}
-      </span>
+      <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-[#0F172A]">
+        <span className="material-symbols-outlined text-2xl">
+          {subject.icon}
+        </span>
+      </div>
       <div className="mb-2 flex items-center gap-2">
-        <h3 className="text-[24px] font-medium leading-[1.4] text-slate-900">
+        <h3 className="text-xl font-bold tracking-tight text-[#0F172A]">
           {subject.title}
         </h3>
         {subject.comingSoon ? (
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono">
             Coming soon
           </span>
         ) : null}
       </div>
-      <p className="text-sm text-slate-600">{subject.description}</p>
+      <p className="text-sm text-slate-600 leading-relaxed">{subject.description}</p>
     </>
   );
 }
@@ -74,12 +76,12 @@ function SubjectCardBody({ subject }: { subject: SubjectCard }) {
 export default function AcademyGradeSubjectCards({ grade }: { grade: string }) {
   return (
     <div className="mx-auto max-w-[1280px]">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {SUBJECTS.map((subject) =>
           subject.comingSoon ? (
             <div
               key={subject.slug}
-              className="rounded-2xl border border-slate-200 bg-white p-8 opacity-50"
+              className="rounded-3xl border border-slate-200/60 bg-white p-7 opacity-50 shadow-2xs"
             >
               <SubjectCardBody subject={subject} />
             </div>
@@ -87,7 +89,7 @@ export default function AcademyGradeSubjectCards({ grade }: { grade: string }) {
             <Link
               key={subject.slug}
               href={`/academy/${grade}/${subject.slug}`}
-              className="group cursor-pointer rounded-2xl border border-slate-200 bg-white p-8 transition-all hover:border-indigo-300"
+              className="group cursor-pointer rounded-3xl border border-slate-200/70 bg-white p-7 transition-all hover:border-slate-300 hover:shadow-xl hover:-translate-y-1"
             >
               <SubjectCardBody subject={subject} />
             </Link>

@@ -13,7 +13,10 @@ export function isLearnPath(pathname: string) {
 
 export function isLessonReaderPath(pathname: string) {
   const parts = pathname.split("/").filter(Boolean);
-  return parts[0] === "ai-ml" && parts.length >= 3;
+  return (
+    (parts[0] === "ai-ml" && parts.length >= 3) ||
+    (parts[0] === "academy" && parts.length >= 4)
+  );
 }
 
 export default function SiteChrome({ children }: { children: ReactNode }) {

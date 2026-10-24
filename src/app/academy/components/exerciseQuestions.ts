@@ -1,12 +1,15 @@
 export type ExerciseQuestionPart = {
   label: string;
   text: string;
+  solutionMarkdown?: string;
 };
 
 export type ExerciseQuestion = {
   number: number;
   statement: string;
   parts?: ExerciseQuestionPart[];
+  solutionMarkdown?: string;
+  theoryMarkdown?: string;
 };
 
 export function questionPartId(questionNumber: number, label: string) {
