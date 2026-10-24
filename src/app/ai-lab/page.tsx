@@ -1,24 +1,23 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
-import CatalogShell from "../components/CatalogShell";
 import { LabExplorer } from "./LabExplorer";
+
+export const metadata: Metadata = {
+  title: "AI & STEM Interactive Laboratory | Theory of Intelligence",
+  description:
+    "33+ interactive visual workstations bridging high school mathematics, physics, and computing directly to frontier neural networks, transformers, and LLMs.",
+};
 
 export default function AiLabPage() {
   return (
-    <CatalogShell
-      activeHref="/ai-lab"
-      title="AI Lab"
-      subtitle="Workstations & Experiments"
-      icon="science"
+    <Suspense
+      fallback={
+        <div className="flex h-screen items-center justify-center bg-[#f7f9fb]">
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#00D2B4] border-t-transparent" />
+        </div>
+      }
     >
-      <Suspense
-        fallback={
-          <div className="flex h-64 items-center justify-center">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent" />
-          </div>
-        }
-      >
-        <LabExplorer />
-      </Suspense>
-    </CatalogShell>
+      <LabExplorer />
+    </Suspense>
   );
 }

@@ -20,8 +20,8 @@ import {
   Search,
   CheckCircle2,
   Sliders,
+  ChevronLeft,
   ChevronRight,
-  Maximize2,
   Layers,
   Calculator,
   TrendingUp,
@@ -30,7 +30,8 @@ import {
   Cpu,
   RefreshCw,
   ArrowLeft,
-  X
+  X,
+  Brain,
 } from "lucide-react";
 
 // AI Workstations
@@ -95,8 +96,11 @@ export type LabCategoryKey =
   | "biology"
   | "graph";
 
+export type TrackKey = "all" | "stem" | "aiml";
+
 export interface LabDefinition {
   id: string;
+  track: "stem" | "aiml";
   category: "ai" | "math" | "physics" | "compsci" | "chemistry" | "biology" | "graph";
   categoryLabel: string;
   label: string;
@@ -107,10 +111,11 @@ export interface LabDefinition {
   component: React.ComponentType<any>;
 }
 
-export const LAB_REGISTRY: LabDefinition[] = [
+export const AIML_LAB_REGISTRY: LabDefinition[] = [
   // --- AI FLAGSHIPS ---
   {
     id: "attention-studio",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Self-Attention QKV & Heatmaps",
@@ -122,6 +127,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "neural-playground",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Neural Playground & Non-Linear Boundaries",
@@ -133,6 +139,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "vector-rag",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Vector RAG & Semantic Chunk Search",
@@ -144,6 +151,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "quantization-studio",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Weight Quantization (FP32 → INT8/INT4)",
@@ -155,6 +163,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "lora-adapter",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "LoRA Low-Rank Decomposition (W₀ + BA)",
@@ -166,6 +175,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "moe-lab",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Mixture-of-Experts (MoE) Routing",
@@ -177,6 +187,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "diffusion-noise",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Diffusion Forward & Reverse Denoising",
@@ -188,6 +199,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "optimizer-arena",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Optimizer Arena (SGD vs Momentum vs Adam)",
@@ -199,6 +211,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "token-sampler",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Token Sampler (Temp, Top-K, Top-P)",
@@ -210,6 +223,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "convolution-studio",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "2D Convolution Kernel Filtering",
@@ -221,6 +235,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "rl-lab",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Reinforcement Learning & Q-Learning Agent",
@@ -232,6 +247,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "agentic-tools",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Agentic Function Calling & JSON Schemas",
@@ -243,6 +259,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "prompt-hallucination",
+    track: "aiml",
     category: "ai",
     categoryLabel: "AI / ML",
     label: "Prompt Engineering & Grounding Studio",
@@ -253,9 +270,39 @@ export const LAB_REGISTRY: LabDefinition[] = [
     component: PromptHallucinationLab,
   },
 
+  // --- KNOWLEDGE GRAPH & ROADMAP ---
+  {
+    id: "stem-ai-graph",
+    track: "aiml",
+    category: "graph",
+    categoryLabel: "Knowledge Graph",
+    label: "D3 Interactive STEM ⇄ AI Dependency Graph",
+    badge: "Knowledge Graph",
+    iconName: "Network",
+    schoolTopic: "Pakistani Matric & Intermediate STEM Curricula",
+    aiBridgeTopic: "Every High School Formula Mapped to Frontier AI Systems",
+    component: DependencyGraph,
+  },
+  {
+    id: "roadmap-studio",
+    track: "aiml",
+    category: "graph",
+    categoryLabel: "Roadmap Studio",
+    label: "Mermaid Interactive AI Roadmap & Architect",
+    badge: "Curriculum",
+    iconName: "Workflow",
+    schoolTopic: "Curriculum Pathways & Milestones",
+    aiBridgeTopic: "Comprehensive Stage 0 to Stage 5 AI Engineer Trajectory",
+    component: MermaidRoadmapLab,
+  },
+
+];
+
+export const STEM_LAB_REGISTRY: LabDefinition[] = [
   // --- MATHEMATICS ---
   {
     id: "matrix-transform",
+    track: "stem",
     category: "math",
     categoryLabel: "Mathematics",
     label: "2D Linear Transformations & Eigenvectors",
@@ -267,6 +314,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "calculus-tangent",
+    track: "stem",
     category: "math",
     categoryLabel: "Mathematics",
     label: "Differential Calculus & Tangent Slopes",
@@ -278,6 +326,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "vector-projection",
+    track: "stem",
     category: "math",
     categoryLabel: "Mathematics",
     label: "Vector Projections & Dot Products",
@@ -289,6 +338,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "riemann-integral",
+    track: "stem",
     category: "math",
     categoryLabel: "Mathematics",
     label: "Riemann Integration & Slice Sums",
@@ -300,6 +350,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "normal-dist",
+    track: "stem",
     category: "math",
     categoryLabel: "Mathematics",
     label: "Gaussian Distribution & Variance",
@@ -311,6 +362,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "fourier-transform",
+    track: "stem",
     category: "math",
     categoryLabel: "Mathematics",
     label: "Discrete Fourier Transform (DFT)",
@@ -324,6 +376,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   // --- PHYSICS ---
   {
     id: "kinematics",
+    track: "stem",
     category: "physics",
     categoryLabel: "Physics",
     label: "Kinematics & Parabolic Trajectories",
@@ -335,6 +388,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "wave-optics",
+    track: "stem",
     category: "physics",
     categoryLabel: "Physics",
     label: "Wave Optics & Interference Fringes",
@@ -346,6 +400,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "electric-circuits",
+    track: "stem",
     category: "physics",
     categoryLabel: "Physics",
     label: "RC Circuits & Exponential Decay",
@@ -357,6 +412,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "ideal-gas",
+    track: "stem",
     category: "physics",
     categoryLabel: "Physics",
     label: "Thermodynamics & Carnot Cycle",
@@ -368,6 +424,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "lorentz-force",
+    track: "stem",
     category: "physics",
     categoryLabel: "Physics",
     label: "Lorentz Force & Cyclotron Radius",
@@ -381,6 +438,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   // --- COMPUTER SCIENCE ---
   {
     id: "logic-circuits",
+    track: "stem",
     category: "compsci",
     categoryLabel: "Computer Science",
     label: "Logic Gates & Boolean Algebra",
@@ -392,6 +450,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "sorting-algorithms",
+    track: "stem",
     category: "compsci",
     categoryLabel: "Computer Science",
     label: "Sorting Algorithms Benchmark",
@@ -403,6 +462,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "graph-pathfinding",
+    track: "stem",
     category: "compsci",
     categoryLabel: "Computer Science",
     label: "Graph Pathfinding (Dijkstra / A*)",
@@ -414,6 +474,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "data-structures-tree",
+    track: "stem",
     category: "compsci",
     categoryLabel: "Computer Science",
     label: "Binary Search Trees & Traversals",
@@ -427,6 +488,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   // --- CHEMISTRY ---
   {
     id: "chemical-kinetics",
+    track: "stem",
     category: "chemistry",
     categoryLabel: "Chemistry",
     label: "Reaction Rates & Activation Energy",
@@ -438,6 +500,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "titration-lab",
+    track: "stem",
     category: "chemistry",
     categoryLabel: "Chemistry",
     label: "Acid-Base Titration & pH Curves",
@@ -449,6 +512,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "atomic-orbitals",
+    track: "stem",
     category: "chemistry",
     categoryLabel: "Chemistry",
     label: "Quantum Atomic Orbitals (s, p, d)",
@@ -460,6 +524,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "chemical-equilibrium",
+    track: "stem",
     category: "chemistry",
     categoryLabel: "Chemistry",
     label: "Le Chatelier's Equilibrium Shifts",
@@ -473,6 +538,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   // --- BIOLOGY ---
   {
     id: "dna-transcription",
+    track: "stem",
     category: "biology",
     categoryLabel: "Biology",
     label: "DNA Transcription & Genetic Codons",
@@ -484,6 +550,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "mendelian-genetics",
+    track: "stem",
     category: "biology",
     categoryLabel: "Biology",
     label: "Punnett Squares & Inheritance",
@@ -495,6 +562,7 @@ export const LAB_REGISTRY: LabDefinition[] = [
   },
   {
     id: "enzyme-kinetics",
+    track: "stem",
     category: "biology",
     categoryLabel: "Biology",
     label: "Michaelis-Menten Enzyme Saturation",
@@ -504,46 +572,128 @@ export const LAB_REGISTRY: LabDefinition[] = [
     aiBridgeTopic: "Non-Linear Curve Fitting & Bio-Informatics Neural Surrogates",
     component: EnzymeKineticsLab,
   },
-
-  // --- KNOWLEDGE GRAPH & ROADMAP ---
-  {
-    id: "stem-ai-graph",
-    category: "graph",
-    categoryLabel: "Knowledge Graph",
-    label: "D3 Interactive STEM ⇄ AI Dependency Graph",
-    badge: "Knowledge Graph",
-    iconName: "Network",
-    schoolTopic: "Pakistani Matric & Intermediate STEM Curricula",
-    aiBridgeTopic: "Every High School Formula Mapped to Frontier AI Systems",
-    component: DependencyGraph,
-  },
-  {
-    id: "roadmap-studio",
-    category: "graph",
-    categoryLabel: "Roadmap Studio",
-    label: "Mermaid Interactive AI Roadmap & Architect",
-    badge: "Curriculum",
-    iconName: "Workflow",
-    schoolTopic: "Curriculum Pathways & Milestones",
-    aiBridgeTopic: "Comprehensive Stage 0 to Stage 5 AI Engineer Trajectory",
-    component: MermaidRoadmapLab,
-  },
 ];
+
+export const LAB_REGISTRY: LabDefinition[] = [
+  ...STEM_LAB_REGISTRY,
+  ...AIML_LAB_REGISTRY,
+];
+
+export const STEM_CATEGORY_TABS = [
+  { id: "all", label: `All STEM (${STEM_LAB_REGISTRY.length})` },
+  { id: "math", label: `Mathematics (${STEM_LAB_REGISTRY.filter((l) => l.category === "math").length})` },
+  { id: "physics", label: `Physics (${STEM_LAB_REGISTRY.filter((l) => l.category === "physics").length})` },
+  { id: "compsci", label: `Computer Science (${STEM_LAB_REGISTRY.filter((l) => l.category === "compsci").length})` },
+  { id: "chemistry", label: `Chemistry (${STEM_LAB_REGISTRY.filter((l) => l.category === "chemistry").length})` },
+  { id: "biology", label: `Biology (${STEM_LAB_REGISTRY.filter((l) => l.category === "biology").length})` },
+];
+
+export const AIML_CATEGORY_TABS = [
+  { id: "all", label: `All AI / ML (${AIML_LAB_REGISTRY.length})` },
+  { id: "ai", label: `AI Flagships (${AIML_LAB_REGISTRY.filter((l) => l.category === "ai").length})` },
+  { id: "graph", label: `Roadmap & Graphs (${AIML_LAB_REGISTRY.filter((l) => l.category === "graph").length})` },
+];
+
+export const ALL_CATEGORY_TABS = [
+  { id: "all", label: `All Labs (${LAB_REGISTRY.length})` },
+  { id: "stem", label: `STEM Curriculum (${STEM_LAB_REGISTRY.length})` },
+  { id: "aiml", label: `AI / ML Engineering (${AIML_LAB_REGISTRY.length})` },
+  { id: "math", label: `Math (${STEM_LAB_REGISTRY.filter((l) => l.category === "math").length})` },
+  { id: "physics", label: `Physics (${STEM_LAB_REGISTRY.filter((l) => l.category === "physics").length})` },
+  { id: "compsci", label: `CS (${STEM_LAB_REGISTRY.filter((l) => l.category === "compsci").length})` },
+  { id: "chemistry", label: `Chem (${STEM_LAB_REGISTRY.filter((l) => l.category === "chemistry").length})` },
+  { id: "biology", label: `Bio (${STEM_LAB_REGISTRY.filter((l) => l.category === "biology").length})` },
+  { id: "ai", label: `AI (${AIML_LAB_REGISTRY.filter((l) => l.category === "ai").length})` },
+  { id: "graph", label: `Graph (${AIML_LAB_REGISTRY.filter((l) => l.category === "graph").length})` },
+];
+
+function getLabIcon(iconName: string) {
+  switch (iconName) {
+    case "Zap":
+      return <Zap className="h-5 w-5" />;
+    case "Brain":
+      return <Brain className="h-5 w-5" />;
+    case "Database":
+      return <Database className="h-5 w-5" />;
+    case "Cpu":
+      return <Cpu className="h-5 w-5" />;
+    case "Layers":
+      return <Layers className="h-5 w-5" />;
+    case "Workflow":
+      return <Workflow className="h-5 w-5" />;
+    case "Sparkles":
+      return <Sparkles className="h-5 w-5" />;
+    case "Sliders":
+      return <Sliders className="h-5 w-5" />;
+    case "Compass":
+      return <Compass className="h-5 w-5" />;
+    case "Calculator":
+      return <Calculator className="h-5 w-5" />;
+    case "TrendingUp":
+      return <TrendingUp className="h-5 w-5" />;
+    case "BarChart2":
+      return <BarChart2 className="h-5 w-5" />;
+    case "Waves":
+      return <Waves className="h-5 w-5" />;
+    case "Atom":
+      return <Atom className="h-5 w-5" />;
+    case "Beaker":
+      return <Beaker className="h-5 w-5" />;
+    case "Binary":
+      return <Binary className="h-5 w-5" />;
+    case "Dna":
+      return <Dna className="h-5 w-5" />;
+    case "Network":
+      return <Network className="h-5 w-5" />;
+    case "Gamepad2":
+      return <Gamepad2 className="h-5 w-5" />;
+    case "Rocket":
+      return <Rocket className="h-5 w-5" />;
+    case "Flame":
+      return <Flame className="h-5 w-5" />;
+    default:
+      return <Sparkles className="h-5 w-5" />;
+  }
+}
 
 export function LabExplorer() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const activeLabId = searchParams.get("lab");
-  const [selectedCategory, setSelectedCategory] = useState<LabCategoryKey>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const trackParam = searchParams.get("track");
 
-  // Sync category from URL if present
+  const [selectedTrack, setSelectedTrack] = useState<TrackKey>(() => {
+    return trackParam === "stem" || trackParam === "aiml" ? trackParam : "all";
+  });
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [inspectedLabId, setInspectedLabId] = useState<string>("attention-studio");
+  const [viewMode, setViewMode] = useState<"cockpit" | "matrix">("cockpit");
+
+  // Pagination constants
+  const CATALOG_PAGE_SIZE = 8;
+  const DRAWER_PAGE_SIZE = 6;
+
+  // Catalog pagination state
+  const [catalogPage, setCatalogPage] = useState(1);
+
+  // In-Workstation side-by-side navigation states
+  const [isNavRailOpen, setIsNavRailOpen] = useState(true);
+  const [navRailTrack, setNavRailTrack] = useState<TrackKey>("all");
+  const [navRailSearch, setNavRailSearch] = useState("");
+  const [navRailCategory, setNavRailCategory] = useState<string>("all");
+  const [navRailPage, setNavRailPage] = useState(1);
+
+  // Sync track and category from URL if present
   useEffect(() => {
+    const t = searchParams.get("track");
+    if (t === "stem" || t === "aiml" || t === "all") {
+      setSelectedTrack(t);
+    }
     const cat = searchParams.get("category");
-    if (cat && ["all", "ai", "math", "physics", "compsci", "chemistry", "biology", "graph"].includes(cat)) {
-      setSelectedCategory(cat as LabCategoryKey);
+    if (cat) {
+      setSelectedCategory(cat);
     }
   }, [searchParams]);
 
@@ -552,10 +702,53 @@ export function LabExplorer() {
     return LAB_REGISTRY.find((l) => l.id === activeLabId) || null;
   }, [activeLabId]);
 
+  // Sync nav rail track with active lab when active lab mounts
+  useEffect(() => {
+    if (activeLab) {
+      setNavRailTrack(activeLab.track);
+    }
+  }, [activeLab?.id]);
+
+  const currentLabIndex = useMemo(() => {
+    if (!activeLab) return -1;
+    return LAB_REGISTRY.findIndex((l) => l.id === activeLab.id);
+  }, [activeLab]);
+
+  const prevLab = useMemo(() => {
+    if (currentLabIndex <= 0) return null;
+    return LAB_REGISTRY[currentLabIndex - 1];
+  }, [currentLabIndex]);
+
+  const nextLab = useMemo(() => {
+    if (currentLabIndex < 0 || currentLabIndex >= LAB_REGISTRY.length - 1) return null;
+    return LAB_REGISTRY[currentLabIndex + 1];
+  }, [currentLabIndex]);
+
+  const handleTrackChange = (track: TrackKey) => {
+    setSelectedTrack(track);
+    setSelectedCategory("all");
+    setCatalogPage(1);
+  };
+
+  const currentCategoryTabs = useMemo(() => {
+    if (selectedTrack === "stem") return STEM_CATEGORY_TABS;
+    if (selectedTrack === "aiml") return AIML_CATEGORY_TABS;
+    return ALL_CATEGORY_TABS;
+  }, [selectedTrack]);
+
+  const trackLabs = useMemo(() => {
+    if (selectedTrack === "stem") return STEM_LAB_REGISTRY;
+    if (selectedTrack === "aiml") return AIML_LAB_REGISTRY;
+    return LAB_REGISTRY;
+  }, [selectedTrack]);
+
+  // Catalog filtering & pagination
   const filteredLabs = useMemo(() => {
-    return LAB_REGISTRY.filter((lab) => {
+    return trackLabs.filter((lab) => {
       const matchesCategory =
-        selectedCategory === "all" || lab.category === selectedCategory;
+        selectedCategory === "all" ||
+        lab.category === selectedCategory ||
+        (selectedTrack === "all" && lab.track === selectedCategory);
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
         !q ||
@@ -565,7 +758,95 @@ export function LabExplorer() {
         lab.aiBridgeTopic.toLowerCase().includes(q);
       return matchesCategory && matchesSearch;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [trackLabs, selectedCategory, searchQuery, selectedTrack]);
+
+  const totalCatalogPages = Math.max(
+    1,
+    Math.ceil(filteredLabs.length / CATALOG_PAGE_SIZE)
+  );
+
+  const paginatedCatalogLabs = useMemo(() => {
+    const start = (catalogPage - 1) * CATALOG_PAGE_SIZE;
+    return filteredLabs.slice(start, start + CATALOG_PAGE_SIZE);
+  }, [filteredLabs, catalogPage]);
+
+  // Reset catalog page on filter/search/track change
+  useEffect(() => {
+    setCatalogPage(1);
+  }, [selectedCategory, searchQuery, selectedTrack]);
+
+  // Keep inspected lab in sync with current paginated results
+  useEffect(() => {
+    if (
+      paginatedCatalogLabs.length > 0 &&
+      !paginatedCatalogLabs.some((l) => l.id === inspectedLabId)
+    ) {
+      setInspectedLabId(paginatedCatalogLabs[0].id);
+    }
+  }, [paginatedCatalogLabs, inspectedLabId]);
+
+  const inspectedLab = useMemo(() => {
+    return (
+      LAB_REGISTRY.find((l) => l.id === inspectedLabId) ||
+      paginatedCatalogLabs[0] ||
+      LAB_REGISTRY[0]
+    );
+  }, [inspectedLabId, paginatedCatalogLabs]);
+
+  // Drawer filtering & pagination
+  const navRailCurrentCategoryTabs = useMemo(() => {
+    if (navRailTrack === "stem") return STEM_CATEGORY_TABS;
+    if (navRailTrack === "aiml") return AIML_CATEGORY_TABS;
+    return ALL_CATEGORY_TABS;
+  }, [navRailTrack]);
+
+  const navRailTrackLabs = useMemo(() => {
+    if (navRailTrack === "stem") return STEM_LAB_REGISTRY;
+    if (navRailTrack === "aiml") return AIML_LAB_REGISTRY;
+    return LAB_REGISTRY;
+  }, [navRailTrack]);
+
+  const navRailFilteredLabs = useMemo(() => {
+    return navRailTrackLabs.filter((lab) => {
+      const matchesCategory =
+        navRailCategory === "all" ||
+        lab.category === navRailCategory ||
+        (navRailTrack === "all" && lab.track === navRailCategory);
+      const q = navRailSearch.toLowerCase().trim();
+      const matchesSearch =
+        !q ||
+        lab.label.toLowerCase().includes(q) ||
+        lab.badge.toLowerCase().includes(q) ||
+        lab.schoolTopic.toLowerCase().includes(q) ||
+        lab.aiBridgeTopic.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+  }, [navRailTrackLabs, navRailCategory, navRailSearch, navRailTrack]);
+
+  const totalNavRailPages = Math.max(
+    1,
+    Math.ceil(navRailFilteredLabs.length / DRAWER_PAGE_SIZE)
+  );
+
+  const paginatedNavRailLabs = useMemo(() => {
+    const start = (navRailPage - 1) * DRAWER_PAGE_SIZE;
+    return navRailFilteredLabs.slice(start, start + DRAWER_PAGE_SIZE);
+  }, [navRailFilteredLabs, navRailPage]);
+
+  // Reset nav rail page on drawer search/category/track change
+  useEffect(() => {
+    setNavRailPage(1);
+  }, [navRailCategory, navRailSearch, navRailTrack]);
+
+  // Automatically sync nav rail page so activeLab is always displayed
+  useEffect(() => {
+    if (activeLab) {
+      const idx = navRailFilteredLabs.findIndex((l) => l.id === activeLab.id);
+      if (idx !== -1) {
+        setNavRailPage(Math.floor(idx / DRAWER_PAGE_SIZE) + 1);
+      }
+    }
+  }, [activeLab?.id, navRailFilteredLabs]);
 
   const selectLab = (id: string | null) => {
     if (id) {
@@ -575,76 +856,415 @@ export function LabExplorer() {
     }
   };
 
-  // If a lab is actively selected, render it in full workstation mode
+  // Exit active workstation on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && activeLab) {
+        selectLab(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeLab]);
+
+  const renderCatalogPagination = () => {
+    if (totalCatalogPages <= 1) return null;
+    const startItem = (catalogPage - 1) * CATALOG_PAGE_SIZE + 1;
+    const endItem = Math.min(catalogPage * CATALOG_PAGE_SIZE, filteredLabs.length);
+
+    return (
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 border-t border-slate-200/80">
+        <div className="text-xs font-mono font-medium text-slate-500">
+          Showing <span className="font-bold text-[#0F172A]">{startItem}</span>-
+          <span className="font-bold text-[#0F172A]">{endItem}</span> of{" "}
+          <span className="font-bold text-[#0F172A]">{filteredLabs.length}</span> workstations
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            disabled={catalogPage <= 1}
+            onClick={() => setCatalogPage((p) => Math.max(1, p - 1))}
+            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
+              catalogPage <= 1
+                ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer shadow-2xs"
+            }`}
+          >
+            <ChevronLeft className="h-4 w-4" />
+            <span>Previous</span>
+          </button>
+
+          <div className="flex items-center gap-1">
+            {Array.from({ length: totalCatalogPages }, (_, i) => i + 1).map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => setCatalogPage(p)}
+                className={`h-8 w-8 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center ${
+                  catalogPage === p
+                    ? "bg-[#0F172A] text-[#00D2B4] shadow-xs"
+                    : "bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            disabled={catalogPage >= totalCatalogPages}
+            onClick={() => setCatalogPage((p) => Math.min(totalCatalogPages, p + 1))}
+            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
+              catalogPage >= totalCatalogPages
+                ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer shadow-2xs"
+            }`}
+          >
+            <span>Next</span>
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  // If a lab is actively selected, render it directly in full-screen workstation mode with side-by-side navigation
   if (activeLab) {
     const LabComponent = activeLab.component;
     return (
-      <div className={`space-y-4 ${isFullscreen ? "fixed inset-0 z-50 bg-slate-900 p-4 overflow-y-auto" : ""}`}>
-        {/* Top Control Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => selectLab(null)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              All Workstations
-            </button>
-            <div className="h-4 w-px bg-slate-200 dark:bg-slate-700" />
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 uppercase tracking-wider">
+      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f7f9fb] text-[#0F172A] p-3 sm:p-5">
+        <div className="w-full max-w-[1920px] mx-auto px-2 sm:px-4 space-y-4">
+          {/* Top Control & Stepper Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/70">
+            {/* Left Action Group */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => selectLab(null)}
+                className="inline-flex items-center gap-2 rounded-xl bg-white border border-slate-200/80 px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-50 transition shadow-2xs cursor-pointer group"
+              >
+                <ArrowLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" />
+                <span>All {LAB_REGISTRY.length} Labs</span>
+              </button>
+
+              {/* Toggle Sidebar Button */}
+              <button
+                type="button"
+                onClick={() => setIsNavRailOpen((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition shadow-2xs cursor-pointer ${
+                  isNavRailOpen
+                    ? "bg-[#0F172A] text-white border-[#0F172A]"
+                    : "bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50"
+                }`}
+                title={isNavRailOpen ? "Hide Workstation Drawer" : "Show Workstation Drawer"}
+              >
+                <span className="material-symbols-outlined text-[16px]">
+                  {isNavRailOpen ? "view_sidebar" : "menu_open"}
+                </span>
+                <span className="hidden sm:inline">
+                  {isNavRailOpen ? "Drawer Active" : `${LAB_REGISTRY.length} Workstations`}
+                </span>
+              </button>
+
+              <span className="text-slate-300 hidden sm:inline">/</span>
+
+              {/* Lab Title & Category Badges */}
+              <div className="hidden sm:flex items-center gap-2">
+                <span className="font-bold text-xs sm:text-sm text-[#0F172A] max-w-[280px] truncate">
+                  {activeLab.label}
+                </span>
+                <span className="rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
                   {activeLab.categoryLabel}
                 </span>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-mono font-medium text-slate-600">
                   {activeLab.badge}
                 </span>
               </div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
-                {activeLab.label}
-              </h2>
+            </div>
+
+            {/* Center/Right Sequential Steppers & Window Controls */}
+            <div className="flex items-center gap-2">
+              {/* Previous / Next Stepper */}
+              <div className="flex items-center gap-1 p-1 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
+                <button
+                  type="button"
+                  disabled={!prevLab}
+                  onClick={() => prevLab && selectLab(prevLab.id)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                    prevLab
+                      ? "text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 cursor-pointer"
+                      : "text-slate-300 cursor-not-allowed"
+                  }`}
+                  title={prevLab ? `Previous: ${prevLab.label}` : "First Workstation"}
+                >
+                  <span>←</span>
+                  <span className="hidden md:inline">Prev</span>
+                </button>
+
+                <span className="font-mono text-[11px] font-bold text-slate-400 px-2 select-none">
+                  {currentLabIndex + 1} / {LAB_REGISTRY.length}
+                </span>
+
+                <button
+                  type="button"
+                  disabled={!nextLab}
+                  onClick={() => nextLab && selectLab(nextLab.id)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                    nextLab
+                      ? "text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 cursor-pointer"
+                      : "text-slate-300 cursor-not-allowed"
+                  }`}
+                  title={nextLab ? `Next: ${nextLab.label}` : "Last Workstation"}
+                >
+                  <span className="hidden md:inline">Next</span>
+                  <span>→</span>
+                </button>
+              </div>
+
+              {/* Close Button */}
+              <button
+                type="button"
+                onClick={() => selectLab(null)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition shadow-2xs cursor-pointer"
+                title="Exit Workstation (Esc)"
+              >
+                <X className="h-4 w-4" />
+                <span className="hidden sm:inline">Close</span>
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsFullscreen(!isFullscreen)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 transition"
-            >
-              <Maximize2 className="h-4 w-4" />
-              {isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
-            </button>
-            <button
-              onClick={() => selectLab(null)}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition"
-              title="Close workstation"
-            >
-              <X className="h-5 w-5" />
-            </button>
-          </div>
-        </div>
+          {/* =========================================================================
+              SIDE-BY-SIDE ACTIVE WORKSTATION STAGE WITH DIRECTORY RAIL
+             ========================================================================= */}
+          <div className="flex flex-col lg:flex-row items-start gap-6">
+            {/* Collapsible In-Situ Workstation Navigation Rail */}
+            {isNavRailOpen && (
+              <aside className="w-full lg:w-80 lg:shrink-0 lg:sticky lg:top-24 flex flex-col rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm animate-in fade-in slide-in-from-left-2 duration-150">
+                {/* Top Header of the rail */}
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-[18px] text-[#00A890]">
+                      grid_view
+                    </span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-800 font-mono">
+                      Workstations ({navRailFilteredLabs.length})
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsNavRailOpen(false)}
+                    className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                    title="Collapse sidebar"
+                  >
+                    <span className="material-symbols-outlined text-sm">chevron_left</span>
+                  </button>
+                </div>
 
-        {/* Pedagogical Bridge Banner */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 rounded-2xl border border-indigo-100 bg-gradient-to-r from-indigo-50/70 via-white to-purple-50/70 p-4 text-xs">
-          <div className="space-y-1">
-            <div className="flex items-center gap-1.5 text-indigo-700 font-semibold">
-              <span className="material-symbols-outlined text-sm">school</span>
-              School & Board Foundation
-            </div>
-            <p className="text-slate-700 leading-relaxed">{activeLab.schoolTopic}</p>
-          </div>
-          <div className="space-y-1 border-t md:border-t-0 md:border-l border-indigo-100 pt-2 md:pt-0 md:pl-4">
-            <div className="flex items-center gap-1.5 text-purple-700 font-semibold">
-              <Sparkles className="h-3.5 w-3.5" />
-              Direct AI Engineering Bridge
-            </div>
-            <p className="text-slate-700 leading-relaxed">{activeLab.aiBridgeTopic}</p>
-          </div>
-        </div>
+                {/* In-Drawer Track Switcher (STEM vs AI/ML vs All) */}
+                <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl my-2 text-[10px] font-mono font-bold">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNavRailTrack("stem");
+                      setNavRailCategory("all");
+                    }}
+                    className={`py-1 rounded-lg transition text-center cursor-pointer ${
+                      navRailTrack === "stem"
+                        ? "bg-[#00A890] text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    STEM ({STEM_LAB_REGISTRY.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNavRailTrack("aiml");
+                      setNavRailCategory("all");
+                    }}
+                    className={`py-1 rounded-lg transition text-center cursor-pointer ${
+                      navRailTrack === "aiml"
+                        ? "bg-[#0F172A] text-[#00D2B4] shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    AI/ML ({AIML_LAB_REGISTRY.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNavRailTrack("all");
+                      setNavRailCategory("all");
+                    }}
+                    className={`py-1 rounded-lg transition text-center cursor-pointer ${
+                      navRailTrack === "all"
+                        ? "bg-slate-900 text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    All ({LAB_REGISTRY.length})
+                  </button>
+                </div>
 
-        {/* Live Interactive Lab Component */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-sm overflow-hidden dark:border-slate-800 dark:bg-slate-900">
-          <LabComponent onNavigate={() => {}} />
+                {/* Quick search inside rail */}
+                <div className="relative mb-2">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+                  <input
+                    type="text"
+                    placeholder={`Search ${navRailTrackLabs.length} workstations...`}
+                    value={navRailSearch}
+                    onChange={(e) => setNavRailSearch(e.target.value)}
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#00D2B4] focus:outline-none"
+                  />
+                  {navRailSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setNavRailSearch("")}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+
+                {/* Mini category chip selector - dynamic to track, wrapped cleanly without horizontal scrollbar */}
+                <div className="flex flex-wrap items-center gap-1 pb-2 mb-1 text-[10px] font-mono">
+                  {navRailCurrentCategoryTabs.map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setNavRailCategory(c.id)}
+                      className={`px-2 py-0.5 rounded-md font-bold transition-all cursor-pointer ${
+                        navRailCategory === c.id
+                          ? "bg-[#0F172A] text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                    >
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Paginated list of workstations with instant switching */}
+                <div className="space-y-1.5 py-1">
+                  {paginatedNavRailLabs.map((lab) => {
+                    const isActive = activeLab.id === lab.id;
+                    return (
+                      <button
+                        key={lab.id}
+                        type="button"
+                        onClick={() => selectLab(lab.id)}
+                        className={`w-full text-left flex items-center justify-between p-2.5 rounded-xl transition-all cursor-pointer group ${
+                          isActive
+                            ? "bg-[#0F172A] text-white shadow-xs"
+                            : "hover:bg-slate-100/80 text-slate-700"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div
+                            className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all ${
+                              isActive
+                                ? "bg-[#00D2B4] text-[#0F172A]"
+                                : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                            }`}
+                          >
+                            {getLabIcon(lab.iconName)}
+                          </div>
+                          <div className="min-w-0">
+                            <div
+                              className={`text-xs font-bold truncate ${
+                                isActive
+                                  ? "text-white"
+                                  : "text-[#0F172A] group-hover:text-[#00A890]"
+                              }`}
+                            >
+                              {lab.label}
+                            </div>
+                            <div
+                              className={`text-[10px] font-mono truncate ${
+                                isActive ? "text-slate-300" : "text-slate-400"
+                              }`}
+                            >
+                              {lab.categoryLabel} • {lab.badge}
+                            </div>
+                          </div>
+                        </div>
+
+                        {isActive && (
+                          <span className="h-2 w-2 rounded-full bg-[#00D2B4] shrink-0 ml-2 animate-pulse" />
+                        )}
+                      </button>
+                    );
+                  })}
+                  {paginatedNavRailLabs.length === 0 && (
+                    <div className="py-6 text-center text-xs text-slate-400 font-mono">
+                      No matching workstations
+                    </div>
+                  )}
+                </div>
+
+                {/* Drawer Pagination Controls */}
+                {totalNavRailPages > 1 && (
+                  <div className="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[11px] font-mono">
+                    <button
+                      type="button"
+                      disabled={navRailPage <= 1}
+                      onClick={() => setNavRailPage((p) => Math.max(1, p - 1))}
+                      className={`inline-flex items-center gap-0.5 px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
+                        navRailPage <= 1
+                          ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
+                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                      }`}
+                    >
+                      <ChevronLeft className="h-3 w-3" />
+                      <span>Prev</span>
+                    </button>
+
+                    <div className="flex items-center gap-1">
+                      {Array.from({ length: totalNavRailPages }, (_, i) => i + 1).map((p) => (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => setNavRailPage(p)}
+                          className={`h-6 w-6 rounded-md text-[11px] font-bold transition cursor-pointer flex items-center justify-center ${
+                            navRailPage === p
+                              ? "bg-[#0F172A] text-[#00D2B4] shadow-xs"
+                              : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                          }`}
+                        >
+                          {p}
+                        </button>
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={navRailPage >= totalNavRailPages}
+                      onClick={() => setNavRailPage((p) => Math.min(totalNavRailPages, p + 1))}
+                      className={`inline-flex items-center gap-0.5 px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
+                        navRailPage >= totalNavRailPages
+                          ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
+                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                      }`}
+                    >
+                      <span>Next</span>
+                      <ChevronRight className="h-3 w-3" />
+                    </button>
+                  </div>
+                )}
+              </aside>
+            )}
+
+            {/* Main Stage (Simulation Canvas) */}
+            <main className="flex-1 min-w-0 w-full">
+              <div className="rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-2xs overflow-hidden">
+                <LabComponent onNavigate={() => {}} />
+              </div>
+            </main>
+          </div>
         </div>
       </div>
     );
@@ -652,131 +1272,616 @@ export function LabExplorer() {
 
   // Workstation Hub Catalog View
   return (
-    <div className="space-y-8">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-900 via-slate-900 to-indigo-950 p-8 text-white shadow-xl">
-        <div className="relative z-10 max-w-3xl space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300">
-            <Sparkles className="h-3.5 w-3.5 text-indigo-400" />
-            33+ Production Interactive Workstations
-          </div>
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
-            AI & STEM Interactive Laboratory
-          </h1>
-          <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-            Bridge high school mathematics, physics, and computing directly to frontier AI models.
-            Manipulate attention heatmaps, low-rank matrices, token sampling probabilities, and neural loss landscapes in real-time.
-          </p>
-        </div>
-      </div>
+    <div className="w-full bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
+      <div className="relative">
+        {/* =========================================================================
+            1. MONUMENTAL HERO SECTION (EDITORIAL HOMEPAGE & ACADEMY ALIGNED)
+           ========================================================================= */}
+        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+          <div className="mx-auto max-w-7xl">
+            {/* Top Tag Pill */}
+            <div className="inline-flex items-center gap-2 mb-6 px-3.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-mono font-semibold text-slate-700 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#00D2B4] animate-pulse" />
+              <span>INTERACTIVE LABORATORY • {LAB_REGISTRY.length}+ ZERO-SETUP WORKSTATIONS</span>
+            </div>
 
-      {/* Category Pills & Search */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {[
-            { id: "all", label: "All Labs" },
-            { id: "ai", label: "AI Flagships (13)" },
-            { id: "math", label: "Mathematics (6)" },
-            { id: "physics", label: "Physics (5)" },
-            { id: "compsci", label: "Computer Science (4)" },
-            { id: "chemistry", label: "Chemistry (4)" },
-            { id: "biology", label: "Biology (3)" },
-            { id: "graph", label: "Graph & Roadmap (2)" },
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id as LabCategoryKey)}
-              className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-                selectedCategory === cat.id
-                  ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/30"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Search Bar */}
-        <div className="relative w-full md:w-64">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-          <input
-            type="text"
-            placeholder="Search workstations..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-slate-200 bg-white py-1.5 pl-9 pr-3 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-          />
-        </div>
-      </div>
-
-      {/* Grid of Workstation Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredLabs.map((lab) => (
-          <div
-            key={lab.id}
-            onClick={() => selectLab(lab.id)}
-            className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md cursor-pointer"
-          >
-            <div>
-              {/* Badges */}
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-indigo-700">
-                  {lab.categoryLabel}
+            {/* Massive Bold Headlines (3 Lines) */}
+            <div className="space-y-1 sm:space-y-2 max-w-6xl">
+              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+                Experiment
+              </h1>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+                <span>Artificial</span>
+                <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
+                  intelligence.
                 </span>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
-                  {lab.badge}
-                </span>
+              </h1>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+                In Real Time.
+              </h1>
+            </div>
+
+            {/* Asymmetric Subtitle & Action Grid */}
+            <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
+              <div className="lg:col-span-7">
+                <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl font-sans">
+                  Bridge foundational mathematics, physics, and computing
+                  directly to frontier AI models. Manipulate attention
+                  heatmaps, low-rank matrices, token sampling probabilities, and
+                  loss landscapes in your browser.
+                </p>
               </div>
 
-              {/* Title */}
-              <h3 className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition">
-                {lab.label}
-              </h3>
-
-              {/* School Topic */}
-              <div className="mt-3 space-y-2 border-t border-slate-100 pt-3">
-                <div className="flex items-start gap-1.5 text-[11px] text-slate-500">
-                  <span className="material-symbols-outlined text-[13px] text-slate-400 mt-0.5">
-                    school
+              {/* Action Buttons: Obsidian Pill + White Pill */}
+              <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-3.5">
+                <a
+                  href="#workstations"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
+                >
+                  <span>Explore {LAB_REGISTRY.length}+ Workstations</span>
+                  <span className="text-[#00D2B4] font-mono text-sm group-hover:translate-x-1 transition-transform">
+                    ↓
                   </span>
-                  <span>{lab.schoolTopic}</span>
-                </div>
-
-                {/* AI Bridge */}
-                <div className="flex items-start gap-1.5 text-[11px] text-indigo-600 font-medium">
-                  <Sparkles className="h-3 w-3 text-indigo-500 mt-0.5 shrink-0" />
-                  <span>{lab.aiBridgeTopic}</span>
-                </div>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => selectLab("stem-ai-graph")}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] transition-all hover:bg-slate-50 shadow-sm active:scale-95 border-0 cursor-pointer"
+                >
+                  <span>STEM ⇄ AI Dependency Graph</span>
+                  <span className="text-[#00D2B4] font-mono text-xs">→</span>
+                </button>
               </div>
             </div>
+          </div>
+        </section>
 
-            {/* Launch CTA */}
-            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] font-semibold text-indigo-600 group-hover:text-indigo-700">
-              <span>Launch Workstation</span>
-              <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1" />
+        {/* =========================================================================
+            2. HIGH-TRUST METRICS BAR (CRISP WHITE WITH 4 ACCENT PILLARS)
+           ========================================================================= */}
+        <section className="border-b border-slate-200/60 bg-white py-10 px-6 font-mono shadow-2xs">
+          <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div className="border-l-[3px] border-[#00D2B4] pl-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+                {LAB_REGISTRY.length}+
+              </div>
+              <div className="text-xs uppercase text-slate-500 mt-1">
+                Visual Workstations
+              </div>
+            </div>
+            <div className="border-l-[3px] border-[#8B5CF6] pl-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+                100%
+              </div>
+              <div className="text-xs uppercase text-slate-500 mt-1">
+                In-Browser Client Compute
+              </div>
+            </div>
+            <div className="border-l-[3px] border-[#FBB05B] pl-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+                6
+              </div>
+              <div className="text-xs uppercase text-slate-500 mt-1">
+                STEM Disciplines
+              </div>
+            </div>
+            <div className="border-l-[3px] border-[#52C69D] pl-4">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#047857] font-sans">
+                0.0s
+              </div>
+              <div className="text-xs uppercase text-slate-500 mt-1">
+                Setup & Install Time
+              </div>
             </div>
           </div>
-        ))}
-      </div>
+        </section>
 
-      {filteredLabs.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-          <p className="text-sm font-medium text-slate-600">
-            No interactive workstations match your search "{searchQuery}".
-          </p>
-          <button
-            onClick={() => {
-              setSearchQuery("");
-              setSelectedCategory("all");
-            }}
-            className="mt-3 text-xs font-semibold text-indigo-600 hover:underline"
-          >
-            Clear filters
-          </button>
+        {/* =========================================================================
+            3. WORKSTATION CATALOG & FILTER CONTROLS
+           ========================================================================= */}
+        <div
+          id="workstations"
+          className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-8"
+        >
+          {/* =========================================================================
+              DUAL-TRACK MASTER SELECTION DECK (STEM STUDENTS VS AI/ML LABS)
+             ========================================================================= */}
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* STEM Students Wing Card Button */}
+              <button
+                type="button"
+                onClick={() => handleTrackChange("stem")}
+                className={`p-6 rounded-3xl border text-left transition-all cursor-pointer relative overflow-hidden group ${
+                  selectedTrack === "stem"
+                    ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xl ring-2 ring-[#00A890]/40"
+                    : "bg-white border-slate-200/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all ${
+                        selectedTrack === "stem"
+                          ? "bg-[#00A890] text-white shadow-sm"
+                          : "bg-emerald-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-white"
+                      }`}
+                    >
+                      <span className="material-symbols-outlined text-[26px]">science</span>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2.5">
+                        <h3 className="text-lg font-black tracking-tight">STEM Students Lab</h3>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold ${
+                            selectedTrack === "stem"
+                              ? "bg-emerald-500/20 text-[#00D2B4]"
+                              : "bg-emerald-50 text-[#00A890]"
+                          }`}
+                        >
+                          {STEM_LAB_REGISTRY.length} Labs
+                        </span>
+                      </div>
+                      <p
+                        className={`text-xs mt-1 leading-relaxed ${
+                          selectedTrack === "stem" ? "text-slate-300" : "text-slate-500"
+                        }`}
+                      >
+                        Interactive curriculum experiments for Class 9–12, Matric & FSc across Mathematics, Physics, Chemistry, Biology & Computer Science.
+                      </p>
+                    </div>
+                  </div>
+                  {selectedTrack === "stem" && (
+                    <span className="h-3 w-3 rounded-full bg-[#00D2B4] shrink-0 mt-1 animate-pulse" />
+                  )}
+                </div>
+              </button>
+
+              {/* AI/ML Engineering Wing Card Button */}
+              <button
+                type="button"
+                onClick={() => handleTrackChange("aiml")}
+                className={`p-6 rounded-3xl border text-left transition-all cursor-pointer relative overflow-hidden group ${
+                  selectedTrack === "aiml"
+                    ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xl ring-2 ring-[#00D2B4]/40"
+                    : "bg-white border-slate-200/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all ${
+                        selectedTrack === "aiml"
+                          ? "bg-[#00D2B4] text-[#0F172A] shadow-sm"
+                          : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                      }`}
+                    >
+                      <span className="material-symbols-outlined text-[26px]">psychology</span>
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2.5">
+                        <h3 className="text-lg font-black tracking-tight">AI / ML Engineering Lab</h3>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold ${
+                            selectedTrack === "aiml"
+                              ? "bg-teal-500/20 text-[#00D2B4]"
+                              : "bg-teal-50 text-[#00A890]"
+                          }`}
+                        >
+                          {AIML_LAB_REGISTRY.length} Labs
+                        </span>
+                      </div>
+                      <p
+                        className={`text-xs mt-1 leading-relaxed ${
+                          selectedTrack === "aiml" ? "text-slate-300" : "text-slate-500"
+                        }`}
+                      >
+                        Developer-grade workstations exploring Transformers, Multi-Head Attention, Diffusion, LoRA, Quantization & Loss Landscapes.
+                      </p>
+                    </div>
+                  </div>
+                  {selectedTrack === "aiml" && (
+                    <span className="h-3 w-3 rounded-full bg-[#00D2B4] shrink-0 mt-1 animate-pulse" />
+                  )}
+                </div>
+              </button>
+            </div>
+
+            {/* Quick Track Status Bar */}
+            <div className="flex items-center justify-between px-1 text-xs font-mono">
+              <span className="text-slate-400">
+                Current View:{" "}
+                <span className="font-bold text-[#0F172A]">
+                  {selectedTrack === "stem"
+                    ? "STEM Students Lab (22 Labs)"
+                    : selectedTrack === "aiml"
+                    ? "AI / ML Engineering Lab (15 Labs)"
+                    : `Complete Unified Catalog (${LAB_REGISTRY.length} Labs)`}
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={() => handleTrackChange(selectedTrack === "all" ? "stem" : "all")}
+                className="text-slate-500 hover:text-[#00A890] font-bold transition cursor-pointer underline underline-offset-4"
+              >
+                {selectedTrack === "all" ? "Filter to STEM Students Lab" : "View Complete Catalog (All 37)"}
+              </button>
+            </div>
+          </div>
+
+          {/* Controls Bar: Category Tabs + Search + View Mode Switcher */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200/70">
+            {/* Category Filter Tabs (Track Scoped) */}
+            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100/80 rounded-2xl border border-slate-200/60">
+              {currentCategoryTabs.map((cat) => {
+                const isSelected = selectedCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory(cat.id);
+                      setCatalogPage(1);
+                    }}
+                    className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
+                      isSelected
+                        ? "bg-[#0F172A] text-white shadow-xs"
+                        : "text-slate-600 hover:text-[#0F172A] hover:bg-white"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Controls: Search + View Mode Toggle */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              {/* Search Input */}
+              <div className="relative w-full sm:w-64">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder={`Search ${LAB_REGISTRY.length}+ workstations...`}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200/80 bg-white py-2 pl-10 pr-8 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#00D2B4] focus:outline-none focus:ring-1 focus:ring-[#00D2B4] shadow-2xs"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {/* View Switcher: Studio Cockpit vs Ledger Matrix */}
+              <div className="flex items-center gap-1 p-1 bg-slate-100/80 rounded-xl border border-slate-200/60 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("cockpit")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    viewMode === "cockpit"
+                      ? "bg-[#0F172A] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#0F172A]"
+                  }`}
+                  title="Studio Cockpit View"
+                >
+                  <span className="material-symbols-outlined text-[16px]">view_sidebar</span>
+                  <span className="hidden sm:inline">Studio</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("matrix")}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    viewMode === "matrix"
+                      ? "bg-[#0F172A] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#0F172A]"
+                  }`}
+                  title="Engineering Ledger Table"
+                >
+                  <span className="material-symbols-outlined text-[16px]">table_rows</span>
+                  <span className="hidden sm:inline">Ledger</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* =========================================================================
+              VIEW MODE A: STUDIO COCKPIT (SIDE-BY-SIDE INTERACTIVE MATRIX)
+             ========================================================================= */}
+          {viewMode === "cockpit" && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left Column: Workstation Directory Ledger (7 cols) */}
+              <div className="lg:col-span-7 space-y-2.5">
+                <div className="flex items-center justify-between pb-2 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                  <span>
+                    Workstations (Showing {(catalogPage - 1) * CATALOG_PAGE_SIZE + 1}-
+                    {Math.min(catalogPage * CATALOG_PAGE_SIZE, filteredLabs.length)} of {filteredLabs.length})
+                  </span>
+                  <span>Hover to Preview · Click to Inspect</span>
+                </div>
+
+                {paginatedCatalogLabs.map((lab, idx) => {
+                  const isInspected = inspectedLab?.id === lab.id;
+                  const globalIndex = (catalogPage - 1) * CATALOG_PAGE_SIZE + idx + 1;
+                  const num = String(globalIndex).padStart(2, "0");
+                  return (
+                    <div
+                      key={lab.id}
+                      onClick={() => setInspectedLabId(lab.id)}
+                      onMouseEnter={() => setInspectedLabId(lab.id)}
+                      className={`group flex items-center justify-between p-4 rounded-2xl border transition-all duration-150 cursor-pointer ${
+                        isInspected
+                          ? "bg-[#0F172A] border-[#0F172A] text-white shadow-md"
+                          : "bg-white border-slate-200/80 text-[#0F172A] hover:border-slate-300 hover:bg-slate-50/80"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        {/* Number pill */}
+                        <span
+                          className={`font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 ${
+                            isInspected
+                              ? "bg-white/10 text-[#00D2B4]"
+                              : "bg-slate-100 text-slate-500"
+                          }`}
+                        >
+                          #{num}
+                        </span>
+
+                        {/* Icon */}
+                        <div
+                          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all ${
+                            isInspected
+                              ? "bg-[#00D2B4] text-[#0F172A]"
+                              : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                          }`}
+                        >
+                          {getLabIcon(lab.iconName)}
+                        </div>
+
+                        {/* Title & Topic info */}
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`text-sm font-bold truncate transition-colors ${
+                                isInspected
+                                  ? "text-white"
+                                  : "text-[#0F172A] group-hover:text-[#00D2B4]"
+                              }`}
+                            >
+                              {lab.label}
+                            </span>
+                          </div>
+                          <p
+                            className={`text-xs truncate mt-0.5 ${
+                              isInspected ? "text-slate-300" : "text-slate-500"
+                            }`}
+                          >
+                            {lab.schoolTopic}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Right badge & Quick Action */}
+                      <div className="flex items-center gap-2 shrink-0 pl-3">
+                        <span
+                          className={`hidden sm:inline-block rounded-md px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider ${
+                            isInspected
+                              ? "bg-white/10 text-slate-200"
+                              : "bg-slate-100 text-[#0F172A]"
+                          }`}
+                        >
+                          {lab.badge}
+                        </span>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            selectLab(lab.id);
+                          }}
+                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                            isInspected
+                              ? "bg-[#00D2B4] text-[#0F172A] hover:bg-[#00baa0]"
+                              : "bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white"
+                          }`}
+                        >
+                          <span>Launch</span>
+                          <span className="font-mono text-xs">→</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {/* Studio Cockpit Pagination Controls */}
+                {renderCatalogPagination()}
+              </div>
+
+              {/* Right Column: Sticky Live Inspection Deck (5 cols) */}
+              <div className="lg:col-span-5 lg:sticky lg:top-24 h-fit">
+                {inspectedLab ? (
+                  <div className="rounded-3xl border border-slate-200/90 bg-white p-7 shadow-lg space-y-6 animate-in fade-in duration-150">
+                    {/* Header with Icon, Category & Badge */}
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F172A] text-[#00D2B4] shadow-xs">
+                        {getLabIcon(inspectedLab.iconName)}
+                      </div>
+                      <div className="flex flex-col items-end gap-1">
+                        <span className="rounded-md bg-teal-50 px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
+                          {inspectedLab.categoryLabel}
+                        </span>
+                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-mono font-medium text-slate-600">
+                          {inspectedLab.badge}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Title */}
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                        Workstation Inspection Deck
+                      </span>
+                      <h3 className="text-xl font-black tracking-tight text-[#0F172A]">
+                        {inspectedLab.label}
+                      </h3>
+                    </div>
+
+                    {/* Deep Dual-Bridge Breakdown */}
+                    <div className="space-y-3.5 rounded-2xl bg-slate-50/80 p-5 border border-slate-200/60">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 font-mono">
+                          <span className="material-symbols-outlined text-[16px] text-[#0F172A]">
+                            school
+                          </span>
+                          <span>Foundational STEM Anchor</span>
+                        </div>
+                        <p className="text-xs font-semibold text-[#0F172A] leading-relaxed">
+                          {inspectedLab.schoolTopic}
+                        </p>
+                      </div>
+
+                      <div className="h-px bg-slate-200/70" />
+
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#00A890] font-mono">
+                          <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">
+                            bolt
+                          </span>
+                          <span>Frontier AI Model Application</span>
+                        </div>
+                        <p className="text-xs font-semibold text-[#0F172A] leading-relaxed">
+                          {inspectedLab.aiBridgeTopic}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Workstation Tech Specs Pill List */}
+                    <div className="grid grid-cols-2 gap-2 text-[11px] font-mono font-semibold text-slate-600">
+                      <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-100/60">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
+                        <span>Client WebGL/Canvas</span>
+                      </div>
+                      <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-100/60">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
+                        <span>0.0s Zero Backend</span>
+                      </div>
+                    </div>
+
+                    {/* Primary Launch CTA */}
+                    <button
+                      type="button"
+                      onClick={() => selectLab(inspectedLab.id)}
+                      className="w-full inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0F172A] py-4 px-6 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-xl hover:shadow-slate-900/20 active:scale-[0.99] group cursor-pointer"
+                    >
+                      <span>Launch Interactive Simulation</span>
+                      <span className="text-[#00D2B4] font-mono text-base group-hover:translate-x-1 transition-transform">
+                        →
+                      </span>
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          )}
+
+          {/* =========================================================================
+              VIEW MODE B: ENGINEERING LEDGER MATRIX (TABULAR DATA MATRIX)
+             ========================================================================= */}
+          {viewMode === "matrix" && (
+            <div className="space-y-4">
+              <div className="overflow-x-auto rounded-3xl border border-slate-200/80 bg-white shadow-2xs">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 bg-slate-50/80 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                      <th className="py-3.5 px-4 w-12 text-center">#</th>
+                      <th className="py-3.5 px-4 min-w-[200px]">Workstation</th>
+                      <th className="py-3.5 px-4 min-w-[220px]">Foundational STEM Anchor</th>
+                      <th className="py-3.5 px-4 min-w-[240px]">Frontier AI Model Bridge</th>
+                      <th className="py-3.5 px-4 w-28 text-center">Discipline</th>
+                      <th className="py-3.5 px-4 w-28 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {paginatedCatalogLabs.map((lab, idx) => {
+                      const globalIndex = (catalogPage - 1) * CATALOG_PAGE_SIZE + idx + 1;
+                      const num = String(globalIndex).padStart(2, "0");
+                      return (
+                        <tr
+                          key={lab.id}
+                          onClick={() => selectLab(lab.id)}
+                          className="hover:bg-teal-50/30 transition-colors cursor-pointer group"
+                        >
+                          <td className="py-3.5 px-4 text-center font-mono font-bold text-slate-400 group-hover:text-[#00A890]">
+                            #{num}
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <div className="flex items-center gap-2.5">
+                              <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] transition-all">
+                                {getLabIcon(lab.iconName)}
+                              </div>
+                              <div>
+                                <div className="font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors">
+                                  {lab.label}
+                                </div>
+                                <div className="text-[10px] text-slate-500 font-mono">
+                                  {lab.badge}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="py-3.5 px-4 text-slate-600 font-medium">
+                            {lab.schoolTopic}
+                          </td>
+                          <td className="py-3.5 px-4 text-slate-800 font-semibold">
+                            {lab.aiBridgeTopic}
+                          </td>
+                          <td className="py-3.5 px-4 text-center">
+                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700">
+                              {lab.categoryLabel}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 text-right">
+                            <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-2.5 py-1 font-bold text-[11px] text-white group-hover:bg-[#00D2B4] group-hover:text-[#0F172A] transition-all">
+                              <span>Launch</span>
+                              <span className="font-mono">→</span>
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Ledger Matrix Pagination Controls */}
+              {renderCatalogPagination()}
+            </div>
+          )}
+
+          {filteredLabs.length === 0 && (
+            <div className="rounded-3xl border border-dashed border-slate-300 p-12 text-center bg-white">
+              <p className="text-sm font-semibold text-slate-700">
+                No interactive workstations match your search "{searchQuery}".
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedCategory("all");
+                }}
+                className="mt-3 text-xs font-bold text-[#00A890] hover:underline cursor-pointer"
+              >
+                Clear all filters
+              </button>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
