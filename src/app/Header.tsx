@@ -62,6 +62,72 @@ const AIML_DROPDOWN_TRACKS = [
   },
 ];
 
+type StemGradeId = "9th" | "10th" | "11th" | "12th";
+
+interface StemGradeShortcut {
+  id: StemGradeId;
+  label: string;
+  shortLabel: string;
+}
+
+const STEM_GRADE_SHORTCUTS: StemGradeShortcut[] = [
+  { id: "9th", label: "Grade 9", shortLabel: "9th" },
+  { id: "10th", label: "Grade 10", shortLabel: "10th" },
+  { id: "11th", label: "Grade 11 (FSc-I)", shortLabel: "11th" },
+  { id: "12th", label: "Grade 12 (FSc-II)", shortLabel: "12th" },
+];
+
+const STEM_DROPDOWN_SUBJECTS = [
+  {
+    slug: "math",
+    title: "Mathematics",
+    desc: "Calculus, Algebra, Complex Numbers & Trig",
+    icon: "calculate",
+  },
+  {
+    slug: "physics",
+    title: "Physics",
+    desc: "Mechanics, Heat, Waves & Electromagnetism",
+    icon: "bolt",
+  },
+  {
+    slug: "computer",
+    title: "Computer Science",
+    desc: "Architecture, Programming, Networks & OS",
+    icon: "terminal",
+  },
+  {
+    slug: "chemistry",
+    title: "Chemistry",
+    desc: "Atomic Structure, Bonding & Equilibrium",
+    icon: "science",
+  },
+  {
+    slug: "biology",
+    title: "Biology",
+    desc: "Cell Biology, Genetics, Enzymes & Anatomy",
+    icon: "biotech",
+  },
+  {
+    slug: "exam-prep",
+    title: "Board Exam Prep",
+    desc: "SLO MCQs, Pairing Schemes & Past Papers",
+    icon: "fact_check",
+    isExamPrep: true,
+  },
+];
+
+function getStemSubjectHref(
+  grade: StemGradeId,
+  slug: string,
+  isExamPrep?: boolean,
+) {
+  if (isExamPrep) {
+    return `/academy/exam-prep?grade=${grade}`;
+  }
+  return `/academy/${grade}/${slug}`;
+}
+
 // Comprehensive search data - all content across the website
 const SEARCH_DATA = [
   {
@@ -692,9 +758,22 @@ export default function Header() {
   const [mobileAimlExpanded, setMobileAimlExpanded] = useState(false);
   const aimlTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  const [stemDropdownOpen, setStemDropdownOpen] = useState(false);
+  const [mobileStemExpanded, setMobileStemExpanded] = useState(false);
+  const [selectedStemGrade, setSelectedStemGrade] = useState<StemGradeId>("11th");
+  const stemTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    const match = pathname.match(/\/academy\/(9th|10th|11th|12th)/);
+    if (match && match[1]) {
+      setSelectedStemGrade(match[1] as StemGradeId);
+    }
+  }, [pathname]);
+
   useEffect(() => {
     return () => {
       if (aimlTimeoutRef.current) clearTimeout(aimlTimeoutRef.current);
+      if (stemTimeoutRef.current) clearTimeout(stemTimeoutRef.current);
     };
   }, []);
 
@@ -1059,6 +1138,147 @@ export default function Header() {
               );
             }
 
+            if (href === "/academy") {
+              const active =
+                pathname === "/academy" ||
+                pathname.startsWith("/academy/");
+
+              return (
+                <div
+                  key={href}
+                  className="relative"
+                  onMouseEnter={() => {
+                    if (stemTimeoutRef.current) clearTimeout(stemTimeoutRef.current);
+                    setStemDropdownOpen(true);
+                  }}
+                  onMouseLeave={() => {
+                    stemTimeoutRef.current = setTimeout(() => {
+                      setStemDropdownOpen(false);
+                    }, 200);
+                  }}
+                >
+                  <Link
+                    href="/academy"
+                    onClick={() => setStemDropdownOpen(false)}
+                    className={`whitespace-nowrap transition-colors flex items-center gap-1 py-2 ${
+                      active
+                        ? "text-[#0F172A] font-bold"
+                        : "text-slate-700 hover:text-[#00D2B4]"
+                    }`}
+                  >
+                    <span>{label}</span>
+                    <span
+                      className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
+                        stemDropdownOpen ? "rotate-180 text-[#00D2B4]" : "text-slate-400"
+                      }`}
+                    >
+                      expand_more
+                    </span>
+                  </Link>
+
+                  {/* Flyout Mega Menu */}
+                  {stemDropdownOpen && (
+                    <div
+                      className="absolute top-full left-0 mt-1 w-[480px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                      onMouseEnter={() => {
+                        if (stemTimeoutRef.current) clearTimeout(stemTimeoutRef.current);
+                      }}
+                      onMouseLeave={() => {
+                        stemTimeoutRef.current = setTimeout(() => {
+                          setStemDropdownOpen(false);
+                        }, 200);
+                      }}
+                    >
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            Subjects for
+                          </span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#00A890] bg-teal-50 px-1.5 py-0.5 rounded">
+                            {STEM_GRADE_SHORTCUTS.find((g) => g.id === selectedStemGrade)?.label || "Grade 11"}
+                          </span>
+                        </div>
+                        <Link
+                          href={`/academy/${selectedStemGrade}`}
+                          onClick={() => setStemDropdownOpen(false)}
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] hover:text-[#00D2B4] transition-colors"
+                        >
+                          <span>Explore {selectedStemGrade} Hub</span>
+                          <span>→</span>
+                        </Link>
+                      </div>
+
+                      {/* Interactive Grade Selector Tabs */}
+                      <div className="flex items-center gap-1.5 mb-3 p-1 bg-slate-100/80 rounded-xl border border-slate-200/60">
+                        {STEM_GRADE_SHORTCUTS.map((g) => {
+                          const isSelected = selectedStemGrade === g.id;
+                          return (
+                            <button
+                              key={g.id}
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                setSelectedStemGrade(g.id);
+                              }}
+                              className={`flex-1 text-center py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                                isSelected
+                                  ? "bg-[#0F172A] text-white shadow-xs"
+                                  : "text-slate-600 hover:text-[#0F172A] hover:bg-white"
+                              }`}
+                            >
+                              {g.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2">
+                        {STEM_DROPDOWN_SUBJECTS.map((s) => {
+                          const href = getStemSubjectHref(
+                            selectedStemGrade,
+                            s.slug,
+                            s.isExamPrep,
+                          );
+                          return (
+                            <Link
+                              key={s.slug}
+                              href={href}
+                              onClick={() => setStemDropdownOpen(false)}
+                              className="group flex items-start gap-2.5 rounded-xl p-2.5 hover:bg-slate-50 transition-colors"
+                            >
+                              <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-white transition-all">
+                                <span className="material-symbols-outlined text-[17px]">{s.icon}</span>
+                              </div>
+                              <div className="min-w-0">
+                                <div className="text-xs font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors truncate">
+                                  {s.title}
+                                </div>
+                                <div className="text-[10px] text-slate-500 truncate">
+                                  {s.desc}
+                                </div>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 p-3 rounded-b-2xl">
+                        <span className="text-slate-600 font-medium">Preparing for FBISE or Punjab Boards?</span>
+                        <Link
+                          href={`/academy/exam-prep?grade=${selectedStemGrade}`}
+                          onClick={() => setStemDropdownOpen(false)}
+                          className="font-bold text-[#0F172A] hover:text-[#00D2B4] inline-flex items-center gap-1"
+                        >
+                          <span>Past Papers & Formulas</span>
+                          <span className="text-[#00D2B4]">→</span>
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             const active =
               pathname === href || (href !== "/" && pathname.startsWith(href));
             return (
@@ -1187,6 +1407,90 @@ export default function Header() {
                           className="flex items-center gap-1 py-2 text-xs font-bold text-[#00D2B4] pt-2 border-t border-slate-200/60"
                         >
                           <span>Explore All 10 Tracks & Roadmap</span>
+                          <span>→</span>
+                        </Link>
+                      </div>
+                    )}
+                  </li>
+                );
+              }
+
+              if (href === "/academy") {
+                return (
+                  <li key={href} className="border-b border-slate-100 pb-1 mb-1">
+                    <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50">
+                      <Link
+                        href="/academy"
+                        onClick={() => setMenuOpen(false)}
+                        className="flex-1 hover:text-[#00D2B4]"
+                      >
+                        STEM Academy (9th–12th)
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setMobileStemExpanded((prev) => !prev)}
+                        className="p-1 text-slate-400 hover:text-slate-800 cursor-pointer"
+                        aria-label="Toggle STEM subjects"
+                      >
+                        <span className="material-symbols-outlined text-base">
+                          {mobileStemExpanded ? "expand_less" : "expand_more"}
+                        </span>
+                      </button>
+                    </div>
+                    {mobileStemExpanded && (
+                      <div className="pl-6 pr-2 py-1 space-y-1 bg-slate-50/70 rounded-xl mb-2">
+                        {/* Grade Selector Tabs in Mobile */}
+                        <div className="grid grid-cols-2 gap-1.5 py-1 mb-2">
+                          {STEM_GRADE_SHORTCUTS.map((g) => {
+                            const isSelected = selectedStemGrade === g.id;
+                            return (
+                              <button
+                                key={g.id}
+                                type="button"
+                                onClick={() => setSelectedStemGrade(g.id)}
+                                className={`text-center py-1.5 px-2 rounded-lg border text-[11px] font-bold transition-all cursor-pointer ${
+                                  isSelected
+                                    ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                                    : "bg-white border-slate-200/60 text-slate-700 hover:text-[#00D2B4]"
+                                }`}
+                              >
+                                {g.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        {STEM_DROPDOWN_SUBJECTS.map((s) => {
+                          const href = getStemSubjectHref(
+                            selectedStemGrade,
+                            s.slug,
+                            s.isExamPrep,
+                          );
+                          return (
+                            <Link
+                              key={s.slug}
+                              href={href}
+                              onClick={() => setMenuOpen(false)}
+                              className="flex items-center justify-between py-2 text-xs font-semibold text-slate-700 hover:text-[#00D2B4]"
+                            >
+                              <span className="flex items-center gap-2">
+                                <span className="material-symbols-outlined text-[15px] text-[#00A890]">
+                                  {s.icon}
+                                </span>
+                                <span>{s.title}</span>
+                              </span>
+                              <span className="font-mono text-[10px] text-slate-400">
+                                {s.isExamPrep ? "Prep" : selectedStemGrade}
+                              </span>
+                            </Link>
+                          );
+                        })}
+                        <Link
+                          href={`/academy/${selectedStemGrade}`}
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center gap-1 py-2 text-xs font-bold text-[#00D2B4] pt-2 border-t border-slate-200/60"
+                        >
+                          <span>Explore {selectedStemGrade} All Subjects & Syllabus</span>
                           <span>→</span>
                         </Link>
                       </div>

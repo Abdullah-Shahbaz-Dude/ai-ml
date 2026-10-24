@@ -20,6 +20,10 @@ import {
   resolveAssociatedTheorySlug,
   type AcademyWorkedExample,
 } from "@/lib/content/academyUnitContent";
+import {
+  splitMarkdownSubtopics,
+  type SubtopicSection,
+} from "@/lib/content/academySubtopics";
 import AcademyLessonPageLayout, {
   type AcademyReaderTab,
 } from "@/app/academy/components/AcademyLessonPageLayout";
@@ -145,6 +149,14 @@ export default async function Page(props: { params: Promise<Params> }) {
     onDiskModule,
   );
 
+  // Subtopics segmentation
+  const subtopics = splitMarkdownSubtopics(
+    theoryContent,
+    exerciseData.questions,
+    examples,
+    subject,
+  );
+
   return (
     <AcademyLessonPageLayout
       grade={grade}
@@ -161,6 +173,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       examples={examples}
       video={video}
       textbookMarkdown={textbookMarkdown}
+      subtopics={subtopics}
     >
       <AcademyLessonMarkdownClient markdown={theoryContent} />
     </AcademyLessonPageLayout>

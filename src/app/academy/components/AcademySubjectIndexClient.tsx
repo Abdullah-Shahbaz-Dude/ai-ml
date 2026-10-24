@@ -45,19 +45,19 @@ const VIEW_COPY: Record<
   { title: string; description: string; emptyMessage?: string }
 > = {
   theory: {
-    title: "Theory Notes",
-    description: "Chapter notes and conceptual explanations, aligned with textbook topics.",
-    emptyMessage: "No theory notes are available for this course yet.",
+    title: "Curriculum & Chapters",
+    description: "Chapter-by-chapter theory, step-by-step solved exercises, and worked examples.",
+    emptyMessage: "No chapters are available for this course yet.",
   },
   exercise: {
-    title: "Solved Exercises",
-    description: "Step-by-step solutions to textbook exercise questions and numericals.",
-    emptyMessage: "No exercises are available for this course yet.",
+    title: "Curriculum & Chapters",
+    description: "Chapter-by-chapter theory, step-by-step solved exercises, and worked examples.",
+    emptyMessage: "No chapters are available for this course yet.",
   },
   examples: {
-    title: "Worked Examples",
-    description: "Comprehensive step-by-step worked textbook examples.",
-    emptyMessage: "No examples are available for this course yet.",
+    title: "Curriculum & Chapters",
+    description: "Chapter-by-chapter theory, step-by-step solved exercises, and worked examples.",
+    emptyMessage: "No chapters are available for this course yet.",
   },
   syllabus: {
     title: "Curriculum Syllabus",
@@ -93,10 +93,6 @@ export default function AcademySubjectIndexClient({
   extras = null,
 }: Props) {
   const baseHref = `/academy/${grade}/${subjectSlug}`;
-  const isPhysics = subjectSlug === "physics";
-  const showExerciseNav =
-    isPhysics || subjectSlug === "math" || subjectSlug === "computer";
-  const showExamplesNav = showExerciseNav;
   const copy = VIEW_COPY[activeView] || VIEW_COPY.theory;
 
   const [activeModuleIdx, setActiveModuleIdx] = useState<number>(0);
@@ -196,12 +192,12 @@ export default function AcademySubjectIndexClient({
   }, [subjectSlug]);
 
   return (
-    <div className="w-full bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
+    <div className="w-full overflow-x-hidden bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
       <div className="relative">
         {/* =========================================================================
             1. MONUMENTAL SUBJECT HERO
            ========================================================================= */}
-        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
           <div className="mx-auto max-w-7xl">
             {/* Top Pill Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 shadow-2xs">
@@ -211,20 +207,20 @@ export default function AcademySubjectIndexClient({
               </span>
             </div>
 
-            {/* Massive Bold Headlines (3 Lines) */}
-            <div className="space-y-1 sm:space-y-2 max-w-6xl">
-              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+            {/* Responsive Bold Headlines */}
+            <div className="space-y-1 sm:space-y-2 max-w-5xl">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words">
                 Master
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.95] flex flex-wrap items-baseline gap-2 sm:gap-4">
                 <span>{subjectKicker}</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
-                  theory.
+                  first principles.
                 </span>
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
-                {grade.toUpperCase()} • FIRST PRINCIPLES.
-              </h1>
+              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-slate-400 uppercase leading-[0.95] break-words">
+                {grade.toUpperCase()} • RIGOROUS CURRICULUM.
+              </h2>
             </div>
 
             {/* Asymmetric Subtitle & Action Grid */}
@@ -264,7 +260,7 @@ export default function AcademySubjectIndexClient({
         {/* =========================================================================
             2. HIGH-TRUST METRICS BAR
            ========================================================================= */}
-        <section className="border-b border-slate-200/60 bg-white py-10 px-6 font-mono shadow-2xs">
+        <section className="border-b border-slate-200/60 bg-white py-10 px-4 sm:px-6 lg:px-8 font-mono shadow-2xs">
           <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             <div className="border-l-[3px] border-[#00D2B4] pl-4">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
@@ -304,7 +300,7 @@ export default function AcademySubjectIndexClient({
         {/* =========================================================================
             3. DASHBOARD VIEWS & CHAPTER DIRECTORY
            ========================================================================= */}
-        <section id="chapters-curriculum" className="py-12 sm:py-20 px-6 bg-[#f7f9fb]">
+        <section id="chapters-curriculum" className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#f7f9fb]">
           <div className="mx-auto max-w-7xl space-y-8">
             {/* Dashboard Navigation Tabs */}
             <div className="flex items-center gap-2 border-b border-slate-200 pb-3 overflow-x-auto">
@@ -312,62 +308,22 @@ export default function AcademySubjectIndexClient({
                 href={baseHref}
                 scroll={false}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
-                  activeView === "theory"
+                  activeView === "theory" || activeView === "exercise" || activeView === "examples"
                     ? "bg-[#0F172A] text-white shadow-xs font-bold"
                     : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60"
                 }`}
               >
                 <span
                   className={`material-symbols-outlined text-base ${
-                    activeView === "theory" ? "text-[#00D2B4]" : "text-slate-500"
+                    activeView === "theory" || activeView === "exercise" || activeView === "examples"
+                      ? "text-[#00D2B4]"
+                      : "text-slate-500"
                   }`}
                 >
-                  menu_book
+                  format_list_bulleted
                 </span>
-                <span>Theory Notes</span>
+                <span>Curriculum & Chapters</span>
               </Link>
-
-              {showExerciseNav ? (
-                <Link
-                  href={isPhysics ? `${baseHref}?exercise=all` : `${baseHref}?view=exercise`}
-                  scroll={false}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
-                    activeView === "exercise"
-                      ? "bg-[#0F172A] text-white shadow-xs font-bold"
-                      : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60"
-                  }`}
-                >
-                  <span
-                    className={`material-symbols-outlined text-base ${
-                      activeView === "exercise" ? "text-[#00D2B4]" : "text-slate-500"
-                    }`}
-                  >
-                    fitness_center
-                  </span>
-                  <span>Solved Exercises</span>
-                </Link>
-              ) : null}
-
-              {showExamplesNav ? (
-                <Link
-                  href={`${baseHref}?view=examples`}
-                  scroll={false}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
-                    activeView === "examples"
-                      ? "bg-[#0F172A] text-white shadow-xs font-bold"
-                      : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60"
-                  }`}
-                >
-                  <span
-                    className={`material-symbols-outlined text-base ${
-                      activeView === "examples" ? "text-[#00D2B4]" : "text-slate-500"
-                    }`}
-                  >
-                    lightbulb
-                  </span>
-                  <span>Worked Examples</span>
-                </Link>
-              ) : null}
 
               <Link
                 href={`${baseHref}?view=lectures`}
@@ -457,65 +413,74 @@ export default function AcademySubjectIndexClient({
                 courseDescription={copy.description}
               />
             ) : (
-              /* Two-Column Chapter & Lesson Explorer */
+              /* Two-Column Chapter & Lesson Explorer (Python Page Style) */
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Left Chapter Selector */}
-                <div className="lg:col-span-4 space-y-2">
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">
-                    Textbook Chapters ({modules.length})
+                <div className="lg:col-span-4 space-y-2 lg:sticky lg:top-24">
+                  <div className="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2 px-2">
+                    <span>Textbook Chapters</span>
+                    <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[11px] text-slate-600">
+                      {modules.length}
+                    </span>
                   </div>
-                  {modules.map((m, idx) => {
-                    const isActive = idx === activeModuleIdx;
-                    return (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setActiveModuleIdx(idx)}
-                        className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
-                          isActive
-                            ? "bg-white border-slate-300 shadow-md shadow-slate-900/5 ring-1 ring-slate-900/5"
-                            : "bg-white/50 border-slate-200/80 hover:bg-white hover:border-slate-300 text-slate-600"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`font-mono text-xs font-bold uppercase tracking-wider ${
-                              isActive ? "text-[#00A890]" : "text-slate-400"
-                            }`}
-                          >
-                            {m.numberLabel}
-                          </span>
-                          <span className="text-[11px] font-mono text-slate-400">
-                            {m.lessons.length} {m.lessons.length === 1 ? "unit" : "units"}
-                          </span>
-                        </div>
-                        <h4
-                          className={`text-base font-bold tracking-tight mt-1 ${
-                            isActive ? "text-[#0F172A]" : "text-slate-700"
+                  <div className="space-y-1.5 max-h-[calc(100vh-140px)] overflow-y-auto pr-1">
+                    {modules.map((m, idx) => {
+                      const isActive = idx === activeModuleIdx;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setActiveModuleIdx(idx)}
+                          className={`w-full text-left py-3 px-3.5 rounded-xl border transition-all cursor-pointer ${
+                            isActive
+                              ? "bg-[#0F172A] border-[#0F172A] text-white shadow-sm"
+                              : "bg-white border-slate-200/70 hover:bg-slate-50 hover:border-slate-300 text-slate-700 shadow-2xs"
                           }`}
                         >
-                          {m.title}
-                        </h4>
-                      </button>
-                    );
-                  })}
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`font-mono text-xs font-bold uppercase tracking-wider ${
+                                isActive ? "text-[#00D2B4]" : "text-slate-400"
+                              }`}
+                            >
+                              {m.numberLabel}
+                            </span>
+                            <span
+                              className={`text-[11px] font-mono ${
+                                isActive ? "text-slate-300" : "text-slate-400"
+                              }`}
+                            >
+                              {m.lessons.length} {m.lessons.length === 1 ? "unit" : "units"}
+                            </span>
+                          </div>
+                          <h4
+                            className={`text-sm sm:text-[15px] font-semibold tracking-tight mt-1 line-clamp-1 ${
+                              isActive ? "text-white" : "text-slate-800"
+                            }`}
+                          >
+                            {m.title}
+                          </h4>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* Right Lessons List */}
-                <div className="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+                {/* Right Lessons List (Python Page Clean Editorial divide-y Design) */}
+                <div className="lg:col-span-8 space-y-4">
                   {activeModule ? (
-                    <div>
-                      <div className="border-b border-slate-100 pb-5 mb-6">
-                        <div className="inline-flex items-center gap-2 mb-1 px-3 py-0.5 rounded-full bg-[#E6FAF7] border border-[#B3F2E9] text-xs font-mono font-bold text-[#00A890]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
-                          <span>{activeModule.numberLabel}</span>
+                    <div className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-6 lg:p-7 shadow-2xs">
+                      {/* Active Chapter Header */}
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-slate-100 pb-4 mb-2">
+                        <div>
+                          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                            {activeModule.title}
+                          </h2>
+                          <p className="text-xs font-medium text-slate-500 mt-1">
+                            {activeModule.lessons.length}{" "}
+                            {activeModule.lessons.length === 1 ? "Lesson" : "Lessons"} • Chapter {activeModule.numberLabel}
+                          </p>
                         </div>
-                        <h3 className="text-2xl font-black text-[#0F172A] tracking-tight">
-                          {activeModule.title}
-                        </h3>
-                        <p className="mt-1 text-sm text-slate-500">
-                          {activeModule.lessons.length} units available in this chapter.
-                        </p>
                       </div>
 
                       {activeModule.lessons.length === 0 ? (
@@ -523,40 +488,52 @@ export default function AcademySubjectIndexClient({
                           {copy.emptyMessage || "No lessons available yet in this chapter."}
                         </div>
                       ) : (
-                        <div className="space-y-2.5">
+                        <div className="divide-y divide-slate-200/80">
                           {activeModule.lessons.map((lesson, lIdx) => {
-                            const done = isLessonDone(lesson.href);
+                            const numStr = String(lIdx + 1).padStart(2, "0");
+                            const isDone = isLessonDone(lesson.href);
                             return (
                               <Link
-                                key={lIdx}
+                                key={lesson.href || lIdx}
                                 href={lesson.href}
-                                className="group flex items-center justify-between p-4 rounded-2xl border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-slate-300 hover:shadow-sm transition-all"
+                                className={`group flex items-center justify-between py-4 px-3 sm:px-4 transition-all rounded-lg hover:pl-5 ${
+                                  isDone ? "hover:bg-emerald-50/40" : "hover:bg-slate-100/60"
+                                }`}
                               >
-                                <div className="flex items-center gap-4 min-w-0 pr-4">
-                                  <div
-                                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold ${
-                                      done
-                                        ? "bg-[#E6FAF7] text-[#00A890]"
-                                        : "bg-white border border-slate-200 text-slate-500 group-hover:border-slate-300"
+                                <div className="flex items-baseline gap-4 min-w-0 flex-1">
+                                  {isDone ? (
+                                    <span className="material-symbols-outlined text-[17px] font-bold text-emerald-600 transition-colors shrink-0 self-center">
+                                      check_circle
+                                    </span>
+                                  ) : (
+                                    <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-[#0F172A] transition-colors shrink-0">
+                                      {numStr}
+                                    </span>
+                                  )}
+                                  <span
+                                    className={`text-base sm:text-lg transition-colors ${
+                                      isDone
+                                        ? "font-medium text-slate-800 group-hover:text-emerald-950"
+                                        : "font-medium text-slate-800 group-hover:text-[#0F172A]"
                                     }`}
                                   >
-                                    {done ? "✓" : String(lIdx + 1).padStart(2, "0")}
-                                  </div>
-                                  <div className="min-w-0">
-                                    <h4 className="text-sm font-bold text-[#0F172A] tracking-tight group-hover:text-[#00D2B4] transition-colors truncate">
-                                      {lesson.title}
-                                    </h4>
-                                    {lesson.label ? (
-                                      <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mt-0.5">
-                                        {lesson.label}
-                                      </div>
-                                    ) : null}
-                                  </div>
+                                    {lesson.title}
+                                  </span>
                                 </div>
 
-                                <span className="font-mono text-sm text-slate-400 group-hover:text-[#00D2B4] group-hover:translate-x-1 transition-all shrink-0">
-                                  →
-                                </span>
+                                <div className="flex items-center gap-2.5 shrink-0 ml-4">
+                                  {isDone ? (
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200/60 font-mono">
+                                      <span className="material-symbols-outlined text-[13px]">
+                                        check
+                                      </span>
+                                      <span>Completed</span>
+                                    </span>
+                                  ) : null}
+                                  <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-[#0F172A]">
+                                    arrow_forward
+                                  </span>
+                                </div>
                               </Link>
                             );
                           })}
@@ -564,7 +541,7 @@ export default function AcademySubjectIndexClient({
                       )}
                     </div>
                   ) : (
-                    <div className="py-12 text-center text-sm text-slate-500 font-mono">
+                    <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center text-sm text-slate-500 font-mono shadow-2xs">
                       {copy.emptyMessage}
                     </div>
                   )}
@@ -577,7 +554,7 @@ export default function AcademySubjectIndexClient({
         {/* =========================================================================
             4. WORKSTATION CALLOUT CARD
            ========================================================================= */}
-        <section className="border-t border-slate-200/60 bg-[#0F172A] text-white px-6 py-20 relative overflow-hidden">
+        <section className="border-t border-slate-200/60 bg-[#0F172A] text-white px-4 sm:px-6 lg:px-8 py-16 sm:py-20 relative overflow-hidden">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#00D2B4_1px,transparent_1px)] [background-size:16px_16px]" />
           <div className="relative mx-auto max-w-7xl flex flex-col lg:flex-row items-center justify-between gap-10">
             <div className="max-w-2xl">

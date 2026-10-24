@@ -17,10 +17,11 @@ import type { AcademyTopicMeta } from "@/lib/content/academy";
 import type { ExerciseQuestion } from "./exerciseQuestions";
 import { questionPartId } from "./exerciseQuestions";
 import type { AcademyWorkedExample } from "@/lib/content/academyUnitContent";
+import { StemLabRenderer } from "@/components/lab/stem/StemLabRegistry";
 
 export type ReaderTheme = "paper" | "sepia" | "midnight";
 export type ReaderFontSize = "compact" | "normal" | "large";
-export type AcademyReaderTab = "theory" | "exercise" | "examples" | "lecture" | "textbook";
+export type AcademyReaderTab = "theory" | "exercise" | "examples" | "lab" | "lecture" | "textbook";
 
 type TocItem = {
   depth: number;
@@ -179,6 +180,7 @@ type Props = {
   footerNav?: React.ReactNode;
   video?: LessonVideoProp | null;
   textbookMarkdown?: string | null;
+  subtopics?: SubtopicSection[];
   children?: React.ReactNode;
 };
 
@@ -207,6 +209,7 @@ export default function AcademyLessonPageLayout({
   footerNav,
   video,
   textbookMarkdown,
+  subtopics: propSubtopics,
   children,
 }: Props) {
   const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
@@ -254,6 +257,13 @@ export default function AcademyLessonPageLayout({
       ...prev,
       [qNum]: true,
     }));
+    // If the question is outside the active subtopic questions, switch to full exercise view
+    if (exerciseScope === "subtopic") {
+      const isCurrentInSubtopic = activeSubtopicQuestions.some((q) => q.number === qNum);
+      if (!isCurrentInSubtopic) {
+        setExerciseScope("all");
+      }
+    }
     if (activeTab !== "exercise") {
       setActiveTab("exercise");
     }
@@ -280,24 +290,31 @@ export default function AcademyLessonPageLayout({
     headerTitle ?? meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug),
   );
 
-  // Split markdown into bite-sized subtopics
+  // Split markdown into bite-sized subtopics with question and example mapping
   const subtopics: SubtopicSection[] = useMemo(() => {
-    return splitMarkdownSubtopics(markdown ?? "");
-  }, [markdown]);
+    if (propSubtopics && propSubtopics.length > 0) return propSubtopics;
+    return splitMarkdownSubtopics(
+      markdown ?? "",
+      exerciseQuestions,
+      examples,
+      subject,
+    );
+  }, [propSubtopics, markdown, exerciseQuestions, examples, subject]);
 
   const [activeSubtopicIndex, setActiveSubtopicIndex] = useState(0);
-  const [readingMode, setReadingMode] = useState<"bite-sized" | "continuous">("bite-sized");
+  const [subtopicsDropdownOpen, setSubtopicsDropdownOpen] = useState(true);
+  const [exerciseScope, setExerciseScope] = useState<"subtopic" | "all">("subtopic");
+  const [exampleScope, setExampleScope] = useState<"subtopic" | "all">("subtopic");
 
   useEffect(() => {
     setActiveSubtopicIndex(0);
+    setSubtopicsDropdownOpen(true);
   }, [currentTopicSlug]);
 
-  const updateReadingMode = (mode: "bite-sized" | "continuous") => {
-    setReadingMode(mode);
-    try {
-      localStorage.setItem("academy_reading_mode", mode);
-    } catch {}
-  };
+  useEffect(() => {
+    setExerciseScope("subtopic");
+    setExampleScope("subtopic");
+  }, [activeSubtopicIndex, currentTopicSlug]);
 
   const handleSelectSubtopic = (index: number) => {
     setActiveSubtopicIndex(index);
@@ -308,26 +325,53 @@ export default function AcademyLessonPageLayout({
 
   const currentSubtopic = subtopics[activeSubtopicIndex] ?? subtopics[0];
 
+  const activeSubtopicQuestions = useMemo(() => {
+    if (!exerciseQuestions || exerciseQuestions.length === 0) return [];
+    if (exerciseScope === "all") return exerciseQuestions;
+    if (!currentSubtopic || currentSubtopic.questionNumbers.length === 0) {
+      return exerciseQuestions;
+    }
+    const filtered = exerciseQuestions.filter((q) =>
+      currentSubtopic.questionNumbers.includes(q.number),
+    );
+    return filtered.length > 0 ? filtered : exerciseQuestions;
+  }, [currentSubtopic, exerciseQuestions, exerciseScope]);
+
+  const activeSubtopicExamples = useMemo(() => {
+    if (!examples || examples.length === 0) return [];
+    if (exampleScope === "all") return examples;
+    if (!currentSubtopic || currentSubtopic.exampleIds.length === 0) {
+      return examples;
+    }
+    const filtered = examples.filter((ex) =>
+      currentSubtopic.exampleIds.includes(ex.id),
+    );
+    return filtered.length > 0 ? filtered : examples;
+  }, [currentSubtopic, examples, exampleScope]);
+
+  const hasLab = Boolean(currentSubtopic?.interactiveLabId);
+
   const readTimeMinutes = useMemo(() => {
-    if (readingMode === "bite-sized" && subtopics.length > 1 && currentSubtopic) {
+    if (subtopics.length > 1 && currentSubtopic) {
       return currentSubtopic.readTimeMinutes;
     }
     const wordCount = (markdown ?? "").split(/\s+/).filter(Boolean).length;
     return Math.max(2, Math.ceil(wordCount / 180));
-  }, [markdown, readingMode, subtopics, currentSubtopic]);
+  }, [markdown, subtopics, currentSubtopic]);
 
   // Build Dynamic TOC based on activeTab
   const currentToc = useMemo((): TocItem[] => {
     if (activeTab === "theory") {
-      if (readingMode === "bite-sized" && subtopics.length > 1 && currentSubtopic) {
+      if (subtopics.length > 1 && currentSubtopic) {
         return extractToc(currentSubtopic.content);
       }
       return tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
     }
 
     if (activeTab === "exercise") {
-      if (exerciseQuestions && exerciseQuestions.length > 0) {
-        return exerciseQuestions.map((q) => ({
+      const qList = exerciseScope === "all" ? exerciseQuestions : activeSubtopicQuestions;
+      if (qList && qList.length > 0) {
+        return qList.map((q) => ({
           depth: 2,
           id: `question-${q.number}`,
           text: `Question ${q.number}: ${q.statement.slice(0, 36)}`,
@@ -348,14 +392,19 @@ export default function AcademyLessonPageLayout({
     }
 
     if (activeTab === "examples") {
-      if (examples && examples.length > 0) {
-        return examples.map((ex) => ({
+      const exList = activeSubtopicExamples;
+      if (exList && exList.length > 0) {
+        return exList.map((ex) => ({
           depth: 2,
           id: ex.id,
           text: ex.title,
         }));
       }
       return [];
+    }
+
+    if (activeTab === "lab") {
+      return [{ depth: 2, id: "simulation-lab", text: "Interactive STEM Simulation" }];
     }
 
     if (activeTab === "lecture") {
@@ -367,7 +416,19 @@ export default function AcademyLessonPageLayout({
     }
 
     return [];
-  }, [activeTab, markdown, exerciseQuestions, exerciseMarkdown, examples, tocItems, textbookMarkdown]);
+  }, [
+    activeTab,
+    markdown,
+    exerciseScope,
+    exerciseQuestions,
+    activeSubtopicQuestions,
+    exerciseMarkdown,
+    activeSubtopicExamples,
+    tocItems,
+    textbookMarkdown,
+    subtopics,
+    currentSubtopic,
+  ]);
 
   const [activeTocId, setActiveTocId] = useState<string | null>(
     () => currentToc[0]?.id ?? null,
@@ -435,10 +496,6 @@ export default function AcademyLessonPageLayout({
       const savedCompleted = localStorage.getItem("academy_completed_lessons");
       if (savedCompleted) {
         setCompletedMap(JSON.parse(savedCompleted));
-      }
-      const savedMode = localStorage.getItem("academy_reading_mode");
-      if (savedMode === "bite-sized" || savedMode === "continuous") {
-        setReadingMode(savedMode);
       }
       const savedNav = localStorage.getItem("academy_left_nav_open");
       if (savedNav !== null) {
@@ -595,7 +652,12 @@ export default function AcademyLessonPageLayout({
             id: "exercise" as AcademyReaderTab,
             label: "Exercises",
             icon: "edit_note",
-            count: exerciseQuestions?.length,
+            count:
+              exerciseScope === "subtopic" &&
+              currentSubtopic &&
+              currentSubtopic.questionNumbers.length > 0
+                ? currentSubtopic.questionNumbers.length
+                : exerciseQuestions?.length,
           },
         ]
       : []),
@@ -605,7 +667,21 @@ export default function AcademyLessonPageLayout({
             id: "examples" as AcademyReaderTab,
             label: "Examples",
             icon: "lightbulb",
-            count: examples.length,
+            count:
+              exampleScope === "subtopic" &&
+              currentSubtopic &&
+              currentSubtopic.exampleIds.length > 0
+                ? currentSubtopic.exampleIds.length
+                : examples.length,
+          },
+        ]
+      : []),
+    ...(hasLab
+      ? [
+          {
+            id: "lab" as AcademyReaderTab,
+            label: "Simulation Lab",
+            icon: "science",
           },
         ]
       : []),
@@ -622,8 +698,8 @@ export default function AcademyLessonPageLayout({
       ? [
           {
             id: "textbook" as AcademyReaderTab,
-            label: "Textbook",
-            icon: "book_2",
+            label: "Original Book",
+            icon: "auto_stories",
           },
         ]
       : []),
@@ -1007,20 +1083,25 @@ export default function AcademyLessonPageLayout({
 
                 return (
                   <div key={`${item.href}-${idx}`} className="flex flex-col">
-                    <Link
-                      href={item.href}
-                      onClick={() => {
-                        if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                          updateLeftNavOpen(false);
-                        }
-                      }}
+                    <div
                       className={`group flex items-center justify-between py-3 px-4 transition-all ${
                         active
                           ? "bg-slate-100/90 text-[#0F172A] font-bold border-l-[3px] border-[#00D2B4]"
                           : "text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] hover:pl-5"
                       }`}
                     >
-                      <div className="flex items-baseline gap-3 min-w-0 flex-1">
+                      <Link
+                        href={item.href}
+                        onClick={(e) => {
+                          if (active && subtopics.length > 1) {
+                            e.preventDefault();
+                            setSubtopicsDropdownOpen((prev) => !prev);
+                          } else if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                            updateLeftNavOpen(false);
+                          }
+                        }}
+                        className="flex items-baseline gap-3 min-w-0 flex-1 cursor-pointer"
+                      >
                         {isItemCompleted ? (
                           <span className="material-symbols-outlined text-[15px] font-bold text-emerald-600 shrink-0 self-center">
                             check_circle
@@ -1045,26 +1126,52 @@ export default function AcademyLessonPageLayout({
                         >
                           {renderNavLabel(item.label)}
                         </span>
-                      </div>
-                      {isItemCompleted ? (
+                      </Link>
+
+                      {/* Dropdown toggle arrow if active and has subtopics */}
+                      {active && subtopics.length > 1 ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setSubtopicsDropdownOpen((prev) => !prev);
+                          }}
+                          className="p-1 rounded-md hover:bg-slate-200/70 text-[#00A890] transition-colors cursor-pointer shrink-0 ml-1.5 flex items-center justify-center"
+                          aria-label={subtopicsDropdownOpen ? "Collapse subtopics" : "Expand subtopics"}
+                          title={subtopicsDropdownOpen ? "Collapse subtopics" : "Expand subtopics"}
+                        >
+                          <span
+                            className={`material-symbols-outlined text-[20px] block transition-transform duration-200 ${
+                              subtopicsDropdownOpen ? "rotate-180" : "rotate-0"
+                            }`}
+                          >
+                            expand_more
+                          </span>
+                        </button>
+                      ) : isItemCompleted ? (
                         <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded shrink-0">
                           Done
                         </span>
                       ) : (
-                        <span
-                          className={`material-symbols-outlined text-[15px] shrink-0 ml-2 transition-transform ${
-                            active
-                              ? "text-[#00D2B4]"
-                              : "text-slate-300 group-hover:text-[#0F172A] group-hover:translate-x-1"
-                          }`}
+                        <Link
+                          href={item.href}
+                          onClick={() => {
+                            if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                              updateLeftNavOpen(false);
+                            }
+                          }}
+                          className="material-symbols-outlined text-[20px] shrink-0 ml-1.5 text-slate-300 group-hover:text-[#0F172A] transition-colors"
+                          title="Open lesson"
+                          aria-label="Open lesson"
                         >
-                          arrow_forward
-                        </span>
+                          expand_more
+                        </Link>
                       )}
-                    </Link>
+                    </div>
 
                     {/* Subtopics Accordion Under Active Unit */}
-                    {active && subtopics.length > 1 ? (
+                    {active && subtopics.length > 1 && subtopicsDropdownOpen ? (
                       <div
                         className={`border-t py-1.5 pl-6 pr-3 space-y-1 transition-colors ${
                           theme === "sepia"
@@ -1160,17 +1267,22 @@ export default function AcademyLessonPageLayout({
           <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16">
             {/* ARTICLE HEADER (Shared across tabs) */}
             <header className="relative border-b border-slate-200/80 pb-6 mb-8">
-              {/* Category Kicker */}
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A890] mb-2 font-mono">
-                <span>{grade.toUpperCase()}</span>
-                <span>•</span>
-                <span>{subjectDisplayName(subject)}</span>
-                <span>•</span>
-                <span>{titleFromSlug(categorySlug)}</span>
+              {/* Category Kicker Breadcrumb */}
+              <div className="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
+                <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#00A890]">
+                  <span>{grade.toUpperCase()}</span>
+                  <span>•</span>
+                  <span>{subjectDisplayName(subject)}</span>
+                  <span>•</span>
+                  <span>{titleFromSlug(categorySlug)}</span>
+                  <span>•</span>
+                  <span className="text-slate-500">{displayTitle}</span>
+                </div>
               </div>
 
+              {/* Sub-heading Elevated to Main Topic Title */}
               <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
-                {displayTitle}
+                {currentSubtopic ? currentSubtopic.title : displayTitle}
               </h1>
 
               {headerDescription || meta?.frontmatter.description ? (
@@ -1184,12 +1296,14 @@ export default function AcademyLessonPageLayout({
                   <span className="material-symbols-outlined text-[15px] text-slate-400">timer</span>
                   <span>{readTimeMinutes} min read</span>
                 </span>
-                {currentNavIdx >= 0 ? (
+                {subtopics.length > 1 && currentSubtopic ? (
                   <>
                     <span className="byline-sep text-slate-300">•</span>
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[15px] text-slate-400">bookmark</span>
-                      <span>Unit {currentNavIdx + 1} of {effectiveSideNavItems.length}</span>
+                      <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">format_list_bulleted</span>
+                      <span>
+                        Concept {activeSubtopicIndex + 1} of {subtopics.length}
+                      </span>
                     </span>
                   </>
                 ) : null}
@@ -1209,15 +1323,13 @@ export default function AcademyLessonPageLayout({
               </div>
             </header>
 
-            {/* TAB 1: THEORY */}
+            {/* TAB 1: THEORY / NOTES */}
             {activeTab === "theory" ? (
               <div className="space-y-6">
                 <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
-                  {subtopics.length > 1 && currentSubtopic ? (
-                    <AcademyLessonMarkdownClient markdown={currentSubtopic.content} />
-                  ) : (
-                    children ?? <AcademyLessonMarkdownClient markdown={markdown} />
-                  )}
+                  <AcademyLessonMarkdownClient
+                    markdown={currentSubtopic ? currentSubtopic.content : markdown}
+                  />
                 </article>
 
                 {subtopics.length > 1 ? (
@@ -1226,7 +1338,7 @@ export default function AcademyLessonPageLayout({
                     currentIndex={activeSubtopicIndex}
                     onSelect={handleSelectSubtopic}
                     hasExercises={hasExercises}
-                    exerciseCount={exerciseQuestions?.length}
+                    exerciseCount={activeSubtopicQuestions?.length}
                     theme={theme}
                     onGoToExercises={() => {
                       setActiveTab("exercise");
@@ -1249,7 +1361,7 @@ export default function AcademyLessonPageLayout({
                     module={categorySlug}
                     lesson={currentTopicSlug}
                     exerciseSlug={exerciseSlug || undefined}
-                    questions={exerciseQuestions}
+                    questions={exerciseScope === "all" ? exerciseQuestions : activeSubtopicQuestions}
                     activeQuestionNumber={activeExerciseQuestionNum}
                     activePartLabel={activeExercisePartLabel}
                     onSelectQuestion={(qNum, partLabel) => {
@@ -1283,7 +1395,7 @@ export default function AcademyLessonPageLayout({
               <div className="space-y-6">
                 {examples && examples.length > 0 ? (
                   <div className="space-y-6">
-                    {examples.map((ex, idx) => (
+                    {activeSubtopicExamples.map((ex, idx) => (
                       <div
                         key={ex.id}
                         id={ex.id}
@@ -1325,6 +1437,15 @@ export default function AcademyLessonPageLayout({
                     </p>
                   </div>
                 )}
+              </div>
+            ) : null}
+
+            {/* TAB: INTERACTIVE SIMULATION LAB */}
+            {activeTab === "lab" && currentSubtopic?.interactiveLabId ? (
+              <div className="space-y-6">
+                <div id="simulation-lab" className="scroll-mt-24">
+                  <StemLabRenderer labId={currentSubtopic.interactiveLabId} />
+                </div>
               </div>
             ) : null}
 
@@ -1451,11 +1572,11 @@ export default function AcademyLessonPageLayout({
                           ? "Examples Outline"
                           : activeTab === "lecture"
                             ? "Lecture Outline"
-                            : "Textbook Outline"}
+                            : "Original Book Outline"}
                   </h5>
                   <span className="text-[10px] text-slate-500 font-medium">
                     {activeTab === "exercise" && exerciseQuestions && exerciseQuestions.length > 0
-                      ? `${exerciseQuestions.length} Questions`
+                      ? `${exerciseScope === "all" ? exerciseQuestions.length : activeSubtopicQuestions.length} Questions (${exerciseScope === "all" ? "Full Book" : "Subtopic"})`
                       : `${currentToc.length} items • ~${readTimeMinutes} min`}
                   </span>
                 </div>
@@ -1470,10 +1591,43 @@ export default function AcademyLessonPageLayout({
               </button>
             </div>
 
+            {/* Scope Switcher Inside Outline Drawer */}
+            {activeTab === "exercise" &&
+            exerciseQuestions &&
+            exerciseQuestions.length > 0 &&
+            currentSubtopic &&
+            currentSubtopic.questionNumbers.length > 0 &&
+            currentSubtopic.questionNumbers.length < exerciseQuestions.length ? (
+              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-[11px] font-semibold mb-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setExerciseScope("subtopic")}
+                  className={`flex-1 py-1.5 px-2 text-center rounded-lg transition-all cursor-pointer ${
+                    exerciseScope === "subtopic"
+                      ? "bg-[#0F172A] text-white shadow-2xs font-bold"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  This Concept ({activeSubtopicQuestions.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExerciseScope("all")}
+                  className={`flex-1 py-1.5 px-2 text-center rounded-lg transition-all cursor-pointer ${
+                    exerciseScope === "all"
+                      ? "bg-[#0F172A] text-white shadow-2xs font-bold"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  All Questions ({exerciseQuestions.length})
+                </button>
+              </div>
+            ) : null}
+
             <nav className="flex-1 min-h-0 space-y-1 overflow-y-auto border-l-2 border-slate-100 pr-1">
               {activeTab === "exercise" && exerciseQuestions && exerciseQuestions.length > 0 ? (
                 <div className="space-y-1.5 pt-1">
-                  {exerciseQuestions.map((q) => {
+                  {(exerciseScope === "all" ? exerciseQuestions : activeSubtopicQuestions).map((q) => {
                     const isQuestionActive = activeExerciseQuestionNum === q.number;
                     const isExpanded = expandedQuestionsMap[q.number] ?? isQuestionActive;
                     const parts = q.parts ?? [];
@@ -1565,6 +1719,18 @@ export default function AcademyLessonPageLayout({
                       </div>
                     );
                   })}
+
+                  {exerciseScope === "subtopic" &&
+                  exerciseQuestions.length > activeSubtopicQuestions.length ? (
+                    <button
+                      type="button"
+                      onClick={() => setExerciseScope("all")}
+                      className="w-full mt-3 py-2 px-3 rounded-xl border border-dashed border-slate-300 hover:border-[#00D2B4] hover:bg-teal-50/50 text-[11px] text-slate-600 hover:text-[#00A890] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[15px]">add_circle</span>
+                      <span>Show All {exerciseQuestions.length} Book Questions</span>
+                    </button>
+                  ) : null}
                 </div>
               ) : currentToc.length === 0 ? (
                 <div className="pl-3 text-xs text-slate-400">No outline items available</div>

@@ -24,25 +24,13 @@ function theoryModules(
 
 export default async function AcademyMathPage({ params, searchParams }: Props) {
   const { grade } = await params;
-  const activeView = resolveAcademyIndexView(await searchParams);
+  const rawView = resolveAcademyIndexView(await searchParams);
+  // In the unified subject experience, legacy "exercise" or "examples" view modes map to canonical chapter directory
+  const activeView =
+    rawView === "exercise" || rawView === "examples" ? "theory" : rawView;
 
   const allModules = getAcademySubjectModules(grade, "math");
-  const modules =
-    activeView === "exercise"
-      ? filterModulesBySlug(allModules, isMathExerciseLessonSlug, {
-          lessonLabel: "EXERCISE",
-          open: false,
-        })
-      : activeView === "examples"
-        ? filterModulesBySlug(allModules, isMathExampleLessonSlug, {
-            lessonLabel: "EXAMPLE",
-            open: false,
-          })
-        : activeView === "theory" ||
-            activeView === "lectures" ||
-            activeView === "syllabus"
-          ? theoryModules(allModules)
-          : [];
+  const modules = theoryModules(allModules);
 
   const videos =
     activeView === "lectures" ? getAcademyVideos(grade, "math") : null;

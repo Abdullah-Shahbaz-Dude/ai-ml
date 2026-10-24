@@ -270,3 +270,254 @@ export function resolveAssociatedTheorySlug(
   const found = availableSlugs.find((s) => s.startsWith(prefix));
   return found || null;
 }
+
+export type SubtopicMetadata = {
+  id: string;
+  title: string;
+  headingLevel: number;
+  markdown: string;
+  exampleIds: string[];
+  questionNumbers: number[];
+  interactiveLabId?: string;
+};
+
+const STOP_WORDS = new Set([
+  "the", "and", "of", "in", "a", "an", "on", "to", "is", "are", "for", "with",
+  "by", "as", "at", "from", "each", "find", "show", "prove", "evaluate",
+  "following", "where", "then", "which", "write", "all", "form", "part", "parts",
+  "unit", "let", "that", "this", "also", "into", "over", "such", "than", "number",
+  "numbers", "case", "cases"
+]);
+
+/**
+ * Parses markdown into granular subtopics, mapping relevant worked examples,
+ * textbook exercise questions, and interactive STEM labs to each subtopic.
+ */
+export function parseSubtopicsFromMarkdown(
+  markdown: string,
+  exerciseQuestions?: ExerciseQuestion[] | null,
+  allExamples?: AcademyWorkedExample[],
+  subject?: string,
+): SubtopicMetadata[] {
+  if (!markdown) return [];
+
+  const lines = markdown.split("\n");
+  const rawSections: Array<{
+    title: string;
+    level: number;
+    lines: string[];
+  }> = [];
+
+  let current: { title: string; level: number; lines: string[] } | null = null;
+  let preambleLines: string[] = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    // Match ## or ### headings, ignoring example headers
+    const headingMatch = line.match(/^(#{2,3})\s+(.+)$/);
+    const isExampleHeading = /^#{2,4}\s+Example/i.test(line);
+
+    if (headingMatch && !isExampleHeading) {
+      if (current) {
+        rawSections.push(current);
+      }
+      const level = headingMatch[1].length;
+      const title = headingMatch[2].trim();
+      current = {
+        title,
+        level,
+        lines: [line],
+      };
+    } else {
+      if (current) {
+        current.lines.push(line);
+      } else {
+        preambleLines.push(line);
+      }
+    }
+  }
+
+  if (current) {
+    rawSections.push(current);
+  }
+
+  // If there are preamble lines before the first heading, attach them to the first section
+  if (preambleLines.length > 0) {
+    const cleanPreamble = preambleLines.join("\n").trim();
+    if (cleanPreamble) {
+      if (rawSections.length > 0) {
+        rawSections[0].lines = [...preambleLines, ...rawSections[0].lines];
+      } else {
+        rawSections.push({
+          title: "Overview",
+          level: 2,
+          lines: preambleLines,
+        });
+      }
+    }
+  }
+
+  if (rawSections.length === 0) {
+    return [
+      {
+        id: "overview",
+        title: "Overview",
+        headingLevel: 2,
+        markdown,
+        exampleIds: (allExamples || []).map((e) => e.id),
+        questionNumbers: (exerciseQuestions || []).map((q) => q.number),
+      },
+    ];
+  }
+
+  return rawSections.map((sec, idx) => {
+    const sectionText = sec.lines.join("\n").trim();
+    const cleanId =
+      sec.title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || `subtopic-${idx + 1}`;
+
+    // 1. Map worked examples inside this section
+    const exampleIds: string[] = [];
+    if (allExamples) {
+      for (const ex of allExamples) {
+        if (
+          sectionText.includes(ex.title) ||
+          (ex.statement && sectionText.includes(ex.statement.slice(0, 30)))
+        ) {
+          exampleIds.push(ex.id);
+        }
+      }
+    }
+
+    // 2. Extract keywords for question association
+    const titleTokens = sec.title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !STOP_WORDS.has(w));
+
+    const sectionWords = sectionText
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 3 && !STOP_WORDS.has(w));
+
+    const wordFrequency: Record<string, number> = {};
+    for (const w of sectionWords) {
+      wordFrequency[w] = (wordFrequency[w] || 0) + 1;
+    }
+    // High-frequency distinctive words in this subtopic
+    const distinctiveWords = Object.keys(wordFrequency)
+      .sort((a, b) => wordFrequency[b] - wordFrequency[a])
+      .slice(0, 15);
+
+    const questionNumbers: number[] = [];
+    if (exerciseQuestions && exerciseQuestions.length > 0) {
+      for (const q of exerciseQuestions) {
+        const qContent = [
+          q.statement,
+          ...(q.parts || []).map((p) => p.text),
+          q.theoryMarkdown || "",
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        // Check if question statement contains key title tokens or distinctive words
+        const hasTitleMatch = titleTokens.some((token) =>
+          qContent.includes(token),
+        );
+        const matchCount = distinctiveWords.filter((dw) =>
+          qContent.includes(dw),
+        ).length;
+
+        if (hasTitleMatch || matchCount >= 2) {
+          questionNumbers.push(q.number);
+        }
+      }
+    }
+
+    // 3. Interactive STEM Lab Association
+    let interactiveLabId: string | undefined = undefined;
+    const lowerSec = (sec.title + " " + sectionText).toLowerCase();
+
+    if (lowerSec.includes("argand") || lowerSec.includes("complex plane")) {
+      interactiveLabId = "ArgandPlaneLab";
+    } else if (
+      lowerSec.includes("vector projection") ||
+      (lowerSec.includes("vector") && lowerSec.includes("dot product"))
+    ) {
+      interactiveLabId = "VectorProjectionLab";
+    } else if (
+      lowerSec.includes("matrix") ||
+      lowerSec.includes("determinant") ||
+      lowerSec.includes("transformation")
+    ) {
+      interactiveLabId = "MatrixTransformLab";
+    } else if (
+      lowerSec.includes("tangent") ||
+      lowerSec.includes("derivative") ||
+      lowerSec.includes("differentiation")
+    ) {
+      interactiveLabId = "CalculusTangentLab";
+    } else if (
+      lowerSec.includes("riemann") ||
+      lowerSec.includes("integral") ||
+      lowerSec.includes("integration")
+    ) {
+      interactiveLabId = "RiemannIntegralLab";
+    } else if (
+      lowerSec.includes("projectile") ||
+      lowerSec.includes("kinematics") ||
+      lowerSec.includes("trajectory")
+    ) {
+      interactiveLabId = "KinematicsSimulator";
+    } else if (
+      lowerSec.includes("wave optics") ||
+      lowerSec.includes("interference") ||
+      lowerSec.includes("diffraction")
+    ) {
+      interactiveLabId = "WaveOpticsLab";
+    } else if (
+      lowerSec.includes("electromagnetism") ||
+      lowerSec.includes("magnetic field") ||
+      lowerSec.includes("lorentz")
+    ) {
+      interactiveLabId = "ElectromagnetismLab";
+    } else if (
+      lowerSec.includes("reaction rate") ||
+      lowerSec.includes("chemical kinetics")
+    ) {
+      interactiveLabId = "ChemicalKineticsLab";
+    } else if (
+      lowerSec.includes("mendel") ||
+      lowerSec.includes("genetics") ||
+      lowerSec.includes("allele")
+    ) {
+      interactiveLabId = "MendelianGeneticsLab";
+    } else if (
+      lowerSec.includes("binary tree") ||
+      lowerSec.includes("tree traversal")
+    ) {
+      interactiveLabId = "BinaryTreeLab";
+    } else if (
+      lowerSec.includes("logic gate") ||
+      lowerSec.includes("boolean algebra") ||
+      lowerSec.includes("truth table")
+    ) {
+      interactiveLabId = "LogicCircuitLab";
+    }
+
+    return {
+      id: cleanId,
+      title: sec.title,
+      headingLevel: sec.level,
+      markdown: sectionText,
+      exampleIds,
+      questionNumbers,
+      interactiveLabId,
+    };
+  });
+}
+

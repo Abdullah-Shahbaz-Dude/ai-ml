@@ -1,4 +1,6 @@
 import { slugifyHeading } from "@/lib/slugifyHeading";
+import type { ExerciseQuestion } from "@/app/academy/components/exerciseQuestions";
+import type { AcademyWorkedExample } from "@/lib/content/academyUnitContent";
 
 export type SubtopicSection = {
   id: string;
@@ -8,7 +10,18 @@ export type SubtopicSection = {
   level: number;
   content: string;
   readTimeMinutes: number;
+  exampleIds: string[];
+  questionNumbers: number[];
+  interactiveLabId?: string;
 };
+
+const STOP_WORDS = new Set([
+  "the", "and", "of", "in", "a", "an", "on", "to", "is", "are", "for", "with",
+  "by", "as", "at", "from", "each", "find", "show", "prove", "evaluate",
+  "following", "where", "then", "which", "write", "all", "form", "part", "parts",
+  "unit", "let", "that", "this", "also", "into", "over", "such", "than", "number",
+  "numbers", "case", "cases"
+]);
 
 /**
  * Clean heading text from markdown formatting, math symbols, and numbering prefixes
@@ -33,11 +46,57 @@ function calculateReadTime(text: string): number {
   return Math.max(1, Math.ceil(wordCount / 180));
 }
 
+function resolveInteractiveLab(title: string, content: string): string | undefined {
+  const lower = (title + " " + content).toLowerCase();
+  if (lower.includes("argand") || lower.includes("complex plane") || lower.includes("modulus of a complex")) {
+    return "ArgandPlaneLab";
+  }
+  if (lower.includes("vector projection") || (lower.includes("vector") && lower.includes("dot product"))) {
+    return "VectorProjectionLab";
+  }
+  if (lower.includes("matrix") || lower.includes("determinant") || lower.includes("transformation")) {
+    return "MatrixTransformLab";
+  }
+  if (lower.includes("tangent") || lower.includes("derivative") || lower.includes("differentiation")) {
+    return "CalculusTangentLab";
+  }
+  if (lower.includes("riemann") || lower.includes("integral") || lower.includes("integration")) {
+    return "RiemannIntegralLab";
+  }
+  if (lower.includes("projectile") || lower.includes("kinematics") || lower.includes("trajectory")) {
+    return "KinematicsSimulator";
+  }
+  if (lower.includes("wave optics") || lower.includes("interference") || lower.includes("diffraction")) {
+    return "WaveOpticsLab";
+  }
+  if (lower.includes("electromagnetism") || lower.includes("magnetic field") || lower.includes("lorentz")) {
+    return "ElectromagnetismLab";
+  }
+  if (lower.includes("reaction rate") || lower.includes("chemical kinetics")) {
+    return "ChemicalKineticsLab";
+  }
+  if (lower.includes("mendel") || lower.includes("genetics") || lower.includes("allele")) {
+    return "MendelianGeneticsLab";
+  }
+  if (lower.includes("binary tree") || lower.includes("tree traversal")) {
+    return "BinaryTreeLab";
+  }
+  if (lower.includes("logic gate") || lower.includes("boolean algebra") || lower.includes("truth table")) {
+    return "LogicCircuitLab";
+  }
+  return undefined;
+}
+
 /**
- * Splits a topic's Markdown/MDX into distinct, bite-sized subtopics based on ## (and top-level ###) sections.
- * If the markdown has an introductory section before the first ##, it becomes "Introduction / Overview".
+ * Splits a topic's Markdown/MDX into distinct, bite-sized subtopics based on ## and ### sections,
+ * and maps subtopic-specific worked examples, textbook exercise questions, and interactive STEM labs.
  */
-export function splitMarkdownSubtopics(markdown: string): SubtopicSection[] {
+export function splitMarkdownSubtopics(
+  markdown: string,
+  exerciseQuestions?: ExerciseQuestion[] | null,
+  allExamples?: AcademyWorkedExample[],
+  subject?: string,
+): SubtopicSection[] {
   if (!markdown || !markdown.trim()) return [];
 
   const lines = markdown.split("\n");
@@ -55,8 +114,6 @@ export function splitMarkdownSubtopics(markdown: string): SubtopicSection[] {
     const line = lines[i];
     // Match ## or ### headings, but exclude #### Example ...
     const match = line.match(/^(#{2,3})\s+(.+)$/);
-
-    // If it's an Example heading (e.g. `### Example 1` or `#### Example`), don't split subtopic on it
     const isExampleHeading = match && /example\b/i.test(match[2]);
 
     if (match && !isExampleHeading) {
@@ -90,8 +147,8 @@ export function splitMarkdownSubtopics(markdown: string): SubtopicSection[] {
   );
 
   if (filtered.length <= 1) {
-    // If only one section was found, return single subtopic
     const { title, shortTitle } = cleanHeadingTitle(filtered[0]?.headingLine || "Overview");
+    const labId = resolveInteractiveLab(title, markdown);
     return [
       {
         id: slugifyHeading(title || "overview"),
@@ -101,6 +158,9 @@ export function splitMarkdownSubtopics(markdown: string): SubtopicSection[] {
         level: 2,
         content: markdown,
         readTimeMinutes: calculateReadTime(markdown),
+        exampleIds: (allExamples || []).map((e) => e.id),
+        questionNumbers: (exerciseQuestions || []).map((q) => q.number),
+        interactiveLabId: labId,
       },
     ];
   }
@@ -117,6 +177,66 @@ export function splitMarkdownSubtopics(markdown: string): SubtopicSection[] {
     // The subtopic content starts with its heading followed by its body lines
     const content = (sec.headingLine ? `${sec.headingLine}\n\n` : "") + sec.lines.join("\n");
 
+    // 1. Map worked examples inside this section
+    const exampleIds: string[] = [];
+    if (allExamples) {
+      for (const ex of allExamples) {
+        if (
+          content.includes(ex.title) ||
+          (ex.statement && content.includes(ex.statement.slice(0, 30)))
+        ) {
+          exampleIds.push(ex.id);
+        }
+      }
+    }
+
+    // 2. Extract keywords for question association
+    const titleTokens = title
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !STOP_WORDS.has(w));
+
+    const contentWords = content
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 3 && !STOP_WORDS.has(w));
+
+    const wordFrequency: Record<string, number> = {};
+    for (const w of contentWords) {
+      wordFrequency[w] = (wordFrequency[w] || 0) + 1;
+    }
+    const distinctiveWords = Object.keys(wordFrequency)
+      .sort((a, b) => wordFrequency[b] - wordFrequency[a])
+      .slice(0, 15);
+
+    const questionNumbers: number[] = [];
+    if (exerciseQuestions && exerciseQuestions.length > 0) {
+      for (const q of exerciseQuestions) {
+        const qContent = [
+          q.statement,
+          ...(q.parts || []).map((p) => p.text),
+          q.theoryMarkdown || "",
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        const hasTitleMatch = titleTokens.some((token) =>
+          qContent.includes(token),
+        );
+        const matchCount = distinctiveWords.filter((dw) =>
+          qContent.includes(dw),
+        ).length;
+
+        if (hasTitleMatch || matchCount >= 2) {
+          questionNumbers.push(q.number);
+        }
+      }
+    }
+
+    const interactiveLabId = resolveInteractiveLab(title, content);
+
     return {
       id,
       index: idx,
@@ -125,6 +245,9 @@ export function splitMarkdownSubtopics(markdown: string): SubtopicSection[] {
       level: sec.level,
       content,
       readTimeMinutes: calculateReadTime(content),
+      exampleIds,
+      questionNumbers,
+      interactiveLabId,
     };
   });
 }
