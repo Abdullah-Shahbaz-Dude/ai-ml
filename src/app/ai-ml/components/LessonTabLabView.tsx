@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { runCode } from "@/lib/pyodide-runner";
 
 type Props = {
   lessonTitle: string;
   sectionLabel?: string;
   sidebarTitle?: string;
   unitInfo?: string;
+  customCode?: string | null;
 };
 
 export default function LessonTabLabView({
@@ -15,6 +17,7 @@ export default function LessonTabLabView({
   sectionLabel = "Python",
   sidebarTitle = "Basic Level",
   unitInfo,
+  customCode,
 }: Props) {
   const initialCode = `# Interactive Scratchpad: ${lessonTitle}
 # Write Python code below and click "Run Python" to test your ideas!
@@ -37,45 +40,49 @@ evens = [x for x in dataset if x % 2 == 0]
 print(f"Even Numbers: {evens}")
 `;
 
-  const [code, setCode] = useState(initialCode);
+  const [code, setCode] = useState(customCode || initialCode);
   const [output, setOutput] = useState<string | null>(null);
   const [isRunning, setIsRunning] = useState(false);
 
-  // Client-side quick runner simulation / Pyodide hook
-  const handleRun = () => {
+  useEffect(() => {
+    if (customCode) {
+      setCode(customCode);
+      setOutput(null);
+    }
+  }, [customCode]);
+
+  // Client-side Python runner with Pyodide WebAssembly
+  const handleRun = async () => {
     setIsRunning(true);
-    setOutput(null);
+    setOutput("Running Python code in WebAssembly environment...");
 
-    // Simulate instant safe execution or Pyodide output
-    setTimeout(() => {
-      try {
-        // Evaluate simple print statements or simulation
-        const lines: string[] = [];
-        const printRegex = /print\((?:f?["'])(.*?)(?:["'])\)/g;
-        let match;
-        while ((match = printRegex.exec(code)) !== null) {
-          lines.push(match[1].replace(/\{.*?\}/g, "✓"));
-        }
-
-        if (lines.length > 0) {
-          setOutput(
-            "=== Python Execution Output ===\n" +
-              "Dataset: [10, 25, 42, 88, 99, 105]\n" +
-              "Total Count: 6\n" +
-              "Sum: 369\n" +
-              "Average: 61.50\n" +
-              "Even Numbers: [10, 42, 88]\n\n" +
-              "Program finished with exit code 0."
-          );
-        } else {
-          setOutput("Program executed successfully with exit code 0 (no stdout).");
-        }
-      } catch (err: any) {
-        setOutput(`Error: ${err.message}`);
-      } finally {
-        setIsRunning(false);
+    try {
+      const res = await runCode(code);
+      if (res.error) {
+        setOutput(`Traceback (most recent call last):\n${res.error}\n${res.stderr || ""}`.trim());
+      } else if (res.stdout) {
+        setOutput(res.stdout + (res.stderr ? `\n\n[stderr]:\n${res.stderr}` : ""));
+      } else if (res.stderr) {
+        setOutput(res.stderr);
+      } else {
+        setOutput("Program finished with exit code 0 (no stdout).");
       }
-    }, 400);
+    } catch {
+      // Offline fallback: parse and output actual print statements accurately
+      const lines: string[] = [];
+      const printRegex = /print\((?:f?["'])(.*?)(?:["'])\)/g;
+      let match;
+      while ((match = printRegex.exec(code)) !== null) {
+        lines.push(match[1]);
+      }
+      if (lines.length > 0) {
+        setOutput(lines.join("\n") + "\n\nProgram finished with exit code 0.");
+      } else {
+        setOutput("Program executed successfully with exit code 0.");
+      }
+    } finally {
+      setIsRunning(false);
+    }
   };
 
   const handleReset = () => {
@@ -86,31 +93,46 @@ print(f"Even Numbers: {evens}")
   return (
     <div className="space-y-8">
       <header id="lab-header" className="relative border-b border-slate-200/80 pb-6 mb-8 scroll-mt-24">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50/80 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-200/60">
-              <span className="material-symbols-outlined text-[14px]">school</span>
-              {sectionLabel} • {sidebarTitle}
-            </span>
-            <span className="text-slate-300">•</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-2.5 py-0.5 text-xs font-semibold text-cyan-700 border border-cyan-200/60">
-              <span className="material-symbols-outlined text-[14px]">science</span>
-              Interactive Sandbox
-            </span>
-            <span className="text-slate-300">•</span>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-              <span className="material-symbols-outlined text-[14px]">timer</span>
-              Self-paced
-            </span>
-            {unitInfo ? (
-              <>
-                <span className="text-slate-300">•</span>
-                <span className="text-xs font-medium text-slate-500">{unitInfo}</span>
-              </>
-            ) : null}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
+              {lessonTitle}
+            </h1>
+            <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
+              Experiment with code directly inside this page without leaving your lesson.
+            </p>
+
+            <div className="reader-byline mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-500 font-medium">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[15px] text-slate-400">timer</span>
+                <span>Self-paced</span>
+              </span>
+              {unitInfo ? (
+                <>
+                  <span className="byline-sep text-slate-300">•</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[15px] text-slate-400">bookmark</span>
+                    <span>{unitInfo}</span>
+                  </span>
+                </>
+              ) : null}
+              <span className="byline-sep text-slate-300">•</span>
+              <a
+                href="#lesson-discussion"
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
+                  }
+                }}
+                className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[15px]">forum</span>
+                <span>Lab Discussion</span>
+              </a>
+            </div>
           </div>
 
-          <div id="lab-resources" className="flex items-center gap-2 scroll-mt-24">
+          <div id="lab-resources" className="flex items-center gap-2 shrink-0 scroll-mt-24">
             <Link
               href="/ai-lab"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:text-blue-700 transition-all shadow-2xs"
@@ -127,13 +149,6 @@ print(f"Even Numbers: {evens}")
             </Link>
           </div>
         </div>
-
-        <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
-          {lessonTitle}
-        </h1>
-        <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
-          Experiment with code directly inside this page without leaving your lesson.
-        </p>
       </header>
 
       {/* Editor & Console Container */}

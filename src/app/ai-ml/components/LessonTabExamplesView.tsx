@@ -121,35 +121,41 @@ export default function LessonTabExamplesView({
   return (
     <div className="space-y-8">
       <header id="examples-header" className="relative border-b border-slate-200/80 pb-6 mb-6 scroll-mt-24">
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50/80 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-200/60">
-            <span className="material-symbols-outlined text-[14px]">school</span>
-            {sectionLabel} • {sidebarTitle}
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 border border-amber-200/60">
-            <span className="material-symbols-outlined text-[14px]">lightbulb</span>
-            Worked Examples
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-            <span className="material-symbols-outlined text-[14px]">timer</span>
-            6 min study
-          </span>
-          {unitInfo ? (
-            <>
-              <span className="text-slate-300">•</span>
-              <span className="text-xs font-medium text-slate-500">{unitInfo}</span>
-            </>
-          ) : null}
-        </div>
-
         <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
           {lessonTitle}
         </h1>
         <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
           Practical code recipes demonstrating real-world applications, idiomatic patterns, and performance considerations.
         </p>
+
+        <div className="reader-byline mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-500 font-medium">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[15px] text-slate-400">timer</span>
+            <span>6 min study</span>
+          </span>
+          {unitInfo ? (
+            <>
+              <span className="byline-sep text-slate-300">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[15px] text-slate-400">bookmark</span>
+                <span>{unitInfo}</span>
+              </span>
+            </>
+          ) : null}
+          <span className="byline-sep text-slate-300">•</span>
+          <a
+            href="#lesson-discussion"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
+              }
+            }}
+            className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[15px]">forum</span>
+            <span>Examples Discussion</span>
+          </a>
+        </div>
       </header>
 
       {/* In-Screen Stepper / Navigation Bar */}
@@ -234,13 +240,21 @@ export default function LessonTabExamplesView({
                 <span>python_recipe.py</span>
               </div>
               <div className="flex items-center gap-2">
-                <Link
-                  href="/practice"
-                  className="inline-flex items-center gap-1 rounded bg-blue-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-blue-700 transition-colors shadow-2xs"
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== "undefined") {
+                      window.dispatchEvent(
+                        new CustomEvent("aiml:run-in-lab", { detail: { code: currentExample.code } })
+                      );
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 rounded bg-blue-600 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-blue-700 transition-colors shadow-2xs cursor-pointer"
+                  title="Run this example directly in the in-page Lab tab"
                 >
-                  <span className="material-symbols-outlined text-[12px]">play_arrow</span>
-                  <span>Run in Sandbox</span>
-                </Link>
+                  <span className="material-symbols-outlined text-[13px]">play_arrow</span>
+                  <span>Run in Lab</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => copyCode(currentExample.code)}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { AcademyTopicMeta } from "@/lib/content/academy";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/ai-ml";
@@ -37,6 +37,29 @@ export default function PythonClient({
   extras = null,
 }: Props) {
   const [activeTab, setActiveTab] = useState<"basic" | "intermediate" | "advanced">("basic");
+  const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("aiml_completed_lessons");
+      if (saved) {
+        setCompletedMap(JSON.parse(saved));
+      }
+    } catch {}
+
+    const handleUpdate = () => {
+      try {
+        const saved = localStorage.getItem("aiml_completed_lessons");
+        if (saved) {
+          setCompletedMap(JSON.parse(saved));
+        }
+      } catch {}
+    };
+    window.addEventListener("aiml_lesson_progress_updated", handleUpdate);
+    return () => {
+      window.removeEventListener("aiml_lesson_progress_updated", handleUpdate);
+    };
+  }, []);
 
   const basic = basicLearnTopics(learnTopics);
   const intermediate = intermediateLearnTopics(learnTopics);
@@ -62,6 +85,19 @@ export default function PythonClient({
             title: t.frontmatter.title || t.slug,
             href: learnLessonHref(t.frontmatter.category ?? "", t.slug),
           }));
+
+  const isLessonDone = (href: string) => {
+    const slug = href.split("/").pop() || "";
+    return !!(completedMap[slug] || completedMap[href]);
+  };
+
+  const allLessons = [
+    ...basic.map((t) => ({ href: basicLessonHref(t.slug) })),
+    ...intermediate.map((t) => ({ href: learnLessonHref(t.frontmatter.category ?? "", t.slug) })),
+    ...advanced.map((t) => ({ href: learnLessonHref(t.frontmatter.category ?? "", t.slug) })),
+  ];
+  const totalCompleted = allLessons.filter((l) => isLessonDone(l.href)).length;
+  const overallPercent = totalLessons > 0 ? Math.round((totalCompleted / totalLessons) * 100) : 0;
 
   const showLecturesGallery = view === "lectures" && videos != null;
   const showSyllabus = view === "syllabus";
@@ -100,6 +136,33 @@ export default function PythonClient({
             <span>3 Skill Tiers (Basic, Intermediate, Advanced)</span>
             <span>•</span>
             <span>In-Browser Pyodide Execution</span>
+          </div>
+
+          {/* Interactive Course Progress Bar */}
+          <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5">
+            <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center gap-2">
+                <span className="material-symbols-outlined text-blue-600 text-[18px]">
+                  school
+                </span>
+                <span className="font-bold text-slate-800">
+                  Course Progress
+                </span>
+                <span className="text-slate-400">•</span>
+                <span className="text-slate-500 font-medium">
+                  {totalCompleted} of {totalLessons} Lessons Completed
+                </span>
+              </div>
+              <span className="font-bold font-mono text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200/60">
+                {overallPercent}%
+              </span>
+            </div>
+            <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+              <div
+                className="h-full bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-500 transition-all duration-500 ease-out"
+                style={{ width: `${overallPercent}%` }}
+              />
+            </div>
           </div>
         </div>
 
@@ -220,23 +283,51 @@ export default function PythonClient({
           <div className="divide-y divide-slate-200/80">
             {activeLessons.map((lesson, idx) => {
               const numStr = String(idx + 1).padStart(2, "0");
+              const isDone = isLessonDone(lesson.href);
+
               return (
                 <Link
                   key={lesson.href}
                   href={lesson.href}
-                  className="group flex items-center justify-between py-4 px-3 sm:px-4 transition-all hover:bg-slate-100/60 rounded-lg hover:pl-5"
+                  className={`group flex items-center justify-between py-4 px-3 sm:px-4 transition-all rounded-lg hover:pl-5 ${
+                    isDone
+                      ? "hover:bg-emerald-50/40"
+                      : "hover:bg-slate-100/60"
+                  }`}
                 >
                   <div className="flex items-baseline gap-4 min-w-0 flex-1">
-                    <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
-                      {numStr}
-                    </span>
-                    <span className="text-base sm:text-lg font-medium text-slate-800 group-hover:text-blue-900 transition-colors">
+                    {isDone ? (
+                      <span className="material-symbols-outlined text-[17px] font-bold text-emerald-600 transition-colors shrink-0 self-center">
+                        check_circle
+                      </span>
+                    ) : (
+                      <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-blue-600 transition-colors shrink-0">
+                        {numStr}
+                      </span>
+                    )}
+                    <span
+                      className={`text-base sm:text-lg transition-colors ${
+                        isDone
+                          ? "font-medium text-slate-800 group-hover:text-emerald-950"
+                          : "font-medium text-slate-800 group-hover:text-blue-900"
+                      }`}
+                    >
                       {lesson.title}
                     </span>
                   </div>
-                  <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-blue-600 shrink-0 ml-4">
-                    arrow_forward
-                  </span>
+                  <div className="flex items-center gap-2.5 shrink-0 ml-4">
+                    {isDone ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200/60">
+                        <span className="material-symbols-outlined text-[13px]">
+                          check
+                        </span>
+                        <span>Completed</span>
+                      </span>
+                    ) : null}
+                    <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-blue-600">
+                      arrow_forward
+                    </span>
+                  </div>
                 </Link>
               );
             })}

@@ -186,35 +186,41 @@ export default function LessonTabExerciseView({
   return (
     <div className="space-y-8">
       <header id="exercises-header" className="relative border-b border-slate-200/80 pb-6 mb-6 scroll-mt-24">
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50/80 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-200/60">
-            <span className="material-symbols-outlined text-[14px]">school</span>
-            {sectionLabel} • {sidebarTitle}
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200/60">
-            <span className="material-symbols-outlined text-[14px]">assignment_turned_in</span>
-            Exercises
-          </span>
-          <span className="text-slate-300">•</span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-            <span className="material-symbols-outlined text-[14px]">timer</span>
-            10 min practice
-          </span>
-          {unitInfo ? (
-            <>
-              <span className="text-slate-300">•</span>
-              <span className="text-xs font-medium text-slate-500">{unitInfo}</span>
-            </>
-          ) : null}
-        </div>
-
         <h1 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-bold text-slate-900 tracking-tight leading-[1.2]">
           {lessonTitle}
         </h1>
         <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
           Reinforce your understanding with multiple-choice questions, conceptual derivations, and hands-on coding challenges.
         </p>
+
+        <div className="reader-byline mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-500 font-medium">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[15px] text-slate-400">timer</span>
+            <span>10 min practice</span>
+          </span>
+          {unitInfo ? (
+            <>
+              <span className="byline-sep text-slate-300">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[15px] text-slate-400">bookmark</span>
+                <span>{unitInfo}</span>
+              </span>
+            </>
+          ) : null}
+          <span className="byline-sep text-slate-300">•</span>
+          <a
+            href="#lesson-discussion"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
+              }
+            }}
+            className="byline-comments inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 hover:underline transition-colors cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[15px]">forum</span>
+            <span>Exercises Discussion</span>
+          </a>
+        </div>
       </header>
 
       {/* Stepper Toolbar */}
