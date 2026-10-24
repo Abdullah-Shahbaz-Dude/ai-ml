@@ -1,37 +1,20 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import CourseIndexClient, {
-  type CourseIndexModule,
-} from "../components/CourseIndexClient";
-import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
-import CourseSyllabusView from "../components/CourseSyllabusView";
-import CourseExtrasView from "../components/CourseExtrasView";
-import type {
-  CourseExtraKind,
-  CourseExtrasFile,
-} from "@/lib/content/courseExtrasTypes";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
-import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
+import { useMemo } from "react";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/ai-ml";
 import type { LearnVideosFile } from "@/lib/content/learnVideos";
+import type { CourseExtrasFile } from "@/lib/content/courseExtrasTypes";
+import TrackEditorialClient, {
+  type TrackCategory,
+} from "../components/TrackEditorialClient";
 
-const CATEGORIES = [
+const CATEGORIES_DATA = [
   {
     slug: "mlops-workflows",
     label: "MLOps & Workflows",
-    topics: [
-      "CI/CD for ML",
-      "Model Versioning",
-      "Experiment Tracking",
-      "Model Registry",
-      "Pipeline Orchestration",
-      "Infrastructure as Code",
-      "Automated Testing",
-      "Workflow Management",
-      "Version Control",
-    ],
+    description:
+      "Automated CI/CD pipelines, Kubeflow DAG orchestration, experiment tracking, and model registries.",
     chapters: [
       {
         title: "MLOps Fundamentals",
@@ -80,17 +63,8 @@ const CATEGORIES = [
   {
     slug: "deployment-scaling",
     label: "Deployment & Scaling",
-    topics: [
-      "Model Serving",
-      "API Design",
-      "Load Balancing",
-      "Auto-scaling",
-      "Edge Deployment",
-      "Batch Processing",
-      "Real-time Inference",
-      "Caching Strategies",
-      "Performance Optimization",
-    ],
+    description:
+      "Post-training quantization (FP16/INT8), blue-green canary rollouts, Triton inference, and edge runtimes.",
     chapters: [
       {
         title: "Model Deployment Strategies",
@@ -145,17 +119,8 @@ const CATEGORIES = [
   {
     slug: "monitoring-observability",
     label: "Monitoring & Observability",
-    topics: [
-      "Model Monitoring",
-      "Data Drift Detection",
-      "Performance Tracking",
-      "Alerting Systems",
-      "Logging",
-      "Metrics Collection",
-      "A/B Testing",
-      "Model Debugging",
-      "Incident Response",
-    ],
+    description:
+      "Data drift detection, Wasserstein distance metrics, Prometheus alerting, and distributed tracing.",
     chapters: [
       {
         title: "ML Model Monitoring",
@@ -210,17 +175,8 @@ const CATEGORIES = [
   {
     slug: "ai-systems-architecture",
     label: "AI Systems Architecture",
-    topics: [
-      "System Design",
-      "Microservices",
-      "Event-Driven Architecture",
-      "Data Architecture",
-      "Security",
-      "Cost Optimization",
-      "Reliability",
-      "Scalability Patterns",
-      "Cloud Architecture",
-    ],
+    description:
+      "High-throughput microservices, event streaming brokers, GPU hardware sizing, and cost optimization.",
     chapters: [
       {
         title: "AI System Design Principles",
@@ -258,329 +214,70 @@ const CATEGORIES = [
           "Managing compute costs, resource optimization, and cost-effective AI deployment.",
         slug: "cost-optimization-strategies",
       },
-      {
-        title: "Reliability & Fault Tolerance",
-        description:
-          "Building resilient AI systems, handling failures, and ensuring high availability.",
-        slug: "reliability-fault-tolerance",
-      },
-      {
-        title: "Cloud-Native AI Architecture",
-        description:
-          "AWS, GCP, Azure patterns and building cloud-native AI applications.",
-        slug: "cloud-native-ai-architecture",
-      },
     ],
   },
-  {
-    slug: "production-systems",
-    label: "Production Systems",
-    topics: [
-      "Containerization",
-      "Kubernetes",
-      "Cloud Platforms",
-      "Model Serving",
-      "Auto-scaling",
-      "Load Balancing",
-      "Monitoring",
-      "Security",
-      "Performance",
-    ],
-    chapters: [
-      {
-        title: "Containerization for ML",
-        description:
-          "Docker, Kubernetes, and containerizing ML applications for scalable deployment.",
-        slug: "containerization-ml",
-      },
-      {
-        title: "Cloud ML Platforms",
-        description:
-          "AWS SageMaker, GCP Vertex AI, Azure ML, and building cloud-native ML solutions.",
-        slug: "cloud-ml-platforms",
-      },
-      {
-        title: "Model Serving & APIs",
-        description:
-          "FastAPI, Flask, gRPC, and building production ML APIs with proper error handling.",
-        slug: "model-serving-apis",
-      },
-      {
-        title: "Advanced Deployment Strategies",
-        description:
-          "Blue-green deployments, canary releases, A/B testing, and safe model rollout strategies.",
-        slug: "advanced-deployment-strategies",
-      },
-      {
-        title: "Container Orchestration for ML",
-        description:
-          "Kubernetes operators, Helm charts, and orchestrating ML workloads at enterprise scale.",
-        slug: "container-orchestration-ml",
-      },
-      {
-        title: "Production Monitoring & Alerting",
-        description:
-          "Prometheus, Grafana, and comprehensive monitoring for production ML systems.",
-        slug: "production-monitoring-alerting",
-      },
-      {
-        title: "High-Availability ML Systems",
-        description:
-          "Redundancy, failover strategies, and building fault-tolerant ML infrastructure.",
-        slug: "high-availability-ml-systems",
-      },
-      {
-        title: "Enterprise ML Security",
-        description:
-          "Authentication, authorization, encryption, and securing ML systems in enterprise environments.",
-        slug: "enterprise-ml-security",
-      },
-    ],
-  },
-] as const;
+];
 
-export default function AiEngineeringClient({
-  topics,
-  view = "theory",
-  videos = null,
-  extras = null,
-}: {
-  topics: LearnTopicMeta[];
+type Props = {
+  topics?: LearnTopicMeta[];
   view?: AcademyIndexView;
   videos?: LearnVideosFile | null;
   extras?: CourseExtrasFile | null;
-}) {
-  const searchParams = useSearchParams();
+};
 
-  const grouped = topics.reduce<Record<string, LearnTopicMeta[]>>((acc, t) => {
-    const cat = t.frontmatter.category ?? "general";
-    (acc[cat] ??= []).push(t);
-    return acc;
-  }, {});
-
-  const categoryOrder = [
-    "mlops-workflows",
-    "deployment-scaling",
-    "monitoring-observability",
-    "ai-systems-architecture",
-    "production-systems",
-    "general",
-  ];
-
-  const moduleKeys = Array.from(
-    new Set([...categoryOrder, ...Object.keys(grouped)]),
-  )
-    .filter((k) => (grouped[k]?.length ?? 0) > 0)
-    .sort((a, b) => {
-      const aVals = (grouped[a] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-      const bVals = (grouped[b] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-
-      const aExplicit = aVals.length > 0 ? Math.min(...aVals) : undefined;
-      const bExplicit = bVals.length > 0 ? Math.min(...bVals) : undefined;
-      if (typeof aExplicit === "number" || typeof bExplicit === "number") {
-        return (aExplicit ?? 1e9) - (bExplicit ?? 1e9);
-      }
-
-      const aIdx = categoryOrder.indexOf(a);
-      const bIdx = categoryOrder.indexOf(b);
-      if (aIdx !== -1 || bIdx !== -1)
-        return (aIdx === -1 ? 1e9 : aIdx) - (bIdx === -1 ? 1e9 : bIdx);
-
-      return a.localeCompare(b);
-    });
-
-  const categoryParam =
-    searchParams.get("category") ?? moduleKeys[0] ?? "general";
-
-  const topicModules: CourseIndexModule[] = moduleKeys.map(
-    (key, moduleIndex) => {
-      const items = grouped[key] ?? [];
-      const sortedItems = [...items].sort((a, b) => {
-        const aOrder = a.frontmatter.order;
-        const bOrder = b.frontmatter.order;
-        if (typeof aOrder === "number" || typeof bOrder === "number") {
-          return (aOrder ?? 1e9) - (bOrder ?? 1e9);
-        }
-        const aTitle = a.frontmatter.title || a.slug;
-        const bTitle = b.frontmatter.title || b.slug;
-        return aTitle.localeCompare(bTitle);
-      });
-      return {
-        numberLabel: String(moduleIndex + 1).padStart(2, "0"),
-        title: key
-          .split("-")
-          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(" "),
-        open: key === categoryParam,
-        lessons: sortedItems.map((t, lessonIndex) => ({
-          label: `LESSON ${moduleIndex + 1}.${t.frontmatter.order ?? lessonIndex + 1}`,
-          title: t.frontmatter.title || t.slug,
-          href: `/ai-ml/ai-engineering/${key}/${t.slug}`,
-        })),
-      };
-    },
-  );
-
-  const chapterModules: CourseIndexModule[] = CATEGORIES.map((cat, i) => ({
-    numberLabel: String(i + 1).padStart(2, "0"),
-    title: cat.label,
-    lessons: cat.chapters.map((ch, j) => ({
-      label: `LESSON ${j + 1}`,
-      title: ch.title,
-      href: `/ai-ml/ai-engineering/${cat.slug}/${ch.slug}`,
-    })),
-  }));
-
-  const lectureModules =
-    topicModules.length > 0 ? topicModules : chapterModules;
-  const showLecturesGallery =
-    view === "lectures" && videos != null && lectureModules.length > 0;
-  const modules = view === "lectures" ? lectureModules : topicModules;
-  const showSyllabus = view === "syllabus";
-  const showExtras = isCourseExtraKind(view);
-  const extrasKind: CourseExtraKind | null = showExtras
-    ? (view as CourseExtraKind)
-    : null;
-  const extrasCopy: Record<
-    CourseExtraKind,
-    { title: string; description: string }
-  > = {
-    labs: {
-      title: "Labs",
-      description:
-        "Hands-on practicals that reinforce the course material. Open a lab when it’s ready.",
-    },
-    quizzes: {
-      title: "Quizzes",
-      description:
-        "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
-    },
-    resources: {
-      title: "Resources",
-      description:
-        "Cheatsheets, links, and extra files that support this course.",
-    },
-  };
-  const syllabusCopy = {
-    title: "Syllabus",
-    description:
-      "Course roadmap through AI engineering. Click a lesson to open it.",
-  };
-
-  const baseHref = "/ai-ml/ai-engineering";
-  const lecturesCopy = {
-    title: "Lectures",
-    description:
-      "Watch unit-by-unit video lessons. Attach YouTube IDs in the videos JSON anytime.",
-  };
+export default function AiEngineeringClient({
+  topics: _topics = [],
+  view = "theory",
+  videos = null,
+  extras = null,
+}: Props) {
+  const categories: TrackCategory[] = useMemo(() => {
+    return CATEGORIES_DATA.map((cat, i) => ({
+      slug: cat.slug,
+      label: cat.label,
+      description: cat.description,
+      lessons: cat.chapters.map((ch, j) => ({
+        label: `LESSON ${i + 1}.${j + 1}`,
+        title: ch.title,
+        description: ch.description,
+        href: `/ai-ml/ai-engineering/${cat.slug}/${ch.slug}`,
+      })),
+    }));
+  }, []);
 
   return (
-    <CourseIndexClient
-      sidebarKicker="AI Engineering"
-      sidebarTitle="Module Index"
-      progressPct={45}
-      sidebarNav={[
-        {
-          label: "Syllabus",
-          icon: "list_alt",
-          href: `${baseHref}?view=syllabus`,
-          active: view === "syllabus",
-        },
-        {
-          label: "Theory",
-          icon: "menu_book",
-          href: baseHref,
-          active: view === "theory",
-        },
-        {
-          label: "Lectures",
-          icon: "video_library",
-          href: `${baseHref}?view=lectures`,
-          active: view === "lectures",
-        },
-        {
-          label: "Labs",
-          icon: "terminal",
-          href: `${baseHref}?view=labs`,
-          active: view === "labs",
-        },
-        {
-          label: "Quizzes",
-          icon: "quiz",
-          href: `${baseHref}?view=quizzes`,
-          active: view === "quizzes",
-        },
-        {
-          label: "Resources",
-          icon: "folder_open",
-          href: `${baseHref}?view=resources`,
-          active: view === "resources",
-        },
-      ]}
-      courseMetaKickerLeft={
-        showLecturesGallery || showSyllabus || showExtras
-          ? ""
-          : "Advanced Track"
-      }
-      courseMetaKickerRight={
-        showLecturesGallery || showSyllabus || showExtras
-          ? ""
-          : "24 Lessons • 8 Labs"
-      }
-      courseTitle={
-        showSyllabus || showLecturesGallery || showExtras
-          ? ""
-          : "AI Engineering"
-      }
-      courseDescription={
-        showSyllabus || showLecturesGallery || showExtras
-          ? ""
-          : "Complete AI Engineering: from MLOps workflows to production systems. Master deployment, scaling, monitoring, and architecture patterns for building enterprise-grade AI applications in 2026."
-      }
-      modules={showLecturesGallery || showSyllabus || showExtras ? [] : modules}
-      sidebarFullHeight
-      fullBleed
-      sidebarBackHref="/learn"
-      mainMaxWidthClassName={
-        showLecturesGallery || showSyllabus || showExtras
-          ? "max-w-4xl"
-          : undefined
-      }
-      mainOverride={
-        showExtras && extrasKind ? (
-          <CourseExtrasView
-            kind={extrasKind}
-            title={extrasCopy[extrasKind].title}
-            description={extrasCopy[extrasKind].description}
-            items={extras?.items ?? []}
-            courseLabel="AI Engineering"
-          />
-        ) : showSyllabus ? (
-          <CourseSyllabusView
-            title={syllabusCopy.title}
-            description={syllabusCopy.description}
-            tracks={[
-              syllabusTrackFromModules(lectureModules, {
-                title: syllabusCopy.title,
-                description: syllabusCopy.description,
-                phaseTitle: "AI Engineering",
-              }),
-            ]}
-            activeTrackId="main"
-          />
-        ) : showLecturesGallery && videos ? (
-          <AcademyLecturesView
-            modules={lectureModules}
-            videos={videos}
-            courseTitle={lecturesCopy.title}
-            courseDescription={lecturesCopy.description}
-          />
-        ) : undefined
-      }
+    <TrackEditorialClient
+      trackNum="08"
+      trackBadge="TRACK 08 • PRODUCTION SYSTEMS"
+      headlineLine1="ENGINEER"
+      headlineLine2Main="PRODUCTION"
+      headlineLine2Italic="mlops."
+      headlineLine3="FROM FIRST PRINCIPLES."
+      subtitle="Bridge research prototypes to reliable production scale: model quantization (FP16/INT8), containerized inference serving, GPU resource management, and drift observability."
+      metrics={{
+        stat1Value: 29,
+        stat1Label: "Production Units",
+        stat2Value: "4 Disciplines",
+        stat2Label: "MLOps • Serving • Observability • Architecture",
+        stat3Value: "100%",
+        stat3Label: "Quantization & Drift Suites",
+        stat4Label: "Completed Production Units",
+      }}
+      baseHref="/ai-ml/ai-engineering"
+      categories={categories}
+      view={view}
+      videos={videos}
+      extras={extras}
+      workstationCallout={{
+        badge: "Inference & Quantization Workbench",
+        title: "Profile Low-Latency Model Serving & GPU Memory.",
+        description:
+          "Inspect memory footprint differences between FP32, FP16, and INT8 weights. Simulate latency bottlenecks under concurrency spikes and analyze data drift metrics.",
+        primaryActionLabel: "Start MLOps Fundamentals",
+        primaryActionHref: "/ai-ml/ai-engineering/mlops-workflows/mlops-fundamentals",
+        secondaryActionLabel: "Explore All AI Labs",
+        secondaryActionHref: "/ai-lab",
+      }}
     />
   );
 }

@@ -1,37 +1,20 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import CourseIndexClient, {
-  type CourseIndexModule,
-} from "../components/CourseIndexClient";
-import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
-import CourseSyllabusView from "../components/CourseSyllabusView";
-import CourseExtrasView from "../components/CourseExtrasView";
-import type {
-  CourseExtraKind,
-  CourseExtrasFile,
-} from "@/lib/content/courseExtrasTypes";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
-import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
+import { useMemo } from "react";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/ai-ml";
 import type { LearnVideosFile } from "@/lib/content/learnVideos";
+import type { CourseExtrasFile } from "@/lib/content/courseExtrasTypes";
+import TrackEditorialClient, {
+  type TrackCategory,
+} from "../components/TrackEditorialClient";
 
-const CATEGORIES = [
+const CATEGORIES_DATA = [
   {
     slug: "data-preprocessing",
     label: "Data Preprocessing",
-    topics: [
-      "Data Cleaning",
-      "Missing Values",
-      "Outlier Detection",
-      "Data Validation",
-      "Data Profiling",
-      "Feature Scaling",
-      "Data Transformation",
-      "Data Quality",
-      "ETL Pipelines",
-    ],
+    description:
+      "Missing data strategies, automated data profiling, robust outlier mitigation, and transformation pipelines.",
     chapters: [
       {
         title: "Data Cleaning Fundamentals",
@@ -80,17 +63,8 @@ const CATEGORIES = [
   {
     slug: "feature-engineering",
     label: "Feature Engineering",
-    topics: [
-      "Feature Selection",
-      "Feature Creation",
-      "Dimensionality Reduction",
-      "Encoding Techniques",
-      "Time Series Features",
-      "Text Features",
-      "Image Features",
-      "Graph Features",
-      "AutoML Features",
-    ],
+    description:
+      "High-cardinality target encodings, interaction terms, temporal lags, and automated feature selection.",
     chapters: [
       {
         title: "Feature Selection Techniques",
@@ -144,18 +118,9 @@ const CATEGORIES = [
   },
   {
     slug: "big-data-ai",
-    label: "Big Data for AI",
-    topics: [
-      "Distributed Computing",
-      "Spark for ML",
-      "Dask Processing",
-      "Cloud Data",
-      "Streaming Data",
-      "Data Lakes",
-      "Vector Databases",
-      "GPU Processing",
-      "Parallel Computing",
-    ],
+    label: "Big Data & Distributed Ingestion",
+    description:
+      "Distributed Spark MLlib pipelines, Ray streaming datasets, Delta Lake schemas, and vector stores.",
     chapters: [
       {
         title: "Distributed Data Processing",
@@ -203,18 +168,9 @@ const CATEGORIES = [
   },
   {
     slug: "data-visualization",
-    label: "Data Visualization",
-    topics: [
-      "Exploratory Analysis",
-      "Statistical Plots",
-      "Interactive Dashboards",
-      "ML Visualizations",
-      "Model Interpretability",
-      "Data Storytelling",
-      "Real-time Viz",
-      "3D Visualization",
-      "Web Dashboards",
-    ],
+    label: "Visualization & Observability",
+    description:
+      "Exploratory analysis, SHAP / LIME explainability plots, high-dimensional projections, and real-time streams.",
     chapters: [
       {
         title: "Exploratory Data Analysis",
@@ -260,249 +216,68 @@ const CATEGORIES = [
       },
     ],
   },
-] as const;
+];
 
-export default function DataHandlingClient({
-  topics,
-  view = "theory",
-  videos = null,
-  extras = null,
-}: {
-  topics: LearnTopicMeta[];
+type Props = {
+  topics?: LearnTopicMeta[];
   view?: AcademyIndexView;
   videos?: LearnVideosFile | null;
   extras?: CourseExtrasFile | null;
-}) {
-  const searchParams = useSearchParams();
+};
 
-  const grouped = topics.reduce<Record<string, LearnTopicMeta[]>>((acc, t) => {
-    const cat = t.frontmatter.category ?? "general";
-    (acc[cat] ??= []).push(t);
-    return acc;
-  }, {});
-
-  const categoryOrder = [
-    "data-preprocessing",
-    "feature-engineering",
-    "big-data-ai",
-    "data-visualization",
-    "general",
-  ];
-
-  const moduleKeys = Array.from(
-    new Set([...categoryOrder, ...Object.keys(grouped)]),
-  )
-    .filter((k) => (grouped[k]?.length ?? 0) > 0)
-    .sort((a, b) => {
-      const aVals = (grouped[a] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-      const bVals = (grouped[b] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-
-      const aExplicit = aVals.length > 0 ? Math.min(...aVals) : undefined;
-      const bExplicit = bVals.length > 0 ? Math.min(...bVals) : undefined;
-      if (typeof aExplicit === "number" || typeof bExplicit === "number") {
-        return (aExplicit ?? 1e9) - (bExplicit ?? 1e9);
-      }
-
-      const aIdx = categoryOrder.indexOf(a);
-      const bIdx = categoryOrder.indexOf(b);
-      if (aIdx !== -1 || bIdx !== -1)
-        return (aIdx === -1 ? 1e9 : aIdx) - (bIdx === -1 ? 1e9 : bIdx);
-
-      return a.localeCompare(b);
-    });
-
-  const categoryParam =
-    searchParams.get("category") ?? moduleKeys[0] ?? "general";
-
-  const topicModules: CourseIndexModule[] = moduleKeys.map(
-    (key, moduleIndex) => {
-      const items = grouped[key] ?? [];
-      const sortedItems = [...items].sort((a, b) => {
-        const aOrder = a.frontmatter.order;
-        const bOrder = b.frontmatter.order;
-        if (typeof aOrder === "number" || typeof bOrder === "number") {
-          return (aOrder ?? 1e9) - (bOrder ?? 1e9);
-        }
-        const aTitle = a.frontmatter.title || a.slug;
-        const bTitle = b.frontmatter.title || b.slug;
-        return aTitle.localeCompare(bTitle);
-      });
-      return {
-        numberLabel: String(moduleIndex + 1).padStart(2, "0"),
-        title: key
-          .split("-")
-          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(" "),
-        open: key === categoryParam,
-        lessons: sortedItems.map((t, lessonIndex) => ({
-          label: `LESSON ${moduleIndex + 1}.${t.frontmatter.order ?? lessonIndex + 1}`,
-          title: t.frontmatter.title || t.slug,
-          href: `/learn/data-handling/${key}/${t.slug}`,
-        })),
-      };
-    },
-  );
-
-  const chapterModules: CourseIndexModule[] = CATEGORIES.map((cat, i) => ({
-    numberLabel: String(i + 1).padStart(2, "0"),
-    title: cat.label,
-    lessons: cat.chapters.map((ch, j) => ({
-      label: `LESSON ${j + 1}`,
-      title: ch.title,
-      href: `/learn/data-handling/${cat.slug}/${ch.slug}`,
-    })),
-  }));
-
-  const lectureModules =
-    topicModules.length > 0 ? topicModules : chapterModules;
-  const showLecturesGallery =
-    view === "lectures" && videos != null && lectureModules.length > 0;
-  const modules = view === "lectures" ? lectureModules : topicModules;
-  const showSyllabus = view === "syllabus";
-  const showExtras = isCourseExtraKind(view);
-  const extrasKind: CourseExtraKind | null = showExtras
-    ? (view as CourseExtraKind)
-    : null;
-  const extrasCopy: Record<
-    CourseExtraKind,
-    { title: string; description: string }
-  > = {
-    labs: {
-      title: "Labs",
-      description:
-        "Hands-on practicals that reinforce the course material. Open a lab when it’s ready.",
-    },
-    quizzes: {
-      title: "Quizzes",
-      description:
-        "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
-    },
-    resources: {
-      title: "Resources",
-      description:
-        "Cheatsheets, links, and extra files that support this course.",
-    },
-  };
-  const syllabusCopy = {
-    title: "Syllabus",
-    description:
-      "Course roadmap through data handling. Click a lesson to open it.",
-  };
-
-  const baseHref = "/learn/data-handling";
-  const lecturesCopy = {
-    title: "Lectures",
-    description:
-      "Watch unit-by-unit video lessons. Attach YouTube IDs in the videos JSON anytime.",
-  };
+export default function DataHandlingClient({
+  topics: _topics = [],
+  view = "theory",
+  videos = null,
+  extras = null,
+}: Props) {
+  const categories: TrackCategory[] = useMemo(() => {
+    return CATEGORIES_DATA.map((cat, i) => ({
+      slug: cat.slug,
+      label: cat.label,
+      description: cat.description,
+      lessons: cat.chapters.map((ch, j) => ({
+        label: `LESSON ${i + 1}.${j + 1}`,
+        title: ch.title,
+        description: ch.description,
+        href: `/ai-ml/data-handling/${cat.slug}/${ch.slug}`,
+      })),
+    }));
+  }, []);
 
   return (
-    <CourseIndexClient
-      sidebarKicker="Data Handling"
-      sidebarTitle="Module Index"
-      progressPct={30}
-      sidebarNav={[
-        {
-          label: "Syllabus",
-          icon: "list_alt",
-          href: `${baseHref}?view=syllabus`,
-          active: view === "syllabus",
-        },
-        {
-          label: "Theory",
-          icon: "menu_book",
-          href: baseHref,
-          active: view === "theory",
-        },
-        {
-          label: "Lectures",
-          icon: "video_library",
-          href: `${baseHref}?view=lectures`,
-          active: view === "lectures",
-        },
-        {
-          label: "Labs",
-          icon: "terminal",
-          href: `${baseHref}?view=labs`,
-          active: view === "labs",
-        },
-        {
-          label: "Quizzes",
-          icon: "quiz",
-          href: `${baseHref}?view=quizzes`,
-          active: view === "quizzes",
-        },
-        {
-          label: "Resources",
-          icon: "folder_open",
-          href: `${baseHref}?view=resources`,
-          active: view === "resources",
-        },
-      ]}
-      courseMetaKickerLeft={
-        showLecturesGallery || showSyllabus || showExtras
-          ? ""
-          : "Advanced Track"
-      }
-      courseMetaKickerRight={
-        showLecturesGallery || showSyllabus || showExtras
-          ? ""
-          : "24 Lessons • 8 Labs"
-      }
-      courseTitle={
-        showSyllabus || showLecturesGallery || showExtras
-          ? ""
-          : "Data Handling for AI"
-      }
-      courseDescription={
-        showSyllabus || showLecturesGallery || showExtras
-          ? ""
-          : "Master practical data preprocessing, cleaning, and manipulation techniques essential for AI projects. From raw data to ML-ready datasets — learn the complete data pipeline for 2026 AI systems."
-      }
-      modules={showLecturesGallery || showSyllabus || showExtras ? [] : modules}
-      sidebarFullHeight
-      fullBleed
-      sidebarBackHref="/learn"
-      mainMaxWidthClassName={
-        showLecturesGallery || showSyllabus || showExtras
-          ? "max-w-4xl"
-          : undefined
-      }
-      mainOverride={
-        showExtras && extrasKind ? (
-          <CourseExtrasView
-            kind={extrasKind}
-            title={extrasCopy[extrasKind].title}
-            description={extrasCopy[extrasKind].description}
-            items={extras?.items ?? []}
-            courseLabel="Data Handling"
-          />
-        ) : showSyllabus ? (
-          <CourseSyllabusView
-            title={syllabusCopy.title}
-            description={syllabusCopy.description}
-            tracks={[
-              syllabusTrackFromModules(lectureModules, {
-                title: syllabusCopy.title,
-                description: syllabusCopy.description,
-                phaseTitle: "Data Handling",
-              }),
-            ]}
-            activeTrackId="main"
-          />
-        ) : showLecturesGallery && videos ? (
-          <AcademyLecturesView
-            modules={lectureModules}
-            videos={videos}
-            courseTitle={lecturesCopy.title}
-            courseDescription={lecturesCopy.description}
-          />
-        ) : undefined
-      }
+    <TrackEditorialClient
+      trackNum="03"
+      trackBadge="TRACK 03 • DATA SYSTEMS"
+      headlineLine1="CONSTRUCT"
+      headlineLine2Main="DATA"
+      headlineLine2Italic="pipelines."
+      headlineLine3="FROM FIRST PRINCIPLES."
+      subtitle="Build resilient data preprocessing pipelines: feature normalization, categorical encoding, missing value imputation, schema validation, and high-throughput data loading."
+      metrics={{
+        stat1Value: 29,
+        stat1Label: "Ingestion Units",
+        stat2Value: "4 Pipelines",
+        stat2Label: "Preproc • Features • BigData • Viz",
+        stat3Value: "100%",
+        stat3Label: "ETL & Streaming Tools",
+        stat4Label: "Completed Ingestion Units",
+      }}
+      baseHref="/ai-ml/data-handling"
+      categories={categories}
+      view={view}
+      videos={videos}
+      extras={extras}
+      workstationCallout={{
+        badge: "Data Processing Sandbox",
+        title: "Build High-Throughput Streaming & Transformation Workflows.",
+        description:
+          "Simulate data cleansing, feature normalization, and streaming data validation pipelines directly in the workstation with live execution feedback.",
+        primaryActionLabel: "Start Ingestion Lesson 01",
+        primaryActionHref: "/ai-ml/data-handling/data-preprocessing/data-cleaning-fundamentals",
+        secondaryActionLabel: "Explore All Labs",
+        secondaryActionHref: "/ai-lab",
+      }}
     />
   );
 }

@@ -21,7 +21,7 @@ const AIML_DROPDOWN_TRACKS = [
   {
     title: "Python Programming",
     desc: "Syntax, OOP, Pyodide runtime",
-    href: "/python",
+    href: "/ai-ml/python",
     icon: "terminal",
     units: "32 Units",
   },

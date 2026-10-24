@@ -1,0 +1,106 @@
+---
+title: "MLOps Fundamentals"
+description: "Bridging the prototype-to-production gap: CI/CD/CT for ML, data versioning with DVC, artifact lineage, reproducible pipelines, and model registries."
+category: "production-ml"
+order: 1
+readingTime: "16 min read"
+tags: ["machine-learning", "mlops", "ci-cd", "dvc", "mlflow", "model-registry", "reproducibility"]
+---
+
+## Why ML in Production Is Radically Different
+
+In classical software engineering, continuous integration and continuous delivery (CI/CD) focus on two primary artifacts: **Code** and **Configuration**. Software behavior is deterministic.
+
+Machine Learning systems, by contrast, depend on three interdependent moving parts:
+$$\text{Code} + \text{Data} + \text{Model Artifacts} \longrightarrow \text{Production Service}$$
+
+Even when code remains 100% unchanged, a machine learning system can silently fail or degrade because the underlying data distribution continuously shifts in the real world. 
+
+**MLOps (Machine Learning Operations)** is the engineering discipline that automates the integration, testing, deployment, and monitoring of ML systems to guarantee reliability, auditability, and rapid iteration.
+
+---
+
+## 1. The Three Levels of MLOps Maturity (Google Taxonomy)
+
+```
+Level 0: Manual Process
+[ Jupyter Notebook ] ----(Manual Export)----> [ Pickled Model File ] ----(Manual Deploy)----> Server
+
+Level 1: Continuous Training (CT) Pipeline
+[ New Data Stream ] ----> [ Automated Feature Store ] ----> [ Automated Retraining ] ----> [ Model Registry ]
+
+Level 2: Full CI/CD/CT Automation
+[ Git Push / PR ] ----> [ Automated Testing & Lint ] ----> [ Pipeline Trigger ] ----> [ Canary Deployment ]
+```
+
+### Level 0: Manual & Ad-hoc
+- Driven by exploratory Jupyter notebooks.
+- Data extraction, feature engineering, and training executed manually by data scientists.
+- Models transferred as raw pickle files via Slack or cloud storage.
+- Infrequent deployments; zero automated testing or drift detection.
+
+### Level 1: Automated Pipeline & Continuous Training (CT)
+- Training pipeline is encapsulated into modular, executable steps (e.g., Kubeflow, Airflow, Prefect).
+- Automated triggers: models retrain automatically when new data arrives or performance drops.
+- Feature stores ensure consistent feature transformations between offline training and online serving.
+
+### Level 2: Full CI/CD/CT Automated Pipeline
+- Automated unit testing of data schemas, feature distributions, and model convergence.
+- Automated integration testing and shadow deployment before promoting to production.
+- Full end-to-end telemetry, provenance tracking, and governance.
+
+---
+
+## 2. Data & Experiment Versioning: DVC and MLflow
+
+Git is designed for text source code; checking multi-gigabyte datasets or weight tensors into Git creates repository bloat and slows version control to a crawl.
+
+### Data Version Control (DVC)
+DVC tracks large datasets and model files by replacing large files in Git with lightweight `.dvc` pointer files containing cryptographic hashes (e.g., `md5`). The actual payload is stored in object storage (S3, GCS, MinIO).
+
+```bash
+# Track large training dataset
+dvc add data/training_dataset_v2.parquet
+git add data/training_dataset_v2.parquet.dvc .gitignore
+git commit -m "chore: track v2 dataset containing 10M rows"
+dvc push
+```
+
+### Experiment Tracking & Model Registries (MLflow)
+MLflow provides a centralized system to log parameters, metrics, code revisions, and serialized model artifacts.
+
+```python
+import mlflow
+import mlflow.sklearn
+from sklearn.ensemble import HistGradientBoostingClassifier
+
+with mlflow.start_run(run_name="lgbm_experiment_run_42"):
+    params = {"max_iter": 150, "learning_rate": 0.05, "l2_regularization": 1.2}
+    mlflow.log_params(params)
+    
+    clf = HistGradientBoostingClassifier(**params)
+    clf.fit(X_train, y_train)
+    
+    val_auc = roc_auc_score(y_val, clf.predict_proba(X_val)[:, 1])
+    mlflow.log_metric("val_auc", val_auc)
+    
+    # Log model artifact with signature and environment dependencies
+    mlflow.sklearn.log_model(
+        sk_model=clf,
+        artifact_path="model",
+        registered_model_name="fraud_detection_production"
+    )
+```
+
+---
+
+## 3. The Model Registry Lifecycle
+
+A **Model Registry** is an enterprise catalog that governs the stages of a trained model:
+
+1. **Development (`None`)**: Initial logged artifact from an experimental run.
+2. **Staging**: Candidate artifact undergoes automated canary testing, load testing, and security scanning.
+3. **Production**: Active artifact serving live customer inference traffic.
+4. **Archived / Deprecated**: Superseded models preserved for audit trails and regulatory compliance.
+
+No model artifact is ever deployed directly to production from a data scientist's local workstation; deployment must always proceed through the immutable Model Registry.

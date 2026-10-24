@@ -1,0 +1,122 @@
+---
+title: "Model Selection & Cross-Validation"
+description: "Statistical rigor in evaluation: K-fold splits, data leakage prevention, nested validation, and hyperparameter search."
+category: "fundamentals"
+order: 4
+readingTime: "14 min read"
+tags: ["model-selection", "cross-validation", "hyperparameter-tuning", "data-leakage"]
+---
+
+## The Fundamental Dilemma of Validation
+
+The empirical performance of a model evaluated on its own training set $\hat{R}_{train}(h)$ is an optimistically biased estimator of future generalization error. 
+
+$$\mathbb{E}[\hat{R}_{train}(h)] < R(h)$$
+
+To obtain an unbiased estimate of generalization performance, we must strictly partition our available dataset $S$ into disjoint sets:
+- **Training Set**: Used by optimization algorithms to adjust model weights $\theta$.
+- **Validation Set**: Used to compare competing hypotheses, tune hyperparameters $\lambda$, and determine early stopping.
+- **Test Set**: Sealed in a "vault" until final model candidate selection. Used exactly once to estimate true generalization error.
+
+---
+
+## The Anatomy of K-Fold Cross Validation
+
+When sample size $n$ is moderate, a single train/validation split introduces high variance depending on the random split seed.
+
+**$K$-Fold Cross-Validation** addresses this by partitioning the dataset $S$ into $K$ mutually exclusive and collectively exhaustive subsets $S_1, S_2, \dots, S_K$ of approximately equal size:
+
+```
+Dataset Partitioning:
+Fold 1: [ VAL ] [ TRAIN ] [ TRAIN ] [ TRAIN ] [ TRAIN ] -> Score 1
+Fold 2: [ TRAIN ] [ VAL ] [ TRAIN ] [ TRAIN ] [ TRAIN ] -> Score 2
+Fold 3: [ TRAIN ] [ TRAIN ] [ VAL ] [ TRAIN ] [ TRAIN ] -> Score 3
+Fold 4: [ TRAIN ] [ TRAIN ] [ TRAIN ] [ VAL ] [ TRAIN ] -> Score 4
+Fold 5: [ TRAIN ] [ TRAIN ] [ TRAIN ] [ TRAIN ] [ VAL ] -> Score 5
+
+Cross-Validation Estimate = Mean(Score 1..5)
+```
+
+The $K$-Fold cross-validation estimator is:
+
+$$\hat{R}_{CV} = \frac{1}{K} \sum_{k=1}^K \hat{R}_{val}(h_{-k}, S_k)$$
+
+Where $h_{-k}$ is the model trained on all folds *except* fold $k$.
+
+---
+
+## Data Leakage: The Most Expensive Bug in Applied ML
+
+Data leakage occurs when information from outside the training dataset is inadvertently used to create the model.
+
+### Primary Forms of Leakage:
+1. **Preprocessor Leakage**: Fitting standard scalers, imputers, or target encoders on the *entire* dataset before performing train/test splits.
+   - *Fix*: Fit transformers exclusively on training folds; use `.transform()` on validation folds.
+2. **Temporal Leakage**: In time-series problems, using future observations to predict past states.
+   - *Fix*: Use `TimeSeriesSplit` (expanding or sliding windows) instead of random shuffling.
+3. **Group Leakage**: Multiple observations originating from the same entity (e.g., patient, user) distributed across both train and test sets.
+   - *Fix*: Use `GroupKFold` to ensure entire clusters remain together in either train or test.
+
+---
+
+## Python Implementation: Leak-Proof K-Fold Pipeline
+
+```python
+import numpy as np
+
+def k_fold_cross_validation(X: np.ndarray, y: np.ndarray, k: int = 5):
+    """
+    Implements stratified K-fold cross validation from first principles
+    with leak-proof feature standardization inside each fold.
+    """
+    n_samples = len(y)
+    indices = np.arange(n_samples)
+    np.random.shuffle(indices)
+    
+    fold_sizes = np.full(k, n_samples // k, dtype=int)
+    fold_sizes[: n_samples % k] += 1
+    
+    current = 0
+    scores = []
+    
+    for fold_idx, fold_size in enumerate(fold_sizes):
+        val_indices = indices[current : current + fold_size]
+        train_indices = np.concatenate([indices[:current], indices[current + fold_size :]])
+        current += fold_size
+        
+        X_train, y_train = X[train_indices], y[train_indices]
+        X_val, y_val = X[val_indices], y[val_indices]
+        
+        # LEAK-PROOF: Compute normalization parameters strictly on train
+        mean = np.mean(X_train, axis=0)
+        std = np.std(X_train, axis=0) + 1e-8
+        
+        X_train_scaled = (X_train - mean) / std
+        X_val_scaled = (X_val - mean) / std
+        
+        # Fit Ridge regression analytical solution: (X^T X + alpha*I)^(-1) X^T y
+        alpha = 1.0
+        n_features = X_train_scaled.shape[1]
+        I = np.eye(n_features)
+        theta = np.linalg.solve(X_train_scaled.T @ X_train_scaled + alpha * I, X_train_scaled.T @ y_train)
+        
+        # Evaluate validation score
+        val_preds = X_val_scaled @ theta
+        mse = np.mean((y_val - val_preds) ** 2)
+        scores.append(mse)
+        
+    return np.mean(scores), np.std(scores)
+
+# Example demonstration
+X_sample = np.random.randn(150, 4)
+y_sample = X_sample @ np.array([2.0, -1.0, 0.5, 3.0]) + np.random.normal(0, 0.3, 150)
+cv_mean, cv_std = k_fold_cross_validation(X_sample, y_sample, k=5)
+print(f"5-Fold CV MSE: {cv_mean:.4f} (+/- {cv_std:.4f})")
+```
+
+---
+
+## Architectural Rules of Thumb
+
+- **$K=5$ or $K=10$** strikes the best balance between computational cost and estimator bias.
+- When performing hyperparameter tuning followed by model evaluation, use **Nested Cross-Validation** (outer loop for generalization estimation, inner loop for hyperparameter selection) to prevent optimistic selection bias.

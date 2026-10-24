@@ -1,25 +1,20 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import CourseIndexClient from "../components/CourseIndexClient";
-
+import { useMemo } from "react";
+import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/ai-ml";
+import type { LearnVideosFile } from "@/lib/content/learnVideos";
+import type { CourseExtrasFile } from "@/lib/content/courseExtrasTypes";
+import TrackEditorialClient, {
+  type TrackCategory,
+} from "../components/TrackEditorialClient";
 
-const CATEGORIES = [
+const CATEGORIES_DATA = [
   {
     slug: "computer-vision",
     label: "Computer Vision",
-    topics: [
-      "Image Processing",
-      "CNN Architectures",
-      "Object Detection",
-      "Image Segmentation",
-      "Face Recognition",
-      "Image Classification",
-      "Transfer Learning",
-      "GANs",
-      "Style Transfer",
-    ],
+    description:
+      "Spatial convolutional filters, feature map geometry, YOLO bounding box detection, and semantic segmentation.",
     chapters: [
       {
         title: "Computer Vision Basics",
@@ -68,17 +63,8 @@ const CATEGORIES = [
   {
     slug: "nlp",
     label: "Natural Language Processing",
-    topics: [
-      "Text Preprocessing",
-      "Word Embeddings",
-      "Transformers",
-      "BERT & GPT",
-      "Sentiment Analysis",
-      "Named Entity Recognition",
-      "Machine Translation",
-      "Question Answering",
-      "Text Generation",
-    ],
+    description:
+      "Word embeddings, byte-pair tokenization, contextual transformer attention, and sequence transduction.",
     chapters: [
       {
         title: "NLP Fundamentals",
@@ -99,145 +85,93 @@ const CATEGORIES = [
         slug: "transformers-attention",
       },
       {
-        title: "BERT and Language Models",
+        title: "Text Classification",
         description:
-          "Bidirectional transformers and pre-trained language models for NLP tasks.",
-        slug: "bert-language-models",
+          "Sentiment analysis, intent detection, and document categorization techniques.",
+        slug: "text-classification",
       },
       {
-        title: "Sentiment Analysis",
+        title: "Sequence-to-Sequence Models",
         description:
-          "Building sentiment classifiers and understanding text emotion detection.",
-        slug: "sentiment-analysis",
+          "Machine translation, summarization, and encoder-decoder architectures.",
+        slug: "seq2seq-models",
       },
       {
         title: "Named Entity Recognition",
         description:
-          "Extracting and classifying named entities from text using deep learning.",
+          "Information extraction, entity recognition, and structured data from text.",
         slug: "named-entity-recognition",
       },
       {
-        title: "Machine Translation",
+        title: "Advanced Language Models",
         description:
-          "Sequence-to-sequence models and neural machine translation systems.",
-        slug: "machine-translation",
-      },
-      {
-        title: "Question Answering Systems",
-        description:
-          "Building AI systems that can understand and answer questions from text.",
-        slug: "question-answering",
+          "Modern LLMs, instruction tuning, and deploying NLP models at scale.",
+        slug: "advanced-language-models",
       },
     ],
   },
-] as const;
+];
+
+type Props = {
+  topics?: LearnTopicMeta[];
+  view?: AcademyIndexView;
+  videos?: LearnVideosFile | null;
+  extras?: CourseExtrasFile | null;
+};
 
 export default function AiSpecializationsClient({
-  topics,
-}: {
-  topics: LearnTopicMeta[];
-}) {
-  const searchParams = useSearchParams();
-
-  const grouped = topics.reduce<Record<string, LearnTopicMeta[]>>((acc, t) => {
-    const cat = t.frontmatter.category ?? "general";
-    (acc[cat] ??= []).push(t);
-    return acc;
-  }, {});
-
-  const categoryOrder = ["computer-vision", "nlp", "general"];
-  const moduleKeys = Array.from(
-    new Set([...categoryOrder, ...Object.keys(grouped)]),
-  )
-    .filter((k) => (grouped[k]?.length ?? 0) > 0)
-    .sort((a, b) => {
-      const aVals = (grouped[a] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-      const bVals = (grouped[b] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-
-      const aExplicit = aVals.length > 0 ? Math.min(...aVals) : undefined;
-      const bExplicit = bVals.length > 0 ? Math.min(...bVals) : undefined;
-      if (typeof aExplicit === "number" || typeof bExplicit === "number") {
-        return (aExplicit ?? 1e9) - (bExplicit ?? 1e9);
-      }
-
-      const aIdx = categoryOrder.indexOf(a);
-      const bIdx = categoryOrder.indexOf(b);
-      if (aIdx !== -1 || bIdx !== -1)
-        return (aIdx === -1 ? 1e9 : aIdx) - (bIdx === -1 ? 1e9 : bIdx);
-
-      return a.localeCompare(b);
-    });
-
-  const categoryParam =
-    searchParams.get("category") ?? moduleKeys[0] ?? "general";
-
-  const modules = moduleKeys.map((key, moduleIndex) => {
-    const items = grouped[key] ?? [];
-    const sortedItems = [...items].sort((a, b) => {
-      const aOrder = a.frontmatter.order;
-      const bOrder = b.frontmatter.order;
-      if (typeof aOrder === "number" || typeof bOrder === "number") {
-        return (aOrder ?? 1e9) - (bOrder ?? 1e9);
-      }
-      const aTitle = a.frontmatter.title || a.slug;
-      const bTitle = b.frontmatter.title || b.slug;
-      return aTitle.localeCompare(bTitle);
-    });
-    return {
-      numberLabel: String(moduleIndex + 1).padStart(2, "0"),
-      title:
-        key === "nlp"
-          ? "Natural Language Processing"
-          : key
-              .split("-")
-              .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-              .join(" "),
-      open: key === categoryParam,
-      lessons: sortedItems.map((t, lessonIndex) => ({
-        label: `LESSON ${moduleIndex + 1}.${t.frontmatter.order ?? lessonIndex + 1}`,
-        title: t.frontmatter.title || t.slug,
-        href: `/learn/ai-specializations/${key}/${t.slug}`,
+  topics: _topics = [],
+  view = "theory",
+  videos = null,
+  extras = null,
+}: Props) {
+  const categories: TrackCategory[] = useMemo(() => {
+    return CATEGORIES_DATA.map((cat, i) => ({
+      slug: cat.slug,
+      label: cat.label,
+      description: cat.description,
+      lessons: cat.chapters.map((ch, j) => ({
+        label: `LESSON ${i + 1}.${j + 1}`,
+        title: ch.title,
+        description: ch.description,
+        href: `/ai-ml/ai-specializations/${cat.slug}/${ch.slug}`,
       })),
-    };
-  });
+    }));
+  }, []);
 
   return (
-    <CourseIndexClient
-      sidebarKicker="AI Specializations"
-      sidebarTitle="Module Index"
-      progressPct={40}
-      sidebarNav={[
-        {
-          label: "Syllabus",
-          icon: "menu_book",
-          href: "/learn/ai-specializations",
-          active: true,
-        },
-        {
-          label: "Lectures",
-          icon: "video_library",
-          href: "/learn/ai-specializations",
-        },
-        { label: "Labs", icon: "terminal", href: "/learn/ai-specializations" },
-        { label: "Quizzes", icon: "quiz", href: "/learn/ai-specializations" },
-        {
-          label: "Resources",
-          icon: "folder_open",
-          href: "/learn/ai-specializations",
-        },
-      ]}
-      courseMetaKickerLeft="Advanced Track"
-      courseMetaKickerRight="24 Lessons • 8 Labs"
-      courseTitle="AI Specializations"
-      courseDescription="Computer Vision and Natural Language Processing — the core applied AI tracks where foundational knowledge transforms into specialized real-world systems."
-      modules={modules}
-      sidebarFullHeight
-      fullBleed
-      sidebarBackHref="/learn"
+    <TrackEditorialClient
+      trackNum="10"
+      trackBadge="TRACK 10 • DOMAIN SPECIALIZATIONS"
+      headlineLine1="EXPLORE"
+      headlineLine2Main="PERCEPTION"
+      headlineLine2Italic="models."
+      headlineLine3="FROM FIRST PRINCIPLES."
+      subtitle="Apply deep neural models to specialized perception tasks: bounding-box object detection, semantic segmentation, sequence classification, and language transformers."
+      metrics={{
+        stat1Value: 14,
+        stat1Label: "Domain Units",
+        stat2Value: "2 Fields",
+        stat2Label: "Computer Vision • NLP",
+        stat3Value: "100%",
+        stat3Label: "Perception & Sequence Labs",
+        stat4Label: "Completed Domain Units",
+      }}
+      baseHref="/ai-ml/ai-specializations"
+      categories={categories}
+      view={view}
+      videos={videos}
+      extras={extras}
+      workstationCallout={{
+        badge: "Perception Lab",
+        title: "Inspect Spatial Kernels & Attention Saliency.",
+        description:
+          "Visualize receptive fields in deep CNN layers, bounding-box anchor IoUs, and token-level attention saliency maps live in the browser.",
+        primaryActionLabel: "Start Computer Vision",
+        primaryActionHref: "/ai-ml/ai-specializations/computer-vision/computer-vision-basics",
+        secondaryActionLabel: "Explore All AI Labs",
+        secondaryActionHref: "/ai-lab",
+      }}
     />
   );
 }

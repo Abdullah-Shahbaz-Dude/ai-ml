@@ -1,0 +1,90 @@
+---
+title: "A/B Testing for ML"
+description: "Online controlled experiments for machine learning: hypothesis formulation, Minimum Detectable Effect (MDE), sample size power calculation, and Multi-Armed Bandits."
+category: "production-ml"
+order: 4
+readingTime: "17 min read"
+tags: ["machine-learning", "ab-testing", "hypothesis-testing", "multi-armed-bandits", "mde", "experimentation"]
+---
+
+## The Gold Standard of Causal Validation
+
+Offline validation metrics (such as validation loss, AUROC, or RMSE) are necessary proxies, but they do not prove that a new model will increase real business metrics (conversion rates, user engagement, revenue, or click-through rates). 
+
+Offline metrics suffer from feedback loops, survivor bias, and inability to account for how real humans react to model interventions.
+
+**Online Controlled Experiments (A/B Testing)** are the empirical gold standard for establishing causal impact before promoting a machine learning candidate to 100% production traffic.
+
+---
+
+## 1. Experimental Design & Power Analysis
+
+In an A/B test, incoming units (users, sessions, or devices) are randomly assigned to either:
+- **Control Group ($A$)**: Serviced by the existing champion model $M_A$.
+- **Treatment Group ($B$)**: Serviced by the candidate model $M_B$.
+
+### Statistical Hypotheses
+- **Null Hypothesis ($H_0$)**: $\mu_B - \mu_A = 0$ (The candidate model has no effect).
+- **Alternative Hypothesis ($H_1$)**: $\mu_B - \mu_A \neq 0$ (Two-sided test) or $\mu_B > \mu_A$ (One-sided test).
+
+### Balancing Type I and Type II Errors
+- **Significance Level ($\alpha$)**: Probability of false positive (Type I error). Typically set to $\alpha = 0.05$, corresponding to a $95\%$ confidence level ($Z_{\alpha/2} = 1.96$).
+- **Statistical Power ($1 - \beta$)**: Probability of correctly detecting a real effect (avoiding a false negative). Typically set to $80\%$ ($1 - \beta = 0.80$, $Z_\beta = 0.84$) or $90\%$.
+
+### Minimum Detectable Effect (MDE) & Sample Size
+The sample size $N$ required per variant to detect a minimum relative difference $\delta$ with baseline conversion rate $p$:
+
+$$N = \frac{2 \cdot (Z_{\alpha/2} + Z_\beta)^2 \cdot p(1 - p)}{\delta^2}$$
+
+```python
+import scipy.stats as stats
+import numpy as np
+
+def required_sample_size(p_baseline, mde_relative, alpha=0.05, power=0.80):
+    """Calculate required sample size per variant for binary proportion test."""
+    p_treatment = p_baseline * (1 + mde_relative)
+    p_pool = (p_baseline + p_treatment) / 2
+    
+    z_alpha = stats.norm.ppf(1 - alpha / 2)
+    z_beta = stats.norm.ppf(power)
+    
+    numerator = (z_alpha * np.sqrt(2 * p_pool * (1 - p_pool)) + 
+                 z_beta * np.sqrt(p_baseline * (1 - p_baseline) + p_treatment * (1 - p_treatment))) ** 2
+    denominator = (p_treatment - p_baseline) ** 2
+    
+    return int(np.ceil(numerator / denominator))
+
+# Example: Baseline conversion 5%, want to detect 10% lift (to 5.5%)
+n_needed = required_sample_size(0.05, 0.10)
+print(f"Required users per variant: {n_needed:,}")
+```
+
+---
+
+## 2. Common Pitfalls in ML A/B Experiments
+
+1. **Peeking Problem (P-Hacking)**: Continuously checking $p$-values every hour and stopping the experiment as soon as $p < 0.05$. This inflates the false positive rate from $5\%$ to over $30\%$! Use fixed sample horizons or **Sequential Probability Ratio Tests (SPRT)**.
+2. **Network Effects & Interference (Violation of SUTVA)**: In two-sided marketplaces (Uber, Airbnb) or social networks, treating user $B$ affects the experience of control user $A$. Resolve via **Cluster-based randomization** or **Switchback testing** (alternating entire cities between treatment and control in time windows).
+3. **Novelty & Primacy Effects**: Users initially click new UI layouts out of curiosity (novelty effect) or resist changes initially (primacy effect). Run tests for a minimum of 2 full weekly business cycles to capture steady-state behavior.
+
+---
+
+## 3. Beyond Static A/B Testing: Multi-Armed Bandits
+
+In standard A/B tests, $50\%$ of users are routed to the suboptimal model for the entire duration of the test, incurring high **opportunity cost (regret)**.
+
+**Multi-Armed Bandits (MAB)** dynamically route traffic: as statistical evidence accumulates that variant $B$ is superior, the algorithm shifts more traffic toward $B$ during the experiment.
+
+```
+Classic A/B Test                     Multi-Armed Bandit (Adaptive)
+Day 1:  50% A  |  50% B               Day 1:  50% A  |  50% B
+Day 7:  50% A  |  50% B               Day 7:  20% A  |  80% B (Shifts to winner!)
+Day 14: 50% A  |  50% B               Day 14:  5% A  |  95% B (Minimizes Regret)
+```
+
+### Thompson Sampling (Bayesian Bandit)
+Maintains Beta priors $\operatorname{Beta}(\alpha_k, \beta_k)$ for each model $k$:
+1. At each request, sample $\theta_k \sim \operatorname{Beta}(\alpha_k, \beta_k)$ for all candidate models.
+2. Serve the model with highest sampled score: $k^* = \arg\max_k \theta_k$.
+3. Observe outcome (conversion $r \in \{0, 1\}$).
+4. Update posterior: $\alpha_{k^*} \leftarrow \alpha_{k^*} + r$, $\beta_{k^*} \leftarrow \beta_{k^*} + (1 - r)$.

@@ -1,0 +1,120 @@
+---
+title: "Multi-Task Learning"
+description: "Hard vs. soft parameter sharing, loss weighting dynamics, GradNorm, Pareto optimality, and negative transfer prevention across joint tasks."
+category: "advanced-ml"
+order: 4
+readingTime: "17 min read"
+tags: ["machine-learning", "multi-task-learning", "parameter-sharing", "gradnorm", "pareto-optimality"]
+---
+
+## Solving Multiple Objectives Concurrently
+
+In traditional ML, a dedicated model is trained for each independent problem. However, tasks in real systems frequently share underlying physical or semantic structure (e.g., predicting user clicks, watch time, and subscription likelihood in recommender systems; or segmenting road, detecting pedestrians, and estimating depth in autonomous driving).
+
+**Multi-Task Learning (MTL)** trains a unified architecture across $T$ related tasks simultaneously. By learning shared representations, MTL acts as an inductive bias, improves sample efficiency, reduces operational inference latency by factor $T$, and prevents overfitting.
+
+---
+
+## 1. Architectural Paradigms: Hard vs. Soft Sharing
+
+```
+Hard Parameter Sharing              Soft Parameter Sharing
+      Task 1    Task 2                  Task 1       Task 2
+       \         /                         |           |
+     [ Shared Backbone ]             [ Net A ] <====> [ Net B ]
+              |                       (Cross-Stitch / L2 Distance)
+            Input                        Input       Input
+```
+
+### Hard Parameter Sharing (Caruana, 1997)
+- Common hidden layers are strictly shared across all tasks.
+- Dedicated task-specific heads branch out at the final layers.
+- **Advantage**: Drastically decreases memory footprint and computational cost; strong regularizer that prevents overfitting to any single task.
+- **Risk**: Susceptible to task conflict (gradient interference) if tasks have orthogonal or conflicting inductive biases.
+
+### Soft Parameter Sharing
+- Each task has its own dedicated model parameters $\theta^{(t)}$.
+- Parameters are regularized to remain close in metric space, e.g., via $L_2$ distance penalty:
+  $$\Omega(\theta^{(1)}, \theta^{(2)}) = \|\theta^{(1)} - \theta^{(2)}\|_2^2$$
+- Or connected via learned linear combinations, such as **Cross-Stitch Networks** and **Sluice Networks**.
+
+---
+
+## 2. Multi-Task Objective Formulations & Loss Balancing
+
+The naive joint loss is a simple scalarized sum over all $T$ tasks:
+
+$$\mathcal{L}_{\text{total}}(\theta) = \sum_{t=1}^T w_t \mathcal{L}_t(\theta)$$
+
+However, static weights $w_t$ create critical failure modes:
+1. Tasks with naturally larger loss magnitudes dominate the gradients, starving other tasks.
+2. Harder tasks learn slower than trivial tasks, leading to early stagnation.
+
+### Uncertainty Weighting (Kendall et al., 2018)
+Models homoscedastic task uncertainty $\sigma_t^2$ as a learnable parameter:
+
+$$\mathcal{L}(\theta, \sigma) = \sum_{t=1}^T \left( \frac{1}{2\sigma_t^2} \mathcal{L}_t(\theta) + \ln \sigma_t \right)$$
+
+If task $t$ has noisy, unlearnable labels, the optimizer automatically increases $\sigma_t$, downweighting that task's gradient and preventing it from corrupting the shared backbone.
+
+### GradNorm (Chen et al., 2018)
+Dynamically tunes weights $w_t$ so that all tasks train at comparable rates. It balances the $L_2$ norm of task gradients:
+
+$$G_t = \|\nabla_{\theta_{\text{shared}}} w_t \mathcal{L}_t\|_2$$
+
+And aligns them relative to their inverse training rate $r_t = \frac{\tilde{\mathcal{L}}_t(t)}{\mathbb{E}_t[\tilde{\mathcal{L}}_t(t)]}$.
+
+---
+
+## 3. Resolving Gradient Conflicts: PCGrad & Pareto Optimality
+
+When two tasks have conflicting gradients, the inner product between their gradient vectors becomes negative:
+
+$$\langle g_i, g_j \rangle < 0 \quad (\text{Destructive Interference})$$
+
+Stepping in the direction of $g_i$ directly degrades performance on task $j$.
+
+### PCGrad (Projecting Conflicting Gradients - Yu et al., 2020)
+If $g_i \cdot g_j < 0$, PCGrad projects $g_i$ onto the normal plane of $g_j$:
+
+$$g_i \leftarrow g_i - \frac{g_i \cdot g_j}{\|g_j\|^2} g_j$$
+
+This eliminates the destructive component while preserving direction along non-conflicting manifold trajectories.
+
+```python
+import torch
+
+def pcgrad_step(optimizer, shared_params, task_losses):
+    """Project Conflicting Gradients across multiple task losses."""
+    num_tasks = len(task_losses)
+    grads = []
+
+    # Compute individual task gradients
+    for loss in task_losses:
+        optimizer.zero_grad()
+        loss.backward(retain_graph=True)
+        # Flatten shared gradients
+        g = torch.cat([p.grad.flatten() for p in shared_params if p.grad is not None])
+        grads.append(g)
+
+    # Project conflicting gradients
+    projected_grads = [g.clone() for g in grads]
+    for i in range(num_tasks):
+        for j in range(num_tasks):
+            if i != j:
+                dot = torch.dot(projected_grads[i], grads[j])
+                if dot < 0:
+                    projected_grads[i] -= (dot / (torch.norm(grads[j])**2 + 1e-8)) * grads[j]
+
+    # Combine projected gradients and assign back to parameters
+    final_grad = torch.stack(projected_grads).mean(dim=0)
+    
+    idx = 0
+    for p in shared_params:
+        if p.grad is not None:
+            numel = p.numel()
+            p.grad.copy_(final_grad[idx:idx+numel].view_as(p.grad))
+            idx += numel
+
+    optimizer.step()
+```

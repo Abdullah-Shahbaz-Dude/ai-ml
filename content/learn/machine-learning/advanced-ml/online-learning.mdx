@@ -1,0 +1,100 @@
+---
+title: "Online Learning"
+description: "Streaming algorithms, Online Convex Optimization (OCO), Follow-The-Regularized-Leader (FTRL-Proximal), Regret bounds, and Concept Drift detection."
+category: "advanced-ml"
+order: 5
+readingTime: "17 min read"
+tags: ["machine-learning", "online-learning", "streaming", "ftrl", "regret-bounds", "concept-drift"]
+---
+
+## Real-Time Adaptation to Streaming Data
+
+In offline (batch) machine learning, models are trained periodically on static historical snapshots stored in data warehouses. However, in low-latency production environments—such as high-frequency algorithmic trading, ad click-through rate (CTR) prediction, and real-time fraud prevention—data arrives as an unbounded continuous stream.
+
+**Online Learning** processes observations one by one (or in micro-batches), continuously updating model parameters in $\mathcal{O}(1)$ time per event without requiring full dataset retraining.
+
+---
+
+## 1. The Online Learning Protocol & Regret Minimization
+
+At each time step $t = 1, 2, \dots, T$:
+1. The learner receives an input vector $x_t \in \mathcal{X}$.
+2. The learner makes a prediction $\hat{y}_t = f(x_t; w_t)$ based on current parameters $w_t$.
+3. The true outcome $y_t \in \mathcal{Y}$ is revealed.
+4. The learner incurs a convex loss $\ell_t(w_t) = \ell(y_t, \hat{y}_t)$.
+5. The learner updates weights $w_t \to w_{t+1}$ using gradient $\nabla \ell_t(w_t)$.
+
+### Regret Bounds
+The performance of an online learner is evaluated against the best static parameter vector $u^*$ in hindsight:
+
+$$\operatorname{Regret}_T = \sum_{t=1}^T \ell_t(w_t) - \min_{u \in \Omega} \sum_{t=1}^T \ell_t(u)$$
+
+An algorithm is considered **no-regret** if its average regret per step approaches zero asymptotically:
+
+$$\lim_{T \to \infty} \frac{\operatorname{Regret}_T}{T} = 0$$
+
+Online Gradient Descent with decreasing learning rate $\eta_t = \frac{D}{G\sqrt{t}}$ guarantees sublinear regret:
+$$\operatorname{Regret}_T \le \mathcal{O}(\sqrt{T})$$
+
+---
+
+## 2. FTRL-Proximal: The Workhorse of Ad Click Prediction
+
+Standard online SGD with $L_1$ regularization produces coefficients that oscillate around zero but rarely stay exactly zero because gradient steps are continuous. 
+
+McMahan et al. (2013) developed **FTRL-Proximal (Follow The Regularized Leader)** at Google, which combines:
+- Coordinate-wise adaptive learning rates (like AdaGrad).
+- Analytic soft-thresholding that guarantees genuine **mathematical sparsity** in multi-billion-feature production models.
+
+### FTRL Update Formulation
+At step $t+1$, FTRL solves the exact argmin:
+
+$$w_{t+1} = \arg\min_w \left\{ \sum_{s=1}^t g_s^T w + \lambda_1 \|w\|_1 + \frac{1}{2} \lambda_2 \|w\|_2^2 + \frac{1}{2} \sum_{s=1}^t \sigma_s \|w - w_s\|_2^2 \right\}$$
+
+For each coordinate $i$, this yields the exact closed-form closed-thresholding solution:
+
+$$w_{t+1, i} = \begin{cases} 
+0 & \text{if } |z_{t, i}| \le \lambda_1 \\
+-\left( \frac{\beta + \sqrt{n_{t, i}}}{\alpha} + \lambda_2 \right)^{-1} \left( z_{t, i} - \operatorname{sgn}(z_{t, i})\lambda_1 \right) & \text{otherwise}
+\end{cases}$$
+
+Where:
+- $n_{t, i} = \sum_{s=1}^t g_{s, i}^2$ (accumulated squared gradients).
+- $z_{t, i} = \sum_{s=1}^t g_{s, i} - \sum_{s=1}^t \sigma_{s, i} w_{s, i}$ (accumulated coordinate momentum).
+
+---
+
+## 3. Detecting & Adapting to Concept Drift
+
+Real-world streaming distributions are rarely stationary. **Concept drift** occurs when the statistical properties of the target variable change over time:
+
+$$P_{t}(X, Y) \neq P_{t+\Delta}(X, Y)$$
+
+### Drift Types
+- **Sudden / Abrupt**: Sudden macro shift (e.g., pandemic lockdown altering retail traffic).
+- **Gradual / Incremental**: Seasonal climate change, generational vernacular slang.
+- **Recurring**: Weekend vs. weekday traffic cycles.
+
+### Drift Detection Algorithms
+1. **ADWIN (Adaptive Windowing - Bifet & Gavaldon, 2007)**: Dynamically maintains a variable-length sliding window $W$. When two sub-windows exhibit statistically significant mean difference via Hoeffding's bound, older data is pruned automatically.
+2. **DDM (Drift Detection Method)**: Tracks the binomial error-rate $p_t$ and standard deviation $s_t = \sqrt{p_t(1 - p_t) / t}$. Triggers warnings when $p_t + s_t \ge p_{\min} + 2 s_{\min}$, and triggers alarm/retraining when $p_t + s_t \ge p_{\min} + 3 s_{\min}$.
+
+```python
+# Streaming Logistic Regression simulation
+import numpy as np
+
+class OnlineSGDClassifier:
+    def __init__(self, n_features, lr=0.01):
+        self.w = np.zeros(n_features)
+        self.lr = lr
+
+    def predict_proba(self, x):
+        return 1.0 / (1.0 + np.exp(-np.dot(self.w, x)))
+
+    def learn_one(self, x, y):
+        # Update weights immediately on single stream event
+        p = self.predict_proba(x)
+        gradient = (p - y) * x
+        self.w -= self.lr * gradient
+        return p
+```

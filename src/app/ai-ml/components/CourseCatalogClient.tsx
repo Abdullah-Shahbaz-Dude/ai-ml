@@ -17,7 +17,7 @@ type Chapter = {
 };
 
 type Props = {
-  brandLabel: string;
+  brandLabel?: string;
   sidebarTitle: string;
   sidebarSubtitle: string;
   sidebarItems: NavItem[];
@@ -28,7 +28,7 @@ type Props = {
 };
 
 export default function CourseCatalogClient({
-  brandLabel,
+  brandLabel: _brandLabel = "First Principles AI",
   sidebarTitle,
   sidebarSubtitle,
   sidebarItems,
@@ -38,8 +38,17 @@ export default function CourseCatalogClient({
   baseHref,
 }: Props) {
   const backHref =
-    sidebarItems.find((item) => item.label === "All Courses")?.href ??
-    "/learn";
+    sidebarItems.find((item) => item.label === "All Courses")?.href.replace(/^\/learn/, "/ai-ml") ??
+    "/ai-ml";
+
+  const cleanSidebarItems = useMemo(() => {
+    return sidebarItems.map((item) => ({
+      ...item,
+      href: item.href.replace(/^\/learn/, "/ai-ml"),
+    }));
+  }, [sidebarItems]);
+
+  const cleanBaseHref = baseHref.replace(/^\/learn/, "/ai-ml");
 
   const masonryItems = useMemo(() => {
     return chapters.slice(0, 8).map((ch, index) => {
@@ -49,101 +58,114 @@ export default function CourseCatalogClient({
           : index === 1
             ? "wide"
             : index === 3
-              ? "image"
+              ? "featured"
               : "regular";
       return { ch, index, variant } as const;
     });
   }, [chapters]);
 
   return (
-    <div className="flex h-full min-h-0 overflow-hidden bg-[#f7f9fb] text-slate-900">
-      <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col space-y-2 border-r border-slate-200 bg-slate-50 py-6 lg:flex">
+    <div className="flex h-full min-h-screen overflow-hidden bg-[#f7f9fb] text-slate-900 font-sans">
+      <aside className="fixed left-0 top-0 hidden h-screen w-64 flex-col space-y-2 border-r border-slate-200 bg-white py-6 lg:flex z-20">
         <div className="mb-6 px-6">
-          <h2 className="text-lg font-black text-slate-900">{sidebarTitle}</h2>
-          <p className="text-[10px] uppercase tracking-widest text-slate-500">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#00D2B4]" />
+            <span className="text-[11px] font-mono font-bold tracking-wider text-slate-400 uppercase">
+              Curriculum Catalog
+            </span>
+          </div>
+          <h2 className="text-xl font-black text-[#0F172A] tracking-tight">{sidebarTitle}</h2>
+          <p className="text-[10px] uppercase tracking-widest text-slate-500 font-mono mt-0.5">
             {sidebarSubtitle}
           </p>
           <Link
-            className="mt-4 flex items-center gap-3 py-2 text-slate-600 hover:text-indigo-700 transition-colors duration-150"
+            className="mt-4 flex items-center gap-2 py-2 text-xs font-bold text-slate-600 hover:text-[#0F172A] transition-colors"
             href={backHref}
           >
-            <span className="material-symbols-outlined text-lg">
+            <span className="material-symbols-outlined text-base">
               arrow_back
             </span>
-            <span>Back</span>
+            <span>Back to Tracks</span>
           </Link>
         </div>
 
-        <nav className="flex-1 space-y-1">
-          {sidebarItems.map((item) => (
+        <nav className="flex-1 space-y-1 overflow-y-auto px-2">
+          {cleanSidebarItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={
                 item.active
-                  ? "flex items-center gap-3 bg-indigo-50/50 px-6 py-3 text-xs font-bold uppercase tracking-widest text-indigo-900 border-l-4 border-indigo-700 transition-all"
-                  : "flex items-center gap-3 px-6 py-3 text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
+                  ? "flex items-center gap-3 bg-[#0F172A] px-4 py-2.5 rounded-xl text-xs font-bold tracking-wide text-[#00D2B4] transition-all shadow-xs"
+                  : "flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-[#0F172A] transition-all"
               }
             >
-              <span className="material-symbols-outlined">
+              <span className={`material-symbols-outlined text-lg ${item.active ? "text-[#00D2B4]" : "text-slate-400"}`}>
                 {item.icon ?? "school"}
               </span>
-              {item.label}
+              <span className="line-clamp-1">{item.label}</span>
             </Link>
           ))}
         </nav>
 
-        <div className="mt-auto space-y-1">
+        <div className="mt-auto space-y-1 border-t border-slate-100 pt-3 px-2">
           <Link
-            href="#"
-            className="flex items-center gap-3 px-6 py-3 text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
+            href="/ai-lab"
+            className="flex items-center gap-3 px-4 py-2 text-xs font-mono font-semibold text-slate-600 hover:text-[#0F172A] hover:bg-slate-100 rounded-lg transition-all"
           >
-            <span className="material-symbols-outlined">settings</span>
-            Settings
+            <span className="material-symbols-outlined text-base text-[#00D2B4]">science</span>
+            <span>Visual AI Labs</span>
           </Link>
           <Link
-            href="#"
-            className="flex items-center gap-3 px-6 py-3 text-xs uppercase tracking-widest text-slate-500 hover:bg-slate-100 transition-all"
+            href="/practice"
+            className="flex items-center gap-3 px-4 py-2 text-xs font-mono font-semibold text-slate-600 hover:text-[#0F172A] hover:bg-slate-100 rounded-lg transition-all"
           >
-            <span className="material-symbols-outlined">help</span>
-            Support
+            <span className="material-symbols-outlined text-base text-[#00D2B4]">terminal</span>
+            <span>Practice Ground</span>
           </Link>
         </div>
       </aside>
 
-      <main className="min-h-0 flex-1 overflow-y-auto px-8 pb-16 pt-8 lg:ml-64">
-        <div className="mx-auto max-w-[1280px]">
-          <header className="mb-12">
-            <h1 className="text-[40px] font-semibold tracking-[-0.02em] text-indigo-900 mb-4">
+      <main className="min-h-0 flex-1 overflow-y-auto px-6 sm:px-10 pb-20 pt-10 lg:ml-64">
+        <div className="mx-auto max-w-6xl">
+          <header className="mb-10">
+            <span className="px-3 py-1 rounded-full bg-slate-200/70 text-slate-700 font-mono text-xs font-bold uppercase tracking-wider inline-block mb-3">
+              Explore Domain Modules
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#0F172A] mb-3">
               {pageTitle}
             </h1>
-            <p className="max-w-2xl text-[20px] leading-[1.7] text-slate-600">
+            <p className="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed font-sans font-normal">
               {pageDescription}
             </p>
           </header>
 
-          <div className="course-masonry-grid">
-            {masonryItems.map(({ ch, index, variant }) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {masonryItems.map(({ ch, index: _index, variant }) => {
               if (variant === "wide") {
                 return (
                   <Link
                     key={ch.slug}
-                    href={`${baseHref}?topic=${encodeURIComponent(ch.title)}`}
-                    className="course-masonry-item-wide relative flex cursor-pointer items-center justify-between overflow-hidden bg-indigo-700 p-8 group"
+                    href={`${cleanBaseHref}?topic=${encodeURIComponent(ch.title)}`}
+                    className="md:col-span-2 relative flex cursor-pointer items-center justify-between overflow-hidden rounded-3xl bg-[#0F172A] p-8 sm:p-10 text-white shadow-xl group border border-slate-800 hover:border-[#00D2B4]/40 transition-all"
                   >
-                    <div className="z-10 max-w-md text-white">
-                      <span className="mb-2 block text-[12px] font-semibold uppercase tracking-[0.05em] text-indigo-200">
-                        Deep Architecture
+                    <div className="z-10 max-w-md">
+                      <span className="mb-2 block text-xs font-mono font-bold uppercase tracking-wider text-[#00D2B4]">
+                        Core Domain Architecture
                       </span>
-                      <h3 className="text-[24px] font-medium leading-[1.4] mb-4">
+                      <h3 className="text-2xl sm:text-3xl font-extrabold leading-snug mb-3 text-white">
                         {ch.title}
                       </h3>
-                      <span className="inline-flex rounded-lg bg-white px-6 py-2 text-sm font-bold text-indigo-900">
-                        Begin Journey
+                      <p className="text-xs sm:text-sm text-slate-300 mb-6 line-clamp-2 leading-relaxed">
+                        {ch.description}
+                      </p>
+                      <span className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A] shadow-md group-hover:bg-[#00baa0] transition-colors">
+                        <span>Open Module Units</span>
+                        <span>→</span>
                       </span>
                     </div>
-                    <div className="absolute -bottom-12 -right-12 opacity-20 transition-transform group-hover:scale-110">
-                      <span className="material-symbols-outlined text-[200px]">
+                    <div className="absolute -bottom-8 -right-8 opacity-10 transition-transform group-hover:scale-110">
+                      <span className="material-symbols-outlined text-[200px] text-[#00D2B4]">
                         hub
                       </span>
                     </div>
@@ -151,94 +173,69 @@ export default function CourseCatalogClient({
                 );
               }
 
-              if (variant === "image") {
+              if (variant === "featured") {
                 return (
                   <Link
                     key={ch.slug}
-                    href={`${baseHref}?topic=${encodeURIComponent(ch.title)}`}
-                    className="course-masonry-item-tall relative cursor-pointer overflow-hidden group"
+                    href={`${cleanBaseHref}?topic=${encodeURIComponent(ch.title)}`}
+                    className="relative cursor-pointer overflow-hidden rounded-3xl bg-slate-900 p-8 text-white shadow-lg group border border-slate-800 hover:border-[#00D2B4]/40 transition-all flex flex-col justify-between"
                   >
-                    <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-900/80 to-transparent" />
-                    <img
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                      alt="Course cover"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkyzhsk5zJHkOnhkrKWlBjDap0MbBb2AtFXEJgChbujsDzInqlycmjjv8dZrofZwmcKIYC2mkE_za0_f9_DZik-_zSKgsT4Mx1c9YiqnLvpBG2KkCtP8j0YgSScygazRppCageJgTHoIz137JjEAumbUbdORzhjgIDr5xe8KSr9Q2h1EWMjU4cQPdUueoXdIMdURJ5IkOEHDaLxpUlCbgtgYlI0sg6Gjm310qIuDeEd-tFP_IQDi5-wpXUfdW4f8dxVY2MIT_BU8bF"
-                    />
-                    <div className="absolute bottom-0 left-0 z-20 p-8 text-white">
-                      <span className="material-symbols-outlined mb-4 text-4xl">
-                        visibility
+                    <div>
+                      <div className="w-12 h-12 rounded-2xl bg-[#00D2B4]/10 border border-[#00D2B4]/30 flex items-center justify-center mb-6 text-[#00D2B4]">
+                        <span className="material-symbols-outlined text-2xl">
+                          insights
+                        </span>
+                      </div>
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                        Featured Mastery
                       </span>
-                      <h3 className="text-[24px] font-medium leading-[1.4]">
+                      <h3 className="text-xl font-bold leading-snug text-white mb-2">
                         {ch.title}
                       </h3>
+                      <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                        {ch.description}
+                      </p>
+                    </div>
+                    <div className="mt-6 flex items-center gap-1.5 text-xs font-mono font-bold text-[#00D2B4] group-hover:translate-x-1 transition-transform">
+                      <span>Explore Lessons</span>
+                      <span>→</span>
                     </div>
                   </Link>
                 );
               }
 
-              const tall = variant === "tall";
               return (
                 <Link
                   key={ch.slug}
-                  href={`${baseHref}?topic=${encodeURIComponent(ch.title)}`}
-                  className={
-                    tall
-                      ? "course-masonry-item-tall group flex h-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden border border-slate-200 bg-white p-6 transition-all hover:border-indigo-300"
-                      : "group flex h-full min-w-0 cursor-pointer flex-col overflow-hidden border border-slate-200 bg-white p-6 transition-all hover:border-indigo-300"
-                  }
+                  href={`${cleanBaseHref}?topic=${encodeURIComponent(ch.title)}`}
+                  className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 transition-all hover:border-[#00D2B4] hover:shadow-md shadow-2xs"
                 >
-                  {tall ? (
-                    <div className="min-w-0 space-y-4">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 transition-transform group-hover:scale-110">
-                        <span className="material-symbols-outlined text-4xl text-indigo-800">
-                          psychology
-                        </span>
-                      </div>
-                      <h3 className="font-[var(--font-ui)] text-balance break-words text-[22px] font-medium leading-snug text-slate-900">
-                        {ch.title}
-                      </h3>
-                      <p className="font-[var(--font-ui)] text-sm leading-relaxed text-slate-600">
-                        {ch.description}
-                      </p>
-                    </div>
-                  ) : (
-                    <>
-                      <span className="material-symbols-outlined mb-4 block shrink-0 text-3xl text-indigo-800">
-                        translate
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 mb-5 group-hover:bg-[#00D2B4]/10 group-hover:text-[#0F766E] transition-colors">
+                      <span className="material-symbols-outlined text-xl">
+                        code_blocks
                       </span>
-                      <h3 className="mb-2 font-[var(--font-ui)] text-balance break-words text-[22px] font-medium leading-snug text-slate-900">
-                        {ch.title}
-                      </h3>
-                      <p className="min-w-0 font-[var(--font-ui)] text-sm leading-relaxed text-slate-600">
-                        {ch.description}
-                      </p>
-                    </>
-                  )}
+                    </div>
+                    <h3 className="text-lg font-bold text-[#0F172A] mb-2 leading-snug group-hover:text-[#0F766E] transition-colors">
+                      {ch.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                      {ch.description}
+                    </p>
+                  </div>
 
-                  {tall ? (
-                    <div className="mt-4 flex items-center font-[var(--font-ui)] text-sm font-semibold text-indigo-900">
-                      Explore Module
-                      <span className="material-symbols-outlined ml-2 text-sm">
-                        arrow_forward
-                      </span>
-                    </div>
-                  ) : null}
+                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-semibold text-slate-500 group-hover:text-[#0F172A]">
+                    <span>View Units</span>
+                    <span className="material-symbols-outlined text-sm text-[#00D2B4] transition-transform group-hover:translate-x-1">
+                      arrow_forward
+                    </span>
+                  </div>
                 </Link>
               );
             })}
           </div>
-
-          <div className="h-20" />
         </div>
       </main>
-
-      <button
-        type="button"
-        className="fixed bottom-8 right-8 flex h-14 w-14 items-center justify-center rounded-full bg-indigo-900 text-white shadow-lg transition-all hover:scale-105 hover:shadow-xl"
-        aria-label="Add"
-      >
-        <span className="material-symbols-outlined">add</span>
-      </button>
     </div>
   );
 }

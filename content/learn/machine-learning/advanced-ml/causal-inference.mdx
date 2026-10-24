@@ -1,0 +1,110 @@
+---
+title: "Causal Inference"
+description: "Correlation vs. causation, Structural Causal Models, Judea Pearl's do-calculus, d-separation, backdoor criterion, and propensity score matching."
+category: "advanced-ml"
+order: 7
+readingTime: "18 min read"
+tags: ["machine-learning", "causal-inference", "pearl", "do-calculus", "dag", "propensity-score"]
+---
+
+## Beyond Associational Machine Learning
+
+Standard machine learning models excel at predicting associations: $\mathbb{E}[Y \mid X = x]$. However, correlation does not imply causation. 
+
+If an algorithm observes that hospital patients who receive aggressive medication $T$ experience higher mortality rates $Y$, a standard predictive model might recommend withholding medication! In reality, sicker patients were preferentially administered the drug—a classic case of **confounding bias**.
+
+**Causal Inference** provides the mathematical tools to answer interventional questions ($\mathbb{E}[Y \mid \operatorname{do}(T = t)]$) and counterfactual questions (*"What would have happened if patient $i$ had not received the treatment?"*).
+
+---
+
+## 1. Pearl's Causal Hierarchy (The Ladder of Causation)
+
+Judea Pearl formalized causal reasoning into three distinct epistemological levels:
+
+| Level | Mathematical Operator | Typical Question | Examples |
+| :--- | :--- | :--- | :--- |
+| **1. Association** | $P(y \mid x)$ | *"What does observing $X$ tell me about $Y$?"* | Supervised learning, classification |
+| **2. Intervention** | $P(y \mid \operatorname{do}(x))$ | *"What will happen to $Y$ if I take action $X$?"* | Randomized Controlled Trials (A/B testing) |
+| **3. Counterfactuals**| $P(y_x \mid x', y')$ | *"What would $Y$ have been had I acted differently?"*| Root cause analysis, algorithmic fairness |
+
+---
+
+## 2. Structural Causal Models & Directed Acyclic Graphs (DAGs)
+
+A **Structural Causal Model (SCM)** consists of:
+- Endogenous (observed) variables $V$.
+- Exogenous (unobserved background noise) variables $U$.
+- Structural deterministic equations: $V_i = f_i(\operatorname{PA}_i, U_i)$, where $\operatorname{PA}_i$ are the causal parents of $V_i$.
+
+### Three Canonical Graphical Motifs
+
+```
+    Chain (Fork)                    Fork (Confounder)                 Collider
+    X ----> Z ----> Y                 X <---- Z ----> Y             X ----> Z <---- Y
+    (Mediation)                     (Z confounds X and Y)         (Conditioning on Z
+                                                                 CREATES spurious link!)
+```
+
+1. **Chain ($X \to Z \to Y$)**: $X$ and $Y$ are conditionally independent given $Z$: $(X \perp\!\!\!\perp Y \mid Z)$.
+2. **Fork ($X \leftarrow Z \to Y$)**: $Z$ is a common cause (confounder). Conditioning on $Z$ blocks the spurious correlation: $(X \perp\!\!\!\perp Y \mid Z)$.
+3. **Collider ($X \to Z \leftarrow Y$)**: $X$ and $Y$ are marginally independent $(X \perp\!\!\!\perp Y)$, but conditioning on $Z$ (or any descendant of $Z$) **activates an association** between $X$ and $Y$ (**Berkson's Paradox**).
+
+---
+
+## 3. Pearl's Do-Calculus & The Backdoor Criterion
+
+The interventional operator $\operatorname{do}(X = x)$ represents physically forcing variable $X$ to value $x$, effectively cutting all incoming arrows into $X$ in the causal DAG.
+
+### The Backdoor Criterion
+A set of variables $Z$ satisfies the backdoor criterion relative to ordered pair $(X, Y)$ if:
+1. No node in $Z$ is a descendant of $X$.
+2. $Z$ blocks every path between $X$ and $Y$ that contains an arrow into $X$ (every backdoor path).
+
+If $Z$ satisfies the backdoor criterion, the interventional distribution can be computed purely from observational data using the **Backdoor Adjustment Formula**:
+
+$$P(Y = y \mid \operatorname{do}(X = x)) = \sum_z P(Y = y \mid X = x, Z = z) P(Z = z)$$
+
+---
+
+## 4. Estimating Treatment Effects: Propensity Score Matching & Doubly Robust Estimation
+
+Consider binary treatment $T \in \{0, 1\}$, potential outcomes $Y(1)$ and $Y(0)$, and covariates $X$. The goal is to estimate the **Average Treatment Effect (ATE)**:
+
+$$\text{ATE} = \mathbb{E}[Y(1) - Y(0)]$$
+
+### Propensity Score $e(X)$
+Rosenbaum & Rubin (1983) defined the propensity score as the conditional probability of receiving treatment given observed covariates:
+$$e(x) = P(T = 1 \mid X = x)$$
+
+### Inverse Probability Weighting (IPW)
+Weights each observation by the inverse of its probability of receiving the treatment it actually received, creating a pseudo-population where treatment is independent of covariates:
+
+$$\hat{\text{ATE}}_{\text{IPW}} = \frac{1}{n} \sum_{i=1}^n \left[ \frac{T_i Y_i}{e(X_i)} - \frac{(1 - T_i) Y_i}{1 - e(X_i)} \right]$$
+
+### Doubly Robust Estimator
+Combines an outcome regression model $\mu(t, X) = \mathbb{E}[Y \mid T=t, X]$ and the propensity model $e(X)$. The estimator remains statistically unbiased if **either** the propensity model OR the outcome model is correctly specified!
+
+```python
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+# Synthetic observational study with confounding
+np.random.seed(42)
+n = 1000
+age = np.random.normal(50, 10, n)
+# Older patients are much more likely to receive treatment (Confounding!)
+prob_t = 1 / (1 + np.exp(-(0.1 * (age - 50))))
+treatment = np.random.binomial(1, prob_t)
+# True treatment effect is +5, age adds +0.5 per year
+y = 10 + 5 * treatment + 0.5 * age + np.random.normal(0, 1, n)
+
+# 1. Fit Propensity Model
+prop_model = LogisticRegression().fit(age[:, None], treatment)
+e_hat = np.clip(prop_model.predict_proba(age[:, None])[:, 1], 0.05, 0.95)
+
+# 2. IPW Estimator for ATE
+ate_ipw = np.mean((treatment * y) / e_hat - ((1 - treatment) * y) / (1 - e_hat))
+print(f"True Treatment Effect: 5.000")
+print(f"Naive Difference in Means: {y[treatment==1].mean() - y[treatment==0].mean():.3f}")
+print(f"Causal IPW Estimated ATE: {ate_ipw:.3f}")
+```

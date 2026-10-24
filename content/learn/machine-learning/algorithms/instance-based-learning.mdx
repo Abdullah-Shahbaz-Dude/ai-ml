@@ -1,0 +1,104 @@
+---
+title: "Instance-Based Learning"
+description: "k-Nearest Neighbors (k-NN), metric spaces, the curse of dimensionality, KD-Trees, Ball-Trees, and approximate nearest neighbor indexing."
+category: "algorithms"
+order: 6
+readingTime: "16 min read"
+tags: ["machine-learning", "knn", "nearest-neighbors", "kd-tree", "metric-learning", "curse-of-dimensionality"]
+---
+
+## The Lazy Learning Paradigm
+
+Unlike eager learners (e.g., neural networks or decision trees) that construct an explicit, generalized hypothesis function during training, **Instance-Based (Lazy) Learners** defer all generalization until query time. 
+
+The training phase consists entirely of storing the training instances in memory. When presented with a query point $x_q$, the algorithm retrieves the most similar stored exemplars according to a defined distance metric.
+
+---
+
+## 1. k-Nearest Neighbors (k-NN) Formulation
+
+Given training data $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^n$ with $x_i \in \mathbb{R}^d$ and a distance metric $D(x, z)$:
+
+Let $N_k(x)$ denote the set of $k$ training points nearest to query $x$:
+$$N_k(x) = \{ x_{(1)}, x_{(2)}, \dots, x_{(k)} \}$$
+
+### Classification Decision Rule
+Majority vote among neighbors:
+$$\hat{y}(x) = \arg\max_{c} \sum_{i \in N_k(x)} \mathbb{I}(y_i = c)$$
+
+Or distance-weighted vote (closer neighbors contribute higher weight):
+$$w_i = \frac{1}{D(x, x_i)^p}, \quad \hat{y}(x) = \arg\max_{c} \sum_{i \in N_k(x)} w_i \mathbb{I}(y_i = c)$$
+
+### Regression Decision Rule
+$$\hat{y}(x) = \frac{\sum_{i \in N_k(x)} w_i y_i}{\sum_{i \in N_k(x)} w_i}$$
+
+---
+
+## 2. Distance Metrics
+
+The choice of metric defines what "similarity" means geometrically:
+
+1. **Minkowski Distance ($L_p$ norm)**:
+   $$D(x, z) = \left( \sum_{j=1}^d |x_j - z_j|^p \right)^{1/p}$$
+   - $p = 1$: **Manhattan Distance ($L_1$)** — grid-like movement.
+   - $p = 2$: **Euclidean Distance ($L_2$)** — straight-line metric.
+   - $p \to \infty$: **Chebyshev Distance ($L_\infty$)** — maximum coordinate difference.
+2. **Cosine Distance**:
+   $$D_{\text{cos}}(x, z) = 1 - \frac{x^T z}{\|x\|_2 \|z\|_2}$$
+   Measures angular orientation, invariant to vector magnitude (ideal for text embeddings and high-dimensional sparse bags-of-words).
+3. **Mahalanobis Distance**: Accounts for correlations between features via covariance matrix $\Sigma$:
+   $$D_{\text{Mahal}}(x, z) = \sqrt{(x - z)^T \Sigma^{-1} (x - z)}$$
+
+---
+
+## 3. The Curse of Dimensionality
+
+As the dimensionality $d \to \infty$, severe geometric phenomena emerge that degrade instance-based methods:
+
+1. **Exponential Volume Growth**: To capture a fixed fraction $r$ of the data distribution in a unit hypercube, the edge length of the neighborhood must be $s = r^{1/d}$. For $d = 100$ and $r = 0.01$, $s = 0.01^{0.01} \approx 0.955$. Neighborhoods cease to be "local"—they span the entire feature space!
+2. **Distance Concentration Phenomenon**: The ratio between the distance to the nearest neighbor and the distance to the farthest neighbor approaches 1:
+   $$\lim_{d \to \infty} \frac{D_{\max} - D_{\min}}{D_{\min}} \to 0$$
+   All pairs of points become equidistant, rendering Euclidean distances meaningless.
+
+---
+
+## 4. Accelerating Nearest Neighbor Queries: Trees & ANN
+
+A naive brute-force search over $n$ instances in $d$ dimensions requires $\mathcal{O}(n \cdot d)$ time per query—prohibitive for real-time applications where $n \sim 10^7$.
+
+```
+           KD-Tree Split                           Ball-Tree Split
+         [Split on X=5]                                ( O1 )
+            /       \                                  /    \
+       X <= 5       X > 5                           (B1)    (B2)
+       /    \       /   \                         R1   R2  R3   R4
+     Y<=3  Y>3    Y<=7  Y>7
+```
+
+### Exact Indexing Structures
+- **KD-Tree**: Recursively partitions space along axis-aligned hyperplanes, cycling through coordinates $x_1, x_2, \dots, x_d$. Excellent query time $\mathcal{O}(\log n)$ for low dimensions ($d < 20$). As $d$ grows, performance degrades to linear scan.
+- **Ball-Tree**: Recursively partitions data into nested metric hyperspheres (balls). Better handling of higher dimensions than KD-trees.
+
+### Approximate Nearest Neighbor (ANN) for High-Dimensions
+For dense embeddings ($d = 768$ to $1536$), exact search is replaced with ANN structures offering sub-millisecond retrieval with $>98\%$ recall:
+- **HNSW (Hierarchical Navigable Small World)**: Multi-layer proximity graph with logarithmic routing.
+- **FAISS / ScaNN**: Vector quantization (Product Quantization / PQ) and inverted file indexing.
+
+```python
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+
+data = load_iris()
+X_train, X_test, y_train, y_test = train_test_split(data.data, data.target, test_size=0.3, random_state=42)
+
+# StandardScaler is mandatory before k-NN to prevent large-magnitude features from dominating
+knn_pipeline = make_pipeline(
+    StandardScaler(),
+    KNeighborsClassifier(n_neighbors=5, weights='distance', algorithm='kd_tree')
+)
+knn_pipeline.fit(X_train, y_train)
+print(f"Accuracy with KD-Tree: {knn_pipeline.score(X_test, y_test):.4f}")
+```

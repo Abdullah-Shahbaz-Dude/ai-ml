@@ -1,0 +1,114 @@
+---
+title: "Meta-Learning"
+description: "Learning to learn, episodic training, Few-Shot classification, Model-Agnostic Meta-Learning (MAML), and Metric-Based Prototypical Networks."
+category: "advanced-ml"
+order: 3
+readingTime: "18 min read"
+tags: ["machine-learning", "meta-learning", "maml", "few-shot", "prototypical-networks", "omniglot"]
+---
+
+## Learning to Learn
+
+Standard machine learning trains a model to solve a specific fixed task using thousands of labeled examples. Humans, in contrast, acquire new concepts from one or two demonstrations because they leverage prior meta-experience.
+
+**Meta-Learning** trains models across a distribution of tasks $p(\mathcal{T})$. The objective is not to master any individual task, but to learn an internal representation or optimization trajectory that enables rapid adaptation to novel tasks using only a handful of examples (**Few-Shot Learning**).
+
+---
+
+## 1. Episodic Formulation: N-way, K-shot
+
+In meta-learning, the traditional dataset of instances is replaced by a distribution of tasks:
+
+$$\mathcal{D}_{\text{meta-train}} = \{ \mathcal{T}_i \}_{i=1}^M \sim p(\mathcal{T})$$
+
+Each task $\mathcal{T}_i$ is structured into:
+- **Support Set $\mathcal{S}_i$**: Used for task-specific adaptation (analogous to the task's training set).
+- **Query Set $\mathcal{Q}_i$**: Used for meta-loss evaluation and meta-gradient updates (analogous to the task's test set).
+
+### The N-way, K-shot Protocol
+- **$N$-way**: Each task contains $N$ distinct classes.
+- **$K$-shot**: The support set contains exactly $K$ labeled examples per class ($|\mathcal{S}_i| = N \times K$).
+- E.g., a "5-way, 1-shot" task tests whether a model can accurately categorize query images across 5 unseen animal species after seeing only a single image of each species!
+
+---
+
+## 2. Model-Agnostic Meta-Learning (MAML)
+
+Introduced by Chelsea Finn et al. (2017), **MAML** optimizes for an initial parameter initialization $\theta$ that can adapt to any new task $\mathcal{T}_i$ in just one (or a few) gradient steps.
+
+```
+                  theta (Meta-Initialization)
+                 /     \
+    Adapt Task 1/       \ Adapt Task 2
+               v         v
+             theta'_1   theta'_2
+             
+   Meta-Gradient = \nabla_theta [ L_Q1(theta'_1) + L_Q2(theta'_2) ]
+```
+
+### The Two-Loop Optimization Architecture
+
+#### Inner Loop (Task Adaptation on Support Set $\mathcal{S}_i$)
+For task $\mathcal{T}_i$, initialize at meta-parameters $\theta$ and compute one gradient step using the support loss:
+
+$$\theta_i' = \theta - \alpha \nabla_\theta \mathcal{L}_{\mathcal{S}_i}(f_\theta)$$
+
+Where $\alpha$ is the inner learning rate.
+
+#### Outer Loop (Meta-Update on Query Set $\mathcal{Q}_i$)
+Evaluate the adapted parameters $\theta_i'$ on the task's query set $\mathcal{Q}_i$. The meta-objective sums the loss of the adapted models across all sampled tasks in the batch:
+
+$$\min_\theta \sum_{\mathcal{T}_i \sim p(\mathcal{T})} \mathcal{L}_{\mathcal{Q}_i}(f_{\theta_i'})$$
+
+We update the meta-parameters $\theta$ using meta-learning rate $\beta$:
+
+$$\theta \leftarrow \theta - \beta \nabla_\theta \sum_{\mathcal{T}_i} \mathcal{L}_{\mathcal{Q}_i}(f_{\theta_i'})$$
+
+Notice that computing $\nabla_\theta \mathcal{L}_{\mathcal{Q}_i}(f_{\theta_i'})$ requires backpropagating through the gradient update itself (computing **Hessian-vector products** $\nabla_\theta^2$). First-order MAML (FOMAML) drops second-order derivatives to save compute with minimal performance loss.
+
+---
+
+## 3. Metric-Based Approaches: Prototypical Networks
+
+Snell et al. (2017) proposed **Prototypical Networks**, which map inputs into a metric embedding space $\mathbb{R}^D$ via an encoder $f_\phi$.
+
+### Computing Class Prototypes
+For each class $c \in \{1, \dots, N\}$, the prototype $c_k$ is the mean vector of its support set examples:
+
+$$c_k = \frac{1}{|S_k|} \sum_{(x_i, y_i) \in S_k} f_\phi(x_i)$$
+
+### Softmax Query Classification
+Given a query sample $x_q$, the model computes distances to all prototypes using squared Euclidean distance:
+
+$$P(y = k \mid x_q) = \frac{\exp\big( -d(f_\phi(x_q), c_k) \big)}{\sum_{k'=1}^N \exp\big( -d(f_\phi(x_q), c_{k'}) \big)}$$
+
+The entire network $f_\phi$ is trained end-to-end minimizing negative log-probability on queries across thousands of episodic tasks.
+
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class PrototypicalNet(nn.Module):
+    def __init__(self, encoder):
+        super().__init__()
+        self.encoder = encoder
+
+    def forward(self, support, support_labels, query, n_way):
+        # support: (N*K, D_in), query: (Q, D_in)
+        z_support = self.encoder(support)  # (N*K, D)
+        z_query = self.encoder(query)      # (Q, D)
+        
+        # Calculate prototype for each class
+        prototypes = torch.stack([
+            z_support[support_labels == c].mean(dim=0)
+            for c in range(n_way)
+        ])  # (N_way, D)
+        
+        # Compute pairwise Euclidean distance: ||z_q - c_k||^2
+        # (Q, 1, D) - (1, N_way, D) -> (Q, N_way)
+        dists = torch.cdist(z_query, prototypes, p=2.0) ** 2
+        
+        # Return log probabilities
+        return -dists
+```

@@ -1,0 +1,110 @@
+---
+title: "Automated Machine Learning"
+description: "AutoML systems, Combined Algorithm Selection and Hyperparameter optimization (CASH), Bayesian Optimization with TPE, and Neural Architecture Search (NAS)."
+category: "advanced-ml"
+order: 1
+readingTime: "17 min read"
+tags: ["machine-learning", "automl", "bayesian-optimization", "nas", "optuna", "hyperparameter-tuning"]
+---
+
+## Automating the ML Lifecycle
+
+Developing a production-grade machine learning model requires traversing an enormous combinatorial search space: feature preprocessing, encoder selections, algorithm choice, and continuous hyperparameter configurations.
+
+**Automated Machine Learning (AutoML)** formalizes this end-to-end engineering pipeline as a mathematical optimization problem, removing manual trial-and-error while discovering non-intuitive configurations that beat human-tuned baselines.
+
+---
+
+## 1. The CASH Problem Formulation
+
+The **Combined Algorithm Selection and Hyperparameter optimization (CASH)** problem (Thornton et al., 2013) is formulated as:
+
+Given a set of learning algorithms $\mathcal{A} = \{A^{(1)}, \dots, A^{(K)}\}$ with respective hyperparameter spaces $\Lambda^{(1)}, \dots, \Lambda^{(K)}$, and a dataset split into train $\mathcal{D}_{\text{train}}$ and validation $\mathcal{D}_{\text{val}}$:
+
+$$A^*, \lambda^* = \arg\min_{A^{(j)} \in \mathcal{A}, \lambda \in \Lambda^{(j)}} \mathcal{L}\left(A^{(j)}_\lambda, \mathcal{D}_{\text{train}}, \mathcal{D}_{\text{val}}\right)$$
+
+Where $\mathcal{L}(A_\lambda, \mathcal{D}_{\text{train}}, \mathcal{D}_{\text{val}})$ denotes the loss of algorithm $A$ instantiated with hyperparameters $\lambda$, trained on $\mathcal{D}_{\text{train}}$, and evaluated on $\mathcal{D}_{\text{val}}$.
+
+---
+
+## 2. Bayesian Optimization & Acquisition Functions
+
+Grid search scales exponentially $\mathcal{O}(S^d)$ with dimension $d$ (curse of dimensionality), while Random Search fails to exploit past evaluations.
+
+**Bayesian Optimization** treats the validation loss as an unknown black-box function $f(\lambda)$ and constructs a probabilistic surrogate model (typically a Gaussian Process or Tree-structured Parzen Estimator) to quantify both prediction and epistemic uncertainty.
+
+```
+Surrogate Mean +/- 2 Std Dev
+           ^ Loss
+           |     ,-.                 .---.
+           |    /   \   Confidence  /     \
+           |   *     *  Interval   *       * (Observed points)
+           |------------------------------------> Hyperparameter lambda
+Acquisition:    ^ Peak Acquisition = Max Expected Improvement!
+```
+
+### Tree-structured Parzen Estimators (TPE)
+Used by frameworks like **Optuna** and **Hyperopt**, TPE replaces the Gaussian Process $p(y \mid \lambda)$ by modeling two conditional densities via Bayes' Rule:
+
+$$p(\lambda \mid y) = \begin{cases} \ell(\lambda) & \text{if } y < y^* \\ g(\lambda) & \text{if } y \ge y^* \end{cases}$$
+
+Where $y^*$ is a quantile threshold of historical performance. 
+- $\ell(\lambda)$ is the density of hyperparameters that yielded top performances.
+- $g(\lambda)$ is the density of hyperparameters that yielded sub-par outcomes.
+
+The **Expected Improvement (EI)** simplifies to:
+$$\text{EI}_{y^*}(\lambda) \propto \frac{\ell(\lambda)}{g(\lambda)}$$
+To maximize expected improvement, the optimizer simply samples from configurations that have high probability under $\ell(\lambda)$ and low probability under $g(\lambda)$!
+
+---
+
+## 3. Early Stopping & Multi-Fidelity Optimization: Successive Halving & Hyperband
+
+Evaluating every candidate hyperparameter set to complete convergence is extremely wasteful. **Multi-Fidelity** methods allocate resources proportionally to early promise.
+
+### Successive Halving
+1. Start with $N$ hyperparameter configurations.
+2. Train all configurations for a small budget $R$ (e.g., 2 epochs).
+3. Evaluate validation loss; keep only the top $1/\eta$ fraction (typically $\eta = 3$).
+4. Multiply resource allocation by $\eta$ (e.g., 6 epochs) and continue training the survivors.
+5. Repeat until a single champion model remains.
+
+### Hyperband (Li et al., 2017)
+Hyperband wraps Successive Halving inside an outer loop that balances exploration (many configurations, low resource) and exploitation (few configurations, high resource), resolving the "exploration vs. allocation" dilemma.
+
+---
+
+## 4. Practical Implementation with Optuna
+
+```python
+import optuna
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import cross_val_score
+from lightgbm import LGBMClassifier
+
+X, y = load_breast_cancer(return_X_y=True)
+
+def objective(trial):
+    # Suggest hyperparameters dynamically
+    params = {
+        'n_estimators': trial.suggest_int('n_estimators', 50, 400),
+        'learning_rate': trial.suggest_float('learning_rate', 0.01, 0.3, log=True),
+        'num_leaves': trial.suggest_int('num_leaves', 15, 127),
+        'subsample': trial.suggest_float('subsample', 0.5, 1.0),
+        'colsample_bytree': trial.suggest_float('colsample_bytree', 0.4, 1.0),
+        'reg_alpha': trial.suggest_float('reg_alpha', 1e-8, 10.0, log=True),
+        'reg_lambda': trial.suggest_float('reg_lambda', 1e-8, 10.0, log=True),
+        'random_state': 42,
+        'verbose': -1
+    }
+    
+    clf = LGBMClassifier(**params)
+    score = cross_val_score(clf, X, y, cv=5, scoring='roc_auc').mean()
+    return score
+
+study = optuna.create_study(direction="maximize", sampler=optuna.samplers.TPESampler(seed=42))
+study.optimize(objective, n_trials=50, timeout=300)
+
+print(f"Optimal AUROC: {study.best_value:.4f}")
+print("Best Configuration:", study.best_params)
+```

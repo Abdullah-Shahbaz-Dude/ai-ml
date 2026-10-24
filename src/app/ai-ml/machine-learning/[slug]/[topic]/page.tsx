@@ -30,7 +30,15 @@ export default async function Page(props: { params: Promise<Params> }) {
     notFound();
   }
 
-  const mdxPath = path.join(
+  const categoryMdxPath = path.join(
+    process.cwd(),
+    "content",
+    "learn",
+    "machine-learning",
+    slug,
+    `${topic}.mdx`,
+  );
+  const flatMdxPath = path.join(
     process.cwd(),
     "content",
     "learn",
@@ -59,23 +67,27 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   let raw = "";
   try {
-    raw = await fs.readFile(mdxPath, "utf8");
+    raw = await fs.readFile(categoryMdxPath, "utf8");
   } catch {
-    const missingMarkdown = `## Content coming soon\n\nCreate this file to publish the lesson:\n\n\`\`\`\n${mdxPath}\n\`\`\``;
-    return (
-      <LessonPageLayout
-        sectionLabel="Machine Learning"
-        sectionSlug="machine-learning"
-        categorySlug={slug}
-        topicsInCategory={topicsInCategory}
-        currentTopicSlug={topic}
-        meta={meta}
-        markdown={missingMarkdown}
-        video={video}
-      >
-        <LessonMarkdown markdown={missingMarkdown} headingId={headingId} />
-      </LessonPageLayout>
-    );
+    try {
+      raw = await fs.readFile(flatMdxPath, "utf8");
+    } catch {
+      const missingMarkdown = `## Content coming soon\n\nCreate this file to publish the lesson:\n\n\`\`\`\n${categoryMdxPath}\n\`\`\``;
+      return (
+        <LessonPageLayout
+          sectionLabel="Machine Learning"
+          sectionSlug="machine-learning"
+          categorySlug={slug}
+          topicsInCategory={topicsInCategory}
+          currentTopicSlug={topic}
+          meta={meta}
+          markdown={missingMarkdown}
+          video={video}
+        >
+          <LessonMarkdown markdown={missingMarkdown} headingId={headingId} />
+        </LessonPageLayout>
+      );
+    }
   }
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");

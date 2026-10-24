@@ -21,7 +21,7 @@ const ALL_TRACKS: CurriculumTrack[] = [
     title: "Python Architecture & Computational Bedrock",
     scope: "32 UNITS · 18 HOURS · IN-BROWSER PYODIDE",
     desc: "Master Python from first principles. Inspect CPython memory layouts, PyObject pointer arrays, reference counting, memory-efficient generators, and asynchronous concurrency.",
-    href: "/python",
+    href: "/ai-ml/python",
     highlights: [
       "PyObject memory allocation & reference counting garbage collection",
       "Dunder protocols (__iter__, __next__, __getitem__, __call__)",

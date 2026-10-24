@@ -1,0 +1,120 @@
+---
+title: "Tree-Based Algorithms"
+description: "Classification and Regression Trees (CART), impurity metrics (Gini, Entropy, Variance), recursive binary splitting, pruning, and Random Forests."
+category: "algorithms"
+order: 2
+readingTime: "17 min read"
+tags: ["machine-learning", "decision-trees", "cart", "random-forest", "gini-impurity", "pruning"]
+---
+
+## Non-Parametric Partitioning: Decision Trees
+
+Decision trees partition feature space into a hierarchy of axis-aligned hyper-rectangles and assign a constant prediction to each leaf. 
+
+Unlike linear models, trees:
+- Naturally handle arbitrary non-linearities and high-order interactions.
+- Are completely invariant to monotonic transformations of continuous features.
+- Naturally handle mixed continuous and categorical data.
+- Are highly interpretable when depth is moderate.
+
+---
+
+## 1. The CART Splitting Algorithm
+
+The Classification and Regression Tree (CART) algorithm builds binary trees recursively using a top-down greedy search. At any node $m$ containing a subset of data $\mathcal{D}_m$:
+
+We seek the optimal feature $j$ and split threshold $s$ that partitions $\mathcal{D}_m$ into:
+$$\mathcal{D}_L(j, s) = \{ (x, y) \in \mathcal{D}_m \mid x_j \le s \}, \quad \mathcal{D}_R(j, s) = \{ (x, y) \in \mathcal{D}_m \mid x_j > s \}$$
+
+The objective is to maximize the **Impurity Reduction (Gain)**:
+
+$$\Delta I(j, s) = I(\mathcal{D}_m) - \left( \frac{|\mathcal{D}_L|}{|\mathcal{D}_m|} I(\mathcal{D}_L) + \frac{|\mathcal{D}_R|}{|\mathcal{D}_m|} I(\mathcal{D}_R) \right)$$
+
+---
+
+## 2. Impurity Measures
+
+Let $p_k$ be the empirical proportion of class $k \in \{1, \dots, K\}$ at node $m$:
+$$p_k = \frac{1}{|\mathcal{D}_m|} \sum_{i \in \mathcal{D}_m} \mathbb{I}(y_i = k)$$
+
+### Gini Impurity (CART Default)
+Measures the probability of misclassifying a randomly chosen element if it were labeled according to the class distribution at that node:
+
+$$I_{\text{Gini}}(m) = 1 - \sum_{k=1}^K p_k^2 = \sum_{k=1}^K p_k (1 - p_k)$$
+
+- Completely pure node ($p_k = 1$ for some $k$): $I_{\text{Gini}} = 0$.
+- Maximum impurity (uniform distribution over $K$ classes): $I_{\text{Gini}} = 1 - \frac{1}{K}$.
+
+### Shannon Entropy (Information Gain - ID3 / C4.5)
+Measures the information-theoretic entropy in nats or bits:
+
+$$I_{\text{Entropy}}(m) = -\sum_{k=1}^K p_k \log_2 (p_k)$$
+
+### Regression: Variance Impurity
+For continuous targets, the impurity is the sample variance (Mean Squared Error from the node mean $\bar{y}_m$):
+
+$$I_{\text{Reg}}(m) = \frac{1}{|\mathcal{D}_m|} \sum_{i \in \mathcal{D}_m} (y_i - \bar{y}_m)^2$$
+
+Prediction for a test point ending at leaf $m$ is simply the mean $\hat{y} = \bar{y}_m$.
+
+---
+
+## 3. Pruning & Regularization
+
+Unconstrained decision trees will continue splitting until every leaf has zero impurity, leading to severe overfitting (infinite variance).
+
+### Hyperparameter Constraints
+- `max_depth`: Enforces maximum distance from root to leaf.
+- `min_samples_split`: Minimum samples required to attempt a split.
+- `min_samples_leaf`: Minimum samples allowed in any terminal leaf.
+- `max_leaf_nodes`: Best-first expansion stopping at $N$ leaves.
+
+### Cost-Complexity Pruning (Minimal Cost-Complexity)
+CART defines the penalized cost criterion for a subtree $T \subseteq T_0$:
+
+$$R_\alpha(T) = R(T) + \alpha |T|$$
+
+Where:
+- $R(T)$ is the total training error across all leaves of $T$.
+- $|T|$ is the number of terminal leaves in $T$.
+- $\alpha \ge 0$ is the complexity tuning parameter (chosen via cross-validation).
+
+---
+
+## 4. Random Forests: Bagging + Feature Subspacing
+
+A single deep tree has low bias but extreme variance. **Random Forests** (Breiman, 2001) tame this variance using two layers of randomization:
+
+1. **Bootstrap Aggregation (Bagging)**: Each of the $B$ trees is trained on an independently sampled bootstrap dataset $\mathcal{D}_b^*$ of size $n$ drawn with replacement from the original $n$ training instances. (Approximately $63.2\%$ of unique samples are in each bootstrap; the remaining $36.8\%$ form the **Out-Of-Bag (OOB)** evaluation set).
+2. **Feature Subspacing (Random Subspace Method)**: At every split in every tree, the algorithm considers only a random subset of $m$ features:
+   - Classification: $m \approx \sqrt{d}$
+   - Regression: $m \approx \frac{d}{3}$
+
+### Why Feature Subspacing Reduces Variance
+If $B$ identical estimators have pairwise correlation $\rho$ and individual variance $\sigma^2$, the variance of their average is:
+
+$$\operatorname{Var}\left(\frac{1}{B} \sum_{b=1}^B \hat{f}_b\right) = \rho \sigma^2 + \frac{1 - \rho}{B} \sigma^2$$
+
+As $B \to \infty$, the second term vanishes, but the first term $\rho \sigma^2$ remains! Feature subspacing forces trees to choose different split variables, drastically reducing $\rho$ and driving total ensemble variance down.
+
+```python
+import numpy as np
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+
+X, y = make_classification(n_samples=2000, n_features=20, n_informative=10, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+rf = RandomForestClassifier(
+    n_estimators=200,
+    max_features="sqrt",
+    oob_score=True,
+    n_jobs=-1,
+    random_state=42
+)
+rf.fit(X_train, y_train)
+
+print(f"OOB Accuracy Score: {rf.oob_score_:.4f}")
+print(f"Test Accuracy Score: {rf.score(X_test, y_test):.4f}")
+```

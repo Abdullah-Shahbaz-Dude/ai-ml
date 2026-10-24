@@ -1,0 +1,115 @@
+---
+title: "Clustering Algorithms"
+description: "Partition-based, density-based, and hierarchical clustering: K-Means++, DBSCAN density reachability, Agglomerative clustering, and Silhouette analysis."
+category: "algorithms"
+order: 7
+readingTime: "18 min read"
+tags: ["machine-learning", "clustering", "kmeans", "dbscan", "hierarchical", "unsupervised"]
+---
+
+## Unsupervised Partitioning & Geometry Discovery
+
+Clustering algorithms group unlabelled data points such that objects within the same cluster exhibit high mutual similarity, while objects in differing clusters exhibit high dissimilarity.
+
+Clustering is foundational to customer segmentation, gene co-expression discovery, anomaly detection, and vector quantization in search retrieval.
+
+---
+
+## 1. K-Means & K-Means++ Initialization
+
+Given $n$ observations $\{x_1, \dots, x_n\} \subset \mathbb{R}^d$, K-Means partitions the data into $K$ disjoint sets $S = \{S_1, \dots, S_K\}$ to minimize the **Within-Cluster Sum of Squares (WCSS)** or **Inertia**:
+
+$$J(S, \mu) = \sum_{k=1}^K \sum_{x \in S_k} \|x - \mu_k\|_2^2$$
+
+Where $\mu_k = \frac{1}{|S_k|} \sum_{x \in S_k} x$ is the centroid of cluster $S_k$.
+
+### Lloyd's Algorithm
+1. **Assignment Step**: Assign each observation to its closest centroid:
+   $$S_k^{(t)} = \left\{ x_p : \|x_p - \mu_k^{(t)}\|^2 \le \|x_p - \mu_j^{(t)}\|^2, \forall j \right\}$$
+2. **Update Step**: Recompute centroids:
+   $$\mu_k^{(t+1)} = \frac{1}{|S_k^{(t)}|} \sum_{x \in S_k^{(t)}} x$$
+
+### K-Means++ Initialization (Arthur & Vassilvitskii, 2007)
+Standard random centroid selection frequently gets trapped in poor local minima. **K-Means++** guarantees an expected approximation ratio $\mathcal{O}(\log K)$:
+1. Choose the first center $\mu_1$ uniformly at random from the data.
+2. For each point $x$, compute $D(x)$, the shortest distance to any already chosen center.
+3. Choose the next center with probability proportional to $D(x)^2$:
+   $$P(x) = \frac{D(x)^2}{\sum_{x'} D(x')^2}$$
+4. Repeat until $K$ centers have been selected.
+
+---
+
+## 2. DBSCAN: Density-Based Spatial Clustering
+
+K-Means fails completely when clusters have non-spherical shapes, varying densities, or background noise. **DBSCAN (Density-Based Spatial Clustering of Applications with Noise)** defines clusters as contiguous high-density regions separated by low-density zones.
+
+### Core Parameters
+- $\epsilon$ (eps): Radius of the neighborhood around any point.
+- $\text{MinPts}$: Minimum number of points within radius $\epsilon$ to form a dense region.
+
+### Point Classifications
+For any point $p \in \mathcal{D}$ with $\epsilon$-neighborhood $N_\epsilon(p) = \{q \in \mathcal{D} \mid \|p - q\| \le \epsilon\}$:
+1. **Core Point**: $|N_\epsilon(p)| \ge \text{MinPts}$.
+2. **Border Point**: $|N_\epsilon(p)| < \text{MinPts}$, but $p \in N_\epsilon(q)$ for some core point $q$.
+3. **Noise / Anomaly**: Neither core nor border point.
+
+```
+       *   * (Core)
+     *  Core --(eps)--> Border
+       *   *
+                             * (Noise Point)
+```
+
+### Density Reachability & Connectivity
+- $p$ is **directly density-reachable** from $q$ if $q$ is a core point and $p \in N_\epsilon(q)$.
+- $p$ is **density-reachable** from $q$ if there is a chain $p_1, \dots, p_m$ where $p_1 = q, p_m = p$ and each step is directly density-reachable.
+- A **Cluster** is a maximal set of density-connected points. DBSCAN automatically discovers the number of clusters and labels outliers as $-1$.
+
+---
+
+## 3. Hierarchical Agglomerative Clustering
+
+Hierarchical clustering constructs a tree of clusters (a **dendrogram**) without pre-specifying $K$.
+
+In **Agglomerative (bottom-up)** clustering, every point begins as its own singleton cluster. At each step, the two closest clusters are iteratively merged according to a **linkage criterion**:
+
+| Linkage | Formula $D(A, B)$ | Behavior |
+| :--- | :--- | :--- |
+| **Single** | $\min \{ d(x, y) : x \in A, y \in B \}$ | Can follow arbitrary shapes, but prone to "chaining" artifacts |
+| **Complete** | $\max \{ d(x, y) : x \in A, y \in B \}$ | Compact, equal-diameter spherical clusters |
+| **Average (UPGMA)** | $\frac{1}{\|A\| \|B\|} \sum_{x \in A} \sum_{y \in B} d(x, y)$ | Balanced compromise |
+| **Ward's Method** | Minimizes total within-cluster variance increase | Produces tightly clustered, balanced partitions (similar to K-Means) |
+
+---
+
+## 4. Cluster Quality & Validation Metrics
+
+Without ground truth labels, cluster validity is assessed via intrinsic geometry:
+
+### The Silhouette Coefficient
+For observation $i$:
+- $a(i)$: Mean intra-cluster distance to all other points in the same cluster.
+- $b(i)$: Mean distance to the points in the nearest neighboring cluster.
+
+$$s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))}, \quad s(i) \in [-1, +1]$$
+
+- $+1$: Deeply nested within the correct cluster, far from neighbors.
+- $0$: Sitting on the decision boundary.
+- $-1$: Misclassified into the wrong cluster.
+
+```python
+from sklearn.cluster import DBSCAN, KMeans
+from sklearn.datasets import make_circles
+from sklearn.metrics import silhouette_score
+
+X, _ = make_circles(n_samples=600, factor=0.5, noise=0.05, random_state=42)
+
+# K-Means fails on concentric circles
+km = KMeans(n_clusters=2, n_init='auto', random_state=42).fit(X)
+
+# DBSCAN discovers arbitrary concentric topology effortlessly
+db = DBSCAN(eps=0.15, min_samples=5).fit(X)
+
+print(f"K-Means Unique Clusters: {set(km.labels_)}")
+print(f"DBSCAN Unique Clusters: {set(db.labels_)}")
+```

@@ -1,0 +1,121 @@
+---
+title: "Support Vector Machines"
+description: "Max-margin hyperplanes, hard and soft margins, primal-dual Lagrangian formulation, KKT conditions, and Mercer kernel tricks."
+category: "algorithms"
+order: 4
+readingTime: "18 min read"
+tags: ["machine-learning", "svm", "kernels", "convex-optimization", "lagrangian", "rbf"]
+---
+
+## The Philosophy of Maximum Margin
+
+Support Vector Machines (SVMs), formalized by Vladimir Vapnik, are founded on the principle of **Structural Risk Minimization**. 
+
+Instead of minimizing training error alone, an SVM maximizes the geometric margin—the shortest Euclidean distance from the decision boundary to the closest training data points (the *Support Vectors*). Maximizing the margin provably minimizes the upper bound on generalization error.
+
+---
+
+## 1. Hard-Margin SVM (Linearly Separable Case)
+
+Consider training samples $(x_1, y_1), \dots, (x_n, y_n)$ with $x_i \in \mathbb{R}^d$ and binary labels $y_i \in \{-1, +1\}$.
+
+A separating hyperplane is parameterized by normal vector $w \in \mathbb{R}^d$ and intercept $b \in \mathbb{R}$:
+$$w^T x + b = 0$$
+
+The geometric margin $\gamma$ is given by:
+$$\gamma = \min_{i} \frac{y_i (w^T x_i + b)}{\|w\|_2}$$
+
+By scaling $(w, b)$ such that the closest support vectors satisfy $|w^T x_i + b| = 1$, the margin becomes:
+$$\text{Margin} = \frac{2}{\|w\|_2}$$
+
+Maximizing $\frac{2}{\|w\|_2}$ is equivalent to minimizing $\frac{1}{2}\|w\|_2^2$.
+
+### Primal Convex Optimization Problem
+$$\min_{w, b} \frac{1}{2} \|w\|_2^2 \quad \text{subject to } y_i (w^T x_i + b) \ge 1, \quad \forall i=1, \dots, n$$
+
+This is a strictly convex Quadratic Program (QP) with linear constraints, guaranteeing a unique global minimum without local optima.
+
+---
+
+## 2. Soft-Margin SVM (Non-Separable Case)
+
+Real-world datasets contain overlapping classes and outliers. Cortes and Vapnik (1995) introduced slack variables $\xi_i \ge 0$ to permit controlled violations:
+
+$$\min_{w, b, \xi} \frac{1}{2} \|w\|_2^2 + C \sum_{i=1}^n \xi_i$$
+$$\text{subject to } y_i (w^T x_i + b) \ge 1 - \xi_i \quad \text{and} \quad \xi_i \ge 0$$
+
+Where $C > 0$ is the regularization hyperparameter:
+- **Large $C$**: Heavy penalty on slack; narrow margin, risks overfitting.
+- **Small $C$**: Tolerant of violations; wider margin, risks underfitting.
+
+### Connection to Hinge Loss
+The soft-margin objective can be rewritten directly as unconstrained Empirical Risk Minimization with **Hinge Loss**:
+
+$$\min_{w, b} \sum_{i=1}^n \max\big(0, 1 - y_i(w^T x_i + b)\big) + \frac{1}{2C} \|w\|_2^2$$
+
+---
+
+## 3. Primal to Dual Formulation via Lagrange Multipliers
+
+Formulate the Lagrangian with multipliers $\alpha_i \ge 0$ and $r_i \ge 0$:
+
+$$\mathcal{L}(w, b, \xi, \alpha, r) = \frac{1}{2}\|w\|_2^2 + C\sum_{i=1}^n \xi_i - \sum_{i=1}^n \alpha_i [y_i(w^T x_i + b) - 1 + \xi_i] - \sum_{i=1}^n r_i \xi_i$$
+
+Setting partial derivatives with respect to primal variables $w, b, \xi$ to zero:
+1. $\nabla_w \mathcal{L} = w - \sum_{i=1}^n \alpha_i y_i x_i = 0 \implies w = \sum_{i=1}^n \alpha_i y_i x_i$
+2. $\frac{\partial \mathcal{L}}{\partial b} = -\sum_{i=1}^n \alpha_i y_i = 0 \implies \sum_{i=1}^n \alpha_i y_i = 0$
+3. $\frac{\partial \mathcal{L}}{\partial \xi_i} = C - \alpha_i - r_i = 0 \implies 0 \le \alpha_i \le C$
+
+Substituting these back into $\mathcal{L}$ yields the **Wolfe Dual Problem**:
+
+$$\max_{\alpha} \sum_{i=1}^n \alpha_i - \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^n \alpha_i \alpha_j y_i y_j (x_i^T x_j)$$
+$$\text{subject to } 0 \le \alpha_i \le C \quad \text{and} \quad \sum_{i=1}^n \alpha_i y_i = 0$$
+
+### Karush-Kuhn-Tucker (KKT) Complementarity Conditions
+At the optimum:
+$$\alpha_i \big[ y_i(w^T x_i + b) - 1 + \xi_i \big] = 0$$
+
+- If $y_i(w^Tx_i + b) > 1$, then $\alpha_i = 0$ (the point is not a support vector and has zero influence).
+- If $\alpha_i > 0$, the point lies on or inside the margin—it is a **Support Vector**. Only support vectors define $w$!
+
+---
+
+## 4. The Kernel Trick & Mercer's Theorem
+
+Notice that the dual optimization depends exclusively on the inner product between sample vectors $x_i^T x_j$.
+
+If data is not linearly separable in input space $\mathcal{X}$, we can map points into a higher (or infinite) dimensional Hilbert space $\mathcal{H}$ via non-linear feature map $\phi(x)$:
+$$x \mapsto \phi(x)$$
+
+By Mercer's Theorem, if a symmetric function $K(x, z)$ is positive semi-definite, it defines an inner product in some feature space:
+$$K(x, z) = \langle \phi(x), \phi(z) \rangle$$
+
+We can compute this inner product in $\mathcal{O}(d)$ time **without ever computing or storing the infinite-dimensional vector $\phi(x)$ directly!**
+
+### Canonical Kernel Functions
+
+1. **Linear**: $K(x, z) = x^T z$
+2. **Polynomial**: $K(x, z) = (x^T z + c)^d$
+3. **Radial Basis Function (RBF / Gaussian)**:
+   $$K(x, z) = \exp\left(-\gamma \|x - z\|^2\right) = \exp\left(-\frac{\|x - z\|^2}{2\sigma^2}\right)$$
+   *(Maps input vectors into an infinite-dimensional feature space!)*
+4. **Sigmoid**: $K(x, z) = \tanh(\kappa x^T z + c)$
+
+```python
+from sklearn.svm import SVC
+from sklearn.datasets import make_moons
+from sklearn.model_selection import GridSearchCV
+
+X, y = make_moons(n_samples=500, noise=0.2, random_state=42)
+
+# Non-linear separation using RBF Kernel with hyperparameter tuning
+param_grid = {
+    'C': [0.1, 1, 10, 100],
+    'gamma': ['scale', 'auto', 0.1, 1.0, 5.0]
+}
+grid = GridSearchCV(SVC(kernel='rbf'), param_grid, cv=5, scoring='accuracy')
+grid.fit(X, y)
+
+print(f"Optimal parameters: {grid.best_params_}")
+print(f"Cross-validated score: {grid.best_score_:.4f}")
+```

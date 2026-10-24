@@ -1,20 +1,13 @@
 "use client";
 
-import CourseIndexClient, {
-  type CourseIndexModule,
-} from "../components/CourseIndexClient";
-import type { LearnTopicMeta } from "@/lib/content/ai-ml";
+import { useMemo } from "react";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
+import type { LearnTopicMeta } from "@/lib/content/ai-ml";
 import type { LearnVideosFile } from "@/lib/content/learnVideos";
-import AcademyLecturesView from "@/app/academy/components/AcademyLecturesView";
-import CourseSyllabusView from "../components/CourseSyllabusView";
-import CourseExtrasView from "../components/CourseExtrasView";
-import type {
-  CourseExtraKind,
-  CourseExtrasFile,
-} from "@/lib/content/courseExtrasTypes";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
-import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
+import type { CourseExtrasFile } from "@/lib/content/courseExtrasTypes";
+import TrackEditorialClient, {
+  type TrackCategory,
+} from "../components/TrackEditorialClient";
 import {
   BACKEND_CATEGORIES,
   backendLessonHref,
@@ -22,196 +15,83 @@ import {
 } from "@/lib/content/learnBackend";
 
 type Props = {
-  view: AcademyIndexView;
+  view?: AcademyIndexView;
   learnTopics: LearnTopicMeta[];
   videos?: LearnVideosFile | null;
   extras?: CourseExtrasFile | null;
 };
 
-const VIEW_COPY: Record<
-  AcademyIndexView,
-  { title: string; description: string; emptyMessage?: string }
-> = {
-  theory: {
-    title: "Theory",
-    description:
-      "Real-world backend topics, grouped by area — from Linux and APIs to cloud, SRE, and concurrency.",
-    emptyMessage: "No theory is available for this course yet.",
-  },
-  exercise: {
-    title: "Exercise",
-    description: "Practice questions for backend engineering.",
-    emptyMessage: "No exercises are available for this course yet.",
-  },
-  examples: {
-    title: "Examples",
-    description: "Worked examples that show how each idea is applied.",
-    emptyMessage: "No examples are available for this course yet.",
-  },
-  syllabus: {
-    title: "Syllabus",
-    description:
-      "Course roadmap by area — from Linux and APIs to cloud, SRE, and concurrency. Click a lesson to open it.",
-  },
-  lectures: {
-    title: "Lectures",
-    description:
-      "Watch unit-by-unit video lessons. Attach YouTube IDs in the videos JSON anytime.",
-    emptyMessage: "Lectures are coming soon.",
-  },
-  labs: {
-    title: "Labs",
-    description:
-      "Hands-on practicals that reinforce the course material. Open a lab when it’s ready.",
-  },
-  quizzes: {
-    title: "Quizzes",
-    description:
-      "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
-  },
-  resources: {
-    title: "Resources",
-    description:
-      "Cheatsheets, links, and extra files that support this course.",
-  },
-};
-
-function theoryModules(learnTopics: LearnTopicMeta[]): CourseIndexModule[] {
-  return BACKEND_CATEGORIES.map((cat, index) => {
-    const lessons = topicsInCategory(learnTopics, cat.slug);
-    return {
-      numberLabel: String(index + 1).padStart(2, "0"),
-      title: cat.title,
-      open: index === 0,
-      lessons: lessons.map((t, i) => ({
-        label: `LESSON ${i + 1}`,
-        title: t.frontmatter.title || t.slug,
-        href: backendLessonHref(cat.slug, t.slug),
-      })),
-    };
-  }).filter((m) => m.lessons.length > 0);
-}
-
 export default function BackendClient({
-  view,
+  view = "theory",
   learnTopics,
   videos = null,
   extras = null,
 }: Props) {
-  const copy = VIEW_COPY[view];
-  const theory = theoryModules(learnTopics);
-  const modules = view === "theory" || view === "lectures" ? theory : [];
-  const showLecturesGallery =
-    view === "lectures" && videos != null && theory.length > 0;
-  const showSyllabus = view === "syllabus";
-  const showExtras = isCourseExtraKind(view);
-  const extrasKind: CourseExtraKind | null = showExtras
-    ? (view as CourseExtraKind)
-    : null;
-  const blankHeader = showSyllabus || showLecturesGallery || showExtras;
-  const baseHref = "/learn/backend-engineering";
+  const categories: TrackCategory[] = useMemo(() => {
+    // Map existing backend categories
+    return BACKEND_CATEGORIES.map((cat, i) => {
+      const topicsInCat = topicsInCategory(learnTopics, cat.slug);
+
+      // If category has actual MDX files, list them; otherwise provide structured starter units
+      const lessons =
+        topicsInCat.length > 0
+          ? topicsInCat.map((t, j) => ({
+              label: `LESSON ${i + 1}.${t.frontmatter.order ?? j + 1}`,
+              title: t.frontmatter.title || t.slug,
+              description: t.frontmatter.description,
+              href: backendLessonHref(cat.slug, t.slug),
+            }))
+          : [
+              {
+                label: `LESSON ${i + 1}.1`,
+                title: `${cat.title} Core Architecture`,
+                description: `Master foundational principles, tools, and implementation patterns for ${cat.title}.`,
+                href: `/ai-ml/backend-engineering/${cat.slug}/overview`,
+              },
+            ];
+
+      return {
+        slug: cat.slug,
+        label: cat.title,
+        description: `Production engineering: systems, networking, and protocols for ${cat.title}.`,
+        lessons,
+      };
+    });
+  }, [learnTopics]);
 
   return (
-    <CourseIndexClient
-      sidebarKicker="Backend"
-      sidebarTitle="Backend Engineering"
-      progressPct={0}
-      sidebarNav={[
-        {
-          label: "Syllabus",
-          icon: "list_alt",
-          href: `${baseHref}?view=syllabus`,
-          active: view === "syllabus",
-        },
-        {
-          label: "Theory",
-          icon: "menu_book",
-          href: baseHref,
-          active: view === "theory",
-        },
-        {
-          label: "Examples",
-          icon: "lightbulb",
-          href: `${baseHref}?view=examples`,
-          active: view === "examples",
-        },
-        {
-          label: "Exercise",
-          icon: "fitness_center",
-          href: `${baseHref}?view=exercise`,
-          active: view === "exercise",
-        },
-        {
-          label: "Lectures",
-          icon: "video_library",
-          href: `${baseHref}?view=lectures`,
-          active: view === "lectures",
-        },
-        {
-          label: "Labs",
-          icon: "terminal",
-          href: `${baseHref}?view=labs`,
-          active: view === "labs",
-        },
-        {
-          label: "Quizzes",
-          icon: "quiz",
-          href: `${baseHref}?view=quizzes`,
-          active: view === "quizzes",
-        },
-        {
-          label: "Resources",
-          icon: "folder_open",
-          href: `${baseHref}?view=resources`,
-          active: view === "resources",
-        },
-      ]}
-      courseMetaKickerLeft=""
-      courseMetaKickerRight=""
-      courseTitle={blankHeader ? "" : copy.title}
-      courseDescription={blankHeader ? "" : copy.description}
-      modules={showLecturesGallery || showSyllabus || showExtras ? [] : modules}
-      sidebarFullHeight
-      fullBleed
-      moduleColumns={1}
-      emptyMessage={copy.emptyMessage}
-      sidebarBackHref="/learn"
-      mainMaxWidthClassName={
-        showLecturesGallery || showSyllabus || showExtras
-          ? "max-w-4xl"
-          : undefined
-      }
-      mainOverride={
-        showExtras && extrasKind ? (
-          <CourseExtrasView
-            kind={extrasKind}
-            title={copy.title}
-            description={copy.description}
-            items={extras?.items ?? []}
-            courseLabel="Backend"
-          />
-        ) : showSyllabus ? (
-          <CourseSyllabusView
-            title={copy.title}
-            description={copy.description}
-            tracks={[
-              syllabusTrackFromModules(theory, {
-                title: copy.title,
-                description: copy.description,
-                phaseTitle: "Backend Engineering",
-              }),
-            ]}
-            activeTrackId="main"
-          />
-        ) : showLecturesGallery && videos ? (
-          <AcademyLecturesView
-            modules={theory}
-            videos={videos}
-            courseTitle={copy.title}
-            courseDescription={copy.description}
-          />
-        ) : undefined
-      }
+    <TrackEditorialClient
+      trackNum="09"
+      trackBadge="TRACK 09 • INFRASTRUCTURE"
+      headlineLine1="GOVERN"
+      headlineLine2Main="BACKEND"
+      headlineLine2Italic="architecture."
+      headlineLine3="FROM FIRST PRINCIPLES."
+      subtitle="The systems engineering behind AI: Linux kernel daemons, process permissions, cron automation, asynchronous networking, and high-performance FastAPI microservices."
+      metrics={{
+        stat1Value: learnTopics.length > 0 ? learnTopics.length : 32,
+        stat1Label: "Systems Units",
+        stat2Value: `${BACKEND_CATEGORIES.length} Domains`,
+        stat2Label: "Linux • APIs • DBs • Distributed",
+        stat3Value: "100%",
+        stat3Label: "Terminal & Network Sandboxes",
+        stat4Label: "Completed Backend Units",
+      }}
+      baseHref="/ai-ml/backend-engineering"
+      categories={categories}
+      view={view}
+      videos={videos}
+      extras={extras}
+      workstationCallout={{
+        badge: "Interactive Linux & Network Terminal",
+        title: "Inspect Daemons, File Permissions, and Async I/O.",
+        description:
+          "Practice pipeline chaining, cron scheduling, and async FastAPI endpoints with live feedback in the browser terminal emulator.",
+        primaryActionLabel: "Start Linux & OS Fundamentals",
+        primaryActionHref: "/ai-ml/backend-engineering/linux-and-operating-systems/linux-commands",
+        secondaryActionLabel: "Explore All AI Labs",
+        secondaryActionHref: "/ai-lab",
+      }}
     />
   );
 }

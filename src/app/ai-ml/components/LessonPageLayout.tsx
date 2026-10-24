@@ -339,6 +339,26 @@ export default function LessonPageLayout({
   );
   const [scrollProgress, setScrollProgress] = useState(0);
 
+  const lessonDisplayTitle =
+    meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug);
+
+  const tabCounts = useMemo(() => {
+    try {
+      const ex = getExercisesForLesson(lessonDisplayTitle);
+      const exTotal = (ex?.mcqs?.length ?? 0) + (ex?.conceptual?.length ?? 0);
+      const egTotal = getExamplesForLesson(lessonDisplayTitle)?.length ?? 0;
+      const qzTotal =
+        getQuizForLesson(lessonDisplayTitle)?.length ?? 0;
+      return {
+        exercise: exTotal,
+        examples: egTotal,
+        quiz: qzTotal,
+      };
+    } catch {
+      return { exercise: 0, examples: 0, quiz: 0 };
+    }
+  }, [lessonDisplayTitle]);
+
   useEffect(() => {
     setActiveTocId(currentToc[0]?.id ?? null);
   }, [activeTab]);
@@ -564,6 +584,7 @@ export default function LessonPageLayout({
           >
             {READER_TABS.map((tab) => {
               const active = activeTab === tab.id;
+              const count = tabCounts[tab.id as keyof typeof tabCounts];
               return (
                 <button
                   key={tab.id}
@@ -586,6 +607,17 @@ export default function LessonPageLayout({
                     {tab.icon}
                   </span>
                   <span>{tab.label}</span>
+                  {count && count > 0 ? (
+                    <span
+                      className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                        active
+                          ? "bg-white/20 text-[#00D2B4]"
+                          : "bg-slate-200/80 text-slate-600"
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  ) : null}
                 </button>
               );
             })}
@@ -769,6 +801,7 @@ export default function LessonPageLayout({
         <div className="flex lg:hidden items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-slate-200 bg-slate-50/80 scrollbar-none">
           {READER_TABS.map((tab) => {
             const active = activeTab === tab.id;
+            const count = tabCounts[tab.id as keyof typeof tabCounts];
             return (
               <button
                 key={tab.id}
@@ -788,6 +821,17 @@ export default function LessonPageLayout({
                   {tab.icon}
                 </span>
                 <span>{tab.label}</span>
+                {count && count > 0 ? (
+                  <span
+                    className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                      active
+                        ? "bg-white/20 text-[#00D2B4]"
+                        : "bg-slate-200/80 text-slate-600"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                ) : null}
               </button>
             );
           })}
@@ -872,7 +916,7 @@ export default function LessonPageLayout({
                     }}
                     className={`group flex items-center justify-between py-3 px-4 transition-all ${
                       active
-                        ? "bg-slate-100/90 text-[#0F172A] font-semibold border-l-2 border-[#00D2B4]"
+                        ? "bg-slate-100/90 text-[#0F172A] font-bold border-l-[3px] border-[#00D2B4]"
                         : "text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] hover:pl-5"
                     }`}
                   >

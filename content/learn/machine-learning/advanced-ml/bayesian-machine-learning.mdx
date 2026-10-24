@@ -1,0 +1,119 @@
+---
+title: "Bayesian Machine Learning"
+description: "Prior to posterior inference, conjugate priors, Markov Chain Monte Carlo (MCMC), Variational Inference (VI), and Bayesian Neural Networks."
+category: "advanced-ml"
+order: 6
+readingTime: "18 min read"
+tags: ["machine-learning", "bayesian", "mcmc", "variational-inference", "uncertainty-quantification", "gaussian-process"]
+---
+
+## Quantifying Epistemic Uncertainty
+
+Standard frequentist machine learning yields point estimates of model parameters $\theta^* = \arg\max_\theta p(\mathcal{D} \mid \theta)$. However, point estimators cannot distinguish between what the model *knows* and what the model *does not know*.
+
+In safety-critical domains (autonomous driving, oncology diagnostics, financial solvency), knowing the confidence bounds and **epistemic uncertainty** (uncertainty due to lack of training data) is as vital as the prediction itself.
+
+**Bayesian Machine Learning** treats parameters $\theta$ as random variables governed by probability distributions, maintaining full posterior distributions over hypotheses.
+
+---
+
+## 1. Bayes' Theorem for Parameters
+
+Given observed data $\mathcal{D} = \{x_i, y_i\}_{i=1}^n$:
+
+$$p(\theta \mid \mathcal{D}) = \frac{p(\mathcal{D} \mid \theta) \, p(\theta)}{p(\mathcal{D})} = \frac{p(\mathcal{D} \mid \theta) \, p(\theta)}{\int_\Theta p(\mathcal{D} \mid \theta') \, p(\theta') \, d\theta'}$$
+
+Where:
+- $p(\theta)$ is the **Prior distribution**: Beliefs before observing data.
+- $p(\mathcal{D} \mid \theta)$ is the **Likelihood**: How probable the observed data is given parameters $\theta$.
+- $p(\theta \mid \mathcal{D})$ is the **Posterior distribution**: Updated belief after observing $\mathcal{D}$.
+- $p(\mathcal{D}) = \int p(\mathcal{D} \mid \theta) p(\theta) d\theta$ is the **Evidence / Marginal Likelihood**: The normalizer, often an intractable high-dimensional integral.
+
+### Posterior Predictive Distribution
+To predict the target $y^*$ for an unseen input $x^*$, we integrate over all possible parameter values weighted by their posterior probability:
+
+$$p(y^* \mid x^*, \mathcal{D}) = \int_\Theta p(y^* \mid x^*, \theta) \, p(\theta \mid \mathcal{D}) \, d\theta$$
+
+Rather than relying on a single model $\theta^*$, the Bayesian prediction is a weighted ensemble over an infinite continuum of models!
+
+---
+
+## 2. Exact Inference: Conjugate Priors
+
+A prior $p(\theta)$ is **conjugate** to the likelihood $p(\mathcal{D} \mid \theta)$ if the resulting posterior $p(\theta \mid \mathcal{D})$ belongs to the same probability distribution family as the prior.
+
+### Canonical Conjugate Pairs
+1. **Beta-Binomial**:
+   - Prior: $\theta \sim \operatorname{Beta}(\alpha, \beta)$
+   - Likelihood: $k$ successes in $n$ trials $\sim \operatorname{Binomial}(n, \theta)$
+   - Posterior: $\theta \mid \mathcal{D} \sim \operatorname{Beta}(\alpha + k, \beta + n - k)$
+2. **Normal-Normal (Known Variance $\sigma^2$)**:
+   - Prior: $\mu \sim \mathcal{N}(\mu_0, \sigma_0^2)$
+   - Likelihood: $x_i \sim \mathcal{N}(\mu, \sigma^2)$
+   - Posterior: Gaussian with closed-form updated mean and precision.
+
+---
+
+## 3. Approximate Inference: MCMC vs. Variational Inference
+
+For complex models (such as deep networks or non-linear processes), the evidence integral $p(\mathcal{D})$ is analytically intractable. Two dominant approximate inference paradigms exist:
+
+```
+        MCMC Sampling                   Variational Inference
+   (Asymptotically Exact)            (Optimization Approximation)
+         *
+          \  Random Walk                q_phi(theta) ~ p(theta | D)
+           *---*                        Minimizes KL Divergence
+                \                       Converts inference to Gradient Descent!
+                 *
+```
+
+### Markov Chain Monte Carlo (MCMC)
+Constructs an ergodic Markov chain whose stationary equilibrium distribution is the true posterior $p(\theta \mid \mathcal{D})$.
+- **Metropolis-Hastings**: Proposes candidate state $\theta^* \sim q(\theta^* \mid \theta^{(t)})$ and accepts with probability $\alpha = \min\left(1, \frac{p(\theta^* \mid \mathcal{D}) q(\theta^{(t)} \mid \theta^*)}{p(\theta^{(t)} \mid \mathcal{D}) q(\theta^* \mid \theta^{(t)})}\right)$.
+- **Hamiltonian Monte Carlo (HMC) & NUTS**: Simulates Hamiltonian dynamics using gradients of the log-posterior, enabling efficient exploration in multi-hundred-dimensional spaces.
+
+### Variational Inference (VI)
+Treats inference as an **optimization problem**. We choose a tractable parametric family of distributions $q_\phi(\theta)$ (e.g., factorized Gaussians) and find the variational parameters $\phi^*$ that minimize the Kullback-Leibler (KL) divergence to the true posterior:
+
+$$\min_\phi \operatorname{KL}(q_\phi(\theta) \parallel p(\theta \mid \mathcal{D}))$$
+
+This is equivalent to maximizing the **Evidence Lower Bound (ELBO)**:
+
+$$\operatorname{ELBO}(\phi) = \mathbb{E}_{q_\phi(\theta)}[\ln p(\mathcal{D} \mid \theta)] - \operatorname{KL}(q_\phi(\theta) \parallel p(\theta)) \le \ln p(\mathcal{D})$$
+
+---
+
+## 4. Bayesian Neural Networks & MC Dropout
+
+In a **Bayesian Neural Network (BNN)**, weights are probability distributions rather than static scalar tensors: $W_{ij} \sim \mathcal{N}(\mu_{ij}, \sigma_{ij}^2)$.
+
+### Monte Carlo Dropout (Gal & Ghahramani, 2016)
+Yarin Gal proved that standard dropout applied at **inference time** mathematically approximates variational inference in deep Gaussian Processes.
+
+```python
+import torch
+import torch.nn as nn
+
+class MCDropoutRegressor(nn.Module):
+    def __init__(self, in_dim):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(in_dim, 64),
+            nn.ReLU(),
+            nn.Dropout(p=0.2),  # Kept active during testing
+            nn.Linear(64, 1)
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+def predict_with_uncertainty(model, x_test, n_forward_passes=100):
+    model.train() # KEEP DROPOUT ACTIVE!
+    preds = [model(x_test).detach().numpy() for _ in range(n_forward_passes)]
+    preds = np.stack(preds, axis=0)
+    
+    mean = preds.mean(axis=0)       # Expected Prediction
+    epistemic_var = preds.var(axis=0) # Epistemic Uncertainty
+    return mean, epistemic_var
+```

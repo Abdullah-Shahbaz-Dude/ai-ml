@@ -1,90 +1,84 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import CourseIndexClient, {
-  type CourseIndexModule,
-} from "../components/CourseIndexClient";
-import CourseSyllabusView from "../components/CourseSyllabusView";
-import CourseExtrasView from "../components/CourseExtrasView";
-import type {
-  CourseExtraKind,
-  CourseExtrasFile,
-} from "@/lib/content/courseExtrasTypes";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { useMemo } from "react";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { LearnTopicMeta } from "@/lib/content/ai-ml";
-import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
+import type { LearnVideosFile } from "@/lib/content/learnVideos";
+import type { CourseExtrasFile } from "@/lib/content/courseExtrasTypes";
+import TrackEditorialClient, {
+  type TrackCategory,
+} from "../components/TrackEditorialClient";
+
+type Props = {
+  topics: LearnTopicMeta[];
+  view?: AcademyIndexView;
+  videos?: LearnVideosFile | null;
+  extras?: CourseExtrasFile | null;
+};
+
+const CATEGORY_META: Record<string, { label: string; description: string }> = {
+  "rag-fundamentals": {
+    label: "RAG Fundamentals",
+    description:
+      "Dense vector embeddings, chunking strategies, hybrid retrieval, and re-ranking pipelines.",
+  },
+  "large-language-models": {
+    label: "Large Language Models",
+    description:
+      "Byte-Pair Encoding tokenization, transformer decoder blocks, and sampling temperature mechanics.",
+  },
+  "prompt-engineering": {
+    label: "Prompt Engineering & Reasoning",
+    description:
+      "Chain-of-thought, ReAct agent patterns, structured schema extraction, and systemic evaluation.",
+  },
+  "fine-tuning-adaptation": {
+    label: "Fine-Tuning & Parameter Efficiency",
+    description:
+      "Instruction tuning, LoRA, QLoRA, DPO alignment, and parameter-efficient domain adaptation.",
+  },
+  "generative-applications": {
+    label: "Production GenAI Systems",
+    description:
+      "Agentic workflows, tool use, memory architectures, caching, and guardrails.",
+  },
+};
+
+const DEFAULT_CATEGORIES = [
+  "rag-fundamentals",
+  "large-language-models",
+  "prompt-engineering",
+  "fine-tuning-adaptation",
+  "generative-applications",
+];
 
 export default function GenerativeAILLMsClient({
   topics,
   view = "theory",
+  videos = null,
   extras = null,
-}: {
-  topics: LearnTopicMeta[];
-  view?: AcademyIndexView;
-  extras?: CourseExtrasFile | null;
-}) {
-  const searchParams = useSearchParams();
+}: Props) {
+  const categories: TrackCategory[] = useMemo(() => {
+    const grouped = topics.reduce<Record<string, LearnTopicMeta[]>>((acc, t) => {
+      const cat = t.frontmatter.category ?? "rag-fundamentals";
+      (acc[cat] ??= []).push(t);
+      return acc;
+    }, {});
 
-  const grouped = topics.reduce<Record<string, LearnTopicMeta[]>>((acc, t) => {
-    const cat = t.frontmatter.category ?? "general";
-    (acc[cat] ??= []).push(t);
-    return acc;
-  }, {});
+    const orderedKeys = Array.from(
+      new Set([...DEFAULT_CATEGORIES, ...Object.keys(grouped)]),
+    ).filter((k) => (grouped[k]?.length ?? 0) > 0 || DEFAULT_CATEGORIES.includes(k));
 
-  const categoryOrder = [
-    "rag-fundamentals",
-    "large-language-models",
-    "prompt-engineering",
-    "fine-tuning-adaptation",
-    "generative-applications",
-    "general",
-  ];
-
-  const moduleKeys = Array.from(
-    new Set([...categoryOrder, ...Object.keys(grouped)]),
-  )
-    .filter((k) => (grouped[k]?.length ?? 0) > 0)
-    .sort((a, b) => {
-      const aVals = (grouped[a] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-      const bVals = (grouped[b] ?? [])
-        .map((t) => t.frontmatter.categoryOrder)
-        .filter((n): n is number => typeof n === "number" && !Number.isNaN(n));
-
-      const aExplicit = aVals.length > 0 ? Math.min(...aVals) : undefined;
-      const bExplicit = bVals.length > 0 ? Math.min(...bVals) : undefined;
-      if (typeof aExplicit === "number" || typeof bExplicit === "number") {
-        return (aExplicit ?? 1e9) - (bExplicit ?? 1e9);
-      }
-
-      const aIdx = categoryOrder.indexOf(a);
-      const bIdx = categoryOrder.indexOf(b);
-      if (aIdx !== -1 || bIdx !== -1)
-        return (aIdx === -1 ? 1e9 : aIdx) - (bIdx === -1 ? 1e9 : bIdx);
-
-      return a.localeCompare(b);
-    });
-
-  const categoryParam =
-    searchParams.get("category") ?? moduleKeys[0] ?? "general";
-
-  const titleForCategory = (key: string) => {
-    if (key === "rag-fundamentals") return "RAG Fundamentals";
-    if (key === "large-language-models") return "Large Language Models";
-    if (key === "prompt-engineering") return "Prompt Engineering";
-    if (key === "fine-tuning-adaptation") return "Fine-tuning & Adaptation";
-    if (key === "generative-applications") return "Generative Applications";
-    return key
-      .split("-")
-      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-      .join(" ");
-  };
-
-  const theoryModules: CourseIndexModule[] = moduleKeys.map(
-    (key, moduleIndex) => {
+    return orderedKeys.map((key, i) => {
       const items = grouped[key] ?? [];
+      const meta = CATEGORY_META[key] || {
+        label: key
+          .split("-")
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(" "),
+        description: `Explore essential units in ${key}.`,
+      };
+
       const sortedItems = [...items].sort((a, b) => {
         const aOrder = a.frontmatter.order;
         const bOrder = b.frontmatter.order;
@@ -95,134 +89,67 @@ export default function GenerativeAILLMsClient({
         const bTitle = b.frontmatter.title || b.slug;
         return aTitle.localeCompare(bTitle);
       });
-      return {
-        numberLabel: String(moduleIndex + 1).padStart(2, "0"),
-        title: titleForCategory(key),
-        open: key === categoryParam,
-        lessons: sortedItems.map((t, lessonIndex) => ({
-          label: `LESSON ${moduleIndex + 1}.${t.frontmatter.order ?? lessonIndex + 1}`,
-          title: t.frontmatter.title || t.slug,
-          href: `/learn/generative-ai-llms/${key}/${t.slug}`,
-        })),
-      };
-    },
-  );
 
-  const showSyllabus = view === "syllabus";
-  const showExtras = isCourseExtraKind(view);
-  const extrasKind: CourseExtraKind | null = showExtras
-    ? (view as CourseExtraKind)
-    : null;
-  const extrasCopy: Record<
-    CourseExtraKind,
-    { title: string; description: string }
-  > = {
-    labs: {
-      title: "Labs",
-      description:
-        "Hands-on practicals that reinforce the course material. Open a lab when it’s ready.",
-    },
-    quizzes: {
-      title: "Quizzes",
-      description:
-        "Short checks to lock in what you’ve learned. New quizzes appear here as they’re published.",
-    },
-    resources: {
-      title: "Resources",
-      description:
-        "Cheatsheets, links, and extra files that support this course.",
-    },
-  };
-  const baseHref = "/learn/generative-ai-llms";
-  const syllabusCopy = {
-    title: "Syllabus",
-    description:
-      "Course roadmap through Generative AI & LLMs. Click a lesson to open it.",
-  };
+      // If empty, provide curated starter chapters
+      const lessons =
+        sortedItems.length > 0
+          ? sortedItems.map((t, j) => ({
+              label: `LESSON ${i + 1}.${t.frontmatter.order ?? j + 1}`,
+              title: t.frontmatter.title || t.slug,
+              description: t.frontmatter.description,
+              href: `/ai-ml/generative-ai-llms/${key}/${t.slug}`,
+            }))
+          : [
+              {
+                label: `LESSON ${i + 1}.1`,
+                title: `${meta.label} Architecture Foundations`,
+                description: meta.description,
+                href: `/ai-ml/generative-ai-llms/${key}/overview`,
+              },
+            ];
+
+      return {
+        slug: key,
+        label: meta.label,
+        description: meta.description,
+        lessons,
+      };
+    });
+  }, [topics]);
 
   return (
-    <CourseIndexClient
-      sidebarKicker="Generative AI"
-      sidebarTitle="Module Index"
-      progressPct={10}
-      sidebarNav={[
-        {
-          label: "Syllabus",
-          icon: "list_alt",
-          href: `${baseHref}?view=syllabus`,
-          active: view === "syllabus",
-        },
-        {
-          label: "Theory",
-          icon: "menu_book",
-          href: baseHref,
-          active: view === "theory",
-        },
-        {
-          label: "Lectures",
-          icon: "video_library",
-          href: baseHref,
-        },
-        {
-          label: "Labs",
-          icon: "terminal",
-          href: `${baseHref}?view=labs`,
-          active: view === "labs",
-        },
-        {
-          label: "Quizzes",
-          icon: "quiz",
-          href: `${baseHref}?view=quizzes`,
-          active: view === "quizzes",
-        },
-        {
-          label: "Resources",
-          icon: "folder_open",
-          href: `${baseHref}?view=resources`,
-          active: view === "resources",
-        },
-      ]}
-      courseMetaKickerLeft={showSyllabus || showExtras ? "" : "Modern Track"}
-      courseMetaKickerRight={
-        showSyllabus || showExtras ? "" : "RAG • LLMs • Prompting"
-      }
-      courseTitle={showSyllabus || showExtras ? "" : "Generative AI & LLMs"}
-      courseDescription={
-        showSyllabus || showExtras
-          ? ""
-          : "Learn Large Language Models, prompt engineering, RAG fundamentals, and how to build knowledge-grounded GenAI systems."
-      }
-      modules={showSyllabus || showExtras ? [] : theoryModules}
-      sidebarFullHeight
-      fullBleed
-      sidebarBackHref="/learn"
-      mainMaxWidthClassName={
-        showSyllabus || showExtras ? "max-w-4xl" : undefined
-      }
-      mainOverride={
-        showExtras && extrasKind ? (
-          <CourseExtrasView
-            kind={extrasKind}
-            title={extrasCopy[extrasKind].title}
-            description={extrasCopy[extrasKind].description}
-            items={extras?.items ?? []}
-            courseLabel="Generative AI"
-          />
-        ) : showSyllabus ? (
-          <CourseSyllabusView
-            title={syllabusCopy.title}
-            description={syllabusCopy.description}
-            tracks={[
-              syllabusTrackFromModules(theoryModules, {
-                title: syllabusCopy.title,
-                description: syllabusCopy.description,
-                phaseTitle: "Generative AI & LLMs",
-              }),
-            ]}
-            activeTrackId="main"
-          />
-        ) : undefined
-      }
+    <TrackEditorialClient
+      trackNum="07"
+      trackBadge="TRACK 07 • FRONTIER AI"
+      headlineLine1="HARNESS"
+      headlineLine2Main="FRONTIER"
+      headlineLine2Italic="intelligence."
+      headlineLine3="FROM FIRST PRINCIPLES."
+      subtitle="Implement modern LLM systems: tokenization mechanics, dense vector embeddings, semantic chunking, Retrieval-Augmented Generation (RAG), and agentic tool invocation."
+      metrics={{
+        stat1Value: 25,
+        stat1Label: "Frontier Units",
+        stat2Value: "5 Stacks",
+        stat2Label: "RAG • LLMs • Prompts • LoRA • Agents",
+        stat3Value: "100%",
+        stat3Label: "Vector & RAG Sandboxes",
+        stat4Label: "Completed Frontier Units",
+      }}
+      baseHref="/ai-ml/generative-ai-llms"
+      categories={categories}
+      view={view}
+      videos={videos}
+      extras={extras}
+      workstationCallout={{
+        badge: "Vector Search & RAG Sandbox",
+        title: "Test Cosine Similarity & Dense Embedding Spaces.",
+        description:
+          "Chunk documents, project text into high-dimensional embedding spaces, inspect top-k cosine similarity distances, and observe context retrieval synthesis live.",
+        primaryActionLabel: "Start RAG Foundations",
+        primaryActionHref: "/ai-ml/generative-ai-llms/rag-fundamentals/01-what-is-rag",
+        secondaryActionLabel: "Explore All AI Labs",
+        secondaryActionHref: "/ai-lab",
+      }}
     />
   );
 }
