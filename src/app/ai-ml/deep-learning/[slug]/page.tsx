@@ -1,6 +1,4 @@
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import CourseCatalogClient from "../../components/CourseCatalogClient";
+import { notFound, redirect } from "next/navigation";
 
 type Params = { slug: string };
 
@@ -286,33 +284,5 @@ export default async function Page(props: { params: Promise<Params> }) {
   const category = CATEGORIES.find((cat) => cat.slug === slug);
   if (!category) notFound();
 
-  return (
-    <Suspense
-      fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}
-    >
-      <CourseCatalogClient
-        brandLabel="ScholarAI"
-        sidebarTitle="Course Catalog"
-        sidebarSubtitle="Deep Learning Series"
-        sidebarItems={[
-          {
-            label: "All Courses",
-            href: "/learn/deep-learning",
-            active: false,
-            icon: "school",
-          },
-          ...CATEGORIES.map((c) => ({
-            label: c.title,
-            href: `/learn/deep-learning/${c.slug}`,
-            active: c.slug === slug,
-            icon: "hub",
-          })),
-        ]}
-        pageTitle="Visual Exploration"
-        pageDescription="Discover our curated library of deep learning modules. Each path is designed for clarity, depth, and scholarly excellence."
-        chapters={category.chapters}
-        baseHref={`/learn/deep-learning/${slug}`}
-      />
-    </Suspense>
-  );
+  redirect(`/ai-ml/deep-learning?view=grid&cat=${slug}`);
 }

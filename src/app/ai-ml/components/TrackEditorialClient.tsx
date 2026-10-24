@@ -88,6 +88,12 @@ export default function TrackEditorialClient({
   const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
+    if (defaultCategorySlug && categories.some((c) => c.slug === defaultCategorySlug)) {
+      setActiveCategorySlug(defaultCategorySlug);
+    }
+  }, [defaultCategorySlug, categories]);
+
+  useEffect(() => {
     try {
       const saved = localStorage.getItem("aiml_completed_lessons");
       if (saved) {
@@ -309,6 +315,24 @@ export default function TrackEditorialClient({
                 <span>Curriculum</span>
               </Link>
               <Link
+                href={`${baseHref}?view=grid`}
+                scroll={false}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
+                  view === "grid"
+                    ? "bg-[#0F172A] text-white shadow-xs font-bold border border-transparent"
+                    : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60"
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined text-base ${
+                    view === "grid" ? "text-[#00D2B4]" : "text-slate-500"
+                  }`}
+                >
+                  grid_view
+                </span>
+                <span>Module Grid</span>
+              </Link>
+              <Link
                 href={`${baseHref}?view=lectures`}
                 scroll={false}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
@@ -368,9 +392,40 @@ export default function TrackEditorialClient({
             {!showSyllabus && categories.length > 1 ? (
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200/80 pb-6">
                 <div>
-                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F172A]">
-                    {activeCategory.label}
-                  </h2>
+                  <div className="flex items-center gap-3">
+                    <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F172A]">
+                      {activeCategory.label}
+                    </h2>
+                    {/* Inline view toggle between List and Grid */}
+                    <div className="inline-flex items-center p-0.5 rounded-xl bg-slate-200/80 border border-slate-200 text-xs font-mono">
+                      <Link
+                        href={baseHref}
+                        scroll={false}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all ${
+                          view === "theory"
+                            ? "bg-white text-[#0F172A] font-bold shadow-xs"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                        title="Curriculum List View"
+                      >
+                        <span className="material-symbols-outlined text-sm">format_list_bulleted</span>
+                        <span>List</span>
+                      </Link>
+                      <Link
+                        href={`${baseHref}?view=grid`}
+                        scroll={false}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg transition-all ${
+                          view === "grid"
+                            ? "bg-white text-[#0F172A] font-bold shadow-xs"
+                            : "text-slate-600 hover:text-slate-900"
+                        }`}
+                        title="Module Grid View"
+                      >
+                        <span className="material-symbols-outlined text-sm">grid_view</span>
+                        <span>Grid</span>
+                      </Link>
+                    </div>
+                  </div>
                   <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
                     {activeCategory.description ||
                       `Master ${activeCategory.lessons.length} core units from mathematical and algorithmic foundations.`}
@@ -440,6 +495,174 @@ export default function TrackEditorialClient({
                           </span>
                         ) : null}
                         <span className="material-symbols-outlined text-slate-300 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-[#0F172A]">
+                          arrow_forward
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            {/* 1.5. Module Grid View (Rich Interactive FirstPrinciples Cards) */}
+            {view === "grid" ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {activeCategory.lessons.map((lesson, idx) => {
+                  const unitNum = `Unit ${String(idx + 1).padStart(2, "0")}`;
+                  const isDone = isLessonDone(lesson.href);
+
+                  // Hero Spotlight Card for Unit 01
+                  if (idx === 0) {
+                    return (
+                      <Link
+                        key={lesson.href}
+                        href={lesson.href}
+                        className="md:col-span-2 lg:col-span-2 relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#0F172A] p-8 sm:p-10 text-white shadow-xl group border border-slate-800 hover:border-[#00D2B4]/60 hover:-translate-y-1.5 transition-all duration-300"
+                      >
+                        <div className="z-10 max-w-xl">
+                          <div className="flex items-center gap-3 mb-3">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#00D2B4]/15 border border-[#00D2B4]/30 text-[#00D2B4] font-mono text-xs font-bold uppercase tracking-wider">
+                              {unitNum} · Foundation
+                            </span>
+                            {isDone ? (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-mono font-bold text-emerald-400">
+                                <span className="material-symbols-outlined text-[13px]">check</span>
+                                <span>Completed</span>
+                              </span>
+                            ) : (
+                              <span className="text-xs font-mono text-slate-400">
+                                Primary Starting Point
+                              </span>
+                            )}
+                          </div>
+                          <h3 className="text-2xl sm:text-3xl font-extrabold leading-snug mb-3 text-white group-hover:text-[#00D2B4] transition-colors">
+                            {lesson.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-300 mb-8 line-clamp-2 leading-relaxed">
+                            {lesson.description ||
+                              "Master core foundations, empirical risk formulations, and hypothesis spaces."}
+                          </p>
+                          <div className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A] shadow-md group-hover:bg-[#00baa0] transition-all">
+                            <span>Launch Unit Lesson</span>
+                            <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+                              arrow_forward
+                            </span>
+                          </div>
+                        </div>
+                        <div className="absolute -bottom-8 -right-8 opacity-10 transition-transform duration-500 group-hover:scale-110 pointer-events-none">
+                          <span className="material-symbols-outlined text-[200px] text-[#00D2B4]">
+                            hub
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  }
+
+                  // Wide Card for Unit 02
+                  if (idx === 1) {
+                    return (
+                      <Link
+                        key={lesson.href}
+                        href={lesson.href}
+                        className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 p-8 text-white shadow-lg group border border-slate-800 hover:border-[#00D2B4]/50 hover:-translate-y-1.5 transition-all duration-300"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between mb-4">
+                            <span className="px-2.5 py-0.5 rounded-full bg-slate-800 text-teal-400 font-mono text-[11px] font-bold uppercase tracking-wider">
+                              {unitNum}
+                            </span>
+                            {isDone ? (
+                              <span className="material-symbols-outlined text-emerald-400 text-lg">
+                                check_circle
+                              </span>
+                            ) : (
+                              <span className="text-xs font-mono text-slate-400">Core Track</span>
+                            )}
+                          </div>
+                          <h3 className="text-xl font-bold leading-snug text-white mb-2 group-hover:text-[#00D2B4] transition-colors">
+                            {lesson.title}
+                          </h3>
+                          <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                            {lesson.description ||
+                              "Deep dive into algorithmic mechanisms, training loops, and loss convergence."}
+                          </p>
+                        </div>
+                        <div className="mt-8 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono font-bold text-[#00D2B4]">
+                          <span>Open Module Unit</span>
+                          <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+                            arrow_forward
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  }
+
+                  // Featured Mastery for Unit 03 & 04
+                  if (idx === 2 || idx === 3) {
+                    return (
+                      <Link
+                        key={lesson.href}
+                        href={lesson.href}
+                        className="relative flex flex-col justify-between rounded-3xl bg-white p-7 shadow-2xs border border-slate-200/90 group hover:border-[#00D2B4] hover:shadow-lg hover:-translate-y-1.5 transition-all duration-300"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between mb-4">
+                            <span className="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/50 text-[#008272] font-mono text-[11px] font-bold uppercase tracking-wider">
+                              {unitNum}
+                            </span>
+                            <div className="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center text-[#008272] group-hover:scale-110 transition-transform">
+                              <span className="material-symbols-outlined text-base">
+                                auto_awesome
+                              </span>
+                            </div>
+                          </div>
+                          <h3 className="text-lg font-bold text-[#0F172A] mb-2 leading-snug group-hover:text-[#008272] transition-colors">
+                            {lesson.title}
+                          </h3>
+                          <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                            {lesson.description ||
+                              "Rigorous mathematical formalisms, proofs, and edge case behaviors."}
+                          </p>
+                        </div>
+                        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-bold text-[#008272]">
+                          <span>Read First Principles</span>
+                          <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">
+                            arrow_forward
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  }
+
+                  // Regular Card for all other units
+                  return (
+                    <Link
+                      key={lesson.href}
+                      href={lesson.href}
+                      className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 bg-white p-7 transition-all duration-300 hover:border-[#00D2B4] hover:shadow-md hover:-translate-y-1.5 shadow-2xs"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-mono text-[11px] font-bold uppercase tracking-wider group-hover:bg-teal-50 group-hover:text-[#008272] transition-colors">
+                            {unitNum}
+                          </span>
+                          <div className="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 group-hover:bg-teal-50 group-hover:text-[#008272] transition-colors">
+                            <span className="material-symbols-outlined text-base">
+                              menu_book
+                            </span>
+                          </div>
+                        </div>
+                        <h3 className="text-lg font-bold text-[#0F172A] mb-2 leading-snug group-hover:text-[#008272] transition-colors">
+                          {lesson.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                          {lesson.description ||
+                            "In-depth theoretical breakdown, code examples, and practice exercises."}
+                        </p>
+                      </div>
+                      <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono font-semibold text-slate-500 group-hover:text-[#0F172A]">
+                        <span>Start Lesson</span>
+                        <span className="material-symbols-outlined text-sm text-[#00D2B4] transition-transform group-hover:translate-x-1">
                           arrow_forward
                         </span>
                       </div>

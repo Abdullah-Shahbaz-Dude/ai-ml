@@ -223,6 +223,7 @@ type Props = {
   view?: AcademyIndexView;
   videos?: LearnVideosFile | null;
   extras?: CourseExtrasFile | null;
+  defaultCategorySlug?: string;
 };
 
 export default function MachineLearningClient({
@@ -230,6 +231,7 @@ export default function MachineLearningClient({
   view = "theory",
   videos = null,
   extras = null,
+  defaultCategorySlug,
 }: Props) {
   const categories: TrackCategory[] = useMemo(() => {
     return CATEGORIES_DATA.map((cat, i) => ({
@@ -265,6 +267,7 @@ export default function MachineLearningClient({
       }}
       baseHref="/ai-ml/machine-learning"
       categories={categories}
+      defaultCategorySlug={defaultCategorySlug}
       view={view}
       videos={videos}
       extras={extras}

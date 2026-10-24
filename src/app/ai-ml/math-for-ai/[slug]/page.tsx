@@ -1,6 +1,4 @@
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import CourseCatalogClient from "../../components/CourseCatalogClient";
+import { notFound, redirect } from "next/navigation";
 
 type Params = { slug: string };
 
@@ -241,33 +239,5 @@ export default async function MathCategoryPage({
     notFound();
   }
 
-  const chapters = CHAPTERS_DATA[slug as keyof typeof CHAPTERS_DATA] || [];
-
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <CourseCatalogClient
-        brandLabel="ScholarAI"
-        sidebarTitle="Course Catalog"
-        sidebarSubtitle="Math for AI"
-        sidebarItems={[
-          {
-            label: "All Courses",
-            href: "/learn/math-for-ai",
-            active: false,
-            icon: "school",
-          },
-          ...MATH_CATEGORIES.map((c) => ({
-            label: c.title,
-            href: `/learn/math-for-ai/${c.slug}`,
-            active: c.slug === slug,
-            icon: "calculate",
-          })),
-        ]}
-        pageTitle="Visual Exploration"
-        pageDescription="Discover our curated library of math modules for AI. Each path is designed for clarity, depth, and scholarly excellence."
-        chapters={chapters}
-        baseHref={`/learn/math-for-ai/${slug}`}
-      />
-    </Suspense>
-  );
+  redirect(`/ai-ml/math-for-ai?view=grid&cat=${slug}`);
 }

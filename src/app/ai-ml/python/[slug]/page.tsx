@@ -1,6 +1,4 @@
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import CourseCatalogClient from "../../components/CourseCatalogClient";
+import { notFound, redirect } from "next/navigation";
 
 type Params = { slug: string };
 
@@ -238,31 +236,5 @@ export default async function PythonCategoryPage({
       .replace(/(^-|-$)/g, ""),
   }));
 
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <CourseCatalogClient
-        brandLabel="ScholarAI"
-        sidebarTitle="Course Catalog"
-        sidebarSubtitle="Python Series"
-        sidebarItems={[
-          {
-            label: "All Courses",
-            href: "/learn/python",
-            active: false,
-            icon: "school",
-          },
-          ...PYTHON_CATEGORIES.map((c) => ({
-            label: c.title,
-            href: `/learn/python/${c.slug}`,
-            active: c.slug === slug,
-            icon: "code",
-          })),
-        ]}
-        pageTitle="Visual Exploration"
-        pageDescription="Discover our curated library of Python modules. Each path is designed for clarity, depth, and scholarly excellence."
-        chapters={topicChapters}
-        baseHref={`/learn/python/${slug}`}
-      />
-    </Suspense>
-  );
+  redirect(`/ai-ml/python?view=grid&cat=${slug}`);
 }

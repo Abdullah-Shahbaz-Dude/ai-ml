@@ -1,6 +1,4 @@
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import CourseCatalogClient from "../../components/CourseCatalogClient";
+import { notFound, redirect } from "next/navigation";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 
 type Params = { slug: string };
@@ -61,37 +59,5 @@ export default async function Page(props: { params: Promise<Params> }) {
       (a, b) => (a.frontmatter.order ?? 1e9) - (b.frontmatter.order ?? 1e9),
     );
 
-  const chapters = topicsInCategory.map((t) => ({
-    title: t.frontmatter.title || t.slug,
-    description: t.frontmatter.description || category.description,
-    slug: t.slug,
-  }));
-
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <CourseCatalogClient
-        brandLabel="ScholarAI"
-        sidebarTitle="Course Catalog"
-        sidebarSubtitle="Generative AI & LLMs"
-        sidebarItems={[
-          {
-            label: "All Courses",
-            href: "/learn/generative-ai-llms",
-            active: false,
-            icon: "school",
-          },
-          ...GENAI_CATEGORIES.map((c) => ({
-            label: c.title,
-            href: `/learn/generative-ai-llms/${c.slug}`,
-            active: c.slug === slug,
-            icon: "auto_awesome",
-          })),
-        ]}
-        pageTitle={category.title}
-        pageDescription={category.description}
-        chapters={chapters}
-        baseHref={`/learn/generative-ai-llms/${slug}`}
-      />
-    </Suspense>
-  );
+  redirect(`/ai-ml/generative-ai-llms?view=grid&cat=${slug}`);
 }

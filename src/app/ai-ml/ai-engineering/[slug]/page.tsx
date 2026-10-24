@@ -1,6 +1,4 @@
-import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import CourseCatalogClient from "../../components/CourseCatalogClient";
+import { notFound, redirect } from "next/navigation";
 
 type Params = { slug: string };
 
@@ -286,33 +284,5 @@ export default async function Page(props: { params: Promise<Params> }) {
   const category = CATEGORIES.find((cat) => cat.slug === slug);
   if (!category) notFound();
 
-  return (
-    <Suspense
-      fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}
-    >
-      <CourseCatalogClient
-        brandLabel="ScholarAI"
-        sidebarTitle="Course Catalog"
-        sidebarSubtitle="AI Engineering Series"
-        sidebarItems={[
-          {
-            label: "All Courses",
-            href: "/learn/ai-engineering",
-            active: false,
-            icon: "school",
-          },
-          ...CATEGORIES.map((c) => ({
-            label: c.title,
-            href: `/learn/ai-engineering/${c.slug}`,
-            active: c.slug === slug,
-            icon: "school",
-          })),
-        ]}
-        pageTitle="Visual Exploration"
-        pageDescription="Discover our curated library of AI engineering modules. Each path is designed for clarity, depth, and scholarly excellence."
-        chapters={category.chapters}
-        baseHref={`/learn/ai-engineering/${slug}`}
-      />
-    </Suspense>
-  );
+  redirect(`/ai-ml/ai-engineering?view=grid&cat=${slug}`);
 }

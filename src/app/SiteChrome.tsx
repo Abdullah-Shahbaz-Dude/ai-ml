@@ -23,10 +23,15 @@ export function isAcademyPath(pathname: string) {
   return pathname === "/academy" || pathname.startsWith("/academy/");
 }
 
+export function isRoadmapPath(pathname: string) {
+  return pathname === "/roadmap" || pathname.startsWith("/roadmap/");
+}
+
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const learn = isLearnPath(pathname);
   const academy = isAcademyPath(pathname);
+  const roadmap = isRoadmapPath(pathname);
   const isReader = isLessonReaderPath(pathname);
 
   useEffect(() => {
@@ -58,7 +63,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
         className={
           isReader
             ? "flex min-h-0 flex-1 flex-col overflow-hidden"
-            : learn || academy
+            : learn || academy || roadmap
               ? "flex min-h-0 flex-1 flex-col"
               : "mx-auto max-w-6xl px-4 py-10 sm:py-12"
         }

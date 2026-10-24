@@ -49,6 +49,11 @@ const VIEW_COPY: Record<
     description: "Chapter-by-chapter theory, step-by-step solved exercises, and worked examples.",
     emptyMessage: "No chapters are available for this course yet.",
   },
+  grid: {
+    title: "Module Grid",
+    description: "Visual exploration cards for domain modules and units.",
+    emptyMessage: "No modules available yet.",
+  },
   exercise: {
     title: "Curriculum & Chapters",
     description: "Chapter-by-chapter theory, step-by-step solved exercises, and worked examples.",

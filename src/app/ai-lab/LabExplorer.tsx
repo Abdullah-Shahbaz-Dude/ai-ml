@@ -579,6 +579,25 @@ export const LAB_REGISTRY: LabDefinition[] = [
   ...AIML_LAB_REGISTRY,
 ];
 
+export const LAB_ALIASES: Record<string, string> = {
+  "matrix-mixing-eigenvectors": "matrix-transform",
+  "gaussian-distributions": "normal-dist",
+  "boolean-logic-gates": "logic-circuits",
+  "vector-decomposition": "vector-projection",
+  "simple-harmonic-motion": "wave-optics",
+  "shm": "wave-optics",
+  "logic-gates": "logic-circuits",
+  "sorting": "sorting-algorithms",
+  "pathfinding": "graph-pathfinding",
+  "quantization": "quantization-studio",
+  "attention": "attention-studio",
+  "convolution": "convolution-studio",
+  "optimizer": "optimizer-arena",
+  "neural": "neural-playground",
+  "kinematics-simulator": "kinematics",
+  "wave-optics-lab": "wave-optics",
+};
+
 export const STEM_CATEGORY_TABS = [
   { id: "all", label: `All STEM (${STEM_LAB_REGISTRY.length})` },
   { id: "math", label: `Mathematics (${STEM_LAB_REGISTRY.filter((l) => l.category === "math").length})` },
@@ -699,7 +718,8 @@ export function LabExplorer() {
 
   const activeLab = useMemo(() => {
     if (!activeLabId) return null;
-    return LAB_REGISTRY.find((l) => l.id === activeLabId) || null;
+    const resolvedId = LAB_ALIASES[activeLabId] || activeLabId;
+    return LAB_REGISTRY.find((l) => l.id === resolvedId) || null;
   }, [activeLabId]);
 
   // Sync nav rail track with active lab when active lab mounts
@@ -1261,7 +1281,7 @@ export function LabExplorer() {
             {/* Main Stage (Simulation Canvas) */}
             <main className="flex-1 min-w-0 w-full">
               <div className="rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-2xs overflow-hidden">
-                <LabComponent onNavigate={() => {}} />
+                <LabComponent onNavigate={() => {}} onOpenChapter={() => {}} />
               </div>
             </main>
           </div>

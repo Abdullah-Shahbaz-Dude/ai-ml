@@ -1,5 +1,6 @@
 export type AcademyIndexView =
   | "theory"
+  | "grid"
   | "exercise"
   | "syllabus"
   | "examples"
@@ -9,6 +10,7 @@ export type AcademyIndexView =
   | "resources";
 
 const NAMED_VIEWS = new Set<AcademyIndexView>([
+  "grid",
   "syllabus",
   "examples",
   "exercise",

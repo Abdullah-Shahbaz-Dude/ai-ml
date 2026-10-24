@@ -7,11 +7,13 @@ import { getLearnVideos } from "@/lib/content/learnVideos";
 import MachineLearningClient from "./MachineLearningClient";
 
 type Props = {
-  searchParams: Promise<{ view?: string }>;
+  searchParams: Promise<{ view?: string; cat?: string }>;
 };
 
 export default async function Page({ searchParams }: Props) {
-  const view = resolveAcademyIndexView(await searchParams);
+  const resolved = await searchParams;
+  const view = resolveAcademyIndexView(resolved);
+  const cat = resolved.cat;
   const topics = getAiMlSectionTopics("machine-learning");
   const videos =
     view === "lectures" ? getLearnVideos("machine-learning") : null;
@@ -27,6 +29,7 @@ export default async function Page({ searchParams }: Props) {
         view={view}
         videos={videos}
         extras={extras}
+        defaultCategorySlug={cat}
       />
     </Suspense>
   );
