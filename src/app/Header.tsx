@@ -7,14 +7,13 @@ import { useState, useRef, useEffect } from "react";
 import logo from "./logo.png";
 
 const NAV_LINKS = [
-  { href: "/", label: "AI/ML" },
-  { href: "/academy", label: "Academy" },
+  { href: "/ai-ml/python", label: "AI & ML" },
+  { href: "/academy", label: "STEM Academy" },
+  { href: "/ai-lab", label: "33+ Labs", isLab: true },
+  { href: "/practice", label: "Practice Arena" },
+  { href: "/roadmap", label: "Roadmap" },
   { href: "/blog", label: "Blog" },
   { href: "/projects", label: "Projects" },
-  { href: "/ai-lab", label: "AI LAB" },
-  { href: "/practice", label: "Practice" },
-  { href: "/papers", label: "Papers" },
-  { href: "/roadmap", label: "Roadmap" },
   { href: "/about", label: "About" },
 ];
 
@@ -22,17 +21,41 @@ const NAV_LINKS = [
 const SEARCH_DATA = [
   {
     title: "Pakistani Board Exam Prep & SLO MCQs",
-    description: "FBISE & Punjab Boards pairing schemes, chapter-wise MCQs, guess papers and formula vault",
+    description:
+      "FBISE & Punjab Boards pairing schemes, chapter-wise MCQs, guess papers and formula vault",
     category: "Exam Prep",
     url: "/academy/exam-prep",
-    keywords: ["exam", "prep", "board", "fbise", "punjab", "mcq", "pairing", "guess", "formula", "matric", "fsc"],
+    keywords: [
+      "exam",
+      "prep",
+      "board",
+      "fbise",
+      "punjab",
+      "mcq",
+      "pairing",
+      "guess",
+      "formula",
+      "matric",
+      "fsc",
+    ],
   },
   {
     title: "AI & STEM Interactive Laboratory (33+ Workstations)",
-    description: "Hands-on interactive workstations for Attention, Quantization, LoRA, RAG, and Physics/Math",
+    description:
+      "Hands-on interactive workstations for Attention, Quantization, LoRA, RAG, and Physics/Math",
     category: "AI Lab",
     url: "/ai-lab",
-    keywords: ["lab", "attention", "quantization", "lora", "rag", "transformer", "neural", "workstation", "interactive"],
+    keywords: [
+      "lab",
+      "attention",
+      "quantization",
+      "lora",
+      "rag",
+      "transformer",
+      "neural",
+      "workstation",
+      "interactive",
+    ],
   },
   // Python Fundamentals
   {
@@ -703,36 +726,47 @@ export default function Header() {
   if (hideHeader) return null;
 
   return (
-    <header className="sticky top-0 z-50 h-16 w-full border-b border-slate-200 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-full items-center justify-between gap-6 px-6 lg:px-8">
+    <header className="sticky top-0 z-50 h-16 w-full border-b border-slate-200/70 bg-[#f7f9fb]/90 backdrop-blur-md transition-colors px-6">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 sm:gap-6">
         <Link
           href="/"
-          className="flex shrink-0 items-center text-indigo-800"
+          className="flex shrink-0 items-center gap-3 group -ml-1.5 transition-all"
           aria-label="Theory of Intelligence"
         >
           <Image
             src={logo}
             alt=""
-            width={50}
-            height={50}
-            className="h-12 w-12 object-contain"
+            width={48}
+            height={48}
+            className="h-11 w-11 sm:h-12 sm:w-12 object-contain group-hover:scale-105 transition-transform"
             priority
           />
+          <div className="flex flex-col">
+            <div className="flex items-center gap-1 text-sm sm:text-base font-black tracking-tight text-[#0F172A] leading-tight">
+              <span>Theory of</span>
+              <span className="text-[#00D2B4]">Intelligence</span>
+            </div>
+            <div className="hidden sm:flex items-center gap-1.5 font-mono text-[9px] text-slate-500 uppercase tracking-widest leading-none pt-0.5">
+              <span>First Principles</span>
+              <span className="text-slate-300">•</span>
+              <span>STEM</span>
+            </div>
+          </div>
         </Link>
 
         {/* Global Search */}
         <div
-          className="relative hidden flex-1 max-w-md lg:block"
+          className="relative hidden flex-1 max-w-xs md:max-w-sm lg:block"
           ref={searchRef}
         >
           <div className="relative">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex w-full items-center gap-2 rounded-full bg-slate-100/50 px-4 py-1.5 text-xs text-slate-500 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+              className="flex w-full items-center gap-2.5 rounded-full bg-white/90 border border-slate-200/80 px-3.5 py-1.5 text-xs text-slate-500 transition-all hover:border-[#00D2B4]/60 hover:bg-white shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20 cursor-pointer"
             >
               <svg
-                className="h-4 w-4 text-slate-400"
+                className="h-3.5 w-3.5 text-slate-400"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -744,8 +778,10 @@ export default function Header() {
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                 />
               </svg>
-              <span className="flex-1 text-left">Search insights...</span>
-              <kbd className="hidden sm:inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white/70 px-2 py-1 text-[10px] text-slate-500">
+              <span className="flex-1 text-left font-sans text-xs">
+                Search 350+ lessons...
+              </span>
+              <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 border border-slate-200">
                 <span>⌘</span>K
               </kbd>
             </button>
@@ -757,8 +793,8 @@ export default function Header() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search insights..."
-                  className="w-full rounded-full border border-indigo-500 bg-white px-4 py-2 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                  placeholder="Search 350+ lessons, labs, MCQs..."
+                  className="w-full rounded-full border-2 border-[#00D2B4] bg-white px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none shadow-lg"
                   autoFocus
                 />
               </div>
@@ -812,7 +848,7 @@ export default function Header() {
                             {result.description}
                           </div>
                           <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-100 text-indigo-800">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#CCFBF1] text-[#0F766E] font-bold">
                               {result.category}
                             </span>
                             <span className="text-xs text-slate-400">
@@ -856,33 +892,57 @@ export default function Header() {
           )}
         </div>
 
-        {/* Desktop nav: visible from md up */}
+        {/* Desktop nav: visible from lg up */}
         <nav
-          className="hidden flex-1 items-center justify-end gap-6 text-sm font-medium text-slate-600 md:flex"
+          className="hidden items-center gap-5 text-xs font-semibold text-slate-600 lg:flex"
           aria-label="Main navigation"
         >
-          {NAV_LINKS.slice(0, 4).map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              className="whitespace-nowrap transition-colors hover:text-indigo-600"
-            >
-              {label}
-            </Link>
-          ))}
+          {NAV_LINKS.slice(0, 5).map(({ href, label, isLab }) => {
+            const active =
+              pathname === href || (href !== "/" && pathname.startsWith(href));
+            return (
+              <Link
+                key={href}
+                href={href}
+                className={`whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                  active
+                    ? "text-[#0F172A] font-bold"
+                    : "text-slate-700 hover:text-[#00D2B4]"
+                }`}
+              >
+                {isLab && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00D2B4] animate-pulse" />
+                )}
+                <span>{label}</span>
+              </Link>
+            );
+          })}
         </nav>
+
+        {/* Right Action CTA Pill */}
+        <div className="hidden sm:flex items-center gap-3">
+          <Link
+            href="/ai-lab"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md border-0 group whitespace-nowrap"
+          >
+            <span>AI Lab</span>
+            <span className="text-[#00D2B4] group-hover:translate-x-0.5 transition-transform">
+              →
+            </span>
+          </Link>
+        </div>
 
         {/* Mobile: hamburger button */}
         <button
           type="button"
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/70 text-slate-600 transition-colors hover:bg-slate-100 md:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
           aria-expanded={menuOpen}
           aria-label="Toggle menu"
         >
           {menuOpen ? (
             <svg
-              className="h-6 w-6"
+              className="h-5 w-5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -896,7 +956,7 @@ export default function Header() {
             </svg>
           ) : (
             <svg
-              className="h-6 w-6"
+              className="h-5 w-5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -915,21 +975,37 @@ export default function Header() {
       {/* Mobile nav: dropdown when menu open */}
       {menuOpen && (
         <nav
-          className="border-t border-slate-200 bg-white px-6 py-4 md:hidden"
+          className="border-t border-slate-200/80 bg-white px-6 py-4 lg:hidden shadow-lg"
           aria-label="Mobile navigation"
         >
-          <ul className="flex flex-col gap-1">
-            {NAV_LINKS.map(({ href, label }) => (
+          <ul className="flex flex-col gap-1.5">
+            {NAV_LINKS.map(({ href, label, isLab }) => (
               <li key={href}>
                 <Link
                   href={href}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-4 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-indigo-600"
+                  className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50 hover:text-[#00D2B4]"
                 >
-                  {label}
+                  <span className="flex items-center gap-2">
+                    {isLab && (
+                      <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
+                    )}
+                    <span>{label}</span>
+                  </span>
+                  <span className="text-slate-400 font-mono text-xs">→</span>
                 </Link>
               </li>
             ))}
+            <li className="pt-2">
+              <Link
+                href="/ai-lab"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white text-center shadow-md"
+              >
+                <span>Launch 33+ Labs</span>
+                <span className="text-[#00D2B4]">→</span>
+              </Link>
+            </li>
           </ul>
         </nav>
       )}
