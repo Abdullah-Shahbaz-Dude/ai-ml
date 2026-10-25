@@ -4,7 +4,12 @@ import {
   getSections,
 } from "@/lib/content/practice";
 import PracticeList from "./PracticeList";
-import CatalogShell from "../components/CatalogShell";
+
+export const metadata = {
+  title: "Practice Arena • FirstPrinciples AI",
+  description:
+    "Master AI, ML, and computational Python bedrock through interactive hands-on coding challenges executed in-browser with Pyodide.",
+};
 
 export default function PracticePage() {
   const categories = getCategories();
@@ -12,17 +17,12 @@ export default function PracticePage() {
   const questions = getQuestions();
 
   return (
-    <CatalogShell
-      activeHref="/practice"
-      title="Practice"
-      subtitle="Exercises"
-      icon="terminal"
-    >
+    <div className="w-full bg-[#f7f9fb] text-slate-900 selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
       <PracticeList
         categories={categories}
         sections={sections}
         questions={questions}
       />
-    </CatalogShell>
+    </div>
   );
 }

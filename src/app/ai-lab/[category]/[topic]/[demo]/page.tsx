@@ -25,7 +25,8 @@ export default async function AiLabDemoPage(props: Props) {
   if (!category || !topic || !demo) notFound();
 
   return (
-    <section className="space-y-6">
+    <div className="mx-auto max-w-6xl w-full px-4 py-8 sm:py-12 flex-1">
+      <section className="space-y-6">
       <LabBreadcrumbs
         items={[
           { href: "/ai-lab", label: "AI Lab" },
@@ -59,6 +60,7 @@ export default async function AiLabDemoPage(props: Props) {
       ) : null}
 
       <LabDemoFrame embed={demo.embed} />
-    </section>
+      </section>
+    </div>
   );
 }

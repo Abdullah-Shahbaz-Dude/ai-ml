@@ -27,19 +27,36 @@ export function isRoadmapPath(pathname: string) {
   return pathname === "/roadmap" || pathname.startsWith("/roadmap/");
 }
 
+export function isPracticePath(pathname: string) {
+  return pathname === "/practice" || pathname.startsWith("/practice/");
+}
+
+export function isPracticeIDEPath(pathname: string) {
+  const parts = pathname.split("/").filter(Boolean);
+  return parts[0] === "practice" && parts.length >= 2;
+}
+
+export function isAiLabPath(pathname: string) {
+  return pathname === "/ai-lab" || pathname.startsWith("/ai-lab/");
+}
+
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const learn = isLearnPath(pathname);
   const academy = isAcademyPath(pathname);
   const roadmap = isRoadmapPath(pathname);
+  const isPractice = isPracticePath(pathname);
+  const isAiLab = isAiLabPath(pathname);
   const isReader = isLessonReaderPath(pathname);
+  const isPracticeIDE = isPracticeIDEPath(pathname);
+  const isFullScreenApp = isReader || isPracticeIDE;
 
   useEffect(() => {
     rememberNavPath(pathname);
   }, [pathname]);
 
   useEffect(() => {
-    if (!isReader) return;
+    if (!isFullScreenApp) return;
     const html = document.documentElement;
     const { body } = document;
     const prevHtmlOverflow = html.style.overflow;
@@ -54,23 +71,23 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       html.style.overflow = prevHtmlOverflow;
       body.style.overflow = prevBodyOverflow;
     };
-  }, [isReader]);
+  }, [isFullScreenApp]);
 
   return (
     <>
       <Header />
       <main
         className={
-          isReader
+          isFullScreenApp
             ? "flex min-h-0 flex-1 flex-col overflow-hidden"
-            : learn || academy || roadmap
+            : learn || academy || roadmap || isPractice || isAiLab
               ? "flex min-h-0 flex-1 flex-col"
               : "mx-auto max-w-6xl px-4 py-10 sm:py-12"
         }
       >
         {children}
       </main>
-      {isReader ? null : <Footer />}
+      {isFullScreenApp ? null : <Footer />}
       <FloatingChatWidget />
     </>
   );
