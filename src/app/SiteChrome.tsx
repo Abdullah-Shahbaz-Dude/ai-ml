@@ -52,6 +52,19 @@ export function isAboutPath(pathname: string) {
   return pathname === "/about" || pathname.startsWith("/about/");
 }
 
+export function isAiTutorPath(pathname: string) {
+  return pathname === "/ai-tutor" || pathname.startsWith("/ai-tutor/");
+}
+
+export function isLoginPath(pathname: string) {
+  return (
+    pathname === "/login" ||
+    pathname.startsWith("/login/") ||
+    pathname === "/signup" ||
+    pathname.startsWith("/signup/")
+  );
+}
+
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const learn = isLearnPath(pathname);
@@ -62,9 +75,11 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
   const isBlog = isBlogPath(pathname);
   const isPapers = isPapersPath(pathname);
   const isAbout = isAboutPath(pathname);
+  const isAiTutor = isAiTutorPath(pathname);
+  const isLogin = isLoginPath(pathname);
   const isReader = isLessonReaderPath(pathname);
   const isPracticeIDE = isPracticeIDEPath(pathname);
-  const isFullScreenApp = isReader || isPracticeIDE;
+  const isFullScreenApp = isReader || isPracticeIDE || isAiTutor;
 
   useEffect(() => {
     rememberNavPath(pathname);
@@ -95,7 +110,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
         className={
           isFullScreenApp
             ? "flex min-h-0 flex-1 flex-col overflow-hidden"
-            : learn || academy || roadmap || isPractice || isAiLab || isBlog || isPapers || isAbout
+            : learn || academy || roadmap || isPractice || isAiLab || isBlog || isPapers || isAbout || isLogin
               ? "flex min-h-0 flex-1 flex-col"
               : "mx-auto max-w-6xl px-4 py-10 sm:py-12"
         }
@@ -103,7 +118,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
         {children}
       </main>
       {isFullScreenApp ? null : <Footer />}
-      <FloatingChatWidget />
+      {isAiTutor ? null : <FloatingChatWidget />}
     </>
   );
 }

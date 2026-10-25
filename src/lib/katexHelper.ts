@@ -224,7 +224,7 @@ export function parseMathMarkdown(content: string): string {
 
   // 3. Replace inline math: $...$
   processed = processed.replace(/\$([^\$\n]+?)\$/g, (_, math) => {
-    return `<span class="inline-math px-1.5 py-0.5 rounded bg-indigo-50/60 text-indigo-950 font-medium">${renderLatexToHtml(math.trim(), false)}</span>`;
+    return `<span class="inline-math px-1.5 py-0.5 rounded bg-teal-50/80 text-[#0F172A] border border-teal-200/60 font-medium">${renderLatexToHtml(math.trim(), false)}</span>`;
   });
 
   // 4. Replace backticked formulas that contain LaTeX math syntax: `\frac...` or `f(x) = ...` or `R = ...`
@@ -233,7 +233,7 @@ export function parseMathMarkdown(content: string): string {
     // Check if it looks like a math formula
     const isMath = /\\(?:frac|sqrt|int|sum|Delta|alpha|beta|pi|text|times|cdot|to|pm|ne|le|ge)|[=^_\±\×\·\≠\≤\≥\√]|v_i|v_f|det\(|m_1|q\s*≠/.test(trimmed);
     if (isMath) {
-      return `<span class="inline-math px-1.5 py-0.5 rounded bg-indigo-50/60 text-indigo-950 font-medium">${renderLatexToHtml(trimmed, false)}</span>`;
+      return `<span class="inline-math px-1.5 py-0.5 rounded bg-teal-50/80 text-[#0F172A] border border-teal-200/60 font-medium">${renderLatexToHtml(trimmed, false)}</span>`;
     }
     return fullMatch;
   });
@@ -255,7 +255,7 @@ export function parseMathMarkdown(content: string): string {
       if (right.includes('the') || right.includes('is') || right.includes('to') || right.includes('of')) {
         return match;
       }
-      return `<span class="inline-math px-1.5 py-0.5 rounded bg-indigo-50/60 text-indigo-950 font-medium">${renderLatexToHtml(`${left} ${op} ${right}`, false)}</span>`;
+      return `<span class="inline-math px-1.5 py-0.5 rounded bg-teal-50/80 text-[#0F172A] border border-teal-200/60 font-medium">${renderLatexToHtml(`${left} ${op} ${right}`, false)}</span>`;
     }
   );
 
@@ -263,7 +263,7 @@ export function parseMathMarkdown(content: string): string {
   processed = processed.replace(
     /(?:^|\s)(√\d+|√[a-zA-Z]|√\([^)]+\)|√\[[^\]]+\])(?=[,\.;\)\!\?\s]|$)/g,
     (match, root) => {
-      const rendered = `<span class="inline-math px-1.5 py-0.5 rounded bg-indigo-50/60 text-indigo-950 font-medium">${renderLatexToHtml(root, false)}</span>`;
+      const rendered = `<span class="inline-math px-1.5 py-0.5 rounded bg-teal-50/80 text-[#0F172A] border border-teal-200/60 font-medium">${renderLatexToHtml(root, false)}</span>`;
       return match.startsWith(' ') ? ` ${rendered}` : rendered;
     }
   );

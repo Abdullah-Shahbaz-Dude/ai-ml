@@ -6,15 +6,88 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import logo from "./logo.png";
 
-const NAV_LINKS = [
+interface PrimaryNavLink {
+  href: string;
+  label: string;
+  isLab?: boolean;
+}
+
+const PRIMARY_NAV_LINKS: PrimaryNavLink[] = [
   { href: "/ai-ml", label: "AI & ML" },
   { href: "/academy", label: "STEM Academy" },
-  { href: "/ai-lab", label: "33+ Labs", isLab: true },
-  { href: "/practice", label: "Practice Arena" },
-  { href: "/roadmap", label: "Roadmap" },
-  { href: "/blog", label: "Blog" },
-  { href: "/papers", label: "Papers & Library" },
-  { href: "/about", label: "About" },
+];
+
+const MORE_DROPDOWN_SECTIONS = [
+  {
+    category: "Interactive Workstations",
+    items: [
+      {
+        title: "33+ GPU Labs",
+        desc: "Interactive WebGL 3D loss surfaces & tensor simulators",
+        href: "/ai-lab",
+        icon: "science",
+        badge: "33+ Labs",
+        isLab: true,
+      },
+      {
+        title: "Practice Arena",
+        desc: "LeetCode & NeetCode style algorithmic coding playground",
+        href: "/practice",
+        icon: "code",
+        badge: "IDE",
+      },
+    ],
+  },
+  {
+    category: "Architecture & Research",
+    items: [
+      {
+        title: "Learning Roadmap",
+        desc: "Interactive visual pathway from bedrock to frontier AI",
+        href: "/roadmap",
+        icon: "account_tree",
+        badge: "Graph",
+      },
+      {
+        title: "Seminal Papers Vault",
+        desc: "Landmark publications & canon CS textbooks",
+        href: "/papers",
+        icon: "menu_book",
+        badge: "Vault",
+      },
+      {
+        title: "Research Blog",
+        desc: "Mathematical deep dives and hardware systems",
+        href: "/blog",
+        icon: "edit_note",
+        badge: "Essays",
+      },
+    ],
+  },
+  {
+    category: "Academic & Board Prep",
+    items: [
+      {
+        title: "Board Exam Prep & MCQs",
+        desc: "SLO questions, pairing schemes & guess papers",
+        href: "/academy/exam-prep",
+        icon: "fact_check",
+        badge: "Quizzes",
+      },
+    ],
+  },
+  {
+    category: "Platform & Origin",
+    items: [
+      {
+        title: "About Theory of Intelligence",
+        desc: "First-principles manifesto, pedagogy & mission",
+        href: "/about",
+        icon: "info",
+        badge: "Manifesto",
+      },
+    ],
+  },
 ];
 
 const AIML_DROPDOWN_TRACKS = [
@@ -747,7 +820,7 @@ export default function Header() {
   const hideHeader =
     (pathParts[0] === "academy" && pathParts.length >= 4) ||
     pathParts[0] === "learn" ||
-    (pathParts[0] === "ai-ml" && pathParts.length >= 3);
+    (pathParts[0] === "ai-ml" && pathParts.length >= 4);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -763,6 +836,38 @@ export default function Header() {
   const [selectedStemGrade, setSelectedStemGrade] = useState<StemGradeId>("11th");
   const stemTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
+  const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
+  const [mobileMoreExpanded, setMobileMoreExpanded] = useState(false);
+  const moreTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("aiml_auth_user");
+      if (saved) setUser(JSON.parse(saved));
+    } catch {}
+
+    const handleAuthChange = () => {
+      try {
+        const saved = localStorage.getItem("aiml_auth_user");
+        if (saved) setUser(JSON.parse(saved));
+        else setUser(null);
+      } catch {}
+    };
+
+    window.addEventListener("aiml_auth_changed", handleAuthChange);
+    return () => window.removeEventListener("aiml_auth_changed", handleAuthChange);
+  }, []);
+
+  const handleSignOut = () => {
+    try {
+      localStorage.removeItem("aiml_auth_user");
+      window.dispatchEvent(new CustomEvent("aiml_auth_changed"));
+    } catch {}
+    setUser(null);
+  };
+
   useEffect(() => {
     const match = pathname.match(/\/academy\/(9th|10th|11th|12th)/);
     if (match && match[1]) {
@@ -774,6 +879,7 @@ export default function Header() {
     return () => {
       if (aimlTimeoutRef.current) clearTimeout(aimlTimeoutRef.current);
       if (stemTimeoutRef.current) clearTimeout(stemTimeoutRef.current);
+      if (moreTimeoutRef.current) clearTimeout(moreTimeoutRef.current);
     };
   }, []);
 
@@ -1031,7 +1137,7 @@ export default function Header() {
           className="hidden items-center gap-5 text-xs font-semibold text-slate-600 lg:flex"
           aria-label="Main navigation"
         >
-          {NAV_LINKS.map(({ href, label, isLab }) => {
+          {PRIMARY_NAV_LINKS.map(({ href, label, isLab }) => {
             if (href === "/ai-ml") {
               const active =
                 pathname === "/ai-ml" ||
@@ -1298,19 +1404,160 @@ export default function Header() {
               </Link>
             );
           })}
+
+          {/* "More" Dropdown Mega Flyout */}
+          <div
+            className="relative"
+            onMouseEnter={() => {
+              if (moreTimeoutRef.current) clearTimeout(moreTimeoutRef.current);
+              setMoreDropdownOpen(true);
+            }}
+            onMouseLeave={() => {
+              moreTimeoutRef.current = setTimeout(() => {
+                setMoreDropdownOpen(false);
+              }, 200);
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setMoreDropdownOpen((prev) => !prev)}
+              className={`whitespace-nowrap transition-colors flex items-center gap-1 py-2 cursor-pointer ${
+                moreDropdownOpen ||
+                ["/roadmap", "/papers", "/blog", "/about", "/ai-lab", "/practice"].some((p) => pathname.startsWith(p)) ||
+                pathname.includes("/academy/exam-prep")
+                  ? "text-[#0F172A] font-bold"
+                  : "text-slate-700 hover:text-[#00D2B4]"
+              }`}
+            >
+              <span>More</span>
+              <span
+                className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
+                  moreDropdownOpen ? "rotate-180 text-[#00D2B4]" : "text-slate-400"
+                }`}
+              >
+                expand_more
+              </span>
+            </button>
+
+            {/* Flyout Mega Menu */}
+            {moreDropdownOpen && (
+              <div
+                className="absolute top-full right-0 mt-1 w-[600px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                onMouseEnter={() => {
+                  if (moreTimeoutRef.current) clearTimeout(moreTimeoutRef.current);
+                }}
+                onMouseLeave={() => {
+                  moreTimeoutRef.current = setTimeout(() => {
+                    setMoreDropdownOpen(false);
+                  }, 200);
+                }}
+              >
+                <div className="grid grid-cols-2 gap-x-5 gap-y-3.5">
+                  {MORE_DROPDOWN_SECTIONS.map((section) => (
+                    <div key={section.category} className="space-y-1">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 pb-1 border-b border-slate-100">
+                        {section.category}
+                      </div>
+                      <div className="space-y-1 pt-0.5">
+                        {section.items.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={() => setMoreDropdownOpen(false)}
+                            className="group flex items-start gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition-colors"
+                          >
+                            <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-all mt-0.5">
+                              <span className="material-symbols-outlined text-[15px]">
+                                {item.icon}
+                              </span>
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center justify-between gap-1">
+                                <span className="text-xs font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors truncate">
+                                  {item.title}
+                                </span>
+                                <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-slate-100 text-slate-500 font-semibold group-hover:bg-teal-50 group-hover:text-teal-700">
+                                  {item.badge}
+                                </span>
+                              </div>
+                              <p className="text-[10px] text-slate-500 line-clamp-1 leading-snug">
+                                {item.desc}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Bottom Bar: Quick Launch AI Tutor */}
+                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 px-4 py-2.5 rounded-b-2xl">
+                  <span className="text-slate-500 font-mono text-[10px]">
+                    Interactive Workstations & Research
+                  </span>
+                  <Link
+                    href="/ai-tutor"
+                    onClick={() => setMoreDropdownOpen(false)}
+                    className="inline-flex items-center gap-1 font-bold text-[#00A890] hover:text-[#0F766E]"
+                  >
+                    <span>Launch TOI Workstation</span>
+                    <span className="material-symbols-outlined text-[14px]">
+                      auto_awesome
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
         </nav>
 
-        {/* Right Action CTA Pill */}
-        <div className="hidden sm:flex items-center gap-3">
+        {/* Right Action: Flagship TOI + Black Sign In Button */}
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Flagship Prominent TOI Button (Vibrant Teal) */}
           <Link
-            href="/ai-lab"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md border-0 group whitespace-nowrap"
+            href="/ai-tutor"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#00D2B4] hover:bg-[#00c2a6] px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-black uppercase tracking-wider text-[#0F172A] transition-all shadow-[0_2px_12px_rgba(0,210,180,0.35)] hover:shadow-[0_4px_16px_rgba(0,210,180,0.45)] hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
+            title="Launch TOI Workstation"
           >
-            <span>AI Lab</span>
-            <span className="text-[#00D2B4] group-hover:translate-x-0.5 transition-transform">
-              →
+            <span className="material-symbols-outlined text-[17px] text-[#0F172A] group-hover:rotate-12 transition-transform">
+              auto_awesome
+            </span>
+            <span>TOI</span>
+            <span className="hidden sm:inline-flex items-center rounded-full bg-[#0F172A]/10 px-1.5 py-0.5 text-[9px] font-mono font-bold text-[#0F172A]">
+              Gemini
             </span>
           </Link>
+
+          {/* Black Sign In / User Profile Button */}
+          {user ? (
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-white transition-all shadow-xs cursor-pointer border border-slate-800"
+              title="Click to sign out"
+            >
+              <div className="h-4 w-4 rounded-full bg-[#00D2B4] text-[#0F172A] text-[10px] font-black flex items-center justify-center shrink-0">
+                {(user.name || "U").charAt(0).toUpperCase()}
+              </div>
+              <span className="hidden sm:inline max-w-[80px] truncate text-slate-200">
+                {user.name.split(" ")[0]}
+              </span>
+              <span className="text-slate-400 text-[10px] uppercase font-mono hover:text-rose-400">
+                Exit
+              </span>
+            </button>
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900"
+            >
+              <span className="material-symbols-outlined text-[16px] text-slate-300">
+                login
+              </span>
+              <span>Sign In</span>
+            </Link>
+          )}
         </div>
 
         {/* Mobile: hamburger button */}
@@ -1356,11 +1603,79 @@ export default function Header() {
       {/* Mobile nav: dropdown when menu open */}
       {menuOpen && (
         <nav
-          className="border-t border-slate-200/80 bg-white px-6 py-4 lg:hidden shadow-lg"
+          className="border-t border-slate-200/80 bg-white px-6 py-4 lg:hidden shadow-lg max-h-[85vh] overflow-y-auto"
           aria-label="Mobile navigation"
         >
-          <ul className="flex flex-col gap-1.5">
-            {NAV_LINKS.map(({ href, label, isLab }) => {
+          <ul className="flex flex-col gap-2">
+            {/* Flagship AI Tutor Mobile Banner */}
+            <li className="pb-2">
+              <Link
+                href="/ai-tutor"
+                onClick={() => setMenuOpen(false)}
+                className="w-full relative group block p-[1.5px] rounded-2xl overflow-hidden cursor-pointer shadow-md text-left"
+              >
+                <span className="absolute inset-[-100%] animate-gradient-border bg-gradient-to-r from-[#00D2B4] via-indigo-500 to-[#00D2B4]" />
+                <div className="relative flex items-center justify-between rounded-[14.5px] bg-[#00D2B4] px-4 py-3 text-[#0F172A]">
+                  <div className="flex items-center gap-3">
+                    <span className="material-symbols-outlined text-[22px] text-[#0F172A] animate-pulse">
+                      auto_awesome
+                    </span>
+                    <div>
+                      <div className="font-extrabold text-sm text-[#0F172A] flex items-center gap-2">
+                        <span>TOI Workstation</span>
+                        <span className="rounded-full bg-[#0F172A]/15 border border-[#0F172A]/20 px-1.5 py-0.2 text-[9px] font-mono font-bold text-[#0F172A]">
+                          GEMINI
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-slate-800">
+                        Theory of Intelligence: derivations, code & exam MCQs
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-[#0F172A] font-mono text-xs font-black">Launch →</span>
+                </div>
+              </Link>
+            </li>
+
+            {/* Mobile Auth Status / Sign In Button */}
+            <li className="pb-2">
+              {user ? (
+                <div className="flex items-center justify-between rounded-xl bg-slate-100 px-4 py-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-6 w-6 rounded-full bg-[#00D2B4] text-[#0F172A] text-xs font-bold flex items-center justify-center">
+                      {(user.name || "U").charAt(0).toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-slate-800 truncate max-w-[140px]">{user.name}</div>
+                      <div className="text-[10px] text-slate-500 truncate max-w-[140px]">{user.email}</div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleSignOut();
+                      setMenuOpen(false);
+                    }}
+                    className="text-xs font-bold text-rose-600 hover:text-rose-700 px-2.5 py-1 rounded-lg border border-rose-200 bg-white cursor-pointer"
+                  >
+                    Sign Out
+                  </button>
+                </div>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white text-center shadow-xs hover:bg-[#1E293B]"
+                >
+                  <span className="material-symbols-outlined text-[16px] text-slate-300">
+                    login
+                  </span>
+                  <span>Sign In / Create Account</span>
+                </Link>
+              )}
+            </li>
+
+            {PRIMARY_NAV_LINKS.map(({ href, label, isLab }) => {
               if (href === "/ai-ml") {
                 return (
                   <li key={href} className="border-b border-slate-100 pb-1 mb-1">
@@ -1517,11 +1832,62 @@ export default function Header() {
                 </li>
               );
             })}
+
+            {/* Mobile Collapsible "More Destinations" Accordion */}
+            <li className="border-t border-slate-100 pt-1 mt-1">
+              <button
+                type="button"
+                onClick={() => setMobileMoreExpanded((prev) => !prev)}
+                className="w-full flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50 cursor-pointer"
+                aria-label="Toggle more destinations"
+              >
+                <span className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-slate-400">
+                    explore
+                  </span>
+                  <span>More Destinations & Vaults</span>
+                </span>
+                <span className="material-symbols-outlined text-base text-slate-400">
+                  {mobileMoreExpanded ? "expand_less" : "expand_more"}
+                </span>
+              </button>
+
+              {mobileMoreExpanded && (
+                <div className="pl-4 pr-2 py-2 space-y-3 bg-slate-50/70 rounded-xl mb-2">
+                  {MORE_DROPDOWN_SECTIONS.map((section) => (
+                    <div key={section.category} className="space-y-1">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 pt-1">
+                        {section.category}
+                      </div>
+                      {section.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="flex items-center justify-between py-2 px-2 text-xs font-semibold text-slate-700 hover:text-[#00D2B4] hover:bg-white rounded-lg transition-colors"
+                        >
+                          <span className="flex items-center gap-2">
+                            <span className="material-symbols-outlined text-[15px] text-[#00A890]">
+                              {item.icon}
+                            </span>
+                            <span>{item.title}</span>
+                          </span>
+                          <span className="font-mono text-[9px] px-1 py-0.2 rounded bg-slate-200/60 text-slate-600 font-bold">
+                            {item.badge}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </li>
+
             <li className="pt-2">
               <Link
                 href="/ai-lab"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white text-center shadow-md"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white text-center shadow-md hover:bg-[#1E293B]"
               >
                 <span>Launch 33+ Labs</span>
                 <span className="text-[#00D2B4]">→</span>

@@ -67,86 +67,90 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
   return (
     <div className={`flex gap-3 ${isBot ? "justify-start" : "justify-end"} text-xs sm:text-sm`}>
       {isBot && (
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-xs">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-[#00D2B4] shadow-xs border border-slate-700/40">
           <Bot className="h-4 w-4" />
         </div>
       )}
 
       <div
-        className={`relative max-w-[85%] rounded-2xl p-4 shadow-xs leading-relaxed ${
+        className={`relative max-w-[85%] rounded-2xl p-4 sm:p-5 shadow-xs leading-relaxed ${
           isBot
-            ? "border border-slate-200 bg-white text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
-            : "bg-indigo-600 text-white shadow-indigo-600/20"
+            ? "border border-slate-200/90 bg-white text-slate-800 shadow-sm"
+            : "bg-[#0F172A] text-white shadow-md border border-slate-800"
         }`}
       >
         {/* Role Persona Tag */}
         {isBot && message.roleMode && (
-          <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-1.5 text-[10px] font-semibold text-slate-400">
-            <span className="flex items-center gap-1 uppercase tracking-wider text-indigo-600">
-              <Sparkles className="h-3 w-3" />
+          <div className="mb-2.5 flex items-center justify-between border-b border-slate-100 pb-2 text-[10px] font-semibold text-slate-400">
+            <span className="flex items-center gap-1.5 uppercase tracking-wider text-[#0F766E] font-bold">
+              <Sparkles className="h-3 w-3 text-[#00D2B4]" />
               {message.roleMode} mode
             </span>
-            {message.model && <span className="font-mono">{message.model}</span>}
+            {message.model && (
+              <span className="font-mono text-[9px] bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded">
+                {message.model}
+              </span>
+            )}
           </div>
         )}
 
         {/* Content */}
         {isBot ? (
           <div
-            className="prose prose-sm max-w-none text-slate-800 dark:text-slate-200 prose-pre:bg-slate-900 prose-pre:text-slate-100"
+            className="prose prose-sm max-w-none text-slate-800 prose-p:text-slate-800 prose-p:leading-relaxed prose-headings:text-[#0F172A] prose-strong:text-[#0F172A] prose-strong:font-bold prose-code:text-[#0F172A] prose-code:bg-slate-100 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-[#0F172A] prose-pre:text-slate-100 prose-pre:rounded-xl prose-pre:border prose-pre:border-slate-800"
             dangerouslySetInnerHTML={{
               __html: parseMathMarkdown(message.content),
             }}
           />
         ) : (
-          <p className="whitespace-pre-wrap">{message.content}</p>
+          <p className="whitespace-pre-wrap font-medium text-white">{message.content}</p>
         )}
 
         {/* Action Toolbar for AI message */}
         {isBot && (
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 text-slate-400">
-            <div className="flex items-center gap-2">
+          <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5 text-slate-400">
+            <div className="flex items-center gap-1.5">
               <button
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] hover:bg-slate-100 hover:text-slate-700 transition"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer"
                 title="Copy to clipboard"
               >
-                {copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
-                {copied ? "Copied" : "Copy"}
+                {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                <span>{copied ? "Copied" : "Copy"}</span>
               </button>
 
               <button
                 onClick={handleToggleSpeak}
-                className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] hover:bg-slate-100 hover:text-slate-700 transition"
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition cursor-pointer"
                 title="Voice narration"
               >
                 {isSpeaking ? (
-                  <VolumeX className="h-3 w-3 text-indigo-600 animate-pulse" />
+                  <VolumeX className="h-3.5 w-3.5 text-[#00A890] animate-pulse" />
                 ) : (
-                  <Volume2 className="h-3 w-3" />
+                  <Volume2 className="h-3.5 w-3.5" />
                 )}
-                {isSpeaking ? "Stop" : "Listen"}
+                <span>{isSpeaking ? "Stop" : "Listen"}</span>
               </button>
             </div>
 
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setFeedback("liked")}
-                className={`rounded p-1 transition ${
+                className={`rounded-lg p-1.5 transition cursor-pointer ${
                   feedback === "liked" ? "text-emerald-600 bg-emerald-50" : "hover:text-slate-700 hover:bg-slate-100"
                 }`}
                 title="Helpful"
               >
-                <ThumbsUp className="h-3 w-3" />
+                <ThumbsUp className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => setFeedback("disliked")}
-                className={`rounded p-1 transition ${
+                className={`rounded-lg p-1.5 transition cursor-pointer ${
                   feedback === "disliked" ? "text-rose-600 bg-rose-50" : "hover:text-slate-700 hover:bg-slate-100"
                 }`}
                 title="Needs improvement"
               >
-                <ThumbsDown className="h-3 w-3" />
+                <ThumbsDown className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
@@ -154,7 +158,7 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
       </div>
 
       {!isBot && (
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-slate-700">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-slate-200 text-[#0F172A] font-bold shadow-xs">
           <User className="h-4 w-4" />
         </div>
       )}

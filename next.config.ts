@@ -34,6 +34,16 @@ const nextConfig: NextConfig = {
         destination: "/ai-ml/:path*",
         permanent: true,
       },
+      {
+        source: "/academy/matric",
+        destination: "/academy/9th",
+        permanent: true,
+      },
+      {
+        source: "/academy/fsc",
+        destination: "/academy/11th",
+        permanent: true,
+      },
     ];
   },
 };

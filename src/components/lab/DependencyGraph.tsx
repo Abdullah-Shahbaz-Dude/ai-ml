@@ -1302,7 +1302,7 @@ export const DependencyGraph: React.FC<DependencyGraphProps> = ({
                 className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
               >
                 <Bot className="w-4 h-4" />
-                <span>Ask Ustadh StackLync About This Bridge</span>
+                <span>Ask TOI About This Bridge</span>
               </button>
             </div>
           ) : selectedNode ? (
@@ -1753,7 +1753,7 @@ export const DependencyGraph: React.FC<DependencyGraphProps> = ({
                                 className="w-full py-1.5 px-3 rounded-lg bg-stone-100 hover:bg-indigo-50 hover:text-indigo-700 text-stone-700 font-medium text-[11px] flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-stone-200"
                               >
                                 <Bot className="w-3.5 h-3.5 text-indigo-600" />
-                                <span>Ask Ustadh StackLync to Explain: "{sub.title}"</span>
+                                <span>Ask TOI to Explain: "{sub.title}"</span>
                               </button>
                             </div>
                           )}
@@ -1835,7 +1835,7 @@ export const DependencyGraph: React.FC<DependencyGraphProps> = ({
                   className="w-full py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
                 >
                   <Bot className="w-4 h-4 text-emerald-400" />
-                  <span>Ask Ustadh StackLync About {selectedNode.shortName}</span>
+                  <span>Ask TOI About {selectedNode.shortName}</span>
                 </button>
               </div>
             </div>

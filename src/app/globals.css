@@ -28,6 +28,14 @@
   border-radius: 10px;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 html {
   font-size: 18px;
   overflow-x: hidden;
@@ -756,6 +764,23 @@ div[id^="mermaid-"]:not(.mermaid-diagram *) {
   pointer-events: none !important;
   opacity: 0 !important;
   z-index: -9999 !important;
+}
+
+@keyframes gradient-border-spin {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-border {
+  background-size: 200% 200%;
+  animation: gradient-border-spin 4s ease infinite;
 }
 
 
