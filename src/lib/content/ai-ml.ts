@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Metadata } from "next";
 
 export type AiMlTopicFrontmatter = {
   title: string;
@@ -117,4 +118,101 @@ export function getAiMlSectionTopics(sectionSlug: string): LearnTopicMeta[] {
   }
 
   return topics;
+}
+
+export function createAiMlTopicMetadata(
+  section: string,
+  sectionTitle: string,
+  slug: string,
+  topic: string,
+): Metadata {
+  const topics = getAiMlSectionTopics(section);
+  const meta = topics.find((t) => t.slug === topic);
+  const title =
+    meta?.frontmatter.title ||
+    topic
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+  const description =
+    meta?.frontmatter.description ||
+    `Master ${title} in the ${sectionTitle} curriculum on Theory of Intelligence (TOI). First-principles tutorials, math derivations, and hands-on code.`;
+  const url = `https://theoryofintelligence.com/ai-ml/${section}/${slug}/${topic}`;
+
+  return {
+    title: `${title} | ${sectionTitle} | Theory of Intelligence`,
+    description,
+    keywords: [
+      title,
+      sectionTitle,
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Deep Learning",
+      "Theory of Intelligence",
+      "TOI",
+      ...(meta?.frontmatter.tags ?? []),
+    ],
+    alternates: {
+      canonical: url,
+    },
+    openGraph: {
+      title: `${title} | ${sectionTitle}`,
+      description,
+      url,
+      type: "article",
+      images: [
+        {
+          url: "/apple-icon.png",
+          width: 512,
+          height: 512,
+          alt: `${title} - Theory of Intelligence`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | ${sectionTitle}`,
+      description,
+      images: ["/apple-icon.png"],
+    },
+  };
+}
+
+export function createAiMlBreadcrumbSchema(
+  section: string,
+  sectionTitle: string,
+  slug: string,
+  topic: string,
+  topicTitle: string,
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://theoryofintelligence.com",
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI & ML Curriculum",
+        "item": "https://theoryofintelligence.com/ai-ml",
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": sectionTitle,
+        "item": `https://theoryofintelligence.com/ai-ml/${section}`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": topicTitle,
+        "item": `https://theoryofintelligence.com/ai-ml/${section}/${slug}/${topic}`,
+      },
+    ],
+  };
 }

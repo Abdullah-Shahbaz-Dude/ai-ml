@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
+import {
+  getAiMlSectionTopics,
+  createAiMlTopicMetadata,
+  createAiMlBreadcrumbSchema,
+} from "@/lib/content/ai-ml";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import LessonPageLayout from "@/app/ai-ml/components/LessonPageLayout";
 import { getLearnLessonVideo } from "@/lib/content/learnVideos";
@@ -17,6 +22,13 @@ export function generateStaticParams() {
       slug: t.frontmatter.category as string,
       topic: t.slug,
     }));
+}
+
+export async function generateMetadata(props: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { slug, topic } = await props.params;
+  return createAiMlTopicMetadata("deep-learning", "Deep Learning", slug, topic);
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
@@ -80,18 +92,32 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
 
+  const schema = createAiMlBreadcrumbSchema(
+    "deep-learning",
+    "Deep Learning",
+    slug,
+    topic,
+    meta?.frontmatter.title || topic,
+  );
+
   return (
-    <LessonPageLayout
-      sectionLabel="Deep Learning"
-      sectionSlug="deep-learning"
-      categorySlug={slug}
-      topicsInCategory={topicsInCategory}
-      currentTopicSlug={topic}
-      meta={meta}
-      markdown={content}
-      video={video}
-    >
-      <LessonMarkdown markdown={content} headingId={headingId} />
-    </LessonPageLayout>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <LessonPageLayout
+        sectionLabel="Deep Learning"
+        sectionSlug="deep-learning"
+        categorySlug={slug}
+        topicsInCategory={topicsInCategory}
+        currentTopicSlug={topic}
+        meta={meta}
+        markdown={content}
+        video={video}
+      >
+        <LessonMarkdown markdown={content} headingId={headingId} />
+      </LessonPageLayout>
+    </>
   );
 }

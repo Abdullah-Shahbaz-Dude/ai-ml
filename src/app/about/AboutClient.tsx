@@ -15,7 +15,7 @@ import {
 
 export default function AboutClient() {
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const contactEmail = "abdullah.shahbaz@firstprinciplesai.com";
+  const contactEmail = "abdullah.shahbaz@theoryofintelligence.com";
 
   const handleCopyEmail = () => {
     if (typeof window !== "undefined") {

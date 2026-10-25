@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import AcademyHubClient from "./components/AcademyHubClient";
 
 export const metadata: Metadata = {
-  title: "Academy & Board Exam Prep | FirstPrinciplesAI",
+  title: "Academy & Board Exam Prep | Theory of Intelligence",
   description:
     "Master high-school and college sciences from first principles. Complete curriculum across Class 9th, 10th, 11th, 12th, FBISE, and Punjab Boards with solved textbook exercises and past-paper MCQs.",
 };

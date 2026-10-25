@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!milestone) {
     return {
-      title: "Visual Architecture Graph | FirstPrinciples AI",
+      title: "Visual Architecture Graph | Theory of Intelligence",
       description: "Interactive visual learning pathway architecture and flowcharts.",
     };
   }

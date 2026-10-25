@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import path from "node:path";
-import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
+import {
+  getAiMlSectionTopics,
+  createAiMlTopicMetadata,
+  createAiMlBreadcrumbSchema,
+} from "@/lib/content/ai-ml";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import LessonPageLayout from "@/app/ai-ml/components/LessonPageLayout";
 import LessonMarkdown from "@/app/ai-ml/components/LessonMarkdown";
@@ -16,6 +21,18 @@ export function generateStaticParams() {
       slug: t.frontmatter.category as string,
       topic: t.slug,
     }));
+}
+
+export async function generateMetadata(props: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { slug, topic } = await props.params;
+  return createAiMlTopicMetadata(
+    "ai-specializations",
+    "AI Specializations",
+    slug,
+    topic,
+  );
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
@@ -71,17 +88,31 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
 
+  const schema = createAiMlBreadcrumbSchema(
+    "ai-specializations",
+    "AI Specializations",
+    slug,
+    topic,
+    meta?.frontmatter.title || topic,
+  );
+
   return (
-    <LessonPageLayout
-      sectionLabel="AI Specializations"
-      sectionSlug="ai-specializations"
-      categorySlug={slug}
-      topicsInCategory={topicsInCategory}
-      currentTopicSlug={topic}
-      meta={meta}
-      markdown={content}
-    >
-      <LessonMarkdown markdown={content} headingId={headingId} />
-    </LessonPageLayout>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <LessonPageLayout
+        sectionLabel="AI Specializations"
+        sectionSlug="ai-specializations"
+        categorySlug={slug}
+        topicsInCategory={topicsInCategory}
+        currentTopicSlug={topic}
+        meta={meta}
+        markdown={content}
+      >
+        <LessonMarkdown markdown={content} headingId={headingId} />
+      </LessonPageLayout>
+    </>
   );
 }

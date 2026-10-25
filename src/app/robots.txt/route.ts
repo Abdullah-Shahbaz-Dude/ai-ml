@@ -16,15 +16,45 @@ function getSiteUrl() {
   const vercelUrl = process.env.VERCEL_URL;
   if (vercelUrl) return `https://${vercelUrl}`.replace(/\/$/, "");
 
-  return "http://localhost:3000";
+  return "https://theoryofintelligence.com";
 }
 
 export async function GET() {
   const siteUrl = getSiteUrl();
 
   const body = [
+    "# Theory of Intelligence Robots Directive",
     "User-agent: *",
     "Allow: /",
+    "Disallow: /api/chat",
+    "Disallow: /api/math",
+    "",
+    "# Global Search Engines",
+    "User-agent: Googlebot",
+    "Allow: /",
+    "",
+    "User-agent: Bingbot",
+    "Allow: /",
+    "",
+    "User-agent: Applebot",
+    "Allow: /",
+    "",
+    "User-agent: DuckDuckBot",
+    "Allow: /",
+    "",
+    "User-agent: YandexBot",
+    "Allow: /",
+    "",
+    "# AI Research & Discovery Crawlers",
+    "User-agent: GPTBot",
+    "Allow: /",
+    "",
+    "User-agent: ClaudeBot",
+    "Allow: /",
+    "",
+    "User-agent: PerplexityBot",
+    "Allow: /",
+    "",
     `Sitemap: ${siteUrl}/sitemap.xml`,
     "",
   ].join("\n");

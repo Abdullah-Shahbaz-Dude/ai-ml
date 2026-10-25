@@ -6,9 +6,9 @@ import {
 import PracticeList from "./PracticeList";
 
 export const metadata = {
-  title: "Practice Arena • FirstPrinciples AI",
+  title: "AI Practice Arena | Code Challenges & In-Browser Execution",
   description:
-    "Master AI, ML, and computational Python bedrock through interactive hands-on coding challenges executed in-browser with Pyodide.",
+    "Master AI, ML, and computational Python bedrock through interactive hands-on coding challenges executed in-browser with Pyodide on Theory of Intelligence (TOI).",
 };
 
 export default function PracticePage() {

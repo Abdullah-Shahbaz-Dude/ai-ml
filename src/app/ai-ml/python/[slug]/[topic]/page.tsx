@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import { slugifyHeading } from "@/lib/slugifyHeading";
+import {
+  createAiMlTopicMetadata,
+  createAiMlBreadcrumbSchema,
+} from "@/lib/content/ai-ml";
 import LessonPageLayout from "@/app/ai-ml/components/LessonPageLayout";
 import { getLearnLessonVideo } from "@/lib/content/learnVideos";
 import LessonMarkdown from "@/app/ai-ml/components/LessonMarkdown";
@@ -30,6 +35,13 @@ export function generateStaticParams() {
       slug: t.frontmatter.category as string,
       topic: t.slug,
     }));
+}
+
+export async function generateMetadata(props: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { slug, topic } = await props.params;
+  return createAiMlTopicMetadata("python", "Python for AI", slug, topic);
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
@@ -100,9 +112,23 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
 
+  const schema = createAiMlBreadcrumbSchema(
+    "python",
+    "Python for AI",
+    slug,
+    topic,
+    meta?.frontmatter.title || topic,
+  );
+
   return (
-    <LessonPageLayout {...layoutProps} markdown={content}>
-      <LessonMarkdown markdown={content} headingId={headingId} />
-    </LessonPageLayout>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <LessonPageLayout {...layoutProps} markdown={content}>
+        <LessonMarkdown markdown={content} headingId={headingId} />
+      </LessonPageLayout>
+    </>
   );
 }

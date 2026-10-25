@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -13,14 +14,96 @@ export function generateStaticParams() {
   return getTopicStaticParams();
 }
 
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { category: categorySlug, topic: topicSlug } = await props.params;
+  const category = getCategory(categorySlug);
+  const topic = getTopic(categorySlug, topicSlug);
+  if (!category || !topic) return {};
+
+  const title = `${topic.title} - ${category.title} Lab`;
+  const description =
+    topic.description ||
+    `Interactive exploration and visual simulation for ${topic.title} in the ${category.title} track on Theory of Intelligence (TOI).`;
+  const url = `https://theoryofintelligence.com/ai-lab/${category.slug}/${topic.slug}`;
+
+  return {
+    title: `${title} | Theory of Intelligence`,
+    description,
+    keywords: [
+      topic.title,
+      category.title,
+      "AI Lab",
+      "Interactive Visualization",
+      "Theory of Intelligence",
+      "TOI",
+    ],
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "website",
+      images: [
+        {
+          url: "/apple-icon.png",
+          width: 512,
+          height: 512,
+          alt: `${title} - Theory of Intelligence`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/apple-icon.png"],
+    },
+  };
+}
+
 export default async function AiLabTopicPage(props: Props) {
   const { category: categorySlug, topic: topicSlug } = await props.params;
   const category = getCategory(categorySlug);
   const topic = getTopic(categorySlug, topicSlug);
   if (!category || !topic) notFound();
 
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://theoryofintelligence.com",
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI Lab",
+        "item": "https://theoryofintelligence.com/ai-lab",
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": category.title,
+        "item": `https://theoryofintelligence.com/ai-lab/${category.slug}`,
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": topic.title,
+        "item": `https://theoryofintelligence.com/ai-lab/${category.slug}/${topic.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl w-full px-4 py-8 sm:py-12 flex-1">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
       <section className="space-y-6">
       <LabBreadcrumbs
         items={[

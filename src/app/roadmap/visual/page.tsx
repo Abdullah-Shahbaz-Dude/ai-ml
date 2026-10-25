@@ -7,7 +7,7 @@ import {
 } from "../data/roadmapData";
 
 export const metadata: Metadata = {
-  title: "Visual Architecture Graph | FirstPrinciples AI",
+  title: "Visual Architecture Graph | Theory of Intelligence",
   description: "Interactive visual learning pathway architecture and flowcharts.",
 };
 

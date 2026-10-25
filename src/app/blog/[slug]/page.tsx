@@ -23,8 +23,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${post.title} • Theory of Intelligence`,
+    title: `${post.title} • Research Deep Dive`,
     description: post.excerpt,
+    keywords: post.tags,
+    authors: [{ name: post.author.name }],
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -32,6 +34,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedAt,
       authors: [post.author.name],
       tags: post.tags,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
     },
   };
 }
@@ -44,5 +51,37 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  return <BlogPostReaderClient post={post} />;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    author: {
+      "@type": "Person",
+      name: post.author.name,
+      jobTitle: post.author.role,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Theory of Intelligence",
+      logo: {
+        "@type": "ImageObject",
+        url: "/icon.png",
+      },
+    },
+    keywords: post.tags.join(", "),
+    proficiencyLevel: post.difficulty,
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BlogPostReaderClient post={post} />
+    </>
+  );
 }

@@ -67,16 +67,7 @@ export function isLoginPath(pathname: string) {
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const learn = isLearnPath(pathname);
-  const academy = isAcademyPath(pathname);
-  const roadmap = isRoadmapPath(pathname);
-  const isPractice = isPracticePath(pathname);
-  const isAiLab = isAiLabPath(pathname);
-  const isBlog = isBlogPath(pathname);
-  const isPapers = isPapersPath(pathname);
-  const isAbout = isAboutPath(pathname);
   const isAiTutor = isAiTutorPath(pathname);
-  const isLogin = isLoginPath(pathname);
   const isReader = isLessonReaderPath(pathname);
   const isPracticeIDE = isPracticeIDEPath(pathname);
   const isFullScreenApp = isReader || isPracticeIDE || isAiTutor;
@@ -109,10 +100,8 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       <main
         className={
           isFullScreenApp
-            ? "flex min-h-0 flex-1 flex-col overflow-hidden"
-            : learn || academy || roadmap || isPractice || isAiLab || isBlog || isPapers || isAbout || isLogin
-              ? "flex min-h-0 flex-1 flex-col"
-              : "mx-auto max-w-6xl px-4 py-10 sm:py-12"
+            ? "flex min-h-0 w-full flex-1 flex-col overflow-hidden"
+            : "flex min-h-0 w-full flex-1 flex-col"
         }
       >
         {children}

@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
-
 import { NextResponse } from "next/server";
 import { academyAbs, academyJoin } from "@/lib/content/academyPaths";
+import { getAllBlogSlugs } from "@/lib/content/blogData";
+import { getQuestions } from "@/lib/content/practice";
+import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 
 function normalizeSiteUrl(input: string) {
   const trimmed = input.trim().replace(/\/+$/, "");
@@ -19,7 +21,7 @@ function getSiteUrl() {
   const vercelUrl = process.env.VERCEL_URL;
   if (vercelUrl) return `https://${vercelUrl}`.replace(/\/$/, "");
 
-  return "http://localhost:3000";
+  return "https://theoryofintelligence.com";
 }
 
 function escapeXml(s: string) {
@@ -49,8 +51,7 @@ function romanToInt(raw: string): number | null {
   const s = String(raw ?? "")
     .trim()
     .toUpperCase();
-  if (!s) return null;
-  if (!/^[IVXLCDM]+$/.test(s)) return null;
+  if (!s || !/^[IVXLCDM]+$/.test(s)) return null;
 
   const map: Record<string, number> = {
     I: 1,
@@ -82,15 +83,119 @@ async function fileExists(absPath: string) {
   }
 }
 
+interface SitemapEntry {
+  url: string;
+  changefreq: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority: number;
+}
+
 export async function GET() {
   const siteUrl = getSiteUrl();
+  const entriesMap = new Map<string, SitemapEntry>();
 
-  const urls = new Set<string>();
-  urls.add(`${siteUrl}/`);
-  urls.add(`${siteUrl}/academy`);
+  const add = (
+    path: string,
+    priority: number = 0.7,
+    changefreq: SitemapEntry["changefreq"] = "weekly"
+  ) => {
+    const fullUrl = path.startsWith("http") ? path : `${siteUrl}${path.startsWith("/") ? "" : "/"}${path}`;
+    if (!entriesMap.has(fullUrl)) {
+      entriesMap.set(fullUrl, { url: fullUrl, priority, changefreq });
+    }
+  };
 
+  // 1. Core Primary Destinations
+  add("/", 1.0, "daily");
+  add("/about", 0.9, "monthly");
+  add("/ai-tutor", 0.95, "weekly");
+  add("/ai-ml", 0.95, "daily");
+  add("/academy", 0.95, "daily");
+  add("/ai-lab", 0.9, "weekly");
+  add("/practice", 0.9, "weekly");
+  add("/papers", 0.85, "monthly");
+  add("/blog", 0.9, "weekly");
+  add("/roadmap", 0.85, "monthly");
+  add("/now", 0.6, "monthly");
+  add("/uses", 0.6, "monthly");
+  add("/newsletter", 0.7, "monthly");
+
+  // 2. STEM Academy Grade Hubs & Exam Prep
+  add("/academy/9th", 0.85, "weekly");
+  add("/academy/10th", 0.85, "weekly");
+  add("/academy/11th", 0.85, "weekly");
+  add("/academy/12th", 0.85, "weekly");
+  add("/academy/exam-prep", 0.85, "weekly");
+
+  // 3. AI Lab Simulations & Workstations
+  const labPaths = [
+    "/ai-lab/linear-algebra",
+    "/ai-lab/statistics",
+    "/ai-lab/machine-learning",
+    "/ai-lab/linear-algebra/matrix",
+    "/ai-lab/linear-algebra/vectors",
+    "/ai-lab/statistics/foundations",
+    "/ai-lab/machine-learning/perceptron",
+    "/ai-lab/linear-algebra/matrix/mixing-eigenvectors",
+    "/ai-lab/machine-learning/perceptron/deep-dive",
+  ];
+  for (const lp of labPaths) {
+    add(lp, 0.8, "monthly");
+  }
+
+  // 4. Research Blog Essays
+  try {
+    const blogSlugs = getAllBlogSlugs();
+    for (const slug of blogSlugs) {
+      add(`/blog/${slug}`, 0.85, "monthly");
+    }
+  } catch (e) {
+    console.error("Error generating blog sitemap entries:", e);
+  }
+
+  // 5. Interactive Practice Challenges
+  try {
+    const practiceQuestions = getQuestions();
+    for (const q of practiceQuestions) {
+      add(`/practice/${q.id}`, 0.8, "monthly");
+    }
+  } catch (e) {
+    console.error("Error generating practice sitemap entries:", e);
+  }
+
+  // 6. AI & Machine Learning Track Hubs & Lessons
+  const aiMlSections = [
+    "python",
+    "math-for-ai",
+    "machine-learning",
+    "deep-learning",
+    "ai-engineering",
+    "backend-engineering",
+    "ai-specializations",
+    "mlops-deployment",
+    "dsa",
+    "software-engineering-for-ai",
+    "generative-ai-llms",
+    "rag-and-llms",
+  ];
+
+  for (const sec of aiMlSections) {
+    add(`/ai-ml/${sec}`, 0.85, "weekly");
+    try {
+      const topics = getAiMlSectionTopics(sec);
+      for (const t of topics) {
+        if (t.frontmatter.category) {
+          add(`/ai-ml/${sec}/${encodeURIComponent(t.frontmatter.category)}/${encodeURIComponent(t.slug)}`, 0.8, "monthly");
+        } else {
+          add(`/ai-ml/${sec}/${encodeURIComponent(t.slug)}`, 0.8, "monthly");
+        }
+      }
+    } catch {
+      // ignore missing track directories
+    }
+  }
+
+  // 7. STEM Academy MDX Lessons, Questions, & Parts
   const academyRoot = academyAbs();
-
   try {
     const gradeDirs = await fs.readdir(academyRoot, { withFileTypes: true });
 
@@ -99,7 +204,7 @@ export async function GET() {
       if (gradeDir.name.startsWith(".")) continue;
 
       const grade = gradeDir.name;
-      urls.add(`${siteUrl}/academy/${encodeURIComponent(grade)}`);
+      add(`/academy/${encodeURIComponent(grade)}`, 0.85, "weekly");
 
       const gradeAbs = academyAbs(grade);
       const subjectDirs = await fs.readdir(gradeAbs, { withFileTypes: true });
@@ -109,14 +214,10 @@ export async function GET() {
         if (subjectDir.name.startsWith(".")) continue;
 
         const subject = subjectDir.name;
-        urls.add(
-          `${siteUrl}/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}`,
-        );
+        add(`/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}`, 0.8, "weekly");
 
         const subjectAbs = academyAbs(grade, subject);
-        const moduleDirs = await fs.readdir(subjectAbs, {
-          withFileTypes: true,
-        });
+        const moduleDirs = await fs.readdir(subjectAbs, { withFileTypes: true });
 
         for (const moduleDir of moduleDirs) {
           if (!moduleDir.isDirectory()) continue;
@@ -127,22 +228,16 @@ export async function GET() {
           const moduleParam = (rest || moduleOnDisk).trim();
           const moduleAbs = academyAbs(grade, subject, moduleOnDisk);
 
-          const lessonFiles = (
-            await fs.readdir(moduleAbs, { withFileTypes: true })
-          )
+          const lessonFiles = (await fs.readdir(moduleAbs, { withFileTypes: true }))
             .filter((f) => f.isFile() && f.name.endsWith(".mdx"))
             .map((f) => f.name);
 
           for (const lessonFile of lessonFiles) {
             const lessonSlug = lessonFile.replace(/\.mdx?$/, "");
+            const lessonPath = `/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
+            add(lessonPath, 0.75, "monthly");
 
-            const lessonUrl = `${siteUrl}/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
-            urls.add(lessonUrl);
-
-            const questionsAbs = academyJoin(
-              moduleAbs,
-              `${lessonSlug}.questions.json`,
-            );
+            const questionsAbs = academyJoin(moduleAbs, `${lessonSlug}.questions.json`);
             if (!(await fileExists(questionsAbs))) continue;
 
             let manifest: QuestionsManifest | null = null;
@@ -157,9 +252,9 @@ export async function GET() {
             for (const q of questions) {
               if (typeof q?.number !== "number") continue;
 
-              const qUrl = `${lessonUrl}/q${q.number}`;
-              urls.add(qUrl);
-              urls.add(`${qUrl}/theory`);
+              const qPath = `${lessonPath}/q${q.number}`;
+              add(qPath, 0.7, "monthly");
+              add(`${qPath}/theory`, 0.7, "monthly");
 
               const parts = q.parts ?? [];
               for (const p of parts) {
@@ -174,7 +269,7 @@ export async function GET() {
                     ? `p${roman}`
                     : `p${encodeURIComponent(label)}`;
 
-                urls.add(`${qUrl}/${partSeg}`);
+                add(`${qPath}/${partSeg}`, 0.65, "monthly");
               }
             }
           }
@@ -185,12 +280,27 @@ export async function GET() {
     // ignore
   }
 
+  const now = new Date().toISOString().split("T")[0];
+
+  const sortedEntries = Array.from(entriesMap.values()).sort((a, b) => {
+    // Sort primarily by priority descending, then URL alphabetical
+    if (b.priority !== a.priority) return b.priority - a.priority;
+    return a.url.localeCompare(b.url);
+  });
+
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    [...urls]
-      .sort((a, b) => a.localeCompare(b))
-      .map((u) => `  <url><loc>${escapeXml(u)}</loc></url>`)
+    sortedEntries
+      .map(
+        (e) =>
+          `  <url>\n` +
+          `    <loc>${escapeXml(e.url)}</loc>\n` +
+          `    <lastmod>${now}</lastmod>\n` +
+          `    <changefreq>${e.changefreq}</changefreq>\n` +
+          `    <priority>${e.priority.toFixed(2)}</priority>\n` +
+          `  </url>`
+      )
       .join("\n") +
     `\n</urlset>\n`;
 

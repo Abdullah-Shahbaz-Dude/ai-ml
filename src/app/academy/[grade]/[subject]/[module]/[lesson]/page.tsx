@@ -27,6 +27,7 @@ import {
 import AcademyLessonPageLayout, {
   type AcademyReaderTab,
 } from "@/app/academy/components/AcademyLessonPageLayout";
+import type { Metadata } from "next";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 import type { ExerciseQuestion } from "@/app/academy/components/exerciseQuestions";
 
@@ -36,6 +37,39 @@ type Params = {
   module: string;
   lesson: string;
 };
+
+export async function generateMetadata(props: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { grade, subject, module, lesson } = await props.params;
+  const gradeFormatted = grade.toUpperCase();
+  const subjectFormatted = subject.charAt(0).toUpperCase() + subject.slice(1);
+  const lessonClean = lesson
+    .replaceAll("-", " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+  const moduleClean = module
+    .replaceAll("-", " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+
+  return {
+    title: `${lessonClean} • Class ${gradeFormatted} ${subjectFormatted}`,
+    description: `Complete textbook theory, derived formulas, solved examples, and numerical exercises for ${lessonClean} (${moduleClean}) in Class ${gradeFormatted} ${subjectFormatted}. FBISE and Punjab Board curriculum.`,
+    keywords: [
+      lessonClean,
+      moduleClean,
+      `Class ${gradeFormatted} ${subjectFormatted}`,
+      `${subjectFormatted} numericals`,
+      "FBISE Federal Board",
+      "Punjab Textbook Board",
+      "Theory of Intelligence",
+    ],
+    openGraph: {
+      title: `${lessonClean} • Class ${gradeFormatted} ${subjectFormatted} Textbook & Exercises`,
+      description: `Complete theory, derivations, and board exam numerical solutions for ${lessonClean}.`,
+      type: "article",
+    },
+  };
+}
 
 export default async function Page(props: { params: Promise<Params> }) {
   const { grade, subject, module, lesson } = await props.params;

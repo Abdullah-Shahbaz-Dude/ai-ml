@@ -77,7 +77,7 @@ export const BLOG_POSTS: BlogPost[] = [
   author  = {Theory of Intelligence Research},
   journal = {Theory of Intelligence Editorial},
   year    = {2026},
-  url     = {https://firstprinciplesai.com/blog/why-im-learning-ai-as-a-physicist}
+  url     = {https://theoryofintelligence.com/blog/why-im-learning-ai-as-a-physicist}
 }`,
     contentMarkdown: `## 1. The Illusion of Disconnection
 
@@ -190,7 +190,7 @@ When you stop treating machine learning as black-box code and start treating it 
   author  = {Theory of Intelligence Research},
   journal = {Theory of Intelligence Editorial},
   year    = {2026},
-  url     = {https://firstprinciplesai.com/blog/attention-is-energy-minimization}
+  url     = {https://theoryofintelligence.com/blog/attention-is-energy-minimization}
 }`,
     contentMarkdown: `## 1. Beyond the Query-Key-Value Metaphor
 
@@ -316,7 +316,7 @@ Every single forward pass through a Transformer attention block is an exact, sin
   author  = {Theory of Intelligence Research},
   journal = {Theory of Intelligence Editorial},
   year    = {2026},
-  url     = {https://firstprinciplesai.com/blog/autograd-engine-from-scratch}
+  url     = {https://theoryofintelligence.com/blog/autograd-engine-from-scratch}
 }`,
     contentMarkdown: `## 1. What is Automatic Differentiation?
 
@@ -508,7 +508,7 @@ This output gives exact analytical gradients identical to PyTorch's \`torch.auto
   author  = {Theory of Intelligence Research},
   journal = {Theory of Intelligence Editorial},
   year    = {2026},
-  url     = {https://firstprinciplesai.com/blog/kv-cache-and-memory-mechanics}
+  url     = {https://theoryofintelligence.com/blog/kv-cache-and-memory-mechanics}
 }`,
     contentMarkdown: `## 1. The Two Phases of LLM Generation
 
@@ -644,7 +644,7 @@ This single algorithmic breakthrough nearly tripled serving throughput without a
   author  = {Theory of Intelligence Research},
   journal = {Theory of Intelligence Editorial},
   year    = {2026},
-  url     = {https://firstprinciplesai.com/blog/lora-low-rank-adaptation-explained}
+  url     = {https://theoryofintelligence.com/blog/lora-low-rank-adaptation-explained}
 }`,
     contentMarkdown: `## 1. The True Memory Cost of Full Fine-Tuning
 

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import RoadmapHubClient from "./components/RoadmapHubClient";
 
 export const metadata: Metadata = {
-  title: "Curriculum & Career Roadmap | FirstPrinciplesAI",
+  title: "Curriculum & Career Roadmap | Theory of Intelligence",
   description:
     "The unified pedagogical roadmap bridging secondary STEM foundations (Class 9th–12th) and production AI/ML engineering (Python, Math for AI, Deep Learning, Generative LLMs, and MLOps).",
 };
