@@ -191,6 +191,10 @@ export default async function Page(props: { params: Promise<Params> }) {
     subject,
   );
 
+  const lessonClean =
+    meta?.frontmatter.title ||
+    lesson.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "STEM Academy", path: "/academy" },
