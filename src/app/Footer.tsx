@@ -118,13 +118,15 @@ export default function Footer() {
       const subscriberEmail = email.trim();
       setSubscribed(true);
       try {
-        fetch("/api/contact", {
+        fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            name: "Newsletter Subscriber",
+            access_key: "f8164ab3-3d37-4779-a15c-a598216f159b",
+            subject: "📬 New Theory of Intelligence Newsletter Subscriber",
+            from_name: "Newsletter Subscriber",
+            replyto: subscriberEmail,
             email: subscriberEmail,
-            subject: "New Newsletter Subscriber",
             message: `New student/reader subscribed to the Theory of Intelligence newsletter: ${subscriberEmail}`,
           }),
         }).catch(() => {});
@@ -261,6 +263,12 @@ export default function Footer() {
               className="hover:text-[#00D2B4] transition-colors"
             >
               ACADEMY
+            </Link>
+            <Link
+              href="/live-classes"
+              className="hover:text-[#00D2B4] transition-colors font-bold text-[#00A890]"
+            >
+              LIVE CLASSES
             </Link>
             <Link
               href="/practice"

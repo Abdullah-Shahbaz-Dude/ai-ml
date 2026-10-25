@@ -307,6 +307,14 @@ export default function AcademyHubClient() {
                   <span>Board Exam MCQs</span>
                   <span className="text-[#00D2B4] font-mono text-xs">→</span>
                 </Link>
+                <Link
+                  href="/live-classes"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] transition-all hover:bg-[#00c2a6] shadow-sm active:scale-95 cursor-pointer"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#0F172A] animate-pulse" />
+                  <span>Join Live Classes</span>
+                  <span className="text-[#0F172A] font-mono text-xs">→</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -606,6 +614,35 @@ export default function AcademyHubClient() {
               </div>
             </div>
           )}
+        </section>
+
+        {/* =========================================================================
+            3B. LIVE MENTORSHIP & 1-ON-1 ONLINE CLASSES PROMOTIONAL BANNER
+           ========================================================================= */}
+        <section className="mx-auto max-w-7xl px-6 pb-16">
+          <div className="rounded-3xl border border-[#00D2B4]/40 bg-gradient-to-br from-white via-[#f0fdfa] to-white p-8 sm:p-12 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00D2B4]/10 border border-[#00D2B4]/30 text-[#0F766E] text-xs font-mono font-bold uppercase tracking-wider">
+                <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
+                <span>Live 1-on-1 Mentorship &amp; Board Exam Coaching</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+                Stuck on a Derivation or Preparing for Board Exams?
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                Join live, personalized online sessions with Abdullah Shahbaz. Master Physics, Mathematics, and Computer Science from first principles with real-time derivations, digital whiteboards, and past-paper strategies.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/live-classes"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 group"
+              >
+                <span>Apply for Live Classes</span>
+                <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
+            </div>
+          </div>
         </section>
 
         {/* =========================================================================

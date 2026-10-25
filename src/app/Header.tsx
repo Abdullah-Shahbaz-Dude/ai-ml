@@ -74,6 +74,13 @@ const MORE_DROPDOWN_SECTIONS = [
         icon: "fact_check",
         badge: "Quizzes",
       },
+      {
+        title: "Live Online Classes",
+        desc: "1-on-1 first-principles STEM & AI mentorship",
+        href: "/live-classes",
+        icon: "video_camera_front",
+        badge: "Live",
+      },
     ],
   },
   {

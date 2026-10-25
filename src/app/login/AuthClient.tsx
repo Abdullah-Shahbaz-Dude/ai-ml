@@ -63,13 +63,15 @@ export default function AuthClient() {
         window.dispatchEvent(new CustomEvent("aiml_auth_changed"));
 
         if (mode === "signup") {
-          fetch("/api/contact", {
+          fetch("https://api.web3forms.com/submit", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
-              name: fullName.trim(),
+              access_key: "f8164ab3-3d37-4779-a15c-a598216f159b",
+              subject: `🎓 New Student Registration: ${fullName.trim()}`,
+              from_name: fullName.trim(),
+              replyto: email.trim(),
               email: email.trim(),
-              subject: "New Student Account Created",
               message: `A new student has registered on Theory of Intelligence:\n\nName: ${fullName.trim()}\nEmail: ${email.trim()}\nSelected Track/Role: ${role}\nTimestamp: ${new Date().toISOString()}`,
             }),
           }).catch(() => {});
