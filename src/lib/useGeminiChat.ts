@@ -5,6 +5,8 @@ import { useState, useEffect, useCallback, useRef } from "react";
 export type ChatRole = "mentor" | "problem_solver" | "coder" | "quizzer" | "bilingual";
 
 export type GeminiModelId =
+  | "gemini-3.8-flash"
+  | "gemini-3-flash-preview"
   | "gemini-2.5-flash"
   | "gemini-2.0-flash"
   | "gemini-1.5-flash"
@@ -25,7 +27,7 @@ export const DEFAULT_WELCOME_MESSAGE: ChatMessage = {
   role: "model",
   content: `Welcome to **TOI**! What concept, derivation, or implementation would you like to explore today?`,
   timestamp: Date.now(),
-  model: "gemini-2.5-flash",
+  model: "gemini-3.8-flash",
   roleMode: "mentor",
 };
 
@@ -239,7 +241,7 @@ export interface ChatSession {
 const SESSIONS_STORAGE_KEY = "firstprinciples:gemini_sessions_v2";
 const LEGACY_STORAGE_KEY = "firstprinciples:gemini_chat_history_v1";
 
-function createDefaultSession(role: ChatRole = "mentor", model: GeminiModelId = "gemini-2.5-flash"): ChatSession {
+function createDefaultSession(role: ChatRole = "mentor", model: GeminiModelId = "gemini-3.8-flash"): ChatSession {
   return {
     id: `session-${Date.now()}`,
     title: "New Conversation",
@@ -335,7 +337,7 @@ export function useGeminiChat(initialContext: string = "") {
   }, [currentSessionId]);
 
   // Start a fresh conversation
-  const createNewChat = useCallback((initialRole: ChatRole = "mentor", initialModel: GeminiModelId = "gemini-2.5-flash") => {
+  const createNewChat = useCallback((initialRole: ChatRole = "mentor", initialModel: GeminiModelId = "gemini-3.8-flash") => {
     const newSession = createDefaultSession(initialRole, initialModel);
     setSessions((prev) => [newSession, ...prev]);
     setCurrentSessionId(newSession.id);

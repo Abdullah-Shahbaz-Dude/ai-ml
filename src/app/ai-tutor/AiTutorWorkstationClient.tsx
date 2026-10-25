@@ -80,6 +80,20 @@ const MODELS: Array<{
   badge: string;
 }> = [
   {
+    id: "gemini-3.8-flash",
+    label: "Gemini 3.8 Flash",
+    tag: "Recommended",
+    desc: "Next-gen low latency derivations, code analysis & STEM mentor",
+    badge: "Fast & Sharp",
+  },
+  {
+    id: "gemini-3-flash-preview",
+    label: "Gemini 3 Flash",
+    tag: "Preview",
+    desc: "Active preview endpoint with cutting-edge reasoning",
+    badge: "Latest",
+  },
+  {
     id: "gemini-2.5-flash",
     label: "Gemini 2.5 Flash",
     tag: "Ultra-Fast",

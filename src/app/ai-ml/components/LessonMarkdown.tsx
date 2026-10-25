@@ -6,6 +6,7 @@ import CodeBlock from "@/app/ai-ml/components/CodeBlock";
 import MermaidDiagram from "@/app/ai-ml/components/MermaidDiagram";
 import Tabs from "@/app/ai-ml/components/Tabs";
 import UniformAccelerationSim from "@/app/academy/components/UniformAccelerationSim";
+import FunctionVendingMachineSim from "@/app/academy/components/FunctionVendingMachineSim";
 
 type Props = {
   markdown: string;
@@ -280,6 +281,12 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
                 s={block.attrs.s}
               />
             );
+          }
+          if (
+            block.attrs.simType === "vending-machine" ||
+            block.attrs.simType === "function-vending-machine"
+          ) {
+            return <FunctionVendingMachineSim key={`sim-${idx}`} />;
           }
           return null;
         }

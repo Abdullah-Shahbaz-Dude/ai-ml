@@ -1,0 +1,114 @@
+---
+title: "Explanation: Functions & Graphs"
+description: "Vending machine analogy, domain, co-domain, range, one-to-one, onto, bijective, intercepts, intersections, and root functions."
+order: 1
+---
+
+Let's start with something you already know, and just keep walking.
+
+---
+
+### Start with a vending machine
+
+You press button B4, and a packet of chips drops. You press B5, and you get a juice. Notice what's happening: every button you press gives you *one definite thing*. You never press B4 and get chips sometimes and juice other times.
+
+That's a function. Nothing more. **A rule that takes what you give it and hands back exactly one result.**
+
+:::sim{type="vending-machine"}
+:::
+
+Now give the pieces names, because the machine has them naturally:
+
+- The buttons you're *allowed* to press: that's the **domain**.
+- The shelf of everything the machine is *built to hold*: that's the **co-domain**.
+- The items that *actually come out* when you press every button: that's the **range**.
+
+Here's the small twist. Suppose the machine can hold chips, juice and chocolate, but the chocolate slot is empty, so no button gives chocolate. The co-domain has three things, but the range has only two. The range is what really shows up, and it's always inside the co-domain.
+
+---
+
+### Now swap the vending machine for numbers
+
+Take the rule "square the number": $f(x) = x^2$.
+
+Press 2, get 4. Press 3, get 9. Press -2, get 4 again.
+
+Pause here, because something interesting happened. Two different buttons (2 and -2) gave the *same* result (4). The machine allows that. Many buttons can give the same item.
+
+But it creates a question: can I always tell which button was pressed just by looking at what came out?
+
+- If I see 9, was it 3 or -3? I can't tell. So this machine is **not one-to-one**.
+- Compare the rule "double and add 1": $f(x) = 2x + 1$. If I see 7, it must have been 3. Always exactly one possibility. That machine **is one-to-one**.
+
+One-to-one just means: *no two buttons give the same result.*
+
+---
+
+### Back to the empty chocolate slot
+
+For $f(x) = x^2$, if the co-domain is "all real numbers," then -5 is on the shelf, but no button ever gives -5, since squares can't be negative. Some shelf slots are empty. We say the function is **not onto**.
+
+Onto just means: *no empty slots. Every item on the shelf comes out for at least one button.*
+
+Now ask: what if a machine has both properties? Every button gives its own different item (one-to-one), and no item is left unused (onto)?
+
+Then buttons and items pair up perfectly, like dance partners with nobody left standing alone. That's **bijective**. And here's the reward: because the pairing is perfect, you can run the machine *backwards*. See an item, know exactly which button made it. That's what an inverse function is.
+
+---
+
+### Now let's draw it
+
+Everything so far was a table of presses and results. A graph is just that table made visible. Each press becomes a point: the button goes left-right ($x$), the result goes up-down ($y$).
+
+Take $y = 2x - 4$. Where does this line hit the axes?
+
+- It crosses the **y-axis** when you press $x = 0$. Result: -4. So the point is $(0, -4)$.
+- It crosses the **x-axis** when the result is 0. Solve $2x - 4 = 0$, so $x = 2$. The point is $(2, 0)$.
+
+Notice the trick: "touching an axis" just means "one of the two numbers is zero." Nothing deeper.
+
+---
+
+### What if two machines meet?
+
+Take $y = x + 1$ and $y = 2x - 1$. Two machines. Is there a button that gives the *same result* in both?
+
+That's exactly what a crossing point is: same $x$, same $y$. So write it as an equation:
+
+$$x + 1 = 2x - 1$$
+
+Solve it: $x = 2$. Result: 3. They meet at $(2, 3)$.
+
+So **an intersection is just "both machines agree."** Graph shows it as a crossing; algebra finds it by setting them equal.
+
+Same idea with a line and a curve. Set them equal and you get a quadratic. A quadratic can have two answers, one, or none, so a line can cut a curve in two points, just touch it, or miss it entirely. You've seen all three in a picture, and now you know *why* they happen.
+
+---
+
+### Last two characters: the roots
+
+Take $y = \sqrt{x}$. Ask: what can I press?
+
+You can't press -4, because there's no real number that squares to -4. So the domain is only $x \ge 0$. The graph starts at the origin and sweeps up to the right. It looks like half of a parabola lying on its side. And that's exactly what it is, because "square root" is just the squaring machine run backwards (on the positive side).
+
+Now $y = \sqrt[3]{x}$. Can I press -8? Yes. Because $(-2)^3 = -8$, the cube root is -2. Cubing keeps the sign, so cube roots work for negatives too. The graph passes through the origin, goes up on the right, down on the left, and the two halves mirror each other through the origin. And it's one-to-one and onto, so it's bijective.
+
+So the whole difference is one sentence: **square root refuses negative buttons, cube root accepts everything.**
+
+---
+
+### Look back at what you just walked through:
+
+1. **A function is a machine**: one button, one result.
+2. **Domain** = buttons you can press. **Co-domain** = shelf. **Range** = what really comes out.
+3. **One-to-one** = no two buttons share a result. **Onto** = no empty slots. **Both = bijective = reversible**.
+4. **A graph** is the machine drawn as points.
+5. **Intercepts** = where a number is zero. **Intersections** = where two machines agree.
+6. **Roots** just ask: which numbers are even allowed in?
+
+That's the entire unit. Everything in your syllabus is a variation of those six lines.
+
+---
+
+> **Quick Check:**
+> Want to test whether it stuck? Tell me, in your own words: *why is $f(x) = x^2$ not one-to-one?* If you can answer that, you've got the heart of it!

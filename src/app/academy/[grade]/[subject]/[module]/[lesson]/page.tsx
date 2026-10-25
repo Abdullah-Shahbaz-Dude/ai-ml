@@ -183,6 +183,25 @@ export default async function Page(props: { params: Promise<Params> }) {
     onDiskModule,
   );
 
+  // Check for custom explanation MDX file
+  let explanationMarkdown: string | null = null;
+  const possibleExplanationFiles = [
+    `${theoryLessonSlug}-explanation.mdx`,
+    `${onDiskLesson}-explanation.mdx`,
+    "explanation.mdx",
+    `explanation-${theoryLessonSlug}.mdx`,
+    `explanation-${onDiskLesson}.mdx`,
+  ];
+  for (const explFile of possibleExplanationFiles) {
+    try {
+      const explRaw = await fs.readFile(`${unitDirAbs}/${explFile}`, "utf8");
+      explanationMarkdown = explRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+      if (explanationMarkdown) break;
+    } catch {
+      // ignore
+    }
+  }
+
   // Subtopics segmentation
   const subtopics = splitMarkdownSubtopics(
     theoryContent,
@@ -247,6 +266,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         currentTopicSlug={onDiskLesson}
         meta={meta}
         markdown={theoryContent}
+        explanationMarkdown={explanationMarkdown}
         initialTab={initialTab}
         exerciseQuestions={exerciseData.questions}
         exerciseMarkdown={exerciseData.exerciseMarkdown}

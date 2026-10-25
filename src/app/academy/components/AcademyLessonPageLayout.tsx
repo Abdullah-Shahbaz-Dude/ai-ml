@@ -21,7 +21,7 @@ import { StemLabRenderer } from "@/components/lab/stem/StemLabRegistry";
 
 export type ReaderTheme = "paper" | "sepia" | "midnight";
 export type ReaderFontSize = "compact" | "normal" | "large";
-export type AcademyReaderTab = "theory" | "exercise" | "examples" | "lab" | "lecture" | "textbook";
+export type AcademyReaderTab = "explanation" | "theory" | "exercise" | "examples" | "lab" | "lecture" | "textbook";
 
 type TocItem = {
   depth: number;
@@ -167,6 +167,7 @@ type Props = {
   headerTitle?: string;
   headerDescription?: string;
   markdown: string;
+  explanationMarkdown?: string | null;
   initialTab?: AcademyReaderTab;
   exerciseQuestions?: ExerciseQuestion[] | null;
   exerciseMarkdown?: string | null;
@@ -196,6 +197,7 @@ export default function AcademyLessonPageLayout({
   headerTitle,
   headerDescription,
   markdown,
+  explanationMarkdown,
   initialTab = "theory",
   exerciseQuestions,
   exerciseMarkdown,
@@ -368,6 +370,14 @@ export default function AcademyLessonPageLayout({
       return tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
     }
 
+    if (activeTab === "explanation") {
+      if (explanationMarkdown) return extractToc(explanationMarkdown);
+      if (subtopics.length > 1 && currentSubtopic) {
+        return extractToc(currentSubtopic.content);
+      }
+      return tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
+    }
+
     if (activeTab === "exercise") {
       const qList = exerciseScope === "all" ? exerciseQuestions : activeSubtopicQuestions;
       if (qList && qList.length > 0) {
@@ -419,6 +429,7 @@ export default function AcademyLessonPageLayout({
   }, [
     activeTab,
     markdown,
+    explanationMarkdown,
     exerciseScope,
     exerciseQuestions,
     activeSubtopicQuestions,
@@ -646,6 +657,12 @@ export default function AcademyLessonPageLayout({
     count?: number;
   }> = [
     { id: "theory", label: "Theory", icon: "menu_book" },
+    { id: "explanation", label: "Explanation", icon: "psychology" },
+    {
+      id: "textbook" as AcademyReaderTab,
+      label: "Book Pages",
+      icon: "auto_stories",
+    },
     ...(hasExercises
       ? [
           {
@@ -691,15 +708,6 @@ export default function AcademyLessonPageLayout({
             id: "lecture" as AcademyReaderTab,
             label: "Lecture",
             icon: "smart_display",
-          },
-        ]
-      : []),
-    ...(textbookMarkdown
-      ? [
-          {
-            id: "textbook" as AcademyReaderTab,
-            label: "Original Book",
-            icon: "auto_stories",
           },
         ]
       : []),
@@ -1323,7 +1331,7 @@ export default function AcademyLessonPageLayout({
               </div>
             </header>
 
-            {/* TAB 1: THEORY / NOTES */}
+            {/* TAB 1: THEORY */}
             {activeTab === "theory" ? (
               <div className="space-y-6">
                 <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
@@ -1348,6 +1356,51 @@ export default function AcademyLessonPageLayout({
                     }}
                   />
                 ) : null}
+              </div>
+            ) : null}
+
+            {/* TAB 2: EXPLANATION */}
+            {activeTab === "explanation" ? (
+              <div className="space-y-6">
+                {explanationMarkdown ? (
+                  <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
+                    <AcademyLessonMarkdownClient markdown={explanationMarkdown} />
+                  </article>
+                ) : (
+                  <div className="space-y-6">
+                    <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/50 via-white to-teal-50/30 p-6 sm:p-8 shadow-2xs space-y-5">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+                          <span className="material-symbols-outlined text-[22px]">psychology</span>
+                        </span>
+                        <div>
+                          <h3 className="font-bold text-[#0F172A] text-lg">
+                            Explanation & Visual Notes
+                          </h3>
+                          <p className="text-xs text-slate-500">
+                            Explained in your own words • Visual breakdowns • Custom images & key points
+                          </p>
+                        </div>
+                      </div>
+
+                      <p className="text-sm text-slate-700 leading-relaxed">
+                        This tab is designed for your detailed personal explanation, real-world analogies, custom diagrams, and key summary points for <strong>{displayTitle}</strong>.
+                      </p>
+
+                      <div className="rounded-xl border border-slate-200/80 bg-white p-5 space-y-3">
+                        <div className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                          <span className="material-symbols-outlined text-base text-[#00A890]">lightbulb</span>
+                          <span>Concept Breakdown</span>
+                        </div>
+                        <article className="prose prose-slate lesson-article w-full max-w-none! break-words">
+                          <AcademyLessonMarkdownClient
+                            markdown={currentSubtopic ? currentSubtopic.content : markdown}
+                          />
+                        </article>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             ) : null}
 
@@ -1431,9 +1484,9 @@ export default function AcademyLessonPageLayout({
                 ) : (
                   <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3 shadow-2xs">
                     <span className="material-symbols-outlined text-3xl text-slate-400">lightbulb</span>
-                    <h3 className="font-bold text-[#0F172A] text-base">Examples Included in Theory</h3>
+                    <h3 className="font-bold text-[#0F172A] text-base">Examples Included in Explanation</h3>
                     <p className="text-xs text-slate-600 max-w-sm mx-auto">
-                      Worked examples for this topic are integrated throughout the Theory tab. Explore the theory text above.
+                      Worked examples for this topic are integrated throughout the Explanation tab. Explore the explanation text above.
                     </p>
                   </div>
                 )}
@@ -1466,12 +1519,22 @@ export default function AcademyLessonPageLayout({
               </div>
             ) : null}
 
-            {/* TAB 5: TEXTBOOK CHAPTER */}
-            {activeTab === "textbook" && textbookMarkdown ? (
+            {/* TAB: BOOK PAGES */}
+            {activeTab === "textbook" ? (
               <div className="space-y-6">
-                <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
-                  <AcademyLessonMarkdownClient markdown={textbookMarkdown} />
-                </article>
+                {textbookMarkdown ? (
+                  <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
+                    <AcademyLessonMarkdownClient markdown={textbookMarkdown} />
+                  </article>
+                ) : (
+                  <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3 shadow-2xs">
+                    <span className="material-symbols-outlined text-3xl text-slate-400">auto_stories</span>
+                    <h3 className="font-bold text-[#0F172A] text-base">Book Pages</h3>
+                    <p className="text-xs text-slate-600 max-w-sm mx-auto">
+                      Real images and scans of the book pages for this chapter can be added directly to this unit.
+                    </p>
+                  </div>
+                )}
               </div>
             ) : null}
 
@@ -1566,13 +1629,17 @@ export default function AcademyLessonPageLayout({
                   <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-700 leading-none">
                     {activeTab === "theory"
                       ? "Theory Outline"
-                      : activeTab === "exercise"
-                        ? "Questions Outline"
-                        : activeTab === "examples"
-                          ? "Examples Outline"
-                          : activeTab === "lecture"
-                            ? "Lecture Outline"
-                            : "Original Book Outline"}
+                      : activeTab === "explanation"
+                        ? "Explanation Outline"
+                        : activeTab === "textbook"
+                          ? "Book Pages Outline"
+                          : activeTab === "exercise"
+                            ? "Questions Outline"
+                            : activeTab === "examples"
+                              ? "Examples Outline"
+                              : activeTab === "lecture"
+                                ? "Lecture Outline"
+                                : "Outline"}
                   </h5>
                   <span className="text-[10px] text-slate-500 font-medium">
                     {activeTab === "exercise" && exerciseQuestions && exerciseQuestions.length > 0
