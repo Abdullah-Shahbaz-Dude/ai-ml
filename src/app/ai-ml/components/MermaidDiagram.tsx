@@ -39,17 +39,26 @@ export default function MermaidDiagram({ chart }: Props) {
         if (!cancelled) {
           setError(null);
           setSvg(rendered);
+          if (typeof document !== "undefined") {
+            document.querySelectorAll('div[id^="dmermaid"]').forEach((el) => el.remove());
+          }
         }
       })
       .catch((err: unknown) => {
         if (!cancelled) {
           setSvg("");
           setError(err instanceof Error ? err.message : "Could not render diagram");
+          if (typeof document !== "undefined") {
+            document.querySelectorAll('div[id^="dmermaid"]').forEach((el) => el.remove());
+          }
         }
       });
 
     return () => {
       cancelled = true;
+      if (typeof document !== "undefined") {
+        document.querySelectorAll('div[id^="dmermaid"]').forEach((el) => el.remove());
+      }
     };
   }, [chart, reactId]);
 

@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { href: "/practice", label: "Practice Arena" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/blog", label: "Blog" },
-  { href: "/projects", label: "Projects" },
+  { href: "/papers", label: "Papers & Library" },
   { href: "/about", label: "About" },
 ];
 
@@ -717,27 +717,27 @@ const SEARCH_DATA = [
     keywords: ["machine", "learning", "trends", "latest", "ai"],
   },
 
-  // Projects (example)
+  // Papers & Library
   {
-    title: "Chatbot Project",
-    description: "Build an AI-powered chatbot",
-    category: "Projects",
-    url: "/projects/chatbot",
-    keywords: ["chatbot", "project", "ai", "powered", "build"],
+    title: "Attention Is All You Need (Transformer Paper)",
+    description: "The seminal 2017 paper by Vaswani et al. introducing multi-head self-attention",
+    category: "Papers & Library",
+    url: "/papers",
+    keywords: ["attention", "transformer", "vaswani", "paper", "arxiv", "self-attention", "library"],
   },
   {
-    title: "Image Classifier",
-    description: "Create an image classification model",
-    category: "Projects",
-    url: "/projects/image-classifier",
-    keywords: ["image", "classifier", "classification", "model", "create"],
+    title: "Deep Learning (The MIT Press Textbook)",
+    description: "Ian Goodfellow, Yoshua Bengio, and Aaron Courville deep learning foundational book",
+    category: "Papers & Library",
+    url: "/papers",
+    keywords: ["deep", "learning", "goodfellow", "bengio", "book", "textbook", "mit", "library"],
   },
   {
-    title: "Recommendation System",
-    description: "Build a movie recommendation system",
-    category: "Projects",
-    url: "/projects/recommendation-system",
-    keywords: ["recommendation", "system", "movie", "build"],
+    title: "LoRA: Low-Rank Adaptation of Large Language Models",
+    description: "Parameter-efficient fine-tuning breakthrough paper by Edward Hu et al.",
+    category: "Papers & Library",
+    url: "/papers",
+    keywords: ["lora", "peft", "finetuning", "paper", "hu", "arxiv", "library"],
   },
 ];
 
@@ -992,8 +992,8 @@ export default function Header() {
                                   ? "💻 Practice"
                                   : result.url.includes("/blog/")
                                     ? "📝 Blog"
-                                    : result.url.includes("/projects/")
-                                      ? "🚀 Projects"
+                                    : result.url.includes("/papers")
+                                      ? "📄 Papers"
                                       : "📄"}
                             </span>
                           </div>
@@ -1031,7 +1031,7 @@ export default function Header() {
           className="hidden items-center gap-5 text-xs font-semibold text-slate-600 lg:flex"
           aria-label="Main navigation"
         >
-          {NAV_LINKS.slice(0, 5).map(({ href, label, isLab }) => {
+          {NAV_LINKS.map(({ href, label, isLab }) => {
             if (href === "/ai-ml") {
               const active =
                 pathname === "/ai-ml" ||

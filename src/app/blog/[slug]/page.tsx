@@ -1,23 +1,48 @@
-type Props = {
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getBlogPostBySlug, getAllBlogSlugs } from "@/lib/content/blogData";
+import BlogPostReaderClient from "./BlogPostReaderClient";
+
+interface Props {
   params: Promise<{ slug: string }>;
-};
+}
+
+export async function generateStaticParams() {
+  const slugs = getAllBlogSlugs();
+  return slugs.map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPostBySlug(slug);
+
+  if (!post) {
+    return {
+      title: "Article Not Found • Theory of Intelligence",
+    };
+  }
+
+  return {
+    title: `${post.title} • Theory of Intelligence`,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.publishedAt,
+      authors: [post.author.name],
+      tags: post.tags,
+    },
+  };
+}
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
+  const post = getBlogPostBySlug(slug);
 
-  return (
-    <section className="space-y-3">
-      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">
-        Blog
-      </p>
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-        {slug.replaceAll("-", " ")}
-      </h1>
-      <p className="max-w-2xl text-sm text-slate-600">
-        Placeholder. Next step: render from MDX with breadcrumbs, metadata row,
-        series navigation, TOC sidebar, related posts, and newsletter signup.
-      </p>
-    </section>
-  );
+  if (!post) {
+    notFound();
+  }
+
+  return <BlogPostReaderClient post={post} />;
 }
-

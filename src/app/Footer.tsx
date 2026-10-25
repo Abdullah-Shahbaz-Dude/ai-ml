@@ -230,18 +230,12 @@ export default function Footer() {
             <span>All rights reserved.</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-slate-500">
+          <div className="flex flex-wrap items-center justify-center gap-5 text-slate-500 font-mono text-[11px]">
             <Link
-              href="/about"
+              href="/ai-ml"
               className="hover:text-[#00D2B4] transition-colors"
             >
-              ABOUT
-            </Link>
-            <Link
-              href="/roadmap"
-              className="hover:text-[#00D2B4] transition-colors"
-            >
-              ROADMAP
+              CURRICULUM
             </Link>
             <Link
               href="/ai-lab"
@@ -254,6 +248,36 @@ export default function Footer() {
               className="hover:text-[#00D2B4] transition-colors"
             >
               ACADEMY
+            </Link>
+            <Link
+              href="/practice"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              PRACTICE
+            </Link>
+            <Link
+              href="/blog"
+              className="hover:text-[#00D2B4] transition-colors font-bold text-[#0F172A]"
+            >
+              BLOG
+            </Link>
+            <Link
+              href="/papers"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              PAPERS
+            </Link>
+            <Link
+              href="/roadmap"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              ROADMAP
+            </Link>
+            <Link
+              href="/about"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              ABOUT
             </Link>
           </div>
         </div>
