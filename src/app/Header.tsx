@@ -1429,8 +1429,18 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Right Action: Flagship TOI + Black Sign In Button */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Right Action: Live Class + Flagship TOI + Contact */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Live Online Classes Button */}
+          <Link
+            href="/live-classes"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 hover:border-[#00D2B4] px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold uppercase tracking-wider text-[#0F172A] transition-all shadow-2xs hover:shadow-xs active:scale-[0.98] whitespace-nowrap group"
+            title="Join 1-on-1 Online Live Classes & Mentorship"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
+            <span>Register Online Class</span>
+          </Link>
+
           {/* Flagship Prominent TOI Button (Vibrant Teal) */}
           <Link
             href="/ai-tutor"
@@ -1591,6 +1601,23 @@ export default function Header() {
                   <span>Contact Editorial &amp; Founder</span>
                 </Link>
               )}
+            </li>
+
+            {/* Mobile Live Classes Link */}
+            <li className="pb-2">
+              <Link
+                href="/live-classes"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between rounded-xl bg-gradient-to-r from-teal-500/10 via-emerald-500/10 to-teal-500/10 border border-teal-500/30 px-4 py-2.5 text-xs font-bold text-[#0F172A] hover:bg-teal-50"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
+                  <span className="uppercase font-mono text-[11px] font-bold text-teal-800">
+                    Register Online Class
+                  </span>
+                </div>
+                <span className="font-mono text-teal-700">→</span>
+              </Link>
             </li>
 
             {PRIMARY_NAV_LINKS.map(({ href, label, isLab }) => {
