@@ -222,7 +222,9 @@ export default function AiTutorWorkstationClient() {
                             isActive ? "text-[#00A890]" : "text-slate-400"
                           }`}
                         />
-                        <span className="truncate">{s.title || "New Conversation"}</span>
+                        <span className="truncate">
+                          {s.title || "New Conversation"}
+                        </span>
                       </div>
 
                       {/* Delete Session Action on Hover */}
@@ -230,7 +232,9 @@ export default function AiTutorWorkstationClient() {
                         type="button"
                         onClick={(e) => deleteSession(s.id, e)}
                         className={`absolute right-1.5 p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-opacity cursor-pointer ${
-                          isActive ? "opacity-70 group-hover:opacity-100" : "opacity-0 group-hover:opacity-100"
+                          isActive
+                            ? "opacity-70 group-hover:opacity-100"
+                            : "opacity-0 group-hover:opacity-100"
                         }`}
                         title="Delete chat"
                       >
@@ -315,7 +319,8 @@ export default function AiTutorWorkstationClient() {
               <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
               <span>Session:</span>
               <span className="font-bold text-[#0F172A] truncate max-w-[140px]">
-                {sessions.find((s) => s.id === currentSessionId)?.title || "Active"}
+                {sessions.find((s) => s.id === currentSessionId)?.title ||
+                  "Active"}
               </span>
             </span>
           </div>
@@ -335,11 +340,16 @@ export default function AiTutorWorkstationClient() {
                   Welcome to TOI
                 </h2>
                 <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed mb-6">
-                  Your first-principles AI companion for mathematical derivations, physics intuition, and scalable AI systems engineering.
+                  Your first-principles AI companion for mathematical
+                  derivations, physics intuition, and scalable AI systems
+                  engineering.
                 </p>
                 <div className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200/90 px-4 py-1.5 text-xs text-slate-600 shadow-2xs">
                   <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
-                  <span>Choose a suggestion below or type any mathematical derivation</span>
+                  <span>
+                    Choose a suggestion below or type any mathematical
+                    derivation
+                  </span>
                 </div>
               </div>
             ) : (
@@ -398,7 +408,10 @@ export default function AiTutorWorkstationClient() {
             <div className="relative rounded-2xl border-2 border-slate-200 bg-white focus-within:border-[#00D2B4] focus-within:shadow-md transition-all">
               {/* Near-Chat Toolbar: Persona Pill + Model Pill + Clear Action */}
               <div className="flex items-center justify-between px-3 pt-2.5 pb-1 border-b border-slate-100 text-xs">
-                <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                <div
+                  className="flex items-center gap-1.5"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   {/* Near-Chat Persona Selector Pill */}
                   <div className="relative">
                     <button
@@ -409,7 +422,9 @@ export default function AiTutorWorkstationClient() {
                       }}
                       className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200/80 text-slate-800 transition cursor-pointer"
                     >
-                      <span className="text-[#00A890]">{currentRoleObj.icon}</span>
+                      <span className="text-[#00A890]">
+                        {currentRoleObj.icon}
+                      </span>
                       <span>{currentRoleObj.label}</span>
                       <ChevronDown className="h-3 w-3 text-slate-400" />
                     </button>
@@ -437,7 +452,9 @@ export default function AiTutorWorkstationClient() {
                               {r.icon}
                               <span>{r.label}</span>
                             </span>
-                            {role === r.id && <Check className="h-3.5 w-3.5 text-[#00D2B4]" />}
+                            {role === r.id && (
+                              <Check className="h-3.5 w-3.5 text-[#00D2B4]" />
+                            )}
                           </button>
                         ))}
                       </div>
@@ -480,9 +497,13 @@ export default function AiTutorWorkstationClient() {
                           >
                             <div>
                               <div>{m.label}</div>
-                              <div className="text-[9px] text-slate-400 font-normal">{m.tag}</div>
+                              <div className="text-[9px] text-slate-400 font-normal">
+                                {m.tag}
+                              </div>
                             </div>
-                            {model === m.id && <Check className="h-3.5 w-3.5 text-[#00D2B4]" />}
+                            {model === m.id && (
+                              <Check className="h-3.5 w-3.5 text-[#00D2B4]" />
+                            )}
                           </button>
                         ))}
                       </div>

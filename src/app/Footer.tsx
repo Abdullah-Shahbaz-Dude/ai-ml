@@ -9,7 +9,7 @@ import logo from "./logo.png";
 const SOCIAL_LINKS = [
   {
     name: "GitHub",
-    href: "https://github.com",
+    href: "https://github.com/abdullah-shahbaz",
     icon: (
       <svg
         className="h-4 w-4"
@@ -278,6 +278,24 @@ export default function Footer() {
               className="hover:text-[#00D2B4] transition-colors"
             >
               ABOUT
+            </Link>
+            <Link
+              href="/privacy"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              PRIVACY
+            </Link>
+            <Link
+              href="/terms"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              TERMS
+            </Link>
+            <Link
+              href="/contact"
+              className="hover:text-[#00D2B4] transition-colors font-bold text-[#0F766E]"
+            >
+              CONTACT
             </Link>
           </div>
         </div>

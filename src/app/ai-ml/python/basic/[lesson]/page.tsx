@@ -10,6 +10,9 @@ import {
   pythonTopicFilePath,
 } from "@/lib/content/learnPythonContent";
 
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+
 type Params = { lesson: string };
 
 function basicPythonTopics() {
@@ -18,6 +21,36 @@ function basicPythonTopics() {
 
 export function generateStaticParams() {
   return basicPythonTopics().map((t) => ({ lesson: t.slug }));
+}
+
+export async function generateMetadata(props: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { lesson } = await props.params;
+  const theory = basicPythonTopics();
+  const meta = theory.find((t) => t.slug === lesson);
+  if (!meta) {
+    return { title: "Python Lesson Not Found" };
+  }
+
+  const rawTitle = meta.frontmatter.title || lesson.replace(/-/g, " ");
+  const title = `${rawTitle} – Python Tutorial with Examples`;
+  const summary =
+    meta.frontmatter.description ||
+    `Master ${rawTitle} in Python. First-principles tutorial covering syntax, memory mechanics, code examples, and interactive exercises on TOI.`;
+
+  return buildPageMetadata({
+    title,
+    description: summary,
+    path: `/ai-ml/python/basic/${lesson}`,
+    type: "article",
+    keywords: [
+      rawTitle,
+      "Python Basics",
+      "Python Tutorial",
+      ...(meta.frontmatter.tags ?? []),
+    ],
+  });
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
@@ -76,9 +109,58 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
 
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Python Curriculum", path: "/ai-ml/python" },
+    { name: meta.frontmatter.title || lesson, path: `/ai-ml/python/basic/${lesson}` },
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((b, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: b.name,
+          item: `https://www.theoryofintelligence.com${b.path}`,
+        })),
+      },
+      {
+        "@type": "LearningResource",
+        name: meta.frontmatter.title || lesson,
+        description:
+          meta.frontmatter.description ||
+          `Master ${meta.frontmatter.title || lesson} in Python on Theory of Intelligence.`,
+        url: `https://www.theoryofintelligence.com/ai-ml/python/basic/${lesson}`,
+        educationalLevel: "Beginner",
+        learningResourceType: "Lesson",
+        isAccessibleForFree: true,
+        inLanguage: "en",
+        author: {
+          "@type": "Person",
+          name: "Abdullah Shahbaz",
+          url: "https://www.theoryofintelligence.com/about",
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Theory of Intelligence",
+          url: "https://www.theoryofintelligence.com",
+        },
+      },
+    ],
+  };
+
   return (
-    <LessonPageLayout {...layoutProps} markdown={content}>
-      <LessonMarkdown markdown={content} headingId={headingId} />
-    </LessonPageLayout>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <LessonPageLayout {...layoutProps} markdown={content}>
+        <LessonMarkdown markdown={content} headingId={headingId} />
+      </LessonPageLayout>
+    </>
   );
 }

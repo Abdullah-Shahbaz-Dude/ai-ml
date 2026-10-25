@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "FBISE physics solved numericals",
     "Matric and FSc textbooks",
     "Interactive AI Lab",
-    "TOI AI Workstation",
+    "TOI AI ",
   ],
   openGraph: {
     title: "Theory of Intelligence • First-Principles AI & STEM Education",

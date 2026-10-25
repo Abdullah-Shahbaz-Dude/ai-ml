@@ -12,35 +12,28 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+import { buildPageMetadata } from "@/lib/seo";
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPostBySlug(slug);
 
   if (!post) {
     return {
-      title: "Article Not Found • Theory of Intelligence",
+      title: "Article Not Found",
     };
   }
 
-  return {
-    title: `${post.title} • Research Deep Dive`,
+  return buildPageMetadata({
+    title: `${post.title} – Research Essay`,
     description: post.excerpt,
+    path: `/blog/${slug}`,
+    type: "article",
     keywords: post.tags,
-    authors: [{ name: post.author.name }],
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: "article",
-      publishedTime: post.publishedAt,
-      authors: [post.author.name],
-      tags: post.tags,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
-    },
-  };
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt || post.publishedAt,
+    authorName: post.author.name,
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {

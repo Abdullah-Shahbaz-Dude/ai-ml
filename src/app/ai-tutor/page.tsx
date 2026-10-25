@@ -1,12 +1,21 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import AiTutorWorkstationClient from "./AiTutorWorkstationClient";
 
-export const metadata: Metadata = {
-  title: "TOI Workstation | Theory of Intelligence",
+export const metadata: Metadata = buildPageMetadata({
+  title: "TOI AI Tutor & Interactive Workstation",
   description:
     "Interactive first-principles AI companion and STEM tutor for Theory of Intelligence. Mathematical derivations, code analysis, and exam prep powered by Google Gemini.",
-};
+  path: "/ai-tutor",
+  keywords: [
+    "TOI Tutor",
+    "AI STEM Companion",
+    "Physics Problem Solver",
+    "Calculus Step by Step",
+    "AI Code Assistant",
+  ],
+});
 
 export default function AiTutorPage() {
   return (

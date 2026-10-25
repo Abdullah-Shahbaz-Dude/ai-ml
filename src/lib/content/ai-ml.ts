@@ -137,11 +137,11 @@ export function createAiMlTopicMetadata(
   const description =
     meta?.frontmatter.description ||
     `Master ${title} in the ${sectionTitle} curriculum on Theory of Intelligence (TOI). First-principles tutorials, math derivations, and hands-on code.`;
-  const url = `https://theoryofintelligence.com/ai-ml/${section}/${slug}/${topic}`;
+  const url = `https://www.theoryofintelligence.com/ai-ml/${section}/${slug}/${topic}`;
 
   return {
-    title: `${title} | ${sectionTitle} | Theory of Intelligence`,
-    description,
+    title: `${title} – ${sectionTitle}`,
+    description: description.slice(0, 160),
     keywords: [
       title,
       sectionTitle,
@@ -156,8 +156,8 @@ export function createAiMlTopicMetadata(
       canonical: url,
     },
     openGraph: {
-      title: `${title} | ${sectionTitle}`,
-      description,
+      title: `${title} – ${sectionTitle}`,
+      description: description.slice(0, 160),
       url,
       type: "article",
       images: [
@@ -171,8 +171,8 @@ export function createAiMlTopicMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | ${sectionTitle}`,
-      description,
+      title: `${title} – ${sectionTitle}`,
+      description: description.slice(0, 160),
       images: ["/apple-icon.png"],
     },
   };
@@ -193,25 +193,25 @@ export function createAiMlBreadcrumbSchema(
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://theoryofintelligence.com",
+        "item": "https://www.theoryofintelligence.com",
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "AI & ML Curriculum",
-        "item": "https://theoryofintelligence.com/ai-ml",
+        "item": "https://www.theoryofintelligence.com/ai-ml",
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": sectionTitle,
-        "item": `https://theoryofintelligence.com/ai-ml/${section}`,
+        "item": `https://www.theoryofintelligence.com/ai-ml/${section}`,
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": topicTitle,
-        "item": `https://theoryofintelligence.com/ai-ml/${section}/${slug}/${topic}`,
+        "item": `https://www.theoryofintelligence.com/ai-ml/${section}/${slug}/${topic}`,
       },
     ],
   };

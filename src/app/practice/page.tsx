@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   getCategories,
   getQuestions,
@@ -5,11 +7,19 @@ import {
 } from "@/lib/content/practice";
 import PracticeList from "./PracticeList";
 
-export const metadata = {
-  title: "AI Practice Arena | Code Challenges & In-Browser Execution",
+export const metadata: Metadata = buildPageMetadata({
+  title: "AI & Python Practice Arena (Coding Challenges & Tests)",
   description:
     "Master AI, ML, and computational Python bedrock through interactive hands-on coding challenges executed in-browser with Pyodide on Theory of Intelligence (TOI).",
-};
+  path: "/practice",
+  keywords: [
+    "Python Coding Challenges",
+    "Machine Learning Drills",
+    "In-Browser Code Execution",
+    "AI Practice Problems",
+    "LeetCode for AI",
+  ],
+});
 
 export default function PracticePage() {
   const categories = getCategories();

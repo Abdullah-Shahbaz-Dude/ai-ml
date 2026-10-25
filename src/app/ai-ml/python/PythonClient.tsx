@@ -487,7 +487,7 @@ export default function PythonClient({
                         smart_display
                       </span>
                       <span>
-                        View All Lectures on FirstPrinciplesAI YouTube Channel
+                        View All Lectures on Theory of Intelligence YouTube Channel
                       </span>
                       <span className="material-symbols-outlined text-sm">
                         open_in_new

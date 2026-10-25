@@ -258,7 +258,8 @@ const SEARCH_DATA = [
   },
   {
     title: "Data Types & Built-In Structures",
-    description: "Numbers, strings, lists, dictionaries, tuples, and type conversion",
+    description:
+      "Numbers, strings, lists, dictionaries, tuples, and type conversion",
     category: "Python Basics",
     url: "/ai-ml/python/basic/built-in-data-structures",
     keywords: [
@@ -274,14 +275,25 @@ const SEARCH_DATA = [
   },
   {
     title: "Control Structures & Loops",
-    description: "If/elif/else statements, for loops, while loops, and control flow",
+    description:
+      "If/elif/else statements, for loops, while loops, and control flow",
     category: "Python Basics",
     url: "/ai-ml/python/basic/control-structures",
-    keywords: ["conditionals", "if", "elif", "else", "loops", "for", "while", "iteration"],
+    keywords: [
+      "conditionals",
+      "if",
+      "elif",
+      "else",
+      "loops",
+      "for",
+      "while",
+      "iteration",
+    ],
   },
   {
     title: "Functions & Reusable Logic",
-    description: "Function definitions, parameters, return values, *args, and **kwargs",
+    description:
+      "Function definitions, parameters, return values, *args, and **kwargs",
     category: "Python Basics",
     url: "/ai-ml/python/functions-reusable-logic/overview",
     keywords: ["functions", "parameters", "return", "scope", "args", "kwargs"],
@@ -295,28 +307,39 @@ const SEARCH_DATA = [
   },
   {
     title: "Object-Oriented Programming (OOP)",
-    description: "Classes, objects, inheritance, encapsulation, and polymorphism",
+    description:
+      "Classes, objects, inheritance, encapsulation, and polymorphism",
     category: "Advanced Python",
     url: "/ai-ml/python/basic/object-oriented-programming-in-python",
-    keywords: ["classes", "objects", "oop", "inheritance", "polymorphism", "encapsulation"],
+    keywords: [
+      "classes",
+      "objects",
+      "oop",
+      "inheritance",
+      "polymorphism",
+      "encapsulation",
+    ],
   },
   {
     title: "Testing & Debugging in Python",
-    description: "Unit testing, assertions, test organization, and debugging workflows",
+    description:
+      "Unit testing, assertions, test organization, and debugging workflows",
     category: "Python Testing",
     url: "/ai-ml/python/basic/testing-and-debugging-in-python",
     keywords: ["testing", "debugging", "unittest", "assertions", "test"],
   },
   {
     title: "Decorators & Metaprogramming",
-    description: "Function decorators, closures, wrapper functions, and meta patterns",
+    description:
+      "Function decorators, closures, wrapper functions, and meta patterns",
     category: "Advanced Python",
     url: "/ai-ml/python/decorators/overview",
     keywords: ["decorators", "function", "wrapper", "closures", "advanced"],
   },
   {
     title: "Iterators & Generators",
-    description: "Creating custom iterators, yield statements, and memory-efficient streaming",
+    description:
+      "Creating custom iterators, yield statements, and memory-efficient streaming",
     category: "Advanced Python",
     url: "/ai-ml/python/iterators-generators/overview",
     keywords: ["generators", "iterators", "yield", "memory", "streaming"],
@@ -337,14 +360,16 @@ const SEARCH_DATA = [
   },
   {
     title: "Error Handling & Exceptions",
-    description: "Try, except, finally blocks, and custom exception hierarchies",
+    description:
+      "Try, except, finally blocks, and custom exception hierarchies",
     category: "Python Basics",
     url: "/ai-ml/python/error-handling/overview",
     keywords: ["error", "handling", "exceptions", "try", "except"],
   },
   {
     title: "Backend Engineering Hub",
-    description: "APIs, scale, reliability, security, Linux, Docker, and production architecture",
+    description:
+      "APIs, scale, reliability, security, Linux, Docker, and production architecture",
     category: "Backend Engineering",
     url: "/ai-ml/backend-engineering/linux-and-operating-systems/linux-commands",
     keywords: [
@@ -361,7 +386,8 @@ const SEARCH_DATA = [
   // Math for AI (Real Verified Routes)
   {
     title: "Dot Product & Vector Projections",
-    description: "Geometric intuition for dot product, similarity, cosine metric, and projections",
+    description:
+      "Geometric intuition for dot product, similarity, cosine metric, and projections",
     category: "Math for AI",
     url: "/ai-ml/math-for-ai/linear-algebra/dot-product",
     keywords: [
@@ -376,7 +402,8 @@ const SEARCH_DATA = [
   },
   {
     title: "Eigenvalues & Eigenvectors",
-    description: "Invariant directions, matrix diagonalization, and spectral decomposition",
+    description:
+      "Invariant directions, matrix diagonalization, and spectral decomposition",
     category: "Math for AI",
     url: "/ai-ml/math-for-ai/linear-algebra/eigenvalues-eigenvectors",
     keywords: [
@@ -402,7 +429,8 @@ const SEARCH_DATA = [
   },
   {
     title: "Gradients & Vector Calculus",
-    description: "Direction of steepest ascent, partial derivatives, and gradient descent mechanics",
+    description:
+      "Direction of steepest ascent, partial derivatives, and gradient descent mechanics",
     category: "Math for AI",
     url: "/ai-ml/math-for-ai/calculus/gradients",
     keywords: [
@@ -416,7 +444,8 @@ const SEARCH_DATA = [
   },
   {
     title: "Probability Basics & Random Variables",
-    description: "Sample spaces, random variables, Bayes theorem, and distributions for ML",
+    description:
+      "Sample spaces, random variables, Bayes theorem, and distributions for ML",
     category: "Math for AI",
     url: "/ai-ml/math-for-ai/statistics/probability-basics",
     keywords: [
@@ -430,7 +459,8 @@ const SEARCH_DATA = [
   },
   {
     title: "YAML: The Language of Configuration",
-    description: "YAML essentials, syntax patterns, and real-world CI/CD and Kubernetes configs",
+    description:
+      "YAML essentials, syntax patterns, and real-world CI/CD and Kubernetes configs",
     category: "AI Engineering & Production",
     url: "/ai-ml/ai-engineering/yaml",
     keywords: [
@@ -447,17 +477,31 @@ const SEARCH_DATA = [
   // Practice Challenges (Real Interactive Pyodide Challenges)
   {
     title: "Practice: Dot Product of Two Vectors",
-    description: "Code and test vector dot product in-browser with real-time test execution",
+    description:
+      "Code and test vector dot product in-browser with real-time test execution",
     category: "Practice",
     url: "/practice/dot-product-two-vectors",
-    keywords: ["dot product", "vectors", "practice", "pyodide", "code challenge"],
+    keywords: [
+      "dot product",
+      "vectors",
+      "practice",
+      "pyodide",
+      "code challenge",
+    ],
   },
   {
     title: "Practice: Mean Squared Error (MSE)",
-    description: "Implement MSE loss function from scratch with assertions and edge cases",
+    description:
+      "Implement MSE loss function from scratch with assertions and edge cases",
     category: "Practice",
     url: "/practice/mean-squared-error",
-    keywords: ["mse", "mean squared error", "loss function", "practice", "challenge"],
+    keywords: [
+      "mse",
+      "mean squared error",
+      "loss function",
+      "practice",
+      "challenge",
+    ],
   },
   {
     title: "Practice: Vector Euclidean Norm",
@@ -468,10 +512,17 @@ const SEARCH_DATA = [
   },
   {
     title: "Practice: ReLU Activation Function",
-    description: "Implement Rectified Linear Unit activation with vector inputs",
+    description:
+      "Implement Rectified Linear Unit activation with vector inputs",
     category: "Practice",
     url: "/practice/relu",
-    keywords: ["relu", "activation", "deep learning", "neural network", "practice"],
+    keywords: [
+      "relu",
+      "activation",
+      "deep learning",
+      "neural network",
+      "practice",
+    ],
   },
   {
     title: "Practice: Sigmoid Activation Function",
@@ -482,14 +533,16 @@ const SEARCH_DATA = [
   },
   {
     title: "Practice: OOP Bank Account System",
-    description: "Build an object-oriented account balance, deposit, and withdraw engine",
+    description:
+      "Build an object-oriented account balance, deposit, and withdraw engine",
     category: "Practice",
     url: "/practice/oop-01-bank-account",
     keywords: ["oop", "bank account", "classes", "methods", "practice"],
   },
   {
     title: "Practice: Shape Polymorphism & Geometry",
-    description: "Implement polymorphic shape calculation with abstract base classes",
+    description:
+      "Implement polymorphic shape calculation with abstract base classes",
     category: "Practice",
     url: "/practice/oop-12-shape-polymorphism",
     keywords: ["polymorphism", "shapes", "geometry", "oop", "practice"],
@@ -498,35 +551,67 @@ const SEARCH_DATA = [
   // Research Blog Essays (Real Deep Dives)
   {
     title: "Why I'm Learning AI as a Physicist",
-    description: "Continuous geometry, energy minimization, and Hamilton-Jacobi mechanics in neural networks",
+    description:
+      "Continuous geometry, energy minimization, and Hamilton-Jacobi mechanics in neural networks",
     category: "Blog",
     url: "/blog/why-im-learning-ai-as-a-physicist",
-    keywords: ["physicist", "ai", "physics", "energy minimization", "dynamical systems", "blog"],
+    keywords: [
+      "physicist",
+      "ai",
+      "physics",
+      "energy minimization",
+      "dynamical systems",
+      "blog",
+    ],
   },
   {
     title: "Attention Is Energy Minimization",
-    description: "Deriving the Transformer self-attention mechanism from physics principles and statistical mechanics",
+    description:
+      "Deriving the Transformer self-attention mechanism from physics principles and statistical mechanics",
     category: "Blog",
     url: "/blog/attention-is-energy-minimization",
-    keywords: ["attention", "energy minimization", "transformer", "physics", "hopfield", "blog"],
+    keywords: [
+      "attention",
+      "energy minimization",
+      "transformer",
+      "physics",
+      "hopfield",
+      "blog",
+    ],
   },
   {
     title: "Autograd Engine from Scratch",
-    description: "Building a reverse-mode automatic differentiation graph engine from first principles",
+    description:
+      "Building a reverse-mode automatic differentiation graph engine from first principles",
     category: "Blog",
     url: "/blog/autograd-engine-from-scratch",
-    keywords: ["autograd", "automatic differentiation", "backprop", "computational graph", "blog"],
+    keywords: [
+      "autograd",
+      "automatic differentiation",
+      "backprop",
+      "computational graph",
+      "blog",
+    ],
   },
   {
     title: "KV Cache and Memory Mechanics in LLMs",
-    description: "Understanding token generation latency, memory bandwidth bottlenecks, and KV cache sizing",
+    description:
+      "Understanding token generation latency, memory bandwidth bottlenecks, and KV cache sizing",
     category: "Blog",
     url: "/blog/kv-cache-and-memory-mechanics",
-    keywords: ["kv cache", "memory", "llm", "transformers", "inference", "blog"],
+    keywords: [
+      "kv cache",
+      "memory",
+      "llm",
+      "transformers",
+      "inference",
+      "blog",
+    ],
   },
   {
     title: "LoRA: Low-Rank Adaptation Explained",
-    description: "Mathematical derivation of low-rank matrix decomposition for efficient fine-tuning",
+    description:
+      "Mathematical derivation of low-rank matrix decomposition for efficient fine-tuning",
     category: "Blog",
     url: "/blog/lora-low-rank-adaptation-explained",
     keywords: ["lora", "low rank", "adaptation", "finetuning", "peft", "blog"],
@@ -535,37 +620,73 @@ const SEARCH_DATA = [
   // Interactive 3D Labs
   {
     title: "Interactive 3D Lab: Perceptron Decision Boundary",
-    description: "Real-time 3D interactive decision boundary visualization and training dynamics",
+    description:
+      "Real-time 3D interactive decision boundary visualization and training dynamics",
     category: "AI Lab",
     url: "/ai-lab/machine-learning/perceptron/deep-dive",
-    keywords: ["perceptron", "decision boundary", "3d", "interactive", "lab", "simulation"],
+    keywords: [
+      "perceptron",
+      "decision boundary",
+      "3d",
+      "interactive",
+      "lab",
+      "simulation",
+    ],
   },
   {
     title: "Interactive 3D Lab: Matrix Transformations & Eigenvectors",
-    description: "Visual exploration of 2D/3D linear transformations and eigenvector stretching",
+    description:
+      "Visual exploration of 2D/3D linear transformations and eigenvector stretching",
     category: "AI Lab",
     url: "/ai-lab/linear-algebra/matrix/mixing-eigenvectors",
-    keywords: ["matrix", "eigenvectors", "linear algebra", "interactive", "3d", "lab"],
+    keywords: [
+      "matrix",
+      "eigenvectors",
+      "linear algebra",
+      "interactive",
+      "3d",
+      "lab",
+    ],
   },
 
   // Papers & Library
   {
     title: "Attention Is All You Need (Transformer Paper)",
-    description: "The seminal 2017 paper by Vaswani et al. introducing multi-head self-attention",
+    description:
+      "The seminal 2017 paper by Vaswani et al. introducing multi-head self-attention",
     category: "Papers & Library",
     url: "/papers",
-    keywords: ["attention", "transformer", "vaswani", "paper", "arxiv", "self-attention", "library"],
+    keywords: [
+      "attention",
+      "transformer",
+      "vaswani",
+      "paper",
+      "arxiv",
+      "self-attention",
+      "library",
+    ],
   },
   {
     title: "Deep Learning (The MIT Press Textbook)",
-    description: "Ian Goodfellow, Yoshua Bengio, and Aaron Courville deep learning foundational book",
+    description:
+      "Ian Goodfellow, Yoshua Bengio, and Aaron Courville deep learning foundational book",
     category: "Papers & Library",
     url: "/papers",
-    keywords: ["deep", "learning", "goodfellow", "bengio", "book", "textbook", "mit", "library"],
+    keywords: [
+      "deep",
+      "learning",
+      "goodfellow",
+      "bengio",
+      "book",
+      "textbook",
+      "mit",
+      "library",
+    ],
   },
   {
     title: "LoRA: Low-Rank Adaptation of Large Language Models",
-    description: "Parameter-efficient fine-tuning breakthrough paper by Edward Hu et al.",
+    description:
+      "Parameter-efficient fine-tuning breakthrough paper by Edward Hu et al.",
     category: "Papers & Library",
     url: "/papers",
     keywords: ["lora", "peft", "finetuning", "paper", "hu", "arxiv", "library"],
@@ -591,14 +712,17 @@ export default function Header() {
 
   const [stemDropdownOpen, setStemDropdownOpen] = useState(false);
   const [mobileStemExpanded, setMobileStemExpanded] = useState(false);
-  const [selectedStemGrade, setSelectedStemGrade] = useState<StemGradeId>("11th");
+  const [selectedStemGrade, setSelectedStemGrade] =
+    useState<StemGradeId>("11th");
   const stemTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
   const [mobileMoreExpanded, setMobileMoreExpanded] = useState(false);
   const moreTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
+  const [user, setUser] = useState<{ name: string; email: string } | null>(
+    null,
+  );
 
   useEffect(() => {
     try {
@@ -615,7 +739,8 @@ export default function Header() {
     };
 
     window.addEventListener("aiml_auth_changed", handleAuthChange);
-    return () => window.removeEventListener("aiml_auth_changed", handleAuthChange);
+    return () =>
+      window.removeEventListener("aiml_auth_changed", handleAuthChange);
   }, []);
 
   const handleSignOut = () => {
@@ -907,7 +1032,8 @@ export default function Header() {
                   key={href}
                   className="relative"
                   onMouseEnter={() => {
-                    if (aimlTimeoutRef.current) clearTimeout(aimlTimeoutRef.current);
+                    if (aimlTimeoutRef.current)
+                      clearTimeout(aimlTimeoutRef.current);
                     setAimlDropdownOpen(true);
                   }}
                   onMouseLeave={() => {
@@ -928,7 +1054,9 @@ export default function Header() {
                     <span>{label}</span>
                     <span
                       className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
-                        aimlDropdownOpen ? "rotate-180 text-[#00D2B4]" : "text-slate-400"
+                        aimlDropdownOpen
+                          ? "rotate-180 text-[#00D2B4]"
+                          : "text-slate-400"
                       }`}
                     >
                       expand_more
@@ -940,7 +1068,8 @@ export default function Header() {
                     <div
                       className="absolute top-full left-0 mt-1 w-[460px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                       onMouseEnter={() => {
-                        if (aimlTimeoutRef.current) clearTimeout(aimlTimeoutRef.current);
+                        if (aimlTimeoutRef.current)
+                          clearTimeout(aimlTimeoutRef.current);
                       }}
                       onMouseLeave={() => {
                         aimlTimeoutRef.current = setTimeout(() => {
@@ -971,7 +1100,9 @@ export default function Header() {
                             className="group flex items-start gap-2.5 rounded-xl p-2.5 hover:bg-slate-50 transition-colors"
                           >
                             <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-all">
-                              <span className="material-symbols-outlined text-[17px]">{t.icon}</span>
+                              <span className="material-symbols-outlined text-[17px]">
+                                {t.icon}
+                              </span>
                             </div>
                             <div className="min-w-0">
                               <div className="text-xs font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors truncate">
@@ -986,7 +1117,9 @@ export default function Header() {
                       </div>
 
                       <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 p-3 rounded-b-2xl">
-                        <span className="text-slate-600 font-medium">Looking for interactive simulators?</span>
+                        <span className="text-slate-600 font-medium">
+                          Looking for interactive simulators?
+                        </span>
                         <Link
                           href="/ai-lab"
                           onClick={() => setAimlDropdownOpen(false)}
@@ -1004,15 +1137,15 @@ export default function Header() {
 
             if (href === "/academy") {
               const active =
-                pathname === "/academy" ||
-                pathname.startsWith("/academy/");
+                pathname === "/academy" || pathname.startsWith("/academy/");
 
               return (
                 <div
                   key={href}
                   className="relative"
                   onMouseEnter={() => {
-                    if (stemTimeoutRef.current) clearTimeout(stemTimeoutRef.current);
+                    if (stemTimeoutRef.current)
+                      clearTimeout(stemTimeoutRef.current);
                     setStemDropdownOpen(true);
                   }}
                   onMouseLeave={() => {
@@ -1033,7 +1166,9 @@ export default function Header() {
                     <span>{label}</span>
                     <span
                       className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
-                        stemDropdownOpen ? "rotate-180 text-[#00D2B4]" : "text-slate-400"
+                        stemDropdownOpen
+                          ? "rotate-180 text-[#00D2B4]"
+                          : "text-slate-400"
                       }`}
                     >
                       expand_more
@@ -1045,7 +1180,8 @@ export default function Header() {
                     <div
                       className="absolute top-full left-0 mt-1 w-[480px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                       onMouseEnter={() => {
-                        if (stemTimeoutRef.current) clearTimeout(stemTimeoutRef.current);
+                        if (stemTimeoutRef.current)
+                          clearTimeout(stemTimeoutRef.current);
                       }}
                       onMouseLeave={() => {
                         stemTimeoutRef.current = setTimeout(() => {
@@ -1059,7 +1195,9 @@ export default function Header() {
                             Subjects for
                           </span>
                           <span className="text-[10px] font-bold uppercase tracking-wider text-[#00A890] bg-teal-50 px-1.5 py-0.5 rounded">
-                            {STEM_GRADE_SHORTCUTS.find((g) => g.id === selectedStemGrade)?.label || "Grade 11"}
+                            {STEM_GRADE_SHORTCUTS.find(
+                              (g) => g.id === selectedStemGrade,
+                            )?.label || "Grade 11"}
                           </span>
                         </div>
                         <Link
@@ -1111,7 +1249,9 @@ export default function Header() {
                               className="group flex items-start gap-2.5 rounded-xl p-2.5 hover:bg-slate-50 transition-colors"
                             >
                               <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-white transition-all">
-                                <span className="material-symbols-outlined text-[17px]">{s.icon}</span>
+                                <span className="material-symbols-outlined text-[17px]">
+                                  {s.icon}
+                                </span>
                               </div>
                               <div className="min-w-0">
                                 <div className="text-xs font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors truncate">
@@ -1127,7 +1267,9 @@ export default function Header() {
                       </div>
 
                       <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 p-3 rounded-b-2xl">
-                        <span className="text-slate-600 font-medium">Preparing for FBISE or Punjab Boards?</span>
+                        <span className="text-slate-600 font-medium">
+                          Preparing for FBISE or Punjab Boards?
+                        </span>
                         <Link
                           href={`/academy/exam-prep?grade=${selectedStemGrade}`}
                           onClick={() => setStemDropdownOpen(false)}
@@ -1181,7 +1323,14 @@ export default function Header() {
               onClick={() => setMoreDropdownOpen((prev) => !prev)}
               className={`whitespace-nowrap transition-colors flex items-center gap-1 py-2 cursor-pointer ${
                 moreDropdownOpen ||
-                ["/roadmap", "/papers", "/blog", "/about", "/ai-lab", "/practice"].some((p) => pathname.startsWith(p)) ||
+                [
+                  "/roadmap",
+                  "/papers",
+                  "/blog",
+                  "/about",
+                  "/ai-lab",
+                  "/practice",
+                ].some((p) => pathname.startsWith(p)) ||
                 pathname.includes("/academy/exam-prep")
                   ? "text-[#0F172A] font-bold"
                   : "text-slate-700 hover:text-[#00D2B4]"
@@ -1190,7 +1339,9 @@ export default function Header() {
               <span>More</span>
               <span
                 className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
-                  moreDropdownOpen ? "rotate-180 text-[#00D2B4]" : "text-slate-400"
+                  moreDropdownOpen
+                    ? "rotate-180 text-[#00D2B4]"
+                    : "text-slate-400"
                 }`}
               >
                 expand_more
@@ -1202,7 +1353,8 @@ export default function Header() {
               <div
                 className="absolute top-full right-0 mt-1 w-[600px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                 onMouseEnter={() => {
-                  if (moreTimeoutRef.current) clearTimeout(moreTimeoutRef.current);
+                  if (moreTimeoutRef.current)
+                    clearTimeout(moreTimeoutRef.current);
                 }}
                 onMouseLeave={() => {
                   moreTimeoutRef.current = setTimeout(() => {
@@ -1259,7 +1411,7 @@ export default function Header() {
                     onClick={() => setMoreDropdownOpen(false)}
                     className="inline-flex items-center gap-1 font-bold text-[#00A890] hover:text-[#0F766E]"
                   >
-                    <span>Launch TOI Workstation</span>
+                    <span>Launch TOI </span>
                     <span className="material-symbols-outlined text-[14px]">
                       auto_awesome
                     </span>
@@ -1276,15 +1428,12 @@ export default function Header() {
           <Link
             href="/ai-tutor"
             className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#00D2B4] hover:bg-[#00c2a6] px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-black uppercase tracking-wider text-[#0F172A] transition-all shadow-[0_2px_12px_rgba(0,210,180,0.35)] hover:shadow-[0_4px_16px_rgba(0,210,180,0.45)] hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
-            title="Launch TOI Workstation"
+            title="Launch TOI "
           >
             <span className="material-symbols-outlined text-[17px] text-[#0F172A] group-hover:rotate-12 transition-transform">
               auto_awesome
             </span>
-            <span>TOI</span>
-            <span className="hidden sm:inline-flex items-center rounded-full bg-[#0F172A]/10 px-1.5 py-0.5 text-[9px] font-mono font-bold text-[#0F172A]">
-              Gemini
-            </span>
+            <span>Ask TOI</span>
           </Link>
 
           {/* Black Sign In / User Profile Button */}
@@ -1380,17 +1529,16 @@ export default function Header() {
                     </span>
                     <div>
                       <div className="font-extrabold text-sm text-[#0F172A] flex items-center gap-2">
-                        <span>TOI Workstation</span>
-                        <span className="rounded-full bg-[#0F172A]/15 border border-[#0F172A]/20 px-1.5 py-0.2 text-[9px] font-mono font-bold text-[#0F172A]">
-                          GEMINI
-                        </span>
+                        <span>TOI </span>
                       </div>
                       <div className="text-[11px] text-slate-800">
                         Theory of Intelligence: derivations, code & exam MCQs
                       </div>
                     </div>
                   </div>
-                  <span className="text-[#0F172A] font-mono text-xs font-black">Launch →</span>
+                  <span className="text-[#0F172A] font-mono text-xs font-black">
+                    Launch →
+                  </span>
                 </div>
               </Link>
             </li>
@@ -1404,8 +1552,12 @@ export default function Header() {
                       {(user.name || "U").charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-slate-800 truncate max-w-[140px]">{user.name}</div>
-                      <div className="text-[10px] text-slate-500 truncate max-w-[140px]">{user.email}</div>
+                      <div className="text-xs font-bold text-slate-800 truncate max-w-[140px]">
+                        {user.name}
+                      </div>
+                      <div className="text-[10px] text-slate-500 truncate max-w-[140px]">
+                        {user.email}
+                      </div>
                     </div>
                   </div>
                   <button
@@ -1436,7 +1588,10 @@ export default function Header() {
             {PRIMARY_NAV_LINKS.map(({ href, label, isLab }) => {
               if (href === "/ai-ml") {
                 return (
-                  <li key={href} className="border-b border-slate-100 pb-1 mb-1">
+                  <li
+                    key={href}
+                    className="border-b border-slate-100 pb-1 mb-1"
+                  >
                     <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50">
                       <Link
                         href="/ai-ml"
@@ -1471,7 +1626,9 @@ export default function Header() {
                               </span>
                               <span>{t.title}</span>
                             </span>
-                            <span className="font-mono text-[10px] text-slate-400">{t.units}</span>
+                            <span className="font-mono text-[10px] text-slate-400">
+                              {t.units}
+                            </span>
                           </Link>
                         ))}
                         <Link
@@ -1490,7 +1647,10 @@ export default function Header() {
 
               if (href === "/academy") {
                 return (
-                  <li key={href} className="border-b border-slate-100 pb-1 mb-1">
+                  <li
+                    key={href}
+                    className="border-b border-slate-100 pb-1 mb-1"
+                  >
                     <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50">
                       <Link
                         href="/academy"
@@ -1563,7 +1723,9 @@ export default function Header() {
                           onClick={() => setMenuOpen(false)}
                           className="flex items-center gap-1 py-2 text-xs font-bold text-[#00D2B4] pt-2 border-t border-slate-200/60"
                         >
-                          <span>Explore {selectedStemGrade} All Subjects & Syllabus</span>
+                          <span>
+                            Explore {selectedStemGrade} All Subjects & Syllabus
+                          </span>
                           <span>→</span>
                         </Link>
                       </div>

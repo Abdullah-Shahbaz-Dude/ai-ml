@@ -130,21 +130,21 @@ export default function HomeClient() {
            ========================================================================= */}
         <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-7xl">
-            {/* Massive Bold Headlines (Oversized, Clean, Punchy) */}
-            <div className="space-y-1 sm:space-y-2 max-w-6xl">
-              <h1 className="text-6xl sm:text-8xl lg:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+            {/* Massive Bold Headlines (Single semantic H1 for search engines, styled across lines) */}
+            <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
+              <span className="block text-6xl sm:text-8xl lg:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
                 Decode
-              </h1>
-              <h1 className="text-6xl sm:text-8xl lg:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
+              </span>
+              <span className="text-6xl sm:text-8xl lg:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
                 <span>Artificial</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   minds.
                 </span>
-              </h1>
-              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+              </span>
+              <span className="block text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
                 And Core Science.
-              </h1>
-            </div>
+              </span>
+            </h1>
 
             {/* Asymmetric Subtitle & Action Grid (Minimal, High Contrast, Borderless) */}
             <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">

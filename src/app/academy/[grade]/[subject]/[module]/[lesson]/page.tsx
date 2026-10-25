@@ -38,6 +38,8 @@ type Params = {
   lesson: string;
 };
 
+import { buildPageMetadata } from "@/lib/seo";
+
 export async function generateMetadata(props: {
   params: Promise<Params>;
 }): Promise<Metadata> {
@@ -51,9 +53,13 @@ export async function generateMetadata(props: {
     .replaceAll("-", " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
-  return {
-    title: `${lessonClean} • Class ${gradeFormatted} ${subjectFormatted}`,
-    description: `Complete textbook theory, derived formulas, solved examples, and numerical exercises for ${lessonClean} (${moduleClean}) in Class ${gradeFormatted} ${subjectFormatted}. FBISE and Punjab Board curriculum.`,
+  const path = `/academy/${grade}/${subject}/${module}/${lesson}`;
+
+  return buildPageMetadata({
+    title: `${lessonClean} – Class ${gradeFormatted} ${subjectFormatted}`,
+    description: `Complete textbook theory, derived formulas, solved examples, and numerical exercises for ${lessonClean} (${moduleClean}) in Class ${gradeFormatted} ${subjectFormatted}. FBISE & Punjab Board curriculum.`,
+    path,
+    type: "article",
     keywords: [
       lessonClean,
       moduleClean,
@@ -61,14 +67,8 @@ export async function generateMetadata(props: {
       `${subjectFormatted} numericals`,
       "FBISE Federal Board",
       "Punjab Textbook Board",
-      "Theory of Intelligence",
     ],
-    openGraph: {
-      title: `${lessonClean} • Class ${gradeFormatted} ${subjectFormatted} Textbook & Exercises`,
-      description: `Complete theory, derivations, and board exam numerical solutions for ${lessonClean}.`,
-      type: "article",
-    },
-  };
+  });
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
@@ -191,25 +191,69 @@ export default async function Page(props: { params: Promise<Params> }) {
     subject,
   );
 
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "STEM Academy", path: "/academy" },
+    { name: `Class ${grade.toUpperCase()}`, path: `/academy/${grade}` },
+    { name: subject.charAt(0).toUpperCase() + subject.slice(1), path: `/academy/${grade}/${subject}` },
+    { name: lessonClean, path: `/academy/${grade}/${subject}/${module}/${lesson}` },
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((b, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: b.name,
+          item: `https://www.theoryofintelligence.com${b.path}`,
+        })),
+      },
+      {
+        "@type": "LearningResource",
+        name: `${lessonClean} • Class ${grade.toUpperCase()} ${subject.charAt(0).toUpperCase() + subject.slice(1)}`,
+        description: `Complete textbook theory, derived formulas, solved examples, and numerical exercises for ${lessonClean}.`,
+        url: `https://www.theoryofintelligence.com/academy/${grade}/${subject}/${module}/${lesson}`,
+        educationalLevel: `Class ${grade.toUpperCase()}`,
+        learningResourceType: "Lesson",
+        isAccessibleForFree: true,
+        inLanguage: "en",
+        publisher: {
+          "@type": "Organization",
+          name: "Theory of Intelligence",
+          url: "https://www.theoryofintelligence.com",
+        },
+      },
+    ],
+  };
+
   return (
-    <AcademyLessonPageLayout
-      grade={grade}
-      subject={subject}
-      categorySlug={module}
-      topicsInCategory={topicsInCategory}
-      currentTopicSlug={onDiskLesson}
-      meta={meta}
-      markdown={theoryContent}
-      initialTab={initialTab}
-      exerciseQuestions={exerciseData.questions}
-      exerciseMarkdown={exerciseData.exerciseMarkdown}
-      exerciseSlug={exerciseData.exerciseSlug}
-      examples={examples}
-      video={video}
-      textbookMarkdown={textbookMarkdown}
-      subtopics={subtopics}
-    >
-      <AcademyLessonMarkdownClient markdown={theoryContent} />
-    </AcademyLessonPageLayout>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <AcademyLessonPageLayout
+        grade={grade}
+        subject={subject}
+        categorySlug={module}
+        topicsInCategory={topicsInCategory}
+        currentTopicSlug={onDiskLesson}
+        meta={meta}
+        markdown={theoryContent}
+        initialTab={initialTab}
+        exerciseQuestions={exerciseData.questions}
+        exerciseMarkdown={exerciseData.exerciseMarkdown}
+        exerciseSlug={exerciseData.exerciseSlug}
+        examples={examples}
+        video={video}
+        textbookMarkdown={textbookMarkdown}
+        subtopics={subtopics}
+      >
+        <AcademyLessonMarkdownClient markdown={theoryContent} />
+      </AcademyLessonPageLayout>
+    </>
   );
 }

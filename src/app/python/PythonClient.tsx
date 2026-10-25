@@ -388,7 +388,7 @@ export default function PythonClient({
                   className="inline-flex items-center gap-2 text-xs font-semibold text-blue-600 hover:text-blue-800 hover:underline"
                 >
                   <span className="material-symbols-outlined text-base">smart_display</span>
-                  <span>View All Lectures on FirstPrinciplesAI YouTube Channel</span>
+                  <span>View All Lectures on Theory of Intelligence YouTube Channel</span>
                   <span className="material-symbols-outlined text-sm">open_in_new</span>
                 </a>
               </div>

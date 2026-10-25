@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { buildPageMetadata } from "@/lib/seo";
 import RoadmapHubClient from "./components/RoadmapHubClient";
 
-export const metadata: Metadata = {
-  title: "Curriculum & Career Roadmap | Theory of Intelligence",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Curriculum & Career Roadmap (Bedrock to Frontier AI)",
   description:
     "The unified pedagogical roadmap bridging secondary STEM foundations (Class 9th–12th) and production AI/ML engineering (Python, Math for AI, Deep Learning, Generative LLMs, and MLOps).",
-};
+  path: "/roadmap",
+  keywords: [
+    "AI Career Roadmap",
+    "Machine Learning Study Plan",
+    "STEM to AI Roadmap",
+    "Deep Learning Prerequisites",
+  ],
+});
 
 export default function RoadmapPage() {
   return (

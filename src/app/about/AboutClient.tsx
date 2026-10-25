@@ -32,21 +32,21 @@ export default function AboutClient() {
          ========================================================================= */}
       <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
         <div className="mx-auto max-w-7xl">
-          {/* Massive Oversized Bold Typography */}
-          <div className="space-y-1 sm:space-y-2 max-w-6xl">
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+          {/* Massive Oversized Bold Typography (Single semantic H1 for search engines) */}
+          <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
+            <span className="block text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
               Demystifying
-            </h1>
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
+            </span>
+            <span className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
               <span>Intelligence.</span>
               <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                 from first principles.
               </span>
-            </h1>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+            </span>
+            <span className="block text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
               For Thinkers &amp; Builders.
-            </h1>
-          </div>
+            </span>
+          </h1>
 
           {/* Asymmetric Subtitle & Action Grid */}
           <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-6 sm:pt-8">

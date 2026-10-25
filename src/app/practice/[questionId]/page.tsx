@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   getCategories,
   getQuestionById,
@@ -27,27 +28,18 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const difficultyCap =
     question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1);
 
-  return {
-    title: `Solve: ${question.title} (${difficultyCap}) • Practice`,
-    description: `Interactive Python challenge: ${question.title}. Category: ${question.categoryId}. ${
-      question.description
-        ? question.description.slice(0, 140) + "..."
-        : "Master first-principles algorithmic implementation and test cases."
-    }`,
+  return buildPageMetadata({
+    title: `${question.title} in Python (${difficultyCap}) – Coding Exercise`,
+    description: `Solve ${question.title} in Python (${difficultyCap} level). In-browser test runner, algorithmic verification, and solution hints on Theory of Intelligence.`,
+    path: `/practice/${questionId}`,
     keywords: [
       question.title,
       question.categoryId,
       "Python AI practice",
       "Machine Learning coding challenge",
       "Algorithms",
-      "Theory of Intelligence",
     ],
-    openGraph: {
-      title: `${question.title} (${difficultyCap}) • AI Practice Challenge`,
-      description: `Solve this ${difficultyCap} coding challenge on Theory of Intelligence: ${question.title}.`,
-      type: "website",
-    },
-  };
+  });
 }
 
 export default async function PracticeQuestionPage(props: Props) {

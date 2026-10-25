@@ -19,7 +19,11 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useGeminiChat, ChatRole, getPageSuggestions } from "@/lib/useGeminiChat";
+import {
+  useGeminiChat,
+  ChatRole,
+  getPageSuggestions,
+} from "@/lib/useGeminiChat";
 import { ChatMessageBubble } from "./ChatMessageBubble";
 
 export function FloatingChatWidget() {
@@ -31,14 +35,8 @@ export function FloatingChatWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const {
-    messages,
-    isLoading,
-    role,
-    setRole,
-    sendMessage,
-    clearHistory,
-  } = useGeminiChat();
+  const { messages, isLoading, role, setRole, sendMessage, clearHistory } =
+    useGeminiChat();
 
   useEffect(() => {
     if (isOpen) {
@@ -49,7 +47,10 @@ export function FloatingChatWidget() {
   useEffect(() => {
     const handleOpen = (e?: Event) => {
       setIsOpen(true);
-      const customEvent = e as CustomEvent<{ role?: ChatRole; prompt?: string }>;
+      const customEvent = e as CustomEvent<{
+        role?: ChatRole;
+        prompt?: string;
+      }>;
       if (customEvent?.detail?.role) {
         setRole(customEvent.detail.role);
       }
@@ -82,9 +83,17 @@ export function FloatingChatWidget() {
 
   const ROLES: Array<{ id: ChatRole; label: string; icon: React.ReactNode }> = [
     { id: "mentor", label: "TOI", icon: <GraduationCap className="h-3 w-3" /> },
-    { id: "problem_solver", label: "Math & Physics", icon: <Zap className="h-3 w-3" /> },
+    {
+      id: "problem_solver",
+      label: "Math & Physics",
+      icon: <Zap className="h-3 w-3" />,
+    },
     { id: "coder", label: "PyTorch", icon: <Code2 className="h-3 w-3" /> },
-    { id: "quizzer", label: "Exam MCQs", icon: <CheckCircle className="h-3 w-3" /> },
+    {
+      id: "quizzer",
+      label: "Exam MCQs",
+      icon: <CheckCircle className="h-3 w-3" />,
+    },
     { id: "bilingual", label: "Urdu", icon: <Languages className="h-3 w-3" /> },
   ];
 
@@ -104,9 +113,6 @@ export function FloatingChatWidget() {
           </div>
           <span className="text-xs sm:text-sm font-bold tracking-wide">
             Ask TOI
-          </span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-mono font-medium text-[#00D2B4] hidden sm:inline border border-white/10">
-            Gemini
           </span>
         </button>
       )}
@@ -128,7 +134,9 @@ export function FloatingChatWidget() {
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-xs sm:text-sm font-bold tracking-tight truncate">TOI</h3>
+                  <h3 className="text-xs sm:text-sm font-bold tracking-tight truncate">
+                    TOI
+                  </h3>
                   <span className="rounded bg-[#00D2B4]/20 border border-[#00D2B4]/30 px-1.5 py-0.2 text-[9px] font-semibold text-[#00D2B4]">
                     Online
                   </span>
@@ -156,7 +164,11 @@ export function FloatingChatWidget() {
                 className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer"
                 title={isExpanded ? "Collapse" : "Expand"}
               >
-                {isExpanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                {isExpanded ? (
+                  <Minimize2 className="h-4 w-4" />
+                ) : (
+                  <Maximize2 className="h-4 w-4" />
+                )}
               </button>
               <button
                 type="button"
@@ -212,15 +224,16 @@ export function FloatingChatWidget() {
                 <div className="h-11 w-11 rounded-2xl bg-[#0F172A] text-[#00D2B4] flex items-center justify-center shadow-md border border-slate-800">
                   <Bot className="h-5 w-5" />
                 </div>
-                <h4 className="text-sm font-bold text-[#0F172A]">Welcome to TOI</h4>
+                <h4 className="text-sm font-bold text-[#0F172A]">
+                  Welcome to TOI
+                </h4>
                 <p className="text-xs text-slate-500 max-w-xs leading-relaxed">
-                  How can I help you explore physics, mathematical proofs, or AI systems today?
+                  How can I help you explore physics, mathematical proofs, or AI
+                  systems today?
                 </p>
               </div>
             ) : (
-              messages.map((m) => (
-                <ChatMessageBubble key={m.id} message={m} />
-              ))
+              messages.map((m) => <ChatMessageBubble key={m.id} message={m} />)
             )}
 
             {isLoading && (
@@ -232,7 +245,9 @@ export function FloatingChatWidget() {
                   <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#00D2B4] animate-bounce" />
                   <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#00D2B4] animate-bounce [animation-delay:0.2s]" />
                   <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#00D2B4] animate-bounce [animation-delay:0.4s]" />
-                  <span className="ml-1 text-[11px] text-slate-600 font-medium">TOI is deriving...</span>
+                  <span className="ml-1 text-[11px] text-slate-600 font-medium">
+                    TOI is deriving...
+                  </span>
                 </div>
               </div>
             )}

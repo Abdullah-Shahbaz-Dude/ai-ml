@@ -745,7 +745,7 @@ export default function AcademyLessonPageLayout({
             >
               <Image
                 src={logo}
-                alt="FirstPrinciplesAI"
+                alt="Theory of Intelligence"
                 width={34}
                 height={34}
                 className="h-8 w-8 object-contain"

@@ -132,6 +132,9 @@ export async function GET(request: Request) {
   add("/now", 0.6, "monthly");
   add("/uses", 0.6, "monthly");
   add("/newsletter", 0.7, "monthly");
+  add("/privacy", 0.5, "monthly");
+  add("/terms", 0.5, "monthly");
+  add("/contact", 0.7, "monthly");
 
   // 2. STEM Academy Grade Hubs & Exam Prep
   add("/academy/9th", 0.85, "weekly");

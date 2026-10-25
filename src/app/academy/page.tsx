@@ -1,19 +1,96 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
 import AcademyHubClient from "./components/AcademyHubClient";
 
-export const metadata: Metadata = {
-  title: "Academy & Board Exam Prep | Theory of Intelligence",
+export const metadata: Metadata = buildPageMetadata({
+  title: "STEM Academy & Board Exam Prep (Class 9th–12th)",
   description:
-    "Master high-school and college sciences from first principles. Complete curriculum across Class 9th, 10th, 11th, 12th, FBISE, and Punjab Boards with solved textbook exercises and past-paper MCQs.",
-};
+    "Master secondary and intermediate sciences from first principles. Complete curriculum across Class 9th, 10th, 11th, 12th, FBISE, and Punjab Boards with solved textbook exercises and past-paper MCQs.",
+  path: "/academy",
+  keywords: [
+    "STEM Academy",
+    "Class 9 Physics Notes",
+    "Class 11 Physics Numericals",
+    "FBISE Solved Exercises",
+    "Punjab Textbook Board",
+    "Class 10 Mathematics",
+    "Board Exam Prep",
+    "Matric and FSc",
+  ],
+});
+
+const CRAWLER_GRADES = [
+  {
+    grade: "9th",
+    name: "Class 9th (Matric Part I)",
+    subjects: [
+      { name: "Physics", path: "/academy/9th/physics" },
+      { name: "Mathematics", path: "/academy/9th/math" },
+      { name: "Computer Science", path: "/academy/9th/computer" },
+    ],
+  },
+  {
+    grade: "10th",
+    name: "Class 10th (Matric Part II)",
+    subjects: [
+      { name: "Physics", path: "/academy/10th/physics" },
+      { name: "Mathematics", path: "/academy/10th/math" },
+      { name: "Computer Science", path: "/academy/10th/computer" },
+    ],
+  },
+  {
+    grade: "11th",
+    name: "Class 11th (FSc Part I)",
+    subjects: [
+      { name: "Physics", path: "/academy/11th/physics" },
+      { name: "Mathematics", path: "/academy/11th/math" },
+      { name: "Computer Science", path: "/academy/11th/computer" },
+      { name: "Chemistry", path: "/academy/11th/chemistry" },
+      { name: "Biology", path: "/academy/11th/biology" },
+    ],
+  },
+  {
+    grade: "12th",
+    name: "Class 12th (FSc Part II)",
+    subjects: [
+      { name: "Physics", path: "/academy/12th/physics" },
+      { name: "Mathematics", path: "/academy/12th/math" },
+      { name: "Computer Science", path: "/academy/12th/computer" },
+    ],
+  },
+];
 
 export default function AcademyHomePage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center bg-[#f7f9fb]">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#00D2B4] border-t-transparent" />
+        <div className="w-full max-w-7xl mx-auto px-4 py-12">
+          <header className="mb-8">
+            <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+              STEM Academy & Board Exam Preparation
+            </h1>
+            <p className="text-slate-600 mt-2">
+              National Curriculum, FBISE Federal Board & Punjab Boards Solved Syllabi
+            </p>
+          </header>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {CRAWLER_GRADES.map((g) => (
+              <div key={g.grade} className="p-6 rounded-2xl border border-slate-200 bg-white">
+                <h2 className="font-bold text-lg text-slate-900 mb-3">{g.name}</h2>
+                <ul className="space-y-2">
+                  {g.subjects.map((s) => (
+                    <li key={s.path}>
+                      <Link href={s.path} className="text-sm text-teal-600 hover:underline">
+                        {s.name} Curriculum & Notes →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       }
     >

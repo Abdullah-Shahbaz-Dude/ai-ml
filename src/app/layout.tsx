@@ -28,7 +28,8 @@ const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const siteUrl =
   rawSiteUrl && !rawSiteUrl.includes("abdullahshahbaz.com")
     ? normalizeSiteUrl(rawSiteUrl)
-    : process.env.VERCEL_URL && !process.env.VERCEL_URL.includes("abdullahshahbaz.com")
+    : process.env.VERCEL_URL &&
+        !process.env.VERCEL_URL.includes("abdullahshahbaz.com")
       ? `https://${process.env.VERCEL_URL}`
       : "https://www.theoryofintelligence.com";
 
@@ -57,12 +58,11 @@ export const metadata: Metadata = {
     "FSc Physics Derivations",
     "TOI AI Workstation",
   ],
-  authors: [{ name: "Abdullah Shahbaz", url: "https://github.com/abdullah-shahbaz" }],
+  authors: [
+    { name: "Abdullah Shahbaz", url: "https://github.com/abdullah-shahbaz" },
+  ],
   creator: "Abdullah Shahbaz",
   publisher: "Theory of Intelligence",
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -77,7 +77,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteUrl,
     siteName: "Theory of Intelligence",
     title: "Theory of Intelligence • First-Principles AI & STEM Education",
     description:
@@ -100,8 +99,12 @@ export const metadata: Metadata = {
     images: ["/apple-icon.png"],
   },
   icons: {
-    icon: "/icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
     apple: "/apple-icon.png",
+    shortcut: "/favicon.ico",
   },
 };
 
@@ -154,7 +157,11 @@ export default function RootLayout({
     <html lang="en" className="light">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin=""
+        />
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
           rel="stylesheet"
