@@ -4,6 +4,7 @@ import { getLearnExtras } from "@/lib/content/courseExtras";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import { getLearnVideos } from "@/lib/content/learnVideos";
+import TrackPageSkeleton from "../components/TrackPageSkeleton";
 import AiSpecializationsClient from "./AiSpecializationsClient";
 
 type Props = {
@@ -20,9 +21,7 @@ export default async function AiSpecializationsPage({ searchParams }: Props) {
     : null;
 
   return (
-    <Suspense
-      fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}
-    >
+    <Suspense fallback={<TrackPageSkeleton />}>
       <AiSpecializationsClient
         topics={topics}
         view={view}

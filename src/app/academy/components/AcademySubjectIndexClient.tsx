@@ -204,14 +204,6 @@ export default function AcademySubjectIndexClient({
            ========================================================================= */}
         <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
           <div className="mx-auto max-w-7xl">
-            {/* Top Pill Badge */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 shadow-2xs">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#00D2B4]" />
-              <span>
-                ACADEMIC CURRICULUM • {grade.toUpperCase()} • {subjectKicker.toUpperCase()}
-              </span>
-            </div>
-
             {/* Responsive Bold Headlines */}
             <div className="space-y-1 sm:space-y-2 max-w-5xl">
               <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words">

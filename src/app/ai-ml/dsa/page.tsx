@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
+import TrackPageSkeleton from "../components/TrackPageSkeleton";
 import DSAClient from "./DSAClient";
 
 type Props = {
@@ -11,9 +12,7 @@ export default async function DSAPage({ searchParams }: Props) {
   const view = resolveAcademyIndexView(resolvedParams);
 
   return (
-    <Suspense
-      fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}
-    >
+    <Suspense fallback={<TrackPageSkeleton />}>
       <DSAClient view={view} />
     </Suspense>
   );

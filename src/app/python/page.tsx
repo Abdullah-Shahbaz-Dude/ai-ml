@@ -6,6 +6,7 @@ import { getPythonLearnTopics } from "@/lib/content/learnPythonContent";
 import { getLearnVideos } from "@/lib/content/learnVideos";
 import { getLearnExtras } from "@/lib/content/courseExtras";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import TrackPageSkeleton from "../ai-ml/components/TrackPageSkeleton";
 import PythonClient from "./PythonClient";
 
 type Props = {
@@ -24,9 +25,7 @@ export default async function PythonPage({ searchParams }: Props) {
     : null;
 
   return (
-    <Suspense
-      fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}
-    >
+    <Suspense fallback={<TrackPageSkeleton />}>
       <PythonClient
         view={view}
         learnTopics={learnTopics}

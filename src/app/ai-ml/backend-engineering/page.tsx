@@ -4,6 +4,7 @@ import { getBackendLearnTopics } from "@/lib/content/learnBackendContent";
 import { getLearnVideos } from "@/lib/content/learnVideos";
 import { getLearnExtras } from "@/lib/content/courseExtras";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import TrackPageSkeleton from "../components/TrackPageSkeleton";
 import BackendClient from "./BackendClient";
 
 type Props = {
@@ -20,9 +21,7 @@ export default async function BackendEngineeringPage({ searchParams }: Props) {
     : null;
 
   return (
-    <Suspense
-      fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}
-    >
+    <Suspense fallback={<TrackPageSkeleton />}>
       <BackendClient
         view={view}
         learnTopics={learnTopics}

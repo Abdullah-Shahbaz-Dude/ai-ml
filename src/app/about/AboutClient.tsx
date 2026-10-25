@@ -32,14 +32,8 @@ export default function AboutClient() {
          ========================================================================= */}
       <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
         <div className="mx-auto max-w-7xl">
-          {/* Eyebrow Brand Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal-200/80 bg-teal-50 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-[#0F766E]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00D2B4] animate-pulse" />
-            <span>Origin &amp; Mission • Theory of Intelligence</span>
-          </div>
-
           {/* Massive Oversized Bold Typography */}
-          <div className="mt-5 space-y-1 sm:space-y-2 max-w-6xl">
+          <div className="space-y-1 sm:space-y-2 max-w-6xl">
             <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
               Demystifying
             </h1>

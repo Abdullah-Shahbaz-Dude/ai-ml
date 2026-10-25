@@ -3,6 +3,7 @@ import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
 import { getLearnExtras } from "@/lib/content/courseExtras";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
+import TrackPageSkeleton from "../components/TrackPageSkeleton";
 import GenerativeAILLMsClient from "./GenerativeAILLMsClient";
 
 type Props = {
@@ -16,9 +17,7 @@ export default async function GenerativeAILLMsPage({ searchParams }: Props) {
     ? getLearnExtras("generative-ai-llms", view)
     : null;
   return (
-    <Suspense
-      fallback={<div className="h-12 animate-pulse rounded bg-slate-200" />}
-    >
+    <Suspense fallback={<TrackPageSkeleton />}>
       <GenerativeAILLMsClient topics={topics} view={view} extras={extras} />
     </Suspense>
   );

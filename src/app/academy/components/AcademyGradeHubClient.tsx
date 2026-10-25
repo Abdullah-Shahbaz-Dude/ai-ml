@@ -245,11 +245,6 @@ export default function AcademyGradeHubClient({ grade }: { grade: string }) {
             <span className="text-[#00D2B4]">{grade}</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 mb-4 px-3.5 py-1 rounded-full bg-[#E6FAF7] border border-[#B3F2E9] text-xs font-mono font-bold text-[#00A890]">
-            <span className="w-2 h-2 rounded-full bg-[#00D2B4]" />
-            <span>{meta.badge}</span>
-          </div>
-
           <h1 className="text-4xl sm:text-6xl font-black text-[#0F172A] tracking-tight uppercase">
             {meta.gradeName}
           </h1>

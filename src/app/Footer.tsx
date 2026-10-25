@@ -105,7 +105,7 @@ export default function Footer() {
   if (pathParts[0] === "academy" && pathParts.length >= 4) {
     return null;
   }
-  if (pathParts[0] === "ai-ml" && pathParts.length >= 3) {
+  if (pathParts[0] === "ai-ml" && pathParts.length >= 4) {
     return null;
   }
 

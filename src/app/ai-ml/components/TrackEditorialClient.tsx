@@ -191,12 +191,6 @@ export default function TrackEditorialClient({
            ========================================================================= */}
         <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-7xl">
-            {/* Breadcrumb Context Pill */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/80 px-4 py-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 shadow-2xs">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#00D2B4]" />
-              <span>{trackBadge}</span>
-            </div>
-
             {/* Massive Bold Headlines (Exact Homepage Structure: 3 Lines) */}
             <div className="space-y-1 sm:space-y-2 max-w-6xl">
               <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
