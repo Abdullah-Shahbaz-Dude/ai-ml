@@ -14,14 +14,28 @@ function normalizeSiteUrl(input: string) {
   return `https://${trimmed}`;
 }
 
-function getSiteUrl() {
+export const dynamic = "force-dynamic";
+
+function getSiteUrl(request?: Request) {
+  if (request) {
+    const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
+    const proto = request.headers.get("x-forwarded-proto") || "https";
+    if (host && !host.includes("localhost") && !host.startsWith("127.0.0.1")) {
+      return `${proto}://${host}`.replace(/\/+$/, "");
+    }
+  }
+
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return normalizeSiteUrl(explicit);
+  if (explicit && !explicit.includes("abdullahshahbaz.com")) {
+    return normalizeSiteUrl(explicit);
+  }
 
   const vercelUrl = process.env.VERCEL_URL;
-  if (vercelUrl) return `https://${vercelUrl}`.replace(/\/$/, "");
+  if (vercelUrl && !vercelUrl.includes("abdullahshahbaz.com")) {
+    return `https://${vercelUrl}`.replace(/\/$/, "");
+  }
 
-  return "https://theoryofintelligence.com";
+  return "https://www.theoryofintelligence.com";
 }
 
 function escapeXml(s: string) {
@@ -89,8 +103,8 @@ interface SitemapEntry {
   priority: number;
 }
 
-export async function GET() {
-  const siteUrl = getSiteUrl();
+export async function GET(request: Request) {
+  const siteUrl = getSiteUrl(request);
   const entriesMap = new Map<string, SitemapEntry>();
 
   const add = (

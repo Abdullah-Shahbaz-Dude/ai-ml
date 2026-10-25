@@ -24,11 +24,13 @@ function normalizeSiteUrl(input: string) {
   return `https://${trimmed}`;
 }
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ? normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL)
-  : process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "https://theoryofintelligence.com";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const siteUrl =
+  rawSiteUrl && !rawSiteUrl.includes("abdullahshahbaz.com")
+    ? normalizeSiteUrl(rawSiteUrl)
+    : process.env.VERCEL_URL && !process.env.VERCEL_URL.includes("abdullahshahbaz.com")
+      ? `https://${process.env.VERCEL_URL}`
+      : "https://www.theoryofintelligence.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
