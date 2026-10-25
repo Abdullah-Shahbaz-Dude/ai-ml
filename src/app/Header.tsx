@@ -1456,13 +1456,14 @@ export default function Header() {
             </button>
           ) : (
             <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900"
+              href="/contact"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900 group"
+              title="Contact Editorial Office & Founder"
             >
-              <span className="material-symbols-outlined text-[16px] text-slate-300">
-                login
+              <span className="material-symbols-outlined text-[16px] text-[#00D2B4] group-hover:scale-110 transition-transform">
+                mail
               </span>
-              <span>Sign In</span>
+              <span>Contact</span>
             </Link>
           )}
         </div>
@@ -1573,14 +1574,14 @@ export default function Header() {
                 </div>
               ) : (
                 <Link
-                  href="/login"
+                  href="/contact"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white text-center shadow-xs hover:bg-[#1E293B]"
                 >
-                  <span className="material-symbols-outlined text-[16px] text-slate-300">
-                    login
+                  <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">
+                    mail
                   </span>
-                  <span>Sign In / Create Account</span>
+                  <span>Contact Editorial &amp; Founder</span>
                 </Link>
               )}
             </li>

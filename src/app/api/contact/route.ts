@@ -1,0 +1,81 @@
+import { NextResponse } from "next/server";
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json().catch(() => null);
+
+    if (!body) {
+      return NextResponse.json(
+        { success: false, error: "Invalid JSON request body." },
+        { status: 400 }
+      );
+    }
+
+    const { name, email, subject, message } = body;
+
+    if (!name || typeof name !== "string" || !name.trim()) {
+      return NextResponse.json(
+        { success: false, error: "Name is required." },
+        { status: 400 }
+      );
+    }
+
+    if (!email || typeof email !== "string" || !email.includes("@")) {
+      return NextResponse.json(
+        { success: false, error: "A valid email is required." },
+        { status: 400 }
+      );
+    }
+
+    if (!message || typeof message !== "string" || message.trim().length < 5) {
+      return NextResponse.json(
+        { success: false, error: "Message must be at least 5 characters long." },
+        { status: 400 }
+      );
+    }
+
+    const accessKey =
+      process.env.WEB3FORMS_ACCESS_KEY || "f8164ab3-3d37-4779-a15c-a598216f159b";
+
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: `[Theory of Intelligence] ${subject || "New Inquiry"} from ${name.trim()}`,
+        from_name: name.trim(),
+        replyto: email.trim(),
+        name: name.trim(),
+        email: email.trim(),
+        message: message.trim(),
+        timestamp: new Date().toISOString(),
+      }),
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (response.ok && data?.success) {
+      return NextResponse.json({
+        success: true,
+        message: "Thank you! Your message has been delivered directly to Abdullah's inbox.",
+      });
+    }
+
+    return NextResponse.json(
+      {
+        success: false,
+        error: data?.message || "Failed to deliver message via email gateway.",
+      },
+      { status: 502 }
+    );
+  } catch (error) {
+    console.error("Error in /api/contact:", error);
+    return NextResponse.json(
+      { success: false, error: "Internal server error." },
+      { status: 500 }
+    );
+  }
+}

@@ -16,6 +16,7 @@ import {
 import BlogMarkdown from "../components/BlogMarkdown";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import { type BlogPost, BLOG_POSTS } from "@/lib/content/blogData";
+import CommentSection from "@/components/comments/CommentSection";
 
 interface BlogPostReaderClientProps {
   post: BlogPost;
@@ -353,6 +354,9 @@ export default function BlogPostReaderClient({ post }: BlogPostReaderClientProps
                 </p>
               </div>
             </div>
+
+            {/* Interactive Comment & Discussion Section */}
+            <CommentSection pageSlug={`blog/${post.slug}`} pageTitle={post.title} />
           </main>
         </div>
       </div>

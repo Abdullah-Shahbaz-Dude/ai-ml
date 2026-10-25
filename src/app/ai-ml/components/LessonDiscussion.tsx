@@ -457,6 +457,20 @@ export default function LessonDiscussion({
     const updated = [newComment, ...comments];
     saveComments(updated);
     setCommentText("");
+
+    // Notify Abdullah in email via /api/comments
+    try {
+      fetch("/api/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pageSlug: lessonKey,
+          pageTitle: lessonTitle,
+          authorName: name,
+          content: trimmed,
+        }),
+      }).catch(() => {});
+    } catch {}
   };
 
   const handlePostReply = (commentId: string) => {
@@ -492,6 +506,20 @@ export default function LessonDiscussion({
     saveComments(updated);
     setReplyText("");
     setActiveReplyId(null);
+
+    // Notify Abdullah in email via /api/comments
+    try {
+      fetch("/api/comments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pageSlug: lessonKey,
+          pageTitle: `${lessonTitle} (Reply)`,
+          authorName: name,
+          content: trimmed,
+        }),
+      }).catch(() => {});
+    } catch {}
   };
 
   const toggleUpvoteComment = (commentId: string) => {

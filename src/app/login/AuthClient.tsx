@@ -61,6 +61,19 @@ export default function AuthClient() {
       try {
         localStorage.setItem("aiml_auth_user", JSON.stringify(user));
         window.dispatchEvent(new CustomEvent("aiml_auth_changed"));
+
+        if (mode === "signup") {
+          fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: fullName.trim(),
+              email: email.trim(),
+              subject: "New Student Account Created",
+              message: `A new student has registered on Theory of Intelligence:\n\nName: ${fullName.trim()}\nEmail: ${email.trim()}\nSelected Track/Role: ${role}\nTimestamp: ${new Date().toISOString()}`,
+            }),
+          }).catch(() => {});
+        }
       } catch {}
 
       setSuccess(

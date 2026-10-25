@@ -115,7 +115,20 @@ export default function Footer() {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (email.trim()) {
+      const subscriberEmail = email.trim();
       setSubscribed(true);
+      try {
+        fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: "Newsletter Subscriber",
+            email: subscriberEmail,
+            subject: "New Newsletter Subscriber",
+            message: `New student/reader subscribed to the Theory of Intelligence newsletter: ${subscriberEmail}`,
+          }),
+        }).catch(() => {});
+      } catch {}
       setEmail("");
     }
   };
