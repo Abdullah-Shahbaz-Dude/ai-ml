@@ -1,0 +1,537 @@
+"use client";
+
+import { useState } from "react";
+
+export type IntersectionMode = "axes" | "lines" | "parabola";
+
+type Props = {
+  initialMode?: IntersectionMode;
+  initialPreset?: string;
+  allowSwitching?: boolean;
+};
+
+type PresetConfig = {
+  id: string;
+  label: string;
+  title: string;
+  subtitle: string;
+  mode: IntersectionMode;
+  equation1Text: string;
+  equation2Text?: string;
+  // Domain range [minX, maxX]
+  xRange: [number, number];
+  yRange: [number, number];
+  // Function 1: y = f(x)
+  f1: (x: number) => number;
+  // Function 2: y = g(x)
+  f2?: (x: number) => number;
+  // Key points of interest
+  keyPoints: Array<{
+    x: number;
+    y: number;
+    label: string;
+    type: "intercept" | "intersection" | "vertex";
+  }>;
+  tableX: number[];
+};
+
+const PRESETS: PresetConfig[] = [
+  // 1. Axes Intercepts (Example 7 & Ex 2.2 Q1)
+  {
+    id: "ex7",
+    label: "Ex 7: y = 2x + 6",
+    title: "Linear Function & Coordinate Axes",
+    subtitle: "Finding x-intercept (y=0) and y-intercept (x=0) graphically",
+    mode: "axes",
+    equation1Text: "y = 2x + 6",
+    xRange: [-6, 3],
+    yRange: [-2, 10],
+    f1: (x) => 2 * x + 6,
+    keyPoints: [
+      { x: -3, y: 0, label: "x-intercept (-3, 0)", type: "intercept" },
+      { x: 0, y: 6, label: "y-intercept (0, 6)", type: "intercept" },
+    ],
+    tableX: [-4, -3, -2, -1, 0, 1, 2],
+  },
+  {
+    id: "q1-i",
+    label: "Q1(i): y = -5x + 10",
+    title: "Axes Intercepts: y = -5x + 10",
+    subtitle: "Steep negative slope intersecting at (2, 0) and (0, 10)",
+    mode: "axes",
+    equation1Text: "y = -5x + 10",
+    xRange: [-1, 4],
+    yRange: [-2, 12],
+    f1: (x) => -5 * x + 10,
+    keyPoints: [
+      { x: 2, y: 0, label: "x-intercept (2, 0)", type: "intercept" },
+      { x: 0, y: 10, label: "y-intercept (0, 10)", type: "intercept" },
+    ],
+    tableX: [-0.5, 0, 1, 2, 2.5],
+  },
+  {
+    id: "q1-ii",
+    label: "Q1(ii): y = 2x - 1",
+    title: "Axes Intercepts: y = 2x - 1",
+    subtitle: "Line intersecting at (0.5, 0) and (0, -1)",
+    mode: "axes",
+    equation1Text: "y = 2x - 1",
+    xRange: [-2, 3],
+    yRange: [-4, 5],
+    f1: (x) => 2 * x - 1,
+    keyPoints: [
+      { x: 0.5, y: 0, label: "x-intercept (0.5, 0)", type: "intercept" },
+      { x: 0, y: -1, label: "y-intercept (0, -1)", type: "intercept" },
+    ],
+    tableX: [-1, 0, 0.5, 1, 2],
+  },
+  // 2. Two Linear Lines (Example 8 & Ex 2.2 Q2 i-iv)
+  {
+    id: "ex8",
+    label: "Ex 8: 3x+2 & -x+6",
+    title: "Intersection of Two Linear Lines",
+    subtitle: "Simultaneous solution where both lines share the same (x, y)",
+    mode: "lines",
+    equation1Text: "y = 3x + 2",
+    equation2Text: "y = -x + 6",
+    xRange: [-2, 4],
+    yRange: [-2, 9],
+    f1: (x) => 3 * x + 2,
+    f2: (x) => -x + 6,
+    keyPoints: [
+      { x: 1, y: 5, label: "Intersection (1, 5)", type: "intersection" },
+    ],
+    tableX: [-1, 0, 1, 2, 3],
+  },
+  {
+    id: "q2-i",
+    label: "Q2(i): 2x+5 & -x+5",
+    title: "Lines Meeting on the Y-Axis",
+    subtitle: "Both lines share the same y-intercept at (0, 5)",
+    mode: "lines",
+    equation1Text: "y = 2x + 5",
+    equation2Text: "y = -x + 5",
+    xRange: [-3, 3],
+    yRange: [0, 8],
+    f1: (x) => 2 * x + 5,
+    f2: (x) => -x + 5,
+    keyPoints: [
+      { x: 0, y: 5, label: "Intersection (0, 5)", type: "intersection" },
+    ],
+    tableX: [-2, -1, 0, 1, 2],
+  },
+  // 3. Line and Quadratic Parabola (Example 9 & Ex 2.2 Q2 v-viii)
+  {
+    id: "ex9",
+    label: "Ex 9: Line & Parabola",
+    title: "Intersection of Line & Parabola",
+    subtitle: "Line y = -x + 3 and Parabola y = x² - 6x + 3 intersecting at 2 points",
+    mode: "parabola",
+    equation1Text: "y = -x + 3",
+    equation2Text: "y = x² - 6x + 3",
+    xRange: [-1, 7],
+    yRange: [-8, 7],
+    f1: (x) => -x + 3,
+    f2: (x) => x * x - 6 * x + 3,
+    keyPoints: [
+      { x: 0, y: 3, label: "Point A (0, 3)", type: "intersection" },
+      { x: 5, y: -2, label: "Point B (5, -2)", type: "intersection" },
+      { x: 3, y: -6, label: "Vertex (3, -6)", type: "vertex" },
+    ],
+    tableX: [0, 1, 2, 3, 4, 5, 6],
+  },
+  {
+    id: "q2-v",
+    label: "Q2(v): x - 1 & x² - 4x + 3",
+    title: "Line Secant to Parabola",
+    subtitle: "x - 1 = x² - 4x + 3 ➔ x² - 5x + 4 = 0 ➔ Intersects at (1, 0) and (4, 3)",
+    mode: "parabola",
+    equation1Text: "y = x - 1",
+    equation2Text: "y = x² - 4x + 3",
+    xRange: [-0.5, 5.5],
+    yRange: [-2.5, 6],
+    f1: (x) => x - 1,
+    f2: (x) => x * x - 4 * x + 3,
+    keyPoints: [
+      { x: 1, y: 0, label: "(1, 0)", type: "intersection" },
+      { x: 4, y: 3, label: "(4, 3)", type: "intersection" },
+      { x: 2, y: -1, label: "Vertex (2, -1)", type: "vertex" },
+    ],
+    tableX: [0, 1, 2, 3, 4, 5],
+  },
+];
+
+export default function IntersectionGraphSim({
+  initialMode = "axes",
+  initialPreset,
+  allowSwitching = true,
+}: Props) {
+  // Find matching default preset
+  const defaultPreset =
+    PRESETS.find((p) => p.id === initialPreset) ??
+    PRESETS.find((p) => p.mode === initialMode) ??
+    PRESETS[0];
+
+  const [activePreset, setActivePreset] = useState<PresetConfig>(defaultPreset);
+  const [hoveredX, setHoveredX] = useState<number | null>(null);
+  const [showTable, setShowTable] = useState<boolean>(true);
+
+  // SVG coordinate transform helpers
+  const svgW = 600;
+  const svgH = 360;
+  const pad = 44;
+
+  const [minX, maxX] = activePreset.xRange;
+  const [minY, maxY] = activePreset.yRange;
+
+  const toSvgX = (x: number) => pad + ((x - minX) / (maxX - minX)) * (svgW - 2 * pad);
+  const toSvgY = (y: number) => svgH - pad - ((y - minY) / (maxY - minY)) * (svgH - 2 * pad);
+
+  // Build SVG polyline points
+  const steps = 100;
+  const curvePoints1: string[] = [];
+  const curvePoints2: string[] = [];
+
+  for (let i = 0; i <= steps; i++) {
+    const x = minX + (i / steps) * (maxX - minX);
+    const y1 = activePreset.f1(x);
+    if (Number.isFinite(y1) && y1 >= minY - 5 && y1 <= maxY + 5) {
+      curvePoints1.push(`${toSvgX(x)},${toSvgY(y1)}`);
+    }
+    if (activePreset.f2) {
+      const y2 = activePreset.f2(x);
+      if (Number.isFinite(y2) && y2 >= minY - 5 && y2 <= maxY + 5) {
+        curvePoints2.push(`${toSvgX(x)},${toSvgY(y2)}`);
+      }
+    }
+  }
+
+  // Generate grid lines
+  const xTicks: number[] = [];
+  const xSpan = maxX - minX;
+  const xStep = xSpan > 8 ? 2 : 1;
+  for (let x = Math.ceil(minX); x <= Math.floor(maxX); x += xStep) {
+    xTicks.push(x);
+  }
+
+  const yTicks: number[] = [];
+  const ySpan = maxY - minY;
+  const yStep = ySpan > 10 ? 2 : 1;
+  for (let y = Math.ceil(minY); y <= Math.floor(maxY); y += yStep) {
+    yTicks.push(y);
+  }
+
+  return (
+    <div className="my-8 not-prose w-full max-w-3xl mx-auto rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm space-y-6">
+      {/* Top Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
+              <span className="material-symbols-outlined text-[16px]">polyline</span>
+            </span>
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
+              Interactive Graphing Lab • Section 2.2
+            </span>
+          </div>
+          <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-1">
+            {activePreset.title}
+          </h3>
+          <p className="text-xs text-slate-500 mt-0.5">{activePreset.subtitle}</p>
+        </div>
+
+        {/* Preset Selector */}
+        {allowSwitching && (
+          <div className="flex flex-wrap items-center gap-1.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200 text-xs font-semibold">
+            {PRESETS.map((p) => {
+              const active = p.id === activePreset.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setActivePreset(p)}
+                  className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                    active
+                      ? "bg-[#0F172A] text-white shadow-xs font-bold"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Equations Legend */}
+      <div className="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200/80 text-xs">
+        <div className="flex items-center gap-2">
+          <div className="h-3 w-3 rounded-full bg-blue-600" />
+          <span className="font-mono font-bold text-slate-800">
+            {activePreset.equation1Text}
+          </span>
+        </div>
+        {activePreset.equation2Text && (
+          <div className="flex items-center gap-2">
+            <div className="h-3 w-3 rounded-full bg-emerald-500" />
+            <span className="font-mono font-bold text-slate-800">
+              {activePreset.equation2Text}
+            </span>
+          </div>
+        )}
+        <div className="ml-auto flex items-center gap-2">
+          <span className="flex h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
+          <span className="text-slate-500 text-[11px]">Intersection / Intercept Points</span>
+        </div>
+      </div>
+
+      {/* Interactive Responsive SVG Graph */}
+      <div className="relative w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 text-white p-2">
+        <svg
+          viewBox={`0 0 ${svgW} ${svgH}`}
+          className="w-full h-auto select-none overflow-visible"
+        >
+          {/* Subtle Grid Lines */}
+          <g opacity="0.15" stroke="currentColor" strokeWidth="0.8">
+            {xTicks.map((x) => (
+              <line
+                key={`grid-x-${x}`}
+                x1={toSvgX(x)}
+                y1={pad}
+                x2={toSvgX(x)}
+                y2={svgH - pad}
+              />
+            ))}
+            {yTicks.map((y) => (
+              <line
+                key={`grid-y-${y}`}
+                x1={pad}
+                y1={toSvgY(y)}
+                x2={svgW - pad}
+                y2={toSvgY(y)}
+              />
+            ))}
+          </g>
+
+          {/* Coordinate Axes (X and Y = 0) */}
+          <g stroke="#94A3B8" strokeWidth="1.5">
+            {/* X-axis */}
+            {minY <= 0 && maxY >= 0 && (
+              <line
+                x1={pad - 10}
+                y1={toSvgY(0)}
+                x2={svgW - pad + 15}
+                y2={toSvgY(0)}
+              />
+            )}
+            {/* Y-axis */}
+            {minX <= 0 && maxX >= 0 && (
+              <line
+                x1={toSvgX(0)}
+                y1={svgH - pad + 10}
+                x2={toSvgX(0)}
+                y2={pad - 15}
+              />
+            )}
+          </g>
+
+          {/* Axis Arrowheads */}
+          <text
+            x={svgW - pad + 18}
+            y={toSvgY(0) + 4}
+            fill="#94A3B8"
+            fontSize="10"
+            fontFamily="monospace"
+            fontWeight="bold"
+          >
+            x
+          </text>
+          <text
+            x={toSvgX(0) - 4}
+            y={pad - 18}
+            fill="#94A3B8"
+            fontSize="10"
+            fontFamily="monospace"
+            fontWeight="bold"
+          >
+            y
+          </text>
+
+          {/* Tick Labels */}
+          <g fill="#94A3B8" fontSize="9" fontFamily="monospace">
+            {xTicks.map((x) => (
+              <text key={`tx-${x}`} x={toSvgX(x)} y={toSvgY(0) + 14} textAnchor="middle">
+                {x}
+              </text>
+            ))}
+            {yTicks
+              .filter((y) => y !== 0)
+              .map((y) => (
+                <text key={`ty-${y}`} x={toSvgX(0) - 8} y={toSvgY(y) + 3} textAnchor="end">
+                  {y}
+                </text>
+              ))}
+          </g>
+
+          {/* Curve 1 */}
+          <polyline
+            fill="none"
+            stroke="#3B82F6"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            points={curvePoints1.join(" ")}
+          />
+
+          {/* Curve 2 (if present) */}
+          {curvePoints2.length > 0 && (
+            <polyline
+              fill="none"
+              stroke="#10B981"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points={curvePoints2.join(" ")}
+            />
+          )}
+
+          {/* Key Intersecting Points and Callouts */}
+          {activePreset.keyPoints.map((pt, i) => {
+            const sx = toSvgX(pt.x);
+            const sy = toSvgY(pt.y);
+            const isIntercept = pt.type === "intercept";
+            const isVertex = pt.type === "vertex";
+            const col = isIntercept ? "#EC4899" : isVertex ? "#F59E0B" : "#EF4444";
+
+            return (
+              <g key={`pt-${i}`} className="cursor-pointer">
+                {/* Glow ring */}
+                <circle cx={sx} cy={sy} r="9" fill={col} opacity="0.3" />
+                {/* Solid core */}
+                <circle cx={sx} cy={sy} r="4.5" fill={col} stroke="#FFFFFF" strokeWidth="2" />
+                {/* Coordinate badge */}
+                <rect
+                  x={sx + 8}
+                  y={sy - 20}
+                  width={pt.label.length * 6.5 + 14}
+                  height="18"
+                  rx="5"
+                  fill="#0F172A"
+                  stroke={col}
+                  strokeWidth="1"
+                  opacity="0.95"
+                />
+                <text
+                  x={sx + 15}
+                  y={sy - 8}
+                  fill="#FFFFFF"
+                  fontSize="9.5"
+                  fontFamily="monospace"
+                  fontWeight="bold"
+                >
+                  {pt.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {/* Table of Values & Algebraic Verification Toggle */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => setShowTable((v) => !v)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#00A890] transition-colors cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[16px]">
+              {showTable ? "expand_less" : "expand_more"}
+            </span>
+            <span>{showTable ? "Hide Points Table" : "Show Points Table"}</span>
+          </button>
+          <span className="text-[11px] text-slate-600 font-mono">
+            {activePreset.keyPoints.length} Key Feature Points Detected
+          </span>
+        </div>
+
+        {showTable && (
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
+            <table className="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 text-slate-500 font-mono">
+                  <th className="pb-2 font-bold">x</th>
+                  <th className="pb-2 font-bold text-blue-600">{activePreset.equation1Text}</th>
+                  {activePreset.equation2Text && (
+                    <th className="pb-2 font-bold text-emerald-600">
+                      {activePreset.equation2Text}
+                    </th>
+                  )}
+                  <th className="pb-2 font-bold text-slate-700">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 font-mono">
+                {activePreset.tableX.map((xVal) => {
+                  const y1 = Math.round(activePreset.f1(xVal) * 100) / 100;
+                  const y2 = activePreset.f2
+                    ? Math.round(activePreset.f2(xVal) * 100) / 100
+                    : null;
+                  const isMatch = y2 !== null && Math.abs(y1 - y2) < 0.05;
+                  const isAxisCut = xVal === 0 || y1 === 0 || (y2 !== null && y2 === 0);
+
+                  return (
+                    <tr
+                      key={`row-${xVal}`}
+                      className={
+                        isMatch
+                          ? "bg-rose-50/80 font-bold text-rose-900"
+                          : isAxisCut
+                            ? "bg-amber-50/60 font-semibold"
+                            : ""
+                      }
+                    >
+                      <td className="py-2">{xVal}</td>
+                      <td className="py-2 text-blue-700 font-bold">{y1}</td>
+                      {y2 !== null && (
+                        <td className="py-2 text-emerald-700 font-bold">{y2}</td>
+                      )}
+                      <td className="py-2">
+                        {isMatch ? (
+                          <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px]">
+                            Intersection Point!
+                          </span>
+                        ) : isAxisCut ? (
+                          <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">
+                            Axis Intercept
+                          </span>
+                        ) : (
+                          <span className="text-slate-400 text-[10px]">Regular Point</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      {/* Mathematical Principle Callout */}
+      <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 text-xs text-slate-700 leading-relaxed space-y-1">
+        <div className="font-bold text-[#0F172A] flex items-center gap-1.5">
+          <span className="material-symbols-outlined text-[16px] text-[#00A890]">
+            lightbulb
+          </span>
+          <span>Core Principle of Intersection:</span>
+        </div>
+        <p>
+          A point $(x, y)$ is on a graph if and only if its coordinates satisfy the equation.
+          Therefore, an intersection between two curves means <strong>both rules output the same $y$ for the exact same input $x$</strong> ($f(x) = g(x)$). 
+          Graphically, it is the meeting point; algebraically, it is the simultaneous solution!
+        </p>
+      </div>
+    </div>
+  );
+}

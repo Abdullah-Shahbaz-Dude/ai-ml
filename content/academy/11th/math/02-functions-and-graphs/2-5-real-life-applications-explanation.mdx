@@ -1,0 +1,40 @@
+---
+title: "Explanation: Real Life Applications"
+description: "Mathematical modeling of growth and decay in finance, ecology, and physics with interactive calculators and curves."
+order: 5
+---
+
+## 2.5 Real Life Applications
+
+Functions are the mathematical language used by scientists, engineers, and economists to predict the future behavior of dynamic systems.
+
+### 1. Exponential Growth in Finance (Stock Value)
+
+When a quantity grows at a rate proportional to its current size, it follows the natural exponential model:
+$$P(t) = P_0 e^{rt}$$
+
+In Example 12, an initial stock of $P_0 = \text{Rs. } 5000$ growing at $r = 5\%$ per year ($0.05$):
+- **After 10 Years**:
+  $$P(10) = 5000 e^{0.5} \approx 5000 \times 1.6487 \approx \text{Rs. } 8244$$
+- **Doubling Time**:
+  $$2P_0 = P_0 e^{rt} \implies e^{rt} = 2 \implies t = \frac{\ln 2}{r} = \frac{0.6931}{0.05} \approx 13.86\text{ years}$$
+
+Explore the interactive exponential growth and pollutant decay simulator below:
+
+:::sim{type="real-life-growth-decay" mode="stock-growth"}
+:::
+
+---
+
+### 2. Environmental Decay (Pollutant Dilution in a Lake)
+
+In ecology, cleanup operations or natural dispersion often follow power or root decay curves.
+
+For a concentration modeled by:
+$$C(t) = \frac{100}{\sqrt{t + 1}}\text{ ppm}$$
+
+- **Day 4**: $C(4) = \frac{100}{\sqrt{5}} \approx 44.72\text{ ppm}$
+- **Reaching Safe Levels (under 10 ppm)**:
+  $$\frac{100}{\sqrt{t + 1}} = 10 \implies \sqrt{t + 1} = 10 \implies t + 1 = 100 \implies t = 99\text{ days}$$
+
+Switch between Stock Growth, Lake Decay, and Physical Race models to inspect the dynamic curves!

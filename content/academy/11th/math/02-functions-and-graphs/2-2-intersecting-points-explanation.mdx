@@ -1,0 +1,63 @@
+---
+title: "Explanation: Intersecting Points"
+description: "Visual walkthrough and interactive graphical solutions for axes intercepts, two lines, and line-parabola intersections."
+order: 2
+---
+
+## 2.2 Finding the Intersecting Point(s) Graphically
+
+When two graphs meet on the Cartesian coordinate plane, that point $(x, y)$ belongs to **both** equations simultaneously.
+
+Graphing gives you an immediate visual intuition of solutions:
+- **One line & an axis**: Shows where an output is zero ($x$-intercept) or where input is zero ($y$-intercept).
+- **Two lines**: The intersection is the unique point where both linear rules produce the exact same output for the same input.
+- **Line & parabola**: Can intersect at **2 points** (secant line), **1 point** (tangent line), or **no points** (the line misses the parabola completely).
+
+:::sim{type="intersection-graph" mode="lines"}
+:::
+
+---
+
+## 2.2.1 Intersection of a Linear Function and Coordinate Axes
+
+A line crosses the coordinate axes at special points called intercepts:
+- **$y$-intercept**: Set $x = 0$ in the formula. For $y = 2x + 6$, $y = 2(0) + 6 = 6 \implies (0, 6)$.
+- **$x$-intercept**: Set $y = 0$ in the formula. $2x + 6 = 0 \implies 2x = -6 \implies x = -3 \implies (-3, 0)$.
+
+Explore the interactive graph below. Trace the points on the grid and inspect the points table:
+
+:::sim{type="intersection-graph" mode="axes" preset="ex7"}
+:::
+
+---
+
+## 2.2.2 Intersection of Two Linear Functions
+
+What does it mean for two lines $y = 3x + 2$ and $y = -x + 6$ to intersect?
+
+It means there is a single coordinate pair $(x, y)$ that makes **both** equations true!
+$$3x + 2 = -x + 6 \implies 4x = 4 \implies x = 1$$
+Substitute $x = 1$:
+$$y = 3(1) + 2 = 5$$
+Both lines meet at $(1, 5)$. On the graph, the blue and green lines cross at that precise location:
+
+:::sim{type="intersection-graph" mode="lines" preset="ex8"}
+:::
+
+---
+
+## 2.2.3 Intersection of a Linear Function and a Quadratic Function
+
+A straight line and a parabola $y = ax^2 + bx + c$ can interact in three distinct geometric ways:
+1. **Secant Line (2 Intersections)**: The quadratic equation has $\Delta = b^2 - 4ac > 0$.
+2. **Tangent Line (1 Touch Point)**: The line just touches the curve, $\Delta = 0$.
+3. **No Intersections**: The line never reaches the curve, $\Delta < 0$.
+
+In Example 9, equating $y = -x + 3$ and $y = x^2 - 6x + 3$:
+$$x^2 - 6x + 3 = -x + 3 \implies x^2 - 5x = 0 \implies x(x - 5) = 0$$
+Solutions: $x = 0 \implies y = 3$ and $x = 5 \implies y = -2$.
+
+Explore the interactive parabola and secant line plot below:
+
+:::sim{type="intersection-graph" mode="parabola" preset="ex9"}
+:::

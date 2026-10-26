@@ -17,6 +17,9 @@ import DomainCodomainRangeSim from "@/app/academy/components/DomainCodomainRange
 import EulerFunctionMachineSim from "@/app/academy/components/EulerFunctionMachineSim";
 import VerticalLineTestSim from "@/app/academy/components/VerticalLineTestSim";
 import PiecewiseFunctionSim from "@/app/academy/components/PiecewiseFunctionSim";
+import IntersectionGraphSim, { type IntersectionMode } from "@/app/academy/components/IntersectionGraphSim";
+import RootFunctionGraphSim, { type RootMode } from "@/app/academy/components/RootFunctionGraphSim";
+import RealLifeGrowthDecaySim, { type ApplicationMode } from "@/app/academy/components/RealLifeGrowthDecaySim";
 
 type Props = {
   markdown: string;
@@ -41,6 +44,7 @@ type SimAttrs = {
   simType?: string;
   part?: string;
   mode?: string;
+  preset?: string;
   expression?: string;
   title?: string;
   vi?: number;
@@ -80,11 +84,13 @@ function parseSimAttrs(attrs: string): SimAttrs {
   const typeMatch = attrs.match(/type\s*=\s*"([^"]+)"|type\s*=\s*'([^']+)'/);
   const part = parseAttrString(attrs, "part")?.toLowerCase();
   const mode = parseAttrString(attrs, "mode")?.toLowerCase();
+  const preset = parseAttrString(attrs, "preset");
 
   return {
     simType: typeMatch?.[1] ?? typeMatch?.[2],
     part,
     mode,
+    preset,
     expression: parseAttrString(attrs, "expression"),
     title: parseAttrString(attrs, "title"),
     vi: parseAttrNumber(attrs, "vi"),
@@ -410,6 +416,52 @@ export default function LessonMarkdown({
                 key={`sim-desmos-${idx}`}
                 expression={block.attrs.expression}
                 title={block.attrs.title}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "intersection-graph" ||
+            block.attrs.simType === "linear-intersection-sim" ||
+            block.attrs.simType === "intersecting-points-sim"
+          ) {
+            return (
+              <IntersectionGraphSim
+                key={`sim-intersect-${idx}`}
+                initialMode={(block.attrs.mode as IntersectionMode) ?? "axes"}
+                initialPreset={block.attrs.preset}
+                allowSwitching={!block.attrs.preset}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "root-function-graph" ||
+            block.attrs.simType === "root-graph-sim" ||
+            block.attrs.simType === "square-root-graph" ||
+            block.attrs.simType === "cube-root-graph"
+          ) {
+            const initialMode: RootMode =
+              block.attrs.simType === "cube-root-graph" || block.attrs.mode === "cube-root"
+                ? "cube-root"
+                : "square-root";
+            return (
+              <RootFunctionGraphSim
+                key={`sim-root-${idx}`}
+                initialMode={initialMode}
+                initialPreset={block.attrs.preset}
+                allowSwitching={!block.attrs.preset}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "real-life-growth-decay" ||
+            block.attrs.simType === "growth-decay-sim" ||
+            block.attrs.simType === "application-graph"
+          ) {
+            return (
+              <RealLifeGrowthDecaySim
+                key={`sim-growth-${idx}`}
+                initialMode={(block.attrs.mode as ApplicationMode) ?? "stock-growth"}
+                allowSwitching={!block.attrs.mode}
               />
             );
           }
