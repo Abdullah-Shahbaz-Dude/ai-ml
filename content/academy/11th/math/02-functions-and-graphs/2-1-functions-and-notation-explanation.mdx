@@ -4,9 +4,9 @@ description: "Vending machine analogy, domain, co-domain, range, one-to-one, ont
 order: 1
 ---
 
-Let's start with something you already know, and just keep walking.
+## Introduction & 2.1 Concept of Function
 
----
+Let's start with something you already know, and just keep walking.
 
 ### Start with a vending machine
 
@@ -16,6 +16,10 @@ That's a function. Nothing more. **A rule that takes what you give it and hands 
 
 :::sim{type="vending-machine"}
 :::
+
+---
+
+## 2.1.1 Definition (Function, Domain, Codomain, Range)
 
 Now give the pieces names, because the machine has them naturally:
 
@@ -27,7 +31,9 @@ Here's the small twist. Suppose the machine can hold chips, juice and chocolate,
 
 ---
 
-### Now swap the vending machine for numbers
+## 2.1.2 Notation and Value of a Function
+
+Now swap the vending machine for numbers!
 
 Take the rule "square the number": $f(x) = x^2$.
 
@@ -47,7 +53,26 @@ One-to-one just means: *no two buttons give the same result.*
 
 ---
 
-### Back to the empty chocolate slot
+## 2.1.3 Vertical Line Test
+
+Now let's draw it!
+
+Everything so far was a table of presses and results. A graph is just that table made visible. Each press becomes a point: the button goes left-right ($x$), the result goes up-down ($y$).
+
+Take $y = 2x - 4$. Where does this line hit the axes?
+
+- It crosses the **y-axis** when you press $x = 0$. Result: -4. So the point is $(0, -4)$.
+- It crosses the **x-axis** when the result is 0. Solve $2x - 4 = 0$, so $x = 2$. The point is $(2, 0)$.
+
+Notice the trick: "touching an axis" just means "one of the two numbers is zero." Nothing deeper.
+
+Why does the **vertical line test** work? Because if a vertical line cuts a curve twice, that means **one button ($x$) gave two different results ($y$)**! That violates the rule of a function machine.
+
+---
+
+## 2.1.4 Types of Function
+
+Back to the empty chocolate slot!
 
 For $f(x) = x^2$, if the co-domain is "all real numbers," then -5 is on the shelf, but no button ever gives -5, since squares can't be negative. Some shelf slots are empty. We say the function is **not onto**.
 
@@ -59,44 +84,24 @@ Then buttons and items pair up perfectly, like dance partners with nobody left s
 
 ---
 
-### Now let's draw it
+## Piecewise Function
 
-Everything so far was a table of presses and results. A graph is just that table made visible. Each press becomes a point: the button goes left-right ($x$), the result goes up-down ($y$).
+What if a vending machine changes its rule depending on the button section?
 
-Take $y = 2x - 4$. Where does this line hit the axes?
+For example:
+- Buttons 1 to 5 give snacks
+- Buttons 6 to 10 give hot drinks
 
-- It crosses the **y-axis** when you press $x = 0$. Result: -4. So the point is $(0, -4)$.
-- It crosses the **x-axis** when the result is 0. Solve $2x - 4 = 0$, so $x = 2$. The point is $(2, 0)$.
+In mathematics, that's a **piecewise function**:
 
-Notice the trick: "touching an axis" just means "one of the two numbers is zero." Nothing deeper.
+$$
+g(x) = \begin{cases}
+6x + 7, & x \le -2 \\
+4 - 3x, & x > -2
+\end{cases}
+$$
 
----
-
-### What if two machines meet?
-
-Take $y = x + 1$ and $y = 2x - 1$. Two machines. Is there a button that gives the *same result* in both?
-
-That's exactly what a crossing point is: same $x$, same $y$. So write it as an equation:
-
-$$x + 1 = 2x - 1$$
-
-Solve it: $x = 2$. Result: 3. They meet at $(2, 3)$.
-
-So **an intersection is just "both machines agree."** Graph shows it as a crossing; algebra finds it by setting them equal.
-
-Same idea with a line and a curve. Set them equal and you get a quadratic. A quadratic can have two answers, one, or none, so a line can cut a curve in two points, just touch it, or miss it entirely. You've seen all three in a picture, and now you know *why* they happen.
-
----
-
-### Last two characters: the roots
-
-Take $y = \sqrt{x}$. Ask: what can I press?
-
-You can't press -4, because there's no real number that squares to -4. So the domain is only $x \ge 0$. The graph starts at the origin and sweeps up to the right. It looks like half of a parabola lying on its side. And that's exactly what it is, because "square root" is just the squaring machine run backwards (on the positive side).
-
-Now $y = \sqrt[3]{x}$. Can I press -8? Yes. Because $(-2)^3 = -8$, the cube root is -2. Cubing keeps the sign, so cube roots work for negatives too. The graph passes through the origin, goes up on the right, down on the left, and the two halves mirror each other through the origin. And it's one-to-one and onto, so it's bijective.
-
-So the whole difference is one sentence: **square root refuses negative buttons, cube root accepts everything.**
+You check where your input $x$ lives first, and then follow the specific rule for that region.
 
 ---
 
@@ -106,10 +111,7 @@ So the whole difference is one sentence: **square root refuses negative buttons,
 2. **Domain** = buttons you can press. **Co-domain** = shelf. **Range** = what really comes out.
 3. **One-to-one** = no two buttons share a result. **Onto** = no empty slots. **Both = bijective = reversible**.
 4. **A graph** is the machine drawn as points.
-5. **Intercepts** = where a number is zero. **Intersections** = where two machines agree.
-6. **Roots** just ask: which numbers are even allowed in?
-
-That's the entire unit. Everything in your syllabus is a variation of those six lines.
+5. **Vertical line test** = one input cannot produce multiple outputs.
 
 ---
 

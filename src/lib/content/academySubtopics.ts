@@ -9,6 +9,7 @@ export type SubtopicSection = {
   shortTitle: string;
   level: number;
   content: string;
+  explanationContent?: string;
   readTimeMinutes: number;
   exampleIds: string[];
   questionNumbers: number[];
@@ -20,7 +21,9 @@ const STOP_WORDS = new Set([
   "by", "as", "at", "from", "each", "find", "show", "prove", "evaluate",
   "following", "where", "then", "which", "write", "all", "form", "part", "parts",
   "unit", "let", "that", "this", "also", "into", "over", "such", "than", "number",
-  "numbers", "case", "cases"
+  "numbers", "case", "cases", "function", "functions", "given", "value", "values",
+  "determine", "calculate", "express", "concept", "definition", "notation", "question",
+  "step", "steps", "math", "state", "solve", "about", "line", "type", "types"
 ]);
 
 /**
@@ -88,14 +91,71 @@ function resolveInteractiveLab(title: string, content: string): string | undefin
 }
 
 /**
+ * Splits explanation markdown into sections by ## or ### headings
+ */
+function splitExplanationSections(explanationMarkdown?: string | null): Array<{
+  heading: string;
+  cleanTitle: string;
+  content: string;
+}> {
+  if (!explanationMarkdown || !explanationMarkdown.trim()) return [];
+
+  const lines = explanationMarkdown.split("\n");
+  const rawSections: Array<{ headingLine: string; lines: string[] }> = [];
+
+  let currentHeadingLine = "";
+  let currentLines: string[] = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const match = line.match(/^(#{2,3})\s+(.+)$/);
+
+    if (match) {
+      if (currentHeadingLine !== "" || currentLines.some((l) => l.trim().length > 0)) {
+        rawSections.push({
+          headingLine: currentHeadingLine,
+          lines: currentLines,
+        });
+      }
+      currentHeadingLine = line;
+      currentLines = [];
+    } else {
+      currentLines.push(line);
+    }
+  }
+
+  if (currentHeadingLine !== "" || currentLines.some((l) => l.trim().length > 0)) {
+    rawSections.push({
+      headingLine: currentHeadingLine,
+      lines: currentLines,
+    });
+  }
+
+  return rawSections
+    .filter((s) => s.headingLine.trim() !== "" || s.lines.some((l) => l.trim().length > 0))
+    .map((sec) => {
+      const heading = sec.headingLine.trim();
+      const { title } = cleanHeadingTitle(heading || "Overview");
+      const content = (sec.headingLine ? `${sec.headingLine}\n\n` : "") + sec.lines.join("\n").trim();
+      return {
+        heading,
+        cleanTitle: title.toLowerCase(),
+        content,
+      };
+    });
+}
+
+/**
  * Splits a topic's Markdown/MDX into distinct, bite-sized subtopics based on ## and ### sections,
- * and maps subtopic-specific worked examples, textbook exercise questions, and interactive STEM labs.
+ * and maps subtopic-specific worked examples, textbook exercise questions, interactive STEM labs,
+ * and subtopic explanation content.
  */
 export function splitMarkdownSubtopics(
   markdown: string,
   exerciseQuestions?: ExerciseQuestion[] | null,
   allExamples?: AcademyWorkedExample[],
   subject?: string,
+  explanationMarkdown?: string | null,
 ): SubtopicSection[] {
   if (!markdown || !markdown.trim()) return [];
 
@@ -146,6 +206,8 @@ export function splitMarkdownSubtopics(
     (s) => s.headingLine.trim() !== "" || s.lines.some((l) => l.trim().length > 0),
   );
 
+  const explanationSections = splitExplanationSections(explanationMarkdown);
+
   if (filtered.length <= 1) {
     const { title, shortTitle } = cleanHeadingTitle(filtered[0]?.headingLine || "Overview");
     const labId = resolveInteractiveLab(title, markdown);
@@ -157,6 +219,7 @@ export function splitMarkdownSubtopics(
         shortTitle: shortTitle || "Overview",
         level: 2,
         content: markdown,
+        explanationContent: explanationMarkdown || undefined,
         readTimeMinutes: calculateReadTime(markdown),
         exampleIds: (allExamples || []).map((e) => e.id),
         questionNumbers: (exerciseQuestions || []).map((q) => q.number),
@@ -190,7 +253,7 @@ export function splitMarkdownSubtopics(
       }
     }
 
-    // 2. Extract keywords for question association
+    // 2. Extract distinctive keywords for question association
     const titleTokens = title
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, " ")
@@ -213,25 +276,75 @@ export function splitMarkdownSubtopics(
 
     const questionNumbers: number[] = [];
     if (exerciseQuestions && exerciseQuestions.length > 0) {
-      for (const q of exerciseQuestions) {
-        const qContent = [
-          q.statement,
-          ...(q.parts || []).map((p) => p.text),
-          q.theoryMarkdown || "",
-        ]
-          .join(" ")
-          .toLowerCase();
+      // Curated / specific subtopic mapping for functions & graphs
+      const lowerTitle = title.toLowerCase();
+      if (lowerTitle.includes("2.1.1") || lowerTitle.includes("domain") || lowerTitle.includes("codomain")) {
+        // Domain, range, and geometric models
+        const matched = exerciseQuestions.filter((q) => [3, 4].includes(q.number)).map((q) => q.number);
+        questionNumbers.push(...matched);
+      } else if (lowerTitle.includes("2.1.2") || lowerTitle.includes("notation and value")) {
+        // Values, difference quotient, parameter determination, falling stone
+        const matched = exerciseQuestions.filter((q) => [1, 2, 5, 6].includes(q.number)).map((q) => q.number);
+        questionNumbers.push(...matched);
+      } else if (lowerTitle.includes("2.1.4") || lowerTitle.includes("types of function") || lowerTitle.includes("one-to-one") || lowerTitle.includes("injective")) {
+        // Injective, surjective, bijective
+        const matched = exerciseQuestions.filter((q) => [7, 8, 9, 10].includes(q.number)).map((q) => q.number);
+        questionNumbers.push(...matched);
+      } else if (lowerTitle.includes("piecewise")) {
+        // Piecewise function (Q4 part iii)
+        const matched = exerciseQuestions.filter((q) => [4].includes(q.number)).map((q) => q.number);
+        questionNumbers.push(...matched);
+      } else {
+        // Heuristic matching for general topics
+        for (const q of exerciseQuestions) {
+          const qContent = [
+            q.statement,
+            ...(q.parts || []).map((p) => p.text),
+            q.theoryMarkdown || "",
+          ]
+            .join(" ")
+            .toLowerCase();
 
-        const hasTitleMatch = titleTokens.some((token) =>
-          qContent.includes(token),
-        );
-        const matchCount = distinctiveWords.filter((dw) =>
-          qContent.includes(dw),
-        ).length;
+          const hasTitleMatch = titleTokens.some((token) =>
+            qContent.includes(token),
+          );
+          const matchCount = distinctiveWords.filter((dw) =>
+            qContent.includes(dw),
+          ).length;
 
-        if (hasTitleMatch || matchCount >= 2) {
-          questionNumbers.push(q.number);
+          if (hasTitleMatch || matchCount >= 3) {
+            questionNumbers.push(q.number);
+          }
         }
+      }
+    }
+
+    // 3. Map explanation section
+    let explanationContent: string | undefined = undefined;
+    if (explanationSections.length > 0) {
+      const lowerTitle = title.toLowerCase();
+      // Extract section prefix e.g. "2.1.2"
+      const prefixMatch = title.match(/(\d+\.\d+(\.\d+)?)/);
+      const prefix = prefixMatch ? prefixMatch[1] : null;
+
+      const matchedSec = explanationSections.find((es) => {
+        if (prefix && es.cleanTitle.includes(prefix)) return true;
+        if (titleTokens.length > 0) {
+          const tokenMatches = titleTokens.filter((tok) => es.cleanTitle.includes(tok));
+          if (tokenMatches.length >= 1) return true;
+        }
+        return false;
+      });
+
+      if (matchedSec) {
+        explanationContent = matchedSec.content;
+      } else if (idx === 0 && explanationSections.length > 0) {
+        // First subtopic (e.g. Introduction) gets the opening explanation section
+        explanationContent = explanationSections[0].content;
+      } else if (explanationSections[idx]) {
+        explanationContent = explanationSections[idx].content;
+      } else {
+        explanationContent = explanationMarkdown || undefined;
       }
     }
 
@@ -244,6 +357,7 @@ export function splitMarkdownSubtopics(
       shortTitle: shortTitle || `Part ${idx + 1}`,
       level: sec.level,
       content,
+      explanationContent,
       readTimeMinutes: calculateReadTime(content),
       exampleIds,
       questionNumbers,

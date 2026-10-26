@@ -1,0 +1,119 @@
+---
+title: "Explanation: Functions & Graphs"
+description: "Vending machine analogy, domain, co-domain, range, one-to-one, onto, bijective, intercepts, intersections, and root functions."
+order: 1
+---
+
+## Introduction & 2.1 Concept of Function
+
+Let's start with something you already know, and just keep walking.
+
+### Start with a vending machine
+
+You press button B4, and a packet of chips drops. You press B5, and you get a juice. Notice what's happening: every button you press gives you *one definite thing*. You never press B4 and get chips sometimes and juice other times.
+
+That's a function. Nothing more. **A rule that takes what you give it and hands back exactly one result.**
+
+:::sim{type="vending-machine"}
+:::
+
+---
+
+## 2.1.1 Definition (Function, Domain, Codomain, Range)
+
+Now give the pieces names, because the machine has them naturally:
+
+- The buttons you're *allowed* to press: that's the **domain**.
+- The shelf of everything the machine is *built to hold*: that's the **co-domain**.
+- The items that *actually come out* when you press every button: that's the **range**.
+
+Here's the small twist. Suppose the machine can hold chips, juice and chocolate, but the chocolate slot is empty, so no button gives chocolate. The co-domain has three things, but the range has only two. The range is what really shows up, and it's always inside the co-domain.
+
+---
+
+## 2.1.2 Notation and Value of a Function
+
+Now swap the vending machine for numbers!
+
+Take the rule "square the number": $f(x) = x^2$.
+
+Press 2, get 4. Press 3, get 9. Press -2, get 4 again.
+
+Pause here, because something interesting happened. Two different buttons (2 and -2) gave the *same* result (4). The machine allows that. Many buttons can give the same item.
+
+But it creates a question: can I always tell which button was pressed just by looking at what came out?
+
+- If I see 9, was it 3 or -3? I can't tell. So this machine is **not one-to-one**.
+- Compare the rule "double and add 1": $f(x) = 2x + 1$. If I see 7, it must have been 3. Always exactly one possibility. That machine **is one-to-one**.
+
+One-to-one just means: *no two buttons give the same result.*
+
+:::sim{type="one-to-one-machine"}
+:::
+
+---
+
+## 2.1.3 Vertical Line Test
+
+Now let's draw it!
+
+Everything so far was a table of presses and results. A graph is just that table made visible. Each press becomes a point: the button goes left-right ($x$), the result goes up-down ($y$).
+
+Take $y = 2x - 4$. Where does this line hit the axes?
+
+- It crosses the **y-axis** when you press $x = 0$. Result: -4. So the point is $(0, -4)$.
+- It crosses the **x-axis** when the result is 0. Solve $2x - 4 = 0$, so $x = 2$. The point is $(2, 0)$.
+
+Notice the trick: "touching an axis" just means "one of the two numbers is zero." Nothing deeper.
+
+Why does the **vertical line test** work? Because if a vertical line cuts a curve twice, that means **one button ($x$) gave two different results ($y$)**! That violates the rule of a function machine.
+
+---
+
+## 2.1.4 Types of Function
+
+Back to the empty chocolate slot!
+
+For $f(x) = x^2$, if the co-domain is "all real numbers," then -5 is on the shelf, but no button ever gives -5, since squares can't be negative. Some shelf slots are empty. We say the function is **not onto**.
+
+Onto just means: *no empty slots. Every item on the shelf comes out for at least one button.*
+
+Now ask: what if a machine has both properties? Every button gives its own different item (one-to-one), and no item is left unused (onto)?
+
+Then buttons and items pair up perfectly, like dance partners with nobody left standing alone. That's **bijective**. And here's the reward: because the pairing is perfect, you can run the machine *backwards*. See an item, know exactly which button made it. That's what an inverse function is.
+
+---
+
+## Piecewise Function
+
+What if a vending machine changes its rule depending on the button section?
+
+For example:
+- Buttons 1 to 5 give snacks
+- Buttons 6 to 10 give hot drinks
+
+In mathematics, that's a **piecewise function**:
+
+$$
+g(x) = \begin{cases}
+6x + 7, & x \le -2 \\
+4 - 3x, & x > -2
+\end{cases}
+$$
+
+You check where your input $x$ lives first, and then follow the specific rule for that region.
+
+---
+
+### Look back at what you just walked through:
+
+1. **A function is a machine**: one button, one result.
+2. **Domain** = buttons you can press. **Co-domain** = shelf. **Range** = what really comes out.
+3. **One-to-one** = no two buttons share a result. **Onto** = no empty slots. **Both = bijective = reversible**.
+4. **A graph** is the machine drawn as points.
+5. **Vertical line test** = one input cannot produce multiple outputs.
+
+---
+
+> **Quick Check:**
+> Want to test whether it stuck? Tell me, in your own words: *why is $f(x) = x^2$ not one-to-one?* If you can answer that, you've got the heart of it!

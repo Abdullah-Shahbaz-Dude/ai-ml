@@ -300,8 +300,9 @@ export default function AcademyLessonPageLayout({
       exerciseQuestions,
       examples,
       subject,
+      explanationMarkdown,
     );
-  }, [propSubtopics, markdown, exerciseQuestions, examples, subject]);
+  }, [propSubtopics, markdown, exerciseQuestions, examples, subject, explanationMarkdown]);
 
   const [activeSubtopicIndex, setActiveSubtopicIndex] = useState(0);
   const [subtopicsDropdownOpen, setSubtopicsDropdownOpen] = useState(true);
@@ -312,11 +313,6 @@ export default function AcademyLessonPageLayout({
     setActiveSubtopicIndex(0);
     setSubtopicsDropdownOpen(true);
   }, [currentTopicSlug]);
-
-  useEffect(() => {
-    setExerciseScope("subtopic");
-    setExampleScope("subtopic");
-  }, [activeSubtopicIndex, currentTopicSlug]);
 
   const handleSelectSubtopic = (index: number) => {
     setActiveSubtopicIndex(index);
@@ -338,6 +334,17 @@ export default function AcademyLessonPageLayout({
     );
     return filtered.length > 0 ? filtered : exerciseQuestions;
   }, [currentSubtopic, exerciseQuestions, exerciseScope]);
+
+  useEffect(() => {
+    setExerciseScope("subtopic");
+    setExampleScope("subtopic");
+    if (activeSubtopicQuestions && activeSubtopicQuestions.length > 0) {
+      const firstQ = activeSubtopicQuestions[0];
+      setActiveExerciseQuestionNum(firstQ.number);
+      setActiveExercisePartLabel(firstQ.parts?.[0]?.label ?? null);
+      setExpandedQuestionsMap({ [firstQ.number]: true });
+    }
+  }, [activeSubtopicIndex, currentTopicSlug]);
 
   const activeSubtopicExamples = useMemo(() => {
     if (!examples || examples.length === 0) return [];
@@ -1201,16 +1208,16 @@ export default function AcademyLessonPageLayout({
                         }`}
                       >
                         {subtopics.map((sub, sIdx) => {
-                          const isSubActive =
-                            activeTab === "theory" &&
-                            activeSubtopicIndex === sIdx;
+                          const isSubActive = activeSubtopicIndex === sIdx;
                           return (
                             <button
                               key={sub.id}
                               type="button"
                               onClick={() => {
-                                setActiveTab("theory");
                                 setActiveSubtopicIndex(sIdx);
+                                if (!["theory", "explanation", "exercise", "examples"].includes(activeTab)) {
+                                  setActiveTab("theory");
+                                }
                                 if (mainRef.current) {
                                   mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
                                 }
@@ -1375,7 +1382,9 @@ export default function AcademyLessonPageLayout({
               <div className="space-y-6">
                 {explanationMarkdown ? (
                   <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
-                    <AcademyLessonMarkdownClient markdown={explanationMarkdown} />
+                    <AcademyLessonMarkdownClient
+                      markdown={currentSubtopic?.explanationContent || explanationMarkdown}
+                    />
                   </article>
                 ) : (
                   <div className="space-y-6">
@@ -1412,6 +1421,23 @@ export default function AcademyLessonPageLayout({
                     </div>
                   </div>
                 )}
+
+                {subtopics.length > 1 ? (
+                  <SubtopicBottomNav
+                    subtopics={subtopics}
+                    currentIndex={activeSubtopicIndex}
+                    onSelect={handleSelectSubtopic}
+                    hasExercises={hasExercises}
+                    exerciseCount={activeSubtopicQuestions?.length}
+                    theme={theme}
+                    onGoToExercises={() => {
+                      setActiveTab("exercise");
+                      if (mainRef.current) {
+                        mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    }}
+                  />
+                ) : null}
               </div>
             ) : null}
 

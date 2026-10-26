@@ -1,23 +1,30 @@
 ---
-title: "Exercise 2.1 — Question 6 (Solution)"
+title: "Exercise 2.1 — Question 6 (Complete Solution)"
 description: "Evaluate a height function and find when it hits the ground."
 ---
 
-## Solution
+## Complete Solution
 
-Given:
+A stone falls from a height on the ground, where the height $h$ after $x$ seconds is modeled by:
 
 $$
-h(x)=40-10x^2
+h(x) = 40 - 10x^2
 $$
 
-### (i) Heights at given times
+:::sim{type="falling-stone"}
+:::
+
+---
+
+### (i) Heights at Given Times
+
+Substitute the given time values into $h(x) = 40 - 10x^2$:
 
 $$
 \begin{aligned}
-h(1)&=40-10(1)^2=30\\
-h(1.5)&=40-10(1.5)^2=40-10(2.25)=17.5\\
-h(1.7)&=40-10(1.7)^2=40-10(2.89)=11.1
+h(1) &= 40 - 10(1)^2 = 40 - 10 = 30\text{ m} \\
+h(1.5) &= 40 - 10(1.5)^2 = 40 - 10(2.25) = 40 - 22.5 = 17.5\text{ m} \\
+h(1.7) &= 40 - 10(1.7)^2 = 40 - 10(2.89) = 40 - 28.9 = 11.1\text{ m}
 \end{aligned}
 $$
 
@@ -25,16 +32,22 @@ $$
 \boxed{h(1)=30\text{ m},\quad h(1.5)=17.5\text{ m},\quad h(1.7)=11.1\text{ m}}
 $$
 
-### (ii) When does the stone strike the ground?
+---
 
-Set $h(x)=0$:
+### (ii) When Does the Stone Strike the Ground?
 
-$$
-40-10x^2=0\Rightarrow 10x^2=40\Rightarrow x^2=4\Rightarrow x=2
-$$
-
-(Time is non-negative.)
+When the stone hits the ground, its height is zero:
 
 $$
-\boxed{x=2\text{ seconds}}
+h(x) = 0
+$$
+
+$$
+40 - 10x^2 = 0 \implies 10x^2 = 40 \implies x^2 = 4 \implies x = 2
+$$
+
+Since time must be positive ($x \ge 0$):
+
+$$
+\boxed{x = 2\text{ seconds}}
 $$

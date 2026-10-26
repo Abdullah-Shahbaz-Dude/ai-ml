@@ -10,6 +10,8 @@ import FunctionVendingMachineSim from "@/app/academy/components/FunctionVendingM
 import OneToOneMachineSim from "@/app/academy/components/OneToOneMachineSim";
 import GeometricFunctionMachineSim, { type GeometricPart } from "@/app/academy/components/GeometricFunctionMachineSim";
 import FunctionEvaluationGraphSim, { type Q1Part } from "@/app/academy/components/FunctionEvaluationGraphSim";
+import FallingStoneSim, { type FallingStonePart } from "@/app/academy/components/FallingStoneSim";
+import DesmosEmbed from "@/app/academy/components/DesmosEmbed";
 
 type Props = {
   markdown: string;
@@ -32,6 +34,8 @@ function normalizeText(children: unknown): string {
 type SimAttrs = {
   simType?: string;
   part?: string;
+  expression?: string;
+  title?: string;
   vi?: number;
   a?: number;
   t?: number;
@@ -72,6 +76,8 @@ function parseSimAttrs(attrs: string): SimAttrs {
   return {
     simType: typeMatch?.[1] ?? typeMatch?.[2],
     part,
+    expression: parseAttrString(attrs, "expression"),
+    title: parseAttrString(attrs, "title"),
     vi: parseAttrNumber(attrs, "vi"),
     a: parseAttrNumber(attrs, "a"),
     t: parseAttrNumber(attrs, "t"),
@@ -329,6 +335,30 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
                 key={`sim-graph-${idx}-${block.attrs.part ?? "all"}`}
                 initialPart={block.attrs.part as Q1Part}
                 allowSwitching={!block.attrs.part}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "falling-stone" ||
+            block.attrs.simType === "stone-fall"
+          ) {
+            return (
+              <FallingStoneSim
+                key={`sim-stone-${idx}-${block.attrs.part ?? "all"}`}
+                initialPart={block.attrs.part as FallingStonePart}
+                allowSwitching={!block.attrs.part}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "desmos" ||
+            block.attrs.simType === "graphing-calculator"
+          ) {
+            return (
+              <DesmosEmbed
+                key={`sim-desmos-${idx}`}
+                expression={block.attrs.expression}
+                title={block.attrs.title}
               />
             );
           }

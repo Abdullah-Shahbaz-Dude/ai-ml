@@ -208,6 +208,7 @@ export default async function Page(props: { params: Promise<Params> }) {
     exerciseData.questions,
     examples,
     subject,
+    explanationMarkdown,
   );
 
   const lessonClean =

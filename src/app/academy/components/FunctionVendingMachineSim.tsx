@@ -67,7 +67,7 @@ export default function FunctionVendingMachineSim() {
 
       {/* Instruction */}
       <p className="text-sm sm:text-base text-slate-700 font-medium">
-        Press any button to provide an to get your food
+        Press any button to provide an input and dispense your output item:
       </p>
 
       {/* Big, Clear Vending Machine Buttons Grid */}
