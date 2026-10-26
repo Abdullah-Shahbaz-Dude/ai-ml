@@ -12,10 +12,16 @@ import GeometricFunctionMachineSim, { type GeometricPart } from "@/app/academy/c
 import FunctionEvaluationGraphSim, { type Q1Part } from "@/app/academy/components/FunctionEvaluationGraphSim";
 import FallingStoneSim, { type FallingStonePart } from "@/app/academy/components/FallingStoneSim";
 import DesmosEmbed from "@/app/academy/components/DesmosEmbed";
+import FunctionDependencySim, { type DependencyMode } from "@/app/academy/components/FunctionDependencySim";
+import DomainCodomainRangeSim from "@/app/academy/components/DomainCodomainRangeSim";
+import EulerFunctionMachineSim from "@/app/academy/components/EulerFunctionMachineSim";
+import VerticalLineTestSim from "@/app/academy/components/VerticalLineTestSim";
+import PiecewiseFunctionSim from "@/app/academy/components/PiecewiseFunctionSim";
 
 type Props = {
   markdown: string;
   headingId: (text: string) => string;
+  hideSimulations?: boolean;
 };
 
 function normalizeText(children: unknown): string {
@@ -34,6 +40,7 @@ function normalizeText(children: unknown): string {
 type SimAttrs = {
   simType?: string;
   part?: string;
+  mode?: string;
   expression?: string;
   title?: string;
   vi?: number;
@@ -72,10 +79,12 @@ function parseAttrString(attrs: string, name: string): string | undefined {
 function parseSimAttrs(attrs: string): SimAttrs {
   const typeMatch = attrs.match(/type\s*=\s*"([^"]+)"|type\s*=\s*'([^']+)'/);
   const part = parseAttrString(attrs, "part")?.toLowerCase();
+  const mode = parseAttrString(attrs, "mode")?.toLowerCase();
 
   return {
     simType: typeMatch?.[1] ?? typeMatch?.[2],
     part,
+    mode,
     expression: parseAttrString(attrs, "expression"),
     title: parseAttrString(attrs, "title"),
     vi: parseAttrNumber(attrs, "vi"),
@@ -185,7 +194,11 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
   return blocks;
 }
 
-export default function LessonMarkdown({ markdown, headingId }: Props) {
+export default function LessonMarkdown({
+  markdown,
+  headingId,
+  hideSimulations = false,
+}: Props) {
   const normalized = markdown
     .replace(/^\s*#\s+.*\n+/, "")
     .replace(/^\s*\n+/, "");
@@ -290,6 +303,8 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
         }
 
         if (block.type === "sim") {
+          if (hideSimulations) return null;
+
           if (block.attrs.simType === "uniform-acceleration") {
             return (
               <UniformAccelerationSim
@@ -307,6 +322,42 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
             block.attrs.simType === "function-vending-machine"
           ) {
             return <FunctionVendingMachineSim key={`sim-${idx}`} />;
+          }
+          if (
+            block.attrs.simType === "function-dependency" ||
+            block.attrs.simType === "leibniz-dependency" ||
+            block.attrs.simType === "leibniz-machine"
+          ) {
+            return (
+              <FunctionDependencySim
+                key={`sim-${idx}`}
+                initialMode={(block.attrs.mode as DependencyMode) ?? "square"}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "domain-range" ||
+            block.attrs.simType === "domain-codomain-range"
+          ) {
+            return <DomainCodomainRangeSim key={`sim-${idx}`} />;
+          }
+          if (
+            block.attrs.simType === "euler-machine" ||
+            block.attrs.simType === "notation-machine"
+          ) {
+            return <EulerFunctionMachineSim key={`sim-${idx}`} />;
+          }
+          if (
+            block.attrs.simType === "vertical-line-test" ||
+            block.attrs.simType === "vertical-line-sim"
+          ) {
+            return <VerticalLineTestSim key={`sim-${idx}`} />;
+          }
+          if (
+            block.attrs.simType === "piecewise-function" ||
+            block.attrs.simType === "piecewise-sim"
+          ) {
+            return <PiecewiseFunctionSim key={`sim-${idx}`} />;
           }
           if (
             block.attrs.simType === "one-to-one-machine" ||

@@ -5,10 +5,20 @@ import { slugifyHeading } from "@/lib/slugifyHeading";
 
 type Props = {
   markdown: string;
+  hideSimulations?: boolean;
 };
 
-export default function AcademyLessonMarkdownClient({ markdown }: Props) {
+export default function AcademyLessonMarkdownClient({
+  markdown,
+  hideSimulations = false,
+}: Props) {
   const headingId = (text: string) => slugifyHeading(text);
 
-  return <LessonMarkdown markdown={markdown} headingId={headingId} />;
+  return (
+    <LessonMarkdown
+      markdown={markdown}
+      headingId={headingId}
+      hideSimulations={hideSimulations}
+    />
+  );
 }

@@ -108,10 +108,10 @@ function splitExplanationSections(explanationMarkdown?: string | null): Array<{
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const match = line.match(/^(#{2,3})\s+(.+)$/);
+    const match = line.match(/^(#{2})\s+(.+)$/);
 
     if (match) {
-      if (currentHeadingLine !== "" || currentLines.some((l) => l.trim().length > 0)) {
+      if (currentHeadingLine !== "") {
         rawSections.push({
           headingLine: currentHeadingLine,
           lines: currentLines,
@@ -124,7 +124,7 @@ function splitExplanationSections(explanationMarkdown?: string | null): Array<{
     }
   }
 
-  if (currentHeadingLine !== "" || currentLines.some((l) => l.trim().length > 0)) {
+  if (currentHeadingLine !== "") {
     rawSections.push({
       headingLine: currentHeadingLine,
       lines: currentLines,
@@ -132,7 +132,7 @@ function splitExplanationSections(explanationMarkdown?: string | null): Array<{
   }
 
   return rawSections
-    .filter((s) => s.headingLine.trim() !== "" || s.lines.some((l) => l.trim().length > 0))
+    .filter((s) => s.headingLine.trim() !== "")
     .map((sec) => {
       const heading = sec.headingLine.trim();
       const { title } = cleanHeadingTitle(heading || "Overview");
@@ -177,7 +177,7 @@ export function splitMarkdownSubtopics(
     const isExampleHeading = match && /example\b/i.test(match[2]);
 
     if (match && !isExampleHeading) {
-      if (currentHeadingLine !== "" || currentLines.some((l) => l.trim().length > 0)) {
+      if (currentHeadingLine !== "") {
         rawSections.push({
           headingLine: currentHeadingLine,
           level: currentLevel,
@@ -193,7 +193,7 @@ export function splitMarkdownSubtopics(
   }
 
   // Push the final section
-  if (currentHeadingLine !== "" || currentLines.some((l) => l.trim().length > 0)) {
+  if (currentHeadingLine !== "") {
     rawSections.push({
       headingLine: currentHeadingLine,
       level: currentLevel,
@@ -203,7 +203,7 @@ export function splitMarkdownSubtopics(
 
   // Filter out completely empty sections
   const filtered = rawSections.filter(
-    (s) => s.headingLine.trim() !== "" || s.lines.some((l) => l.trim().length > 0),
+    (s) => s.headingLine.trim() !== "",
   );
 
   const explanationSections = splitExplanationSections(explanationMarkdown);
@@ -328,9 +328,10 @@ export function splitMarkdownSubtopics(
       const prefix = prefixMatch ? prefixMatch[1] : null;
 
       const matchedSec = explanationSections.find((es) => {
-        if (prefix && es.cleanTitle.includes(prefix)) return true;
+        const esCleanLower = es.cleanTitle.toLowerCase();
+        if (prefix && esCleanLower.includes(prefix)) return true;
         if (titleTokens.length > 0) {
-          const tokenMatches = titleTokens.filter((tok) => es.cleanTitle.includes(tok));
+          const tokenMatches = titleTokens.filter((tok) => esCleanLower.includes(tok));
           if (tokenMatches.length >= 1) return true;
         }
         return false;

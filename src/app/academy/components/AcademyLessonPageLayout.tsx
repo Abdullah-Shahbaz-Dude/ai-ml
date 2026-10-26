@@ -1355,6 +1355,7 @@ export default function AcademyLessonPageLayout({
                 <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
                   <AcademyLessonMarkdownClient
                     markdown={currentSubtopic ? currentSubtopic.content : markdown}
+                    hideSimulations={true}
                   />
                 </article>
 
