@@ -17,7 +17,23 @@ export type AcademyTopicFrontmatter = {
   category?: string;
   order?: number;
   categoryOrder?: number;
+  hidden?: boolean;
 };
+
+export function isAcademyAuxiliaryMdx(fileNameOrSlug: string): boolean {
+  const clean = fileNameOrSlug.replace(/\.mdx?$/, "");
+  return (
+    clean === "explanation" ||
+    clean.endsWith("-explanation") ||
+    clean.startsWith("explanation-") ||
+    clean === "textbook" ||
+    clean.endsWith("-textbook") ||
+    clean === "chapter" ||
+    clean.startsWith("examples-") ||
+    clean.endsWith(".questions.json") ||
+    clean.startsWith(QUESTION_SLUG_PREFIX)
+  );
+}
 
 export type AcademyTopicMeta = {
   slug: string;
@@ -73,6 +89,9 @@ function parseFrontmatter(raw: string): AcademyTopicFrontmatter {
         const n = Number(value);
         if (!Number.isNaN(n)) frontmatter.categoryOrder = n;
       }
+      if (key.trim() === "hidden") {
+        frontmatter.hidden = value.toLowerCase() === "true";
+      }
     }
   }
 
@@ -92,11 +111,13 @@ export function getAcademySubjectTopics(
   for (const entry of entries) {
     if (!entry.isFile()) continue;
     if (!entry.name.endsWith(".mdx")) continue;
+    if (isAcademyAuxiliaryMdx(entry.name)) continue;
 
     const slug = entry.name.replace(/\.mdx?$/, "");
     const fullPath = academyJoin(baseDir, entry.name);
     const raw = academyReadUtf8Sync(fullPath);
     const frontmatter = parseFrontmatter(raw);
+    if (frontmatter.hidden) continue;
     if (!frontmatter.title) frontmatter.title = slug;
     topics.push({ slug, frontmatter });
   }
@@ -107,7 +128,7 @@ export function getAcademySubjectTopics(
 
     const categoryDir = academyJoin(baseDir, entry.name);
     const files = academyReaddirSync(categoryDir).filter(
-      (f) => f.isFile() && f.name.endsWith(".mdx"),
+      (f) => f.isFile() && f.name.endsWith(".mdx") && !isAcademyAuxiliaryMdx(f.name),
     );
 
     for (const file of files) {
@@ -115,6 +136,7 @@ export function getAcademySubjectTopics(
       const fullPath = academyJoin(categoryDir, file.name);
       const raw = academyReadUtf8Sync(fullPath);
       const frontmatter = parseFrontmatter(raw);
+      if (frontmatter.hidden) continue;
       if (!frontmatter.category) frontmatter.category = entry.name;
       if (!frontmatter.title) frontmatter.title = slug;
       topics.push({ slug, frontmatter });
@@ -181,6 +203,7 @@ export async function getModuleTextbookMarkdown(
     (f) =>
       f !== "chapter" &&
       f !== "textbook" &&
+      !isAcademyAuxiliaryMdx(f) &&
       !f.startsWith(QUESTION_SLUG_PREFIX) &&
       !f.endsWith(".questions.json"),
   );
@@ -231,7 +254,7 @@ export function getAcademySubjectModules(
 
     const unitDir = academyJoin(baseDir, unitSlugOnDisk);
     const files = academyReaddirSync(unitDir).filter(
-      (f) => f.isFile() && f.name.endsWith(".mdx"),
+      (f) => f.isFile() && f.name.endsWith(".mdx") && !isAcademyAuxiliaryMdx(f.name),
     );
 
     const lessons: Array<{

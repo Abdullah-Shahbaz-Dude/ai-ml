@@ -466,8 +466,19 @@ export default function AcademyLessonPageLayout({
       return aTitle.localeCompare(bTitle);
     });
 
-    // Filter out `exercise-X-Y` if `X-Y-...` is already in the curriculum
+    // Filter out auxiliary explanation/hidden items and redundant exercises
     const filtered = sorted.filter((t) => {
+      if (
+        t.slug === "explanation" ||
+        t.slug.endsWith("-explanation") ||
+        t.slug.startsWith("explanation-") ||
+        t.slug === "textbook" ||
+        t.slug.endsWith("-textbook") ||
+        (t.frontmatter as any)?.hidden === true
+      ) {
+        return false;
+      }
+
       const match = t.slug.match(/^exercise-(\d+)-(\d+)$/);
       if (match) {
         const prefix = `${match[1]}-${match[2]}-`;

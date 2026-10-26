@@ -7,6 +7,9 @@ import MermaidDiagram from "@/app/ai-ml/components/MermaidDiagram";
 import Tabs from "@/app/ai-ml/components/Tabs";
 import UniformAccelerationSim from "@/app/academy/components/UniformAccelerationSim";
 import FunctionVendingMachineSim from "@/app/academy/components/FunctionVendingMachineSim";
+import OneToOneMachineSim from "@/app/academy/components/OneToOneMachineSim";
+import GeometricFunctionMachineSim, { type GeometricPart } from "@/app/academy/components/GeometricFunctionMachineSim";
+import FunctionEvaluationGraphSim, { type Q1Part } from "@/app/academy/components/FunctionEvaluationGraphSim";
 
 type Props = {
   markdown: string;
@@ -28,6 +31,7 @@ function normalizeText(children: unknown): string {
 
 type SimAttrs = {
   simType?: string;
+  part?: string;
   vi?: number;
   a?: number;
   t?: number;
@@ -54,10 +58,20 @@ function parseAttrNumber(attrs: string, name: string): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
+function parseAttrString(attrs: string, name: string): string | undefined {
+  const match = attrs.match(
+    new RegExp(`${name}\\s*=\\s*"([^"]+)"|${name}\\s*=\\s*'([^']+)'`),
+  );
+  return match?.[1] ?? match?.[2];
+}
+
 function parseSimAttrs(attrs: string): SimAttrs {
   const typeMatch = attrs.match(/type\s*=\s*"([^"]+)"|type\s*=\s*'([^']+)'/);
+  const part = parseAttrString(attrs, "part")?.toLowerCase();
+
   return {
     simType: typeMatch?.[1] ?? typeMatch?.[2],
+    part,
     vi: parseAttrNumber(attrs, "vi"),
     a: parseAttrNumber(attrs, "a"),
     t: parseAttrNumber(attrs, "t"),
@@ -287,6 +301,36 @@ export default function LessonMarkdown({ markdown, headingId }: Props) {
             block.attrs.simType === "function-vending-machine"
           ) {
             return <FunctionVendingMachineSim key={`sim-${idx}`} />;
+          }
+          if (
+            block.attrs.simType === "one-to-one-machine" ||
+            block.attrs.simType === "number-machine"
+          ) {
+            return <OneToOneMachineSim key={`sim-${idx}`} />;
+          }
+          if (
+            block.attrs.simType === "geometric-machine" ||
+            block.attrs.simType === "geometric-functions-sim"
+          ) {
+            return (
+              <GeometricFunctionMachineSim
+                key={`sim-geom-${idx}-${block.attrs.part ?? "all"}`}
+                initialPart={block.attrs.part as GeometricPart}
+                allowSwitching={!block.attrs.part}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "function-graph" ||
+            block.attrs.simType === "function-evaluation-graph"
+          ) {
+            return (
+              <FunctionEvaluationGraphSim
+                key={`sim-graph-${idx}-${block.attrs.part ?? "all"}`}
+                initialPart={block.attrs.part as Q1Part}
+                allowSwitching={!block.attrs.part}
+              />
+            );
           }
           return null;
         }

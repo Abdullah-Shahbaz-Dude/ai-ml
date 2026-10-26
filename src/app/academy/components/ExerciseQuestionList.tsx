@@ -312,7 +312,7 @@ export default function ExerciseQuestionList({
 
             {/* Render KaTeX Solution Content */}
             {activeSolution ? (
-              <div className="pt-2 text-slate-800 leading-relaxed [&_*]:!text-[#0F172A] [&_.katex-display]:my-4 overflow-x-auto">
+              <div className="pt-2 text-[#0F172A] leading-relaxed [&_.katex-display]:my-4 overflow-x-auto">
                 <AcademyLessonMarkdownClient markdown={activeSolution} />
               </div>
             ) : (

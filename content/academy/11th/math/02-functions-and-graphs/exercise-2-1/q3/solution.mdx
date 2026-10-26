@@ -1,21 +1,18 @@
 ---
 title: "Exercise 2.1 — Question 3 (Solution)"
-description: "Express quantities as functions of given variables."
+description: "Express quantities as functions of given variables with interactive visual machines."
 ---
 
-## Solution
+## Complete Solution — Question 3
 
 ### (a) Area of a square as a function of its perimeter $P$
 
-Let side length be $s$.
+Let $s$ be the side length of the square:
 
-$$
-P=4s\Rightarrow s=\frac{P}{4}
-$$
-
-$$
-A=s^2=\left(\frac{P}{4}\right)^2=\frac{P^2}{16}
-$$
+1. Perimeter: $P = 4s \implies s = \dfrac{P}{4}$
+2. Area: $A = s^2$
+3. Substitution:
+   $$A(P) = \left(\frac{P}{4}\right)^2 = \frac{P^2}{16}$$
 
 $$
 \boxed{A(P)=\frac{P^2}{16}}
@@ -23,17 +20,14 @@ $$
 
 ---
 
-### (b) Circumference $C$ as a function of area $A$
+### (b) Circumference $C$ of a circle as a function of its area $A$
 
-Let radius be $r$.
+Let $r$ be the radius of the circle:
 
-$$
-A=\pi r^2\Rightarrow r=\sqrt{\frac{A}{\pi}}
-$$
-
-$$
-C=2\pi r=2\pi\sqrt{\frac{A}{\pi}}=2\sqrt{\pi A}
-$$
+1. Area: $A = \pi r^2 \implies r = \sqrt{\dfrac{A}{\pi}}$
+2. Circumference: $C = 2\pi r$
+3. Substitution:
+   $$C(A) = 2\pi\sqrt{\frac{A}{\pi}} = 2\sqrt{\frac{\pi^2 A}{\pi}} = 2\sqrt{\pi A}$$
 
 $$
 \boxed{C(A)=2\sqrt{\pi A}}
@@ -41,18 +35,22 @@ $$
 
 ---
 
-### (c) Surface area $S$ of a cube as a function of volume $V$
+### (c) Surface area $S$ of a cube as a function of its volume $V$
 
-Let side length be $s$.
+Let $s$ be the edge length of the cube:
 
-$$
-V=s^3\Rightarrow s=\sqrt[3]{V}
-$$
-
-$$
-S=6s^2=6\left(\sqrt[3]{V}\right)^2=6V^{2/3}
-$$
+1. Volume: $V = s^3 \implies s = \sqrt[3]{V} = V^{1/3}$
+2. Surface area: $S = 6s^2$
+3. Substitution:
+   $$S(V) = 6\left(V^{1/3}\right)^2 = 6V^{2/3}$$
 
 $$
 \boxed{S(V)=6V^{2/3}}
 $$
+
+---
+
+### Interactive Geometric Function Machine
+
+:::sim{type="geometric-machine" part="a"}
+:::

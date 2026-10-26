@@ -46,12 +46,15 @@ export function isMathExampleLessonSlug(slug: string): boolean {
   return slug.startsWith("example");
 }
 
-/** Theory view: section lessons only (exclude exercises, reviews, examples). */
+/** Theory view: section lessons only (exclude exercises, reviews, examples, explanations). */
 export function isMathTheoryLessonSlug(slug: string): boolean {
   return (
     !isMathExerciseLessonSlug(slug) &&
     !isMathReviewExerciseLessonSlug(slug) &&
-    !isMathExampleLessonSlug(slug)
+    !isMathExampleLessonSlug(slug) &&
+    slug !== "explanation" &&
+    !slug.endsWith("-explanation") &&
+    !slug.startsWith("explanation-")
   );
 }
 
