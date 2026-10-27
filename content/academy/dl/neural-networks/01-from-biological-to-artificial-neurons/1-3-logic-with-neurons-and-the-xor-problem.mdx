@@ -1,0 +1,146 @@
+---
+title: "1.3 Logic with Neurons & the XOR Problem"
+description: "Build AND, OR and NOT gates from single neurons, see why XOR is impossible for one neuron, and solve it by adding a hidden layer."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Logical Computations with Neurons", "The Perceptron"). Written in our own words.
+
+## Introduction
+
+Computers are built from tiny logic gates — AND, OR, NOT — combined in huge numbers. In 1943, McCulloch and Pitts showed that simple artificial neurons can act as these gates. That was a big idea: if neurons can do logic, then **networks of neurons can, in principle, compute anything** a computer can.
+
+But one innocent-looking gate, **XOR** ("exclusive or"), can't be built from a **single** neuron. Understanding why — and how a **second layer** fixes it — is the clearest way to see why neural networks need **hidden layers**.
+
+### 1.3.1 AND, OR, NOT with Neurons
+
+Use the threshold unit from topic 1.2: output **1** if $w_1x_1 + w_2x_2 + b \ge 0$, else **0**. Inputs are 0 or 1.
+
+**AND** — output 1 only if **both** inputs are 1. Choose $w_1 = w_2 = 1$, $b = -1.5$:
+
+| x₁ | x₂ | weighted sum | output |
+|---|---|---|---|
+| 0 | 0 | −1.5 | 0 |
+| 0 | 1 | −0.5 | 0 |
+| 1 | 0 | −0.5 | 0 |
+| 1 | 1 | **0.5** | **1** |
+
+**OR** — output 1 if **at least one** input is 1. Same weights, but $b = -0.5$:
+
+| x₁ | x₂ | weighted sum | output |
+|---|---|---|---|
+| 0 | 0 | −0.5 | 0 |
+| 0 | 1 | 0.5 | 1 |
+| 1 | 0 | 0.5 | 1 |
+| 1 | 1 | 1.5 | 1 |
+
+**NOT** — one input, flip it. $w = -1$, $b = 0.5$: input 0 → 0.5 → **1**; input 1 → −0.5 → **0**.
+
+Notice: AND and OR use the **same weights** — only the **bias** (the threshold) differs. A high bar (−1.5) needs both inputs; a low bar (−0.5) needs just one.
+
+> 🎬 **Animation idea:** a 2×2 grid of the four input combinations. For AND, a straight line slides into position cutting off only the (1,1) corner; for OR, the line moves to cut off only the (0,0) corner. Then, for XOR, the line tries every position and never succeeds.
+
+#### Example 1: Design a gate
+
+Find weights and a bias so a single neuron outputs 1 only when x₁ = 1 **and** x₂ = 0 ("x₁ AND NOT x₂").
+
+**Solution**
+
+Try $w_1 = 1$, $w_2 = -1$, $b = -0.5$:
+
+- (0, 0): −0.5 → 0 ✓
+- (0, 1): −1.5 → 0 ✓
+- (1, 0): **0.5 → 1** ✓
+- (1, 1): −0.5 → 0 ✓
+
+### 1.3.2 Why XOR Needs Layers
+
+**XOR** outputs 1 when the inputs are **different**:
+
+| x₁ | x₂ | XOR |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | **1** |
+| 1 | 0 | **1** |
+| 1 | 1 | 0 |
+
+Plot the four points: the "1"s sit on one diagonal — (0, 1) and (1, 0) — and the "0"s on the other — (0, 0) and (1, 1). **No straight line** can separate the two diagonals. A single neuron draws only straight boundaries, so it **can't** compute XOR, no matter what weights it uses. XOR is not **linearly separable**.
+
+#### The fix: a hidden layer
+
+Notice that
+
+$$
+\text{XOR}(x_1, x_2) = \text{AND}\big(\text{OR}(x_1, x_2),\; \text{NAND}(x_1, x_2)\big)
+$$
+
+— "at least one is 1, **and** not both are 1". Each of those pieces **is** linearly separable. So build a small network:
+
+```
+  x₁ ──┬──► [ OR neuron   ] ──┐
+       │                      ├──► [ AND neuron ] ──► XOR
+  x₂ ──┴──► [ NAND neuron ] ──┘
+        (hidden layer)            (output layer)
+```
+
+- **Hidden neuron 1 (OR):** w = [1, 1], b = −0.5.
+- **Hidden neuron 2 (NAND = NOT AND):** w = [−1, −1], b = 1.5.
+- **Output neuron (AND of the two):** w = [1, 1], b = −1.5.
+
+Check every input:
+
+| x₁ | x₂ | OR | NAND | AND(OR, NAND) |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 1 | **0** |
+| 0 | 1 | 1 | 1 | **1** |
+| 1 | 0 | 1 | 1 | **1** |
+| 1 | 1 | 1 | 0 | **0** |
+
+It works. What happened geometrically? The **hidden layer transformed the inputs into a new space** — (OR, NAND) — where the classes **are** linearly separable, and the output neuron then draws a straight line in that new space. In the original space, the combined boundary is no longer a single straight line: it's two lines forming a band.
+
+This is the central idea of deep learning: **hidden layers learn new representations in which the problem becomes easy.** With enough hidden neurons and layers, networks can represent extremely complicated boundaries. And instead of designing the weights by hand, as we did here, **backpropagation** (topic 2.3) learns them from data.
+
+#### Example 2: Check the network
+
+Using the weights above, compute the hidden outputs and the final output for input (1, 1).
+
+**Solution**
+
+OR: 1 + 1 − 0.5 = 1.5 → **1**. NAND: −1 − 1 + 1.5 = −0.5 → **0**. Output: 1(1) + 1(0) − 1.5 = −0.5 → **0** ✓ (XOR of equal inputs is 0).
+
+#### Example 3: XNOR
+
+XNOR outputs 1 when the inputs are **equal**. How could you build it with the same idea?
+
+**Solution**
+
+XNOR = NOT XOR. Keep the hidden layer (OR, NAND) and change the output neuron to **NAND** of the two hidden outputs (w = [−1, −1], b = 1.5): it outputs 1 except when both hidden neurons are 1 — exactly the cases where XOR was 1.
+
+```python
+import torch
+
+def step(z):
+    return (z >= 0).float()
+
+X = torch.tensor([[0., 0.], [0., 1.], [1., 0.], [1., 1.]])
+W_hidden = torch.tensor([[1., 1.], [-1., -1.]])      # rows: OR neuron, NAND neuron
+b_hidden = torch.tensor([-0.5, 1.5])
+w_out, b_out = torch.tensor([1., 1.]), -1.5          # AND neuron
+
+hidden = step(X @ W_hidden.T + b_hidden)             # new representation: (OR, NAND)
+xor = step(hidden @ w_out + b_out)
+print(hidden)
+print(xor)                                           # tensor([0., 1., 1., 0.])
+```
+
+> 💡 **Why this matters historically:** Minsky and Papert's 1969 critique was correct about **single-layer** perceptrons. The answer — hidden layers — was known, but nobody had a practical way to **train** them until backpropagation spread in the 1980s.
+
+> ✅ **Check yourself:** Why can't a single neuron compute XOR, but two layers can?
+>
+> *Answer:* One neuron can only separate classes with a single straight line, and XOR's classes lie on opposite diagonals. A hidden layer first maps the inputs into a new space (here: OR and NAND) where the classes become separable by a straight line, which the output neuron then draws.
+
+> **Key takeaways**
+> - Single neurons can compute **AND, OR, NOT** — the threshold (bias) decides which.
+> - **XOR** is not linearly separable, so **no single neuron** can compute it.
+> - A **hidden layer** transforms the inputs into a new representation where the problem becomes linearly separable — the core idea of deep learning.
+> - In practice the weights aren't designed by hand but **learned** with backpropagation.

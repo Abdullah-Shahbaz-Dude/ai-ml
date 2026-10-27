@@ -1,0 +1,142 @@
+---
+title: "5.2 Learning Rate, Batch Size & Epochs"
+description: "The three training settings that matter most: how to find a good learning rate, the trade-offs of small and large batches, and how long to train."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Learning Rate, Batch Size, and Other Hyperparameters"). Written in our own words.
+
+## Introduction
+
+Of all the knobs you can turn when training a network, three matter most:
+
+1. the **learning rate** — how big each update step is;
+2. the **batch size** — how many examples each update is based on;
+3. the **number of epochs** — how long you train.
+
+Getting these right is often the difference between a network that learns beautifully and one that doesn't learn at all. The good news: there are reliable ways to set them.
+
+### 5.2.1 Finding a Learning Rate
+
+The **learning rate** is usually **the single most important hyperparameter**.
+
+| Learning rate | What you see |
+|---|---|
+| too low | loss decreases painfully slowly; training takes forever (or gets stuck) |
+| about right | loss drops quickly and smoothly |
+| too high | loss jumps around, then **explodes** (often to `nan`) |
+
+A rough rule: the best learning rate is often about **half** of the largest learning rate at which training still works (before it blows up).
+
+**The learning-rate range test** (an "LR finder"):
+
+1. start with a tiny learning rate (e.g. 1e-6);
+2. train for a few hundred mini-batches, **multiplying** the learning rate by a constant factor after each one, up to a large value (e.g. 10);
+3. plot the loss against the learning rate (log scale);
+4. the loss first falls, then shoots up. Pick a learning rate somewhat **below** the point where it starts climbing — typically about **10 times smaller** than the explosion point.
+
+Then **reset** the model and train properly with that learning rate. Using a **schedule** (warm-up, then gradual decay — Training tab, topic 2.3) usually does even better than a constant rate.
+
+Typical starting points: **Adam/AdamW ≈ 1e-3** (3e-4 is another popular choice); SGD with momentum ≈ 0.01–0.1; fine-tuning pretrained models ≈ 1e-5 to 1e-4.
+
+> 🎬 **Animation idea:** a loss-vs-learning-rate curve drawing itself from left to right on a log scale: flat at first, then a steep dip, then a sharp rise. A marker settles about one order of magnitude left of the rise.
+
+#### Example 1: Read an LR finder
+
+An LR range test shows the loss falling steadily from 1e-5 up to about 3e-2, then rising sharply beyond 1e-1. What learning rate would you pick?
+
+**Solution**
+
+Something like **3e-3**, roughly 10× below where the loss turns up, inside the steeply falling region. You could also try 1e-2 with a schedule and compare on validation data.
+
+### 5.2.2 Batch-Size Trade-offs
+
+| | Small batches (e.g. 16–64) | Large batches (e.g. 1,024+) |
+|---|---|---|
+| gradient noise | more noise — can help escape poor regions and generalise | smoother, more accurate gradients |
+| hardware use | GPU underused | GPU fully used → more examples per second |
+| memory | low | high (may not fit) |
+| stability | stable with normal learning rates | can be unstable early on; needs warm-up |
+| generalisation | often good | can be slightly worse without care |
+
+Practical guidance:
+
+- a common default is **32–256**;
+- with large batches, **increase the learning rate** (roughly in proportion — the "linear scaling rule") and use **learning-rate warm-up**;
+- if a batch doesn't fit in GPU memory, use **gradient accumulation**: add up gradients over several small batches, then take one step (Training tab, topic 5.3);
+- batch size and learning rate interact — tune them together.
+
+#### Example 2: Scale the learning rate
+
+A model trains well with batch size 64 and learning rate 1e-3. You move to 8 GPUs with batch size 512. Using the linear scaling rule, what learning rate would you start with, and what else would you add?
+
+**Solution**
+
+512 / 64 = 8 → learning rate ≈ 8 × 1e-3 = **8e-3**, with a **warm-up** period (e.g. linearly increasing over the first few hundred steps) to avoid instability at the start.
+
+### 5.2.3 How Long to Train
+
+You don't need to guess the number of epochs. Instead:
+
+- set a **generous maximum** number of epochs;
+- monitor the **validation** loss/metric each epoch;
+- use **early stopping** with patience (stop after, say, 5–10 epochs with no improvement) and **restore the best weights** (topic 4.3).
+
+Other useful settings to know:
+
+| Setting | Guidance |
+|---|---|
+| **optimizer** | AdamW is a strong default; SGD + momentum can generalise slightly better for some vision tasks |
+| **activation** | ReLU (or GELU/SiLU) in hidden layers |
+| **weight decay** | 1e-4 to 1e-2 with AdamW |
+| **iterations** | let early stopping decide |
+
+#### Example 3: Interpret the curves
+
+Training loss keeps falling for 60 epochs. Validation loss is lowest at epoch 18 and slowly rises after. Patience is 10. When does training stop, and which weights are used?
+
+**Solution**
+
+Training stops at about **epoch 28** (10 epochs without beating epoch 18), and the **epoch-18 weights** are restored.
+
+```python
+import copy
+import torch
+from torch import nn
+from sklearn.datasets import load_digits
+
+X, y = load_digits(return_X_y=True)
+X, y = torch.tensor(X / 16.0, dtype=torch.float32), torch.tensor(y)
+
+def lr_range_test(lr_start=1e-6, lr_end=1.0, steps=100):
+    torch.manual_seed(0)
+    model = nn.Sequential(nn.Linear(64, 128), nn.ReLU(), nn.Linear(128, 10))
+    opt = torch.optim.SGD(model.parameters(), lr=lr_start)
+    factor = (lr_end / lr_start) ** (1 / steps)
+    history = []
+    for step in range(steps):
+        idx = torch.randint(0, len(X), (64,))
+        opt.zero_grad()
+        loss = nn.functional.cross_entropy(model(X[idx]), y[idx])
+        loss.backward()
+        opt.step()
+        history.append((opt.param_groups[0]["lr"], loss.item()))
+        for g in opt.param_groups:
+            g["lr"] *= factor                       # increase the learning rate exponentially
+    return history
+
+for lr, loss in lr_range_test()[::10]:
+    print(f"lr={lr:.1e}  loss={loss:.3f}")          # look for where the loss turns upward
+```
+
+> 💡 **Common mistake:** changing the batch size without retuning the learning rate. They're linked: a larger batch usually wants a larger learning rate (and warm-up), a smaller batch a smaller one.
+
+> ✅ **Check yourself:** Why pick a learning rate below the point where the LR finder's loss curve turns upward, rather than at the very bottom of the curve?
+>
+> *Answer:* The loss minimum in the range test is measured while the learning rate is constantly increasing and the model is still near its starting point. Picking a somewhat smaller rate leaves a safety margin, so full training stays stable.
+
+> **Key takeaways**
+> - The **learning rate** matters most: use an **LR range test** and pick about 10× below where the loss starts climbing; Adam ≈ 1e-3 is a good default.
+> - **Batch size** trades gradient noise and memory against speed; 32–256 is typical; scale the learning rate and add warm-up for big batches; use gradient accumulation when memory is short.
+> - Let **early stopping** decide the number of epochs, restoring the best weights.
+> - Tune learning rate and batch size together.

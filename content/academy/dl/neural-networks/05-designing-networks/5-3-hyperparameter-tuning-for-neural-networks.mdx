@@ -1,0 +1,128 @@
+---
+title: "5.3 Hyperparameter Tuning for Neural Networks"
+description: "What to tune first, how random and Bayesian search find good settings efficiently, and tools like Optuna and Ray Tune that automate the search."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Fine-Tuning Neural Network Hyperparameters"). Written in our own words. See also ML track → Advanced & Production ML, topic 2.2 (AutoML).
+
+## Introduction
+
+A neural network has many hyperparameters: learning rate, batch size, number of layers, neurons per layer, dropout, weight decay, optimiser, schedule… Each training run can take minutes to days. You can't try everything, so you need to **tune smartly**.
+
+Think of tuning a car before a race. You don't randomly adjust every screw. You start with the settings that matter most (tyre pressure, gear ratios), test, and adjust — with a stopwatch to compare fairly.
+
+### 5.3.1 What to Tune First
+
+Not all hyperparameters matter equally. A practical priority order:
+
+| Priority | Hyperparameter | Typical search range |
+|---|---|---|
+| 1 | **learning rate** (and schedule) | 1e-5 … 1e-1, log scale |
+| 2 | **batch size** (with the learning rate) | 32 … 512 |
+| 3 | **model size**: layers, neurons | 1–5 layers, 32–1,024 neurons |
+| 4 | **regularization**: dropout, weight decay | dropout 0–0.5; weight decay 1e-6 … 1e-1 (log) |
+| 5 | optimiser details (Adam β's, momentum), activation | usually keep defaults |
+
+Good habits:
+
+- **Start from a known-good recipe** (a paper, a tutorial, a similar project) instead of from nothing.
+- **Search on log scales** for learning rates and regularization strengths.
+- **Use a small subset or fewer epochs** for early exploration, then confirm promising settings on the full data.
+- **Change one group at a time** when debugging; use automated search once the setup works.
+- **Use a separate validation set** (or cross-validation for small data); keep the test set for the end.
+
+#### Example 1: Prioritise
+
+You have time for about 30 training runs. Which would you rather search: (a) the learning rate and dropout rate, or (b) Adam's β₁ and β₂ and the activation function?
+
+**Solution**
+
+**(a)**. The learning rate has by far the largest effect, and dropout directly controls overfitting. Adam's βs and the activation (ReLU vs GELU) rarely change results much; their defaults are fine.
+
+### 5.3.2 Random & Bayesian Search
+
+**Grid search** (try every combination) wastes runs: if one hyperparameter barely matters, many runs just repeat the same result for it. **Random search** samples each hyperparameter independently, so with the same budget it tries **many more distinct values** of the important ones. It's a strong, simple baseline.
+
+**Bayesian optimization** goes further: after each run, it updates a model of "which settings score well" and chooses the next settings where improvement is most likely. It usually finds good settings in **fewer runs**.
+
+**Early stopping of bad trials (pruning)**: if a trial is clearly worse than others after a few epochs, stop it and spend the compute elsewhere. **Hyperband** and **successive halving** do this systematically: start many trials cheaply, keep only the best fraction, give them more epochs, repeat.
+
+| Method | Strength | Weakness |
+|---|---|---|
+| grid search | simple | wasteful; explodes with many hyperparameters |
+| random search | simple, parallel, strong baseline | doesn't learn from past trials |
+| Bayesian (e.g. TPE) | fewer trials needed | sequential by nature; more setup |
+| Hyperband / pruning | saves compute by dropping bad trials early | needs meaningful early signals |
+
+> 🎬 **Animation idea:** a 2-D map (learning rate × dropout) coloured by validation accuracy. A grid of dots covers it evenly; random dots scatter; Bayesian dots start random and then cluster in the bright region; pruned trials fade out after a few epochs.
+
+#### Example 2: Grid vs random
+
+You tune learning rate and dropout with 25 runs. A 5 × 5 grid tests how many distinct learning rates? How many does random search test?
+
+**Solution**
+
+Grid: only **5** distinct learning rates (each repeated with 5 dropout values). Random: up to **25** distinct learning rates — much better coverage of the hyperparameter that matters most.
+
+### 5.3.3 Tools (Optuna, Ray Tune)
+
+**Optuna** — define an objective function that trains a model and returns a validation score; Optuna suggests hyperparameters (Bayesian/TPE by default) and can prune bad trials:
+
+```python
+import optuna                                      # pip install optuna
+import torch
+from torch import nn
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+
+X, y = load_digits(return_X_y=True)
+X_tr, X_va, y_tr, y_va = train_test_split(X / 16.0, y, test_size=0.2, random_state=0, stratify=y)
+X_tr, X_va = torch.tensor(X_tr, dtype=torch.float32), torch.tensor(X_va, dtype=torch.float32)
+y_tr, y_va = torch.tensor(y_tr), torch.tensor(y_va)
+
+def objective(trial):
+    lr = trial.suggest_float("lr", 1e-4, 1e-1, log=True)
+    n_hidden = trial.suggest_int("n_hidden", 32, 512, log=True)
+    dropout = trial.suggest_float("dropout", 0.0, 0.5)
+    model = nn.Sequential(nn.Linear(64, n_hidden), nn.ReLU(), nn.Dropout(dropout), nn.Linear(n_hidden, 10))
+    opt = torch.optim.AdamW(model.parameters(), lr=lr)
+    for epoch in range(30):
+        model.train()
+        opt.zero_grad()
+        nn.functional.cross_entropy(model(X_tr), y_tr).backward()
+        opt.step()
+        model.eval()
+        with torch.no_grad():
+            acc = (model(X_va).argmax(1) == y_va).float().mean().item()
+        trial.report(acc, epoch)
+        if trial.should_prune():                    # stop clearly bad trials early
+            raise optuna.TrialPruned()
+    return acc
+
+study = optuna.create_study(direction="maximize", pruner=optuna.pruners.MedianPruner())
+study.optimize(objective, n_trials=40)
+print(study.best_params, round(study.best_value, 3))
+```
+
+**Ray Tune** runs trials in parallel across many CPUs/GPUs or machines, with schedulers like ASHA (an asynchronous Hyperband) and search algorithms including Optuna's. Other options: **Keras Tuner**, **Weights & Biases Sweeps**, cloud tuners (Vertex AI, SageMaker).
+
+#### Example 3: Interpret a study
+
+Optuna's best trial has lr = 0.0021, n_hidden = 290, dropout = 0.14, validation accuracy 0.983. The next five trials score 0.978–0.982 with quite different settings. What does that tell you?
+
+**Solution**
+
+The result is **not very sensitive** to these hyperparameters near the good region — many settings work about as well. Pick a simple, robust choice (e.g. lr ≈ 2e-3, 256 neurons, dropout ≈ 0.1–0.2), and confirm on the test set once. The 0.001–0.005 differences may just be noise from random seeds.
+
+> 💡 **Common mistake:** reporting the best validation score from a big search as the final result. With many trials, the best one is partly **lucky**. Retrain the chosen setting (ideally with several seeds) and report the **test** score.
+
+> ✅ **Check yourself:** Why is random search usually better than grid search for neural networks?
+>
+> *Answer:* Usually only a few hyperparameters really matter. A grid repeats the same few values of each, while random search tries a different value of every hyperparameter in every run, covering the important ones much more thoroughly for the same cost.
+
+> **Key takeaways**
+> - Tune what matters most first: **learning rate**, batch size, model size, regularization — on log scales where appropriate.
+> - Prefer **random search** or **Bayesian optimization** over grids, and **prune** bad trials early (Hyperband).
+> - Tools: **Optuna** (Bayesian + pruning), **Ray Tune** (parallel, distributed), Keras Tuner, W&B Sweeps.
+> - Start from known-good recipes, explore cheaply, and confirm the final choice on held-out data with several seeds.

@@ -1,0 +1,122 @@
+---
+title: "2.4 Depth, Width & Universal Approximation"
+description: "Why a neural network can in principle approximate any function, why deep networks usually beat wide shallow ones, and what representation learning means."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Number of Hidden Layers"). Written in our own words.
+
+## Introduction
+
+How powerful is a neural network, really? And if one hidden layer can already do a lot, why do modern networks have dozens or hundreds of layers?
+
+Imagine building shapes with LEGO. With enough tiny bricks laid side by side in a single flat layer, you can approximate any outline — but you'll need an enormous number of bricks. If you can **stack** them and build reusable parts (wheels, windows, doors), you can build complex things like a whole town with far fewer bricks. Depth gives neural networks the same advantage: **reusable, layered building blocks**.
+
+### 2.4.1 Universal Approximation Theorem
+
+The **universal approximation theorem** says, roughly:
+
+> A neural network with **just one hidden layer** and a non-linear activation can approximate **any continuous function** (on a bounded region) as closely as you like — **if it has enough neurons**.
+
+Intuition with ReLU: each ReLU neuron adds one "kink" to a function. Combining many kinks, you can build a piecewise-straight line that follows any smooth curve as closely as you want — like approximating a circle with a polygon that has more and more sides.
+
+What the theorem does **not** say:
+
+- **how many** neurons you'll need — it may be astronomically many;
+- that training will **find** the right weights;
+- that the network will **generalise** well from limited data.
+
+So it's reassuring (networks are expressive enough), but it doesn't tell you how to build a good one.
+
+> 🎬 **Animation idea:** a smooth target curve and a ReLU network's output. A slider adds hidden neurons one at a time; each adds a kink, and the piecewise-linear output gradually hugs the curve.
+
+#### Example 1: Kinks needed
+
+A one-hidden-layer ReLU network approximates a curve using straight segments, one new kink per hidden neuron. Roughly how many neurons do you need to approximate a curve with 10 straight segments?
+
+**Solution**
+
+10 segments have 9 joints, so about **9 hidden neurons** (each contributes one kink). Smoother approximations need more segments — and more neurons.
+
+### 2.4.2 Why Deep Beats Wide
+
+In practice, **deep** networks (many layers) usually work much better than **shallow, wide** ones with the same number of parameters. Why?
+
+**1. Parameter efficiency.** Some functions need **exponentially many** neurons in a single layer but only a modest number when spread across several layers. Each layer can **reuse** the patterns found by the previous one, multiplying the network's expressive power.
+
+**2. Hierarchical structure of real data.** The world is built in layers:
+
+| Data | Low level | Middle level | High level |
+|---|---|---|---|
+| images | edges, colours | textures, shapes, parts | objects, faces, scenes |
+| text | characters, sub-words | words, phrases | meaning, intent |
+| audio | waveforms, frequencies | phonemes | words, speakers |
+
+Deep networks naturally mirror this: early layers learn simple features, later layers combine them.
+
+**3. Faster convergence and better generalisation** — deep networks often reach good solutions faster and generalise better, given good training techniques (Training Deep Networks tab).
+
+**4. Reuse and transfer.** Lower layers learn generic features (edges, word pieces) that can be **reused** for new tasks — the basis of transfer learning.
+
+The catch: deeper networks are harder to train (vanishing/exploding gradients). Techniques like ReLU, careful initialisation, normalisation and **residual connections** were what made very deep networks practical.
+
+#### Example 2: Compare parameter budgets
+
+Network A: 1 hidden layer with 1,000 neurons on 100 inputs, 1 output. Network B: 3 hidden layers of 150 neurons each on the same input/output. Which has more parameters?
+
+**Solution**
+
+A: 100 × 1,000 + 1,000 + 1,000 × 1 + 1 = **102,001**.
+B: (100 × 150 + 150) + (150 × 150 + 150) × 2 + (150 × 1 + 1) = 15,150 + 45,300 + 151 = **60,601**.
+
+B has **fewer** parameters but more layers — and on many real problems, the deeper network B would do as well or better.
+
+### 2.4.3 Representation Learning
+
+The deepest idea in deep learning is **representation learning**: the network learns **its own features** from raw data.
+
+In classic ML (ML track), a human usually engineers features: "rooms per household", "word counts". In deep learning, you feed in **raw pixels, raw text tokens, raw audio** — and each hidden layer learns a new **representation** that makes the task easier for the next layer. We saw a tiny version with XOR (topic 1.3): the hidden layer created features (OR, NAND) in which the problem became linearly separable.
+
+Learned representations are valuable on their own:
+
+- the activations of a late layer — an **embedding** — capture what the network has learned about each input (similar images or sentences get similar embeddings);
+- embeddings power **search, recommendation, clustering** and **transfer learning**.
+
+#### Example 3: Spot representation learning
+
+Which uses representation learning? (a) A spam filter using hand-written rules on word counts; (b) a CNN trained on raw pixels whose hidden layers detect edges and then shapes; (c) a recommendation system using user embeddings learned by a neural network.
+
+**Solution**
+
+(b) and (c) — the network learns its own features/embeddings. (a) relies on human-designed features.
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(0)
+x = torch.linspace(-3, 3, 200).unsqueeze(1)
+y = torch.sin(2 * x)                                     # a wiggly target function
+
+for hidden in (2, 8, 64):                                 # wider single hidden layer = more kinks
+    net = nn.Sequential(nn.Linear(1, hidden), nn.ReLU(), nn.Linear(hidden, 1))
+    opt = torch.optim.Adam(net.parameters(), lr=0.01)
+    for _ in range(3000):
+        opt.zero_grad()
+        loss = ((net(x) - y) ** 2).mean()
+        loss.backward()
+        opt.step()
+    print(hidden, round(loss.item(), 4))                 # error drops as neurons are added
+```
+
+> 💡 **Common mistake:** concluding "one hidden layer is enough because of the universal approximation theorem." In theory yes; in practice, deeper networks need far fewer neurons and learn better for complex data.
+
+> ✅ **Check yourself:** What does the universal approximation theorem guarantee — and what doesn't it?
+>
+> *Answer:* It guarantees a big enough one-hidden-layer network **can represent** any continuous function. It doesn't say how many neurons that takes, whether training will find those weights, or whether the result will generalise.
+
+> **Key takeaways**
+> - **Universal approximation:** one wide hidden layer can approximate any continuous function — in principle.
+> - **Depth** is far more parameter-efficient and matches the **hierarchical** structure of real data.
+> - Deep networks learn **representations** (features, embeddings) automatically from raw data.
+> - Depth brings training challenges, solved by the techniques in the Training Deep Networks tab.

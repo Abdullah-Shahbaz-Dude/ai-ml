@@ -1,0 +1,159 @@
+---
+title: "4.2 Modules & Layers"
+description: "Build networks in PyTorch with nn.Module, stack layers quickly with nn.Sequential, and write your own custom layers and multi-input models."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Building Complex Models Using the Functional API", "Using the Subclassing API") and Ch. 12 ("Custom Layers", "Custom Models") — shown here with PyTorch. Written in our own words.
+
+## Introduction
+
+In PyTorch, every building block of a network — a single layer, a group of layers, a whole model — is a **module**. Modules are like LEGO pieces: small ones (a linear layer, an activation) snap together into bigger ones (a block), which snap together into a full model. And every module keeps track of its own **parameters**, so the optimizer knows exactly what to train.
+
+### 4.2.1 `nn.Module`
+
+To define a model, write a class that **inherits from `nn.Module`**:
+
+1. in `__init__`, create the **layers** (as attributes);
+2. in `forward`, describe how data **flows** through them.
+
+```python
+import torch
+from torch import nn
+
+class MLP(nn.Module):
+    def __init__(self, n_in, n_hidden, n_out):
+        super().__init__()                          # always call this first
+        self.hidden1 = nn.Linear(n_in, n_hidden)
+        self.hidden2 = nn.Linear(n_hidden, n_hidden)
+        self.output = nn.Linear(n_hidden, n_out)
+
+    def forward(self, x):
+        x = torch.relu(self.hidden1(x))
+        x = torch.relu(self.hidden2(x))
+        return self.output(x)                       # raw scores (logits)
+
+model = MLP(n_in=8, n_hidden=50, n_out=1)
+print(model)                                        # a readable summary of the layers
+print(sum(p.numel() for p in model.parameters()))   # 8*50+50 + 50*50+50 + 50*1+1 = 3,051
+y = model(torch.randn(4, 8))                        # call the model, not model.forward()
+print(y.shape)                                      # torch.Size([4, 1])
+```
+
+What `nn.Module` gives you for free:
+
+- **parameter tracking** — any layer assigned as an attribute is registered; `model.parameters()` returns all its weights and biases;
+- **device moves** — `model.to("cuda")` moves every parameter;
+- **train/eval modes** — `model.train()` and `model.eval()` switch layers like dropout and batch norm (topic 4.3);
+- **saving and loading** — `model.state_dict()` (topic 4.5).
+
+> 🎬 **Animation idea:** LEGO-style blocks labelled `Linear`, `ReLU`, `Linear` snapping together into a bigger block labelled `MLP`; a parameter counter on each block adds up into the total.
+
+#### Example 1: Count parameters
+
+How many parameters does `MLP(n_in=10, n_hidden=20, n_out=3)` from the code above have?
+
+**Solution**
+
+hidden1: 10 × 20 + 20 = 220. hidden2: 20 × 20 + 20 = 420. output: 20 × 3 + 3 = 63. Total = **703**.
+
+### 4.2.2 `nn.Sequential`
+
+For simple "one layer after another" networks, **`nn.Sequential`** saves you writing a class:
+
+```python
+model = nn.Sequential(
+    nn.Linear(8, 50),
+    nn.ReLU(),
+    nn.Linear(50, 50),
+    nn.ReLU(),
+    nn.Linear(50, 1),
+)
+print(model[0])            # layers can be indexed: the first Linear layer
+```
+
+Useful building blocks in `torch.nn`:
+
+| Layer | Purpose |
+|---|---|
+| `nn.Linear(in, out)` | dense / fully connected layer |
+| `nn.ReLU()`, `nn.GELU()`, `nn.Sigmoid()` | activations |
+| `nn.Dropout(p)` | regularization (Training tab, topic 3.2) |
+| `nn.BatchNorm1d(n)`, `nn.LayerNorm(n)` | normalization (Training tab, topic 1.4) |
+| `nn.Conv2d`, `nn.MaxPool2d` | convolutional layers (Computer Vision tab) |
+| `nn.Embedding(vocab, dim)` | learned vectors for tokens/IDs |
+| `nn.LSTM`, `nn.GRU`, `nn.TransformerEncoderLayer` | sequence layers |
+| `nn.Flatten()` | turn images into vectors |
+
+Use `nn.Sequential` for straight stacks; write a `nn.Module` class when the data flow is more interesting.
+
+### 4.2.3 Custom Layers & Models
+
+Writing a class lets you build models that **aren't** a simple stack:
+
+- **multiple inputs** — e.g. an image and some tabular data;
+- **multiple outputs** — e.g. a classification head and a regression head (multi-task learning);
+- **skip connections** — add a layer's input to its output (as in ResNets and Transformers);
+- **custom layers** with their own learnable parameters (`nn.Parameter`).
+
+```python
+class ResidualBlock(nn.Module):
+    """A small block whose input is added back to its output (a skip connection)."""
+    def __init__(self, dim):
+        super().__init__()
+        self.lin1 = nn.Linear(dim, dim)
+        self.lin2 = nn.Linear(dim, dim)
+
+    def forward(self, x):
+        return x + self.lin2(torch.relu(self.lin1(x)))   # output = input + learned change
+
+class WideAndDeep(nn.Module):
+    """Two inputs: a few 'wide' features go straight to the output, the rest through a deep path."""
+    def __init__(self, n_wide, n_deep):
+        super().__init__()
+        self.deep = nn.Sequential(nn.Linear(n_deep, 30), nn.ReLU(), ResidualBlock(30))
+        self.out = nn.Linear(n_wide + 30, 1)
+
+    def forward(self, x_wide, x_deep):
+        return self.out(torch.cat([x_wide, self.deep(x_deep)], dim=1))
+
+class Scale(nn.Module):
+    """A custom layer with one learnable number."""
+    def __init__(self):
+        super().__init__()
+        self.alpha = nn.Parameter(torch.ones(1))         # registered and trained automatically
+
+    def forward(self, x):
+        return self.alpha * x
+
+model = WideAndDeep(n_wide=5, n_deep=6)
+print(model(torch.randn(4, 5), torch.randn(4, 6)).shape)  # torch.Size([4, 1])
+```
+
+#### Example 2: Sequential or a class?
+
+Which needs a custom `nn.Module` class? (a) Linear → ReLU → Linear → ReLU → Linear; (b) a model taking a product photo and a price, outputting a category and a quality score; (c) a block that adds its input to its output.
+
+**Solution**
+
+(a) `nn.Sequential` is enough. (b) **Class** — two inputs and two outputs. (c) **Class** (or a small custom module) — the skip connection isn't a plain stack.
+
+#### Example 3: Forgotten registration
+
+A student stores layers in a plain Python list: `self.layers = [nn.Linear(10, 10) for _ in range(3)]`. The model trains, but these layers never change. Why?
+
+**Solution**
+
+Layers in a plain Python list **aren't registered** as sub-modules, so `model.parameters()` doesn't include them and the optimizer never updates them (and `model.to("cuda")` won't move them). Use **`nn.ModuleList`** (or `nn.Sequential`) instead.
+
+> 💡 **Common mistake:** calling `model.forward(x)` directly. Call `model(x)` — it runs `forward` **plus** PyTorch's internal hooks.
+
+> ✅ **Check yourself:** How does the optimizer know which tensors to train?
+>
+> *Answer:* You pass it `model.parameters()`, which collects every `nn.Parameter` registered inside the model — the weights and biases of all layers assigned as attributes (or in `nn.ModuleList`/`nn.Sequential`).
+
+> **Key takeaways**
+> - Every network part is an **`nn.Module`**: define layers in `__init__`, the data flow in `forward`, and call `model(x)`.
+> - Modules track their **parameters**, move between devices, switch train/eval modes and save their state.
+> - Use **`nn.Sequential`** for simple stacks; write classes for multiple inputs/outputs, skip connections and custom layers (`nn.Parameter`).
+> - Store sub-layers as attributes, `nn.ModuleList` or `nn.Sequential` — never in plain Python lists.

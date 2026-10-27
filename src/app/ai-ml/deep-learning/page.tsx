@@ -1,31 +1,18 @@
-import { Suspense } from "react";
+import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import { getLearnExtras } from "@/lib/content/courseExtras";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
-import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
-import { getLearnVideos } from "@/lib/content/learnVideos";
-import TrackPageSkeleton from "../components/TrackPageSkeleton";
-import DeepLearningClient from "./DeepLearningClient";
+import { getTrack } from "@/lib/content/academyTracks";
 
 type Props = {
   searchParams: Promise<{ view?: string }>;
 };
 
-export default async function Page({ searchParams }: Props) {
+export default async function DeepLearningPage({ searchParams }: Props) {
   const view = resolveAcademyIndexView(await searchParams);
-  const topics = getAiMlSectionTopics("deep-learning");
-  const videos = view === "lectures" ? getLearnVideos("deep-learning") : null;
-  const extras = isCourseExtraKind(view)
-    ? getLearnExtras("deep-learning", view)
-    : null;
   return (
-    <Suspense fallback={<TrackPageSkeleton />}>
-      <DeepLearningClient
-        topics={topics}
-        view={view}
-        videos={videos}
-        extras={extras}
-      />
-    </Suspense>
+    <TrackSubjectIndex
+      trackId="deep-learning"
+      subject={getTrack("deep-learning").subjects[0]}
+      view={view}
+    />
   );
 }

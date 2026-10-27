@@ -1,0 +1,104 @@
+---
+title: "3.3 Choosing Losses & Output Layers"
+description: "A practical decision table for output layers and loss functions, plus how to handle imbalanced classes with weighted losses and other tricks."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 (regression and classification MLPs) and Ch. 12 ("Custom Loss Functions"). Written in our own words.
+
+## Introduction
+
+Choosing the output layer and the loss is the **most important design decision** after picking the architecture. Get it wrong and the network optimises the wrong thing — sometimes without any error message, just mysteriously bad results.
+
+The loss function is the network's **definition of success**. It's like the scoring rules of a game: change the rules and players change their strategy. Choose a loss that rewards exactly what you care about.
+
+### 3.3.1 A Decision Table
+
+| What you predict | Output layer | Output activation | Loss (PyTorch) | Notes |
+|---|---|---|---|---|
+| one number (any value) | 1 neuron | none | `MSELoss` | default regression |
+| one number, with outliers | 1 neuron | none | `HuberLoss` / `L1Loss` | robust |
+| a positive number | 1 neuron | softplus / ReLU (or predict log value) | `MSELoss` | prices, counts, durations |
+| several numbers | k neurons | none | `MSELoss` | coordinates, boxes |
+| yes/no | 1 neuron | (sigmoid inside loss) | `BCEWithLogitsLoss` | binary |
+| one of N classes | N neurons | (softmax inside loss) | `CrossEntropyLoss` | targets are integer class ids |
+| any of N labels | N neurons | (sigmoid inside loss) | `BCEWithLogitsLoss` | targets are 0/1 per label |
+| counts (events per period) | 1 neuron | exp / softplus | `PoissonNLLLoss` | arrivals, clicks |
+| a probability distribution | N neurons | softmax | `KLDivLoss` / cross-entropy with soft targets | knowledge distillation |
+| similarity / ranking | embedding layer | none | contrastive, triplet, margin ranking losses | search, face recognition |
+
+A few principles behind the table:
+
+- **Match the loss to the noise you expect.** MSE assumes errors are roughly bell-shaped (Gaussian); Huber or MAE suit heavy-tailed errors; Poisson suits counts. Each common loss is the **negative log-likelihood** of some assumption about the data (Math for AI → Statistics, topic 2.1).
+- **Optimise what you'll be judged on — or the closest smooth version.** Accuracy and F1 aren't differentiable, so we train with cross-entropy and **evaluate** with the metric we care about.
+- **Many tasks combine losses.** An object detector adds a classification loss (what object?) and a regression loss (where is the box?), with weights to balance them.
+
+> 🎬 **Animation idea:** an interactive flowchart: "Predicting a number or a category?" → "One category or several at once?" → … ending at the right output layer and loss, with a small diagram of the head.
+
+#### Example 1: Pick output and loss
+
+Choose an output layer and loss for: (a) predicting the number of customers entering a shop each hour; (b) predicting a box (x, y, width, height) around a face; (c) predicting which genres (out of 15) a film belongs to.
+
+**Solution**
+
+(a) 1 neuron with exp/softplus (non-negative count), **Poisson** loss (or MSE on log counts). (b) **4 neurons**, no activation (or sigmoid for normalised coordinates), **Huber/Smooth L1** loss. (c) **15 neurons**, `BCEWithLogitsLoss` (multilabel).
+
+### 3.3.2 Class Imbalance & Weighted Losses
+
+Real classification data are often **imbalanced**: 1% fraud, 2% disease, 5% defects. A network trained with plain cross-entropy can get a low loss by mostly predicting the majority class — and miss the cases you actually care about (see ML track, Evaluating Classifiers).
+
+Fixes, from simplest to more involved:
+
+| Technique | How | Notes |
+|---|---|---|
+| **class weights** | multiply each example's loss by a weight that's larger for rare classes | `CrossEntropyLoss(weight=...)`, `BCEWithLogitsLoss(pos_weight=...)` |
+| **resampling** | oversample rare classes (or undersample common ones) in each batch | `WeightedRandomSampler` in PyTorch |
+| **threshold tuning** | train normally, then choose a decision threshold for the precision/recall you need | often the simplest effective fix |
+| **focal loss** | down-weight easy, well-classified examples so training focuses on hard ones | popular in object detection |
+| **better metrics** | evaluate with precision, recall, F1, PR-AUC — not accuracy | always |
+
+A common choice for class weights is **inversely proportional to class frequency**: if a class is 10 times rarer, its examples count about 10 times more. For binary problems, `pos_weight` = (number of negatives) / (number of positives).
+
+#### Example 2: Compute pos_weight
+
+A dataset has 9,800 normal transactions and 200 fraudulent ones. What `pos_weight` would you give `BCEWithLogitsLoss`?
+
+**Solution**
+
+pos_weight = 9,800 / 200 = **49**. Each fraud example's loss counts 49 times as much, balancing the two classes' total influence. (In practice you might also try smaller values, like 10–20, and check precision/recall on validation data.)
+
+#### Example 3: Weighted multiclass
+
+A 3-class dataset has 6,000 / 3,000 / 1,000 examples. Compute class weights inversely proportional to frequency, normalised so the most common class has weight 1.
+
+**Solution**
+
+Inverse frequencies ∝ 1/6000 : 1/3000 : 1/1000. Dividing by 1/6000 gives **1 : 2 : 6**. The rarest class's errors cost six times as much.
+
+```python
+import torch
+from torch import nn
+
+counts = torch.tensor([6000., 3000., 1000.])
+weights = counts.max() / counts                        # tensor([1., 2., 6.])
+loss_fn = nn.CrossEntropyLoss(weight=weights)
+
+logits = torch.tensor([[2.0, 0.5, -1.0], [0.1, 0.2, 0.3]])
+targets = torch.tensor([0, 2])
+print(loss_fn(logits, targets))                        # mistakes on class 2 cost 6x more
+
+bce = nn.BCEWithLogitsLoss(pos_weight=torch.tensor([49.0]))   # binary: 9,800 negatives / 200 positives
+print(bce(torch.tensor([-2.0]), torch.tensor([1.0])))         # a missed fraud is heavily penalised
+```
+
+> 💡 **Common mistake:** heavily weighting rare classes and then reading the network's probabilities at face value. Weighting shifts the probabilities upward for rare classes — they're no longer calibrated. If you need true probabilities, recalibrate on validation data, or use threshold tuning instead.
+
+> ✅ **Check yourself:** Why do we train with cross-entropy but report accuracy or F1?
+>
+> *Answer:* Accuracy and F1 change in jumps (a prediction is either right or wrong), so they have no useful gradient. Cross-entropy is smooth and differentiable, and minimising it tends to improve those metrics — which we then use to evaluate.
+
+> **Key takeaways**
+> - The loss is the network's **definition of success**; choose the output layer and loss from the task (see the table).
+> - Common losses are negative log-likelihoods of assumptions about the data — match them to the kind of noise you expect.
+> - Train on a smooth loss, evaluate on the business metric.
+> - Handle **imbalance** with class weights / `pos_weight`, resampling, focal loss or threshold tuning — and evaluate with precision/recall, not accuracy.

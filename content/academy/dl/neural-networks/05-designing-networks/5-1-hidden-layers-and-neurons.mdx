@@ -1,0 +1,111 @@
+---
+title: "5.1 Hidden Layers & Neurons"
+description: "How many hidden layers and how many neurons per layer? Practical rules of thumb, and the 'stretch pants' approach of going big and regularizing."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Number of Hidden Layers", "Number of Neurons per Hidden Layer"). Written in our own words.
+
+## Introduction
+
+Neural networks are flexible — maybe too flexible. You can choose any number of layers, any number of neurons in each, any activation, any optimiser… How do you pick sensible values without trying millions of combinations?
+
+The honest answer is that there's no formula. But experience has produced good **rules of thumb**, and one especially useful mindset: **start from an architecture that's known to work, make it somewhat bigger than you think you need, and control overfitting with regularization.**
+
+### 5.1.1 How Many Layers?
+
+- **One hidden layer** can solve many simple problems surprisingly well (universal approximation — topic 2.4). Start here for small tabular problems.
+- **Deeper networks** are much more **parameter-efficient** for complex problems: each layer builds on the previous one's features. For images, audio and text, depth is essential.
+- For **very complex tasks** (image classification, speech, language), networks have dozens to hundreds of layers — but you rarely build them from scratch: you use a **pretrained** network and adapt it (transfer learning, Training tab, Chapter 04).
+
+A practical approach:
+
+1. start with **1–2 hidden layers**;
+2. increase the number of layers until the network starts **overfitting** the training set (training error keeps falling but validation error rises);
+3. then add **regularization** (dropout, weight decay, early stopping) rather than shrinking the network.
+
+> 🎬 **Animation idea:** a network diagram grows layer by layer while two curves (training and validation error) update; after a few layers, validation error stops improving, and a "dropout" toggle brings it back down.
+
+#### Example 1: Pick a starting depth
+
+Suggest a starting architecture for: (a) predicting customer churn from 25 tabular features with 20,000 rows; (b) classifying 224×224 photos into 50 plant species with 5,000 labelled images.
+
+**Solution**
+
+(a) An MLP with **1–2 hidden layers** (e.g. 64 → 32 neurons) — and compare with gradient boosting, which often wins on tabular data. (b) Don't build from scratch: **fine-tune a pretrained CNN or vision transformer** (dozens of layers), replacing its output layer with 50 classes.
+
+### 5.1.2 How Many Neurons?
+
+- **Input layer:** fixed by the number of features.
+- **Output layer:** fixed by the task (Chapter 03).
+- **Hidden layers:** your choice.
+
+Common practices:
+
+- **Same size in every hidden layer** works about as well as a pyramid (wide at the bottom, narrow at the top), and it means only **one** number to tune instead of one per layer.
+- Typical sizes are powers of 2 (32, 64, 128, 256, 512) — not required, but convenient and efficient on GPUs.
+- Making the **first** hidden layer a bit larger than the others can help.
+- **Avoid bottlenecks** that are too narrow: a layer with 2 neurons can only pass 2 numbers of information onwards, no matter how big the later layers are.
+
+As with layers, increase the number of neurons until the network starts overfitting. In practice, adding **more layers** often pays off more than adding more neurons per layer.
+
+#### Example 2: Spot the bottleneck
+
+A network for 10-class image recognition uses layers 784 → 512 → **3** → 512 → 10. Why is it likely to perform badly?
+
+**Solution**
+
+The 3-neuron layer squeezes everything into **3 numbers**. Information that doesn't fit through those 3 numbers is lost, and later layers can't recover it — with 10 classes to distinguish, that's very restrictive. Remove the bottleneck or make it much wider.
+
+### 5.1.3 Stretch-Pants Approach
+
+Instead of searching for a network of **exactly the right size**, Vincent Vanhoucke (a Google scientist) suggested the **"stretch pants" approach**: choose a model that's **a bit bigger than you need**, and use regularization and early stopping to prevent it from overfitting. Just like stretch pants that shrink down to the right size rather than trousers that must fit perfectly.
+
+Why it works:
+
+- a too-small network **can't** learn the patterns, no matter what you do (underfitting) — and that's hard to diagnose;
+- a big network **can** learn them; overfitting is easy to detect (validation curves) and easy to control (dropout, weight decay, early stopping, more data);
+- big networks are also less likely to get stuck in poor solutions during training.
+
+The trade-off is cost: bigger networks are slower to train and to run. So "big enough", not "as big as possible".
+
+#### Example 3: Choose between two runs
+
+Network A (2 × 64 neurons, no dropout) reaches 88% validation accuracy, with training accuracy 90%. Network B (3 × 256 neurons, dropout 0.3, early stopping) reaches 91% validation accuracy, with training accuracy 95%. Which follows the stretch-pants idea, and which would you keep?
+
+**Solution**
+
+**B** — a larger network kept in check by dropout and early stopping. It has a slightly bigger train/validation gap, but its validation accuracy is higher. Keep B (unless its speed or size is a problem for deployment).
+
+```python
+import torch
+from torch import nn
+
+def make_mlp(n_in, n_out, n_hidden=128, n_layers=3, dropout=0.2):
+    """A configurable MLP: same width for every hidden layer, dropout for regularization."""
+    layers, width = [], n_in
+    for _ in range(n_layers):
+        layers += [nn.Linear(width, n_hidden), nn.ReLU(), nn.Dropout(dropout)]
+        width = n_hidden
+    layers.append(nn.Linear(width, n_out))
+    return nn.Sequential(*layers)
+
+small = make_mlp(64, 10, n_hidden=32, n_layers=1, dropout=0.0)
+stretch = make_mlp(64, 10, n_hidden=256, n_layers=3, dropout=0.3)
+for name, m in [("small", small), ("stretch pants", stretch)]:
+    print(name, sum(p.numel() for p in m.parameters()))
+```
+
+Making depth, width and dropout **arguments** like this turns architecture choices into hyperparameters you can tune systematically (topic 5.3).
+
+> 💡 **Common mistake:** shrinking the network as the first response to overfitting. Usually it's better to keep the capacity and add regularization (dropout, weight decay, augmentation, early stopping) — or get more data.
+
+> ✅ **Check yourself:** Why is underfitting from a too-small network worse than overfitting from a too-large one?
+>
+> *Answer:* Overfitting is easy to see (training vs validation curves) and has many easy fixes (regularization, early stopping). A network that's too small simply can't represent the patterns, and no amount of tuning will help until you make it bigger.
+
+> **Key takeaways**
+> - Start with 1–2 hidden layers for simple problems; use deep **pretrained** networks for images, audio and text.
+> - Use the **same width** for all hidden layers as a starting point; avoid narrow bottlenecks; more layers often beat more neurons.
+> - **Stretch pants:** pick a model a bit bigger than needed and control overfitting with regularization and early stopping.
+> - Make depth, width and dropout configurable so they can be tuned.

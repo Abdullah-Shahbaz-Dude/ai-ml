@@ -199,7 +199,7 @@ export async function GET(request: Request) {
   for (const sec of aiMlSections) {
     add(`/ai-ml/${sec}`, 0.85, "weekly");
     // These tracks use the academy format; their lessons are listed in section 7.
-    if (sec === "math-for-ai" || sec === "machine-learning") continue;
+    if (sec === "math-for-ai" || sec === "machine-learning" || sec === "deep-learning") continue;
     try {
       const topics = getAiMlSectionTopics(sec);
       for (const t of topics) {

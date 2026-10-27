@@ -1,0 +1,139 @@
+---
+title: "3.1 Regression MLPs"
+description: "Use a neural network to predict numbers: how to set up the output layer and loss, when to use a robust loss like Huber, and a complete worked example."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Regression MLPs"). Written in our own words.
+
+## Introduction
+
+Neural networks aren't only for images and text. They can predict **numbers** — house prices, delivery times, energy demand, the position of an object in an image. This is **regression**, just as in the ML track, but now the model is a multilayer perceptron that can learn complex, non-linear relationships on its own.
+
+The good news: building a regression MLP mostly means getting **three choices** right — the output layer, the loss function, and the scaling of inputs and targets. The hidden layers are the same as for any other MLP.
+
+### 3.1.1 Output Layer & Loss
+
+**Output layer:**
+
+- **one neuron per value you predict** — 1 for a single price; 2 for an (x, y) location; 4 for a bounding box;
+- **no activation** on the output, so it can produce any number;
+- if outputs must be **positive**, add ReLU or **softplus** ($\log(1 + e^z)$, a smooth version of ReLU);
+- if outputs must lie in a **range** (e.g. 0–1), use sigmoid (or tanh for −1–1) and rescale.
+
+**Loss function** — usually the **mean squared error**:
+
+$$
+\text{MSE} = \frac{1}{m}\sum_{i=1}^{m}\left(\hat{y}^{(i)} - y^{(i)}\right)^2
+$$
+
+We usually **report** RMSE or MAE (in the target's units), as in the ML track.
+
+**Scaling matters even more for neural networks:**
+
+- **standardise the input features** (mean 0, standard deviation 1) — gradient descent trains much faster and more reliably;
+- consider **scaling the target** too (e.g. prices in $100k instead of dollars) — huge target values create huge losses and gradients that destabilise training. Remember to convert predictions back.
+
+> 🎬 **Animation idea:** a scatter of noisy points along a wavy curve; a linear model's straight line fits badly, then an MLP's curve bends to follow the wave as training epochs tick by, with an RMSE counter falling.
+
+### 3.1.2 Robust Losses (Huber)
+
+MSE squares the errors, so **a few outliers** with huge errors can dominate the loss and pull the model off course. Alternatives:
+
+| Loss | Behaviour | Use when |
+|---|---|---|
+| **MSE** | squares errors; punishes large errors heavily | errors are roughly bell-shaped, few outliers |
+| **MAE** (L1) | absolute errors; robust to outliers | many outliers; but slower convergence near the minimum |
+| **Huber** | MSE for small errors, MAE for large ones | the best of both — robust **and** smooth |
+
+The **Huber loss** with threshold δ:
+
+$$
+\text{Huber}(e) = \begin{cases}\tfrac{1}{2}e^2 & \text{if } |e| \le \delta\\ \delta\left(|e| - \tfrac{1}{2}\delta\right) & \text{if } |e| > \delta\end{cases}
+$$
+
+In plain words: errors smaller than δ are treated like MSE (smooth, precise); errors larger than δ grow only **linearly**, so outliers can't take over. In PyTorch: `nn.HuberLoss(delta=1.0)` (and the closely related `nn.SmoothL1Loss`).
+
+#### Example 1: Compare losses on an outlier
+
+Errors for four predictions are 1, −1, 2 and 20 (an outlier). Compute MSE (½e² form for comparison), MAE and Huber (δ = 1) contributions for the outlier, and say which loss it dominates most.
+
+**Solution**
+
+For e = 20: ½e² = **200**; |e| = **20**; Huber = 1 × (20 − 0.5) = **19.5**.
+
+For the other errors (1, 1, 2): ½e² = 0.5, 0.5, 2; Huber = 0.5, 0.5, 1.5.
+
+Under the squared loss the outlier contributes 200 of 203 (≈ 99%); under Huber it's 19.5 of 22 (≈ 89%) — still large but growing only linearly, so it pulls the model far less as errors grow.
+
+### 3.1.3 Worked Example
+
+A complete regression MLP on the California housing data (median house value, in $100,000s).
+
+```python
+import torch
+from torch import nn
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+X, y = fetch_california_housing(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+scaler = StandardScaler().fit(X_train)                    # fit scaling on training data only
+X_train, X_test = scaler.transform(X_train), scaler.transform(X_test)
+
+to_t = lambda a: torch.tensor(a, dtype=torch.float32)
+X_train, X_test = to_t(X_train), to_t(X_test)
+y_train, y_test = to_t(y_train).unsqueeze(1), to_t(y_test).unsqueeze(1)
+
+torch.manual_seed(42)
+model = nn.Sequential(nn.Linear(8, 50), nn.ReLU(),
+                      nn.Linear(50, 50), nn.ReLU(),
+                      nn.Linear(50, 1))                   # 1 output, no activation
+loss_fn = nn.MSELoss()
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+for epoch in range(100):
+    perm = torch.randperm(len(X_train))
+    for i in range(0, len(X_train), 64):                  # mini-batches of 64
+        idx = perm[i:i + 64]
+        opt.zero_grad()
+        loss = loss_fn(model(X_train[idx]), y_train[idx])
+        loss.backward()
+        opt.step()
+
+model.eval()
+with torch.no_grad():
+    rmse = torch.sqrt(loss_fn(model(X_test), y_test)).item()
+print(round(rmse, 3))     # typically around 0.5-0.55, i.e. about $50-55k, better than linear regression (~0.73)
+```
+
+(The exact RMSE varies with the random seed and number of epochs.)
+
+#### Example 2: Design the output
+
+A model must predict the **(x, y)** pixel coordinates of a car's centre in a 640 × 480 image. How many output neurons, what activation, and how would you scale the targets?
+
+**Solution**
+
+**2 output neurons** (x and y). Scale targets to [0, 1] by dividing by the image width and height, then either use **no activation** or a **sigmoid** to keep outputs in range. Convert predictions back by multiplying by 640 and 480.
+
+#### Example 3: Diagnose a training problem
+
+An MLP predicting house prices in raw dollars (values around 200,000–800,000) shows a loss of 10¹¹ that jumps around and never goes down. What's the likely problem?
+
+**Solution**
+
+The **target isn't scaled**: squared errors in the hundreds of thousands are astronomically large, producing huge gradients and unstable updates. Scale the target (e.g. divide by 100,000 or standardise it), make sure inputs are standardised, and possibly lower the learning rate.
+
+> 💡 **Common mistake:** putting a ReLU on the output of a regression network "out of habit". If the target can be negative (e.g. temperature changes), a ReLU output can never predict it.
+
+> ✅ **Check yourself:** Why use Huber loss instead of MAE if both are robust to outliers?
+>
+> *Answer:* MAE's gradient has the same size for every error, even tiny ones, so the model keeps bouncing around near the minimum. Huber behaves like MSE for small errors — smooth, with gradients that shrink near the minimum — while staying robust to large ones.
+
+> **Key takeaways**
+> - Regression MLP: **one output neuron per target**, usually **no output activation** (or softplus/sigmoid for constrained outputs).
+> - Train with **MSE**, or **Huber** if there are outliers; report RMSE/MAE.
+> - **Standardise inputs** and consider **scaling the target** for stable training.
+> - An MLP can learn non-linear relationships that linear regression misses.

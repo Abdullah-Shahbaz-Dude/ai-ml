@@ -56,6 +56,22 @@ export const ACADEMY_TRACKS = {
       { slug: "advanced-production-ml", label: "Advanced & Production ML" },
     ],
   },
+  "deep-learning": {
+    grade: "dl",
+    base: "/ai-ml/deep-learning",
+    label: "Deep Learning",
+    heroLine: "DEEP LEARNING • FROM NEURONS TO TRANSFORMERS.",
+    lessonBlurb: "Plain-language explanations, worked examples, and PyTorch code",
+    keywords: ["deep learning", "neural networks", "PyTorch"],
+    subjects: [
+      { slug: "neural-networks", label: "Neural Networks" },
+      { slug: "training-deep-networks", label: "Training Deep Networks" },
+      { slug: "computer-vision", label: "Computer Vision" },
+      { slug: "sequences-and-transformers", label: "Sequences & Transformers" },
+      { slug: "generative-deep-learning", label: "Generative Deep Learning" },
+      { slug: "reinforcement-and-frontier", label: "Reinforcement & Frontier" },
+    ],
+  },
 } satisfies Record<string, AcademyTrack>;
 
 export type AcademyTrackId = keyof typeof ACADEMY_TRACKS;

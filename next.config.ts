@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     "/academy/**": ["./content/academy/**/*"],
     "/ai-ml/math-for-ai/**": ["./content/academy/ai-ml/**/*"],
     "/ai-ml/machine-learning/**": ["./content/academy/ml/**/*"],
+    "/ai-ml/deep-learning/**": ["./content/academy/dl/**/*"],
   },
 
   async rewrites() {
@@ -110,6 +111,24 @@ const nextConfig: NextConfig = {
       {
         source: "/academy/ml/:path*",
         destination: "/ai-ml/machine-learning/:path*",
+        permanent: true,
+      },
+      // Old Deep Learning placeholder URLs -> academy-format tabs.
+      { source: "/ai-ml/deep-learning/transformers/attention-mechanism", destination: "/ai-ml/deep-learning/sequences-and-transformers/attention-and-transformers/4-1-attention-mechanisms", permanent: true },
+      { source: "/ai-ml/deep-learning/transformers", destination: "/ai-ml/deep-learning/sequences-and-transformers/attention-and-transformers/4-4-the-transformer-architecture", permanent: true },
+      { source: "/ai-ml/deep-learning/cnns", destination: "/ai-ml/deep-learning/computer-vision", permanent: true },
+      { source: "/ai-ml/deep-learning/training", destination: "/ai-ml/deep-learning/training-deep-networks", permanent: true },
+      { source: "/ai-ml/deep-learning/training-optimization", destination: "/ai-ml/deep-learning/training-deep-networks", permanent: true },
+      { source: "/ai-ml/deep-learning/training-optimization/:topic*", destination: "/ai-ml/deep-learning/training-deep-networks", permanent: true },
+      { source: "/ai-ml/deep-learning/modern-architectures", destination: "/ai-ml/deep-learning/reinforcement-and-frontier", permanent: true },
+      { source: "/ai-ml/deep-learning/modern-architectures/:topic*", destination: "/ai-ml/deep-learning/reinforcement-and-frontier", permanent: true },
+      { source: "/ai-ml/deep-learning/generative-models", destination: "/ai-ml/deep-learning/generative-deep-learning", permanent: true },
+      { source: "/ai-ml/deep-learning/generative-ai", destination: "/ai-ml/deep-learning/generative-deep-learning", permanent: true },
+      { source: "/ai-ml/deep-learning/generative-ai/:topic*", destination: "/ai-ml/deep-learning/generative-deep-learning", permanent: true },
+      { source: "/ai-ml/deep-learning/neural-networks/:topic", destination: "/ai-ml/deep-learning/neural-networks", permanent: true },
+      {
+        source: "/academy/dl/:path*",
+        destination: "/ai-ml/deep-learning/:path*",
         permanent: true,
       },
       {

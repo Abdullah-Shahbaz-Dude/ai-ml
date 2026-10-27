@@ -1,0 +1,131 @@
+---
+title: "3.2 Classification MLPs"
+description: "Set up a neural network for binary, multiclass and multilabel classification: the right output heads, softmax with cross-entropy, and turning scores into probabilities."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Classification MLPs"). Written in our own words.
+
+## Introduction
+
+Most famous deep-learning successes are **classification**: recognising objects in photos, detecting spam, diagnosing disease from scans, identifying spoken words. An MLP classifier is built just like a regression MLP — dense hidden layers with ReLU — but its **output layer** and **loss** are designed to produce **class probabilities**.
+
+Think of the output layer as a panel of judges, one per class, each holding up a score. The final step turns those scores into probabilities that say how confident the network is in each class.
+
+### 3.2.1 Binary, Multiclass & Multilabel Heads
+
+The part of the network that makes the final prediction is often called the **head**. It depends on the type of problem (ML track, Supervised Learning, Chapter 01):
+
+| Problem | Example | Output neurons | Activation | Loss (PyTorch) |
+|---|---|---|---|---|
+| **binary** | spam or not | **1** | sigmoid | `BCEWithLogitsLoss` |
+| **multiclass** (one of N) | which digit 0–9 | **N** | softmax | `CrossEntropyLoss` |
+| **multilabel** (any of N) | which objects appear in a photo | **N** | sigmoid on each | `BCEWithLogitsLoss` |
+
+In PyTorch, the network outputs raw scores called **logits** (no activation). The loss functions above apply sigmoid/softmax **internally**, in a numerically stable way. You only apply sigmoid/softmax yourself when you want to **read** probabilities.
+
+> 🎬 **Animation idea:** the same hidden layers feeding three different heads: a single neuron with a sigmoid gauge (binary), ten neurons with a softmax bar chart summing to 100% (multiclass), and ten independent sigmoid lights that can switch on together (multilabel).
+
+#### Example 1: Choose the head
+
+Pick the output layer for: (a) predicting whether a transaction is fraud; (b) classifying a news article into one of 12 sections; (c) predicting which of 8 symptoms a patient report mentions.
+
+**Solution**
+
+(a) **1 neuron**, sigmoid, binary cross-entropy. (b) **12 neurons**, softmax, cross-entropy. (c) **8 neurons**, sigmoid each, binary cross-entropy per symptom.
+
+### 3.2.2 Softmax & Cross-Entropy
+
+For **multiclass** problems, the softmax function turns the N logits into probabilities that are **positive** and **sum to 1**:
+
+$$
+p_k = \frac{e^{z_k}}{\sum_{j=1}^{N} e^{z_j}}
+$$
+
+The loss is the **cross-entropy**: minus the log of the probability given to the **true** class:
+
+$$
+\text{loss} = -\log p_{\text{true class}}
+$$
+
+- confident and correct (p = 0.99) → loss ≈ 0.01;
+- unsure (p = 0.5) → 0.69;
+- confidently wrong (p = 0.01) → 4.6.
+
+It strongly punishes confident mistakes, which pushes the network to be honest about uncertainty. (This is the same softmax regression from the ML track — now with hidden layers in front of it. The information-theory view is in Math for AI → Probability, topic 5.2.)
+
+For **binary** and **multilabel** problems, each output uses a sigmoid and the **binary cross-entropy** (log loss).
+
+#### Example 2: Softmax and cross-entropy by hand
+
+A 3-class network outputs logits [2, 0, −1]. Compute the probabilities and the loss if the true class is the first one. (e² ≈ 7.39, e⁰ = 1, e⁻¹ ≈ 0.37.)
+
+**Solution**
+
+Sum = 7.39 + 1 + 0.37 = 8.76.
+Probabilities: 7.39 / 8.76 ≈ **0.84**, 1 / 8.76 ≈ **0.11**, 0.37 / 8.76 ≈ **0.04**.
+Loss = −ln(0.84) ≈ **0.17**.
+
+### 3.2.3 Predicting Probabilities
+
+After training:
+
+- `logits = model(x)` gives raw scores;
+- `torch.softmax(logits, dim=1)` (multiclass) or `torch.sigmoid(logits)` (binary/multilabel) gives **probabilities**;
+- `logits.argmax(dim=1)` gives the **predicted class** (same as the argmax of the probabilities).
+
+Remember that a network's probabilities can be **overconfident**, especially for inputs unlike the training data. If the probabilities themselves matter (risk scores, deciding when to ask a human), check their **calibration** and consider calibration methods (e.g. temperature scaling) or uncertainty methods (Training Deep Networks, topic 3.2).
+
+A complete classifier on handwritten digits:
+
+```python
+import torch
+from torch import nn
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split
+
+X, y = load_digits(return_X_y=True)
+X = X / 16.0                                              # pixel values 0..16 -> 0..1
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0, stratify=y)
+X_tr, X_te = torch.tensor(X_tr, dtype=torch.float32), torch.tensor(X_te, dtype=torch.float32)
+y_tr, y_te = torch.tensor(y_tr), torch.tensor(y_te)       # integer class labels
+
+torch.manual_seed(0)
+model = nn.Sequential(nn.Linear(64, 128), nn.ReLU(),
+                      nn.Linear(128, 64), nn.ReLU(),
+                      nn.Linear(64, 10))                  # 10 logits, no softmax here
+loss_fn = nn.CrossEntropyLoss()                           # applies softmax internally
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+for epoch in range(50):
+    opt.zero_grad()
+    loss = loss_fn(model(X_tr), y_tr)                     # full-batch for this small dataset
+    loss.backward()
+    opt.step()
+
+model.eval()
+with torch.no_grad():
+    probs = torch.softmax(model(X_te), dim=1)
+    acc = (probs.argmax(dim=1) == y_te).float().mean().item()
+print(round(acc, 3), probs[0].round(decimals=2))         # accuracy, probabilities for one test digit
+```
+
+#### Example 3: Spot the bug
+
+A student adds `nn.Softmax(dim=1)` as the last layer of a model and also uses `nn.CrossEntropyLoss`. Training is slow and accuracy is poor. Why?
+
+**Solution**
+
+`CrossEntropyLoss` already applies (log-)softmax. Adding another softmax applies it **twice**: the outputs are squashed into a narrow range, gradients become tiny, and learning slows down. Remove the softmax layer and feed **logits** to the loss.
+
+> 💡 **Common mistake:** using `CrossEntropyLoss` for a multilabel problem. It assumes exactly one correct class (probabilities compete). For multilabel, use `BCEWithLogitsLoss` with a 0/1 target per label.
+
+> ✅ **Check yourself:** Why does cross-entropy punish a confident wrong prediction so much more than an unsure one?
+>
+> *Answer:* The loss is −log(probability of the true class). As that probability approaches 0, −log goes to infinity, so saying "1% chance" for the correct class costs far more than saying "50% chance".
+
+> **Key takeaways**
+> - **Binary:** 1 output + sigmoid + binary cross-entropy. **Multiclass:** N outputs + softmax + cross-entropy. **Multilabel:** N outputs + sigmoid each + binary cross-entropy.
+> - In PyTorch, output **logits** and let `BCEWithLogitsLoss` / `CrossEntropyLoss` apply the activation.
+> - **Cross-entropy** = −log(probability of the true class); it heavily punishes confident mistakes.
+> - Get probabilities with softmax/sigmoid on the logits, and check calibration when the probabilities matter.

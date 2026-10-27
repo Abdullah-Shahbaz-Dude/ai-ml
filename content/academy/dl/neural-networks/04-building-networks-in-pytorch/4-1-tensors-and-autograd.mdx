@@ -1,0 +1,138 @@
+---
+title: "4.1 Tensors & Autograd"
+description: "PyTorch's two foundations: tensors (multi-dimensional arrays that can live on a GPU) and autograd (automatic gradients for any computation)."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 12 ("Using TensorFlow like NumPy", "Computing Gradients Using Autodiff") — shown here with PyTorch. Written in our own words.
+
+## Introduction
+
+**PyTorch** is the most widely used deep-learning library in research and industry. Almost everything in it rests on two ideas:
+
+1. **Tensors** — multi-dimensional arrays of numbers, like NumPy arrays, but able to run on **GPUs**;
+2. **Autograd** — PyTorch watches every operation you do on tensors and can **automatically compute gradients**, which is exactly what training needs.
+
+If NumPy is a calculator, PyTorch is a calculator that can also tell you, for every number you typed in, **how much it affected the final answer**.
+
+### 4.1.1 Tensors vs NumPy Arrays
+
+A **tensor** is an n-dimensional grid of numbers:
+
+| Rank | Name | Example | Shape |
+|---|---|---|---|
+| 0 | scalar | a loss value | `()` |
+| 1 | vector | one example's features | `(8,)` |
+| 2 | matrix | a batch of examples | `(32, 8)` |
+| 3 | 3-D tensor | a batch of sequences | `(32, 50, 128)` = batch, time steps, features |
+| 4 | 4-D tensor | a batch of colour images | `(32, 3, 224, 224)` = batch, channels, height, width |
+
+Tensors behave much like NumPy arrays — indexing, slicing, broadcasting, maths functions — with a few differences:
+
+- each tensor has a **dtype** (`torch.float32` is the default for model maths) and a **device** (`cpu` or `cuda`);
+- moving between NumPy and PyTorch is easy: `torch.from_numpy(a)` and `t.numpy()` (for CPU tensors);
+- the **`@`** operator does matrix multiplication; `*` is element-wise.
+
+```python
+import torch
+import numpy as np
+
+t = torch.tensor([[1., 2., 3.], [4., 5., 6.]])
+print(t.shape, t.dtype, t.device)          # torch.Size([2, 3]) torch.float32 cpu
+print(t[:, 1])                              # second column: tensor([2., 5.])
+print(t @ t.T)                              # matrix product: shape (2, 2)
+print(t * 10)                               # element-wise: every value times 10
+
+a = np.arange(6).reshape(2, 3)
+print(torch.from_numpy(a).float() + t)     # NumPy -> tensor (shares memory), then add
+
+if torch.cuda.is_available():
+    print((t.to("cuda") * 2).device)        # the same maths, on the GPU
+```
+
+> 🎬 **Animation idea:** a stack of shapes growing in rank — a dot (scalar), a row of dots (vector), a grid (matrix), a cube (3-D tensor), a row of cubes (a batch of images) — each labelled with its shape.
+
+#### Example 1: Read a shape
+
+A batch of 16 RGB images, each 64 × 64 pixels, is stored in PyTorch's usual layout. What is its shape, and how many numbers does it hold?
+
+**Solution**
+
+Shape **(16, 3, 64, 64)** — batch, channels, height, width. Numbers: 16 × 3 × 64 × 64 = **196,608**.
+
+### 4.1.2 Automatic Differentiation
+
+To train a network we need the **gradient** of the loss with respect to every parameter (topic 2.3). Computing these by hand is impossible for real networks.
+
+**Autograd** does it automatically:
+
+1. mark the tensors you want gradients for with `requires_grad=True` (model parameters are marked automatically);
+2. do any computation — PyTorch silently records it in a **computation graph**;
+3. call `.backward()` on the final scalar (usually the loss);
+4. read each tensor's gradient from its `.grad` attribute.
+
+This is **reverse-mode autodiff**: one backward pass computes the gradients for **all** inputs at once, which is ideal when there are millions of parameters and one loss.
+
+The graph is built **dynamically**, as the code runs. So you can use ordinary Python — `if` statements, loops — inside a model, and autograd still works. This "define-by-run" style is a big reason researchers like PyTorch.
+
+#### Example 2: A gradient by hand and by autograd
+
+For f(w) = (3w + 1)², compute the derivative at w = 2 by hand.
+
+**Solution**
+
+Chain rule: f′(w) = 2(3w + 1) × 3 = 6(3w + 1). At w = 2: 6 × 7 = **42**. Autograd gives the same (see code below).
+
+### 4.1.3 Gradients & `requires_grad`
+
+Things to know when working with gradients:
+
+- **`.backward()` accumulates.** Gradients are **added** to `.grad`, not replaced. In a training loop, reset them each step (`optimizer.zero_grad()`).
+- **Only scalars** can call `.backward()` directly — the loss is usually averaged into one number.
+- **`torch.no_grad()`** turns off tracking — use it for inference and for manual weight updates. It saves memory and time.
+- **`.detach()`** returns a tensor cut off from the graph — useful when you want a value without its history (e.g. for logging or plotting).
+- Tensors from operations on tracked tensors are tracked too; `requires_grad` propagates.
+
+```python
+import torch
+
+w = torch.tensor(2.0, requires_grad=True)
+f = (3 * w + 1) ** 2
+f.backward()
+print(w.grad)                      # tensor(42.)
+
+f = (3 * w + 1) ** 2               # compute again without resetting ...
+f.backward()
+print(w.grad)                      # tensor(84.)  -- gradients accumulated!
+w.grad.zero_()                     # reset
+
+x = torch.randn(5, 3)
+W = torch.randn(3, 2, requires_grad=True)
+loss = (x @ W).pow(2).mean()       # any computation
+loss.backward()
+print(W.grad.shape)                # torch.Size([3, 2]) -- one gradient per weight
+
+with torch.no_grad():              # inference: no graph, less memory
+    preds = x @ W
+print(preds.requires_grad)         # False
+```
+
+#### Example 3: Spot the bug
+
+A training loop calls `loss.backward()` and `optimizer.step()` each iteration but never resets gradients. What goes wrong?
+
+**Solution**
+
+Each step's gradients are **added** to all the previous ones, so the updates become larger and larger and point in a mix of old directions. Training becomes erratic or diverges. Call `optimizer.zero_grad()` (before `backward()`) every iteration.
+
+> 💡 **Common mistake:** doing evaluation without `torch.no_grad()`. It still works, but PyTorch builds a graph for every prediction, wasting memory — on big models this can cause out-of-memory errors.
+
+> ✅ **Check yourself:** Why is reverse-mode autodiff the right choice for training neural networks?
+>
+> *Answer:* Training has **one** output (the loss) and **millions** of inputs (parameters). Reverse mode computes the gradient with respect to all inputs in a single backward pass; forward mode would need one pass per parameter.
+
+> **Key takeaways**
+> - **Tensors** are n-dimensional arrays with a dtype and a device (CPU/GPU); they work much like NumPy arrays.
+> - **Autograd** records operations and computes all gradients with `.backward()` (reverse-mode autodiff).
+> - Gradients **accumulate** — reset them each step; use `torch.no_grad()` for inference and manual updates; `.detach()` cuts a tensor from the graph.
+> - Because the graph is built as code runs, ordinary Python control flow works inside models.

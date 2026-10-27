@@ -1,0 +1,134 @@
+---
+title: "2.1 Layers, Weights & the Forward Pass"
+description: "The structure of a multilayer perceptron, why a dense layer is just a matrix multiplication, and how data flows forward through the network."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("The Multilayer Perceptron and Backpropagation"). Written in our own words.
+
+## Introduction
+
+In the last chapter we saw that a single neuron can only draw straight lines, and that adding a **hidden layer** solves problems like XOR. A **multilayer perceptron (MLP)** is exactly that: layers of neurons stacked one after another. It's the classic "plain" neural network, and every other architecture — CNNs, RNNs, Transformers — contains MLP-style layers inside it.
+
+Think of a factory assembly line. Raw materials (the inputs) enter at one end. Each station (layer) transforms what it receives a little and passes it on. At the end, a finished product (the prediction) comes out. Each station's machinery has settings (weights) that training will tune.
+
+### 2.1.1 Input, Hidden & Output Layers
+
+An MLP has three kinds of layers:
+
+| Layer | What it does |
+|---|---|
+| **input layer** | just holds the features — one value per feature (no computation) |
+| **hidden layers** | one or more layers of neurons that transform the data step by step |
+| **output layer** | produces the final prediction (one neuron per output value) |
+
+In a standard MLP, every neuron in a layer is connected to **every** neuron in the previous layer — these are **fully connected** or **dense** layers. Signals flow in one direction only, from input to output, so it's also called a **feedforward neural network (FNN)**.
+
+A network with **many** hidden layers is a **deep neural network (DNN)**. There's no exact cut-off; people say "deep" once there are several hidden layers.
+
+```
+ input layer      hidden layer 1     hidden layer 2     output layer
+   x₁ ──┐          ○ ──┐              ○ ──┐
+   x₂ ──┼── all ──► ○ ──┼── all ──────► ○ ──┼── all ──► ŷ
+   x₃ ──┘   to all  ○ ──┘   to all      ○ ──┘   to all
+              (each arrow has its own weight)
+```
+
+### 2.1.2 Dense Layers as Matrix Multiplication
+
+Computing a dense layer neuron by neuron would be slow. Instead, a whole layer is computed at once with **one matrix multiplication**:
+
+$$
+\mathbf{h} = \phi\left(\mathbf{X}\mathbf{W} + \mathbf{b}\right)
+$$
+
+What each part means:
+
+- $\mathbf{X}$ — the **inputs**: one row per example, one column per feature (a batch of examples);
+- $\mathbf{W}$ — the **weight matrix**: one row per input, **one column per neuron**;
+- $\mathbf{b}$ — the **bias vector**: one bias per neuron (added to every row);
+- $\phi$ — the **activation function**, applied to every value (topic 2.2);
+- $\mathbf{h}$ — the layer's **outputs**: one row per example, one column per neuron.
+
+**Shape check:** a batch of 32 examples with 4 features is $32 \times 4$. A layer with 5 neurons has $\mathbf{W}$ of shape $4 \times 5$ and $\mathbf{b}$ of length 5. The output is $32 \times 5$ — 5 new features per example.
+
+**Counting parameters:** a dense layer with $n_{\text{in}}$ inputs and $n_{\text{out}}$ neurons has $n_{\text{in}} \times n_{\text{out}}$ weights plus $n_{\text{out}}$ biases.
+
+This is why GPUs matter so much: they're extremely good at matrix multiplication.
+
+> 🎬 **Animation idea:** a batch of 3 input rows multiplies a 4×5 weight grid; each output cell lights up as a row of inputs combines with a column of weights, then the bias is added and the activation function "bends" each number.
+
+#### Example 1: Count parameters
+
+An MLP has 784 inputs (a 28×28 image), a hidden layer of 300 neurons, a hidden layer of 100 neurons and an output layer of 10 neurons. How many parameters does it have?
+
+**Solution**
+
+- Layer 1: 784 × 300 + 300 = 235,500
+- Layer 2: 300 × 100 + 100 = 30,100
+- Output: 100 × 10 + 10 = 1,010
+
+Total = **266,610** parameters — all learned during training.
+
+### 2.1.3 Forward Pass Step by Step
+
+Making a prediction is called the **forward pass**: feed the inputs in and compute each layer in turn.
+
+$$
+\mathbf{h}^{(1)} = \phi(\mathbf{X}\mathbf{W}^{(1)} + \mathbf{b}^{(1)}),\quad
+\mathbf{h}^{(2)} = \phi(\mathbf{h}^{(1)}\mathbf{W}^{(2)} + \mathbf{b}^{(2)}),\quad\dots,\quad
+\hat{\mathbf{y}} = \mathbf{h}^{(L-1)}\mathbf{W}^{(L)} + \mathbf{b}^{(L)}\;(\text{plus an output activation})
+$$
+
+Each hidden layer creates **new features** from the previous layer's features. Early layers tend to learn simple patterns; later layers combine them into more abstract ones.
+
+#### Example 2: A forward pass by hand
+
+A tiny network: 2 inputs → 2 hidden neurons (ReLU: $\max(0, z)$) → 1 output (no activation).
+Hidden weights $\mathbf{W}^{(1)} = \begin{bmatrix}1 & -1\\ 2 & 1\end{bmatrix}$ (rows = inputs, columns = neurons), biases $\mathbf{b}^{(1)} = [0, 1]$.
+Output weights $\mathbf{w}^{(2)} = [0.5, 2]$, bias $b^{(2)} = -1$.
+Compute the output for $\mathbf{x} = [1, 2]$.
+
+**Solution**
+
+Hidden pre-activations: neuron 1 = 1·1 + 2·2 + 0 = **5**; neuron 2 = 1·(−1) + 2·1 + 1 = **2**.
+ReLU: [5, 2] (both positive, unchanged).
+Output: 0.5·5 + 2·2 − 1 = 2.5 + 4 − 1 = **5.5**.
+
+#### Example 3: Why activations matter
+
+What would the network in Example 2 compute if it had **no** activation function in the hidden layer?
+
+**Solution**
+
+Then output = (xW⁽¹⁾ + b⁽¹⁾)w⁽²⁾ + b⁽²⁾ = x(W⁽¹⁾w⁽²⁾) + (b⁽¹⁾w⁽²⁾ + b⁽²⁾) — just **one linear function** of x. Stacking linear layers without activations gives nothing more than a single linear layer, so it couldn't solve XOR. That's why every hidden layer needs a **non-linear activation** (next topic).
+
+```python
+import torch
+from torch import nn
+
+model = nn.Sequential(
+    nn.Linear(784, 300), nn.ReLU(),        # hidden layer 1
+    nn.Linear(300, 100), nn.ReLU(),        # hidden layer 2
+    nn.Linear(100, 10),                    # output layer (10 classes)
+)
+print(sum(p.numel() for p in model.parameters()))   # 266610, as computed above
+
+X = torch.randn(32, 784)                   # a batch of 32 fake images
+logits = model(X)                          # the forward pass
+print(logits.shape)                        # torch.Size([32, 10])
+```
+
+(Note: PyTorch's `nn.Linear` stores its weight matrix transposed — shape `(out, in)` — and computes `X @ W.T + b`. The maths is the same.)
+
+> 💡 **Common mistake:** shape errors. Most bugs in neural-network code are mismatched shapes. Write down the shape of each tensor as data flows through the network — e.g. (batch, 784) → (batch, 300) → (batch, 100) → (batch, 10).
+
+> ✅ **Check yourself:** Why is a dense layer computed as a matrix multiplication rather than neuron by neuron?
+>
+> *Answer:* It's the same maths, but one matrix multiplication processes **all neurons and all examples in the batch at once**, which hardware (especially GPUs) does extremely fast.
+
+> **Key takeaways**
+> - An **MLP** = input layer + one or more **dense hidden layers** + output layer; signals flow forward only.
+> - A dense layer computes $\phi(\mathbf{X}\mathbf{W} + \mathbf{b})$; parameters = inputs × neurons + neurons.
+> - The **forward pass** applies the layers in order; each layer builds new, more abstract features.
+> - Without non-linear activations, stacked layers collapse into one linear function.

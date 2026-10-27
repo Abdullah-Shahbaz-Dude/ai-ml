@@ -873,7 +873,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Build an automatic differentiation engine from scratch: record forward execution tapes and backpropagate adjoints.",
         keySkills: ["Computational Tape DAG", "Vector-Jacobian Products", "Adjoint Gradients", "Topological Sort"],
-        lessonHref: "/ai-ml/deep-learning/training-optimization",
+        lessonHref: "/ai-ml/deep-learning/training-deep-networks",
         hasVideo: false,
       },
       {
@@ -885,7 +885,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Implement spatial sliding filters, stride/dilation mathematics, batch normalization, and residual identity skips.",
         keySkills: ["2D Convolutions", "Effective Receptive Field", "Batch Normalization", "Residual Connections"],
-        lessonHref: "/ai-ml/deep-learning/modern-architectures",
+        lessonHref: "/ai-ml/deep-learning/reinforcement-and-frontier",
         labSlug: "convolution-studio",
         labTitle: "2D Convolution Kernel Filtering",
         hasVideo: false,
@@ -899,7 +899,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Deconstruct Query, Key, and Value linear projections, sqrt(d_k) scaling factors, and multi-head parallel heads.",
         keySkills: ["Q, K, V Projections", "Scaled Dot-Product Formula", "Multi-Head Attention", "Attention Heatmaps"],
-        lessonHref: "/ai-ml/deep-learning/transformers/attention-mechanism",
+        lessonHref: "/ai-ml/deep-learning/sequences-and-transformers/attention-and-transformers/4-1-attention-mechanisms",
         labSlug: "attention-studio",
         labTitle: "Self-Attention QKV & Heatmaps",
         hasVideo: false,
@@ -913,7 +913,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Assemble the complete modern Transformer block: causal triangular masking, LayerNorm/RMSNorm, SwiGLU feed-forward networks, and RoPE positional embeddings.",
         keySkills: ["Causal Attention Masking", "RMSNorm / LayerNorm", "SwiGLU MLP", "Rotary Position Embeddings (RoPE)"],
-        lessonHref: "/ai-ml/deep-learning/transformers",
+        lessonHref: "/ai-ml/deep-learning/sequences-and-transformers/attention-and-transformers/4-4-the-transformer-architecture",
         hasVideo: false,
       },
     ],

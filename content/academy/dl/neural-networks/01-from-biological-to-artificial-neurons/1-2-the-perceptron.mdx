@@ -1,0 +1,144 @@
+---
+title: "1.2 The Perceptron"
+description: "The simplest neural network: the threshold logic unit, how the perceptron learns from its mistakes, and what it can't learn."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("The Perceptron"). Written in our own words.
+
+## Introduction
+
+The **perceptron**, invented by Frank Rosenblatt in 1957, is the grandfather of all neural networks. It's one of the simplest models you can imagine — and studying it shows, in miniature, how neural networks make predictions and how they learn from mistakes.
+
+Picture a strict bouncer at a club deciding whether to let someone in. They consider a few things — age, dress code, guest list — give each a different importance, add them up, and let the person in only if the total passes a certain bar. That's a perceptron.
+
+### 1.2.1 The Threshold Logic Unit
+
+The building block of a perceptron is the **threshold logic unit (TLU)**:
+
+1. It receives **inputs** $x_1, x_2, \dots, x_n$ (numbers — the features).
+2. Each input has a **weight** $w_1, \dots, w_n$ saying how important it is.
+3. It computes a **weighted sum** plus a **bias** $b$:
+
+$$
+z = w_1x_1 + w_2x_2 + \dots + w_nx_n + b = \mathbf{w}^\top\mathbf{x} + b
+$$
+
+4. It applies a **step function** to decide the output:
+
+$$
+h(z) = \begin{cases} 1 & \text{if } z \ge 0 \\ 0 & \text{if } z < 0 \end{cases}
+$$
+
+In plain words: **add up the weighted evidence; if it reaches the bar, say "yes" (1), otherwise "no" (0).** The bias shifts the bar: a large positive bias makes "yes" easier; a negative bias makes it harder.
+
+That's exactly a **linear classifier**, like logistic regression without probabilities (ML track, Supervised Learning). Its decision boundary is a **straight line** (or flat plane): $\mathbf{w}^\top\mathbf{x} + b = 0$.
+
+A **perceptron** is a layer of one or more TLUs, each connected to **all** the inputs — a **fully connected** (or **dense**) layer. With several TLUs it can make several yes/no decisions at once (e.g. multilabel classification).
+
+> 🎬 **Animation idea:** a 2-D scatter of two classes with a straight boundary line drawn from the TLU's weights. Sliders for w₁, w₂ and b rotate and shift the line, and points switch colour as they cross it.
+
+#### Example 1: Compute a TLU output
+
+A TLU has weights w = [0.6, −0.4] and bias b = −0.1. What does it output for x = [1, 1] and for x = [0, 1]?
+
+**Solution**
+
+x = [1, 1]: z = 0.6 − 0.4 − 0.1 = **0.1** ≥ 0 → output **1**.
+x = [0, 1]: z = 0 − 0.4 − 0.1 = **−0.5** < 0 → output **0**.
+
+### 1.2.2 Perceptron Learning Rule
+
+How does a perceptron find good weights? It **learns from its mistakes**, one example at a time:
+
+1. Start with weights at zero (or small random values).
+2. Take a training example and make a prediction $\hat{y}$.
+3. Compare with the true label $y$:
+   - **correct** → change nothing;
+   - **wrong** → nudge each weight in the direction that would have made the prediction more correct.
+4. Repeat over the training set, many times.
+
+The update rule:
+
+$$
+w_i \leftarrow w_i + \eta\,(y - \hat{y})\,x_i \qquad b \leftarrow b + \eta\,(y - \hat{y})
+$$
+
+In plain words:
+
+- $\eta$ ("eta") is the **learning rate** — how big each nudge is;
+- $(y - \hat{y})$ is the **error**: +1 if it should have said 1 but said 0; −1 if the opposite; 0 if correct;
+- multiplying by $x_i$ means **only the inputs that were active get changed**, in proportion to how active they were.
+
+If it wrongly said "no", the weights of the active inputs go **up**; if it wrongly said "yes", they go **down**. It's very close to Hebb's rule from neuroscience — "cells that fire together, wire together" — but driven by errors.
+
+**Perceptron convergence theorem:** if the two classes **can** be separated by a straight line, this procedure is guaranteed to find a line that separates them perfectly (in a finite number of steps).
+
+#### Example 2: One learning step
+
+A perceptron with weights w = [0.2, −0.3], bias b = 0 and learning rate η = 0.5 sees x = [1, 2] with true label y = 1. Make the prediction and update the weights.
+
+**Solution**
+
+z = 0.2(1) − 0.3(2) + 0 = −0.4 → prediction ŷ = 0. Error y − ŷ = **1**.
+
+Update:
+- w₁ = 0.2 + 0.5 × 1 × 1 = **0.7**
+- w₂ = −0.3 + 0.5 × 1 × 2 = **0.7**
+- b = 0 + 0.5 × 1 = **0.5**
+
+Now z = 0.7 + 1.4 + 0.5 = 2.6 ≥ 0 → it would correctly say 1.
+
+### 1.2.3 Limits of a Single Perceptron
+
+The perceptron has serious weaknesses:
+
+- **Only straight boundaries.** A single layer of TLUs can only separate classes with a straight line or flat plane. If the classes aren't **linearly separable**, it can never get them all right — and the learning rule never settles.
+- **No probabilities.** It outputs a hard 0 or 1, unlike logistic regression, so you can't tell confident predictions from borderline ones.
+- **Unstable on noisy data.** With overlapping classes, it keeps flip-flopping.
+
+The most famous failure is the **XOR** problem (next topic): a tiny dataset with four points that no straight line can separate. When Minsky and Papert highlighted this in 1969, interest in neural networks collapsed for years.
+
+The fix turned out to be **stacking** perceptrons into layers — the **multilayer perceptron** (Chapter 02). That's why, in practice, people use logistic regression for single-layer problems and MLPs for anything harder.
+
+#### Example 3: Separable or not?
+
+Can a single perceptron perfectly classify these 2-D points? (a) Class 1: (2, 2), (3, 3); class 0: (0, 0), (1, 0). (b) Class 1: (0, 0), (2, 2); class 0: (0, 2), (2, 0).
+
+**Solution**
+
+(a) **Yes** — a line such as x₁ + x₂ = 3 separates them (class 1 is above it, class 0 below).
+(b) **No** — class 1 sits on one diagonal and class 0 on the other (a checkerboard pattern). No single straight line can put both class-1 points on one side and both class-0 points on the other. This is the XOR pattern.
+
+```python
+import torch
+
+X = torch.tensor([[2., 2.], [3., 3.], [0., 0.], [1., 0.]])
+y = torch.tensor([1., 1., 0., 0.])
+w, b, eta = torch.zeros(2), torch.tensor(0.), 0.5
+
+for epoch in range(10):                          # the perceptron learning rule, by hand
+    errors = 0
+    for xi, yi in zip(X, y):
+        y_hat = (w @ xi + b >= 0).float()
+        update = eta * (yi - y_hat)
+        w, b = w + update * xi, b + update
+        errors += int(update != 0)
+    if errors == 0:
+        break                                    # converged: every point classified correctly
+print(epoch, w, b)
+```
+
+(scikit-learn also has a ready-made `Perceptron` class for the same algorithm.)
+
+> 💡 **Common mistake:** using a perceptron's hard 0/1 output where a probability matters. If you need confidence scores or a smooth loss to optimise, use a sigmoid output (logistic regression) instead of a step function — exactly what modern networks do.
+
+> ✅ **Check yourself:** Why does the update multiply the error by the input value $x_i$?
+>
+> *Answer:* So that weights are only changed for inputs that **actually contributed** to the decision. An input that was 0 played no part in the mistake, so its weight shouldn't change.
+
+> **Key takeaways**
+> - A **threshold logic unit** computes a weighted sum plus bias and outputs 1 if it's ≥ 0 — a linear classifier.
+> - A **perceptron** is a layer of TLUs fully connected to the inputs.
+> - It learns by nudging weights after each mistake: $w_i \leftarrow w_i + \eta(y - \hat{y})x_i$; it converges if the classes are linearly separable.
+> - It can only draw **straight boundaries**, gives no probabilities, and fails on problems like XOR — solved by stacking layers.

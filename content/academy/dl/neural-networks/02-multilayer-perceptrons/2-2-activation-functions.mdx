@@ -1,0 +1,138 @@
+---
+title: "2.2 Activation Functions"
+description: "Why neural networks need non-linear activation functions, how sigmoid, tanh and ReLU behave, and how to choose the right output activation."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("The Multilayer Perceptron and Backpropagation") and Ch. 11 ("Better Activation Functions"). Written in our own words.
+
+## Introduction
+
+After each neuron computes its weighted sum, it passes the result through an **activation function**. This small step is what gives neural networks their power. Without it, a network of any depth would be no more capable than a single straight line.
+
+Think of activation functions as the **bends in a pipe cleaner**. A straight pipe cleaner can only make a straight line. Add bends, and you can shape it into anything — a star, a letter, a spiral. Each activation adds a "bend", and many bends together can form any shape.
+
+### 2.2.1 Why Non-Linearity
+
+A linear function of a linear function is still linear:
+
+$$
+\mathbf{W}_2(\mathbf{W}_1\mathbf{x} + \mathbf{b}_1) + \mathbf{b}_2 = (\mathbf{W}_2\mathbf{W}_1)\mathbf{x} + (\mathbf{W}_2\mathbf{b}_1 + \mathbf{b}_2)
+$$
+
+So 100 stacked linear layers collapse into **one** linear layer. To model curved, complex relationships, each hidden layer must apply a **non-linear** function to its outputs. With non-linear activations and enough neurons, an MLP can approximate essentially any continuous function (topic 2.4).
+
+Activation functions also need to be **differentiable** (or nearly so), so gradients can flow through them during backpropagation. That's why modern networks don't use the perceptron's step function: its slope is 0 everywhere (and undefined at 0), so gradient descent can't learn anything from it.
+
+### 2.2.2 Sigmoid & Tanh
+
+**Sigmoid (logistic):**
+
+$$
+\sigma(z) = \frac{1}{1 + e^{-z}}
+$$
+
+- squashes any number into **(0, 1)**;
+- smooth S-shape, easy derivative: $\sigma'(z) = \sigma(z)(1 - \sigma(z))$, at most 0.25;
+- problem in hidden layers: for large |z| the curve is **flat**, so gradients nearly vanish ("saturation"), and its outputs are always positive (not centred on 0), which slows learning.
+
+**Hyperbolic tangent (tanh):**
+
+$$
+\tanh(z) = \frac{e^{z} - e^{-z}}{e^{z} + e^{-z}}
+$$
+
+- squashes into **(−1, 1)** and is centred on 0, which usually helps training compared with sigmoid;
+- still saturates for large |z|.
+
+Both were the standard choices until around 2010; today they're mostly used in **output layers** (sigmoid) or inside special units (tanh in LSTMs).
+
+> 🎬 **Animation idea:** the sigmoid, tanh and ReLU curves drawn side by side, with their slopes (derivatives) shown underneath. A slider moves an input z; for large |z| the sigmoid's and tanh's slope shrink to nearly zero, while ReLU's slope stays at 1 for positive inputs.
+
+#### Example 1: Evaluate activations
+
+Compute sigmoid, tanh and ReLU at z = 0 and z = 2 (σ(2) ≈ 0.881, tanh(2) ≈ 0.964).
+
+**Solution**
+
+z = 0: σ = **0.5**, tanh = **0**, ReLU = **0**.
+z = 2: σ ≈ **0.881**, tanh ≈ **0.964**, ReLU = **2**.
+
+### 2.2.3 ReLU and Friends
+
+**ReLU (Rectified Linear Unit):**
+
+$$
+\text{ReLU}(z) = \max(0, z)
+$$
+
+- 0 for negative inputs, the input itself for positive inputs;
+- **very fast** to compute;
+- **doesn't saturate** for positive values (slope = 1), so gradients flow well through deep networks;
+- the default choice for hidden layers in most networks since the early 2010s.
+
+Its weakness: a neuron whose input is always negative outputs 0 and gets **zero gradient** — it can "die" and stop learning (**dying ReLUs**). Variants fix this (Training Deep Networks, topic 1.3):
+
+| Activation | Formula (simplified) | Notes |
+|---|---|---|
+| **Leaky ReLU** | z if z > 0, else 0.01·z | small slope for negatives — no dead neurons |
+| **ELU** | z if z > 0, else α(eᶻ − 1) | smooth, outputs close to zero-mean |
+| **GELU** | z · Φ(z) (Φ = Gaussian CDF) | smooth; standard in Transformers (BERT, GPT) |
+| **SiLU / Swish** | z · σ(z) | smooth; used in many modern CNNs and LLMs |
+
+#### Example 2: Dead ReLU
+
+A ReLU neuron's weighted sum is negative for every training example. What are its output and its gradient, and why is that a problem?
+
+**Solution**
+
+Output is **0** for every example and the gradient through it is **0**, so its incoming weights never get updated — the neuron is "dead" and contributes nothing. A Leaky ReLU, a lower learning rate or better initialisation can prevent this.
+
+### 2.2.4 Choosing an Output Activation
+
+Hidden layers use ReLU-family activations, but the **output layer's** activation depends on what you're predicting:
+
+| Task | Output neurons | Output activation | Typical loss |
+|---|---|---|---|
+| regression (any real number) | 1 per target | **none** | MSE / Huber |
+| regression (positive only) | 1 per target | ReLU or **softplus** | MSE |
+| regression (bounded range) | 1 per target | sigmoid / tanh (then rescale) | MSE |
+| binary classification | 1 | **sigmoid** | binary cross-entropy |
+| multilabel classification | 1 per label | **sigmoid** each | binary cross-entropy |
+| multiclass classification | 1 per class | **softmax** | cross-entropy |
+
+In PyTorch, you usually **don't** put sigmoid/softmax in the model for classification: the losses `nn.BCEWithLogitsLoss` and `nn.CrossEntropyLoss` apply them internally, in a numerically safer way. The model outputs raw scores (**logits**).
+
+#### Example 3: Pick the output layer
+
+Choose the output layer for: (a) predicting tomorrow's temperature; (b) predicting which of 5 crops a field contains; (c) tagging a photo with any of 20 possible labels.
+
+**Solution**
+
+(a) 1 neuron, **no activation** (MSE). (b) 5 neurons, **softmax** (cross-entropy). (c) 20 neurons, **sigmoid** each (binary cross-entropy per label).
+
+```python
+import torch
+from torch import nn
+
+z = torch.linspace(-4, 4, 9)
+for name, act in [("sigmoid", nn.Sigmoid()), ("tanh", nn.Tanh()), ("relu", nn.ReLU()),
+                  ("leaky", nn.LeakyReLU(0.01)), ("gelu", nn.GELU())]:
+    print(f"{name:8s}", act(z).round(decimals=2).tolist())
+
+z = torch.tensor([3.0, -3.0], requires_grad=True)
+torch.sigmoid(z).sum().backward()
+print(z.grad)            # tiny gradients (~0.045) where the sigmoid is saturated
+```
+
+> 💡 **Rule of thumb:** use **ReLU** (or GELU/SiLU in Transformers and modern CNNs) in hidden layers, and choose the output activation from the table above.
+
+> ✅ **Check yourself:** Why did ReLU help deep networks train better than sigmoid?
+>
+> *Answer:* Sigmoid's slope is at most 0.25 and nearly 0 for large inputs, so gradients shrink layer after layer (vanishing gradients). ReLU's slope is exactly 1 for positive inputs, so gradients pass through many layers without shrinking.
+
+> **Key takeaways**
+> - Activations add **non-linearity**; without them, stacked layers collapse into one linear layer.
+> - **Sigmoid** (0–1) and **tanh** (−1–1) saturate, causing vanishing gradients in deep hidden layers.
+> - **ReLU** is the default for hidden layers; variants (Leaky ReLU, ELU, GELU, SiLU) avoid dead neurons or add smoothness.
+> - Pick the **output activation** from the task: none (regression), sigmoid (binary/multilabel), softmax (multiclass).
