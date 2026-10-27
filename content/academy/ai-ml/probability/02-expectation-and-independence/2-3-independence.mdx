@@ -1,0 +1,109 @@
+---
+title: "2.3 Independence"
+description: "Statistical independence, conditional independence, and the i.i.d. assumption behind most of machine learning."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.4.5.
+
+## Introduction
+
+Two variables are **independent** if knowing one tells you nothing about the other. Independence makes joint distributions factorise into simple pieces, which is what makes most ML models computable. The assumption that training examples are **independent and identically distributed (i.i.d.)** underlies almost every learning algorithm and every train/test split.
+
+### 2.3.1 Statistical Independence
+
+$X$ and $Y$ are **independent**, written $X \perp\!\!\!\perp Y$, if
+
+$$
+p(x, y) = p(x)\,p(y) \quad\text{for all } x, y
+$$
+
+Equivalently $p(x \mid y) = p(x)$: conditioning on $Y$ doesn't change $X$.
+
+Consequences:
+
+- $\mathbb{E}[XY] = \mathbb{E}[X]\,\mathbb{E}[Y]$, so $\operatorname{Cov}[X, Y] = 0$;
+- $\mathbb{V}[X + Y] = \mathbb{V}[X] + \mathbb{V}[Y]$.
+
+(The reverse fails: zero covariance does not imply independence.)
+
+#### Example 1: Test independence
+
+Is weather independent of carrying an umbrella in this table?
+
+| | yes | no |
+|---|---|---|
+| sun | 0.05 | 0.55 |
+| rain | 0.30 | 0.10 |
+
+**Solution**
+
+$P(\text{rain}) = 0.40$ and $P(\text{yes}) = 0.35$, so independence would require $P(\text{rain}, \text{yes}) = 0.40\cdot0.35 = 0.14$. The table says $0.30 \ne 0.14$ — **not independent** (as expected).
+
+### 2.3.2 Conditional Independence
+
+$X$ and $Y$ are **conditionally independent given $Z$**, written $X \perp\!\!\!\perp Y \mid Z$, if
+
+$$
+p(x, y \mid z) = p(x \mid z)\,p(y \mid z) \quad\text{for all } z
+$$
+
+Once you know $Z$, learning $Y$ adds nothing about $X$.
+
+Classic example: a child's **shoe size** and **reading ability** are strongly correlated across children — but given **age**, they are (roughly) independent. Age explains both.
+
+Conditional and plain independence are different: variables can be dependent but conditionally independent (shoe size and reading), or independent but conditionally dependent (two independent causes of the same effect become dependent once you observe the effect — "explaining away").
+
+**In ML:**
+
+- **Naive Bayes** assumes features are conditionally independent given the class: $p(\mathbf{x} \mid y) = \prod_i p(x_i \mid y)$. This makes it extremely fast, and it often works well even when the assumption is false.
+- **Graphical models** (Bayesian networks, HMMs) are diagrams of conditional independences.
+
+#### Example 2: Naive Bayes factorisation
+
+A spam filter uses two binary features: contains "free" ($F$) and contains a link ($L$). Given spam: $P(F \mid S) = 0.6$, $P(L \mid S) = 0.7$. Under the Naive Bayes assumption, what is $P(F, L \mid S)$?
+
+**Solution**
+
+$$
+P(F, L \mid S) = P(F \mid S)\,P(L \mid S) = 0.6\cdot0.7 = 0.42
+$$
+
+### 2.3.3 i.i.d. Data
+
+A dataset $\mathbf{x}_1, \dots, \mathbf{x}_N$ is **i.i.d.** if the samples are
+
+- **independent** — one sample tells you nothing about another, and
+- **identically distributed** — all come from the same distribution $p(\mathbf{x})$.
+
+Then the joint likelihood **factorises**:
+
+$$
+p(\mathbf{x}_1, \dots, \mathbf{x}_N \mid \boldsymbol{\theta}) = \prod_{n=1}^N p(\mathbf{x}_n \mid \boldsymbol{\theta})
+\quad\Longrightarrow\quad
+\log p = \sum_{n=1}^N \log p(\mathbf{x}_n \mid \boldsymbol{\theta})
+$$
+
+That sum is why training losses are **averages over examples**, and why mini-batch gradients are unbiased estimates of the full gradient.
+
+When i.i.d. fails, models break: time series (today depends on yesterday), duplicated or leaked data across train/test splits, and **distribution shift** (production data differ from training data).
+
+> 🎬 **Animation idea:** two coloured dice rolled side by side thousands of times; the 6×6 joint-frequency heat map converges to a perfectly uniform grid (independent). Then link the dice so the second copies the first — the heat map collapses onto the diagonal.
+
+```python
+import numpy as np
+
+joint = np.array([[0.05, 0.55], [0.30, 0.10]])     # rows: sun/rain, cols: yes/no
+pw, pu = joint.sum(axis=1), joint.sum(axis=0)
+print(np.outer(pw, pu))                            # what independence would predict
+print(np.allclose(joint, np.outer(pw, pu)))        # False
+
+rng = np.random.default_rng(0)
+a, b = rng.integers(1, 7, 100_000), rng.integers(1, 7, 100_000)
+print(np.mean(a * b), np.mean(a) * np.mean(b))     # ~12.25 both: E[XY] = E[X]E[Y]
+```
+
+> **Key takeaways**
+> - Independent: $p(x, y) = p(x)p(y)$; implies zero covariance but not conversely.
+> - Conditional independence given $Z$ is a different property — the basis of Naive Bayes and graphical models.
+> - i.i.d. data make the likelihood a product, so training losses are sums over examples.

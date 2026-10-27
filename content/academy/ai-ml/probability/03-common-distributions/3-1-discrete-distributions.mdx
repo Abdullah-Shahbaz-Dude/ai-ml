@@ -1,0 +1,121 @@
+---
+title: "3.1 Discrete Distributions"
+description: "The Bernoulli, Binomial, Categorical and Poisson distributions and where they appear in ML."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.2 and §6.6.1 (Bernoulli, Binomial). Categorical and Poisson are standard extensions.
+
+## Introduction
+
+A handful of named distributions cover most discrete data in ML: yes/no outcomes, counts of successes, choices among classes, and counts of events. Each one is also the output layer of a familiar model — sigmoid for Bernoulli, softmax for Categorical.
+
+### 3.1.1 Bernoulli
+
+A single yes/no trial with success probability $\mu$:
+
+$$
+X \sim \operatorname{Ber}(\mu), \quad p(x \mid \mu) = \mu^x(1 - \mu)^{1 - x}, \quad x \in \{0, 1\}
+$$
+
+$$
+\mathbb{E}[X] = \mu, \qquad \mathbb{V}[X] = \mu(1 - \mu)
+$$
+
+**In ML:** binary classification. Logistic regression outputs $\mu = \sigma(\mathbf{w}^\top\mathbf{x})$, and the **binary cross-entropy** loss is exactly $-\log p(y \mid \mu)$.
+
+#### Example 1: Bernoulli log-likelihood
+
+A classifier predicts $\mu = 0.8$ that an email is spam. Find $p(y)$ and the loss $-\log p(y)$ if the email is spam ($y = 1$), and if it is not ($y = 0$).
+
+**Solution**
+
+$y = 1$: $p = 0.8$, loss $= -\ln 0.8 \approx 0.223$. $\;y = 0$: $p = 0.2$, loss $= -\ln 0.2 \approx 1.609$. Confident wrong predictions are penalised much more.
+
+### 3.1.2 Binomial
+
+The number of successes in $N$ independent Bernoulli($\mu$) trials:
+
+$$
+X \sim \operatorname{Bin}(N, \mu), \quad p(m) = \binom{N}{m}\mu^m(1 - \mu)^{N - m}, \quad m = 0, \dots, N
+$$
+
+$$
+\mathbb{E}[X] = N\mu, \qquad \mathbb{V}[X] = N\mu(1 - \mu)
+$$
+
+$\binom{N}{m} = \frac{N!}{m!(N - m)!}$ counts the orderings.
+
+#### Example 2: Binomial probability
+
+A model is 90% accurate on each example, independently. On 10 examples, what is the probability it gets exactly 9 right? What is the expected number correct?
+
+**Solution**
+
+$$
+p(9) = \binom{10}{9}(0.9)^9(0.1)^1 = 10\cdot0.3874\cdot0.1 \approx 0.387
+$$
+
+Expected correct: $10\cdot0.9 = 9$.
+
+### 3.1.3 Categorical
+
+One trial with $K$ possible outcomes, with probabilities $\boldsymbol{\pi} = (\pi_1, \dots, \pi_K)$, $\sum_k\pi_k = 1$:
+
+$$
+p(X = k) = \pi_k
+\qquad\text{or, with one-hot } \mathbf{y}: \quad p(\mathbf{y}) = \prod_{k=1}^K \pi_k^{y_k}
+$$
+
+**In ML:** multi-class classification and next-token prediction in language models. A network produces scores (logits) $z_k$, and **softmax** turns them into a categorical distribution:
+
+$$
+\pi_k = \frac{e^{z_k}}{\sum_j e^{z_j}}
+$$
+
+The **cross-entropy** loss is $-\log\pi_{\text{true class}}$.
+
+(Counting outcomes over $N$ categorical trials gives the **Multinomial** distribution — the multi-class version of the Binomial.)
+
+### 3.1.4 Poisson
+
+The number of events in a fixed interval when they happen independently at average rate $\lambda$:
+
+$$
+X \sim \operatorname{Poisson}(\lambda), \quad p(k) = \frac{\lambda^ke^{-\lambda}}{k!}, \quad k = 0, 1, 2, \dots
+$$
+
+$$
+\mathbb{E}[X] = \mathbb{V}[X] = \lambda
+$$
+
+Examples: website visits per minute, defects per batch, words per document. It is the limit of $\operatorname{Bin}(N, \lambda/N)$ for large $N$. **Poisson regression** models count data.
+
+> 🎬 **Animation idea:** a bar chart that can switch between distributions with sliders for their parameters ($\mu$, $N$, $\boldsymbol{\pi}$, $\lambda$), showing the mean as a marker and the variance as a shaded band.
+
+#### Example 3: Poisson
+
+A server receives on average 3 requests per second. What is the probability of exactly 0 requests in a given second? Of exactly 5?
+
+**Solution**
+
+$$
+p(0) = e^{-3} \approx 0.050, \qquad p(5) = \frac{3^5e^{-3}}{5!} = \frac{243\cdot0.0498}{120} \approx 0.101
+$$
+
+```python
+import numpy as np
+from scipy import stats
+
+print(stats.binom(10, 0.9).pmf(9))          # 0.387
+print(stats.poisson(3).pmf([0, 5]))         # [0.0498 0.1008]
+
+logits = np.array([2.0, 1.0, 0.1])
+probs = np.exp(logits) / np.exp(logits).sum()
+print(probs, -np.log(probs[0]))             # softmax and cross-entropy for class 0
+```
+
+> **Key takeaways**
+> - Bernoulli: one yes/no ($\mu$); Binomial: successes in $N$ trials ($N\mu$, $N\mu(1-\mu)$).
+> - Categorical: one of $K$ classes — produced by softmax, trained with cross-entropy.
+> - Poisson: event counts with mean = variance = $\lambda$.

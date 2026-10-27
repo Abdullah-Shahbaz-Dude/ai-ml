@@ -1,0 +1,98 @@
+---
+title: "5.3 Change of Basis"
+description: "Coordinates relative to a basis, the basis change matrix, and similar matrices."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.7.1 and §2.7.2.
+
+## Introduction
+
+The same vector can be described with different coordinates depending on the basis — like the same location given in kilometres north/east or along two diagonal streets. Choosing a clever basis can turn a messy matrix into a simple diagonal one. That idea is the heart of eigendecomposition, SVD and PCA.
+
+### 5.3.1 Coordinates in a Basis
+
+If $B = (\mathbf{b}_1, \dots, \mathbf{b}_n)$ is a basis of $\mathbb{R}^n$, every $\mathbf{x}$ has unique **coordinates** $\boldsymbol{\alpha} = [\alpha_1, \dots, \alpha_n]^\top$ with
+
+$$
+\mathbf{x} = \alpha_1\mathbf{b}_1 + \dots + \alpha_n\mathbf{b}_n = B\boldsymbol{\alpha},
+\qquad B = [\mathbf{b}_1 \;\cdots\; \mathbf{b}_n]
+$$
+
+So:
+
+- coordinates → vector: $\mathbf{x} = B\boldsymbol{\alpha}$
+- vector → coordinates: $\boldsymbol{\alpha} = B^{-1}\mathbf{x}$
+
+#### Example 1: Coordinates in a rotated basis
+
+Find the coordinates of $\mathbf{x} = [2, 4]^\top$ in the basis $\mathbf{b}_1 = [1, 1]^\top$, $\mathbf{b}_2 = [-1, 1]^\top$.
+
+**Solution**
+
+$B = \begin{bmatrix}1 & -1\\1 & 1\end{bmatrix}$, $\det B = 2$, $B^{-1} = \tfrac12\begin{bmatrix}1 & 1\\-1 & 1\end{bmatrix}$.
+
+$$
+\boldsymbol{\alpha} = B^{-1}\mathbf{x} = \tfrac12\begin{bmatrix}2+4\\-2+4\end{bmatrix} = \begin{bmatrix}3\\1\end{bmatrix}
+$$
+
+Check: $3[1,1]^\top + 1[-1,1]^\top = [2, 4]^\top$ ✓.
+
+### 5.3.2 Basis Change Matrix
+
+Suppose a linear map $\Phi: V \to W$ has matrix $A$ with respect to bases $B$ (in $V$) and $C$ (in $W$). Now switch to new bases $\tilde{B}$ and $\tilde{C}$. Let
+
+- $S$ = the matrix that converts $\tilde{B}$-coordinates into $B$-coordinates,
+- $T$ = the matrix that converts $\tilde{C}$-coordinates into $C$-coordinates.
+
+Then the **same map** in the new bases has matrix
+
+$$
+\tilde{A} = T^{-1}AS
+$$
+
+Read right to left: convert new input coordinates to old ($S$), apply the map in old coordinates ($A$), convert the result back to new output coordinates ($T^{-1}$).
+
+Two matrices related this way ($\tilde{A} = T^{-1}AS$ for invertible $S, T$) are called **equivalent** — they describe the same linear map.
+
+> 🎬 **Animation idea:** the same transformation shown on two grids side by side — the standard grid and a tilted grid. The motion of space is identical; only the numbers in the matrix differ.
+
+### 5.3.3 Similar Matrices
+
+For an endomorphism $\Phi: V \to V$ we use **one** basis for input and output, so $S = T$:
+
+$$
+\tilde{A} = S^{-1}AS
+$$
+
+Matrices related like this are **similar**. Similar matrices share everything that doesn't depend on coordinates: determinant, trace, rank and eigenvalues.
+
+The big payoff: if we pick the basis of **eigenvectors**, $\tilde{A}$ becomes **diagonal** — the map just stretches each new axis. (This is eigendecomposition, in Chapter 10.)
+
+#### Example 2: A diagonal view
+
+Let $A = \begin{bmatrix}2 & 1\\1 & 2\end{bmatrix}$ and $S = \begin{bmatrix}1 & -1\\1 & 1\end{bmatrix}$ (columns $[1,1]^\top$ and $[-1,1]^\top$). Compute $S^{-1}AS$.
+
+**Solution**
+
+$$
+AS = \begin{bmatrix}2+1 & -2+1\\1+2 & -1+2\end{bmatrix} = \begin{bmatrix}3 & -1\\3 & 1\end{bmatrix},
+\qquad
+S^{-1}AS = \tfrac12\begin{bmatrix}1 & 1\\-1 & 1\end{bmatrix}\begin{bmatrix}3 & -1\\3 & 1\end{bmatrix}
+= \tfrac12\begin{bmatrix}6 & 0\\0 & 2\end{bmatrix} = \begin{bmatrix}3 & 0\\0 & 1\end{bmatrix}
+$$
+
+In the basis $([1,1]^\top, [-1,1]^\top)$, $A$ simply stretches the first axis by 3 and leaves the second alone.
+
+```python
+import numpy as np
+
+A = np.array([[2., 1.], [1., 2.]])
+S = np.array([[1., -1.], [1., 1.]])
+print(np.linalg.inv(S) @ A @ S)   # [[3. 0.] [0. 1.]]
+```
+
+> **Key takeaways**
+> - $\mathbf{x} = B\boldsymbol{\alpha}$ and $\boldsymbol{\alpha} = B^{-1}\mathbf{x}$ convert between vectors and coordinates.
+> - Changing bases changes the matrix to $T^{-1}AS$ but not the map itself.
+> - Similar matrices $S^{-1}AS$ share determinant, trace, rank and eigenvalues; a good basis makes $A$ diagonal.

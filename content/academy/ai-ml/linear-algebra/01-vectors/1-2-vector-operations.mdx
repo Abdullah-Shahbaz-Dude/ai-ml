@@ -1,0 +1,135 @@
+---
+title: "1.2 Vector Operations"
+description: "Adding, scaling and subtracting vectors, linear combinations, and a first look at span."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, Ch. 2 introduction (vectors as objects that can be added and scaled).
+
+## Introduction
+
+Two operations define everything in linear algebra: **adding** vectors and **scaling** them. In this topic we do both by hand and in pictures, then combine them into *linear combinations* — the single most important idea of the whole subject.
+
+### 1.2.1 Addition
+
+Add two vectors of the **same dimension** component by component:
+
+$$
+\mathbf{x} + \mathbf{y} =
+\begin{bmatrix} x_1 \\ \vdots \\ x_n \end{bmatrix} +
+\begin{bmatrix} y_1 \\ \vdots \\ y_n \end{bmatrix} =
+\begin{bmatrix} x_1 + y_1 \\ \vdots \\ x_n + y_n \end{bmatrix}
+$$
+
+**Geometrically (tip-to-tail):** place the tail of $\mathbf{y}$ at the tip of $\mathbf{x}$; the sum is the arrow from the origin to the new tip. Equivalently it is the diagonal of the parallelogram spanned by $\mathbf{x}$ and $\mathbf{y}$.
+
+Properties: $\mathbf{x}+\mathbf{y} = \mathbf{y}+\mathbf{x}$ (commutative) and $(\mathbf{x}+\mathbf{y})+\mathbf{z} = \mathbf{x}+(\mathbf{y}+\mathbf{z})$ (associative).
+
+> 🎬 **Animation idea:** slide arrow $\mathbf{y}$ so its tail sits on the tip of $\mathbf{x}$, then draw the resulting sum and the completed parallelogram.
+
+#### Example 1: Adding vectors
+
+Compute $\mathbf{a} + \mathbf{b}$ for $\mathbf{a} = [2, -1, 4]^\top$ and $\mathbf{b} = [3, 5, -4]^\top$.
+
+**Solution**
+
+$$
+\mathbf{a}+\mathbf{b} = \begin{bmatrix} 2+3 \\ -1+5 \\ 4+(-4) \end{bmatrix} = \begin{bmatrix} 5 \\ 4 \\ 0 \end{bmatrix}
+$$
+
+### 1.2.2 Scalar Multiplication
+
+Multiply every component by the same number $\lambda \in \mathbb{R}$:
+
+$$
+\lambda\mathbf{x} = \begin{bmatrix} \lambda x_1 \\ \vdots \\ \lambda x_n \end{bmatrix}
+$$
+
+| $\lambda$ | Effect on the arrow |
+|---|---|
+| $\lambda > 1$ | stretches it |
+| $0 < \lambda < 1$ | shrinks it |
+| $\lambda = 0$ | collapses it to the zero vector |
+| $\lambda < 0$ | flips its direction (and scales) |
+
+Scaling distributes over addition: $\lambda(\mathbf{x}+\mathbf{y}) = \lambda\mathbf{x}+\lambda\mathbf{y}$ and $(\lambda+\mu)\mathbf{x} = \lambda\mathbf{x}+\mu\mathbf{x}$.
+
+### 1.2.3 Subtraction & Zero Vector
+
+The **zero vector** $\mathbf{0} = [0,\dots,0]^\top$ changes nothing when added: $\mathbf{x} + \mathbf{0} = \mathbf{x}$.
+
+Every vector has an **opposite** $-\mathbf{x} = (-1)\mathbf{x}$ with $\mathbf{x} + (-\mathbf{x}) = \mathbf{0}$. Subtraction is adding the opposite:
+
+$$
+\mathbf{x} - \mathbf{y} = \mathbf{x} + (-\mathbf{y})
+$$
+
+**Geometric meaning:** $\mathbf{x} - \mathbf{y}$ is the arrow that goes **from the tip of $\mathbf{y}$ to the tip of $\mathbf{x}$**. That is why distances between data points are measured with $\mathbf{x}-\mathbf{y}$.
+
+#### Example 2: Difference of two points
+
+Two cities are at $\mathbf{p} = [4, 1]^\top$ and $\mathbf{q} = [1, 5]^\top$. Which vector takes you from $\mathbf{q}$ to $\mathbf{p}$?
+
+**Solution**
+
+$$
+\mathbf{p} - \mathbf{q} = \begin{bmatrix} 4-1 \\ 1-5 \end{bmatrix} = \begin{bmatrix} 3 \\ -4 \end{bmatrix}
+$$
+
+Go 3 right and 4 down.
+
+### 1.2.4 Linear Combinations
+
+Combining both operations gives a **linear combination**:
+
+$$
+\mathbf{v} = \lambda_1\mathbf{x}_1 + \lambda_2\mathbf{x}_2 + \dots + \lambda_k\mathbf{x}_k, \qquad \lambda_i \in \mathbb{R}
+$$
+
+The numbers $\lambda_i$ are called **weights** or **coefficients**.
+
+This is exactly what a single neuron computes before its activation: a weighted sum of its inputs. It is also how we describe a whole dataset as mixtures of a few "basis patterns" (the idea behind PCA).
+
+#### Example 3: A linear combination
+
+Compute $2\mathbf{u} - 3\mathbf{w}$ for $\mathbf{u} = [1, 0, 2]^\top$ and $\mathbf{w} = [0, 1, 1]^\top$.
+
+**Solution**
+
+$$
+2\begin{bmatrix}1\\0\\2\end{bmatrix} - 3\begin{bmatrix}0\\1\\1\end{bmatrix}
+= \begin{bmatrix}2\\0\\4\end{bmatrix} - \begin{bmatrix}0\\3\\3\end{bmatrix}
+= \begin{bmatrix}2\\-3\\1\end{bmatrix}
+$$
+
+### 1.2.5 Span (first look)
+
+The **span** of some vectors is the set of **all** their linear combinations:
+
+$$
+\operatorname{span}[\mathbf{x}_1, \dots, \mathbf{x}_k] = \{\lambda_1\mathbf{x}_1 + \dots + \lambda_k\mathbf{x}_k : \lambda_i \in \mathbb{R}\}
+$$
+
+In the plane:
+
+- the span of **one** non-zero vector is a **line** through the origin;
+- the span of **two** vectors pointing in different directions is the **whole plane**;
+- the span of two vectors on the same line is still just that **line**.
+
+"Can I reach $\mathbf{b}$ by mixing these vectors?" is the same question as "is $\mathbf{b}$ in their span?" — and that question is what solving linear systems (Chapter 3) answers.
+
+```python
+import numpy as np
+
+u = np.array([1, 0, 2])
+w = np.array([0, 1, 1])
+print(u + w)          # addition
+print(2 * u - 3 * w)  # linear combination -> [ 2 -3  1]
+```
+
+> 🎬 **Animation idea:** two arrows with sliders for $\lambda_1, \lambda_2$; the combination's tip leaves a trail that slowly fills the whole plane — unless the arrows are parallel, in which case it only traces a line.
+
+> **Key takeaways**
+> - Add and scale component by component; vectors must have the same dimension to be added.
+> - $\mathbf{x}-\mathbf{y}$ points from $\mathbf{y}$ to $\mathbf{x}$.
+> - Linear combinations = weighted sums; their set is the span.

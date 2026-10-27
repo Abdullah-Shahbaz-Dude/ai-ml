@@ -29,6 +29,13 @@ export type CourseIndexModule = {
   lessons: CourseIndexLesson[];
 };
 
+export type SubjectTab = {
+  slug: string;
+  label: string;
+  count: number;
+  href: string;
+};
+
 type Props = {
   grade: string;
   subjectTitle: string;
@@ -38,6 +45,12 @@ type Props = {
   activeView?: AcademyIndexView;
   videos?: AcademyVideosFile | null;
   extras?: CourseExtrasFile | null;
+  /** Overrides the default `/academy/{grade}/{subject}` index URL. */
+  baseHref?: string;
+  /** Overrides the "{GRADE} • RIGOROUS CURRICULUM." hero line. */
+  heroLine?: string;
+  /** Sibling subjects shown as a pill row above the chapter list. */
+  subjectTabs?: SubjectTab[];
 };
 
 const VIEW_COPY: Record<
@@ -96,8 +109,10 @@ export default function AcademySubjectIndexClient({
   activeView = "theory",
   videos = null,
   extras = null,
+  baseHref = `/academy/${grade}/${subjectSlug}`,
+  heroLine = `${grade.toUpperCase()} • RIGOROUS CURRICULUM.`,
+  subjectTabs,
 }: Props) {
-  const baseHref = `/academy/${grade}/${subjectSlug}`;
   const copy = VIEW_COPY[activeView] || VIEW_COPY.theory;
 
   const [activeModuleIdx, setActiveModuleIdx] = useState<number>(0);
@@ -216,7 +231,7 @@ export default function AcademySubjectIndexClient({
                 </span>
               </h1>
               <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-slate-400 uppercase leading-[0.95] break-words">
-                {grade.toUpperCase()} • RIGOROUS CURRICULUM.
+                {heroLine}
               </h2>
             </div>
 
@@ -379,6 +394,28 @@ export default function AcademySubjectIndexClient({
                 <span>Exam Prep & Resources</span>
               </Link>
             </div>
+
+            {subjectTabs && subjectTabs.length > 0 && (
+              <div className="flex items-center gap-1.5 overflow-x-auto rounded-xl bg-slate-200/50 p-1.5">
+                {subjectTabs.map((tab) => {
+                  const isActive = tab.slug === subjectSlug;
+                  return (
+                    <Link
+                      key={tab.slug}
+                      href={tab.href}
+                      scroll={false}
+                      className={`shrink-0 rounded-lg px-4 py-2 font-mono text-xs sm:text-sm transition-all ${
+                        isActive
+                          ? "bg-[#0F172A] font-bold text-white shadow-xs"
+                          : "text-slate-600 hover:bg-white hover:text-[#0F172A]"
+                      }`}
+                    >
+                      {tab.label} ({tab.count})
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
 
             {/* TAB CONTENT: SYLLABUS, LECTURES, EXTRAS, OR CHAPTER VIEW */}
             {showExtras && extrasKind ? (

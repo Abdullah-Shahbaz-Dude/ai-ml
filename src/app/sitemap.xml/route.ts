@@ -4,6 +4,10 @@ import { academyAbs, academyJoin } from "@/lib/content/academyPaths";
 import { getAllBlogSlugs } from "@/lib/content/blogData";
 import { getQuestions } from "@/lib/content/practice";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
+import {
+  MATH_FOR_AI_GRADE,
+  mathForAiSubjectHref,
+} from "@/lib/content/mathForAi";
 
 function normalizeSiteUrl(input: string) {
   const trimmed = input.trim().replace(/\/+$/, "");
@@ -197,6 +201,8 @@ export async function GET(request: Request) {
 
   for (const sec of aiMlSections) {
     add(`/ai-ml/${sec}`, 0.85, "weekly");
+    // Math for AI lessons live in academy format; they are listed in section 7.
+    if (sec === "math-for-ai") continue;
     try {
       const topics = getAiMlSectionTopics(sec);
       for (const t of topics) {
@@ -221,7 +227,10 @@ export async function GET(request: Request) {
       if (gradeDir.name.startsWith(".")) continue;
 
       const grade = gradeDir.name;
-      add(`/academy/${encodeURIComponent(grade)}`, 0.85, "weekly");
+      const isMathForAi = grade === MATH_FOR_AI_GRADE;
+      if (!isMathForAi) {
+        add(`/academy/${encodeURIComponent(grade)}`, 0.85, "weekly");
+      }
 
       const gradeAbs = academyAbs(grade);
       const subjectDirs = await fs.readdir(gradeAbs, { withFileTypes: true });
@@ -231,7 +240,10 @@ export async function GET(request: Request) {
         if (subjectDir.name.startsWith(".")) continue;
 
         const subject = subjectDir.name;
-        add(`/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}`, 0.8, "weekly");
+        const subjectUrl = isMathForAi
+          ? mathForAiSubjectHref(encodeURIComponent(subject))
+          : `/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}`;
+        add(subjectUrl, 0.8, "weekly");
 
         const subjectAbs = academyAbs(grade, subject);
         const moduleDirs = await fs.readdir(subjectAbs, { withFileTypes: true });
@@ -251,7 +263,7 @@ export async function GET(request: Request) {
 
           for (const lessonFile of lessonFiles) {
             const lessonSlug = lessonFile.replace(/\.mdx?$/, "");
-            const lessonPath = `/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
+            const lessonPath = `${subjectUrl}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
             add(lessonPath, 0.75, "monthly");
 
             const questionsAbs = academyJoin(moduleAbs, `${lessonSlug}.questions.json`);

@@ -1,0 +1,90 @@
+---
+title: "4.2 Importance Sampling"
+description: "Estimating expectations under one distribution using samples from another, with proposal distributions and importance weights."
+order: 2
+---
+
+> **Book reference:** Statistics extension — a standard Monte Carlo technique used in Bayesian inference and reinforcement learning.
+
+## Introduction
+
+Plain Monte Carlo needs samples from the distribution $p$ you care about. But sometimes $p$ is hard to sample from, or the events you care about are so rare that almost no samples hit them. **Importance sampling** draws from an easier **proposal** distribution $q$ instead and corrects with **weights**. It is used for rare-event estimation, off-policy reinforcement learning (learning from another policy's data), and evaluating likelihoods in latent-variable models.
+
+### 4.2.1 Proposal Distributions
+
+Rewrite the expectation by multiplying and dividing by $q$:
+
+$$
+\mathbb{E}_p[f(\mathbf{x})] = \int f(\mathbf{x})\,\frac{p(\mathbf{x})}{q(\mathbf{x})}\,q(\mathbf{x})\,d\mathbf{x} = \mathbb{E}_q\!\left[f(\mathbf{x})\,\frac{p(\mathbf{x})}{q(\mathbf{x})}\right]
+$$
+
+So we can sample $\mathbf{x}^{(s)} \sim q$ and average $f$ times a correction.
+
+Requirements and guidance for the **proposal** $q$:
+
+- $q(\mathbf{x}) > 0$ wherever $p(\mathbf{x})f(\mathbf{x}) \ne 0$ (otherwise parts of the integral are never sampled);
+- $q$ should be easy to sample from and evaluate;
+- $q$ should put mass where $|f(\mathbf{x})|\,p(\mathbf{x})$ is large — the "important" region. The ideal $q \propto |f|\,p$ gives very low variance.
+
+### 4.2.2 Weights
+
+Define the **importance weights** $w^{(s)} = \frac{p(\mathbf{x}^{(s)})}{q(\mathbf{x}^{(s)})}$. Then
+
+$$
+\hat\mu_{\text{IS}} = \frac1S\sum_{s=1}^S w^{(s)}\,f(\mathbf{x}^{(s)})
+$$
+
+is **unbiased**. Samples that $q$ over-produces relative to $p$ get small weights; samples $q$ under-produces get large weights.
+
+**Self-normalised** version, when $p$ is only known up to a constant (common for posteriors):
+
+$$
+\hat\mu_{\text{SN}} = \frac{\sum_s w^{(s)}f(\mathbf{x}^{(s)})}{\sum_s w^{(s)}}
+$$
+
+(slightly biased but consistent).
+
+**Danger — high-variance weights:** if $q$ is much narrower than $p$, or misses part of it, a few samples get enormous weights and the estimate becomes unreliable. Monitor the **effective sample size** $\text{ESS} = \frac{(\sum_s w^{(s)})^2}{\sum_s (w^{(s)})^2}$; if it is a tiny fraction of $S$, the proposal is poor. This problem gets much worse in high dimensions.
+
+**In reinforcement learning:** off-policy methods estimate the value of a new policy $\pi$ from data collected by an old policy $\mu$, weighting each action by $\frac{\pi(a \mid s)}{\mu(a \mid s)}$. PPO clips these ratios precisely to control their variance.
+
+> 🎬 **Animation idea:** a target density $p$ and a proposal $q$ that can be dragged and widened; samples from $q$ appear as dots sized by their weight. A badly placed $q$ produces a few giant dots and a collapsing ESS meter.
+
+#### Example 1: A rare event
+
+Estimate $P(Z > 4)$ for $Z \sim \mathcal{N}(0, 1)$ (true value $\approx 3.17\times10^{-5}$). Why does plain Monte Carlo struggle, and what proposal helps?
+
+**Solution**
+
+With 10,000 plain samples you expect only about $0.3$ hits — the estimate is usually exactly 0. Use the proposal $q = \mathcal{N}(4, 1)$, centred on the rare region: about half its samples exceed 4, and each gets weight $\frac{\mathcal{N}(z \mid 0, 1)}{\mathcal{N}(z \mid 4, 1)} = e^{-4z + 8}$, which is tiny. The weighted average is accurate with a few thousand samples.
+
+#### Example 2: Computing a weight
+
+Target $p = \mathcal{N}(0, 1)$, proposal $q = \mathcal{N}(0, 4)$ (std 2). What is the weight of the sample $x = 0$, and of $x = 3$?
+
+**Solution**
+
+$w(x) = \frac{p(x)}{q(x)} = \frac{\frac{1}{\sqrt{2\pi}}e^{-x^2/2}}{\frac{1}{2\sqrt{2\pi}}e^{-x^2/8}} = 2e^{-3x^2/8}$.
+
+$w(0) = 2$; $\;w(3) = 2e^{-27/8} \approx 2\cdot0.0342 \approx 0.068$. Points the wide proposal produces too often (far out) are down-weighted.
+
+```python
+import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(0)
+S = 10_000
+plain = (rng.normal(size=S) > 4).mean()
+
+z = rng.normal(4, 1, size=S)
+w = stats.norm(0, 1).pdf(z) / stats.norm(4, 1).pdf(z)
+is_est = np.mean(w * (z > 4))
+ess = w.sum() ** 2 / (w ** 2).sum()
+print(plain, is_est, stats.norm.sf(4))     # 0.0, ~3.2e-5, 3.17e-5
+print(ess)
+```
+
+> **Key takeaways**
+> - $\mathbb{E}_p[f] = \mathbb{E}_q[f\,p/q]$: sample from an easier proposal and reweight.
+> - Choose $q$ to cover where $|f|p$ is large; never let $q = 0$ where it matters.
+> - Watch weight variance via the effective sample size; it is used for rare events and off-policy RL.

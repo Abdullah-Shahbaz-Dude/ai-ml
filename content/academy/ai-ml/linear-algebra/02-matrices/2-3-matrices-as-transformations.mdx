@@ -1,0 +1,138 @@
+---
+title: "2.3 Matrices as Transformations"
+description: "A matrix moves vectors: scaling, rotation, shear, reflection, and composition as multiplication."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.7 (linear mappings and transformation matrices) — developed fully in Chapter 5 of this tab.
+
+## Introduction
+
+So far a matrix has been a table of numbers. The deeper view: **a matrix is a machine that moves vectors**. Feed in $\mathbf{x}$, get out $A\mathbf{x}$. Applied to every point of the plane at once, a matrix stretches, rotates, shears or flips the whole grid. This picture is the key to understanding eigenvectors, SVD and neural networks.
+
+### 2.3.1 Matrix × Vector as a Mapping
+
+$A\mathbf{x}$ is a **linear combination of the columns of $A$**, with the entries of $\mathbf{x}$ as weights:
+
+$$
+\begin{bmatrix} a & b \\ c & d \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}
+= x_1\begin{bmatrix} a \\ c \end{bmatrix} + x_2\begin{bmatrix} b \\ d \end{bmatrix}
+$$
+
+So the columns tell you everything:
+
+- column 1 = where $\mathbf{e}_1 = [1, 0]^\top$ lands,
+- column 2 = where $\mathbf{e}_2 = [0, 1]^\top$ lands.
+
+**Recipe for building a transformation matrix:** decide where the unit vectors $\mathbf{e}_1, \mathbf{e}_2$ should go and write those as the columns.
+
+> 🎬 **Animation idea:** show the grid with $\mathbf{e}_1$ (red) and $\mathbf{e}_2$ (green). The user types a 2×2 matrix; the grid smoothly morphs, and the red/green arrows end exactly at the two columns.
+
+#### Example 1: Column view
+
+Compute $A\mathbf{x}$ for $A = \begin{bmatrix} 2 & -1 \\ 1 & 3 \end{bmatrix}$ and $\mathbf{x} = [4, 2]^\top$ using columns.
+
+**Solution**
+
+$$
+A\mathbf{x} = 4\begin{bmatrix}2\\1\end{bmatrix} + 2\begin{bmatrix}-1\\3\end{bmatrix} = \begin{bmatrix}8-2\\4+6\end{bmatrix} = \begin{bmatrix}6\\10\end{bmatrix}
+$$
+
+### 2.3.2 Scaling
+
+A **diagonal** matrix scales each axis separately:
+
+$$
+S = \begin{bmatrix} s_x & 0 \\ 0 & s_y \end{bmatrix}, \qquad S\begin{bmatrix}x\\y\end{bmatrix} = \begin{bmatrix}s_x x\\ s_y y\end{bmatrix}
+$$
+
+$S = \begin{bmatrix}2 & 0\\0 & 0.5\end{bmatrix}$ stretches horizontally by 2 and squashes vertically by half — a square becomes a wide rectangle. Feature scaling in ML (standardizing each column) is exactly a diagonal matrix.
+
+### 2.3.3 Rotation
+
+Rotating by angle $\theta$ counter-clockwise sends $\mathbf{e}_1 \to [\cos\theta, \sin\theta]^\top$ and $\mathbf{e}_2 \to [-\sin\theta, \cos\theta]^\top$. Those are the columns:
+
+$$
+R(\theta) = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}
+$$
+
+Rotations keep lengths and angles unchanged.
+
+#### Example 2: Rotate by 90°
+
+Rotate $\mathbf{x} = [3, 1]^\top$ by $90^\circ$ counter-clockwise.
+
+**Solution**
+
+$\cos 90^\circ = 0$, $\sin 90^\circ = 1$, so $R = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$ and
+
+$$
+R\mathbf{x} = \begin{bmatrix} 0\cdot3 - 1\cdot1 \\ 1\cdot3 + 0\cdot1 \end{bmatrix} = \begin{bmatrix} -1 \\ 3 \end{bmatrix}
+$$
+
+### 2.3.4 Shear & Reflection
+
+**Shear** slides layers of the plane sideways, like pushing a deck of cards:
+
+$$
+H = \begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}: \quad \mathbf{e}_1 \text{ stays}, \; \mathbf{e}_2 \to [k, 1]^\top
+$$
+
+A square becomes a parallelogram; area is unchanged.
+
+**Reflection** flips across a line. Across the $x$-axis: $\begin{bmatrix}1 & 0\\0 & -1\end{bmatrix}$. Across the line $y = x$: $\begin{bmatrix}0 & 1\\1 & 0\end{bmatrix}$ (swaps the coordinates).
+
+| Matrix | Effect |
+|---|---|
+| $\begin{bmatrix}s_x&0\\0&s_y\end{bmatrix}$ | scale axes |
+| $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$ | rotate |
+| $\begin{bmatrix}1&k\\0&1\end{bmatrix}$ | horizontal shear |
+| $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ | reflect over $x$-axis |
+| $\begin{bmatrix}1&0\\0&0\end{bmatrix}$ | project onto $x$-axis (cannot be undone — see 2.4) |
+
+### 2.3.5 Composition = Multiplication
+
+Doing transformation $B$ **first** and then $A$ is the single matrix $AB$:
+
+$$
+A(B\mathbf{x}) = (AB)\mathbf{x}
+$$
+
+Read products **right to left**. This is why matrix multiplication is defined the way it is, and why $AB \neq BA$: "rotate then shear" is a different motion from "shear then rotate".
+
+A neural network without activation functions is a chain of matrices $W_3W_2W_1\mathbf{x}$ — which collapses into one matrix. The non-linear activations between layers are what stop that collapse.
+
+#### Example 3: Compose two transformations
+
+First scale by $S = \begin{bmatrix}2 & 0\\0 & 1\end{bmatrix}$, then rotate by $90^\circ$ with $R = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}$. Find the single combined matrix and apply it to $[1, 1]^\top$.
+
+**Solution**
+
+Scale first, so the combined matrix is $RS$:
+
+$$
+RS = \begin{bmatrix}0 & -1\\1 & 0\end{bmatrix}\begin{bmatrix}2 & 0\\0 & 1\end{bmatrix} = \begin{bmatrix}0 & -1\\2 & 0\end{bmatrix},
+\qquad
+RS\begin{bmatrix}1\\1\end{bmatrix} = \begin{bmatrix}-1\\2\end{bmatrix}
+$$
+
+Check step by step: scaling gives $[2, 1]^\top$, rotating that gives $[-1, 2]^\top$ ✓.
+
+```python
+import numpy as np
+
+def rot(theta):
+    c, s = np.cos(theta), np.sin(theta)
+    return np.array([[c, -s], [s, c]])
+
+S = np.diag([2.0, 1.0])
+R = rot(np.pi / 2)
+x = np.array([1.0, 1.0])
+print(np.round(R @ S @ x, 6))   # [-1.  2.]
+print(np.round(S @ R @ x, 6))   # [-2.  1.]  -> different order, different result
+```
+
+> **Key takeaways**
+> - $A\mathbf{x}$ = columns of $A$ weighted by $\mathbf{x}$; columns are where the unit vectors land.
+> - Scaling, rotation, shear, reflection and projection are all matrices.
+> - Composition is multiplication, read right to left.

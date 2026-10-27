@@ -1,0 +1,111 @@
+---
+title: "6.3 Lengths & Distances"
+description: "The norm induced by an inner product, the Cauchy–Schwarz inequality, and distances and metrics."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §3.3.
+
+## Introduction
+
+Once we have an inner product, length and distance come for free. This topic shows how, proves the most useful inequality in the subject (Cauchy–Schwarz), and defines what a **metric** is — the formal notion of distance that k-nearest-neighbours, k-means and similarity search depend on.
+
+### 6.3.1 Induced Norm
+
+Every inner product **induces** a norm:
+
+$$
+\|\mathbf{x}\| := \sqrt{\langle\mathbf{x}, \mathbf{x}\rangle}
+$$
+
+With the dot product this is the Euclidean (L2) norm. With an SPD matrix $A$ it is $\|\mathbf{x}\|_A = \sqrt{\mathbf{x}^\top A\mathbf{x}}$.
+
+⚠️ Not every norm comes from an inner product. L1 and L∞ do not — which is one reason L2 is so special: it is the only $p$-norm that also gives us angles.
+
+#### Example 1: Length under a different inner product
+
+Using $\langle\mathbf{x}, \mathbf{y}\rangle = \mathbf{x}^\top\begin{bmatrix}1 & -1\\-1 & 2\end{bmatrix}\mathbf{y}$, find the length of $\mathbf{x} = [1, 1]^\top$. Compare with the dot product.
+
+**Solution**
+
+$$
+\langle\mathbf{x}, \mathbf{x}\rangle = 1 - 1 - 1 + 2 = 1 \;\Rightarrow\; \|\mathbf{x}\| = 1
+$$
+
+With the dot product, $\|\mathbf{x}\| = \sqrt{2} \approx 1.41$. The same vector is shorter in this geometry.
+
+### 6.3.2 Cauchy–Schwarz
+
+For any inner product and its induced norm:
+
+$$
+|\langle\mathbf{x}, \mathbf{y}\rangle| \le \|\mathbf{x}\|\,\|\mathbf{y}\|
+$$
+
+with equality exactly when $\mathbf{x}$ and $\mathbf{y}$ are parallel (one is a multiple of the other).
+
+Why it matters:
+
+- it guarantees $\frac{\langle\mathbf{x},\mathbf{y}\rangle}{\|\mathbf{x}\|\|\mathbf{y}\|} \in [-1, 1]$, so this ratio can be the **cosine of an angle** (next chapter) and cosine similarity is always between $-1$ and $1$;
+- it is used to prove the triangle inequality for induced norms;
+- in statistics it shows that a **correlation coefficient** always lies in $[-1, 1]$.
+
+#### Example 2: Check Cauchy–Schwarz
+
+Verify Cauchy–Schwarz for $\mathbf{x} = [1, 2, 2]^\top$ and $\mathbf{y} = [3, 0, 4]^\top$ with the dot product.
+
+**Solution**
+
+$\mathbf{x}^\top\mathbf{y} = 3 + 0 + 8 = 11$, $\|\mathbf{x}\| = 3$, $\|\mathbf{y}\| = 5$. Indeed $11 \le 15$ ✓. They are not parallel, so the inequality is strict.
+
+### 6.3.3 Distance & Metrics
+
+The **distance** between $\mathbf{x}$ and $\mathbf{y}$ is the length of their difference:
+
+$$
+d(\mathbf{x}, \mathbf{y}) = \|\mathbf{x} - \mathbf{y}\| = \sqrt{\langle\mathbf{x} - \mathbf{y}, \mathbf{x} - \mathbf{y}\rangle}
+$$
+
+With the dot product this is the **Euclidean distance** $\sqrt{\sum_i (x_i - y_i)^2}$.
+
+A function $d$ is a **metric** if it is
+
+1. **positive definite:** $d(\mathbf{x}, \mathbf{y}) \ge 0$, and $= 0$ only if $\mathbf{x} = \mathbf{y}$;
+2. **symmetric:** $d(\mathbf{x}, \mathbf{y}) = d(\mathbf{y}, \mathbf{x})$;
+3. **triangle inequality:** $d(\mathbf{x}, \mathbf{z}) \le d(\mathbf{x}, \mathbf{y}) + d(\mathbf{y}, \mathbf{z})$.
+
+Note the opposite behaviour: an inner product is **large** for similar vectors, a distance is **small** for similar vectors.
+
+| Distance | Formula | Typical use |
+|---|---|---|
+| Euclidean | $\|\mathbf{x} - \mathbf{y}\|_2$ | k-NN, k-means |
+| Manhattan | $\|\mathbf{x} - \mathbf{y}\|_1$ | grid data, robust to outliers |
+| Mahalanobis | $\sqrt{(\mathbf{x}-\mathbf{y})^\top\Sigma^{-1}(\mathbf{x}-\mathbf{y})}$ | anomaly detection, correlated features |
+
+> 🎬 **Animation idea:** click a point to place a query; colour every other point by its distance under Euclidean, Manhattan or Mahalanobis, and watch the nearest neighbours change.
+
+#### Example 3: Euclidean vs Manhattan
+
+Find the Euclidean and Manhattan distances between $\mathbf{p} = [1, 2]^\top$ and $\mathbf{q} = [4, 6]^\top$.
+
+**Solution**
+
+$\mathbf{p} - \mathbf{q} = [-3, -4]^\top$. Euclidean: $\sqrt{9 + 16} = 5$. Manhattan: $3 + 4 = 7$.
+
+```python
+import numpy as np
+
+p, q = np.array([1., 2.]), np.array([4., 6.])
+print(np.linalg.norm(p - q))       # 5.0
+print(np.linalg.norm(p - q, 1))    # 7.0
+
+X = np.random.randn(200, 2) @ np.array([[2., 0.], [1.2, 0.5]])
+Sigma_inv = np.linalg.inv(np.cov(X.T))
+d = p - q
+print(np.sqrt(d @ Sigma_inv @ d))  # Mahalanobis distance
+```
+
+> **Key takeaways**
+> - $\|\mathbf{x}\| = \sqrt{\langle\mathbf{x},\mathbf{x}\rangle}$; only some norms come from inner products.
+> - Cauchy–Schwarz: $|\langle\mathbf{x},\mathbf{y}\rangle| \le \|\mathbf{x}\|\|\mathbf{y}\|$.
+> - $d(\mathbf{x},\mathbf{y}) = \|\mathbf{x}-\mathbf{y}\|$ is a metric; the choice of metric changes ML results.

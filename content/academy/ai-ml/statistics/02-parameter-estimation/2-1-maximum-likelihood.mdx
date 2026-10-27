@@ -1,0 +1,119 @@
+---
+title: "2.1 Maximum Likelihood"
+description: "The likelihood function, the log-likelihood, and maximum likelihood estimation for a Gaussian."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §8.3.1 (maximum likelihood estimation).
+
+## Introduction
+
+Given data and a model family, which parameters are best? **Maximum likelihood estimation (MLE)** answers: choose the parameters under which the observed data are **most probable**. Nearly every standard loss function — mean squared error, cross-entropy — is a negative log-likelihood in disguise, so MLE is how most models are trained.
+
+### 2.1.1 Likelihood
+
+For a model $p(\mathbf{x} \mid \boldsymbol{\theta})$ and i.i.d. data $\mathcal{D} = \{\mathbf{x}_1, \dots, \mathbf{x}_N\}$, the **likelihood** is
+
+$$
+\mathcal{L}(\boldsymbol{\theta}) = p(\mathcal{D} \mid \boldsymbol{\theta}) = \prod_{n=1}^N p(\mathbf{x}_n \mid \boldsymbol{\theta})
+$$
+
+It is the same formula as the joint probability of the data, but read as a **function of $\boldsymbol{\theta}$** with the data fixed. It is **not** a probability distribution over $\boldsymbol{\theta}$ (it need not integrate to 1).
+
+The MLE is
+
+$$
+\hat{\boldsymbol{\theta}}_{\text{ML}} = \arg\max_{\boldsymbol{\theta}}\;\mathcal{L}(\boldsymbol{\theta})
+$$
+
+#### Example 1: Coin flips
+
+A coin shows 7 heads in 10 flips. Compare the likelihood of $\mu = 0.5$ and $\mu = 0.7$.
+
+**Solution**
+
+$\mathcal{L}(\mu) = \mu^7(1 - \mu)^3$ (dropping the constant $\binom{10}{7}$).
+
+$\mathcal{L}(0.5) = 0.5^{10} \approx 0.00098$. $\;\mathcal{L}(0.7) = 0.7^7\cdot0.3^3 \approx 0.0824\cdot0.027 \approx 0.00222$. The data are more than twice as likely under $\mu = 0.7$.
+
+### 2.1.2 Log-Likelihood
+
+Products of many small probabilities underflow to zero on a computer, and products are awkward to differentiate. Take the logarithm — it is increasing, so it has the same maximiser:
+
+$$
+\log\mathcal{L}(\boldsymbol{\theta}) = \sum_{n=1}^N \log p(\mathbf{x}_n \mid \boldsymbol{\theta})
+$$
+
+In practice we **minimise the negative log-likelihood (NLL)**:
+
+$$
+\hat{\boldsymbol{\theta}}_{\text{ML}} = \arg\min_{\boldsymbol{\theta}}\; -\sum_{n=1}^N \log p(\mathbf{x}_n \mid \boldsymbol{\theta})
+$$
+
+| Model assumption | NLL becomes |
+|---|---|
+| Gaussian noise around predictions | mean squared error |
+| Bernoulli labels | binary cross-entropy |
+| Categorical labels | cross-entropy (softmax) |
+| Laplace noise | mean absolute error |
+
+#### Example 2: MLE for a coin
+
+Find the MLE of $\mu$ for $h$ heads in $N$ flips.
+
+**Solution**
+
+$\log\mathcal{L} = h\log\mu + (N - h)\log(1 - \mu)$. Set the derivative to zero:
+
+$$
+\frac{h}{\mu} - \frac{N - h}{1 - \mu} = 0 \;\Longrightarrow\; \hat\mu = \frac{h}{N}
+$$
+
+For 7 heads in 10 flips, $\hat\mu = 0.7$ — the observed frequency.
+
+### 2.1.3 MLE for a Gaussian
+
+For $x_1, \dots, x_N \sim \mathcal{N}(\mu, \sigma^2)$:
+
+$$
+\log\mathcal{L}(\mu, \sigma^2) = -\frac N2\log(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{n=1}^N(x_n - \mu)^2
+$$
+
+Setting partial derivatives to zero:
+
+$$
+\hat\mu = \frac1N\sum_n x_n, \qquad \hat\sigma^2 = \frac1N\sum_n(x_n - \hat\mu)^2
+$$
+
+the sample mean and the (divide-by-$N$) sample variance.
+
+**Linear regression as MLE:** if $y_n = \mathbf{w}^\top\mathbf{x}_n + \varepsilon_n$ with $\varepsilon_n \sim \mathcal{N}(0, \sigma^2)$, the NLL is $\frac{1}{2\sigma^2}\sum_n(y_n - \mathbf{w}^\top\mathbf{x}_n)^2 + \text{const}$ — so least squares **is** maximum likelihood under Gaussian noise.
+
+**Caveat:** with little data or flexible models, MLE **overfits** — e.g. a coin that showed 3 heads in 3 flips gets $\hat\mu = 1$, claiming tails is impossible. Priors (next topic) fix this.
+
+> 🎬 **Animation idea:** a histogram of data with a Gaussian curve on top and sliders for $\mu$ and $\sigma$; a log-likelihood meter rises to its peak exactly when the curve matches the sample mean and spread.
+
+#### Example 3: Gaussian MLE
+
+Data: $2, 4, 6, 8$. Find the Gaussian MLE.
+
+**Solution**
+
+$\hat\mu = 5$. $\;\hat\sigma^2 = \frac{9 + 1 + 1 + 9}{4} = 5$.
+
+```python
+import numpy as np
+from scipy import optimize, stats
+
+x = np.array([2., 4., 6., 8.])
+print(x.mean(), x.var())                                    # 5.0 5.0 (MLE divides by N)
+
+nll = lambda p: -stats.norm(p[0], np.exp(p[1])).logpdf(x).sum()
+res = optimize.minimize(nll, x0=[0.0, 0.0])
+print(res.x[0], np.exp(res.x[1]) ** 2)                      # ~5.0 ~5.0 numerically
+```
+
+> **Key takeaways**
+> - Likelihood = probability of the observed data, as a function of the parameters.
+> - Maximise log-likelihood = minimise NLL; MSE and cross-entropy are NLLs.
+> - Gaussian MLE: sample mean and divide-by-$N$ variance; MLE can overfit small data.

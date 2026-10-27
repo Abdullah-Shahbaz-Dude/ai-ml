@@ -1,0 +1,118 @@
+---
+title: "2.3 Jacobians"
+description: "Gradients of vector-valued functions, the Jacobian matrix, and the Jacobian determinant as a volume change."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.3.
+
+## Introduction
+
+So far each function produced a single number. But a neural-network layer maps a vector to a **vector**, and a normalizing flow maps one distribution's samples to another's. The derivative of a vector-valued function is a **matrix** — the **Jacobian** — which is the best linear approximation of the function near a point.
+
+### 2.3.1 Gradients of Vector-Valued Functions
+
+A function $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ is a stack of $m$ ordinary functions:
+
+$$
+\mathbf{f}(\mathbf{x}) = \begin{bmatrix}f_1(\mathbf{x})\\ \vdots\\ f_m(\mathbf{x})\end{bmatrix}
+$$
+
+Its partial derivative with respect to one input $x_i$ is a **column** — how every output changes when $x_i$ moves:
+
+$$
+\frac{\partial\mathbf{f}}{\partial x_i} = \begin{bmatrix}\dfrac{\partial f_1}{\partial x_i}\\ \vdots\\ \dfrac{\partial f_m}{\partial x_i}\end{bmatrix}
+$$
+
+### 2.3.2 Jacobian Matrix
+
+Line those columns up side by side (equivalently, stack the gradient **rows** of each output):
+
+$$
+J = \nabla_{\mathbf{x}}\mathbf{f} = \frac{d\mathbf{f}}{d\mathbf{x}} =
+\begin{bmatrix}
+\dfrac{\partial f_1}{\partial x_1} & \cdots & \dfrac{\partial f_1}{\partial x_n}\\
+\vdots & \ddots & \vdots\\
+\dfrac{\partial f_m}{\partial x_1} & \cdots & \dfrac{\partial f_m}{\partial x_n}
+\end{bmatrix} \in \mathbb{R}^{m\times n}
+$$
+
+- **Row $i$** = gradient of output $f_i$.
+- **Column $j$** = effect of input $x_j$ on all outputs.
+- Shape: (number of outputs) × (number of inputs).
+
+Near $\mathbf{x}_0$: $\;\mathbf{f}(\mathbf{x}) \approx \mathbf{f}(\mathbf{x}_0) + J(\mathbf{x}_0)(\mathbf{x} - \mathbf{x}_0)$ — the Jacobian is the local linear map.
+
+**Important special case:** for a linear map $\mathbf{f}(\mathbf{x}) = A\mathbf{x}$, the Jacobian is $A$ itself, everywhere.
+
+With Jacobians, the chain rule is matrix multiplication: for $\mathbf{h} = \mathbf{g}\circ\mathbf{f}$, $\;J_{\mathbf{h}} = J_{\mathbf{g}}\,J_{\mathbf{f}}$.
+
+#### Example 1: Compute a Jacobian
+
+Find the Jacobian of $\mathbf{f}(x, y) = \begin{bmatrix}x^2y\\ 5x + \sin y\end{bmatrix}$.
+
+**Solution**
+
+$$
+J = \begin{bmatrix}2xy & x^2\\ 5 & \cos y\end{bmatrix}
+$$
+
+#### Example 2: Jacobian of an element-wise activation
+
+What is the Jacobian of $\mathbf{f}(\mathbf{z}) = \sigma(\mathbf{z})$, the sigmoid applied to each component of $\mathbf{z} \in \mathbb{R}^n$?
+
+**Solution**
+
+Output $i$ only depends on $z_i$, so all off-diagonal entries are zero:
+
+$$
+J = \operatorname{diag}\big(\sigma(z_1)(1 - \sigma(z_1)), \dots, \sigma(z_n)(1 - \sigma(z_n))\big)
+$$
+
+Libraries never build this matrix — they just multiply element-wise, which is the same thing.
+
+### 2.3.3 Jacobian Determinant & Volume
+
+For a square Jacobian ($m = n$), $|\det J|$ is the factor by which $\mathbf{f}$ **locally stretches volume** — exactly like $|\det A|$ for a linear map.
+
+This gives the **change-of-variables** rule for probability densities: if $\mathbf{y} = \mathbf{f}(\mathbf{x})$ is invertible,
+
+$$
+p_{\mathbf{y}}(\mathbf{y}) = p_{\mathbf{x}}(\mathbf{x})\,\left|\det\frac{\partial\mathbf{x}}{\partial\mathbf{y}}\right|
+$$
+
+Density gets diluted where the map stretches and concentrated where it squeezes. **Normalizing flows** chain many invertible maps with cheap Jacobian determinants to turn simple noise into realistic data.
+
+> 🎬 **Animation idea:** a non-linear map warps a fine grid; zoom into any small square and it is transformed into an (almost) parallelogram given by $J$. Colour each cell by $|\det J|$ to show where area expands or shrinks.
+
+#### Example 3: Polar coordinates
+
+Find $\det J$ for $x = r\cos\theta$, $y = r\sin\theta$.
+
+**Solution**
+
+$$
+J = \begin{bmatrix}\dfrac{\partial x}{\partial r} & \dfrac{\partial x}{\partial\theta}\\[4pt] \dfrac{\partial y}{\partial r} & \dfrac{\partial y}{\partial\theta}\end{bmatrix}
+= \begin{bmatrix}\cos\theta & -r\sin\theta\\ \sin\theta & r\cos\theta\end{bmatrix},
+\qquad
+\det J = r\cos^2\theta + r\sin^2\theta = r
+$$
+
+That is why $dx\,dy = r\,dr\,d\theta$ in integrals: area elements grow with the radius.
+
+```python
+import torch
+from torch.autograd.functional import jacobian
+
+def f(v):
+    x, y = v
+    return torch.stack([x ** 2 * y, 5 * x + torch.sin(y)])
+
+v = torch.tensor([1.0, 2.0])
+print(jacobian(f, v))     # [[4, 1], [5, cos(2)]]
+```
+
+> **Key takeaways**
+> - The Jacobian of $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ is $m\times n$: rows are output gradients.
+> - It is the local linear approximation; for $A\mathbf{x}$ it is $A$; the chain rule multiplies Jacobians.
+> - $|\det J|$ is the local volume change — the key to change of variables and normalizing flows.

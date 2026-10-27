@@ -1,0 +1,119 @@
+---
+title: "5.4 Affine Spaces & Maps"
+description: "Affine subspaces as shifted subspaces, parametric lines and planes, and affine maps Wx + b."
+order: 4
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.8.
+
+## Introduction
+
+Subspaces must pass through the origin, but most lines and planes in real life don't. **Affine spaces** are subspaces shifted away from the origin, and **affine maps** are linear maps followed by a shift. A neural-network layer before its activation, $W\mathbf{x} + \mathbf{b}$, is an affine map — so this is the last piece needed to read a network as linear algebra.
+
+### 5.4.1 Affine Subspaces
+
+Take a subspace $U \subseteq V$ and a **support point** $\mathbf{x}_0 \in V$. The **affine subspace** is
+
+$$
+L = \mathbf{x}_0 + U = \{\mathbf{x}_0 + \mathbf{u} : \mathbf{u} \in U\}
+$$
+
+- $U$ is the **direction space**; $\dim L := \dim U$.
+- $L$ is a subspace only if $\mathbf{x}_0 \in U$ (then it passes through the origin).
+- Points are 0-dimensional affine spaces, lines are 1-dimensional, planes 2-dimensional, and $(n-1)$-dimensional ones in $\mathbb{R}^n$ are **hyperplanes**.
+
+The solution set of $A\mathbf{x} = \mathbf{b}$ is exactly an affine subspace: particular solution + null space (topic 3.3).
+
+### 5.4.2 Parametric Lines & Planes
+
+With direction vectors $\mathbf{b}_1, \dots, \mathbf{b}_k$ spanning $U$:
+
+$$
+\text{line: } \mathbf{x} = \mathbf{x}_0 + \lambda\mathbf{b}_1, \qquad
+\text{plane: } \mathbf{x} = \mathbf{x}_0 + \lambda_1\mathbf{b}_1 + \lambda_2\mathbf{b}_2
+$$
+
+A hyperplane in $\mathbb{R}^n$ can also be written with a single equation $\mathbf{w}^\top\mathbf{x} = c$ — the form used for **decision boundaries** of linear classifiers and SVMs.
+
+#### Example 1: A line through two points
+
+Write the line through $\mathbf{p} = [1, 2, 0]^\top$ and $\mathbf{q} = [3, 1, 4]^\top$ in parametric form.
+
+**Solution**
+
+Support point $\mathbf{p}$, direction $\mathbf{q} - \mathbf{p} = [2, -1, 4]^\top$:
+
+$$
+\mathbf{x} = \begin{bmatrix}1\\2\\0\end{bmatrix} + \lambda\begin{bmatrix}2\\-1\\4\end{bmatrix}, \quad \lambda \in \mathbb{R}
+$$
+
+$\lambda = 0$ gives $\mathbf{p}$, $\lambda = 1$ gives $\mathbf{q}$, and $\lambda = 0.5$ gives the midpoint $[2, 1.5, 2]^\top$.
+
+#### Example 2: From equation to parametric form
+
+Write the plane $x + 2y - z = 4$ in $\mathbb{R}^3$ in parametric form.
+
+**Solution**
+
+Solve for $x$: $x = 4 - 2y + z$, with $y = \lambda_1$, $z = \lambda_2$ free:
+
+$$
+\mathbf{x} = \begin{bmatrix}4\\0\\0\end{bmatrix} + \lambda_1\begin{bmatrix}-2\\1\\0\end{bmatrix} + \lambda_2\begin{bmatrix}1\\0\\1\end{bmatrix}
+$$
+
+### 5.4.3 Affine Maps (Wx + b)
+
+An **affine map** is a linear map plus a translation:
+
+$$
+\phi(\mathbf{x}) = A\mathbf{x} + \mathbf{t}
+$$
+
+Properties:
+
+- maps lines to lines and keeps parallel lines parallel;
+- keeps ratios along a line (midpoints go to midpoints);
+- does **not** keep the origin fixed (unless $\mathbf{t} = \mathbf{0}$);
+- a composition of affine maps is affine: $A_2(A_1\mathbf{x} + \mathbf{t}_1) + \mathbf{t}_2 = (A_2A_1)\mathbf{x} + (A_2\mathbf{t}_1 + \mathbf{t}_2)$.
+
+**In neural networks:** a dense layer computes $\mathbf{h} = \sigma(W\mathbf{x} + \mathbf{b})$. Without the non-linearity $\sigma$, stacking any number of layers gives just **one** affine map — the network could only draw straight decision boundaries. Activations like ReLU are what let deep networks bend space.
+
+**Homogeneous-coordinates trick:** append a 1 to $\mathbf{x}$ and the affine map becomes a single matrix:
+
+$$
+\begin{bmatrix}A\mathbf{x} + \mathbf{t}\\1\end{bmatrix} = \begin{bmatrix}A & \mathbf{t}\\ \mathbf{0}^\top & 1\end{bmatrix}\begin{bmatrix}\mathbf{x}\\1\end{bmatrix}
+$$
+
+This is how graphics engines and the "add a column of ones for the bias" trick in linear regression work.
+
+> 🎬 **Animation idea:** a grid transformed by $W\mathbf{x}$ (origin fixed), then a slider adds $\mathbf{b}$ and the whole grid slides. A second panel applies ReLU afterwards and shows the grid fold.
+
+#### Example 3: Apply an affine map
+
+Compute $\phi(\mathbf{x}) = W\mathbf{x} + \mathbf{b}$ for $W = \begin{bmatrix}1 & 2\\0 & -1\end{bmatrix}$, $\mathbf{b} = [1, 3]^\top$, $\mathbf{x} = [2, 1]^\top$. Is $\phi(\mathbf{0}) = \mathbf{0}$?
+
+**Solution**
+
+$$
+W\mathbf{x} = \begin{bmatrix}2 + 2\\0 - 1\end{bmatrix} = \begin{bmatrix}4\\-1\end{bmatrix}, \qquad
+\phi(\mathbf{x}) = \begin{bmatrix}5\\2\end{bmatrix}
+$$
+
+$\phi(\mathbf{0}) = \mathbf{b} = [1, 3]^\top \ne \mathbf{0}$, so $\phi$ is affine but not linear.
+
+```python
+import numpy as np
+
+W = np.array([[1., 2.], [0., -1.]])
+b = np.array([1., 3.])
+x = np.array([2., 1.])
+print(W @ x + b)                      # [5. 2.]
+
+M = np.block([[W, b[:, None]], [np.zeros((1, 2)), np.ones((1, 1))]])
+print(M @ np.append(x, 1.0))          # [5. 2. 1.] -> same via homogeneous coordinates
+```
+
+> **Key takeaways**
+> - Affine subspace = support point + subspace; solution sets of $A\mathbf{x} = \mathbf{b}$ are affine.
+> - Lines/planes: $\mathbf{x}_0 + \sum\lambda_i\mathbf{b}_i$; hyperplanes: $\mathbf{w}^\top\mathbf{x} = c$.
+> - Affine map = $A\mathbf{x} + \mathbf{t}$; a network layer is affine + non-linearity.

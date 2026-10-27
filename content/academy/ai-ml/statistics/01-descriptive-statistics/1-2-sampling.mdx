@@ -1,0 +1,99 @@
+---
+title: "1.2 Sampling"
+description: "Populations and samples, sampling distributions and standard error, and the central limit theorem."
+order: 2
+---
+
+> **Book reference:** Statistics extension; builds on *Mathematics for Machine Learning*, §6.4 and §6.5.
+
+## Introduction
+
+We almost never see the whole population — all users, all images, all future data. We see a **sample** and use it to estimate population quantities. The key question is: **how much would our estimate change if we drew a different sample?** The answer comes from sampling distributions and the central limit theorem, the foundation of confidence intervals, A/B tests and error bars on model accuracy.
+
+### 1.2.1 Population vs Sample
+
+| | Population | Sample |
+|---|---|---|
+| what | every unit we care about | the units we actually observed |
+| mean | $\mu$ (parameter, unknown) | $\bar{x}$ (statistic, computed) |
+| std | $\sigma$ | $s$ |
+| size | often huge or infinite | $N$ |
+
+A **statistic** is any number computed from the sample; it is used to **estimate** a population **parameter**.
+
+Good inference needs a **representative** sample — usually a **random** one. Biased samples (only users who reply to surveys, only daytime photos) give biased estimates no matter how large $N$ is. In ML, **training data that doesn't represent deployment data** is the same problem: distribution shift.
+
+### 1.2.2 Sampling Distributions
+
+A statistic like $\bar{x}$ is itself **random**: a new sample gives a new value. Its distribution over repeated samples is its **sampling distribution**.
+
+For i.i.d. samples from a population with mean $\mu$ and variance $\sigma^2$:
+
+$$
+\mathbb{E}[\bar{x}] = \mu, \qquad \mathbb{V}[\bar{x}] = \frac{\sigma^2}{N}
+$$
+
+The **standard error** is the standard deviation of the estimate:
+
+$$
+\operatorname{SE}(\bar{x}) = \frac{\sigma}{\sqrt N} \approx \frac{s}{\sqrt N}
+$$
+
+Precision improves only with $\sqrt N$: **4× the data halves the error**.
+
+#### Example 1: Standard error of accuracy
+
+A classifier is correct on 900 of 1000 test examples. Estimate its accuracy and standard error.
+
+**Solution**
+
+Each example is a Bernoulli trial with estimated $\hat p = 0.9$. Its standard deviation is $\sqrt{0.9\cdot0.1} = 0.3$, so
+
+$$
+\operatorname{SE} = \frac{0.3}{\sqrt{1000}} \approx 0.0095
+$$
+
+Accuracy $\approx 90\% \pm 0.95\%$ (one standard error). Two models whose accuracies differ by 0.3% on this test set are not reliably different.
+
+### 1.2.3 Central Limit Theorem
+
+**Central limit theorem (CLT).** For i.i.d. samples with finite variance, the distribution of the sample mean approaches a Gaussian as $N$ grows — **whatever the shape of the original distribution**:
+
+$$
+\bar{x} \;\approx\; \mathcal{N}\!\left(\mu,\; \frac{\sigma^2}{N}\right)
+\qquad\Longleftrightarrow\qquad
+\frac{\bar{x} - \mu}{\sigma/\sqrt N} \;\approx\; \mathcal{N}(0, 1)
+$$
+
+Rule of thumb: $N \ge 30$ is often enough, more for very skewed data.
+
+Why it matters:
+
+- justifies Gaussian-based confidence intervals and tests for means and proportions;
+- explains why Gaussian noise is such a good default: measurement errors are sums of many small effects;
+- mini-batch gradients are averages, so they are approximately Gaussian around the full gradient, with noise shrinking like $1/\sqrt{B}$ for batch size $B$.
+
+> 🎬 **Animation idea:** start with a very skewed distribution (e.g. exponential). Repeatedly draw samples of size $N$ and drop each sample mean into a histogram. With $N = 1$ the histogram is skewed; as a slider raises $N$, it becomes a narrow bell curve.
+
+#### Example 2: Applying the CLT
+
+Delivery times have mean 30 minutes and standard deviation 12 minutes (and are skewed). For a random sample of 36 deliveries, what is the approximate probability that the sample mean exceeds 34 minutes?
+
+**Solution**
+
+$\operatorname{SE} = 12/\sqrt{36} = 2$. $\;z = \frac{34 - 30}{2} = 2$. By the CLT, $P(\bar{x} > 34) \approx P(Z > 2) \approx 0.023$.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(0)
+pop = rng.exponential(scale=30, size=1_000_000)        # skewed population
+for N in (1, 5, 36):
+    means = rng.choice(pop, size=(20_000, N)).mean(axis=1)
+    print(N, round(means.mean(), 2), round(means.std(), 2), round(pop.std() / np.sqrt(N), 2))
+```
+
+> **Key takeaways**
+> - Samples estimate population parameters; representativeness matters more than size.
+> - $\bar{x}$ has mean $\mu$ and standard error $\sigma/\sqrt N$ — accuracy improves with $\sqrt N$.
+> - CLT: sample means are approximately Gaussian for large $N$, whatever the data's shape.

@@ -183,6 +183,10 @@ type Props = {
   textbookMarkdown?: string | null;
   subtopics?: SubtopicSection[];
   children?: React.ReactNode;
+  /** Overrides the default `/academy/{grade}/{subject}` subject URL. */
+  baseHref?: string;
+  /** Overrides the grade shown in the breadcrumb and back label. */
+  gradeLabel?: string;
 };
 
 let cachedAcademyLeftNavOpen = true;
@@ -213,6 +217,8 @@ export default function AcademyLessonPageLayout({
   textbookMarkdown,
   subtopics: propSubtopics,
   children,
+  baseHref = `/academy/${grade}/${subject}`,
+  gradeLabel = grade,
 }: Props) {
   const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
   const [theme, setTheme] = useState<ReaderTheme>("paper");
@@ -497,10 +503,10 @@ export default function AcademyLessonPageLayout({
 
     return filtered.map((t) => ({
       label: t.frontmatter.title ?? t.slug,
-      href: `/academy/${grade}/${subject}/${categorySlug}/${t.slug}`,
+      href: `${baseHref}/${categorySlug}/${t.slug}`,
       active: t.slug === currentTopicSlug,
     }));
-  }, [sideNavItems, topicsInCategory, grade, subject, categorySlug, currentTopicSlug]);
+  }, [sideNavItems, topicsInCategory, baseHref, categorySlug, currentTopicSlug]);
 
   const currentNavIdx = effectiveSideNavItems.findIndex((t) => t.active);
   const prevNav = currentNavIdx > 0 ? effectiveSideNavItems[currentNavIdx - 1] : undefined;
@@ -509,7 +515,7 @@ export default function AcademyLessonPageLayout({
       ? effectiveSideNavItems[currentNavIdx + 1]
       : undefined;
 
-  const subjectIndexHref = `/academy/${grade}/${subject}`;
+  const subjectIndexHref = baseHref;
 
   // Restore saved preferences
   useEffect(() => {
@@ -662,7 +668,7 @@ export default function AcademyLessonPageLayout({
   const effectiveBackLabel =
     propBackLabel?.trim() ||
     sideNavTitle?.trim() ||
-    `${subjectDisplayName(subject)} (${grade})`;
+    `${subjectDisplayName(subject)} (${gradeLabel})`;
   const effectiveBackHref = backHref || subjectIndexHref;
 
   const hasExercises = (exerciseQuestions && exerciseQuestions.length > 0) || !!exerciseMarkdown;
@@ -1296,7 +1302,7 @@ export default function AcademyLessonPageLayout({
               {/* Category Kicker Breadcrumb */}
               <div className="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
                 <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#00A890]">
-                  <span>{grade.toUpperCase()}</span>
+                  <span>{gradeLabel.toUpperCase()}</span>
                   <span>•</span>
                   <span>{subjectDisplayName(subject)}</span>
                   <span>•</span>

@@ -1,0 +1,93 @@
+---
+title: "4.1 Groups & Vector Spaces"
+description: "Groups as the warm-up, the formal definition of a vector space, and examples beyond arrows."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.4.1 and §2.4.2.
+
+## Introduction
+
+In Chapter 1 we said a vector is "anything you can add and scale". This topic makes that precise. We first look at **groups** — sets with one well-behaved operation — and then define a **vector space**: a set where addition and scaling follow a short list of rules. Everything later in linear algebra (basis, rank, projections, eigenvectors) is built on these rules.
+
+### 4.1.1 Groups
+
+A **group** $(G, \otimes)$ is a set $G$ with an operation $\otimes$ such that:
+
+1. **Closure:** $x \otimes y \in G$ for all $x, y \in G$
+2. **Associativity:** $(x \otimes y) \otimes z = x \otimes (y \otimes z)$
+3. **Neutral element:** there is $e \in G$ with $x \otimes e = e \otimes x = x$
+4. **Inverse element:** every $x$ has a $y$ with $x \otimes y = y \otimes x = e$
+
+If additionally $x \otimes y = y \otimes x$ always, the group is **Abelian** (commutative).
+
+| Set and operation | Group? | Why |
+|---|---|---|
+| $(\mathbb{Z}, +)$ | ✅ Abelian | neutral $0$, inverse $-x$ |
+| $(\mathbb{N}, +)$ | ❌ | no inverses (no negative numbers) |
+| $(\mathbb{R}\setminus\{0\}, \cdot)$ | ✅ Abelian | neutral $1$, inverse $1/x$ |
+| $(\mathbb{R}, \cdot)$ | ❌ | $0$ has no inverse |
+| $(\mathbb{R}^n, +)$ | ✅ Abelian | neutral $\mathbf{0}$, inverse $-\mathbf{x}$ |
+| invertible $n\times n$ matrices, $\cdot$ | ✅ **not** Abelian | the *general linear group* $GL(n,\mathbb{R})$; $AB \ne BA$ |
+
+#### Example 1: Is it a group?
+
+Is the set of $2\times2$ matrices with **all** real entries, under matrix multiplication, a group?
+
+**Solution**
+
+No. Closure and associativity hold, and $I$ is a neutral element, but singular matrices such as $\begin{bmatrix}1&2\\2&4\end{bmatrix}$ have no inverse. Restricting to invertible matrices gives the group $GL(2,\mathbb{R})$.
+
+### 4.1.2 Vector Space Definition
+
+A **real vector space** $V$ is a set with two operations,
+
+$$
++ : V \times V \to V \quad (\text{add two vectors}), \qquad
+\cdot : \mathbb{R} \times V \to V \quad (\text{scale a vector}),
+$$
+
+such that:
+
+1. $(V, +)$ is an **Abelian group** (closure, associativity, zero vector $\mathbf{0}$, opposites $-\mathbf{x}$, commutativity);
+2. **Distributivity:** $\lambda(\mathbf{x} + \mathbf{y}) = \lambda\mathbf{x} + \lambda\mathbf{y}$ and $(\lambda + \psi)\mathbf{x} = \lambda\mathbf{x} + \psi\mathbf{x}$;
+3. **Associativity of scaling:** $\lambda(\psi\mathbf{x}) = (\lambda\psi)\mathbf{x}$;
+4. **Neutral scalar:** $1 \cdot \mathbf{x} = \mathbf{x}$.
+
+Elements of $V$ are called **vectors**; the real numbers are **scalars**. Note that a vector space has **no** built-in way to multiply two vectors together — that requires extra structure (like an inner product, see Chapter 6).
+
+> 🎬 **Animation idea:** a checklist of the axioms; pick a candidate set (arrows, polynomials, positive numbers…) and watch each rule tick green or turn red with a counter-example.
+
+### 4.1.3 Examples
+
+- $\mathbb{R}^n$ with component-wise addition and scaling — the main example in ML.
+- $\mathbb{R}^{m\times n}$: all $m\times n$ matrices with entry-wise addition and scaling.
+- Polynomials of degree $\le k$: adding or scaling them gives another such polynomial.
+- All functions $f: \mathbb{R} \to \mathbb{R}$ with $(f+g)(x) = f(x) + g(x)$ and $(\lambda f)(x) = \lambda f(x)$.
+
+Non-examples:
+
+- Vectors in $\mathbb{R}^2$ with **positive** entries only: $-1 \cdot [1, 1]^\top$ leaves the set.
+- Polynomials of degree **exactly** 2: $(x^2 + x) + (-x^2) = x$ has degree 1.
+
+#### Example 2: Matrices as a vector space
+
+Explain why the set of $2\times3$ matrices is a vector space, and give its zero vector.
+
+**Solution**
+
+Adding two $2\times3$ matrices entry by entry gives a $2\times3$ matrix, and so does scaling one; all the rules hold because they hold entry by entry for real numbers. The zero vector is the zero matrix $\begin{bmatrix}0&0&0\\0&0&0\end{bmatrix}$. (It behaves exactly like $\mathbb{R}^6$ — each matrix is 6 numbers.)
+
+```python
+import numpy as np
+
+p = np.poly1d([1, 0, 1])   # x^2 + 1
+q = np.poly1d([3, 0])      # 3x
+print(p + q)               # x^2 + 3x + 1 -> still a polynomial
+print(2 * p)               # 2x^2 + 2
+```
+
+> **Key takeaways**
+> - A group is a set with one operation that is closed, associative, has a neutral element and inverses.
+> - A vector space is an Abelian group under $+$ plus compatible scaling.
+> - $\mathbb{R}^n$, matrices, polynomials and functions are all vector spaces.

@@ -1,0 +1,89 @@
+---
+title: "4.3 Markov Chain Monte Carlo"
+description: "Markov chains and stationary distributions, and the intuition behind the Metropolis–Hastings algorithm."
+order: 3
+---
+
+> **Book reference:** Statistics extension — MCMC is the standard way to sample from Bayesian posteriors.
+
+## Introduction
+
+Bayesian inference needs samples from a posterior $p(\boldsymbol{\theta} \mid \mathcal{D}) \propto p(\mathcal{D} \mid \boldsymbol{\theta})p(\boldsymbol{\theta})$ that we can only evaluate **up to a constant**, often in many dimensions. Importance sampling breaks down there. **Markov chain Monte Carlo (MCMC)** instead builds a random walk that, after a while, visits each region in proportion to its probability. Its samples can then be averaged like ordinary Monte Carlo samples.
+
+### 4.3.1 Markov Chains
+
+A **Markov chain** is a sequence of random states where the next state depends only on the current one:
+
+$$
+p(\mathbf{x}_{t+1} \mid \mathbf{x}_t, \mathbf{x}_{t-1}, \dots) = T(\mathbf{x}_{t+1} \mid \mathbf{x}_t)
+$$
+
+$T$ is the **transition kernel** (for finitely many states, a matrix whose rows sum to 1).
+
+A distribution $\pi$ is **stationary** if one step of the chain leaves it unchanged: $\pi T = \pi$ — it is a left **eigenvector** of $T$ with eigenvalue 1. Under mild conditions (the chain can reach every state and doesn't cycle periodically), the chain converges to $\pi$ from **any** starting point.
+
+#### Example 1: A weather chain
+
+Tomorrow's weather depends only on today's: from sun, 90% sun / 10% rain; from rain, 50% / 50%. Find the stationary distribution.
+
+**Solution**
+
+$T = \begin{bmatrix}0.9 & 0.1\\0.5 & 0.5\end{bmatrix}$. Solve $\pi_{\text{rain}} = 0.1\pi_{\text{sun}} + 0.5\pi_{\text{rain}}$, i.e. $0.5\pi_{\text{rain}} = 0.1\pi_{\text{sun}}$, so $\pi_{\text{sun}} = 5\pi_{\text{rain}}$. With $\pi_{\text{sun}} + \pi_{\text{rain}} = 1$: $\pi = (\tfrac56, \tfrac16)$. In the long run, $83\%$ of days are sunny regardless of today's weather.
+
+**MCMC's idea:** turn this around — **design** a chain whose stationary distribution is the target $p$, run it, and use its states as samples.
+
+### 4.3.2 Metropolis–Hastings Intuition
+
+Given an unnormalised target $\tilde p(\mathbf{x}) \propto p(\mathbf{x})$ and a **proposal** $q(\mathbf{x}' \mid \mathbf{x})$ (e.g. a small Gaussian step around $\mathbf{x}$):
+
+1. From the current state $\mathbf{x}$, propose $\mathbf{x}' \sim q(\cdot \mid \mathbf{x})$.
+2. Compute the **acceptance probability**
+$$
+a = \min\!\left(1,\; \frac{\tilde p(\mathbf{x}')\,q(\mathbf{x} \mid \mathbf{x}')}{\tilde p(\mathbf{x})\,q(\mathbf{x}' \mid \mathbf{x})}\right)
+$$
+   (for a symmetric proposal the $q$ terms cancel: $a = \min(1, \tilde p(\mathbf{x}')/\tilde p(\mathbf{x}))$ — plain **Metropolis**).
+3. With probability $a$, move to $\mathbf{x}'$; otherwise **stay** at $\mathbf{x}$ (and record $\mathbf{x}$ again).
+
+Intuition: **always** accept moves uphill; accept downhill moves **sometimes**, in proportion to how much less probable the new point is. The unknown normalising constant cancels in the ratio — that's why MCMC works for posteriors.
+
+Practical points:
+
+- **Burn-in:** discard early samples taken before the chain reached the high-probability region.
+- **Step size:** too small → the chain crawls; too large → most proposals are rejected. Tune for a moderate acceptance rate.
+- **Correlation:** successive samples are correlated, so $S$ MCMC samples carry less information than $S$ independent ones; check convergence with several chains.
+- Modern samplers such as **Hamiltonian Monte Carlo** (used in Stan and PyMC) use gradients of $\log p$ to make long, well-directed moves in high dimensions.
+
+> 🎬 **Animation idea:** a walker on a 2-D contour map of a banana-shaped posterior; green arrows for accepted proposals, red crosses for rejected ones, and a histogram of visited points slowly filling in the shape.
+
+#### Example 2: One Metropolis step
+
+Target $\tilde p(x) = e^{-x^2/2}$ (an unnormalised standard normal). Current $x = 1$, proposal $x' = 2$. What is the acceptance probability? What about $x' = 0.5$?
+
+**Solution**
+
+$x' = 2$: $a = \min\left(1, \frac{e^{-2}}{e^{-0.5}}\right) = e^{-1.5} \approx 0.223$ — accepted about 22% of the time.
+
+$x' = 0.5$: $\frac{e^{-0.125}}{e^{-0.5}} = e^{0.375} > 1$, so $a = 1$ — always accepted (uphill).
+
+```python
+import numpy as np
+
+def log_p(x):
+    return -0.5 * x ** 2          # unnormalised log-target: standard normal
+
+rng = np.random.default_rng(0)
+x, samples, accepted = 3.0, [], 0
+for t in range(50_000):
+    prop = x + rng.normal(scale=1.0)
+    if np.log(rng.uniform()) < log_p(prop) - log_p(x):
+        x, accepted = prop, accepted + 1
+    samples.append(x)
+
+samples = np.array(samples[5_000:])    # drop burn-in
+print(samples.mean(), samples.var(), accepted / 50_000)   # ~0, ~1, ~0.7
+```
+
+> **Key takeaways**
+> - A Markov chain's next state depends only on the current one; it converges to a stationary distribution $\pi T = \pi$.
+> - MCMC builds a chain whose stationary distribution is the target, using only an unnormalised density.
+> - Metropolis–Hastings: propose, accept with $\min(1, \text{ratio})$; discard burn-in and mind correlation.

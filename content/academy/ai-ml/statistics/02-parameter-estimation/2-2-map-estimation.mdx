@@ -1,0 +1,95 @@
+---
+title: "2.2 MAP Estimation"
+description: "Adding a prior to the likelihood, the MAP estimate, and why MAP is the same as regularization."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §8.3.2 (maximum a posteriori estimation).
+
+## Introduction
+
+Maximum likelihood trusts the data completely, which goes wrong when data are scarce or models are flexible. **Maximum a posteriori (MAP)** estimation adds what we believed **before** seeing data — a **prior** — and picks the most probable parameters after combining both. It turns out that the familiar trick of **regularization** is exactly MAP estimation.
+
+### 2.2.1 Adding a Prior
+
+By Bayes' theorem, the posterior over parameters is
+
+$$
+p(\boldsymbol{\theta} \mid \mathcal{D}) = \frac{p(\mathcal{D} \mid \boldsymbol{\theta})\,p(\boldsymbol{\theta})}{p(\mathcal{D})} \;\propto\; \underbrace{p(\mathcal{D} \mid \boldsymbol{\theta})}_{\text{likelihood}}\;\underbrace{p(\boldsymbol{\theta})}_{\text{prior}}
+$$
+
+The prior encodes assumptions such as "weights are probably small" or "a coin is probably roughly fair".
+
+### 2.2.2 MAP Estimate
+
+The **MAP estimate** is the mode (peak) of the posterior:
+
+$$
+\hat{\boldsymbol{\theta}}_{\text{MAP}} = \arg\max_{\boldsymbol{\theta}}\; p(\mathcal{D} \mid \boldsymbol{\theta})\,p(\boldsymbol{\theta})
+= \arg\min_{\boldsymbol{\theta}}\;\Big[-\log p(\mathcal{D} \mid \boldsymbol{\theta}) - \log p(\boldsymbol{\theta})\Big]
+$$
+
+The evidence $p(\mathcal{D})$ doesn't depend on $\boldsymbol{\theta}$, so it drops out.
+
+- With a **flat** prior, MAP = MLE.
+- As $N$ grows, the likelihood dominates and MAP → MLE.
+- MAP returns a single point; fully Bayesian methods keep the whole posterior to express uncertainty.
+
+#### Example 1: MAP for a coin
+
+A coin shows 3 heads in 3 flips. With a $\operatorname{Beta}(\alpha, \beta)$ prior, the posterior is $\operatorname{Beta}(\alpha + h, \beta + t)$ and its mode is $\frac{\alpha + h - 1}{\alpha + \beta + N - 2}$. Compare the MLE with the MAP for a $\operatorname{Beta}(2, 2)$ prior.
+
+**Solution**
+
+MLE: $\hat\mu = \frac33 = 1$ — tails "impossible".
+
+MAP: $\hat\mu = \frac{2 + 3 - 1}{2 + 2 + 3 - 2} = \frac45 = 0.8$. The gentle prior toward fairness gives a more sensible estimate.
+
+### 2.2.3 MAP = Regularization
+
+Take linear regression with Gaussian noise (likelihood) and a **Gaussian prior** on the weights, $\mathbf{w} \sim \mathcal{N}(\mathbf{0}, \tau^2I)$:
+
+$$
+-\log p(\mathbf{w} \mid \mathcal{D}) = \frac{1}{2\sigma^2}\sum_n(y_n - \mathbf{w}^\top\mathbf{x}_n)^2 + \frac{1}{2\tau^2}\|\mathbf{w}\|_2^2 + \text{const}
+$$
+
+Multiply by $2\sigma^2$: this is **ridge regression** with $\lambda = \sigma^2/\tau^2$:
+
+$$
+\hat{\mathbf{w}}_{\text{MAP}} = \arg\min_{\mathbf{w}}\;\|X\mathbf{w} - \mathbf{y}\|^2 + \lambda\|\mathbf{w}\|_2^2 = (X^\top X + \lambda I)^{-1}X^\top\mathbf{y}
+$$
+
+| Prior on weights | Regularizer | Name |
+|---|---|---|
+| Gaussian $\mathcal{N}(0, \tau^2)$ | $\lambda\|\mathbf{w}\|_2^2$ | ridge / L2 / weight decay |
+| Laplace | $\lambda\|\mathbf{w}\|_1$ | lasso / L1 (sparse weights) |
+| flat | none | plain MLE |
+
+A **tighter** prior (smaller $\tau$) means **stronger** regularization (larger $\lambda$). Choosing $\lambda$ by validation is choosing how much to trust the prior.
+
+> 🎬 **Animation idea:** a 1-D posterior shown as the product of a likelihood curve and a prior curve; sliders for the amount of data and the prior width show the MAP point moving between the prior mean and the MLE.
+
+#### Example 2: One-dimensional ridge
+
+With one feature, data $\sum_n x_n^2 = 10$, $\sum_n x_ny_n = 20$, compute the MLE weight and the MAP weight with $\lambda = 10$.
+
+**Solution**
+
+MLE: $\hat w = \frac{20}{10} = 2$. MAP (ridge): $\hat w = \frac{20}{10 + 10} = 1$. The prior shrinks the weight toward 0.
+
+```python
+import numpy as np
+from sklearn.linear_model import LinearRegression, Ridge
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(20, 10))
+y = X[:, 0] * 3 + rng.normal(scale=2, size=20)
+
+print(np.round(LinearRegression(fit_intercept=False).fit(X, y).coef_, 2))
+print(np.round(Ridge(alpha=10, fit_intercept=False).fit(X, y).coef_, 2))   # shrunk toward 0
+```
+
+> **Key takeaways**
+> - MAP maximises likelihood × prior; it equals MLE with a flat prior or lots of data.
+> - Gaussian prior ⇔ L2 (ridge, weight decay); Laplace prior ⇔ L1 (lasso).
+> - Regularization strength $\lambda$ = how strongly you trust the prior.

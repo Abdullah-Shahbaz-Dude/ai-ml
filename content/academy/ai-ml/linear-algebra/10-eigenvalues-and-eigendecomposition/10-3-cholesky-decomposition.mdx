@@ -1,0 +1,114 @@
+---
+title: "10.3 Cholesky Decomposition"
+description: "Symmetric positive definite matrices revisited, the Cholesky factor L·Lᵀ, and its uses in ML."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §4.3.
+
+## Introduction
+
+For positive numbers we can take square roots: $9 = 3\cdot3$. **Symmetric positive definite** matrices have an equivalent — the **Cholesky decomposition** $A = LL^\top$, with $L$ lower triangular. It is about twice as fast as general elimination and is the standard way to work with covariance matrices: sampling from Gaussians, computing log-determinants, and solving systems in Gaussian processes.
+
+### 10.3.1 SPD Revisited
+
+$A \in \mathbb{R}^{n\times n}$ is **symmetric positive definite (SPD)** if
+
+$$
+A = A^\top \quad\text{and}\quad \mathbf{x}^\top A\mathbf{x} > 0 \text{ for all } \mathbf{x} \ne \mathbf{0}
+$$
+
+Equivalent checks for a symmetric matrix:
+
+- all **eigenvalues** are positive;
+- all **leading principal minors** (determinants of the top-left $1\times1$, $2\times2$, … blocks) are positive;
+- it has a Cholesky decomposition (below).
+
+Where SPD matrices come from in ML: covariance matrices (positive semi-definite, SPD when no feature is a combination of others), $X^\top X + \lambda I$ in ridge regression, kernel matrices, and Hessians at a strict minimum.
+
+### 10.3.2 Cholesky Factor
+
+**Theorem.** Every SPD matrix $A$ can be written uniquely as
+
+$$
+A = LL^\top
+$$
+
+where $L$ is **lower triangular** with **positive diagonal** entries. $L$ is the **Cholesky factor** — a "square root" of $A$.
+
+For a $3\times3$ matrix, multiplying out $LL^\top$ and matching entries gives the formulas one entry at a time:
+
+$$
+l_{11} = \sqrt{a_{11}},\quad l_{21} = \frac{a_{21}}{l_{11}},\quad l_{31} = \frac{a_{31}}{l_{11}},\quad
+l_{22} = \sqrt{a_{22} - l_{21}^2},\quad
+l_{32} = \frac{a_{32} - l_{31}l_{21}}{l_{22}},\quad
+l_{33} = \sqrt{a_{33} - l_{31}^2 - l_{32}^2}
+$$
+
+If a square root of a negative number ever appears, $A$ was not positive definite.
+
+#### Example 1: Cholesky of a 2×2
+
+Find the Cholesky factor of $A = \begin{bmatrix}4 & 2\\2 & 5\end{bmatrix}$.
+
+**Solution**
+
+$l_{11} = \sqrt4 = 2$, $\;l_{21} = 2/2 = 1$, $\;l_{22} = \sqrt{5 - 1^2} = 2$:
+
+$$
+L = \begin{bmatrix}2 & 0\\1 & 2\end{bmatrix}, \qquad
+LL^\top = \begin{bmatrix}4 & 2\\2 & 1 + 4\end{bmatrix} = A \;✓
+$$
+
+#### Example 2: Cholesky of a 3×3
+
+Find $L$ for $A = \begin{bmatrix}4 & 2 & 2\\2 & 10 & 7\\2 & 7 & 21\end{bmatrix}$.
+
+**Solution**
+
+$l_{11} = 2$, $l_{21} = 1$, $l_{31} = 1$; $\;l_{22} = \sqrt{10 - 1} = 3$; $\;l_{32} = (7 - 1\cdot1)/3 = 2$; $\;l_{33} = \sqrt{21 - 1 - 4} = 4$.
+
+$$
+L = \begin{bmatrix}2 & 0 & 0\\1 & 3 & 0\\1 & 2 & 4\end{bmatrix}
+$$
+
+### 10.3.3 Uses in ML
+
+**1. Sampling from a multivariate Gaussian.** To draw $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}, \Sigma)$: factor $\Sigma = LL^\top$, draw standard normal $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, I)$, and set
+
+$$
+\mathbf{x} = \boldsymbol{\mu} + L\mathbf{z}
+$$
+
+Its covariance is $L\,I\,L^\top = \Sigma$ ✓. This is also the **reparameterization trick** used in VAEs.
+
+**2. Cheap log-determinants.** $\det A = \det L\det L^\top = \prod_i l_{ii}^2$, so
+
+$$
+\log\det A = 2\sum_i \log l_{ii}
+$$
+
+— numerically stable, and needed in every Gaussian log-likelihood.
+
+**3. Solving systems.** $A\mathbf{x} = \mathbf{b}$ becomes two triangular solves: $L\mathbf{y} = \mathbf{b}$ (forward), then $L^\top\mathbf{x} = \mathbf{y}$ (backward). Gaussian processes and ridge regression do this.
+
+> 🎬 **Animation idea:** a cloud of round standard-normal points; apply $L$ and watch it stretch and tilt into an ellipse that matches the target covariance, with the ellipse of $\Sigma$ drawn on top.
+
+```python
+import numpy as np
+
+A = np.array([[4., 2., 2.], [2., 10., 7.], [2., 7., 21.]])
+L = np.linalg.cholesky(A)
+print(L)                                         # [[2 0 0] [1 3 0] [1 2 4]]
+print(2 * np.log(np.diag(L)).sum(), np.log(np.linalg.det(A)))   # same log-det
+
+mu = np.zeros(3)
+Z = np.random.randn(10_000, 3)
+X = mu + Z @ L.T                                 # samples from N(mu, A)
+print(np.round(np.cov(X.T), 1))                  # ~ A
+```
+
+> **Key takeaways**
+> - Every SPD matrix factors uniquely as $A = LL^\top$ with $L$ lower triangular.
+> - Compute $L$ entry by entry; a negative under the square root means "not positive definite".
+> - Used to sample Gaussians ($\boldsymbol{\mu} + L\mathbf{z}$), compute log-determinants, and solve SPD systems fast.

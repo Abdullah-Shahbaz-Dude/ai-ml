@@ -1,0 +1,85 @@
+---
+title: "2.1 Momentum"
+description: "Heavy-ball momentum and Nesterov momentum for faster, smoother gradient descent."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §7.1.2.
+
+## Introduction
+
+Plain gradient descent zig-zags across narrow valleys and crawls along their floor. **Momentum** fixes this by letting the optimizer **remember** its recent direction, like a heavy ball rolling downhill: oscillations across the valley cancel out, while consistent motion along it builds up speed. Almost all deep-learning optimizers use some form of momentum.
+
+### 2.1.1 Heavy-Ball Momentum
+
+Keep a **velocity** $\mathbf{v}$ that is an exponentially decaying sum of past gradients:
+
+$$
+\mathbf{v}_{k+1} = \beta\,\mathbf{v}_k + \nabla f(\boldsymbol{\theta}_k), \qquad
+\boldsymbol{\theta}_{k+1} = \boldsymbol{\theta}_k - \eta\,\mathbf{v}_{k+1}
+$$
+
+- $\beta \in [0, 1)$ is the **momentum coefficient** (typically $0.9$). $\beta = 0$ gives plain gradient descent.
+- If the gradient points the same way for many steps, the velocity grows to about $\frac{1}{1 - \beta}$ times one gradient — a $10\times$ effective speed-up for $\beta = 0.9$.
+- Components that flip sign from step to step (the zig-zag across a ravine) **cancel** in the sum.
+
+(*Mathematics for Machine Learning* writes the same idea as $\boldsymbol{\theta}_{k+1} = \boldsymbol{\theta}_k - \eta\nabla f(\boldsymbol{\theta}_k) + \alpha\,\Delta\boldsymbol{\theta}_k$, where $\Delta\boldsymbol{\theta}_k$ is the previous step.)
+
+> 🎬 **Animation idea:** two balls in a long narrow valley, one with plain gradient descent and one with momentum. The plain one bounces wall to wall; the momentum ball settles into the valley floor and accelerates toward the minimum.
+
+#### Example 1: Velocity build-up
+
+With constant gradient $g = 1$, $\beta = 0.9$ and $\mathbf{v}_0 = 0$, compute the velocity for the first four steps.
+
+**Solution**
+
+$v_1 = 1$, $\;v_2 = 0.9 + 1 = 1.9$, $\;v_3 = 1.71 + 1 = 2.71$, $\;v_4 = 2.439 + 1 = 3.439$ — approaching the limit $\frac{1}{1 - 0.9} = 10$.
+
+#### Example 2: Oscillations cancel
+
+The gradient alternates $+1, -1, +1, -1$. With $\beta = 0.9$ and $\mathbf{v}_0 = 0$, what happens to the velocity?
+
+**Solution**
+
+$v_1 = 1$, $\;v_2 = 0.9 - 1 = -0.1$, $\;v_3 = -0.09 + 1 = 0.91$, $\;v_4 = 0.819 - 1 = -0.181$. The velocity stays small (it settles around $\pm\frac{1}{1 + \beta} \approx \pm0.53$), so the bouncing direction is damped compared with a consistent direction, which grows to 10.
+
+### 2.1.2 Nesterov Momentum
+
+**Nesterov accelerated gradient** looks ahead before computing the gradient: evaluate it at the point where momentum is about to carry us.
+
+$$
+\mathbf{v}_{k+1} = \beta\,\mathbf{v}_k + \nabla f(\boldsymbol{\theta}_k - \eta\beta\,\mathbf{v}_k), \qquad
+\boldsymbol{\theta}_{k+1} = \boldsymbol{\theta}_k - \eta\,\mathbf{v}_{k+1}
+$$
+
+If the ball is about to overshoot, the look-ahead gradient already points back and **brakes** earlier. Nesterov momentum often converges a little faster and more stably, and for convex problems it achieves the theoretically optimal rate for first-order methods.
+
+| | Plain GD | Heavy-ball | Nesterov |
+|---|---|---|---|
+| uses past steps | no | yes | yes |
+| gradient evaluated at | current point | current point | look-ahead point |
+| ravines | zig-zags | smoother, faster | smoother, slightly better braking |
+
+```python
+import numpy as np
+
+def grad(p):
+    return np.array([2 * p[0], 200 * p[1]])     # ravine: x^2 + 100 y^2
+
+def run(beta, nesterov=False, steps=200, lr=0.004):
+    p, v = np.array([10.0, 1.0]), np.zeros(2)
+    for _ in range(steps):
+        g = grad(p - lr * beta * v) if nesterov else grad(p)
+        v = beta * v + g
+        p = p - lr * v
+    return p
+
+print(run(0.0))                    # plain GD: x still far from 0
+print(run(0.9))                    # heavy-ball momentum: much closer
+print(run(0.9, nesterov=True))     # Nesterov
+```
+
+> **Key takeaways**
+> - Momentum accumulates past gradients: $\mathbf{v} \leftarrow \beta\mathbf{v} + \nabla f$, $\boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\mathbf{v}$.
+> - Consistent directions speed up (up to $1/(1-\beta)$); oscillations cancel.
+> - Nesterov evaluates the gradient at a look-ahead point and brakes earlier.

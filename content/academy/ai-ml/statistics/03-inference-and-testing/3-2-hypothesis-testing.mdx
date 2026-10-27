@@ -1,0 +1,104 @@
+---
+title: "3.2 Hypothesis Testing"
+description: "Null and alternative hypotheses, p-values, Type I and Type II errors, and common tests such as the t-test and chi-squared test."
+order: 2
+---
+
+> **Book reference:** Statistics extension; builds on sampling distributions and the Gaussian.
+
+## Introduction
+
+Is the new model really better, or did it just get lucky on this test set? Does this feature actually differ between two groups? **Hypothesis testing** gives a disciplined way to decide whether an observed effect is larger than what random noise would plausibly produce.
+
+### 3.2.1 Null & Alternative
+
+- **Null hypothesis $H_0$** — the "nothing interesting" claim: no difference, no effect.
+- **Alternative $H_1$** — what you suspect: there is a difference (two-sided), or it goes a specific way (one-sided).
+
+Procedure:
+
+1. State $H_0$, $H_1$ and a **significance level** $\alpha$ (commonly 0.05) **before** looking at results.
+2. Compute a **test statistic** that measures how far the data are from what $H_0$ predicts.
+3. Compute the **p-value**.
+4. If $p < \alpha$, **reject $H_0$**; otherwise **fail to reject** it (which is not the same as proving it true).
+
+### 3.2.2 p-Values
+
+The **p-value** is the probability, **assuming $H_0$ is true**, of getting a result at least as extreme as the one observed.
+
+- Small $p$: the data would be surprising if $H_0$ were true → evidence against $H_0$.
+- $p$ is **not** the probability that $H_0$ is true.
+- $p$ says nothing about the **size** of the effect: with enough data, tiny unimportant differences become "significant". Always report the effect size and a confidence interval too.
+
+#### Example 1: A z-test for accuracy
+
+A baseline classifier is known to be 80% accurate. A new model gets 830 of 1000 test examples right. Is it significantly better at $\alpha = 0.05$ (one-sided)?
+
+**Solution**
+
+Under $H_0$: $p = 0.8$, $\operatorname{SE} = \sqrt{0.8\cdot0.2/1000} \approx 0.01265$.
+
+$$
+z = \frac{0.83 - 0.80}{0.01265} \approx 2.37, \qquad p\text{-value} = P(Z > 2.37) \approx 0.009
+$$
+
+$0.009 < 0.05$ → reject $H_0$: the improvement is unlikely to be pure noise.
+
+### 3.2.3 Type I & II Errors
+
+| | $H_0$ true | $H_0$ false |
+|---|---|---|
+| reject $H_0$ | **Type I error** (false positive), rate $\alpha$ | correct (power $1 - \beta$) |
+| fail to reject | correct | **Type II error** (false negative), rate $\beta$ |
+
+- Lowering $\alpha$ reduces false positives but increases false negatives.
+- **Power** $= 1 - \beta$: the chance of detecting a real effect. It grows with sample size and effect size.
+
+**Multiple testing:** run 20 tests at $\alpha = 0.05$ on pure noise and you expect one "significant" result. Trying many models, metrics or hyperparameters and reporting the best is the same trap. Use corrections such as **Bonferroni** (test each at $\alpha/m$) or a held-out test set used only once.
+
+> 🎬 **Animation idea:** two overlapping bell curves (null and alternative) with a draggable threshold; the shaded tail areas show $\alpha$ and $\beta$ trading off, and a slider for sample size narrows both curves to show power increasing.
+
+### 3.2.4 Common Tests (t, χ²)
+
+| Question | Test |
+|---|---|
+| Is a mean different from a value? | one-sample $t$-test |
+| Do two independent groups have different means? | two-sample (Welch) $t$-test |
+| Same subjects measured twice / two models on the same examples? | paired $t$-test (or Wilcoxon signed-rank) |
+| Are two categorical variables independent? | $\chi^2$ test of independence |
+| Do two classifiers disagree on the same test set? | McNemar's test |
+
+**Two-sample $t$ statistic** (Welch):
+
+$$
+t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}
+$$
+
+**$\chi^2$ statistic** for a contingency table compares observed counts $O$ to the counts $E$ expected under independence: $\chi^2 = \sum\frac{(O - E)^2}{E}$.
+
+#### Example 2: Paired comparison of two models
+
+Two models are evaluated with 5-fold cross-validation on the same folds. Accuracy differences (B − A) per fold: $0.02, 0.01, 0.03, 0.00, 0.02$. Use a paired $t$-test ($t^*_{4} = 2.776$ for two-sided $\alpha = 0.05$).
+
+**Solution**
+
+Mean difference $\bar{d} = 0.016$. Standard deviation of the differences: deviations $0.004, -0.006, 0.014, -0.016, 0.004$; squares sum to $0.00052$; $s_d = \sqrt{0.00052/4} \approx 0.0114$. $\;\operatorname{SE} = 0.0114/\sqrt5 \approx 0.0051$.
+
+$t = 0.016/0.0051 \approx 3.14 > 2.776$ → significant at 5%. (With only 5 folds, treat this as weak evidence: cross-validation folds share training data, so they are not fully independent.)
+
+```python
+import numpy as np
+from scipy import stats
+
+d = np.array([0.02, 0.01, 0.03, 0.00, 0.02])
+print(stats.ttest_1samp(d, 0.0))                       # paired t-test on differences
+
+table = np.array([[30, 10], [20, 40]])                 # e.g. feature value x class
+chi2, p, dof, expected = stats.chi2_contingency(table)
+print(chi2, p)
+```
+
+> **Key takeaways**
+> - Assume $H_0$, measure how surprising the data are; reject if $p < \alpha$.
+> - The p-value is not $P(H_0)$ and not the effect size; report confidence intervals too.
+> - Type I (false positive, $\alpha$) vs Type II (false negative, $\beta$); beware multiple comparisons.

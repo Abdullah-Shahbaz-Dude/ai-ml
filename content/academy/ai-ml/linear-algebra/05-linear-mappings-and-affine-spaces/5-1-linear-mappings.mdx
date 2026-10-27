@@ -1,0 +1,105 @@
+---
+title: "5.1 Linear Mappings"
+description: "What makes a map linear, injective/surjective/bijective maps, and the transformation matrix of a linear map."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.7 and §2.7.1.
+
+## Introduction
+
+In topic 2.3 we saw matrices move vectors. Now we turn it around: start from any **function between vector spaces** that respects addition and scaling — a **linear mapping** — and show that, once we choose bases, it is always a matrix. This is why matrices are the universal language of linear algebra.
+
+### 5.1.1 Linearity
+
+A mapping $\Phi: V \to W$ is **linear** if for all vectors $\mathbf{x}, \mathbf{y}$ and scalars $\lambda, \psi$:
+
+$$
+\Phi(\lambda\mathbf{x} + \psi\mathbf{y}) = \lambda\,\Phi(\mathbf{x}) + \psi\,\Phi(\mathbf{y})
+$$
+
+Equivalently: $\Phi(\mathbf{x} + \mathbf{y}) = \Phi(\mathbf{x}) + \Phi(\mathbf{y})$ **and** $\Phi(\lambda\mathbf{x}) = \lambda\Phi(\mathbf{x})$. A consequence: $\Phi(\mathbf{0}) = \mathbf{0}$ always.
+
+**Geometric test:** grid lines stay **straight, parallel and evenly spaced**, and the origin does not move.
+
+| Map | Linear? |
+|---|---|
+| $\mathbf{x} \mapsto A\mathbf{x}$ | ✅ |
+| rotation, scaling, shear, projection | ✅ |
+| derivative $f \mapsto f'$ on polynomials | ✅ |
+| translation $\mathbf{x} \mapsto \mathbf{x} + \mathbf{c}$, $\mathbf{c} \ne \mathbf{0}$ | ❌ moves the origin |
+| $x \mapsto x^2$, $\mathbf{x} \mapsto \|\mathbf{x}\|$, ReLU | ❌ |
+
+#### Example 1: Check linearity
+
+Is $\Phi\left(\begin{bmatrix}x\\y\end{bmatrix}\right) = \begin{bmatrix}2x - y\\ 3y\end{bmatrix}$ linear? Is $\Psi\left(\begin{bmatrix}x\\y\end{bmatrix}\right) = \begin{bmatrix}x + 1\\ y\end{bmatrix}$?
+
+**Solution**
+
+$\Phi$ is linear: each output is a weighted sum of inputs, and in fact $\Phi(\mathbf{x}) = \begin{bmatrix}2 & -1\\0 & 3\end{bmatrix}\mathbf{x}$.
+
+$\Psi$ is not: $\Psi(\mathbf{0}) = [1, 0]^\top \ne \mathbf{0}$.
+
+### 5.1.2 Injective, Surjective, Bijective
+
+For $\Phi: V \to W$:
+
+- **Injective** (one-to-one): different inputs give different outputs.
+- **Surjective** (onto): every $\mathbf{w} \in W$ is reached by some input.
+- **Bijective**: both — so $\Phi$ has an inverse $\Phi^{-1}$.
+
+Special names for linear maps:
+
+| Name | Meaning |
+|---|---|
+| homomorphism | any linear map $V \to W$ |
+| isomorphism | linear and bijective |
+| endomorphism | linear map $V \to V$ |
+| automorphism | bijective endomorphism |
+
+**Big theorem:** finite-dimensional spaces $V$ and $W$ are isomorphic exactly when $\dim V = \dim W$. So every $n$-dimensional vector space — polynomials, matrices, signals — "is" $\mathbb{R}^n$ once you pick a basis. That is why studying $\mathbb{R}^n$ is enough.
+
+### 5.1.3 Transformation Matrix
+
+Let $\Phi: V \to W$ be linear, $B = (\mathbf{b}_1, \dots, \mathbf{b}_n)$ a basis of $V$ and $C = (\mathbf{c}_1, \dots, \mathbf{c}_m)$ a basis of $W$. Write each image of a basis vector in $C$-coordinates:
+
+$$
+\Phi(\mathbf{b}_j) = \alpha_{1j}\mathbf{c}_1 + \dots + \alpha_{mj}\mathbf{c}_m
+$$
+
+The **transformation matrix** $A_\Phi = [\alpha_{ij}] \in \mathbb{R}^{m\times n}$ has **column $j$ = coordinates of $\Phi(\mathbf{b}_j)$**. Then for any $\mathbf{x}$ with coordinates $\hat{\mathbf{x}}$:
+
+$$
+\hat{\mathbf{y}} = A_\Phi\,\hat{\mathbf{x}}
+$$
+
+Because a linear map is fully determined by what it does to a basis, **every linear map between finite-dimensional spaces is a matrix**.
+
+> 🎬 **Animation idea:** show the basis vectors before and after the map side by side; as each $\Phi(\mathbf{b}_j)$ appears, its coordinates drop into column $j$ of a matrix being built on screen.
+
+#### Example 2: Derivative as a matrix
+
+Find the matrix of the derivative $D(p) = p'$ on polynomials of degree $\le 2$, using the basis $(1, x, x^2)$ for both input and output.
+
+**Solution**
+
+$D(1) = 0 = 0\cdot1 + 0\cdot x + 0\cdot x^2$, $\;D(x) = 1$, $\;D(x^2) = 2x$. Columns are these coordinates:
+
+$$
+A_D = \begin{bmatrix}0 & 1 & 0\\0 & 0 & 2\\0 & 0 & 0\end{bmatrix}
+$$
+
+Check on $p = 3 + 5x + 4x^2$ with coordinates $[3, 5, 4]^\top$: $A_D[3,5,4]^\top = [5, 8, 0]^\top$, i.e. $5 + 8x$ — which is $p'$ ✓.
+
+```python
+import numpy as np
+
+A_D = np.array([[0, 1, 0], [0, 0, 2], [0, 0, 0]])
+p = np.array([3, 5, 4])          # 3 + 5x + 4x^2
+print(A_D @ p)                   # [5 8 0] -> 5 + 8x
+```
+
+> **Key takeaways**
+> - Linear = respects addition and scaling; the origin stays fixed.
+> - Isomorphic ⇔ same dimension, so every $n$-dimensional space behaves like $\mathbb{R}^n$.
+> - Columns of the transformation matrix are the images of the basis vectors.

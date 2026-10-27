@@ -1,0 +1,126 @@
+---
+title: "1.3 Sum Rule, Product Rule & Bayes"
+description: "Marginalization, conditional probability, Bayes' theorem, and the roles of prior, likelihood and posterior."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.3.
+
+## Introduction
+
+All of probabilistic machine learning rests on two rules — the **sum rule** and the **product rule** — and their famous consequence, **Bayes' theorem**. With them you can get any marginal or conditional probability from a joint distribution, and you can update beliefs when data arrive.
+
+### 1.3.1 Marginalization
+
+The **sum rule** recovers the distribution of one variable from a joint distribution by summing (or integrating) out the other:
+
+$$
+p(x) = \sum_y p(x, y) \qquad\text{or}\qquad p(x) = \int p(x, y)\,dy
+$$
+
+$p(x)$ is then called the **marginal** distribution. In a table, marginals are the row and column totals.
+
+#### Example 1: Marginals from a table
+
+Using the weather/umbrella table:
+
+| | $U = $ yes | $U = $ no |
+|---|---|---|
+| sun | 0.05 | 0.55 |
+| rain | 0.30 | 0.10 |
+
+find $P(\text{rain})$ and $P(U = \text{yes})$.
+
+**Solution**
+
+$P(\text{rain}) = 0.30 + 0.10 = 0.40$. $\;P(U = \text{yes}) = 0.05 + 0.30 = 0.35$.
+
+### 1.3.2 Conditional Probability
+
+The probability of $x$ **given** that we know $y$:
+
+$$
+p(x \mid y) = \frac{p(x, y)}{p(y)}, \qquad p(y) > 0
+$$
+
+Rearranged, this is the **product rule**:
+
+$$
+p(x, y) = p(x \mid y)\,p(y) = p(y \mid x)\,p(x)
+$$
+
+Conditioning **restricts the world** to the cases where $y$ happened, then renormalizes.
+
+#### Example 2: Conditioning
+
+From the same table, find $P(\text{rain} \mid U = \text{yes})$.
+
+**Solution**
+
+$$
+P(\text{rain} \mid \text{yes}) = \frac{P(\text{rain}, \text{yes})}{P(\text{yes})} = \frac{0.30}{0.35} \approx 0.857
+$$
+
+Seeing an umbrella raises the probability of rain from 0.40 to about 0.86.
+
+### 1.3.3 Bayes' Theorem
+
+Equating the two forms of the product rule and dividing:
+
+$$
+p(x \mid y) = \frac{p(y \mid x)\,p(x)}{p(y)}, \qquad p(y) = \sum_x p(y \mid x)\,p(x)
+$$
+
+Bayes' theorem **inverts** a conditional: from "how likely is the evidence given the cause" to "how likely is the cause given the evidence".
+
+#### Example 3: A medical test
+
+A disease affects 1% of people. A test detects it 95% of the time when present, and gives a false positive 5% of the time when absent. Someone tests positive. How likely are they to have the disease?
+
+**Solution**
+
+$P(D) = 0.01$, $P(+ \mid D) = 0.95$, $P(+ \mid \neg D) = 0.05$.
+
+$$
+P(+) = 0.95(0.01) + 0.05(0.99) = 0.0095 + 0.0495 = 0.059
+$$
+
+$$
+P(D \mid +) = \frac{0.95 \cdot 0.01}{0.059} \approx 0.161
+$$
+
+Only about **16%** — because the disease is rare, most positives are false positives. Ignoring the base rate is a classic mistake (and a classic interview question).
+
+### 1.3.4 Prior, Likelihood, Posterior
+
+In ML, $x$ is often a model parameter $\boldsymbol{\theta}$ and $y$ is the observed data $\mathcal{D}$:
+
+$$
+\underbrace{p(\boldsymbol{\theta} \mid \mathcal{D})}_{\text{posterior}} = \frac{\overbrace{p(\mathcal{D} \mid \boldsymbol{\theta})}^{\text{likelihood}}\;\overbrace{p(\boldsymbol{\theta})}^{\text{prior}}}{\underbrace{p(\mathcal{D})}_{\text{evidence}}}
+\qquad\Longrightarrow\qquad
+\text{posterior} \propto \text{likelihood} \times \text{prior}
+$$
+
+- **Prior** $p(\boldsymbol{\theta})$: belief before seeing data.
+- **Likelihood** $p(\mathcal{D} \mid \boldsymbol{\theta})$: how well $\boldsymbol{\theta}$ explains the data (as a function of $\boldsymbol{\theta}$ it is *not* a distribution).
+- **Posterior** $p(\boldsymbol{\theta} \mid \mathcal{D})$: updated belief after the data.
+- **Evidence** $p(\mathcal{D}) = \int p(\mathcal{D} \mid \boldsymbol{\theta})p(\boldsymbol{\theta})\,d\boldsymbol{\theta}$: normalizer; useful for comparing models, often hard to compute.
+
+Maximum likelihood picks the $\boldsymbol{\theta}$ that maximizes the likelihood; MAP maximizes the posterior; fully Bayesian methods keep the whole posterior. A **Naive Bayes** classifier is Bayes' theorem with a simplifying independence assumption.
+
+> 🎬 **Animation idea:** a population of 1000 dots; colour the 1% with the disease, then highlight everyone who tests positive. The fraction of highlighted dots that are truly sick is the posterior — visibly small.
+
+```python
+p_d, sens, fpr = 0.01, 0.95, 0.05
+p_pos = sens * p_d + fpr * (1 - p_d)
+print(sens * p_d / p_pos)          # 0.161
+
+joint = {("sun", "yes"): 0.05, ("sun", "no"): 0.55, ("rain", "yes"): 0.30, ("rain", "no"): 0.10}
+p_yes = sum(v for (w, u), v in joint.items() if u == "yes")
+print(joint[("rain", "yes")] / p_yes)   # 0.857
+```
+
+> **Key takeaways**
+> - Sum rule: $p(x) = \sum_y p(x, y)$. Product rule: $p(x, y) = p(x \mid y)p(y)$.
+> - Bayes: $p(x \mid y) = p(y \mid x)p(x)/p(y)$ — always account for the base rate.
+> - Posterior ∝ likelihood × prior is the core of Bayesian ML.

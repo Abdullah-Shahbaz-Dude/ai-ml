@@ -1,0 +1,97 @@
+---
+title: "2.2 Stochastic Gradient Descent"
+description: "Mini-batch gradient estimates, why gradient noise acts as a regularizer, and epochs and shuffling."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §7.1.3.
+
+## Introduction
+
+A training loss is an average over the whole dataset — maybe millions of examples. Computing its exact gradient for every step would be far too slow. **Stochastic gradient descent (SGD)** estimates the gradient from a small random **mini-batch** instead. Each step is noisy but cheap, and many cheap noisy steps beat a few expensive exact ones. Every deep network is trained this way.
+
+### 2.2.1 Mini-Batches
+
+The loss is a sum over examples:
+
+$$
+L(\boldsymbol{\theta}) = \frac1N\sum_{n=1}^N \ell_n(\boldsymbol{\theta}), \qquad \nabla L = \frac1N\sum_{n=1}^N\nabla\ell_n(\boldsymbol{\theta})
+$$
+
+Pick a random mini-batch $\mathcal{B}$ of size $B$ and use
+
+$$
+\mathbf{g} = \frac1B\sum_{n\in\mathcal{B}}\nabla\ell_n(\boldsymbol{\theta}), \qquad \boldsymbol{\theta} \leftarrow \boldsymbol{\theta} - \eta\,\mathbf{g}
+$$
+
+- $\mathbf{g}$ is an **unbiased** estimate of $\nabla L$ (a Monte Carlo estimate — Statistics 4.1).
+- Its noise shrinks like $1/\sqrt B$.
+- Cost per step is $O(B)$ instead of $O(N)$.
+
+| Variant | Batch size | Trade-off |
+|---|---|---|
+| (full) batch GD | $N$ | exact gradient, very slow per step |
+| pure SGD | 1 | very noisy, can't use hardware parallelism |
+| **mini-batch SGD** | 32–4096 | the practical sweet spot, fits GPUs well |
+
+With larger batches, the learning rate can usually be increased (a common heuristic scales it roughly linearly with $B$, with warm-up).
+
+#### Example 1: Cost comparison
+
+A dataset has 1,000,000 examples. How many example-gradients does one full-batch step cost, compared with 1,000 mini-batch steps of size 256?
+
+**Solution**
+
+Full batch: 1,000,000 per step. 1,000 mini-batch steps: $256{,}000$ in total — a quarter of the cost of a **single** full step, but 1,000 updates.
+
+### 2.2.2 Noise as Regularizer
+
+The gradient noise isn't only a cost:
+
+- it helps the optimizer **escape saddle points** and shallow local minima;
+- small-batch SGD tends to find **flatter** minima, which are associated with better generalization than sharp ones;
+- the effective noise level is roughly proportional to $\eta/B$, which is why changing the batch size often requires retuning the learning rate.
+
+Near the end of training the noise prevents settling exactly at a minimum — learning-rate decay (topic 1.2) reduces it.
+
+> 🎬 **Animation idea:** on a contour map, full-batch GD draws a smooth curve to the minimum while SGD draws a jittery path that wanders but arrives much sooner in wall-clock time; a batch-size slider calms or amplifies the jitter.
+
+#### Example 2: Noise level
+
+The per-example gradient (for one parameter) has standard deviation 4. What is the standard deviation of the mini-batch gradient for $B = 16$ and $B = 256$?
+
+**Solution**
+
+$4/\sqrt{16} = 1$; $\;4/\sqrt{256} = 0.25$. Sixteen times the batch size gives four times less noise.
+
+### 2.2.3 Epochs & Shuffling
+
+- An **epoch** is one full pass over the training data: $N/B$ mini-batch steps.
+- **Shuffle** the data each epoch so mini-batches are random and not correlated with the data's original order (e.g. sorted by class or date). Unshuffled data can make training oscillate or stall.
+- Track the **validation** loss per epoch and stop when it stops improving (**early stopping**) — another form of regularization.
+
+Typical training loop:
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(0)
+N, D = 10_000, 5
+X = rng.normal(size=(N, D))
+w_true = np.arange(1, D + 1, dtype=float)
+y = X @ w_true + rng.normal(scale=0.5, size=N)
+
+w, lr, B = np.zeros(D), 0.05, 64
+for epoch in range(5):
+    perm = rng.permutation(N)
+    for i in range(0, N, B):
+        idx = perm[i:i + B]
+        grad = 2 * X[idx].T @ (X[idx] @ w - y[idx]) / len(idx)
+        w -= lr * grad
+    print(epoch, np.round(w, 2))       # approaches [1, 2, 3, 4, 5]
+```
+
+> **Key takeaways**
+> - SGD uses a mini-batch gradient: unbiased, noise ∝ $1/\sqrt B$, cost $O(B)$ per step.
+> - Gradient noise helps escape saddles and tends to find flatter, better-generalizing minima.
+> - Shuffle every epoch; use validation loss for early stopping and decay the learning rate late in training.

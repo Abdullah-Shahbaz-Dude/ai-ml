@@ -1,0 +1,102 @@
+---
+title: "6.2 Inner Products"
+description: "The dot product revisited, general inner products, and symmetric positive definite matrices."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §3.2.
+
+## Introduction
+
+A norm gives lengths. An **inner product** gives more: lengths, **angles** and **distances** all at once. The dot product is the familiar example, but other inner products describe "stretched" geometries — for example one where some features count more than others. Every inner product on $\mathbb{R}^n$ turns out to be a **symmetric positive definite** matrix.
+
+### 6.2.1 Dot Product Revisited
+
+$$
+\mathbf{x}^\top\mathbf{y} = \sum_{i=1}^n x_iy_i
+$$
+
+It is bilinear, symmetric, and $\mathbf{x}^\top\mathbf{x} > 0$ for $\mathbf{x} \ne \mathbf{0}$. Those three properties are exactly what we will ask of any inner product.
+
+### 6.2.2 General Inner Products
+
+A **bilinear** map $\Omega(\mathbf{x}, \mathbf{y})$ is linear in each argument separately:
+
+$$
+\Omega(\lambda\mathbf{x} + \psi\mathbf{y}, \mathbf{z}) = \lambda\Omega(\mathbf{x}, \mathbf{z}) + \psi\Omega(\mathbf{y}, \mathbf{z}),
+\quad\text{and the same in the second slot.}
+$$
+
+An **inner product** $\langle\cdot,\cdot\rangle$ is a bilinear map that is also
+
+- **symmetric:** $\langle\mathbf{x}, \mathbf{y}\rangle = \langle\mathbf{y}, \mathbf{x}\rangle$, and
+- **positive definite:** $\langle\mathbf{x}, \mathbf{x}\rangle > 0$ for every $\mathbf{x} \ne \mathbf{0}$.
+
+A vector space with an inner product is an **inner product space** (the dot product on $\mathbb{R}^n$ gives a *Euclidean vector space*).
+
+#### Example 1: A different inner product
+
+Show that $\langle\mathbf{x}, \mathbf{y}\rangle = x_1y_1 - (x_1y_2 + x_2y_1) + 2x_2y_2$ is an inner product on $\mathbb{R}^2$.
+
+**Solution**
+
+It is bilinear (every term is a product of one $x$ and one $y$ component) and symmetric (swapping $\mathbf{x}$ and $\mathbf{y}$ gives the same expression). For positive definiteness,
+
+$$
+\langle\mathbf{x}, \mathbf{x}\rangle = x_1^2 - 2x_1x_2 + 2x_2^2 = (x_1 - x_2)^2 + x_2^2
+$$
+
+which is $> 0$ unless $x_1 = x_2 = 0$. ✓ Under this inner product, $\langle\mathbf{e}_1, \mathbf{e}_2\rangle = -1$ — the standard axes are **not** perpendicular any more.
+
+### 6.2.3 SPD Matrices
+
+Choose a basis. Then every inner product can be written with a matrix:
+
+$$
+\langle\mathbf{x}, \mathbf{y}\rangle = \hat{\mathbf{x}}^\top A\,\hat{\mathbf{y}}, \qquad a_{ij} = \langle\mathbf{b}_i, \mathbf{b}_j\rangle
+$$
+
+This $A$ must be **symmetric positive definite (SPD)**:
+
+$$
+A = A^\top \quad\text{and}\quad \mathbf{x}^\top A\,\mathbf{x} > 0 \;\text{ for all } \mathbf{x} \ne \mathbf{0}
+$$
+
+Conversely, every SPD matrix defines an inner product. The dot product is the case $A = I$. Example 1 uses $A = \begin{bmatrix}1 & -1\\-1 & 2\end{bmatrix}$.
+
+Facts about an SPD matrix $A$:
+
+- its diagonal entries are positive ($a_{ii} = \mathbf{e}_i^\top A\mathbf{e}_i > 0$);
+- it is invertible (its kernel is only $\mathbf{0}$);
+- all its eigenvalues are positive.
+
+#### Example 2: Is it SPD?
+
+Is $A = \begin{bmatrix}9 & 6\\6 & 5\end{bmatrix}$ SPD? Is $B = \begin{bmatrix}9 & 6\\6 & 3\end{bmatrix}$?
+
+**Solution**
+
+$\mathbf{x}^\top A\mathbf{x} = 9x_1^2 + 12x_1x_2 + 5x_2^2 = (3x_1 + 2x_2)^2 + x_2^2 > 0$ for $\mathbf{x} \ne \mathbf{0}$, so **$A$ is SPD**.
+
+$\mathbf{x}^\top B\mathbf{x} = (3x_1 + 2x_2)^2 - x_2^2$, which is negative for $\mathbf{x} = [2, -3]^\top$: $(6 - 6)^2 - 9 = -9$. **$B$ is symmetric but not positive definite.**
+
+**In ML:** covariance matrices are symmetric positive *semi*-definite; kernel matrices in SVMs and Gaussian processes must be SPD; the **Mahalanobis distance** uses the inner product with $A = \Sigma^{-1}$ to measure distance relative to the spread of the data.
+
+> 🎬 **Animation idea:** draw the "unit circle" $\{\mathbf{x}: \mathbf{x}^\top A\mathbf{x} = 1\}$ for an editable SPD matrix — it is an ellipse. When $A$ stops being positive definite, the ellipse breaks open into a hyperbola.
+
+```python
+import numpy as np
+
+A = np.array([[9., 6.], [6., 5.]])
+B = np.array([[9., 6.], [6., 3.]])
+print(np.linalg.eigvalsh(A))   # both > 0 -> SPD
+print(np.linalg.eigvalsh(B))   # one < 0 -> not SPD
+
+x, y = np.array([1., 0.]), np.array([0., 1.])
+print(x @ A @ y)               # 6.0: e1 and e2 are not orthogonal under A
+```
+
+> **Key takeaways**
+> - Inner product = bilinear + symmetric + positive definite.
+> - On $\mathbb{R}^n$, inner products ⇔ SPD matrices: $\langle\mathbf{x},\mathbf{y}\rangle = \mathbf{x}^\top A\mathbf{y}$.
+> - Changing $A$ changes the geometry: which vectors are long, short, or perpendicular.

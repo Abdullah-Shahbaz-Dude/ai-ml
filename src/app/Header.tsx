@@ -396,7 +396,7 @@ const SEARCH_DATA = [
     description:
       "Geometric intuition for dot product, similarity, cosine metric, and projections",
     category: "Math for AI",
-    url: "/ai-ml/math-for-ai/linear-algebra/dot-product",
+    url: "/ai-ml/math-for-ai/linear-algebra/vectors/1-3-dot-product",
     keywords: [
       "dot",
       "product",
@@ -412,7 +412,7 @@ const SEARCH_DATA = [
     description:
       "Invariant directions, matrix diagonalization, and spectral decomposition",
     category: "Math for AI",
-    url: "/ai-ml/math-for-ai/linear-algebra/eigenvalues-eigenvectors",
+    url: "/ai-ml/math-for-ai/linear-algebra/eigenvalues-and-eigendecomposition/10-1-eigenvalues-and-eigenvectors",
     keywords: [
       "eigenvalues",
       "eigenvectors",
@@ -425,7 +425,7 @@ const SEARCH_DATA = [
     title: "Matrix Inverses & Linear Systems",
     description: "Determinants, invertibility, Gaussian elimination, and rank",
     category: "Math for AI",
-    url: "/ai-ml/math-for-ai/linear-algebra/matrix-inverse",
+    url: "/ai-ml/math-for-ai/linear-algebra/matrices/2-4-matrix-inverse",
     keywords: [
       "inverse",
       "matrix",
@@ -439,7 +439,7 @@ const SEARCH_DATA = [
     description:
       "Direction of steepest ascent, partial derivatives, and gradient descent mechanics",
     category: "Math for AI",
-    url: "/ai-ml/math-for-ai/calculus/gradients",
+    url: "/ai-ml/math-for-ai/calculus",
     keywords: [
       "gradients",
       "calculus",
@@ -454,7 +454,7 @@ const SEARCH_DATA = [
     description:
       "Sample spaces, random variables, Bayes theorem, and distributions for ML",
     category: "Math for AI",
-    url: "/ai-ml/math-for-ai/statistics/probability-basics",
+    url: "/ai-ml/math-for-ai/probability",
     keywords: [
       "probability",
       "sample spaces",

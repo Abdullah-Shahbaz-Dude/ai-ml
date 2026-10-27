@@ -1,0 +1,126 @@
+---
+title: "10.2 Eigendecomposition"
+description: "Diagonal matrices, diagonalization A = PDP⁻¹, and the spectral theorem for symmetric matrices."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §4.4.
+
+## Introduction
+
+Diagonal matrices are the easiest matrices there are: they just scale each axis. **Eigendecomposition** shows that many matrices are secretly diagonal — if you look at them in the basis of their eigenvectors. For symmetric matrices (like covariances) this always works and the basis is even orthonormal. This is the mathematical core of PCA.
+
+### 10.2.1 Diagonal Matrices
+
+$$
+D = \begin{bmatrix}c_1 & & \\ & \ddots & \\ & & c_n\end{bmatrix}
+$$
+
+Everything is easy with $D$:
+
+| Operation | Result |
+|---|---|
+| $D\mathbf{x}$ | scale each component: $[c_1x_1, \dots, c_nx_n]^\top$ |
+| $D^k$ | $\operatorname{diag}(c_1^k, \dots, c_n^k)$ |
+| $D^{-1}$ | $\operatorname{diag}(1/c_1, \dots, 1/c_n)$ (if no $c_i = 0$) |
+| $\det D$ | $c_1c_2\cdots c_n$ |
+| eigenvalues | $c_1, \dots, c_n$, eigenvectors $\mathbf{e}_1, \dots, \mathbf{e}_n$ |
+
+### 10.2.2 Diagonalization
+
+$A \in \mathbb{R}^{n\times n}$ is **diagonalizable** if it is similar to a diagonal matrix:
+
+$$
+A = PDP^{-1} \quad\Longleftrightarrow\quad D = P^{-1}AP
+$$
+
+**Theorem.** This works exactly when $A$ has $n$ linearly independent eigenvectors. Then
+
+- the columns of $P$ are the **eigenvectors** $\mathbf{p}_1, \dots, \mathbf{p}_n$, and
+- $D = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ holds the matching **eigenvalues**.
+
+(Reason: $AP = PD$ says column by column $A\mathbf{p}_i = \lambda_i\mathbf{p}_i$.) Distinct eigenvalues guarantee diagonalizability; defective matrices like the shear $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ are not diagonalizable.
+
+**Reading $PDP^{-1}\mathbf{x}$ right to left:** change to eigen-coordinates ($P^{-1}$), scale each by its eigenvalue ($D$), change back ($P$).
+
+**Powers become cheap:**
+
+$$
+A^k = PD^kP^{-1}
+$$
+
+#### Example 1: Diagonalize a matrix
+
+Diagonalize $A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$ (eigenvalues $5, 2$; eigenvectors $[1,1]^\top$, $[1,-2]^\top$ from topic 10.1) and use it to compute $A^3$.
+
+**Solution**
+
+$$
+P = \begin{bmatrix}1 & 1\\1 & -2\end{bmatrix},\quad
+D = \begin{bmatrix}5 & 0\\0 & 2\end{bmatrix},\quad
+P^{-1} = \frac{1}{-3}\begin{bmatrix}-2 & -1\\-1 & 1\end{bmatrix} = \frac13\begin{bmatrix}2 & 1\\1 & -1\end{bmatrix}
+$$
+
+$$
+A^3 = PD^3P^{-1} = \begin{bmatrix}1 & 1\\1 & -2\end{bmatrix}\begin{bmatrix}125 & 0\\0 & 8\end{bmatrix}\frac13\begin{bmatrix}2 & 1\\1 & -1\end{bmatrix}
+= \frac13\begin{bmatrix}258 & 117\\234 & 141\end{bmatrix}
+= \begin{bmatrix}86 & 39\\78 & 47\end{bmatrix}
+$$
+
+### 10.2.3 Spectral Theorem
+
+**Spectral theorem.** If $A$ is **symmetric** ($A = A^\top$), then
+
+1. all its eigenvalues are **real**;
+2. eigenvectors for different eigenvalues are **orthogonal**;
+3. it has an **orthonormal basis of eigenvectors**, so
+
+$$
+A = PDP^\top, \qquad P^\top P = I
+$$
+
+The inverse is just a transpose. Written as a sum of rank-1 pieces:
+
+$$
+A = \sum_{i=1}^n \lambda_i\,\mathbf{p}_i\mathbf{p}_i^\top
+$$
+
+Geometrically: a symmetric matrix is a **rotation into the eigenbasis, a scaling along the axes, and a rotation back**. It maps the unit circle to an ellipse whose axes are the eigenvectors.
+
+A symmetric matrix is SPD exactly when all $\lambda_i > 0$.
+
+#### Example 2: Spectral decomposition
+
+Write $A = \begin{bmatrix}2 & 1\\1 & 2\end{bmatrix}$ as $PDP^\top$.
+
+**Solution**
+
+$p_A(\lambda) = \lambda^2 - 4\lambda + 3 = (\lambda - 3)(\lambda - 1)$. Eigenvectors: $\lambda = 3 \to [1, 1]^\top$, $\lambda = 1 \to [1, -1]^\top$ — orthogonal, as promised. Normalize:
+
+$$
+P = \frac{1}{\sqrt2}\begin{bmatrix}1 & 1\\1 & -1\end{bmatrix},\quad D = \begin{bmatrix}3 & 0\\0 & 1\end{bmatrix},\quad A = PDP^\top
+$$
+
+**PCA in one line:** for centred data with covariance $\Sigma = \frac1N X^\top X$, the spectral theorem gives $\Sigma = PDP^\top$. The columns of $P$ are the **principal components**, and $D$ holds the variance along each. Keeping the top $k$ eigenvectors and projecting, $X P_{:,1:k}$, is PCA.
+
+> 🎬 **Animation idea:** a 2-D data cloud with its covariance ellipse; the eigenvectors are drawn as the ellipse's axes with lengths $\sqrt{\lambda_i}$. Press "rotate to eigenbasis" and the cloud turns so its spread lines up with the axes (decorrelated).
+
+```python
+import numpy as np
+
+A = np.array([[2., 1.], [1., 2.]])
+vals, P = np.linalg.eigh(A)          # eigh: for symmetric matrices, sorted ascending
+print(vals)                          # [1. 3.]
+print(np.allclose(P @ np.diag(vals) @ P.T, A))   # True
+
+X = np.random.randn(500, 2) @ np.array([[3., 0.], [1., 0.5]])
+X -= X.mean(axis=0)
+evals, evecs = np.linalg.eigh(np.cov(X.T))
+pc1 = evecs[:, -1]                   # direction of largest variance
+print(pc1, evals[-1] / evals.sum())  # first principal component and explained variance
+```
+
+> **Key takeaways**
+> - $A = PDP^{-1}$ with eigenvectors in $P$ and eigenvalues in $D$ — possible iff there are $n$ independent eigenvectors.
+> - Powers, inverses and determinants become easy in the eigenbasis.
+> - Symmetric matrices: real eigenvalues, orthonormal eigenvectors, $A = PDP^\top$ — the basis of PCA.

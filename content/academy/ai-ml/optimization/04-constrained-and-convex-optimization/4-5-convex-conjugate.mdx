@@ -1,0 +1,119 @@
+---
+title: "4.5 Convex Conjugate"
+description: "The Legendre–Fenchel transform, convex conjugates of common functions, and their connection to duality."
+order: 5
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §7.3.3.
+
+## Introduction
+
+A convex function can be described in two ways: by its **points** (the graph), or by its **tangent lines** (for each slope, where the tangent crosses the axis). The **convex conjugate**, or **Legendre–Fenchel transform**, switches from the first description to the second. It is the mathematical engine behind Lagrangian duality and appears in variational inference, f-divergences (as used in some GANs), and the analysis of regularizers.
+
+### 4.5.1 Legendre–Fenchel Transform
+
+For a function $f: \mathbb{R}^D \to \mathbb{R}$, its **convex conjugate** is
+
+$$
+f^*(\mathbf{s}) = \sup_{\mathbf{x}}\;\big(\mathbf{s}^\top\mathbf{x} - f(\mathbf{x})\big)
+$$
+
+**Reading it:** for a slope $\mathbf{s}$, find the largest gap between the line $\mathbf{s}^\top\mathbf{x}$ and the function. Equivalently, $-f^*(\mathbf{s})$ is the intercept of the tangent to $f$ with slope $\mathbf{s}$.
+
+Properties:
+
+- $f^*$ is **always convex** (a supremum of linear functions of $\mathbf{s}$), even if $f$ isn't.
+- **Fenchel–Young inequality:** $f(\mathbf{x}) + f^*(\mathbf{s}) \ge \mathbf{s}^\top\mathbf{x}$ for all $\mathbf{x}, \mathbf{s}$.
+- For convex (and closed) $f$, conjugating twice gives back $f$: $f^{**} = f$. For non-convex $f$, $f^{**}$ is its **convex envelope** — the tightest convex function below it.
+- For differentiable convex $f$, the supremum is attained where $\nabla f(\mathbf{x}) = \mathbf{s}$: **gradients map to slopes**.
+
+> 🎬 **Animation idea:** a convex curve and a line with adjustable slope $s$ that slides down until it touches the curve; the intercept is $-f^*(s)$, plotted as a point on a second panel tracing out the conjugate function.
+
+#### Example 1: Conjugate of a quadratic
+
+Find the conjugate of $f(x) = \tfrac12x^2$.
+
+**Solution**
+
+Maximise $sx - \tfrac12x^2$: derivative $s - x = 0 \Rightarrow x = s$. Then
+
+$$
+f^*(s) = s^2 - \tfrac12s^2 = \tfrac12s^2
+$$
+
+$\tfrac12x^2$ is its own conjugate. More generally, $f(\mathbf{x}) = \tfrac12\mathbf{x}^\top A\mathbf{x}$ (with $A$ SPD) has $f^*(\mathbf{s}) = \tfrac12\mathbf{s}^\top A^{-1}\mathbf{s}$.
+
+#### Example 2: Conjugate of the exponential
+
+Find the conjugate of $f(x) = e^x$.
+
+**Solution**
+
+Maximise $sx - e^x$. For $s > 0$: $s - e^x = 0 \Rightarrow x = \ln s$, giving $f^*(s) = s\ln s - s$. For $s = 0$: $\sup(-e^x) = 0$. For $s < 0$: $sx - e^x \to \infty$ as $x \to -\infty$, so $f^*(s) = \infty$.
+
+$$
+f^*(s) = \begin{cases}s\ln s - s & s > 0\\ 0 & s = 0\\ \infty & s < 0\end{cases}
+$$
+
+This $s\ln s$ is the term behind entropy — one way to see why log-sum-exp (softmax) and entropy are "dual" to each other.
+
+| $f(x)$ | $f^*(s)$ |
+|---|---|
+| $\tfrac12x^2$ | $\tfrac12s^2$ |
+| $ax + b$ | $-b$ if $s = a$, else $\infty$ |
+| $e^x$ | $s\ln s - s$ ($s \ge 0$) |
+| $|x|$ | $0$ if $|s| \le 1$, else $\infty$ |
+| $\|\mathbf{x}\|$ (any norm) | $0$ if $\|\mathbf{s}\|_* \le 1$ (dual norm), else $\infty$ |
+
+### 4.5.2 Conjugates & Duality
+
+Conjugates are what make Lagrangian duals computable. Consider a problem with linear constraints:
+
+$$
+\min_{\mathbf{x}}\; f(\mathbf{x}) \quad\text{s.t.}\quad A\mathbf{x} = \mathbf{b}
+$$
+
+The dual function is
+
+$$
+\mathfrak{D}(\boldsymbol\nu) = \min_{\mathbf{x}}\big(f(\mathbf{x}) + \boldsymbol\nu^\top(A\mathbf{x} - \mathbf{b})\big)
+= -\boldsymbol\nu^\top\mathbf{b} - \max_{\mathbf{x}}\big((-A^\top\boldsymbol\nu)^\top\mathbf{x} - f(\mathbf{x})\big)
+= -\boldsymbol\nu^\top\mathbf{b} - f^*(-A^\top\boldsymbol\nu)
+$$
+
+So if you know $f^*$, you can write down the dual immediately. This is how dual problems for regularized learning (ridge, lasso, SVMs) are derived systematically: the **loss** and **regularizer** are each replaced by their conjugates.
+
+Other appearances in ML:
+
+- **Variational representations:** $f$-divergences (like KL) can be written as $\sup_T\{\mathbb{E}_p[T] - \mathbb{E}_q[f^*(T)]\}$ — the basis of f-GANs and some mutual-information estimators.
+- **Log-partition function:** in exponential families, the conjugate of $A(\boldsymbol\theta)$ is the negative entropy, linking maximum likelihood with maximum entropy.
+
+#### Example 3: Dual via conjugates
+
+Write the dual of: minimise $\tfrac12\|\mathbf{x}\|^2$ subject to $A\mathbf{x} = \mathbf{b}$.
+
+**Solution**
+
+$f = \tfrac12\|\mathbf{x}\|^2$ has $f^*(\mathbf{s}) = \tfrac12\|\mathbf{s}\|^2$, so
+
+$$
+\mathfrak{D}(\boldsymbol\nu) = -\boldsymbol\nu^\top\mathbf{b} - \tfrac12\|A^\top\boldsymbol\nu\|^2
+$$
+
+Maximising gives $AA^\top\boldsymbol\nu = -\mathbf{b}$, and the primal solution is $\mathbf{x} = -A^\top\boldsymbol\nu = A^\top(AA^\top)^{-1}\mathbf{b}$ — the minimum-norm solution of $A\mathbf{x} = \mathbf{b}$.
+
+```python
+import numpy as np
+
+def conjugate(f, s, xs=np.linspace(-20, 20, 400_001)):
+    return np.max(s * xs - f(xs))
+
+for s in (0.5, 1.0, 2.0):
+    print(s, round(conjugate(lambda x: 0.5 * x ** 2, s), 4), 0.5 * s ** 2)
+    print(s, round(conjugate(np.exp, s), 4), s * np.log(s) - s)
+```
+
+> **Key takeaways**
+> - $f^*(\mathbf{s}) = \sup_{\mathbf{x}}(\mathbf{s}^\top\mathbf{x} - f(\mathbf{x}))$ describes $f$ by its tangent lines; it is always convex.
+> - $f^{**} = f$ for convex $f$; $\tfrac12x^2$ is self-conjugate; $e^x \leftrightarrow s\ln s - s$.
+> - Duals of problems with linear constraints are written directly with conjugates: $\mathfrak{D}(\boldsymbol\nu) = -\boldsymbol\nu^\top\mathbf{b} - f^*(-A^\top\boldsymbol\nu)$.

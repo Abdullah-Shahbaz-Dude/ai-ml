@@ -1,0 +1,108 @@
+---
+title: "4.3 Linear Independence"
+description: "The definition of linear independence, testing it with Gaussian elimination, and dependence as redundancy."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.5.
+
+## Introduction
+
+Given a few vectors, are they all genuinely different directions, or is one of them just a mix of the others? **Linear independence** answers this. It decides whether a set of vectors is a good "coordinate system", whether a matrix can be inverted, and whether your features carry new information or are redundant.
+
+### 4.3.1 Definition
+
+Vectors $\mathbf{x}_1, \dots, \mathbf{x}_k$ are **linearly independent** if the only way to combine them into $\mathbf{0}$ is with all weights zero:
+
+$$
+\lambda_1\mathbf{x}_1 + \dots + \lambda_k\mathbf{x}_k = \mathbf{0} \quad\Longrightarrow\quad \lambda_1 = \dots = \lambda_k = 0
+$$
+
+If some **non-trivial** combination (not all $\lambda_i = 0$) gives $\mathbf{0}$, they are **linearly dependent**.
+
+Quick facts:
+
+- Any set containing $\mathbf{0}$ is dependent ($1\cdot\mathbf{0} = \mathbf{0}$).
+- Two vectors are dependent exactly when one is a multiple of the other.
+- More than $n$ vectors in $\mathbb{R}^n$ are **always** dependent.
+
+#### Example 1: Two vectors
+
+Are $[2, -1]^\top$ and $[-4, 2]^\top$ independent?
+
+**Solution**
+
+No: $[-4, 2]^\top = -2\,[2, -1]^\top$, so $2\,[2,-1]^\top + 1\,[-4,2]^\top = \mathbf{0}$ is a non-trivial combination. They lie on the same line.
+
+### 4.3.2 Testing with Elimination
+
+**Practical test:** put the vectors as **columns** of a matrix and row-reduce to echelon form.
+
+- If **every column has a pivot**, the vectors are **independent**.
+- A column without a pivot is a combination of the pivot columns before it → **dependent**.
+
+This works because $\lambda_1\mathbf{x}_1 + \dots + \lambda_k\mathbf{x}_k = \mathbf{0}$ is the homogeneous system $X\boldsymbol{\lambda} = \mathbf{0}$; it has only the zero solution exactly when there are no free variables.
+
+#### Example 2: Three vectors in R³
+
+Are $\mathbf{x}_1 = [1, 0, 1]^\top$, $\mathbf{x}_2 = [0, 1, 1]^\top$, $\mathbf{x}_3 = [1, 1, 2]^\top$ independent?
+
+**Solution**
+
+$$
+\begin{bmatrix}1&0&1\\0&1&1\\1&1&2\end{bmatrix}
+\xrightarrow{R_3 - R_1}
+\begin{bmatrix}1&0&1\\0&1&1\\0&1&1\end{bmatrix}
+\xrightarrow{R_3 - R_2}
+\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix}
+$$
+
+Column 3 has no pivot, so they are **dependent**. Reading the RREF: $\mathbf{x}_3 = 1\cdot\mathbf{x}_1 + 1\cdot\mathbf{x}_2$ (check: $[1,0,1] + [0,1,1] = [1,1,2]$ ✓).
+
+#### Example 3: An independent set
+
+Are $[1, 2, 0]^\top$, $[0, 1, 3]^\top$, $[1, 0, 1]^\top$ independent?
+
+**Solution**
+
+$$
+\begin{bmatrix}1&0&1\\2&1&0\\0&3&1\end{bmatrix}
+\xrightarrow{R_2 - 2R_1}
+\begin{bmatrix}1&0&1\\0&1&-2\\0&3&1\end{bmatrix}
+\xrightarrow{R_3 - 3R_2}
+\begin{bmatrix}1&0&1\\0&1&-2\\0&0&7\end{bmatrix}
+$$
+
+Three pivots in three columns → **independent**.
+
+### 4.3.3 Dependence = Redundancy
+
+Dependent means **at least one vector is redundant**: it can be removed without shrinking the span. Geometrically, it adds no new direction:
+
+- one non-zero vector spans a line;
+- add an independent second → a plane;
+- add a third that lies in that plane → still a plane (redundant);
+- add a third outside the plane → all of $\mathbb{R}^3$.
+
+In ML this is **multicollinearity**: if one feature is a linear combination of others (e.g. `total = price + tax`), the columns of $X$ are dependent, $X^\top X$ is singular, and linear regression's weights become unstable or undefined.
+
+> 🎬 **Animation idea:** add arrows one at a time in 3-D; the shaded span grows from a line to a plane to full space — unless the new arrow lies in the current span, in which case it flashes "redundant".
+
+```python
+import numpy as np
+
+X = np.array([[1, 0, 1],
+              [0, 1, 1],
+              [1, 1, 2]])          # vectors as columns
+print(np.linalg.matrix_rank(X))   # 2 < 3 -> dependent
+
+Y = np.array([[1, 0, 1],
+              [2, 1, 0],
+              [0, 3, 1]])
+print(np.linalg.matrix_rank(Y))   # 3 -> independent
+```
+
+> **Key takeaways**
+> - Independent ⇔ only the trivial combination gives $\mathbf{0}$.
+> - Test: vectors as columns → row-reduce → a pivot in every column means independent.
+> - Dependent vectors are redundant; in data this is multicollinearity.

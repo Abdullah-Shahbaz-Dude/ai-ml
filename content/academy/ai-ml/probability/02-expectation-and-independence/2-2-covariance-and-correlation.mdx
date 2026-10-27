@@ -1,0 +1,104 @@
+---
+title: "2.2 Covariance & Correlation"
+description: "Covariance between two variables, the correlation coefficient, and the covariance matrix of a random vector."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.4.1 and §6.4.3.
+
+## Introduction
+
+Variance describes one variable. **Covariance** describes how two variables move **together**: do they rise and fall in sync, in opposition, or independently? Collected for many variables, covariances form the **covariance matrix** — the central object of PCA, Gaussian models, and the Mahalanobis distance.
+
+### 2.2.1 Covariance
+
+$$
+\operatorname{Cov}[X, Y] = \mathbb{E}\big[(X - \mathbb{E}[X])(Y - \mathbb{E}[Y])\big] = \mathbb{E}[XY] - \mathbb{E}[X]\,\mathbb{E}[Y]
+$$
+
+- $> 0$: when $X$ is above its mean, $Y$ tends to be above its mean too.
+- $< 0$: they tend to move in opposite directions.
+- $= 0$: no **linear** relationship.
+- $\operatorname{Cov}[X, X] = \mathbb{V}[X]$.
+
+Variance of a sum:
+
+$$
+\mathbb{V}[X + Y] = \mathbb{V}[X] + \mathbb{V}[Y] + 2\operatorname{Cov}[X, Y]
+$$
+
+#### Example 1: Covariance from a table
+
+$X$ and $Y$ take the values below, each pair with probability $\tfrac14$: $(1, 2), (2, 3), (3, 5), (4, 6)$. Find $\operatorname{Cov}[X, Y]$.
+
+**Solution**
+
+$\mathbb{E}[X] = 2.5$, $\mathbb{E}[Y] = 4$, $\mathbb{E}[XY] = \frac{2 + 6 + 15 + 24}{4} = 11.75$.
+
+$$
+\operatorname{Cov}[X, Y] = 11.75 - 2.5\cdot4 = 1.75 > 0
+$$
+
+They increase together.
+
+### 2.2.2 Correlation
+
+Covariance depends on units (centimetres vs metres change it). The **correlation coefficient** normalises it:
+
+$$
+\operatorname{corr}[X, Y] = \frac{\operatorname{Cov}[X, Y]}{\sqrt{\mathbb{V}[X]\,\mathbb{V}[Y]}} \in [-1, 1]
+$$
+
+(The bounds follow from Cauchy–Schwarz.) $\pm1$ means a perfect straight-line relationship; $0$ means **uncorrelated**.
+
+⚠️ **Uncorrelated ≠ independent.** If $X$ is uniform on $[-1, 1]$ and $Y = X^2$, then $Y$ is completely determined by $X$, yet $\operatorname{Cov}[X, Y] = \mathbb{E}[X^3] - 0 = 0$. Correlation only detects **linear** dependence.
+
+⚠️ **Correlation ≠ causation.** Ice-cream sales and drownings are correlated because both rise in summer.
+
+#### Example 2: Correlation
+
+Continue Example 1: $\mathbb{V}[X] = 1.25$ and $\mathbb{V}[Y] = 2.5$. Find the correlation.
+
+**Solution**
+
+$$
+\operatorname{corr}[X, Y] = \frac{1.75}{\sqrt{1.25\cdot2.5}} = \frac{1.75}{1.768} \approx 0.99
+$$
+
+An almost perfect positive linear relationship.
+
+### 2.2.3 Covariance Matrix
+
+For a random vector $\mathbf{x} \in \mathbb{R}^D$ with mean $\boldsymbol{\mu} = \mathbb{E}[\mathbf{x}]$:
+
+$$
+\Sigma = \operatorname{Cov}[\mathbf{x}] = \mathbb{E}\big[(\mathbf{x} - \boldsymbol{\mu})(\mathbf{x} - \boldsymbol{\mu})^\top\big] \in \mathbb{R}^{D\times D},
+\qquad \Sigma_{ij} = \operatorname{Cov}[x_i, x_j]
+$$
+
+- **Diagonal:** the variances of each component.
+- **Off-diagonal:** covariances between pairs.
+- **Symmetric** and **positive semi-definite** (variances of any linear combination are $\ge 0$).
+
+Under a linear map: $\operatorname{Cov}[A\mathbf{x} + \mathbf{b}] = A\,\Sigma\,A^\top$.
+
+**In ML:** PCA diagonalises $\Sigma$ — its eigenvectors are the directions of maximum variance. **Whitening** transforms data so $\Sigma = I$. Multivariate Gaussians are parameterised by $\boldsymbol{\mu}$ and $\Sigma$.
+
+> 🎬 **Animation idea:** a scatter plot with a slider for correlation from $-1$ to $1$; the cloud tilts and stretches from a downward line through a round blob to an upward line, with the 2×2 covariance matrix updating alongside.
+
+```python
+import numpy as np
+
+x = np.array([1., 2., 3., 4.])
+y = np.array([2., 3., 5., 6.])
+print(np.cov(x, y, bias=True))         # [[1.25 1.75] [1.75 2.5 ]]
+print(np.corrcoef(x, y)[0, 1])         # 0.9899
+
+u = np.random.uniform(-1, 1, 100_000)
+print(np.corrcoef(u, u ** 2)[0, 1])    # ~0: dependent but uncorrelated
+```
+
+> **Key takeaways**
+> - $\operatorname{Cov}[X, Y] = \mathbb{E}[XY] - \mathbb{E}[X]\mathbb{E}[Y]$ measures joint linear variation.
+> - Correlation rescales it to $[-1, 1]$; zero correlation does not mean independence.
+> - The covariance matrix is symmetric PSD; $\operatorname{Cov}[A\mathbf{x} + \mathbf{b}] = A\Sigma A^\top$.

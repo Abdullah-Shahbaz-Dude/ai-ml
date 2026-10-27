@@ -1,0 +1,107 @@
+---
+title: "3.1 Linear Systems & Their Geometry"
+description: "What a linear system is, why it has none, one or infinitely many solutions, the geometric picture, and the matrix form Ax = b."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.1.
+
+## Introduction
+
+Many real problems boil down to *"find numbers that satisfy several conditions at the same time."* When every condition is a weighted sum of the unknowns equal to a constant, we have a **system of linear equations**. Linear regression, network flows, balancing chemical equations and computer graphics all reduce to such systems.
+
+### 3.1.1 What Is a Linear System?
+
+A bakery makes cakes ($x_1$) and cookie batches ($x_2$). A cake uses 2 kg flour and 1 kg sugar; a cookie batch uses 1 kg of each. With 10 kg flour and 7 kg sugar, and wanting to use everything:
+
+$$
+\begin{aligned}
+2x_1 + x_2 &= 10 \quad \text{(flour)}\\
+x_1 + x_2 &= 7 \quad \text{(sugar)}
+\end{aligned}
+$$
+
+In general, $m$ equations in $n$ unknowns:
+
+$$
+\begin{aligned}
+a_{11}x_1 + a_{12}x_2 + \dots + a_{1n}x_n &= b_1\\
+&\;\;\vdots\\
+a_{m1}x_1 + a_{m2}x_2 + \dots + a_{mn}x_n &= b_m
+\end{aligned}
+$$
+
+The $a_{ij}$ (coefficients) and $b_i$ (right-hand side) are known; the $x_j$ are unknown. A **solution** is any tuple $(x_1, \dots, x_n)$ that makes **every** equation true.
+
+"Linear" means each unknown appears only to the first power, multiplied by a constant — no $x^2$, $x_1x_2$ or $\sin x$.
+
+#### Example 1: Solve the bakery system
+
+Solve $2x_1 + x_2 = 10$, $x_1 + x_2 = 7$.
+
+**Solution**
+
+Subtract the second equation from the first: $x_1 = 3$. Substitute: $3 + x_2 = 7$, so $x_2 = 4$. Bake 3 cakes and 4 batches of cookies.
+
+### 3.1.2 No, One or Infinitely Many Solutions
+
+A real linear system always has **exactly one** of three outcomes:
+
+| Outcome | What happens | Example |
+|---|---|---|
+| **No solution** | the equations contradict each other | $x + y = 1$ and $x + y = 3$ |
+| **Exactly one** | the conditions pin down a single point | the bakery system |
+| **Infinitely many** | some equations are redundant | $x + y = 2$ and $2x + 2y = 4$ |
+
+There is never "exactly two": if $\mathbf{p}$ and $\mathbf{q}$ both solve a linear system, then so does every point on the line through them.
+
+#### Example 2: Spot the outcome
+
+How many solutions does $x_1 + x_2 + x_3 = 3$, $x_1 - x_2 + 2x_3 = 2$, $2x_1 + 3x_3 = 1$ have?
+
+**Solution**
+
+Adding the first two equations gives $2x_1 + 3x_3 = 5$, but the third says $2x_1 + 3x_3 = 1$. Contradiction — **no solution**.
+
+### 3.1.3 Lines & Planes
+
+- With **2 unknowns**, each equation is a **line** in the plane. Solutions are where all lines meet: a single point, a whole line (the same line twice), or nothing (parallel lines).
+- With **3 unknowns**, each equation is a **plane** in space. Planes can meet in a point, a line, a plane, or not at all.
+
+For example $4x_1 + 4x_2 = 5$ and $2x_1 - 4x_2 = 1$ are two lines crossing at the single point $(1, \tfrac14)$.
+
+> 🎬 **Animation idea:** two draggable lines; the intersection point glows. Make them parallel and the point disappears ("no solution"); overlap them and the whole line glows ("infinitely many").
+
+### 3.1.4 Matrix Form Ax = b
+
+Collect the coefficients into a matrix $A$, the unknowns into $\mathbf{x}$, and the right-hand side into $\mathbf{b}$:
+
+$$
+A\mathbf{x} = \mathbf{b}, \qquad
+\begin{bmatrix} 2 & 1 \\ 1 & 1 \end{bmatrix}
+\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} =
+\begin{bmatrix} 10 \\ 7 \end{bmatrix}
+$$
+
+Read with columns, it asks: **which weights mix the columns of $A$ into $\mathbf{b}$?**
+
+$$
+x_1\begin{bmatrix}2\\1\end{bmatrix} + x_2\begin{bmatrix}1\\1\end{bmatrix} = \begin{bmatrix}10\\7\end{bmatrix}
+$$
+
+So "$A\mathbf{x} = \mathbf{b}$ has a solution" means exactly "$\mathbf{b}$ is in the span of the columns of $A$."
+
+```python
+import numpy as np
+
+A = np.array([[2., 1.], [1., 1.]])
+b = np.array([10., 7.])
+x = np.linalg.solve(A, b)
+print(x)          # [3. 4.]
+print(A @ x - b)  # [0. 0.]
+```
+
+> **Key takeaways**
+> - A linear system = several weighted-sum conditions holding at once.
+> - Outcomes: none, one, or infinitely many solutions — never exactly two.
+> - Geometrically: intersecting lines/planes. Algebraically: $A\mathbf{x} = \mathbf{b}$, i.e. is $\mathbf{b}$ in the column span?

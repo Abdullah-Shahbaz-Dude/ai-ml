@@ -1,0 +1,100 @@
+---
+title: "2.2 Multivariate Chain Rule"
+description: "The chain rule for functions of many variables, and computation graphs."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.2.1 and §5.2.2.
+
+## Introduction
+
+In a neural network, a parameter affects the loss through a long chain of intermediate quantities, often along several paths at once. The **multivariate chain rule** tells us how to combine all those influences. Drawing the computation as a **graph** makes the rule mechanical — and that is exactly how automatic differentiation in PyTorch and JAX works.
+
+### 2.2.1 Chain Rule for Many Variables
+
+Suppose $f(x_1, x_2)$ and both $x_1 = x_1(t)$, $x_2 = x_2(t)$ depend on $t$. Then $t$ influences $f$ along **two paths**, and we **add** the contributions:
+
+$$
+\frac{df}{dt} = \frac{\partial f}{\partial x_1}\frac{dx_1}{dt} + \frac{\partial f}{\partial x_2}\frac{dx_2}{dt}
+= \begin{bmatrix}\dfrac{\partial f}{\partial x_1} & \dfrac{\partial f}{\partial x_2}\end{bmatrix}\begin{bmatrix}\dfrac{dx_1}{dt}\\[4pt] \dfrac{dx_2}{dt}\end{bmatrix}
+$$
+
+If $x_1, x_2$ depend on two variables $s, t$, do this for each:
+
+$$
+\frac{df}{d(s, t)} = \underbrace{\frac{\partial f}{\partial\mathbf{x}}}_{1\times2}\;\underbrace{\frac{\partial\mathbf{x}}{\partial(s, t)}}_{2\times2}
+$$
+
+**The rule:** multiply derivatives along each path, then add over all paths. In matrix form it is just a product of gradient/Jacobian matrices — which is why writing gradients as row vectors is convenient.
+
+#### Example 1: Two paths
+
+Let $f(x_1, x_2) = x_1^2 + 2x_2$ with $x_1 = \sin t$ and $x_2 = \cos t$. Find $\frac{df}{dt}$.
+
+**Solution**
+
+$$
+\frac{df}{dt} = 2x_1\cdot\cos t + 2\cdot(-\sin t) = 2\sin t\cos t - 2\sin t = 2\sin t(\cos t - 1)
+$$
+
+Check by substituting first: $f = \sin^2t + 2\cos t$, so $f' = 2\sin t\cos t - 2\sin t$ ✓.
+
+#### Example 2: Two inputs
+
+Let $f(x_1, x_2) = x_1x_2$ with $x_1 = s + t$, $x_2 = s - t$. Find $\frac{\partial f}{\partial s}$ and $\frac{\partial f}{\partial t}$.
+
+**Solution**
+
+$$
+\frac{\partial f}{\partial s} = x_2\cdot1 + x_1\cdot1 = (s - t) + (s + t) = 2s,
+\qquad
+\frac{\partial f}{\partial t} = x_2\cdot1 + x_1\cdot(-1) = (s - t) - (s + t) = -2t
+$$
+
+Check: $f = s^2 - t^2$ ✓.
+
+### 2.2.2 Computation Graphs
+
+A **computation graph** breaks a formula into elementary steps. Each node is an intermediate variable; each edge carries a **local derivative**.
+
+Example: $f(x, y) = (x + y)\cdot y$, written as
+
+$$
+a = x + y, \qquad f = a\cdot y
+$$
+
+```
+x ──► a = x + y ──► f = a · y
+y ──┘                ▲
+y ───────────────────┘
+```
+
+Local derivatives: $\frac{\partial a}{\partial x} = 1$, $\frac{\partial a}{\partial y} = 1$, $\frac{\partial f}{\partial a} = y$, $\frac{\partial f}{\partial y}\big|_{\text{direct}} = a$.
+
+Then by the chain rule (sum over paths):
+
+$$
+\frac{\partial f}{\partial x} = \frac{\partial f}{\partial a}\frac{\partial a}{\partial x} = y,
+\qquad
+\frac{\partial f}{\partial y} = \underbrace{\frac{\partial f}{\partial a}\frac{\partial a}{\partial y}}_{\text{via } a} + \underbrace{a}_{\text{direct}} = y + (x + y) = x + 2y
+$$
+
+Computing these from the output **backwards** — reusing $\frac{\partial f}{\partial a}$ for every input — is **reverse-mode differentiation**, i.e. **backpropagation** (Chapter 3).
+
+> 🎬 **Animation idea:** a computation graph where values flow forward (left to right) and then gradients flow backward (right to left), with each edge lighting up as its local derivative is multiplied in, and the two paths into $y$ merging with a "+".
+
+```python
+import torch
+
+x = torch.tensor(2.0, requires_grad=True)
+y = torch.tensor(3.0, requires_grad=True)
+a = x + y
+f = a * y
+f.backward()
+print(x.grad, y.grad)    # tensor(3.) tensor(8.)  ->  y  and  x + 2y
+```
+
+> **Key takeaways**
+> - Multiply derivatives along each path, add over all paths.
+> - In matrix form the chain rule is a product of gradients/Jacobians.
+> - Computation graphs make this mechanical; reverse traversal is backpropagation.

@@ -1,0 +1,121 @@
+---
+title: "10.1 Eigenvalues & Eigenvectors"
+description: "The definition of eigenvalues and eigenvectors, how to compute them, eigenspaces, and their geometric meaning."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §4.2.
+
+## Introduction
+
+Most vectors change direction when a matrix acts on them. A few special ones don't — they only get stretched or shrunk. These are **eigenvectors**, and the stretch factors are **eigenvalues**. They reveal the "natural axes" of a transformation and are behind PCA, Google's PageRank, the stability of training dynamics, and spectral clustering.
+
+### 10.1.1 Definition
+
+For a square matrix $A \in \mathbb{R}^{n\times n}$, a number $\lambda$ is an **eigenvalue** and a **non-zero** vector $\mathbf{x}$ is a matching **eigenvector** if
+
+$$
+A\mathbf{x} = \lambda\mathbf{x}
+$$
+
+- $\mathbf{x} \ne \mathbf{0}$ is required (otherwise every $\lambda$ would work).
+- Any non-zero multiple of an eigenvector is also an eigenvector — only the **direction** matters.
+- $\lambda$ can be negative (the direction flips) or zero (the direction is crushed — $A$ is singular).
+
+The following are equivalent:
+
+- $\lambda$ is an eigenvalue of $A$;
+- $A - \lambda I$ has a non-trivial null space;
+- $A - \lambda I$ is singular, i.e. $\det(A - \lambda I) = 0$.
+
+#### Example 1: Check an eigenvector
+
+Is $\mathbf{x} = [1, 1]^\top$ an eigenvector of $A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$?
+
+**Solution**
+
+$A\mathbf{x} = [4 + 1, 2 + 3]^\top = [5, 5]^\top = 5\mathbf{x}$. Yes, with eigenvalue $\lambda = 5$.
+
+### 10.1.2 Computing Them
+
+**Step 1 — eigenvalues:** solve the characteristic equation $\det(A - \lambda I) = 0$.
+
+**Step 2 — eigenvectors:** for each $\lambda$, solve the homogeneous system $(A - \lambda I)\mathbf{x} = \mathbf{0}$ (find the null space).
+
+#### Example 2: Full computation
+
+Find all eigenvalues and eigenvectors of $A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$.
+
+**Solution**
+
+$\det(A - \lambda I) = (4 - \lambda)(3 - \lambda) - 2 = \lambda^2 - 7\lambda + 10 = (\lambda - 5)(\lambda - 2)$, so $\lambda_1 = 5$, $\lambda_2 = 2$.
+
+For $\lambda_1 = 5$: $A - 5I = \begin{bmatrix}-1 & 1\\2 & -2\end{bmatrix}$ → $-x_1 + x_2 = 0$ → $\mathbf{x}_1 = [1, 1]^\top$.
+
+For $\lambda_2 = 2$: $A - 2I = \begin{bmatrix}2 & 1\\2 & 1\end{bmatrix}$ → $2x_1 + x_2 = 0$ → $\mathbf{x}_2 = [1, -2]^\top$.
+
+Check: $A[1, -2]^\top = [4 - 2, 2 - 6]^\top = [2, -4]^\top = 2[1, -2]^\top$ ✓.
+
+For large matrices nobody solves polynomials — numerical libraries use iterative methods (the QR algorithm, power iteration). And not every real matrix has real eigenvalues: a 90° rotation has none (no direction stays put), its eigenvalues are complex, $\pm i$.
+
+### 10.1.3 Eigenspaces
+
+All eigenvectors for one eigenvalue $\lambda$, together with $\mathbf{0}$, form a subspace — the **eigenspace**:
+
+$$
+E_\lambda = \ker(A - \lambda I)
+$$
+
+Two different multiplicities describe an eigenvalue:
+
+- **algebraic multiplicity** — how many times $\lambda$ is a root of the characteristic polynomial;
+- **geometric multiplicity** — $\dim E_\lambda$, the number of independent eigenvectors.
+
+Always $1 \le$ geometric $\le$ algebraic. When they differ, the matrix is **defective** and cannot be diagonalised.
+
+Useful facts:
+
+- Eigenvectors for **different** eigenvalues are linearly independent.
+- Triangular matrices have their eigenvalues on the diagonal.
+- $A$ and $A^\top$ have the same eigenvalues (but generally different eigenvectors).
+
+#### Example 3: A defective matrix
+
+Find the eigenspaces of the shear $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$.
+
+**Solution**
+
+Triangular, so $\lambda = 1$ with algebraic multiplicity 2. $A - I = \begin{bmatrix}0 & 1\\0 & 0\end{bmatrix}$ forces $x_2 = 0$, so $E_1 = \operatorname{span}[\,[1, 0]^\top]$ — only **one** dimension. Geometric multiplicity 1 < 2: the shear is defective. Geometrically, only horizontal vectors keep their direction.
+
+### 10.1.4 Geometric Meaning
+
+Picture $A$ acting on the unit circle. Eigenvectors are the directions that stay on their own line; eigenvalues tell how much they are stretched. For a **symmetric** matrix, the circle becomes an **ellipse whose axes are the eigenvectors**, with semi-axis lengths $|\lambda_i|$.
+
+**In ML:**
+
+- **PCA:** the eigenvectors of the covariance matrix are the principal directions; the eigenvalues are the variances along them.
+- **PageRank:** a web page's importance is an entry of the eigenvector with eigenvalue 1 of the link matrix.
+- **Repeated multiplication:** $A^k\mathbf{x}$ is dominated by the eigenvector with the largest $|\lambda|$ — the idea behind **power iteration**, and behind exploding/vanishing gradients in RNNs (eigenvalues above/below 1).
+- **Optimization:** the eigenvalues of the Hessian describe the curvature of a loss surface.
+
+> 🎬 **Animation idea:** many arrows around the unit circle are transformed by $A$; most of them rotate off their original line, while the eigenvector arrows glow and only stretch. A slider applies $A$ repeatedly and every arrow swings toward the dominant eigenvector.
+
+```python
+import numpy as np
+
+A = np.array([[4., 1.], [2., 3.]])
+vals, vecs = np.linalg.eig(A)
+print(vals)                      # [5. 2.]
+print(vecs)                      # columns proportional to [1,1] and [1,-2]
+
+x = np.random.randn(2)
+for _ in range(50):              # power iteration
+    x = A @ x
+    x /= np.linalg.norm(x)
+print(x)                         # ~ +-[0.707, 0.707]: the dominant eigenvector
+```
+
+> **Key takeaways**
+> - $A\mathbf{x} = \lambda\mathbf{x}$, $\mathbf{x} \ne \mathbf{0}$: eigenvectors keep their direction, eigenvalues are the stretch.
+> - Eigenvalues solve $\det(A - \lambda I) = 0$; eigenvectors span $\ker(A - \lambda I)$.
+> - Eigenspaces can be smaller than the multiplicity suggests (defective matrices).

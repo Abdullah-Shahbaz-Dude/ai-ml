@@ -1,0 +1,133 @@
+---
+title: "1.1 What Is a Vector?"
+description: "Three ways to see a vector — arrow, list of numbers, abstract object — and why ML stores data as vectors."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning* (Deisenroth, Faisal & Ong), Ch. 2 introduction and §1.1.
+
+## Introduction
+
+Almost everything a machine-learning model touches is a **vector**: a photo, a sentence, a customer, the weights of a neural network, the direction a model should move while learning. Before any formula, it helps to know that the word "vector" is used in three different but connected ways:
+
+- a **physicist** sees an *arrow* with a length and a direction,
+- a **programmer** sees an *ordered list of numbers*,
+- a **mathematician** sees *any object you can add and scale*.
+
+All three views are correct, and switching between them is a skill you will use constantly. This topic builds each view and then connects them to data.
+
+### 1.1.1 Vectors as Arrows
+
+In the plane, a vector is an arrow that starts at the origin and ends at a point. It has
+
+- a **direction** — where it points, and
+- a **magnitude** — how long it is.
+
+Two arrows with the same direction and length are the *same* vector, even if you draw them in different places. That is why we usually draw vectors starting at the origin.
+
+The arrow $\vec{v}$ that goes 3 steps right and 2 steps up ends at the point $(3, 2)$.
+
+> 🎬 **Animation idea:** drag the tip of an arrow around the grid and show its two components updating live as dashed lines to the axes.
+
+#### Example 1: Reading an arrow
+
+An arrow starts at the origin and ends at the point $(-1, 4)$. Describe it in words and give its components.
+
+**Solution**
+
+The arrow points 1 step **left** and 4 steps **up**. Its components are $-1$ (horizontal) and $4$ (vertical), so we write it as $\begin{bmatrix}-1\\4\end{bmatrix}$.
+
+### 1.1.2 Vectors as Lists of Numbers
+
+Every arrow in the plane can be written as a **column of two numbers**; in 3-D space, three numbers. In general a vector with $n$ numbers is
+
+$$
+\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{bmatrix} \in \mathbb{R}^n
+$$
+
+Each $x_i$ is called a **component** (or *entry*, *coordinate*). The **order matters**: $\begin{bmatrix}1\\2\end{bmatrix}$ and $\begin{bmatrix}2\\1\end{bmatrix}$ are different vectors.
+
+The list view is what a computer stores. Once $n$ is bigger than 3 we cannot draw the arrow any more, but the list still works perfectly — a 768-number text embedding is just a vector in $\mathbb{R}^{768}$.
+
+#### Example 2: Writing a vector
+
+A point in 3-D space is 2 units along $x$, $-5$ along $y$ and $0.5$ along $z$. Write its vector.
+
+**Solution**
+
+$$
+\mathbf{p} = \begin{bmatrix} 2 \\ -5 \\ 0.5 \end{bmatrix} \in \mathbb{R}^3
+$$
+
+### 1.1.3 Vectors as Abstract Objects
+
+Mathematicians generalise: a **vector** is any object for which two operations make sense and give back the same kind of object:
+
+1. **Addition** — two vectors can be added to get a vector.
+2. **Scaling** — a vector can be multiplied by a real number to get a vector.
+
+By this definition, many surprising things are vectors:
+
+| Object | Add two of them | Scale one |
+|---|---|---|
+| Arrows | tip-to-tail | stretch / flip |
+| Lists in $\mathbb{R}^n$ | add entry by entry | multiply every entry |
+| Polynomials | $(x^2+1) + (3x) = x^2+3x+1$ | $2(x^2+1) = 2x^2+2$ |
+| Audio clips | mix the two sounds | turn the volume up/down |
+
+The power of this view: anything we prove using only "add" and "scale" is automatically true for **all** of these at once. Linear algebra is the study of exactly those rules.
+
+### 1.1.4 Notation & Dimension
+
+Conventions used throughout this course:
+
+| Symbol | Meaning |
+|---|---|
+| $a, b, \lambda$ | scalars (single numbers), lowercase |
+| $\mathbf{x}, \mathbf{y}$ | vectors, **bold** lowercase |
+| $x_i$ | the $i$-th component of $\mathbf{x}$ |
+| $\mathbb{R}^n$ | the set of all vectors with $n$ real components |
+| $\mathbf{x}^\top$ | the vector written as a row (transpose) |
+
+The **dimension** $n$ is the number of components. $\mathbb{R}^2$ is the plane, $\mathbb{R}^3$ is space, and $\mathbb{R}^n$ for large $n$ is where ML data lives.
+
+By default vectors are **column vectors**. To save space we often write $\mathbf{x} = [1, 2, 3]^\top$.
+
+### 1.1.5 Vectors as Data in ML
+
+In machine learning, *every data point becomes a vector of features*:
+
+- A house: $[\text{area}, \text{bedrooms}, \text{age}]^\top = [120, 3, 15]^\top \in \mathbb{R}^3$
+- A $28\times28$ grayscale image: its 784 pixel brightnesses stacked into $\mathbb{R}^{784}$
+- A word: a learned **embedding** in, say, $\mathbb{R}^{300}$, where similar words get nearby vectors
+- A model: all its weights flattened into one long parameter vector $\boldsymbol{\theta}$
+
+Turning raw data into vectors is called **feature extraction** or **encoding**, and it is always the first step of any ML pipeline.
+
+```python
+import numpy as np
+
+house = np.array([120, 3, 15])
+print(house.shape)   # (3,)  -> a vector in R^3
+
+image = np.random.rand(28, 28)
+x = image.reshape(-1)
+print(x.shape)       # (784,) -> a vector in R^784
+```
+
+#### Example 3: Encoding a student
+
+Encode a student with study hours $= 6$, sleep hours $= 7.5$, and previous score $= 81$ as a vector. What is its dimension?
+
+**Solution**
+
+$$
+\mathbf{s} = \begin{bmatrix} 6 \\ 7.5 \\ 81 \end{bmatrix} \in \mathbb{R}^3
+$$
+
+It has 3 components, so its dimension is 3. A dataset of 500 students would be 500 such vectors.
+
+> **Key takeaways**
+> - A vector is an arrow, a list of numbers, or — most generally — anything you can add and scale.
+> - $\mathbb{R}^n$ = all lists of $n$ real numbers; $n$ is the dimension.
+> - ML represents every data point, embedding and parameter set as a vector.

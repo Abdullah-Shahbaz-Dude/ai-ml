@@ -1,0 +1,109 @@
+---
+title: "8.5 Rotations"
+description: "Rotation matrices in 2D, 3D and n dimensions (Givens rotations), and their properties."
+order: 5
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §3.9.
+
+## Introduction
+
+A **rotation** turns every vector by the same angle around the origin without changing lengths or angles. Rotations are the orthogonal matrices with determinant $+1$. They appear in robotics and graphics, in data augmentation, in aligning embeddings across languages, and in the **rotary position embeddings (RoPE)** used by modern large language models.
+
+### 8.5.1 2D
+
+Rotating by $\theta$ counter-clockwise sends $\mathbf{e}_1 \to [\cos\theta, \sin\theta]^\top$ and $\mathbf{e}_2 \to [-\sin\theta, \cos\theta]^\top$. Those images are the columns:
+
+$$
+R(\theta) = \begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}
+$$
+
+In 2-D, rotations **commute**: $R(\alpha)R(\beta) = R(\alpha + \beta) = R(\beta)R(\alpha)$, and $R(\theta)^{-1} = R(-\theta) = R(\theta)^\top$.
+
+#### Example 1: Rotate a point
+
+Rotate $\mathbf{x} = [2, 0]^\top$ by $60^\circ$.
+
+**Solution**
+
+$\cos60^\circ = \tfrac12$, $\sin60^\circ = \tfrac{\sqrt3}{2}$:
+
+$$
+R\mathbf{x} = \begin{bmatrix}\tfrac12 & -\tfrac{\sqrt3}{2}\\ \tfrac{\sqrt3}{2} & \tfrac12\end{bmatrix}\begin{bmatrix}2\\0\end{bmatrix} = \begin{bmatrix}1\\ \sqrt3\end{bmatrix} \approx \begin{bmatrix}1\\1.732\end{bmatrix}
+$$
+
+Length check: $\sqrt{1 + 3} = 2$ ✓.
+
+### 8.5.2 3D
+
+In 3-D we rotate **about an axis**; that axis stays fixed. About the $x$-, $y$- and $z$-axes:
+
+$$
+R_1(\theta) = \begin{bmatrix}1 & 0 & 0\\0 & \cos\theta & -\sin\theta\\0 & \sin\theta & \cos\theta\end{bmatrix},\;
+R_2(\theta) = \begin{bmatrix}\cos\theta & 0 & \sin\theta\\0 & 1 & 0\\-\sin\theta & 0 & \cos\theta\end{bmatrix},\;
+R_3(\theta) = \begin{bmatrix}\cos\theta & -\sin\theta & 0\\ \sin\theta & \cos\theta & 0\\0 & 0 & 1\end{bmatrix}
+$$
+
+(The sign pattern of $R_2$ differs because of the right-hand rule.) Any 3-D rotation can be built from these three.
+
+⚠️ In 3-D, rotations **do not commute**: rotating a book 90° about $x$ then about $z$ leaves it in a different pose than $z$ then $x$.
+
+> 🎬 **Animation idea:** a 3-D box with two buttons, "rotate about $x$" and "rotate about $z$"; apply them in both orders side by side and show the final poses differ.
+
+#### Example 2: Order matters
+
+Apply $R_1(90^\circ)$ then $R_3(90^\circ)$ to $\mathbf{e}_2 = [0, 1, 0]^\top$, and compare with the opposite order.
+
+**Solution**
+
+$R_1(90^\circ)\mathbf{e}_2 = [0, 0, 1]^\top$, then $R_3(90^\circ)[0,0,1]^\top = [0, 0, 1]^\top$ (the $z$-axis is fixed by $R_3$).
+
+Opposite order: $R_3(90^\circ)\mathbf{e}_2 = [-1, 0, 0]^\top$, then $R_1(90^\circ)[-1,0,0]^\top = [-1, 0, 0]^\top$.
+
+Different results: $[0, 0, 1]^\top \ne [-1, 0, 0]^\top$.
+
+### 8.5.3 n-D (Givens)
+
+In $\mathbb{R}^n$, a **Givens rotation** $R_{ij}(\theta)$ rotates only within the plane spanned by $\mathbf{e}_i$ and $\mathbf{e}_j$, leaving the other $n - 2$ coordinates untouched. It is the identity matrix with a $2\times2$ rotation block placed at rows and columns $i, j$:
+
+$$
+r_{ii} = r_{jj} = \cos\theta, \quad r_{ij} = -\sin\theta, \quad r_{ji} = \sin\theta
+$$
+
+Givens rotations are used to zero out entries one at a time in QR decompositions.
+
+**RoPE in LLMs** uses exactly this idea: the query and key vectors are split into pairs of coordinates, and each pair is rotated by an angle proportional to the token's position. Because $\langle R(\alpha)\mathbf{q}, R(\beta)\mathbf{k}\rangle = \langle\mathbf{q}, R(\beta - \alpha)\mathbf{k}\rangle$, attention scores then depend on the **relative** position of tokens.
+
+### 8.5.4 Properties
+
+For any rotation matrix $R$:
+
+| Property | Formula |
+|---|---|
+| preserves lengths | $\|R\mathbf{x}\| = \|\mathbf{x}\|$ |
+| preserves distances | $\|R\mathbf{x} - R\mathbf{y}\| = \|\mathbf{x} - \mathbf{y}\|$ |
+| preserves angles | $\langle R\mathbf{x}, R\mathbf{y}\rangle = \langle\mathbf{x}, \mathbf{y}\rangle$ |
+| inverse is transpose | $R^{-1} = R^\top$ |
+| no reflection | $\det R = +1$ |
+| commutative? | only in 2-D |
+
+```python
+import numpy as np
+
+def R2(t):
+    c, s = np.cos(t), np.sin(t)
+    return np.array([[c, -s], [s, c]])
+
+x = np.array([2., 0.])
+print(R2(np.pi / 3) @ x)                      # [1.    1.732]
+print(np.allclose(R2(0.3) @ R2(0.5), R2(0.8)))  # True: 2-D rotations add up
+
+q, k = np.random.randn(2), np.random.randn(2)
+a, b = 0.7, 1.9
+print(np.isclose((R2(a) @ q) @ (R2(b) @ k), q @ (R2(b - a) @ k)))  # True: RoPE property
+```
+
+> **Key takeaways**
+> - $R(\theta)$ columns are the rotated unit vectors; $R^{-1} = R^\top$, $\det R = 1$.
+> - 3-D rotations are about an axis and do not commute; Givens rotations act in one plane of $\mathbb{R}^n$.
+> - Rotations preserve lengths, distances and angles — used in RoPE, graphics and QR.

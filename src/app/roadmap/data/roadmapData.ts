@@ -362,7 +362,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Master vector arithmetic, basis spans, linear independence, and geometric dot products in n-dimensional space.",
         keySkills: ["Vector Projections", "Dot Product Formula", "Linear Independence", "L1 / L2 Norms"],
-        lessonHref: "/ai-ml/math-for-ai/linear-algebra/dot-product",
+        lessonHref: "/ai-ml/math-for-ai/linear-algebra/vectors/1-3-dot-product",
         labSlug: "vector-projection",
         labTitle: "Vector Projections & Dot Products",
         hasVideo: false,
@@ -414,7 +414,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Unpack invariant transformation axes, PCA dimensional compression, and singular value decomposition matrices.",
         keySkills: ["Eigenvalues Av=λv", "SVD Compression", "Principal Component Analysis", "Spectral Theorem"],
-        lessonHref: "/ai-ml/math-for-ai/linear-algebra/eigenvalues-eigenvectors",
+        lessonHref: "/ai-ml/math-for-ai/linear-algebra/eigenvalues-and-eigendecomposition/10-1-eigenvalues-and-eigenvectors",
         labSlug: "matrix-transform",
         labTitle: "2D Linear Transformations & Eigenvectors",
         hasVideo: true,
@@ -429,7 +429,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Derive multivariable chain rules, partial derivatives, Jacobian matrices, and Hessian curvature bounds.",
         keySkills: ["Jacobian Matrix", "Hessian Curvature", "Convexity Bounds", "Gradient Descent"],
-        lessonHref: "/ai-ml/math-for-ai/calculus/gradients",
+        lessonHref: "/ai-ml/math-for-ai/calculus",
         hasVideo: false,
       },
     ],

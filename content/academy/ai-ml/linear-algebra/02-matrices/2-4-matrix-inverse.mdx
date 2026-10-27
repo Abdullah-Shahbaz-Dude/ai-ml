@@ -1,0 +1,104 @@
+---
+title: "2.4 Matrix Inverse"
+description: "What an inverse is, the 2×2 formula, singular matrices, and the rules for inverses and transposes."
+order: 4
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.2.2 (Definition 2.3).
+
+## Introduction
+
+For numbers, dividing by $a$ is the same as multiplying by $a^{-1}$, and it only works when $a \neq 0$. Matrices have the same idea: the **inverse** $A^{-1}$ "undoes" what $A$ does. Some matrices, like the number 0, cannot be undone — they are called **singular**.
+
+### 2.4.1 Definition
+
+A **square** matrix $A \in \mathbb{R}^{n\times n}$ is **invertible** (also *regular* or *non-singular*) if there is a matrix $A^{-1}$ with
+
+$$
+AA^{-1} = A^{-1}A = I_n
+$$
+
+- Only square matrices can have an inverse.
+- If it exists, the inverse is **unique**.
+- With an inverse, the system $A\mathbf{x} = \mathbf{b}$ has exactly one solution: $\mathbf{x} = A^{-1}\mathbf{b}$.
+
+#### Example 1: Check an inverse
+
+Show that $B = \begin{bmatrix}1 & -1\\0 & 1\end{bmatrix}$ is the inverse of $A = \begin{bmatrix}1 & 1\\0 & 1\end{bmatrix}$.
+
+**Solution**
+
+$$
+AB = \begin{bmatrix}1\cdot1 + 1\cdot0 & 1\cdot(-1) + 1\cdot1\\ 0 + 0 & 0 + 1\end{bmatrix} = \begin{bmatrix}1 & 0\\0 & 1\end{bmatrix} = I
+$$
+
+(and $BA = I$ likewise), so $B = A^{-1}$. Geometrically, $A$ shears right and $B$ shears back left.
+
+### 2.4.2 Inverse of a 2×2
+
+For $A = \begin{bmatrix}a & b\\c & d\end{bmatrix}$:
+
+$$
+A^{-1} = \frac{1}{ad - bc}\begin{bmatrix}d & -b\\-c & a\end{bmatrix}, \qquad \text{provided } ad - bc \neq 0
+$$
+
+Recipe: **swap** $a$ and $d$, **negate** $b$ and $c$, **divide** by $ad - bc$. The number $ad - bc$ is the **determinant** of $A$ (studied in Chapter 9).
+
+#### Example 2: Invert a 2×2
+
+Find $A^{-1}$ for $A = \begin{bmatrix}4 & 7\\2 & 6\end{bmatrix}$.
+
+**Solution**
+
+$ad - bc = 4\cdot6 - 7\cdot2 = 24 - 14 = 10 \neq 0$, so
+
+$$
+A^{-1} = \frac{1}{10}\begin{bmatrix}6 & -7\\-2 & 4\end{bmatrix} = \begin{bmatrix}0.6 & -0.7\\-0.2 & 0.4\end{bmatrix}
+$$
+
+Check: $AA^{-1} = \begin{bmatrix}4(0.6)+7(-0.2) & 4(-0.7)+7(0.4)\\2(0.6)+6(-0.2) & 2(-0.7)+6(0.4)\end{bmatrix} = \begin{bmatrix}1&0\\0&1\end{bmatrix}$ ✓
+
+### 2.4.3 Singular Matrices
+
+If $ad - bc = 0$ (for larger matrices: determinant $= 0$), the matrix is **singular** and has **no inverse**.
+
+Geometric reason: a singular matrix **squashes space into a lower dimension** — for example the whole plane onto a single line. Many different inputs land on the same output, so there is no way to know where you started.
+
+$$
+S = \begin{bmatrix}1 & 2\\2 & 4\end{bmatrix}: \quad 1\cdot4 - 2\cdot2 = 0
+$$
+
+The second column is twice the first, so every output $S\mathbf{x}$ lies on the line through $[1, 2]^\top$.
+
+In ML, near-singular matrices cause **numerical instability** — e.g. $X^\top X$ in linear regression when two features are almost copies of each other. Regularization ($X^\top X + \lambda I$) is the standard fix.
+
+> 🎬 **Animation idea:** a 2×2 matrix with a slider on one entry; as the determinant shrinks to 0, the transformed grid flattens onto a line and the "inverse" button greys out.
+
+### 2.4.4 Inverse & Transpose Rules
+
+For invertible $A$ and $B$ of the same size:
+
+| Rule | Note |
+|---|---|
+| $(A^{-1})^{-1} = A$ | undoing the undo |
+| $(AB)^{-1} = B^{-1}A^{-1}$ | **order reverses** (like taking off socks and shoes) |
+| $(A^\top)^{-1} = (A^{-1})^\top$ | inverse and transpose commute |
+| $(\lambda A)^{-1} = \tfrac{1}{\lambda}A^{-1}$ | for $\lambda \neq 0$ |
+| ⚠️ $(A + B)^{-1} \neq A^{-1} + B^{-1}$ | no simple rule for sums |
+
+In practice we almost never compute $A^{-1}$ explicitly. To solve $A\mathbf{x} = \mathbf{b}$, call a solver — it is faster and more accurate.
+
+```python
+import numpy as np
+
+A = np.array([[4., 7.], [2., 6.]])
+b = np.array([1., 2.])
+print(np.linalg.inv(A))            # [[ 0.6 -0.7] [-0.2  0.4]]
+print(np.linalg.solve(A, b))       # preferred way to solve Ax = b
+print(np.linalg.det(np.array([[1., 2.], [2., 4.]])))   # 0.0 -> singular
+```
+
+> **Key takeaways**
+> - $A^{-1}$ undoes $A$: $AA^{-1} = A^{-1}A = I$; only square matrices can have one.
+> - 2×2: swap, negate, divide by $ad - bc$; if that is 0 the matrix is singular.
+> - $(AB)^{-1} = B^{-1}A^{-1}$; prefer solvers over explicit inverses.

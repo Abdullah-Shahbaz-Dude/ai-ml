@@ -1,0 +1,106 @@
+---
+title: "8.1 Projection onto a Line"
+description: "Deriving the orthogonal projection onto a line, its projection matrix, and a worked example."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §3.8 and §3.8.1.
+
+## Introduction
+
+A **projection** finds the closest point in a subspace to a given vector — like the shadow of a stick cast straight down onto the ground. Projections are how we compress data (PCA), fit models (least squares) and remove unwanted components. We start with the simplest case: projecting onto a line through the origin.
+
+### 8.1.1 Derivation
+
+Let the line be $U = \operatorname{span}[\mathbf{b}]$. The projection of $\mathbf{x}$ must lie on the line, so $\pi_U(\mathbf{x}) = \lambda\mathbf{b}$ for some number $\lambda$.
+
+**Key condition:** the closest point is where the error $\mathbf{x} - \lambda\mathbf{b}$ is **orthogonal** to the line:
+
+$$
+\langle\mathbf{x} - \lambda\mathbf{b},\, \mathbf{b}\rangle = 0
+\;\Longrightarrow\;
+\langle\mathbf{x}, \mathbf{b}\rangle - \lambda\langle\mathbf{b}, \mathbf{b}\rangle = 0
+\;\Longrightarrow\;
+\lambda = \frac{\langle\mathbf{x}, \mathbf{b}\rangle}{\langle\mathbf{b}, \mathbf{b}\rangle} = \frac{\mathbf{b}^\top\mathbf{x}}{\|\mathbf{b}\|^2}
+$$
+
+So
+
+$$
+\pi_U(\mathbf{x}) = \frac{\mathbf{b}^\top\mathbf{x}}{\|\mathbf{b}\|^2}\,\mathbf{b}
+$$
+
+- $\lambda$ is the **coordinate** of the projection along $\mathbf{b}$.
+- If $\|\mathbf{b}\| = 1$, then simply $\lambda = \mathbf{b}^\top\mathbf{x}$.
+- The length of the projection is $\frac{|\mathbf{b}^\top\mathbf{x}|}{\|\mathbf{b}\|} = \|\mathbf{x}\|\,|\cos\omega|$.
+
+> 🎬 **Animation idea:** drag $\mathbf{x}$ around; its shadow on the line moves with it, a dashed segment shows the (always perpendicular) error, and a meter shows that this error is the shortest possible.
+
+### 8.1.2 Projection Matrix
+
+Rewrite using $\mathbf{b}^\top\mathbf{x}$ being a scalar:
+
+$$
+\pi_U(\mathbf{x}) = \mathbf{b}\,\frac{\mathbf{b}^\top\mathbf{x}}{\|\mathbf{b}\|^2} = \underbrace{\frac{\mathbf{b}\mathbf{b}^\top}{\mathbf{b}^\top\mathbf{b}}}_{P_\pi}\,\mathbf{x}
+$$
+
+The **projection matrix** $P_\pi = \frac{\mathbf{b}\mathbf{b}^\top}{\mathbf{b}^\top\mathbf{b}}$ is an $n\times n$ matrix with properties:
+
+- **symmetric:** $P_\pi^\top = P_\pi$;
+- **idempotent:** $P_\pi^2 = P_\pi$ — projecting twice changes nothing (the shadow of a shadow is itself);
+- **rank 1:** its image is the line $U$.
+
+### 8.1.3 Worked Example
+
+#### Example 1: Project onto a line
+
+Project $\mathbf{x} = [1, 1, 1]^\top$ onto the line spanned by $\mathbf{b} = [1, 2, 2]^\top$. Give the projection matrix, the projection, and verify the error is orthogonal.
+
+**Solution**
+
+$\mathbf{b}^\top\mathbf{b} = 1 + 4 + 4 = 9$ and
+
+$$
+P_\pi = \frac{1}{9}\begin{bmatrix}1 & 2 & 2\\2 & 4 & 4\\2 & 4 & 4\end{bmatrix}
+$$
+
+$\mathbf{b}^\top\mathbf{x} = 5$, so $\lambda = \tfrac59$ and
+
+$$
+\pi_U(\mathbf{x}) = \tfrac59\begin{bmatrix}1\\2\\2\end{bmatrix} = \begin{bmatrix}5/9\\10/9\\10/9\end{bmatrix}
+$$
+
+Error: $\mathbf{x} - \pi_U(\mathbf{x}) = [4/9,\, -1/9,\, -1/9]^\top$. Check: $\mathbf{b}^\top(\text{error}) = \tfrac{4 - 2 - 2}{9} = 0$ ✓.
+
+#### Example 2: Distance from a point to a line
+
+How far is $\mathbf{x} = [1, 1, 1]^\top$ from the line in Example 1?
+
+**Solution**
+
+The distance is the length of the error vector:
+
+$$
+\left\|\left[\tfrac49, -\tfrac19, -\tfrac19\right]^\top\right\| = \frac{\sqrt{16 + 1 + 1}}{9} = \frac{\sqrt{18}}{9} = \frac{\sqrt2}{3} \approx 0.471
+$$
+
+Check with Pythagoras: $\|\mathbf{x}\|^2 = 3$ and $\|\pi_U(\mathbf{x})\|^2 = \tfrac{25}{9}$, so error$^2 = 3 - \tfrac{25}{9} = \tfrac{2}{9}$ ✓.
+
+```python
+import numpy as np
+
+b = np.array([1., 2., 2.])
+x = np.array([1., 1., 1.])
+P = np.outer(b, b) / (b @ b)
+proj = P @ x
+print(proj)                          # [0.556 1.111 1.111]
+print(b @ (x - proj))                # ~0 -> error is orthogonal
+print(np.allclose(P @ P, P))         # True -> idempotent
+```
+
+**In ML:** the first principal component in PCA is the line $\mathbf{b}$ that keeps the **largest** total projection length (variance) of the data; projecting each point onto it is a 1-D compression.
+
+> **Key takeaways**
+> - $\pi_U(\mathbf{x}) = \frac{\mathbf{b}^\top\mathbf{x}}{\mathbf{b}^\top\mathbf{b}}\mathbf{b}$, chosen so the error is orthogonal to $\mathbf{b}$.
+> - $P_\pi = \mathbf{b}\mathbf{b}^\top / \mathbf{b}^\top\mathbf{b}$ is symmetric, idempotent, rank 1.
+> - Distance to the line = length of the error vector.

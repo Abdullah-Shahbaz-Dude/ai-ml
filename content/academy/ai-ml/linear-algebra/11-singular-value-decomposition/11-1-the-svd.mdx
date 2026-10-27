@@ -1,0 +1,115 @@
+---
+title: "11.1 The SVD"
+description: "The singular value decomposition theorem, its geometric meaning, how to construct it, and how it compares with eigendecomposition."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §4.5.
+
+## Introduction
+
+Eigendecomposition only works for some square matrices. The **singular value decomposition (SVD)** works for **every** matrix, of any shape. It says that any linear map is just a rotation, a scaling along the axes, and another rotation. It is often called the "fundamental theorem of linear algebra" in practice, and powers PCA, recommender systems, compression, pseudo-inverses and LoRA.
+
+### 11.1.1 SVD Theorem
+
+**Theorem.** Every $A \in \mathbb{R}^{m\times n}$ with rank $r$ can be written as
+
+$$
+A = U\Sigma V^\top
+$$
+
+- $U \in \mathbb{R}^{m\times m}$ is **orthogonal**; its columns $\mathbf{u}_i$ are the **left-singular vectors**;
+- $V \in \mathbb{R}^{n\times n}$ is **orthogonal**; its columns $\mathbf{v}_i$ are the **right-singular vectors**;
+- $\Sigma \in \mathbb{R}^{m\times n}$ is zero except for the **singular values** $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$ on its diagonal.
+
+Equivalently, as a sum of rank-1 matrices:
+
+$$
+A = \sum_{i=1}^{r} \sigma_i\,\mathbf{u}_i\mathbf{v}_i^\top
+$$
+
+The number of non-zero singular values equals the **rank** of $A$.
+
+### 11.1.2 Geometric Meaning
+
+Read $A\mathbf{x} = U\Sigma V^\top\mathbf{x}$ right to left:
+
+1. $V^\top$ — **rotate** (or reflect) in the input space so the right-singular vectors line up with the axes;
+2. $\Sigma$ — **scale** each axis by $\sigma_i$ (and add or drop dimensions to go from $\mathbb{R}^n$ to $\mathbb{R}^m$);
+3. $U$ — **rotate** into the output space.
+
+So $A$ maps the unit sphere to an **ellipsoid** whose semi-axes point along $\mathbf{u}_i$ with lengths $\sigma_i$, and $A\mathbf{v}_i = \sigma_i\mathbf{u}_i$. The largest singular value $\sigma_1$ is the most $A$ can stretch any unit vector: $\sigma_1 = \max_{\|\mathbf{x}\| = 1}\|A\mathbf{x}\|$ (the **spectral norm**).
+
+> 🎬 **Animation idea:** the unit circle passes through three stages — rotate by $V^\top$, stretch by $\Sigma$, rotate by $U$ — ending as the ellipse $A$ produces directly, with $\mathbf{v}_1, \mathbf{v}_2$ landing on the ellipse's axes.
+
+### 11.1.3 Constructing the SVD
+
+The key link is to **symmetric** matrices built from $A$:
+
+$$
+A^\top A = V\Sigma^\top\Sigma V^\top, \qquad AA^\top = U\Sigma\Sigma^\top U^\top
+$$
+
+So:
+
+1. the **right-singular vectors** $\mathbf{v}_i$ are eigenvectors of $A^\top A$;
+2. the **singular values** are $\sigma_i = \sqrt{\lambda_i(A^\top A)}$;
+3. the **left-singular vectors** are $\mathbf{u}_i = \frac{1}{\sigma_i}A\mathbf{v}_i$ (for $\sigma_i > 0$), completed to an ONB if needed.
+
+#### Example 1: SVD of a 2×2 matrix
+
+Find the SVD of $A = \begin{bmatrix}3 & 0\\4 & 5\end{bmatrix}$.
+
+**Solution**
+
+$$
+A^\top A = \begin{bmatrix}3 & 4\\0 & 5\end{bmatrix}\begin{bmatrix}3 & 0\\4 & 5\end{bmatrix} = \begin{bmatrix}25 & 20\\20 & 25\end{bmatrix}
+$$
+
+Eigenvalues: $\lambda^2 - 50\lambda + 225 = 0 \Rightarrow \lambda = 45, 5$. So $\sigma_1 = \sqrt{45} = 3\sqrt5$, $\sigma_2 = \sqrt5$.
+
+Eigenvectors: $\mathbf{v}_1 = \tfrac{1}{\sqrt2}[1, 1]^\top$, $\mathbf{v}_2 = \tfrac{1}{\sqrt2}[1, -1]^\top$.
+
+Left vectors:
+
+$$
+\mathbf{u}_1 = \frac{A\mathbf{v}_1}{\sigma_1} = \frac{1}{3\sqrt5}\cdot\frac{1}{\sqrt2}\begin{bmatrix}3\\9\end{bmatrix} = \frac{1}{\sqrt{10}}\begin{bmatrix}1\\3\end{bmatrix},
+\qquad
+\mathbf{u}_2 = \frac{A\mathbf{v}_2}{\sigma_2} = \frac{1}{\sqrt5}\cdot\frac{1}{\sqrt2}\begin{bmatrix}3\\-1\end{bmatrix} = \frac{1}{\sqrt{10}}\begin{bmatrix}3\\-1\end{bmatrix}
+$$
+
+Check: $\mathbf{u}_1^\top\mathbf{u}_2 = \tfrac{3 - 3}{10} = 0$ ✓, and $\sigma_1\sigma_2 = 15 = |\det A|$ ✓.
+
+### 11.1.4 SVD vs Eigendecomposition
+
+| | Eigendecomposition $A = PDP^{-1}$ | SVD $A = U\Sigma V^\top$ |
+|---|---|---|
+| exists for | some square matrices | **every** matrix |
+| basis matrices | $P$, usually not orthogonal | $U$, $V$ always orthogonal |
+| input/output basis | same basis $P$ | different bases $V$ and $U$ |
+| diagonal entries | eigenvalues, may be negative or complex | singular values, always $\ge 0$ |
+| symmetric PSD $A$ | $A = PDP^\top$ | the **same** decomposition |
+
+For a symmetric positive semi-definite matrix (like a covariance), SVD and eigendecomposition coincide.
+
+**In ML:** PCA is usually computed with the SVD of the centred data matrix $X = U\Sigma V^\top$ — the principal components are the columns of $V$, and the variances are $\sigma_i^2/N$. This avoids forming $X^\top X$ and is more stable. The pseudo-inverse is $A^+ = V\Sigma^+U^\top$ (invert the non-zero $\sigma_i$).
+
+```python
+import numpy as np
+
+A = np.array([[3., 0.], [4., 5.]])
+U, s, Vt = np.linalg.svd(A)
+print(s, s**2)                                     # [6.708 2.236] [45. 5.]
+print(np.allclose(U @ np.diag(s) @ Vt, A))         # True
+
+X = np.random.randn(300, 5)
+X -= X.mean(axis=0)
+_, s, Vt = np.linalg.svd(X, full_matrices=False)
+print(Vt[0])                                       # first principal component
+print(s**2 / (len(X) - 1))                         # variances along each component
+```
+
+> **Key takeaways**
+> - Every matrix factors as $A = U\Sigma V^\top$: rotate, scale, rotate.
+> - $\sigma_i = \sqrt{\lambda_i(A^\top A)}$, $\mathbf{v}_i$ eigenvectors of $A^\top A$, $\mathbf{u}_i = A\mathbf{v}_i/\sigma_i$.
+> - SVD generalises eigendecomposition; it is the standard way to compute PCA and pseudo-inverses.

@@ -1,0 +1,100 @@
+---
+title: "3.2 The Gaussian"
+description: "The univariate and multivariate Gaussian distributions and how the mean and covariance shape them."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.5.
+
+## Introduction
+
+The **Gaussian** (normal) distribution is the most important distribution in ML. It appears naturally whenever many small independent effects add up (central limit theorem), it has simple formulas for almost every operation, and it is the default model for noise. Linear regression, Gaussian processes, VAEs, diffusion models and Kalman filters are all built on it.
+
+### 3.2.1 Univariate
+
+$$
+\mathcal{N}(x \mid \mu, \sigma^2) = \frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right)
+$$
+
+- Bell-shaped, symmetric around the **mean** $\mu$; spread set by the **variance** $\sigma^2$.
+- $\mathbb{E}[X] = \mu$, $\mathbb{V}[X] = \sigma^2$.
+- **68–95–99.7 rule:** about 68% of the mass is within $\mu \pm \sigma$, 95% within $\mu \pm 2\sigma$, 99.7% within $\mu \pm 3\sigma$.
+- **Standardising:** if $X \sim \mathcal{N}(\mu, \sigma^2)$ then $Z = \frac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)$.
+
+The negative log-density is a **squared error**:
+
+$$
+-\log\mathcal{N}(y \mid \hat{y}, \sigma^2) = \frac{(y - \hat{y})^2}{2\sigma^2} + \text{const}
+$$
+
+So minimising mean squared error **is** maximum likelihood under Gaussian noise.
+
+#### Example 1: Using the 68–95–99.7 rule
+
+Exam scores are $\mathcal{N}(70, 10^2)$. Roughly what fraction of students score above 90?
+
+**Solution**
+
+$90 = \mu + 2\sigma$. About 95% lie within $\pm2\sigma$, so about 5% lie outside, split equally between both tails: roughly **2.5%** score above 90.
+
+### 3.2.2 Multivariate
+
+For $\mathbf{x} \in \mathbb{R}^D$ with mean $\boldsymbol{\mu}$ and covariance $\Sigma$ (symmetric positive definite):
+
+$$
+\mathcal{N}(\mathbf{x} \mid \boldsymbol{\mu}, \Sigma) = \frac{1}{(2\pi)^{D/2}\,\det(\Sigma)^{1/2}}\exp\!\left(-\tfrac12(\mathbf{x} - \boldsymbol{\mu})^\top\Sigma^{-1}(\mathbf{x} - \boldsymbol{\mu})\right)
+$$
+
+- The exponent is minus half the squared **Mahalanobis distance** from $\boldsymbol{\mu}$.
+- $\det(\Sigma)^{1/2}$ normalises for the "volume" of the distribution.
+- **Standard normal**: $\boldsymbol{\mu} = \mathbf{0}$, $\Sigma = I$ — independent $\mathcal{N}(0, 1)$ components.
+- **Sampling:** $\mathbf{x} = \boldsymbol{\mu} + L\mathbf{z}$ with $\Sigma = LL^\top$ (Cholesky) and $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, I)$.
+
+### 3.2.3 Mean & Covariance Shape
+
+The contours (lines of equal density) are **ellipses** (ellipsoids in higher dimensions):
+
+- centred at $\boldsymbol{\mu}$;
+- axes along the **eigenvectors** of $\Sigma$;
+- axis lengths proportional to $\sqrt{\lambda_i}$ (the standard deviations along those directions).
+
+| $\Sigma$ | Contour shape |
+|---|---|
+| $\sigma^2I$ | circles (isotropic) |
+| diagonal | axis-aligned ellipses (independent components) |
+| full | tilted ellipses (correlated components) |
+
+For Gaussians, **uncorrelated ⇔ independent** — a special property not true for distributions in general.
+
+> 🎬 **Animation idea:** a 2-D Gaussian heat map with sliders for $\sigma_1, \sigma_2$ and correlation $\rho$; the ellipse grows, shrinks and tilts, its eigenvector axes drawn on top, and samples are sprinkled to match.
+
+#### Example 2: Evaluate a 2-D density
+
+Evaluate $\mathcal{N}(\mathbf{x} \mid \mathbf{0}, \Sigma)$ at $\mathbf{x} = [1, 0]^\top$ with $\Sigma = \begin{bmatrix}2 & 0\\0 & 1\end{bmatrix}$.
+
+**Solution**
+
+$\det\Sigma = 2$, $\Sigma^{-1} = \operatorname{diag}(\tfrac12, 1)$, $\mathbf{x}^\top\Sigma^{-1}\mathbf{x} = \tfrac12$:
+
+$$
+\mathcal{N} = \frac{1}{2\pi\sqrt2}e^{-1/4} \approx \frac{0.7788}{8.886} \approx 0.0876
+$$
+
+```python
+import numpy as np
+from scipy import stats
+
+print(1 - stats.norm(70, 10).cdf(90))                       # 0.0228
+mvn = stats.multivariate_normal(mean=[0, 0], cov=[[2, 0], [0, 1]])
+print(mvn.pdf([1, 0]))                                      # 0.0876
+
+Sigma = np.array([[2., 1.2], [1.2, 1.]])
+L = np.linalg.cholesky(Sigma)
+samples = np.random.randn(5000, 2) @ L.T
+print(np.round(np.cov(samples.T), 2))                       # ~ Sigma
+```
+
+> **Key takeaways**
+> - $\mathcal{N}(\mu, \sigma^2)$: bell curve; 68–95–99.7 rule; minimising MSE = Gaussian maximum likelihood.
+> - Multivariate: exponent is the Mahalanobis distance; normaliser uses $\det\Sigma$.
+> - Contours are ellipses along the eigenvectors of $\Sigma$; for Gaussians, uncorrelated means independent.

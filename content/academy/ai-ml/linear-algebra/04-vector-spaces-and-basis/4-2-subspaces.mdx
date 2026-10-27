@@ -1,0 +1,86 @@
+---
+title: "4.2 Subspaces"
+description: "The subspace test, examples and non-examples in the plane, and why null spaces are always subspaces."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.4.3.
+
+## Introduction
+
+A **subspace** is a smaller vector space living inside a bigger one — like a plane through the origin inside 3-D space. Subspaces are everywhere in ML: PCA looks for a low-dimensional subspace that captures the data, and the set of solutions to $A\mathbf{x} = \mathbf{0}$ is a subspace.
+
+### 4.2.1 Subspace Test
+
+A subset $U \subseteq V$ is a **vector subspace** if it is itself a vector space using the same addition and scaling. You don't need to recheck every axiom — three checks are enough:
+
+1. **Contains zero:** $\mathbf{0} \in U$
+2. **Closed under addition:** $\mathbf{x}, \mathbf{y} \in U \Rightarrow \mathbf{x} + \mathbf{y} \in U$
+3. **Closed under scaling:** $\mathbf{x} \in U,\, \lambda \in \mathbb{R} \Rightarrow \lambda\mathbf{x} \in U$
+
+(2 and 3 together: every linear combination of vectors in $U$ stays in $U$.)
+
+Every vector space has two trivial subspaces: $\{\mathbf{0}\}$ and $V$ itself.
+
+### 4.2.2 Examples & Non-Examples
+
+In $\mathbb{R}^2$:
+
+| Set | Subspace? | Reason |
+|---|---|---|
+| line through origin, $y = 2x$ | ✅ | contains $\mathbf{0}$, closed |
+| line $y = 2x + 1$ | ❌ | misses $\mathbf{0}$ |
+| first quadrant $x, y \ge 0$ | ❌ | $-1\cdot[1,1]^\top$ leaves it |
+| both axes together | ❌ | $[1,0]^\top + [0,1]^\top = [1,1]^\top$ leaves it |
+| the unit circle | ❌ | misses $\mathbf{0}$, not closed |
+
+In $\mathbb{R}^3$, the subspaces are exactly: $\{\mathbf{0}\}$, lines through the origin, planes through the origin, and $\mathbb{R}^3$ itself.
+
+> 🎬 **Animation idea:** shade a region of the plane; the user drops two vectors inside it and the app draws their sum and a scaled copy — green if they stay inside, red if they escape.
+
+#### Example 1: Test a plane
+
+Is $U = \{[x, y, z]^\top : x - 2y + z = 0\}$ a subspace of $\mathbb{R}^3$?
+
+**Solution**
+
+1. $\mathbf{0}$: $0 - 0 + 0 = 0$ ✓
+2. If $\mathbf{u}, \mathbf{v} \in U$, then $(u_1+v_1) - 2(u_2+v_2) + (u_3+v_3) = (u_1 - 2u_2 + u_3) + (v_1 - 2v_2 + v_3) = 0 + 0 = 0$ ✓
+3. $\lambda u_1 - 2\lambda u_2 + \lambda u_3 = \lambda \cdot 0 = 0$ ✓
+
+Yes — $U$ is a plane through the origin.
+
+#### Example 2: A shifted plane
+
+Is $W = \{[x, y, z]^\top : x - 2y + z = 3\}$ a subspace?
+
+**Solution**
+
+No: $\mathbf{0}$ gives $0 \ne 3$, so $\mathbf{0} \notin W$. It is a plane **parallel** to $U$ but shifted away from the origin — an *affine* subspace (Chapter 5).
+
+### 4.2.3 Null Space as a Subspace
+
+For any matrix $A \in \mathbb{R}^{m\times n}$, the solutions of the **homogeneous** system form a subspace of $\mathbb{R}^n$, called the **null space** (or kernel):
+
+$$
+\operatorname{null}(A) = \{\mathbf{x} \in \mathbb{R}^n : A\mathbf{x} = \mathbf{0}\}
+$$
+
+Proof with the test: $A\mathbf{0} = \mathbf{0}$; $A(\mathbf{x}+\mathbf{y}) = A\mathbf{x} + A\mathbf{y} = \mathbf{0}$; $A(\lambda\mathbf{x}) = \lambda A\mathbf{x} = \mathbf{0}$ ✓.
+
+By contrast, the solutions of $A\mathbf{x} = \mathbf{b}$ with $\mathbf{b} \ne \mathbf{0}$ are **not** a subspace (they miss $\mathbf{0}$) — they are the null space shifted by a particular solution (topic 3.3).
+
+```python
+import numpy as np
+from scipy.linalg import null_space
+
+A = np.array([[1., -2., 1.]])
+N = null_space(A)          # columns span the plane x - 2y + z = 0
+print(N.shape)             # (3, 2): a 2-D subspace of R^3
+print(np.round(A @ N, 10)) # [[0. 0.]]
+```
+
+> **Key takeaways**
+> - Subspace test: contains $\mathbf{0}$, closed under $+$ and scaling.
+> - Subspaces of $\mathbb{R}^3$: $\{\mathbf{0}\}$, lines and planes through the origin, $\mathbb{R}^3$.
+> - Null spaces are always subspaces; solution sets of $A\mathbf{x} = \mathbf{b} \ne \mathbf{0}$ are not.

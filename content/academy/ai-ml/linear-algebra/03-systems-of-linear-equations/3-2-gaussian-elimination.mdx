@@ -1,0 +1,128 @@
+---
+title: "3.2 Gaussian Elimination"
+description: "Augmented matrices, elementary row operations, row-echelon form, reduced row-echelon form, and back-substitution."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.3.2 and §2.3.3.
+
+## Introduction
+
+Guessing and substituting works for two equations, but not for ten. **Gaussian elimination** is a systematic recipe that works for any linear system: simplify the equations step by step, without changing their solutions, until the answer can be read off. It is the algorithm behind `np.linalg.solve`.
+
+### 3.2.1 Augmented Matrix
+
+Write $A$ and $\mathbf{b}$ side by side, separated by a bar:
+
+$$
+\begin{aligned}
+x_1 + 2x_2 + x_3 &= 4\\
+2x_1 + 5x_2 + 3x_3 &= 11\\
+x_1 + 3x_2 + 4x_3 &= 12
+\end{aligned}
+\quad\Longleftrightarrow\quad
+[A \mid \mathbf{b}] = \left[\begin{array}{ccc|c}1&2&1&4\\2&5&3&11\\1&3&4&12\end{array}\right]
+$$
+
+Each row is one equation; each column (left of the bar) belongs to one unknown.
+
+### 3.2.2 Row Operations
+
+Three **elementary row operations** change how the system looks but **never its solutions**:
+
+1. **Swap** two rows. $\;R_i \leftrightarrow R_j$
+2. **Scale** a row by a non-zero number. $\;R_i \to \lambda R_i$
+3. **Add** a multiple of one row to another. $\;R_i \to R_i + \lambda R_j$
+
+They are safe because each one can be undone, so no solution is gained or lost.
+
+> 🎬 **Animation idea:** each step highlights the two rows involved, shows the multiplier, and animates the numbers changing; zeros appear one by one below each pivot.
+
+### 3.2.3 Row-Echelon Form & Pivots
+
+The goal is a **staircase** shape called **row-echelon form (REF)**:
+
+- all-zero rows are at the bottom;
+- the first non-zero entry of each row — the **pivot** — is strictly to the right of the pivot above it.
+
+$$
+\left[\begin{array}{cccc|c}
+\boxed{2} & 1 & 0 & 3 & 1\\
+0 & 0 & \boxed{5} & 1 & 2\\
+0 & 0 & 0 & \boxed{4} & 8\\
+0 & 0 & 0 & 0 & 0
+\end{array}\right]
+$$
+
+**Algorithm:** pick the leftmost column with a non-zero entry, bring a non-zero entry to the top (swap if needed) — that is the pivot — and use operation 3 to create zeros **below** it. Then ignore that row and repeat on the rows beneath.
+
+#### Example 1: Reduce to row-echelon form
+
+Reduce the augmented matrix from 3.2.1 to REF.
+
+**Solution**
+
+$$
+\left[\begin{array}{ccc|c}1&2&1&4\\2&5&3&11\\1&3&4&12\end{array}\right]
+\xrightarrow[R_3 - R_1]{R_2 - 2R_1}
+\left[\begin{array}{ccc|c}1&2&1&4\\0&1&1&3\\0&1&3&8\end{array}\right]
+\xrightarrow{R_3 - R_2}
+\left[\begin{array}{ccc|c}1&2&1&4\\0&1&1&3\\0&0&2&5\end{array}\right]
+$$
+
+Pivots are 1, 1, 2 — a staircase.
+
+### 3.2.4 Reduced Row-Echelon Form
+
+**Reduced row-echelon form (RREF)** goes further:
+
+- every pivot equals **1**, and
+- each pivot is the **only non-zero entry in its column**.
+
+Clear entries **above** each pivot (working from the bottom up) and divide each row by its pivot. RREF is unique: whichever sequence of row operations you use, you reach the same RREF.
+
+#### Example 2: Continue to RREF
+
+Continue Example 1 to reduced row-echelon form and read off the solution.
+
+**Solution**
+
+$$
+\xrightarrow{R_3/2}
+\left[\begin{array}{ccc|c}1&2&1&4\\0&1&1&3\\0&0&1&2.5\end{array}\right]
+\xrightarrow[R_1 - R_3]{R_2 - R_3}
+\left[\begin{array}{ccc|c}1&2&0&1.5\\0&1&0&0.5\\0&0&1&2.5\end{array}\right]
+\xrightarrow{R_1 - 2R_2}
+\left[\begin{array}{ccc|c}1&0&0&0.5\\0&1&0&0.5\\0&0&1&2.5\end{array}\right]
+$$
+
+So $x_1 = 0.5$, $x_2 = 0.5$, $x_3 = 2.5$.
+
+### 3.2.5 Back-Substitution
+
+Instead of going all the way to RREF, you can stop at REF and solve **from the bottom up**. From Example 1:
+
+$$
+\begin{aligned}
+2x_3 &= 5 &\Rightarrow\; x_3 &= 2.5\\
+x_2 + x_3 &= 3 &\Rightarrow\; x_2 &= 0.5\\
+x_1 + 2x_2 + x_3 &= 4 &\Rightarrow\; x_1 &= 4 - 1 - 2.5 = 0.5
+\end{aligned}
+$$
+
+Same answer, less work. Computers use this (as an *LU decomposition* followed by forward and back substitution), costing about $\tfrac{2}{3}n^3$ operations for $n$ unknowns.
+
+**Checking for "no solution":** if elimination ever produces a row $[0\;0\;\cdots\;0 \mid c]$ with $c \neq 0$, that row says $0 = c$ — the system is inconsistent.
+
+```python
+import numpy as np
+
+A = np.array([[1., 2., 1.], [2., 5., 3.], [1., 3., 4.]])
+b = np.array([4., 11., 12.])
+print(np.linalg.solve(A, b))   # [0.5 0.5 2.5]
+```
+
+> **Key takeaways**
+> - Work on $[A \mid \mathbf{b}]$ with swaps, scalings and row additions — solutions never change.
+> - REF = staircase of pivots; RREF = pivots are 1 and alone in their columns.
+> - Solve REF by back-substitution; a row $[0 \cdots 0 \mid c\neq0]$ means no solution.

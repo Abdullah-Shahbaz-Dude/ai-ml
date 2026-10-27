@@ -1,0 +1,106 @@
+---
+title: "9.1 Determinant"
+description: "The determinant as a volume scaling factor, how to compute it, and its properties including invertibility."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §4.1.
+
+## Introduction
+
+Every square matrix has a single number that summarises how it transforms space: the **determinant**. It tells you how much the matrix scales areas and volumes, whether it flips orientation, and — most importantly — whether it can be inverted. Determinants appear in the Gaussian density, in change-of-variables formulas, and in normalizing flows.
+
+### 9.1.1 Determinant as Volume
+
+Apply $A \in \mathbb{R}^{n\times n}$ to the unit square (or unit cube). The result is a parallelogram (parallelepiped) spanned by the **columns** of $A$. Then
+
+$$
+|\det(A)| = \text{area / volume of that shape}
+$$
+
+- $|\det A| > 1$: the map **expands** volumes; $< 1$: it **shrinks** them.
+- $\det A < 0$: the map **flips orientation** (like a mirror).
+- $\det A = 0$: space is **flattened** into a lower dimension — volume collapses to zero.
+
+> 🎬 **Animation idea:** the unit square with its area readout; edit a 2×2 matrix and watch the square become a parallelogram. The area equals $|\det A|$, the shape turns red when the orientation flips, and it collapses to a line when $\det A = 0$.
+
+### 9.1.2 Computing Determinants
+
+**2×2:**
+
+$$
+\det\begin{bmatrix}a & b\\c & d\end{bmatrix} = ad - bc
+$$
+
+**3×3 (Sarrus' rule):**
+
+$$
+\det\begin{bmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{bmatrix}
+= a_{11}a_{22}a_{33} + a_{21}a_{32}a_{13} + a_{31}a_{12}a_{23} - a_{31}a_{22}a_{13} - a_{11}a_{32}a_{23} - a_{21}a_{12}a_{33}
+$$
+
+**Laplace (cofactor) expansion** along row $j$ works for any size:
+
+$$
+\det(A) = \sum_{k=1}^{n} (-1)^{k+j}\,a_{jk}\,\det(A_{j,k})
+$$
+
+where $A_{j,k}$ is $A$ with row $j$ and column $k$ removed.
+
+**Triangular matrices:** the determinant is the **product of the diagonal**. That is how computers do it: Gaussian elimination to a triangular form, then multiply the pivots (adjusting the sign for row swaps).
+
+#### Example 1: A 2×2 determinant
+
+Find $\det A$ for $A = \begin{bmatrix}3 & 1\\2 & 4\end{bmatrix}$ and interpret it.
+
+**Solution**
+
+$\det A = 3\cdot4 - 1\cdot2 = 10$. $A$ maps the unit square to a parallelogram of area 10, without flipping it.
+
+#### Example 2: A 3×3 by cofactor expansion
+
+Compute $\det\begin{bmatrix}2 & 0 & 1\\1 & 3 & 2\\1 & 1 & 1\end{bmatrix}$ by expanding along the first row.
+
+**Solution**
+
+$$
+2\det\begin{bmatrix}3&2\\1&1\end{bmatrix} - 0 + 1\det\begin{bmatrix}1&3\\1&1\end{bmatrix} = 2(3 - 2) + 1(1 - 3) = 2 - 2 = 0
+$$
+
+The determinant is 0, so this matrix is singular. Indeed its columns are dependent: $\text{col}_3 = \tfrac12\text{col}_1 + \tfrac12\text{col}_2$, since $\tfrac12[2,1,1]^\top + \tfrac12[0,3,1]^\top = [1,2,1]^\top$.
+
+### 9.1.3 Properties & Invertibility
+
+For square $A, B$ of size $n$:
+
+| Property | Rule |
+|---|---|
+| invertibility | $A$ invertible $\iff \det A \ne 0$ $\iff \operatorname{rk}A = n$ |
+| product | $\det(AB) = \det A\,\det B$ |
+| inverse | $\det(A^{-1}) = 1/\det A$ |
+| transpose | $\det(A^\top) = \det A$ |
+| scaling | $\det(\lambda A) = \lambda^n\det A$ |
+| similar matrices | $\det(S^{-1}AS) = \det A$ |
+| row swap | flips the sign |
+| add a multiple of a row to another | no change |
+
+**In ML:**
+
+- The multivariate Gaussian density has $\det(\Sigma)^{-1/2}$ in its normalising constant; $\log\det\Sigma$ appears in its log-likelihood.
+- **Normalizing flows** transform simple noise into data with invertible maps; the density changes by $|\det J|$ of the Jacobian, so flows are designed to make that determinant cheap (e.g. triangular Jacobians).
+
+```python
+import numpy as np
+
+A = np.array([[3., 1.], [2., 4.]])
+print(np.linalg.det(A))                                  # 10.0
+B = np.array([[2., 0., 1.], [1., 3., 2.], [1., 1., 1.]])
+print(round(np.linalg.det(B), 10))                       # 0.0 -> singular
+sign, logdet = np.linalg.slogdet(A)                      # stable log-determinant
+print(sign, logdet)
+```
+
+> **Key takeaways**
+> - $|\det A|$ is the volume scaling factor; the sign tells orientation.
+> - $\det A = 0 \iff A$ is singular (not invertible).
+> - $\det(AB) = \det A\det B$; triangular → product of the diagonal.

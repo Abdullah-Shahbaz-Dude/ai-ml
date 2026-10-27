@@ -1,0 +1,92 @@
+---
+title: "5.2 Kernel & Image"
+description: "The kernel (what a map destroys), the image (what it can reach), and the rank–nullity theorem."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §2.7.3.
+
+## Introduction
+
+Two subspaces tell the whole story of a linear map: the **kernel** — everything it crushes to zero — and the **image** — everything it can produce. Their dimensions always add up to the input dimension. This "conservation law" explains why information is lost when a model compresses data.
+
+### 5.2.1 Kernel (Null Space)
+
+The **kernel** of $\Phi: V \to W$ is
+
+$$
+\ker(\Phi) = \{\mathbf{v} \in V : \Phi(\mathbf{v}) = \mathbf{0}\}
+$$
+
+For a matrix, $\ker(A)$ is the null space: all solutions of $A\mathbf{x} = \mathbf{0}$. It is always a subspace of the **input** space.
+
+Key fact: $\Phi$ is **injective** exactly when $\ker(\Phi) = \{\mathbf{0}\}$. If some non-zero $\mathbf{v}$ maps to $\mathbf{0}$, then $\mathbf{x}$ and $\mathbf{x} + \mathbf{v}$ give the same output — information is lost.
+
+#### Example 1: Kernel of a projection
+
+Find the kernel of $P = \begin{bmatrix}1&0&0\\0&1&0\\0&0&0\end{bmatrix}$ (projection of $\mathbb{R}^3$ onto the $xy$-plane).
+
+**Solution**
+
+$P[x, y, z]^\top = [x, y, 0]^\top = \mathbf{0}$ requires $x = y = 0$ with $z$ free. So $\ker(P) = \operatorname{span}[\mathbf{e}_3]$ — the whole $z$-axis is flattened to the origin.
+
+### 5.2.2 Image (Column Space)
+
+The **image** (or **range**) of $\Phi$ is
+
+$$
+\operatorname{Im}(\Phi) = \{\Phi(\mathbf{v}) : \mathbf{v} \in V\}
+$$
+
+For a matrix, $\operatorname{Im}(A) = \{A\mathbf{x}\}$ is the **span of the columns** of $A$ — the **column space** — a subspace of the **output** space. Its dimension is $\operatorname{rk}(A)$.
+
+$\Phi$ is **surjective** exactly when $\operatorname{Im}(\Phi) = W$. And $A\mathbf{x} = \mathbf{b}$ is solvable exactly when $\mathbf{b} \in \operatorname{Im}(A)$.
+
+#### Example 2: Image of a matrix
+
+Describe the image of $A = \begin{bmatrix}1 & 2\\2 & 4\\0 & 0\end{bmatrix}$.
+
+**Solution**
+
+Column 2 is twice column 1, so $\operatorname{Im}(A) = \operatorname{span}\!\left[\,[1, 2, 0]^\top\right]$ — a line through the origin in $\mathbb{R}^3$. $\operatorname{rk}(A) = 1$. For example $\mathbf{b} = [3, 6, 0]^\top$ is reachable, but $[1, 0, 0]^\top$ is not.
+
+### 5.2.3 Rank–Nullity Theorem
+
+For a linear map $\Phi: V \to W$ with $V$ finite-dimensional:
+
+$$
+\dim\ker(\Phi) + \dim\operatorname{Im}(\Phi) = \dim V
+$$
+
+For a matrix $A \in \mathbb{R}^{m\times n}$: $\;\dim\operatorname{null}(A) + \operatorname{rk}(A) = n$ (free variables + pivots = columns).
+
+Intuition: each of the $n$ input dimensions either **survives** into the output or gets **crushed** into the kernel.
+
+Consequences:
+
+- If $\dim V > \dim W$, the kernel is non-trivial — the map **cannot** be injective. Compressing 784 pixels into a 32-number code (an autoencoder bottleneck) must lose information if done linearly.
+- For square matrices: injective ⇔ surjective ⇔ invertible ⇔ $\ker = \{\mathbf{0}\}$ ⇔ full rank.
+
+> 🎬 **Animation idea:** a 3-D cloud of points is projected onto a plane; points along the kernel direction collapse onto the same spot. A counter shows "3 input dims = 1 lost (kernel) + 2 kept (image)".
+
+#### Example 3: Use rank–nullity
+
+$A \in \mathbb{R}^{4\times 6}$ has rank 3. What are the dimensions of its kernel and image? Can $A$ be injective or surjective?
+
+**Solution**
+
+$\dim\operatorname{Im}(A) = 3$ and $\dim\ker(A) = 6 - 3 = 3$. Not injective (kernel ≠ $\{\mathbf{0}\}$) and not surjective (image is 3-D inside $\mathbb{R}^4$).
+
+```python
+import numpy as np
+from scipy.linalg import null_space, orth
+
+A = np.array([[1., 2.], [2., 4.], [0., 0.]])
+print(orth(A).shape[1])        # dim Im(A) = 1
+print(null_space(A).shape[1])  # dim ker(A) = 1   -> 1 + 1 = 2 columns
+```
+
+> **Key takeaways**
+> - Kernel = inputs sent to $\mathbf{0}$ (lost information); image = column space (reachable outputs).
+> - Injective ⇔ trivial kernel; surjective ⇔ image is everything.
+> - $\dim\ker + \dim\operatorname{Im} = \dim V$.

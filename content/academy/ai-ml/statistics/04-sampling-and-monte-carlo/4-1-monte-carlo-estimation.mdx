@@ -1,0 +1,87 @@
+---
+title: "4.1 Monte Carlo Estimation"
+description: "Estimating expectations by averaging random samples, and how the error shrinks with sample size."
+order: 1
+---
+
+> **Book reference:** Statistics extension; Monte Carlo methods are referenced throughout *Mathematics for Machine Learning*, Ch. 8–11.
+
+## Introduction
+
+Many quantities in ML are expectations that are impossible to compute exactly: the expected loss over all possible data, an integral over a posterior, the gradient of an expectation in a VAE or in reinforcement learning. **Monte Carlo estimation** replaces the exact integral with an **average over random samples**. Every mini-batch gradient is a Monte Carlo estimate.
+
+### 4.1.1 Estimating Expectations
+
+To estimate $\mathbb{E}_{p}[f(\mathbf{x})] = \int f(\mathbf{x})\,p(\mathbf{x})\,d\mathbf{x}$:
+
+1. draw samples $\mathbf{x}^{(1)}, \dots, \mathbf{x}^{(S)} \sim p$;
+2. average:
+
+$$
+\hat{\mu}_S = \frac1S\sum_{s=1}^S f(\mathbf{x}^{(s)})
+$$
+
+Properties:
+
+- **unbiased:** $\mathbb{E}[\hat\mu_S] = \mathbb{E}_p[f]$;
+- **consistent:** $\hat\mu_S \to \mathbb{E}_p[f]$ as $S \to \infty$ (law of large numbers);
+- works in any dimension — the error does not depend directly on the dimension of $\mathbf{x}$, unlike grid-based integration.
+
+Probabilities are expectations too: $P(A) = \mathbb{E}[\mathbb{1}_A(\mathbf{x})]$ — just count the fraction of samples that land in $A$.
+
+#### Example 1: Estimating π
+
+Points are drawn uniformly in the square $[-1, 1]^2$. What fraction land inside the unit circle, and how does that estimate $\pi$?
+
+**Solution**
+
+The circle's area is $\pi$ and the square's is 4, so the fraction is $\frac{\pi}{4}$. With $S$ points, $\hat\pi = 4\cdot\frac{\#\text{inside}}{S}$. With 10,000 points you typically get about 3.14 ± 0.03.
+
+### 4.1.2 Error & Sample Size
+
+The estimator's variance is
+
+$$
+\mathbb{V}[\hat\mu_S] = \frac{\mathbb{V}_p[f(\mathbf{x})]}{S}, \qquad \operatorname{SE} = \frac{\operatorname{std}(f)}{\sqrt S}
+$$
+
+So the error falls like $1/\sqrt S$: **100× more samples for one more correct digit**. You can estimate the SE from the samples themselves and report $\hat\mu_S \pm 1.96\,\operatorname{SE}$.
+
+Ways to reduce variance without more samples: importance sampling (next topic), control variates (subtract a correlated quantity with known mean — "baselines" in policy-gradient RL), and antithetic sampling.
+
+**In ML:**
+
+- **Mini-batch SGD:** the gradient of the average loss is estimated from $B$ examples; noise shrinks like $1/\sqrt B$.
+- **Dropout at test time / MC dropout:** average predictions over several random dropout masks to estimate uncertainty.
+- **VAEs and diffusion models:** expectations over latent noise are estimated with one or a few samples per step.
+- **Reinforcement learning:** expected returns are averages over sampled episodes.
+
+> 🎬 **Animation idea:** darts land in a square with an inscribed circle; a running $\hat\pi$ readout wanders and then tightens, with a shaded $\pm1.96\,\operatorname{SE}$ band that narrows like $1/\sqrt S$.
+
+#### Example 2: Required samples
+
+$f(\mathbf{x})$ has standard deviation 2. How many samples do you need for a standard error of 0.01?
+
+**Solution**
+
+$\frac{2}{\sqrt S} = 0.01 \Rightarrow \sqrt S = 200 \Rightarrow S = 40{,}000$.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(0)
+for S in (100, 10_000, 1_000_000):
+    pts = rng.uniform(-1, 1, size=(S, 2))
+    inside = (pts ** 2).sum(axis=1) <= 1
+    est = 4 * inside.mean()
+    se = 4 * inside.std() / np.sqrt(S)
+    print(S, round(est, 4), round(se, 4))
+
+z = rng.normal(size=100_000)
+print(np.mean(z ** 2))          # E[z^2] = 1 for a standard normal
+```
+
+> **Key takeaways**
+> - $\mathbb{E}_p[f] \approx \frac1S\sum_s f(\mathbf{x}^{(s)})$ with $\mathbf{x}^{(s)} \sim p$ — unbiased and consistent.
+> - Error ∝ $1/\sqrt S$, independent of dimension; estimate the SE from the samples.
+> - Mini-batch gradients, MC dropout and VAE training are all Monte Carlo estimates.

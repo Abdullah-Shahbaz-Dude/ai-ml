@@ -1,0 +1,111 @@
+---
+title: "4.1 Conjugate Priors"
+description: "What conjugacy means, the Beta–Binomial model, and the Gaussian–Gaussian model."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.6.1.
+
+## Introduction
+
+Bayes' theorem says posterior ∝ likelihood × prior, but the normalising integral is usually impossible to compute by hand. For special pairs of prior and likelihood — **conjugate pairs** — the posterior has the **same form** as the prior, and updating is just adjusting a few numbers. These cases build intuition for all of Bayesian ML and are used directly in A/B testing, bandits and Bayesian linear regression.
+
+### 4.1.1 Conjugacy
+
+A prior $p(\boldsymbol{\theta})$ is **conjugate** to a likelihood $p(\mathbf{x} \mid \boldsymbol{\theta})$ if the posterior $p(\boldsymbol{\theta} \mid \mathbf{x})$ belongs to the **same family** as the prior.
+
+Benefits:
+
+- the posterior is available in closed form — no integrals or sampling;
+- **sequential updates** are trivial: today's posterior is tomorrow's prior;
+- the prior's parameters often read as "pseudo-observations".
+
+| Likelihood | Conjugate prior | Posterior |
+|---|---|---|
+| Bernoulli / Binomial | Beta | Beta |
+| Categorical / Multinomial | Dirichlet | Dirichlet |
+| Gaussian (known variance), mean | Gaussian | Gaussian |
+| Poisson | Gamma | Gamma |
+
+### 4.1.2 Beta–Binomial
+
+The **Beta distribution** lives on $[0, 1]$ — perfect for an unknown probability $\mu$:
+
+$$
+\operatorname{Beta}(\mu \mid \alpha, \beta) \propto \mu^{\alpha - 1}(1 - \mu)^{\beta - 1}, \qquad \mathbb{E}[\mu] = \frac{\alpha}{\alpha + \beta}
+$$
+
+$\operatorname{Beta}(1, 1)$ is uniform; larger $\alpha + \beta$ means a more confident prior.
+
+Observe $h$ successes and $t$ failures (Binomial likelihood $\propto \mu^h(1 - \mu)^t$). Multiply:
+
+$$
+p(\mu \mid h, t) \propto \mu^{h + \alpha - 1}(1 - \mu)^{t + \beta - 1}
+\quad\Longrightarrow\quad
+\mu \mid \text{data} \sim \operatorname{Beta}(\alpha + h,\; \beta + t)
+$$
+
+**Update rule:** add successes to $\alpha$, failures to $\beta$. So $\alpha$ and $\beta$ act like counts of successes and failures seen *before* the data.
+
+> 🎬 **Animation idea:** a Beta density curve starting flat; each click of "success" or "failure" updates $\alpha$ or $\beta$ and the curve sharpens around the observed rate.
+
+#### Example 1: Click-through rate
+
+A new ad's click rate $\mu$ has prior $\operatorname{Beta}(2, 8)$ (prior mean 0.2). It gets 30 clicks in 100 views. Find the posterior and its mean.
+
+**Solution**
+
+$h = 30$, $t = 70$:
+
+$$
+\mu \mid \text{data} \sim \operatorname{Beta}(32,\; 78), \qquad \mathbb{E}[\mu \mid \text{data}] = \frac{32}{110} \approx 0.291
+$$
+
+The estimate moves from 0.2 toward the observed 0.30, weighted by how much data we have compared with the prior's pseudo-counts.
+
+### 4.1.3 Gaussian–Gaussian
+
+Data $x_1, \dots, x_N \sim \mathcal{N}(\mu, \sigma^2)$ with **known** $\sigma^2$, and prior $\mu \sim \mathcal{N}(\mu_0, \sigma_0^2)$. The posterior is Gaussian, $\mathcal{N}(\mu_N, \sigma_N^2)$, with
+
+$$
+\frac{1}{\sigma_N^2} = \frac{1}{\sigma_0^2} + \frac{N}{\sigma^2},
+\qquad
+\mu_N = \sigma_N^2\left(\frac{\mu_0}{\sigma_0^2} + \frac{N\bar{x}}{\sigma^2}\right)
+$$
+
+where $\bar{x}$ is the sample mean.
+
+- **Precisions** (inverse variances) **add**: every observation makes us more certain.
+- The posterior mean is a **precision-weighted average** of the prior mean and the data mean.
+- As $N \to \infty$, $\mu_N \to \bar{x}$: the data overwhelm the prior.
+
+#### Example 2: Updating a Gaussian belief
+
+Prior $\mu \sim \mathcal{N}(0, 1)$. Noise variance $\sigma^2 = 4$. We observe $N = 4$ points with mean $\bar{x} = 3$. Find the posterior.
+
+**Solution**
+
+$$
+\frac{1}{\sigma_N^2} = 1 + \frac{4}{4} = 2 \Rightarrow \sigma_N^2 = 0.5,
+\qquad
+\mu_N = 0.5\left(0 + \frac{4\cdot3}{4}\right) = 1.5
+$$
+
+Posterior $\mathcal{N}(1.5,\; 0.5)$ — halfway between prior mean 0 and data mean 3, because prior and data carry equal precision here.
+
+```python
+from scipy import stats
+
+post = stats.beta(2 + 30, 8 + 70)
+print(post.mean(), post.interval(0.95))     # 0.291 and a 95% credible interval
+
+mu0, var0, var, N, xbar = 0.0, 1.0, 4.0, 4, 3.0
+varN = 1 / (1 / var0 + N / var)
+muN = varN * (mu0 / var0 + N * xbar / var)
+print(muN, varN)                             # 1.5 0.5
+```
+
+> **Key takeaways**
+> - Conjugate prior ⇒ posterior in the same family, computed by updating parameters.
+> - Beta–Binomial: $\operatorname{Beta}(\alpha + h, \beta + t)$ — priors act as pseudo-counts.
+> - Gaussian–Gaussian: precisions add; the mean is a precision-weighted average.

@@ -1,0 +1,122 @@
+---
+title: "2.1 Partial Derivatives & Gradients"
+description: "Partial derivatives of functions of many variables, the gradient vector, and directional derivatives."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.2.
+
+## Introduction
+
+A model's loss depends on **many** parameters at once — millions of them. To improve it, we need to know how the loss changes when each parameter moves. **Partial derivatives** answer this one variable at a time, and the **gradient** collects them into a single vector that points uphill. Gradient descent simply walks in the opposite direction.
+
+### 2.1.1 Partial Derivatives
+
+For $f(x_1, \dots, x_n)$, the **partial derivative** with respect to $x_i$ treats all other variables as constants:
+
+$$
+\frac{\partial f}{\partial x_i} = \lim_{h\to0}\frac{f(x_1, \dots, x_i + h, \dots, x_n) - f(x_1, \dots, x_n)}{h}
+$$
+
+All the single-variable rules (power, product, chain, …) still apply.
+
+#### Example 1: Partial derivatives
+
+Find $\frac{\partial f}{\partial x}$ and $\frac{\partial f}{\partial y}$ for $f(x, y) = x^2y + 3y^3$.
+
+**Solution**
+
+Treat $y$ as constant: $\frac{\partial f}{\partial x} = 2xy$.
+
+Treat $x$ as constant: $\frac{\partial f}{\partial y} = x^2 + 9y^2$.
+
+### 2.1.2 Gradient
+
+The **gradient** of $f: \mathbb{R}^n \to \mathbb{R}$ collects all partial derivatives:
+
+$$
+\nabla_{\mathbf{x}} f = \frac{df}{d\mathbf{x}} = \begin{bmatrix}\dfrac{\partial f}{\partial x_1} & \cdots & \dfrac{\partial f}{\partial x_n}\end{bmatrix}
+$$
+
+(*Mathematics for Machine Learning* writes the gradient as a **row** vector, which makes the chain rule work as ordinary matrix multiplication. Many ML libraries store it as a column with the same shape as $\mathbf{x}$ — same numbers, transposed.)
+
+Key facts:
+
+- $\nabla f$ points in the direction of **steepest ascent**; $-\nabla f$ points steepest **downhill**.
+- $\|\nabla f\|$ is the slope in that direction.
+- $\nabla f$ is **perpendicular** to the contour (level) lines of $f$.
+- $\nabla f = \mathbf{0}$ at minima, maxima and saddle points.
+
+**Gradient descent** uses exactly this: $\;\mathbf{x}_{\text{new}} = \mathbf{x} - \eta\,\nabla f(\mathbf{x})^\top$.
+
+#### Example 2: A gradient
+
+Compute $\nabla f$ for $f(x_1, x_2) = x_1^2x_2 + x_1x_2^3$ and evaluate it at $(1, 2)$.
+
+**Solution**
+
+$$
+\frac{\partial f}{\partial x_1} = 2x_1x_2 + x_2^3, \qquad \frac{\partial f}{\partial x_2} = x_1^2 + 3x_1x_2^2
+$$
+
+$$
+\nabla f(1, 2) = \begin{bmatrix}4 + 8 & 1 + 12\end{bmatrix} = \begin{bmatrix}12 & 13\end{bmatrix}
+$$
+
+#### Example 3: Gradient of a loss
+
+For a single data point $(\mathbf{x}, y)$ and linear model $\hat{y} = \mathbf{w}^\top\mathbf{x}$, find the gradient of the squared loss $L(\mathbf{w}) = (\mathbf{w}^\top\mathbf{x} - y)^2$ with respect to $\mathbf{w}$.
+
+**Solution**
+
+For each weight, by the chain rule, $\frac{\partial L}{\partial w_i} = 2(\mathbf{w}^\top\mathbf{x} - y)\,x_i$. Collected:
+
+$$
+\nabla_{\mathbf{w}}L = 2(\mathbf{w}^\top\mathbf{x} - y)\,\mathbf{x}^\top
+$$
+
+The update moves $\mathbf{w}$ along $\mathbf{x}$, scaled by the prediction error.
+
+### 2.1.3 Directional Derivatives
+
+How fast does $f$ change if we move in a direction $\mathbf{u}$ (a unit vector)?
+
+$$
+D_{\mathbf{u}}f(\mathbf{x}) = \nabla f(\mathbf{x})\,\mathbf{u} = \|\nabla f\|\,\cos\theta
+$$
+
+where $\theta$ is the angle between $\mathbf{u}$ and the gradient. This is largest when $\mathbf{u}$ points along the gradient ($\theta = 0$), zero along a contour line ($\theta = 90^\circ$), and most negative straight against the gradient — which proves the steepest-descent property.
+
+> 🎬 **Animation idea:** a contour map of a loss surface with the gradient arrow drawn at the cursor, always perpendicular to the contours. Click "step" to take gradient-descent steps and watch the path zig-zag down to the minimum.
+
+#### Example 4: Directional derivative
+
+For $f$ from Example 2 at $(1, 2)$, find the rate of change in the direction $\mathbf{u} = \tfrac{1}{\sqrt2}[1, -1]^\top$.
+
+**Solution**
+
+$$
+D_{\mathbf{u}}f = [12, 13]\cdot\tfrac{1}{\sqrt2}[1, -1]^\top = \frac{12 - 13}{\sqrt2} \approx -0.71
+$$
+
+Moving that way, $f$ decreases slightly.
+
+```python
+import numpy as np
+
+def f(x):
+    return x[0] ** 2 * x[1] + x[0] * x[1] ** 3
+
+def grad(x):
+    return np.array([2 * x[0] * x[1] + x[1] ** 3, x[0] ** 2 + 3 * x[0] * x[1] ** 2])
+
+x = np.array([1., 2.])
+h = 1e-6
+numeric = np.array([(f(x + h * e) - f(x - h * e)) / (2 * h) for e in np.eye(2)])
+print(grad(x), numeric)    # [12. 13.] twice
+```
+
+> **Key takeaways**
+> - Partial derivative = derivative in one variable, others held constant.
+> - The gradient collects them; it points steepest uphill and is perpendicular to contours.
+> - $D_{\mathbf{u}}f = \nabla f\,\mathbf{u}$; gradient descent steps along $-\nabla f$.

@@ -1,0 +1,99 @@
+---
+title: "3.1 Backpropagation & Autodiff"
+description: "Gradients in deep networks, the backpropagation algorithm, and forward versus reverse mode automatic differentiation."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.6.
+
+## Introduction
+
+A deep network can have billions of parameters, and training needs the gradient of the loss with respect to **all** of them, at every step. Writing these gradients by hand is impossible, and computing them naively would be far too slow. **Backpropagation** computes all of them in roughly the cost of one extra forward pass, by applying the chain rule backwards and reusing intermediate results. **Automatic differentiation** generalises this to any program.
+
+### 3.1.1 Gradients in Deep Nets
+
+A network with $K$ layers is a composition:
+
+$$
+\mathbf{f}_0 = \mathbf{x},\qquad \mathbf{f}_i = \sigma_i(A_{i-1}\mathbf{f}_{i-1} + \mathbf{b}_{i-1}),\; i = 1, \dots, K,\qquad L = \ell(\mathbf{f}_K, \mathbf{y})
+$$
+
+By the chain rule, the gradient for the parameters $\boldsymbol{\theta}_j = (A_j, \mathbf{b}_j)$ of layer $j$ is a long product:
+
+$$
+\frac{\partial L}{\partial\boldsymbol{\theta}_j} = \frac{\partial L}{\partial\mathbf{f}_K}\,\frac{\partial\mathbf{f}_K}{\partial\mathbf{f}_{K-1}}\cdots\frac{\partial\mathbf{f}_{j+2}}{\partial\mathbf{f}_{j+1}}\,\frac{\partial\mathbf{f}_{j+1}}{\partial\boldsymbol{\theta}_j}
+$$
+
+Notice that the gradients for **all** layers share the same leftmost factors. Computing each gradient separately would repeat that work over and over.
+
+### 3.1.2 Backpropagation
+
+**Idea:** compute the shared factors **once**, starting from the loss and moving backwards.
+
+1. **Forward pass:** compute and store every intermediate $\mathbf{f}_1, \dots, \mathbf{f}_K$ and the loss $L$.
+2. **Backward pass:** start with $\boldsymbol{\delta}_K = \frac{\partial L}{\partial\mathbf{f}_K}$. For $i = K, \dots, 1$:
+   - gradient for this layer's parameters, e.g. $\frac{\partial L}{\partial A_{i-1}} = (\boldsymbol{\delta}_i \odot \sigma_i')\,\mathbf{f}_{i-1}^\top$ (column convention);
+   - pass the signal back: $\boldsymbol{\delta}_{i-1} = A_{i-1}^\top(\boldsymbol{\delta}_i \odot \sigma_i')$.
+
+Each layer only needs its own local derivative and the $\boldsymbol{\delta}$ arriving from above. The total cost is a small constant times the cost of the forward pass.
+
+**Vanishing and exploding gradients:** $\boldsymbol{\delta}$ is multiplied by one Jacobian per layer. If those Jacobians typically shrink vectors (e.g. sigmoid derivatives $\le \tfrac14$), $\boldsymbol{\delta}$ vanishes; if they stretch them, it explodes. ReLU activations, careful initialization, normalization layers and residual connections exist largely to keep this product well-behaved.
+
+> 🎬 **Animation idea:** a 3-layer network; a pulse travels forward through the layers (values fill in), the loss lights up, then a second pulse travels backward, filling each weight with its gradient — with the shared $\boldsymbol{\delta}$ visibly reused at each step.
+
+#### Example 1: Backprop by hand
+
+For the tiny network $z = wx + b$, $a = \sigma(z)$, $L = \tfrac12(a - y)^2$ with $x = 1$, $w = 0$, $b = 0$, $y = 1$, compute $\frac{\partial L}{\partial w}$ and $\frac{\partial L}{\partial b}$.
+
+**Solution**
+
+Forward: $z = 0$, $a = \sigma(0) = 0.5$, $L = \tfrac12(0.5 - 1)^2 = 0.125$.
+
+Backward:
+
+- $\frac{\partial L}{\partial a} = a - y = -0.5$
+- $\frac{\partial a}{\partial z} = a(1 - a) = 0.25$, so $\frac{\partial L}{\partial z} = -0.5 \cdot 0.25 = -0.125$
+- $\frac{\partial L}{\partial w} = \frac{\partial L}{\partial z}\cdot x = -0.125$, $\;\frac{\partial L}{\partial b} = \frac{\partial L}{\partial z}\cdot1 = -0.125$
+
+Both gradients are negative, so gradient descent will **increase** $w$ and $b$, pushing $a$ toward the target 1.
+
+### 3.1.3 Forward vs Reverse Mode
+
+**Automatic differentiation (autodiff)** records a program as a computation graph of elementary operations (each with a known local derivative) and applies the chain rule exactly — no symbolic algebra, no numerical approximation error.
+
+For $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$, the chain rule's Jacobian product can be evaluated in two orders:
+
+| | **Forward mode** | **Reverse mode** |
+|---|---|---|
+| direction | inputs → outputs | outputs → inputs |
+| one pass gives | derivatives of **all outputs** w.r.t. **one input** | derivatives of **one output** w.r.t. **all inputs** |
+| best when | few inputs, many outputs ($n \ll m$) | many inputs, few outputs ($n \gg m$) |
+| memory | low | must store forward intermediates |
+
+Training is the extreme case of **many inputs** (all parameters) and **one output** (the scalar loss) — so deep learning uses **reverse mode**, which is backpropagation.
+
+#### Example 2: Choosing a mode
+
+You need the full gradient of a scalar loss with respect to 10 million parameters. How many passes do forward and reverse mode need?
+
+**Solution**
+
+Forward mode: one pass per input → 10 million passes. Reverse mode: one pass per output → **1** backward pass (plus the forward pass). Reverse mode wins by a factor of millions.
+
+```python
+import torch
+
+x, y = torch.tensor(1.0), torch.tensor(1.0)
+w = torch.tensor(0.0, requires_grad=True)
+b = torch.tensor(0.0, requires_grad=True)
+
+a = torch.sigmoid(w * x + b)
+loss = 0.5 * (a - y) ** 2
+loss.backward()                     # reverse-mode autodiff
+print(w.grad, b.grad)               # tensor(-0.1250) tensor(-0.1250)
+```
+
+> **Key takeaways**
+> - Layer gradients share factors; backprop computes them once, from the loss backwards.
+> - Cost ≈ a constant times one forward pass; intermediates must be stored.
+> - Reverse mode suits many-inputs/one-output (training); forward mode suits the opposite.

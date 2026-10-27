@@ -1,0 +1,112 @@
+---
+title: "3.3 Working with Gaussians"
+description: "Marginals and conditionals of a joint Gaussian, and sums and linear transformations of Gaussian variables."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.5.1 and §6.5.3.
+
+## Introduction
+
+The Gaussian's superpower is **closure**: marginalising, conditioning, adding and linearly transforming Gaussians always gives another Gaussian, with parameters you can write down in closed form. These few formulas power Gaussian processes, Kalman filters, Bayesian linear regression and the noising process in diffusion models.
+
+Throughout, split a joint Gaussian into two blocks:
+
+$$
+p(\mathbf{x}, \mathbf{y}) = \mathcal{N}\!\left(\begin{bmatrix}\boldsymbol{\mu}_x\\ \boldsymbol{\mu}_y\end{bmatrix},\; \begin{bmatrix}\Sigma_{xx} & \Sigma_{xy}\\ \Sigma_{yx} & \Sigma_{yy}\end{bmatrix}\right)
+$$
+
+### 3.3.1 Marginals
+
+The marginal of a block is simply that block's mean and covariance:
+
+$$
+p(\mathbf{x}) = \int p(\mathbf{x}, \mathbf{y})\,d\mathbf{y} = \mathcal{N}(\boldsymbol{\mu}_x,\; \Sigma_{xx})
+$$
+
+Just **read off** the relevant pieces — no integral needed.
+
+### 3.3.2 Conditionals
+
+Observing $\mathbf{y}$ updates our belief about $\mathbf{x}$:
+
+$$
+p(\mathbf{x} \mid \mathbf{y}) = \mathcal{N}(\boldsymbol{\mu}_{x\mid y},\; \Sigma_{x\mid y})
+$$
+
+$$
+\boldsymbol{\mu}_{x\mid y} = \boldsymbol{\mu}_x + \Sigma_{xy}\Sigma_{yy}^{-1}(\mathbf{y} - \boldsymbol{\mu}_y),
+\qquad
+\Sigma_{x\mid y} = \Sigma_{xx} - \Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}
+$$
+
+Interpretation:
+
+- the mean shifts by a correction proportional to **how surprising** $\mathbf{y}$ was ($\mathbf{y} - \boldsymbol{\mu}_y$), scaled by how strongly $\mathbf{x}$ and $\mathbf{y}$ co-vary;
+- the covariance **shrinks** (we subtract a PSD term) and does not depend on the observed value — observing data always reduces uncertainty.
+
+#### Example 1: Condition a 2-D Gaussian
+
+Let $\begin{bmatrix}x\\y\end{bmatrix} \sim \mathcal{N}\!\left(\begin{bmatrix}0\\0\end{bmatrix}, \begin{bmatrix}1 & 0.8\\0.8 & 1\end{bmatrix}\right)$. We observe $y = 2$. Find $p(x \mid y = 2)$ and $p(x)$.
+
+**Solution**
+
+Marginal: $p(x) = \mathcal{N}(0, 1)$.
+
+Conditional: $\mu_{x\mid y} = 0 + 0.8\cdot1^{-1}\cdot(2 - 0) = 1.6$, $\;\sigma^2_{x\mid y} = 1 - 0.8^2 = 0.36$.
+
+$$
+p(x \mid y = 2) = \mathcal{N}(1.6,\; 0.36)
+$$
+
+Seeing a high $y$ pulls our estimate of $x$ up and makes us more certain (std drops from 1 to 0.6).
+
+### 3.3.3 Sums & Linear Transforms
+
+**Linear transformation.** If $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}, \Sigma)$, then for any matrix $A$ and vector $\mathbf{b}$:
+
+$$
+\mathbf{y} = A\mathbf{x} + \mathbf{b} \sim \mathcal{N}(A\boldsymbol{\mu} + \mathbf{b},\; A\Sigma A^\top)
+$$
+
+**Sum of independent Gaussians.** If $\mathbf{x} \sim \mathcal{N}(\boldsymbol{\mu}_x, \Sigma_x)$ and $\mathbf{y} \sim \mathcal{N}(\boldsymbol{\mu}_y, \Sigma_y)$ are independent:
+
+$$
+\mathbf{x} + \mathbf{y} \sim \mathcal{N}(\boldsymbol{\mu}_x + \boldsymbol{\mu}_y,\; \Sigma_x + \Sigma_y)
+$$
+
+Means add, covariances add.
+
+⚠️ A **mixture** (pick one Gaussian at random, then sample from it) is **not** a Gaussian — it can have several bumps. Gaussian mixture models use exactly that to model clustered data.
+
+(A related fact: the **product of two Gaussian densities** is an unnormalised Gaussian — the reason Gaussian priors and likelihoods combine so neatly in Bayesian updates.)
+
+> 🎬 **Animation idea:** a 2-D Gaussian ellipse with a horizontal slider for an observed $y$; a vertical slice through the ellipse at that $y$ is pulled out and drawn as the 1-D conditional bell curve, narrower than the marginal and shifting as $y$ moves.
+
+#### Example 2: Diffusion-style noising
+
+In a diffusion model, a data value $x_0 = 3$ is noised as $x_1 = \sqrt{0.9}\,x_0 + \sqrt{0.1}\,\varepsilon$ with $\varepsilon \sim \mathcal{N}(0, 1)$. What is the distribution of $x_1$?
+
+**Solution**
+
+A linear transform of a Gaussian: $x_1 \sim \mathcal{N}(\sqrt{0.9}\cdot3,\; 0.1) \approx \mathcal{N}(2.846,\; 0.1)$. Repeating such steps keeps everything Gaussian, which is why diffusion models can jump to any noise level in closed form.
+
+```python
+import numpy as np
+
+S = np.array([[1., 0.8], [0.8, 1.]])
+y = 2.0
+mu_cond = 0 + S[0, 1] / S[1, 1] * (y - 0)
+var_cond = S[0, 0] - S[0, 1] ** 2 / S[1, 1]
+print(mu_cond, var_cond)                          # 1.6 0.36
+
+rng = np.random.default_rng(0)
+xy = rng.multivariate_normal([0, 0], S, 500_000)
+near = np.abs(xy[:, 1] - 2) < 0.02
+print(xy[near, 0].mean(), xy[near, 0].var())      # ~1.6 ~0.36
+```
+
+> **Key takeaways**
+> - Marginals: read off the block's mean and covariance.
+> - Conditionals: $\boldsymbol{\mu}_x + \Sigma_{xy}\Sigma_{yy}^{-1}(\mathbf{y} - \boldsymbol{\mu}_y)$ and $\Sigma_{xx} - \Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{yx}$ — uncertainty shrinks.
+> - $A\mathbf{x} + \mathbf{b} \sim \mathcal{N}(A\boldsymbol{\mu} + \mathbf{b}, A\Sigma A^\top)$; independent sums add means and covariances.

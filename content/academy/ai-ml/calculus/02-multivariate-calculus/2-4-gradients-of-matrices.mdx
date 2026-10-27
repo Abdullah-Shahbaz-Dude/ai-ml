@@ -1,0 +1,110 @@
+---
+title: "2.4 Gradients of Matrices"
+description: "Derivatives with respect to matrices, keeping track of shapes and tensors, and the gradient of a linear layer."
+order: 4
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.4.
+
+## Introduction
+
+Neural-network parameters are **matrices** (weight matrices) and the data come in **batches** (also matrices). So we need derivatives with respect to matrices. The mathematics is the same partial derivatives as before — the challenge is bookkeeping the **shapes**. This topic gives a reliable way to do that and works through the most important case: a linear layer.
+
+### 2.4.1 Derivatives w.r.t. Matrices
+
+If a scalar loss $L$ depends on a matrix $W \in \mathbb{R}^{m\times n}$, its gradient has **one entry per weight**:
+
+$$
+\frac{\partial L}{\partial W} = \begin{bmatrix}\dfrac{\partial L}{\partial w_{11}} & \cdots & \dfrac{\partial L}{\partial w_{1n}}\\ \vdots & & \vdots\\ \dfrac{\partial L}{\partial w_{m1}} & \cdots & \dfrac{\partial L}{\partial w_{mn}}\end{bmatrix} \in \mathbb{R}^{m\times n}
+$$
+
+**Rule of thumb:** the gradient of a scalar with respect to a matrix has the **same shape as the matrix**. That's what lets gradient descent write $W \leftarrow W - \eta\,\frac{\partial L}{\partial W}$.
+
+### 2.4.2 Shapes & Tensors
+
+In general, the derivative of an $m\times n$ output with respect to a $p\times q$ input has $m\cdot n\cdot p\cdot q$ entries — a 4-dimensional **tensor**. Two ways to handle it:
+
+1. **Keep the tensor** and contract the right indices (what autodiff libraries do internally).
+2. **Flatten** matrices into vectors ($\mathbb{R}^{m\times n} \to \mathbb{R}^{mn}$) so the derivative becomes an ordinary Jacobian matrix of size $mn\times pq$.
+
+In practice we almost always differentiate a **scalar** loss, so we can work entry by entry and then recognise the matrix pattern — the method used below.
+
+**Shape check:** after deriving a formula, check every product has matching inner dimensions and the result has the shape of the variable. If the shapes don't fit, a transpose is missing.
+
+### 2.4.3 Example: Linear Layer
+
+Take a layer $\mathbf{y} = W\mathbf{x}$ with $W \in \mathbb{R}^{m\times n}$, $\mathbf{x} \in \mathbb{R}^n$, and suppose backpropagation has already given us $\boldsymbol{\delta} = \frac{\partial L}{\partial\mathbf{y}}$ (as a column, $\in \mathbb{R}^m$).
+
+**Gradient with respect to $W$.** Since $y_i = \sum_j w_{ij}x_j$, the weight $w_{ij}$ only affects $y_i$, and $\frac{\partial y_i}{\partial w_{ij}} = x_j$:
+
+$$
+\frac{\partial L}{\partial w_{ij}} = \delta_i\,x_j
+\quad\Longrightarrow\quad
+\frac{\partial L}{\partial W} = \boldsymbol{\delta}\,\mathbf{x}^\top \;\in \mathbb{R}^{m\times n}\;✓
+$$
+
+An **outer product**: error signal times input.
+
+**Gradient with respect to $\mathbf{x}$** (passed further back):
+
+$$
+\frac{\partial L}{\partial x_j} = \sum_i \delta_i\,w_{ij}
+\quad\Longrightarrow\quad
+\frac{\partial L}{\partial\mathbf{x}} = W^\top\boldsymbol{\delta} \;\in \mathbb{R}^n\;✓
+$$
+
+**For a batch** $X \in \mathbb{R}^{N\times n}$ (rows are samples), $Y = XW^\top$ and $\Delta = \frac{\partial L}{\partial Y} \in \mathbb{R}^{N\times m}$:
+
+$$
+\frac{\partial L}{\partial W} = \Delta^\top X, \qquad \frac{\partial L}{\partial X} = \Delta W
+$$
+
+— the per-sample outer products summed over the batch.
+
+> 🎬 **Animation idea:** a small $3\times2$ weight grid; when the error vector $\boldsymbol{\delta}$ arrives at the outputs and the input $\mathbf{x}$ is shown at the inputs, each weight cell fills with $\delta_ix_j$ — visibly an outer product.
+
+#### Example 1: Gradient of a linear layer
+
+For $W = \begin{bmatrix}1 & 2\\0 & -1\\3 & 1\end{bmatrix}$, $\mathbf{x} = [2, 1]^\top$ and $\boldsymbol{\delta} = [1, 0, -2]^\top$, find $\frac{\partial L}{\partial W}$ and $\frac{\partial L}{\partial\mathbf{x}}$.
+
+**Solution**
+
+$$
+\frac{\partial L}{\partial W} = \boldsymbol{\delta}\mathbf{x}^\top = \begin{bmatrix}1\\0\\-2\end{bmatrix}\begin{bmatrix}2 & 1\end{bmatrix} = \begin{bmatrix}2 & 1\\0 & 0\\-4 & -2\end{bmatrix}
+\quad(3\times2 ✓)
+$$
+
+$$
+\frac{\partial L}{\partial\mathbf{x}} = W^\top\boldsymbol{\delta} = \begin{bmatrix}1 & 0 & 3\\2 & -1 & 1\end{bmatrix}\begin{bmatrix}1\\0\\-2\end{bmatrix} = \begin{bmatrix}-5\\0\end{bmatrix}
+\quad(2\times1 ✓)
+$$
+
+#### Example 2: Gradient of a squared error with respect to W
+
+Find $\frac{\partial L}{\partial W}$ for $L = \|W\mathbf{x} - \mathbf{t}\|^2$.
+
+**Solution**
+
+With $\mathbf{y} = W\mathbf{x}$, $\;\boldsymbol{\delta} = \frac{\partial L}{\partial\mathbf{y}} = 2(W\mathbf{x} - \mathbf{t})$, so
+
+$$
+\frac{\partial L}{\partial W} = 2(W\mathbf{x} - \mathbf{t})\,\mathbf{x}^\top
+$$
+
+```python
+import torch
+
+W = torch.tensor([[1., 2.], [0., -1.], [3., 1.]], requires_grad=True)
+x = torch.tensor([2., 1.], requires_grad=True)
+delta = torch.tensor([1., 0., -2.])
+
+y = W @ x
+y.backward(delta)          # inject dL/dy = delta
+print(W.grad)              # outer(delta, x)
+print(x.grad)              # W^T delta = [-5, 0]
+```
+
+> **Key takeaways**
+> - The gradient of a scalar w.r.t. a matrix has the matrix's shape.
+> - General matrix-by-matrix derivatives are tensors; for scalar losses, work entry by entry.
+> - Linear layer: $\partial L/\partial W = \boldsymbol{\delta}\mathbf{x}^\top$, $\;\partial L/\partial\mathbf{x} = W^\top\boldsymbol{\delta}$.

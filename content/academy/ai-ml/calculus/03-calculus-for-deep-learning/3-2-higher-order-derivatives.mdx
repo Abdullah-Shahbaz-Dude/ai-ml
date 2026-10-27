@@ -1,0 +1,113 @@
+---
+title: "3.2 Higher-Order Derivatives"
+description: "Second derivatives, the Hessian matrix, and how curvature relates to convexity and critical points."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.7.
+
+## Introduction
+
+The gradient tells you which way is downhill; it doesn't tell you **how the slope itself changes** — whether you're in a narrow valley, on a flat plateau, or at a saddle. That information is in **second derivatives**, collected in the **Hessian** matrix. Curvature explains why some loss surfaces are hard to optimize and is the basis of Newton's method.
+
+### 3.2.1 Second Derivatives
+
+For $f(x)$, the second derivative $f''(x)$ is the derivative of $f'$. It measures **curvature**:
+
+- $f'' > 0$: curving up (like a bowl) — a flat point here is a **minimum**;
+- $f'' < 0$: curving down — a flat point here is a **maximum**;
+- $f'' = 0$: no information from second order.
+
+For $f(x_1, \dots, x_n)$ there are mixed partial derivatives, such as
+
+$$
+\frac{\partial^2 f}{\partial x_i\,\partial x_j} = \frac{\partial}{\partial x_i}\left(\frac{\partial f}{\partial x_j}\right)
+$$
+
+For smooth (twice continuously differentiable) $f$, the order doesn't matter: $\frac{\partial^2 f}{\partial x_i\partial x_j} = \frac{\partial^2 f}{\partial x_j\partial x_i}$ (Schwarz's theorem).
+
+### 3.2.2 Hessian
+
+The **Hessian** collects all second partial derivatives:
+
+$$
+H = \nabla^2 f = \begin{bmatrix}
+\dfrac{\partial^2 f}{\partial x_1^2} & \cdots & \dfrac{\partial^2 f}{\partial x_1\partial x_n}\\
+\vdots & \ddots & \vdots\\
+\dfrac{\partial^2 f}{\partial x_n\partial x_1} & \cdots & \dfrac{\partial^2 f}{\partial x_n^2}
+\end{bmatrix} \in \mathbb{R}^{n\times n}
+$$
+
+- It is **symmetric** (for smooth $f$).
+- It is the Jacobian of the gradient.
+- For a quadratic $f(\mathbf{x}) = \tfrac12\mathbf{x}^\top A\mathbf{x} + \mathbf{b}^\top\mathbf{x}$ with symmetric $A$, the Hessian is the constant matrix $A$.
+
+#### Example 1: Compute a Hessian
+
+Find the Hessian of $f(x, y) = x^3 + 2xy^2 - y$.
+
+**Solution**
+
+$f_x = 3x^2 + 2y^2$, $\;f_y = 4xy - 1$. Then $f_{xx} = 6x$, $f_{xy} = f_{yx} = 4y$, $f_{yy} = 4x$:
+
+$$
+H = \begin{bmatrix}6x & 4y\\4y & 4x\end{bmatrix}
+$$
+
+### 3.2.3 Curvature & Convexity
+
+The eigenvalues of the Hessian are the curvatures along its eigenvector directions. At a **critical point** ($\nabla f = \mathbf{0}$):
+
+| Hessian | Eigenvalues | Critical point is |
+|---|---|---|
+| positive definite | all $> 0$ | local **minimum** (bowl) |
+| negative definite | all $< 0$ | local **maximum** (dome) |
+| indefinite | mixed signs | **saddle point** |
+| semi-definite | some $= 0$ | inconclusive |
+
+A function whose Hessian is positive semi-definite **everywhere** is **convex** — every local minimum is a global minimum (see the Optimization tab).
+
+**In deep learning:**
+
+- High-dimensional losses have far more **saddle points** than bad local minima; noise in SGD helps escape them.
+- The **condition number** $\lambda_{\max}/\lambda_{\min}$ of the Hessian measures how stretched the valley is. Large values make gradient descent zig-zag, and motivate momentum and adaptive optimizers.
+- The largest Hessian eigenvalue limits the stable learning rate: roughly $\eta < 2/\lambda_{\max}$.
+
+> 🎬 **Animation idea:** a 3-D surface for $f(x, y) = ax^2 + by^2$ with sliders for $a, b$: both positive gives a bowl, both negative a dome, mixed signs a saddle. The Hessian's eigenvalues are shown next to the surface.
+
+#### Example 2: Classify critical points
+
+Find and classify the critical points of $f(x, y) = x^2 - y^2 + 2x$.
+
+**Solution**
+
+$\nabla f = [2x + 2,\; -2y] = \mathbf{0}$ gives $(x, y) = (-1, 0)$.
+
+$H = \begin{bmatrix}2 & 0\\0 & -2\end{bmatrix}$ has eigenvalues $2$ and $-2$ (mixed signs) → a **saddle point**: a minimum along $x$, a maximum along $y$.
+
+#### Example 3: A convex quadratic
+
+Is $f(x, y) = 2x^2 + 2xy + y^2$ convex? Where is its minimum?
+
+**Solution**
+
+$H = \begin{bmatrix}4 & 2\\2 & 2\end{bmatrix}$: $\operatorname{tr} = 6 > 0$, $\det = 8 - 4 = 4 > 0$, so both eigenvalues are positive — positive definite everywhere, hence **convex**. $\nabla f = [4x + 2y,\; 2x + 2y] = \mathbf{0}$ gives the unique (global) minimum at $(0, 0)$.
+
+```python
+import torch
+from torch.autograd.functional import hessian
+
+def f(v):
+    x, y = v
+    return x ** 3 + 2 * x * y ** 2 - y
+
+v = torch.tensor([1.0, 2.0])
+H = hessian(f, v)
+print(H)                          # [[6, 8], [8, 4]]
+print(torch.linalg.eigvalsh(H))   # mixed signs -> indefinite here
+```
+
+> **Key takeaways**
+> - The Hessian holds all second partial derivatives; it is symmetric for smooth functions.
+> - At a critical point: positive definite → minimum, negative definite → maximum, mixed → saddle.
+> - Hessian PSD everywhere ⇔ convex; its condition number explains slow, zig-zagging gradient descent.

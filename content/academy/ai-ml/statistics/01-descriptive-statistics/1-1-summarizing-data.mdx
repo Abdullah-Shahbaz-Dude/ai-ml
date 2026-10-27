@@ -1,0 +1,98 @@
+---
+title: "1.1 Summarizing Data"
+description: "Mean, median and mode; spread with variance, standard deviation and IQR; skew and outliers."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.4.2 (empirical means and covariances). Statistics is added beyond the book because ML and data-science work depends on it heavily.
+
+## Introduction
+
+Before training any model, you look at the data. **Descriptive statistics** squeeze a column of numbers into a few meaningful summaries: where the values sit, how spread out they are, and whether a few extreme values are distorting the picture. Getting this right catches data bugs early and decides how you preprocess features.
+
+### 1.1.1 Mean, Median, Mode
+
+For data $x_1, \dots, x_N$:
+
+- **Mean** (average): $\bar{x} = \frac1N\sum_{n=1}^N x_n$ — the balance point; uses every value.
+- **Median**: the middle value after sorting (average of the two middle values if $N$ is even).
+- **Mode**: the most frequent value — the only one that works for categorical data.
+
+The mean is **sensitive to outliers**; the median is **robust**. One billionaire moving into a small town raises the mean income enormously but barely moves the median.
+
+#### Example 1: Mean vs median
+
+Monthly salaries (in thousands): $3, 4, 4, 5, 6, 7, 50$. Find the mean, median and mode.
+
+**Solution**
+
+Mean $= \frac{79}{7} \approx 11.3$. Median $= 5$ (4th of 7 sorted values). Mode $= 4$. The single salary of 50 drags the mean far above what is typical; the median describes a typical salary much better.
+
+### 1.1.2 Spread (Variance, IQR)
+
+**Sample variance** and **standard deviation**:
+
+$$
+s^2 = \frac{1}{N - 1}\sum_{n=1}^N(x_n - \bar{x})^2, \qquad s = \sqrt{s^2}
+$$
+
+(Dividing by $N - 1$ instead of $N$ corrects a small downward bias — see Chapter 2.)
+
+**Quantiles:** the $q$-th quantile is the value below which a fraction $q$ of the data falls. $Q_1$ (25%), $Q_2$ (50% = median), $Q_3$ (75%).
+
+**Interquartile range:** $\operatorname{IQR} = Q_3 - Q_1$ — the spread of the middle half; robust to outliers.
+
+A **box plot** shows the median, the box from $Q_1$ to $Q_3$, and whiskers out to the data within $1.5\,\operatorname{IQR}$.
+
+#### Example 2: Variance and IQR
+
+For $2, 4, 4, 4, 5, 5, 7, 9$, find the sample variance and the IQR.
+
+**Solution**
+
+$\bar{x} = \frac{40}{8} = 5$. Squared deviations: $9, 1, 1, 1, 0, 0, 4, 16$, summing to 32. $\;s^2 = \frac{32}{7} \approx 4.57$, $s \approx 2.14$.
+
+Lower half $2, 4, 4, 4$ → $Q_1 = 4$; upper half $5, 5, 7, 9$ → $Q_3 = 6$. $\;\operatorname{IQR} = 2$. (Software may use slightly different quantile conventions.)
+
+### 1.1.3 Skew & Outliers
+
+**Skewness** describes asymmetry:
+
+- **right-skewed** (long right tail — incomes, prices, response times): mean > median;
+- **left-skewed**: mean < median;
+- symmetric: mean ≈ median.
+
+**Outliers** — points far from the rest. Two common rules:
+
+- **IQR rule:** below $Q_1 - 1.5\,\operatorname{IQR}$ or above $Q_3 + 1.5\,\operatorname{IQR}$;
+- **z-score rule:** $|z| = \left|\frac{x - \bar{x}}{s}\right| > 3$ (assumes roughly Gaussian data).
+
+Outliers might be errors (fix or drop them) or the most important points (fraud, failures) — always look before deleting.
+
+**In ML preprocessing:**
+
+- **Standardise** features ($z$-scores) for gradient-based models and distance-based models like k-NN.
+- Apply a **log transform** to right-skewed features (prices, counts) so they look more symmetric.
+- Use **robust scaling** (median and IQR) when outliers are present.
+- Prefer **MAE** or Huber loss over MSE when targets have outliers.
+
+> 🎬 **Animation idea:** a dot plot with mean and median markers and a box plot underneath; dragging one point far to the right pulls the mean along while the median and box barely move, and the point turns red once it crosses the outlier fence.
+
+```python
+import numpy as np
+
+x = np.array([3, 4, 4, 5, 6, 7, 50])
+print(x.mean(), np.median(x))                       # 11.29 5.0
+
+q1, q3 = np.percentile(x, [25, 75])
+iqr = q3 - q1
+print(x[(x < q1 - 1.5 * iqr) | (x > q3 + 1.5 * iqr)])   # [50]
+
+z = (x - x.mean()) / x.std(ddof=1)
+print(np.round(z, 2))
+```
+
+> **Key takeaways**
+> - Mean uses every value but is pulled by outliers; median and IQR are robust.
+> - Sample variance divides by $N - 1$; IQR = $Q_3 - Q_1$.
+> - Right skew → mean > median; detect outliers with the IQR or z-score rule before deciding what to do.

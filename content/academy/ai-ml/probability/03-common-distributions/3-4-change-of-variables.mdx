@@ -1,0 +1,114 @@
+---
+title: "3.4 Change of Variables"
+description: "Finding the distribution of a transformed random variable: the distribution function technique, the change-of-variables formula, and inverse transform sampling."
+order: 4
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.7.
+
+## Introduction
+
+If $X$ has a known distribution and we compute $Y = g(X)$, what is the distribution of $Y$? This question is everywhere: standardising features, log-transforming prices, generating random numbers, and **normalizing flows** that turn simple noise into realistic data. Densities don't transform like values — they must be corrected by how much $g$ stretches space.
+
+### 3.4.1 Distribution Function Technique
+
+Work through the CDF, which is a probability and transforms simply:
+
+1. $F_Y(y) = P(Y \le y) = P(g(X) \le y)$;
+2. rewrite the event in terms of $X$ and use $F_X$;
+3. differentiate: $p_Y(y) = F_Y'(y)$.
+
+#### Example 1: Square of a uniform
+
+$X \sim \operatorname{Uniform}(0, 1)$ and $Y = X^2$. Find $p_Y$.
+
+**Solution**
+
+For $0 \le y \le 1$: $F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = \sqrt y$. Differentiate:
+
+$$
+p_Y(y) = \frac{1}{2\sqrt y}, \qquad 0 < y \le 1
+$$
+
+Squaring pushes values toward 0, so the density piles up there.
+
+### 3.4.2 Change-of-Variables Formula
+
+For an **invertible**, differentiable $g$ with $Y = g(X)$:
+
+$$
+p_Y(y) = p_X\big(g^{-1}(y)\big)\,\left|\frac{d}{dy}g^{-1}(y)\right|
+$$
+
+The factor $\left|\frac{dx}{dy}\right|$ corrects for stretching: where $g$ spreads values out, density drops; where it squeezes them, density rises.
+
+In many dimensions, $\mathbf{y} = \mathbf{g}(\mathbf{x})$ invertible:
+
+$$
+p_{\mathbf{y}}(\mathbf{y}) = p_{\mathbf{x}}\big(\mathbf{g}^{-1}(\mathbf{y})\big)\,\left|\det\frac{\partial\mathbf{g}^{-1}(\mathbf{y})}{\partial\mathbf{y}}\right|
+$$
+
+— the Jacobian determinant from the Calculus tab.
+
+**Normalizing flows** stack many invertible layers $\mathbf{g} = \mathbf{g}_K \circ \dots \circ \mathbf{g}_1$ and compute exact log-likelihoods by summing $\log|\det J|$ terms, so each layer is designed to have a cheap determinant.
+
+#### Example 2: A linear transform
+
+$X \sim \mathcal{N}(0, 1)$ and $Y = 3X + 2$. Use the formula to find $p_Y$.
+
+**Solution**
+
+$g^{-1}(y) = \frac{y - 2}{3}$, $\;\left|\frac{d}{dy}g^{-1}\right| = \frac13$:
+
+$$
+p_Y(y) = \frac{1}{\sqrt{2\pi}}e^{-\frac12\left(\frac{y - 2}{3}\right)^2}\cdot\frac13 = \frac{1}{\sqrt{2\pi\cdot9}}e^{-\frac{(y - 2)^2}{2\cdot9}}
+$$
+
+which is $\mathcal{N}(2, 9)$, as expected.
+
+### 3.4.3 Inverse Transform Sampling
+
+How does a computer sample from an arbitrary distribution using only uniform random numbers? If $F$ is the CDF of the target distribution:
+
+$$
+U \sim \operatorname{Uniform}(0, 1) \quad\Longrightarrow\quad X = F^{-1}(U) \text{ has CDF } F
+$$
+
+Why: $P(F^{-1}(U) \le x) = P(U \le F(x)) = F(x)$.
+
+The reverse is the **probability integral transform**: $F(X)$ is uniform on $[0, 1]$ — used to check calibration of probabilistic predictions.
+
+> 🎬 **Animation idea:** uniform points drop onto the vertical axis of a CDF plot, travel horizontally to the curve and then down to the $x$-axis, where they pile up into a histogram matching the target density.
+
+#### Example 3: Sampling an exponential
+
+Generate samples from the exponential distribution with rate $\lambda$, which has CDF $F(x) = 1 - e^{-\lambda x}$.
+
+**Solution**
+
+Solve $u = 1 - e^{-\lambda x}$ for $x$:
+
+$$
+x = F^{-1}(u) = -\frac{1}{\lambda}\ln(1 - u)
+$$
+
+Feed in uniform $u$ values to get exponential samples.
+
+```python
+import numpy as np
+
+rng = np.random.default_rng(0)
+u = rng.uniform(size=100_000)
+lam = 2.0
+x = -np.log(1 - u) / lam
+print(x.mean(), 1 / lam)                     # ~0.5 both
+
+y = rng.uniform(size=100_000) ** 2
+hist, edges = np.histogram(y, bins=5, range=(0, 1), density=True)
+print(np.round(hist, 2))                     # piles up near 0, like 1/(2 sqrt(y))
+```
+
+> **Key takeaways**
+> - Distribution function technique: transform the CDF, then differentiate.
+> - $p_Y(y) = p_X(g^{-1}(y))\,|dg^{-1}/dy|$; in many dimensions use $|\det J|$ — the basis of normalizing flows.
+> - Inverse transform sampling: $F^{-1}(U)$ turns uniform noise into any distribution.

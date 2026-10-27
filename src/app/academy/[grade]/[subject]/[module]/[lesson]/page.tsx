@@ -1,35 +1,6 @@
-import { notFound } from "next/navigation";
-import fs from "node:fs/promises";
-
-import {
-  getAcademySubjectTopics,
-  getModuleTextbookMarkdown,
-} from "@/lib/content/academy";
-import {
-  academyAbs,
-  resolveAcademyLessonSlug,
-  resolveAcademyModuleDir,
-} from "@/lib/content/academyPaths";
-import {
-  academyModuleUrlSlug,
-  getAcademyLessonVideo,
-} from "@/lib/content/academyVideos";
-import {
-  extractExamplesFromMarkdown,
-  resolveAssociatedExercise,
-  resolveAssociatedTheorySlug,
-  type AcademyWorkedExample,
-} from "@/lib/content/academyUnitContent";
-import {
-  splitMarkdownSubtopics,
-  type SubtopicSection,
-} from "@/lib/content/academySubtopics";
-import AcademyLessonPageLayout, {
-  type AcademyReaderTab,
-} from "@/app/academy/components/AcademyLessonPageLayout";
 import type { Metadata } from "next";
-import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
-import type { ExerciseQuestion } from "@/app/academy/components/exerciseQuestions";
+import AcademyLessonView from "@/app/academy/components/AcademyLessonView";
+import { buildPageMetadata } from "@/lib/seo";
 
 type Params = {
   grade: string;
@@ -37,8 +8,6 @@ type Params = {
   module: string;
   lesson: string;
 };
-
-import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(props: {
   params: Promise<Params>;
@@ -73,212 +42,12 @@ export async function generateMetadata(props: {
 
 export default async function Page(props: { params: Promise<Params> }) {
   const { grade, subject, module, lesson } = await props.params;
-
-  const topics = getAcademySubjectTopics(grade, subject);
-
-  const onDiskModule = await resolveAcademyModuleDir(grade, subject, module);
-  const unitDirAbs = academyAbs(grade, subject, onDiskModule);
-  const onDiskLesson = await resolveAcademyLessonSlug(unitDirAbs, lesson);
-
-  const meta = topics.find(
-    (t) =>
-      t.slug === onDiskLesson &&
-      (t.frontmatter.category ?? "") === onDiskModule,
-  );
-  if (!meta) notFound();
-
-  const topicsInCategory = topics.filter(
-    (t) => (t.frontmatter.category ?? "") === onDiskModule,
-  );
-
-  const isExerciseUrl =
-    onDiskLesson.startsWith("exercise-") ||
-    onDiskLesson.startsWith("questions-") ||
-    onDiskLesson.startsWith("review-exercise");
-
-  const initialTab: AcademyReaderTab = isExerciseUrl ? "exercise" : "theory";
-
-  // Determine theory slug
-  let theoryLessonSlug = onDiskLesson;
-  if (isExerciseUrl) {
-    const counterpart = resolveAssociatedTheorySlug(
-      onDiskLesson,
-      topicsInCategory.map((t) => t.slug),
-    );
-    if (counterpart) {
-      theoryLessonSlug = counterpart;
-    }
-  }
-
-  // Read Theory MDX
-  let theoryContent = "";
-  try {
-    const theoryPath = academyAbs(
-      grade,
-      subject,
-      onDiskModule,
-      `${theoryLessonSlug}.mdx`,
-    );
-    const raw = await fs.readFile(theoryPath, "utf8");
-    theoryContent = raw.replace(/^---[\s\S]*?---\s*/m, "");
-  } catch {
-    // If not found, fallback to onDiskLesson
-    try {
-      const fallbackPath = academyAbs(
-        grade,
-        subject,
-        onDiskModule,
-        `${onDiskLesson}.mdx`,
-      );
-      const raw = await fs.readFile(fallbackPath, "utf8");
-      theoryContent = raw.replace(/^---[\s\S]*?---\s*/m, "");
-    } catch {
-      theoryContent = "## Content coming soon";
-    }
-  }
-
-  // Resolve Associated Exercise (questions & markdown)
-  const exerciseData = await resolveAssociatedExercise(
-    unitDirAbs,
-    theoryLessonSlug,
-    subject,
-  );
-
-  // Extract or load worked examples
-  let examples: AcademyWorkedExample[] = extractExamplesFromMarkdown(theoryContent);
-
-  // If no inline examples found, check if examples-*.mdx files exist in unitDirAbs
-  if (examples.length === 0) {
-    for (const exFile of ["examples-a.mdx", "examples-b.mdx", "examples.mdx"]) {
-      try {
-        const exRaw = await fs.readFile(`${unitDirAbs}/${exFile}`, "utf8");
-        const clean = exRaw.replace(/^---[\s\S]*?---\s*/m, "");
-        const extracted = extractExamplesFromMarkdown(clean);
-        if (extracted.length > 0) {
-          examples = extracted;
-          break;
-        }
-      } catch {
-        // ignore
-      }
-    }
-  }
-
-  // Video walkthrough
-  const videoModuleSlug = academyModuleUrlSlug(module);
-  const lessonTitle =
-    String(meta.frontmatter.title ?? "").trim() || onDiskLesson;
-  const video = getAcademyLessonVideo(
-    grade,
-    subject,
-    videoModuleSlug,
-    onDiskLesson,
-    lessonTitle,
-  );
-
-  // Textbook
-  const textbookMarkdown = await getModuleTextbookMarkdown(
-    grade,
-    subject,
-    onDiskModule,
-  );
-
-  // Check for custom explanation MDX file
-  let explanationMarkdown: string | null = null;
-  const possibleExplanationFiles = [
-    `${theoryLessonSlug}-explanation.mdx`,
-    `${onDiskLesson}-explanation.mdx`,
-    "explanation.mdx",
-    `explanation-${theoryLessonSlug}.mdx`,
-    `explanation-${onDiskLesson}.mdx`,
-  ];
-  for (const explFile of possibleExplanationFiles) {
-    try {
-      const explRaw = await fs.readFile(`${unitDirAbs}/${explFile}`, "utf8");
-      explanationMarkdown = explRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-      if (explanationMarkdown) break;
-    } catch {
-      // ignore
-    }
-  }
-
-  // Subtopics segmentation
-  const subtopics = splitMarkdownSubtopics(
-    theoryContent,
-    exerciseData.questions,
-    examples,
-    subject,
-    explanationMarkdown,
-  );
-
-  const lessonClean =
-    meta?.frontmatter.title ||
-    lesson.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase());
-
-  const breadcrumbs = [
-    { name: "Home", path: "/" },
-    { name: "STEM Academy", path: "/academy" },
-    { name: `Class ${grade.toUpperCase()}`, path: `/academy/${grade}` },
-    { name: subject.charAt(0).toUpperCase() + subject.slice(1), path: `/academy/${grade}/${subject}` },
-    { name: lessonClean, path: `/academy/${grade}/${subject}/${module}/${lesson}` },
-  ];
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: breadcrumbs.map((b, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: b.name,
-          item: `https://www.theoryofintelligence.com${b.path}`,
-        })),
-      },
-      {
-        "@type": "LearningResource",
-        name: `${lessonClean} • Class ${grade.toUpperCase()} ${subject.charAt(0).toUpperCase() + subject.slice(1)}`,
-        description: `Complete textbook theory, derived formulas, solved examples, and numerical exercises for ${lessonClean}.`,
-        url: `https://www.theoryofintelligence.com/academy/${grade}/${subject}/${module}/${lesson}`,
-        educationalLevel: `Class ${grade.toUpperCase()}`,
-        learningResourceType: "Lesson",
-        isAccessibleForFree: true,
-        inLanguage: "en",
-        publisher: {
-          "@type": "Organization",
-          name: "Theory of Intelligence",
-          url: "https://www.theoryofintelligence.com",
-        },
-      },
-    ],
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <AcademyLessonPageLayout
-        grade={grade}
-        subject={subject}
-        categorySlug={module}
-        topicsInCategory={topicsInCategory}
-        currentTopicSlug={onDiskLesson}
-        meta={meta}
-        markdown={theoryContent}
-        explanationMarkdown={explanationMarkdown}
-        initialTab={initialTab}
-        exerciseQuestions={exerciseData.questions}
-        exerciseMarkdown={exerciseData.exerciseMarkdown}
-        exerciseSlug={exerciseData.exerciseSlug}
-        examples={examples}
-        video={video}
-        textbookMarkdown={textbookMarkdown}
-        subtopics={subtopics}
-      >
-        <AcademyLessonMarkdownClient markdown={theoryContent} />
-      </AcademyLessonPageLayout>
-    </>
+    <AcademyLessonView
+      grade={grade}
+      subject={subject}
+      module={module}
+      lesson={lesson}
+    />
   );
 }

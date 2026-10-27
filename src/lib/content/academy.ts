@@ -233,6 +233,7 @@ export async function getModuleTextbookMarkdown(
 export function getAcademySubjectModules(
   grade: string,
   subject: string,
+  hrefBase = `/academy/${grade}/${subject}`,
 ): AcademyCourseIndexModule[] {
   const baseDir = academyAbs(grade, subject);
   if (!academyExists(baseDir)) return [];
@@ -309,7 +310,7 @@ export function getAcademySubjectModules(
       return {
         label: lessonCode ? `LESSON ${lessonCode}` : "LESSON",
         title: l.title,
-        href: `/academy/${grade}/${subject}/${unitSlugParam}/${l.lessonSlug}`,
+        href: `${hrefBase}/${unitSlugParam}/${l.lessonSlug}`,
       };
     });
 

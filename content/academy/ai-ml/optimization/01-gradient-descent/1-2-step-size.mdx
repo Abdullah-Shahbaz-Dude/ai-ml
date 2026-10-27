@@ -1,0 +1,84 @@
+---
+title: "1.2 Step Size"
+description: "What happens when the learning rate is too small or too large, and learning-rate schedules: step, cosine and warm-up."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §7.1.1.
+
+## Introduction
+
+The **learning rate** $\eta$ is the single most important hyperparameter in deep learning. Too small and training crawls; too large and it diverges. In practice the best results come from **changing** the learning rate during training with a **schedule**.
+
+### 1.2.1 Too Small vs Too Large
+
+| Learning rate | Behaviour |
+|---|---|
+| too small | stable but painfully slow; may stall on plateaus |
+| about right | steady, fast decrease |
+| a bit too large | loss oscillates, bouncing across the valley |
+| far too large | loss **diverges** (grows, often to NaN) |
+
+On $f(x) = \tfrac{a}{2}x^2$, the update is $x_{k+1} = (1 - \eta a)\,x_k$:
+
+- $0 < \eta < \tfrac1a$: shrinks smoothly toward 0;
+- $\tfrac1a < \eta < \tfrac2a$: overshoots, alternating sign, but still converges;
+- $\eta > \tfrac2a$: $|1 - \eta a| > 1$, so it **explodes**.
+
+Simple adaptive rules from classic optimization: if the loss went up after a step, undo it and **halve** $\eta$; if it went down, try a slightly **larger** $\eta$ next time. Line searches choose $\eta$ at each step to sufficiently decrease the loss.
+
+A practical recipe in deep learning is the **learning-rate range test**: increase $\eta$ exponentially over a short run and pick a value a bit below where the loss starts to blow up.
+
+> 🎬 **Animation idea:** the same parabola with three balls using small, good and large learning rates — one creeps, one glides to the bottom, one ping-pongs ever higher up the walls.
+
+#### Example 1: Predict the behaviour
+
+For $f(x) = 2x^2$ (so $a = 4$) starting at $x_0 = 1$, describe gradient descent with $\eta = 0.1$, $0.4$ and $0.6$.
+
+**Solution**
+
+Multiplier $1 - 4\eta$:
+
+- $\eta = 0.1$: $0.6$ → $1, 0.6, 0.36, \dots$ smooth convergence.
+- $\eta = 0.4$: $-0.6$ → $1, -0.6, 0.36, \dots$ oscillating but converging.
+- $\eta = 0.6$: $-1.4$ → $1, -1.4, 1.96, \dots$ diverging.
+
+### 1.2.2 Learning-Rate Schedules
+
+Early in training, large steps make fast progress; later, small steps settle into a good minimum (and reduce the noise from mini-batches). Common schedules:
+
+| Schedule | Formula / idea |
+|---|---|
+| **Step decay** | multiply $\eta$ by e.g. 0.1 every few epochs |
+| **Exponential decay** | $\eta_t = \eta_0\,\gamma^t$ |
+| **Cosine annealing** | $\eta_t = \eta_{\min} + \tfrac12(\eta_0 - \eta_{\min})\left(1 + \cos\frac{\pi t}{T}\right)$ |
+| **Linear warm-up** | ramp $\eta$ from ~0 up to $\eta_0$ over the first few hundred or thousand steps |
+| **Reduce on plateau** | lower $\eta$ when the validation loss stops improving |
+
+**Warm-up + cosine decay** is the standard recipe for training Transformers and large language models. Warm-up matters because at the very start the weights are random and adaptive optimizers' statistics are unreliable, so big steps can wreck training.
+
+#### Example 2: Cosine schedule
+
+With $\eta_0 = 0.001$, $\eta_{\min} = 0$ and $T = 1000$ steps, what is the learning rate at $t = 0$, $500$ and $1000$?
+
+**Solution**
+
+$\eta_0 = 0.001$; $\;\eta_{500} = \tfrac12\cdot0.001\cdot(1 + \cos\frac\pi2) = 0.0005$; $\;\eta_{1000} = \tfrac12\cdot0.001\cdot(1 + \cos\pi) = 0$.
+
+```python
+import math
+
+def lr_at(step, total, base=1e-3, warmup=100):
+    if step < warmup:
+        return base * step / warmup
+    progress = (step - warmup) / (total - warmup)
+    return 0.5 * base * (1 + math.cos(math.pi * progress))
+
+for s in (0, 50, 100, 550, 1000):
+    print(s, round(lr_at(s, 1000), 6))
+```
+
+> **Key takeaways**
+> - Too small → slow; too large → oscillation or divergence; on a quadratic, stable iff $\eta < 2/a$.
+> - Use a range test or adaptive rules to find a good starting $\eta$.
+> - Schedules (step, cosine, warm-up) start large and end small; warm-up + cosine is standard for Transformers.

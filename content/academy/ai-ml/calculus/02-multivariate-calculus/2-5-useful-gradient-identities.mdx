@@ -1,0 +1,118 @@
+---
+title: "2.5 Useful Gradient Identities"
+description: "Gradients of linear and quadratic forms, trace and determinant identities, and the derivative of an inverse."
+order: 5
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.5.
+
+## Introduction
+
+Deriving every gradient entry by entry is slow. A small table of **identities** covers most of what appears in ML: linear models, quadratic losses, Gaussian likelihoods. Learn these and you can derive the normal equations, the Gaussian MLE, and many loss gradients in a few lines.
+
+Convention below: gradients of a scalar with respect to a column vector $\mathbf{x}$ are written as **columns** (same shape as $\mathbf{x}$), the convention most ML code uses.
+
+### 2.5.1 Linear & Quadratic Forms
+
+| Function of $\mathbf{x}$ | Gradient |
+|---|---|
+| $\mathbf{a}^\top\mathbf{x}$ | $\mathbf{a}$ |
+| $\mathbf{x}^\top\mathbf{x} = \|\mathbf{x}\|^2$ | $2\mathbf{x}$ |
+| $\mathbf{x}^\top B\mathbf{x}$ | $(B + B^\top)\mathbf{x}$, which is $2B\mathbf{x}$ if $B$ is symmetric |
+| $A\mathbf{x}$ (vector output) | Jacobian $A$ |
+| $\|A\mathbf{x} - \mathbf{b}\|^2$ | $2A^\top(A\mathbf{x} - \mathbf{b})$ |
+| $(\mathbf{x} - \boldsymbol{\mu})^\top\Sigma^{-1}(\mathbf{x} - \boldsymbol{\mu})$ | $2\Sigma^{-1}(\mathbf{x} - \boldsymbol{\mu})$ ($\Sigma$ symmetric) |
+
+These mirror one-variable calculus: $\frac{d}{dx}ax = a$, $\frac{d}{dx}bx^2 = 2bx$.
+
+#### Example 1: The normal equations
+
+Minimise the least-squares loss $L(\mathbf{w}) = \|X\mathbf{w} - \mathbf{y}\|^2$.
+
+**Solution**
+
+From the table, $\nabla_{\mathbf{w}}L = 2X^\top(X\mathbf{w} - \mathbf{y})$. Setting it to zero:
+
+$$
+X^\top X\,\mathbf{w} = X^\top\mathbf{y} \quad\Longrightarrow\quad \hat{\mathbf{w}} = (X^\top X)^{-1}X^\top\mathbf{y}
+$$
+
+— the same answer we got geometrically with projections.
+
+#### Example 2: Ridge regression
+
+Find the minimiser of $L(\mathbf{w}) = \|X\mathbf{w} - \mathbf{y}\|^2 + \lambda\|\mathbf{w}\|^2$.
+
+**Solution**
+
+$\nabla L = 2X^\top(X\mathbf{w} - \mathbf{y}) + 2\lambda\mathbf{w} = \mathbf{0}$, so
+
+$$
+(X^\top X + \lambda I)\,\mathbf{w} = X^\top\mathbf{y} \quad\Longrightarrow\quad \hat{\mathbf{w}} = (X^\top X + \lambda I)^{-1}X^\top\mathbf{y}
+$$
+
+The $+\lambda I$ makes the matrix invertible even when features are collinear.
+
+### 2.5.2 Trace & Determinant
+
+For matrices (gradients with respect to $X$ have the shape of $X$):
+
+| Function of $X$ | Gradient w.r.t. $X$ |
+|---|---|
+| $\operatorname{tr}(X)$ | $I$ |
+| $\operatorname{tr}(AX)$ | $A^\top$ |
+| $\operatorname{tr}(X^\top A)$ | $A$ |
+| $\operatorname{tr}(X^\top AX)$ | $(A + A^\top)X$ |
+| $\mathbf{a}^\top X\mathbf{b}$ | $\mathbf{a}\mathbf{b}^\top$ |
+| $\det(X)$ | $\det(X)\,(X^{-1})^\top$ |
+| $\log\det(X)$ | $(X^{-1})^\top$ (for SPD $X$: $X^{-1}$) |
+
+The trick behind many of these: rewrite a scalar as a trace, use the cyclic property to move the variable to the end, then read off the gradient.
+
+$\log\det$ is everywhere in Gaussian models: the log-likelihood of $\mathcal{N}(\boldsymbol{\mu}, \Sigma)$ contains $-\tfrac12\log\det\Sigma$.
+
+### 2.5.3 Inverse
+
+The derivative of a matrix inverse, with respect to a scalar parameter $t$ that $X$ depends on:
+
+$$
+\frac{\partial X^{-1}}{\partial t} = -X^{-1}\,\frac{\partial X}{\partial t}\,X^{-1}
+$$
+
+(Compare $\frac{d}{dt}\frac1x = -\frac{1}{x^2}\frac{dx}{dt}$.) Proof: differentiate $XX^{-1} = I$ with the product rule: $\frac{\partial X}{\partial t}X^{-1} + X\frac{\partial X^{-1}}{\partial t} = 0$, then multiply by $X^{-1}$ on the left.
+
+A consequence for scalar functions: $\frac{\partial}{\partial X}\mathbf{a}^\top X^{-1}\mathbf{b} = -(X^{-1})^\top\mathbf{a}\mathbf{b}^\top(X^{-1})^\top$.
+
+> 🎬 **Animation idea:** an "identity lookup" card game — show a loss expression, let the learner pick the matching rows of the table, and animate how they chain into the final gradient.
+
+#### Example 3: Gaussian MLE for the mean
+
+For data $\mathbf{x}_1, \dots, \mathbf{x}_N$, minimise $L(\boldsymbol{\mu}) = \sum_n(\mathbf{x}_n - \boldsymbol{\mu})^\top\Sigma^{-1}(\mathbf{x}_n - \boldsymbol{\mu})$ over $\boldsymbol{\mu}$.
+
+**Solution**
+
+Each term has gradient $-2\Sigma^{-1}(\mathbf{x}_n - \boldsymbol{\mu})$ with respect to $\boldsymbol{\mu}$ (chain rule gives the minus sign). Setting the sum to zero: $\Sigma^{-1}\sum_n(\mathbf{x}_n - \boldsymbol{\mu}) = \mathbf{0}$, so
+
+$$
+\hat{\boldsymbol{\mu}} = \frac1N\sum_{n=1}^N\mathbf{x}_n
+$$
+
+the sample mean.
+
+```python
+import torch
+
+B = torch.tensor([[2., 1.], [0., 3.]])
+x = torch.tensor([1., -1.], requires_grad=True)
+(x @ B @ x).backward()
+print(x.grad, (B + B.T) @ x.detach())     # same: (B + B^T) x
+
+X = torch.tensor([[3., 1.], [1., 2.]], requires_grad=True)
+torch.logdet(X).backward()
+print(X.grad, torch.linalg.inv(X.detach()).T)   # same: (X^{-1})^T
+```
+
+> **Key takeaways**
+> - $\nabla(\mathbf{a}^\top\mathbf{x}) = \mathbf{a}$, $\nabla(\mathbf{x}^\top B\mathbf{x}) = (B + B^\top)\mathbf{x}$, $\nabla\|A\mathbf{x} - \mathbf{b}\|^2 = 2A^\top(A\mathbf{x} - \mathbf{b})$.
+> - $\partial\operatorname{tr}(AX)/\partial X = A^\top$, $\;\partial\log\det X/\partial X = X^{-\top}$.
+> - $\partial X^{-1} = -X^{-1}(\partial X)X^{-1}$.

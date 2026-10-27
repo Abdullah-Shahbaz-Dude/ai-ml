@@ -1,0 +1,112 @@
+---
+title: "1.2 Random Variables"
+description: "Discrete random variables and PMFs, continuous random variables and PDFs, CDFs, and joint distributions."
+order: 2
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.1.2 and §6.2.
+
+## Introduction
+
+Outcomes like "heads" or "a picture of a cat" are hard to compute with. A **random variable** turns outcomes into **numbers**, so we can add, average and differentiate. Depending on whether those numbers are countable or continuous, we describe them with a probability **mass** function or a probability **density** function.
+
+### 1.2.1 Discrete & PMF
+
+A **random variable** $X$ is a function from outcomes to numbers, $X: \Omega \to \mathcal{T}$. If $\mathcal{T}$ is finite or countable (counts, classes, labels), $X$ is **discrete** and is described by its **probability mass function (PMF)**:
+
+$$
+p(x) = P(X = x), \qquad p(x) \ge 0, \qquad \sum_x p(x) = 1
+$$
+
+#### Example 1: Number of heads
+
+Toss two fair coins and let $X$ = number of heads. Give the PMF of $X$.
+
+**Solution**
+
+$\Omega = \{HH, HT, TH, TT\}$, each with probability $\tfrac14$.
+
+| $x$ | 0 | 1 | 2 |
+|---|---|---|---|
+| $p(x)$ | $\tfrac14$ | $\tfrac12$ | $\tfrac14$ |
+
+The values sum to 1 ✓.
+
+### 1.2.2 Continuous & PDF
+
+If $X$ takes values in $\mathbb{R}$ (heights, prices, pixel intensities), it is **continuous** and is described by a **probability density function (PDF)** $p(x)$ with
+
+$$
+p(x) \ge 0, \qquad \int_{-\infty}^{\infty}p(x)\,dx = 1, \qquad P(a \le X \le b) = \int_a^b p(x)\,dx
+$$
+
+⚠️ A density is **not** a probability: $p(x)$ can be larger than 1 (it just has to integrate to 1), and $P(X = x) = 0$ for any single exact value. Probabilities are **areas** under the density.
+
+#### Example 2: A uniform density
+
+$X$ is uniform on $[0, 2]$: $p(x) = \tfrac12$ for $0 \le x \le 2$, else 0. Find $P(0.5 \le X \le 1.5)$.
+
+**Solution**
+
+$$
+P(0.5 \le X \le 1.5) = \int_{0.5}^{1.5}\tfrac12\,dx = \tfrac12\cdot1 = 0.5
+$$
+
+If instead $X$ were uniform on $[0, 0.5]$, its density would be $p(x) = 2 > 1$ — still valid.
+
+### 1.2.3 CDF
+
+The **cumulative distribution function (CDF)** works for both kinds:
+
+$$
+F(x) = P(X \le x)
+$$
+
+- It increases from $0$ (at $-\infty$) to $1$ (at $+\infty$).
+- Discrete: $F$ is a staircase with jumps of size $p(x)$.
+- Continuous: $F(x) = \int_{-\infty}^x p(t)\,dt$ and $p(x) = F'(x)$.
+- $P(a < X \le b) = F(b) - F(a)$.
+
+> 🎬 **Animation idea:** a density curve with a vertical line that the user drags; the area to its left fills in, and the same area is plotted as the CDF curve on a second panel.
+
+### 1.2.4 Joint Distributions
+
+With two random variables $X$ and $Y$, the **joint distribution** $p(x, y)$ gives the probability (or density) of each **combination**:
+
+$$
+p(x, y) = P(X = x, Y = y), \qquad \sum_x\sum_y p(x, y) = 1
+$$
+
+A discrete joint distribution is a table; in ML, $p(\mathbf{x}, y)$ — features and labels together — is the distribution data are assumed to come from.
+
+#### Example 3: A joint table
+
+Weather $W \in \{\text{sun}, \text{rain}\}$ and umbrella $U \in \{\text{yes}, \text{no}\}$:
+
+| | $U = $ yes | $U = $ no |
+|---|---|---|
+| $W = $ sun | 0.05 | 0.55 |
+| $W = $ rain | 0.30 | 0.10 |
+
+What is $P(W = \text{rain}, U = \text{yes})$, and does the table sum to 1?
+
+**Solution**
+
+$P(W = \text{rain}, U = \text{yes}) = 0.30$. Total: $0.05 + 0.55 + 0.30 + 0.10 = 1$ ✓. (The next topic shows how to get $P(W = \text{rain})$ and $P(W = \text{rain} \mid U = \text{yes})$ from this table.)
+
+```python
+import numpy as np
+from scipy import stats
+
+X = stats.binom(n=2, p=0.5)                 # number of heads in two tosses
+print([X.pmf(k) for k in range(3)])         # [0.25, 0.5, 0.25]
+
+U = stats.uniform(loc=0, scale=2)
+print(U.cdf(1.5) - U.cdf(0.5))              # 0.5
+print(stats.uniform(0, 0.5).pdf(0.25))      # 2.0 -> densities can exceed 1
+```
+
+> **Key takeaways**
+> - Random variables map outcomes to numbers.
+> - Discrete → PMF (probabilities that sum to 1); continuous → PDF (areas give probabilities, values can exceed 1).
+> - The CDF $F(x) = P(X \le x)$ works for both; joint distributions describe several variables together.

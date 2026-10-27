@@ -1,0 +1,99 @@
+---
+title: "4.4 Linear & Quadratic Programming"
+description: "Linear programs, quadratic programs, and how the support vector machine is a quadratic program."
+order: 4
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §7.3.1 and §7.3.2; Ch. 12 (support vector machines).
+
+## Introduction
+
+Two families of convex problems are so common that they have their own names and dedicated solvers. **Linear programs (LPs)** have a linear objective and linear constraints — used for scheduling, resource allocation and transport. **Quadratic programs (QPs)** have a quadratic objective — and the classic **support vector machine** is one.
+
+### 4.4.1 Linear Programs
+
+$$
+\min_{\mathbf{x} \in \mathbb{R}^d}\; \mathbf{c}^\top\mathbf{x} \quad\text{subject to}\quad A\mathbf{x} \le \mathbf{b}
+$$
+
+- The feasible set is a **polyhedron** (intersection of half-spaces).
+- A linear objective has no interior minimum, so the optimum (if it exists) is at a **vertex** of the polyhedron.
+- Solved by the **simplex method** (walk from vertex to vertex) or **interior-point methods**; problems with millions of variables are routine.
+
+**Dual LP:** $\max_{\boldsymbol\lambda \ge \mathbf{0}}\; -\mathbf{b}^\top\boldsymbol\lambda$ subject to $\mathbf{c} + A^\top\boldsymbol\lambda = \mathbf{0}$ — strong duality always holds for feasible, bounded LPs.
+
+> 🎬 **Animation idea:** a 2-D feasible polygon with a draggable cost direction $\mathbf{c}$; parallel lines of equal cost sweep across the polygon, and the last vertex they touch lights up as the optimum.
+
+#### Example 1: A production problem
+
+A workshop makes chairs ($x$) and tables ($y$). Profit: 3 per chair, 5 per table. Wood: $x + 2y \le 14$. Labour: $3x + y \le 18$. Also $x, y \ge 0$. Maximise profit.
+
+**Solution**
+
+Check the vertices of the feasible region:
+
+- $(0, 0)$: profit 0
+- $(6, 0)$ (labour limit with $y = 0$): profit 18
+- $(0, 7)$ (wood limit with $x = 0$): profit 35
+- intersection of $x + 2y = 14$ and $3x + y = 18$: from the second, $y = 18 - 3x$; substitute: $x + 36 - 6x = 14 \Rightarrow x = 4.4$, $y = 4.8$; profit $= 13.2 + 24 = 37.2$
+
+The optimum is $(4.4, 4.8)$ with profit 37.2 (if fractional production is allowed — requiring whole numbers makes it a harder *integer* program).
+
+### 4.4.2 Quadratic Programs
+
+$$
+\min_{\mathbf{x}}\; \tfrac12\mathbf{x}^\top Q\mathbf{x} + \mathbf{c}^\top\mathbf{x} \quad\text{subject to}\quad A\mathbf{x} \le \mathbf{b}
+$$
+
+With $Q$ positive semi-definite, the objective is convex, so this is a convex problem. Unlike an LP, the optimum can lie **inside** the feasible region or on a face, not only at a vertex.
+
+Examples in ML and finance:
+
+- **Constrained least squares**, e.g. non-negative least squares;
+- **Portfolio optimization**: minimise risk $\mathbf{w}^\top\Sigma\mathbf{w}$ subject to a target return and $\sum w_i = 1$;
+- **Support vector machines** (below).
+
+#### Example 2: A small QP
+
+Minimise $x^2 + y^2$ subject to $x + y \ge 2$.
+
+**Solution**
+
+The unconstrained minimum $(0, 0)$ violates the constraint, so the constraint is active: minimise $x^2 + y^2$ on the line $x + y = 2$. By symmetry (or Lagrange multipliers: $2x = 2y = \lambda$), $x = y = 1$, with value 2. Geometrically, it is the point on the line closest to the origin.
+
+### 4.4.3 Link to SVMs
+
+A **hard-margin SVM** finds the hyperplane $\mathbf{w}^\top\mathbf{x} + b = 0$ that separates two classes ($y_n \in \{-1, +1\}$) with the **largest margin**. The margin is $\frac{2}{\|\mathbf{w}\|}$, so maximising it means minimising $\|\mathbf{w}\|^2$:
+
+$$
+\min_{\mathbf{w}, b}\; \tfrac12\|\mathbf{w}\|^2 \quad\text{subject to}\quad y_n(\mathbf{w}^\top\mathbf{x}_n + b) \ge 1,\; n = 1, \dots, N
+$$
+
+— a **quadratic objective with linear constraints: a QP**.
+
+The **soft-margin SVM** adds slack variables $\xi_n \ge 0$ to tolerate some errors:
+
+$$
+\min_{\mathbf{w}, b, \boldsymbol\xi}\; \tfrac12\|\mathbf{w}\|^2 + C\sum_n\xi_n \quad\text{s.t.}\quad y_n(\mathbf{w}^\top\mathbf{x}_n + b) \ge 1 - \xi_n,\; \xi_n \ge 0
+$$
+
+which is equivalent to minimising the regularized **hinge loss** $\tfrac12\|\mathbf{w}\|^2 + C\sum_n\max(0, 1 - y_n(\mathbf{w}^\top\mathbf{x}_n + b))$. Its dual is also a QP, involving only inner products $\mathbf{x}_n^\top\mathbf{x}_m$ — where kernels come in.
+
+```python
+import numpy as np
+from scipy.optimize import linprog
+from sklearn.svm import SVC
+
+res = linprog(c=[-3, -5], A_ub=[[1, 2], [3, 1]], b_ub=[14, 18], bounds=[(0, None), (0, None)])
+print(res.x, -res.fun)                         # [4.4 4.8] 37.2
+
+X = np.array([[1, 1], [2, 2], [2, 0], [4, 4], [5, 3], [4, 6]])
+y = np.array([-1, -1, -1, 1, 1, 1])
+svm = SVC(kernel="linear", C=1e6).fit(X, y)    # near hard-margin
+print(svm.coef_, svm.intercept_, svm.support_)  # w, b, indices of support vectors
+```
+
+> **Key takeaways**
+> - LP: linear objective + linear constraints; the optimum sits at a vertex of a polyhedron.
+> - QP: convex quadratic objective + linear constraints; the optimum may be on a face or inside.
+> - The SVM is a QP: minimise $\tfrac12\|\mathbf{w}\|^2$ subject to margin constraints (soft margin = hinge loss).

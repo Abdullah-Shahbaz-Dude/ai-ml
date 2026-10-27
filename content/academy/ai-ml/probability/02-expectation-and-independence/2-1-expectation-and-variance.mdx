@@ -1,0 +1,111 @@
+---
+title: "2.1 Expectation & Variance"
+description: "Expected value, variance and standard deviation, and the linearity of expectation."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §6.4.1 and §6.4.4.
+
+## Introduction
+
+A full distribution can be complicated. Two numbers summarise it surprisingly well: the **expected value** (where it is centred) and the **variance** (how spread out it is). Loss functions are expectations, risk is an expectation, and the bias–variance trade-off is literally about these two quantities.
+
+### 2.1.1 Expected Value
+
+The **expected value** (mean) of $X$ is its probability-weighted average:
+
+$$
+\mathbb{E}[X] = \sum_x x\,p(x) \qquad\text{or}\qquad \mathbb{E}[X] = \int x\,p(x)\,dx
+$$
+
+More generally, for any function $g$:
+
+$$
+\mathbb{E}[g(X)] = \sum_x g(x)\,p(x) \qquad\text{or}\qquad \int g(x)\,p(x)\,dx
+$$
+
+The expected value need not be a value $X$ can actually take (a die never shows 3.5).
+
+#### Example 1: Expected value of a die
+
+Find $\mathbb{E}[X]$ and $\mathbb{E}[X^2]$ for a fair six-sided die.
+
+**Solution**
+
+$$
+\mathbb{E}[X] = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = 3.5,
+\qquad
+\mathbb{E}[X^2] = \frac{1 + 4 + 9 + 16 + 25 + 36}{6} = \frac{91}{6} \approx 15.17
+$$
+
+### 2.1.2 Variance & Std
+
+The **variance** is the expected squared distance from the mean:
+
+$$
+\mathbb{V}[X] = \mathbb{E}\big[(X - \mathbb{E}[X])^2\big] = \mathbb{E}[X^2] - \big(\mathbb{E}[X]\big)^2
+$$
+
+The **standard deviation** $\sigma = \sqrt{\mathbb{V}[X]}$ has the same units as $X$.
+
+Rules:
+
+- $\mathbb{V}[aX + b] = a^2\,\mathbb{V}[X]$ — shifting doesn't change spread; scaling multiplies it by $a^2$.
+- $\mathbb{V}[X] \ge 0$, and $= 0$ only if $X$ is constant.
+
+#### Example 2: Variance of a die
+
+Using Example 1, find $\mathbb{V}[X]$ and $\sigma$.
+
+**Solution**
+
+$$
+\mathbb{V}[X] = \frac{91}{6} - 3.5^2 = \frac{91}{6} - \frac{49}{4} = \frac{182 - 147}{12} = \frac{35}{12} \approx 2.92,
+\qquad \sigma \approx 1.71
+$$
+
+### 2.1.3 Linearity of Expectation
+
+For **any** random variables (independent or not) and constants $a, b$:
+
+$$
+\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]
+$$
+
+This is extremely useful: the expectation of a sum is the sum of expectations. In vector form, $\mathbb{E}[A\mathbf{x} + \mathbf{b}] = A\,\mathbb{E}[\mathbf{x}] + \mathbf{b}$.
+
+⚠️ Variance is **not** linear in general: $\mathbb{V}[X + Y] = \mathbb{V}[X] + \mathbb{V}[Y] + 2\operatorname{Cov}[X, Y]$ (next topic). Only for independent (uncorrelated) variables do variances add.
+
+**In ML:**
+
+- The **risk** of a model is an expected loss, $\mathbb{E}_{(\mathbf{x}, y)}[\ell(f(\mathbf{x}), y)]$; training minimises its sample average.
+- The average of $N$ independent samples has the same mean but variance $\sigma^2/N$ — why bigger batches give less noisy gradients, and why averaging models (ensembles) reduces variance.
+
+> 🎬 **Animation idea:** a histogram as a see-saw: the mean is the balance point, and dragging bars outward (more spread) visibly increases the variance meter while the balance point stays put.
+
+#### Example 3: Expected sum of dice
+
+Find the expected value and variance of the sum of two independent fair dice.
+
+**Solution**
+
+By linearity, $\mathbb{E}[X_1 + X_2] = 3.5 + 3.5 = 7$. By independence, variances add: $\mathbb{V} = \frac{35}{12} + \frac{35}{12} = \frac{35}{6} \approx 5.83$.
+
+```python
+import numpy as np
+
+faces = np.arange(1, 7)
+p = np.full(6, 1 / 6)
+mean = faces @ p
+var = (faces ** 2) @ p - mean ** 2
+print(mean, var)                                  # 3.5 2.9167
+
+rng = np.random.default_rng(0)
+s = rng.integers(1, 7, (200_000, 2)).sum(axis=1)
+print(s.mean(), s.var())                          # ~7.0 ~5.83
+```
+
+> **Key takeaways**
+> - $\mathbb{E}[X]$ is the weighted average; $\mathbb{E}[g(X)]$ averages $g$.
+> - $\mathbb{V}[X] = \mathbb{E}[X^2] - \mathbb{E}[X]^2$; $\mathbb{V}[aX + b] = a^2\mathbb{V}[X]$.
+> - Expectation is always linear; variances add only for uncorrelated variables.

@@ -1,0 +1,111 @@
+---
+title: "1.1 Limits & the Difference Quotient"
+description: "Slopes of secant lines, the idea of a limit, and the definition of the derivative."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.1 (Definitions 5.1 and 5.2).
+
+## Introduction
+
+Training a model means changing its parameters so the loss goes **down**. To know which way is down, we need the **rate of change** of the loss — its derivative. This topic builds the derivative from scratch: start with the slope between two points, then let the points move together.
+
+### 1.1.1 Secant Slope
+
+For a function $f$ and two inputs $x$ and $x + \delta x$, the **difference quotient** is
+
+$$
+\frac{\delta y}{\delta x} = \frac{f(x + \delta x) - f(x)}{\delta x}
+$$
+
+It is the slope of the **secant line** through the points $(x, f(x))$ and $(x + \delta x, f(x + \delta x))$ — the average rate of change of $f$ over that interval.
+
+#### Example 1: Average rate of change
+
+For $f(x) = x^2$, compute the secant slope between $x = 1$ and $x = 3$, then between $x = 1$ and $x = 1.1$.
+
+**Solution**
+
+$$
+\frac{f(3) - f(1)}{3 - 1} = \frac{9 - 1}{2} = 4,
+\qquad
+\frac{f(1.1) - f(1)}{0.1} = \frac{1.21 - 1}{0.1} = 2.1
+$$
+
+As the second point gets closer, the slope approaches 2.
+
+### 1.1.2 Limit Idea
+
+A **limit** describes what a quantity approaches as its input gets arbitrarily close to some value, without necessarily reaching it:
+
+$$
+\lim_{h \to 0} g(h) = L
+$$
+
+means $g(h)$ can be made as close to $L$ as we like by taking $h$ small enough (but non-zero).
+
+We need limits because the difference quotient at $\delta x = 0$ is $\frac{0}{0}$ — undefined. The limit asks what happens *near* zero instead.
+
+| $h$ | $\frac{(1 + h)^2 - 1}{h} = 2 + h$ |
+|---|---|
+| 1 | 3 |
+| 0.1 | 2.1 |
+| 0.01 | 2.01 |
+| 0.001 | 2.001 |
+| $\to 0$ | $\to 2$ |
+
+> 🎬 **Animation idea:** a parabola with two points; drag the second point toward the first and watch the secant line rotate until it becomes the tangent, while its slope readout converges.
+
+### 1.1.3 Derivative Definition
+
+The **derivative** of $f$ at $x$ is the limit of the difference quotient:
+
+$$
+f'(x) = \frac{df}{dx} = \lim_{h \to 0}\frac{f(x + h) - f(x)}{h}
+$$
+
+if this limit exists (then $f$ is **differentiable** at $x$).
+
+Geometrically, $f'(x)$ is the slope of the **tangent line** at $x$; it points in the direction of **steepest ascent** of $f$. If $f'(x) > 0$ the function is increasing there, if $f'(x) < 0$ decreasing, and $f'(x) = 0$ marks a flat point (possible minimum or maximum).
+
+Not every function is differentiable everywhere: $|x|$ has a corner at $0$ (left slope $-1$, right slope $+1$). ReLU has the same kink — in practice, deep-learning libraries just pick a value (usually 0) at that point.
+
+#### Example 2: Derivative from the definition
+
+Use the definition to find the derivative of $f(x) = x^2$.
+
+**Solution**
+
+$$
+f'(x) = \lim_{h\to0}\frac{(x + h)^2 - x^2}{h} = \lim_{h\to0}\frac{2xh + h^2}{h} = \lim_{h\to0}(2x + h) = 2x
+$$
+
+At $x = 1$, $f'(1) = 2$ — matching the table above.
+
+#### Example 3: Derivative of a power
+
+Find the derivative of $f(x) = x^3$ from the definition.
+
+**Solution**
+
+$$
+\frac{(x + h)^3 - x^3}{h} = \frac{3x^2h + 3xh^2 + h^3}{h} = 3x^2 + 3xh + h^2 \;\xrightarrow{h\to0}\; 3x^2
+$$
+
+**In ML:** automatic differentiation computes exact derivatives, but the difference quotient is still used for **gradient checking** — comparing an analytic gradient with $\frac{f(x + h) - f(x - h)}{2h}$ (the more accurate *central* difference) to catch bugs.
+
+```python
+def f(x):
+    return x ** 3
+
+def numerical_derivative(f, x, h=1e-5):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+x = 2.0
+print(numerical_derivative(f, x), 3 * x ** 2)   # ~12.0 and 12.0
+```
+
+> **Key takeaways**
+> - Difference quotient = secant slope = average rate of change.
+> - $f'(x) = \lim_{h\to0}\frac{f(x+h) - f(x)}{h}$ = tangent slope = instantaneous rate of change.
+> - Numerical derivatives are used to check analytic gradients.

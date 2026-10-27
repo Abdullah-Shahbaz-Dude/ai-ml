@@ -1,0 +1,111 @@
+---
+title: "6.1 Norms"
+description: "What a norm is, the L1, L2 and L-infinity norms, and how norms are used for regularization."
+order: 1
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §3.1.
+
+## Introduction
+
+Linear algebra lets us add and scale vectors, but it says nothing about **how big** a vector is. A **norm** gives every vector a length. Different norms measure size differently, and the choice changes how ML models behave — L1 produces sparse models, L2 produces smooth ones.
+
+### 6.1.1 What Is a Norm?
+
+A **norm** on a vector space $V$ is a function $\|\cdot\|: V \to \mathbb{R}$ that satisfies, for all $\mathbf{x}, \mathbf{y}$ and scalars $\lambda$:
+
+1. **Absolutely homogeneous:** $\|\lambda\mathbf{x}\| = |\lambda|\,\|\mathbf{x}\|$ — doubling a vector doubles its length.
+2. **Triangle inequality:** $\|\mathbf{x} + \mathbf{y}\| \le \|\mathbf{x}\| + \|\mathbf{y}\|$ — a detour is never shorter.
+3. **Positive definite:** $\|\mathbf{x}\| \ge 0$, and $\|\mathbf{x}\| = 0 \iff \mathbf{x} = \mathbf{0}$.
+
+The **unit ball** $\{\mathbf{x} : \|\mathbf{x}\| \le 1\}$ is the best way to "see" a norm: it shows all vectors of length at most 1.
+
+### 6.1.2 L1 Norm
+
+The **Manhattan norm** adds absolute values:
+
+$$
+\|\mathbf{x}\|_1 = \sum_{i=1}^{n} |x_i|
+$$
+
+It is the distance a taxi drives on a grid of streets. Its unit ball in $\mathbb{R}^2$ is a **diamond** with corners on the axes.
+
+#### Example 1: L1 norm
+
+Compute $\|\mathbf{x}\|_1$ for $\mathbf{x} = [3, -4, 1]^\top$.
+
+**Solution**
+
+$$
+\|\mathbf{x}\|_1 = |3| + |-4| + |1| = 8
+$$
+
+### 6.1.3 L2 Norm
+
+The **Euclidean norm** is straight-line length (Pythagoras):
+
+$$
+\|\mathbf{x}\|_2 = \sqrt{\sum_{i=1}^{n} x_i^2} = \sqrt{\mathbf{x}^\top\mathbf{x}}
+$$
+
+Its unit ball is a **circle** (a sphere in 3-D). When we write $\|\mathbf{x}\|$ without a subscript, we mean L2.
+
+A vector with $\|\mathbf{x}\|_2 = 1$ is a **unit vector**; dividing any non-zero vector by its length, $\mathbf{x}/\|\mathbf{x}\|$, **normalizes** it.
+
+#### Example 2: L2 norm and normalizing
+
+Compute $\|\mathbf{x}\|_2$ for $\mathbf{x} = [3, -4]^\top$ and find the unit vector in its direction.
+
+**Solution**
+
+$$
+\|\mathbf{x}\|_2 = \sqrt{9 + 16} = 5, \qquad \frac{\mathbf{x}}{\|\mathbf{x}\|} = \begin{bmatrix}0.6\\-0.8\end{bmatrix}
+$$
+
+### 6.1.4 L∞ Norm
+
+The **max norm** keeps only the largest component in absolute value:
+
+$$
+\|\mathbf{x}\|_\infty = \max_i |x_i|
+$$
+
+Its unit ball is a **square**. The L1, L2 and L∞ norms are all members of the **$p$-norm** family $\|\mathbf{x}\|_p = \left(\sum_i |x_i|^p\right)^{1/p}$, with L∞ as the limit $p \to \infty$.
+
+For any $\mathbf{x}$: $\;\|\mathbf{x}\|_\infty \le \|\mathbf{x}\|_2 \le \|\mathbf{x}\|_1$.
+
+| $\mathbf{x} = [3, -4]^\top$ | value | unit ball |
+|---|---|---|
+| $\|\mathbf{x}\|_1$ | 7 | diamond |
+| $\|\mathbf{x}\|_2$ | 5 | circle |
+| $\|\mathbf{x}\|_\infty$ | 4 | square |
+
+> 🎬 **Animation idea:** a slider for $p$ from 1 to 10 morphs the unit ball from diamond to circle to (nearly) square, while a fixed vector shows its length under the current norm.
+
+### 6.1.5 Norms in Regularization
+
+Models overfit when their weights grow large. **Regularization** adds a norm of the weights to the loss:
+
+$$
+\text{Ridge (L2):}\;\; \mathcal{L}(\mathbf{w}) + \lambda\|\mathbf{w}\|_2^2
+\qquad
+\text{Lasso (L1):}\;\; \mathcal{L}(\mathbf{w}) + \lambda\|\mathbf{w}\|_1
+$$
+
+- **L2** shrinks all weights smoothly toward zero (also called *weight decay* in deep learning).
+- **L1** pushes many weights to **exactly zero** — automatic feature selection. Geometrically, the diamond's sharp corners sit on the axes, and the optimum tends to land on a corner.
+
+Other places norms appear: gradient clipping (cap $\|\nabla\|_2$), adversarial robustness (perturbations with small $\|\boldsymbol{\delta}\|_\infty$), and normalizing embeddings to length 1 before cosine similarity.
+
+```python
+import numpy as np
+
+x = np.array([3., -4.])
+print(np.linalg.norm(x, 1), np.linalg.norm(x), np.linalg.norm(x, np.inf))  # 7.0 5.0 4.0
+print(x / np.linalg.norm(x))                                               # [ 0.6 -0.8]
+```
+
+> **Key takeaways**
+> - A norm measures length: homogeneous, triangle inequality, zero only for $\mathbf{0}$.
+> - L1 = sum of absolute values (diamond), L2 = Euclidean (circle), L∞ = max (square).
+> - L2 regularization shrinks weights; L1 makes them sparse.

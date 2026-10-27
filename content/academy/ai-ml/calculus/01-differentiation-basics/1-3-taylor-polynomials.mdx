@@ -1,0 +1,113 @@
+---
+title: "1.3 Taylor Polynomials"
+description: "Linear approximation, Taylor polynomials, and Taylor series for approximating functions near a point."
+order: 3
+---
+
+> **Book reference:** *Mathematics for Machine Learning*, §5.1.1.
+
+## Introduction
+
+Complicated functions are hard to work with; polynomials are easy. **Taylor polynomials** approximate any smooth function near a point by a polynomial built from its derivatives. Gradient descent uses the first-order (linear) approximation; Newton's method uses the second-order (quadratic) one.
+
+### 1.3.1 Linear Approximation
+
+Near a point $x_0$, a differentiable function looks like its tangent line:
+
+$$
+f(x) \approx f(x_0) + f'(x_0)(x - x_0)
+$$
+
+This is the **first-order** approximation. It is exact at $x_0$ and accurate when $x$ is close to $x_0$.
+
+**Why gradient descent works:** take a small step $\Delta x = -\eta f'(x_0)$. The linear approximation gives
+
+$$
+f(x_0 + \Delta x) \approx f(x_0) - \eta\,f'(x_0)^2 \le f(x_0)
+$$
+
+so for a small enough step size $\eta$, the loss decreases.
+
+#### Example 1: Estimate a square root
+
+Approximate $\sqrt{4.1}$ with the linear approximation of $f(x) = \sqrt x$ at $x_0 = 4$.
+
+**Solution**
+
+$f(4) = 2$, $f'(x) = \frac{1}{2\sqrt x}$, so $f'(4) = \tfrac14$:
+
+$$
+\sqrt{4.1} \approx 2 + \tfrac14(0.1) = 2.025
+$$
+
+The true value is $2.02485\ldots$ — very close.
+
+### 1.3.2 Taylor Polynomial
+
+Adding higher derivatives gives a better fit. The **Taylor polynomial of degree $n$** of $f$ at $x_0$ is
+
+$$
+T_n(x) = \sum_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k
+= f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x_0)}{2!}(x - x_0)^2 + \dots
+$$
+
+Each term matches one more derivative at $x_0$: $T_n$ has the same value, slope, curvature, … as $f$ at that point. The second-order term $\frac{f''(x_0)}{2}(x - x_0)^2$ captures **curvature**, which is what Newton's method exploits.
+
+> 🎬 **Animation idea:** plot $\cos x$ with a slider for the degree $n$; the Taylor polynomial hugs the curve over a wider and wider range as $n$ grows.
+
+#### Example 2: Taylor polynomial of e^x
+
+Find $T_3$ of $f(x) = e^x$ at $x_0 = 0$ and use it to estimate $e^{0.5}$.
+
+**Solution**
+
+All derivatives of $e^x$ equal $e^x$, so they are all $1$ at $0$:
+
+$$
+T_3(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6}
+$$
+
+$T_3(0.5) = 1 + 0.5 + 0.125 + 0.0208\overline{3} = 1.6458\overline{3}$; the true value is $e^{0.5} = 1.64872\ldots$
+
+### 1.3.3 Taylor Series
+
+Letting $n \to \infty$ gives the **Taylor series**:
+
+$$
+T_\infty(x) = \sum_{k=0}^{\infty}\frac{f^{(k)}(x_0)}{k!}(x - x_0)^k
+$$
+
+At $x_0 = 0$ it is also called a **Maclaurin series**. For many functions the series equals $f$ exactly (such functions are *analytic*):
+
+$$
+e^x = \sum_{k=0}^\infty\frac{x^k}{k!}, \qquad
+\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots, \qquad
+\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots
+$$
+
+Some series only converge near $x_0$: $\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \dots$ works only for $-1 < x \le 1$.
+
+**Remainder:** the error of $T_n$ shrinks like $(x - x_0)^{n+1}$, so approximations are best close to $x_0$ and get worse far away.
+
+#### Example 3: Small-angle approximation
+
+Use the Maclaurin series to justify $\sin x \approx x$ for small $x$, and estimate the error at $x = 0.1$.
+
+**Solution**
+
+$\sin x = x - \frac{x^3}{6} + \dots$, so dropping the cubic term gives $\sin x \approx x$. At $x = 0.1$ the leading error term is $\frac{0.001}{6} \approx 0.000167$ (true: $\sin 0.1 = 0.0998334$).
+
+```python
+import math
+
+def taylor_exp(x, n):
+    return sum(x ** k / math.factorial(k) for k in range(n + 1))
+
+for n in (1, 2, 3, 6):
+    print(n, taylor_exp(0.5, n), math.exp(0.5))
+```
+
+> **Key takeaways**
+> - First order: $f(x) \approx f(x_0) + f'(x_0)(x - x_0)$ — why small gradient steps reduce the loss.
+> - $T_n$ matches $f$'s first $n$ derivatives at $x_0$; the quadratic term captures curvature.
+> - Taylor series represent $e^x$, $\sin$, $\cos$ exactly; approximations are best near $x_0$.
