@@ -1,0 +1,120 @@
+---
+title: "3.4 AdaBoost"
+description: "Boosting trains models one after another, each focusing on the mistakes of the last; AdaBoost does this by re-weighting the training examples."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Boosting", "AdaBoost"). Written in our own words.
+
+## Introduction
+
+Bagging trains many models **independently, in parallel**, and averages them. **Boosting** takes a different approach: it trains models **one after another**, and each new model tries to **fix the mistakes** of the ones before it.
+
+Think of a student preparing for an exam with a stack of practice questions:
+
+1. They attempt every question.
+2. They mark which ones they got **wrong**.
+3. Next round, they spend **extra time on those** questions.
+4. Repeat — each round focuses more on what's still difficult.
+
+That's boosting. The two most popular methods are **AdaBoost** (this topic) and **gradient boosting** (next topic).
+
+### 3.4.1 Sequential Correction
+
+The general boosting recipe:
+
+1. Train a **weak learner** (a simple model, slightly better than guessing — often a **decision stump**, a tree with a single split).
+2. See where it makes mistakes.
+3. Train the next weak learner to **focus on those mistakes**.
+4. Repeat for many rounds.
+5. Combine all learners, giving **more say to the better ones**.
+
+Each individual learner is weak, but together they form a **strong** model. Boosting mainly **reduces bias** — it builds up a complex model from simple pieces — whereas bagging mainly reduces variance.
+
+**One drawback:** because each model depends on the previous one, training **can't be fully parallelised** like bagging. Boosting is also more sensitive to **noisy labels** and outliers: it keeps trying harder on examples that may simply be wrong.
+
+> 🎬 **Animation idea:** a scatter plot where misclassified points grow larger after each round. A new simple boundary (a single straight cut) is drawn each round, focusing on the big points; the combined boundary becomes more and more complex and accurate.
+
+### 3.4.2 Weighted Instances
+
+**AdaBoost** (*Adaptive Boosting*) focuses on mistakes by giving each training example a **weight**:
+
+1. **Start:** every example has the same weight, $w^{(i)} = 1/m$.
+2. **Train** a weak learner using these weights (heavier examples matter more).
+3. **Measure its weighted error rate** $r$: the total weight of the examples it got wrong.
+4. **Give the learner a "say"** (its predictor weight $\alpha$):
+$$
+\alpha = \eta\,\log\frac{1 - r}{r}
+$$
+   — accurate learners (small $r$) get a large say; a learner that's no better than chance ($r = 0.5$) gets **zero** say; a worse-than-chance learner gets a **negative** say. ($\eta$ is a learning rate, 1 by default.)
+5. **Increase the weights of the misclassified examples** (multiply them by $e^{\alpha}$), then normalise so all weights sum to 1. Correct examples become relatively lighter.
+6. **Repeat** for the next learner.
+
+To **predict**, every learner votes, and each vote counts with its weight $\alpha$. The class with the largest total wins.
+
+AdaBoost stops when it reaches the requested number of learners, or when a learner is perfect.
+
+#### Example 1: Predictor weight
+
+A weak learner has weighted error rate r = 0.2 (η = 1). What's its say α? What if r = 0.5?
+
+**Solution**
+
+r = 0.2: α = ln(0.8 / 0.2) = ln 4 ≈ **1.39**.
+r = 0.5: α = ln(1) = **0** — a coin-flip learner gets no say.
+
+#### Example 2: Update the weights
+
+Five examples each start with weight 0.2. A learner misclassifies only example 3, so r = 0.2 and α ≈ 1.39. Update the weights.
+
+**Solution**
+
+Example 3's weight is multiplied by e^1.39 ≈ 4.0 → 0.8. The others stay at 0.2. Total = 0.2 × 4 + 0.8 = 1.6. Normalise (divide by 1.6):
+
+- examples 1, 2, 4, 5: 0.2 / 1.6 = **0.125** each;
+- example 3: 0.8 / 1.6 = **0.5**.
+
+The next learner will care about example 3 as much as all the others combined.
+
+#### Example 3: Weighted vote
+
+Three learners vote on an example. Learner A (α = 1.2) says "positive", B (α = 0.5) says "negative", C (α = 0.4) says "negative". What does AdaBoost predict?
+
+**Solution**
+
+Positive: 1.2. Negative: 0.5 + 0.4 = 0.9. **Positive wins**, even though it's 1 vote against 2 — A is a much more reliable learner.
+
+#### In scikit-learn
+
+```python
+from sklearn.datasets import make_moons
+from sklearn.model_selection import cross_val_score
+from sklearn.ensemble import AdaBoostClassifier
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = make_moons(n_samples=500, noise=0.30, random_state=42)
+
+stump = DecisionTreeClassifier(max_depth=1)                     # a weak learner: one split
+print(cross_val_score(stump, X, y, cv=5).mean())                 # weak on its own
+
+ada = AdaBoostClassifier(DecisionTreeClassifier(max_depth=1), n_estimators=30,
+                         learning_rate=0.5, random_state=42)
+print(cross_val_score(ada, X, y, cv=5).mean())                   # much better together
+```
+
+Tuning tips:
+
+- If AdaBoost **overfits**, reduce `n_estimators`, reduce `learning_rate`, or regularize the base learner more.
+- A smaller `learning_rate` usually needs more estimators but generalises better.
+
+> 💡 **Common mistake:** using AdaBoost on data with many **mislabelled** examples. It will keep increasing their weights, and later learners end up fitting the noise. Clean labels first, or prefer gradient boosting with a robust loss.
+
+> ✅ **Check yourself:** How does AdaBoost differ from bagging in what each new model sees?
+>
+> *Answer:* In bagging, each model sees an **independent random sample**. In AdaBoost, each model sees the **same examples re-weighted** to emphasise the mistakes of the previous models — so the models are built sequentially and depend on each other.
+
+> **Key takeaways**
+> - **Boosting** trains weak learners **sequentially**, each correcting its predecessors; it mainly reduces bias.
+> - **AdaBoost** increases the weights of misclassified examples, and gives each learner a say α based on its accuracy.
+> - Predictions are a **weighted vote** of all learners.
+> - It can't be fully parallelised and is sensitive to noisy labels; tune `n_estimators` and `learning_rate`.

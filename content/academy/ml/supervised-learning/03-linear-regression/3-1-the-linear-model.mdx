@@ -1,0 +1,133 @@
+---
+title: "3.1 The Linear Model"
+description: "How linear regression predicts with a weighted sum of features, and how the mean squared error measures how well a line fits."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Linear Regression"). Written in our own words.
+
+## Introduction
+
+So far we have mostly treated models as black boxes: call `fit`, call `predict`. This chapter opens the box for the simplest and most widely used model of all — **linear regression** — so you understand **what** it learns and **how**.
+
+Understanding it pays off well beyond this one model:
+
+- you'll be able to choose good hyperparameters and debug problems;
+- the same ideas (weighted sums, cost functions, gradient descent) are the building blocks of logistic regression, SVMs and neural networks.
+
+The everyday intuition: a taxi fare is roughly **a fixed starting fee plus a price per kilometre**. Linear regression learns exactly this kind of rule from data — a base value plus a weight for each feature.
+
+### 3.1.1 Prediction as a Weighted Sum
+
+A linear model predicts by adding up the features, each multiplied by a **weight**, plus a constant:
+
+$$
+\hat{y} = \theta_0 + \theta_1 x_1 + \theta_2 x_2 + \dots + \theta_n x_n
+$$
+
+In plain words:
+
+- $\hat{y}$ ("y-hat") is the **prediction**;
+- $x_1, \dots, x_n$ are the $n$ **feature values** of one example;
+- $\theta_1, \dots, \theta_n$ are the **feature weights** — how much each feature pushes the prediction up (positive weight) or down (negative weight);
+- $\theta_0$ is the **bias term** or **intercept** — the prediction when all features are zero (like the taxi's starting fee).
+
+All the θ values together are the model's **parameters**. Training means finding good values for them.
+
+#### The vector form
+
+With many features, writing every term is tedious. Using vectors (see the Linear Algebra tab of Math for AI), the same formula becomes a single **dot product**:
+
+$$
+\hat{y} = \boldsymbol{\theta}^\top \mathbf{x}
+$$
+
+where $\boldsymbol{\theta} = [\theta_0, \theta_1, \dots, \theta_n]$ and $\mathbf{x} = [1, x_1, \dots, x_n]$. The extra **1** at the start of $\mathbf{x}$ (often written $x_0 = 1$) is a trick: it makes $\theta_0 \times 1$ appear in the sum, so the bias fits into the same neat formula.
+
+> 🎬 **Animation idea:** a scatter plot of house sizes vs prices with a line whose intercept and slope are controlled by two sliders; as the user drags them, the predictions (points on the line) and the vertical error bars to each real house update live.
+
+#### Example 1: Predict with a linear model
+
+A model predicts a taxi fare as $\hat{y} = 2.5 + 1.2 \times \text{km} + 0.3 \times \text{minutes waiting}$. What fare does it predict for an 8 km ride with 5 minutes waiting?
+
+**Solution**
+
+$$
+\hat{y} = 2.5 + 1.2(8) + 0.3(5) = 2.5 + 9.6 + 1.5 = 13.6
+$$
+
+The predicted fare is **13.6**. Reading the weights: each km adds 1.2 and each waiting minute adds 0.3.
+
+### 3.1.2 The Cost Function (MSE)
+
+To "train" the model we need to measure **how badly** a given set of parameters fits the data. For linear regression, the standard choice is the **mean squared error (MSE)**:
+
+$$
+\text{MSE}(\boldsymbol{\theta}) = \frac{1}{m}\sum_{i=1}^{m}\left(\boldsymbol{\theta}^\top\mathbf{x}^{(i)} - y^{(i)}\right)^2
+$$
+
+In plain words:
+
+1. For each of the $m$ training examples, compute the **error**: prediction minus true value.
+2. **Square** each error (so negatives don't cancel positives, and big errors count extra).
+3. **Average** them.
+
+Lower MSE = better fit. Training = **finding the θ that makes the MSE as small as possible**.
+
+Why MSE and not RMSE (which we used to *report* performance in the Foundations tab)? They're minimised by **the same** θ (the square root doesn't change where the minimum is), and MSE is simpler to work with mathematically. So we **train** with MSE and **report** RMSE in the target's units.
+
+A cost function measures badness; a **performance measure** (like RMSE or accuracy) is what you report. They're often related, but not always the same.
+
+#### Example 2: Compute the MSE
+
+Three houses (size in 100 m², price in $100k): (1, 2), (2, 3), (3, 5). Compute the MSE of the line $\hat{y} = 0.5 + 1.5x$.
+
+**Solution**
+
+Predictions: 0.5 + 1.5(1) = 2.0, 0.5 + 1.5(2) = 3.5, 0.5 + 1.5(3) = 5.0.
+Errors: 0, +0.5, 0. Squared: 0, 0.25, 0.
+
+$$
+\text{MSE} = \frac{0 + 0.25 + 0}{3} \approx 0.083
+$$
+
+#### Example 3: Compare two lines
+
+For the same three houses, compute the MSE of $\hat{y} = 1 + x$. Which line fits better?
+
+**Solution**
+
+Predictions: 2, 3, 4. Errors: 0, 0, −1. Squared: 0, 0, 1. MSE = 1/3 ≈ **0.333**.
+
+The first line (MSE ≈ 0.083) fits better. Training automates exactly this comparison — over all possible lines.
+
+#### Two ways to find the best θ
+
+There are two very different approaches, covered in the next two topics:
+
+1. **The Normal Equation** — a formula that computes the best θ **directly**, in one step.
+2. **Gradient descent** — start with random θ and **improve it step by step**.
+
+```python
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[1], [2], [3]])             # size in 100 m²
+y = np.array([2, 3, 5])                    # price in $100k
+
+lin_reg = LinearRegression().fit(X, y)
+print(lin_reg.intercept_, lin_reg.coef_)   # theta_0 and theta_1 of the best line
+print(lin_reg.predict([[2.5]]))            # prediction for a 250 m² house
+```
+
+> 💡 **Common mistake:** reading weights as "importance" without scaling. A weight of 0.001 on "area in m²" and 50 on "number of bathrooms" doesn't mean bathrooms matter 50,000× more — the features use very different units. Compare weights only after standardising features.
+
+> ✅ **Check yourself:** If every weight θ₁…θₙ is zero, what does the model predict for every example?
+>
+> *Answer:* Always **θ₀**, the bias. The best such constant (under MSE) is simply the average target value — a useful baseline to beat.
+
+> **Key takeaways**
+> - Linear regression predicts with a **weighted sum** of features plus a bias: $\hat{y} = \boldsymbol{\theta}^\top\mathbf{x}$.
+> - The parameters θ are the bias and one weight per feature.
+> - Training minimises the **MSE** cost; we usually report **RMSE** because it's in the target's units.
+> - The best θ can be found with a direct formula (Normal Equation) or step by step (gradient descent).

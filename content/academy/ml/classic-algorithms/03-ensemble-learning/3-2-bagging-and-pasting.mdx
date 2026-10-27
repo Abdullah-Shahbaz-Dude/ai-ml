@@ -1,0 +1,112 @@
+---
+title: "3.2 Bagging & Pasting"
+description: "Create diverse models from one algorithm by training each on a different random sample of the data, and get a free validation score from the out-of-bag examples."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Bagging and Pasting", "Out-of-Bag Evaluation", "Random Patches and Random Subspaces"). Written in our own words.
+
+## Introduction
+
+The last topic said ensembles need **diverse** models. One way is to use different algorithms. Another, often more powerful way: use the **same algorithm** many times, but give each copy a **different random sample of the training data**. Each model sees a slightly different picture of the world, so each makes slightly different mistakes — and averaging cancels them out.
+
+It's like asking ten students to each study a different random selection of past exam papers, then combining their answers. Each student has gaps, but they're in different places.
+
+### 3.2.1 Sampling With/Without Replacement
+
+Two ways to draw each model's training sample:
+
+- **Bagging** (short for *bootstrap aggregating*): sample **with replacement**. Each model's sample is the same size as the training set, but some examples appear **several times** and others **not at all**. (Sampling with replacement is called **bootstrapping** in statistics.)
+- **Pasting**: sample **without replacement** — every example appears at most once in each sample, so samples must be smaller than the full training set.
+
+Then:
+
+1. train one model (often a decision tree) on each sample — this can be done **in parallel** on many CPU cores;
+2. combine their predictions: **majority vote** (or average probabilities) for classification, **average** for regression.
+
+What does this achieve? Each individual model is trained on a sample, so it has slightly **higher bias** than a model trained on all the data. But the averaging dramatically **reduces variance**. The net result is usually a model with **similar bias and much lower variance** — exactly what unstable, high-variance models like deep decision trees need (topic 2.5).
+
+| | Bagging | Pasting |
+|---|---|---|
+| sampling | with replacement | without replacement |
+| diversity | more (duplicates & missing examples) | less |
+| individual models | slightly worse | slightly better |
+| usually | **preferred** (lower ensemble variance) | worth trying if you have time |
+
+> 🎬 **Animation idea:** a bag of 10 numbered balls. For each of four models, balls are drawn one at a time and put back, giving samples like [3, 7, 7, 1, 9, 3, 2, 5, 5, 8]; balls never drawn glow as "out-of-bag". Four trees grow from the four samples, then their predictions are averaged.
+
+#### Example 1: A bootstrap sample
+
+From the training set {A, B, C, D, E}, a bootstrap sample of size 5 is drawn: [B, D, B, E, A]. Which examples are duplicated, and which are left out?
+
+**Solution**
+
+**B** appears twice. **C** never appears — it is **out-of-bag** for this model.
+
+#### Example 2: Bagged regression
+
+Four bagged regression trees predict a house price of $250k, $280k, $230k and $270k. What does the ensemble predict?
+
+**Solution**
+
+The average: (250 + 280 + 230 + 270) / 4 = **$257.5k**.
+
+### 3.2.2 Out-of-Bag Evaluation
+
+With bagging, each model's sample misses some training examples. On average, a bootstrap sample of size $m$ contains only about **63%** of the distinct training examples. (The chance a particular example is never picked in $m$ draws is $(1 - 1/m)^m \approx e^{-1} \approx 37\%$.)
+
+The ~37% of examples a model **didn't** see are its **out-of-bag (OOB)** examples. They're like a free validation set for that model:
+
+1. for each training example, collect predictions only from the models that **didn't** train on it;
+2. combine those predictions and compare with the true label;
+3. average over all examples → the **OOB score**.
+
+The OOB score is a good estimate of how the ensemble will do on new data — **without** setting aside a separate validation set. In scikit-learn, set `oob_score=True`.
+
+#### Example 3: OOB fraction
+
+Each of 100 bagged models is trained on a bootstrap sample of 1,000 examples. Roughly how many examples is each model **not** trained on? Roughly how many models give an OOB prediction for any one example?
+
+**Solution**
+
+About 37% of 1,000 ≈ **370** examples per model are out-of-bag. Each example is out-of-bag for about 37% of the 100 models ≈ **37 models**, which provide its OOB prediction.
+
+#### Random patches and random subspaces
+
+You can also sample **features**, not just examples:
+
+- **Random subspaces:** each model uses a random subset of the **features** (all examples).
+- **Random patches:** sample **both** examples and features.
+
+Feature sampling adds even more diversity, which is especially helpful with **many features** (e.g. images). In scikit-learn's `BaggingClassifier`, control it with `max_features` and `bootstrap_features`.
+
+```python
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import BaggingClassifier
+from sklearn.tree import DecisionTreeClassifier
+
+X, y = make_moons(n_samples=500, noise=0.30, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)
+
+tree = DecisionTreeClassifier(random_state=42).fit(X_train, y_train)
+bag = BaggingClassifier(DecisionTreeClassifier(), n_estimators=500, max_samples=100,
+                        bootstrap=True, oob_score=True, n_jobs=-1, random_state=42)
+bag.fit(X_train, y_train)
+
+print("single tree", tree.score(X_test, y_test))
+print("bagging OOB", round(bag.oob_score_, 3))        # estimate without a validation set
+print("bagging test", bag.score(X_test, y_test))      # usually close to the OOB estimate
+```
+
+> 💡 **Why bagging suits trees:** deep trees have low bias but high variance — exactly the kind of model that averaging improves most. Bagging stable, low-variance models (like linear regression) helps much less.
+
+> ✅ **Check yourself:** Why does bagging lower variance but not bias?
+>
+> *Answer:* Averaging many models cancels out their **random**, sample-specific errors (variance). But if every model is systematically wrong in the same way (bias), the average is wrong in that same way.
+
+> **Key takeaways**
+> - **Bagging** trains copies of one algorithm on bootstrap samples (with replacement); **pasting** samples without replacement.
+> - Aggregating (vote or average) keeps bias similar and greatly **reduces variance**.
+> - About 37% of examples are **out-of-bag** for each model, giving a free **OOB score**.
+> - Sampling features too (random subspaces/patches) adds diversity, useful with many features.

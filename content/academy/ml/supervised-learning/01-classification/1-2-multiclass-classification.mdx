@@ -1,0 +1,143 @@
+---
+title: "1.2 Multiclass Classification"
+description: "Classify into more than two categories, using binary classifiers with one-vs-rest or one-vs-one strategies, or models that handle many classes natively."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("Multiclass Classification"). Written in our own words.
+
+## Introduction
+
+Our 5-detector answers only *"is it a 5?"*. But to read handwriting we need to know **which digit** it is — one of **ten** classes. That's **multiclass classification** (also called *multinomial classification*).
+
+Everyday examples:
+
+- Which **animal** is in this photo — cat, dog, rabbit or bird?
+- Which **language** is this sentence written in?
+- Which **department** should this customer email go to — billing, technical, sales?
+
+Some algorithms can handle many classes directly. Others are **binary only**, but we can still use them for multiclass problems by combining several binary classifiers cleverly. This topic covers both.
+
+### 1.2.1 One-vs-Rest
+
+**One-vs-rest (OvR)**, also called *one-vs-all*, trains **one binary classifier per class**:
+
+- a "0-detector" (0 vs everything else),
+- a "1-detector" (1 vs everything else),
+- … up to a "9-detector".
+
+To classify a new image, run **all ten detectors** and pick the class whose detector gives the **highest score**.
+
+| Detector | Score for a new image |
+|---|---|
+| 0-detector | −3.2 |
+| 3-detector | 1.8 |
+| **5-detector** | **4.1** ← highest |
+| 8-detector | 2.5 |
+| others | negative |
+
+→ Prediction: **5**.
+
+With *N* classes, OvR trains **N** classifiers, each on the **whole** training set.
+
+> 🎬 **Animation idea:** ten judges, each holding a sign for one digit, look at the same image and raise a score card; the judge with the highest card wins and their digit lights up.
+
+#### Example 1: OvR decision
+
+A 4-class OvR model (cat, dog, rabbit, bird) gives scores: cat 0.7, dog 2.3, rabbit −1.1, bird 2.0. What's the prediction? What if the dog score were 1.9?
+
+**Solution**
+
+Highest score: **dog** (2.3). If dog were 1.9, **bird** (2.0) would win. Note how close dog and bird are — this image is ambiguous between them, which a probability output would make visible.
+
+### 1.2.2 One-vs-One
+
+**One-vs-one (OvO)** trains a binary classifier for **every pair of classes**:
+
+- 0 vs 1, 0 vs 2, …, 0 vs 9,
+- 1 vs 2, 1 vs 3, …,
+- … 8 vs 9.
+
+With *N* classes that's
+
+$$
+\frac{N \times (N - 1)}{2}
+$$
+
+classifiers. For 10 digits: 10 × 9 ÷ 2 = **45 classifiers**.
+
+To classify a new image, run all 45 "duels" and count which class **wins the most duels** — like a round-robin sports tournament.
+
+**OvR vs OvO:**
+
+| | One-vs-rest | One-vs-one |
+|---|---|---|
+| number of classifiers | N | N(N − 1)/2 |
+| each trained on | all the data | only the two classes involved |
+| best when | the algorithm scales well with data size | the algorithm is slow on large datasets (e.g. kernel SVMs) |
+
+OvO trains many more models, but each on a much smaller dataset. For algorithms whose training time grows fast with data size — like **support vector machines** — that can be faster overall.
+
+#### Example 2: Counting classifiers
+
+How many binary classifiers do OvR and OvO need for (a) 4 classes, (b) 26 letters of the alphabet?
+
+**Solution**
+
+(a) OvR: **4**. OvO: 4 × 3 ÷ 2 = **6**.
+(b) OvR: **26**. OvO: 26 × 25 ÷ 2 = **325**.
+
+### 1.2.3 Native Multiclass Models
+
+Many algorithms handle **many classes directly**, with no OvR/OvO tricks:
+
+- **Logistic regression** (as softmax regression — Chapter 05),
+- **decision trees** and **random forests**,
+- **k-nearest neighbours**,
+- **naive Bayes**,
+- **neural networks**.
+
+scikit-learn makes this almost invisible: if you give a binary-only classifier (like `SVC`) a multiclass target, it **automatically** uses OvR or OvO behind the scenes. You can also force a strategy with `OneVsRestClassifier` or `OneVsOneClassifier`.
+
+```python
+from sklearn.datasets import load_digits
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.svm import SVC
+from sklearn.multiclass import OneVsRestClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X, y = load_digits(return_X_y=True)        # small 8x8 digit images, 10 classes
+
+svc = make_pipeline(StandardScaler(), SVC())                      # scikit-learn uses OvO for SVC
+ovr_svc = make_pipeline(StandardScaler(), OneVsRestClassifier(SVC()))
+forest = RandomForestClassifier(random_state=42)                  # natively multiclass
+
+for name, model in [("SVC (OvO)", svc), ("SVC (OvR)", ovr_svc), ("forest", forest)]:
+    print(name, round(cross_val_score(model, X, y, cv=3).mean(), 3))
+```
+
+#### Scaling still matters
+
+Just like in regression, many classifiers (SGD, SVMs, k-NN, logistic regression) work better when features are **scaled**. On MNIST, simply standardising the pixel values noticeably improves an `SGDClassifier`'s accuracy.
+
+#### Example 3: Pick an approach
+
+You need to classify 1 million product descriptions into 50 categories, using a linear SVM. Would you choose OvR or OvO, and roughly how many classifiers is that?
+
+**Solution**
+
+**OvR**: 50 classifiers. OvO would need 50 × 49 ÷ 2 = **1,225** classifiers. Linear SVMs scale well to large datasets, so training 50 models on all the data is fine, and far fewer models are simpler to manage.
+
+> 💡 **Common mistake:** reading the predicted class as a number with meaning. If classes are encoded 0–9 for animals, "predicting 4.5" makes no sense — classification outputs a **label**, not a value on a scale.
+
+> ✅ **Check yourself:** An OvR model's detectors all give **negative** scores for an image. What does the model predict, and what does it mean?
+>
+> *Answer:* It still predicts the class with the **highest** (least negative) score. But every detector thinks "probably not mine" — a sign the image may be unusual, blurry, or from a class the model never saw. That's worth flagging for review.
+
+> **Key takeaways**
+> - **Multiclass** classification picks one of three or more classes.
+> - **One-vs-rest:** N detectors, pick the highest score. **One-vs-one:** N(N−1)/2 pairwise duels, pick the most wins.
+> - Trees, forests, k-NN, naive Bayes, softmax regression and neural nets are **natively multiclass**; scikit-learn applies OvR/OvO automatically for binary-only models.
+> - Scale features for linear models, SVMs and k-NN.

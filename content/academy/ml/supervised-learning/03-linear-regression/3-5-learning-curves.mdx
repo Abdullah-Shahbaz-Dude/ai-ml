@@ -1,0 +1,134 @@
+---
+title: "3.5 Learning Curves"
+description: "Plot training and validation error as the training set grows, and use the shape of the curves to tell underfitting from overfitting — and whether more data will help."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Learning Curves"). Written in our own words.
+
+## Introduction
+
+Cross-validation tells you **how good** a model is. **Learning curves** tell you **why** it's not better, and what to do about it — in particular, the expensive question: **"Will collecting more data help?"**
+
+A learning curve is like tracking a student's scores as they study more practice questions:
+
+- If both practice and exam scores stay low however much they study, the student needs a **better method** (more capable model), not more questions.
+- If practice scores are perfect but exam scores lag far behind, they're **memorising** — more varied practice questions (more data) and less cramming (regularization) will help.
+
+### 3.5.1 Reading Learning Curves
+
+A learning curve plots the model's error against the **size of the training set**:
+
+- the **training error** — measured on the examples it was trained on;
+- the **validation error** — measured on held-out examples.
+
+You train the model on 1 example, then 2, then 5, then 10, … up to the full training set, recording both errors each time.
+
+Typical behaviour:
+
+- **Training error starts low** — with one or two examples, any model fits them perfectly — then **rises** as more examples make it impossible to fit everything exactly.
+- **Validation error starts high** — a model trained on two examples generalises terribly — then **falls** as it learns from more data.
+- Eventually both **level off** (a *plateau*).
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.model_selection import learning_curve
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+
+rng = np.random.default_rng(42)
+X = 6 * rng.random((200, 1)) - 3
+y = 0.5 * X.ravel() ** 2 + X.ravel() + 2 + rng.normal(0, 1, 200)
+
+for degree in (1, 15):
+    model = make_pipeline(PolynomialFeatures(degree), LinearRegression())
+    sizes, train_scores, valid_scores = learning_curve(
+        model, X, y, train_sizes=np.linspace(0.05, 1.0, 20), cv=5,
+        scoring="neg_root_mean_squared_error")
+    plt.plot(sizes, -train_scores.mean(axis=1), label=f"train (degree {degree})")
+    plt.plot(sizes, -valid_scores.mean(axis=1), "--", label=f"valid (degree {degree})")
+plt.ylim(0, 4); plt.xlabel("training set size"); plt.ylabel("RMSE"); plt.legend(); plt.show()
+```
+
+> 🎬 **Animation idea:** a slider adds training examples one at a time; two lines grow on a chart — the training error climbing from 0, the validation error falling from high — until they meet (underfit model) or stay apart with a gap (overfit model).
+
+### 3.5.2 Diagnosing Under/Overfitting
+
+The **shape** of the two curves tells you the diagnosis.
+
+#### Underfitting (high bias)
+
+```
+ error
+   │  ‾‾‾‾‾‾‾\_______________ validation
+   │            _____________ training      ← both high, close together
+   │  ____----‾‾
+   └──────────────────────── training set size
+```
+
+- Both curves plateau at a **high** error, **close together**.
+- **More data won't help** — the curves are already flat. The model is too simple.
+- **Fixes:** a more complex model, better features, less regularization.
+
+#### Overfitting (high variance)
+
+```
+ error
+   │  ‾‾‾\
+   │      ‾‾‾‾----______      validation   ← clear gap
+   │                          
+   │  ________________------  training     ← low
+   └──────────────────────── training set size
+```
+
+- Training error is **much lower** than validation error — there's a clear **gap**.
+- The gap often **shrinks as data grow**: the validation curve keeps coming down.
+- **More data is likely to help**. So do regularization and simpler models.
+
+#### Good fit
+
+- Both curves plateau at a **low** error, close together.
+
+| Shape | Diagnosis | More data helps? | Other fixes |
+|---|---|---|---|
+| both high, close together | underfitting | ❌ no | more complex model, better features, less regularization |
+| low training, high validation, big gap | overfitting | ✅ yes | regularization, simpler model, fewer features |
+| both low, close together | good fit | — | ship it (after the test set) |
+
+#### Example 1: Diagnose a learning curve
+
+With the full training set, a model's training RMSE is 1.6 and validation RMSE is 1.7; both curves have been flat for the last half of the plot. The target varies by about ±5. What's the diagnosis and the best next step?
+
+**Solution**
+
+Both errors are similar and the curves are flat → **underfitting**. More data won't help. Try a more complex model (e.g. polynomial features or a tree ensemble) or engineer better features.
+
+#### Example 2: Should we buy more data?
+
+A model's training RMSE is 0.3, validation RMSE is 1.4, and the validation curve is still falling steeply at the right edge of the plot. A data vendor offers 5× more data. Is it worth it?
+
+**Solution**
+
+Likely **yes**: there's a big gap (overfitting) and the validation curve hasn't flattened, so more data should keep reducing validation error. Adding regularization is a cheap complementary step.
+
+#### Example 3: Compare two curves
+
+A degree-1 polynomial model plateaus at RMSE ≈ 1.8 on both curves. A degree-15 model has training RMSE ≈ 0.8 and validation RMSE ≈ 1.2 with a slowly closing gap. The noise level of the data is about 1.0. Which model is better now, and what would you do with each?
+
+**Solution**
+
+The degree-15 model is better now (validation 1.2 vs 1.8). The degree-1 model underfits — more data won't help it. The degree-15 model overfits somewhat — more data or regularization should bring its validation error toward the noise level (~1.0). A middle degree (e.g. 2) might do as well with less effort, which cross-validation can confirm.
+
+> 💡 **Common mistake:** reading the training error alone. A low training error looks great but means nothing without the validation curve next to it.
+
+> ✅ **Check yourself:** Why does the training error **rise** as the training set grows?
+>
+> *Answer:* With a few examples, the model can fit them all almost perfectly. As more (noisy) examples are added, it can no longer fit every one exactly, so the average training error goes up until it levels off.
+
+> **Key takeaways**
+> - Learning curves plot **training and validation error vs training-set size**.
+> - **Underfitting:** both curves high and close → more data won't help; use a more powerful model or better features.
+> - **Overfitting:** a big gap between low training and higher validation error → more data and regularization help.
+> - Use learning curves before spending money on more data.

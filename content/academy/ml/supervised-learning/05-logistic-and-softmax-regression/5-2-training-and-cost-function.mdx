@@ -1,0 +1,137 @@
+---
+title: "5.2 Training & Cost Function"
+description: "Why logistic regression is trained with the log loss, how the loss punishes confident mistakes, and the surprisingly simple gradient used to minimise it."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Training and Cost Function"). Written in our own words.
+
+## Introduction
+
+Training a logistic regression model means finding weights θ that give **high probabilities to positive examples** and **low probabilities to negative examples**. To do that, we need a cost function that measures how good or bad the probabilities are.
+
+We can't reuse MSE — for logistic regression it creates a bumpy cost surface that's hard to optimise, and it doesn't punish confident mistakes strongly enough. Instead we use the **log loss** (also called **binary cross-entropy**). It's the cost function behind logistic regression and the output layer of countless neural networks.
+
+### 5.2.1 Log Loss
+
+For **one** training example with true label $y$ (0 or 1) and predicted probability $\hat{p}$:
+
+$$
+c(\boldsymbol{\theta}) = \begin{cases} -\log(\hat{p}) & \text{if } y = 1 \\ -\log(1 - \hat{p}) & \text{if } y = 0 \end{cases}
+$$
+
+In plain words: **the cost is minus the log of the probability the model gave to the correct answer.**
+
+- If the example is positive ($y = 1$) and the model said $\hat{p} = 0.99$, the cost is $-\log(0.99) \approx 0.01$ — tiny.
+- If it said $\hat{p} = 0.01$ for that positive example, the cost is $-\log(0.01) \approx 4.6$ — large.
+
+| Probability given to the correct class | Cost −log(p) |
+|---|---|
+| 0.99 | 0.01 |
+| 0.9 | 0.11 |
+| 0.5 | 0.69 |
+| 0.1 | 2.30 |
+| 0.01 | 4.61 |
+| → 0 | → ∞ |
+
+The cost grows **very fast** as a confident prediction becomes wrong. Saying "I'm 99% sure it's not spam" about a spam email is punished far more than saying "I'm unsure (50%)". This encourages the model to be **honest about uncertainty**.
+
+Over the whole training set, the cost is the **average**, written as one formula for both cases:
+
+$$
+J(\boldsymbol{\theta}) = -\frac{1}{m}\sum_{i=1}^{m}\Big[y^{(i)}\log\big(\hat{p}^{(i)}\big) + \big(1 - y^{(i)}\big)\log\big(1 - \hat{p}^{(i)}\big)\Big]
+$$
+
+(When $y = 1$, the second term vanishes; when $y = 0$, the first one does — so this matches the two-case formula.)
+
+Why this cost? It follows from **maximum likelihood**: it's exactly the negative log of the probability the model assigns to all the observed labels, assuming the examples are independent. Minimising it = making the observed data as likely as possible. (See Math for AI → Statistics, topic 2.1.)
+
+#### Example 1: Compute the log loss
+
+Three examples: (y = 1, p̂ = 0.8), (y = 0, p̂ = 0.3), (y = 1, p̂ = 0.4). Compute the average log loss (natural log).
+
+**Solution**
+
+- Example 1: −ln(0.8) ≈ 0.223
+- Example 2: −ln(1 − 0.3) = −ln(0.7) ≈ 0.357
+- Example 3: −ln(0.4) ≈ 0.916
+
+Average = (0.223 + 0.357 + 0.916) / 3 ≈ **0.499**. The third example contributes most — the model was unsure about a positive case.
+
+### 5.2.2 Gradient of the Log Loss
+
+Unlike linear regression, there's **no closed-form formula** (no Normal Equation) for the best θ. But the log loss has two great properties:
+
+1. It's **convex** — a single bowl with no false valleys — so gradient descent is guaranteed to approach the global minimum (with a suitable learning rate and enough steps).
+2. Its gradient is **surprisingly simple**:
+
+$$
+\frac{\partial J}{\partial \theta_j} = \frac{1}{m}\sum_{i=1}^{m}\Big(\sigma\big(\boldsymbol{\theta}^\top\mathbf{x}^{(i)}\big) - y^{(i)}\Big)\,x_j^{(i)}
+$$
+
+In plain words: for each example, take the **prediction error** (predicted probability minus the true label, between −1 and 1), multiply it by the feature value, and average. That's the **same shape** as the gradient for linear regression — just with probabilities instead of raw predictions.
+
+So you can train logistic regression with batch, stochastic or mini-batch gradient descent (topic 3.3). scikit-learn's `LogisticRegression` uses faster specialised solvers (like `lbfgs`) under the hood.
+
+#### Regularization
+
+`LogisticRegression` is **regularized by default** (an L2 penalty). Its strength is set by **C**, which is the **inverse** of α:
+
+- **large C** → weak regularization → more flexible (risk of overfitting);
+- **small C** → strong regularization → simpler (risk of underfitting).
+
+(This "inverse" convention is easy to mix up — SVMs use the same C.)
+
+> 🎬 **Animation idea:** a single positive example and a probability slider; as the predicted probability slides from 0.99 down to 0.01, a bar showing the log loss grows slowly at first, then shoots upward — confident mistakes are expensive.
+
+#### Example 2: One gradient step
+
+A logistic model with one weight θ (no bias) has θ = 0. Two examples: (x = 2, y = 1) and (x = −1, y = 0). Compute the gradient and do one step with learning rate η = 0.5.
+
+**Solution**
+
+At θ = 0 every probability is σ(0) = 0.5.
+
+- Example 1: error = 0.5 − 1 = −0.5; times x = −0.5 × 2 = −1.0
+- Example 2: error = 0.5 − 0 = 0.5; times x = 0.5 × (−1) = −0.5
+
+Gradient = (−1.0 − 0.5) / 2 = −0.75. Step: θ = 0 − 0.5 × (−0.75) = **0.375**.
+
+The weight became positive, so larger x now means higher probability of class 1 — matching the data.
+
+#### Example 3: Choosing C
+
+A logistic model has training accuracy 99.8% and validation accuracy 84%. Should you increase or decrease C?
+
+**Solution**
+
+That's overfitting, so **decrease C** (stronger regularization). Then compare validation scores for a range of C values (e.g. 0.01, 0.1, 1, 10) with cross-validation.
+
+```python
+import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import log_loss
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+print(log_loss([1, 0, 1], [0.8, 0.3, 0.4]))          # 0.499, as computed above
+
+X, y = load_breast_cancer(return_X_y=True)
+for C in (0.01, 0.1, 1, 10, 100):
+    model = make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=5000))
+    print(C, round(cross_val_score(model, X, y, cv=5, scoring="neg_log_loss").mean(), 3))
+```
+
+> 💡 **Common mistake:** evaluating a probabilistic classifier only with accuracy. **Log loss** (or the Brier score) also checks whether the probabilities themselves are good — two models with the same accuracy can differ a lot in how trustworthy their probabilities are.
+
+> ✅ **Check yourself:** Why is the log loss for a prediction of exactly p̂ = 0 on a positive example a problem?
+>
+> *Answer:* −log(0) is **infinite**. Real implementations clip probabilities slightly away from 0 and 1 to avoid this, and a well-behaved model rarely claims absolute certainty.
+
+> **Key takeaways**
+> - Logistic regression minimises the **log loss**: minus the log of the probability given to the true class.
+> - It punishes **confident mistakes** heavily; it comes from maximum likelihood.
+> - The cost is **convex**, and its gradient is (prediction − label) × feature, averaged — train it with gradient descent or a specialised solver.
+> - `LogisticRegression` is L2-regularized by default; **C** is the inverse strength (small C = strong regularization).

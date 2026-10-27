@@ -1,0 +1,132 @@
+---
+title: "2.1 k-Means"
+description: "The most popular clustering algorithm: how k-means alternates between assigning points and moving centroids, how to initialise it well, and what inertia measures."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Clustering Algorithms: k-means and DBSCAN", "k-means", "The k-means algorithm", "Centroid initialization methods"). Written in our own words.
+
+## Introduction
+
+Imagine walking through a park and noticing that the flowers naturally fall into a few groups by colour and size — without knowing their species names. Grouping similar things together without labels is **clustering**, the most common unsupervised task.
+
+Clustering is used for:
+
+- **customer segmentation** — group customers by behaviour to target each group differently;
+- **data analysis** — understand the natural groups in a new dataset;
+- **dimensionality reduction / feature engineering** — describe each example by its similarity to cluster centres;
+- **anomaly detection** — points far from every cluster are unusual;
+- **semi-supervised learning** — label a few examples per cluster and spread the labels;
+- **image segmentation** — group pixels by colour;
+- **search engines** — find images similar to a query.
+
+**k-means** is the simplest and most popular clustering algorithm: fast, scalable and easy to understand.
+
+### 2.1.1 The Algorithm
+
+You choose **k**, the number of clusters. Each cluster is represented by a **centroid** — its centre point. Then k-means repeats two steps:
+
+1. **Assign:** give each point to its **nearest centroid**.
+2. **Update:** move each centroid to the **mean** (average position) of the points assigned to it.
+
+Repeat until the centroids **stop moving** (or move very little). The algorithm is guaranteed to converge, usually in a small number of iterations.
+
+```
+ start: random centroids ✖     assign points             move centroids to the mean     … repeat
+   ✖      · · ·                ✖ ○ ○ ○ · · ·              ○ ○ ✖ ○  · · ✖ ·
+     ·  ·      ✖               ○ ○ ✖  ● ● ●               ○ ○      ● ● ●
+   ·   ·    · ·                ○ ○     ● ●                ○        ●  ●
+```
+
+Two styles of output:
+
+- **hard clustering** — each point gets exactly **one** cluster label (`kmeans.labels_`, `kmeans.predict`);
+- **soft clustering** — each point gets a **score per cluster**, e.g. its distance to every centroid (`kmeans.transform`). Those distances can even be used as new features — a neat form of dimensionality reduction.
+
+> 🎬 **Animation idea:** grey points and three randomly placed centroid markers. Step 1 colours every point by its nearest centroid; step 2 slides each centroid to the middle of its coloured points; the two steps alternate until nothing changes.
+
+#### Example 1: One iteration by hand
+
+1-D points: 1, 2, 3, 8, 9, 10. Start with centroids at 2 and 3 (k = 2). Do one assign-and-update step.
+
+**Solution**
+
+Assign: 1 and 2 → centroid 2; 3, 8, 9, 10 → centroid 3 (8, 9, 10 are closer to 3 than to 2).
+Update: new centroid 1 = mean(1, 2) = **1.5**; new centroid 2 = mean(3, 8, 9, 10) = **7.5**.
+
+Next iteration: 1, 2, 3 → 1.5 (3 is 1.5 away vs 4.5); 8, 9, 10 → 7.5. Update: **2** and **9**. Next iteration: nothing changes → converged with clusters {1, 2, 3} and {8, 9, 10}.
+
+### 2.1.2 Centroid Initialization
+
+k-means is guaranteed to converge — but possibly to a **bad solution** (a *local optimum*), depending on where the centroids start. For example, two starting centroids inside the same real cluster can end up splitting it while merging two other clusters.
+
+Fixes:
+
+1. **Run it several times** with different random starts and keep the best result (lowest inertia — see below). scikit-learn's `n_init` controls how many runs.
+2. **Smarter starting points — k-means++** (scikit-learn's default): choose the first centroid at random, then pick each next centroid **far from the ones already chosen** (with probability proportional to squared distance). This spreads the starting centroids out and makes bad solutions much less likely.
+3. If you already know roughly where the centres are (e.g. from a previous run), pass them with `init=...` and `n_init=1`.
+
+For very large datasets:
+
+- **accelerated k-means** (Elkan's algorithm) skips many unnecessary distance calculations (`algorithm="elkan"`);
+- **mini-batch k-means** updates the centroids using small random batches — much faster and able to handle data that don't fit in memory, with slightly worse inertia (`MiniBatchKMeans`).
+
+### 2.1.3 Inertia
+
+How do you compare two k-means solutions? With **inertia**: the **sum of squared distances** from each point to its nearest centroid.
+
+$$
+\text{inertia} = \sum_{i=1}^{m}\left\|\mathbf{x}^{(i)} - \boldsymbol{\mu}_{c^{(i)}}\right\|^2
+$$
+
+where $\boldsymbol{\mu}_{c^{(i)}}$ is the centroid of the cluster point $i$ belongs to. Lower inertia = tighter clusters. k-means is exactly trying to minimise this.
+
+But careful: inertia **always decreases as k increases** (with k = number of points, it's 0!). So inertia is good for comparing runs **with the same k**, but **not** for choosing k — that's the next topic.
+
+#### Example 2: Compute inertia
+
+Clusters {1, 2, 3} with centroid 2 and {8, 9, 10} with centroid 9. Compute the inertia.
+
+**Solution**
+
+Cluster 1: (1−2)² + 0 + (3−2)² = 2. Cluster 2: 1 + 0 + 1 = 2. Inertia = **4**.
+
+#### Example 3: Compare two runs
+
+Two runs of k-means with k = 4 on the same data give inertias 1,820 and 2,950. Which do you keep?
+
+**Solution**
+
+The one with **1,820** — tighter clusters. The other run probably got stuck in a poorer local optimum (for example, two centroids sharing one real cluster).
+
+```python
+import numpy as np
+from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans, MiniBatchKMeans
+
+X, _ = make_blobs(n_samples=1000, centers=5, cluster_std=0.8, random_state=42)
+
+kmeans = KMeans(n_clusters=5, n_init=10, random_state=42)   # k-means++ init, best of 10 runs
+labels = kmeans.fit_predict(X)
+print(kmeans.cluster_centers_.round(2))
+print(round(kmeans.inertia_, 1))
+
+X_new = np.array([[0, 2], [3, 2]])
+print(kmeans.predict(X_new))                     # hard clustering
+print(kmeans.transform(X_new).round(2))          # soft: distance to each of the 5 centroids
+
+mb = MiniBatchKMeans(n_clusters=5, n_init=3, random_state=42).fit(X)
+print(round(mb.inertia_, 1))                     # a bit higher, but much faster on big data
+```
+
+> 💡 **Scale your features** before k-means — it uses Euclidean distances, so a feature with large numbers would dominate (just like k-NN).
+
+> ✅ **Check yourself:** Why does k-means need several runs (n_init) even though it always converges?
+>
+> *Answer:* It converges to **a** solution, not necessarily the **best** one. Where it ends up depends on the starting centroids; several runs (and k-means++ starts) make it much more likely to find a good solution.
+
+> **Key takeaways**
+> - **Clustering** groups similar unlabelled examples; uses include segmentation, analysis, anomaly detection and semi-supervised learning.
+> - **k-means** alternates **assign to the nearest centroid** and **move centroids to the mean** until stable.
+> - Use **k-means++** initialisation and several runs (`n_init`); **mini-batch k-means** for big data.
+> - **Inertia** = sum of squared distances to centroids — compares runs with the same k, but can't choose k.

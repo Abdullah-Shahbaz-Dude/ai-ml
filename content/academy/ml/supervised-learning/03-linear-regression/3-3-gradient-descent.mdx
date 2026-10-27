@@ -1,0 +1,156 @@
+---
+title: "3.3 Gradient Descent"
+description: "Find the best parameters step by step: batch, stochastic and mini-batch gradient descent, the learning rate, and why feature scaling matters."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Gradient Descent", "Batch Gradient Descent", "Stochastic Gradient Descent", "Mini-Batch Gradient Descent"). Written in our own words. The maths is in Math for AI → Optimization.
+
+## Introduction
+
+Imagine you're lost on a foggy mountain and want to reach the valley floor. You can't see far, but you **can feel which way the ground slopes under your feet**. A sensible strategy: take a step in the steepest downhill direction, then feel again, and repeat. Eventually you reach the bottom.
+
+That's **gradient descent** — the most important optimisation algorithm in machine learning. It finds good parameters for linear regression, logistic regression, SVMs and every neural network.
+
+The "mountain" is the **cost function** (e.g. MSE): its height at each point is how bad the model is with those parameter values. The goal is the lowest point.
+
+### 3.3.1 Batch GD
+
+#### The basic idea
+
+1. Start with **random** parameters θ (a random spot on the mountain).
+2. Compute the **gradient** — the direction in which the cost increases fastest (the uphill direction), for each parameter.
+3. Take a step in the **opposite** direction (downhill):
+
+$$
+\boldsymbol{\theta}_{\text{next}} = \boldsymbol{\theta} - \eta\,\nabla_{\boldsymbol{\theta}}\text{MSE}(\boldsymbol{\theta})
+$$
+
+4. Repeat until the cost stops decreasing much.
+
+In plain words:
+
+- $\nabla_{\boldsymbol{\theta}}\text{MSE}$ (the **gradient**) is a list of slopes, one per parameter: "if I increase this parameter slightly, how much does the cost go up?";
+- $\eta$ ("eta") is the **learning rate**: how big each step is.
+
+For linear regression with MSE, the gradient has a simple formula:
+
+$$
+\nabla_{\boldsymbol{\theta}}\text{MSE}(\boldsymbol{\theta}) = \frac{2}{m}\mathbf{X}^\top(\mathbf{X}\boldsymbol{\theta} - \mathbf{y})
+$$
+
+— roughly "average of (error × feature)". If predictions are too high, the step lowers the weights of features that contributed.
+
+**Batch gradient descent** computes this gradient over the **whole training set** at every step. Each step is accurate, but on a huge dataset each step is slow.
+
+#### The learning rate
+
+| Learning rate | What happens |
+|---|---|
+| **too small** | tiny steps; converges, but needs a very long time |
+| **about right** | steady progress to the minimum |
+| **too large** | overshoots the valley, jumps around, and can **diverge** (cost grows to infinity) |
+
+You choose it by trying a few values (e.g. 0.001, 0.01, 0.1) and watching the cost. Training stops when the gradient becomes tiny (the ground is almost flat) or after a maximum number of steps (**epochs** — passes over the training set).
+
+A nice property: the MSE of linear regression is a **convex** bowl — it has **one** minimum and no other valleys to get stuck in. So gradient descent is guaranteed to approach the best answer if the learning rate isn't too large.
+
+> 🎬 **Animation idea:** a bowl-shaped cost surface with a ball rolling down it in steps. Three side-by-side runs with small, good and large learning rates show a slow crawl, a smooth descent, and a ball bouncing ever higher out of the bowl.
+
+#### Example 1: One gradient step by hand
+
+Fit $\hat{y} = \theta x$ (no bias) to two points: (1, 2) and (2, 4). Start at θ = 0 with learning rate η = 0.1. Do one step of batch gradient descent.
+
+**Solution**
+
+Errors at θ = 0: predictions are 0 and 0, so errors are −2 and −4.
+
+The gradient of MSE for this one-parameter model is $\frac{2}{m}\sum(\text{error} \times x) = \frac{2}{2}\left((-2)(1) + (-4)(2)\right) = -10$.
+
+Step: θ = 0 − 0.1 × (−10) = **1.0**. The best value is θ = 2, so we moved in the right direction. (The next step gives θ = 1.0 − 0.1 × (−5) = 1.5, then 1.75, … approaching 2.)
+
+### 3.3.2 Stochastic GD
+
+**Stochastic gradient descent (SGD)** computes the gradient from **just one random example** at each step instead of all of them.
+
+- Each step is **very fast** and uses almost no memory — so SGD can train on huge datasets, even ones that don't fit in memory (out-of-core learning).
+- But each step is **noisy**: one example gives only a rough idea of the true downhill direction. The path to the minimum zig-zags, and even near the bottom the parameters keep bouncing around.
+
+The noise has an upside: on bumpy (non-convex) cost surfaces, it can help **jump out of small local valleys**.
+
+To settle down at the end, SGD usually **reduces the learning rate over time** — big steps at first, smaller later. The rule for this is called a **learning schedule**. ("Simulated annealing" in metallurgy works the same way: cool the metal slowly so it settles into a good structure.)
+
+> 💡 For SGD, **shuffle** the training data (scikit-learn's `SGDRegressor` does this each epoch by default). If the examples came sorted, e.g. by price, the model would be pulled in one direction for a long time.
+
+### 3.3.3 Mini-Batch GD
+
+**Mini-batch gradient descent** is the middle ground: each step uses a **small random batch** of examples (e.g. 32 or 256).
+
+- Less noisy than SGD;
+- much faster per step than batch GD;
+- runs very efficiently on **GPUs**, which are built to process many examples in parallel.
+
+That's why mini-batch GD (with improvements like momentum and Adam — see Math for AI → Optimization) is how virtually all deep-learning models are trained.
+
+| Algorithm | Examples per step | Speed per step | Path to the minimum | Huge data? |
+|---|---|---|---|---|
+| Batch GD | all | slow | smooth, direct | ❌ |
+| Stochastic GD | 1 | very fast | very noisy | ✅ |
+| Mini-batch GD | 32–1024 | fast | a little noisy | ✅ |
+
+#### Example 2: Steps per epoch
+
+A dataset has 50,000 examples. How many parameter updates happen in **one epoch** with (a) batch GD, (b) SGD, (c) mini-batches of size 250?
+
+**Solution**
+
+(a) **1** update. (b) **50,000** updates. (c) 50,000 / 250 = **200** updates.
+
+### 3.3.4 Feature Scaling Matters
+
+If features have very different scales — say, house area in square metres (50–500) and number of bedrooms (1–6) — the cost surface becomes a **long, narrow valley** instead of a round bowl. Gradient descent then zig-zags across the narrow direction and crawls along the long one, taking far longer to converge.
+
+**Standardising** the features (topic 4.4 of Foundations) makes the bowl rounder, so gradient descent heads almost straight to the minimum.
+
+> 💡 **Rule:** always scale features before using gradient descent (`StandardScaler` in a pipeline).
+
+#### Example 3: Diagnose the training curve
+
+You train with gradient descent and the training cost goes 100 → 300 → 1,200 → 9,000. What's wrong and what would you try?
+
+**Solution**
+
+The cost is **growing** — training is **diverging**. The learning rate is almost certainly **too large** (or features aren't scaled). Lower the learning rate (e.g. divide it by 10) and make sure features are standardised.
+
+```python
+import numpy as np
+from sklearn.linear_model import SGDRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+rng = np.random.default_rng(42)
+X = rng.uniform(0, 2, (200, 1))
+y = 4 + 3 * X.ravel() + rng.normal(0, 1, 200)       # true line: y = 4 + 3x, plus noise
+
+X_b = np.c_[np.ones((200, 1)), X]
+theta = rng.normal(size=2)                           # random start
+eta = 0.1
+for epoch in range(1000):                            # batch gradient descent, written by hand
+    gradients = 2 / len(X_b) * X_b.T @ (X_b @ theta - y)
+    theta = theta - eta * gradients
+print(theta)                                         # close to [4, 3]
+
+sgd = make_pipeline(StandardScaler(), SGDRegressor(max_iter=1000, tol=1e-5, eta0=0.01, random_state=42))
+sgd.fit(X, y)                                        # stochastic GD in scikit-learn (scaled features)
+print(sgd.predict([[1.0]]))                          # about 7
+```
+
+> ✅ **Check yourself:** Why might SGD's final parameters be slightly worse than batch GD's on a convex problem — and how do we fix that?
+>
+> *Answer:* With a constant learning rate, SGD's noisy steps keep it bouncing around the minimum instead of settling. A **learning schedule** that gradually shrinks the learning rate lets it settle close to the minimum.
+
+> **Key takeaways**
+> - Gradient descent repeatedly steps **downhill** on the cost function: θ ← θ − η × gradient.
+> - The **learning rate** η must be tuned: too small is slow, too large diverges.
+> - **Batch** GD uses all data per step (accurate, slow); **stochastic** GD uses one example (fast, noisy); **mini-batch** GD is the practical middle ground.
+> - **Scale your features** — otherwise gradient descent crawls along narrow valleys.

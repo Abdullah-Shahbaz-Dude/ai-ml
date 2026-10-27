@@ -1,0 +1,106 @@
+---
+title: "1.2 Soft-Margin Classification"
+description: "Real data is messy: allow some points inside the street or on the wrong side, and control the trade-off with the C hyperparameter."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 5 ("Soft Margin Classification"). Written in our own words.
+
+## Introduction
+
+The "widest street" idea from the last topic assumed the classes could be separated **perfectly** — every point on the correct side, none in the street. That's called **hard margin classification**, and it has two serious problems:
+
+1. It only works if the data are **perfectly linearly separable**. One mislabelled or unusual point can make a perfect separation impossible.
+2. It's **very sensitive to outliers**. A single strange point close to the other class forces the street to become very narrow, which hurts generalisation.
+
+Real data are never perfectly clean. So practical SVMs use **soft margin classification**: find a good balance between a **wide street** and **few violations**.
+
+### 1.2.1 Margin Violations
+
+A **margin violation** is a training point that ends up:
+
+- **inside the street** (on the correct side, but too close to the boundary), or
+- on the **wrong side** of the boundary (misclassified).
+
+A soft-margin SVM allows some violations, but **pays a penalty** for each one. The further a point is on the wrong side, the bigger the penalty. The model looks for the street that gives the best compromise:
+
+- **wider street** → better generalisation, but more violations;
+- **fewer violations** → fits training data better, but the street becomes narrower.
+
+It's like a referee who allows a little physical contact in a match to keep the game flowing, but punishes serious fouls. Too strict and the game stops every few seconds; too lenient and it gets out of control.
+
+> 🎬 **Animation idea:** two overlapping clusters with one outlier deep in the other class. With a hard margin, the street collapses to a thin sliver around the outlier; switching to soft margin lets the outlier sit on the wrong side while the street widens and the boundary moves to a sensible place.
+
+#### Example 1: Hard margin or soft?
+
+A dataset of 1,000 emails has 3 obviously mislabelled examples sitting among the opposite class. What happens with a hard-margin SVM?
+
+**Solution**
+
+No straight line can separate the classes perfectly because of the mislabelled emails, so a **hard-margin SVM has no solution** (or, if they're just close, an absurdly narrow street). A **soft-margin** SVM simply treats them as violations and finds a sensible boundary for the other 997.
+
+### 1.2.2 The C Hyperparameter
+
+In scikit-learn, the balance is controlled by the hyperparameter **C**:
+
+| C | Penalty for violations | Street | Risk |
+|---|---|---|---|
+| **small** (e.g. 0.01) | low | **wide**, many violations allowed | underfitting |
+| **large** (e.g. 100) | high | **narrow**, few violations | overfitting |
+
+So **C works like the inverse of regularization strength** — the same convention as in `LogisticRegression`:
+
+- if your SVM **overfits**, **reduce C**;
+- if it **underfits**, **increase C**.
+
+A model with small C usually has **more support vectors** (because many points sit inside the wide street and all of them help define it).
+
+#### Example 2: Tune C
+
+Cross-validated accuracies for an SVM: C = 0.01 → 0.81, C = 0.1 → 0.89, C = 1 → 0.92, C = 10 → 0.91, C = 1000 → 0.86. Which C would you choose, and what's happening at the extremes?
+
+**Solution**
+
+Choose **C = 1** (highest accuracy). At C = 0.01 the street is too wide and the model **underfits**; at C = 1000 it tries hard to classify every training point correctly and **overfits**. Try values around 1 (e.g. 0.3 and 3) to refine.
+
+#### Example 3: Count the violations
+
+A soft-margin SVM has its street edges at decision-function values −1 and +1. Five positive training points have decision values 2.3, 1.0, 0.4, −0.2 and 1.7. Which are margin violations, and which are misclassified?
+
+**Solution**
+
+Positive points should have values **≥ 1** to be outside the street on the correct side.
+
+- 2.3, 1.0, 1.7 → fine (1.0 is exactly on the edge — a support vector).
+- 0.4 → **margin violation** (inside the street, but on the correct side).
+- −0.2 → **misclassified** (on the wrong side of the boundary).
+
+```python
+import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+X, y = make_classification(n_samples=400, n_features=2, n_redundant=0, n_informative=2,
+                           class_sep=0.8, flip_y=0.05, random_state=42)   # overlapping, slightly noisy
+
+for C in (0.01, 0.1, 1, 10, 1000):
+    model = make_pipeline(StandardScaler(), SVC(kernel="linear", C=C))
+    acc = cross_val_score(model, X, y, cv=5).mean()
+    n_sv = len(model.fit(X, y)[-1].support_)
+    print(f"C={C:<6} accuracy={acc:.3f} support vectors={n_sv}")   # small C -> many support vectors
+```
+
+> 💡 **Which linear SVM class to use?** `LinearSVC` is fast and scales well to large datasets. `SVC(kernel="linear")` is slower on big data but also supports kernels (next topic). `SGDClassifier(loss="hinge")` trains a linear SVM with stochastic gradient descent — handy for huge or streaming data.
+
+> ✅ **Check yourself:** Your SVM's training accuracy is 100% but validation accuracy is 78%. Should you increase or decrease C?
+>
+> *Answer:* **Decrease C.** The model is overfitting — it's trying too hard to classify every training point. A smaller C allows more violations and a wider, more general street.
+
+> **Key takeaways**
+> - **Hard margin** needs perfectly separable data and is very sensitive to outliers.
+> - **Soft margin** allows violations (points inside the street or misclassified) with a penalty.
+> - **C** sets the trade-off: small C → wide street, more violations (may underfit); large C → narrow street, fewer violations (may overfit).
+> - If an SVM overfits, reduce C; tune C with cross-validation on a log scale.

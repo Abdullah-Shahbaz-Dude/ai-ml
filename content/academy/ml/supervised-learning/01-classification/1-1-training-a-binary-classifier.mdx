@@ -1,0 +1,170 @@
+---
+title: "1.1 Training a Binary Classifier"
+description: "Meet the MNIST handwritten-digit dataset, train a first yes/no classifier, and understand the difference between predicting labels and predicting probabilities."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("MNIST", "Training a Binary Classifier"). Written in our own words.
+
+## Introduction
+
+In the Foundations tab we predicted **numbers** (house prices) — that's regression. Now we switch to **classification**: predicting a **category**.
+
+The simplest kind is **binary classification**: there are only two possible answers.
+
+- Is this email spam? **yes / no**
+- Will this customer cancel? **yes / no**
+- Is this transaction fraud? **yes / no**
+- Is this picture the digit 5? **yes / no**
+
+We'll learn with the most famous practice dataset in machine learning — handwritten digits — and build a "5-detector": a model that looks at an image and answers *"is it a 5 or not?"*
+
+### 1.1.1 The MNIST Dataset
+
+**MNIST** is a set of **70,000 small images of handwritten digits** (0–9), written by students and US Census Bureau employees. Each image comes with its correct label. It's often called the "hello world" of machine learning because it's small, clean and easy to start with — yet not trivial.
+
+How a computer sees an image:
+
+- Each image is **28 × 28 pixels = 784 pixels**.
+- Each pixel is a number from **0 (white) to 255 (black)** — how much ink is there.
+- So each image becomes **a list of 784 numbers** — one **feature** per pixel.
+
+```
+ a tiny 5×5 "image" of the digit 1 as numbers:
+   0   0 255   0   0
+   0 255 255   0   0
+   0   0 255   0   0
+   0   0 255   0   0
+   0 255 255 255   0      →  flattened into 25 features: [0, 0, 255, 0, 0, 0, 255, …]
+```
+
+The full dataset is a table with **70,000 rows and 784 feature columns**, plus a label column. MNIST is already split for us: the **first 60,000** images are the training set and the **last 10,000** are the test set, and the training set is already shuffled.
+
+```python
+from sklearn.datasets import fetch_openml
+
+mnist = fetch_openml("mnist_784", as_frame=False)
+X, y = mnist.data, mnist.target          # X: (70000, 784) pixel values, y: labels as strings "0".."9"
+print(X.shape, y[:5])
+
+X_train, X_test = X[:60000], X[60000:]
+y_train, y_test = y[:60000], y[60000:]
+```
+
+To look at one digit, reshape its 784 numbers back into a 28 × 28 grid and draw it:
+
+```python
+import matplotlib.pyplot as plt
+
+plt.imshow(X[0].reshape(28, 28), cmap="binary")
+plt.axis("off")
+plt.show()
+print(y[0])        # "5"
+```
+
+> 🎬 **Animation idea:** a handwritten 5 zooms in until individual pixels appear as squares with their darkness numbers written inside; then the grid "unrolls" row by row into one long line of 784 numbers.
+
+#### Example 1: Counting features
+
+A dataset of grayscale photos is 64 × 64 pixels. How many features does each image have? What if the photos were colour (red, green and blue values for each pixel)?
+
+**Solution**
+
+Grayscale: 64 × 64 = **4,096** features. Colour: 3 values per pixel → 4,096 × 3 = **12,288** features.
+
+### 1.1.2 A First Classifier
+
+To build our **5-detector**, turn the 10-class labels into a **yes/no** target:
+
+```python
+y_train_5 = (y_train == "5")        # True for every 5, False for every other digit
+y_test_5 = (y_test == "5")
+```
+
+Now pick a classifier. A good first choice is scikit-learn's **`SGDClassifier`**, a linear classifier trained with **stochastic gradient descent** (SGD). Two reasons it's handy:
+
+- it handles **very large datasets** efficiently, because it learns from one example (or a few) at a time;
+- it can even learn **online**, as new data arrive (topic 1.3 in Foundations).
+
+```python
+from sklearn.linear_model import SGDClassifier
+
+sgd_clf = SGDClassifier(random_state=42)
+sgd_clf.fit(X_train, y_train_5)
+
+some_digit = X[0]                       # the 5 we drew above
+print(sgd_clf.predict([some_digit]))    # [ True]  -> "yes, it's a 5"
+```
+
+How does a linear classifier decide? It computes a **score** for each image — a weighted sum of all 784 pixel values plus a constant:
+
+$$
+\text{score} = w_1 x_1 + w_2 x_2 + \dots + w_{784} x_{784} + b
+$$
+
+In simple words:
+
+- each $x_i$ is a pixel's darkness;
+- each **weight** $w_i$ says how much ink at that spot suggests "5" (positive weight) or "not 5" (negative weight);
+- $b$ is a constant (the bias term);
+- if the **score is above 0**, predict "5"; otherwise "not 5".
+
+Training adjusts the weights so that 5s get high scores and other digits get low scores.
+
+#### Example 2: Score by hand
+
+A tiny classifier uses 3 pixels with weights $w = [2, -1, 0.5]$ and bias $b = -1$. An image has pixel values $x = [1, 0, 2]$ (scaled to small numbers). What's the score and the prediction?
+
+**Solution**
+
+$$
+\text{score} = 2(1) + (-1)(0) + 0.5(2) + (-1) = 2 + 0 + 1 - 1 = 2
+$$
+
+The score (2) is above 0, so the prediction is **"positive"** (e.g. "it's a 5").
+
+> 💡 **Common mistake:** forgetting to **shuffle** training data for algorithms like SGD. If all the 0s came first, then all the 1s, and so on, the model would keep forgetting earlier digits. MNIST's training set is already shuffled; your own datasets may not be.
+
+### 1.1.3 Predict Probabilities vs Labels
+
+A classifier can give you two kinds of output:
+
+| Method | Returns | Example |
+|---|---|---|
+| `predict(X)` | the final **label** | `True` |
+| `decision_function(X)` | the raw **score** | `2164.2` |
+| `predict_proba(X)` | the estimated **probability** of each class | `[0.03, 0.97]` (only some models) |
+
+Why would you want more than the label?
+
+- **Ranking:** a fraud team can only check 100 transactions a day — they want the **100 most suspicious**, not just a yes/no for each.
+- **Custom thresholds:** a medical test might flag a patient when the probability of disease is above **10%**, not 50%, because missing a case is very costly. (You'll learn how to choose thresholds in topic 2.3.)
+- **Combining with other information:** a probability of 0.51 and a probability of 0.99 both say "yes", but they mean very different things.
+
+`SGDClassifier` gives scores with `decision_function`. Models like `LogisticRegression` and `RandomForestClassifier` also give probabilities with `predict_proba`.
+
+```python
+print(sgd_clf.decision_function([some_digit]))   # a positive score -> predicted 5
+
+from sklearn.ensemble import RandomForestClassifier
+forest = RandomForestClassifier(random_state=42).fit(X_train[:10000], y_train_5[:10000])
+print(forest.predict_proba([some_digit]))        # [[P(not 5), P(5)]], e.g. [[0.11, 0.89]]
+```
+
+#### Example 3: Ranking by probability
+
+A spam model gives these spam probabilities for five emails: A 0.92, B 0.40, C 0.55, D 0.08, E 0.71. With the default threshold of 0.5, which are flagged? If the inbox can only send the top 2 to a human reviewer, which ones?
+
+**Solution**
+
+Threshold 0.5 → flagged: **A, C, E**. Top 2 for review (highest probabilities): **A (0.92) and E (0.71)**.
+
+> ✅ **Check yourself:** The 5-detector predicts "not 5" for every single image. On MNIST, about 10% of images are 5s. What would its accuracy be — and is that a good model?
+>
+> *Answer:* About **90% accuracy** — yet it's useless, because it never finds a single 5. This is why accuracy alone is a poor measure for classifiers, especially with imbalanced classes. Chapter 02 shows better ways to evaluate them.
+
+> **Key takeaways**
+> - **Binary classification** predicts one of two categories (yes/no).
+> - MNIST turns each 28×28 image into **784 pixel features**; the first 60,000 images are for training.
+> - A linear classifier computes a **weighted score** and predicts "positive" when the score is above a threshold.
+> - Use `predict` for labels, `decision_function` for scores, and `predict_proba` for probabilities — scores and probabilities let you rank cases and choose your own threshold.

@@ -1,0 +1,125 @@
+---
+title: "1.3 Multilabel & Multioutput"
+description: "When one example can belong to several classes at once (multilabel), and when a model must predict many multiclass values at once (multioutput)."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("Multilabel Classification", "Multioutput Classification"). Written in our own words.
+
+## Introduction
+
+So far, every example belonged to exactly **one** class: a digit is a 5 **or** a 3, never both. But many real problems aren't like that:
+
+- A photo can contain a **dog and a cat and a person** at the same time.
+- A news article can be about **politics and economics**.
+- A film can be tagged **comedy, romance and drama**.
+
+This topic covers two more general kinds of classification:
+
+| Type | Each example has… | Example |
+|---|---|---|
+| **binary** | one of 2 classes | spam / not spam |
+| **multiclass** | one of many classes | which digit |
+| **multilabel** | **several yes/no labels** at once | which people appear in a photo |
+| **multioutput** | **several labels, each with many classes** | the colour of every pixel in a cleaned-up image |
+
+### 1.3.1 Multilabel Classification
+
+In **multilabel classification**, the model outputs **several binary labels** for each example. The answer is a **list of yes/no values**, one per label.
+
+Example: a face-recognition system trained to recognise Alice, Bob and Charlie. For a photo of Alice and Charlie, the correct output is:
+
+| Alice | Bob | Charlie |
+|---|---|---|
+| 1 | 0 | 1 |
+
+Some models support this directly (k-NN, decision trees, random forests, neural networks). For others, you can train **one binary classifier per label** — or a **classifier chain**, where each classifier also sees the predictions of the earlier ones. Chains help when labels are related (e.g. "beach" makes "sea" more likely).
+
+A simple MNIST example with two labels: is the digit **large** (7, 8 or 9)? Is it **odd**?
+
+```python
+import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.neighbors import KNeighborsClassifier
+
+X, y = load_digits(return_X_y=True)
+y_large = (y >= 7)
+y_odd = (y % 2 == 1)
+y_multilabel = np.c_[y_large, y_odd]        # two yes/no labels per image
+
+knn = KNeighborsClassifier().fit(X, y_multilabel)
+print(knn.predict([X[9]]), y[9])            # digit 9 -> [[ True  True]] (large AND odd)
+```
+
+#### Evaluating multilabel models
+
+Compute a score (such as the F1 score from topic 2.2) **for each label**, then average them:
+
+- **macro average** — every label counts equally;
+- **weighted average** — labels count in proportion to how often they appear (useful if some labels are rare but you care about common ones more, or vice versa).
+
+> 🎬 **Animation idea:** a photo with three toggle lights labelled Alice, Bob, Charlie. As different photos slide in, several lights can switch on at once — unlike the multiclass digit display, where exactly one digit lights up.
+
+#### Example 1: Write the label vector
+
+A film-tagging model uses the labels [action, comedy, romance, horror]. Write the target for a romantic comedy with no action or horror.
+
+**Solution**
+
+**[0, 1, 1, 0]** — comedy and romance are "yes", the others "no".
+
+#### Example 2: Macro vs weighted average
+
+A multilabel model has F1 scores of 0.90 for "cat" (appears in 800 images) and 0.50 for "fox" (appears in 200 images). Compute the macro and weighted averages.
+
+**Solution**
+
+Macro: (0.90 + 0.50) / 2 = **0.70**.
+Weighted: (0.90 × 800 + 0.50 × 200) / 1000 = (720 + 100) / 1000 = **0.82**.
+
+The weighted score hides how poorly the model handles the rarer "fox" label; the macro score reveals it.
+
+### 1.3.2 Multioutput Classification
+
+**Multioutput classification** (or *multioutput–multiclass*) generalises multilabel: each example has **several labels**, and **each label can take more than two values**.
+
+A neat example is **image denoising**:
+
+- **Input:** a noisy image of a digit (random speckles added to the pixels).
+- **Output:** the clean image — **784 labels**, one per pixel, each with a value from 0 to 255.
+
+The model predicts every pixel's intensity at once. (One might argue each pixel value is more like a regression target than a class — the line between classification and regression gets blurry here, and that's fine. Many real systems predict several kinds of outputs at once: for example a box around an object (numbers) plus its class (a category).)
+
+```python
+import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.neighbors import KNeighborsClassifier
+
+X, y = load_digits(return_X_y=True)            # pixel values 0..16
+rng = np.random.default_rng(42)
+X_noisy = X + rng.integers(0, 5, X.shape)       # add random noise
+y_clean = X                                     # target = the original clean image
+
+knn = KNeighborsClassifier().fit(X_noisy[:1500], y_clean[:1500])
+cleaned = knn.predict(X_noisy[1500:1501])        # 64 outputs, one per pixel
+print(np.abs(cleaned - y_clean[1500:1501]).mean())   # small average pixel error
+```
+
+#### Example 3: Classify the problem type
+
+Classify each as binary, multiclass, multilabel or multioutput: (a) predict the 3 most likely topics of an article from a list of 20, as yes/no for each topic; (b) predict the grade (A–F) for each of 5 subjects of a student; (c) predict whether a loan is approved.
+
+**Solution**
+
+(a) **Multilabel** — 20 yes/no labels. (b) **Multioutput** — 5 labels, each with 6 possible grades. (c) **Binary**.
+
+> 💡 **Common mistake:** forcing a multilabel problem into multiclass by creating a class for every combination ("comedy+romance", "comedy+horror"…). The number of combinations explodes, and many combinations have no training examples. Treat it as multilabel instead.
+
+> ✅ **Check yourself:** Why might a classifier chain beat independent per-label classifiers on photo tags like "beach", "sea" and "sand"?
+>
+> *Answer:* The labels are **related**: if a photo is tagged "beach", "sea" and "sand" become much more likely. A chain lets later classifiers use earlier predictions, while independent classifiers ignore these relationships.
+
+> **Key takeaways**
+> - **Multilabel:** several yes/no labels per example (e.g. who is in a photo); evaluate per label, then macro- or weighted-average.
+> - **Multioutput:** several labels, each with many possible values (e.g. denoising every pixel).
+> - k-NN, trees, forests and neural nets handle these directly; otherwise use one classifier per label or a classifier chain.

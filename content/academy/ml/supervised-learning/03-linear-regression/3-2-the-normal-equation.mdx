@@ -1,0 +1,127 @@
+---
+title: "3.2 The Normal Equation"
+description: "A direct formula that computes the best linear-regression parameters in one step, and why it becomes slow with many features."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("The Normal Equation", "Computational Complexity"). Written in our own words. The geometry behind it is in Math for AI → Linear Algebra, topic 8.3.
+
+## Introduction
+
+For most models, finding the best parameters means a long search. Linear regression with MSE is special: there's a **formula** that gives the answer directly, like solving *2x = 6* by dividing both sides by 2 instead of guessing values of *x*.
+
+That formula is called the **Normal Equation**. This topic explains what it computes, how to use it, and when it's the wrong tool.
+
+### 3.2.1 Closed-Form Solution
+
+A **closed-form solution** is a formula that gives the answer directly, without iterating. For linear regression, the θ that minimises the MSE is:
+
+$$
+\hat{\boldsymbol{\theta}} = \left(\mathbf{X}^\top\mathbf{X}\right)^{-1}\mathbf{X}^\top\mathbf{y}
+$$
+
+What each part is:
+
+- $\mathbf{X}$ — the **training data matrix**: one row per example, one column per feature, plus a first column of **1s** for the bias;
+- $\mathbf{y}$ — the vector of **target values**;
+- $\mathbf{X}^\top$ — the **transpose** of X (rows and columns swapped);
+- $(\cdot)^{-1}$ — the **matrix inverse**;
+- $\hat{\boldsymbol{\theta}}$ — the **best parameters**.
+
+You don't need to compute this by hand in practice, but it's worth knowing the idea:
+
+- The best line is the one where the errors are **perpendicular** ("orthogonal") to every feature column — no feature could be used to reduce the error any further.
+- Writing that condition as equations and solving them gives the formula above. (It's the same idea as **projecting** y onto the space of possible predictions — see the Math for AI track.)
+
+#### Example 1: Normal Equation by hand
+
+Fit a line $\hat{y} = \theta_0 + \theta_1 x$ to the points (0, 1), (1, 2), (2, 4).
+
+**Solution**
+
+Build X (with a column of 1s) and y:
+
+$$
+\mathbf{X} = \begin{bmatrix}1 & 0\\1 & 1\\1 & 2\end{bmatrix},\quad \mathbf{y} = \begin{bmatrix}1\\2\\4\end{bmatrix}
+$$
+
+$$
+\mathbf{X}^\top\mathbf{X} = \begin{bmatrix}3 & 3\\3 & 5\end{bmatrix},\qquad
+\mathbf{X}^\top\mathbf{y} = \begin{bmatrix}1 + 2 + 4\\0 + 2 + 8\end{bmatrix} = \begin{bmatrix}7\\10\end{bmatrix}
+$$
+
+Solve $\begin{bmatrix}3 & 3\\3 & 5\end{bmatrix}\boldsymbol{\theta} = \begin{bmatrix}7\\10\end{bmatrix}$: subtracting the first row from the second gives $2\theta_1 = 3$, so $\theta_1 = 1.5$; then $3\theta_0 + 4.5 = 7$, so $\theta_0 \approx 0.833$.
+
+Best line: $\hat{y} \approx 0.833 + 1.5x$.
+
+#### In code
+
+```python
+import numpy as np
+
+X = np.array([[0], [1], [2]], dtype=float)
+y = np.array([1, 2, 4], dtype=float)
+X_b = np.c_[np.ones((len(X), 1)), X]                 # add the column of 1s (x0 = 1)
+
+theta = np.linalg.inv(X_b.T @ X_b) @ X_b.T @ y        # the Normal Equation, written literally
+print(theta)                                          # [0.833 1.5]
+
+theta_lstsq, *_ = np.linalg.lstsq(X_b, y, rcond=None) # what libraries actually do (more stable)
+print(theta_lstsq)
+
+from sklearn.linear_model import LinearRegression
+print(LinearRegression().fit(X, y).intercept_, LinearRegression().fit(X, y).coef_)
+```
+
+scikit-learn's `LinearRegression` doesn't literally invert $\mathbf{X}^\top\mathbf{X}$. It uses a more robust method based on the **pseudo-inverse** (computed with the SVD), which still works when $\mathbf{X}^\top\mathbf{X}$ can't be inverted — for example when one feature is an exact copy of another, or there are more features than examples.
+
+> 🎬 **Animation idea:** a cloud of points with a randomly placed line; a "solve" button makes the line jump straight to the best fit in one move, with the squared-error boxes shrinking to their minimum — contrasted later with gradient descent's many small steps.
+
+### 3.2.2 Computational Cost
+
+The Normal Equation is elegant, but its cost grows quickly with the **number of features** $n$:
+
+- computing the inverse of the $(n+1) \times (n+1)$ matrix $\mathbf{X}^\top\mathbf{X}$ takes roughly $n^{2.4}$ to $n^{3}$ operations;
+- doubling the number of features makes it roughly **5–8 times slower**;
+- the SVD approach used by scikit-learn is about $n^2$ — better, but still painful with hundreds of thousands of features.
+
+On the other hand, it scales **linearly** with the number of **examples** $m$ — twice the examples takes about twice the time — as long as the data fit in memory.
+
+Once trained, **predictions are very fast**: just one dot product per example.
+
+| Situation | Normal Equation / SVD | Gradient descent (next topic) |
+|---|---|---|
+| few features (say < 10,000) | ✅ fast, exact, no tuning | works too |
+| very many features | ❌ slow | ✅ |
+| data too big for memory | ❌ | ✅ (mini-batches) |
+| learning rate to tune | none | yes |
+| other models (logistic regression, neural nets) | ❌ no closed form | ✅ |
+
+#### Example 2: How does it scale?
+
+Fitting a model with 1,000 features takes 2 seconds with a method that scales like $n^3$. Roughly how long would 4,000 features take? And 2,000 features but 3× as many examples?
+
+**Solution**
+
+4× the features → 4³ = 64× longer → about **128 seconds**.
+2× features and 3× examples → 2³ × 3 = 24× → about **48 seconds** (the cost grows only linearly with examples).
+
+#### Example 3: Pick the method
+
+Which approach would you choose: (a) 50,000 examples, 20 features; (b) 2 million examples, 200,000 features (text data); (c) a dataset that doesn't fit in memory?
+
+**Solution**
+
+(a) **Normal Equation / `LinearRegression`** — few features, exact and quick. (b) **Gradient descent** — far too many features for the closed form. (c) **Gradient descent with mini-batches**, which can learn one chunk at a time.
+
+> 💡 **Common mistake:** assuming the closed-form solution is always better because it's "exact." Exactness doesn't help if it takes hours, and for most models other than linear regression no such formula exists. Gradient descent is the universal tool.
+
+> ✅ **Check yourself:** Why do we add a column of 1s to X before using the Normal Equation?
+>
+> *Answer:* So that the bias θ₀ gets multiplied by 1 and appears in the weighted sum. Without it, the line would be forced through the origin.
+
+> **Key takeaways**
+> - The **Normal Equation** $\hat{\boldsymbol{\theta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}$ gives the best linear-regression parameters in one step.
+> - Libraries use a more stable pseudo-inverse (SVD) version that also handles redundant features.
+> - Cost grows fast with the number of **features** but only linearly with the number of **examples**; predictions are cheap.
+> - For many features, huge data, or other models, use **gradient descent**.

@@ -1,0 +1,127 @@
+---
+title: "5.4 Softmax Regression"
+description: "Extend logistic regression to many classes: one score per class, softmax turns the scores into probabilities, and cross-entropy trains the model."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Softmax Regression"). Written in our own words.
+
+## Introduction
+
+Logistic regression answers **yes/no**. But often there are **many** classes: which of three iris species, which of ten digits, which of 50,000 words comes next in a sentence.
+
+**Softmax regression** (also called **multinomial logistic regression**) generalises logistic regression to many classes **directly** — no need for one-vs-rest tricks. The same idea is the **output layer of almost every neural-network classifier**, including the language models that choose the next word. So understanding softmax pays off far beyond this topic.
+
+### 5.4.1 Scores to Probabilities
+
+Softmax regression works in two steps.
+
+**Step 1 — one score per class.** For each class $k$, compute a linear score with its **own** weight vector $\boldsymbol{\theta}^{(k)}$:
+
+$$
+s_k(\mathbf{x}) = \left(\boldsymbol{\theta}^{(k)}\right)^\top\mathbf{x}
+$$
+
+With 3 classes, there are 3 sets of weights and 3 scores. (These raw scores are often called **logits**.)
+
+**Step 2 — the softmax function.** Turn the scores into probabilities that are all positive and **sum to 1**:
+
+$$
+\hat{p}_k = \frac{e^{s_k}}{\sum_{j=1}^{K} e^{s_j}}
+$$
+
+In plain words:
+
+1. take $e$ to the power of each score — this makes everything **positive** and exaggerates differences;
+2. **divide** each by the total, so they add up to 1.
+
+The prediction is the class with the **highest probability** (equivalently, the highest score).
+
+Why "soft" max? A "hard" max would give the top class 100% and the rest 0%. Softmax keeps the ranking but gives a **smooth** spread of probabilities that reflects how close the scores are.
+
+> 🎬 **Animation idea:** three bars of raw scores (one negative); an "exponentiate" step turns all bars positive and stretches the tallest, then a "normalise" step shrinks them so they fill exactly one "100%" bar, split into three coloured parts.
+
+#### Example 1: Compute softmax
+
+A 3-class model gives scores s = [2.0, 1.0, 0.1] for (setosa, versicolor, virginica). Compute the probabilities and the prediction.
+
+**Solution**
+
+Exponentiate: $e^{2.0} \approx 7.39$, $e^{1.0} \approx 2.72$, $e^{0.1} \approx 1.11$. Total ≈ 11.21.
+
+Probabilities: 7.39 / 11.21 ≈ **0.66**, 2.72 / 11.21 ≈ **0.24**, 1.11 / 11.21 ≈ **0.10**.
+
+Prediction: **setosa** (66%).
+
+#### Example 2: Shifting the scores
+
+What happens to the softmax probabilities if you add 5 to every score in Example 1?
+
+**Solution**
+
+**Nothing changes.** Every $e^{s_k}$ gets multiplied by $e^5$, and the factor cancels when dividing by the total. Only **differences between scores** matter. (Libraries use this fact for numerical stability: they subtract the largest score before exponentiating, so huge scores don't overflow.)
+
+### 5.4.2 Cross-Entropy
+
+Softmax regression is trained by minimising the **cross-entropy** — the multi-class version of the log loss:
+
+$$
+J(\boldsymbol{\Theta}) = -\frac{1}{m}\sum_{i=1}^{m}\sum_{k=1}^{K} y_k^{(i)}\log\left(\hat{p}_k^{(i)}\right)
+$$
+
+Here $y_k^{(i)}$ is 1 if example $i$ belongs to class $k$, and 0 otherwise (a **one-hot** label). So for each example, only **one** term survives:
+
+$$
+\text{cost for one example} = -\log(\text{probability given to the true class})
+$$
+
+Exactly like the log loss: confident correct predictions cost almost nothing; confident wrong ones cost a lot. With two classes, cross-entropy reduces to the log loss of logistic regression.
+
+The gradient is again simple — (predicted probability − true one-hot value) × feature, averaged — and the cost is **convex**, so gradient descent or a solver like `lbfgs` finds the best weights.
+
+(Cross-entropy comes from information theory: it measures how well the predicted distribution matches the true one. See Math for AI → Probability, topic 5.2.)
+
+#### Example 3: Cross-entropy for one example
+
+In Example 1 the true class is **versicolor**. What is this example's cross-entropy? What would it be if the true class were setosa?
+
+**Solution**
+
+True = versicolor: −ln(0.24) ≈ **1.43**.
+True = setosa: −ln(0.66) ≈ **0.42**.
+
+The model is penalised more when the true class got a low probability.
+
+```python
+import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import cross_val_score
+
+def softmax(scores):
+    e = np.exp(scores - scores.max())          # subtract the max for numerical stability
+    return e / e.sum()
+
+print(np.round(softmax(np.array([2.0, 1.0, 0.1])), 2))   # [0.66 0.24 0.1 ]
+
+X, y = load_iris(return_X_y=True)
+softmax_reg = LogisticRegression(C=10, max_iter=1000)    # multinomial (softmax) for 3+ classes by default
+print(cross_val_score(softmax_reg, X, y, cv=5).mean())
+
+softmax_reg.fit(X, y)
+print(np.round(softmax_reg.predict_proba(X[:1]), 3), softmax_reg.predict(X[:1]))
+```
+
+In scikit-learn, `LogisticRegression` automatically uses softmax regression when there are more than two classes (with the default `lbfgs` solver).
+
+> 💡 **Softmax vs multilabel:** softmax probabilities **compete** — they sum to 1, so the classes are mutually exclusive. If an example can belong to **several** classes at once (a photo with a dog *and* a cat — topic 1.3), use **independent sigmoids** (one per label) instead.
+
+> ✅ **Check yourself:** A softmax classifier gives probabilities [0.34, 0.33, 0.33]. What does that tell you?
+>
+> *Answer:* The model is **almost completely unsure** — the scores are nearly equal. It still predicts class 1, but such low-confidence predictions are good candidates for human review.
+
+> **Key takeaways**
+> - Softmax regression computes **one linear score per class**, then **softmax** turns them into probabilities that sum to 1.
+> - Only score **differences** matter; the prediction is the highest-probability class.
+> - It's trained with **cross-entropy**: −log(probability of the true class), averaged.
+> - Use softmax for mutually exclusive classes, independent sigmoids for multilabel problems.

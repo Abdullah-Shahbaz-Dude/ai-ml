@@ -1,0 +1,123 @@
+---
+title: "2.1 Online Learning"
+description: "Models that learn continuously from a stream of data, and how to detect and adapt to concept drift when the world changes."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Online learning") — this topic goes deeper into streaming systems. Written in our own words. See also ML Foundations, topic 1.3.
+
+## Introduction
+
+Some data never stop arriving: clicks on a website, card transactions, sensor readings, stock prices, social-media posts. Retraining a model from scratch every few minutes would be far too slow and expensive. **Online learning** models instead **update themselves continuously**, one example (or one small batch) at a time.
+
+Picture a weather forecaster who adjusts their predictions a little every day as new observations come in, instead of re-studying 50 years of records each morning.
+
+This topic covers how streaming learning works in practice and how to handle the biggest challenge: the world **changing** under your model.
+
+### 2.1.1 Streaming Data
+
+The online learning loop:
+
+1. a new example arrives;
+2. the model **predicts**;
+3. later, the **true answer** arrives (the user clicked or not, the transaction was confirmed as fraud or not);
+4. the model **updates** its parameters with that example;
+5. repeat forever.
+
+Key properties:
+
+- **constant memory** — each example is used once and can then be discarded, so the data stream can be endless;
+- **always up to date** — the model reflects recent behaviour;
+- **fast updates** — usually a single gradient step (stochastic gradient descent, Supervised Learning topic 3.3).
+
+**Prequential evaluation** ("test-then-train") is the natural way to measure it: predict on each new example **before** learning from it, and keep a running (often time-decayed) score.
+
+Typical tools:
+
+- scikit-learn models with **`partial_fit`**: `SGDClassifier`, `SGDRegressor`, `MultinomialNB`, `MiniBatchKMeans`, `IncrementalPCA`;
+- dedicated streaming libraries like **River** (adaptive trees, drift detectors);
+- in large-scale advertising, algorithms like **FTRL-Proximal** (a regularized online method that keeps models sparse) were used for click prediction.
+
+> 🎬 **Animation idea:** a conveyor belt feeds examples into a model one by one; each example is first predicted (a tick or cross appears), then used to nudge the model, then dropped off the end. A running accuracy line updates continuously.
+
+#### Example 1: Prequential accuracy
+
+An online model processes 5 examples. Before learning from each, its predictions are right, wrong, right, right, wrong. What's its prequential accuracy, and why predict before updating?
+
+**Solution**
+
+3 correct out of 5 → **60%**. Predicting before updating means each prediction is made on an example the model **hasn't learned from yet** — an honest measure, like a test set built into the stream.
+
+### 2.1.2 Concept Drift
+
+The biggest challenge for streaming models: **the patterns change over time**.
+
+| Type of change | Example |
+|---|---|
+| **data (covariate) drift** — inputs change | a new phone model changes photo colours; a marketing campaign brings younger users |
+| **concept drift** — the input→output relationship changes | what counts as spam evolves; after a price change, the same customer behaves differently |
+| **sudden** drift | a pandemic changes shopping overnight |
+| **gradual / incremental** drift | slowly rising prices |
+| **recurring** drift | weekly or seasonal patterns (weekends, holidays) |
+
+How to **detect** drift:
+
+- **monitor the error rate** — if prequential accuracy drops, something changed;
+- **drift detectors** watch the error stream and raise an alarm when it changes significantly — e.g. **DDM** (drift detection method), **ADWIN** (adaptive windowing), **Page-Hinkley**;
+- **compare distributions** of recent inputs with older ones (statistical tests, Model Monitoring topic 3.3).
+
+How to **adapt**:
+
+- **learning rate / forgetting** — give recent data more influence (a higher learning rate or decaying weights on old data);
+- **sliding windows** — train only on the most recent N examples;
+- **reset or retrain** when a detector fires;
+- **ensembles** of models trained on different time periods, weighted by recent performance.
+
+> 💡 **Safety:** because online models change in production, bad data (a broken sensor, a bot flood) can damage them quickly. Monitor inputs, validate data before learning, keep a copy of the last good model and be able to switch learning off.
+
+#### Example 2: Read an error stream
+
+A fraud model's weekly error rate: 4.1%, 4.0%, 4.2%, 4.1%, 7.8%, 8.3%. What happened, and what would you do?
+
+**Solution**
+
+A **sudden** jump from about 4% to about 8% suggests **sudden drift** — perhaps a new fraud technique or a change in the data pipeline. First check the data pipeline (broken inputs look like drift); if the data are fine, retrain or adapt on recent labelled examples and investigate the new fraud pattern.
+
+#### Example 3: Choose the forgetting speed
+
+For each stream, should the model forget the past quickly or slowly? (a) Trending news topics; (b) sensor readings from a machine whose behaviour changes only as it ages over years.
+
+**Solution**
+
+(a) **Quickly** — what's trending changes within hours. (b) **Slowly** — fast forgetting would just chase noise; the real changes take years.
+
+```python
+import numpy as np
+from sklearn.linear_model import SGDClassifier
+
+rng = np.random.default_rng(0)
+model = SGDClassifier(loss="log_loss", learning_rate="constant", eta0=0.05, random_state=0)
+correct = []
+
+for t in range(4000):
+    x = rng.normal(size=(1, 2))
+    boundary_flipped = t >= 2000                       # concept drift at t = 2000
+    y = np.array([int((x[0, 0] > 0) != boundary_flipped)])
+    if t > 0:
+        correct.append(model.predict(x)[0] == y[0])    # test-then-train
+    model.partial_fit(x, y, classes=[0, 1])
+
+acc = np.array(correct)
+for start in (1500, 2000, 2200, 3500):                 # accuracy in windows of 200 examples
+    print(start, round(acc[start:start + 200].mean(), 2))   # drops right after the drift, then recovers
+```
+
+> ✅ **Check yourself:** How can you tell a broken data pipeline from real concept drift?
+>
+> *Answer:* Check the **inputs**: broken pipelines usually cause obvious problems — missing values, impossible values, changed units, new categories. Real drift shows plausible inputs whose relationship to the target has changed. Always rule out the pipeline first.
+
+> **Key takeaways**
+> - **Online learning** updates a model continuously from a stream (`partial_fit`), with constant memory.
+> - Evaluate with **test-then-train** (prequential) accuracy.
+> - **Concept and data drift** are inevitable; detect them with error monitoring, drift detectors (DDM, ADWIN) and distribution checks.
+> - Adapt with forgetting, sliding windows, retraining or ensembles — and protect the model from bad data.

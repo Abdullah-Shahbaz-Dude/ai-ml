@@ -1,0 +1,114 @@
+---
+title: "1.3 Meta-Learning"
+description: "Learning to learn: train on many small tasks so a model can master a brand-new task from just a few examples (few-shot learning)."
+order: 3
+---
+
+> **Book reference:** Beyond Géron Part I — a research area behind few-shot learning. Written in our own words.
+
+## Introduction
+
+Show a child **one** picture of a zebra and they'll recognise zebras from then on. Most ML models need **hundreds or thousands** of examples per class. How do humans do it? Partly because we've already learned **how to learn** new animals — we know what kinds of features matter (shape, stripes, size) from years of seeing other animals.
+
+**Meta-learning** — "learning to learn" — tries to give models this ability. Instead of training on **one** big task, the model trains on **many small tasks**, and gets better at **adapting quickly** to new ones. The goal is **few-shot learning**: learning a new task from very few examples.
+
+Where it's useful:
+
+- recognising **new product types** or **new faces** from a handful of photos;
+- **personalisation** — adapting to a new user from a few interactions;
+- **drug discovery** and **rare diseases**, where each task has very little data;
+- robots that adapt to a new object or environment quickly.
+
+### 1.3.1 Learning to Learn
+
+Meta-learning reorganises training into **episodes**. Each episode is a small, made-up task:
+
+- **N-way, K-shot:** pick **N classes** and give the model only **K labelled examples** of each — the **support set**;
+- then ask it to classify some new examples of those classes — the **query set**.
+
+A "5-way, 1-shot" episode: 5 new classes, 1 example each, then classify new images into those 5 classes.
+
+Over thousands of episodes, each with **different classes**, the model isn't learning any particular class — it's learning **how to quickly tell new classes apart**. At test time, it faces episodes with classes it has **never seen**.
+
+> 🎬 **Animation idea:** a carousel of small flashcard tasks; each shows 5 classes with one example each and a few query cards. The model's accuracy on brand-new classes climbs episode after episode, even though no class repeats.
+
+#### Example 1: Describe an episode
+
+Describe a "3-way, 2-shot" episode for recognising handwritten characters.
+
+**Solution**
+
+Pick **3** characters the model hasn't been trained on as such in this episode (say, three letters from an unfamiliar alphabet). Give **2 labelled examples of each** (6 images in the support set). Then ask the model to classify a few new images of those 3 characters (the query set) using only those 6 examples.
+
+### 1.3.2 Few-Shot Learning
+
+Main families of meta-learning methods:
+
+**1. Metric-based — "learn a good similarity space".**
+
+Learn an **embedding** (a feature space) where examples of the same class are close and different classes are far apart. Then classify a query by comparing it with the support examples.
+
+- **Prototypical networks:** average the embeddings of each class's support examples to get a **prototype** (a class centre), then assign each query to the **nearest prototype** — like k-means with labelled centroids.
+- **Siamese networks:** learn whether **two** examples are the same class — used in face verification.
+
+**2. Optimization-based — "learn a good starting point".**
+
+- **MAML** (*Model-Agnostic Meta-Learning*) learns initial weights that can be **fine-tuned in just a few gradient steps** on any new task. It uses two loops: an **inner loop** that adapts to each task with a few steps, and an **outer loop** that adjusts the starting weights so those few steps work as well as possible across all tasks.
+
+**3. Large pretrained models — "in-context learning".**
+
+Today, the most common way to get few-shot behaviour is with **large pretrained models**: a language model can perform a new task from **a few examples written in the prompt**, without any weight updates. Strong pretrained **embeddings** + a nearest-prototype classifier is also a simple, powerful few-shot baseline.
+
+| Approach | How it adapts to a new task |
+|---|---|
+| prototypical / metric | compare with class prototypes in a learned embedding space |
+| MAML | a few gradient steps from a learned starting point |
+| large pretrained models | few examples in the prompt, or a small head on top of embeddings |
+
+#### Example 2: Prototype classification
+
+In a learned 2-D embedding space, class A's support examples are at (1, 1) and (3, 1); class B's are at (6, 5) and (8, 7). Where are the prototypes, and which class does a query at (4, 3) get?
+
+**Solution**
+
+Prototype A = average of (1, 1) and (3, 1) = **(2, 1)**. Prototype B = average of (6, 5) and (8, 7) = **(7, 6)**.
+
+Distance from (4, 3): to A = √(4 + 4) ≈ 2.83; to B = √(9 + 9) ≈ 4.24 → **class A**.
+
+#### Example 3: Which approach?
+
+A retailer adds about 20 new products a week and wants a photo classifier that recognises each new product from 3 photos, without retraining the whole model. What would you suggest?
+
+**Solution**
+
+A **metric-based** approach: use a strong pretrained image-embedding model, store a **prototype** (average embedding of the 3 photos) for each product, and classify new photos by the nearest prototype. Adding a product just means adding a prototype — no retraining.
+
+```python
+import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.decomposition import PCA
+
+X, y = load_digits(return_X_y=True)
+embed = PCA(n_components=20).fit(X[y < 5])               # "learned" embedding from other classes (0-4)
+rng = np.random.default_rng(0)
+
+new_classes = [5, 6, 7, 8, 9]                            # 5-way episode with unseen classes
+support = {c: rng.choice(np.where(y == c)[0], 2, replace=False) for c in new_classes}   # 2-shot
+prototypes = {c: embed.transform(X[idx]).mean(axis=0) for c, idx in support.items()}
+
+query = np.setdiff1d(np.where(np.isin(y, new_classes))[0], np.concatenate(list(support.values())))
+Z = embed.transform(X[query])
+P = np.array([prototypes[c] for c in new_classes])
+pred = np.array(new_classes)[np.argmin(((Z[:, None, :] - P[None]) ** 2).sum(-1), axis=1)]
+print("5-way 2-shot accuracy:", round(np.mean(pred == y[query]), 3))   # far above the 20% of guessing
+```
+
+> ✅ **Check yourself:** Why does meta-learning train on many tasks with **different** classes in each episode?
+>
+> *Answer:* So the model can't simply memorise specific classes. Instead it must learn a general skill — how to tell apart classes it has only seen a few examples of — which then works for brand-new classes.
+
+> **Key takeaways**
+> - **Meta-learning** = learning to learn: train on many small tasks to adapt quickly to new ones.
+> - Training uses **N-way, K-shot episodes** with support and query sets.
+> - Methods: **metric-based** (prototypical networks), **optimization-based** (MAML), and today often **large pretrained models** with in-context learning or embeddings.
+> - Great when new classes or tasks keep appearing with very few examples each.

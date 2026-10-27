@@ -1,0 +1,131 @@
+---
+title: "3.5 Scalable ML Systems"
+description: "Train and serve models when data and traffic outgrow one machine: data parallelism, model parallelism, distributed frameworks, and feature stores."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Training Models Across Multiple Devices", "Data Parallelism", "Model Parallelism"). Written in our own words.
+
+## Introduction
+
+Everything in this track works on one laptop — until it doesn't. Datasets grow to terabytes, models to billions of parameters, and traffic to thousands of predictions per second. At that point you need **scalable ML systems**: spreading the work across **many machines and GPUs**, and organising data so many models can use it consistently.
+
+Think of moving house: one person with a car can manage a flat, but a whole office needs a team, several trucks and a plan for who carries what.
+
+Two main things to scale:
+
+1. **Training** — too much data or too large a model for one device.
+2. **Serving & data** — too many requests, and features that must be identical in training and production.
+
+### 3.5.1 Data & Model Parallelism
+
+#### Data parallelism (most common)
+
+- **Copy the whole model** onto each of N devices (GPUs or machines).
+- Split each training batch into N parts; each device computes gradients on its part.
+- **Combine the gradients** (average them) and update every copy the same way, so the copies stay identical.
+
+```
+       batch of 1,024 examples
+     ┌──────┬──────┬──────┬──────┐
+   GPU 1  GPU 2  GPU 3  GPU 4     ← each has a full model copy, gets 256 examples
+     └──── average gradients ─────┘  (all-reduce)
+          update all copies
+```
+
+- **Synchronous** updates (all devices wait and average together — e.g. PyTorch **DDP**, TensorFlow `MirroredStrategy`) are the standard today.
+- The bottleneck is often **communication**: sending gradients between devices. Fast interconnects and efficient "all-reduce" algorithms help.
+- Larger total batches often need an adjusted learning rate (with warm-up).
+
+#### Model parallelism
+
+When the **model itself** doesn't fit on one device (very large neural networks):
+
+- **pipeline parallelism** — put different **layers** on different devices, and stream micro-batches through them like an assembly line;
+- **tensor parallelism** — split individual **large layers** (matrix multiplications) across devices;
+- **sharded data parallelism** (e.g. ZeRO/FSDP) — split the optimizer state, gradients and parameters across devices to save memory.
+
+Large language models are trained with **combinations** of all of these.
+
+> 🎬 **Animation idea:** first, four identical model icons each process a slice of a data batch and send gradient arrows to a central averaging point (data parallelism). Then, a single huge model is cut into four layer-blocks placed on four GPUs, with mini-batches flowing through them like a conveyor belt (pipeline parallelism).
+
+#### Example 1: Speed-up estimate
+
+One GPU processes 2,000 examples per second. With 8 GPUs and data parallelism, gradient communication costs about 20% of the time. Roughly how many examples per second can you expect?
+
+**Solution**
+
+Ideal: 8 × 2,000 = 16,000/s. With 20% overhead: about **12,800 examples/s** — a 6.4× speed-up rather than 8×.
+
+#### Scaling beyond deep learning
+
+- **Classic ML on big data:** Spark MLlib, Dask-ML; XGBoost/LightGBM have distributed modes.
+- **General distributed Python:** **Ray** runs tasks and actors across a cluster, with libraries for training (Ray Train), tuning (Ray Tune) and serving (Ray Serve).
+- **Hyperparameter search** parallelises naturally — run many trials at once.
+
+### 3.5.2 Feature Stores
+
+As organisations build many models, the same features (e.g. "customer's purchases in the last 30 days") get re-implemented again and again — slightly differently each time — causing **training–serving skew** (topic 3.1) and wasted effort.
+
+A **feature store** is a central system for features:
+
+- **define once** — the feature's computation is written once and reused by every model and team;
+- **offline store** — historical feature values for **training**, with **point-in-time correctness**: when building a training example from 1 March, use feature values as they were on 1 March, not later (otherwise you leak future information);
+- **online store** — the **latest** feature values, served with low latency for **real-time predictions**;
+- **consistency** — training and serving use the same definitions;
+- **discovery & governance** — teams can find, document and monitor existing features.
+
+Examples: **Feast** (open source), Tecton, Databricks Feature Store, Vertex AI Feature Store, SageMaker Feature Store.
+
+#### Example 2: Point-in-time correctness
+
+You build a training row for a loan approved on 1 March, labelled with whether it defaulted by December. A feature "number of late payments" is pulled from today's database (June next year). What's wrong?
+
+**Solution**
+
+Today's value includes late payments that happened **after** 1 March — possibly the very late payments that led to default. That's **data leakage**: the model learns from information it won't have at prediction time, so it looks great offline and fails in production. Use the feature value **as of 1 March** (point-in-time join).
+
+#### Serving at scale
+
+- run several **replicas** of the prediction service behind a load balancer, with **autoscaling**;
+- use **inference servers** (NVIDIA Triton, TorchServe, TF Serving) that batch requests on GPUs;
+- **cache** frequent predictions; precompute what you can (batch serving);
+- make models smaller and faster (topic 3.6).
+
+#### Example 3: Diagnose the bottleneck
+
+Adding more GPUs to data-parallel training barely speeds it up beyond 4 GPUs. What's a likely cause?
+
+**Solution**
+
+**Communication overhead** — synchronising gradients between GPUs (especially across machines with slow networks) takes as long as computing them. Options: faster interconnects, larger per-GPU batches, gradient compression, or more efficient all-reduce settings.
+
+```python
+import numpy as np
+from sklearn.linear_model import SGDRegressor
+
+rng = np.random.default_rng(0)
+X = rng.normal(size=(8000, 5))
+y = X @ np.array([1.5, -2.0, 0.5, 0.0, 3.0]) + rng.normal(0, 0.1, 8000)
+shards = np.array_split(np.arange(8000), 4)                    # 4 "workers", each with a slice of the data
+
+w, lr = np.zeros(5), 0.05
+for step in range(200):                                        # synchronous data parallelism, by hand
+    grads = []
+    for idx in shards:
+        batch = rng.choice(idx, 64)
+        err = X[batch] @ w - y[batch]
+        grads.append(2 * X[batch].T @ err / len(batch))        # each worker computes its own gradient
+    w -= lr * np.mean(grads, axis=0)                           # "all-reduce": average, then update everywhere
+print(w.round(2))                                              # close to [1.5, -2.0, 0.5, 0.0, 3.0]
+```
+
+> ✅ **Check yourself:** When would you need model parallelism rather than data parallelism?
+>
+> *Answer:* When the **model itself** is too large to fit in one device's memory. Data parallelism needs a full copy of the model on every device; model parallelism splits the model across devices.
+
+> **Key takeaways**
+> - **Data parallelism:** copy the model to each device, split the batch, average gradients — the default way to scale training.
+> - **Model parallelism** (pipeline, tensor, sharding) splits models too big for one device.
+> - Communication is often the bottleneck; frameworks like DDP, Ray, Spark and Dask handle distribution.
+> - **Feature stores** define features once, serve them consistently online and offline, and guarantee point-in-time correctness.

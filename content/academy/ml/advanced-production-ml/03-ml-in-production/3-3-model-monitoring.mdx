@@ -1,0 +1,133 @@
+---
+title: "3.3 Model Monitoring"
+description: "Keep deployed models healthy: detect data drift with statistical tests, catch performance decay even before labels arrive, and set up useful alerts."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Launch, Monitor, and Maintain Your System"). Written in our own words.
+
+## Introduction
+
+Once a model is live, it **quietly starts to age**. Customers change, products change, sensors get replaced, upstream systems get updated. Unlike a crashed server, a degrading model gives no error message — it just gets **worse predictions**, sometimes for months before anyone notices.
+
+**Model monitoring** is the early-warning system. It watches four things:
+
+| Pillar | Question | Example signals |
+|---|---|---|
+| **service health** | is the system working? | latency, error rate, uptime, memory |
+| **data quality & drift** | do inputs look like the training data? | missing values, ranges, distributions |
+| **predictions** | do outputs look normal? | share of each class, average score |
+| **performance** | is it still accurate? | accuracy, RMSE, precision/recall (once labels arrive) |
+
+### 3.3.1 Data Drift
+
+**Data drift** means the distribution of inputs in production differs from the training data. To detect it, compare a **reference** sample (training or a known-good period) with a **recent** window (e.g. last day or week), **feature by feature**.
+
+Common tools:
+
+**For numeric features**
+
+- **Kolmogorov–Smirnov (KS) test** — compares two distributions; a small p-value means they're likely different. With very large samples it flags even tiny, harmless differences, so look at the **effect size** too.
+- **Population Stability Index (PSI)** — bin the feature, compare the share of data in each bin:
+
+$$
+\text{PSI} = \sum_{\text{bins}} (p_{\text{recent}} - p_{\text{ref}})\,\ln\frac{p_{\text{recent}}}{p_{\text{ref}}}
+$$
+
+Rule of thumb: PSI < 0.1 → stable; 0.1–0.25 → moderate shift, investigate; > 0.25 → significant shift.
+
+**For categorical features**
+
+- compare category proportions (χ² test, PSI on categories), and watch for **new categories** never seen in training.
+
+**Data quality checks** (often catch the most painful problems): missing-value rate, out-of-range values, wrong types, renamed columns, sudden constant values.
+
+> 🎬 **Animation idea:** two overlaid histograms for one feature — training (grey) and this week (blue). As weeks pass, the blue histogram slides to the right, a PSI gauge climbs from green through amber to red, and an alert banner appears.
+
+#### Example 1: Compute PSI
+
+A feature is split into 2 bins. Reference shares: 50% / 50%. This week: 70% / 30%. Compute the PSI.
+
+**Solution**
+
+Bin 1: (0.7 − 0.5) × ln(0.7 / 0.5) = 0.2 × 0.336 ≈ 0.067.
+Bin 2: (0.3 − 0.5) × ln(0.3 / 0.5) = (−0.2) × (−0.511) ≈ 0.102.
+PSI ≈ 0.067 + 0.102 = **0.17** → **moderate shift**: worth investigating.
+
+### 3.3.2 Performance Decay
+
+The ultimate check is the model's **real performance**, which needs **ground-truth labels**. Labels may arrive:
+
+- **quickly** — a user clicks or doesn't (minutes);
+- **slowly** — a loan defaults or not (months);
+- **never on their own** — someone must label samples by hand.
+
+While waiting for labels, use **proxy signals**:
+
+- **prediction drift** — the share of predicted classes or the average score changes;
+- **confidence** — the model's average confidence drops, or more predictions sit near the decision threshold;
+- **business metrics** — click-through, conversion, complaints, manual overrides by staff;
+- **human review** of a small random sample of predictions.
+
+When labels arrive, compute the real metric over time — and **by segment** (region, device, customer type): a model can stay fine on average while failing badly for one group.
+
+#### Example 2: No labels yet
+
+A credit model's labels (default or not) take 12 months. Last month, the share of applicants it scored as "high risk" jumped from 8% to 19%, while the applicant population looks similar. What could be going on, and what would you check?
+
+**Solution**
+
+A sudden jump in predictions with **similar-looking applicants** suggests a **data problem** (e.g. a feature now arriving in different units or with missing values filled differently) rather than real change. Check feature-level drift and data quality, compare a sample of inputs with training data, and have analysts review some of the newly "high-risk" cases.
+
+### 3.3.3 Alerts
+
+Monitoring is only useful if the right people **act** on it. Good alerting:
+
+- **set thresholds** based on history and business impact (e.g. PSI > 0.25 on a key feature; accuracy down more than 3 points; latency p99 > 300 ms);
+- **avoid alert fatigue** — too many noisy alerts get ignored; group related alerts and tune thresholds;
+- **route** each alert to an owner with a **runbook**: what to check first, how to roll back;
+- **link actions** to alerts: investigate, fix the pipeline, retrain on recent data, roll back to the previous model, or temporarily fall back to a simple rule.
+
+Not every drift needs retraining: if a feature drifts but performance stays fine, just keep watching. And when you retrain, **validate** the new model on recent data before deploying it (topic 3.2).
+
+Tools: **Evidently**, **WhyLabs**, **Arize**, **Fiddler**, **NannyML**, plus general monitoring stacks (Prometheus + Grafana) for service metrics.
+
+#### Example 3: Design an alert
+
+A recommendation model's click-through rate (CTR) is normally 4.0% ± 0.3% per day. Write a sensible alert rule.
+
+**Solution**
+
+For example: "Alert the recommendations team if **daily CTR falls below 3.2%** (well outside normal variation) for **two consecutive days**, or below 2.5% on any single day." Two-day confirmation reduces false alarms from random dips; the lower one-day threshold catches severe breakages quickly.
+
+```python
+import numpy as np
+from scipy.stats import ks_2samp
+
+rng = np.random.default_rng(0)
+reference = rng.normal(50, 10, 10_000)            # feature values at training time
+recent = rng.normal(55, 12, 2_000)                # this week's values (drifted)
+
+stat, p = ks_2samp(reference, recent)
+print("KS statistic:", round(stat, 3), "p-value:", p)
+
+def psi(ref, cur, bins=10):
+    edges = np.quantile(ref, np.linspace(0, 1, bins + 1))
+    edges[0], edges[-1] = -np.inf, np.inf
+    p_ref = np.histogram(ref, edges)[0] / len(ref)
+    p_cur = np.histogram(cur, edges)[0] / len(cur)
+    p_ref, p_cur = np.clip(p_ref, 1e-6, None), np.clip(p_cur, 1e-6, None)
+    return np.sum((p_cur - p_ref) * np.log(p_cur / p_ref))
+
+print("PSI:", round(psi(reference, recent), 3))   # > 0.25 would mean a significant shift
+```
+
+> ✅ **Check yourself:** Why monitor input data if you can just monitor accuracy?
+>
+> *Answer:* Accuracy needs labels, which can take months or never arrive automatically. Input drift and data-quality checks can warn you **immediately** that something has changed — often before performance visibly drops.
+
+> **Key takeaways**
+> - Monitor four pillars: **service health, data quality/drift, predictions, performance**.
+> - Detect drift by comparing recent data with a reference: **KS test**, **PSI** (> 0.25 = significant), category proportions, new categories.
+> - Labels may be slow — use **proxy signals** and human review meanwhile; check performance **by segment**.
+> - Set meaningful, owned **alerts** with runbooks; retrain or roll back based on impact, not every wiggle.

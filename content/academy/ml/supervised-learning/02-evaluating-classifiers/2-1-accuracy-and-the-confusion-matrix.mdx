@@ -1,0 +1,130 @@
+---
+title: "2.1 Accuracy & the Confusion Matrix"
+description: "Why accuracy can be dangerously misleading, and how the confusion matrix shows exactly which mistakes a classifier makes."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("Performance Measures", "Measuring Accuracy Using Cross-Validation", "Confusion Matrices"). Written in our own words.
+
+## Introduction
+
+Evaluating a classifier is often **trickier** than evaluating a regression model. With regression, an error of $5,000 is simply an error of $5,000. With classification, **not all mistakes are equal**:
+
+- A spam filter that sends an important job offer to the spam folder (**false alarm**) is annoying.
+- A cancer screening test that tells a sick patient "you're fine" (**missed case**) can be deadly.
+
+A single number like accuracy treats these the same. This chapter gives you better tools, starting with the most important one: the **confusion matrix**.
+
+### 2.1.1 Why Accuracy Misleads
+
+**Accuracy** is the fraction of predictions that are correct:
+
+$$
+\text{accuracy} = \frac{\text{number of correct predictions}}{\text{total number of predictions}}
+$$
+
+It sounds perfect, but it fails badly when classes are **imbalanced** — when one class is much more common than the other. And in real life, most interesting classes are rare: fraud, disease, defects, spam in some inboxes, customers about to leave.
+
+Consider a "dumb" classifier for fraud that **always says "not fraud"**. If only 1% of transactions are fraud, its accuracy is **99%** — and it catches **zero** fraud.
+
+On MNIST, a model that always says "not a 5" scores about **90%** accuracy, because roughly 90% of digits aren't 5s.
+
+> 💡 **Rule of thumb:** before celebrating any accuracy, compare it with the **"always predict the most common class"** baseline. scikit-learn's `DummyClassifier` gives you that baseline in one line.
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.dummy import DummyClassifier
+from sklearn.model_selection import cross_val_score
+
+X, y = load_breast_cancer(return_X_y=True)
+dummy = DummyClassifier(strategy="most_frequent")
+print(cross_val_score(dummy, X, y, cv=5, scoring="accuracy").mean())   # ~0.63 without learning anything
+```
+
+#### Example 1: Beat the baseline?
+
+In a dataset of 2,000 loan applications, 1,700 were repaid and 300 defaulted. Your model predicts default with 86% accuracy. Is that impressive?
+
+**Solution**
+
+The baseline "always predict repaid" scores 1,700 / 2,000 = **85%**. Your model is only **1 percentage point** better — barely learning anything useful about defaults. You need to look at which defaults it actually catches.
+
+### 2.1.2 Reading a Confusion Matrix
+
+A **confusion matrix** counts how many examples of each **actual** class were predicted as each class. For binary problems, it's a 2 × 2 table with four cells:
+
+| | **Predicted: negative** | **Predicted: positive** |
+|---|---|---|
+| **Actual: negative** | **TN** — true negatives (correctly said "no") | **FP** — false positives (false alarm) |
+| **Actual: positive** | **FN** — false negatives (missed case) | **TP** — true positives (correctly caught) |
+
+The names are easy to remember:
+
+- the second word (**positive / negative**) is what the model **predicted**;
+- the first word (**true / false**) says whether that prediction was **right**.
+
+So a **false positive** = the model said "positive", and it was wrong.
+
+Running example — a spam filter tested on 1,000 emails, of which 150 really are spam:
+
+| | Predicted: ham | Predicted: spam |
+|---|---|---|
+| **Actual: ham (850)** | TN = **830** | FP = **20** |
+| **Actual: spam (150)** | FN = **30** | TP = **120** |
+
+What we can read off:
+
+- 120 spam emails were caught; **30 slipped into the inbox** (false negatives);
+- **20 good emails were wrongly sent to spam** (false positives);
+- accuracy = (830 + 120) / 1,000 = **95%** — but the matrix tells us *what kinds* of errors make up the other 5%.
+
+A **perfect** classifier has non-zero numbers only on the **diagonal** (TN and TP).
+
+For **multiclass** problems, the matrix is N × N: row *i*, column *j* counts examples of class *i* predicted as class *j*. Large off-diagonal cells show which classes get confused (e.g. 3s predicted as 5s).
+
+```python
+from sklearn.model_selection import cross_val_predict
+from sklearn.metrics import confusion_matrix
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+y_pred = cross_val_predict(model, X, y, cv=5)       # "clean" predictions: each made by a model that never saw that example
+print(confusion_matrix(y, y_pred))                  # [[TN FP] [FN TP]]
+```
+
+`cross_val_predict` is the right way to get predictions for **every** training example without cheating: each prediction comes from a model trained on the other folds. Use it for confusion matrices instead of predicting on the training data.
+
+> 🎬 **Animation idea:** emails fly into a 2 × 2 grid of bins. Correct predictions land in the green diagonal bins, mistakes in the red off-diagonal bins; counters tick up in each cell.
+
+#### Example 2: Fill in a confusion matrix
+
+A COVID test was used on 500 people; 40 were actually infected. The test was positive for 36 of the infected and for 23 of the healthy people. Fill in TN, FP, FN, TP and compute accuracy.
+
+**Solution**
+
+- TP = 36 (infected, test positive)
+- FN = 40 − 36 = 4 (infected, test negative)
+- FP = 23 (healthy, test positive)
+- TN = 460 − 23 = 437 (healthy, test negative)
+
+Accuracy = (437 + 36) / 500 = 473 / 500 = **94.6%**.
+
+#### Example 3: Which error is worse?
+
+For each system, say whether false positives or false negatives are more costly: (a) a smoke alarm; (b) a filter that blocks videos unsafe for children; (c) a system that automatically rejects job applications.
+
+**Solution**
+
+(a) **False negatives** — missing a real fire is far worse than an occasional false alarm. (b) **False negatives** — letting an unsafe video through is worse than blocking a safe one. (c) **False positives** (wrongly rejecting a good candidate) are often the bigger concern, since they're unfair and invisible; companies usually prefer a human to review borderline cases.
+
+> ✅ **Check yourself:** A classifier's confusion matrix has TN = 900, FP = 0, FN = 100, TP = 0. What's its accuracy, and what's it doing?
+>
+> *Answer:* Accuracy = 900 / 1,000 = **90%**, but TP = 0: it **never predicts the positive class**. It's the "always say no" model in disguise.
+
+> **Key takeaways**
+> - Accuracy is misleading for **imbalanced** classes; always compare with a "most frequent class" baseline.
+> - The **confusion matrix** counts TN, FP, FN and TP — it shows *which* mistakes happen.
+> - Use `cross_val_predict` to get honest predictions for a confusion matrix.
+> - Decide which mistake (FP or FN) is costlier for your problem before choosing a metric.

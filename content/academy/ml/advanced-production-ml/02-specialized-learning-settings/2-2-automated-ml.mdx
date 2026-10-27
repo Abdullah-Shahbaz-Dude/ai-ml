@@ -1,0 +1,132 @@
+---
+title: "2.2 Automated ML (AutoML)"
+description: "Let software search for the best model and hyperparameters: search spaces, smarter search strategies like Bayesian optimization and Hyperband, popular tools, and their limits."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Fine-Tune Your Model") and Ch. 10 ("Fine-Tuning Neural Network Hyperparameters") — extended here. Written in our own words.
+
+## Introduction
+
+Building a good model involves many choices: which algorithm, which preprocessing, which hyperparameter values. Trying them by hand is slow and tedious. **AutoML** (automated machine learning) hands much of this search to software.
+
+Think of a chef who tries many recipe variations automatically — different oven temperatures, baking times and ingredient amounts — tasting each result and focusing on the most promising ones.
+
+AutoML can automate:
+
+- **hyperparameter tuning** — the most common use;
+- **model selection** — choosing between algorithms;
+- **preprocessing and feature engineering** choices;
+- **neural architecture search (NAS)** — designing network structures;
+- **ensembling** the best models found.
+
+### 2.2.1 Search Spaces
+
+AutoML first needs a **search space**: the set of options it's allowed to try.
+
+```
+ search space example:
+   model:            {random forest, gradient boosting, logistic regression}
+   learning_rate:    log-uniform between 0.001 and 0.3        (gradient boosting)
+   max_depth:        integer from 2 to 10
+   n_estimators:     integer from 100 to 1000
+   imputer strategy: {mean, median}
+```
+
+Choosing model **and** hyperparameters together is sometimes called the **CASH** problem (*Combined Algorithm Selection and Hyperparameter optimisation*).
+
+Good habits when defining a space:
+
+- use **log scales** for things like learning rates and regularization strengths (their effects span orders of magnitude);
+- keep the space **reasonable** — huge spaces waste the search budget;
+- mark **conditional** hyperparameters (e.g. `max_depth` only matters for tree models).
+
+#### Search strategies
+
+| Strategy | How it works | Notes |
+|---|---|---|
+| **grid search** | try every combination | simple; explodes with many hyperparameters |
+| **random search** | try random combinations | surprisingly strong baseline; easy to parallelise |
+| **Bayesian optimization** | build a model of "settings → score" from past trials and pick the next settings that look most promising | far fewer trials needed; e.g. Gaussian processes, **TPE** (used by Optuna, Hyperopt) |
+| **successive halving / Hyperband** | try many settings **cheaply** (few epochs or a small data sample), keep the best fraction, give them more resources, repeat | saves lots of compute by dropping bad settings early |
+| **evolutionary search** | mutate and combine good settings, like natural selection | used in some NAS systems |
+
+The best tools combine ideas — e.g. **Bayesian optimization + early stopping of bad trials** (pruning).
+
+> 🎬 **Animation idea:** a 2-D map of hyperparameter values coloured by validation score. Random search drops dots evenly; Bayesian optimization starts with a few random dots, then clusters new dots around the bright, high-scoring region; Hyperband shows many tiny dots, most of which fade out early while a few grow larger.
+
+#### Example 1: Successive halving budget
+
+You start 27 configurations, each trained for 1 epoch. After each round you keep the best third and triple their epochs. How many configurations reach the final round, and with how many epochs?
+
+**Solution**
+
+Round 1: 27 configs × 1 epoch. Round 2: 9 configs × 3 epochs. Round 3: 3 configs × 9 epochs. Round 4: **1 config × 27 epochs**. Bad settings are discarded after a single cheap epoch.
+
+### 2.2.2 Tools & Limits
+
+**Popular tools:**
+
+- **Optuna** — flexible Bayesian optimization (TPE) with pruning; works with any library;
+- **scikit-learn** — `GridSearchCV`, `RandomizedSearchCV`, `HalvingGridSearchCV`, `HalvingRandomSearchCV`;
+- **Keras Tuner** — hyperparameter search for neural networks (random, Bayesian, Hyperband);
+- **AutoML suites** — auto-sklearn, FLAML, AutoGluon, H2O AutoML, TPOT: search models, preprocessing and ensembles automatically;
+- **cloud services** — Google Vertex AI, AWS SageMaker Autopilot, Azure AutoML.
+
+**Limits and risks:**
+
+- **Compute cost** — large searches can be expensive; set a time/trial budget.
+- **Overfitting the validation set** — testing thousands of configurations on the same validation data finds settings that happen to score well by luck. Use cross-validation and a **final untouched test set**.
+- **Garbage in, garbage out** — AutoML can't fix bad, biased or leaky data, or a wrongly framed problem.
+- **Less understanding** — you may get a complex ensemble that's hard to explain, deploy or maintain.
+- **Domain knowledge still matters** — good features and a sensible metric usually beat a bigger search.
+
+Use AutoML to get a **strong baseline quickly** and to tune the final model — not as a replacement for understanding the problem.
+
+#### Example 2: Grid or something smarter?
+
+You need to tune 6 hyperparameters, with about 5 candidate values each, and each training run takes 10 minutes. How long would a full grid take? What would you do instead?
+
+**Solution**
+
+5⁶ = 15,625 combinations × 10 minutes ≈ **108 days** (without cross-validation!). Use **random search** or **Bayesian optimization** with a budget (e.g. 100 trials ≈ 17 hours), ideally with **early pruning** of bad trials.
+
+#### Example 3: Suspicious result
+
+AutoML tried 3,000 configurations and the best scored 0.912 on the validation set. On the untouched test set it scores 0.884. Is something broken?
+
+**Solution**
+
+Not necessarily — it's the expected **optimism** from picking the best of 3,000 tries on one validation set. The test score (0.884) is the honest estimate. Using cross-validation during the search reduces this gap.
+
+```python
+import numpy as np
+from scipy.stats import loguniform, randint
+from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.experimental import enable_halving_search_cv  # noqa: F401  (enables HalvingRandomSearchCV)
+from sklearn.model_selection import HalvingRandomSearchCV, train_test_split
+
+X, y = load_breast_cancer(return_X_y=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, stratify=y, random_state=0)
+
+space = {"learning_rate": loguniform(1e-3, 3e-1),       # log scale for the learning rate
+         "max_depth": randint(2, 10),
+         "min_samples_leaf": randint(5, 50)}
+search = HalvingRandomSearchCV(HistGradientBoostingClassifier(random_state=0), space,
+                               factor=3, resource="max_iter", max_resources=300,
+                               cv=5, random_state=0)
+search.fit(X_tr, y_tr)                                   # many cheap trials, few expensive ones
+print(search.best_params_, round(search.best_score_, 3))
+print("test accuracy:", round(search.score(X_te, y_te), 3))   # final, honest estimate
+```
+
+> ✅ **Check yourself:** Why are learning rates usually searched on a log scale?
+>
+> *Answer:* Their effect changes over **orders of magnitude**: going from 0.001 to 0.01 matters as much as going from 0.01 to 0.1. A log scale spreads trials evenly across those orders of magnitude instead of wasting most of them on large values.
+
+> **Key takeaways**
+> - **AutoML** automates model selection, hyperparameter tuning, preprocessing choices and even architecture design.
+> - Define a sensible **search space** (log scales, conditional hyperparameters).
+> - Prefer **random search, Bayesian optimization (TPE)** and **Hyperband/successive halving** over full grids.
+> - Watch compute cost and validation overfitting; AutoML can't fix bad data or a badly framed problem.

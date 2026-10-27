@@ -1,0 +1,134 @@
+---
+title: "3.3 Random Forests"
+description: "Bagged decision trees with extra randomness: how random forests work, the even more random Extra-Trees, and how forests measure feature importance."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Random Forests", "Extra-Trees", "Feature Importance"). Written in our own words.
+
+## Introduction
+
+A **random forest** is an ensemble of decision trees trained with **bagging** — plus one extra twist that makes the trees even more different from one another. It is one of the most useful algorithms in all of machine learning:
+
+- works well **out of the box**, with little tuning;
+- handles classification and regression;
+- copes with many features, mixed feature types and outliers;
+- needs **no feature scaling**;
+- tells you which features matter most.
+
+If someone asks "what should I try first on a table of data?", a random forest (or gradient boosting, topic 3.5) is a very good answer.
+
+### 3.3.1 Random Subspaces
+
+A random forest is basically `BaggingClassifier` with decision trees, but with **extra randomness when growing each tree**:
+
+> At **every split**, instead of searching all features for the best question, a tree only considers a **random subset of the features**.
+
+By default, for classification it considers about **√n** of the n features at each split (`max_features="sqrt"`); for regression, scikit-learn uses all features by default but you can lower it.
+
+Why does limiting the choices help?
+
+- Without it, every tree would pick the **same strong feature** for its first split, making all trees similar — and similar trees make similar mistakes.
+- With random feature subsets, trees are forced to try **different** features, so they become **more diverse**.
+- Each tree gets slightly worse (higher bias), but the forest's averaged prediction gets better (much lower variance).
+
+Main hyperparameters:
+
+| Hyperparameter | Meaning | Typical choice |
+|---|---|---|
+| `n_estimators` | number of trees | 100–1,000; more is better but slower, with diminishing returns |
+| `max_features` | features tried per split | `"sqrt"` for classification; tune |
+| `max_depth`, `min_samples_leaf`, `max_leaf_nodes` | regularize each tree | often left large; tune if overfitting |
+| `n_jobs=-1` | use all CPU cores | — |
+
+Adding more trees **doesn't cause overfitting** — it only reduces variance until the improvement levels off. The cost is more time and memory.
+
+> 🎬 **Animation idea:** a field of small trees each growing from a different bootstrap sample; at each branching point a tree "draws" a random handful of feature cards and chooses its question only from those. A new data point walks through the forest and every tree casts a vote.
+
+#### Example 1: Features per split
+
+A dataset has 64 features. With `max_features="sqrt"`, how many features does each split consider? What about 10,000 features?
+
+**Solution**
+
+√64 = **8** features per split. √10,000 = **100** features per split.
+
+### 3.3.2 Extra-Trees
+
+An **Extremely Randomized Trees** ensemble (**Extra-Trees**) adds yet more randomness: at each split, instead of searching for the **best threshold** for each candidate feature, it picks **random thresholds** and keeps the best of those.
+
+| | Random forest | Extra-Trees |
+|---|---|---|
+| features per split | random subset | random subset |
+| threshold | best one | **random** ones; best of them kept |
+| bootstrap samples | yes (by default) | no (by default) |
+| training speed | fast | **faster** (no threshold search) |
+| bias / variance | — | a bit more bias, a bit less variance |
+
+Which is better? It varies by dataset — **try both** with cross-validation. (`ExtraTreesClassifier` / `ExtraTreesRegressor`.)
+
+#### Example 2: Choose an ensemble
+
+You have 5 million rows and training time matters a lot. A random forest and an Extra-Trees model give similar cross-validated scores on a sample. Which would you use?
+
+**Solution**
+
+**Extra-Trees** — similar accuracy, but faster to train because it skips the search for the best threshold at each split.
+
+### 3.3.3 Feature Importance
+
+Random forests can tell you **how much each feature helped**. scikit-learn's default measure (**impurity-based importance**):
+
+- for every split that uses a feature, measure **how much impurity decreased**, weighted by how many training examples reached that node;
+- add this up across all trees, and normalise so all importances **sum to 1**.
+
+Features that create big, pure splits high up in many trees get high scores.
+
+On the iris dataset, a forest typically says petal length and petal width account for over 85% of the importance, with sepal measurements far behind — which matches what we saw with single trees.
+
+Use feature importances to:
+
+- **understand** the data and explain the model;
+- **select features** — drop those with near-zero importance;
+- **spot problems** — a suspiciously important feature might be **leaking** the answer (e.g. a "refund_issued" column when predicting fraud).
+
+> 💡 **Caveats:** impurity-based importances favour features with **many distinct values** and can be misleading with **correlated features** (importance gets split between them). **Permutation importance** (`sklearn.inspection.permutation_importance`) is more reliable: it measures how much the validation score drops when a feature's values are shuffled.
+
+#### Example 3: Interpret importances
+
+A forest predicting loan default reports: income 0.31, debt-to-income 0.28, age 0.12, loan amount 0.11, customer ID 0.18. What stands out?
+
+**Solution**
+
+**Customer ID** with 0.18 is a red flag: an ID shouldn't carry real information about default. The forest may be exploiting a coincidence or a data leak (e.g. IDs assigned in order, with newer customers defaulting more). Investigate, then probably remove it.
+
+```python
+from sklearn.datasets import load_iris, make_moons
+from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
+from sklearn.model_selection import cross_val_score
+from sklearn.inspection import permutation_importance
+
+iris = load_iris(as_frame=True)
+forest = RandomForestClassifier(n_estimators=500, random_state=42, n_jobs=-1)
+forest.fit(iris.data, iris.target)
+for score, name in sorted(zip(forest.feature_importances_, iris.data.columns), reverse=True):
+    print(round(score, 2), name)                     # petal features dominate
+
+perm = permutation_importance(forest, iris.data, iris.target, n_repeats=10, random_state=42)
+print(perm.importances_mean.round(3))                 # usually a cleaner picture (use a validation set in practice)
+
+X, y = make_moons(n_samples=1000, noise=0.3, random_state=42)
+for model in (RandomForestClassifier(n_estimators=300, random_state=42, n_jobs=-1),
+              ExtraTreesClassifier(n_estimators=300, random_state=42, n_jobs=-1)):
+    print(type(model).__name__, round(cross_val_score(model, X, y, cv=5).mean(), 3))
+```
+
+> ✅ **Check yourself:** Why doesn't adding more trees to a random forest cause overfitting?
+>
+> *Answer:* Each new tree is just another vote in an average. More votes make the average **more stable** (lower variance); they don't make the forest fit the training noise more closely. Overfitting is controlled by how complex each tree is, not by how many there are.
+
+> **Key takeaways**
+> - A **random forest** = bagged decision trees + a **random subset of features at each split**, which makes the trees more diverse.
+> - It's strong out of the box, needs no scaling, and more trees only reduce variance.
+> - **Extra-Trees** also use random thresholds: faster, slightly different bias/variance — try both.
+> - Forests provide **feature importances**; prefer permutation importance for reliable conclusions, and watch for leaks.

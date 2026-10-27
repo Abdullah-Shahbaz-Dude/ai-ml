@@ -1,0 +1,132 @@
+---
+title: "2.3 DBSCAN"
+description: "Find clusters of any shape as dense regions separated by sparse ones: core points, border points and noise, and how to tune epsilon and min_samples."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("DBSCAN"). Written in our own words.
+
+## Introduction
+
+Look at a night-time satellite photo of a country: cities appear as **bright, dense clusters of lights** of all shapes — long coastal strips, round towns, sprawling metropolitan areas — separated by dark countryside, with a few isolated farmhouse lights here and there.
+
+**DBSCAN** (*Density-Based Spatial Clustering of Applications with Noise*) clusters data the same way: a cluster is a **continuous region of high density**. It:
+
+- finds clusters of **any shape** (rings, moons, long strips);
+- figures out **how many clusters** there are by itself;
+- labels points in sparse areas as **noise** (outliers) instead of forcing them into a cluster.
+
+### 2.3.1 Density-Based Clusters
+
+DBSCAN uses two hyperparameters:
+
+- **ε (`eps`)** — the radius of a point's **neighbourhood**;
+- **`min_samples`** — how many points (including itself) must be within ε for a point to count as being in a **dense** area.
+
+The algorithm, in plain words:
+
+1. For each point, count how many points lie within distance ε.
+2. Points with at least `min_samples` neighbours are **core points** — they're in dense regions.
+3. Core points that are within ε of each other are **connected** into the same cluster; a long chain of core points forms one cluster, whatever its shape.
+4. Non-core points that lie within ε of a core point join that core point's cluster as **border points**.
+5. Everything else is **noise** (label −1).
+
+> 🎬 **Animation idea:** points on a plot each get a small circle of radius ε. Points whose circle holds enough neighbours turn dark (core); clusters spread like ink from core point to core point; points touched only at the edges turn lighter (border); untouched loners stay grey and are marked as noise.
+
+### 2.3.2 Core Points & Noise
+
+| Point type | Definition | In which cluster? |
+|---|---|---|
+| **core point** | has ≥ `min_samples` points within ε | its cluster |
+| **border point** | fewer neighbours, but within ε of a core point | the core point's cluster |
+| **noise point** | neither | none — labelled **−1** |
+
+Because noise points don't have to join any cluster, DBSCAN is **robust to outliers** and doubles as a simple **anomaly detector**.
+
+#### Example 1: Label the points
+
+1-D points: 1.0, 1.4, 1.8, 2.2, 6.0, 6.3, 6.6, 10.0. Use ε = 0.5 and `min_samples` = 3 (counting the point itself). Which points are core, border and noise? How many clusters?
+
+**Solution**
+
+Neighbours within 0.5 (including itself):
+
+- 1.0: {1.0, 1.4} → 2 → not core
+- 1.4: {1.0, 1.4, 1.8} → 3 → **core**
+- 1.8: {1.4, 1.8, 2.2} → 3 → **core**
+- 2.2: {1.8, 2.2} → 2 → not core, but within 0.5 of core 1.8 → **border**
+- 1.0 is within 0.5 of core 1.4 → **border**
+- 6.0: {6.0, 6.3} → 2; 6.3: {6.0, 6.3, 6.6} → 3 → **core**; 6.6: {6.3, 6.6} → 2 → **border**; 6.0 → **border**
+- 10.0: {10.0} → 1, no core nearby → **noise**
+
+Result: **2 clusters** — {1.0, 1.4, 1.8, 2.2} and {6.0, 6.3, 6.6} — and **one noise point** (10.0).
+
+### 2.3.3 Tuning ε
+
+DBSCAN's results depend heavily on **ε** and `min_samples`:
+
+| | Too small ε | Too large ε |
+|---|---|---|
+| effect | most points become noise; clusters break into fragments | separate clusters merge into one |
+
+Tips:
+
+- **Scale your features** — ε is a distance, so it only makes sense if all features have similar scales.
+- **`min_samples`**: a common rule of thumb is about 2 × the number of features, and at least 3–5; larger values make clusters "stricter" and label more noise.
+- **Choosing ε with a k-distance plot**: for every point, compute the distance to its k-th nearest neighbour (k = `min_samples`), sort these distances and plot them. The curve usually has a **knee** where distances start rising quickly — a good ε is around that knee.
+
+**Limitations:**
+
+- struggles when clusters have **very different densities** (one ε can't fit both);
+- can be slow and memory-hungry on very large datasets;
+- has **no `predict` method** for new points. To classify new data, train a classifier (e.g. k-NN) on the core points and their labels.
+
+**HDBSCAN** (`sklearn.cluster.HDBSCAN`) extends DBSCAN to handle **varying densities** and removes the need to pick ε — often a better default.
+
+#### Example 2: Diagnose the settings
+
+DBSCAN on a customer dataset labels 85% of the points as noise. What's likely wrong, and what would you change?
+
+**Solution**
+
+ε is probably **too small** (or `min_samples` too large), or the features aren't scaled, so few points have enough neighbours. Scale the features, look at a k-distance plot, and **increase ε** (or decrease `min_samples`).
+
+#### Example 3: DBSCAN or k-means?
+
+Which would you use: (a) GPS points of taxi pick-ups, forming irregularly shaped hotspots plus scattered random pick-ups; (b) 50,000 customers described by 5 standardised features, where you need exactly 4 marketing segments?
+
+**Solution**
+
+(a) **DBSCAN/HDBSCAN** — irregular shapes, unknown number of hotspots, and scattered points should be noise. (b) **k-means** — you need a fixed number of segments, the data are standardised, and k-means scales well.
+
+```python
+import numpy as np
+from sklearn.datasets import make_moons
+from sklearn.cluster import DBSCAN, KMeans
+from sklearn.neighbors import NearestNeighbors, KNeighborsClassifier
+
+X, _ = make_moons(n_samples=1000, noise=0.05, random_state=42)
+
+for eps in (0.05, 0.2):
+    db = DBSCAN(eps=eps, min_samples=5).fit(X)
+    n_clusters = len(set(db.labels_)) - (1 if -1 in db.labels_ else 0)
+    print(eps, n_clusters, np.sum(db.labels_ == -1))   # small eps: many clusters + noise; 0.2: the two moons
+
+dists, _ = NearestNeighbors(n_neighbors=5).fit(X).kneighbors(X)
+print(np.percentile(np.sort(dists[:, -1]), [50, 90, 99]).round(3))   # k-distance values; pick eps near the knee
+
+db = DBSCAN(eps=0.2, min_samples=5).fit(X)
+core = db.core_sample_indices_
+knn = KNeighborsClassifier(n_neighbors=50).fit(X[core], db.labels_[core])   # to label new points
+print(knn.predict([[-0.5, 0.0], [0.0, 0.5], [1.0, -0.1], [2.0, 0.5]]))
+```
+
+> ✅ **Check yourself:** Why is DBSCAN a natural outlier detector?
+>
+> *Answer:* Points that aren't in any dense region — not core points and not near one — are labelled **noise** (−1) rather than being forced into a cluster. Those are exactly the isolated, unusual points.
+
+> **Key takeaways**
+> - **DBSCAN** defines clusters as **dense regions**: core points (≥ `min_samples` neighbours within ε), border points, and noise.
+> - It finds **any shape**, chooses the number of clusters itself and labels outliers as −1.
+> - Results depend strongly on **ε** and `min_samples` — scale features and use a k-distance plot.
+> - It struggles with varying densities (try **HDBSCAN**) and has no `predict` (use a classifier on core points).

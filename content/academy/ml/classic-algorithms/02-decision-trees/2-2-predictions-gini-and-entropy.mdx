@@ -1,0 +1,139 @@
+---
+title: "2.2 Predictions, Gini & Entropy"
+description: "How a tree makes predictions, how Gini impurity and entropy measure how mixed a node is, and how trees estimate class probabilities."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 6 ("Making Predictions", "Estimating Class Probabilities", "Gini Impurity or Entropy?"). Written in our own words.
+
+## Introduction
+
+A tree's goal is to split the data into groups that are as **"pure"** as possible — each leaf containing (ideally) only one class. To do that, it needs a way to **measure how mixed a group is**. The two standard measures are **Gini impurity** and **entropy**.
+
+Think of sorting a bag of mixed sweets into bowls. A bowl with only red sweets is perfectly sorted (pure). A bowl with an even mix of red, green and yellow is as unsorted as it gets. Gini and entropy put a number on "how unsorted" a bowl is.
+
+### 2.2.1 How a Tree Predicts
+
+To predict for a new example:
+
+1. Start at the **root**.
+2. Answer the node's question for this example; go **left** for yes, **right** for no.
+3. Repeat until you reach a **leaf**.
+4. Predict the leaf's **majority class** (for classification) or its **average value** (for regression).
+
+The number of questions is at most the tree's depth, so prediction is **very fast** — even for huge trees, a few dozen comparisons.
+
+Geometrically, each question cuts the feature space with a line **parallel to one axis** (because it tests one feature at a time). A tree therefore divides the space into **rectangular boxes**, each with its own prediction. With petal length and width, the iris tree draws a vertical line at length 2.45 cm and a horizontal line at width 1.75 cm.
+
+> 🎬 **Animation idea:** the iris scatter plot is cut by a vertical line (first question), then the right part is cut by a horizontal line (second question); each resulting rectangle is shaded in its predicted species' colour.
+
+### 2.2.2 Gini Impurity
+
+The **Gini impurity** of a node is
+
+$$
+G = 1 - \sum_{k=1}^{K} p_k^2
+$$
+
+where $p_k$ is the fraction of the node's training examples that belong to class $k$.
+
+In plain words: **if you picked an example at random from the node and guessed its class at random according to the node's class proportions, G is the probability your guess would be wrong.**
+
+| Class proportions | Gini |
+|---|---|
+| [1.0, 0, 0] (pure) | 1 − 1 = **0** |
+| [0.5, 0.5] (2 classes, even) | 1 − 0.25 − 0.25 = **0.5** |
+| [⅓, ⅓, ⅓] (3 classes, even) | 1 − 3 × (1/9) = **0.667** |
+| [0.9, 0.1] | 1 − 0.81 − 0.01 = **0.18** |
+
+#### Example 1: Gini of a leaf
+
+A leaf contains 54 flowers: 0 setosa, 49 versicolor, 5 virginica. Compute its Gini impurity.
+
+**Solution**
+
+$$
+G = 1 - \left(\tfrac{0}{54}\right)^2 - \left(\tfrac{49}{54}\right)^2 - \left(\tfrac{5}{54}\right)^2 \approx 1 - 0 - 0.823 - 0.009 \approx 0.168
+$$
+
+Fairly pure, but not perfectly.
+
+### 2.2.3 Entropy
+
+**Entropy** comes from information theory (Math for AI → Probability, topic 5.1). It measures the **average surprise** or uncertainty in a node:
+
+$$
+H = -\sum_{k=1}^{K} p_k \log_2(p_k)
+$$
+
+(classes with $p_k = 0$ are skipped). Entropy is **0** for a pure node and **largest** when the classes are evenly mixed (1 bit for two even classes).
+
+#### Example 2: Entropy of a node
+
+Compute the entropy of a node with proportions [0.5, 0.5], and of the leaf from Example 1 ([0, 49/54, 5/54]).
+
+**Solution**
+
+[0.5, 0.5]: H = −(0.5 log₂ 0.5 + 0.5 log₂ 0.5) = **1 bit**.
+
+Leaf: H = −(0.907 log₂ 0.907 + 0.093 log₂ 0.093) ≈ −(0.907 × (−0.141) + 0.093 × (−3.43)) ≈ 0.128 + 0.319 ≈ **0.45 bits**.
+
+#### Gini or entropy?
+
+In practice they **usually give very similar trees**. Small differences:
+
+- **Gini** is slightly **faster** to compute (no logarithms) — it's scikit-learn's default.
+- Gini tends to isolate the **most frequent class** in its own branch; entropy tends to produce slightly **more balanced** trees.
+
+Choose with `DecisionTreeClassifier(criterion="gini")` or `criterion="entropy"`. It's rarely worth agonising over.
+
+### 2.2.4 Class Probabilities
+
+A tree can also estimate **probabilities**: find the leaf for the example, then return the **class proportions** of the training examples in that leaf.
+
+For the leaf with value [0, 49, 5]:
+
+| setosa | versicolor | virginica |
+|---|---|---|
+| 0 / 54 = 0% | 49 / 54 ≈ 90.7% | 5 / 54 ≈ 9.3% |
+
+Every example that lands in this leaf gets **the same** probabilities — even one sitting right next to a boundary. So tree probabilities are **coarse** (step-like). Ensembles of trees (Chapter 03) average many such estimates and give smoother probabilities.
+
+#### Example 3: Predict probabilities
+
+What class probabilities does the iris tree from topic 2.1 give for a flower with petal length 6 cm and petal width 2 cm?
+
+**Solution**
+
+Length 6 > 2.45 → right; width 2 > 1.75 → right. That leaf has value [0, 1, 45], so the probabilities are **[0, 1/46 ≈ 2.2%, 45/46 ≈ 97.8%]** → predicted **virginica**.
+
+```python
+import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+
+iris = load_iris()
+X, y = iris.data[:, 2:4], iris.target
+tree = DecisionTreeClassifier(max_depth=2, random_state=42).fit(X, y)
+
+print(np.round(tree.predict_proba([[5.0, 1.5], [6.0, 2.0]]), 3))   # leaf class proportions
+print(tree.predict([[5.0, 1.5], [6.0, 2.0]]))
+
+def gini(counts):
+    p = np.array(counts) / sum(counts)
+    return 1 - (p ** 2).sum()
+
+print(round(gini([0, 49, 5]), 3), round(gini([50, 50, 50]), 3))   # 0.168 0.667
+```
+
+> 💡 **Common mistake:** trusting a tree's 100% probabilities. A small leaf with 3 examples of one class says "100%", but that's based on just 3 examples — not real certainty.
+
+> ✅ **Check yourself:** Can a node's Gini impurity be higher than its parent's?
+>
+> *Answer:* Yes, a single child can be more mixed than its parent. But the tree chooses splits so that the **weighted average** impurity of the children is as low as possible — usually lower than the parent's.
+
+> **Key takeaways**
+> - Prediction: follow the yes/no questions to a leaf; predict its majority class (or average value).
+> - Each split is **axis-parallel**, so a tree divides the space into rectangles.
+> - **Gini** = chance of a wrong random guess; **entropy** = average surprise; both are 0 for pure nodes and give similar trees.
+> - Probabilities are the **class proportions in the leaf** — coarse, step-like estimates.

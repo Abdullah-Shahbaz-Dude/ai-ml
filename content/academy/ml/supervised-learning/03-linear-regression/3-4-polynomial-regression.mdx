@@ -1,0 +1,131 @@
+---
+title: "3.4 Polynomial Regression"
+description: "Fit curves with a linear model by adding powers of the features, and see how quickly too many powers lead to overfitting."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Polynomial Regression"). Written in our own words.
+
+## Introduction
+
+Not every relationship is a straight line:
+
+- a car's fuel use rises sharply at high speeds;
+- crop yield rises with fertiliser up to a point, then falls;
+- the height of a thrown ball follows an arch.
+
+Surprisingly, you can still use **linear regression** to fit these curves. The trick: **create new features** that are powers of the originals (x², x³…), then fit an ordinary linear model on them. This is called **polynomial regression**.
+
+### 3.4.1 Adding Polynomial Features
+
+Suppose the data follow a curve like $y = 0.5x^2 + x + 2$ (plus noise). A straight line can't follow it. But if we add a new feature $x^2$, the model becomes
+
+$$
+\hat{y} = \theta_0 + \theta_1 x + \theta_2 x^2
+$$
+
+This is **still a linear model** — "linear" refers to the **parameters** θ, which appear as a simple weighted sum. The **features** can be anything we like, including squares. So all the training methods from this chapter still work.
+
+The curve's shape depends on the **degree** (the highest power):
+
+| Degree | Model | Shape |
+|---|---|---|
+| 1 | θ₀ + θ₁x | straight line |
+| 2 | θ₀ + θ₁x + θ₂x² | one bend (parabola) |
+| 3 | … + θ₃x³ | up to two bends |
+| d | … + θ_d x^d | up to d − 1 bends |
+
+#### Several features
+
+With more than one feature, polynomial features also include **interaction terms** — products of features. For features *a* and *b* with degree 2, `PolynomialFeatures` creates:
+
+$$
+1,\; a,\; b,\; a^2,\; ab,\; b^2
+$$
+
+The $ab$ term lets the model learn that the effect of one feature depends on the other (e.g. "area matters more in expensive locations").
+
+> 🎬 **Animation idea:** noisy points along an arch; a straight line fails to follow them. A "+ x²" button adds a squared feature and the line bends into a parabola that hugs the points.
+
+#### Example 1: Expand the features
+
+Expand x = 3 into degree-3 polynomial features (without the bias column). Then expand the two features a = 2, b = 5 to degree 2.
+
+**Solution**
+
+x = 3 → [x, x², x³] = **[3, 9, 27]**.
+a = 2, b = 5 → [a, b, a², ab, b²] = **[2, 5, 4, 10, 25]**.
+
+#### Example 2: Predict with a polynomial model
+
+A fitted model is $\hat{y} = 2 + 1.0x + 0.5x^2$. Predict for x = −2, 0 and 2.
+
+**Solution**
+
+x = −2: 2 − 2 + 0.5(4) = **2**. x = 0: **2**. x = 2: 2 + 2 + 0.5(4) = **6**.
+
+A straight line could never produce the same prediction at x = −2 and x = 0 but a different one at x = 2 — the squared term creates the bend.
+
+### 3.4.2 Risk of Overfitting
+
+More features mean more flexibility — and the number of polynomial features **explodes** as the degree and the number of original features grow. With $n$ features and degree $d$ there are
+
+$$
+\frac{(n + d)!}{d!\,n!}
+$$
+
+features (including the bias). For 10 features at degree 3: 286; at degree 5: 3,003. With few examples, that's an invitation to **overfit**.
+
+A high-degree polynomial can pass through every training point by wiggling wildly between them:
+
+| Degree | Training error | Error on new data | Diagnosis |
+|---|---|---|---|
+| 1 | high | high | underfitting |
+| 2 | low | low | good fit |
+| 30 | **almost 0** | **very high** | overfitting |
+
+How to choose the degree:
+
+- use **cross-validation** to compare degrees (topic 3.2 of Foundations);
+- look at **learning curves** (next topic);
+- add **regularization** (Chapter 04) so you can use a higher degree safely.
+
+```python
+import numpy as np
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import cross_val_score
+
+rng = np.random.default_rng(42)
+X = 6 * rng.random((100, 1)) - 3
+y = 0.5 * X.ravel() ** 2 + X.ravel() + 2 + rng.normal(0, 1, 100)
+
+for degree in (1, 2, 10, 30):
+    model = make_pipeline(PolynomialFeatures(degree, include_bias=False),
+                          StandardScaler(), LinearRegression())
+    rmse = -cross_val_score(model, X, y, cv=5, scoring="neg_root_mean_squared_error").mean()
+    print(degree, round(rmse, 2))        # degree 2 wins; 30 is much worse on held-out folds
+
+best = make_pipeline(PolynomialFeatures(2, include_bias=False), LinearRegression()).fit(X, y)
+print(best[-1].intercept_, best[-1].coef_)   # close to 2, [1, 0.5]
+```
+
+> 💡 **Scale after expanding.** x³ or x¹⁰ can be enormous compared with x. Put `StandardScaler` after `PolynomialFeatures` in the pipeline, especially when training with gradient descent.
+
+#### Example 3: Count the features
+
+How many polynomial features (including the bias) are created from 3 original features at degree 2?
+
+**Solution**
+
+$\frac{(3 + 2)!}{2!\,3!} = \frac{120}{2 \times 6} = 10$: the bias 1; a, b, c; a², b², c²; ab, ac, bc.
+
+> ✅ **Check yourself:** Why is polynomial regression still called *linear* regression?
+>
+> *Answer:* Because the prediction is still a **weighted sum of features** with the parameters θ — linear in θ. Only the features are non-linear transformations of the original inputs.
+
+> **Key takeaways**
+> - **Polynomial regression** adds powers (and products) of features, then fits an ordinary linear model.
+> - Higher degrees allow more bends — and quickly lead to **overfitting** and a feature explosion.
+> - Choose the degree with cross-validation or learning curves, scale the expanded features, and use regularization.

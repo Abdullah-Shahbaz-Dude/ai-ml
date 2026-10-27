@@ -1,0 +1,143 @@
+---
+title: "3.1 MLOps Fundamentals"
+description: "Why ML systems are harder to run than ordinary software, the ML lifecycle, versioning data and models, and automating it all with CI/CD for ML."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Launch, Monitor, and Maintain Your System") and Ch. 19 ("Training and Deploying TensorFlow Models at Scale"). Written in our own words.
+
+## Introduction
+
+A famous Google paper pointed out that in real ML systems, the **ML code is only a small box** in the middle of a big diagram. Around it sit data collection, data validation, feature pipelines, configuration, serving infrastructure, monitoring and more — and those are where most of the work and most of the problems are.
+
+**MLOps** (machine learning operations) is the set of practices for **building, deploying and maintaining ML systems reliably**, borrowing ideas from DevOps (how software teams ship code safely and often) and adapting them to ML.
+
+Why is ML harder than ordinary software?
+
+| Ordinary software | ML system |
+|---|---|
+| behaviour defined by **code** | behaviour defined by **code + data + training** |
+| tests check fixed logic | outputs are statistical; "correct" is fuzzy |
+| doesn't change unless you change it | degrades silently as the world changes (**drift**) |
+| version the code | version **code, data, features, models and parameters** |
+
+### 3.1.1 The ML Lifecycle
+
+An ML system goes through a cycle that never really ends:
+
+```
+  ┌─► 1. define problem & metric
+  │   2. collect & validate data
+  │   3. prepare data / build features
+  │   4. train & tune models (experiments)
+  │   5. evaluate & approve
+  │   6. deploy / serve
+  │   7. monitor (data, predictions, performance)
+  └── 8. retrain when needed ◄─────────────┘
+```
+
+Google describes three **MLOps maturity levels**:
+
+| Level | What it looks like | Typical problems |
+|---|---|---|
+| **0 — manual** | notebooks; a data scientist hands a model file to engineers; rare, manual retraining | slow releases; training/serving mismatch; no monitoring |
+| **1 — automated training pipeline** | the training process is a reproducible **pipeline** that runs automatically (e.g. on new data or a schedule) — **continuous training (CT)** | pipeline code itself still deployed by hand |
+| **2 — CI/CD for pipelines** | changes to the pipeline code are tested and deployed automatically, too | — (most mature, most investment) |
+
+Most teams start at level 0 and move up as the number of models and the cost of mistakes grow.
+
+> 🎬 **Animation idea:** the lifecycle drawn as a circular track; a model token moves around it, and at the "monitor" station a drift alarm sends it back to "collect data" and "train" automatically — showing why ML is a loop, not a straight line.
+
+### 3.1.2 Versioning Data & Models
+
+To **reproduce** a model — or debug it, or roll it back — you need to know exactly **what produced it**:
+
+- the **code** version (Git commit);
+- the **data** version (which snapshot of which tables);
+- the **features / preprocessing** pipeline;
+- **hyperparameters** and random seeds;
+- the **environment** (library versions, hardware);
+- the resulting **metrics** and the **model file** itself.
+
+Tools:
+
+- **Git** for code;
+- **DVC** (Data Version Control) or **lakeFS** to version large data files alongside the code;
+- **MLflow**, **Weights & Biases**, **Neptune** for **experiment tracking** — logging parameters, metrics and artefacts of every run;
+- a **model registry** (e.g. MLflow Model Registry) to store approved model versions with stages like *staging* and *production*;
+- **containers** (Docker) to freeze the environment.
+
+#### Example 1: Can you reproduce it?
+
+A model in production starts making strange predictions. The team knows the code commit but not which data snapshot or hyperparameters were used. What's the problem, and what should they have recorded?
+
+**Solution**
+
+They **can't reproduce** the model, so they can't tell whether the issue comes from the data, the parameters or the code, and can't reliably roll back. Every training run should log the **data version, hyperparameters, seeds, environment, metrics and model artefact** (e.g. in MLflow), linked to the code commit.
+
+### 3.1.3 CI/CD for ML
+
+**CI (continuous integration)** and **CD (continuous delivery/deployment)** automate testing and releasing. For ML, the tests go beyond normal unit tests:
+
+| Test | Checks |
+|---|---|
+| **data validation** | schema, ranges, missing values, distribution changes in new data (e.g. Great Expectations, TFX Data Validation) |
+| **feature tests** | feature code gives the same values in training and serving (avoid **training–serving skew**) |
+| **model quality gates** | the new model beats the current one on a fixed evaluation set, and on important **subgroups** |
+| **behavioural tests** | e.g. invariance: changing a name in a review shouldn't change its sentiment |
+| **infrastructure tests** | the model loads, latency and memory are within limits |
+
+A typical automated flow:
+
+1. new data arrive (or code changes) → the **training pipeline** runs;
+2. **validate** the data, train, evaluate;
+3. if the model passes the quality gates → register it → deploy gradually (canary/shadow — topic 3.2);
+4. **monitor** it in production (topic 3.3); alerts can trigger retraining.
+
+Orchestration tools: **Airflow**, **Kubeflow Pipelines**, **Prefect**, **Dagster**, **TFX**, and cloud platforms (Vertex AI, SageMaker, Azure ML).
+
+#### Example 2: Training–serving skew
+
+During training, "average purchase value" was computed over the **last 12 months** from a data warehouse. In the live app, an engineer re-implemented it over the **last 30 days**. What will happen?
+
+**Solution**
+
+**Training–serving skew**: the model receives feature values in production that mean something different from what it learned on, so predictions become worse — silently. Fix: compute features with **the same code** in both places (a shared library or a **feature store**, topic 3.5) and test for consistency.
+
+#### Example 3: Where are we?
+
+A team retrains a model every quarter by running a notebook by hand, then emails the model file to the backend team. Which MLOps level is this, and what's a first step up?
+
+**Solution**
+
+**Level 0** (manual). A first step: turn the notebook into a **reproducible training pipeline** that runs on a schedule with data validation and experiment tracking, and store models in a **registry** the serving system can load from.
+
+```python
+import mlflow                                        # pip install mlflow
+from sklearn.datasets import load_breast_cancer
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import cross_val_score
+
+X, y = load_breast_cancer(return_X_y=True)
+params = {"n_estimators": 200, "max_depth": 6, "random_state": 42}
+
+with mlflow.start_run(run_name="rf-baseline"):        # one tracked experiment
+    model = RandomForestClassifier(**params)
+    score = cross_val_score(model, X, y, cv=5).mean()
+    mlflow.log_params(params)                         # what produced the model
+    mlflow.log_metric("cv_accuracy", score)           # how good it is
+    mlflow.sklearn.log_model(model.fit(X, y), "model")   # the artefact itself
+    print(round(score, 3))
+```
+
+> 💡 **Common mistake:** automating everything on day one. Start with the biggest pain points — reproducible training, experiment tracking and basic monitoring — and add automation as the system grows.
+
+> ✅ **Check yourself:** Why isn't versioning the code enough for an ML system?
+>
+> *Answer:* The same code trained on different data (or with different hyperparameters or seeds) produces a different model. To reproduce or roll back a model you must also version the **data, configuration, environment and model artefact**.
+
+> **Key takeaways**
+> - **MLOps** = practices for building, deploying and maintaining ML systems reliably; ML code is a small part of the system.
+> - The ML lifecycle is a **loop**: data → train → evaluate → deploy → monitor → retrain.
+> - **Version everything** (code, data, features, parameters, environment, models) and **track experiments**.
+> - **CI/CD for ML** adds data validation, quality gates and consistency checks; maturity grows from manual (level 0) to automated pipelines (levels 1–2).

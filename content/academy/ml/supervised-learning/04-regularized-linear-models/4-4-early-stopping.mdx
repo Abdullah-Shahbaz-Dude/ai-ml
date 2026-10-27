@@ -1,0 +1,114 @@
+---
+title: "4.4 Early Stopping"
+description: "A simple and powerful regularization trick for iteratively trained models: stop training when the validation error stops improving."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Early Stopping"). Written in our own words.
+
+## Introduction
+
+Models trained step by step — with gradient descent, boosting or neural networks — get better at the training data with every step. But at some point they stop learning **general patterns** and start **memorising** the training set. If you keep going, you're actually making the model worse for new data.
+
+**Early stopping** is the obvious fix: **watch the validation error during training, and stop at the point where it was lowest.** Geoffrey Hinton famously called it a "beautiful free lunch" — it's simple, cheap and very effective.
+
+Think of baking bread: the bread gets better in the oven, but leave it too long and it burns. You don't fix that with a different recipe — you just **take it out at the right moment**.
+
+### 4.4.1 Stopping at the Best Validation Error
+
+During iterative training, track two curves after each **epoch** (one pass through the training data):
+
+```
+ error
+   │\
+   │ \  validation error
+   │  \___        ________/‾‾‾‾   ← starts rising: overfitting begins
+   │      ‾‾\____/
+   │   \               ↑ best model: stop here
+   │    \_________________________  training error (keeps falling)
+   └──────────────────────────────── epochs
+```
+
+- **Training error** keeps going down.
+- **Validation error** goes down at first, reaches a **minimum**, then starts going **up** again — that's overfitting starting.
+
+Early stopping keeps the model from the epoch with the **lowest validation error**.
+
+#### Practical details
+
+1. **Validation curves are noisy**, especially with stochastic or mini-batch gradient descent: the error wiggles up and down. Don't stop at the first rise. Instead, use **patience**: keep training for a number of extra epochs (e.g. 10), and stop only if there's been no improvement during that time.
+2. **Keep a copy of the best model.** When you finally stop, roll back to the saved best version (not the last one).
+3. The validation set must be **separate from the training set** — and still separate from the final test set.
+
+Early stopping acts as **regularization**: it limits how far the parameters can travel from their (small) starting values, which has an effect similar to L2 regularization. And it **saves time**, since you don't train for longer than needed.
+
+> 🎬 **Animation idea:** two error curves drawing themselves epoch by epoch; when the validation curve passes its lowest point, a flag is planted there. A "patience" counter ticks up on each epoch without improvement, and training halts when it hits the limit, rolling back to the flag.
+
+#### Example 1: Find the stopping point
+
+Validation errors per epoch: 9.0, 6.5, 5.1, 4.6, 4.4, 4.5, 4.7, 4.6, 4.9, 5.2. Patience is 3 epochs. At which epoch does training stop, and which epoch's model is kept?
+
+**Solution**
+
+The best error is **4.4 at epoch 5**. Epochs 6, 7, 8 don't beat it (4.5, 4.7, 4.6) → patience of 3 runs out after **epoch 8**, so training stops there. The model **from epoch 5** is restored.
+
+#### Example 2: Why not stop at the first increase?
+
+In Example 1, if you stopped at the first increase (epoch 6), would you have the same model? When could stopping at the first increase be a mistake?
+
+**Solution**
+
+Here, yes — epoch 5 would still be the best. But with noisy validation curves, the error often goes up for one epoch and then **falls lower** than before. Stopping at the first bump could miss a better model. Patience protects against this.
+
+#### Example 3: Where it's used
+
+Name three model types where early stopping is common, and one where it doesn't apply.
+
+**Solution**
+
+Common: **neural networks**, **gradient boosting** (e.g. `HistGradientBoostingRegressor`, XGBoost, LightGBM), and **linear models trained with SGD**. It doesn't apply to models trained in one shot, like `LinearRegression` with the Normal Equation, or a k-NN model.
+
+```python
+import numpy as np
+from copy import deepcopy
+from sklearn.linear_model import SGDRegressor
+from sklearn.metrics import mean_squared_error
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.model_selection import train_test_split
+
+rng = np.random.default_rng(42)
+X = 6 * rng.random((200, 1)) - 3
+y = 0.5 * X.ravel() ** 2 + X.ravel() + 2 + rng.normal(0, 1, 200)
+X_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.3, random_state=42)
+
+prep = make_pipeline(PolynomialFeatures(90, include_bias=False), StandardScaler())
+X_train_p, X_val_p = prep.fit_transform(X_train), prep.transform(X_val)
+
+sgd = SGDRegressor(penalty=None, eta0=0.002, random_state=42)
+best_err, best_model, patience, waited = float("inf"), None, 50, 0
+for epoch in range(1000):
+    sgd.partial_fit(X_train_p, y_train)                     # one more epoch of training
+    err = mean_squared_error(y_val, sgd.predict(X_val_p))
+    if err < best_err:
+        best_err, best_model, waited = err, deepcopy(sgd), 0  # save the best model so far
+    else:
+        waited += 1
+        if waited >= patience:
+            break                                           # no improvement for `patience` epochs
+print(epoch, best_err)
+```
+
+Many libraries build this in. For example, `SGDRegressor(early_stopping=True, validation_fraction=0.1, n_iter_no_change=5)` and `HistGradientBoostingRegressor(early_stopping=True)` hold out validation data and stop automatically; Keras offers an `EarlyStopping` callback with `restore_best_weights=True`.
+
+> 💡 **Common mistake:** using the **test set** to decide when to stop. That turns the test set into a validation set, and its score is no longer an honest estimate.
+
+> ✅ **Check yourself:** Why is early stopping considered a form of regularization?
+>
+> *Answer:* It limits how much the model is allowed to fit the training data. Stopping before the weights grow large or the model memorises noise has an effect similar to penalising large weights — reducing variance at the cost of a little bias.
+
+> **Key takeaways**
+> - For iteratively trained models, **stop when the validation error is lowest**.
+> - Use **patience** to ignore noisy bumps, and **restore the best model** at the end.
+> - Early stopping regularizes (similar in effect to L2) and saves training time.
+> - Built into SGD, gradient boosting and deep-learning libraries — never decide using the test set.

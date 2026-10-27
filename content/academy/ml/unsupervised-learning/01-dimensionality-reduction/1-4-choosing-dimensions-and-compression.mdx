@@ -1,0 +1,135 @@
+---
+title: "1.4 Choosing Dimensions & Compression"
+description: "Decide how many principal components to keep with the explained variance ratio, use PCA to compress and reconstruct data, and handle large datasets with incremental PCA."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 8 ("Explained Variance Ratio", "Choosing the Right Number of Dimensions", "PCA for Compression", "Randomized PCA", "Incremental PCA"). Written in our own words.
+
+## Introduction
+
+PCA can give you as many principal components as there are features. The practical question is: **how many should you keep?** Keep too few and you lose important information; keep too many and you don't gain much.
+
+This topic covers how to choose, how PCA works as a **compression** method (and how to "decompress"), and how to run PCA on datasets too large for memory.
+
+### 1.4.1 Explained Variance Ratio
+
+Each principal component's **explained variance ratio** is the **fraction of the dataset's total variance** it captures. They're listed from largest to smallest and add up to 1 (100%).
+
+Two common ways to choose the number of components d:
+
+**1. Keep enough to explain a target share of the variance** — often **95%**:
+
+```python
+from sklearn.decomposition import PCA
+pca = PCA(n_components=0.95)        # a float between 0 and 1 = "keep 95% of the variance"
+```
+
+**2. Look at the "elbow".** Plot the **cumulative** explained variance against the number of components. It usually rises quickly at first and then flattens. The bend — the **elbow** — is where adding more components stops paying off.
+
+```
+ cumulative
+ variance  1.0 ┤               ___________________
+           0.9 ┤         ____/
+               │      __/
+               │    _/          ← elbow around here
+               │   /
+               │  /
+               └──────────────────────────────── number of components
+```
+
+And for **visualisation**, of course, choose d = 2 or 3.
+
+If PCA is a **preprocessing step** before a supervised model, you can also treat d as a **hyperparameter** and tune it with cross-validation together with the model.
+
+> 🎬 **Animation idea:** a bar chart of each PC's explained variance with a cumulative line on top; a horizontal 95% line is drawn, and the bar where the cumulative line crosses it is highlighted with "keep this many".
+
+#### Example 1: How many to keep?
+
+Explained variance ratios: 0.40, 0.25, 0.15, 0.10, 0.05, 0.03, 0.02. How many components are needed to keep at least 90%? 95%?
+
+**Solution**
+
+Cumulative: 0.40, 0.65, 0.80, **0.90**, **0.95**, 0.98, 1.00.
+90% → **4** components. 95% → **5** components.
+
+### 1.4.2 PCA for Compression
+
+Reducing dimensions **compresses** the data. On MNIST, keeping 95% of the variance needs only about **150 of the 784** pixel features — under 20% of the original size, while each digit still looks recognisable.
+
+You can also go back: the **inverse transform** maps the reduced data back to the original space:
+
+$$
+\mathbf{X}_{\text{recovered}} = \mathbf{X}_{d\text{-proj}}\,\mathbf{W}_d^\top
+$$
+
+(plus the mean that PCA subtracted). The result isn't identical — the information in the dropped components is gone — but it's often close. The difference between original and recovered data is the **reconstruction error**.
+
+Uses of compression:
+
+- **speed up** training of a downstream model;
+- **reduce memory** and storage;
+- **denoising** — small components often carry noise, so compressing and reconstructing can produce **cleaner** data;
+- **anomaly detection** — examples with an unusually **high reconstruction error** don't fit the normal pattern (Chapter 03).
+
+#### Example 2: Compression ratio
+
+A dataset has 10,000 images of 4,096 pixels each. PCA keeps 200 components. Ignoring the small cost of storing the components themselves, roughly what fraction of the original size is stored?
+
+**Solution**
+
+200 / 4,096 ≈ **4.9%** — about a 20× compression. (Storing the 200 components themselves adds 200 × 4,096 numbers once, which is small next to 10,000 images.)
+
+### 1.4.3 Incremental PCA
+
+The standard PCA algorithm needs the **whole training set in memory**. Alternatives:
+
+| Variant | How | When |
+|---|---|---|
+| **Full PCA** (`svd_solver="full"`) | exact SVD | small/medium data |
+| **Randomized PCA** (`svd_solver="randomized"`) | a fast approximation that finds the first d components quickly | d much smaller than the number of features; scikit-learn chooses it automatically for large data |
+| **Incremental PCA** (`IncrementalPCA`) | processes the data in **mini-batches**, one chunk at a time | data too big for memory; or new data keep arriving (online) |
+
+With `IncrementalPCA`, you call `partial_fit` on each chunk (or pass a memory-mapped array). The results are very close to standard PCA.
+
+#### Example 3: Pick a PCA variant
+
+(a) 2 million rows × 3,000 features, which don't fit in RAM; you want 100 components. (b) 5,000 rows × 50 features. Which variant would you use for each?
+
+**Solution**
+
+(a) **Incremental PCA** (data don't fit in memory); randomized PCA would be fine if they did. (b) **Full PCA** — small enough to compute exactly and quickly.
+
+```python
+import numpy as np
+from sklearn.datasets import load_digits
+from sklearn.decomposition import PCA, IncrementalPCA
+
+X, _ = load_digits(return_X_y=True)             # 8x8 digit images -> 64 features
+
+pca = PCA(n_components=0.95).fit(X)
+print(pca.n_components_)                          # components needed for 95% of the variance
+
+X_reduced = pca.transform(X)
+X_recovered = pca.inverse_transform(X_reduced)    # decompress back to 64 pixels
+print(np.mean((X - X_recovered) ** 2).round(3))  # average reconstruction error
+
+cum = np.cumsum(PCA().fit(X).explained_variance_ratio_)
+print(np.argmax(cum >= 0.95) + 1)                 # same answer, computed from the cumulative curve
+
+inc = IncrementalPCA(n_components=20)
+for batch in np.array_split(X, 10):               # learn from 10 chunks, one at a time
+    inc.partial_fit(batch)
+print(inc.explained_variance_ratio_.sum().round(3))
+```
+
+> 💡 **Common mistake:** keeping 95% of variance by default for every task. For classification, sometimes far fewer components work just as well (or better). Tune d with cross-validation when PCA feeds a model.
+
+> ✅ **Check yourself:** Why might compressing and reconstructing an image with PCA make it look **less** noisy?
+>
+> *Answer:* Random noise is spread thinly across many small components, while the image's structure lives in the first few. Dropping the small components removes much of the noise and keeps the structure.
+
+> **Key takeaways**
+> - The **explained variance ratio** tells you how much each component captures; keep enough for ~95%, find the elbow, or tune d.
+> - PCA **compresses** data; `inverse_transform` reconstructs it with some **reconstruction error** — useful for denoising and anomaly detection.
+> - Use **randomized PCA** for speed and **incremental PCA** for data that don't fit in memory.

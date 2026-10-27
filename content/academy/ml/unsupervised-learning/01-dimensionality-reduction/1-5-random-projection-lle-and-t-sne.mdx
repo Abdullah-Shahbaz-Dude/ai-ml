@@ -1,0 +1,124 @@
+---
+title: "1.5 Random Projection, LLE & t-SNE"
+description: "Three more dimensionality-reduction tools: random projection for very high dimensions, LLE for unrolling manifolds, and t-SNE for beautiful 2-D visualisations."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 8 ("Random Projection", "LLE", "Other Dimensionality Reduction Techniques"). Written in our own words.
+
+## Introduction
+
+PCA is the workhorse, but other tools are better for particular jobs:
+
+| Tool | Best for |
+|---|---|
+| **Random projection** | extremely high-dimensional data, when speed matters most |
+| **LLE** | unrolling curved manifolds (like the Swiss roll) |
+| **t-SNE** (and UMAP) | 2-D/3-D **visualisation** of clusters |
+
+### 1.5.1 Random Projection
+
+It sounds too simple to work: project the data onto a **random** lower-dimensional space — a matrix of random numbers — instead of carefully computing principal components.
+
+Yet a mathematical result, the **Johnson–Lindenstrauss lemma**, guarantees that a random projection **roughly preserves the distances between points**, as long as the target dimension is large enough. Remarkably, the number of dimensions you need depends on the **number of examples** and the **tolerance** for distortion — **not** on the original number of features.
+
+- scikit-learn's `johnson_lindenstrauss_min_dim(n_samples, eps)` tells you the minimum dimension: for 5,000 examples with ε = 0.1 (distances preserved within about ±10%), it's about **7,300** dimensions.
+- That's only worth it when the original data have **many more** features — e.g. 20,000+ (text with huge vocabularies, image features, genomics).
+
+Two flavours:
+
+- `GaussianRandomProjection` — the random matrix is filled with Gaussian random numbers;
+- `SparseRandomProjection` — most entries are **zero**, which is much faster and uses less memory, with similar quality. Usually preferred.
+
+**Pros:** extremely fast, no training needed beyond drawing the random matrix, works on huge data.
+**Cons:** needs a fairly high target dimension; doesn't find the "best" directions, so it isn't great for visualisation.
+
+#### Example 1: Is random projection worth it?
+
+You have 10,000 documents with 500,000 word features. With ε = 0.1, the Johnson–Lindenstrauss bound says you need about 7,900 dimensions. Is random projection useful here?
+
+**Solution**
+
+Yes — going from **500,000 to ~7,900** features is a ~63× reduction, computed almost instantly, while roughly preserving distances. (For a dataset with only 1,000 features it would be pointless: the target dimension would exceed the original.)
+
+### 1.5.2 LLE
+
+**Locally Linear Embedding (LLE)** is a **manifold learning** technique. It doesn't rely on projections. Instead, it preserves **local relationships**:
+
+1. **Describe each point using its neighbours.** For each example, find its k nearest neighbours and work out weights so that the point is (approximately) a **weighted average of its neighbours**. These weights capture the local "shape" of the data.
+2. **Find low-dimensional positions that keep those relationships.** Place all points in, say, 2-D so that each point is **still** approximately the same weighted average of the **same** neighbours.
+
+The result unrolls twisted manifolds like the Swiss roll into a flat sheet, because it only cares about **local** neighbourhoods, not global straight-line distances.
+
+Limitations:
+
+- **slow** on large datasets (it scales poorly with the number of examples);
+- sensitive to the number of neighbours `n_neighbors`;
+- distances between points far apart on the manifold may be distorted.
+
+> 🎬 **Animation idea:** a Swiss roll where each point is connected by thin lines to its few nearest neighbours; the roll slowly unwinds into a flat rectangle while every little neighbourhood keeps its shape.
+
+### 1.5.3 t-SNE for Visualization
+
+**t-SNE** (*t-distributed Stochastic Neighbor Embedding*) is designed for one purpose: **visualising high-dimensional data in 2-D or 3-D**, so that **similar examples end up close together** and **dissimilar ones far apart**.
+
+Applied to MNIST, t-SNE produces a striking map with **ten clearly separated islands**, one per digit, with confusable digits (like 4 and 9) sitting near each other.
+
+How it works, roughly:
+
+1. in the original space, compute for each pair of points how "similar" they are (high for close neighbours);
+2. place the points randomly in 2-D, then move them step by step so that the 2-D similarities match the original ones.
+
+Important cautions:
+
+- **Only for visualisation.** It can't transform new data (no `transform` method), and it's slow on large datasets.
+- **Cluster sizes and distances between clusters are not meaningful.** A big, spread-out island doesn't mean a more varied class; two islands far apart aren't necessarily very different.
+- Results depend on the **perplexity** hyperparameter (roughly, how many neighbours each point "pays attention to") and the random seed — try a few values.
+- For large datasets, run **PCA first** (e.g. to 50 dimensions) to speed it up.
+
+**UMAP** (in the separate `umap-learn` package) is a popular alternative: usually faster, often preserves more global structure, and can transform new data.
+
+Other techniques worth knowing: **MDS** (preserves distances), **Isomap** (preserves distances measured along the manifold), **LDA** (Linear Discriminant Analysis — a **supervised** projection that maximises class separation; a good preprocessing step for classification).
+
+#### Example 2: Choose a tool
+
+Match each goal with a tool: (a) show a stakeholder a 2-D plot of 20,000 customer embeddings, coloured by segment; (b) cut 1,000,000 sparse text features down before training a linear model; (c) flatten a Swiss-roll-shaped dataset of 2,000 points to see its true 2-D structure.
+
+**Solution**
+
+(a) **t-SNE** (after PCA to ~50 dims) or **UMAP**. (b) **Sparse random projection**. (c) **LLE** (or Isomap).
+
+#### Example 3: Reading a t-SNE plot
+
+A t-SNE plot shows cluster A as a large, spread-out blob and cluster B as a tight dot far away from it. Can you conclude that A is more diverse than B and that they're very different?
+
+**Solution**
+
+**No.** t-SNE distorts sizes and between-cluster distances. You can trust that points **within** an island are similar and that the islands are **distinct groups**, but not their sizes or relative distances. Check such claims in the original space (e.g. compute the actual spread of each group).
+
+```python
+from sklearn.datasets import load_digits
+from sklearn.random_projection import SparseRandomProjection, johnson_lindenstrauss_min_dim
+from sklearn.manifold import TSNE, LocallyLinearEmbedding
+from sklearn.decomposition import PCA
+
+print(johnson_lindenstrauss_min_dim(n_samples=5_000, eps=0.1))   # ~7,300 dimensions needed
+
+X, y = load_digits(return_X_y=True)                              # 64 features, 1,797 images
+X_rp = SparseRandomProjection(n_components=30, random_state=42).fit_transform(X)
+X_lle = LocallyLinearEmbedding(n_components=2, n_neighbors=10, random_state=42).fit_transform(X)
+X_tsne = TSNE(n_components=2, perplexity=30, init="pca", random_state=42).fit_transform(
+    PCA(n_components=30).fit_transform(X))                        # PCA first speeds t-SNE up
+print(X_rp.shape, X_lle.shape, X_tsne.shape)
+print("Plot X_tsne coloured by y to see ten digit 'islands'.")
+```
+
+> ✅ **Check yourself:** Why can't you use t-SNE as a preprocessing step before a classifier in production?
+>
+> *Answer:* t-SNE has no way to place **new** examples into an existing map — it only embeds the data it was run on. A production model needs a transformation it can apply to every new input (like PCA or UMAP).
+
+> **Key takeaways**
+> - **Random projection** roughly preserves distances (Johnson–Lindenstrauss); very fast; useful for extremely high-dimensional data.
+> - **LLE** unrolls manifolds by preserving each point's relationship with its neighbours; slow on large data.
+> - **t-SNE** makes great 2-D cluster visualisations, but sizes and distances between clusters aren't meaningful and it can't transform new data; UMAP is a faster alternative.
+> - Pick the tool for the job: PCA for general preprocessing, random projection for speed, manifold methods for structure and visualisation.

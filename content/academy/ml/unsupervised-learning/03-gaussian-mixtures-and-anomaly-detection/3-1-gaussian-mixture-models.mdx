@@ -1,0 +1,122 @@
+---
+title: "3.1 Gaussian Mixture Models"
+description: "Model data as a mix of several bell-shaped (Gaussian) clusters, get soft cluster memberships, and see how the EM algorithm learns the clusters."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 9 ("Gaussian Mixtures"). Written in our own words. Gaussians are covered in Math for AI → Probability, Chapter 03.
+
+## Introduction
+
+Imagine the heights of all the people in a large school: children in one grade cluster around one height, teenagers around another, adults around a third. Each group forms a **bell curve**, and the overall histogram is a **mixture** of those bells.
+
+A **Gaussian mixture model (GMM)** assumes the data were generated exactly like that: from **several Gaussian (bell-shaped) clusters**, each with its own centre, shape, size and orientation. Compared with k-means, a GMM:
+
+- handles **elliptical** clusters of **different sizes and orientations**;
+- gives **soft** memberships: "this point is 80% cluster A, 20% cluster B";
+- is a **probabilistic model** of the data, so it can estimate the **density** at any point — which makes it useful for **anomaly detection** (topic 3.3) and even **generating** new data.
+
+### 3.1.1 Soft Clustering
+
+A GMM with k components has, for each cluster $j$:
+
+- a **weight** $\phi_j$ — what fraction of the data comes from that cluster (weights sum to 1);
+- a **mean** $\boldsymbol{\mu}_j$ — the cluster's centre;
+- a **covariance matrix** $\boldsymbol{\Sigma}_j$ — the cluster's **shape**: how wide it is in each direction and how it's tilted.
+
+The story the model tells about how each data point was created:
+
+1. pick a cluster at random, with probabilities given by the weights;
+2. draw a point from that cluster's Gaussian.
+
+After training, for each point the GMM computes its **responsibilities**: the probability that each cluster generated it. That's **soft clustering**. For a hard assignment, just take the most responsible cluster.
+
+> 🎬 **Animation idea:** three tilted ellipses of different sizes over a scatter plot. Points near the centre of an ellipse are drawn solid in that ellipse's colour; points between two ellipses are drawn with blended colours, showing their split membership.
+
+#### Example 1: Responsibilities
+
+A point is three times as likely under cluster A's Gaussian as under cluster B's (density 0.30 vs 0.10). The cluster weights are 0.5 each. What are the responsibilities? What if A's weight were 0.2 and B's 0.8?
+
+**Solution**
+
+Equal weights: A ∝ 0.5 × 0.30 = 0.15, B ∝ 0.5 × 0.10 = 0.05 → normalise: A = 0.15 / 0.20 = **75%**, B = **25%**.
+Weights 0.2/0.8: A ∝ 0.06, B ∝ 0.08 → A ≈ **43%**, B ≈ **57%**. Even though the point fits A better, cluster B is so much more common overall that it's slightly more likely.
+
+#### Covariance types
+
+The shape of the clusters can be constrained with `covariance_type`:
+
+| Option | Cluster shape |
+|---|---|
+| `"full"` (default) | any ellipse, any orientation, each cluster its own shape |
+| `"tied"` | all clusters share the same shape and orientation |
+| `"diag"` | ellipses aligned with the axes (no tilt) |
+| `"spherical"` | round clusters, each with its own size (closest to k-means) |
+
+Fewer free parameters (`spherical`, `diag`) → faster and less risk of overfitting, especially with many features and little data.
+
+### 3.1.2 Expectation–Maximization
+
+We don't know which cluster generated each point **or** the clusters' parameters. GMMs learn both with the **Expectation–Maximization (EM)** algorithm, which looks a lot like k-means:
+
+1. **Initialise** the clusters (often with k-means).
+2. **E-step (expectation):** for every point, compute its **responsibilities** — how likely each cluster is to have produced it, given the current parameters.
+3. **M-step (maximization):** update each cluster's weight, mean and covariance using **all** points, each **weighted by its responsibility** for that cluster.
+4. Repeat until the parameters stop changing.
+
+| | k-means | EM for GMM |
+|---|---|---|
+| assignment step | each point to **one** nearest centroid | each point **shared** among clusters by probability |
+| update step | centroid = mean of its points | weights, means and **shapes** from weighted points |
+| cluster shapes | round | any ellipse |
+
+Like k-means, EM can get stuck in a poor solution, so run it several times (`n_init`) and keep the best. With many features and few points it can also produce degenerate, extremely thin clusters — constraining the covariance type helps.
+
+Since a GMM is a full probability model, you can also **sample** new points from it (`sample`) and get the **log-density** of any point (`score_samples`).
+
+#### Example 2: An M-step update
+
+Three 1-D points 1, 2, 9 have responsibilities for cluster A of 0.9, 0.8 and 0.1. Compute cluster A's updated mean.
+
+**Solution**
+
+Weighted mean = (0.9 × 1 + 0.8 × 2 + 0.1 × 9) / (0.9 + 0.8 + 0.1) = (0.9 + 1.6 + 0.9) / 1.8 = 3.4 / 1.8 ≈ **1.89**. Point 9 barely influences A because A is hardly responsible for it.
+
+#### Example 3: GMM or k-means?
+
+Clusters in your data are long, tilted ellipses of very different sizes. Which algorithm would you choose?
+
+**Solution**
+
+A **GMM with `covariance_type="full"`** — it models elliptical, tilted clusters of different sizes. k-means assumes round, similar clusters and would slice the ellipses incorrectly.
+
+```python
+import numpy as np
+from sklearn.datasets import make_blobs
+from sklearn.mixture import GaussianMixture
+
+X1, _ = make_blobs(n_samples=1000, centers=((4, -4), (0, 0)), random_state=42)
+X1 = X1 @ np.array([[0.374, 0.95], [0.732, 0.598]])          # stretch and tilt the blobs into ellipses
+X2, _ = make_blobs(n_samples=250, centers=1, random_state=42)
+X = np.r_[X1, X2 + [6, -8]]
+
+gm = GaussianMixture(n_components=3, covariance_type="full", n_init=10, random_state=42).fit(X)
+print(gm.weights_.round(2))                    # share of data in each cluster
+print(gm.means_.round(2))
+print(gm.converged_, gm.n_iter_)
+
+print(gm.predict(X[:3]))                       # hard clustering
+print(gm.predict_proba(X[:3]).round(3))        # soft clustering (responsibilities)
+X_new, y_new = gm.sample(5)                    # generate new points from the model
+print(gm.score_samples(X[:3]).round(2))        # log-density at each point
+```
+
+> ✅ **Check yourself:** How does a GMM's E-step differ from k-means' assignment step?
+>
+> *Answer:* k-means gives each point to exactly **one** cluster. The E-step gives each point a **probability for every cluster**, so points between clusters contribute partly to each when the clusters are updated.
+
+> **Key takeaways**
+> - A **GMM** models data as a weighted mix of Gaussian clusters, each with a mean and a covariance (shape).
+> - It gives **soft** memberships (responsibilities) and handles elliptical clusters of different sizes; `covariance_type` controls shape freedom.
+> - It's trained with **EM**: E-step (compute responsibilities) and M-step (update weights, means, covariances), repeated.
+> - As a probability model, it can estimate densities and generate new samples.

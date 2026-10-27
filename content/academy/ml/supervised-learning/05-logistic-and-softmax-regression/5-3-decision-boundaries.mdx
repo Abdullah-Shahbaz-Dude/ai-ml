@@ -1,0 +1,115 @@
+---
+title: "5.3 Decision Boundaries"
+description: "Where a logistic regression switches from one class to the other, why that boundary is a straight line (or flat plane), and how regularization and features change it."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Decision Boundaries"). Written in our own words.
+
+## Introduction
+
+Every classifier divides the space of possible inputs into regions: "here I predict class A, there I predict class B". The border between the regions is the **decision boundary**.
+
+Looking at decision boundaries is one of the best ways to **understand what a classifier can and can't do**. For logistic regression, the answer is simple and important: its boundary is always **straight** — a line in 2-D, a flat plane in 3-D, a "hyperplane" in more dimensions.
+
+We'll use the classic **iris flower** dataset: 150 iris flowers of three species, with measurements of their petals and sepals.
+
+### 5.3.1 Linear Boundaries
+
+Logistic regression predicts the positive class when its probability is at least 0.5 — which happens exactly when the **linear score is zero or more**. So the boundary is where
+
+$$
+\theta_0 + \theta_1 x_1 + \theta_2 x_2 + \dots + \theta_n x_n = 0
+$$
+
+That's the equation of a **straight line** (in 2-D) or flat **hyperplane** (in more dimensions). Every point on one side gets probability above 0.5; every point on the other side, below 0.5.
+
+#### One feature
+
+With a single feature — say **petal width** — the "boundary" is just one **point** on the number line. For iris, the model predicts *virginica* when the petal width is above about **1.65 cm**. Around that point, the probability changes quickly from low to high.
+
+#### Two features
+
+With **petal width and petal length**, the boundary is a **line**. Parallel to it are lines of equal probability (e.g. the 15%, 50% and 90% lines), forming bands across the plot. Far from the boundary, the model is confident; near it, uncertain.
+
+> 🎬 **Animation idea:** a 2-D scatter of iris flowers coloured by species, with the logistic model's probability shown as a colour gradient in the background. The 50% line is drawn bold, with 10% and 90% lines as dashes; dragging a point across the boundary flips its prediction.
+
+#### Example 1: Find the boundary point
+
+A one-feature logistic model has θ₀ = −8 and θ₁ = 5 (for petal width in cm). At what petal width is the predicted probability exactly 0.5?
+
+**Solution**
+
+The boundary is where the score is zero: −8 + 5x = 0 → x = 8 / 5 = **1.6 cm**. Wider petals → predicted virginica.
+
+#### Example 2: Which side?
+
+A two-feature logistic model has score $t = -6 + 1.0x_1 + 2.0x_2$. Predict the class for the points A = (2, 1) and B = (1, 3).
+
+**Solution**
+
+A: t = −6 + 2 + 2 = −2 < 0 → **negative** (probability ≈ σ(−2) ≈ 0.12).
+B: t = −6 + 1 + 6 = 1 > 0 → **positive** (probability ≈ σ(1) ≈ 0.73).
+
+The boundary line is $x_1 + 2x_2 = 6$; B lies on the positive side.
+
+#### When straight isn't enough
+
+If the classes can't be separated by a straight line — for example one class forms a ring around the other — plain logistic regression will **underfit**. Options:
+
+- **Add non-linear features** (e.g. squares and products, as in polynomial regression, topic 3.4). The boundary is still linear in the new features, but curved in the original ones.
+- Use a model with **non-linear boundaries**: k-NN, decision trees, kernel SVMs, neural networks (Classic Algorithms tab).
+
+### 5.3.2 Regularization in Logistic Regression
+
+Regularization affects the boundary too:
+
+| C (inverse strength) | Effect on weights | Effect on the boundary |
+|---|---|---|
+| **large** (weak regularization) | larger weights | **sharper** probability transition; follows training points closely — may overfit |
+| **small** (strong regularization) | smaller weights | **softer**, more cautious probabilities; boundary less influenced by individual points — may underfit |
+
+With polynomial features, weak regularization can produce a wiggly, complicated boundary that snakes around individual training points; stronger regularization smooths it out.
+
+Penalty options in scikit-learn's `LogisticRegression`:
+
+- `penalty="l2"` (default) — Ridge-style;
+- `penalty="l1"` — Lasso-style, giving sparse weights (needs a compatible solver such as `liblinear` or `saga`);
+- `penalty="elasticnet"` — a mix (with `solver="saga"` and an `l1_ratio`).
+
+#### Example 3: Interpret the weights
+
+A model predicting "virginica or not" from standardised petal length and petal width learns weights 2.8 (length) and 3.4 (width). What does that tell you about the boundary?
+
+**Solution**
+
+Both weights are positive, so **longer and wider petals push toward virginica**. Width has a slightly larger weight, so it influences the decision a bit more. The boundary is a line sloping downward: flowers above-and-to-the-right of it (large length and width) are classified as virginica.
+
+```python
+import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.linear_model import LogisticRegression
+
+iris = load_iris()
+X = iris.data[:, 2:4]                         # petal length, petal width
+y = (iris.target == 2)                        # virginica or not
+
+for C in (0.01, 1, 100):
+    model = LogisticRegression(C=C, max_iter=1000).fit(X, y)
+    t0, (t1, t2) = model.intercept_[0], model.coef_[0]
+    width_at_len5 = -(t0 + t1 * 5.0) / t2     # boundary: t0 + t1*length + t2*width = 0
+    print(C, np.round(model.coef_, 2), round(width_at_len5, 2))
+    # larger C -> bigger weights -> sharper, more confident boundary
+```
+
+> 💡 **Common mistake:** reading a weight as "importance" without checking the feature scale, or forgetting that strong correlations between features make individual weights unstable. Standardise features, and remember that the boundary — not individual weights — is what the model really decides.
+
+> ✅ **Check yourself:** Why is a logistic regression's boundary always straight, even though the sigmoid curve is S-shaped?
+>
+> *Answer:* The prediction only depends on whether the **linear score** is above or below 0. The sigmoid only turns that score into a probability — it doesn't bend the boundary. The boundary is the set of points where a linear expression equals zero, which is a straight line or flat plane.
+
+> **Key takeaways**
+> - A **decision boundary** separates the regions where a classifier predicts different classes.
+> - Logistic regression's boundary is where the linear score is 0: a **straight line / hyperplane**.
+> - For curved boundaries, add non-linear features or switch to a non-linear model.
+> - Stronger regularization (smaller C) gives smaller weights and softer, less overfit boundaries.

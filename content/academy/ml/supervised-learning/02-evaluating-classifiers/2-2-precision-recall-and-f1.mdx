@@ -1,0 +1,141 @@
+---
+title: "2.2 Precision, Recall & F1"
+description: "Two complementary questions about a classifier — how trustworthy are its alarms, and how many cases does it catch — and the F1 score that combines them."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 3 ("Precision and Recall"). Written in our own words.
+
+## Introduction
+
+The confusion matrix holds four numbers. That's informative but hard to compare between models. **Precision** and **recall** squeeze it into two numbers, each answering a simple question about the **positive** class:
+
+- **Precision:** *When the model raises an alarm, how often is it right?*
+- **Recall:** *Of all the real cases, how many does the model catch?*
+
+Think of a fishing net:
+
+- **Recall** is how many of the fish in the lake you caught.
+- **Precision** is how much of what's in your net is actually fish (rather than boots and plastic bags).
+
+A huge net catches nearly every fish (high recall) but also lots of junk (low precision). A tiny, careful net brings up almost only fish (high precision) but misses most of them (low recall).
+
+We'll keep using the spam filter from topic 2.1:
+
+| | Predicted: ham | Predicted: spam |
+|---|---|---|
+| **Actual: ham** | TN = 830 | FP = 20 |
+| **Actual: spam** | FN = 30 | TP = 120 |
+
+### 2.2.1 Precision
+
+$$
+\text{precision} = \frac{TP}{TP + FP}
+$$
+
+In words: **of everything the model flagged as positive, what fraction really was positive?**
+
+Spam filter: precision = 120 / (120 + 20) = 120 / 140 ≈ **0.857**. When it says "spam", it's right about 86% of the time.
+
+Precision matters most when **false alarms are costly**:
+
+- a spam filter (you don't want real emails hidden);
+- recommending videos only if they're safe for kids;
+- a model that auto-blocks bank accounts.
+
+> 💡 You can get perfect precision cheaply: flag only the **one** case you're most sure about. If it's right, precision = 1/1 = 100% — while missing almost everything. That's why precision alone is never enough.
+
+### 2.2.2 Recall
+
+$$
+\text{recall} = \frac{TP}{TP + FN}
+$$
+
+In words: **of all the actual positives, what fraction did the model catch?** Also called **sensitivity** or the **true positive rate (TPR)**.
+
+Spam filter: recall = 120 / (120 + 30) = 120 / 150 = **0.80**. It catches 80% of spam; 20% slips through.
+
+Recall matters most when **missing a case is costly**:
+
+- disease screening;
+- fraud detection;
+- detecting shoplifters on camera (security staff can double-check alarms).
+
+> 💡 You can get perfect recall cheaply too: flag **everything** as positive. You'll catch every real case — and drown in false alarms.
+
+#### Example 1: Compute precision and recall
+
+A fraud model flags 200 transactions; 150 of them are really fraud. In total there were 250 fraudulent transactions. Compute precision and recall.
+
+**Solution**
+
+TP = 150, FP = 200 − 150 = 50, FN = 250 − 150 = 100.
+
+Precision = 150 / 200 = **0.75**. Recall = 150 / 250 = **0.60**.
+
+So 75% of its alerts are real fraud, but it catches only 60% of all fraud.
+
+### 2.2.3 F1 Score
+
+Often you want **one number** that rewards models that are good at **both**. The **F1 score** is the **harmonic mean** of precision and recall:
+
+$$
+F_1 = \frac{2}{\dfrac{1}{\text{precision}} + \dfrac{1}{\text{recall}}} = 2 \times \frac{\text{precision} \times \text{recall}}{\text{precision} + \text{recall}}
+$$
+
+Why a harmonic mean and not a normal average? Because it **punishes imbalance**. A model with precision 1.0 and recall 0.0 has an ordinary average of 0.5 — but an F1 of **0**. To get a high F1, **both** must be high.
+
+| Precision | Recall | Ordinary average | F1 |
+|---|---|---|---|
+| 0.90 | 0.90 | 0.90 | 0.90 |
+| 0.99 | 0.10 | 0.545 | 0.18 |
+| 0.857 | 0.80 | 0.83 | 0.83 |
+
+Spam filter: F1 = 2 × 0.857 × 0.80 / (0.857 + 0.80) ≈ **0.83**.
+
+F1 favours **balanced** classifiers. But sometimes you deliberately want imbalance (high recall for cancer screening, high precision for blocking accounts). Then report precision and recall separately — or use the **F-beta** score, which weights recall β times as much as precision (F2 favours recall, F0.5 favours precision).
+
+> 🎬 **Animation idea:** two sliders for precision and recall. A bar for their ordinary average and a bar for F1 sit side by side; pushing one slider toward 0 makes F1 collapse while the average only halves.
+
+#### Example 2: Compare two models with F1
+
+Model A: precision 0.95, recall 0.40. Model B: precision 0.75, recall 0.70. Which has the higher F1?
+
+**Solution**
+
+A: 2 × 0.95 × 0.40 / 1.35 = 0.76 / 1.35 ≈ **0.56**.
+B: 2 × 0.75 × 0.70 / 1.45 = 1.05 / 1.45 ≈ **0.72**.
+
+**B** has the higher F1 — it's more balanced. (But if false alarms were extremely costly, A could still be the better choice.)
+
+#### Example 3: Which metric?
+
+Choose whether to prioritise precision or recall: (a) an early-warning system for earthquakes; (b) a system that automatically emails customers "your payment is overdue"; (c) a first-stage cancer screening followed by more accurate tests.
+
+**Solution**
+
+(a) **Recall** — missing a real earthquake is far worse than a false alarm. (b) **Precision** — wrongly accusing customers damages trust. (c) **Recall** — the follow-up tests will weed out false positives, so the first stage should miss as few real cases as possible.
+
+```python
+from sklearn.metrics import precision_score, recall_score, f1_score, classification_report
+
+y_true = [1] * 150 + [0] * 850                       # 150 spam, 850 ham
+y_pred = [1] * 120 + [0] * 30 + [1] * 20 + [0] * 830   # TP=120, FN=30, FP=20, TN=830
+
+print(precision_score(y_true, y_pred))   # 0.857
+print(recall_score(y_true, y_pred))      # 0.8
+print(f1_score(y_true, y_pred))          # 0.828
+print(classification_report(y_true, y_pred, target_names=["ham", "spam"]))
+```
+
+`classification_report` prints precision, recall and F1 for **every** class, plus averages — a handy one-line summary.
+
+> ✅ **Check yourself:** A model has recall 1.0 and precision 0.05 on a dataset where 5% of cases are positive. What is it probably doing?
+>
+> *Answer:* Predicting **positive for everything**. It catches every real case (recall 1.0), but only 5% of its alarms are right — exactly the share of positives in the data.
+
+> **Key takeaways**
+> - **Precision** = TP / (TP + FP): how trustworthy the positive predictions are.
+> - **Recall** = TP / (TP + FN): how many real positives are caught.
+> - **F1** is their harmonic mean — high only when both are high.
+> - Choose the emphasis from the real cost of false alarms vs missed cases.

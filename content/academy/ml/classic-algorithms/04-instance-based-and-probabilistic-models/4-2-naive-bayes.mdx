@@ -1,0 +1,125 @@
+---
+title: "4.2 Naive Bayes"
+description: "A fast probabilistic classifier built on Bayes' rule and one bold simplifying assumption — and why it works so well for text."
+order: 2
+---
+
+> **Book reference:** Not a chapter of Géron Part I; added here to keep the track's coverage of probabilistic classifiers. Bayes' rule is explained in Math for AI → Probability, topic 1.3. Written in our own words.
+
+## Introduction
+
+How does a doctor diagnose? They know how common each illness is, and how often each symptom appears with each illness. Then, for a patient with a set of symptoms, they ask: **"Which illness best explains these symptoms?"**
+
+**Naive Bayes** classifiers reason exactly this way. They are:
+
+- **very fast** to train and predict — just counting and multiplying;
+- good with **little data** and with **huge numbers of features**;
+- a classic choice for **text classification** (spam filtering, topic labelling, sentiment).
+
+They rely on one bold simplification — the "naive" assumption — which is often wrong in reality, yet the classifier still works surprisingly well.
+
+### 4.2.1 Bayes' Rule for Classification
+
+**Bayes' rule** turns "how likely are these features **given** a class?" into "how likely is the class **given** these features?":
+
+$$
+P(\text{class} \mid \text{features}) = \frac{P(\text{features} \mid \text{class})\;P(\text{class})}{P(\text{features})}
+$$
+
+In plain words:
+
+- $P(\text{class})$ — the **prior**: how common the class is overall (e.g. 30% of emails are spam);
+- $P(\text{features} \mid \text{class})$ — the **likelihood**: how typical these features are for that class (e.g. how often spam contains "free");
+- $P(\text{class} \mid \text{features})$ — the **posterior**: what we want — how likely the class is for this example;
+- $P(\text{features})$ is the same for every class, so to **compare** classes we can ignore it.
+
+**Prediction:** compute prior × likelihood for each class and pick the largest.
+
+### 4.2.2 The "Naive" Assumption
+
+Computing $P(\text{features} \mid \text{class})$ for many features **together** is hard — you'd need examples of every combination. Naive Bayes simplifies by assuming the features are **independent of each other within each class**:
+
+$$
+P(x_1, x_2, \dots, x_n \mid \text{class}) = P(x_1 \mid \text{class})\times P(x_2 \mid \text{class})\times\dots\times P(x_n \mid \text{class})
+$$
+
+So the model just needs simple per-feature statistics for each class — easy to estimate even with little data.
+
+Is it true? Usually **not** — in an email, "free" and "offer" tend to appear together. That's why it's called "naive". But for **classification**, it only needs to rank the correct class highest, not get the exact probabilities right. In practice it often does that well — though its probability estimates themselves tend to be **overconfident** (too close to 0 or 1).
+
+Variants for different feature types:
+
+| Variant | Features | Typical use |
+|---|---|---|
+| `GaussianNB` | continuous, assumed bell-shaped within each class | measurements (sensor data, iris) |
+| `MultinomialNB` | **counts** (e.g. how many times each word appears) | text classification |
+| `BernoulliNB` | **binary** (word present or not) | short texts |
+| `ComplementNB` | counts; robust to imbalanced classes | text with imbalanced classes |
+
+> 🎬 **Animation idea:** an email's words light up one by one; for each word, two bars (spam vs ham) grow by that word's likelihood; at the end, the taller combined bar (with the prior) decides the label.
+
+#### Example 1: Classify an email by hand
+
+Of training emails, 30% are spam. The word "free" appears in 60% of spam and 5% of ham; "meeting" appears in 2% of spam and 20% of ham. An email contains both "free" and "meeting". Using naive Bayes (and ignoring other words), is it spam?
+
+**Solution**
+
+Spam score: P(spam) × P(free | spam) × P(meeting | spam) = 0.30 × 0.60 × 0.02 = **0.0036**.
+Ham score: 0.70 × 0.05 × 0.20 = **0.0070**.
+
+Ham's score is larger → predict **ham**. (Normalised, P(spam | email) = 0.0036 / (0.0036 + 0.0070) ≈ 34%.)
+
+### 4.2.3 Text Classification
+
+For text, each document becomes a vector of **word counts** (a "bag of words"): one feature per word in the vocabulary, counting how often it appears. `MultinomialNB` then learns, for each class, how likely each word is.
+
+**The zero-probability problem.** If a word never appeared in any spam email during training, $P(\text{word} \mid \text{spam}) = 0$, and multiplying by zero would make **any** email containing it impossible to classify as spam — no matter how spammy the rest is. The fix is **smoothing**: add a small count (α, often 1 — **Laplace smoothing**) to every word, so no probability is ever exactly zero.
+
+**Working in logs.** Multiplying hundreds of small probabilities underflows to zero on a computer, so implementations add **log-probabilities** instead.
+
+#### Example 2: Laplace smoothing
+
+In 100 spam emails' worth of word counts (total 1,000 words, vocabulary of 50 words), the word "invoice" never appeared. What is P(invoice | spam) without and with Laplace smoothing (α = 1)?
+
+**Solution**
+
+Without smoothing: 0 / 1,000 = **0** — one occurrence of "invoice" would rule out spam entirely.
+With smoothing: (0 + 1) / (1,000 + 50 × 1) = 1 / 1,050 ≈ **0.00095** — small, but not impossible.
+
+#### Example 3: When Naive Bayes struggles
+
+Why might Naive Bayes do poorly at classifying movie reviews like "not good at all" vs "good"?
+
+**Solution**
+
+With a bag of words, it sees the word "good" in both and treats words independently, so it misses that **"not"** reverses the meaning. Using word pairs (bigrams like "not good") as features, or switching to a model that captures word order (e.g. logistic regression on n-grams, or neural networks), helps.
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.model_selection import cross_val_score
+from sklearn.naive_bayes import GaussianNB, MultinomialNB
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.pipeline import make_pipeline
+
+X, y = load_iris(return_X_y=True)
+print(round(cross_val_score(GaussianNB(), X, y, cv=5).mean(), 3))      # continuous features
+
+texts = ["win free money now", "free offer just for you", "meeting moved to monday",
+         "project meeting notes attached", "claim your free prize", "lunch on monday?"]
+labels = ["spam", "spam", "ham", "ham", "spam", "ham"]
+spam_clf = make_pipeline(CountVectorizer(), MultinomialNB(alpha=1.0)).fit(texts, labels)
+print(spam_clf.predict(["free prize meeting", "notes for monday"]))
+print(spam_clf.predict_proba(["free prize meeting"]).round(2))
+```
+
+> 💡 **Use it as a baseline.** For text problems, a Naive Bayes model trains in seconds and gives a solid first score. If a much more complex model barely beats it, the extra complexity may not be worth it.
+
+> ✅ **Check yourself:** Why can Naive Bayes classify well even though its independence assumption is usually false?
+>
+> *Answer:* For classification, it only has to make the **correct class score highest**. The errors from ignoring correlations often affect all classes similarly, so the ranking stays right even when the probabilities are off.
+
+> **Key takeaways**
+> - **Naive Bayes** picks the class with the largest prior × likelihood (Bayes' rule).
+> - It assumes features are **independent within each class** — usually false, but it often classifies well anyway (probabilities tend to be overconfident).
+> - Variants: Gaussian (continuous), Multinomial (counts), Bernoulli (binary), Complement (imbalanced text).
+> - For text: bag of words + **Laplace smoothing**; compute in log-space. A great fast baseline.

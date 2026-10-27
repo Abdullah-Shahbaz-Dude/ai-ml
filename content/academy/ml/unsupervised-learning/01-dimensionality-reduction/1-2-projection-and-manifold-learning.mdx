@@ -1,0 +1,114 @@
+---
+title: "1.2 Projection & Manifold Learning"
+description: "Two main approaches to reducing dimensions: projecting data onto a flat lower-dimensional surface, or unrolling a curved surface (a manifold) — and when each works."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 8 ("Main Approaches for Dimensionality Reduction"). Written in our own words.
+
+## Introduction
+
+How do you squeeze data with many dimensions into fewer, without losing what matters? There are two main ideas:
+
+1. **Projection** — flatten the data onto a lower-dimensional **flat** surface, like casting shadows.
+2. **Manifold learning** — recognise that the data lie on a **curved** surface, and **unroll** it.
+
+Think of a sheet of paper:
+
+- lying **flat on a table** but tilted slightly in 3-D space — you can describe every point on it with just 2 coordinates by looking at it from straight above (projection);
+- **rolled up** into a spiral — looking from above squashes different layers on top of each other, so you need to **unroll** it first (manifold learning).
+
+### 1.2.1 Projection
+
+In most real datasets, examples aren't spread evenly across all dimensions. Many features are **constant** or **strongly correlated** with others. As a result, the data often lie close to a much **lower-dimensional flat subspace** — a line, a plane, or a higher-dimensional "flat" surface (a hyperplane) inside the full space.
+
+Example: 3-D data shaped like a slightly fuzzy, tilted pancake. Almost all the points lie near one plane. If we **project** every point perpendicularly onto that plane (drop each point straight onto it, like a shadow), we get a 2-D dataset that keeps nearly all the structure.
+
+```
+  3-D points near a tilted plane        →        2-D coordinates on the plane
+      ·  · ·                                       ·  · ·
+    ·  ·  ·  ·    (shadows dropped                ·  ·  ·  ·
+      ·   ·  ·     perpendicularly)                 ·   ·  ·
+```
+
+Projection is what **PCA** (next topic) does — finding the best flat surface to project onto.
+
+> 🎬 **Animation idea:** a 3-D cloud of points shaped like a tilted pancake slowly rotates until we're looking straight down on the plane; perpendicular "shadow" lines drop each point onto the plane, and the view flattens into a clean 2-D scatter.
+
+#### Example 1: Project onto a line
+
+The 2-D points (1, 1.1), (2, 1.9), (3, 3.2) lie close to the line y = x. If you project them onto that line, roughly where do they land, and how many numbers describe each point afterwards?
+
+**Solution**
+
+They land near the points (1.05, 1.05), (1.95, 1.95), (3.1, 3.1) on the line — each now described by **one** number (its position along the line). Only the small perpendicular "wobble" is lost.
+
+### 1.2.2 Manifolds
+
+Projection fails when the data lie on a **curved** surface that twists back on itself. The classic example is the **Swiss roll**: a 2-D sheet rolled into a spiral in 3-D.
+
+- Projecting the Swiss roll onto a plane (dropping the height axis) **squashes different layers of the roll on top of each other** — points that are far apart along the sheet end up mixed together.
+- What we really want is to **unroll** the sheet into a flat 2-D rectangle.
+
+A **manifold** is a shape that **locally looks flat** (like a lower-dimensional space) but can bend and twist globally. The Earth's surface is a 2-D manifold in 3-D: up close it looks flat, but overall it's a sphere.
+
+The **manifold hypothesis** says that most real-world high-dimensional data lie close to a much lower-dimensional manifold. For example, the set of images that look like handwritten digits is a tiny, curved region of all possible 784-pixel images: the "degrees of freedom" of a handwritten digit (which digit, slant, thickness, size…) are few.
+
+**Manifold learning** algorithms (like LLE, Isomap, t-SNE and UMAP — topic 1.5) try to model this curved structure and unfold it.
+
+### 1.2.3 When Each Works
+
+| | Projection (e.g. PCA) | Manifold learning (e.g. LLE, t-SNE) |
+|---|---|---|
+| assumes data lie near | a **flat** subspace | a **curved** surface |
+| speed | fast, scales to big data | often slow on large datasets |
+| can transform new data | yes, easily | not always (t-SNE can't) |
+| good for | preprocessing, compression, speed | revealing structure, visualisation |
+
+Two caveats about the manifold hypothesis:
+
+- It often comes with a second assumption: that the task (e.g. classification) becomes **simpler** in the unrolled space. That's **not always true**. Sometimes the decision boundary is simple in the original space and complicated after unrolling.
+- So **dimensionality reduction doesn't always improve accuracy** — test it with cross-validation.
+
+#### Example 2: Choose an approach
+
+(a) You want to speed up a classifier on 10,000 numeric features from sensors, many highly correlated. (b) You want a 2-D picture showing how 5,000 handwritten digits group by shape. Which approach fits each?
+
+**Solution**
+
+(a) **Projection (PCA)** — fast, removes redundancy from correlated features, and can transform new data at prediction time. (b) **Manifold learning (e.g. t-SNE or UMAP)** — designed to reveal curved structure and clusters in a 2-D visualisation.
+
+#### Example 3: Where projection fails
+
+Points lie on a circle of radius 1 in 2-D. Can a projection onto a single line represent them faithfully? What one number would?
+
+**Solution**
+
+No — projecting onto a line maps opposite points of the circle onto the same position (e.g. (0, 1) and (0, −1) both land on 0 when projecting onto the x-axis). But the **angle** around the circle is a single number that describes every point uniquely — the circle is a **1-D manifold**.
+
+```python
+from sklearn.datasets import make_swiss_roll
+from sklearn.decomposition import PCA
+from sklearn.manifold import LocallyLinearEmbedding
+
+X, t = make_swiss_roll(n_samples=1000, noise=0.1, random_state=42)   # t = position along the roll
+
+X_pca = PCA(n_components=2).fit_transform(X)             # flat projection: layers get squashed together
+X_lle = LocallyLinearEmbedding(n_components=2, n_neighbors=10,
+                               random_state=42).fit_transform(X)   # unrolls the sheet
+
+import numpy as np
+for name, Z in (("PCA", X_pca), ("LLE", X_lle)):        # how well does each 2-D result track position along the roll?
+    print(name, [abs(np.corrcoef(Z[:, i], t)[0, 1]).round(2) for i in range(2)])
+print("Plot X_pca and X_lle coloured by t: PCA overlaps the layers, LLE spreads them out.")
+```
+
+> ✅ **Check yourself:** Why is the Earth's surface a good example of a manifold?
+>
+> *Answer:* Locally, it looks like a flat 2-D plane — you can use a flat map of your town. Globally, it curves into a sphere in 3-D. A manifold is exactly this: locally low-dimensional and flat, globally curved.
+
+> **Key takeaways**
+> - **Projection** flattens data onto the best lower-dimensional flat subspace — works when data lie near such a subspace.
+> - Many datasets lie on a curved **manifold** (like a Swiss roll); projection then squashes layers together, so **manifold learning** unrolls it instead.
+> - The **manifold hypothesis**: real high-dimensional data usually lie near a low-dimensional manifold.
+> - Reduction doesn't always make the task easier — validate it.

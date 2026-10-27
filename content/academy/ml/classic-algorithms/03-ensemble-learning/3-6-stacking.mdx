@@ -1,0 +1,133 @@
+---
+title: "3.6 Stacking"
+description: "Instead of a simple vote, train a model (a blender) to learn the best way to combine the predictions of several other models."
+order: 6
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 7 ("Stacking"). Written in our own words.
+
+## Introduction
+
+A voting classifier combines models with a fixed rule: majority vote or average. But maybe one model is very good for certain kinds of examples and another for others. Maybe one is always slightly too optimistic. A fixed vote can't learn any of that.
+
+**Stacking** (short for *stacked generalisation*) asks: **why not train a model to learn how to combine them?**
+
+Picture a manager with a team of advisors — an economist, an engineer and a lawyer. Over time, the manager learns *whose advice to trust for which kind of question*. The advisors are the **base models**; the manager is the **blender** (also called the **meta-learner**).
+
+### 3.6.1 Blenders
+
+Stacking works in two layers:
+
+**Layer 1 — base models.** Train several different models (e.g. a random forest, an SVM, a k-NN, a logistic regression) on the training data.
+
+**Layer 2 — the blender.** Train another model whose **inputs are the base models' predictions** and whose target is the true label. It learns the best way to combine them.
+
+The crucial detail: the blender must be trained on **"clean" predictions** — predictions the base models made on data they **did not** see during training. Otherwise the base models' predictions on their own training data would look unrealistically perfect, and the blender would learn to trust them too much.
+
+Two ways to get clean predictions:
+
+1. **Hold-out set:** split the training data; train base models on part 1, predict on part 2, train the blender on those part-2 predictions. Simple, but wastes data.
+2. **Cross-validation (what scikit-learn does):** use `cross_val_predict` to get out-of-fold predictions for **every** training example, train the blender on them, then **retrain** each base model on all the training data for later use.
+
+```
+            training data
+                 │
+   ┌─────────────┼──────────────┐
+ random forest   SVM          k-NN          ← layer 1 (base models)
+   │             │              │
+   └──── out-of-fold predictions ┘
+                 │
+            blender (e.g. logistic regression)   ← layer 2
+                 │
+          final prediction
+```
+
+You can even build **several layers** (a blender of blenders), though gains get smaller and complexity grows.
+
+> 🎬 **Animation idea:** three base models each output a probability for a new example; the probabilities flow as inputs into a small "manager" model that weighs them (e.g. trusting the forest more for this kind of example) and outputs the final answer.
+
+#### Example 1: Build the blender's training data
+
+Three base models give out-of-fold probabilities of "spam" for four training emails:
+
+| email | forest | SVM | k-NN | true label |
+|---|---|---|---|---|
+| 1 | 0.9 | 0.8 | 0.6 | spam |
+| 2 | 0.2 | 0.4 | 0.7 | ham |
+| 3 | 0.7 | 0.3 | 0.4 | spam |
+| 4 | 0.1 | 0.2 | 0.3 | ham |
+
+What are the blender's features and labels?
+
+**Solution**
+
+Each row's **features** are the three probabilities, e.g. email 1 → [0.9, 0.8, 0.6]; the **label** is the true class (spam/ham). The blender learns, for example, that the forest's probability is the most reliable signal (it's right on email 3 where the SVM and k-NN were not).
+
+### 3.6.2 When Stacking Helps
+
+Stacking tends to help when:
+
+- the base models are **strong but different** (e.g. a tree ensemble, a kernel SVM and a neural network) — their errors are less correlated;
+- you have **enough data** to train the blender reliably;
+- you need the **last bit of accuracy** (competitions, high-value predictions).
+
+It's less worth it when:
+
+- one model already dominates and the others are much weaker;
+- **simplicity, speed or explainability** matter — a stack of five models is slower and harder to maintain and explain;
+- the dataset is small (the blender may overfit).
+
+Good practice:
+
+- use a **simple blender** (logistic regression or ridge regression) — it's hard to overfit and easy to interpret (its weights show how much it trusts each base model);
+- give the blender **probabilities**, not hard labels, when possible;
+- compare the stack against the **best single model** and a plain **voting** ensemble with cross-validation — keep it only if it clearly wins.
+
+#### Example 2: Is stacking worth it?
+
+Cross-validated accuracy: best single model 0.912, soft voting 0.918, stacking 0.920. Stacking needs 4 models in production instead of 1. What would you decide?
+
+**Solution**
+
+The gain over voting (0.002) and even over the single model (0.008) is small. Unless that extra accuracy is very valuable, the **single model** (or voting) is probably the better engineering choice — simpler, faster and easier to maintain.
+
+#### Example 3: Spot the leak
+
+Someone trains base models on the full training set, then trains the blender on those models' predictions **on the same training set**. What's wrong?
+
+**Solution**
+
+The base models have already seen those examples, so their predictions are **overconfident** (especially for flexible models like deep trees, which may be perfect on training data). The blender learns to trust them too much and performs worse on new data. Use **out-of-fold** predictions instead.
+
+```python
+from sklearn.datasets import make_moons
+from sklearn.model_selection import cross_val_score
+from sklearn.ensemble import StackingClassifier, RandomForestClassifier, VotingClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.svm import SVC
+
+X, y = make_moons(n_samples=1000, noise=0.30, random_state=42)
+base = [("rf", RandomForestClassifier(random_state=42)),
+        ("svc", SVC(probability=True, random_state=42)),
+        ("knn", KNeighborsClassifier(n_neighbors=15))]
+
+stack = StackingClassifier(estimators=base, final_estimator=LogisticRegression(), cv=5)   # out-of-fold internally
+vote = VotingClassifier(estimators=base, voting="soft")
+
+for name, model in [("stacking", stack), ("soft voting", vote)] + base:
+    print(name, round(cross_val_score(model, X, y, cv=5).mean(), 3))
+
+stack.fit(X, y)
+print(stack.final_estimator_.coef_)   # how much the blender trusts each base model
+```
+
+> ✅ **Check yourself:** Why is a simple model like logistic regression a good default blender?
+>
+> *Answer:* The blender has only a few inputs (one per base model) and limited training data. A simple model is unlikely to overfit those predictions, and its weights clearly show how much each base model contributes.
+
+> **Key takeaways**
+> - **Stacking** trains a **blender** to combine base models' predictions, instead of a fixed vote.
+> - Train the blender on **out-of-fold** predictions (`StackingClassifier`/`StackingRegressor` do this with cross-validation).
+> - Use diverse, strong base models and a simple blender; it helps most when every bit of accuracy counts.
+> - Always compare with the best single model and voting — keep the stack only if the gain is worth the complexity.

@@ -1,0 +1,135 @@
+---
+title: "2.1 Training & Visualizing a Tree"
+description: "Build a decision tree classifier on the iris dataset, draw it, and learn to read every number in a tree diagram."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 6 ("Training and Visualizing a Decision Tree"). Written in our own words.
+
+## Introduction
+
+Think of the game **"20 Questions"**: one person thinks of an animal, and the other asks yes/no questions — *"Does it live in water?"*, *"Is it bigger than a cat?"* — narrowing down the answer with each question.
+
+A **decision tree** is a model that plays this game with data. It learns a sequence of yes/no questions about the features — *"Is the petal length ≤ 2.45 cm?"* — that leads to a prediction.
+
+Decision trees are:
+
+- **easy to understand** — you can draw the model and follow it with your finger;
+- **versatile** — they handle classification, regression and multi-output tasks;
+- **low-maintenance** — no feature scaling needed;
+- the building block of **random forests** and **gradient boosting**, some of the most powerful algorithms for tabular data (Chapter 03).
+
+### 2.1.1 Building a Tree
+
+We'll train a tree on the **iris** dataset (150 flowers, three species: setosa, versicolor, virginica), using only **petal length** and **petal width**:
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier
+
+iris = load_iris(as_frame=True)
+X_iris = iris.data[["petal length (cm)", "petal width (cm)"]].values
+y_iris = iris.target
+
+tree_clf = DecisionTreeClassifier(max_depth=2, random_state=42)
+tree_clf.fit(X_iris, y_iris)
+```
+
+`max_depth=2` limits the tree to **two levels of questions**, so it stays small enough to read. (Without limits, a tree keeps asking questions until it fits the training data perfectly — usually overfitting, see topic 2.4.)
+
+Notice what we **didn't** do: no scaling, no centring. Trees ask "is this feature above or below a threshold?", which isn't affected by the feature's scale.
+
+### 2.1.2 Reading the Diagram
+
+scikit-learn can draw the trained tree:
+
+```python
+import matplotlib.pyplot as plt
+from sklearn.tree import plot_tree, export_text
+
+plt.figure(figsize=(8, 5))
+plot_tree(tree_clf, feature_names=["petal length", "petal width"],
+          class_names=iris.target_names, filled=True, rounded=True)
+plt.show()
+print(export_text(tree_clf, feature_names=["petal length", "petal width"]))   # text version
+```
+
+The tree looks like this (numbers rounded):
+
+```
+                    [root]  petal length ≤ 2.45 ?
+                    samples = 150, value = [50, 50, 50], gini = 0.667
+                     /                                   \
+                  yes                                     no
+                  /                                        \
+   [leaf] setosa                              petal width ≤ 1.75 ?
+   samples = 50, value = [50, 0, 0]           samples = 100, value = [0, 50, 50], gini = 0.5
+   gini = 0.0                                  /                          \
+                                            yes                            no
+                                            /                                \
+                            [leaf] versicolor                    [leaf] virginica
+                            samples = 54                         samples = 46
+                            value = [0, 49, 5]                   value = [0, 1, 45]
+                            gini = 0.168                         gini = 0.043
+```
+
+Every box is a **node**. What the numbers mean:
+
+| Field | Meaning |
+|---|---|
+| the question (e.g. *petal length ≤ 2.45*) | the test this node applies; "yes" goes left, "no" goes right |
+| **samples** | how many training examples reach this node |
+| **value** | how many of those belong to each class (setosa, versicolor, virginica) |
+| **gini** | the node's **impurity**: 0 = all one class ("pure"); higher = more mixed (topic 2.2) |
+| **class** | the majority class — the prediction if a new example ends here |
+
+Vocabulary:
+
+- **root node** — the top node (depth 0);
+- **internal (split) nodes** — nodes that ask a question;
+- **leaf nodes** — nodes with no children; they give the final prediction;
+- **depth** — how many questions down from the root.
+
+> 🎬 **Animation idea:** a new flower drops into the root of the tree and slides left or right at each question, its petal measurements shown alongside; it lands in a leaf, which lights up with the predicted species.
+
+#### Example 1: Read the root node
+
+At the root, value = [50, 50, 50]. What does that mean, and why does the left child have gini = 0?
+
+**Solution**
+
+All 150 training flowers start at the root: **50 of each species**. The question "petal length ≤ 2.45" sends exactly the 50 setosa flowers left — so the left node contains **only one class**, which is perfectly "pure": gini = **0**.
+
+#### Example 2: Follow a path
+
+Using the tree above, predict the species of a flower with petal length 5.0 cm and petal width 1.5 cm.
+
+**Solution**
+
+Root: is 5.0 ≤ 2.45? **No** → go right. Next: is 1.5 ≤ 1.75? **Yes** → go left. That leaf predicts **versicolor**.
+
+#### Example 3: How sure is a leaf?
+
+The bottom-left leaf has value = [0, 49, 5]. What fraction of its training flowers were versicolor? What does that suggest about predictions landing there?
+
+**Solution**
+
+49 / 54 ≈ **91%** versicolor (and 5 / 54 ≈ 9% virginica). Predictions in this leaf are usually right, but about 1 in 11 training flowers there was actually virginica — the region is a bit mixed.
+
+#### Why trees are called "white box" models
+
+You can explain any prediction by reading the path: *"We predicted versicolor because petal length > 2.45 cm and petal width ≤ 1.75 cm."* That's very valuable in medicine, finance and law, where decisions must be justified.
+
+By contrast, random forests and neural networks are often called **black boxes**: they may be more accurate, but it's much harder to explain why they made a particular decision.
+
+> 💡 **Common mistake:** forgetting that a tree's questions come from the **training data**. Thresholds like 2.45 and 1.75 are learned values, and they can change noticeably with slightly different data (see topic 2.5).
+
+> ✅ **Check yourself:** Why don't decision trees need feature scaling?
+>
+> *Answer:* Each question only compares **one feature with a threshold** ("is x ≤ 2.45?"). Multiplying a feature by 1,000 would simply multiply the threshold by 1,000 too — the tree's decisions stay the same.
+
+> **Key takeaways**
+> - A decision tree predicts by asking a sequence of **yes/no questions** about features.
+> - Nodes show the **question**, **samples**, **value** (class counts), **gini** impurity and **class**; leaves give predictions.
+> - Trees need **no feature scaling** and are easy to visualise and explain ("white box").
+> - Limit growth (e.g. `max_depth`) to keep them readable and avoid overfitting.

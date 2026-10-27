@@ -1,0 +1,141 @@
+---
+title: "2.5 Regression Trees & Instability"
+description: "Use trees to predict numbers, see why their axis-parallel splits struggle with rotated data, and understand their high variance."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 6 ("Regression", "Sensitivity to Axis Orientation", "Decision Trees Have a High Variance"). Written in our own words.
+
+## Introduction
+
+Decision trees aren't only for categories — they can predict **numbers** too. And now that we know how trees work, it's time for an honest look at their **limitations**:
+
+- they can only make cuts **parallel to the axes**, which is awkward for rotated or diagonal patterns;
+- they're **unstable**: small changes in the data can produce a very different tree.
+
+These weaknesses are exactly what **ensembles** (next chapter) fix — so understanding them explains why random forests and gradient boosting are so popular.
+
+### 2.5.1 Trees for Regression
+
+A **regression tree** looks just like a classification tree, but each leaf predicts a **number**: the **average target value** of the training examples in that leaf.
+
+```python
+import numpy as np
+from sklearn.tree import DecisionTreeRegressor
+
+rng = np.random.default_rng(42)
+X = rng.random((200, 1)) - 0.5
+y = X.ravel() ** 2 + 0.025 * rng.normal(size=200)      # a noisy U-shaped curve
+
+tree_reg = DecisionTreeRegressor(max_depth=2, random_state=42).fit(X, y)
+print(tree_reg.predict([[0.2], [-0.45]]))
+```
+
+Differences from classification trees:
+
+| | Classification tree | Regression tree |
+|---|---|---|
+| leaf predicts | majority class | **average** target value |
+| split quality | Gini / entropy | **MSE** (variance) of the children |
+| prediction shape | regions of classes | a **staircase** of constant values |
+
+CART for regression chooses each split to minimise the **weighted MSE** of the two children:
+
+$$
+J(k, t_k) = \frac{m_{\text{left}}}{m}\,\text{MSE}_{\text{left}} + \frac{m_{\text{right}}}{m}\,\text{MSE}_{\text{right}}
+$$
+
+where each child's MSE is how far its examples are from that child's average.
+
+Because each leaf predicts a constant, the prediction curve is a **staircase**: flat steps with jumps between them. Deeper trees have more, smaller steps. Without regularization (e.g. `min_samples_leaf`), a regression tree will create tiny steps that chase every noisy point — overfitting, just like in classification.
+
+> 🎬 **Animation idea:** noisy points along a U-shaped curve; the regression tree's prediction appears as a staircase. A depth slider adds more and more steps until, unrestricted, the staircase zig-zags through every point.
+
+#### Example 1: Predict with a regression tree
+
+A leaf contains the training targets 3.0, 3.4, 2.8 and 3.2. What does it predict? What's its MSE?
+
+**Solution**
+
+Prediction = average = (3.0 + 3.4 + 2.8 + 3.2) / 4 = **3.1**.
+MSE = ((−0.1)² + 0.3² + (−0.3)² + 0.1²) / 4 = (0.01 + 0.09 + 0.09 + 0.01) / 4 = **0.05**.
+
+### 2.5.2 Sensitivity to Axis Orientation
+
+Every split tests **one** feature, so every boundary is **horizontal or vertical** (axis-parallel). That's fine when the real boundary lines up with the axes. But if the classes are separated by a **diagonal** line, the tree must approximate it with a **staircase** of many small steps:
+
+```
+ axis-aligned data:          the same data rotated 45°:
+   ┃ ○ ○ ○ │ ● ● ●             ○ ○ ○ ○ ╱ ● ●
+   ┃ ○ ○ ○ │ ● ● ●             ○ ○ ○ ╱ ● ● ●
+   ┃ ○ ○ ○ │ ● ● ●             ○ ○ ┌┘● ● ● ●     ← staircase of many splits
+   one clean split             ○ ┌─┘ ● ● ● ●
+```
+
+The staircase needs many more splits, generalises worse, and looks odd between the training points.
+
+**Fixes:**
+
+- **Rotate the data** so important directions line up with the axes — for example with **PCA** (Unsupervised Learning tab), after scaling.
+- Use models that handle diagonal boundaries naturally (linear models, SVMs) — or ensembles, whose many staircases average into a smoother boundary.
+
+#### Example 2: Axis-parallel or not?
+
+Two classes are separated by the rule "x₁ > x₂". Can a single split of a decision tree express it? What about a linear model?
+
+**Solution**
+
+A single tree split tests **one** feature ("x₁ > t"), so it **can't** express "x₁ > x₂" — it needs many splits to approximate the diagonal. A **linear model** can express it exactly with one boundary: x₁ − x₂ = 0. (Alternatively, add the feature x₁ − x₂ and a tree can split on it once.)
+
+### 2.5.3 High Variance
+
+Decision trees have **high variance**: small changes to the training data — or even a different random seed — can produce a **very different tree**.
+
+Why?
+
+- CART is greedy: if the best first split changes slightly, **everything below it changes** too.
+- scikit-learn picks features randomly to break ties and when `max_features` is set, so two runs on the same data can differ.
+
+Imagine retraining the iris tree after removing a single flower: the root question might switch from petal length to petal width, and the whole tree reshapes.
+
+This instability is the biggest weakness of single trees. The fix is wonderfully simple: **train many different trees and average their predictions.** The individual trees' quirks cancel out, while the real patterns remain. That's exactly what **random forests** do — and they're one of the most reliable algorithms in all of ML (Chapter 03).
+
+#### Example 3: Measure the instability
+
+You train 5 trees on 5 random 80% subsets of the same data. For a particular house, they predict prices of $210k, $340k, $255k, $190k and $305k. What do you conclude, and what would averaging give?
+
+**Solution**
+
+The predictions vary wildly — a sign of **high variance**. Averaging gives (210 + 340 + 255 + 190 + 305) / 5 = **$260k**, a much more stable estimate than any single tree's. That's the idea of bagging and random forests.
+
+```python
+import numpy as np
+from sklearn.datasets import make_moons
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.decomposition import PCA
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+X, y = make_moons(n_samples=300, noise=0.25, random_state=0)
+for seed in range(3):                                         # same data, different seeds
+    t = DecisionTreeClassifier(max_depth=3, max_features=1, random_state=seed).fit(X, y)
+    print(seed, t.tree_.feature[0], round(t.tree_.threshold[0], 2))   # root question changes
+
+angle = np.pi / 4                                             # rotate a simple axis-aligned problem 45°
+R = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+X2 = np.random.default_rng(0).uniform(-1, 1, (300, 2))
+y2 = (X2[:, 0] > 0).astype(int)
+plain = DecisionTreeClassifier(random_state=0).fit(X2 @ R, y2)
+with_pca = make_pipeline(StandardScaler(), PCA(), DecisionTreeClassifier(random_state=0)).fit(X2 @ R, y2)
+print(plain.get_n_leaves(), with_pca[-1].get_n_leaves())     # PCA re-aligns the data -> far fewer leaves
+```
+
+> ✅ **Check yourself:** Why does a regression tree's prediction look like a staircase?
+>
+> *Answer:* Every leaf predicts a single **constant** (the average of its training targets). Moving across the feature space, the prediction stays flat within each leaf's region and jumps when you cross into another leaf.
+
+> **Key takeaways**
+> - **Regression trees** predict the average target in each leaf and split to minimise weighted MSE — their predictions are staircases.
+> - Splits are **axis-parallel**, so diagonal patterns need many splits; rotating data (e.g. PCA) can help.
+> - Trees have **high variance**: small data changes can produce very different trees.
+> - Averaging many trees (random forests, next chapter) fixes this instability.

@@ -1,0 +1,136 @@
+---
+title: "2.3 The CART Algorithm"
+description: "How scikit-learn grows a tree: greedily searching for the split that best reduces impurity, and what that costs in computation."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 6 ("The CART Training Algorithm", "Computational Complexity"). Written in our own words.
+
+## Introduction
+
+How does a tree decide which question to ask first, and where to put the threshold? scikit-learn uses an algorithm called **CART** (*Classification And Regression Tree*). Its strategy is simple and practical: at each step, **try every possible question and keep the one that best separates the classes** — then repeat for each half.
+
+It's like organising a messy cupboard: first split everything into "kitchen" and "not kitchen" (the most useful single split), then split each pile again, and so on, without going back to reconsider the first split.
+
+### 2.3.1 Greedy Splitting
+
+At each node, CART:
+
+1. considers **every feature** $k$;
+2. for each feature, considers **every useful threshold** $t_k$ (midpoints between sorted values);
+3. for each candidate split, computes the **weighted impurity** of the two resulting groups:
+
+$$
+J(k, t_k) = \frac{m_{\text{left}}}{m}\,G_{\text{left}} + \frac{m_{\text{right}}}{m}\,G_{\text{right}}
+$$
+
+   where $m$ is the number of examples at the node, $m_{\text{left}}$ and $m_{\text{right}}$ are how many go to each side, and $G$ is each side's Gini impurity (or entropy);
+
+4. picks the split with the **lowest** $J$ — the purest children, weighted by size;
+5. repeats on each child, **recursively**.
+
+It stops when:
+
+- a node is **pure** (nothing left to split), or
+- a stopping rule is reached: `max_depth`, `min_samples_split`, `min_samples_leaf`, `max_leaf_nodes`… (topic 2.4), or
+- no split reduces impurity.
+
+CART always makes **binary** splits (yes/no). Other tree algorithms (like ID3) can split a node into more than two children.
+
+> 🎬 **Animation idea:** a scatter plot of two classes with a vertical line sweeping from left to right; a bar shows the weighted Gini for each position, and the line snaps to the position with the lowest bar. Then the same happens for the horizontal direction, and the better of the two is chosen.
+
+#### Example 1: Compare two splits
+
+A node has 10 examples: 5 class A and 5 class B (Gini = 0.5). Split 1 sends 6 examples left (5 A, 1 B) and 4 right (0 A, 4 B). Split 2 sends 5 left (3 A, 2 B) and 5 right (2 A, 3 B). Which split does CART choose?
+
+**Solution**
+
+Split 1:
+- left Gini = 1 − (5/6)² − (1/6)² = 1 − 0.694 − 0.028 ≈ 0.278
+- right Gini = 0 (pure)
+- J = (6/10)(0.278) + (4/10)(0) ≈ **0.167**
+
+Split 2:
+- left Gini = 1 − 0.36 − 0.16 = 0.48; right Gini = 0.48
+- J = 0.5(0.48) + 0.5(0.48) = **0.48**
+
+CART chooses **Split 1** — much purer children.
+
+#### Why "greedy" — and why that's OK
+
+CART is a **greedy algorithm**: it picks the best split **right now**, without checking whether a different first split would lead to a better tree **two or three levels later**. It never goes back to change earlier decisions.
+
+Finding the truly optimal tree is an extremely hard problem (computer scientists call it NP-complete): the number of possible trees grows astronomically. Greedy splitting gives a **reasonably good** tree very quickly, which is why almost all tree software uses it.
+
+#### Example 2: Greedy isn't always best
+
+Give a simple situation where the best first split isn't obvious greedily.
+
+**Solution**
+
+The classic case is **XOR**: class A where (x₁ > 0 and x₂ > 0) or (x₁ < 0 and x₂ < 0), class B otherwise. Any single split on x₁ or x₂ alone leaves both halves 50/50 — no improvement — so a greedy algorithm sees no good first split, even though two levels of splits would separate the classes perfectly.
+
+### 2.3.2 Computational Complexity
+
+How expensive is a tree?
+
+**Predicting:** you walk from the root to a leaf. A reasonably balanced tree with $m$ training examples has depth about $\log_2(m)$, so a prediction takes about **log₂(m) comparisons** — about 20 for a million examples. Very fast, independent of the number of features.
+
+**Training:** at each level, CART compares all features on all examples, giving roughly
+
+$$
+O\left(n \times m \log_2(m)\right)
+$$
+
+operations, where $n$ is the number of features. Training is fast for small and medium datasets and still reasonable for large ones.
+
+Tips:
+
+- With **many features**, limit how many CART considers at each split with `max_features` (randomly choosing a subset) — this is also the key idea behind **random forests**.
+- Very deep, unrestricted trees on big datasets can get large in memory.
+
+#### Example 3: Prediction cost
+
+Roughly how many questions does a balanced tree trained on 1,000,000 examples ask to make a prediction? And on 1,000 examples?
+
+**Solution**
+
+log₂(1,000,000) ≈ **20** questions; log₂(1,000) ≈ **10** questions. A thousand-fold increase in data only doubles the prediction work.
+
+```python
+import numpy as np
+from sklearn.tree import DecisionTreeClassifier
+
+def gini(labels):
+    _, counts = np.unique(labels, return_counts=True)
+    p = counts / counts.sum()
+    return 1 - (p ** 2).sum()
+
+def best_split(x, y):
+    """Try every threshold on one feature; return (threshold, weighted Gini)."""
+    best = (None, np.inf)
+    xs = np.unique(x)
+    for t in (xs[:-1] + xs[1:]) / 2:                     # midpoints between sorted values
+        left, right = y[x <= t], y[x > t]
+        J = len(left) / len(y) * gini(left) + len(right) / len(y) * gini(right)
+        if J < best[1]:
+            best = (t, J)
+    return best
+
+x = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+y = np.array([0, 0, 0, 0, 0, 1, 0, 1, 1, 1])
+print(best_split(x, y))                                  # threshold and its weighted impurity
+print(DecisionTreeClassifier(max_depth=1).fit(x.reshape(-1, 1), y).tree_.threshold[0])   # sklearn agrees
+```
+
+> 💡 **Common mistake:** expecting the tree to find the "true" structure of the data. CART finds a good tree for **this** training set, step by greedy step. Slightly different data can lead to a quite different tree (topic 2.5).
+
+> ✅ **Check yourself:** Why does CART weight each child's impurity by its size?
+>
+> *Answer:* Otherwise a split that separates off one single example (a perfectly pure tiny node) would look great, even though the other, big child is just as mixed as before. Weighting makes large, pure groups count more.
+
+> **Key takeaways**
+> - **CART** grows a tree by trying every feature and threshold, choosing the split with the lowest **weighted impurity**, and repeating recursively.
+> - It's **greedy**: good and fast, but not guaranteed optimal.
+> - Prediction costs about log₂(m) comparisons; training roughly n × m log₂(m).
+> - Stopping rules (max depth, min samples…) control how far it grows.

@@ -1,0 +1,118 @@
+---
+title: "3.2 Model Deployment Strategies"
+description: "Serve predictions in batches or in real time, and release new model versions safely with shadow, canary and blue-green deployments."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Serving a TensorFlow Model", "Deploying a new model version"). Written in our own words.
+
+## Introduction
+
+A trained model is just a file until it's **serving predictions** to users or other systems. **Deployment** is about two questions:
+
+1. **How** will predictions be produced and delivered — all at once in a batch, or one request at a time?
+2. **How** do we replace an old model with a new one **without breaking things**?
+
+Think of a restaurant changing its menu. You wouldn't throw out the old menu and serve untested dishes to every customer on day one. You'd test new dishes in the kitchen, offer them to a few tables first, and keep the old dishes ready in case something goes wrong.
+
+### 3.2.1 Batch vs Online Serving
+
+| | **Batch (offline) prediction** | **Online (real-time) prediction** |
+|---|---|---|
+| when | on a schedule (hourly, nightly) | the moment a request arrives |
+| how | a job scores many rows and stores the results | a **prediction service** (API) answers each request |
+| latency | minutes to hours is fine | milliseconds to ~1 second |
+| examples | nightly product recommendations, monthly churn scores, credit-limit reviews | fraud check at checkout, search ranking, chatbot replies |
+| pros | simple, cheap, easy to inspect | uses the freshest data; handles new users/items |
+| cons | predictions can be stale; wasted on users who never return | must be fast and always available; harder to operate |
+
+A common hybrid: **precompute** predictions in batch for most cases and fall back to **online** prediction for new or changed cases.
+
+#### Online serving in practice
+
+- Wrap the model in a web service: **REST** (simple, JSON over HTTP) or **gRPC** (faster, binary, good for internal services).
+- Tools: FastAPI/Flask for simple services; **TensorFlow Serving**, **TorchServe**, **NVIDIA Triton**, **BentoML**, **KServe**, and cloud endpoints (Vertex AI, SageMaker).
+- Watch **latency** (especially the slowest requests, like the 99th percentile), **throughput** and **cost**. Tricks include **batching** requests on the server, caching frequent predictions, and smaller/quantized models (topic 3.6).
+
+#### Example 1: Batch or online?
+
+Which serving mode suits each case? (a) A weekly email with 5 recommended articles for each subscriber. (b) Deciding in real time whether to block a card payment. (c) Flagging insurance claims for review, reviewed by staff the next morning.
+
+**Solution**
+
+(a) **Batch** — computed once a week. (b) **Online** — the decision is needed within the payment request. (c) **Batch** — overnight scoring is fine since humans review it the next day.
+
+### 3.2.2 Shadow, Canary & Blue-Green
+
+A new model can look great offline and still fail in production (different data, bugs, latency). So releases are done **gradually**:
+
+**Shadow deployment (dark launch)**
+- The new model receives a **copy** of live traffic and makes predictions, but **its predictions aren't used** — users still get the old model's answers.
+- Compare the two models' outputs, latency and errors with zero risk to users.
+
+**Canary deployment**
+- Send a **small share** of real traffic (say 1–5%) to the new model; the rest stays on the old one.
+- Monitor closely; if all is well, increase the share step by step (5% → 25% → 50% → 100%). If not, send everything back to the old model.
+
+**Blue-green deployment**
+- Run two identical environments: **blue** (current) and **green** (new). Switch **all** traffic to green at once — and switch back instantly if something breaks.
+- Easy, fast rollback; requires double the infrastructure during the switch.
+
+**A/B testing** (topic 3.4) goes one step further: a statistically designed experiment to measure whether the new model actually improves **business** metrics.
+
+| Strategy | Users exposed to the new model | Main purpose |
+|---|---|---|
+| shadow | none (copy of traffic) | check correctness & performance safely |
+| canary | a small, growing share | limit the blast radius of problems |
+| blue-green | all at once, with instant switch-back | fast, simple releases & rollbacks |
+| A/B test | a fixed random split | measure the business impact |
+
+> 🎬 **Animation idea:** a stream of request dots flowing to "Model v1". In shadow mode, each dot is duplicated to "Model v2", whose answers fall into a bin unused. In canary mode, a slider sends a growing fraction of dots to v2 while an error gauge for v2 is watched; if it turns red, all dots snap back to v1.
+
+#### Example 2: Choose a release strategy
+
+A bank has a new fraud model. A wrong decision could block thousands of legitimate payments. Outline a safe rollout.
+
+**Solution**
+
+1. **Shadow** it for a week or two: compare its decisions, latency and error rates with the current model on live traffic.
+2. **Canary**: let it decide for ~1% of payments, with alerts on false blocks and latency; widen gradually.
+3. Keep a **one-click rollback** to the old model, and run an **A/B test** to confirm it actually reduces fraud losses without hurting customers.
+
+#### Example 3: Spot the risk
+
+A team deploys a new model directly to 100% of traffic on Friday evening, without shadow or canary testing, and with no way to switch back quickly. List two risks.
+
+**Solution**
+
+(1) Any bug, latency problem or data mismatch hits **all users at once**. (2) **No quick rollback** — users suffer until someone rebuilds and redeploys the old version (on a weekend, no less). Use canary or blue-green releases with automated rollback.
+
+```python
+from fastapi import FastAPI                      # pip install fastapi uvicorn
+import joblib, random
+
+app = FastAPI()
+model_v1 = joblib.load("model_v1.pkl")           # current production pipeline
+model_v2 = joblib.load("model_v2.pkl")           # candidate
+CANARY_SHARE = 0.05                              # 5% of requests go to v2
+
+@app.post("/predict")
+def predict(features: dict):
+    x = [list(features.values())]
+    use_v2 = random.random() < CANARY_SHARE
+    model = model_v2 if use_v2 else model_v1
+    pred = model.predict(x)[0]
+    return {"prediction": float(pred), "model_version": "v2" if use_v2 else "v1"}   # log the version!
+```
+
+(In real systems the traffic split usually lives in the serving platform or load balancer, and every prediction is logged with its model version so the two can be compared.)
+
+> ✅ **Check yourself:** What's the difference between a shadow deployment and a canary deployment?
+>
+> *Answer:* In **shadow** mode the new model's predictions are computed but **never shown** to users — zero user risk. In a **canary**, real users (a small share) **do** receive the new model's predictions, so problems can affect them, but only a few.
+
+> **Key takeaways**
+> - **Batch serving** precomputes predictions on a schedule; **online serving** answers requests in real time via an API.
+> - Online services need low latency, high availability and monitoring of latency and errors.
+> - Release new models gradually: **shadow** (no user impact), **canary** (small share), **blue-green** (instant switch & rollback), then **A/B test** the business impact.
+> - Always keep rollback ready and log which model version made each prediction.

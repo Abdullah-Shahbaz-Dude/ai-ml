@@ -1,0 +1,125 @@
+---
+title: "2.4 Causal Inference"
+description: "Correlation is not causation: why prediction models can't answer 'what if?' questions, how confounders mislead, and how experiments and causal methods estimate real effects."
+order: 4
+---
+
+> **Book reference:** Beyond Géron Part I — causal thinking for ML practitioners. Written in our own words.
+
+## Introduction
+
+A model can predict **very accurately** that people who carry umbrellas are more likely to get wet. That doesn't mean **taking away umbrellas** would keep people dry. Both are caused by **rain**.
+
+Machine learning models are excellent at finding **associations**: "when X is high, Y tends to be high". But many business and policy questions are **causal**:
+
+- "If we **give** this customer a discount, will they stay?"
+- "Does this **medicine** improve recovery?"
+- "If we **change** the recommendation algorithm, will people watch more?"
+
+These ask what happens if we **intervene** — change something on purpose. Answering them needs **causal inference**, not just prediction.
+
+### 2.4.1 Correlation vs Causation
+
+Judea Pearl describes a **ladder of causation** with three rungs:
+
+| Rung | Question | Example | Tool |
+|---|---|---|---|
+| 1. **Association** | "What tends to happen together?" | customers who got a discount churn less | ordinary ML / statistics |
+| 2. **Intervention** | "What if I **do** X?" | if we **give** a discount, does churn drop? | experiments, causal methods |
+| 3. **Counterfactual** | "What **would have** happened?" | would *this* customer have stayed without the discount? | causal models |
+
+A prediction model lives on rung 1. Using it to make rung-2 decisions can go badly wrong.
+
+Why correlations mislead:
+
+- **confounding** — a hidden common cause creates the association (rain → umbrellas, rain → wet);
+- **reverse causation** — Y causes X, not the other way round (hospitals have many sick people; hospitals don't cause sickness);
+- **selection bias** — only certain cases appear in the data (we only see repayment data for approved loans);
+- **coincidence** — with many variables, some correlate by chance.
+
+> 🎬 **Animation idea:** a three-node diagram — Rain → Umbrella, Rain → Wet. First only Umbrella and Wet are shown with a strong correlation line between them; then the hidden "Rain" node fades in and the direct line disappears, revealing the real structure.
+
+#### Example 1: Spot the confounder
+
+Data show that cities with more ice-cream sales have more drownings. A model predicting drownings uses ice-cream sales as a top feature. Should the city ban ice cream?
+
+**Solution**
+
+No. **Hot weather** is a confounder: it increases both ice-cream sales and swimming (hence drownings). Ice cream is a useful **predictor** of drownings, but banning it would change nothing.
+
+### 2.4.2 Experiments & Confounders
+
+#### Randomised experiments — the gold standard
+
+The cleanest way to measure a causal effect is a **randomised controlled trial (RCT)** — in tech, an **A/B test** (topic 3.4): randomly assign units to **treatment** or **control**. Randomisation makes the two groups alike **on average in everything**, including confounders you didn't measure, so any difference in outcome is caused by the treatment.
+
+The average difference is the **average treatment effect (ATE)**:
+
+$$
+\text{ATE} = \mathbb{E}[\text{outcome} \mid \text{treated}] - \mathbb{E}[\text{outcome} \mid \text{control}]
+$$
+
+(valid as an estimate when assignment was random).
+
+#### When you can't experiment
+
+Experiments can be unethical (you can't randomly assign smoking), too slow or too expensive. Then we estimate effects from **observational data**, carefully:
+
+- **Draw a causal diagram (DAG)** of what causes what, using domain knowledge. It shows which variables are confounders.
+- **Adjust for confounders** — compare treated and untreated units that are **similar** on the confounders:
+  - **stratification / regression adjustment** — compare within groups or include confounders in a model;
+  - **propensity scores** — model the probability of being treated given the confounders, then match or weight units with similar probabilities;
+  - **doubly robust** methods combine an outcome model with propensity weighting.
+- **Natural experiments** — exploit situations that act *like* randomisation: a policy that started on a certain date or applied above a cutoff (**difference-in-differences**, **regression discontinuity**, **instrumental variables**).
+
+⚠️ **Don't adjust for everything.** Adjusting for a variable that's **caused by** the treatment (a *mediator*) or that's a common *effect* of treatment and outcome (a *collider*) can **create** bias. That's why the causal diagram matters.
+
+Libraries: **DoWhy**, **EconML**, **CausalML** (Python).
+
+#### Example 2: Naive vs adjusted comparison
+
+Customers who received a discount churned at 10%; those who didn't churned at 20%. But discounts were mostly given to loyal, long-term customers, who churn less anyway. What's wrong with concluding "discounts halve churn"?
+
+**Solution**
+
+**Loyalty (tenure)** is a confounder: it influenced both who got a discount and who churned. The 10-point difference mixes the discount's effect with the effect of being loyal. Compare customers with **similar tenure** (stratify or use propensity scores) — or, better, run a randomised test.
+
+#### Example 3: Compute an ATE from an experiment
+
+In an A/B test, 5,000 random users got a new onboarding flow (treatment) and 5,000 got the old one (control). 30-day retention: 46% vs 42%. Estimate the ATE.
+
+**Solution**
+
+ATE ≈ 46% − 42% = **+4 percentage points** of retention, attributable to the new onboarding because users were assigned at random (check statistical significance as in topic 3.4).
+
+```python
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+rng = np.random.default_rng(0)
+n = 20_000
+loyalty = rng.normal(size=n)                                     # confounder
+discount = rng.random(n) < 1 / (1 + np.exp(-2 * loyalty))        # loyal customers get discounts more often
+true_effect = -0.05                                              # discount truly lowers churn by 5 points
+churn_p = 0.25 - 0.08 * loyalty + true_effect * discount
+churn = rng.random(n) < np.clip(churn_p, 0.01, 0.99)
+
+naive = churn[discount].mean() - churn[~discount].mean()
+print("naive difference:", round(naive, 3))                     # exaggerated by the confounder
+
+ps = LogisticRegression().fit(loyalty.reshape(-1, 1), discount).predict_proba(loyalty.reshape(-1, 1))[:, 1]
+w = np.where(discount, 1 / ps, 1 / (1 - ps))                     # inverse propensity weighting
+ate = (np.sum(w * churn * discount) / np.sum(w * discount)
+       - np.sum(w * churn * ~discount) / np.sum(w * ~discount))
+print("adjusted estimate:", round(ate, 3))                       # close to the true -0.05
+```
+
+> ✅ **Check yourself:** Why does random assignment remove confounding?
+>
+> *Answer:* With random assignment, the treatment can't depend on anything about the units — loyalty, income, or factors we never measured. On average, the treated and control groups are alike in every respect except the treatment itself.
+
+> **Key takeaways**
+> - Prediction models find **associations**; "what if we do X?" questions need **causal inference**.
+> - Associations can come from **confounders**, reverse causation, selection bias or chance.
+> - **Randomised experiments** (A/B tests) are the gold standard for estimating causal effects (ATE).
+> - Without experiments, use a **causal diagram** and adjust for confounders (stratification, propensity scores, natural experiments) — and don't adjust for mediators or colliders.

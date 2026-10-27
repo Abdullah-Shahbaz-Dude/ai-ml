@@ -1,0 +1,110 @@
+---
+title: "4.3 Elastic Net"
+description: "Combine the L1 and L2 penalties to get Lasso's sparsity with Ridge's stability, and a practical guide to choosing between all three."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Elastic Net Regression"). Written in our own words.
+
+## Introduction
+
+Ridge and Lasso each have a weakness:
+
+- **Ridge** never removes features, so with many irrelevant features the model stays cluttered.
+- **Lasso** can behave **erratically** when features are strongly correlated, or when there are more features than examples — it may keep one feature from a group at random, and change its choice when the data change slightly.
+
+**Elastic Net** simply **mixes both penalties**. It's like a recipe that's half Ridge, half Lasso — and you can turn a dial to choose the proportions.
+
+### 4.3.1 Mixing L1 and L2
+
+The Elastic Net cost function adds a weighted mix of the two penalties:
+
+$$
+J(\boldsymbol{\theta}) = \text{MSE}(\boldsymbol{\theta}) + r\,\Big(2\alpha\sum_{i=1}^{n}\left|\theta_i\right|\Big) + (1 - r)\,\Big(\frac{\alpha}{m}\sum_{i=1}^{n}\theta_i^2\Big)
+$$
+
+In plain words — two dials:
+
+- **α** controls the **overall** strength of regularization (as before);
+- **r**, the **mix ratio** (called `l1_ratio` in scikit-learn), decides **how much is Lasso vs Ridge**:
+  - r = 0 → pure **Ridge**;
+  - r = 1 → pure **Lasso**;
+  - in between → a blend.
+
+What you get from the mix:
+
+- the **L1 part** still pushes unhelpful weights to zero → sparsity and feature selection;
+- the **L2 part** makes the model **stable** and tends to keep **groups of correlated features together**, sharing the weight among them, instead of picking one at random.
+
+> 🎬 **Animation idea:** the "allowed region" for the weights drawn in 2-D — a circle (Ridge), a diamond (Lasso) — and an `l1_ratio` slider that morphs the circle into the diamond, showing Elastic Net's rounded-diamond shape in between.
+
+#### Example 1: Compute the mixed penalty
+
+Weights [2, −1, 0], α = 1, r = 0.5. Using simplified penalties "α × (sum of |w|)" for L1 and "α × (sum of w²)" for L2, compute the Elastic Net penalty r·L1 + (1 − r)·L2.
+
+**Solution**
+
+L1 = 1 × (2 + 1 + 0) = 3. L2 = 1 × (4 + 1 + 0) = 5.
+Penalty = 0.5 × 3 + 0.5 × 5 = **4**.
+
+### 4.3.2 When to Use Which
+
+All three models do better than plain linear regression whenever there's a risk of overfitting. A practical guide:
+
+| Situation | Recommended | Why |
+|---|---|---|
+| no particular reason to expect useless features | **Ridge** (a great default) | stable, keeps all features, simple to tune |
+| you suspect only a few features matter | **Lasso** or **Elastic Net** | automatic feature selection |
+| many features are **correlated**, or **more features than examples** | **Elastic Net** | sparse like Lasso, but stable like Ridge |
+| no overfitting at all (lots of data, few features) | plain linear regression is fine | — |
+
+In general, **avoid plain unregularized linear regression** when you have many features — a little regularization almost always helps. And whichever you choose, **standardise features** and choose α (and r) with cross-validation.
+
+#### Example 2: Choose a model
+
+You predict a patient outcome from 300 blood markers measured on 120 patients. Many markers are known to rise and fall together. Which regularized model would you try first?
+
+**Solution**
+
+**Elastic Net.** There are more features than patients (where plain regression fails and Lasso can be unstable), and the markers are correlated (Elastic Net keeps correlated groups together while still dropping irrelevant ones).
+
+#### Example 3: Interpret the dials
+
+`ElasticNetCV` picks α = 0.05 and l1_ratio = 0.9. What does that suggest about the problem?
+
+**Solution**
+
+A **light** overall regularization (small α) that's **mostly Lasso** (90% L1). The data seem to favour a fairly sparse model — many features are probably irrelevant — with just a bit of Ridge for stability.
+
+```python
+import numpy as np
+from sklearn.linear_model import ElasticNet, ElasticNetCV, Lasso
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+rng = np.random.default_rng(1)
+base = rng.normal(size=(100, 1))
+X = np.hstack([base + rng.normal(0, 0.05, (100, 3)),        # 3 almost-identical features
+               rng.normal(size=(100, 7))])                  # 7 irrelevant features
+y = 3 * base.ravel() + rng.normal(0, 0.5, 100)
+
+lasso = make_pipeline(StandardScaler(), Lasso(alpha=0.1)).fit(X, y)
+enet = make_pipeline(StandardScaler(), ElasticNet(alpha=0.1, l1_ratio=0.5)).fit(X, y)
+print(np.round(lasso[-1].coef_[:3], 2))   # Lasso tends to put the weight on one of the 3 copies
+print(np.round(enet[-1].coef_[:3], 2))    # Elastic Net shares it across the group
+
+cv = make_pipeline(StandardScaler(),
+                   ElasticNetCV(l1_ratio=[0.1, 0.5, 0.9, 1.0], cv=5, random_state=0)).fit(X, y)
+print(cv[-1].alpha_, cv[-1].l1_ratio_)
+```
+
+> 💡 **Common mistake:** tuning α and l1_ratio separately by hand. They interact. Search them **together** with `ElasticNetCV` (or a grid/randomized search).
+
+> ✅ **Check yourself:** What are `ElasticNet` with `l1_ratio=0` and `l1_ratio=1` equivalent to?
+>
+> *Answer:* `l1_ratio=0` is (essentially) **Ridge**; `l1_ratio=1` is **Lasso**.
+
+> **Key takeaways**
+> - **Elastic Net** = a weighted mix of the Lasso (L1) and Ridge (L2) penalties, controlled by α and the mix ratio r.
+> - It's sparse like Lasso but stable like Ridge, and keeps correlated features together.
+> - Ridge is a good default; prefer Lasso/Elastic Net when few features matter; prefer Elastic Net with correlated features or more features than examples.

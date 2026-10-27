@@ -1,0 +1,152 @@
+---
+title: "1.3 Nonlinear SVMs & Kernels"
+description: "Handle curved class boundaries by adding features, and use the kernel trick (polynomial and Gaussian RBF kernels) to get the same effect without the cost."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 5 ("Nonlinear SVM Classification", "Polynomial Kernel", "Similarity Features", "Gaussian RBF Kernel"). Written in our own words.
+
+## Introduction
+
+Many datasets can't be separated by a straight line. Picture red points clustered in the **middle** of a plot, surrounded by a **ring** of blue points. No straight street can separate them.
+
+SVMs have a beautiful solution. Imagine the points are on a flat sheet of rubber. If you **push the middle of the sheet up** into a hill, the red points rise while the blue ring stays low — and now a flat plane can slice between them. In other words: **move the data into a higher-dimensional space where a straight boundary works.**
+
+This topic shows two ways to do that: adding features explicitly, and the famous **kernel trick**, which gets the same result without ever computing the new features.
+
+### 1.3.1 Polynomial Features
+
+The simplest approach: add new features that are powers and products of the original ones, as in polynomial regression (Supervised Learning, topic 3.4).
+
+1-D example: points at x = −4, −3, … , 4, where the middle points (−1, 0, 1) are one class and the outer ones are the other. No single threshold on x separates them. Add a second feature $x_2 = x^2$:
+
+| x | x² | class |
+|---|---|---|
+| −3 | 9 | blue |
+| −1 | 1 | red |
+| 0 | 0 | red |
+| 2 | 4 | blue |
+
+Now a horizontal line such as **x² = 2.5** separates them perfectly. In the new 2-D space, the classes are **linearly separable**.
+
+```python
+from sklearn.datasets import make_moons
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.svm import LinearSVC
+
+X, y = make_moons(n_samples=200, noise=0.15, random_state=42)   # two interleaving half-moons
+poly_svm = make_pipeline(PolynomialFeatures(degree=3), StandardScaler(),
+                         LinearSVC(C=10, max_iter=10_000, random_state=42)).fit(X, y)
+print(poly_svm.score(X, y))
+```
+
+The problem: with many features and a high degree, the number of polynomial features **explodes** (topic 3.4), making training slow and memory-hungry.
+
+#### Example 1: Make it separable
+
+Points on a line: class A at x = −2 and x = 2, class B at x = 0. Find a feature that makes them separable by a threshold.
+
+**Solution**
+
+Use **x²**: class A → 4 and 4; class B → 0. A threshold of x² = 2 separates them. (|x| would also work.)
+
+### 1.3.2 The Kernel Trick
+
+Here's the clever part. An SVM's training and predictions only ever use the data through **dot products between pairs of examples** (how much two vectors "agree"). A **kernel** is a function that computes the dot product the examples **would have** in the high-dimensional feature space — **directly from the original features**, without ever creating those features.
+
+So you get **all the benefit of thousands (or even infinitely many) extra features, at almost no extra cost**. This is the **kernel trick**.
+
+Example — the degree-2 polynomial kernel: for 2-D points **a** and **b**, $(\mathbf{a}^\top\mathbf{b})^2$ gives exactly the same number as mapping both points to (a₁², √2·a₁a₂, a₂²) and taking the dot product there. One multiplication and one square instead of building new features.
+
+In scikit-learn, you just choose `SVC(kernel=...)`:
+
+| Kernel | Formula | Use |
+|---|---|---|
+| `"linear"` | $\mathbf{a}^\top\mathbf{b}$ | linearly separable data; many features (e.g. text) |
+| `"poly"` | $(\gamma\,\mathbf{a}^\top\mathbf{b} + r)^d$ | polynomial-shaped boundaries; `degree` = d, `coef0` = r |
+| `"rbf"` (default) | $\exp(-\gamma\|\mathbf{a} - \mathbf{b}\|^2)$ | general-purpose curved boundaries |
+
+> 🎬 **Animation idea:** a flat plot with red points inside a blue ring. The plane lifts into 3-D with each point raised by its distance from the centre; a flat sheet slides between the lifted red points and the blue ring, then the view drops back to 2-D where the cut appears as a circle.
+
+#### Example 2: Check the kernel trick
+
+For **a** = (1, 2) and **b** = (3, 1), compute the degree-2 polynomial kernel $(\mathbf{a}^\top\mathbf{b})^2$, and the dot product of the mapped vectors φ(v) = (v₁², √2·v₁v₂, v₂²).
+
+**Solution**
+
+Kernel: aᵀb = 3 + 2 = 5 → 5² = **25**.
+
+Mapped: φ(a) = (1, 2√2, 4), φ(b) = (9, 3√2, 1). Dot product = 9 + (2√2)(3√2) + 4 = 9 + 12 + 4 = **25**. Same answer, without building φ.
+
+### 1.3.3 Gaussian RBF Kernel
+
+The most popular kernel is the **Gaussian radial basis function (RBF)** kernel:
+
+$$
+K(\mathbf{a}, \mathbf{b}) = \exp\left(-\gamma\,\|\mathbf{a} - \mathbf{b}\|^2\right)
+$$
+
+In plain words, it's a **similarity score**:
+
+- **1** when the two points are identical;
+- falls smoothly toward **0** as they move apart;
+- **γ (gamma)** controls how quickly it falls: how "local" each training point's influence is.
+
+You can think of an RBF SVM as placing a little **bump of influence** around each support vector and combining the bumps to form the decision boundary.
+
+**Tuning γ and C together:**
+
+| | Small γ | Large γ |
+|---|---|---|
+| each point's influence | wide, far-reaching | narrow, very local |
+| boundary | smooth | wiggly, wraps tightly around points |
+| risk | underfitting | **overfitting** |
+
+- Overfitting? → **reduce γ** (and/or reduce C).
+- Underfitting? → **increase γ** (and/or increase C).
+
+Search γ and C **together** (e.g. grid search on log scales: γ ∈ {0.01, 0.1, 1, 10}, C ∈ {0.1, 1, 10, 100}).
+
+**Which kernel to try?** A good rule of thumb:
+
+1. Start with **`LinearSVC`** (fast), especially if there are many features or examples (e.g. text).
+2. If the data aren't huge, try **`SVC(kernel="rbf")`** — it works well in most cases.
+3. Try other kernels if you have a reason (e.g. specialised kernels for strings or graphs).
+
+#### Example 3: RBF similarity
+
+With γ = 0.5, compute the RBF similarity between (0, 0) and (1, 1), and between (0, 0) and (3, 0).
+
+**Solution**
+
+(0,0)–(1,1): squared distance = 2 → exp(−0.5 × 2) = e⁻¹ ≈ **0.37**.
+(0,0)–(3,0): squared distance = 9 → exp(−4.5) ≈ **0.011**.
+
+The nearby point is quite similar; the far one is almost unrelated.
+
+```python
+from sklearn.datasets import make_moons
+from sklearn.model_selection import GridSearchCV
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+X, y = make_moons(n_samples=300, noise=0.25, random_state=42)
+rbf_svm = make_pipeline(StandardScaler(), SVC(kernel="rbf"))
+grid = GridSearchCV(rbf_svm, {"svc__gamma": [0.01, 0.1, 1, 10], "svc__C": [0.1, 1, 10, 100]}, cv=5)
+grid.fit(X, y)
+print(grid.best_params_, round(grid.best_score_, 3))
+```
+
+> 💡 **Kernel SVMs don't scale to huge datasets.** Training time grows roughly between m² and m³ with the number of examples, so `SVC` gets very slow beyond ~100,000 rows. For big data, use `LinearSVC`/`SGDClassifier`, or approximate kernels (e.g. `Nystroem` + a linear model).
+
+> ✅ **Check yourself:** An RBF SVM gets 100% training accuracy and 70% validation accuracy. Name two hyperparameter changes to try.
+>
+> *Answer:* It's overfitting: **reduce γ** (smoother boundary) and/or **reduce C** (allow more violations).
+
+> **Key takeaways**
+> - Non-linear data can become linearly separable after adding features (e.g. polynomial).
+> - The **kernel trick** computes the effect of those extra features directly, without creating them.
+> - The **RBF kernel** is a similarity measure; **γ** sets how local each point's influence is — large γ can overfit.
+> - Tune γ and C together; start with a linear SVM, then try RBF if the data aren't huge.

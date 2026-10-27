@@ -1,0 +1,152 @@
+---
+title: "1.5 Under the Hood"
+description: "How a linear SVM makes predictions with its decision function, how the hinge loss measures margin violations, and why the dual problem enables kernels."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 5 ("Under the Hood of Linear SVM Classifiers", "The Dual Problem", "Kernelized SVMs"). Written in our own words. The constrained-optimization maths is in Math for AI → Optimization, Chapter 04.
+
+## Introduction
+
+You can use SVMs perfectly well without knowing their internals. But a look under the hood answers some natural questions:
+
+- What exactly is the "street", in numbers?
+- How does the soft margin decide how much to penalise a violation?
+- Why do kernels work only with some SVM solvers?
+
+We'll keep the maths as light as possible and focus on the ideas.
+
+### 1.5.1 Decision Function
+
+A linear SVM classifies a new example $\mathbf{x}$ by computing a **decision function** — a weighted sum, just like logistic regression:
+
+$$
+h(\mathbf{x}) = \mathbf{w}^\top\mathbf{x} + b
+$$
+
+- if $h(\mathbf{x}) \ge 0$ → predict the **positive** class;
+- if $h(\mathbf{x}) < 0$ → predict the **negative** class.
+
+Geometrically:
+
+- the **decision boundary** is where $h(\mathbf{x}) = 0$;
+- the two **edges of the street** are where $h(\mathbf{x}) = +1$ and $h(\mathbf{x}) = -1$.
+
+The **width** of the street is $\dfrac{2}{\|\mathbf{w}\|}$. So:
+
+- **smaller weights** $\mathbf{w}$ → **wider street**;
+- finding the widest street = **minimising** $\|\mathbf{w}\|$ (in practice, $\tfrac12\|\mathbf{w}\|^2$, which is smoother to optimise), while keeping training points outside the street.
+
+That's the hard-margin SVM as an optimization problem:
+
+$$
+\min_{\mathbf{w}, b}\;\tfrac{1}{2}\|\mathbf{w}\|^2 \quad\text{such that}\quad t^{(i)}\left(\mathbf{w}^\top\mathbf{x}^{(i)} + b\right) \ge 1 \text{ for every example}
+$$
+
+where $t^{(i)} = +1$ for positive examples and $-1$ for negative ones. The condition just says "every point is on the correct side, at or beyond the street edge."
+
+#### Example 1: Street width
+
+A linear SVM has weights **w** = (3, 4). How wide is its street? What if the weights were halved to (1.5, 2)?
+
+**Solution**
+
+‖w‖ = √(9 + 16) = 5 → width = 2 / 5 = **0.4**.
+Halved: ‖w‖ = 2.5 → width = 2 / 2.5 = **0.8** — twice as wide. Smaller weights mean a wider street.
+
+### 1.5.2 Hinge Loss
+
+For the soft margin, each point gets a penalty measured by the **hinge loss**:
+
+$$
+\text{hinge}(\mathbf{x}, t) = \max\Big(0,\; 1 - t\,h(\mathbf{x})\Big)
+$$
+
+In plain words:
+
+- if a point is on the correct side **and outside the street** ($t\,h \ge 1$) → loss **0**;
+- inside the street or on the wrong side → loss grows **linearly** with how far it is from the correct edge.
+
+The soft-margin SVM minimises:
+
+$$
+\tfrac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i}\text{hinge}\left(\mathbf{x}^{(i)}, t^{(i)}\right)
+$$
+
+— a balance between a **wide street** (small ‖w‖) and **few, small violations**, with C setting the balance. (Compare with regularized logistic regression: same structure, a different loss.)
+
+| t·h(x) | Situation | Hinge loss |
+|---|---|---|
+| 2.0 | correct, well outside the street | 0 |
+| 1.0 | exactly on the edge (support vector) | 0 |
+| 0.5 | inside the street, correct side | 0.5 |
+| −0.5 | wrong side | 1.5 |
+
+> 🎬 **Animation idea:** a plot of the hinge loss against t·h(x): flat at 0 to the right of 1, then a straight ramp upward to the left — like a door hinge. A dot sliding along it shows the loss for a point moving from safely outside the street to the wrong side.
+
+#### Example 2: Hinge losses
+
+A positive example (t = +1) has h(x) = 0.3; a negative example (t = −1) has h(x) = 0.4. Compute their hinge losses.
+
+**Solution**
+
+Positive: max(0, 1 − 0.3) = **0.7** (inside the street, correct side).
+Negative: max(0, 1 − (−1)(0.4)) = max(0, 1.4) = **1.4** (on the wrong side).
+
+### 1.5.3 Primal vs Dual
+
+The optimization problem above is called the **primal** problem. Using a mathematical technique called **Lagrangian duality**, it can be rewritten as a different but equivalent problem, the **dual problem**. Solving either gives the same answer for a linear SVM. So why bother with the dual?
+
+1. **It's faster when there are fewer examples than features.**
+2. **It makes the kernel trick possible.** In the dual form, the training examples appear **only in dot products** $\mathbf{x}^{(i)\top}\mathbf{x}^{(j)}$. Replace each dot product with a kernel $K(\mathbf{x}^{(i)}, \mathbf{x}^{(j)})$ and you get a non-linear SVM, without ever computing the high-dimensional features.
+
+Predictions in the dual form are a weighted sum over the **support vectors**:
+
+$$
+h(\mathbf{x}) = \sum_{i \in \text{support vectors}} \alpha_i\, t^{(i)}\, K\left(\mathbf{x}^{(i)}, \mathbf{x}\right) + b
+$$
+
+In words: compare the new point with every support vector using the kernel (a similarity), weight each comparison, add them up. Only support vectors have non-zero weights $\alpha_i$ — that's why non-support vectors don't matter.
+
+This also explains the scikit-learn classes:
+
+| Class | Solves | Kernels? | Scales to large data? |
+|---|---|---|---|
+| `LinearSVC` | primal | ❌ | ✅ |
+| `SGDClassifier(loss="hinge")` | primal, by SGD | ❌ | ✅✅ (also online) |
+| `SVC` | dual | ✅ | ❌ (slow beyond ~100k examples) |
+
+#### Example 3: Predict with the dual form
+
+An RBF SVM has two support vectors: s₁ = (0, 0) with α₁t₁ = +2, and s₂ = (2, 0) with α₂t₂ = −1, bias b = −0.5, γ = 1. Classify x = (0.5, 0).
+
+**Solution**
+
+K(s₁, x) = exp(−1 × 0.25) ≈ 0.78. K(s₂, x) = exp(−1 × 2.25) ≈ 0.105.
+
+h(x) = 2(0.78) − 1(0.105) − 0.5 ≈ 1.56 − 0.105 − 0.5 ≈ **0.95** > 0 → **positive**. The point is close to the positive support vector, so it's classified like it.
+
+```python
+import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.svm import SVC
+
+X, y = load_iris(return_X_y=True)
+X, y = X[y != 0][:, 2:4], y[y != 0]                       # two classes, two features
+svc = SVC(kernel="rbf", gamma=1.0, C=1.0).fit(X, y)
+
+x_new = np.array([[5.0, 1.7]])
+K = np.exp(-1.0 * ((svc.support_vectors_ - x_new) ** 2).sum(axis=1))   # RBF similarity to each support vector
+h = svc.dual_coef_ @ K + svc.intercept_                    # the dual-form decision function by hand
+print(h, svc.decision_function(x_new))                     # same value
+```
+
+> ✅ **Check yourself:** Why does making ‖w‖ smaller widen the street?
+>
+> *Answer:* The street edges are where h(x) = ±1. With smaller weights, h changes more slowly as you move away from the boundary, so you have to travel further to reach ±1 — the edges are further apart. The width is exactly 2/‖w‖.
+
+> **Key takeaways**
+> - Decision function h(x) = wᵀx + b; boundary at 0, street edges at ±1, width 2/‖w‖.
+> - Training minimises ½‖w‖² + C × (sum of **hinge losses**) — wide street vs few violations.
+> - The **dual** form uses only dot products between examples, which enables **kernels**; predictions are weighted similarities to the support vectors.
+> - `LinearSVC`/`SGDClassifier` solve the primal (fast, no kernels); `SVC` solves the dual (kernels, slower).
