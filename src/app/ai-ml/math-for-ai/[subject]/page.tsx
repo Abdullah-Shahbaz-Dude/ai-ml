@@ -1,10 +1,7 @@
 import { notFound } from "next/navigation";
+import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import {
-  MATH_FOR_AI_SUBJECTS,
-  getMathForAiSubject,
-} from "@/lib/content/mathForAi";
-import MathForAiSubjectIndex from "../MathForAiSubjectIndex";
+import { getTrack, getTrackSubject } from "@/lib/content/academyTracks";
 
 type Props = {
   params: Promise<{ subject: string }>;
@@ -12,12 +9,12 @@ type Props = {
 };
 
 export function generateStaticParams() {
-  return MATH_FOR_AI_SUBJECTS.map((s) => ({ subject: s.slug }));
+  return getTrack("math-for-ai").subjects.map((s) => ({ subject: s.slug }));
 }
 
 export default async function MathForAiSubjectPage({ params, searchParams }: Props) {
-  const subject = getMathForAiSubject((await params).subject);
+  const subject = getTrackSubject("math-for-ai", (await params).subject);
   if (!subject) notFound();
   const view = resolveAcademyIndexView(await searchParams);
-  return <MathForAiSubjectIndex subject={subject} view={view} />;
+  return <TrackSubjectIndex trackId="math-for-ai" subject={subject} view={view} />;
 }

@@ -1,35 +1,18 @@
-import { Suspense } from "react";
+import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import { getLearnExtras } from "@/lib/content/courseExtras";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
-import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
-import { getLearnVideos } from "@/lib/content/learnVideos";
-import TrackPageSkeleton from "../components/TrackPageSkeleton";
-import MachineLearningClient from "./MachineLearningClient";
+import { getTrack } from "@/lib/content/academyTracks";
 
 type Props = {
-  searchParams: Promise<{ view?: string; cat?: string }>;
+  searchParams: Promise<{ view?: string }>;
 };
 
-export default async function Page({ searchParams }: Props) {
-  const resolved = await searchParams;
-  const view = resolveAcademyIndexView(resolved);
-  const cat = resolved.cat;
-  const topics = getAiMlSectionTopics("machine-learning");
-  const videos =
-    view === "lectures" ? getLearnVideos("machine-learning") : null;
-  const extras = isCourseExtraKind(view)
-    ? getLearnExtras("machine-learning", view)
-    : null;
+export default async function MachineLearningPage({ searchParams }: Props) {
+  const view = resolveAcademyIndexView(await searchParams);
   return (
-    <Suspense fallback={<TrackPageSkeleton />}>
-      <MachineLearningClient
-        topics={topics}
-        view={view}
-        videos={videos}
-        extras={extras}
-        defaultCategorySlug={cat}
-      />
-    </Suspense>
+    <TrackSubjectIndex
+      trackId="machine-learning"
+      subject={getTrack("machine-learning").subjects[0]}
+      view={view}
+    />
   );
 }

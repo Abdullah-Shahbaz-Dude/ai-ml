@@ -1,0 +1,141 @@
+---
+title: "4.2 Get the Data & Create a Test Set"
+description: "Load the dataset, take a first look at its structure, and set aside a fair test set with random or stratified sampling — before you get tempted to peek."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Get the Data", "Take a Quick Look at the Data Structure", "Create a Test Set"). Written in our own words.
+
+## Introduction
+
+With the problem framed, it's time to get the data. In a company, this might mean finding the right database, asking for access, and writing a script that downloads a fresh copy whenever you need it. Here we'll use the **California housing dataset** that comes with scikit-learn, so you can follow along on any computer.
+
+This topic has one surprisingly important lesson: **set aside a test set almost immediately**, before you look at the data in detail. The reason is a sneaky problem called *data snooping*, which we'll explain below.
+
+### 4.2.1 Loading Data
+
+```python
+from sklearn.datasets import fetch_california_housing
+
+housing = fetch_california_housing(as_frame=True)
+df = housing.frame                       # a pandas DataFrame
+print(df.shape)                          # (20640, 9): 20,640 districts, 8 features + 1 target
+print(df.head())
+```
+
+Each row is one **district** (a small neighbourhood). The columns are:
+
+| Column | Meaning |
+|---|---|
+| `MedInc` | median income in the district (in tens of thousands of dollars) |
+| `HouseAge` | median age of the houses |
+| `AveRooms` | average rooms per household |
+| `AveBedrms` | average bedrooms per household |
+| `Population` | number of people |
+| `AveOccup` | average people per household |
+| `Latitude`, `Longitude` | location |
+| `MedHouseVal` | **target**: median house value (in $100,000s) |
+
+A first look with two pandas commands tells you a lot:
+
+- `df.info()` — number of rows, column types, and how many values are **missing**.
+- `df.describe()` — count, mean, standard deviation, min, max and percentiles of each numeric column.
+
+Things worth noticing in this dataset:
+
+- **Units are scaled** — income is in tens of thousands of dollars, and the target in hundreds of thousands. Always find out what the numbers mean.
+- **Some values are capped.** House values stop at 5.0 (i.e. $500,000) and house age at 52. Districts above these limits were recorded at the cap. If the business needs predictions above $500,000, that's a problem to discuss: collect proper values for those districts or exclude them.
+- **Different scales** — population goes into the thousands, average bedrooms is around 1. Many algorithms need features on similar scales (topic 4.4).
+- **Long tails** — several columns have a few very large values (e.g. `AveOccup`). This can hurt some algorithms; we'll transform them later.
+
+#### Example 1: Read a summary
+
+`df.describe()` shows `HouseAge` with max = 52 and a big spike of districts at exactly 52. What could that mean?
+
+**Solution**
+
+The value is probably **capped**: every district with houses older than 52 years was recorded as 52. The model therefore can't learn anything about really old housing, and the true ages of those districts are unknown. It's worth noting for the business and possibly treating capped districts specially.
+
+### 4.2.2 Random vs Stratified Split
+
+#### Random sampling
+
+The simplest split is to shuffle the rows and keep, say, 20% as the test set:
+
+```python
+from sklearn.model_selection import train_test_split
+
+train_set, test_set = train_test_split(df, test_size=0.2, random_state=42)
+```
+
+Setting `random_state` ensures you get the **same split every time** you run the code. Otherwise, over many runs, your model would eventually see the whole dataset — including the test set.
+
+#### Stratified sampling
+
+Random sampling is fine for large datasets, but it can be unlucky. Imagine a survey of 1,000 people in a country that is 51% women: a random sample might contain only 46% women just by chance, and the survey would be biased.
+
+**Stratified sampling** splits the population into groups called **strata** and samples the **right proportion** from each.
+
+Experts told us that **median income** is a very important predictor of price. So we want the test set to contain the **same mix of income levels** as the whole dataset. Income is continuous, so first we turn it into categories:
+
+```python
+import numpy as np
+import pandas as pd
+
+df["income_cat"] = pd.cut(df["MedInc"],
+                          bins=[0, 1.5, 3.0, 4.5, 6.0, np.inf],
+                          labels=[1, 2, 3, 4, 5])          # 5 income groups
+
+strat_train, strat_test = train_test_split(
+    df, test_size=0.2, stratify=df["income_cat"], random_state=42)
+
+print(strat_test["income_cat"].value_counts(normalize=True).sort_index())
+print(df["income_cat"].value_counts(normalize=True).sort_index())    # nearly identical proportions
+
+for s in (strat_train, strat_test):
+    s.drop(columns="income_cat", inplace=True)     # helper column no longer needed
+```
+
+Choose strata wisely: there should be enough examples in each group (a few hundred, not three).
+
+> 🎬 **Animation idea:** a bag of marbles in five colours (income groups). Random sampling grabs a handful whose colour mix is a bit off; stratified sampling takes the right number of each colour, and two bar charts show the proportions matching.
+
+#### Example 2: Why stratify here?
+
+Suppose 3.5% of all districts are in the lowest income group, and a random test set of 4,128 districts happened to contain only 3.0%. With stratification it would contain how many low-income districts, roughly?
+
+**Solution**
+
+About 3.5% of 4,128 ≈ **144** districts, matching the full dataset. The random split gave about 124 (3.0%) — a small but avoidable bias that would make the test score less representative for poorer districts.
+
+### 4.2.3 Data Snooping
+
+Why create the test set **before** exploring the data?
+
+Your brain is an amazing pattern-detector — which is exactly the danger. If you study the whole dataset, including the future test set, you might notice something interesting in it and, without meaning to, pick a model or features that suit those particular examples. Your test score will then be **too optimistic**, and the model will disappoint in production. This is called **data snooping bias**.
+
+So the rule is:
+
+1. Load the data and take only a **quick** look (structure, units, obvious problems).
+2. **Split off the test set and put it aside.**
+3. Do all further exploration, cleaning and modelling on the **training set only**.
+
+#### Example 3: Snooping or not?
+
+Which of these is data snooping? (a) Checking that the test set has no missing target values right after splitting. (b) Plotting correlations on the whole dataset to choose features. (c) Choosing the strata for the split based on domain knowledge that income matters.
+
+**Solution**
+
+(b) is **data snooping** — feature choices would be influenced by test examples. (a) is a basic sanity check that doesn't guide modelling decisions. (c) uses outside knowledge, not patterns found in the test data, so it's fine.
+
+> 💡 **Common mistake:** when the dataset gets updated later (new rows added), re-running a random split can move old training rows into the test set and vice versa. For datasets that grow over time, split by a stable ID (for example, using a hash of each row's ID) so a row always lands in the same set.
+
+> ✅ **Check yourself:** Why do we drop the `income_cat` column after splitting?
+>
+> *Answer:* It was only a helper for stratified sampling. It's just a coarser copy of `MedInc`, so keeping it wouldn't add information — and it would be one more column to process.
+
+> **Key takeaways**
+> - Get the data with a repeatable script; check structure, units, missing values, caps and scales with `info()` and `describe()`.
+> - Split off a test set **early** and fix the random seed.
+> - Use **stratified sampling** on an important feature so the test set represents the whole population.
+> - Explore only the training set to avoid **data snooping bias**.

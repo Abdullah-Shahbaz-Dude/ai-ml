@@ -1,0 +1,130 @@
+---
+title: "3.2 Cross-Validation"
+description: "k-fold cross-validation, stratified folds for classification, and how to read and report cross-validation scores."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Hyperparameter Tuning and Model Selection") and Ch. 2 ("Better Evaluation Using Cross-Validation"). Written in our own words.
+
+## Introduction
+
+A single validation set has two weaknesses:
+
+1. **It wastes data.** The examples in it are never used for training.
+2. **It is noisy.** If the validation set happens to contain unusually easy or hard examples, your score is misleading. A different random split could give a noticeably different score.
+
+**Cross-validation** solves both. Instead of one split, it makes **several** splits, so every example is used for training *and* for validation — just never at the same time. You then average the scores. It's like taking several practice exams made from different question banks, rather than judging yourself on one.
+
+### 3.2.1 k-Fold Cross-Validation
+
+The most common method is **k-fold cross-validation**:
+
+1. Split the training data into **k** equal parts, called **folds** (often k = 5 or 10).
+2. **Round 1:** train on folds 2–k, validate on fold 1.
+3. **Round 2:** train on folds 1, 3–k, validate on fold 2.
+4. …repeat until each fold has been the validation fold exactly once.
+5. **Average** the k validation scores.
+
+```
+             fold 1   fold 2   fold 3   fold 4   fold 5
+ round 1:   [ VAL ]  [train]  [train]  [train]  [train]   → score 1
+ round 2:   [train]  [ VAL ]  [train]  [train]  [train]   → score 2
+ round 3:   [train]  [train]  [ VAL ]  [train]  [train]   → score 3
+ round 4:   [train]  [train]  [train]  [ VAL ]  [train]   → score 4
+ round 5:   [train]  [train]  [train]  [train]  [ VAL ]   → score 5
+                                                    average → CV score
+```
+
+**Trade-offs of k:**
+
+- Larger k → each model trains on more data and the estimate is less biased, but you train k models, so it takes longer.
+- **k = 5 or 10** is a good balance for most problems.
+- The extreme, k = number of examples, is called **leave-one-out** cross-validation — accurate but very slow, mostly used for tiny datasets.
+
+The test set stays **outside** this process — cross-validation is done only on the training part.
+
+> 🎬 **Animation idea:** five coloured blocks in a row; a "VAL" highlight slides from block 1 to block 5, a mini-model trains on the others each time, and five scores drop into a bar chart whose average line is drawn at the end.
+
+#### Example 1: Count the training runs
+
+You compare 4 different models using 10-fold cross-validation. How many times do you train a model in total? How much of the data does each training run use?
+
+**Solution**
+
+Each model is trained 10 times → **4 × 10 = 40** training runs. Each run uses **9/10 = 90%** of the training data (all folds but one).
+
+### 3.2.2 Stratified Folds
+
+For **classification**, plain random folds can be unlucky: if only 5% of examples are "fraud", one fold might get 2% and another 9%. Scores would then vary for reasons that have nothing to do with the model.
+
+**Stratified k-fold** fixes this: it makes each fold have **the same class proportions** as the whole dataset. scikit-learn uses stratified folds automatically for classifiers in `cross_val_score`.
+
+Other variants for special data:
+
+| Data | Use | Why |
+|---|---|---|
+| imbalanced classes | `StratifiedKFold` | keeps class ratios equal in every fold |
+| several rows per person/group | `GroupKFold` | keeps each group entirely in one fold (no leakage) |
+| time series | `TimeSeriesSplit` | always trains on the past and validates on the future |
+
+#### Example 2: Why stratify?
+
+A dataset has 1,000 emails, 50 of them spam (5%). With 5 random folds of 200 emails, could a fold contain no spam at all? What does stratification guarantee?
+
+**Solution**
+
+It's unlikely but possible for a random fold to have very few spam emails (or even none), which would make its score meaningless for spam detection. **Stratified** folds guarantee about **10 spam emails in each fold** (5% of 200), so every round is a fair test.
+
+### 3.2.3 Reading CV Scores
+
+Cross-validation gives you **k scores**, not one. Report both:
+
+- the **mean** — your best estimate of performance;
+- the **standard deviation** — how much the score varies between folds. A large spread means the estimate is uncertain (or the model is unstable).
+
+For example: "accuracy = 0.87 ± 0.02 (5-fold CV)".
+
+Comparing two models:
+
+- Model A: 0.870 ± 0.020
+- Model B: 0.875 ± 0.030
+
+The difference (0.005) is far smaller than the spread, so **you can't really say B is better**. Prefer the simpler or faster model, or gather more data.
+
+> 💡 **Common mistakes with cross-validation**
+> - **Preprocessing outside the folds.** If you scale or fill missing values using the whole dataset before cross-validation, information from each validation fold leaks into training. Put preprocessing **inside a pipeline** so it is re-fitted on each training fold (shown below).
+> - **Using it on the test set.** Cross-validation is for choosing and tuning models; the test set is still used once at the very end.
+> - **Shuffling time series.** Use `TimeSeriesSplit` instead.
+
+#### Example 3: Interpret the scores
+
+5-fold CV accuracies for a model are 0.91, 0.88, 0.90, 0.62, 0.89. What would you report, and what would you investigate?
+
+**Solution**
+
+The mean is (0.91 + 0.88 + 0.90 + 0.62 + 0.89) / 5 = **0.84**, but one fold (0.62) is far below the others. Investigate that fold: it may contain a different kind of data (a different time period, region or customer group), data errors, or a class the model handles badly. The mean alone would hide this problem.
+
+```python
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+X, y = load_breast_cancer(return_X_y=True)
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))   # scaling refit inside each fold
+
+scores = cross_val_score(model, X, y, cv=5, scoring="accuracy")   # stratified 5-fold for classifiers
+print(scores)
+print(f"{scores.mean():.3f} ± {scores.std():.3f}")
+```
+
+> ✅ **Check yourself:** Why is cross-validation especially useful for small datasets?
+>
+> *Answer:* With little data, a single validation split wastes precious examples and gives a noisy score. Cross-validation uses **every example for both training and validation** (in different rounds) and averages several scores, giving a more reliable estimate.
+
+> **Key takeaways**
+> - k-fold CV trains k models, each validated on a different fold, and averages the scores.
+> - Use **stratified** folds for classification, **group** folds for grouped data, and **time-series** splits for time-ordered data.
+> - Report **mean ± standard deviation**; small differences inside the spread aren't meaningful.
+> - Keep preprocessing inside a pipeline to avoid leakage between folds.

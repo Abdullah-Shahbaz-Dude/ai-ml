@@ -1,0 +1,141 @@
+---
+title: "4.5 Feature Engineering"
+description: "Create better inputs for your model: combine attributes into more meaningful ones, transform skewed features, and bucketize numbers into ranges."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Experiment with Attribute Combinations", "Feature Scaling and Transformation", "Custom Transformers"). Written in our own words.
+
+## Introduction
+
+A chef can only cook as well as the ingredients allow. In machine learning, the **features** are the ingredients. **Feature engineering** means creating features that make the pattern **easier for the model to see**.
+
+Often, the raw columns aren't in the most useful form. "Total rooms in a district" isn't very informative on its own — a district may simply be big. "Rooms **per household**" tells you much more about how large homes are. Good feature engineering frequently improves a model more than switching to a fancier algorithm, especially for tabular data.
+
+This topic covers three common techniques:
+
+1. **combining** attributes;
+2. **transforming** skewed features;
+3. **bucketizing** numbers into ranges.
+
+### 4.5.1 Combining Attributes
+
+Look for **ratios, differences and products** that match how the world works. In housing data, useful combinations include:
+
+| New feature | Formula | Why it helps |
+|---|---|---|
+| rooms per household | total rooms ÷ households | size of a typical home |
+| bedroom ratio | total bedrooms ÷ total rooms | homes with relatively fewer bedrooms tend to be pricier |
+| people per household | population ÷ households | crowding |
+| distance to the coast / a city | from latitude, longitude | location effects the map showed us |
+
+(The scikit-learn version of the dataset already provides `AveRooms`, `AveBedrms` and `AveOccup` — averages per household — which are exactly such combinations.)
+
+After adding features, **check whether they help**: look at their correlation with the target, and more importantly, compare the model's cross-validated error **with and without** them.
+
+```python
+from sklearn.datasets import fetch_california_housing
+
+df = fetch_california_housing(as_frame=True).frame
+df["bedroom_ratio"] = df["AveBedrms"] / df["AveRooms"]
+df["rooms_per_person"] = df["AveRooms"] / df["AveOccup"]
+
+print(df.corr()["MedHouseVal"].sort_values(ascending=False))
+```
+
+You'll find `bedroom_ratio` is **negatively** correlated with price (more of the rooms are bedrooms → smaller, cheaper homes) and more strongly than the raw bedroom count.
+
+#### Example 1: Design a feature
+
+A bike-rental dataset has `start_time` and `end_time` for each ride, and you want to predict the fare. What feature would you create?
+
+**Solution**
+
+**Ride duration** = end_time − start_time (in minutes). Fares usually depend on how long the bike was used, so this single number is far more directly useful than the two raw timestamps. Hour of day and day of week (from `start_time`) could also help.
+
+### 4.5.2 Transforming Skewed Features
+
+Many real features have a **long right tail**: most values are small, a few are huge (population, income, prices, counts). Linear models, k-NN and neural networks handle these poorly — the few huge values dominate.
+
+The most common fix is a **logarithm**: it turns multiplication into addition, so 10 → 1, 100 → 2, 1,000 → 3 (in base 10). Big values get pulled in, and the distribution becomes closer to a bell shape.
+
+| Original value | log₁₀(value) |
+|---|---|
+| 10 | 1 |
+| 1,000 | 3 |
+| 100,000 | 5 |
+
+Other useful transforms:
+
+- **square root** — a milder squeeze than log;
+- **log of (x + 1)** — when the feature can be 0 (log of 0 is undefined);
+- **ratios to a reference** — e.g. "income relative to the state average".
+
+The **target** can be skewed too. If you predict prices with a long tail, it can help to train on log(price) and convert predictions back with the exponential. scikit-learn's `TransformedTargetRegressor` does this automatically.
+
+> 🎬 **Animation idea:** a histogram with a long right tail. A slider applies "√x" then "log x" — the tail shrinks and the histogram turns into a near-symmetric bell, while a small linear-regression meter shows its error dropping.
+
+#### Example 2: Why log?
+
+Three districts have populations 300, 3,000 and 30,000. In raw terms, the gaps are 2,700 and 27,000. What are the gaps after a base-10 log, and why might that be better for a model?
+
+**Solution**
+
+log₁₀ gives about 2.48, 3.48 and 4.48 — **equal gaps of 1**. Each step is "ten times bigger", which matches how such quantities often behave: going from 300 to 3,000 people matters about as much as going from 3,000 to 30,000. Without the log, the model would treat the second jump as ten times more important.
+
+### 4.5.3 Bucketizing
+
+**Bucketizing** (or *binning*) replaces a number with the **range** it falls into: ages 0–17, 18–34, 35–54, 55+.
+
+When it helps:
+
+- the relationship is **not smooth** — e.g. a minimum legal age, tax brackets;
+- the feature has a **multimodal** (several-humps) distribution — e.g. house age in a city built in two big waves;
+- you want a model to treat a numeric feature as **categories** (then one-hot encode the buckets).
+
+When it hurts: you throw away detail inside each bucket. Don't bucketize just out of habit.
+
+A related trick for features with several peaks: add a **similarity feature** that measures how close each value is to an important reference value — for example, how close a district's latitude/longitude is to a major city. Géron uses a Gaussian (RBF) similarity for this; the idea is "1 when very close, falling smoothly to 0 when far away."
+
+#### Example 3: Bucket boundaries
+
+You bucketize `MedInc` (median income, in $10,000s) into [0, 1.5), [1.5, 3), [3, 4.5), [4.5, 6), [6, ∞). Which bucket does a district with median income $52,000 fall into?
+
+**Solution**
+
+$52,000 = 5.2 in tens of thousands → the bucket **[4.5, 6)**, the fourth one.
+
+#### Putting it in a pipeline
+
+Feature engineering steps should live **inside the pipeline**, so they're applied consistently to training, test and production data:
+
+```python
+import numpy as np
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import FunctionTransformer, StandardScaler, KBinsDiscretizer
+from sklearn.compose import ColumnTransformer
+
+log_pipeline = make_pipeline(FunctionTransformer(np.log1p), StandardScaler())   # log(x+1), then scale
+bucket = KBinsDiscretizer(n_bins=5, encode="onehot-dense", strategy="quantile")
+
+features = ColumnTransformer([
+    ("log", log_pipeline, ["Population", "AveOccup"]),     # skewed features
+    ("bins", bucket, ["HouseAge"]),                        # bucketized feature
+    ("scaled", StandardScaler(), ["MedInc", "AveRooms", "AveBedrms", "Latitude", "Longitude"]),
+])
+X_feat = features.fit_transform(df.drop(columns=["MedHouseVal", "bedroom_ratio", "rooms_per_person"]))
+print(X_feat.shape)
+```
+
+> 💡 **Common mistake:** creating dozens of features "just in case." Irrelevant features add noise and can cause overfitting (topic 2.2). Add features with a reason, then keep only those that improve validation scores.
+
+> ✅ **Check yourself:** Do tree-based models like random forests need log transforms and scaling?
+>
+> *Answer:* Usually **not**. Trees split on thresholds ("is population > 1,500?"), so they're unaffected by monotonic transforms or scaling. Combining attributes can still help them, though.
+
+> **Key takeaways**
+> - Feature engineering makes patterns easier to learn and often beats switching algorithms.
+> - **Combine** attributes into meaningful ratios and differences; check that they improve validation scores.
+> - **Log-transform** long-tailed features (and sometimes the target).
+> - **Bucketize** when the relationship has steps or multiple peaks — but not by default.
+> - Put all of it inside the pipeline.

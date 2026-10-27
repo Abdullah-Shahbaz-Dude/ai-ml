@@ -1,0 +1,141 @@
+---
+title: "2.1 Bad Data"
+description: "The four ways data can ruin a model: too little data, unrepresentative data and sampling bias, poor-quality data, and irrelevant features."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Main Challenges of Machine Learning"). Written in our own words.
+
+## Introduction
+
+A machine learning project has two main ingredients: a **learning algorithm** and **data**. So there are only two things that can really go wrong — a **bad algorithm** or **bad data**. This topic is about the second, which is by far the more common problem in practice.
+
+A useful saying in ML is **"garbage in, garbage out."** A model can only learn what the data show it. If the examples are too few, unfair, messy or about the wrong things, even the smartest algorithm will learn the wrong lessons.
+
+We will look at four kinds of bad data:
+
+1. not enough data;
+2. data that don't represent the real world;
+3. poor-quality (noisy, wrong, missing) data;
+4. irrelevant features.
+
+### 2.1.1 Not Enough Data
+
+A toddler can learn what an apple is after seeing a few apples. Most ML algorithms are not that clever: even simple problems often need **thousands of examples**, and complex ones like image or speech recognition can need **millions** (unless you reuse a model that was already trained on a similar task).
+
+A famous finding (Banko & Brill, 2001, and later Halevy, Norvig & Pereira, 2009 — "The Unreasonable Effectiveness of Data") showed that, for some language tasks, **very different algorithms performed almost equally well once they had enough data**. With little data, the choice of algorithm mattered a lot; with a lot of data, it mattered much less.
+
+The practical lesson:
+
+- Collecting more good data is often the **most effective** way to improve a model.
+- But data can be expensive, so it is worth trying better features and better algorithms too.
+
+Signs you don't have enough data:
+
+- the model's results change a lot each time you train with a slightly different sample;
+- training accuracy is high but accuracy on new data is much lower (overfitting — next topic);
+- some classes have only a handful of examples.
+
+#### Example 1: Where to spend effort
+
+A team has 300 labelled product photos and a model with 70% accuracy. They could spend a month tuning the algorithm or a month labelling 3,000 more photos. Which is usually the better first bet, and why?
+
+**Solution**
+
+Usually **labelling more photos**. With only 300 examples, the model has seen too few variations (lighting, angles, backgrounds) to learn the real patterns. More representative data often gives a bigger jump than clever tuning. (Reusing a model pre-trained on millions of photos — transfer learning — is another powerful option.)
+
+### 2.1.2 Nonrepresentative Data & Sampling Bias
+
+To generalise well, the training data must **represent the cases the model will face in the real world**. If they don't, the model learns a distorted picture.
+
+**Sampling noise** — with a small sample, you can get unrepresentative data just by bad luck.
+
+**Sampling bias** — even a huge sample can be unrepresentative if the **way it was collected is flawed**. A famous example: in the 1936 US presidential election, the *Literary Digest* poll surveyed about 10 million people and predicted the wrong winner by a large margin. Why?
+
+- Its mailing lists came from telephone directories, magazine subscribers and club members — groups that were wealthier than average and tended to vote for one party.
+- Fewer than 25% of people responded, and the people who bother to reply to polls are not typical either (**nonresponse bias**).
+
+More data didn't help, because the data were biased **in a systematic way**.
+
+Modern ML examples:
+
+- A face-recognition model trained mostly on photos of light-skinned adults performs worse on children and darker-skinned people.
+- A model predicting loan defaults trained only on customers who were **approved** for loans knows nothing about the people who were rejected.
+- A "music you'll like" model trained on users of one country recommends badly to users elsewhere.
+
+> 💡 **Common mistake:** assuming a big dataset is automatically a good one. Always ask: **who or what is missing from this data?**
+
+#### Example 2: Find the bias
+
+A city wants to predict which roads need repair and trains a model on pothole reports submitted through a smartphone app. What bias might the data have?
+
+**Solution**
+
+Reports come only from people who **have smartphones, know about the app and bother to report** — often wealthier or younger neighbourhoods. Roads in other areas may be just as damaged but appear "fine" in the data. The model could then direct repairs away from areas that need them most. Better data might come from systematic inspections or sensors on city buses that drive every route.
+
+### 2.1.3 Poor-Quality Data
+
+Real data are messy. Common problems:
+
+| Problem | Example |
+|---|---|
+| **errors** | a person's age recorded as 230 |
+| **noise** | a slightly faulty sensor adds random jitter |
+| **outliers** | one house listed at $1 by mistake |
+| **missing values** | 5% of customers never gave their income |
+| **inconsistent formats** | "USA", "U.S.", "United States" in the same column |
+| **wrong labels** | some cat photos labelled "dog" |
+
+The model can't tell a real pattern from a mistake, so it will try to learn the mistakes too.
+
+That is why data scientists often spend **most of their time cleaning data**. Typical fixes:
+
+- **Outliers:** if clearly wrong, remove or correct them.
+- **Missing values:** drop the feature, drop those rows, or fill them in (for example with the median) — and sometimes train models with and without the filled-in values to compare.
+- **Inconsistent values:** standardise them ("USA" everywhere).
+- **Wrong labels:** have humans double-check a sample of the labels, especially for the classes the model gets most confused about.
+
+#### Example 3: Clean a small column
+
+A "years of experience" column contains: 3, 5, —, 4, 60, 6, 2 (— means missing). What would you do with the "—" and the "60"?
+
+**Solution**
+
+- **60** is suspicious for years of experience in most jobs (it could be a typo for 6). Check the source if possible; otherwise remove or correct it.
+- For the **missing value**, a simple fix is to fill it with the **median** of the valid values. After removing 60, the valid values are 2, 3, 4, 5, 6, whose median is **4**.
+
+### 2.1.4 Irrelevant Features
+
+A system can only learn well if the features carry **useful information** about the target. If you try to predict house prices from the colour of the front door and the owner's favourite film, no algorithm will do well.
+
+**Feature engineering** — coming up with a good set of features — is a key part of most ML projects. It involves:
+
+- **Feature selection:** keep the most useful features and drop the rest. Fewer, better features make models faster, simpler and often more accurate.
+- **Feature extraction:** combine existing features into a more useful one. For example, "price per square metre" or "age of house at time of sale".
+- **Creating new features** by gathering new data — for example, adding "distance to the nearest school".
+
+Too many irrelevant features is also harmful: the model may find **coincidental patterns** in them that don't hold for new data.
+
+> 🎬 **Animation idea:** four "data filters" in a row — "enough?", "representative?", "clean?", "relevant?". Raw data pass through each one; at each stage some problems (missing values, biased groups, junk columns) are caught and removed before the data reach the model.
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({"experience": [3, 5, None, 4, 60, 6, 2],
+                   "country": ["USA", "U.S.", "USA", "United States", "USA", "USA", "U.S."]})
+
+df = df[df["experience"].isna() | (df["experience"] < 50)]          # drop the impossible 60
+df["experience"] = df["experience"].fillna(df["experience"].median())  # fill missing with median
+df["country"] = df["country"].replace({"U.S.": "USA", "United States": "USA"})  # standardise
+print(df)
+```
+
+> ✅ **Check yourself:** You collected 5 million tweets to train a model that predicts how the whole population will vote. What is the main risk?
+>
+> *Answer:* **Sampling bias.** People who tweet about politics are not a representative sample of all voters. Collecting more tweets won't fix a biased collection method.
+
+> **Key takeaways**
+> - "Garbage in, garbage out": data problems are the most common cause of bad models.
+> - More data helps a lot — but only if it is **representative**; sampling bias doesn't shrink with size.
+> - Clean errors, outliers, missing values and inconsistent formats before training.
+> - Good **feature engineering** (selection, extraction, new features) often matters more than the algorithm.

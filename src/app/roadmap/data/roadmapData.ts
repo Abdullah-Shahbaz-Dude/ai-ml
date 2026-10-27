@@ -687,7 +687,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Derive linear models from first principles with normal equations (X^T X)^-1 X^T y and residual sum of squares.",
         keySkills: ["Ordinary Least Squares Proof", "MSE Loss Convexity", "Residual Diagnostics", "Normal Equations"],
-        lessonHref: "/ai-ml/machine-learning/fundamentals",
+        lessonHref: "/ai-ml/machine-learning/foundations",
         hasVideo: false,
       },
       {
@@ -699,7 +699,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Map unbounded logits to [0,1] probabilities using the logistic sigmoid and derive binary cross-entropy loss.",
         keySkills: ["Sigmoid Activation", "Log-Odds Logits", "Binary Cross-Entropy", "Decision Thresholds"],
-        lessonHref: "/ai-ml/machine-learning/fundamentals",
+        lessonHref: "/ai-ml/machine-learning/foundations",
         hasVideo: false,
       },
       {
@@ -711,7 +711,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Construct recursive feature space partitions using Shannon entropy, Gini impurity, and bootstrap bagging.",
         keySkills: ["Information Gain", "Gini Impurity", "Bootstrap Aggregation", "Out-Of-Bag Error"],
-        lessonHref: "/ai-ml/machine-learning/algorithms",
+        lessonHref: "/ai-ml/machine-learning/classic-algorithms",
         hasVideo: false,
       },
       {
@@ -723,7 +723,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Control model capacity and variance: prove L1 diamond sparsity vs. L2 weight decay shrinkage geometrically.",
         keySkills: ["L1 Lasso Sparsity Proof", "L2 Ridge Weight Shrinkage", "Bias-Variance Tradeoff", "ElasticNet"],
-        lessonHref: "/ai-ml/machine-learning/regularization",
+        lessonHref: "/ai-ml/machine-learning/supervised-learning/regularized-linear-models/4-1-ridge-regression",
         hasVideo: false,
       },
       {
@@ -735,7 +735,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Fit sequential decision trees to negative gradient residuals with second-order Taylor approximations.",
         keySkills: ["Residual Boosting", "Second-Order Hessian Fits", "Histogram Binning", "Tree Pruning"],
-        lessonHref: "/ai-ml/machine-learning/algorithms",
+        lessonHref: "/ai-ml/machine-learning/classic-algorithms",
         hasVideo: false,
       },
       {
@@ -747,7 +747,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Navigate high-dimensional non-convex loss surfaces, escaping saddle points using Momentum, Adam, and AdamW.",
         keySkills: ["Saddle Point Escapes", "SGD with Momentum", "AdamW Weight Decay", "Learning Rate Schedulers"],
-        lessonHref: "/ai-ml/machine-learning/loss-and-optimization",
+        lessonHref: "/ai-ml/machine-learning/supervised-learning/linear-regression/3-3-gradient-descent",
         labSlug: "optimizer-arena",
         labTitle: "Optimizer Arena: Loss Landscapes & Descent",
         hasVideo: false,

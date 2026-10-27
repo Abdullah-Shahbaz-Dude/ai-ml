@@ -1,0 +1,167 @@
+---
+title: "1.2 Types of ML Systems"
+description: "Supervised, unsupervised, semi- and self-supervised, and reinforcement learning — explained with everyday examples."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Types of Machine Learning Systems — Training Supervision"). Written in our own words.
+
+## Introduction
+
+Think about the different ways people learn:
+
+- A student with a **teacher** who marks every answer right or wrong.
+- A tourist in a new city who walks around and slowly notices **groups** of similar neighbourhoods — nobody tells them the names.
+- A child learning to ride a bike who **tries, falls, adjusts** and gets better through rewards (staying up) and penalties (falling).
+
+Machine learning systems learn in the same different ways. The biggest difference between them is **how much "supervision" they get** — that is, whether the training examples come with the correct answers or not.
+
+The four main families are:
+
+| Type | Gets correct answers? | Everyday analogy |
+|---|---|---|
+| **Supervised** | yes, for every example | learning with a teacher |
+| **Unsupervised** | no | exploring and finding groups yourself |
+| **Semi-/self-supervised** | for a few, or creates its own | a teacher for some lessons, self-study for the rest |
+| **Reinforcement** | only rewards and penalties | learning a game by playing it |
+
+### 1.2.1 Supervised
+
+In **supervised learning**, every training example comes with the **correct answer**, called a **label**. The model's job is to learn the connection between the features and the label, so it can predict labels for new examples.
+
+There are two main kinds of supervised tasks:
+
+**1. Classification — predict a category.**
+
+- Is this email *spam* or *not spam*?
+- Which digit (0–9) is in this image?
+- Is this tumour *benign* or *malignant*?
+
+**2. Regression — predict a number.**
+
+- What will this house sell for?
+- How many bikes will be rented tomorrow?
+- What temperature will it be at noon?
+
+> 💡 A quick way to tell them apart: if the answer is a **name or a group**, it's classification; if the answer is a **quantity you could measure**, it's regression.
+
+Many algorithms can do both. For example, *logistic regression* — despite its name — is mostly used for classification, because it outputs the probability of belonging to a class.
+
+#### Example 1: Classification or regression?
+
+For each task, say whether it is classification or regression: (a) predicting a student's exam score out of 100; (b) predicting whether a customer will cancel their subscription; (c) predicting tomorrow's electricity demand in megawatts; (d) recognising which of 10 bird species is in a photo.
+
+**Solution**
+
+(a) **Regression** — a score is a number. (b) **Classification** — two categories: cancel / stay. (c) **Regression** — a measured quantity. (d) **Classification** — one of 10 categories.
+
+### 1.2.2 Unsupervised
+
+In **unsupervised learning**, the training data have **no labels at all**. The system has to discover structure on its own. Common tasks:
+
+**Clustering** — group similar examples together.
+A shop's customers might naturally fall into groups like "weekend bargain hunters", "busy professionals who buy online", and "students". Nobody labelled them; the algorithm finds the groups.
+
+**Dimensionality reduction** — simplify data without losing much information.
+A dataset with 500 features can often be squeezed into 20 well-chosen features. This speeds up other algorithms, saves memory, and lets us **visualise** high-dimensional data on a 2-D plot.
+
+**Anomaly detection** — find unusual examples.
+A system learns what *normal* credit-card transactions look like, then raises an alert for one that doesn't fit — possibly fraud.
+
+**Association rule learning** — find things that occur together.
+Supermarket data might reveal that people who buy barbecue sauce and crisps often also buy steak.
+
+> 🎬 **Animation idea:** grey, unlabelled dots appear on a scatter plot; the clustering algorithm "paints" them into three coloured groups, step by step, with no labels ever shown.
+
+#### Example 2: Choosing a family
+
+A news website has 2 million articles and no tags. It wants to automatically group articles about similar topics. Supervised or unsupervised? Which task?
+
+**Solution**
+
+**Unsupervised** — there are no labels. The task is **clustering**: grouping articles with similar words and themes. (Later, a human could look at each cluster and give it a name like "sports" or "politics".)
+
+### 1.2.3 Semi- & Self-Supervised
+
+Labelling data is often **expensive**: a doctor has to examine each scan, a human has to transcribe each recording. So we often have **a few labelled examples and a lot of unlabelled ones**.
+
+**Semi-supervised learning** uses both. A typical recipe:
+
+1. Use an unsupervised method to group the unlabelled data into clusters.
+2. Label just one or two examples per cluster.
+3. Spread that label to the rest of the cluster, then train a normal supervised model.
+
+Photo apps do this: they automatically group photos of the same person (unsupervised), then you only need to tell the app the person's name once.
+
+**Self-supervised learning** goes further: the system **creates its own labels from unlabelled data**. For example:
+
+- hide a word in a sentence and train the model to guess it ("The cat sat on the ___");
+- hide part of an image and train the model to fill it in.
+
+No human labels are needed, yet the model learns a lot about language or images. Large language models are trained exactly this way — by predicting the next word in huge amounts of text. The knowledge learned can then be **transferred** to a task you care about, with only a few labelled examples (this is called *transfer learning*; see the Advanced & Production ML tab).
+
+#### Example 3: Spot the self-supervised task
+
+A team takes millions of unlabelled product photos, randomly rotates each by 0°, 90°, 180° or 270°, and trains a model to predict the rotation angle. Is this supervised, unsupervised or self-supervised?
+
+**Solution**
+
+**Self-supervised.** The labels (the rotation angles) are generated automatically from unlabelled data. To predict the rotation, the model must learn what objects normally look like — useful knowledge it can later reuse for real tasks such as product classification.
+
+### 1.2.4 Reinforcement Learning
+
+**Reinforcement learning (RL)** is different from all the above. There is no fixed dataset of right answers. Instead:
+
+- an **agent** (the learner) lives in an **environment**;
+- it observes the situation and chooses an **action**;
+- it receives a **reward** (or a penalty, i.e. a negative reward);
+- over many attempts, it learns a **policy** — a strategy for choosing actions — that collects the most reward over time.
+
+| RL term | Bike-riding analogy | Game-playing robot |
+|---|---|---|
+| agent | the child | the AI player |
+| environment | the road | the game |
+| action | pedal, steer, brake | move left, jump, shoot |
+| reward | staying up, getting home | points, winning |
+| policy | "lean into turns" | which move to play in each situation |
+
+Famous examples: DeepMind's AlphaGo, which beat the world Go champion; robots that learn to walk; systems that control data-centre cooling. RL is also used to fine-tune chatbots so their answers match human preferences.
+
+RL is powerful but **data-hungry and harder to train**: an agent may need millions of attempts, so it is often trained in a simulator first.
+
+#### Example 4: Name the RL parts
+
+A warehouse robot must learn to move boxes to the right shelf as fast as possible without hitting anything. Identify the agent, environment, actions and reward.
+
+**Solution**
+
+- **Agent:** the robot's control software.
+- **Environment:** the warehouse (shelves, boxes, people, obstacles).
+- **Actions:** move forward/back, turn, pick up, put down.
+- **Reward:** positive for each box placed correctly, a bonus for speed, a big penalty for collisions.
+
+```python
+from sklearn.linear_model import LogisticRegression   # supervised: needs labels y
+from sklearn.cluster import KMeans                     # unsupervised: no labels
+
+X = [[1, 2], [1, 4], [5, 7], [6, 8], [1, 3], [6, 7]]
+y = [0, 0, 1, 1, 0, 1]
+
+clf = LogisticRegression().fit(X, y)          # learns from features AND labels
+print(clf.predict([[5, 6]]))                  # -> [1]
+
+km = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)   # learns from features only
+print(km.labels_)                             # cluster ids it discovered by itself
+```
+
+Notice the difference in the code: the supervised model's `fit` receives **`X` and `y`**, while the unsupervised model's `fit` receives **only `X`**.
+
+> ✅ **Check yourself:** A bank has a million past transactions, of which 2,000 were confirmed as fraud by investigators. It wants to catch fraud in new transactions. Which learning type(s) could it use?
+>
+> *Answer:* **Supervised classification** (using the 2,000 confirmed fraud cases as labels) is the natural choice. **Unsupervised anomaly detection** is also useful to catch new kinds of fraud that look unlike anything labelled before. Many real systems combine both.
+
+> **Key takeaways**
+> - **Supervised:** examples come with labels → classification (categories) or regression (numbers).
+> - **Unsupervised:** no labels → clustering, dimensionality reduction, anomaly detection, association rules.
+> - **Semi-/self-supervised:** few or self-made labels — the trick behind modern large models.
+> - **Reinforcement:** an agent learns a policy from rewards by acting in an environment.

@@ -1,0 +1,141 @@
+---
+title: "2.2 Overfitting & Underfitting"
+description: "What it looks like when a model memorises the training data or is too simple to learn anything — and the practical ways to fix each."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 1 ("Overfitting the Training Data", "Underfitting the Training Data"). Written in our own words.
+
+## Introduction
+
+Imagine two students preparing for a maths exam:
+
+- **Student A** memorises the exact answers to every practice question. On the practice test they score 100%. On the real exam, with slightly different numbers, they are lost.
+- **Student B** barely studies and only remembers "the answer is usually around 10." They do badly on both the practice test and the real exam.
+
+Student A **overfits**: they learned the practice questions too well, including their accidental details, instead of the general method. Student B **underfits**: they didn't learn enough to capture the real pattern.
+
+The goal of ML is to be like **Student C**, who learns the **general method** and does well on questions they've never seen. This topic explains how to recognise and fix both problems.
+
+### 2.2.1 What Overfitting Looks Like
+
+**Overfitting** means the model performs **well on the training data but badly on new data**. It has learned the **noise** — random quirks of the particular training examples — as if it were a real pattern.
+
+Humans do this too: after one rude taxi driver in a new city, you might conclude "all taxi drivers there are rude." That's overgeneralising from too little evidence.
+
+Overfitting happens when the model is **too complex for the amount and noisiness of the data**. For example, fitting a very wiggly curve through 10 noisy points: the curve passes exactly through every point (zero training error), but between and beyond the points it swings wildly, so its predictions for new points are terrible.
+
+A classic illustration: a very flexible model trained to predict life satisfaction from many country features might discover that countries with a **"w" in their name** have high satisfaction (New Zealand, Norway, Sweden, Switzerland). That's pure coincidence in the training data. It won't hold for Rwanda or Zimbabwe.
+
+**How to spot it:**
+
+| Training error | Error on new (validation) data | Diagnosis |
+|---|---|---|
+| low | **much higher** | overfitting |
+
+> 🎬 **Animation idea:** 10 noisy points along a gentle curve. A slider increases model complexity (polynomial degree 1 → 15). The fitted curve goes from a stiff line (underfit) to a smooth curve (good fit) to a wild zig-zag through every point (overfit). Two meters show training error falling steadily while validation error falls, then rises again.
+
+#### Example 1: Diagnose from numbers
+
+A model predicting house prices has an average error of $2,000 on the training houses but $45,000 on houses it hasn't seen. What is happening?
+
+**Solution**
+
+The error on new houses is **more than 20 times** the training error. The model has memorised details of the training houses rather than learning general price patterns — it is **overfitting**.
+
+### 2.2.2 Fixing Overfitting
+
+You can fight overfitting in several ways:
+
+1. **Simplify the model.**
+   - Choose a model with fewer parameters (a straight line instead of a 15th-degree curve).
+   - Use fewer features — drop irrelevant ones.
+
+2. **Constrain the model — regularization.**
+   Regularization keeps a model from becoming too extreme. Think of the parameters as knobs: regularization adds a "spring" that pulls each knob back toward zero, so the model can only turn a knob far if the data really demand it. The strength of this spring is a **hyperparameter** (a setting chosen before training, not learned from the data).
+   - Weak regularization → a flexible model that may overfit.
+   - Strong regularization → a very stiff model that may underfit.
+
+3. **Get more training data.**
+   With more examples, random quirks average out and real patterns stand out.
+
+4. **Reduce noise in the data.**
+   Fix data errors and remove outliers (see topic 2.1).
+
+5. **Stop training early** (for models trained step by step): stop when performance on validation data stops improving.
+
+#### Example 2: Choosing a fix
+
+A model trained on 200 examples with 150 features overfits badly. Suggest two fixes that don't require collecting new data.
+
+**Solution**
+
+- **Remove features** — 150 features for 200 examples gives the model too many ways to find coincidences. Keep the most informative ones.
+- **Add regularization** — constrain the model so its parameters can't take extreme values.
+(Also possible: switch to a simpler model.)
+
+### 2.2.3 What Underfitting Looks Like
+
+**Underfitting** is the opposite: the model is **too simple to capture the real pattern**, so it performs badly **even on the training data**.
+
+Example: predicting house prices using a straight line based only on the number of bedrooms. Reality is more complex — location, size and age all matter — so even on the training houses, predictions are poor.
+
+**How to spot it:**
+
+| Training error | Error on new data | Diagnosis |
+|---|---|---|
+| **high** | high (similar) | underfitting |
+
+**Fixes:**
+
+- Choose a **more powerful model** with more parameters (e.g. a curve or tree instead of a straight line).
+- **Give it better features** (feature engineering).
+- **Reduce regularization** — loosen the springs on the parameters.
+- Train longer, if training stopped too early.
+
+#### Example 3: Overfit, underfit or good?
+
+Three models give these average errors (training / validation): Model A: 30 / 31. Model B: 2 / 29. Model C: 9 / 11. Diagnose each.
+
+**Solution**
+
+- **Model A:** high and similar errors → **underfitting** (too simple).
+- **Model B:** tiny training error, large validation error → **overfitting**.
+- **Model C:** low errors with a small gap → **good fit** — this is the one to keep.
+
+| Situation | Symptoms | Fixes |
+|---|---|---|
+| **Underfitting** | high training error, high validation error | more powerful model, better features, less regularization |
+| **Overfitting** | low training error, much higher validation error | simpler model, more data, fewer features, more regularization, early stopping |
+
+```python
+import numpy as np
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import mean_squared_error
+
+rng = np.random.default_rng(0)
+X = np.sort(rng.uniform(0, 1, 20)).reshape(-1, 1)
+y = np.sin(2 * np.pi * X).ravel() + rng.normal(0, 0.2, 20)
+X_new = np.linspace(0, 1, 100).reshape(-1, 1)
+y_new = np.sin(2 * np.pi * X_new).ravel()
+
+for degree in (1, 4, 15):                                  # too simple, about right, too complex
+    model = make_pipeline(PolynomialFeatures(degree), LinearRegression()).fit(X, y)
+    train_err = mean_squared_error(y, model.predict(X))
+    new_err = mean_squared_error(y_new, model.predict(X_new))
+    print(degree, round(train_err, 3), round(new_err, 3))
+```
+
+Run it and you'll see degree 1 with high errors everywhere (underfit), degree 4 with low errors on both, and degree 15 with the lowest training error but a much worse error on new data (overfit).
+
+> ✅ **Check yourself:** Adding more training data helps with overfitting. Does it help with underfitting?
+>
+> *Answer:* Usually **not much**. An underfitting model is too simple to capture the pattern — more examples of the same pattern don't make a straight line able to follow a curve. You need a more powerful model or better features.
+
+> **Key takeaways**
+> - **Overfitting:** great on training data, poor on new data — the model learned noise.
+> - **Underfitting:** poor even on training data — the model is too simple.
+> - Compare **training error vs validation error** to diagnose which one you have.
+> - Fix overfitting with simpler models, regularization, more/cleaner data; fix underfitting with more powerful models, better features, less regularization.

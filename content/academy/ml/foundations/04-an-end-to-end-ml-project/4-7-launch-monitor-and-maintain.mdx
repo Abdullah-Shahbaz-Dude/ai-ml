@@ -1,0 +1,120 @@
+---
+title: "4.7 Launch, Monitor & Maintain"
+description: "Put a trained model into use, watch it for drift and decay once it's live, and keep it healthy with retraining and rollbacks."
+order: 7
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 2 ("Launch, Monitor, and Maintain Your System"). Written in our own words. More depth in the Advanced & Production ML tab.
+
+## Introduction
+
+Training a good model is like building a good car. It still has to be **delivered to customers**, **serviced regularly**, and **repaired** when something goes wrong. A model that sits in a notebook helps nobody.
+
+Once a model is in use, the world keeps changing — new customers, new prices, new behaviour — and its accuracy slowly drops unless someone looks after it. This final topic of the project walks through the three jobs that start **after** training:
+
+1. **deploying** the model so it can be used;
+2. **monitoring** it while it's running;
+3. **maintaining** it with retraining and safe updates.
+
+### 4.7.1 Deploying
+
+#### Save the whole pipeline
+
+Save the **complete pipeline** — preprocessing **and** model — not just the model. Otherwise, production data might be prepared differently from training data, and predictions will be silently wrong.
+
+```python
+import joblib
+
+joblib.dump(final_model, "housing_model.pkl")       # preprocessing + model in one file
+
+loaded = joblib.load("housing_model.pkl")           # later, in the production app
+print(loaded.predict(X_test.iloc[:3]))
+```
+
+(If you used custom functions in the pipeline, the production code must be able to import them too.)
+
+#### Ways to serve predictions
+
+| Option | How it works | Good for |
+|---|---|---|
+| **Inside the app** | the app loads the model file directly | simple projects |
+| **Web service / API** | the app sends data to a prediction service over HTTP and gets the prediction back | sharing one model across many apps; updating the model independently |
+| **Batch jobs** | a scheduled job predicts for many rows at once (e.g. every night) | reports, recommendations prepared in advance |
+| **Cloud platforms** | upload the model to a managed service (e.g. Google Vertex AI, AWS SageMaker) | scaling to lots of traffic without managing servers |
+
+A web service is a common choice: the application stays the same when you swap in an improved model.
+
+#### Example 1: Choose a deployment
+
+(a) A bank wants a monthly report predicting which customers might leave. (b) A shopping app must show a price estimate the moment a user enters their item details. Which serving option fits each?
+
+**Solution**
+
+(a) **Batch job** — predictions are needed once a month for all customers, not instantly. (b) **Web service / API** (online serving) — each request needs an immediate answer.
+
+### 4.7.2 Monitoring for Drift
+
+A model doesn't crash loudly when it gets worse — it just quietly gives **worse predictions**. This is called **model rot**, and its main causes are:
+
+- **Data drift** — inputs change (e.g. incomes rise with inflation; a new phone camera changes photo colours).
+- **Concept drift** — the relationship changes (e.g. after a policy change, the same features now mean different prices).
+- **Broken inputs** — an upstream system starts sending missing values, wrong units or a renamed column.
+
+What to monitor:
+
+| What | How | Example alert |
+|---|---|---|
+| **Model performance** | compare predictions with true outcomes when they arrive | "RMSE this month is 40% higher than at launch" |
+| **Input data** | track each feature's mean, range, % missing, new categories | "MedInc average jumped 25% this week" |
+| **Prediction distribution** | track the spread of predictions | "predicted prices suddenly all much lower" |
+| **System health** | response time, error rate, uptime | "prediction API slower than 500 ms" |
+
+Sometimes true outcomes arrive **late** (house sales take months) or need **human labelling**. Then monitoring the inputs and predictions becomes the early-warning system, and you may ask human raters to check a sample of predictions.
+
+> 🎬 **Animation idea:** a dashboard over time. The input histogram slowly shifts to the right, a drift gauge climbs from green to red, the error line starts rising — and an alert fires, triggering a "retrain" button.
+
+#### Example 2: Spot the problem
+
+Two weeks after launch, the monitoring dashboard shows that 30% of incoming rows have `AveRooms` missing, compared with 0% during training. Predictions still look normal. What's likely happening, and why is it dangerous?
+
+**Solution**
+
+An upstream data source has probably **broken** (a renamed field or a failed join). The pipeline's imputer is filling the gaps with the training median, so predictions look plausible — but they ignore real information for 30% of districts, quietly hurting accuracy. Input monitoring caught what performance monitoring might have missed.
+
+### 4.7.3 Retraining
+
+Since the world keeps changing, plan for **regular retraining** from the start. Ideally, automate as much as possible:
+
+1. **Collect fresh data** regularly and label it (or wait for true outcomes).
+2. **Retrain** the model and fine-tune its hyperparameters with a script.
+3. **Evaluate** the new model on an up-to-date test set and compare it with the current one.
+4. **Deploy only if it's better**, and keep the old version ready.
+
+Safety practices:
+
+- **Version everything:** code, data, preprocessing pipeline and model files, so you can always reproduce or roll back.
+- **Keep backups** of previous models and datasets — if a new model misbehaves, **roll back** quickly.
+- **Roll out gradually:** first send a small share of traffic to the new model (a *canary* release) and compare, or run it silently alongside the old one (*shadow* mode).
+- **Check data quality before retraining**, so a burst of bad data doesn't produce a bad model.
+- Watch performance on **important subgroups** (e.g. regions, customer types), not just overall — a model can improve on average while getting worse for one group.
+
+Automating this cycle (data → training → evaluation → deployment → monitoring) is the core of **MLOps**, covered in the Advanced & Production ML tab.
+
+#### Example 3: Retrain or not?
+
+A retrained model scores 0.47 RMSE on the new test set; the current production model scores 0.49 on the same set. But for districts in one region the new model is clearly worse (0.62 vs 0.51). What would you do?
+
+**Solution**
+
+Don't deploy blindly. Investigate why that region got worse — maybe it's under-represented in the new training data or its data changed. Options: fix the data and retrain, or roll out gradually while monitoring that region. Overall improvements shouldn't come at the expense of one group.
+
+> 💡 **Common mistake:** treating launch as the finish line. In real projects, the work of keeping a model accurate and safe usually takes more time than building it in the first place.
+
+> ✅ **Check yourself:** Why save the whole pipeline instead of only the trained model?
+>
+> *Answer:* The model expects data prepared **exactly** as during training (same imputation values, encodings, scaling). Saving the pipeline guarantees production data go through the identical steps.
+
+> **Key takeaways**
+> - Save and deploy the **whole pipeline**; serve it inside an app, as a web service, as batch jobs or on a cloud platform.
+> - Monitor **performance, inputs, predictions and system health** — models degrade silently due to drift and broken data.
+> - Retrain regularly, version everything, compare against the current model, roll out gradually, and keep rollback ready.

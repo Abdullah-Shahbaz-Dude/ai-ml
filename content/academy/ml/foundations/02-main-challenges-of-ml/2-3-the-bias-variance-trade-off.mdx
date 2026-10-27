@@ -1,0 +1,139 @@
+---
+title: "2.3 The Bias–Variance Trade-off"
+description: "Why every model's error comes from bias, variance and noise, what each one means intuitively, and how to find the balance."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("The Bias/Variance Trade-off"). Written in our own words.
+
+## Introduction
+
+In the last topic we met underfitting and overfitting. The **bias–variance trade-off** is the idea that ties them together and explains **why** they happen.
+
+Picture an archer shooting arrows at a target, practising on different days:
+
+- **Bias** is about **aim**: do the arrows land, on average, around the centre — or consistently off to one side?
+- **Variance** is about **consistency**: are the arrows tightly grouped, or scattered all over the place from one day to the next?
+
+A good archer has **low bias** (aims at the centre) and **low variance** (arrows close together). In ML, each "day" is a different training dataset, and each "arrow" is the model trained on it.
+
+| | Low variance | High variance |
+|---|---|---|
+| **Low bias** | 🎯 accurate and consistent — ideal | right on average but scattered |
+| **High bias** | consistently wrong in the same way | wrong and scattered — worst |
+
+### 2.3.1 Bias
+
+**Bias** is the error caused by **wrong or too-simple assumptions** in the model.
+
+If you assume the relationship is a straight line but it's really a curve, your model will be **systematically wrong** — no matter how much data you give it. Train it on a thousand different datasets and it will make the same kind of mistake every time.
+
+- **High bias → underfitting.**
+- Typical high-bias models: linear models on non-linear data, very shallow decision trees, models with too few features or too much regularization.
+
+> 💡 Note: "bias" here is a statistical term about systematic error. It's different from the *bias term* (the intercept θ₀) in a linear model, and different from *social bias* in data — although all three words are used in ML.
+
+### 2.3.2 Variance
+
+**Variance** is the error caused by the model being **too sensitive to the particular training data** it happened to get.
+
+A very flexible model (e.g. a 15th-degree polynomial or a very deep decision tree) can bend to fit every quirk of its training set. Train it on a slightly different sample and you get a **very different model** — and very different predictions.
+
+- **High variance → overfitting.**
+- Typical high-variance models: deep trees without limits, high-degree polynomials, models with many features and little data.
+
+#### Example 1: Bias or variance?
+
+You train the same type of model on five different random samples of your data. (a) Model type X gives almost identical predictions each time, but they are all about 20% too low. (b) Model type Y's predictions change a lot from sample to sample, though their average is close to the truth. Which has high bias, which has high variance?
+
+**Solution**
+
+(a) **High bias, low variance** — consistent but systematically wrong (likely too simple). (b) **Low bias, high variance** — right on average but unstable (likely too complex for the data).
+
+### 2.3.3 Finding the Sweet Spot
+
+A model's expected error on new data can be split into three parts:
+
+$$
+\text{expected error} = \text{bias}^2 + \text{variance} + \text{irreducible error}
+$$
+
+In plain words:
+
+- **bias²** — how wrong the model is on average;
+- **variance** — how much it jumps around between training sets;
+- **irreducible error** — noise in the data itself (measurement errors, missing information). No model can remove it; only better data can.
+
+The **trade-off**: as you make a model **more complex**, bias usually goes **down** but variance goes **up**. As you make it **simpler**, bias goes **up** and variance goes **down**. The best model sits in between, where the **total** is smallest.
+
+```
+error
+  │\                                   /  ← total error
+  │ \  bias²                     ____/
+  │  \___                   ____/
+  │      \____        _____/  variance
+  │           \______/
+  │___________________________________
+  simple ───── model complexity ─────► complex
+     (underfit)     sweet spot     (overfit)
+```
+
+Ways to move along this curve:
+
+| To reduce **bias** | To reduce **variance** |
+|---|---|
+| more complex model | simpler model |
+| more / better features | fewer features |
+| less regularization | more regularization |
+| train longer | more training data |
+| | average many models (ensembles — Classic Algorithms tab) |
+
+> 🎬 **Animation idea:** an archery target. A slider for model complexity: on the left, arrows cluster tightly but off-centre (high bias); on the right, arrows scatter widely around the centre (high variance); in the middle they cluster on the bullseye. A bar chart beside it shows bias², variance and their sum.
+
+#### Example 2: Read the curve
+
+Validation error for decision trees of increasing depth: depth 1 → 0.30, depth 3 → 0.18, depth 5 → 0.12, depth 8 → 0.14, depth 15 → 0.25. Training error keeps falling toward 0. Which depth would you pick, and what is happening at depth 1 and depth 15?
+
+**Solution**
+
+Pick **depth 5** (lowest validation error). At **depth 1** the tree is too simple — **high bias / underfitting**. At **depth 15** it fits the training data almost perfectly but validation error rises again — **high variance / overfitting**.
+
+#### Example 3: Irreducible error
+
+Two expert doctors, looking at the same X-ray, disagree on the diagnosis 10% of the time. Can a model trained on their labels get below about 10% error?
+
+**Solution**
+
+Probably not reliably. If the labels themselves are uncertain 10% of the time, that's **irreducible error** in this data. To do better you'd need better information — more tests, or labels confirmed by later outcomes — not a better algorithm.
+
+```python
+import numpy as np
+from sklearn.tree import DecisionTreeRegressor
+
+rng = np.random.default_rng(0)
+x_test = np.linspace(0, 1, 50).reshape(-1, 1)
+true_y = np.sin(2 * np.pi * x_test).ravel()
+
+for depth in (1, 4, 15):
+    preds = []
+    for trial in range(30):                                  # 30 different training sets
+        X = rng.uniform(0, 1, (40, 1))
+        y = np.sin(2 * np.pi * X).ravel() + rng.normal(0, 0.3, 40)
+        preds.append(DecisionTreeRegressor(max_depth=depth).fit(X, y).predict(x_test))
+    preds = np.array(preds)
+    bias2 = np.mean((preds.mean(axis=0) - true_y) ** 2)      # how wrong on average
+    variance = np.mean(preds.var(axis=0))                    # how much it jumps around
+    print(depth, round(bias2, 3), round(variance, 3))
+```
+
+You'll see bias² fall and variance rise as depth grows — the trade-off in numbers.
+
+> ✅ **Check yourself:** A random forest averages hundreds of deep decision trees. Each deep tree has low bias but high variance. What does averaging do?
+>
+> *Answer:* It **reduces variance** (the random errors of individual trees partly cancel out) while keeping bias low — which is why random forests often beat a single tree.
+
+> **Key takeaways**
+> - **Bias** = systematic error from too-simple assumptions → underfitting.
+> - **Variance** = sensitivity to the particular training set → overfitting.
+> - Expected error = bias² + variance + irreducible noise.
+> - More complexity lowers bias but raises variance; choose the complexity with the lowest **validation** error.

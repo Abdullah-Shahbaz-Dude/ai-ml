@@ -1,6 +1,6 @@
+import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import { MATH_FOR_AI_SUBJECTS } from "@/lib/content/mathForAi";
-import MathForAiSubjectIndex from "./MathForAiSubjectIndex";
+import { getTrack } from "@/lib/content/academyTracks";
 
 type Props = {
   searchParams: Promise<{ view?: string }>;
@@ -8,5 +8,11 @@ type Props = {
 
 export default async function MathForAiPage({ searchParams }: Props) {
   const view = resolveAcademyIndexView(await searchParams);
-  return <MathForAiSubjectIndex subject={MATH_FOR_AI_SUBJECTS[0]} view={view} />;
+  return (
+    <TrackSubjectIndex
+      trackId="math-for-ai"
+      subject={getTrack("math-for-ai").subjects[0]}
+      view={view}
+    />
+  );
 }
