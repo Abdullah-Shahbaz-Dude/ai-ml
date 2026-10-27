@@ -1,14 +1,9 @@
+import PageHero, { PAGE_BODY } from "@/components/PageHero";
 export default function UsesPage() {
   return (
-    <section className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Uses
-        </h1>
-        <p className="max-w-2xl text-sm text-slate-600">
-          A simple page listing tools, setup, and learning resources.
-        </p>
-      </header>
+    <>
+      <PageHero title={<>Uses</>} subtitle={<>A simple page listing tools, setup, and learning resources.</>} />
+    <section className={`${PAGE_BODY} space-y-6`}>
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
@@ -42,6 +37,7 @@ export default function UsesPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

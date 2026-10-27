@@ -15,6 +15,12 @@ import { BookCoverPreview } from "./BookCoverPreview";
 import { StemCoverPreview } from "./StemCoverPreview";
 import { BookCartDrawer, CartItem } from "./BookCartDrawer";
 import { PhysicalCopyModal } from "./PhysicalCopyModal";
+import {
+  HERO_SECTION,
+  HERO_SUBTITLE,
+  HERO_TITLE,
+  HERO_TITLE_MUTED,
+} from "@/components/PageHero";
 
 type VaultTab = "research" | "stem";
 type ResearchSubfilter = "all" | "papers" | "books";
@@ -166,20 +172,20 @@ export default function PapersVaultClient() {
       {/* =========================================================================
           1. BOLD, MONUMENTAL HERO (IDENTICAL TO WHOLE WEBSITE BRAND DESIGN)
          ========================================================================= */}
-      <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <section className={HERO_SECTION}>
         <div className="mx-auto max-w-7xl">
           {/* Massive Oversized Bold Typography */}
           <div className="space-y-1 sm:space-y-2 max-w-6xl">
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+            <h1 className={HERO_TITLE}>
               Explore
             </h1>
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
+            <h1 className={`${HERO_TITLE} flex flex-wrap items-baseline gap-4`}>
               <span>Seminal</span>
               <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                 papers.
               </span>
             </h1>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+            <h1 className={HERO_TITLE_MUTED}>
               And Canon Tech Books.
             </h1>
           </div>
@@ -187,7 +193,7 @@ export default function PapersVaultClient() {
           {/* Asymmetric Subtitle & Action Grid */}
           <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-6 sm:pt-8">
             <div className="lg:col-span-8">
-              <p className="text-lg sm:text-xl font-medium text-slate-700 leading-snug max-w-3xl">
+              <p className={HERO_SUBTITLE}>
                 The foundational research publications that forged modern artificial intelligence from first principles, 
                 authoritative computer science textbooks, and official high-school STEM curricula.
               </p>

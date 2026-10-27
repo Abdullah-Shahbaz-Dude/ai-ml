@@ -16,6 +16,12 @@ import {
   ShieldCheck,
   UserCheck,
 } from "lucide-react";
+import {
+  HERO_SECTION,
+  HERO_SUBTITLE,
+  HERO_TITLE,
+  HERO_TITLE_MUTED,
+} from "@/components/PageHero";
 
 export default function ContactClient() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -161,7 +167,7 @@ export default function ContactClient() {
       {/* =========================================================================
           1. BOLD MONUMENTAL HERO
          ========================================================================= */}
-      <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <section className={HERO_SECTION}>
         <div className="mx-auto max-w-7xl">
           <div className="flex items-center gap-2 mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00D2B4]/10 border border-[#00D2B4]/30 text-[#0F766E] text-xs font-mono font-bold uppercase tracking-wider">
@@ -171,23 +177,23 @@ export default function ContactClient() {
           </div>
 
           <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
-            <span className="block text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+            <span className={`${HERO_TITLE} block`}>
               Direct Lines.
             </span>
-            <span className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
+            <span className={`${HERO_TITLE} flex flex-wrap items-baseline gap-4`}>
               <span>To The Founder.</span>
               <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                 editorial &amp; research.
               </span>
             </span>
-            <span className="block text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+            <span className={`${HERO_TITLE_MUTED} block`}>
               For Thinkers &amp; Builders.
             </span>
           </h1>
 
           <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-6 sm:pt-8">
             <div className="lg:col-span-8">
-              <p className="text-lg sm:text-xl font-medium text-slate-700 leading-snug max-w-3xl">
+              <p className={HERO_SUBTITLE}>
                 Have a question on continuous loss geometry, an erratum in a mathematical proof, or interest in classroom integration? No automated gatekeepers or corporate PR filters — every thoughtful inquiry reaches founder Abdullah Shahbaz directly.
               </p>
             </div>

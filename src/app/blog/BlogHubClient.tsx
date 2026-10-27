@@ -14,6 +14,11 @@ import {
 } from "lucide-react";
 import { BLOG_POSTS, BLOG_CATEGORIES, type BlogPost } from "@/lib/content/blogData";
 import { Pagination } from "@/components/ui/Pagination";
+import {
+  HERO_SECTION,
+  HERO_SUBTITLE,
+  HERO_TITLE,
+} from "@/components/PageHero";
 
 export default function BlogHubClient() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -83,14 +88,14 @@ export default function BlogHubClient() {
       {/* =========================================================================
           1. BOLD, MONUMENTAL HERO (HOMEPAGE EDITORIAL ALIGNED)
          ========================================================================= */}
-      <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <section className={HERO_SECTION}>
         <div className="mx-auto max-w-7xl">
           {/* Massive Oversized Bold Typography */}
           <div className="space-y-1 sm:space-y-2 max-w-6xl">
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+            <h1 className={HERO_TITLE}>
               Thoughts on
             </h1>
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
+            <h1 className={`${HERO_TITLE} flex flex-wrap items-baseline gap-4`}>
               <span>Intelligence.</span>
               <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                 from first principles.
@@ -101,7 +106,7 @@ export default function BlogHubClient() {
           {/* Asymmetric Subtitle & Action Grid */}
           <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-6 sm:pt-8">
             <div className="lg:col-span-8">
-              <p className="text-lg sm:text-xl font-medium text-slate-700 leading-snug max-w-3xl">
+              <p className={HERO_SUBTITLE}>
                 Rigorous mathematical derivations, original research paper deconstructions, and continuous physical intuition bridging classical mechanics, thermodynamics, and large-scale AI engineering.
               </p>
             </div>

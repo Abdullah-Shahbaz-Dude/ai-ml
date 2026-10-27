@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategory, getCategoryStaticParams } from "@/lib/ai-lab/catalog";
 import LabBreadcrumbs from "../LabBreadcrumbs";
+import PageHero, { PAGE_BODY } from "@/components/PageHero";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -87,33 +88,19 @@ export default async function AiLabCategoryPage(props: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl w-full px-4 py-8 sm:py-12 flex-1">
+    <>
+      <PageHero eyebrow={<LabBreadcrumbs
+        items={[
+          { href: "/ai-lab", label: "AI Lab" },
+          { label: category.title },
+        ]}
+      />} title={category.title} subtitle={category.description} />
+    <div className={`${PAGE_BODY} flex-1`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <section className="space-y-6">
-      <LabBreadcrumbs
-        items={[
-          { href: "/ai-lab", label: "AI Lab" },
-          { label: category.title },
-        ]}
-      />
-
-      <header className="space-y-2">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">
-          AI LAB
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          {category.title}
-        </h1>
-        {category.description ? (
-          <p className="max-w-2xl text-sm text-slate-600">
-            {category.description}
-          </p>
-        ) : null}
-      </header>
-
       <section className="space-y-3">
         <h2 className="text-sm font-semibold text-slate-900">Topics</h2>
         <ul className="space-y-2">
@@ -138,5 +125,6 @@ export default async function AiLabCategoryPage(props: Props) {
       </section>
       </section>
     </div>
+    </>
   );
 }

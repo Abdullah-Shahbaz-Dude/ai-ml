@@ -1,19 +1,9 @@
+import PageHero, { PAGE_BODY } from "@/components/PageHero";
 export default function MatrixMixingEigenvectorsPage() {
   return (
-    <section className="space-y-4">
-      <header className="space-y-2">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">
-          Learn / Math for AI
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Matrix mixing &amp; eigenvectors (interactive)
-        </h1>
-        <p className="max-w-2xl text-sm text-slate-600">
-          This is your original `matrix.html` embedded as a demo. Move the
-          sliders to see how a symmetric matrix stretches space and how
-          eigenvectors align with the ellipse axes.
-        </p>
-      </header>
+    <>
+      <PageHero eyebrow={<>Learn / Math for AI</>} title={<>Matrix mixing &amp; eigenvectors (interactive)</>} subtitle={<>This is your original `matrix.html` embedded as a demo. Move the sliders to see how a symmetric matrix stretches space and how eigenvectors align with the ellipse axes.</>} />
+    <section className={`${PAGE_BODY} space-y-4`}>
 
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3 shadow-lg shadow-slate-200/60">
         <div className="aspect-[16/11] w-full overflow-hidden rounded-xl border border-slate-200 bg-black">
@@ -29,6 +19,7 @@ export default function MatrixMixingEigenvectorsPage() {
         </p>
       </div>
     </section>
+    </>
   );
 }
 

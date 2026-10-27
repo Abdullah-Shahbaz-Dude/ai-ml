@@ -12,6 +12,12 @@ import {
   Compass,
   Terminal,
 } from "lucide-react";
+import {
+  HERO_SECTION,
+  HERO_SUBTITLE,
+  HERO_TITLE,
+  HERO_TITLE_MUTED,
+} from "@/components/PageHero";
 
 export default function AboutClient() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -30,20 +36,20 @@ export default function AboutClient() {
       {/* =========================================================================
           1. BOLD, MONUMENTAL HERO (IDENTICAL TO WHOLE WEBSITE BRAND DESIGN)
          ========================================================================= */}
-      <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <section className={HERO_SECTION}>
         <div className="mx-auto max-w-7xl">
           {/* Massive Oversized Bold Typography (Single semantic H1 for search engines) */}
           <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
-            <span className="block text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+            <span className={`${HERO_TITLE} block`}>
               Demystifying
             </span>
-            <span className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
+            <span className={`${HERO_TITLE} flex flex-wrap items-baseline gap-4`}>
               <span>Intelligence.</span>
               <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                 from first principles.
               </span>
             </span>
-            <span className="block text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+            <span className={`${HERO_TITLE_MUTED} block`}>
               For Thinkers &amp; Builders.
             </span>
           </h1>
@@ -51,7 +57,7 @@ export default function AboutClient() {
           {/* Asymmetric Subtitle & Action Grid */}
           <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-6 sm:pt-8">
             <div className="lg:col-span-8">
-              <p className="text-lg sm:text-xl font-medium text-slate-700 leading-snug max-w-3xl">
+              <p className={HERO_SUBTITLE}>
                 We believe artificial intelligence is not empirical magic or corporate alchemy. It is continuous mathematical physics — phase spaces, energy landscapes, and linear transformations — engineered to run on physical silicon.
               </p>
             </div>

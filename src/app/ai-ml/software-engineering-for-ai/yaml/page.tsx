@@ -1,8 +1,14 @@
 import React from "react";
+import PageHero from "@/components/PageHero";
 
 export default function GeminiStyleTutorial() {
   return (
     <div className="min-h-screen bg-[#fbfbfa] text-slate-900 antialiased selection:bg-emerald-100">
+      <PageHero
+        eyebrow={<>Learn / AI Engineering &amp; Production</>}
+        title="YAML Practice Problems"
+        subtitle="A reading-friendly set of exercises you can use like a workbook."
+      />
       <main className="mx-auto max-w-3xl px-6 py-10 pb-32">
         {/* AI Response Content */}
         <div className="mb-8 flex items-center justify-end gap-2">
@@ -54,18 +60,6 @@ export default function GeminiStyleTutorial() {
           </button>
         </div>
 
-        <header className="mb-10 space-y-3">
-          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-emerald-700">
-            Learn / AI Engineering &amp; Production
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-            YAML Practice Problems
-          </h1>
-          <p className="text-base leading-7 text-slate-600">
-            A reading-friendly set of exercises you can use like a workbook.
-          </p>
-          <div className="h-px w-full bg-slate-200" />
-        </header>
 
         <article className="prose prose-slate max-w-none text-[15px] leading-8 sm:text-[16px] lg:prose-lg prose-headings:tracking-tight prose-headings:text-slate-900 prose-h2:mt-10 prose-h2:mb-3 prose-h3:mt-7 prose-h3:mb-2 prose-a:text-emerald-700 prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-900 prose-code:rounded prose-code:bg-slate-100 prose-code:px-1 prose-code:py-0.5 prose-code:text-slate-800 prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-xl prose-pre:border prose-pre:border-slate-200 prose-pre:bg-slate-950 prose-pre:p-4 prose-pre:text-slate-100">
           <p>

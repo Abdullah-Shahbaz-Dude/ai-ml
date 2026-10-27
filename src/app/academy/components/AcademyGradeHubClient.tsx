@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HERO_SECTION, HERO_SUBTITLE, HERO_TITLE } from "@/components/PageHero";
 
 type SubjectInfo = {
   slug: string;
@@ -234,7 +235,7 @@ export default function AcademyGradeHubClient({ grade }: { grade: string }) {
   return (
     <div className="w-full bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
       {/* Top Editorial Breadcrumb & Banner */}
-      <section className="border-b border-slate-200/60 bg-white px-6 py-10 sm:py-14">
+      <section className={HERO_SECTION}>
         <div className="mx-auto max-w-7xl">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-4">
@@ -245,10 +246,10 @@ export default function AcademyGradeHubClient({ grade }: { grade: string }) {
             <span className="text-[#00D2B4]">{grade}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-black text-[#0F172A] tracking-tight uppercase">
+          <h1 className={HERO_TITLE}>
             {meta.gradeName}
           </h1>
-          <p className="mt-1 text-lg font-medium text-[#00A890] font-sans">
+          <p className={`${HERO_SUBTITLE} mt-8`}>
             {meta.subheading}
           </p>
           <p className="mt-4 max-w-3xl text-base text-slate-600 leading-relaxed">

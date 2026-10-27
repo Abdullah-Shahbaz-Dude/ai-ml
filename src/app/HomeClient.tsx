@@ -2,6 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import {
+  HERO_SECTION,
+  HERO_SUBTITLE,
+  HERO_TITLE,
+  HERO_TITLE_MUTED,
+} from "@/components/PageHero";
 
 export default function HomeClient() {
   // --- Doola-Style Path Finder State (2 Questions) ---
@@ -128,20 +134,20 @@ export default function HomeClient() {
         {/* =========================================================================
             1. BOLD, MONUMENTAL HERO (PYTHON READER #f7f9fb CANVAS & AUGMENTED CYAN)
            ========================================================================= */}
-        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <section className={HERO_SECTION}>
           <div className="mx-auto max-w-7xl">
             {/* Massive Bold Headlines (Single semantic H1 for search engines, styled across lines) */}
             <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
-              <span className="block text-6xl sm:text-8xl lg:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+              <span className={`${HERO_TITLE} block`}>
                 Decode
               </span>
-              <span className="text-6xl sm:text-8xl lg:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
+              <span className={`${HERO_TITLE} flex flex-wrap items-baseline gap-4`}>
                 <span>Artificial</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   minds.
                 </span>
               </span>
-              <span className="block text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+              <span className={`${HERO_TITLE_MUTED} block`}>
                 And Core Science.
               </span>
             </h1>
@@ -149,7 +155,7 @@ export default function HomeClient() {
             {/* Asymmetric Subtitle & Action Grid (Minimal, High Contrast, Borderless) */}
             <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
               <div className="lg:col-span-7">
-                <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl">
+                <p className={HERO_SUBTITLE}>
                   First-principles notes, interactive visual workstations, and
                   rigorous foundations spanning modern AI systems and
                   high-school STEM.

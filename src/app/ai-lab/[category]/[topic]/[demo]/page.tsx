@@ -9,6 +9,7 @@ import {
 } from "@/lib/ai-lab/catalog";
 import LabBreadcrumbs from "../../../LabBreadcrumbs";
 import LabDemoFrame from "../../../LabDemoFrame";
+import PageHero, { PAGE_BODY } from "@/components/PageHero";
 
 type Props = {
   params: Promise<{ category: string; topic: string; demo: string }>;
@@ -113,13 +114,8 @@ export default async function AiLabDemoPage(props: Props) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl w-full px-4 py-8 sm:py-12 flex-1">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-      <section className="space-y-6">
-      <LabBreadcrumbs
+    <>
+      <PageHero eyebrow={<LabBreadcrumbs
         items={[
           { href: "/ai-lab", label: "AI Lab" },
           { href: `/ai-lab/${category.slug}`, label: category.title },
@@ -129,22 +125,13 @@ export default async function AiLabDemoPage(props: Props) {
           },
           { label: demo.title },
         ]}
+      />} title={demo.title} subtitle={demo.description} />
+    <div className={`${PAGE_BODY} flex-1`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-
-      <header className="space-y-2">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">
-          AI LAB
-        </p>
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          {demo.title}
-        </h1>
-        {demo.description ? (
-          <p className="max-w-2xl text-sm text-slate-600">
-            {demo.description}
-          </p>
-        ) : null}
-      </header>
-
+      <section className="space-y-6">
       {demo.introMarkdown ? (
         <div className="prose prose-slate max-w-2xl text-sm prose-p:text-slate-600 prose-strong:text-slate-900">
           <ReactMarkdown>{demo.introMarkdown}</ReactMarkdown>
@@ -154,5 +141,6 @@ export default async function AiLabDemoPage(props: Props) {
       <LabDemoFrame embed={demo.embed} />
       </section>
     </div>
+    </>
   );
 }

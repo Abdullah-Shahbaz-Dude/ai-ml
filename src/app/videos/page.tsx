@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageHero, { PAGE_BODY } from "@/components/PageHero";
 
 const videos = [
   {
@@ -10,15 +11,9 @@ const videos = [
 
 export default function VideosIndexPage() {
   return (
-    <section className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Videos
-        </h1>
-        <p className="max-w-2xl text-sm text-slate-600">
-          Short, focused explanations paired with posts and projects.
-        </p>
-      </header>
+    <>
+      <PageHero title={<>Videos</>} subtitle={<>Short, focused explanations paired with posts and projects.</>} />
+    <section className={`${PAGE_BODY} space-y-6`}>
 
       <div className="grid gap-4">
         {videos.map((v) => (
@@ -33,6 +28,7 @@ export default function VideosIndexPage() {
         ))}
       </div>
     </section>
+    </>
   );
 }
 
