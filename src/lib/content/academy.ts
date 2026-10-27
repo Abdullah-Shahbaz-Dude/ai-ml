@@ -199,49 +199,13 @@ export async function getModuleTextbookMarkdown(
   const unitDir = academyAbs(grade, subject, moduleDir);
   if (!academyExists(unitDir)) return null;
 
+  // Only a dedicated textbook counts; the Book Pages tab shows "coming soon" otherwise
   const textbookPath = academyJoin(unitDir, "textbook", "textbook.mdx");
-  if (academyExists(textbookPath)) {
-    const raw = academyReadUtf8Sync(textbookPath);
-    const content = raw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-    return content || null;
-  }
+  if (!academyExists(textbookPath)) return null;
 
-  const entries = academyReaddirSync(unitDir).filter(
-    (e) => e.isFile() && e.name.endsWith(".mdx"),
-  );
-
-  const files = entries.map((e) => e.name.replace(/\.mdx?$/, ""));
-
-  const chapterFile = files.find((f) => f === "chapter");
-  const lessonFiles = files.filter(
-    (f) =>
-      f !== "chapter" &&
-      f !== "textbook" &&
-      !isAcademyAuxiliaryMdx(f) &&
-      !f.startsWith(QUESTION_SLUG_PREFIX) &&
-      !f.endsWith(".questions.json"),
-  );
-
-  if (chapterFile) lessonFiles.unshift(chapterFile);
-
-  lessonFiles.sort((a, b) => {
-    const rawA = academyReadUtf8Sync(academyJoin(unitDir, `${a}.mdx`));
-    const rawB = academyReadUtf8Sync(academyJoin(unitDir, `${b}.mdx`));
-    const orderA = parseFrontmatter(rawA).order ?? Number.POSITIVE_INFINITY;
-    const orderB = parseFrontmatter(rawB).order ?? Number.POSITIVE_INFINITY;
-    if (orderA !== orderB) return orderA - orderB;
-    return a.localeCompare(b);
-  });
-
-  const pieces: string[] = [];
-  for (const file of lessonFiles) {
-    const raw = academyReadUtf8Sync(academyJoin(unitDir, `${file}.mdx`));
-    const content = raw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-    if (!content) continue;
-    pieces.push(content);
-  }
-
-  return pieces.length > 0 ? pieces.join("\n\n---\n\n") : null;
+  const raw = academyReadUtf8Sync(textbookPath);
+  const content = raw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+  return content || null;
 }
 
 export function getAcademySubjectModules(

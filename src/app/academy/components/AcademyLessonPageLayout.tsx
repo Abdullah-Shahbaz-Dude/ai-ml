@@ -44,6 +44,34 @@ type SideNavItem = {
   indent?: boolean;
 };
 
+function ComingSoonCard({
+  icon,
+  title,
+  onReadTheory,
+  children,
+}: {
+  icon: string;
+  title: string;
+  onReadTheory: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3 shadow-2xs">
+      <span className="material-symbols-outlined text-3xl text-slate-400">{icon}</span>
+      <h3 className="font-bold text-[#0F172A] text-base">{title}</h3>
+      <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">{children}</p>
+      <button
+        type="button"
+        onClick={onReadTheory}
+        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-700"
+      >
+        <span className="material-symbols-outlined text-base">menu_book</span>
+        Read the Theory
+      </button>
+    </div>
+  );
+}
+
 function renderNavLabel(label: string): ReactNode {
   const raw = String(label ?? "").trim();
   if (!raw) return raw;
@@ -384,11 +412,7 @@ export default function AcademyLessonPageLayout({
     }
 
     if (activeTab === "explanation") {
-      if (explanationMarkdown) return extractToc(explanationMarkdown);
-      if (subtopics.length > 1 && currentSubtopic) {
-        return extractToc(currentSubtopic.content);
-      }
-      return tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
+      return explanationMarkdown ? extractToc(explanationMarkdown) : [];
     }
 
     if (activeTab === "exercise") {
@@ -1394,39 +1418,14 @@ export default function AcademyLessonPageLayout({
                     />
                   </article>
                 ) : (
-                  <div className="space-y-6">
-                    <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/50 via-white to-teal-50/30 p-6 sm:p-8 shadow-2xs space-y-5">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-                          <span className="material-symbols-outlined text-[22px]">psychology</span>
-                        </span>
-                        <div>
-                          <h3 className="font-bold text-[#0F172A] text-lg">
-                            Explanation & Visual Notes
-                          </h3>
-                          <p className="text-xs text-slate-500">
-                            Explained in your own words • Visual breakdowns • Custom images & key points
-                          </p>
-                        </div>
-                      </div>
-
-                      <p className="text-sm text-slate-700 leading-relaxed">
-                        This tab is designed for your detailed personal explanation, real-world analogies, custom diagrams, and key summary points for <strong>{displayTitle}</strong>.
-                      </p>
-
-                      <div className="rounded-xl border border-slate-200/80 bg-white p-5 space-y-3">
-                        <div className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                          <span className="material-symbols-outlined text-base text-[#00A890]">lightbulb</span>
-                          <span>Concept Breakdown</span>
-                        </div>
-                        <article className="prose prose-slate lesson-article w-full max-w-none! break-words">
-                          <AcademyLessonMarkdownClient
-                            markdown={currentSubtopic ? currentSubtopic.content : markdown}
-                          />
-                        </article>
-                      </div>
-                    </div>
-                  </div>
+                  <ComingSoonCard
+                    icon="psychology"
+                    title="Explanation — coming soon"
+                    onReadTheory={() => setActiveTab("theory")}
+                  >
+                    A detailed explanation with visuals, analogies and key points for{" "}
+                    <strong>{displayTitle}</strong> will be added soon. Meanwhile, read the Theory tab.
+                  </ComingSoonCard>
                 )}
 
                 {subtopics.length > 1 ? (
@@ -1571,13 +1570,13 @@ export default function AcademyLessonPageLayout({
                     <AcademyLessonMarkdownClient markdown={textbookMarkdown} />
                   </article>
                 ) : (
-                  <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3 shadow-2xs">
-                    <span className="material-symbols-outlined text-3xl text-slate-400">auto_stories</span>
-                    <h3 className="font-bold text-[#0F172A] text-base">Book Pages</h3>
-                    <p className="text-xs text-slate-600 max-w-sm mx-auto">
-                      Real images and scans of the book pages for this chapter can be added directly to this unit.
-                    </p>
-                  </div>
+                  <ComingSoonCard
+                    icon="auto_stories"
+                    title="Book Pages — coming soon"
+                    onReadTheory={() => setActiveTab("theory")}
+                  >
+                    Book pages for this chapter will be added soon. Meanwhile, read the Theory tab.
+                  </ComingSoonCard>
                 )}
               </div>
             ) : null}
