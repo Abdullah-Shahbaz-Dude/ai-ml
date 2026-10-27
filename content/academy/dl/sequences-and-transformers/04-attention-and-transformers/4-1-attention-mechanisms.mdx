@@ -1,0 +1,143 @@
+---
+title: "4.1 Attention Mechanisms"
+description: "The idea that changed deep learning: why a single context vector is a bottleneck, how Bahdanau and Luong attention let a decoder look back at every input word, and attention as a soft lookup."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Attention Mechanisms"). Written in our own words.
+
+## Introduction
+
+When a human translates a long sentence, they don't memorize the whole sentence, close their eyes, and then recite the translation. They **look back** at the source sentence, focusing on the relevant words for each word they write. When writing the French word for "cat", they look at "cat"; when writing the verb, they look at the verb.
+
+**Attention** gives neural networks the same ability. Instead of squeezing the whole input into one fixed vector, the model keeps **all** the encoder's outputs and, at each step, computes **how much to focus on each one**. It was introduced for translation in 2014 and turned out to be one of the most important ideas in deep learning: it's the core of the transformer (topic 4.4), and therefore of BERT, GPT and nearly every modern language, vision and multimodal model.
+
+### 4.1.1 The Bottleneck Problem
+
+In the basic encoder–decoder (topic 3.4), the encoder's **final hidden state** is the only thing passed to the decoder. Everything about the input sentence, whether it's 5 words or 50, must fit into that one vector (say, 512 numbers).
+
+Consequences:
+
+- **long sentences** lose information: translation quality of RNN encoder–decoders dropped sharply for sentences longer than about 20–30 words;
+- the **beginning** of the input has passed through the most steps and is the most "faded" (topic 1.4);
+- the decoder sees the **same** summary at every step, even though different output words depend on different input words.
+
+The fix: keep the encoder's output at **every** step, $\mathbf{h}_1, \dots, \mathbf{h}_n$ (one per input word), and let the decoder choose which ones to use at each output step.
+
+### 4.1.2 Bahdanau & Luong Attention
+
+**Bahdanau attention** (Bahdanau, Cho and Bengio, 2014), also called **additive** attention. At each decoder step $t$:
+
+1. **score** each encoder output $\mathbf{h}_i$ against the decoder's current state $\mathbf{s}_{t-1}$, using a small neural network:
+$$
+e_{t,i} = \mathbf{v}^\top \tanh(W_1\mathbf{s}_{t-1} + W_2\mathbf{h}_i)
+$$
+2. turn the scores into **attention weights** with a softmax, so they're positive and add up to 1:
+$$
+\alpha_{t,i} = \frac{\exp(e_{t,i})}{\sum_j \exp(e_{t,j})}
+$$
+3. compute the **context vector** as a weighted average of the encoder outputs:
+$$
+\mathbf{c}_t = \sum_i \alpha_{t,i}\,\mathbf{h}_i
+$$
+4. feed $\mathbf{c}_t$ (together with the previous output token) into the decoder to produce the next token.
+
+The weights $\alpha_{t,i}$ say "at output step $t$, how much attention goes to input word $i$". They're learned **end to end**: nobody tells the model which words align; it discovers it because attending to the right words reduces the loss.
+
+The encoder is usually a **bidirectional** RNN, so each $\mathbf{h}_i$ describes word $i$ in the context of the whole sentence.
+
+**Luong attention** (Luong, Pham and Manning, 2015) simplified the scoring:
+
+- **dot**: $e_{t,i} = \mathbf{s}_t^\top \mathbf{h}_i$ (no parameters; requires equal sizes);
+- **general** (multiplicative): $e_{t,i} = \mathbf{s}_t^\top W \mathbf{h}_i$;
+- it uses the **current** decoder state $\mathbf{s}_t$ rather than the previous one.
+
+Dot-product scoring is fast (it's just matrix multiplication) and is the ancestor of the **scaled dot-product attention** used in transformers (topic 4.2).
+
+> 🎬 **Animation idea:** an English sentence along the bottom and the French translation being written along the top. As each French word appears, lines fan down to all English words, with thickness showing the attention weights: thick to "cat" when writing "chat", thick to "black" when writing "noir" (which comes after "chat" in French, so the lines cross).
+
+#### Example 1: Compute the attention weights
+
+A decoder state gives these scores for 3 input words: $e = (2.0,\ 1.0,\ 0.0)$. Compute the attention weights. ($e^{2} \approx 7.39$, $e^{1} \approx 2.72$, $e^{0} = 1$.)
+
+**Solution**
+
+Sum $= 7.39 + 2.72 + 1 = 11.11$. Weights: $7.39/11.11 \approx 0.665$, $2.72/11.11 \approx 0.245$, $1/11.11 \approx 0.090$.
+
+So $\alpha \approx$ **(0.67, 0.24, 0.09)**: most of the attention goes to the first word, but the others still contribute a little.
+
+#### Example 2: The context vector
+
+With the weights from Example 1 and 2-D encoder outputs $\mathbf{h}_1 = (1, 0)$, $\mathbf{h}_2 = (0, 1)$, $\mathbf{h}_3 = (1, 1)$, compute the context vector.
+
+**Solution**
+
+$\mathbf{c} = 0.665(1, 0) + 0.245(0, 1) + 0.090(1, 1) = (0.665 + 0.090,\ 0.245 + 0.090) = $ **(0.755, 0.335)**.
+
+It's mostly $\mathbf{h}_1$, with a bit of the other two mixed in.
+
+**Attention maps.** Plotting $\alpha_{t,i}$ as a grid (output words × input words) gives an **alignment** picture. For English → French, it's mostly diagonal, with crossings where word order differs (adjectives after nouns). This makes attention one of the few parts of a network that's partly **interpretable**, though attention weights don't always explain a model's decision fully.
+
+```python
+import torch
+from torch import nn
+
+class LuongAttention(nn.Module):
+    def __init__(self, hidden):
+        super().__init__()
+        self.W = nn.Linear(hidden, hidden, bias=False)          # "general" scoring
+
+    def forward(self, s, enc_outputs, mask=None):
+        scores = torch.bmm(enc_outputs, self.W(s).unsqueeze(2)).squeeze(2)   # (batch, src_len)
+        if mask is not None:
+            scores = scores.masked_fill(~mask, float("-inf"))   # never attend to padding
+        weights = scores.softmax(dim=1)
+        context = torch.bmm(weights.unsqueeze(1), enc_outputs).squeeze(1)   # (batch, hidden)
+        return context, weights
+
+attn = LuongAttention(hidden=64)
+enc_out = torch.randn(2, 7, 64)                                  # 2 source sentences, 7 words each
+s = torch.randn(2, 64)                                           # current decoder state
+context, w = attn(s, enc_out)
+print(context.shape, w.shape, w.sum(dim=1))                      # weights sum to 1 for each sentence
+```
+
+### 4.1.3 Attention as Soft Lookup
+
+A powerful way to think about attention is as a **soft dictionary lookup**.
+
+A normal Python dictionary has **keys** and **values**. You give it a **query**; it finds the key that **exactly** matches and returns that one value.
+
+Attention does a "fuzzy" version:
+
+- the **query** is what you're looking for (the decoder state: "I'm about to write a word; what's relevant?");
+- each input has a **key** (what it offers, used for matching) and a **value** (the information it returns);
+- the query is compared with **every** key to get a similarity score;
+- the scores are turned into weights with a softmax;
+- the result is a **weighted average of all the values**, mostly from the best-matching keys.
+
+In Bahdanau and Luong attention, the encoder outputs serve as both keys and values. Transformers make the three roles explicit, with separate learned projections for **queries, keys and values** (topic 4.2).
+
+Because the result is a weighted average (rather than picking one item), every step is **differentiable**, so the whole lookup can be learned with gradient descent.
+
+#### Example 3: Lookup analogy
+
+A library has three books with "keys" (topics) cooking, history and physics. Your query is "the science of baking", which is most similar to cooking (score 2), somewhat to physics (score 1), not to history (score −1). Describe what attention would return.
+
+**Solution**
+
+Softmax of (2, −1, 1): $e^2 \approx 7.39$, $e^{-1} \approx 0.37$, $e^1 \approx 2.72$; sum ≈ 10.48. Weights ≈ cooking **0.71**, history **0.04**, physics **0.26**.
+
+Attention returns a blend of the books' **values** (contents): mostly the cooking book, about a quarter physics, and almost no history. A normal lookup would have returned only the cooking book (or nothing, if no key matched exactly).
+
+> 💡 **Common mistake:** forgetting to **mask padding** positions before the softmax. Padding tokens then receive attention weight and their (meaningless) values leak into the context. Set their scores to $-\infty$ so their weights become exactly 0.
+
+> ✅ **Check yourself:** How does attention solve the bottleneck of the basic encoder–decoder?
+>
+> *Answer:* Instead of passing only one fixed-size summary vector, it keeps all the encoder's outputs and, at each decoder step, computes a fresh weighted average of them, focused on the input words most relevant to the word being generated.
+
+> **Key takeaways**
+> - A single context vector is a **bottleneck**; attention lets the decoder look at **all** encoder outputs at every step.
+> - Steps: **score** each input against the current decoder state → **softmax** to weights → **weighted average** = context vector.
+> - **Bahdanau** (additive) attention uses a small network for scores; **Luong** (multiplicative/dot) attention uses dot products, the ancestor of transformer attention.
+> - Attention is a **soft, differentiable lookup** with queries, keys and values; mask padding with $-\infty$ scores.

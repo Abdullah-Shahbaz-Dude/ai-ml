@@ -1,0 +1,145 @@
+---
+title: "1.1 Recurrent Neurons"
+description: "Networks with memory: how a recurrent neuron feeds its output back to itself, what 'unrolling through time' means, and the different input/output sequence shapes RNNs can handle."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Recurrent Neurons and Layers", "Memory Cells", "Input and Output Sequences"). Written in our own words.
+
+## Introduction
+
+Many kinds of data come as **sequences**, where order matters: the words in a sentence, the notes in a melody, daily temperatures, stock prices, sensor readings from a machine. "The dog bit the man" and "the man bit the dog" contain the same words but mean very different things.
+
+The networks you've seen so far (MLPs, CNNs) take a fixed-size input and produce an output, with **no memory** between inputs. A **recurrent neural network (RNN)** processes a sequence **one step at a time** and carries a **memory** (a hidden state) from one step to the next. At each step it combines the new input with what it remembers.
+
+Think of reading a novel. You don't understand page 200 by looking only at page 200; you carry a running summary in your head of everything that's happened so far, and update it with each new page. An RNN's hidden state is that running summary.
+
+### 1.1.1 Memory Cells
+
+A **recurrent neuron** receives two things at each **time step** $t$:
+
+- the current input $\mathbf{x}_t$;
+- its own output from the previous step, $\mathbf{h}_{t-1}$.
+
+A **recurrent layer** of such neurons computes:
+
+$$
+\mathbf{h}_t = \tanh\!\left(W_x\,\mathbf{x}_t + W_h\,\mathbf{h}_{t-1} + \mathbf{b}\right)
+$$
+
+- $\mathbf{h}_t$ is the **hidden state** at time $t$ (a vector, one value per neuron);
+- $W_x$ holds the weights for the input; $W_h$ holds the weights for the previous hidden state; $\mathbf{b}$ is the bias;
+- $\tanh$ squashes values to between −1 and 1 (the traditional choice for simple RNNs);
+- at the start, $\mathbf{h}_0$ is usually a vector of zeros.
+
+Crucially, the **same weights** $W_x$, $W_h$, $\mathbf{b}$ are used at **every** time step. The network learns one rule for "how to update my memory given a new input", and applies it repeatedly. That's why an RNN can handle sequences of **any length**.
+
+Because $\mathbf{h}_t$ depends on $\mathbf{h}_{t-1}$, which depends on $\mathbf{h}_{t-2}$, and so on, the hidden state is a function of **all the inputs so far**. The part of the network that keeps this state is called a **memory cell**. A simple recurrent neuron has a **short** memory in practice (topic 1.4); LSTM and GRU cells (Chapter 02) remember much longer.
+
+#### Example 1: Two steps by hand
+
+A recurrent layer with **one** neuron has $w_x = 0.5$, $w_h = 0.8$, $b = 0$, and $h_0 = 0$. The inputs are $x_1 = 1$, $x_2 = 2$. Compute $h_1$ and $h_2$ (use $\tanh(0.5) \approx 0.462$, $\tanh(1.370) \approx 0.879$).
+
+**Solution**
+
+- $h_1 = \tanh(0.5 \times 1 + 0.8 \times 0) = \tanh(0.5) \approx 0.462$.
+- $h_2 = \tanh(0.5 \times 2 + 0.8 \times 0.462) = \tanh(1 + 0.370) = \tanh(1.370) \approx 0.879$.
+
+$h_2$ depends on **both** inputs: through $x_2$ directly and through $h_1$, which remembers $x_1$.
+
+### 1.1.2 Unrolling Through Time
+
+A recurrent layer is drawn as a box with a loop arrow (its output feeds back into itself). To understand and train it, it helps to **unroll** the loop: draw one copy of the layer for each time step, side by side, with the hidden state passed from each copy to the next.
+
+```
+x1 → [RNN] → h1 → [RNN] → h2 → [RNN] → h3
+```
+
+Every copy shares the **same weights**. The unrolled picture looks like a very **deep** feedforward network, with one "layer" per time step. That's exactly how RNNs are trained: run the unrolled network forward, then backpropagate through it (topic 1.2).
+
+In PyTorch, `nn.RNN` processes a whole sequence at once, doing this loop internally:
+
+```python
+import torch
+from torch import nn
+
+rnn = nn.RNN(input_size=3, hidden_size=5, batch_first=True)   # input: (batch, time, features)
+x = torch.randn(2, 7, 3)                                       # 2 sequences, 7 time steps, 3 features each
+outputs, h_last = rnn(x)
+print(outputs.shape)    # torch.Size([2, 7, 5]): the hidden state at every time step
+print(h_last.shape)     # torch.Size([1, 2, 5]): the final hidden state (num_layers, batch, hidden)
+
+cell = nn.RNNCell(3, 5)                                         # the same computation, one step at a time
+h = torch.zeros(2, 5)
+for t in range(x.shape[1]):
+    h = cell(x[:, t], h)
+print(h.shape)          # torch.Size([2, 5])
+```
+
+Notes:
+
+- with `batch_first=True`, inputs are shaped **(batch, time steps, features)**;
+- `outputs` contains the hidden state at **every** step; `h_last` only the last one;
+- you can **stack** recurrent layers (`num_layers=2`): the first layer's outputs become the second layer's inputs.
+
+> 🎬 **Animation idea:** a single RNN box with a loop arrow. The loop "unrolls" into five boxes in a row. Words of a sentence ("the", "cat", "sat", "on", "mat") drop in one by one; a coloured memory bar passes from box to box, changing colour slightly with each new word.
+
+#### Example 2: Count the parameters
+
+An `nn.RNN(input_size=10, hidden_size=20)` layer: how many parameters does it have? Does it depend on the sequence length? (PyTorch uses two bias vectors, one for each of $W_x$ and $W_h$.)
+
+**Solution**
+
+- $W_x$: $20 \times 10 = 200$;
+- $W_h$: $20 \times 20 = 400$;
+- biases: $20 + 20 = 40$.
+
+Total: **640** parameters, the same for sequences of 5 steps or 5,000 steps, because the weights are shared across time.
+
+### 1.1.3 Input/Output Sequence Types
+
+RNNs are flexible about what goes in and what comes out:
+
+| Type | Input | Output | Examples |
+|---|---|---|---|
+| **sequence-to-sequence** | a sequence | a sequence of the same length (one output per step) | forecasting the next value at every step; labelling each word with its part of speech |
+| **sequence-to-vector** | a sequence | a single output (use only the last hidden state) | sentiment of a review; classifying a time series |
+| **vector-to-sequence** | a single input (repeated or used as the initial state) | a sequence | generating a caption from an image's features |
+| **encoder–decoder** | a sequence → summary vector → | a different sequence (possibly another length) | translating a sentence (topic 3.4 in Chapter 03) |
+
+A sequence-to-vector classifier in PyTorch:
+
+```python
+class SequenceClassifier(nn.Module):
+    def __init__(self, n_features, n_hidden, n_classes):
+        super().__init__()
+        self.rnn = nn.RNN(n_features, n_hidden, batch_first=True)
+        self.head = nn.Linear(n_hidden, n_classes)
+
+    def forward(self, x):
+        _, h_last = self.rnn(x)                  # keep only the final hidden state
+        return self.head(h_last[-1])             # (batch, n_classes)
+
+model = SequenceClassifier(n_features=3, n_hidden=16, n_classes=4)
+print(model(torch.randn(8, 50, 3)).shape)        # torch.Size([8, 4])
+```
+
+#### Example 3: Pick the type
+
+Which input/output type fits each task? (a) Detecting whether a 10-second audio clip contains a dog bark. (b) Predicting tomorrow's temperature at every day of a year-long series. (c) Translating an English sentence into Urdu.
+
+**Solution**
+
+(a) **Sequence-to-vector**: the whole clip → one yes/no answer. (b) **Sequence-to-sequence**: an output at each step. (c) **Encoder–decoder**: the output sentence has a different length and word order than the input.
+
+> 💡 **Common mistake:** mixing up tensor layouts. Without `batch_first=True`, PyTorch's RNN layers expect **(time, batch, features)**. Passing (batch, time, features) silently treats your batch as time steps.
+
+> ✅ **Check yourself:** Why can one RNN handle sequences of any length?
+>
+> *Answer:* It applies the same weights at every time step, updating its hidden state step by step. The number of parameters doesn't depend on the sequence length; a longer sequence just means more steps of the same computation.
+
+> **Key takeaways**
+> - An RNN processes a sequence step by step, updating a **hidden state** $\mathbf{h}_t = \tanh(W_x\mathbf{x}_t + W_h\mathbf{h}_{t-1} + \mathbf{b})$ that summarizes the past.
+> - The **same weights** are shared across time; **unrolling** shows it as a deep network with one layer per step.
+> - In PyTorch, `nn.RNN` returns outputs at every step and the final hidden state; use `batch_first=True` for (batch, time, features).
+> - RNNs support sequence-to-sequence, sequence-to-vector, vector-to-sequence and encoder–decoder setups.

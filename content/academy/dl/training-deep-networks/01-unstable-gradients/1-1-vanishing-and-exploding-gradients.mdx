@@ -1,0 +1,134 @@
+---
+title: "1.1 Vanishing & Exploding Gradients"
+description: "Why gradients can shrink to nothing or blow up as they travel back through many layers, how to recognise it, and why it made deep networks so hard to train."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("The Vanishing/Exploding Gradients Problems"). Written in our own words.
+
+## Introduction
+
+Imagine a game of "telephone" with 50 people in a line. The last person hears the message and whispers a correction back down the line. If each person whispers a little more quietly than they heard it, the correction fades to silence long before it reaches the front. If each person shouts a little louder, it turns into a deafening, garbled roar.
+
+Backpropagation is exactly this game. The **error signal** (the gradient) starts at the output and is passed backwards, layer by layer, to the first layer. At every layer it gets **multiplied** by something. Multiply by numbers smaller than 1 many times and the signal **vanishes**. Multiply by numbers larger than 1 many times and it **explodes**.
+
+For about two decades this was the main reason people could not train networks with more than a few layers. Most of this chapter is about the fixes that made deep learning possible.
+
+### 1.1.1 What Goes Wrong
+
+Recall from the Neural Networks tab (topic 2.3) that the chain rule computes the gradient of the loss with respect to an early layer by multiplying together one factor for **every layer above it**:
+
+$$
+\frac{\partial L}{\partial h_1} = \frac{\partial L}{\partial h_n}\cdot\frac{\partial h_n}{\partial h_{n-1}}\cdots\frac{\partial h_2}{\partial h_1}
+$$
+
+Here $L$ is the loss, $h_k$ is the output of layer $k$, and each fraction $\frac{\partial h_{k+1}}{\partial h_k}$ says "how much does layer $k+1$ change when layer $k$ changes a little". Each of these factors involves two things:
+
+- the layer's **weights** (big weights → big factor);
+- the **slope of the activation function** at the current input.
+
+If these factors are typically around **0.5**, then after 20 layers the gradient is multiplied by $0.5^{20} \approx 0.000001$. The early layers receive almost no signal and barely change: they are **frozen** at their random starting values. That's the **vanishing gradient** problem.
+
+If the factors are typically around **1.5**, then after 20 layers the gradient is multiplied by $1.5^{20} \approx 3{,}300$. Updates become enormous, weights jump to huge values, and the loss turns into `nan`. That's the **exploding gradient** problem (very common in recurrent networks, Sequences tab, Chapter 01).
+
+The sigmoid activation makes vanishing especially bad. Its slope is **at most 0.25** (at input 0), and close to **0** when the input is large in either direction (the function is "saturated", flat). So even with well-sized weights, each sigmoid layer shrinks the gradient by at least 4×.
+
+> 🎬 **Animation idea:** a 20-layer network drawn left to right. A bright pulse (the gradient) starts at the output and travels left. With sigmoid layers it dims at each layer until it's invisible by layer 5. Switch to a "×1.5" setting and the pulse grows and turns red, overflowing the screen.
+
+#### Example 1: Multiply it out
+
+A network has 10 sigmoid layers. Suppose at each layer the activation's slope is 0.25 (its best case) and the weights contribute a factor of 1. By how much is the gradient reaching layer 1 scaled, compared with the gradient at the output?
+
+**Solution**
+
+$0.25^{10} = \frac{1}{4^{10}} = \frac{1}{1{,}048{,}576} \approx 0.00000095$.
+
+The first layer gets about **one millionth** of the signal, even in the sigmoid's best case. In practice, saturated neurons make it worse.
+
+### 1.1.2 Symptoms
+
+How do you know your network suffers from unstable gradients? Look for these signs:
+
+| Symptom | Likely cause |
+|---|---|
+| training loss stays flat from the start, or decreases extremely slowly | vanishing gradients |
+| early layers' weights barely change during training | vanishing gradients |
+| loss suddenly jumps up or becomes `nan` / `inf` | exploding gradients |
+| weights or activations grow to huge values | exploding gradients |
+| training is fine with 3 layers but fails with 15 | gradients unstable with depth |
+
+The most direct check is to **measure the gradient size in each layer** after `loss.backward()`:
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(0)
+layers = []
+for _ in range(10):
+    layers += [nn.Linear(100, 100), nn.Sigmoid()]
+model = nn.Sequential(*layers, nn.Linear(100, 1))
+
+X, y = torch.randn(256, 100), torch.randn(256, 1)
+loss = nn.functional.mse_loss(model(X), y)
+loss.backward()
+
+for i, m in enumerate(model):
+    if isinstance(m, nn.Linear):
+        print(f"layer {i:2d}  grad norm = {m.weight.grad.norm():.2e}")
+```
+
+With sigmoid you'll see the gradient norm shrink steadily from the last layer to the first, often by several orders of magnitude. Replace `nn.Sigmoid()` with `nn.ReLU()` and use a good initialization (topic 1.2) and the norms stay much more even.
+
+Tools like TensorBoard or Weights & Biases can plot these per-layer gradient norms over time, which is the easiest way to spot trouble in a real project.
+
+#### Example 2: Diagnose the run
+
+A 12-layer MLP trains for 20 epochs. The loss falls from 2.30 to 2.29 and stays there. The gradient norm is 0.4 in the last layer and 3 × 10⁻⁸ in the first. What's happening?
+
+**Solution**
+
+Classic **vanishing gradients**: the early layers get almost no gradient and stay at their random values, so the network can't learn useful features. (A loss stuck at about 2.30 for 10 classes is the loss of random guessing: $-\ln(0.1) \approx 2.30$.) Fixes: ReLU-family activations, He initialization, batch normalization, residual connections (the rest of this chapter).
+
+### 1.1.3 Why Deep Nets Are Hard
+
+In 2010, Xavier Glorot and Yoshua Bengio published an influential analysis of *why* deep networks were so hard to train. They pointed at the combination that was popular at the time:
+
+- the **sigmoid** activation (saturates; its outputs average 0.5, not 0, which pushes later layers into saturation);
+- **random initialization** from a normal distribution with a fixed standard deviation (e.g. 1), ignoring how many inputs each neuron has.
+
+With that setup, the **variance** (the spread) of the signals grows or shrinks layer after layer. In the forward pass, activations drift into the flat regions of the sigmoid; in the backward pass, gradients fade.
+
+Their key insight: for a signal to flow well, **each layer's outputs should have about the same variance as its inputs**, in both directions (forward for activations, backward for gradients). Everything in this chapter is a way to keep that balance:
+
+| Fix | Topic | Idea |
+|---|---|---|
+| smart weight initialization | 1.2 | start with weights scaled so variance is preserved |
+| non-saturating activations | 1.3 | ReLU-family functions don't flatten out for positive inputs |
+| normalization layers | 1.4 | re-centre and re-scale activations inside the network |
+| gradient clipping | 1.5 | cap gradients that grow too large |
+| residual connections | 1.5 | give gradients a shortcut path around layers |
+
+Modern deep networks (ResNets with 150 layers, transformers with 100+ layers) use **several of these together**.
+
+#### Example 3: Balance the variance
+
+A neuron adds up 100 inputs, each multiplied by a random weight. Inputs and weights are independent, have mean 0, and each input has variance 1. If each weight has variance 1, what's the variance of the sum? What weight variance would keep the output variance at 1?
+
+**Solution**
+
+The variance of a sum of independent terms is the sum of their variances, and the variance of a product of two independent zero-mean variables is the product of their variances. So each term has variance $1 \times 1 = 1$, and the sum has variance **100**: the signal grows by 100× in variance (10× in standard deviation) at every layer.
+
+To keep the output variance at 1, each weight should have variance $\frac{1}{100}$ (standard deviation 0.1). In general: **variance = 1 / (number of inputs)**. That's the core of Glorot and He initialization (next topic).
+
+> 💡 **Common mistake:** assuming a network that "doesn't learn" needs more epochs or a bigger learning rate. If gradients vanish, a bigger learning rate mostly makes the *last* layers unstable while the first layers still don't move. Check the per-layer gradient norms first.
+
+> ✅ **Check yourself:** Why does the sigmoid make vanishing gradients worse than ReLU?
+>
+> *Answer:* The sigmoid's slope is at most 0.25 and near 0 for large inputs, so every sigmoid layer shrinks the gradient. ReLU's slope is exactly 1 for positive inputs, so it passes gradients through unchanged (for active neurons).
+
+> **Key takeaways**
+> - Backprop multiplies one factor per layer; many factors below 1 → **vanishing** gradients, above 1 → **exploding** gradients.
+> - Symptoms: flat loss, frozen early layers (vanishing); sudden `nan` or huge weights (exploding). Measure **per-layer gradient norms**.
+> - Sigmoid + naive initialization made deep nets nearly untrainable; the goal is to keep the **variance of signals roughly constant** across layers.
+> - Fixes: good initialization, better activations, normalization, clipping and residual connections, usually combined.

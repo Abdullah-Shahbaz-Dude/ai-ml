@@ -46,7 +46,9 @@ export function extractExamplesFromMarkdown(
 
     if (current) {
       // If a major heading starts (H1, H2, or H3 that isn't a sub-example), end the current example
-      if (/^#{1,3}\s+/.test(line) && !/^#{1,3}\s+Example/i.test(line)) {
+      // Lesson callouts (common mistake, check yourself, animation idea, key takeaways) also end it
+      const isCallout = /^>\s*(\*\*Key takeaways\*\*|💡|✅|🎬)/.test(line);
+      if (isCallout || (/^#{1,3}\s+/.test(line) && !/^#{1,3}\s+Example/i.test(line))) {
         rawExamples.push(current);
         current = null;
       } else {

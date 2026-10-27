@@ -1,0 +1,148 @@
+---
+title: "2.3 ResNet & Skip Connections"
+description: "Why simply stacking more layers made networks worse, how residual blocks fixed it, and how ResNet made networks with 50, 100 and even 1,000 layers trainable."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("ResNet"). Written in our own words. See also Training tab, topic 1.5.
+
+## Introduction
+
+By 2015, it seemed obvious that **deeper is better**: VGG and GoogLeNet beat AlexNet largely by adding layers. So why not 50 layers? 100? Researchers tried, and found something surprising: beyond about 20 layers, plain networks got **worse**, even on the **training** set.
+
+**ResNet** (Kaiming He et al., Microsoft Research, 2015) solved this with one small change: **skip connections** that add a block's input to its output. It won ImageNet 2015 with a 152-layer network and a top-5 error of about **3.6%**, better than the estimated human level. Residual connections are now in nearly every deep architecture, including transformers.
+
+Think of editing a document. Rewriting the whole thing from scratch at every revision is risky; one bad revision can ruin it. Instead, each editor makes **small corrections** to the current version (tracked changes). Even if one editor adds nothing useful, the document is no worse. A residual block is an editor that makes tracked changes.
+
+### 2.3.1 The Degradation Problem
+
+He and colleagues compared a 20-layer and a 56-layer **plain** network (no skip connections) on CIFAR-10. The 56-layer network had **higher training error** and higher test error.
+
+That's strange. It's not overfitting (overfitting would show **lower** training error). And in principle, the deeper network could do at least as well: copy the 20 layers and make the extra 36 layers do nothing (pass their input through unchanged, the **identity function**). But gradient descent couldn't find that solution. Learning "do nothing" turned out to be **hard** for a stack of conv + ReLU layers, which start from random weights.
+
+This is the **degradation problem**: as depth grows, plain networks become harder to optimize, even with batch norm and good initialization (which already handled most vanishing gradients).
+
+> 🎬 **Animation idea:** two training-error curves: "20 layers" ends lower than "56 layers", with a puzzled question mark. Then the same chart for ResNet-20 and ResNet-56, where the deeper network's curve now ends lower.
+
+### 2.3.2 Residual Blocks
+
+The fix: let each block learn a **change** to its input, rather than a whole new output.
+
+$$
+\mathbf{y} = F(\mathbf{x}) + \mathbf{x}
+$$
+
+- $\mathbf{x}$ is the block's input;
+- $F(\mathbf{x})$ is what the block's layers compute (the **residual**);
+- the **skip connection** (or **shortcut**) carries $\mathbf{x}$ around the layers and adds it back.
+
+Now "doing nothing" is easy: just learn $F(\mathbf{x}) \approx 0$ (weights near zero). Adding blocks can't easily make things worse. And as explained in the Training tab (topic 1.5), the "+ $\mathbf{x}$" gives gradients a **direct path** back through every block.
+
+A ResNet **basic block** (used in ResNet-18/34):
+
+1. 3 × 3 conv → batch norm → ReLU;
+2. 3 × 3 conv → batch norm;
+3. **add the input**, then ReLU.
+
+When the block **changes the shape** (halving height and width with stride 2 and doubling the channels), the shortcut can't be a plain copy. It uses a **1 × 1 convolution with stride 2** (plus batch norm) to match the shape: a "projection shortcut".
+
+```python
+import torch
+from torch import nn
+
+class BasicBlock(nn.Module):
+    def __init__(self, c_in, c_out, stride=1):
+        super().__init__()
+        self.body = nn.Sequential(
+            nn.Conv2d(c_in, c_out, 3, stride=stride, padding=1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU(),
+            nn.Conv2d(c_out, c_out, 3, padding=1, bias=False), nn.BatchNorm2d(c_out),
+        )
+        self.shortcut = nn.Identity()
+        if stride != 1 or c_in != c_out:                                  # shapes differ: project the input
+            self.shortcut = nn.Sequential(nn.Conv2d(c_in, c_out, 1, stride=stride, bias=False), nn.BatchNorm2d(c_out))
+
+    def forward(self, x):
+        return torch.relu(self.body(x) + self.shortcut(x))
+
+x = torch.randn(2, 64, 56, 56)
+print(BasicBlock(64, 64)(x).shape)              # torch.Size([2, 64, 56, 56])
+print(BasicBlock(64, 128, stride=2)(x).shape)   # torch.Size([2, 128, 28, 28])
+```
+
+#### Example 1: A residual block's output
+
+A (tiny) residual block receives $\mathbf{x} = (2, -1, 3)$. Its layers compute $F(\mathbf{x}) = (0.5, 0.2, -0.4)$. What's the block's output (with a final ReLU)? What if the block's weights were all zero?
+
+**Solution**
+
+$F(\mathbf{x}) + \mathbf{x} = (2.5, -0.8, 2.6)$. After ReLU: **(2.5, 0, 2.6)**.
+
+With zero weights, $F(\mathbf{x}) = 0$ (before the final ReLU), so the output is $\text{ReLU}(\mathbf{x}) = (2, 0, 3)$: the block passes its input straight through. It starts as a near no-op and only learns changes that help.
+
+### 2.3.3 Very Deep Networks
+
+The ResNet family:
+
+| Model | Layers | Block type | Parameters | Typical top-1 accuracy (ImageNet) |
+|---|---|---|---|---|
+| ResNet-18 | 18 | basic | 11.7M | ~70% |
+| ResNet-34 | 34 | basic | 21.8M | ~73% |
+| ResNet-50 | 50 | bottleneck | 25.6M | ~76% (≈80% with modern training) |
+| ResNet-101 | 101 | bottleneck | 44.5M | ~77–81% |
+| ResNet-152 | 152 | bottleneck | 60.2M | ~78–82% |
+
+For 50+ layers, ResNet uses a **bottleneck block**: 1 × 1 conv (reduce channels, e.g. 256 → 64) → 3 × 3 conv (64) → 1 × 1 conv (expand back to 256), plus the shortcut. The expensive 3 × 3 convolution works on 4× fewer channels, which allows much deeper networks at similar cost.
+
+The overall layout of a ResNet:
+
+1. a **stem**: 7 × 7 conv with stride 2, then 3 × 3 max pool with stride 2 (224 → 56);
+2. **four stages** of residual blocks, at 56, 28, 14 and 7 pixels, with 64/128/256/512 base channels; each new stage starts with a stride-2 block;
+3. **global average pooling** and one dense layer for the classes.
+
+He and colleagues even trained a **1,202-layer** ResNet on CIFAR-10. It trained fine (no degradation), though it overfit a bit compared with a 110-layer one.
+
+Influential follow-ups:
+
+- **pre-activation ResNet** (ResNet v2): moves batch norm and ReLU **before** the convolutions inside the block, keeping the shortcut path completely clean; trains better at extreme depths;
+- **ResNeXt**: splits the 3 × 3 convolution into many parallel groups (a "cardinality" dimension);
+- **DenseNet**: connects each layer to **all** later layers in a block by concatenation instead of addition;
+- **SENet**: adds "squeeze-and-excitation", which re-weights channels using a small gating network.
+
+```python
+from torchvision import models
+
+resnet50 = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)   # pretrained on ImageNet
+print(f"{sum(p.numel() for p in resnet50.parameters())/1e6:.1f}M parameters")
+print(resnet50.layer1[0])                                           # a bottleneck block
+```
+
+#### Example 2: Bottleneck vs basic
+
+Compare the weights (ignoring biases and batch norm) of (a) a basic block with two 3 × 3 convolutions at 256 channels, and (b) a bottleneck block 256 → 64 (1 × 1) → 64 (3 × 3) → 256 (1 × 1).
+
+**Solution**
+
+- (a) $2 \times (3 \times 3 \times 256 \times 256) = 2 \times 589{,}824 = 1{,}179{,}648$.
+- (b) $256 \times 64 + 3 \times 3 \times 64 \times 64 + 64 \times 256 = 16{,}384 + 36{,}864 + 16{,}384 = 69{,}632$.
+
+The bottleneck block uses about **17× fewer** weights, which is how ResNet-50 has about the same parameter count as ResNet-34 while being much deeper.
+
+#### Example 3: Spatial sizes
+
+A 224 × 224 image enters ResNet-50. What are the feature-map sizes after the stem and after each of the four stages?
+
+**Solution**
+
+Stem: 7 × 7 conv stride 2 → 112; max pool stride 2 → **56**. Stage 1 keeps **56**; stages 2, 3, 4 each halve: **28**, **14**, **7**. Then global average pooling gives a 2,048-vector (ResNet-50's last stage outputs 2,048 channels).
+
+> 💡 **Common mistake:** adding the shortcut **after** the final ReLU or forgetting the projection when shapes change. The addition requires identical shapes; when the stride or the number of channels changes, the shortcut needs a 1 × 1 convolution with matching stride.
+
+> ✅ **Check yourself:** Why is the degradation problem not just overfitting?
+>
+> *Answer:* Overfitting would show a low training error and a high test error. In the degradation problem, the deeper plain network has a higher **training** error too: it's an optimization problem, not a generalization problem.
+
+> **Key takeaways**
+> - Plain networks beyond ~20 layers got worse even on training data: the **degradation problem**.
+> - **Residual blocks** compute $F(\mathbf{x}) + \mathbf{x}$: learning "do nothing" becomes easy and gradients flow directly.
+> - ResNet uses **basic blocks** (18/34) or **bottleneck blocks** (50/101/152), four stages, a projection shortcut when shapes change, and global average pooling.
+> - Follow-ups: pre-activation ResNet, ResNeXt, DenseNet, SENet; residual connections are now everywhere.

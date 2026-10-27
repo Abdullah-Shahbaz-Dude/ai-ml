@@ -1,0 +1,129 @@
+---
+title: "4.3 NaNs, Divergence & Loss Spikes"
+description: "When training blows up: the usual causes of NaN losses and divergence, how to find exactly where the numbers go wrong, and a step-by-step debugging checklist for unstable training."
+order: 3
+---
+
+> **Book reference:** Beyond the book (Géron discusses exploding gradients and clipping in Ch. 11). Written in our own words.
+
+## Introduction
+
+The most dramatic training failure is a loss that suddenly becomes `nan` ("not a number") or `inf`. Once a single `nan` appears, it spreads: every weight it touches becomes `nan` on the next update, and the whole run is ruined. A milder cousin is the **loss spike**: the loss jumps up sharply, then slowly recovers, wasting training time and sometimes leaving the model worse.
+
+Think of a smoke alarm in a kitchen. The alarm (the `nan`) tells you something went wrong, but the fire started a little earlier and somewhere specific: a pan left on high heat, a towel too close to the stove. Debugging divergence means finding **where** and **when** the numbers first went bad, not just noticing that they did.
+
+### 4.3.1 Common Causes
+
+| Cause | What happens | Typical fix |
+|---|---|---|
+| **learning rate too high** / exploding gradients | updates throw weights to huge values | lower lr, add warm-up (Training tab topic 2.3), **gradient clipping** (Training tab topic 1.5) |
+| **`log(0)`** in a custom loss | $\ln 0 = -\infty$ | add a small $\varepsilon$, or use built-in losses on logits (`cross_entropy`, `BCEWithLogitsLoss`) |
+| **division by zero** (e.g. normalizing by a std of 0) | `inf`, then `nan` | add $\varepsilon$ to the denominator |
+| **`exp` of a large number** (custom softmax) | overflow to `inf` | subtract the maximum first, or use `torch.logsumexp` / built-in softmax |
+| **`sqrt` of 0** in a custom norm | infinite gradient | compute $\sqrt{x + \varepsilon}$ |
+| **FP16 overflow** in mixed precision | values above 65,504 become `inf` | use BF16, or `GradScaler` correctly (topic 6.2) |
+| **bad data**: a `nan` or extreme value in inputs or labels | poisons the forward pass | check data with `torch.isfinite`, clean or clip outliers |
+| **too large initialization** / no normalization in a deep net | activations grow layer by layer | He/Glorot init, normalization layers (Training tab, Chapter 01) |
+
+Why prefer the built-in losses? `nn.CrossEntropyLoss` takes **raw logits** and combines log-softmax and the loss in one numerically stable step; computing `softmax` yourself and then `log` can produce $\ln 0$ when a probability rounds to zero.
+
+#### Example 1: Why is it unstable?
+
+A student computes the classification loss as `-(torch.log(torch.softmax(logits, 1)) * onehot).sum(1).mean()`. It works at first, then gives `inf` once the model becomes very confident. Why, and what's the fix?
+
+**Solution**
+
+When one logit is much larger than the others, softmax gives the other classes a probability that rounds to exactly **0** in floating point; if the true class is one of them, $\ln 0 = -\infty$ and the loss becomes `inf` (then gradients become `nan`). Use `nn.functional.cross_entropy(logits, labels)`, which works on logits with a numerically stable log-softmax.
+
+### 4.3.2 Finding the Source
+
+When a run diverges, find the **first** step and the **first** place where values become non-finite.
+
+1. **Log the gradient norm** every step (topic 4.2). Explosions usually show a rising gradient norm before the `nan`.
+2. **Check the data** of the failing batch: save the batch indices, and test them with `torch.isfinite`.
+3. **Add a finite-check** after `backward()` that stops training and reports which parameter's gradient went bad.
+4. **Use forward hooks** to report the first layer whose output contains `nan` or `inf`.
+5. For hard cases, enable **anomaly detection**, which makes autograd report the operation that produced a `nan` in the backward pass. It's slow, so use it only while debugging.
+
+```python
+import torch
+from torch import nn
+
+torch.autograd.set_detect_anomaly(True)             # slow: debugging only
+
+model = nn.Sequential(nn.Linear(20, 64), nn.ReLU(), nn.Linear(64, 3))
+
+def add_nan_hooks(model):
+    def hook(module, inputs, output):
+        if isinstance(output, torch.Tensor) and not torch.isfinite(output).all():
+            raise RuntimeError(f"non-finite output in {module.__class__.__name__}")
+    for m in model.modules():
+        if len(list(m.children())) == 0:            # leaf layers only
+            m.register_forward_hook(hook)
+
+def check_grads(model, step):
+    for name, p in model.named_parameters():
+        if p.grad is not None and not torch.isfinite(p.grad).all():
+            print(f"step {step}: non-finite gradient in {name}")
+            return False
+    return True
+
+add_nan_hooks(model)
+X = torch.randn(16, 20)
+X[0, 0] = float("nan")                              # one corrupted input value
+try:
+    model(X)
+except RuntimeError as err:
+    print(err)                                      # names the first layer that produced a non-finite value
+```
+
+**Loss spikes** in large-scale training deserve their own investigation:
+
+- record the **batch** that triggered each spike; if the same examples cause spikes repeatedly, inspect them (corrupted or extreme data);
+- check whether spikes follow a rise in the gradient norm or in the size of some layer's activations (e.g. attention logits growing very large);
+- common remedies: lower the peak learning rate, longer warm-up, gradient clipping, **pre-norm** layer normalization (Sequences tab, topic 4.4), and, as a last resort, rolling back to an earlier checkpoint and **skipping** the offending batches.
+
+> 🎬 **Animation idea:** a network diagram with values flowing through it. One input cell turns red ("nan"); at the next layer, every connected neuron turns red; after one update, every weight is red. Then rewind: hooks placed on each layer light up a warning on the very first red layer, and the timeline highlights the step where the gradient norm started climbing.
+
+#### Example 2: Read the warning signs
+
+Training runs fine for 2,000 steps, then the loss becomes `nan`. The gradient norm was around 1 for most of training but rose to 300 in the 50 steps before the `nan`. What's the likely cause, and what are two fixes?
+
+**Solution**
+
+**Exploding gradients / instability**: the gradient norm grew rapidly before the failure. Fixes: add **gradient clipping** (e.g. `max_norm=1.0`), and **lower the learning rate** (or extend the warm-up). If using FP16, also check the loss scaler or switch to BF16.
+
+### 4.3.3 A Debugging Checklist
+
+When training misbehaves, work through this order. Each step is cheap and rules out a big class of problems:
+
+1. **Data**: look at a batch as the model sees it; check ranges, labels, `nan`s, leakage (topic 4.1).
+2. **Initial loss**: about $\ln K$ for $K$ classes (topic 4.1).
+3. **Overfit one batch**: the loss should reach near zero (topic 4.1).
+4. **Small run**: a subset of the data and a small model; plot training/validation loss, learning rate and gradient norm (topic 4.2).
+5. **Stability settings**: sensible learning rate (an LR range test, Neural Networks tab topic 5.2), warm-up, gradient clipping, good initialization and normalization.
+6. **Numerics**: built-in losses on logits, $\varepsilon$ in divisions, logs and square roots; BF16 or a correct `GradScaler`.
+7. **Scale up gradually**: full data, bigger model, augmentation, schedule, **one change at a time**, with notes and tracked runs (topic 6.4).
+8. **Mode switches**: `model.train()` for training, `model.eval()` and `torch.no_grad()` for evaluation.
+
+Changing one thing at a time matters: if you change the learning rate, the augmentation and the model size together and the run improves, you don't know which change helped, and if it gets worse, you don't know which one broke it.
+
+#### Example 3: Which step first?
+
+A new model's loss is `nan` from the **very first** step, before any update. Which items on the checklist are most likely, and which can you skip?
+
+**Solution**
+
+A `nan` before any update can't be caused by the learning rate or exploding updates. The likely causes are in the **data** (a `nan` or extreme value in the inputs or labels) or in the **forward computation and loss** (a `log(0)`, division by zero or overflow in custom code). Start with checklist items 1 and 6 (data, then numerics), using forward hooks to find the first layer that outputs non-finite values.
+
+> 💡 **Common mistake:** "fixing" `nan`s by silently replacing them with zeros (`torch.nan_to_num`) inside the model or loss. The training no longer crashes, but the underlying problem (bad data, overflow, too high a learning rate) remains and quietly damages the model. Find and fix the cause.
+
+> ✅ **Check yourself:** Why does a single `nan` ruin the whole run instead of just one step?
+>
+> *Answer:* Any arithmetic with a `nan` produces `nan`. A `nan` in the loss gives `nan` gradients, the optimizer step writes `nan` into the weights, and from then on every forward pass through those weights produces `nan` too.
+
+> **Key takeaways**
+> - Common causes of `nan`/divergence: too high a learning rate, `log(0)`, division by zero, `exp` overflow, `sqrt(0)` gradients, FP16 overflow, bad data, poor initialization.
+> - Prefer **built-in losses on logits**, add $\varepsilon$ where needed, clip gradients, use warm-up and BF16 or a correct `GradScaler`.
+> - Find the source with gradient-norm logging, finite checks, **forward hooks** and **anomaly detection**; investigate the batches behind loss spikes.
+> - Follow a fixed **checklist** and change **one thing at a time**.

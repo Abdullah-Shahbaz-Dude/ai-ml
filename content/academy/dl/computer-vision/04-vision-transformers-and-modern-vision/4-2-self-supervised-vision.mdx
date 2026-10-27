@@ -1,0 +1,143 @@
+---
+title: "4.2 Self-Supervised Vision"
+description: "Learning strong visual features from unlabelled images: contrastive learning with SimCLR, masked autoencoders that rebuild hidden patches, and DINO's self-distillation."
+order: 2
+---
+
+> **Book reference:** Beyond the book (Géron discusses unsupervised pretraining in Ch. 11). Written in our own words. See also Training tab, topic 5.2, for the general ideas.
+
+## Introduction
+
+ImageNet's 1.2 million labelled images took years of human effort to annotate. Meanwhile, billions of **unlabelled** images exist. **Self-supervised vision** methods learn from those unlabelled images by inventing tasks whose answers come from the images themselves. The resulting **backbones** are then fine-tuned (or used as-is) for classification, detection, segmentation, retrieval and more, often beating supervised pretraining.
+
+The Training tab (topic 4.2) introduced the general ideas. This topic looks at three landmark methods for images in more detail:
+
+- **SimCLR**: learn that two different crops of the same photo belong together;
+- **MAE**: hide most of an image and learn to rebuild it;
+- **DINO**: a student network learns to match a teacher network's view of the image.
+
+Think of a child exploring the world before learning any words. They see a dog from the front, from the side, half-hidden behind a sofa, and gradually learn that these are all the same kind of thing, long before anyone tells them it's called "a dog".
+
+### 4.2.1 Contrastive Learning (SimCLR)
+
+**SimCLR** (Chen et al., 2020) learns by comparing **views**:
+
+1. take an image and create **two random augmentations** of it (random crop and resize, colour distortion, blur);
+2. pass both through an **encoder** (e.g. a ResNet) and a small **projection head** (an MLP) to get vectors $\mathbf{z}_1$ and $\mathbf{z}_2$;
+3. in a batch of $N$ images, there are $2N$ views. Each view's **positive** is its partner; the other $2N - 2$ views are **negatives**;
+4. the **contrastive loss** (NT-Xent / InfoNCE, Training tab topic 5.2) pulls positives together and pushes negatives apart.
+
+Lessons SimCLR revealed:
+
+- **augmentation matters enormously**: the combination of random cropping **and** colour distortion was crucial. Without colour distortion, the network could "cheat" by matching colour histograms;
+- the **projection head** helps training, but the features **before** it transfer better, so it's thrown away after pretraining;
+- it needs **large batches** (thousands of images) so there are enough negatives; **MoCo** avoided that with a queue of past embeddings and a slowly updated "momentum" encoder.
+
+**Linear probing** is the standard test of such features: freeze the encoder and train only a linear classifier on top. Good self-supervised features reach high accuracy with just that linear layer.
+
+#### Example 1: Count the negatives
+
+SimCLR uses a batch of 512 images. How many views are there, and how many negatives does each view have?
+
+**Solution**
+
+Views: $2 \times 512 = 1{,}024$. Each view has 1 positive (its partner) and $1{,}024 - 2 = $ **1,022** negatives (all other views except itself and its partner).
+
+### 4.2.2 Masked Autoencoders
+
+**Masked autoencoders (MAE)** (He et al., 2021) bring BERT's "fill in the blank" idea to images, using a ViT (topic 4.1):
+
+1. split the image into patches (e.g. 196 patches of 16 × 16);
+2. **randomly hide 75%** of them;
+3. the **encoder** (a ViT) processes **only the visible 25%** of patches;
+4. a small **decoder** receives the encoded visible patches plus placeholder "mask tokens" for the hidden positions, and **reconstructs the pixels** of the hidden patches;
+5. the loss is the mean squared error between predicted and true pixels, computed **only on the hidden patches**.
+
+Why mask so much? Images are highly redundant: with only a few patches hidden, the network could just interpolate from neighbours. Hiding 75% forces it to understand **objects and scenes**.
+
+Why it's efficient: the big encoder only sees a quarter of the patches, so pretraining is about **3× faster** than processing the full image, and the lightweight decoder is discarded after pretraining.
+
+After pretraining, the encoder is **fine-tuned** for the downstream task. MAE-pretrained ViTs fine-tune extremely well, especially large ones.
+
+```python
+import torch
+
+def random_mask(tokens, mask_ratio=0.75):
+    n, L, d = tokens.shape
+    keep = int(L * (1 - mask_ratio))
+    noise = torch.rand(n, L)
+    ids_keep = noise.argsort(dim=1)[:, :keep]                      # random subset of patch indices per image
+    visible = torch.gather(tokens, 1, ids_keep.unsqueeze(-1).expand(-1, -1, d))
+    return visible, ids_keep
+
+patches = torch.randn(4, 196, 768)
+visible, ids = random_mask(patches)
+print(visible.shape)              # torch.Size([4, 49, 768]): the encoder sees only 49 of 196 patches
+```
+
+> 🎬 **Animation idea:** a photo of a dog split into a grid; three quarters of the tiles go grey. The remaining tiles enter the encoder; the decoder's output fills the grey tiles with blurry but recognizable dog parts: an ear, a paw, the tail. A loss meter compares them only on the previously hidden tiles.
+
+#### Example 2: Encoder savings
+
+Self-attention cost grows with the square of the number of tokens. If MAE's encoder sees 49 tokens instead of 196, roughly how much cheaper are its attention layers? And its feed-forward layers (which scale linearly)?
+
+**Solution**
+
+Attention: $(196/49)^2 = 4^2 = $ **16×** cheaper. Feed-forward: $196/49 = $ **4×** cheaper. Overall pretraining is several times faster, even counting the small decoder.
+
+### 4.2.3 DINO
+
+**DINO** ("self-DIstillation with NO labels", Caron et al., 2021) uses two networks with the same architecture:
+
+- a **student**, trained by gradient descent;
+- a **teacher**, whose weights are an **exponential moving average** of the student's weights (it's never trained directly).
+
+For each image, DINO makes several crops: two large **global** crops and several small **local** crops. The teacher sees only the global crops; the student sees all of them. The student is trained so that its output (a probability distribution over many "prototype" dimensions) **matches the teacher's** output for a different crop of the same image. To match the teacher's view of the whole image from a small local crop, the student must learn what the image is about.
+
+Two tricks prevent the trivial solution where both networks output the same thing for every image (**collapse**):
+
+- **centring**: subtract a running mean from the teacher's outputs;
+- **sharpening**: use a low temperature for the teacher's softmax.
+
+A remarkable finding: in DINO-trained ViTs, the [CLS] token's **attention maps segment objects** from the background, even though the model never saw a single label or mask.
+
+**DINOv2** (2023) scaled this up with a large curated dataset and combined objectives. Its frozen features work well for classification, segmentation, depth estimation and retrieval without fine-tuning, making it a popular general-purpose **vision foundation model**.
+
+| Method | Idea | Typical backbone | Strength |
+|---|---|---|---|
+| SimCLR / MoCo | contrastive views | ResNet, ViT | strong linear-probe features |
+| MAE | reconstruct masked patches | ViT | efficient pretraining; excellent fine-tuning |
+| DINO / DINOv2 | match an EMA teacher across crops | ViT | excellent frozen features; emergent segmentation |
+
+```python
+student = torch.nn.Linear(10, 4)
+teacher = torch.nn.Linear(10, 4)
+teacher.load_state_dict(student.state_dict())
+
+@torch.no_grad()
+def ema_update(teacher, student, momentum=0.996):
+    for t, s in zip(teacher.parameters(), student.parameters()):
+        t.mul_(momentum).add_(s, alpha=1 - momentum)       # teacher = momentum*teacher + (1-momentum)*student
+
+ema_update(teacher, student)
+```
+
+#### Example 3: EMA teacher
+
+The teacher's weight is 0.50 and the student's is 0.90, with momentum 0.996. What's the teacher's weight after one EMA update? After many updates with the student fixed at 0.90?
+
+**Solution**
+
+One update: $0.996 \times 0.50 + 0.004 \times 0.90 = 0.498 + 0.0036 = $ **0.5016**: the teacher moves only slightly. Over many updates, it gradually approaches **0.90**. The teacher is a smooth, slowly changing average of the student, which gives stable targets.
+
+> 💡 **Common mistake:** evaluating a self-supervised model only by fine-tuning accuracy. Also check **linear probing** and **k-nearest-neighbour** accuracy with frozen features: they show how good the features are by themselves, which is what matters if you want to reuse them without retraining.
+
+> ✅ **Check yourself:** Why does MAE mask as much as 75% of the patches?
+>
+> *Answer:* Images are very redundant, so with only a few patches hidden, the network could fill them in by copying nearby pixels. Hiding most of the image forces it to understand the overall structure and content, and it also makes the encoder much cheaper to run.
+
+> **Key takeaways**
+> - Self-supervised vision learns features from **unlabelled** images; evaluate with linear probing, k-NN and fine-tuning.
+> - **SimCLR**: two augmented views of each image, contrastive loss with many negatives; augmentation choice is crucial; MoCo uses a queue and momentum encoder.
+> - **MAE**: hide 75% of patches, encode only visible ones, reconstruct hidden pixels; efficient and fine-tunes very well.
+> - **DINO / DINOv2**: a student matches an EMA teacher across crops; produces excellent frozen features and emergent object segmentation.

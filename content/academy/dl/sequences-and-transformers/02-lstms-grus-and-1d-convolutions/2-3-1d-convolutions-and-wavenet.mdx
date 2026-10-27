@@ -1,0 +1,147 @@
+---
+title: "2.3 1D Convolutions & WaveNet"
+description: "Processing sequences with convolutions: 1-D convolutional layers for local patterns and shortening sequences, and WaveNet's stacks of dilated causal convolutions for very long memory."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Using 1D Convolutional Layers to Process Sequences", "WaveNet"). Written in our own words.
+
+## Introduction
+
+Recurrent cells process a sequence **one step at a time**: step 50 must wait for step 49. That makes them slow to train on modern hardware, which is built for doing many things **in parallel**. And even LSTMs and GRUs struggle with sequences of thousands of steps.
+
+**Convolutions** offer another way. In Computer Vision you slid a small filter across an image in two directions. For sequences, you slide a filter along **one** direction: time. Every position can be computed **at the same time**, and by stacking layers cleverly, the network can see very far back.
+
+Think of scanning a long receipt with a small window that shows 3 lines at a time. One pass finds patterns within each group of 3 lines. A second pass, over the results of the first, effectively sees 5 lines; a third sees 7. If each pass skips lines (looking at every 2nd, then every 4th line), the window's reach grows **exponentially** with each pass.
+
+### 2.3.1 Conv1D for Sequences
+
+A **1-D convolutional layer** slides filters along the time axis. A filter of size $k$ looks at $k$ consecutive time steps (across all input features) and produces one output value per position.
+
+- input shape in PyTorch: **(batch, channels/features, time)** (note: channels **before** time, unlike `batch_first` RNNs);
+- output: (batch, number of filters, new length);
+- the same output-size formula as 2-D convolutions applies (Computer Vision tab, topic 1.3): $L_{\text{out}} = \lfloor (L + 2p - k)/s \rfloor + 1$.
+
+What 1-D convolutions are good for:
+
+- **detecting local patterns** in a sequence (a spike, a short rising trend, a particular sound, a three-word phrase);
+- **shortening long sequences** with **strides** (stride 2 halves the length) before an RNN, so the RNN has fewer steps to process and can "remember" over a longer real time span;
+- they're **fast** and fully **parallel**.
+
+A common hybrid is **Conv1D → GRU/LSTM**: the convolution extracts local features and downsamples, the recurrent layer models the longer-range order.
+
+```python
+import torch
+from torch import nn
+
+class ConvGRU(nn.Module):
+    def __init__(self, n_features=1, horizon=14):
+        super().__init__()
+        self.conv = nn.Conv1d(n_features, 32, kernel_size=4, stride=2)    # halves the sequence length
+        self.gru = nn.GRU(32, 64, batch_first=True)
+        self.head = nn.Linear(64, horizon)
+
+    def forward(self, x):                   # x: (batch, time, features)
+        z = torch.relu(self.conv(x.transpose(1, 2)))     # -> (batch, 32, shorter time)
+        out, _ = self.gru(z.transpose(1, 2))             # back to (batch, time, channels)
+        return self.head(out[:, -1])
+
+x = torch.randn(8, 112, 1)
+print(ConvGRU()(x).shape)        # torch.Size([8, 14])
+```
+
+#### Example 1: Output length
+
+A sequence of 112 steps goes through a Conv1d with kernel size 4, stride 2 and no padding. How many steps come out?
+
+**Solution**
+
+$\lfloor (112 - 4)/2 \rfloor + 1 = 54 + 1 = $ **55** steps, about half. The GRU now processes 55 steps instead of 112.
+
+### 2.3.2 Dilated Causal Convolutions
+
+**WaveNet** (van den Oord et al., DeepMind, 2016) was designed to generate raw audio, where one second has 16,000 or more samples. It needs both:
+
+- **causality**: when predicting step $t$, the model must only use steps up to $t$, never the future;
+- **a huge receptive field**: thousands of steps.
+
+It achieves both with **dilated causal convolutions**.
+
+**Causal convolution.** Pad the sequence only on the **left** (the past), by $(k - 1) \times d$ zeros, so each output at time $t$ depends only on inputs at times $\le t$. (In PyTorch, pad on the left, then convolve without padding.)
+
+**Dilation.** A dilated convolution with **dilation rate** $d$ looks at inputs that are $d$ steps apart. A kernel of size 2 with $d = 4$ looks at $x_t$ and $x_{t-4}$. The filter "skips" positions, covering a wider span with the same number of weights.
+
+WaveNet stacks layers with dilations **1, 2, 4, 8, …, 512**, doubling each time. With kernel size 2:
+
+- layer 1 (d = 1) sees 2 steps;
+- layer 2 (d = 2) sees 4 steps;
+- layer 3 (d = 4) sees 8 steps;
+- … layer 10 (d = 512) sees **1,024** steps.
+
+The receptive field **doubles** with each layer, so it grows exponentially with depth, while the number of weights grows only linearly. WaveNet repeats this block of 10 layers several times, and adds **residual** and **skip** connections and **gated** activations (tanh × sigmoid, like an LSTM gate) to train well.
+
+The receptive field of a stack of causal convolutions with kernel size $k$:
+
+$$
+R = 1 + (k - 1)\sum_{\ell} d_\ell
+$$
+
+```python
+class CausalConv1d(nn.Module):
+    def __init__(self, c_in, c_out, kernel_size=2, dilation=1):
+        super().__init__()
+        self.pad = (kernel_size - 1) * dilation                 # pad on the left only
+        self.conv = nn.Conv1d(c_in, c_out, kernel_size, dilation=dilation)
+
+    def forward(self, x):
+        return self.conv(nn.functional.pad(x, (self.pad, 0)))
+
+class TinyWaveNet(nn.Module):
+    def __init__(self, channels=32, n_layers=8):
+        super().__init__()
+        self.inp = nn.Conv1d(1, channels, 1)
+        self.layers = nn.ModuleList([CausalConv1d(channels, channels, 2, dilation=2 ** i) for i in range(n_layers)])
+        self.out = nn.Conv1d(channels, 1, 1)
+
+    def forward(self, x):                       # x: (batch, 1, time)
+        h = self.inp(x)
+        for layer in self.layers:
+            h = h + torch.relu(layer(h))        # residual connection
+        return self.out(h)                      # one prediction per time step (sequence-to-sequence)
+
+net = TinyWaveNet()
+y = net(torch.randn(2, 1, 500))
+print(y.shape, "receptive field:", 1 + sum(2 ** i for i in range(8)))   # (2, 1, 500), 256
+```
+
+Because every output depends only on the past, the model can be trained **sequence-to-sequence** on all positions at once (each predicting the next value), and then generate new values one at a time. Related **temporal convolutional networks (TCNs)** use the same ideas for forecasting and other sequence tasks.
+
+> 🎬 **Animation idea:** a long row of input dots. Layer 1 connects each output to its neighbour; layer 2's connections skip one dot; layer 3's skip three; layer 4's skip seven. A single top output lights up a triangle of all the inputs it depends on, widening with each layer and never reaching to the right (the future).
+
+#### Example 2: Receptive field
+
+A WaveNet-style stack uses kernel size 2 and dilations 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, repeated twice (20 layers). What's the receptive field?
+
+**Solution**
+
+One block: $\sum d = 1 + 2 + \dots + 512 = 1{,}023$. Two blocks: $2{,}046$. $R = 1 + (2 - 1) \times 2{,}046 = $ **2,047** steps, with only 20 layers of size-2 filters.
+
+#### Example 3: Causal or not?
+
+A student uses `nn.Conv1d(..., kernel_size=3, padding=1)` for a next-step forecaster trained sequence-to-sequence. Validation error is suspiciously close to zero. What's wrong?
+
+**Solution**
+
+`padding=1` pads **both** sides, so each output at time $t$ sees inputs $t-1$, $t$ **and $t+1$**. Since the target at time $t$ is the value at $t+1$, the model can simply copy it: it's looking at the future (a leak). Use **causal** (left-only) padding.
+
+> 💡 **Common mistake:** forgetting PyTorch's channel order. `nn.Conv1d` expects **(batch, channels, time)**, while `nn.GRU(batch_first=True)` expects **(batch, time, features)**. Transpose between them with `.transpose(1, 2)`.
+
+> ✅ **Check yourself:** How do dilated convolutions give WaveNet a very large receptive field with few layers?
+>
+> *Answer:* Each layer's filter looks at inputs spaced $d$ steps apart, and the dilation doubles at every layer (1, 2, 4, …). So the receptive field doubles with each layer, growing exponentially with depth while the number of weights grows only linearly.
+
+> **Key takeaways**
+> - **1-D convolutions** slide filters along time; they detect local patterns, run in parallel, and with strides **shorten** sequences (e.g. before a GRU).
+> - PyTorch's `Conv1d` uses (batch, channels, time); output length $\lfloor (L + 2p - k)/s \rfloor + 1$.
+> - **Causal** convolutions pad only on the left, so outputs never see the future.
+> - **WaveNet** stacks **dilated causal** convolutions with doubling dilations, giving receptive fields of thousands of steps; TCNs apply the same idea to forecasting.

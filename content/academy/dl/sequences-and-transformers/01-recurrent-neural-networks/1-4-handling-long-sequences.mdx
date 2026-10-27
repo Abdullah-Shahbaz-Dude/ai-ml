@@ -1,0 +1,119 @@
+---
+title: "1.4 Handling Long Sequences"
+description: "Why simple RNNs struggle with long sequences: unstable gradients through time and the fixes that help, and the short-term memory problem that motivated LSTMs and GRUs."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Handling Long Sequences", "Fighting the Unstable Gradients Problem", "Tackling the Short-Term Memory Problem"). Written in our own words.
+
+## Introduction
+
+Simple RNNs work well for short patterns, like the weekly cycle in the last topic. But ask one to remember something from 100 steps ago, like the subject of a long sentence or a spike in a sensor reading two days earlier, and it usually fails.
+
+There are two related problems:
+
+1. **unstable gradients**: when training through many time steps, gradients vanish or explode, so the network can't **learn** long-range patterns;
+2. **short-term memory**: even in the forward pass, the hidden state is overwritten a little at every step, so information from early steps **fades away**.
+
+Think of a game of "telephone" again (Training tab, topic 1.1), but this time with 100 people and a message that changes slightly at each person. By the end, almost nothing of the original message remains. Simple RNNs are like that. This topic covers the partial fixes, and why they led to the **gated** cells of Chapter 02.
+
+### 1.4.1 Unstable Gradients in RNNs
+
+In BPTT (topic 1.2), the gradient travelling from step $t$ back to step $t - k$ is multiplied by the recurrent weights $W_h$ (and the tanh slope) **$k$ times**. Roughly:
+
+- if those factors are a bit **less than 1**, the gradient shrinks exponentially: $0.9^{100} \approx 0.00003$. The network gets almost no signal about long-range connections: **vanishing gradients**;
+- if they are a bit **more than 1**, it grows exponentially: $1.1^{100} \approx 13{,}800$: **exploding gradients**.
+
+This is worse than in feedforward networks because **the same matrix** is multiplied again and again. In a feedforward network each layer has different weights, which partly average out; in an RNN the same scaling repeats at every step.
+
+What helps:
+
+| Technique | Why it helps | Notes |
+|---|---|---|
+| **gradient clipping** | stops explosions | always use it for RNNs (Training tab, topic 1.5) |
+| **tanh** (not ReLU) as the activation | bounded outputs; ReLU can make the hidden state grow without limit as the same weights repeat | the default in `nn.RNN` |
+| careful **initialization** of $W_h$ | e.g. orthogonal matrices preserve vector lengths, delaying vanishing/exploding | `nn.init.orthogonal_` |
+| smaller **learning rate** | fewer unstable jumps | |
+| **layer normalization** inside the cell | keeps hidden-state scale stable at each step | batch norm doesn't work well across time steps |
+| **gated cells** (LSTM, GRU) | give gradients a much more direct path through time | the real fix (Chapter 02) |
+
+Why not **batch normalization**? Its statistics would need to be computed per time step, and sequences have different lengths, so it fits badly. **Layer normalization** (Training tab, topic 1.4) normalizes each example's hidden state at each step instead, and works much better for RNNs.
+
+```python
+import torch
+from torch import nn
+
+rnn = nn.RNN(input_size=1, hidden_size=64, batch_first=True)
+nn.init.orthogonal_(rnn.weight_hh_l0)               # recurrent weights: an orthogonal matrix
+
+x = torch.randn(4, 200, 1, requires_grad=True)       # 200 time steps
+out, _ = rnn(x)
+out[:, -1].sum().backward()                          # loss depends only on the final step
+grad_per_step = x.grad.abs().mean(dim=(0, 2))
+print(f"gradient at last step {grad_per_step[-1]:.2e}, at step 100 {grad_per_step[100]:.2e}, at first step {grad_per_step[0]:.2e}")
+```
+
+You'll typically see the gradient with respect to early inputs being many orders of magnitude smaller than for recent inputs: the network barely "feels" what happened long ago.
+
+> 🎬 **Animation idea:** an unrolled RNN of 50 steps. The gradient flows back as a coloured bar whose height is shown at each step. With factors of 0.9 it shrinks to nothing by step 20; with 1.1 it towers off the screen; with an LSTM, a separate "cell state highway" carries a nearly constant bar all the way back.
+
+#### Example 1: How fast does it vanish?
+
+Suppose each step back through time multiplies the gradient by 0.8. After how many steps has it dropped below 1% of its original size? ($0.8^{20} \approx 0.0115$, $0.8^{21} \approx 0.0092$.)
+
+**Solution**
+
+We need $0.8^k < 0.01$. From the hints, $0.8^{20} \approx 0.0115$ is still above 1% and $0.8^{21} \approx 0.0092$ is below. So after about **21 steps**, the signal is under 1%. Dependencies longer than about 20 steps are essentially invisible to training.
+
+### 1.4.2 Short-Term Memory Problem
+
+Even ignoring training, a simple RNN's hidden state has a **fixed size** and is **completely rewritten** at every step by $\tanh(W_x\mathbf{x}_t + W_h\mathbf{h}_{t-1} + \mathbf{b})$. Information from early inputs is mixed, squashed and diluted again and again. After enough steps, the first inputs have almost no trace left in $\mathbf{h}_t$.
+
+Think of Dory, the forgetful fish from *Finding Nemo*: she remembers the last few things, but older information keeps slipping away. Simple RNNs typically remember patterns over **roughly 10–20 steps** in practice.
+
+Ways to cope:
+
+1. **shorten the sequences the RNN has to handle**:
+   - **downsample** the series (e.g. hourly → daily averages) so fewer steps cover the same time;
+   - use **1-D convolutions** with strides before the RNN to compress the sequence (Chapter 02, topic 2.3);
+   - give the model **summary features** (e.g. "average of the last week") as extra inputs;
+2. **use cells with gates** that decide what to **keep**, what to **forget** and what to **output**:
+   - **LSTM** (long short-term memory, topic 2.1) adds a separate **cell state** that information can flow along with only small, controlled changes;
+   - **GRU** (gated recurrent unit, topic 2.2) is a simplified version;
+   - these can remember patterns over **hundreds** of steps;
+3. **let the model look back directly** with **attention** (Chapter 04): instead of squeezing the whole past into one hidden state, each step can retrieve information from **any** earlier step. This idea led to transformers, which have largely replaced RNNs for long sequences like text.
+
+| Approach | Practical memory | Notes |
+|---|---|---|
+| simple RNN | ~10–20 steps | fast, small |
+| LSTM / GRU | ~100s of steps | the standard recurrent choice |
+| 1-D CNN + RNN / WaveNet | 1,000s of steps (via dilations) | fast, parallel |
+| attention / transformer | the whole context window | costs grow with the square of length |
+
+#### Example 2: Downsample to shorten
+
+You want an RNN to use the last 30 days of sensor data, recorded every minute. How many steps is that? How many if you first average into hourly values?
+
+**Solution**
+
+Per minute: $30 \times 24 \times 60 = 43{,}200$ steps, far too many for any simple RNN. Hourly: $30 \times 24 = $ **720** steps, which is manageable for an LSTM or GRU, or for a CNN front end that shortens it further.
+
+#### Example 3: Diagnose the failure
+
+An RNN must classify a sequence of 200 tokens based on whether a special token appears in the **first** 5 positions. It achieves only chance-level accuracy. Another model with the special token in the **last** 5 positions gets 99%. Explain.
+
+**Solution**
+
+The task depends on information from about 195+ steps before the end. A simple RNN's memory fades over that distance (short-term memory), and gradients from the final output can't reach the early steps (vanishing gradients), so it can't learn the rule. With the token near the end, the dependency is short and easy. An LSTM/GRU, or attention, would handle the first case.
+
+> 💡 **Common mistake:** replacing tanh with ReLU in a simple RNN to "fix vanishing gradients", as you might in a feedforward network. With the same weights applied repeatedly, unbounded ReLU outputs can grow without limit and explode. Use gated cells instead.
+
+> ✅ **Check yourself:** Why do gradients vanish or explode more severely in RNNs than in typical feedforward networks?
+>
+> *Answer:* In an RNN, the gradient is multiplied by the same recurrent weight matrix at every time step, so any scaling slightly below or above 1 compounds exponentially over long sequences. Feedforward layers have different weights, and modern ones use normalization and residual connections that keep gradients stable.
+
+> **Key takeaways**
+> - Simple RNNs struggle with long sequences: **vanishing/exploding gradients** (training) and **short-term memory** (the hidden state is rewritten every step).
+> - Partial fixes: gradient clipping, tanh, orthogonal initialization, lower learning rates, **layer norm**.
+> - Shorten sequences with downsampling, strided 1-D convolutions or summary features.
+> - The real fixes: **gated cells** (LSTM, GRU) and **attention** / transformers.

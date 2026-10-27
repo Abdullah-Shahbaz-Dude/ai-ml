@@ -1,0 +1,183 @@
+---
+title: "3.1 Image Classification with Pretrained Models"
+description: "Using ready-trained vision models from torchvision, fine-tuning one on your own images step by step, and squeezing out extra accuracy with test-time augmentation."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Using Pretrained Models from Keras", "Pretrained Models for Transfer Learning") — shown here with torchvision. Written in our own words. See also Training tab, topic 5.1.
+
+## Introduction
+
+You almost never need to train an image classifier from scratch. Libraries offer dozens of networks **already trained** on ImageNet's 1.2 million images, ready to download in one line. You can use them **directly** to recognize the 1,000 ImageNet classes, or **fine-tune** them on your own classes with just a few hundred or thousand images.
+
+Think of buying a professional camera with good default settings versus building one from parts. The pretrained model is the camera that already works brilliantly; you just adjust a few settings for your particular kind of photography.
+
+This topic puts the transfer-learning ideas from the Training tab into a complete, practical workflow.
+
+### 3.1.1 torchvision Models
+
+`torchvision.models` provides many architectures with pretrained weights: ResNet, EfficientNet, MobileNet, ConvNeXt, ViT, Swin and more. Each weights object also carries the **exact preprocessing** it was trained with and the **class names**.
+
+```python
+import torch
+from torchvision import models
+from torchvision.io import read_image
+
+weights = models.ResNet50_Weights.DEFAULT                 # best available ImageNet weights
+model = models.resnet50(weights=weights).eval()
+preprocess = weights.transforms()                         # resize, centre-crop, normalize: matches training
+
+img = read_image("dog.jpg")                               # uint8 tensor (3, H, W)
+batch = preprocess(img).unsqueeze(0)                      # (1, 3, 224, 224)
+with torch.no_grad():
+    probs = model(batch).softmax(dim=1)[0]
+
+top5 = probs.topk(5)
+for p, idx in zip(top5.values, top5.indices):
+    print(f"{weights.meta['categories'][idx]:25s} {p:.3f}")
+```
+
+Key points:
+
+- always use **the model's own preprocessing** (input size, mean/std normalization); wrong preprocessing silently ruins accuracy;
+- call `.eval()` before predicting (batch norm and dropout behave differently in training mode);
+- the **`timm`** library ("PyTorch Image Models") offers hundreds more architectures and weights, with the same idea: `timm.create_model("convnext_tiny", pretrained=True)`.
+
+Pretrained ImageNet models only know the 1,000 ImageNet classes. To recognize your own classes, you fine-tune.
+
+#### Example 1: Read the top-5
+
+A model's top-5 predictions for a photo are: "golden retriever" 0.72, "Labrador retriever" 0.15, "tennis ball" 0.05, "kuvasz" 0.03, "cocker spaniel" 0.01. The photo really shows a Labrador. Is this a top-1 error? A top-5 error?
+
+**Solution**
+
+The top-1 guess (golden retriever) is wrong, so it's a **top-1 error**. The correct label is in the top 5 (second place), so it's **not** a top-5 error. Confusing similar dog breeds is the most common kind of ImageNet mistake.
+
+### 3.1.2 Fine-Tuning a Classifier
+
+A complete workflow for, say, classifying 5 types of flowers from a folder of images:
+
+**1. Organize and load the data.** A common layout is one folder per class (`data/train/daisy/…`, `data/train/rose/…`); `torchvision.datasets.ImageFolder` reads it directly.
+
+**2. Preprocess and augment.** Use the pretrained model's normalization; add augmentation for training only (Training tab, topic 3.3).
+
+**3. Replace the head and freeze the body**, train the head; **then unfreeze** and fine-tune everything (or the top blocks) with a smaller learning rate.
+
+```python
+from torch import nn
+from torch.utils.data import DataLoader
+from torchvision import datasets, transforms
+
+mean, std = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
+train_tf = transforms.Compose([
+    transforms.RandomResizedCrop(224), transforms.RandomHorizontalFlip(),
+    transforms.ToTensor(), transforms.Normalize(mean, std),
+])
+val_tf = transforms.Compose([
+    transforms.Resize(256), transforms.CenterCrop(224),
+    transforms.ToTensor(), transforms.Normalize(mean, std),
+])
+train_ds = datasets.ImageFolder("data/train", transform=train_tf)
+val_ds = datasets.ImageFolder("data/val", transform=val_tf)
+train_dl = DataLoader(train_ds, batch_size=32, shuffle=True, num_workers=4)
+val_dl = DataLoader(val_ds, batch_size=64, num_workers=4)
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model = models.resnet50(weights=models.ResNet50_Weights.DEFAULT)
+model.fc = nn.Linear(model.fc.in_features, len(train_ds.classes))
+model = model.to(device)
+
+def run_epoch(model, loader, opt=None):
+    model.train(opt is not None)
+    correct, total = 0, 0
+    for X, y in loader:
+        X, y = X.to(device), y.to(device)
+        with torch.set_grad_enabled(opt is not None):
+            logits = model(X)
+            loss = nn.functional.cross_entropy(logits, y, label_smoothing=0.1)
+        if opt is not None:
+            opt.zero_grad(); loss.backward(); opt.step()
+        correct += (logits.argmax(1) == y).sum().item(); total += len(y)
+    return correct / total
+
+for p in model.parameters():
+    p.requires_grad = False
+for p in model.fc.parameters():
+    p.requires_grad = True
+head_opt = torch.optim.AdamW(model.fc.parameters(), lr=1e-3)
+for epoch in range(3):
+    run_epoch(model, train_dl, head_opt)
+    print("head epoch", epoch, "val acc", round(run_epoch(model, val_dl), 3))
+
+for p in model.parameters():
+    p.requires_grad = True
+full_opt = torch.optim.AdamW([
+    {"params": [p for n, p in model.named_parameters() if not n.startswith("fc")], "lr": 1e-4},
+    {"params": model.fc.parameters(), "lr": 1e-3},
+], weight_decay=0.01)
+for epoch in range(10):
+    run_epoch(model, train_dl, full_opt)
+    print("fine-tune epoch", epoch, "val acc", round(run_epoch(model, val_dl), 3))
+```
+
+Things to watch:
+
+- **class imbalance**: if one class has many more images, look at per-class accuracy or a confusion matrix, and consider weighted losses or sampling (Neural Networks tab, topic 3.3);
+- **early stopping** on validation accuracy and saving the best checkpoint (Training tab, topic 3.4);
+- **look at the mistakes**: viewing misclassified images often reveals label errors or missing classes.
+
+> 🎬 **Animation idea:** a pretrained network with a "1,000 ImageNet classes" head. The head detaches and a "5 flowers" head snaps on. Stage 1: padlocks on the body, only the head glows. Stage 2: padlocks open, the body glows faintly (small learning rate), and a validation accuracy counter climbs from 60% to 95%.
+
+#### Example 2: How many classes?
+
+`ImageFolder("data/train")` finds subfolders `daisy`, `dandelion`, `rose`, `sunflower`, `tulip`. What does `train_ds.classes` contain, and what label does a rose image get?
+
+**Solution**
+
+`ImageFolder` sorts the folder names alphabetically: `['daisy', 'dandelion', 'rose', 'sunflower', 'tulip']`. A rose image gets label **2** (counting from 0). The new head needs **5** outputs.
+
+### 3.1.3 Test-Time Augmentation
+
+**Test-time augmentation (TTA)** makes predictions on **several augmented versions** of each test image (for example, the original and its horizontal flip, or several crops) and **averages** the predicted probabilities.
+
+Why does it help? Each version gives a slightly different, slightly noisy prediction. Averaging them reduces that noise, like asking several witnesses instead of one. It typically gives a small accuracy gain (often a fraction of a percent to about 1%), at the cost of more computation at prediction time.
+
+```python
+def predict_tta(model, x):
+    model.eval()
+    with torch.no_grad():
+        p1 = model(x).softmax(dim=1)
+        p2 = model(torch.flip(x, dims=[3])).softmax(dim=1)    # horizontal flip (width is the last dimension)
+    return (p1 + p2) / 2
+
+x = torch.randn(4, 3, 224, 224, device=device)
+print(predict_tta(model, x).argmax(dim=1))
+```
+
+Rules:
+
+- only use augmentations that **keep the label** (the same rules as for training augmentation);
+- use **deterministic**, fixed variants (e.g. "original + flip", or "five crops"), not random ones, so results are reproducible;
+- TTA multiplies prediction cost, so it's popular in competitions and offline analysis, less so in latency-sensitive production systems.
+
+This is different from the mistake of using **random** augmentation on the test set (Training tab, topic 3.3): TTA is a deliberate, fixed averaging procedure.
+
+#### Example 3: Average the votes
+
+For one image, the model predicts class probabilities (cat, dog) = (0.45, 0.55) on the original and (0.70, 0.30) on the flipped version. What's the TTA prediction?
+
+**Solution**
+
+Average: cat $(0.45 + 0.70)/2 = 0.575$, dog $(0.55 + 0.30)/2 = 0.425$. The TTA prediction is **cat** (0.575), even though the original image alone would have said dog.
+
+> 💡 **Common mistake:** feeding images normalized with the wrong statistics (or not normalized at all) to a pretrained model. The model then sees inputs unlike anything it was trained on, and accuracy collapses, often without any error message. Use `weights.transforms()` or the documented mean and std.
+
+> ✅ **Check yourself:** Why train only the new head first before fine-tuning the whole pretrained network?
+>
+> *Answer:* The new head is randomly initialized, so its early gradients are large and noisy. Training it alone first avoids those gradients damaging the pretrained features; afterwards the whole network can be fine-tuned gently.
+
+> **Key takeaways**
+> - `torchvision.models` (and `timm`) provide pretrained classifiers; always use their matching preprocessing and `.eval()`.
+> - Fine-tuning workflow: `ImageFolder` data, augmentation for training, new head, train head with body frozen, then unfreeze with smaller learning rates.
+> - Check per-class results, use early stopping, and inspect mistakes.
+> - **Test-time augmentation** averages predictions over fixed, label-preserving variants for a small accuracy boost.

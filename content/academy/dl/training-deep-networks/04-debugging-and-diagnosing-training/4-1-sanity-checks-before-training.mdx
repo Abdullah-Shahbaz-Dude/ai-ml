@@ -1,0 +1,144 @@
+---
+title: "4.1 Sanity Checks Before Training"
+description: "Three quick tests that catch most deep learning bugs before you waste hours of GPU time: look at the data, check the starting loss, and make sure the model can overfit one small batch."
+order: 1
+---
+
+> **Book reference:** Beyond the book (Géron gives many practical tips throughout Ch. 10–11). Written in our own words.
+
+## Introduction
+
+Ordinary code usually **crashes** when something is wrong. A neural network with a bug often **runs perfectly happily** and just learns badly: a few percent worse than it should, or not at all. A wrong normalization, labels shifted by one position, images loaded upside down, a loss function that doesn't match the output layer: none of these raise an error.
+
+That's why experienced practitioners never start with a long training run. They first spend ten minutes on a few **sanity checks** that rule out most bugs.
+
+Think of a pilot before take-off. They don't just start the engines and hope. They walk around the plane, check the instruments read sensible values, and test the controls on the ground. Each check is quick and boring, and each one prevents a disaster. This topic is the pre-flight checklist for training a network.
+
+### 4.1.1 Look at the Data
+
+Most "model problems" are really **data problems**. Before training, look at the data **exactly as the model will see it**, after all loading, preprocessing and augmentation:
+
+- **plot a batch of images with their labels** (undo the normalization for display). Are the labels right? Are the images rotated, squashed, all black, or in the wrong colour order (BGR instead of RGB)?
+- **decode a batch of token IDs back into text** and read it. Is the text truncated too early? Are special tokens where you expect them?
+- **check value ranges and statistics**: after normalization, inputs should have mean around 0 and standard deviation around 1; pixels shouldn't still be in 0–255 when the model expects 0–1;
+- **check the label distribution**: is one class 95% of the data? Are there labels outside the expected range (e.g. class 10 in a 10-class problem with labels 0–9)?
+- **check shapes and data types**: (batch, channels, height, width) for images; integer (`long`) class labels for `CrossEntropyLoss`; float targets for regression;
+- **check for leakage**: duplicates or near-duplicates between training and validation sets inflate validation scores.
+
+```python
+import torch
+from torch.utils.data import DataLoader, TensorDataset
+
+X = torch.rand(1000, 3, 32, 32) * 255                  # deliberately forgot to scale pixels to [0, 1]
+y = torch.randint(0, 10, (1000,))
+loader = DataLoader(TensorDataset(X, y), batch_size=64, shuffle=True)
+
+xb, yb = next(iter(loader))
+print("shape", tuple(xb.shape), "dtype", xb.dtype, "labels dtype", yb.dtype)
+print(f"min {xb.min():.1f}  max {xb.max():.1f}  mean {xb.mean():.1f}  std {xb.std():.1f}")   # a max of ~255 reveals the bug
+print("label counts:", torch.bincount(y, minlength=10).tolist())
+```
+
+A couple of minutes of looking would reveal the pixel-scaling bug in that example; training would never tell you directly.
+
+> 🎬 **Animation idea:** a grid of 16 training images with their labels underneath. One by one, red flags pop up: an image labelled "cat" that's a dog, an image that's entirely black, a blue-tinted image (BGR mix-up), and a statistics panel showing "max = 255" in red.
+
+#### Example 1: Spot the problem
+
+You print statistics of a normalized image batch: mean 117.3, standard deviation 58.1. The model expects inputs normalized with ImageNet means and standard deviations. What's wrong?
+
+**Solution**
+
+Properly normalized inputs would have mean near 0 and standard deviation near 1. Values like 117 and 58 mean the pixels are still in the **0–255 range** and haven't been scaled or normalized at all (e.g. `ToTensor()` or the division by 255 is missing). The model will see inputs wildly unlike anything it was designed for.
+
+### 4.1.2 Check the Initial Loss
+
+Before any training, a correctly initialized classifier should be **unsure** about everything: it should give roughly equal probability to every class. For $K$ balanced classes, each probability is about $1/K$, so the cross-entropy loss should start near
+
+$$
+L_0 \approx -\ln\frac{1}{K} = \ln K
+$$
+
+| Number of classes $K$ | Expected starting loss |
+|---|---|
+| 2 | $\ln 2 \approx 0.69$ |
+| 10 | $\ln 10 \approx 2.30$ |
+| 100 | $\ln 100 \approx 4.61$ |
+| 1,000 | $\ln 1000 \approx 6.91$ |
+
+What the starting loss tells you:
+
+- **much higher** than $\ln K$: the network is **confidently wrong** from the start, typically because output weights are too large, inputs aren't normalized (huge activations produce huge logits), or labels are wrong;
+- **much lower** than $\ln K$ before training: suspicious, possibly a **leak** (the label is somehow in the input) or a loss computed on the wrong thing;
+- for **regression** with standardized targets and MSE, the starting loss should be around 1 (the variance of the targets) or a bit more.
+
+Also check the **initial predictions**: the predicted class distribution over a batch should be spread out, not one class every time.
+
+```python
+from torch import nn
+
+model = nn.Sequential(nn.Flatten(), nn.Linear(3 * 32 * 32, 128), nn.ReLU(), nn.Linear(128, 10))
+with torch.no_grad():
+    good = nn.functional.cross_entropy(model(xb / 255.0), yb)     # properly scaled inputs
+    bad = nn.functional.cross_entropy(model(xb), yb)              # unscaled 0-255 inputs
+print(f"expected {torch.log(torch.tensor(10.0)):.2f}   scaled {good:.2f}   unscaled {bad:.2f}")
+```
+
+#### Example 2: Read the starting loss
+
+(a) A 100-class classifier starts with a loss of 17.5. (b) A 5-class classifier starts with a loss of 1.61. Which looks healthy? ($\ln 5 \approx 1.61$, $\ln 100 \approx 4.61$.)
+
+**Solution**
+
+(a) Expected about 4.61; 17.5 is far too high, so the model is very confidently wrong at the start. Check input normalization, output initialization and labels. (b) **Healthy**: exactly $\ln 5$, so the model starts out appropriately unsure.
+
+### 4.1.3 Overfit One Batch
+
+The single most useful debugging test: take **one small batch** (e.g. 8–32 examples) and train on it **over and over**. A correct model and training loop has more than enough capacity to **memorize** a handful of examples, so the loss should fall to nearly **zero** (accuracy 100%) within a few hundred steps.
+
+```python
+torch.manual_seed(0)
+model = nn.Sequential(nn.Linear(20, 64), nn.ReLU(), nn.Linear(64, 3))
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+X1, y1 = torch.randn(16, 20), torch.randint(0, 3, (16,))     # one fixed batch
+
+for step in range(500):
+    opt.zero_grad()
+    loss = nn.functional.cross_entropy(model(X1), y1)
+    loss.backward()
+    opt.step()
+    if step % 100 == 0:
+        print(step, round(loss.item(), 4))
+print("final loss:", round(loss.item(), 4), " accuracy:", (model(X1).argmax(1) == y1).float().mean().item())
+```
+
+If it **can't** overfit one batch, the problem is in the model or the training code, not in the amount of data or the regularization. Common culprits:
+
+- the loss doesn't match the output: e.g. applying `softmax` **before** `CrossEntropyLoss` (which already includes it), or `sigmoid` before `BCEWithLogitsLoss`;
+- labels in the wrong format, range or order (misaligned with the inputs);
+- a missing `optimizer.zero_grad()` or `optimizer.step()`, or parameters not passed to the optimizer (or frozen by accident);
+- a learning rate far too high or too low;
+- a bug in the forward pass: a wrong reshape, softmax over the wrong dimension, a layer accidentally skipped;
+- too much regularization switched on (heavy dropout, strong weight decay); turn it off for this test.
+
+Once it passes, **start simple and add one thing at a time**: small model and data subset first, then the full data, then augmentation, then the learning-rate schedule, checking the curves (topic 4.2) after each addition.
+
+#### Example 3: Interpret the test
+
+You run the overfit-one-batch test. After 1,000 steps the loss on the batch is still 1.09 for a 3-class problem ($\ln 3 \approx 1.10$). What does this tell you, and what would you check first?
+
+**Solution**
+
+The loss has barely moved from the random-guessing value of $\ln 3$: the model is **not learning at all**, even on 16 examples. It's a bug, not a data or capacity issue. Check first that the optimizer actually updates the model's parameters (`zero_grad`/`step` present, the right parameters passed, nothing frozen), then the learning rate, then that the loss receives raw logits and correctly formatted labels.
+
+> 💡 **Common mistake:** skipping these checks and launching a 12-hour training run immediately. If there's a bug, you lose 12 hours and still don't know what's wrong. Ten minutes of sanity checks catches most bugs, and the overfit-one-batch test isolates where they are.
+
+> ✅ **Check yourself:** Why is "overfit one batch" such a powerful first test?
+>
+> *Answer:* A correct model and training loop can always memorize a handful of examples. If it can't, the problem must be a bug in the model, loss or training code, which rules out data size, regularization and generalization as causes and narrows the search dramatically.
+
+> **Key takeaways**
+> - Deep learning bugs often **don't crash**; check before you train.
+> - **Look at the data** as the model sees it: images and labels, decoded text, value ranges, label counts, shapes, dtypes, leakage.
+> - **Check the initial loss**: about $\ln K$ for $K$ balanced classes; much higher means confidently wrong.
+> - **Overfit one batch**: the loss should approach zero; if not, the bug is in the model or training code. Then add complexity one piece at a time.

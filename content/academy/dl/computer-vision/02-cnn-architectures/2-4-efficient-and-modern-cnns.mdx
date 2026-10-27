@@ -1,0 +1,152 @@
+---
+title: "2.4 Efficient & Modern CNNs"
+description: "CNNs built for speed and accuracy: depthwise separable convolutions in Xception and MobileNet, EfficientNet's compound scaling, and ConvNeXt's modernized design."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Xception", "SENet", "Other Noteworthy Architectures", "Choosing the Right CNN Architecture"). Written in our own words.
+
+## Introduction
+
+After ResNet, the race shifted from "the most accurate network at any cost" to "**the best accuracy for a given budget**". A phone, a drone or a factory camera can't run a 60-million-parameter network in real time. Even in data centres, cheaper models mean lower costs and faster responses.
+
+This topic covers three big ideas:
+
+- **depthwise separable convolutions**: a cheaper way to do convolution;
+- **EfficientNet**: a principled way to scale a network up or down;
+- **ConvNeXt**: an updated CNN design that borrowed ideas from vision transformers and matched them.
+
+Think of car design. Early on, makers chased raw speed with bigger engines. Later, the real wins came from efficiency: lighter materials, better aerodynamics, smarter engines. These architectures are the "fuel-efficient" generation of CNNs.
+
+### 2.4.1 Depthwise Separable Convolutions (MobileNet)
+
+A normal convolution does two jobs at once: it looks at **spatial** patterns (neighbouring pixels) and **mixes channels**. A **depthwise separable convolution** splits these jobs into two cheaper steps:
+
+1. **depthwise convolution**: apply **one** 3 × 3 filter **per input channel**, separately. It finds spatial patterns within each channel but doesn't mix channels;
+2. **pointwise convolution**: a **1 × 1** convolution (topic 2.2) that mixes the channels.
+
+The cost saving is large. For $C_{\text{in}}$ input channels, $C_{\text{out}}$ output channels and a $k \times k$ filter:
+
+- normal: $k^2 \cdot C_{\text{in}} \cdot C_{\text{out}}$ weights;
+- separable: $k^2 \cdot C_{\text{in}} + C_{\text{in}} \cdot C_{\text{out}}$ weights.
+
+For 3 × 3 filters and many channels, that's about **8–9× fewer** weights and operations.
+
+**Xception** (François Chollet, 2016) built a whole Inception-like network out of separable convolutions. **MobileNet** (Google, 2017) used them to build very fast networks for phones. **MobileNetV2** added the **inverted residual block**: expand the channels with a 1 × 1 conv, do a cheap depthwise 3 × 3, then project back down, with a skip connection between the narrow ends. **MobileNetV3** added squeeze-and-excitation and the **hard-swish** activation, and was partly designed by automated search (Frontier tab, topic 2.4).
+
+In PyTorch, a depthwise convolution is a `Conv2d` with `groups` equal to the number of input channels:
+
+```python
+import torch
+from torch import nn
+
+c_in, c_out = 128, 256
+normal = nn.Conv2d(c_in, c_out, 3, padding=1, bias=False)
+separable = nn.Sequential(
+    nn.Conv2d(c_in, c_in, 3, padding=1, groups=c_in, bias=False),   # depthwise: one filter per channel
+    nn.Conv2d(c_in, c_out, 1, bias=False),                          # pointwise: mix channels
+)
+count = lambda m: sum(p.numel() for p in m.parameters())
+print(count(normal), count(separable))                              # 294912 vs 33920
+x = torch.randn(1, c_in, 32, 32)
+print(normal(x).shape == separable(x).shape)                        # True
+```
+
+> 🎬 **Animation idea:** a normal convolution shown as one heavy 3-D filter block sweeping across all channels. Then it splits: thin per-channel 3 × 3 filters slide across each channel slice separately (depthwise), followed by a column of 1 × 1 mixers (pointwise). A counter shows operations dropping by about 8×.
+
+#### Example 1: Count the savings
+
+Compare the weights of a normal 3 × 3 convolution from 64 to 64 channels with a depthwise separable one.
+
+**Solution**
+
+- Normal: $3 \times 3 \times 64 \times 64 = 36{,}864$.
+- Separable: depthwise $3 \times 3 \times 64 = 576$; pointwise $64 \times 64 = 4{,}096$. Total $4{,}672$.
+
+About **7.9× fewer** weights.
+
+### 2.4.2 EfficientNet Scaling
+
+How should you make a network bigger when you have more compute? There are three options:
+
+- **depth**: more layers;
+- **width**: more channels per layer;
+- **resolution**: bigger input images.
+
+Earlier networks usually scaled just one of these. **EfficientNet** (Tan and Le, 2019) showed that scaling **all three together, in a fixed ratio**, works much better. This is **compound scaling**:
+
+$$
+\text{depth} \propto \alpha^{\phi},\quad \text{width} \propto \beta^{\phi},\quad \text{resolution} \propto \gamma^{\phi}
+$$
+
+- $\phi$ is a single "how much bigger" knob;
+- $\alpha$, $\beta$, $\gamma$ are constants found once by a small search (about 1.2, 1.1 and 1.15), chosen so that each step of $\phi$ roughly **doubles** the computation.
+
+The intuition: a higher-resolution image has more detail, so the network needs **more layers** (bigger receptive fields) and **more channels** (to capture the finer patterns). Scaling them together keeps the network balanced.
+
+Starting from a small baseline (**EfficientNet-B0**, found by architecture search, built from MobileNetV2-style blocks with squeeze-and-excitation and Swish), they produced B1 to B7. EfficientNet-B7 matched the best accuracy of the time with several times fewer parameters. **EfficientNetV2** improved training speed further.
+
+#### Example 2: Scale it up
+
+With $\alpha = 1.2$, $\beta = 1.1$, $\gamma = 1.15$, what are the depth, width and resolution multipliers for $\phi = 2$? Starting from 224 × 224 images, what resolution is that?
+
+**Solution**
+
+- depth: $1.2^2 = 1.44$ (44% more layers);
+- width: $1.1^2 = 1.21$ (21% more channels);
+- resolution: $1.15^2 \approx 1.32$, so $224 \times 1.32 \approx 296$ pixels.
+
+### 2.4.3 ConvNeXt
+
+When **vision transformers** (topic 4.1) started beating CNNs around 2020–2021, a natural question was: is it the transformer architecture itself, or the modern **training recipe and design choices** that came with it?
+
+**ConvNeXt** (Liu et al., 2022) answered by "modernizing" a ResNet-50 step by step, borrowing ideas from transformers while keeping it a pure CNN:
+
+- a modern **training recipe**: AdamW, long training, heavy augmentation (Mixup, CutMix, RandAugment), stochastic depth, label smoothing (Training tab, Chapter 03);
+- a **"patchify" stem**: a 4 × 4 convolution with stride 4, like splitting the image into patches;
+- **larger kernels**: 7 × 7 **depthwise** convolutions;
+- an **inverted bottleneck** (wide in the middle, like a transformer's feed-forward layer);
+- **fewer activations and normalizations**, with **GELU** and **LayerNorm** instead of ReLU and batch norm;
+- separate downsampling layers between stages.
+
+The result matched or beat similar-sized vision transformers on ImageNet, detection and segmentation, while keeping a CNN's simplicity and efficiency. The lesson: **design details and training recipes matter as much as the architecture family**.
+
+**Choosing a CNN today**
+
+| Need | Good choices |
+|---|---|
+| phones, edge devices, real-time | MobileNetV3, EfficientNet-Lite, small RegNet |
+| strong general backbone, good speed | ResNet-50 (modern weights), EfficientNetV2, ConvNeXt-T |
+| best accuracy with large compute | ConvNeXt-L/XL, large ViTs (topic 4.1) |
+| quick baseline / learning | ResNet-18/34 |
+
+In practice you'll almost always start from **pretrained weights** (`torchvision.models` or the `timm` library) rather than training from scratch (topic 3.1).
+
+```python
+from torchvision import models
+
+for name in ["mobilenet_v3_small", "efficientnet_b0", "resnet50", "convnext_tiny"]:
+    m = getattr(models, name)(weights=None)
+    print(f"{name:20s} {sum(p.numel() for p in m.parameters())/1e6:5.1f}M parameters")
+```
+
+#### Example 3: Pick a model
+
+A wildlife-camera company wants to classify animals on a small battery-powered device with no internet. Another team wants the most accurate possible model for a cloud API, with plenty of GPUs. What would you suggest for each?
+
+**Solution**
+
+- Device: a **MobileNetV3** or **EfficientNet-Lite**, fine-tuned from pretrained weights and quantized (Frontier tab, topic 3.3).
+- Cloud: a larger **ConvNeXt** or **ViT** (or EfficientNetV2-L), fine-tuned from strong pretrained weights.
+
+> 💡 **Common mistake:** comparing models only by parameter count. Speed depends on operations (FLOPs), memory traffic and hardware support. Depthwise convolutions have few FLOPs but can be relatively slow on some GPUs; always **measure** latency on your target device.
+
+> ✅ **Check yourself:** What are the two steps of a depthwise separable convolution, and what does each do?
+>
+> *Answer:* A depthwise convolution applies one spatial filter per channel (spatial patterns, no channel mixing), and a pointwise 1 × 1 convolution then mixes the channels.
+
+> **Key takeaways**
+> - **Depthwise separable convolutions** split spatial filtering and channel mixing, cutting cost about 8–9×; they power **Xception** and **MobileNet**.
+> - **EfficientNet** uses **compound scaling** of depth, width and resolution together with one knob $\phi$.
+> - **ConvNeXt** modernized ResNet with transformer-era choices (big depthwise kernels, LayerNorm, GELU, modern training) and matched vision transformers.
+> - Choose by budget and measure latency on the real device; start from pretrained weights.

@@ -92,11 +92,11 @@ Why does the forward pass have to keep every layer's activations in memory?
 
 The backward pass needs them: each weight's gradient uses the **input that flowed into it** (like h in ∂L/∂w₂ = ∂L/∂ŷ × h), and each activation's slope depends on its input value. Storing them is why training uses much more memory than inference.
 
-#### Initialization matters
+**Initialization matters**
 
 Before training, weights must be set to **small random values**. If all weights started equal, every neuron in a layer would compute the same thing and get the same gradient — they'd stay identical forever (**symmetry**). Random initialisation breaks the symmetry. (Good schemes — Glorot, He — are covered in Training Deep Networks, topic 1.2.)
 
-#### Autograd does it for you
+**Autograd does it for you**
 
 You never write backpropagation by hand in practice. PyTorch's **autograd** records every operation in the forward pass and computes all gradients with `loss.backward()` — this is **reverse-mode automatic differentiation**.
 

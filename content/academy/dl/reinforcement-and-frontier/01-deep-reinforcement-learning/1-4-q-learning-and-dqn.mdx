@@ -1,0 +1,172 @@
+---
+title: "1.4 Q-Learning & DQN"
+description: "Learning action values from experience without a model: temporal-difference learning, tabular Q-learning with ε-greedy exploration, and deep Q-networks with experience replay and target networks."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 18 ("Temporal Difference Learning", "Q-Learning", "Exploration Policies", "Approximate Q-Learning and Deep Q-Learning", "Deep Q-Learning Variants"). Written in our own words.
+
+## Introduction
+
+Value iteration (topic 1.3) needs a complete map of the environment: every transition probability and reward. Real agents usually don't have that. A robot doesn't know the physics equations of its motors; a game-playing agent doesn't know the game's code. They only have **experience**: "I was here, I did this, I got that reward, and I ended up there."
+
+**Q-learning** learns Q-values directly from such experience, one step at a time. **Deep Q-networks (DQN)** replace the table of Q-values with a neural network, so the same idea works for huge state spaces like video-game screens. In 2015, DeepMind's DQN learned to play dozens of Atari games from raw pixels, many at or above human level: a landmark for deep RL.
+
+Think of learning a new city's restaurants. You don't have a guidebook (no model). Each evening you try a place, note how good it was, and update your opinion, also taking into account how good the neighbourhood's other options are. Over time your opinions become reliable, and you mostly go to the best ones while occasionally trying something new.
+
+### 1.4.1 Temporal-Difference Learning
+
+**Temporal-difference (TD) learning** updates value estimates using **one step** of experience and the current estimate of the next state's value. After observing a transition $(s, a, r, s')$:
+
+$$
+V(s) \leftarrow V(s) + \alpha\,\big[\underbrace{r + \gamma\,V(s')}_{\text{TD target}} - V(s)\big]
+$$
+
+- $\alpha$ is the **learning rate** (e.g. 0.1);
+- $r + \gamma V(s')$ is the **TD target**: a slightly better estimate of $V(s)$, because it includes one real reward;
+- the difference in brackets is the **TD error**: how surprised we were.
+
+The trick of using the current estimate $V(s')$ inside the target is called **bootstrapping**: learning a guess from a guess. It lets the agent learn **during** an episode (unlike REINFORCE, which waits for the end), and it has lower variance than using full returns.
+
+### 1.4.2 Q-Learning
+
+**Q-learning** (Chris Watkins, 1989) applies TD learning to Q-values:
+
+$$
+Q(s, a) \leftarrow Q(s, a) + \alpha\,\big[r + \gamma\,\max_{a'} Q(s', a') - Q(s, a)\big]
+$$
+
+The target uses the **best** action in the next state ($\max_{a'}$), regardless of which action the agent will actually take next. This makes Q-learning **off-policy**: it learns the value of the **optimal** policy while following a different, more exploratory policy. With enough exploration and a suitably decreasing learning rate, tabular Q-learning converges to the optimal Q-values.
+
+**Exploration.** If the agent always takes the action with the highest current Q-value, it may never discover better actions. The usual solution is an **ε-greedy policy**:
+
+- with probability $\varepsilon$, take a **random** action (explore);
+- otherwise, take the action with the highest Q-value (exploit);
+- start with $\varepsilon = 1$ (fully random) and **decay** it to a small value (e.g. 0.05) over training.
+
+```python
+import numpy as np
+import gymnasium as gym
+
+env = gym.make("FrozenLake-v1", is_slippery=True)      # 16 states, 4 actions
+Q = np.zeros((env.observation_space.n, env.action_space.n))
+alpha, gamma = 0.1, 0.99
+rng = np.random.default_rng(0)
+
+for episode in range(20_000):
+    eps = max(0.05, 1.0 - episode / 10_000)              # decaying exploration
+    s, _ = env.reset()
+    done = False
+    while not done:
+        a = env.action_space.sample() if rng.random() < eps else int(Q[s].argmax())
+        s2, r, terminated, truncated, _ = env.step(a)
+        target = r + (0 if terminated else gamma * Q[s2].max())
+        Q[s, a] += alpha * (target - Q[s, a])            # the Q-learning update
+        s, done = s2, terminated or truncated
+print(np.round(Q.max(axis=1).reshape(4, 4), 2))           # learned state values on the 4x4 grid
+```
+
+> 🎬 **Animation idea:** a 4 × 4 icy grid with a goal and holes. Each cell shows four small arrows whose lengths are the Q-values. At first all arrows are tiny; as episodes run, arrows near the goal grow first, and the growth ripples backwards across the grid, until the longest arrow in each cell traces a path to the goal.
+
+#### Example 1: One Q-learning update
+
+$Q(s, a) = 2.0$. The agent takes $a$ in $s$, gets $r = 1$, and lands in $s'$ where the Q-values are (3.0, 5.0). With $\alpha = 0.1$ and $\gamma = 0.9$, compute the new $Q(s, a)$.
+
+**Solution**
+
+TD target: $1 + 0.9 \times \max(3.0, 5.0) = 1 + 4.5 = 5.5$. TD error: $5.5 - 2.0 = 3.5$.
+
+New $Q(s, a) = 2.0 + 0.1 \times 3.5 = $ **2.35**. It moves 10% of the way towards the target.
+
+### 1.4.3 Deep Q-Networks & Experience Replay
+
+A Q-table needs one entry per (state, action) pair. For an Atari screen (210 × 160 colour pixels), the number of states is astronomically large, and the agent would never see the same state twice. Instead, **approximate** Q-values with a neural network $Q_\theta(s, a)$:
+
+- input: the state (e.g. the last 4 game frames, downscaled to 84 × 84 greyscale);
+- output: one Q-value **per action**;
+- trained to minimize the squared TD error: $\big(r + \gamma\max_{a'} Q_{\theta^-}(s', a') - Q_\theta(s, a)\big)^2$.
+
+Naively, this is very unstable: consecutive experiences are highly **correlated**, and the target moves every time the network updates. DQN (Mnih et al., 2015) added two key tricks:
+
+1. **experience replay**: store transitions $(s, a, r, s', \text{done})$ in a large **replay buffer** (e.g. the last million steps) and train on **random mini-batches** sampled from it. This breaks correlations and lets each experience be reused many times (it's off-policy, so old data is fine);
+2. a **target network** $Q_{\theta^-}$: a copy of the Q-network used only to compute targets, updated to match the main network only every few thousand steps (or slowly with an EMA). This keeps the targets stable for a while.
+
+```python
+import random
+from collections import deque
+import torch
+from torch import nn
+
+env = gym.make("CartPole-v1")
+q_net = nn.Sequential(nn.Linear(4, 128), nn.ReLU(), nn.Linear(128, 2))
+target_net = nn.Sequential(nn.Linear(4, 128), nn.ReLU(), nn.Linear(128, 2))
+target_net.load_state_dict(q_net.state_dict())
+opt = torch.optim.Adam(q_net.parameters(), lr=1e-3)
+buffer = deque(maxlen=50_000)
+gamma, batch_size, step = 0.99, 64, 0
+
+for episode in range(300):
+    s, _ = env.reset()
+    done = False
+    while not done:
+        eps = max(0.05, 1.0 - step / 10_000)
+        if random.random() < eps:
+            a = env.action_space.sample()
+        else:
+            with torch.no_grad():
+                a = int(q_net(torch.as_tensor(s, dtype=torch.float32)).argmax())
+        s2, r, terminated, truncated, _ = env.step(a)
+        buffer.append((s, a, r, s2, terminated))
+        s, done, step = s2, terminated or truncated, step + 1
+
+        if len(buffer) >= 1_000:
+            batch = random.sample(buffer, batch_size)                      # experience replay
+            S, A, Rw, S2, D = (torch.as_tensor(np.array(x), dtype=torch.float32) for x in zip(*batch))
+            with torch.no_grad():
+                target = Rw + gamma * (1 - D) * target_net(S2).max(dim=1).values   # stable target network
+            q = q_net(S).gather(1, A.long().unsqueeze(1)).squeeze(1)
+            loss = nn.functional.smooth_l1_loss(q, target)                 # Huber loss, as in DQN
+            opt.zero_grad(); loss.backward(); opt.step()
+        if step % 1_000 == 0:
+            target_net.load_state_dict(q_net.state_dict())
+```
+
+**Important DQN improvements** (combined in **Rainbow**, 2017):
+
+- **Double DQN**: use the main network to **choose** the best next action and the target network to **evaluate** it, reducing the systematic **overestimation** of Q-values caused by the $\max$;
+- **dueling networks**: split the network's output into a state value $V(s)$ and per-action **advantages** $A(s, a)$, which helps learn which states are good regardless of action;
+- **prioritized experience replay**: sample transitions with large TD errors more often (they have more to teach);
+- **n-step returns**, **distributional** RL (predict the distribution of returns, not just the mean), and **noisy networks** for exploration.
+
+DQN-style methods work for **discrete** actions. For continuous actions, where $\max_{a'}$ over infinitely many actions isn't practical, actor-critic methods are used (topic 1.5).
+
+#### Example 2: Terminal transitions
+
+In the DQN code, why is the target `Rw + gamma * (1 - D) * ...` instead of always adding the next state's value?
+
+**Solution**
+
+When a transition **ends the episode** (`D = 1`, e.g. the pole fell), there's no future reward, so the target should be just the immediate reward. Multiplying by $(1 - D)$ removes the next-state term in that case. (Episodes cut off only by a **time limit** are usually treated as not terminal, which is why the code stores `terminated`, not `truncated`.)
+
+#### Example 3: Why a replay buffer?
+
+A student trains a Q-network on each transition immediately, in the order it happens, without a replay buffer. Training is very unstable. Give two reasons.
+
+**Solution**
+
+1. Consecutive transitions are **highly correlated** (similar states one after another), so the network overfits to the current situation and forgets others, violating the i.i.d. assumption of gradient descent.
+2. Each experience is used **once** and discarded, which is wasteful; rare but important events (like a crash) are seen only once.
+
+A replay buffer with random sampling fixes both.
+
+> 💡 **Common mistake:** keeping ε fixed at 1.0 (always random) or setting it to 0 from the start. With pure randomness the agent never exploits what it learned; with no exploration it gets stuck with its first guesses. Decay ε gradually from high to low.
+
+> ✅ **Check yourself:** Why is Q-learning called **off-policy**?
+>
+> *Answer:* Its update target uses the best action in the next state (the greedy, optimal policy), regardless of which action the agent actually takes next with its exploratory policy. So it learns about the optimal policy while behaving differently.
+
+> **Key takeaways**
+> - **TD learning** updates estimates from one step of experience and the next state's current estimate (bootstrapping).
+> - **Q-learning**: $Q(s,a) \leftarrow Q(s,a) + \alpha[r + \gamma\max_{a'}Q(s',a') - Q(s,a)]$; off-policy; use **ε-greedy** exploration with decaying ε.
+> - **DQN** approximates Q-values with a neural network and stabilizes training with **experience replay** and a **target network**.
+> - Improvements: Double DQN, dueling networks, prioritized replay, n-step and distributional RL (Rainbow); DQN suits discrete actions.

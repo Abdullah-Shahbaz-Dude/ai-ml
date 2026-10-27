@@ -1,0 +1,146 @@
+---
+title: "2.3 State Space Models"
+description: "An alternative to attention for very long sequences: the continuous state-space idea, the S4 and Mamba models that compute like RNNs but train like CNNs, and how SSMs compare with transformers."
+order: 3
+---
+
+> **Book reference:** Beyond the book. Written in our own words. See also Sequences tab, topics 1.4 and 5.3.
+
+## Introduction
+
+Transformers are brilliant, but their attention cost grows with the **square** of the sequence length (Sequences tab, topic 5.3). For a million-token DNA sequence, hours of audio, or a very long document, that becomes impractical. RNNs (Sequences tab, Chapter 01) scale **linearly** and need only a fixed-size memory, but they're slow to train (step by step) and forget long-range information.
+
+**State space models (SSMs)** aim for the best of both:
+
+- like an **RNN**, they keep a fixed-size **state** that's updated at each step, so generation costs the same per token no matter how long the context is;
+- unlike a classic RNN, their update is **linear** in a special structured way, so the whole sequence can be computed **in parallel** during training (like a long convolution);
+- with careful design, they remember information over **very long** ranges.
+
+Think of a ship's navigator using dead reckoning. They keep a compact record of the ship's state (position, speed, heading) and update it with each new measurement, without re-reading the entire logbook. An SSM keeps a compact, well-designed state that summarizes the whole history.
+
+### 2.3.1 Long-Sequence Modelling
+
+The idea comes from control theory and signal processing. A **continuous-time** state space model maps an input signal $u(t)$ to an output $y(t)$ through a hidden state $\mathbf{x}(t)$:
+
+$$
+\mathbf{x}'(t) = A\,\mathbf{x}(t) + B\,u(t), \qquad y(t) = C\,\mathbf{x}(t) + D\,u(t)
+$$
+
+- $\mathbf{x}'(t)$ is how fast the state changes;
+- $A$ (the state matrix) controls how the state evolves and how long it remembers;
+- $B$ controls how the input enters the state; $C$ how the state produces the output; $D$ is a direct "skip" from input to output.
+
+To use it on discrete tokens, it's **discretized** with a step size $\Delta$, giving an RNN-like update:
+
+$$
+\mathbf{x}_k = \bar{A}\,\mathbf{x}_{k-1} + \bar{B}\,u_k, \qquad y_k = C\,\mathbf{x}_k
+$$
+
+Because this recurrence is **linear** (no non-linearity inside the loop), you can unroll it into a formula: the output is a **convolution** of the input with a kernel $\bar{K} = (C\bar{B},\ C\bar{A}\bar{B},\ C\bar{A}^2\bar{B},\ \dots)$. So:
+
+- **training**: compute the whole sequence at once as a long convolution (fast and parallel, using FFTs) or with a parallel scan;
+- **inference / generation**: run the recurrence one step at a time with a fixed-size state (fast and memory-light, no growing KV cache).
+
+#### Example 1: Run the recurrence
+
+A 1-D SSM has $\bar{A} = 0.5$, $\bar{B} = 1$, $C = 2$, and starts with $x_0 = 0$. The inputs are $u_1 = 4$, $u_2 = 0$, $u_3 = 0$. Compute $y_1, y_2, y_3$.
+
+**Solution**
+
+- $x_1 = 0.5 \times 0 + 4 = 4$, $y_1 = 8$.
+- $x_2 = 0.5 \times 4 + 0 = 2$, $y_2 = 4$.
+- $x_3 = 0.5 \times 2 + 0 = 1$, $y_3 = 2$.
+
+The input's effect **decays** by half each step. With $\bar{A}$ close to 1, it would persist much longer: $\bar{A}$ controls the memory.
+
+### 2.3.2 S4 & Mamba Ideas
+
+Naive SSMs with random matrices forget quickly or become unstable, just like simple RNNs. Two breakthroughs made SSMs competitive:
+
+**S4** (Structured State Spaces, Gu, Goel and Ré, 2021):
+
+- initializes $A$ with a special structure (from the **HiPPO** theory) designed so the state optimally **summarizes the history** of the input, like keeping a compressed approximation of everything seen so far;
+- uses a structured parameterization so the long convolution kernel can be computed efficiently;
+- set records on the **Long Range Arena** benchmark (sequences of thousands of steps), including tasks where transformers failed.
+
+**Mamba** (Gu and Dao, 2023) adds **selectivity**:
+
+- in S4, $\bar{A}$, $\bar{B}$, $C$ are the **same for every input token** (the model is "time-invariant"), so it can't decide to remember or ignore specific tokens based on their content;
+- Mamba makes $B$, $C$ and the step size $\Delta$ **depend on the current input**. A large $\Delta$ means "reset and focus on this token"; a small $\Delta$ means "ignore this token and keep the state". This is similar in spirit to an LSTM's gates (Sequences tab, topic 2.1);
+- because the parameters change per token, the convolution trick no longer applies, so Mamba uses a **hardware-aware parallel scan** that keeps the state in fast GPU memory (in the spirit of FlashAttention);
+- Mamba language models matched transformers of similar size on many benchmarks, with **linear** scaling in sequence length and roughly **5× faster** generation at long contexts in the paper's measurements.
+
+Later work (Mamba-2) showed deep connections between selective SSMs and **linear attention**, and many recent models are **hybrids** that interleave a few attention layers with many SSM (or linear-attention) layers, aiming for both precise retrieval and efficiency.
+
+```python
+import torch
+
+def ssm_scan(u, A_bar, B_bar, C):
+    """Sequential (RNN-style) SSM: u is (time,), state size n."""
+    x = torch.zeros(A_bar.shape[0])
+    ys = []
+    for u_k in u:
+        x = A_bar @ x + B_bar * u_k
+        ys.append(C @ x)
+    return torch.stack(ys)
+
+def ssm_conv(u, A_bar, B_bar, C):
+    """The same SSM computed as a convolution with kernel K_j = C A^j B."""
+    L = len(u)
+    K = torch.stack([C @ torch.linalg.matrix_power(A_bar, j) @ B_bar for j in range(L)])
+    return torch.stack([(K[:k + 1].flip(0) * u[:k + 1]).sum() for k in range(L)])
+
+n = 4
+A_bar = torch.diag(torch.tensor([0.9, 0.7, 0.5, 0.2]))
+B_bar, C = torch.ones(n), torch.randn(n)
+u = torch.randn(10)
+print(torch.allclose(ssm_scan(u, A_bar, B_bar, C), ssm_conv(u, A_bar, B_bar, C), atol=1e-5))   # True
+```
+
+The check at the end confirms the key property: the recurrent view and the convolutional view give **identical** outputs, so the model can be trained in parallel and run as an RNN.
+
+> 🎬 **Animation idea:** two views of the same model side by side. Left: an RNN-style chain where a small state box is updated token by token. Right: a long convolution kernel sliding over the whole sequence at once. Both produce the same output line. Then a "selective" switch is flipped: the kernel disappears, and the state box's update gates open or close depending on each token's colour.
+
+#### Example 2: Memory with selectivity
+
+In a selective SSM, suppose the effective decay per step is $\bar{a} = e^{-\Delta}$ for some fixed positive rate. For a filler token the model chooses $\Delta = 0.01$; for an important token it chooses $\Delta = 3$. Roughly how much of the existing state is kept in each case? ($e^{-0.01} \approx 0.99$, $e^{-3} \approx 0.05$.)
+
+**Solution**
+
+- Filler token: about **99%** of the state is kept: the model essentially ignores the token and preserves its memory.
+- Important token: about **5%** is kept: the model largely resets its state to focus on the new information.
+
+### 2.3.3 SSMs vs Transformers
+
+| | Transformer | SSM (e.g. Mamba) |
+|---|---|---|
+| training cost vs length $n$ | $\propto n^2$ (attention) | $\propto n$ |
+| generation memory | KV cache grows with context | **fixed-size state** |
+| generation speed per token | slows as context grows | constant |
+| exact recall of arbitrary earlier tokens (copying, lookup) | **excellent** | weaker: the past must fit in a fixed state |
+| in-context learning, retrieval-heavy tasks | strong | improving; hybrids help |
+| maturity of tools and ecosystem | very mature | younger |
+
+Good fits for SSMs and hybrids: **very long sequences** (genomics, audio, long time series, long documents), **streaming** applications where the model processes data continuously, and settings where **fast, cheap generation** at long context matters.
+
+The current consensus is roughly: pure attention is still the most versatile choice, pure SSMs are very efficient but weaker at precise recall, and **hybrid** architectures combining a few attention layers with many SSM-style layers are a strong middle ground.
+
+#### Example 3: Choose an architecture
+
+(a) A model must read a 1-million-base-pair DNA sequence and predict gene activity. (b) A model must answer questions by quoting exact sentences from a 2,000-token contract. Which architecture family would you lean towards?
+
+**Solution**
+
+(a) An **SSM** (or SSM-based hybrid): the sequence is extremely long, and linear scaling makes it feasible where full attention would be far too costly. (b) A **transformer** (or hybrid with attention): the input is modest, and exact retrieval of specific earlier tokens is attention's strength.
+
+> 💡 **Common mistake:** assuming "linear-time" models are automatically better for every long-context task. A fixed-size state must compress the whole history; tasks that need exact recall of arbitrary details from far back can suffer. Benchmark on the real task.
+
+> ✅ **Check yourself:** How can an SSM be trained in parallel even though it's a recurrence?
+>
+> *Answer:* In time-invariant SSMs like S4, the recurrence is linear, so it can be unrolled into a convolution of the input with a fixed kernel and computed for all positions at once. Selective SSMs like Mamba use a parallel scan algorithm instead.
+
+> **Key takeaways**
+> - **SSMs** update a fixed-size state with a structured **linear** recurrence $\mathbf{x}_k = \bar{A}\mathbf{x}_{k-1} + \bar{B}u_k$, $y_k = C\mathbf{x}_k$.
+> - The same model can be computed as a **convolution** (parallel training) or a **recurrence** (cheap, constant-memory generation).
+> - **S4** used structured (HiPPO) state matrices for long memory; **Mamba** made parameters **input-dependent** (selective) with a hardware-aware scan.
+> - SSMs scale linearly and generate quickly but are weaker at exact recall; **hybrids** with some attention layers are a popular compromise.

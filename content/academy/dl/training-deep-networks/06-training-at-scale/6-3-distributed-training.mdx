@@ -1,0 +1,180 @@
+---
+title: "6.3 Distributed Training"
+description: "Training on many GPUs at once: data parallelism with DDP, sharding the model and optimizer state with FSDP/ZeRO, and simulating big batches with gradient accumulation."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Training Models Across Multiple Devices": model parallelism, data parallelism). Written in our own words, using PyTorch tools.
+
+## Introduction
+
+Some models take weeks to train on one GPU, and some are simply **too big to fit** on one. **Distributed training** spreads the work across several GPUs, often across several machines.
+
+There are two basic ways to split the work. Think of a team writing a large report:
+
+- **data parallelism**: everyone has a full copy of the report template and works on a **different chapter of research data**, then they merge their notes. Each GPU has a full copy of the model and processes a **different slice of the batch**;
+- **model parallelism**: the report is so huge that each person is responsible for **different sections** of it. Each GPU holds **part of the model**.
+
+Most training uses data parallelism; very large models combine both.
+
+### 6.3.1 Data Parallel (DDP)
+
+With **Distributed Data Parallel** (DDP), each of $N$ GPUs:
+
+1. holds a **complete copy** of the model (all copies start identical);
+2. receives a **different mini-batch** of data;
+3. runs the forward and backward pass on its own;
+4. **averages its gradients** with all other GPUs (an operation called **all-reduce**);
+5. applies the same optimizer step, so all copies stay identical.
+
+The effective batch size is the per-GPU batch size × $N$. With 8 GPUs and 64 examples each, every step uses **512** examples. DDP overlaps the gradient communication with the backward pass (it starts sending gradients for later layers while earlier ones are still being computed), so it scales well.
+
+A minimal DDP script (launched with `torchrun --nproc_per_node=4 train.py`):
+
+```python
+import os
+import torch
+import torch.distributed as dist
+from torch import nn
+from torch.nn.parallel import DistributedDataParallel as DDP
+from torch.utils.data import DataLoader, TensorDataset, DistributedSampler
+
+def main():
+    dist.init_process_group("nccl")                      # torchrun sets the rank and world size
+    local_rank = int(os.environ["LOCAL_RANK"])
+    torch.cuda.set_device(local_rank)
+
+    model = nn.Sequential(nn.Linear(100, 256), nn.ReLU(), nn.Linear(256, 10)).cuda()
+    model = DDP(model, device_ids=[local_rank])
+    opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+
+    ds = TensorDataset(torch.randn(10_000, 100), torch.randint(0, 10, (10_000,)))
+    sampler = DistributedSampler(ds, shuffle=True)        # each GPU gets a different slice
+    loader = DataLoader(ds, batch_size=64, sampler=sampler)
+
+    for epoch in range(3):
+        sampler.set_epoch(epoch)                          # different shuffle each epoch
+        for X, y in loader:
+            X, y = X.cuda(), y.cuda()
+            opt.zero_grad()
+            nn.functional.cross_entropy(model(X), y).backward()   # gradients are all-reduced here
+            opt.step()
+        if dist.get_rank() == 0:                          # only one process logs and saves
+            print("epoch", epoch, "done")
+            torch.save(model.module.state_dict(), "model.pt")
+    dist.destroy_process_group()
+
+if __name__ == "__main__":
+    main()
+```
+
+Things to remember:
+
+- use a **`DistributedSampler`** so GPUs don't train on the same examples;
+- **log and save only on rank 0** (the first process), and save `model.module` (the unwrapped model);
+- with a larger effective batch, adjust the **learning rate** and warm-up (Neural Networks tab, topic 5.2);
+- the older `nn.DataParallel` is simpler but slower; prefer DDP even on one machine.
+
+> 🎬 **Animation idea:** four GPU boxes, each with an identical small network. A big batch splits into four coloured slices, one per GPU. Each computes gradient arrows of its own colour; arrows travel around a ring between GPUs and come back as one averaged grey arrow in every box; all four networks update together.
+
+#### Example 1: Steps per epoch
+
+A dataset has 1,280,000 images. You train with DDP on 8 GPUs with 128 images per GPU. How many optimizer steps per epoch? How many on a single GPU with the same per-GPU batch?
+
+**Solution**
+
+Effective batch: $8 \times 128 = 1{,}024$. Steps per epoch: $1{,}280{,}000 / 1{,}024 = 1{,}250$.
+
+Single GPU: $1{,}280{,}000 / 128 = 10{,}000$ steps. Each DDP step takes roughly as long as one single-GPU step (plus communication), so an epoch is close to **8× faster**.
+
+### 6.3.2 Sharded Training (FSDP/ZeRO)
+
+DDP needs every GPU to hold the **whole** model, its gradients and the optimizer state. For a large model that doesn't fit. With AdamW in mixed precision, training needs roughly **16 bytes per parameter** (FP16/BF16 weights and gradients, plus FP32 master weights and Adam's two FP32 averages). A 7-billion-parameter model would need about 112 GB, more than one 80 GB GPU.
+
+**Sharding** splits these states across GPUs instead of copying them. The idea comes from Microsoft's **ZeRO** (Zero Redundancy Optimizer), which has three stages:
+
+| Stage | What's split across GPUs | Memory per GPU |
+|---|---|---|
+| ZeRO-1 | optimizer state | reduced |
+| ZeRO-2 | + gradients | more reduced |
+| ZeRO-3 | + the weights themselves | roughly total ÷ N |
+
+PyTorch's **FSDP** (Fully Sharded Data Parallel) implements the ZeRO-3 idea: each GPU stores only its **shard** of every layer. Just before a layer runs, the GPUs **gather** its full weights, compute, then free them again. It's still data parallel (each GPU processes different data), but no GPU ever stores the whole model at once.
+
+```python
+from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
+
+big_model = nn.Sequential(*[nn.Linear(4096, 4096) for _ in range(24)]).cuda()
+sharded = FSDP(big_model)              # inside an initialized process group, like the DDP example
+```
+
+Other forms of parallelism for very large models:
+
+- **tensor parallelism**: split individual matrix multiplications across GPUs (e.g. half the columns of a weight matrix on each);
+- **pipeline parallelism**: put different layers on different GPUs and pass micro-batches through them like an assembly line (Géron's "model parallelism");
+- **activation checkpointing**: don't store all activations; recompute some during the backward pass, trading compute for memory.
+
+Libraries such as **DeepSpeed**, **Hugging Face Accelerate** and **PyTorch Lightning** wrap these strategies so you can switch with a configuration change.
+
+#### Example 2: Will it fit?
+
+A 3-billion-parameter model needs about 16 bytes per parameter for training with AdamW in mixed precision (ignoring activations). Will it fit on one 40 GB GPU with DDP? With FSDP across 4 GPUs?
+
+**Solution**
+
+Total: $3 \times 10^9 \times 16 = 48$ GB.
+
+- **DDP**: each GPU needs all 48 GB: **doesn't fit** in 40 GB.
+- **FSDP on 4 GPUs**: about $48/4 = 12$ GB of state per GPU, plus activations and temporarily gathered layers: **fits**.
+
+### 6.3.3 Gradient Accumulation
+
+What if you want a batch of 256 for stable training, but only 32 fit in memory, and you have one GPU? **Gradient accumulation** simulates the big batch:
+
+1. run forward and backward on a mini-batch of 32, but **don't** step the optimizer;
+2. gradients **add up** in `.grad` (PyTorch accumulates by default);
+3. after $k = 8$ mini-batches, take one optimizer step and reset the gradients.
+
+Divide each loss by $k$ so the accumulated gradient is an **average**, matching what a real batch of 256 would give.
+
+```python
+model = nn.Linear(100, 10)
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+accum_steps = 8
+batches = [(torch.randn(32, 100), torch.randint(0, 10, (32,))) for _ in range(16)]
+
+opt.zero_grad()
+for i, (X, y) in enumerate(batches):
+    loss = nn.functional.cross_entropy(model(X), y) / accum_steps    # average over the accumulated batches
+    loss.backward()                                                    # gradients add up
+    if (i + 1) % accum_steps == 0:
+        opt.step()
+        opt.zero_grad()
+print("optimizer steps:", len(batches) // accum_steps)
+```
+
+Notes:
+
+- it's slower than a real big batch (the mini-batches run one after another), but uses no extra memory;
+- **batch norm** still sees only 32 examples at a time, so its statistics don't match a true 256 batch (layer norm doesn't care);
+- with DDP, use `model.no_sync()` on the non-final micro-steps to avoid communicating gradients every time.
+
+#### Example 3: Effective batch size
+
+You train with DDP on 4 GPUs, 16 examples per GPU, and gradient accumulation of 4 steps. What's the effective batch size per optimizer step?
+
+**Solution**
+
+$4 \text{ GPUs} \times 16 \times 4 \text{ accumulation steps} = $ **256** examples per optimizer step.
+
+> 💡 **Common mistake:** forgetting `sampler.set_epoch(epoch)` with a `DistributedSampler`. Without it, every epoch uses the **same** shuffled order, which reduces the benefit of shuffling.
+
+> ✅ **Check yourself:** What's the main difference between DDP and FSDP?
+>
+> *Answer:* Both process different data on each GPU. DDP keeps a full copy of the model, gradients and optimizer state on every GPU; FSDP splits (shards) them across GPUs and gathers each layer's weights only when needed, so much larger models fit.
+
+> **Key takeaways**
+> - **DDP**: full model copy per GPU, different data per GPU, gradients averaged with all-reduce; use `DistributedSampler`, log/save on rank 0, launch with `torchrun`.
+> - **FSDP / ZeRO** shard optimizer state, gradients and weights across GPUs for models too big for DDP; tensor and pipeline parallelism split the model itself.
+> - **Gradient accumulation** simulates large batches: divide the loss by $k$, step every $k$ mini-batches.
+> - Effective batch = GPUs × per-GPU batch × accumulation steps; scale the learning rate to match.

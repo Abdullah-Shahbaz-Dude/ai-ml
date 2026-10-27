@@ -1,0 +1,166 @@
+---
+title: "1.3 Better Activation Functions"
+description: "The dying ReLU problem and the family of activations designed to fix it: Leaky ReLU, ELU, SELU, GELU, Swish and Mish — and which one to pick."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Better Activation Functions"). Written in our own words. See also Neural Networks tab, topic 2.2.
+
+## Introduction
+
+ReLU, $\max(0, z)$, was a breakthrough. It doesn't saturate for positive inputs, it's cheap to compute, and it made deep networks trainable. But it has a weak spot: for negative inputs its output is 0 and its **slope is 0**. A neuron stuck there gets no gradient and can't learn its way out.
+
+Think of a light switch with a sticky spring. Push it down too far and it stays stuck off, and no amount of gentle pressure brings it back. The activations in this topic are switches with a "gentler spring": they let a little signal through even in the "off" position, so neurons can always recover.
+
+### 1.3.1 Dying ReLU
+
+A ReLU neuron "**dies**" when its input $z = \mathbf{w}^\top\mathbf{x} + b$ is **negative for every example** in the training set. Then:
+
+- its output is always 0;
+- the gradient through it is always 0;
+- its weights never get updated, so it stays dead forever.
+
+How does it happen? Usually a **large update** (a high learning rate, or an unlucky step) pushes the weights or bias so that $z$ becomes very negative for all inputs. In some networks, a big fraction of neurons end up dead (sometimes half), wasting capacity.
+
+You can check for dead neurons by recording how often each ReLU outputs a non-zero value:
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(0)
+layer = nn.Linear(20, 64)
+with torch.no_grad():
+    layer.bias.fill_(-3.0)             # simulate a bad update that pushed biases very negative
+
+X = torch.randn(1000, 20)
+active = (torch.relu(layer(X)) > 0).float().mean(dim=0)
+print("dead neurons:", int((active == 0).sum()), "of", active.numel())
+```
+
+Remedies:
+
+- use a **lower learning rate** (or a warm-up, topic 2.3);
+- use **batch normalization** (topic 1.4), which keeps pre-activations centred around 0;
+- use an activation with a **non-zero slope for negative inputs** (next).
+
+#### Example 1: Is it dead?
+
+A ReLU neuron has weights $\mathbf{w} = (1, 1)$ and bias $b = -10$. All training inputs have both features between 0 and 3. Is it dead?
+
+**Solution**
+
+The largest possible input is $z = 1\cdot3 + 1\cdot3 - 10 = -4 < 0$. So $z$ is negative for **every** training example. The output and gradient are always 0: the neuron is **dead**.
+
+### 1.3.2 Leaky ReLU, ELU, SELU
+
+**Leaky ReLU** lets a small slope $\alpha$ through for negative inputs:
+
+$$
+\text{LeakyReLU}_\alpha(z) = \max(\alpha z, z)
+$$
+
+With a typical $\alpha = 0.01$ (PyTorch's default) to $0.2$, a negative input of −5 gives $-0.05$ to $-1$ instead of 0. Neurons can never die completely. Variants:
+
+- **PReLU** (parametric ReLU): $\alpha$ is **learned** during training, one value per channel;
+- **RReLU** (randomized): $\alpha$ is random during training and fixed at test time, which acts as a regularizer.
+
+**ELU** (exponential linear unit) uses a smooth curve for negative inputs:
+
+$$
+\text{ELU}_\alpha(z) = \begin{cases} z & z \ge 0 \\ \alpha\,(e^{z} - 1) & z < 0 \end{cases}
+$$
+
+For large negative $z$ it smoothly approaches $-\alpha$ (usually $-1$). Benefits: outputs average closer to 0, there's a non-zero gradient for negative inputs, and the curve is smooth (no sharp corner at 0), which can help optimization. It's a bit slower to compute because of the exponential.
+
+**SELU** (scaled ELU) is ELU multiplied by carefully chosen constants ($\lambda \approx 1.0507$, $\alpha \approx 1.6733$). Its inventors proved that, under certain conditions, a stack of dense SELU layers **self-normalizes**: each layer's outputs tend to keep mean 0 and standard deviation 1, without batch norm. The conditions are strict:
+
+- inputs standardized (mean 0, std 1);
+- **LeCun initialization** (`nn.init.kaiming_normal_(w, nonlinearity="linear")` gives variance $1/\text{fan-in}$);
+- a plain stack of dense layers (no skip connections, no ordinary dropout; use `nn.AlphaDropout` instead).
+
+Because of these constraints, SELU is less common today, but it can work very well for deep MLPs.
+
+> 🎬 **Animation idea:** one plot with ReLU, Leaky ReLU, ELU and GELU overlaid. A slider moves a point along the x-axis; a second panel shows each function's slope at that point. On the negative side, ReLU's slope sits at 0 while the others stay above it.
+
+#### Example 2: Evaluate the functions
+
+Compute ReLU, Leaky ReLU ($\alpha = 0.1$) and ELU ($\alpha = 1$) at $z = -2$ and $z = 3$. Use $e^{-2} \approx 0.135$.
+
+**Solution**
+
+At $z = 3$: all three give **3** (they're identical for positive inputs).
+
+At $z = -2$:
+- ReLU: $\max(0, -2) = 0$;
+- Leaky ReLU: $0.1 \times (-2) = -0.2$;
+- ELU: $1 \times (e^{-2} - 1) \approx 0.135 - 1 = -0.865$.
+
+### 1.3.3 GELU, Swish & Mish
+
+The newest family are **smooth** functions that look like ReLU for large inputs but curve gently near 0, and even dip slightly below zero.
+
+**GELU** (Gaussian error linear unit):
+
+$$
+\text{GELU}(z) = z\,\Phi(z)
+$$
+
+where $\Phi(z)$ is the probability that a standard normal random variable is less than $z$ (a value between 0 and 1). Intuitively, the input is multiplied by "how likely it is to be kept": large positive $z$ is kept almost fully, large negative $z$ is almost fully removed. GELU is the standard activation in **transformers** (BERT, GPT, ViT).
+
+**Swish** (also called **SiLU**, sigmoid linear unit):
+
+$$
+\text{Swish}(z) = z\,\sigma(z)
+$$
+
+where $\sigma$ is the sigmoid. It was found by an automated search over activation functions and is used in EfficientNet and many modern models. GELU and Swish have very similar shapes.
+
+**Mish**: $z \tanh(\text{softplus}(z))$, where $\text{softplus}(z) = \ln(1 + e^z)$. Another smooth, slightly non-monotonic function that performs well in some vision models.
+
+Why do smooth activations help? Their slopes change gradually, which gives the optimizer a smoother loss landscape. The small negative region also lets a bit of gradient flow for negative inputs. The cost is a little more computation than ReLU.
+
+```python
+import torch
+from torch import nn
+
+z = torch.linspace(-3, 3, 7)
+for name, act in [("ReLU", nn.ReLU()), ("LeakyReLU", nn.LeakyReLU(0.1)),
+                  ("ELU", nn.ELU()), ("SELU", nn.SELU()),
+                  ("GELU", nn.GELU()), ("SiLU/Swish", nn.SiLU()), ("Mish", nn.Mish())]:
+    print(f"{name:11s}", [round(v, 2) for v in act(z).tolist()])
+```
+
+**Which one should you use?** A practical guide:
+
+| Situation | Good choice |
+|---|---|
+| default for most networks | **ReLU** (simple, fast), with He initialization |
+| worried about dead neurons / want a quick upgrade | **Leaky ReLU** or **ELU** |
+| transformers, or chasing the last bit of accuracy | **GELU** or **Swish/SiLU** |
+| deep plain MLP, no batch norm | **SELU** (follow its conditions) |
+| speed is critical (e.g. mobile) | ReLU (or hard-swish variants) |
+
+The differences between good activations are usually **small**: initialization, normalization and the learning rate matter more.
+
+#### Example 3: Swish by hand
+
+Compute Swish at $z = 0$, $z = 2$ and $z = -2$, using $\sigma(2) \approx 0.881$ and $\sigma(-2) \approx 0.119$.
+
+**Solution**
+
+- $z = 0$: $0 \times \sigma(0) = 0 \times 0.5 = 0$.
+- $z = 2$: $2 \times 0.881 = 1.762$ (a bit less than ReLU's 2).
+- $z = -2$: $-2 \times 0.119 = -0.238$ (slightly negative, unlike ReLU's 0).
+
+> 💡 **Common mistake:** switching from ReLU to a fancy activation and expecting a big improvement. Typical gains are a fraction of a percent. Fix initialization, normalization and the learning rate first.
+
+> ✅ **Check yourself:** Why can't a neuron using Leaky ReLU "die" the way a ReLU neuron can?
+>
+> *Answer:* For negative inputs, Leaky ReLU's slope is $\alpha > 0$ instead of 0. So the neuron still receives a (small) gradient and its weights can move back into the region where it's active.
+
+> **Key takeaways**
+> - **Dying ReLU**: a neuron whose input is always negative outputs 0 with zero gradient, and never recovers.
+> - **Leaky ReLU / PReLU / ELU** keep a non-zero slope for negative inputs; **SELU** can self-normalize deep MLPs under strict conditions.
+> - **GELU** and **Swish/SiLU** are smooth and slightly non-monotonic; GELU is the transformer default.
+> - ReLU is still a fine default; the activation choice usually matters less than initialization, normalization and learning rate.

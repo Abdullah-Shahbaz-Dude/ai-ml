@@ -153,8 +153,21 @@ function parseNumericPrefix(input: string): { num?: number; rest: string } {
   return { num: Number.isNaN(num) ? undefined : num, rest: m[2] ?? "" };
 }
 
+const SLUG_WORD_OVERRIDES: Record<string, string> = {
+  mlps: "MLPs",
+  pytorch: "PyTorch",
+  cnn: "CNN",
+  cnns: "CNNs",
+  rnns: "RNNs",
+  lstms: "LSTMs,",
+  grus: "GRUs",
+  "1d": "1D",
+  nlp: "NLP",
+  ml: "ML",
+};
+
 function titleFromSlug(slug: string) {
-  const stop = new Set(["and", "of", "the", "in", "to"]);
+  const stop = new Set(["and", "of", "the", "in", "to", "for", "with", "at"]);
   const words = slug
     .replace(/\d+[-_.\s]+/, "")
     .split(/[-_]/g)
@@ -163,6 +176,7 @@ function titleFromSlug(slug: string) {
   return words
     .map((raw, idx) => {
       const w = raw.toLowerCase();
+      if (SLUG_WORD_OVERRIDES[w]) return SLUG_WORD_OVERRIDES[w];
       if (idx !== 0 && stop.has(w)) return w;
       return w.charAt(0).toUpperCase() + w.slice(1);
     })

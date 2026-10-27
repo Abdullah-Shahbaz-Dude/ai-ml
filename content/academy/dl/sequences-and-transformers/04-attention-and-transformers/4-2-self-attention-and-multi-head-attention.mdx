@@ -1,0 +1,165 @@
+---
+title: "4.2 Self-Attention & Multi-Head Attention"
+description: "The engine of the transformer: queries, keys and values, scaled dot-product attention computed step by step, multiple attention heads, and causal masking for text generation."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Attention Is All You Need: The Original Transformer Architecture", "Multi-head attention"). Written in our own words.
+
+## Introduction
+
+In the previous topic, a **decoder** attended to an **encoder's** outputs. **Self-attention** applies the same idea **within a single sequence**: every token attends to **every other token** in the same sentence, to work out what it means in context.
+
+Consider: "The animal didn't cross the street because **it** was too tired." What does "it" refer to? To understand "it", a model should look at "animal". Change "tired" to "wide" and "it" now refers to "street". Self-attention lets the representation of "it" pull in information from whichever words are relevant.
+
+Think of a group discussion where everyone can hear everyone. Each person (token) listens to all the others, pays more attention to the most relevant speakers, and updates their own understanding. After a few rounds of this (layers), each person's view reflects the whole conversation.
+
+### 4.2.1 Queries, Keys & Values
+
+For each token, self-attention computes three vectors by multiplying the token's embedding $\mathbf{x}$ by three **learned** matrices:
+
+- **query** $\mathbf{q} = W_Q\mathbf{x}$: "what am I looking for?";
+- **key** $\mathbf{k} = W_K\mathbf{x}$: "what do I contain, for matching purposes?";
+- **value** $\mathbf{v} = W_V\mathbf{x}$: "what information do I pass on if someone attends to me?".
+
+Stacking all $n$ tokens as rows gives matrices $Q$, $K$, $V$ (each $n \times d_k$).
+
+Why three separate projections? Because "what I'm looking for", "how I should be found" and "what I should hand over" are different roles. The pronoun "it" might look for "a noun that can be tired" (query), while "animal" advertises "I'm a noun, animate" (key) and passes on its meaning (value).
+
+### 4.2.2 Scaled Dot-Product Attention
+
+The transformer's attention formula:
+
+$$
+\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+$$
+
+Step by step:
+
+1. $QK^\top$: an $n \times n$ matrix of **scores**; entry $(i, j)$ is the dot product of token $i$'s query with token $j$'s key: how relevant token $j$ is to token $i$;
+2. divide by $\sqrt{d_k}$, where $d_k$ is the size of the key vectors. Without this, dot products of long vectors are large, the softmax becomes extremely peaked, and its gradients become tiny. Scaling keeps the scores in a reasonable range;
+3. **softmax** each **row**: token $i$'s attention weights over all tokens, summing to 1;
+4. multiply by $V$: each token's output is a **weighted average of all tokens' values**.
+
+Every output row is a new, **context-aware** representation of that token. Because the whole thing is matrix multiplication, all tokens are processed **in parallel**, unlike an RNN's step-by-step loop. The cost is that the score matrix has $n^2$ entries, so attention's time and memory grow with the **square** of the sequence length (topic 5.3).
+
+#### Example 1: Attention by hand
+
+Two tokens, $d_k = 2$:
+
+$Q = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$, $K = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$, $V = \begin{pmatrix} 10 & 0 \\ 0 & 10 \end{pmatrix}$.
+
+Compute the output for **token 1**. Use $1/\sqrt{2} \approx 0.707$, and softmax(0.707, 0.707) = (0.5, 0.5).
+
+**Solution**
+
+Token 1's query $(1, 0)$ dotted with each key: with key 1 $(1, 0)$ → 1; with key 2 $(1, 1)$ → 1.
+
+Scaled: $(1, 1)/\sqrt{2} \approx (0.707, 0.707)$. Softmax → $(0.5, 0.5)$.
+
+Output $= 0.5 \times (10, 0) + 0.5 \times (0, 10) = $ **(5, 5)**: token 1 attends equally to both tokens.
+
+(For token 2, the query $(0, 1)$ gives scores $(0, 1)/\sqrt 2$, so it attends more to token 2.)
+
+```python
+import math
+import torch
+
+def scaled_dot_product_attention(Q, K, V, mask=None):
+    scores = Q @ K.transpose(-2, -1) / math.sqrt(K.shape[-1])    # (..., n, n)
+    if mask is not None:
+        scores = scores.masked_fill(~mask, float("-inf"))
+    weights = scores.softmax(dim=-1)
+    return weights @ V, weights
+
+Q = torch.tensor([[1., 0], [0, 1]])
+K = torch.tensor([[1., 0], [1, 1]])
+V = torch.tensor([[10., 0], [0, 10]])
+out, w = scaled_dot_product_attention(Q, K, V)
+print(w)      # row 1: [0.5, 0.5]
+print(out)    # row 1: [5., 5.]
+```
+
+PyTorch also provides an optimized version: `torch.nn.functional.scaled_dot_product_attention(Q, K, V, is_causal=...)`, which can use fast kernels like FlashAttention (topic 5.3).
+
+### 4.2.3 Multi-Head Attention
+
+One attention computation produces one weighted average per token, so it can capture only one kind of relationship at a time. But tokens relate in many ways at once: grammar (subject ↔ verb), reference ("it" ↔ "animal"), position (neighbouring words), meaning.
+
+**Multi-head attention** runs $h$ attention computations (**heads**) **in parallel**, each with its own $W_Q$, $W_K$, $W_V$ projecting into a smaller space (size $d_{\text{model}}/h$). Each head can learn to focus on a different kind of relationship. Their outputs are **concatenated** and passed through a final linear layer $W_O$:
+
+$$
+\text{MultiHead}(X) = \text{Concat}(\text{head}_1, \dots, \text{head}_h)\,W_O
+$$
+
+With $d_{\text{model}} = 512$ and $h = 8$, each head works with 64-dimensional queries, keys and values, so the total cost is about the same as one big head.
+
+Studies of trained transformers find heads that track the previous token, heads that link verbs to their objects, heads that resolve pronouns, and so on (though many heads are hard to interpret, and some can be pruned with little loss).
+
+```python
+import torch
+from torch import nn
+
+mha = nn.MultiheadAttention(embed_dim=512, num_heads=8, batch_first=True)
+x = torch.randn(2, 10, 512)                       # 2 sequences of 10 tokens
+out, weights = mha(x, x, x)                       # self-attention: queries, keys and values all from x
+print(out.shape, weights.shape)                   # (2, 10, 512) and (2, 10, 10) averaged over heads
+print(sum(p.numel() for p in mha.parameters()))   # 4 * 512 * 512 + 4 * 512 = 1,050,624
+```
+
+#### Example 2: Head sizes and parameters
+
+A model has $d_{\text{model}} = 768$ and 12 heads. What's the size of each head's queries? How many weights do $W_Q$, $W_K$, $W_V$ and $W_O$ have together (ignore biases)?
+
+**Solution**
+
+Head size: $768 / 12 = $ **64**.
+
+Each of the four projections is $768 \times 768 = 589{,}824$ weights (the per-head matrices together make one 768 × 768 matrix). Total: $4 \times 589{,}824 = $ **2,359,296** weights.
+
+### 4.2.4 Causal Masking
+
+When a model **generates** text from left to right (GPT-style decoders), token $i$ must not see tokens **after** it during training. Otherwise, when learning to predict the next word, it could simply look at the next word.
+
+A **causal mask** (or **look-ahead mask**) blocks attention to future positions by setting their scores to $-\infty$ before the softmax, so their weights become 0. The mask is a **lower-triangular** pattern: row $i$ allows columns $1, \dots, i$.
+
+$$
+\text{mask} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 1 & 1 & 0 & 0 \\ 1 & 1 & 1 & 0 \\ 1 & 1 & 1 & 1 \end{pmatrix}
+$$
+
+This lets the model train on **all positions of a sequence in parallel**, each predicting its next token using only the past, which is a huge speed-up over RNNs.
+
+Two kinds of masks are often combined:
+
+- **causal mask**: no looking ahead (decoders);
+- **padding mask**: no attending to padding tokens (both encoders and decoders, topic 3.3).
+
+```python
+n = 4
+causal = torch.tril(torch.ones(n, n, dtype=torch.bool))       # lower-triangular: True = allowed
+X = torch.randn(n, 8)
+_, w = scaled_dot_product_attention(X, X, X, mask=causal)
+print(w)                                                      # zeros above the diagonal
+```
+
+> 🎬 **Animation idea:** a 6 × 6 grid of attention weights for the sentence "the cat sat on the mat". With no mask, every cell is coloured. Then a dark triangle slides over the upper-right half (the causal mask), and each row's remaining cells re-normalize to sum to 1.
+
+#### Example 3: Causal weights
+
+With a causal mask, a 3-token sequence has raw scores for token 2 of (1.0, 1.0, 5.0) against tokens 1, 2, 3. What are its attention weights?
+
+**Solution**
+
+Token 2 can't see token 3, so its score becomes $-\infty$: (1.0, 1.0, $-\infty$). Softmax → **(0.5, 0.5, 0)**. The high score of 5.0 for the future token is ignored completely.
+
+> 💡 **Common mistake:** forgetting the $1/\sqrt{d_k}$ scaling in a custom implementation. With $d_k = 64$, unscaled scores are about 8× larger, making the softmax nearly one-hot, so gradients vanish and training becomes unstable.
+
+> ✅ **Check yourself:** Why can a transformer decoder train on all positions of a sentence in parallel, while an RNN can't?
+>
+> *Answer:* Self-attention is computed with matrix multiplications over all positions at once, and the causal mask makes sure each position only uses earlier tokens. An RNN must compute each hidden state from the previous one, so it has to go step by step.
+
+> **Key takeaways**
+> - **Self-attention**: each token attends to all tokens in the same sequence, building context-aware representations.
+> - Each token gets a **query**, **key** and **value**; $\text{softmax}(QK^\top/\sqrt{d_k})V$ gives weighted averages of values; cost grows with $n^2$.
+> - **Multi-head attention** runs several smaller heads in parallel, each learning different relationships, then concatenates and projects them.
+> - **Causal masks** stop tokens seeing the future (for generation); **padding masks** hide padding.

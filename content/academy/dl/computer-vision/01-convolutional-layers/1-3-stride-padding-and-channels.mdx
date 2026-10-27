@@ -1,0 +1,127 @@
+---
+title: "1.3 Stride, Padding & Channels"
+description: "The settings that control a convolution's output size: stride, padding, input and output channels, the output-shape formula, and how the receptive field grows with depth."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Convolutional Layers": zero padding, stride, receptive fields). Written in our own words.
+
+## Introduction
+
+A convolution has a few settings that control **how big** the output is and **how much** of the image each output value "sees". Getting the shapes right is half the battle when building a CNN. Most error messages in vision code are shape mismatches.
+
+Think of mowing a lawn with a small mower. The **stride** is how far you move between passes (overlapping a lot, or leaving gaps). **Padding** is like adding a strip of path around the lawn so the mower can reach the very edges. The **channels** are like having several different mowers (filters), each leaving its own pattern.
+
+### 1.3.1 Stride
+
+The **stride** is how many pixels the filter moves between positions.
+
+- **stride 1**: move one pixel at a time; the output is about the same size as the input (with padding);
+- **stride 2**: move two pixels at a time; the output is about **half** the height and half the width (a quarter of the positions).
+
+A stride larger than 1 is a way to **downsample**: it reduces the size of the feature maps, which cuts the computation for later layers and lets their filters cover more of the image. Many modern CNNs (e.g. ResNet) use stride-2 convolutions instead of, or as well as, pooling layers (topic 1.4).
+
+### 1.3.2 Padding
+
+Without padding, a 3 × 3 filter can't be centred on the edge pixels, so the output **shrinks** by 2 in each dimension. After 10 such layers a 32 × 32 image would be 12 × 12, and the border pixels would be used less often than central ones.
+
+**Zero padding** adds a border of zeros around the input:
+
+- `padding=0` ("**valid**"): no padding; the output shrinks;
+- `padding=1` for a 3 × 3 filter (or `padding=2` for 5 × 5) with stride 1: the output has the **same size** as the input ("**same**" padding). In general, for an odd filter size $k$, padding $(k-1)/2$ keeps the size.
+
+PyTorch accepts `padding="same"` for stride 1. Other padding modes copy or mirror edge pixels instead of using zeros (`padding_mode="reflect"`), which can reduce edge artefacts in image-to-image tasks.
+
+> 🎬 **Animation idea:** a 5 × 5 grid with a 3 × 3 filter. First with no padding: the filter visits 3 × 3 positions and the output grid is small. Then a ring of grey zero-cells appears around the input, the filter visits 5 × 5 positions, and the output matches the input size. Finally the stride changes to 2 and the filter hops, producing a 3 × 3 output.
+
+### 1.3.3 Colour Channels & Output Shapes
+
+The **output height** (and similarly the width) is:
+
+$$
+H_{\text{out}} = \left\lfloor \frac{H_{\text{in}} + 2p - k}{s} \right\rfloor + 1
+$$
+
+where $H_{\text{in}}$ is the input height, $p$ the padding on each side, $k$ the filter size, $s$ the stride, and $\lfloor\cdot\rfloor$ means rounding down. The **number of output channels** is simply the number of filters.
+
+A convolution's input and output, in PyTorch:
+
+- input: $(N, C_{\text{in}}, H_{\text{in}}, W_{\text{in}})$, e.g. a batch of 16 RGB images of 224 × 224 is (16, 3, 224, 224);
+- output: $(N, C_{\text{out}}, H_{\text{out}}, W_{\text{out}})$.
+
+Images loaded with PIL or OpenCV are usually **height × width × channels** ("channels last"); `transforms.ToTensor()` converts them to PyTorch's **channels × height × width** ("channels first").
+
+#### Example 1: Output size
+
+An input is 32 × 32. Compute the output size for: (a) $k=3$, $p=1$, $s=1$; (b) $k=3$, $p=0$, $s=1$; (c) $k=3$, $p=1$, $s=2$; (d) $k=7$, $p=3$, $s=2$ on a 224 × 224 input.
+
+**Solution**
+
+- (a) $\lfloor(32 + 2 - 3)/1\rfloor + 1 = 31 + 1 = $ **32** (same size).
+- (b) $\lfloor(32 - 3)/1\rfloor + 1 = $ **30**.
+- (c) $\lfloor(32 + 2 - 3)/2\rfloor + 1 = \lfloor 15.5\rfloor + 1 = $ **16** (halved).
+- (d) $\lfloor(224 + 6 - 7)/2\rfloor + 1 = \lfloor 111.5\rfloor + 1 = $ **112**. (This is ResNet's first layer.)
+
+#### Example 2: Track a shape through layers
+
+A (1, 3, 64, 64) image goes through: Conv(3→32, k=3, p=1, s=1), then Conv(32→64, k=3, p=1, s=2), then Conv(64→128, k=3, p=1, s=2). What's the final shape?
+
+**Solution**
+
+- After layer 1: (1, **32**, 64, 64) (same size).
+- After layer 2: (1, **64**, 32, 32) (stride 2 halves it).
+- After layer 3: (1, **128**, 16, 16).
+
+```python
+import torch
+from torch import nn
+
+net = nn.Sequential(
+    nn.Conv2d(3, 32, 3, padding=1), nn.ReLU(),
+    nn.Conv2d(32, 64, 3, padding=1, stride=2), nn.ReLU(),
+    nn.Conv2d(64, 128, 3, padding=1, stride=2), nn.ReLU(),
+)
+x = torch.randn(1, 3, 64, 64)
+for layer in net:
+    x = layer(x)
+    if isinstance(layer, nn.Conv2d):
+        print(tuple(x.shape))
+```
+
+A handy trick when building a network: pass a dummy tensor through it and print the shapes, as above, to catch mismatches early.
+
+### 1.3.4 Receptive Field
+
+The **receptive field** of a neuron is the region of the **original input image** that can influence its value.
+
+- a neuron in the first 3 × 3 conv layer sees a **3 × 3** patch;
+- a neuron in the second 3 × 3 layer (stride 1) sees 3 × 3 neurons of the first, which together cover **5 × 5** pixels;
+- a third layer sees **7 × 7**, and so on: with stride 1, each extra 3 × 3 layer adds 2 pixels.
+
+Strides and pooling make the receptive field grow **much faster**: after a stride-2 layer, each step in the next layer jumps 2 pixels in the original image.
+
+Why it matters: to recognize a large object, the deep neurons must have a receptive field **as big as the object**. That's why CNNs alternate convolutions with downsampling.
+
+A famous insight from VGG (topic 2.2): **two stacked 3 × 3 convolutions** have the same 5 × 5 receptive field as **one 5 × 5** convolution, but use fewer parameters ($2 \times 9 = 18$ vs $25$ per channel pair) and add an extra non-linearity.
+
+#### Example 3: Receptive field growth
+
+Three 3 × 3 conv layers with stride 1 are stacked. What's the receptive field of a neuron in layer 3? How many weights per channel pair do they use, compared with a single 7 × 7 layer?
+
+**Solution**
+
+Receptive field: $3 \to 5 \to 7$, so **7 × 7**.
+
+Weights: three 3 × 3 layers use $3 \times 9 = 27$ per channel pair; one 7 × 7 layer uses $49$. The stack covers the same area with **45% fewer** weights and three ReLUs instead of one.
+
+> 💡 **Common mistake:** confusing the channel position. A tensor of shape (224, 224, 3) is channels-last; PyTorch's `Conv2d` expects (N, 3, 224, 224). Use `.permute(2, 0, 1)` (and add a batch dimension with `.unsqueeze(0)`) or `transforms.ToTensor()`.
+
+> ✅ **Check yourself:** Which padding keeps the output size the same as the input for a 5 × 5 filter with stride 1?
+>
+> *Answer:* Padding 2 on each side, since $(k - 1)/2 = (5 - 1)/2 = 2$.
+
+> **Key takeaways**
+> - **Stride** sets the step between filter positions; stride 2 roughly halves height and width.
+> - **Padding** (usually zeros) controls shrinkage; padding $(k-1)/2$ with stride 1 keeps the size ("same").
+> - Output size: $\lfloor (H + 2p - k)/s \rfloor + 1$; output channels = number of filters; PyTorch uses $N \times C \times H \times W$.
+> - The **receptive field** grows with depth, and much faster with strides/pooling; stacks of 3 × 3 filters are efficient.

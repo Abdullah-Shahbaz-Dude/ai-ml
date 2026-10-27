@@ -1,0 +1,169 @@
+---
+title: "1.3 Denoising & Sparse Autoencoders"
+description: "Two other ways to stop an autoencoder from simply copying: training it to remove noise, or forcing most of its code units to stay quiet — plus using reconstruction error to detect anomalies."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Denoising Autoencoders", "Sparse Autoencoders"). Written in our own words.
+
+## Introduction
+
+A bottleneck (topic 1.1) is one way to stop an autoencoder from learning the trivial "copy" solution. There are others. This topic covers two:
+
+- **denoising autoencoders** receive a **corrupted** input but must reconstruct the **clean** original. Copying would only reproduce the noise, so the network has to learn what clean data looks like;
+- **sparse autoencoders** may have a large code, but are penalized unless **most** code units are near zero most of the time. Each unit must then specialize in a distinct feature.
+
+Then we'll see one of the most practical uses of autoencoders: **anomaly detection**.
+
+Think of a restorer of old photographs. They're given a scratched, faded print and must produce what the original looked like. To do this well, they must know what faces, clothes and buildings normally look like. A denoising autoencoder learns that knowledge from data.
+
+### 1.3.1 Denoising
+
+A **denoising autoencoder** (Vincent et al., 2008) is trained like this:
+
+1. take a clean example $\mathbf{x}$;
+2. **corrupt** it to $\tilde{\mathbf{x}}$, for example by adding Gaussian noise, or randomly setting some inputs to zero (like dropout on the input);
+3. pass $\tilde{\mathbf{x}}$ through the autoencoder;
+4. compute the loss against the **clean** $\mathbf{x}$, not against $\tilde{\mathbf{x}}$.
+
+The code doesn't even need to be smaller than the input, because the corruption already prevents trivial copying. The network learns the **structure** of the data well enough to fill in missing parts and remove noise.
+
+Uses:
+
+- **cleaning** images, audio or sensor signals;
+- **feature learning**: denoising autoencoders learn robust features;
+- it's the conceptual ancestor of two big ideas: **masked modelling** (BERT and MAE hide parts of the input and reconstruct them, Training tab topic 5.2) and **diffusion models**, which are trained to remove noise at many noise levels (Chapter 03).
+
+```python
+import torch
+from torch import nn
+
+model = nn.Sequential(
+    nn.Linear(784, 256), nn.ReLU(), nn.Linear(256, 784), nn.Sigmoid(),   # code size not smaller than needed
+)
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+clean = torch.rand(256, 784)                                  # stand-in for clean images in [0, 1]
+
+for step in range(200):
+    noisy = (clean + 0.3 * torch.randn_like(clean)).clamp(0, 1)   # Gaussian corruption
+    recon = model(noisy)
+    loss = nn.functional.binary_cross_entropy(recon, clean)   # compare with the CLEAN input
+    opt.zero_grad(); loss.backward(); opt.step()
+print(round(loss.item(), 4))
+```
+
+> 🎬 **Animation idea:** a clean handwritten "5" next to its noisy version (speckled with random dots). The noisy one enters the autoencoder; the output gradually sharpens over training epochs into a clean "5" that closely matches the original, while the noise fades away.
+
+#### Example 1: The right target
+
+A student trains a "denoising autoencoder" by computing the loss between the reconstruction and the **noisy** input. What will the network learn?
+
+**Solution**
+
+It learns to **reproduce the noisy input**, noise included, which is just the ordinary autoencoder task with noisier data. It won't learn to remove noise. The loss must compare the output with the **clean** input.
+
+### 1.3.2 Sparsity Constraints
+
+A **sparse autoencoder** adds a penalty that pushes most units of the coding layer to be **inactive** (near zero) for any given input. Even with many code units, each input activates only a few, so each unit must represent a meaningful, specific feature, like a word in a large vocabulary that's only used when relevant.
+
+Two common sparsity penalties:
+
+**L1 penalty** on the code activations:
+
+$$
+L = L_{\text{recon}} + \lambda\sum_j |z_j|
+$$
+
+where $z_j$ are the code values and $\lambda$ controls the strength. As in L1 regularization of weights (Training tab, topic 3.1), it pushes many values to exactly zero.
+
+**KL-divergence penalty** on average activations: measure each code unit's **average activation** $\hat{\rho}_j$ over a batch (with sigmoid units, so values are in [0, 1]) and push it towards a small target **sparsity** $\rho$ (e.g. 0.05):
+
+$$
+L = L_{\text{recon}} + \beta\sum_j \text{KL}(\rho\,\|\,\hat{\rho}_j), \qquad \text{KL}(\rho\,\|\,\hat{\rho}) = \rho\log\frac{\rho}{\hat{\rho}} + (1-\rho)\log\frac{1-\rho}{1-\hat{\rho}}
+$$
+
+The KL divergence is 0 when $\hat{\rho}_j = \rho$ and grows quickly as they move apart. Compared with L1, it penalizes units that are active too often more strongly.
+
+Sparse autoencoders have recently become an important tool in **interpretability research**: researchers train very wide sparse autoencoders on the internal activations of large language models, and find that many of the learned units correspond to understandable concepts.
+
+```python
+class SparseAE(nn.Module):
+    def __init__(self, n_in=784, n_code=1024):                 # overcomplete: more code units than inputs
+        super().__init__()
+        self.enc = nn.Linear(n_in, n_code)
+        self.dec = nn.Linear(n_code, n_in)
+
+    def forward(self, x):
+        z = torch.relu(self.enc(x))
+        return torch.sigmoid(self.dec(z)), z
+
+sae = SparseAE()
+opt = torch.optim.Adam(sae.parameters(), lr=1e-3)
+for step in range(200):
+    recon, z = sae(clean)
+    loss = nn.functional.binary_cross_entropy(recon, clean) + 1e-3 * z.abs().sum(dim=1).mean()   # L1 sparsity
+    opt.zero_grad(); loss.backward(); opt.step()
+print("fraction of active code units:", round((z > 0).float().mean().item(), 3))
+```
+
+#### Example 2: KL penalty values
+
+The target sparsity is $\rho = 0.1$. Compute KL($\rho\,\|\,\hat\rho$) for a unit with average activation $\hat{\rho} = 0.1$ and for one with $\hat{\rho} = 0.5$. ($\ln 0.2 \approx -1.609$, $\ln 1.8 \approx 0.588$.)
+
+**Solution**
+
+- $\hat\rho = 0.1$: both log terms are $\ln 1 = 0$, so KL = **0** (no penalty).
+- $\hat\rho = 0.5$: $0.1\ln(0.1/0.5) + 0.9\ln(0.9/0.5) = 0.1 \times (-1.609) + 0.9 \times 0.588 = -0.161 + 0.529 = $ **0.368**.
+
+The unit that's active half the time is penalized; the training pushes it to fire less often.
+
+### 1.3.3 Anomaly Detection with Autoencoders
+
+An autoencoder trained only on **normal** data learns to reconstruct normal data **well**. When it sees something unusual, something unlike anything in training, it reconstructs it **badly**. So the **reconstruction error** is a natural **anomaly score**.
+
+The recipe:
+
+1. train an autoencoder on normal examples only (e.g. sensor readings from a healthy machine, legitimate transactions, images of non-defective products);
+2. compute the reconstruction error on a **validation set of normal data** and choose a **threshold**, e.g. the 99th percentile of those errors;
+3. at run time, flag any input whose error exceeds the threshold.
+
+```python
+@torch.no_grad()
+def reconstruction_errors(model, X):
+    recon = model(X)
+    return ((recon - X) ** 2).mean(dim=1)
+
+normal_val = torch.rand(500, 784)
+threshold = reconstruction_errors(model, normal_val).quantile(0.99)
+new_batch = torch.rand(10, 784)
+flags = reconstruction_errors(model, new_batch) > threshold
+print(threshold.item(), flags.tolist())
+```
+
+Advantages: it needs **no labelled anomalies**, which are often rare and varied. Limitations:
+
+- a very powerful autoencoder may reconstruct anomalies well too, so keep it modest (bottleneck, sparsity, denoising);
+- the threshold trades **false alarms** against **missed anomalies**: evaluate it on a few known anomalies if you have them, with precision and recall;
+- for images, compare reconstructions at the **pixel** level to show **where** the anomaly is (useful for spotting defects on products).
+
+Related methods from the ML track (isolation forest, one-class SVM, Gaussian mixtures) are good baselines, especially for tabular data.
+
+#### Example 3: Set the threshold
+
+On 1,000 normal validation examples, reconstruction errors are mostly between 0.010 and 0.030; the 99th percentile is 0.042. A new transaction has an error of 0.115. Another has 0.028. What would the detector do?
+
+**Solution**
+
+With threshold 0.042: the first (0.115, almost 3× the threshold) is **flagged** as an anomaly; the second (0.028) is within the normal range and **not** flagged. By design, about 1% of normal examples would also exceed 0.042 (false alarms).
+
+> 💡 **Common mistake:** training an anomaly-detection autoencoder on data that already contains many anomalies. It then learns to reconstruct those too, and their errors become low. Clean the training set as much as possible, or use robust methods.
+
+> ✅ **Check yourself:** Why doesn't a denoising autoencoder need a bottleneck to avoid learning the identity function?
+>
+> *Answer:* Its input is corrupted but its target is the clean original. Copying the input would reproduce the noise and give a high loss, so the network must learn the underlying structure of clean data to succeed.
+
+> **Key takeaways**
+> - **Denoising autoencoders** reconstruct clean inputs from corrupted ones (Gaussian noise or dropout); they learn robust structure and inspired masked modelling and diffusion.
+> - **Sparse autoencoders** penalize code activations (L1 or KL towards a small target), so each unit captures a specific feature; now also used for interpreting LLMs.
+> - **Anomaly detection**: train on normal data, use **reconstruction error** as the score, set a threshold from normal validation data.
+> - Keep anomaly-detection autoencoders modest and evaluate thresholds with precision/recall.

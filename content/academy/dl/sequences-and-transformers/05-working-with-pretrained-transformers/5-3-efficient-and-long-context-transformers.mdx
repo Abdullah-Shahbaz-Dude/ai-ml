@@ -1,0 +1,144 @@
+---
+title: "5.3 Efficient & Long-Context Transformers"
+description: "Why attention gets expensive for long inputs, sparse and linear attention approximations, and the engineering tricks — FlashAttention and the KV cache — that make long-context models practical."
+order: 3
+---
+
+> **Book reference:** Beyond the book (Géron briefly surveys efficient transformers in Ch. 16). Written in our own words. See also Frontier tab, topic 2.3, for state space models.
+
+## Introduction
+
+Self-attention compares **every token with every other token** (topic 4.2). For a 512-token input that's about 260,000 comparisons per head per layer, which is fine. For a 100,000-token document (a book, a codebase, hours of transcripts), it's **10 billion**. Doubling the length **quadruples** the cost.
+
+Meanwhile, users want models to read entire reports, long conversations and large code repositories at once. This topic covers how researchers and engineers made **long contexts** feasible:
+
+- understanding the **cost** of attention;
+- **approximations** that compute only part of the attention (sparse, linear);
+- **exact but faster** implementations (FlashAttention) and the **KV cache** for fast generation.
+
+Think of a meeting where everyone must talk one-on-one with everyone else. With 10 people, that's 45 conversations. With 1,000 people, it's about 500,000. You either limit who talks to whom (sparse attention), summarize groups (linear attention), or make each conversation extremely efficient (FlashAttention).
+
+### 5.3.1 Cost of Attention
+
+For a sequence of $n$ tokens with model size $d$:
+
+- computing $QK^\top$ produces an $n \times n$ score matrix: **time** about $n^2 d$ per layer;
+- storing that matrix (for every head, in training) needs **memory** proportional to $n^2$;
+- the feed-forward layers cost about $n d^2$: **linear** in $n$.
+
+For short sequences, the feed-forward layers dominate. Once $n$ is larger than roughly $d$ (a few thousand tokens for typical models), **attention dominates**, and its quadratic growth becomes the bottleneck.
+
+#### Example 1: Quadratic growth
+
+A model's attention score matrix for one head takes 1 MB for a 512-token input. How much would it take for 4,096 tokens? For 32,768?
+
+**Solution**
+
+Memory grows with $n^2$:
+
+- $4{,}096 / 512 = 8$ → $8^2 = 64$ → **64 MB**;
+- $32{,}768 / 512 = 64$ → $64^2 = 4{,}096$ → **4 GB**, for **one** head in **one** layer.
+
+Multiplied by dozens of heads and layers, naive attention quickly becomes impossible, which is why the methods below matter.
+
+### 5.3.2 Sparse & Linear Attention
+
+**Sparse attention**: let each token attend to only a **subset** of the others.
+
+- **local (sliding-window) attention**: each token attends only to the $w$ tokens around it (e.g. $w = 4{,}096$). Cost $\propto n \times w$, linear in $n$. Stacking layers still lets information travel far (like a CNN's growing receptive field). Used in Longformer, and in some modern LLMs alternating with full-attention layers;
+- **global tokens**: a few special tokens (e.g. `[CLS]`) attend to and are attended by **everything**, carrying long-range information (Longformer, BigBird);
+- **random / block patterns**: BigBird combines local, global and random connections, which can be shown to approximate full attention well;
+- **dilated** patterns: attend to tokens at increasing distances (like WaveNet, topic 2.3).
+
+**Linear attention**: rewrite attention so the $n \times n$ matrix is never built. If the softmax similarity is replaced by a product of **feature maps**, $\phi(\mathbf{q})^\top\phi(\mathbf{k})$, then
+
+$$
+\text{output}_i = \frac{\phi(\mathbf{q}_i)^\top \sum_j \phi(\mathbf{k}_j)\mathbf{v}_j^\top}{\phi(\mathbf{q}_i)^\top \sum_j \phi(\mathbf{k}_j)}
+$$
+
+and the sums over $j$ can be computed **once** and reused for every query: cost **linear** in $n$. Examples: Linear Transformer, Performer (random features), and low-rank methods like Linformer (project keys and values to a fixed small length).
+
+Trade-offs: these approximations are faster for very long inputs, but often **lose some quality** compared with full attention, especially for tasks needing precise retrieval from far away. Ideas from linear attention evolved into recurrent-style models such as **state space models** and Mamba (Frontier tab, topic 2.3), and hybrids that mix them with attention layers.
+
+> 🎬 **Animation idea:** a 16 × 16 attention grid. "Full": every cell lit. "Sliding window": a diagonal band lit. "Window + global": the band plus a few fully lit rows and columns. "Random": scattered extra cells. A counter shows the number of lit cells for each pattern, growing linearly instead of quadratically as the grid is enlarged.
+
+#### Example 2: Sliding-window savings
+
+A sequence has 65,536 tokens. Compare the number of query–key pairs for full attention and for sliding-window attention with window 4,096.
+
+**Solution**
+
+- Full: $65{,}536^2 \approx 4.3 \times 10^9$ pairs.
+- Window: $65{,}536 \times 4{,}096 \approx 2.7 \times 10^8$ pairs.
+
+That's **16× fewer** (the ratio $65{,}536 / 4{,}096 = 16$), and the savings grow as the sequence gets longer.
+
+### 5.3.3 FlashAttention & KV Caching
+
+**FlashAttention** (Dao et al., 2022) computes **exact** standard attention, just much more efficiently. Its insight: on GPUs, the bottleneck isn't arithmetic but **moving data** between the large, slow GPU memory (HBM) and the small, fast on-chip memory (SRAM).
+
+Naive attention writes the whole $n \times n$ score matrix to slow memory, reads it back for the softmax, writes again, reads again to multiply by $V$. FlashAttention instead processes queries, keys and values in **tiles** that fit in fast memory, and computes the softmax **incrementally** (an "online softmax" that keeps a running maximum and sum). The full score matrix is **never stored**.
+
+Results:
+
+- **memory** for attention becomes **linear** in $n$ instead of quadratic;
+- **speed**: often 2–4× faster than standard implementations;
+- **identical outputs** (it's not an approximation).
+
+FlashAttention-2 and -3 improved parallelism and newer-GPU support. In PyTorch, `torch.nn.functional.scaled_dot_product_attention` automatically uses FlashAttention or a similar memory-efficient kernel when the hardware and inputs allow it.
+
+**The KV cache** speeds up **generation** with decoder models. When generating token $t + 1$, the model needs attention between the new token's query and the **keys and values of all previous tokens**. Those previous keys and values don't change (the causal mask means earlier tokens never look at later ones), so recomputing them for every new token is wasteful.
+
+The KV cache **stores** each layer's keys and values for all past tokens. Each new step:
+
+1. computes $\mathbf{q}$, $\mathbf{k}$, $\mathbf{v}$ only for the **new** token;
+2. appends the new $\mathbf{k}$, $\mathbf{v}$ to the cache;
+3. attends from the new $\mathbf{q}$ to all cached keys and values.
+
+Without the cache, generating $n$ tokens costs about $n^2$ token-computations through the whole network; with it, each new token needs one pass, so the cost drops to about $n$ (attention still reads all past keys, but no recomputation). `model.generate()` in Hugging Face uses it by default.
+
+The catch: the cache uses a lot of **memory**, growing with sequence length × layers × hidden size × batch size. Techniques to shrink it:
+
+- **multi-query attention (MQA)** and **grouped-query attention (GQA)**: several query heads share the same key/value heads, cutting the cache by 4–8× or more (used by Llama 2/3 and many others);
+- **quantizing** the cache to 8 or 4 bits;
+- **paged attention** (vLLM): manages cache memory in pages like an operating system, reducing waste when serving many users (Frontier tab, topic 3.2);
+- sliding-window attention, which only keeps the last $w$ tokens' keys and values.
+
+```python
+import torch
+import torch.nn.functional as F
+
+q = torch.randn(1, 8, 1024, 64)                       # (batch, heads, tokens, head_dim)
+k = torch.randn(1, 8, 1024, 64)
+v = torch.randn(1, 8, 1024, 64)
+out = F.scaled_dot_product_attention(q, k, v, is_causal=True)   # uses a fused, memory-efficient kernel when available
+print(out.shape)
+
+def kv_cache_bytes(layers, kv_heads, head_dim, seq_len, batch=1, bytes_per_value=2):
+    return 2 * layers * kv_heads * head_dim * seq_len * batch * bytes_per_value   # 2 = keys and values
+
+print(f"{kv_cache_bytes(32, 32, 128, 8192)/1e9:.1f} GB with 32 KV heads")    # full multi-head attention
+print(f"{kv_cache_bytes(32, 8, 128, 8192)/1e9:.1f} GB with 8 KV heads (GQA)")
+```
+
+#### Example 3: KV cache size
+
+A model has 32 layers, 32 key/value heads of size 128, uses 16-bit values, and serves one user with an 8,192-token context. How big is the KV cache? How big with grouped-query attention using 8 key/value heads?
+
+**Solution**
+
+Per token: $2 \text{ (K and V)} \times 32 \text{ layers} \times 32 \times 128 \times 2 \text{ bytes} = 524{,}288$ bytes ≈ 0.5 MB.
+
+For 8,192 tokens: $524{,}288 \times 8{,}192 \approx 4.3 \times 10^9$ bytes ≈ **4.3 GB**. With 8 KV heads: **4× smaller**, about **1.07 GB**. That's why GQA is standard in modern LLMs.
+
+> 💡 **Common mistake:** assuming a model with a "128K-token context window" uses information equally well from everywhere in it. Many long-context models are weaker at retrieving facts from the **middle** of very long inputs ("lost in the middle"). Test on your real documents, and consider retrieval (RAG track) instead of stuffing everything into the context.
+
+> ✅ **Check yourself:** Is FlashAttention an approximation of attention? What does it actually save?
+>
+> *Answer:* No, it computes exactly the same result as standard attention. It saves memory traffic and memory use by processing attention in tiles in fast on-chip memory and never storing the full $n \times n$ score matrix, which makes it faster and lets memory grow only linearly with length.
+
+> **Key takeaways**
+> - Attention costs time and memory proportional to $n^2$; it dominates for long sequences.
+> - **Sparse attention** (sliding window, global tokens, BigBird) and **linear attention** (feature maps, Performer, Linformer) reduce cost, sometimes with some quality loss.
+> - **FlashAttention** computes exact attention with tiling and online softmax: linear memory and 2–4× speed; PyTorch's `scaled_dot_product_attention` uses such kernels.
+> - The **KV cache** avoids recomputing past keys/values during generation; **GQA/MQA**, quantization and paged attention shrink its memory.

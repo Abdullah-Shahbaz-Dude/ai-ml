@@ -1,0 +1,171 @@
+---
+title: "4.3 Evaluating Generative Models"
+description: "How to tell whether a generative model is any good: FID and Inception Score for images, perplexity for language models, and why human evaluation and safety testing remain essential."
+order: 3
+---
+
+> **Book reference:** Beyond the book (Géron discusses judging generated samples informally in Ch. 17). Written in our own words.
+
+## Introduction
+
+Evaluating a classifier is easy: compare its predictions with the true labels. Evaluating a **generative** model is much harder. There's no single "right answer" for "draw a cat" or "write a poem about rain". We want samples that are:
+
+- **high quality**: realistic, sharp, fluent, coherent;
+- **diverse**: covering the full variety of the data, not the same few outputs (topic 2.2);
+- **faithful** to the condition: matching the prompt or class;
+- **novel**: not just copies of training examples;
+- **safe**: not harmful, biased or deceptive.
+
+No single number captures all of this. Think of judging a cooking competition: you taste each dish (quality), check that the chef can cook different cuisines (diversity), that they made what was ordered (faithfulness), and that they didn't just buy it from a shop (novelty). Practitioners combine **automatic metrics** with **human judgement**.
+
+### 4.3.1 FID & Inception Score
+
+For images, the most widely used metrics compare generated and real images in the feature space of a pretrained classifier (the **Inception-v3** network, Computer Vision tab topic 2.2).
+
+**Inception Score (IS)** (Salimans et al., 2016) asks two things of the classifier's predictions on generated images:
+
+- each image should be **confidently** classified (one class gets high probability), suggesting it shows a clear, recognizable object;
+- across all images, the predicted classes should be **spread out**, suggesting variety.
+
+Higher is better. Limitations: it never looks at **real** data, it only makes sense for ImageNet-like content, and it can be fooled.
+
+**Fréchet Inception Distance (FID)** (Heusel et al., 2017) is the standard:
+
+1. pass many real images and many generated images (e.g. 50,000 each) through Inception-v3 and take a 2,048-dimensional feature vector for each;
+2. fit a **Gaussian** to each set of features: means $\boldsymbol\mu_r$, $\boldsymbol\mu_g$ and covariances $\Sigma_r$, $\Sigma_g$;
+3. compute the **Fréchet distance** between the two Gaussians:
+
+$$
+\text{FID} = \|\boldsymbol\mu_r - \boldsymbol\mu_g\|^2 + \text{Tr}\!\left(\Sigma_r + \Sigma_g - 2\,(\Sigma_r\Sigma_g)^{1/2}\right)
+$$
+
+The first term measures whether the **average** generated image looks like the average real one; the second measures whether the **spread and correlations** of features match (which captures diversity).
+
+**Lower is better**; 0 means identical feature statistics. FID catches both poor quality and mode collapse.
+
+Cautions:
+
+- FID depends on the **number of samples**, the **image resolution and preprocessing**, and the implementation; only compare numbers computed the same way;
+- it reflects the biases of ImageNet features, and doesn't measure **prompt faithfulness**.
+
+Related metrics:
+
+- **precision and recall for generative models**: precision ≈ "what fraction of samples look like real data" (quality); recall ≈ "what fraction of the real data's variety is covered" (diversity);
+- **CLIP score**: cosine similarity between a generated image and its prompt in CLIP space (Computer Vision tab, topic 4.3), measuring text–image alignment;
+- **FID with other feature extractors** (e.g. DINOv2 features), which can correlate better with human judgement.
+
+```python
+import torch
+
+def fid_from_features(real_feats, gen_feats):
+    mu_r, mu_g = real_feats.mean(0), gen_feats.mean(0)
+    cov_r, cov_g = torch.cov(real_feats.T), torch.cov(gen_feats.T)
+    eigvals = torch.linalg.eigvals(cov_r @ cov_g)                      # trace of the matrix square root
+    covmean_trace = eigvals.sqrt().real.sum()
+    return ((mu_r - mu_g) ** 2).sum() + torch.trace(cov_r) + torch.trace(cov_g) - 2 * covmean_trace
+
+torch.manual_seed(0)
+real = torch.randn(2000, 16)
+good = torch.randn(2000, 16) + 0.05                      # nearly the same distribution
+collapsed = torch.randn(2000, 16) * 0.3                  # too little variety (mode-collapse-like)
+print(f"good: {fid_from_features(real, good):.2f}   collapsed: {fid_from_features(real, collapsed):.2f}")
+```
+
+(In practice, use a library such as `torchmetrics` or `clean-fid`, which handle the Inception features and preprocessing consistently.)
+
+> 🎬 **Animation idea:** two clouds of points in feature space: blue (real images) and orange (generated). A healthy model's orange cloud overlaps the blue one, and the FID meter reads low. A collapsed model's orange cloud shrinks into a tight clump inside the blue one; the FID meter jumps up even though each orange point looks "realistic".
+
+#### Example 1: FID in one dimension
+
+Suppose features were 1-D. Real features have mean 0 and variance 1. Model A's have mean 0.5 and variance 1. Model B's have mean 0 and variance 0.25. Compute the FID of each. (In 1-D, $\text{FID} = (\mu_r - \mu_g)^2 + \sigma_r^2 + \sigma_g^2 - 2\sigma_r\sigma_g$.)
+
+**Solution**
+
+- A: $(0 - 0.5)^2 + 1 + 1 - 2(1)(1) = 0.25 + 0 = $ **0.25**.
+- B: $0 + 1 + 0.25 - 2(1)(0.5) = 1.25 - 1 = $ **0.25**.
+
+Both get the same FID for different reasons: A is shifted (quality issue), B is too narrow (diversity issue). Precision/recall metrics would distinguish them.
+
+### 4.3.2 Perplexity
+
+For language models, the standard intrinsic metric is **perplexity**: how "surprised" the model is, on average, by real held-out text.
+
+If a model assigns probability $p(x_i \mid x_{<i})$ to each actual next token in a test text of $N$ tokens, the average cross-entropy (in natural log) is
+
+$$
+H = -\frac{1}{N}\sum_{i=1}^{N} \ln p(x_i \mid x_{<i})
+$$
+
+and the perplexity is
+
+$$
+\text{PPL} = e^{H}
+$$
+
+Intuition: a perplexity of 20 means the model is, on average, as uncertain as if it were choosing uniformly among **20** equally likely tokens at each step. **Lower is better.**
+
+Cautions:
+
+- perplexity depends on the **tokenizer** (models with different vocabularies aren't directly comparable) and on the **test data**;
+- low perplexity means the model predicts text well, which correlates with fluency, but doesn't guarantee that its generated answers are **helpful, correct or safe**;
+- for chat models, perplexity is mostly used during pretraining; downstream **benchmarks** (question answering, coding tests, reasoning tasks) and human preference evaluations matter more.
+
+For specific generation tasks, reference-based metrics compare outputs with human-written references: **BLEU** and **chrF** (translation), **ROUGE** (summarization), **CIDEr** (captioning), and learned metrics like **BERTScore** and **COMET**. For code, **pass@k** measures how often at least one of $k$ generated programs passes the unit tests.
+
+#### Example 2: Compute perplexity
+
+A model predicts a 4-token test sentence, assigning probabilities 0.5, 0.25, 0.5 and 0.125 to the actual tokens. What's its perplexity? ($\ln 2 \approx 0.693$.)
+
+**Solution**
+
+Each probability is a power of 1/2: $\ln 0.5 = -0.693$, $\ln 0.25 = -1.386$, $\ln 0.125 = -2.079$.
+
+$H = \frac{0.693 + 1.386 + 0.693 + 2.079}{4} = \frac{4.851}{4} \approx 1.213$.
+
+$\text{PPL} = e^{1.213} \approx$ **3.36**. (Equivalently, the geometric mean of $1/p$: $(2 \times 4 \times 2 \times 8)^{1/4} = 128^{1/4} \approx 3.36$.)
+
+### 4.3.3 Human Evaluation & Safety
+
+Automatic metrics are proxies. **Human evaluation** remains the gold standard for generative models:
+
+- **rating** studies: people score samples for quality, faithfulness to the prompt, coherence (e.g. 1–5 scales);
+- **pairwise preference** tests: show outputs from two models side by side and ask which is better. Aggregated over many comparisons, this gives **win rates** or **Elo-style rankings** (as in public "arena" leaderboards for chat models);
+- **expert review** for specialized domains (medical images, legal text, code);
+- **LLM-as-a-judge**: using a strong language model to rate outputs. It's cheap and scalable, but can be biased (towards longer answers, its own style, or the first option shown), so check it against human ratings.
+
+Good practice: clear instructions, several raters per item, randomizing order and hiding which model produced which output, and measuring **inter-rater agreement**.
+
+**Safety and responsibility** are also part of evaluation:
+
+- **harmful content**: test whether the model produces dangerous instructions, harassment or sexual content when asked or tricked (**red-teaming**: deliberately trying to make the model fail);
+- **bias and fairness**: e.g. does "a photo of a CEO" always produce one gender or ethnicity? Measure the distribution of outputs across groups;
+- **memorization and privacy**: check whether the model reproduces training examples (copyrighted images, personal data) verbatim;
+- **factuality / hallucination** for text and multimodal models;
+- **misuse potential**: deepfakes and voice cloning; mitigations include consent requirements, filters, **watermarking** and content **provenance** labels.
+
+| What to measure | Images | Text |
+|---|---|---|
+| quality + diversity | FID, precision/recall | perplexity (intrinsic), human ratings |
+| faithfulness to input | CLIP score, human ratings | task metrics (ROUGE, BLEU, pass@k), human ratings |
+| preference | human pairwise tests | human pairwise tests, arena rankings, LLM-as-a-judge |
+| safety | red-teaming, bias audits, memorization checks | red-teaming, toxicity and bias tests, factuality checks |
+
+#### Example 3: Interpret the evidence
+
+Model X has a better FID than model Y on a face dataset (5.1 vs 7.8). In a blind human study, raters prefer Y's faces 62% of the time. A bias audit shows X produces mostly light-skinned faces even though the dataset is diverse. Which model would you consider better, and what would you report?
+
+**Solution**
+
+The metrics disagree, which is common. Human preference favours **Y**, and X has a **diversity/bias problem** that the overall FID number hid. Report all three results honestly: FID, the human preference study (with sample sizes and agreement), and the bias audit. Most teams would lean towards Y, or fix X's bias before considering it.
+
+> 💡 **Common mistake:** comparing FID numbers from different papers or tools as if they were on the same scale. FID changes with the number of samples, image resizing, the exact Inception weights and the implementation. Recompute baselines with the same pipeline before comparing.
+
+> ✅ **Check yourself:** What does a perplexity of 10 mean intuitively?
+>
+> *Answer:* On average, the model is as uncertain about the next token as if it were choosing uniformly among 10 equally likely options. Lower perplexity means the model predicts the real text better.
+
+> **Key takeaways**
+> - Generative models must be judged on **quality, diversity, faithfulness, novelty and safety**: no single metric covers them all.
+> - Images: **FID** (lower is better; compares Inception feature statistics), **Inception Score**, precision/recall, **CLIP score** for prompt alignment.
+> - Text: **perplexity** $= e^{\text{average cross-entropy}}$ (lower is better, tokenizer-dependent), task metrics (BLEU, ROUGE, pass@k).
+> - **Human evaluation** (ratings, blind pairwise preferences) is the gold standard; add **red-teaming**, bias audits, memorization and factuality checks.

@@ -81,7 +81,7 @@ Things to know:
 
 - **model and data must be on the same device**, or you get an error ("Expected all tensors to be on the same device");
 - move data **batch by batch** inside the loop, not the whole dataset at once (it may not fit);
-- **GPU memory** is limited: if you get "CUDA out of memory", reduce the batch size, use mixed precision (Training tab, topic 5.2), or a smaller model;
+- **GPU memory** is limited: if you get "CUDA out of memory", reduce the batch size, use mixed precision (Training tab, topic 6.2), or a smaller model;
 - when loading a GPU-saved file on a CPU machine, use `torch.load(path, map_location="cpu")`.
 
 #### Example 2: Fix the error
@@ -111,7 +111,7 @@ set_seed(42)
 Also record:
 
 - library versions (`torch.__version__`), hardware;
-- hyperparameters and data version (experiment tracking — Training tab, topic 5.5).
+- hyperparameters and data version (experiment tracking — Training tab, topic 6.4).
 
 Even with seeds, results on GPUs can differ slightly between runs because some GPU operations are non-deterministic (`torch.use_deterministic_algorithms(True)` forces determinism at some speed cost). The practical goal: **results that match closely**, and important comparisons checked over **several seeds**.
 

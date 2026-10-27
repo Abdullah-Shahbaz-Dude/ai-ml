@@ -1,0 +1,134 @@
+---
+title: "3.4 Object Tracking"
+description: "Following objects through video: the tracking-by-detection approach, predicting motion with a Kalman filter, matching detections to tracks, and the SORT and DeepSORT algorithms."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Object Tracking"). Written in our own words.
+
+## Introduction
+
+A detector looks at **one image** at a time. In a video, you usually want more: not just "there are 5 people in this frame", but "**this** is the same person who entered 10 seconds ago, and here's the path they walked". That's **multi-object tracking**: giving each object a consistent **ID** across frames.
+
+Tracking is behind counting cars on a road, analysing players in sports broadcasts, following cells in microscopy videos, and helping self-driving cars predict where pedestrians are going.
+
+Think of watching a busy train platform. You don't re-identify every person from scratch each second. You remember roughly where each person was and how they were moving, so you expect them to be **near** that spot a moment later. You also remember **what they look like** (red coat, blue backpack), which helps when two people cross paths. Tracking algorithms use exactly those two clues: **motion** and **appearance**.
+
+### 3.4.1 Detection + Tracking
+
+The most common approach is **tracking-by-detection**:
+
+1. run an **object detector** (topic 3.2) on every frame, giving boxes with classes and scores;
+2. keep a list of **tracks**: objects being followed, each with an ID and a history of boxes;
+3. for each new frame, **predict** where each existing track should be now;
+4. **match** (associate) the new detections to the predicted tracks;
+5. **update** matched tracks with their new boxes; **start** new tracks for unmatched detections; **delete** tracks that haven't been matched for a while.
+
+The quality of tracking depends heavily on the quality of the detector: missed detections and false alarms cause broken tracks or ghost objects.
+
+**Predicting motion with a Kalman filter.** A **Kalman filter** is a classic algorithm for estimating a moving object's state from noisy measurements. For tracking, the state is typically the box's centre, size and their **velocities**. Each frame it:
+
+- **predicts** the new position using the current velocity ("it was at x = 100 moving +5 per frame, so it should be near x = 105");
+- **corrects** that prediction using the matched detection, weighing how much to trust the prediction versus the measurement.
+
+This smooths out jittery detections and lets a track **coast** through a few frames where the detector misses the object (for instance, when it's briefly hidden).
+
+**Matching detections to tracks.** Each frame, we build a **cost matrix** between every track (its predicted box) and every new detection, for example with cost = $1 - \text{IoU}$. Then the **Hungarian algorithm** finds the assignment with the lowest total cost, so each detection goes to at most one track and vice versa. Pairs with too little overlap (e.g. IoU < 0.3) are rejected.
+
+> 🎬 **Animation idea:** three people walking across frames. Each has a coloured box and ID. A faint "predicted" box moves ahead of each person using their velocity; new detections appear as white boxes and snap to the nearest predicted box. When one person walks behind a pillar, their predicted box keeps moving for a few frames and re-locks when they reappear.
+
+#### Example 1: Predict the next box
+
+A track's box centre was at (100, 50) two frames ago and (110, 54) in the last frame. Using a constant-velocity assumption, where do you predict the centre in the next frame?
+
+**Solution**
+
+Velocity per frame: $(110 - 100, 54 - 50) = (10, 4)$. Prediction: $(110 + 10, 54 + 4) = $ **(120, 58)**. A Kalman filter does this, while also tracking how uncertain the estimate is.
+
+#### Example 2: Build the assignment
+
+Two tracks have predicted boxes T1 and T2. Two detections D1 and D2 arrive. IoUs: T1–D1 = 0.8, T1–D2 = 0.1, T2–D1 = 0.2, T2–D2 = 0.7. Using cost = 1 − IoU, what's the best assignment?
+
+**Solution**
+
+Costs: T1–D1 = 0.2, T1–D2 = 0.9, T2–D1 = 0.8, T2–D2 = 0.3.
+
+- Assignment A: T1–D1 + T2–D2 = 0.2 + 0.3 = **0.5**.
+- Assignment B: T1–D2 + T2–D1 = 0.9 + 0.8 = 1.7.
+
+The best is **T1 ↔ D1, T2 ↔ D2**.
+
+### 3.4.2 SORT / DeepSORT
+
+**SORT** ("Simple Online and Realtime Tracking", Bewley et al., 2016) is exactly the recipe above:
+
+- a good detector on each frame;
+- a **Kalman filter** per track, with constant-velocity motion;
+- **IoU-based** matching with the Hungarian algorithm;
+- simple rules for creating and deleting tracks.
+
+It's very fast and surprisingly effective. Its weakness is **ID switches**: when two objects cross or one is hidden for a while, IoU alone can't tell who is who, and IDs get swapped.
+
+**DeepSORT** (Wojke et al., 2017) adds an **appearance** clue. A small CNN (trained for **re-identification**, i.e. recognizing the same person across images) turns each detection's image crop into an **embedding vector**. Detections of the same person look alike, so their embeddings are close. The matching cost combines:
+
+- **motion**: how far the detection is from the Kalman prediction;
+- **appearance**: the distance between the detection's embedding and the embeddings stored for each track.
+
+This keeps IDs much more stable through crossings and occlusions.
+
+Later trackers improved on these ideas:
+
+- **ByteTrack**: also matches **low-confidence** detections in a second round instead of throwing them away, recovering objects that are partly hidden;
+- **BoT-SORT**, **OC-SORT**, **StrongSORT**: better motion models, camera-motion compensation and appearance features;
+- **end-to-end** trackers (e.g. transformer-based) that detect and track jointly.
+
+Many detection libraries (e.g. Ultralytics YOLO) include ready-made trackers like ByteTrack and BoT-SORT.
+
+```python
+import numpy as np
+import torch
+from scipy.optimize import linear_sum_assignment
+from torchvision.ops import box_iou
+
+def associate(track_boxes, det_boxes, iou_min=0.3):
+    if len(track_boxes) == 0 or len(det_boxes) == 0:
+        return [], list(range(len(track_boxes))), list(range(len(det_boxes)))
+    iou = box_iou(torch.tensor(track_boxes, dtype=torch.float32), torch.tensor(det_boxes, dtype=torch.float32)).numpy()
+    rows, cols = linear_sum_assignment(1 - iou)            # Hungarian algorithm on cost = 1 - IoU
+    matches = [(r, c) for r, c in zip(rows, cols) if iou[r, c] >= iou_min]
+    matched_t = {r for r, _ in matches}
+    matched_d = {c for _, c in matches}
+    unmatched_t = [i for i in range(len(track_boxes)) if i not in matched_t]
+    unmatched_d = [j for j in range(len(det_boxes)) if j not in matched_d]
+    return matches, unmatched_t, unmatched_d
+
+tracks = [[100, 100, 150, 200], [300, 120, 350, 220]]
+dets = [[305, 125, 355, 225], [104, 102, 154, 203], [500, 50, 540, 120]]
+print(associate(tracks, dets))     # matches (0,1) and (1,0); detection 2 starts a new track
+```
+
+**Evaluating trackers.** Common metrics:
+
+- **MOTA** (multiple object tracking accuracy): combines missed objects, false positives and ID switches;
+- **IDF1**: how well IDs are preserved over time;
+- **HOTA**: a newer metric balancing detection and association quality.
+
+#### Example 3: Which tracker?
+
+(a) Counting cars passing a toll gate from a fixed camera, where cars rarely overlap. (b) Tracking football players who constantly cross paths and wear similar kits. Would SORT be enough in each case?
+
+**Solution**
+
+(a) **SORT** is probably enough: motion is smooth and overlaps are rare, so IoU matching works well and it's very fast. (b) **No**: frequent crossings cause ID switches with IoU alone. Use **DeepSORT** or a modern tracker with appearance features (and possibly jersey-number recognition), plus a strong detector.
+
+> 💡 **Common mistake:** blaming the tracker for problems caused by the detector. If people are missed in many frames, or detected boxes jitter badly, any tracker will struggle. Improve detection quality (and its confidence threshold) first.
+
+> ✅ **Check yourself:** What does DeepSORT add to SORT, and why?
+>
+> *Answer:* An appearance embedding for each detection, produced by a re-identification CNN. Combining appearance with motion makes matching much more reliable when objects cross, overlap or are briefly hidden, so IDs switch less often.
+
+> **Key takeaways**
+> - **Tracking-by-detection**: detect objects in each frame, predict each track's position, match detections to tracks, update, create and delete tracks.
+> - A **Kalman filter** predicts motion and smooths noisy boxes; the **Hungarian algorithm** finds the best detection-to-track assignment (e.g. with cost $1 - \text{IoU}$).
+> - **SORT** = Kalman + IoU matching (fast); **DeepSORT** adds **appearance embeddings** to reduce ID switches; ByteTrack and others refine these ideas.
+> - Evaluate with MOTA, IDF1 or HOTA; tracking quality depends heavily on detection quality.

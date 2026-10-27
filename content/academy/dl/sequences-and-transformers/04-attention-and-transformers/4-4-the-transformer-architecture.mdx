@@ -1,0 +1,136 @@
+---
+title: "4.4 The Transformer Architecture"
+description: "Putting it all together: the encoder block, the decoder block with masked self-attention and cross-attention, and the residual connections, layer normalization and feed-forward layers that make transformers train well."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Attention Is All You Need: The Original Transformer Architecture"). Written in our own words.
+
+## Introduction
+
+In 2017, a Google team published a paper with a bold title: "**Attention Is All You Need**" (Vaswani et al.). They threw away recurrence and convolutions entirely and built a translation model from just **attention**, **feed-forward layers**, **residual connections** and **normalization**. It trained much faster than RNN models (because everything runs in parallel) and translated better.
+
+That architecture, the **transformer**, became the foundation of modern AI: BERT, GPT, T5, vision transformers, speech models, protein-structure models and multimodal assistants are all built from its blocks.
+
+Think of a transformer as a factory with identical workstations in a row. At each station (a **block**), every token first **talks to the other tokens** (attention) to gather context, then **thinks on its own** (a feed-forward network) to process what it gathered. Each station adds its improvements on top of the previous version (residual connections), and a quality check keeps the numbers in a steady range (layer normalization). After a dozen stations, each token's vector deeply reflects its meaning in context.
+
+### 4.4.1 Encoder Blocks
+
+The **encoder** turns the input sequence into context-aware representations. Its input is the token embeddings plus positional encodings (topic 4.3). Then come $N$ identical **encoder blocks** (6 in the original model; 12 in BERT-base). Each block has two sub-layers:
+
+1. **multi-head self-attention** (topic 4.2): every token attends to every token in the input (no causal mask; padding mask only);
+2. a **position-wise feed-forward network (FFN)**: the same small MLP applied to each token separately:
+$$
+\text{FFN}(\mathbf{x}) = W_2\,\text{activation}(W_1\mathbf{x} + \mathbf{b}_1) + \mathbf{b}_2
+$$
+   The hidden layer is usually **4×** wider than the model ($d_{\text{model}} = 512$ → 2,048), with ReLU (original) or GELU (BERT, GPT).
+
+Each sub-layer is wrapped in a **residual connection** and **layer normalization** (4.4.3).
+
+Why both sub-layers? Attention **mixes information between tokens** but is essentially a weighted average (fairly "linear"). The FFN processes each token's gathered information **non-linearly**, and holds a large share of the model's parameters (and, research suggests, much of its stored "knowledge").
+
+The output of the encoder is one vector per input token, the same shape as the input: $(n, d_{\text{model}})$.
+
+### 4.4.2 Decoder Blocks
+
+The **decoder** generates the output sequence, one token at a time (as in topic 3.4). Each **decoder block** has **three** sub-layers:
+
+1. **masked multi-head self-attention**: each output token attends to the output tokens **before** it (causal mask, topic 4.2), so it can't peek at future words;
+2. **cross-attention** (encoder–decoder attention): queries come from the decoder; **keys and values come from the encoder's outputs**. This is exactly the attention of topic 4.1: each output position looks at the relevant input words;
+3. a **feed-forward network**, as in the encoder.
+
+On top of the last decoder block, a **linear layer + softmax** produces a probability distribution over the target vocabulary for the next token. (Often its weights are **tied** to the output embedding matrix to save parameters.)
+
+Training uses **teacher forcing** (topic 3.4): the whole target sentence, shifted right, goes into the decoder at once, and the causal mask ensures each position predicts the next token using only earlier ones. All positions train **in parallel**. At inference, the decoder generates one token at a time, feeding each back in (Generative tab, topic 4.1).
+
+> 🎬 **Animation idea:** the classic two-tower diagram builds itself: on the left, an encoder tower of N blocks (attention + feed-forward); on the right, a decoder tower of N blocks (masked attention, cross-attention, feed-forward). Arrows from the top of the encoder fan into every decoder block's cross-attention. A sentence in English enters the left; the French translation emerges word by word from the right.
+
+#### Example 1: Which attention is which?
+
+In a transformer translating English to French, identify the queries, keys and values for (a) encoder self-attention, (b) decoder masked self-attention, (c) cross-attention.
+
+**Solution**
+
+- (a) Queries, keys and values all come from the **English** tokens (the encoder's previous layer).
+- (b) All three come from the **French** tokens generated so far, with a causal mask.
+- (c) **Queries** from the French side (decoder); **keys and values** from the English side (encoder outputs).
+
+### 4.4.3 Residuals, LayerNorm & Feed-Forward
+
+Two ingredients make deep transformer stacks trainable (Training tab, Chapter 01):
+
+**Residual connections.** Each sub-layer's output is **added** to its input: $\mathbf{x} + \text{Sublayer}(\mathbf{x})$. Tokens keep a running "residual stream" that each sub-layer reads from and writes small updates into. Gradients flow straight back through the additions, so stacks of 24, 48 or 100+ blocks train well.
+
+**Layer normalization** (Training tab, topic 1.4) keeps the scale of each token's vector stable. Two placements:
+
+- **post-norm** (original): $\text{LayerNorm}(\mathbf{x} + \text{Sublayer}(\mathbf{x}))$;
+- **pre-norm** (most modern models): $\mathbf{x} + \text{Sublayer}(\text{LayerNorm}(\mathbf{x}))$, plus a final LayerNorm at the end of the stack. Pre-norm is more stable for deep models and usually needs less learning-rate warm-up.
+
+Other common modern tweaks: **RMSNorm** instead of LayerNorm, **SwiGLU** feed-forward layers (a gated variant of the FFN), **RoPE** positions (topic 4.3), and removing biases.
+
+Here's a compact pre-norm encoder block, followed by PyTorch's built-in version:
+
+```python
+import torch
+from torch import nn
+
+class EncoderBlock(nn.Module):
+    def __init__(self, d_model=512, n_heads=8, d_ff=2048, dropout=0.1):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(d_model)
+        self.attn = nn.MultiheadAttention(d_model, n_heads, dropout=dropout, batch_first=True)
+        self.ln2 = nn.LayerNorm(d_model)
+        self.ffn = nn.Sequential(nn.Linear(d_model, d_ff), nn.GELU(), nn.Dropout(dropout), nn.Linear(d_ff, d_model))
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, x, pad_mask=None):
+        h = self.ln1(x)
+        attn_out, _ = self.attn(h, h, h, key_padding_mask=pad_mask)    # pad_mask: True where padding
+        x = x + self.drop(attn_out)                                     # residual 1
+        x = x + self.drop(self.ffn(self.ln2(x)))                        # residual 2
+        return x
+
+block = EncoderBlock()
+x = torch.randn(2, 10, 512)
+print(block(x).shape)                                                   # torch.Size([2, 10, 512])
+
+built_in = nn.Transformer(d_model=512, nhead=8, num_encoder_layers=6, num_decoder_layers=6,
+                          dim_feedforward=2048, batch_first=True, norm_first=True)
+src, tgt = torch.randn(2, 12, 512), torch.randn(2, 9, 512)              # embedded source and shifted target
+causal = nn.Transformer.generate_square_subsequent_mask(9)
+print(built_in(src, tgt, tgt_mask=causal).shape)                        # torch.Size([2, 9, 512])
+print(f"{sum(p.numel() for p in built_in.parameters())/1e6:.1f}M parameters (without embeddings)")
+```
+
+The original "base" transformer: $d_{\text{model}} = 512$, 8 heads, FFN size 2,048, 6 encoder + 6 decoder blocks, about 65 million parameters including embeddings. It was trained with Adam, a **warm-up then decay** learning-rate schedule (Training tab, topic 2.3), dropout 0.1 and label smoothing 0.1.
+
+#### Example 2: Count an encoder block's parameters
+
+Count the weights (ignore biases and LayerNorm) of one encoder block with $d_{\text{model}} = 512$ and $d_{\text{ff}} = 2{,}048$.
+
+**Solution**
+
+- Attention: four $512 \times 512$ matrices ($W_Q, W_K, W_V, W_O$) = $4 \times 262{,}144 = 1{,}048{,}576$.
+- FFN: $512 \times 2{,}048 + 2{,}048 \times 512 = 2 \times 1{,}048{,}576 = 2{,}097{,}152$.
+
+Total ≈ **3.1 million** per block. The FFN holds **two thirds** of the block's weights.
+
+#### Example 3: Why pre-norm?
+
+A team trains a 48-block post-norm transformer and finds it diverges unless they use a very long warm-up and a small learning rate. What architectural change is commonly made to fix this?
+
+**Solution**
+
+Switch to **pre-norm**: apply LayerNorm **inside** each residual branch, before attention and the FFN, and add one final LayerNorm. The residual stream then passes through the whole stack without being re-normalized at every step, which keeps gradients well-behaved and makes deep models train stably with less warm-up.
+
+> 💡 **Common mistake:** in PyTorch's `nn.MultiheadAttention`, the `key_padding_mask` uses **True for positions to ignore** (padding), the opposite of some other libraries where 1 means "keep". Getting it backwards makes the model attend **only** to padding.
+
+> ✅ **Check yourself:** What are the three sub-layers of a transformer decoder block, and what does each attend to?
+>
+> *Answer:* Masked self-attention (attends to earlier output tokens only), cross-attention (queries from the decoder, keys and values from the encoder's outputs), and a position-wise feed-forward network (no attention; processes each token separately).
+
+> **Key takeaways**
+> - A transformer stacks identical blocks: **encoder blocks** = self-attention + feed-forward; **decoder blocks** = masked self-attention + **cross-attention** + feed-forward.
+> - The **feed-forward network** (usually 4× wider) processes each token separately and holds most of each block's parameters.
+> - **Residual connections** create a residual stream; **LayerNorm** (now usually **pre-norm**, often RMSNorm) keeps it stable.
+> - Everything runs in parallel over positions; decoders use causal masks and teacher forcing in training, and generate token by token at inference.

@@ -1,0 +1,153 @@
+---
+title: "3.4 Encoder–Decoder & Beam Search"
+description: "Sequence-to-sequence models for translation: how an encoder summarizes the input and a decoder writes the output, training with teacher forcing, and decoding with greedy and beam search."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("An Encoder–Decoder Network for Neural Machine Translation", "Beam Search"). Written in our own words.
+
+## Introduction
+
+Some tasks turn one sequence into **another sequence** of a different length: translating "I love deep learning" into French ("J'adore l'apprentissage profond"), summarizing an article into a few sentences, converting speech into text, or turning a question into an answer. The output length isn't known in advance, and the word order can be completely different.
+
+The **encoder–decoder** (or **sequence-to-sequence**, seq2seq) architecture handles this with two networks:
+
+- an **encoder** reads the whole input and summarizes it;
+- a **decoder** writes the output **one token at a time**, using that summary and the tokens it has written so far.
+
+Think of a human interpreter at a conference. They listen to the speaker's whole sentence first (encoder), form an understanding of its meaning, and then speak the translation word by word in the other language (decoder), each word depending on what they've already said.
+
+### 3.4.1 Seq2Seq for Translation
+
+The classic RNN encoder–decoder (Sutskever, Vinyals and Le, 2014; Cho et al., 2014):
+
+1. **encoder**: an embedding layer and an LSTM/GRU read the source sentence. Its **final hidden state** is a fixed-size vector, the **context**, meant to summarize the whole sentence;
+2. **decoder**: another embedding layer and LSTM/GRU, whose hidden state is **initialized with the context**. At each step it receives the previous output token and predicts the **next** token (a softmax over the target vocabulary);
+3. generation starts with a special **start-of-sequence** token `<sos>` and stops when the decoder outputs **end-of-sequence** `<eos>` (or reaches a maximum length).
+
+```python
+import torch
+from torch import nn
+
+class Seq2Seq(nn.Module):
+    def __init__(self, src_vocab, tgt_vocab, emb=128, hidden=256):
+        super().__init__()
+        self.src_emb = nn.Embedding(src_vocab, emb)
+        self.tgt_emb = nn.Embedding(tgt_vocab, emb)
+        self.encoder = nn.GRU(emb, hidden, batch_first=True)
+        self.decoder = nn.GRU(emb, hidden, batch_first=True)
+        self.out = nn.Linear(hidden, tgt_vocab)
+
+    def encode(self, src):
+        _, h = self.encoder(self.src_emb(src))
+        return h                                           # context: (1, batch, hidden)
+
+    def forward(self, src, tgt_in):
+        h = self.encode(src)
+        dec_out, _ = self.decoder(self.tgt_emb(tgt_in), h)  # teacher forcing: feed the true previous tokens
+        return self.out(dec_out)                            # (batch, tgt_len, tgt_vocab)
+
+model = Seq2Seq(src_vocab=8_000, tgt_vocab=9_000)
+src = torch.randint(3, 8_000, (4, 12))                      # 4 English sentences of 12 tokens
+tgt = torch.randint(3, 9_000, (4, 15))                      # their French translations (starting with <sos>)
+logits = model(src, tgt[:, :-1])                            # inputs: all but the last token
+loss = nn.functional.cross_entropy(logits.reshape(-1, 9_000), tgt[:, 1:].reshape(-1))   # targets: shifted by one
+print(logits.shape, round(loss.item(), 2))
+```
+
+A useful trick from the original paper: **reversing the source sentence** helped, because the beginning of the source then ends up close to the beginning of the target.
+
+The big limitation: the whole input must be squeezed into **one fixed-size vector**. For long sentences, that **bottleneck** loses information, and translation quality drops sharply with sentence length. The solution, **attention**, is the subject of Chapter 04 (topic 4.1).
+
+> 🎬 **Animation idea:** English words enter an encoder chain one by one; its final state turns into a single glowing "context" ball. The ball passes to a decoder chain, which emits French words one by one, each output word looping back as the next input.
+
+### 3.4.2 Teacher Forcing
+
+During training, what should the decoder receive as its input at each step: the token **it** predicted at the previous step, or the **correct** previous token?
+
+**Teacher forcing** feeds the **correct** previous token from the target sentence (as in the code above, where the decoder input is the target shifted right by one position). Benefits:
+
+- training is **stable**: one early mistake doesn't derail the rest of the sentence;
+- it's **fast**: all decoder steps can be computed in one pass, since the inputs are known in advance.
+
+The downside is **exposure bias**: at inference time, there's no teacher, so the decoder receives **its own** predictions, possibly including mistakes it never saw during training. Errors can then compound.
+
+Remedies:
+
+- **scheduled sampling**: during training, sometimes feed the model's own prediction instead of the true token, increasing that probability over time;
+- in practice, teacher forcing with large data and good decoding (next) works well, and it's how transformers are trained too.
+
+#### Example 1: Shifted inputs and targets
+
+The target sentence is `<sos> je suis étudiant <eos>`. What are the decoder's inputs and targets with teacher forcing?
+
+**Solution**
+
+- Decoder inputs: `<sos>`, `je`, `suis`, `étudiant`.
+- Targets: `je`, `suis`, `étudiant`, `<eos>`.
+
+At each step, the input is the correct previous token and the target is the next one.
+
+### 3.4.3 Greedy vs Beam Search
+
+At inference time, the decoder outputs a probability distribution over the vocabulary at each step. How do we turn that into a sentence?
+
+**Greedy decoding**: at each step, pick the **single most likely** token, feed it back, repeat. Fast and simple, but **short-sighted**: the best word now might lead to a poor sentence overall, and the decoder can't go back.
+
+**Beam search** keeps the **$k$ most likely partial sentences** (the **beam width**, e.g. $k = 4$) at every step:
+
+1. start with `<sos>`;
+2. extend each of the $k$ candidates with every possible next token, scoring each extension by the **sum of log-probabilities** of its tokens;
+3. keep the top $k$ extensions overall;
+4. continue until candidates end with `<eos>`; return the best complete one.
+
+Since longer sentences accumulate more negative log-probabilities, beam search tends to prefer **short** outputs. A **length penalty** (dividing the score by a function of length) corrects this.
+
+Beam search usually gives noticeably better translations and summaries than greedy decoding. For **open-ended generation** (stories, chat), it tends to produce repetitive, bland text, so **sampling** methods with temperature, top-k or top-p are used instead (Generative tab, topic 4.1).
+
+```python
+import math
+
+def beam_search(step_probs, k=2):
+    beams = [([], 0.0)]                                        # (tokens, total log-probability)
+    for probs in step_probs:                                   # fixed toy distributions for each step
+        candidates = [(toks + [w], score + math.log(p)) for toks, score in beams for w, p in probs.items()]
+        beams = sorted(candidates, key=lambda c: c[1], reverse=True)[:k]
+    return beams
+
+toy = [{"the": 0.5, "a": 0.4, "an": 0.1},
+       {"cat": 0.3, "dog": 0.3, "big": 0.4}]
+for tokens, score in beam_search(toy, k=2):
+    print(tokens, round(math.exp(score), 3))
+```
+
+(This toy version ignores how each step's probabilities depend on the earlier tokens; a real decoder recomputes them for every candidate.)
+
+#### Example 2: Greedy vs beam
+
+At step 1, the decoder gives "the" 0.5 and "a" 0.4. If the first word is "the", the best second word has probability 0.3. If the first word is "a", the best second word has probability 0.9. Which two-word sentence does greedy decoding choose, and which does beam search with $k = 2$ choose?
+
+**Solution**
+
+- Greedy: picks "the" (0.5), then its best follower: $0.5 \times 0.3 = 0.15$.
+- Beam ($k = 2$): keeps both "the" and "a", then compares $0.5 \times 0.3 = 0.15$ with $0.4 \times 0.9 = 0.36$. It chooses the sentence starting with **"a"** (probability 0.36), more than twice as likely overall.
+
+#### Example 3: Evaluate a translation
+
+How is machine translation usually evaluated automatically?
+
+**Solution**
+
+With metrics that compare the output with one or more human reference translations. **BLEU** counts overlapping n-grams (with a brevity penalty); **chrF** works on character n-grams; learned metrics like **COMET** use a neural network trained on human judgements and correlate better with human quality ratings. Human evaluation remains the gold standard.
+
+> 💡 **Common mistake:** forgetting to shift the target sequence when training a decoder. If the decoder input and the target are the same sequence, the model just learns to copy its input, gets a near-zero training loss, and produces garbage at inference time.
+
+> ✅ **Check yourself:** What's the main weakness of the basic RNN encoder–decoder, and what fixed it?
+>
+> *Answer:* The whole input is compressed into a single fixed-size context vector, which becomes a bottleneck for long inputs. Attention fixed it by letting the decoder look back at all the encoder's outputs at every step.
+
+> **Key takeaways**
+> - An **encoder–decoder** reads the input into a context, then a decoder generates the output token by token from `<sos>` until `<eos>`.
+> - **Teacher forcing** trains the decoder on the true previous tokens (targets shifted by one); it's fast and stable but causes exposure bias.
+> - **Greedy** decoding picks the top token each step; **beam search** keeps the $k$ best partial outputs and usually translates better (with a length penalty).
+> - The fixed-size context is a **bottleneck** for long inputs, solved by attention (next chapter).

@@ -1,0 +1,144 @@
+---
+title: "1.4 Pooling Layers"
+description: "Shrinking feature maps by summarizing small regions: max and average pooling, global average pooling at the end of a CNN, and the small amount of invariance pooling provides."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Pooling Layers"). Written in our own words.
+
+## Introduction
+
+After a convolution, a feature map tells you where a pattern appears, pixel by pixel. Often you don't need that much detail: knowing that "there's a vertical edge somewhere in this 2 × 2 area" is enough. **Pooling layers** shrink feature maps by **summarizing** small regions with a single number.
+
+Think of describing a city map to someone. You don't list every house; you say "this neighbourhood has a park, that one has shops". Pooling does the same: each small neighbourhood of the feature map is summarized, so later layers work with a smaller, more general picture.
+
+Pooling has **no learnable weights**. It simply applies a fixed operation (take the maximum, or the average) to each window.
+
+### 1.4.1 Max & Average Pooling
+
+**Max pooling** slides a window (typically 2 × 2 with stride 2) over each feature map and keeps only the **largest value** in each window. A 2 × 2 window with stride 2 halves the height and width and keeps 1 value out of every 4 (dropping 75% of the values).
+
+$$
+\begin{pmatrix} 1 & 3 & 2 & 1 \\ 4 & 6 & 5 & 0 \\ 7 & 2 & 9 & 8 \\ 1 & 0 & 3 & 4 \end{pmatrix}
+\xrightarrow{\text{2×2 max pool}}
+\begin{pmatrix} 6 & 5 \\ 7 & 9 \end{pmatrix}
+$$
+
+**Average pooling** keeps the **mean** of each window instead. On the same input it gives $\begin{pmatrix} 3.5 & 2 \\ 2.5 & 6 \end{pmatrix}$.
+
+Pooling works on **each channel separately**, so the number of channels doesn't change: a (N, 64, 32, 32) input becomes (N, 64, 16, 16).
+
+Why pool?
+
+- **less computation and memory** for later layers (4× fewer values per map);
+- the **receptive field grows** faster (topic 1.3);
+- a bit of **invariance** to small shifts (topic 1.4.3).
+
+Max vs average:
+
+- **max pooling** keeps the strongest response ("is the pattern present anywhere in this window?"). It usually works better inside CNNs and was the standard choice;
+- **average pooling** keeps more information but dilutes strong features. It's mostly used in its **global** form (next).
+
+Modern architectures often replace inner pooling layers with **stride-2 convolutions**, which downsample while learning how to do it.
+
+> 🎬 **Animation idea:** a coloured 4 × 4 feature map. A 2 × 2 window jumps across it in four moves; in each window the biggest number glows and flies into a 2 × 2 output grid. Then the same input repeats with averages flowing out instead.
+
+#### Example 1: Pool by hand
+
+Apply 2 × 2 max pooling and 2 × 2 average pooling (stride 2) to:
+
+$$
+\begin{pmatrix} 0 & 8 & 1 & 1 \\ 2 & 2 & 1 & 5 \\ 3 & 3 & 0 & 0 \\ 3 & 7 & 0 & 4 \end{pmatrix}
+$$
+
+**Solution**
+
+The four windows are: top-left {0, 8, 2, 2}, top-right {1, 1, 1, 5}, bottom-left {3, 3, 3, 7}, bottom-right {0, 0, 0, 4}.
+
+- Max pooling: $\begin{pmatrix} 8 & 5 \\ 7 & 4 \end{pmatrix}$.
+- Average pooling: $\begin{pmatrix} 3 & 2 \\ 4 & 1 \end{pmatrix}$ (e.g. $(0+8+2+2)/4 = 3$).
+
+### 1.4.2 Global Average Pooling
+
+**Global average pooling** (GAP) averages **each entire feature map** down to a **single number**. A (N, 512, 7, 7) tensor becomes (N, 512, 1, 1), i.e. a vector of 512 values per image.
+
+It's the standard way to finish a modern CNN:
+
+1. convolutional layers produce feature maps, e.g. 512 channels of 7 × 7;
+2. **global average pooling** turns them into a 512-number vector;
+3. a single dense layer maps that vector to the class scores.
+
+Why it replaced the large dense layers used in early CNNs (AlexNet, VGG):
+
+- **far fewer parameters**: flattening 512 × 7 × 7 = 25,088 values into a 4,096-neuron dense layer needs over 100 million weights; GAP needs none;
+- **less overfitting**;
+- **any input size** works: GAP gives a 512-vector whether the final maps are 7 × 7 or 10 × 14. In PyTorch, `nn.AdaptiveAvgPool2d(1)` does this.
+
+Each channel's average can be read as "how much of feature $k$ is present in the image overall".
+
+```python
+import torch
+from torch import nn
+
+fmap = torch.tensor([[[[1., 3, 2, 1],
+                       [4, 6, 5, 0],
+                       [7, 2, 9, 8],
+                       [1, 0, 3, 4]]]])           # shape (1, 1, 4, 4)
+print(nn.MaxPool2d(2)(fmap))                     # [[6, 5], [7, 9]]
+print(nn.AvgPool2d(2)(fmap))                     # [[3.5, 2.0], [2.5, 6.0]]
+print(nn.AdaptiveAvgPool2d(1)(fmap))             # global average: 3.5
+
+head = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(512, 10))
+print(head(torch.randn(2, 512, 7, 7)).shape)     # torch.Size([2, 10])
+print(head(torch.randn(2, 512, 10, 14)).shape)   # also works: torch.Size([2, 10])
+```
+
+#### Example 2: Parameters saved
+
+A CNN's last feature maps are 512 × 7 × 7. Compare the number of weights for (a) flattening and connecting to a 1,000-class dense layer, and (b) global average pooling followed by a 1,000-class dense layer. Ignore biases.
+
+**Solution**
+
+- (a) $512 \times 7 \times 7 = 25{,}088$ inputs × 1,000 = **25,088,000** weights.
+- (b) GAP gives 512 inputs × 1,000 = **512,000** weights.
+
+GAP needs **49× fewer** weights in the head.
+
+### 1.4.3 Invariance
+
+Max pooling gives a little **translation invariance**: if a feature moves by a pixel or so, it's often still the maximum of the same window, so the pooled output doesn't change. Stacking several pooling layers increases this tolerance.
+
+But this has limits and costs:
+
+- it's only invariance to **small** shifts, and it depends on where the window boundaries fall;
+- pooling **throws away** precise position information. That's fine for **classification** ("is there a cat?"), but bad for tasks that need exact locations, like **segmentation** (labelling every pixel, topic 3.3) or detecting small objects. Those architectures pool carefully, or recover detail later with upsampling and skip connections;
+- invariance to **rotation** and **scale** is not provided; it comes from data augmentation and from learned features.
+
+A useful distinction:
+
+- **equivariance**: when the input shifts, the output shifts in the same way (convolution);
+- **invariance**: when the input shifts, the output doesn't change (pooling, approximately; global pooling, much more).
+
+#### Example 3: Shift and pool
+
+A 1-D feature map is $(0, 9, 0, 0)$. After shifting by one position it becomes $(0, 0, 9, 0)$. Apply max pooling with window 2 and stride 2 to both. Is the output the same? What about a shift of $(0, 9, 0, 0) \to (9, 0, 0, 0)$?
+
+**Solution**
+
+- Original: windows {0, 9}, {0, 0} → **(9, 0)**.
+- Shifted right: windows {0, 0}, {9, 0} → **(0, 9)**: the output **changed**, because the 9 crossed a window boundary.
+- Shifted left: windows {9, 0}, {0, 0} → **(9, 0)**: **unchanged**, because the 9 stayed in the same window.
+
+Pooling gives invariance only to small shifts that stay within a window. Global pooling would give 9 in every case.
+
+> 💡 **Common mistake:** using aggressive pooling everywhere in a network meant for segmentation or keypoint detection. Each pooling layer discards location detail that those tasks need; use architectures designed to preserve or recover it (U-Net, FPN).
+
+> ✅ **Check yourself:** How many learnable parameters does a max pooling layer have?
+>
+> *Answer:* None. Pooling applies a fixed operation (maximum or average) to each window; it has settings (window size, stride) but no weights.
+
+> **Key takeaways**
+> - **Pooling** summarizes small windows of each feature map; 2 × 2 with stride 2 halves height and width; channels are unchanged; no learnable parameters.
+> - **Max pooling** keeps the strongest response; **average pooling** keeps the mean.
+> - **Global average pooling** turns each map into one number, replacing huge dense heads and allowing any input size.
+> - Pooling gives limited invariance to small shifts but discards location detail; many modern nets downsample with stride-2 convolutions instead.

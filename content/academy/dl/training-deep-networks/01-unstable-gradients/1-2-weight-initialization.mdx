@@ -1,0 +1,132 @@
+---
+title: "1.2 Weight Initialization"
+description: "Why the starting values of the weights matter so much, and how Glorot (Xavier) and He (Kaiming) initialization keep signals healthy through deep networks."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Glorot and He Initialization"). Written in our own words.
+
+## Introduction
+
+Before training starts, every weight in the network needs a starting value. It's tempting to think this hardly matters, since training will move the weights anyway. In a deep network it matters enormously. Bad starting weights can make the signal fade away or blow up before training even gets going (topic 1.1), and then training never recovers.
+
+Think of tuning a long chain of amplifiers before a concert. If every amplifier is set slightly too low, the music is silent at the end of the chain; slightly too high, and it's distorted noise. You want each one set so the volume coming out **matches** the volume going in. Good initialization does that for each layer.
+
+### 1.2.1 Why Initialization Matters
+
+Three rules come out of decades of experience:
+
+1. **Don't initialize all weights to the same value** (e.g. all zeros). Every neuron in a layer would then compute the same output and receive the same gradient. They'd stay identical forever: 100 neurons that behave like 1. Random values **break the symmetry**.
+2. **Don't pick an arbitrary scale.** Weights that are too large blow the signals up; too small and they shrink to nothing.
+3. **Scale the randomness to the layer's size.** A neuron with 1,000 inputs adds up 1,000 terms, so its weights must be smaller than those of a neuron with 10 inputs, or its output will be much larger.
+
+Some useful vocabulary:
+
+- **fan-in** = the number of inputs to a layer (for `nn.Linear(256, 128)`, fan-in is 256);
+- **fan-out** = the number of outputs (here 128);
+- **fan-avg** = $(\text{fan-in} + \text{fan-out}) / 2$.
+
+Biases are usually initialized to **zero**: they don't cause symmetry problems because the weights are already random.
+
+#### Example 1: The all-zeros trap
+
+A student initializes every weight of a 3-layer MLP to 0. After 100 epochs, the network performs like a much tinier model. Why?
+
+**Solution**
+
+With identical weights, every neuron in a hidden layer computes the **same** output, gets the **same** gradient, and is updated the **same** way. The symmetry is never broken, so each hidden layer effectively has **one** neuron (and with ReLU and zero weights, gradients may even be exactly zero, so nothing learns). Random initialization is essential.
+
+### 1.2.2 Glorot/Xavier
+
+Glorot and Bengio (2010) worked out what weight variance keeps the variance of activations constant going **forwards** and the variance of gradients constant going **backwards**. Forwards wants variance $\frac{1}{\text{fan-in}}$; backwards wants $\frac{1}{\text{fan-out}}$. You can't satisfy both exactly unless the two are equal, so they compromised with the average:
+
+$$
+\text{Var}(w) = \frac{1}{\text{fan-avg}} = \frac{2}{\text{fan-in} + \text{fan-out}}
+$$
+
+This is **Glorot initialization** (also called **Xavier initialization**, after Xavier Glorot's first name). You can draw the weights from:
+
+- a **normal distribution** with mean 0 and variance $\frac{2}{\text{fan-in}+\text{fan-out}}$; or
+- a **uniform distribution** between $-r$ and $+r$ with $r = \sqrt{\frac{6}{\text{fan-in}+\text{fan-out}}}$ (a uniform distribution on $[-r, r]$ has variance $r^2/3$, which gives the same variance).
+
+Glorot initialization is designed for activations that behave roughly linearly near zero and are symmetric: **tanh**, **sigmoid** (with a small adjustment), or **no activation**. It's the default in Keras for dense layers.
+
+> 🎬 **Animation idea:** histograms of activations at layers 1, 5, 10 and 20 for three initializations side by side. "std = 1": the histograms spread wider and wider, then pile up at ±1 (saturated). "std = 0.01": they shrink to a spike at 0. "Glorot": they stay the same shape at every layer.
+
+#### Example 2: Compute a Glorot range
+
+A layer `nn.Linear(300, 100)` uses Glorot uniform initialization. What's the range $[-r, r]$?
+
+**Solution**
+
+fan-in + fan-out = 300 + 100 = 400. $r = \sqrt{6/400} = \sqrt{0.015} \approx 0.122$.
+
+The weights are drawn uniformly from about **[−0.122, 0.122]**.
+
+### 1.2.3 He (Kaiming)
+
+ReLU sets every negative input to 0, so on average it **throws away half** of the signal's variance. Glorot initialization therefore lets the signal shrink layer after layer in a ReLU network. Kaiming He and colleagues (2015) fixed this by **doubling** the variance and using fan-in:
+
+$$
+\text{Var}(w) = \frac{2}{\text{fan-in}}
+$$
+
+This is **He initialization** (also called **Kaiming initialization**). It's the right choice for ReLU and its relatives (Leaky ReLU, ELU, GELU, Swish, topic 1.3).
+
+A summary:
+
+| Initialization | Weight variance | Use with |
+|---|---|---|
+| Glorot / Xavier | $\frac{2}{\text{fan-in} + \text{fan-out}}$ | none, tanh, sigmoid, softmax |
+| He / Kaiming | $\frac{2}{\text{fan-in}}$ | ReLU, Leaky ReLU, ELU, GELU, Swish |
+| LeCun | $\frac{1}{\text{fan-in}}$ | SELU (topic 1.3) |
+
+**What does PyTorch do by default?** `nn.Linear` and `nn.Conv2d` use a Kaiming-uniform variant with a setting that gives weights a variance of about $\frac{1}{3 \cdot \text{fan-in}}$. That's a safe but somewhat conservative default. For deep ReLU networks, explicitly applying He initialization is a good habit:
+
+```python
+import torch
+from torch import nn
+
+def init_he(module):
+    if isinstance(module, (nn.Linear, nn.Conv2d)):
+        nn.init.kaiming_normal_(module.weight, nonlinearity="relu")
+        nn.init.zeros_(module.bias)
+
+model = nn.Sequential(
+    nn.Linear(784, 256), nn.ReLU(),
+    nn.Linear(256, 256), nn.ReLU(),
+    nn.Linear(256, 10),
+)
+model.apply(init_he)                  # runs init_he on every submodule
+
+print(model[0].weight.std().item())   # close to sqrt(2/784), about 0.0505
+```
+
+For tanh layers, `nn.init.xavier_uniform_(module.weight)` gives Glorot initialization.
+
+Two more notes:
+
+- With **batch normalization** (topic 1.4) or **residual connections** (topic 1.5), networks become much less sensitive to initialization, but a good start still helps.
+- Transformers often use a small normal initialization (e.g. std 0.02) plus extra scaling of residual branches; their normalization layers keep things stable.
+
+#### Example 3: He standard deviation
+
+A ReLU layer has 512 inputs. What standard deviation should He-normal initialization use?
+
+**Solution**
+
+Variance = 2 / 512 = 0.00390625. Standard deviation = $\sqrt{0.00390625} = 0.0625$.
+
+Weights are drawn from a normal distribution with mean 0 and standard deviation **0.0625**.
+
+> 💡 **Common mistake:** using Glorot initialization with a deep ReLU network and wondering why activations shrink towards zero in later layers. ReLU removes about half the variance, so it needs He's factor of 2.
+
+> ✅ **Check yourself:** Why does a layer with more inputs need smaller initial weights?
+>
+> *Answer:* Each neuron adds up one term per input. More inputs means a bigger sum and a larger variance. Shrinking the weights in proportion to $1/\text{fan-in}$ keeps the output variance the same regardless of the layer size.
+
+> **Key takeaways**
+> - Weights must be **random** (to break symmetry) and **scaled to the layer size** (to keep variance stable); biases start at 0.
+> - **Glorot/Xavier**: variance $2/(\text{fan-in}+\text{fan-out})$, for tanh, sigmoid or no activation.
+> - **He/Kaiming**: variance $2/\text{fan-in}$, for ReLU-family activations; **LeCun** ($1/\text{fan-in}$) for SELU.
+> - In PyTorch, apply custom initialization with `model.apply(fn)` and `nn.init.kaiming_normal_` / `xavier_uniform_`.

@@ -1,0 +1,162 @@
+---
+title: "1.2 Policy Gradients"
+description: "Training a policy network directly from rewards: the credit assignment problem, discounted and normalized returns, and the REINFORCE algorithm implemented on CartPole."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 18 ("Evaluating Actions: The Credit Assignment Problem", "Policy Gradients"). Written in our own words.
+
+## Introduction
+
+In supervised learning, every example comes with the right answer, so the loss tells the network exactly how to improve. In RL, the agent only gets **rewards**, often long after the actions that earned them. How can we compute gradients for a policy network?
+
+**Policy gradient** methods answer with a simple idea: **play some episodes, then make the actions that led to good outcomes more likely, and the actions that led to bad outcomes less likely.** Weight each adjustment by how good the outcome was.
+
+Think of a basketball player practising free throws. They don't know the exact correct muscle movements. They shoot, see whether the ball goes in, and gradually repeat more of the movements that preceded successful shots. That's a policy gradient, carried out by a human brain.
+
+### 1.2.1 Credit Assignment
+
+When an episode ends with a high total reward, **which** actions deserve the credit? The one just before the reward? All of them? This is the **credit assignment problem**.
+
+A practical solution: give each action credit equal to the **discounted sum of the rewards that came after it**, its **return** (topic 1.1):
+
+$$
+G_t = r_{t+1} + \gamma\,r_{t+2} + \gamma^2 r_{t+3} + \cdots
+$$
+
+Actions followed by lots of reward get high credit; actions followed by little or negative reward get low credit. Rewards far in the future count less (with $\gamma < 1$), reflecting that a distant reward is less likely to be due to this particular action.
+
+Two more steps make this work well in practice:
+
+- compute returns over **many episodes**: a single episode is noisy (good actions can be followed by bad luck);
+- **normalize** the returns: subtract the mean and divide by the standard deviation across all actions in the batch. Then roughly half of the actions get a **positive** score (encouraged) and half a **negative** score (discouraged). This "**advantage**"-like score tells the agent whether an action was better or worse than **average**.
+
+#### Example 1: Discounted returns
+
+An episode has 3 steps with rewards 10, 0, −50 (the −50 comes after the third action). With $\gamma = 0.8$, compute the return for each of the three actions.
+
+**Solution**
+
+Work backwards:
+
+- action 3: $G_3 = -50$;
+- action 2: $G_2 = 0 + 0.8 \times (-50) = -40$;
+- action 1: $G_1 = 10 + 0.8 \times (-40) = 10 - 32 = -22$.
+
+Returns: **(−22, −40, −50)**. Even the first action, which got an immediate +10, gets negative credit because it led towards the big penalty.
+
+### 1.2.2 REINFORCE
+
+**REINFORCE** (Ronald Williams, 1992) is the classic policy gradient algorithm. It follows the gradient of the expected return with respect to the policy parameters $\theta$:
+
+$$
+\nabla_\theta J(\theta) \approx \frac{1}{N}\sum_{\text{episodes}}\sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t)\;\hat{G}_t
+$$
+
+where $\hat{G}_t$ is the (normalized) return after action $a_t$.
+
+In words: for every action taken, compute the gradient of the **log-probability** of that action. That gradient points in the direction that would make the action **more likely**. Multiply it by the action's score: a positive score pushes towards making the action more likely, a negative score pushes away. Average over all actions and episodes, and take a gradient **ascent** step.
+
+In code, we turn this into a **loss to minimize**:
+
+$$
+L = -\frac{1}{N}\sum \log \pi_\theta(a_t \mid s_t)\;\hat{G}_t
+$$
+
+The algorithm:
+
+1. run the current policy for several episodes, recording each action's log-probability and each reward;
+2. compute the discounted return for every step, and normalize them;
+3. compute the loss above and do one optimizer step;
+4. repeat.
+
+```python
+import gymnasium as gym
+import torch
+from torch import nn
+
+env = gym.make("CartPole-v1")
+policy = nn.Sequential(nn.Linear(4, 64), nn.ReLU(), nn.Linear(64, 2))
+opt = torch.optim.Adam(policy.parameters(), lr=1e-2)
+gamma = 0.99
+
+def run_episode():
+    obs, _ = env.reset()
+    log_probs, rewards = [], []
+    while True:
+        dist = torch.distributions.Categorical(logits=policy(torch.as_tensor(obs, dtype=torch.float32)))
+        action = dist.sample()
+        obs, reward, terminated, truncated, _ = env.step(action.item())
+        log_probs.append(dist.log_prob(action))
+        rewards.append(reward)
+        if terminated or truncated:
+            return log_probs, rewards
+
+def discounted_returns(rewards):
+    G, out = 0.0, []
+    for r in reversed(rewards):
+        G = r + gamma * G
+        out.append(G)
+    return list(reversed(out))
+
+for iteration in range(150):
+    all_logp, all_returns, lengths = [], [], []
+    for _ in range(10):                                   # 10 episodes per update
+        log_probs, rewards = run_episode()
+        all_logp += log_probs
+        all_returns += discounted_returns(rewards)
+        lengths.append(len(rewards))
+    returns = torch.tensor(all_returns)
+    returns = (returns - returns.mean()) / (returns.std() + 1e-8)        # normalize
+    loss = -(torch.stack(all_logp) * returns).mean()
+    opt.zero_grad(); loss.backward(); opt.step()
+    if iteration % 25 == 0:
+        print(iteration, "mean episode length:", sum(lengths) / len(lengths))
+```
+
+After some iterations, the mean episode length typically climbs from about 20 towards the maximum of 500.
+
+> 🎬 **Animation idea:** a timeline of one CartPole episode with each action shown as an arrow (left/right). After the episode, each arrow gets a colour from its normalized return: green arrows (better than average) grow thicker, red arrows shrink. Over many episodes, the policy's probability bars in typical states shift towards the green actions.
+
+**Limitations of REINFORCE.**
+
+REINFORCE is simple and works for small problems, but:
+
+- it has **high variance**: returns from single episodes are noisy, so learning needs many episodes and is slow;
+- it's **on-policy** and **sample-inefficient**: each batch of experience is used for one update and then thrown away, because it was collected with the old policy;
+- it only updates at the **end of episodes**.
+
+Improvements:
+
+- subtract a **baseline** (e.g. the average return, or better, a learned estimate of the state's value) from the return: this reduces variance without biasing the gradient. Using a learned **value function** as the baseline leads to **actor-critic** methods (topic 1.5);
+- **PPO** (topic 1.5) allows several updates per batch safely.
+
+#### Example 2: Normalize the scores
+
+Five actions have returns (10, 8, 6, 4, 2). Normalize them (use the population standard deviation, $\sqrt{8} \approx 2.83$). Which actions will be encouraged?
+
+**Solution**
+
+Mean $= 6$. Deviations: 4, 2, 0, −2, −4. Divided by 2.83: **(1.41, 0.71, 0, −0.71, −1.41)**.
+
+The first two actions are **encouraged** (positive), the last two **discouraged**, and the middle one is neutral. Without normalization, all five would have been pushed up (all returns are positive), just by different amounts, which makes learning slower and noisier.
+
+#### Example 3: The sign of the update
+
+An action had probability 0.3 and a normalized return of −1.2. Will REINFORCE make that action more or less likely in that state? What if the return were +1.2?
+
+**Solution**
+
+With a **negative** score, the update pushes the log-probability **down**: the action becomes **less likely** (below 0.3). With +1.2, it becomes **more likely**. The size of the change is proportional to the size of the score.
+
+> 💡 **Common mistake:** forgetting the minus sign in the loss. Optimizers **minimize**; we want to **maximize** $\sum \log\pi(a_t\mid s_t)\,\hat G_t$. Without the minus sign, the agent learns to make good actions **less** likely and gets steadily worse.
+
+> ✅ **Check yourself:** Why does REINFORCE use the **log**-probability of the chosen action?
+>
+> *Answer:* The policy gradient theorem shows that the gradient of the expected return equals the expected value of $\nabla \log \pi(a \mid s)$ times the return. The gradient of the log-probability points in the direction that makes the chosen action more likely, so weighting it by the return reinforces good actions and weakens bad ones.
+
+> **Key takeaways**
+> - **Credit assignment**: give each action the discounted return that followed it; average over many episodes; **normalize** so better-than-average actions are encouraged.
+> - **REINFORCE** minimizes $-\sum \log\pi_\theta(a_t\mid s_t)\,\hat G_t$: actions with high returns become more likely.
+> - Implement by recording log-probabilities and rewards per episode, computing returns backwards, then one gradient step per batch of episodes.
+> - It's simple but high-variance and sample-inefficient; baselines, actor-critic and PPO improve it.

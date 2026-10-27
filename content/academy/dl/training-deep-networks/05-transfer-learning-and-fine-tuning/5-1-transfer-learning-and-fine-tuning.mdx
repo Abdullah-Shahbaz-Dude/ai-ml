@@ -1,0 +1,145 @@
+---
+title: "5.1 Transfer Learning & Fine-Tuning"
+description: "Reusing a network trained on a big dataset for your own task: freezing and unfreezing layers, discriminative learning rates, and when fine-tuning pays off."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Reusing Pretrained Layers", "Transfer Learning") and Ch. 14 ("Pretrained Models for Transfer Learning"). Written in our own words.
+
+## Introduction
+
+Training a large network from scratch needs **huge datasets** and lots of compute. Most real projects have neither: maybe a few thousand labelled images or sentences. **Transfer learning** solves this by starting from a network that has **already been trained** on a large, general dataset (like ImageNet's 1.2 million images, or billions of words of text), and adapting it to your task.
+
+Think of hiring a chef. A chef trained in a big restaurant already knows how to chop, season and cook. To work in your small café, they don't need to relearn cooking from zero; they only need to learn your menu. A pretrained network already knows how to "see" (edges, textures, shapes) or "read" (grammar, word meanings); you only teach it your specific task.
+
+This is one of the most important practical techniques in deep learning: it gets better results with **less data**, in **less time**.
+
+### 5.1.1 Freezing & Unfreezing
+
+A pretrained network has two parts:
+
+- the **body** (or **backbone**): most of the layers. **Lower** layers detect general features (edges, colours, common word patterns) that are useful for almost any task; **upper** layers detect more task-specific features;
+- the **head**: the final layer(s) that produce the original task's outputs (e.g. 1,000 ImageNet classes).
+
+The standard recipe:
+
+1. **load** the pretrained network;
+2. **replace the head** with a new output layer for your task (e.g. 5 classes);
+3. **freeze** the body (stop its weights from being updated) and train only the new head for a few epochs. The new head starts random, and its large early gradients would otherwise damage the carefully pretrained weights;
+4. **unfreeze** some or all of the body and continue training with a **small learning rate** (**fine-tuning**), so the features adapt gently to your data.
+
+In PyTorch, freezing means setting `requires_grad = False`:
+
+```python
+import torch
+from torch import nn
+from torchvision import models
+
+model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)   # pretrained on ImageNet
+for p in model.parameters():
+    p.requires_grad = False                                          # freeze everything
+
+model.fc = nn.Linear(model.fc.in_features, 5)                        # new head for 5 classes (trainable)
+opt = torch.optim.AdamW(model.fc.parameters(), lr=1e-3)              # stage 1: train only the head
+
+trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+print(f"trainable parameters: {trainable:,}")                       # just the head: 512*5 + 5 = 2,565
+
+for p in model.layer4.parameters():                                  # stage 2: unfreeze the top block
+    p.requires_grad = True
+opt = torch.optim.AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=1e-4)
+```
+
+Two important details:
+
+- use the **same preprocessing** as the original training (input size, normalization mean/std); torchvision weights come with `weights.transforms()` for this;
+- **batch norm layers** in a frozen body should usually stay in **eval mode**, so their running statistics aren't overwritten by your small batches.
+
+> 🎬 **Animation idea:** a pretrained network drawn as a tower of blocks, coloured blue (general) at the bottom to orange (specific) at the top, with a "1,000 classes" head. The head is removed and a new "5 classes" head slides in. Blue padlocks appear on the body; only the head glows while training. Then padlocks on the top blocks open one by one.
+
+#### Example 1: Count trainable parameters
+
+A pretrained backbone outputs 2,048 features. You replace the head with `nn.Linear(2048, 10)` and freeze everything else. How many parameters are trained in stage 1?
+
+**Solution**
+
+Weights $2{,}048 \times 10 = 20{,}480$, plus 10 biases: **20,490** trainable parameters, out of tens of millions in the whole network. That's why training the head alone is fast and works with very little data.
+
+### 5.1.2 Discriminative Learning Rates
+
+When you unfreeze the body, should every layer learn at the same speed? Usually not:
+
+- **lower layers** hold general features that are already good; they should change **very little**;
+- **upper layers** hold more task-specific features; they need to change **more**;
+- the **new head** is random; it needs the **largest** learning rate.
+
+**Discriminative learning rates** (popularized by fast.ai's ULMFiT, 2018) assign each group of layers its own learning rate, typically increasing from bottom to top (e.g. each group 2–10× larger than the one below). In PyTorch, use **parameter groups**:
+
+```python
+for p in model.parameters():
+    p.requires_grad = True
+
+opt = torch.optim.AdamW([
+    {"params": list(model.conv1.parameters()) + list(model.bn1.parameters())
+               + list(model.layer1.parameters()) + list(model.layer2.parameters()), "lr": 1e-5},
+    {"params": model.layer3.parameters(), "lr": 3e-5},
+    {"params": model.layer4.parameters(), "lr": 1e-4},
+    {"params": model.fc.parameters(), "lr": 1e-3},
+], weight_decay=0.01)
+print([g["lr"] for g in opt.param_groups])
+```
+
+Related ideas:
+
+- **gradual unfreezing**: unfreeze one more group each epoch, starting from the top;
+- **layer-wise learning-rate decay (LLRD)**: used when fine-tuning transformers like BERT; each layer's rate is the one above times a factor like 0.9;
+- a short **warm-up** and decaying schedule (topic 2.3) help fine-tuning stay stable.
+
+#### Example 2: Layer-wise decay
+
+A 12-layer transformer is fine-tuned with LLRD: the top layer (12) uses 2e-5 and each lower layer uses 0.9× the rate of the layer above. What's the learning rate of layer 1?
+
+**Solution**
+
+Layer 1 is 11 layers below layer 12: $2 \times 10^{-5} \times 0.9^{11} \approx 2 \times 10^{-5} \times 0.314 \approx 6.3 \times 10^{-6}$. The bottom layer learns about **3× more slowly** than the top.
+
+### 5.1.3 When to Fine-Tune
+
+How much of the network to train depends on **how much data you have** and **how similar** your task is to the pretraining task:
+
+| | Similar to pretraining data | Different from pretraining data |
+|---|---|---|
+| **little data** (hundreds to a few thousand) | freeze the body, train only the head (**feature extraction**) | freeze lower layers; fine-tune a few upper layers carefully |
+| **lots of data** (tens of thousands+) | fine-tune the whole network with a small learning rate | fine-tune everything; consider more epochs or (rarely) training from scratch |
+
+Examples:
+
+- classifying dog breeds from 2,000 photos with an ImageNet model: similar, little data → train the head, maybe fine-tune the top block;
+- classifying X-ray images with an ImageNet model: quite different → fine-tune more layers; a model pretrained on medical images would be even better;
+- sentiment analysis with a pretrained language model: fine-tune the whole model briefly with a small learning rate (Sequences tab, topic 5.2).
+
+When transfer learning **doesn't** help much: when the input type is completely different (e.g. an image model for tabular data), or when you have truly enormous amounts of your own data.
+
+#### Example 3: Choose a strategy
+
+You have 800 labelled photos of 4 kinds of manufacturing defects on metal surfaces. You have an ImageNet-pretrained ResNet-50. What would you do?
+
+**Solution**
+
+Little data, and the images are somewhat different from ImageNet (close-ups of textures rather than everyday objects). A good plan:
+
+1. replace the head with a 4-class layer, freeze the body and train the head;
+2. unfreeze the **top one or two blocks** and fine-tune with a small learning rate (e.g. 1e-4 for the top, 1e-3 for the head), using augmentation (topic 3.3) and early stopping (topic 3.4);
+3. if validation performance keeps improving, try unfreezing more with discriminative learning rates.
+
+> 💡 **Common mistake:** fine-tuning the whole pretrained network straight away with a large learning rate (like 1e-2) and a random head. The big, random early gradients wreck the pretrained features ("catastrophic forgetting"), and you lose most of the benefit of pretraining.
+
+> ✅ **Check yourself:** Why train the new head first, with the body frozen?
+>
+> *Answer:* The new head starts random, so its early errors and gradients are large. If the body were trainable, those big gradients would flow back and distort the useful pretrained features. Once the head is reasonable, the body can be fine-tuned gently.
+
+> **Key takeaways**
+> - **Transfer learning** reuses a network pretrained on a big dataset: replace the head, train it, then fine-tune.
+> - Freeze with `requires_grad = False`; use the original preprocessing; keep frozen batch norm in eval mode.
+> - **Discriminative learning rates**: small for lower layers, larger for upper layers, largest for the head.
+> - Little similar data → mostly frozen; lots of data or a different domain → fine-tune more of the network.

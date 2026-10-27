@@ -1,0 +1,148 @@
+---
+title: "4.3 Positional Encodings"
+description: "Why attention alone ignores word order, the original sinusoidal position encodings, learned position embeddings, and rotary position embeddings (RoPE) used by modern language models."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Positional encodings"). RoPE and other modern variants are beyond the book. Written in our own words.
+
+## Introduction
+
+Self-attention (topic 4.2) has a surprising blind spot: it doesn't know the **order** of the tokens. Each token attends to all others based only on their content, and the result is the same whether the sentence is "the dog bit the man" or "the man bit the dog". Mathematically, if you shuffle the input tokens, the outputs are just shuffled the same way.
+
+RNNs never had this problem, because they read tokens one after another. Transformers process all tokens at once, so position information must be **added explicitly**.
+
+Think of a stack of loose pages from a book that someone has dropped. You can read every page, but to understand the story you need the **page numbers**. Positional encodings are the page numbers stamped onto each token.
+
+### 4.3.1 Why Order Must Be Added
+
+The simplest idea, adding the integer position (0, 1, 2, … 500) to the embedding, doesn't work well: large numbers would swamp the embedding values, and positions beyond those seen in training would be unfamiliar.
+
+Good positional information should:
+
+- give each position a **unique** signal;
+- keep values in a **similar range** to the embeddings;
+- make **relative** positions easy to detect ("this word is 2 positions before that one"), since grammar mostly depends on relative distance;
+- ideally **generalize** to longer sequences than those seen in training.
+
+The usual approach is to add a **position vector** $\mathbf{p}_i$ of the same size as the token embedding:
+
+$$
+\mathbf{z}_i = \mathbf{x}_i + \mathbf{p}_i
+$$
+
+where $\mathbf{x}_i$ is the token embedding at position $i$. Every later layer then sees a mix of "what" and "where".
+
+#### Example 1: Order blindness
+
+Without positional information, would a transformer's representation of "dog" be different in "dog bites man" and "man bites dog"?
+
+**Solution**
+
+No. In both sentences, "dog" attends to exactly the same set of tokens {dog, bites, man} with the same content-based scores, so its output is **identical**. The model couldn't tell who bit whom. Adding position vectors makes the inputs differ, so the outputs can differ.
+
+### 4.3.2 Sinusoidal Encodings
+
+The original transformer ("Attention Is All You Need", Vaswani et al., 2017) used fixed **sine and cosine** waves of different frequencies. For position $pos$ and dimension index $i$ (with model size $d$):
+
+$$
+p_{pos,\,2i} = \sin\!\left(\frac{pos}{10000^{2i/d}}\right), \qquad p_{pos,\,2i+1} = \cos\!\left(\frac{pos}{10000^{2i/d}}\right)
+$$
+
+In words: dimension pair 0 uses a fast wave (changes a lot between neighbouring positions), and later dimension pairs use slower and slower waves. Each position gets a unique combination of values, a bit like a clock whose hands (seconds, minutes, hours, days) move at different speeds: together they identify the exact moment.
+
+Nice properties:
+
+- values stay between −1 and 1;
+- no parameters to learn;
+- for any fixed offset $k$, the encoding of position $pos + k$ is a fixed **rotation** of the encoding of $pos$ in each sine/cosine pair, which makes relative positions easy for the model to pick up;
+- it can, in principle, produce encodings for positions longer than seen during training (though models don't always generalize well in practice).
+
+```python
+import math
+import torch
+
+def sinusoidal_positions(n_positions, d):
+    pos = torch.arange(n_positions).unsqueeze(1)                    # (n, 1)
+    div = torch.exp(torch.arange(0, d, 2) * (-math.log(10000.0) / d))   # 1 / 10000^(2i/d)
+    pe = torch.zeros(n_positions, d)
+    pe[:, 0::2] = torch.sin(pos * div)
+    pe[:, 1::2] = torch.cos(pos * div)
+    return pe
+
+pe = sinusoidal_positions(100, 16)
+print(pe.shape)              # torch.Size([100, 16])
+print(pe[0, :4], pe[1, :4])  # position 0: [0, 1, 0, 1]; position 1 differs mostly in the fast dimensions
+```
+
+> 🎬 **Animation idea:** a heat map with positions down the side and dimensions across. The left columns flicker quickly between light and dark (fast waves); the right columns change slowly. Picking out one row shows a unique "barcode" for that position.
+
+#### Example 2: Compute two values
+
+For $d = 4$, compute the encoding of position 1. Dimension pair 0 uses frequency $1/10000^{0} = 1$; pair 1 uses $1/10000^{2/4} = 1/100$. ($\sin 1 \approx 0.841$, $\cos 1 \approx 0.540$, $\sin 0.01 \approx 0.010$, $\cos 0.01 \approx 1.000$.)
+
+**Solution**
+
+$\mathbf{p}_1 = (\sin 1,\ \cos 1,\ \sin 0.01,\ \cos 0.01) \approx$ **(0.841, 0.540, 0.010, 1.000)**.
+
+The first pair (fast wave) has changed a lot from position 0's (0, 1); the second pair (slow wave) has barely moved.
+
+### 4.3.3 Learned & Rotary (RoPE)
+
+**Learned position embeddings.** Simply create a second embedding table, one learnable vector per position (`nn.Embedding(max_len, d)`), and add it to the token embeddings. BERT, GPT-2 and ViT (Computer Vision tab, topic 4.1) use this. It's simple and works well, but there's a hard **maximum length**: position 1,025 has no vector if you trained with 1,024.
+
+**Relative position methods** encode the **distance** between tokens rather than their absolute positions, often by adding a learned bias to attention scores based on $i - j$ (e.g. T5's relative bias, **ALiBi**, which subtracts a penalty proportional to distance). These tend to handle longer sequences more gracefully.
+
+**Rotary position embeddings (RoPE)** (Su et al., 2021) are used by most modern open LLMs (Llama, Mistral, Qwen and others). Instead of **adding** a position vector to the embeddings, RoPE **rotates** the query and key vectors inside each attention layer:
+
+- split each query and key vector into pairs of numbers, viewed as 2-D points;
+- rotate each pair by an angle proportional to the token's position $m$, i.e. $m\theta_i$, with a different frequency $\theta_i$ for each pair (like the sinusoidal frequencies);
+- compute attention scores as usual.
+
+The magic: when you take the dot product of a query rotated by $m\theta$ and a key rotated by $n\theta$, the result depends only on the **difference** $(m - n)\theta$. So the attention score automatically depends on the **relative** position, while each token still has a well-defined absolute position. RoPE adds no parameters, and with tricks like **position interpolation** or **NTK/YaRN scaling**, models can be extended to longer contexts than they were trained on.
+
+```python
+def apply_rope(x, positions, base=10000.0):
+    d = x.shape[-1]
+    freqs = base ** (-torch.arange(0, d, 2) / d)                    # one frequency per pair
+    angles = positions[:, None] * freqs[None, :]                     # (n, d/2)
+    cos, sin = angles.cos(), angles.sin()
+    x1, x2 = x[..., 0::2], x[..., 1::2]                              # the two halves of each pair
+    out = torch.empty_like(x)
+    out[..., 0::2] = x1 * cos - x2 * sin                             # 2-D rotation of each pair
+    out[..., 1::2] = x1 * sin + x2 * cos
+    return out
+
+q = torch.randn(1, 8)
+k = torch.randn(1, 8)
+s1 = apply_rope(q, torch.tensor([5.])) @ apply_rope(k, torch.tensor([3.])).T
+s2 = apply_rope(q, torch.tensor([12.])) @ apply_rope(k, torch.tensor([10.])).T
+print(torch.allclose(s1, s2, atol=1e-5))     # True: same relative distance (2) gives the same score
+```
+
+| Method | Where it acts | Parameters | Length generalization | Used by |
+|---|---|---|---|---|
+| sinusoidal | added to inputs | none | moderate | original Transformer |
+| learned absolute | added to inputs | max_len × d | none beyond max_len | BERT, GPT-2, ViT |
+| relative bias / ALiBi | added to attention scores | few / none | good | T5, some LLMs |
+| **RoPE** | rotates queries and keys | none | good with scaling tricks | Llama and most modern LLMs |
+
+#### Example 3: Relative distance with RoPE
+
+With RoPE, is the attention score between a query at position 7 and a key at position 4 the same as between a query at position 107 and a key at position 104 (for the same query and key vectors)?
+
+**Solution**
+
+**Yes**. RoPE makes the score depend only on the difference in positions: $7 - 4 = 3$ and $107 - 104 = 3$. The code above checks this numerically for distance 2.
+
+> 💡 **Common mistake:** feeding a model with learned absolute position embeddings a sequence longer than its maximum length (e.g. more than 512 tokens to BERT). It fails or silently truncates. Check the model's maximum context length and chunk longer texts.
+
+> ✅ **Check yourself:** Why does a transformer need positional encodings while an RNN doesn't?
+>
+> *Answer:* An RNN reads tokens one after another, so order is built into its computation. Self-attention treats the input as an unordered set (it gives the same result for shuffled tokens), so the order must be added explicitly.
+
+> **Key takeaways**
+> - Self-attention is **order-blind**; position information must be added.
+> - **Sinusoidal** encodings: fixed sine/cosine waves of many frequencies, added to embeddings; no parameters.
+> - **Learned absolute** embeddings are simple but limited to a maximum length; **relative** methods (T5 bias, ALiBi) encode distances.
+> - **RoPE** rotates queries and keys by position-dependent angles so attention depends on relative distance; it's the standard in modern LLMs.

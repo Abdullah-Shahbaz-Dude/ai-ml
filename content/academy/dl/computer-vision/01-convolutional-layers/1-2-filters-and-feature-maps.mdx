@@ -1,0 +1,147 @@
+---
+title: "1.2 Filters & Feature Maps"
+description: "How a convolution is computed step by step, how filters are learned instead of hand-designed, and how layers stack many feature maps together."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Convolutional Layers", "Filters", "Stacking Multiple Feature Maps"). Written in our own words.
+
+## Introduction
+
+A **filter** (or **kernel**) is a small grid of numbers, for example 3 × 3. A convolutional layer **slides** this filter over the image. At each position, it multiplies the filter's numbers by the pixels underneath, adds them up, and writes the result into an output grid. That output grid is called a **feature map**: it shows **where in the image** the filter's pattern appears, and how strongly.
+
+Think of a stencil for a particular shape. You slide it across a picture; wherever the picture matches the stencil's shape well, you mark a bright spot. When you're done, the marks form a map of "where this shape is". Each filter is a different stencil, and the network learns its own stencils.
+
+### 1.2.1 Convolution Step by Step
+
+For a greyscale image $X$ and a 3 × 3 filter $W$ with bias $b$, the output at row $i$, column $j$ is:
+
+$$
+Z_{i,j} = b + \sum_{u=0}^{2}\sum_{v=0}^{2} W_{u,v}\,X_{i+u,\;j+v}
+$$
+
+In words: place the filter's top-left corner at position $(i, j)$, multiply each of the 9 filter values by the pixel under it, add the 9 products, add the bias. Then move one step and repeat. (Strictly speaking, deep learning libraries compute **cross-correlation**, which doesn't flip the filter, but everyone calls it convolution, and since the filter is learned the difference doesn't matter.)
+
+With a 5 × 5 image and a 3 × 3 filter, the filter fits in $3 \times 3 = 9$ positions, so the output is **3 × 3**. In general, without padding, the output is smaller by (filter size − 1) in each direction (topic 1.3 shows how to control that).
+
+After the convolution, an **activation function** (usually ReLU) is applied to every value of the feature map, exactly like in a dense layer.
+
+#### Example 1: Compute one output
+
+Image patch and filter (a vertical-edge detector):
+
+$$
+X_{\text{patch}} = \begin{pmatrix} 10 & 10 & 0 \\ 10 & 10 & 0 \\ 10 & 10 & 0 \end{pmatrix}, \qquad W = \begin{pmatrix} 1 & 0 & -1 \\ 1 & 0 & -1 \\ 1 & 0 & -1 \end{pmatrix}, \qquad b = 0
+$$
+
+Compute the output value for this position.
+
+**Solution**
+
+Multiply element by element and add: each row gives $10\cdot1 + 10\cdot0 + 0\cdot(-1) = 10$. Three rows: $10 + 10 + 10 = 30$.
+
+The output is **30**: a strong response, because there's a bright-to-dark vertical edge here. On a flat area (all pixels equal), the +1s and −1s cancel and the output is **0**.
+
+#### Example 2: Slide the filter
+
+A 4 × 4 image has a vertical edge down the middle:
+
+$$
+X = \begin{pmatrix} 9 & 9 & 0 & 0 \\ 9 & 9 & 0 & 0 \\ 9 & 9 & 0 & 0 \\ 9 & 9 & 0 & 0 \end{pmatrix}
+$$
+
+Apply the filter from Example 1 (no padding). What's the 2 × 2 output?
+
+**Solution**
+
+Each 3 × 3 window covers three columns.
+
+- Columns 1–3 (values 9, 9, 0): each row gives $9 - 0 = 9$, total **27**.
+- Columns 2–4 (values 9, 0, 0): each row gives $9 - 0 = 9$, total **27**.
+
+Every row position gives the same results, so the output is
+$\begin{pmatrix} 27 & 27 \\ 27 & 27 \end{pmatrix}$:
+the edge is detected in both windows, because both contain the bright-to-dark transition.
+
+### 1.2.2 Learned Filters
+
+Before deep learning, computer vision engineers **designed** filters by hand: edge detectors (Sobel, Prewitt), blur filters, corner detectors. A CNN instead **learns** its filter values by gradient descent, just like any other weights. Training finds whichever filters are most useful for the task.
+
+What do learned filters look like?
+
+- **first layer**: almost always edge detectors at various orientations, colour-contrast detectors, and simple textures, remarkably similar to Hubel and Wiesel's cells and to hand-designed filters;
+- **middle layers**: corners, grids, circles, fur, text-like patterns;
+- **deep layers**: parts of objects (faces, wheels, eyes, leaves) and eventually whole object types.
+
+You can visualize first-layer filters directly as small images; deeper ones are visualized by finding the input patterns that activate them most.
+
+```python
+import torch
+from torch import nn
+
+image = torch.zeros(1, 1, 6, 6)
+image[..., :, :3] = 1.0                             # left half bright: a vertical edge in the middle
+
+conv = nn.Conv2d(1, 2, kernel_size=3, bias=False)
+with torch.no_grad():
+    conv.weight[0, 0] = torch.tensor([[1., 0., -1.]] * 3)                  # vertical-edge filter
+    conv.weight[1, 0] = torch.tensor([[1., 1., 1.], [0., 0., 0.], [-1., -1., -1.]])   # horizontal-edge filter
+
+maps = conv(image)
+print(maps[0, 0])          # strong responses along the vertical edge
+print(maps[0, 1])          # all zeros: there is no horizontal edge
+```
+
+> 🎬 **Animation idea:** a 3 × 3 filter glides over a pixel grid; at each stop, the 9 products appear briefly, sum into one number, and that number lights up its cell in the output grid. Below, a "learned filters" panel shows 16 random-noise filters gradually turning into clean edge and colour detectors as training epochs tick by.
+
+### 1.2.3 Stacking Feature Maps
+
+Real images have **channels**: a colour image has 3 (red, green, blue). Real conv layers also use **many filters** at once.
+
+- A filter always spans **all input channels**: on an RGB image, a "3 × 3" filter is really $3 \times 3 \times 3$. It looks at all three colours in its little window and produces **one** number per position.
+- A layer with $K$ filters produces $K$ feature maps. These are stacked into an output with **$K$ channels**.
+- The next conv layer treats those $K$ maps as its input channels, so its filters are $3 \times 3 \times K$.
+
+So a conv layer's output is a 3-D block (height × width × channels). PyTorch's order is **(batch, channels, height, width)**, usually written $N \times C \times H \times W$.
+
+The number of parameters of a conv layer:
+
+$$
+\text{params} = K \times (k_h \times k_w \times C_{\text{in}} + 1)
+$$
+
+where $K$ is the number of filters, $k_h \times k_w$ the filter size, $C_{\text{in}}$ the number of input channels, and the +1 is each filter's bias.
+
+A typical CNN **grows the number of channels** as it goes deeper (e.g. 64 → 128 → 256 → 512), while **shrinking** the height and width (with stride or pooling, topics 1.3–1.4). Early layers have few, simple features at high resolution; later layers have many complex features at low resolution.
+
+```python
+x = torch.randn(8, 3, 32, 32)                        # batch of 8 RGB 32x32 images
+layer1 = nn.Conv2d(3, 32, kernel_size=3, padding=1)
+layer2 = nn.Conv2d(32, 64, kernel_size=3, padding=1)
+h = torch.relu(layer1(x))
+print(h.shape)                                       # torch.Size([8, 32, 32, 32])
+print(torch.relu(layer2(h)).shape)                   # torch.Size([8, 64, 32, 32])
+print(layer2.weight.shape)                           # torch.Size([64, 32, 3, 3])
+```
+
+#### Example 3: Count parameters
+
+A conv layer receives 64 input channels and applies 128 filters of size 3 × 3. How many parameters does it have? What's the shape of its weight tensor in PyTorch?
+
+**Solution**
+
+Per filter: $3 \times 3 \times 64 = 576$ weights + 1 bias = 577. Total: $128 \times 577 = $ **73,856** parameters.
+
+Weight tensor shape: **(128, 64, 3, 3)** = (out channels, in channels, height, width), plus a bias of shape (128,).
+
+> 💡 **Common mistake:** thinking a "3 × 3 filter" on a 64-channel input has 9 weights. It has $3 \times 3 \times 64 = 576$: every filter covers all input channels.
+
+> ✅ **Check yourself:** What does one feature map represent?
+>
+> *Answer:* The response of one filter at every position of the input: a map of where (and how strongly) that filter's pattern appears in the image.
+
+> **Key takeaways**
+> - A convolution slides a small filter over the input, computing a weighted sum (+ bias) at each position, then applies an activation.
+> - Filters are **learned**: early layers learn edges and colours, deeper ones learn parts and objects.
+> - Each filter spans all input channels and produces one **feature map**; $K$ filters give $K$ output channels.
+> - Parameters = $K(k_h k_w C_{\text{in}} + 1)$; PyTorch tensors are $N \times C \times H \times W$.

@@ -1,0 +1,133 @@
+---
+title: "4.1 Vision Transformers (ViT)"
+description: "Treating an image as a sequence of patches and processing it with a transformer: how ViT works, how it compares with CNNs, and how DeiT and Swin made it practical with less data."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Vision Transformers"). Written in our own words. Transformers themselves are explained in the Sequences & Transformers tab, Chapter 04.
+
+## Introduction
+
+Transformers were invented for **text**: they read a sentence as a sequence of tokens and let every token "pay attention" to every other token (Sequences tab, topic 4.2). In 2020, a Google team asked a bold question: what if we treat an **image** as a sequence too, and feed it to an almost unchanged transformer?
+
+The answer was the **Vision Transformer (ViT)** (Dosovitskiy et al., "An Image is Worth 16x16 Words"). Trained on enough data, it matched or beat the best CNNs. Today, transformer-based vision models are behind many state-of-the-art systems, including the image side of multimodal models like CLIP (topic 4.3).
+
+Think of describing a photo by cutting it into a grid of square tiles, like a jigsaw puzzle, and laying the tiles out in a row. Each tile is a "word". The transformer reads all the words together, and works out how the tiles relate to each other to understand the whole picture.
+
+### 4.1.1 Images as Patch Sequences
+
+The ViT pipeline:
+
+1. **split into patches**: a 224 × 224 image is cut into non-overlapping 16 × 16 patches, giving $14 \times 14 = 196$ patches;
+2. **embed each patch**: flatten each patch ($16 \times 16 \times 3 = 768$ numbers) and multiply by a learned matrix to get a **patch embedding** vector of size $D$ (e.g. 768). In practice this is done with a **convolution** with kernel 16 and stride 16;
+3. **add a [CLS] token**: a special learned vector placed at the front of the sequence; its final state will summarize the whole image (an idea borrowed from BERT);
+4. **add position embeddings**: transformers have no built-in notion of order or location, so a learned vector for each position is added (Sequences tab, topic 4.3);
+5. **transformer encoder**: a stack of standard blocks (multi-head self-attention + feed-forward, with layer norm and residual connections). Every patch can attend to **every other patch**;
+6. **classification head**: take the final [CLS] vector (or the average of all patch vectors) and apply a linear layer for the classes.
+
+The sequence length is $1 + 196 = 197$ tokens for ViT-B/16 at 224 × 224. ("B/16" means the "Base" size with 16-pixel patches.)
+
+```python
+import torch
+from torch import nn
+
+class PatchEmbed(nn.Module):
+    def __init__(self, img=224, patch=16, in_ch=3, dim=768):
+        super().__init__()
+        self.proj = nn.Conv2d(in_ch, dim, kernel_size=patch, stride=patch)   # one vector per patch
+        self.cls = nn.Parameter(torch.zeros(1, 1, dim))
+        self.pos = nn.Parameter(torch.randn(1, (img // patch) ** 2 + 1, dim) * 0.02)
+
+    def forward(self, x):
+        x = self.proj(x).flatten(2).transpose(1, 2)           # (N, 196, dim)
+        cls = self.cls.expand(x.shape[0], -1, -1)
+        return torch.cat([cls, x], dim=1) + self.pos          # (N, 197, dim)
+
+embed = PatchEmbed()
+tokens = embed(torch.randn(2, 3, 224, 224))
+encoder = nn.TransformerEncoder(nn.TransformerEncoderLayer(768, nhead=12, dim_feedforward=3072,
+                                                           activation="gelu", batch_first=True, norm_first=True), num_layers=2)
+out = encoder(tokens)
+print(tokens.shape, out[:, 0].shape)                          # (2, 197, 768) and the [CLS] output (2, 768)
+```
+
+(A real ViT-B has 12 such layers; torchvision's `models.vit_b_16` provides it with pretrained weights.)
+
+> 🎬 **Animation idea:** a photo of a bird is sliced into a 14 × 14 grid; the tiles fly into a single row, each turning into a coloured bar (its embedding), with a gold "[CLS]" bar at the front. Attention lines then connect tiles: the bird's head tile links strongly to its wing and tail tiles. The [CLS] bar finally glows and outputs "bird".
+
+#### Example 1: Count the tokens
+
+How many tokens (including [CLS]) does a ViT with 16 × 16 patches use for a 384 × 384 image? With 32 × 32 patches on a 224 × 224 image?
+
+**Solution**
+
+- 384 / 16 = 24 patches per side → $24^2 = 576$ patches, plus [CLS] = **577** tokens.
+- 224 / 32 = 7 → $7^2 = 49$ patches, plus [CLS] = **50** tokens.
+
+Smaller patches or bigger images mean many more tokens, and self-attention's cost grows with the **square** of the number of tokens.
+
+### 4.1.2 ViT vs CNN
+
+The main difference is **built-in assumptions** (called **inductive biases**):
+
+- a **CNN** assumes that nearby pixels matter most (local filters) and that patterns look the same everywhere (weight sharing). These are good assumptions for images, so CNNs learn efficiently from **moderate amounts of data**;
+- a **ViT** assumes almost nothing: from the first layer, any patch can attend to any other, near or far. It has to **learn** what's useful from data. With small datasets it underperforms CNNs; with **very large** datasets (the original ViT was pretrained on 300 million images), its flexibility pays off and it matches or beats CNNs.
+
+| | CNN | ViT |
+|---|---|---|
+| receptive field | grows gradually with depth | **global from layer 1** |
+| built-in assumptions | locality, translation equivariance | very few |
+| data needed (from scratch) | moderate | **large** (or strong recipes / pretraining) |
+| scaling with data and size | good | **excellent** |
+| cost with high resolution | linear in pixels | quadratic in number of patches (for global attention) |
+| typical use today | edge devices, efficiency, many tasks | large-scale pretraining, multimodal models, top accuracy |
+
+Studies of trained ViTs found that some attention heads in early layers learn to attend **locally**, like convolutions, while others attend globally: the model discovers locality when it's useful.
+
+#### Example 2: Attention cost
+
+Self-attention compares every token with every other one. Roughly how much more attention computation does a 577-token input need than a 197-token input?
+
+**Solution**
+
+Cost grows with the square of the sequence length: $(577/197)^2 \approx 2.93^2 \approx 8.6$. So going from 224 to 384 resolution (with 16-pixel patches) makes the attention layers about **8.6×** more expensive.
+
+### 4.1.3 Data-Efficient ViTs
+
+Several ideas made vision transformers practical without hundreds of millions of private images:
+
+- **DeiT** (Data-efficient Image Transformers, Touvron et al., 2021): trained ViTs on **ImageNet alone** (1.2M images) using a strong recipe of heavy augmentation (RandAugment, Mixup, CutMix), stochastic depth and long training, plus **distillation** from a CNN teacher via an extra "distillation token". Results matched CNNs of similar size;
+- **self-supervised pretraining** (topic 4.2): MAE and DINO pretrain ViTs on unlabelled images, removing the need for huge labelled datasets;
+- **hierarchical transformers** like **Swin Transformer** (Liu et al., 2021): compute attention only within small **local windows**, shift the windows between layers so information flows across them, and **merge patches** to build a CNN-like pyramid of resolutions. Cost becomes roughly linear in image size, and the multi-scale features suit detection and segmentation;
+- **hybrids**: use a few convolutional layers as the "stem" before the transformer, or add convolutions inside blocks, getting CNN-like efficiency with transformer-like flexibility.
+
+```python
+from torchvision import models
+
+vit = models.vit_b_16(weights=models.ViT_B_16_Weights.DEFAULT).eval()
+swin = models.swin_t(weights=models.Swin_T_Weights.DEFAULT).eval()
+for name, m in [("ViT-B/16", vit), ("Swin-T", swin)]:
+    print(f"{name:9s} {sum(p.numel() for p in m.parameters())/1e6:.1f}M parameters")
+```
+
+For your own projects, the practical advice is the same as for CNNs: start from **pretrained** ViT or Swin weights and fine-tune (topic 3.1). Fine-tuning ViTs usually uses AdamW, a small learning rate, warm-up and layer-wise learning-rate decay (Training tab, topic 5.1).
+
+#### Example 3: Choose a model
+
+You have 20,000 labelled images and want to fine-tune either a ResNet-50 or a ViT-B/16, both pretrained on large datasets. Training from scratch is not an option. Does the ViT's need for lots of data rule it out?
+
+**Solution**
+
+No. The large-data requirement applies to **training from scratch**. Both models come **pretrained**, so both can be fine-tuned on 20,000 images; the pretrained ViT often matches or beats the ResNet. Compare both on your validation set, also considering speed and memory.
+
+> 💡 **Common mistake:** fine-tuning a ViT at a different image resolution without adjusting its **position embeddings**. A model pretrained with 196 patches has 196 position embeddings; at a larger resolution you need more, so they must be **interpolated** (torchvision and timm can do this). Otherwise the shapes won't match or accuracy drops.
+
+> ✅ **Check yourself:** Why does a ViT trained from scratch typically need more data than a CNN?
+>
+> *Answer:* CNNs have built-in assumptions (locality and weight sharing) that suit images, so they learn efficiently from less data. ViTs have very few such assumptions and must learn spatial relationships from data, which takes more examples (or strong augmentation, distillation, or self-supervised pretraining).
+
+> **Key takeaways**
+> - **ViT** splits an image into patches (e.g. 16 × 16), embeds each, adds a [CLS] token and position embeddings, and runs a standard transformer encoder.
+> - Every patch can attend to every other from the first layer; cost grows with the square of the number of patches.
+> - ViTs have fewer inductive biases than CNNs: weaker with little data from scratch, excellent at scale.
+> - **DeiT** (strong recipe + distillation), self-supervised pretraining and **Swin** (windowed, hierarchical attention) made ViTs practical; fine-tune pretrained ones.

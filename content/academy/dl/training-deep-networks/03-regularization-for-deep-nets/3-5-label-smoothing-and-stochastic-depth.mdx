@@ -1,0 +1,147 @@
+---
+title: "3.5 Label Smoothing & Stochastic Depth"
+description: "Two modern regularizers: label smoothing, which stops a classifier from becoming over-confident, and stochastic depth, which randomly skips whole residual blocks."
+order: 5
+---
+
+> **Book reference:** Beyond the book (Géron covers the foundations in Ch. 11); these techniques are standard in modern training recipes. Written in our own words.
+
+## Introduction
+
+The regularizers so far act on the **weights** (weight decay, max-norm), the **neurons** (dropout) or the **data** (augmentation). This topic adds two that act in less obvious places:
+
+- **label smoothing** changes the **targets** the network is trained on, so it stops chasing 100% certainty;
+- **stochastic depth** randomly removes whole **layers** (residual blocks) during training, making a deep network behave like an ensemble of shallower ones.
+
+Both are cheap, simple to add, and part of the standard recipes for training modern image classifiers and transformers.
+
+### 3.5.1 Label Smoothing
+
+With ordinary one-hot targets, the network is told that the correct class has probability **exactly 1** and all others exactly 0. Cross-entropy loss keeps decreasing as the predicted probability gets closer to 1, so the network keeps pushing the correct class's logit (raw score) **higher and higher**, forever.
+
+This has two downsides:
+
+- the model becomes **over-confident**: it says 99.9% even when it's wrong, so its probabilities are badly **calibrated**;
+- it can **overfit** to noisy or mislabelled examples, trying to be infinitely sure about them.
+
+**Label smoothing** (Szegedy et al., 2016) softens the targets. With smoothing $\varepsilon$ (e.g. 0.1) and $K$ classes:
+
+$$
+y_{\text{smooth}} = (1 - \varepsilon)\cdot y_{\text{one-hot}} + \frac{\varepsilon}{K}
+$$
+
+In words: take $\varepsilon$ of the probability mass away from the correct class and **spread it evenly** over all $K$ classes. The correct class's target becomes $1 - \varepsilon + \varepsilon/K$, and every other class gets $\varepsilon/K$.
+
+Think of a teacher grading with "you're right, but don't be smug": the answer is still marked correct, but a little credit is reserved for humility. Now the loss is **minimized at a finite logit**, so the network stops pushing to extremes.
+
+Effects:
+
+- better **calibration** (probabilities closer to real accuracy);
+- often a small **accuracy gain**, especially for image classification and translation;
+- more robustness to **label noise**.
+
+A caveat: label smoothing can hurt when you later use the model's features or probabilities for other purposes, such as **knowledge distillation** (Frontier tab, topic 3.2), because it erases some information about which wrong classes are "close".
+
+In PyTorch it's a single argument:
+
+```python
+import torch
+from torch import nn
+
+logits = torch.tensor([[4.0, 1.0, 0.5]])
+target = torch.tensor([0])
+plain = nn.CrossEntropyLoss()(logits, target)
+smooth = nn.CrossEntropyLoss(label_smoothing=0.1)(logits, target)
+print(f"plain {plain:.3f}  smoothed {smooth:.3f}")
+```
+
+> 🎬 **Animation idea:** a bar chart of the target distribution for 5 classes. The one-hot target is one bar at 1.0. A slider for ε lowers that bar and raises the other four evenly. Next to it, the network's predicted bars stop climbing to the ceiling and settle just below the smoothed target.
+
+#### Example 1: Smooth the targets
+
+A 4-class problem uses label smoothing with $\varepsilon = 0.1$. The true class is class 2. What's the smoothed target vector?
+
+**Solution**
+
+Each class gets $\varepsilon/K = 0.1/4 = 0.025$. The true class gets $1 - 0.1 + 0.025 = 0.925$.
+
+Target: **(0.025, 0.925, 0.025, 0.025)** for classes 1–4. It still adds up to 1.
+
+#### Example 2: Why the logits stop growing
+
+With hard targets, why does the loss keep decreasing as the correct logit grows from 10 to 20 to 30? Why doesn't that happen with smoothing?
+
+**Solution**
+
+With hard targets the loss is $-\ln p_{\text{correct}}$. As the logit grows, $p_{\text{correct}}$ gets closer and closer to 1 and the loss keeps shrinking towards 0. There's always a reward for pushing further.
+
+With smoothing, the target for every wrong class is $\varepsilon/K > 0$. If the correct logit grows too much, the predicted probabilities of the wrong classes fall far **below** their targets, and the loss terms for them grow. The total loss has a minimum at a **finite** gap between the logits, so pushing further is penalized.
+
+### 3.5.2 Stochastic Depth
+
+**Stochastic depth** (Huang et al., 2016), also called **DropPath**, applies the dropout idea to whole **residual blocks**. Recall that a residual block computes $\mathbf{y} = \mathbf{x} + F(\mathbf{x})$ (topic 1.5). During training, for each block and each example:
+
+- with probability $p$ (the **drop rate**), skip the branch entirely: $\mathbf{y} = \mathbf{x}$;
+- otherwise, compute it as usual and scale it up: $\mathbf{y} = \mathbf{x} + \frac{1}{1-p}F(\mathbf{x})$ (the same "inverted" scaling as dropout, so expected values match at test time).
+
+At test time, every block is used, with no scaling.
+
+Why does this help?
+
+- each training step trains a randomly **shorter** network, which is faster and has shorter gradient paths;
+- the network can't rely on any single block, so each block learns to make a useful, independent refinement;
+- the full network at test time acts like an **ensemble** of networks of many depths.
+
+The drop rate usually **increases linearly with depth**: the first block is almost never dropped (it builds basic features everyone needs), the last ones are dropped most often (e.g. up to 0.1–0.3 in big models). Stochastic depth is standard in modern vision models such as ConvNeXt and vision transformers (Computer Vision tab).
+
+```python
+class DropPath(nn.Module):
+    def __init__(self, p=0.1):
+        super().__init__()
+        self.p = p
+
+    def forward(self, x):
+        if not self.training or self.p == 0:
+            return x
+        keep = torch.rand(x.shape[0], *([1] * (x.ndim - 1)), device=x.device) >= self.p   # one coin per example
+        return x * keep / (1 - self.p)
+
+class Block(nn.Module):
+    def __init__(self, dim, drop_path):
+        super().__init__()
+        self.f = nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, 4 * dim), nn.GELU(), nn.Linear(4 * dim, dim))
+        self.drop_path = DropPath(drop_path)
+
+    def forward(self, x):
+        return x + self.drop_path(self.f(x))
+
+depth, max_rate = 12, 0.2
+blocks = nn.Sequential(*[Block(64, max_rate * i / (depth - 1)) for i in range(depth)])   # 0.0 up to 0.2
+print([round(b.drop_path.p, 3) for b in blocks])
+```
+
+Other tricks in the same family you may meet in training recipes:
+
+- **EMA of weights**: keep an exponential moving average of the weights during training and evaluate with it; often slightly better and more stable;
+- **gradient noise**, **shake-shake** and **ShakeDrop**: other ways to inject randomness into deep residual networks;
+- **R-Drop** and **consistency regularization**: encourage two dropout-perturbed predictions of the same input to agree.
+
+#### Example 3: Expected depth
+
+A network has 12 residual blocks, with drop rates increasing linearly from 0 (block 1) to 0.22 (block 12), i.e. 0, 0.02, 0.04, …, 0.22. How many blocks are active on average during training?
+
+**Solution**
+
+The average drop rate is $(0 + 0.22)/2 = 0.11$. Expected dropped blocks $= 12 \times 0.11 = 1.32$. On average about **10.7 of 12** blocks are active per example, so training is roughly 11% cheaper in those blocks, and each example sees a slightly different, shorter network.
+
+> 💡 **Common mistake:** combining strong label smoothing with Mixup/CutMix and a high dropout rate and then wondering why the model underfits. These regularizers stack. If training accuracy stays low, reduce some of them.
+
+> ✅ **Check yourself:** What problem does label smoothing solve, and what does it change?
+>
+> *Answer:* It prevents the network from becoming over-confident by pushing its correct-class logit ever higher. It changes the training targets: a small amount $\varepsilon$ of probability is moved from the true class and spread over all classes.
+
+> **Key takeaways**
+> - **Label smoothing** replaces one-hot targets with $(1-\varepsilon)\,y + \varepsilon/K$; it improves calibration, often accuracy, and robustness to label noise. Use `CrossEntropyLoss(label_smoothing=0.1)`.
+> - **Stochastic depth / DropPath** randomly skips whole residual blocks in training (scaled like dropout), with drop rates growing with depth.
+> - Both are standard in modern recipes; other related tricks include **EMA weights** and consistency regularization.
+> - Regularizers stack: if the model underfits, dial some of them back.

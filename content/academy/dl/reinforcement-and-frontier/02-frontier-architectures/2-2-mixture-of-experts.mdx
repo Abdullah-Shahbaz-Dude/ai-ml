@@ -1,0 +1,154 @@
+---
+title: "2.2 Mixture of Experts"
+description: "Making models much bigger without making them much slower: sparse expert layers, how a router picks experts for each token, load balancing, and the trade-offs of MoE models."
+order: 2
+---
+
+> **Book reference:** Beyond the book. Written in our own words.
+
+## Introduction
+
+Bigger models generally perform better, but in a normal ("**dense**") network, every parameter is used for every input. Doubling the parameters doubles the computation for every token. That gets very expensive.
+
+A **mixture of experts (MoE)** breaks this link. The model contains many **expert** sub-networks, but for each input, a small **router** picks only a **few** of them to run. The model can have a huge total number of parameters (lots of knowledge), while each token only pays for the few experts it uses.
+
+Think of a large hospital. It employs hundreds of specialists, but each patient sees only one or two of them, chosen by a triage nurse at the entrance. The hospital as a whole knows a lot; each visit is still quick. The specialists are the experts, the triage nurse is the router.
+
+MoE layers are used in several of the largest language models (e.g. Mixtral, DeepSeek-V3, and reportedly some proprietary frontier models), and also in vision and multimodal models.
+
+### 2.2.1 Sparse Experts
+
+In a transformer (Sequences tab, topic 4.4), each block has an attention sub-layer and a **feed-forward network (FFN)**, which holds most of the parameters. An **MoE layer** replaces the single FFN with:
+
+- $E$ **experts**: $E$ separate FFNs (e.g. 8, 64 or even 256), each with its own weights;
+- a **router** (or **gate**): a small linear layer that, for each token, produces a score for every expert.
+
+For each token, only the **top-$k$** experts (usually $k = 1$ or $2$) are run, and their outputs are combined, weighted by the router's scores. All other experts are skipped for that token. This is **sparse activation** or **conditional computation**.
+
+So we distinguish:
+
+- **total parameters**: all experts together (determines memory needed to store the model);
+- **active parameters** per token: the shared parts plus the $k$ chosen experts (determines computation per token).
+
+For example, Mixtral 8×7B has about **47 billion** total parameters but only about **13 billion** active per token (2 of 8 experts per layer, plus shared attention layers), so it runs at roughly the cost of a 13B dense model while performing much better than one.
+
+#### Example 1: Total vs active parameters
+
+A model has 32 MoE layers, each with 8 experts of 100 million parameters, and uses top-2 routing. Other (shared) parameters total 2 billion. What are the total and active parameter counts?
+
+**Solution**
+
+- Expert parameters: $32 \times 8 \times 0.1\text{B} = 25.6$B. Total: $25.6 + 2 = $ **27.6 billion**.
+- Active per token: $32 \times 2 \times 0.1\text{B} = 6.4$B experts + 2B shared = **8.4 billion**.
+
+Each token uses about 30% of the parameters.
+
+### 2.2.2 Routing
+
+The router for a token with vector $\mathbf{x}$:
+
+1. computes scores $\mathbf{s} = W_r\mathbf{x}$ (one per expert) and turns them into probabilities $\mathbf{g} = \text{softmax}(\mathbf{s})$;
+2. selects the top-$k$ experts by score;
+3. computes the layer output as a weighted sum of those experts' outputs:
+
+$$
+\mathbf{y} = \sum_{i \in \text{top-}k} g_i\,\text{Expert}_i(\mathbf{x})
+$$
+
+(often with the top-$k$ weights renormalized to sum to 1).
+
+The router is trained along with everything else. Because the selected experts' outputs are multiplied by $g_i$, gradients flow into the router and teach it which experts help for which tokens.
+
+**Load balancing** is the crucial practical problem. Left alone, routers tend to send most tokens to a few favourite experts. Those experts get more training, become better, and attract even more tokens, while others are rarely used ("expert collapse"). Also, on hardware, experts usually live on different GPUs, so an overloaded expert slows everything down.
+
+Fixes:
+
+- an **auxiliary load-balancing loss** that penalizes uneven usage, encouraging roughly equal numbers of tokens per expert;
+- a **capacity factor**: each expert accepts at most a fixed number of tokens per batch; overflow tokens skip the layer (passing through the residual connection);
+- **router noise** during training, and newer "auxiliary-loss-free" balancing methods that adjust per-expert biases.
+
+What do experts learn? Studies find they often specialize in **syntactic** or token-level patterns (punctuation, certain word types, code tokens, particular languages) rather than neat human topics like "biology" or "law".
+
+```python
+import torch
+from torch import nn
+
+class MoELayer(nn.Module):
+    def __init__(self, d_model=64, d_ff=256, n_experts=8, k=2):
+        super().__init__()
+        self.k = k
+        self.router = nn.Linear(d_model, n_experts, bias=False)
+        self.experts = nn.ModuleList(
+            nn.Sequential(nn.Linear(d_model, d_ff), nn.GELU(), nn.Linear(d_ff, d_model)) for _ in range(n_experts))
+
+    def forward(self, x):                                       # x: (tokens, d_model)
+        probs = self.router(x).softmax(dim=-1)                  # (tokens, n_experts)
+        top_p, top_i = probs.topk(self.k, dim=-1)
+        top_p = top_p / top_p.sum(dim=-1, keepdim=True)         # renormalize the k weights
+        out = torch.zeros_like(x)
+        for slot in range(self.k):
+            for e, expert in enumerate(self.experts):
+                mask = top_i[:, slot] == e                      # tokens routed to expert e in this slot
+                if mask.any():
+                    out[mask] += top_p[mask, slot, None] * expert(x[mask])
+        load = torch.bincount(top_i.flatten(), minlength=len(self.experts)).float()
+        return out, load / load.sum()                           # output and fraction of routing per expert
+
+moe = MoELayer()
+y, load = moe(torch.randn(100, 64))
+print(y.shape, [round(v, 2) for v in load.tolist()])           # ideally close to 1/8 each
+```
+
+> 🎬 **Animation idea:** a stream of coloured token blocks arrives at a router. Each token sprouts two arrows to two of eight expert boxes, which light up as they process it. A bar chart below shows how many tokens each expert received; turning on the balancing loss evens out the bars.
+
+#### Example 2: Combine expert outputs
+
+For one token, the router's softmax probabilities over 4 experts are (0.5, 0.3, 0.15, 0.05). With top-2 routing and renormalized weights, which experts run and with what weights? If their (1-D) outputs are 2.0 and −1.0, what's the layer output?
+
+**Solution**
+
+Top-2: experts 1 (0.5) and 2 (0.3). Renormalized: $0.5/0.8 = 0.625$ and $0.3/0.8 = 0.375$.
+
+Output: $0.625 \times 2.0 + 0.375 \times (-1.0) = 1.25 - 0.375 = $ **0.875**.
+
+### 2.2.3 Trade-offs
+
+| Advantages | Disadvantages |
+|---|---|
+| much more capacity (total parameters) for the same compute per token | **memory**: all experts must be stored (and loaded), even though few are used per token |
+| faster training to a given quality than a dense model with the same compute | **communication**: tokens must be sent to the GPUs holding their experts ("expert parallelism"), which can be a bottleneck |
+| specialization can improve quality | **training instability** and load-balancing difficulties |
+| inference cost scales with active parameters | **fine-tuning** can be trickier (overfitting, routing shifts) |
+| | small batches may use experts unevenly, making serving less efficient |
+
+When MoE is attractive:
+
+- training **very large** models where compute, not memory, is the main limit;
+- serving at **large scale**, where many requests in parallel keep all experts busy.
+
+When dense models are simpler and better:
+
+- small models, limited GPU memory, on-device deployment (Chapter 03), or small-batch serving.
+
+#### Example 3: Memory vs compute
+
+A dense 13B model and an MoE with 47B total / 13B active parameters are both stored in 16-bit precision. Roughly how much memory do their weights need, and how does their compute per token compare?
+
+**Solution**
+
+- Dense: $13 \times 10^9 \times 2$ bytes ≈ **26 GB**. MoE: $47 \times 10^9 \times 2$ ≈ **94 GB**.
+- Compute per token: about the **same** (both use ~13B parameters per token).
+
+The MoE needs about 3.6× the memory for similar per-token compute, in exchange for better quality.
+
+> 💡 **Common mistake:** describing an MoE model's speed by its **total** parameter count, or its memory needs by its **active** count. Compute per token follows the **active** parameters; memory follows the **total** parameters.
+
+> ✅ **Check yourself:** What problem does the load-balancing loss solve in MoE training?
+>
+> *Answer:* Without it, the router tends to send most tokens to a few experts, which then improve and attract even more tokens, leaving other experts untrained and creating hardware bottlenecks. The loss encourages tokens to be spread evenly across experts.
+
+> **Key takeaways**
+> - An **MoE layer** replaces one FFN with many **experts** and a **router** that sends each token to the top-$k$ (usually 1–2) experts.
+> - **Total** parameters (memory) can be much larger than **active** parameters (compute per token).
+> - Routing needs **load balancing** (auxiliary losses, capacity limits) to avoid expert collapse and hardware bottlenecks.
+> - Trade-offs: more capacity per FLOP versus higher memory, communication costs and training complexity.

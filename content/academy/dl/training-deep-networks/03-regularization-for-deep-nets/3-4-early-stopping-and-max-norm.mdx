@@ -1,0 +1,164 @@
+---
+title: "3.4 Early Stopping & Max-Norm"
+description: "Stopping training at the right moment using validation performance, and capping the size of each neuron's weight vector with max-norm constraints."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Early Stopping") and Ch. 11 ("Max-Norm Regularization"). Written in our own words.
+
+## Introduction
+
+Overfitting usually doesn't happen all at once. During training, the validation error first goes **down** with the training error. Then, at some point, it **levels off and starts rising** while the training error keeps falling: the network has started memorizing noise.
+
+**Early stopping** simply stops training at that turning point and keeps the best model seen. It's so simple and effective that Geoffrey Hinton called it a "beautiful free lunch". Think of baking bread: you don't follow the recipe's time blindly; you check the bread and take it out when it's golden, before it burns.
+
+**Max-norm** is a different, gentler regularizer: rather than penalizing large weights, it puts a **hard cap** on how large each neuron's incoming weights can get.
+
+### 3.4.1 Early Stopping in Practice
+
+The procedure:
+
+1. after every epoch (or every N steps), measure the loss or metric on a **validation set**;
+2. if it's the **best so far**, save the model (a checkpoint);
+3. if it hasn't improved for **patience** epochs in a row, stop;
+4. **restore** the best checkpoint.
+
+Key settings:
+
+- **patience**: how many epochs without improvement to tolerate (often 5–20). Validation curves are noisy, so stopping at the first bad epoch would be premature;
+- **min_delta**: the smallest change that counts as an improvement (e.g. 0.001), so tiny random wiggles don't reset the counter;
+- **what to monitor**: validation **loss** is smooth and sensitive; a validation **metric** (accuracy, F1) is what you care about. Either works; be consistent.
+
+PyTorch has no built-in early stopping (frameworks like PyTorch Lightning do), but it's a few lines:
+
+```python
+import copy
+import torch
+from torch import nn
+
+class EarlyStopping:
+    def __init__(self, patience=10, min_delta=1e-3):
+        self.patience, self.min_delta = patience, min_delta
+        self.best, self.bad_epochs, self.best_state = float("inf"), 0, None
+
+    def step(self, val_loss, model):
+        if val_loss < self.best - self.min_delta:
+            self.best, self.bad_epochs = val_loss, 0
+            self.best_state = copy.deepcopy(model.state_dict())     # keep the best weights
+        else:
+            self.bad_epochs += 1
+        return self.bad_epochs >= self.patience                       # True means "stop now"
+
+model = nn.Linear(10, 1)
+stopper = EarlyStopping(patience=3)
+fake_val_losses = [0.9, 0.7, 0.6, 0.62, 0.61, 0.63, 0.64]
+for epoch, vl in enumerate(fake_val_losses):
+    if stopper.step(vl, model):
+        print(f"stopping at epoch {epoch}, best val loss {stopper.best}")
+        break
+model.load_state_dict(stopper.best_state)
+```
+
+How it relates to other regularizers:
+
+- early stopping limits how far the weights can travel from their small initial values, which has an effect similar to **L2 regularization**;
+- it combines well with everything else (dropout, weight decay, augmentation);
+- with modern schedules like **cosine decay** or **one-cycle** (topic 2.3), the learning rate is planned for a fixed length, so stopping early also cuts the schedule short. A common approach is to pick the number of epochs once with early stopping, then retrain with that fixed length.
+
+A curious exception: in very large models, validation error can go down, up, and then **down again** ("**double descent**"). Patience that's too short can stop just before the second improvement. This is mostly relevant for very over-parameterized models trained a long time.
+
+> 🎬 **Animation idea:** training and validation loss curves draw themselves epoch by epoch. A green star marks each new best validation point; a counter "bad epochs: 1, 2, 3…" ticks up after the minimum; when it hits the patience, the curves freeze and a dotted line snaps back to the green star.
+
+#### Example 1: When does it stop?
+
+Validation losses by epoch: 0.80, 0.65, 0.58, 0.55, 0.56, 0.54, 0.57, 0.58, 0.59. Patience = 3, min_delta = 0. When does training stop and which epoch's weights are kept? (First epoch is epoch 1.)
+
+**Solution**
+
+- Best values: epoch 4 (0.55), then epoch 6 (0.54) is a new best and resets the counter.
+- Epochs 7, 8, 9 (0.57, 0.58, 0.59) don't improve: bad epochs = 1, 2, 3.
+
+Training stops after **epoch 9**, and the **epoch 6** weights (0.54) are restored.
+
+#### Example 2: The effect of min_delta
+
+Same losses, but with min_delta = 0.02. What changes?
+
+**Solution**
+
+An epoch only counts as improving if it beats the best by more than 0.02.
+
+- Epoch 4: 0.55 < 0.58 − 0.02 = 0.56 ✔, new best 0.55.
+- Epoch 5: 0.56, not better → bad 1.
+- Epoch 6: 0.54, needs < 0.53 → not enough → bad 2.
+- Epoch 7: 0.57 → bad 3 → **stop after epoch 7**.
+
+The best saved weights are from **epoch 4** (0.55). min_delta made the stopper ignore the small 0.01 gain at epoch 6.
+
+### 3.4.2 Max-Norm Constraints
+
+**Max-norm regularization** caps the **length** of each neuron's incoming weight vector $\mathbf{w}$:
+
+$$
+\|\mathbf{w}\|_2 \le r
+$$
+
+where $\|\mathbf{w}\|_2$ is the ordinary (Euclidean) length of the vector and $r$ is the **max-norm** hyperparameter (often around 3 or 4). It's not a penalty added to the loss. After **every training step**, any neuron whose weights got too long is **rescaled** back onto the boundary:
+
+$$
+\mathbf{w} \leftarrow \mathbf{w}\cdot\frac{r}{\|\mathbf{w}\|_2} \quad\text{if } \|\mathbf{w}\|_2 > r
+$$
+
+Neurons whose weights are within the limit are left untouched.
+
+Why use it?
+
+- it **stops weights from growing without bound**, which reduces overfitting;
+- it helps **stabilize** training, and pairs especially well with **dropout** (the original dropout paper used both together with high learning rates);
+- unlike L2, it doesn't shrink weights that are already within the limit.
+
+Smaller $r$ means stronger regularization. In PyTorch, apply it after `optimizer.step()`:
+
+```python
+def apply_max_norm(model, max_norm=3.0):
+    with torch.no_grad():
+        for m in model.modules():
+            if isinstance(m, nn.Linear):
+                norms = m.weight.norm(dim=1, keepdim=True)            # one norm per output neuron (row)
+                m.weight.mul_(torch.clamp(max_norm / (norms + 1e-8), max=1.0))
+
+mlp = nn.Sequential(nn.Linear(20, 64), nn.ReLU(), nn.Dropout(0.5), nn.Linear(64, 1))
+opt = torch.optim.SGD(mlp.parameters(), lr=0.1, momentum=0.9)
+X, y = torch.randn(32, 20), torch.randn(32, 1)
+opt.zero_grad()
+nn.functional.mse_loss(mlp(X), y).backward()
+opt.step()
+apply_max_norm(mlp, max_norm=3.0)
+print(mlp[0].weight.norm(dim=1).max())
+```
+
+In `nn.Linear`, each **row** of `weight` holds the incoming weights of one output neuron, which is why the norm is taken along `dim=1`. (For convolutions, apply it per output filter.)
+
+A related idea is **weight normalization** and **spectral normalization** (used in GANs, Generative tab, topic 2.2), which control the size of whole weight matrices.
+
+#### Example 3: Apply max-norm
+
+A neuron's weights are $\mathbf{w} = (4, 0, 3)$ and the max-norm is $r = 2.5$. What are the weights after the constraint is applied? What if $\mathbf{w} = (1, 1, 1)$?
+
+**Solution**
+
+First vector: $\|\mathbf{w}\| = \sqrt{16 + 0 + 9} = 5 > 2.5$. Scale by $2.5/5 = 0.5$: $\mathbf{w} = (2, 0, 1.5)$, length 2.5.
+
+Second vector: $\|\mathbf{w}\| = \sqrt{3} \approx 1.73 \le 2.5$, so it's **unchanged**.
+
+> 💡 **Common mistake:** using the **test set** to decide when to stop. That makes the test score optimistically biased, because the test set has been used to make a training decision. Early stopping must use a separate **validation** set.
+
+> ✅ **Check yourself:** Why do early-stopping implementations use patience instead of stopping the first time the validation loss goes up?
+>
+> *Answer:* Validation loss is noisy: it often goes up for an epoch or two and then improves again. Patience lets training continue through these random bumps and only stops when the lack of improvement is sustained.
+
+> **Key takeaways**
+> - **Early stopping**: monitor validation performance, save the best checkpoint, stop after **patience** epochs without improvement (beyond **min_delta**), restore the best weights.
+> - It's cheap, effective and combines with all other regularizers; never use the test set for it.
+> - **Max-norm** rescales each neuron's weight vector after every step so its length stays $\le r$ (typically 3–4).
+> - Max-norm pairs well with dropout and high learning rates; smaller $r$ is stronger regularization.

@@ -1,0 +1,145 @@
+---
+title: "2.4 Conditional GANs & Image-to-Image"
+description: "Controlling what a GAN generates with labels, and translating one kind of image into another: pix2pix with paired examples and CycleGAN when no pairs exist."
+order: 4
+---
+
+> **Book reference:** Beyond the book (Géron mentions conditional GANs in Ch. 17). Written in our own words.
+
+## Introduction
+
+An ordinary GAN generates random samples: you can't ask it for "a 7" or "a cat". A **conditional GAN** takes an extra input, a **condition**, that tells it what to generate. The condition can be a class label, a text description, or even a whole **image**.
+
+When the condition is an image, we get **image-to-image translation**: turning a sketch into a photo, a map into a satellite view, a daytime scene into night, a horse into a zebra. Think of a skilled illustrator who's handed a rough pencil outline and asked to produce a finished, coloured painting that keeps the same composition. The outline is the condition; the illustrator is the generator.
+
+### 2.4.1 Conditional GANs
+
+**Conditional GANs (cGANs)** (Mirza and Osindero, 2014) give the condition $\mathbf{y}$ to **both** networks:
+
+- the **generator** receives the noise $\mathbf{z}$ **and** the condition $\mathbf{y}$, and produces $G(\mathbf{z}, \mathbf{y})$;
+- the **discriminator** receives an example **and** the condition, and judges "is this a **real example of class $\mathbf{y}$**?"
+
+This second point is important: the discriminator rejects fakes that are realistic but **don't match** the condition (e.g. a realistic "3" when "7" was requested), so the generator learns to respect the condition.
+
+How to feed the label:
+
+- **concatenate** a one-hot vector or a learned **embedding** of the label to the noise (generator) and to the input or features (discriminator);
+- more powerful: **conditional batch normalization** (the label sets the normalization's scale and shift) in the generator, and a **projection discriminator** (dot product between the label embedding and the discriminator's features). These are used in **BigGAN** (2018), which generated high-quality ImageNet images across 1,000 classes.
+
+```python
+import torch
+from torch import nn
+
+n_classes, latent_dim = 10, 64
+
+class CondGenerator(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.label_emb = nn.Embedding(n_classes, 16)
+        self.net = nn.Sequential(nn.Linear(latent_dim + 16, 256), nn.ReLU(), nn.Linear(256, 784), nn.Tanh())
+
+    def forward(self, z, y):
+        return self.net(torch.cat([z, self.label_emb(y)], dim=1))
+
+class CondDiscriminator(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.label_emb = nn.Embedding(n_classes, 16)
+        self.net = nn.Sequential(nn.Linear(784 + 16, 256), nn.LeakyReLU(0.2), nn.Linear(256, 1))
+
+    def forward(self, x, y):
+        return self.net(torch.cat([x, self.label_emb(y)], dim=1))
+
+G, D = CondGenerator(), CondDiscriminator()
+sevens = G(torch.randn(5, latent_dim), torch.full((5,), 7))    # ask for five "7"s
+print(sevens.shape, D(sevens, torch.full((5,), 7)).shape)
+```
+
+Training is the same loop as in topic 2.1, with the real examples' labels passed to the discriminator and random (or matching) labels used for fakes.
+
+A related design, **AC-GAN** (auxiliary classifier GAN), has the discriminator also **predict the class** of each example, adding a classification loss for both networks.
+
+> 🎬 **Animation idea:** a grid of generated digits: rows are different noise vectors, columns are the condition label 0–9. Each column shows the same digit in different "handwriting styles" (from the noise), and each row keeps the same style across all ten digits.
+
+#### Example 1: The discriminator's job
+
+A conditional GAN is asked for a "dog" and produces a very realistic cat. What should the conditional discriminator say, and why does that matter?
+
+**Solution**
+
+It should label it **fake**: it's not a real example **of a dog**, even though it's a realistic image. If the discriminator only checked realism, the generator could ignore the condition. Checking the image–condition pair forces the generator to produce what was asked for.
+
+### 2.4.2 pix2pix & CycleGAN
+
+**pix2pix** (Isola et al., 2017) translates images when you have **paired** examples: for each input image (e.g. a building's facade labels, an edge map, a daytime photo), you have the matching output image.
+
+- **generator**: a **U-Net** (Computer Vision tab, topic 3.3): an encoder–decoder with skip connections, so fine details and edges from the input can pass directly to the output. (Randomness comes from dropout rather than an explicit noise vector.)
+- **discriminator**: a **PatchGAN**: instead of one real/fake score for the whole image, it outputs a grid of scores, each judging whether a local patch (e.g. 70 × 70 pixels) looks real. This focuses it on textures and sharp details.
+- **loss**: the adversarial loss **plus** an **L1 reconstruction loss** between the output and the true target image:
+
+$$
+L_G = L_{\text{adv}} + \lambda\,\|G(\mathbf{x}) - \mathbf{y}\|_1
+$$
+
+The L1 term keeps the output close to the correct answer in overall content (λ is often 100); the adversarial term makes it **sharp** rather than blurry (an L1 loss alone gives blurry, averaged results).
+
+**CycleGAN** (Zhu et al., 2017) handles the much more common case where you have **no pairs**: a collection of horse photos and a separate collection of zebra photos, but no "the same horse as a zebra" image.
+
+It trains **two generators** and **two discriminators**:
+
+- $G: X \to Y$ (horse → zebra) and $F: Y \to X$ (zebra → horse);
+- $D_Y$ judges real vs fake zebras; $D_X$ judges real vs fake horses.
+
+The key extra ingredient is the **cycle-consistency loss**: translating to the other domain and back should return the original image.
+
+$$
+L_{\text{cyc}} = \|F(G(\mathbf{x})) - \mathbf{x}\|_1 + \|G(F(\mathbf{y})) - \mathbf{y}\|_1
+$$
+
+Without it, $G$ could turn every horse into any random zebra. With it, the zebra must keep enough of the horse's pose and background to be turned back into the same horse. Think of translating a sentence into French and back into English: if the round trip gives back your original sentence, the translation probably preserved the meaning.
+
+Uses of image-to-image translation: photo enhancement, style transfer (photo ↔ painting), domain adaptation (synthetic → real-looking images for training), medical imaging (MRI ↔ CT), colourization, and map ↔ aerial photo. Today, diffusion-based methods (Chapter 03, e.g. ControlNet and image-conditioned diffusion) often do these tasks with higher quality, but pix2pix and CycleGAN remain fast, simple and instructive.
+
+```python
+def cycle_losses(G_xy, G_yx, x, y, lam=10.0):
+    fake_y, fake_x = G_xy(x), G_yx(y)
+    cyc = (G_yx(fake_y) - x).abs().mean() + (G_xy(fake_x) - y).abs().mean()   # back-translation should match
+    return fake_y, fake_x, lam * cyc
+
+G_xy = nn.Sequential(nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(), nn.Conv2d(16, 3, 3, padding=1), nn.Tanh())   # toy generators
+G_yx = nn.Sequential(nn.Conv2d(3, 16, 3, padding=1), nn.ReLU(), nn.Conv2d(16, 3, 3, padding=1), nn.Tanh())
+x, y = torch.rand(2, 3, 64, 64) * 2 - 1, torch.rand(2, 3, 64, 64) * 2 - 1
+_, _, cyc = cycle_losses(G_xy, G_yx, x, y)
+print(round(cyc.item(), 3))
+```
+
+#### Example 2: Paired or unpaired?
+
+Which method fits each task? (a) You have 5,000 pairs of satellite images and the matching map tiles. (b) You have 3,000 summer landscape photos and 3,000 winter landscape photos of **different** places. (c) You want to generate handwritten digits of a requested class.
+
+**Solution**
+
+(a) **pix2pix** (paired data). (b) **CycleGAN** (unpaired domains). (c) A **conditional GAN** with class labels.
+
+#### Example 3: Why both losses in pix2pix?
+
+What goes wrong if pix2pix is trained with only the L1 loss? With only the adversarial loss?
+
+**Solution**
+
+- **L1 only**: outputs are close to the target on average but **blurry**, because averaging several plausible answers minimizes L1 (e.g. uncertain textures become smooth).
+- **Adversarial only**: outputs look realistic and sharp but may **not match** the input's content (e.g. a building with different windows from the input layout).
+
+Together, the L1 term enforces the correct content and the adversarial term enforces realism.
+
+> 💡 **Common mistake:** expecting CycleGAN to make large **geometric** changes (e.g. turning a cat into a dog with a different body shape). Cycle consistency encourages preserving structure, so CycleGAN is best at changing **appearance** (texture, colour, style) while keeping layout similar.
+
+> ✅ **Check yourself:** What problem does CycleGAN's cycle-consistency loss solve?
+>
+> *Answer:* With unpaired data, the adversarial loss alone only requires outputs to look like the target domain, not to correspond to the specific input. Requiring that translating there and back recovers the original forces the translation to preserve the input's content.
+
+> **Key takeaways**
+> - **Conditional GANs** give a condition (label, text, image) to both $G$ and $D$; $D$ judges realism **and** consistency with the condition (BigGAN, AC-GAN).
+> - **pix2pix**: paired image-to-image translation with a U-Net generator, PatchGAN discriminator, and adversarial + **L1** losses.
+> - **CycleGAN**: unpaired translation with two generators, two discriminators and a **cycle-consistency** loss.
+> - Best for appearance changes; diffusion-based methods now often lead in quality.

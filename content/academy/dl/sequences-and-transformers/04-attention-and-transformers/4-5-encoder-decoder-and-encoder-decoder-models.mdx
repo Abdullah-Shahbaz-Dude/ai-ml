@@ -1,0 +1,131 @@
+---
+title: "4.5 Encoder, Decoder & Encoder-Decoder Models"
+description: "The three families of transformer models: BERT-style encoders for understanding, GPT-style decoders for generation, T5-style encoder-decoders for transformation, and how to choose between them."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("An Avalanche of Transformer Models": BERT, GPT, T5 and others). Written in our own words. LLM pre-training and alignment are covered in the Generative AI & LLMs track.
+
+## Introduction
+
+The original transformer (topic 4.4) had **two halves**: an encoder and a decoder. Soon researchers found that you can use **just one half** for many tasks. This produced three families of models:
+
+- **encoder-only** (like **BERT**): read a whole text and understand it. Great for classification, search and extracting information;
+- **decoder-only** (like **GPT**): generate text one token at a time, left to right. The basis of today's chatbots and large language models;
+- **encoder–decoder** (like **T5**): read an input and write a different output. Great for translation and summarization.
+
+Think of three kinds of jobs in a newsroom: an **editor** who reads articles carefully and judges them (encoder), a **writer** who produces text word by word (decoder), and a **translator** who reads a full article in one language and rewrites it in another (encoder–decoder).
+
+### 4.5.1 BERT
+
+**BERT** (Bidirectional Encoder Representations from Transformers, Devlin et al., Google, 2018) is a stack of **encoder** blocks (12 in BERT-base, 24 in BERT-large).
+
+**Pretraining** on unlabelled text (books and Wikipedia):
+
+- **masked language modelling (MLM)**: hide about 15% of the tokens and predict them from **both sides** of the context. "The [MASK] sat on the mat" → "cat". Because there's no causal mask, every token sees the whole sentence: that's what "bidirectional" means;
+- **next sentence prediction** (NSP): predict whether sentence B really follows sentence A. Later work (RoBERTa) found this task unnecessary.
+
+**Special tokens**: `[CLS]` at the start (its final vector is used for classification) and `[SEP]` between and after sentences.
+
+**Fine-tuning** (Chapter 05): add a small head (e.g. a linear layer on the `[CLS]` vector for classification, or on every token for tagging) and train briefly on labelled data. BERT set new records on almost every language understanding benchmark at the time.
+
+Descendants: **RoBERTa** (better training recipe), **DistilBERT** (smaller and faster via distillation), **ALBERT** (parameter sharing), **ELECTRA** (detects replaced tokens instead of predicting masked ones; more efficient), **DeBERTa** (improved attention), and multilingual versions (mBERT, XLM-R).
+
+What encoders **can't** do well: generate free-form text. They're trained to fill in blanks, not to write left to right.
+
+### 4.5.2 GPT
+
+**GPT** (Generative Pretrained Transformer, OpenAI, 2018 onwards) is a stack of **decoder** blocks **without cross-attention** (there's no encoder), with a causal mask.
+
+**Pretraining** is pure **next-token prediction** (causal language modelling): given all previous tokens, predict the next one. Every position of every text is a training example, so this scales to enormous datasets.
+
+The GPT family showed that scale changes everything:
+
+- **GPT-1** (2018): pretrain then fine-tune, like BERT;
+- **GPT-2** (2019, 1.5B parameters): fluent generation; could do some tasks **zero-shot** from a prompt;
+- **GPT-3** (2020, 175B parameters): **in-context learning**: give a few examples in the prompt ("few-shot"), and the model performs the task without any weight updates;
+- later models, combined with instruction tuning and reinforcement learning from human feedback (Frontier tab, topic 1.5; Generative AI & LLMs track), became today's chat assistants.
+
+Many open decoder-only models follow the same design with modern tweaks (pre-norm RMSNorm, SwiGLU, RoPE, grouped-query attention): Llama, Mistral, Qwen, Gemma and others.
+
+Because any task can be phrased as "continue this text", decoder-only models have become the **general-purpose** default for generation, and are increasingly used for classification and extraction too.
+
+### 4.5.3 T5
+
+**T5** (Text-to-Text Transfer Transformer, Raffel et al., Google, 2019) keeps the **full encoder–decoder** architecture and treats **every** task as **text in, text out**:
+
+- translation: "translate English to German: The house is wonderful." → "Das Haus ist wunderbar."
+- classification: "sst2 sentence: this movie was great" → "positive"
+- summarization: "summarize: [article]" → "[summary]"
+
+**Pretraining** uses **span corruption**: replace random spans of the input with sentinel tokens and train the decoder to output the missing spans.
+
+The encoder reads the whole input **bidirectionally** (like BERT), and the decoder generates the output **autoregressively** (like GPT), attending to the encoder through cross-attention. This is a natural fit when the output is a **transformation** of an input: translation, summarization, question answering over a passage, speech-to-text (**Whisper** is an encoder–decoder), and text-to-SQL.
+
+Related models: **BART** (encoder–decoder pretrained by denoising corrupted text; strong for summarization), **mT5** (multilingual), **Flan-T5** (instruction-tuned).
+
+> 🎬 **Animation idea:** three model diagrams side by side. BERT: a single tower with arrows between all tokens in both directions, filling in a [MASK]. GPT: a single tower with arrows only pointing left, writing the next word. T5: two towers, the left reading an input sentence in full, the right writing an output while looking across at the left.
+
+#### Example 1: Masked or causal?
+
+For each pretraining task, which model family uses it and which tokens can each position see? (a) Predict the next word. (b) Predict a hidden word in the middle of the sentence.
+
+**Solution**
+
+(a) **Decoder-only** (GPT): each position sees only **earlier** tokens (causal mask). (b) **Encoder-only** (BERT): each position sees **all** tokens, on both sides (no causal mask).
+
+### 4.5.4 Which to Use When
+
+| Task | Natural fit | Examples |
+|---|---|---|
+| text classification, sentiment, spam | **encoder** (fine-tuned) | DistilBERT, RoBERTa, DeBERTa |
+| named-entity recognition, token tagging | **encoder** | BERT + token classification head |
+| semantic search, embeddings | **encoder** (sentence embedding models) | Sentence-BERT, E5, BGE |
+| translation, summarization | **encoder–decoder** (or a large decoder) | T5, BART, mBART, NLLB |
+| speech-to-text | encoder–decoder | Whisper |
+| open-ended generation, chat, coding, reasoning | **decoder-only** | GPT-style models, Llama, Mistral, Qwen |
+| few-shot tasks with no training | large **decoder-only** model + prompt | instruction-tuned LLMs |
+
+Practical considerations:
+
+- **cost and speed**: a fine-tuned encoder with 66–350M parameters is cheap, fast and very accurate for classification or extraction with enough labelled data; a large decoder can do the same with no labels but costs far more per prediction;
+- **labelled data**: none → prompt a large decoder; hundreds to thousands → fine-tune an encoder (or a small decoder with LoRA, Training tab topic 5.3);
+- **input/output shape**: if you need a **label** or **span**, think encoder; if you need **new text**, think decoder or encoder–decoder.
+
+```python
+from transformers import AutoModelForSequenceClassification, AutoModelForCausalLM, AutoModelForSeq2SeqLM
+
+encoder = AutoModelForSequenceClassification.from_pretrained("distilbert-base-uncased", num_labels=2)
+decoder = AutoModelForCausalLM.from_pretrained("gpt2")
+enc_dec = AutoModelForSeq2SeqLM.from_pretrained("t5-small")
+for name, m in [("DistilBERT (encoder)", encoder), ("GPT-2 (decoder)", decoder), ("T5-small (encoder-decoder)", enc_dec)]:
+    print(f"{name:28s} {sum(p.numel() for p in m.parameters())/1e6:.0f}M parameters")
+```
+
+#### Example 2: Pick a family
+
+Which model family would you choose? (a) Tagging every word of a medical note as drug / dose / symptom / other, with 5,000 labelled notes. (b) Summarizing legal contracts into one paragraph. (c) An assistant that answers arbitrary user questions in conversation.
+
+**Solution**
+
+(a) **Encoder** with a token-classification head (fine-tuned): exactly the kind of labelling encoders excel at. (b) **Encoder–decoder** (e.g. BART or T5 fine-tuned for summarization) or a capable instruction-tuned decoder. (c) **Decoder-only** instruction-tuned LLM.
+
+#### Example 3: Cost comparison
+
+A fine-tuned DistilBERT classifies a support ticket in about 10 ms on a CPU. A large decoder LLM takes about 1 second and costs money per call. You must classify 2 million tickets per day into 12 known categories, with 20,000 labelled examples available. Which do you use?
+
+**Solution**
+
+The **fine-tuned encoder**. With plenty of labels and a fixed set of categories, it will likely be as accurate or more, and it's roughly 100× faster and far cheaper at 2 million predictions per day. A large LLM could help label data or handle rare, unusual tickets.
+
+> 💡 **Common mistake:** using a BERT-style encoder for text **generation** (or expecting `[MASK]` filling to write paragraphs). Encoders are trained to understand and fill in blanks, not to write left to right; use a decoder or encoder–decoder model for generation.
+
+> ✅ **Check yourself:** What makes BERT "bidirectional" and GPT "unidirectional"?
+>
+> *Answer:* BERT's encoder has no causal mask, so every token attends to tokens on both sides; it's trained by predicting masked tokens. GPT's decoder uses a causal mask, so each token sees only earlier tokens; it's trained by predicting the next token.
+
+> **Key takeaways**
+> - **Encoder-only (BERT)**: bidirectional, pretrained with masked language modelling; best for classification, tagging, embeddings and search.
+> - **Decoder-only (GPT)**: causal, pretrained with next-token prediction; scales into general-purpose LLMs with in-context learning.
+> - **Encoder–decoder (T5, BART, Whisper)**: text-to-text; natural for translation, summarization and speech-to-text.
+> - Choose by task shape, labelled data, and cost: fine-tuned encoders are cheap and strong for fixed labels; decoders for generation and zero-shot tasks.

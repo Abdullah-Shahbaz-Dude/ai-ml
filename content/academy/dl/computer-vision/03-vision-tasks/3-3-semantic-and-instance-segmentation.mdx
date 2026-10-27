@@ -1,0 +1,160 @@
+---
+title: "3.3 Semantic & Instance Segmentation"
+description: "Labelling every pixel: fully convolutional networks and upsampling, the U-Net encoder–decoder with skip connections, and separating individual objects with instance segmentation."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Fully Convolutional Networks", "Semantic Segmentation"). Written in our own words.
+
+## Introduction
+
+A bounding box is a rough answer: it tells you an object is somewhere inside a rectangle. Many tasks need **exact shapes**. A self-driving car needs to know precisely which pixels are road. A doctor needs the exact outline of a tumour. A photo app needs to cut a person out of the background.
+
+**Segmentation** gives a label to **every pixel**:
+
+- **semantic segmentation**: each pixel gets a **class** (road, car, person, sky). Two people next to each other are both just "person" pixels;
+- **instance segmentation**: each pixel gets a class **and** an object identity (person 1, person 2, car 1…);
+- **panoptic segmentation** combines both: every pixel gets a class, and countable objects also get instance identities.
+
+Think of a colouring book. Semantic segmentation colours all people red and all cars blue. Instance segmentation gives each person their own shade.
+
+### 3.3.1 Fully Convolutional Networks
+
+A normal classification CNN ends with global pooling and a dense layer: it throws away **where** things are. For segmentation, we need an output **map** the same size as the image, with one class score per pixel.
+
+**Fully Convolutional Networks (FCNs)** (Long, Shelhamer and Darrell, 2015) do this:
+
+1. take a classification CNN (e.g. VGG or ResNet) and **remove the dense layers**. Every remaining layer is convolutional, so the network can take **any input size** and produces a small feature map (e.g. 1/32 of the input size);
+2. add a **1 × 1 convolution** that turns each position's features into **class scores** (one channel per class);
+3. **upsample** these coarse score maps back to the input size.
+
+How do you upsample?
+
+- **bilinear interpolation**: a fixed, smooth enlargement;
+- **transposed convolution** (sometimes called "deconvolution"): a learnable upsampling layer that spreads each input value over a larger output region. With stride 2, it doubles the height and width.
+
+The problem: after 32× downsampling, the coarse map has lost fine detail, so upsampling gives **blurry** boundaries. FCN's fix was to add **skip connections** from earlier, higher-resolution layers, combining coarse "what" information with finer "where" information. U-Net took this idea much further.
+
+```python
+import torch
+from torch import nn
+
+up = nn.ConvTranspose2d(in_channels=64, out_channels=32, kernel_size=2, stride=2)   # learnable 2x upsampling
+x = torch.randn(1, 64, 16, 16)
+print(up(x).shape)                                              # torch.Size([1, 32, 32, 32])
+print(nn.functional.interpolate(x, scale_factor=2, mode="bilinear").shape)   # fixed 2x upsampling
+```
+
+The loss is ordinary **cross-entropy, applied at every pixel**: the model outputs (N, num_classes, H, W) and the target is a (N, H, W) map of class indices.
+
+> 🎬 **Animation idea:** a street image shrinks through an encoder into a small, coarse coloured grid (blocky road and car regions). It then grows back through upsampling layers; skip-connection arrows from the encoder add sharp edges at each scale, and the final map shows crisp outlines of cars and people.
+
+#### Example 1: Pixel-level loss shape
+
+A segmentation model handles 21 classes and a batch of 4 images of 256 × 256. What shape is the model's output, what shape is the target, and how many pixel classifications contribute to the loss?
+
+**Solution**
+
+Output: **(4, 21, 256, 256)** (a score for each class at each pixel). Target: **(4, 256, 256)** (one class index per pixel). Pixel classifications: $4 \times 256 \times 256 = $ **262,144**, and the loss averages over all of them.
+
+### 3.3.2 U-Net
+
+**U-Net** (Ronneberger, Fischer and Brox, 2015) was designed for biomedical images, where labelled data is scarce and precise boundaries matter. It's now one of the most widely used architectures, including inside diffusion models (Generative tab, Chapter 03).
+
+Its shape is a "U":
+
+- the **encoder** (left side, going down): repeated conv blocks and downsampling. The spatial size shrinks and the number of channels grows. It captures **what** is in the image;
+- the **bottleneck** (bottom): the smallest, most abstract representation;
+- the **decoder** (right side, going up): repeated upsampling and conv blocks. The spatial size grows back to the input size. It recovers **where** things are;
+- **skip connections** (across the U): at each level, the encoder's feature maps are **concatenated** with the decoder's upsampled maps of the same size. This hands the decoder the fine details it needs for sharp boundaries.
+
+```python
+def conv_block(c_in, c_out):
+    return nn.Sequential(
+        nn.Conv2d(c_in, c_out, 3, padding=1), nn.BatchNorm2d(c_out), nn.ReLU(),
+        nn.Conv2d(c_out, c_out, 3, padding=1), nn.BatchNorm2d(c_out), nn.ReLU(),
+    )
+
+class TinyUNet(nn.Module):
+    def __init__(self, in_ch=3, n_classes=2):
+        super().__init__()
+        self.enc1, self.enc2 = conv_block(in_ch, 32), conv_block(32, 64)
+        self.pool = nn.MaxPool2d(2)
+        self.bottleneck = conv_block(64, 128)
+        self.up2, self.dec2 = nn.ConvTranspose2d(128, 64, 2, stride=2), conv_block(128, 64)
+        self.up1, self.dec1 = nn.ConvTranspose2d(64, 32, 2, stride=2), conv_block(64, 32)
+        self.head = nn.Conv2d(32, n_classes, 1)
+
+    def forward(self, x):
+        e1 = self.enc1(x)                                   # full resolution
+        e2 = self.enc2(self.pool(e1))                       # 1/2
+        b = self.bottleneck(self.pool(e2))                  # 1/4
+        d2 = self.dec2(torch.cat([self.up2(b), e2], dim=1)) # skip connection: concatenate encoder features
+        d1 = self.dec1(torch.cat([self.up1(d2), e1], dim=1))
+        return self.head(d1)                                # per-pixel class scores
+
+net = TinyUNet(n_classes=3)
+print(net(torch.randn(2, 3, 128, 128)).shape)               # torch.Size([2, 3, 128, 128])
+```
+
+Common choices for segmentation losses:
+
+- per-pixel **cross-entropy** (possibly class-weighted, because background pixels usually dominate);
+- **Dice loss**, which directly optimizes the overlap between predicted and true masks; great for small structures; often combined with cross-entropy.
+
+Evaluation uses **mean IoU (mIoU)**: for each class, the IoU between the predicted and true pixel sets, averaged over classes.
+
+Other well-known semantic segmentation models: **DeepLab** (atrous/dilated convolutions to grow the receptive field without downsampling), **PSPNet**, **SegFormer** (transformer-based).
+
+#### Example 2: Track the U-Net shapes
+
+In the `TinyUNet` above, with a 128 × 128 input, what are the shapes of `e1`, `e2`, `b`, and the concatenation `torch.cat([self.up2(b), e2], dim=1)` (batch size 1)?
+
+**Solution**
+
+- `e1`: (1, 32, 128, 128).
+- `e2`: (1, 64, 64, 64).
+- `b`: (1, 128, 32, 32).
+- `up2(b)`: (1, 64, 64, 64); concatenated with `e2` → **(1, 128, 64, 64)**, which is why `dec2` takes 128 input channels.
+
+### 3.3.3 Instance Segmentation
+
+Semantic segmentation can't tell two touching people apart: all their pixels are just "person". **Instance segmentation** separates individual objects.
+
+**Mask R-CNN** (He et al., 2017) is the classic approach: it's Faster R-CNN (topic 3.2) with a third branch. For each detected box, besides the class and the refined box, it predicts a small **binary mask** (e.g. 28 × 28) showing which pixels inside the box belong to the object. It also introduced **RoIAlign**, a more precise way to crop features for each region, which matters for pixel-accurate masks.
+
+Other approaches:
+
+- **one-stage instance segmentation** (YOLACT, SOLO, and segmentation heads in modern YOLO versions) for real-time use;
+- **Mask2Former**: a transformer-based model that handles semantic, instance and panoptic segmentation with one architecture;
+- **Segment Anything (SAM)** (Meta, 2023): a "foundation model" for segmentation, trained on over a billion masks. Give it a point, a box or (in later versions) a text prompt, and it outputs a mask for that object, even for kinds of objects it never saw labelled. It's widely used for interactive labelling.
+
+```python
+from torchvision.models import detection
+
+weights = detection.MaskRCNN_ResNet50_FPN_V2_Weights.DEFAULT
+mask_model = detection.maskrcnn_resnet50_fpn_v2(weights=weights).eval()
+with torch.no_grad():
+    out = mask_model([torch.rand(3, 480, 640)])[0]
+print(out["masks"].shape)          # (num_detections, 1, 480, 640): one soft mask per object
+```
+
+#### Example 3: Which kind of segmentation?
+
+Which type fits each task? (a) Measuring the total area of farmland in satellite images. (b) Counting and measuring each individual cell in a microscope image where cells touch. (c) Blurring the background behind every person in a video call.
+
+**Solution**
+
+(a) **Semantic**: you only need which pixels are farmland. (b) **Instance**: touching cells must be separated to count and measure each one. (c) **Semantic** "person vs background" is enough (all people stay sharp), though instance segmentation would be needed to treat people differently.
+
+> 💡 **Common mistake:** judging a segmentation model by **pixel accuracy**. If 95% of pixels are background, a model that predicts "background" everywhere gets 95% pixel accuracy but is useless. Use **mean IoU** or Dice per class.
+
+> ✅ **Check yourself:** What do U-Net's skip connections provide to the decoder?
+>
+> *Answer:* High-resolution feature maps from the encoder at the same scale. They carry the fine spatial detail lost during downsampling, so the decoder can produce sharp, precise boundaries.
+
+> **Key takeaways**
+> - **Semantic** segmentation labels each pixel with a class; **instance** segmentation also separates individual objects; **panoptic** combines both.
+> - **FCNs** replace dense layers with convolutions and **upsample** (bilinear or transposed convolution) to get per-pixel predictions.
+> - **U-Net**: encoder–decoder with skip connections that concatenate encoder features; losses: per-pixel cross-entropy and Dice; metric: mIoU.
+> - **Mask R-CNN** adds a mask branch to Faster R-CNN; **SAM** segments almost anything from a prompt.

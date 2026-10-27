@@ -1,0 +1,125 @@
+---
+title: "4.2 Multimodal Generative Models"
+description: "Generating across text, images, audio and video: how text-to-image, text-to-speech, music and video generators are built, and how unified models handle several modalities in one network."
+order: 2
+---
+
+> **Book reference:** Beyond the book. Written in our own words. See also Computer Vision tab, topic 4.3 (vision-language models) and the Generative AI & LLMs track.
+
+## Introduction
+
+A **modality** is a kind of data: text, images, audio, video, 3-D shapes, sensor signals. **Multimodal** generative models take one or more modalities as input and generate another: text → image, text → speech, image → text, speech → speech, text → video.
+
+The good news is that you already know the building blocks. Almost every multimodal generator combines a few ideas from this course:
+
+- **encoders** that turn each modality into vectors or tokens (CNNs, ViTs, audio encoders, text transformers);
+- a **shared space** or **cross-attention** that connects modalities (CLIP, Computer Vision tab topic 4.3; Sequences tab topic 4.4);
+- a **generator**: an **autoregressive transformer** (topic 4.1) or a **diffusion model** (Chapter 03), often working in a compressed **latent space**.
+
+Think of a film studio. The script (text) goes to a storyboard artist (image), a composer (music), voice actors (speech) and an animation team (video). Each specialist speaks a different "language", but they all work from a shared understanding of the story. Multimodal models build that shared understanding inside one system.
+
+### 4.2.1 Text-to-Image, Audio & Video
+
+**Text-to-image** (topic 3.3):
+
+- **diffusion** in latent space conditioned on text through cross-attention (Stable Diffusion, Imagen, DALL·E 3) is the dominant approach;
+- **autoregressive** models over visual tokens (original DALL·E, Parti) and hybrid approaches also exist;
+- improvements come largely from better **text understanding** (stronger text encoders, training on detailed, re-written captions) and **diffusion transformers**.
+
+**Text-to-speech (TTS)** and voice:
+
+- older systems: a model predicts a **mel spectrogram** (an image-like time × frequency representation) from text (e.g. Tacotron 2), and a **vocoder** network turns it into audio (WaveNet, Sequences tab topic 2.3; later fast vocoders like HiFi-GAN);
+- modern systems: a **neural audio codec** turns audio into sequences of discrete **audio tokens**; a transformer then generates those tokens autoregressively from text (e.g. VALL-E-style models), or diffusion/flow models generate them. A few seconds of a reference voice can condition the speaker's identity, which raises clear **consent and misuse** issues.
+
+**Music and sound**: the same token-based (e.g. MusicLM, MusicGen) and diffusion-based (e.g. spectrogram or latent audio diffusion) approaches, conditioned on text descriptions or melodies.
+
+**Video**: the hardest case, because it adds **time** and needs consistency across frames:
+
+- **video diffusion** models extend image diffusion with temporal layers, or compress video into **spatio-temporal latent patches** and denoise them with a large diffusion transformer;
+- the models must learn rough physics (objects persisting, moving smoothly), which is still imperfect: objects can morph or appear from nowhere.
+
+| Output | Common approach | Representation |
+|---|---|---|
+| images | latent diffusion (U-Net or DiT) | VAE latents |
+| speech | autoregressive transformer or flow/diffusion over audio tokens | neural codec tokens or mel spectrograms |
+| music | autoregressive over audio tokens, or latent diffusion | codec tokens / latents |
+| video | latent diffusion transformers | spatio-temporal latent patches |
+| text | autoregressive transformer | subword tokens |
+
+> 🎬 **Animation idea:** a single text prompt, "a calm piano melody over a rainy city street", flows into four branches: an image of a rainy street appears, a waveform for piano music draws itself, a spectrogram for rain sounds fills in, and a short video clip of the street plays.
+
+#### Example 1: Tokens for audio
+
+A neural audio codec turns each second of audio into 75 frames, each represented by 8 discrete codes. How many tokens must a model generate for 10 seconds of speech? Compare with about 30 text tokens for the transcript.
+
+**Solution**
+
+$10 \times 75 \times 8 = $ **6,000** audio tokens, about **200×** more than the text. This is why audio models use tricks like predicting several codebooks in parallel or in a hierarchy, rather than one token at a time.
+
+### 4.2.2 Unified Multimodal Models
+
+The trend is towards **single models** that read and generate many modalities:
+
+**Vision-language models** for understanding (Computer Vision tab, topic 4.3): a vision encoder's output is **projected** into a language model's token-embedding space, so the language model "sees" the image as a sequence of extra tokens. The model can describe images, answer questions about them, read charts and documents, and reason about screenshots.
+
+**"Any-to-any" models** go further, **generating** several modalities too. Two broad designs:
+
+1. **everything as tokens**: tokenize every modality into discrete tokens (text tokens, image tokens from a VQ tokenizer, audio tokens from a codec) and train **one** autoregressive transformer on interleaved sequences. Generating an image means generating image tokens, which a decoder turns back into pixels. Example ideas: Chameleon-style early-fusion models, speech-to-speech assistants that produce audio tokens directly;
+2. **language model + specialized decoders**: a central LLM handles reasoning and produces either tokens or conditioning signals that drive a separate diffusion decoder for images or a speech decoder for audio.
+
+Key challenges:
+
+- **alignment between modalities**: making sure "dog" in text, a dog's photo and a bark all end up meaning the same thing; usually solved with large paired datasets and contrastive or captioning objectives;
+- **sequence length**: images, audio and video produce many tokens, which makes attention expensive (Sequences tab, topic 5.3);
+- **evaluation**: each modality needs its own quality measures (topic 4.3), and cross-modal consistency is hard to measure;
+- **safety**: realistic images, voices and videos can be misused for impersonation and misinformation, so systems use consent checks, filters, **watermarking** and **content provenance** metadata (e.g. C2PA).
+
+```python
+import torch
+from torch import nn
+
+class VisionToLLMProjector(nn.Module):
+    """Turns vision-encoder patch features into 'image tokens' in a language model's embedding space."""
+    def __init__(self, vision_dim=1024, llm_dim=4096):
+        super().__init__()
+        self.proj = nn.Sequential(nn.Linear(vision_dim, llm_dim), nn.GELU(), nn.Linear(llm_dim, llm_dim))
+
+    def forward(self, patch_features):
+        return self.proj(patch_features)
+
+patches = torch.randn(1, 576, 1024)                  # e.g. a ViT's 24 x 24 patch features
+text_embeds = torch.randn(1, 20, 4096)               # embedded prompt tokens
+image_tokens = VisionToLLMProjector()(patches)
+llm_input = torch.cat([image_tokens, text_embeds], dim=1)
+print(llm_input.shape)                               # torch.Size([1, 596, 4096]): the LLM reads image + text
+```
+
+#### Example 2: Design a system
+
+You want an assistant that looks at a photo of a broken appliance and **explains** in a spoken voice how to fix it. Sketch the components.
+
+**Solution**
+
+1. a **vision encoder** (ViT) whose patch features are **projected** into a language model's embedding space;
+2. a **language model** that reads the image tokens and the user's question and generates the explanation as text (or as audio tokens directly);
+3. a **text-to-speech** model (or the model's own audio decoder) that turns the answer into speech.
+
+#### Example 3: Image token budget
+
+A vision encoder produces 24 × 24 patch features for each image, and each becomes one token for the language model. A user sends 5 images and a 100-token question. How many tokens does the language model read?
+
+**Solution**
+
+Per image: $24 \times 24 = 576$ tokens. Five images: $2{,}880$. Plus the question: **2,980** tokens. Images dominate the context, which is why many systems compress or pool image tokens.
+
+> 💡 **Common mistake:** assuming a multimodal model's fluent description of an image proves it saw the details correctly. Vision-language models can **hallucinate** objects, text or numbers that aren't in the image. Verify important details, especially counts, small text and spatial relations.
+
+> ✅ **Check yourself:** What are the two broad designs for models that generate several modalities?
+>
+> *Answer:* Tokenizing every modality into discrete tokens and training one autoregressive transformer on all of them, or using a central language model that drives specialized decoders (like diffusion models for images or speech decoders for audio).
+
+> **Key takeaways**
+> - Multimodal generators combine **encoders**, a **shared space / cross-attention**, and an **autoregressive or diffusion generator**, often in a compressed latent space.
+> - Images: latent diffusion; speech and music: autoregressive or diffusion models over **neural-codec tokens**; video: latent diffusion transformers over spatio-temporal patches.
+> - **Unified models** project vision (and audio) features into an LLM's token space, or tokenize all modalities for one transformer.
+> - Challenges: alignment, long sequences, evaluation and safety (consent, watermarking, provenance).

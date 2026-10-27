@@ -1,0 +1,147 @@
+---
+title: "3.2 Dropout & MC Dropout"
+description: "Randomly switching off neurons during training to prevent co-dependence, how dropout behaves at inference, and how Monte Carlo dropout estimates uncertainty."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Dropout", "Monte Carlo (MC) Dropout"). Written in our own words.
+
+## Introduction
+
+Imagine a company where, every morning, a random half of the employees are told to stay home. Nobody can rely on one specific colleague always being there, so everyone has to learn to do a bit of everything and to cooperate with whoever turns up. The company becomes more **robust**: losing any one person doesn't break it.
+
+**Dropout** (Hinton et al., 2012; Srivastava et al., 2014) does exactly this to neurons. At every training step, each neuron in a layer is **randomly switched off** with probability $p$. The network can't rely on any single neuron or on fragile combinations of neurons, so it learns more general, redundant features. It's one of the most popular and effective regularizers in deep learning.
+
+### 3.2.1 How Dropout Works
+
+At each training step, for a layer with dropout rate $p$ (e.g. $p = 0.5$):
+
+1. for every neuron, flip a biased coin: with probability $p$ the neuron's output is set to **0** for this step;
+2. the surviving outputs are **multiplied by** $\frac{1}{1-p}$ (with $p = 0.5$, they're doubled);
+3. the forward and backward passes continue as normal; dropped neurons get no gradient this step.
+
+Why step 2? Without it, the next layer would receive, on average, only $(1-p)$ of its normal total input during training, but all of it at test time. Scaling the survivors up keeps the **expected value** of each output the same in training and testing. This is called **inverted dropout**, and it's what PyTorch does.
+
+Two ways to think about why it works:
+
+- **No co-adaptation.** Neurons can't develop fragile partnerships ("I only work if neuron 17 also fires"), because neuron 17 might not be there.
+- **A huge ensemble.** With $N$ neurons there are $2^N$ possible "thinned" networks. Each training step trains a different random one, all sharing weights. At test time, using the full network is like averaging this enormous ensemble.
+
+Typical dropout rates:
+
+| Where | Typical $p$ |
+|---|---|
+| fully connected layers in MLPs / classifier heads | 0.2 – 0.5 |
+| convolutional layers | 0.1 – 0.2 (or none; batch norm + augmentation often suffice) |
+| transformers (attention and feed-forward outputs) | 0.0 – 0.1 |
+| input layer (if at all) | ≤ 0.2 |
+
+Increase $p$ if the model overfits; decrease it if it underfits. Dropout usually **slows down convergence** (each step trains a noisier network), but typically gives a better final model.
+
+```python
+import torch
+from torch import nn
+
+model = nn.Sequential(
+    nn.Flatten(),
+    nn.Linear(784, 300), nn.ReLU(), nn.Dropout(p=0.3),
+    nn.Linear(300, 100), nn.ReLU(), nn.Dropout(p=0.3),
+    nn.Linear(100, 10),
+)
+
+drop = nn.Dropout(p=0.5)
+x = torch.ones(1, 8)
+drop.train(); print(drop(x))    # roughly half zeros, survivors scaled to 2.0
+drop.eval();  print(drop(x))    # all ones: dropout is switched off in eval mode
+```
+
+> 🎬 **Animation idea:** a 3-layer network drawn with circles. Each training step, random neurons grey out and their connections disappear, and a different thinned network flashes by. At test time all neurons light up together and the caption reads "average of all thinned networks".
+
+#### Example 1: Expected value with inverted dropout
+
+A neuron outputs 4.0. Dropout has $p = 0.25$. What are the possible outputs during training, with what probabilities, and what's the expected value?
+
+**Solution**
+
+- Dropped (probability 0.25): output **0**.
+- Kept (probability 0.75): output $4.0 \times \frac{1}{1-0.25} = 4.0 \times \frac{4}{3} \approx 5.33$.
+
+Expected value: $0.25 \times 0 + 0.75 \times 5.33 = 4.0$. The same as at test time, when dropout is off and the output is just 4.0.
+
+### 3.2.2 Dropout at Inference
+
+At **test/inference time**, dropout is switched **off**: every neuron is used, and no scaling is needed (inverted dropout already did it during training). In PyTorch this happens automatically when you call `model.eval()`.
+
+Consequences to remember:
+
+- forgetting `model.eval()` makes predictions **random** and usually worse;
+- the **training loss** (measured with dropout on) is often **higher** than the **validation loss** (measured with dropout off). That can look strange, but it's normal with dropout. Compare training and validation **with the same mode** if you want to measure overfitting precisely.
+
+Variants:
+
+- **Spatial dropout** (`nn.Dropout2d`) drops whole **feature maps** in CNNs, because neighbouring pixels in a map are strongly correlated and dropping single pixels does little.
+- **Alpha dropout** (`nn.AlphaDropout`) keeps the mean and variance of inputs, for use with SELU (topic 1.3).
+- **DropPath / stochastic depth** drops whole residual blocks (topic 3.5).
+
+#### Example 2: Read the curves
+
+With dropout 0.5, a model's training loss is 0.45 while its validation loss is 0.38. A colleague says "something's broken: validation can't be better than training". What's going on?
+
+**Solution**
+
+Nothing is broken. The training loss is computed **with dropout on**, which handicaps the network; the validation loss is computed with the full network. Evaluating the training set in `eval()` mode would give a lower loss, probably below 0.38.
+
+### 3.2.3 Monte Carlo Dropout for Uncertainty
+
+A normal network gives one prediction, with no sense of how **sure** it is. Gal and Ghahramani (2016) showed a neat trick: keep dropout **switched on at test time**, make the same prediction **many times** (e.g. 100), and look at the results.
+
+- The **average** of the predictions is usually slightly **more accurate** than the single deterministic prediction.
+- The **spread** (standard deviation) of the predictions is an estimate of the model's **uncertainty**: if the 100 thinned networks agree, the model is confident; if they disagree, it isn't.
+
+This is **Monte Carlo (MC) dropout**: "Monte Carlo" refers to estimating something by random sampling. It has a theoretical link to Bayesian inference over the weights, and it needs **no retraining**: any network trained with dropout can do it.
+
+```python
+def mc_dropout_predict(model, X, n_samples=100):
+    model.eval()
+    for m in model.modules():                    # switch only the dropout layers back on
+        if isinstance(m, nn.Dropout):
+            m.train()
+    with torch.no_grad():
+        probs = torch.stack([model(X).softmax(dim=1) for _ in range(n_samples)])
+    model.eval()
+    return probs.mean(dim=0), probs.std(dim=0)
+
+X = torch.randn(3, 1, 28, 28)
+mean_probs, std_probs = mc_dropout_predict(model, X)
+print(mean_probs.argmax(dim=1), std_probs.max(dim=1).values)
+```
+
+Turning on only the dropout layers (not the whole model) matters: batch norm layers should stay in evaluation mode.
+
+Uses of MC dropout:
+
+- flagging **uncertain** predictions for human review (medicine, finance, safety-critical systems);
+- detecting inputs that are **unlike the training data** (they often get high uncertainty);
+- **active learning**: labelling the examples the model is least sure about.
+
+The costs: 100 forward passes take 100× longer (they can be batched on a GPU), and the uncertainty estimates are useful but not perfectly calibrated.
+
+#### Example 3: Interpret MC dropout
+
+For an image, 100 MC-dropout passes give class "cat" an average probability of 0.62 with standard deviation 0.25. For another image, "cat" gets 0.91 with standard deviation 0.03. Which prediction should you trust more?
+
+**Solution**
+
+The second: high average probability **and** low spread mean the thinned networks agree strongly. The first image's large spread (0.25) shows the networks disagree a lot; the 0.62 is uncertain and could be flagged for review.
+
+> 💡 **Common mistake:** calling `model.train()` for MC dropout. That also puts **batch norm** into training mode, which changes its statistics and can corrupt predictions. Switch on only the `nn.Dropout` modules, as in the code above.
+
+> ✅ **Check yourself:** Why are surviving neurons scaled by $\frac{1}{1-p}$ during training?
+>
+> *Answer:* So the expected value of each neuron's output during training equals its value at test time, when no neurons are dropped. Without the scaling, the next layer would see systematically larger inputs at test time than it was trained on.
+
+> **Key takeaways**
+> - **Dropout** sets each neuron's output to 0 with probability $p$ at every training step and scales survivors by $\frac{1}{1-p}$.
+> - It prevents co-adaptation and acts like training a huge ensemble of thinned networks; typical $p$ = 0.1–0.5.
+> - It's switched off by `model.eval()`; training loss with dropout on can exceed validation loss.
+> - **MC dropout** keeps dropout on at inference and averages many predictions: better accuracy plus an uncertainty estimate.

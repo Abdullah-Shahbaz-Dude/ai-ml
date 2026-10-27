@@ -1,0 +1,152 @@
+---
+title: "2.1 Graph Neural Networks"
+description: "Deep learning on networks of connected things: representing data as graphs, the message-passing idea at the heart of every GNN, and the GCN and GAT layers."
+order: 1
+---
+
+> **Book reference:** Beyond the book. Written in our own words. See also Math for AI → Linear Algebra (adjacency matrices) for background.
+
+## Introduction
+
+A lot of important data isn't a grid (like an image) or a sequence (like text). It's a **network** of connected things:
+
+- a **social network**: people connected by friendships;
+- a **molecule**: atoms connected by chemical bonds;
+- a **road map**: junctions connected by roads;
+- a **knowledge graph**: facts like (Paris, capital of, France);
+- **recommendations**: users connected to the products they bought.
+
+These are **graphs**. Their size and shape vary, nodes have different numbers of neighbours, and there's no natural "first" or "left" node, so CNNs and RNNs don't fit. **Graph neural networks (GNNs)** are built for exactly this kind of data.
+
+Think of how opinions form in a group of friends. Each person starts with their own view, then talks to their friends and updates it based on what they hear. After a few rounds of conversation, each person's opinion reflects not just their friends, but their friends' friends too. GNNs work the same way: each node repeatedly gathers information from its neighbours.
+
+### 2.1.1 Graph Data
+
+A **graph** $G = (V, E)$ has:
+
+- **nodes** (vertices) $V$: e.g. atoms, users, papers;
+- **edges** $E$: connections between pairs of nodes, possibly **directed** (A follows B) and possibly with their own features (bond type, road length);
+- **node features**: a vector for each node, stacked into a matrix $X$ of shape (number of nodes × features), e.g. an atom's element and charge.
+
+The connections are often stored as an **adjacency matrix** $A$: $A_{ij} = 1$ if node $i$ is connected to node $j$, else 0. For large, sparse graphs, an **edge list** (pairs of node indices) is far more memory-efficient.
+
+Typical GNN tasks:
+
+| Level | Task | Example |
+|---|---|---|
+| **node** | predict a label for each node | classify users as bots; predict a protein's function |
+| **edge** | predict whether/how two nodes connect | recommend friends or products (link prediction) |
+| **graph** | predict a property of a whole graph | is this molecule toxic? what's its solubility? |
+
+A key requirement: the result shouldn't depend on the **order** in which nodes are numbered. Renumbering the nodes of a molecule doesn't change the molecule. GNN layers are designed to respect this (**permutation invariance/equivariance**).
+
+#### Example 1: Build an adjacency matrix
+
+A graph has 4 nodes with undirected edges 1–2, 2–3, 2–4. Write the adjacency matrix. What's each node's **degree** (number of neighbours)?
+
+**Solution**
+
+$$
+A = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 1 & 0 & 1 & 1 \\ 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 \end{pmatrix}
+$$
+
+Degrees (row sums): node 1 → **1**, node 2 → **3**, node 3 → **1**, node 4 → **1**.
+
+### 2.1.2 Message Passing
+
+Almost all GNNs follow the **message passing** framework. In each layer, every node:
+
+1. **gathers messages** from its neighbours (usually a transformed version of each neighbour's current vector);
+2. **aggregates** them with an order-independent operation: **sum**, **mean** or **max**;
+3. **updates** its own vector by combining the aggregate with its own previous vector (through a small neural network).
+
+$$
+\mathbf{h}_v^{(\ell+1)} = \text{UPDATE}\Big(\mathbf{h}_v^{(\ell)},\ \text{AGGREGATE}\big(\{\text{MESSAGE}(\mathbf{h}_u^{(\ell)}) : u \in \mathcal{N}(v)\}\big)\Big)
+$$
+
+where $\mathbf{h}_v^{(\ell)}$ is node $v$'s vector at layer $\ell$ and $\mathcal{N}(v)$ is its set of neighbours.
+
+After $k$ layers, each node's vector contains information from nodes up to **$k$ hops** away. Most GNNs use only 2–4 layers: with many layers, all node vectors tend to become **too similar** ("over-smoothing"), like everyone in a big group ending up with the same opinion.
+
+For **graph-level** tasks, a **readout** (pooling) step combines all node vectors into one graph vector, e.g. by summing or averaging them, then a classifier or regressor predicts the property.
+
+> 🎬 **Animation idea:** a small molecule graph with coloured nodes. In layer 1, arrows flow from each atom to its bonded neighbours and each node's colour blends with its neighbours'. In layer 2, colours blend again, now carrying information from two hops away. Finally all node colours pool into one "molecule" vector that predicts "toxic: 12%".
+
+#### Example 2: One round of mean aggregation
+
+Using the graph of Example 1, node features are 1-D: $h_1 = 4$, $h_2 = 0$, $h_3 = 2$, $h_4 = 6$. Each node's new value is the **mean of its own value and its neighbours' values**. Compute the new values.
+
+**Solution**
+
+- Node 1 (neighbour 2): $(4 + 0)/2 = 2$.
+- Node 2 (neighbours 1, 3, 4): $(0 + 4 + 2 + 6)/4 = 3$.
+- Node 3 (neighbour 2): $(2 + 0)/2 = 1$.
+- Node 4 (neighbour 2): $(6 + 0)/2 = 3$.
+
+New values: **(2, 3, 1, 3)**. Node 2, the hub, now summarizes all its neighbours.
+
+### 2.1.3 GCN & GAT
+
+**Graph Convolutional Network (GCN)** (Kipf and Welling, 2017): a simple, influential layer. Each node averages its neighbours' (and its own) features, weighted by degrees, then applies a shared linear layer and a non-linearity:
+
+$$
+H^{(\ell+1)} = \sigma\!\left(\tilde{D}^{-1/2}\,\tilde{A}\,\tilde{D}^{-1/2}\,H^{(\ell)}\,W^{(\ell)}\right)
+$$
+
+- $\tilde{A} = A + I$ adds **self-loops** so each node keeps its own information;
+- $\tilde{D}$ is the diagonal matrix of node degrees in $\tilde{A}$; the $\tilde{D}^{-1/2}\cdots\tilde{D}^{-1/2}$ normalization stops high-degree nodes from getting huge values;
+- $W^{(\ell)}$ is a learned weight matrix shared by all nodes (like a convolution's filter shared across positions);
+- $\sigma$ is an activation such as ReLU.
+
+**Graph Attention Network (GAT)** (Veličković et al., 2018): instead of fixed degree-based weights, each node **learns how much attention to pay** to each neighbour, using an attention mechanism (Sequences tab, topic 4.1). An important friend's opinion can count more than a casual acquaintance's. Multiple attention heads are used, like in transformers.
+
+Other well-known layers: **GraphSAGE** (samples a fixed number of neighbours, so it scales to huge graphs and works on new nodes), **GIN** (graph isomorphism network, a sum-aggregation design with strong theoretical expressiveness), and **message-passing neural networks** with edge features for chemistry.
+
+Libraries: **PyTorch Geometric (PyG)** and **DGL** provide these layers, datasets and efficient sparse operations.
+
+```python
+import torch
+from torch import nn
+
+class GCNLayer(nn.Module):
+    def __init__(self, d_in, d_out):
+        super().__init__()
+        self.lin = nn.Linear(d_in, d_out, bias=False)
+
+    def forward(self, X, A):
+        A_hat = A + torch.eye(A.shape[0])                       # add self-loops
+        d_inv_sqrt = A_hat.sum(dim=1).pow(-0.5)
+        A_norm = d_inv_sqrt[:, None] * A_hat * d_inv_sqrt[None, :]   # D^-1/2 (A + I) D^-1/2
+        return torch.relu(A_norm @ self.lin(X))
+
+A = torch.tensor([[0., 1, 0, 0], [1, 0, 1, 1], [0, 1, 0, 0], [0, 1, 0, 0]])
+X = torch.randn(4, 8)                                            # 4 nodes, 8 features each
+gcn = nn.ModuleList([GCNLayer(8, 16), GCNLayer(16, 16)])
+h = X
+for layer in gcn:
+    h = layer(h, A)
+graph_vector = h.mean(dim=0)                                     # readout for a graph-level prediction
+print(h.shape, graph_vector.shape)                               # torch.Size([4, 16]) torch.Size([16])
+```
+
+Real-world successes: predicting molecular properties and helping discover new antibiotics, protein structure modelling, traffic and travel-time prediction in mapping services, fraud detection in payment networks, and large-scale recommendation systems.
+
+#### Example 3: Pick the task type
+
+Classify each problem as a node, edge or graph task: (a) predicting whether a new compound binds to a target protein; (b) suggesting "people you may know"; (c) flagging fraudulent accounts in a transaction network.
+
+**Solution**
+
+(a) **Graph-level** (each compound is a graph). (b) **Edge-level** (link prediction between two users). (c) **Node-level** (classify each account).
+
+> 💡 **Common mistake:** stacking many GNN layers (say 20), as you would with CNNs, expecting better results. Most GNNs suffer from **over-smoothing**: node vectors become nearly identical, and accuracy drops. Use 2–4 layers, or add residual connections and normalization designed for deep GNNs.
+
+> ✅ **Check yourself:** Why must GNN aggregation functions (sum, mean, max) be order-independent?
+>
+> *Answer:* A node's neighbours have no natural order, and renumbering the nodes doesn't change the graph. Order-independent aggregation guarantees the GNN gives the same result however the nodes are numbered.
+
+> **Key takeaways**
+> - **Graphs** = nodes + edges (+ features), stored as adjacency matrices or edge lists; tasks are node-, edge- or graph-level.
+> - **Message passing**: each node aggregates neighbour messages (sum/mean/max) and updates its vector; $k$ layers reach $k$ hops; a readout pools for graph tasks.
+> - **GCN** uses degree-normalized averaging with self-loops; **GAT** learns attention weights over neighbours; GraphSAGE and GIN are other key designs.
+> - Use 2–4 layers to avoid over-smoothing; PyTorch Geometric and DGL provide efficient implementations.

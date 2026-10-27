@@ -1,0 +1,145 @@
+---
+title: "2.1 How GANs Work"
+description: "Two networks competing: a generator that creates fake data from random noise and a discriminator that tries to spot fakes, the adversarial game between them, and the GAN training loop in PyTorch."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Generative Adversarial Networks"). Written in our own words.
+
+## Introduction
+
+In 2014, Ian Goodfellow proposed a strikingly simple idea for generating realistic data: set up a **competition** between two neural networks.
+
+- The **generator** tries to create fake data (say, images of faces) that look real.
+- The **discriminator** tries to tell real data from the generator's fakes.
+
+Each improves by trying to beat the other. As the discriminator gets better at spotting fakes, the generator must produce more convincing ones; as the fakes improve, the discriminator must look more carefully. After enough rounds, the generator produces samples that are hard to distinguish from real data.
+
+Think of a counterfeiter and a detective. The counterfeiter prints fake banknotes; the detective inspects notes and learns to spot fakes. Each time the detective catches a flaw, the counterfeiter fixes it. Eventually the fakes are so good that the detective can only guess. That's a **generative adversarial network (GAN)**.
+
+GANs produced the first truly photorealistic generated faces (topic 2.3) and remain important for fast, sharp image generation, even though diffusion models (Chapter 03) now lead in many applications.
+
+### 2.1.1 Generator vs Discriminator
+
+**The generator** $G$:
+
+- input: a random **noise vector** $\mathbf{z}$ (e.g. 100 numbers from a standard normal distribution), called the **latent** vector;
+- output: a fake example $G(\mathbf{z})$ with the same shape as real data (e.g. a 28 × 28 image);
+- it plays the role of a VAE's decoder (topic 1.4), but it never sees real data directly: it learns only from the discriminator's feedback.
+
+**The discriminator** $D$:
+
+- input: an example, real or fake;
+- output: a probability $D(\mathbf{x})$ that the example is **real** (a binary classifier, Neural Networks tab topic 3.2).
+
+Different noise vectors $\mathbf{z}$ give different outputs, so the generator can produce endless variety. Like a VAE's latent space, a GAN's latent space is usually smooth enough to interpolate between samples.
+
+### 2.1.2 The Adversarial Game
+
+The two networks have opposite goals:
+
+- $D$ wants $D(\mathbf{x}_{\text{real}}) \to 1$ and $D(G(\mathbf{z})) \to 0$;
+- $G$ wants $D(G(\mathbf{z})) \to 1$ (to fool the discriminator).
+
+Goodfellow wrote this as a **minimax game** with one value function $V$:
+
+$$
+\min_G \max_D \; V(D, G) = \mathbb{E}_{\mathbf{x}\sim\text{data}}\big[\log D(\mathbf{x})\big] + \mathbb{E}_{\mathbf{z}}\big[\log(1 - D(G(\mathbf{z})))\big]
+$$
+
+Read it as: the discriminator **maximizes** the usual binary cross-entropy objective (high scores for real, low for fake), and the generator **minimizes** it (making fakes get high scores).
+
+In theory, this game has an **equilibrium** where the generator produces exactly the real data distribution and the discriminator can do no better than outputting 0.5 for everything. In game-theory terms this is a **Nash equilibrium**: neither player can improve by changing its strategy alone. In practice, training rarely reaches it cleanly (topic 2.2).
+
+**The non-saturating trick.** Early in training, the generator is bad, $D(G(\mathbf{z}))$ is near 0, and $\log(1 - D(G(\mathbf{z})))$ is almost flat, giving the generator tiny gradients. So in practice the generator **maximizes** $\log D(G(\mathbf{z}))$ instead, which has strong gradients exactly when the generator is losing. In code, this simply means training the generator with **"real" labels** for its fakes.
+
+> 🎬 **Animation idea:** a 1-D number line with the real data distribution as a green bump. The generator's distribution starts as a red bump far to the left. A discriminator curve (probability of "real") rises over the green bump and dips over the red. Each round, the red bump slides towards the green, the discriminator curve flattens, and finally the two bumps overlap with the curve flat at 0.5.
+
+#### Example 1: Read the discriminator
+
+The discriminator outputs 0.9 for a real image and 0.2 for a fake. Compute its BCE loss on these two examples (labels: real = 1, fake = 0), and the generator's non-saturating loss for that fake. ($\ln 0.9 \approx -0.105$, $\ln 0.8 \approx -0.223$, $\ln 0.2 \approx -1.609$.)
+
+**Solution**
+
+- Discriminator: real $-\ln 0.9 = 0.105$; fake $-\ln(1 - 0.2) = -\ln 0.8 = 0.223$. Average ≈ **0.164**: it's doing well.
+- Generator (wants the fake labelled 1): $-\ln 0.2 = $ **1.609**: a large loss and therefore a strong gradient pushing the generator to improve.
+
+### 2.1.3 Training Loop
+
+Each training iteration has **two phases**:
+
+**Phase 1: train the discriminator.**
+
+1. take a batch of real examples (label 1) and generate a batch of fakes from random noise (label 0);
+2. compute the discriminator's BCE loss on both;
+3. update **only the discriminator's** weights. The fakes are **detached** so this step doesn't change the generator.
+
+**Phase 2: train the generator.**
+
+1. generate a new batch of fakes;
+2. pass them through the discriminator, but label them as **real** (1);
+3. compute BCE and update **only the generator's** weights. The gradients flow **through** the discriminator into the generator, but the discriminator isn't updated in this phase.
+
+```python
+import torch
+from torch import nn
+
+latent_dim = 64
+G = nn.Sequential(nn.Linear(latent_dim, 256), nn.ReLU(), nn.Linear(256, 784), nn.Tanh())        # outputs in [-1, 1]
+D = nn.Sequential(nn.Linear(784, 256), nn.LeakyReLU(0.2), nn.Linear(256, 1))                    # raw logit
+opt_G = torch.optim.Adam(G.parameters(), lr=2e-4, betas=(0.5, 0.999))
+opt_D = torch.optim.Adam(D.parameters(), lr=2e-4, betas=(0.5, 0.999))
+bce = nn.BCEWithLogitsLoss()
+
+real_data = torch.rand(1024, 784) * 2 - 1                    # stand-in for real images scaled to [-1, 1]
+for step in range(500):
+    real = real_data[torch.randint(0, 1024, (64,))]
+    z = torch.randn(64, latent_dim)
+    fake = G(z)
+
+    d_loss = bce(D(real), torch.ones(64, 1)) + bce(D(fake.detach()), torch.zeros(64, 1))   # phase 1
+    opt_D.zero_grad(); d_loss.backward(); opt_D.step()
+
+    g_loss = bce(D(fake), torch.ones(64, 1))                 # phase 2: pretend the fakes are real
+    opt_G.zero_grad(); g_loss.backward(); opt_G.step()
+
+    if step % 100 == 0:
+        print(step, round(d_loss.item(), 3), round(g_loss.item(), 3))
+```
+
+Notes on the details:
+
+- the generator ends with **tanh**, so real images are scaled to $[-1, 1]$ to match;
+- the discriminator outputs a **logit** and the loss is `BCEWithLogitsLoss`, which is numerically stable;
+- **Adam with $\beta_1 = 0.5$** and learning rate 2e-4 is a classic GAN setting (from DCGAN, topic 2.3);
+- **Leaky ReLU** in the discriminator helps gradients flow back to the generator.
+
+**Reading GAN losses** is different from normal training. The losses don't steadily decrease; they **fluctuate** as the two networks compete. A discriminator loss that drops to almost zero usually means the discriminator has "won" and the generator gets no useful signal; a generator loss steadily falling while samples look worse can mean the generator has found a trick to fool the discriminator. Always **look at samples** regularly.
+
+#### Example 2: Why detach?
+
+In phase 1, why is the batch of fakes passed through the discriminator as `fake.detach()`?
+
+**Solution**
+
+Phase 1 should update only the **discriminator**. Detaching stops gradients from flowing back into the generator, so `d_loss.backward()` doesn't compute (and accumulate) generator gradients that would be used incorrectly or waste computation. In phase 2, the fakes are **not** detached, because the gradient must reach the generator.
+
+#### Example 3: At equilibrium
+
+If the generator perfectly matches the real data distribution, what does the optimal discriminator output for any input, and what's its BCE loss per example? ($\ln 0.5 \approx -0.693$.)
+
+**Solution**
+
+Real and fake examples are indistinguishable, so the best it can do is output **0.5** for everything. Its loss on each example is $-\ln 0.5 \approx$ **0.693**, whether the example is real or fake.
+
+> 💡 **Common mistake:** forgetting `optimizer.zero_grad()` for the right network, or reusing a single optimizer for both networks. Each network needs its own optimizer, and each phase should zero and step only its own one.
+
+> ✅ **Check yourself:** How does the generator learn to make realistic images if it never sees real images?
+>
+> *Answer:* It learns through the discriminator's gradients. The discriminator learns from real images what "real" looks like; the generator is updated to increase the discriminator's "real" score for its fakes, so it moves towards whatever the discriminator considers realistic.
+
+> **Key takeaways**
+> - A **GAN** pits a **generator** (noise → fake data) against a **discriminator** (real vs fake classifier).
+> - The minimax game: $D$ maximizes BCE on real/fake; $G$ tries to fool $D$; in practice $G$ uses the **non-saturating** loss (fakes labelled "real").
+> - Each iteration: train $D$ on real + detached fakes, then train $G$ through $D$.
+> - Losses fluctuate rather than decrease; inspect samples; classic settings are Adam (lr 2e-4, $\beta_1 = 0.5$), tanh outputs, Leaky ReLU in $D$.

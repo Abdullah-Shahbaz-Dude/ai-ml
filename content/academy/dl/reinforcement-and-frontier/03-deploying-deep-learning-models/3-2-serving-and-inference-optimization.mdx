@@ -1,0 +1,163 @@
+---
+title: "3.2 Serving & Inference Optimization"
+description: "Running models in production: inference servers and APIs, batching and caching to serve more requests per GPU, and making models smaller and faster with quantization and knowledge distillation."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Serving a TensorFlow Model", "Using GPUs to Speed Up Computations") — shown here with PyTorch-ecosystem tools. Written in our own words. See also ML track → ML in Production.
+
+## Introduction
+
+Training happens once (or occasionally); **inference** happens every time someone uses the model, possibly millions of times a day. For a popular service, inference is usually where most of the compute cost goes, and users notice every bit of delay.
+
+**Serving** a model means running it behind an interface (like a web API) that other programs can call. Doing it well means balancing three things:
+
+- **latency**: how long one request takes (e.g. under 100 ms for an interactive feature);
+- **throughput**: how many requests per second the system handles;
+- **cost**: how many GPUs or CPUs that requires.
+
+Think of a coffee shop. Latency is how long one customer waits; throughput is customers served per hour; cost is the number of baristas and machines. Batching orders, preparing popular items in advance and using faster machines all help, as long as no one waits too long.
+
+### 3.2.1 Inference Servers
+
+The simplest approach is to wrap the model in a small web application:
+
+```python
+import torch
+from torch import nn
+from fastapi import FastAPI                  # pip install fastapi uvicorn
+from pydantic import BaseModel
+
+model = nn.Sequential(nn.Linear(20, 64), nn.ReLU(), nn.Linear(64, 3)).eval()   # load your trained model here
+app = FastAPI()
+
+class Request(BaseModel):
+    features: list[float]
+
+@app.post("/predict")
+def predict(req: Request):
+    with torch.inference_mode():             # like no_grad, slightly faster
+        logits = model(torch.tensor(req.features).unsqueeze(0))
+    return {"probabilities": logits.softmax(dim=1)[0].tolist()}
+```
+
+Run it with `uvicorn app:app` and any program can POST features to `/predict`. This is fine for prototypes and modest traffic.
+
+For serious production use, dedicated **inference servers** handle the hard parts:
+
+| Server | Strengths |
+|---|---|
+| **NVIDIA Triton Inference Server** | many frameworks (PyTorch, ONNX, TensorRT), dynamic batching, multiple models per GPU, metrics |
+| **TorchServe** | PyTorch-native model serving with versioning |
+| **vLLM**, **TGI**, **SGLang** | large language models: continuous batching, paged KV cache, streaming tokens |
+| **Ray Serve**, **BentoML**, **KServe** | scalable deployment and model pipelines, often on Kubernetes |
+| managed cloud endpoints (SageMaker, Vertex AI, Azure ML) | autoscaling and monitoring without managing servers |
+
+Production essentials (ML track, Advanced & Production tab): **model versioning** and safe rollouts (canary or A/B deployments), **autoscaling**, **monitoring** of latency, errors and input/prediction drift, **logging** for debugging, and **fallbacks** when the model is unavailable.
+
+### 3.2.2 Batching & Caching
+
+GPUs are most efficient when they process **many inputs at once**: running one input takes nearly as long as running 32. **Batching** groups requests together:
+
+- **static batching**: wait until a batch is full; bad for latency when traffic is light;
+- **dynamic batching**: collect requests for a short window (e.g. up to 5 ms) or until a maximum batch size, then run them together. Small added latency, much higher throughput;
+- **continuous (in-flight) batching** for LLMs: generation requests have very different lengths, so instead of waiting for the whole batch to finish, finished sequences leave and new requests join the batch **at every generation step**. This greatly improves GPU utilization (vLLM, TGI).
+
+**Caching** avoids repeated work:
+
+- **result caching**: store predictions for inputs that repeat exactly (popular queries, identical images);
+- **embedding caching**: compute document or product embeddings once, store them in a database or vector index, and reuse them;
+- **KV caching** for transformers (Sequences tab, topic 5.3): reuse past keys and values during generation; **prefix caching** reuses the KV cache for shared prompt beginnings (e.g. the same long system prompt in every request);
+- **paged attention**: stores KV caches in fixed-size pages to reduce memory waste, allowing more concurrent requests.
+
+#### Example 1: Throughput from batching
+
+A model takes 20 ms for a batch of 1 and 30 ms for a batch of 16 on a GPU. What's the throughput (requests per second) in each case?
+
+**Solution**
+
+- Batch 1: $1 / 0.020 = $ **50** requests per second.
+- Batch 16: $16 / 0.030 \approx $ **533** requests per second.
+
+Batching gives more than **10×** the throughput, at the cost of 10 ms extra compute per request plus any time spent waiting for the batch to fill.
+
+> 🎬 **Animation idea:** requests arrive as dots on a timeline. Without batching, the GPU processes them one by one with idle gaps. With dynamic batching, dots gather in a 5 ms window and enter the GPU together. With continuous batching for an LLM, sequences of different lengths leave the batch as they finish and new ones slip into the free slots.
+
+### 3.2.3 Quantization & Distillation for DL
+
+To make the model itself **smaller and faster**:
+
+**Quantization** stores weights (and possibly activations) with fewer bits:
+
+- **FP16/BF16**: 2 bytes per value instead of 4; almost no accuracy loss (Training tab, topic 6.2);
+- **INT8**: 1 byte per value; 4× smaller than FP32 and faster on hardware with integer support. Each tensor (or channel) gets a **scale** (and sometimes a zero-point) mapping real values to the 256 integer levels;
+- **INT4 and lower**: popular for LLMs (GPTQ, AWQ, GGUF formats, the NF4 type of QLoRA in Training tab topic 5.3), letting large models run on single GPUs or laptops, with small but noticeable quality loss.
+
+Ways to do it:
+
+- **post-training quantization (PTQ)**: quantize a trained model, optionally using a small **calibration** dataset to choose the scales for activations. Fast; usually fine for INT8;
+- **quantization-aware training (QAT)**: simulate quantization during training (or fine-tuning) so the model learns to be robust to it. Better accuracy at very low bit widths;
+- **dynamic quantization**: weights stored as INT8, activations quantized on the fly; easy for linear layers and RNNs on CPUs.
+
+$$
+q = \text{round}\!\left(\frac{x}{s}\right), \qquad \hat{x} = s \cdot q
+$$
+
+where $x$ is the real value, $s$ the scale, $q$ the stored integer and $\hat{x}$ the value recovered for computation; the **rounding error** $x - \hat{x}$ is at most $s/2$.
+
+**Knowledge distillation** (Hinton, Vinyals and Dean, 2015) trains a small **student** model to imitate a large **teacher**:
+
+- the student is trained on the teacher's **soft predictions** (probabilities, softened with a temperature $T > 1$) as well as the true labels;
+- soft predictions carry extra information: a teacher that says "70% cat, 25% lynx, 5% dog" tells the student that cats look more like lynxes than dogs ("dark knowledge");
+- the loss combines the usual cross-entropy with the true labels and a **KL divergence** between student and teacher distributions at temperature $T$.
+
+Famous results: **DistilBERT** keeps about 97% of BERT's language-understanding performance with 40% fewer parameters and is about 60% faster. Distillation is also widely used to make small, fast language models from large ones.
+
+**Pruning** removes unimportant weights (unstructured pruning) or whole channels/heads/layers (structured pruning, which actually speeds up standard hardware). It's often combined with fine-tuning and quantization.
+
+```python
+import torch.nn.functional as F
+
+quantized = torch.ao.quantization.quantize_dynamic(model, {nn.Linear}, dtype=torch.qint8)   # INT8 linear layers (CPU)
+x = torch.randn(4, 20)
+print((quantized(x) - model(x)).abs().max())                    # small difference
+
+def distillation_loss(student_logits, teacher_logits, labels, T=4.0, alpha=0.5):
+    soft = F.kl_div(F.log_softmax(student_logits / T, dim=1), F.softmax(teacher_logits / T, dim=1),
+                    reduction="batchmean") * T * T              # T^2 keeps the gradient scale comparable
+    hard = F.cross_entropy(student_logits, labels)
+    return alpha * soft + (1 - alpha) * hard
+
+teacher_logits, student_logits = torch.randn(8, 3), torch.randn(8, 3, requires_grad=True)
+print(distillation_loss(student_logits, teacher_logits, torch.randint(0, 3, (8,))).item())
+```
+
+#### Example 2: Quantize a value
+
+INT8 symmetric quantization uses scale $s = 0.02$ for a tensor. Quantize $x = 0.517$ and recover $\hat{x}$. What's the error?
+
+**Solution**
+
+$q = \text{round}(0.517 / 0.02) = \text{round}(25.85) = 26$. $\hat{x} = 0.02 \times 26 = 0.52$. Error $= 0.517 - 0.52 = -0.003$, within the maximum of $s/2 = 0.01$.
+
+#### Example 3: Model size
+
+A 7-billion-parameter model is stored in FP16, INT8 and 4-bit formats. Roughly how much memory do the weights take in each?
+
+**Solution**
+
+- FP16: $7 \times 10^9 \times 2$ bytes ≈ **14 GB**.
+- INT8: × 1 byte ≈ **7 GB**.
+- 4-bit: × 0.5 byte ≈ **3.5 GB** (plus a little for scales).
+
+> 💡 **Common mistake:** quantizing a model and only checking that it "still runs". Always measure accuracy (and per-class or per-task metrics) on a validation set before and after quantization or distillation. Some layers, like the first and last, or outlier-heavy activations in LLMs, may need to stay at higher precision.
+
+> ✅ **Check yourself:** Why do soft teacher predictions help a student model more than hard labels alone?
+>
+> *Answer:* They contain information about how similar the classes are and how confident the teacher is, for every example. The student learns the teacher's richer picture of the problem, not just the single correct answer.
+
+> **Key takeaways**
+> - Serving balances **latency, throughput and cost**; use FastAPI for prototypes and inference servers (Triton, TorchServe, vLLM, cloud endpoints) for production, with versioning and monitoring.
+> - **Batching** (dynamic, continuous for LLMs) multiplies GPU throughput; **caching** (results, embeddings, KV and prefix caches) avoids repeated work.
+> - **Quantization** (FP16 → INT8 → INT4, PTQ or QAT) shrinks and speeds up models; check accuracy.
+> - **Distillation** trains a small student on a large teacher's soft predictions; **pruning** removes unimportant weights or structures.

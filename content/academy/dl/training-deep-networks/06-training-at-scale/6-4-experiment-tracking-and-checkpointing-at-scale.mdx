@@ -1,0 +1,187 @@
+---
+title: "6.4 Experiment Tracking & Checkpointing at Scale"
+description: "Keeping large deep learning projects under control: logging every run with tools like TensorBoard and Weights & Biases, comparing ideas fairly over several seeds, and checkpointing long training jobs so they survive crashes."
+order: 4
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 10 ("Using TensorBoard for Visualization"). Modern tooling beyond the book. Written in our own words. The basics of `state_dict`, checkpoints and seeds are in the Neural Networks tab, topic 4.5; this topic builds on them for long, many-run projects.
+
+## Introduction
+
+A deep learning project quickly turns into **dozens or hundreds of runs**: different learning rates, architectures, augmentations, data versions, sometimes each taking days on several GPUs. A week later, someone asks "which settings gave that 91.3% result?" and nobody remembers. You rerun the "same" experiment and get 89.7%. A cloud machine is reclaimed halfway through a three-day run and everything is lost.
+
+Three habits prevent this:
+
+- **log every run** automatically, with its full configuration;
+- **compare ideas fairly**, over several random seeds, not single lucky runs;
+- **checkpoint** long jobs so they can resume exactly where they stopped.
+
+Think of a scientist's lab notebook: every experiment is written down with its date, ingredients, conditions and results, so anyone can repeat it and trust it. In deep learning, tools do most of this note-taking for you.
+
+### 6.4.1 Logging Runs
+
+For every run, record:
+
+| What | Examples |
+|---|---|
+| **configuration** | all hyperparameters, model architecture, optimizer, schedule, augmentation |
+| **code version** | the git commit hash (and whether there were uncommitted changes) |
+| **data version** | dataset name, version or hash, train/validation split |
+| **environment** | library versions (`torch.__version__`), GPU type, number of GPUs |
+| **metrics over time** | training/validation loss and metrics, learning rate, gradient norm, throughput |
+| **artifacts** | best checkpoint, sample predictions, confusion matrix, plots |
+
+Popular tools:
+
+- **TensorBoard**: free, local, built into PyTorch via `torch.utils.tensorboard.SummaryWriter`;
+- **Weights & Biases (W&B)**, **MLflow**, **Neptune**, **Comet**: hosted or self-hosted dashboards that compare many runs side by side, store configs and artifacts, and run hyperparameter sweeps (Neural Networks tab, topic 5.3);
+- configuration tools like **Hydra** or plain YAML files keep settings in one place instead of scattered through the code.
+
+```python
+from torch import nn
+from torch.utils.tensorboard import SummaryWriter
+
+config = {"lr": 1e-3, "batch_size": 64, "hidden": 128, "dropout": 0.2, "seed": 42}
+writer = SummaryWriter(log_dir=f"runs/mlp_lr{config['lr']}_h{config['hidden']}_s{config['seed']}")
+
+model = nn.Sequential(nn.Linear(20, config["hidden"]), nn.ReLU(), nn.Dropout(config["dropout"]), nn.Linear(config["hidden"], 1))
+for epoch in range(5):
+    train_loss, val_loss = 1.0 / (epoch + 1), 1.2 / (epoch + 1)      # stand-ins for real values
+    writer.add_scalar("loss/train", train_loss, epoch)
+    writer.add_scalar("loss/val", val_loss, epoch)
+writer.add_hparams(config, {"best_val_loss": val_loss})
+writer.close()
+print("view with: tensorboard --logdir runs")
+```
+
+With W&B, the equivalent is `wandb.init(project="my-project", config=config)` and `wandb.log({"loss/train": train_loss, "epoch": epoch})`.
+
+Good habits:
+
+- give runs **meaningful names** and tags (e.g. `resnet50_mixup_lr3e-4_seed1`);
+- log **frequently but not excessively** (e.g. every 50 steps for training metrics, every epoch for validation);
+- in multi-GPU training, **log only from rank 0** (topic 6.3), or the dashboard fills with duplicates;
+- write down **why** you ran an experiment and what you concluded, not just the numbers.
+
+> 🎬 **Animation idea:** a dashboard with five colourful validation curves from different runs. Hovering over one highlights its full config card (lr, batch size, dropout, commit hash). A "compare" button lines up two configs and highlights the one setting that differs.
+
+#### Example 1: What's missing?
+
+A team's notes say "ResNet-50, lr 0.1, 94.2% accuracy". Six months later, nobody can reproduce it. Name three pieces of information that should have been recorded.
+
+**Solution**
+
+Any three of: the **code commit**, the **data version / split**, the **full config** (schedule, weight decay, augmentation, batch size, epochs), the **random seed(s)**, the **library versions and hardware**, and the **checkpoint** itself. An experiment tracker records these automatically.
+
+### 6.4.2 Comparing Runs Over Seeds
+
+Setting seeds (Neural Networks tab, topic 4.5) makes a run **repeatable**, but it doesn't make a result **reliable**. Two runs that differ **only** in their seed can easily differ by several tenths of a percent, sometimes more on small datasets or when fine-tuning. If you compare two ideas with one run each, you may just be comparing lucky and unlucky seeds.
+
+The fix is simple:
+
+- run each important configuration with **several seeds** (3–5 is common);
+- report the **mean and spread** (standard deviation, or min–max);
+- call an improvement real only if it's clearly larger than the spread.
+
+Two practical details for larger projects:
+
+- seed **every** source of randomness, including each **DataLoader worker** (with a `worker_init_fn` and a seeded `generator`), so data order and augmentation are repeatable too;
+- full GPU **determinism** (`torch.use_deterministic_algorithms(True)`) can slow training; use it when you need bit-exact repeats for debugging, not routinely.
+
+```python
+import random
+import numpy as np
+import torch
+
+def seed_worker(worker_id):                              # give each DataLoader worker its own seed
+    worker_seed = torch.initial_seed() % 2**32
+    np.random.seed(worker_seed)
+    random.seed(worker_seed)
+
+g = torch.Generator().manual_seed(42)
+loader = torch.utils.data.DataLoader(range(100), batch_size=10, shuffle=True,
+                                     worker_init_fn=seed_worker, generator=g)
+
+results = {"baseline": [90.1, 90.6, 89.8], "new idea": [90.4, 89.9, 90.2]}   # accuracy over 3 seeds each
+for name, accs in results.items():
+    a = torch.tensor(accs)
+    print(f"{name:9s} mean {a.mean():.2f}  std {a.std():.2f}")
+```
+
+#### Example 2: Is the improvement real?
+
+Method A scores 90.1, 90.6 and 89.8 over three seeds. Method B scores 90.4, 89.9 and 90.2. Is B better than A?
+
+**Solution**
+
+Mean of A $= (90.1 + 90.6 + 89.8)/3 = 90.17$. Mean of B $= (90.4 + 89.9 + 90.2)/3 = 90.17$.
+
+They're **the same** on average, and both spread over about ±0.4. A single-seed comparison (e.g. A's 89.8 vs B's 90.4) could easily have shown a misleading "0.6% win".
+
+### 6.4.3 Checkpointing Long Jobs
+
+Long training jobs fail: a machine reboots, a cloud "spot" instance is pre-empted, a cluster job hits its time limit. A **resumable checkpoint** saves everything needed to continue exactly where training stopped:
+
+- model weights (`model.state_dict()`);
+- **optimizer** state (Adam's running averages);
+- **learning-rate scheduler** state;
+- **GradScaler** state if using FP16 (topic 6.2);
+- the epoch/step counter and the best validation score;
+- **random number generator states**, if you need exact resumption.
+
+```python
+import os
+from torch import nn
+
+def save_checkpoint(path, model, opt, sched, step, best_val):
+    tmp = path + ".tmp"
+    torch.save({
+        "model": model.state_dict(), "optimizer": opt.state_dict(),
+        "scheduler": sched.state_dict(), "step": step, "best_val": best_val,
+        "rng": torch.get_rng_state(),
+    }, tmp)
+    os.replace(tmp, path)                       # atomic rename: a crash mid-save can't corrupt the old file
+
+def load_checkpoint(path, model, opt, sched):
+    ckpt = torch.load(path, map_location="cpu")
+    model.load_state_dict(ckpt["model"])
+    opt.load_state_dict(ckpt["optimizer"])
+    sched.load_state_dict(ckpt["scheduler"])
+    torch.set_rng_state(ckpt["rng"])
+    return ckpt["step"], ckpt["best_val"]
+
+model = nn.Linear(10, 1)
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=100)
+save_checkpoint("last.pt", model, opt, sched, step=1200, best_val=0.31)
+print(load_checkpoint("last.pt", model, opt, sched))
+```
+
+Strategies for long and large jobs:
+
+- save a **"last"** checkpoint regularly (every N steps, not only every epoch, when epochs take hours), overwriting the previous one;
+- save a separate **"best"** checkpoint whenever validation improves;
+- keep **a few** older checkpoints in case the latest is corrupted or training went bad (a loss spike, topic 4.3);
+- write to a temporary file and **rename** it, as above, so a crash mid-save doesn't destroy the previous checkpoint;
+- with **DDP**, save only on **rank 0**; with **FSDP**, use its sharded or full-state-dict utilities (topic 6.3);
+- copy checkpoints to **durable storage** (e.g. cloud object storage) if the machine itself may disappear.
+
+#### Example 3: Resume correctly
+
+A run with a 100-epoch cosine schedule crashes at epoch 60. A student reloads the model weights and starts a **new** cosine schedule for the remaining 40 epochs. What goes wrong?
+
+**Solution**
+
+The new schedule starts again at the **peak** learning rate instead of continuing from the low value at epoch 60. That sudden jump can disrupt the partly converged model. They should also restore the **scheduler** (and optimizer) state so the learning rate continues smoothly down the original curve.
+
+> 💡 **Common mistake:** tuning hyperparameters based on single runs and "keeping the best one". With seed noise of a few tenths of a percent, you may just be selecting lucky seeds. Confirm important decisions over several seeds.
+
+> ✅ **Check yourself:** Why save the optimizer and scheduler state in a checkpoint, not just the model?
+>
+> *Answer:* The optimizer holds running averages (momentum, Adam's moments) and the scheduler holds the current position in the learning-rate schedule. Without them, resumed training starts with wrong step sizes and learning rates, which can disrupt or slow down training.
+
+> **Key takeaways**
+> - **Log** config, code commit, data version, environment, metrics and artifacts for every run (TensorBoard, W&B, MLflow); log from rank 0 only.
+> - **Compare ideas over several seeds** and report mean and spread; seed DataLoader workers too; use full determinism only when needed.
+> - **Checkpoint** model, optimizer, scheduler, scaler, step and RNG state; keep "last" and "best"; save atomically, on rank 0, to durable storage.
+> - Write down why you ran each experiment and what you learned.

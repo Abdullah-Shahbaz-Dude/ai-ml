@@ -1,0 +1,131 @@
+---
+title: "2.2 GRU Cells"
+description: "The gated recurrent unit, a simpler LSTM: its update and reset gates step by step, and how to choose between LSTMs and GRUs in practice."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("GRU Cells"). Written in our own words.
+
+## Introduction
+
+The LSTM works brilliantly but has a lot of moving parts: two state vectors and four sets of weights. In 2014, Kyunghyun Cho and colleagues proposed the **gated recurrent unit (GRU)**, a streamlined version that keeps the key idea (gates that control memory) with fewer pieces.
+
+Think of a whiteboard instead of a notebook. With a notebook (LSTM), you have separate decisions for crossing things out and for writing new things, plus a separate decision about what to read out loud. With a whiteboard (GRU), there's a single decision: "how much of this spot do I **erase and replace** with the new information?" Whatever you don't erase stays. And what's on the board is directly what you show everyone.
+
+### 2.2.1 Simplified Gates
+
+The GRU merges the LSTM's cell state and hidden state into **one** state $\mathbf{h}_t$, and uses **two** gates:
+
+- the **update gate** $\mathbf{z}_t$: how much to **replace** the old state with new content (combines the LSTM's forget and input gates);
+- the **reset gate** $\mathbf{r}_t$: how much of the old state to use when **computing** the new candidate content.
+
+$$
+\mathbf{z}_t = \sigma(W_z[\mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_z)
+$$
+$$
+\mathbf{r}_t = \sigma(W_r[\mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_r)
+$$
+$$
+\tilde{\mathbf{h}}_t = \tanh(W_h[\mathbf{r}_t \otimes \mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_h)
+$$
+$$
+\mathbf{h}_t = (1 - \mathbf{z}_t) \otimes \mathbf{h}_{t-1} + \mathbf{z}_t \otimes \tilde{\mathbf{h}}_t
+$$
+
+Reading the equations in words:
+
+1. both gates look at the previous state and the current input;
+2. the **candidate** $\tilde{\mathbf{h}}_t$ is computed from the input and a **reset-filtered** version of the old state. If $\mathbf{r}_t \approx 0$, the candidate ignores the past ("start fresh"), which is useful at the boundary between, say, two sentences;
+3. the new state is a **blend** of the old state and the candidate: where $\mathbf{z}_t \approx 0$, the old value is kept; where $\mathbf{z}_t \approx 1$, it's replaced.
+
+The last line is the GRU's equivalent of the LSTM's additive cell-state update: when the update gate is near 0, the state (and the gradient) passes through almost unchanged, so the GRU can also remember over long sequences.
+
+There's no output gate: the whole state is the output.
+
+(Different papers and libraries swap the roles of $\mathbf{z}$ and $1 - \mathbf{z}$. PyTorch's documentation, for example, writes $\mathbf{h}_t = (1 - \mathbf{z}_t)\otimes\tilde{\mathbf{h}}_t + \mathbf{z}_t\otimes\mathbf{h}_{t-1}$, so there $\mathbf{z}_t$ means "keep". It also applies the reset gate slightly differently. The idea is the same: one gate blends old and new.)
+
+> 🎬 **Animation idea:** a single state bar passes through a GRU cell. A "reset" dimmer controls how much of the bar feeds into a mixer that produces a new candidate bar. Then an "update" slider blends old and new bars: at 0 the old bar passes untouched; at 1 the new bar replaces it.
+
+#### Example 1: One GRU step
+
+A one-unit GRU has $h_{t-1} = 0.8$. At this step $z_t = 0.25$ and the candidate is $\tilde{h}_t = -0.4$. What's $h_t$? What if $z_t = 0$? If $z_t = 1$?
+
+**Solution**
+
+$h_t = (1 - 0.25) \times 0.8 + 0.25 \times (-0.4) = 0.6 - 0.1 = $ **0.5**.
+
+- $z_t = 0$: $h_t = 0.8$ (old state kept exactly).
+- $z_t = 1$: $h_t = -0.4$ (fully replaced by the candidate).
+
+#### Example 2: The reset gate's effect
+
+The previous state is $h_{t-1} = 0.9$ and the reset gate is $r_t = 0$. What part of the old state does the candidate $\tilde{h}_t$ see? Why is that useful?
+
+**Solution**
+
+$r_t \otimes h_{t-1} = 0 \times 0.9 = 0$: the candidate is computed **only from the current input**, as if there were no history. That's useful when the past is irrelevant to the new content, e.g. at the start of a new sentence or a new segment in a time series. (The update gate can still decide to keep the old state.)
+
+### 2.2.2 LSTM vs GRU
+
+| | LSTM | GRU |
+|---|---|---|
+| states | cell state + hidden state | one hidden state |
+| gates | forget, input, output (+ candidate) | update, reset (+ candidate) |
+| parameters per layer | 4 sets of weights | **3** sets (about 25% fewer) |
+| speed | slower | somewhat **faster** |
+| long memory | excellent | very good |
+| typical performance | similar | similar |
+
+Many comparisons have found that neither is consistently better: results depend on the task and the tuning. Practical advice:
+
+- **start with either** (GRU if you want something smaller and faster; LSTM if you want the most widely used default);
+- if it matters, **try both** with the same tuning budget;
+- remember both are often beaten by **1-D CNNs** (next topic) or **transformers** (Chapter 04) on long sequences, especially when you have lots of data; recurrent cells remain good for small models, streaming data (processing one step at a time with constant memory) and small datasets.
+
+In PyTorch, `nn.GRU` has the same interface as `nn.RNN` (it returns only `h_n`, no cell state):
+
+```python
+import torch
+from torch import nn
+
+gru = nn.GRU(input_size=10, hidden_size=20, batch_first=True)
+lstm = nn.LSTM(input_size=10, hidden_size=20, batch_first=True)
+count = lambda m: sum(p.numel() for p in m.parameters())
+print("GRU parameters:", count(gru), " LSTM parameters:", count(lstm))   # 1920 vs 2560
+
+x = torch.randn(4, 30, 10)
+out, h_n = gru(x)
+print(out.shape, h_n.shape)          # torch.Size([4, 30, 20]) torch.Size([1, 4, 20])
+
+class GRUForecaster(nn.Module):
+    def __init__(self, n_features=1, hidden=64, horizon=14):
+        super().__init__()
+        self.gru = nn.GRU(n_features, hidden, num_layers=2, batch_first=True, dropout=0.1)
+        self.head = nn.Linear(hidden, horizon)          # direct multi-step forecast (topic 1.3)
+
+    def forward(self, x):
+        out, _ = self.gru(x)
+        return self.head(out[:, -1])
+
+print(GRUForecaster()(torch.randn(8, 56, 1)).shape)    # torch.Size([8, 14])
+```
+
+#### Example 3: Count GRU parameters
+
+Verify that `nn.GRU(input_size=10, hidden_size=20)` has 1,920 parameters (PyTorch uses two bias vectors per gate set).
+
+**Solution**
+
+Each of the 3 gate sets (update, reset, candidate) has $20 \times 10 + 20 \times 20 + 20 + 20 = 200 + 400 + 40 = 640$. Times 3: **1,920**, which is 3/4 of the LSTM's 2,560.
+
+> 💡 **Common mistake:** unpacking a GRU's output like an LSTM's: `out, (h, c) = gru(x)`. A GRU has no cell state; it returns `out, h_n`. Swapping an LSTM for a GRU (or back) usually needs this one line changed.
+
+> ✅ **Check yourself:** What does the GRU's update gate do, and which LSTM gates does it replace?
+>
+> *Answer:* It controls how much of the previous state is replaced by new candidate content (the rest is kept). It plays the role of both the LSTM's forget gate and input gate, tied together so that keeping more old content means writing less new content.
+
+> **Key takeaways**
+> - A **GRU** has one state and two gates: **update** (blend old state and new candidate) and **reset** (how much past to use when computing the candidate).
+> - Update: $\mathbf{h}_t = (1 - \mathbf{z}_t)\mathbf{h}_{t-1} + \mathbf{z}_t\tilde{\mathbf{h}}_t$; when $\mathbf{z}_t \approx 0$, memory and gradients pass through unchanged.
+> - GRUs have about 25% fewer parameters than LSTMs and are a bit faster; performance is usually similar, so try both if it matters.
+> - `nn.GRU` returns `out, h_n` (no cell state).

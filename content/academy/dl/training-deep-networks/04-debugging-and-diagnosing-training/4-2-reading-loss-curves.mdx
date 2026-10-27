@@ -1,0 +1,120 @@
+---
+title: "4.2 Reading Loss Curves"
+description: "How to read training and validation curves like a doctor reads a chart: telling underfitting from overfitting, recognizing instability patterns, and monitoring gradient norms and the learning rate."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 4 ("Learning Curves") and Ch. 10 (plotting the training history). Written in our own words.
+
+## Introduction
+
+Once the sanity checks pass (topic 4.1), you train for real. The most important tool you have while training is the **loss curve**: the training loss and the validation loss plotted over time, together with a validation metric like accuracy.
+
+A doctor looking at a patient's temperature chart over a week can often tell what's going on without any other test: a steady fever, a sudden spike, a slow recovery. Loss curves work the same way. Their **shape** tells you whether the model is learning, whether it's memorizing, whether training is unstable, and what to try next.
+
+This topic is a field guide to the common shapes.
+
+### 4.2.1 Underfitting vs Overfitting
+
+Always plot **training and validation** curves together. The relationship between them is the key:
+
+| What you see | Diagnosis | What to try |
+|---|---|---|
+| both high and close together, still decreasing | **not trained long enough** | train longer; check the learning rate isn't too low |
+| both high and close together, flat | **underfitting** (not enough capacity or learning) | bigger model, less regularization, higher learning rate, better features |
+| training ↓ steadily, validation ↓ then ↑ | **overfitting** after the turning point | early stopping, more regularization, augmentation, more data |
+| training very low, validation much higher from early on | **strong overfitting** or a train/validation **mismatch** | regularize; check the two sets come from the same distribution |
+| validation **better** than training | dropout/augmentation make training harder; or a leak | usually fine (Training tab topic 3.2); investigate if extreme |
+| both ↓ and close, validation keeps improving | **healthy** | keep going; consider a bigger model if there's budget |
+
+The **gap** between training and validation loss measures overfitting; the **level** of the training loss measures how well the model can fit the data at all. Fix them in that order: first get the training loss low enough (reduce underfitting), then close the gap (reduce overfitting). This matches the "stretch pants" approach of the Neural Networks tab, topic 5.1.
+
+Watch the **metric you care about**, not just the loss: validation loss can rise while validation accuracy still improves, when the model becomes over-confident on a few mistakes. If accuracy (or F1) is what matters, stop and select models based on it.
+
+> 🎬 **Animation idea:** a gallery of six small loss-curve plots (flat, slow, overfitting, healthy, exploding, noisy). Hovering over each flips the card to show the diagnosis and a one-line fix.
+
+#### Example 1: Diagnose the curve
+
+Training loss falls steadily from 2.0 to 0.1 over 50 epochs. Validation loss falls from 2.0 to 0.6 by epoch 12, then climbs to 1.1 by epoch 50. Validation accuracy peaked at epoch 15. What's happening, and what do you do?
+
+**Solution**
+
+Classic **overfitting** after about epoch 12–15. The model clearly has enough capacity. Restore the epoch-15 checkpoint (early stopping, Training tab topic 3.4), and add or strengthen regularization (dropout, weight decay, augmentation), or get more data.
+
+### 4.2.2 Instability Patterns
+
+Some curve shapes point to **optimization** problems rather than generalization:
+
+| Pattern | Likely cause | Fix |
+|---|---|---|
+| loss decreases, then **suddenly shoots up** and stays high | learning rate too high; exploding gradients | lower the learning rate, add warm-up and gradient clipping |
+| very **noisy, jagged** training loss | learning rate too high or batch too small | lower lr, bigger batch (or gradient accumulation), smooth the plot to see the trend |
+| **loss spikes** that recover after a while | occasional bad batches or instability (common in large transformers) | gradient clipping, lower peak lr, longer warm-up (topic 4.3) |
+| loss **stuck on a plateau**, then suddenly drops | a saddle point or a slow phase; sometimes normal | patience, momentum/Adam, a learning-rate schedule |
+| **staircase** drops | a step learning-rate schedule | expected (Training tab, topic 2.3) |
+| loss goes to **`nan`** | numerical blow-up | see topic 4.3 |
+| training loss **oscillates** between two levels | learning rate too high near the minimum | decay the learning rate |
+
+A practical tip: training-loss curves are noisy because each point is one mini-batch. Plot a **moving average** (e.g. over 50–100 steps) to see the trend, and look at the raw values to spot spikes.
+
+#### Example 2: Smooth the noise
+
+Five consecutive mini-batch losses are 0.90, 1.30, 0.70, 1.10, 0.80. What's their average? Is the model getting worse because the second value is higher than the first?
+
+**Solution**
+
+Average: $(0.90 + 1.30 + 0.70 + 1.10 + 0.80)/5 = 4.80/5 = $ **0.96**.
+
+No: single-batch losses jump around because each batch contains different examples. Judge progress from the **smoothed** trend (and from the validation loss), not from one step to the next.
+
+### 4.2.3 Monitoring Gradients & LR
+
+The loss tells you **that** something is wrong; a few extra plots tell you **why**. Log these alongside the losses (topic 6.4 covers tools):
+
+- **the learning rate**: confirms the schedule does what you think (warm-up length, decay, restarts). A surprising number of "training stalled" problems are schedules that decayed to zero far too early (Training tab, topic 2.3);
+- **the global gradient norm**: steady values are healthy; a sudden rise often **warns** of an explosion several steps before the loss blows up; values near zero mean nothing is learning;
+- **per-layer gradient norms** (or the ratio of update size to weight size): reveal vanishing gradients in early layers (Training tab, topic 1.1) or one layer dominating;
+- **activation statistics**: the fraction of dead ReLUs (Training tab, topic 1.3), or activations growing layer by layer;
+- **throughput** (examples per second) and GPU utilization: a slowdown can reveal a data-loading problem (topic 6.1).
+
+A useful rule of thumb: the size of each weight update should be roughly **one thousandth** of the size of the weights ($\|\Delta W\| / \|W\| \approx 10^{-3}$). Much larger suggests the learning rate is too high; much smaller suggests it's too low.
+
+```python
+import torch
+from torch import nn
+
+model = nn.Sequential(nn.Linear(20, 64), nn.ReLU(), nn.Linear(64, 1))
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+X, y = torch.randn(256, 20), torch.randn(256, 1)
+
+for step in range(3):
+    before = [p.detach().clone() for p in model.parameters()]
+    opt.zero_grad()
+    loss = nn.functional.mse_loss(model(X), y)
+    loss.backward()
+    grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=float("inf"))   # just measures the norm
+    opt.step()
+    ratios = [((p.detach() - b).norm() / b.norm()).item() for p, b in zip(model.parameters(), before) if p.ndim > 1]
+    print(f"step {step}  loss {loss.item():.3f}  grad norm {grad_norm:.3f}  "
+          f"lr {opt.param_groups[0]['lr']:.0e}  update/weight {[f'{r:.1e}' for r in ratios]}")
+```
+
+#### Example 3: Read the extra plots
+
+The loss has been flat for 20 epochs. The gradient-norm plot is healthy (around 0.5), but the learning-rate plot shows the rate fell from 1e-3 to 1e-8 by epoch 5. What's the problem?
+
+**Solution**
+
+The **schedule** is the problem: the learning rate decayed to almost zero far too early (for example, a per-epoch scheduler being stepped every batch), so the weights barely move even though the gradients are fine. Fix the scheduler's step frequency or its length.
+
+> 💡 **Common mistake:** looking only at the training loss. A falling training loss is good news only if the validation curve follows it. Always plot both, plus the metric you actually care about.
+
+> ✅ **Check yourself:** How do you tell underfitting from overfitting using the two curves?
+>
+> *Answer:* Underfitting: both training and validation losses are high and close together. Overfitting: training loss keeps falling while validation loss stops improving and starts rising, so the gap between them grows.
+
+> **Key takeaways**
+> - Plot **training and validation** loss plus the target metric; the **level** shows underfitting, the **gap** shows overfitting. Fix underfitting first.
+> - Instability shows up as sudden jumps, spikes, jagged noise or `nan`; usually the learning rate, warm-up or clipping is involved.
+> - Smooth noisy mini-batch losses with a moving average.
+> - Also log the **learning rate**, **gradient norms** (global and per layer), update/weight ratios and throughput to find out **why** a curve looks wrong.

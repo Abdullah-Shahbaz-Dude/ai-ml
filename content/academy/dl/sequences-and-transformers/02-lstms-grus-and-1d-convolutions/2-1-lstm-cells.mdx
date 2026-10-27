@@ -1,0 +1,158 @@
+---
+title: "2.1 LSTM Cells"
+description: "Long short-term memory cells explained gate by gate: how the forget, input and output gates control a separate cell state, and how to use nn.LSTM in PyTorch."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("LSTM Cells"). Written in our own words.
+
+## Introduction
+
+A simple RNN rewrites its whole memory at every step (topic 1.4), so old information fades quickly. The **LSTM** cell (long short-term memory, Hochreiter and Schmidhuber, 1997) fixes this by giving the network a separate, protected memory, the **cell state**, and **gates** that decide what to **forget**, what to **write** and what to **read** at each step.
+
+Think of a notebook carried through a long meeting. At each moment you decide:
+
+- which old notes are no longer relevant, and **cross them out** (forget gate);
+- which new information is worth **writing down** (input gate);
+- which notes to **read out** when someone asks you a question right now (output gate).
+
+Notes you don't cross out stay in the notebook unchanged, however long the meeting lasts. That's how an LSTM can remember things for hundreds of steps.
+
+### 2.1.1 Gates Explained
+
+A **gate** is a vector of numbers between **0 and 1**, produced by a sigmoid. It's multiplied element by element with another vector: 0 means "block completely", 1 means "let everything through", 0.5 means "let half through". Gates are **learned**: each is a small dense layer that looks at the current input $\mathbf{x}_t$ and the previous hidden state $\mathbf{h}_{t-1}$.
+
+An LSTM cell has three gates and one "candidate" layer, all computed from $\mathbf{x}_t$ and $\mathbf{h}_{t-1}$:
+
+$$
+\mathbf{f}_t = \sigma(W_f[\mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_f) \qquad \text{forget gate}
+$$
+$$
+\mathbf{i}_t = \sigma(W_i[\mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_i) \qquad \text{input gate}
+$$
+$$
+\mathbf{g}_t = \tanh(W_g[\mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_g) \qquad \text{candidate values}
+$$
+$$
+\mathbf{o}_t = \sigma(W_o[\mathbf{h}_{t-1}, \mathbf{x}_t] + \mathbf{b}_o) \qquad \text{output gate}
+$$
+
+Here $[\mathbf{h}_{t-1}, \mathbf{x}_t]$ means the two vectors joined end to end, $\sigma$ is the sigmoid (outputs between 0 and 1), and each $W$ and $\mathbf{b}$ is a separate set of learned weights.
+
+- the **forget gate** $\mathbf{f}_t$ decides how much of each part of the old cell state to keep;
+- the **input gate** $\mathbf{i}_t$ decides how much of the new candidate to write;
+- the **candidate** $\mathbf{g}_t$ is the new information that could be written (between −1 and 1);
+- the **output gate** $\mathbf{o}_t$ decides which parts of the memory to expose as the hidden state.
+
+### 2.1.2 Cell State
+
+The LSTM keeps **two** state vectors:
+
+- the **cell state** $\mathbf{c}_t$: the long-term memory (the notebook);
+- the **hidden state** $\mathbf{h}_t$: the short-term output at this step (what you say out loud).
+
+They're updated as:
+
+$$
+\mathbf{c}_t = \mathbf{f}_t \otimes \mathbf{c}_{t-1} + \mathbf{i}_t \otimes \mathbf{g}_t
+$$
+$$
+\mathbf{h}_t = \mathbf{o}_t \otimes \tanh(\mathbf{c}_t)
+$$
+
+where $\otimes$ is element-wise multiplication.
+
+The key line is the first one. The new cell state is the old one, **scaled by the forget gate**, **plus** some new information. There's no squashing matrix multiplication on the path from $\mathbf{c}_{t-1}$ to $\mathbf{c}_t$, only an element-wise multiplication by numbers the network controls. If the forget gate stays close to 1, information (and gradients) can flow along the cell state across **many** steps almost unchanged. This "**constant error carousel**" is what solves the vanishing-gradient problem, much like the skip connections of ResNet (Training tab, topic 1.5).
+
+A useful trick: initialize the forget gate's **bias** to a positive value (e.g. 1), so that by default the cell **remembers** at the start of training.
+
+> 🎬 **Animation idea:** a horizontal "conveyor belt" (the cell state) runs across the top of an LSTM cell. At the forget gate, a valve dims some colours on the belt. At the input gate, new coloured blocks are dropped on. At the output gate, a window lets part of the belt's contents shine down as the hidden state. The belt continues unchanged to the next cell.
+
+#### Example 1: One LSTM step by hand
+
+A one-unit LSTM has $c_{t-1} = 2.0$. At this step, the gates are $f_t = 0.9$, $i_t = 0.2$, $o_t = 0.5$, and the candidate is $g_t = 0.6$. Compute $c_t$ and $h_t$ (use $\tanh(1.92) \approx 0.958$).
+
+**Solution**
+
+- $c_t = 0.9 \times 2.0 + 0.2 \times 0.6 = 1.8 + 0.12 = $ **1.92**.
+- $h_t = 0.5 \times \tanh(1.92) \approx 0.5 \times 0.958 = $ **0.479**.
+
+Most of the old memory is kept (forget gate 0.9), a little new information is added, and only half of the memory's content is exposed as output.
+
+#### Example 2: Remember for 100 steps
+
+If the forget gate stays at 0.99 and nothing new is written, what fraction of an initial cell state value is left after 100 steps? Compare with a forget gate of 0.9.
+
+**Solution**
+
+- $0.99^{100} \approx 0.366$: about **37%** remains.
+- $0.9^{100} \approx 0.00003$: practically nothing.
+
+The network can learn to keep its forget gate very close to 1 for information it needs to hold onto, which is how LSTMs remember over hundreds of steps.
+
+### 2.1.3 Using `nn.LSTM`
+
+PyTorch's `nn.LSTM` works like `nn.RNN`, but returns **both** final states:
+
+```python
+import torch
+from torch import nn
+
+lstm = nn.LSTM(input_size=8, hidden_size=64, num_layers=2, batch_first=True, dropout=0.2)
+x = torch.randn(16, 100, 8)                         # 16 sequences, 100 steps, 8 features
+outputs, (h_n, c_n) = lstm(x)
+print(outputs.shape)    # torch.Size([16, 100, 64]): top layer's hidden state at every step
+print(h_n.shape)        # torch.Size([2, 16, 64]): final hidden state for each layer
+print(c_n.shape)        # torch.Size([2, 16, 64]): final cell state for each layer
+
+for name, p in lstm.named_parameters():
+    if "bias" in name:
+        n = p.shape[0] // 4
+        with torch.no_grad():
+            p[n:2 * n].fill_(1.0)                   # PyTorch's gate order is input, forget, cell, output
+```
+
+Useful options:
+
+- `num_layers`: stack several LSTM layers (2–3 is common); `dropout` applies dropout **between** layers;
+- `bidirectional=True`: run one LSTM forwards and another backwards over the sequence and concatenate their outputs. Each step's output then uses context from **both sides**. Great for classification and tagging, where the whole sequence is available, but not for forecasting or generation (where the future isn't known);
+- **packed sequences** (`nn.utils.rnn.pack_padded_sequence`): let the LSTM skip padding when sequences in a batch have different lengths (topic 3.3).
+
+A sequence classifier using a bidirectional LSTM:
+
+```python
+class LSTMClassifier(nn.Module):
+    def __init__(self, n_features, hidden, n_classes):
+        super().__init__()
+        self.lstm = nn.LSTM(n_features, hidden, batch_first=True, bidirectional=True)
+        self.head = nn.Linear(2 * hidden, n_classes)      # forward + backward states
+
+    def forward(self, x):
+        _, (h_n, _) = self.lstm(x)
+        h = torch.cat([h_n[-2], h_n[-1]], dim=1)          # last forward and last backward hidden states
+        return self.head(h)
+
+print(LSTMClassifier(8, 32, 3)(torch.randn(4, 50, 8)).shape)   # torch.Size([4, 3])
+```
+
+**Parameter count.** An LSTM layer has **4×** the parameters of a simple RNN layer of the same size, because it has four sets of weights (three gates plus the candidate).
+
+#### Example 3: Count LSTM parameters
+
+How many parameters does `nn.LSTM(input_size=10, hidden_size=20)` (one layer) have? PyTorch uses two bias vectors per gate set.
+
+**Solution**
+
+Each of the 4 gate sets has: input weights $20 \times 10 = 200$, recurrent weights $20 \times 20 = 400$, and biases $20 + 20 = 40$, totalling 640. Times 4: **2,560** parameters, exactly 4× the simple RNN's 640 (topic 1.1).
+
+> 💡 **Common mistake:** using a **bidirectional** LSTM for forecasting or text generation. The backward direction reads the sequence from the end, so at training time it sees the "future" it's supposed to predict, and it can't work at prediction time when the future isn't available.
+
+> ✅ **Check yourself:** Why does the LSTM's cell state help gradients flow across many time steps?
+>
+> *Answer:* The cell state is updated by element-wise scaling (the forget gate) plus an addition, with no squashing matrix multiplication. When the forget gate is close to 1, the gradient passes back through each step almost unchanged, instead of being shrunk by the same weight matrix over and over.
+
+> **Key takeaways**
+> - An **LSTM** has a protected **cell state** (long-term memory) plus a **hidden state** (output), controlled by **forget**, **input** and **output** gates (sigmoids between 0 and 1).
+> - Update: $\mathbf{c}_t = \mathbf{f}_t \otimes \mathbf{c}_{t-1} + \mathbf{i}_t \otimes \mathbf{g}_t$, $\mathbf{h}_t = \mathbf{o}_t \otimes \tanh(\mathbf{c}_t)$; the additive path keeps memories and gradients alive.
+> - `nn.LSTM` returns outputs and `(h_n, c_n)`; supports stacking, dropout between layers and **bidirectional** mode (not for forecasting).
+> - LSTMs have 4× the parameters of simple RNNs; a positive forget-gate bias helps early training.

@@ -1,0 +1,138 @@
+---
+title: "3.1 Weight Decay (L1/L2)"
+description: "Keeping weights small to fight overfitting: L2 regularization versus decoupled weight decay, L1 for sparsity, and how to apply them correctly in PyTorch."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("ℓ1 and ℓ2 Regularization"). Written in our own words. See also ML track → Ridge, Lasso and Elastic Net.
+
+## Introduction
+
+Deep networks have millions of parameters: more than enough to **memorize** the training set, noise and all. That's overfitting: great training accuracy, disappointing validation accuracy. **Regularization** is any technique that makes it harder for the network to memorize and nudges it towards simpler, more general solutions.
+
+The oldest regularizer is to **keep the weights small**. Large weights let a network build very sharp, wiggly functions that pass exactly through every training point. Small weights produce smoother functions that generalize better.
+
+Think of a gardener trimming a hedge. Without trimming, branches grow wildly in every direction to grab every bit of light. A regular light trim (weight decay) keeps the hedge compact and tidy, without stopping it from growing where it really needs to.
+
+### 3.1.1 L2 vs Weight Decay
+
+**L2 regularization** adds a penalty to the loss proportional to the **sum of squared weights**:
+
+$$
+L_{\text{total}} = L_{\text{data}} + \frac{\lambda}{2}\sum_i w_i^2
+$$
+
+- $L_{\text{data}}$ is the usual loss (e.g. cross-entropy);
+- $\lambda$ (lambda) is the **regularization strength**: 0 means no penalty; larger means stronger push towards small weights;
+- the $\frac{1}{2}$ just makes the derivative tidier.
+
+The gradient of the penalty with respect to a weight is simply $\lambda w$. So with plain SGD, each update becomes:
+
+$$
+w \leftarrow w - \eta\,\frac{\partial L_{\text{data}}}{\partial w} - \eta\lambda w = (1 - \eta\lambda)\,w - \eta\,\frac{\partial L_{\text{data}}}{\partial w}
+$$
+
+The $(1 - \eta\lambda)$ factor **shrinks every weight slightly at every step**, on top of the normal gradient update. That's why this is also called **weight decay**: the weights "decay" towards zero unless the data keeps pushing them up.
+
+For **plain SGD**, adding an L2 penalty and applying weight decay are **exactly the same thing**. For **adaptive optimizers like Adam**, they are **not**:
+
+- with an L2 penalty in Adam, the penalty's gradient $\lambda w$ is mixed into the gradient and then **divided by the adaptive scaling** $\sqrt{\hat{s}}$. Weights with large gradients get much less shrinkage than intended;
+- **decoupled weight decay** (AdamW, topic 2.2) applies the shrink $\eta\lambda w$ **directly**, separately from the adaptive step, so every weight is shrunk by the same proportion.
+
+In practice, AdamW's decoupled weight decay regularizes more predictably and generalizes better.
+
+Which parameters to decay? Usually the **weights** of linear and convolutional layers, but **not** biases or the scale/shift parameters ($\gamma$, $\beta$) of normalization layers. Shrinking those doesn't reduce complexity and can hurt.
+
+```python
+import torch
+from torch import nn
+
+model = nn.Sequential(nn.Linear(784, 256), nn.LayerNorm(256), nn.ReLU(), nn.Linear(256, 10))
+
+decay, no_decay = [], []
+for name, p in model.named_parameters():
+    (no_decay if p.ndim == 1 else decay).append(p)       # biases and norm parameters are 1-D
+
+opt = torch.optim.AdamW([
+    {"params": decay, "weight_decay": 0.05},
+    {"params": no_decay, "weight_decay": 0.0},
+], lr=1e-3)
+print(len(decay), "decayed tensors,", len(no_decay), "not decayed")
+```
+
+Typical values: weight decay **1e-4 to 5e-4** for SGD on CNNs; **0.01 to 0.1** for AdamW (the scale differs because of how the two are defined).
+
+> 🎬 **Animation idea:** a histogram of a layer's weights over training, with and without weight decay. Without it, the histogram spreads wider and develops long tails; with it, the weights stay in a compact bell shape around zero. A small inset shows the fitted function: wiggly without decay, smooth with it.
+
+#### Example 1: Decay per step
+
+With SGD, learning rate $\eta = 0.1$ and $\lambda = 0.01$, by what factor is each weight multiplied at each step by the decay alone? After 1,000 steps (ignoring data gradients), what's left of a weight that started at 1?
+
+**Solution**
+
+Factor: $1 - \eta\lambda = 1 - 0.001 = 0.999$ per step.
+
+After 1,000 steps: $0.999^{1000} \approx e^{-1} \approx 0.37$. Without any data gradient pushing back, the weight would shrink to about **37%** of its size. In real training, the data gradients balance this shrinkage for weights that are genuinely useful.
+
+#### Example 2: L2 penalty value
+
+A tiny network has weights $(3, -1, 2)$, data loss 0.40 and $\lambda = 0.1$. What's the total loss with the $\frac{\lambda}{2}\sum w^2$ penalty?
+
+**Solution**
+
+$\sum w^2 = 9 + 1 + 4 = 14$. Penalty $= \frac{0.1}{2} \times 14 = 0.7$. Total loss $= 0.40 + 0.7 = $ **1.10**. Here the penalty dominates, which suggests $\lambda$ is too large for weights of this size.
+
+### 3.1.2 L1 for Sparsity
+
+**L1 regularization** penalizes the **sum of absolute values** of the weights:
+
+$$
+L_{\text{total}} = L_{\text{data}} + \lambda\sum_i |w_i|
+$$
+
+Its gradient is $\lambda \cdot \text{sign}(w)$: a **constant-size** push towards zero, whatever the weight's size. L2's push ($\lambda w$) gets weaker as the weight gets smaller and never quite reaches zero; L1's push stays the same strength, so small weights are pushed **all the way to exactly zero**.
+
+The result is a **sparse** network: many weights exactly 0. That's useful when:
+
+- you want to **compress** the model (zeros can be skipped or stored cheaply);
+- you want **feature selection**: the inputs whose weights all go to zero are effectively ignored.
+
+In deep learning, L1 is less common than L2/weight decay, and it isn't built into PyTorch optimizers. Add it to the loss yourself:
+
+```python
+X, y = torch.randn(64, 784), torch.randint(0, 10, (64,))
+l1_lambda = 1e-5
+data_loss = nn.functional.cross_entropy(model(X), y)
+l1_penalty = sum(p.abs().sum() for p in decay)
+loss = data_loss + l1_lambda * l1_penalty
+loss.backward()
+```
+
+You can combine both (**Elastic Net**), with L1 for sparsity and L2 for stability.
+
+| | L2 / weight decay | L1 |
+|---|---|---|
+| penalty | $\frac{\lambda}{2}\sum w^2$ | $\lambda\sum \lvert w\rvert$ |
+| push towards 0 | proportional to $w$ (weak near 0) | constant ($\lambda$) |
+| effect | many small weights | many weights **exactly 0** (sparse) |
+| common use | almost every deep network | compression, feature selection |
+
+#### Example 3: Compare the pushes
+
+A weight has value 0.01. With $\lambda = 0.1$, compare the size of the gradient from the L2 term ($\lambda w$) and the L1 term ($\lambda$ sign($w$)).
+
+**Solution**
+
+L2: $0.1 \times 0.01 = 0.001$. L1: $0.1 \times 1 = 0.1$, which is **100 times** stronger for this small weight. L1 keeps pushing small weights hard until they hit zero; L2 barely touches them.
+
+> 💡 **Common mistake:** setting `weight_decay` in `torch.optim.Adam` and assuming you're getting AdamW. You're getting the coupled L2 version. Use `torch.optim.AdamW` for decoupled weight decay.
+
+> ✅ **Check yourself:** Why are L2 regularization and weight decay identical for SGD but not for Adam?
+>
+> *Answer:* With SGD, the L2 gradient $\lambda w$ is just multiplied by the learning rate, giving the shrink factor $(1-\eta\lambda)$. Adam divides every gradient, including the L2 term, by a per-parameter scale, which changes how much each weight is shrunk. Decoupled weight decay applies the shrink outside that scaling.
+
+> **Key takeaways**
+> - **L2 regularization** adds $\frac{\lambda}{2}\sum w^2$ to the loss; with SGD it's identical to **weight decay**, shrinking weights by $(1-\eta\lambda)$ each step.
+> - With Adam, use **decoupled weight decay (AdamW)**; don't decay biases or normalization parameters.
+> - **L1** pushes small weights to exactly 0, giving sparse networks; add it to the loss manually.
+> - Typical strengths: 1e-4–5e-4 (SGD), 0.01–0.1 (AdamW).

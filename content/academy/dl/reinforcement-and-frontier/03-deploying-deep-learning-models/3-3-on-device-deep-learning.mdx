@@ -1,0 +1,137 @@
+---
+title: "3.3 On-Device Deep Learning"
+description: "Running neural networks directly on phones, browsers, microcontrollers and edge devices: the runtimes that make it possible, and the efficient architectures and techniques that fit models into tight budgets."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 19 ("Deploying a Model to a Mobile or Embedded Device", "Running a Model in a Web Page") — shown here with PyTorch-ecosystem tools. Written in our own words.
+
+## Introduction
+
+Not every model should run in the cloud. Your phone unlocks with your face, transcribes voice messages, blurs your video-call background and suggests the next word as you type, often **without sending anything to a server**. A car's driver-assistance system can't wait for a network round trip. A sensor in a field may have no internet at all.
+
+Running models **on the device** brings real benefits:
+
+- **privacy**: data (photos, voice, health readings) stays with the user;
+- **latency**: no network round trip, so responses are instant;
+- **offline** operation;
+- **cost**: no server compute bill for each prediction.
+
+The challenge is that devices have **tight budgets**: limited memory (sometimes kilobytes on a microcontroller), modest processors, battery life and heat limits. Think of packing for a long hike: you can't bring the whole kitchen, so you choose light, multi-purpose equipment and pack it efficiently. On-device deep learning is about choosing light models and packing them efficiently.
+
+### 3.3.1 Mobile & Edge Runtimes
+
+To run on a device, a model is converted into a format that a lightweight **runtime** can execute, ideally using the device's specialized hardware: mobile GPUs and **NPUs** (neural processing units, like Apple's Neural Engine or the AI accelerators in Android chips).
+
+| Runtime | Typical targets | Notes |
+|---|---|---|
+| **ExecuTorch** | iOS, Android, embedded | PyTorch's on-device runtime, built on `torch.export` (topic 3.1); delegates to hardware backends |
+| **Core ML** | Apple devices | uses the Neural Engine; convert with `coremltools` |
+| **TensorFlow Lite / LiteRT** | Android, embedded, microcontrollers | widely used; PyTorch models can reach it via conversion tools |
+| **ONNX Runtime Mobile / Web** | mobile apps, **browsers** (WebAssembly, WebGPU) | from an ONNX export |
+| **TensorRT / Jetson** | NVIDIA edge devices (robots, drones, cameras) | highly optimized GPU inference |
+| **llama.cpp / MLC-LLM** | laptops, phones | quantized LLMs on consumer hardware |
+
+A typical workflow:
+
+1. train in PyTorch on servers;
+2. **optimize** the model: choose an efficient architecture, quantize, maybe prune or distill (topic 3.2);
+3. **export** (`torch.export` → ExecuTorch, or ONNX, or Core ML conversion);
+4. **benchmark on the real device**: latency, memory, battery and temperature;
+5. ship the model inside the app (or download it after install), and plan for **updates**.
+
+```python
+import torch
+from torch import nn
+from torchvision import models
+
+model = models.mobilenet_v3_small(weights=None).eval()        # use pretrained or fine-tuned weights in practice
+example = torch.randn(1, 3, 224, 224)
+
+exported = torch.export.export(model, (example,))             # first step of the ExecuTorch path
+torch.onnx.export(model, example, "mobilenet_v3_small.onnx",  # or ONNX for ONNX Runtime Mobile / Web
+                  input_names=["image"], output_names=["logits"])
+
+params = sum(p.numel() for p in model.parameters())
+print(f"{params/1e6:.1f}M parameters ≈ {params*4/1e6:.0f} MB in FP32, {params/1e6:.0f} MB in INT8")
+```
+
+**Federated learning** is a related idea: instead of sending user data to a server for training, devices train locally and send back only **model updates**, which a server averages into a better global model (used, for example, for keyboard next-word prediction).
+
+> 🎬 **Animation idea:** a large cloud model shrinks step by step as it moves towards a phone: an efficient architecture swap (big → small blocks), quantization (bars of numbers getting shorter), then conversion into a small app icon. A side panel shows the latency dropping and a "data stays on device" padlock.
+
+#### Example 1: Does it fit?
+
+A phone app has a budget of 20 MB for its model and must run at 30 frames per second. A ResNet-50 has 25.6 million parameters; MobileNetV3-Small has about 2.5 million. Which can meet the size budget, in FP32 and in INT8? What's the per-frame time budget?
+
+**Solution**
+
+- ResNet-50: FP32 ≈ $25.6\text{M} \times 4 = 102$ MB; INT8 ≈ 26 MB: **neither fits** 20 MB.
+- MobileNetV3-Small: FP32 ≈ 10 MB; INT8 ≈ 2.5 MB: **both fit**.
+
+Per-frame budget at 30 fps: $1{,}000 / 30 \approx$ **33 ms**, which must also cover preprocessing and anything else the app does.
+
+### 3.3.2 Efficient Architectures on Device
+
+The biggest wins usually come from choosing the **right architecture** before any compression:
+
+**Vision:**
+
+- **MobileNet** family (V1–V4): depthwise separable convolutions, inverted residuals, squeeze-and-excitation, hard-swish (Computer Vision tab, topic 2.4);
+- **EfficientNet-Lite** and **EfficientNetV2-S**: compound-scaled models tuned for mobile hardware;
+- **ShuffleNet**, **GhostNet**, **MobileViT** and **EfficientViT**: other efficient CNN and hybrid CNN–transformer designs;
+- **hardware-aware NAS** (topic 2.4) finds architectures that are fast on a **specific** chip.
+
+**Language and audio:**
+
+- **small language models** (from a few hundred million to a few billion parameters), distilled from larger models and quantized to 4 bits, now run on phones and laptops;
+- small streaming speech-recognition models and keyword spotters ("Hey …" wake-word detection) that run continuously at very low power.
+
+**Techniques that matter on device:**
+
+- **quantization** to INT8 (or lower), ideally with quantization-aware training for small models;
+- **pruning** of channels or layers (structured pruning gives real speed-ups);
+- **operator fusion** (e.g. folding batch norm into the preceding convolution) during export;
+- **lower input resolution** or **cropping** to the region of interest;
+- **early-exit** and **cascade** designs: a tiny model handles easy cases and only hard cases go to a bigger model (on device or in the cloud);
+- **TinyML**: models of a few hundred kilobytes running on microcontrollers for tasks like anomaly detection in vibration sensors or simple gesture recognition.
+
+What to measure (and how it differs from the server world):
+
+| Metric | Why it matters on device |
+|---|---|
+| **latency** (p50, p95) | real-time interaction (camera at 30 fps = 33 ms per frame) |
+| **peak memory** | apps get killed if they use too much RAM |
+| **model size** | download size and app store limits |
+| **energy per inference** | battery life and heat; a model running continuously must be extremely efficient |
+| **accuracy after compression** | quantization and pruning can hurt rare classes most |
+
+#### Example 2: Energy budget
+
+A wake-word detector runs 10 times per second, all day. Each inference uses 0.5 millijoules. How much energy does it use in 24 hours? A typical phone battery (4,000 mAh at 3.85 V ≈ 15.4 Wh) stores about 55,000 joules. What fraction of the battery is that?
+
+**Solution**
+
+Inferences per day: $10 \times 86{,}400 = 864{,}000$. Energy: $864{,}000 \times 0.0005 \text{ J} = 432$ J.
+
+Fraction: $432 / 55{,}000 \approx$ **0.8%** of the battery per day. Acceptable, which is why always-on detectors use tiny, dedicated models (often on a low-power co-processor).
+
+#### Example 3: Choose a deployment strategy
+
+A plant-disease app must work offline in fields with no signal, on mid-range Android phones, recognizing 40 diseases from leaf photos. What would you build?
+
+**Solution**
+
+Fine-tune a pretrained **MobileNetV3** or **EfficientNet-Lite** on leaf images (with strong augmentation for lighting and backgrounds), apply **INT8 quantization** (quantization-aware fine-tuning if accuracy drops), export via ExecuTorch or TFLite/LiteRT with the phone's GPU/NPU delegate, and **benchmark on representative low- and mid-range phones**. Keep a confidence threshold to say "not sure" and suggest a retake when predictions are uncertain.
+
+> 💡 **Common mistake:** benchmarking on a powerful development laptop or a flagship phone and assuming users will see the same speed. Latency can be several times worse on older or budget devices, and sustained use can cause thermal throttling. Test on the **actual range of target devices**, over several minutes.
+
+> ✅ **Check yourself:** Name three advantages of running a model on the device instead of in the cloud.
+>
+> *Answer:* Any three of: privacy (data stays on the device), low latency (no network round trip), offline operation, and lower server costs.
+
+> **Key takeaways**
+> - **On-device** inference gives privacy, low latency, offline use and no per-request server cost, under tight memory, compute, battery and heat limits.
+> - Runtimes: **ExecuTorch** (via `torch.export`), **Core ML**, **TFLite/LiteRT**, **ONNX Runtime Mobile/Web**, **TensorRT** on edge GPUs, llama.cpp for local LLMs.
+> - Start with an **efficient architecture** (MobileNet, EfficientNet-Lite, small LMs), then quantize, prune and fuse; consider cascades and TinyML.
+> - Measure latency, peak memory, model size, energy and post-compression accuracy **on real target devices**.

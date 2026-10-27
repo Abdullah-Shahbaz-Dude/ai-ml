@@ -1,0 +1,136 @@
+---
+title: "5.2 Self-Supervised Pretraining"
+description: "How networks learn useful features from unlabelled data by inventing their own training tasks: pretext tasks, contrastive learning and masked modelling."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Unsupervised Pretraining", "Pretraining on an Auxiliary Task"). Modern methods beyond the book. Written in our own words.
+
+## Introduction
+
+Labelled data is expensive: someone has to look at every image or sentence and write down the answer. **Unlabelled** data is everywhere: billions of photos, videos, web pages and audio recordings. What if a network could learn from those, without any human labels?
+
+**Self-supervised learning** does exactly that. The trick is to **invent a task whose answers come from the data itself**. Hide part of a sentence and predict the missing word. Rotate an image and predict the rotation. Show two crops of the same photo and learn that they belong together. To solve these tasks, the network has to learn a lot about language or images, and those learned features can then be **transferred** to real tasks (topic 5.1) with only a few labels.
+
+Think of a child learning a language. Nobody labels each sentence for them; they hear millions of sentences, guess what comes next, and notice when they're wrong. Self-supervised learning is how today's largest models (GPT, BERT, CLIP, DINO) learned most of what they know.
+
+### 5.2.1 Pretext Tasks
+
+A **pretext task** is a made-up task used only to learn features. The labels are generated automatically. Early examples for images:
+
+| Pretext task | What the network must learn |
+|---|---|
+| **rotation prediction**: rotate the image by 0°, 90°, 180° or 270° and predict which | what objects normally look like (which way is "up") |
+| **jigsaw**: shuffle 9 tiles and predict the arrangement | how object parts fit together |
+| **colourization**: predict colours from a greyscale image | which objects have which colours (grass is green) |
+| **inpainting**: fill in a removed patch | context and structure |
+
+For text:
+
+- **next-word prediction** (language modelling): predict the next word from the previous ones, the pretext task behind GPT;
+- **masked word prediction**: predict hidden words from both sides, the pretext task behind BERT.
+
+The two-stage process:
+
+1. **pretrain** the network on the pretext task using lots of unlabelled data;
+2. **fine-tune** (or train a small head on top of) the learned features for the real task, using the few labelled examples.
+
+Géron's book describes the classic version of this idea: if you have plenty of unlabelled data and few labels, first train a network on unlabelled data (historically an autoencoder or similar), then reuse its lower layers for the labelled task.
+
+#### Example 1: Generate labels automatically
+
+You have 1 million unlabelled photos. How many labelled training examples does the rotation pretext task give you?
+
+**Solution**
+
+Each photo can be rotated 4 ways, each with a known label (0°, 90°, 180°, 270°): **4 million** labelled examples, with zero human effort.
+
+### 5.2.2 Contrastive Learning
+
+**Contrastive learning** teaches a network that two views of the **same** thing should have **similar** representations, and views of **different** things should have **different** representations.
+
+The **SimCLR** recipe (Chen et al., 2020):
+
+1. take a batch of $N$ images;
+2. create **two random augmentations** of each (crop, colour jitter, blur, topic 3.3), giving $2N$ views;
+3. pass every view through the encoder and a small projection head, giving a vector $\mathbf{z}$ for each;
+4. for each view, its "partner" (the other view of the same image) is the **positive**; the other $2N-2$ views are **negatives**;
+5. the loss (**InfoNCE** or NT-Xent) pulls positive pairs together and pushes negatives apart, using cosine similarity divided by a **temperature** $\tau$:
+
+$$
+\ell_{i} = -\ln \frac{\exp(\text{sim}(\mathbf{z}_i, \mathbf{z}_{j})/\tau)}{\sum_{k \ne i} \exp(\text{sim}(\mathbf{z}_i, \mathbf{z}_k)/\tau)}
+$$
+
+Here $j$ is $i$'s partner and the sum runs over all other views. This is exactly a softmax cross-entropy where the "correct class" is the partner.
+
+To succeed, the network has to ignore what augmentation changes (colour, crop position) and capture what it keeps: **the identity of the object**. Those are exactly the features you want for classification.
+
+Variants: **MoCo** keeps a large queue of negatives; **BYOL** and **SimSiam** avoid negatives altogether; **CLIP** applies the same idea to **images and their captions** (Computer Vision tab, topic 4.3).
+
+```python
+import torch
+import torch.nn.functional as F
+
+def info_nce(z1, z2, temperature=0.1):
+    z = F.normalize(torch.cat([z1, z2]), dim=1)          # 2N unit vectors
+    sim = z @ z.T / temperature                           # cosine similarities
+    sim.fill_diagonal_(float("-inf"))                     # a view isn't its own positive
+    n = z1.shape[0]
+    targets = torch.cat([torch.arange(n, 2 * n), torch.arange(0, n)])   # each view's partner index
+    return F.cross_entropy(sim, targets)
+
+z1, z2 = torch.randn(8, 128), torch.randn(8, 128)         # stand-ins for encoder outputs of two views
+print(info_nce(z1, z2).item())
+```
+
+> 🎬 **Animation idea:** dots in a 2-D embedding space, each pair of same-image views in the same colour. At first the dots are scattered randomly. As training runs, each same-colour pair snaps together while different colours drift apart, forming tight, well-separated clusters.
+
+#### Example 2: The temperature
+
+Two views have cosine similarity 0.9 with their partner and 0.5 with a negative. Compute $\text{sim}/\tau$ for both with $\tau = 1$ and $\tau = 0.1$. What does the lower temperature do?
+
+**Solution**
+
+- $\tau = 1$: 0.9 vs 0.5, a gap of 0.4.
+- $\tau = 0.1$: 9 vs 5, a gap of 4.
+
+After the softmax, a gap of 4 makes the partner far more dominant. A **lower temperature** sharpens the distribution, so the loss focuses on the hardest negatives and demands a clearer separation.
+
+### 5.2.3 Masked Modelling
+
+**Masked modelling** hides part of the input and trains the network to reconstruct it:
+
+- **BERT** (2018) masks about 15% of the tokens in a sentence and predicts them from the context on both sides ("The cat [MASK] on the mat" → "sat");
+- **Masked autoencoders (MAE)** (He et al., 2021) split an image into patches, hide a large fraction (about **75%**), and reconstruct the missing pixels from the visible patches (Computer Vision tab, topic 4.2);
+- the same idea works for audio (wav2vec 2.0, HuBERT) and video.
+
+Why mask so much in images but only 15% in text? Images are very **redundant**: a missing patch can often be filled in just by copying neighbouring pixels. Hiding most of the image forces the network to understand the **whole scene**. Text is dense with meaning: each word carries a lot of information, so masking 15% is already a hard task.
+
+**Autoregressive** pretraining (predict the next token, as in GPT) is the other big family. It's also self-supervised: every position in every sentence gives a free training example.
+
+| Approach | Example models | Good for |
+|---|---|---|
+| contrastive | SimCLR, MoCo, CLIP | features for classification and retrieval |
+| masked modelling | BERT, MAE, wav2vec 2.0 | understanding tasks, dense prediction |
+| autoregressive | GPT family | text generation; general-purpose language models |
+| self-distillation | DINO, DINOv2 | strong general image features |
+
+#### Example 3: Count the masked patches
+
+A 224×224 image is split into 16×16 patches. MAE masks 75%. How many patches are visible to the encoder?
+
+**Solution**
+
+Patches per side: $224 / 16 = 14$, so $14 \times 14 = 196$ patches. Visible: $25\% \times 196 = 49$ patches. The encoder processes only 49 patches, which also makes MAE pretraining **fast**.
+
+> 💡 **Common mistake:** thinking self-supervised learning removes the need for any labels. You still need labelled data to **evaluate** the model and to fine-tune it for your actual task, just much less of it.
+
+> ✅ **Check yourself:** In contrastive learning, what are the positive and negative pairs?
+>
+> *Answer:* Positives are two different augmented views of the same example; negatives are views of different examples. The loss pulls positives together and pushes negatives apart in the embedding space.
+
+> **Key takeaways**
+> - **Self-supervised learning** creates labels from the data itself, so networks can pretrain on huge unlabelled datasets, then transfer.
+> - **Pretext tasks** (rotation, jigsaw, colourization, next-word) were the first approach.
+> - **Contrastive learning** (SimCLR, MoCo, CLIP) pulls views of the same example together and pushes others apart, with the InfoNCE loss and a temperature.
+> - **Masked modelling** (BERT, MAE) reconstructs hidden parts; **autoregressive** models predict the next token.

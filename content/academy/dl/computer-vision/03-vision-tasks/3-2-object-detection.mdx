@@ -1,0 +1,157 @@
+---
+title: "3.2 Object Detection"
+description: "Finding and labelling every object in an image: bounding boxes and IoU, two-stage detectors like Faster R-CNN, one-stage detectors like YOLO, and how mAP measures them."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("Classification and Localization", "Object Detection", "Fully Convolutional Networks", "You Only Look Once"). Written in our own words.
+
+## Introduction
+
+Classification answers "**what** is in this image?" with one label. Real scenes contain many things: a street photo has cars, people, bicycles, traffic lights. **Object detection** answers "**what** objects are here, and **where** is each one?" For every object it outputs a **class** and a **bounding box** (a rectangle around it), usually with a confidence score.
+
+Think of a security guard looking at a camera feed and drawing a box around every person and every car, writing a label next to each. A detector does this for thousands of frames per minute. It powers self-driving cars, face detection in phone cameras, shelf monitoring in shops, and counting cells in microscope images.
+
+### 3.2.1 Bounding Boxes & IoU
+
+A **bounding box** is usually described by four numbers:
+
+- corners: $(x_{\min}, y_{\min}, x_{\max}, y_{\max})$; or
+- centre and size: $(x_c, y_c, w, h)$.
+
+How do we measure whether a predicted box is "right"? With **Intersection over Union (IoU)**:
+
+$$
+\text{IoU} = \frac{\text{area of overlap}}{\text{area of union}}
+$$
+
+- IoU = 1: the boxes match perfectly;
+- IoU = 0: no overlap at all;
+- a prediction typically counts as a **correct detection** if IoU ≥ **0.5** with a true box of the same class (stricter benchmarks average over thresholds from 0.5 to 0.95).
+
+A detector usually proposes **many overlapping boxes** for the same object. **Non-maximum suppression (NMS)** cleans them up:
+
+1. sort boxes by confidence;
+2. keep the most confident box;
+3. remove other boxes of the same class that overlap it with IoU above a threshold (e.g. 0.5);
+4. repeat with the next remaining box.
+
+```python
+import torch
+from torchvision.ops import box_iou, nms
+
+pred = torch.tensor([[50., 50, 150, 150], [60, 60, 160, 160], [300, 300, 400, 380]])
+scores = torch.tensor([0.9, 0.75, 0.8])
+truth = torch.tensor([[55., 55, 155, 155]])
+print(box_iou(pred, truth))                         # IoU of each prediction with the true box
+print(nms(pred, scores, iou_threshold=0.5))         # indices kept: the duplicate box 1 is removed
+```
+
+#### Example 1: Compute IoU
+
+Box A = (0, 0, 4, 4) and box B = (2, 2, 6, 6), in $(x_{\min}, y_{\min}, x_{\max}, y_{\max})$ format. What's their IoU?
+
+**Solution**
+
+- Each box has area $4 \times 4 = 16$.
+- Overlap: from (2, 2) to (4, 4), a 2 × 2 square: area **4**.
+- Union: $16 + 16 - 4 = 28$.
+
+IoU $= 4/28 \approx$ **0.14**. Below 0.5, so B would not count as a correct detection of A.
+
+### 3.2.2 Two-Stage Detectors
+
+The **R-CNN family** (Ross Girshick and colleagues) works in **two stages**: first find **regions** that might contain an object, then **classify** each region and refine its box.
+
+- **R-CNN** (2014): use a classic algorithm to propose about 2,000 regions, crop each one, run a CNN on each crop. Accurate but very slow (one CNN pass per region).
+- **Fast R-CNN** (2015): run the CNN **once** on the whole image, then cut each region's features out of the shared feature map (**RoI pooling**). Much faster.
+- **Faster R-CNN** (2015): replace the slow proposal algorithm with a small **Region Proposal Network (RPN)** that predicts proposals from the feature map itself, using **anchor boxes** (pre-defined boxes of several sizes and shapes at every location). Now everything is one trainable network.
+
+Later additions: **Feature Pyramid Networks (FPN)** combine feature maps at several resolutions so both small and large objects are detected well; **Mask R-CNN** adds a segmentation mask for each object (topic 3.3).
+
+Two-stage detectors tend to be **accurate**, especially for small objects, but slower than one-stage ones.
+
+```python
+from torchvision.models import detection
+
+weights = detection.FasterRCNN_ResNet50_FPN_V2_Weights.DEFAULT
+detector = detection.fasterrcnn_resnet50_fpn_v2(weights=weights).eval()
+images = [torch.rand(3, 480, 640)]                 # list of images, values in [0, 1]
+with torch.no_grad():
+    out = detector(images)[0]
+keep = out["scores"] > 0.7
+labels = [weights.meta["categories"][i] for i in out["labels"][keep]]
+print(out["boxes"][keep].shape, labels)
+```
+
+> 🎬 **Animation idea:** a street photo. Stage 1: hundreds of faint anchor boxes flicker; the RPN keeps a few dozen glowing proposals. Stage 2: each proposal snaps tighter around its object and gets a label ("car 0.97", "person 0.91"). NMS then fades out duplicate boxes.
+
+### 3.2.3 YOLO & One-Stage Detectors
+
+**One-stage** detectors skip the proposal step and predict boxes and classes **directly**, in a single pass over the image. **YOLO** ("You Only Look Once", Joseph Redmon et al., 2015) made this famous:
+
+1. divide the image into a grid (e.g. 13 × 13 cells);
+2. each cell predicts a few boxes (centre offset, width, height), an **objectness** score ("is there an object here?") and class probabilities;
+3. the whole thing is one CNN, trained end to end; apply NMS at the end.
+
+Because it's a single pass, YOLO is **fast** enough for real-time video. Many versions followed (YOLOv2 to v11 and beyond, by various groups), adding anchors, multi-scale features, better backbones and training tricks.
+
+Other important one-stage designs:
+
+- **SSD** (single-shot detector): predicts from several feature-map scales;
+- **RetinaNet**: introduced the **focal loss**, which down-weights the huge number of easy background examples so training focuses on hard ones;
+- **anchor-free** detectors (FCOS, CenterNet): predict object centres and sizes directly, without pre-defined anchor boxes;
+- **DETR** (2020): a transformer-based detector that predicts a set of boxes directly and needs no NMS (Sequences tab covers transformers).
+
+| | Two-stage (Faster R-CNN) | One-stage (YOLO, RetinaNet) |
+|---|---|---|
+| speed | slower | **fast**, real-time possible |
+| accuracy | often higher, especially small objects | very competitive in modern versions |
+| typical use | offline analysis, high accuracy needs | video, robotics, edge devices |
+
+### 3.2.4 mAP
+
+Detection has to be measured carefully, because a detector can make several kinds of mistakes: wrong class, badly placed box, duplicate detections, missed objects.
+
+The standard metric is **mean Average Precision (mAP)**:
+
+1. for **one class**, sort all its predicted boxes by confidence;
+2. go down the list, marking each as a **true positive** (IoU ≥ threshold with an unmatched true box) or a **false positive**;
+3. compute **precision** (what fraction of detections are correct) and **recall** (what fraction of true objects are found) at each point, giving a precision–recall curve;
+4. the **Average Precision (AP)** is the area under that curve;
+5. **mAP** is the mean of AP over all classes.
+
+You'll see:
+
+- **mAP@0.5**: IoU threshold 0.5 (the PASCAL VOC style);
+- **mAP@[.5:.95]**: averaged over IoU thresholds 0.5, 0.55, …, 0.95 (the COCO style), which rewards precise boxes.
+
+#### Example 2: Precision and recall
+
+An image has 4 true cats. A detector outputs 5 cat boxes; 3 of them match different true cats with IoU ≥ 0.5, one is a duplicate of an already matched cat, and one is on a dog. What are precision and recall?
+
+**Solution**
+
+True positives = 3. False positives = 2 (the duplicate and the dog box). Missed cats = 1.
+
+Precision $= 3/5 = 0.6$. Recall $= 3/4 = 0.75$.
+
+#### Example 3: Choose a detector
+
+(a) A drone must detect people in live video on an onboard computer. (b) A pathology lab analyses slide scans overnight and needs to find small cell clusters as accurately as possible. Which type of detector would you start with?
+
+**Solution**
+
+(a) A **one-stage** detector (a small YOLO variant), for real-time speed on limited hardware. (b) A **two-stage** detector with FPN (or a high-resolution modern detector), since speed matters less and small objects need accuracy.
+
+> 💡 **Common mistake:** forgetting to transform the **boxes** when augmenting training images. If you flip or crop the image, the bounding boxes must be flipped or cropped too, or the labels no longer match the objects. Use detection-aware transforms (e.g. `torchvision.transforms.v2`).
+
+> ✅ **Check yourself:** What does non-maximum suppression do?
+>
+> *Answer:* It removes duplicate detections: it keeps the most confident box and deletes other boxes of the same class that overlap it heavily (IoU above a threshold), then repeats.
+
+> **Key takeaways**
+> - Detection outputs a **class and box** for every object; boxes are compared with **IoU** (≥ 0.5 typically counts as correct), and **NMS** removes duplicates.
+> - **Two-stage** detectors (R-CNN → Fast → Faster R-CNN, with RPN, anchors, FPN) are accurate; **one-stage** detectors (YOLO, SSD, RetinaNet) are fast.
+> - Anchor-free detectors and transformer-based **DETR** are modern alternatives.
+> - Measure with **mAP**: average precision per class, averaged over classes (and over IoU thresholds in COCO-style mAP).

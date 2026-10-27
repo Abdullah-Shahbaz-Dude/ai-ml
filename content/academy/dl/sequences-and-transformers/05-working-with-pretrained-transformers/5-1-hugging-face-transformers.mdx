@@ -1,0 +1,184 @@
+---
+title: "5.1 Hugging Face Transformers"
+description: "Using thousands of pretrained models in a few lines: pipelines for instant results, tokenizers and model classes for full control, and finding the right model on the Hub."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Hugging Face's Transformers Library"). Written in our own words.
+
+## Introduction
+
+Pretraining a transformer takes huge datasets and a lot of compute. Fortunately, you rarely need to: companies, universities and individuals share **pretrained models** openly. The **Hugging Face** ecosystem has become the standard way to find, download and use them:
+
+- the **`transformers`** library: one consistent Python interface to thousands of model architectures (BERT, GPT-2, T5, Llama, ViT, Whisper, CLIP…), built on PyTorch;
+- the **Model Hub** (huggingface.co): hundreds of thousands of pretrained and fine-tuned models, with documentation ("model cards");
+- companion libraries: **`datasets`** (loading and processing datasets), **`tokenizers`** (fast tokenization), **`peft`** (LoRA and friends, Training tab topic 5.3), **`accelerate`** (multi-GPU training) and **`evaluate`**.
+
+Think of the Hub as an enormous app store for AI models, and the `transformers` library as the universal phone that can run any app from it.
+
+### 5.1.1 Pipelines
+
+A **pipeline** wraps everything (tokenizer, model, post-processing) behind a single call. It's the fastest way to try a task:
+
+```python
+from transformers import pipeline           # pip install transformers torch
+
+classifier = pipeline("sentiment-analysis")  # downloads a default fine-tuned model the first time
+print(classifier(["I loved this film!", "The plot was a total mess."]))
+
+ner = pipeline("ner", aggregation_strategy="simple")
+print(ner("Ada Lovelace worked with Charles Babbage in London."))
+
+summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
+generator = pipeline("text-generation", model="gpt2")
+print(generator("Deep learning is", max_new_tokens=20)[0]["generated_text"])
+
+zero_shot = pipeline("zero-shot-classification", model="facebook/bart-large-mnli")
+print(zero_shot("The battery dies after an hour.", candidate_labels=["battery", "screen", "shipping"]))
+```
+
+Common pipeline tasks:
+
+| Task name | What it does |
+|---|---|
+| `sentiment-analysis` / `text-classification` | label a text |
+| `ner` / `token-classification` | find entities (people, places, organizations) |
+| `question-answering` | extract an answer span from a passage |
+| `summarization`, `translation` | encoder–decoder generation |
+| `text-generation` | continue a prompt (decoder) |
+| `zero-shot-classification` | classify into labels you name at run time |
+| `fill-mask` | predict a `[MASK]`ed word (encoder) |
+| `image-classification`, `automatic-speech-recognition`, `image-to-text` | vision and audio tasks |
+
+Tips:
+
+- always **name the model** explicitly (`model="..."`) in real projects: the default can change between library versions;
+- pass `device=0` (or `device="cuda"`) to use a GPU, and lists of inputs to process batches;
+- pipelines are perfect for prototypes and simple scripts; for training and fine-grained control, use the classes below.
+
+#### Example 1: Pick the pipeline
+
+Which pipeline task fits each need? (a) Find the date of the meeting in an email. (b) Sort feedback into "price", "quality" or "delivery" with no training data. (c) Detect company names in news articles.
+
+**Solution**
+
+(a) `question-answering` ("When is the meeting?" with the email as context), or `ner` if dates are entity types of the chosen model. (b) `zero-shot-classification`. (c) `ner` (token classification).
+
+### 5.1.2 Tokenizers & Models
+
+For full control, load the **tokenizer** and the **model** separately with the `Auto` classes. They read the checkpoint's configuration and build the right architecture automatically.
+
+```python
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+checkpoint = "distilbert-base-uncased-finetuned-sst-2-english"
+tokenizer = AutoTokenizer.from_pretrained(checkpoint)
+model = AutoModelForSequenceClassification.from_pretrained(checkpoint).eval()
+
+batch = tokenizer(["What a wonderful day!", "This is the worst."],
+                  padding=True, truncation=True, max_length=128, return_tensors="pt")
+print(batch.keys())              # input_ids and attention_mask
+print(batch["input_ids"][0])     # token IDs, starting with [CLS] (101)
+
+with torch.no_grad():
+    logits = model(**batch).logits
+probs = logits.softmax(dim=-1)
+for p in probs:
+    print({model.config.id2label[i]: round(v.item(), 3) for i, v in enumerate(p)})
+```
+
+What the tokenizer returns:
+
+- **`input_ids`**: token IDs, including special tokens;
+- **`attention_mask`**: 1 for real tokens, 0 for padding (the padding mask of topic 3.3);
+- sometimes **`token_type_ids`**: which sentence each token belongs to (for sentence-pair tasks with BERT).
+
+Model classes by task ("heads"):
+
+| Class | Head | Output |
+|---|---|---|
+| `AutoModel` | none (base model) | hidden states, for features/embeddings |
+| `AutoModelForSequenceClassification` | linear layer on the pooled output | one label per text |
+| `AutoModelForTokenClassification` | linear layer on every token | one label per token |
+| `AutoModelForQuestionAnswering` | start/end span scores | answer span |
+| `AutoModelForCausalLM` | language-model head | next-token logits (GPT-style) |
+| `AutoModelForSeq2SeqLM` | encoder–decoder LM head | generated sequences (T5, BART) |
+| `AutoModelForMaskedLM` | masked-LM head | predictions for `[MASK]` tokens |
+
+Everything is a normal PyTorch `nn.Module`, so you can move it to a GPU, put it inside your own model, or train it with your own loop.
+
+For generation with decoder models, use **`model.generate()`**, which supports greedy, beam search and sampling (topic 3.4; Generative tab, topic 4.1):
+
+```python
+from transformers import AutoModelForCausalLM
+
+tok = AutoTokenizer.from_pretrained("gpt2")
+lm = AutoModelForCausalLM.from_pretrained("gpt2").eval()
+ids = tok("The secret to learning quickly is", return_tensors="pt")
+out = lm.generate(**ids, max_new_tokens=30, do_sample=True, temperature=0.8, top_p=0.95,
+                  pad_token_id=tok.eos_token_id)
+print(tok.decode(out[0], skip_special_tokens=True))
+```
+
+> 🎬 **Animation idea:** a sentence enters a "tokenizer" machine and comes out as two rows of numbers (input IDs and a mask of 1s and 0s). They flow into a model box labelled "body"; different "heads" clip onto the top in turn (classification, token tagging, LM head), each producing a different kind of output.
+
+#### Example 2: Read the attention mask
+
+A batch of two sentences is padded to 7 tokens. Sentence 1 has 7 real tokens; sentence 2 has 4. Write the attention masks.
+
+**Solution**
+
+- Sentence 1: `[1, 1, 1, 1, 1, 1, 1]`.
+- Sentence 2: `[1, 1, 1, 1, 0, 0, 0]`.
+
+The model uses these masks so that no token attends to the three padding positions in sentence 2.
+
+### 5.1.3 The Model Hub
+
+The **Hugging Face Hub** hosts models, datasets and demo apps ("Spaces"). Finding a good model:
+
+- **filter** by task (e.g. "text classification"), language, library and licence;
+- sort by **downloads** or **likes** as a rough quality signal;
+- read the **model card**: what data it was trained on, intended uses, limitations, biases, evaluation results and **licence** (some forbid commercial use);
+- check the **size**: a 7B-parameter model needs about 14 GB of GPU memory in 16-bit; a DistilBERT runs on a laptop CPU;
+- prefer models **fine-tuned on a task and domain close to yours** (e.g. a biomedical BERT for clinical text).
+
+Loading any model is the same `from_pretrained("organization/model-name")` call. You can also **share** your own fine-tuned models with `model.push_to_hub("my-model")` (after logging in), together with a model card.
+
+Some practical notes:
+
+- downloaded files are **cached** locally (by default in `~/.cache/huggingface`), so the second load is fast;
+- `torch_dtype=torch.bfloat16` (or `"auto"`) and `device_map="auto"` help load large models efficiently across available GPUs;
+- **only load code you trust**: some repositories need `trust_remote_code=True` to run custom code from the Hub, which executes that code on your machine. Prefer the standard `safetensors` weight format.
+
+```python
+from transformers import AutoConfig
+
+config = AutoConfig.from_pretrained("bert-base-uncased")
+print(config.num_hidden_layers, config.hidden_size, config.num_attention_heads, config.vocab_size)   # 12 768 12 30522
+```
+
+#### Example 3: Memory check
+
+You want to run a 3-billion-parameter decoder model for inference. Roughly how much GPU memory do the weights need in 32-bit, 16-bit (BF16) and 4-bit precision?
+
+**Solution**
+
+- 32-bit: $3 \times 10^9 \times 4$ bytes ≈ **12 GB**.
+- 16-bit: × 2 bytes ≈ **6 GB**.
+- 4-bit: × 0.5 bytes ≈ **1.5 GB** (plus some overhead).
+
+Activations and the key–value cache (topic 5.3) add more on top, depending on batch size and sequence length.
+
+> 💡 **Common mistake:** loading a base checkpoint like `bert-base-uncased` with `AutoModelForSequenceClassification` and using it immediately for predictions. The classification head is **newly initialized** (the library warns about this), so predictions are random until you fine-tune it.
+
+> ✅ **Check yourself:** What two outputs does a tokenizer usually produce for a padded batch, and what is each for?
+>
+> *Answer:* `input_ids`, the token IDs the model embeds, and `attention_mask`, which marks real tokens with 1 and padding with 0 so the model ignores padding.
+
+> **Key takeaways**
+> - Hugging Face provides the **`transformers`** library, the **Model Hub** and companions (`datasets`, `peft`, `accelerate`).
+> - **Pipelines** give instant results for common tasks; always name the model.
+> - **`AutoTokenizer`** + **`AutoModelFor...`** classes give full control; tokenizers return `input_ids` and `attention_mask`; use `generate()` for text generation.
+> - Choose Hub models by task, domain, size, licence and model card; beware of untrusted remote code.

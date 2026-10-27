@@ -1,0 +1,143 @@
+---
+title: "4.1 Autoregressive Generation & Sampling"
+description: "How language models generate text one token at a time, and the decoding knobs that shape it: temperature, top-k and top-p (nucleus) sampling, with a step-by-step generation loop."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Generating Shakespearean Text", "Generating Fake Shakespearean Text": temperature and sampling). Written in our own words.
+
+## Introduction
+
+GPT-style models (Sequences tab, topic 4.5) don't write a whole paragraph at once. They generate **one token at a time**: predict a probability for every possible next token, pick one, append it to the text, and repeat. This is **autoregressive generation**: each new output depends on all the previous outputs.
+
+How you **pick** each token matters enormously. Always picking the most likely one gives safe but dull, often repetitive text. Picking randomly from the full distribution gives variety but sometimes nonsense. **Sampling strategies** like temperature, top-k and top-p let you choose a point between "predictable" and "creative".
+
+Think of a jazz musician improvising. At each beat they choose the next note. A cautious player always plays the most expected note: correct but boring. A wild player picks any note: surprising but often wrong. Great improvisers choose among the **good** options, with a bit of surprise. That's what good sampling does.
+
+### 4.1.1 Next-Token Prediction
+
+A language model defines the probability of a whole text as a product of next-token probabilities (the **chain rule of probability**):
+
+$$
+P(x_1, x_2, \dots, x_n) = P(x_1)\,P(x_2 \mid x_1)\,P(x_3 \mid x_1, x_2)\cdots P(x_n \mid x_1, \dots, x_{n-1})
+$$
+
+The model is trained to predict each next token given the previous ones (with teacher forcing and a causal mask, Sequences tab topic 4.2), using cross-entropy. At generation time:
+
+1. tokenize the **prompt**;
+2. run the model and take the **logits** (raw scores) for the next token at the last position;
+3. turn them into a token choice with a **decoding strategy**;
+4. append the token; with a **KV cache** (Sequences tab, topic 5.3), only the new token needs processing next time;
+5. stop at an **end-of-sequence** token, a stop phrase, or a maximum length.
+
+The same autoregressive recipe generates far more than text:
+
+- **code** (code models), **music** (as sequences of note or audio tokens), **speech** (audio tokens from neural audio codecs);
+- **images**: early models like PixelCNN generated pixels one by one; later models (e.g. the original DALL·E, Parti) turned images into sequences of discrete **visual tokens** (using a VQ-VAE-style tokenizer) and generated them with a transformer.
+
+Autoregressive models are exact likelihood models (they assign a probability to every sequence), and they're simple to train; the price is that generation is **sequential**, one token after another.
+
+### 4.1.2 Temperature
+
+The model's logits $z_i$ are turned into probabilities with a softmax. **Temperature** $\tau$ divides the logits first:
+
+$$
+p_i = \frac{\exp(z_i/\tau)}{\sum_j \exp(z_j/\tau)}
+$$
+
+- $\tau = 1$: the model's original distribution;
+- $\tau < 1$ (e.g. 0.3–0.7): the distribution becomes **sharper**: likely tokens become even more likely. Output is more focused, consistent and predictable;
+- $\tau > 1$: the distribution becomes **flatter**: unlikely tokens get more chance. Output is more diverse and surprising, but more error-prone;
+- $\tau \to 0$: equivalent to **greedy** decoding (always pick the top token).
+
+Common choices: low temperature (0–0.3) for factual answers, code and extraction; moderate (0.7–1.0) for creative writing and brainstorming.
+
+> 🎬 **Animation idea:** a bar chart of next-word probabilities after "The cat sat on the…": "mat" tall, "sofa" medium, "moon" tiny. A temperature slider: moving left makes "mat" tower over everything; moving right flattens all bars until "moon" is almost as likely as "mat".
+
+#### Example 1: Apply temperature
+
+Three candidate tokens have logits (2, 1, 0). Compute the probabilities at $\tau = 1$ and $\tau = 0.5$. ($e^2 \approx 7.39$, $e^1 \approx 2.72$, $e^4 \approx 54.6$.)
+
+**Solution**
+
+- $\tau = 1$: exponentials 7.39, 2.72, 1; sum 11.11 → **(0.665, 0.245, 0.090)**.
+- $\tau = 0.5$: logits become (4, 2, 0): exponentials 54.6, 7.39, 1; sum 62.99 → **(0.867, 0.117, 0.016)**.
+
+Halving the temperature makes the top token much more dominant.
+
+### 4.1.3 Top-k & Top-p
+
+Even with a sensible temperature, sampling from the **whole** vocabulary (50,000+ tokens) means the many very unlikely tokens together get a noticeable share of probability. Occasionally one is picked, and the text derails. Two common fixes **truncate** the distribution:
+
+**Top-k sampling**: keep only the $k$ most likely tokens (e.g. $k = 40$), set the rest to zero, renormalize, and sample. Simple, but a fixed $k$ is too many when the model is confident (one obvious next word) and too few when many continuations are reasonable.
+
+**Top-p (nucleus) sampling** (Holtzman et al., 2019): keep the **smallest set of tokens whose probabilities add up to at least $p$** (e.g. $p = 0.9$), renormalize, and sample. When the model is confident, the nucleus may be one or two tokens; when it's unsure, it grows to include many. It adapts automatically.
+
+Other decoding tools:
+
+- **repetition / frequency / presence penalties**: reduce the scores of tokens that have already appeared, to avoid loops ("I think that I think that…");
+- **min-p** sampling: keep tokens whose probability is at least a fraction of the top token's;
+- **beam search** (Sequences tab, topic 3.4): good for translation and summarization, but tends to give bland, repetitive text in open-ended generation;
+- **stop sequences** and **max tokens** to end generation cleanly;
+- **constrained decoding**: only allow tokens that keep the output valid (e.g. valid JSON).
+
+```python
+import torch
+
+def sample_next(logits, temperature=1.0, top_k=None, top_p=None):
+    logits = logits / max(temperature, 1e-5)
+    if top_k is not None:
+        kth = torch.topk(logits, top_k).values[-1]
+        logits = logits.masked_fill(logits < kth, float("-inf"))
+    if top_p is not None:
+        sorted_logits, idx = torch.sort(logits, descending=True)
+        cum = sorted_logits.softmax(dim=-1).cumsum(dim=-1)
+        remove = cum - sorted_logits.softmax(dim=-1) >= top_p           # keep the smallest set reaching top_p
+        logits[idx[remove]] = float("-inf")
+    return torch.multinomial(logits.softmax(dim=-1), num_samples=1).item()
+
+vocab = ["mat", "sofa", "floor", "roof", "moon"]
+logits = torch.tensor([3.0, 2.0, 1.5, 0.5, -1.0])
+torch.manual_seed(0)
+print([vocab[sample_next(logits.clone(), temperature=0.8, top_p=0.9)] for _ in range(10)])
+
+@torch.no_grad()
+def generate(model, ids, max_new_tokens=20, **kw):          # works with any model returning (batch, time, vocab) logits
+    for _ in range(max_new_tokens):
+        next_id = sample_next(model(ids)[0, -1], **kw)
+        ids = torch.cat([ids, torch.tensor([[next_id]])], dim=1)
+    return ids
+```
+
+With Hugging Face models, the same settings are arguments of `model.generate(..., do_sample=True, temperature=0.8, top_p=0.9, top_k=50, repetition_penalty=1.1)` (Sequences tab, topic 5.1).
+
+#### Example 2: Build the nucleus
+
+Next-token probabilities (sorted) are: 0.50, 0.25, 0.12, 0.08, 0.05. Which tokens are in the nucleus for $p = 0.9$? For $p = 0.7$?
+
+**Solution**
+
+Cumulative sums: 0.50, 0.75, 0.87, 0.95, 1.00.
+
+- $p = 0.9$: the smallest prefix reaching 0.9 is the first **four** tokens (0.95). The 0.05 token is dropped.
+- $p = 0.7$: the first **two** tokens (0.75) are enough.
+
+#### Example 3: Choose the settings
+
+Suggest decoding settings for: (a) generating SQL queries from questions; (b) writing ten different slogans for a bakery.
+
+**Solution**
+
+(a) **Low temperature** (0–0.2) or greedy decoding, perhaps with constrained decoding, because there's usually one correct query and creativity only adds errors. (b) **Higher temperature** (0.8–1.0) with **top-p ≈ 0.9–0.95**, sampled ten times, to get diverse but sensible options.
+
+> 💡 **Common mistake:** assuming temperature 0 makes a model "correct". It only makes output **deterministic** (the most likely token each time). The most likely continuation can still be wrong; greedy decoding can also get stuck in repetitive loops for long outputs.
+
+> ✅ **Check yourself:** Why is top-p sampling often preferred over top-k?
+>
+> *Answer:* Top-p adapts the number of candidate tokens to the model's confidence: few tokens when one continuation is clearly best, many when several are plausible. A fixed k is too large in confident cases and too small in uncertain ones.
+
+> **Key takeaways**
+> - **Autoregressive** models generate one token at a time, each conditioned on all previous tokens; the same recipe works for text, code, audio tokens and visual tokens.
+> - **Temperature** sharpens ($\tau < 1$) or flattens ($\tau > 1$) the distribution; $\tau \to 0$ is greedy.
+> - **Top-k** keeps the $k$ best tokens; **top-p (nucleus)** keeps the smallest set with total probability $\ge p$.
+> - Combine with repetition penalties, stop sequences and constraints; low temperature for precise tasks, higher for creative ones.

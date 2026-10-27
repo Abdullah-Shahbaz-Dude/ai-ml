@@ -1,0 +1,159 @@
+---
+title: "1.1 RL Basics & Environments"
+description: "Learning by trial and error: agents, actions, rewards and policies, standard environments in Gymnasium, and a first neural-network policy for balancing a pole."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 18 ("Learning to Optimize Rewards", "Policy Search", "Introduction to OpenAI Gym", "Neural Network Policies"). Written in our own words.
+
+## Introduction
+
+How do you teach a dog to sit? You don't show it thousands of labelled examples of "sitting". You let it try things, and when it sits, you give it a treat. Over time it learns which actions lead to treats.
+
+**Reinforcement learning (RL)** works the same way. An **agent** interacts with an **environment**, takes **actions**, and receives **rewards**. Nobody tells it the correct action; it must discover by **trial and error** which behaviour earns the most reward **over time**.
+
+RL has produced some of AI's most famous results: programs that beat world champions at Go and complex video games, robots that learn to walk, systems that cool data centres more efficiently, and the fine-tuning step that makes language models more helpful (topic 1.5). **Deep** reinforcement learning uses neural networks to handle complex inputs like images.
+
+### 1.1.1 Agents, Rewards & Policies
+
+The core loop:
+
+1. the agent observes the **state** $s_t$ of the environment (or an **observation** of it, e.g. a camera image);
+2. it chooses an **action** $a_t$;
+3. the environment moves to a new state $s_{t+1}$ and gives a **reward** $r_{t+1}$ (a number: positive is good, negative is bad);
+4. repeat until the **episode** ends (the game is won or lost, a time limit is reached).
+
+The agent's behaviour is its **policy** $\pi$: a rule for choosing actions from states. It can be:
+
+- **deterministic**: always the same action in a given state, $a = \pi(s)$;
+- **stochastic**: a probability distribution over actions, $\pi(a \mid s)$. Randomness helps it **explore**.
+
+The agent's goal is to maximize the **return**: the total future reward, usually with **discounting**:
+
+$$
+G_t = r_{t+1} + \gamma\,r_{t+2} + \gamma^2 r_{t+3} + \cdots
+$$
+
+The **discount factor** $\gamma$ (between 0 and 1, often 0.95–0.99) makes rewards in the near future count more than distant ones. $\gamma = 0$ means "only care about the next reward"; $\gamma$ close to 1 means "plan far ahead".
+
+What makes RL hard compared with supervised learning:
+
+- **delayed rewards**: a chess move may only "pay off" 40 moves later (the **credit assignment** problem, topic 1.2);
+- **exploration vs exploitation**: should the agent use what it knows works, or try something new that might be better?
+- the agent's actions **change the data** it sees, so the training data isn't fixed or independent;
+- rewards can be **sparse** (only at the end) or easy to "game" with unintended behaviour if designed carelessly.
+
+#### Example 1: Compute a return
+
+An agent receives rewards 1, 0, 0, 10 over the next four steps, then the episode ends. Compute the return with $\gamma = 0.9$ and with $\gamma = 0.5$.
+
+**Solution**
+
+- $\gamma = 0.9$: $1 + 0.9 \times 0 + 0.81 \times 0 + 0.729 \times 10 = 1 + 7.29 = $ **8.29**.
+- $\gamma = 0.5$: $1 + 0 + 0 + 0.125 \times 10 = $ **2.25**.
+
+With a small discount factor, the big reward at the fourth step barely counts.
+
+### 1.1.2 Gymnasium Environments
+
+To develop and compare RL algorithms, researchers use standard **environments**. **Gymnasium** (the maintained successor of OpenAI Gym) provides a common interface for many of them:
+
+| Environment | Task |
+|---|---|
+| **CartPole** | push a cart left or right to keep a pole balanced upright |
+| **MountainCar** | drive an underpowered car up a hill by building momentum |
+| **LunarLander** | land a spacecraft gently between two flags |
+| **Atari** games (via ALE) | play from screen pixels |
+| **MuJoCo** robots (Hopper, HalfCheetah, Humanoid) | learn to move with continuous joint controls |
+
+Each environment defines:
+
+- an **observation space** (e.g. CartPole: 4 numbers: cart position, cart velocity, pole angle, pole angular velocity);
+- an **action space**: **discrete** (CartPole: 0 = push left, 1 = push right) or **continuous** (joint torques);
+- a **reward** (CartPole: +1 for every step the pole stays up; an episode ends when it falls too far or after 500 steps).
+
+```python
+import gymnasium as gym                       # pip install gymnasium
+
+env = gym.make("CartPole-v1")
+obs, info = env.reset(seed=42)
+print(env.observation_space, env.action_space)    # Box(4,) and Discrete(2)
+
+total_reward = 0
+for step in range(500):
+    action = env.action_space.sample()        # a random policy
+    obs, reward, terminated, truncated, info = env.step(action)
+    total_reward += reward
+    if terminated or truncated:               # pole fell (terminated) or time limit (truncated)
+        break
+print("random policy kept the pole up for", int(total_reward), "steps")
+env.close()
+```
+
+A random policy typically lasts only about 10–40 steps. The next step is to make the policy smarter.
+
+**Simple policy search.** Before deep RL, you can try a hand-written policy: "if the pole leans right, push right". It's better than random but still falls fairly soon. You could also **search** over policy parameters (random search, genetic algorithms) and keep the best. Gradient-based methods (topic 1.2) are far more efficient for neural network policies.
+
+> 🎬 **Animation idea:** a CartPole simulation. A random policy makes the cart jitter and the pole topples after a second. A "lean-right → push-right" policy wobbles for a few seconds. A trained neural policy keeps the pole steady for the full 500 steps, with a reward counter ticking up.
+
+### 1.1.3 Neural Network Policies
+
+A **neural network policy** takes the observation as input and outputs **action probabilities**. For CartPole:
+
+- input: the 4 observation numbers;
+- a small hidden layer;
+- output: 2 logits (push left / push right) → softmax → probabilities.
+
+The agent **samples** an action from these probabilities. Sampling (rather than always taking the most likely action) lets the agent **explore**: it will sometimes try the less likely action, which is how it can discover that it's better.
+
+For **continuous** actions (e.g. a robot joint's torque), the network outputs the **mean** (and often the standard deviation) of a Gaussian, and the action is sampled from it.
+
+For image observations (Atari games), the network starts with **convolutional** layers (Computer Vision tab), often stacking a few recent frames so it can perceive motion.
+
+```python
+import torch
+from torch import nn
+
+policy = nn.Sequential(nn.Linear(4, 32), nn.ReLU(), nn.Linear(32, 2))   # observation -> 2 action logits
+
+def act(policy, obs):
+    logits = policy(torch.as_tensor(obs, dtype=torch.float32))
+    dist = torch.distributions.Categorical(logits=logits)
+    action = dist.sample()
+    return action.item(), dist.log_prob(action)              # the log-probability is needed for learning (topic 1.2)
+
+env = gym.make("CartPole-v1")
+obs, _ = env.reset(seed=0)
+action, logp = act(policy, obs)
+print(action, logp.item())
+```
+
+The untrained network acts almost randomly. How do we train it when nobody tells us the right action? That's the subject of the rest of this chapter: **policy gradients** (topic 1.2) adjust the policy directly; **value-based** methods (topics 1.3–1.4) learn how good states and actions are; **actor-critic** methods (topic 1.5) combine both.
+
+#### Example 2: Exploration
+
+A policy outputs probabilities (0.9, 0.1) for (left, right) in some state. If it always picked the most likely action, what would it never learn? What happens with sampling?
+
+**Solution**
+
+Always picking "left" means the agent would **never try "right"** in that state, so it could never discover if "right" is actually better. With sampling, it picks "right" about 10% of the time; if that leads to higher returns, learning increases its probability.
+
+#### Example 3: Spaces
+
+For each environment, is the action space discrete or continuous, and what would the policy network output? (a) A game controller with 6 buttons, one pressed at a time. (b) A robot arm with 3 motors, each taking a torque between −1 and 1.
+
+**Solution**
+
+(a) **Discrete** with 6 actions: the network outputs **6 logits** → softmax probabilities. (b) **Continuous**, 3-dimensional: the network outputs **3 means** (and usually 3 standard deviations) of a Gaussian; sampled actions are clipped or squashed (e.g. with tanh) to [−1, 1].
+
+> 💡 **Common mistake:** designing a reward that can be **gamed**. For example, rewarding a boat-racing agent for hitting checkpoints led an agent in a well-known case to circle forever collecting the same checkpoints instead of finishing the race. Reward exactly what you want, and watch what the agent actually does.
+
+> ✅ **Check yourself:** What's the difference between a reward and a return?
+>
+> *Answer:* A reward is the single number received after one action. The return is the (discounted) sum of all future rewards from a point in time; it's what the agent tries to maximize.
+
+> **Key takeaways**
+> - RL: an **agent** observes **states**, takes **actions**, receives **rewards**, and learns a **policy** to maximize the discounted **return** $G_t = \sum_k \gamma^k r_{t+k+1}$.
+> - Challenges: delayed rewards (credit assignment), exploration vs exploitation, non-fixed data, reward design.
+> - **Gymnasium** provides standard environments (CartPole, LunarLander, Atari, MuJoCo) with `reset()` and `step()`.
+> - A **neural network policy** maps observations to action probabilities (or Gaussian parameters) and samples actions to explore.

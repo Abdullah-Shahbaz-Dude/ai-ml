@@ -1,0 +1,167 @@
+---
+title: "1.3 Forecasting Time Series"
+description: "Predicting future values of a series: naive and seasonal baselines you must beat, building windowed datasets for a simple RNN forecaster, and strategies for forecasting several steps ahead."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 15 ("Forecasting a Time Series", "The ARMA Model Family", "Preparing the Data for Machine Learning Models", "Forecasting Several Time Steps Ahead"). Written in our own words.
+
+## Introduction
+
+A **time series** is a sequence of values measured over time: daily website visitors, hourly electricity demand, a patient's heart rate, the number of passengers on a bus line each day. **Forecasting** means predicting future values from past ones. It's one of the most common business uses of machine learning: planning staff, ordering stock, setting prices.
+
+Think of a weather forecaster. Before using a fancy model, they know the simplest predictions are surprisingly good: "tomorrow will be like today", or "this July will be like last July". Any clever model must **beat those simple guesses** to be worth using.
+
+### 1.3.1 Baselines & Naive Forecasts
+
+Always start with **baselines**: simple forecasts that need no learning.
+
+- **naive forecast**: predict that the next value equals the **last** observed value. For a series $y_1, y_2, \dots$, the forecast is $\hat{y}_{t+1} = y_t$;
+- **seasonal naive forecast**: if the series has a repeating pattern (a **seasonality**), predict the value from **one season ago**. For daily data with a weekly pattern, $\hat{y}_{t+1} = y_{t+1-7}$, i.e. "next Monday will be like last Monday";
+- **moving average**: predict the average of the last few values;
+- classic statistical models, like **ARIMA** and **SARIMA** (which handle trend and seasonality), and **exponential smoothing**, are strong next steps and often hard to beat on small, simple series.
+
+Measure forecast errors with:
+
+- **MAE** (mean absolute error): average size of the errors, in the series' own units;
+- **MAPE** (mean absolute percentage error): average error as a percentage of the true value (careful when values are near zero);
+- **RMSE**: penalizes large errors more.
+
+#### Example 1: Compute naive baselines
+
+Daily bus passengers (in thousands) for two weeks, Monday to Sunday:
+
+- week 1: 30, 32, 31, 33, 35, 20, 18
+- week 2: 31, 33, 32, 34, 36, 21, 19
+
+Forecast each day of week 2 with (a) the naive forecast, (b) the seasonal naive forecast (period 7). Which has the lower MAE over week 2?
+
+**Solution**
+
+(a) Naive: each day predicts the previous day: 18 (from week 1's Sunday), 31, 33, 32, 34, 36, 21. Errors: |31−18| = 13, 2, 1, 2, 2, |21−36| = 15, |19−21| = 2. Sum = 37, MAE ≈ **5.29**.
+
+(b) Seasonal naive: each day predicts the same day last week: 30, 32, 31, 33, 35, 20, 18. Every error is **1**. MAE = **1.0**.
+
+The weekly pattern makes the seasonal baseline much better. Any learned model should beat an MAE of 1.0 to be useful.
+
+### 1.3.2 Simple RNN Forecaster
+
+To train a neural network on a time series, cut it into **windows**:
+
+- input: the last $w$ values (e.g. the past 56 days);
+- target: the next value (day 57).
+
+Slide the window along the series to make many training examples. Split the series **by time** (train on the earliest part, validate on the next, test on the latest), never randomly, because random splits would let the model peek at the future.
+
+Also **scale** the values (e.g. divide by a typical value, or standardize using training-set statistics): RNNs with tanh work best with inputs roughly between −1 and 1.
+
+```python
+import torch
+from torch import nn
+
+torch.manual_seed(0)
+t = torch.arange(1_000, dtype=torch.float32)
+series = 30 + 5 * torch.sin(2 * torch.pi * t / 7) + 0.01 * t + torch.randn(1_000)   # weekly pattern + trend + noise
+mean, std = series[:700].mean(), series[:700].std()
+scaled = (series - mean) / std
+
+def make_windows(s, w):
+    X = torch.stack([s[i:i + w] for i in range(len(s) - w)]).unsqueeze(-1)     # (N, w, 1)
+    y = s[w:].unsqueeze(-1)                                                     # (N, 1): the next value
+    return X, y
+
+w = 56
+X_train, y_train = make_windows(scaled[:700], w)
+X_val, y_val = make_windows(scaled[700 - w:850], w)
+
+class RNNForecaster(nn.Module):
+    def __init__(self, hidden=32):
+        super().__init__()
+        self.rnn = nn.RNN(1, hidden, batch_first=True)
+        self.head = nn.Linear(hidden, 1)
+
+    def forward(self, x):
+        out, _ = self.rnn(x)
+        return self.head(out[:, -1])               # use the last time step's hidden state
+
+model = RNNForecaster()
+opt = torch.optim.Adam(model.parameters(), lr=3e-3)
+for epoch in range(200):
+    opt.zero_grad()
+    loss = nn.functional.mse_loss(model(X_train), y_train)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+    opt.step()
+
+with torch.no_grad():
+    pred = model(X_val) * std + mean
+    true = y_val * std + mean
+    naive = X_val[:, -7, 0] * std + mean            # seasonal naive: value one week before the target
+print("RNN MAE:", (pred - true).abs().mean().item())
+print("seasonal naive MAE:", (naive.unsqueeze(1) - true).abs().mean().item())
+```
+
+Improvements to try:
+
+- add **more input features** (day of week, holidays, weather): the input becomes (N, w, number of features), a **multivariate** series;
+- use **LSTM/GRU** cells (Chapter 02), which handle longer patterns better;
+- use **1-D convolutions** before the RNN, or a transformer (Chapter 04);
+- for many related series (e.g. sales in 1,000 shops), train **one global model** on all of them.
+
+> 🎬 **Animation idea:** a long wavy line chart. A highlighted window of 56 points slides along it; for each position, an arrow points to the next point, labelled "target". Then a trained model's predictions appear as a dashed line on the validation section, alongside the seasonal-naive dashed line.
+
+### 1.3.3 Multi-Step Forecasts
+
+Often you need several future values at once, e.g. the next **14 days**. Three strategies:
+
+**1. Recursive (autoregressive).** Predict one step, **append the prediction** to the input window, predict the next step, and so on. Simple and uses one model, but errors **accumulate**: a mistake on day 1 becomes an input for day 2.
+
+**2. Direct, multi-output.** Train the model to output **all 14 values at once** (the head is `nn.Linear(hidden, 14)`). No error accumulation within the forecast and usually better results.
+
+**3. Sequence-to-sequence.** At **every** time step of the input, train the model to predict the **next 14 values**. This gives many more training signals per window (one per step, not just one per window) and often trains faster and better. At prediction time, you use the outputs at the last step.
+
+```python
+def make_multi_windows(s, w, horizon):
+    X = torch.stack([s[i:i + w] for i in range(len(s) - w - horizon + 1)]).unsqueeze(-1)
+    Y = torch.stack([s[i + w:i + w + horizon] for i in range(len(s) - w - horizon + 1)])
+    return X, Y                                     # Y: (N, horizon)
+
+X14, Y14 = make_multi_windows(scaled[:700], w=56, horizon=14)
+multi_model = RNNForecaster(hidden=32)
+multi_model.head = nn.Linear(32, 14)                # predict 14 values at once (direct strategy)
+print(X14.shape, Y14.shape, multi_model(X14[:4]).shape)   # (N, 56, 1) (N, 14) (4, 14)
+```
+
+Good practice for multi-step forecasts:
+
+- evaluate the error **per horizon** (day 1, day 2, … day 14); errors normally grow with the horizon;
+- give **prediction intervals**, not just single numbers (e.g. MC dropout, Training tab topic 3.2, or quantile losses);
+- compare every horizon with the seasonal naive baseline.
+
+#### Example 2: Count training examples
+
+A series has 1,000 values. You make windows of 56 inputs with a 14-step target (direct strategy). How many training examples can you create?
+
+**Solution**
+
+Each example needs $56 + 14 = 70$ consecutive values. The number of possible starting positions is $1{,}000 - 70 + 1 = $ **931**.
+
+#### Example 3: Choose a strategy
+
+You must forecast hourly energy demand 24 hours ahead. A recursive model's errors at hour 24 are three times its errors at hour 1. What would you try?
+
+**Solution**
+
+Switch to a **direct multi-output** model (predicting all 24 hours at once) or a **sequence-to-sequence** setup, so mistakes on early hours aren't fed back as inputs. Also compare each hour's error with the **seasonal naive** forecast (same hour yesterday).
+
+> 💡 **Common mistake:** splitting a time series **randomly** into training and validation sets. Windows from the "future" end up in the training set, the model effectively sees the answers, and validation scores look far better than real-world performance. Always split by time.
+
+> ✅ **Check yourself:** Why should you compute a seasonal naive baseline before training an RNN forecaster?
+>
+> *Answer:* It's a free, often strong forecast. If the RNN can't beat it, the model isn't adding value, and the baseline also helps you judge whether the RNN's errors are good or bad.
+
+> **Key takeaways**
+> - Always compare with **naive** and **seasonal naive** baselines (and classic models like ARIMA); measure MAE, MAPE or RMSE.
+> - Build **windowed** datasets, scale with training statistics, and split **by time**.
+> - A simple RNN forecaster uses the last hidden state and a linear head; add features, LSTM/GRU cells or convolutions to improve it.
+> - Multi-step: **recursive** (errors accumulate), **direct multi-output**, or **sequence-to-sequence** (most training signal); evaluate per horizon.

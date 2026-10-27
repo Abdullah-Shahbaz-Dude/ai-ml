@@ -1,0 +1,163 @@
+---
+title: "3.2 Word Embeddings"
+description: "Representing tokens as dense vectors that capture meaning: why one-hot vectors fall short, how Word2Vec and GloVe learn embeddings from context, and contextual embeddings from modern models."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 13 ("Encoding Categorical Features Using Embeddings") and Ch. 16 ("Reusing Pretrained Embeddings and Language Models"). Written in our own words.
+
+## Introduction
+
+After tokenization, each token is just an integer ID: "cat" might be 2,341 and "dog" 5,872. Those numbers mean nothing by themselves: 2,341 isn't "closer" to 5,872 than to anything else. The network needs a representation where **similar words look similar**.
+
+An **embedding** gives every token a **dense vector** of, say, 300 numbers. These vectors are **learned** so that words used in similar ways end up near each other: "cat" near "dog", "Paris" near "London", "happy" near "joyful". Directions in the space can even capture relationships, like male → female or country → capital.
+
+Think of a map of a city. Each shop is placed at a location, and similar shops cluster together: the restaurants in one area, the clothing stores in another. An embedding is a map of words (in many dimensions instead of two), where distance means similarity of meaning.
+
+### 3.2.1 One-Hot vs Dense
+
+A **one-hot** vector for a vocabulary of size $V$ has $V$ entries, all 0 except a single 1 at the token's ID.
+
+Problems:
+
+- **huge and sparse**: with $V = 50{,}000$, every token is a 50,000-long vector of zeros with a single 1;
+- **no similarity**: every pair of different one-hot vectors is equally far apart. "cat" is as different from "dog" as from "carburettor".
+
+A **dense embedding** maps each token to a short vector (e.g. 50–1,024 numbers) of real values. It's stored as an **embedding matrix** $E$ of shape $V \times d$: row $i$ is the vector for token $i$. Looking up a token's embedding is just selecting a row, which is mathematically the same as multiplying its one-hot vector by $E$, but much faster.
+
+In PyTorch, `nn.Embedding` is that lookup table, and its rows are **learned** by backpropagation like any other weights:
+
+```python
+import torch
+from torch import nn
+
+emb = nn.Embedding(num_embeddings=10_000, embedding_dim=64)   # vocabulary of 10,000, vectors of size 64
+token_ids = torch.tensor([[12, 845, 3, 0], [7, 7, 91, 2]])   # batch of 2 sequences of 4 token IDs
+vectors = emb(token_ids)
+print(vectors.shape)                                          # torch.Size([2, 4, 64])
+
+one_hot = nn.functional.one_hot(torch.tensor(845), 10_000).float()
+print(torch.allclose(one_hot @ emb.weight, emb.weight[845]))  # True: lookup = one-hot times the matrix
+```
+
+Embeddings are used for **any** categorical input with many values (product IDs, user IDs, zip codes), not just words.
+
+#### Example 1: Size comparison
+
+Represent a sequence of 200 tokens from a 50,000-token vocabulary (a) as one-hot vectors, (b) with 300-dimensional embeddings. How many numbers does each take?
+
+**Solution**
+
+- (a) $200 \times 50{,}000 = 10{,}000{,}000$ numbers (almost all zeros).
+- (b) $200 \times 300 = 60{,}000$ numbers, about **167× fewer**, and each one is informative.
+
+### 3.2.2 Word2Vec & GloVe Ideas
+
+Embeddings can be learned as part of any task (e.g. sentiment classification), but they can also be **pretrained** on huge amounts of unlabelled text, based on one simple idea:
+
+> "You shall know a word by the company it keeps." (J. R. Firth, 1957)
+
+Words that appear in **similar contexts** tend to have **similar meanings**. "The ___ chased the ball" could be "dog", "puppy", "child"; such words should get similar vectors.
+
+**Word2Vec** (Mikolov et al., Google, 2013) trains a tiny network on a self-supervised task:
+
+- **skip-gram**: given a word, predict the words around it (within a window of, say, 5 words);
+- **CBOW** (continuous bag of words): given the surrounding words, predict the middle word.
+
+To make it fast, it uses **negative sampling**: instead of a softmax over the whole vocabulary, it learns to tell real (word, context) pairs from random "fake" pairs. After training, the network's weights are the embeddings.
+
+**GloVe** (Global Vectors, Pennington et al., Stanford, 2014) instead counts how often every pair of words appears together across the whole corpus (a big **co-occurrence matrix**), and learns vectors whose dot products match the logarithm of those counts.
+
+**FastText** (Facebook, 2016) represents each word as the sum of its **character n-grams** ("where" → "<wh", "whe", "her", "ere", "re>"), so it can build vectors for unseen or misspelled words.
+
+The famous property: **vector arithmetic** captures relationships.
+
+$$
+\vec{\text{king}} - \vec{\text{man}} + \vec{\text{woman}} \approx \vec{\text{queen}}
+$$
+
+The direction from "man" to "woman" is roughly the same as from "king" to "queen". Similar directions appear for country → capital, verb tense, singular → plural.
+
+Similarity between embeddings is usually measured with **cosine similarity**:
+
+$$
+\cos(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|\,\|\mathbf{v}\|}
+$$
+
+which ranges from −1 (opposite directions) through 0 (unrelated) to 1 (same direction).
+
+An important caution: embeddings learned from human text also learn **human biases** (e.g. associating certain jobs with one gender). This matters when they're used in real decisions.
+
+> 🎬 **Animation idea:** a 2-D projection of word vectors: animals cluster in one corner, countries in another, verbs elsewhere. Arrows show "man → woman" and "king → queen" running parallel; then "Paris − France + Italy" lands on "Rome".
+
+#### Example 2: Cosine similarity
+
+Three tiny 3-D embeddings: cat = (2, 1, 0), dog = (2, 2, 0), car = (0, 0, 3). Compute cos(cat, dog) and cos(cat, car).
+
+**Solution**
+
+- cat · dog $= 4 + 2 + 0 = 6$; $\|\text{cat}\| = \sqrt{5} \approx 2.236$, $\|\text{dog}\| = \sqrt{8} \approx 2.828$. cos $= 6 / (2.236 \times 2.828) \approx 6/6.325 \approx$ **0.95**.
+- cat · car $= 0$, so cos = **0**.
+
+"cat" and "dog" point in almost the same direction; "car" is unrelated.
+
+### 3.2.3 Contextual Embeddings
+
+Word2Vec and GloVe give each word **one** vector, no matter how it's used. But many words have several meanings:
+
+- "I sat on the river **bank**."
+- "I opened a **bank** account."
+
+A single "bank" vector has to average both meanings.
+
+**Contextual embeddings** solve this: the vector for a token depends on the **whole sentence** around it. They come from deep models that read the full context:
+
+- **ELMo** (2018): a bidirectional LSTM language model; each word's vector combines its hidden states from both directions;
+- **BERT** (2018) and other **transformer** encoders (topic 4.5): every token's output vector at each layer is computed using attention over all the other tokens in the sentence;
+- the hidden states of **GPT**-style models are also contextual (using only the left context).
+
+With contextual embeddings, "bank" in the two sentences above gets two **different** vectors, each close to words like "river" or "money" respectively.
+
+Today, the usual approach is not to use static embeddings at all, but to fine-tune a pretrained transformer (Chapter 05) or use its outputs as features. **Sentence embeddings** (e.g. from Sentence-BERT models) go one step further and produce one vector per **sentence**, used for semantic search and retrieval-augmented generation.
+
+```python
+from transformers import AutoTokenizer, AutoModel
+
+tok = AutoTokenizer.from_pretrained("bert-base-uncased")
+bert = AutoModel.from_pretrained("bert-base-uncased").eval()
+
+def word_vector(sentence, word):
+    enc = tok(sentence, return_tensors="pt")
+    with torch.no_grad():
+        hidden = bert(**enc).last_hidden_state[0]          # (num_tokens, 768)
+    idx = enc.input_ids[0].tolist().index(tok.convert_tokens_to_ids(word))
+    return hidden[idx]
+
+v1 = word_vector("i sat on the river bank", "bank")
+v2 = word_vector("i opened a bank account", "bank")
+v3 = word_vector("she walked along the bank of the stream", "bank")
+cos = nn.functional.cosine_similarity
+print(f"river vs money: {cos(v1, v2, dim=0):.2f}   river vs stream: {cos(v1, v3, dim=0):.2f}")
+```
+
+You'll typically find the two "riverside" uses more similar to each other than to the "money" use.
+
+#### Example 3: Static or contextual?
+
+For which task would static Word2Vec-style embeddings be **least** adequate? (a) Finding words similar to "happy" for a thesaurus app. (b) Deciding whether "Apple" in a news headline refers to the company or the fruit.
+
+**Solution**
+
+**(b)**. It depends entirely on the context, and a static embedding gives "Apple" one vector for both meanings. Contextual embeddings from a model like BERT capture the difference. Task (a) works reasonably well with static embeddings.
+
+> 💡 **Common mistake:** measuring similarity of embeddings with plain Euclidean distance when their lengths vary a lot. Frequent words often have longer vectors; cosine similarity compares **directions**, which usually reflects meaning better.
+
+> ✅ **Check yourself:** What idea do Word2Vec and GloVe both rely on to learn word meanings without labels?
+>
+> *Answer:* The distributional idea: words that appear in similar contexts have similar meanings. Word2Vec learns by predicting context words; GloVe learns from global co-occurrence counts.
+
+> **Key takeaways**
+> - **One-hot** vectors are huge and encode no similarity; **dense embeddings** (`nn.Embedding`) map tokens to short learned vectors.
+> - **Word2Vec** (skip-gram/CBOW with negative sampling), **GloVe** (co-occurrence counts) and **FastText** (character n-grams) pretrain static embeddings from context.
+> - Embedding spaces capture similarity (cosine) and relationships (king − man + woman ≈ queen), and also social biases.
+> - **Contextual embeddings** (ELMo, BERT, GPT) give each occurrence its own vector, resolving multiple meanings; they're the modern default.

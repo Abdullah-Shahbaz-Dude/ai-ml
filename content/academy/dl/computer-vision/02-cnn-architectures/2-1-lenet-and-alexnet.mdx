@@ -1,0 +1,135 @@
+---
+title: "2.1 LeNet & AlexNet"
+description: "The two networks that started it all: LeNet-5, which read handwritten digits in the 1990s, and AlexNet, whose 2012 ImageNet win launched the deep learning era."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 14 ("CNN Architectures": LeNet-5, AlexNet). Written in our own words.
+
+## Introduction
+
+Every modern vision network is built from the same pieces you met in Chapter 01: convolutions, activations, pooling and a classifier at the end. **Architectures** differ in how they **arrange** those pieces. Studying the famous ones is like studying classic buildings in architecture school: each solved a real problem, and their ideas are reused everywhere.
+
+This topic covers the two pioneers. **LeNet-5** showed that a CNN trained with backpropagation could read handwriting reliably. **AlexNet**, twenty years later, showed that a much bigger CNN, trained on a GPU with lots of data, could beat every other method at recognizing everyday objects by a huge margin.
+
+### 2.1.1 LeNet-5
+
+**LeNet-5** was designed by Yann LeCun and colleagues (1998) to recognize handwritten digits (the MNIST dataset of 28 × 28 greyscale images), and versions of it were used to read cheques in banks.
+
+Its layout, in simplified modern form:
+
+| Layer | Output size | Notes |
+|---|---|---|
+| input | 1 × 32 × 32 | MNIST digits padded from 28 × 28 |
+| conv 5 × 5, 6 filters | 6 × 28 × 28 | |
+| average pooling 2 × 2 | 6 × 14 × 14 | |
+| conv 5 × 5, 16 filters | 16 × 10 × 10 | |
+| average pooling 2 × 2 | 16 × 5 × 5 | |
+| dense 120 | 120 | (originally a 5 × 5 conv, equivalent here) |
+| dense 84 | 84 | |
+| output 10 | 10 | one per digit |
+
+The pattern it established is still the core of every classic CNN:
+
+**[conv → activation → pool] repeated, with fewer, larger feature maps becoming more numerous and smaller → flatten → dense layers → output.**
+
+Some details have changed since: LeNet used **tanh**/sigmoid-like activations and average pooling with learned scaling; today you'd use ReLU and max pooling (or stride-2 convolutions). It had about **60,000** parameters, tiny by modern standards.
+
+```python
+import torch
+from torch import nn
+
+lenet = nn.Sequential(
+    nn.Conv2d(1, 6, kernel_size=5, padding=2), nn.Tanh(), nn.AvgPool2d(2),   # 28x28 input, padded to keep 28x28
+    nn.Conv2d(6, 16, kernel_size=5), nn.Tanh(), nn.AvgPool2d(2),
+    nn.Flatten(),
+    nn.Linear(16 * 5 * 5, 120), nn.Tanh(),
+    nn.Linear(120, 84), nn.Tanh(),
+    nn.Linear(84, 10),
+)
+x = torch.randn(4, 1, 28, 28)
+print(lenet(x).shape, sum(p.numel() for p in lenet.parameters()))       # torch.Size([4, 10]) 61706
+```
+
+On MNIST, a LeNet-style network reaches about **99%** accuracy.
+
+> 🎬 **Animation idea:** a handwritten "7" enters LeNet. Six small feature maps light up with its strokes, then shrink after pooling; sixteen smaller maps follow, then flatten into a column of dots that funnels into ten output bars, with the "7" bar rising highest.
+
+#### Example 1: Follow the shapes
+
+Starting from a 1 × 28 × 28 image with LeNet's layers above (first conv with padding 2), verify that the flattened size before the first dense layer is 400.
+
+**Solution**
+
+- Conv 5 × 5, padding 2: $(28 + 4 - 5) + 1 = 28$ → 6 × 28 × 28.
+- Pool 2 × 2: 6 × 14 × 14.
+- Conv 5 × 5, no padding: $14 - 5 + 1 = 10$ → 16 × 10 × 10.
+- Pool 2 × 2: 16 × 5 × 5.
+- Flatten: $16 \times 5 \times 5 = $ **400**. ✔
+
+### 2.1.2 AlexNet & the ImageNet Moment
+
+**ImageNet** is a dataset of more than a million labelled photos. Its yearly competition (ILSVRC) asked systems to classify images into **1,000 categories** (dog breeds, cars, mushrooms…). The usual measure was **top-5 error**: the fraction of images where the correct label was not among the model's 5 top guesses.
+
+In 2012, **AlexNet** (Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton) won with a top-5 error of about **17%**; the best non-deep-learning entry had about **26%**. That gap shocked the computer vision community and is widely seen as the moment deep learning took off.
+
+AlexNet's architecture (simplified):
+
+| Stage | Layers |
+|---|---|
+| input | 3 × 227 × 227 colour images |
+| conv1 | 96 filters, 11 × 11, stride 4 → max pool |
+| conv2 | 256 filters, 5 × 5 → max pool |
+| conv3–5 | 384, 384, 256 filters, 3 × 3 → max pool |
+| dense | 4,096 → 4,096 (with dropout 0.5) |
+| output | 1,000-way softmax |
+
+About **60 million** parameters (1,000× LeNet), most of them in the dense layers.
+
+What made it work, and what it introduced or popularized:
+
+- **ReLU** activations instead of tanh: much faster training of a deep network;
+- training on **GPUs** (two GTX 580s with 3 GB each, the model split between them);
+- **dropout** (Training tab, topic 3.2) in the dense layers, to fight overfitting;
+- heavy **data augmentation**: random crops, horizontal flips, colour changes;
+- **overlapping max pooling** and a normalization step (local response normalization, now replaced by batch norm);
+- and above all, **lots of data**: 1.2 million labelled training images.
+
+The lesson of AlexNet was bigger than its specific design: with **enough data, enough compute and a few training tricks**, learned features beat decades of hand-engineered ones. In the following years, every winner of the competition was a deeper CNN (topics 2.2–2.3), and by 2015 the error had dropped below the estimated human error of about 5%.
+
+#### Example 2: First-layer parameters
+
+AlexNet's first layer applies 96 filters of size 11 × 11 to 3-channel input. How many parameters does it have?
+
+**Solution**
+
+Per filter: $11 \times 11 \times 3 = 363$ weights + 1 bias = 364. Total: $96 \times 364 = $ **34,944** parameters.
+
+#### Example 3: Where are the parameters?
+
+AlexNet's first dense layer takes $256 \times 6 \times 6 = 9{,}216$ inputs and has 4,096 neurons. How many weights is that, and what does it tell you?
+
+**Solution**
+
+$9{,}216 \times 4{,}096 \approx 37.7$ million weights, more than half of AlexNet's ~60 million parameters in **one** layer. The convolutional layers, which do most of the visual "work", have only a few million. This is why later architectures replaced big dense heads with **global average pooling** (topic 1.4).
+
+```python
+from torchvision import models
+
+alexnet = models.alexnet(weights=None)      # weights=models.AlexNet_Weights.DEFAULT for pretrained
+total = sum(p.numel() for p in alexnet.parameters())
+dense = sum(p.numel() for p in alexnet.classifier.parameters())
+print(f"total {total/1e6:.1f}M, dense head {dense/1e6:.1f}M")
+```
+
+> 💡 **Common mistake:** treating LeNet or AlexNet as good modern defaults. They're historically important, but a small ResNet or an efficient modern CNN (topics 2.3–2.4) is both more accurate and cheaper. Use the classics to learn the ideas.
+
+> ✅ **Check yourself:** Name three ingredients besides network size that made AlexNet succeed.
+>
+> *Answer:* Any three of: ReLU activations, GPU training, dropout, heavy data augmentation, and the large ImageNet training set.
+
+> **Key takeaways**
+> - **LeNet-5** (1998) established the classic pattern: conv → activation → pool, repeated, then dense layers; ~60K parameters, ~99% on MNIST.
+> - **AlexNet** (2012) won ImageNet by a huge margin with ReLU, GPUs, dropout, augmentation and lots of data; ~60M parameters.
+> - Most of AlexNet's parameters sit in its dense layers, a weakness later fixed by global average pooling.
+> - The "ImageNet moment" showed that learned features beat hand-engineered ones given enough data and compute.

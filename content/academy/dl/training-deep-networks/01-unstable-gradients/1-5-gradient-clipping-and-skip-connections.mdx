@@ -1,0 +1,144 @@
+---
+title: "1.5 Gradient Clipping & Skip Connections"
+description: "Two simple tools for stable deep training: capping gradients that grow too large, and adding skip connections that give gradients a shortcut through the network."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Gradient Clipping") and Ch. 14 ("ResNet") for residual connections. Written in our own words.
+
+## Introduction
+
+The previous topics prevent unstable gradients by setting things up well: good initial weights, good activations, normalization. This topic adds two more tools:
+
+- **gradient clipping** is a **safety net**: if a gradient gets too big anyway, shrink it before taking the step;
+- **residual connections** change the **architecture** so gradients have a direct shortcut from the output to every layer.
+
+Think of driving down a steep mountain road. Gradient clipping is a speed limiter: whatever happens, the car never goes faster than a safe maximum. Residual connections are like a tunnel straight through the mountain: the signal doesn't have to follow every hairpin bend.
+
+### 1.5.1 Clipping by Value/Norm
+
+During training, an unlucky mini-batch, an outlier, or a sharp "cliff" in the loss landscape can produce a gradient that's **hundreds of times** larger than usual. One step with that gradient can throw the weights far away and undo hours of training. **Gradient clipping** limits the size of the gradient before the optimizer uses it.
+
+There are two ways:
+
+**Clipping by value** caps each gradient component separately to $[-c, c]$. A gradient $(0.9, 120, -3)$ with $c = 1$ becomes $(0.9, 1, -1)$. Simple, but it can **change the direction** of the gradient (the big middle component gets squashed more than the others).
+
+**Clipping by norm** looks at the **overall length** of the gradient vector $\mathbf{g}$ (all the network's gradients together, or per parameter). If its length $\|\mathbf{g}\|$ exceeds a threshold $c$, the whole vector is scaled down:
+
+$$
+\mathbf{g} \leftarrow \mathbf{g}\cdot\frac{c}{\|\mathbf{g}\|} \quad\text{if } \|\mathbf{g}\| > c
+$$
+
+The direction is **preserved**; only the step size is limited. This is the usual choice.
+
+In PyTorch, clip **after** `backward()` and **before** `step()`:
+
+```python
+import torch
+from torch import nn
+
+model = nn.Sequential(nn.Linear(10, 50), nn.ReLU(), nn.Linear(50, 1))
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+X, y = torch.randn(64, 10), torch.randn(64, 1)
+
+opt.zero_grad()
+loss = nn.functional.mse_loss(model(X), y)
+loss.backward()
+total_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)   # returns the norm before clipping
+opt.step()
+print(f"gradient norm before clipping: {total_norm:.3f}")
+```
+
+(`torch.nn.utils.clip_grad_value_(model.parameters(), clip_value=0.5)` clips by value.)
+
+Practical tips:
+
+- typical `max_norm` values are **0.5 to 5**; 1.0 is a very common default for transformers and RNNs;
+- **log the gradient norm** returned by `clip_grad_norm_`; if it's clipped on almost every step, the threshold is too low or the learning rate too high;
+- clipping is essential for **RNNs** (Sequences tab) and standard for large transformers, where batch norm isn't used.
+
+> 🎬 **Animation idea:** a gradient arrow on a 2-D loss surface. Most steps are short; suddenly one arrow shoots off the edge of the screen. With "clip by norm" on, the same arrow is shrunk to the dashed circle of radius c while pointing the same way; with "clip by value" it's squashed into the square and visibly changes direction.
+
+#### Example 1: Clip by norm
+
+A gradient vector is $\mathbf{g} = (6, 8)$. Clip it by norm with $c = 5$, and also by value with $c = 5$.
+
+**Solution**
+
+By norm: $\|\mathbf{g}\| = \sqrt{36 + 64} = 10 > 5$. Scale by $5/10 = 0.5$: $\mathbf{g} = (3, 4)$, with length 5 and the **same direction**.
+
+By value: each component is capped at 5: $\mathbf{g} = (5, 5)$. Its length is $\approx 7.07$ and its direction has changed (originally steeper in the second component; now 45°).
+
+### 1.5.2 Skip Connections
+
+A **residual connection** (or **skip connection**) adds a block's **input** directly to its **output**:
+
+$$
+\mathbf{y} = \mathbf{x} + F(\mathbf{x})
+$$
+
+Here $F$ is a small stack of layers (e.g. two convolutional or dense layers) and $\mathbf{x}$ is the block's input. Instead of learning the whole output, the block only learns the **residual** $F(\mathbf{x})$: the change it wants to make to $\mathbf{x}$.
+
+Why this helps so much:
+
+1. **Gradient highway.** The derivative of $\mathbf{x} + F(\mathbf{x})$ with respect to $\mathbf{x}$ is $1 + F'(\mathbf{x})$. The "1" means the gradient can flow straight back through the addition, **unchanged**, no matter what $F$ does. Stacking 100 residual blocks no longer multiplies 100 small factors together.
+2. **Easy to do nothing.** If a block isn't useful, it can learn $F(\mathbf{x}) \approx 0$ and simply pass its input through. Adding more layers then can't easily make the network worse.
+3. **Small, refining steps.** Each block makes a small adjustment to a running "stream" of features, which is easier to learn.
+
+Residual connections made it possible to train networks with **150+ layers** (ResNet, 2015, Computer Vision tab, topic 2.3) and they are in **every transformer** (Sequences tab, topic 4.4).
+
+```python
+import torch
+from torch import nn
+
+class ResidualBlock(nn.Module):
+    def __init__(self, dim):
+        super().__init__()
+        self.f = nn.Sequential(
+            nn.LayerNorm(dim),
+            nn.Linear(dim, dim * 4), nn.GELU(),
+            nn.Linear(dim * 4, dim),
+        )
+
+    def forward(self, x):
+        return x + self.f(x)                  # the skip connection
+
+deep = nn.Sequential(nn.Linear(20, 128), *[ResidualBlock(128) for _ in range(30)], nn.Linear(128, 1))
+x = torch.randn(64, 20)
+deep(x).sum().backward()
+print(deep[1].f[1].weight.grad.norm())         # still a healthy gradient after 30 blocks
+```
+
+If the input and output of a block have **different shapes** (e.g. more channels, or a smaller image), the shortcut needs a small layer too, such as a 1×1 convolution or a linear layer, to make the shapes match before adding.
+
+#### Example 2: Gradient through a residual stack
+
+Without skip connections, suppose each of 20 blocks scales the gradient by 0.6. With skip connections, each block's local derivative is $1 + F'$, where $F'$ is about $-0.1$ to $0.1$. Roughly how much signal reaches the first block in each case?
+
+**Solution**
+
+Without skips: $0.6^{20} \approx 0.00004$, almost nothing.
+
+With skips: the factors are between $0.9$ and $1.1$. Even in the worst case, $0.9^{20} \approx 0.12$, and typically positive and negative deviations partly cancel, keeping the total around **1**. The gradient arrives with a healthy size.
+
+#### Example 3: Choose the tools
+
+You're training a 24-layer transformer for text and the loss occasionally spikes to very large values before recovering. Which tools from this chapter should you check or add?
+
+**Solution**
+
+- **Gradient clipping by norm** (e.g. `max_norm=1.0`) to stop single bad batches from causing huge updates;
+- **pre-norm** layer normalization (topic 1.4) inside the **residual** blocks, which is more stable than post-norm for deep stacks;
+- a **learning-rate warm-up** and a slightly lower peak learning rate (topic 2.3).
+
+> 💡 **Common mistake:** calling `clip_grad_norm_` **before** `loss.backward()` or **after** `optimizer.step()`. It must come between them, when the gradients exist but haven't been used yet. (With mixed precision, gradients must also be unscaled first, topic 6.2.)
+
+> ✅ **Check yourself:** Why does the addition in $\mathbf{y} = \mathbf{x} + F(\mathbf{x})$ help gradients reach early layers?
+>
+> *Answer:* The derivative of the sum includes a constant 1 from the $\mathbf{x}$ term, so part of the gradient flows backwards unchanged through every block, regardless of how small the gradients through $F$ become.
+
+> **Key takeaways**
+> - **Gradient clipping** limits huge gradients; **clip by norm** keeps the direction and is preferred. Use `clip_grad_norm_` between `backward()` and `step()`, typically with `max_norm` around 1.
+> - **Residual connections** compute $\mathbf{x} + F(\mathbf{x})$: blocks learn changes, gradients get a direct path, and very deep networks become trainable.
+> - When shapes differ, add a projection (1×1 conv or linear layer) to the shortcut.
+> - Modern deep networks combine all of this chapter's tools: He init, ReLU/GELU, normalization, clipping and residuals.

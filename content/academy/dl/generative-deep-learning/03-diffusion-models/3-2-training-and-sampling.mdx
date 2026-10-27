@@ -1,0 +1,188 @@
+---
+title: "3.2 Training & Sampling"
+description: "The DDPM training objective in a few lines, how sampling walks from pure noise to an image step by step, and faster samplers like DDIM that cut the number of steps dramatically."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Diffusion Models": training, sampling, DDIM). Written in our own words.
+
+## Introduction
+
+The previous topic explained the big idea: noise images in a fixed way, and learn to undo it. This topic makes it concrete:
+
+- **training** turns out to be remarkably simple: add noise to an image, ask the network to guess the noise, and use mean squared error;
+- **sampling** starts from pure noise and repeatedly applies the network, removing a little noise each time;
+- **faster samplers** reduce the hundreds of steps to a few dozen or even fewer.
+
+Think of training as a series of "spot the difference" puzzles: we show the network a picture with static added and ask it exactly which speckles we added. Sampling is then doing that hundreds of times in a row, starting from a picture that's nothing but static.
+
+### 3.2.1 DDPM Objective
+
+**DDPM** (Denoising Diffusion Probabilistic Models, Ho et al., 2020) derived the training objective from a variational bound (similar in spirit to a VAE's ELBO, topic 1.4), and showed that a simplified version works best. Each training step:
+
+1. take a batch of clean images $\mathbf{x}_0$;
+2. pick a random time step $t$ for each image (uniformly from 1 to $T$);
+3. draw noise $\boldsymbol\varepsilon \sim \mathcal{N}(\mathbf{0}, I)$;
+4. make the noisy image: $\mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\,\boldsymbol\varepsilon$;
+5. predict the noise with the network and minimize
+
+$$
+L = \big\|\boldsymbol\varepsilon - \boldsymbol\varepsilon_\theta(\mathbf{x}_t, t)\big\|^2
+$$
+
+That's all: a plain **regression** loss. No adversary, no balancing act, which is why diffusion training is **stable**. Every image teaches the network about one random noise level per step; over many steps, it learns to denoise at all levels.
+
+```python
+import math
+import torch
+from torch import nn
+
+T = 1000
+betas = torch.linspace(1e-4, 0.02, T)
+alphas = 1 - betas
+alpha_bar = torch.cumprod(alphas, dim=0)
+
+def time_embedding(t, dim=64):
+    half = dim // 2
+    freqs = torch.exp(-math.log(10000) * torch.arange(half) / half)
+    args = t.float()[:, None] * freqs[None]
+    return torch.cat([args.sin(), args.cos()], dim=1)               # sinusoidal embedding of the step
+
+class TinyDenoiser(nn.Module):                                      # stand-in for a U-Net
+    def __init__(self, ch=3, hidden=64):
+        super().__init__()
+        self.t_proj = nn.Linear(64, hidden)
+        self.inp = nn.Conv2d(ch, hidden, 3, padding=1)
+        self.mid = nn.Sequential(nn.SiLU(), nn.Conv2d(hidden, hidden, 3, padding=1), nn.SiLU())
+        self.out = nn.Conv2d(hidden, ch, 3, padding=1)
+
+    def forward(self, x, t):
+        h = self.inp(x) + self.t_proj(time_embedding(t))[:, :, None, None]   # tell the network how noisy x is
+        return self.out(self.mid(h))
+
+model = TinyDenoiser()
+opt = torch.optim.AdamW(model.parameters(), lr=2e-4)
+data = torch.rand(512, 3, 32, 32) * 2 - 1                          # stand-in for images in [-1, 1]
+
+for step in range(200):
+    x0 = data[torch.randint(0, 512, (64,))]
+    t = torch.randint(0, T, (64,))
+    noise = torch.randn_like(x0)
+    a = alpha_bar[t].view(-1, 1, 1, 1)
+    x_t = a.sqrt() * x0 + (1 - a).sqrt() * noise
+    loss = nn.functional.mse_loss(model(x_t, t), noise)            # predict the noise
+    opt.zero_grad(); loss.backward(); opt.step()
+print(round(loss.item(), 4))
+```
+
+Real models use a large U-Net or transformer, train for hundreds of thousands of steps, and keep an **EMA** of the weights for sampling (Training tab, topic 3.5).
+
+#### Example 1: One training example
+
+A pixel has $x_0 = -0.2$. The random step has $\bar\alpha_t = 0.25$, and the drawn noise is $\varepsilon = 0.8$. Compute $x_t$. If the network predicts $\hat\varepsilon = 0.5$, what's the squared error for this pixel?
+
+**Solution**
+
+$x_t = \sqrt{0.25}(-0.2) + \sqrt{0.75}(0.8) = 0.5 \times (-0.2) + 0.866 \times 0.8 \approx -0.1 + 0.693 = $ **0.593**.
+
+Squared error: $(0.8 - 0.5)^2 = $ **0.09**.
+
+### 3.2.2 Sampling Steps
+
+To **generate** an image (DDPM sampling):
+
+1. start with pure noise $\mathbf{x}_T \sim \mathcal{N}(\mathbf{0}, I)$;
+2. for $t = T, T-1, \dots, 1$:
+   - predict the noise $\hat{\boldsymbol\varepsilon} = \boldsymbol\varepsilon_\theta(\mathbf{x}_t, t)$;
+   - compute the slightly cleaner image:
+$$
+\mathbf{x}_{t-1} = \frac{1}{\sqrt{\alpha_t}}\left(\mathbf{x}_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\hat{\boldsymbol\varepsilon}\right) + \sigma_t\,\mathbf{z}
+$$
+   - where $\mathbf{z} \sim \mathcal{N}(\mathbf{0}, I)$ is fresh noise (none at the final step) and $\sigma_t$ is set from the schedule (e.g. $\sigma_t = \sqrt{\beta_t}$);
+3. return $\mathbf{x}_0$.
+
+In words: subtract a scaled version of the predicted noise, rescale, and add back a small amount of new randomness. The added randomness keeps samples diverse.
+
+Early steps (large $t$) decide the **overall composition** (where objects go, the colour layout); late steps (small $t$) add **fine details**. This is similar to the coarse-to-fine control of StyleGAN (topic 2.3).
+
+The problem: DDPM needs **one network evaluation per step**, typically **1,000**. A big U-Net taking 50 ms per pass means about 50 seconds per image. GANs need one pass.
+
+```python
+@torch.no_grad()
+def ddpm_sample(model, shape):
+    x = torch.randn(shape)
+    for t in reversed(range(T)):
+        tt = torch.full((shape[0],), t)
+        eps = model(x, tt)
+        x = (x - betas[t] / (1 - alpha_bar[t]).sqrt() * eps) / alphas[t].sqrt()
+        if t > 0:
+            x = x + betas[t].sqrt() * torch.randn_like(x)               # fresh randomness, except at the end
+    return x.clamp(-1, 1)
+
+samples = ddpm_sample(model, (4, 3, 32, 32))                             # 1,000 network calls
+print(samples.shape)
+```
+
+> 🎬 **Animation idea:** a grid of four static-filled squares. A step counter runs from 1,000 down to 0; around step 800 vague colour blobs appear, around step 400 shapes become recognizable (a face, a car), and in the final 100 steps sharp details like eyelashes and reflections emerge.
+
+### 3.2.3 Faster Samplers (DDIM)
+
+**DDIM** (Denoising Diffusion Implicit Models, Song, Meng and Ermon, 2020) showed that a model trained with the DDPM objective can be sampled with a **different, deterministic** process that **skips steps**. At each step it:
+
+1. uses the predicted noise to estimate the **clean image**: $\hat{\mathbf{x}}_0 = (\mathbf{x}_t - \sqrt{1 - \bar\alpha_t}\,\hat{\boldsymbol\varepsilon}) / \sqrt{\bar\alpha_t}$;
+2. jumps directly to an **earlier** step $s$ (not necessarily $t - 1$) by re-noising that estimate with the **same** predicted noise: $\mathbf{x}_s = \sqrt{\bar\alpha_s}\,\hat{\mathbf{x}}_0 + \sqrt{1 - \bar\alpha_s}\,\hat{\boldsymbol\varepsilon}$.
+
+With a sequence like $t = 999, 949, 899, \dots, 0$, it needs only about **50** (or even 20) network calls instead of 1,000, with similar quality and **no retraining**. Because it's deterministic, the same starting noise always gives the same image, so you can **interpolate** smoothly between starting noises.
+
+The field has since produced many faster methods:
+
+- **ODE solvers** designed for diffusion (DPM-Solver, DPM-Solver++, Euler, Heun samplers): good images in 10–25 steps;
+- **progressive distillation**: train a student that does two teacher steps in one, repeatedly, down to 4–8 steps;
+- **consistency models** and **latent consistency models**: map any noisy point directly to a clean image in 1–4 steps;
+- **adversarial distillation** (e.g. SDXL Turbo): one-step generation using a GAN-style loss;
+- **flow matching / rectified flow**: train straight-line paths from noise to data that are easier to integrate in few steps; used in several recent image and video models.
+
+```python
+@torch.no_grad()
+def ddim_sample(model, shape, n_steps=50):
+    times = torch.linspace(T - 1, 0, n_steps).long()
+    x = torch.randn(shape)
+    for i, t in enumerate(times):
+        eps = model(x, torch.full((shape[0],), int(t)))
+        x0_hat = (x - (1 - alpha_bar[t]).sqrt() * eps) / alpha_bar[t].sqrt()
+        a_next = alpha_bar[times[i + 1]] if i + 1 < n_steps else torch.tensor(1.0)
+        x = a_next.sqrt() * x0_hat + (1 - a_next).sqrt() * eps          # deterministic jump to the next time
+    return x.clamp(-1, 1)
+
+print(ddim_sample(model, (4, 3, 32, 32)).shape)                           # 50 network calls instead of 1,000
+```
+
+#### Example 2: Speed-up
+
+A U-Net pass takes 40 ms. How long does it take to generate one image with DDPM (1,000 steps), DDIM (50 steps) and a distilled 4-step model?
+
+**Solution**
+
+- DDPM: $1{,}000 \times 40$ ms = **40 seconds**.
+- DDIM: $50 \times 40$ ms = **2 seconds**.
+- 4-step: $4 \times 40$ ms = **0.16 seconds**.
+
+#### Example 3: Estimate the clean image
+
+At step $t$ with $\bar\alpha_t = 0.36$, a pixel of $\mathbf{x}_t$ is 0.9 and the predicted noise is 0.75. What's DDIM's estimate $\hat{x}_0$ for this pixel?
+
+**Solution**
+
+$\hat{x}_0 = (0.9 - \sqrt{0.64} \times 0.75) / \sqrt{0.36} = (0.9 - 0.8 \times 0.75) / 0.6 = (0.9 - 0.6)/0.6 = $ **0.5**.
+
+> 💡 **Common mistake:** training on images in [0, 1] but sampling as if they were in [−1, 1] (or the reverse). The noise schedule assumes data roughly centred at 0 with unit-ish scale; scale images to **[−1, 1]** for training, and map samples back to [0, 1] (or 0–255) for display.
+
+> ✅ **Check yourself:** Why is diffusion training more stable than GAN training?
+>
+> *Answer:* It minimizes a single, simple regression loss (predict the added noise with MSE). There's no adversarial game between two networks, so there's nothing to oscillate or collapse.
+
+> **Key takeaways**
+> - **DDPM training**: random step $t$, random noise $\boldsymbol\varepsilon$, noisy image $\mathbf{x}_t$, and MSE between $\boldsymbol\varepsilon$ and the network's prediction. Simple and stable.
+> - **Sampling** starts from pure noise and repeatedly subtracts predicted noise (adding a bit of fresh noise); early steps set composition, late steps add detail.
+> - DDPM needs ~1,000 steps; **DDIM** jumps deterministically through ~20–50 steps with no retraining.
+> - Faster still: diffusion ODE solvers, distillation, consistency models, adversarial distillation and flow matching.

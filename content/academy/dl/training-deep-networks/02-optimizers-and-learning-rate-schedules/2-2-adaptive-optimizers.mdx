@@ -1,0 +1,142 @@
+---
+title: "2.2 Adaptive Optimizers"
+description: "Optimizers that give every parameter its own learning rate: AdaGrad, RMSProp, Adam and AdamW, how they work step by step, and which one to use."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("AdaGrad", "RMSProp", "Adam", "AdamW", "Optimizer comparison"). Written in our own words.
+
+## Introduction
+
+A network has millions of parameters, and they don't all need the same step size. Some weights see large, frequent gradients (e.g. connected to common features); others see tiny or rare gradients (e.g. connected to rare words). One single learning rate is too big for the first group and too small for the second.
+
+**Adaptive optimizers** give **every parameter its own effective learning rate**, adjusted automatically based on the history of its gradients. Think of a team of hikers walking down a mountain in fog. Each one is on different terrain. Those on steep, rocky slopes take small careful steps; those on gentle grass take long strides. Each adapts their own pace instead of marching to one shared rhythm.
+
+### 2.2.1 AdaGrad
+
+**AdaGrad** (Duchi et al., 2011) keeps a running **sum of squared gradients** $\mathbf{s}$ for each parameter and divides the step by its square root:
+
+$$
+\mathbf{s} \leftarrow \mathbf{s} + \nabla L \otimes \nabla L
+$$
+$$
+\boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\,\nabla L \oslash \sqrt{\mathbf{s} + \varepsilon}
+$$
+
+Here $\otimes$ and $\oslash$ mean element-wise multiplication and division (each parameter on its own), and $\varepsilon$ is a tiny number to avoid dividing by zero.
+
+Effect: parameters with **large past gradients** get their steps **shrunk** a lot; parameters with small past gradients keep relatively large steps. This automatically points the updates more directly towards the minimum, and needs less learning-rate tuning.
+
+The problem: $\mathbf{s}$ only ever **grows**. After many steps, every parameter's effective learning rate shrinks towards zero and training **stops too early**. AdaGrad can work for simple convex problems (and sparse features), but it's usually a poor choice for deep networks.
+
+### 2.2.2 RMSProp
+
+**RMSProp** (Hinton, 2012, proposed in a lecture rather than a paper) fixes AdaGrad's problem by using an **exponentially decaying average** of squared gradients instead of a sum, so old gradients are gradually forgotten:
+
+$$
+\mathbf{s} \leftarrow \rho\,\mathbf{s} + (1 - \rho)\,\nabla L \otimes \nabla L
+$$
+$$
+\boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\,\nabla L \oslash \sqrt{\mathbf{s} + \varepsilon}
+$$
+
+The decay rate $\rho$ is typically **0.9** (PyTorch's default `alpha=0.99`). Now $\mathbf{s}$ reflects **recent** gradient sizes, so the effective learning rates adapt but don't fade to zero. RMSProp was a go-to optimizer for RNNs and reinforcement learning for years.
+
+### 2.2.3 Adam & AdamW
+
+**Adam** (adaptive moment estimation, Kingma and Ba, 2014) combines the two big ideas: **momentum** (topic 2.1) and **RMSProp's scaling**. It keeps two running averages per parameter:
+
+1. $\mathbf{m}$: decaying average of **gradients** (the first moment, like momentum): $\mathbf{m} \leftarrow \beta_1\mathbf{m} + (1-\beta_1)\nabla L$
+2. $\mathbf{s}$: decaying average of **squared gradients** (the second moment, like RMSProp): $\mathbf{s} \leftarrow \beta_2\mathbf{s} + (1-\beta_2)\nabla L \otimes \nabla L$
+3. **bias correction**: both start at 0, so early on they're too small. Adam divides by $(1 - \beta_1^t)$ and $(1 - \beta_2^t)$, where $t$ is the step number: $\hat{\mathbf{m}} = \frac{\mathbf{m}}{1-\beta_1^t}$, $\hat{\mathbf{s}} = \frac{\mathbf{s}}{1-\beta_2^t}$
+4. update: $\boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\,\hat{\mathbf{m}} \oslash (\sqrt{\hat{\mathbf{s}}} + \varepsilon)$
+
+Defaults: $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\varepsilon = 10^{-8}$, learning rate **0.001**. These defaults work remarkably often.
+
+A nice intuition: $\hat{\mathbf{m}} / \sqrt{\hat{\mathbf{s}}}$ is roughly "average gradient ÷ typical gradient size", which is around ±1 when gradients are consistent and close to 0 when they're noisy. So each parameter's step is roughly at most $\eta$ in size, whatever the scale of its gradients.
+
+**AdamW** (Loshchilov and Hutter, 2017) fixes how Adam handles **weight decay** (regularization that shrinks weights, topic 3.1). With plain Adam, adding an L2 penalty to the loss gets mixed into the adaptive scaling, so weights with large gradients get **less** regularization than intended. AdamW applies weight decay **directly** to the weights, separately from the gradient step:
+
+$$
+\boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\left(\hat{\mathbf{m}} \oslash (\sqrt{\hat{\mathbf{s}}} + \varepsilon) + \lambda\,\boldsymbol\theta\right)
+$$
+
+where $\lambda$ is the weight-decay strength (e.g. 0.01). AdamW generalizes better and is the standard optimizer for transformers.
+
+Other variants you may see: **Nadam** (Adam + Nesterov), **AdaMax**, **Lion**, **Adafactor** (memory-saving for huge models), and **8-bit Adam** (stores the running averages in low precision to save GPU memory).
+
+```python
+import torch
+from torch import nn
+
+model = nn.Sequential(nn.Linear(20, 64), nn.ReLU(), nn.Linear(64, 1))
+optimizers = {
+    "SGD+momentum": torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9, nesterov=True),
+    "RMSprop": torch.optim.RMSprop(model.parameters(), lr=1e-3),
+    "Adam": torch.optim.Adam(model.parameters(), lr=1e-3),
+    "AdamW": torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01),
+}
+for name, opt in optimizers.items():
+    print(name, opt.defaults["lr"])
+```
+
+> 🎬 **Animation idea:** four balls race down the same elongated, tilted loss surface: plain SGD crawls; momentum swings; RMSProp heads more directly to the minimum; Adam combines both, curving smoothly and arriving first. A side panel shows each parameter's effective learning rate as a coloured bar shrinking or growing.
+
+#### Example 1: Adam's first step
+
+At step $t = 1$, one parameter has gradient $g = 0.5$. Use $\beta_1 = 0.9$, $\beta_2 = 0.999$, $\eta = 0.001$, $\varepsilon \approx 0$. Compute the update.
+
+**Solution**
+
+- $m = 0.9 \times 0 + 0.1 \times 0.5 = 0.05$; bias-corrected $\hat{m} = 0.05 / (1 - 0.9) = 0.5$.
+- $s = 0.999 \times 0 + 0.001 \times 0.25 = 0.00025$; bias-corrected $\hat{s} = 0.00025 / (1 - 0.999) = 0.25$.
+- Step: $\eta \cdot \hat{m} / \sqrt{\hat{s}} = 0.001 \times 0.5 / 0.5 = 0.001$.
+
+The parameter moves by **0.001** (against the gradient), exactly $\eta$, regardless of the gradient's scale. Try $g = 50$: $\hat{m} = 50$, $\sqrt{\hat{s}} = 50$, same step of 0.001. That's Adam's scale invariance.
+
+#### Example 2: Why bias correction?
+
+Without bias correction, what would the first-step $m$ and $\sqrt{s}$ be in Example 1, and what would the step be?
+
+**Solution**
+
+$m = 0.05$ and $\sqrt{s} = \sqrt{0.00025} \approx 0.0158$, so the step would be $0.001 \times 0.05/0.0158 \approx 0.0032$, about **3× too large**, purely because the averages start at 0. Bias correction removes that start-up distortion.
+
+### 2.2.4 Which Optimizer to Use
+
+| Optimizer | Strengths | Weaknesses | Typical use |
+|---|---|---|---|
+| SGD | simple, well understood | slow, sensitive to learning rate | rarely alone |
+| SGD + (Nesterov) momentum | strong generalization with a good schedule | needs learning-rate tuning | CNNs for vision |
+| AdaGrad | no tuning for sparse convex problems | learning rate fades to 0 | rarely for deep nets |
+| RMSProp | adaptive, doesn't fade | no momentum | RNNs, some RL |
+| Adam | fast, robust defaults | can generalize slightly worse; weight decay handled poorly | quick baselines |
+| **AdamW** | Adam's speed + proper weight decay | 2 extra values stored per parameter | **default**, transformers |
+
+A practical starting point:
+
+1. **AdamW** with learning rate **1e-3** (3e-4 for transformers from scratch; 1e-5 to 5e-5 for fine-tuning) and weight decay **0.01–0.1**;
+2. if it's a vision CNN and you have time to tune, also try **SGD + Nesterov momentum 0.9** with a cosine schedule;
+3. whichever you pick, a **learning-rate schedule** (topic 2.3) usually helps more than switching optimizers.
+
+**Memory note:** Adam/AdamW store $\mathbf{m}$ and $\mathbf{s}$ for every parameter, so the optimizer state is **twice** the size of the model. For billion-parameter models that's significant (topic 6.3).
+
+#### Example 3: Memory cost
+
+A model has 100 million parameters stored as 32-bit floats (4 bytes each). How much memory do the weights take, and how much extra does AdamW's state need?
+
+**Solution**
+
+Weights: $10^8 \times 4 = 4 \times 10^8$ bytes ≈ **400 MB**. AdamW keeps two more numbers per parameter: another **800 MB**. (Gradients add another 400 MB during training.) So training needs about 1.6 GB before counting activations.
+
+> 💡 **Common mistake:** using `torch.optim.Adam(..., weight_decay=0.01)` and assuming it's AdamW. In PyTorch's `Adam`, `weight_decay` adds an L2 term to the gradient (the coupled version). For decoupled weight decay, use `torch.optim.AdamW`.
+
+> ✅ **Check yourself:** What two ideas does Adam combine, and what problem of AdaGrad does it avoid?
+>
+> *Answer:* Momentum (a decaying average of gradients) and RMSProp-style scaling (a decaying average of squared gradients). Because it uses decaying averages instead of AdaGrad's growing sum, its effective learning rates don't fade to zero.
+
+> **Key takeaways**
+> - Adaptive optimizers scale each parameter's step by the size of its recent gradients.
+> - **AdaGrad** sums squared gradients (fades to zero); **RMSProp** uses a decaying average (doesn't fade).
+> - **Adam** = momentum + RMSProp + bias correction; defaults $\beta_1=0.9$, $\beta_2=0.999$, lr $10^{-3}$.
+> - **AdamW** decouples weight decay and is the modern default; SGD + Nesterov momentum remains strong for CNNs.

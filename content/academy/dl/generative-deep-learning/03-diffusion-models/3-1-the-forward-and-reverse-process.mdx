@@ -1,0 +1,128 @@
+---
+title: "3.1 The Forward & Reverse Process"
+description: "The core idea behind diffusion models: gradually destroy an image with noise in a fixed forward process, then train a network to reverse it one small denoising step at a time."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Diffusion Models"). Written in our own words.
+
+## Introduction
+
+Imagine dropping ink into a glass of water. Over time, it **diffuses** until the water is uniformly tinted: the original drop's shape is completely gone. Running that film **backwards** would show uniform tint gathering back into a crisp drop. In physics, that reverse never happens on its own. But what if a neural network could learn to run it backwards?
+
+That's the idea of **diffusion models**, the technology behind Stable Diffusion, DALL·E 2 and 3, Imagen, Midjourney and many video and audio generators:
+
+- a **forward process** gradually adds noise to an image over many steps until only pure noise remains. This needs **no learning**;
+- a network learns the **reverse process**: given a noisy image, remove a little bit of noise. Repeating this many times turns **pure random noise** into a **brand-new image**.
+
+Think of a sculptor who starts with a rough block of marble and removes a little at a time. Each cut is small and simple; after hundreds of cuts, a statue emerges. A diffusion model is a sculptor whose block is random noise and whose every cut is a small denoising step.
+
+### 3.1.1 Adding Noise Step by Step
+
+The **forward process** takes a real image $\mathbf{x}_0$ and produces a sequence of noisier versions $\mathbf{x}_1, \mathbf{x}_2, \dots, \mathbf{x}_T$ (with $T$ often around 1,000). Each step adds a little Gaussian noise and shrinks the image slightly:
+
+$$
+\mathbf{x}_t = \sqrt{1 - \beta_t}\;\mathbf{x}_{t-1} + \sqrt{\beta_t}\;\boldsymbol\varepsilon_t, \qquad \boldsymbol\varepsilon_t \sim \mathcal{N}(\mathbf{0}, I)
+$$
+
+- $\beta_t$ is a small number (e.g. from 0.0001 at the start to 0.02 at the end) set by a **noise schedule**;
+- the factor $\sqrt{1 - \beta_t}$ shrinks the image slightly so the total variance stays around 1;
+- after enough steps, $\mathbf{x}_T$ is essentially **pure Gaussian noise**, with no trace of the original image.
+
+A very useful property: you can jump **straight to any step $t$** without simulating all the steps before it. Define $\alpha_t = 1 - \beta_t$ and $\bar\alpha_t = \alpha_1\alpha_2\cdots\alpha_t$ (the product of all the $\alpha$'s up to $t$). Then:
+
+$$
+\mathbf{x}_t = \sqrt{\bar\alpha_t}\;\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\;\boldsymbol\varepsilon, \qquad \boldsymbol\varepsilon \sim \mathcal{N}(\mathbf{0}, I)
+$$
+
+In words: a noisy image at step $t$ is a **weighted mix** of the original image and fresh noise. As $t$ grows, $\bar\alpha_t$ shrinks from about 1 to about 0, so the mix slides from "almost all image" to "almost all noise".
+
+```python
+import torch
+
+T = 1000
+betas = torch.linspace(1e-4, 0.02, T)                  # linear noise schedule
+alphas = 1 - betas
+alpha_bar = torch.cumprod(alphas, dim=0)               # product of alphas up to each step
+
+def q_sample(x0, t, noise=None):
+    noise = torch.randn_like(x0) if noise is None else noise
+    a = alpha_bar[t].view(-1, 1, 1, 1)
+    return a.sqrt() * x0 + (1 - a).sqrt() * noise      # jump straight to step t
+
+x0 = torch.rand(4, 3, 32, 32) * 2 - 1                  # images scaled to [-1, 1]
+for t in [0, 100, 500, 999]:
+    print(t, round(alpha_bar[t].sqrt().item(), 3), round((1 - alpha_bar[t]).sqrt().item(), 3))   # image weight vs noise weight
+noisy = q_sample(x0, torch.tensor([10, 200, 600, 999]))
+print(noisy.shape)
+```
+
+Other schedules exist: the **cosine schedule** (Nichol and Dhariwal, 2021) destroys information more gradually and often works better for small images.
+
+> 🎬 **Animation idea:** a photo of a cat with a timeline slider from t = 0 to t = 1,000. As the slider moves right, grain increases until the cat is unrecognizable static. Two bars beside it show the "image weight" √ᾱₜ shrinking and the "noise weight" √(1 − ᾱₜ) growing.
+
+#### Example 1: Mix image and noise
+
+At some step $t$, $\bar\alpha_t = 0.64$. A pixel of the original image has value 0.5, and the sampled noise for that pixel is 1.0. What's the noisy pixel value?
+
+**Solution**
+
+$\sqrt{0.64} = 0.8$ and $\sqrt{1 - 0.64} = \sqrt{0.36} = 0.6$.
+
+$x_t = 0.8 \times 0.5 + 0.6 \times 1.0 = 0.4 + 0.6 = $ **1.0**.
+
+The noisy pixel is now 40% "image contribution" and 60% "noise contribution" in value.
+
+### 3.1.2 Learning to Denoise
+
+The **reverse process** goes from $\mathbf{x}_T$ (pure noise) back to $\mathbf{x}_0$ (an image), one step at a time: from $\mathbf{x}_t$ to a slightly cleaner $\mathbf{x}_{t-1}$.
+
+Why is this learnable? When each forward step adds only a **little** noise, the reverse step only needs to remove a little noise, and that small step can be well described as a Gaussian. A neural network only has to predict that Gaussian's **mean** (the variance can be fixed from the schedule).
+
+How do we parameterize it? The most popular choice (Ho, Jain and Abbeel, 2020, "DDPM"): train a network $\boldsymbol\varepsilon_\theta(\mathbf{x}_t, t)$ to **predict the noise** $\boldsymbol\varepsilon$ that was added to get $\mathbf{x}_t$. If you know the noise, you know how to remove it.
+
+- **input**: the noisy image $\mathbf{x}_t$ **and** the step number $t$ (so the network knows how noisy the image is; $t$ is embedded with sinusoidal encodings, like positions in transformers, Sequences tab topic 4.3);
+- **output**: a noise estimate with the same shape as the image;
+- **architecture**: usually a **U-Net** (Computer Vision tab, topic 3.3) with residual blocks and attention layers, or, in recent models, a **transformer** over image patches (**DiT**, diffusion transformers).
+
+Why predict noise and not the clean image directly? Both work (they're mathematically related, and some models predict a mix called **v**), but predicting the noise was found to train well and is the classic choice.
+
+Connections:
+
+- this is a **denoising autoencoder** (topic 1.3) trained at **every noise level** at once;
+- there's an elegant link to **score matching**: predicting the noise is equivalent to estimating the direction in which the data becomes more likely (the "score"), and the reverse process follows that direction, step by step. This view (Song et al., "score-based generative models") unified diffusion with a continuous-time framework based on differential equations.
+
+| | VAE | GAN | Diffusion |
+|---|---|---|---|
+| training | stable | tricky (adversarial) | **stable** (simple regression loss) |
+| sample quality | often blurry | sharp | **sharp and diverse** |
+| diversity / mode coverage | good | risk of mode collapse | **excellent** |
+| sampling speed | one pass | one pass | **many steps** (slow; topic 3.2) |
+
+#### Example 2: What does the network see?
+
+During training, a clean image $\mathbf{x}_0$, a step $t = 600$ and noise $\boldsymbol\varepsilon$ are drawn, and $\mathbf{x}_{600}$ is computed. What are the network's inputs and its training target?
+
+**Solution**
+
+Inputs: the noisy image $\mathbf{x}_{600}$ and the step number $600$. Target: the noise $\boldsymbol\varepsilon$ that was mixed in. The loss is the mean squared error between the network's predicted noise and $\boldsymbol\varepsilon$ (topic 3.2).
+
+#### Example 3: Why many small steps?
+
+Why don't diffusion models simply train a network to turn pure noise into an image in **one** step?
+
+**Solution**
+
+Going from noise straight to a realistic image is an enormously hard, highly uncertain mapping (any image could come from any noise). A network trained to do it with a regression loss would output a **blurry average** of all possible images. Removing a **small** amount of noise is a much easier, nearly Gaussian step that a network can learn accurately, and chaining many such steps produces sharp samples. (Distillation methods do later compress the process into a few steps, topic 3.2.)
+
+> 💡 **Common mistake:** forgetting to give the network the **time step** $t$. Without it, the network can't tell whether an image is slightly or heavily noisy, so it can't know how much noise to remove, and samples come out poorly.
+
+> ✅ **Check yourself:** Does the forward (noising) process need to be learned?
+>
+> *Answer:* No. It's a fixed procedure defined by the noise schedule: mix the image with Gaussian noise according to $\bar\alpha_t$. Only the reverse (denoising) process is learned.
+
+> **Key takeaways**
+> - Diffusion models **destroy** data with noise in a fixed **forward process** and **learn to reverse** it step by step.
+> - Forward: $\mathbf{x}_t = \sqrt{\bar\alpha_t}\,\mathbf{x}_0 + \sqrt{1 - \bar\alpha_t}\,\boldsymbol\varepsilon$, jumping directly to any step; schedules (linear, cosine) set the $\beta_t$.
+> - The network (U-Net or diffusion transformer) gets $\mathbf{x}_t$ and $t$ and usually **predicts the added noise**.
+> - Diffusion training is stable and gives sharp, diverse samples, but sampling needs many steps.

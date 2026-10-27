@@ -1,0 +1,157 @@
+---
+title: "2.3 Learning-Rate Scheduling"
+description: "Changing the learning rate during training — step and exponential decay, cosine annealing with warm-up, one-cycle and reduce-on-plateau — and how to use schedulers in PyTorch."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Learning Rate Scheduling"). Written in our own words.
+
+## Introduction
+
+A constant learning rate is a compromise. **Early** in training you're far from a good solution, and big steps make fast progress. **Late** in training you're close, and big steps make you bounce around the minimum instead of settling into it. A **learning-rate schedule** changes the learning rate over time to get the best of both.
+
+Think of parking a car. You drive at normal speed through the car park (large learning rate), slow down as you approach your space, and creep the last few centimetres (small learning rate). Trying to park at a constant 30 km/h, or crawling the whole way at 1 km/h, would both be bad.
+
+Many modern schedules also start with a short **warm-up**: a few hundred steps where the learning rate rises from almost zero, like letting the engine warm up before pulling out.
+
+### 2.3.1 Step & Exponential Decay
+
+**Step decay (piecewise constant):** keep the learning rate fixed, then drop it by a factor at set points. A classic ImageNet recipe: start at 0.1, and divide by 10 at epochs 30, 60 and 90.
+
+$$
+\eta(t) = \eta_0 \cdot \gamma^{\lfloor t / s \rfloor}
+$$
+
+Here $\eta_0$ is the starting learning rate, $\gamma$ the drop factor (e.g. 0.1), $s$ the number of epochs between drops, and $\lfloor\cdot\rfloor$ means "round down".
+
+**Exponential decay:** shrink the learning rate smoothly by the same factor every epoch (or step):
+
+$$
+\eta(t) = \eta_0 \cdot \gamma^{t}
+$$
+
+With $\gamma = 0.95$, the learning rate falls by 5% every epoch: about 60% of the start after 10 epochs, about 36% after 20.
+
+**Power scheduling** (another simple option): $\eta(t) = \eta_0 / (1 + t/s)^c$, which drops quickly at first and then more slowly.
+
+```python
+import torch
+from torch import nn
+
+model = nn.Linear(10, 1)
+opt = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9)
+step_sched = torch.optim.lr_scheduler.StepLR(opt, step_size=30, gamma=0.1)
+```
+
+(`ExponentialLR(opt, gamma=0.95)` and `MultiStepLR(opt, milestones=[30, 60, 90], gamma=0.1)` are the other common ones.)
+
+#### Example 1: Compute a step schedule
+
+Initial learning rate 0.1, step decay with $\gamma = 0.1$ every 30 epochs. What's the learning rate at epochs 10, 45 and 75?
+
+**Solution**
+
+- Epoch 10: $\lfloor 10/30 \rfloor = 0$ → $0.1$.
+- Epoch 45: $\lfloor 45/30 \rfloor = 1$ → $0.1 \times 0.1 = 0.01$.
+- Epoch 75: $\lfloor 75/30 \rfloor = 2$ → $0.1 \times 0.01 = 0.001$.
+
+### 2.3.2 Cosine & Warm-up
+
+**Cosine annealing** lowers the learning rate along half of a cosine curve, from $\eta_{\max}$ at the start to $\eta_{\min}$ at the end ($T$ total steps):
+
+$$
+\eta(t) = \eta_{\min} + \tfrac{1}{2}(\eta_{\max} - \eta_{\min})\left(1 + \cos\!\left(\frac{\pi t}{T}\right)\right)
+$$
+
+At $t = 0$, $\cos 0 = 1$, giving $\eta_{\max}$; at $t = T$, $\cos\pi = -1$, giving $\eta_{\min}$. The curve is flat at the start (spends a while near the high rate), steep in the middle, and flat at the end (spends a while fine-tuning). It has only one main hyperparameter, the total length, and works very well in practice.
+
+**Warm-up:** at the very start, weights are random, gradients can be large and erratic, and Adam's running averages are unreliable. A big learning rate at that moment can cause a damaging jump. Warm-up **increases** the learning rate linearly from near 0 to its peak over the first few hundred or thousand steps (often 1–5% of training). Warm-up is especially important for:
+
+- **transformers** (practically always used);
+- **large batch sizes** (with the scaled-up learning rate, Neural Networks tab, topic 5.2).
+
+The standard recipe for transformers is **linear warm-up, then cosine decay**:
+
+```python
+import math
+import torch
+from torch import nn
+
+model = nn.Linear(10, 1)
+opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=0.1)
+total_steps, warmup_steps = 10_000, 500
+
+def lr_lambda(step):
+    if step < warmup_steps:
+        return (step + 1) / warmup_steps                         # linear warm-up from ~0 to 1
+    progress = (step - warmup_steps) / (total_steps - warmup_steps)
+    return 0.5 * (1 + math.cos(math.pi * progress))              # cosine decay from 1 to 0
+
+sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda)        # multiplies the base lr by lr_lambda(step)
+
+for step in range(total_steps):
+    opt.step()                                                   # (forward, loss and backward go before this)
+    sched.step()                                                 # update the learning rate every step
+    if step in (0, 499, 5000, 9999):
+        print(step, f"{sched.get_last_lr()[0]:.2e}")
+```
+
+**Warm restarts** (SGDR): run several cosine cycles, jumping back to a high learning rate at the start of each. The jump can help escape a poor region, and each cycle's end gives a good model snapshot.
+
+> 🎬 **Animation idea:** a plot of learning rate vs training step for four schedules drawn one after another: constant (flat line), step (staircase), exponential (smooth curve) and warm-up + cosine (a short ramp, then a smooth hill down). A ball on a loss surface next to it moves with step sizes matching the selected schedule.
+
+#### Example 2: Cosine half-way
+
+Cosine schedule with $\eta_{\max} = 0.001$, $\eta_{\min} = 0$, $T = 1{,}000$ steps. What's the learning rate at $t = 500$ and $t = 250$? Use $\cos(\pi/4) \approx 0.707$.
+
+**Solution**
+
+- $t = 500$: $\cos(\pi/2) = 0$, so $\eta = \frac{1}{2}(0.001)(1 + 0) = 0.0005$, exactly half.
+- $t = 250$: $\cos(\pi/4) \approx 0.707$, so $\eta = \frac{1}{2}(0.001)(1.707) \approx 0.00085$. A quarter of the way through, the rate has fallen only 15%: cosine stays high early on.
+
+### 2.3.3 One-Cycle & Plateau
+
+**One-cycle** (Leslie Smith, 2018): over a single cycle, the learning rate **rises** linearly from a low value to a high peak (around the first 30% of training), then **falls** to well below the starting value. Momentum moves the opposite way (high → low → high). The high-learning-rate phase acts as a regularizer and explores widely; the low-rate end converges precisely. It often trains a good model in fewer epochs. Find the peak with an LR range test (Neural Networks tab, topic 5.2).
+
+```python
+opt = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
+onecycle = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=0.1, total_steps=10_000)   # call onecycle.step() every batch
+```
+
+**Reduce on plateau:** a reactive schedule. Watch a validation metric; if it hasn't improved for `patience` epochs, multiply the learning rate by a factor (e.g. 0.5 or 0.1). Useful when you don't know in advance how long training should take.
+
+```python
+plateau = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, mode="min", factor=0.5, patience=5)
+val_loss = 0.42
+plateau.step(val_loss)                    # call once per epoch, passing the validation loss
+```
+
+Choosing a schedule:
+
+| Situation | Good choice |
+|---|---|
+| transformers, large-scale training | **linear warm-up + cosine decay** |
+| CNNs with SGD | cosine, step decay, or one-cycle |
+| fast training with limited epochs | **one-cycle** |
+| unknown training length | reduce-on-plateau |
+| fine-tuning a pretrained model | short warm-up + linear or cosine decay to 0 |
+
+#### Example 3: Call order
+
+A student calls `scheduler.step()` once per **batch** with `StepLR(step_size=30)`, intending to drop the learning rate every 30 **epochs**. There are 500 batches per epoch. What actually happens?
+
+**Solution**
+
+The scheduler counts **calls**, not epochs. It drops the learning rate every 30 **batches**: after one epoch (500 batches) it has dropped about 16 times, to $0.1^{16}$ of the start — essentially zero. Training stalls almost immediately. Either call `StepLR` once per epoch, or set `step_size` in batches (30 × 500 = 15,000).
+
+> 💡 **Common mistake:** mixing up per-step and per-epoch schedulers. `OneCycleLR` and warm-up/cosine via `LambdaLR` are usually stepped **every batch**; `StepLR`, `ExponentialLR` and `ReduceLROnPlateau` are usually stepped **every epoch**. Always print the learning rate for a few points to check.
+
+> ✅ **Check yourself:** Why is a warm-up phase useful at the start of training?
+>
+> *Answer:* At the start, weights are random and optimizer statistics (like Adam's running averages) are unreliable, so gradients can be large and erratic. Starting with a tiny learning rate and ramping up avoids a destructive early jump, which is especially important for transformers and big batches.
+
+> **Key takeaways**
+> - Schedules use a **high learning rate early** for speed and a **low one late** for precision.
+> - **Step** and **exponential** decay are simple; **cosine** is smooth with one main setting; **warm restarts** repeat cycles.
+> - **Warm-up + cosine** is the standard for transformers; **one-cycle** trains quickly; **reduce-on-plateau** reacts to validation results.
+> - In PyTorch, call `scheduler.step()` after `optimizer.step()`, at the right frequency (per batch or per epoch), and print the learning rate to check.

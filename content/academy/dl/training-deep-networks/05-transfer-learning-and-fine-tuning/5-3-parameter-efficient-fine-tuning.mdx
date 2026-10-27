@@ -1,0 +1,143 @@
+---
+title: "5.3 Parameter-Efficient Fine-Tuning"
+description: "Adapting huge pretrained models by training only a tiny number of new parameters: adapters, LoRA and QLoRA, and prompt or prefix tuning."
+order: 3
+---
+
+> **Book reference:** Beyond the book. Written in our own words. See also the Generative AI & LLMs track for fine-tuning large language models.
+
+## Introduction
+
+Fine-tuning a model with 100 million parameters is easy on one GPU. Fine-tuning a model with **7 billion** or **70 billion** parameters is a different story. Full fine-tuning updates every weight, so you need memory for the weights, their gradients and the optimizer's state (about 4× the model size with AdamW, topic 2.2). And if you have 20 different tasks, you'd store **20 full copies** of a huge model.
+
+**Parameter-efficient fine-tuning (PEFT)** keeps the pretrained model **frozen** and trains only a small number of **new** parameters (often less than 1% of the total). Memory and storage needs drop dramatically, and results are often close to full fine-tuning.
+
+Think of a professional camera. Instead of rebuilding the camera for every kind of photo, you clip on a small lens filter or attachment. The camera stays the same; the cheap attachment adapts it to the job. PEFT methods are those attachments.
+
+### 5.3.1 Adapters
+
+**Adapters** (Houlsby et al., 2019) insert small extra modules **inside** each layer of a frozen transformer. A typical adapter is a **bottleneck**:
+
+1. a linear layer that **shrinks** the features from dimension $d$ (e.g. 768) to a small $r$ (e.g. 16);
+2. a non-linearity (e.g. ReLU or GELU);
+3. a linear layer that **expands** back to $d$;
+4. a **residual connection** that adds the result to the original features.
+
+$$
+\text{Adapter}(\mathbf{h}) = \mathbf{h} + W_{\text{up}}\,\sigma(W_{\text{down}}\,\mathbf{h})
+$$
+
+Only the adapters (and usually a new task head) are trained. Because of the residual connection, an adapter whose $W_{\text{up}}$ starts near zero initially does **nothing**, so training begins exactly from the pretrained model's behaviour.
+
+Each task gets its own small set of adapters, and you can swap them in and out of one shared base model. The downside: adapters add **extra layers**, which make inference slightly slower.
+
+#### Example 1: Adapter parameter count
+
+A transformer has hidden size $d = 768$ and 12 layers. Each layer gets one adapter with bottleneck $r = 16$ (ignore biases). How many adapter parameters are trained in total? Compare with a 110-million-parameter model.
+
+**Solution**
+
+Per adapter: down $768 \times 16 = 12{,}288$, up $16 \times 768 = 12{,}288$, total $24{,}576$. For 12 layers: $12 \times 24{,}576 = 294{,}912 \approx 0.3$ million.
+
+That's about $0.3 / 110 \approx 0.27\%$ of the model.
+
+### 5.3.2 LoRA & QLoRA
+
+**LoRA** (low-rank adaptation, Hu et al., 2021) is the most widely used PEFT method. Its key observation: the **change** in a weight matrix during fine-tuning tends to be **low-rank**, meaning it can be described by far fewer numbers than the full matrix.
+
+So instead of learning a full update $\Delta W$ (size $d \times k$), LoRA learns two thin matrices:
+
+$$
+W' = W + \Delta W = W + \frac{\alpha}{r}\,B A
+$$
+
+- $W$ is the frozen pretrained weight matrix ($d \times k$);
+- $A$ is $r \times k$ and $B$ is $d \times r$, with a small **rank** $r$ (e.g. 4, 8, 16);
+- $\alpha$ is a scaling constant (often set to $r$ or $2r$);
+- $B$ is initialized to **zero**, so at the start $\Delta W = 0$ and the model behaves exactly like the pretrained one.
+
+The number of trainable parameters per matrix drops from $d \times k$ to $r(d + k)$.
+
+Big advantages:
+
+- **no extra inference cost**: after training, you can **merge** $\frac{\alpha}{r}BA$ into $W$, giving an ordinary matrix of the same size;
+- **tiny files**: a LoRA for a 7B model is often just tens of megabytes; you can keep many and swap them;
+- it's usually applied to the attention projection matrices (queries, keys, values, outputs), and often to the feed-forward layers too.
+
+**QLoRA** (Dettmers et al., 2023) goes further: it stores the frozen base model in **4-bit** precision (a special format called NF4) and trains LoRA adapters on top in higher precision. The memory saving is about 4× for the base weights, which makes it possible to fine-tune a 65-billion-parameter model on a single 48 GB GPU.
+
+```python
+import torch
+from torch import nn
+
+class LoRALinear(nn.Module):
+    def __init__(self, base: nn.Linear, r=8, alpha=16):
+        super().__init__()
+        self.base = base
+        for p in self.base.parameters():
+            p.requires_grad = False                                   # freeze the pretrained weights
+        self.A = nn.Parameter(torch.randn(r, base.in_features) * 0.01)
+        self.B = nn.Parameter(torch.zeros(base.out_features, r))     # zero init: starts as a no-op
+        self.scale = alpha / r
+
+    def forward(self, x):
+        return self.base(x) + (x @ self.A.T @ self.B.T) * self.scale
+
+layer = LoRALinear(nn.Linear(4096, 4096), r=8)
+trainable = sum(p.numel() for p in layer.parameters() if p.requires_grad)
+print(f"trainable {trainable:,} vs full {4096 * 4096:,}")
+```
+
+In practice you rarely write this yourself; the Hugging Face **`peft`** library wraps any model in a few lines (`LoraConfig(r=8, lora_alpha=16, target_modules=["q_proj", "v_proj"])` and `get_peft_model(model, config)`).
+
+> 🎬 **Animation idea:** a large square matrix W, greyed out with a padlock. Beside it, a tall thin matrix B and a short wide matrix A multiply to make a ghostly square of the same size, which is added onto W. A counter compares "16.8M parameters" for W with "65K" for A and B.
+
+#### Example 2: LoRA savings
+
+A weight matrix is 4,096 × 4,096. LoRA uses rank $r = 8$. How many parameters does LoRA train for this matrix, and what fraction is that?
+
+**Solution**
+
+Full matrix: $4{,}096^2 = 16{,}777{,}216$.
+
+LoRA: $r(d + k) = 8 \times (4{,}096 + 4{,}096) = 65{,}536$.
+
+Fraction: $65{,}536 / 16{,}777{,}216 \approx 0.39\%$, which is **256 times fewer** parameters.
+
+### 5.3.3 Prompt/Prefix Tuning
+
+These methods don't change the network's weights at all. They learn extra **input vectors** instead.
+
+- **Prompt tuning** (Lester et al., 2021): add a few (e.g. 20) **learnable "soft prompt" vectors** in front of the input token embeddings. They're like a written prompt, but made of numbers that are optimized by gradient descent instead of chosen words. Only these vectors are trained.
+- **Prefix tuning** (Li and Liang, 2021): learnable vectors are added to the **keys and values of every attention layer**, which gives more control than prompt tuning at the input only.
+- **P-tuning** and related methods are variations on these ideas.
+
+They're extremely cheap (a few thousand to a few hundred thousand parameters) and work best with **very large** models; on smaller models, LoRA usually performs better.
+
+| Method | What's trained | Inference cost | Typical use |
+|---|---|---|---|
+| full fine-tuning | all weights | none extra | small/medium models, lots of data |
+| adapters | small bottleneck layers | slightly slower | multi-task systems |
+| **LoRA / QLoRA** | low-rank updates to weight matrices | **none** after merging | **the default** for large models |
+| prompt / prefix tuning | input or attention prefix vectors | slightly longer sequences | very large models, many tasks |
+| BitFit | only the biases | none | very cheap baseline |
+
+#### Example 3: Choose a method
+
+You must fine-tune a 7-billion-parameter language model for 5 customer-support domains, on one 24 GB GPU, and switch between domains at serving time. What would you use?
+
+**Solution**
+
+**QLoRA**: load the base model in 4-bit (about 3.5–4 GB for 7B weights), train a separate small LoRA adapter for each domain, and at serving time load the base model once and swap (or batch) the 5 adapters. Full fine-tuning would need far more memory and 5 full copies of the model.
+
+> 💡 **Common mistake:** choosing a very high LoRA rank (like 256) "to be safe". It increases memory and can overfit, often without improving results. Ranks of 8–64 are typical; tune the learning rate (LoRA usually needs a **higher** one than full fine-tuning, e.g. 1e-4 to 3e-4) before raising the rank.
+
+> ✅ **Check yourself:** Why does LoRA add no extra cost at inference time?
+>
+> *Answer:* After training, the low-rank update $\frac{\alpha}{r}BA$ can be added into the frozen weight matrix once, giving a single matrix of the original size. The model then runs exactly like the original one.
+
+> **Key takeaways**
+> - **PEFT** freezes the pretrained model and trains a tiny number of new parameters, saving memory and storage.
+> - **Adapters** add small bottleneck layers with residual connections inside each block.
+> - **LoRA** learns low-rank updates $BA$ (B initialized to zero) that can be merged after training; **QLoRA** adds a 4-bit frozen base model.
+> - **Prompt/prefix tuning** learns input or attention vectors, best for very large models; use the `peft` library in practice.

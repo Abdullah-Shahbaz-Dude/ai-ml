@@ -1,0 +1,131 @@
+---
+title: "6.2 Mixed Precision Training"
+description: "Training with 16-bit numbers for speed and memory: how FP32, FP16 and BF16 differ, why FP16 needs loss scaling, and how much you gain."
+order: 2
+---
+
+> **Book reference:** Beyond the book (Géron's Ch. 19 covers hardware and scaling in general). Written in our own words.
+
+## Introduction
+
+By default, PyTorch stores every number as a **32-bit float** (FP32). That's very precise, more precise than neural networks usually need. Modern GPUs have special hardware (**Tensor Cores**) that multiplies **16-bit** numbers many times faster than 32-bit ones, and 16-bit numbers take **half the memory**.
+
+**Mixed precision training** does most of the heavy computation (matrix multiplications, convolutions) in 16-bit, while keeping the few precision-sensitive parts (weight updates, loss, some reductions) in 32-bit. You typically get **1.5–3× faster** training and much lower memory use, with essentially the same accuracy.
+
+Think of an architect's office. Rough sketches are drawn quickly in pencil (16-bit), which is perfectly good for most of the work. Only the final official measurements are written in ink with a precise ruler (32-bit).
+
+### 6.2.1 FP32, FP16 & BF16
+
+A floating-point number is stored in three parts: a **sign**, an **exponent** (which sets the scale, i.e. how large or small the number can be), and a **mantissa** (which sets the precision, i.e. how many significant digits).
+
+| Format | Bits (exponent / mantissa) | Range (approx.) | Precision | Notes |
+|---|---|---|---|---|
+| **FP32** | 8 / 23 | $10^{-38}$ to $3\times10^{38}$ | about 7 decimal digits | the default |
+| **FP16** (half) | 5 / 10 | about $6\times10^{-8}$ to 65,504 | about 3 decimal digits | small range: values can overflow or underflow |
+| **BF16** (bfloat16) | 8 / 7 | same as FP32 | about 2 decimal digits | same range as FP32; less precise |
+
+The key differences:
+
+- **FP16** has a **small range**: anything above 65,504 becomes infinity, and very small numbers (like many gradients, e.g. $10^{-8}$) round to **zero** ("underflow");
+- **BF16** keeps FP32's **range** (same 8 exponent bits) but has lower precision. Underflow and overflow are much rarer, so it's **easier to use**. It's supported on recent GPUs (NVIDIA A100/H100 and newer, recent AMD GPUs) and TPUs, and it's the standard for training large models today.
+
+Newer hardware also supports **FP8** for some operations, used in the largest training runs with careful scaling.
+
+#### Example 1: Memory for activations
+
+A model's training activations take 12 GB in FP32. Roughly how much would they take in BF16?
+
+**Solution**
+
+BF16 uses 2 bytes instead of 4: about **6 GB**. The freed memory can be used for a larger batch size or a bigger model.
+
+### 6.2.2 Loss Scaling
+
+With **FP16**, many gradients are so small that they underflow to zero, and those parameters stop learning. **Loss scaling** fixes this:
+
+1. multiply the **loss** by a large factor $S$ (e.g. 65,536) before `backward()`;
+2. by the chain rule, every gradient is also multiplied by $S$, lifting tiny values into FP16's representable range;
+3. before the optimizer step, **divide** the gradients by $S$ again (in FP32);
+4. if any gradient became `inf` or `nan` (the scale was too big), **skip** this step and reduce $S$; if things have been fine for a while, increase $S$.
+
+This is **dynamic loss scaling**, and PyTorch's `GradScaler` does it for you. With **BF16**, loss scaling is usually **not needed** because of its large range.
+
+PyTorch's **automatic mixed precision** (AMP):
+
+```python
+import torch
+from torch import nn
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model = nn.Sequential(nn.Linear(512, 1024), nn.GELU(), nn.Linear(1024, 10)).to(device)
+opt = torch.optim.AdamW(model.parameters(), lr=1e-3)
+scaler = torch.amp.GradScaler(device, enabled=(device == "cuda"))     # only needed for float16
+
+X, y = torch.randn(64, 512, device=device), torch.randint(0, 10, (64,), device=device)
+for step in range(3):
+    opt.zero_grad()
+    with torch.autocast(device_type=device, dtype=torch.float16 if device == "cuda" else torch.bfloat16):
+        loss = nn.functional.cross_entropy(model(X), y)     # matmuls run in 16-bit
+    scaler.scale(loss).backward()                           # scaled loss -> scaled gradients
+    scaler.unscale_(opt)                                    # unscale before clipping
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+    scaler.step(opt)                                        # skips the step if gradients overflowed
+    scaler.update()                                         # adjusts the scale factor
+    print(step, loss.item())
+```
+
+What `autocast` does: inside the `with` block, operations that benefit from 16-bit (matrix multiplies, convolutions) run in 16-bit; operations that need precision (softmax, losses, normalization statistics, sums) automatically stay in FP32. The **master copy of the weights** stays in FP32, so small updates aren't lost to rounding.
+
+For BF16 on a supported GPU, it's even simpler: use `torch.autocast(device_type="cuda", dtype=torch.bfloat16)` and drop the `GradScaler`.
+
+> 🎬 **Animation idea:** a number line on a log scale showing FP16's representable range as a lit band. A cloud of gradient values sits mostly below the band (in the "underflow to zero" zone). Multiplying by S slides the whole cloud right, into the lit band; after the backward pass it slides back, now safely in FP32.
+
+#### Example 2: Rescue a gradient
+
+A gradient's true value is $3 \times 10^{-9}$. FP16 can't represent positive values below about $6 \times 10^{-8}$. With a loss scale of $S = 1{,}024$, is the scaled gradient representable?
+
+**Solution**
+
+Scaled gradient: $3 \times 10^{-9} \times 1{,}024 \approx 3.1 \times 10^{-6}$, which is above $6 \times 10^{-8}$, so **yes**. After unscaling in FP32, the original value $3 \times 10^{-9}$ is recovered and the parameter gets its update. Without scaling it would have been rounded to 0.
+
+### 6.2.3 Speed & Memory Gains
+
+What to expect:
+
+- **speed**: often **1.5–3×** faster on GPUs with Tensor Cores, more for models dominated by large matrix multiplications (transformers), less for small models or data-bound pipelines;
+- **memory**: activations and gradients take about half the space, allowing **larger batches** or models;
+- **accuracy**: usually the same as FP32 within noise.
+
+Tips for getting the full benefit:
+
+- use dimensions that are **multiples of 8** (or 64) for layer sizes, batch sizes and vocabulary sizes; Tensor Cores work best with those shapes;
+- on NVIDIA Ampere and newer GPUs, enable **TF32** for any remaining FP32 matrix multiplies: `torch.backends.cuda.matmul.allow_tf32 = True` (or `torch.set_float32_matmul_precision("high")`);
+- combine with `torch.compile` (Frontier tab, topic 3.1) for further speed-ups;
+- for inference, models are often run entirely in FP16/BF16, or **quantized** to 8-bit or 4-bit (Frontier tab, topic 3.2).
+
+| Situation | Recommendation |
+|---|---|
+| A100, H100 or newer GPU, or TPU | **BF16 autocast**, no scaler |
+| older GPU (V100, T4, RTX 20xx) | FP16 autocast **with GradScaler** |
+| CPU training | BF16 autocast can help on recent CPUs; often FP32 |
+| training diverges in FP16 | try BF16, or check for overflow-prone operations |
+
+#### Example 3: Effective batch size
+
+Your model fits a batch of 32 in FP32 on a GPU. Activations dominate memory. Roughly what batch size might fit with mixed precision, and what else should you adjust?
+
+**Solution**
+
+Activations take about half the memory, so a batch of roughly **64** may fit (somewhat less in practice, since weights, optimizer state and some FP32 buffers remain). With a bigger batch, **increase the learning rate** accordingly and keep a warm-up (Neural Networks tab, topic 5.2).
+
+> 💡 **Common mistake:** clipping gradients with FP16 without calling `scaler.unscale_(opt)` first. The gradients are still multiplied by the scale factor, so the clipping threshold is applied to the wrong values and does almost nothing.
+
+> ✅ **Check yourself:** Why does BF16 usually not need loss scaling while FP16 does?
+>
+> *Answer:* BF16 has the same exponent range as FP32, so small gradients don't underflow to zero. FP16 has a much smaller range, so tiny gradients become zero unless the loss (and therefore the gradients) is scaled up first.
+
+> **Key takeaways**
+> - Mixed precision runs matrix-heavy operations in **16-bit** and keeps sensitive parts and master weights in **FP32**.
+> - **FP16** has a small range and needs **dynamic loss scaling** (`GradScaler`); **BF16** has FP32's range and usually doesn't.
+> - Use `torch.autocast`; unscale before clipping; prefer BF16 on modern hardware.
+> - Expect about **1.5–3× speed-up** and roughly half the activation memory, with the same accuracy.

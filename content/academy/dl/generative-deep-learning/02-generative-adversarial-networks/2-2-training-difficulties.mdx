@@ -1,0 +1,130 @@
+---
+title: "2.2 Training Difficulties"
+description: "Why GANs are notoriously hard to train: mode collapse, oscillation and instability, and the tricks that help — Wasserstein loss, gradient penalties, spectral normalization and more."
+order: 2
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("The Difficulties of Training GANs"). Written in our own words.
+
+## Introduction
+
+On paper, the GAN game ends in a perfect equilibrium. In practice, GAN training is famous for being **fragile**. Runs can collapse into producing the same image over and over, oscillate without ever settling, or blow up after looking fine for hours. A lot of GAN research has been about making training **stable**.
+
+Think of two people learning to play tennis by playing only against each other. If one becomes much better too fast, the other never wins a point and can't learn. If they keep exploiting each other's latest weakness, they may circle around forever without either improving overall. GANs face exactly these problems.
+
+### 2.2.1 Mode Collapse
+
+Real data is **varied**: a dataset of digits has ten different digits, a face dataset has all ages, hairstyles and skin tones. Each distinct "type" is called a **mode** of the data distribution.
+
+**Mode collapse** happens when the generator produces only **one or a few** modes. For example, it learns that a particular "7" fools the discriminator, and outputs nearly that same "7" for every noise vector.
+
+Why does it happen? The generator is rewarded only for fooling the discriminator **now**. If one kind of output works, there's no direct pressure to produce variety. The discriminator eventually learns to reject that output, the generator jumps to another single mode, the discriminator catches up, and so on: the generator cycles between modes without ever covering all of them.
+
+Signs:
+
+- generated samples all look **alike**, even for very different noise vectors;
+- sample diversity suddenly drops during training.
+
+Remedies:
+
+- **minibatch discrimination** / **minibatch standard deviation**: give the discriminator statistics about the whole batch, so it can notice when all samples look the same (used in ProGAN/StyleGAN);
+- **unrolled GANs** and **experience replay** (show the discriminator older fakes too);
+- **Wasserstein loss** and other stabilized objectives (below);
+- **conditional** GANs (topic 2.4), where the label tells the generator which mode to produce.
+
+> 🎬 **Animation idea:** a 2-D map with eight green clusters of real data arranged in a ring. A healthy generator's red samples spread over all eight. With mode collapse, the red points all pile onto one cluster, then jump together to another, and another, round and round.
+
+#### Example 1: Detect mode collapse
+
+You generate 1,000 digits from a GAN trained on MNIST and classify them with a good digit classifier. The counts are: "1": 870, "7": 110, all others: 20 in total. Is this mode collapse?
+
+**Solution**
+
+Yes. Real MNIST has roughly 10% of each digit. The generator produces almost only "1"s and "7"s, so it has collapsed onto two modes. (A metric like the Inception Score or FID, topic 4.3, would also show poor diversity.)
+
+### 2.2.2 Instability
+
+Other common failure patterns:
+
+- **discriminator too strong**: it becomes almost perfect, $D(G(\mathbf{z})) \approx 0$ for all fakes, and the generator's gradients become uninformative ("vanishing gradients" for $G$);
+- **oscillation**: the two networks keep chasing each other; losses swing back and forth and sample quality goes up and down;
+- **sensitivity to hyperparameters**: small changes in learning rate, architecture or batch size can make the difference between success and failure;
+- **no reliable loss signal**: GAN losses don't tell you directly how good the samples are.
+
+Why is it so hard? Ordinary training **minimizes one loss**. GAN training is a **two-player game**: each player's gradient step changes the other's landscape. Gradient descent isn't guaranteed to converge for such games; it can circle around the equilibrium.
+
+### 2.2.3 Tricks (WGAN, Spectral Norm)
+
+**Wasserstein GAN (WGAN)** (Arjovsky, Chintala and Bottou, 2017) changes the objective. Instead of classifying real vs fake, the discriminator, now called a **critic**, outputs an unbounded **score**; the loss estimates the **Wasserstein distance** ("earth mover's distance": how much "probability mass" must be moved, and how far, to turn the fake distribution into the real one).
+
+- critic loss: $\mathbb{E}[C(G(\mathbf{z}))] - \mathbb{E}[C(\mathbf{x}_{\text{real}})]$ (score real high, fake low);
+- generator loss: $-\mathbb{E}[C(G(\mathbf{z}))]$.
+
+The critic must be **Lipschitz-continuous** (its output can't change too fast as its input changes) for this to estimate the distance. Ways to enforce it:
+
+- **weight clipping** (original WGAN): clip every weight to a small range like $[-0.01, 0.01]$; simple but crude;
+- **gradient penalty (WGAN-GP)**: penalize the critic when the norm of its gradient (with respect to its input) differs from 1, at random points between real and fake samples;
+- **spectral normalization** (Miyato et al., 2018): divide each weight matrix by its largest singular value, which limits how much each layer can stretch its input. Cheap and effective; also widely used in ordinary GANs.
+
+Benefits: much **more stable** training, fewer collapses, and the critic's loss correlates with sample quality, making it a useful progress signal.
+
+**Other widely used tricks:**
+
+| Trick | What it does |
+|---|---|
+| **two-time-scale update rule (TTUR)** | different learning rates for $D$ and $G$ (often a larger one for $D$) |
+| **label smoothing** for real labels (0.9 instead of 1) | stops $D$ from becoming over-confident |
+| **instance noise** | add small noise to $D$'s inputs early in training |
+| **$R_1$ regularization** | penalize $D$'s gradient on real data (used in StyleGAN) |
+| **EMA of generator weights** | evaluate an exponential moving average of $G$ for smoother results |
+| **architecture choices** | batch/spectral norm, Leaky ReLU in $D$, no pooling (strided convs), as in DCGAN |
+| **adaptive data augmentation (ADA)** | augment both real and fake images seen by $D$, to train with limited data |
+
+```python
+import torch
+from torch import nn
+from torch.nn.utils import spectral_norm
+
+critic = nn.Sequential(
+    spectral_norm(nn.Linear(784, 256)), nn.LeakyReLU(0.2),
+    spectral_norm(nn.Linear(256, 1)),                         # unbounded score, no sigmoid
+)
+
+def gradient_penalty(critic, real, fake):
+    alpha = torch.rand(real.shape[0], 1)
+    mixed = (alpha * real + (1 - alpha) * fake).requires_grad_(True)   # points between real and fake
+    grad = torch.autograd.grad(critic(mixed).sum(), mixed, create_graph=True)[0]
+    return ((grad.norm(dim=1) - 1) ** 2).mean()
+
+real, fake = torch.randn(64, 784), torch.randn(64, 784)
+critic_loss = critic(fake).mean() - critic(real).mean() + 10 * gradient_penalty(critic, real, fake)
+print(round(critic_loss.item(), 3))
+```
+
+#### Example 2: Wasserstein intuition
+
+Distribution A is a pile of sand all at position 0; B is the same amount of sand at position 5. Distribution C is the same amount at position 1. What's the earth mover's distance from A to B and from A to C? Why does this help training compared with a classifier-based loss?
+
+**Solution**
+
+Moving all the sand from 0 to 5 costs **5** (amount × distance); from 0 to 1 costs **1**. The distance shrinks smoothly as a fake distribution moves closer to the real one, even when they don't overlap at all. A classifier can separate non-overlapping distributions **perfectly** whether they're 1 or 5 apart, so its loss gives the generator no sense of "getting closer". The Wasserstein distance does.
+
+#### Example 3: Diagnose the run
+
+After 2,000 steps, a GAN's discriminator loss is 0.001 and its accuracy on fakes is 100%; generated images are noise. What's happening, and what would you try?
+
+**Solution**
+
+The **discriminator is too strong**: it spots every fake easily, so the generator's gradients carry little useful information. Try: a lower learning rate (or fewer updates) for $D$, label smoothing, instance noise or augmentation, **spectral normalization** or a **WGAN-GP** objective, and check that the generator architecture has enough capacity.
+
+> 💡 **Common mistake:** judging GAN progress by the loss curves alone. A falling generator loss doesn't necessarily mean better images. Save a **fixed set of noise vectors** and generate samples from them at regular intervals, and track a sample-quality metric such as FID (topic 4.3).
+
+> ✅ **Check yourself:** What is mode collapse, and why doesn't the standard GAN objective prevent it?
+>
+> *Answer:* The generator produces only one or a few kinds of output instead of the full variety of the data. The generator is rewarded only for fooling the discriminator on each sample, so if one kind of output works there's no direct reward for diversity, and the discriminator judges samples individually.
+
+> **Key takeaways**
+> - **Mode collapse**: the generator covers only a few modes; counter it with minibatch statistics, better objectives and conditioning.
+> - **Instability**: GAN training is a two-player game, so it can oscillate, and a too-strong discriminator starves the generator of gradients.
+> - **WGAN** uses a critic and the Wasserstein distance, which needs a Lipschitz constraint: **gradient penalty** or **spectral normalization**.
+> - Other tricks: TTUR, label smoothing, instance noise, $R_1$, EMA generator, adaptive augmentation; monitor fixed-noise samples and FID.

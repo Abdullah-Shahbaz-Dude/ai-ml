@@ -1,0 +1,155 @@
+---
+title: "3.3 Text Classification & Sentiment Analysis"
+description: "Building a text classifier end to end: an embedding + RNN sentiment model, handling sentences of different lengths with padding and masking, and starting from pretrained embeddings."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Sentiment Analysis", "Masking", "Reusing Pretrained Embeddings and Language Models"). Written in our own words.
+
+## Introduction
+
+**Text classification** assigns a label to a piece of text: is this email spam? Is this review positive or negative? Which department should handle this support ticket? Which topic is this news article about? **Sentiment analysis** (positive vs negative, or a 1–5 star rating) is the classic example and a great way to see all the pieces of an NLP model work together.
+
+The pipeline is: **text → tokens → IDs → embeddings → sequence model → one vector → classifier**. Think of a film critic: they read the review word by word (the sequence model), keep a running impression in their head (the hidden state), and at the end give a thumbs up or down (the classifier).
+
+### 3.3.1 Embedding + RNN Classifier
+
+A complete model:
+
+1. an **embedding layer** turns each token ID into a vector (topic 3.2);
+2. a **GRU or LSTM** (Chapter 02) reads the sequence of vectors;
+3. its **final hidden state** (or the average of all hidden states) summarizes the text;
+4. a **linear layer** maps that summary to class scores.
+
+```python
+import torch
+from torch import nn
+
+class SentimentRNN(nn.Module):
+    def __init__(self, vocab_size, emb_dim=128, hidden=128, n_classes=2, pad_id=0):
+        super().__init__()
+        self.emb = nn.Embedding(vocab_size, emb_dim, padding_idx=pad_id)
+        self.gru = nn.GRU(emb_dim, hidden, batch_first=True, bidirectional=True)
+        self.drop = nn.Dropout(0.3)
+        self.head = nn.Linear(2 * hidden, n_classes)
+
+    def forward(self, ids, lengths):
+        x = self.emb(ids)                                                     # (batch, time, emb_dim)
+        packed = nn.utils.rnn.pack_padded_sequence(x, lengths.cpu(), batch_first=True, enforce_sorted=False)
+        _, h_n = self.gru(packed)                                             # padding is skipped
+        h = torch.cat([h_n[-2], h_n[-1]], dim=1)                              # forward + backward final states
+        return self.head(self.drop(h))
+
+model = SentimentRNN(vocab_size=20_000)
+ids = torch.tensor([[5, 87, 912, 4, 0, 0], [33, 2, 0, 0, 0, 0]])           # two padded reviews
+lengths = torch.tensor([4, 2])
+print(model(ids, lengths).shape)                                              # torch.Size([2, 2])
+```
+
+Training is the usual loop (Neural Networks tab, topic 4.3) with cross-entropy loss. On a dataset like **IMDb** (50,000 movie reviews labelled positive or negative), a model like this reaches roughly 85–90% accuracy; a fine-tuned transformer reaches about 93–95% (Chapter 05).
+
+For **multi-label** classification (a ticket can be about "billing" **and** "login"), use one sigmoid output per label with `BCEWithLogitsLoss` (Neural Networks tab, topic 3.2).
+
+**Simple baselines are worth trying first.** A bag-of-words or TF-IDF representation with logistic regression often gets surprisingly close on short texts, trains in seconds, and is easy to explain.
+
+#### Example 1: Follow the shapes
+
+A batch of 32 reviews, each padded to 200 tokens, goes through `nn.Embedding(20000, 128)` and a **bidirectional** `nn.GRU(128, 64, batch_first=True)`. What are the shapes of the embeddings, of the GRU's output sequence, and of the concatenated final states fed to the head?
+
+**Solution**
+
+- Embeddings: **(32, 200, 128)**.
+- GRU output sequence: (32, 200, 2 × 64) = **(32, 200, 128)** (forward and backward outputs are concatenated at each step).
+- Final states: `h_n` is (2, 32, 64); concatenating the last forward and backward states gives **(32, 128)**.
+
+### 3.3.2 Masking & Padding
+
+Texts have different lengths, but a batch must be a rectangular tensor. So shorter sequences are **padded** with a special **padding token** (ID 0 here) up to the length of the longest sequence in the batch.
+
+Padding creates a problem: the model shouldn't read those fake tokens. A review "Great film!" padded with 50 padding tokens would otherwise end with 50 steps of "nothing", which can wash out the hidden state.
+
+Ways to handle it:
+
+- **`padding_idx`** in `nn.Embedding`: the padding token's vector stays at zero and gets no gradient;
+- **packed sequences** (`pack_padded_sequence`, used above): the RNN processes each sequence only up to its true length, and the final hidden state is the one at the **last real token**;
+- **masks**: a tensor of 1s for real tokens and 0s for padding, used to ignore padding when averaging outputs (**masked mean pooling**) or when computing attention (topic 4.2);
+- **bucketing**: group sequences of similar length into the same batch to reduce wasted padding.
+
+```python
+def masked_mean(outputs, mask):
+    mask = mask.unsqueeze(-1).float()                       # (batch, time, 1)
+    return (outputs * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1)
+
+outputs = torch.randn(2, 6, 128)                            # e.g. GRU outputs at every step
+mask = (ids != 0)                                           # True for real tokens
+print(masked_mean(outputs, mask).shape)                     # torch.Size([2, 128])
+```
+
+Padding side matters too: some models expect **right** padding (pad at the end), and decoder-only language models are often given **left** padding for generation. Pretrained tokenizers set this for you.
+
+> 🎬 **Animation idea:** three sentences of different lengths stack into a rectangle; grey "PAD" blocks fill the gaps. A mask row appears under each (green for real tokens, grey for padding). The RNN's arrow stops at the last green block for each sentence instead of running through the grey ones.
+
+#### Example 2: Masked average
+
+A sequence has 3 real tokens and 2 padding tokens. The (1-D) outputs at the 5 steps are 0.6, 0.9, 0.3, 0.0, 0.0. What's the plain average and the masked average?
+
+**Solution**
+
+- Plain: $(0.6 + 0.9 + 0.3 + 0 + 0)/5 = 1.8/5 = $ **0.36**.
+- Masked: $(0.6 + 0.9 + 0.3)/3 = $ **0.6**.
+
+Without the mask, padding dilutes the summary, and the amount depends on how much padding the batch needed, which has nothing to do with the text.
+
+### 3.3.3 Pretrained Embeddings
+
+Training embeddings from scratch on a small labelled dataset wastes information: the model has to learn what words mean from just a few thousand reviews. Instead, you can **start from pretrained knowledge**:
+
+**Option 1: pretrained static embeddings.** Load GloVe, Word2Vec or FastText vectors (topic 3.2) into the embedding layer:
+
+```python
+vocab = {"<pad>": 0, "<unk>": 1, "good": 2, "bad": 3, "film": 4}
+glove_like = {"good": [0.1] * 128, "bad": [-0.1] * 128, "film": [0.05] * 128}   # stand-in for real vectors
+
+weights = torch.randn(len(vocab), 128) * 0.1
+weights[0] = 0                                                            # padding vector
+for word, i in vocab.items():
+    if word in glove_like:
+        weights[i] = torch.tensor(glove_like[word])
+emb = nn.Embedding.from_pretrained(weights, freeze=False, padding_idx=0)  # freeze=True keeps them fixed
+print(emb.weight.shape)
+```
+
+Freeze them at first if you have very little data; allow fine-tuning (`freeze=False`) when you have more.
+
+**Option 2: a pretrained language model** (the modern default). Instead of only pretrained word vectors, reuse an entire pretrained network that already understands context, such as **BERT** or **DistilBERT**, and fine-tune it on your labels (Chapter 05, topic 5.2). This is the idea behind **ULMFiT** (2018) and **BERT** (2018), which raised accuracy on almost every text classification benchmark.
+
+**Option 3: sentence embeddings + simple classifier.** Encode each text with a pretrained sentence-embedding model and train logistic regression on top. Fast, cheap, and strong with few labels.
+
+**Option 4: zero-shot or few-shot with a large language model**, by describing the classes in a prompt (covered in the Generative AI & LLMs track). Good when you have almost no labels.
+
+| Labelled examples | Good starting point |
+|---|---|
+| none to ~50 | zero-/few-shot LLM, or sentence embeddings + nearest neighbours |
+| hundreds | sentence embeddings + logistic regression; small fine-tuned model |
+| thousands+ | fine-tune a pretrained transformer (DistilBERT, RoBERTa, DeBERTa) |
+| millions, special domain | continue pretraining on your domain text, then fine-tune |
+
+#### Example 3: Choose an approach
+
+A small company has 600 labelled customer emails in 4 categories and wants an accurate classifier that runs cheaply on a CPU. What would you try first?
+
+**Solution**
+
+Start with **sentence embeddings + logistic regression**: it uses pretrained knowledge, needs little data, and is cheap to run. Then try **fine-tuning a small transformer** (like DistilBERT) and compare on a held-out set. An embedding + GRU trained from scratch would likely underperform with only 600 examples.
+
+> 💡 **Common mistake:** padding all sequences to the length of the **longest text in the whole dataset** (say 5,000 tokens) when most texts are short. This wastes huge amounts of computation. Pad dynamically to the longest sequence **in each batch**, and truncate very long texts to a sensible maximum.
+
+> ✅ **Check yourself:** Why does a text classifier need masking or packed sequences?
+>
+> *Answer:* Batches are padded to a common length, and the padding tokens carry no meaning. Without masking or packing, the model would read the padding as if it were text, which can distort the hidden state and make results depend on how much padding happened to be added.
+
+> **Key takeaways**
+> - Pipeline: tokens → `nn.Embedding` → GRU/LSTM (often bidirectional) → final state or pooled outputs → linear head; try a TF-IDF + logistic regression baseline too.
+> - **Pad** batches and make the model ignore padding with `padding_idx`, **packed sequences** or **masks** (masked mean pooling).
+> - Start from **pretrained** embeddings or, better, fine-tune a **pretrained transformer**; sentence embeddings + a simple classifier work well with few labels.
+> - Pad per batch, not to the dataset maximum.

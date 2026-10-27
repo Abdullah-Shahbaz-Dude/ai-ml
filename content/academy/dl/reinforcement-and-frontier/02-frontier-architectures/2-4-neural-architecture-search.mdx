@@ -1,0 +1,122 @@
+---
+title: "2.4 Neural Architecture Search"
+description: "Letting algorithms design networks: defining a search space of possible architectures, search strategies from reinforcement learning to evolution, and efficient methods like weight sharing and DARTS."
+order: 4
+---
+
+> **Book reference:** Beyond the book (Géron mentions AutoML and architecture search briefly in Ch. 10 and 14). Written in our own words. See also ML track → AutoML.
+
+## Introduction
+
+Every architecture in this course, from ResNet to the transformer, was designed by people: trying ideas, running experiments, keeping what worked. **Neural architecture search (NAS)** automates part of this: an algorithm explores many possible architectures and finds ones that perform well, sometimes better than human designs.
+
+Several well-known models were found or refined this way: **NASNet**, **AmoebaNet**, **EfficientNet's** baseline (B0) and **MobileNetV3** (Computer Vision tab, topic 2.4).
+
+Think of designing a new recipe. A chef can taste and adjust by intuition. Alternatively, a kitchen robot could systematically try thousands of ingredient combinations and cooking times, keeping the best-rated dishes. NAS is the robot. The challenges are the same: what combinations are allowed (the search space), how to choose what to try next (the search strategy), and how to rate each dish quickly (performance estimation).
+
+### 2.4.1 Search Spaces
+
+A **search space** defines which architectures are possible. Choices include:
+
+- **operations**: which layer types can be used (3 × 3 convolution, 5 × 5 depthwise convolution, max pooling, skip connection, attention…);
+- **connections**: which earlier layers each layer takes input from;
+- **sizes**: number of layers, channels, expansion ratios, kernel sizes;
+- for hardware-aware search: anything that affects **latency** on the target device.
+
+Two common styles:
+
+- **macro search**: search over the whole network's structure directly (very large space);
+- **cell-based search**: search for a small repeatable **cell** (a little graph of operations), then build the network by **stacking** copies of it, similar to how ResNet repeats blocks. This makes the space much smaller and the found cell transfers to bigger networks and other datasets.
+
+A good search space is a balance: too narrow and nothing new can be found; too broad and the search becomes hopelessly expensive. In practice, much of NAS's success comes from a **well-designed search space** built on human knowledge (e.g. MobileNet-style inverted residual blocks).
+
+#### Example 1: Size of a search space
+
+A cell has 5 layers. Each layer chooses one of 6 operations and takes its input from one of the previous layers (the first layer must take the cell input; layer $k$ can choose among $k$ earlier sources: the cell input or any previous layer). How many different cells are possible?
+
+**Solution**
+
+Operations: $6^5 = 7{,}776$ combinations. Inputs: layer 1 has 1 choice, layer 2 has 2, …, layer 5 has 5: $1 \times 2 \times 3 \times 4 \times 5 = 120$.
+
+Total: $7{,}776 \times 120 = $ **933,120** cells, far too many to train each one fully.
+
+### 2.4.2 Search Strategies and Efficient NAS
+
+How do we explore the space?
+
+**Reinforcement learning** (Zoph and Le, 2016): a **controller** RNN generates architecture descriptions token by token (like writing a sentence: "layer 1: 3 × 3 conv, input 0; layer 2: …"). Each generated architecture is trained and evaluated, and its validation accuracy is the **reward** used to update the controller with policy gradients (topic 1.2). It found strong architectures, but the original work used hundreds of GPUs for weeks (on the order of tens of thousands of GPU-days for NASNet).
+
+**Evolutionary search** (e.g. AmoebaNet): keep a **population** of architectures; repeatedly pick good ones, **mutate** them (change an operation or a connection), train the children, and replace the worst or oldest members. Simple and competitive, but also expensive.
+
+**Bayesian optimization** and **random search** (Neural Networks tab, topic 5.3) also work; random search within a good space is a surprisingly strong baseline.
+
+The real bottleneck is **evaluating** each candidate, which means training it. **Efficient NAS** methods drastically cut that cost:
+
+- **proxy tasks**: train on a smaller dataset (e.g. CIFAR-10 instead of ImageNet), for fewer epochs, or with smaller models, then transfer the best cell;
+- **weight sharing / one-shot NAS** (ENAS, 2018): train **one big "supernet"** that contains every architecture in the space as a sub-network, sharing weights. Evaluating a candidate then means just picking its sub-network and measuring it, with no separate training. This reduced search cost by about 1,000×;
+- **differentiable architecture search (DARTS)** (Liu, Simonyan and Yang, 2018): make the choice **continuous**. Each connection computes a **weighted mix** of all candidate operations, with weights from a softmax over learnable **architecture parameters** $\alpha$. Train the network weights and the $\alpha$'s together by gradient descent (on training and validation data alternately), then keep the operation with the largest $\alpha$ on each connection. Search takes a few GPU-days or less;
+- **hardware-aware NAS** (e.g. MnasNet, ProxylessNAS, Once-for-All): include measured **latency** on the target phone or chip in the objective, e.g. maximize accuracy × (latency/target)$^{w}$, so the result is fast where it will actually run;
+- **zero-cost proxies**: score untrained networks with cheap statistics computed at initialization, to filter candidates before any training.
+
+```python
+import torch
+from torch import nn
+
+class MixedOp(nn.Module):
+    """DARTS-style edge: a softmax-weighted mix of candidate operations."""
+    def __init__(self, ch):
+        super().__init__()
+        self.ops = nn.ModuleList([
+            nn.Conv2d(ch, ch, 3, padding=1),
+            nn.Conv2d(ch, ch, 5, padding=2),
+            nn.MaxPool2d(3, stride=1, padding=1),
+            nn.Identity(),                                          # skip connection
+        ])
+        self.alpha = nn.Parameter(torch.zeros(len(self.ops)))     # architecture parameters
+
+    def forward(self, x):
+        w = self.alpha.softmax(dim=0)
+        return sum(wi * op(x) for wi, op in zip(w, self.ops))
+
+edge = MixedOp(16)
+print(edge(torch.randn(2, 16, 8, 8)).shape)
+print("chosen op after search:", int(edge.alpha.argmax()))       # keep the strongest operation
+```
+
+> 🎬 **Animation idea:** a cell drawn as a small graph whose edges are each a bundle of four coloured lines (conv 3×3, conv 5×5, pool, skip). During search, each bundle's lines thicken or fade according to α; at the end, only the thickest line on each edge remains, revealing the discovered cell.
+
+**Limitations and practical advice.** NAS results can be hard to reproduce and are sensitive to the search space and training details; some studies found that carefully tuned random search, or well-tuned human-designed models, perform about as well. DARTS can collapse towards **skip connections** (they make training easy but give weak final models), which later variants address. For most practitioners, the practical lessons are:
+
+- you'll mostly **use** NAS-found architectures (EfficientNet, MobileNetV3) rather than run NAS yourself;
+- **hyperparameter search** (learning rate, width, depth) often gives more value for the compute;
+- if you deploy to specific hardware, **hardware-aware** search or picking from a family like Once-for-All can find good accuracy–latency trade-offs.
+
+#### Example 2: DARTS weights
+
+On one edge, the architecture parameters are $\alpha = (2.0, 0.0, -1.0, 1.0)$ for (3 × 3 conv, 5 × 5 conv, pool, skip). What are the mixing weights, and which operation is kept? ($e^2 \approx 7.39$, $e^1 \approx 2.72$, $e^{-1} \approx 0.37$.)
+
+**Solution**
+
+Exponentials: 7.39, 1, 0.37, 2.72; sum ≈ 11.48. Weights ≈ **(0.64, 0.09, 0.03, 0.24)**.
+
+The **3 × 3 convolution** has the largest weight and is kept.
+
+#### Example 3: Hardware-aware objective
+
+Two candidate models for a phone: A has 76% accuracy and 120 ms latency; B has 74.5% accuracy and 60 ms latency. The target is 80 ms or less. Which would hardware-aware NAS prefer, and why?
+
+**Solution**
+
+**B**: A misses the latency target by 50%, which makes it unusable or heavily penalized in the objective, while B meets the target with only 1.5 points less accuracy. Hardware-aware search builds exactly this trade-off into its score.
+
+> 💡 **Common mistake:** comparing a NAS-found architecture trained with a strong modern recipe (long training, heavy augmentation) against a human-designed baseline trained with an old, weak recipe, and crediting the whole gain to NAS. Compare architectures under the **same** training setup.
+
+> ✅ **Check yourself:** What makes weight-sharing (one-shot) NAS so much cheaper than training every candidate?
+>
+> *Answer:* All candidate architectures are sub-networks of one supernet that's trained once. Evaluating a candidate only requires selecting its sub-network and measuring its validation performance with the shared weights, instead of training it from scratch.
+
+> **Key takeaways**
+> - **NAS** automates architecture design with three parts: a **search space**, a **search strategy**, and **performance estimation**.
+> - Search spaces are often **cell-based**; good spaces rely heavily on human design knowledge.
+> - Strategies: reinforcement learning, evolution, Bayesian optimization, random search; efficiency from proxies, **weight sharing**, **DARTS** and zero-cost proxies.
+> - **Hardware-aware NAS** optimizes accuracy and real-device latency together; in practice you'll mostly reuse NAS-found architectures.

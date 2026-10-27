@@ -1,0 +1,133 @@
+---
+title: "6.1 Efficient Data Pipelines"
+description: "Keeping the GPU busy: loading and preprocessing data at scale, prefetching with parallel workers, and handling datasets too big for one machine's memory or disk."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 13 ("Loading and Preprocessing Data") — shown here with PyTorch tools. Written in our own words. The basics of `Dataset`, `DataLoader` and transforms are in the Neural Networks tab, topic 4.4; this topic is about making them fast enough for large-scale training.
+
+## Introduction
+
+A modern GPU can process thousands of images per second. But before an image reaches the GPU, something has to **read it from disk**, **decode** the JPEG, **resize** and **augment** it, and **copy** it to GPU memory. If that work is slower than the GPU, the GPU sits idle, waiting. You've paid for a race car and you're stuck behind a tractor.
+
+An efficient **data pipeline** makes sure the next batch is always **ready before the GPU needs it**. Think of a restaurant kitchen: the chef (GPU) is fastest when prep cooks (data workers) have already washed, chopped and laid out the ingredients for the next dish while the current one is cooking.
+
+### 6.1.1 Loading & Preprocessing at Scale
+
+First, find out whether data loading is actually the bottleneck:
+
+- watch **GPU utilization** (e.g. with `nvidia-smi`): if it's often well below 90% during training, the GPU is waiting;
+- **time** one epoch with the real data, then with random tensors already on the GPU. If the random-data run is much faster, the pipeline is the bottleneck;
+- use the **PyTorch profiler** to see exactly where time goes.
+
+Ways to make preprocessing cheaper:
+
+| Idea | Example |
+|---|---|
+| **do expensive work once, offline** | resize all images to 256 px once instead of decoding 4,000 px photos every epoch |
+| **cache** results that don't change | tokenize the text corpus once and save token IDs |
+| **use efficient formats** | store many small files as a few big shards (WebDataset tar files, Parquet, Arrow, HDF5) |
+| **use faster decoders** | Pillow-SIMD, `torchvision.io.decode_jpeg` on GPU, NVIDIA DALI |
+| **move augmentation to the GPU** | batch-level GPU augmentation (e.g. `torchvision.transforms.v2` on tensors, Kornia) |
+
+**Many small files** are a classic problem: opening millions of individual JPEGs is slow, especially on network storage. Packing them into large **shards** (each holding thousands of examples) and reading them sequentially is much faster.
+
+#### Example 1: Is the GPU waiting?
+
+An epoch takes 600 seconds with real data. With random tensors already on the GPU, it takes 150 seconds. What fraction of the time is the GPU doing useful work, and what should you do?
+
+**Solution**
+
+The model itself only needs 150 s; the remaining 450 s are spent waiting for data. Useful fraction: $150/600 = 25\%$. The **data pipeline is the bottleneck**: add DataLoader workers, pre-resize the images, use shards and faster decoding, before considering a bigger GPU.
+
+### 6.1.2 Prefetching & Workers
+
+PyTorch's `DataLoader` (Neural Networks tab, topic 4.4) has several settings that matter for speed:
+
+```python
+import torch
+from torch.utils.data import DataLoader, TensorDataset
+
+ds = TensorDataset(torch.randn(10_000, 3, 64, 64), torch.randint(0, 10, (10_000,)))
+loader = DataLoader(
+    ds,
+    batch_size=256,
+    shuffle=True,
+    num_workers=8,             # parallel processes preparing batches
+    pin_memory=True,           # page-locked CPU memory: faster copies to the GPU
+    prefetch_factor=4,         # batches each worker prepares ahead of time
+    persistent_workers=True,   # keep workers alive between epochs
+)
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+for X, y in loader:
+    X, y = X.to(device, non_blocking=True), y.to(device, non_blocking=True)   # overlaps copying with compute
+    break
+print(X.shape, X.device)
+```
+
+- **`num_workers`**: each worker is a separate process that loads and preprocesses batches in the background. A good start is the number of CPU cores (or cores per GPU); increase until GPU utilization stops improving.
+- **prefetching**: with `prefetch_factor=4` and 8 workers, up to 32 batches can be prepared in advance, smoothing out slow batches.
+- **`pin_memory=True` with `non_blocking=True`**: lets the CPU-to-GPU copy run **at the same time** as the GPU computes on the previous batch.
+- **`persistent_workers=True`**: avoids restarting worker processes at every epoch (helpful when startup is slow).
+
+Watch out for memory: each worker holds its own copy of the dataset object, so a dataset that loads everything into a Python list in `__init__` can multiply RAM usage.
+
+> 🎬 **Animation idea:** a timeline with two lanes, "CPU workers" and "GPU". Without prefetching, the GPU lane has long gaps while the CPU prepares each batch. With 4 workers and prefetching, coloured batch blocks stack up in a queue and the GPU lane becomes one continuous bar.
+
+#### Example 2: How many workers?
+
+Preparing one batch takes a single worker 0.4 s. The GPU processes a batch in 0.1 s. Roughly how many workers are needed to keep up?
+
+**Solution**
+
+Each worker produces 1 batch every 0.4 s, i.e. 2.5 batches per second. The GPU needs 10 batches per second. So you need at least $10 / 2.5 = 4$ workers, and a few more (e.g. **5–6**) to absorb slow batches.
+
+### 6.1.3 Large Datasets
+
+When the dataset is bigger than RAM, or even bigger than one machine's disk:
+
+- **lazy loading**: `__getitem__` reads one example from disk only when it's needed (map-style Dataset);
+- **memory-mapped files** (`numpy.memmap`, Arrow): the operating system loads only the parts you touch, which is perfect for big arrays of token IDs;
+- **streaming / iterable datasets** (`torch.utils.data.IterableDataset`): read data sequentially from shards, possibly over the network (e.g. from cloud storage). Shuffle by shuffling the **order of shards** plus a **shuffle buffer** of a few thousand examples, since you can't jump randomly into a stream;
+- **Hugging Face `datasets`** supports both memory-mapped and streaming modes (`load_dataset(..., streaming=True)`);
+- with **multiple GPUs or machines**, each process must read a **different** part of the data: use `DistributedSampler` (topic 6.3) or split shards between workers.
+
+```python
+from torch.utils.data import IterableDataset, get_worker_info
+
+class ShardStream(IterableDataset):
+    def __init__(self, shard_ids):
+        self.shard_ids = shard_ids
+
+    def __iter__(self):
+        info = get_worker_info()
+        shards = self.shard_ids if info is None else self.shard_ids[info.id::info.num_workers]   # split shards across workers
+        for shard in shards:
+            for i in range(3):                                  # stand-in for reading examples from a file
+                yield shard, i
+
+print(list(DataLoader(ShardStream(list(range(4))), batch_size=None, num_workers=0))[:5])
+```
+
+Without that split between workers, each worker would read **every** shard and you'd get duplicated examples.
+
+#### Example 3: Shuffle buffer
+
+A streaming dataset has 1,000 shards of 10,000 examples each, stored in order of collection date. Why isn't a shuffle buffer of 1,000 examples alone enough, and what fixes it?
+
+**Solution**
+
+A buffer of 1,000 only mixes examples within a small window of the stream, so each batch would still come from one shard, i.e. one narrow date range. **Shuffle the order of shards** each epoch (and ideally interleave several shards at once), then use the buffer for local mixing.
+
+> 💡 **Common mistake:** buying a bigger GPU when training is slow, while GPU utilization sits at 30%. Profile first: the data pipeline is often the real bottleneck.
+
+> ✅ **Check yourself:** What do `pin_memory=True` and `non_blocking=True` achieve together?
+>
+> *Answer:* They allow the copy of the next batch from CPU to GPU to happen asynchronously, at the same time as the GPU is computing on the current batch, instead of making the GPU wait for the copy.
+
+> **Key takeaways**
+> - Check whether the GPU is **waiting for data** (utilization, timing with random tensors, the profiler).
+> - Do expensive preprocessing **once**, cache it, store data in large **shards**, and use fast decoding or GPU augmentation.
+> - Use `num_workers`, prefetching, `pin_memory` and `non_blocking` copies to keep batches ready.
+> - For huge data, use **lazy loading**, **memory mapping** or **streaming** (shuffle shards + buffer), and split data across workers and GPUs.

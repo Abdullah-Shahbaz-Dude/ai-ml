@@ -1,0 +1,144 @@
+---
+title: "1.5 Actor-Critic & PPO"
+description: "Combining policy gradients with learned values: actor-critic methods and advantages, Proximal Policy Optimization with its clipped objective, and an overview of reinforcement learning from human feedback."
+order: 5
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 18 ("Overview of Some Popular RL Algorithms": actor-critic, A3C/A2C, SAC, PPO). RLHF overview beyond the book. Written in our own words.
+
+## Introduction
+
+So far we've seen two families of RL methods:
+
+- **policy gradients** (topic 1.2): learn the policy directly. They handle continuous actions and stochastic policies naturally, but are **noisy** and **slow** to learn;
+- **value-based** methods (topic 1.4): learn Q-values and act greedily. They're more sample-efficient, but awkward for continuous actions.
+
+**Actor-critic** methods combine them. An **actor** (the policy) decides what to do; a **critic** (a value function) judges how good things are, and its judgement reduces the noise in the actor's updates. **PPO**, a carefully stabilized actor-critic method, is one of the most widely used RL algorithms today, including in the fine-tuning of large language models with human feedback.
+
+Think of an actor rehearsing with a director. The actor tries a scene; the director doesn't wait for the audience's reaction on opening night (the final return), but says right away "that line was better than usual" or "worse than usual". The actor improves much faster with this immediate, informed feedback.
+
+### 1.5.1 Actor-Critic Methods
+
+In REINFORCE, each action is scored by the **return** that followed it, which is very noisy. Actor-critic methods score it with an **advantage**: how much **better than expected** the action turned out to be.
+
+- the **critic** learns a state-value function $V_\phi(s)$ (a neural network), trained like TD learning (topic 1.4) to predict returns;
+- the **advantage** of action $a_t$ is estimated as
+$$
+A_t = r_{t+1} + \gamma\,V_\phi(s_{t+1}) - V_\phi(s_t)
+$$
+  (the TD error: what actually happened, one step plus the critic's estimate, compared with what the critic expected);
+- the **actor** (policy network $\pi_\theta$) is updated like REINFORCE, but with $A_t$ in place of the return:
+$$
+L_{\text{actor}} = -\log\pi_\theta(a_t \mid s_t)\,A_t
+$$
+
+If $A_t > 0$, the action was better than the critic expected, so make it more likely; if $A_t < 0$, less likely. Subtracting $V(s_t)$ acts as a **baseline** that removes much of the variance.
+
+Popular actor-critic algorithms:
+
+- **A2C / A3C** (advantage actor-critic; the asynchronous version runs many environment copies in parallel);
+- **GAE** (generalized advantage estimation): blends one-step and multi-step advantages with a parameter $\lambda$ for a good bias–variance balance;
+- **DDPG**, **TD3** and **SAC** (soft actor-critic): **off-policy** actor-critic methods for **continuous** actions, popular in robotics. SAC also maximizes the policy's **entropy** (randomness), encouraging exploration and robustness.
+
+#### Example 1: Compute an advantage
+
+The critic estimates $V(s_t) = 4.0$ and $V(s_{t+1}) = 6.0$. The agent received $r_{t+1} = 1$, and $\gamma = 0.9$. What's the advantage, and will the action become more or less likely?
+
+**Solution**
+
+$A_t = 1 + 0.9 \times 6.0 - 4.0 = 1 + 5.4 - 4.0 = $ **2.4**. Positive: the action turned out better than expected, so the actor makes it **more likely**.
+
+### 1.5.2 PPO
+
+Policy gradient updates are fragile: one too-large step can change the policy drastically and destroy performance, and because the policy then collects bad data, it may never recover.
+
+**Proximal Policy Optimization (PPO)** (Schulman et al., OpenAI, 2017) limits how much the policy can change in each update. For each action in the collected batch, compute the **probability ratio** between the new and old policy:
+
+$$
+\rho_t(\theta) = \frac{\pi_\theta(a_t \mid s_t)}{\pi_{\theta_{\text{old}}}(a_t \mid s_t)}
+$$
+
+and optimize the **clipped objective**:
+
+$$
+L^{\text{CLIP}} = \mathbb{E}_t\Big[\min\big(\rho_t A_t,\ \text{clip}(\rho_t,\,1-\epsilon,\,1+\epsilon)\,A_t\big)\Big]
+$$
+
+with $\epsilon$ typically **0.2**.
+
+In words: increase the probability of good actions (positive advantage) and decrease that of bad ones, but once the new policy has changed an action's probability by more than about ±20%, **stop giving extra reward** for pushing further. This keeps each update "proximal" (close) to the old policy, so training is **stable**, while allowing **several epochs** of mini-batch updates on each batch of experience (much more sample-efficient than REINFORCE).
+
+A full PPO loss usually combines three terms:
+
+- the clipped policy objective (maximized);
+- a **value loss** for the critic (squared error between $V_\phi(s_t)$ and the observed returns);
+- an **entropy bonus** that keeps the policy from becoming deterministic too early.
+
+PPO is popular because it's **robust** across many problems with little tuning, works with discrete and continuous actions, and parallelizes well. Libraries like **Stable-Baselines3** and **CleanRL** provide well-tested implementations.
+
+```python
+import torch
+
+def ppo_policy_loss(new_logp, old_logp, advantages, clip_eps=0.2):
+    ratio = torch.exp(new_logp - old_logp)                         # pi_new / pi_old
+    unclipped = ratio * advantages
+    clipped = torch.clamp(ratio, 1 - clip_eps, 1 + clip_eps) * advantages
+    return -torch.min(unclipped, clipped).mean()                    # minus sign: optimizers minimize
+
+old_logp = torch.log(torch.tensor([0.5, 0.5, 0.2]))
+new_logp = torch.log(torch.tensor([0.7, 0.55, 0.1]))
+adv = torch.tensor([1.0, 1.0, -1.0])
+print(round(ppo_policy_loss(new_logp, old_logp, adv).item(), 3))
+
+from stable_baselines3 import PPO                                    # pip install stable-baselines3
+model = PPO("MlpPolicy", "CartPole-v1", verbose=0)
+model.learn(total_timesteps=50_000)                                  # usually solves CartPole
+```
+
+> 🎬 **Animation idea:** a plot of the PPO objective against the probability ratio ρ for a positive advantage: a rising line that flattens into a plateau at ρ = 1.2. For a negative advantage, the line flattens at ρ = 0.8. A ball representing the policy update rolls up the slope and stops at the plateau instead of flying off.
+
+#### Example 2: Apply the clip
+
+An action has advantage $A = +2$. After some updates, its probability ratio is $\rho = 1.5$. With $\epsilon = 0.2$, what's the clipped objective for this action? What if $\rho = 1.1$?
+
+**Solution**
+
+- $\rho = 1.5$: unclipped $1.5 \times 2 = 3.0$; clipped $\text{clip}(1.5, 0.8, 1.2) \times 2 = 1.2 \times 2 = 2.4$. The minimum is **2.4**: no extra credit for going beyond 1.2, so there's no gradient pushing the ratio further.
+- $\rho = 1.1$: both give $1.1 \times 2 = $ **2.2**: within the trust region, the normal objective applies.
+
+### 1.5.3 RL from Human Feedback (overview)
+
+Many tasks don't come with a clear reward function: "write a helpful, honest, harmless answer" can't be scored by a simple formula. **Reinforcement learning from human feedback (RLHF)** learns the reward from human **preferences**. It's a key step in turning a pretrained language model into a helpful assistant. The classic pipeline:
+
+1. **supervised fine-tuning (SFT)**: fine-tune the pretrained model on examples of good responses written by people;
+2. **reward model**: collect **comparisons**: show people two responses to the same prompt and ask which is better. Train a **reward model** (often a copy of the language model with a scalar output head) to give the preferred response a higher score;
+3. **RL fine-tuning**: treat the language model as a **policy** (each token is an action; the full response gets a reward from the reward model) and optimize it with **PPO**. A **KL penalty** keeps the policy close to the SFT model, so it doesn't drift into strange text that "hacks" the reward model.
+
+Notes:
+
+- **reward hacking** is a real risk: the policy may find outputs the reward model scores highly but people wouldn't actually like (e.g. overly long or flattering answers);
+- simpler alternatives skip the explicit reward model and RL loop: **DPO** (direct preference optimization) trains the model directly on preference pairs with a classification-like loss;
+- RL with **verifiable rewards** (e.g. checking whether code passes tests or a math answer is correct) is increasingly used to improve reasoning;
+- related approaches use AI feedback, guided by written principles, to produce some of the preference data.
+
+This course covers the RL foundations; the full LLM alignment workflow is covered in the **Generative AI & LLMs** track.
+
+#### Example 3: The role of the KL penalty
+
+During RLHF, the policy's reward-model score keeps rising, but human raters say responses are getting worse and oddly repetitive. What's likely happening, and which part of the setup addresses it?
+
+**Solution**
+
+**Reward hacking**: the policy has found patterns that fool the reward model without truly improving quality. The **KL penalty** (keeping the policy close to the SFT model) limits this drift; you can also strengthen it, improve the reward model with new comparisons of these failure cases, and stop training earlier.
+
+> 💡 **Common mistake:** running many PPO epochs on the same batch with a large learning rate and no early stop. Even with clipping, the policy can drift far from the one that collected the data. Monitor the **approximate KL divergence** between old and new policies, and stop the epoch loop if it exceeds a threshold.
+
+> ✅ **Check yourself:** What does the critic contribute in an actor-critic method?
+>
+> *Answer:* It learns to predict state values, which provide a baseline for judging actions. The actor is updated with the advantage (how much better an action did than the critic expected) instead of raw returns, which greatly reduces variance and speeds up learning.
+
+> **Key takeaways**
+> - **Actor-critic**: the actor (policy) is updated with **advantages** $A_t = r + \gamma V(s') - V(s)$ from a learned critic; variants include A2C/A3C, GAE, and off-policy DDPG/TD3/SAC for continuous control.
+> - **PPO** maximizes a **clipped** surrogate objective with probability ratios, limiting each update (ε ≈ 0.2) and allowing several epochs per batch; it's robust and widely used.
+> - **RLHF**: SFT → a reward model trained on human preference comparisons → PPO with a KL penalty; watch for reward hacking; **DPO** is a simpler alternative.
+> - Use tested libraries (Stable-Baselines3, CleanRL) for real projects.

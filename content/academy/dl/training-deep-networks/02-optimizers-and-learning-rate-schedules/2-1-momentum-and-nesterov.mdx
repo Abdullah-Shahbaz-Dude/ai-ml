@@ -1,0 +1,142 @@
+---
+title: "2.1 Momentum & Nesterov"
+description: "How adding 'velocity' to gradient descent speeds up training and smooths out zig-zags, and how Nesterov's look-ahead version improves it further."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 11 ("Momentum", "Nesterov Accelerated Gradient"). Written in our own words. See also Math for AI → Optimization tab.
+
+## Introduction
+
+Plain gradient descent is like a careful hiker in thick fog. At every step they feel the slope under their feet and take one step downhill. They have **no memory**: each step depends only on the ground right now. On a long, gentle slope they plod slowly; in a narrow valley they bounce from one wall to the other.
+
+**Momentum** turns the hiker into a **ball rolling downhill**. The ball builds up speed in directions where the slope keeps pointing the same way, and the back-and-forth pushes from the valley walls partly cancel out. It gets to the bottom much faster.
+
+### 2.1.1 Momentum
+
+Recall the plain gradient descent update for the weights $\boldsymbol\theta$:
+
+$$
+\boldsymbol\theta \leftarrow \boldsymbol\theta - \eta\,\nabla_\theta L(\boldsymbol\theta)
+$$
+
+where $\eta$ is the learning rate and $\nabla_\theta L$ is the gradient of the loss.
+
+**Momentum optimization** (Polyak, 1964) keeps a **velocity** vector $\mathbf{m}$ (the "momentum") that accumulates past gradients:
+
+$$
+\mathbf{m} \leftarrow \beta\,\mathbf{m} - \eta\,\nabla_\theta L(\boldsymbol\theta)
+$$
+$$
+\boldsymbol\theta \leftarrow \boldsymbol\theta + \mathbf{m}
+$$
+
+- $\beta$ (the **momentum** coefficient, usually **0.9**) controls how much of the old velocity is kept, like **friction**: $\beta = 0$ is plain gradient descent; $\beta$ close to 1 means very little friction.
+- The gradient now acts as an **acceleration**, not directly as the step.
+
+If the gradient keeps pointing the same way, the velocity grows until it reaches a "terminal velocity" of
+
+$$
+\frac{\eta\,\|\nabla L\|}{1 - \beta}
+$$
+
+With $\beta = 0.9$ that's **10 times** the plain step. So momentum moves up to 10× faster along consistent slopes.
+
+Benefits:
+
+- **faster progress** across flat plateaus and gentle slopes;
+- **smoother path** in narrow valleys: the side-to-side components of the gradient alternate in sign and cancel out in the velocity, while the "down the valley" component adds up;
+- can roll through small bumps and shallow local minima.
+
+The downside: like a real ball, it can **overshoot** the minimum and oscillate around it a few times before settling. That's why some friction ($\beta < 1$) is essential.
+
+In PyTorch, momentum is an argument of SGD. (PyTorch's formula is written slightly differently, with the learning rate applied after accumulating, but the behaviour is the same for a constant learning rate.)
+
+```python
+import torch
+from torch import nn
+
+model = nn.Linear(10, 1)
+opt_plain = torch.optim.SGD(model.parameters(), lr=0.01)
+opt_momentum = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
+```
+
+> 🎬 **Animation idea:** a long, narrow elliptical valley drawn with contour lines. Plain gradient descent zig-zags between the walls and crawls forward. Momentum, shown as a rolling ball, swings a little at first, then picks up speed along the valley floor and reaches the minimum in a third of the steps.
+
+#### Example 1: Velocity builds up
+
+Use one weight, $\eta = 0.1$, $\beta = 0.9$, starting velocity $m = 0$. Suppose the gradient is a constant 1 for three steps. Compute $m$ after each step.
+
+**Solution**
+
+- Step 1: $m = 0.9 \times 0 - 0.1 \times 1 = -0.1$.
+- Step 2: $m = 0.9 \times (-0.1) - 0.1 = -0.19$.
+- Step 3: $m = 0.9 \times (-0.19) - 0.1 = -0.271$.
+
+The steps grow: 0.1, 0.19, 0.271, … heading towards the terminal step $0.1/(1-0.9) = 1.0$, ten times the plain step of 0.1.
+
+#### Example 2: Oscillations cancel
+
+In a narrow valley the gradient's sideways component alternates: +1, −1, +1, −1. With $\eta = 0.1$ and $\beta = 0.9$, compare the sideways step sizes of plain gradient descent and momentum after 4 steps.
+
+**Solution**
+
+Plain gradient descent always moves sideways by **0.1** (alternating left and right).
+
+Momentum ($m_0 = 0$):
+- $m_1 = -0.1$;
+- $m_2 = 0.9(-0.1) + 0.1 = 0.01$;
+- $m_3 = 0.9(0.01) - 0.1 = -0.091$;
+- $m_4 = 0.9(-0.091) + 0.1 = 0.0181$.
+
+The sideways moves partly cancel: every other step is tiny (0.01, 0.018), so the average sideways jitter is much smaller, while any consistent "down the valley" component keeps building up.
+
+### 2.1.2 Nesterov Accelerated Gradient
+
+Yurii Nesterov (1983) proposed a small but clever change. Instead of computing the gradient where the ball **is**, compute it where the ball **is about to be**, a little ahead in the direction of its current velocity:
+
+$$
+\mathbf{m} \leftarrow \beta\,\mathbf{m} - \eta\,\nabla_\theta L(\boldsymbol\theta + \beta\,\mathbf{m})
+$$
+$$
+\boldsymbol\theta \leftarrow \boldsymbol\theta + \mathbf{m}
+$$
+
+The only difference is the point where the gradient is measured: $\boldsymbol\theta + \beta\mathbf{m}$ is "where momentum alone will carry us next".
+
+Why is that better? Think of a skier approaching the bottom of a valley at speed. Plain momentum only notices the uphill slope **once it's already there**, so it overshoots. Nesterov **looks ahead**: it sees that the slope is about to turn uphill and starts braking earlier. The result is less overshooting and usually somewhat **faster convergence**.
+
+In PyTorch:
+
+```python
+opt_nesterov = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9, nesterov=True)
+```
+
+Nesterov's idea also appears inside the adaptive optimizer **Nadam** (Adam + Nesterov, topic 2.2).
+
+When is SGD with (Nesterov) momentum used today?
+
+- **Computer vision** with CNNs: SGD + momentum 0.9 with a good learning-rate schedule (topic 2.3) is a classic recipe and can generalize slightly better than Adam on some image benchmarks.
+- When you want a simple, well-understood optimizer with few hyperparameters.
+
+For most other problems, and especially transformers, **AdamW** (topic 2.2) is the usual default.
+
+#### Example 3: Pick the setting
+
+A colleague trains a ResNet with `SGD(lr=0.1)` and no momentum. Training is slow and the loss curve is jagged. What single change would you suggest first?
+
+**Solution**
+
+Add momentum: `SGD(lr=0.1, momentum=0.9, nesterov=True)`. Momentum smooths the jagged updates and speeds up progress along consistent directions; Nesterov reduces overshoot. Because momentum effectively multiplies the step by up to 10, you may need to **lower the learning rate** a little if training becomes unstable, and add a learning-rate schedule.
+
+> 💡 **Common mistake:** adding momentum 0.9 but keeping a learning rate that was tuned for plain SGD, then seeing the loss blow up. Momentum can make steps up to $1/(1-\beta)$ times larger; tune the learning rate together with momentum.
+
+> ✅ **Check yourself:** What does the momentum coefficient $\beta$ represent physically, and what happens at $\beta = 0$?
+>
+> *Answer:* It acts like (1 − friction): how much of the previous velocity is kept at each step. At $\beta = 0$ nothing is kept, and the update reduces to plain gradient descent.
+
+> **Key takeaways**
+> - **Momentum** keeps a velocity $\mathbf{m} \leftarrow \beta\mathbf{m} - \eta\nabla L$ and moves by it; the gradient acts as acceleration.
+> - With $\beta = 0.9$, consistent directions get up to **10×** larger steps, and oscillations across narrow valleys partly cancel.
+> - **Nesterov** measures the gradient at the look-ahead point $\boldsymbol\theta + \beta\mathbf{m}$, braking earlier and overshooting less.
+> - `SGD(momentum=0.9, nesterov=True)` with a schedule is a classic, strong choice for CNNs.

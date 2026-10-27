@@ -1,0 +1,140 @@
+---
+title: "3.1 Tokenization"
+description: "Turning text into numbers a network can process: word, character and subword tokens, how BPE and WordPiece build a vocabulary, and the trade-offs of vocabulary size."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 16 ("Generating Shakespearean Text": character-level encoding; "Sentiment Analysis": word and subword tokenization, BPE, WordPiece). Written in our own words.
+
+## Introduction
+
+Neural networks work with numbers, not letters. Before a model can read a sentence, the text must be split into small units called **tokens**, and each token mapped to an integer **ID** from a fixed **vocabulary**. This step is **tokenization**, and it shapes everything that follows: how long sequences are, how big the model's vocabulary is, and whether it can handle words it has never seen.
+
+Think of Lego. You can build any model from a fixed set of brick types. If your bricks are huge (whole words), you need a gigantic catalogue and you're stuck when a new shape appears. If they're tiny (single letters), you can build anything, but every model needs thousands of bricks. **Subword** tokens are the medium-sized bricks: a manageable catalogue that can still build any word.
+
+### 3.1.1 Words, Characters & Subwords
+
+**Word-level tokenization** splits on spaces and punctuation: "The cats sat." → ["The", "cats", "sat", "."].
+
+- tokens carry clear meaning;
+- but the vocabulary is **huge** (hundreds of thousands of words, plus every name, typo and new word);
+- any word not in the vocabulary becomes a special **unknown** token `[UNK]`, losing its information;
+- related forms ("cat", "cats", "catlike") are completely separate tokens.
+
+**Character-level tokenization** uses individual characters: "cats" → ["c", "a", "t", "s"].
+
+- a tiny vocabulary (about 100 symbols for English, more for other scripts);
+- **no unknown words**: anything can be spelled;
+- but sequences become **much longer** (about 4–5× for English), and each token carries little meaning, so the model must learn to assemble words itself. Géron's Shakespeare example uses this level.
+
+**Subword tokenization** is the modern standard. Common words stay whole, rare words are split into meaningful pieces:
+
+- "unhappiness" → ["un", "happiness"];
+- "tokenization" → ["token", "ization"];
+- a never-seen word like "flibbertigibbet" → ["fl", "ib", "bert", "ig", "ib", "bet"] (some split, but nothing is unknown).
+
+It combines the best of both: a **moderate vocabulary** (typically 30,000–200,000 tokens), **reasonably short sequences**, and **no unknown words**.
+
+| | Word | Character | Subword |
+|---|---|---|---|
+| vocabulary size | huge | tiny | moderate |
+| sequence length | short | very long | medium |
+| unknown words | yes (`[UNK]`) | no | no |
+| meaning per token | high | low | medium–high |
+| used by | older models | some special tasks | **nearly all modern models** |
+
+#### Example 1: Count the tokens
+
+Tokenize "I love deep learning" at the word level and at the character level (count spaces as characters). How many tokens each?
+
+**Solution**
+
+- Word level: ["I", "love", "deep", "learning"] → **4** tokens.
+- Character level: "I love deep learning" has 1 + 1 + 4 + 1 + 4 + 1 + 8 = **20** characters, including 3 spaces.
+
+The same sentence is 5× longer at the character level.
+
+### 3.1.2 BPE & WordPiece
+
+How is a subword vocabulary built? By **learning** it from a large text corpus.
+
+**Byte-Pair Encoding (BPE)** (originally a compression method, adapted for NLP by Sennrich et al., 2016):
+
+1. start with a vocabulary of all single characters (or all 256 **bytes**, so any text in any language can be represented: "byte-level BPE", used by GPT models);
+2. count how often every **pair** of adjacent tokens appears in the corpus;
+3. **merge** the most frequent pair into a new token and add it to the vocabulary (e.g. "t" + "h" → "th");
+4. repeat until the vocabulary reaches the target size.
+
+To tokenize new text, apply the learned merges in the same order. Frequent words end up as single tokens; rare ones are built from pieces.
+
+**WordPiece** (used by BERT) is similar, but chooses the merge that most increases the **likelihood** of the training data, rather than the raw pair count. It marks pieces that continue a word with `##`: "playing" → ["play", "##ing"].
+
+**Unigram language model** tokenization (used in **SentencePiece**, e.g. by T5 and many multilingual models) works the other way round: start with a big vocabulary and **remove** tokens that matter least. SentencePiece also treats spaces as a normal symbol (shown as "▁"), so it works for languages without spaces between words (Chinese, Japanese, Thai).
+
+Every tokenizer also defines **special tokens**: padding `[PAD]`, beginning/end of sequence (`<s>`, `</s>`), separator `[SEP]`, classification `[CLS]`, mask `[MASK]`, and so on.
+
+```python
+from transformers import AutoTokenizer               # pip install transformers
+
+bert_tok = AutoTokenizer.from_pretrained("bert-base-uncased")    # WordPiece
+gpt_tok = AutoTokenizer.from_pretrained("gpt2")                  # byte-level BPE
+
+text = "Tokenization handles unbelievably rare words."
+print(bert_tok.tokenize(text))   # word pieces, with ## marking continuations
+print(gpt_tok.tokenize(text))    # BPE pieces, with a special symbol marking a leading space
+ids = bert_tok(text)["input_ids"]
+print(ids)                       # starts with [CLS] (101) and ends with [SEP] (102)
+print(bert_tok.decode(ids))
+```
+
+> 🎬 **Animation idea:** a small corpus of words split into letters. The most frequent adjacent pair glows and fuses into a single tile ("e"+"r" → "er"), and the vocabulary list on the side grows by one. After many merges, common words have become single tiles while rare words remain made of several.
+
+#### Example 2: One BPE merge
+
+A tiny corpus contains the words (with counts): "low" ×5, "lower" ×2, "newest" ×6, "widest" ×3. Starting from characters, which pair would BPE merge first, among "l"+"o", "e"+"s" and "s"+"t"?
+
+**Solution**
+
+- "l"+"o": in "low" (5) and "lower" (2) → **7**.
+- "e"+"s": in "newest" (6) and "widest" (3) → **9**.
+- "s"+"t": in "newest" (6) and "widest" (3) → **9**.
+
+"e"+"s" and "s"+"t" tie at 9 (higher than 7). BPE merges one of them (implementations break ties by a fixed rule), say "es"; the next round would then likely merge "es"+"t" → "est".
+
+### 3.1.3 Vocabulary Size Trade-offs
+
+Choosing the vocabulary size is a balance:
+
+- **larger vocabulary** → more words are single tokens → **shorter sequences** (faster, more context fits in the model), but a **bigger embedding table** and output layer (more parameters and memory), and rare tokens get few training examples;
+- **smaller vocabulary** → smaller embedding table, every token well trained, but **longer sequences** (slower; attention cost grows with the square of length, topic 4.2).
+
+Typical sizes: BERT ~30,000; GPT-2 ~50,000; many recent multilingual LLMs 100,000–250,000 (to cover many scripts efficiently).
+
+Practical consequences you'll meet:
+
+- **costs and context limits** are measured in **tokens**, not words. For English text, a rough rule is about **0.75 words per token** (100 tokens ≈ 75 words), but other languages can need many more tokens for the same content;
+- tokenization affects **arithmetic and spelling**: numbers may be split oddly ("2025" → "20", "25"), which partly explains why language models can struggle with digits and letter-counting;
+- you must use **the same tokenizer** a pretrained model was trained with.
+
+#### Example 3: Embedding table size
+
+A model uses embeddings of size 768. How many parameters are in the embedding table for a vocabulary of 30,000? Of 250,000?
+
+**Solution**
+
+- $30{,}000 \times 768 = 23{,}040{,}000$ ≈ **23 million**.
+- $250{,}000 \times 768 = 192{,}000{,}000$ = **192 million**.
+
+For a small model, a big vocabulary can make the embedding table the **largest** part of the network.
+
+> 💡 **Common mistake:** pairing a pretrained model with a **different** tokenizer (or a tokenizer trained on different data). The token IDs then point to the wrong embeddings, and the model reads gibberish. Always load the tokenizer that matches the model checkpoint.
+
+> ✅ **Check yourself:** Why do subword tokenizers never produce unknown tokens for normal text?
+>
+> *Answer:* Their vocabulary includes all the individual characters (or all bytes), so any word that isn't a single token can be built from smaller pieces, down to single characters or bytes if necessary.
+
+> **Key takeaways**
+> - **Tokenization** splits text into tokens and maps them to integer IDs.
+> - **Word** tokens: huge vocabulary, unknown words; **character** tokens: tiny vocabulary, very long sequences; **subwords**: the modern balance.
+> - **BPE** merges the most frequent pairs; **WordPiece** merges by likelihood (`##` continuations); **SentencePiece/Unigram** handles any language.
+> - Vocabulary size trades sequence length against embedding-table size; always use the model's own tokenizer.

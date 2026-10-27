@@ -1,0 +1,135 @@
+---
+title: "2.3 DCGAN & StyleGAN"
+description: "The architectures that made GANs produce convincing images: DCGAN's convolutional guidelines, progressive growing to high resolution, and StyleGAN's style-based generator with controllable features."
+order: 3
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Deep Convolutional GANs", "Progressive Growing of GANs", "StyleGANs"). Written in our own words.
+
+## Introduction
+
+The first GANs used dense layers and produced small, blurry images. Three steps turned them into the photorealistic image generators that made headlines:
+
+1. **DCGAN** (2015) found a reliable recipe for building GANs from **convolutional** layers;
+2. **progressive growing** (ProGAN, 2017) trained GANs at low resolution first and gradually added detail, reaching 1024 × 1024 faces;
+3. **StyleGAN** (2018–2020) redesigned the generator so that "style" is injected at every scale, giving stunning quality and control over features like pose, hair and lighting.
+
+Think of a painter's process: first rough shapes on a small canvas, then gradually larger brushes replaced by finer ones, adding details layer by layer. StyleGAN even lets you control each stage separately: the composition from one reference, the colours from another.
+
+### 2.3.1 Deep Convolutional GANs
+
+**DCGAN** (Radford, Metz and Chintala, 2015) proposed architecture guidelines that made convolutional GANs train stably:
+
+- **no pooling**: use **strided convolutions** in the discriminator (to downsample) and **transposed convolutions** in the generator (to upsample);
+- **batch normalization** in both networks (except the generator's output layer and the discriminator's input layer);
+- **no large dense layers** in deep architectures;
+- **ReLU** in the generator (with **tanh** at the output); **Leaky ReLU** in the discriminator;
+- Adam with learning rate 0.0002 and $\beta_1 = 0.5$.
+
+The generator starts from the noise vector, projects and reshapes it into a small spatial map, and doubles the resolution with each transposed convolution: e.g. 4 × 4 → 8 × 8 → 16 × 16 → 32 × 32 → 64 × 64.
+
+```python
+import torch
+from torch import nn
+
+class DCGANGenerator(nn.Module):
+    def __init__(self, latent_dim=100, ch=64):
+        super().__init__()
+        def up(c_in, c_out):
+            return [nn.ConvTranspose2d(c_in, c_out, 4, stride=2, padding=1, bias=False), nn.BatchNorm2d(c_out), nn.ReLU(True)]
+        self.net = nn.Sequential(
+            nn.ConvTranspose2d(latent_dim, ch * 8, 4, 1, 0, bias=False), nn.BatchNorm2d(ch * 8), nn.ReLU(True),   # 1 -> 4
+            *up(ch * 8, ch * 4), *up(ch * 4, ch * 2), *up(ch * 2, ch),                                           # 4 -> 32
+            nn.ConvTranspose2d(ch, 3, 4, stride=2, padding=1), nn.Tanh(),                                        # 32 -> 64
+        )
+
+    def forward(self, z):
+        return self.net(z.view(z.shape[0], -1, 1, 1))
+
+class DCGANDiscriminator(nn.Module):
+    def __init__(self, ch=64):
+        super().__init__()
+        def down(c_in, c_out, bn=True):
+            return [nn.Conv2d(c_in, c_out, 4, stride=2, padding=1, bias=False)] + ([nn.BatchNorm2d(c_out)] if bn else []) + [nn.LeakyReLU(0.2, True)]
+        self.net = nn.Sequential(*down(3, ch, bn=False), *down(ch, ch * 2), *down(ch * 2, ch * 4), *down(ch * 4, ch * 8),
+                                 nn.Conv2d(ch * 8, 1, 4, 1, 0))                                                   # 64 -> 1 logit
+
+    def forward(self, x):
+        return self.net(x).view(-1)
+
+G, D = DCGANGenerator(), DCGANDiscriminator()
+fake = G(torch.randn(8, 100))
+print(fake.shape, D(fake).shape)          # torch.Size([8, 3, 64, 64]) torch.Size([8])
+```
+
+DCGAN also showed that GAN latent spaces support **vector arithmetic**, like word embeddings (Sequences tab, topic 3.2): the average code of "man with glasses" − "man without glasses" + "woman without glasses" produced images of women with glasses.
+
+#### Example 1: Follow the generator's resolution
+
+In the DCGAN generator above, the first layer turns the noise into a 4 × 4 map, and each following transposed convolution (kernel 4, stride 2, padding 1) doubles the size. How many such doubling layers are needed to reach 64 × 64, and what's the output size of one doubling layer on an 8 × 8 input? (Use $(H - 1)\times s - 2p + k$.)
+
+**Solution**
+
+4 → 8 → 16 → 32 → 64: **4** doubling layers.
+
+On 8 × 8: $(8 - 1) \times 2 - 2 \times 1 + 4 = 14 - 2 + 4 = $ **16**. ✔
+
+### 2.3.2 Progressive Growing
+
+Generating a 1024 × 1024 image directly is very hard: the discriminator can easily spot flaws in such large images, and the generator gets confusing feedback about both global structure and tiny details at once.
+
+**Progressive GAN** (ProGAN, Karras et al., NVIDIA, 2017) trains in stages:
+
+1. start with both networks working at **4 × 4** resolution and train until stable;
+2. **add a layer** to each network to double the resolution (8 × 8), **fading it in smoothly**: the new layer's output is blended with an upsampled version of the old output, with the blend weight growing from 0 to 1;
+3. repeat up to 1024 × 1024.
+
+Early stages learn the **overall structure** (where a face's features go) quickly at low resolution; later stages add **finer details**. Training is faster and much more stable.
+
+ProGAN also introduced:
+
+- **minibatch standard deviation** layer in the discriminator (against mode collapse, topic 2.2);
+- **equalized learning rate**: scale weights at run time so all layers learn at similar speeds;
+- **pixelwise feature normalization** in the generator.
+
+### 2.3.3 StyleGAN
+
+**StyleGAN** (Karras, Laine and Aila, 2018), StyleGAN2 (2019) and StyleGAN3 (2021) redesigned the generator:
+
+1. **mapping network**: an 8-layer MLP turns the noise $\mathbf{z}$ into an intermediate latent vector $\mathbf{w}$. The $\mathbf{w}$ space is less tangled than $\mathbf{z}$: individual directions tend to correspond to individual features (age, smile, glasses);
+2. **synthesis network**: instead of starting from the noise, it starts from a **learned constant** 4 × 4 tensor and upsamples it. At **every** resolution, the style vector $\mathbf{w}$ controls the layers through **adaptive instance normalization** (AdaIN, StyleGAN1) or **weight modulation** (StyleGAN2): it sets the scale and bias of each feature map. Coarse layers (4–8 px) control **pose and face shape**; middle layers (16–32 px) control **features** like hairstyle and eyes; fine layers (64–1024 px) control **colour scheme and micro-details**;
+3. **noise inputs**: per-pixel random noise added at each layer controls **stochastic details** such as freckles, exact hair strands and skin pores, without changing identity.
+
+This structure enables **style mixing**: use the coarse styles from one face and the fine styles from another, producing a person with the pose and face shape of the first and the colouring of the second.
+
+Results: 1024 × 1024 faces indistinguishable from photographs to most people (the "this person does not exist" phenomenon), plus cars, animals, artworks and more. StyleGAN2 fixed artefacts ("blobs"); StyleGAN3 fixed "texture sticking" so details move naturally with the image (useful for video). GAN-based models remain popular for **fast** generation (one forward pass, versus many steps for diffusion), for **image editing** (by finding an image's $\mathbf{w}$ code: "GAN inversion") and for super-resolution.
+
+> 🎬 **Animation idea:** a StyleGAN face at the centre. Three sliders labelled "coarse", "middle" and "fine" each swap in styles from a second face: the coarse slider changes the head pose and shape; the middle one changes the hair and eyes; the fine one changes only skin tone and lighting. A noise slider jiggles individual hair strands without changing who the person is.
+
+#### Example 2: Which layer controls what?
+
+In StyleGAN, you want to change only the **lighting and colour** of a generated face while keeping the person's pose and features the same. Which layers' styles should you change?
+
+**Solution**
+
+The **fine** (high-resolution) layers, which control colour scheme and micro-details. Changing the coarse layers would alter pose and face shape; the middle layers would alter features like hair and eyes.
+
+#### Example 3: Count progressive stages
+
+ProGAN starts at 4 × 4 and doubles until 1024 × 1024. How many resolution stages are there in total?
+
+**Solution**
+
+4, 8, 16, 32, 64, 128, 256, 512, 1024: **9** stages (8 doublings after the initial 4 × 4 stage).
+
+> 💡 **Common mistake:** using **batch normalization** in a WGAN-GP critic. The gradient penalty is computed per example, but batch norm mixes examples within the batch, which interferes with it. Use layer normalization, instance normalization or none in the critic (spectral norm is also fine).
+
+> ✅ **Check yourself:** Why does progressive growing make high-resolution GAN training easier?
+>
+> *Answer:* At low resolution, the networks only need to learn the overall structure, which is a much easier problem. Each new stage adds finer details on top of an already stable model, instead of asking the generator to get global structure and tiny details right all at once.
+
+> **Key takeaways**
+> - **DCGAN**: strided/transposed convolutions instead of pooling, batch norm, ReLU in $G$ (tanh output), Leaky ReLU in $D$, Adam (2e-4, $\beta_1 = 0.5$); its latent space supports vector arithmetic.
+> - **ProGAN**: grow both networks from 4 × 4 to 1024 × 1024, fading in new layers; adds minibatch std, equalized learning rate.
+> - **StyleGAN**: mapping network ($\mathbf{z} \to \mathbf{w}$), constant input, style injected at every resolution, per-layer noise; enables style mixing and fine control.
+> - GANs remain valued for fast one-step generation, image editing via inversion, and super-resolution.

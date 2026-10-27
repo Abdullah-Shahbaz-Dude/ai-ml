@@ -1,0 +1,142 @@
+---
+title: "1.1 Efficient Data Representations"
+description: "What an autoencoder is: an encoder that compresses data into a small code and a decoder that rebuilds it, why a narrow bottleneck forces it to learn useful features, and its link to PCA."
+order: 1
+---
+
+> **Book reference:** Géron, *Hands-On Machine Learning*, Ch. 17 ("Efficient Data Representations", "Performing PCA with an Undercomplete Linear Autoencoder"). Written in our own words.
+
+## Introduction
+
+Which is easier to memorize?
+
+- (a) 40, 27, 82, 41, 124, 62, 31, 94, 47, 142
+- (b) 50, 48, 46, 44, 42, 40, 38, 36, 34, 32
+
+Sequence (b) looks just as long, but you only need to remember a **rule**: "start at 50 and count down by 2". You've **compressed** it by finding its structure.
+
+An **autoencoder** is a neural network that learns to do exactly this. It's trained to **copy its input to its output**, but through a narrow **bottleneck** that makes simple copying impossible. To succeed, it must discover the patterns in the data and store a compact **code** from which the input can be rebuilt.
+
+Autoencoders are the first family of **generative** models in this tab. They're used for dimensionality reduction, feature learning, denoising, anomaly detection and, in their variational form (topic 1.4), for generating brand-new data.
+
+### 1.1.1 Encoder & Decoder
+
+An autoencoder has two parts:
+
+- the **encoder** maps the input $\mathbf{x}$ to a **latent representation** (or **code**) $\mathbf{z} = f(\mathbf{x})$;
+- the **decoder** maps the code back to a **reconstruction** $\hat{\mathbf{x}} = g(\mathbf{z})$.
+
+It's trained to make $\hat{\mathbf{x}}$ as close as possible to $\mathbf{x}$, by minimizing a **reconstruction loss**:
+
+- **mean squared error** $\frac{1}{D}\sum_i (x_i - \hat{x}_i)^2$ for real-valued data;
+- **binary cross-entropy** when the inputs are scaled to $[0, 1]$, such as pixel intensities.
+
+No labels are needed: the input **is** the target. That makes autoencoders **self-supervised** (Training tab, topic 5.2), so they can learn from any amount of unlabelled data.
+
+Think of a translator who converts a long English description into a short code word in a secret language, and a second translator who converts it back. If the round trip preserves the meaning, the code word must capture what matters.
+
+### 1.1.2 Undercomplete Autoencoders
+
+If the code were as large as the input, the network could just learn to copy, the **identity function**, and learn nothing useful. So we force it to compress.
+
+An **undercomplete** autoencoder has a code with **fewer dimensions** than the input, for example 784 pixels (a 28 × 28 image) → 32 numbers → 784 pixels. The 32-number bottleneck can't hold every pixel, so the network must learn which features matter most: the stroke shapes of digits, the outline of a shoe, and so on.
+
+```python
+import torch
+from torch import nn
+
+class Autoencoder(nn.Module):
+    def __init__(self, n_in=784, n_code=32):
+        super().__init__()
+        self.encoder = nn.Sequential(nn.Linear(n_in, 128), nn.ReLU(), nn.Linear(128, n_code))
+        self.decoder = nn.Sequential(nn.Linear(n_code, 128), nn.ReLU(), nn.Linear(128, n_in), nn.Sigmoid())
+
+    def forward(self, x):
+        z = self.encoder(x)
+        return self.decoder(z), z
+
+model = Autoencoder()
+opt = torch.optim.Adam(model.parameters(), lr=1e-3)
+X = torch.rand(256, 784)                                   # stand-in for flattened images in [0, 1]
+for step in range(200):
+    recon, z = model(X)
+    loss = nn.functional.binary_cross_entropy(recon, X)    # the input is the target
+    opt.zero_grad(); loss.backward(); opt.step()
+print(z.shape, round(loss.item(), 4))                       # each image is now summarized by 32 numbers
+```
+
+What you can do with the trained parts:
+
+- the **encoder** alone: reduce dimensionality (e.g. to 2 or 3 dimensions for **visualization**), or produce features for another model;
+- the **decoder** alone: turn codes back into data, although a plain autoencoder's codes don't form a nice space to sample new data from (topic 1.4 fixes this);
+- both: **compress** and **reconstruct**, and measure the **reconstruction error** to detect unusual inputs (topic 1.3).
+
+> 🎬 **Animation idea:** an hourglass-shaped network. A handwritten "3" enters the wide top, gets squeezed through a narrow waist of 32 glowing dots, and is rebuilt at the bottom, slightly blurry. A slider shrinks the waist to 4 dots; the reconstruction gets blurrier but still looks like a "3".
+
+#### Example 1: Compression ratio
+
+An autoencoder for 64 × 64 colour images uses a 256-dimensional code. What's the compression ratio? Could the bottleneck store every pixel exactly?
+
+**Solution**
+
+Input size: $64 \times 64 \times 3 = 12{,}288$ numbers. Ratio: $12{,}288 / 256 = $ **48×**.
+
+With 48 times fewer numbers, it can't store every pixel independently; it must capture the image's structure (shapes, colours, textures), and reconstructions will lose some fine detail.
+
+### 1.1.3 PCA with a Linear Autoencoder
+
+There's a neat connection to **Principal Component Analysis (PCA)**, the classic dimensionality-reduction method (ML track).
+
+If an autoencoder:
+
+- uses **only linear** layers (no activation functions),
+- has a code size $k$ smaller than the input,
+- and is trained with **mean squared error**,
+
+then the best it can do is project the data onto the same $k$-dimensional subspace that **PCA** finds: the directions of greatest variance. Its code is not necessarily identical to PCA's components (it may be rotated or scaled), but it spans the same space and gives the same reconstruction error.
+
+So an autoencoder is a **non-linear generalization of PCA**. With non-linear activations and several layers, it can capture **curved** structure in the data, like a rolled-up sheet ("Swiss roll"), that a flat PCA projection would squash.
+
+```python
+torch.manual_seed(0)
+data = torch.randn(1000, 3) @ torch.tensor([[2.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 0.1]])  # mostly 2-D data in 3-D
+data = data - data.mean(0)
+
+linear_ae = nn.Sequential(nn.Linear(3, 2, bias=False), nn.Linear(2, 3, bias=False))   # 3 -> 2 -> 3, no activations
+opt = torch.optim.Adam(linear_ae.parameters(), lr=1e-2)
+for _ in range(2000):
+    loss = nn.functional.mse_loss(linear_ae(data), data)
+    opt.zero_grad(); loss.backward(); opt.step()
+
+U, S, Vt = torch.linalg.svd(data, full_matrices=False)
+pca_recon = data @ Vt[:2].T @ Vt[:2]                                     # PCA with 2 components
+print(round(loss.item(), 4), round(nn.functional.mse_loss(pca_recon, data).item(), 4))   # nearly equal
+```
+
+#### Example 2: What gets lost?
+
+Data in 3-D has variances of 4.0, 1.0 and 0.01 along its three principal directions. A linear autoencoder with a 2-D code is trained to convergence with MSE. Roughly what's the mean squared reconstruction error per value (averaged over the 3 coordinates)?
+
+**Solution**
+
+The best 2-D linear code keeps the two highest-variance directions and drops the one with variance 0.01. The total squared error per point is about 0.01, spread over 3 coordinates: about $0.01/3 \approx$ **0.0033** per value. Almost nothing is lost because the data is nearly flat.
+
+#### Example 3: Choose a code size
+
+An autoencoder with code size 2 gives very blurry digit reconstructions; with code size 64 the reconstructions are sharp. You want to **visualize** the dataset in a scatter plot. Which would you use, and why might you still keep the other?
+
+**Solution**
+
+Use the **2-D** code for the scatter plot: you can plot it directly, and similar digits usually cluster together. Keep the **64-D** model (or reduce its codes further with t-SNE or UMAP) for tasks that need more information, such as features for a classifier or anomaly detection.
+
+> 💡 **Common mistake:** making the code as large as (or larger than) the input with no other constraint. The autoencoder can then simply learn to copy, giving perfect reconstructions but useless codes. Use a bottleneck, or another constraint such as noise or sparsity (topic 1.3).
+
+> ✅ **Check yourself:** Why is an autoencoder considered self-supervised?
+>
+> *Answer:* It needs no labels: the training target is the input itself. The network learns by trying to reconstruct its own inputs through a constrained code.
+
+> **Key takeaways**
+> - An **autoencoder** = **encoder** (input → code) + **decoder** (code → reconstruction), trained to minimize reconstruction loss (MSE or BCE), with no labels.
+> - An **undercomplete** code (smaller than the input) forces it to learn the data's important structure.
+> - The encoder gives compact features and 2-D/3-D visualizations; reconstruction error can flag unusual inputs.
+> - A **linear** autoencoder with MSE learns the same subspace as **PCA**; non-linear ones generalize PCA to curved structure.
