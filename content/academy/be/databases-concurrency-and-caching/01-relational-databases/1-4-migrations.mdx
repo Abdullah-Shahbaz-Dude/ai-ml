@@ -1,0 +1,33 @@
+---
+title: "1.4 Migrations"
+description: "Subtopics: Database Migrations and Schema Versioning."
+order: 4
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 4"
+subtopics: ["Database Migrations", "Schema Versioning"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 4. Original notes kept below; rewrite them in your own words.
+
+### 1.4.1 Database Migrations
+
+A migration is a named change: add column, new index, backfill. Tools (Alembic, Flyway, Prisma) apply them in order and record what ran.
+
+#### Why it matters
+
+App code and schema must move together. Ad-hoc `ALTER TABLE` on prod is how you lose a weekend.
+
+#### How it is used
+
+Expand/contract: add a nullable column, deploy code that writes both old and new, backfill, then drop the old column in a later release. Never rename a live column in one step.
+
+### 1.4.2 Schema Versioning
+
+A `schema_migrations` table lists applied versions. The app refuses to start if it is behind (or too far ahead).
+
+#### Why it matters
+
+Staging at v47 and prod at v45 is how “works in staging” dies.
+
+#### How it is used
+
+CI applies migrations to a throwaway DB. Deploy migrates before or with the new binary, using expand/contract. Never edit an already-applied migration.

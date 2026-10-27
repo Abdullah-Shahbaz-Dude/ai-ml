@@ -1,0 +1,33 @@
+---
+title: "1.4 Versioning"
+description: "Subtopics: API Versioning and Semantic Versioning."
+order: 4
+reference: "Beyond the books"
+subtopics: ["API Versioning", "Semantic Versioning"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 1.4.1 API Versioning
+
+Versioning is how you evolve `/v1/orders` to `/v2/orders` or add fields without surprising old apps.
+
+#### Why it matters
+
+Mobile apps and partner integrations cannot deploy the same day you do. A breaking change without a version strands them.
+
+#### How it is used
+
+Prefer additive changes (new optional fields) over a new version. When you must break, keep v1 running with a sunset date. Put the version in the path or a header — pick one and document it.
+
+### 1.4.2 Semantic Versioning
+
+SemVer: increment PATCH for fixes, MINOR for compatible features, MAJOR when you break the API.
+
+#### Why it matters
+
+Package and API consumers decide whether to upgrade automatically. Lying about the number causes outages.
+
+#### How it is used
+
+Tag releases `1.4.2`. Changelog the MAJOR reasons. For HTTP APIs, SemVer of the library and the URL version (`/v1`) are related but not the same — document both.

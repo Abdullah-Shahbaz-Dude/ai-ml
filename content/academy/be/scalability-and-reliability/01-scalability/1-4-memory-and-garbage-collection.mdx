@@ -1,0 +1,33 @@
+---
+title: "1.4 Memory & Garbage Collection"
+description: "Subtopics: Memory Leaks and Garbage Collection."
+order: 4
+reference: "Beyond the books"
+subtopics: ["Memory Leaks", "Garbage Collection"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 1.4.1 Memory Leaks
+
+Caches without bounds, forgotten listeners, growing lists, native buffers not freed.
+
+#### Why it matters
+
+A leak is a ticking restart. Restarts drop in-flight work and look like flaky deploys.
+
+#### How it is used
+
+Cap caches. Heap profiles (pprof, clinic, dotnet-dump). Restart on RSS limit as a safety net, not the fix. Watch RSS over days, not minutes.
+
+### 1.4.2 Garbage Collection
+
+JVM, Go, Node, Python (cyclic GC) all pause or steal cores to collect.
+
+#### Why it matters
+
+A 200ms GC pause is a 200ms user-facing latency spike.
+
+#### How it is used
+
+Size heaps from real load. Avoid huge short-lived object graphs in the hot path. Tune only after you measure. Native languages trade GC for manual/arena care.

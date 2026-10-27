@@ -18,6 +18,8 @@ export type AcademyTopicFrontmatter = {
   order?: number;
   categoryOrder?: number;
   hidden?: boolean;
+  reference?: string;
+  subtopics?: string[];
 };
 
 export function isAcademyAuxiliaryMdx(fileNameOrSlug: string): boolean {
@@ -81,6 +83,14 @@ function parseFrontmatter(raw: string): AcademyTopicFrontmatter {
         }
       }
       if (key.trim() === "category") frontmatter.category = value;
+      if (key.trim() === "reference") frontmatter.reference = value;
+      if (key.trim() === "subtopics") {
+        try {
+          frontmatter.subtopics = JSON.parse(value) as string[];
+        } catch {
+          frontmatter.subtopics = [];
+        }
+      }
       if (key.trim() === "order") {
         const n = Number(value);
         if (!Number.isNaN(n)) frontmatter.order = n;

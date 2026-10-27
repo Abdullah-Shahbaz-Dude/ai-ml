@@ -1,0 +1,661 @@
+---
+title: "2.3 Uvicorn, Gunicorn & Hypercorn"
+description: "Subtopics: Uvicorn, Gunicorn, Hypercorn and Uvicorn."
+order: 3
+reference: "Beyond the books"
+subtopics: ["Uvicorn", "Gunicorn", "Hypercorn", "Uvicorn"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 2.3.1 Uvicorn
+
+**Uvicorn** is a **Python ASGI server**. It is commonly used to run **FastAPI** applications.
+
+Think of it like this:
+
+```text
+Browser / Client
+       ↓
+     HTTP
+       ↓
+    Uvicorn
+       ↓
+     ASGI
+       ↓
+   FastAPI
+       ↓
+ Your Python code
+```
+
+#### Example
+
+Suppose you have:
+
+```python
+# main.py
+
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def home():
+    return {"message": "Hello"}
+```
+
+You run:
+
+```bash
+uvicorn main:app
+```
+
+Uvicorn starts a server, usually at:
+
+```text
+http://127.0.0.1:8000
+```
+
+Then when you visit `/`:
+
+```text
+GET /
+  ↓
+Uvicorn receives request
+  ↓
+ASGI
+  ↓
+FastAPI
+  ↓
+home()
+  ↓
+JSON response
+```
+
+#### Why Uvicorn is important for `async`
+
+Uvicorn is designed for **ASGI**, so it can work with Python's async ecosystem:
+
+```python
+@app.get("/users")
+async def users():
+    users = await get_users_from_database()
+    return users
+```
+
+While your database operation is waiting, the event loop can handle other work.
+
+```text
+Request A
+   ↓
+await database
+   ↓
+       Event Loop
+       ├── Request B
+       ├── Request C
+       └── Request D
+   ↓
+Database finishes
+   ↓
+Resume Request A
+```
+
+#### Uvicorn vs Gunicorn
+
+The easiest way to remember:
+
+|            | Uvicorn                    | Gunicorn                         |
+| ---------- | -------------------------- | -------------------------------- |
+| Type       | ASGI server                | Traditionally WSGI server        |
+| FastAPI    | ✅                         | Can manage Uvicorn workers       |
+| Flask      | Possible via ASGI adapters | ✅                               |
+| Async      | ✅                         | Not traditionally its main model |
+| Common use | FastAPI/Starlette          | Flask/Django                     |
+
+For your FastAPI stack, remember this chain:
+
+```text
+Uvicorn
+   ↓
+ASGI
+   ↓
+Starlette
+   ↓
+FastAPI
+   ↓
+Your application
+```
+
+And when you type:
+
+```bash
+uvicorn main:app --reload
+```
+
+**Uvicorn is the actual server process listening for HTTP requests.**
+
+### 2.3.2 Gunicorn
+
+**Gunicorn** is a **Python application server**. Its full name is **Green Unicorn**.
+
+The important thing is that **Gunicorn is not the same thing as WSGI**.
+
+```text
+Gunicorn = server
+WSGI     = interface/standard
+Flask    = web framework
+```
+
+#### How they work together
+
+For a traditional Flask application:
+
+```text
+Browser
+   ↓
+HTTP request
+   ↓
+Gunicorn
+   ↓
+WSGI
+   ↓
+Flask
+   ↓
+Your Python code
+```
+
+For example:
+
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return {"message": "Hello"}
+```
+
+You could run it with:
+
+```bash
+gunicorn app:app
+```
+
+Here:
+
+```text
+app:app
+│   │
+│   └── Flask application object
+└────── Python file (app.py)
+```
+
+---
+
+#### Why not just use Python?
+
+During development, Flask can run its own development server:
+
+```bash
+flask run
+```
+
+But for production, you normally put a proper application server such as **Gunicorn** in front of your application.
+
+Gunicorn can create multiple **worker processes**:
+
+```text
+                 Gunicorn
+              /     |      \
+          Worker 1 Worker 2 Worker 3
+             ↓        ↓        ↓
+           Flask    Flask    Flask
+```
+
+This allows multiple requests to be handled concurrently across workers.
+
+---
+
+#### Gunicorn vs Uvicorn
+
+This is particularly important for your FastAPI learning:
+
+```text
+Flask
+  ↓
+WSGI
+  ↓
+Gunicorn
+```
+
+while:
+
+```text
+FastAPI
+  ↓
+ASGI
+  ↓
+Uvicorn
+```
+
+Gunicorn is traditionally a **WSGI server**, while Uvicorn is an **ASGI server**.
+
+There are also production setups where **Gunicorn manages Uvicorn workers** for FastAPI:
+
+```text
+              Gunicorn
+             /   |   \
+            ↓    ↓    ↓
+        Uvicorn Uvicorn Uvicorn
+            ↓     ↓      ↓
+          FastAPI applications
+```
+
+So remember:
+
+> **Gunicorn manages Python worker processes; WSGI/ASGI defines how the server communicates with the web application.**
+
+### 2.3.3 Hypercorn
+
+**Hypercorn** is another **Python web server**, similar to **Uvicorn**. It is used to run ASGI applications such as **FastAPI** and **Starlette**.
+
+The easiest way to understand it is:
+
+```text
+              ASGI Application
+                    │
+             ┌──────┴──────┐
+             ↓             ↓
+          Uvicorn       Hypercorn
+          ASGI Server   ASGI Server
+```
+
+Both can run your FastAPI application.
+
+---
+
+#### 1. What problem does Hypercorn solve?
+
+Your FastAPI code:
+
+```python
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def home():
+    return {"message": "Hello"}
+```
+
+is **not itself an HTTP server**.
+
+You need something that:
+
+- opens a network port
+- listens for HTTP connections
+- receives HTTP requests
+- communicates with your FastAPI application
+- sends responses back to clients
+
+That's where an ASGI server comes in.
+
+```text
+Browser
+   │
+   │ HTTP
+   ↓
+Hypercorn
+   │
+   │ ASGI
+   ↓
+FastAPI
+   │
+   ↓
+Your code
+```
+
+---
+
+#### 2. Hypercorn vs Uvicorn
+
+Both are ASGI servers.
+
+#### Uvicorn
+
+```bash
+uvicorn main:app
+```
+
+#### Hypercorn
+
+```bash
+hypercorn main:app
+```
+
+Both can run:
+
+```python
+async def home():
+    ...
+```
+
+and both understand the **ASGI interface**.
+
+---
+
+#### 3. Why have two servers?
+
+They have different design goals and feature sets.
+
+Hypercorn supports:
+
+- **ASGI**
+- **HTTP/1**
+- **HTTP/2**
+- **WebSockets**
+- TLS/SSL
+- multiple worker types
+- asyncio
+- Trio
+
+Uvicorn is also an ASGI server and is very commonly used with FastAPI.
+
+So you can think:
+
+```text
+                ASGI
+                  │
+        ┌─────────┴─────────┐
+        ↓                   ↓
+    Uvicorn              Hypercorn
+        │                   │
+        ↓                   ↓
+     FastAPI             FastAPI
+```
+
+---
+
+#### 4. What is HTTP/2?
+
+This is one reason you may encounter Hypercorn.
+
+Traditional HTTP/1.1:
+
+```text
+Request A → Response A
+Request B → Response B
+Request C → Response C
+```
+
+HTTP/2 allows multiple streams over one connection:
+
+```text
+              One TCP connection
+                     │
+       ┌─────────────┼─────────────┐
+       ↓             ↓             ↓
+   Stream A       Stream B      Stream C
+```
+
+This can improve communication efficiency, especially when a client is making many requests.
+
+---
+
+#### 5. Hypercorn and async
+
+Hypercorn works with Python's async ecosystem.
+
+For example:
+
+```python
+import asyncio
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+async def home():
+    await asyncio.sleep(2)
+    return {"message": "Hello"}
+```
+
+Run it:
+
+```bash
+hypercorn main:app
+```
+
+The architecture is:
+
+```text
+Hypercorn
+    ↓
+ASGI
+    ↓
+FastAPI
+    ↓
+Starlette
+    ↓
+asyncio / event loop
+    ↓
+Your async code
+```
+
+---
+
+#### 6. Hypercorn can use Trio
+
+This is a more advanced feature.
+
+Python has different async frameworks/models.
+
+One common one is:
+
+```text
+asyncio
+```
+
+Another is:
+
+```text
+Trio
+```
+
+Hypercorn can work with both.
+
+For example, conceptually:
+
+```text
+             Hypercorn
+                 │
+          ┌──────┴──────┐
+          ↓             ↓
+       asyncio         Trio
+          │             │
+          └──────┬──────┘
+                 ↓
+                ASGI
+```
+
+You don't need Trio for normal FastAPI development, but it's useful to know why Hypercorn exists.
+
+---
+
+#### 7. Hypercorn vs Gunicorn
+
+This distinction is important.
+
+#### Gunicorn
+
+Traditionally:
+
+```text
+Gunicorn
+   ↓
+WSGI
+   ↓
+Flask / Django
+```
+
+#### Hypercorn
+
+```text
+Hypercorn
+   ↓
+ASGI
+   ↓
+FastAPI / Starlette
+```
+
+However, Gunicorn can also be used to manage **Uvicorn workers** for ASGI applications:
+
+```text
+Gunicorn
+   │
+   ├── Uvicorn worker
+   ├── Uvicorn worker
+   └── Uvicorn worker
+             ↓
+          FastAPI
+```
+
+So don't simply memorize:
+
+> Gunicorn = WSGI only
+
+Modern deployments can combine Gunicorn with ASGI workers.
+
+---
+
+#### 8. Why do you usually see Uvicorn with FastAPI?
+
+You'll commonly see:
+
+```bash
+uvicorn main:app --reload
+```
+
+because Uvicorn is lightweight and very commonly used for FastAPI development and deployment.
+
+You may also see:
+
+```bash
+hypercorn main:app
+```
+
+Hypercorn is an **alternative**, not something you normally need to learn before building FastAPI applications.
+
+---
+
+#### The complete picture
+
+Since you've been learning these terms one by one, keep this diagram:
+
+```text
+                    PYTHON WEB
+                       │
+              ┌────────┴────────┐
+              │                 │
+            WSGI               ASGI
+              │                 │
+              │        ┌────────┼─────────┐
+              │        │        │         │
+              │     Uvicorn  Hypercorn   ...
+              │        │        │
+              ↓        └────┬───┘
+          Gunicorn          │
+              ↓             ↓
+           Flask         FastAPI
+          Django             │
+                             ↓
+                         Starlette
+                             │
+                             ↓
+                       Your API code
+```
+
+#### One-line definition
+
+> **Hypercorn is an ASGI server for Python that can run frameworks such as FastAPI and supports protocols and async backends including HTTP/2, WebSockets, asyncio, and Trio.**
+
+For your current **FastAPI/backend path**, understand **Uvicorn deeply first**; Hypercorn is mainly an alternative ASGI server you should recognize and understand at a conceptual level.
+
+### 2.3.4 Uvicorn
+
+Uvicorn is the ASGI server for FastAPI. It's a high-performance, production-ready server that is used to run the FastAPI application.
+
+```bash
+uvicorn app.main:app --reload
+```
+
+the `:` separates:
+
+```text
+module:file_or_package_path : FastAPI_variable
+```
+
+So:
+
+```bash
+uvicorn app.main:app
+```
+
+means:
+
+- `app.main` → Python module (`app/main.py`)
+- `app` → the FastAPI instance variable inside that file
+
+Example:
+
+```python
+# app/main.py
+
+from fastapi import FastAPI
+
+app = FastAPI()
+```
+
+Then start it with:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Another example:
+
+```python
+# server.py
+
+from fastapi import FastAPI
+
+my_api = FastAPI()
+```
+
+Then:
+
+```bash
+uvicorn server:my_api --reload
+```
+
+Here:
+
+- `server` = `server.py`
+- `my_api` = variable containing the FastAPI application
+
+Think of it as:
+
+```text
+<python module>:<FastAPI object>
+```
+
+So when you see:
+
+```bash
+uvicorn main:app
+```
+
+Uvicorn is effectively saying:
+
+> "Open `main.py` and find the variable named `app`."

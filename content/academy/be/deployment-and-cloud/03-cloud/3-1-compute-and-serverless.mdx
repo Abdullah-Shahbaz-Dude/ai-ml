@@ -1,0 +1,45 @@
+---
+title: "3.1 Compute & Serverless"
+description: "Subtopics: AWS EC2, Cold Starts and Serverless Limits."
+order: 1
+reference: "Beyond the books"
+subtopics: ["AWS EC2", "Cold Starts", "Serverless Limits"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 3.1.1 AWS EC2
+
+Virtual machines on AWS.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 3.1.2 Cold Starts
+
+Serverless and scaled-to-zero containers sleep. Wake cost is hundreds of ms to seconds.
+
+#### Why it matters
+
+A checkout that waits 3s on a cold function misses the SLO even if warm p99 is fine.
+
+#### How it is used
+
+Provisioned concurrency, smaller images, lazy imports, keep-alives. Measure cold vs warm separately. Not every path belongs on scale-to-zero.
+
+### 3.1.3 Serverless Limits
+
+Lambda/Cloud Functions: 15-minute max, 6MB sync payload (typical), burst concurrency, /tmp size.
+
+#### Why it matters
+
+A design that “almost” fits fails at the worst customer. Limits are part of the API.
+
+#### How it is used
+
+Read the quota sheet. Fan out large work to a queue + worker. Store blobs in object storage, not in the event. Request limit increases before launch.

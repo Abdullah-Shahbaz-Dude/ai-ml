@@ -4,7 +4,7 @@ import { academyAbs, academyJoin } from "@/lib/content/academyPaths";
 import { getAllBlogSlugs } from "@/lib/content/blogData";
 import { getQuestions } from "@/lib/content/practice";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
-import { trackForGrade, trackSubjectHref } from "@/lib/content/academyTracks";
+import { ACADEMY_TRACKS, trackForGrade, trackSubjectHref } from "@/lib/content/academyTracks";
 
 function normalizeSiteUrl(input: string) {
   const trimmed = input.trim().replace(/\/+$/, "");
@@ -182,6 +182,7 @@ export async function GET(request: Request) {
 
   // 6. AI & Machine Learning Track Hubs & Lessons
   const aiMlSections = [
+    "data-handling",
     "python",
     "math-for-ai",
     "machine-learning",
@@ -199,7 +200,7 @@ export async function GET(request: Request) {
   for (const sec of aiMlSections) {
     add(`/ai-ml/${sec}`, 0.85, "weekly");
     // These tracks use the academy format; their lessons are listed in section 7.
-    if (sec === "math-for-ai" || sec === "machine-learning" || sec === "deep-learning") continue;
+    if (sec in ACADEMY_TRACKS) continue;
     try {
       const topics = getAiMlSectionTopics(sec);
       for (const t of topics) {

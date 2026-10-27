@@ -1,0 +1,33 @@
+---
+title: "3.1 Encryption"
+description: "Subtopics: Encryption at Rest and Encryption in Transit."
+order: 1
+reference: "Beyond the books"
+subtopics: ["Encryption at Rest", "Encryption in Transit"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 3.1.1 Encryption at Rest
+
+Cloud disks, S3, and database storage use AES keys held in KMS. The app may also encrypt specific columns.
+
+#### Why it matters
+
+Hardware reuse, backup tapes, and stolen laptops should not dump the user table.
+
+#### How it is used
+
+Turn on default encryption for every bucket and RDS instance. Restrict KMS key users. Column encryption for SSNs when compliance asks — know the query tradeoffs.
+
+### 3.1.2 Encryption in Transit
+
+HTTPS to clients. TLS or mTLS between services. Encrypted DB connections.
+
+#### Why it matters
+
+The public internet and even a “private” VPC can be sniffed or MITM'd.
+
+#### How it is used
+
+HSTS, TLS 1.2+. Internal mesh (Istio, Linkerd) for mTLS. Disable plaintext listeners in prod.

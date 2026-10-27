@@ -1,0 +1,101 @@
+---
+title: "1.2 Latency & Throughput"
+description: "Subtopics: Latency, P99 Latency, Tail Latency, Throughput and Network Bottleneck."
+order: 2
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 1"
+subtopics: ["Latency", "P99 Latency", "Tail Latency", "Throughput", "Network Bottleneck"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 1. Original notes kept below; rewrite them in your own words.
+
+### 1.2.1 Latency
+
+Breakdown: DNS + TCP + TLS + TTFB + download. On the server: queue time vs handler time.
+
+#### Why it matters
+
+Users and SLOs care about time, not your CPU graph.
+
+#### How it is used
+
+Measure at the edge. Separate waiting vs running. Fix the largest slice first (usually the database or a missing timeout).
+
+### 1.2.2 P99 Latency
+
+If p50 is 40ms and p99 is 2s, averages lie. The tail is GC, lock wait, cold cache, noisy neighbor.
+
+#### Why it matters
+
+People remember the slow page. SLOs are usually written on a high percentile.
+
+#### How it is used
+
+Histogram latencies. Fix the tail (timeouts, hedged requests, better indexes), not only the mean. Never average averages across instances.
+
+### 1.2.3 Tail Latency
+
+A request that fans out to 20 shards waits for the slowest. The more hops, the worse the tail.
+
+#### Why it matters
+
+This is why microservices feel slower than a monolith even when each hop is “fast.”
+
+#### How it is used
+
+Hedge requests, cancel losers, cache, and reduce fan-out. Timeouts per hop. Isolate slow tenants.
+
+### 1.2.4 Throughput
+
+Capacity. Distinct from latency: you can have high RPS and bad p99, or low RPS and excellent latency.
+
+#### Why it matters
+
+Launches and batch jobs are throughput problems. Autoscale and shard from measured max RPS.
+
+#### How it is used
+
+Load-test with a realistic mix. Find the bottleneck (CPU, DB, lock). Tune that, then re-measure. Throughput without an error budget is vanity.
+
+### 1.2.5 Network Bottleneck
+
+A **Network Bottleneck** is the "straw" your data must travel through.
+
+If you try to send a 50MB JSON response to a user on slow mobile internet, it will feel broken.
+
+![Network bottleneck diagram](/obsidian/Pasted%20image%2020260407150521.png)
+
+---
+
+#### 1) Throughput & bandwidth
+
+Every network has a maximum bandwidth (Mbps/Gbps). If the payload is big, transfer time becomes seconds to minutes.
+
+---
+
+#### 2) Serialization & parsing
+
+Even after transfer:
+
+- server must serialize rows into JSON
+- browser must parse JSON back into objects
+
+Large payloads cost CPU.
+
+---
+
+#### 3) Packet loss
+
+Big downloads are more sensitive to packet loss and retransmits, especially on unstable connections.
+
+---
+
+#### 4) Cost and data caps
+
+- cloud providers charge for egress
+- users pay for data
+
+---
+
+#### Summary
+
+Pagination keeps payload sizes consistent, which keeps apps reliable.

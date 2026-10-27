@@ -1,0 +1,33 @@
+---
+title: "2.3 Event-Driven Architecture"
+description: "Subtopics: Event-Driven Architecture and Dead Letter Queue."
+order: 3
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 11"
+subtopics: ["Event-Driven Architecture", "Dead Letter Queue"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 11. Original notes kept below; rewrite them in your own words.
+
+### 2.3.1 Event-Driven Architecture
+
+A service writes an event to a bus. Others subscribe and update their own data.
+
+#### Why it matters
+
+You avoid a web of synchronous calls. New subscribers can appear without changing the publisher.
+
+#### How it is used
+
+Events are past tense and immutable. Include enough data (or a pointer). Design for at-least-once delivery: consumers must be idempotent.
+
+### 2.3.2 Dead Letter Queue
+
+After N retries, the broker moves the message to a DLQ. Humans or a replay job inspect it.
+
+#### Why it matters
+
+One bad payload should not retry forever and hide behind “queue lag.”
+
+#### How it is used
+
+Alert on DLQ depth. Fix the bug or the data, then replay. Do not silently drop — that is data loss.

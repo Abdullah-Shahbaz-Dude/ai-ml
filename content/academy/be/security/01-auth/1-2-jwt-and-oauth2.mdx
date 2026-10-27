@@ -1,0 +1,101 @@
+---
+title: "1.2 JWT & OAuth2"
+description: "Subtopics: JWT and OAuth, JWT Rotation, OAuth2 and FastAPI Authentication (JWT)."
+order: 2
+reference: "Beyond the books"
+subtopics: ["JWT and OAuth", "JWT Rotation", "OAuth2", "FastAPI Authentication (JWT)"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 1.2.1 JWT and OAuth
+
+OAuth 2.0 lets a user grant an app limited access. A JWT is a signed JSON token the API can verify without a session lookup (until you need revocation).
+
+#### Why it matters
+
+Stateless auth scales horizontally. OAuth is how “Sign in with Google” and third-party API access work.
+
+#### How it is used
+
+Prefer short-lived access tokens and rotate refresh tokens. Validate `iss`, `aud`, and expiry. Store secrets for signing in a vault, not in git. Treat JWTs as credentials — HTTPS only.
+
+### 1.2.2 JWT Rotation
+
+Publish a JWKS with current and previous keys. Sign new tokens with the new `kid`. After expiry of the old tokens, drop the old key.
+
+#### Why it matters
+
+A stolen signing key mints infinite admins until you rotate. Rotation limits the blast.
+
+#### How it is used
+
+Short access-token TTL (minutes). Rotate refresh tokens on use. Revoke families on logout or leak. Do not treat “stateless JWT” as “never revoke.”
+
+### 1.2.3 OAuth2
+
+Delegated access and social login.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 1.2.4 FastAPI Authentication (JWT)
+
+Implementing authentication in a FastAPI application with a PostgreSQL backend commonly follows **OAuth2 password flow** with **JWT**.
+
+---
+
+#### High-level workflow
+
+1. client sends username/password
+2. server validates user + password hash
+3. server issues JWT
+4. client sends JWT in `Authorization: Bearer ...`
+5. server validates token signature + expiry
+
+---
+
+#### Core components
+
+#### Database layer
+
+- store **hashed passwords**, never raw passwords
+- tables like `users(id, username, hashed_password, ...)`
+
+#### Password hashing
+
+Use `passlib[bcrypt]`:
+
+- verify: `verify(plain, hashed)`
+- hash: `hash(password)`
+
+#### JWT handling
+
+Common library: `python-jose`.
+
+A JWT contains:
+
+- header
+- payload (claims like `sub`, `exp`)
+- signature (protects integrity)
+
+#### FastAPI utilities
+
+FastAPI provides `OAuth2PasswordBearer` to extract and validate tokens.
+
+---
+
+#### Protecting routes
+
+```python
+@app.get("/users/me")
+def read_users_me(current_user: User = Depends(get_current_user)):
+    return current_user
+```
+
+`get_current_user` becomes the gatekeeper and returns `401` if token is invalid.

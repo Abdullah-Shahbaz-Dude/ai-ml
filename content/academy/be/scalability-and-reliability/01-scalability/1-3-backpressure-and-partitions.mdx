@@ -1,0 +1,33 @@
+---
+title: "1.3 Backpressure & Partitions"
+description: "Subtopics: Backpressure and Network Partitions."
+order: 3
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 8"
+subtopics: ["Backpressure", "Network Partitions"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 8. Original notes kept below; rewrite them in your own words.
+
+### 1.3.1 Backpressure
+
+Queues with a max depth; HTTP 429; TCP windows. The signal is “stop sending.”
+
+#### Why it matters
+
+Unbounded buffers become memory leaks, then outages. Dropping on the floor loses data.
+
+#### How it is used
+
+Bound every queue. Load-shed (reject) when full. In streams, use pull or explicit credits. Measure queue time, not only CPU.
+
+### 1.3.2 Network Partitions
+
+Not only “cable cut.” Overload, GC pauses, and firewall rules look like partitions.
+
+#### Why it matters
+
+Split-brain: two primaries accept writes. Merge is painful.
+
+#### How it is used
+
+Quorums (majority) so a minority cannot elect a second leader. Timeouts and fencing. Chaos-test partitions before they happen in prod.

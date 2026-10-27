@@ -1,0 +1,45 @@
+---
+title: "1.2 Kubernetes & Helm"
+description: "Subtopics: Kubernetes, Helm Charts and Service Discovery."
+order: 2
+reference: "Beyond the books"
+subtopics: ["Kubernetes", "Helm Charts", "Service Discovery"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 1.2.1 Kubernetes
+
+Kubernetes (k8s) runs containers on a pool of nodes. You declare a Deployment; the cluster keeps that many healthy Pods.
+
+#### Why it matters
+
+At more than a handful of hosts, SSH and systemd do not scale. k8s gives rolling updates, service DNS, and a common API.
+
+#### How it is used
+
+Package the app as a container. Write a Deployment + Service. Use probes and resource requests. Start simple — managed GKE/EKS/AKS — before running your own control plane.
+
+### 1.2.2 Helm Charts
+
+A chart is templates + `values.yaml`. `helm upgrade --install` renders and applies.
+
+#### Why it matters
+
+Raw YAML copy-paste diverges. Charts let you reuse the same Deployment pattern with different values per env.
+
+#### How it is used
+
+Keep values in git per environment. Pin chart versions. Avoid `latest`. Understand what the chart creates before you apply a third-party one.
+
+### 1.2.3 Service Discovery
+
+Instances come and go. Discovery (DNS, Consul, k8s Services, Eureka) maps a name like `billing` to healthy addresses.
+
+#### Why it matters
+
+Hardcoded IPs break on every deploy or autoscale event.
+
+#### How it is used
+
+Call `http://billing` via cluster DNS. Clients should still load-balance and retry. Cache lookups briefly; do not cache forever.

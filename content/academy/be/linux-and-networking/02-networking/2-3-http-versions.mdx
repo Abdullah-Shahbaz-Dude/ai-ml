@@ -1,0 +1,57 @@
+---
+title: "2.3 HTTP Versions"
+description: "Subtopics: HTTP/1.1, HTTP/2, HTTP/3 and HTTP/2 and HTTP/3."
+order: 3
+reference: "Xu, System Design Interview"
+subtopics: ["HTTP/1.1", "HTTP/2", "HTTP/3", "HTTP/2 and HTTP/3"]
+---
+
+> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+
+### 2.3.1 HTTP/1.1
+
+Classic request/response over TCP.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 2.3.2 HTTP/2
+
+Multiplexed streams on one connection.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 2.3.3 HTTP/3
+
+HTTP over QUIC/UDP.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 2.3.4 HTTP/2 and HTTP/3
+
+HTTP/2: many streams on one TLS connection. HTTP/3: QUIC avoids TCP head-of-line blocking and is friendlier on lossy mobile networks.
+
+#### Why it matters
+
+Dozens of small assets on HTTP/1.1 stall. Newer protocols cut latency for web and APIs.
+
+#### How it is used
+
+Enable at the CDN and load balancer. The app can often stay HTTP/1.1 on the private hop. Test gRPC (needs HTTP/2) end to end.

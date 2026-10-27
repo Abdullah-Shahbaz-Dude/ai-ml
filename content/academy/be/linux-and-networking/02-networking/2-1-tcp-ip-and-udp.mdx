@@ -1,0 +1,33 @@
+---
+title: "2.1 TCP/IP & UDP"
+description: "Subtopics: TCP vs UDP and UDP."
+order: 1
+reference: "Xu, System Design Interview"
+subtopics: ["TCP vs UDP", "UDP"]
+---
+
+> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+
+### 2.1.1 TCP vs UDP
+
+TCP retransmits and orders. UDP does not. HTTP and gRPC ride TCP (HTTP/3 uses QUIC over UDP).
+
+#### Why it matters
+
+Games, voice, and some telemetry want UDP. Banks want TCP (or QUIC with reliability).
+
+#### How it is used
+
+Default to TCP/HTTP. Use UDP when you will handle loss yourself. Open firewalls knowingly — UDP amplification is a DDoS classic.
+
+### 2.1.2 UDP
+
+Connectionless datagrams and when to use them.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.

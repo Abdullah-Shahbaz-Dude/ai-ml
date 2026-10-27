@@ -1,0 +1,33 @@
+---
+title: "3.1 Replication"
+description: "Subtopics: Replication and Read Replicas."
+order: 1
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 5"
+subtopics: ["Replication", "Read Replicas"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 5. Original notes kept below; rewrite them in your own words.
+
+### 3.1.1 Replication
+
+Streaming replication keeps a standby almost in sync. Async is faster for the primary; sync waits for the standby (safer, slower).
+
+#### Why it matters
+
+A single disk is not a durability story. Replicas are also your HA and analytics source.
+
+#### How it is used
+
+Pick async vs sync from your RPO. Monitor replication slots and disk. Test failover; untested replicas are fiction.
+
+### 3.1.2 Read Replicas
+
+The primary takes writes. Replicas apply the same WAL/binlog and answer SELECTs. Replication lag is the catch.
+
+#### Why it matters
+
+Most apps are read-heavy. Replicas scale reads without sharding yet.
+
+#### How it is used
+
+Send reporting and cache-fill to replicas. Keep “read your writes” (checkout, settings) on the primary. Monitor lag; fail reads to primary if lag is too high.

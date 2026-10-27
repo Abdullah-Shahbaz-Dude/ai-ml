@@ -1,0 +1,45 @@
+---
+title: "4.2 Locking & Deadlocks"
+description: "Subtopics: Optimistic Locking, Pessimistic Locking and Deadlocks."
+order: 2
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 7"
+subtopics: ["Optimistic Locking", "Pessimistic Locking", "Deadlocks"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 7. Original notes kept below; rewrite them in your own words.
+
+### 4.2.1 Optimistic Locking
+
+Row has `version`. `UPDATE ... WHERE version = 3` returns 0 rows if someone else won. You reload and try again.
+
+#### Why it matters
+
+No long locks. Works well when conflicts are rare.
+
+#### How it is used
+
+Expose the version to the client (ETag). On conflict return 409. Bad for hot counters — use atomic increments or a queue instead.
+
+### 4.2.2 Pessimistic Locking
+
+`SELECT ... FOR UPDATE` holds a row lock in a transaction.
+
+#### Why it matters
+
+When two writers must not interleave (inventory 1 left), waiting is safer than lost updates.
+
+#### How it is used
+
+Keep the transaction tiny. Locks plus slow HTTP inside the transaction = deadlock city. Timeouts on lock wait.
+
+### 4.2.3 Deadlocks
+
+A waits for B's row; B waits for A's. Postgres aborts one with an error you must retry.
+
+#### Why it matters
+
+They show up under load and look like random 500s.
+
+#### How it is used
+
+Lock rows in a consistent order. Short transactions. Retry the aborted one. Log the deadlock detail — it names the two queries.

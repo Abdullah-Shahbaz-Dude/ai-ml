@@ -43,6 +43,35 @@ type Props = {
   educationalLevel?: string;
 };
 
+/**
+ * Adds a "coming soon" section for every planned subtopic (frontmatter `subtopics`)
+ * that has no `### N.M.K` heading in the body yet, so skeleton topics still show
+ * their full subtopic list. Written sections replace the placeholders automatically.
+ */
+function withPlannedSubtopics(
+  body: string,
+  title: string,
+  reference?: string,
+  subtopics?: string[],
+): string {
+  if (!subtopics || subtopics.length === 0) return body;
+  const code = title.match(/^\s*(\d+\.\d+)\b/)?.[1];
+  if (!code) return body;
+
+  let markdown = body.trim();
+  if (!markdown) {
+    const refLine = reference ? `> **Book reference:** ${reference}\n\n` : "";
+    markdown = `${refLine}## Introduction\n\n_Content coming soon._`;
+  }
+
+  subtopics.forEach((name, i) => {
+    const number = `${code}.${i + 1}`;
+    const written = new RegExp(`^###\\s+${number.replace(/\./g, "\\.")}\\s`, "m").test(markdown);
+    if (!written) markdown += `\n\n### ${number} ${name}\n\n_Content coming soon._`;
+  });
+  return markdown;
+}
+
 /** Server-rendered academy reader shared by /academy and other academy-format tracks. */
 export default async function AcademyLessonView({
   grade,
@@ -121,6 +150,14 @@ export default async function AcademyLessonView({
       theoryContent = "## Content coming soon";
     }
   }
+
+  // Planned subtopics from frontmatter become "coming soon" sections until written
+  theoryContent = withPlannedSubtopics(
+    theoryContent,
+    String(meta.frontmatter.title ?? ""),
+    meta.frontmatter.reference,
+    meta.frontmatter.subtopics,
+  );
 
   // Resolve Associated Exercise (questions & markdown)
   const exerciseData = await resolveAssociatedExercise(

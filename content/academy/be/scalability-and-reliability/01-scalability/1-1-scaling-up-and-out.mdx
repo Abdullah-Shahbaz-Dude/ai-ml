@@ -1,0 +1,45 @@
+---
+title: "1.1 Scaling Up & Out"
+description: "Subtopics: Horizontal Scaling, Vertical Scaling and Autoscaling."
+order: 1
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 1"
+subtopics: ["Horizontal Scaling", "Vertical Scaling", "Autoscaling"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 1. Original notes kept below; rewrite them in your own words.
+
+### 1.1.1 Horizontal Scaling
+
+Scale-out: more replicas behind a balancer. Requires the app to be mostly stateless.
+
+#### Why it matters
+
+Vertical scaling hits a ceiling (one box, one failure domain). Horizontal scaling is how the web grew.
+
+#### How it is used
+
+Put session and files in shared stores. Make each instance disposable. Databases scale out later via read replicas and sharding — that is harder than scaling the app tier.
+
+### 1.1.2 Vertical Scaling
+
+Scale-up: bigger instance type. Simple, until you max the largest SKU or need redundancy.
+
+#### Why it matters
+
+A single fat box can be enough for an early product. It is also a single point of failure.
+
+#### How it is used
+
+Use it for sticky stateful systems (a primary DB) while you plan replicas. Pair with backups and a failover story. Do not pretend a 64-core VM is a platform.
+
+### 1.1.3 Autoscaling
+
+A controller watches a metric and changes replica count. Scale out when busy, in when idle (within a min/max).
+
+#### Why it matters
+
+Fixed capacity wastes money at night and falls over at launch. Autoscaling matches spend to load.
+
+#### How it is used
+
+Scale on something that tracks user pain (RPS, queue lag), not only CPU. Set a max so a retry storm cannot bill you into bankruptcy. Cool down so you do not flap.

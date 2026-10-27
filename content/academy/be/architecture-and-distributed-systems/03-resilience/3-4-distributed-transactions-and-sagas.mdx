@@ -1,0 +1,33 @@
+---
+title: "3.4 Distributed Transactions & Sagas"
+description: "Subtopics: Distributed Transactions and Saga Pattern."
+order: 4
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 9"
+subtopics: ["Distributed Transactions", "Saga Pattern"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 9. Original notes kept below; rewrite them in your own words.
+
+### 3.4.1 Distributed Transactions
+
+Work across services.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 3.4.2 Saga Pattern
+
+Order service reserves stock; payment charges; shipping books a label. If payment fails, a compensating event releases stock.
+
+#### Why it matters
+
+Distributed systems cannot share one ACID transaction easily. Sagas keep data consistent enough without 2PC everywhere.
+
+#### How it is used
+
+Choreography (events) or orchestration (a workflow engine). Compensations must be idempotent. You will have windows of “odd” state — design the UI for it.

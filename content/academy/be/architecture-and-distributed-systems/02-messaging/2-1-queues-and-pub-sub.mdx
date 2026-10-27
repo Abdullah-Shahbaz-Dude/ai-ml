@@ -1,0 +1,33 @@
+---
+title: "2.1 Queues & Pub/Sub"
+description: "Subtopics: Message Queues and Pub/Sub."
+order: 1
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 11"
+subtopics: ["Message Queues", "Pub/Sub"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 11. Original notes kept below; rewrite them in your own words.
+
+### 2.1.1 Message Queues
+
+SQS, RabbitMQ, Kafka (log), Redis lists: the producer enqueues; workers dequeue and process.
+
+#### Why it matters
+
+Slow work (email, video, billing) should not sit on a web thread. Queues absorb spikes.
+
+#### How it is used
+
+Publish after the DB commit (or use outbox). Set visibility timeouts. Dead-letter poison messages. Scale consumers with queue depth.
+
+### 2.1.2 Pub/Sub
+
+Publish once, many subscribers.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.

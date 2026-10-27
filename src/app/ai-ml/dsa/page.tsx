@@ -1,19 +1,18 @@
-import { Suspense } from "react";
+import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import TrackPageSkeleton from "../components/TrackPageSkeleton";
-import DSAClient from "./DSAClient";
+import { getTrack } from "@/lib/content/academyTracks";
 
 type Props = {
-  searchParams?: Promise<{ view?: string }>;
+  searchParams: Promise<{ view?: string }>;
 };
 
-export default async function DSAPage({ searchParams }: Props) {
-  const resolvedParams = searchParams ? await searchParams : {};
-  const view = resolveAcademyIndexView(resolvedParams);
-
+export default async function DsaPage({ searchParams }: Props) {
+  const view = resolveAcademyIndexView(await searchParams);
   return (
-    <Suspense fallback={<TrackPageSkeleton />}>
-      <DSAClient view={view} />
-    </Suspense>
+    <TrackSubjectIndex
+      trackId="dsa"
+      subject={getTrack("dsa").subjects[0]}
+      view={view}
+    />
   );
 }

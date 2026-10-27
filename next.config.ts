@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
+import { LEGACY_TRACK_REDIRECTS } from "./src/lib/content/legacyTrackRedirects";
 
 /** @type {import('@next/mdx').NextConfigWithMDX} */
 const nextConfig: NextConfig = {
@@ -14,6 +15,13 @@ const nextConfig: NextConfig = {
     "/ai-ml/math-for-ai/**": ["./content/academy/ai-ml/**/*"],
     "/ai-ml/machine-learning/**": ["./content/academy/ml/**/*"],
     "/ai-ml/deep-learning/**": ["./content/academy/dl/**/*"],
+    "/ai-ml/python/**": ["./content/academy/py/**/*"],
+    "/ai-ml/data-handling/**": ["./content/academy/dh/**/*"],
+    "/ai-ml/dsa/**": ["./content/academy/dsa/**/*"],
+    "/ai-ml/generative-ai-llms/**": ["./content/academy/gai/**/*"],
+    "/ai-ml/ai-engineering/**": ["./content/academy/aie/**/*"],
+    "/ai-ml/backend-engineering/**": ["./content/academy/be/**/*"],
+    "/ai-ml/ai-specializations/**": ["./content/academy/aisp/**/*"],
   },
 
   async rewrites() {
@@ -113,6 +121,7 @@ const nextConfig: NextConfig = {
         destination: "/ai-ml/machine-learning/:path*",
         permanent: true,
       },
+      ...LEGACY_TRACK_REDIRECTS,
       // Old Deep Learning placeholder URLs -> academy-format tabs.
       { source: "/ai-ml/deep-learning/transformers/attention-mechanism", destination: "/ai-ml/deep-learning/sequences-and-transformers/attention-and-transformers/4-1-attention-mechanisms", permanent: true },
       { source: "/ai-ml/deep-learning/transformers", destination: "/ai-ml/deep-learning/sequences-and-transformers/attention-and-transformers/4-4-the-transformer-architecture", permanent: true },

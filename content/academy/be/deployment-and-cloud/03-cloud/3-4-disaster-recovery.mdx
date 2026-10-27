@@ -1,0 +1,57 @@
+---
+title: "3.4 Disaster Recovery"
+description: "Subtopics: Backups, Disaster Recovery, Failover and Multi-Region Deployments."
+order: 4
+reference: "Beyond the books"
+subtopics: ["Backups", "Disaster Recovery", "Failover", "Multi-Region Deployments"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 3.4.1 Backups
+
+A backup is a point-in-time copy: snapshots, logical dumps, or WAL archiving. It is useless until you have restored it once.
+
+#### Why it matters
+
+Disks fail. Migrations go wrong. Ransomware happens. Uptime is not the same as durable data.
+
+#### How it is used
+
+Automate daily (or continuous) backups. Store them in another account or region. Test restore on a schedule. Define RPO (how much data you can lose) and RTO (how fast you must be back).
+
+### 3.4.2 Disaster Recovery
+
+RPO/RTO, backup locations, who declares a disaster, and the order of restore (IAM → data → apps → DNS).
+
+#### Why it matters
+
+HA handles instance death. DR handles “the region is gone” or “we dropped the table.”
+
+#### How it is used
+
+Backups in another account. Run a restore game day twice a year. The doc lives where on-call can open it at 3am.
+
+### 3.4.3 Failover
+
+DNS, anycast, or a floating IP moves clients. For databases, a replica is promoted and the old primary is fenced.
+
+#### Why it matters
+
+HA is not “we have a replica.” HA is a rehearsed promotion with a known RTO.
+
+#### How it is used
+
+Health-check the primary. Automate promotion carefully (split-brain is worse than downtime). Document the human steps. Game-day it.
+
+### 3.4.4 Multi-Region Deployments
+
+Active-passive: traffic fails over. Active-active: both regions serve, data syncs.
+
+#### Why it matters
+
+One region outage (or a law) should not zero the product.
+
+#### How it is used
+
+Data gravity is the hard part. Pin a user's writes to a home region or use a globally consistent store. Practice failover; DNS TTLs lie.

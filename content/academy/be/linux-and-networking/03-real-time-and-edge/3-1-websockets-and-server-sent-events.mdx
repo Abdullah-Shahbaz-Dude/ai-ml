@@ -1,0 +1,33 @@
+---
+title: "3.1 WebSockets & Server-Sent Events"
+description: "Subtopics: WebSockets and Server-Sent Events."
+order: 1
+reference: "Xu, System Design Interview"
+subtopics: ["WebSockets", "Server-Sent Events"]
+---
+
+> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+
+### 3.1.1 WebSockets
+
+After an HTTP upgrade, both sides send frames until someone closes. Good for chat, presence, and live boards.
+
+#### Why it matters
+
+Polling every second is wasteful and laggy. WebSockets push in milliseconds.
+
+#### How it is used
+
+Terminate at a sticky or pub/sub-aware layer (socket.io + Redis). Heartbeat so idle load balancers do not kill the socket. Fall back to SSE or polling on hostile networks.
+
+### 3.1.2 Server-Sent Events
+
+SSE is one-way (server → client) over HTTP. The browser `EventSource` API reconnects for you.
+
+#### Why it matters
+
+Simpler than WebSockets when you only need pushes: feeds, progress bars, notifications.
+
+#### How it is used
+
+`Content-Type: text/event-stream`. Disable proxy buffering. Send comments as keepalives. Use WebSockets when the client must send high-rate data back.

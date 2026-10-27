@@ -1,0 +1,45 @@
+---
+title: "3.1 Timeouts, Retries & Backoff"
+description: "Subtopics: Timeouts, Retries and Exponential Backoff."
+order: 1
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 8"
+subtopics: ["Timeouts", "Retries", "Exponential Backoff"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 8. Original notes kept below; rewrite them in your own words.
+
+### 3.1.1 Timeouts
+
+A timeout is the longest you wait for a connect, a write, or a full response. Every outbound call needs one.
+
+#### Why it matters
+
+If service B hangs, threads or async slots in A fill up. Then A hangs for its callers. Timeouts stop the pile-up.
+
+#### How it is used
+
+Set connect timeout short (hundreds of ms) and request timeout based on the SLA (for example 2s). Timeouts must be *shorter* than the caller's own deadline, or the caller gives up first.
+
+### 3.1.2 Retries
+
+Retries re-issue a request after a timeout, 502, or connection reset. They help when a single instance blipped.
+
+#### Why it matters
+
+Networks and restarts are normal. Blind retries, though, can turn a small outage into a retry storm that knocks the system over again.
+
+#### How it is used
+
+Retry only idempotent calls (GET, PUT with an idempotency key). Cap attempts (for example 3). Add jittered backoff. Do not retry 400 or 401 — those will fail the same way.
+
+### 3.1.3 Exponential Backoff
+
+After failure *n*, wait about `base * 2^n` plus random jitter before the next try. Example: 200ms, 400ms, 800ms.
+
+#### Why it matters
+
+If every client retries at the same instant, the recovering service dies again. Jitter spreads the load.
+
+#### How it is used
+
+Pair with a max wait and a max attempt count. Use full jitter (pick a random delay up to the cap) rather than a fixed schedule.

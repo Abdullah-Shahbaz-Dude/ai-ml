@@ -1,0 +1,78 @@
+---
+title: "1.3 Schema Design"
+description: "Subtopics: ERD, Normalization and Normalization."
+order: 3
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 2"
+subtopics: ["ERD", "Normalization", "Normalization"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 2. Original notes kept below; rewrite them in your own words.
+
+### 1.3.1 ERD
+
+Entity-relationship diagrams for design.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 1.3.2 Normalization
+
+Reduce redundancy in schemas.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 1.3.3 Normalization
+
+Normalization is the process of organizing a database to reduce **redundancy** (repeating data) and improve **data integrity** (making sure data is accurate).
+
+Think of it like cleaning a messy room: instead of throwing everything into one giant box, you put clothes in the dresser, books on the shelf, and tools in the garage. In a database, we do this using "Normal Forms."
+
+---
+
+#### The Core Concept: The "Key" Rule
+
+There is a famous saying in database design:
+
+> "Every non-key attribute must provide a fact about **the key, the whole key, and nothing but the key** (so help me Codd)."
+
+---
+
+#### The Three Main Stages (Normal Forms)
+
+#### 1NF: Atomic Data
+
+Every cell in your table must contain only **one** value. No lists or multiple items in a single box.
+
+- **The Problem:** Storing "Physics, Math" in a single `Subjects` column.
+- **The Fix:** Split them into separate rows so every entry is atomic.
+
+#### 2NF: No Partial Dependencies
+
+This applies if you have a composite key (a primary key made of two columns). Every other column must depend on **both** parts of that key.
+
+- **The Problem:** A table with `Student_ID`, `Course_ID`, and `Course_Location`. The location depends only on `Course_ID`.
+- **The Fix:** Move `Course_ID` and `Course_Location` to their own table.
+
+#### 3NF: No Transitive Dependencies
+
+A column should not depend on another column that isn't the primary key.
+
+- **The Problem:** A table with `Student_ID`, `Zip_Code`, and `City`. The `City` depends on the `Zip_Code`.
+- **The Fix:** Create a separate table for zip codes and cities.
+
+---
+
+#### When to Stop?
+
+In the real world, most developers stop at **3NF**. Going further (BCNF / 4NF) is usually unnecessary for standard web applications.

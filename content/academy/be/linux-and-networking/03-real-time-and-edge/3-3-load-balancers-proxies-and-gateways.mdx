@@ -1,0 +1,45 @@
+---
+title: "3.3 Load Balancers, Proxies & Gateways"
+description: "Subtopics: Load Balancing, Reverse Proxies and API Gateways."
+order: 3
+reference: "Xu, System Design Interview"
+subtopics: ["Load Balancing", "Reverse Proxies", "API Gateways"]
+---
+
+> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+
+### 3.3.1 Load Balancing
+
+A load balancer sits in front of a pool of app instances and picks one for each request. Algorithms include round-robin, least connections, and consistent hashing.
+
+#### Why it matters
+
+One process cannot serve all users. Balancing lets you add machines and survive a single instance dying.
+
+#### How it is used
+
+Health checks remove bad instances from the pool. Sticky sessions are a last resort — prefer stateless apps and shared stores (Redis, DB) so any instance can handle any user.
+
+### 3.3.2 Reverse Proxies
+
+A reverse proxy accepts traffic from the internet and forwards it to origin servers. nginx, Caddy, Envoy, and cloud load balancers all play this role.
+
+#### Why it matters
+
+Clients never talk to app processes directly. The proxy can terminate TLS, compress responses, cache static files, and apply rate limits in one place.
+
+#### How it is used
+
+Point DNS at the proxy. The proxy routes by host or path to the right service. Internal services stay on a private network.
+
+### 3.3.3 API Gateways
+
+An API gateway is a reverse proxy with product features: authentication, rate limits, request transformation, and routing to microservices.
+
+#### Why it matters
+
+Without a gateway, every service reimplements auth and CORS. Clients would need to know dozens of internal URLs.
+
+#### How it is used
+
+The client calls one hostname. The gateway checks the token, applies a plan limit, then forwards to `users`, `orders`, or `billing`. Keep business logic in the services, not in the gateway.

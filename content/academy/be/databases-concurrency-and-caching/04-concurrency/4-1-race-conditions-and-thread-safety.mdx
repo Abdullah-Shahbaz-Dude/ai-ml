@@ -1,0 +1,33 @@
+---
+title: "4.1 Race Conditions & Thread Safety"
+description: "Subtopics: Race Conditions and Thread Safety."
+order: 1
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 7"
+subtopics: ["Race Conditions", "Thread Safety"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 7. Original notes kept below; rewrite them in your own words.
+
+### 4.1.1 Race Conditions
+
+Shared mutable state without sync.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 4.1.2 Thread Safety
+
+Two threads increment a counter: you can lose an update. Maps, lists, and “simple” caches are usual suspects.
+
+#### Why it matters
+
+Races pass tests and fail in prod. They corrupt money and sessions.
+
+#### How it is used
+
+Prefer immutability and per-request state. Use concurrent structures or a single-threaded event loop carefully. Do not share a DB connection across threads.

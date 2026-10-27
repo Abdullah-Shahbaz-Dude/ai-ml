@@ -1,31 +1,18 @@
-import { Suspense } from "react";
+import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import { getLearnExtras } from "@/lib/content/courseExtras";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
-import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
-import { getLearnVideos } from "@/lib/content/learnVideos";
-import TrackPageSkeleton from "../components/TrackPageSkeleton";
-import DataHandlingClient from "./DataHandlingClient";
+import { getTrack } from "@/lib/content/academyTracks";
 
 type Props = {
   searchParams: Promise<{ view?: string }>;
 };
 
-export default async function Page({ searchParams }: Props) {
+export default async function DataHandlingPage({ searchParams }: Props) {
   const view = resolveAcademyIndexView(await searchParams);
-  const topics = getAiMlSectionTopics("data-handling");
-  const videos = view === "lectures" ? getLearnVideos("data-handling") : null;
-  const extras = isCourseExtraKind(view)
-    ? getLearnExtras("data-handling", view)
-    : null;
   return (
-    <Suspense fallback={<TrackPageSkeleton />}>
-      <DataHandlingClient
-        topics={topics}
-        view={view}
-        videos={videos}
-        extras={extras}
-      />
-    </Suspense>
+    <TrackSubjectIndex
+      trackId="data-handling"
+      subject={getTrack("data-handling").subjects[0]}
+      view={view}
+    />
   );
 }

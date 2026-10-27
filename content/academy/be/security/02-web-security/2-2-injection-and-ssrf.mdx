@@ -1,0 +1,33 @@
+---
+title: "2.2 Injection & SSRF"
+description: "Subtopics: SQL Injection and SSRF."
+order: 2
+reference: "Beyond the books"
+subtopics: ["SQL Injection", "SSRF"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 2.2.1 SQL Injection
+
+`'` OR 1=1 --` in a form field. The database executes the attacker's SQL.
+
+#### Why it matters
+
+This still dumps tables in 2026 when someone concatenates strings.
+
+#### How it is used
+
+Parameterized queries only. Never build SQL with string plus user input. Least-privilege DB users. WAF is a seatbelt, not the engine.
+
+### 2.2.2 SSRF
+
+“Preview this link” that hits `169.254.169.254` or `http://localhost:6379`.
+
+#### Why it matters
+
+Cloud IAM credentials live on the metadata IP. Internal admin apps assume they are not reachable from the internet.
+
+#### How it is used
+
+Allowlist schemes and hosts. Block link-local and private ranges. IMDSv2. Do not pass raw URLs from users into your HTTP client.

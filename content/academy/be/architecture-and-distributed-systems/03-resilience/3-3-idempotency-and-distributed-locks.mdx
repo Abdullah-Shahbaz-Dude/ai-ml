@@ -1,0 +1,33 @@
+---
+title: "3.3 Idempotency & Distributed Locks"
+description: "Subtopics: Idempotency and Distributed Locks."
+order: 3
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 8–9"
+subtopics: ["Idempotency", "Distributed Locks"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 8–9. Original notes kept below; rewrite them in your own words.
+
+### 3.3.1 Idempotency
+
+GET is naturally idempotent. POST often is not — a double-click can charge twice. An idempotency key lets the server return the first result again.
+
+#### Why it matters
+
+Retries and duplicate webhooks are normal. Without idempotency you create double orders.
+
+#### How it is used
+
+Client sends `Idempotency-Key`. Server stores the response by key for 24h. Unique constraints in the DB are the last line of defense.
+
+### 3.3.2 Distributed Locks
+
+You set a key with a TTL. Only the holder runs the critical section. Redlock and friends try to make this safer.
+
+#### Why it matters
+
+In-process mutexes do not work across pods.
+
+#### How it is used
+
+Always TTL so a dead holder cannot lock forever. Use fencing tokens for correctness. If you need a lock for money, prefer the database transaction.

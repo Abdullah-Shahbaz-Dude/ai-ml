@@ -1,11 +1,6 @@
-import { Suspense } from "react";
+import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
 import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import { getBackendLearnTopics } from "@/lib/content/learnBackendContent";
-import { getLearnVideos } from "@/lib/content/learnVideos";
-import { getLearnExtras } from "@/lib/content/courseExtras";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
-import TrackPageSkeleton from "../components/TrackPageSkeleton";
-import BackendClient from "./BackendClient";
+import { getTrack } from "@/lib/content/academyTracks";
 
 type Props = {
   searchParams: Promise<{ view?: string }>;
@@ -13,21 +8,11 @@ type Props = {
 
 export default async function BackendEngineeringPage({ searchParams }: Props) {
   const view = resolveAcademyIndexView(await searchParams);
-  const learnTopics = getBackendLearnTopics();
-  const videos =
-    view === "lectures" ? getLearnVideos("backend-engineering") : null;
-  const extras = isCourseExtraKind(view)
-    ? getLearnExtras("backend-engineering", view)
-    : null;
-
   return (
-    <Suspense fallback={<TrackPageSkeleton />}>
-      <BackendClient
-        view={view}
-        learnTopics={learnTopics}
-        videos={videos}
-        extras={extras}
-      />
-    </Suspense>
+    <TrackSubjectIndex
+      trackId="backend-engineering"
+      subject={getTrack("backend-engineering").subjects[0]}
+      view={view}
+    />
   );
 }

@@ -1,0 +1,33 @@
+---
+title: "5.3 CDN & Edge Caching"
+description: "Subtopics: CDN and Edge Caching."
+order: 3
+reference: "Xu, System Design Interview"
+subtopics: ["CDN", "Edge Caching"]
+---
+
+> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+
+### 5.3.1 CDN
+
+A content delivery network stores copies of assets at PoPs. The user hits the nearest edge instead of your origin.
+
+#### Why it matters
+
+Origin bandwidth and latency dominate global apps. A CDN cuts TTFB for images, JS, and cacheable APIs.
+
+#### How it is used
+
+Put the CDN in front of object storage or the app. Set `Cache-Control`. Purge on deploy when filenames are not hashed. Never cache authenticated HTML unless you know the keying rules.
+
+### 5.3.2 Edge Caching
+
+Cache close to the user.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.

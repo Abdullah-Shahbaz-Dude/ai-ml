@@ -1,0 +1,45 @@
+---
+title: "3.3 CAP & Consistency"
+description: "Subtopics: CAP Theorem, Eventual Consistency and Leader Election."
+order: 3
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 9"
+subtopics: ["CAP Theorem", "Eventual Consistency", "Leader Election"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 9. Original notes kept below; rewrite them in your own words.
+
+### 3.3.1 CAP Theorem
+
+If two datacenters cannot talk, a CP system refuses some writes; an AP system accepts them and reconciles later.
+
+#### Why it matters
+
+It is the vocabulary for “why is this database like this?” It is not an excuse to skip backups.
+
+#### How it is used
+
+Postgres primary + failover is mostly CP. Dynamo-style stores lean AP with conflict rules. Choose per use case (ledger vs likes).
+
+### 3.3.2 Eventual Consistency
+
+After a write, some nodes or services have not seen it yet. Given time and no new writes, they converge.
+
+#### Why it matters
+
+This is the cost of availability and partition tolerance. Denying it leads to hidden bugs (“I saved but the list is empty”).
+
+#### How it is used
+
+Show “processing…” states. Read-your-writes via sticky primary or version tokens. Do not mix strongly consistent billing with casual list views without a plan.
+
+### 3.3.3 Leader Election
+
+ZooKeeper, etcd, Consul, or DB leases: candidates race; one holds a lock with a TTL and heartbeats.
+
+#### Why it matters
+
+Two crons billing the same invoice is a saga you did not want.
+
+#### How it is used
+
+On lock loss, stop immediately. Fence tokens so a stale leader's writes are rejected. Prefer “all instances can work” when you can — election is extra failure mode.

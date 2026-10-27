@@ -121,8 +121,8 @@ export async function resolveAssociatedExercise(
       candidateSlugs.push(`exercise-${mathMatch[1]}-${mathMatch[2]}`);
     }
 
-    // Case 3: Physics / Computer Science common question files
-    if (subject === "physics" || subject === "computer") {
+    // Case 3: chapter-level question files (Physics, Computer Science, Python, …)
+    {
       candidateSlugs.push(
         "questions-multiple-choice",
         "questions-short-answer",

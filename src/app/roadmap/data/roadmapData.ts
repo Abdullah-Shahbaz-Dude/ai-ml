@@ -202,7 +202,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Write clean, vectorized Python syntax, dynamic typing rules, loop mechanics, and functional scopes.",
         keySkills: ["Dynamic Typing", "Control Loops", "f-strings", "Function Scopes"],
-        lessonHref: "/ai-ml/python/basic/basic-python-syntax-and-structure",
+        lessonHref: "/ai-ml/python/foundations/syntax-basics/2-1-statements-indentation-and-comments",
         labSlug: "sorting-algorithms",
         labTitle: "Sorting Algorithms Benchmark",
         hasVideo: false,
@@ -216,7 +216,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Understand immutability, first-class functions, closures, list comprehensions, and lambda expressions.",
         keySkills: ["Closures", "Higher-Order Functions", "Lambdas", "Comprehensions"],
-        lessonHref: "/ai-ml/python/fundamentals",
+        lessonHref: "/ai-ml/python/data-types-and-operators",
         hasVideo: false,
       },
       {
@@ -228,7 +228,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Build modular class hierarchies, encapsulation, and composition patterns used in PyTorch nn.Module.",
         keySkills: ["Custom Classes", "Inheritance", "MRO (Method Resolution Order)", "Mixins"],
-        lessonHref: "/ai-ml/python/oop-advanced",
+        lessonHref: "/ai-ml/python/object-oriented-python",
         hasVideo: false,
       },
       {
@@ -240,7 +240,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Implement custom container protocols, iterators, generators, and callable instances.",
         keySkills: ["__iter__ & __next__", "__call__ Prototypes", "Context Managers", "__getitem__"],
-        lessonHref: "/ai-ml/python/oop-advanced",
+        lessonHref: "/ai-ml/python/object-oriented-python",
         hasVideo: false,
       },
       {
@@ -527,7 +527,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Load tabular datasets, handle corrupt records, and preserve distribution statistics across missing attributes.",
         keySkills: ["Pandas / Polars DataFrames", "Missing Value Imputation", "Outlier Truncation", "Schema Validation"],
-        lessonHref: "/ai-ml/data-handling/data-preprocessing",
+        lessonHref: "/ai-ml/data-handling/cleaning-and-wrangling",
         hasVideo: false,
       },
       {
@@ -539,7 +539,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Apply median, KNN, and iterative MICE imputation without collapsing feature variance.",
         keySkills: ["Mean/Median Imputation", "KNN Imputation", "MICE Algorithms", "Missing Indicator Masks"],
-        lessonHref: "/ai-ml/data-handling/data-preprocessing",
+        lessonHref: "/ai-ml/data-handling/cleaning-and-wrangling",
         hasVideo: false,
       },
       {
@@ -551,7 +551,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Transform raw non-linear data into zero-centered, normalized Gaussian distributions suitable for deep neural networks.",
         keySkills: ["StandardScaler (Z-Score)", "MinMax Normalization", "RobustScaler (IQR)", "Box-Cox Transform"],
-        lessonHref: "/ai-ml/data-handling/feature-engineering",
+        lessonHref: "/ai-ml/data-handling/visualization-and-pipelines/pipelines/2-1-preparing-features-for-ml",
         labSlug: "normal-dist",
         labTitle: "Gaussian Distribution & Variance",
         hasVideo: false,
@@ -565,7 +565,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Encode high-cardinality nominal variables into dense representations while avoiding target leakage.",
         keySkills: ["One-Hot Encoding", "Target Encoding", "Weight of Evidence (WoE)", "Feature Crosses"],
-        lessonHref: "/ai-ml/data-handling/feature-engineering",
+        lessonHref: "/ai-ml/data-handling/visualization-and-pipelines/pipelines/2-1-preparing-features-for-ml",
         hasVideo: false,
       },
       {
@@ -577,7 +577,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Construct zero-copy columnar data loading pipelines capable of saturating multi-GPU deep learning training clusters.",
         keySkills: ["Parquet Columnar Format", "Apache Arrow In-Memory", "Batched Streaming DataLoaders", "Zero-Copy IPC"],
-        lessonHref: "/ai-ml/data-handling/big-data-ai",
+        lessonHref: "/ai-ml/data-handling/visualization-and-pipelines/pipelines/2-3-scaling-up-polars-dask-and-spark",
         hasVideo: false,
       },
       {
@@ -589,7 +589,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Implement deterministic sharding, buffer shuffling, and multi-threaded background workers for PyTorch pipelines.",
         keySkills: ["DataLoader Workers", "Prefetch Buffering", "Deterministic Sharding", "RAM Memory Pinning"],
-        lessonHref: "/ai-ml/data-handling/big-data-ai",
+        lessonHref: "/ai-ml/data-handling/visualization-and-pipelines/pipelines/2-3-scaling-up-polars-dask-and-spark",
         hasVideo: false,
       },
     ],
@@ -1011,7 +1011,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Analyze cache lines, linear indexing, hash functions, and collision resolution techniques.",
         keySkills: ["CPU L1/L2 Cache Lines", "Hash Functions", "Separate Chaining", "Open Addressing"],
-        lessonHref: "/ai-ml/dsa/fundamentals",
+        lessonHref: "/ai-ml/dsa/foundations",
         hasVideo: false,
       },
       {
@@ -1023,7 +1023,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Quantify algorithmic scaling limits and prove time and memory space upper bounds rigorously.",
         keySkills: ["Big-O Worst Case", "Amortized Complexity", "Spatial Complexity", "Master Theorem"],
-        lessonHref: "/ai-ml/dsa/fundamentals",
+        lessonHref: "/ai-ml/dsa/foundations",
         hasVideo: false,
       },
       {
@@ -1035,7 +1035,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Construct hierarchical search trees and min/max heap arrays with logarithmic insertion.",
         keySkills: ["BST In-Order Traversal", "Tree Rebalancing", "Min/Max Binary Heaps", "Heapify Algorithm"],
-        lessonHref: "/ai-ml/dsa/data-structures",
+        lessonHref: "/ai-ml/dsa/linear-structures",
         hasVideo: false,
       },
       {
@@ -1047,7 +1047,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Extract Top-K candidate embeddings and logits in O(N log K) time using priority queues.",
         keySkills: ["Priority Queues", "QuickSelect O(N)", "Top-K Filtering", "Heap Pruning"],
-        lessonHref: "/ai-ml/dsa/algorithms",
+        lessonHref: "/ai-ml/dsa/sorting-and-searching",
         hasVideo: false,
       },
       {
@@ -1059,7 +1059,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Represent graphs using adjacency matrices/lists and evaluate shortest paths via edge relaxation.",
         keySkills: ["Breadth-First Search", "Depth-First Search", "Dijkstra Priority Relaxation", "A* Heuristics"],
-        lessonHref: "/ai-ml/dsa/ai-specific-algorithms",
+        lessonHref: "/ai-ml/dsa/advanced-and-ai-algorithms",
         labSlug: "graph-pathfinding",
         labTitle: "Graph Pathfinding (Dijkstra / A*)",
         hasVideo: false,
@@ -1073,7 +1073,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Apply optimal substructure memoization to token decoding beam search and Monte Carlo Tree Search.",
         keySkills: ["Memoization & Tabulation", "Beam Search Decoding", "MCTS Tree Search", "Value Networks"],
-        lessonHref: "/ai-ml/dsa/ai-specific-algorithms",
+        lessonHref: "/ai-ml/dsa/advanced-and-ai-algorithms",
         hasVideo: false,
       },
     ],
@@ -1171,7 +1171,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Unpack subword tokenization merges, token ID mapping, and linear projection heads.",
         keySkills: ["BPE Merge Trees", "Subword Tokenizers", "Vocabulary Size Bounds", "Logit Normalization"],
-        lessonHref: "/ai-ml/generative-ai-llms/large-language-models",
+        lessonHref: "/ai-ml/generative-ai-llms/llm-foundations",
         hasVideo: false,
       },
       {
@@ -1183,7 +1183,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Control deterministic vs creative language generation using temperature scaling and cumulative distribution truncations.",
         keySkills: ["Temperature Logit Scaling", "Top-K Truncation", "Top-P (Nucleus) Cutoffs", "Repetition Penalties"],
-        lessonHref: "/ai-ml/generative-ai-llms/large-language-models",
+        lessonHref: "/ai-ml/generative-ai-llms/llm-foundations",
         labSlug: "token-sampler",
         labTitle: "Token Sampler (Temp, Top-K, Top-P)",
         hasVideo: false,
@@ -1197,7 +1197,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Convert document chunks into dense semantic embedding spaces and compute cosine similarity.",
         keySkills: ["Transformer Embeddings", "Cosine Similarity", "Euclidean L2 Metric", "Dot Product Scoring"],
-        lessonHref: "/ai-ml/generative-ai-llms/rag-fundamentals/02-embeddings-and-similarity",
+        lessonHref: "/ai-ml/generative-ai-llms/retrieval-augmented-generation/embeddings-and-search/1-1-semantic-embeddings",
         hasVideo: false,
       },
       {
@@ -1209,7 +1209,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Construct hierarchical navigable small world (HNSW) vector indices in Qdrant and Pinecone.",
         keySkills: ["HNSW Graph Index", "Semantic Chunking", "Qdrant / Pinecone", "Sub-Millisecond Search"],
-        lessonHref: "/ai-ml/generative-ai-llms/rag-fundamentals/03-chunking-strategies",
+        lessonHref: "/ai-ml/generative-ai-llms/retrieval-augmented-generation/embeddings-and-search/1-3-chunking",
         labSlug: "vector-rag",
         labTitle: "Vector RAG & Semantic Chunk Search",
         hasVideo: false,
@@ -1223,7 +1223,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Fuse keyword lexical match with dense semantic vector retrieval and score with cross-encoder re-rankers.",
         keySkills: ["Hybrid Search (Dense + BM25)", "Reciprocal Rank Fusion (RRF)", "Cross-Encoder Re-ranking", "Hallucination Guards"],
-        lessonHref: "/ai-ml/generative-ai-llms/rag-fundamentals",
+        lessonHref: "/ai-ml/generative-ai-llms/retrieval-augmented-generation",
         hasVideo: false,
       },
       {
@@ -1335,7 +1335,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Export PyTorch checkpoints into platform-agnostic ONNX representations for cross-hardware execution.",
         keySkills: ["TorchScript / ONNX Export", "Static Computation Graph", "Operator Fusion", "Hardware Agnostic"],
-        lessonHref: "/ai-ml/ai-engineering/deployment-scaling",
+        lessonHref: "/ai-ml/ai-engineering/deployment-and-serving",
         hasVideo: false,
       },
       {
@@ -1347,7 +1347,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Benchmark tokens-per-second, time-to-first-token (TTFT), and VRAM utilization across batch sizes.",
         keySkills: ["Time-To-First-Token (TTFT)", "Inter-Token Latency", "VRAM Footprint", "Batch Sizing"],
-        lessonHref: "/ai-ml/ai-engineering/deployment-scaling",
+        lessonHref: "/ai-ml/ai-engineering/deployment-and-serving",
         hasVideo: false,
       },
       {
@@ -1359,7 +1359,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Compress neural weights into low-precision integers, reducing GPU VRAM requirements by up to 75%.",
         keySkills: ["INT8 Quantization", "Weight Compression", "AWQ / GPTQ Algorithms", "TensorRT Precision"],
-        lessonHref: "/ai-ml/ai-engineering/mlops-workflows",
+        lessonHref: "/ai-ml/ai-engineering/mlops-pipelines",
         labSlug: "quantization-studio",
         labTitle: "Weight Quantization (FP32 → INT8/INT4)",
         hasVideo: false,
@@ -1373,7 +1373,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Map dynamic float ranges to discrete integer bins: symmetric vs asymmetric zero-point offsets.",
         keySkills: ["Scale Factors", "Zero-Point Mapping", "Clipping Thresholds", "Calibration Datasets"],
-        lessonHref: "/ai-ml/ai-engineering/mlops-workflows",
+        lessonHref: "/ai-ml/ai-engineering/mlops-pipelines",
         hasVideo: false,
       },
       {
@@ -1385,7 +1385,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Manage non-contiguous virtual memory for attention key-value caches with PagedAttention and continuous batching.",
         keySkills: ["PagedAttention KV-Cache", "Virtual Memory Tables", "vLLM Serving", "CUDA Memory Fragmentation"],
-        lessonHref: "/ai-ml/ai-engineering/ai-systems-architecture",
+        lessonHref: "/ai-ml/ai-engineering/ml-systems-design",
         hasVideo: false,
       },
       {
@@ -1397,7 +1397,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Deploy streaming inference engines with real-time embedding drift detection, Prometheus metrics, and automated alerts.",
         keySkills: ["Continuous Batching", "Embedding Drift (KS-Test)", "Prometheus & Grafana", "Model Fallbacks"],
-        lessonHref: "/ai-ml/ai-engineering/monitoring-observability",
+        lessonHref: "/ai-ml/ai-engineering/monitoring-and-maintenance",
         hasVideo: false,
       },
     ],
@@ -1495,7 +1495,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Command the server terminal: pipe stdout/stderr, manage chmod octal permissions, and inspect filesystem inodes.",
         keySkills: ["Bash Shell Pipelines", "POSIX Permissions (chmod)", "File Redirection (>, >>, 2>&1)", "SSH Keys"],
-        lessonHref: "/ai-ml/backend-engineering/linux-and-operating-systems/linux-commands",
+        lessonHref: "/ai-ml/backend-engineering/linux-and-networking/linux-and-os/1-1-commands-and-shell-scripting",
         labSlug: "logic-circuits",
         labTitle: "Logic Gates & Boolean Algebra",
         hasVideo: false,
@@ -1509,7 +1509,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Inspect process hierarchies (ps, htop), handle kernel kill signals gracefully, and run background jobs.",
         keySkills: ["Process Trees (fork/exec)", "Signals (SIGINT, SIGTERM)", "Background Jobs (&, nohup)", "Exit Codes"],
-        lessonHref: "/ai-ml/backend-engineering/linux-and-operating-systems/permissions",
+        lessonHref: "/ai-ml/backend-engineering/linux-and-networking/linux-and-os/1-3-permissions-and-services",
         hasVideo: false,
       },
       {
@@ -1545,7 +1545,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Deploy background daemons with automatic restart on crash, systemd journal logging, and recurring cron schedules.",
         keySkills: ["Systemd Unit Files", "Restart Loops", "Crontab Syntax", "Journalctl Log Streaming"],
-        lessonHref: "/ai-ml/backend-engineering/linux-and-operating-systems/cron-jobs",
+        lessonHref: "/ai-ml/backend-engineering/linux-and-networking/linux-and-os/1-3-permissions-and-services",
         hasVideo: false,
       },
       {
@@ -1655,7 +1655,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Manipulate raw RGB pixel arrays, perform Sobel edge detection, and calculate gradient orientations.",
         keySkills: ["Pixel Tensor Slicing", "Sobel Gradient Kernels", "Color Space Conversions", "Gaussian Blur"],
-        lessonHref: "/ai-ml/ai-specializations/computer-vision",
+        lessonHref: "/ai-ml/ai-specializations/computer-vision-applications",
         labSlug: "convolution-studio",
         labTitle: "2D Convolution Kernel Filtering",
         hasVideo: false,
@@ -1669,7 +1669,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Tokenize text corpora, inspect Zipfian frequency distributions, and map categorical vocabulary tensors.",
         keySkills: ["Subword Tokenizers", "Zipfian Distributions", "Word Frequencies", "Sequence Padding"],
-        lessonHref: "/ai-ml/ai-specializations/nlp",
+        lessonHref: "/ai-ml/ai-specializations/nlp-applications",
         hasVideo: false,
       },
       {
@@ -1681,7 +1681,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Predict multiple bounding boxes per cell, calculate Intersection over Union (IoU), and prune overlapping candidates.",
         keySkills: ["Bounding Box Coordinates", "IoU Metric", "Non-Max Suppression (NMS)", "Anchor Box Priors"],
-        lessonHref: "/ai-ml/ai-specializations/computer-vision",
+        lessonHref: "/ai-ml/ai-specializations/computer-vision-applications",
         hasVideo: false,
       },
       {
@@ -1693,7 +1693,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Implement encoder-decoder translation networks with cross-attention projections and sequence masking.",
         keySkills: ["Encoder-Decoder Architecture", "Cross-Attention Projections", "BLEU / ROUGE Metrics", "Beam Decoding"],
-        lessonHref: "/ai-ml/ai-specializations/nlp",
+        lessonHref: "/ai-ml/ai-specializations/nlp-applications",
         hasVideo: false,
       },
       {
@@ -1705,7 +1705,7 @@ export const AIML_PHASES: AimlPhase[] = [
         description:
           "Divide images into 16x16 flattened patches, project to linear embedding vectors, and compute global self-attention.",
         keySkills: ["Patch Embeddings", "Class [CLS] Token", "Positional Patch Encoding", "ViT Self-Attention"],
-        lessonHref: "/ai-ml/ai-specializations/computer-vision",
+        lessonHref: "/ai-ml/ai-specializations/computer-vision-applications",
         hasVideo: false,
       },
       {

@@ -1,0 +1,81 @@
+---
+title: "2.4 Incidents & On-Call"
+description: "Subtopics: Production Incidents, On-Call, Postmortems and Client-Side Crash."
+order: 4
+reference: "Beyer et al., Site Reliability Engineering, Ch. 11–15"
+subtopics: ["Production Incidents", "On-Call", "Postmortems", "Client-Side Crash"]
+---
+
+> **Book reference:** Beyer et al., *Site Reliability Engineering*, Ch. 11–15. Original notes kept below; rewrite them in your own words.
+
+### 2.4.1 Production Incidents
+
+Severity from SEV-1 (site down) to SEV-3 (workaround exists). The first job is mitigate, not root-cause.
+
+#### Why it matters
+
+Uncoordinated Slack is slower than a bridge and a scribe.
+
+#### How it is used
+
+Incident commander, comms, ops. Status page for users. Timeline in the channel. Handoff when people are tired.
+
+### 2.4.2 On-Call
+
+Primary + backup. A schedule. A laptop and a runbook. Compensation and limits so people do not burn out.
+
+#### Why it matters
+
+Systems fail at night. If nobody owns the pager, the customer does.
+
+#### How it is used
+
+Page only actionable alerts. Follow-the-sun if you can. Review pages weekly and delete the noisy ones.
+
+### 2.4.3 Postmortems
+
+Timeline, impact, detection gap, contributing factors, action items with owners.
+
+#### Why it matters
+
+Without a write-up, the same page returns in six weeks. Blame makes people hide facts.
+
+#### How it is used
+
+Write within a week. Track actions in the same tracker as features. “Be more careful” is not an action.
+
+### 2.4.4 Client-Side Crash
+
+A **Client-Side Crash** is the final point of failure when you send too much data to a user.
+
+Common outcomes:
+
+- frozen tab
+- mobile app killed by OS
+- Chrome "Aw, Snap!"
+
+---
+
+#### 1) DOM overload
+
+Rendering thousands of elements triggers heavy layout/reflow/repaint work.
+
+---
+
+#### 2) RAM exhaustion
+
+Huge JSON payloads fill memory; garbage collection thrashes until the tab dies.
+
+---
+
+#### 3) Mobile constraint
+
+Phones have aggressive resource limits and will kill heavy apps.
+
+---
+
+#### Cure: pagination + virtualization
+
+Pagination reduces data size.
+
+For long lists, **virtual scrolling/windowing** renders only visible rows.

@@ -1,0 +1,45 @@
+---
+title: "2.2 Health Checks & Probes"
+description: "Subtopics: Health Checks, Liveness and Readiness Probes and Readiness Probes."
+order: 2
+reference: "Beyer et al., Site Reliability Engineering"
+subtopics: ["Health Checks", "Liveness and Readiness Probes", "Readiness Probes"]
+---
+
+> **Book reference:** Beyer et al., *Site Reliability Engineering*. Original notes kept below; rewrite them in your own words.
+
+### 2.2.1 Health Checks
+
+`GET /health` (or a probe) returns 200 when the process can serve work. Liveness means “restart me if this fails.” Readiness means “do not send traffic yet.”
+
+#### Why it matters
+
+Without probes, the balancer keeps sending requests to a crashed or warming instance.
+
+#### How it is used
+
+Keep the check fast. Do not hit the production database on every probe if that database is the thing that is down — you will flap the whole fleet. Check local process health; use a separate deeper check for dependencies.
+
+### 2.2.2 Liveness and Readiness Probes
+
+Liveness failure → kubelet restarts the container. Readiness failure → the Pod stays up but leaves the Service endpoints.
+
+#### Why it matters
+
+A deadlock should restart. A warming JVM should not get traffic yet. Mixing the two causes restart loops.
+
+#### How it is used
+
+Readiness: can we serve? (port open, warmup done). Liveness: is the process stuck? Keep liveness dumb. Never make liveness depend on a remote database.
+
+### 2.2.3 Readiness Probes
+
+Withhold traffic until ready.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.

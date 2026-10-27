@@ -1,0 +1,33 @@
+---
+title: "2.3 Infrastructure as Code"
+description: "Subtopics: Infrastructure as Code and Terraform."
+order: 3
+reference: "Beyond the books"
+subtopics: ["Infrastructure as Code", "Terraform"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 2.3.1 Infrastructure as Code
+
+Terraform, Pulumi, CloudFormation, CDK: a plan/apply instead of clicking the console.
+
+#### Why it matters
+
+ClickOps cannot be reviewed or rebuilt after a fire. Drift between staging and prod is a bug factory.
+
+#### How it is used
+
+One repo (or module set) per account. PR the plan. Lock state. Never apply from a laptop as the only path to prod.
+
+### 2.3.2 Terraform
+
+`.tf` files declare resources. `terraform plan` shows the diff. `apply` mutates the cloud. State maps addresses to real IDs.
+
+#### Why it matters
+
+It is the default IaC for multi-cloud teams. State is sensitive — treat it like a database.
+
+#### How it is used
+
+Remote state + lock (S3+Dynamo, Terraform Cloud). Pin provider versions. Split state so a typo in DNS does not recreate the database.

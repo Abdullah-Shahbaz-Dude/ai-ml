@@ -1,0 +1,33 @@
+---
+title: "3.2 Partitioning & Sharding"
+description: "Subtopics: Partitioning and Sharding."
+order: 2
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 6"
+subtopics: ["Partitioning", "Sharding"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 6. Original notes kept below; rewrite them in your own words.
+
+### 3.2.1 Partitioning
+
+Postgres/MySQL can partition a table: `orders_2026_01`, `orders_2026_02`. Queries that filter on the partition key skip the rest.
+
+#### Why it matters
+
+Huge tables make vacuums, indexes, and deletes painful. Dropping an old partition is instant compared to `DELETE`.
+
+#### How it is used
+
+Partition time-series and logs by month. Always include the partition key in WHERE. This is not the same as sharding across machines.
+
+### 3.2.2 Sharding
+
+Shard 1 holds users 0–1M, shard 2 holds 1M–2M. Each shard is its own primary.
+
+#### Why it matters
+
+One database eventually cannot hold or write all rows. Sharding is how very large systems keep growing.
+
+#### How it is used
+
+Pick a key that matches access patterns. Cross-shard joins become application joins. Resharding is expensive — delay sharding until vertical + replicas are not enough.

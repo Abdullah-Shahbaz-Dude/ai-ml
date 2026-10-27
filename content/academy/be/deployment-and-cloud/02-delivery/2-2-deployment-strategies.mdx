@@ -1,0 +1,69 @@
+---
+title: "2.2 Deployment Strategies"
+description: "Subtopics: Blue-Green Deployments, Canary Releases, Rolling Deployments, Rollbacks and Feature Flags."
+order: 2
+reference: "Beyond the books"
+subtopics: ["Blue-Green Deployments", "Canary Releases", "Rolling Deployments", "Rollbacks", "Feature Flags"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 2.2.1 Blue-Green Deployments
+
+Blue is live. You deploy green, test it, then flip the balancer. Roll back by flipping back.
+
+#### Why it matters
+
+Users never sit on a half-migrated fleet. Rollback is instant if schemas are compatible.
+
+#### How it is used
+
+Keep both stacks sized for full load (cost). Schema changes must work with *both* binaries during the flip. Drain connections before shutting blue down.
+
+### 2.2.2 Canary Releases
+
+1% of users (or one cell) hit v2. Metrics compare canary vs baseline. Promote or abort.
+
+#### Why it matters
+
+A bad release at 100% is an incident. A bad canary is a small blast radius.
+
+#### How it is used
+
+Pick a representative slice, not only internal staff. Auto-abort on error-rate or latency regression. Canaries do not replace tests — they catch what tests missed.
+
+### 2.2.3 Rolling Deployments
+
+Kubernetes rolling updates: surge new pods, wait for ready, then terminate old ones.
+
+#### Why it matters
+
+You keep capacity during the deploy. Cheaper than a full extra environment.
+
+#### How it is used
+
+Set `maxUnavailable` / `maxSurge`. App must run mixed versions at once. If a pod never becomes ready, the roll stops — fix the probe, do not force.
+
+### 2.2.4 Rollbacks
+
+A rollback redeploys the previous image or flips traffic to the old stack.
+
+#### Why it matters
+
+Speed of undo matters more than blame. Every deploy should have a one-command rollback.
+
+#### How it is used
+
+Keep the last N images. Do not rollback if the new version already migrated data in an incompatible way — forward-fix or restore from backup instead. Practice the command in staging.
+
+### 2.2.5 Feature Flags
+
+A flag is a named boolean (or percentage) stored in a config service. Code checks `if (flags.newCheckout)`.
+
+#### Why it matters
+
+You can ship dark, test on 1% of users, and kill a bad feature in seconds.
+
+#### How it is used
+
+Default safe (off). Clean up flags after the rollout or the codebase becomes a maze. Do not hide security controls behind a flag a client can guess.

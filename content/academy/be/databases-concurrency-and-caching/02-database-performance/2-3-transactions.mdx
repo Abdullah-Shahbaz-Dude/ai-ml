@@ -1,0 +1,21 @@
+---
+title: "2.3 Transactions"
+description: "Subtopics: Transactions."
+order: 3
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 7"
+subtopics: ["Transactions"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 7. Original notes kept below; rewrite them in your own words.
+
+### 2.3.1 Transactions
+
+ACID units of work.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.

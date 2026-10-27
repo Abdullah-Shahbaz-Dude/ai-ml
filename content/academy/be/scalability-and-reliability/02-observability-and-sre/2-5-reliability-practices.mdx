@@ -1,0 +1,57 @@
+---
+title: "2.5 Reliability Practices"
+description: "Subtopics: Chaos Engineering, Reliability Patterns, Cost Optimization and Dependency Hell."
+order: 5
+reference: "Beyer et al., Site Reliability Engineering"
+subtopics: ["Chaos Engineering", "Reliability Patterns", "Cost Optimization", "Dependency Hell"]
+---
+
+> **Book reference:** Beyer et al., *Site Reliability Engineering*. Original notes kept below; rewrite them in your own words.
+
+### 2.5.1 Chaos Engineering
+
+Inject failure to learn.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 2.5.2 Reliability Patterns
+
+Timeouts, retries, bulkheads, and more.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 2.5.3 Cost Optimization
+
+Rightsizing, reserved/spot, egress, chatty APIs, forgotten disks, and debug logging at 10 TB/day.
+
+#### Why it matters
+
+Cloud bills grow silently. A 10× cache miss can be a finance incident.
+
+#### How it is used
+
+Tag every resource. Weekly cost review. Budgets with alerts. Optimize after you have SLOs — cheap and down is not a win.
+
+### 2.5.4 Dependency Hell
+
+A needs lib v2, B needs v1. Or a transitive package ships malware. Lockfiles exist for this.
+
+#### Why it matters
+
+“Just upgrade” can break prod. Unpinned deps can change under you on the next CI run.
+
+#### How it is used
+
+Lockfiles committed. Dependabot/Renovate in small PRs. SBOM and audit for high-risk apps. Vendor less, pin more.

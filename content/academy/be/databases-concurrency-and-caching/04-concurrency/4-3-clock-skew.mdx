@@ -1,0 +1,21 @@
+---
+title: "4.3 Clock Skew"
+description: "Subtopics: Clock Skew."
+order: 3
+reference: "Kleppmann, Designing Data-Intensive Applications, Ch. 8"
+subtopics: ["Clock Skew"]
+---
+
+> **Book reference:** Kleppmann, *Designing Data-Intensive Applications*, Ch. 8. Original notes kept below; rewrite them in your own words.
+
+### 4.3.1 Clock Skew
+
+Clocks disagree across machines.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.

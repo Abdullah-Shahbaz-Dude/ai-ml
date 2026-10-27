@@ -1,0 +1,33 @@
+---
+title: "1.5 GraphQL & Webhooks"
+description: "Subtopics: GraphQL and Webhooks."
+order: 5
+reference: "Beyond the books"
+subtopics: ["GraphQL", "Webhooks"]
+---
+
+> **Book reference:** Beyond the books. Original notes kept below; rewrite them in your own words.
+
+### 1.5.1 GraphQL
+
+Query language for flexible client APIs.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 1.5.2 Webhooks
+
+A webhook is an HTTP POST you send to a URL the customer registered — payment succeeded, build finished, file uploaded.
+
+#### Why it matters
+
+Polling wastes requests and is slow. Push notifies the other system in seconds.
+
+#### How it is used
+
+Sign the body with a shared secret (HMAC). Retry with backoff if they return 5xx. Make handlers idempotent — the same event may be delivered twice. Let users rotate the endpoint URL.

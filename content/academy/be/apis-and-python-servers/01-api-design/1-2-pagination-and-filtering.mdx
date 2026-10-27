@@ -1,0 +1,85 @@
+---
+title: "1.2 Pagination & Filtering"
+description: "Subtopics: Pagination, Filtering and Pagination."
+order: 2
+reference: "Xu, System Design Interview"
+subtopics: ["Pagination", "Filtering", "Pagination"]
+---
+
+> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+
+### 1.2.1 Pagination
+
+Page and cursor patterns for large lists.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 1.2.2 Filtering
+
+Query params and safe filter design.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 1.2.3 Pagination
+
+At its core, **pagination** is a strategy for managing large datasets by breaking them into smaller pages.
+
+Without pagination, you risk:
+
+- database overload
+- large network payloads
+- client-side crashes (rendering too many DOM nodes)
+
+---
+
+#### The Core Variables
+
+- **Limit:** page size (e.g. 20 items)
+- **Offset / Cursor:** where to start
+
+---
+
+#### Offset-Based Pagination (traditional)
+
+Example:
+
+```sql
+SELECT *
+FROM products
+ORDER BY id
+LIMIT 20
+OFFSET 40;
+```
+
+- **Flaw:** if rows are inserted/deleted between page loads, you can get duplicates or skips.
+
+---
+
+#### Cursor-Based Pagination (modern)
+
+Instead of page numbers:
+
+- "Give me 20 items after ID = 505"
+
+Benefits:
+
+- more stable under inserts/deletes
+- better performance at deep pages
+
+---
+
+#### Summary
+
+Pagination is the bridge between a huge database and limited devices/bandwidth.

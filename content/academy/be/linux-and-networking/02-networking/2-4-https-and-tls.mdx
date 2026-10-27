@@ -1,0 +1,45 @@
+---
+title: "2.4 HTTPS & TLS"
+description: "Subtopics: HTTPS, TLS and TLS."
+order: 4
+reference: "Xu, System Design Interview"
+subtopics: ["HTTPS", "TLS", "TLS"]
+---
+
+> **Book reference:** Xu, *System Design Interview*. Original notes kept below; rewrite them in your own words.
+
+### 2.4.1 HTTPS
+
+HTTP over TLS.
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
+
+### 2.4.2 TLS
+
+TLS (the modern name for HTTPS) handshakes a shared key, then encrypts the HTTP bytes. Certificates prove the server is who the client asked for.
+
+#### Why it matters
+
+On plain HTTP, anyone on the path can read or change the request. Tokens leak. Users get phished onto fake hosts.
+
+#### How it is used
+
+Terminate TLS at the proxy or load balancer. Redirect HTTP to HTTPS. Use managed certs (Let's Encrypt, ACM). Inside the VPC, still encrypt if you handle regulated data.
+
+### 2.4.3 TLS
+
+Encrypt connections (also under Networking).
+
+#### Why it matters
+
+Production systems depend on this idea. Learn the vocabulary and the failure modes before you wire tools.
+
+#### How it is used
+
+Start with the simplest correct approach. Measure. Add complexity only when load or correctness demands it.
