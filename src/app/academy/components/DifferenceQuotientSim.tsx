@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export type DifferenceQuotientPart = "i" | "ii" | "iii" | "iv";
 
@@ -128,6 +128,14 @@ export default function DifferenceQuotientSim({
 
   const [a, setA] = useState<number>(config.defaultA);
   const [h, setH] = useState<number>(config.defaultH);
+
+  useEffect(() => {
+    if (initialPart && FUNCTIONS[initialPart]) {
+      setActivePart(initialPart);
+      setA(FUNCTIONS[initialPart].defaultA);
+      setH(FUNCTIONS[initialPart].defaultH);
+    }
+  }, [initialPart]);
 
   // Avoid exact h = 0 to prevent division by zero in UI
   const safeH = Math.abs(h) < 0.001 ? (h >= 0 ? 0.01 : -0.01) : h;

@@ -1,13 +1,49 @@
 ---
 title: "Exercise 2.2 — Question 4 (ii)"
-description: "Height when building and tree have the same height."
+description: "Determine the exact and approximate height when the building and tree are equal."
 ---
 
-## (ii)
+## (ii) What will their height be at that time?
+
+Evaluate the common height reached when $t = 5 + 5\sqrt{3}\ \text{months} \approx 13.66\ \text{months}$.
 
 :::sim{type="real-life-growth-decay" mode="building-tree"}
 :::
 
+### Step-by-Step Solution
+
+1. **Substitute $t = 5 + 5\sqrt{3}$ into the linear building function $H(t)$:**
+   $$
+   \begin{aligned}
+   H(5 + 5\sqrt{3}) &= 100 + 20(5 + 5\sqrt{3}) \\
+   &= 100 + 100 + 100\sqrt{3} \\
+   &= 200 + 100\sqrt{3}\ \text{meters}
+   \end{aligned}
+   $$
+
+2. **Calculate the decimal approximation:**
+   Using $\sqrt{3} \approx 1.73205$:
+   $$
+   H \approx 200 + 100(1.73205) = 373.21\ \text{meters}
+   $$
+
+3. **Verification via tree quadratic function $T(t)$:**
+   Substitute into $T(t) = 50 + 10t + t^2$:
+   $$
+   \begin{aligned}
+   T(5 + 5\sqrt{3}) &= 50 + 10(5 + 5\sqrt{3}) + (5 + 5\sqrt{3})^2 \\
+   &= 50 + (50 + 50\sqrt{3}) + (25 + 50\sqrt{3} + 75) \\
+   &= (50 + 50 + 25 + 75) + (50\sqrt{3} + 50\sqrt{3}) \\
+   &= 200 + 100\sqrt{3}\ \text{meters} \quad \checkmark
+   \end{aligned}
+   $$
+   Both models yield the exact same height.
+
+### Growth Velocity Comparison at Meeting Point
+- **Building growth rate:** Constant slope of $20\ \text{m/month}$.
+- **Tree growth rate:** Accelerating at $10 + 2t = 10 + 2(13.66) = 37.32\ \text{m/month}$.
+Because the tree is growing nearly twice as fast at this instant, it pulls ahead from this month onward.
+
 $$
-\boxed{\text{Height }=200+100\sqrt{3}\ \text{m}}\approx \boxed{373.2\ \text{m}}
+\boxed{\text{Exact Height: } 200 + 100\sqrt{3}\ \text{m} \approx 373.2\ \text{m}}
 $$

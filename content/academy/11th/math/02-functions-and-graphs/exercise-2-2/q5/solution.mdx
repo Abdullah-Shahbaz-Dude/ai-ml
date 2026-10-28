@@ -1,36 +1,54 @@
 ---
 title: "Exercise 2.2 — Question 5 (Solution)"
-description: "Use half-life decay model to find remaining quantity after 6 years."
+description: "Use half-life exponential decay model to find the remaining substance mass after 6 years."
 ---
 
-## Solution
+## Question 5
 
-Given:
-
-- Half-life $t_{1/2}=2$ years
-- $Q_0=200$ grams
-- $$Q(t)=Q_0\left(\frac{1}{2}\right)^{t/2}$$
+A radioactive substance has a half-life of $2$ years and an initial mass of $200$ grams. Using the exponential decay model $Q(t) = Q_0 \left(\frac{1}{2}\right)^{t/2}$, determine the remaining mass after $6$ years and illustrate the decay graphically.
 
 :::sim{type="real-life-growth-decay" mode="half-life"}
 :::
 
-We need $Q(6)$:
+### Step-by-Step Solution
+
+1. **Identify the Given Parameters:**
+   - Initial substance mass: $Q_0 = 200\ \text{grams}$
+   - Half-life period: $t_{1/2} = 2\ \text{years}$
+   - Elapsed time: $t = 6\ \text{years}$
+   - Decay model formula:
+     $$
+     Q(t) = Q_0 \left(\frac{1}{2}\right)^{t/2}
+     $$
+
+2. **Substitute $t = 6$ into the Formula:**
+   $$
+   \begin{aligned}
+   Q(6) &= 200 \left(\frac{1}{2}\right)^{6/2} \\
+   &= 200 \left(\frac{1}{2}\right)^3 \\
+   &= 200 \cdot \frac{1}{8} \\
+   &= 25\ \text{grams}
+   \end{aligned}
+   $$
+
+3. **Percentage of Original Substance Remaining:**
+   $$
+   \frac{25}{200} \times 100\% = 12.5\%
+   $$
+
+### Step-by-Step Halving Table
+Every $2$ years ($1$ half-life), the remaining quantity divides exactly by $2$:
+
+| Elapsed Time ($t$ years) | Number of Half-Lives ($n = t/2$) | Remaining Fraction | Mass $Q(t)$ (grams) | Percentage Remaining |
+| :---: | :---: | :---: | :---: | :---: |
+| **$0$** (Start) | $0$ | $1$ | **$200$ g** | $100\%$ |
+| **$2$** | $1$ | $\frac{1}{2}$ | **$100$ g** | $50\%$ |
+| **$4$** | $2$ | $\frac{1}{4}$ | **$50$ g** | $25\%$ |
+| **$6$** (Target) | **$3$** | **$\frac{1}{8}$** | **$25$ g** | **$12.5\%$** |
+| **$8$** | $4$ | $\frac{1}{16}$ | **$12.5$ g** | $6.25\%$ |
+
+Plotting these coordinates gives a smooth exponential decay curve asymptotically approaching $y = 0$ as $t \to \infty$.
 
 $$
-\begin{aligned}
- Q(6)&=200\left(\frac{1}{2}\right)^{6/2}\\
- &=200\left(\frac{1}{2}\right)^3\\
- &=200\cdot\frac{1}{8}\\
- &=25
-\end{aligned}
-$$
-
-$$
-\boxed{Q(6)=25\ \text{grams}}
-$$
-
-Graphically, this matches the fact that every 2 years the quantity halves:
-
-$$
-200\to 100\to 50\to 25\quad \text{(after 6 years)}
+\boxed{Q(6) = 25\ \text{grams}}
 $$

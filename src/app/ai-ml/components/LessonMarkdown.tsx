@@ -478,7 +478,7 @@ export default function LessonMarkdown({
           ) {
             return (
               <IntersectionGraphSim
-                key={`sim-intersect-${idx}`}
+                key={`sim-intersect-${idx}-${block.attrs.preset ?? ""}-${block.attrs.mode ?? ""}`}
                 initialMode={(block.attrs.mode as IntersectionMode) ?? "axes"}
                 initialPreset={block.attrs.preset}
                 allowSwitching={!block.attrs.preset}
@@ -497,7 +497,7 @@ export default function LessonMarkdown({
                 : "square-root";
             return (
               <RootFunctionGraphSim
-                key={`sim-root-${idx}`}
+                key={`sim-root-${idx}-${block.attrs.preset ?? ""}-${initialMode}`}
                 initialMode={initialMode}
                 initialPreset={block.attrs.preset}
                 allowSwitching={!block.attrs.preset}
@@ -511,7 +511,7 @@ export default function LessonMarkdown({
           ) {
             return (
               <RealLifeGrowthDecaySim
-                key={`sim-growth-${idx}`}
+                key={`sim-growth-${idx}-${block.attrs.mode ?? ""}`}
                 initialMode={(block.attrs.mode as ApplicationMode) ?? "stock-growth"}
                 allowSwitching={!block.attrs.mode}
               />
@@ -524,7 +524,7 @@ export default function LessonMarkdown({
           ) {
             return (
               <DomainRangeNumberLineSim
-                key={`sim-numline-${idx}`}
+                key={`sim-numline-${idx}-${block.attrs.preset ?? ""}`}
                 preset={block.attrs.preset as any}
               />
             );

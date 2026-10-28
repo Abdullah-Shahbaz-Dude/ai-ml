@@ -1,10 +1,46 @@
 ---
 title: "Exercise 2.2 — Question 3 (vii)"
-description: "Graph y=\sqrt[3]{x^2+x-2}."
+description: "Graph the composite cube root function y = ∛(x² + x - 2)."
 ---
 
-## (vii)
+## (vii) $y = \sqrt[3]{x^2 + x - 2}$
+
+Graph the function by analyzing the inner quadratic, determining intercepts, and plotting key coordinates.
+
+:::sim{type="root-function-graph" mode="cube-root" preset="q3-vii"}
+:::
+
+### Step-by-Step Solution
+
+1. **Determine the Domain:**
+   Because odd roots ($n = 3$) accept all real arguments without restriction:
+   $$
+   \text{Domain: } \mathbb{R} \quad (-\infty, \infty)
+   $$
+
+2. **Analyze the Inner Quadratic Expression:**
+   Let $u(x) = x^2 + x - 2$:
+   - Factored form: $u(x) = (x + 2)(x - 1)$
+   - $x$-intercepts occur where $u(x) = 0 \implies x = -2$ and $x = 1$.
+   - Vertex of $u(x)$ occurs at $x = -\frac{b}{2a} = -\frac{1}{2} = -0.5$:
+     $$
+     u(-0.5) = (-0.5)^2 + (-0.5) - 2 = 0.25 - 0.5 - 2 = -2.25 = -\frac{9}{4}
+     $$
+   - Since $u(x) \ge -2.25$ for all $x \in \mathbb{R}$, the minimum value of $y$ is:
+     $$
+     y_{\min} = \sqrt[3]{-2.25} \approx -1.31
+     $$
+   - Therefore, the range is $[\sqrt[3]{-2.25}, \infty) \approx [-1.31, \infty)$.
+
+3. **Compute Key Plotting Points:**
+
+| $x$ | $-3$ | **$-2$** (Root) | $-1$ | **$-0.5$** (Minimum) | $0$ | **$1$** (Root) | $2$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $x^2 + x - 2$ | $4$ | $0$ | $-2$ | $-2.25$ | $-2$ | $0$ | $4$ |
+| $y = \sqrt[3]{x^2+x-2}$ | **$1.59$** | **$0$** | **$-1.26$** | **$-1.31$** | **$-1.26$** | **$0$** | **$1.59$** |
+
+Plot the U-shaped rounded basin with roots at $(-2, 0)$ and $(1, 0)$, bottoming out at $(-0.5, -1.31)$ and rising symmetrically on both sides.
 
 $$
-\boxed{\text{Domain }\mathbb{R}}
+\boxed{\text{Domain: } \mathbb{R}, \quad \text{Range: } [\sqrt[3]{-2.25}, \infty)}
 $$

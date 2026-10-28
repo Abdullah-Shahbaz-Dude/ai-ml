@@ -1,0 +1,28 @@
+---
+title: "Question 3 — Conceptual Deep Dive: Radical Functions"
+description: "Understanding square root and cube root functions, domain restrictions, and graph transformations."
+---
+
+### Conceptual Guide: Square Root vs. Cube Root Functions
+
+#### 1. Even Index vs. Odd Index Radicals
+- **Square Roots ($n = 2$, Even Index)**:
+  - In the real number system $\mathbb{R}$, taking an even root of a negative quantity yields imaginary numbers ($\sqrt{-a} = i\sqrt{a} \notin \mathbb{R}$).
+  - Consequently, the radicand **must be non-negative**: $g(x) \ge 0$.
+  - The graph starts abruptly at a hard boundary point (the starting point or vertex) and shoots in only one direction.
+
+- **Cube Roots ($n = 3$, Odd Index)**:
+  - An odd root of a negative number is a valid real number (e.g., $\sqrt[3]{-8} = -2$ because $(-2)^3 = -8$).
+  - Therefore, the natural domain is **all real numbers $\mathbb{R}$**.
+  - The graph is unbroken, continuous, and passes smoothly from $(-\infty, -\infty)$ to $(\infty, \infty)$ through an **inflection point** (where concavity changes).
+
+---
+
+#### 2. Transformations of Radical Curves
+Given the canonical form $y = a\sqrt{x - h} + k$ or $y = a\sqrt[3]{x - h} + k$:
+- **Horizontal shift ($h$):** Shifts the anchor point to $x = h$.
+- **Vertical shift ($k$):** Shifts the anchor point vertically to $y = k$.
+- **Vertical dilation ($a$):**
+  - If $|a| > 1$, the curve stretches vertically (grows more steeply).
+  - If $0 < |a| < 1$, the curve compresses vertically (flatter growth).
+- **Reflection ($a < 0$):** Reflected across the horizontal axis through the starting point.

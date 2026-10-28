@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export type IntersectionMode = "axes" | "lines" | "parabola";
 
@@ -86,6 +86,38 @@ const PRESETS: PresetConfig[] = [
     tableX: [-1, 0, 0.5, 1, 2],
   },
   {
+    id: "q1-iii",
+    label: "Q1(iii): y = ½x - 3",
+    title: "Axes Intercepts: y = ½x - 3",
+    subtitle: "Positive slope intersecting at (6, 0) and (0, -3)",
+    mode: "axes",
+    equation1Text: "y = 0.5x - 3",
+    xRange: [-2, 8],
+    yRange: [-5, 3],
+    f1: (x) => 0.5 * x - 3,
+    keyPoints: [
+      { x: 6, y: 0, label: "x-intercept (6, 0)", type: "intercept" },
+      { x: 0, y: -3, label: "y-intercept (0, -3)", type: "intercept" },
+    ],
+    tableX: [0, 2, 4, 6, 8],
+  },
+  {
+    id: "q1-iv",
+    label: "Q1(iv): y = 3x + 1.5",
+    title: "Axes Intercepts: y = 3x + 1.5",
+    subtitle: "Line intersecting at (-0.5, 0) and (0, 1.5)",
+    mode: "axes",
+    equation1Text: "y = 3x + 1.5",
+    xRange: [-2, 2],
+    yRange: [-4, 6],
+    f1: (x) => 3 * x + 1.5,
+    keyPoints: [
+      { x: -0.5, y: 0, label: "x-intercept (-0.5, 0)", type: "intercept" },
+      { x: 0, y: 1.5, label: "y-intercept (0, 1.5)", type: "intercept" },
+    ],
+    tableX: [-1, -0.5, 0, 1],
+  },
+  {
     id: "q4-i",
     label: "Q4(i): g(x) = 5 - x",
     title: "Domain & Range of g(x) = 5 - x",
@@ -136,6 +168,57 @@ const PRESETS: PresetConfig[] = [
     ],
     tableX: [-2, -1, 0, 1, 2],
   },
+  {
+    id: "q2-ii",
+    label: "Q2(ii): 3x-2 & 10-x",
+    title: "Intersection of Two Lines",
+    subtitle: "3x - 2 = 10 - x ➔ 4x = 12 ➔ Intersects at (3, 7)",
+    mode: "lines",
+    equation1Text: "y = 3x - 2",
+    equation2Text: "y = 10 - x",
+    xRange: [0, 6],
+    yRange: [0, 12],
+    f1: (x) => 3 * x - 2,
+    f2: (x) => 10 - x,
+    keyPoints: [
+      { x: 3, y: 7, label: "Intersection (3, 7)", type: "intersection" },
+    ],
+    tableX: [1, 2, 3, 4, 5],
+  },
+  {
+    id: "q2-iii",
+    label: "Q2(iii): 2x-4 & 3x-1",
+    title: "Intersection in Quadrant III",
+    subtitle: "2x - 4 = 3x - 1 ➔ -x = 3 ➔ Intersects at (-3, -10)",
+    mode: "lines",
+    equation1Text: "y = 2x - 4",
+    equation2Text: "y = 3x - 1",
+    xRange: [-6, 1],
+    yRange: [-15, 0],
+    f1: (x) => 2 * x - 4,
+    f2: (x) => 3 * x - 1,
+    keyPoints: [
+      { x: -3, y: -10, label: "Intersection (-3, -10)", type: "intersection" },
+    ],
+    tableX: [-5, -4, -3, -2, -1],
+  },
+  {
+    id: "q2-iv",
+    label: "Q2(iv): -3x-4 & ½x+3",
+    title: "Intersection in Quadrant II",
+    subtitle: "-3x - 4 = 0.5x + 3 ➔ -3.5x = 7 ➔ Intersects at (-2, 2)",
+    mode: "lines",
+    equation1Text: "y = -3x - 4",
+    equation2Text: "y = 0.5x + 3",
+    xRange: [-5, 2],
+    yRange: [-4, 6],
+    f1: (x) => -3 * x - 4,
+    f2: (x) => 0.5 * x + 3,
+    keyPoints: [
+      { x: -2, y: 2, label: "Intersection (-2, 2)", type: "intersection" },
+    ],
+    tableX: [-4, -3, -2, -1, 0],
+  },
   // 3. Line and Quadratic Parabola (Example 9 & Ex 2.2 Q2 v-viii)
   {
     id: "ex9",
@@ -175,6 +258,61 @@ const PRESETS: PresetConfig[] = [
     ],
     tableX: [0, 1, 2, 3, 4, 5],
   },
+  {
+    id: "q2-vi",
+    label: "Q2(vi): 3x+4 & x²+2x-8",
+    title: "Line Secant to Parabola",
+    subtitle: "x² + 2x - 8 = 3x + 4 ➔ x² - x - 12 = 0 ➔ Intersects at (4, 16) and (-3, -5)",
+    mode: "parabola",
+    equation1Text: "y = 3x + 4",
+    equation2Text: "y = x² + 2x - 8",
+    xRange: [-5, 6],
+    yRange: [-12, 20],
+    f1: (x) => 3 * x + 4,
+    f2: (x) => x * x + 2 * x - 8,
+    keyPoints: [
+      { x: 4, y: 16, label: "(4, 16)", type: "intersection" },
+      { x: -3, y: -5, label: "(-3, -5)", type: "intersection" },
+      { x: -1, y: -9, label: "Vertex (-1, -9)", type: "vertex" },
+    ],
+    tableX: [-4, -3, -1, 2, 4, 5],
+  },
+  {
+    id: "q2-vii",
+    label: "Q2(vii): -2x-1 & x²-4x",
+    title: "Line Tangent to Parabola",
+    subtitle: "x² - 4x = -2x - 1 ➔ (x - 1)² = 0 ➔ Single contact point at (1, -3)",
+    mode: "parabola",
+    equation1Text: "y = -2x - 1",
+    equation2Text: "y = x² - 4x",
+    xRange: [-2, 5],
+    yRange: [-6, 6],
+    f1: (x) => -2 * x - 1,
+    f2: (x) => x * x - 4 * x,
+    keyPoints: [
+      { x: 1, y: -3, label: "Tangent Contact (1, -3)", type: "intersection" },
+      { x: 2, y: -4, label: "Vertex (2, -4)", type: "vertex" },
+    ],
+    tableX: [0, 1, 2, 3, 4],
+  },
+  {
+    id: "q2-viii",
+    label: "Q2(viii): -x²-3x+2 & x+6",
+    title: "Line Tangent to Inverted Parabola",
+    subtitle: "-x² - 3x + 2 = x + 6 ➔ (x + 2)² = 0 ➔ Single contact point at (-2, 4)",
+    mode: "parabola",
+    equation1Text: "y = x + 6",
+    equation2Text: "y = -x² - 3x + 2",
+    xRange: [-5, 2],
+    yRange: [-8, 8],
+    f1: (x) => x + 6,
+    f2: (x) => -x * x - 3 * x + 2,
+    keyPoints: [
+      { x: -2, y: 4, label: "Tangent Contact (-2, 4)", type: "intersection" },
+      { x: -1.5, y: 4.25, label: "Vertex (-1.5, 4.25)", type: "vertex" },
+    ],
+    tableX: [-4, -3, -2, -1, 0],
+  },
 ];
 
 export default function IntersectionGraphSim({
@@ -191,6 +329,16 @@ export default function IntersectionGraphSim({
   const [activePreset, setActivePreset] = useState<PresetConfig>(defaultPreset);
   const [hoveredX, setHoveredX] = useState<number | null>(null);
   const [showTable, setShowTable] = useState<boolean>(true);
+
+  useEffect(() => {
+    const match =
+      PRESETS.find((p) => p.id === initialPreset) ??
+      PRESETS.find((p) => p.mode === initialMode);
+    if (match) {
+      setActivePreset(match);
+      setHoveredX(null);
+    }
+  }, [initialPreset, initialMode]);
 
   // SVG coordinate transform helpers
   const svgW = 600;

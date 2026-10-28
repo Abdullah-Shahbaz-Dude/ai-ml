@@ -1,0 +1,25 @@
+---
+title: "Question 4 — Conceptual Deep Dive: Linear vs. Quadratic Growth Models"
+description: "Why quadratic growth eventually dominates linear growth and interpreting physical domain restrictions."
+---
+
+### Conceptual Guide: Linear vs. Quadratic Modeling
+
+#### 1. Constant Speed vs. Constant Acceleration
+- **Linear Growth ($H(t) = 100 + 20t$)**:
+  - The building starts with a head start of $100\text{ m}$.
+  - Its rate of increase is constant: exactly $20\text{ m}$ every single month.
+  - The graph is a straight line with constant slope $m = 20$.
+
+- **Quadratic Growth ($T(t) = 50 + 10t + t^2$)**:
+  - The tree starts shorter at $50\text{ m}$.
+  - Initially (at $t = 0$), its speed is only $10\text{ m/month}$, so the building widens its lead during the early months.
+  - However, the second-degree term $t^2$ provides constant positive acceleration ($+2\text{ m/month}^2$).
+  - As time elapses, the quadratic rate of increase $10 + 2t$ inevitably surpasses $20$, guaranteeing that the tree catches up and permanently overtakes the linear building.
+
+---
+
+#### 2. Physical Meaning of Extraneous Solutions
+Solving $t^2 - 10t - 50 = 0$ yields two roots:
+- $t = 5 + 5\sqrt{3} \approx 13.66$: The forward intersection in physical time.
+- $t = 5 - 5\sqrt{3} \approx -3.66$: The mathematical intersection if both formulas had extended infinitely backwards before time $t = 0$. Because time in applied science and engineering is measured starting from $t \ge 0$, negative values are outside the valid model domain.

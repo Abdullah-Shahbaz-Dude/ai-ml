@@ -1,0 +1,31 @@
+---
+title: "Question 2 — Conceptual Deep Dive: Finding Intersections Graphically"
+description: "Understanding intersections between two linear functions and between lines and parabolas."
+---
+
+### Conceptual Guide: Graphical Intersection of Functions
+
+#### 1. What Does an Intersection Mean?
+An intersection point $(x_0, y_0)$ of two curves $y = f(x)$ and $y = g(x)$ represents a state of simultaneous equality:
+- The input $x_0$ yields the exact same output value $y_0$ under both mathematical operations: $f(x_0) = g(x_0) = y_0$.
+- Graphically, this is where the traces of the two relations physically cross or touch on the Cartesian coordinate grid.
+
+---
+
+#### 2. Linear vs. Linear Intersections
+When intersecting two lines $f(x) = m_1 x + c_1$ and $g(x) = m_2 x + c_2$:
+- If slopes differ ($m_1 \neq m_2$), they intersect at **exactly one unique point**.
+- If slopes are equal ($m_1 = m_2$) but intercepts differ ($c_1 \neq c_2$), the lines are parallel and never intersect ($\emptyset$).
+- If both slope and intercept match, the lines coincide (infinite intersections).
+
+---
+
+#### 3. Line vs. Parabola Intersections (Secant, Tangent, or Disjoint)
+Equating a line $y = mx + c$ and a quadratic curve $y = ax^2 + bx + d$ produces a single quadratic equation:
+$$
+ax^2 + (b - m)x + (d - c) = 0
+$$
+The discriminant $\Delta = B^2 - 4AC$ determines the geometrical relationship:
+1. **$\Delta > 0$ (Two Points / Secant Line)**: The line cuts through the parabola at two distinct points (e.g., parts (v) and (vi)).
+2. **$\Delta = 0$ (One Point / Tangent Line)**: The line just touches the parabola at exactly one boundary point without crossing it (e.g., parts (vii) and (viii)).
+3. **$\Delta < 0$ (No Real Intersection)**: The line misses the parabola completely.

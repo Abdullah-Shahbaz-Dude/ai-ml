@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export type BijectivityPreset = "q7" | "q8" | "q9" | "q10";
 
@@ -275,6 +275,13 @@ export default function FunctionBijectivitySim({
   const config = PRESETS[activePreset] || PRESETS.q7;
 
   const [yProbe, setYProbe] = useState<number>(config.defaultY);
+
+  useEffect(() => {
+    if (initialPreset && PRESETS[initialPreset]) {
+      setActivePreset(initialPreset);
+      setYProbe(PRESETS[initialPreset].defaultY);
+    }
+  }, [initialPreset]);
 
   const handleSwitchPreset = (p: BijectivityPreset) => {
     setActivePreset(p);

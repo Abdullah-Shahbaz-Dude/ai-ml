@@ -1,0 +1,25 @@
+---
+title: "Question 5 — Conceptual Deep Dive: Exponential Decay & Half-Life"
+description: "Understanding radioactive half-life, the exponential base 1/2, and asymptotic behavior."
+---
+
+### Conceptual Guide: Radioactive Half-Life & Exponential Decay
+
+#### 1. The Nature of Geometric Reduction
+In linear decay ($y = -mx + c$), a quantity loses a **fixed constant amount** per unit time (e.g., losing $10\text{ grams}$ each year).
+In exponential decay ($Q(t) = Q_0 b^t$ where $0 < b < 1$), the quantity loses a **fixed constant proportion** of its remaining mass per unit time:
+- In the first $2$ years: mass drops from $200\text{ g}$ to $100\text{ g}$ ($\Delta = -100\text{ g}$).
+- In the next $2$ years: mass drops from $100\text{ g}$ to $50\text{ g}$ ($\Delta = -50\text{ g}$).
+- In the third $2$ years: mass drops from $50\text{ g}$ to $25\text{ g}$ ($\Delta = -25\text{ g}$).
+
+The loss rate is proportional to the amount currently present, meaning decay slows down continuously as less material remains.
+
+---
+
+#### 2. The Horizontal Asymptote
+As time $t \to \infty$:
+$$
+\lim_{t \to \infty} Q_0 \left(\frac{1}{2}\right)^{t/2} = 0
+$$
+- The curve approaches the positive $t$-axis ($y = 0$) arbitrarily closely but theoretically never touches or crosses it.
+- In practical terms, after $7$ half-lives ($14$ years), less than $1\%$ of the initial isotope remains.

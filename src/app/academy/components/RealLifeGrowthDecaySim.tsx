@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export type ApplicationMode = "stock-growth" | "lake-decay" | "building-tree" | "half-life";
 
@@ -14,6 +14,12 @@ export default function RealLifeGrowthDecaySim({
   allowSwitching = true,
 }: Props) {
   const [mode, setMode] = useState<ApplicationMode>(initialMode);
+
+  useEffect(() => {
+    if (initialMode) {
+      setMode(initialMode);
+    }
+  }, [initialMode]);
 
   // States for sliders
   const [stockYears, setStockYears] = useState<number>(10);

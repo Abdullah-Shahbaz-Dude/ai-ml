@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export type RootMode = "square-root" | "cube-root";
 
@@ -211,6 +211,29 @@ const ROOT_PRESETS: RootPreset[] = [
     explanationNote:
       "Vertically stretched by a factor of 2, shifted down by 3. Intersects the y-axis at (0, -3).",
   },
+  {
+    id: "q3-vii",
+    label: "Q3(vii): y = ∛(x²+x-2)",
+    mode: "cube-root",
+    formula: "y = \\sqrt[3]{x^2+x-2}",
+    domainText: "x \\in \\mathbb{R} \\quad (-\\infty, \\infty)",
+    rangeText: "y \\in \\mathbb{R} \\quad (-\\infty, \\infty)",
+    xMin: -5,
+    xMax: 4,
+    yMin: -3,
+    yMax: 3,
+    anchorPoint: { x: 1, y: 0, label: "Root (1, 0)" },
+    f: (x) => Math.cbrt(x * x + x - 2),
+    tablePoints: [
+      { x: -3, yText: "1.59" },
+      { x: -2, yText: "0" },
+      { x: 0, yText: "-1.26" },
+      { x: 1, yText: "0" },
+      { x: 2, yText: "1.59" },
+    ],
+    explanationNote:
+      "The radicand factors as (x + 2)(x - 1). Because cube roots accept any real value, the domain is all real numbers. Roots occur at x = -2 and x = 1.",
+  },
 ];
 
 export default function RootFunctionGraphSim({
@@ -227,6 +250,16 @@ export default function RootFunctionGraphSim({
   const [interactiveX, setInteractiveX] = useState<number>(() =>
     activePreset.mode === "square-root" ? 4 : 1,
   );
+
+  useEffect(() => {
+    const match =
+      ROOT_PRESETS.find((p) => p.id === initialPreset) ??
+      ROOT_PRESETS.find((p) => p.mode === initialMode);
+    if (match) {
+      setActivePreset(match);
+      setInteractiveX(match.mode === "square-root" ? 4 : 1);
+    }
+  }, [initialPreset, initialMode]);
 
   // SVG coordinate dimensions
   const svgW = 600;

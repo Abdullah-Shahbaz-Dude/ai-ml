@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export type Q4PartPreset =
   | "part-i"
@@ -473,6 +473,13 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
   const [sliderVal, setSliderVal] = useState<number>(
     Math.max(config.sliderMin, Math.min(config.sliderMax, startX))
   );
+
+  useEffect(() => {
+    const cfg = PRESET_CONFIGS[preset] || PRESET_CONFIGS["part-i"];
+    const defX = initialX !== undefined ? initialX : cfg.defaultX;
+    setXVal(defX);
+    setSliderVal(Math.max(cfg.sliderMin, Math.min(cfg.sliderMax, defX)));
+  }, [preset, initialX]);
 
   const validity = config.domainCondition(xVal);
   const yVal = config.calculateY(xVal);

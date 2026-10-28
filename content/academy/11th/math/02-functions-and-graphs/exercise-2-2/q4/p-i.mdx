@@ -1,13 +1,53 @@
 ---
 title: "Exercise 2.2 — Question 4 (i)"
-description: "Time when building and tree have the same height."
+description: "Calculate the time when the building and tree have identical heights."
 ---
 
-## (i)
+## (i) When will the building and the tree have the same height?
+
+A building's height grows linearly according to $H(t) = 100 + 20t$, while a giant tree's height grows quadratically according to $T(t) = 50 + 10t + t^2$ ($t$ in months, height in meters).
 
 :::sim{type="real-life-growth-decay" mode="building-tree"}
 :::
 
+### Step-by-Step Solution
+
+1. **Equate the two height models ($H(t) = T(t)$):**
+   $$
+   100 + 20t = 50 + 10t + t^2
+   $$
+
+2. **Rearrange into standard quadratic form ($at^2 + bt + c = 0$):**
+   $$
+   \begin{aligned}
+   t^2 + 10t - 20t + 50 - 100 &= 0 \\
+   t^2 - 10t - 50 &= 0
+   \end{aligned}
+   $$
+
+3. **Apply the Quadratic Formula:**
+   Here $a = 1, b = -10, c = -50$:
+   $$
+   \begin{aligned}
+   t &= \frac{-(-10) \pm \sqrt{(-10)^2 - 4(1)(-50)}}{2(1)} \\
+   &= \frac{10 \pm \sqrt{100 + 200}}{2} \\
+   &= \frac{10 \pm \sqrt{300}}{2} \\
+   &= \frac{10 \pm 10\sqrt{3}}{2} \\
+   &= 5 \pm 5\sqrt{3}
+   \end{aligned}
+   $$
+
+4. **Filter the Physical Domain:**
+   - $t_1 = 5 - 5\sqrt{3} \approx 5 - 8.66 = -3.66$ (Rejected: negative time before observation began)
+   - $t_2 = 5 + 5\sqrt{3} \approx 5 + 8.66 = 13.66$ months (Accepted)
+
+### Growth Comparison Table
+| Time ($t$ months) | $0$ (Start) | $5$ | $10$ | **$13.66$** (Equal) | $15$ (Overtaking) |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **Building** $H(t) = 100 + 20t$ | $100$ m | $200$ m | $300$ m | **$373.2$ m** | $400$ m |
+| **Tree** $T(t) = 50 + 10t + t^2$ | $50$ m | $125$ m | $250$ m | **$373.2$ m** | $425$ m |
+| **Leader** | Building ($+50\text{m}$) | Building ($+75\text{m}$) | Building ($+50\text{m}$) | **Tied** | Tree ($+25\text{m}$) |
+
 $$
-\boxed{t=5+5\sqrt{3}\ \text{months}}\approx \boxed{13.66\ \text{months}}
+\boxed{t = 5 + 5\sqrt{3}\ \text{months} \approx 13.66\ \text{months}}
 $$

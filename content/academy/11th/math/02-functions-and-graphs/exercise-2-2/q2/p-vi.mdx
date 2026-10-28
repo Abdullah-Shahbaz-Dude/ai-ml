@@ -1,10 +1,45 @@
 ---
 title: "Exercise 2.2 — Question 2 (vi)"
-description: "Intersection of f(x)=3x+4 and g(x)=x^2+2x-8."
+description: "Intersection of f(x) = 3x + 4 and g(x) = x^2 + 2x - 8."
 ---
 
-## (vi)
+## (vi) $f(x) = 3x + 4, \quad g(x) = x^2 + 2x - 8$
+
+Find the point(s) of intersection of the line and the parabola graphically.
+
+:::sim{type="intersection-graph" mode="parabola" preset="q2-vi"}
+:::
+
+### Step-by-Step Solution
+
+1. **Equate the line and the parabola ($f(x) = g(x)$):**
+   $$
+   x^2 + 2x - 8 = 3x + 4
+   $$
+
+2. **Rearrange to standard quadratic form:**
+   $$
+   \begin{aligned}
+   x^2 + 2x - 3x - 8 - 4 &= 0 \\
+   x^2 - x - 12 &= 0
+   \end{aligned}
+   $$
+
+3. **Factor the quadratic:**
+   $$
+   (x - 4)(x + 3) = 0 \implies x_1 = 4, \quad x_2 = -3
+   $$
+
+4. **Find the corresponding $y$-coordinates:**
+   - For $x_1 = 4$: $y_1 = 3(4) + 4 = 12 + 4 = 16 \implies \mathbf{(4, 16)}$
+   - For $x_2 = -3$: $y_2 = 3(-3) + 4 = -9 + 4 = -5 \implies \mathbf{(-3, -5)}$
+
+### Graphical Verification Table
+| $x$ | $-4$ | **$-3$** (1st Int.) | $-1$ (Vertex) | $0$ | $2$ | **$4$** (2nd Int.) | $5$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Line: $y = 3x + 4$ | $-8$ | **$-5$** | $1$ | $4$ | $10$ | **$16$** | $19$ |
+| Parabola: $y = x^2 + 2x - 8$ | $0$ | **$-5$** | $-9$ | $-8$ | $0$ | **$16$** | $27$ |
 
 $$
-\boxed{(4,16)\;\text{and}\;(-3,-5)}
+\boxed{(4, 16) \quad \text{and} \quad (-3, -5)}
 $$
