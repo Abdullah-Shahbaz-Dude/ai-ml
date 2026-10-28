@@ -1,0 +1,37 @@
+---
+title: "Question 4 (iv) — In-Depth Explanation"
+description: "Geometric distance interpretation of absolute value, piecewise expansion, and non-injectivity."
+---
+
+### Deep-Dive Analysis: The Geometry of Absolute Value Functions
+
+#### 1. Geometric Meaning as Distance on the Number Line
+In mathematical analysis, the absolute value expression $|a - b|$ represents the **geometric distance** between coordinate $a$ and coordinate $b$ along the 1D real number line:
+- In $g(x) = |x - 5|$, the function measures how far input $x$ is located from the benchmark point $5$.
+- Distance is inherently non-negative:
+  - If $x = 5$, the distance to $5$ is $0$.
+  - If $x$ moves to either side (left toward $-\infty$ or right toward $+\infty$), the distance increases without bound.
+- Because physical distance can never be negative, the range is lower-bounded at $0$: $[0, \infty)$.
+
+---
+
+#### 2. Piecewise Decomposition & The V-Shape Vertex
+Every absolute value function can be converted into an equivalent piecewise linear function using the sign of its inner expression:
+$$
+|x - 5| = \begin{cases} x - 5, & \text{if } x \ge 5 \\ -(x - 5) = 5 - x, & \text{if } x < 5 \end{cases}
+$$
+- For $x \ge 5$, the graph is a line with slope $+1$ ascending to the right.
+- For $x < 5$, the graph is a line with slope $-1$ ascending to the left.
+- The meeting point of these two rays is the **vertex** $(5, 0)$. At this point, the graph undergoes an abrupt change in slope (forming a sharp corner), which serves as the global minimum of the function.
+
+---
+
+#### 3. Common Exam Traps & Misconceptions
+- **Trap 1: Confusing $|x - 5|$ with $(x - 5)$**
+  - *Mistake*: Forgetting the absolute value bars and concluding that Range $= (-\infty, \infty)$ because the expression inside is linear.
+  - *Correction*: The absolute value operation acts as a "reflector" that flips all negative results $(5 - x < 0)$ into positive outputs.
+- **Trap 2: Believing Negative Inputs Are Disallowed**
+  - *Mistake*: Assuming that because outputs cannot be negative, inputs ($x$) cannot be negative either.
+  - *Correction*: Negative numbers are completely valid inputs! For example, $x = -10$ gives $|-10 - 5| = |-15| = +15$. The restriction applies only to the output range, not the input domain.
+- **Trap 3: One-to-One Assumption**
+  - *Note*: Unlike linear functions, absolute value functions are **two-to-one** (non-injective) for all positive values. Every output $y > 0$ originates from two distinct points equidistant from $5$: $x = 5 + y$ and $x = 5 - y$.

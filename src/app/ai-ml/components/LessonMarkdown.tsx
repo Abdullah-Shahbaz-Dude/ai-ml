@@ -20,6 +20,8 @@ import PiecewiseFunctionSim from "@/app/academy/components/PiecewiseFunctionSim"
 import IntersectionGraphSim, { type IntersectionMode } from "@/app/academy/components/IntersectionGraphSim";
 import RootFunctionGraphSim, { type RootMode } from "@/app/academy/components/RootFunctionGraphSim";
 import RealLifeGrowthDecaySim, { type ApplicationMode } from "@/app/academy/components/RealLifeGrowthDecaySim";
+import DomainRangeNumberLineSim from "@/app/academy/components/DomainRangeNumberLineSim";
+import CubicParameterSim from "@/app/academy/components/CubicParameterSim";
 
 type Props = {
   markdown: string;
@@ -49,6 +51,7 @@ type SimAttrs = {
   title?: string;
   vi?: number;
   a?: number;
+  b?: number;
   t?: number;
   vf?: number;
   s?: number;
@@ -61,7 +64,13 @@ type ParsedBlock =
       defaultValue?: string;
       tabs: Array<{ value?: string; label?: string; content: string }>;
     }
-  | { type: "sim"; attrs: SimAttrs };
+  | { type: "sim"; attrs: SimAttrs }
+  | {
+      type: "details";
+      title: string;
+      defaultOpen?: boolean;
+      content: string;
+    };
 
 function parseAttrNumber(attrs: string, name: string): number | undefined {
   const match = attrs.match(
@@ -95,6 +104,7 @@ function parseSimAttrs(attrs: string): SimAttrs {
     title: parseAttrString(attrs, "title"),
     vi: parseAttrNumber(attrs, "vi"),
     a: parseAttrNumber(attrs, "a"),
+    b: parseAttrNumber(attrs, "b"),
     t: parseAttrNumber(attrs, "t"),
     vf: parseAttrNumber(attrs, "vf"),
     s: parseAttrNumber(attrs, "s"),
@@ -127,6 +137,46 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
       ) {
         i += 1;
       }
+      continue;
+    }
+
+    const detailsStart = line.match(
+      /^\s*:::(?:details|collapse|accordion)\{([^}]*)\}\s*$/,
+    );
+    if (detailsStart) {
+      flushBuffer();
+      const attrs = detailsStart[1] ?? "";
+      const title =
+        parseAttrString(attrs, "title") ??
+        parseAttrString(attrs, "label") ??
+        "Deep Dive & Conceptual Explanation";
+      const openAttr = parseAttrString(attrs, "open");
+      const defaultOpen = openAttr === "true" || openAttr === "1";
+
+      i += 1;
+      const detailLines: string[] = [];
+      let depth = 1;
+      while (i < lines.length) {
+        const curLine = lines[i].replace(/\r$/, "");
+        if (curLine.match(/^\s*:::(?:details|collapse|accordion)\{/)) {
+          depth += 1;
+        } else if (curLine.match(/^\s*:::\s*$/)) {
+          depth -= 1;
+          if (depth === 0) {
+            i += 1;
+            break;
+          }
+        }
+        detailLines.push(curLine);
+        i += 1;
+      }
+
+      blocks.push({
+        type: "details",
+        title,
+        defaultOpen,
+        content: detailLines.join("\n").trim(),
+      });
       continue;
     }
 
@@ -465,7 +515,60 @@ export default function LessonMarkdown({
               />
             );
           }
+          if (
+            block.attrs.simType === "domain-range-number-line" ||
+            block.attrs.simType === "number-line-sim" ||
+            block.attrs.simType === "real-number-line"
+          ) {
+            return (
+              <DomainRangeNumberLineSim
+                key={`sim-numline-${idx}`}
+                preset={block.attrs.preset as any}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "cubic-parameter-sim" ||
+            block.attrs.simType === "polynomial-parameter-sim"
+          ) {
+            return (
+              <CubicParameterSim
+                key={`sim-cubic-${idx}`}
+                initialA={block.attrs.a}
+                initialB={block.attrs.b}
+              />
+            );
+          }
           return null;
+        }
+
+        if (block.type === "details") {
+          return (
+            <details
+              key={`details-${idx}`}
+              className="my-5 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 sm:p-5 transition-all group open:bg-white open:shadow-sm open:border-[#00D2B4]/40"
+              open={block.defaultOpen}
+            >
+              <summary className="flex items-center justify-between cursor-pointer list-none select-none font-bold text-slate-800 text-sm">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-[#00A890] group-open:bg-[#00A890] group-open:text-white transition-colors">
+                    <span className="material-symbols-outlined text-[17px]">school</span>
+                  </span>
+                  <span className="text-[14px] font-semibold text-slate-900">{block.title}</span>
+                </div>
+                <span className="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform text-lg">
+                  expand_more
+                </span>
+              </summary>
+              <div className="mt-4 pt-4 border-t border-slate-100 text-slate-700">
+                <LessonMarkdown
+                  markdown={block.content}
+                  headingId={headingId}
+                  hideSimulations={hideSimulations}
+                />
+              </div>
+            </details>
+          );
         }
 
         return (

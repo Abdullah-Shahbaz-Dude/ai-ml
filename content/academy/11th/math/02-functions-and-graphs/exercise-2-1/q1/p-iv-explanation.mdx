@@ -1,0 +1,24 @@
+---
+title: "Question 1 (iv) — In-Depth Explanation"
+description: "Polynomial function composition and expanding higher-degree arguments."
+---
+
+### Deep-Dive Analysis: Function Composition with Quadratic Arguments
+
+#### 1. Algebraic Composition
+When the input argument is itself a quadratic expression $(x^2 + 3)$:
+$$f(x^2 + 3) = (x^2 + 3)^2 - 1$$
+- Expand $(x^2 + 3)^2$ using $(A + B)^2 = A^2 + 2AB + B^2$:
+  - $A^2 = (x^2)^2 = x^4$
+  - $2AB = 2(x^2)(3) = 6x^2$
+  - $B^2 = 3^2 = 9$
+- Substituting back:
+  $$x^4 + 6x^2 + 9 - 1 = x^4 + 6x^2 + 8$$
+
+---
+
+#### 2. Range of the Composite Function
+Notice that because $x^4 \ge 0$ and $6x^2 \ge 0$ for all real numbers $x$:
+- The minimum possible value of $f(x^2 + 3)$ occurs when $x = 0$:
+  $$f(0^2 + 3) = f(3) = 3^2 - 1 = 8$$
+- For all real $x$, $f(x^2 + 3) \ge 8$. The output range is $[8, \infty)$.

@@ -1,0 +1,23 @@
+---
+title: "Question 1 (iii) — In-Depth Explanation"
+description: "Input argument substitution and horizontal translation of graphs."
+---
+
+### Deep-Dive Analysis: Function Argument Transformation
+
+#### 1. The Placeholder Principle
+A function definition like $f(x) = x^2 - 1$ defines a rule for any input placed inside the parentheses:
+$$f(\square) = (\square)^2 - 1$$
+- When evaluating $f(x - 2)$, replace the entire placeholder $\square$ with the binomial $(x - 2)$.
+- Expand $(x - 2)^2$ using the identity $(a - b)^2 = a^2 - 2ab + b^2$:
+  $$(x - 2)^2 = x^2 - 4x + 4$$
+- Subtract $1$ from the constant term:
+  $$x^2 - 4x + 4 - 1 = x^2 - 4x + 3$$
+
+---
+
+#### 2. Geometric Interpretation: Horizontal Shift
+In coordinate geometry, replacing $x$ with $(x - c)$ shifts the entire graph horizontally by $+c$ units:
+- Here, $f(x - 2)$ translates the parabola $y = x^2 - 1$ exactly **$2$ units to the right**.
+- The original vertex $(0, -1)$ moves to $(2, -1)$.
+- Testing $x = 2$ in the new formula: $(2)^2 - 4(2) + 3 = 4 - 8 + 3 = -1$, confirming the shifted vertex!

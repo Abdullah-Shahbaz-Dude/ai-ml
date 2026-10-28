@@ -36,10 +36,15 @@ export default function ExerciseQuestionList({
     () => questions[0]?.parts?.[0]?.label ?? null,
   );
   const [showTheory, setShowTheory] = useState<boolean>(false);
+  const [showExplanation, setShowExplanation] = useState<boolean>(false);
 
   // Sync with controlled props if supplied
   const currentQNum = controlledQNum !== undefined ? controlledQNum : internalQNum;
   const currentPartLabel = controlledPartLabel !== undefined ? controlledPartLabel : internalPartLabel;
+
+  useEffect(() => {
+    setShowExplanation(false);
+  }, [currentQNum, currentPartLabel]);
 
   // Sync with window.location.hash on initial mount and hashchange
   useEffect(() => {
@@ -107,6 +112,7 @@ export default function ExerciseQuestionList({
       setInternalPartLabel(pLabel);
     }
     setShowTheory(false);
+    setShowExplanation(false);
   };
 
   const handleSelectPart = (pLabel: string) => {
@@ -160,6 +166,11 @@ export default function ExerciseQuestionList({
   const activeSolution =
     currentPart?.solutionMarkdown ||
     currentQuestion?.solutionMarkdown ||
+    null;
+
+  const activeExplanation =
+    currentPart?.explanationMarkdown ||
+    currentQuestion?.explanationMarkdown ||
     null;
 
   return (
@@ -288,7 +299,7 @@ export default function ExerciseQuestionList({
 
           {/* Direct In-Tab Step-by-Step Solution Card */}
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7 shadow-2xs space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#E6FAF7] text-[#00A890]">
                   <span className="material-symbols-outlined text-[17px]">check_circle</span>
@@ -304,11 +315,41 @@ export default function ExerciseQuestionList({
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
-                <span className="material-symbols-outlined text-[13px]">verified</span>
-                <span>Verified Answer</span>
-              </span>
+              <div className="flex items-center gap-2">
+                {activeExplanation ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowExplanation((prev) => !prev)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                      showExplanation
+                        ? "border-[#00D2B4] bg-[#E6FAF7] text-[#00A890]"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[15px]">lightbulb</span>
+                    <span>{showExplanation ? "Hide Explanation" : "View Explanation"}</span>
+                  </button>
+                ) : null}
+
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+                  <span className="material-symbols-outlined text-[13px]">verified</span>
+                  <span>Verified Answer</span>
+                </span>
+              </div>
             </div>
+
+            {/* Optional In-Depth Explanation Panel */}
+            {showExplanation && activeExplanation ? (
+              <div className="rounded-xl border border-teal-200/80 bg-teal-50/40 p-5 space-y-2 mt-2">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A890]">
+                  <span className="material-symbols-outlined text-base">psychology</span>
+                  <span>In-Depth Conceptual Walkthrough</span>
+                </div>
+                <div className="text-slate-800 text-sm leading-relaxed">
+                  <AcademyLessonMarkdownClient markdown={activeExplanation} />
+                </div>
+              </div>
+            ) : null}
 
             {/* Render KaTeX Solution Content */}
             {activeSolution ? (

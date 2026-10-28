@@ -1,0 +1,40 @@
+---
+title: "Question 4 (iii) — In-Depth Explanation"
+description: "How piecewise domains partition the real line, monotonicity range determination, and boundary handling."
+---
+
+### Deep-Dive Analysis: Piecewise Functions & Boundary Transitions
+
+#### 1. The Partitioning Principle of Piecewise Domains
+A piecewise-defined function is not multiple separate functions; it is a **single function** with conditional instructions:
+- The domain conditions $x \le -2$ and $x > -2$ are mutually exclusive (no number can satisfy both).
+- At the transition value $x = -2$:
+  - The first rule includes $-2$ because of the non-strict inequality $\le$.
+  - The second rule excludes $-2$ because of the strict inequality $>$.
+- The two conditions seamlessly cover the entire real line without any gaps or overlaps:
+  $$(-\infty, -2] \cup (-2, \infty) = \mathbb{R}$$
+
+---
+
+#### 2. Determining Range via Slope Monotonicity
+Instead of guessing random outputs, linear pieces can be rigorously analyzed using their slopes:
+1. **Piece 1 ($6x + 7$ on $x \le -2$)**:
+   - The slope is $+6 > 0$ (increasing function).
+   - This means higher $x$ produces higher $y$.
+   - The greatest input allowed is $x = -2$, so the absolute maximum of this piece is $6(-2) + 7 = -5$.
+   - Hence, outputs can only be numbers $\le -5$, giving $(-\infty, -5]$.
+2. **Piece 2 ($4 - 3x$ on $x > -2$)**:
+   - The slope is $-3 < 0$ (decreasing function).
+   - This means as $x$ gets larger, $y$ gets smaller.
+   - The function reaches its highest possible value right at the left boundary $x \to -2^+$:
+     $$4 - 3(-2) = 10$$
+   - Since $x$ cannot actually equal $-2$ in this piece, $10$ is never reached; all outputs are strictly less than $10$, giving $(-\infty, 10)$.
+
+---
+
+#### 3. Common Exam Traps & Misconceptions
+- **Trap 1: Evaluating the Wrong Branch at the Boundary**
+  - *Mistake*: Plugging $x = -2$ into $4 - 3x$ and getting $10$.
+  - *Correction*: Always inspect the inequality signs carefully. The equality '$=$' is on $x \le -2$, so $g(-2)$ must be evaluated using $6x + 7 = -5$. On the graph, $(-2, -5)$ is a **solid point**, while $(-2, 10)$ is an **open hole**.
+- **Trap 2: Textbook Answer Key Discrepancy**
+  - *Note*: Certain regional textbook answer keys write $R_g = \mathbb{R}$ by inadvertently assuming one piece goes to $+\infty$. However, as shown by algebraic monotonicity, both branches decrease toward $-\infty$, and neither branch ever produces an output $> 10$. The mathematically correct range is $(-\infty, 10)$.

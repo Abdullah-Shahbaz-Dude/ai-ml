@@ -1,11 +1,35 @@
 ---
 title: "Exercise 2.1 — Question 4 (Theory)"
-description: "Domain/range basics for algebraic functions."
+description: "Core principles, rules, and comparison table for domain and range determination."
 ---
 
-## Theory
+## Determining Domain and Range of Functions
 
-- Domain restrictions usually come from:
-  - square roots (radicand $\ge 0$ for real outputs)
-  - denominators ($\ne 0$)
-- Range can be found by solving $y=f(x)$ for $x$ and checking which $y$ values are impossible.
+### Core Principles
+
+1. **Domain (Allowed Inputs)**:
+   The domain is the set of all real numbers $x$ for which the function is defined:
+   - **Denominators cannot be zero**: If $f(x) = \dfrac{P(x)}{Q(x)}$, require $Q(x) \ne 0$.
+   - **Radicands of even roots cannot be negative**: If $f(x) = \sqrt{g(x)}$, require $g(x) \ge 0$.
+   - **Linear and polynomial functions** (such as $g(x) = 5 - x$) have **no restrictions**, so $\text{Domain} = \mathbb{R} = (-\infty, \infty)$.
+
+2. **Range (Possible Outputs)**:
+   The range is the set of all possible outputs ($y$) produced by the function:
+   - To find the range algebraically, set $y = f(x)$, solve for $x$ in terms of $y$, and examine whether any $y$ values produce undefined inputs.
+   - For $y = 5 - x \implies x = 5 - y$, any real number $y$ produces a valid real input $x$, so $\text{Range} = \mathbb{R} = (-\infty, \infty)$.
+
+---
+
+### Remember this simple rule
+
+| Function | Domain | Range | Key Takeaway |
+| :--- | :--- | :--- | :--- |
+| $g(x) = 5 - x$ (Linear) | All real numbers ($\mathbb{R}$) | All real numbers ($\mathbb{R}$) | Continuous line extending indefinitely |
+| $g(x) = \sqrt{x + 2}$ (Radical) | $x \ge -2$ or $[-2, \infty)$ | $y \ge 0$ or $[0, \infty)$ | Even root requires non-negative radicand |
+| $g(x) = |x - 5|$ (Absolute Value) | All real numbers ($\mathbb{R}$) | $y \ge 0$ or $[0, \infty)$ | Geometric distance from 5 is never negative |
+| $g(x) = \dfrac{x + 2}{3 - x}$ (Rational) | $x \ne 3$ or $\mathbb{R} \setminus \{3\}$ | $y \ne -1$ or $\mathbb{R} \setminus \{-1\}$ | Exclude roots of denominator in $x$ and $y$ |
+| $g(x) = x^2$ (Quadratic) | All real numbers ($\mathbb{R}$) | $y \ge 0$ | Squares of real numbers are always non-negative |
+
+**Summary**:
+- To find the **domain**, check which inputs are allowed.
+- To find the **range**, check which outputs are possible.

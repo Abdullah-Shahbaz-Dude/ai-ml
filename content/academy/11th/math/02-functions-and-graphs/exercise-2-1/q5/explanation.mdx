@@ -1,0 +1,58 @@
+---
+title: "Question 5 — In-Depth Explanation"
+description: "Degrees of freedom, alternative elimination & matrix methods, and Factor Theorem connection."
+---
+
+### Deep-Dive Analysis: Polynomial Parameter Determination
+
+#### 1. The Principle of Degrees of Freedom
+In polynomial algebra, an $n$-degree polynomial has $n+1$ coefficients:
+$$f(x) = c_3 x^3 + c_2 x^2 + c_1 x + c_0$$
+- In this problem:
+  - $c_3 = 1$ (fixed leading coefficient)
+  - $c_0 = 1$ (fixed constant term)
+  - $c_2 = -a$ (unknown parameter 1)
+  - $c_1 = b$ (unknown parameter 2)
+- Because there are **two unknown parameters** ($a$ and $b$), we need **two independent equations** (two distinct data points) to uniquely lock down the polynomial.
+- Each given point $(x_i, y_i)$ creates one linear equation in terms of $a$ and $b$.
+
+---
+
+#### 2. Alternative Solution Method: Direct Elimination
+Instead of substitution, you can solve Equations (1) and (2) by elimination:
+- Equation (1): $2a - b = 6$
+- Equation (2): $a + b = 0$
+
+Notice that the coefficients of $b$ are $-1$ and $+1$ (exact opposites). Add the two equations directly:
+$$
+\begin{aligned}
+(2a - b) + (a + b) &= 6 + 0 \\
+3a &= 6 \\
+a &= 2
+\end{aligned}
+$$
+Elimination avoids fractions entirely and is often faster and less prone to minus sign errors during exams!
+
+---
+
+#### 3. Connection to the Factor Theorem
+Recall the **Factor Theorem**: If $f(c) = 0$, then $(x - c)$ is an exact factor of $f(x)$.
+- Here we are given $f(-1) = 0$.
+- This guarantees that $(x - (-1)) = (x + 1)$ divides our polynomial evenly!
+- Dividing $f(x) = x^3 - 2x^2 - 2x + 1$ by $(x + 1)$ using synthetic division or polynomial long division:
+  $$x^3 - 2x^2 - 2x + 1 = (x + 1)(x^2 - 3x + 1)$$
+- The other roots are obtained by applying the quadratic formula to $x^2 - 3x + 1 = 0$:
+  $$x = \frac{3 \pm \sqrt{(-3)^2 - 4(1)(1)}}{2} = \frac{3 \pm \sqrt{5}}{2}$$
+
+---
+
+#### 4. Common Exam Traps & Misconceptions
+- **Trap 1: Squaring a Negative Number**
+  - *Mistake*: Writing $-a(-1)^2 = -a(-1) = +a$.
+  - *Correction*: Order of operations (PEMDAS) requires evaluating the exponent first: $(-1)^2 = +1$. Therefore, $-a(-1)^2 = -a(+1) = -a$.
+- **Trap 2: Cubing a Negative Number**
+  - *Mistake*: Writing $(-1)^3 = +1$.
+  - *Correction*: An odd power of a negative number preserves the negative sign: $(-1)^3 = (-1) \times (-1) \times (-1) = -1$.
+- **Trap 3: Sign Errors when Dividing by Negative Coefficients**
+  - *Mistake*: Dividing $-4a + 2b = -12$ by $-2$ and getting $2a + b = 6$.
+  - *Correction*: Dividing $+2b$ by $-2$ gives $-b$. Every single term's sign must flip: $2a - b = 6$.

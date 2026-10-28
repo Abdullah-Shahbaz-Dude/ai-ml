@@ -175,12 +175,24 @@ export async function resolveAssociatedExercise(
               matchedQDir = possibleQDirs[0];
             }
 
+            let explanationMarkdown: string | undefined = undefined;
+
             if (matchedQDir) {
               try {
                 const thRaw = await fs.readFile(`${matchedQDir}/theory.mdx`, "utf8");
                 const cleanTh = thRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
                 if (cleanTh) {
                   theoryMarkdown = cleanTh;
+                }
+              } catch {
+                // ignore
+              }
+
+              try {
+                const expRaw = await fs.readFile(`${matchedQDir}/explanation.mdx`, "utf8");
+                const cleanExp = expRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+                if (cleanExp) {
+                  explanationMarkdown = cleanExp;
                 }
               } catch {
                 // ignore
@@ -216,9 +228,31 @@ export async function resolveAssociatedExercise(
                     }
                   }
 
+                  const candidatePartExpFiles = [
+                    `${matchedQDir}/p-${labelRaw}-explanation.mdx`,
+                    `${matchedQDir}/p-${cleanLabel}-explanation.mdx`,
+                    `${matchedQDir}/${labelRaw}-explanation.mdx`,
+                    `${matchedQDir}/${cleanLabel}-explanation.mdx`,
+                  ];
+
+                  let partExplanation: string | undefined = undefined;
+                  for (const pFile of candidatePartExpFiles) {
+                    try {
+                      const pRaw = await fs.readFile(pFile, "utf8");
+                      const cleanP = pRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+                      if (cleanP) {
+                        partExplanation = cleanP;
+                        break;
+                      }
+                    } catch {
+                      // ignore
+                    }
+                  }
+
                   return {
                     ...p,
                     solutionMarkdown: partSolution || solutionMarkdown,
+                    explanationMarkdown: partExplanation || explanationMarkdown,
                   };
                 })
               );
@@ -229,6 +263,7 @@ export async function resolveAssociatedExercise(
               parts: loadedParts,
               solutionMarkdown,
               theoryMarkdown,
+              explanationMarkdown,
             };
           })
         );

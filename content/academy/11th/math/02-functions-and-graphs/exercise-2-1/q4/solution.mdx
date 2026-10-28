@@ -5,85 +5,128 @@ description: "Find domain and range for given functions."
 
 ## Solution
 
-### (i) $g(x)=5-x$
+### (i) $g(x) = 5 - x$
 
-- Domain: all real numbers.
-- Range: all real numbers.
+- **Domain ($D_g$)**:
+  Any real number can be substituted for $x$:
+  - $g(0) = 5 - 0 = 5$
+  - $g(2) = 5 - 2 = 3$
+  - $g(-3) = 5 - (-3) = 8$
+  No division by zero and no negative square roots:
+  $$\boxed{D_g = \mathbb{R} = (-\infty, \infty)}$$
+
+- **Range ($R_g$)**:
+  Let $y = 5 - x \iff x = 5 - y$.
+  Any real output can be obtained by choosing $x = 5 - y$:
+  - For $y = 10 \implies x = 5 - 10 = -5 \implies g(-5) = 10$
+  - For $y = 0 \implies x = 5 - 0 = 5 \implies g(5) = 0$
+  $$\boxed{R_g = \mathbb{R} = (-\infty, \infty)}$$
 
 $$
-\boxed{D_g=\mathbb{R},\quad R_g=\mathbb{R}}
+\boxed{D_g = \mathbb{R}, \quad R_g = \mathbb{R}}
 $$
+
+:::sim{type="domain-range-number-line" preset="part-i"}
+:::
 
 ---
 
-### (ii) $g(x)=\sqrt{x+2}$
+### (ii) $g(x) = \sqrt{x + 2}$
 
-For real outputs, require $x+2\ge 0\Rightarrow x\ge -2$.
+- **Domain ($D_g$)**:
+  For real outputs, require the radicand to be non-negative ($x + 2 \ge 0 \implies x \ge -2$):
+  - $g(-2) = \sqrt{-2 + 2} = \sqrt{0} = 0$
+  - $g(2) = \sqrt{2 + 2} = \sqrt{4} = 2$
+  - $g(7) = \sqrt{7 + 2} = \sqrt{9} = 3$
+  - For $x = -3$: $\sqrt{-3 + 2} = \sqrt{-1} \notin \mathbb{R}$ (Undefined)
+  $$\boxed{D_g = [-2, \infty)}$$
+
+- **Range ($R_g$)**:
+  The principal square root produces non-negative outputs:
+  $$y = \sqrt{x + 2} \ge 0$$
+  Squaring both sides: $y^2 = x + 2 \implies x = y^2 - 2 \ge -2$.
+  - Minimum output is $0$ at $x = -2$.
+  - For $y = 5 \implies x = 5^2 - 2 = 23 \implies g(23) = 5$.
+  $$\boxed{R_g = [0, \infty)}$$
 
 $$
-\boxed{D_g=[-2,\infty),\quad R_g=[0,\infty)}
+\boxed{D_g = [-2, \infty), \quad R_g = [0, \infty)}
 $$
+
+:::sim{type="domain-range-number-line" preset="part-ii"}
+:::
 
 ---
 
-### (iii) $g(x)=\begin{cases}6x+7,&x\le -2\\4-3x,&x>-2\end{cases}$
+### (iii) $g(x) = \begin{cases} 6x + 7, & x \le -2 \\ 4 - 3x, & x > -2 \end{cases}$
 
-- Domain: both formulas are defined on their intervals, so $D_g=\mathbb{R}$.
+- **Domain ($D_g$)**:
+  Both intervals combine to cover all real numbers:
+  - For $x \le -2$: $g(-2) = 6(-2) + 7 = -5$, $g(-3) = 6(-3) + 7 = -11$
+  - For $x > -2$: $g(0) = 4 - 3(0) = 4$, $g(2) = 4 - 3(2) = -2$
+  $$D_g = (-\infty, -2] \cup (-2, \infty) = \mathbb{R}$$
+  $$\boxed{D_g = \mathbb{R} = (-\infty, \infty)}$$
 
-Range of first piece ($x\le -2$):
-
-- At $x=-2$, $g(-2)=6(-2)+7=-5$.
-- As $x\to -\infty$, $6x+7\to -\infty$.
-
-So range of first piece is $(-\infty,-5]$.
-
-Range of second piece ($x>-2$):
-
-- As $x\to -2^+$, $g(x)\to 4-3(-2)=10$.
-- As $x\to \infty$, $4-3x\to -\infty$.
-
-So range of second piece is $(-\infty,10)$.
-
-Combined range is $(-\infty,\infty)=\mathbb{R}$.
+- **Range ($R_g$)**:
+  - For $x \le -2$: $g(x) \le 6(-2) + 7 = -5 \implies (-\infty, -5]$
+  - For $x > -2$: $g(x) < 4 - 3(-2) = 10 \implies (-\infty, 10)$
+  Combined range:
+  $$R_g = (-\infty, -5] \cup (-\infty, 10) = (-\infty, 10)$$
+  $$\boxed{R_g = (-\infty, 10)}$$
 
 $$
-\boxed{D_g=\mathbb{R},\quad R_g=\mathbb{R}}
+\boxed{D_g = \mathbb{R}, \quad R_g = (-\infty, 10)}
 $$
+
+:::sim{type="domain-range-number-line" preset="part-iii"}
+:::
 
 ---
 
-### (iv) $g(x)=|x-5|$
+### (iv) $g(x) = |x - 5|$
 
-- Domain: all real numbers.
-- Range: $|x-5|\ge 0$.
+- **Domain ($D_g$)**:
+  Absolute value is defined for every real number:
+  - $g(5) = |5 - 5| = 0$
+  - $g(0) = |0 - 5| = |-5| = 5$
+  - $g(-3) = |-3 - 5| = |-8| = 8$
+  $$\boxed{D_g = \mathbb{R} = (-\infty, \infty)}$$
+
+- **Range ($R_g$)**:
+  The magnitude of a real number is always non-negative:
+  $$|x - 5| \ge 0 \implies y \ge 0$$
+  - Minimum output is $0$ at vertex $x = 5$.
+  - For $y = 4 \implies x = 5 \pm 4 \implies g(9) = 4$ and $g(1) = 4$.
+  $$\boxed{R_g = [0, \infty)}$$
 
 $$
-\boxed{D_g=\mathbb{R},\quad R_g=[0,\infty)}
+\boxed{D_g = \mathbb{R}, \quad R_g = [0, \infty)}
 $$
+
+:::sim{type="domain-range-number-line" preset="part-iv"}
+:::
 
 ---
 
-### (v) $g(x)=\dfrac{x+2}{3-x}$
+### (v) $g(x) = \dfrac{x + 2}{3 - x}$
 
-Domain: denominator $3-x\ne 0\Rightarrow x\ne 3$.
+- **Domain ($D_g$)**:
+  Denominator cannot equal zero ($3 - x \ne 0 \implies x \ne 3$):
+  - $g(-2) = \dfrac{-2 + 2}{3 - (-2)} = \dfrac{0}{5} = 0$
+  - $g(0) = \dfrac{0 + 2}{3 - 0} = \dfrac{2}{3}$
+  - For $x = 3$: $\dfrac{3 + 2}{3 - 3} = \dfrac{5}{0}$ (Undefined)
+  $$\boxed{D_g = \mathbb{R} \setminus \{3\} = (-\infty, 3) \cup (3, \infty)}$$
 
-$$
-\boxed{D_g=\mathbb{R}\setminus\{3\}}
-$$
-
-For range, let $y=\dfrac{x+2}{3-x}$ and solve for $x$:
-
-$$
-\begin{aligned}
-y(3-x)&=x+2\\
-3y-xy&=x+2\\
-3y-2&=x+xy=x(1+y)\\
-x&=\frac{3y-2}{1+y}
-\end{aligned}
-$$
-
-So $1+y\ne 0\Rightarrow y\ne -1$.
+- **Range ($R_g$)**:
+  Let $y = \dfrac{x + 2}{3 - x}$ and solve for $x$:
+  $$y(3 - x) = x + 2 \implies 3y - 2 = x(1 + y) \implies x = \frac{3y - 2}{1 + y}$$
+  For $x$ to be defined, require $1 + y \ne 0 \implies y \ne -1$:
+  - For $y = 2 \implies x = \dfrac{3(2) - 2}{1 + 2} = \dfrac{4}{3} \implies g(4/3) = 2$
+  $$\boxed{R_g = \mathbb{R} \setminus \{-1\} = (-\infty, -1) \cup (-1, \infty)}$$
 
 $$
-\boxed{R_g=\mathbb{R}\setminus\{-1\}}
+\boxed{D_g = \mathbb{R} \setminus \{3\}, \quad R_g = \mathbb{R} \setminus \{-1\}}
 $$
+
+:::sim{type="domain-range-number-line" preset="part-v"}
+:::

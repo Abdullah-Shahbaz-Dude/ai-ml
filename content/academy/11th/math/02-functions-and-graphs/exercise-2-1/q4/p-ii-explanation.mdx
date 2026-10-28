@@ -1,0 +1,35 @@
+---
+title: "Question 4 (ii) — In-Depth Explanation"
+description: "Why even roots restrict domain and range, principal root conventions, and interval notation."
+---
+
+### Deep-Dive Analysis: The Nature of Radical Functions
+
+#### 1. Why Do Even Roots Restrict the Domain?
+In real analysis ($\mathbb{R}$), numbers are classified on the real number line:
+- The product of two positive numbers is positive: $(+a) \times (+a) = +a^2$.
+- The product of two negative numbers is positive: $(-a) \times (-a) = +a^2$.
+- Consequently, there is **no real number** that multiplies by itself to produce a negative number ($x^2 = -1$ has no real solution).
+
+Therefore, any even radical $\sqrt[2n]{\dots}$ requires its inner expression (radicand) to be greater than or equal to zero:
+$$x + 2 \ge 0 \implies x \ge -2$$
+
+---
+
+#### 2. The "Principal Square Root" vs Solving $x^2 = k$
+A frequent source of student confusion is whether the range should be $(-\infty, \infty)$ because $(\pm 3)^2 = 9$:
+- **Equation**: When solving $y^2 = 9$, there are two solutions: $y = +3$ and $y = -3$.
+- **Function**: In function notation, $g(x) = \sqrt{x+2}$ is a single-valued mapping (it must pass the Vertical Line Test). By international mathematical convention, the symbol $\sqrt{\dots}$ **always refers exclusively to the principal (non-negative) root**.
+- Thus, outputs are strictly non-negative: $[0, \infty)$. Negative numbers can never be produced.
+
+---
+
+#### 3. Common Exam Traps & Misconceptions
+- **Trap 1: Writing Parenthesis `(-2, ∞)` instead of Bracket `[-2, ∞)`**
+  - *Mistake*: Excluding $-2$ from the domain.
+  - *Correction*: At $x = -2$, $\sqrt{-2 + 2} = \sqrt{0} = 0$, which is completely valid in $\mathbb{R}$. Use a **square bracket** `[` to indicate inclusion.
+- **Trap 2: Believing $x$ Cannot Be Negative**
+  - *Mistake*: Assuming that because negative radicands are forbidden, $x$ itself cannot be negative.
+  - *Correction*: Negative numbers like $x = -1$ and $x = -1.5$ are completely valid because $-1 + 2 = +1 > 0$. The restriction applies to the *entire radicand* $x + 2$, not to $x$ alone.
+- **Trap 3: "Squaring both sides creates extra solutions"**
+  - *Correction*: When solving $x = y^2 - 2$ for the range, you must explicitly enforce the original condition $y \ge 0$. While $y = -3$ yields $x = (-3)^2 - 2 = 7$, substituting $x = 7$ back gives $g(7) = \sqrt{9} = +3 \ne -3$.

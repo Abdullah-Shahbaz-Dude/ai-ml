@@ -85,6 +85,22 @@ const PRESETS: PresetConfig[] = [
     ],
     tableX: [-1, 0, 0.5, 1, 2],
   },
+  {
+    id: "q4-i",
+    label: "Q4(i): g(x) = 5 - x",
+    title: "Domain & Range of g(x) = 5 - x",
+    subtitle: "Continuous linear function extending infinitely in both directions",
+    mode: "axes",
+    equation1Text: "g(x) = 5 - x",
+    xRange: [-4, 9],
+    yRange: [-4, 9],
+    f1: (x) => 5 - x,
+    keyPoints: [
+      { x: 5, y: 0, label: "x-intercept (5, 0)", type: "intercept" },
+      { x: 0, y: 5, label: "y-intercept (0, 5)", type: "intercept" },
+    ],
+    tableX: [-3, 0, 2, 5, 8],
+  },
   // 2. Two Linear Lines (Example 8 & Ex 2.2 Q2 i-iv)
   {
     id: "ex8",

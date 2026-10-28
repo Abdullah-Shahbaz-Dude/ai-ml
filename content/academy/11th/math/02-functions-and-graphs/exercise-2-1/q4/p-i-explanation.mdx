@@ -1,0 +1,37 @@
+---
+title: "Question 4 (i) — In-Depth Explanation"
+description: "Pedagogical conceptual breakdown of domain and range for g(x)=5-x."
+---
+
+### Deep-Dive Analysis: Why Are Polynomials Unrestricted?
+
+#### 1. The Two "Red Flags" for Domain Restrictions
+In real algebra, a function's domain is the entire real line $(-\infty, \infty)$ **unless** one of two red flags appears:
+1. **Division by Zero**: Variables appear in a denominator (e.g., in $f(x) = \frac{1}{x}$, $x = 0$ is forbidden).
+2. **Negative Under an Even Root**: Variables appear under a square root (e.g., in $f(x) = \sqrt{x}$, $x < 0$ is forbidden).
+
+Because $g(x) = 5 - x$ is a **linear polynomial (degree 1)** with neither denominators nor roots, it is completely immune to both restrictions. Every real number from $-\infty$ to $+\infty$ is valid.
+
+---
+
+#### 2. The Logic Behind the Range: "The Pre-Image Principle"
+To formally prove the range includes all real numbers without having to test every single number:
+1. Set $y = g(x) = 5 - x$.
+2. Solve for $x$ in terms of $y$:
+   $$x = 5 - y$$
+3. Ask: *Can any real number chosen for $y$ break this formula?*
+   - Since $5 - y$ only involves simple subtraction, substituting any real number $y$ always produces a valid, real input $x$.
+   - For example:
+     - To output $y = 100 \implies x = 5 - 100 = -95$
+     - To output $y = -50 \implies x = 5 - (-50) = 55$
+4. Because **every** real output $y$ has a corresponding real input $x$, the range is guaranteed to be $(-\infty, \infty)$.
+
+---
+
+#### 3. Common Exam Traps & Misconceptions
+- **Trap 1: "Does the minus sign limit the output?"**
+  - *Mistake*: Some students assume that because $x$ is subtracted from $5$, the function cannot exceed $5$.
+  - *Correction*: If $x$ is a negative number, subtracting it *adds* to $5$ ($5 - (-10) = 15$). Outputs can grow infinitely large in both positive and negative directions.
+- **Trap 2: "Do intercepts act as boundaries?"**
+  - *Mistake*: Confusing the points $(0, 5)$ and $(5, 0)$ with endpoints.
+  - *Correction*: These are merely where the line crosses the axes. The line continues unbroken indefinitely in both directions.

@@ -1,10 +1,28 @@
 ---
 title: "Exercise 2.1 — Question 5 (Theory)"
-description: "Finding unknown parameters from function values."
+description: "Core principles of determining unknown polynomial parameters from given point conditions."
 ---
 
-## Theory
+## Determining Unknown Coefficients of a Polynomial
 
-- Substitute given $x$ values into $f(x)$.
-- Each condition creates an equation in the unknown parameters.
-- Solve the resulting system of equations.
+### Core Principles
+
+1. **Point-on-Curve Condition**:
+   A point $(x_0, y_0)$ lies on the curve $y = f(x)$ if and only if:
+   $$f(x_0) = y_0$$
+   Substituting $x = x_0$ transforms the functional relationship into an algebraic equation relating the unknown coefficients.
+
+2. **System of Linear Equations**:
+   - To uniquely determine $n$ unknown parameters, at least $n$ independent equations are required.
+   - For two unknowns ($a, b$), two distinct condition points $f(x_1) = y_1$ and $f(x_2) = y_2$ form a $2 \times 2$ simultaneous linear system:
+     $$
+     \begin{cases}
+     A_1 a + B_1 b = C_1 \\
+     A_2 a + B_2 b = C_2
+     \end{cases}
+     $$
+
+3. **Standard Solution Methods**:
+   - **Substitution**: Solve one equation for $b$ in terms of $a$ (e.g. $b = -a$) and substitute into the second equation.
+   - **Elimination**: Multiply one or both equations by suitable constants so that adding or subtracting eliminates one variable directly.
+   - **Verification**: Always substitute the solved parameters back into the original polynomial to verify that all given conditions are satisfied.

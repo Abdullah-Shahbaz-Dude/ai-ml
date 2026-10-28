@@ -1,0 +1,43 @@
+---
+title: "Question 4 (v) — In-Depth Explanation"
+description: "Why division by zero is undefined, horizontal asymptotes as infinite limits, and inverse pre-image derivation."
+---
+
+### Deep-Dive Analysis: Rational Functions & Asymptotic Behavior
+
+#### 1. Why Is Division by Zero Forbidden in $\mathbb{R}$?
+Division is mathematically defined as the inverse of multiplication:
+$$\frac{a}{b} = c \iff b \times c = a$$
+- If $b = 0$ and $a = 5$: we would require $0 \times c = 5$.
+- However, zero multiplied by any real number always yields zero ($0 \times c = 0 \ne 5$).
+- No real number $c$ can satisfy this equation.
+- In $g(x) = \frac{x+2}{3-x}$, setting $x = 3$ yields $\frac{5}{0}$, which does not exist in $\mathbb{R}$. This creates a **vertical asymptote** at $x = 3$.
+
+---
+
+#### 2. The Horizontal Asymptote & The Forbidden Range Value
+Why is $y = -1$ excluded from the range? There are two complementary ways to understand this:
+
+1. **Algebraic Inversion (Pre-Image Analysis)**:
+   - When we solved for $x$ in terms of $y$:
+     $$x = \frac{3y - 2}{1 + y}$$
+   - The expression for $x$ is itself a rational formula whose denominator is $1 + y$.
+   - For $x$ to be a valid real number, $1 + y \ne 0 \implies y \ne -1$.
+   - This proves algebraically that no input $x$ can map to $-1$.
+
+2. **Calculus / Limit Perspective ($x \to \pm\infty$)**:
+   - Divide numerator and denominator by $x$:
+     $$\lim_{x \to \pm\infty} \frac{x + 2}{3 - x} = \lim_{x \to \pm\infty} \frac{1 + \frac{2}{x}}{\frac{3}{x} - 1} = \frac{1 + 0}{0 - 1} = -1$$
+   - As $x$ heads toward positive or negative infinity, the graph gets closer and closer to the horizontal line $y = -1$, but never actually touches it. The line $y = -1$ is a **horizontal asymptote**.
+
+---
+
+#### 3. Common Exam Traps & Misconceptions
+- **Trap 1: Guessing the Range is All Real Numbers**
+  - *Mistake*: Assuming that because both numerator and denominator can take infinitely many values, the fraction can produce any output.
+  - *Correction*: Always solve for $x$ in terms of $y$. If the resulting formula has a denominator containing $y$, that denominator cannot equal zero, revealing the excluded output value.
+- **Trap 2: Algebraic Distributive Errors**
+  - *Mistake*: Writing $y(3 - x) = 3y - x$ instead of $3y - xy$.
+  - *Correction*: The variable $y$ multiplies every term inside the parentheses. Be careful when grouping all terms containing $x$ onto one side: $3y - 2 = x(1 + y)$.
+- **Trap 3: Notation Conventions**
+  - Both $\mathbb{R} \setminus \{3\}$ and $(-\infty, 3) \cup (3, \infty)$ are standard ways to write the punctured domain. Use whichever notation your exam board prefers (both mean "all real numbers except 3").
