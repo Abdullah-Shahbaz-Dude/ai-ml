@@ -24,11 +24,14 @@ import DomainRangeNumberLineSim from "@/app/academy/components/DomainRangeNumber
 import CubicParameterSim from "@/app/academy/components/CubicParameterSim";
 import DifferenceQuotientSim, { type DifferenceQuotientPart } from "@/app/academy/components/DifferenceQuotientSim";
 import FunctionBijectivitySim, { type BijectivityPreset } from "@/app/academy/components/FunctionBijectivitySim";
+import RadioactiveDecaySim from "@/app/academy/components/RadioactiveDecaySim";
+import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 
 type Props = {
   markdown: string;
   headingId: (text: string) => string;
   hideSimulations?: boolean;
+  collapseSimulationsByDefault?: boolean;
 };
 
 function normalizeText(children: unknown): string {
@@ -256,6 +259,7 @@ export default function LessonMarkdown({
   markdown,
   headingId,
   hideSimulations = false,
+  collapseSimulationsByDefault = false,
 }: Props) {
   const normalized = markdown
     .replace(/^\s*#\s+.*\n+/, "")
@@ -363,7 +367,8 @@ export default function LessonMarkdown({
         if (block.type === "sim") {
           if (hideSimulations) return null;
 
-          if (block.attrs.simType === "uniform-acceleration") {
+          const renderSimElement = () => {
+            if (block.attrs.simType === "uniform-acceleration") {
             return (
               <UniformAccelerationSim
                 key={`sim-${idx}`}
@@ -505,6 +510,13 @@ export default function LessonMarkdown({
             );
           }
           if (
+            block.attrs.simType === "radioactive-decay" ||
+            block.attrs.simType === "half-life-animation" ||
+            (block.attrs.simType === "real-life-growth-decay" && block.attrs.mode === "half-life")
+          ) {
+            return <RadioactiveDecaySim key={`sim-decay-${idx}`} />;
+          }
+          if (
             block.attrs.simType === "real-life-growth-decay" ||
             block.attrs.simType === "growth-decay-sim" ||
             block.attrs.simType === "application-graph"
@@ -568,7 +580,28 @@ export default function LessonMarkdown({
             );
           }
           return null;
+        };
+
+        const simElement = renderSimElement();
+        if (!simElement) return null;
+
+        if (collapseSimulationsByDefault) {
+          return (
+            <CollapsibleSimCard
+              key={`sim-card-${idx}-${block.attrs.preset ?? ""}-${block.attrs.mode ?? ""}`}
+              simType={block.attrs.simType}
+              preset={block.attrs.preset}
+              mode={block.attrs.mode}
+              title={block.attrs.title}
+              defaultOpen={true}
+            >
+              {simElement}
+            </CollapsibleSimCard>
+          );
         }
+
+        return simElement;
+      }
 
         if (block.type === "details") {
           return (

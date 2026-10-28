@@ -266,7 +266,10 @@ export default function ExerciseQuestionList({
 
             {/* Question Statement Body */}
             <div className="text-[16px] font-medium text-[#0F172A] leading-relaxed [&_*]:!text-[#0F172A]">
-              <AcademyLessonMarkdownClient markdown={currentQuestion.statement} />
+              <AcademyLessonMarkdownClient
+                markdown={currentQuestion.statement}
+                collapseSimulationsByDefault={true}
+              />
             </div>
 
             {/* Optional Theory Accordion */}
@@ -282,15 +285,60 @@ export default function ExerciseQuestionList({
               </div>
             ) : null}
 
-            {/* Active Part Statement (if question has sub-parts, navigated via Outline) */}
+            {/* Sub-parts Selection Tabs (if question has sub-parts) */}
+            {parts.length > 0 && (
+              <div className="pt-4 border-t border-slate-100 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                      Select Part:
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-[#00A890] bg-[#E6FAF7] px-2 py-0.5 rounded-md">
+                      Part ({currentPart?.label ?? parts[0].label}) of {parts.length}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-slate-400 hidden sm:inline font-medium">
+                    Click any part to view its equation, graph & steps
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-100/90 border border-slate-200">
+                  {parts.map((p) => {
+                    const isSelected =
+                      p.label.trim().toLowerCase() === (currentPart?.label ?? "").trim().toLowerCase();
+                    return (
+                      <button
+                        key={`q-tab-${p.label}`}
+                        type="button"
+                        onClick={() => handleSelectPart(p.label)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                          isSelected
+                            ? "bg-[#0F172A] text-white shadow-xs"
+                            : "bg-white text-slate-700 hover:text-slate-950 hover:bg-slate-50 border border-slate-200/80"
+                        }`}
+                        title={`Switch to Part (${p.label})`}
+                      >
+                        <span className={isSelected ? "text-[#00D2B4]" : "text-slate-400"}>●</span>
+                        <span>({p.label})</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Active Part Statement (if question has sub-parts) */}
             {parts.length > 0 && currentPart ? (
-              <div className="pt-4 border-t border-slate-100">
+              <div>
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-baseline gap-3">
                   <span className="font-mono font-bold text-sm text-[#00A890] shrink-0">
                     ({currentPart.label})
                   </span>
                   <div className="text-[15px] font-semibold text-slate-900 [&_p]:m-0 [&_p]:inline">
-                    <AcademyLessonMarkdownClient markdown={currentPart.text} />
+                    <AcademyLessonMarkdownClient
+                      markdown={currentPart.text}
+                      collapseSimulationsByDefault={true}
+                    />
                   </div>
                 </div>
               </div>
@@ -338,6 +386,7 @@ export default function ExerciseQuestionList({
               </div>
             </div>
 
+
             {/* Optional In-Depth Explanation Panel */}
             {showExplanation && activeExplanation ? (
               <div className="rounded-xl border border-teal-200/80 bg-teal-50/40 p-5 space-y-2 mt-2">
@@ -354,7 +403,10 @@ export default function ExerciseQuestionList({
             {/* Render KaTeX Solution Content */}
             {activeSolution ? (
               <div className="pt-2 text-[#0F172A] leading-relaxed [&_.katex-display]:my-4 overflow-x-auto">
-                <AcademyLessonMarkdownClient markdown={activeSolution} />
+                <AcademyLessonMarkdownClient
+                  markdown={activeSolution}
+                  collapseSimulationsByDefault={true}
+                />
               </div>
             ) : (
               <div className="rounded-xl bg-slate-50 p-6 text-center text-slate-500 text-sm space-y-2">
