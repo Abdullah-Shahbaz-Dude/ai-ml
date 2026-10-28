@@ -20,15 +20,15 @@ import {
 
 export default function LiveClassesClient() {
   const [track, setTrack] = useState("Class 11th & 12th STEM (FSc Part I & II)");
-  const [mode, setMode] = useState("1-on-1 Mentorship");
-  const [formData, setFormData] = useState({
+  const emptyForm = {
     name: "",
     email: "",
     phone: "",
-    academicLevel: "",
-    problemDetails: "",
-    availability: "",
-  });
+    studentClass: "",
+    city: "",
+    note: "",
+  };
+  const [formData, setFormData] = useState(emptyForm);
 
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{
@@ -46,23 +46,7 @@ export default function LiveClassesClient() {
     "Custom 1-on-1 Topic / Research Consultation",
   ];
 
-  const mentorshipModes = [
-    {
-      id: "1-on-1 Mentorship",
-      title: "1-on-1 Mentorship",
-      subtitle: "Dedicated personal sessions focused 100% on your pace & doubts",
-    },
-    {
-      id: "Small Cohort (3–5 Peers)",
-      title: "Small Cohort (3–5)",
-      subtitle: "Collaborate with motivated peers at the same academic level",
-    },
-    {
-      id: "Targeted Exam & Doubt Cram",
-      title: "Targeted Exam Cram",
-      subtitle: "Fast-paced 1–3 sessions on specific tough chapters or numericals",
-    },
-  ];
+  const classOptions = ["Class 9", "Class 10", "Class 11", "Class 12", "University", "Other"];
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -73,25 +57,26 @@ export default function LiveClassesClient() {
       return;
     }
 
-    if (!formData.email.trim() || !formData.email.includes("@")) {
-      setStatus({ type: "error", message: "Please provide a valid email address." });
-      return;
-    }
-
     if (!formData.phone.trim() || formData.phone.trim().length < 7) {
       setStatus({
         type: "error",
-        message: "Please enter your WhatsApp or phone number for scheduling.",
+        message: "Please enter your WhatsApp or phone number so we can contact you when seats open.",
       });
       return;
     }
 
-    if (formData.problemDetails.trim().length < 10) {
-      setStatus({
-        type: "error",
-        message:
-          "Please tell us about your topic or problem in a bit more detail (at least 10 characters).",
-      });
+    if (formData.email.trim() && !formData.email.includes("@")) {
+      setStatus({ type: "error", message: "Please check your email address (or leave it empty)." });
+      return;
+    }
+
+    if (!formData.studentClass) {
+      setStatus({ type: "error", message: "Please select your class." });
+      return;
+    }
+
+    if (!formData.city.trim()) {
+      setStatus({ type: "error", message: "Please tell us your city." });
       return;
     }
 
@@ -100,8 +85,8 @@ export default function LiveClassesClient() {
     const accessKey = "f8164ab3-3d37-4779-a15c-a598216f159b";
 
     try {
-      const emailSubject = `🎓 Online Class Application: [${track}] - ${formData.name.trim()}`;
-      const detailedMessage = `New Online Class / Mentorship Application:\n\nStudent: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nWhatsApp / Phone: ${formData.phone.trim()}\n\nTrack: ${track}\nFormat: ${mode}\nGrade / Board / University: ${formData.academicLevel.trim() || "Not specified"}\nPreferred Timings: ${formData.availability.trim() || "Flexible"}\n\nProblem / Learning Need in Detail:\n"${formData.problemDetails.trim()}"\n\nSubmitted on: ${new Date().toISOString()}`;
+      const emailSubject = `🎓 Class Waitlist: [${track}] - ${formData.name.trim()} (${formData.studentClass}, ${formData.city.trim()})`;
+      const detailedMessage = `New Online Class Waitlist Signup:\n\nStudent: ${formData.name.trim()}\nWhatsApp / Phone: ${formData.phone.trim()}\nEmail: ${formData.email.trim() || "Not given"}\nClass: ${formData.studentClass}\nCity: ${formData.city.trim()}\nSubject / Track: ${track}\n\nWants to learn:\n${formData.note.trim() || "Not specified"}\n\nSubmitted on: ${new Date().toISOString()}`;
 
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -114,12 +99,12 @@ export default function LiveClassesClient() {
           subject: emailSubject,
           from_name: formData.name.trim(),
           name: formData.name.trim(),
-          email: formData.email.trim(),
-          replyto: formData.email.trim(),
+          email: formData.email.trim() || undefined,
+          replyto: formData.email.trim() || undefined,
           track,
-          mentorship_mode: mode,
           phone: formData.phone.trim(),
-          academic_level: formData.academicLevel.trim(),
+          student_class: formData.studentClass,
+          city: formData.city.trim(),
           message: detailedMessage,
           botcheck: "",
         }),
@@ -131,16 +116,9 @@ export default function LiveClassesClient() {
         setStatus({
           type: "success",
           message:
-            "Your application has been received! Abdullah Shahbaz will review your learning goals and reach out to you directly via WhatsApp / Email within 24 hours to schedule your introductory session.",
+            "You're on the waitlist! We'll contact you on WhatsApp when the first batch opens. Seats in the first batch are limited, and waitlist members are invited first.",
         });
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          academicLevel: "",
-          problemDetails: "",
-          availability: "",
-        });
+        setFormData(emptyForm);
       } else {
         setStatus({
           type: "error",
@@ -162,12 +140,16 @@ export default function LiveClassesClient() {
 
   const faqs = [
     {
+      q: "When do the online classes start?",
+      a: "We open the first batch once enough students have joined the waitlist. Waitlist members are invited first and hear from us directly on WhatsApp.",
+    },
+    {
       q: "How are the live online classes conducted?",
       a: "Sessions take place live on Google Meet or Zoom. We use high-resolution digital whiteboards, real-time mathematical derivations, and 33+ interactive WebGL loss and tensor visualizers. You can ask questions and clear doubts in real time.",
     },
     {
       q: "Is there a free diagnostic or alignment chat?",
-      a: "Yes! Every prospective student receives a free 15-minute diagnostic call with Abdullah to evaluate your current syllabus, understand your specific weak points, and tailor an individual learning roadmap.",
+      a: "Yes! Every student in the first batch receives a free 15-minute diagnostic call with Abdullah to evaluate your current syllabus, understand your specific weak points, and tailor an individual learning roadmap.",
     },
     {
       q: "Can I join for just one or two difficult chapters or numericals?",
@@ -189,7 +171,7 @@ export default function LiveClassesClient() {
           <div className="flex items-center gap-2 mb-4">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00D2B4]/10 border border-[#00D2B4]/30 text-[#0F766E] text-xs font-mono font-bold uppercase tracking-wider">
               <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
-              Live Online Mentorship &amp; Classes
+              Online Classes · First Batch Opening Soon
             </span>
           </div>
 
@@ -220,7 +202,7 @@ export default function LiveClassesClient() {
                 href="#enroll-form"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-xs"
               >
-                <span>Apply for Mentorship</span>
+                <span>Join the Waitlist</span>
                 <span className="text-[#00D2B4]">↓</span>
               </a>
               <Link
@@ -290,13 +272,13 @@ export default function LiveClassesClient() {
           {/* Header */}
           <div className="border-b border-slate-100 pb-6 space-y-2">
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F766E]">
-              Admission &amp; Mentorship Desk
+              Waitlist · Limited First Batch
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
-              Apply for Online Classes
+              Join the waitlist for online classes, opening soon
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed max-w-2xl">
-              Fill in your track, describe the problem or topic you are stuck on in detail, and Abdullah will contact you to schedule your free 15-minute diagnostic call.
+              We&apos;re opening a limited first batch. Join the waitlist, tell us your class, city and subject, and we&apos;ll message you on WhatsApp as soon as seats open.
             </p>
           </div>
 
@@ -306,14 +288,14 @@ export default function LiveClassesClient() {
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-extrabold text-teal-900">
-                Application Transmitted Successfully!
+                You&apos;re on the Waitlist!
               </h3>
               <p className="text-sm text-teal-800 max-w-md mx-auto leading-relaxed">
                 {status.message}
               </p>
               <div className="pt-3 flex flex-wrap justify-center gap-3">
                 <a
-                  href="https://wa.me/?text=Hi%20Abdullah,%20I%20just%20submitted%20an%20application%20for%20online%20classes%20on%20Theory%20of%20Intelligence!"
+                  href="https://wa.me/?text=Hi%20Abdullah,%20I%20just%20joined%20the%20waitlist%20for%20online%20classes%20on%20Theory%20of%20Intelligence!"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-xs font-bold transition-all shadow-xs"
@@ -326,7 +308,7 @@ export default function LiveClassesClient() {
                   onClick={() => setStatus({ type: null, message: "" })}
                   className="inline-flex items-center gap-2 rounded-xl bg-white border border-teal-300 text-teal-900 hover:bg-teal-50 px-5 py-2.5 text-xs font-bold transition-all cursor-pointer"
                 >
-                  <span>Submit Another Form</span>
+                  <span>Add Another Student</span>
                 </button>
               </div>
             </div>
@@ -339,91 +321,10 @@ export default function LiveClassesClient() {
                 </div>
               )}
 
-              {/* 1. Track Selection */}
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
-                  1. Target Subject or Track <span className="text-rose-500">*</span>
-                </label>
-                <div className="relative">
-                  <select
-                    value={track}
-                    onChange={(e) => setTrack(e.target.value)}
-                    className="w-full bg-[#f8fafc] border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all cursor-pointer"
-                  >
-                    {tracks.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* 2. Mentorship Format */}
-              <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
-                  2. Learning Format Preference <span className="text-rose-500">*</span>
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {mentorshipModes.map((m) => {
-                    const isSelected = mode === m.id;
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => setMode(m.id)}
-                        className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
-                          isSelected
-                            ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
-                            : "bg-[#f8fafc] border-slate-200 text-slate-800 hover:border-slate-400"
-                        }`}
-                      >
-                        <div className="font-bold text-xs">{m.title}</div>
-                        <div
-                          className={`text-[11px] mt-1 line-clamp-2 ${
-                            isSelected ? "text-slate-300" : "text-slate-500"
-                          }`}
-                        >
-                          {m.subtitle}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 3. Tell the Problem in Detail */}
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#f8fafc] border border-slate-200 space-y-3">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-mono uppercase tracking-wider text-slate-900 font-bold">
-                    3. Tell Us Your Problem or Learning Need in Detail <span className="text-rose-500">*</span>
-                  </label>
-                  <span className="font-mono text-[10px] text-slate-400">
-                    {formData.problemDetails.length} chars
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500 leading-normal">
-                  Be as specific as you like! Mention your textbook, chapter name, derivation steps, or numericals you find difficult.
-                </p>
-                <textarea
-                  rows={5}
-                  value={formData.problemDetails}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      problemDetails: e.target.value,
-                    }))
-                  }
-                  placeholder="Example: I am in FSc Part 1 (FBISE). I am struggling with Chapter 3 (Motion and Force) numericals, specifically projectile motion and vectors dot products. I also want past paper questions solved from first principles before my board exams..."
-                  required
-                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all resize-y"
-                />
-              </div>
-
-              {/* 4. Student Contact Information */}
+              {/* 1. Student details */}
               <div className="space-y-4">
                 <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold">
-                  4. Your Contact Details
+                  1. Your Details
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -444,24 +345,6 @@ export default function LiveClassesClient() {
 
                   <div>
                     <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-1">
-                      Email Address <span className="text-rose-500">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData((prev) => ({ ...prev, email: e.target.value }))
-                      }
-                      placeholder="e.g. ali@example.com"
-                      required
-                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-1">
                       WhatsApp / Phone <span className="text-rose-500">*</span>
                     </label>
                     <input
@@ -475,21 +358,44 @@ export default function LiveClassesClient() {
                       className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all"
                     />
                   </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-1">
+                      Class <span className="text-rose-500">*</span>
+                    </label>
+                    <select
+                      value={formData.studentClass}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, studentClass: e.target.value }))
+                      }
+                      required
+                      className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all cursor-pointer"
+                    >
+                      <option value="" disabled>
+                        Select your class
+                      </option>
+                      {classOptions.map((c) => (
+                        <option key={c} value={c}>
+                          {c}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
                   <div>
                     <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-1">
-                      Grade / Board / University (Optional)
+                      City <span className="text-rose-500">*</span>
                     </label>
                     <input
                       type="text"
-                      value={formData.academicLevel}
+                      value={formData.city}
                       onChange={(e) =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          academicLevel: e.target.value,
-                        }))
+                        setFormData((prev) => ({ ...prev, city: e.target.value }))
                       }
-                      placeholder="e.g. Class 11 (FSc Part 1), FBISE"
+                      placeholder="e.g. Lahore"
+                      required
                       className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all"
                     />
                   </div>
@@ -497,21 +403,52 @@ export default function LiveClassesClient() {
 
                 <div>
                   <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold mb-1">
-                    Preferred Timings / Availability (Optional)
+                    Email Address (Optional)
                   </label>
                   <input
-                    type="text"
-                    value={formData.availability}
+                    type="email"
+                    value={formData.email}
                     onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        availability: e.target.value,
-                      }))
+                      setFormData((prev) => ({ ...prev, email: e.target.value }))
                     }
-                    placeholder="e.g. Evenings after 5 PM PKT, or Weekends"
+                    placeholder="e.g. ali@example.com"
                     className="w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all"
                   />
                 </div>
+              </div>
+
+              {/* 2. Subject */}
+              <div>
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                  2. Subject or Track You Want <span className="text-rose-500">*</span>
+                </label>
+                <select
+                  value={track}
+                  onChange={(e) => setTrack(e.target.value)}
+                  className="w-full bg-[#f8fafc] border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all cursor-pointer"
+                >
+                  {tracks.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* 3. Optional note */}
+              <div>
+                <label className="block text-xs font-mono uppercase tracking-wider text-slate-700 font-bold mb-2">
+                  3. Anything Specific You Want to Learn? (Optional)
+                </label>
+                <textarea
+                  rows={3}
+                  value={formData.note}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, note: e.target.value }))
+                  }
+                  placeholder="e.g. FSc Part 1 Physics numericals, or Linear Algebra for AI"
+                  className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] focus:ring-1 focus:ring-[#00D2B4] transition-all resize-y"
+                />
               </div>
 
               {/* Submit Button */}
@@ -524,11 +461,11 @@ export default function LiveClassesClient() {
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Transmitting Application...</span>
+                      <span>Joining...</span>
                     </>
                   ) : (
                     <>
-                      <span>Apply for Live Classes</span>
+                      <span>Join the Waitlist</span>
                       <Send className="w-4 h-4 text-[#00D2B4] group-hover:translate-x-1 transition-transform" />
                     </>
                   )}
@@ -550,7 +487,7 @@ export default function LiveClassesClient() {
             </div>
             <div className="flex items-center gap-1.5 text-emerald-700 font-mono text-[11px] font-bold">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Admissions Open</span>
+              <span>Waitlist Open</span>
             </div>
           </div>
         </div>
@@ -567,7 +504,7 @@ export default function LiveClassesClient() {
               Frequently Asked Questions
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm">
-              Everything you need to know about our live mentorship structure and pacing.
+              Everything you need to know about the waitlist and how the first batch will run.
             </p>
           </div>
 

@@ -268,7 +268,7 @@ export default function Footer() {
               href="/live-classes"
               className="hover:text-[#00D2B4] transition-colors font-bold text-[#00A890]"
             >
-              LIVE CLASSES
+              CLASS WAITLIST
             </Link>
             <Link
               href="/practice"

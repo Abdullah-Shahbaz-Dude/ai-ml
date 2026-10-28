@@ -312,7 +312,7 @@ export default function AcademyHubClient() {
                   className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] transition-all hover:bg-[#00c2a6] shadow-sm active:scale-95 cursor-pointer"
                 >
                   <span className="h-2 w-2 rounded-full bg-[#0F172A] animate-pulse" />
-                  <span>Join Live Classes</span>
+                  <span>Join Class Waitlist</span>
                   <span className="text-[#0F172A] font-mono text-xs">→</span>
                 </Link>
               </div>
@@ -630,7 +630,7 @@ export default function AcademyHubClient() {
                 Stuck on a Derivation or Preparing for Board Exams?
               </h3>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Join live, personalized online sessions with Abdullah Shahbaz. Master Physics, Mathematics, and Computer Science from first principles with real-time derivations, digital whiteboards, and past-paper strategies.
+                Live online classes with Abdullah Shahbaz are opening soon with a limited first batch. Join the waitlist to get first access to Physics, Mathematics, and Computer Science taught from first principles, with real-time derivations, digital whiteboards, and past-paper strategies.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -638,7 +638,7 @@ export default function AcademyHubClient() {
                 href="/live-classes"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 group"
               >
-                <span>Apply for Live Classes</span>
+                <span>Join the Waitlist</span>
                 <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">→</span>
               </Link>
             </div>

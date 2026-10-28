@@ -75,11 +75,11 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "Quizzes",
       },
       {
-        title: "Live Online Classes",
-        desc: "1-on-1 first-principles STEM & AI mentorship",
+        title: "Online Classes",
+        desc: "Join the waitlist · first batch opening soon",
         href: "/live-classes",
         icon: "video_camera_front",
-        badge: "Live",
+        badge: "Soon",
       },
     ],
   },
@@ -1435,10 +1435,10 @@ export default function Header() {
           <Link
             href="/live-classes"
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 hover:border-[#00D2B4] px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold uppercase tracking-wider text-[#0F172A] transition-all shadow-2xs hover:shadow-xs active:scale-[0.98] whitespace-nowrap group"
-            title="Join 1-on-1 Online Live Classes & Mentorship"
+            title="Online classes open soon — join the waitlist for the first batch"
           >
             <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
-            <span>Register Online Class</span>
+            <span>Join Class Waitlist</span>
           </Link>
 
           {/* Flagship Prominent TOI Button (Vibrant Teal) */}
@@ -1613,8 +1613,9 @@ export default function Header() {
                 <div className="flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
                   <span className="uppercase font-mono text-[11px] font-bold text-teal-800">
-                    Register Online Class
+                    Join Class Waitlist
                   </span>
+                  <span className="text-[10px] font-mono text-teal-600">Opening soon</span>
                 </div>
                 <span className="font-mono text-teal-700">→</span>
               </Link>
