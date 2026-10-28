@@ -1,0 +1,32 @@
+---
+title: "Question 8 — Comprehensive Conceptual Explanation"
+description: "Mastering rational functions: domain holes, range asymptotes, and bijectivity."
+---
+
+### Conceptual Guide: Rational Functions and Mapping Properties
+
+#### 1. Why Rational Functions Exclude Values from Domain and Range
+For any rational function $f(x) = \frac{ax + b}{cx + d}$:
+- **Domain Exclusion**: The denominator cannot vanish ($cx + d \neq 0 \implies x \neq -d/c$). This forms a **vertical asymptote**.
+- **Range Exclusion**: As $x \to \pm\infty$, the ratio of highest-degree terms approaches $\frac{a}{c}$. The function approaches but never reaches $y = \frac{a}{c}$. This forms a **horizontal asymptote**.
+
+For $f(x) = \frac{2x - 3}{x + 1}$:
+- Vertical asymptote at $x = -1 \implies D_f = \mathbb{R} \setminus \{-1\}$.
+- Horizontal asymptote at $y = \frac{2}{1} = 2 \implies R_f = \mathbb{R} \setminus \{2\}$.
+
+---
+
+#### 2. Injectivity and the Horizontal Line Test
+Rational functions of the form $\frac{ax+b}{cx+d}$ form hyperbolic branches:
+- In each branch, the function is strictly monotonic (derivative $f'(x) = \frac{ad-bc}{(cx+d)^2} = \frac{5}{(x+1)^2} > 0$).
+- Because the slope is strictly positive on both branches and the horizontal asymptote splits the branches, any horizontal line crosses the curve at **at most one point**.
+- Hence, the function is strictly **one-to-one**.
+
+---
+
+#### 3. Summary of Function Properties
+| Question Part | Mathematical Question | Result | Reason |
+| :--- | :--- | :--- | :--- |
+| **(i) Domain & Range** | What inputs and outputs are allowed? | $D_f = \mathbb{R}\setminus\{-1\}, R_f = \mathbb{R}\setminus\{2\}$ | Denominator cannot be $0$ ($x \neq -1$); pre-image formula divides by $2 - y$ ($y \neq 2$). |
+| **(ii) Onto** | Does Range equal Co-domain $\mathbb{R}$? | **Not onto** | Co-domain is $\mathbb{R}$, but $y = 2$ cannot be produced by any real $x$. |
+| **(iii) One-to-one** | Does $f(x_1) = f(x_2) \implies x_1 = x_2$? | **One-to-one** | Expanding cross-products simplifies cleanly to $5x_1 = 5x_2 \implies x_1 = x_2$. |

@@ -1,10 +1,59 @@
 ---
 title: "Exercise 2.1 — Question 8 (iii)"
-description: "One-to-one proof."
+description: "Prove that f(x) is one-to-one."
 ---
 
-## (iii)
+## (iii) Prove that $f(x) = \frac{2x - 3}{x + 1}$ is One-to-One
+
+:::sim{type="function-bijectivity" preset="q8"}
+:::
+
+### Definition of One-to-One (Injective)
+A function is **one-to-one** if:
+$$
+f(x_1) = f(x_2) \implies x_1 = x_2 \quad (\text{for all } x_1, x_2 \in D_f)
+$$
+
+### Step-by-Step Proof
+
+1. **Assume equal outputs for $x_1, x_2 \in \mathbb{R} \setminus \{-1\}$:**
+   $$
+   f(x_1) = f(x_2)
+   $$
+
+2. **Substitute the function rule:**
+   $$
+   \frac{2x_1 - 3}{x_1 + 1} = \frac{2x_2 - 3}{x_2 + 1}
+   $$
+
+3. **Cross-multiply:**
+   $$
+   (2x_1 - 3)(x_2 + 1) = (2x_2 - 3)(x_1 + 1)
+   $$
+
+4. **Expand both sides:**
+   $$
+   2x_1 x_2 + 2x_1 - 3x_2 - 3 = 2x_1 x_2 + 2x_2 - 3x_1 - 3
+   $$
+
+5. **Cancel identical terms ($2x_1 x_2$ and $-3$):**
+   $$
+   2x_1 - 3x_2 = 2x_2 - 3x_1
+   $$
+
+6. **Collect like terms:**
+   $$
+   2x_1 + 3x_1 = 2x_2 + 3x_2 \implies 5x_1 = 5x_2 \implies x_1 = x_2
+   $$
+
+Since $f(x_1) = f(x_2)$ strictly implies $x_1 = x_2$, the function is one-to-one.
+
+### Sample Input Verification
+- Choose $x = 0 \implies f(0) = \dfrac{2(0) - 3}{0 + 1} = -3$
+- Choose $x = 1 \implies f(1) = \dfrac{2(1) - 3}{1 + 1} = -\dfrac{1}{2}$
+- Choose $x = 2 \implies f(2) = \dfrac{2(2) - 3}{2 + 1} = \dfrac{1}{3}$
+- Every input gives a unique output; no output value is repeated.
 
 $$
-\boxed{f\ \text{is one-to-one}}
+\boxed{f \text{ is one-to-one (injective)}}
 $$

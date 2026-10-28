@@ -1,10 +1,48 @@
 ---
 title: "Exercise 2.1 — Question 8 (ii)"
-description: "Onto check."
+description: "Determine whether f(x) is onto."
 ---
 
-## (ii)
+## (ii) Determine Whether $f(x)$ is Onto
+
+:::sim{type="function-bijectivity" preset="q8"}
+:::
+
+### Definition of Onto (Surjective)
+A function $f: \mathbb{R} \to \mathbb{R}$ is **onto** if its range covers the entire co-domain:
+$$
+\text{Range}(f) = \text{Co-domain} = \mathbb{R}
+$$
+
+### Step-by-Step Proof
+
+1. **State the given co-domain:**
+   $$
+   \text{Co-domain} = \mathbb{R}
+   $$
+
+2. **Recall the range calculated in Part (i):**
+   $$
+   \text{Range}(f) = \mathbb{R} \setminus \{2\}
+   $$
+
+3. **Provide a counterexample:**
+   Test whether $y = 2 \in \text{Co-domain}$ has a pre-image in the domain:
+   $$
+   \begin{aligned}
+   \frac{2x - 3}{x + 1} &= 2 \\
+   2x - 3 &= 2(x + 1) \\
+   2x - 3 &= 2x + 2 \\
+   -3 &= 2 \quad (\text{Contradiction!})
+   \end{aligned}
+   $$
+
+No real number $x$ can produce the output $y = 2$.
+Therefore, $y = 2 \in \text{Co-domain}$ has no pre-image in the domain, meaning:
+$$
+\text{Range}(f) \neq \text{Co-domain}
+$$
 
 $$
-\boxed{f\ \text{is not onto}}
+\boxed{f \text{ is not onto (not surjective)}}
 $$

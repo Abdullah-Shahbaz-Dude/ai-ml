@@ -1,0 +1,24 @@
+---
+title: "Question 2 (i) — In-Depth Explanation"
+description: "Geometric meaning of difference quotient for a linear function."
+---
+
+### Deep-Dive Analysis: The Difference Quotient of a Linear Function
+
+#### 1. Geometric Interpretation: Secant Line vs. Tangent Line
+The difference quotient:
+$$
+\frac{f(a+h) - f(a)}{h} = \frac{\Delta y}{\Delta x}
+$$
+represents the average rate of change (the slope of the secant line) between the points $(a, f(a))$ and $(a+h, f(a+h))$.
+
+For any straight line $f(x) = mx + c$:
+- The slope is constant everywhere ($m = 4$).
+- Regardless of which base point $a$ you choose or how large the step $h$ is, the slope between any two points is always exactly $4$.
+
+---
+
+#### 2. Why $h$ Must Cancel Out
+- Notice that in step 3, $h$ cancels completely from numerator and denominator: $\frac{4h}{h} = 4$.
+- Because $h \neq 0$ (by definition of a difference quotient), this division is always mathematically valid.
+- In calculus, taking $\lim_{h \to 0} \frac{f(a+h) - f(a)}{h}$ gives the derivative $f'(a) = 4$, which matches the constant slope of this line.

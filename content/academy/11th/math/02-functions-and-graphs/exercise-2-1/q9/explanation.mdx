@@ -1,0 +1,24 @@
+---
+title: "Question 9 — Comprehensive Conceptual Explanation"
+description: "Exponential mapping, domain-codomain restrictions, and bijectivity failure."
+---
+
+### Deep-Dive Analysis: Exponential Function on Positive Reals
+
+#### 1. Why Is $f(x) = e^x$ Injective Everywhere?
+The exponential function $e^x$ is **strictly increasing** throughout its entire domain:
+- Its derivative is $f'(x) = e^x > 0$ for all real numbers.
+- A strictly increasing function never turns around or doubles back; every horizontal line $y = c$ intersects the curve at most once.
+- Taking the logarithm $\ln(e^{x_1}) = \ln(e^{x_2})$ is a strictly valid one-to-one algebraic inverse operation.
+
+---
+
+#### 2. The Nuance of Surjectivity: Why Co-domain Matters
+Many students think $e^x$ is always bijective because they know $\ln x$ is its inverse. However, bijectivity depends entirely on the **sets** between which the function is defined:
+- If $f: \mathbb{R} \to (0, \infty)$, then $f$ is bijective (every positive real has a pre-image).
+- But here, the domain is restricted to strictly positive reals $\mathbb{R}^+ = (0, \infty)$:
+  - When $x > 0$, $e^x > e^0 = 1$.
+  - The actual outputs only cover $(1, \infty)$.
+  - Any number between $0$ and $1$ (such as $y = 0.5$ or $y = 0.1$) requires a negative input $x = \ln(0.5) < 0$.
+  - Because negative numbers are excluded from the domain $\mathbb{R}^+$, these target values are left completely unmapped!
+  - Therefore, $f$ fails surjectivity on $(0, \infty)$.

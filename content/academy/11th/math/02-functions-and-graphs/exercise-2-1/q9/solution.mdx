@@ -1,40 +1,74 @@
 ---
 title: "Exercise 2.1 — Question 9 (Solution)"
-description: "Check bijectivity of f(x)=e^x on R+."
+description: "Check bijectivity of f(x) = e^x on R+."
 ---
 
-## Solution
+## Solution — Question 9
 
-Let $f:\mathbb{R}^+\to\mathbb{R}^+$ be defined by $f(x)=e^x$.
-
-### One-to-one
-
-Assume $f(x_1)=f(x_2)$:
-
+Consider the function:
 $$
-e^{x_1}=e^{x_2}
+f : \mathbb{R}^+ \to \mathbb{R}^+, \quad f(x) = e^x
 $$
+where $\mathbb{R}^+ = (0, \infty)$ is the set of strictly positive real numbers.
 
-Taking $\ln$ on both sides:
+:::sim{type="function-bijectivity" preset="q9"}
+:::
 
+---
+
+### 1. One-to-One (Injective) Check
+
+Assume $f(x_1) = f(x_2)$ for $x_1, x_2 \in \mathbb{R}^+$:
 $$
-\ln(e^{x_1})=\ln(e^{x_2})\Rightarrow x_1=x_2
-$$
-
-So $f$ is one-to-one.
-
-### Onto
-
-For onto, given $y\in\mathbb{R}^+$, we need an $x\in\mathbb{R}^+$ such that $e^x=y$.
-
-Solving gives $x=\ln y$.
-
-But if $0\lt y\lt 1$, then $\ln y\lt 0$, which is not in $\mathbb{R}^+$.
-
-So with co-domain $\mathbb{R}^+=(0,\infty)$, the function is not onto. Its range for $x>0$ is $(1,\infty)$.
-
-$$
-\boxed{f \text{ is one-to-one but not onto }\mathbb{R}^+\ (\text{so not bijective})}
+e^{x_1} = e^{x_2}
 $$
 
-If the intended co-domain is $(1,\infty)$, then $f$ becomes bijective.
+Take the natural logarithm ($\ln$) on both sides:
+$$
+\ln(e^{x_1}) = \ln(e^{x_2}) \implies x_1 = x_2
+$$
+
+- **Sample Input Check:**
+  - $f(1) = e^1 \approx 2.718$
+  - $f(2) = e^2 \approx 7.389$
+  - Since $1 \neq 2$ produces $2.718 \neq 7.389$, distinct inputs always produce distinct outputs.
+
+Therefore, $f$ is **one-to-one (injective)**.
+
+---
+
+### 2. Onto (Surjective) Check
+
+For $f$ to be onto, every element $y$ in the co-domain $\mathbb{R}^+ = (0, \infty)$ must have a corresponding pre-image $x \in \mathbb{R}^+ = (0, \infty)$ such that $f(x) = y$:
+$$
+e^x = y \implies x = \ln y
+$$
+
+- For $x$ to be in the domain $\mathbb{R}^+$, we require:
+  $$
+  x > 0 \implies \ln y > 0 \implies y > 1
+  $$
+- **Counterexample:** Choose $y = 0.5 \in \mathbb{R}^+$:
+  $$
+  x = \ln(0.5) \approx -0.693
+  $$
+  Since $-0.693 \le 0$, $x \notin \mathbb{R}^+$. Thus, $y = 0.5$ has no pre-image in the domain $\mathbb{R}^+$.
+
+The actual range for domain $(0, \infty)$ is $(1, \infty)$, which does not equal the declared co-domain $(0, \infty)$:
+$$
+\text{Range}(f) = (1, \infty) \neq \mathbb{R}^+
+$$
+
+Therefore, $f$ is **not onto (not surjective)**.
+
+---
+
+### Conclusion
+A function is **bijective** if and only if it is both one-to-one and onto.
+Since $f$ is not onto, it is **not bijective**.
+
+$$
+\boxed{f \text{ is one-to-one but not onto } \mathbb{R}^+ \implies f \text{ is not bijective}}
+$$
+
+*(Note: If the co-domain were restricted to $(1, \infty)$, then $f$ would be bijective).*

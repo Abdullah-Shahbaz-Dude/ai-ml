@@ -1,10 +1,48 @@
 ---
 title: "Exercise 2.1 — Question 7 (ii)"
-description: "One-to-one check."
+description: "Is the function f(x) = 3x - 5 one-to-one? Justify your answer."
 ---
 
-## (ii)
+## (ii) Is $f(x) = 3x - 5$ One-to-One?
+
+:::sim{type="function-bijectivity" preset="q7"}
+:::
+
+### Definition of One-to-One (Injective)
+A function is **one-to-one** if distinct inputs always yield distinct outputs:
+$$
+f(x_1) = f(x_2) \implies x_1 = x_2
+$$
+
+### Step-by-Step Proof
+
+1. **Assume equal outputs:**
+   $$
+   f(x_1) = f(x_2)
+   $$
+
+2. **Substitute $f(x) = 3x - 5$:**
+   $$
+   3x_1 - 5 = 3x_2 - 5
+   $$
+
+3. **Add $5$ to both sides:**
+   $$
+   3x_1 = 3x_2
+   $$
+
+4. **Divide by $3$:**
+   $$
+   x_1 = x_2
+   $$
+
+Since $f(x_1) = f(x_2)$ uniquely forces $x_1 = x_2$, no two different inputs can produce the same output.
+
+### Sample Input Verification
+- Take $x_1 = 1 \implies f(1) = 3(1) - 5 = -2$
+- Take $x_2 = 2 \implies f(2) = 3(2) - 5 = 1$
+- Since $1 \neq 2$ produces $-2 \neq 1$, different inputs yield different outputs.
 
 $$
-\boxed{f\ \text{is one-to-one}}
+\boxed{f \text{ is one-to-one (injective)}}
 $$

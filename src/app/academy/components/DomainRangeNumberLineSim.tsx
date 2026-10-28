@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 
-export type Q4PartPreset = "part-i" | "part-ii" | "part-iii" | "part-iv" | "part-v";
+export type Q4PartPreset =
+  | "part-i"
+  | "part-ii"
+  | "part-iii"
+  | "part-iv"
+  | "part-v"
+  | "q7-part-i"
+  | "q8-part-i";
 
 type Props = {
   initialX?: number;
@@ -353,6 +360,109 @@ const PRESET_CONFIGS: Record<Q4PartPreset, PresetConfig> = {
     rangeBound: -1,
     graphBounds: { minX: -6, maxX: 10, minY: -8, maxY: 8 },
   },
+
+  "q7-part-i": {
+    title: "f(x) = 3x - 5",
+    funcFormula: "f(x) = 3x - 5",
+    funcDescription: "Linear polynomial function defined for all real numbers without restriction.",
+    domainBadge: "D = ℝ = (-∞, ∞)",
+    rangeBadge: "R = ℝ = (-∞, ∞)",
+    defaultX: 2,
+    sliderMin: -10,
+    sliderMax: 10,
+    sliderStep: 0.5,
+    presets: [-10, -5, -1, 0, 1, 2, 5, 10],
+    lineMin: -10,
+    lineMax: 10,
+    ticks: [-10, -5, 0, 2, 5, 10],
+    domainCondition: () => ({ isValid: true }),
+    calculateY: (x) => 3 * x - 5,
+    getFeedback: (x, y) => {
+      if (x === 0) {
+        return {
+          type: "y-intercept",
+          title: "Y-Intercept (x = 0)",
+          text: `At x = 0: f(0) = 3(0) - 5 = -5. Graph crosses the y-axis at (0, -5).`,
+          col: "text-teal-700 bg-teal-50 border-teal-200",
+        };
+      }
+      if (x === 2) {
+        return {
+          type: "positive-point",
+          title: "Sample Evaluation: f(2) = 1",
+          text: `At x = 2: f(2) = 3(2) - 5 = 1.`,
+          col: "text-emerald-700 bg-emerald-50 border-emerald-200",
+        };
+      }
+      return {
+        type: "valid",
+        title: "Valid Real Mapping",
+        text: `Input x = ${x} yields real output f(${x}) = 3(${x}) - 5 = ${y}. No division by zero and no square roots.`,
+        col: "text-slate-700 bg-slate-50 border-slate-200",
+      };
+    },
+    domainType: "infinite",
+    rangeType: "infinite",
+    graphBounds: { minX: -5, maxX: 5, minY: -15, maxY: 15 },
+  },
+
+  "q8-part-i": {
+    title: "f(x) = (2x - 3) / (x + 1)",
+    funcFormula: "f(x) = (2x - 3) / (x + 1)",
+    funcDescription: "Rational function with vertical asymptote at x = -1 and horizontal asymptote at y = 2.",
+    domainBadge: "D = ℝ \\ {-1}",
+    rangeBadge: "R = ℝ \\ {2}",
+    defaultX: 0,
+    sliderMin: -8,
+    sliderMax: 8,
+    sliderStep: 0.5,
+    presets: [-5, -2, -1.5, -1, -0.5, 0, 1, 1.5, 2, 5],
+    lineMin: -8,
+    lineMax: 8,
+    ticks: [-8, -5, -2, -1, 0, 1.5, 2, 5, 8],
+    domainCondition: (x) => ({
+      isValid: x !== -1,
+      reason: x === -1 ? "Denominator (-1) + 1 = 0. Division by zero is undefined in ℝ!" : undefined,
+    }),
+    calculateY: (x) => (x === -1 ? null : Math.round(((2 * x - 3) / (x + 1)) * 1000) / 1000),
+    getFeedback: (x, y) => {
+      if (x === -1) {
+        return {
+          type: "asymptote-v",
+          title: "Vertical Asymptote: Undefined at x = -1",
+          text: `Substituting x = -1 causes division by zero: f(-1) = -5 / 0. Hence, -1 is strictly excluded from domain: D = ℝ \\ {-1}.`,
+          col: "text-rose-700 bg-rose-50 border-rose-200",
+        };
+      }
+      if (x === 0) {
+        return {
+          type: "y-intercept",
+          title: "Y-Intercept (x = 0)",
+          text: `At x = 0: f(0) = (2(0) - 3) / (0 + 1) = -3. Graph crosses the y-axis at (0, -3).`,
+          col: "text-teal-700 bg-teal-50 border-teal-200",
+        };
+      }
+      if (x === 1.5) {
+        return {
+          type: "x-intercept",
+          title: "X-Intercept (x = 1.5)",
+          text: `Setting numerator to zero: 2x - 3 = 0 ⟹ x = 1.5. Graph crosses the x-axis at (1.5, 0).`,
+          col: "text-emerald-700 bg-emerald-50 border-emerald-200",
+        };
+      }
+      return {
+        type: "valid",
+        title: "Valid Rational Mapping",
+        text: `Input x = ${x} yields output f(${x}) = (2(${x}) - 3) / (${x} + 1) = ${y}. Note: f(x) can never equal 2 because x = (y+3)/(2-y) divides by zero at y = 2!`,
+        col: "text-slate-700 bg-slate-50 border-slate-200",
+      };
+    },
+    domainType: "punctured",
+    domainBound: -1,
+    rangeType: "punctured",
+    rangeBound: 2,
+    graphBounds: { minX: -6, maxX: 6, minY: -8, maxY: 10 },
+  },
 };
 
 export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }: Props) {
@@ -536,6 +646,69 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
           <text x={toGraphX(-2) - 8} y={toGraphY(0) + 14} fill="#0F172A" fontSize="9" fontWeight="700">(-2, 0)</text>
           <circle cx={toGraphX(0)} cy={toGraphY(2 / 3)} r="4" fill="#00A890" stroke="#FFFFFF" strokeWidth="1.5" />
           <text x={toGraphX(0) + 6} y={toGraphY(2 / 3) - 4} fill="#0F172A" fontSize="9" fontWeight="600">(0, 2/3)</text>
+        </>
+      );
+    }
+
+    if (preset === "q7-part-i") {
+      const x1 = gMinX;
+      const y1 = 3 * x1 - 5;
+      const x2 = gMaxX;
+      const y2 = 3 * x2 - 5;
+
+      return (
+        <>
+          <line
+            x1={toGraphX(x1)}
+            y1={toGraphY(y1)}
+            x2={toGraphX(x2)}
+            y2={toGraphY(y2)}
+            stroke="#00D2B4"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          {/* Intercepts */}
+          <circle cx={toGraphX(0)} cy={toGraphY(-5)} r="4" fill="#00A890" stroke="#FFFFFF" strokeWidth="1.5" />
+          <text x={toGraphX(0) + 6} y={toGraphY(-5) + 4} fill="#0F172A" fontSize="9" fontWeight="600">(0, -5)</text>
+          <circle cx={toGraphX(5 / 3)} cy={toGraphY(0)} r="4" fill="#00A890" stroke="#FFFFFF" strokeWidth="1.5" />
+          <text x={toGraphX(5 / 3) - 10} y={toGraphY(0) - 8} fill="#0F172A" fontSize="9" fontWeight="600">(5/3, 0)</text>
+        </>
+      );
+    }
+
+    if (preset === "q8-part-i") {
+      const asympX = toGraphX(-1);
+      const asympY = toGraphY(2);
+
+      const ptsLeft: string[] = [];
+      for (let x = gMinX; x <= -1.15; x += 0.15) {
+        ptsLeft.push(`${toGraphX(x)},${toGraphY((2 * x - 3) / (x + 1))}`);
+      }
+
+      const ptsRight: string[] = [];
+      for (let x = -0.85; x <= gMaxX; x += 0.15) {
+        ptsRight.push(`${toGraphX(x)},${toGraphY((2 * x - 3) / (x + 1))}`);
+      }
+
+      return (
+        <>
+          {/* Asymptotes */}
+          <line x1={asympX} y1={toGraphY(gMaxY)} x2={asympX} y2={toGraphY(gMinY)} stroke="#EF4444" strokeWidth="1.5" strokeDasharray="4 4" />
+          <text x={asympX + 4} y={toGraphY(gMaxY) + 12} fill="#EF4444" fontSize="9" fontWeight="700">x = -1 (V.A.)</text>
+
+          <line x1={toGraphX(gMinX)} y1={asympY} x2={toGraphX(gMaxX)} y2={asympY} stroke="#F59E0B" strokeWidth="1.5" strokeDasharray="4 4" />
+          <text x={toGraphX(gMaxX) - 65} y={asympY - 4} fill="#F59E0B" fontSize="9" fontWeight="700">y = 2 (H.A.)</text>
+
+          {/* Left Branch */}
+          <path d={`M ${ptsLeft.join(" L ")}`} fill="none" stroke="#00D2B4" strokeWidth="3" strokeLinecap="round" />
+          {/* Right Branch */}
+          <path d={`M ${ptsRight.join(" L ")}`} fill="none" stroke="#00D2B4" strokeWidth="3" strokeLinecap="round" />
+
+          {/* Intercepts */}
+          <circle cx={toGraphX(0)} cy={toGraphY(-3)} r="4" fill="#00A890" stroke="#FFFFFF" strokeWidth="1.5" />
+          <text x={toGraphX(0) + 6} y={toGraphY(-3) + 4} fill="#0F172A" fontSize="9" fontWeight="600">(0, -3)</text>
+          <circle cx={toGraphX(1.5)} cy={toGraphY(0)} r="4" fill="#00A890" stroke="#FFFFFF" strokeWidth="1.5" />
+          <text x={toGraphX(1.5) - 8} y={toGraphY(0) - 8} fill="#0F172A" fontSize="9" fontWeight="600">(1.5, 0)</text>
         </>
       );
     }

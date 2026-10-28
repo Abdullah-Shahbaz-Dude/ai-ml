@@ -1,0 +1,34 @@
+---
+title: "Question 2 — Comprehensive Conceptual Explanation"
+description: "Understanding difference quotients, average rates of change, and foundation of derivatives."
+---
+
+### Conceptual Guide: The Difference Quotient
+
+#### 1. What is the Difference Quotient?
+The expression:
+$$
+\frac{f(a+h) - f(a)}{h}
+$$
+measures the **average rate of change** of the function $f(x)$ over the interval from $x = a$ to $x = a + h$.
+Geometrically, it represents the slope of the **secant line** connecting $(a, f(a))$ and $(a+h, f(a+h))$.
+
+---
+
+#### 2. Key Algebraic Strategy Across Function Types
+| Function Type | Algebraic Strategy | Common Exam Trap |
+| :--- | :--- | :--- |
+| **Linear** ($4x+7$) | Expand and cancel constant terms; $h$ divides out immediately to leave a constant slope ($4$). | Forgetting that the slope of a line is constant regardless of $a$ and $h$. |
+| **Quadratic** ($2x^2-1$) | Expand $(a+h)^2 = a^2 + 2ah + h^2$. Don't omit the cross-term $2ah$. | Omitting parentheses: writing $-(2a^2-1)$ as $-2a^2-1$ instead of $-2a^2+1$. |
+| **Trigonometric ($\sin$)** | Apply sum-to-product: $\sin u - \sin v = 2\cos\frac{u+v}{2}\sin\frac{u-v}{2}$. | Trying to cancel $h$ inside the trigonometric argument. |
+| **Trigonometric ($\tan$)** | Convert to $\frac{\sin}{\cos}$, get a common denominator, and apply $\sin(\alpha - \beta)$. | Writing $\tan(a+h) - \tan a = \tan h$ (incorrect; tangent is non-linear!). |
+
+---
+
+#### 3. Calculus Connection: Transitioning from Secant to Tangent
+When $h \to 0$, the secant line approaches the tangent line at $x = a$.
+The limit of this difference quotient is the **derivative** $f'(a)$:
+- For $f(x) = 4x+7 \implies f'(a) = 4$
+- For $f(x) = \sin x \implies f'(a) = \cos a$
+- For $f(x) = 2x^2-1 \implies f'(a) = 4a$
+- For $f(x) = \tan x \implies f'(a) = \sec^2 a$

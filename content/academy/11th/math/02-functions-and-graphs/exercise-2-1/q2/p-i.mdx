@@ -1,10 +1,44 @@
 ---
 title: "Exercise 2.1 — Question 2 (i)"
-description: "Difference quotient for f(x)=4x+7."
+description: "Difference quotient for f(x) = 4x + 7."
 ---
 
-## (i)
+## (i) $f(x) = 4x + 7$
+
+Find and simplify:
+$$
+\frac{f(a+h) - f(a)}{h}
+$$
+
+:::sim{type="difference-quotient" part="i"}
+:::
+
+### Step-by-Step Solution
+
+1. **Evaluate $f(a+h)$ and $f(a)$:**
+   $$
+   \begin{aligned}
+   f(a+h) &= 4(a+h) + 7 = 4a + 4h + 7 \\
+   f(a) &= 4a + 7
+   \end{aligned}
+   $$
+
+2. **Substitute into the difference quotient:**
+   $$
+   \frac{f(a+h) - f(a)}{h} = \frac{(4a + 4h + 7) - (4a + 7)}{h}
+   $$
+
+3. **Simplify the numerator:**
+   $$
+   = \frac{4a + 4h + 7 - 4a - 7}{h} = \frac{4h}{h} = 4
+   $$
+
+### Sample Input Verification
+- Choose $a = 1$ and $h = 2$:
+  - $f(a) = f(1) = 4(1) + 7 = 11$
+  - $f(a+h) = f(3) = 4(3) + 7 = 19$
+  - Quotient: $\dfrac{19 - 11}{2} = \dfrac{8}{2} = 4$
 
 $$
-\boxed{\frac{f(a+h)-f(a)}{h}=4}
+\boxed{\frac{f(a+h) - f(a)}{h} = 4}
 $$

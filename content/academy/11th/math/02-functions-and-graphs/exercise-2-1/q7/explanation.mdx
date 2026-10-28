@@ -1,0 +1,29 @@
+---
+title: "Question 7 — Comprehensive Conceptual Explanation"
+description: "Why linear functions form perfect bijections between real numbers."
+---
+
+### Conceptual Guide: Linear Functions and Bijectivity
+
+#### 1. Why Linear Functions are Always Injective (When $m \neq 0$)
+For $f(x) = mx + c$:
+- If $m \neq 0$, the function never changes direction—it either constantly increases ($m > 0$) or constantly decreases ($m < 0$).
+- Because it is strictly monotonic, it is impossible for two horizontal coordinates $x_1 \neq x_2$ to share the same elevation $y$.
+- Thus, every non-constant linear function passes the **Horizontal Line Test** and is strictly **injective**.
+
+---
+
+#### 2. Why Linear Functions are Always Surjective on $\mathbb{R}$
+- The range extends without bound to $+\infty$ and $-\infty$.
+- Any target real value $y$ can be inverted back to a unique source input $x$ via $x = \frac{y - c}{m}$.
+- Because the denominator $m$ is non-zero, this formula is always valid for all $y \in \mathbb{R}$.
+- Therefore, the range is all real numbers, matching the co-domain $\mathbb{R}$.
+
+---
+
+#### 3. Summary of Function Properties
+| Property | Criterion | Verified For $f(x) = 3x - 5$? |
+| :--- | :--- | :--- |
+| **Injective (1-to-1)** | $f(x_1) = f(x_2) \implies x_1 = x_2$ | **Yes** ($3x_1 - 5 = 3x_2 - 5 \implies x_1 = x_2$) |
+| **Surjective (Onto)** | $\text{Range} = \text{Co-domain} = \mathbb{R}$ | **Yes** (Every $y$ has pre-image $x = \frac{y+5}{3}$) |
+| **Bijective** | Both Injective and Surjective | **Yes** (Inverse $f^{-1}(y) = \frac{y+5}{3}$ exists) |

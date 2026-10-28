@@ -1,0 +1,38 @@
+---
+title: "Question 2 (ii) — In-Depth Explanation"
+description: "Trigonometric sum-to-product identity breakdown and connection to limits."
+---
+
+### Deep-Dive Analysis: The Sine Difference Quotient
+
+#### 1. Why the Sum-to-Product Identity is Necessary
+Directly expanding $\sin(a+h)$ gives:
+$$
+\sin(a+h) = \sin a \cos h + \cos a \sin h
+$$
+Subtracting $\sin a$ gives:
+$$
+\sin a(\cos h - 1) + \cos a \sin h
+$$
+While correct, expressing the difference as a single product $2 \cos(a + h/2)\sin(h/2)$ factors the expression cleanly into a term dependent on the midpoint angle $(a + h/2)$ and an oscillation step angle $(h/2)$.
+
+---
+
+#### 2. Connection to Calculus & the Derivative of $\sin x$
+Notice the grouped term:
+$$
+\frac{\sin(h/2)}{h/2}
+$$
+As $h \to 0$, by the standard trigonometric limit theorem:
+$$
+\lim_{h \to 0} \frac{\sin(h/2)}{h/2} = 1
+$$
+and:
+$$
+\lim_{h \to 0} \cos\left(a + \frac{h}{2}\right) = \cos a
+$$
+Therefore:
+$$
+\lim_{h \to 0} \frac{\sin(a+h) - \sin a}{h} = \cos a \cdot 1 = \cos a
+$$
+This proves from first principles that the derivative of $\sin x$ is $\cos x$.

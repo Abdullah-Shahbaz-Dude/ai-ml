@@ -3,76 +3,85 @@ title: "Exercise 2.1 — Question 8 (Solution)"
 description: "Domain, range, onto and one-to-one for a rational function."
 ---
 
-## Solution
+## Complete Solution — Question 8
 
-Let:
-
+Let $f: \mathbb{R} \to \mathbb{R}$ be defined by:
 $$
-f(x)=\frac{2x-3}{x+1}
-$$
-
-### (i) Domain and range
-
-Domain: denominator $x+1\ne 0\Rightarrow x\ne -1$.
-
-$$
-\boxed{D_f=\mathbb{R}\setminus\{-1\}}
+f(x) = \frac{2x - 3}{x + 1}
 $$
 
-For range, let $y=\dfrac{2x-3}{x+1}$ and solve for $x$:
+:::sim{type="function-bijectivity" preset="q8"}
+:::
+
+---
+
+### (i) Domain and Range
+
+- **Domain ($D_f$):**
+  Denominator cannot be zero: $x + 1 \neq 0 \implies x \neq -1$.
+  - $f(0) = -3$; $f(-1)$ is undefined.
+  $$
+  \boxed{D_f = \mathbb{R} \setminus \{-1\} = (-\infty, -1) \cup (-1, \infty)}
+  $$
+
+- **Range ($R_f$):**
+  Let $y = \dfrac{2x - 3}{x + 1}$. Solve for $x$:
+  $$
+  y(x + 1) = 2x - 3 \implies yx - 2x = -y - 3 \implies x(y - 2) = -(y + 3)
+  $$
+  $$
+  x = \frac{y + 3}{2 - y}
+  $$
+  For $x$ to be real, the denominator $2 - y \neq 0 \implies y \neq 2$.
+  - For $y = 0 \implies x = 1.5 \implies f(1.5) = 0$.
+  - For $y = 2 \implies 2x - 3 = 2x + 2 \implies -3 = 2$ (impossible).
+  $$
+  \boxed{R_f = \mathbb{R} \setminus \{2\} = (-\infty, 2) \cup (2, \infty)}
+  $$
 
 $$
-\begin{aligned}
-y(x+1)&=2x-3\\
-yx+y&=2x-3\\
-yx-2x&=-3-y\\
-x(y-2)&=-(3+y)\\
-x&=\frac{y+3}{2-y}
-\end{aligned}
+\boxed{D_f = \mathbb{R} \setminus \{-1\}, \quad R_f = \mathbb{R} \setminus \{2\}}
 $$
 
-So $2-y\ne 0\Rightarrow y\ne 2$.
+---
+
+### (ii) Onto Check
+
+- **Co-domain:** $\mathbb{R}$
+- **Range:** $\mathbb{R} \setminus \{2\}$
+
+Because $y = 2$ belongs to the co-domain but has no pre-image:
+$$
+\frac{2x - 3}{x + 1} = 2 \implies -3 = 2 \quad (\text{Contradiction})
+$$
+Since $\text{Range} \neq \text{Co-domain}$:
 
 $$
-\boxed{R_f=\mathbb{R}\setminus\{2\}}
+\boxed{f\ \text{is not onto (not surjective)}}
 $$
 
-### (ii) Onto?
+---
 
-Co-domain is $\mathbb{R}$ but range is $\mathbb{R}\setminus\{2\}$, so $f$ is not onto.
+### (iii) One-to-One Proof
 
+Assume $f(x_1) = f(x_2)$ for $x_1, x_2 \in D_f$:
 $$
-\boxed{f\ \text{is not onto}} 
-$$
-
-### (iii) One-to-one
-
-Assume $f(x_1)=f(x_2)$:
-
-$$
-\frac{2x_1-3}{x_1+1}=\frac{2x_2-3}{x_2+1}
+\frac{2x_1 - 3}{x_1 + 1} = \frac{2x_2 - 3}{x_2 + 1}
 $$
 
 Cross-multiply:
-
 $$
-(2x_1-3)(x_2+1)=(2x_2-3)(x_1+1)
+(2x_1 - 3)(x_2 + 1) = (2x_2 - 3)(x_1 + 1)
 $$
-
-Expand:
-
 $$
-2x_1x_2+2x_1-3x_2-3=2x_1x_2+2x_2-3x_1-3
+2x_1 x_2 + 2x_1 - 3x_2 - 3 = 2x_1 x_2 + 2x_2 - 3x_1 - 3
 $$
-
-Cancel $2x_1x_2$ and $-3$:
-
 $$
-2x_1-3x_2=2x_2-3x_1\Rightarrow 5x_1=5x_2\Rightarrow x_1=x_2
+2x_1 - 3x_2 = 2x_2 - 3x_1 \implies 5x_1 = 5x_2 \implies x_1 = x_2
 $$
 
-So $f$ is one-to-one.
+- **Sample verification:** $f(0) = -3$, $f(1) = -0.5$, $f(2) = \frac{1}{3}$. Distinct inputs yield distinct outputs.
 
 $$
-\boxed{f\ \text{is one-to-one}}
+\boxed{f\ \text{is one-to-one (injective)}}
 $$

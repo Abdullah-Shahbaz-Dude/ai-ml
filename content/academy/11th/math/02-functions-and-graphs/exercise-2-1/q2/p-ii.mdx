@@ -1,10 +1,50 @@
 ---
 title: "Exercise 2.1 — Question 2 (ii)"
-description: "Difference quotient for f(x)=sin x."
+description: "Difference quotient for f(x) = sin x."
 ---
 
-## (ii)
+## (ii) $f(x) = \sin x$
+
+Find and simplify:
+$$
+\frac{f(a+h) - f(a)}{h}
+$$
+
+:::sim{type="difference-quotient" part="ii"}
+:::
+
+### Step-by-Step Solution
+
+1. **Write the difference quotient:**
+   $$
+   \frac{f(a+h) - f(a)}{h} = \frac{\sin(a+h) - \sin a}{h}
+   $$
+
+2. **Apply the sum-to-product trigonometric identity:**
+   $$
+   \sin u - \sin v = 2 \cos\left(\frac{u+v}{2}\right) \sin\left(\frac{u-v}{2}\right)
+   $$
+   Here $u = a+h$ and $v = a$:
+   $$
+   \frac{u+v}{2} = \frac{2a+h}{2} = a + \frac{h}{2}, \qquad \frac{u-v}{2} = \frac{h}{2}
+   $$
+   Therefore:
+   $$
+   \sin(a+h) - \sin a = 2 \cos\left(a + \frac{h}{2}\right) \sin\left(\frac{h}{2}\right)
+   $$
+
+3. **Substitute and simplify:**
+   $$
+   \frac{f(a+h) - f(a)}{h} = \frac{2 \cos\left(a + \frac{h}{2}\right) \sin\left(\frac{h}{2}\right)}{h} = \cos\left(a + \frac{h}{2}\right) \cdot \frac{\sin(h/2)}{h/2}
+   $$
+
+### Sample Input Verification
+- Choose $a = 0$ and $h = \dfrac{\pi}{3}$:
+  - $f(a) = \sin(0) = 0$
+  - $f(a+h) = \sin\left(\dfrac{\pi}{3}\right) = \dfrac{\sqrt{3}}{2} \approx 0.866$
+  - Direct quotient: $\dfrac{\sqrt{3}/2 - 0}{\pi/3} = \dfrac{3\sqrt{3}}{2\pi} \approx 0.827$
+  - Formula: $\cos\left(\dfrac{\pi}{6}\right) \cdot \dfrac{\sin(\pi/6)}{\pi/6} = \dfrac{\sqrt{3}}{2} \cdot \dfrac{0.5}{\pi/6} = \dfrac{3\sqrt{3}}{2\pi} \approx 0.827$
 
 $$
-\boxed{\frac{\sin(a+h)-\sin a}{h}=\cos\left(a+\frac{h}{2}\right)\cdot\frac{\sin(h/2)}{h/2}}
+\boxed{\frac{\sin(a+h) - \sin a}{h} = \cos\left(a + \frac{h}{2}\right) \cdot \frac{\sin(h/2)}{h/2}}
 $$

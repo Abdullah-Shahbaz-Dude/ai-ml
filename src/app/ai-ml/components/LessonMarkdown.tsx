@@ -22,6 +22,8 @@ import RootFunctionGraphSim, { type RootMode } from "@/app/academy/components/Ro
 import RealLifeGrowthDecaySim, { type ApplicationMode } from "@/app/academy/components/RealLifeGrowthDecaySim";
 import DomainRangeNumberLineSim from "@/app/academy/components/DomainRangeNumberLineSim";
 import CubicParameterSim from "@/app/academy/components/CubicParameterSim";
+import DifferenceQuotientSim, { type DifferenceQuotientPart } from "@/app/academy/components/DifferenceQuotientSim";
+import FunctionBijectivitySim, { type BijectivityPreset } from "@/app/academy/components/FunctionBijectivitySim";
 
 type Props = {
   markdown: string;
@@ -536,6 +538,32 @@ export default function LessonMarkdown({
                 key={`sim-cubic-${idx}`}
                 initialA={block.attrs.a}
                 initialB={block.attrs.b}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "difference-quotient" ||
+            block.attrs.simType === "difference-quotient-sim" ||
+            block.attrs.simType === "secant-tangent-sim"
+          ) {
+            return (
+              <DifferenceQuotientSim
+                key={`sim-dq-${idx}-${block.attrs.part ?? "all"}`}
+                initialPart={block.attrs.part as DifferenceQuotientPart}
+                allowSwitching={!block.attrs.part}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "function-bijectivity" ||
+            block.attrs.simType === "bijectivity-sim" ||
+            block.attrs.simType === "horizontal-line-test"
+          ) {
+            return (
+              <FunctionBijectivitySim
+                key={`sim-bij-${idx}-${block.attrs.preset ?? "all"}`}
+                initialPreset={block.attrs.preset as BijectivityPreset}
+                allowSwitching={!block.attrs.preset}
               />
             );
           }

@@ -1,58 +1,100 @@
 ---
 title: "Exercise 2.1 — Question 10 (Solution)"
-description: "Check injective/surjective for a quadratic polynomial."
+description: "Check injective and surjective properties for g(x) = x^2 - 3x on R."
 ---
 
-## Solution
+## Solution — Question 10
 
-Let $g:\mathbb{R}\to\mathbb{R}$ be defined by:
-
+Consider the function:
 $$
-g(x)=x^2-3x
-$$
-
-### Injective?
-
-Assume $g(x_1)=g(x_2)$:
-
-$$
-x_1^2-3x_1=x_2^2-3x_2
+g : \mathbb{R} \to \mathbb{R}, \quad g(x) = x^2 - 3x
 $$
 
+:::sim{type="function-bijectivity" preset="q10"}
+:::
+
+---
+
+### 1. Injective (One-to-One) Check
+
+Assume $g(x_1) = g(x_2)$:
+$$
+x_1^2 - 3x_1 = x_2^2 - 3x_2
+$$
+
+Rearrange all terms to one side:
+$$
+(x_1^2 - x_2^2) - 3(x_1 - x_2) = 0
+$$
+
+Factor the difference of squares:
+$$
+(x_1 - x_2)(x_1 + x_2) - 3(x_1 - x_2) = 0
+$$
+
+Factor out the common factor $(x_1 - x_2)$:
+$$
+(x_1 - x_2)(x_1 + x_2 - 3) = 0
+$$
+
+This equation is satisfied if:
+$$
+x_1 = x_2 \quad \text{or} \quad x_1 + x_2 = 3
+$$
+
+- **Counterexample:** Choose $x_1 = 0$ and $x_2 = 3$ (so that $x_1 + x_2 = 0 + 3 = 3$):
+  - $g(0) = 0^2 - 3(0) = 0$
+  - $g(3) = 3^2 - 3(3) = 9 - 9 = 0$
+  - Although $0 \neq 3$, both inputs produce the exact same output $0$:
+    $$
+    g(0) = g(3) = 0
+    $$
+
+Since two distinct inputs produce the same output, $g$ is **not injective (not one-to-one)**.
+
+---
+
+### 2. Surjective (Onto) Check
+
+For $g$ to be onto, every $y \in \mathbb{R}$ (co-domain) must have a real pre-image $x \in \mathbb{R}$ such that $g(x) = y$:
+$$
+x^2 - 3x = y \implies x^2 - 3x - y = 0
+$$
+
+By the quadratic formula, real solutions for $x$ exist if and only if the discriminant $\Delta \ge 0$:
 $$
 \begin{aligned}
-(x_1^2-x_2^2)-3(x_1-x_2)&=0\\
-(x_1-x_2)(x_1+x_2)-3(x_1-x_2)&=0\\
-(x_1-x_2)(x_1+x_2-3)&=0
+\Delta &= b^2 - 4ac \\
+&= (-3)^2 - 4(1)(-y) \\
+&= 9 + 4y \ge 0
 \end{aligned}
 $$
 
-So either $x_1=x_2$ or $x_1+x_2=3$.
-
-For example, $x_1=0$ and $x_2=3$ give:
-
+Solving for $y$:
 $$
-g(0)=0,\quad g(3)=0
+4y \ge -9 \implies y \ge -\frac{9}{4} = -2.25
 $$
 
-with $0\ne 3$, so $g$ is not injective.
+- **Counterexample:** Choose $y = -5 \in \mathbb{R}$:
+  $$
+  x^2 - 3x - (-5) = x^2 - 3x + 5 = 0
+  $$
+  $$
+  \Delta = (-3)^2 - 4(1)(5) = 9 - 20 = -11 < 0
+  $$
+  Since the discriminant is negative, no real number $x$ satisfies $g(x) = -5$.
 
-### Surjective?
-
-Let $y\in\mathbb{R}$ and solve $x^2-3x=y$:
-
+The range of $g$ is $\left[-\dfrac{9}{4}, \infty\right)$, which does not equal the full co-domain $\mathbb{R}$:
 $$
-x^2-3x-y=0
-$$
-
-This has real solutions only if the discriminant is non-negative:
-
-$$
-\Delta=(-3)^2-4(1)(-y)=9+4y\ge 0\Rightarrow y\ge -\frac{9}{4}
+\text{Range}(g) = \left[-\frac{9}{4}, \infty\right) \neq \mathbb{R}
 $$
 
-So values $y<-\frac{9}{4}$ are not achieved, hence $g$ is not surjective.
+Therefore, $g$ is **not surjective (not onto)**.
+
+---
+
+### Conclusion
 
 $$
-\boxed{g\ \text{is neither injective nor surjective}}
+\boxed{g \text{ is neither injective nor surjective}}
 $$

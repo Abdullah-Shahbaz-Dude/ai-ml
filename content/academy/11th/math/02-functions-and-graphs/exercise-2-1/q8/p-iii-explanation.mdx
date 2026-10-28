@@ -1,0 +1,35 @@
+---
+title: "Question 8 (iii) — In-Depth Explanation"
+description: "Cross-multiplication mechanics and Möbius transformation injectivity."
+---
+
+### Deep-Dive Analysis: Linear Fractional Transformations
+
+#### 1. Why Linear Fractional Transformations are Always One-to-One
+A function of the form:
+$$
+f(x) = \frac{ax + b}{cx + d}
+$$
+is called a **linear fractional transformation** (or Möbius transformation).
+When testing injectivity $f(x_1) = f(x_2)$:
+$$
+(ax_1 + b)(cx_2 + d) = (ax_2 + b)(cx_1 + d)
+$$
+Expanding both sides:
+$$
+ac x_1 x_2 + ad x_1 + bc x_2 + bd = ac x_1 x_2 + ad x_2 + bc x_1 + bd
+$$
+Canceling $ac x_1 x_2$ and $bd$:
+$$
+ad x_1 + bc x_2 = ad x_2 + bc x_1 \implies (ad - bc)x_1 = (ad - bc)x_2
+$$
+Notice the determinant factor:
+$$
+\det = ad - bc
+$$
+- In our function $f(x) = \frac{2x - 3}{1x + 1}$:
+  $$
+  ad - bc = (2)(1) - (-3)(1) = 2 - (-3) = 5 \neq 0
+  $$
+- Because $ad - bc = 5 \neq 0$, dividing by $5$ directly gives $x_1 = x_2$.
+- Any rational function with non-zero determinant $ad - bc \neq 0$ is guaranteed to be strictly injective!

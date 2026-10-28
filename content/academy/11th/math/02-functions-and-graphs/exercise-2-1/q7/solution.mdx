@@ -3,42 +3,73 @@ title: "Exercise 2.1 — Question 7 (Solution)"
 description: "Domain/range, one-to-one and onto for a linear function."
 ---
 
-## Solution
+## Complete Solution — Question 7
 
-Given $f(x)=3x-5$.
-
-### (i) Domain and range
-
-A linear function is defined for all real $x$ and produces all real values.
-
+Consider the function:
 $$
-\boxed{D_f=\mathbb{R},\quad R_f=\mathbb{R}}
+f(x) = 3x - 5
 $$
 
-### (ii) One-to-one
+:::sim{type="function-bijectivity" preset="q7"}
+:::
 
-Assume $f(x_1)=f(x_2)$:
+---
+
+### (i) Domain and Range
+
+- **Domain ($D_f$):**
+  $f(x)$ is a linear polynomial with no denominator and no square root.
+  Any real number can be substituted for $x$:
+  - $f(0) = -5$, $f(2) = 1$, $f(-1) = -8$.
+  $$
+  \boxed{D_f = \mathbb{R} = (-\infty, \infty)}
+  $$
+
+- **Range ($R_f$):**
+  Let $y = 3x - 5 \implies x = \dfrac{y + 5}{3}$.
+  For every real $y$, $x$ is real:
+  - For $y = 10 \implies x = 5 \implies f(5) = 10$.
+  $$
+  \boxed{R_f = \mathbb{R} = (-\infty, \infty)}
+  $$
 
 $$
-3x_1-5=3x_2-5\Rightarrow 3x_1=3x_2\Rightarrow x_1=x_2
+\boxed{D_f = \mathbb{R}, \quad R_f = \mathbb{R}}
 $$
 
-So $f$ is one-to-one.
+---
 
+### (ii) One-to-One Check
+
+Assume $f(x_1) = f(x_2)$:
 $$
-\boxed{f\ \text{is one-to-one}}
-$$
-
-### (iii) Onto (co-domain $\mathbb{R}$)
-
-Let $y\in\mathbb{R}$. Solve $y=3x-5$:
-
-$$
-y+5=3x\Rightarrow x=\frac{y+5}{3}
+3x_1 - 5 = 3x_2 - 5 \implies 3x_1 = 3x_2 \implies x_1 = x_2
 $$
 
-Since $\frac{y+5}{3}\in\mathbb{R}$, every real $y$ has a preimage, so $f$ is onto.
+- **Sample verification:** $f(1) = -2$ and $f(2) = 1$. Distinct inputs always give distinct outputs ($x_1 \neq x_2 \implies f(x_1) \neq f(x_2)$).
 
 $$
-\boxed{f\ \text{is onto }\mathbb{R}}
+\boxed{f\ \text{is one-to-one (injective)}}
+$$
+
+---
+
+### (iii) Onto Check (Co-domain = $\mathbb{R}$)
+
+For any $y \in \mathbb{R}$ (co-domain), set $y = 3x - 5$:
+$$
+x = \frac{y + 5}{3} \in \mathbb{R}
+$$
+
+Substitute back:
+$$
+f\left(\frac{y + 5}{3}\right) = 3\left(\frac{y + 5}{3}\right) - 5 = y
+$$
+
+Every element in the co-domain has a pre-image in the domain ($\text{Range} = \text{Co-domain} = \mathbb{R}$).
+
+- **Sample pre-image:** For $y = 7 \implies x = \dfrac{7 + 5}{3} = 4 \implies f(4) = 7$.
+
+$$
+\boxed{f\ \text{is onto }\mathbb{R}\text{ (surjective)}}
 $$

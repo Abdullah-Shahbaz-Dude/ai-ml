@@ -1,10 +1,46 @@
 ---
 title: "Exercise 2.1 — Question 7 (iii)"
-description: "Onto check for co-domain R."
+description: "Is the function f(x) = 3x - 5 onto if the co-domain is all real numbers? Explain."
 ---
 
-## (iii)
+## (iii) Is $f(x) = 3x - 5$ Onto if Co-domain is $\mathbb{R}$?
+
+:::sim{type="function-bijectivity" preset="q7"}
+:::
+
+### Definition of Onto (Surjective)
+A function $f: A \to B$ is **onto** (surjective) if every element in the co-domain $B$ has at least one pre-image in the domain $A$:
+$$
+\text{Range}(f) = \text{Co-domain}(B)
+$$
+
+### Step-by-Step Proof
+
+1. **Given:**
+   - Co-domain $= \mathbb{R}$
+   - Function rule: $f(x) = 3x - 5$
+
+2. **Find the pre-image for an arbitrary $y \in \mathbb{R}$:**
+   Set $y = f(x)$:
+   $$
+   y = 3x - 5 \implies 3x = y + 5 \implies x = \frac{y + 5}{3}
+   $$
+
+3. **Verify domain inclusion:**
+   - Since $y \in \mathbb{R}$, $y + 5$ is real, and $\dfrac{y + 5}{3} \in \mathbb{R}$.
+   - Thus, $x = \dfrac{y + 5}{3}$ always exists in the domain $\mathbb{R}$.
+
+4. **Verify the output:**
+   $$
+   f(x) = f\left(\frac{y + 5}{3}\right) = 3\left(\frac{y + 5}{3}\right) - 5 = (y + 5) - 5 = y
+   $$
+
+Because every element $y \in \mathbb{R}$ has a real pre-image $x = \frac{y+5}{3}$, $\text{Range}(f) = \text{Co-domain} = \mathbb{R}$.
+
+### Sample Input Verification
+- For $y = 7 \implies x = \dfrac{7 + 5}{3} = 4 \implies f(4) = 3(4) - 5 = 7$
+- For $y = -8 \implies x = \dfrac{-8 + 5}{3} = -1 \implies f(-1) = 3(-1) - 5 = -8$
 
 $$
-\boxed{f\ \text{is onto }\mathbb{R}}
+\boxed{f \text{ is onto }\mathbb{R}\text{ (surjective)}}
 $$

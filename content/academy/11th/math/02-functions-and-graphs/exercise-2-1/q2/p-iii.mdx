@@ -1,10 +1,52 @@
 ---
 title: "Exercise 2.1 — Question 2 (iii)"
-description: "Difference quotient for f(x)=2x^2-1."
+description: "Difference quotient for f(x) = x^2 + x^2 - 1 = 2x^2 - 1."
 ---
 
-## (iii)
+## (iii) $f(x) = x^2 + x^2 - 1 = 2x^2 - 1$
+
+Find and simplify:
+$$
+\frac{f(a+h) - f(a)}{h}
+$$
+
+:::sim{type="difference-quotient" part="iii"}
+:::
+
+### Step-by-Step Solution
+
+1. **Simplify the function:**
+   $$
+   f(x) = x^2 + x^2 - 1 = 2x^2 - 1
+   $$
+
+2. **Evaluate $f(a+h)$ and $f(a)$:**
+   $$
+   \begin{aligned}
+   f(a+h) &= 2(a+h)^2 - 1 \\
+          &= 2(a^2 + 2ah + h^2) - 1 \\
+          &= 2a^2 + 4ah + 2h^2 - 1 \\
+   f(a) &= 2a^2 - 1
+   \end{aligned}
+   $$
+
+3. **Substitute into the difference quotient:**
+   $$
+   \frac{f(a+h) - f(a)}{h} = \frac{(2a^2 + 4ah + 2h^2 - 1) - (2a^2 - 1)}{h}
+   $$
+
+4. **Factor and cancel $h$:**
+   $$
+   = \frac{4ah + 2h^2}{h} = \frac{h(4a + 2h)}{h} = 4a + 2h
+   $$
+
+### Sample Input Verification
+- Choose $a = 2$ and $h = 1$:
+  - $f(a) = f(2) = 2(2^2) - 1 = 2(4) - 1 = 7$
+  - $f(a+h) = f(3) = 2(3^2) - 1 = 2(9) - 1 = 17$
+  - Direct quotient: $\dfrac{17 - 7}{1} = 10$
+  - Formula: $4(2) + 2(1) = 8 + 2 = 10$
 
 $$
-\boxed{\frac{f(a+h)-f(a)}{h}=4a+2h}
+\boxed{\frac{f(a+h) - f(a)}{h} = 4a + 2h}
 $$

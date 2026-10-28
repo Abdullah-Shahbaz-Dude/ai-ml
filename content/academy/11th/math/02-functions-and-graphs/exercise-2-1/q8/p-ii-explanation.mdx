@@ -1,0 +1,24 @@
+---
+title: "Question 8 (ii) — In-Depth Explanation"
+description: "Why missing points in the range cause failure of surjectivity."
+---
+
+### Deep-Dive Analysis: Why $f(x)$ Fails Surjectivity
+
+#### 1. The Role of Co-domain Specification
+Whether a function is onto depends critically on the declared target set (co-domain):
+- **Scenario A (Current problem)**: Given $f: \mathbb{R} \to \mathbb{R}$.
+  - Target: all real numbers $\mathbb{R}$.
+  - Range: $\mathbb{R} \setminus \{2\}$.
+  - Because $2 \in \mathbb{R}$ is missing from the range, $f$ is **NOT onto**.
+- **Scenario B (Restricted co-domain)**: If the problem defined $f: \mathbb{R} \setminus \{-1\} \to \mathbb{R} \setminus \{2\}$.
+  - Target: $\mathbb{R} \setminus \{2\}$.
+  - Range: $\mathbb{R} \setminus \{2\}$.
+  - Under this restricted co-domain, the function **would be onto** (and therefore bijective).
+
+---
+
+#### 2. Exam Tip: Proving Non-Surjectivity
+To prove a function is *not* onto in an exam:
+1. You only need **one counterexample** element $y^*$ in the co-domain that has no pre-image.
+2. Setting $f(x) = y^*$ and demonstrating an algebraic impossibility (like $-3 = 2$) is the most rigorous and concise proof possible.

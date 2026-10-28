@@ -1,0 +1,30 @@
+---
+title: "Question 2 (iv) — In-Depth Explanation"
+description: "Fraction reduction of tangent differences and derivative derivation."
+---
+
+### Deep-Dive Analysis: The Tangent Difference Quotient
+
+#### 1. Why Direct Common Denominators Work Best
+Instead of memorizing a specialized tangent difference identity, converting to $\frac{\sin}{\cos}$ relies on basic trigonometric fundamentals:
+$$
+\frac{\sin(a+h)}{\cos(a+h)} - \frac{\sin a}{\cos a}
+$$
+Forming a common denominator cross-multiplies to reveal the familiar subtraction identity:
+$$
+\sin(a+h)\cos a - \cos(a+h)\sin a = \sin((a+h) - a) = \sin h
+$$
+This immediately condenses the numerator into a single simple sine term.
+
+---
+
+#### 2. Connection to the Derivative of $\tan x$
+Taking the limit as $h \to 0$:
+$$
+\lim_{h \to 0} \frac{\sin h}{h \cos(a+h)\cos a} = \left(\lim_{h \to 0} \frac{\sin h}{h}\right) \cdot \left(\lim_{h \to 0} \frac{1}{\cos(a+h)\cos a}\right)
+$$
+Since $\lim_{h \to 0} \frac{\sin h}{h} = 1$ and $\cos(a+0)\cos a = \cos^2 a$:
+$$
+= 1 \cdot \frac{1}{\cos^2 a} = \sec^2 a
+$$
+This proves from first principles that the derivative of $\tan x$ is $\sec^2 x$.

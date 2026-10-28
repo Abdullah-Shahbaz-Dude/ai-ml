@@ -1,0 +1,31 @@
+---
+title: "Question 8 (i) — In-Depth Explanation"
+description: "Asymptote analysis and range calculation for fractional linear transformations."
+---
+
+### Deep-Dive Analysis: Rational Functions and Asymptotes
+
+#### 1. Vertical Asymptotes and the Domain
+A rational function $f(x) = \frac{P(x)}{Q(x)}$ has a **vertical asymptote** where the denominator is zero (and the numerator is non-zero):
+$$
+Q(x) = x + 1 = 0 \implies x = -1
+$$
+As $x \to -1^+$, $f(x) \to -\infty$; as $x \to -1^-$, $f(x) \to +\infty$.
+Because division by zero is undefined in real arithmetic, $x = -1$ must be removed from the domain:
+$$
+D_f = \mathbb{R} \setminus \{-1\}
+$$
+
+---
+
+#### 2. Horizontal Asymptotes and the Range
+When $x$ grows arbitrarily large ($x \to \pm\infty$):
+$$
+\lim_{x \to \pm\infty} \frac{2x - 3}{x + 1} = \lim_{x \to \pm\infty} \frac{2 - 3/x}{1 + 1/x} = \frac{2 - 0}{1 + 0} = 2
+$$
+The horizontal line $y = 2$ is the **horizontal asymptote**.
+The function approaches $y = 2$ as $x \to \pm\infty$, but can never actually attain $y = 2$ for any finite real $x$. This is algebraically confirmed by our pre-image equation:
+$$
+x = \frac{y + 3}{2 - y}
+$$
+which breaks down specifically at $y = 2$.

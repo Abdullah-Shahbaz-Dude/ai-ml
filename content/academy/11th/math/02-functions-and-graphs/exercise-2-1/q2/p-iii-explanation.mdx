@@ -1,0 +1,30 @@
+---
+title: "Question 2 (iii) — In-Depth Explanation"
+description: "Algebraic expansion of quadratics and rate of change breakdown."
+---
+
+### Deep-Dive Analysis: Quadratic Difference Quotient
+
+#### 1. Why Expanding $(a+h)^2$ Requires Careful Binomial Multiplication
+A frequent mistake made by students is writing $(a+h)^2 = a^2 + h^2$, forgetting the cross-product term $2ah$.
+The cross-term $2ah$ is the crucial component:
+$$
+(a+h)^2 = a^2 + 2ah + h^2
+$$
+When multiplied by the leading coefficient $2$:
+$$
+2(a+h)^2 = 2a^2 + 4ah + 2h^2
+$$
+Because the constant term $-1$ and the original $2a^2$ cancel against $-f(a)$, only terms containing at least one power of $h$ survive:
+$$
+4ah + 2h^2 = h(4a + 2h)
+$$
+
+---
+
+#### 2. The Nature of the Result: $4a + 2h$
+- The presence of $a$ tells us the rate of change depends on where on the parabola you are (slope changes at each point $a$).
+- The presence of $2h$ indicates that as the interval $h$ shrinks towards $0$, the secant slope converges to the instantaneous derivative:
+  $$
+  \lim_{h \to 0} (4a + 2h) = 4a
+  $$
