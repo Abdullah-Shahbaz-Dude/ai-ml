@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import LearnTopicPage from "../../LearnTopicPage";
-import PageHero from "@/components/PageHero";
 
 type Params = { slug: string };
 
@@ -22,9 +21,13 @@ export default async function Page(props: { params: Promise<Params> }) {
   //   `../../../../../content/ai-ml/rag-and-llms/${slug}.mdx`
   // );
   return (
-    <PageHero
-      title="Content Temporarily Unavailable"
-      subtitle="This section is being updated. Please check back soon."
-    />
+    <div className="p-8 text-center">
+      <h1 className="text-2xl font-bold text-slate-900">
+        Content Temporarily Unavailable
+      </h1>
+      <p className="mt-4 text-slate-600">
+        This section is being updated. Please check back soon.
+      </p>
+    </div>
   );
 }

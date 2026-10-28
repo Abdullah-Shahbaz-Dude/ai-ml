@@ -1,14 +1,23 @@
 import Link from "next/link";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
-import PageHero, { PAGE_BODY } from "@/components/PageHero";
 
 export default function MlopsDeploymentPage() {
   const topics = getAiMlSectionTopics("mlops-deployment");
 
   return (
-    <>
-      <PageHero eyebrow={<>Learn / MLOps &amp; Deployment</>} title={<>MLOps &amp; Deployment</>} subtitle={<>Taking models from a notebook into production: serving, monitoring, and iterating safely.</>} />
-    <section className={`${PAGE_BODY} space-y-6`}>
+    <section className="space-y-6">
+      <header className="space-y-2">
+        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">
+          Learn / MLOps &amp; Deployment
+        </p>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          MLOps &amp; Deployment
+        </h1>
+        <p className="max-w-2xl text-sm text-slate-600">
+          Taking models from a notebook into production: serving, monitoring,
+          and iterating safely.
+        </p>
+      </header>
 
       <div className="grid gap-4 md:grid-cols-2">
         {topics.map((topic) => (
@@ -27,6 +36,5 @@ export default function MlopsDeploymentPage() {
         ))}
       </div>
     </section>
-    </>
   );
 }

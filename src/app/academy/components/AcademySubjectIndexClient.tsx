@@ -13,12 +13,6 @@ import CourseExtrasView from "../../ai-ml/components/CourseExtrasView";
 import CourseSyllabusView from "../../ai-ml/components/CourseSyllabusView";
 import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
 import AcademyLecturesView from "./AcademyLecturesView";
-import {
-  HERO_SECTION,
-  HERO_SUBTITLE,
-  HERO_TITLE,
-  HERO_TITLE_MUTED,
-} from "@/components/PageHero";
 
 export type CourseIndexLesson = {
   label: string;
@@ -223,20 +217,20 @@ export default function AcademySubjectIndexClient({
         {/* =========================================================================
             1. MONUMENTAL SUBJECT HERO
            ========================================================================= */}
-        <section className={`${HERO_SECTION} overflow-hidden`}>
+        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-4 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
           <div className="mx-auto max-w-7xl">
             {/* Responsive Bold Headlines */}
             <div className="space-y-1 sm:space-y-2 max-w-5xl">
-              <h1 className={HERO_TITLE}>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words">
                 Master
               </h1>
-              <h1 className={`${HERO_TITLE} flex flex-wrap items-baseline gap-2 sm:gap-4`}>
+              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.95] flex flex-wrap items-baseline gap-2 sm:gap-4">
                 <span>{subjectKicker}</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   first principles.
                 </span>
               </h1>
-              <h2 className={HERO_TITLE_MUTED}>
+              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-slate-400 uppercase leading-[0.95] break-words">
                 {heroLine}
               </h2>
             </div>
@@ -244,7 +238,7 @@ export default function AcademySubjectIndexClient({
             {/* Asymmetric Subtitle & Action Grid */}
             <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
               <div className="lg:col-span-7">
-                <p className={`${HERO_SUBTITLE} font-sans`}>
+                <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl font-sans">
                   Chapter-by-chapter theory notes, step-by-step textbook exercises,
                   video lectures, and SLO-aligned board examination prep for {subjectTitle}.
                 </p>

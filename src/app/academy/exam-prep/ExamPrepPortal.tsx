@@ -36,12 +36,6 @@ import {
 } from "@/lib/content/examPrepData";
 import { COMPREHENSIVE_MCQ_BANK, BoardMcq } from "@/lib/content/examMcqBank";
 import { parseMathMarkdown } from "@/lib/katexHelper";
-import {
-  HERO_ACCENT,
-  HERO_SECTION,
-  HERO_SUBTITLE,
-  HERO_TITLE,
-} from "@/components/PageHero";
 
 type ExamPrepTab = "mcq" | "pairing" | "guess" | "formulas" | "presentation";
 type QuizMode = "drill" | "mock";
@@ -317,7 +311,7 @@ export function ExamPrepPortal() {
         {/* =========================================================================
             1. REFINED EDITORIAL HERO (CLEAN & PROPORTIONATE)
            ========================================================================= */}
-        <section className={HERO_SECTION}>
+        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-10 pb-12 sm:pt-16 sm:pb-16">
           <div className="mx-auto max-w-7xl">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 mb-5">
@@ -334,14 +328,14 @@ export function ExamPrepPortal() {
 
             {/* Headlines */}
             <div className="space-y-1 max-w-5xl">
-              <h1 className={HERO_TITLE}>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.95]">
                 Conquer The{" "}
-                <span className={HERO_ACCENT}>
+                <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   board
                 </span>{" "}
                 exams.
               </h1>
-              <p className={`${HERO_SUBTITLE} pt-6`}>
+              <p className="text-base sm:text-lg text-slate-600 font-sans font-medium pt-2 max-w-2xl leading-relaxed">
                 Official SLO-aligned mock quizzes, chapter-wise drills, verified pairing schemes,
                 and past-paper guess questions for FBISE, Punjab, Sindh & KPK STEM students.
               </p>

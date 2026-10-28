@@ -1,5 +1,4 @@
 import Link from "next/link";
-import PageHero, { PAGE_BODY } from "@/components/PageHero";
 
 const projects = [
   {
@@ -12,9 +11,15 @@ const projects = [
 
 export default function ProjectsIndexPage() {
   return (
-    <>
-      <PageHero title={<>Projects</>} subtitle={<>Projects are where the math turns into something you can touch.</>} />
-    <section className={`${PAGE_BODY} space-y-6`}>
+    <section className="space-y-6">
+      <header className="space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          Projects
+        </h1>
+        <p className="max-w-2xl text-sm text-slate-600">
+          Projects are where the math turns into something you can touch.
+        </p>
+      </header>
 
       <div className="grid gap-4">
         {projects.map((p) => (
@@ -39,7 +44,6 @@ export default function ProjectsIndexPage() {
         ))}
       </div>
     </section>
-    </>
   );
 }
 

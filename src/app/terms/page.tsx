@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
-import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Service",
@@ -13,14 +12,19 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function TermsOfServicePage() {
   return (
-    <>
-      <PageHero
-        eyebrow={<>Platform Guidelines</>}
-        title="Terms of Service"
-        subtitle="Last updated: October 25, 2026 • Effective immediately"
-      />
-    <div className="w-full bg-[#f7f9fb] text-slate-900 py-12 sm:py-16 px-6">
+    <div className="w-full bg-[#f7f9fb] text-slate-900 py-16 px-6">
       <div className="max-w-4xl mx-auto bg-white border border-slate-200/80 rounded-3xl p-8 sm:p-14 shadow-xs">
+        <header className="border-b border-slate-200/80 pb-8 mb-10">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#0F766E]">
+            Platform Guidelines
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-2">
+            Terms of Service
+          </h1>
+          <p className="text-sm font-mono text-slate-500 mt-2">
+            Last updated: October 25, 2026 • Effective immediately
+          </p>
+        </header>
 
         <article className="space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
           <section className="space-y-3">
@@ -74,6 +78,5 @@ export default function TermsOfServicePage() {
         </article>
       </div>
     </div>
-    </>
   );
 }

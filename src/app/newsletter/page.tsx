@@ -1,4 +1,3 @@
-import PageHero, { PAGE_BODY } from "@/components/PageHero";
 export default function NewsletterPage() {
   const issues = [
     { title: "Issue #1 — Starting from vectors", date: "2026-03-16" },
@@ -7,9 +6,16 @@ export default function NewsletterPage() {
   ];
 
   return (
-    <>
-      <PageHero title={<>Newsletter</>} subtitle={<>A short weekly (or biweekly) note: what I learned, what I built, and what I’m thinking about next.</>} />
-    <section className={`${PAGE_BODY} space-y-6`}>
+    <section className="space-y-6">
+      <header className="space-y-2">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          Newsletter
+        </h1>
+        <p className="max-w-2xl text-sm text-slate-600">
+          A short weekly (or biweekly) note: what I learned, what I built, and
+          what I’m thinking about next.
+        </p>
+      </header>
 
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
         <h2 className="text-sm font-semibold text-slate-900">Sign up</h2>
@@ -48,7 +54,6 @@ export default function NewsletterPage() {
         </ul>
       </div>
     </section>
-    </>
   );
 }
 

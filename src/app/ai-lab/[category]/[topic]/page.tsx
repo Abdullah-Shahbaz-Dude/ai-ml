@@ -7,7 +7,6 @@ import {
   getTopicStaticParams,
 } from "@/lib/ai-lab/catalog";
 import LabBreadcrumbs from "../../LabBreadcrumbs";
-import PageHero, { PAGE_BODY } from "@/components/PageHero";
 
 type Props = { params: Promise<{ category: string; topic: string }> };
 
@@ -100,20 +99,34 @@ export default async function AiLabTopicPage(props: Props) {
   };
 
   return (
-    <>
-      <PageHero eyebrow={<LabBreadcrumbs
-        items={[
-          { href: "/ai-lab", label: "AI Lab" },
-          { href: `/ai-lab/${category.slug}`, label: category.title },
-          { label: topic.title },
-        ]}
-      />} title={topic.title} subtitle={topic.description} />
-    <div className={`${PAGE_BODY} flex-1`}>
+    <div className="mx-auto max-w-6xl w-full px-4 py-8 sm:py-12 flex-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <section className="space-y-6">
+      <LabBreadcrumbs
+        items={[
+          { href: "/ai-lab", label: "AI Lab" },
+          { href: `/ai-lab/${category.slug}`, label: category.title },
+          { label: topic.title },
+        ]}
+      />
+
+      <header className="space-y-2">
+        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">
+          AI LAB
+        </p>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          {topic.title}
+        </h1>
+        {topic.description ? (
+          <p className="max-w-2xl text-sm text-slate-600">
+            {topic.description}
+          </p>
+        ) : null}
+      </header>
+
       <section className="space-y-3">
         <h2 className="text-sm font-semibold text-slate-900">
           Visualizations
@@ -147,6 +160,5 @@ export default async function AiLabTopicPage(props: Props) {
       </section>
       </section>
     </div>
-    </>
   );
 }

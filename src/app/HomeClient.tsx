@@ -2,12 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  HERO_SECTION,
-  HERO_SUBTITLE,
-  HERO_TITLE,
-  HERO_TITLE_MUTED,
-} from "@/components/PageHero";
 
 export default function HomeClient() {
   // --- Doola-Style Path Finder State (2 Questions) ---
@@ -134,20 +128,20 @@ export default function HomeClient() {
         {/* =========================================================================
             1. BOLD, MONUMENTAL HERO (PYTHON READER #f7f9fb CANVAS & AUGMENTED CYAN)
            ========================================================================= */}
-        <section className={HERO_SECTION}>
+        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-7xl">
             {/* Massive Bold Headlines (Single semantic H1 for search engines, styled across lines) */}
             <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
-              <span className={`${HERO_TITLE} block`}>
+              <span className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words block">
                 Decode
               </span>
-              <span className={`${HERO_TITLE} flex flex-wrap items-baseline gap-4`}>
+              <span className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words flex flex-wrap items-baseline gap-4">
                 <span>Artificial</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   minds.
                 </span>
               </span>
-              <span className={`${HERO_TITLE_MUTED} block`}>
+              <span className="text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9] break-words block">
                 And Core Science.
               </span>
             </h1>
@@ -155,7 +149,7 @@ export default function HomeClient() {
             {/* Asymmetric Subtitle & Action Grid (Minimal, High Contrast, Borderless) */}
             <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
               <div className="lg:col-span-7">
-                <p className={HERO_SUBTITLE}>
+                <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl">
                   First-principles notes, interactive visual workstations, and
                   rigorous foundations spanning modern AI systems and
                   high-school STEM.

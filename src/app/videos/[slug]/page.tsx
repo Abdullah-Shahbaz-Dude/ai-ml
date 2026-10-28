@@ -1,4 +1,3 @@
-import PageHero from "@/components/PageHero";
 type Props = {
   params: Promise<{ slug: string }>;
 };
@@ -6,9 +5,18 @@ type Props = {
 export default async function VideoPage({ params }: Props) {
   const { slug } = await params;
   return (
-    <>
-      <PageHero eyebrow={<>Videos</>} title={slug.replaceAll("-", " ")} subtitle={<>Placeholder. Next step: render from MDX and embed YouTube (or local) video with a consistent layout.</>} />
-    </>
+    <section className="space-y-3">
+      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-600">
+        Videos
+      </p>
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        {slug.replaceAll("-", " ")}
+      </h1>
+      <p className="max-w-2xl text-sm text-slate-600">
+        Placeholder. Next step: render from MDX and embed YouTube (or local)
+        video with a consistent layout.
+      </p>
+    </section>
   );
 }
 

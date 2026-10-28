@@ -8,12 +8,6 @@ import {
   type PracticeQuestion,
   type PracticeSection,
 } from "@/lib/content/practice-types";
-import {
-  HERO_SECTION,
-  HERO_SUBTITLE,
-  HERO_TITLE,
-  HERO_TITLE_MUTED,
-} from "@/components/PageHero";
 
 const DIFFICULTY_CLASSES: Record<string, { badge: string; dot: string; order: number }> = {
   beginner: {
@@ -327,20 +321,20 @@ export default function PracticeList({
       {/* =========================================================================
           1. MONUMENTAL HERO SECTION (EDITORIAL BRAND ALIGNED)
          ========================================================================= */}
-      <section className={HERO_SECTION}>
+      <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
         <div className="mx-auto max-w-7xl">
           {/* Massive Bold Headlines (3 Lines Matching Core Brand) */}
           <div className="space-y-1 sm:space-y-2 max-w-6xl">
-            <h1 className={HERO_TITLE}>
+            <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
               Implement
             </h1>
-            <h1 className={`${HERO_TITLE} flex items-baseline gap-3 sm:gap-4 flex-wrap`}>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
               <span>Algorithmic</span>
               <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                 intelligence.
               </span>
             </h1>
-            <h1 className={HERO_TITLE_MUTED}>
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
               In Your Browser.
             </h1>
           </div>
@@ -348,7 +342,7 @@ export default function PracticeList({
           {/* Asymmetric Subtitle & Action Grid */}
           <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
             <div className="lg:col-span-7">
-              <p className={`${HERO_SUBTITLE} font-sans`}>
+              <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl font-sans">
                 Master AI mathematics and computational systems through high-density code drills.
                 Implement vector geometry, autograd DAGs, loss functions, and PyObject protocols
                 directly with instant Pyodide WebAssembly test evaluation.

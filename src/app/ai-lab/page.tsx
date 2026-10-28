@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
 import { LabExplorer } from "./LabExplorer";
-import PageHero, { PAGE_BODY } from "@/components/PageHero";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "AI & STEM Interactive Laboratory (33+ Workstations)",
@@ -45,9 +44,15 @@ export default function AiLabPage() {
   return (
     <Suspense
       fallback={
-        <>
-          <PageHero title={<>AI & STEM Interactive Laboratory</>} subtitle={<>33+ Real-time WebGL simulators, GPU inference visualizers, and linear algebra workbenches</>} />
-          <div className={PAGE_BODY}>
+        <div className="w-full max-w-7xl mx-auto px-4 py-12">
+          <header className="mb-8">
+            <h1 className="text-3xl font-black text-slate-900 tracking-tight">
+              AI & STEM Interactive Laboratory
+            </h1>
+            <p className="text-slate-600 mt-2">
+              33+ Real-time WebGL simulators, GPU inference visualizers, and linear algebra workbenches
+            </p>
+          </header>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {CRAWLER_LABS.map((cat) => (
               <div key={cat.category} className="p-6 rounded-2xl border border-slate-200 bg-white">
@@ -64,8 +69,7 @@ export default function AiLabPage() {
               </div>
             ))}
           </div>
-          </div>
-        </>
+        </div>
       }
     >
       <LabExplorer />
