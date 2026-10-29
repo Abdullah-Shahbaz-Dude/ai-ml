@@ -35,6 +35,10 @@ import ReducibleQuadraticSim, { type ReduciblePresetKey } from "@/app/academy/co
 import QuadraticWordProblemSim, { type WordProblemPresetKey } from "@/app/academy/components/QuadraticWordProblemSim";
 import BrakingDistanceSim from "@/app/academy/components/BrakingDistanceSim";
 import RocketTrajectorySim from "@/app/academy/components/RocketTrajectorySim";
+import MatrixMultiplicationLabSim from "@/app/academy/components/MatrixMultiplicationLabSim";
+import MatrixArithmeticGridSim from "@/app/academy/components/MatrixArithmeticGridSim";
+import MatrixCommutatorGeometrySim from "@/app/academy/components/MatrixCommutatorGeometrySim";
+import MatrixPolynomialAlgebraSim from "@/app/academy/components/MatrixPolynomialAlgebraSim";
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 
 type Props = {
@@ -716,6 +720,54 @@ export default function LessonMarkdown({
             return (
               <RocketTrajectorySim
                 key={`sim-qrocket-${idx}`}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "matrix-multiplication-lab" ||
+            block.attrs.simType === "matrix-mult" ||
+            block.attrs.simType === "matrix-multiplication"
+          ) {
+            return (
+              <MatrixMultiplicationLabSim
+                key={`sim-matmul-${idx}-${block.attrs.preset ?? ""}`}
+                preset={block.attrs.preset as any}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "matrix-arithmetic-grid" ||
+            block.attrs.simType === "matrix-arithmetic" ||
+            block.attrs.simType === "matrix-transpose"
+          ) {
+            return (
+              <MatrixArithmeticGridSim
+                key={`sim-matarith-${idx}-${block.attrs.preset ?? ""}`}
+                preset={block.attrs.preset as any}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "matrix-commutator-geometry" ||
+            block.attrs.simType === "matrix-commutator" ||
+            block.attrs.simType === "matrix-geometry"
+          ) {
+            return (
+              <MatrixCommutatorGeometrySim
+                key={`sim-matcomm-${idx}-${block.attrs.preset ?? ""}`}
+                preset={block.attrs.preset as any}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "matrix-polynomial-algebra" ||
+            block.attrs.simType === "matrix-polynomial" ||
+            block.attrs.simType === "matrix-algebra"
+          ) {
+            return (
+              <MatrixPolynomialAlgebraSim
+                key={`sim-matpoly-${idx}-${block.attrs.preset ?? ""}`}
+                preset={block.attrs.preset as any}
               />
             );
           }

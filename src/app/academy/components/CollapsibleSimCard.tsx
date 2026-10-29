@@ -94,6 +94,96 @@ function getSimMeta(simType?: string, preset?: string, mode?: string, customTitl
       badge: "Nuclear Decay Lab",
     };
   }
+  if (
+    simType === "matrix-multiplication-lab" ||
+    simType === "matrix-mult" ||
+    simType === "matrix-multiplication"
+  ) {
+    if (preset === "q1-i") {
+      return {
+        title: "Matrix Identity Left-Multiplication (I₃ A = A)",
+        subtitle: "Interactive Kronecker Delta scanner filtering target elements",
+        badge: "Matrix Lab",
+      };
+    }
+    if (preset === "q1-ii") {
+      return {
+        title: "Matrix Identity Right-Multiplication (A I₃ = A)",
+        subtitle: "Interactive Kronecker Delta scanner filtering target elements",
+        badge: "Matrix Lab",
+      };
+    }
+    if (preset === "q3-i") {
+      return {
+        title: "Complex Matrix Associativity: (AB)C = A(BC)",
+        subtitle: "Verify multi-path algebraic equivalence under complex arithmetic (i² = -1)",
+        badge: "Complex Matrix Lab",
+      };
+    }
+    if (preset === "q3-ii") {
+      return {
+        title: "Complex Matrix Distributivity: A(B + C) = AB + AC",
+        subtitle: "Verify distributive expansion with complex arithmetic",
+        badge: "Complex Matrix Lab",
+      };
+    }
+    return {
+      title: "Matrix Multiplication & Properties Lab",
+      subtitle: "Interactive row-column dot products, identity filtering & complex algebra",
+      badge: "Matrix Lab",
+    };
+  }
+
+  if (
+    simType === "matrix-arithmetic-grid" ||
+    simType === "matrix-arithmetic" ||
+    simType === "matrix-transpose"
+  ) {
+    if (preset?.startsWith("q2")) {
+      return {
+        title: "Matrix Subtraction & Grouping Visualizer",
+        subtitle: "Element-by-element subtraction grid & non-associativity inspection",
+        badge: "Matrix Arithmetic",
+      };
+    }
+    return {
+      title: "Matrix Transpose, Symmetry & Gram Products",
+      subtitle: "3D diagonal flip reflection, symmetric/skew-symmetric decomposition & involution",
+      badge: "Matrix Geometry",
+    };
+  }
+
+  if (
+    simType === "matrix-commutator-geometry" ||
+    simType === "matrix-commutator" ||
+    simType === "matrix-geometry"
+  ) {
+    return {
+      title: "Matrix Non-Commutativity & Transformation Plane",
+      subtitle: "2D coordinate transformation canvas & commutator [A, B] ≠ O inspector",
+      badge: "Transformation Lab",
+    };
+  }
+
+  if (
+    simType === "matrix-polynomial-algebra" ||
+    simType === "matrix-polynomial" ||
+    simType === "matrix-algebra"
+  ) {
+    if (preset === "q6") {
+      return {
+        title: "Matrix Polynomial Accumulator: X = A² - 5A + 4I",
+        subtitle: "Stage-by-stage linear combination with interactive cell inspector",
+        badge: "Polynomial Lab",
+      };
+    }
+    return {
+      title: "Matrix Idempotency & Associative Proof Engine",
+      subtitle: "Formal algebraic proof flowchart & live numerical projection verification",
+      badge: "Proof Lab",
+    };
+  }
+
   if (preset?.startsWith("q1-") || (simType === "intersection-graph" && mode === "axes")) {
     return {
       title: "Interactive Coordinate Axes & Intercepts",

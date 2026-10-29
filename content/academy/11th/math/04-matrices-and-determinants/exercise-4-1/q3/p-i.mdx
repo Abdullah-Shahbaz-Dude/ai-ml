@@ -1,10 +1,33 @@
 ---
 title: "Exercise 4.1 — Question 3 (i)"
-description: "Show (AB)C=A(BC)."
+description: "Verify associativity of complex matrix multiplication: (AB)C = A(BC)."
 ---
 
-## (i)
+## Part (i): Associativity $(AB)C = A(BC)$
+
+:::sim{type="matrix-multiplication-lab" preset="q3-i"}
+:::
+
+### Step-by-Step Verification
+
+Given $A = \begin{bmatrix}-i&2i\\1&-i\end{bmatrix}$, $B = \begin{bmatrix}-i&1\\2i&1\end{bmatrix}$, $C = \begin{bmatrix}2i&2i\\-i&i\end{bmatrix}$ with $i^2 = -1$:
+
+1. **LHS Product $(AB)C$**:
+   $$
+   AB = \begin{bmatrix}-5&i\\2-i&1-i\end{bmatrix}
+   $$
+   $$
+   (AB)C = \begin{bmatrix}-5&i\\2-i&1-i\end{bmatrix} \begin{bmatrix}2i&2i\\-i&i\end{bmatrix} = \begin{bmatrix}1-10i & -1-10i \\ 1+3i & 3+5i\end{bmatrix}
+   $$
+
+2. **RHS Product $A(BC)$**:
+   $$
+   BC = \begin{bmatrix}2-i&3+i\\-5-i&-3+5i\end{bmatrix}
+   $$
+   $$
+   A(BC) = \begin{bmatrix}-i&2i\\1&-i\end{bmatrix} \begin{bmatrix}2-i&3+i\\-5-i&-3+5i\end{bmatrix} = \begin{bmatrix}1-10i & -1-10i \\ 1+3i & 3+5i\end{bmatrix}
+   $$
 
 $$
-\boxed{(AB)C=A(BC)}
+\boxed{(AB)C = A(BC)}
 $$

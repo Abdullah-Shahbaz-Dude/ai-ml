@@ -1,10 +1,25 @@
 ---
 title: "Exercise 4.1 — Question 2 (ii)"
-description: "Compute B-C."
+description: "Compute matrix subtraction B - C."
 ---
 
-## (ii)
+## Part (ii): Compute $B - C$
+
+:::sim{type="matrix-arithmetic-grid" preset="q2-ii"}
+:::
+
+### Step-by-Step Subtraction
 
 $$
-\boxed{B-C=\begin{bmatrix}1&1&1\\2&-3&4\\-4&-2&2\end{bmatrix}}
+B - C = \begin{bmatrix} 2 & 1 & -1 \\ 1 & 2 & 4 \\ -1 & 2 & 1 \end{bmatrix} - \begin{bmatrix} 1 & 0 & -2 \\ -1 & 5 & 0 \\ 3 & 4 & -1 \end{bmatrix}
+$$
+
+Subtract corresponding entries $(b_{ij} - c_{ij})$:
+
+$$
+= \begin{bmatrix} 2-1 & 1-0 & -1-(-2) \\ 1-(-1) & 2-5 & 4-0 \\ -1-3 & 2-4 & 1-(-1) \end{bmatrix}
+$$
+
+$$
+\boxed{B - C = \begin{bmatrix} 1 & 1 & 1 \\ 2 & -3 & 4 \\ -4 & -2 & 2 \end{bmatrix}}
 $$

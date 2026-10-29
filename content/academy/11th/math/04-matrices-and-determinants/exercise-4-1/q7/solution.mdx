@@ -1,53 +1,101 @@
 ---
 title: "Exercise 4.1 — Question 7 (Solution)"
-description: "Use given relations to prove an identity."
+description: "Algebraic proof of idempotency and identity: AB = B, BA = A implies A^2 + B^2 = A + B."
 ---
 
-## Solution
+## Interactive Idempotency & Associative Proof Engine
 
-Given:
+:::sim{type="matrix-polynomial-algebra" preset="q7"}
+:::
 
-$$
-AB=B,\qquad BA=A
-$$
+---
 
-We need to show:
+## Given Conditions
 
-$$
-A^2+B^2=A+B
-$$
-
-Multiply $BA=A$ on the left by $A$:
+Let $A$ and $B$ be two square matrices of the same dimension such that:
 
 $$
-A(BA)=AA\Rightarrow (AB)A=A^2
+AB = B \qquad \text{and} \qquad BA = A
 $$
 
-But $AB=B$, so:
+We are required to prove that:
 
 $$
-(AB)A=BA
-Rightarrow A^2=BA=A
+A^2 + B^2 = A + B
 $$
 
-Similarly, multiply $AB=B$ on the left by $B$:
+---
+
+## Step-by-Step Proof
+
+### Step 1: Prove Idempotency of $A$ ($A^2 = A$)
+
+By definition, $A^2 = A \cdot A$. Since we are given that $A = BA$, substitute $(BA)$ for the second $A$:
 
 $$
-B(AB)=BB\Rightarrow (BA)B=B^2
+A^2 = A(BA)
 $$
 
-But $BA=A$, so:
+By the associative property of matrix multiplication:
 
 $$
-(BA)B=AB\Rightarrow B^2=AB=B
+A(BA) = (AB)A
 $$
 
-Therefore:
+Now substitute the given condition $AB = B$ into the parentheses:
 
 $$
-A^2+B^2=A+B
+(AB)A = BA
+$$
+
+Finally, substitute the given condition $BA = A$:
+
+$$
+A^2 = BA = A \implies \boxed{A^2 = A}
+$$
+
+Thus, matrix $A$ is idempotent.
+
+---
+
+### Step 2: Prove Idempotency of $B$ ($B^2 = B$)
+
+Similarly, $B^2 = B \cdot B$. Since we are given that $B = AB$, substitute $(AB)$ for the second $B$:
+
+$$
+B^2 = B(AB)
+$$
+
+By associativity:
+
+$$
+B(AB) = (BA)B
+$$
+
+Substitute the given relation $BA = A$:
+
+$$
+(BA)B = AB
+$$
+
+Now substitute the given relation $AB = B$:
+
+$$
+B^2 = AB = B \implies \boxed{B^2 = B}
+$$
+
+Thus, matrix $B$ is also idempotent.
+
+---
+
+### Step 3: Conclude the Proof
+
+Adding the two established identities:
+
+$$
+A^2 + B^2 = A + B
 $$
 
 $$
-\boxed{A^2+B^2=A+B}
+\boxed{A^2 + B^2 = A + B}
 $$

@@ -1,10 +1,33 @@
 ---
 title: "Exercise 4.1 — Question 3 (ii)"
-description: "Show A(B+C)=AB+AC."
+description: "Verify distributivity of matrix multiplication: A(B + C) = AB + AC."
 ---
 
-## (ii)
+## Part (ii): Distributivity $A(B + C) = AB + AC$
+
+:::sim{type="matrix-multiplication-lab" preset="q3-ii"}
+:::
+
+### Step-by-Step Verification
+
+Given $A = \begin{bmatrix}-i&2i\\1&-i\end{bmatrix}$, $B = \begin{bmatrix}-i&1\\2i&1\end{bmatrix}$, $C = \begin{bmatrix}2i&2i\\-i&i\end{bmatrix}$:
+
+1. **LHS $A(B + C)$**:
+   $$
+   B + C = \begin{bmatrix}-i+2i & 1+2i \\ 2i-i & 1+i\end{bmatrix} = \begin{bmatrix}i & 1+2i \\ i & 1+i\end{bmatrix}
+   $$
+   $$
+   A(B + C) = \begin{bmatrix}-i&2i\\1&-i\end{bmatrix} \begin{bmatrix}i&1+2i\\i&1+i\end{bmatrix} = \begin{bmatrix}-1&i\\1+i&2+i\end{bmatrix}
+   $$
+
+2. **RHS $AB + AC$**:
+   $$
+   AB = \begin{bmatrix}-5&i\\2-i&1-i\end{bmatrix}, \quad AC = \begin{bmatrix}4-i&1+3i\\1-i&1+3i\end{bmatrix}
+   $$
+   $$
+   AB + AC = \begin{bmatrix}-5+(4-i) & i+(1+3i) \\ (2-i)+(1-i) & (1-i)+(1+3i)\end{bmatrix} = \begin{bmatrix}-1&i\\1+i&2+i\end{bmatrix}
+   $$
 
 $$
-\boxed{A(B+C)=AB+AC}
+\boxed{A(B + C) = AB + AC}
 $$

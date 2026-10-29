@@ -1,10 +1,29 @@
 ---
 title: "Exercise 4.1 — Question 1 (ii)"
-description: "Show AI3=A."
+description: "Show that A I3 = A for any 3x3 matrix."
 ---
 
-## (ii)
+## Part (ii): Proof that $A I_3 = A$
+
+:::sim{type="matrix-multiplication-lab" preset="q1-ii"}
+:::
+
+### Step-by-Step Proof
+
+Multiplying $A$ by the $3 \times 3$ identity matrix $I_3$ on the right:
 
 $$
-\boxed{AI_3=A}
+A I_3 = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix} \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+Evaluating entry $(i, j)$ via the column sum:
+
+$$
+(A I_3)_{ij} = \sum_{k=1}^3 a_{ik} \delta_{kj} = a_{i1} \delta_{1j} + a_{i2} \delta_{2j} + a_{i3} \delta_{3j} = a_{ij}
+$$
+
+Because all corresponding entries are identical:
+
+$$
+\boxed{A I_3 = A}
 $$

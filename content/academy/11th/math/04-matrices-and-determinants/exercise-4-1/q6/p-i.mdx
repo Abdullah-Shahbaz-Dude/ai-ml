@@ -1,10 +1,41 @@
 ---
 title: "Exercise 4.1 — Question 6 (i)"
-description: "Final answer."
+description: "Solve for matrix X in the equation A^2 - 5A + 4I - X = O."
 ---
 
-## (i)
+## Solving for Matrix $X$
+
+:::sim{type="matrix-polynomial-algebra" preset="q6"}
+:::
+
+### Step-by-Step Calculation
+
+From $A^2 - 5A + 4I - X = O$, we have:
 
 $$
-\boxed{X=\begin{bmatrix}-1&-1&-3\\-1&-3&-10\\-5&4&2\end{bmatrix}}
+X = A^2 - 5A + 4I
+$$
+
+1. **Matrix Square $A^2$**:
+   $$
+   A^2 = \begin{bmatrix}2&0&1\\2&1&3\\1&-1&0\end{bmatrix}^2 = \begin{bmatrix}5&-1&2\\9&-2&5\\0&-1&-2\end{bmatrix}
+   $$
+
+2. **Scalar Multiple $-5A$**:
+   $$
+   -5A = \begin{bmatrix}-10&0&-5\\-10&-5&-15\\-5&5&0\end{bmatrix}
+   $$
+
+3. **Identity Multiple $4I$**:
+   $$
+   4I = \begin{bmatrix}4&0&0\\0&4&0\\0&0&4\end{bmatrix}
+   $$
+
+4. **Sum**:
+   $$
+   X = \begin{bmatrix}5-10+4 & -1+0+0 & 2-5+0\\ 9-10+0 & -2-5+4 & 5-15+0\\ 0-5+0 & -1+5+0 & -2+0+4\end{bmatrix}
+   $$
+
+$$
+\boxed{X = \begin{bmatrix} -1 & -1 & -3 \\ -1 & -3 & -10 \\ -5 & 4 & 2 \end{bmatrix}}
 $$

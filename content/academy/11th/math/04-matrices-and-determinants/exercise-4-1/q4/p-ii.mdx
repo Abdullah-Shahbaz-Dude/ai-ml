@@ -1,10 +1,23 @@
 ---
 title: "Exercise 4.1 — Question 4 (ii)"
-description: "Reason for (A-B)^2 expansion difference."
+description: "Why (A - B)^2 != A^2 - 2AB + B^2 in general for matrices."
 ---
 
-## (ii)
+## Part (ii): Failure of Binomial Difference Expansion
+
+:::sim{type="matrix-commutator-geometry" preset="q4-ii"}
+:::
+
+### Detailed Proof
+
+Distributing the square of difference:
 
 $$
-(A-B)^2=A^2-AB-BA+B^2\ne A^2-2AB+B^2\ \text{in general.}
+(A - B)^2 = (A - B)(A - B) = A(A - B) - B(A - B) = A^2 - AB - BA + B^2
+$$
+
+Notice that the middle terms are $-AB - BA$. They would simplify to $-2AB$ if and only if $BA = AB$. Because matrix multiplication does not commute ($BA \ne AB$), the identity fails in general.
+
+$$
+\boxed{(A - B)^2 \ne A^2 - 2AB + B^2 \quad \text{(in general)}}
 $$

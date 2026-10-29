@@ -1,10 +1,23 @@
 ---
 title: "Exercise 4.1 — Question 4 (i)"
-description: "Reason for (A+B)^2 expansion difference."
+description: "Why (A + B)^2 != A^2 + 2AB + B^2 in general for matrices."
 ---
 
-## (i)
+## Part (i): Failure of Binomial Square Expansion
+
+:::sim{type="matrix-commutator-geometry" preset="q4-i"}
+:::
+
+### Detailed Proof
+
+Expanding $(A + B)^2$ strictly by the distributive property of matrix multiplication:
 
 $$
-(A+B)^2=A^2+AB+BA+B^2\ne A^2+2AB+B^2\ \text{in general.}
+(A + B)^2 = (A + B)(A + B) = A(A + B) + B(A + B) = A^2 + AB + BA + B^2
+$$
+
+In scalar arithmetic, $ba = ab$, allowing $ab + ba$ to combine into $2ab$. For matrices, however, $BA \ne AB$ in general. Therefore, the cross-terms $AB$ and $BA$ cannot be grouped into $2AB$.
+
+$$
+\boxed{(A + B)^2 \ne A^2 + 2AB + B^2 \quad \text{(in general)}}
 $$

@@ -1,68 +1,89 @@
 ---
 title: "Exercise 4.1 — Question 4 (Solution)"
-description: "Why expansions differ for matrices."
+description: "Why scalar algebraic formulas fail for matrices: non-commutativity AB != BA and the commutator [A, B]."
 ---
 
-## Solution
+## Interactive Matrix Commutator & Geometric Transformation Engine
 
-In ordinary algebra, we often expand using commutativity (i.e. $ab=ba$). For matrices, **in general**:
-
-$$
-AB\ne BA
-$$
-
-So expansions that rely on combining $AB$ and $BA$ are not valid.
+:::sim{type="matrix-commutator-geometry" preset="q4-i"}
+:::
 
 ---
 
-### (i) Why in general $(A+B)^2\ne A^2+2AB+B^2$
+## Fundamental Principle: Non-Commutativity of Matrices
 
-Expand:
-
-$$
-(A+B)^2=(A+B)(A+B)=A^2+AB+BA+B^2
-$$
-
-For it to equal $A^2+2AB+B^2$, we would need $AB+BA=2AB$, i.e. $BA=AB$, which is not true in general.
-
-Hence:
+In scalar arithmetic, multiplication is commutative ($a \cdot b = b \cdot a$). However, in linear algebra, matrix multiplication is **generally non-commutative**:
 
 $$
-\boxed{(A+B)^2\ne A^2+2AB+B^2\ \text{(in general)}}
+AB \ne BA \iff [A, B] = AB - BA \ne O
+$$
+
+Because the order of multiplication cannot be rearranged freely, the standard algebraic binomial identities do not apply to matrices unless $A$ and $B$ commute.
+
+---
+
+### Part (i): Why $(A + B)^2 \ne A^2 + 2AB + B^2$ in general
+
+Using the distributive law of matrices:
+
+$$
+(A + B)^2 = (A + B)(A + B) = A(A + B) + B(A + B) = A^2 + AB + BA + B^2
+$$
+
+For this to equal $A^2 + 2AB + B^2$, we would require:
+
+$$
+A^2 + AB + BA + B^2 = A^2 + 2AB + B^2 \iff BA = AB
+$$
+
+Since $BA \ne AB$ in general:
+
+$$
+\boxed{(A + B)^2 \ne A^2 + 2AB + B^2 \quad \text{(in general)}}
+$$
+
+*(Equality holds if and only if $A$ and $B$ commute, i.e., $AB = BA$)*.
+
+---
+
+### Part (ii): Why $(A - B)^2 \ne A^2 - 2AB + B^2$ in general
+
+Expanding $(A - B)^2$:
+
+$$
+(A - B)^2 = (A - B)(A - B) = A(A - B) - B(A - B) = A^2 - AB - BA + B^2
+$$
+
+For this to simplify to $A^2 - 2AB + B^2$, we would need:
+
+$$
+-AB - BA = -2AB \iff -BA = -AB \iff BA = AB
+$$
+
+Since $BA \ne AB$ in general:
+
+$$
+\boxed{(A - B)^2 \ne A^2 - 2AB + B^2 \quad \text{(in general)}}
 $$
 
 ---
 
-### (ii) Why in general $(A-B)^2\ne A^2-2AB+B^2$
+### Part (iii): Why $(A + B)(A - B) \ne A^2 - B^2$ in general
 
-Expand:
-
-$$
-(A-B)^2=(A-B)(A-B)=A^2-AB-BA+B^2
-$$
-
-For it to equal $A^2-2AB+B^2$, we would need $-AB-BA=-2AB$, i.e. $BA=AB$, which is not true in general.
-
-So:
+Expanding the product of sum and difference:
 
 $$
-\boxed{(A-B)^2\ne A^2-2AB+B^2\ \text{(in general)}}
+(A + B)(A - B) = A(A - B) + B(A - B) = A^2 - AB + BA - B^2
 $$
 
----
-
-### (iii) Why in general $(A+B)(A-B)\ne A^2-B^2$
-
-Expand:
+For this expression to reduce to $A^2 - B^2$, the cross-terms must cancel:
 
 $$
-(A+B)(A-B)=A^2-AB+BA-B^2
+-AB + BA = O \iff BA = AB
 $$
 
-For it to equal $A^2-B^2$, we would need $-AB+BA=0$, i.e. $BA=AB$, which is not true in general.
-
-Thus:
+Since $AB$ and $BA$ are unequal in general:
 
 $$
-\boxed{(A+B)(A-B)\ne A^2-B^2\ \text{(in general)}}
+\boxed{(A + B)(A - B) \ne A^2 - B^2 \quad \text{(in general)}}
 $$

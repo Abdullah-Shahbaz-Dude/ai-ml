@@ -1,126 +1,85 @@
 ---
 title: "Exercise 4.1 — Question 2 (Solution)"
-description: "Matrix subtraction and grouped operations."
+description: "Matrix subtraction and non-associativity of matrix subtraction: (A-B)-C vs A-(B-C)."
 ---
 
-## Solution
+## Interactive Matrix Subtraction & Grouping Visualizer
 
-Given:
-
-$$
-A=\begin{bmatrix}0&-1&2\\3&2&1\\-1&0&4\end{bmatrix},\quad
-B=\begin{bmatrix}2&1&-1\\1&2&4\\-1&2&1\end{bmatrix},\quad
-C=\begin{bmatrix}1&0&-2\\-1&5&0\\3&4&-1\end{bmatrix}
-$$
+:::sim{type="matrix-arithmetic-grid" preset="q2-i"}
+:::
 
 ---
 
-### (i) $A-B$
-
-Subtract corresponding entries:
+## Given Matrices
 
 $$
-A-B=
-\begin{bmatrix}
-0-2&-1-1&2-(-1)\\
-3-1&2-2&1-4\\
--1-(-1)&0-2&4-1
-\end{bmatrix}
-=
-\begin{bmatrix}
--2&-2&3\\
-2&0&-3\\
-0&-2&3
-\end{bmatrix}
+A = \begin{bmatrix} 0 & -1 & 2 \\ 3 & 2 & 1 \\ -1 & 0 & 4 \end{bmatrix}, \quad
+B = \begin{bmatrix} 2 & 1 & -1 \\ 1 & 2 & 4 \\ -1 & 2 & 1 \end{bmatrix}, \quad
+C = \begin{bmatrix} 1 & 0 & -2 \\ -1 & 5 & 0 \\ 3 & 4 & -1 \end{bmatrix}
 $$
 
 ---
 
-### (ii) $B-C$
+### Part (i): Compute $A - B$
+
+Subtract each corresponding element of $B$ from $A$:
 
 $$
-B-C=
-\begin{bmatrix}
-2-1&1-0&-1-(-2)\\
-1-(-1)&2-5&4-0\\
--1-3&2-4&1-(-1)
-\end{bmatrix}
-=
-\begin{bmatrix}
-1&1&1\\
-2&-3&4\\
--4&-2&2
-\end{bmatrix}
+A - B = \begin{bmatrix} 0 - 2 & -1 - 1 & 2 - (-1) \\ 3 - 1 & 2 - 2 & 1 - 4 \\ -1 - (-1) & 0 - 2 & 4 - 1 \end{bmatrix}
+$$
+
+$$
+\boxed{A - B = \begin{bmatrix} -2 & -2 & 3 \\ 2 & 0 & -3 \\ 0 & -2 & 3 \end{bmatrix}}
 $$
 
 ---
 
-### (iii) $(A-B)-C$
+### Part (ii): Compute $B - C$
 
-Using part (i):
+Subtract each corresponding element of $C$ from $B$:
 
 $$
-(A-B)-C=
-\begin{bmatrix}
--2&-2&3\\
-2&0&-3\\
-0&-2&3
-\end{bmatrix}
--
-\begin{bmatrix}
-1&0&-2\\
--1&5&0\\
-3&4&-1
-\end{bmatrix}
-=
-\begin{bmatrix}
--3&-2&5\\
-3&-5&-3\\
--3&-6&4
-\end{bmatrix}
+B - C = \begin{bmatrix} 2 - 1 & 1 - 0 & -1 - (-2) \\ 1 - (-1) & 2 - 5 & 4 - 0 \\ -1 - 3 & 2 - 4 & 1 - (-1) \end{bmatrix}
+$$
+
+$$
+\boxed{B - C = \begin{bmatrix} 1 & 1 & 1 \\ 2 & -3 & 4 \\ -4 & -2 & 2 \end{bmatrix}}
 $$
 
 ---
 
-### (iv) $A-(B-C)$
+### Part (iii): Compute $(A - B) - C$
 
-Using part (ii):
+Using the result from Part (i):
 
 $$
-A-(B-C)=
-\begin{bmatrix}
-0&-1&2\\
-3&2&1\\
--1&0&4
-\end{bmatrix}
--
-\begin{bmatrix}
-1&1&1\\
-2&-3&4\\
--4&-2&2
-\end{bmatrix}
-=
-\begin{bmatrix}
--1&-2&1\\
-1&5&-3\\
-3&2&2
-\end{bmatrix}
+(A - B) - C = \begin{bmatrix} -2 & -2 & 3 \\ 2 & 0 & -3 \\ 0 & -2 & 3 \end{bmatrix} - \begin{bmatrix} 1 & 0 & -2 \\ -1 & 5 & 0 \\ 3 & 4 & -1 \end{bmatrix}
+$$
+
+$$
+= \begin{bmatrix} -2 - 1 & -2 - 0 & 3 - (-2) \\ 2 - (-1) & 0 - 5 & -3 - 0 \\ 0 - 3 & -2 - 4 & 3 - (-1) \end{bmatrix}
+$$
+
+$$
+\boxed{(A - B) - C = \begin{bmatrix} -3 & -2 & 5 \\ 3 & -5 & -3 \\ -3 & -6 & 4 \end{bmatrix}}
 $$
 
 ---
 
+### Part (iv): Compute $A - (B - C)$
+
+Using the result from Part (ii):
+
 $$
-\boxed{A-B=\begin{bmatrix}-2&-2&3\\2&0&-3\\0&-2&3\end{bmatrix}}
+A - (B - C) = \begin{bmatrix} 0 & -1 & 2 \\ 3 & 2 & 1 \\ -1 & 0 & 4 \end{bmatrix} - \begin{bmatrix} 1 & 1 & 1 \\ 2 & -3 & 4 \\ -4 & -2 & 2 \end{bmatrix}
 $$
 
 $$
-\boxed{B-C=\begin{bmatrix}1&1&1\\2&-3&4\\-4&-2&2\end{bmatrix}}
+= \begin{bmatrix} 0 - 1 & -1 - 1 & 2 - 1 \\ 3 - 2 & 2 - (-3) & 1 - 4 \\ -1 - (-4) & 0 - (-2) & 4 - 2 \end{bmatrix}
 $$
 
 $$
-\boxed{(A-B)-C=\begin{bmatrix}-3&-2&5\\3&-5&-3\\-3&-6&4\end{bmatrix}}
+\boxed{A - (B - C) = \begin{bmatrix} -1 & -2 & 1 \\ 1 & 5 & -3 \\ 3 & 2 & 2 \end{bmatrix}}
 $$
 
-$$
-\boxed{A-(B-C)=\begin{bmatrix}-1&-2&1\\1&5&-3\\3&2&2\end{bmatrix}}
-$$
+> **Key Observation**: $(A - B) - C \ne A - (B - C)$. Subtraction of matrices is **not associative**.

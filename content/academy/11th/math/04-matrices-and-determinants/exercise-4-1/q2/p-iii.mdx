@@ -1,10 +1,25 @@
 ---
 title: "Exercise 4.1 — Question 2 (iii)"
-description: "Compute (A-B)-C."
+description: "Compute grouped matrix subtraction (A - B) - C."
 ---
 
-## (iii)
+## Part (iii): Compute $(A - B) - C$
+
+:::sim{type="matrix-arithmetic-grid" preset="q2-iii"}
+:::
+
+### Step-by-Step Subtraction
+
+From Part (i), $A - B = \begin{bmatrix}-2&-2&3\\2&0&-3\\0&-2&3\end{bmatrix}$. Now subtract $C$:
 
 $$
-\boxed{(A-B)-C=\begin{bmatrix}-3&-2&5\\3&-5&-3\\-3&-6&4\end{bmatrix}}
+(A - B) - C = \begin{bmatrix} -2 & -2 & 3 \\ 2 & 0 & -3 \\ 0 & -2 & 3 \end{bmatrix} - \begin{bmatrix} 1 & 0 & -2 \\ -1 & 5 & 0 \\ 3 & 4 & -1 \end{bmatrix}
+$$
+
+$$
+= \begin{bmatrix} -2-1 & -2-0 & 3-(-2) \\ 2-(-1) & 0-5 & -3-0 \\ 0-3 & -2-4 & 3-(-1) \end{bmatrix}
+$$
+
+$$
+\boxed{(A - B) - C = \begin{bmatrix} -3 & -2 & 5 \\ 3 & -5 & -3 \\ -3 & -6 & 4 \end{bmatrix}}
 $$

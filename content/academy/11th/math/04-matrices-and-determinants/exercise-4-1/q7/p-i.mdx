@@ -1,10 +1,29 @@
 ---
 title: "Exercise 4.1 — Question 7 (i)"
-description: "Final result."
+description: "Prove A^2 + B^2 = A + B given AB = B and BA = A."
 ---
 
-## (i)
+## Algebraic Proof of $A^2 + B^2 = A + B$
 
-$$
-\boxed{A^2+B^2=A+B}
-$$
+:::sim{type="matrix-polynomial-algebra" preset="q7"}
+:::
+
+### Proof Steps
+
+Given square matrices $A$ and $B$ satisfying $AB = B$ and $BA = A$:
+
+1. **Idempotency of $A$**:
+   $$
+   A^2 = A \cdot A = A(BA) = (AB)A = BA = A \implies A^2 = A
+   $$
+
+2. **Idempotency of $B$**:
+   $$
+   B^2 = B \cdot B = B(AB) = (BA)B = AB = B \implies B^2 = B
+   $$
+
+3. **Summation**:
+   Adding both equations directly:
+   $$
+   \boxed{A^2 + B^2 = A + B}
+   $$

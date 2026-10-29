@@ -1,10 +1,29 @@
 ---
 title: "Exercise 4.1 — Question 4 (iii)"
-description: "Reason for (A+B)(A-B) expansion difference."
+description: "Why (A + B)(A - B) != A^2 - B^2 in general for matrices."
 ---
 
-## (iii)
+## Part (iii): Failure of Difference of Squares Identity
+
+:::sim{type="matrix-commutator-geometry" preset="q4-iii"}
+:::
+
+### Detailed Proof
+
+Expanding the product $(A + B)(A - B)$:
 
 $$
-(A+B)(A-B)=A^2-AB+BA-B^2\ne A^2-B^2\ \text{in general.}
+(A + B)(A - B) = A(A - B) + B(A - B) = A^2 - AB + BA - B^2
+$$
+
+In order for the cross-terms to cancel (leaving $A^2 - B^2$), we would need:
+
+$$
+-AB + BA = O \iff BA = AB
+$$
+
+Since $BA \ne AB$ in general, $-AB + BA \ne O$. Thus the difference of squares identity does not hold for matrices in general.
+
+$$
+\boxed{(A + B)(A - B) \ne A^2 - B^2 \quad \text{(in general)}}
 $$
