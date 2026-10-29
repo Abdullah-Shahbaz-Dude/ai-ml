@@ -76,8 +76,10 @@ function renderNavLabel(label: string): ReactNode {
   const raw = String(label ?? "").trim();
   if (!raw) return raw;
 
+  // If text contains double-escaped LaTeX (\\dfrac, \\sqrt), collapse to single backslash
+  let content = raw.replace(/\\\\([a-zA-Z]+)/g, "\\$1");
+
   // If text contains raw LaTeX math without $, wrap it in $
-  let content = raw;
   if (!content.includes("$") && /\\[a-zA-Z]/.test(content)) {
     content = `$${content}$`;
   }

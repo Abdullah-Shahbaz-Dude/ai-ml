@@ -1,56 +1,50 @@
 ---
-title: "Exercise 3.2 — Question 6 (Solution)"
-description: "Braking distance inequality (safe speed range)."
+title: "Exercise 3.2 — Question 6 Solution"
+description: "Safe speed range for braking distance d(s) = 0.02s^2 + 0.1s <= 50 metres."
 ---
 
-## Solution
+# Question 6: Vehicle Braking Distance Modeling
 
-Given:
+:::sim{type="braking-distance"}
+:::
 
-$$
-d(s)=0.02s^2+0.1s
-$$
+---
 
-Safe braking means:
+## Step-by-Step Solution
 
-$$
-0.02s^2+0.1s\le 50
-$$
+**Step 1: Set up the quadratic inequality**
 
-Multiply by 100:
+The braking distance must not exceed $50\text{ m}$:
+$$0.02s^2 + 0.1s \le 50$$
 
-$$
-2s^2+10s\le 5000
-$$
+Multiply the inequality by $100$:
+$$2s^2 + 10s \le 5000$$
 
-Divide by 2:
+Divide by $2$:
+$$s^2 + 5s - 2500 \le 0$$
 
-$$
-s^2+5s-2500\le 0
-$$
+**Step 2: Find boundary critical roots**
 
-Solve $s^2+5s-2500=0$:
+Solve $s^2 + 5s - 2500 = 0$ using the quadratic formula:
+$$s = \frac{-5 \pm \sqrt{5^2 - 4(1)(-2500)}}{2(1)}$$
 
-$$
-\begin{aligned}
- s&=\frac{-5\pm\sqrt{25+10000}}{2}\\
- &=\frac{-5\pm\sqrt{10025}}{2}\\
- &=\frac{-5\pm 5\sqrt{401}}{2}
-\end{aligned}
-$$
+$$s = \frac{-5 \pm \sqrt{25 + 10000}}{2} = \frac{-5 \pm \sqrt{10025}}{2}$$
 
-Only the positive root is physically meaningful:
+Since $\sqrt{10025} \approx 100.125$:
+$$s_1 = \frac{-5 + 100.125}{2} \approx 47.56\text{ km/h}$$
+$$s_2 = \frac{-5 - 100.125}{2} \approx -52.56\text{ km/h}$$
 
-$$
- s=\frac{5(\sqrt{401}-1)}{2}\approx 47.56
-$$
+**Step 3: Determine safe speed interval**
 
-Since the parabola opens upward, the inequality $\le 0$ holds between the roots. With $s\ge 0$:
+For an upward-opening parabola $s^2 + 5s - 2500 \le 0$, the inequality holds between the roots:
+$$-52.56 \le s \le 47.56$$
 
-$$
-\boxed{0\le s\le \frac{5(\sqrt{401}-1)}{2}}\ \text{km/h}
-$$
+Since vehicle speed is physically non-negative ($s \ge 0$):
+$$0 \le s \le \frac{-5 + \sqrt{10025}}{2} \approx 47.56\text{ km/h}$$
 
-$$
-\boxed{0\le s\lesssim 47.56\ \text{km/h}}
-$$
+**Step 4: Check boundary**
+
+- At $s = 47.56\text{ km/h}$:
+  $$d(47.56) = 0.02(47.56)^2 + 0.1(47.56) \approx 45.24 + 4.76 = 50.0\text{ m} \quad \checkmark$$
+
+$$\boxed{\text{Safe Speed Range: } 0 \le s \le 47.56\text{ km/h} \quad \left[0, \; \frac{-5+\sqrt{10025}}{2}\right]}$$

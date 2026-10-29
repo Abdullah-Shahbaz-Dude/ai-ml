@@ -1,14 +1,86 @@
 ---
 title: "Exercise 3.1 — Question 3 (iii)"
-description: "Inverse of 2x^2-8x+11 with x>=2."
+description: "Find the inverse function f⁻¹(x) with domain and range for f(x) = 2x² - 8x + 11, x ≥ 2."
 ---
 
-## (iii)
+# Question 3 (iii)
+
+Find the inverse function $f^{-1}(x)$, state the domain and range of $f^{-1}$, and justify the selection of the radical sign:
+$$
+f(x) = 2x^2 - 8x + 11, \quad x \ge 2
+$$
+
+:::sim{type="quadratic-inverse" preset="q3-iii"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Complete the Square & Determine the Range of $f(x)$
+Factor out $2$ from the $x$-terms and complete the square:
+$$
+\begin{aligned}
+f(x) &= 2(x^2 - 4x) + 11 \\
+&= 2(x^2 - 4x + 4) + 11 - 8 \\
+&= 2(x - 2)^2 + 3
+\end{aligned}
+$$
+For $x \ge 2$, $(x - 2) \ge 0 \implies 2(x - 2)^2 \ge 0$. The minimum value is $f(2) = 3$. Hence:
+$$
+\text{Ran}(f) = [3, \infty)
+$$
+
+#### Step 2: Solve for $x$ in Terms of $y$
+Set $y = 2(x - 2)^2 + 3$:
+$$
+\begin{aligned}
+y - 3 &= 2(x - 2)^2 \\
+(x - 2)^2 &= \frac{y - 3}{2} \\
+x - 2 &= \pm\sqrt{\frac{y - 3}{2}} \\
+x &= 2 \pm\sqrt{\frac{y - 3}{2}}
+\end{aligned}
+$$
+
+#### Step 3: Justify the Selection of the Radical Sign ($\pm$)
+Because $x \ge 2$, the deviation from $2$ must be non-negative ($x - 2 \ge 0$).
+- The minus branch $2 - \sqrt{\frac{y-3}{2}}$ would yield values $\le 2$, which lies outside the domain restriction for $x > 2$.
+- Thus, we **must choose the positive branch**:
+$$
+x = 2 + \sqrt{\frac{y - 3}{2}}
+$$
+
+#### Step 4: Swap Variables and State Domains
+Interchanging variables $x$ and $y$:
+$$
+f^{-1}(x) = 2 + \sqrt{\frac{x - 3}{2}}
+$$
+Stating the swapped intervals:
+$$
+\begin{aligned}
+\text{Dom}(f^{-1}) &= \text{Ran}(f) = [3, \infty) \\
+\text{Ran}(f^{-1}) &= \text{Dom}(f) = [2, \infty)
+\end{aligned}
+$$
+
+---
+
+### Verification Table
+
+| $x$ on $f$ | $y = 2(x-2)^2 + 3$ | Point on $f$ | Point on $f^{-1}$ $(y, x)$ | Evaluation $f^{-1}(y) = 2 + \sqrt{\frac{y-3}{2}}$ |
+| :--- | :--- | :--- | :--- | :--- |
+| **$2$** | **$2(0)^2 + 3 = 3$** | **$(2, 3)$** | **$(3, 2)$** | **$2 + \sqrt{0} = 2 \quad \checkmark$** |
+| $3$ | $2(1)^2 + 3 = 5$ | $(3, 5)$ | $(5, 3)$ | $2 + \sqrt{\frac{5-3}{2}} = 2 + \sqrt{1} = 3 \quad \checkmark$ |
+| $4$ | $2(2)^2 + 3 = 11$ | $(4, 11)$ | $(11, 4)$ | $2 + \sqrt{\frac{11-3}{2}} = 2 + \sqrt{4} = 4 \quad \checkmark$ |
+
+---
+
+### Final Answer
 
 $$
-\boxed{f^{-1}(x)=2+\sqrt{\frac{x-3}{2}}}
+\boxed{f^{-1}(x) = 2 + \sqrt{\frac{x - 3}{2}}}
 $$
 
 $$
-\boxed{\text{Dom}(f^{-1})=[3,\infty),\;\text{Ran}(f^{-1})=[2,\infty)}
+\boxed{\text{Dom}(f^{-1}) = [3, \infty), \quad \text{Ran}(f^{-1}) = [2, \infty)}
 $$

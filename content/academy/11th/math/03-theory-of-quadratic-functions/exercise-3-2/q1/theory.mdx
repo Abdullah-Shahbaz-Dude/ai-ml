@@ -1,15 +1,71 @@
 ---
 title: "Exercise 3.2 — Question 1 (Theory)"
-description: "Clearing denominators, squaring radicals, and extraneous roots."
+description: "Theoretical framework for equations reducible to quadratic form: rational clearance, reciprocal substitution, and radical equations with extraneous roots."
 ---
 
-## Key ideas
+# Theoretical Framework: Equations Reducible to Quadratic Form
 
-- For rational equations, multiply by the LCM to clear denominators, but keep domain restrictions.
-- For radical equations, isolate a radical then square; after solving, **substitute back** to remove extraneous roots.
+An algebraic equation that is not originally written as $ax^2 + bx + c = 0$ is classified as **reducible to quadratic form** if an algebraic transformation or variable substitution maps it directly into a standard second-degree polynomial equation.
 
-Useful facts:
+---
 
-$$
-\text{If }\sqrt{A}=B\text{ then }A=B^2\text{ and we must have }B\ge 0.
-$$
+## 1. Type I: Rational Equations & Domain Restrictions
+
+A rational equation consists of ratios of polynomials:
+$$\frac{P_1(x)}{Q_1(x)} + \frac{P_2(x)}{Q_2(x)} = \frac{P_3(x)}{Q_3(x)}$$
+
+### Fundamental Domain Rule:
+Division by zero is strictly undefined in $\mathbb{R}$. The domain $\mathcal{D}$ of the equation is restricted by:
+$$\mathcal{D} = \{x \in \mathbb{R} \mid Q_1(x) \ne 0, \; Q_2(x) \ne 0, \; Q_3(x) \ne 0\}$$
+
+### Clearing Denominators:
+Let $L(x) = \text{LCD}(Q_1(x), Q_2(x), Q_3(x))$. Multiplying across by $L(x)$ yields:
+$$L(x) \cdot \left(\frac{P_1(x)}{Q_1(x)} + \frac{P_2(x)}{Q_2(x)}\right) = L(x) \cdot \frac{P_3(x)}{Q_3(x)}$$
+
+Any candidate root $x_0$ that makes $L(x_0) = 0$ is an **extraneous root** and must be discarded.
+
+---
+
+## 2. Type II: Reciprocal Symmetric Equations
+
+Equations of the form:
+$$A \left(\frac{f(x)}{g(x)}\right) + B \left(\frac{g(x)}{f(x)}\right) = C$$
+
+feature terms that are exact multiplicative inverses:
+$$\frac{g(x)}{f(x)} = \left(\frac{f(x)}{g(x)}\right)^{-1}$$
+
+### Canonical Substitution:
+Let:
+$$y = \frac{f(x)}{g(x)} \implies \frac{1}{y} = \frac{g(x)}{f(x)}$$
+
+The equation transforms into:
+$$A y + \frac{B}{y} = C \iff A y^2 - C y + B = 0$$
+
+Solving for $y_1, y_2$ and back-substituting:
+$$\frac{f(x)}{g(x)} = y_1 \quad \text{and} \quad \frac{f(x)}{g(x)} = y_2$$
+
+---
+
+## 3. Type III: Radical Equations & The Squaring Phenomenon
+
+Consider an equation containing a radical term:
+$$\sqrt{P(x)} = Q(x)$$
+
+### The Non-Negativity Requirement:
+By definition of the principal square root function in real analysis:
+$$\forall A \ge 0, \quad \sqrt{A} \ge 0$$
+
+Hence, a real solution exists **if and only if**:
+$$P(x) \ge 0 \quad \text{and} \quad Q(x) \ge 0$$
+
+### Why Extraneous Roots Arise:
+Squaring both sides is an implication ($\implies$), **not an equivalence ($\iff$)**:
+$$A = B \implies A^2 = B^2$$
+
+However, the reverse is:
+$$A^2 = B^2 \iff A = B \quad \text{or} \quad A = -B$$
+
+Thus, whenever the original un-squared quantities had opposite signs ($A = -B$), squaring forces them to appear equal ($A^2 = B^2$), generating a spurious or **extraneous root**.
+
+> **Golden Rule of Radical Equations**:
+> Always verify every candidate root in the **original un-squared equation** before stating the final solution set.

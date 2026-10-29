@@ -1,14 +1,73 @@
 ---
 title: "Exercise 3.1 — Question 2 (iv)"
-description: "Vertex, domain and range for x^2-4x+4."
+description: "Locate the vertex point, sketch the curve, and determine domain and range for f(x) = x² - 4x + 4."
 ---
 
-## (iv)
+# Question 2 (iv)
+
+Locate the vertex point, state whether it is a maximum or minimum, sketch the curve, and determine the domain and range of the function:
+$$
+f(x) = x^2 - 4x + 4
+$$
+
+:::sim{type="quadratic-vertex" preset="q2-iv"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Identify Parameters and Vertex
+For $f(x) = ax^2 + bx + c$:
+$$
+a = 1, \quad b = -4, \quad c = 4
+$$
+Since $a = 1 > 0$, the parabola opens **upwards**, so the vertex is an absolute **minimum point**.
+
+Recognizing the perfect square trinomial:
+$$
+f(x) = (x - 2)^2
+$$
+The vertex is immediately identified at $(2, 0)$.
+
+#### Step 2: Intercepts & Tangency to Axis
+- **$y$-intercept**: $f(0) = (0 - 2)^2 = 4 \implies (0, 4)$.
+- **$x$-intercept**: $(x - 2)^2 = 0 \implies x = 2$ (a repeated real root). The parabola is **tangent to the $x$-axis** at the vertex $(2, 0)$ and never crosses below it.
+- **Axis of Symmetry**:
+  $$
+  x = 2
+  $$
+
+#### Step 3: Domain and Range
+- **Domain**: Defined everywhere on $\mathbb{R}$:
+  $$
+  \text{Domain} = \mathbb{R} = (-\infty, \infty)
+  $$
+- **Range**: Because $(x - 2)^2 \ge 0$ for all real numbers $x$:
+  $$
+  \text{Range} = [0, \infty)
+  $$
+
+---
+
+### Verification Table
+
+| $x$ | $f(x) = (x-2)^2$ | Coordinate $(x, y)$ | Characteristic |
+| :--- | :--- | :--- | :--- |
+| $0$ | $(0-2)^2 = 4$ | $(0, 4)$ | $y$-intercept |
+| $1$ | $(1-2)^2 = 1$ | $(1, 1)$ | Inflow to vertex |
+| **$2$** | **$(2-2)^2 = 0$** | **$(2, 0)$** | **Minimum Vertex (Tangency)** |
+| $3$ | $(3-2)^2 = 1$ | $(3, 1)$ | Symmetric partner to $x=1$ |
+| $4$ | $(4-2)^2 = 4$ | $(4, 4)$ | Symmetric partner to $x=0$ |
+
+---
+
+### Final Answer
 
 $$
-\boxed{\text{Minimum point }(2,0)}
+\boxed{\text{Minimum point: } (2, 0)}
 $$
 
 $$
-\boxed{\text{Domain }\mathbb{R},\;\text{Range }[0,\infty)}
+\boxed{\text{Domain: } \mathbb{R}, \quad \text{Range: } [0, \infty)}
 $$

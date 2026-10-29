@@ -1,10 +1,59 @@
 ---
 title: "Exercise 3.1 — Question 4 (i)"
-description: "Solve |x^2+1|=5."
+description: "Solve the absolute value equation |x² + 1| = 5."
 ---
 
-## (i)
+# Question 4 (i)
+
+Solve the equation involving absolute value:
+$$
+|x^2 + 1| = 5
+$$
+
+:::sim{type="absolute-quadratic" preset="q4-i"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Analyze the Argument of the Absolute Value
+Notice that for all real numbers $x \in \mathbb{R}$:
+$$
+x^2 \ge 0 \implies x^2 + 1 \ge 1 > 0
+$$
+Because the expression inside the absolute value bars is strictly positive for every real $x$, the absolute value bars have no effect:
+$$
+|x^2 + 1| = x^2 + 1
+$$
+
+#### Step 2: Solve the Simplified Algebraic Equation
+Equating the simplified expression to $5$:
+$$
+\begin{aligned}
+x^2 + 1 &= 5 \\
+x^2 &= 4 \\
+x &= \pm\sqrt{4} = \pm 2
+\end{aligned}
+$$
+
+#### Step 3: Graphical Interpretation
+The parabola $y = x^2 + 1$ lies entirely above the $x$-axis. It intersects the horizontal line $y = 5$ at two symmetric points: $(-2, 5)$ and $(2, 5)$.
+
+---
+
+### Verification Table
+
+| $x$ | LHS $= \lvert x^2 + 1 \rvert$ | RHS | Condition Satisfied? |
+| :--- | :--- | :--- | :--- |
+| **$-2$** | **$\lvert (-2)^2 + 1 \rvert = \lvert 4 + 1 \rvert = 5$** | **$5$** | **Yes (Root) $\checkmark$** |
+| $0$ | $\lvert 0^2 + 1 \rvert = 1$ | $5$ | No ($1 \ne 5$) |
+| **$2$** | **$\lvert 2^2 + 1 \rvert = \lvert 4 + 1 \rvert = 5$** | **$5$** | **Yes (Root) $\checkmark$** |
+
+---
+
+### Final Answer
 
 $$
-\boxed{x=\pm 2}
+\boxed{x = \pm 2}
 $$

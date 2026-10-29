@@ -1,10 +1,70 @@
 ---
 title: "Exercise 3.1 — Question 1 (iv)"
-description: "Complete square for -x^2-3x-5."
+description: "Find the maximum or minimum value of f(x) = -x² - 3x - 5 by completing the square."
 ---
 
-## (iv)
+# Question 1 (iv)
+
+Find whether the function has a maximum or minimum value by completing the square, find that value, and the value of $x$ at which it occurs:
+$$
+f(x) = -x^2 - 3x - 5
+$$
+
+:::sim{type="quadratic-vertex" preset="q1-iv"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Analyze the Leading Coefficient
+Comparing with $f(x) = ax^2 + bx + c$:
+$$
+a = -1, \quad b = -3, \quad c = -5
+$$
+Because $a = -1 < 0$, the parabola opens **downwards** ($\cap$). Therefore, the function achieves an absolute **maximum value** at its vertex.
+
+#### Step 2: Complete the Square
+Factor out $-1$ from the $x$-terms:
+$$
+f(x) = -(x^2 + 3x) - 5
+$$
+Complete the square inside the parenthesis by adding $\left(\frac{3}{2}\right)^2 = \frac{9}{4}$. Balancing outside by adding $\frac{9}{4}$:
+$$
+\begin{aligned}
+f(x) &= -\left(x^2 + 3x + \frac{9}{4}\right) - 5 + \frac{9}{4} \\
+&= -\left(x + \frac{3}{2}\right)^2 - \frac{20}{4} + \frac{9}{4} \\
+&= -\left(x + \frac{3}{2}\right)^2 - \frac{11}{4}
+\end{aligned}
+$$
+
+#### Step 3: Determine the Extremum Point
+Because $-\left(x + \frac{3}{2}\right)^2 \le 0$ for all real $x$, the maximum is achieved when the squared expression vanishes:
+$$
+x + \frac{3}{2} = 0 \implies x = -\frac{3}{2} = -1.5
+$$
+
+#### Step 4: Calculate the Maximum Value
+Substituting $x = -\frac{3}{2}$:
+$$
+f\left(-\frac{3}{2}\right) = -0 - \frac{11}{4} = -\frac{11}{4} = -2.75
+$$
+
+---
+
+### Verification Table
+
+| $x$ | Calculation $-\left(x+\frac{3}{2}\right)^2 - \frac{11}{4}$ | $f(x)$ | Note |
+| :--- | :--- | :--- | :--- |
+| $-3$ | $-\left(-\frac{3}{2}\right)^2 - \frac{11}{4} = -\frac{9}{4} - \frac{11}{4}$ | $-5$ | Symmetrical left point |
+| **$-1.5$** | **$-0 - \frac{11}{4} = -\frac{11}{4}$** | **$-2.75$** | **Absolute Maximum (Vertex)** |
+| $0$ | $-\left(\frac{3}{2}\right)^2 - \frac{11}{4} = -\frac{9}{4} - \frac{11}{4}$ | $-5$ | $y$-intercept |
+| $1$ | $-\left(\frac{5}{2}\right)^2 - \frac{11}{4} = -\frac{25}{4} - \frac{11}{4}$ | $-9$ | Descending right branch |
+
+---
+
+### Final Answer
 
 $$
-\boxed{\max f(x)=-\frac{11}{4}\text{ at }x=-\frac{3}{2}}
+\boxed{\text{Maximum value} = -\frac{11}{4} \quad \text{at} \quad x = -\frac{3}{2}}
 $$

@@ -20,6 +20,66 @@ function getSimMeta(simType?: string, preset?: string, mode?: string, customTitl
     };
   }
 
+  if (simType === "reducible-quadratic" || simType === "reducible-quadratic-sim" || simType === "quadratic-reducible") {
+    return {
+      title: "Equation Balance Scale & Solution Verifier",
+      subtitle: "Interactive LHS vs RHS balance scale, root intersections & extraneous root diagnostics",
+      badge: "Algebraic Lab",
+    };
+  }
+
+  if (simType === "word-problem" || simType === "quadratic-word-problem" || simType === "word-problem-sim") {
+    if (preset === "q2-sheep") {
+      return {
+        title: "Farmer's Sheep Budget & Volume Tradeoff",
+        subtitle: "Interactive paddock, purse balance & rate per sheep curve",
+        badge: "Economics Lab",
+      };
+    }
+    if (preset === "q3-eggs") {
+      return {
+        title: "Egg Merchant Stock & Rate per Dozen",
+        subtitle: "Crate stacks, discount tradeoff & revenue hyperbola",
+        badge: "Economics Lab",
+      };
+    }
+    if (preset === "q4-cyclist") {
+      return {
+        title: "Cyclist 48 km Split-Track Race Animation",
+        subtitle: "Dual-track race with live speedometer and finish line clocks",
+        badge: "Kinematics Lab",
+      };
+    }
+    if (preset === "q5-work") {
+      return {
+        title: "Work Rate & Shared Productivity Pipeline",
+        subtitle: "Individual daily progress bars vs combined 12-day completion",
+        badge: "Productivity Lab",
+      };
+    }
+    return {
+      title: "Real-World Quadratic Modeling Lab",
+      subtitle: "Dynamic visual modeling, physical balances & exact algebraic roots",
+      badge: "Applied Math Lab",
+    };
+  }
+
+  if (simType === "braking-distance" || simType === "braking-sim" || simType === "car-braking") {
+    return {
+      title: "Vehicle Kinematics & Braking Runway Simulation",
+      subtitle: "Interactive car deceleration track with 50m barrier and safe speed zone",
+      badge: "Kinematics Lab",
+    };
+  }
+
+  if (simType === "rocket-trajectory" || simType === "rocket-sim" || simType === "rocket-flight") {
+    return {
+      title: "Rocket Atmospheric Launch & 40m Flight Window",
+      subtitle: "Animated liftoff, apex summit & target altitude flight window",
+      badge: "Flight Lab",
+    };
+  }
+
   if (mode === "building-tree") {
     return {
       title: "Real-Life Model: Building vs. Growing Tree",

@@ -1,14 +1,81 @@
 ---
 title: "Exercise 3.1 — Question 3 (v)"
-description: "Inverse of 2(x-3)^2+1 with x>=3."
+description: "Find the inverse function f⁻¹(x) with domain and range for f(x) = 2(x - 3)² + 1, x ≥ 3."
 ---
 
-## (v)
+# Question 3 (v)
+
+Find the inverse function $f^{-1}(x)$, state the domain and range of $f^{-1}$, and justify the selection of the radical sign:
+$$
+f(x) = 2(x - 3)^2 + 1, \quad x \ge 3
+$$
+
+:::sim{type="quadratic-inverse" preset="q3-v"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Identify Range of $f(x)$
+The quadratic is already presented in vertex form:
+$$
+f(x) = 2(x - 3)^2 + 1
+$$
+The vertex is $(3, 1)$. For $x \ge 3$, $(x - 3) \ge 0 \implies 2(x - 3)^2 \ge 0$. The minimum output value is $f(3) = 1$. As $x \to \infty$, $f(x) \to \infty$. Therefore:
+$$
+\text{Ran}(f) = [1, \infty)
+$$
+
+#### Step 2: Solve for $x$ in Terms of $y$
+Set $y = 2(x - 3)^2 + 1$:
+$$
+\begin{aligned}
+y - 1 &= 2(x - 3)^2 \\
+(x - 3)^2 &= \frac{y - 1}{2} \\
+x - 3 &= \pm\sqrt{\frac{y - 1}{2}} \\
+x &= 3 \pm\sqrt{\frac{y - 1}{2}}
+\end{aligned}
+$$
+
+#### Step 3: Justify the Selection of the Radical Sign ($\pm$)
+Because the domain is restricted to $x \ge 3$, the value $x - 3$ is non-negative:
+$$
+x - 3 \ge 0 \implies x = 3 + \sqrt{\frac{y - 1}{2}}
+$$
+The negative branch $3 - \sqrt{\frac{y-1}{2}}$ would produce values $\le 3$, which are outside the specified domain.
+
+#### Step 4: Swap Variables and State Domains
+Interchanging variables $x$ and $y$:
+$$
+f^{-1}(x) = 3 + \sqrt{\frac{x - 1}{2}}
+$$
+The domain and range of the inverse are:
+$$
+\begin{aligned}
+\text{Dom}(f^{-1}) &= \text{Ran}(f) = [1, \infty) \\
+\text{Ran}(f^{-1}) &= \text{Dom}(f) = [3, \infty)
+\end{aligned}
+$$
+
+---
+
+### Verification Table
+
+| $x$ on $f$ | $y = 2(x-3)^2 + 1$ | Point on $f$ | Point on $f^{-1}$ $(y, x)$ | Evaluation $f^{-1}(y) = 3 + \sqrt{\frac{y-1}{2}}$ |
+| :--- | :--- | :--- | :--- | :--- |
+| **$3$** | **$2(0)^2 + 1 = 1$** | **$(3, 1)$** | **$(1, 3)$** | **$3 + \sqrt{0} = 3 \quad \checkmark$** |
+| $4$ | $2(1)^2 + 1 = 3$ | $(4, 3)$ | $(3, 4)$ | $3 + \sqrt{\frac{3-1}{2}} = 3 + 1 = 4 \quad \checkmark$ |
+| $5$ | $2(4) + 1 = 9$ | $(5, 9)$ | $(9, 5)$ | $3 + \sqrt{\frac{9-1}{2}} = 3 + \sqrt{4} = 5 \quad \checkmark$ |
+
+---
+
+### Final Answer
 
 $$
-\boxed{f^{-1}(x)=3+\sqrt{\frac{x-1}{2}}}
+\boxed{f^{-1}(x) = 3 + \sqrt{\frac{x - 1}{2}}}
 $$
 
 $$
-\boxed{\text{Dom}(f^{-1})=[1,\infty),\;\text{Ran}(f^{-1})=[3,\infty)}
+\boxed{\text{Dom}(f^{-1}) = [1, \infty), \quad \text{Ran}(f^{-1}) = [3, \infty)}
 $$

@@ -1,62 +1,48 @@
 ---
-title: "Exercise 3.2 — Question 2 (Solution)"
-description: "Word problem leading to a quadratic equation."
+title: "Exercise 3.2 — Question 2 Solution"
+description: "A farmer bought some sheep for Rs. 9000 with unit price and volume tradeoff."
 ---
 
-## Solution
+# Question 2: Farmer's Sheep Purchase
 
-Let the number of sheep bought be $x$.
+:::sim{type="word-problem" preset="q2-sheep"}
+:::
 
-Price per sheep:
+---
 
-$$
-\frac{9000}{x}
-$$
+## Step-by-Step Solution
 
-If he paid Rs. 100 less per sheep, new price per sheep is:
+**Step 1: Define variables and formulate rate equation**
 
-$$
-\frac{9000}{x}-100
-$$
+Let $x$ be the number of sheep bought ($x > 0$).
+- Original rate per sheep $= \dfrac{9000}{x}$
+- Hypothetical rate per sheep $= \dfrac{9000}{x + 3}$
 
-Then he would get $x+3$ sheep for Rs. 9000:
+Given that the price difference is Rs. 100:
+$$\frac{9000}{x} - \frac{9000}{x + 3} = 100$$
 
-$$
-(x+3)\left(\frac{9000}{x}-100\right)=9000
-$$
+**Step 2: Simplify and form the quadratic equation**
 
-Expand:
+Divide through by $100$:
+$$\frac{90}{x} - \frac{90}{x + 3} = 1$$
 
-$$
-9000+\frac{27000}{x}-100x-300=9000
-$$
+Combine fractions over $x(x + 3)$:
+$$90 \left[\frac{(x + 3) - x}{x(x + 3)}\right] = 1$$
 
-$$
-\frac{27000}{x}-100x-300=0
-$$
+$$\frac{270}{x^2 + 3x} = 1 \implies x^2 + 3x - 270 = 0$$
 
-Multiply by $x$:
+**Step 3: Factorize**
 
-$$
-27000-100x^2-300x=0
-$$
+$$(x - 15)(x + 18) = 0$$
 
-Divide by $-100$:
+$$x = 15 \quad \text{or} \quad x = -18$$
 
-$$
-x^2+3x-270=0
-$$
+Since sheep count must be positive ($x > 0$), we reject $x = -18$.
 
-$$
-(x+18)(x-15)=0
-$$
+**Step 4: Check solution**
 
-So $x=-18$ or $x=15$. Reject $x=-18$.
+- Original rate: $\dfrac{9000}{15} = \text{Rs. } 600$ per sheep.
+- Slower/hypothetical rate: $\dfrac{9000}{18} = \text{Rs. } 500$ per sheep.
+- Difference: $600 - 500 = \text{Rs. } 100$ $\checkmark$
 
-$$
-\boxed{x=15}
-$$
-
-$$
-\boxed{\text{The farmer bought 15 sheep.}}
-$$
+$$\boxed{\text{The farmer bought } 15 \text{ sheep (at Rs. 600 each)}}$$

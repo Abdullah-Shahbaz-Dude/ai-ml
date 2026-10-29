@@ -1,10 +1,85 @@
 ---
 title: "Exercise 3.1 — Question 4 (vi)"
-description: "Solve |x^2-3x+2|>4."
+description: "Solve the absolute value inequality |x² - 3x + 2| > 4."
 ---
 
-## (vi)
+# Question 4 (vi)
+
+Solve the inequality involving absolute value:
+$$
+|x^2 - 3x + 2| > 4
+$$
+
+:::sim{type="absolute-quadratic" preset="q4-vi"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Use the Disjunction Property of Absolute Values
+For any positive constant $c > 0$, the inequality $|A| > c$ splits into two disjoint possibilities:
+$$
+A > c \quad \text{or} \quad A < -c
+$$
+Substituting $A = x^2 - 3x + 2$ and $c = 4$:
+$$
+x^2 - 3x + 2 > 4 \quad \text{or} \quad x^2 - 3x + 2 < -4
+$$
+
+#### Step 2: Solve Branch 1 ($> 4$)
+$$
+\begin{aligned}
+x^2 - 3x + 2 &> 4 \\
+x^2 - 3x - 2 &> 0
+\end{aligned}
+$$
+Find the roots of the corresponding equation $x^2 - 3x - 2 = 0$:
+$$
+x = \frac{-(-3) \pm\sqrt{(-3)^2 - 4(1)(-2)}}{2(1)} = \frac{3 \pm\sqrt{9 + 8}}{2} = \frac{3 \pm\sqrt{17}}{2}
+$$
+Numerically: $\frac{3 - 4.123}{2} \approx -0.562$ and $\frac{3 + 4.123}{2} \approx 3.562$.
+
+Because the leading coefficient is positive ($a = 1 > 0$), the upward parabola is strictly positive **outside the roots**:
+$$
+x \in \left(-\infty, \frac{3 - \sqrt{17}}{2}\right) \cup \left(\frac{3 + \sqrt{17}}{2}, \infty\right)
+$$
+
+#### Step 3: Solve Branch 2 ($< -4$)
+$$
+\begin{aligned}
+x^2 - 3x + 2 &< -4 \\
+x^2 - 3x + 6 &< 0
+\end{aligned}
+$$
+Compute the discriminant of $x^2 - 3x + 6$:
+$$
+\Delta = (-3)^2 - 4(1)(6) = 9 - 24 = -15 < 0
+$$
+Since $\Delta < 0$ and $a = 1 > 0$, the parabola $y = x^2 - 3x + 6$ lies entirely above the $x$-axis and is strictly positive for all $x \in \mathbb{R}$. It can never be negative.
+Thus, Branch 2 produces **no solutions** ($\emptyset$).
+
+#### Step 4: Union of Branches
+The complete solution set is given entirely by Branch 1:
+$$
+x \in \left(-\infty, \frac{3 - \sqrt{17}}{2}\right) \cup \left(\frac{3 + \sqrt{17}}{2}, \infty\right)
+$$
+
+---
+
+### Verification Table
+
+| Test $x$ | Region | $f(x) = x^2 - 3x + 2$ | LHS $= \lvert f(x) \rvert$ | Condition $\lvert f(x) \rvert > 4$? |
+| :--- | :--- | :--- | :--- | :--- |
+| $-2$ | $(-\infty, -0.56)$ | $4 + 6 + 2 = 12$ | $12$ | **True ($12 > 4$) $\checkmark$** |
+| $1$ | Between roots | $1 - 3 + 2 = 0$ | $0$ | False ($0 \not> 4$) |
+| $2$ | Between roots | $4 - 6 + 2 = 0$ | $0$ | False ($0 \not> 4$) |
+| $5$ | $(3.56, \infty)$ | $25 - 15 + 2 = 12$ | $12$ | **True ($12 > 4$) $\checkmark$** |
+
+---
+
+### Final Answer
 
 $$
-\boxed{(-\infty,\frac{3-\sqrt{17}}{2})\cup(\frac{3+\sqrt{17}}{2},\infty)}
+\boxed{x \in \left(-\infty, \frac{3 - \sqrt{17}}{2}\right) \cup \left(\frac{3 + \sqrt{17}}{2}, \infty\right)}
 $$

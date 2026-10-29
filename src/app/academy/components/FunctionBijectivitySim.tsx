@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-export type BijectivityPreset = "q7" | "q8" | "q9" | "q10";
+export type BijectivityPreset = "q7" | "q8" | "q9" | "q10" | "ex5" | "ex6";
 
 type Props = {
   initialPreset?: BijectivityPreset;
@@ -265,6 +265,107 @@ const PRESETS: Record<BijectivityPreset, PresetConfig> = {
         "The parabola fails the Horizontal Line Test (intersects twice for y > -2.25), and misses all real numbers below its vertex y = -2.25. It is neither one-to-one nor onto.",
     },
   },
+
+  ex5: {
+    name: "Example 5: f(x) = x + 1",
+    funcFormula: "f(x) = x + 1",
+    domainStr: "ℝ = (-∞, ∞)",
+    codomainStr: "ℝ = (-∞, ∞)",
+    rangeStr: "ℝ = (-∞, ∞)",
+    defaultY: 2,
+    minY: -6,
+    maxY: 6,
+    stepY: 0.5,
+    quickYPresets: [-4, -2, 0, 1, 2, 3, 5],
+    graphBounds: { minX: -6, maxX: 6, minY: -6, maxY: 6 },
+    evaluate: (x) => x + 1,
+    findIntersections: (y) => {
+      const x = y - 1;
+      return [{ x, inDomain: true }];
+    },
+    isInjectiveOverall: true,
+    isSurjectiveOverall: true,
+    isInjectiveCurrent: () => ({
+      is1to1: true,
+      badge: "ONE-TO-ONE ✓",
+      text: "Every horizontal line intersects the graph at exactly one unique point x = y - 1. Distinct inputs always produce distinct outputs.",
+    }),
+    isSurjectiveCurrent: (y, intersections) => ({
+      isOnto: true,
+      badge: "ONTO ✓",
+      text: `For target output y = ${y}, pre-image x = ${y} - 1 = ${intersections[0]?.x.toFixed(2)} exists in ℝ such that f(${intersections[0]?.x.toFixed(2)}) = ${y}.`,
+    }),
+    overallVerdict: {
+      title: "BIJECTIVE (1-to-1 & Onto)",
+      badge: "BIJECTIVE ✓",
+      col: "bg-emerald-50 text-emerald-800 border-emerald-300",
+      summary:
+        "Because f(x) = x + 1 is both one-to-one and onto the entire co-domain ℝ, it is a complete bijection. The inverse function f⁻¹(y) = y - 1 is defined for every real number.",
+    },
+  },
+
+  ex6: {
+    name: "Example 6: f(x) = x² - 2",
+    funcFormula: "f(x) = x² - 2",
+    domainStr: "ℝ = (-∞, ∞)",
+    codomainStr: "ℝ = (-∞, ∞)",
+    rangeStr: "[-2, ∞)",
+    defaultY: 2,
+    minY: -5,
+    maxY: 7,
+    stepY: 0.5,
+    quickYPresets: [-4, -3, -2, -1, 0, 2, 7],
+    graphBounds: { minX: -4, maxX: 4, minY: -4, maxY: 8 },
+    evaluate: (x) => x * x - 2,
+    findIntersections: (y) => {
+      if (y < -2) return [];
+      if (Math.abs(y - -2) < 0.001) {
+        return [{ x: 0, inDomain: true, note: "Vertex (0, -2)" }];
+      }
+      const sqrtVal = Math.sqrt(y + 2);
+      return [
+        { x: -sqrtVal, inDomain: true },
+        { x: sqrtVal, inDomain: true },
+      ];
+    },
+    isInjectiveOverall: false,
+    isSurjectiveOverall: false,
+    isInjectiveCurrent: (_intersections) => {
+      if (_intersections.length > 1) {
+        return {
+          is1to1: false,
+          badge: "FAILS 1-TO-1 ✗",
+          text: `TWO INTERSECTIONS! Inputs x₁ = ${_intersections[0].x.toFixed(2)} and x₂ = ${_intersections[1].x.toFixed(2)} yield the exact same output. For example, f(2) = f(-2) = 2. Fails Horizontal Line Test!`,
+        };
+      }
+      return {
+        is1to1: false,
+        badge: "NOT 1-TO-1 (Globally)",
+        text: "Above the vertex y = -2, every horizontal line intersects twice, violating injectivity.",
+      };
+    },
+    isSurjectiveCurrent: (y, _intersections) => {
+      if (_intersections.length === 0 || y < -2) {
+        return {
+          isOnto: false,
+          badge: "NOT ONTO ✗",
+          text: `ZERO INTERSECTIONS! The minimum value is -2. Setting x² - 2 = ${y} yields x² = ${y + 2} < 0, which has no real solution! Target ${y} is never mapped.`,
+        };
+      }
+      return {
+        isOnto: false,
+        badge: "NOT ONTO (Globally)",
+        text: `Target y = ${y} is achieved, but all values in (-∞, -2) are unmapped in co-domain ℝ. Range is [-2, ∞) ⊊ ℝ.`,
+      };
+    },
+    overallVerdict: {
+      title: "NEITHER One-to-One NOR Onto",
+      badge: "NEITHER ✗",
+      col: "bg-rose-50 text-rose-800 border-rose-300",
+      summary:
+        "f(x) = x² - 2 fails injectivity because multiple inputs produce identical outputs (e.g. f(2) = f(-2) = 2), and fails surjectivity because no real input produces an output less than -2.",
+    },
+  },
 };
 
 export default function FunctionBijectivitySim({
@@ -514,6 +615,24 @@ export default function FunctionBijectivitySim({
               />
               <text x={toSvgX(minX) + 10} y={toSvgY(-2.25) + 12} fill="#F43F5E" fontSize="9" fontWeight="bold">
                 Vertex Minimum: y = -2.25 (Lower values have 0 intersections)
+              </text>
+            </>
+          )}
+
+          {/* Vertex line for Ex 6 (y = -2) */}
+          {activePreset === "ex6" && (
+            <>
+              <line
+                x1={toSvgX(minX)}
+                y1={toSvgY(-2)}
+                x2={toSvgX(maxX)}
+                y2={toSvgY(-2)}
+                stroke="#F43F5E"
+                strokeWidth="1.5"
+                strokeDasharray="3 3"
+              />
+              <text x={toSvgX(minX) + 10} y={toSvgY(-2) + 12} fill="#F43F5E" fontSize="9" fontWeight="bold">
+                Vertex Minimum: y = -2 (Outputs &lt; -2 have 0 intersections)
               </text>
             </>
           )}

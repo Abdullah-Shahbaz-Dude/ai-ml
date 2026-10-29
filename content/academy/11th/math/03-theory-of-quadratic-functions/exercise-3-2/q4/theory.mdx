@@ -1,14 +1,52 @@
 ---
 title: "Exercise 3.2 — Question 4 (Theory)"
-description: "Distance-speed-time equations leading to quadratics."
+description: "Kinematic modeling of uniform rectilinear motion, velocity differentials, and travel time delays."
 ---
 
-## Key idea
+# Kinematic Modeling: Uniform Motion & Velocity Differentials
 
-Using:
+In classical kinematics, the motion of a particle travelling along a fixed distance $d$ at uniform velocity $v$ is modeled by the reciprocal relation between speed and elapsed time.
 
-$$
-\text{Time} = \frac{\text{Distance}}{\text{Speed}}
-$$
+---
 
-Comparing two travel times often produces a rational equation that becomes quadratic after clearing denominators.
+## 1. Uniform Motion Kinematic Equations
+
+For motion along a rectilinear path of total distance $d$:
+$$d = v \cdot t \implies t(v) = \frac{d}{v}$$
+
+where:
+- $d = \text{total fixed distance travelled}$
+- $v = \text{uniform velocity (scalar speed)} \quad (v > 0)$
+- $t = \text{elapsed journey duration}$
+
+---
+
+## 2. Velocity Reduction & Time Delay Formulation
+
+If the traveller reduces speed by $\Delta v$, the new slower speed is $(v - \Delta v)$. The corresponding duration increases to:
+$$t_{\text{slow}} = \frac{d}{v - \Delta v}$$
+
+The time delay $\Delta t$ is the difference between the slower and faster journeys:
+$$t_{\text{slow}} - t_{\text{fast}} = \Delta t$$
+$$\frac{d}{v - \Delta v} - \frac{d}{v} = \Delta t$$
+
+---
+
+## 3. Derivation of the Velocity Quadratic
+
+Combine the two rational terms over the common denominator $v(v - \Delta v)$:
+$$\frac{d \cdot v - d(v - \Delta v)}{v(v - \Delta v)} = \Delta t$$
+$$\frac{d \cdot \Delta v}{v^2 - \Delta v \cdot v} = \Delta t$$
+
+Cross-multiplying gives the standard second-degree kinematic polynomial:
+$$v^2 - \Delta v \cdot v - \frac{d \cdot \Delta v}{\Delta t} = 0$$
+
+---
+
+## 4. Journey Duration Computation
+
+After determining the admissible positive velocity root $v^* > 0$, the actual elapsed journey time $t^*$ is obtained directly:
+$$t^* = \frac{d}{v^*}$$
+
+The slower hypothetical journey time is:
+$$t_{\text{slow}} = t^* + \Delta t = \frac{d}{v^* - \Delta v}$$

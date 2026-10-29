@@ -1,14 +1,77 @@
 ---
 title: "Exercise 3.1 — Question 2 (i)"
-description: "Vertex, domain and range for x^2-4x."
+description: "Locate the vertex point, sketch the curve, and determine domain and range for f(x) = x² - 4x."
 ---
 
-## (i)
+# Question 2 (i)
+
+Locate the vertex point, state whether it is a maximum or minimum, sketch the curve, and determine the domain and range of the function:
+$$
+f(x) = x^2 - 4x
+$$
+
+:::sim{type="quadratic-vertex" preset="q2-i"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Identify Parameters and Vertex
+For $f(x) = ax^2 + bx + c$, we have:
+$$
+a = 1, \quad b = -4, \quad c = 0
+$$
+Since $a = 1 > 0$, the parabola opens **upwards**, which means the vertex is an absolute **minimum point**.
+
+The $x$-coordinate of the vertex $h$ is given by:
+$$
+h = -\frac{b}{2a} = -\frac{-4}{2(1)} = 2
+$$
+The $y$-coordinate of the vertex $k$ is:
+$$
+k = f(2) = (2)^2 - 4(2) = 4 - 8 = -4
+$$
+Thus, the vertex is at $(2, -4)$.
+
+#### Step 2: Intercepts & Axis of Symmetry
+- **$y$-intercept**: Set $x = 0 \implies f(0) = 0$, giving $(0, 0)$.
+- **$x$-intercepts**: Set $f(x) = 0 \implies x(x - 4) = 0 \implies x = 0$ or $x = 4$.
+- **Axis of Symmetry**: The vertical line passing through the vertex:
+  $$
+  x = 2
+  $$
+
+#### Step 3: Domain and Range
+- **Domain**: Any real number can be squared and multiplied by $4$, so the domain is all real numbers:
+  $$
+  \text{Domain} = \mathbb{R} = (-\infty, \infty)
+  $$
+- **Range**: Because the parabola opens upwards with minimum value $k = -4$:
+  $$
+  \text{Range} = [-4, \infty)
+  $$
+
+---
+
+### Verification Table
+
+| $x$ | $f(x) = x^2 - 4x$ | Coordinate $(x, y)$ | Characteristic |
+| :--- | :--- | :--- | :--- |
+| $0$ | $0^2 - 4(0) = 0$ | $(0, 0)$ | Root & $y$-intercept |
+| $1$ | $1^2 - 4(1) = -3$ | $(1, -3)$ | Descending branch |
+| **$2$** | **$2^2 - 4(2) = -4$** | **$(2, -4)$** | **Minimum Vertex** |
+| $3$ | $3^2 - 4(3) = -3$ | $(3, -3)$ | Symmetric partner to $x=1$ |
+| $4$ | $4^2 - 4(4) = 0$ | $(4, 0)$ | Root ($x$-intercept) |
+
+---
+
+### Final Answer
 
 $$
-\boxed{\text{Minimum point }(2,-4)}
+\boxed{\text{Minimum point: } (2, -4)}
 $$
 
 $$
-\boxed{\text{Domain }\mathbb{R},\;\text{Range }[-4,\infty)}
+\boxed{\text{Domain: } \mathbb{R}, \quad \text{Range: } [-4, \infty)}
 $$

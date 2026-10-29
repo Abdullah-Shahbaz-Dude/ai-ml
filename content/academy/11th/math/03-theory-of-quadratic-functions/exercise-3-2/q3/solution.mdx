@@ -1,50 +1,48 @@
 ---
-title: "Exercise 3.2 — Question 3 (Solution)"
-description: "Eggs word problem reducible to quadratic."
+title: "Exercise 3.2 — Question 3 Solution"
+description: "A man sold his stock of eggs for Rs. 2400 with unit price and volume tradeoff."
 ---
 
-## Solution
+# Question 3: Egg Merchant Stock
 
-Let the number of dozen eggs sold be $x$.
+:::sim{type="word-problem" preset="q3-eggs"}
+:::
 
-Price per dozen:
+---
 
-$$
-\frac{2400}{x}
-$$
+## Step-by-Step Solution
 
-If he had 2 dozen more, total would be $x+2$ dozen.
+**Step 1: Define variables and formulate rate equation**
 
-He would get the same money by selling at Rs. 0.50 cheaper per dozen:
+Let $x$ be the number of dozen eggs sold ($x > 0$).
+- Original rate per dozen $= \dfrac{2400}{x}$
+- Hypothetical rate per dozen $= \dfrac{2400}{x + 2}$
 
-$$
-\frac{2400}{x}-\frac{2400}{x+2}=\frac{1}{2}
-$$
+Given that the price is Rs. $0.50 = \dfrac{1}{2}$ cheaper per dozen:
+$$\frac{2400}{x} - \frac{2400}{x + 2} = \frac{1}{2}$$
 
-Multiply by $2x(x+2)$:
+**Step 2: Simplify and form the quadratic equation**
 
-$$
-4800(x+2)-4800x=x(x+2)
-$$
+Combine fractions on the left:
+$$\frac{2400(x + 2) - 2400x}{x(x + 2)} = \frac{1}{2}$$
 
-$$
-9600=x^2+2x
-$$
+$$\frac{4800}{x^2 + 2x} = \frac{1}{2}$$
 
-$$
-x^2+2x-9600=0
-$$
+Cross-multiply:
+$$x^2 + 2x = 9600 \implies x^2 + 2x - 9600 = 0$$
 
-$$
-(x-96)(x+100)=0
-$$
+**Step 3: Factorize**
 
-Reject $x=-100$.
+$$(x - 96)(x + 100) = 0$$
 
-$$
-\boxed{x=96}
-$$
+$$x = 96 \quad \text{or} \quad x = -100$$
 
-$$
-\boxed{\text{He sold 96 dozen eggs.}}
-$$
+Since quantity must be positive ($x > 0$), we reject $x = -100$.
+
+**Step 4: Check solution**
+
+- Original rate: $\dfrac{2400}{96} = \text{Rs. } 25.00$ per dozen.
+- Hypothetical rate: $\dfrac{2400}{98} = \text{Rs. } 24.50$ per dozen.
+- Difference: $25.00 - 24.50 = \text{Rs. } 0.50$ $\checkmark$
+
+$$\boxed{\text{The man sold } 96 \text{ dozen eggs (at Rs. 25 per dozen)}}$$

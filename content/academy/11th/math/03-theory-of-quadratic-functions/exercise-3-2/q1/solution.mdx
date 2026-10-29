@@ -1,263 +1,39 @@
 ---
-title: "Exercise 3.2 — Question 1 (Solution)"
-description: "Solve rational and radical equations reducible to quadratic form."
+title: "Exercise 3.2 — Question 1 Solutions Master Index"
+description: "Master overview and solutions for all 8 parts of Question 1 (Equations Reducible to Quadratic Form)."
 ---
 
-## Solution
+# Question 1: Equations Reducible to Quadratic Form
 
----
+Solve the following equations:
 
-### (i) $\dfrac{1}{3x}+\dfrac{4x}{6}=1,\; x\ne 0$
-
-$$
-\frac{1}{3x}+\frac{2x}{3}=1
-$$
-
-Multiply by $3x$:
-
-$$
-1+2x^2=3x
-$$
-
-$$
-2x^2-3x+1=0
-$$
-
-$$
-(2x-1)(x-1)=0
-$$
-
-$$
-\boxed{x=\frac{1}{2},\; x=1}
-$$
+:::sim{type="reducible-quadratic"}
+:::
 
 ---
 
-### (ii) $\dfrac{x}{x+1}+\dfrac{x+1}{x}=\dfrac{5}{2},\; x\ne -1,0$
+## Master Summary Table of All Subparts
 
-Multiply by $2x(x+1)$:
-
-$$
-2x(x+1)\left(\frac{x}{x+1}+\frac{x+1}{x}\right)=2x(x+1)\cdot\frac{5}{2}
-$$
-
-$$
-2x^2+2(x+1)^2=5x(x+1)
-$$
-
-$$
-2x^2+2(x^2+2x+1)=5x^2+5x
-$$
-
-$$
-4x^2+4x+2=5x^2+5x
-$$
-
-$$
-x^2+x-2=0
-$$
-
-$$
-(x+2)(x-1)=0
-$$
-
-$$
-\boxed{x=-2,\; x=1}
-$$
+| Part | Original Equation | Method / Substitution | Formed Quadratic | Valid Solution Set | Extraneous Roots |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **(i)** | $\dfrac{1}{3x} + \dfrac{4x}{6} = 1$ | Clear LCD $6x$ | $2x^2 - 3x + 1 = 0$ | $\left\{\dfrac{1}{2}, \; 1\right\}$ | None |
+| **(ii)** | $\dfrac{x}{x+1} + \dfrac{x+1}{x} = \dfrac{5}{2}$ | Reciprocal: $y = \dfrac{x}{x+1}$ | $2y^2 - 5y + 2 = 0$ | $\{-2, \; 1\}$ | None |
+| **(iii)** | $\dfrac{1}{x+1} + \dfrac{2}{x+2} = \dfrac{7}{x+5}$ | Cross-multiplication | $2x^2 + x - 3 = 0$ | $\left\{1, \; -\dfrac{3}{2}\right\}$ | None |
+| **(iv)** | $\dfrac{a}{ax-1} + \dfrac{b}{bx-1} = a+b$ | Grouping: $(a+b-abx)$ | Linear branches | $\left\{\dfrac{a+b}{ab}, \; \dfrac{2}{a+b}\right\}$ | None |
+| **(v)** | $3x^2+15x-2\sqrt{x^2+5x+1}=2$ | Radical: $u = \sqrt{x^2+5x+1} \ge 0$ | $3u^2 - 2u - 5 = 0$ | $\left\{\dfrac{1}{3}, \; -\dfrac{16}{3}\right\}$ | $u = -1$ rejected |
+| **(vi)** | $\sqrt{2x+8} + \sqrt{x+5} = 7$ | Double squaring | $x^2 - 288x + 1136 = 0$ | $\{4\}$ | $x = 284$ (squaring artifact) |
+| **(vii)** | $\sqrt{3x+4} = 2 + \sqrt{2x-4}$ | Double squaring | $x^2 - 24x + 80 = 0$ | $\{4, \; 20\}$ | None |
+| **(viii)** | $\sqrt{x+5} - \sqrt{x-3} = 2$ | Transposition & squaring | Linear in $(x-3)$ | $\{4\}$ | None |
 
 ---
 
-### (iii) $\dfrac{1}{x+1}+\dfrac{2}{x+2}=\dfrac{7}{x+5},\; x\ne -1,-2,-5$
+## Detailed Navigation
 
-Multiply by $(x+1)(x+2)(x+5)$:
-
-$$
-(x+2)(x+5)+2(x+1)(x+5)=7(x+1)(x+2)
-$$
-
-Expand:
-
-$$
-(x^2+7x+10)+(2x^2+12x+10)=7x^2+21x+14
-$$
-
-$$
-3x^2+19x+20=7x^2+21x+14
-$$
-
-$$
-4x^2+2x-6=0
-$$
-
-$$
-2x^2+x-3=0
-$$
-
-$$
-(2x+3)(x-1)=0
-$$
-
-$$
-\boxed{x=-\frac{3}{2},\; x=1}
-$$
-
----
-
-### (iv) $\dfrac{a}{ax-1}+\dfrac{b}{bx-1}=a+b,\; x\ne \dfrac{1}{a},\dfrac{1}{b}$
-
-Multiply by $(ax-1)(bx-1)$:
-
-$$
-\begin{aligned}
- a(bx-1)+b(ax-1)&=(a+b)(ax-1)(bx-1)\\
- 2abx-(a+b)&=(a+b)(abx^2-(a+b)x+1)
-\end{aligned}
-$$
-
-This simplifies to a quadratic in $x$ (with parameters $a,b$). The solutions are:
-
-$$
-\boxed{x=\frac{2}{a+b},\; x=\frac{a+b}{ab}}
-$$
-
----
-
-### (v) $3x^2+15x-2\sqrt{x^2+5x+1}=2$
-
-Let $t=\sqrt{x^2+5x+1}$, so $t^2=x^2+5x+1$.
-
-Note $3x^2+15x=3(x^2+5x)=3(t^2-1)$.
-
-$$
-3(t^2-1)-2t=2
-$$
-
-$$
-3t^2-2t-5=0
-$$
-
-$$
-(3t-5)(t+1)=0
-$$
-
-Since $t\ge 0$, take $t=\frac{5}{3}$.
-
-$$
-\sqrt{x^2+5x+1}=\frac{5}{3}
-$$
-
-Square:
-
-$$
-x^2+5x+1=\frac{25}{9}
-$$
-
-$$
-9x^2+45x-16=0
-$$
-
-$$
-x=\frac{-45\pm\sqrt{2601}}{18}=\frac{-45\pm 51}{18}
-$$
-
-$$
-\boxed{x=\frac{1}{3},\; x=-\frac{16}{3}}
-$$
-
----
-
-### (vi) $\sqrt{2x+8}+\sqrt{x+5}=7$
-
-Isolate and square:
-
-$$
-\sqrt{2x+8}=7-\sqrt{x+5}
-$$
-
-$$
-2x+8=49-14\sqrt{x+5}+x+5
-$$
-
-$$
-46-x=14\sqrt{x+5}
-$$
-
-Square again:
-
-$$
-(46-x)^2=196(x+5)
-$$
-
-$$
-x^2-288x+1136=0
-$$
-
-$$
-(x-4)(x-284)=0
-$$
-
-Check in original: $x=284$ is extraneous.
-
-$$
-\boxed{x=4}
-$$
-
----
-
-### (vii) $\sqrt{3x+4}=2+\sqrt{2x-4}$
-
-Square:
-
-$$
-3x+4=4+4\sqrt{2x-4}+2x-4
-$$
-
-$$
-x+4=4\sqrt{2x-4}
-$$
-
-Square again:
-
-$$
-(x+4)^2=16(2x-4)
-$$
-
-$$
-x^2-24x+80=0
-$$
-
-$$
-(x-20)(x-4)=0
-$$
-
-Both satisfy the original equation.
-
-$$
-\boxed{x=4,\; 20}
-$$
-
----
-
-### (viii) $\sqrt{x+5}-\sqrt{x-3}=2$
-
-$$
-\sqrt{x+5}=2+\sqrt{x-3}
-$$
-
-Square:
-
-$$
-x+5=4+4\sqrt{x-3}+x-3
-$$
-
-$$
-4=4\sqrt{x-3}
-$$
-
-$$
-\sqrt{x-3}=1\Rightarrow x=4
-$$
-
-$$
-\boxed{x=4}
-$$
+- [Question 1 (i) Solution & Derivation](./q1/p-i)
+- [Question 1 (ii) Solution & Derivation](./q1/p-ii)
+- [Question 1 (iii) Solution & Derivation](./q1/p-iii)
+- [Question 1 (iv) Solution & Derivation](./q1/p-iv)
+- [Question 1 (v) Solution & Derivation](./q1/p-v)
+- [Question 1 (vi) Solution & Derivation](./q1/p-vi)
+- [Question 1 (vii) Solution & Derivation](./q1/p-vii)
+- [Question 1 (viii) Solution & Derivation](./q1/p-viii)

@@ -1,10 +1,71 @@
 ---
 title: "Exercise 3.1 — Question 1 (iii)"
-description: "Complete square for -x^2+8x+13."
+description: "Find the maximum or minimum value of f(x) = -x² + 8x + 13 by completing the square."
 ---
 
-## (iii)
+# Question 1 (iii)
+
+Find whether the function has a maximum or minimum value by completing the square, find that value, and the value of $x$ at which it occurs:
+$$
+f(x) = -x^2 + 8x + 13
+$$
+
+:::sim{type="quadratic-vertex" preset="q1-iii"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Analyze the Leading Coefficient
+Comparing with $f(x) = ax^2 + bx + c$:
+$$
+a = -1, \quad b = 8, \quad c = 13
+$$
+Since $a = -1 < 0$, the parabola opens **downwards** ($\cap$). Consequently, the function achieves an absolute **maximum value** at its vertex.
+
+#### Step 2: Complete the Square
+Factor out $-1$ from the $x$-terms:
+$$
+\begin{aligned}
+f(x) &= -(x^2 - 8x) + 13
+\end{aligned}
+$$
+Inside the parenthesis, complete the square by adding $\left(\frac{-8}{2}\right)^2 = (-4)^2 = 16$. Note that adding $16$ inside multiplied by $-1$ subtracts $16$, so we must add $16$ outside to keep equality:
+$$
+\begin{aligned}
+f(x) &= -(x^2 - 8x + 16) + 13 + 16 \\
+&= -(x - 4)^2 + 29
+\end{aligned}
+$$
+
+#### Step 3: Determine the Extremum Point
+Because $(x - 4)^2 \ge 0$ for every real number $x$, the negative quantity $-(x - 4)^2 \le 0$ achieves its maximum value of $0$ when:
+$$
+x - 4 = 0 \implies x = 4
+$$
+
+#### Step 4: Calculate the Maximum Value
+Substituting $x = 4$:
+$$
+f(4) = -(4 - 4)^2 + 29 = 0 + 29 = 29
+$$
+
+---
+
+### Verification Table
+
+| $x$ | Calculation $-(x-4)^2 + 29$ | $f(x)$ | Note |
+| :--- | :--- | :--- | :--- |
+| $2$ | $-(2-4)^2 + 29 = -4 + 29$ | $25$ | Left ascending branch |
+| **$4$** | **$-(0)^2 + 29 = 0 + 29$** | **$29$** | **Absolute Maximum (Vertex)** |
+| $6$ | $-(6-4)^2 + 29 = -4 + 29$ | $25$ | Symmetric right point |
+| $0$ | $-(0-4)^2 + 29 = -16 + 29$ | $13$ | $y$-intercept |
+
+---
+
+### Final Answer
 
 $$
-\boxed{\max f(x)=29\text{ at }x=4}
+\boxed{\text{Maximum value} = 29 \quad \text{at} \quad x = 4}
 $$

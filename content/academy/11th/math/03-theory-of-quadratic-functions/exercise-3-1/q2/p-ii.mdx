@@ -1,14 +1,77 @@
 ---
 title: "Exercise 3.1 — Question 2 (ii)"
-description: "Vertex, domain and range for x^2-5x+6."
+description: "Locate the vertex point, sketch the curve, and determine domain and range for f(x) = x² - 5x + 6."
 ---
 
-## (ii)
+# Question 2 (ii)
+
+Locate the vertex point, state whether it is a maximum or minimum, sketch the curve, and determine the domain and range of the function:
+$$
+f(x) = x^2 - 5x + 6
+$$
+
+:::sim{type="quadratic-vertex" preset="q2-ii"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Identify Parameters and Vertex
+For $f(x) = ax^2 + bx + c$:
+$$
+a = 1, \quad b = -5, \quad c = 6
+$$
+Since $a = 1 > 0$, the parabola opens **upwards**, so the vertex is an absolute **minimum point**.
+
+The $x$-coordinate of the vertex $h$:
+$$
+h = -\frac{b}{2a} = -\frac{-5}{2(1)} = \frac{5}{2} = 2.5
+$$
+The $y$-coordinate $k$:
+$$
+k = f\left(\frac{5}{2}\right) = \left(\frac{5}{2}\right)^2 - 5\left(\frac{5}{2}\right) + 6 = \frac{25}{4} - \frac{25}{2} + 6 = -\frac{25}{4} + \frac{24}{4} = -\frac{1}{4} = -0.25
+$$
+The vertex point is $\left(\frac{5}{2}, -\frac{1}{4}\right)$.
+
+#### Step 2: Intercepts & Axis of Symmetry
+- **$y$-intercept**: $f(0) = 6 \implies (0, 6)$.
+- **$x$-intercepts**: Factor $x^2 - 5x + 6 = (x - 2)(x - 3) = 0 \implies x = 2$ and $x = 3$.
+- **Axis of Symmetry**:
+  $$
+  x = \frac{5}{2} = 2.5
+  $$
+
+#### Step 3: Domain and Range
+- **Domain**: All quadratic polynomials are defined everywhere on the real line:
+  $$
+  \text{Domain} = \mathbb{R} = (-\infty, \infty)
+  $$
+- **Range**: Since the vertex is the absolute minimum at $y = -0.25$:
+  $$
+  \text{Range} = \left[-\frac{1}{4}, \infty\right) = [-0.25, \infty)
+  $$
+
+---
+
+### Verification Table
+
+| $x$ | $f(x) = (x-2)(x-3)$ | Coordinate $(x, y)$ | Characteristic |
+| :--- | :--- | :--- | :--- |
+| $1$ | $(1-2)(1-3) = (-1)(-2)$ | $(1, 2)$ | Ascending branch |
+| $2$ | $(0)(-1)$ | $(2, 0)$ | Root ($x$-intercept) |
+| **$2.5$** | **$(0.5)(-0.5)$** | **$(2.5, -0.25)$** | **Minimum Vertex** |
+| $3$ | $(1)(0)$ | $(3, 0)$ | Root ($x$-intercept) |
+| $4$ | $(2)(1)$ | $(4, 2)$ | Symmetric partner to $x=1$ |
+
+---
+
+### Final Answer
 
 $$
-\boxed{\text{Minimum point }\left(\frac{5}{2},-\frac{1}{4}\right)}
+\boxed{\text{Minimum point: } \left(\frac{5}{2}, -\frac{1}{4}\right)}
 $$
 
 $$
-\boxed{\text{Domain }\mathbb{R},\;\text{Range }\left[-\frac{1}{4},\infty\right)}
+\boxed{\text{Domain: } \mathbb{R}, \quad \text{Range: } \left[-\frac{1}{4}, \infty\right)}
 $$

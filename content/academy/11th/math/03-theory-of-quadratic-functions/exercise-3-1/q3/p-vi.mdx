@@ -1,14 +1,87 @@
 ---
 title: "Exercise 3.1 — Question 3 (vi)"
-description: "Inverse of -3(x+4)^2-5 with x<-4."
+description: "Find the inverse function f⁻¹(x) with domain and range for f(x) = -3(x + 4)² - 5, x < -4."
 ---
 
-## (vi)
+# Question 3 (vi)
+
+Find the inverse function $f^{-1}(x)$, state the domain and range of $f^{-1}$, and justify the selection of the radical sign:
+$$
+f(x) = -3(x + 4)^2 - 5, \quad x < -4
+$$
+
+:::sim{type="quadratic-inverse" preset="q3-vi"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Identify Range of $f(x)$
+The parabola has its vertex at $(-4, -5)$ and opens downwards ($a = -3 < 0$).
+For the restricted domain $x < -4$:
+$$
+x + 4 < 0 \implies (x + 4)^2 > 0 \implies -3(x + 4)^2 < 0 \implies -3(x + 4)^2 - 5 < -5
+$$
+As $x \to -\infty$, $f(x) \to -\infty$. Thus, the range of $f$ is:
+$$
+\text{Ran}(f) = (-\infty, -5)
+$$
+
+#### Step 2: Solve for $x$ in Terms of $y$
+Set $y = -3(x + 4)^2 - 5$:
+$$
+\begin{aligned}
+y + 5 &= -3(x + 4)^2 \\
+(x + 4)^2 &= -\frac{y + 5}{3}
+\end{aligned}
+$$
+*Note:* Since $y \in (-\infty, -5)$, $y < -5 \implies y + 5 < 0$, which makes $-\frac{y + 5}{3} > 0$. The radicand is guaranteed to be strictly positive!
+
+Taking the square root:
+$$
+x + 4 = \pm\sqrt{-\frac{y + 5}{3}} \implies x = -4 \pm\sqrt{-\frac{y + 5}{3}}
+$$
+
+#### Step 3: Justify the Selection of the Radical Sign ($\pm$)
+Because $x < -4$, we have $x + 4 < 0$. 
+- The positive root $-4 + \sqrt{-\frac{y+5}{3}} \ge -4$ violates the domain requirement $x < -4$.
+- Therefore, we **must choose the negative root**:
+$$
+x = -4 - \sqrt{-\frac{y + 5}{3}}
+$$
+
+#### Step 4: Swap Variables and State Domains
+Interchanging variables gives the inverse formula:
+$$
+f^{-1}(x) = -4 - \sqrt{-\frac{x + 5}{3}}
+$$
+Stating the swapped intervals:
+$$
+\begin{aligned}
+\text{Dom}(f^{-1}) &= \text{Ran}(f) = (-\infty, -5) \\
+\text{Ran}(f^{-1}) &= \text{Dom}(f) = (-\infty, -4)
+\end{aligned}
+$$
+
+---
+
+### Verification Table
+
+| $x$ on $f$ | $y = -3(x+4)^2 - 5$ | Point on $f$ | Point on $f^{-1}$ $(y, x)$ | Evaluation $f^{-1}(y) = -4 - \sqrt{-\frac{y+5}{3}}$ |
+| :--- | :--- | :--- | :--- | :--- |
+| $-5$ | $-3(-1)^2 - 5 = -8$ | $(-5, -8)$ | $(-8, -5)$ | $-4 - \sqrt{-\frac{-8+5}{3}} = -4 - \sqrt{1} = -5 \quad \checkmark$ |
+| $-6$ | $-3(-2)^2 - 5 = -17$ | $(-6, -17)$ | $(-17, -6)$ | $-4 - \sqrt{-\frac{-17+5}{3}} = -4 - \sqrt{4} = -6 \quad \checkmark$ |
+| $-7$ | $-3(-3)^2 - 5 = -32$ | $(-7, -32)$ | $(-32, -7)$ | $-4 - \sqrt{-\frac{-32+5}{3}} = -4 - \sqrt{9} = -7 \quad \checkmark$ |
+
+---
+
+### Final Answer
 
 $$
-\boxed{f^{-1}(x)=-4-\sqrt{-\frac{x+5}{3}}}
+\boxed{f^{-1}(x) = -4 - \sqrt{-\frac{x + 5}{3}}}
 $$
 
 $$
-\boxed{\text{Dom}(f^{-1})=(-\infty,-5),\;\text{Ran}(f^{-1})=(-\infty,-4)}
+\boxed{\text{Dom}(f^{-1}) = (-\infty, -5), \quad \text{Ran}(f^{-1}) = (-\infty, -4)}
 $$

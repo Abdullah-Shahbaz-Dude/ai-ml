@@ -1,14 +1,58 @@
 ---
 title: "Exercise 3.2 — Question 6 (Theory)"
-description: "Quadratic inequalities and interval solutions."
+description: "Kinematic modeling of vehicle braking distance, stopping safety thresholds, and quadratic inequalities."
 ---
 
-## Key idea
+# Kinematic Modeling: Vehicle Braking & Quadratic Inequalities
 
-To solve a quadratic inequality like $ax^2+bx+c\le 0$:
+In highway engineering and vehicle safety modeling, the total stopping distance of a vehicle travelling at speed $s$ consists of reaction distance (linear in $s$) and physical braking distance (quadratic in $s^2$ due to kinetic energy dissipation).
 
-- Find the roots of $ax^2+bx+c=0$.
-- Use a sign chart (or test intervals).
-- If $a>0$, the expression is negative between the roots.
+---
 
-Apply context restrictions (e.g. speed $\ge 0$).
+## 1. Physical Mechanics of Deceleration
+
+From the Work-Energy Theorem in physics, the kinetic energy dissipated during friction braking is:
+$$\Delta E_k = \frac{1}{2} m v^2 = F_f \cdot d$$
+
+where $F_f = \mu m g$ is the tire-road frictional force. Therefore:
+$$d_{\text{friction}} \propto v^2$$
+
+Combining this with the human driver reaction distance $d_{\text{reaction}} = v \cdot t_{\text{reaction}}$ yields the composite stopping model:
+$$d(s) = \alpha s^2 + \beta s$$
+
+where $s$ is the vehicle speed in $\text{km/h}$.
+
+---
+
+## 2. Formulating the Safety Quadratic Inequality
+
+To prevent an accident with an obstacle situated at maximum safety margin $D_{\max}$, the stopping distance must satisfy:
+$$d(s) \le D_{\max}$$
+$$\alpha s^2 + \beta s \le D_{\max}$$
+$$\alpha s^2 + \beta s - D_{\max} \le 0$$
+
+Multiplying by a positive clearing scalar $k > 0$ yields integer coefficients:
+$$A s^2 + B s - C \le 0 \quad (A > 0, \; C > 0)$$
+
+---
+
+## 3. Inequality Solution via Interval Analysis
+
+Solve the corresponding boundary equation:
+$$A s^2 + B s - C = 0$$
+
+Using the quadratic formula:
+$$s = \frac{-B \pm \sqrt{B^2 - 4A(-C)}}{2A} = \frac{-B \pm \sqrt{B^2 + 4AC}}{2A}$$
+
+Since the discriminant $\Delta = B^2 + 4AC > B^2$, there exist two distinct real roots of opposite signs:
+$$s_1 = \frac{-B - \sqrt{B^2 + 4AC}}{2A} < 0$$
+$$s_2 = \frac{-B + \sqrt{B^2 + 4AC}}{2A} > 0$$
+
+### Sign of the Quadratic:
+Because the leading coefficient $A > 0$, the parabola $y = A s^2 + B s - C$ opens upward:
+- $y > 0$ outside the roots: $s < s_1$ or $s > s_2$.
+- $y \le 0$ **between the roots**: $s_1 \le s \le s_2$.
+
+### Imposing the Physical Speed Constraint:
+Vehicle speed cannot be negative ($s \ge 0$). Intersecting the mathematical solution with the physical domain gives the **safe speed window**:
+$$\boxed{0 \le s \le s_2 = \frac{-B + \sqrt{B^2 + 4AC}}{2A}}$$

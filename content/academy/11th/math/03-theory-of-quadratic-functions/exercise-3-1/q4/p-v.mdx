@@ -1,10 +1,73 @@
 ---
 title: "Exercise 3.1 — Question 4 (v)"
-description: "Solve |x^2-4|<5."
+description: "Solve the absolute value inequality |x² - 4| < 5."
 ---
 
-## (v)
+# Question 4 (v)
+
+Solve the inequality involving absolute value:
+$$
+|x^2 - 4| < 5
+$$
+
+:::sim{type="absolute-quadratic" preset="q4-v"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Use the Bounded Absolute Value Property
+For any positive constant $c > 0$, the inequality $|A| < c$ is mathematically equivalent to the double inequality:
+$$
+-c < A < c
+$$
+Substituting $A = x^2 - 4$ and $c = 5$:
+$$
+-5 < x^2 - 4 < 5
+$$
+
+#### Step 2: Add 4 to All Three Parts
+$$
+\begin{aligned}
+-5 + 4 &< x^2 < 5 + 4 \\
+-1 &< x^2 < 9
+\end{aligned}
+$$
+
+#### Step 3: Solve the Two Inequalities
+This compound inequality consists of two simultaneous conditions:
+1. **Left Part**: $x^2 > -1$
+   Since the square of any real number is always non-negative ($x^2 \ge 0$), this condition holds unconditionally for all $x \in \mathbb{R}$.
+2. **Right Part**: $x^2 < 9$
+   Taking the square root:
+   $$
+   |x| < 3 \iff -3 < x < 3
+   $$
+
+#### Step 4: Find the Intersection
+Intersecting $\mathbb{R}$ with $(-3, 3)$ yields:
+$$
+x \in (-3, 3)
+$$
+
+---
+
+### Verification Table
+
+| $x$ | $x^2 - 4$ | LHS $= \lvert x^2 - 4 \rvert$ | RHS | Condition $\lvert x^2-4 \rvert < 5$? |
+| :--- | :--- | :--- | :--- | :--- |
+| $-4$ (outside) | $16 - 4 = 12$ | $12$ | $5$ | False ($12 \not< 5$) |
+| **$-3$ (boundary)** | **$9 - 4 = 5$** | **$5$** | **$5$** | **Equality boundary (Open circle)** |
+| $0$ (inside) | $-4$ | $4$ | $5$ | **True ($4 < 5$) $\checkmark$** |
+| $2$ (inside) | $0$ | $0$ | $5$ | **True ($0 < 5$) $\checkmark$** |
+| **$3$ (boundary)** | **$9 - 4 = 5$** | **$5$** | **$5$** | **Equality boundary (Open circle)** |
+| $4$ (outside) | $12$ | $12$ | $5$ | False ($12 \not< 5$) |
+
+---
+
+### Final Answer
 
 $$
-\boxed{(-3,3)}
+\boxed{x \in (-3, 3) \quad \text{or} \quad -3 < x < 3}
 $$

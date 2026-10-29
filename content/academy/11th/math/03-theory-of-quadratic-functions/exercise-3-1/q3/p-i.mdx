@@ -1,14 +1,79 @@
 ---
 title: "Exercise 3.1 — Question 3 (i)"
-description: "Inverse of x^2-3 with x<=0."
+description: "Find the inverse function f⁻¹(x) with domain and range for f(x) = x² - 3, x ≤ 0."
 ---
 
-## (i)
+# Question 3 (i)
+
+Find the inverse function $f^{-1}(x)$, state the domain and range of $f^{-1}$, and justify the selection of the radical sign:
+$$
+f(x) = x^2 - 3, \quad x \le 0
+$$
+
+:::sim{type="quadratic-inverse" preset="q3-i"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Determine the Range of $f(x)$
+Given the restricted domain $\text{Dom}(f) = (-\infty, 0]$:
+$$
+x \le 0 \implies x^2 \ge 0 \implies x^2 - 3 \ge -3
+$$
+As $x \to -\infty$, $x^2 \to \infty$. Therefore, the range of $f(x)$ is:
+$$
+\text{Ran}(f) = [-3, \infty)
+$$
+
+#### Step 2: Solve for $x$ in Terms of $y$
+Set $y = f(x)$ and isolate $x$:
+$$
+\begin{aligned}
+y &= x^2 - 3 \\
+x^2 &= y + 3 \\
+x &= \pm\sqrt{y + 3}
+\end{aligned}
+$$
+
+#### Step 3: Justify the Selection of the Radical Sign ($\pm$)
+Because the domain of $f$ is explicitly restricted to $x \le 0$, $x$ cannot take positive values. Hence, we **must reject the positive branch** and choose the negative square root:
+$$
+x = -\sqrt{y + 3}
+$$
+
+#### Step 4: Swap Variables and State the Inverse Function
+Interchanging $x$ and $y$ gives the inverse formula:
+$$
+f^{-1}(x) = -\sqrt{x + 3}
+$$
+By the fundamental property of inverse functions:
+$$
+\begin{aligned}
+\text{Dom}(f^{-1}) &= \text{Ran}(f) = [-3, \infty) \\
+\text{Ran}(f^{-1}) &= \text{Dom}(f) = (-\infty, 0]
+\end{aligned}
+$$
+
+---
+
+### Verification Table
+
+| $x$ on $f$ | $y = f(x) = x^2 - 3$ | Point on $f$ | Point on $f^{-1}$ $(y, x)$ | Evaluation $f^{-1}(y) = -\sqrt{y+3}$ |
+| :--- | :--- | :--- | :--- | :--- |
+| $-3$ | $(-3)^2 - 3 = 6$ | $(-3, 6)$ | $(6, -3)$ | $-\sqrt{6 + 3} = -\sqrt{9} = -3 \quad \checkmark$ |
+| $-2$ | $(-2)^2 - 3 = 1$ | $(-2, 1)$ | $(1, -2)$ | $-\sqrt{1 + 3} = -\sqrt{4} = -2 \quad \checkmark$ |
+| **$0$** | **$0^2 - 3 = -3$** | **$(0, -3)$** | **$(-3, 0)$** | **$-\sqrt{-3 + 3} = -0 = 0 \quad \checkmark$** |
+
+---
+
+### Final Answer
 
 $$
-\boxed{f^{-1}(x)=-\sqrt{x+3}}
+\boxed{f^{-1}(x) = -\sqrt{x + 3}}
 $$
 
 $$
-\boxed{\text{Dom}(f^{-1})=[-3,\infty),\;\text{Ran}(f^{-1})=(-\infty,0]}
+\boxed{\text{Dom}(f^{-1}) = [-3, \infty), \quad \text{Ran}(f^{-1}) = (-\infty, 0]}
 $$

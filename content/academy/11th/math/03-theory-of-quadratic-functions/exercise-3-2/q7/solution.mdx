@@ -1,49 +1,50 @@
 ---
-title: "Exercise 3.2 — Question 7 (Solution)"
-description: "Rocket height inequality (time interval)."
+title: "Exercise 3.2 — Question 7 Solution"
+description: "Time interval where rocket height h(t) = -5t^2 + 20t + 30 >= 40 metres."
 ---
 
-## Solution
+# Question 7: Rocket Altitude Flight Window
 
-Given:
+:::sim{type="rocket-trajectory"}
+:::
 
-$$
-h(t)=-5t^2+20t+30
-$$
+---
 
-We want $h(t)\ge 40$:
+## Step-by-Step Solution
 
-$$
--5t^2+20t+30\ge 40
-$$
+**Step 1: Set up the altitude inequality**
 
-$$
--5t^2+20t-10\ge 0
-$$
+The height must be at least $40\text{ m}$:
+$$-5t^2 + 20t + 30 \ge 40$$
 
-Divide by $-5$ (reverse inequality):
+$$-5t^2 + 20t - 10 \ge 0$$
 
-$$
-t^2-4t+2\le 0
-$$
+Divide by $-5$ (reversing the inequality sign from $\ge$ to $\le$):
+$$t^2 - 4t + 2 \le 0$$
 
-Solve $t^2-4t+2=0$:
+**Step 2: Find boundary entry and exit times**
 
-$$
-\begin{aligned}
- t&=\frac{4\pm\sqrt{16-8}}{2}\\
- &=\frac{4\pm\sqrt{8}}{2}\\
- &=\frac{4\pm 2\sqrt{2}}{2}\\
- &=2\pm\sqrt{2}
-\end{aligned}
-$$
+Solve the boundary quadratic equation $t^2 - 4t + 2 = 0$:
+$$t = \frac{-(-4) \pm \sqrt{(-4)^2 - 4(1)(2)}}{2(1)}$$
 
-Since the parabola opens upward, $\le 0$ holds between the roots:
+$$t = \frac{4 \pm \sqrt{16 - 8}}{2} = \frac{4 \pm \sqrt{8}}{2}$$
 
-$$
-\boxed{2-\sqrt{2}\le t\le 2+\sqrt{2}}
-$$
+Simplify the radical ($\sqrt{8} = 2\sqrt{2}$):
+$$t = \frac{4 \pm 2\sqrt{2}}{2} = 2 \pm \sqrt{2}$$
 
-$$
-\boxed{0.586\lesssim t\lesssim 3.414\ \text{seconds}}
-$$
+Numerical evaluation ($\sqrt{2} \approx 1.414$):
+- Ascent threshold ($t_1$): $t_1 = 2 - \sqrt{2} \approx 0.59\text{ seconds}$
+- Descent threshold ($t_2$): $t_2 = 2 + \sqrt{2} \approx 3.41\text{ seconds}$
+
+**Step 3: Determine the target interval**
+
+For an upward-opening parabola $t^2 - 4t + 2 \le 0$, the inequality holds on the closed interval between its roots:
+$$2 - \sqrt{2} \le t \le 2 + \sqrt{2}$$
+
+**Step 4: Check apex and boundaries**
+
+- At $t = 2 - \sqrt{2} \approx 0.586\text{ s}$: $h(0.586) = 40\text{ m}$ $\checkmark$
+- At apex $t = 2\text{ s}$: $h(2) = -5(4) + 20(2) + 30 = 50\text{ m} \ge 40\text{ m}$ $\checkmark$
+- At $t = 2 + \sqrt{2} \approx 3.414\text{ s}$: $h(3.414) = 40\text{ m}$ $\checkmark$
+
+$$\boxed{\text{Time Interval: } [2 - \sqrt{2}, \; 2 + \sqrt{2}] \text{ seconds} \quad (\approx [0.59\text{ s}, \; 3.41\text{ s}])}$$

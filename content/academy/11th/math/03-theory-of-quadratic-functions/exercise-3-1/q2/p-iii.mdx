@@ -1,14 +1,78 @@
 ---
 title: "Exercise 3.1 — Question 2 (iii)"
-description: "Vertex, domain and range for -x^2+2x-8."
+description: "Locate the vertex point, sketch the curve, and determine domain and range for f(x) = -x² + 2x - 8."
 ---
 
-## (iii)
+# Question 2 (iii)
+
+Locate the vertex point, state whether it is a maximum or minimum, sketch the curve, and determine the domain and range of the function:
+$$
+f(x) = -x^2 + 2x - 8
+$$
+
+:::sim{type="quadratic-vertex" preset="q2-iii"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Identify Parameters and Vertex
+For $f(x) = ax^2 + bx + c$:
+$$
+a = -1, \quad b = 2, \quad c = -8
+$$
+Since $a = -1 < 0$, the parabola opens **downwards**, meaning the vertex is an absolute **maximum point**.
+
+The $x$-coordinate of the vertex $h$:
+$$
+h = -\frac{b}{2a} = -\frac{2}{2(-1)} = 1
+$$
+The $y$-coordinate $k$:
+$$
+k = f(1) = -(1)^2 + 2(1) - 8 = -1 + 2 - 8 = -7
+$$
+The vertex is $(1, -7)$.
+
+#### Step 2: Intercepts & Discriminant
+- **$y$-intercept**: $f(0) = -8 \implies (0, -8)$.
+- **Discriminant**: $\Delta = b^2 - 4ac = (2)^2 - 4(-1)(-8) = 4 - 32 = -28 < 0$.
+  Because the discriminant is negative and $a < 0$, the parabola lies **entirely below the $x$-axis** and has **no real $x$-intercepts**.
+- **Axis of Symmetry**:
+  $$
+  x = 1
+  $$
+
+#### Step 3: Domain and Range
+- **Domain**: Defined for every real number:
+  $$
+  \text{Domain} = \mathbb{R} = (-\infty, \infty)
+  $$
+- **Range**: Since the maximum peak is at $y = -7$ and the parabola extends downwards to $-\infty$:
+  $$
+  \text{Range} = (-\infty, -7]
+  $$
+
+---
+
+### Verification Table
+
+| $x$ | $f(x) = -(x-1)^2 - 7$ | Coordinate $(x, y)$ | Characteristic |
+| :--- | :--- | :--- | :--- |
+| $-1$ | $-(-2)^2 - 7 = -4 - 7$ | $(-1, -11)$ | Descending left branch |
+| $0$ | $-(-1)^2 - 7 = -1 - 7$ | $(0, -8)$ | $y$-intercept |
+| **$1$** | **$-(0)^2 - 7$** | **$(1, -7)$** | **Maximum Vertex** |
+| $2$ | $-(1)^2 - 7 = -1 - 7$ | $(2, -8)$ | Symmetric partner to $x=0$ |
+| $3$ | $-(2)^2 - 7 = -4 - 7$ | $(3, -11)$ | Symmetric partner to $x=-1$ |
+
+---
+
+### Final Answer
 
 $$
-\boxed{\text{Maximum point }(1,-7)}
+\boxed{\text{Maximum point: } (1, -7)}
 $$
 
 $$
-\boxed{\text{Domain }\mathbb{R},\;\text{Range }(-\infty,-7]}
+\boxed{\text{Domain: } \mathbb{R}, \quad \text{Range: } (-\infty, -7]}
 $$

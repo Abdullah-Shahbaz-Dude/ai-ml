@@ -1,13 +1,64 @@
 ---
 title: "Exercise 3.2 — Question 7 (Theory)"
-description: "Solving a quadratic inequality in a time context."
+description: "Theoretical analysis of projectile motion, vertex apex altitude, and quadratic inequality intervals."
 ---
 
-## Key idea
+# Projectile Dynamics: Trajectory Parabola & Altitude Windows
 
-To solve $ax^2+bx+c\le 0$:
+In ballistics and aerospace physics, the vertical altitude of an unguided rocket or projectile subject to uniform gravitational acceleration is modeled by a concave downward parabolic function of time.
 
-- Find the roots.
-- Use interval reasoning (for $a>0$, the expression is $\le 0$ between the roots).
+---
 
-Then interpret in context (time intervals).
+## 1. The Classical Projectile Height Function
+
+From Newton's second law of motion ($F = m a = -m g$), the instantaneous altitude $h(t)$ at time $t$ is:
+$$h(t) = -\frac{1}{2} g t^2 + v_0 t + h_0$$
+
+where:
+- $g = \text{effective gravitational acceleration}$ (in metric units, $-\frac{1}{2}g \approx -4.9 \text{ to } -5 \text{ m/s}^2$)
+- $v_0 = \text{initial upward vertical launch velocity (m/s)}$
+- $h_0 = \text{initial launchpad elevation above ground (m)}$
+- $t = \text{time elapsed since liftoff (s)}$
+
+---
+
+## 2. Vertex Properties (Apex Summit)
+
+Since the leading coefficient is strictly negative ($a < 0$), the parabola opens downward and possesses a global maximum (the **apex**).
+
+### Time to Peak Elevation:
+$$t_{\text{apex}} = -\frac{v_0}{2a} = \frac{v_0}{g}$$
+
+### Maximum Peak Altitude:
+$$h_{\max} = h(t_{\text{apex}}) = h_0 + \frac{v_0^2}{2g}$$
+
+---
+
+## 3. Threshold Altitude Inequality & Direction Reversal
+
+To find the time interval during which the projectile remains at or above a target elevation $H_{\text{target}}$:
+$$h(t) \ge H_{\text{target}}$$
+$$-\frac{1}{2}g t^2 + v_0 t + h_0 \ge H_{\text{target}}$$
+$$-\frac{1}{2}g t^2 + v_0 t + (h_0 - H_{\text{target}}) \ge 0$$
+
+### Critical Algebraic Step: Inequality Reversal
+Dividing an inequality across by a negative coefficient **reverses the inequality operator from $\ge$ to $\le$**:
+$$\frac{-\frac{1}{2}g t^2 + v_0 t + (h_0 - H_{\text{target}})}{-\frac{1}{2}g} \le 0$$
+$$t^2 - \frac{2v_0}{g} t + \frac{2(H_{\text{target}} - h_0)}{g} \le 0$$
+
+Let this normalized quadratic be:
+$$t^2 - B t + C \le 0$$
+
+---
+
+## 4. Bounded Flight Window Interval
+
+The roots of the boundary equation $t^2 - B t + C = 0$ represent the ascending crossing time $t_1$ and descending crossing time $t_2$:
+$$t = \frac{B \pm \sqrt{B^2 - 4C}}{2}$$
+$$t_1 = \frac{B - \sqrt{B^2 - 4C}}{2} \quad (\text{Ascending Entry Time})$$
+$$t_2 = \frac{B + \sqrt{B^2 - 4C}}{2} \quad (\text{Descending Exit Time})$$
+
+Because the leading coefficient is $+1 > 0$, the quadratic $t^2 - Bt + C \le 0$ is non-positive **between the roots**:
+$$\boxed{t \in [t_1, \; t_2]}$$
+
+During this closed time interval, the rocket is at least $H_{\text{target}}$ metres above the ground.

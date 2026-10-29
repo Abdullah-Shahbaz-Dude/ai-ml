@@ -1,14 +1,51 @@
 ---
 title: "Exercise 3.2 — Question 3 (Theory)"
-description: "Equations with price/rate changes."
+description: "Mathematical theory of revenue conservation, unit price elasticity, and volume discounts."
 ---
 
-## Key idea
+# Mathematical Modeling: Revenue Conservation & Unit Rates
 
-When total money is fixed:
+When a merchant liquidates an inventory stock under a fixed total revenue target $R$, the quantity sold $x$ and the unit price $p$ form a hyperbola of constant revenue.
 
-$$
-(\text{quantity})\times(\text{rate})=\text{constant}
-$$
+---
 
-A change in quantity and rate often produces a rational equation that reduces to a quadratic after clearing denominators.
+## 1. The Revenue Invariant
+
+Let:
+- $R = \text{total revenue realized}$
+- $x = \text{volume of merchandise sold (in standard units / dozens)}$
+- $p = \text{selling rate per unit (in Rs. per unit)}$
+
+The fundamental economic identity states:
+$$R = x \cdot p \implies p(x) = \frac{R}{x}$$
+
+If the merchant had available an additional volume $\Delta x$ sold at a discounted rate $(p - \Delta p)$ that preserves the identical total revenue:
+$$R = (x + \Delta x)(p - \Delta p)$$
+
+---
+
+## 2. Derivation of the Master Quadratic
+
+Equating the rate differential:
+$$p - (p - \Delta p) = \Delta p$$
+$$\frac{R}{x} - \frac{R}{x + \Delta x} = \Delta p$$
+
+Simplifying:
+$$\frac{R(x + \Delta x) - Rx}{x(x + \Delta x)} = \Delta p$$
+$$\frac{R \cdot \Delta x}{x^2 + \Delta x \cdot x} = \Delta p$$
+
+Cross-multiplication gives the characteristic second-degree polynomial equation:
+$$x^2 + \Delta x \cdot x - \frac{R \cdot \Delta x}{\Delta p} = 0$$
+
+---
+
+## 3. Factoring & Discriminant Properties
+
+Let $K = \dfrac{R \cdot \Delta x}{\Delta p}$. The discriminant $\Delta_D$ is:
+$$\Delta_D = (\Delta x)^2 - 4(1)(-K) = (\Delta x)^2 + 4K > 0$$
+
+Since $\Delta_D > (\Delta x)^2$, the square root satisfies $\sqrt{\Delta_D} > \Delta x$. This guarantees:
+1. **One strictly positive root**: $x = \dfrac{-\Delta x + \sqrt{\Delta_D}}{2} > 0$.
+2. **One strictly negative root**: $x = \dfrac{-\Delta x - \sqrt{\Delta_D}}{2} < 0$.
+
+Because inventory volume cannot be negative, the positive root is the unique physically meaningful solution.

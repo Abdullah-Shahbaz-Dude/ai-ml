@@ -1,14 +1,77 @@
 ---
 title: "Exercise 3.1 — Question 2 (vi)"
-description: "Vertex, domain and range for 6-x-x^2."
+description: "Locate the vertex point, sketch the curve, and determine domain and range for f(x) = 6 - x - x²."
 ---
 
-## (vi)
+# Question 2 (vi)
+
+Locate the vertex point, state whether it is a maximum or minimum, sketch the curve, and determine the domain and range of the function:
+$$
+f(x) = 6 - x - x^2 = -x^2 - x + 6
+$$
+
+:::sim{type="quadratic-vertex" preset="q2-vi"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Identify Parameters and Vertex
+Rewriting in standard descending order $f(x) = ax^2 + bx + c$:
+$$
+a = -1, \quad b = -1, \quad c = 6
+$$
+Since $a = -1 < 0$, the parabola opens **downwards**, which means the vertex is an absolute **maximum point**.
+
+The $x$-coordinate of the vertex $h$:
+$$
+h = -\frac{b}{2a} = -\frac{-1}{2(-1)} = -\frac{1}{2} = -0.5
+$$
+The $y$-coordinate $k$:
+$$
+k = f\left(-\frac{1}{2}\right) = 6 - \left(-\frac{1}{2}\right) - \left(-\frac{1}{2}\right)^2 = 6 + \frac{1}{2} - \frac{1}{4} = \frac{24 + 2 - 1}{4} = \frac{25}{4} = 6.25
+$$
+The vertex is located at $\left(-\frac{1}{2}, \frac{25}{4}\right)$.
+
+#### Step 2: Intercepts & Axis of Symmetry
+- **$y$-intercept**: $f(0) = 6 \implies (0, 6)$.
+- **$x$-intercepts**: Factor $-x^2 - x + 6 = -(x^2 + x - 6) = -(x + 3)(x - 2) = 0 \implies x = -3$ and $x = 2$.
+- **Axis of Symmetry**:
+  $$
+  x = -\frac{1}{2} = -0.5
+  $$
+
+#### Step 3: Domain and Range
+- **Domain**: Defined for all real numbers:
+  $$
+  \text{Domain} = \mathbb{R} = (-\infty, \infty)
+  $$
+- **Range**: The highest peak on the curve is $y = 6.25 = \frac{25}{4}$, and the curve descends downwards to $-\infty$:
+  $$
+  \text{Range} = \left(-\infty, \frac{25}{4}\right] = (-\infty, 6.25]
+  $$
+
+---
+
+### Verification Table
+
+| $x$ | $f(x) = -(x+3)(x-2)$ | Coordinate $(x, y)$ | Characteristic |
+| :--- | :--- | :--- | :--- |
+| $-3$ | $-(0)(-5)$ | $(-3, 0)$ | Root ($x$-intercept) |
+| $-1$ | $-(2)(-3)$ | $(-1, 6)$ | Symmetric partner to $x=0$ |
+| **$-0.5$** | **$-(2.5)(-2.5)$** | **$(-0.5, 6.25)$** | **Maximum Vertex** |
+| $0$ | $-(3)(-2)$ | $(0, 6)$ | $y$-intercept |
+| $2$ | $-(5)(0)$ | $(2, 0)$ | Root ($x$-intercept) |
+
+---
+
+### Final Answer
 
 $$
-\boxed{\text{Maximum point }\left(-\frac{1}{2},\frac{25}{4}\right)}
+\boxed{\text{Maximum point: } \left(-\frac{1}{2}, \frac{25}{4}\right)}
 $$
 
 $$
-\boxed{\text{Domain }\mathbb{R},\;\text{Range }\left(-\infty,\frac{25}{4}\right]}
+\boxed{\text{Domain: } \mathbb{R}, \quad \text{Range: } \left(-\infty, \frac{25}{4}\right]}
 $$

@@ -1,11 +1,52 @@
 ---
 title: "Exercise 3.2 — Question 2 (Theory)"
-description: "Modeling a word problem into a quadratic."
+description: "Mathematical modeling of unit price and quantity trade-offs under fixed total expenditure."
 ---
 
-## Key idea
+# Mathematical Modeling: Unit Price & Expenditure Trade-Offs
 
-- Let the unknown quantity be a variable.
-- Express rates/prices using fractions.
-- Build an equation from “same total money/work/distance”.
-- Solve the quadratic and reject values that are not meaningful.
+In microeconomic and algebraic problem-solving, a purchase scenario with fixed total expenditure $C$ establishes an inverse hyperbolic relationship between quantity and unit price.
+
+---
+
+## 1. The Fundamental Expenditure Relation
+
+Let:
+- $C = \text{total constant budget / expenditure}$
+- $x = \text{number of items purchased} \quad (x \in \mathbb{R}^+, \; x > 0)$
+
+The **uniform unit price** (rate per item) $r(x)$ is defined by:
+$$r(x) = \frac{C}{x}$$
+
+Because $\dfrac{d}{dx} r(x) = -\dfrac{C}{x^2} < 0$, the rate is a strictly decreasing function of quantity $x$.
+
+---
+
+## 2. Formulating the Rate-Difference Equation
+
+Suppose an increase in quantity by $\Delta x$ units causes the unit rate to drop by $\Delta r$:
+$$r(x) - r(x + \Delta x) = \Delta r$$
+$$\frac{C}{x} - \frac{C}{x + \Delta x} = \Delta r$$
+
+Combining fractions across the Lowest Common Denominator $x(x + \Delta x)$:
+$$\frac{C(x + \Delta x) - Cx}{x(x + \Delta x)} = \Delta r$$
+$$\frac{C \cdot \Delta x}{x^2 + \Delta x \cdot x} = \Delta r$$
+
+Cross-multiplying gives the standard quadratic model:
+$$x^2 + \Delta x \cdot x - \frac{C \cdot \Delta x}{\Delta r} = 0$$
+
+---
+
+## 3. Physical Admissibility Condition
+
+For real-world physical goods (such as livestock, manufactured goods, or volume units):
+$$x \in \mathbb{R}^+, \quad x > 0$$
+
+Since the constant term $-\dfrac{C \cdot \Delta x}{\Delta r} < 0$, the quadratic equation:
+$$x^2 + \Delta x \cdot x - K = 0 \quad \left(K = \frac{C \cdot \Delta x}{\Delta r} > 0\right)$$
+
+always has two real roots of opposite signs:
+$$x_1 = \frac{-\Delta x + \sqrt{(\Delta x)^2 + 4K}}{2} > 0$$
+$$x_2 = \frac{-\Delta x - \sqrt{(\Delta x)^2 + 4K}}{2} < 0$$
+
+The negative root $x_2$ is discarded on physical grounds, leaving $x_1$ as the unique admissible solution.

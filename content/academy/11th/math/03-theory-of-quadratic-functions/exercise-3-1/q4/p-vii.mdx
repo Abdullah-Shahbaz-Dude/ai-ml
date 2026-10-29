@@ -1,10 +1,94 @@
 ---
 title: "Exercise 3.1 — Question 4 (vii)"
-description: "Solve |x^2-5x+6|<=x+2."
+description: "Solve the absolute value inequality |x² - 5x + 6| ≤ x + 2."
 ---
 
-## (vii)
+# Question 4 (vii)
+
+Solve the inequality involving absolute value:
+$$
+|x^2 - 5x + 6| \le x + 2
+$$
+
+:::sim{type="absolute-quadratic" preset="q4-vii"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Establish the Domain Restriction
+Since the absolute value on the left-hand side is non-negative, a real solution requires the right-hand side to be non-negative:
+$$
+x + 2 \ge 0 \implies x \ge -2
+$$
+
+#### Step 2: Set Up the Double Inequality
+For any non-negative RHS, $|A| \le B \iff -B \le A \le B$:
+$$
+-(x + 2) \le x^2 - 5x + 6 \le x + 2
+$$
+This splits into a system of two simultaneous inequalities.
+
+#### Step 3: Solve Inequality 1 (Upper Bound)
+$$
+\begin{aligned}
+x^2 - 5x + 6 &\le x + 2 \\
+x^2 - 6x + 4 &\le 0
+\end{aligned}
+$$
+Find the roots of the equation $x^2 - 6x + 4 = 0$:
+$$
+x = \frac{-(-6) \pm\sqrt{(-6)^2 - 4(1)(4)}}{2(1)} = \frac{6 \pm\sqrt{36 - 16}}{2} = \frac{6 \pm\sqrt{20}}{2} = 3 \pm\sqrt{5}
+$$
+Numerically: $3 - \sqrt{5} \approx 0.764$ and $3 + \sqrt{5} \approx 5.236$.
+Because the parabola opens upwards, it is non-positive **between the roots**:
+$$
+x \in [3 - \sqrt{5}, \; 3 + \sqrt{5}]
+$$
+
+#### Step 4: Solve Inequality 2 (Lower Bound)
+$$
+\begin{aligned}
+x^2 - 5x + 6 &\ge -(x + 2) \\
+x^2 - 5x + 6 &\ge -x - 2 \\
+x^2 - 4x + 8 &\ge 0
+\end{aligned}
+$$
+Examine the discriminant of $x^2 - 4x + 8$:
+$$
+\Delta = (-4)^2 - 4(1)(8) = 16 - 32 = -16 < 0
+$$
+Since $\Delta < 0$ and $a = 1 > 0$, the quadratic $x^2 - 4x + 8$ is strictly positive for all $x \in \mathbb{R}$. This condition is satisfied unconditionally for every real number!
+
+#### Step 5: Intersect All Solution Sets
+Intersecting:
+1. $x \in [3 - \sqrt{5}, 3 + \sqrt{5}]$
+2. $x \in \mathbb{R}$
+3. $x \ge -2$ (note $3 - \sqrt{5} \approx 0.764 > -2$, so this is fully respected)
+
+The final solution interval is:
+$$
+x \in [3 - \sqrt{5}, \; 3 + \sqrt{5}] \approx [0.764, \; 5.236]
+$$
+
+---
+
+### Verification Table
+
+| $x$ | $x^2 - 5x + 6$ | LHS $= \lvert x^2-5x+6 \rvert$ | RHS $= x + 2$ | Valid? |
+| :--- | :--- | :--- | :--- | :--- |
+| $0$ (outside) | $6$ | $6$ | $2$ | False ($6 \not\le 2$) |
+| **$3-\sqrt{5} \approx 0.764$** | $2.764$ | $2.764$ | $2.764$ | **Boundary Equality $\checkmark$** |
+| $2$ (inside) | $0$ | $0$ | $4$ | **True ($0 \le 4$) $\checkmark$** |
+| $3$ (inside) | $0$ | $0$ | $5$ | **True ($0 \le 5$) $\checkmark$** |
+| **$3+\sqrt{5} \approx 5.236$** | $7.236$ | $7.236$ | $7.236$ | **Boundary Equality $\checkmark$** |
+| $6$ (outside) | $12$ | $12$ | $8$ | False ($12 \not\le 8$) |
+
+---
+
+### Final Answer
 
 $$
-\boxed{[3-\sqrt{5},\,3+\sqrt{5}]}
+\boxed{x \in [3 - \sqrt{5}, \; 3 + \sqrt{5}] \approx [0.764, \; 5.236]}
 $$

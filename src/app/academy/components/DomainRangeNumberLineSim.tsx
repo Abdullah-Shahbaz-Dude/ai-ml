@@ -9,7 +9,10 @@ export type Q4PartPreset =
   | "part-iv"
   | "part-v"
   | "q7-part-i"
-  | "q8-part-i";
+  | "q8-part-i"
+  | "ex2"
+  | "ex3"
+  | "ex4";
 
 type Props = {
   initialX?: number;
@@ -38,8 +41,9 @@ interface PresetConfig {
     text: string;
     col: string;
   };
-  domainType: "infinite" | "right-ray" | "punctured";
+  domainType: "infinite" | "right-ray" | "punctured" | "two-rays" | "double-punctured";
   domainBound?: number;
+  domainBound2?: number;
   rangeType: "infinite" | "right-ray" | "left-ray" | "punctured";
   rangeBound?: number;
   graphBounds: {
@@ -463,6 +467,153 @@ const PRESET_CONFIGS: Record<Q4PartPreset, PresetConfig> = {
     rangeBound: 2,
     graphBounds: { minX: -6, maxX: 6, minY: -8, maxY: 10 },
   },
+
+  ex2: {
+    title: "Example 2: f(x) = x²",
+    funcFormula: "f(x) = x²",
+    funcDescription: "Quadratic function mapping every real number to a non-negative real output.",
+    domainBadge: "D = ℝ = (-∞, ∞)",
+    rangeBadge: "R = [0, ∞)",
+    defaultX: 2,
+    sliderMin: -5,
+    sliderMax: 5,
+    sliderStep: 0.5,
+    presets: [-4, -2, -1, 0, 1, 2, 4],
+    lineMin: -6,
+    lineMax: 6,
+    ticks: [-6, -4, -2, 0, 2, 4, 6],
+    domainCondition: () => ({ isValid: true }),
+    calculateY: (x) => Math.round(x * x * 100) / 100,
+    getFeedback: (x, y) => {
+      if (x === 0) {
+        return {
+          type: "vertex",
+          title: "Global Minimum Vertex (0, 0)",
+          text: "At x = 0: f(0) = 0² = 0. This is the minimum output; squares of real numbers are never negative, so the range begins at 0: [0, ∞).",
+          col: "text-emerald-700 bg-emerald-50 border-emerald-200",
+        };
+      }
+      if (x < 0) {
+        return {
+          type: "negative-sq",
+          title: `Negative Input Squared: f(${x}) = ${y}`,
+          text: `Multiplying two negative numbers produces a positive result: (${x})² = +${y} ≥ 0. Notice that f(${x}) = f(${-x}) = ${y}.`,
+          col: "text-blue-700 bg-blue-50 border-blue-200",
+        };
+      }
+      return {
+        type: "positive-sq",
+        title: `Positive Input Squared: f(${x}) = ${y}`,
+        text: `Input x = ${x} yields f(${x}) = ${y} ≥ 0. The output is always in [0, ∞).`,
+        col: "text-teal-700 bg-teal-50 border-teal-200",
+      };
+    },
+    domainType: "infinite",
+    rangeType: "right-ray",
+    rangeBound: 0,
+    graphBounds: { minX: -4, maxX: 4, minY: -2, maxY: 16 },
+  },
+
+  ex3: {
+    title: "Example 3: f(x) = x / (x² - 4)",
+    funcFormula: "f(x) = x / (x² - 4)",
+    funcDescription: "Rational function with vertical asymptotes at x = -2 and x = 2 where denominator x² - 4 = 0.",
+    domainBadge: "D = ℝ \\ {-2, 2}",
+    rangeBadge: "R = ℝ = (-∞, ∞)",
+    defaultX: 0,
+    sliderMin: -5,
+    sliderMax: 5,
+    sliderStep: 0.25,
+    presets: [-4, -2.5, -2, 0, 1, 2, 2.5, 4],
+    lineMin: -6,
+    lineMax: 6,
+    ticks: [-6, -4, -2, 0, 2, 4, 6],
+    domainCondition: (x) => ({
+      isValid: Math.abs(x) !== 2,
+      reason: Math.abs(x) === 2 ? `Denominator (${x})² - 4 = 0. Division by zero is undefined in ℝ!` : undefined,
+    }),
+    calculateY: (x) => (Math.abs(x) === 2 ? null : Math.round((x / (x * x - 4)) * 1000) / 1000),
+    getFeedback: (x, y) => {
+      if (Math.abs(x) === 2) {
+        return {
+          type: "asymptote",
+          title: `Vertical Asymptote at x = ${x}`,
+          text: `Substituting x = ${x} makes the denominator (${x})² - 4 = 0: f(${x}) = ${x}/0. Division by zero is undefined in ℝ! Hence ${x} is excluded from the domain.`,
+          col: "text-rose-700 bg-rose-50 border-rose-200",
+        };
+      }
+      if (x === 0) {
+        return {
+          type: "origin",
+          title: "Origin Crossing: (0, 0)",
+          text: "At x = 0, numerator is 0 while denominator is -4: f(0) = 0 / -4 = 0. Graph passes through the origin.",
+          col: "text-emerald-700 bg-emerald-50 border-emerald-200",
+        };
+      }
+      return {
+        type: "valid",
+        title: `Valid Rational Value: f(${x}) = ${y}`,
+        text: `Input x = ${x} yields real output f(${x}) = ${x} / (${x * x} - 4) = ${y}. Since x = (1 ± √(1 + 16y²)) / (2y) is defined for every real y, the range is all of ℝ!`,
+        col: "text-slate-700 bg-slate-50 border-slate-200",
+      };
+    },
+    domainType: "double-punctured",
+    domainBound: -2,
+    domainBound2: 2,
+    rangeType: "infinite",
+    graphBounds: { minX: -5, maxX: 5, minY: -5, maxY: 5 },
+  },
+
+  ex4: {
+    title: "Example 4: f(x) = √(x² - 9)",
+    funcFormula: "f(x) = √(x² - 9)",
+    funcDescription: "Radical function requiring radicand x² - 9 ≥ 0. Domain splits into two rays: (-∞, -3] ∪ [3, ∞).",
+    domainBadge: "D = (-∞, -3] ∪ [3, ∞)",
+    rangeBadge: "R = [0, ∞)",
+    defaultX: 4,
+    sliderMin: -6,
+    sliderMax: 6,
+    sliderStep: 0.5,
+    presets: [-5, -4, -3, 0, 3, 4, 5],
+    lineMin: -6,
+    lineMax: 6,
+    ticks: [-6, -4, -3, 0, 3, 4, 6],
+    domainCondition: (x) => ({
+      isValid: x * x - 9 >= 0,
+      reason: x * x - 9 < 0 ? `Radicand (${x})² - 9 = ${x * x - 9} < 0. Square root of a negative is non-real!` : undefined,
+    }),
+    calculateY: (x) => (x * x - 9 < 0 ? null : Math.round(Math.sqrt(x * x - 9) * 100) / 100),
+    getFeedback: (x, y) => {
+      if (Math.abs(x) < 3) {
+        return {
+          type: "invalid",
+          title: `Forbidden Interval (-3, 3): x = ${x}`,
+          text: `For x = ${x}: (${x})² - 9 = ${x * x - 9} < 0. Taking the square root gives non-real complex numbers! Thus the interval (-3, 3) is strictly excluded.`,
+          col: "text-rose-700 bg-rose-50 border-rose-200",
+        };
+      }
+      if (Math.abs(x) === 3) {
+        return {
+          type: "boundary",
+          title: `Boundary Endpoint (${x}, 0)`,
+          text: `At critical root x = ${x}: f(${x}) = √(9 - 9) = √0 = 0. This is the minimum output, so range starts at 0: [0, ∞).`,
+          col: "text-emerald-700 bg-emerald-50 border-emerald-200",
+        };
+      }
+      return {
+        type: "valid",
+        title: `Valid Non-Negative Radical: f(${x}) = ${y}`,
+        text: `For x = ${x}: (${x})² - 9 = ${x * x - 9} ≥ 0, giving real principal root f(${x}) = √${x * x - 9} ≈ ${y} ≥ 0.`,
+        col: "text-teal-700 bg-teal-50 border-teal-200",
+      };
+    },
+    domainType: "two-rays",
+    domainBound: -3,
+    domainBound2: 3,
+    rangeType: "right-ray",
+    rangeBound: 0,
+    graphBounds: { minX: -6, maxX: 6, minY: -1, maxY: 6 },
+  },
 };
 
 export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }: Props) {
@@ -720,6 +871,105 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
       );
     }
 
+    if (preset === "ex2") {
+      const pts: string[] = [];
+      const step = 0.2;
+      for (let x = gMinX; x <= gMaxX; x += step) {
+        pts.push(`${toGraphX(x)},${toGraphY(x * x)}`);
+      }
+      return (
+        <>
+          <path d={`M ${pts.join(" L ")}`} fill="none" stroke="#00D2B4" strokeWidth="3" strokeLinecap="round" />
+          <circle cx={toGraphX(0)} cy={toGraphY(0)} r="5" fill="#00A890" stroke="#FFFFFF" strokeWidth="2" />
+          <text x={toGraphX(0)} y={toGraphY(0) + 16} fill="#0F172A" fontSize="10" fontWeight="700" textAnchor="middle">(0, 0) Vertex</text>
+          <circle cx={toGraphX(2)} cy={toGraphY(4)} r="4" fill="#00A890" stroke="#FFFFFF" strokeWidth="1.5" />
+          <text x={toGraphX(2) + 6} y={toGraphY(4) - 6} fill="#0F172A" fontSize="9" fontWeight="600">(2, 4)</text>
+          <circle cx={toGraphX(-2)} cy={toGraphY(4)} r="4" fill="#00A890" stroke="#FFFFFF" strokeWidth="1.5" />
+          <text x={toGraphX(-2) - 24} y={toGraphY(4) - 6} fill="#0F172A" fontSize="9" fontWeight="600">(-2, 4)</text>
+        </>
+      );
+    }
+
+    if (preset === "ex3") {
+      const asympX1 = toGraphX(-2);
+      const asympX2 = toGraphX(2);
+
+      const ptsLeft: string[] = [];
+      for (let x = gMinX; x <= -2.15; x += 0.1) {
+        ptsLeft.push(`${toGraphX(x)},${toGraphY(x / (x * x - 4))}`);
+      }
+
+      const ptsMid: string[] = [];
+      for (let x = -1.85; x <= 1.85; x += 0.1) {
+        ptsMid.push(`${toGraphX(x)},${toGraphY(x / (x * x - 4))}`);
+      }
+
+      const ptsRight: string[] = [];
+      for (let x = 2.15; x <= gMaxX; x += 0.1) {
+        ptsRight.push(`${toGraphX(x)},${toGraphY(x / (x * x - 4))}`);
+      }
+
+      return (
+        <>
+          {/* Vertical Asymptotes */}
+          <line x1={asympX1} y1={toGraphY(gMaxY)} x2={asympX1} y2={toGraphY(gMinY)} stroke="#EF4444" strokeWidth="1.5" strokeDasharray="4 4" />
+          <text x={asympX1 - 32} y={toGraphY(gMaxY) + 12} fill="#EF4444" fontSize="9" fontWeight="700">x = -2 (V.A.)</text>
+
+          <line x1={asympX2} y1={toGraphY(gMaxY)} x2={asympX2} y2={toGraphY(gMinY)} stroke="#EF4444" strokeWidth="1.5" strokeDasharray="4 4" />
+          <text x={asympX2 + 4} y={toGraphY(gMaxY) + 12} fill="#EF4444" fontSize="9" fontWeight="700">x = 2 (V.A.)</text>
+
+          {/* Curves */}
+          <path d={`M ${ptsLeft.join(" L ")}`} fill="none" stroke="#00D2B4" strokeWidth="3" strokeLinecap="round" />
+          <path d={`M ${ptsMid.join(" L ")}`} fill="none" stroke="#00D2B4" strokeWidth="3" strokeLinecap="round" />
+          <path d={`M ${ptsRight.join(" L ")}`} fill="none" stroke="#00D2B4" strokeWidth="3" strokeLinecap="round" />
+
+          {/* Origin Crossing */}
+          <circle cx={toGraphX(0)} cy={toGraphY(0)} r="5" fill="#00A890" stroke="#FFFFFF" strokeWidth="2" />
+          <text x={toGraphX(0) + 6} y={toGraphY(0) - 6} fill="#0F172A" fontSize="10" fontWeight="700">(0, 0)</text>
+        </>
+      );
+    }
+
+    if (preset === "ex4") {
+      const ptsLeft: string[] = [];
+      for (let x = gMinX; x <= -3; x += 0.1) {
+        ptsLeft.push(`${toGraphX(x)},${toGraphY(Math.sqrt(x * x - 9))}`);
+      }
+
+      const ptsRight: string[] = [];
+      for (let x = 3; x <= gMaxX; x += 0.1) {
+        ptsRight.push(`${toGraphX(x)},${toGraphY(Math.sqrt(x * x - 9))}`);
+      }
+
+      return (
+        <>
+          {/* Forbidden shaded region -3 < x < 3 */}
+          <rect
+            x={toGraphX(-3)}
+            y={toGraphY(gMaxY)}
+            width={toGraphX(3) - toGraphX(-3)}
+            height={toGraphY(gMinY) - toGraphY(gMaxY)}
+            fill="#FEE2E2"
+            opacity="0.55"
+          />
+          <text x={toGraphX(0)} y={toGraphY(2.5)} fill="#DC2626" fontSize="10" fontWeight="700" textAnchor="middle">
+            Forbidden Region: -3 &lt; x &lt; 3
+          </text>
+
+          {/* Left and Right Curves */}
+          <path d={`M ${ptsLeft.join(" L ")}`} fill="none" stroke="#00D2B4" strokeWidth="3.5" strokeLinecap="round" />
+          <path d={`M ${ptsRight.join(" L ")}`} fill="none" stroke="#00D2B4" strokeWidth="3.5" strokeLinecap="round" />
+
+          {/* Critical roots */}
+          <circle cx={toGraphX(-3)} cy={toGraphY(0)} r="5" fill="#00A890" stroke="#FFFFFF" strokeWidth="2" />
+          <text x={toGraphX(-3) - 10} y={toGraphY(0) - 8} fill="#0F172A" fontSize="10" fontWeight="700">(-3, 0)</text>
+
+          <circle cx={toGraphX(3)} cy={toGraphY(0)} r="5" fill="#00A890" stroke="#FFFFFF" strokeWidth="2" />
+          <text x={toGraphX(3) + 6} y={toGraphY(0) - 8} fill="#0F172A" fontSize="10" fontWeight="700">(3, 0)</text>
+        </>
+      );
+    }
+
     return null;
   };
 
@@ -871,6 +1121,20 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
                 <line x1={toLineX(config.domainBound) + 8} y1="28" x2={svgLineW - linePad} y2="28" stroke="#10B981" strokeWidth="8" strokeOpacity="0.25" />
               </>
             )}
+            {config.domainType === "double-punctured" && config.domainBound !== undefined && config.domainBound2 !== undefined && (
+              <>
+                <line x1={linePad} y1="28" x2={toLineX(config.domainBound) - 8} y2="28" stroke="#10B981" strokeWidth="8" strokeOpacity="0.25" />
+                <line x1={toLineX(config.domainBound) + 8} y1="28" x2={toLineX(config.domainBound2) - 8} y2="28" stroke="#10B981" strokeWidth="8" strokeOpacity="0.25" />
+                <line x1={toLineX(config.domainBound2) + 8} y1="28" x2={svgLineW - linePad} y2="28" stroke="#10B981" strokeWidth="8" strokeOpacity="0.25" />
+              </>
+            )}
+            {config.domainType === "two-rays" && config.domainBound !== undefined && config.domainBound2 !== undefined && (
+              <>
+                <line x1={linePad} y1="28" x2={toLineX(config.domainBound)} y2="28" stroke="#10B981" strokeWidth="8" strokeOpacity="0.25" />
+                <line x1={toLineX(config.domainBound2)} y1="28" x2={svgLineW - linePad} y2="28" stroke="#10B981" strokeWidth="8" strokeOpacity="0.25" />
+                <line x1={toLineX(config.domainBound)} y1="28" x2={toLineX(config.domainBound2)} y2="28" stroke="#EF4444" strokeWidth="4" strokeOpacity="0.2" strokeDasharray="3 3" />
+              </>
+            )}
 
             {/* Base axis line */}
             <line x1={linePad} y1="28" x2={svgLineW - linePad} y2="28" stroke="#0F172A" strokeWidth="2.5" />
@@ -895,6 +1159,18 @@ export default function DomainRangeNumberLineSim({ initialX, preset = "part-i" }
             )}
             {config.domainType === "punctured" && config.domainBound !== undefined && (
               <circle cx={toLineX(config.domainBound)} cy="28" r="5" fill="#FFFFFF" stroke="#EF4444" strokeWidth="2.5" />
+            )}
+            {config.domainType === "double-punctured" && config.domainBound !== undefined && config.domainBound2 !== undefined && (
+              <>
+                <circle cx={toLineX(config.domainBound)} cy="28" r="5" fill="#FFFFFF" stroke="#EF4444" strokeWidth="2.5" />
+                <circle cx={toLineX(config.domainBound2)} cy="28" r="5" fill="#FFFFFF" stroke="#EF4444" strokeWidth="2.5" />
+              </>
+            )}
+            {config.domainType === "two-rays" && config.domainBound !== undefined && config.domainBound2 !== undefined && (
+              <>
+                <circle cx={toLineX(config.domainBound)} cy="28" r="5" fill="#10B981" stroke="#0F172A" strokeWidth="2" />
+                <circle cx={toLineX(config.domainBound2)} cy="28" r="5" fill="#10B981" stroke="#0F172A" strokeWidth="2" />
+              </>
             )}
 
             {/* Active input dot */}

@@ -1,14 +1,88 @@
 ---
 title: "Exercise 3.1 — Question 3 (ii)"
-description: "Inverse of x^2+6x+4 with x<-3."
+description: "Find the inverse function f⁻¹(x) with domain and range for f(x) = x² + 6x + 4, x < -3."
 ---
 
-## (ii)
+# Question 3 (ii)
+
+Find the inverse function $f^{-1}(x)$, state the domain and range of $f^{-1}$, and justify the selection of the radical sign:
+$$
+f(x) = x^2 + 6x + 4, \quad x < -3
+$$
+
+:::sim{type="quadratic-inverse" preset="q3-ii"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Complete the Square & Determine the Range of $f(x)$
+Express $f(x)$ in vertex form:
+$$
+\begin{aligned}
+f(x) &= (x^2 + 6x + 9) - 9 + 4 \\
+&= (x + 3)^2 - 5
+\end{aligned}
+$$
+Given the domain restriction $x < -3$:
+$$
+x + 3 < 0 \implies (x + 3)^2 > 0 \implies (x + 3)^2 - 5 > -5
+$$
+Thus, the range of $f$ is strictly greater than $-5$:
+$$
+\text{Ran}(f) = (-5, \infty)
+$$
+
+#### Step 2: Solve for $x$ in Terms of $y$
+Set $y = (x + 3)^2 - 5$ and isolate $(x + 3)^2$:
+$$
+\begin{aligned}
+y + 5 &= (x + 3)^2 \\
+x + 3 &= \pm\sqrt{y + 5} \\
+x &= -3 \pm\sqrt{y + 5}
+\end{aligned}
+$$
+
+#### Step 3: Justify the Selection of the Radical Sign ($\pm$)
+Since the restricted domain requires $x < -3$, we have $x + 3 < 0$. 
+- The positive branch $-3 + \sqrt{y+5} \ge -3$ would contradict the domain condition.
+- Therefore, we **must select the negative branch**:
+$$
+x = -3 - \sqrt{y + 5}
+$$
+
+#### Step 4: Swap Variables and State Domains
+Interchanging variables:
+$$
+f^{-1}(x) = -3 - \sqrt{x + 5}
+$$
+The domain and range swap cleanly:
+$$
+\begin{aligned}
+\text{Dom}(f^{-1}) &= \text{Ran}(f) = (-5, \infty) \\
+\text{Ran}(f^{-1}) &= \text{Dom}(f) = (-\infty, -3)
+\end{aligned}
+$$
+
+---
+
+### Verification Table
+
+| $x$ on $f$ | $y = (x+3)^2 - 5$ | Point on $f$ | Point on $f^{-1}$ $(y, x)$ | Evaluation $f^{-1}(y) = -3 - \sqrt{y+5}$ |
+| :--- | :--- | :--- | :--- | :--- |
+| $-5$ | $(-2)^2 - 5 = -1$ | $(-5, -1)$ | $(-1, -5)$ | $-3 - \sqrt{-1 + 5} = -3 - 2 = -5 \quad \checkmark$ |
+| $-4$ | $(-1)^2 - 5 = -4$ | $(-4, -4)$ | $(-4, -4)$ | $-3 - \sqrt{-4 + 5} = -3 - 1 = -4 \quad \checkmark$ |
+| $-3.01$ | $(-0.01)^2 - 5 \approx -4.9999$ | $(-3.01, -5)$ | $(-5, -3.01)$ | Approaching boundary limit $-3$ |
+
+---
+
+### Final Answer
 
 $$
-\boxed{f^{-1}(x)=-3-\sqrt{x+5}}
+\boxed{f^{-1}(x) = -3 - \sqrt{x + 5}}
 $$
 
 $$
-\boxed{\text{Dom}(f^{-1})=(-5,\infty),\;\text{Ran}(f^{-1})=(-\infty,-3)}
+\boxed{\text{Dom}(f^{-1}) = (-5, \infty), \quad \text{Ran}(f^{-1}) = (-\infty, -3)}
 $$

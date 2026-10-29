@@ -25,6 +25,16 @@ import CubicParameterSim from "@/app/academy/components/CubicParameterSim";
 import DifferenceQuotientSim, { type DifferenceQuotientPart } from "@/app/academy/components/DifferenceQuotientSim";
 import FunctionBijectivitySim, { type BijectivityPreset } from "@/app/academy/components/FunctionBijectivitySim";
 import RadioactiveDecaySim from "@/app/academy/components/RadioactiveDecaySim";
+import LakePollutionDecaySim, { type LakeDecayPart } from "@/app/academy/components/LakePollutionDecaySim";
+import BuildingTreeRaceSim, { type BuildingTreePart } from "@/app/academy/components/BuildingTreeRaceSim";
+import StockGrowthSim, { type StockGrowthPart } from "@/app/academy/components/StockGrowthSim";
+import QuadraticVertexSim, { type VertexPresetKey } from "@/app/academy/components/QuadraticVertexSim";
+import QuadraticInverseSim, { type InversePresetKey } from "@/app/academy/components/QuadraticInverseSim";
+import AbsoluteValueQuadraticSim, { type AbsolutePresetKey } from "@/app/academy/components/AbsoluteValueQuadraticSim";
+import ReducibleQuadraticSim, { type ReduciblePresetKey } from "@/app/academy/components/ReducibleQuadraticSim";
+import QuadraticWordProblemSim, { type WordProblemPresetKey } from "@/app/academy/components/QuadraticWordProblemSim";
+import BrakingDistanceSim from "@/app/academy/components/BrakingDistanceSim";
+import RocketTrajectorySim from "@/app/academy/components/RocketTrajectorySim";
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 
 type Props = {
@@ -288,18 +298,18 @@ export default function LessonMarkdown({
       />
     ),
     table: ({ children }: any) => (
-      <div className="not-prose my-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
+      <div className="not-prose my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
         <table className="w-full border-collapse text-sm">{children}</table>
       </div>
     ),
     thead: ({ children }: any) => (
-      <thead className="bg-slate-50/80 text-slate-900">{children}</thead>
+      <thead className="bg-slate-50 border-b border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider">{children}</thead>
     ),
     th: ({ children }: any) => (
-      <th className="px-4 py-3 text-left font-semibold">{children}</th>
+      <th className="px-4 py-3.5 text-left font-bold">{children}</th>
     ),
     td: ({ children }: any) => (
-      <td className="px-4 py-3 align-top text-slate-700">{children}</td>
+      <td className="px-4 py-3.5 align-middle text-slate-700 border-t border-slate-100">{children}</td>
     ),
     pre: (props: any) => {
       const child = Array.isArray(props.children)
@@ -408,7 +418,12 @@ export default function LessonMarkdown({
             block.attrs.simType === "euler-machine" ||
             block.attrs.simType === "notation-machine"
           ) {
-            return <EulerFunctionMachineSim key={`sim-${idx}`} />;
+            return (
+              <EulerFunctionMachineSim
+                key={`sim-euler-${idx}-${block.attrs.part ?? "i"}`}
+                initialSubpart={(block.attrs.part as any) ?? "i"}
+              />
+            );
           }
           if (
             block.attrs.simType === "vertical-line-test" ||
@@ -517,6 +532,46 @@ export default function LessonMarkdown({
             return <RadioactiveDecaySim key={`sim-decay-${idx}`} />;
           }
           if (
+            block.attrs.simType === "lake-pollution" ||
+            block.attrs.simType === "lake-decay" ||
+            block.attrs.simType === "pollutant-decay" ||
+            (block.attrs.simType === "real-life-growth-decay" && block.attrs.mode === "lake-decay")
+          ) {
+            return (
+              <LakePollutionDecaySim
+                key={`sim-lake-${idx}-${block.attrs.part ?? "all"}`}
+                initialPart={(block.attrs.part as LakeDecayPart) ?? "all"}
+                allowSwitching={!block.attrs.part}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "building-tree-race" ||
+            block.attrs.simType === "building-tree" ||
+            (block.attrs.simType === "real-life-growth-decay" && block.attrs.mode === "building-tree")
+          ) {
+            return (
+              <BuildingTreeRaceSim
+                key={`sim-btr-${idx}-${block.attrs.part ?? "all"}`}
+                initialPart={(block.attrs.part as BuildingTreePart) ?? "all"}
+                allowSwitching={!block.attrs.part}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "stock-growth" ||
+            block.attrs.simType === "stock-price" ||
+            (block.attrs.simType === "real-life-growth-decay" && block.attrs.mode === "stock-growth")
+          ) {
+            return (
+              <StockGrowthSim
+                key={`sim-stock-${idx}-${block.attrs.part ?? "all"}`}
+                initialPart={(block.attrs.part as StockGrowthPart) ?? "all"}
+                allowSwitching={!block.attrs.part}
+              />
+            );
+          }
+          if (
             block.attrs.simType === "real-life-growth-decay" ||
             block.attrs.simType === "growth-decay-sim" ||
             block.attrs.simType === "application-graph"
@@ -576,6 +631,91 @@ export default function LessonMarkdown({
                 key={`sim-bij-${idx}-${block.attrs.preset ?? "all"}`}
                 initialPreset={block.attrs.preset as BijectivityPreset}
                 allowSwitching={!block.attrs.preset}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "quadratic-vertex" ||
+            block.attrs.simType === "quadratic-vertex-sim" ||
+            block.attrs.simType === "quadratic-parabola"
+          ) {
+            return (
+              <QuadraticVertexSim
+                key={`sim-qvertex-${idx}-${block.attrs.preset ?? ""}`}
+                initialPreset={block.attrs.preset as VertexPresetKey}
+                allowSwitching={!block.attrs.preset}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "quadratic-inverse" ||
+            block.attrs.simType === "quadratic-inverse-sim" ||
+            block.attrs.simType === "inverse-parabola"
+          ) {
+            return (
+              <QuadraticInverseSim
+                key={`sim-qinv-${idx}-${block.attrs.preset ?? ""}`}
+                initialPreset={block.attrs.preset as InversePresetKey}
+                allowSwitching={!block.attrs.preset}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "absolute-quadratic" ||
+            block.attrs.simType === "absolute-value-quadratic" ||
+            block.attrs.simType === "folded-parabola"
+          ) {
+            return (
+              <AbsoluteValueQuadraticSim
+                key={`sim-qabs-${idx}-${block.attrs.preset ?? ""}`}
+                initialPreset={block.attrs.preset as AbsolutePresetKey}
+                allowSwitching={!block.attrs.preset}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "reducible-quadratic" ||
+            block.attrs.simType === "reducible-quadratic-sim" ||
+            block.attrs.simType === "quadratic-reducible"
+          ) {
+            return (
+              <ReducibleQuadraticSim
+                key={`sim-qred-${idx}-${block.attrs.preset ?? ""}`}
+                initialPreset={block.attrs.preset as ReduciblePresetKey}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "word-problem" ||
+            block.attrs.simType === "quadratic-word-problem" ||
+            block.attrs.simType === "word-problem-sim"
+          ) {
+            return (
+              <QuadraticWordProblemSim
+                key={`sim-qword-${idx}-${block.attrs.preset ?? ""}`}
+                initialPreset={block.attrs.preset as WordProblemPresetKey}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "braking-distance" ||
+            block.attrs.simType === "braking-sim" ||
+            block.attrs.simType === "car-braking"
+          ) {
+            return (
+              <BrakingDistanceSim
+                key={`sim-qbrake-${idx}`}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "rocket-trajectory" ||
+            block.attrs.simType === "rocket-sim" ||
+            block.attrs.simType === "rocket-flight"
+          ) {
+            return (
+              <RocketTrajectorySim
+                key={`sim-qrocket-${idx}`}
               />
             );
           }

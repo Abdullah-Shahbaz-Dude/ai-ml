@@ -1,14 +1,77 @@
 ---
 title: "Exercise 3.1 — Question 2 (v)"
-description: "Vertex, domain and range for x^2+2x-8.3."
+description: "Locate the vertex point, sketch the curve, and determine domain and range for f(x) = x² + 2x - 8.3."
 ---
 
-## (v)
+# Question 2 (v)
+
+Locate the vertex point, state whether it is a maximum or minimum, sketch the curve, and determine the domain and range of the function:
+$$
+f(x) = x^2 + 2x - 8.3
+$$
+
+:::sim{type="quadratic-vertex" preset="q2-v"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+#### Step 1: Identify Parameters and Vertex
+For $f(x) = ax^2 + bx + c$:
+$$
+a = 1, \quad b = 2, \quad c = -8.3
+$$
+Because $a = 1 > 0$, the parabola opens **upwards**, so the vertex is an absolute **minimum point**.
+
+The $x$-coordinate of the vertex $h$:
+$$
+h = -\frac{b}{2a} = -\frac{2}{2(1)} = -1
+$$
+The $y$-coordinate $k$:
+$$
+k = f(-1) = (-1)^2 + 2(-1) - 8.3 = 1 - 2 - 8.3 = -9.3
+$$
+The vertex is located at $(-1, -9.3)$.
+
+#### Step 2: Intercepts & Axis of Symmetry
+- **$y$-intercept**: $f(0) = -8.3 \implies (0, -8.3)$.
+- **$x$-intercepts**: Set $f(x) = (x + 1)^2 - 9.3 = 0 \implies (x + 1)^2 = 9.3 \implies x = -1 \pm \sqrt{9.3} \approx -1 \pm 3.05$, giving $x \approx 2.05$ and $x \approx -4.05$.
+- **Axis of Symmetry**:
+  $$
+  x = -1
+  $$
+
+#### Step 3: Domain and Range
+- **Domain**: Defined for all real inputs:
+  $$
+  \text{Domain} = \mathbb{R} = (-\infty, \infty)
+  $$
+- **Range**: The lowest point on the curve is $y = -9.3$, and the graph opens upwards without bound:
+  $$
+  \text{Range} = [-9.3, \infty)
+  $$
+
+---
+
+### Verification Table
+
+| $x$ | $f(x) = (x+1)^2 - 9.3$ | Coordinate $(x, y)$ | Characteristic |
+| :--- | :--- | :--- | :--- |
+| $-3$ | $(-2)^2 - 9.3 = 4 - 9.3$ | $(-3, -5.3)$ | Left ascending branch |
+| $-2$ | $(-1)^2 - 9.3 = 1 - 9.3$ | $(-2, -8.3)$ | Symmetric partner to $x=0$ |
+| **$-1$** | **$0^2 - 9.3$** | **$(-1, -9.3)$** | **Minimum Vertex** |
+| $0$ | $(1)^2 - 9.3 = 1 - 9.3$ | $(0, -8.3)$ | $y$-intercept |
+| $1$ | $(2)^2 - 9.3 = 4 - 9.3$ | $(1, -5.3)$ | Symmetric partner to $x=-3$ |
+
+---
+
+### Final Answer
 
 $$
-\boxed{\text{Minimum point }(-1,-9.3)}
+\boxed{\text{Minimum point: } (-1, -9.3)}
 $$
 
 $$
-\boxed{\text{Domain }\mathbb{R},\;\text{Range }[-9.3,\infty)}
+\boxed{\text{Domain: } \mathbb{R}, \quad \text{Range: } [-9.3, \infty)}
 $$
