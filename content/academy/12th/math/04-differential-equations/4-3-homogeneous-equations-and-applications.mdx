@@ -1,0 +1,57 @@
+---
+title: "4.3 Homogeneous Differential Equations and Applications"
+description: "Homogeneous differential equations solved via y = vx substitution, orthogonal trajectories, and growth-decay modeling."
+order: 3
+---
+
+## Introduction
+
+When a differential equation is not separable, algebraic substitutions often transform it into a separable form.
+
+## 4.3 Homogeneous Differential Equations
+
+A function $f(x, y)$ is **homogeneous of degree $n$** if:
+
+$$
+f(\lambda x, \lambda y) = \lambda^n f(x, y)
+$$
+
+A differential equation $\dfrac{dy}{dx} = \dfrac{M(x, y)}{N(x, y)}$ is homogeneous if $M$ and $N$ are homogeneous functions of the same degree.
+
+### 4.3.1 Substitution Method
+Substitute $y = v x$, so $\dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$. This converts the equation into a separable equation in $v$ and $x$.
+
+## 4.4 Applications: Radioactive Decay and Population Growth
+The rate of growth or decay of a quantity $N(t)$ proportional to its current amount satisfies:
+
+$$
+\frac{dN}{dt} = k N \implies N(t) = N_0 e^{kt}
+$$
+
+- If $k > 0$, it models exponential growth (e.g., bacteria).
+- If $k < 0$, it models exponential decay (e.g., radioactive carbon-14).
+
+#### Example 1
+
+Solve $(x^2 + y^2) \, dx - 2xy \, dy = 0$.
+
+**Solution**
+Rewrite as:
+$$
+\frac{dy}{dx} = \frac{x^2 + y^2}{2xy}
+$$
+Substitute $y = vx$, $\dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$:
+$$
+v + x\frac{dv}{dx} = \frac{x^2 + v^2 x^2}{2x(vx)} = \frac{1 + v^2}{2v}
+$$
+$$
+x\frac{dv}{dx} = \frac{1 + v^2}{2v} - v = \frac{1 - v^2}{2v}
+$$
+Separating variables:
+$$
+\frac{2v}{1 - v^2} \, dv = \frac{dx}{x}
+$$
+Integrating:
+$$
+-\ln|1 - v^2| = \ln|x| + C_1 \implies \ln|x(1 - v^2)| = C_2 \implies x\left(1 - \frac{y^2}{x^2}\right) = C \implies x^2 - y^2 = Cx
+$$

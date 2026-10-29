@@ -1,0 +1,41 @@
+---
+title: "5.3 Angle Between Lines and Perpendicular Distance"
+description: "The angle between two lines, distance from a point to a line, and distance between parallel lines."
+order: 3
+---
+
+## Introduction
+
+Geometric problems often require finding the intersection angle between two trajectories or measuring the shortest (perpendicular) clearance to a boundary line.
+
+## 5.3 Angle and Distance Formulas
+
+### 5.3.1 Angle Between Two Lines
+If two non-perpendicular lines have slopes $m_1$ and $m_2$, the acute angle $\theta$ between them is given by:
+
+$$
+\tan\theta = \left| \frac{m_2 - m_1}{1 + m_1 m_2} \right|
+$$
+
+### 5.3.2 Perpendicular Distance from a Point to a Line
+The shortest distance $d$ from point $P(x_1, y_1)$ to the line $Ax + By + C = 0$ is:
+
+$$
+d = \frac{|A x_1 + B y_1 + C|}{\sqrt{A^2 + B^2}}
+$$
+
+### 5.3.3 Distance Between Parallel Lines
+For two parallel lines $Ax + By + C_1 = 0$ and $Ax + By + C_2 = 0$:
+
+$$
+d = \frac{|C_1 - C_2|}{\sqrt{A^2 + B^2}}
+$$
+
+#### Example 1
+
+Find the perpendicular distance from point $(1, 2)$ to the line $3x - 4y + 15 = 0$.
+
+**Solution**
+$$
+d = \frac{|3(1) - 4(2) + 15|}{\sqrt{3^2 + (-4)^2}} = \frac{|3 - 8 + 15|}{\sqrt{9 + 16}} = \frac{10}{5} = 2 \text{ units}
+$$

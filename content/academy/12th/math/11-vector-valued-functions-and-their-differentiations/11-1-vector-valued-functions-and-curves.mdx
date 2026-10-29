@@ -1,0 +1,41 @@
+---
+title: "11.1 Vector-Valued Functions and Space Curves"
+description: "Component functions, domains, space curves, limits, and continuity of vector-valued functions."
+order: 1
+---
+
+## Introduction
+
+A vector-valued function is a mapping from a subset of real numbers (time/parameter $t$) into a vector space $\mathbb{R}^2$ or $\mathbb{R}^3$. As the parameter varies, the tip of the position vector traces out a space curve.
+
+## 11.1 Definition and Components
+
+In $\mathbb{R}^3$, a vector-valued function is expressed as:
+
+$$
+\mathbf{r}(t) = f(t)\mathbf{i} + g(t)\mathbf{j} + h(t)\mathbf{k} = \langle f(t), g(t), h(t) \rangle
+$$
+
+The functions $f(t), g(t), h(t)$ are the scalar component functions of $\mathbf{r}(t)$.
+
+### 11.1.1 Domain, Limit, and Continuity
+- **Domain:** The intersection of the domains of all component functions:
+  $$
+  \operatorname{Dom}(\mathbf{r}) = \operatorname{Dom}(f) \cap \operatorname{Dom}(g) \cap \operatorname{Dom}(h)
+  $$
+- **Limit:** Evaluated component-wise:
+  $$
+  \lim_{t \to a} \mathbf{r}(t) = \left[\lim_{t \to a} f(t)\right]\mathbf{i} + \left[\lim_{t \to a} g(t)\right]\mathbf{j} + \left[\lim_{t \to a} h(t)\right]\mathbf{k}
+  $$
+- **Continuity:** $\mathbf{r}(t)$ is continuous at $t = a$ if $\lim_{t \to a} \mathbf{r}(t) = \mathbf{r}(a)$.
+
+#### Example 1
+
+Describe the curve traced by $\mathbf{r}(t) = \cos t \,\mathbf{i} + \sin t \,\mathbf{j} + t \,\mathbf{k}$.
+
+**Solution**
+The parametric equations are:
+$$
+x = \cos t, \quad y = \sin t, \quad z = t
+$$
+Since $x^2 + y^2 = \cos^2 t + \sin^2 t = 1$, the curve lies entirely on the circular cylinder of radius $1$. As $t$ increases, $z = t$ increases linearly, producing a right circular **helix**.

@@ -1,0 +1,35 @@
+---
+title: "3.3 Trigonometric Integrals and Substitutions"
+description: "Integrals of tangent, cotangent, secant, cosecant, and trigonometric substitutions for radical forms."
+order: 3
+---
+
+## Introduction
+
+Trigonometric identities enable integration of powers and products of trigonometric functions, while trigonometric substitutions resolve algebraic integrals containing square roots.
+
+## 3.3 Key Trigonometric Results
+
+$$
+\begin{aligned}
+\int \tan x \, dx &= \ln|\sec x| + C \\[6pt]
+\int \cot x \, dx &= \ln|\sin x| + C \\[6pt]
+\int \sec x \, dx &= \ln|\sec x + \tan x| + C \\[6pt]
+\int \csc x \, dx &= \ln|\csc x - \cot x| + C
+\end{aligned}
+$$
+
+### 3.3.1 Trigonometric Substitutions
+- For $\sqrt{a^2 - x^2}$: substitute $x = a\sin\theta$, $\sqrt{a^2 - x^2} = a\cos\theta$.
+- For $\sqrt{a^2 + x^2}$: substitute $x = a\tan\theta$, $\sqrt{a^2 + x^2} = a\sec\theta$.
+- For $\sqrt{x^2 - a^2}$: substitute $x = a\sec\theta$, $\sqrt{x^2 - a^2} = a\tan\theta$.
+
+#### Example 1
+
+Evaluate $\int \frac{dx}{\sqrt{9 - x^2}}$.
+
+**Solution**
+Let $x = 3\sin\theta \implies dx = 3\cos\theta \, d\theta$.
+$$
+\int \frac{3\cos\theta \, d\theta}{\sqrt{9 - 9\sin^2\theta}} = \int \frac{3\cos\theta}{3\cos\theta} \, d\theta = \int 1 \, d\theta = \theta + C = \arcsin\left(\frac{x}{3}\right) + C
+$$

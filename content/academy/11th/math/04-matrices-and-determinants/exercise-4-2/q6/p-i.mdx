@@ -1,10 +1,61 @@
 ---
 title: "Exercise 4.2 — Question 6 (i)"
-description: "Final answers."
+description: "Compute |AA^T| and |A^TA|."
 ---
 
-## (i)
+## Part (i): Find $|AA^T|$ and $|A^TA|$ for $A = \begin{bmatrix}-3 & 2 & -1 \\ 2 & 1 & 3\end{bmatrix}$
+
+:::sim{type="matrix-gram-inverse-lab" preset="q6-i"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+Given the $2 \times 3$ matrix $A$:
 
 $$
-\boxed{|AA^T|=147,\quad |A^TA|=0}
+A = \begin{bmatrix} -3 & 2 & -1 \\ 2 & 1 & 3 \end{bmatrix}
+$$
+
+Its transpose $A^T$ is $3 \times 2$:
+
+$$
+A^T = \begin{bmatrix} -3 & 2 \\ 2 & 1 \\ -1 & 3 \end{bmatrix}
+$$
+
+#### 1. Compute $AA^T$ ($2 \times 2$)
+
+$$
+\begin{aligned}
+AA^T &= \begin{bmatrix} -3 & 2 & -1 \\ 2 & 1 & 3 \end{bmatrix} \begin{bmatrix} -3 & 2 \\ 2 & 1 \\ -1 & 3 \end{bmatrix} \\
+&= \begin{bmatrix} (-3)^2 + 2^2 + (-1)^2 & (-3)(2) + 2(1) + (-1)(3) \\ 2(-3) + 1(2) + 3(-1) & 2^2 + 1^2 + 3^2 \end{bmatrix} \\
+&= \begin{bmatrix} 9 + 4 + 1 & -6 + 2 - 3 \\ -6 + 2 - 3 & 4 + 1 + 9 \end{bmatrix} \\
+&= \begin{bmatrix} 14 & -7 \\ -7 & 14 \end{bmatrix}
+\end{aligned}
+$$
+
+Now compute determinant $|AA^T|$:
+
+$$
+|AA^T| = \begin{vmatrix} 14 & -7 \\ -7 & 14 \end{vmatrix} = (14)(14) - (-7)(-7) = 196 - 49 = 147
+$$
+
+#### 2. Compute $A^TA$ ($3 \times 3$)
+
+$$
+\begin{aligned}
+A^TA &= \begin{bmatrix} -3 & 2 \\ 2 & 1 \\ -1 & 3 \end{bmatrix} \begin{bmatrix} -3 & 2 & -1 \\ 2 & 1 & 3 \end{bmatrix} \\
+&= \begin{bmatrix} 13 & -4 & 9 \\ -4 & 5 & 1 \\ 9 & 1 & 10 \end{bmatrix}
+\end{aligned}
+$$
+
+**Dimensional Rank Theorem**: Since $A$ is $2 \times 3$, $\operatorname{rank}(A) \le 2$. Consequently, $\operatorname{rank}(A^T A) = \operatorname{rank}(A) \le 2 < 3$. Since the $3 \times 3$ matrix $A^T A$ has rank less than $3$, it is non-invertible, meaning its determinant must be zero:
+
+$$
+|A^T A| = 0
+$$
+
+$$
+\boxed{|AA^T| = 147, \quad |A^TA| = 0}
 $$

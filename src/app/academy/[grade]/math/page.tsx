@@ -19,7 +19,9 @@ type Props = {
 function theoryModules(
   allModules: ReturnType<typeof getAcademySubjectModules>,
 ) {
-  return filterModulesBySlug(allModules, isMathTheoryLessonSlug);
+  const filtered = filterModulesBySlug(allModules, isMathTheoryLessonSlug);
+  if (filtered.length > 0) return filtered;
+  return allModules;
 }
 
 export default async function AcademyMathPage({ params, searchParams }: Props) {

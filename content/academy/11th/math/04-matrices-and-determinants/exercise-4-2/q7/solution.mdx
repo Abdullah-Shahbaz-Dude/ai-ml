@@ -1,24 +1,59 @@
 ---
 title: "Exercise 4.2 — Question 7 (Solution)"
-description: "Scaling property of determinants."
+description: "Homogeneity and scaling property of 3x3 determinants: |kA| = k^3 |A|."
 ---
 
-## Solution
+## Interactive 3D Volume Dilation & Scaling Lab
 
-Let $A$ be a $3\times 3$ matrix.
+:::sim{type="matrix-cofactor-lab" preset="q7"}
+:::
 
-Then $kA$ is obtained by multiplying every entry (equivalently every row) of $A$ by $k$.
+---
 
-A basic determinant property is:
+## Step-by-Step Proof
 
-- If one row of a determinant is multiplied by $k$, the determinant is multiplied by $k$.
-
-Since $kA$ has **each of the 3 rows** multiplied by $k$, we get:
-
-$$
-|kA|=k\cdot k\cdot k\,|A|=k^3|A|
-$$
+Let $A$ be any square matrix of order $3$:
 
 $$
-\boxed{|kA|=k^3|A|}
+A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
 $$
+
+By definition of scalar multiplication, every single entry of matrix $A$ is multiplied by scalar $k$:
+
+$$
+kA = \begin{bmatrix} k a_{11} & k a_{12} & k a_{13} \\ k a_{21} & k a_{22} & k a_{23} \\ k a_{31} & k a_{32} & k a_{33} \end{bmatrix}
+$$
+
+Taking the determinant:
+
+$$
+|kA| = \begin{vmatrix} k a_{11} & k a_{12} & k a_{13} \\ k a_{21} & k a_{22} & k a_{23} \\ k a_{31} & k a_{32} & k a_{33} \end{vmatrix}
+$$
+
+### Multilinearity of the Determinant
+
+A fundamental axiom of determinants is **multilinearity** across rows: multiplying any single row by a scalar $k$ multiplies the value of the determinant by $k$.
+
+We factor out $k$ sequentially from each row:
+
+1. **Factor $k$ from Row 1**:
+   $$
+   |kA| = k \cdot \begin{vmatrix} a_{11} & a_{12} & a_{13} \\ k a_{21} & k a_{22} & k a_{23} \\ k a_{31} & k a_{32} & k a_{33} \end{vmatrix}
+   $$
+
+2. **Factor $k$ from Row 2**:
+   $$
+   |kA| = k \cdot k \cdot \begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ k a_{31} & k a_{32} & k a_{33} \end{vmatrix}
+   $$
+
+3. **Factor $k$ from Row 3**:
+   $$
+   |kA| = k \cdot k \cdot k \cdot \begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix} = k^3 |A|
+   $$
+
+$$
+\boxed{|kA| = k^3 |A|}
+$$
+
+> **Physical 3D Volume Interpretation**:
+> The determinant $|A|$ represents the 3-dimensional signed volume of the parallelepiped formed by the column vectors of $A$. Scaling all vectors uniformly by factor $k$ dilates length along all 3 orthogonal dimensions ($\text{length} \times \text{width} \times \text{height}$), resulting in a volume multiplier of $k \times k \times k = k^3$.

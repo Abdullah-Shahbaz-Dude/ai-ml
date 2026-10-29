@@ -1,0 +1,51 @@
+---
+title: "4.2 Separable Differential Equations"
+description: "Solving first-order first-degree equations by separating variables and integrating both sides."
+order: 2
+---
+
+## Introduction
+
+A first-order differential equation is **separable** if the variables $x$ and $y$ can be segregated so that each side depends on only one variable.
+
+## 4.2 Method of Solution
+
+A separable equation has the form:
+
+$$
+\frac{dy}{dx} = g(x) h(y)
+$$
+
+Rewriting in differential form:
+
+$$
+\frac{1}{h(y)} \, dy = g(x) \, dx, \quad (h(y) \neq 0)
+$$
+
+Integrating both sides yields the general solution:
+
+$$
+\int \frac{1}{h(y)} \, dy = \int g(x) \, dx + C
+$$
+
+#### Example 1
+
+Solve $\dfrac{dy}{dx} = -\dfrac{x}{y}$, given that $y(0) = 4$.
+
+**Solution**
+Separate variables:
+$$
+y \, dy = -x \, dx
+$$
+Integrate both sides:
+$$
+\int y \, dy = -\int x \, dx \implies \frac{y^2}{2} = -\frac{x^2}{2} + C_1 \implies x^2 + y^2 = 2C_1 = C
+$$
+Apply initial condition $x = 0, y = 4$:
+$$
+0^2 + 4^2 = C \implies C = 16
+$$
+The particular solution is the circle:
+$$
+x^2 + y^2 = 16
+$$

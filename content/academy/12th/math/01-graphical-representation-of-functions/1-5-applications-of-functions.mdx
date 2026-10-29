@@ -1,0 +1,46 @@
+---
+title: "1.5 Applications of Functions and Graph Modeling"
+description: "Formulating mathematical models for projectile trajectories, optimization setups, and economic cost-revenue models."
+order: 5
+---
+
+## Introduction
+
+Mathematical modeling uses functions to translate real-world systems into algebraic and geometric relationships. Once formulated, function extrema and intercepts answer crucial practical questions.
+
+## 1.5 Real-World Function Models
+
+### 1.5.1 Projectile Motion
+Under constant gravitational acceleration $g$, the vertical position $h(t)$ of an object launched with initial velocity $v_0$ from height $h_0$ is modeled by:
+
+$$
+h(t) = -\frac{1}{2}g t^2 + v_0 t + h_0
+$$
+
+The maximum height occurs at the vertex time $t = \dfrac{v_0}{g}$, and the landing time is obtained by solving $h(t) = 0$.
+
+### 1.5.2 Economic Revenue, Cost, and Profit
+1. **Revenue Function:** $R(x) = x \cdot p(x)$, where $x$ is unit demand and $p(x)$ is unit price.
+2. **Cost Function:** $C(x) = C_{\mathrm{fixed}} + C_{\mathrm{variable}}(x)$.
+3. **Profit Function:**
+   $$
+   P(x) = R(x) - C(x)
+   $$
+Break-even points occur when $P(x) = 0 \iff R(x) = C(x)$.
+
+#### Example 1
+
+A farmer has $120\text{ m}$ of fencing to enclose a rectangular field adjacent to a straight river (no fence needed along the river). Express the enclosed area as a function of the width $x$, and determine the dimensions giving maximum area.
+
+**Solution**
+1. Let $x$ be the width perpendicular to the river. The length parallel to the river is $L = 120 - 2x$.
+2. The area is:
+   $$
+   A(x) = x(120 - 2x) = -2x^2 + 120x
+   $$
+3. This is a downward-opening parabola ($a = -2 < 0$). The vertex occurs at:
+   $$
+   x = -\frac{b}{2a} = -\frac{120}{2(-2)} = 30\text{ m}
+   $$
+4. The corresponding length is $L = 120 - 2(30) = 60\text{ m}$.
+5. The maximum area is $A(30) = 30 \times 60 = 1800\text{ m}^2$.

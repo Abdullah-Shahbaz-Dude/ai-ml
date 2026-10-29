@@ -1,0 +1,49 @@
+---
+title: "2.6 Taylor and Maclaurin Series"
+description: "Representing differentiable functions as infinite power series using Taylor and Maclaurin expansions."
+order: 6
+---
+
+## Introduction
+
+Taylor and Maclaurin series represent smooth functions as polynomial series of infinite degree, enabling accurate numerical approximations and analytic evaluations.
+
+## 2.6 Series Formulations
+
+### 2.6.1 Maclaurin Series (Expansion about $x = 0$)
+If $f(x)$ is infinitely differentiable at $x = 0$:
+
+$$
+f(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + \frac{f'''(0)}{3!}x^3 + \dots + \frac{f^{(n)}(0)}{n!}x^n + \dots
+$$
+
+### 2.6.2 Standard Maclaurin Expansions
+$$
+\begin{aligned}
+e^x &= 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \dots \\[6pt]
+\sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots \\[6pt]
+\cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots \\[6pt]
+\ln(1 + x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \dots, \quad -1 < x \leq 1
+\end{aligned}
+$$
+
+### 2.6.3 Taylor Series (Expansion about $x = a$)
+$$
+f(x) = f(a) + f'(a)(x - a) + \frac{f''(a)}{2!}(x - a)^2 + \dots + \frac{f^{(n)}(a)}{n!}(x - a)^n + \dots
+$$
+
+#### Example 1
+
+Expand $\cos x$ in a Maclaurin series up to $x^4$.
+
+**Solution**
+$f(x) = \cos x \implies f(0) = 1$
+$f'(x) = -\sin x \implies f'(0) = 0$
+$f''(x) = -\cos x \implies f''(0) = -1$
+$f'''(x) = \sin x \implies f'''(0) = 0$
+$f^{(4)}(x) = \cos x \implies f^{(4)}(0) = 1$
+
+Substituting into Maclaurin's formula:
+$$
+\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots = 1 - \frac{x^2}{2} + \frac{x^4}{24} - \dots
+$$

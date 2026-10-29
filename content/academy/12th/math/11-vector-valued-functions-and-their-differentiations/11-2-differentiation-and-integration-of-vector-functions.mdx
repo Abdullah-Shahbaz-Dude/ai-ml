@@ -1,0 +1,37 @@
+---
+title: "11.2 Differentiation and Integration of Vector Functions"
+description: "Component-wise differentiation, product rules for dot and cross products, and vector integration."
+order: 2
+---
+
+## Introduction
+
+Calculus operations on vector functions follow directly from applying scalar calculus to each component.
+
+## 11.2 Vector Calculus Operations
+
+### 11.2.1 Derivative
+$$
+\mathbf{r}'(t) = \frac{d\mathbf{r}}{dt} = f'(t)\mathbf{i} + g'(t)\mathbf{j} + h'(t)\mathbf{k}
+$$
+
+### 11.2.2 Differentiation Product Rules
+Let $\mathbf{u}(t), \mathbf{v}(t)$ be vector functions and $c(t)$ a scalar function:
+1. **Scalar multiple:** $\dfrac{d}{dt}[c(t)\mathbf{u}(t)] = c'(t)\mathbf{u}(t) + c(t)\mathbf{u}'(t)$
+2. **Dot product:** $\dfrac{d}{dt}[\mathbf{u}(t) \cdot \mathbf{v}(t)] = \mathbf{u}'(t) \cdot \mathbf{v}(t) + \mathbf{u}(t) \cdot \mathbf{v}'(t)$
+3. **Cross product:** $\dfrac{d}{dt}[\mathbf{u}(t) \times \mathbf{v}(t)] = \mathbf{u}'(t) \times \mathbf{v}(t) + \mathbf{u}(t) \times \mathbf{v}'(t)$ (order must be preserved!)
+
+### 11.2.3 Definite and Indefinite Integrals
+$$
+\int \mathbf{r}(t) \, dt = \left(\int f(t) \, dt\right)\mathbf{i} + \left(\int g(t) \, dt\right)\mathbf{j} + \left(\int h(t) \, dt\right)\mathbf{k} + \mathbf{C}
+$$
+
+#### Example 1
+
+Find $\mathbf{r}'(t)$ for $\mathbf{r}(t) = t^2\mathbf{i} + e^{3t}\mathbf{j} + \sin(2t)\mathbf{k}$.
+
+**Solution**
+Differentiating each component with respect to $t$:
+$$
+\mathbf{r}'(t) = 2t\mathbf{i} + 3e^{3t}\mathbf{j} + 2\cos(2t)\mathbf{k}
+$$

@@ -1,10 +1,63 @@
 ---
 title: "Exercise 4.3 — Question 1 (iii)"
-description: "Final answer."
+description: "Final answer with step-by-step row reduction."
 ---
 
-## (iii)
+:::sim{type="matrix-row-operations-inverse-lab" preset="q1-iii"}
+:::
+
+## (iii) Row-Reduction Steps to Find $A^{-1}$
+
+Form the augmented matrix $[A \mid I_3]$:
 
 $$
-\boxed{A^{-1}=\begin{bmatrix}-\frac{13}{3}&\frac{8}{3}&\frac{26}{3}\\\frac{2}{3}&-\frac{1}{3}&-\frac{4}{3}\\\frac{2}{3}&-\frac{1}{3}&-\frac{1}{3}\end{bmatrix}}
+\left[\begin{array}{ccc|ccc}
+1 & 6 & 2 & 1 & 0 & 0 \\
+2 & 13 & 0 & 0 & 1 & 0 \\
+0 & -1 & 1 & 0 & 0 & 1
+\end{array}\right]
+$$
+
+1. **$R_2 \to R_2 - 2R_1$**: Eliminate Column 1 in Row 2
+   $$
+   \sim \left[\begin{array}{ccc|ccc}
+   1 & 6 & 2 & 1 & 0 & 0 \\
+   0 & 1 & -4 & -2 & 1 & 0 \\
+   0 & -1 & 1 & 0 & 0 & 1
+   \end{array}\right]
+   $$
+
+2. **$R_1 \to R_1 - 6R_2, \quad R_3 \to R_3 + R_2$**: Clear Column 2
+   $$
+   \sim \left[\begin{array}{ccc|ccc}
+   1 & 0 & 26 & 13 & -6 & 0 \\
+   0 & 1 & -4 & -2 & 1 & 0 \\
+   0 & 0 & -3 & -2 & 1 & 1
+   \end{array}\right]
+   $$
+
+3. **$R_3 \to -\frac{1}{3} R_3$**: Leading 1 in Row 3
+   $$
+   \sim \left[\begin{array}{ccc|ccc}
+   1 & 0 & 26 & 13 & -6 & 0 \\
+   0 & 1 & -4 & -2 & 1 & 0 \\
+   0 & 0 & 1 & \frac{2}{3} & -\frac{1}{3} & -\frac{1}{3}
+   \end{array}\right]
+   $$
+
+4. **$R_1 \to R_1 - 26R_3, \quad R_2 \to R_2 + 4R_3$**: Clear Column 3 $\implies [I_3 \mid A^{-1}]$
+   $$
+   \sim \left[\begin{array}{ccc|ccc}
+   1 & 0 & 0 & -\frac{13}{3} & \frac{8}{3} & \frac{26}{3} \\
+   0 & 1 & 0 & \frac{2}{3} & -\frac{1}{3} & -\frac{4}{3} \\
+   0 & 0 & 1 & \frac{2}{3} & -\frac{1}{3} & -\frac{1}{3}
+   \end{array}\right]
+   $$
+
+$$
+\boxed{A^{-1} = \begin{bmatrix}
+-\frac{13}{3} & \frac{8}{3} & \frac{26}{3} \\
+\frac{2}{3} & -\frac{1}{3} & -\frac{4}{3} \\
+\frac{2}{3} & -\frac{1}{3} & -\frac{1}{3}
+\end{bmatrix}}
 $$

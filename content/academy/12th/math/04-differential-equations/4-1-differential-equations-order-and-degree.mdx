@@ -1,0 +1,38 @@
+---
+title: "4.1 Introduction to Differential Equations"
+description: "Classifying differential equations by order and degree, general vs particular solutions, and formation of equations."
+order: 1
+---
+
+## Introduction
+
+A differential equation is an equation relating an unknown function and one or more of its derivatives. Differential equations are the primary language used to formulate physical laws in mechanics, electricity, chemistry, and biology.
+
+## 4.1 Order and Degree
+
+- **Order:** The order of the highest derivative present in the differential equation.
+- **Degree:** The power (exponent) of the highest derivative occurring in the equation, after the equation has been rationalized and freed of radicals and fractional exponents involving derivatives.
+
+### Examples of Order and Degree
+1. $\dfrac{dy}{dx} + 5y = e^x$: Order $1$, Degree $1$.
+2. $\left(\dfrac{d^2y}{dx^2}\right)^3 + \left(\dfrac{dy}{dx}\right)^4 + y = 0$: Order $2$, Degree $3$.
+3. $\sqrt{1 + \left(\dfrac{dy}{dx}\right)^2} = \dfrac{d^2y}{dx^2}$: Squaring both sides yields degree $2$ for order $2$.
+
+## 4.2 Solutions of Differential Equations
+- **General Solution:** A solution containing as many arbitrary constants as the order of the differential equation.
+- **Particular Solution:** A solution obtained from the general solution by assigning specific values to the arbitrary constants using initial or boundary conditions.
+
+#### Example 1
+
+Verify that $y = A\cos(2x) + B\sin(2x)$ is a general solution of $\dfrac{d^2y}{dx^2} + 4y = 0$.
+
+**Solution**
+$$
+y' = -2A\sin(2x) + 2B\cos(2x)
+$$
+$$
+y'' = -4A\cos(2x) - 4B\sin(2x) = -4[A\cos(2x) + B\sin(2x)] = -4y
+$$
+$$
+y'' + 4y = -4y + 4y = 0 \quad \text{(Verified)}
+$$

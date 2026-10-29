@@ -1,10 +1,47 @@
 ---
 title: "Exercise 4.2 — Question 5 (i)"
-description: "Final answer."
+description: "Solve determinant equation for x."
 ---
 
-## (i)
+## Part (i): Solve $\begin{vmatrix} 2 & 1 & x \\ -1 & -4 & -3 \\ x & 1 & 0 \end{vmatrix} = 5$
+
+:::sim{type="matrix-determinant-root-lab" preset="q5-i"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+Given the equation:
 
 $$
-\boxed{x=\frac{1}{2}}
+\begin{vmatrix} 2 & 1 & x \\ -1 & -4 & -3 \\ x & 1 & 0 \end{vmatrix} = 5
+$$
+
+Expand along the third column to take advantage of the zero entry:
+
+$$
+\begin{aligned}
+\Delta &= x \begin{vmatrix} -1 & -4 \\ x & 1 \end{vmatrix} - (-3) \begin{vmatrix} 2 & 1 \\ x & 1 \end{vmatrix} + 0 \\
+&= x \big((-1)(1) - (-4)(x)\big) + 3 \big((2)(1) - (1)(x)\big) \\
+&= x (-1 + 4x) + 3 (2 - x) \\
+&= 4x^2 - x + 6 - 3x \\
+&= 4x^2 - 4x + 6
+\end{aligned}
+$$
+
+Set the determinant equal to $5$:
+
+$$
+4x^2 - 4x + 6 = 5 \implies 4x^2 - 4x + 1 = 0
+$$
+
+Recognize this as a perfect square:
+
+$$
+(2x - 1)^2 = 0 \implies 2x - 1 = 0 \implies x = \frac{1}{2}
+$$
+
+$$
+\boxed{x = \frac{1}{2}}
 $$

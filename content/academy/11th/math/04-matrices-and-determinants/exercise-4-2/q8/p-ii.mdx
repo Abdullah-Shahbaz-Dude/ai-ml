@@ -1,10 +1,37 @@
 ---
 title: "Exercise 4.2 — Question 8 (ii)"
-description: "Final answer."
+description: "Find lambda such that matrix B is singular."
 ---
 
-## (ii)
+## Part (ii): Find $\lambda$ for Singular Matrix $B = \begin{bmatrix}-2 & 4 & 5 \\ 1 & -2 & 1 \\ 2 & \lambda & 0\end{bmatrix}$
+
+:::sim{type="matrix-determinant-root-lab" preset="q8-ii"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+Matrix $B$ is singular if and only if $|B| = 0$.
+
+Expand $|B|$ along the third column to make use of the zero entry:
 
 $$
-\boxed{\lambda=-4}
+\begin{aligned}
+|B| &= 5 \begin{vmatrix} 1 & -2 \\ 2 & \lambda \end{vmatrix} - 1 \begin{vmatrix} -2 & 4 \\ 2 & \lambda \end{vmatrix} + 0 \\
+&= 5 \big((1)(\lambda) - (-2)(2)\big) - 1 \big((-2)(\lambda) - (4)(2)\big) \\
+&= 5(\lambda + 4) - (-2\lambda - 8) \\
+&= 5\lambda + 20 + 2\lambda + 8 \\
+&= 7\lambda + 28
+\end{aligned}
+$$
+
+Setting $|B| = 0$:
+
+$$
+7\lambda + 28 = 0 \implies 7\lambda = -28 \implies \lambda = -4
+$$
+
+$$
+\boxed{\lambda = -4}
 $$

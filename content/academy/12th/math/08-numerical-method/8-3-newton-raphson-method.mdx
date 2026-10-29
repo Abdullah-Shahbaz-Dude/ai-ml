@@ -1,0 +1,53 @@
+---
+title: "8.3 Newton-Raphson Method"
+description: "Open-bracket tangent method for root finding with quadratic rate of convergence."
+order: 3
+---
+
+## Introduction
+
+The Newton-Raphson method is one of the most widely used root-finding algorithms due to its rapid (quadratic) convergence near simple roots.
+
+## 8.3 Formula and Derivation
+
+Starting with an initial estimate $x_0$, the tangent line to $y = f(x)$ at $(x_0, f(x_0))$ has equation:
+
+$$
+y - f(x_0) = f'(x_0)(x - x_0)
+$$
+
+Setting $y = 0$ to find the $x$-intercept $x_1$:
+
+$$
+x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}
+$$
+
+In general:
+
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \quad (f'(x_n) \neq 0)
+$$
+
+### 8.3.1 Order of Convergence
+The Newton-Raphson method has **quadratic convergence** (order $2$): the number of correct decimal places roughly doubles with each iteration.
+
+#### Example 1
+
+Calculate $\sqrt{7}$ to three decimal places using the Newton-Raphson method.
+
+**Solution**
+Let $x = \sqrt{7} \implies x^2 - 7 = 0$. So $f(x) = x^2 - 7$ and $f'(x) = 2x$.
+Iteration formula:
+$$
+x_{n+1} = x_n - \frac{x_n^2 - 7}{2x_n} = \frac{x_n^2 + 7}{2x_n}
+$$
+Start with $x_0 = 2.5$:
+$$
+x_1 = \frac{(2.5)^2 + 7}{2(2.5)} = \frac{6.25 + 7}{5} = \frac{13.25}{5} = 2.65
+$$
+$$
+x_2 = \frac{(2.65)^2 + 7}{2(2.65)} = \frac{7.0225 + 7}{5.3} \approx 2.64575
+$$
+$$
+\sqrt{7} \approx 2.646
+$$

@@ -184,21 +184,34 @@ function getSimMeta(simType?: string, preset?: string, mode?: string, customTitl
     };
   }
 
-  if (preset?.startsWith("q1-") || (simType === "intersection-graph" && mode === "axes")) {
+  if (
+    simType === "matrix-row-operations-inverse-lab" ||
+    simType === "matrix-row-inverse" ||
+    simType === "matrix-row-operations" ||
+    simType === "matrix-gauss-jordan"
+  ) {
+    return {
+      title: "Matrix Inversion & 3D Space Un-Warping Visualizer",
+      subtitle: "Interactive 3D geometry morphing, basis vector un-shearing & Gauss-Jordan elimination",
+      badge: "Inversion Lab",
+    };
+  }
+
+  if (simType === "intersection-graph" && (preset?.startsWith("q1-") || mode === "axes")) {
     return {
       title: "Interactive Coordinate Axes & Intercepts",
       subtitle: "Hover over the grid to trace coordinates and key axis intercepts",
       badge: "Graphing Lab",
     };
   }
-  if (preset?.startsWith("q2-") || (simType === "intersection-graph" && (mode === "lines" || mode === "parabola"))) {
+  if (simType === "intersection-graph" && (preset?.startsWith("q2-") || mode === "lines" || mode === "parabola")) {
     return {
       title: "Simultaneous Curves & Intersection Graph",
       subtitle: "Inspect intersection coordinates, contact tangency & value tables",
       badge: "Intersection Lab",
     };
   }
-  if (preset?.startsWith("q3-") || simType === "root-function-graph") {
+  if (simType === "root-function-graph" || (simType === "intersection-graph" && preset?.startsWith("q3-"))) {
     return {
       title: "Radical Function Curve & Coordinate Table",
       subtitle: "Examine domain boundaries, radical curvature & inflection points",

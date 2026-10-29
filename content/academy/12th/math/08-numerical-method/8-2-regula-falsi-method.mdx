@@ -1,0 +1,35 @@
+---
+title: "8.2 Regula-Falsi Method (False Position Method)"
+description: "Linear interpolation method for root approximation with guaranteed bracketed convergence."
+order: 2
+---
+
+## Introduction
+
+The Regula-Falsi (False Position) method improves upon the Bisection method by connecting points $(a, f(a))$ and $(b, f(b))$ with a secant line rather than simply bisecting the interval.
+
+## 8.2 Formulation
+
+The $x$-intercept of the secant line joining $(a, f(a))$ and $(b, f(b))$ is:
+
+$$
+c = \frac{a f(b) - b f(a)}{f(b) - f(a)}
+$$
+
+### 8.2.1 Algorithm
+1. Verify $f(a) \cdot f(b) < 0$.
+2. Calculate $c$ using the formula above.
+3. If $f(c) = 0$, $c$ is the root.
+4. If $f(a) \cdot f(c) < 0$, set $b = c$; else set $a = c$.
+5. Repeat until convergence.
+
+#### Example 1
+
+Apply one iteration of Regula-Falsi to $f(x) = x^3 - 2x - 5 = 0$ on $[2, 3]$.
+
+**Solution**
+$f(2) = 8 - 4 - 5 = -1$
+$f(3) = 27 - 6 - 5 = 16$
+$$
+c_1 = \frac{2(16) - 3(-1)}{16 - (-1)} = \frac{32 + 3}{17} = \frac{35}{17} \approx 2.0588
+$$

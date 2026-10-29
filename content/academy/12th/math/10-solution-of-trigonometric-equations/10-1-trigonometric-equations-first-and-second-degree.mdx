@@ -1,0 +1,40 @@
+---
+title: "10.1 First and Second Degree Trigonometric Equations"
+description: "Solving linear and quadratic trigonometric equations over the principal interval [0, 2pi)."
+order: 1
+---
+
+## Introduction
+
+A trigonometric equation is an equation containing trigonometric functions of an unknown variable that is satisfied only by certain values of the angle, unlike an identity which is true for all angles.
+
+## 10.1 Solution Strategy on $[0, 2\pi)$
+
+1. **Isolate the trigonometric function:**
+   - Linear: $a\sin\theta + b = 0 \implies \sin\theta = -b/a$.
+   - Quadratic: Factor $a\sin^2\theta + b\sin\theta + c = 0$ or apply the quadratic formula.
+2. **Find reference angle $\alpha$:**
+   Determine the acute angle $\alpha$ such that $\sin\alpha = |k|$, $\cos\alpha = |k|$, or $\tan\alpha = |k|$.
+3. **Determine quadrants:**
+   Use the sign of the trigonometric ratio (ASTC rule: All, Sine, Tangent, Cosine) to place $\theta$:
+   - Quadrant I: $\theta = \alpha$
+   - Quadrant II: $\theta = \pi - \alpha$
+   - Quadrant III: $\theta = \pi + \alpha$
+   - Quadrant IV: $\theta = 2\pi - \alpha$
+
+#### Example 1
+
+Solve $2\cos^2\theta - \cos\theta - 1 = 0$ for $\theta \in [0, 2\pi)$.
+
+**Solution**
+Factor the quadratic in $\cos\theta$:
+$$
+(2\cos\theta + 1)(\cos\theta - 1) = 0
+$$
+- Case 1: $\cos\theta = 1 \implies \theta = 0$.
+- Case 2: $\cos\theta = -1/2$. The reference angle is $\alpha = \pi/3$.
+  Cosine is negative in Quadrants II and III:
+  $$
+  \theta = \pi - \frac{\pi}{3} = \frac{2\pi}{3}, \quad \theta = \pi + \frac{\pi}{3} = \frac{4\pi}{3}
+  $$
+The solutions are $\left\{0, \dfrac{2\pi}{3}, \dfrac{4\pi}{3}\right\}$.

@@ -1,0 +1,36 @@
+---
+title: "6.3 The Ellipse"
+description: "Standard equation of an ellipse, eccentricity e < 1, major and minor axes, foci, vertices, and directrices."
+order: 3
+---
+
+## Introduction
+
+An ellipse is the locus of a point that moves such that the ratio of its distance from a focus to its distance from a directrix is a constant $e < 1$ (eccentricity). Equivalently, it is the set of points where the sum of distances to two foci is constant: $PF_1 + PF_2 = 2a$.
+
+## 6.3 Standard Ellipse Formulation
+
+$$
+\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \quad (a > b > 0)
+$$
+
+### 6.3.1 Key Properties ($a > b$)
+- **Relation:** $b^2 = a^2(1 - e^2) \implies c^2 = a^2 - b^2$, where $c = ae$.
+- **Eccentricity:** $e = \dfrac{c}{a} = \dfrac{\sqrt{a^2 - b^2}}{a} < 1$.
+- **Foci:** $(\pm c, 0) = (\pm ae, 0)$.
+- **Vertices:** $(\pm a, 0)$.
+- **Major Axis:** Length $2a$ along $x$-axis.
+- **Minor Axis:** Length $2b$ along $y$-axis.
+- **Directrices:** $x = \pm \dfrac{a}{e}$.
+- **Length of Latus Rectum:** $\dfrac{2b^2}{a}$.
+
+#### Example 1
+
+Find the foci, vertices, and eccentricity of $\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1$.
+
+**Solution**
+Here $a^2 = 25 \implies a = 5$, and $b^2 = 16 \implies b = 4$.
+1. $c = \sqrt{a^2 - b^2} = \sqrt{25 - 16} = \sqrt{9} = 3$.
+2. Eccentricity: $e = \dfrac{c}{a} = \dfrac{3}{5} = 0.6$.
+3. Foci: $(\pm 3, 0)$.
+4. Vertices: $(\pm 5, 0)$.

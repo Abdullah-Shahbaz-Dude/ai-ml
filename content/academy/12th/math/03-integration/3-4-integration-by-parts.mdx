@@ -1,0 +1,38 @@
+---
+title: "3.4 Integration by Parts"
+description: "The product rule for integration, the ILATE selection rule, and recursive integrals."
+order: 4
+---
+
+## Introduction
+
+Integration by parts is the integral counterpart of the differential product rule.
+
+## 3.4 Integration by Parts Formula
+
+$$
+\int u \frac{dv}{dx} \, dx = u v - \int v \frac{du}{dx} \, dx \quad \text{or} \quad \int u \, dv = uv - \int v \, du
+$$
+
+### 3.4.1 Priority for Selecting $u$ (ILATE Rule)
+1. **I:** Inverse trigonometric functions ($\arcsin x, \arctan x$)
+2. **L:** Logarithmic functions ($\ln x, \log x$)
+3. **A:** Algebraic functions ($x^n, x^2 + 1$)
+4. **T:** Trigonometric functions ($\sin x, \cos x$)
+5. **E:** Exponential functions ($e^x, a^x$)
+
+### 3.4.2 Special Exponential Theorem
+$$
+\int e^{ax} [a f(x) + f'(x)] \, dx = e^{ax} f(x) + C
+$$
+
+#### Example 1
+
+Evaluate $\int x e^x \, dx$.
+
+**Solution**
+Choose $u = x$ (algebraic) and $dv = e^x dx$ (exponential).
+Then $du = dx$ and $v = e^x$.
+$$
+\int x e^x \, dx = x e^x - \int e^x \, dx = x e^x - e^x + C = (x - 1)e^x + C
+$$

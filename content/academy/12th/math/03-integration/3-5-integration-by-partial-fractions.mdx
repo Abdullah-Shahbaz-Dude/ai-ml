@@ -1,0 +1,39 @@
+---
+title: "3.5 Integration by Partial Fractions"
+description: "Decomposing rational fractions into distinct linear, repeated linear, and irreducible quadratic partial fractions."
+order: 5
+---
+
+## Introduction
+
+Rational functions $\dfrac{P(x)}{Q(x)}$ where $\operatorname{deg}(P) < \operatorname{deg}(Q)$ can be decomposed into elementary partial fractions that are directly integrable.
+
+## 3.5 Decomposition Cases
+
+1. **Distinct Linear Factors:**
+   $$
+   \frac{P(x)}{(x - a)(x - b)} = \frac{A}{x - a} + \frac{B}{x - b}
+   $$
+2. **Repeated Linear Factors:**
+   $$
+   \frac{P(x)}{(x - a)^2} = \frac{A}{x - a} + \frac{B}{(x - a)^2}
+   $$
+3. **Irreducible Quadratic Factors:**
+   $$
+   \frac{P(x)}{(x - a)(x^2 + bx + c)} = \frac{A}{x - a} + \frac{Bx + C}{x^2 + bx + c}
+   $$
+
+#### Example 1
+
+Evaluate $\int \frac{1}{x^2 - 1} \, dx$.
+
+**Solution**
+Decompose $\dfrac{1}{(x - 1)(x + 1)} = \dfrac{A}{x - 1} + \dfrac{B}{x + 1}$:
+$$
+1 = A(x + 1) + B(x - 1)
+$$
+- Setting $x = 1 \implies 1 = 2A \implies A = 1/2$.
+- Setting $x = -1 \implies 1 = -2B \implies B = -1/2$.
+$$
+\int \frac{1}{x^2 - 1} \, dx = \frac{1}{2}\int \frac{dx}{x - 1} - \frac{1}{2}\int \frac{dx}{x + 1} = \frac{1}{2}\ln\left|\frac{x - 1}{x + 1}\right| + C
+$$

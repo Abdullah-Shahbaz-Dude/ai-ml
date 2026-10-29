@@ -1,0 +1,43 @@
+---
+title: "3.7 Area Under and Between Curves"
+description: "Computing geometric area between curves and axes or between two intersecting functions."
+order: 7
+---
+
+## Introduction
+
+The definite integral enables the exact determination of geometric areas enclosed by curves, eliminating the approximations of elementary geometry.
+
+## 3.7 Area Formulas
+
+### 3.7.1 Area Between a Curve and the $x$-Axis
+If $y = f(x) \geq 0$ on $[a, b]$, the area bounded by the curve, the $x$-axis, and the vertical lines $x = a$ and $x = b$ is:
+
+$$
+A = \int_a^b f(x) \, dx
+$$
+
+If the curve falls below the $x$-axis ($f(x) < 0$), the geometric area is:
+
+$$
+A = \int_a^b |f(x)| \, dx
+$$
+
+### 3.7.2 Area Between Two Curves
+If $f(x) \geq g(x)$ on $[a, b]$, the enclosed area between $y = f(x)$ and $y = g(x)$ is:
+
+$$
+A = \int_a^b [f(x) - g(x)] \, dx
+$$
+
+#### Example 1
+
+Find the area bounded by the parabola $y = 4 - x^2$ and the $x$-axis.
+
+**Solution**
+1. Find intercepts by setting $y = 0$: $4 - x^2 = 0 \implies x = \pm 2$.
+2. The parabola is above the $x$-axis on $[-2, 2]$.
+3. By symmetry:
+   $$
+   A = \int_{-2}^2 (4 - x^2) \, dx = 2 \int_0^2 (4 - x^2) \, dx = 2 \left[4x - \frac{x^3}{3}\right]_0^2 = 2\left(8 - \frac{8}{3}\right) = \frac{32}{3} \text{ square units}
+   $$

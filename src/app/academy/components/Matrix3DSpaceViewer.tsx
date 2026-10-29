@@ -10,12 +10,24 @@ import {
   CheckCircle2,
   AlertTriangle,
   Move,
+  Maximize2,
+  Split,
+  Box,
+  Grid,
+  ZoomIn,
+  ZoomOut,
+  Crosshair,
 } from "lucide-react";
 
 interface Matrix3DSpaceViewerProps {
-  matrixA: number[][]; // 3x3
-  tProgress: number; // 0 to 1
+  matrixA: number[][]; // 3x3 primary
+  matrixB?: number[][]; // 3x3 secondary (optional comparison or operand)
+  tProgress?: number; // 0 to 1
   applyIdentityPulse?: boolean;
+  mode?: "single" | "comparison" | "difference";
+  labelA?: string;
+  labelB?: string;
+  subtitle?: string;
 }
 
 // 3D Perspective Projection for WebGL-disabled fallback
@@ -56,8 +68,13 @@ function project3DFallback(
 
 export default function Matrix3DSpaceViewer({
   matrixA,
-  tProgress,
+  matrixB,
+  tProgress = 1,
   applyIdentityPulse = false,
+  mode = "single",
+  labelA = "Matrix A",
+  labelB = "Matrix B",
+  subtitle,
 }: Matrix3DSpaceViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -73,6 +90,20 @@ export default function Matrix3DSpaceViewer({
   const [showGrid, setShowGrid] = useState<boolean>(true);
   const [showGhost, setShowGhost] = useState<boolean>(true);
   const [showAxes, setShowAxes] = useState<boolean>(true);
+  const [activeOverlay, setActiveOverlay] = useState<"both" | "a" | "b">("both");
+  const [viewDimension, setViewDimension] = useState<"3d" | "2d">("3d");
+  const [planarPlane, setPlanarPlane] = useState<"xy" | "xz" | "yz">("xy");
+
+  // Flat 2D Plan View Pan & Zoom State
+  const [pan2D, setPan2D] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [zoom2D, setZoom2D] = useState<number>(1);
+  const [isPanning2D, setIsPanning2D] = useState<boolean>(false);
+  const panStartRef = useRef<{ x: number; y: number; panX: number; panY: number }>({
+    x: 0,
+    y: 0,
+    panX: 0,
+    panY: 0,
+  });
 
   // WebGL Availability and Fallback state
   const [useFallback, setUseFallback] = useState<boolean>(false);
@@ -93,7 +124,7 @@ export default function Matrix3DSpaceViewer({
     if (!containerRef.current) return;
     const container = containerRef.current;
     const width = container.clientWidth || 700;
-    const height = 450;
+    const height = 460;
 
     // Check if WebGL context can be created before calling Three.js
     let glSupported = false;
@@ -113,7 +144,6 @@ export default function Matrix3DSpaceViewer({
       return;
     }
 
-    // Try initializing Three.js WebGLRenderer
     let renderer: THREE.WebGLRenderer;
     let controls: OrbitControls;
     let animId: number;
@@ -157,7 +187,7 @@ export default function Matrix3DSpaceViewer({
     controlsRef.current = controls;
 
     // 4. Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
     scene.add(ambientLight);
 
     const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.4);
@@ -273,7 +303,7 @@ export default function Matrix3DSpaceViewer({
     if (axes) axes.visible = showAxes;
   }, [showGrid, showGhost, showAxes]);
 
-  // Update Three.js Geometry & Parallelepiped whenever matrixA or tProgress changes
+  // Update Three.js Geometry & Parallelepiped whenever matrices change
   useEffect(() => {
     if (!meshGroupRef.current) return;
     const group = meshGroupRef.current;
@@ -292,125 +322,150 @@ export default function Matrix3DSpaceViewer({
       }
     }
 
-    // Normalization scale factor so large numbers fit comfortably in viewport
+    // Normalization scale factor
     let maxMagnitude = 1;
     for (let c = 0; c < 3; c++) {
-      const len = Math.sqrt(
+      const lenA = Math.sqrt(
         matrixA[0][c] * matrixA[0][c] + matrixA[1][c] * matrixA[1][c] + matrixA[2][c] * matrixA[2][c]
       );
-      if (len > maxMagnitude) maxMagnitude = len;
+      if (lenA > maxMagnitude) maxMagnitude = lenA;
+      if (matrixB) {
+        const lenB = Math.sqrt(
+          matrixB[0][c] * matrixB[0][c] + matrixB[1][c] * matrixB[1][c] + matrixB[2][c] * matrixB[2][c]
+        );
+        if (lenB > maxMagnitude) maxMagnitude = lenB;
+      }
     }
     const scaleNorm = maxMagnitude > 2.8 ? 2.5 / maxMagnitude : 1.0;
 
     const t = tProgress;
 
-    // Three basis vectors at interpolation t
-    const v1 = new THREE.Vector3(
-      ((1 - t) * 1 + t * matrixA[0][0]) * scaleNorm,
-      ((1 - t) * 0 + t * matrixA[1][0]) * scaleNorm,
-      ((1 - t) * 0 + t * matrixA[2][0]) * scaleNorm
-    );
-    const v2 = new THREE.Vector3(
-      ((1 - t) * 0 + t * matrixA[0][1]) * scaleNorm,
-      ((1 - t) * 1 + t * matrixA[1][1]) * scaleNorm,
-      ((1 - t) * 0 + t * matrixA[2][1]) * scaleNorm
-    );
-    const v3 = new THREE.Vector3(
-      ((1 - t) * 0 + t * matrixA[0][2]) * scaleNorm,
-      ((1 - t) * 0 + t * matrixA[1][2]) * scaleNorm,
-      ((1 - t) * 1 + t * matrixA[2][2]) * scaleNorm
-    );
+    // Helper to build a parallelepiped group
+    const buildParallelepiped = (
+      mat: number[][],
+      fillColor: number,
+      wireColor: number,
+      opacity: number,
+      vectorColors: [number, number, number],
+      isPrimary = true
+    ) => {
+      const subGroup = new THREE.Group();
 
-    // 8 vertices of the parallelepiped
-    const p0 = new THREE.Vector3(0, 0, 0);
-    const p1 = v1.clone();
-    const p2 = v1.clone().add(v2);
-    const p3 = v2.clone();
-    const p4 = v3.clone();
-    const p5 = v1.clone().add(v3);
-    const p6 = v1.clone().add(v2).add(v3);
-    const p7 = v2.clone().add(v3);
+      const v1 = new THREE.Vector3(
+        ((1 - t) * 1 + t * mat[0][0]) * scaleNorm,
+        ((1 - t) * 0 + t * mat[1][0]) * scaleNorm,
+        ((1 - t) * 0 + t * mat[2][0]) * scaleNorm
+      );
+      const v2 = new THREE.Vector3(
+        ((1 - t) * 0 + t * mat[0][1]) * scaleNorm,
+        ((1 - t) * 1 + t * mat[1][1]) * scaleNorm,
+        ((1 - t) * 0 + t * mat[2][1]) * scaleNorm
+      );
+      const v3 = new THREE.Vector3(
+        ((1 - t) * 0 + t * mat[0][2]) * scaleNorm,
+        ((1 - t) * 0 + t * mat[1][2]) * scaleNorm,
+        ((1 - t) * 1 + t * mat[2][2]) * scaleNorm
+      );
 
-    // 12 triangles (2 per each of 6 faces)
-    const positions = new Float32Array([
-      // Bottom face (y=0 plane at t=0): p0, p1, p2, p3
-      p0.x, p0.y, p0.z,  p1.x, p1.y, p1.z,  p2.x, p2.y, p2.z,
-      p0.x, p0.y, p0.z,  p2.x, p2.y, p2.z,  p3.x, p3.y, p3.z,
-      // Top face: p4, p6, p5 and p4, p7, p6
-      p4.x, p4.y, p4.z,  p5.x, p5.y, p5.z,  p6.x, p6.y, p6.z,
-      p4.x, p4.y, p4.z,  p6.x, p6.y, p6.z,  p7.x, p7.y, p7.z,
-      // Front face: p0, p5, p1 and p0, p4, p5
-      p0.x, p0.y, p0.z,  p1.x, p1.y, p1.z,  p5.x, p5.y, p5.z,
-      p0.x, p0.y, p0.z,  p5.x, p5.y, p5.z,  p4.x, p4.y, p4.z,
-      // Back face: p3, p6, p2 and p3, p7, p6
-      p3.x, p3.y, p3.z,  p2.x, p2.y, p2.z,  p6.x, p6.y, p6.z,
-      p3.x, p3.y, p3.z,  p6.x, p6.y, p6.z,  p7.x, p7.y, p7.z,
-      // Left face: p0, p7, p4 and p0, p3, p7
-      p0.x, p0.y, p0.z,  p4.x, p4.y, p4.z,  p7.x, p7.y, p7.z,
-      p0.x, p0.y, p0.z,  p7.x, p7.y, p7.z,  p3.x, p3.y, p3.z,
-      // Right face: p1, p6, p5 and p1, p2, p6
-      p1.x, p1.y, p1.z,  p5.x, p5.y, p5.z,  p6.x, p6.y, p6.z,
-      p1.x, p1.y, p1.z,  p6.x, p6.y, p6.z,  p2.x, p2.y, p2.z,
-    ]);
+      // 8 vertices
+      const p0 = new THREE.Vector3(0, 0, 0);
+      const p1 = v1.clone();
+      const p2 = v1.clone().add(v2);
+      const p3 = v2.clone();
+      const p4 = v3.clone();
+      const p5 = v1.clone().add(v3);
+      const p6 = v1.clone().add(v2).add(v3);
+      const p7 = v2.clone().add(v3);
 
-    const polyGeo = new THREE.BufferGeometry();
-    polyGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    polyGeo.computeVertexNormals();
+      const positions = new Float32Array([
+        p0.x, p0.y, p0.z,  p1.x, p1.y, p1.z,  p2.x, p2.y, p2.z,
+        p0.x, p0.y, p0.z,  p2.x, p2.y, p2.z,  p3.x, p3.y, p3.z,
+        p4.x, p4.y, p4.z,  p5.x, p5.y, p5.z,  p6.x, p6.y, p6.z,
+        p4.x, p4.y, p4.z,  p6.x, p6.y, p6.z,  p7.x, p7.y, p7.z,
+        p0.x, p0.y, p0.z,  p1.x, p1.y, p1.z,  p5.x, p5.y, p5.z,
+        p0.x, p0.y, p0.z,  p5.x, p5.y, p5.z,  p4.x, p4.y, p4.z,
+        p3.x, p3.y, p3.z,  p2.x, p2.y, p2.z,  p6.x, p6.y, p6.z,
+        p3.x, p3.y, p3.z,  p6.x, p6.y, p6.z,  p7.x, p7.y, p7.z,
+        p0.x, p0.y, p0.z,  p4.x, p4.y, p4.z,  p7.x, p7.y, p7.z,
+        p0.x, p0.y, p0.z,  p7.x, p7.y, p7.z,  p3.x, p3.y, p3.z,
+        p1.x, p1.y, p1.z,  p5.x, p5.y, p5.z,  p6.x, p6.y, p6.z,
+        p1.x, p1.y, p1.z,  p6.x, p6.y, p6.z,  p2.x, p2.y, p2.z,
+      ]);
 
-    const polyMat = new THREE.MeshStandardMaterial({
-      color: 0x00a890,
-      transparent: true,
-      opacity: 0.42,
-      roughness: 0.25,
-      metalness: 0.35,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    });
-    const polyMesh = new THREE.Mesh(polyGeo, polyMat);
-    polyMesh.name = "polyMesh";
-    group.add(polyMesh);
-    pulseMeshRef.current = polyMesh;
+      const polyGeo = new THREE.BufferGeometry();
+      polyGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      polyGeo.computeVertexNormals();
 
-    // High-contrast glowing wireframe edges
-    const wireEdges = new THREE.EdgesGeometry(polyGeo);
-    const wireMat = new THREE.LineBasicMaterial({
-      color: 0x2dd4bf,
-      linewidth: 2,
-      transparent: true,
-      opacity: 0.9,
-    });
-    const wireMesh = new THREE.LineSegments(wireEdges, wireMat);
-    group.add(wireMesh);
+      const polyMat = new THREE.MeshStandardMaterial({
+        color: fillColor,
+        transparent: true,
+        opacity,
+        roughness: 0.25,
+        metalness: 0.35,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      const polyMesh = new THREE.Mesh(polyGeo, polyMat);
+      subGroup.add(polyMesh);
+      if (isPrimary) pulseMeshRef.current = polyMesh;
 
-    // Dynamic 3D Basis Vectors (a1 = Red, a2 = Emerald, a3 = Blue)
-    const addVectorArrow = (origin: THREE.Vector3, target: THREE.Vector3, color: number) => {
-      const dir = target.clone().sub(origin);
-      const len = dir.length();
-      if (len < 0.05) return;
+      // Wireframe edges
+      const wireEdges = new THREE.EdgesGeometry(polyGeo);
+      const wireMat = new THREE.LineBasicMaterial({
+        color: wireColor,
+        linewidth: 2,
+        transparent: true,
+        opacity: 0.9,
+      });
+      const wireMesh = new THREE.LineSegments(wireEdges, wireMat);
+      subGroup.add(wireMesh);
 
-      const arrowGroup = new THREE.Group();
-      const shaftGeo = new THREE.CylinderGeometry(0.026, 0.026, len, 16);
-      const shaftMat = new THREE.MeshStandardMaterial({ color, roughness: 0.2, metalness: 0.4 });
-      const shaft = new THREE.Mesh(shaftGeo, shaftMat);
-      shaft.position.y = len / 2;
-      arrowGroup.add(shaft);
+      // Basis Vectors
+      const addVectorArrow = (origin: THREE.Vector3, target: THREE.Vector3, col: number) => {
+        const dir = target.clone().sub(origin);
+        const len = dir.length();
+        if (len < 0.05) return;
 
-      const coneGeo = new THREE.ConeGeometry(0.09, 0.25, 16);
-      const coneMat = new THREE.MeshStandardMaterial({ color, roughness: 0.2, metalness: 0.4 });
-      const cone = new THREE.Mesh(coneGeo, coneMat);
-      cone.position.y = len;
-      arrowGroup.add(cone);
+        const arrowGroup = new THREE.Group();
+        const shaftGeo = new THREE.CylinderGeometry(0.026, 0.026, len, 16);
+        const shaftMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.2, metalness: 0.4 });
+        const shaft = new THREE.Mesh(shaftGeo, shaftMat);
+        shaft.position.y = len / 2;
+        arrowGroup.add(shaft);
 
-      const up = new THREE.Vector3(0, 1, 0);
-      arrowGroup.quaternion.setFromUnitVectors(up, dir.clone().normalize());
-      arrowGroup.position.copy(origin);
-      group.add(arrowGroup);
+        const coneGeo = new THREE.ConeGeometry(0.09, 0.25, 16);
+        const coneMat = new THREE.MeshStandardMaterial({ color: col, roughness: 0.2, metalness: 0.4 });
+        const cone = new THREE.Mesh(coneGeo, coneMat);
+        cone.position.y = len;
+        arrowGroup.add(cone);
+
+        const up = new THREE.Vector3(0, 1, 0);
+        arrowGroup.quaternion.setFromUnitVectors(up, dir.clone().normalize());
+        arrowGroup.position.copy(origin);
+        subGroup.add(arrowGroup);
+      };
+
+      addVectorArrow(p0, v1, vectorColors[0]);
+      addVectorArrow(p0, v2, vectorColors[1]);
+      addVectorArrow(p0, v3, vectorColors[2]);
+
+      return subGroup;
     };
 
-    addVectorArrow(p0, v1, 0xf87171); // a1 (Red)
-    addVectorArrow(p0, v2, 0x34d399); // a2 (Emerald)
-    addVectorArrow(p0, v3, 0x60a5fa); // a3 (Blue)
-  }, [matrixA, tProgress]);
+    // Render Mesh A
+    if (activeOverlay === "both" || activeOverlay === "a") {
+      const groupA = buildParallelepiped(matrixA, 0x00a890, 0x2dd4bf, 0.38, [0xf87171, 0x34d399, 0x60a5fa], true);
+      group.add(groupA);
+    }
+
+    // Render Mesh B (if in comparison mode)
+    if (matrixB && (mode === "comparison" || mode === "difference")) {
+      if (activeOverlay === "both" || activeOverlay === "b") {
+        const groupB = buildParallelepiped(matrixB, 0xf43f5e, 0xfb7185, 0.32, [0xfca5a5, 0xf472b6, 0xec4899], false);
+        group.add(groupB);
+      }
+    }
+  }, [matrixA, matrixB, tProgress, mode, activeOverlay]);
 
   // Pulse effect when identity operator button is clicked
   useEffect(() => {
@@ -435,17 +490,70 @@ export default function Matrix3DSpaceViewer({
     return () => clearTimeout(timeout);
   }, [applyIdentityPulse]);
 
-  // Reset Camera View
-  const handleResetCamera = () => {
+  // Switch between 3D Orbit and 2D Planar Projection
+  const handleSetDimension = (dim: "3d" | "2d", plane: "xy" | "xz" | "yz" = planarPlane) => {
+    setViewDimension(dim);
+    setPlanarPlane(plane);
+
     if (!useFallback) {
       if (!cameraRef.current || !controlsRef.current) return;
-      cameraRef.current.position.set(4.8, 3.9, 5.8);
-      controlsRef.current.target.set(0.6, 0.6, 0.6);
-      controlsRef.current.update();
+      const camera = cameraRef.current;
+      const controls = controlsRef.current;
+
+      if (dim === "3d") {
+        // Return to 3D perspective
+        camera.position.set(4.8, 3.9, 5.8);
+        camera.up.set(0, 1, 0);
+        controls.target.set(0.6, 0.6, 0.6);
+        controls.enableRotate = true; // Unlock 3D orbit
+        controls.update();
+      }
     } else {
-      setFallbackYaw(0.68);
-      setFallbackPitch(0.36);
+      if (dim === "3d") {
+        setFallbackYaw(0.68);
+        setFallbackPitch(0.36);
+      }
     }
+  };
+
+  // Reset Camera View
+  const handleResetCamera = () => {
+    handleSetDimension(viewDimension, planarPlane);
+  };
+
+  // 2D Flat Plan Pan & Zoom Handlers
+  const handlePan2DMouseDown = (e: React.MouseEvent) => {
+    setIsPanning2D(true);
+    panStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      panX: pan2D.x,
+      panY: pan2D.y,
+    };
+  };
+
+  const handlePan2DMouseMove = (e: React.MouseEvent) => {
+    if (!isPanning2D) return;
+    const dx = e.clientX - panStartRef.current.x;
+    const dy = e.clientY - panStartRef.current.y;
+    setPan2D({
+      x: panStartRef.current.panX + dx,
+      y: panStartRef.current.panY + dy,
+    });
+  };
+
+  const handlePan2DMouseUp = () => {
+    setIsPanning2D(false);
+  };
+
+  const handlePan2DWheel = (e: React.WheelEvent) => {
+    const factor = e.deltaY < 0 ? 1.15 : 0.87;
+    setZoom2D((prev) => Math.max(0.4, Math.min(3.5, prev * factor)));
+  };
+
+  const handleReset2D = () => {
+    setPan2D({ x: 0, y: 0 });
+    setZoom2D(1);
   };
 
   // --- FALLBACK 3D PROJECTION ENGINE (when WebGL is disabled) ---
@@ -467,6 +575,24 @@ export default function Matrix3DSpaceViewer({
     (1 - tProgress) * 0 + tProgress * matrixA[1][2],
     (1 - tProgress) * 1 + tProgress * matrixA[2][2],
   ];
+
+  // 2D Vector extraction for Flat Plan
+  const planVectors = useMemo(() => {
+    const idxHoriz = planarPlane === "xy" ? 0 : planarPlane === "xz" ? 0 : 1;
+    const idxVert = planarPlane === "xy" ? 1 : planarPlane === "xz" ? 2 : 2;
+
+    const u = [v1Fallback[idxHoriz], v1Fallback[idxVert]]; // a1
+    const v = [v2Fallback[idxHoriz], v2Fallback[idxVert]]; // a2
+    const w = [v3Fallback[idxHoriz], v3Fallback[idxVert]]; // a3
+
+    // 2D Determinant (signed area of u and v)
+    const area2D = u[0] * v[1] - u[1] * v[0];
+
+    const labelHoriz = planarPlane === "xy" ? "X" : planarPlane === "xz" ? "X" : "Y";
+    const labelVert = planarPlane === "xy" ? "Y" : planarPlane === "xz" ? "Z" : "Z";
+
+    return { u, v, w, area2D, labelHoriz, labelVert };
+  }, [v1Fallback, v2Fallback, v3Fallback, planarPlane]);
 
   const cubeVertices = useMemo(() => {
     const pts: [number, number, number][] = [
@@ -527,7 +653,6 @@ export default function Matrix3DSpaceViewer({
   const headV2 = project3DFallback(v2Fallback[0], v2Fallback[1], v2Fallback[2], fallbackYaw, fallbackPitch, fallbackScale, fallbackOrigin.x, fallbackOrigin.y);
   const headV3 = project3DFallback(v3Fallback[0], v3Fallback[1], v3Fallback[2], fallbackYaw, fallbackPitch, fallbackScale, fallbackOrigin.x, fallbackOrigin.y);
 
-  // Fallback mouse/touch drag handlers
   const handleFallbackMouseDown = (e: React.MouseEvent) => {
     setIsDraggingFallback(true);
     dragStartRef.current = {
@@ -539,7 +664,7 @@ export default function Matrix3DSpaceViewer({
   };
 
   const handleFallbackMouseMove = (e: React.MouseEvent) => {
-    if (!isDraggingFallback) return;
+    if (!isDraggingFallback || viewDimension === "2d") return;
     const dx = e.clientX - dragStartRef.current.x;
     const dy = e.clientY - dragStartRef.current.y;
     setFallbackYaw(dragStartRef.current.yaw + dx * 0.009);
@@ -552,20 +677,185 @@ export default function Matrix3DSpaceViewer({
 
   return (
     <div className="relative w-full rounded-3xl bg-slate-950 border border-slate-800 overflow-hidden shadow-2xl">
-      {/* 1. WebGL Three.js Container */}
-      {!useFallback ? (
+      {/* 1. Flat 2D Plan Canvas (Active when viewDimension === "2d") */}
+      {viewDimension === "2d" && (
         <div
-          ref={containerRef}
-          className="w-full h-[440px] sm:h-[480px] cursor-grab active:cursor-grabbing relative select-none"
-        />
-      ) : (
-        /* 2. Resilient Interactive 3D Fallback Engine (Active when WebGL is disabled) */
+          onMouseDown={handlePan2DMouseDown}
+          onMouseMove={handlePan2DMouseMove}
+          onMouseUp={handlePan2DMouseUp}
+          onMouseLeave={handlePan2DMouseUp}
+          onWheel={handlePan2DWheel}
+          className="w-full h-[520px] sm:h-[580px] md:h-[620px] cursor-grab active:cursor-grabbing relative select-none overflow-hidden bg-slate-950"
+        >
+          <svg viewBox="0 0 920 540" className="w-full h-full">
+            <defs>
+              <marker id="plan-arrow-x" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+              <marker id="plan-arrow-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+              </marker>
+              <marker id="plan-arrow-u" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+              </marker>
+              <marker id="plan-arrow-v" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+              </marker>
+              <marker id="plan-arrow-w" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
+              </marker>
+            </defs>
+
+            {/* Flat Cartesian Coordinate Grid */}
+            {(() => {
+              const originX = 460 + pan2D.x;
+              const originY = 270 + pan2D.y;
+              const scale = 80 * zoom2D;
+              const to2D = (x: number, y: number) => ({ sx: originX + x * scale, sy: originY - y * scale });
+
+              const origin = to2D(0, 0);
+              const pU = to2D(planVectors.u[0], planVectors.u[1]);
+              const pV = to2D(planVectors.v[0], planVectors.v[1]);
+              const pW = to2D(planVectors.w[0], planVectors.w[1]);
+              const pUV = to2D(planVectors.u[0] + planVectors.v[0], planVectors.u[1] + planVectors.v[1]);
+
+              const ghost0 = to2D(0, 0);
+              const ghost1 = to2D(1, 0);
+              const ghost2 = to2D(1, 1);
+              const ghost3 = to2D(0, 1);
+
+              const ticks = [-8, -6, -4, -2, -1, 1, 2, 4, 6, 8];
+
+              return (
+                <g>
+                  {/* Grid Lines */}
+                  {showGrid && (
+                    <g opacity="0.22" stroke="#00a890" strokeWidth="1">
+                      {Array.from({ length: 35 }, (_, i) => i - 17).map((val) => {
+                        const hStart = to2D(-30, val);
+                        const hEnd = to2D(30, val);
+                        const vStart = to2D(val, -30);
+                        const vEnd = to2D(val, 30);
+                        return (
+                          <React.Fragment key={val}>
+                            <line x1={hStart.sx} y1={hStart.sy} x2={hEnd.sx} y2={hEnd.sy} />
+                            <line x1={vStart.sx} y1={vStart.sy} x2={vEnd.sx} y2={vEnd.sy} />
+                          </React.Fragment>
+                        );
+                      })}
+                    </g>
+                  )}
+
+                  {/* Axis Ticks & Labels */}
+                  {showGrid && (
+                    <g opacity="0.65" fill="#94a3b8" fontSize="12" fontFamily="monospace" textAnchor="middle">
+                      {ticks.map((t) => {
+                        const ptX = to2D(t, 0);
+                        const ptY = to2D(0, t);
+                        return (
+                          <React.Fragment key={t}>
+                            <text x={ptX.sx} y={origin.sy + 16} fontWeight="bold">{t}</text>
+                            <text x={origin.sx - 15} y={ptY.sy + 4} fontWeight="bold">{t}</text>
+                            <line x1={ptX.sx} y1={origin.sy - 4} x2={ptX.sx} y2={origin.sy + 4} stroke="#94a3b8" strokeWidth="1.5" />
+                            <line x1={origin.sx - 4} y1={ptY.sy} x2={origin.sx + 4} y2={ptY.sy} stroke="#94a3b8" strokeWidth="1.5" />
+                          </React.Fragment>
+                        );
+                      })}
+                    </g>
+                  )}
+
+                  {/* Primary Coordinate Axes */}
+                  {showAxes && (
+                    <g opacity="0.9">
+                      <line x1={origin.sx - 1600} y1={origin.sy} x2={origin.sx + 1600} y2={origin.sy} stroke="#ef4444" strokeWidth="2.5" markerEnd="url(#plan-arrow-x)" />
+                      <line x1={origin.sx} y1={origin.sy + 1600} x2={origin.sx} y2={origin.sy - 1600} stroke="#10b981" strokeWidth="2.5" markerEnd="url(#plan-arrow-y)" />
+                      <rect x={origin.sx + 380} y={origin.sy - 22} width="46" height="22" rx="5" fill="#0B1120" stroke="#ef4444" strokeWidth="1" />
+                      <text x={origin.sx + 403} y={origin.sy - 7} fill="#ef4444" fontSize="13" fontFamily="monospace" fontWeight="bold" textAnchor="middle">+{planVectors.labelHoriz}</text>
+                      <rect x={origin.sx + 8} y={origin.sy - 220} width="46" height="22" rx="5" fill="#0B1120" stroke="#10b981" strokeWidth="1" />
+                      <text x={origin.sx + 31} y={origin.sy - 205} fill="#10b981" fontSize="13" fontFamily="monospace" fontWeight="bold" textAnchor="middle">+{planVectors.labelVert}</text>
+                    </g>
+                  )}
+
+                  {/* Ghost 2D Unit Square */}
+                  {showGhost && (
+                    <g opacity="0.35" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" fill="rgba(56, 189, 248, 0.1)">
+                      <polygon points={`${ghost0.sx},${ghost0.sy} ${ghost1.sx},${ghost1.sy} ${ghost2.sx},${ghost2.sy} ${ghost3.sx},${ghost3.sy}`} />
+                      <text x={ghost2.sx + 6} y={ghost2.sy - 6} fill="#94a3b8" fontSize="11" fontFamily="monospace" fontWeight="bold">Unit Area (1.0)</text>
+                    </g>
+                  )}
+
+                  {/* Transformed 2D Parallelogram */}
+                  <g>
+                    <polygon
+                      points={`${origin.sx},${origin.sy} ${pU.sx},${pU.sy} ${pUV.sx},${pUV.sy} ${pV.sx},${pV.sy}`}
+                      fill="rgba(0, 168, 144, 0.28)"
+                      stroke="#00a890"
+                      strokeWidth="3"
+                    />
+                    <g transform={`translate(${(origin.sx + pUV.sx) / 2}, ${(origin.sy + pUV.sy) / 2})`}>
+                      <rect x="-80" y="-15" width="160" height="30" rx="8" fill="#090D16" stroke="#00a890" strokeWidth="2" opacity="0.95" />
+                      <text x="0" y="5" fill="#5eead4" fontSize="13" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
+                        2D Area: |{Math.abs(planVectors.area2D).toFixed(2)}|
+                      </text>
+                    </g>
+                  </g>
+
+                  {/* Projected 2D Vectors with High-Contrast Badges */}
+                  <g>
+                    <line x1={origin.sx} y1={origin.sy} x2={pU.sx} y2={pU.sy} stroke="#f87171" strokeWidth="3.5" markerEnd="url(#plan-arrow-u)" />
+                    <g transform={`translate(${pU.sx + 10}, ${pU.sy - 12})`}>
+                      <rect x="-4" y="-12" width="138" height="22" rx="6" fill="#0B1120" stroke="#f87171" strokeWidth="1.5" opacity="0.95" />
+                      <text x="5" y="3" fill="#fca5a5" fontSize="12" fontFamily="monospace" fontWeight="bold">
+                        a₁ = ({planVectors.u[0].toFixed(1)}, {planVectors.u[1].toFixed(1)})
+                      </text>
+                    </g>
+
+                    <line x1={origin.sx} y1={origin.sy} x2={pV.sx} y2={pV.sy} stroke="#34d399" strokeWidth="3.5" markerEnd="url(#plan-arrow-v)" />
+                    <g transform={`translate(${pV.sx + 10}, ${pV.sy - 12})`}>
+                      <rect x="-4" y="-12" width="138" height="22" rx="6" fill="#0B1120" stroke="#34d399" strokeWidth="1.5" opacity="0.95" />
+                      <text x="5" y="3" fill="#6ee7b7" fontSize="12" fontFamily="monospace" fontWeight="bold">
+                        a₂ = ({planVectors.v[0].toFixed(1)}, {planVectors.v[1].toFixed(1)})
+                      </text>
+                    </g>
+
+                    {/* Vector a3 in 2D projection */}
+                    <line x1={origin.sx} y1={origin.sy} x2={pW.sx} y2={pW.sy} stroke="#60a5fa" strokeWidth="2.5" strokeDasharray="4 3" markerEnd="url(#plan-arrow-w)" opacity="0.9" />
+                    <g transform={`translate(${pW.sx + 10}, ${pW.sy + 10})`}>
+                      <rect x="-4" y="-12" width="138" height="22" rx="6" fill="#0B1120" stroke="#60a5fa" strokeWidth="1.5" strokeDasharray="3 2" opacity="0.95" />
+                      <text x="5" y="3" fill="#93c5fd" fontSize="12" fontFamily="monospace" fontWeight="bold">
+                        a₃ = ({planVectors.w[0].toFixed(1)}, {planVectors.w[1].toFixed(1)})
+                      </text>
+                    </g>
+
+                    {/* Origin Dot */}
+                    <circle cx={origin.sx} cy={origin.sy} r="6" fill="#f8fafc" stroke="#00a890" strokeWidth="2.5" />
+                    <text x={origin.sx - 18} y={origin.sy + 22} fill="#f8fafc" fontSize="12" fontFamily="monospace" fontWeight="bold">(0,0)</text>
+                  </g>
+                </g>
+              );
+            })()}
+          </svg>
+        </div>
+      )}
+
+      {/* 2. WebGL Three.js Container (Active when viewDimension === "3d" and WebGL supported) */}
+      <div
+        ref={containerRef}
+        className={
+          viewDimension === "3d" && !useFallback
+            ? "w-full h-[520px] sm:h-[580px] md:h-[620px] cursor-grab active:cursor-grabbing relative select-none"
+            : "hidden"
+        }
+      />
+
+      {/* 3. Resilient Interactive 3D Fallback Engine (Active when WebGL is disabled and viewDimension === "3d") */}
+      {useFallback && viewDimension === "3d" && (
         <div
           onMouseDown={handleFallbackMouseDown}
           onMouseMove={handleFallbackMouseMove}
           onMouseUp={handleFallbackMouseUp}
           onMouseLeave={handleFallbackMouseUp}
-          className="w-full h-[440px] sm:h-[480px] cursor-grab active:cursor-grabbing relative select-none overflow-hidden"
+          className="w-full h-[520px] sm:h-[580px] md:h-[620px] cursor-grab active:cursor-grabbing relative select-none overflow-hidden"
         >
           <svg viewBox="0 0 760 450" className="w-full h-full">
             <defs>
@@ -661,6 +951,73 @@ export default function Matrix3DSpaceViewer({
 
       {/* Top Floating Controls */}
       <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2 z-10">
+        {/* 2D / 3D Dimension Switcher */}
+        <div className="bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-xl p-1 flex items-center gap-1 shadow-lg text-[11px] font-mono">
+          <button
+            type="button"
+            onClick={() => handleSetDimension("3d")}
+            className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+              viewDimension === "3d"
+                ? "bg-[#00A890] text-white font-bold shadow-xs"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <Box className="w-3.5 h-3.5" />
+            <span>3D View</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSetDimension("2d", "xy")}
+            className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1.5 ${
+              viewDimension === "2d"
+                ? "bg-[#00A890] text-white font-bold shadow-xs"
+                : "text-slate-400 hover:text-white"
+            }`}
+          >
+            <Grid className="w-3.5 h-3.5" />
+            <span>Flat Plan View</span>
+          </button>
+        </div>
+
+        {/* 2D Sub-Plane Selector (when in 2D mode) */}
+        {viewDimension === "2d" && (
+          <div className="bg-slate-900/90 backdrop-blur-md border border-teal-500/40 rounded-xl p-1 flex items-center gap-1 shadow-lg text-[10px] font-mono animate-in fade-in-50 duration-150">
+            <button
+              type="button"
+              onClick={() => handleSetDimension("2d", "xy")}
+              className={`px-2 py-0.5 rounded-md cursor-pointer transition-all ${
+                planarPlane === "xy"
+                  ? "bg-teal-500/25 text-teal-300 font-bold border border-teal-500/40"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              XY (Front)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSetDimension("2d", "xz")}
+              className={`px-2 py-0.5 rounded-md cursor-pointer transition-all ${
+                planarPlane === "xz"
+                  ? "bg-teal-500/25 text-teal-300 font-bold border border-teal-500/40"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              XZ (Ground)
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSetDimension("2d", "yz")}
+              className={`px-2 py-0.5 rounded-md cursor-pointer transition-all ${
+                planarPlane === "yz"
+                  ? "bg-teal-500/25 text-teal-300 font-bold border border-teal-500/40"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              YZ (Side)
+            </button>
+          </div>
+        )}
+
         <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl p-1 flex items-center gap-1 shadow-lg text-[11px] font-mono">
           <button
             type="button"
@@ -678,7 +1035,7 @@ export default function Matrix3DSpaceViewer({
               showAxes ? "bg-teal-500/20 text-teal-300 font-bold border border-teal-500/40" : "text-slate-400 hover:text-white"
             }`}
           >
-            Axes (XYZ)
+            Axes ({viewDimension === "2d" ? "2D" : "XYZ"})
           </button>
           <button
             type="button"
@@ -687,9 +1044,44 @@ export default function Matrix3DSpaceViewer({
               showGhost ? "bg-teal-500/20 text-teal-300 font-bold border border-teal-500/40" : "text-slate-400 hover:text-white"
             }`}
           >
-            Ghost Cube
+            {viewDimension === "2d" ? "Unit Square" : "Ghost Cube"}
           </button>
         </div>
+
+        {/* Dual Parallelepiped Overlay Selector (if matrixB present) */}
+        {matrixB && mode === "comparison" && (
+          <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl p-1 flex items-center gap-1 shadow-lg text-[11px] font-mono">
+            <button
+              type="button"
+              onClick={() => setActiveOverlay("both")}
+              className={`px-2 py-1 rounded-lg cursor-pointer transition-all ${
+                activeOverlay === "both" ? "bg-slate-800 text-white font-bold" : "text-slate-400"
+              }`}
+            >
+              Overlay Both
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveOverlay("a")}
+              className={`px-2 py-1 rounded-lg cursor-pointer transition-all flex items-center gap-1 ${
+                activeOverlay === "a" ? "bg-teal-500/20 text-teal-300 font-bold border border-teal-500/40" : "text-slate-400"
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-teal-400 inline-block" />
+              <span>{labelA}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveOverlay("b")}
+              className={`px-2 py-1 rounded-lg cursor-pointer transition-all flex items-center gap-1 ${
+                activeOverlay === "b" ? "bg-rose-500/20 text-rose-300 font-bold border border-rose-500/40" : "text-slate-400"
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-rose-400 inline-block" />
+              <span>{labelB}</span>
+            </button>
+          </div>
+        )}
 
         {useFallback && (
           <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/15 border border-amber-500/30 rounded-xl text-[10px] font-mono text-amber-300">
@@ -700,25 +1092,64 @@ export default function Matrix3DSpaceViewer({
       </div>
 
       <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
-        <button
-          type="button"
-          onClick={handleResetCamera}
-          className="bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md border border-slate-800 text-slate-300 hover:text-white rounded-xl px-2.5 py-1.5 text-[11px] font-mono transition-all shadow-lg flex items-center gap-1.5 cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5 text-teal-400" />
-          <span>Reset Camera</span>
-        </button>
+        {viewDimension === "2d" ? (
+          <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl p-1 flex items-center gap-1 shadow-lg text-[11px] font-mono">
+            <button
+              type="button"
+              onClick={() => setZoom2D((z) => Math.min(3.5, z * 1.2))}
+              title="Zoom In"
+              className="p-1.5 hover:bg-slate-800 text-slate-300 hover:text-white rounded-lg transition-all cursor-pointer"
+            >
+              <ZoomIn className="w-3.5 h-3.5 text-teal-400" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom2D((z) => Math.max(0.4, z / 1.2))}
+              title="Zoom Out"
+              className="p-1.5 hover:bg-slate-800 text-slate-300 hover:text-white rounded-lg transition-all cursor-pointer"
+            >
+              <ZoomOut className="w-3.5 h-3.5 text-teal-400" />
+            </button>
+            <button
+              type="button"
+              onClick={handleReset2D}
+              title="Center & Reset Pan"
+              className="px-2.5 py-1 hover:bg-slate-800 text-slate-300 hover:text-white rounded-lg transition-all cursor-pointer flex items-center gap-1 text-[11px]"
+            >
+              <Crosshair className="w-3.5 h-3.5 text-teal-400" />
+              <span>Center</span>
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={handleResetCamera}
+            className="bg-slate-900/90 hover:bg-slate-800 backdrop-blur-md border border-slate-800 text-slate-300 hover:text-white rounded-xl px-2.5 py-1.5 text-[11px] font-mono transition-all shadow-lg flex items-center gap-1.5 cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-teal-400" />
+            <span>Reset Camera</span>
+          </button>
+        )}
       </div>
 
       {/* Bottom Status Ribbon */}
       <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 z-10 pointer-events-none">
         <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-1.5 text-[11px] font-mono text-slate-300 flex items-center gap-2 pointer-events-auto shadow-lg">
           <span className="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse" />
+          {viewDimension === "2d" && (
+            <span className="px-1.5 py-0.5 rounded-md bg-teal-500/20 text-teal-300 text-[10px] font-bold border border-teal-500/30">
+              2D ({planarPlane.toUpperCase()})
+            </span>
+          )}
           <span>
-            {tProgress === 0
+            {subtitle
+              ? subtitle
+              : mode === "comparison" && matrixB
+              ? `Dual Transformation Compare: ${labelA} (Cyan) vs ${labelB} (Rose)`
+              : tProgress === 0
               ? "Space State: Standard Identity Lattice (Unit Cube)"
               : tProgress === 1
-              ? "Space State: Transformed Parallelepiped (Volume = |det(A)|)"
+              ? `Space State: Transformed Parallelepiped (${labelA})`
               : `Space Morphing: t = ${(tProgress * 100).toFixed(0)}%`}
           </span>
         </div>

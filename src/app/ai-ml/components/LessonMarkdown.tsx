@@ -39,6 +39,10 @@ import MatrixMultiplicationLabSim from "@/app/academy/components/MatrixMultiplic
 import MatrixArithmeticGridSim from "@/app/academy/components/MatrixArithmeticGridSim";
 import MatrixCommutatorGeometrySim from "@/app/academy/components/MatrixCommutatorGeometrySim";
 import MatrixPolynomialAlgebraSim from "@/app/academy/components/MatrixPolynomialAlgebraSim";
+import MatrixCofactorLabSim from "@/app/academy/components/MatrixCofactorLabSim";
+import MatrixDeterminantRootLabSim from "@/app/academy/components/MatrixDeterminantRootLabSim";
+import MatrixGramAndInverseLabSim from "@/app/academy/components/MatrixGramAndInverseLabSim";
+import MatrixRowOperationsInverseLabSim from "@/app/academy/components/MatrixRowOperationsInverseLabSim";
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 
 type Props = {
@@ -767,6 +771,57 @@ export default function LessonMarkdown({
             return (
               <MatrixPolynomialAlgebraSim
                 key={`sim-matpoly-${idx}-${block.attrs.preset ?? ""}`}
+                preset={block.attrs.preset as any}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "matrix-cofactor-lab" ||
+            block.attrs.simType === "matrix-cofactor" ||
+            block.attrs.simType === "matrix-homogeneity"
+          ) {
+            return (
+              <MatrixCofactorLabSim
+                key={`sim-matcofactor-${idx}-${block.attrs.preset ?? ""}`}
+                preset={block.attrs.preset as any}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "matrix-determinant-root-lab" ||
+            block.attrs.simType === "matrix-determinant-roots" ||
+            block.attrs.simType === "matrix-roots" ||
+            block.attrs.simType === "matrix-singular"
+          ) {
+            return (
+              <MatrixDeterminantRootLabSim
+                key={`sim-matroot-${idx}-${block.attrs.preset ?? ""}`}
+                preset={block.attrs.preset as any}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "matrix-gram-inverse-lab" ||
+            block.attrs.simType === "matrix-gram-inverse" ||
+            block.attrs.simType === "matrix-gram" ||
+            block.attrs.simType === "matrix-inverse"
+          ) {
+            return (
+              <MatrixGramAndInverseLabSim
+                key={`sim-matgraminv-${idx}-${block.attrs.preset ?? ""}`}
+                preset={block.attrs.preset as any}
+              />
+            );
+          }
+          if (
+            block.attrs.simType === "matrix-row-operations-inverse-lab" ||
+            block.attrs.simType === "matrix-row-inverse" ||
+            block.attrs.simType === "matrix-row-operations" ||
+            block.attrs.simType === "matrix-gauss-jordan"
+          ) {
+            return (
+              <MatrixRowOperationsInverseLabSim
+                key={`sim-rowinv-${idx}-${block.attrs.preset ?? ""}`}
                 preset={block.attrs.preset as any}
               />
             );

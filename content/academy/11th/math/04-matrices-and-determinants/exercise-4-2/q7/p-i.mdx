@@ -1,10 +1,29 @@
 ---
 title: "Exercise 4.2 — Question 7 (i)"
-description: "Final result."
+description: "Show that |kA| = k^3 |A| for order 3."
 ---
 
-## (i)
+## Part (i): Proof that $|kA| = k^3 |A|$ for $3 \times 3$ Matrices
+
+:::sim{type="matrix-cofactor-lab" preset="q7"}
+:::
+
+---
+
+### Step-by-Step Proof
+
+Let $A = [a_{ij}]$ be a $3 \times 3$ matrix. Then $kA = [k a_{ij}]$:
 
 $$
-\boxed{|kA|=k^3|A|}
+|kA| = \begin{vmatrix} k a_{11} & k a_{12} & k a_{13} \\ k a_{21} & k a_{22} & k a_{23} \\ k a_{31} & k a_{32} & k a_{33} \end{vmatrix}
+$$
+
+By determinant multilinearity, factoring $k$ from each of the $3$ rows sequentially:
+
+$$
+|kA| = k \cdot k \cdot k \cdot \begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix} = k^3 |A|
+$$
+
+$$
+\boxed{|kA| = k^3 |A|}
 $$

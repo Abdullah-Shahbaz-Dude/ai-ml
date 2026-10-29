@@ -1,0 +1,41 @@
+---
+title: "3.1 Indefinite Integrals"
+description: "The anti-derivative, constant of integration, linearity properties, and standard integration rules."
+order: 1
+---
+
+## Introduction
+
+Integration is the reverse process of differentiation. If $\dfrac{d}{dx}[F(x)] = f(x)$, then $F(x)$ is an antiderivative of $f(x)$, denoted:
+
+$$
+\int f(x) \, dx = F(x) + C
+$$
+
+where $C$ is an arbitrary constant of integration.
+
+## 3.1 Fundamental Integration Formulas
+
+$$
+\begin{aligned}
+\int x^n \, dx &= \frac{x^{n+1}}{n+1} + C, \quad (n \neq -1) \\[8pt]
+\int \frac{1}{x} \, dx &= \ln|x| + C \\[8pt]
+\int e^x \, dx &= e^x + C \\[8pt]
+\int a^x \, dx &= \frac{a^x}{\ln a} + C \\[8pt]
+\int \cos x \, dx &= \sin x + C \\[8pt]
+\int \sin x \, dx &= -\cos x + C \\[8pt]
+\int \sec^2 x \, dx &= \tan x + C \\[8pt]
+\int \frac{1}{\sqrt{1 - x^2}} \, dx &= \arcsin x + C \\[8pt]
+\int \frac{1}{1 + x^2} \, dx &= \arctan x + C
+\end{aligned}
+$$
+
+#### Example 1
+
+Evaluate $\int (3x^4 - 5x^2 + 7) \, dx$.
+
+**Solution**
+Applying linearity:
+$$
+\int (3x^4 - 5x^2 + 7) \, dx = 3\left(\frac{x^5}{5}\right) - 5\left(\frac{x^3}{3}\right) + 7x + C = \frac{3}{5}x^5 - \frac{5}{3}x^3 + 7x + C
+$$

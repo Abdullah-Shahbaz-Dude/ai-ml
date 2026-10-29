@@ -1,0 +1,53 @@
+---
+title: "7.1 Rectilinear Motion, Velocity, and Acceleration"
+description: "Kinematics in one dimension, displacement, velocity, acceleration, and equations of uniformly accelerated motion."
+order: 1
+---
+
+## Introduction
+
+Kinematics describes the motion of bodies in space without reference to the forces causing that motion. Rectilinear motion refers to motion along a straight coordinate line.
+
+## 7.1 Kinematic Relations
+
+Let $s(t)$ represent position (displacement) at time $t$.
+
+### 7.1.1 Velocity and Acceleration
+- **Velocity:** Rate of change of position:
+  $$
+  v(t) = \frac{ds}{dt} = s'(t)
+  $$
+- **Speed:** The scalar magnitude $|v(t)|$.
+- **Acceleration:** Rate of change of velocity:
+  $$
+  a(t) = \frac{dv}{dt} = \frac{d^2s}{dt^2} = v \frac{dv}{ds}
+  $$
+
+### 7.1.2 Uniformly Accelerated Motion (Constant $a$)
+$$
+\begin{aligned}
+v &= v_0 + a t \\[6pt]
+s &= v_0 t + \frac{1}{2} a t^2 \\[6pt]
+v^2 &= v_0^2 + 2 a s
+\end{aligned}
+$$
+
+#### Example 1
+
+A particle moves along a straight line such that its displacement at time $t$ is $s(t) = 2t^3 - 9t^2 + 12t + 4$.
+1. Find its velocity and acceleration as functions of $t$.
+2. Determine when the particle is momentarily at rest.
+
+**Solution**
+1. Velocity:
+   $$
+   v(t) = s'(t) = 6t^2 - 18t + 12 = 6(t^2 - 3t + 2) = 6(t - 1)(t - 2)
+   $$
+   Acceleration:
+   $$
+   a(t) = v'(t) = 12t - 18
+   $$
+2. The particle is at rest when $v(t) = 0$:
+   $$
+   6(t - 1)(t - 2) = 0 \implies t = 1\text{ s} \quad \text{and} \quad t = 2\text{ s}
+   $$

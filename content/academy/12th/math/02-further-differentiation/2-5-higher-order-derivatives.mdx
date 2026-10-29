@@ -1,0 +1,39 @@
+---
+title: "2.5 Higher Order Derivatives"
+description: "Successive differentiation, nth derivatives, and Leibniz's rule for the nth derivative of a product."
+order: 5
+---
+
+## Introduction
+
+Successive differentiation involves differentiating a function multiple times. The derivative of $f'(x)$ is the second derivative $f''(x)$, and continuing this process yields the $n$-th derivative $f^{(n)}(x)$.
+
+## 2.5 Higher-Order Differentiation and Leibniz's Theorem
+
+### 2.5.1 Notations
+$$
+y', \; y'', \; y''', \dots, \; y^{(n)} \quad \text{or} \quad \frac{dy}{dx}, \; \frac{d^2y}{dx^2}, \dots, \; \frac{d^ny}{dx^n}
+$$
+
+### 2.5.2 Leibniz's Theorem for Product of Two Functions
+If $u$ and $v$ are functions of $x$ possessing derivatives up to order $n$, then:
+
+$$
+(uv)^{(n)} = \sum_{r=0}^n \binom{n}{r} u^{(n-r)} v^{(r)} = u^{(n)}v + n u^{(n-1)}v' + \frac{n(n-1)}{2!} u^{(n-2)}v'' + \dots + u v^{(n)}
+$$
+
+This formula mirrors the algebraic Binomial Theorem.
+
+#### Example 1
+
+Find the second derivative of $y = x^3 \ln x$.
+
+**Solution**
+First derivative:
+$$
+y' = 3x^2 \ln x + x^3 \left(\frac{1}{x}\right) = 3x^2 \ln x + x^2
+$$
+Second derivative:
+$$
+y'' = 6x \ln x + 3x^2\left(\frac{1}{x}\right) + 2x = 6x \ln x + 5x
+$$

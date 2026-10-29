@@ -1,10 +1,38 @@
 ---
 title: "Exercise 4.2 — Question 8 (i)"
-description: "Final answer."
+description: "Find lambda such that matrix A is singular."
 ---
 
-## (i)
+## Part (i): Find $\lambda$ for Singular Matrix $A = \begin{bmatrix}4 & 2 & 3 \\ 7 & \lambda & 6 \\ 2 & 3 & 1\end{bmatrix}$
+
+:::sim{type="matrix-determinant-root-lab" preset="q8-i"}
+:::
+
+---
+
+### Step-by-Step Solution
+
+A square matrix is **singular** if and only if its determinant is zero ($|A| = 0$).
+
+Compute $|A|$ by expanding along the first row:
 
 $$
-\boxed{\lambda=\frac{1}{2}}
+\begin{aligned}
+|A| &= 4 \begin{vmatrix} \lambda & 6 \\ 3 & 1 \end{vmatrix} - 2 \begin{vmatrix} 7 & 6 \\ 2 & 1 \end{vmatrix} + 3 \begin{vmatrix} 7 & \lambda \\ 2 & 3 \end{vmatrix} \\
+&= 4 \big((\lambda)(1) - (6)(3)\big) - 2 \big((7)(1) - (6)(2)\big) + 3 \big((7)(3) - (\lambda)(2)\big) \\
+&= 4(\lambda - 18) - 2(7 - 12) + 3(21 - 2\lambda) \\
+&= 4\lambda - 72 - 2(-5) + 63 - 6\lambda \\
+&= 4\lambda - 6\lambda - 72 + 10 + 63 \\
+&= -2\lambda + 1
+\end{aligned}
+$$
+
+Setting $|A| = 0$ for singularity:
+
+$$
+1 - 2\lambda = 0 \implies 2\lambda = 1 \implies \lambda = \frac{1}{2}
+$$
+
+$$
+\boxed{\lambda = \frac{1}{2}}
 $$

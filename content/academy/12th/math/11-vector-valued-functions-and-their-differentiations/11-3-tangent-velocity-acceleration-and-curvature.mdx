@@ -1,0 +1,52 @@
+---
+title: "11.3 Tangent Vectors, Velocity, Acceleration, and Curvature"
+description: "Unit tangent vector, velocity and acceleration vectors in 3D, and the curvature of space curves."
+order: 3
+---
+
+## Introduction
+
+Vector-valued functions provide the mathematical framework for dynamics and differential geometry.
+
+## 11.3 Geometric and Physical Quantities
+
+### 11.3.1 Velocity, Speed, and Acceleration
+If $\mathbf{r}(t)$ is the position vector of a moving particle:
+- **Velocity vector:** $\mathbf{v}(t) = \mathbf{r}'(t)$ (points in direction of motion).
+- **Speed:** The magnitude of velocity:
+  $$
+  v(t) = \|\mathbf{v}(t)\| = \sqrt{[f'(t)]^2 + [g'(t)]^2 + [h'(t)]^2}
+  $$
+- **Acceleration vector:** $\mathbf{a}(t) = \mathbf{v}'(t) = \mathbf{r}''(t)$.
+
+### 11.3.2 Unit Tangent Vector
+The unit tangent vector $\mathbf{T}(t)$ indicates the instantaneous direction of the curve:
+
+$$
+\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}
+$$
+
+### 11.3.3 Curvature $\kappa$
+The curvature $\kappa$ measures how sharply a curve turns:
+
+$$
+\kappa(t) = \frac{\|\mathbf{r}'(t) \times \mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3}
+$$
+
+#### Example 1
+
+Find the unit tangent vector $\mathbf{T}(t)$ for $\mathbf{r}(t) = 3\cos t \,\mathbf{i} + 3\sin t \,\mathbf{j} + 4t \,\mathbf{k}$.
+
+**Solution**
+1. Velocity:
+   $$
+   \mathbf{r}'(t) = -3\sin t \,\mathbf{i} + 3\cos t \,\mathbf{j} + 4\,\mathbf{k}
+   $$
+2. Speed:
+   $$
+   \|\mathbf{r}'(t)\| = \sqrt{(-3\sin t)^2 + (3\cos t)^2 + 4^2} = \sqrt{9(\sin^2 t + \cos^2 t) + 16} = \sqrt{9 + 16} = 5
+   $$
+3. Unit Tangent Vector:
+   $$
+   \mathbf{T}(t) = \frac{\mathbf{r}'(t)}{5} = -\frac{3}{5}\sin t \,\mathbf{i} + \frac{3}{5}\cos t \,\mathbf{j} + \frac{4}{5}\,\mathbf{k}
+   $$
