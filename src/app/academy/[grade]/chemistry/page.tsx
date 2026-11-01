@@ -4,6 +4,7 @@ import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
 import { getAcademyExtras } from "@/lib/content/courseExtras";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
 
 type Props = {
   params: Promise<{ grade: string }>;
@@ -29,12 +30,15 @@ export default async function AcademyChemistryPage({
     ? getAcademyExtras(grade, "chemistry", activeView)
     : null;
 
+  const { title, kicker, heroLine } = getAcademySubjectMeta(grade, "chemistry");
+
   return (
     <AcademySubjectIndexClient
       grade={grade}
       subjectSlug="chemistry"
-      subjectKicker="Chemistry"
-      subjectTitle={`Chemistry (${grade})`}
+      subjectKicker={kicker}
+      subjectTitle={title}
+      heroLine={heroLine}
       modules={modules}
       activeView={activeView}
       videos={getAcademyVideos(grade, "chemistry")}

@@ -1,0 +1,109 @@
+---
+title: "1.1 Completing the Square & Vertex Form"
+description: "Rewrite ax^2 + bx + c as a(x + p)^2 + q to find the vertex, line of symmetry and greatest or least value."
+order: 1
+tags: ["A-Level", "9709", "P1", "Quadratics", "Completing the square"]
+---
+
+# 1.1 Completing the Square & Vertex Form
+
+## Why it matters
+
+The form $ax^2 + bx + c$ is good for finding the $y$-intercept, but it hides the most useful point on the graph: the **vertex**. Rewriting the quadratic as
+
+$$
+a(x+p)^2 + q
+$$
+
+shows the vertex immediately, because a square is never negative.
+
+---
+
+## Core idea
+
+Since $(x+p)^2 \ge 0$ for every real $x$:
+
+- If $a > 0$, the smallest value of $a(x+p)^2 + q$ is $q$, reached when $x = -p$. The graph is a "U" with a **minimum point** $(-p,\ q)$.
+- If $a < 0$, the largest value is $q$, reached when $x = -p$. The graph is an "∩" with a **maximum point** $(-p,\ q)$.
+- In both cases the **line of symmetry** is $x = -p$.
+
+### The method
+
+1. Take out the coefficient of $x^2$ from the first two terms.
+2. Halve the coefficient of $x$ inside the bracket. That number is $p$.
+3. Write $(x+p)^2$ and subtract $p^2$ to keep the expression balanced.
+4. Multiply back out and collect the constants.
+
+$$
+x^2 + bx = \left(x + \tfrac{b}{2}\right)^2 - \left(\tfrac{b}{2}\right)^2
+$$
+
+---
+
+## 🟢 Foundation: worked examples
+
+**Example 1.** Express $x^2 + 8x + 3$ in the form $(x+p)^2 + q$.
+
+$$
+\begin{aligned}
+x^2 + 8x + 3 &= (x+4)^2 - 16 + 3 \\
+&= (x+4)^2 - 13
+\end{aligned}
+$$
+
+The minimum point is $(-4,\ -13)$.
+
+**Example 2.** Express $3x^2 - 12x + 7$ in the form $a(x+p)^2 + q$.
+
+$$
+\begin{aligned}
+3x^2 - 12x + 7 &= 3\left[x^2 - 4x\right] + 7 \\
+&= 3\left[(x-2)^2 - 4\right] + 7 \\
+&= 3(x-2)^2 - 12 + 7 \\
+&= 3(x-2)^2 - 5
+\end{aligned}
+$$
+
+The minimum value is $-5$, at $x = 2$.
+
+---
+
+## Try it
+
+Drag the parameters and watch the vertex move. Notice that $a$ changes the shape, but the vertex is always at $(-p,\ q)$.
+
+:::sim{type="quadratic-vertex"}
+:::
+
+---
+
+## 🟡 Exam technique
+
+- **Keep the coefficient outside.** A common error with $3x^2 - 12x$ is writing $3(x-6)^2$. Factor the 3 out *first*, then halve $-4$.
+- **Don't forget to multiply the subtracted square.** In Example 2 the $-4$ inside the bracket becomes $-12$ outside.
+- **Check by expanding.** It takes ten seconds and catches nearly every sign slip.
+- When asked for "the greatest value", give the number *and*, if asked, the value of $x$ where it happens.
+
+---
+
+## 🔴 Stretch
+
+**Problem.** Find the range of $f(x) = 5 + 4x - x^2$ for $x \in \mathbb{R}$.
+
+$$
+\begin{aligned}
+5 + 4x - x^2 &= -\left[x^2 - 4x\right] + 5 \\
+&= -\left[(x-2)^2 - 4\right] + 5 \\
+&= 9 - (x-2)^2
+\end{aligned}
+$$
+
+Because $(x-2)^2 \ge 0$, we get $f(x) \le 9$. The range is $f(x) \le 9$.
+
+---
+
+## Key results
+
+> - $x^2 + bx + c = \left(x + \tfrac{b}{2}\right)^2 + c - \tfrac{b^2}{4}$
+> - Vertex of $a(x+p)^2 + q$ is $(-p,\ q)$; line of symmetry $x = -p$.
+> - $a > 0$ gives a minimum value $q$; $a < 0$ gives a maximum value $q$.

@@ -226,7 +226,7 @@ const GRADE_METADATA: Record<
     gradeName: "Cambridge O-Level & IGCSE",
     subheading: "International Secondary STEM Education (Ages 14–16)",
     description:
-      "Official Cambridge Assessment International Education (CAIE) syllabus. Structured topical past papers, worked mark schemes, and interactive coordinate geometry & transformation simulations.",
+      "Our own course aligned to the Cambridge O Level & IGCSE syllabuses. Original exam-style questions with worked mark guides, and interactive coordinate geometry & transformation simulations. Cambridge, O Level and A Level are trademarks of Cambridge University Press & Assessment; Theory of Intelligence is not affiliated.",
     badge: "CAMBRIDGE O-LEVEL • 4024 / 0580 / 5054 / 2210",
     subjects: [
       {
@@ -271,24 +271,24 @@ const GRADE_METADATA: Record<
     gradeName: "Cambridge International AS & A-Level",
     subheading: "Advanced Secondary Specialization & University Gateway (Ages 16–19)",
     description:
-      "Complete Cambridge 9709 Mathematics, 9702 Physics, and 9618 Computer Science with modular paper components (P1, P3, M1, S1), official mark scheme steps, and interactive physics labs.",
+      "Our own course aligned to Cambridge 9709 Mathematics, 9702 Physics, and 9618 Computer Science, organised by paper component (P1, P3, M1, S1), with original exam-style questions, worked mark guides, and interactive labs. Cambridge, O Level and A Level are trademarks of Cambridge University Press & Assessment; Theory of Intelligence is not affiliated.",
     badge: "CAMBRIDGE A-LEVEL • 9709 / 9702 / 9618 / 9231",
     subjects: [
       {
-        slug: "mathematics",
+        slug: "math",
         title: "Mathematics (9709)",
-        description: "Pure Mathematics 1 (P1), Pure Mathematics 3 (P3), Mechanics (M1), and Probability & Statistics 1 (S1) with worked past paper solutions.",
+        description: "Pure Mathematics 1 (P1) with lessons, original exam-style questions and worked solutions. Pure Mathematics 3 (P3), Mechanics (M1), and Probability & Statistics 1 (S1) coming next.",
         icon: "calculate",
         available: true,
-        chaptersCount: "4 Components",
-        topicCount: "P1 • P3 • M1 • S1 Classified",
+        chaptersCount: "8 Chapters (P1)",
+        topicCount: "P1 live • P3 / M1 / S1 coming",
       },
       {
         slug: "further-math",
         title: "Further Mathematics (9231)",
         description: "Further Pure Mathematics, matrices & linear transformations, differential equations, and vectors in 3D space.",
         icon: "functions",
-        available: true,
+        available: false,
         chaptersCount: "4 Components",
         topicCount: "FP1 & FP2 Classified",
       },

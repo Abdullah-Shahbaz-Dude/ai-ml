@@ -9,6 +9,7 @@ import {
 import { getAcademyExtras } from "@/lib/content/courseExtras";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
 
 type Props = {
   params: Promise<{ grade: string }>;
@@ -49,12 +50,15 @@ export default async function AcademyComputerPage({
     ? getAcademyExtras(grade, "computer", activeView)
     : null;
 
+  const { title, kicker, heroLine } = getAcademySubjectMeta(grade, "computer");
+
   return (
     <AcademySubjectIndexClient
       grade={grade}
       subjectSlug="computer"
-      subjectKicker="Computer"
-      subjectTitle={`Computer (${grade})`}
+      subjectKicker={kicker}
+      subjectTitle={title}
+      heroLine={heroLine}
       modules={modules}
       activeView={activeView}
       videos={getAcademyVideos(grade, "computer")}

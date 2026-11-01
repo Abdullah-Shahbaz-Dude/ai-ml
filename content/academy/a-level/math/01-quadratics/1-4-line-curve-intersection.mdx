@@ -1,0 +1,96 @@
+---
+title: "1.4 Where a Line Meets a Curve"
+description: "Find intersection points of a line and a quadratic curve, and use the discriminant to test for tangency."
+order: 4
+tags: ["A-Level", "9709", "P1", "Quadratics", "Intersection", "Tangent"]
+---
+
+# 1.4 Where a Line Meets a Curve
+
+## Why it matters
+
+Substituting a line into a curve produces a quadratic. Its discriminant tells you the geometry: whether the line **cuts** the curve, **touches** it (a tangent) or **misses** it completely.
+
+---
+
+## Core idea
+
+To intersect $y = mx + c$ with $y = ax^2 + bx + d$:
+
+1. Set the two expressions for $y$ equal.
+2. Rearrange into $Ax^2 + Bx + C = 0$.
+3. Solve for $x$, then substitute back into the **line** (it's simpler) to get $y$.
+
+| Discriminant of the resulting quadratic | Geometry |
+|---|---|
+| $> 0$ | line cuts the curve at two points |
+| $= 0$ | line is a **tangent** (one point of contact) |
+| $< 0$ | line does not meet the curve |
+
+---
+
+## 🟢 Foundation: worked examples
+
+**Example 1.** Find where $y = x + 3$ meets $y = x^2 - 3x + 6$.
+
+$$
+\begin{aligned}
+x^2 - 3x + 6 &= x + 3 \\
+x^2 - 4x + 3 &= 0 \\
+(x-1)(x-3) &= 0
+\end{aligned}
+$$
+
+So $x = 1$ or $x = 3$. The points are $(1,\ 4)$ and $(3,\ 6)$.
+
+**Example 2.** The line $y = mx$ is a tangent to $y = x^2 + 4$. Find the possible values of $m$ and the points of contact.
+
+$$
+x^2 + 4 = mx \quad\Rightarrow\quad x^2 - mx + 4 = 0
+$$
+
+For tangency, $m^2 - 16 = 0$, so $m = \pm 4$.
+
+- For $m = 4$: $x^2 - 4x + 4 = (x-2)^2 = 0$, so $x = 2$ and the contact point is $(2,\ 8)$.
+- For $m = -4$: $(x+2)^2 = 0$, so $x = -2$ and the contact point is $(-2,\ 8)$.
+
+---
+
+## Try it
+
+:::sim{type="desmos" expression="y=x^2+4" title="Add the line y = 4x and check it touches at (2, 8)"}
+:::
+
+---
+
+## 🟡 Exam technique
+
+- When the question says "**is a tangent**", "**touches**" or "**meets at exactly one point**", use $\Delta = 0$.
+- Always find $y$ as well as $x$ when asked for a point. Missing $y$-coordinates are a very common loss of an accuracy mark.
+- For distance between two points use $\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}$ and leave it as an exact surd unless told otherwise.
+
+---
+
+## 🔴 Stretch
+
+**Problem.** Describe how the line $y = kx - 2$ meets the curve $y = x^2 + x + 2$ for different values of $k$.
+
+$$
+x^2 + x + 2 = kx - 2 \quad\Rightarrow\quad x^2 + (1-k)x + 4 = 0
+$$
+
+$$
+\Delta = (1-k)^2 - 16 = (1 - k - 4)(1 - k + 4) = (-3-k)(5-k) = (k+3)(k-5)
+$$
+
+- $\Delta > 0$ when $k < -3$ or $k > 5$: two intersection points.
+- $\Delta = 0$ when $k = -3$ or $k = 5$: the line is a tangent.
+- $\Delta < 0$ when $-3 < k < 5$: no intersection.
+
+---
+
+## Key results
+
+> - Line ∩ curve: equate, rearrange to $= 0$, solve.
+> - Tangent ⇔ the resulting quadratic has $\Delta = 0$.
+> - Substitute $x$ back into the **line** to get $y$.

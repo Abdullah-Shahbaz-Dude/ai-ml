@@ -1,0 +1,96 @@
+---
+title: "1.3 Quadratic Inequalities"
+description: "Solve quadratic inequalities with a sketch, and write the solution set correctly."
+order: 3
+tags: ["A-Level", "9709", "P1", "Quadratics", "Inequalities"]
+---
+
+# 1.3 Quadratic Inequalities
+
+## Why it matters
+
+Almost every discriminant question ends with an inequality in $k$. If you can solve quadratic inequalities quickly and reliably, those final marks are easy.
+
+---
+
+## Core idea: always sketch
+
+To solve $ax^2 + bx + c > 0$ (or $<$, $\ge$, $\le$):
+
+1. Rearrange so one side is $0$.
+2. Find the **critical values** by solving $ax^2 + bx + c = 0$.
+3. Sketch the parabola through those roots.
+4. Read off where the curve is **above** the axis ($> 0$) or **below** it ($< 0$).
+
+For a "U"-shaped parabola ($a > 0$) with roots $\alpha < \beta$:
+
+| Inequality | Solution |
+|---|---|
+| $(x - \alpha)(x - \beta) < 0$ | $\alpha < x < \beta$ (one interval, between the roots) |
+| $(x - \alpha)(x - \beta) > 0$ | $x < \alpha$ or $x > \beta$ (two separate intervals) |
+
+---
+
+## 🟢 Foundation: worked examples
+
+**Example 1.** Solve $x^2 - x - 12 \le 0$.
+
+$$
+(x-4)(x+3) \le 0 \quad\Rightarrow\quad \text{critical values } x = -3,\ 4
+$$
+
+The curve is below the axis between the roots, so $-3 \le x \le 4$.
+
+**Example 2.** Solve $2x^2 + 5x > 3$.
+
+$$
+\begin{aligned}
+2x^2 + 5x - 3 &> 0 \\
+(2x - 1)(x + 3) &> 0
+\end{aligned}
+$$
+
+The critical values are $x = -3$ and $x = \tfrac12$. The curve is above the axis outside the roots, so $x < -3$ or $x > \tfrac12$.
+
+---
+
+## Try it
+
+The graph shows $y = x^2 - x - 12$. The part of the curve below the $x$-axis is exactly the solution set of Example 1.
+
+:::sim{type="desmos" expression="y=x^2-x-12" title="Where is the curve below the x-axis?"}
+:::
+
+---
+
+## 🟡 Exam technique
+
+- **Never divide an inequality by an unknown**, and flip the sign whenever you multiply or divide by a negative number.
+- Write a "two-interval" answer as **"$x < -3$ or $x > \tfrac12$"**. Writing $-3 > x > \tfrac12$ is wrong and loses the final mark.
+- Make sure your strict or non-strict signs match the question: $\le$ gives $\le$ at both ends.
+
+---
+
+## 🔴 Stretch
+
+**Problem.** Find the set of values of $k$ for which $x^2 + kx + k + 3 > 0$ for **all** real $x$.
+
+The curve is a "U", so it stays above the axis exactly when it has no real roots:
+
+$$
+\begin{aligned}
+k^2 - 4(1)(k+3) &< 0 \\
+k^2 - 4k - 12 &< 0 \\
+(k - 6)(k + 2) &< 0
+\end{aligned}
+$$
+
+So $-2 < k < 6$.
+
+---
+
+## Key results
+
+> - Rearrange to $\dots > 0$ or $\dots < 0$, find the critical values, sketch, then read off.
+> - "Between the roots" is one interval; "outside the roots" is two intervals joined by **or**.
+> - "Positive for all $x$" with $a > 0$ means $b^2 - 4ac < 0$.

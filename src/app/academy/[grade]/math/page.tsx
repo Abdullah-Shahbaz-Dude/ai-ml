@@ -2,14 +2,13 @@ import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClien
 import { getAcademySubjectModules } from "@/lib/content/academy";
 import {
   filterModulesBySlug,
-  isMathExampleLessonSlug,
-  isMathExerciseLessonSlug,
   isMathTheoryLessonSlug,
   resolveAcademyIndexView,
 } from "@/lib/content/academyExercises";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
 import { getAcademyExtras } from "@/lib/content/courseExtras";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
 
 type Props = {
   params: Promise<{ grade: string }>;
@@ -39,12 +38,15 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
     ? getAcademyExtras(grade, "math", activeView)
     : null;
 
+  const { title, kicker, heroLine } = getAcademySubjectMeta(grade, "math");
+
   return (
     <AcademySubjectIndexClient
       grade={grade}
       subjectSlug="math"
-      subjectKicker="Math"
-      subjectTitle={`Mathematics (${grade})`}
+      subjectKicker={kicker}
+      subjectTitle={title}
+      heroLine={heroLine}
       modules={modules}
       activeView={activeView}
       videos={videos}

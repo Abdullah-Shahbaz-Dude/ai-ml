@@ -250,7 +250,7 @@ const O_LEVEL_STEM_SUBJECTS: StemSubjectItem[] = [
 
 const A_LEVEL_STEM_SUBJECTS: StemSubjectItem[] = [
   {
-    slug: "mathematics",
+    slug: "math",
     title: "Mathematics (9709)",
     desc: "Pure Math P1 & P3, Mechanics M1, Stats S1",
     icon: "calculate",
@@ -333,9 +333,9 @@ const SEARCH_DATA = [
   {
     title: "Cambridge International AS & A-Level (9709)",
     description:
-      "Pure Mathematics (P1 & P3), Mechanics (M1), Statistics (S1), official mark scheme steps and topical past papers",
+      "Pure Mathematics 1 (P1) aligned to Cambridge 9709, with original exam-style questions and worked solutions",
     category: "Cambridge A-Level",
-    url: "/academy/a-level/mathematics",
+    url: "/academy/a-level/math",
     keywords: [
       "a-level",
       "alevel",
@@ -355,7 +355,7 @@ const SEARCH_DATA = [
   {
     title: "Cambridge O-Level & IGCSE Mathematics (4024 / 0580)",
     description:
-      "Mathematics D, matrices, transformations, kinematics, and classified CAIE topical past papers",
+      "Mathematics aligned to Cambridge 4024 / 0580: matrices, transformations and more, with original exam-style questions",
     category: "Cambridge O-Level",
     url: "/academy/o-level/math",
     keywords: [

@@ -1,46 +1,60 @@
-import Link from "next/link";
+import { redirect } from "next/navigation";
+import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
+import { getAcademySubjectModules } from "@/lib/content/academy";
+import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
+import { getAcademyVideos } from "@/lib/content/academyVideos";
+import { getAcademyExtras } from "@/lib/content/courseExtras";
+import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import {
+  getAcademySubjectMeta,
+  normalizeAcademySubjectSlug,
+} from "@/lib/content/academyMetadata";
 
 type Props = {
   params: Promise<{ grade: string; subject: string }>;
+  searchParams: Promise<{ view?: string; exercise?: string }>;
 };
 
-export default async function AcademySubjectPage({ params }: Props) {
+export default async function AcademySubjectPage({
+  params,
+  searchParams,
+}: Props) {
   const { grade, subject } = await params;
+  const normalizedSubject = normalizeAcademySubjectSlug(subject);
 
-  const title = `${grade.toUpperCase()} · ${subject
-    .split("-")
-    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
-    .join(" ")}`;
+  // If visiting an alias like /mathematics or /comp-sci, redirect to the canonical path
+  if (normalizedSubject !== subject) {
+    const sp = await searchParams;
+    const query = new URLSearchParams();
+    if (sp.view) query.set("view", sp.view);
+    if (sp.exercise) query.set("exercise", sp.exercise);
+    const qs = query.toString() ? `?${query.toString()}` : "";
+    redirect(`/academy/${grade}/${normalizedSubject}${qs}`);
+  }
+
+  const rawView = resolveAcademyIndexView(await searchParams);
+  const activeView =
+    rawView === "exercise" || rawView === "examples" ? "theory" : rawView;
+
+  const modules = getAcademySubjectModules(grade, subject);
+  const videos = getAcademyVideos(grade, subject);
+  const extras = isCourseExtraKind(activeView)
+    ? getAcademyExtras(grade, subject, activeView)
+    : null;
+
+  const { title, kicker, heroLine } = getAcademySubjectMeta(grade, subject);
 
   return (
-    <div className="py-6">
-      <div className="mb-10">
-        <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.05em] text-slate-400">
-          <Link href="/academy" className="hover:text-indigo-600 transition-colors">
-            Academy
-          </Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-          <Link
-            href={`/academy/${grade}`}
-            className="text-indigo-700 hover:text-indigo-900 transition-colors"
-          >
-            {grade}
-          </Link>
-          <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-          <span className="text-indigo-700">{subject}</span>
-        </div>
-
-        <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-          {title}
-        </h1>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-          Content will appear here.
-        </p>
-      </div>
-
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 shadow-[0_10px_24px_rgba(15,23,42,0.06)]">
-        Coming soon.
-      </div>
-    </div>
+    <AcademySubjectIndexClient
+      grade={grade}
+      subjectSlug={subject}
+      subjectKicker={kicker}
+      subjectTitle={title}
+      heroLine={heroLine}
+      modules={modules}
+      activeView={activeView}
+      videos={videos}
+      extras={extras}
+    />
   );
 }

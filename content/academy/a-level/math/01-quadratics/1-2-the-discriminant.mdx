@@ -1,0 +1,99 @@
+---
+title: "1.2 The Discriminant & Nature of Roots"
+description: "Use b^2 - 4ac to decide whether a quadratic equation has two, one or no real roots, and find unknown constants."
+order: 2
+tags: ["A-Level", "9709", "P1", "Quadratics", "Discriminant"]
+---
+
+# 1.2 The Discriminant & Nature of Roots
+
+## Why it matters
+
+You often don't need the roots themselves, only *how many* there are. That single question powers tangent problems, "for all $x$" problems and range problems throughout the course.
+
+---
+
+## Core idea
+
+The quadratic formula for $ax^2 + bx + c = 0$ is
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+Everything depends on the number under the square root, the **discriminant**:
+
+$$
+\Delta = b^2 - 4ac
+$$
+
+| Condition | Roots | Graph of $y = ax^2+bx+c$ |
+|---|---|---|
+| $b^2 - 4ac > 0$ | two distinct real roots | crosses the $x$-axis twice |
+| $b^2 - 4ac = 0$ | one repeated (equal) root | touches the $x$-axis |
+| $b^2 - 4ac < 0$ | no real roots | never meets the $x$-axis |
+| $b^2 - 4ac \ge 0$ | real roots (distinct or equal) | meets the $x$-axis |
+
+---
+
+## 🟢 Foundation: worked examples
+
+**Example 1.** How many real roots does $2x^2 - 3x + 5 = 0$ have?
+
+$$
+b^2 - 4ac = (-3)^2 - 4(2)(5) = 9 - 40 = -31 < 0
+$$
+
+There are no real roots.
+
+**Example 2.** Find the values of $p$ for which $x^2 + (p-1)x + 4 = 0$ has equal roots.
+
+$$
+\begin{aligned}
+(p-1)^2 - 4(1)(4) &= 0 \\
+(p-1)^2 &= 16 \\
+p - 1 &= \pm 4 \\
+p &= 5 \quad\text{or}\quad p = -3
+\end{aligned}
+$$
+
+---
+
+## Try it
+
+This is $y = x^2 - 2x + 3$, which has $\Delta = 4 - 12 < 0$. Edit the constant term in the graph to see the curve touch, then cross, the $x$-axis.
+
+:::sim{type="desmos" expression="y=x^2-2x+3" title="Change the constant term and watch the roots appear"}
+:::
+
+---
+
+## 🟡 Exam technique
+
+- **Read the wording.** "Real roots" means $\ge 0$; "distinct real roots" means $> 0$; "equal roots" means $= 0$.
+- **Write the discriminant in full before simplifying.** Most lost marks come from a sign error inside $-4ac$ when $c$ is negative.
+- If $a$ contains the unknown (for example $kx^2 + \dots$), state that $a \ne 0$, because otherwise the equation isn't quadratic.
+
+---
+
+## 🔴 Stretch
+
+**Problem.** Show that $x^2 + (k-2)x - k = 0$ has two distinct real roots for every real value of $k$.
+
+$$
+\begin{aligned}
+\Delta &= (k-2)^2 - 4(1)(-k) \\
+&= k^2 - 4k + 4 + 4k \\
+&= k^2 + 4
+\end{aligned}
+$$
+
+Since $k^2 \ge 0$, we have $k^2 + 4 \ge 4 > 0$ for every $k$. So the equation always has two distinct real roots.
+
+---
+
+## Key results
+
+> - $\Delta = b^2 - 4ac$
+> - $\Delta > 0$: two distinct real roots · $\Delta = 0$: equal roots · $\Delta < 0$: no real roots.
+> - To prove "always real", rewrite $\Delta$ as a square plus a positive number.

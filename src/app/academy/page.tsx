@@ -74,7 +74,7 @@ const CRAWLER_GRADES = [
     grade: "a-level",
     name: "Cambridge International AS & A-Level",
     subjects: [
-      { name: "Mathematics (9709)", path: "/academy/a-level/mathematics" },
+      { name: "Mathematics (9709)", path: "/academy/a-level/math" },
       { name: "Further Mathematics (9231)", path: "/academy/a-level/further-math" },
       { name: "Physics (9702)", path: "/academy/a-level/physics" },
       { name: "Computer Science (9618)", path: "/academy/a-level/computer" },
