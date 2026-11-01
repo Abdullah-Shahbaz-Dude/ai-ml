@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import type { CourseIndexModule } from "../../ai-ml/components/CourseIndexClient";
 import type { AcademyVideosFile } from "@/lib/content/academyVideos";
 import AcademyVideoCard from "./AcademyVideoCard";
@@ -21,10 +21,6 @@ function videoKeyFromHref(href: string): string {
   return href.replace(/^\//, "");
 }
 
-function moduleId(mod: CourseIndexModule): string {
-  return `${mod.numberLabel}-${mod.title}`;
-}
-
 export default function AcademyLecturesView({
   modules,
   videos,
@@ -36,102 +32,262 @@ export default function AcademyLecturesView({
     Boolean(String(v.youtubeId ?? "").trim()),
   ).length;
   const totalLessons = modules.reduce((n, m) => n + m.lessons.length, 0);
-  const [openUnitId, setOpenUnitId] = useState<string | null>(null);
+
+  const [selectedChapterIdx, setSelectedChapterIdx] = useState<number | null>(
+    null,
+  );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [onlyAvailable, setOnlyAvailable] = useState(false);
+
+  // Flatten all lesson items with metadata
+  const allLessonItems = useMemo(() => {
+    return modules.flatMap((mod, modIdx) =>
+      mod.lessons.map((lesson) => {
+        const key = videoKeyFromHref(lesson.href);
+        const entry = videos.videos[key];
+        const youtubeId = String(entry?.youtubeId ?? "").trim() || null;
+        const title = String(entry?.title ?? "").trim() || lesson.title;
+        return {
+          lesson,
+          modIdx,
+          moduleNumber: mod.numberLabel,
+          moduleTitle: mod.title,
+          key,
+          youtubeId,
+          title,
+        };
+      }),
+    );
+  }, [modules, videos]);
+
+  // Filter items based on active chapter, search query, and availability
+  const filteredItems = useMemo(() => {
+    return allLessonItems.filter((item) => {
+      if (selectedChapterIdx !== null && item.modIdx !== selectedChapterIdx) {
+        return false;
+      }
+      if (onlyAvailable && !item.youtubeId) {
+        return false;
+      }
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        const matchTitle = item.title.toLowerCase().includes(q);
+        const matchMod = item.moduleTitle.toLowerCase().includes(q);
+        const matchNum = item.moduleNumber.toLowerCase().includes(q);
+        if (!matchTitle && !matchMod && !matchNum) return false;
+      }
+      return true;
+    });
+  }, [allLessonItems, selectedChapterIdx, onlyAvailable, searchQuery]);
 
   return (
-    <div className="w-full max-w-4xl">
-      <header className="mb-10 animate-[academy-video-in_0.4s_ease-out_both]">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0 max-w-2xl">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-600">
-              Video library
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+    <div className="w-full space-y-8 animate-[academy-video-in_0.4s_ease-out_both]">
+      {/* =========================================================================
+          1. HEADER & HERO BANNER
+         ========================================================================= */}
+      <header className="rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-6 sm:p-10 shadow-sm relative overflow-hidden">
+        {/* Subtle decorative glow in dark mode */}
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#00D2B4]/10 blur-3xl" />
+
+        <div className="relative z-1 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full bg-teal-500/10 dark:bg-[#00D2B4]/15 border border-teal-500/20 dark:border-[#00D2B4]/30 px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider text-teal-700 dark:text-[#00D2B4]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00D2B4] animate-pulse" />
+              <span>Video Masterclass & Lectures</span>
+            </div>
+
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               {courseTitle}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+
+            <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
               {courseDescription}
             </p>
-            <p className="mt-3 text-sm text-slate-500">
-              {attachedCount} of {totalLessons} lessons have a video attached
-            </p>
-          </div>
-          {channelUrl ? (
-            <a
-              href={channelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800"
-            >
-              <span className="material-symbols-outlined text-[18px]">
-                smart_display
+
+            {/* Metrics Pills */}
+            <div className="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono">
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-[#161616] px-3 py-1.5 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#222222]">
+                <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">
+                  library_books
+                </span>
+                <span>{modules.length} Chapters</span>
               </span>
-              Watch on YouTube
-            </a>
+
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-[#161616] px-3 py-1.5 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#222222]">
+                <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">
+                  smart_display
+                </span>
+                <span>{totalLessons} Topic Lessons</span>
+              </span>
+
+              <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-[#161616] px-3 py-1.5 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#222222]">
+                <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">
+                  hd
+                </span>
+                <span>
+                  {attachedCount > 0
+                    ? `${attachedCount} Recorded Masterclasses`
+                    : "Video Masterclasses in Prep"}
+                </span>
+              </span>
+            </div>
+          </div>
+
+          {/* YouTube Channel Button */}
+          {channelUrl ? (
+            <div className="shrink-0 flex flex-col gap-2">
+              <a
+                href={channelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 dark:bg-white px-5 py-3.5 text-sm font-semibold text-white dark:text-slate-950 shadow-md transition-all hover:bg-slate-800 dark:hover:bg-slate-200 hover:-translate-y-0.5"
+              >
+                <span className="material-symbols-outlined text-red-500 dark:text-red-600 text-[20px]">
+                  smart_display
+                </span>
+                <span>Watch on YouTube</span>
+                <span className="material-symbols-outlined text-xs opacity-70">
+                  open_in_new
+                </span>
+              </a>
+              <p className="text-center text-[11px] font-mono text-slate-500">
+                Official Video Walkthroughs
+              </p>
+            </div>
           ) : null}
         </div>
       </header>
 
-      <div className="flex flex-col gap-2">
-        {modules.map((mod) => {
-          const id = moduleId(mod);
-          const num = mod.numberLabel;
-          const isOpen = openUnitId === id;
-
-          return (
-            <details
-              key={id}
-              id={`lectures-unit-${id}`}
-              className="group scroll-mt-14 overflow-hidden rounded-xl border border-slate-200 bg-white animate-[academy-video-in_0.5s_ease-out_both]"
-              open={isOpen}
-            >
-              <summary
-                className="flex min-h-[calc((100dvh-8.5rem)/7)] cursor-pointer list-none items-center justify-between gap-8 px-8 py-5 transition-colors hover:bg-slate-50"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setOpenUnitId((current) => (current === id ? null : id));
-                }}
+      {/* =========================================================================
+          2. SEARCH & CHAPTER FILTER CONTROLS
+         ========================================================================= */}
+      <div className="space-y-4">
+        {/* Search Bar & Status Toggle */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          {/* Search Input */}
+          <div className="relative flex-1 max-w-lg">
+            <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">
+              search
+            </span>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search lectures by topic, theorem, or chapter..."
+              className="w-full rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] pl-10 pr-10 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] dark:focus:border-[#00D2B4] focus:ring-2 focus:ring-[#00D2B4]/20 transition-all shadow-2xs"
+            />
+            {searchQuery ? (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white p-1"
+                aria-label="Clear search"
               >
-                <div className="flex min-w-0 items-center gap-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-900">
-                    {num}
-                  </span>
-                  <h3 className="min-w-0 truncate whitespace-nowrap text-[24px] font-medium leading-[1.4] text-indigo-900">
-                    {mod.title}
-                  </h3>
-                </div>
-                <span className="material-symbols-outlined shrink-0 text-slate-400 transition-transform group-open:rotate-180">
-                  expand_more
-                </span>
-              </summary>
+                <span className="material-symbols-outlined text-base">close</span>
+              </button>
+            ) : null}
+          </div>
 
-              {isOpen ? (
-                <div className="px-6 pb-6 pt-2">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {mod.lessons.map((lesson) => {
-                      const key = videoKeyFromHref(lesson.href);
-                      const entry = videos.videos[key];
-                      const youtubeId = String(entry?.youtubeId ?? "").trim();
-                      const title =
-                        String(entry?.title ?? "").trim() || lesson.title;
-                      return (
-                        <AcademyVideoCard
-                          key={lesson.href}
-                          variant="gallery"
-                          title={title}
-                          youtubeId={youtubeId || null}
-                          channelUrl={channelUrl}
-                          lessonHref={lesson.href}
-                        />
-                      );
-                    })}
-                  </div>
-                </div>
-              ) : null}
-            </details>
-          );
-        })}
+          {/* Quick Toggle: Recorded Only */}
+          {attachedCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => setOnlyAvailable(!onlyAvailable)}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-mono font-bold transition-all border shrink-0 cursor-pointer ${
+                onlyAvailable
+                  ? "bg-[#00D2B4] text-slate-950 border-[#00D2B4] shadow-sm"
+                  : "bg-white dark:bg-[#0D0D0D] border-slate-200 dark:border-[#1F1F1F] text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-[#333333]"
+              }`}
+            >
+              <span className="material-symbols-outlined text-sm">
+                {onlyAvailable ? "check_circle" : "tune"}
+              </span>
+              <span>Only Recorded ({attachedCount})</span>
+            </button>
+          ) : null}
+        </div>
+
+        {/* Chapter Filter Chips */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <button
+            type="button"
+            onClick={() => setSelectedChapterIdx(null)}
+            className={`shrink-0 rounded-xl px-4 py-2 text-xs font-mono font-semibold transition-all cursor-pointer ${
+              selectedChapterIdx === null
+                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold shadow-xs"
+                : "bg-white dark:bg-[#0D0D0D] border border-slate-200/90 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-[#333333]"
+            }`}
+          >
+            All Chapters ({totalLessons})
+          </button>
+
+          {modules.map((mod, idx) => {
+            const isSelected = selectedChapterIdx === idx;
+            return (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setSelectedChapterIdx(isSelected ? null : idx)}
+                className={`shrink-0 rounded-xl px-4 py-2 text-xs font-mono font-semibold transition-all cursor-pointer ${
+                  isSelected
+                    ? "bg-[#00D2B4] text-slate-950 font-bold shadow-sm shadow-[#00D2B4]/20"
+                    : "bg-white dark:bg-[#0D0D0D] border border-slate-200/90 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-[#333333]"
+                }`}
+              >
+                {mod.numberLabel} {mod.title} ({mod.lessons.length})
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      {/* =========================================================================
+          3. LECTURES GRID
+         ========================================================================= */}
+      {filteredItems.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredItems.map((item) => (
+            <AcademyVideoCard
+              key={item.lesson.href}
+              variant="gallery"
+              title={item.title}
+              youtubeId={item.youtubeId}
+              channelUrl={channelUrl}
+              lessonHref={item.lesson.href}
+              chapterLabel={`CH ${item.moduleNumber}`}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-12 text-center space-y-4">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 dark:bg-[#161616] text-slate-400 dark:text-slate-500">
+            <span className="material-symbols-outlined text-3xl">
+              videocam_off
+            </span>
+          </div>
+          <div>
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              No matching video lectures found
+            </h3>
+            <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              {searchQuery
+                ? `No topics match "${searchQuery}". Try clearing your search query or selecting a different chapter.`
+                : "No video lectures available for the selected filter."}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery("");
+              setSelectedChapterIdx(null);
+              setOnlyAvailable(false);
+            }}
+            className="inline-flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-[#161616] border border-slate-200 dark:border-[#262626] px-4 py-2 text-xs font-mono font-bold text-slate-700 dark:text-slate-300 hover:border-[#00D2B4]/50 transition-colors"
+          >
+            <span>Reset All Filters</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

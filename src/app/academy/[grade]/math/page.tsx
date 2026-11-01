@@ -34,8 +34,7 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
   const allModules = getAcademySubjectModules(grade, "math");
   const modules = theoryModules(allModules);
 
-  const videos =
-    activeView === "lectures" ? getAcademyVideos(grade, "math") : null;
+  const videos = getAcademyVideos(grade, "math");
   const extras = isCourseExtraKind(activeView)
     ? getAcademyExtras(grade, "math", activeView)
     : null;

@@ -7,6 +7,7 @@ import {
   resolveAcademyIndexView,
 } from "@/lib/content/academyExercises";
 import { getAcademyExtras } from "@/lib/content/courseExtras";
+import { getAcademyVideos } from "@/lib/content/academyVideos";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 
 type Props = {
@@ -56,6 +57,7 @@ export default async function AcademyComputerPage({
       subjectTitle={`Computer (${grade})`}
       modules={modules}
       activeView={activeView}
+      videos={getAcademyVideos(grade, "computer")}
       extras={extras}
     />
   );

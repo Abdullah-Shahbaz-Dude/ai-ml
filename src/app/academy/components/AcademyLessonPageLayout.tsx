@@ -271,6 +271,29 @@ export default function AcademyLessonPageLayout({
       setTheme((prev) => (prev === "sepia" ? "sepia" : "paper"));
     }
   }, [resolvedTheme]);
+
+  // Sync tab with URL query parameter (?tab=lecture, etc.) or hash
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const urlParams = new URLSearchParams(window.location.search);
+    const tabParam =
+      urlParams.get("tab") ||
+      (window.location.hash ? window.location.hash.replace("#", "") : null);
+    if (
+      tabParam &&
+      [
+        "theory",
+        "explanation",
+        "exercise",
+        "examples",
+        "lab",
+        "lecture",
+        "textbook",
+      ].includes(tabParam)
+    ) {
+      setActiveTab(tabParam as AcademyReaderTab);
+    }
+  }, []);
   const [fontSize, setFontSize] = useState<ReaderFontSize>("normal");
   const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => cachedAcademyLeftNavOpen);
   const [rightTocOpen, setRightTocOpen] = useState(false);
