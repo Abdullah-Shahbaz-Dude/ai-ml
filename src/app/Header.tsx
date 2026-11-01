@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import logo from "./logo.png";
+import { ThemeToggle, MobileThemeToggle } from "@/components/theme/ThemeToggle";
 
 interface PrimaryNavLink {
   href: string;
@@ -1003,7 +1004,7 @@ export default function Header() {
   if (hideHeader) return null;
 
   return (
-    <header className="sticky top-0 z-50 h-16 w-full border-b border-slate-200/70 bg-[#f7f9fb]/90 backdrop-blur-md transition-colors px-6">
+    <header className="sticky top-0 z-50 h-16 w-full border-b border-slate-200/70 dark:border-neutral-800 bg-[#f7f9fb]/90 dark:bg-black/90 backdrop-blur-md transition-colors px-6">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 sm:gap-6">
         <Link
           href="/"
@@ -1641,13 +1642,16 @@ export default function Header() {
               <span>Contact</span>
             </Link>
           )}
+
+          {/* Theme Switcher Toggle */}
+          <ThemeToggle />
         </div>
 
         {/* Mobile: hamburger button */}
         <button
           type="button"
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200/80 bg-white text-slate-700 transition-colors hover:bg-slate-100 lg:hidden"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200/80 dark:border-[#27272A] bg-white dark:bg-[#121212] text-slate-700 dark:text-[#F3F4F6] transition-colors hover:bg-slate-100 dark:hover:bg-[#1C1C1C] lg:hidden"
           aria-expanded={menuOpen}
           aria-label="Toggle menu"
         >
@@ -1686,10 +1690,15 @@ export default function Header() {
       {/* Mobile nav: dropdown when menu open */}
       {menuOpen && (
         <nav
-          className="border-t border-slate-200/80 bg-white px-6 py-4 lg:hidden shadow-lg max-h-[85vh] overflow-y-auto"
+          className="border-t border-slate-200/80 dark:border-neutral-800 bg-white dark:bg-black px-6 py-4 lg:hidden shadow-lg max-h-[85vh] overflow-y-auto"
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-2">
+            {/* Mobile Theme Toggle */}
+            <li className="pb-1">
+              <MobileThemeToggle />
+            </li>
+
             {/* Flagship AI Tutor Mobile Banner */}
             <li className="pb-2">
               <Link

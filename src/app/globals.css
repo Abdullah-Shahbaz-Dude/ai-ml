@@ -1,10 +1,233 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #f7f9fb;
   --foreground: #0f172a;
   --foreground-muted: #475569;
   --border: #e2e8f0;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-hover: #f8fafc;
+  --accent-teal: #00d2b4;
+}
+
+.dark {
+  --background: #000000; /* Pure Grok AI Obsidian Black */
+  --foreground: #f9fafb; /* Crisp Off-White */
+  --foreground-muted: #9ca3af; /* Soft Gray */
+  --border: #1f1f1f; /* Subtle Wireframe Border */
+  --card-bg: #0d0d0d; /* Elevated Obsidian Card */
+  --card-border: #1f1f1f;
+  --card-hover: #161616;
+  --accent-teal: #00d2b4;
+  color-scheme: dark;
+}
+
+/* Grok AI Dark Mode Universal Overrides */
+.dark [class*="bg-[#f7f9fb]"],
+.dark [class*="bg-[#F7F9FB]"] {
+  background-color: #000000 !important;
+}
+
+.dark [class*="bg-[#F8FAFC]"],
+.dark [class*="bg-[#f8fafc]"] {
+  background-color: #0d0d0d !important;
+}
+
+.dark [class*="bg-white"] {
+  background-color: #0d0d0d !important;
+}
+
+.dark [class*="bg-slate-50"] {
+  background-color: #121212 !important;
+}
+
+.dark [class*="bg-slate-100"] {
+  background-color: #18181b !important;
+}
+
+.dark [class*="bg-slate-200"] {
+  background-color: #27272a !important;
+}
+
+.dark aside,
+.dark aside > div,
+.dark aside nav {
+  background-color: #000000 !important;
+  border-color: #1f1f1f !important;
+}
+
+.dark [class*="border-slate-200"],
+.dark [class*="border-slate-100"] {
+  border-color: #1f1f1f !important;
+}
+
+.dark [class*="border-slate-300"] {
+  border-color: #2e2e2e !important;
+}
+
+.dark [class*="text-[#0F172A]"],
+.dark [class*="text-slate-900"],
+.dark [class*="text-slate-800"] {
+  color: #f9fafb !important;
+}
+
+.dark [class*="text-slate-700"] {
+  color: #e5e7eb !important;
+}
+
+.dark [class*="text-slate-600"] {
+  color: #cbd5e1 !important;
+}
+
+.dark [class*="text-slate-500"],
+.dark [class*="text-slate-400"] {
+  color: #9ca3af !important;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+.dark .katex {
+  color: #f9fafb !important;
+}
+
+/* Grok AI Dark Mode Typography & Content Rules */
+.dark .prose,
+.dark .lesson-article,
+.dark [class*="prose"] {
+  --tw-prose-body: #e5e7eb !important;
+  --tw-prose-headings: #ffffff !important;
+  --tw-prose-lead: #d1d5db !important;
+  --tw-prose-links: #00d2b4 !important;
+  --tw-prose-bold: #ffffff !important;
+  --tw-prose-counters: #9ca3af !important;
+  --tw-prose-bullets: #00d2b4 !important;
+  --tw-prose-hr: #27272a !important;
+  --tw-prose-quotes: #f3f4f6 !important;
+  --tw-prose-quote-borders: #00d2b4 !important;
+  --tw-prose-captions: #9ca3af !important;
+  --tw-prose-code: #00d2b4 !important;
+  --tw-prose-pre-code: #f3f4f6 !important;
+  --tw-prose-pre-bg: #121212 !important;
+  --tw-prose-th-borders: #27272a !important;
+  --tw-prose-td-borders: #1f1f1f !important;
+  color: #e5e7eb !important;
+}
+
+.dark .prose p,
+.dark .prose li,
+.dark .prose ul,
+.dark .prose ol,
+.dark .lesson-article p,
+.dark .lesson-article li,
+.dark .reader-theme-paper .prose p,
+.dark .reader-theme-paper .prose li,
+.dark .reader-theme-sepia .prose p,
+.dark .reader-theme-sepia .prose li,
+.dark .reader-theme-midnight .prose p,
+.dark .reader-theme-midnight .prose li {
+  color: #e5e7eb !important;
+}
+
+.dark .prose h1,
+.dark .prose h2,
+.dark .prose h3,
+.dark .prose h4,
+.dark .prose h5,
+.dark .prose h6,
+.dark .prose strong,
+.dark .prose b,
+.dark .lesson-article h1,
+.dark .lesson-article h2,
+.dark .lesson-article h3,
+.dark .lesson-article h4,
+.dark .lesson-article h5,
+.dark .lesson-article h6,
+.dark .lesson-article strong,
+.dark .reader-theme-paper .prose h1,
+.dark .reader-theme-paper .prose h2,
+.dark .reader-theme-paper .prose h3,
+.dark .reader-theme-paper .prose h4,
+.dark .reader-theme-paper .prose strong,
+.dark .reader-theme-midnight .prose h1,
+.dark .reader-theme-midnight .prose h2,
+.dark .reader-theme-midnight .prose h3,
+.dark .reader-theme-midnight .prose h4,
+.dark .reader-theme-midnight .prose strong,
+.dark header h1,
+.dark .reader-theme-paper header h1,
+.dark .reader-theme-midnight header h1 {
+  color: #ffffff !important;
+}
+
+.dark header p,
+.dark .reader-theme-paper header p,
+.dark .reader-theme-midnight header p {
+  color: #9ca3af !important;
+}
+
+.dark .reader-byline,
+.dark .reader-theme-paper .reader-byline,
+.dark .reader-theme-midnight .reader-byline {
+  color: #9ca3af !important;
+}
+
+.dark .reader-byline .byline-sep,
+.dark .reader-theme-paper .reader-byline .byline-sep,
+.dark .reader-theme-midnight .reader-byline .byline-sep {
+  color: #4b5563 !important;
+}
+
+.dark .reader-byline .byline-comments,
+.dark .reader-theme-paper .reader-byline .byline-comments,
+.dark .reader-theme-midnight .reader-byline .byline-comments {
+  color: #00d2b4 !important;
+}
+
+.dark .reader-byline .byline-comments:hover,
+.dark .reader-theme-paper .reader-byline .byline-comments:hover,
+.dark .reader-theme-midnight .reader-byline .byline-comments:hover {
+  color: #5eead4 !important;
+}
+
+.dark .prose code {
+  color: #00d2b4 !important;
+  background-color: #161616 !important;
+  border-color: #262626 !important;
+}
+
+.dark .prose blockquote,
+.dark .reader-theme-paper .prose blockquote,
+.dark .reader-theme-midnight .prose blockquote {
+  background-color: #121212 !important;
+  border-left-color: #00d2b4 !important;
+  color: #e5e7eb !important;
+}
+
+.dark .prose table,
+.dark .reader-theme-paper .prose table,
+.dark .reader-theme-midnight .prose table {
+  background-color: #0d0d0d !important;
+  border-color: #1f1f1f !important;
+}
+
+.dark .prose thead th,
+.dark .reader-theme-paper .prose thead th,
+.dark .reader-theme-midnight .prose thead th {
+  background-color: #161616 !important;
+  color: #ffffff !important;
+  border-color: #262626 !important;
+}
+
+.dark .prose td,
+.dark .reader-theme-paper .prose td,
+.dark .reader-theme-midnight .prose td {
+  border-color: #1f1f1f !important;
+  color: #e2e8f0 !important;
 }
 
 .material-symbols-outlined {
@@ -391,125 +614,125 @@ li[id^="question-"]:target {
 /* =========================================================================
    Reader Color Themes (Sepia, Midnight, Paper)
    ========================================================================= */
-/* SEPIA THEME */
-.reader-theme-sepia {
+/* SEPIA THEME (Only in light mode) */
+html:not(.dark) .reader-theme-sepia {
   background-color: #fbf7ee !important;
   color: #292524 !important;
 }
 
-.reader-theme-sepia .reader-bg-surface {
+html:not(.dark) .reader-theme-sepia .reader-bg-surface {
   background-color: #f5eedc !important;
   border-color: #e5d8be !important;
 }
 
-.reader-theme-sepia .reader-bg-card {
+html:not(.dark) .reader-theme-sepia .reader-bg-card {
   background-color: #f0e6cd !important;
   border-color: #e0d0b0 !important;
 }
 
-.reader-theme-sepia .prose {
+html:not(.dark) .reader-theme-sepia .prose {
   color: #44403c !important;
 }
 
-.reader-theme-sepia .prose h1,
-.reader-theme-sepia .prose h2,
-.reader-theme-sepia .prose h3,
-.reader-theme-sepia .prose h4,
-.reader-theme-sepia .prose strong {
+html:not(.dark) .reader-theme-sepia .prose h1,
+html:not(.dark) .reader-theme-sepia .prose h2,
+html:not(.dark) .reader-theme-sepia .prose h3,
+html:not(.dark) .reader-theme-sepia .prose h4,
+html:not(.dark) .reader-theme-sepia .prose strong {
   color: #292524 !important;
 }
 
-.reader-theme-sepia .prose p,
-.reader-theme-sepia .prose li {
+html:not(.dark) .reader-theme-sepia .prose p,
+html:not(.dark) .reader-theme-sepia .prose li {
   color: #44403c !important;
 }
 
-.reader-theme-sepia .prose blockquote {
+html:not(.dark) .reader-theme-sepia .prose blockquote {
   background-color: #f0e6cd !important;
   border-left-color: #c2410c !important;
   color: #44403c !important;
 }
 
-.reader-theme-sepia .prose hr {
+html:not(.dark) .reader-theme-sepia .prose hr {
   border-top-color: #e5d8be !important;
 }
 
-.reader-theme-sepia .prose table {
+html:not(.dark) .reader-theme-sepia .prose table {
   background-color: #f5eedc !important;
   border-color: #e5d8be !important;
 }
 
-.reader-theme-sepia .prose thead th {
+html:not(.dark) .reader-theme-sepia .prose thead th {
   background-color: #ece0c5 !important;
   color: #292524 !important;
   border-color: #e5d8be !important;
 }
 
-.reader-theme-sepia .prose td {
+html:not(.dark) .reader-theme-sepia .prose td {
   border-color: #e5d8be !important;
 }
 
-.reader-theme-sepia header h1 {
+html:not(.dark) .reader-theme-sepia header h1 {
   color: #292524 !important;
 }
-.reader-theme-sepia header p {
+html:not(.dark) .reader-theme-sepia header p {
   color: #78716c !important;
 }
-.reader-theme-sepia .reader-byline {
+html:not(.dark) .reader-theme-sepia .reader-byline {
   color: #78716c !important;
 }
-.reader-theme-sepia .reader-byline .byline-sep {
+html:not(.dark) .reader-theme-sepia .reader-byline .byline-sep {
   color: #d6c7a1 !important;
 }
-.reader-theme-sepia .reader-byline .byline-comments {
+html:not(.dark) .reader-theme-sepia .reader-byline .byline-comments {
   color: #b45309 !important;
 }
-.reader-theme-sepia .reader-byline .byline-comments:hover {
+html:not(.dark) .reader-theme-sepia .reader-byline .byline-comments:hover {
   color: #92400e !important;
 }
-.reader-theme-sepia .reader-milestone-dock {
+html:not(.dark) .reader-theme-sepia .reader-milestone-dock {
   background-color: #f5eedc !important;
   border-color: #e5d8be !important;
 }
-.reader-theme-sepia .reader-milestone-dock h3 {
+html:not(.dark) .reader-theme-sepia .reader-milestone-dock h3 {
   color: #292524 !important;
 }
-.reader-theme-sepia .reader-milestone-dock p {
+html:not(.dark) .reader-theme-sepia .reader-milestone-dock p {
   color: #78716c !important;
 }
-.reader-theme-sepia .reader-nav-card {
+html:not(.dark) .reader-theme-sepia .reader-nav-card {
   background-color: #f5eedc !important;
   border-color: #e5d8be !important;
 }
-.reader-theme-sepia .reader-nav-card:hover {
+html:not(.dark) .reader-theme-sepia .reader-nav-card:hover {
   background-color: #efe5ce !important;
   border-color: #d8c49e !important;
 }
-.reader-theme-sepia .reader-nav-card .text-slate-900 {
+html:not(.dark) .reader-theme-sepia .reader-nav-card .text-slate-900 {
   color: #292524 !important;
 }
-.reader-theme-sepia .reader-nav-card .text-slate-400 {
+html:not(.dark) .reader-theme-sepia .reader-nav-card .text-slate-400 {
   color: #a8a29e !important;
 }
 
-/* MIDNIGHT THEME */
+/* MIDNIGHT / OBSIDIAN THEME (Grok AI Pitch Black) */
 .reader-theme-midnight {
-  background-color: #0b0f19 !important;
-  color: #f1f5f9 !important;
+  background-color: #000000 !important;
+  color: #f9fafb !important;
 }
 
 .reader-theme-midnight .reader-bg-surface {
-  background-color: #111827 !important;
-  border-color: #1e293b !important;
+  background-color: #0d0d0d !important;
+  border-color: #1f1f1f !important;
 }
 
 .reader-theme-midnight .reader-bg-card {
-  background-color: #1f2937 !important;
-  border-color: #374151 !important;
+  background-color: #121212 !important;
+  border-color: #262626 !important;
 }
 
 .reader-theme-midnight .prose {
-  color: #cbd5e1 !important;
+  color: #e5e7eb !important;
 }
 
 .reader-theme-midnight .prose h1,
@@ -517,41 +740,42 @@ li[id^="question-"]:target {
 .reader-theme-midnight .prose h3,
 .reader-theme-midnight .prose h4,
 .reader-theme-midnight .prose strong {
-  color: #f8fafc !important;
+  color: #ffffff !important;
 }
 
 .reader-theme-midnight .prose p,
 .reader-theme-midnight .prose li {
-  color: #cbd5e1 !important;
+  color: #e5e7eb !important;
 }
 
 .reader-theme-midnight .prose blockquote {
-  background-color: #1e293b !important;
-  border-left-color: #38bdf8 !important;
-  color: #cbd5e1 !important;
+  background-color: #121212 !important;
+  border-left-color: #00d2b4 !important;
+  color: #e5e7eb !important;
 }
 
 .reader-theme-midnight .prose hr {
-  border-top-color: #1e293b !important;
+  border-top-color: #1f1f1f !important;
 }
 
 .reader-theme-midnight .prose table {
-  background-color: #111827 !important;
-  border-color: #1e293b !important;
+  background-color: #0d0d0d !important;
+  border-color: #1f1f1f !important;
 }
 
 .reader-theme-midnight .prose thead th {
-  background-color: #1e293b !important;
-  color: #f8fafc !important;
-  border-color: #334155 !important;
+  background-color: #161616 !important;
+  color: #ffffff !important;
+  border-color: #262626 !important;
 }
 
 .reader-theme-midnight .prose td {
-  border-color: #1e293b !important;
+  border-color: #1f1f1f !important;
+  color: #e5e7eb !important;
 }
 
 .reader-theme-midnight header h1 {
-  color: #f8fafc !important;
+  color: #ffffff !important;
 }
 .reader-theme-midnight header p {
   color: #94a3b8 !important;
@@ -560,113 +784,151 @@ li[id^="question-"]:target {
   color: #94a3b8 !important;
 }
 .reader-theme-midnight .reader-byline .byline-sep {
-  color: #475569 !important;
+  color: #4b5563 !important;
 }
 .reader-theme-midnight .reader-byline .byline-comments {
-  color: #60a5fa !important;
+  color: #00d2b4 !important;
 }
 .reader-theme-midnight .reader-byline .byline-comments:hover {
-  color: #93c5fd !important;
+  color: #5eead4 !important;
 }
 .reader-theme-midnight .reader-milestone-dock {
-  background-color: #111827 !important;
-  border-color: #1e293b !important;
+  background-color: #0d0d0d !important;
+  border-color: #1f1f1f !important;
 }
 .reader-theme-midnight .reader-milestone-dock h3 {
-  color: #f8fafc !important;
+  color: #ffffff !important;
 }
 .reader-theme-midnight .reader-milestone-dock p {
   color: #94a3b8 !important;
 }
 .reader-theme-midnight .reader-nav-card {
-  background-color: #111827 !important;
-  border-color: #1e293b !important;
+  background-color: #0d0d0d !important;
+  border-color: #1f1f1f !important;
 }
 .reader-theme-midnight .reader-nav-card:hover {
-  background-color: #161f33 !important;
-  border-color: #3b82f6 !important;
+  background-color: #161616 !important;
+  border-color: #00d2b4 !important;
 }
 .reader-theme-midnight .reader-nav-card .text-slate-900 {
-  color: #f8fafc !important;
+  color: #ffffff !important;
 }
 .reader-theme-midnight .reader-nav-card .text-slate-400 {
-  color: #64748b !important;
+  color: #94a3b8 !important;
 }
 
-/* PAPER THEME */
-.reader-theme-paper {
+/* PAPER THEME (Only in light mode) */
+html:not(.dark) .reader-theme-paper {
   background-color: #ffffff !important;
   color: #0f172a !important;
 }
 
-.reader-theme-paper .reader-bg-surface {
+html:not(.dark) .reader-theme-paper .reader-bg-surface {
   background-color: #f8fafc !important;
   border-color: #e2e8f0 !important;
 }
 
-.reader-theme-paper .reader-bg-card {
+html:not(.dark) .reader-theme-paper .reader-bg-card {
   background-color: #ffffff !important;
   border-color: #e2e8f0 !important;
 }
 
-.reader-theme-paper .prose {
+html:not(.dark) .reader-theme-paper .prose {
   color: #334155 !important;
 }
 
-.reader-theme-paper .prose h1,
-.reader-theme-paper .prose h2,
-.reader-theme-paper .prose h3,
-.reader-theme-paper .prose h4,
-.reader-theme-paper .prose strong {
+html:not(.dark) .reader-theme-paper .prose h1,
+html:not(.dark) .reader-theme-paper .prose h2,
+html:not(.dark) .reader-theme-paper .prose h3,
+html:not(.dark) .reader-theme-paper .prose h4,
+html:not(.dark) .reader-theme-paper .prose strong {
   color: #0f172a !important;
 }
 
-.reader-theme-paper .prose p,
-.reader-theme-paper .prose li {
+html:not(.dark) .reader-theme-paper .prose p,
+html:not(.dark) .reader-theme-paper .prose li {
   color: #334155 !important;
 }
 
-.reader-theme-paper header h1 {
+html:not(.dark) .reader-theme-paper header h1 {
   color: #0f172a !important;
 }
-.reader-theme-paper header p {
+html:not(.dark) .reader-theme-paper header p {
   color: #475569 !important;
 }
-.reader-theme-paper .reader-byline {
+html:not(.dark) .reader-theme-paper .reader-byline {
   color: #64748b !important;
 }
-.reader-theme-paper .reader-byline .byline-sep {
+html:not(.dark) .reader-theme-paper .reader-byline .byline-sep {
   color: #cbd5e1 !important;
 }
-.reader-theme-paper .reader-byline .byline-comments {
+html:not(.dark) .reader-theme-paper .reader-byline .byline-comments {
   color: #2563eb !important;
 }
-.reader-theme-paper .reader-byline .byline-comments:hover {
+html:not(.dark) .reader-theme-paper .reader-byline .byline-comments:hover {
   color: #1d4ed8 !important;
 }
-.reader-theme-paper .reader-milestone-dock {
+html:not(.dark) .reader-theme-paper .reader-milestone-dock {
   background-color: #f8fafc !important;
   border-color: #e2e8f0 !important;
 }
-.reader-theme-paper .reader-milestone-dock h3 {
+html:not(.dark) .reader-theme-paper .reader-milestone-dock h3 {
   color: #0f172a !important;
 }
-.reader-theme-paper .reader-milestone-dock p {
+html:not(.dark) .reader-theme-paper .reader-milestone-dock p {
   color: #475569 !important;
 }
-.reader-theme-paper .reader-nav-card {
+html:not(.dark) .reader-theme-paper .reader-nav-card {
   background-color: #ffffff !important;
   border-color: #e2e8f0 !important;
 }
-.reader-theme-paper .reader-nav-card:hover {
+html:not(.dark) .reader-theme-paper .reader-nav-card:hover {
   background-color: #f8fafc !important;
   border-color: #93c5fd !important;
 }
-.reader-theme-paper .reader-nav-card .text-slate-900 {
+html:not(.dark) .reader-theme-paper .reader-nav-card .text-slate-900 {
   color: #0f172a !important;
 }
-.reader-theme-paper .reader-nav-card .text-slate-400 {
+html:not(.dark) .reader-theme-paper .reader-nav-card .text-slate-400 {
   color: #94a3b8 !important;
+}
+
+/* Grok Obsidian Dark Mode for Paper / Midnight Reader Theme */
+.dark .reader-theme-paper {
+  background-color: #000000 !important;
+  color: #f9fafb !important;
+}
+.dark .reader-theme-paper .reader-bg-surface {
+  background-color: #0d0d0d !important;
+  border-color: #1f1f1f !important;
+}
+.dark .reader-theme-paper .reader-bg-card {
+  background-color: #121212 !important;
+  border-color: #262626 !important;
+}
+.dark .reader-theme-paper .reader-milestone-dock {
+  background-color: #0d0d0d !important;
+  border-color: #1f1f1f !important;
+}
+.dark .reader-theme-paper .reader-milestone-dock h3 {
+  color: #ffffff !important;
+}
+.dark .reader-theme-paper .reader-milestone-dock p {
+  color: #9ca3af !important;
+}
+.dark .reader-theme-paper .reader-nav-card {
+  background-color: #0d0d0d !important;
+  border-color: #1f1f1f !important;
+}
+.dark .reader-theme-paper .reader-nav-card:hover {
+  background-color: #161616 !important;
+  border-color: #00d2b4 !important;
+}
+.dark .reader-theme-paper .reader-nav-card .text-slate-900 {
+  color: #ffffff !important;
+}
+.dark .reader-theme-paper .reader-nav-card .text-slate-400 {
+  color: #9ca3af !important;
 }
 
 /* Code Highlighting Token Classes */

@@ -18,6 +18,7 @@ import type { ExerciseQuestion } from "./exerciseQuestions";
 import { questionPartId } from "./exerciseQuestions";
 import type { AcademyWorkedExample } from "@/lib/content/academyUnitContent";
 import { StemLabRenderer } from "@/components/lab/stem/StemLabRegistry";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 export type ReaderTheme = "paper" | "sepia" | "midnight";
 export type ReaderFontSize = "compact" | "normal" | "large";
@@ -250,8 +251,26 @@ export default function AcademyLessonPageLayout({
   baseHref = `/academy/${grade}/${subject}`,
   gradeLabel = grade,
 }: Props) {
+  const { resolvedTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
-  const [theme, setTheme] = useState<ReaderTheme>("paper");
+  const [theme, setTheme] = useState<ReaderTheme>(() => {
+    if (typeof window !== "undefined") {
+      const savedTheme = localStorage.getItem("academy_reader_theme") as ReaderTheme;
+      if (savedTheme === "sepia" || savedTheme === "midnight" || savedTheme === "paper") {
+        return savedTheme;
+      }
+    }
+    return "paper";
+  });
+
+  // Keep reader theme synced with site theme unless sepia
+  useEffect(() => {
+    if (resolvedTheme === "dark") {
+      setTheme((prev) => (prev === "sepia" ? "sepia" : "midnight"));
+    } else if (resolvedTheme === "light") {
+      setTheme((prev) => (prev === "sepia" ? "sepia" : "paper"));
+    }
+  }, [resolvedTheme]);
   const [fontSize, setFontSize] = useState<ReaderFontSize>("normal");
   const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => cachedAcademyLeftNavOpen);
   const [rightTocOpen, setRightTocOpen] = useState(false);
@@ -547,8 +566,14 @@ export default function AcademyLessonPageLayout({
   useEffect(() => {
     try {
       const savedTheme = localStorage.getItem("academy_reader_theme") as ReaderTheme;
-      if (savedTheme === "paper" || savedTheme === "sepia" || savedTheme === "midnight") {
-        setTheme(savedTheme);
+      if (savedTheme === "sepia") {
+        setTheme("sepia");
+      } else if (resolvedTheme === "dark") {
+        setTheme("midnight");
+      } else if (savedTheme === "midnight") {
+        setTheme("midnight");
+      } else {
+        setTheme("paper");
       }
       const savedFont = localStorage.getItem("academy_reader_font_size") as ReaderFontSize;
       if (savedFont === "compact" || savedFont === "normal" || savedFont === "large") {
@@ -769,7 +794,7 @@ export default function AcademyLessonPageLayout({
         theme === "sepia"
           ? "bg-[#fbf7ee] text-[#292524]"
           : theme === "midnight"
-            ? "bg-[#0b0f19] text-[#f1f5f9]"
+            ? "bg-[#000000] text-neutral-100"
             : "bg-[#f7f9fb] text-slate-900"
       }`}
     >
@@ -781,7 +806,7 @@ export default function AcademyLessonPageLayout({
           theme === "sepia"
             ? "border-[#e5d8be] bg-[#fbf7ee]/95"
             : theme === "midnight"
-              ? "border-[#1e293b] bg-[#0b0f19]/95 text-slate-200"
+              ? "border-[#1F1F1F] bg-[#000000]/95 text-neutral-200"
               : "border-slate-200 bg-white/95 text-slate-800"
         }`}
       >
@@ -816,8 +841,8 @@ export default function AcademyLessonPageLayout({
               onClick={() => updateLeftNavOpen((v) => !v)}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
                 leftNavOpen
-                  ? "border-slate-400 bg-slate-100 text-[#0F172A]"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
+                  ? "border-slate-400 bg-slate-100 text-[#0F172A] dark:border-neutral-700 dark:bg-[#1C1C1C] dark:text-white"
+                  : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50 dark:border-neutral-800 dark:bg-[#121212] dark:text-neutral-300 dark:hover:bg-[#1C1C1C]"
               }`}
               aria-label={leftNavOpen ? "Close lessons drawer" : "Open lessons drawer"}
             >
@@ -830,7 +855,7 @@ export default function AcademyLessonPageLayout({
 
           {/* Center Segmented Reader Tabs */}
           <nav
-            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-xl bg-slate-100/90 p-1 border border-slate-200/80 shrink-0 shadow-2xs z-10 pointer-events-auto"
+            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-xl bg-slate-100/90 dark:bg-[#121212] p-1 border border-slate-200/80 dark:border-[#222222] shrink-0 shadow-2xs z-10 pointer-events-auto"
             aria-label="Learning modes"
           >
             {tabs.map((tab) => {
@@ -844,8 +869,8 @@ export default function AcademyLessonPageLayout({
                   }}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
                     active
-                      ? "bg-[#0F172A] text-white shadow-2xs font-bold border border-[#0F172A]"
-                      : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60"
+                      ? "bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] shadow-2xs font-bold border border-[#0F172A] dark:border-[#2E2E2E]"
+                      : "text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#18181B]"
                   }`}
                 >
                   <span
@@ -1091,7 +1116,7 @@ export default function AcademyLessonPageLayout({
             theme === "sepia"
               ? "border-[#e5d8be] bg-[#fbf7ee]"
               : theme === "midnight"
-                ? "border-[#1e293b] bg-[#0b0f19] text-slate-200"
+                ? "border-[#1F1F1F] bg-[#000000] text-neutral-200"
                 : "border-slate-200 bg-white"
           } ${
             leftNavOpen
@@ -1101,10 +1126,10 @@ export default function AcademyLessonPageLayout({
           aria-label="Lessons navigation drawer"
         >
           <div className="w-72 sm:w-80 h-full flex flex-col justify-between shrink-0">
-            <div className="mb-2 px-5 pt-4 shrink-0 flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="mb-2 px-5 pt-4 shrink-0 flex items-center justify-between border-b border-slate-100 dark:border-neutral-800 pb-3">
               <Link
                 href={effectiveBackHref}
-                className="flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-150"
+                className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white transition-colors duration-150"
               >
                 <span className="material-symbols-outlined text-base">
                   arrow_back
@@ -1114,7 +1139,7 @@ export default function AcademyLessonPageLayout({
               <button
                 type="button"
                 onClick={() => updateLeftNavOpen(false)}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors cursor-pointer"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#121212] text-slate-500 dark:text-neutral-400 hover:bg-slate-100 dark:hover:bg-[#1C1C1C] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 aria-label="Close lessons drawer"
                 title="Collapse sidebar"
               >
@@ -1123,16 +1148,16 @@ export default function AcademyLessonPageLayout({
             </div>
 
             {currentNavIdx >= 0 ? (
-              <div className="mx-5 mb-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0">
+              <div className="mx-5 mb-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#121212] border border-slate-200/60 dark:border-neutral-800 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-neutral-400 shrink-0">
                 <span>Unit {currentNavIdx + 1} of {effectiveSideNavItems.length}</span>
-                <span className="flex items-center gap-1 text-slate-500">
+                <span className="flex items-center gap-1 text-slate-500 dark:text-neutral-400">
                   <span className="material-symbols-outlined text-[13px] text-[#00D2B4]">timer</span>
                   ~{readTimeMinutes} min read
                 </span>
               </div>
             ) : null}
 
-            <nav className="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-100 pb-6">
+            <nav className="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-100 dark:divide-neutral-800/80 pb-6">
               {effectiveSideNavItems.map((item, idx) => {
                 const active = !!item.active;
                 const numStr = String(idx + 1).padStart(2, "0");
@@ -1144,8 +1169,8 @@ export default function AcademyLessonPageLayout({
                     <div
                       className={`group flex items-center justify-between py-3 px-4 transition-all ${
                         active
-                          ? "bg-slate-100/90 text-[#0F172A] font-bold border-l-[3px] border-[#00D2B4]"
-                          : "text-slate-700 hover:bg-slate-50 hover:text-[#0F172A] hover:pl-5"
+                          ? "bg-slate-100/90 dark:bg-[#161616] text-[#0F172A] dark:text-white font-bold border-l-[3px] border-[#00D2B4]"
+                          : "text-slate-700 dark:text-neutral-300 hover:bg-slate-50 dark:hover:bg-[#121212] hover:text-[#0F172A] dark:hover:text-white hover:pl-5"
                       }`}
                     >
                       <Link
@@ -1231,12 +1256,12 @@ export default function AcademyLessonPageLayout({
                     {/* Subtopics Accordion Under Active Unit */}
                     {active && subtopics.length > 1 && subtopicsDropdownOpen ? (
                       <div
-                        className={`border-t py-1.5 pl-6 pr-3 space-y-1 transition-colors ${
+                        className={`border-t py-1.5 pl-6 pr-3 space-y-1 transition-colors dark:border-[#1F1F1F] dark:bg-[#000000] ${
                           theme === "sepia"
                             ? "border-[#e5d8be] bg-[#f4ebd9]/70"
                             : theme === "midnight"
-                              ? "border-[#1e293b] bg-[#111827]"
-                              : "border-slate-200/70 bg-[#F8FAFC]"
+                              ? "border-[#1F1F1F] bg-[#000000]"
+                              : "border-slate-200/70 bg-[#F8FAFC] dark:bg-[#000000] dark:border-[#1F1F1F]"
                         }`}
                       >
                         {subtopics.map((sub, sIdx) => {
@@ -1261,23 +1286,17 @@ export default function AcademyLessonPageLayout({
                                 isSubActive
                                   ? theme === "sepia"
                                     ? "bg-[#fbf7ee] text-[#292524] font-bold border border-[#e0d2b7] shadow-2xs"
-                                    : theme === "midnight"
-                                      ? "bg-[#1e293b] text-[#00D2B4] font-bold border border-[#334155] shadow-2xs"
-                                      : "bg-white text-[#0F172A] font-bold border border-slate-200/90 shadow-2xs"
+                                    : "bg-white text-[#0F172A] font-bold border border-slate-200/90 shadow-2xs dark:bg-[#161616] dark:text-[#00D2B4] dark:border-[#27272A]"
                                   : theme === "sepia"
                                     ? "text-[#574c43] hover:text-[#292524] hover:bg-[#eae0cb]/60 font-medium"
-                                    : theme === "midnight"
-                                      ? "text-slate-400 hover:text-white hover:bg-slate-800/60 font-medium"
-                                      : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50 font-medium"
+                                    : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50 font-medium dark:text-neutral-300 dark:hover:text-white dark:hover:bg-[#141414]"
                               }`}
                             >
                               <span
                                 className={`h-1.5 w-1.5 rounded-full shrink-0 transition-colors ${
                                   isSubActive
                                     ? "bg-[#00D2B4] ring-2 ring-[#00D2B4]/20"
-                                    : theme === "midnight"
-                                      ? "bg-slate-600"
-                                      : "bg-slate-300"
+                                    : "bg-slate-300 dark:bg-neutral-600"
                                 }`}
                               />
                               <span className="truncate">{sub.shortTitle}</span>
@@ -1318,13 +1337,13 @@ export default function AcademyLessonPageLayout({
             theme === "sepia"
               ? "bg-[#fbf7ee]"
               : theme === "midnight"
-                ? "bg-[#090d16]"
+                ? "bg-[#000000]"
                 : "bg-[#f7f9fb]"
           }`}
         >
           <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16">
             {/* ARTICLE HEADER (Shared across tabs) */}
-            <header className="relative border-b border-slate-200/80 pb-6 mb-8">
+            <header className="relative border-b border-slate-200/80 dark:border-neutral-800 pb-6 mb-8">
               {/* Category Kicker Breadcrumb */}
               <div className="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
                 <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#00A890]">
