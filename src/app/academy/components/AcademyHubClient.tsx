@@ -222,15 +222,105 @@ const GRADE_METADATA: Record<
       },
     ],
   },
+  "o-level": {
+    gradeName: "Cambridge O-Level & IGCSE",
+    subheading: "International Secondary STEM Education (Ages 14–16)",
+    description:
+      "Official Cambridge Assessment International Education (CAIE) syllabus. Structured topical past papers, worked mark schemes, and interactive coordinate geometry & transformation simulations.",
+    badge: "CAMBRIDGE O-LEVEL • 4024 / 0580 / 5054 / 2210",
+    subjects: [
+      {
+        slug: "math",
+        title: "Mathematics D",
+        description: "Numbers, algebraic manipulation, functions, quadratic graphs, matrices, transformations, and vectors. Syllabus 4024 & IGCSE 0580.",
+        icon: "calculate",
+        available: true,
+        chaptersCount: "10 Topics",
+        topicCount: "Topical Past Papers",
+      },
+      {
+        slug: "physics",
+        title: "Physics",
+        description: "Kinematics, dynamics, thermal physics, waves, light, electricity, and nuclear physics. Syllabus 5054 & IGCSE 0625.",
+        icon: "science",
+        available: true,
+        chaptersCount: "6 Topics",
+        topicCount: "P1 & P2 Classified",
+      },
+      {
+        slug: "computer",
+        title: "Computer Science",
+        description: "Data representation, hardware, algorithms, flowchart logic, and Python pseudocode. Syllabus 2210 & IGCSE 0478.",
+        icon: "computer",
+        available: true,
+        chaptersCount: "8 Topics",
+        topicCount: "Paper 1 & Paper 2",
+      },
+      {
+        slug: "chemistry",
+        title: "Chemistry",
+        description: "Particulate nature of matter, stoichiometry, acids & bases, electrochemistry, and organic chemistry. Syllabus 5070 & 0620.",
+        icon: "experiment",
+        available: true,
+        chaptersCount: "11 Topics",
+        topicCount: "Topical Banks",
+      },
+    ],
+  },
+  "a-level": {
+    gradeName: "Cambridge International AS & A-Level",
+    subheading: "Advanced Secondary Specialization & University Gateway (Ages 16–19)",
+    description:
+      "Complete Cambridge 9709 Mathematics, 9702 Physics, and 9618 Computer Science with modular paper components (P1, P3, M1, S1), official mark scheme steps, and interactive physics labs.",
+    badge: "CAMBRIDGE A-LEVEL • 9709 / 9702 / 9618 / 9231",
+    subjects: [
+      {
+        slug: "mathematics",
+        title: "Mathematics (9709)",
+        description: "Pure Mathematics 1 (P1), Pure Mathematics 3 (P3), Mechanics (M1), and Probability & Statistics 1 (S1) with worked past paper solutions.",
+        icon: "calculate",
+        available: true,
+        chaptersCount: "4 Components",
+        topicCount: "P1 • P3 • M1 • S1 Classified",
+      },
+      {
+        slug: "further-math",
+        title: "Further Mathematics (9231)",
+        description: "Further Pure Mathematics, matrices & linear transformations, differential equations, and vectors in 3D space.",
+        icon: "functions",
+        available: true,
+        chaptersCount: "4 Components",
+        topicCount: "FP1 & FP2 Classified",
+      },
+      {
+        slug: "physics",
+        title: "Physics (9702)",
+        description: "Physical quantities, kinematics, dynamics, waves, superposition, electric & magnetic fields, nuclear physics, and quantum phenomena.",
+        icon: "science",
+        available: true,
+        chaptersCount: "25 Topics",
+        topicCount: "AS & A2 Past Papers",
+      },
+      {
+        slug: "computer",
+        title: "Computer Science (9618)",
+        description: "Theory fundamentals, OOP, recursion, abstract data structures (ADTs), software engineering, and assembly language.",
+        icon: "computer",
+        available: true,
+        chaptersCount: "12 Topics",
+        topicCount: "Theory & Programming",
+      },
+    ],
+  },
 };
 
-type ActiveGradeTab = "9th" | "10th" | "11th" | "12th" | "exam-prep";
+type ActiveGradeTab = "9th" | "10th" | "11th" | "12th" | "o-level" | "a-level" | "exam-prep";
 
 export default function AcademyHubClient() {
   const searchParams = useSearchParams();
   const initialGradeParam = searchParams.get("grade") as ActiveGradeTab | null;
 
-  const validGrades: ActiveGradeTab[] = ["9th", "10th", "11th", "12th", "exam-prep"];
+  const validGrades: ActiveGradeTab[] = ["9th", "10th", "11th", "12th", "o-level", "a-level", "exam-prep"];
   const [activeTab, setActiveTab] = useState<ActiveGradeTab>(
     initialGradeParam && validGrades.includes(initialGradeParam)
       ? initialGradeParam
@@ -426,6 +516,28 @@ export default function AcademyHubClient() {
                 }`}
               >
                 12th Class (FSc)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTabChange("o-level")}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === "o-level"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#0F172A]"
+                }`}
+              >
+                O-Level / IGCSE
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTabChange("a-level")}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                  activeTab === "a-level"
+                    ? "bg-[#0F172A] text-white shadow-xs"
+                    : "text-slate-600 hover:text-[#0F172A]"
+                }`}
+              >
+                A-Level (AS & A2)
               </button>
               <button
                 type="button"

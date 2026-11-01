@@ -1,0 +1,56 @@
+---
+title: "Matrices, Determinants & Inverse Matrices"
+description: "Cambridge O-Level Mathematics (Syllabus 4024) and IGCSE (0580): matrix addition, scalar multiplication, matrix products, determinants, and finding 2x2 inverse matrices."
+order: 1
+tags: ["O-Level", "4024", "IGCSE", "0580", "Matrices", "Determinants"]
+category: "Matrices & Transformations"
+---
+
+# 7.1 Matrices & Determinants (Cambridge 4024)
+
+In **Cambridge O-Level Mathematics (Syllabus 4024)** and **IGCSE (0580)**, matrices are rectangular arrays of numbers used to solve simultaneous equations and represent geometric transformations like rotations, reflections, enlargements, and shears.
+
+---
+
+## 1. Matrix Dimensions & Basic Operations
+
+A matrix with $m$ rows and $n$ columns has order $m \times n$:
+
+$$
+A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \quad (\text{Order: } 2 \times 2)
+$$
+
+### Matrix Multiplication
+The product $AB$ is only possible if the number of columns in $A$ equals the number of rows in $B$:
+
+$$
+\begin{bmatrix} a & b \\ c & d \end{bmatrix} \begin{bmatrix} e & f \\ g & h \end{bmatrix} = \begin{bmatrix} ae + bg & af + bh \\ ce + dg & cf + dh \end{bmatrix}
+$$
+
+---
+
+## 2. Determinant of a $2 \times 2$ Matrix
+
+For a matrix $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$, the **determinant** $\det(A)$ or $|A|$ is:
+
+$$
+\det(A) = ad - bc
+$$
+
+- If $\det(A) \neq 0$: The matrix is **non-singular** and an inverse matrix exists.
+- If $\det(A) = 0$: The matrix is **singular** and has no inverse. Geometrically, it squashes 2D space onto a 1D line or point.
+
+---
+
+## 3. The Inverse of a $2 \times 2$ Matrix
+
+The inverse matrix $A^{-1}$ satisfies $A A^{-1} = A^{-1} A = I$, where $I = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$:
+
+$$
+A^{-1} = \frac{1}{\det(A)} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix} = \frac{1}{ad - bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}
+$$
+
+> **Step-by-Step Rule:**
+> 1. Swap the elements on the leading diagonal ($a \leftrightarrow d$).
+> 2. Negate the elements on the other diagonal ($-b$ and $-c$).
+> 3. Multiply every entry by the scalar $\frac{1}{\det(A)}$.

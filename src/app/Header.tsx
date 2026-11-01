@@ -142,7 +142,7 @@ const AIML_DROPDOWN_TRACKS = [
   },
 ];
 
-type StemGradeId = "9th" | "10th" | "11th" | "12th";
+type StemGradeId = "9th" | "10th" | "11th" | "12th" | "o-level" | "a-level";
 
 interface StemGradeShortcut {
   id: StemGradeId;
@@ -155,9 +155,19 @@ const STEM_GRADE_SHORTCUTS: StemGradeShortcut[] = [
   { id: "10th", label: "Grade 10", shortLabel: "10th" },
   { id: "11th", label: "Grade 11 (FSc-I)", shortLabel: "11th" },
   { id: "12th", label: "Grade 12 (FSc-II)", shortLabel: "12th" },
+  { id: "o-level", label: "O-Level / IGCSE", shortLabel: "O-Level" },
+  { id: "a-level", label: "A-Level (AS & A2)", shortLabel: "A-Level" },
 ];
 
-const STEM_DROPDOWN_SUBJECTS = [
+type StemSubjectItem = {
+  slug: string;
+  title: string;
+  desc: string;
+  icon: string;
+  isExamPrep?: boolean;
+};
+
+const NATIONAL_STEM_SUBJECTS: StemSubjectItem[] = [
   {
     slug: "math",
     title: "Mathematics",
@@ -197,12 +207,101 @@ const STEM_DROPDOWN_SUBJECTS = [
   },
 ];
 
+const O_LEVEL_STEM_SUBJECTS: StemSubjectItem[] = [
+  {
+    slug: "math",
+    title: "Mathematics D (4024)",
+    desc: "Numbers, Algebra, Geometry & Matrices",
+    icon: "calculate",
+  },
+  {
+    slug: "physics",
+    title: "Physics (5054)",
+    desc: "Kinematics, Dynamics, Waves & Electricity",
+    icon: "bolt",
+  },
+  {
+    slug: "computer",
+    title: "Computer Science (2210)",
+    desc: "Algorithms, Flowcharts & Logic Gates",
+    icon: "terminal",
+  },
+  {
+    slug: "chemistry",
+    title: "Chemistry (5070)",
+    desc: "Stoichiometry, Bonding & Organic Chemistry",
+    icon: "science",
+  },
+  {
+    slug: "biology",
+    title: "Biology (5090)",
+    desc: "Cell Structure, Ecology & Genetics",
+    icon: "biotech",
+  },
+  {
+    slug: "exam-prep",
+    title: "Topical Past Papers",
+    desc: "P1 & P2 Classified with Mark Schemes",
+    icon: "fact_check",
+    isExamPrep: true,
+  },
+];
+
+const A_LEVEL_STEM_SUBJECTS: StemSubjectItem[] = [
+  {
+    slug: "mathematics",
+    title: "Mathematics (9709)",
+    desc: "Pure Math P1 & P3, Mechanics M1, Stats S1",
+    icon: "calculate",
+  },
+  {
+    slug: "further-math",
+    title: "Further Math (9231)",
+    desc: "Further Pure Math & 3D Vector Spaces",
+    icon: "functions",
+  },
+  {
+    slug: "physics",
+    title: "Physics (9702)",
+    desc: "Superposition, Fields & Quantum Physics",
+    icon: "bolt",
+  },
+  {
+    slug: "computer",
+    title: "Computer Science (9618)",
+    desc: "Data Structures, OOP & Algorithms",
+    icon: "terminal",
+  },
+  {
+    slug: "chemistry",
+    title: "Chemistry (9701)",
+    desc: "Physical, Inorganic & Organic Synthesis",
+    icon: "science",
+  },
+  {
+    slug: "exam-prep",
+    title: "Topical Past Papers",
+    desc: "Classified P1–P4 with CAIE Rubrics",
+    icon: "fact_check",
+    isExamPrep: true,
+  },
+];
+
+function getStemDropdownSubjects(grade: StemGradeId): StemSubjectItem[] {
+  if (grade === "o-level") return O_LEVEL_STEM_SUBJECTS;
+  if (grade === "a-level") return A_LEVEL_STEM_SUBJECTS;
+  return NATIONAL_STEM_SUBJECTS;
+}
+
 function getStemSubjectHref(
   grade: StemGradeId,
   slug: string,
   isExamPrep?: boolean,
 ) {
   if (isExamPrep) {
+    if (grade === "o-level" || grade === "a-level") {
+      return `/academy/${grade}`;
+    }
     return `/academy/exam-prep?grade=${grade}`;
   }
   return `/academy/${grade}/${slug}`;
@@ -229,6 +328,54 @@ const SEARCH_DATA = [
       "matric",
       "fsc",
     ],
+  },
+  {
+    title: "Cambridge International AS & A-Level (9709)",
+    description:
+      "Pure Mathematics (P1 & P3), Mechanics (M1), Statistics (S1), official mark scheme steps and topical past papers",
+    category: "Cambridge A-Level",
+    url: "/academy/a-level/mathematics",
+    keywords: [
+      "a-level",
+      "alevel",
+      "cie",
+      "cambridge",
+      "9709",
+      "pure math",
+      "p1",
+      "p3",
+      "m1",
+      "s1",
+      "mechanics",
+      "quadratics",
+      "past papers",
+    ],
+  },
+  {
+    title: "Cambridge O-Level & IGCSE Mathematics (4024 / 0580)",
+    description:
+      "Mathematics D, matrices, transformations, kinematics, and classified CAIE topical past papers",
+    category: "Cambridge O-Level",
+    url: "/academy/o-level/math",
+    keywords: [
+      "o-level",
+      "olevel",
+      "igcse",
+      "cambridge",
+      "cie",
+      "4024",
+      "0580",
+      "matrices",
+      "past papers",
+    ],
+  },
+  {
+    title: "Cambridge International Academy Hub",
+    description:
+      "All O-Level (4024, 5054, 2210) and A-Level (9709, 9702, 9618) syllabi, topical questions & notes",
+    category: "Academy",
+    url: "/academy?grade=a-level",
+    keywords: ["cambridge", "o-level", "a-level", "caie", "international"],
   },
   {
     title: "AI & STEM Interactive Laboratory (33+ Workstations)",
@@ -1185,7 +1332,7 @@ export default function Header() {
                   {/* Flyout Mega Menu */}
                   {stemDropdownOpen && (
                     <div
-                      className="absolute top-full left-0 mt-1 w-[480px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                      className="absolute top-full left-0 mt-1 w-[530px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                       onMouseEnter={() => {
                         if (stemTimeoutRef.current)
                           clearTimeout(stemTimeoutRef.current);
@@ -1208,17 +1355,17 @@ export default function Header() {
                           </span>
                         </div>
                         <Link
-                          href={`/academy/${selectedStemGrade}`}
+                          href={`/academy?grade=${selectedStemGrade}`}
                           onClick={() => setStemDropdownOpen(false)}
                           className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] hover:text-[#00D2B4] transition-colors"
                         >
-                          <span>Explore {selectedStemGrade} Hub</span>
-                          <span>→</span>
+                          <span>Explore Academy Hub</span>
+                          <span className="text-[#00D2B4]">→</span>
                         </Link>
                       </div>
 
-                      {/* Interactive Grade Selector Tabs */}
-                      <div className="flex items-center gap-1.5 mb-3 p-1 bg-slate-100/80 rounded-xl border border-slate-200/60">
+                      {/* Interactive Grade Selector Tabs (6 Tabs: 9th, 10th, 11th, 12th, O-Level, A-Level) */}
+                      <div className="grid grid-cols-6 gap-1 mb-3 p-1 bg-slate-100/80 rounded-xl border border-slate-200/60">
                         {STEM_GRADE_SHORTCUTS.map((g) => {
                           const isSelected = selectedStemGrade === g.id;
                           return (
@@ -1229,20 +1376,21 @@ export default function Header() {
                                 e.preventDefault();
                                 setSelectedStemGrade(g.id);
                               }}
-                              className={`flex-1 text-center py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                              className={`text-center py-1.5 px-1 rounded-lg text-[10.5px] font-bold transition-all cursor-pointer truncate ${
                                 isSelected
                                   ? "bg-[#0F172A] text-white shadow-xs"
                                   : "text-slate-600 hover:text-[#0F172A] hover:bg-white"
                               }`}
+                              title={g.label}
                             >
-                              {g.label}
+                              {g.shortLabel}
                             </button>
                           );
                         })}
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
-                        {STEM_DROPDOWN_SUBJECTS.map((s) => {
+                        {getStemDropdownSubjects(selectedStemGrade).map((s) => {
                           const href = getStemSubjectHref(
                             selectedStemGrade,
                             s.slug,
@@ -1275,14 +1423,24 @@ export default function Header() {
 
                       <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 p-3 rounded-b-2xl">
                         <span className="text-slate-600 font-medium">
-                          Preparing for FBISE or Punjab Boards?
+                          {selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
+                            ? "Preparing for Cambridge CAIE Exams?"
+                            : "Preparing for FBISE or Punjab Boards?"}
                         </span>
                         <Link
-                          href={`/academy/exam-prep?grade=${selectedStemGrade}`}
+                          href={
+                            selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
+                              ? `/academy/${selectedStemGrade}`
+                              : `/academy/exam-prep?grade=${selectedStemGrade}`
+                          }
                           onClick={() => setStemDropdownOpen(false)}
                           className="font-bold text-[#0F172A] hover:text-[#00D2B4] inline-flex items-center gap-1"
                         >
-                          <span>Past Papers & Formulas</span>
+                          <span>
+                            {selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
+                              ? "Classified Past Papers & Schemes"
+                              : "Past Papers & Formulas"}
+                          </span>
                           <span className="text-[#00D2B4]">→</span>
                         </Link>
                       </div>
@@ -1693,7 +1851,7 @@ export default function Header() {
                         onClick={() => setMenuOpen(false)}
                         className="flex-1 hover:text-[#00D2B4]"
                       >
-                        STEM Academy (9th–12th)
+                        STEM Academy (9th–12th & O/A-Level)
                       </Link>
                       <button
                         type="button"
@@ -1708,8 +1866,8 @@ export default function Header() {
                     </div>
                     {mobileStemExpanded && (
                       <div className="pl-6 pr-2 py-1 space-y-1 bg-slate-50/70 rounded-xl mb-2">
-                        {/* Grade Selector Tabs in Mobile */}
-                        <div className="grid grid-cols-2 gap-1.5 py-1 mb-2">
+                        {/* Grade Selector Tabs in Mobile (6 Tabs) */}
+                        <div className="grid grid-cols-3 gap-1.5 py-1 mb-2">
                           {STEM_GRADE_SHORTCUTS.map((g) => {
                             const isSelected = selectedStemGrade === g.id;
                             return (
@@ -1717,19 +1875,20 @@ export default function Header() {
                                 key={g.id}
                                 type="button"
                                 onClick={() => setSelectedStemGrade(g.id)}
-                                className={`text-center py-1.5 px-2 rounded-lg border text-[11px] font-bold transition-all cursor-pointer ${
+                                className={`text-center py-1.5 px-1 rounded-lg border text-[11px] font-bold transition-all cursor-pointer truncate ${
                                   isSelected
                                     ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
                                     : "bg-white border-slate-200/60 text-slate-700 hover:text-[#00D2B4]"
                                 }`}
+                                title={g.label}
                               >
-                                {g.label}
+                                {g.shortLabel}
                               </button>
                             );
                           })}
                         </div>
 
-                        {STEM_DROPDOWN_SUBJECTS.map((s) => {
+                        {getStemDropdownSubjects(selectedStemGrade).map((s) => {
                           const href = getStemSubjectHref(
                             selectedStemGrade,
                             s.slug,
@@ -1755,12 +1914,12 @@ export default function Header() {
                           );
                         })}
                         <Link
-                          href={`/academy/${selectedStemGrade}`}
+                          href={`/academy?grade=${selectedStemGrade}`}
                           onClick={() => setMenuOpen(false)}
                           className="flex items-center gap-1 py-2 text-xs font-bold text-[#00D2B4] pt-2 border-t border-slate-200/60"
                         >
                           <span>
-                            Explore {selectedStemGrade} All Subjects & Syllabus
+                            Explore Academy Hub ({selectedStemGrade.toUpperCase()})
                           </span>
                           <span>→</span>
                         </Link>

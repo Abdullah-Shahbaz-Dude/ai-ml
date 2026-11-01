@@ -474,7 +474,7 @@ export default function HomeClient() {
                 { key: "python", label: "Python Architecture" },
                 { key: "math", label: "Math & Geometry for AI" },
                 { key: "dl", label: "Deep Learning & LLMs" },
-                { key: "stem", label: "STEM Academy (9th–12th)" },
+                { key: "stem", label: "STEM Academy (9th–12th & O/A-Level)" },
                 { key: "board", label: "Board Exam Vault (550+)" },
               ].map((tab) => (
                 <button
@@ -719,37 +719,34 @@ export default function HomeClient() {
                     <div className="inline-flex items-center gap-2 font-mono text-xs text-[#047857] font-bold">
                       <span>STEM ACADEMY</span>
                       <span>•</span>
-                      <span>9TH, 10TH, 11TH &amp; 12TH GRADE</span>
+                      <span>MATRIC, FSC, O-LEVEL &amp; A-LEVEL</span>
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
                       Core STEM: Physics, Calculus, Chemistry &amp; Biology
                     </h3>
                     <p className="text-sm text-slate-600 leading-relaxed font-sans">
-                      Secondary and higher secondary science taught with
-                      intuitive mental models. Calculus derivatives as tangent
-                      slopes, kinematics, chemical reaction kinetics, and
-                      molecular genetics.
+                      Complete secondary and higher secondary science curricula across Pakistani
+                      National Boards (FBISE &amp; Punjab Boards) and Cambridge Assessment
+                      International Education (O-Level 4024 &amp; A-Level 9709). Step-by-step
+                      textbook solutions, classified past papers, and interactive 3D simulations.
                     </p>
                     <div className="space-y-2 pt-2 text-xs font-mono text-slate-700">
                       <div className="flex items-center gap-2">
                         <span className="text-[#059669] font-bold">✓</span>
                         <span>
-                          Physics: Vectors, kinematics, forces, and
-                          electromagnetic fields
+                          Physics: Kinematics, vectors, electromagnetism, and wave superposition (5054 / 9702)
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="text-[#059669] font-bold">✓</span>
                         <span>
-                          Calculus: Derivatives, integrals, and rate of change
-                          intuition
+                          Mathematics: Matrices, quadratics, calculus derivatives, and mechanics (4024 / 9709)
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="text-[#059669] font-bold">✓</span>
                         <span>
-                          Chemistry &amp; Biology: Reaction kinetics and genetic
-                          codons
+                          Computer Science: Data representation, algorithms, OOP, and hardware (2210 / 9618)
                         </span>
                       </div>
                     </div>
@@ -766,35 +763,60 @@ export default function HomeClient() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 bg-[#f7f9fb] rounded-2xl p-6 font-mono text-xs space-y-2 shadow-xs border-0">
-                    <div className="text-slate-400 text-[10px] uppercase font-bold">
-                      Class Progression
+                  <div className="lg:col-span-5 bg-[#f7f9fb] rounded-2xl p-6 font-mono text-xs space-y-4 shadow-xs border-0">
+                    <div>
+                      <div className="text-slate-400 text-[10px] uppercase font-bold mb-2">
+                        National Boards (Matric &amp; FSc)
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-center text-xs">
+                        <Link
+                          href="/academy/9th"
+                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                        >
+                          9th Grade
+                        </Link>
+                        <Link
+                          href="/academy/10th"
+                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                        >
+                          10th Grade
+                        </Link>
+                        <Link
+                          href="/academy/11th"
+                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                        >
+                          11th (FSc I)
+                        </Link>
+                        <Link
+                          href="/academy/12th"
+                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                        >
+                          12th (FSc II)
+                        </Link>
+                      </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-2 text-center text-xs">
-                      <Link
-                        href="/academy/9th"
-                        className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
-                      >
-                        9th Grade
-                      </Link>
-                      <Link
-                        href="/academy/10th"
-                        className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
-                      >
-                        10th Grade
-                      </Link>
-                      <Link
-                        href="/academy/11th"
-                        className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
-                      >
-                        11th (FSc I)
-                      </Link>
-                      <Link
-                        href="/academy/12th"
-                        className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
-                      >
-                        12th (FSc II)
-                      </Link>
+
+                    <div className="pt-3 border-t border-slate-200/60">
+                      <div className="text-[#00A890] text-[10px] uppercase font-bold mb-2 flex items-center justify-between">
+                        <span>Cambridge International (CAIE)</span>
+                        <span className="text-[9px] bg-teal-50 px-1.5 py-0.5 rounded text-[#00A890] font-bold">
+                          NEW
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 text-center text-xs">
+                        <Link
+                          href="/academy/o-level"
+                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                        >
+                          O-Level / IGCSE
+                        </Link>
+                        <Link
+                          href="/academy/a-level"
+                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                        >
+                          A-Level (AS &amp; A2)
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -912,9 +934,9 @@ export default function HomeClient() {
                   STEM Academy &amp; Board Prep
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed font-sans">
-                  Rigorous secondary and higher secondary foundation (Matric
-                  &amp; FSc), pairing schemes, and 550+ repeated past-paper
-                  MCQs.
+                  Rigorous STEM foundations across National Boards (Matric &amp; FSc) and
+                  Cambridge International (O-Level 4024 &amp; A-Level 9709), with interactive 3D simulations
+                  and classified topical past papers.
                 </p>
               </div>
               <Link

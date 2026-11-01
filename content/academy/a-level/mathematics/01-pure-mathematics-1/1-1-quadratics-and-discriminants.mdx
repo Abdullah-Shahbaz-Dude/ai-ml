@@ -1,0 +1,96 @@
+---
+title: "Quadratics, Discriminants & Completing the Square"
+description: "Cambridge International AS & A-Level Mathematics (9709) Pure Mathematics 1: quadratic equations, vertex form, discriminant analysis, and line-curve intersections."
+order: 1
+tags: ["A-Level", "9709", "Pure Math 1", "Quadratics", "Discriminant"]
+category: "Pure Mathematics 1 (Paper 1)"
+---
+
+# 1.1 Quadratics & Completing the Square
+
+In **Cambridge International AS & A-Level Mathematics (Syllabus 9709, Paper 1)**, quadratic functions form the bedrock for coordinate geometry, curve sketching, calculus, and transformation of functions.
+
+---
+
+## 1. The Standard & Completed Square Forms
+
+A quadratic expression can be expressed in two primary algebraic representations:
+
+$$
+f(x) = ax^2 + bx + c \quad \longleftrightarrow \quad f(x) = a(x - h)^2 + k
+$$
+
+### Converting to Vertex Form $a(x - h)^2 + k$
+1. Factor out the leading coefficient $a$ from the $x^2$ and $x$ terms:
+   $$
+   ax^2 + bx + c = a\left[x^2 + \frac{b}{a}x\right] + c
+   $$
+2. Add and subtract $\left(\frac{b}{2a}\right)^2$ inside the brackets:
+   $$
+   = a\left[\left(x + \frac{b}{2a}\right)^2 - \frac{b^2}{4a^2}\right] + c
+   $$
+3. Expand and simplify:
+   $$
+   = a\left(x + \frac{b}{2a}\right)^2 + \left(c - \frac{b^2}{4a}\right)
+   $$
+
+> **Cambridge Exam Key Insight:**
+> - The coordinates of the **stationary vertex** are $(h, k) = \left(-\frac{b}{2a}, c - \frac{b^2}{4a}\right)$.
+> - If $a > 0$, the parabola opens upwards and $k$ is the **minimum value**.
+> - If $a < 0$, the parabola opens downwards and $k$ is the **maximum value**.
+> - The line of symmetry is always $x = h = -\frac{b}{2a}$.
+
+---
+
+## 2. The Discriminant & Nature of Roots
+
+For the quadratic equation $ax^2 + bx + c = 0$, the quantity under the radical in the quadratic formula is the **discriminant** $\Delta$:
+
+$$
+\Delta = b^2 - 4ac
+$$
+
+| Discriminant Condition | Geometric Interpretation | Algebraic Roots |
+| :--- | :--- | :--- |
+| **$b^2 - 4ac > 0$** | Curve cuts the $x$-axis at two distinct points | Two real, distinct roots |
+| **$b^2 - 4ac = 0$** | Curve touches the $x$-axis tangentially | Two equal real roots (one repeated root) |
+| **$b^2 - 4ac < 0$** | Curve lies entirely above or below the $x$-axis | No real roots (complex conjugate roots) |
+| **$b^2 - 4ac \ge 0$** | Curve meets or cuts the $x$-axis | Roots are real (at least one real root) |
+
+---
+
+## 3. Intersection of a Line and a Curve
+
+To determine whether the straight line $y = mx + c$ intersects, is tangent to, or misses the quadratic curve $y = ax^2 + bx + d$:
+
+1. Equate the two expressions:
+   $$
+   ax^2 + bx + d = mx + c
+   $$
+2. Rearrange into standard form $Ax^2 + Bx + C = 0$:
+   $$
+   ax^2 + (b - m)x + (d - c) = 0
+   $$
+3. Calculate the discriminant $\Delta = B^2 - 4AC = (b - m)^2 - 4a(d - c)$:
+   - If $\Delta > 0$: The line cuts the curve at **two distinct points** (secant line).
+   - If $\Delta = 0$: The line touches the curve at **one point** (tangent line).
+   - If $\Delta < 0$: The line **does not intersect** the curve.
+
+---
+
+#### Example 1: Finding Unknown Parameter via Tangency
+The straight line $y = 2x + k$ is a tangent to the curve $y = x^2 - 4x + 7$. Find the exact value of the constant $k$.
+
+**Solution**
+1. Equate line and curve:
+   $$
+   x^2 - 4x + 7 = 2x + k \implies x^2 - 6x + (7 - k) = 0
+   $$
+2. Since the line is a tangent, the discriminant must equal zero ($\Delta = 0$):
+   $$
+   b^2 - 4ac = (-6)^2 - 4(1)(7 - k) = 0
+   $$
+3. Solve for $k$:
+   $$
+   36 - 28 + 4k = 0 \implies 8 + 4k = 0 \implies k = -2
+   $$

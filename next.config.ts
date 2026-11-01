@@ -1,10 +1,15 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 import createMDX from "@next/mdx";
 import { LEGACY_TRACK_REDIRECTS } from "./src/lib/content/legacyTrackRedirects";
 
 /** @type {import('@next/mdx').NextConfigWithMDX} */
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+
+  turbopack: {
+    root: path.resolve(__dirname),
+  },
 
   experimental: {
     mdxRs: true,

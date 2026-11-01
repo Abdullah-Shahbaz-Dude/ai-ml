@@ -1,0 +1,22 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Cambridge O-Level Mathematics D (4024/22/O/N/22 Q6) [4 Marks]\n\nThe matrix $M$ is given by $M = \\begin{bmatrix} 3 & -2 \\\\ 1 & 4 \\end{bmatrix}$.\n\n(a) Find the determinant of $M$.\n(b) Find the inverse matrix $M^{-1}$.\n(c) Hence, solve the simultaneous equations:\n$$3x - 2y = 11$$\n$$x + 4y = -1$$",
+      "parts": [
+        {
+          "label": "(a)",
+          "text": "Calculate $\\det(M) = ad - bc$."
+        },
+        {
+          "label": "(b)",
+          "text": "Write down the inverse matrix $M^{-1} = \\frac{1}{\\det(M)} \\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$."
+        },
+        {
+          "label": "(c)",
+          "text": "Use the matrix equation $\\begin{bmatrix} x \\\\ y \\end{bmatrix} = M^{-1} \\begin{bmatrix} 11 \\\\ -1 \\end{bmatrix}$ to find $x$ and $y$."
+        }
+      ]
+    }
+  ]
+}

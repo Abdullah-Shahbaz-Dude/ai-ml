@@ -60,6 +60,26 @@ const CRAWLER_GRADES = [
       { name: "Computer Science", path: "/academy/12th/computer" },
     ],
   },
+  {
+    grade: "o-level",
+    name: "Cambridge O-Level / IGCSE",
+    subjects: [
+      { name: "Mathematics (4024 / 0580)", path: "/academy/o-level/math" },
+      { name: "Physics (5054 / 0625)", path: "/academy/o-level/physics" },
+      { name: "Computer Science (2210 / 0478)", path: "/academy/o-level/computer" },
+      { name: "Chemistry (5070 / 0620)", path: "/academy/o-level/chemistry" },
+    ],
+  },
+  {
+    grade: "a-level",
+    name: "Cambridge International AS & A-Level",
+    subjects: [
+      { name: "Mathematics (9709)", path: "/academy/a-level/mathematics" },
+      { name: "Further Mathematics (9231)", path: "/academy/a-level/further-math" },
+      { name: "Physics (9702)", path: "/academy/a-level/physics" },
+      { name: "Computer Science (9618)", path: "/academy/a-level/computer" },
+    ],
+  },
 ];
 
 export default function AcademyHomePage() {
