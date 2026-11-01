@@ -17,19 +17,19 @@ import PracticeIDE from "./PracticeIDE";
 
 const DIFFICULTY_CLASSES: Record<string, { badge: string; dot: string }> = {
   beginner: {
-    badge: "bg-slate-100 text-slate-700 border-slate-200/80",
-    dot: "bg-slate-400",
+    badge: "bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-[#141414] dark:text-slate-300 dark:border-[#222222]",
+    dot: "bg-slate-400 dark:bg-slate-500",
   },
   easy: {
-    badge: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+    badge: "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/50",
     dot: "bg-emerald-500",
   },
   medium: {
-    badge: "bg-amber-50 text-amber-700 border-amber-200/80",
+    badge: "bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/50",
     dot: "bg-amber-500",
   },
   hard: {
-    badge: "bg-rose-50 text-rose-700 border-rose-200/80",
+    badge: "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800/50",
     dot: "bg-rose-500",
   },
 };
@@ -40,22 +40,22 @@ const CATEGORY_THEMES: Record<
 > = {
   "math-for-ai": {
     label: "Math for AI",
-    tag: "bg-indigo-50 text-indigo-700 border-indigo-200/80",
+    tag: "bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/40 dark:text-indigo-400 dark:border-indigo-800/50",
     dot: "bg-indigo-500",
   },
   "machine-learning": {
     label: "Machine Learning",
-    tag: "bg-teal-50 text-teal-700 border-teal-200/80",
-    dot: "bg-teal-500",
+    tag: "bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-[#00D2B4]/15 dark:text-[#00D2B4] dark:border-[#00D2B4]/30",
+    dot: "bg-teal-500 dark:bg-[#00D2B4]",
   },
   "deep-learning": {
     label: "Deep Learning",
-    tag: "bg-rose-50 text-rose-700 border-rose-200/80",
+    tag: "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800/50",
     dot: "bg-rose-500",
   },
   python: {
     label: "Python Bedrock",
-    tag: "bg-amber-50 text-amber-700 border-amber-200/80",
+    tag: "bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/50",
     dot: "bg-amber-500",
   },
 };
@@ -155,35 +155,35 @@ export default function PracticeWorkstation({
   });
 
   return (
-    <div className="flex-1 flex flex-col h-full min-h-0 bg-[#f7f9fb] text-slate-900 selection:bg-[#CCFBF1] selection:text-[#0F766E] overflow-hidden">
+    <div className="flex-1 flex flex-col h-full min-h-0 bg-[#f7f9fb] dark:bg-[#000000] text-slate-900 dark:text-slate-100 selection:bg-[#CCFBF1] selection:text-[#0F766E] overflow-hidden">
       {/* =========================================================================
           TOP WORKSTATION BAR: BREADCRUMBS, JUMPER & SEQUENTIAL NAV
          ========================================================================= */}
-      <header className="shrink-0 border-b border-slate-200/80 bg-white/95 backdrop-blur-md z-30">
+      <header className="shrink-0 border-b border-slate-200/80 dark:border-[#1F1F1F] bg-white/95 dark:bg-[#0A0A0A]/95 backdrop-blur-md z-30">
         <div className="w-full max-w-[1900px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
           {/* Left: Breadcrumbs + Searchable Quick Problem Jumper */}
           <div className="flex items-center gap-2.5 min-w-0">
             <Link
               href="/practice"
-              className="font-bold text-xs font-mono text-slate-600 hover:text-[#00A890] transition flex items-center gap-1 shrink-0"
+              className="font-bold text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-[#00A890] dark:hover:text-[#00D2B4] transition flex items-center gap-1 shrink-0"
             >
               <span>← PRACTICE</span>
             </Link>
-            <span className="text-slate-300">/</span>
+            <span className="text-slate-300 dark:text-slate-700">/</span>
 
             {/* Quick Jumper Button */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setIsJumperOpen(!isJumperOpen)}
-                className="flex items-center gap-2 rounded-lg border border-slate-200/90 bg-slate-50/80 px-2.5 py-1 text-xs font-bold text-[#0F172A] hover:bg-slate-100 hover:border-slate-300 transition shadow-2xs cursor-pointer max-w-[240px] sm:max-w-md truncate"
+                className="flex items-center gap-2 rounded-lg border border-slate-200/90 dark:border-[#1F1F1F] bg-slate-50/80 dark:bg-[#121212] px-2.5 py-1 text-xs font-bold text-[#0F172A] dark:text-white hover:bg-slate-100 dark:hover:bg-[#1A1A1A] hover:border-slate-300 dark:hover:border-[#2A2A2A] transition shadow-2xs cursor-pointer max-w-[240px] sm:max-w-md truncate"
                 title="Click to jump to any drill"
               >
-                <span className="font-mono text-slate-400">
+                <span className="font-mono text-slate-400 dark:text-slate-500">
                   #{String(currentIndex + 1).padStart(2, "0")}
                 </span>
                 <span className="truncate">{question.title}</span>
-                <span className="text-slate-400 text-[10px]">▾</span>
+                <span className="text-slate-400 dark:text-slate-500 text-[10px]">▾</span>
               </button>
 
               {/* Jumper Popover Menu */}
@@ -193,15 +193,15 @@ export default function PracticeWorkstation({
                     className="fixed inset-0 z-40"
                     onClick={() => setIsJumperOpen(false)}
                   />
-                  <div className="absolute left-0 mt-2 w-80 sm:w-96 rounded-2xl border border-slate-200 bg-white shadow-xl z-50 p-3 space-y-2 animate-in fade-in zoom-in-95 duration-100">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-100 font-mono text-xs">
-                      <span className="font-bold text-slate-800">
+                  <div className="absolute left-0 mt-2 w-80 sm:w-96 rounded-2xl border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] shadow-xl z-50 p-3 space-y-2 animate-in fade-in zoom-in-95 duration-100">
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#1F1F1F] font-mono text-xs">
+                      <span className="font-bold text-slate-800 dark:text-white">
                         Jump to Drill ({allQuestions.length})
                       </span>
                       <button
                         type="button"
                         onClick={() => setIsJumperOpen(false)}
-                        className="text-slate-400 hover:text-slate-600"
+                        className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                       >
                         ✕
                       </button>
@@ -212,11 +212,11 @@ export default function PracticeWorkstation({
                       placeholder="Filter drills by title or topic..."
                       value={jumperSearch}
                       onChange={(e) => setJumperSearch(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs text-slate-800 focus:bg-white focus:border-[#00D2B4] focus:outline-none"
+                      className="w-full rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] px-3 py-1.5 text-xs text-slate-800 dark:text-white focus:bg-white dark:focus:bg-[#161616] focus:border-[#00D2B4] focus:outline-none"
                       autoFocus
                     />
 
-                    <div className="max-h-72 overflow-y-auto space-y-1 divide-y divide-slate-50 pr-1">
+                    <div className="max-h-72 overflow-y-auto space-y-1 divide-y divide-slate-50 dark:divide-[#1A1A1A] pr-1">
                       {jumperQuestions.map((q, idx) => {
                         const isSolved = solvedIds.includes(q.id);
                         const isCurrent = q.id === question.id;
@@ -234,8 +234,8 @@ export default function PracticeWorkstation({
                             }}
                             className={`w-full flex items-center justify-between p-2 rounded-lg text-left text-xs transition cursor-pointer ${
                               isCurrent
-                                ? "bg-slate-900 text-white font-bold"
-                                : "hover:bg-slate-50 text-slate-700"
+                                ? "bg-slate-900 dark:bg-[#1E293B] text-white font-bold"
+                                : "hover:bg-slate-50 dark:hover:bg-[#161616] text-slate-700 dark:text-slate-300"
                             }`}
                           >
                             <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -264,7 +264,7 @@ export default function PracticeWorkstation({
             </div>
 
             {/* Category Pill */}
-            <span className="hidden sm:inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-mono text-slate-600 font-semibold uppercase">
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-md border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300 font-semibold uppercase">
               <span className={`w-1.5 h-1.5 rounded-full ${categoryTheme.dot}`} />
               <span>{category?.name ?? question.categoryId}</span>
             </span>
@@ -275,31 +275,31 @@ export default function PracticeWorkstation({
             {prevQuestion ? (
               <Link
                 href={`/practice/${prevQuestion.id}`}
-                className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition flex items-center gap-1 font-bold shadow-2xs"
+                className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1A1A1A] hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 font-bold shadow-2xs"
                 title={`Previous: ${prevQuestion.title}`}
               >
                 <span>‹ Prev</span>
               </Link>
             ) : (
-              <span className="px-2.5 py-1 text-xs rounded-lg border border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed">
+              <span className="px-2.5 py-1 text-xs rounded-lg border border-slate-100 dark:border-[#1A1A1A] bg-slate-50 dark:bg-[#0D0D0D] text-slate-300 dark:text-slate-600 cursor-not-allowed">
                 ‹ Prev
               </span>
             )}
 
-            <span className="text-[11px] font-mono font-medium text-slate-400 px-1">
+            <span className="text-[11px] font-mono font-medium text-slate-400 dark:text-slate-500 px-1">
               {currentIndex + 1} / {allQuestions.length}
             </span>
 
             {nextQuestion ? (
               <Link
                 href={`/practice/${nextQuestion.id}`}
-                className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 transition flex items-center gap-1 font-bold shadow-2xs"
+                className="px-2.5 py-1 text-xs rounded-lg border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1A1A1A] hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 font-bold shadow-2xs"
                 title={`Next: ${nextQuestion.title}`}
               >
                 <span>Next ›</span>
               </Link>
             ) : (
-              <span className="px-2.5 py-1 text-xs rounded-lg border border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed">
+              <span className="px-2.5 py-1 text-xs rounded-lg border border-slate-100 dark:border-[#1A1A1A] bg-slate-50 dark:bg-[#0D0D0D] text-slate-300 dark:text-slate-600 cursor-not-allowed">
                 Next ›
               </span>
             )}
@@ -317,18 +317,18 @@ export default function PracticeWorkstation({
         {/* LEFT PANEL: UNIFIED DOCUMENT PANE (DESCRIPTION & HINTS) */}
         <div
           style={{ width: `${leftWidthPercent}%` }}
-          className="h-full flex flex-col min-h-0 bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden shrink-0"
+          className="h-full flex flex-col min-h-0 bg-white dark:bg-[#0A0A0A] rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs overflow-hidden shrink-0"
         >
           {/* Top Panel Tab Bar (matching IDE Toolbar height & baseline) */}
-          <div className="shrink-0 flex items-center justify-between border-b border-slate-200/80 bg-slate-50/70 px-4 py-2">
+          <div className="shrink-0 flex items-center justify-between border-b border-slate-200/80 dark:border-[#1F1F1F] bg-slate-50/70 dark:bg-[#0D0D0D] px-4 py-2">
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setLeftTab("description")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   leftTab === "description"
-                    ? "bg-white text-[#0F172A] shadow-2xs border border-slate-200/80"
-                    : "text-slate-500 hover:text-slate-800"
+                    ? "bg-white dark:bg-[#161616] text-[#0F172A] dark:text-white shadow-2xs border border-slate-200/80 dark:border-[#1F1F1F]"
+                    : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white"
                 }`}
               >
                 <span>📄 Description</span>
@@ -339,8 +339,8 @@ export default function PracticeWorkstation({
                 onClick={() => setLeftTab("hints")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                   leftTab === "hints"
-                    ? "bg-white text-[#0F172A] shadow-2xs border border-slate-200/80"
-                    : "text-slate-500 hover:text-slate-800"
+                    ? "bg-white dark:bg-[#161616] text-[#0F172A] dark:text-white shadow-2xs border border-slate-200/80 dark:border-[#1F1F1F]"
+                    : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white"
                 }`}
               >
                 <span>💡 Hints & Complexity</span>
@@ -369,18 +369,18 @@ export default function PracticeWorkstation({
                       {category?.name ?? question.categoryId}
                     </span>
                     {section && (
-                      <span className="text-xs text-slate-400 font-mono">
+                      <span className="text-xs text-slate-400 dark:text-slate-500 font-mono">
                         • {section.name}
                       </span>
                     )}
                   </div>
-                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0F172A] font-sans">
+                  <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#0F172A] dark:text-white font-sans">
                     {question.title}
                   </h1>
                 </div>
 
                 {/* Mathematical Formulation & Problem Description */}
-                <div className="border-t border-slate-100 pt-4 text-sm text-slate-700 leading-relaxed prose prose-sm max-w-none">
+                <div className="border-t border-slate-100 dark:border-[#1F1F1F] pt-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed prose prose-sm dark:prose-invert max-w-none">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm, remarkMath]}
                     rehypePlugins={[rehypeKatex]}
@@ -390,7 +390,7 @@ export default function PracticeWorkstation({
                         if (isInline) {
                           return (
                             <code
-                              className="font-mono text-xs bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded border border-slate-200/60 font-semibold before:content-none after:content-none"
+                              className="font-mono text-xs bg-slate-100 dark:bg-[#141414] text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded border border-slate-200/60 dark:border-[#222222] font-semibold before:content-none after:content-none"
                               {...props}
                             >
                               {children}
@@ -410,15 +410,15 @@ export default function PracticeWorkstation({
                 </div>
 
                 {/* Dynamic Sample Test Case Preview */}
-                <div className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-4 space-y-3 font-mono text-xs">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-200/60">
+                <div className="rounded-xl border border-slate-200/90 dark:border-[#1F1F1F] bg-slate-50/60 dark:bg-[#0D0D0D] p-4 space-y-3 font-mono text-xs">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-[#1F1F1F]">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-[#00D2B4]" />
-                      <span className="font-bold text-[#0F172A] uppercase tracking-wider text-[11px]">
+                      <span className="font-bold text-[#0F172A] dark:text-white uppercase tracking-wider text-[11px]">
                         Sample Test Verification
                       </span>
                     </div>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-400 dark:text-slate-500">
                       {question.testCases.length} Test Case
                       {question.testCases.length > 1 ? "s" : ""}
                     </span>
@@ -427,25 +427,25 @@ export default function PracticeWorkstation({
                   {sampleTestCase && sampleTestCase.input.trim() ? (
                     <div className="space-y-2">
                       <div>
-                        <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                        <div className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">
                           Sample Input (stdin)
                         </div>
-                        <pre className="rounded-lg border border-slate-200 bg-white p-2.5 font-mono text-xs text-slate-800 overflow-x-auto whitespace-pre-wrap">
+                        <pre className="rounded-lg border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] p-2.5 font-mono text-xs text-slate-800 dark:text-slate-200 overflow-x-auto whitespace-pre-wrap">
                           {sampleTestCase.input}
                         </pre>
                       </div>
                       <div>
-                        <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1">
+                        <div className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-1">
                           Expected Output (stdout)
                         </div>
-                        <pre className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-2.5 font-mono text-xs text-emerald-900 overflow-x-auto whitespace-pre-wrap">
+                        <pre className="rounded-lg border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/30 p-2.5 font-mono text-xs text-emerald-900 dark:text-emerald-300 overflow-x-auto whitespace-pre-wrap">
                           {sampleTestCase.expectedOutput}
                         </pre>
                       </div>
                     </div>
                   ) : (
-                    <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-600 font-sans leading-relaxed">
-                      <span className="font-bold text-slate-900 block mb-0.5">
+                    <div className="rounded-lg border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] p-3 text-xs text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
+                      <span className="font-bold text-slate-900 dark:text-white block mb-0.5">
                         Statement & Architecture Verification
                       </span>
                       This drill validates class blueprints, object attributes,
@@ -458,8 +458,8 @@ export default function PracticeWorkstation({
             ) : (
               /* HINTS & COMPLEXITY TAB */
               <div className="space-y-4">
-                <div className="rounded-xl border border-teal-500/30 bg-teal-50/30 p-4 text-xs text-slate-700 space-y-2">
-                  <div className="flex items-center gap-2 font-bold text-teal-900">
+                <div className="rounded-xl border border-teal-500/30 bg-teal-50/30 dark:bg-teal-950/20 p-4 text-xs text-slate-700 dark:text-slate-300 space-y-2">
+                  <div className="flex items-center gap-2 font-bold text-teal-900 dark:text-[#00D2B4]">
                     <span>💡 Algorithmic First Principles</span>
                   </div>
                   <p className="leading-relaxed">
@@ -469,28 +469,28 @@ export default function PracticeWorkstation({
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5">
-                  <div className="font-bold text-xs uppercase tracking-wider text-slate-800 font-mono">
+                <div className="rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-4 space-y-2.5">
+                  <div className="font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-slate-200 font-mono">
                     Complexity Expectations
                   </div>
                   <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                    <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/70">
-                      <div className="text-slate-400 text-[10px]">TIME COMPLEXITY</div>
-                      <div className="font-bold text-[#0F172A] mt-0.5">
+                    <div className="bg-slate-50 dark:bg-[#121212] p-2.5 rounded-lg border border-slate-200/70 dark:border-[#1F1F1F]">
+                      <div className="text-slate-400 dark:text-slate-500 text-[10px]">TIME COMPLEXITY</div>
+                      <div className="font-bold text-[#0F172A] dark:text-white mt-0.5">
                         O(N) Linear
                       </div>
                     </div>
-                    <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/70">
-                      <div className="text-slate-400 text-[10px]">AUX SPACE</div>
-                      <div className="font-bold text-[#0F172A] mt-0.5">
+                    <div className="bg-slate-50 dark:bg-[#121212] p-2.5 rounded-lg border border-slate-200/70 dark:border-[#1F1F1F]">
+                      <div className="text-slate-400 dark:text-slate-500 text-[10px]">AUX SPACE</div>
+                      <div className="font-bold text-[#0F172A] dark:text-white mt-0.5">
                         O(1) Constant
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 space-y-2">
-                  <div className="font-bold text-slate-800 uppercase tracking-wider text-[11px] font-mono">
+                <div className="rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-4 text-xs text-slate-600 dark:text-slate-400 space-y-2">
+                  <div className="font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider text-[11px] font-mono">
                     WASM Environment Notes
                   </div>
                   <p className="leading-relaxed">
@@ -512,7 +512,7 @@ export default function PracticeWorkstation({
           }`}
           title="Drag to resize panels"
         >
-          <div className="w-1 h-8 rounded-full bg-slate-300 group-hover:bg-[#00D2B4] transition-colors" />
+          <div className="w-1 h-8 rounded-full bg-slate-300 dark:bg-[#2A2A2A] group-hover:bg-[#00D2B4] transition-colors" />
         </div>
 
         {/* RIGHT PANEL: FULL-HEIGHT ELEVATED MONACO IDE */}

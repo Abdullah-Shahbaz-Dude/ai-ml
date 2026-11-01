@@ -1221,7 +1221,7 @@ export default function Header() {
                   {/* Flyout Mega Menu */}
                   {aimlDropdownOpen && (
                     <div
-                      className="absolute top-full left-0 mt-1 w-[460px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                      className="absolute top-full left-0 mt-1 w-[460px] rounded-2xl border border-slate-200 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-4 shadow-xl dark:shadow-[0_12px_45px_rgba(0,0,0,0.9)] z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                       onMouseEnter={() => {
                         if (aimlTimeoutRef.current)
                           clearTimeout(aimlTimeoutRef.current);
@@ -1232,17 +1232,17 @@ export default function Header() {
                         }, 200);
                       }}
                     >
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-[#1F1F1F]">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">
                           AI & Machine Learning Tracks
                         </span>
                         <Link
                           href="/ai-ml"
                           onClick={() => setAimlDropdownOpen(false)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] hover:text-[#00D2B4] transition-colors"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] dark:text-white hover:text-[#00D2B4] dark:hover:text-[#00D2B4] transition-colors"
                         >
                           <span>View All 10 Tracks</span>
-                          <span>→</span>
+                          <span className="text-[#00D2B4]">→</span>
                         </Link>
                       </div>
 
@@ -1252,18 +1252,18 @@ export default function Header() {
                             key={t.href}
                             href={t.href}
                             onClick={() => setAimlDropdownOpen(false)}
-                            className="group flex items-start gap-2.5 rounded-xl p-2.5 hover:bg-slate-50 transition-colors"
+                            className="group flex items-start gap-2.5 rounded-xl p-2.5 hover:bg-slate-100/70 dark:hover:bg-[#161616] transition-colors"
                           >
-                            <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-all">
+                            <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 group-hover:bg-[#0F172A] group-hover:text-white dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950 transition-all">
                               <span className="material-symbols-outlined text-[17px]">
                                 {t.icon}
                               </span>
                             </div>
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors truncate">
+                              <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#00D2B4] dark:group-hover:text-[#00D2B4] transition-colors truncate">
                                 {t.title}
                               </div>
-                              <div className="text-[10px] text-slate-500 truncate">
+                              <div className="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors truncate">
                                 {t.desc}
                               </div>
                             </div>
@@ -1271,14 +1271,14 @@ export default function Header() {
                         ))}
                       </div>
 
-                      <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 p-3 rounded-b-2xl">
-                        <span className="text-slate-600 font-medium">
+                      <div className="mt-3 pt-3 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between text-[11px] bg-slate-50 dark:bg-[#0E0E0E] -mx-4 -mb-4 p-3 rounded-b-2xl">
+                        <span className="text-slate-600 dark:text-slate-400 font-medium">
                           Looking for interactive simulators?
                         </span>
                         <Link
                           href="/ai-lab"
                           onClick={() => setAimlDropdownOpen(false)}
-                          className="font-bold text-[#0F172A] hover:text-[#00D2B4] inline-flex items-center gap-1"
+                          className="font-bold text-[#0F172A] dark:text-white hover:text-[#00D2B4] dark:hover:text-[#00D2B4] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>Launch 33+ AI Labs</span>
                           <span className="text-[#00D2B4]">→</span>
@@ -1333,7 +1333,7 @@ export default function Header() {
                   {/* Flyout Mega Menu */}
                   {stemDropdownOpen && (
                     <div
-                      className="absolute top-full left-0 mt-1 w-[530px] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                      className="absolute top-full left-0 mt-1 w-[530px] rounded-2xl border border-slate-200 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-4 shadow-xl dark:shadow-[0_12px_45px_rgba(0,0,0,0.9)] z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                       onMouseEnter={() => {
                         if (stemTimeoutRef.current)
                           clearTimeout(stemTimeoutRef.current);
@@ -1344,12 +1344,12 @@ export default function Header() {
                         }, 200);
                       }}
                     >
-                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 dark:border-[#1F1F1F]">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400">
                             Subjects for
                           </span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#00A890] bg-teal-50 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4] bg-teal-50 dark:bg-[#00D2B4]/15 px-1.5 py-0.5 rounded border border-transparent dark:border-[#00D2B4]/30">
                             {STEM_GRADE_SHORTCUTS.find(
                               (g) => g.id === selectedStemGrade,
                             )?.label || "Grade 11"}
@@ -1358,7 +1358,7 @@ export default function Header() {
                         <Link
                           href={`/academy?grade=${selectedStemGrade}`}
                           onClick={() => setStemDropdownOpen(false)}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] hover:text-[#00D2B4] transition-colors"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0F172A] dark:text-white hover:text-[#00D2B4] dark:hover:text-[#00D2B4] transition-colors"
                         >
                           <span>Explore Academy Hub</span>
                           <span className="text-[#00D2B4]">→</span>
@@ -1366,7 +1366,7 @@ export default function Header() {
                       </div>
 
                       {/* Interactive Grade Selector Tabs (6 Tabs: 9th, 10th, 11th, 12th, O-Level, A-Level) */}
-                      <div className="grid grid-cols-6 gap-1 mb-3 p-1 bg-slate-100/80 rounded-xl border border-slate-200/60">
+                      <div className="grid grid-cols-6 gap-1 mb-3 p-1 bg-slate-100/80 dark:bg-[#141414] rounded-xl border border-slate-200/60 dark:border-[#222222]">
                         {STEM_GRADE_SHORTCUTS.map((g) => {
                           const isSelected = selectedStemGrade === g.id;
                           return (
@@ -1379,8 +1379,8 @@ export default function Header() {
                               }}
                               className={`text-center py-1.5 px-1 rounded-lg text-[10.5px] font-bold transition-all cursor-pointer truncate ${
                                 isSelected
-                                  ? "bg-[#0F172A] text-white shadow-xs"
-                                  : "text-slate-600 hover:text-[#0F172A] hover:bg-white"
+                                  ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#202020] dark:text-white dark:border dark:border-[#00D2B4]/60 dark:shadow-[0_0_12px_rgba(0,210,180,0.2)]"
+                                  : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-white dark:hover:bg-[#1C1C1C]"
                               }`}
                               title={g.label}
                             >
@@ -1402,18 +1402,18 @@ export default function Header() {
                               key={s.slug}
                               href={href}
                               onClick={() => setStemDropdownOpen(false)}
-                              className="group flex items-start gap-2.5 rounded-xl p-2.5 hover:bg-slate-50 transition-colors"
+                              className="group flex items-start gap-2.5 rounded-xl p-2.5 hover:bg-slate-100/70 dark:hover:bg-[#161616] transition-colors"
                             >
-                              <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-white transition-all">
+                              <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 dark:bg-[#00D2B4]/10 text-[#00A890] dark:text-[#00D2B4] group-hover:bg-[#0F172A] group-hover:text-white dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950 transition-all">
                                 <span className="material-symbols-outlined text-[17px]">
                                   {s.icon}
                                 </span>
                               </div>
                               <div className="min-w-0">
-                                <div className="text-xs font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors truncate">
+                                <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#00D2B4] dark:group-hover:text-[#00D2B4] transition-colors truncate">
                                   {s.title}
                                 </div>
-                                <div className="text-[10px] text-slate-500 truncate">
+                                <div className="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors truncate">
                                   {s.desc}
                                 </div>
                               </div>
@@ -1422,8 +1422,8 @@ export default function Header() {
                         })}
                       </div>
 
-                      <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 p-3 rounded-b-2xl">
-                        <span className="text-slate-600 font-medium">
+                      <div className="mt-3 pt-3 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between text-[11px] bg-slate-50 dark:bg-[#0E0E0E] -mx-4 -mb-4 p-3 rounded-b-2xl">
+                        <span className="text-slate-600 dark:text-slate-400 font-medium">
                           {selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
                             ? "Preparing for Cambridge CAIE Exams?"
                             : "Preparing for FBISE or Punjab Boards?"}
@@ -1435,7 +1435,7 @@ export default function Header() {
                               : `/academy/exam-prep?grade=${selectedStemGrade}`
                           }
                           onClick={() => setStemDropdownOpen(false)}
-                          className="font-bold text-[#0F172A] hover:text-[#00D2B4] inline-flex items-center gap-1"
+                          className="font-bold text-[#0F172A] dark:text-white hover:text-[#00D2B4] dark:hover:text-[#00D2B4] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>
                             {selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
@@ -1517,7 +1517,7 @@ export default function Header() {
             {/* Flyout Mega Menu */}
             {moreDropdownOpen && (
               <div
-                className="absolute top-full right-0 mt-1 w-[600px] rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl z-50 animate-in fade-in slide-in-from-top-1 duration-150"
+                className="absolute top-full right-0 mt-1 w-[600px] rounded-2xl border border-slate-200 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-4 shadow-2xl dark:shadow-[0_12px_45px_rgba(0,0,0,0.9)] z-50 animate-in fade-in slide-in-from-top-1 duration-150"
                 onMouseEnter={() => {
                   if (moreTimeoutRef.current)
                     clearTimeout(moreTimeoutRef.current);
@@ -1531,7 +1531,7 @@ export default function Header() {
                 <div className="grid grid-cols-2 gap-x-5 gap-y-3.5">
                   {MORE_DROPDOWN_SECTIONS.map((section) => (
                     <div key={section.category} className="space-y-1">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 pb-1 border-b border-slate-100">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 px-2 pb-1 border-b border-slate-100 dark:border-[#1F1F1F]">
                         {section.category}
                       </div>
                       <div className="space-y-1 pt-0.5">
@@ -1540,23 +1540,23 @@ export default function Header() {
                             key={item.href}
                             href={item.href}
                             onClick={() => setMoreDropdownOpen(false)}
-                            className="group flex items-start gap-2.5 rounded-xl p-2 hover:bg-slate-50 transition-colors"
+                            className="group flex items-start gap-2.5 rounded-xl p-2 hover:bg-slate-100/70 dark:hover:bg-[#161616] transition-colors"
                           >
-                            <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white transition-all mt-0.5">
+                            <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-[#0F172A] dark:text-slate-200 group-hover:bg-[#0F172A] group-hover:text-white dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950 transition-all mt-0.5">
                               <span className="material-symbols-outlined text-[15px]">
                                 {item.icon}
                               </span>
                             </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between gap-1">
-                                <span className="text-xs font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors truncate">
+                                <span className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#00D2B4] dark:group-hover:text-[#00D2B4] transition-colors truncate">
                                   {item.title}
                                 </span>
-                                <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-slate-100 text-slate-500 font-semibold group-hover:bg-teal-50 group-hover:text-teal-700">
+                                <span className="text-[9px] font-mono px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-semibold group-hover:bg-teal-50 group-hover:text-teal-700 dark:group-hover:bg-[#00D2B4]/20 dark:group-hover:text-[#00D2B4]">
                                   {item.badge}
                                 </span>
                               </div>
-                              <p className="text-[10px] text-slate-500 line-clamp-1 leading-snug">
+                              <p className="text-[10px] text-slate-500 dark:text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 line-clamp-1 leading-snug">
                                 {item.desc}
                               </p>
                             </div>
@@ -1568,14 +1568,14 @@ export default function Header() {
                 </div>
 
                 {/* Bottom Bar: Quick Launch AI Tutor */}
-                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] bg-slate-50 -mx-4 -mb-4 px-4 py-2.5 rounded-b-2xl">
-                  <span className="text-slate-500 font-mono text-[10px]">
+                <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between text-[11px] bg-slate-50 dark:bg-[#0E0E0E] -mx-4 -mb-4 px-4 py-2.5 rounded-b-2xl">
+                  <span className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">
                     Interactive Workstations & Research
                   </span>
                   <Link
                     href="/ai-tutor"
                     onClick={() => setMoreDropdownOpen(false)}
-                    className="inline-flex items-center gap-1 font-bold text-[#00A890] hover:text-[#0F766E]"
+                    className="inline-flex items-center gap-1 font-bold text-[#00A890] dark:text-[#00D2B4] hover:text-[#0F766E] dark:hover:text-[#00ebd0] transition-colors"
                   >
                     <span>Launch TOI </span>
                     <span className="material-symbols-outlined text-[14px]">
@@ -1852,9 +1852,9 @@ export default function Header() {
                 return (
                   <li
                     key={href}
-                    className="border-b border-slate-100 pb-1 mb-1"
+                    className="border-b border-slate-100 dark:border-[#1F1F1F] pb-1 mb-1"
                   >
-                    <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50">
+                    <div className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 dark:text-white transition-colors hover:bg-slate-50 dark:hover:bg-[#141414]">
                       <Link
                         href="/academy"
                         onClick={() => setMenuOpen(false)}
@@ -1865,7 +1865,7 @@ export default function Header() {
                       <button
                         type="button"
                         onClick={() => setMobileStemExpanded((prev) => !prev)}
-                        className="p-1 text-slate-400 hover:text-slate-800 cursor-pointer"
+                        className="p-1 text-slate-400 hover:text-slate-800 dark:hover:text-white cursor-pointer"
                         aria-label="Toggle STEM subjects"
                       >
                         <span className="material-symbols-outlined text-base">
@@ -1874,7 +1874,7 @@ export default function Header() {
                       </button>
                     </div>
                     {mobileStemExpanded && (
-                      <div className="pl-6 pr-2 py-1 space-y-1 bg-slate-50/70 rounded-xl mb-2">
+                      <div className="pl-6 pr-2 py-1 space-y-1 bg-slate-50/70 dark:bg-[#101010] rounded-xl mb-2">
                         {/* Grade Selector Tabs in Mobile (6 Tabs) */}
                         <div className="grid grid-cols-3 gap-1.5 py-1 mb-2">
                           {STEM_GRADE_SHORTCUTS.map((g) => {
@@ -1886,8 +1886,8 @@ export default function Header() {
                                 onClick={() => setSelectedStemGrade(g.id)}
                                 className={`text-center py-1.5 px-1 rounded-lg border text-[11px] font-bold transition-all cursor-pointer truncate ${
                                   isSelected
-                                    ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
-                                    : "bg-white border-slate-200/60 text-slate-700 hover:text-[#00D2B4]"
+                                    ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs dark:bg-[#202020] dark:text-white dark:border-[#00D2B4]/60"
+                                    : "bg-white border-slate-200/60 text-slate-700 hover:text-[#00D2B4] dark:bg-[#161616] dark:border-[#222222] dark:text-slate-400 dark:hover:text-white"
                                 }`}
                                 title={g.label}
                               >
@@ -1908,15 +1908,15 @@ export default function Header() {
                               key={s.slug}
                               href={href}
                               onClick={() => setMenuOpen(false)}
-                              className="flex items-center justify-between py-2 text-xs font-semibold text-slate-700 hover:text-[#00D2B4]"
+                              className="flex items-center justify-between py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#00D2B4] dark:hover:text-[#00D2B4]"
                             >
                               <span className="flex items-center gap-2">
-                                <span className="material-symbols-outlined text-[15px] text-[#00A890]">
+                                <span className="material-symbols-outlined text-[15px] text-[#00A890] dark:text-[#00D2B4]">
                                   {s.icon}
                                 </span>
                                 <span>{s.title}</span>
                               </span>
-                              <span className="font-mono text-[10px] text-slate-400">
+                              <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">
                                 {s.isExamPrep ? "Prep" : selectedStemGrade}
                               </span>
                             </Link>
@@ -1925,7 +1925,7 @@ export default function Header() {
                         <Link
                           href={`/academy?grade=${selectedStemGrade}`}
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-1 py-2 text-xs font-bold text-[#00D2B4] pt-2 border-t border-slate-200/60"
+                          className="flex items-center gap-1 py-2 text-xs font-bold text-[#00D2B4] pt-2 border-t border-slate-200/60 dark:border-[#1F1F1F]"
                         >
                           <span>
                             Explore Academy Hub ({selectedStemGrade.toUpperCase()})

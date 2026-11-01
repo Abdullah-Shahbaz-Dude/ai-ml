@@ -20,7 +20,7 @@ export default function RoadmapPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center bg-[#f7f9fb]">
+        <div className="flex h-screen items-center justify-center bg-[#f7f9fb] dark:bg-[#000000]">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#00D2B4] border-t-transparent" />
         </div>
       }

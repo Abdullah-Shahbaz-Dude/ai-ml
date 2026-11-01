@@ -893,11 +893,11 @@ export function LabExplorer() {
     const endItem = Math.min(catalogPage * CATALOG_PAGE_SIZE, filteredLabs.length);
 
     return (
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 border-t border-slate-200/80">
-        <div className="text-xs font-mono font-medium text-slate-500">
-          Showing <span className="font-bold text-[#0F172A]">{startItem}</span>-
-          <span className="font-bold text-[#0F172A]">{endItem}</span> of{" "}
-          <span className="font-bold text-[#0F172A]">{filteredLabs.length}</span> workstations
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 border-t border-slate-200/80 dark:border-[#1F1F1F]">
+        <div className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400">
+          Showing <span className="font-bold text-[#0F172A] dark:text-white">{startItem}</span>-
+          <span className="font-bold text-[#0F172A] dark:text-white">{endItem}</span> of{" "}
+          <span className="font-bold text-[#0F172A] dark:text-white">{filteredLabs.length}</span> workstations
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -907,8 +907,8 @@ export function LabExplorer() {
             onClick={() => setCatalogPage((p) => Math.max(1, p - 1))}
             className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
               catalogPage <= 1
-                ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
-                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer shadow-2xs"
+                ? "border-slate-100 text-slate-300 dark:border-[#1F1F1F] dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer shadow-2xs"
             }`}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -923,8 +923,8 @@ export function LabExplorer() {
                 onClick={() => setCatalogPage(p)}
                 className={`h-8 w-8 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center ${
                   catalogPage === p
-                    ? "bg-[#0F172A] text-[#00D2B4] shadow-xs"
-                    : "bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-[#0F172A] text-[#00D2B4] shadow-xs dark:bg-[#1E293B]"
+                    : "bg-white border border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-400 dark:hover:bg-[#1A1A1A] dark:hover:text-white"
                 }`}
               >
                 {p}
@@ -938,8 +938,8 @@ export function LabExplorer() {
             onClick={() => setCatalogPage((p) => Math.min(totalCatalogPages, p + 1))}
             className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
               catalogPage >= totalCatalogPages
-                ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
-                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer shadow-2xs"
+                ? "border-slate-100 text-slate-300 dark:border-[#1F1F1F] dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer shadow-2xs"
             }`}
           >
             <span>Next</span>
@@ -954,16 +954,16 @@ export function LabExplorer() {
   if (activeLab) {
     const LabComponent = activeLab.component;
     return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f7f9fb] text-[#0F172A] p-3 sm:p-5">
+      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f7f9fb] dark:bg-[#000000] text-[#0F172A] dark:text-slate-100 p-3 sm:p-5">
         <div className="w-full max-w-[1920px] mx-auto px-2 sm:px-4 space-y-4">
           {/* Top Control & Stepper Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/70">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/70 dark:border-[#1F1F1F]">
             {/* Left Action Group */}
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => selectLab(null)}
-                className="inline-flex items-center gap-2 rounded-xl bg-white border border-slate-200/80 px-3.5 py-2 text-xs font-bold text-[#0F172A] hover:bg-slate-50 transition shadow-2xs cursor-pointer group"
+                className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] px-3.5 py-2 text-xs font-bold text-[#0F172A] dark:text-white hover:bg-slate-50 dark:hover:bg-[#1A1A1A] transition shadow-2xs cursor-pointer group"
               >
                 <ArrowLeft className="h-4 w-4 group-hover:-translate-x-0.5 transition-transform" />
                 <span>All {LAB_REGISTRY.length} Labs</span>
@@ -975,8 +975,8 @@ export function LabExplorer() {
                 onClick={() => setIsNavRailOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition shadow-2xs cursor-pointer ${
                   isNavRailOpen
-                    ? "bg-[#0F172A] text-white border-[#0F172A]"
-                    : "bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50"
+                    ? "bg-[#0F172A] text-white border-[#0F172A] dark:bg-[#1E293B] dark:border-[#334155]"
+                    : "bg-white text-slate-700 border-slate-200/80 hover:bg-slate-50 dark:bg-[#121212] dark:text-slate-300 dark:border-[#1F1F1F] dark:hover:bg-[#1A1A1A]"
                 }`}
                 title={isNavRailOpen ? "Hide Workstation Drawer" : "Show Workstation Drawer"}
               >
@@ -988,17 +988,17 @@ export function LabExplorer() {
                 </span>
               </button>
 
-              <span className="text-slate-300 hidden sm:inline">/</span>
+              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
 
               {/* Lab Title & Category Badges */}
               <div className="hidden sm:flex items-center gap-2">
-                <span className="font-bold text-xs sm:text-sm text-[#0F172A] max-w-[280px] truncate">
+                <span className="font-bold text-xs sm:text-sm text-[#0F172A] dark:text-white max-w-[280px] truncate">
                   {activeLab.label}
                 </span>
-                <span className="rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
+                <span className="rounded-md bg-teal-50 dark:bg-[#00D2B4]/10 px-2 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
                   {activeLab.categoryLabel}
                 </span>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-mono font-medium text-slate-600">
+                <span className="rounded-md bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[11px] font-mono font-medium text-slate-600 dark:text-slate-400">
                   {activeLab.badge}
                 </span>
               </div>
@@ -1007,15 +1007,15 @@ export function LabExplorer() {
             {/* Center/Right Sequential Steppers & Window Controls */}
             <div className="flex items-center gap-2">
               {/* Previous / Next Stepper */}
-              <div className="flex items-center gap-1 p-1 bg-white rounded-xl border border-slate-200/80 shadow-2xs">
+              <div className="flex items-center gap-1 p-1 bg-white dark:bg-[#121212] rounded-xl border border-slate-200/80 dark:border-[#1F1F1F] shadow-2xs">
                 <button
                   type="button"
                   disabled={!prevLab}
                   onClick={() => prevLab && selectLab(prevLab.id)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
                     prevLab
-                      ? "text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 cursor-pointer"
-                      : "text-slate-300 cursor-not-allowed"
+                      ? "text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#1A1A1A] cursor-pointer"
+                      : "text-slate-300 dark:text-slate-600 cursor-not-allowed"
                   }`}
                   title={prevLab ? `Previous: ${prevLab.label}` : "First Workstation"}
                 >
@@ -1023,7 +1023,7 @@ export function LabExplorer() {
                   <span className="hidden md:inline">Prev</span>
                 </button>
 
-                <span className="font-mono text-[11px] font-bold text-slate-400 px-2 select-none">
+                <span className="font-mono text-[11px] font-bold text-slate-400 dark:text-slate-500 px-2 select-none">
                   {currentLabIndex + 1} / {LAB_REGISTRY.length}
                 </span>
 
@@ -1033,8 +1033,8 @@ export function LabExplorer() {
                   onClick={() => nextLab && selectLab(nextLab.id)}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
                     nextLab
-                      ? "text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 cursor-pointer"
-                      : "text-slate-300 cursor-not-allowed"
+                      ? "text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#1A1A1A] cursor-pointer"
+                      : "text-slate-300 dark:text-slate-600 cursor-not-allowed"
                   }`}
                   title={nextLab ? `Next: ${nextLab.label}` : "Last Workstation"}
                 >
@@ -1047,7 +1047,7 @@ export function LabExplorer() {
               <button
                 type="button"
                 onClick={() => selectLab(null)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#1A1A1A] transition shadow-2xs cursor-pointer"
                 title="Exit Workstation (Esc)"
               >
                 <X className="h-4 w-4" />
@@ -1062,21 +1062,21 @@ export function LabExplorer() {
           <div className="flex flex-col lg:flex-row items-start gap-6">
             {/* Collapsible In-Situ Workstation Navigation Rail */}
             {isNavRailOpen && (
-              <aside className="w-full lg:w-80 lg:shrink-0 lg:sticky lg:top-24 flex flex-col rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm animate-in fade-in slide-in-from-left-2 duration-150">
+              <aside className="w-full lg:w-80 lg:shrink-0 lg:sticky lg:top-24 flex flex-col rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-4 shadow-sm animate-in fade-in slide-in-from-left-2 duration-150">
                 {/* Top Header of the rail */}
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#1F1F1F]">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[18px] text-[#00A890]">
+                    <span className="material-symbols-outlined text-[18px] text-[#00A890] dark:text-[#00D2B4]">
                       grid_view
                     </span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-800 font-mono">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-white font-mono">
                       Workstations ({navRailFilteredLabs.length})
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsNavRailOpen(false)}
-                    className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 cursor-pointer"
                     title="Collapse sidebar"
                   >
                     <span className="material-symbols-outlined text-sm">chevron_left</span>
@@ -1084,7 +1084,7 @@ export function LabExplorer() {
                 </div>
 
                 {/* In-Drawer Track Switcher (STEM vs AI/ML vs All) */}
-                <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl my-2 text-[10px] font-mono font-bold">
+                <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 dark:bg-[#141414] rounded-xl my-2 text-[10px] font-mono font-bold">
                   <button
                     type="button"
                     onClick={() => {
@@ -1094,7 +1094,7 @@ export function LabExplorer() {
                     className={`py-1 rounded-lg transition text-center cursor-pointer ${
                       navRailTrack === "stem"
                         ? "bg-[#00A890] text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     STEM ({STEM_LAB_REGISTRY.length})
@@ -1107,8 +1107,8 @@ export function LabExplorer() {
                     }}
                     className={`py-1 rounded-lg transition text-center cursor-pointer ${
                       navRailTrack === "aiml"
-                        ? "bg-[#0F172A] text-[#00D2B4] shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-[#0F172A] text-[#00D2B4] shadow-xs dark:bg-[#1E293B]"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     AI/ML ({AIML_LAB_REGISTRY.length})
@@ -1121,8 +1121,8 @@ export function LabExplorer() {
                     }}
                     className={`py-1 rounded-lg transition text-center cursor-pointer ${
                       navRailTrack === "all"
-                        ? "bg-slate-900 text-white shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-slate-900 text-white shadow-xs dark:bg-[#2A2A2A]"
+                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                     }`}
                   >
                     All ({LAB_REGISTRY.length})
@@ -1137,13 +1137,13 @@ export function LabExplorer() {
                     placeholder={`Search ${navRailTrackLabs.length} workstations...`}
                     value={navRailSearch}
                     onChange={(e) => setNavRailSearch(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-800 placeholder-slate-400 focus:bg-white focus:border-[#00D2B4] focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] py-1.5 pl-8 pr-3 text-xs text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:bg-white dark:focus:bg-[#141414] focus:border-[#00D2B4] focus:outline-none"
                   />
                   {navRailSearch && (
                     <button
                       type="button"
                       onClick={() => setNavRailSearch("")}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -1159,8 +1159,8 @@ export function LabExplorer() {
                       onClick={() => setNavRailCategory(c.id)}
                       className={`px-2 py-0.5 rounded-md font-bold transition-all cursor-pointer ${
                         navRailCategory === c.id
-                          ? "bg-[#0F172A] text-white"
-                          : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                          ? "bg-[#0F172A] text-white dark:bg-[#00D2B4] dark:text-slate-950"
+                          : "bg-slate-100 dark:bg-[#161616] text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-[#222222]"
                       }`}
                     >
                       {c.label}
@@ -1179,8 +1179,8 @@ export function LabExplorer() {
                         onClick={() => selectLab(lab.id)}
                         className={`w-full text-left flex items-center justify-between p-2.5 rounded-xl transition-all cursor-pointer group ${
                           isActive
-                            ? "bg-[#0F172A] text-white shadow-xs"
-                            : "hover:bg-slate-100/80 text-slate-700"
+                            ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#141414] dark:border dark:border-[#00D2B4]/60"
+                            : "hover:bg-slate-100/80 dark:hover:bg-[#141414] text-slate-700 dark:text-slate-300"
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -1188,7 +1188,7 @@ export function LabExplorer() {
                             className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg transition-all ${
                               isActive
                                 ? "bg-[#00D2B4] text-[#0F172A]"
-                                : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                                : "bg-teal-50 dark:bg-[#161616] text-[#00A890] dark:text-[#00D2B4] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
                             }`}
                           >
                             {getLabIcon(lab.iconName)}
@@ -1198,7 +1198,7 @@ export function LabExplorer() {
                               className={`text-xs font-bold truncate ${
                                 isActive
                                   ? "text-white"
-                                  : "text-[#0F172A] group-hover:text-[#00A890]"
+                                  : "text-[#0F172A] dark:text-white group-hover:text-[#00A890] dark:group-hover:text-[#00D2B4]"
                               }`}
                             >
                               {lab.label}
@@ -1228,15 +1228,15 @@ export function LabExplorer() {
 
                 {/* Drawer Pagination Controls */}
                 {totalNavRailPages > 1 && (
-                  <div className="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[11px] font-mono">
+                  <div className="pt-3 mt-2 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between gap-1 text-[11px] font-mono">
                     <button
                       type="button"
                       disabled={navRailPage <= 1}
                       onClick={() => setNavRailPage((p) => Math.max(1, p - 1))}
                       className={`inline-flex items-center gap-0.5 px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
                         navRailPage <= 1
-                          ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                          ? "border-slate-100 text-slate-300 dark:border-[#1F1F1F] dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
+                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer"
                       }`}
                     >
                       <ChevronLeft className="h-3 w-3" />
@@ -1251,8 +1251,8 @@ export function LabExplorer() {
                           onClick={() => setNavRailPage(p)}
                           className={`h-6 w-6 rounded-md text-[11px] font-bold transition cursor-pointer flex items-center justify-center ${
                             navRailPage === p
-                              ? "bg-[#0F172A] text-[#00D2B4] shadow-xs"
-                              : "text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                              ? "bg-[#0F172A] text-[#00D2B4] shadow-xs dark:bg-[#1E293B]"
+                              : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1A1A1A] hover:text-slate-800 dark:hover:text-white"
                           }`}
                         >
                           {p}
@@ -1266,8 +1266,8 @@ export function LabExplorer() {
                       onClick={() => setNavRailPage((p) => Math.min(totalNavRailPages, p + 1))}
                       className={`inline-flex items-center gap-0.5 px-2 py-1 rounded-lg border text-[11px] font-bold transition ${
                         navRailPage >= totalNavRailPages
-                          ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
+                          ? "border-slate-100 text-slate-300 dark:border-[#1F1F1F] dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
+                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer"
                       }`}
                     >
                       <span>Next</span>
@@ -1280,7 +1280,7 @@ export function LabExplorer() {
 
             {/* Main Stage (Simulation Canvas) */}
             <main className="flex-1 min-w-0 w-full">
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-2xs overflow-hidden">
+              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-4 sm:p-6 shadow-2xs overflow-hidden">
                 <LabComponent onNavigate={() => {}} onOpenChapter={() => {}} />
               </div>
             </main>
@@ -1292,33 +1292,33 @@ export function LabExplorer() {
 
   // Workstation Hub Catalog View
   return (
-    <div className="w-full bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
+    <div className="w-full bg-[#f7f9fb] dark:bg-[#000000] text-[#0F172A] dark:text-slate-100 selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
       <div className="relative">
         {/* =========================================================================
             1. MONUMENTAL HERO SECTION (EDITORIAL HOMEPAGE & ACADEMY ALIGNED)
            ========================================================================= */}
-        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <section className="relative border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-7xl">
             {/* Massive Bold Headlines (3 Lines) */}
             <div className="space-y-1 sm:space-y-2 max-w-6xl">
-              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
                 Experiment
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
                 <span>Artificial</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   intelligence.
                 </span>
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 dark:text-slate-600 uppercase leading-[0.9]">
                 In Real Time.
               </h1>
             </div>
 
             {/* Asymmetric Subtitle & Action Grid */}
-            <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
+            <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 dark:border-[#1F1F1F] pt-8 sm:pt-10">
               <div className="lg:col-span-7">
-                <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl font-sans">
+                <p className="text-xl sm:text-2xl font-medium text-slate-700 dark:text-slate-300 leading-snug max-w-2xl font-sans">
                   Bridge foundational mathematics, physics, and computing
                   directly to frontier AI models. Manipulate attention
                   heatmaps, low-rank matrices, token sampling probabilities, and
@@ -1330,17 +1330,17 @@ export function LabExplorer() {
               <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-3.5">
                 <a
                   href="#workstations"
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] dark:bg-[#00D2B4] dark:text-slate-950 px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#00baa0] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
                 >
                   <span>Explore {LAB_REGISTRY.length}+ Workstations</span>
-                  <span className="text-[#00D2B4] font-mono text-sm group-hover:translate-x-1 transition-transform">
+                  <span className="text-[#00D2B4] dark:text-slate-950 font-mono text-sm group-hover:translate-x-1 transition-transform">
                     ↓
                   </span>
                 </a>
                 <button
                   type="button"
                   onClick={() => selectLab("stem-ai-graph")}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] transition-all hover:bg-slate-50 shadow-sm active:scale-95 border-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#141414] dark:border dark:border-[#1F1F1F] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white transition-all hover:bg-slate-50 dark:hover:bg-[#1F1F1F] shadow-sm active:scale-95 border-0 cursor-pointer"
                 >
                   <span>STEM ⇄ AI Dependency Graph</span>
                   <span className="text-[#00D2B4] font-mono text-xs">→</span>
@@ -1353,37 +1353,37 @@ export function LabExplorer() {
         {/* =========================================================================
             2. HIGH-TRUST METRICS BAR (CRISP WHITE WITH 4 ACCENT PILLARS)
            ========================================================================= */}
-        <section className="border-b border-slate-200/60 bg-white py-10 px-6 font-mono shadow-2xs">
+        <section className="border-b border-slate-200/60 dark:border-[#1F1F1F] bg-white dark:bg-[#070707] py-10 px-6 font-mono shadow-2xs">
           <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             <div className="border-l-[3px] border-[#00D2B4] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 {LAB_REGISTRY.length}+
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 Visual Workstations
               </div>
             </div>
             <div className="border-l-[3px] border-[#8B5CF6] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 100%
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 In-Browser Client Compute
               </div>
             </div>
             <div className="border-l-[3px] border-[#FBB05B] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 6
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 STEM Disciplines
               </div>
             </div>
             <div className="border-l-[3px] border-[#52C69D] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#047857] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#047857] dark:text-[#00D2B4] font-sans">
                 0.0s
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 Setup & Install Time
               </div>
             </div>
@@ -1408,8 +1408,8 @@ export function LabExplorer() {
                 onClick={() => handleTrackChange("stem")}
                 className={`p-6 rounded-3xl border text-left transition-all cursor-pointer relative overflow-hidden group ${
                   selectedTrack === "stem"
-                    ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xl ring-2 ring-[#00A890]/40"
-                    : "bg-white border-slate-200/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs"
+                    ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xl ring-2 ring-[#00A890]/40 dark:bg-[#091512] dark:border-[#00D2B4]/60 dark:ring-[#00D2B4]/25"
+                    : "bg-white border-slate-200/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs dark:bg-[#0D0D0D] dark:border-[#1F1F1F] dark:text-white dark:hover:border-[#333333] dark:hover:bg-[#121212]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -1418,7 +1418,7 @@ export function LabExplorer() {
                       className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all ${
                         selectedTrack === "stem"
                           ? "bg-[#00A890] text-white shadow-sm"
-                          : "bg-emerald-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-white"
+                          : "bg-emerald-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-white dark:bg-[#00D2B4]/10 dark:text-[#00D2B4] dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950"
                       }`}
                     >
                       <span className="material-symbols-outlined text-[26px]">science</span>
@@ -1430,7 +1430,7 @@ export function LabExplorer() {
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold ${
                             selectedTrack === "stem"
                               ? "bg-emerald-500/20 text-[#00D2B4]"
-                              : "bg-emerald-50 text-[#00A890]"
+                              : "bg-emerald-50 text-[#00A890] dark:bg-[#00D2B4]/15 dark:text-[#00D2B4]"
                           }`}
                         >
                           {STEM_LAB_REGISTRY.length} Labs
@@ -1438,7 +1438,7 @@ export function LabExplorer() {
                       </div>
                       <p
                         className={`text-xs mt-1 leading-relaxed ${
-                          selectedTrack === "stem" ? "text-slate-300" : "text-slate-500"
+                          selectedTrack === "stem" ? "text-slate-300" : "text-slate-500 dark:text-slate-400"
                         }`}
                       >
                         Interactive curriculum experiments for Class 9–12, Matric & FSc across Mathematics, Physics, Chemistry, Biology & Computer Science.
@@ -1457,8 +1457,8 @@ export function LabExplorer() {
                 onClick={() => handleTrackChange("aiml")}
                 className={`p-6 rounded-3xl border text-left transition-all cursor-pointer relative overflow-hidden group ${
                   selectedTrack === "aiml"
-                    ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xl ring-2 ring-[#00D2B4]/40"
-                    : "bg-white border-slate-200/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs"
+                    ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xl ring-2 ring-[#00D2B4]/40 dark:bg-[#091512] dark:border-[#00D2B4]/60 dark:ring-[#00D2B4]/25"
+                    : "bg-white border-slate-200/90 text-slate-800 hover:border-slate-300 hover:bg-slate-50/80 shadow-2xs dark:bg-[#0D0D0D] dark:border-[#1F1F1F] dark:text-white dark:hover:border-[#333333] dark:hover:bg-[#121212]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -1467,7 +1467,7 @@ export function LabExplorer() {
                       className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all ${
                         selectedTrack === "aiml"
                           ? "bg-[#00D2B4] text-[#0F172A] shadow-sm"
-                          : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                          : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] dark:bg-[#00D2B4]/10 dark:text-[#00D2B4] dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950"
                       }`}
                     >
                       <span className="material-symbols-outlined text-[26px]">psychology</span>
@@ -1479,7 +1479,7 @@ export function LabExplorer() {
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono font-bold ${
                             selectedTrack === "aiml"
                               ? "bg-teal-500/20 text-[#00D2B4]"
-                              : "bg-teal-50 text-[#00A890]"
+                              : "bg-teal-50 text-[#00A890] dark:bg-[#00D2B4]/15 dark:text-[#00D2B4]"
                           }`}
                         >
                           {AIML_LAB_REGISTRY.length} Labs
@@ -1487,7 +1487,7 @@ export function LabExplorer() {
                       </div>
                       <p
                         className={`text-xs mt-1 leading-relaxed ${
-                          selectedTrack === "aiml" ? "text-slate-300" : "text-slate-500"
+                          selectedTrack === "aiml" ? "text-slate-300" : "text-slate-500 dark:text-slate-400"
                         }`}
                       >
                         Developer-grade workstations exploring Transformers, Multi-Head Attention, Diffusion, LoRA, Quantization & Loss Landscapes.
@@ -1505,7 +1505,7 @@ export function LabExplorer() {
             <div className="flex items-center justify-between px-1 text-xs font-mono">
               <span className="text-slate-400">
                 Current View:{" "}
-                <span className="font-bold text-[#0F172A]">
+                <span className="font-bold text-[#0F172A] dark:text-white">
                   {selectedTrack === "stem"
                     ? "STEM Students Lab (22 Labs)"
                     : selectedTrack === "aiml"
@@ -1516,7 +1516,7 @@ export function LabExplorer() {
               <button
                 type="button"
                 onClick={() => handleTrackChange(selectedTrack === "all" ? "stem" : "all")}
-                className="text-slate-500 hover:text-[#00A890] font-bold transition cursor-pointer underline underline-offset-4"
+                className="text-slate-500 dark:text-slate-400 hover:text-[#00A890] dark:hover:text-[#00D2B4] font-bold transition cursor-pointer underline underline-offset-4"
               >
                 {selectedTrack === "all" ? "Filter to STEM Students Lab" : "View Complete Catalog (All 37)"}
               </button>
@@ -1524,9 +1524,9 @@ export function LabExplorer() {
           </div>
 
           {/* Controls Bar: Category Tabs + Search + View Mode Switcher */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200/70">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200/70 dark:border-[#1F1F1F]">
             {/* Category Filter Tabs (Track Scoped) */}
-            <div className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-100/80 rounded-2xl border border-slate-200/60">
+            <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-100/80 dark:bg-[#121212] rounded-2xl border border-slate-200/60 dark:border-[#1F1F1F]">
               {currentCategoryTabs.map((cat) => {
                 const isSelected = selectedCategory === cat.id;
                 return (
@@ -1539,8 +1539,8 @@ export function LabExplorer() {
                     }}
                     className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#0F172A] text-white shadow-xs"
-                        : "text-slate-600 hover:text-[#0F172A] hover:bg-white"
+                        ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#1E1E1E] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_12px_rgba(0,210,180,0.15)]"
+                        : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-white dark:hover:bg-[#1A1A1A]"
                     }`}
                   >
                     {cat.label}
@@ -1559,13 +1559,13 @@ export function LabExplorer() {
                   placeholder={`Search ${LAB_REGISTRY.length}+ workstations...`}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200/80 bg-white py-2 pl-10 pr-8 text-xs font-medium text-slate-800 placeholder-slate-400 focus:border-[#00D2B4] focus:outline-none focus:ring-1 focus:ring-[#00D2B4] shadow-2xs"
+                  className="w-full rounded-xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] py-2 pl-10 pr-8 text-xs font-medium text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-[#00D2B4] dark:focus:border-[#00D2B4] focus:outline-none focus:ring-1 focus:ring-[#00D2B4] shadow-2xs"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -1573,14 +1573,14 @@ export function LabExplorer() {
               </div>
 
               {/* View Switcher: Studio Cockpit vs Ledger Matrix */}
-              <div className="flex items-center gap-1 p-1 bg-slate-100/80 rounded-xl border border-slate-200/60 shrink-0">
+              <div className="flex items-center gap-1 p-1 bg-slate-100/80 dark:bg-[#121212] rounded-xl border border-slate-200/60 dark:border-[#1F1F1F] shrink-0">
                 <button
                   type="button"
                   onClick={() => setViewMode("cockpit")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     viewMode === "cockpit"
-                      ? "bg-[#0F172A] text-white shadow-xs"
-                      : "text-slate-600 hover:text-[#0F172A]"
+                      ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#1E1E1E] dark:text-white dark:border dark:border-[#00D2B4]/50"
+                      : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white"
                   }`}
                   title="Studio Cockpit View"
                 >
@@ -1592,8 +1592,8 @@ export function LabExplorer() {
                   onClick={() => setViewMode("matrix")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     viewMode === "matrix"
-                      ? "bg-[#0F172A] text-white shadow-xs"
-                      : "text-slate-600 hover:text-[#0F172A]"
+                      ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#1E1E1E] dark:text-white dark:border dark:border-[#00D2B4]/50"
+                      : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white"
                   }`}
                   title="Engineering Ledger Table"
                 >
@@ -1630,8 +1630,8 @@ export function LabExplorer() {
                       onMouseEnter={() => setInspectedLabId(lab.id)}
                       className={`group flex items-center justify-between p-4 rounded-2xl border transition-all duration-150 cursor-pointer ${
                         isInspected
-                          ? "bg-[#0F172A] border-[#0F172A] text-white shadow-md"
-                          : "bg-white border-slate-200/80 text-[#0F172A] hover:border-slate-300 hover:bg-slate-50/80"
+                          ? "bg-[#0F172A] border-[#0F172A] text-white shadow-md dark:bg-[#091512] dark:border-[#00D2B4]/60 dark:shadow-[0_0_20px_rgba(0,210,180,0.15)]"
+                          : "bg-white border-slate-200/80 text-[#0F172A] hover:border-slate-300 hover:bg-slate-50/80 dark:bg-[#0A0A0A] dark:border-[#1F1F1F] dark:text-white dark:hover:border-[#333333] dark:hover:bg-[#121212]"
                       }`}
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
@@ -1640,7 +1640,7 @@ export function LabExplorer() {
                           className={`font-mono text-xs font-bold px-2 py-1 rounded-md shrink-0 ${
                             isInspected
                               ? "bg-white/10 text-[#00D2B4]"
-                              : "bg-slate-100 text-slate-500"
+                              : "bg-slate-100 text-slate-500 dark:bg-[#161616] dark:text-slate-400"
                           }`}
                         >
                           #{num}
@@ -1651,7 +1651,7 @@ export function LabExplorer() {
                           className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all ${
                             isInspected
                               ? "bg-[#00D2B4] text-[#0F172A]"
-                              : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                              : "bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] dark:bg-[#00D2B4]/10 dark:text-[#00D2B4] dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950"
                           }`}
                         >
                           {getLabIcon(lab.iconName)}
@@ -1664,7 +1664,7 @@ export function LabExplorer() {
                               className={`text-sm font-bold truncate transition-colors ${
                                 isInspected
                                   ? "text-white"
-                                  : "text-[#0F172A] group-hover:text-[#00D2B4]"
+                                  : "text-[#0F172A] dark:text-white group-hover:text-[#00D2B4] dark:group-hover:text-[#00D2B4]"
                               }`}
                             >
                               {lab.label}
@@ -1672,7 +1672,7 @@ export function LabExplorer() {
                           </div>
                           <p
                             className={`text-xs truncate mt-0.5 ${
-                              isInspected ? "text-slate-300" : "text-slate-500"
+                              isInspected ? "text-slate-300" : "text-slate-500 dark:text-slate-400"
                             }`}
                           >
                             {lab.schoolTopic}
@@ -1686,7 +1686,7 @@ export function LabExplorer() {
                           className={`hidden sm:inline-block rounded-md px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider ${
                             isInspected
                               ? "bg-white/10 text-slate-200"
-                              : "bg-slate-100 text-[#0F172A]"
+                              : "bg-slate-100 text-[#0F172A] dark:bg-[#161616] dark:text-slate-300"
                           }`}
                         >
                           {lab.badge}
@@ -1701,7 +1701,7 @@ export function LabExplorer() {
                           className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                             isInspected
                               ? "bg-[#00D2B4] text-[#0F172A] hover:bg-[#00baa0]"
-                              : "bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white"
+                              : "bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-white dark:bg-[#181818] dark:text-white dark:border dark:border-[#262626] dark:group-hover:bg-[#00D2B4] dark:group-hover:text-slate-950"
                           }`}
                         >
                           <span>Launch</span>
@@ -1719,17 +1719,17 @@ export function LabExplorer() {
               {/* Right Column: Sticky Live Inspection Deck (5 cols) */}
               <div className="lg:col-span-5 lg:sticky lg:top-24 h-fit">
                 {inspectedLab ? (
-                  <div className="rounded-3xl border border-slate-200/90 bg-white p-7 shadow-lg space-y-6 animate-in fade-in duration-150">
+                  <div className="rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-7 shadow-lg dark:shadow-[0_12px_45px_rgba(0,0,0,0.85)] space-y-6 animate-in fade-in duration-150">
                     {/* Header with Icon, Category & Badge */}
                     <div className="flex items-start justify-between gap-4">
-                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F172A] text-[#00D2B4] shadow-xs">
+                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F172A] dark:bg-[#141414] dark:border dark:border-[#222222] text-[#00D2B4] shadow-xs">
                         {getLabIcon(inspectedLab.iconName)}
                       </div>
                       <div className="flex flex-col items-end gap-1">
-                        <span className="rounded-md bg-teal-50 px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
+                        <span className="rounded-md bg-teal-50 dark:bg-[#00D2B4]/10 px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
                           {inspectedLab.categoryLabel}
                         </span>
-                        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-mono font-medium text-slate-600">
+                        <span className="rounded-md bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[10px] font-mono font-medium text-slate-600 dark:text-slate-400">
                           {inspectedLab.badge}
                         </span>
                       </div>
@@ -1737,50 +1737,50 @@ export function LabExplorer() {
 
                     {/* Title */}
                     <div className="space-y-1">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
                         Workstation Inspection Deck
                       </span>
-                      <h3 className="text-xl font-black tracking-tight text-[#0F172A]">
+                      <h3 className="text-xl font-black tracking-tight text-[#0F172A] dark:text-white">
                         {inspectedLab.label}
                       </h3>
                     </div>
 
                     {/* Deep Dual-Bridge Breakdown */}
-                    <div className="space-y-3.5 rounded-2xl bg-slate-50/80 p-5 border border-slate-200/60">
+                    <div className="space-y-3.5 rounded-2xl bg-slate-50/80 dark:bg-[#121212] p-5 border border-slate-200/60 dark:border-[#1F1F1F]">
                       <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 font-mono">
-                          <span className="material-symbols-outlined text-[16px] text-[#0F172A]">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
+                          <span className="material-symbols-outlined text-[16px] text-[#0F172A] dark:text-white">
                             school
                           </span>
                           <span>Foundational STEM Anchor</span>
                         </div>
-                        <p className="text-xs font-semibold text-[#0F172A] leading-relaxed">
+                        <p className="text-xs font-semibold text-[#0F172A] dark:text-slate-200 leading-relaxed">
                           {inspectedLab.schoolTopic}
                         </p>
                       </div>
 
-                      <div className="h-px bg-slate-200/70" />
+                      <div className="h-px bg-slate-200/70 dark:bg-[#1F1F1F]" />
 
                       <div className="space-y-1">
-                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#00A890] font-mono">
+                        <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4] font-mono">
                           <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">
                             bolt
                           </span>
                           <span>Frontier AI Model Application</span>
                         </div>
-                        <p className="text-xs font-semibold text-[#0F172A] leading-relaxed">
+                        <p className="text-xs font-semibold text-[#0F172A] dark:text-slate-200 leading-relaxed">
                           {inspectedLab.aiBridgeTopic}
                         </p>
                       </div>
                     </div>
 
                     {/* Workstation Tech Specs Pill List */}
-                    <div className="grid grid-cols-2 gap-2 text-[11px] font-mono font-semibold text-slate-600">
-                      <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-100/60">
+                    <div className="grid grid-cols-2 gap-2 text-[11px] font-mono font-semibold text-slate-600 dark:text-slate-400">
+                      <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-100/60 dark:bg-[#141414] dark:border dark:border-[#1F1F1F]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
                         <span>Client WebGL/Canvas</span>
                       </div>
-                      <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-100/60">
+                      <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-100/60 dark:bg-[#141414] dark:border dark:border-[#1F1F1F]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
                         <span>0.0s Zero Backend</span>
                       </div>
@@ -1790,10 +1790,10 @@ export function LabExplorer() {
                     <button
                       type="button"
                       onClick={() => selectLab(inspectedLab.id)}
-                      className="w-full inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0F172A] py-4 px-6 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-xl hover:shadow-slate-900/20 active:scale-[0.99] group cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-2.5 rounded-2xl bg-[#0F172A] py-4 px-6 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-xl hover:shadow-slate-900/20 active:scale-[0.99] group cursor-pointer dark:bg-[#00D2B4] dark:hover:bg-[#00baa0] dark:text-slate-950 font-bold"
                     >
                       <span>Launch Interactive Simulation</span>
-                      <span className="text-[#00D2B4] font-mono text-base group-hover:translate-x-1 transition-transform">
+                      <span className="text-[#00D2B4] dark:text-slate-950 font-mono text-base group-hover:translate-x-1 transition-transform">
                         →
                       </span>
                     </button>
@@ -1808,10 +1808,10 @@ export function LabExplorer() {
              ========================================================================= */}
           {viewMode === "matrix" && (
             <div className="space-y-4">
-              <div className="overflow-x-auto rounded-3xl border border-slate-200/80 bg-white shadow-2xs">
+              <div className="overflow-x-auto rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50/80 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                    <tr className="border-b border-slate-200 dark:border-[#1F1F1F] bg-slate-50/80 dark:bg-[#121212] text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       <th className="py-3.5 px-4 w-12 text-center">#</th>
                       <th className="py-3.5 px-4 min-w-[200px]">Workstation</th>
                       <th className="py-3.5 px-4 min-w-[220px]">Foundational STEM Anchor</th>
@@ -1820,7 +1820,7 @@ export function LabExplorer() {
                       <th className="py-3.5 px-4 w-28 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 dark:divide-[#1F1F1F]">
                     {paginatedCatalogLabs.map((lab, idx) => {
                       const globalIndex = (catalogPage - 1) * CATALOG_PAGE_SIZE + idx + 1;
                       const num = String(globalIndex).padStart(2, "0");
@@ -1828,39 +1828,39 @@ export function LabExplorer() {
                         <tr
                           key={lab.id}
                           onClick={() => selectLab(lab.id)}
-                          className="hover:bg-teal-50/30 transition-colors cursor-pointer group"
+                          className="hover:bg-teal-50/30 dark:hover:bg-[#141414] transition-colors cursor-pointer group"
                         >
-                          <td className="py-3.5 px-4 text-center font-mono font-bold text-slate-400 group-hover:text-[#00A890]">
+                          <td className="py-3.5 px-4 text-center font-mono font-bold text-slate-400 group-hover:text-[#00A890] dark:group-hover:text-[#00D2B4]">
                             #{num}
                           </td>
                           <td className="py-3.5 px-4">
                             <div className="flex items-center gap-2.5">
-                              <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#00A890] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] transition-all">
+                              <div className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-50 dark:bg-[#161616] text-[#00A890] dark:text-[#00D2B4] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] transition-all">
                                 {getLabIcon(lab.iconName)}
                               </div>
                               <div>
-                                <div className="font-bold text-slate-900 group-hover:text-[#00D2B4] transition-colors">
+                                <div className="font-bold text-slate-900 dark:text-white group-hover:text-[#00D2B4] transition-colors">
                                   {lab.label}
                                 </div>
-                                <div className="text-[10px] text-slate-500 font-mono">
+                                <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                                   {lab.badge}
                                 </div>
                               </div>
                             </div>
                           </td>
-                          <td className="py-3.5 px-4 text-slate-600 font-medium">
+                          <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-medium">
                             {lab.schoolTopic}
                           </td>
-                          <td className="py-3.5 px-4 text-slate-800 font-semibold">
+                          <td className="py-3.5 px-4 text-slate-800 dark:text-slate-100 font-semibold">
                             {lab.aiBridgeTopic}
                           </td>
                           <td className="py-3.5 px-4 text-center">
-                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700">
+                            <span className="rounded-md bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                               {lab.categoryLabel}
                             </span>
                           </td>
                           <td className="py-3.5 px-4 text-right">
-                            <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-2.5 py-1 font-bold text-[11px] text-white group-hover:bg-[#00D2B4] group-hover:text-[#0F172A] transition-all">
+                            <span className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] dark:bg-[#00D2B4] px-2.5 py-1 font-bold text-[11px] text-white dark:text-slate-950 group-hover:bg-[#00D2B4] group-hover:text-[#0F172A] transition-all">
                               <span>Launch</span>
                               <span className="font-mono">→</span>
                             </span>
@@ -1878,8 +1878,8 @@ export function LabExplorer() {
           )}
 
           {filteredLabs.length === 0 && (
-            <div className="rounded-3xl border border-dashed border-slate-300 p-12 text-center bg-white">
-              <p className="text-sm font-semibold text-slate-700">
+            <div className="rounded-3xl border border-dashed border-slate-300 dark:border-[#2A2A2A] p-12 text-center bg-white dark:bg-[#0A0A0A]">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
                 No interactive workstations match your search "{searchQuery}".
               </p>
               <button
@@ -1888,7 +1888,7 @@ export function LabExplorer() {
                   setSearchQuery("");
                   setSelectedCategory("all");
                 }}
-                className="mt-3 text-xs font-bold text-[#00A890] hover:underline cursor-pointer"
+                className="mt-3 text-xs font-bold text-[#00A890] dark:text-[#00D2B4] hover:underline cursor-pointer"
               >
                 Clear all filters
               </button>

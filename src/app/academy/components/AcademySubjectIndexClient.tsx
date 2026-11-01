@@ -329,8 +329,8 @@ export default function AcademySubjectIndexClient({
                 scroll={false}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
                   activeView === "theory" || activeView === "exercise" || activeView === "examples"
-                    ? "bg-[#0F172A] dark:bg-white text-white dark:text-black shadow-xs font-bold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414] dark:border dark:border-transparent"
                 }`}
               >
                 <span
@@ -350,8 +350,8 @@ export default function AcademySubjectIndexClient({
                 scroll={false}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
                   activeView === "lectures"
-                    ? "bg-[#0F172A] dark:bg-white text-white dark:text-black shadow-xs font-bold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414] dark:border dark:border-transparent"
                 }`}
               >
                 <span
@@ -369,8 +369,8 @@ export default function AcademySubjectIndexClient({
                 scroll={false}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
                   showSyllabus
-                    ? "bg-[#0F172A] dark:bg-white text-white dark:text-black shadow-xs font-bold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414] dark:border dark:border-transparent"
                 }`}
               >
                 <span
@@ -388,8 +388,8 @@ export default function AcademySubjectIndexClient({
                 scroll={false}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
                   showExtras
-                    ? "bg-[#0F172A] dark:bg-white text-white dark:text-black shadow-xs font-bold"
-                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414] dark:border dark:border-transparent"
                 }`}
               >
                 <span
@@ -414,8 +414,8 @@ export default function AcademySubjectIndexClient({
                       scroll={false}
                       className={`shrink-0 rounded-lg px-4 py-2 font-mono text-xs sm:text-sm transition-all ${
                         isActive
-                          ? "bg-[#0F172A] dark:bg-white font-bold text-white dark:text-black shadow-xs"
-                          : "text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-[#202020] hover:text-[#0F172A] dark:hover:text-white"
+                          ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] font-bold shadow-xs"
+                          : "text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-[#202020] hover:text-[#0F172A] dark:hover:text-white dark:border dark:border-transparent"
                       }`}
                     >
                       {tab.label} ({tab.count})

@@ -306,36 +306,36 @@ export function ExamPrepPortal() {
   const activeMockMcq = filteredMcqs[mockCurrentIndex];
 
   return (
-    <div className="w-full bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
+    <div className="w-full bg-[#f7f9fb] dark:bg-[#000000] text-[#0F172A] dark:text-slate-100 selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
       <div className="relative">
         {/* =========================================================================
             1. REFINED EDITORIAL HERO (CLEAN & PROPORTIONATE)
            ========================================================================= */}
-        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-10 pb-12 sm:pt-16 sm:pb-16">
+        <section className="relative border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] px-6 pt-10 pb-12 sm:pt-16 sm:pb-16">
           <div className="mx-auto max-w-7xl">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500 mb-5">
               <Link
                 href="/academy"
-                className="hover:text-[#0F172A] transition-colors flex items-center gap-1.5"
+                className="hover:text-[#0F172A] dark:hover:text-white transition-colors flex items-center gap-1.5"
               >
                 <ArrowLeft className="h-3.5 w-3.5 text-[#00D2B4]" />
                 <span>STEM Academy</span>
               </Link>
-              <span className="text-slate-300">/</span>
-              <span className="font-bold text-[#0F172A]">Board Exam Prep & Quizzes</span>
+              <span className="text-slate-300 dark:text-slate-700">/</span>
+              <span className="font-bold text-[#0F172A] dark:text-white">Board Exam Prep & Quizzes</span>
             </div>
 
             {/* Headlines */}
             <div className="space-y-1 max-w-5xl">
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.95]">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.95]">
                 Conquer The{" "}
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   board
                 </span>{" "}
                 exams.
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 font-sans font-medium pt-2 max-w-2xl leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-sans font-medium pt-2 max-w-2xl leading-relaxed">
                 Official SLO-aligned mock quizzes, chapter-wise drills, verified pairing schemes,
                 and past-paper guess questions for FBISE, Punjab, Sindh & KPK STEM students.
               </p>
@@ -348,12 +348,12 @@ export function ExamPrepPortal() {
            ========================================================================= */}
         <div id="exam-deck" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-6">
           {/* SINGLE MASTER CARD FOR BOARD, GRADE & SUBJECT */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-2xs space-y-3.5">
+          <div className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-4 sm:p-5 shadow-2xs space-y-3.5">
             {/* Row 1: Board & Grade Selection */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
               {/* Board Pills */}
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mr-1.5">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1.5">
                   Board:
                 </span>
                 {BOARD_OPTIONS.map((b) => (
@@ -363,8 +363,8 @@ export function ExamPrepPortal() {
                     onClick={() => setSelectedBoard(b.id)}
                     className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
                       selectedBoard === b.id
-                        ? "bg-[#0F172A] border-[#0F172A] text-[#00D2B4] shadow-xs"
-                        : "bg-slate-50/80 border-slate-200 text-slate-700 hover:bg-slate-100"
+                        ? "bg-[#0F172A] border-[#0F172A] text-[#00D2B4] dark:bg-[#0D0D0D] dark:border-[#00D2B4]/60 dark:text-[#00D2B4] shadow-xs"
+                        : "bg-slate-50/80 border-slate-200 text-slate-700 hover:bg-slate-100 dark:bg-[#121212] dark:border-[#1F1F1F] dark:text-slate-300 dark:hover:bg-[#1A1A1A] dark:hover:text-white"
                     }`}
                   >
                     {b.name}
@@ -374,7 +374,7 @@ export function ExamPrepPortal() {
                 <button
                   type="button"
                   onClick={() => setShowBoardRules(!showBoardRules)}
-                  className="ml-auto lg:ml-2 text-[11px] font-mono text-[#00A890] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="ml-auto lg:ml-2 text-[11px] font-mono text-[#00A890] dark:text-[#00D2B4] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Info className="h-3.5 w-3.5" />
                   <span>{showBoardRules ? "Hide Rules" : "Blueprint ▾"}</span>
@@ -382,8 +382,8 @@ export function ExamPrepPortal() {
               </div>
 
               {/* Grade / Academic Year Pills */}
-              <div className="flex flex-wrap items-center gap-1.5 border-t lg:border-t-0 pt-2.5 lg:pt-0 border-slate-100">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mr-1.5">
+              <div className="flex flex-wrap items-center gap-1.5 border-t lg:border-t-0 pt-2.5 lg:pt-0 border-slate-100 dark:border-[#1F1F1F]">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1.5">
                   Class:
                 </span>
                 {[
@@ -398,12 +398,12 @@ export function ExamPrepPortal() {
                     onClick={() => setSelectedClass(g.id as ClassLevel)}
                     className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                       selectedClass === g.id
-                        ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xs"
-                        : "bg-slate-50/80 border-slate-200 text-slate-700 hover:bg-slate-100"
+                        ? "bg-[#0F172A] border-[#0F172A] text-white dark:bg-[#0D0D0D] dark:border-[#00D2B4]/60 dark:text-white shadow-xs"
+                        : "bg-slate-50/80 border-slate-200 text-slate-700 hover:bg-slate-100 dark:bg-[#121212] dark:border-[#1F1F1F] dark:text-slate-300 dark:hover:bg-[#1A1A1A] dark:hover:text-white"
                     }`}
                   >
                     <span>{g.label}</span>
-                    <span className={`text-[10px] font-mono ${selectedClass === g.id ? "text-[#00D2B4]" : "text-slate-400"}`}>
+                    <span className={`text-[10px] font-mono ${selectedClass === g.id ? "text-[#00D2B4]" : "text-slate-400 dark:text-slate-500"}`}>
                       {g.tier}
                     </span>
                   </button>
@@ -412,8 +412,8 @@ export function ExamPrepPortal() {
             </div>
 
             {/* Row 2: Subject Tabs */}
-            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mr-1.5">
+            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 dark:border-[#1F1F1F]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1.5">
                 Subject:
               </span>
               {SUBJECT_OPTIONS.map((s) => (
@@ -423,8 +423,8 @@ export function ExamPrepPortal() {
                   onClick={() => setSelectedSubject(s.id)}
                   className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                     selectedSubject === s.id
-                      ? "bg-[#0F172A] border-[#0F172A] text-[#00D2B4] shadow-xs"
-                      : "bg-white border-slate-200 text-slate-800 hover:bg-slate-50"
+                      ? "bg-[#0F172A] border-[#0F172A] text-[#00D2B4] dark:bg-[#0D0D0D] dark:border-[#00D2B4]/60 dark:text-[#00D2B4] shadow-xs"
+                      : "bg-white border-slate-200 text-slate-800 hover:bg-slate-50 dark:bg-[#121212] dark:border-[#1F1F1F] dark:text-slate-300 dark:hover:bg-[#1A1A1A] dark:hover:text-white"
                   }`}
                 >
                   <span className="material-symbols-outlined text-[15px]">{s.icon}</span>
@@ -435,15 +435,15 @@ export function ExamPrepPortal() {
 
             {/* Collapsible Blueprint Drawer (Off by default to save 300px) */}
             {showBoardRules && (
-              <div className="pt-3 border-t border-slate-100 text-xs text-slate-600 bg-slate-50/70 p-3.5 rounded-xl space-y-1.5">
-                <div className="flex flex-wrap items-center justify-between font-bold text-slate-800 gap-2">
+              <div className="pt-3 border-t border-slate-100 dark:border-[#1F1F1F] text-xs text-slate-600 dark:text-slate-300 bg-slate-50/70 dark:bg-[#121212] p-3.5 rounded-xl space-y-1.5">
+                <div className="flex flex-wrap items-center justify-between font-bold text-slate-800 dark:text-white gap-2">
                   <span>{boardProfile.name}</span>
-                  <span className="font-mono text-[#00A890]">
+                  <span className="font-mono text-[#00A890] dark:text-[#00D2B4]">
                     MCQs: {boardProfile.paperPattern.mcqPercent}% • Short: {boardProfile.paperPattern.shortPercent}% • Long: {boardProfile.paperPattern.longPercent}%
                   </span>
                 </div>
-                <p className="text-[11px] leading-relaxed text-slate-600">{boardProfile.description}</p>
-                <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-500">
+                <p className="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">{boardProfile.description}</p>
+                <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                   {boardProfile.paperPattern.specialRules.map((r, i) => (
                     <li key={i}>{r}</li>
                   ))}
@@ -453,7 +453,7 @@ export function ExamPrepPortal() {
           </div>
 
           {/* PRIMARY SECTION TABS */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/80 pb-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/80 dark:border-[#1F1F1F] pb-3">
             {[
               {
                 id: "mcq",
@@ -489,8 +489,8 @@ export function ExamPrepPortal() {
                   onClick={() => setActiveTab(tab.id as ExamPrepTab)}
                   className={`flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
                     isTabActive
-                      ? "bg-[#0F172A] text-[#00D2B4] shadow-xs"
-                      : "bg-white text-slate-700 hover:bg-slate-100/80 border border-slate-200/80"
+                      ? "bg-[#0F172A] text-[#00D2B4] dark:bg-[#121212] dark:border dark:border-[#00D2B4]/60 dark:text-[#00D2B4] shadow-xs"
+                      : "bg-white dark:bg-[#0A0A0A] text-slate-700 dark:text-slate-400 hover:bg-slate-100/80 dark:hover:bg-[#141414] dark:hover:text-slate-200 border border-slate-200/80 dark:border-[#1F1F1F]"
                   }`}
                 >
                   {tab.icon}
@@ -506,11 +506,11 @@ export function ExamPrepPortal() {
           {activeTab === "mcq" && (
             <div className="space-y-4">
               {/* UNIFIED QUIZ CONTROL RIBBON (ALL-IN-ONE BAR) */}
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 sm:p-4 shadow-2xs space-y-3">
+              <div className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-3.5 sm:p-4 shadow-2xs space-y-3">
                 {/* Upper Level: Scope Segment + Mode Switcher + Score Counter */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                   {/* Scope Segment */}
-                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/70 w-fit">
+                  <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#121212] border border-slate-200/70 dark:border-[#1F1F1F] w-fit">
                     {[
                       { id: "full", label: "Full Book" },
                       { id: "half1", label: "1st Half" },
@@ -527,8 +527,8 @@ export function ExamPrepPortal() {
                         }}
                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                           quizScope === s.id
-                            ? "bg-[#0F172A] text-white shadow-xs"
-                            : "text-slate-600 hover:text-slate-900"
+                            ? "bg-[#0F172A] text-white dark:bg-[#1E293B] dark:text-[#00D2B4] shadow-xs"
+                            : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
                         {s.label}
@@ -539,7 +539,7 @@ export function ExamPrepPortal() {
                   {/* Mode & Session Score */}
                   <div className="flex items-center gap-3">
                     {/* Mode Toggle */}
-                    <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200/70">
+                    <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#121212] border border-slate-200/70 dark:border-[#1F1F1F]">
                       <button
                         type="button"
                         onClick={() => {
@@ -549,8 +549,8 @@ export function ExamPrepPortal() {
                         }}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                           quizMode === "drill"
-                            ? "bg-white text-[#0F172A] shadow-xs"
-                            : "text-slate-600 hover:text-slate-900"
+                            ? "bg-white text-[#0F172A] dark:bg-[#1E293B] dark:text-white shadow-xs"
+                            : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
                         <Zap className="h-3.5 w-3.5 text-[#00D2B4]" />
@@ -564,8 +564,8 @@ export function ExamPrepPortal() {
                         }}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                           quizMode === "mock"
-                            ? "bg-[#0F172A] text-[#00D2B4] shadow-xs"
-                            : "text-slate-600 hover:text-slate-900"
+                            ? "bg-[#0F172A] text-[#00D2B4] dark:bg-[#1E293B] dark:text-[#00D2B4] shadow-xs"
+                            : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
                         <Timer className="h-3.5 w-3.5" />
@@ -576,7 +576,7 @@ export function ExamPrepPortal() {
                     {/* Inline Score Tag (in Drill Mode) */}
                     {quizMode === "drill" && (
                       <div className="flex items-center gap-1.5 text-xs font-mono">
-                        <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-[#00A890] font-bold border border-emerald-100">
+                        <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-[#00A890] dark:text-emerald-400 font-bold border border-emerald-100 dark:border-emerald-800/40">
                           {drillScore.correct} / {drillScore.attempted} Correct
                         </span>
                         <button
@@ -586,7 +586,7 @@ export function ExamPrepPortal() {
                             setDrillAnswers({});
                             setDrillRevealed({});
                           }}
-                          className="h-7 w-7 rounded-lg border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 cursor-pointer"
+                          className="h-7 w-7 rounded-lg border border-slate-200 dark:border-[#1F1F1F] flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#141414] cursor-pointer"
                         >
                           <RotateCcw className="h-3 w-3" />
                         </button>
@@ -596,16 +596,16 @@ export function ExamPrepPortal() {
                 </div>
 
                 {/* Lower Level: Chapter Dropdown & Inline Controls */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-slate-100 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-slate-100 dark:border-[#1F1F1F] text-xs">
                   {/* Left: Chapter Dropdown or Scope Info */}
                   <div className="flex items-center gap-2 flex-1 min-w-[240px]">
                     {quizScope === "chapter" ? (
                       <div className="flex items-center gap-2 w-full max-w-md">
-                        <span className="text-slate-400 font-mono text-[11px] shrink-0">Chapter:</span>
+                        <span className="text-slate-400 dark:text-slate-500 font-mono text-[11px] shrink-0">Chapter:</span>
                         <select
                           value={selectedChapter}
                           onChange={(e) => setSelectedChapter(e.target.value)}
-                          className="flex-1 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-[#00D2B4]"
+                          className="flex-1 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50/80 dark:bg-[#121212] px-3 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 outline-none focus:border-[#00D2B4]"
                         >
                           <option value="all">All Chapters ({baseSubjectMcqs.length} Qs)</option>
                           {availableChapters.map((ch) => (
@@ -616,8 +616,8 @@ export function ExamPrepPortal() {
                         </select>
                       </div>
                     ) : (
-                      <span className="text-slate-500 text-xs font-medium">
-                        Loaded <strong className="text-[#0F172A]">{filteredMcqs.length}</strong> questions in {quizScope === "full" ? "Full Book" : quizScope === "half1" ? "1st Half Book" : "2nd Half Book"}
+                      <span className="text-slate-500 dark:text-slate-400 text-xs font-medium">
+                        Loaded <strong className="text-[#0F172A] dark:text-white">{filteredMcqs.length}</strong> questions in {quizScope === "full" ? "Full Book" : quizScope === "half1" ? "1st Half Book" : "2nd Half Book"}
                       </span>
                     )}
                   </div>
@@ -627,7 +627,7 @@ export function ExamPrepPortal() {
                     <select
                       value={questionCountLimit}
                       onChange={(e) => setQuestionCountLimit(e.target.value as QuestionCountLimit)}
-                      className="rounded-lg border border-slate-200 bg-slate-50/80 px-2 py-1 text-[11px] font-semibold text-slate-700 outline-none focus:border-[#00D2B4]"
+                      className="rounded-lg border border-slate-200 dark:border-[#1F1F1F] bg-slate-50/80 dark:bg-[#121212] px-2 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-300 outline-none focus:border-[#00D2B4]"
                     >
                       <option value="all">All Questions</option>
                       <option value="5">5 Qs</option>
@@ -638,7 +638,7 @@ export function ExamPrepPortal() {
                     <select
                       value={cognitiveFilter}
                       onChange={(e) => setCognitiveFilter(e.target.value as CognitiveFilter)}
-                      className="rounded-lg border border-slate-200 bg-slate-50/80 px-2 py-1 text-[11px] font-semibold text-slate-700 outline-none focus:border-[#00D2B4]"
+                      className="rounded-lg border border-slate-200 dark:border-[#1F1F1F] bg-slate-50/80 dark:bg-[#121212] px-2 py-1 text-[11px] font-semibold text-slate-700 dark:text-slate-300 outline-none focus:border-[#00D2B4]"
                     >
                       <option value="all">All SLO Types</option>
                       <option value="Knowledge">Knowledge</option>
@@ -652,8 +652,8 @@ export function ExamPrepPortal() {
                       onClick={() => setIsShuffled(!isShuffled)}
                       className={`h-7 px-2.5 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition cursor-pointer ${
                         isShuffled
-                          ? "bg-emerald-50 border-emerald-300 text-emerald-800"
-                          : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
+                          ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-300"
+                          : "bg-slate-50 dark:bg-[#121212] border-slate-200 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1A1A1A]"
                       }`}
                     >
                       <Shuffle className="h-3 w-3" />
@@ -663,7 +663,7 @@ export function ExamPrepPortal() {
                     <button
                       type="button"
                       onClick={() => setShowPrintModal(true)}
-                      className="h-7 px-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer"
+                      className="h-7 px-2.5 rounded-lg border border-slate-200 dark:border-[#1F1F1F] bg-slate-50 dark:bg-[#121212] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1A1A1A] text-[11px] font-bold flex items-center gap-1 transition cursor-pointer"
                     >
                       <Printer className="h-3 w-3" />
                       <span className="hidden sm:inline">Print OMR</span>
@@ -681,22 +681,22 @@ export function ExamPrepPortal() {
                     return (
                       <div
                         key={mcq.id}
-                        className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-2xs space-y-3.5 transition hover:border-slate-300"
+                        className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-5 sm:p-6 shadow-2xs space-y-3.5 transition hover:border-slate-300 dark:hover:border-[#333333]"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#0F172A] text-xs font-mono font-bold text-[#00D2B4]">
+                            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#0F172A] dark:bg-[#141414] dark:border dark:border-[#222222] text-xs font-mono font-bold text-[#00D2B4]">
                               {idx + 1}
                             </span>
-                            <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-mono text-[#00A890] font-semibold">
+                            <span className="rounded-md bg-emerald-50 dark:bg-[#00D2B4]/10 px-2 py-0.5 text-[11px] font-mono text-[#00A890] dark:text-[#00D2B4] font-semibold">
                               {mcq.chapter}
                             </span>
                             {mcq.cognitiveLevel && (
-                              <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-slate-600 font-semibold">
+                              <span className="rounded-md bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[10px] font-mono text-slate-600 dark:text-slate-400 font-semibold">
                                 {mcq.cognitiveLevel}
                               </span>
                             )}
-                            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-mono text-slate-500">
+                            <span className="rounded-md bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[10px] font-mono text-slate-500 dark:text-slate-400">
                               {mcq.boardSource}
                             </span>
                           </div>
@@ -705,8 +705,8 @@ export function ExamPrepPortal() {
                             <span
                               className={`text-xs font-mono font-bold px-2 py-0.5 rounded-md ${
                                 selectedOpt === mcq.correctAnswer
-                                  ? "bg-emerald-50 text-emerald-700"
-                                  : "bg-rose-50 text-rose-700"
+                                  ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400"
+                                  : "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400"
                               }`}
                             >
                               {selectedOpt === mcq.correctAnswer ? "✓ Correct" : "✗ Incorrect"}
@@ -715,7 +715,7 @@ export function ExamPrepPortal() {
                         </div>
 
                         <div
-                          className="text-sm sm:text-base font-semibold text-[#0F172A] leading-relaxed pt-1"
+                          className="text-sm sm:text-base font-semibold text-[#0F172A] dark:text-white leading-relaxed pt-1"
                           dangerouslySetInnerHTML={{ __html: parseMathMarkdown(mcq.question) }}
                         />
 
@@ -724,16 +724,16 @@ export function ExamPrepPortal() {
                           {mcq.options.map((opt, optIdx) => {
                             const isSelected = selectedOpt === optIdx;
                             const isCorrect = mcq.correctAnswer === optIdx;
-                            let btnStyle = "border-slate-200/80 bg-slate-50/70 hover:bg-slate-100 text-slate-800";
+                            let btnStyle = "border-slate-200/80 dark:border-[#1F1F1F] bg-slate-50/70 dark:bg-[#121212] hover:bg-slate-100 dark:hover:bg-[#1A1A1A] dark:hover:border-[#333333] text-slate-800 dark:text-slate-200";
 
                             if (isRevealed) {
                               if (isCorrect) {
-                                btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold ring-1 ring-emerald-400";
+                                btnStyle = "border-emerald-500 dark:border-emerald-500/80 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300 font-semibold ring-1 ring-emerald-400 dark:ring-emerald-500/40";
                               } else if (isSelected) {
-                                btnStyle = "border-rose-400 bg-rose-50 text-rose-900 ring-1 ring-rose-300";
+                                btnStyle = "border-rose-400 dark:border-rose-500/80 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-300 ring-1 ring-rose-300 dark:ring-rose-500/40";
                               }
                             } else if (isSelected) {
-                              btnStyle = "border-[#0F172A] bg-slate-100 text-[#0F172A] font-bold";
+                              btnStyle = "border-[#0F172A] dark:border-[#00D2B4] bg-slate-100 dark:bg-[#00D2B4]/10 text-[#0F172A] dark:text-[#00D2B4] font-bold";
                             }
 
                             const optionLetters = ["A", "B", "C", "D"];
@@ -746,7 +746,11 @@ export function ExamPrepPortal() {
                                 className={`flex items-center justify-between rounded-xl border p-3 text-xs sm:text-sm text-left transition cursor-pointer ${btnStyle}`}
                               >
                                 <div className="flex items-center gap-2.5 min-w-0">
-                                  <span className="h-5 w-5 rounded-md bg-white/80 border border-slate-200 text-slate-600 flex items-center justify-center font-mono text-[11px] font-bold shrink-0">
+                                  <span className={`h-5 w-5 rounded-md flex items-center justify-center font-mono text-[11px] font-bold shrink-0 transition-all ${
+                                    isSelected
+                                      ? "bg-[#0F172A] dark:bg-[#00D2B4] text-[#00D2B4] dark:text-[#0F172A]"
+                                      : "bg-white/80 dark:bg-[#1A1A1A] border border-slate-200 dark:border-[#2A2A2A] text-slate-600 dark:text-slate-300"
+                                  }`}>
                                     {optionLetters[optIdx]}
                                   </span>
                                   <span
@@ -755,7 +759,7 @@ export function ExamPrepPortal() {
                                   />
                                 </div>
                                 {isRevealed && isCorrect && (
-                                  <Check className="h-4 w-4 text-emerald-600 shrink-0 ml-2" />
+                                  <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 ml-2" />
                                 )}
                               </button>
                             );
@@ -764,12 +768,12 @@ export function ExamPrepPortal() {
 
                         {/* SLO Pedagogical Explanation */}
                         {isRevealed && (
-                          <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5 text-xs text-slate-700 space-y-1">
-                            <span className="font-bold text-[#00A890] uppercase tracking-wider block text-[10px]">
+                          <div className="rounded-xl border border-emerald-100 dark:border-emerald-900/40 bg-emerald-50/40 dark:bg-emerald-950/30 p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1">
+                            <span className="font-bold text-[#00A890] dark:text-[#00D2B4] uppercase tracking-wider block text-[10px]">
                               SLO Conceptual Explanation:
                             </span>
                             <div
-                              className="leading-relaxed text-slate-700"
+                              className="leading-relaxed text-slate-700 dark:text-slate-300"
                               dangerouslySetInnerHTML={{ __html: parseMathMarkdown(mcq.explanation) }}
                             />
                           </div>
@@ -779,7 +783,7 @@ export function ExamPrepPortal() {
                   })}
 
                   {filteredMcqs.length === 0 && (
-                    <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                    <div className="rounded-2xl border border-dashed border-slate-300 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                       No questions found matching your selection. Try adjusting your scope or filters.
                     </div>
                   )}
@@ -791,84 +795,84 @@ export function ExamPrepPortal() {
                 <div className="space-y-6 pt-1">
                   {!mockStarted && !mockFinished ? (
                     /* Mock Intro Splash Card */
-                    <div className="rounded-3xl border border-slate-200/90 bg-white p-8 text-center max-w-xl mx-auto shadow-sm space-y-5">
-                      <div className="h-14 w-14 rounded-2xl bg-[#0F172A] text-[#00D2B4] flex items-center justify-center mx-auto shadow-md">
+                    <div className="rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-8 text-center max-w-xl mx-auto shadow-sm space-y-5">
+                      <div className="h-14 w-14 rounded-2xl bg-[#0F172A] dark:bg-[#141414] dark:border dark:border-[#222222] text-[#00D2B4] flex items-center justify-center mx-auto shadow-md">
                         <Timer className="h-7 w-7" />
                       </div>
                       <div className="space-y-1.5">
-                        <h3 className="text-xl font-black tracking-tight text-[#0F172A]">
+                        <h3 className="text-xl font-black tracking-tight text-[#0F172A] dark:text-white">
                           Simulated Board Examination (Section A)
                         </h3>
-                        <p className="text-xs text-slate-600 leading-relaxed max-w-md mx-auto">
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
                           Official examination conditions for {boardProfile.shortName} • Scope: <strong>{quizScope === "full" ? "Full Book" : quizScope === "half1" ? "1st Half" : quizScope === "half2" ? "2nd Half" : selectedChapter}</strong>.
                         </p>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 font-mono text-xs">
+                      <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-slate-50 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] font-mono text-xs">
                         <div>
-                          <div className="text-slate-400 uppercase text-[9px]">Questions</div>
-                          <div className="font-bold text-sm text-[#0F172A]">{filteredMcqs.length} Qs</div>
+                          <div className="text-slate-400 dark:text-slate-500 uppercase text-[9px]">Questions</div>
+                          <div className="font-bold text-sm text-[#0F172A] dark:text-white">{filteredMcqs.length} Qs</div>
                         </div>
                         <div>
-                          <div className="text-slate-400 uppercase text-[9px]">Time Allowed</div>
-                          <div className="font-bold text-sm text-[#0F172A]">
+                          <div className="text-slate-400 dark:text-slate-500 uppercase text-[9px]">Time Allowed</div>
+                          <div className="font-bold text-sm text-[#0F172A] dark:text-white">
                             {formatTimer(calculateTimerDuration(filteredMcqs.length))}
                           </div>
                         </div>
                         <div>
-                          <div className="text-slate-400 uppercase text-[9px]">Marking</div>
-                          <div className="font-bold text-sm text-[#00A890]">+1, No Negative</div>
+                          <div className="text-slate-400 dark:text-slate-500 uppercase text-[9px]">Marking</div>
+                          <div className="font-bold text-sm text-[#00A890] dark:text-[#00D2B4]">+1, No Negative</div>
                         </div>
                       </div>
 
                       <button
                         type="button"
                         onClick={handleStartMock}
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-7 py-3 text-xs font-bold text-white hover:bg-[#1E293B] transition active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] dark:bg-[#00D2B4] dark:hover:bg-[#00baa0] dark:text-slate-950 px-7 py-3 text-xs font-bold text-white hover:bg-[#1E293B] transition active:scale-95 cursor-pointer shadow-md"
                       >
-                        <Play className="h-4 w-4 text-[#00D2B4] fill-current" />
+                        <Play className="h-4 w-4 text-[#00D2B4] dark:text-slate-950 fill-current" />
                         <span>Begin Timed Mock Exam</span>
                       </button>
                     </div>
                   ) : mockFinished ? (
                     /* Mock Score Summary Report */
-                    <div className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-10 max-w-3xl mx-auto shadow-sm space-y-6">
+                    <div className="rounded-3xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-6 sm:p-10 max-w-3xl mx-auto shadow-sm space-y-6">
                       <div className="text-center space-y-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono font-bold bg-emerald-50 text-[#00A890]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-mono font-bold bg-emerald-50 dark:bg-emerald-950/40 text-[#00A890] dark:text-emerald-400 border border-emerald-100 dark:border-emerald-800/40">
                           <Award className="h-3.5 w-3.5" />
                           Exam Completed
                         </span>
-                        <h3 className="text-2xl font-black text-[#0F172A] tracking-tight">
+                        <h3 className="text-2xl font-black text-[#0F172A] dark:text-white tracking-tight">
                           Performance Report & Analytics
                         </h3>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
                           Class {selectedClass} • {SUBJECT_OPTIONS.find((s) => s.id === selectedSubject)?.label} • {boardProfile.shortName}
                         </p>
                       </div>
 
                       {/* Score Metrics Grid */}
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-                          <div className="text-[10px] uppercase font-mono text-slate-400">Score</div>
-                          <div className="text-2xl font-black text-[#0F172A] mt-0.5 font-sans">
+                        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] text-center">
+                          <div className="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">Score</div>
+                          <div className="text-2xl font-black text-[#0F172A] dark:text-white mt-0.5 font-sans">
                             {mockScore.correct} / {mockScore.total}
                           </div>
-                          <div className="text-xs font-bold text-[#00A890]">
+                          <div className="text-xs font-bold text-[#00A890] dark:text-[#00D2B4]">
                             {mockScore.percentage}% Accuracy
                           </div>
                         </div>
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-                          <div className="text-[10px] uppercase font-mono text-slate-400">Attempted</div>
-                          <div className="text-2xl font-black text-[#0F172A] mt-0.5 font-sans">
+                        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] text-center">
+                          <div className="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">Attempted</div>
+                          <div className="text-2xl font-black text-[#0F172A] dark:text-white mt-0.5 font-sans">
                             {mockScore.attempted}
                           </div>
-                          <div className="text-xs text-slate-500">
+                          <div className="text-xs text-slate-500 dark:text-slate-400">
                             {mockScore.total - mockScore.attempted} Skipped
                           </div>
                         </div>
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-                          <div className="text-[10px] uppercase font-mono text-slate-400">Grade Est.</div>
-                          <div className="text-2xl font-black text-[#00A890] mt-0.5 font-sans">
+                        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] text-center">
+                          <div className="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">Grade Est.</div>
+                          <div className="text-2xl font-black text-[#00A890] dark:text-[#00D2B4] mt-0.5 font-sans">
                             {mockScore.percentage >= 80
                               ? "A+"
                               : mockScore.percentage >= 70
@@ -877,40 +881,40 @@ export function ExamPrepPortal() {
                                   ? "B"
                                   : "C"}
                           </div>
-                          <div className="text-xs text-slate-500">
+                          <div className="text-xs text-slate-500 dark:text-slate-400">
                             {mockScore.percentage >= 80 ? "Position Holder" : "Passing"}
                           </div>
                         </div>
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center">
-                          <div className="text-[10px] uppercase font-mono text-slate-400">Time Left</div>
-                          <div className="text-2xl font-black text-[#0F172A] mt-0.5 font-mono">
+                        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] text-center">
+                          <div className="text-[10px] uppercase font-mono text-slate-400 dark:text-slate-500">Time Left</div>
+                          <div className="text-2xl font-black text-[#0F172A] dark:text-white mt-0.5 font-mono">
                             {formatTimer(mockTimeRemaining)}
                           </div>
-                          <div className="text-xs text-slate-500">Section Cutoff</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400">Section Cutoff</div>
                         </div>
                       </div>
 
                       {/* CHAPTER MASTERY DIAGNOSTICS */}
                       {chapterMastery.length > 1 && (
-                        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                        <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#121212] border border-slate-200/80 dark:border-[#1F1F1F] space-y-2.5">
                           <div className="flex items-center justify-between">
-                            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A] flex items-center gap-1.5">
-                              <BarChart3 className="h-3.5 w-3.5 text-[#00A890]" />
+                            <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A] dark:text-white flex items-center gap-1.5">
+                              <BarChart3 className="h-3.5 w-3.5 text-[#00A890] dark:text-[#00D2B4]" />
                               <span>Chapter Mastery Diagnostics</span>
                             </h4>
-                            <span className="text-[10px] text-slate-500 font-mono">Weak Areas</span>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Weak Areas</span>
                           </div>
 
                           <div className="space-y-2">
                             {chapterMastery.map((cm) => (
                               <div key={cm.chapter} className="space-y-1">
                                 <div className="flex items-center justify-between text-xs">
-                                  <span className="font-semibold text-slate-800">{cm.chapter}</span>
-                                  <span className="font-mono font-bold text-[#0F172A]">
+                                  <span className="font-semibold text-slate-800 dark:text-slate-200">{cm.chapter}</span>
+                                  <span className="font-mono font-bold text-[#0F172A] dark:text-white">
                                     {cm.correct} / {cm.total} ({cm.percentage}%)
                                   </span>
                                 </div>
-                                <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+                                <div className="h-1.5 w-full rounded-full bg-slate-200 dark:bg-[#1F1F1F] overflow-hidden">
                                   <div
                                     className={`h-full transition-all rounded-full ${
                                       cm.percentage >= 80
@@ -929,19 +933,19 @@ export function ExamPrepPortal() {
                       )}
 
                       {/* Action Bar */}
-                      <div className="flex flex-wrap items-center justify-center gap-3 pt-3 border-t border-slate-100">
+                      <div className="flex flex-wrap items-center justify-center gap-3 pt-3 border-t border-slate-100 dark:border-[#1F1F1F]">
                         <button
                           type="button"
                           onClick={handleStartMock}
-                          className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1E293B] transition cursor-pointer"
+                          className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] dark:bg-[#00D2B4] dark:text-slate-950 px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1E293B] dark:hover:bg-[#00baa0] transition cursor-pointer"
                         >
-                          <RotateCcw className="h-3.5 w-3.5 text-[#00D2B4]" />
+                          <RotateCcw className="h-3.5 w-3.5 text-[#00D2B4] dark:text-slate-950" />
                           <span>Retake Mock Exam</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setQuizMode("drill")}
-                          className="inline-flex items-center gap-2 rounded-xl bg-white border border-slate-200 px-5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-50 transition cursor-pointer shadow-2xs"
+                          className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] border border-slate-200 dark:border-[#1F1F1F] px-5 py-2.5 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-[#1A1A1A] transition cursor-pointer shadow-2xs"
                         >
                           <Zap className="h-3.5 w-3.5 text-[#00D2B4]" />
                           <span>Switch to Practice Drill</span>
@@ -949,8 +953,8 @@ export function ExamPrepPortal() {
                       </div>
 
                       {/* Detailed Question Review List */}
-                      <div className="space-y-3.5 pt-4 border-t border-slate-100">
-                        <h4 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider font-mono">
+                      <div className="space-y-3.5 pt-4 border-t border-slate-100 dark:border-[#1F1F1F]">
+                        <h4 className="text-xs font-bold text-[#0F172A] dark:text-white uppercase tracking-wider font-mono">
                           Question Review Audit
                         </h4>
                         {filteredMcqs.map((m, mi) => {
@@ -963,41 +967,41 @@ export function ExamPrepPortal() {
                               className={`p-3.5 rounded-xl border text-xs space-y-1.5 ${
                                 wasAnswered
                                   ? isCorrect
-                                    ? "bg-emerald-50/50 border-emerald-200/80"
-                                    : "bg-rose-50/50 border-rose-200/80"
-                                  : "bg-slate-50 border-slate-200"
+                                    ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200/80 dark:border-emerald-800/40"
+                                    : "bg-rose-50/50 dark:bg-rose-950/20 border-rose-200/80 dark:border-rose-800/40"
+                                  : "bg-slate-50 dark:bg-[#121212] border-slate-200 dark:border-[#1F1F1F]"
                               }`}
                             >
                               <div className="flex items-center justify-between">
-                                <span className="font-bold text-slate-900 font-mono text-[11px]">
+                                <span className="font-bold text-slate-900 dark:text-white font-mono text-[11px]">
                                   Q{mi + 1}. {m.chapter}
                                 </span>
                                 <span
                                   className={`font-mono font-bold px-2 py-0.5 rounded text-[10px] ${
                                     wasAnswered
                                       ? isCorrect
-                                        ? "bg-emerald-100 text-emerald-800"
-                                        : "bg-rose-100 text-rose-800"
-                                      : "bg-slate-200 text-slate-700"
+                                        ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300"
+                                        : "bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300"
+                                      : "bg-slate-200 dark:bg-[#1C1C1C] text-slate-700 dark:text-slate-300"
                                   }`}
                                 >
                                   {wasAnswered ? (isCorrect ? "Correct (+1)" : "Incorrect (0)") : "Skipped"}
                                 </span>
                               </div>
                               <div
-                                className="font-semibold text-slate-800"
+                                className="font-semibold text-slate-800 dark:text-slate-200"
                                 dangerouslySetInnerHTML={{ __html: parseMathMarkdown(m.question) }}
                               />
-                              <div className="text-slate-600">
+                              <div className="text-slate-600 dark:text-slate-300">
                                 <strong>Correct Answer:</strong> {m.options[m.correctAnswer]}
                               </div>
                               {ans !== undefined && !isCorrect && (
-                                <div className="text-rose-700">
+                                <div className="text-rose-700 dark:text-rose-400">
                                   <strong>Your Answer:</strong> {m.options[ans]}
                                 </div>
                               )}
                               <div
-                                className="pt-1.5 border-t border-slate-200/60 text-slate-600 text-[11px]"
+                                className="pt-1.5 border-t border-slate-200/60 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-300 text-[11px]"
                                 dangerouslySetInnerHTML={{ __html: parseMathMarkdown(m.explanation) }}
                               />
                             </div>
@@ -1010,17 +1014,17 @@ export function ExamPrepPortal() {
                     activeMockMcq && (
                       <div className="space-y-4">
                         {/* Stepper Control Header Bar */}
-                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs">
+                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-3.5 shadow-2xs">
                           {/* Question Counter */}
                           <div className="flex items-center gap-2.5">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0F172A] font-mono text-xs font-bold text-[#00D2B4]">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#0F172A] dark:bg-[#141414] dark:border dark:border-[#222222] font-mono text-xs font-bold text-[#00D2B4]">
                               {mockCurrentIndex + 1}
                             </span>
                             <div>
-                              <div className="font-bold text-xs text-[#0F172A]">
+                              <div className="font-bold text-xs text-[#0F172A] dark:text-white">
                                 Question {mockCurrentIndex + 1} of {filteredMcqs.length}
                               </div>
-                              <div className="text-[10px] font-mono text-slate-400">
+                              <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
                                 {activeMockMcq.chapter}
                               </div>
                             </div>
@@ -1030,10 +1034,10 @@ export function ExamPrepPortal() {
                           <div
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-mono text-xs font-bold ${
                               mockTimeRemaining <= 120 && timerMode !== "untimed"
-                                ? "bg-rose-50 border-rose-300 text-rose-700 animate-pulse"
+                                ? "bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 animate-pulse"
                                 : mockTimeRemaining <= 300 && timerMode !== "untimed"
-                                  ? "bg-amber-50 border-amber-300 text-amber-800"
-                                  : "bg-slate-50 border-slate-200 text-slate-700"
+                                  ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300"
+                                  : "bg-slate-50 dark:bg-[#121212] border-slate-200 dark:border-[#1F1F1F] text-slate-700 dark:text-slate-300"
                             }`}
                           >
                             <Clock className="h-3.5 w-3.5" />
@@ -1047,8 +1051,8 @@ export function ExamPrepPortal() {
                               onClick={() => handleToggleFlag(activeMockMcq.id)}
                               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
                                 mockFlagged[activeMockMcq.id]
-                                  ? "bg-amber-50 border-amber-300 text-amber-800"
-                                  : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                                  ? "bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300"
+                                  : "bg-white dark:bg-[#121212] border-slate-200 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#1A1A1A]"
                               }`}
                             >
                               <Bookmark className="h-3.5 w-3.5" />
@@ -1058,7 +1062,7 @@ export function ExamPrepPortal() {
                             <button
                               type="button"
                               onClick={handleFinishMock}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F172A] text-[#00D2B4] text-xs font-bold hover:bg-[#1E293B] transition cursor-pointer shadow-2xs"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F172A] dark:bg-[#00D2B4] dark:text-slate-950 text-[#00D2B4] text-xs font-bold hover:bg-[#1E293B] dark:hover:bg-[#00baa0] transition cursor-pointer shadow-2xs"
                             >
                               <CheckCircle2 className="h-3.5 w-3.5" />
                               <span>Finish</span>
@@ -1067,14 +1071,14 @@ export function ExamPrepPortal() {
                         </div>
 
                         {/* Question Card */}
-                        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm space-y-4">
-                          <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                        <div className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-6 shadow-sm space-y-4">
+                          <div className="flex items-center justify-between text-xs font-mono text-slate-400 dark:text-slate-500">
                             <span>{activeMockMcq.chapter}</span>
                             <span>{activeMockMcq.boardSource}</span>
                           </div>
 
                           <div
-                            className="text-base font-bold text-[#0F172A] leading-relaxed"
+                            className="text-base font-bold text-[#0F172A] dark:text-white leading-relaxed"
                             dangerouslySetInnerHTML={{ __html: parseMathMarkdown(activeMockMcq.question) }}
                           />
 
@@ -1090,15 +1094,15 @@ export function ExamPrepPortal() {
                                   onClick={() => handleSelectMockOption(activeMockMcq.id, optIdx)}
                                   className={`flex items-center gap-2.5 rounded-xl border p-3.5 text-xs sm:text-sm text-left transition cursor-pointer ${
                                     isSelected
-                                      ? "bg-[#0F172A] border-[#0F172A] text-white shadow-xs ring-1 ring-[#00D2B4]/40"
-                                      : "bg-slate-50 border-slate-200/80 text-slate-800 hover:bg-slate-100/80"
+                                      ? "bg-[#0F172A] border-[#0F172A] text-white dark:bg-[#0D0D0D] dark:border-[#00D2B4] dark:text-[#00D2B4] shadow-xs ring-1 ring-[#00D2B4]/40"
+                                      : "bg-slate-50 dark:bg-[#121212] border-slate-200/80 dark:border-[#1F1F1F] text-slate-800 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-[#1A1A1A]"
                                   }`}
                                 >
                                   <span
                                     className={`h-5 w-5 rounded-md flex items-center justify-center font-mono text-xs font-bold shrink-0 ${
                                       isSelected
                                         ? "bg-[#00D2B4] text-[#0F172A]"
-                                        : "bg-white border border-slate-200 text-slate-600"
+                                        : "bg-white dark:bg-[#1A1A1A] border border-slate-200 dark:border-[#2A2A2A] text-slate-600 dark:text-slate-300"
                                     }`}
                                   >
                                     {letters[optIdx]}
@@ -1114,15 +1118,15 @@ export function ExamPrepPortal() {
                         </div>
 
                         {/* Bottom Stepper & Question Palette */}
-                        <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-3">
+                        <div className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-3.5 shadow-2xs flex flex-col md:flex-row items-center justify-between gap-3">
                           <button
                             type="button"
                             disabled={mockCurrentIndex <= 0}
                             onClick={() => setMockCurrentIndex((i) => Math.max(0, i - 1))}
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
                               mockCurrentIndex <= 0
-                                ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
-                                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer shadow-2xs"
+                                ? "border-slate-100 dark:border-[#1F1F1F] text-slate-300 dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
+                                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer shadow-2xs"
                             }`}
                           >
                             <ChevronLeft className="h-4 w-4" />
@@ -1136,11 +1140,11 @@ export function ExamPrepPortal() {
                               const isAnswered = mockAnswers[q.id] !== undefined;
                               const isFlg = mockFlagged[q.id];
 
-                              let pillColor = "bg-white border-slate-200 text-slate-600";
+                              let pillColor = "bg-white dark:bg-[#121212] border-slate-200 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-400";
                               if (isAnswered) {
                                 pillColor = "bg-emerald-500 border-emerald-500 text-white";
                               } else if (isFlg) {
-                                pillColor = "bg-amber-100 border-amber-300 text-amber-800";
+                                pillColor = "bg-amber-100 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300";
                               }
 
                               return (
@@ -1149,7 +1153,7 @@ export function ExamPrepPortal() {
                                   type="button"
                                   onClick={() => setMockCurrentIndex(idx)}
                                   className={`h-6 w-6 rounded-md border text-[11px] font-mono font-bold transition flex items-center justify-center cursor-pointer ${pillColor} ${
-                                    isCurrent ? "ring-2 ring-[#0F172A] ring-offset-1" : ""
+                                    isCurrent ? "ring-2 ring-[#0F172A] dark:ring-[#00D2B4] ring-offset-1 dark:ring-offset-[#0A0A0A]" : ""
                                   }`}
                                 >
                                   {idx + 1}
@@ -1166,8 +1170,8 @@ export function ExamPrepPortal() {
                             }
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition ${
                               mockCurrentIndex >= filteredMcqs.length - 1
-                                ? "border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50/50"
-                                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer shadow-2xs"
+                                ? "border-slate-100 dark:border-[#1F1F1F] text-slate-300 dark:text-slate-600 cursor-not-allowed bg-slate-50/50 dark:bg-[#0D0D0D]"
+                                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:bg-[#1A1A1A] cursor-pointer shadow-2xs"
                             }`}
                           >
                             <span>Next</span>
@@ -1188,25 +1192,25 @@ export function ExamPrepPortal() {
           {activeTab === "pairing" && (
             <div className="space-y-4">
               {activePairingScheme ? (
-                <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-sm space-y-5">
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-5 sm:p-7 shadow-sm space-y-5">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-[#1F1F1F] pb-4">
                     <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00A890] bg-emerald-50 px-2.5 py-0.5 rounded-full">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4] bg-emerald-50 dark:bg-[#00D2B4]/10 px-2.5 py-0.5 rounded-full">
                         Official Exam Scheme
                       </span>
-                      <h3 className="text-lg font-black text-[#0F172A] tracking-tight mt-1">
+                      <h3 className="text-lg font-black text-[#0F172A] dark:text-white tracking-tight mt-1">
                         {activePairingScheme.title}
                       </h3>
-                      <p className="text-xs text-slate-500 font-mono mt-0.5">
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                         Total Marks: {activePairingScheme.totalMarks} • Time Allowed: {activePairingScheme.timeAllowed}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-mono font-bold">
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] text-slate-700 dark:text-slate-300 text-xs font-mono font-bold">
                         Class {selectedClass}
                       </span>
-                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-mono font-bold">
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] text-slate-700 dark:text-slate-300 text-xs font-mono font-bold">
                         {boardProfile.shortName}
                       </span>
                     </div>
@@ -1214,12 +1218,12 @@ export function ExamPrepPortal() {
 
                   {/* Section C: Long Questions Pairing Table */}
                   <div className="space-y-2.5">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A]">
+                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A] dark:text-white">
                       Section C — Long Questions Pairing Scheme
                     </h4>
-                    <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                    <div className="overflow-x-auto border border-slate-200 dark:border-[#1F1F1F] rounded-xl">
                       <table className="w-full text-xs text-left">
-                        <thead className="bg-slate-50 border-b border-slate-200 font-bold text-slate-700 font-mono">
+                        <thead className="bg-slate-50 dark:bg-[#121212] border-b border-slate-200 dark:border-[#1F1F1F] font-bold text-slate-700 dark:text-slate-300 font-mono">
                           <tr>
                             <th className="p-3">Question No.</th>
                             <th className="p-3">Part (a) Theory</th>
@@ -1227,13 +1231,13 @@ export function ExamPrepPortal() {
                             <th className="p-3">Total Marks</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-slate-100 dark:divide-[#1F1F1F]">
                           {activePairingScheme.longQuestionsPairing.map((p, i) => (
-                            <tr key={i} className="hover:bg-slate-50/60 transition">
-                              <td className="p-3 font-bold text-[#0F172A] font-mono">Q.{p.questionNo}</td>
-                              <td className="p-3 text-slate-700 font-medium">{p.partA}</td>
-                              <td className="p-3 text-slate-700 font-medium">{p.partB}</td>
-                              <td className="p-3 font-bold font-mono text-[#00A890]">{p.marks} Marks</td>
+                            <tr key={i} className="hover:bg-slate-50/60 dark:hover:bg-[#141414] transition">
+                              <td className="p-3 font-bold text-[#0F172A] dark:text-white font-mono">Q.{p.questionNo}</td>
+                              <td className="p-3 text-slate-700 dark:text-slate-300 font-medium">{p.partA}</td>
+                              <td className="p-3 text-slate-700 dark:text-slate-300 font-medium">{p.partB}</td>
+                              <td className="p-3 font-bold font-mono text-[#00A890] dark:text-[#00D2B4]">{p.marks} Marks</td>
                             </tr>
                           ))}
                         </tbody>
@@ -1243,18 +1247,18 @@ export function ExamPrepPortal() {
 
                   {/* Section B: Short Question Groups */}
                   <div className="space-y-2.5 pt-2">
-                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A]">
+                    <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A] dark:text-white">
                       Section B — Short Question Chapter Groups
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       {activePairingScheme.shortQuestionsGroups.map((g, i) => (
-                        <div key={i} className="rounded-xl border border-slate-200/90 p-3.5 bg-slate-50/70 text-xs space-y-2">
-                          <span className="font-bold text-[#0F172A] block">Group {g.groupNumber}: {g.rule}</span>
-                          <ul className="space-y-1 pt-1.5 border-t border-slate-200/80">
+                        <div key={i} className="rounded-xl border border-slate-200/90 dark:border-[#1F1F1F] p-3.5 bg-slate-50/70 dark:bg-[#121212] text-xs space-y-2">
+                          <span className="font-bold text-[#0F172A] dark:text-white block">Group {g.groupNumber}: {g.rule}</span>
+                          <ul className="space-y-1 pt-1.5 border-t border-slate-200/80 dark:border-[#1F1F1F]">
                             {g.chapters.map((ch, ci) => (
-                              <li key={ci} className="text-slate-600 flex justify-between items-center text-[11px]">
-                                <span className="font-medium text-slate-800">{ch.ch}</span>
-                                <span className="font-mono font-bold text-[#00A890] bg-white px-1.5 py-0.2 rounded border border-slate-200/60">
+                              <li key={ci} className="text-slate-600 dark:text-slate-300 flex justify-between items-center text-[11px]">
+                                <span className="font-medium text-slate-800 dark:text-slate-200">{ch.ch}</span>
+                                <span className="font-mono font-bold text-[#00A890] dark:text-[#00D2B4] bg-white dark:bg-[#1A1A1A] px-1.5 py-0.2 rounded border border-slate-200/60 dark:border-[#2A2A2A]">
                                   {ch.count} Qs
                                 </span>
                               </li>
@@ -1266,7 +1270,7 @@ export function ExamPrepPortal() {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-slate-300 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                   Pairing scheme currently verified and populated for Class 9, 10, 11, and 12 Math and Physics.
                 </div>
               )}
@@ -1279,28 +1283,28 @@ export function ExamPrepPortal() {
           {activeTab === "guess" && (
             <div className="space-y-3.5">
               {filteredGuesses.map((g, i) => (
-                <div key={i} className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs space-y-3 transition hover:border-slate-300">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <div key={i} className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-5 shadow-2xs space-y-3 transition hover:border-slate-300 dark:hover:border-[#333333]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-[#1F1F1F] pb-2.5">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-800">
+                      <span className="rounded-md bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 px-2 py-0.5 text-[10px] font-mono font-bold">
                         {g.priority}
                       </span>
-                      <span className="text-xs font-bold text-[#0F172A]">{g.chapter}</span>
-                      <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] text-slate-700 font-mono font-semibold">
+                      <span className="text-xs font-bold text-[#0F172A] dark:text-white">{g.chapter}</span>
+                      <span className="rounded bg-slate-100 dark:bg-[#161616] dark:border dark:border-[#222222] px-2 py-0.5 text-[10px] text-slate-700 dark:text-slate-300 font-mono font-semibold">
                         {g.type}
                       </span>
                     </div>
-                    <span className="text-[11px] font-mono text-slate-500">{g.frequentBoards}</span>
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{g.frequentBoards}</span>
                   </div>
 
                   <p
-                    className="text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed"
+                    className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-semibold leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: parseMathMarkdown(g.question) }}
                   />
 
                   {g.stepTips && g.stepTips.length > 0 && (
-                    <div className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600 border border-slate-100 space-y-1">
-                      <span className="font-bold text-[#0F172A] block uppercase tracking-wider text-[10px]">
+                    <div className="rounded-xl bg-slate-50 dark:bg-[#121212] p-3 text-xs text-slate-600 dark:text-slate-300 border border-slate-100 dark:border-[#1F1F1F] space-y-1">
+                      <span className="font-bold text-[#0F172A] dark:text-white block uppercase tracking-wider text-[10px]">
                         Marking Rubric & Steps:
                       </span>
                       <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
@@ -1314,7 +1318,7 @@ export function ExamPrepPortal() {
               ))}
 
               {filteredGuesses.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-slate-300 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                   No guess questions registered for this combination. Try Class 9 or 11 Physics/Math.
                 </div>
               )}
@@ -1327,23 +1331,23 @@ export function ExamPrepPortal() {
           {activeTab === "formulas" && (
             <div className="space-y-4">
               {filteredFormulas.map((card, ci) => (
-                <div key={ci} className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs space-y-3.5">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                    <h4 className="text-sm font-bold text-[#0F172A]">{card.title}</h4>
-                    <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-[10px] font-mono font-bold text-[#00A890] uppercase">
+                <div key={ci} className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-5 shadow-2xs space-y-3.5">
+                  <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#1F1F1F] pb-2.5">
+                    <h4 className="text-sm font-bold text-[#0F172A] dark:text-white">{card.title}</h4>
+                    <span className="rounded-lg bg-emerald-50 dark:bg-[#00D2B4]/10 px-2 py-0.5 text-[10px] font-mono font-bold text-[#00A890] dark:text-[#00D2B4] uppercase">
                       Class {card.classLevel} {card.subject}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {card.formulas.map((f, fi) => (
-                      <div key={fi} className="rounded-xl bg-slate-50 p-3.5 border border-slate-200/70 space-y-1.5">
-                        <span className="font-bold text-xs text-[#0F172A] block">{f.name}</span>
+                      <div key={fi} className="rounded-xl bg-slate-50 dark:bg-[#121212] p-3.5 border border-slate-200/70 dark:border-[#1F1F1F] space-y-1.5">
+                        <span className="font-bold text-xs text-[#0F172A] dark:text-white block">{f.name}</span>
                         <div
-                          className="text-center overflow-x-auto py-1.5 bg-white rounded-lg border border-slate-200/60 font-mono text-xs"
+                          className="text-center overflow-x-auto py-1.5 bg-white dark:bg-[#161616] rounded-lg border border-slate-200/60 dark:border-[#222222] font-mono text-xs text-slate-900 dark:text-white"
                           dangerouslySetInnerHTML={{ __html: parseMathMarkdown(`$$${f.expr}$$`) }}
                         />
-                        <p className="text-[10px] text-slate-500 font-mono">{f.notes}</p>
+                        <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{f.notes}</p>
                       </div>
                     ))}
                   </div>
@@ -1351,7 +1355,7 @@ export function ExamPrepPortal() {
               ))}
 
               {filteredFormulas.length === 0 && (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-slate-300 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
                   Formula cards currently populated for Math & Physics chapters.
                 </div>
               )}
@@ -1362,23 +1366,23 @@ export function ExamPrepPortal() {
               TAB 5: BOARD TOPPER PAPER STRATEGY
              ========================================================================= */}
           {activeTab === "presentation" && (
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-sm space-y-5 text-xs text-slate-700">
+            <div className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-5 sm:p-7 shadow-sm space-y-5 text-xs text-slate-700 dark:text-slate-300">
               <div>
-                <h3 className="text-lg font-black text-[#0F172A] tracking-tight">
+                <h3 className="text-lg font-black text-[#0F172A] dark:text-white tracking-tight">
                   Board Topper Paper Attempting Strategy
                 </h3>
-                <p className="text-slate-500 mt-0.5">
+                <p className="text-slate-500 dark:text-slate-400 mt-0.5">
                   Verified techniques followed by Position Holders across FBISE, BISE Lahore, Rawalpindi, and Faisalabad.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="rounded-xl border border-slate-200/90 p-4 space-y-2 bg-slate-50/60">
-                  <span className="font-bold text-[#0F172A] block text-xs flex items-center gap-1.5">
+                <div className="rounded-xl border border-slate-200/90 dark:border-[#1F1F1F] p-4 space-y-2 bg-slate-50/60 dark:bg-[#121212]">
+                  <span className="font-bold text-[#0F172A] dark:text-white block text-xs flex items-center gap-1.5">
                     <Clock className="h-3.5 w-3.5 text-[#00D2B4]" />
                     3-Hour Time Allocation Blueprint
                   </span>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-600 leading-relaxed text-[11px]">
+                  <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-[11px]">
                     <li><strong>Section A (MCQs - 20 Mins):</strong> Solve directly on sheet first, then double-check before OMR bubbling.</li>
                     <li><strong>Section B (Short Qs - 75 Mins):</strong> Spend 7–8 minutes per question. State definition, write formula, provide 2-line explanation.</li>
                     <li><strong>Section C (Long Qs - 75 Mins):</strong> Allocate 25 minutes per question (15 mins theory derivation + 10 mins numerical).</li>
@@ -1386,12 +1390,12 @@ export function ExamPrepPortal() {
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-slate-200/90 p-4 space-y-2 bg-slate-50/60">
-                  <span className="font-bold text-[#0F172A] block text-xs flex items-center gap-1.5">
+                <div className="rounded-xl border border-slate-200/90 dark:border-[#1F1F1F] p-4 space-y-2 bg-slate-50/60 dark:bg-[#121212]">
+                  <span className="font-bold text-[#0F172A] dark:text-white block text-xs flex items-center gap-1.5">
                     <Award className="h-3.5 w-3.5 text-[#00D2B4]" />
                     Presentation & Cut Marker Standard
                   </span>
-                  <ul className="list-disc pl-4 space-y-1 text-slate-600 leading-relaxed text-[11px]">
+                  <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300 leading-relaxed text-[11px]">
                     <li>Use a <strong>605 cut marker</strong> for main section headers and <strong>604 cut marker</strong> for sub-headings.</li>
                     <li>Always enclose final answers and governing formulas inside pencil-ruled rectangular boxes.</li>
                     <li>Draw diagrams with a sharp HB pencil; label all axes and vectors clearly.</li>
@@ -1407,31 +1411,31 @@ export function ExamPrepPortal() {
           PRINTABLE BOARD EXAMINATION MODAL (OFFICIAL SECTION-A & OMR SHEET)
          ========================================================================= */}
       {showPrintModal && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-10 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto print:max-h-none print:shadow-none print:p-0">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 dark:bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl max-w-4xl w-full p-6 sm:p-10 shadow-2xl border border-transparent dark:border-[#1F1F1F] space-y-6 max-h-[90vh] overflow-y-auto print:max-h-none print:shadow-none print:p-0">
             {/* Modal Controls */}
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 print:hidden">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#1F1F1F] pb-4 print:hidden">
               <div className="flex items-center gap-2">
-                <span className="h-8 w-8 rounded-xl bg-[#0F172A] text-[#00D2B4] flex items-center justify-center font-bold">
+                <span className="h-8 w-8 rounded-xl bg-[#0F172A] dark:bg-[#141414] dark:border dark:border-[#222222] text-[#00D2B4] flex items-center justify-center font-bold">
                   <Printer className="h-4 w-4" />
                 </span>
                 <div>
-                  <h4 className="font-bold text-sm text-[#0F172A]">Official Board Examination Paper Preview</h4>
-                  <p className="text-[11px] text-slate-500">Section-A Objective & OMR Bubble Sheet Simulation</p>
+                  <h4 className="font-bold text-sm text-[#0F172A] dark:text-white">Official Board Examination Paper Preview</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Section-A Objective & OMR Bubble Sheet Simulation</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-[#1E293B] transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#0F172A] dark:bg-[#00D2B4] dark:text-slate-950 text-white text-xs font-bold hover:bg-[#1E293B] dark:hover:bg-[#00baa0] transition cursor-pointer"
                 >
                   Print Paper
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowPrintModal(false)}
-                  className="h-8 w-8 rounded-xl border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-50 cursor-pointer"
+                  className="h-8 w-8 rounded-xl border border-slate-200 dark:border-[#1F1F1F] flex items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#141414] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1439,53 +1443,53 @@ export function ExamPrepPortal() {
             </div>
 
             {/* Printable Paper Header */}
-            <div className="border-2 border-slate-900 p-6 rounded-2xl space-y-4">
+            <div className="border-2 border-slate-900 dark:border-[#333333] p-6 rounded-2xl space-y-4">
               <div className="text-center space-y-1">
-                <h3 className="font-serif text-lg font-bold uppercase tracking-wider text-slate-900">
+                <h3 className="font-serif text-lg font-bold uppercase tracking-wider text-slate-900 dark:text-white">
                   {boardProfile.name}
                 </h3>
-                <h4 className="font-bold text-sm text-slate-800">
+                <h4 className="font-bold text-sm text-slate-800 dark:text-slate-200">
                   Secondary / Higher Secondary Certificate Examination
                 </h4>
-                <div className="text-xs font-mono font-semibold text-slate-600">
+                <div className="text-xs font-mono font-semibold text-slate-600 dark:text-slate-400">
                   Class {selectedClass} • {SUBJECT_OPTIONS.find((s) => s.id === selectedSubject)?.label} • SECTION — A (Objective)
                 </div>
               </div>
 
               {/* Candidate Info Grid */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-300 text-xs font-mono">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-300 dark:border-[#222222] text-xs font-mono">
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Time Allowed</span>
-                  <span className="font-bold text-slate-900">20 Minutes</span>
+                  <span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase">Time Allowed</span>
+                  <span className="font-bold text-slate-900 dark:text-white">20 Minutes</span>
                 </div>
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Maximum Marks</span>
-                  <span className="font-bold text-slate-900">{filteredMcqs.length} Marks</span>
+                  <span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase">Maximum Marks</span>
+                  <span className="font-bold text-slate-900 dark:text-white">{filteredMcqs.length} Marks</span>
                 </div>
                 <div className="col-span-2">
-                  <span className="text-slate-500 block text-[10px] uppercase">Candidate Roll No.</span>
+                  <span className="text-slate-500 dark:text-slate-400 block text-[10px] uppercase">Candidate Roll No.</span>
                   <div className="flex gap-1 pt-0.5">
                     {[1, 2, 3, 4, 5, 6, 7].map((b) => (
-                      <div key={b} className="h-6 w-6 border border-slate-900 rounded flex items-center justify-center font-bold text-xs" />
+                      <div key={b} className="h-6 w-6 border border-slate-900 dark:border-slate-400 rounded flex items-center justify-center font-bold text-xs text-slate-900 dark:text-white" />
                     ))}
                   </div>
                 </div>
               </div>
 
               {/* Instructions */}
-              <div className="bg-slate-50 p-3 rounded-lg text-[11px] text-slate-700 leading-relaxed border border-slate-200">
+              <div className="bg-slate-50 dark:bg-[#121212] p-3 rounded-lg text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed border border-slate-200 dark:border-[#1F1F1F]">
                 <strong>INSTRUCTIONS:</strong> Attempt all questions. Each question has four alternatives (A, B, C, D).
                 Fill the relevant circle on the computerized OMR answer sheet using blue or black ballpoint pen only. Cutting, erasing, or double filling will result in zero marks.
               </div>
 
               {/* Questions List */}
-              <div className="space-y-4 pt-4 border-t border-slate-300">
+              <div className="space-y-4 pt-4 border-t border-slate-300 dark:border-[#222222]">
                 {filteredMcqs.map((q, qi) => (
                   <div key={q.id} className="text-xs space-y-2">
                     <div className="flex items-start gap-2">
-                      <span className="font-bold text-slate-900">Q.{qi + 1}</span>
+                      <span className="font-bold text-slate-900 dark:text-white">Q.{qi + 1}</span>
                       <div
-                        className="font-medium text-slate-900"
+                        className="font-medium text-slate-900 dark:text-white"
                         dangerouslySetInnerHTML={{ __html: parseMathMarkdown(q.question) }}
                       />
                     </div>
@@ -1494,8 +1498,8 @@ export function ExamPrepPortal() {
                         const letters = ["A", "B", "C", "D"];
                         return (
                           <div key={oi} className="flex items-center gap-1.5">
-                            <span className="font-bold font-mono text-[11px] text-slate-700">({letters[oi]})</span>
-                            <span dangerouslySetInnerHTML={{ __html: parseMathMarkdown(opt) }} />
+                            <span className="font-bold font-mono text-[11px] text-slate-700 dark:text-slate-400">({letters[oi]})</span>
+                            <span className="text-slate-800 dark:text-slate-300" dangerouslySetInnerHTML={{ __html: parseMathMarkdown(opt) }} />
                           </div>
                         );
                       })}
@@ -1505,19 +1509,19 @@ export function ExamPrepPortal() {
               </div>
 
               {/* OMR BUBBLE SHEET PREVIEW */}
-              <div className="pt-6 border-t-2 border-dashed border-slate-400 space-y-3">
-                <div className="text-center font-mono font-bold text-xs uppercase tracking-wider text-slate-800">
+              <div className="pt-6 border-t-2 border-dashed border-slate-400 dark:border-[#333333] space-y-3">
+                <div className="text-center font-mono font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-slate-200">
                   --- OFFICIAL OMR BUBBLE RESPONSE GRID ---
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 p-4 bg-slate-50 dark:bg-[#121212] rounded-xl border border-slate-200 dark:border-[#1F1F1F]">
                   {filteredMcqs.map((_, qi) => (
                     <div key={qi} className="flex items-center justify-between text-xs font-mono">
-                      <span className="font-bold text-slate-700">Q{qi + 1}:</span>
+                      <span className="font-bold text-slate-700 dark:text-slate-300">Q{qi + 1}:</span>
                       <div className="flex gap-1">
                         {["A", "B", "C", "D"].map((l) => (
                           <span
                             key={l}
-                            className="h-5 w-5 rounded-full border border-slate-600 flex items-center justify-center text-[10px] font-bold text-slate-600"
+                            className="h-5 w-5 rounded-full border border-slate-600 dark:border-slate-500 flex items-center justify-center text-[10px] font-bold text-slate-600 dark:text-slate-400"
                           >
                             {l}
                           </span>

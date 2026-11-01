@@ -27,7 +27,7 @@ export default function PracticePage() {
   const questions = getQuestions();
 
   return (
-    <div className="w-full bg-[#f7f9fb] text-slate-900 selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
+    <div className="w-full bg-[#f7f9fb] dark:bg-[#000000] text-slate-900 dark:text-[#E5E5E5] selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24 transition-colors">
       <PracticeList
         categories={categories}
         sections={sections}

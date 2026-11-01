@@ -11,22 +11,22 @@ import {
 
 const DIFFICULTY_CLASSES: Record<string, { badge: string; dot: string; order: number }> = {
   beginner: {
-    badge: "bg-slate-100 text-slate-700 border-slate-200/80",
-    dot: "bg-slate-400",
+    badge: "bg-slate-100 text-slate-700 border-slate-200/80 dark:bg-[#141414] dark:text-slate-300 dark:border-[#222222]",
+    dot: "bg-slate-400 dark:bg-slate-500",
     order: 1,
   },
   easy: {
-    badge: "bg-emerald-50 text-emerald-700 border-emerald-200/80",
+    badge: "bg-emerald-50 text-emerald-700 border-emerald-200/80 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/50",
     dot: "bg-emerald-500",
     order: 2,
   },
   medium: {
-    badge: "bg-amber-50 text-amber-700 border-amber-200/80",
+    badge: "bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/50",
     dot: "bg-amber-500",
     order: 3,
   },
   hard: {
-    badge: "bg-rose-50 text-rose-700 border-rose-200/80",
+    badge: "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800/50",
     dot: "bg-rose-500",
     order: 4,
   },
@@ -38,25 +38,25 @@ const CATEGORY_THEMES: Record<
 > = {
   "math-for-ai": {
     label: "Math for AI",
-    tag: "bg-indigo-50 text-indigo-700 border-indigo-200/80",
+    tag: "bg-indigo-50 text-indigo-700 border-indigo-200/80 dark:bg-indigo-950/40 dark:text-indigo-400 dark:border-indigo-800/50",
     dot: "bg-indigo-500",
     icon: "calculate",
   },
   "machine-learning": {
     label: "Machine Learning",
-    tag: "bg-teal-50 text-teal-700 border-teal-200/80",
-    dot: "bg-teal-500",
+    tag: "bg-teal-50 text-teal-700 border-teal-200/80 dark:bg-[#00D2B4]/15 dark:text-[#00D2B4] dark:border-[#00D2B4]/30",
+    dot: "bg-teal-500 dark:bg-[#00D2B4]",
     icon: "psychology",
   },
   "deep-learning": {
     label: "Deep Learning",
-    tag: "bg-rose-50 text-rose-700 border-rose-200/80",
+    tag: "bg-rose-50 text-rose-700 border-rose-200/80 dark:bg-rose-950/40 dark:text-rose-400 dark:border-rose-800/50",
     dot: "bg-rose-500",
     icon: "hub",
   },
   python: {
     label: "Python Bedrock",
-    tag: "bg-amber-50 text-amber-700 border-amber-200/80",
+    tag: "bg-amber-50 text-amber-700 border-amber-200/80 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/50",
     dot: "bg-amber-500",
     icon: "terminal",
   },
@@ -248,7 +248,7 @@ export default function PracticeList({
       <Link
         key={q.id}
         href={`/practice/${q.id}`}
-        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-slate-100 hover:bg-slate-50/80 transition-colors cursor-pointer"
+        className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-slate-100 dark:border-[#1F1F1F] hover:bg-slate-50/80 dark:hover:bg-[#121212]/80 transition-colors cursor-pointer"
       >
         {/* Left: Status Checkbox + Index + Title */}
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
@@ -265,19 +265,19 @@ export default function PracticeList({
                 </svg>
               </span>
             ) : (
-              <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-slate-300 group-hover:border-[#00D2B4] transition-colors" />
+              <span className="flex h-5 w-5 items-center justify-center rounded-full border-2 border-slate-300 dark:border-[#2D2D2D] group-hover:border-[#00D2B4] transition-colors" />
             )}
           </div>
 
           {/* Number */}
-          <span className="shrink-0 font-mono text-xs text-slate-400 w-6">
+          <span className="shrink-0 font-mono text-xs text-slate-400 dark:text-slate-500 w-6">
             {String(index + 1).padStart(2, "0")}
           </span>
 
           {/* Title */}
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-sm text-[#0F172A] group-hover:text-[#00A890] transition font-sans truncate">
+              <span className="font-semibold text-sm text-[#0F172A] dark:text-slate-100 group-hover:text-[#00A890] dark:group-hover:text-[#00D2B4] transition font-sans truncate">
                 {q.title}
               </span>
             </div>
@@ -287,10 +287,10 @@ export default function PracticeList({
         {/* Right Metadata: Domain/Section Tag + Difficulty Badge + Test Cases + Action */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-4 shrink-0 sm:justify-end pl-8 sm:pl-0">
           {/* Domain / Subtopic Tag */}
-          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/80 bg-white px-2 py-0.5 text-[11px] font-mono text-slate-600">
+          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#121212] px-2 py-0.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
             <span className={`w-1.5 h-1.5 rounded-full ${catTheme.dot}`} />
             <span>{category?.name ?? q.categoryId}</span>
-            {section && <span className="text-slate-400">/ {section.name}</span>}
+            {section && <span className="text-slate-400 dark:text-slate-500">/ {section.name}</span>}
           </span>
 
           {/* Difficulty Badge */}
@@ -302,12 +302,12 @@ export default function PracticeList({
           </span>
 
           {/* Test cases count */}
-          <span className="hidden md:inline-flex items-center text-[11px] font-mono text-slate-400">
+          <span className="hidden md:inline-flex items-center text-[11px] font-mono text-slate-400 dark:text-slate-500">
             {q.testCases.length} Tests
           </span>
 
           {/* Action Button */}
-          <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-[#00A890] group-hover:bg-[#00D2B4]/10 transition">
+          <span className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold text-[#00A890] dark:text-[#00D2B4] group-hover:bg-[#00D2B4]/10 dark:group-hover:bg-[#00D2B4]/20 transition">
             <span>Solve</span>
             <span className="group-hover:translate-x-0.5 transition-transform">→</span>
           </span>
@@ -321,28 +321,28 @@ export default function PracticeList({
       {/* =========================================================================
           1. MONUMENTAL HERO SECTION (EDITORIAL BRAND ALIGNED)
          ========================================================================= */}
-      <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <section className="relative border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
         <div className="mx-auto max-w-7xl">
           {/* Massive Bold Headlines (3 Lines Matching Core Brand) */}
           <div className="space-y-1 sm:space-y-2 max-w-6xl">
-            <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+            <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
               Implement
             </h1>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
               <span>Algorithmic</span>
               <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                 intelligence.
               </span>
             </h1>
-            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 dark:text-slate-600 uppercase leading-[0.9]">
               In Your Browser.
             </h1>
           </div>
 
           {/* Asymmetric Subtitle & Action Grid */}
-          <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
+          <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 dark:border-[#1F1F1F] pt-8 sm:pt-10">
             <div className="lg:col-span-7">
-              <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl font-sans">
+              <p className="text-xl sm:text-2xl font-medium text-slate-700 dark:text-slate-300 leading-snug max-w-2xl font-sans">
                 Master AI mathematics and computational systems through high-density code drills.
                 Implement vector geometry, autograd DAGs, loss functions, and PyObject protocols
                 directly with instant Pyodide WebAssembly test evaluation.
@@ -352,7 +352,7 @@ export default function PracticeList({
             <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-3.5">
               <a
                 href="#problem-directory"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] dark:bg-[#121212] dark:border dark:border-[#1F1F1F] dark:hover:bg-[#1A1A1A] dark:hover:border-[#00D2B4]/40 px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
               >
                 <span>Browse Problem Directory</span>
                 <span className="text-[#00D2B4] font-mono text-sm group-hover:translate-x-1 transition-transform">
@@ -361,7 +361,7 @@ export default function PracticeList({
               </a>
               <Link
                 href="/ai-lab"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] transition-all hover:bg-slate-50 shadow-sm active:scale-95 border border-slate-200/80 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#0D0D0D] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white transition-all hover:bg-slate-50 dark:hover:bg-[#161616] shadow-sm active:scale-95 border border-slate-200/80 dark:border-[#1F1F1F] cursor-pointer"
               >
                 <span>33+ Interactive Labs</span>
                 <span className="text-[#00D2B4] font-mono text-xs">→</span>
@@ -374,60 +374,60 @@ export default function PracticeList({
       {/* =========================================================================
           2. STANDALONE HIGH-TRUST METRICS BAR
          ========================================================================= */}
-      <section className="border-b border-slate-200/60 bg-white py-8 px-6 font-mono shadow-2xs">
+      <section className="border-b border-slate-200/60 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] py-8 px-6 font-mono shadow-2xs">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                 <span className="h-2 w-2 rounded-full bg-indigo-500" />
                 <span>Total Drills</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-[#0F172A]">
+              <div className="text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                 {questions.length}+
               </div>
-              <p className="text-[11px] text-slate-500 font-sans">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
                 From basic dot products to reverse autograd
               </p>
             </div>
 
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                 <span className="h-2 w-2 rounded-full bg-[#00D2B4]" />
                 <span>Challenges Solved</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-[#00A890] flex items-baseline gap-2">
+              <div className="text-3xl font-bold tracking-tight text-[#00A890] dark:text-[#00D2B4] flex items-baseline gap-2">
                 <span>{isMounted ? solvedIds.length : 0}</span>
-                <span className="text-sm font-normal text-slate-400">
+                <span className="text-sm font-normal text-slate-400 dark:text-slate-500">
                   ({isMounted ? solvedPercentage : 0}%)
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-sans">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
                 Saved in local browser memory
               </p>
             </div>
 
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                 <span className="h-2 w-2 rounded-full bg-rose-500" />
                 <span>Core AI Domains</span>
               </div>
-              <div className="text-3xl font-bold tracking-tight text-[#0F172A]">
+              <div className="text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                 {categories.length}
               </div>
-              <p className="text-[11px] text-slate-500 font-sans">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
                 Math • ML • Deep Learning • Python
               </p>
             </div>
 
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Execution Engine</span>
               </div>
-              <div className="text-2xl font-bold tracking-tight text-[#0F172A] flex items-center gap-2">
+              <div className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white flex items-center gap-2">
                 <span>Pyodide WASM</span>
               </div>
-              <p className="text-[11px] text-slate-500 font-sans">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
                 Zero server latency, NumPy included
               </p>
             </div>
@@ -435,12 +435,12 @@ export default function PracticeList({
 
           {/* Animated Progress Bar */}
           {isMounted && (
-            <div className="mt-6 pt-5 border-t border-slate-100">
-              <div className="flex justify-between text-xs text-slate-500 mb-1.5 font-mono">
+            <div className="mt-6 pt-5 border-t border-slate-100 dark:border-[#1F1F1F]">
+              <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1.5 font-mono">
                 <span>Overall Completion: {solvedIds.length} of {questions.length} Solved</span>
-                <span className="font-bold text-[#0F172A]">{solvedPercentage}%</span>
+                <span className="font-bold text-[#0F172A] dark:text-[#00D2B4]">{solvedPercentage}%</span>
               </div>
-              <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+              <div className="h-2 w-full bg-slate-100 dark:bg-[#1F1F1F] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-teal-400 to-[#00D2B4] transition-all duration-700 rounded-full"
                   style={{ width: `${solvedPercentage}%` }}
@@ -456,7 +456,7 @@ export default function PracticeList({
          ========================================================================= */}
       <section id="problem-directory" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         {/* Domain Navigation Tabs */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/80 pb-4">
+        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200/80 dark:border-[#1F1F1F] pb-4">
           <button
             type="button"
             onClick={() => {
@@ -465,16 +465,16 @@ export default function PracticeList({
             }}
             className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium transition cursor-pointer ${
               activeCategory === "all"
-                ? "bg-[#0F172A] text-white shadow-xs font-bold"
-                : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900"
+                ? "bg-[#0F172A] dark:bg-[#1E293B] dark:border dark:border-[#00D2B4]/40 text-white shadow-xs font-bold"
+                : "bg-white dark:bg-[#0D0D0D] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-[#1F1F1F] hover:bg-slate-50 dark:hover:bg-[#161616] hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             <span>All Domains</span>
             <span
               className={`rounded-full px-1.5 py-0.5 text-[10px] font-mono font-semibold ${
                 activeCategory === "all"
-                  ? "bg-white/20 text-[#00D2B4]"
-                  : "bg-slate-100 text-slate-600"
+                  ? "bg-white/20 dark:bg-white/10 text-[#00D2B4]"
+                  : "bg-slate-100 dark:bg-[#1A1A1A] text-slate-600 dark:text-slate-400"
               }`}
             >
               {categoryCounts.all}
@@ -494,16 +494,16 @@ export default function PracticeList({
                 }}
                 className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-medium transition cursor-pointer ${
                   isActive
-                    ? "bg-[#0F172A] text-white shadow-xs font-bold"
-                    : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900"
+                    ? "bg-[#0F172A] dark:bg-[#1E293B] dark:border dark:border-[#00D2B4]/40 text-white shadow-xs font-bold"
+                    : "bg-white dark:bg-[#0D0D0D] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-[#1F1F1F] hover:bg-slate-50 dark:hover:bg-[#161616] hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 <span>{c.name}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] font-mono font-semibold ${
                     isActive
-                      ? "bg-white/20 text-[#00D2B4]"
-                      : "bg-slate-100 text-slate-600"
+                      ? "bg-white/20 dark:bg-white/10 text-[#00D2B4]"
+                      : "bg-slate-100 dark:bg-[#1A1A1A] text-slate-600 dark:text-slate-400"
                   }`}
                 >
                   {categoryCounts[c.id] ?? 0}
@@ -514,12 +514,12 @@ export default function PracticeList({
         </div>
 
         {/* Filter & Control Bar */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-2xs space-y-4">
+        <div className="rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-4 sm:p-5 shadow-2xs space-y-4">
           <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
             {/* Search Input */}
             <div className="relative flex-1">
               <svg
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -536,14 +536,14 @@ export default function PracticeList({
                 placeholder="Search drills by concept, formula, function, or keyword..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50/60 pl-10 pr-4 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-[#00D2B4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20 transition"
+                className="w-full rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50/60 dark:bg-[#0D0D0D] pl-10 pr-4 py-2 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:border-[#00D2B4] focus:bg-white dark:focus:bg-[#121212] focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20 transition"
                 aria-label="Search problems"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer"
                 >
                   Clear
                 </button>
@@ -554,7 +554,7 @@ export default function PracticeList({
             <div className="flex items-center gap-2">
               <label
                 htmlFor="practice-section-select"
-                className="text-xs font-mono font-medium text-slate-500 whitespace-nowrap"
+                className="text-xs font-mono font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap"
               >
                 Subtopic:
               </label>
@@ -562,7 +562,7 @@ export default function PracticeList({
                 id="practice-section-select"
                 value={selectedSection}
                 onChange={(e) => setSelectedSection(e.target.value)}
-                className="rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2 text-xs sm:text-sm text-slate-700 focus:border-[#00D2B4] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20 cursor-pointer"
+                className="rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50/60 dark:bg-[#0D0D0D] px-3 py-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 focus:border-[#00D2B4] focus:bg-white dark:focus:bg-[#121212] focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20 cursor-pointer"
               >
                 <option value="all">All Subtopics</option>
                 {filteredSections.map((s) => (
@@ -574,14 +574,14 @@ export default function PracticeList({
             </div>
 
             {/* Status Filter Toggle */}
-            <div className="flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50/80 p-1">
+            <div className="flex items-center gap-1 rounded-xl border border-slate-200 dark:border-[#1F1F1F] bg-slate-50/80 dark:bg-[#0D0D0D] p-1">
               <button
                 type="button"
                 onClick={() => setStatusFilter("all")}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
                   statusFilter === "all"
-                    ? "bg-white text-slate-900 shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white dark:bg-[#1A1A1A] text-slate-900 dark:text-white shadow-2xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 All
@@ -591,8 +591,8 @@ export default function PracticeList({
                 onClick={() => setStatusFilter("unsolved")}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
                   statusFilter === "unsolved"
-                    ? "bg-white text-slate-900 shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white dark:bg-[#1A1A1A] text-slate-900 dark:text-white shadow-2xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 Unsolved
@@ -602,8 +602,8 @@ export default function PracticeList({
                 onClick={() => setStatusFilter("solved")}
                 className={`rounded-lg px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
                   statusFilter === "solved"
-                    ? "bg-teal-50 text-teal-800 shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-teal-50 dark:bg-[#00D2B4]/20 text-teal-800 dark:text-[#00D2B4] shadow-2xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
                 Solved ({isMounted ? solvedIds.length : 0})
@@ -612,9 +612,9 @@ export default function PracticeList({
           </div>
 
           {/* Difficulty Filter Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100 dark:border-[#1F1F1F]">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 mr-1">
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1">
                 Tier:
               </span>
               <button
@@ -622,8 +622,8 @@ export default function PracticeList({
                 onClick={() => setSelectedDifficulty("all")}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
                   selectedDifficulty === "all"
-                    ? "border-[#0F172A] bg-[#0F172A] text-white font-bold"
-                    : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    ? "border-[#0F172A] dark:border-[#00D2B4]/60 bg-[#0F172A] dark:bg-[#121212] text-white dark:text-[#00D2B4] font-bold"
+                    : "border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#161616] dark:hover:text-white"
                 }`}
               >
                 All Tiers ({difficultyCounts.all})
@@ -641,27 +641,27 @@ export default function PracticeList({
                     onClick={() => setSelectedDifficulty(isSelected ? "all" : d)}
                     className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition cursor-pointer ${
                       isSelected
-                        ? `${diffStyle.badge} ring-2 ring-offset-1 ring-slate-400 font-bold`
-                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                        ? `${diffStyle.badge} ring-2 ring-offset-1 ring-slate-400 dark:ring-[#00D2B4]/50 dark:ring-offset-black font-bold`
+                        : "border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#161616] dark:hover:text-white"
                     }`}
                   >
                     <span className={`w-1.5 h-1.5 rounded-full ${diffStyle.dot}`} />
                     <span>{DIFFICULTY_LABELS[d]}</span>
-                    <span className="text-[10px] text-slate-400 font-mono">({count})</span>
+                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono">({count})</span>
                   </button>
                 );
               })}
             </div>
 
             {/* View Mode Toggle: Grouped Curriculum vs Problem Table */}
-            <div className="flex items-center gap-1 bg-slate-100 rounded-xl p-1 font-mono text-xs">
+            <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#0D0D0D] dark:border dark:border-[#1F1F1F] rounded-xl p-1 font-mono text-xs">
               <button
                 type="button"
                 onClick={() => setViewMode("grouped")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition font-medium cursor-pointer ${
                   viewMode === "grouped"
-                    ? "bg-[#0F172A] text-white shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#0F172A] dark:bg-[#1A1A1A] text-white dark:text-[#00D2B4] shadow-2xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
                 title="NeetCode style grouped curriculum view"
               >
@@ -676,8 +676,8 @@ export default function PracticeList({
                 onClick={() => setViewMode("table")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition font-medium cursor-pointer ${
                   viewMode === "table"
-                    ? "bg-[#0F172A] text-white shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-[#0F172A] dark:bg-[#1A1A1A] text-white dark:text-[#00D2B4] shadow-2xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
                 title="LeetCode style problem table view"
               >
@@ -691,10 +691,10 @@ export default function PracticeList({
         </div>
 
         {/* Results Counter, Sorter & Reset */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono font-medium text-slate-500 px-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono font-medium text-slate-500 dark:text-slate-400 px-1">
           <div>
             Showing{" "}
-            <span className="font-bold text-[#0F172A]">
+            <span className="font-bold text-[#0F172A] dark:text-white">
               {filteredQuestions.length}
             </span>{" "}
             of {questions.length} drills
@@ -707,7 +707,7 @@ export default function PracticeList({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 cursor-pointer focus:outline-none"
+                className="rounded-lg border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] px-2 py-1 text-xs text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none"
               >
                 <option value="default">Default Order</option>
                 <option value="difficulty">Difficulty (Easy → Hard)</option>
@@ -725,7 +725,7 @@ export default function PracticeList({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="text-[#00A890] hover:text-teal-800 underline text-xs font-semibold cursor-pointer"
+                className="text-[#00A890] dark:text-[#00D2B4] hover:text-teal-800 dark:hover:text-[#00baa0] underline text-xs font-semibold cursor-pointer"
               >
                 Reset all filters
               </button>
@@ -737,8 +737,8 @@ export default function PracticeList({
             4. PROBLEM LIST RENDERING (GROUPED VS FLAT TABLE)
            ========================================================================= */}
         {filteredQuestions.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-2xs">
-            <div className="mx-auto w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
+          <div className="rounded-3xl border border-dashed border-slate-300 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-12 text-center shadow-2xs">
+            <div className="mx-auto w-12 h-12 rounded-2xl bg-slate-100 dark:bg-[#121212] flex items-center justify-center text-slate-400 dark:text-slate-500 mb-4">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -748,16 +748,16 @@ export default function PracticeList({
                 />
               </svg>
             </div>
-            <h3 className="text-base font-bold text-[#0F172A]">
+            <h3 className="text-base font-bold text-[#0F172A] dark:text-white">
               No matching drills found
             </h3>
-            <p className="mt-1 text-sm text-slate-500 max-w-sm mx-auto">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
               Try adjusting your search terms, difficulty tiers, or category subtopics.
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 transition cursor-pointer"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] dark:bg-[#161616] dark:border dark:border-[#1F1F1F] dark:hover:bg-[#202020] px-4 py-2 text-xs font-bold text-white transition cursor-pointer"
             >
               Clear all filters
             </button>
@@ -782,38 +782,38 @@ export default function PracticeList({
                   : 0;
               const catTheme = CATEGORY_THEMES[c.id] ?? {
                 label: c.name,
-                tag: "bg-slate-100 text-slate-700 border-slate-200",
-                dot: "bg-slate-400",
+                tag: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-[#141414] dark:text-slate-300 dark:border-[#222222]",
+                dot: "bg-slate-400 dark:bg-slate-500",
                 icon: "code",
               };
 
               return (
                 <div
                   key={c.id}
-                  className="rounded-2xl border border-slate-200/90 bg-white shadow-2xs overflow-hidden"
+                  className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs overflow-hidden"
                 >
                   {/* Domain Accordion Header */}
                   <div
                     onClick={() => toggleCategoryCollapse(c.id)}
-                    className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/40 border-b border-slate-200/80 cursor-pointer hover:bg-slate-50 transition"
+                    className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/40 dark:from-[#0D0D0D] dark:via-[#0D0D0D] dark:to-[#0D0D0D] border-b border-slate-200/80 dark:border-[#1F1F1F] cursor-pointer hover:bg-slate-50 dark:hover:bg-[#121212] transition"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span className={`w-2.5 h-2.5 rounded-full ${catTheme.dot}`} />
-                      <h3 className="text-base sm:text-lg font-bold text-[#0F172A] font-sans">
+                      <h3 className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-white font-sans">
                         {c.name}
                       </h3>
-                      <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-mono text-slate-600">
+                      <span className="rounded-md border border-slate-200 dark:border-[#1F1F1F] bg-white dark:bg-[#141414] px-2 py-0.5 text-xs font-mono text-slate-600 dark:text-slate-400">
                         {catQuestions.length} Drills
                       </span>
                     </div>
 
                     <div className="flex items-center gap-4 shrink-0 font-mono">
                       {/* Solved fraction & mini bar */}
-                      <div className="flex items-center gap-2 text-xs text-slate-500">
-                        <span className="font-bold text-[#0F172A]">{catSolved}</span>
+                      <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                        <span className="font-bold text-[#0F172A] dark:text-[#00D2B4]">{catSolved}</span>
                         <span>/</span>
                         <span>{catQuestions.length} Solved</span>
-                        <div className="hidden sm:block w-20 h-1.5 bg-slate-200 rounded-full overflow-hidden ml-1">
+                        <div className="hidden sm:block w-20 h-1.5 bg-slate-200 dark:bg-[#1F1F1F] rounded-full overflow-hidden ml-1">
                           <div
                             className="h-full bg-[#00D2B4] rounded-full transition-all"
                             style={{ width: `${catProgress}%` }}
@@ -825,7 +825,7 @@ export default function PracticeList({
                       <button
                         type="button"
                         aria-label="Toggle Domain"
-                        className="p-1 rounded-lg hover:bg-slate-200/60 text-slate-400 hover:text-slate-600 transition"
+                        className="p-1 rounded-lg hover:bg-slate-200/60 dark:hover:bg-[#1F1F1F] text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition"
                       >
                         <svg
                           className={`w-4 h-4 transition-transform ${
@@ -848,7 +848,7 @@ export default function PracticeList({
 
                   {/* Problem Rows */}
                   {!isCollapsed && (
-                    <div className="divide-y divide-slate-100">
+                    <div className="divide-y divide-slate-100 dark:divide-[#1F1F1F]">
                       {catQuestions.map((q, idx) => renderProblemRow(q, idx))}
                     </div>
                   )}
@@ -860,9 +860,9 @@ export default function PracticeList({
           /* =========================================================================
              MODE 2: LEETCODE-STYLE UNIFIED PROBLEM TABLE
              ========================================================================= */
-          <div className="rounded-2xl border border-slate-200/90 bg-white shadow-2xs overflow-hidden">
+          <div className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] shadow-2xs overflow-hidden">
             {/* Table Header Bar */}
-            <div className="hidden sm:flex items-center justify-between px-6 py-3 bg-slate-50/90 border-b border-slate-200/80 font-mono text-xs font-bold text-slate-500 uppercase tracking-wider">
+            <div className="hidden sm:flex items-center justify-between px-6 py-3 bg-slate-50/90 dark:bg-[#0D0D0D] border-b border-slate-200/80 dark:border-[#1F1F1F] font-mono text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               <div className="flex items-center gap-3.5 flex-1 min-w-0">
                 <span className="w-5 text-center">Status</span>
                 <span className="w-6">#</span>
@@ -877,7 +877,7 @@ export default function PracticeList({
             </div>
 
             {/* Table Rows */}
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-slate-100 dark:divide-[#1F1F1F]">
               {filteredQuestions.map((q, idx) => renderProblemRow(q, idx))}
             </div>
           </div>

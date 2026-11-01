@@ -214,7 +214,7 @@ export default function AcademyLecturesView({
             onClick={() => setSelectedChapterIdx(null)}
             className={`shrink-0 rounded-xl px-4 py-2 text-xs font-mono font-semibold transition-all cursor-pointer ${
               selectedChapterIdx === null
-                ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold shadow-xs"
+                ? "bg-slate-900 text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] font-bold shadow-xs"
                 : "bg-white dark:bg-[#0D0D0D] border border-slate-200/90 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-[#333333]"
             }`}
           >

@@ -71,12 +71,12 @@ export function Pagination({
     >
       {/* Results Count Summary */}
       {totalItems !== undefined && (
-        <div className="text-xs font-mono text-slate-500 order-2 sm:order-1">
+        <div className="text-xs font-mono text-slate-500 dark:text-slate-400 order-2 sm:order-1">
           Showing{" "}
-          <span className="font-bold text-[#0F172A]">
+          <span className="font-bold text-[#0F172A] dark:text-white">
             {startIdx}–{endIdx}
           </span>{" "}
-          of <span className="font-bold text-[#0F172A]">{totalItems}</span>{" "}
+          of <span className="font-bold text-[#0F172A] dark:text-white">{totalItems}</span>{" "}
           {itemName}
         </div>
       )}
@@ -92,8 +92,8 @@ export function Pagination({
             aria-label="Previous page"
             className={`inline-flex items-center justify-center gap-1 h-9 px-3 rounded-xl border text-xs font-semibold transition cursor-pointer ${
               currentPage <= 1
-                ? "border-slate-200/60 bg-slate-50 text-slate-300 cursor-not-allowed"
-                : "border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-2xs"
+                ? "border-slate-200/60 bg-slate-50 text-slate-300 dark:border-[#1F1F1F] dark:bg-[#0A0A0A] dark:text-slate-600 cursor-not-allowed"
+                : "border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 dark:border-[#1F1F1F] dark:bg-[#0D0D0D] dark:text-slate-300 dark:hover:bg-[#161616] dark:hover:text-white shadow-2xs"
             }`}
           >
             <span>←</span>
@@ -107,7 +107,7 @@ export function Pagination({
                 return (
                   <span
                     key={`ellipsis-${idx}`}
-                    className="flex h-9 w-8 items-center justify-center font-mono text-xs text-slate-400 select-none"
+                    className="flex h-9 w-8 items-center justify-center font-mono text-xs text-slate-400 dark:text-slate-600 select-none"
                   >
                     …
                   </span>
@@ -124,8 +124,8 @@ export function Pagination({
                   onClick={() => onPageChange(p)}
                   className={`flex h-9 min-w-9 items-center justify-center rounded-xl px-2.5 font-mono text-xs font-bold transition cursor-pointer ${
                     isCurrent
-                      ? "bg-[#0F172A] text-white shadow-xs border border-[#0F172A]"
-                      : "border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300"
+                      ? "bg-[#0F172A] text-white shadow-xs border border-[#0F172A] dark:bg-[#161616] dark:border-[#00D2B4]/60 dark:text-[#00D2B4]"
+                      : "border border-slate-200/80 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 dark:border-[#1F1F1F] dark:bg-[#0D0D0D] dark:text-slate-400 dark:hover:bg-[#161616] dark:hover:text-white"
                   }`}
                 >
                   {p}
@@ -142,8 +142,8 @@ export function Pagination({
             aria-label="Next page"
             className={`inline-flex items-center justify-center gap-1 h-9 px-3 rounded-xl border text-xs font-semibold transition cursor-pointer ${
               currentPage >= totalPages
-                ? "border-slate-200/60 bg-slate-50 text-slate-300 cursor-not-allowed"
-                : "border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 shadow-2xs"
+                ? "border-slate-200/60 bg-slate-50 text-slate-300 dark:border-[#1F1F1F] dark:bg-[#0A0A0A] dark:text-slate-600 cursor-not-allowed"
+                : "border-slate-200/90 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 dark:border-[#1F1F1F] dark:bg-[#0D0D0D] dark:text-slate-300 dark:hover:bg-[#161616] dark:hover:text-white shadow-2xs"
             }`}
           >
             <span className="hidden sm:inline">Next</span>

@@ -763,7 +763,7 @@ export default function HomeClient() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 bg-[#f7f9fb] rounded-2xl p-6 font-mono text-xs space-y-4 shadow-xs border-0">
+                  <div className="lg:col-span-5 bg-[#f7f9fb] dark:bg-[#121212] rounded-2xl p-6 font-mono text-xs space-y-4 shadow-xs border-0 dark:border dark:border-[#1F1F1F]">
                     <div>
                       <div className="text-slate-400 text-[10px] uppercase font-bold mb-2">
                         National Boards (Matric &amp; FSc)
@@ -771,48 +771,48 @@ export default function HomeClient() {
                       <div className="grid grid-cols-2 gap-2 text-center text-xs">
                         <Link
                           href="/academy/9th"
-                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                          className="p-2.5 rounded-xl bg-white dark:bg-[#181818] shadow-2xs hover:bg-[#CCFBF1]/40 dark:hover:bg-[#202020] font-bold text-slate-800 dark:text-white dark:border dark:border-[#262626] transition-colors border-0"
                         >
                           9th Grade
                         </Link>
                         <Link
                           href="/academy/10th"
-                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                          className="p-2.5 rounded-xl bg-white dark:bg-[#181818] shadow-2xs hover:bg-[#CCFBF1]/40 dark:hover:bg-[#202020] font-bold text-slate-800 dark:text-white dark:border dark:border-[#262626] transition-colors border-0"
                         >
                           10th Grade
                         </Link>
                         <Link
                           href="/academy/11th"
-                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                          className="p-2.5 rounded-xl bg-white dark:bg-[#181818] shadow-2xs hover:bg-[#CCFBF1]/40 dark:hover:bg-[#202020] font-bold text-slate-800 dark:text-white dark:border dark:border-[#262626] transition-colors border-0"
                         >
                           11th (FSc I)
                         </Link>
                         <Link
                           href="/academy/12th"
-                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                          className="p-2.5 rounded-xl bg-white dark:bg-[#181818] shadow-2xs hover:bg-[#CCFBF1]/40 dark:hover:bg-[#202020] font-bold text-slate-800 dark:text-white dark:border dark:border-[#262626] transition-colors border-0"
                         >
                           12th (FSc II)
                         </Link>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-200/60">
-                      <div className="text-[#00A890] text-[10px] uppercase font-bold mb-2 flex items-center justify-between">
+                    <div className="pt-3 border-t border-slate-200/60 dark:border-[#1F1F1F]">
+                      <div className="text-[#00A890] dark:text-[#00D2B4] text-[10px] uppercase font-bold mb-2 flex items-center justify-between">
                         <span>Cambridge International (CAIE)</span>
-                        <span className="text-[9px] bg-teal-50 px-1.5 py-0.5 rounded text-[#00A890] font-bold">
+                        <span className="text-[9px] bg-teal-50 dark:bg-[#00D2B4]/15 px-1.5 py-0.5 rounded text-[#00A890] dark:text-[#00D2B4] font-bold">
                           NEW
                         </span>
                       </div>
                       <div className="grid grid-cols-2 gap-2 text-center text-xs">
                         <Link
                           href="/academy/o-level"
-                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                          className="p-2.5 rounded-xl bg-white dark:bg-[#181818] shadow-2xs hover:bg-[#CCFBF1]/40 dark:hover:bg-[#202020] font-bold text-slate-800 dark:text-white dark:border dark:border-[#262626] transition-colors border-0"
                         >
                           O-Level / IGCSE
                         </Link>
                         <Link
                           href="/academy/a-level"
-                          className="p-2.5 rounded-xl bg-white shadow-2xs hover:bg-[#CCFBF1]/40 font-bold text-slate-800 transition-colors border-0"
+                          className="p-2.5 rounded-xl bg-white dark:bg-[#181818] shadow-2xs hover:bg-[#CCFBF1]/40 dark:hover:bg-[#202020] font-bold text-slate-800 dark:text-white dark:border dark:border-[#262626] transition-colors border-0"
                         >
                           A-Level (AS &amp; A2)
                         </Link>
@@ -874,15 +874,15 @@ export default function HomeClient() {
                     </div>
                   </div>
 
-                  <div className="lg:col-span-5 bg-[#f7f9fb] rounded-2xl p-6 font-mono text-xs space-y-2 shadow-xs border-0">
+                  <div className="lg:col-span-5 bg-[#f7f9fb] dark:bg-[#121212] rounded-2xl p-6 font-mono text-xs space-y-2 shadow-xs border-0 dark:border dark:border-[#1F1F1F]">
                     <div className="text-slate-400 text-[10px] uppercase font-bold">
                       Supported Boards
                     </div>
-                    <div className="bg-white shadow-xs p-4 rounded-xl text-[11px] space-y-1 border-0">
+                    <div className="bg-white dark:bg-[#181818] shadow-xs p-4 rounded-xl text-[11px] space-y-1 border-0 dark:border dark:border-[#222222] dark:text-slate-300">
                       <div>Federal Board (FBISE Islamabad)</div>
                       <div>Punjab Boards (BISE Lahore, Rawalpindi, Multan)</div>
                       <div>Khyber Pakhtunkhwa &amp; Sindh Boards</div>
-                      <div className="text-[#047857] font-bold pt-1">
+                      <div className="text-[#047857] dark:text-[#00D2B4] font-bold pt-1">
                         Aligned with latest SLO syllabus
                       </div>
                     </div>
@@ -896,17 +896,17 @@ export default function HomeClient() {
         {/* =========================================================================
             6. THE FOUR PLATFORM GATEWAYS (CLEAN BORDERLESS ROWS)
            ========================================================================= */}
-        <section className="bg-white border-b border-slate-200/60">
-          <div className="border-b border-slate-100 hover:bg-[#f7f9fb] transition-colors">
+        <section className="bg-white dark:bg-[#000000] border-b border-slate-200/60 dark:border-[#1F1F1F]">
+          <div className="border-b border-slate-100 dark:border-[#1F1F1F] hover:bg-[#f7f9fb] dark:hover:bg-[#121212] transition-colors">
             <div className="mx-auto max-w-7xl px-6 py-12 sm:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1 max-w-2xl">
                 <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#00D2B4]">
                   PLATFORM HUB 01
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white">
                   Interactive AI Lab (33+ Workstations)
                 </h3>
-                <p className="text-slate-600 text-sm leading-relaxed font-sans">
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-sans">
                   Directly manipulate 3D eigenvalues, interact with real-time
                   neural boundaries, inspect quantization loss, and tune LoRA
                   adapters.
@@ -914,7 +914,7 @@ export default function HomeClient() {
               </div>
               <Link
                 href="/ai-lab"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] dark:bg-[#181818] dark:hover:bg-[#222222] dark:border dark:border-[#262626] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
               >
                 <span>Launch AI Lab</span>
                 <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">
@@ -924,16 +924,16 @@ export default function HomeClient() {
             </div>
           </div>
 
-          <div className="border-b border-slate-100 hover:bg-[#f7f9fb] transition-colors">
+          <div className="border-b border-slate-100 dark:border-[#1F1F1F] hover:bg-[#f7f9fb] dark:hover:bg-[#121212] transition-colors">
             <div className="mx-auto max-w-7xl px-6 py-12 sm:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1 max-w-2xl">
-                <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#059669]">
+                <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#059669] dark:text-[#00D2B4]">
                   PLATFORM HUB 02
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white">
                   STEM Academy &amp; Board Prep
                 </h3>
-                <p className="text-slate-600 text-sm leading-relaxed font-sans">
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-sans">
                   Rigorous STEM foundations across National Boards (Matric &amp; FSc) and
                   Cambridge International (O-Level 4024 &amp; A-Level 9709), with interactive 3D simulations
                   and classified topical past papers.
@@ -941,7 +941,7 @@ export default function HomeClient() {
               </div>
               <Link
                 href="/academy"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] dark:bg-[#181818] dark:hover:bg-[#222222] dark:border dark:border-[#262626] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
               >
                 <span>Explore Academy</span>
                 <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">
@@ -951,16 +951,16 @@ export default function HomeClient() {
             </div>
           </div>
 
-          <div className="border-b border-slate-100 hover:bg-[#f7f9fb] transition-colors">
+          <div className="border-b border-slate-100 dark:border-[#1F1F1F] hover:bg-[#f7f9fb] dark:hover:bg-[#121212] transition-colors">
             <div className="mx-auto max-w-7xl px-6 py-12 sm:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1 max-w-2xl">
-                <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#8B5CF6]">
+                <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#8B5CF6] dark:text-[#A78BFA]">
                   PLATFORM HUB 03
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white">
                   Practice Arena
                 </h3>
-                <p className="text-slate-600 text-sm leading-relaxed font-sans">
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-sans">
                   Implement vector dot products, derive cross-entropy
                   backpropagation, and code neural forward passes with live test
                   evaluation.
@@ -968,7 +968,7 @@ export default function HomeClient() {
               </div>
               <Link
                 href="/practice"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] dark:bg-[#181818] dark:hover:bg-[#222222] dark:border dark:border-[#262626] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
               >
                 <span>Enter Practice Arena</span>
                 <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">
@@ -978,16 +978,16 @@ export default function HomeClient() {
             </div>
           </div>
 
-          <div className="hover:bg-[#f7f9fb] transition-colors">
+          <div className="hover:bg-[#f7f9fb] dark:hover:bg-[#121212] transition-colors">
             <div className="mx-auto max-w-7xl px-6 py-12 sm:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1 max-w-2xl">
-                <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#B45309]">
+                <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#B45309] dark:text-[#FBB05B]">
                   PLATFORM HUB 04
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white">
                   2026 AI &amp; STEM Roadmap
                 </h3>
-                <p className="text-slate-600 text-sm leading-relaxed font-sans">
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-sans">
                   Stage 0 to Stage 5 complete learning sequence, connecting
                   high-school mathematics and physics directly to modern LLM
                   engineering.
@@ -995,7 +995,7 @@ export default function HomeClient() {
               </div>
               <Link
                 href="/roadmap"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] dark:bg-[#181818] dark:hover:bg-[#222222] dark:border dark:border-[#262626] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
               >
                 <span>View Full Roadmap</span>
                 <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">
@@ -1009,15 +1009,15 @@ export default function HomeClient() {
         {/* =========================================================================
             7. FREQUENTLY ASKED QUESTIONS (ACCORDION IN BORDERLESS ELEVATED CARD)
            ========================================================================= */}
-        <section className="bg-[#f7f9fb] pt-16 pb-8 sm:pt-24 sm:pb-12 px-6">
+        <section className="bg-[#f7f9fb] dark:bg-[#000000] pt-16 pb-8 sm:pt-24 sm:pb-12 px-6">
           <div className="mx-auto max-w-4xl space-y-8">
             <div className="text-center space-y-2">
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
                 Frequently Asked Questions
               </h2>
             </div>
 
-            <div className="rounded-3xl bg-white p-6 sm:p-10 shadow-[0_12px_45px_-10px_rgba(15,23,42,0.06)] border-0 divide-y divide-slate-100">
+            <div className="rounded-3xl bg-white dark:bg-[#0D0D0D] p-6 sm:p-10 shadow-[0_12px_45px_-10px_rgba(15,23,42,0.06)] border-0 dark:border dark:border-[#1F1F1F] divide-y divide-slate-100 dark:divide-[#1F1F1F]">
               {[
                 {
                   q: "Is this platform really 100% free forever?",
@@ -1040,15 +1040,15 @@ export default function HomeClient() {
                   <button
                     type="button"
                     onClick={() => toggleFaq(idx)}
-                    className="w-full text-left flex items-center justify-between text-base font-bold text-[#0F172A] hover:text-[#00D2B4] transition-colors cursor-pointer"
+                    className="w-full text-left flex items-center justify-between text-base font-bold text-[#0F172A] dark:text-white hover:text-[#00D2B4] dark:hover:text-[#00D2B4] transition-colors cursor-pointer"
                   >
                     <span>{item.q}</span>
-                    <span className="font-mono text-xl text-slate-400">
+                    <span className="font-mono text-xl text-slate-400 dark:text-slate-500">
                       {openFaq === idx ? "−" : "+"}
                     </span>
                   </button>
                   {openFaq === idx && (
-                    <p className="mt-3 text-sm text-slate-600 leading-relaxed font-sans pr-8">
+                    <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans pr-8">
                       {item.a}
                     </p>
                   )}
@@ -1061,8 +1061,8 @@ export default function HomeClient() {
         {/* =========================================================================
             8. HIGH-IMPACT BOTTOM CTA BANNER (ROUNDED BLACK CARD WITH FAQ-MATCHED BG)
            ========================================================================= */}
-        <section className="bg-[#f7f9fb] pt-8 pb-16 sm:pt-12 sm:pb-24 px-6">
-          <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] text-white py-16 sm:py-20 px-6 sm:px-12 text-center shadow-2xl shadow-slate-900/15 relative overflow-hidden">
+        <section className="bg-[#f7f9fb] dark:bg-[#000000] pt-8 pb-16 sm:pt-12 sm:pb-24 px-6">
+          <div className="mx-auto max-w-7xl rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] dark:from-[#091017] dark:via-[#070D12] dark:to-[#04070A] dark:border dark:border-[#1F1F1F] text-white py-16 sm:py-20 px-6 sm:px-12 text-center shadow-2xl shadow-slate-900/15 relative overflow-hidden">
             <div className="mx-auto max-w-3xl space-y-6 relative z-10">
               <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight uppercase leading-tight">
                 Build Real Intelligence.

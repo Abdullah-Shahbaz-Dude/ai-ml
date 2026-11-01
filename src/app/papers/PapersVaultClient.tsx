@@ -162,32 +162,32 @@ export default function PapersVaultClient() {
   }, [filteredStemBooks, stemPage, STEM_PER_PAGE]);
 
   return (
-    <div className="min-h-screen bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
+    <div className="min-h-screen bg-[#f7f9fb] text-[#0F172A] dark:bg-[#000000] dark:text-[#E5E5E5] transition-colors selection:bg-[#CCFBF1] selection:text-[#0F766E]">
       {/* =========================================================================
           1. BOLD, MONUMENTAL HERO (IDENTICAL TO WHOLE WEBSITE BRAND DESIGN)
          ========================================================================= */}
-      <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
+      <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] dark:border-[#1F1F1F] dark:bg-[#000000] px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
         <div className="mx-auto max-w-7xl">
           {/* Massive Oversized Bold Typography */}
           <div className="space-y-1 sm:space-y-2 max-w-6xl">
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
               Explore
             </h1>
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
+            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex flex-wrap items-baseline gap-4">
               <span>Seminal</span>
               <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                 papers.
               </span>
             </h1>
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tighter text-slate-400 dark:text-slate-500 uppercase leading-[0.9]">
               And Canon Tech Books.
             </h1>
           </div>
 
           {/* Asymmetric Subtitle & Action Grid */}
-          <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-6 sm:pt-8">
+          <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 dark:border-[#1F1F1F] pt-6 sm:pt-8">
             <div className="lg:col-span-8">
-              <p className="text-lg sm:text-xl font-medium text-slate-700 leading-snug max-w-3xl">
+              <p className="text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-300 leading-snug max-w-3xl">
                 The foundational research publications that forged modern artificial intelligence from first principles, 
                 authoritative computer science textbooks, and official high-school STEM curricula.
               </p>
@@ -196,14 +196,14 @@ export default function PapersVaultClient() {
             <div className="lg:col-span-4 flex items-center lg:justify-end gap-3">
               <a
                 href="#vault-catalog"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3 text-xs font-bold text-white hover:bg-[#1E293B] transition-all shadow-xs"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-3 text-xs font-bold text-white hover:bg-[#1E293B] dark:bg-[#161616] dark:border dark:border-[#262626] dark:hover:bg-[#202020] transition-all shadow-xs"
               >
                 <span>Browse Vault</span>
                 <span className="text-[#00D2B4]">↓</span>
               </a>
               <Link
                 href="/ai-lab"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-[#0F172A] border border-slate-200/80 shadow-2xs hover:border-[#00D2B4] hover:bg-slate-50 transition-all"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-xs font-bold text-[#0F172A] border border-slate-200/80 shadow-2xs hover:border-[#00D2B4] hover:bg-slate-50 dark:bg-[#121212] dark:border-[#1F1F1F] dark:text-white dark:hover:bg-[#1A1A1A] transition-all"
               >
                 <span>33+ Labs</span>
                 <span className="text-[#00D2B4]">●</span>
@@ -216,37 +216,37 @@ export default function PapersVaultClient() {
       {/* =========================================================================
           2. STANDALONE HIGH-TRUST 4-DISCIPLINE METRICS BAR
          ========================================================================= */}
-      <section className="border-b border-slate-200/60 bg-white py-8 px-6 font-mono shadow-2xs">
+      <section className="border-b border-slate-200/60 bg-white dark:border-[#1F1F1F] dark:bg-[#000000] py-8 px-6 font-mono shadow-2xs">
         <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           <div className="border-l-[3px] border-[#00D2B4] pl-4">
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
               12+
             </div>
-            <div className="text-xs uppercase text-slate-500 mt-1">
+            <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
               Landmark Papers
             </div>
           </div>
           <div className="border-l-[3px] border-[#8B5CF6] pl-4">
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
               6 Canon
             </div>
-            <div className="text-xs uppercase text-slate-500 mt-1">
+            <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
               Deep AI Books
             </div>
           </div>
           <div className="border-l-[3px] border-[#FBB05B] pl-4">
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
               10 Textbooks
             </div>
-            <div className="text-xs uppercase text-slate-500 mt-1">
+            <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
               STEM Board Curricula
             </div>
           </div>
           <div className="border-l-[3px] border-[#52C69D] pl-4">
-            <div className="text-3xl sm:text-4xl font-extrabold text-[#047857] font-sans">
+            <div className="text-3xl sm:text-4xl font-extrabold text-[#047857] dark:text-[#00D2B4] font-sans">
               100%
             </div>
-            <div className="text-xs uppercase text-slate-500 mt-1">
+            <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
               Open Access ArXiv
             </div>
           </div>
@@ -258,8 +258,8 @@ export default function PapersVaultClient() {
          ========================================================================= */}
       <main id="vault-catalog" className="mx-auto max-w-7xl px-6 py-12 scroll-mt-20">
         {/* Dual-Vault Master Tab Switcher */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
-          <div className="inline-flex rounded-xl bg-slate-200/70 p-1">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-[#1F1F1F] pb-6">
+          <div className="inline-flex rounded-xl bg-slate-200/70 dark:bg-[#0D0D0D] dark:border dark:border-[#1F1F1F] p-1">
             <button
               type="button"
               onClick={() => {
@@ -268,14 +268,14 @@ export default function PapersVaultClient() {
               }}
               className={`flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === "research"
-                  ? "bg-[#0F172A] text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#161616] dark:text-[#00D2B4] dark:border dark:border-[#00D2B4]/40"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414]"
               }`}
             >
               <span className="material-symbols-outlined text-[18px]">science</span>
               <span>AI &amp; Foundation Research</span>
               <span className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
-                activeTab === "research" ? "bg-teal-500/20 text-[#00D2B4]" : "bg-slate-300 text-slate-700"
+                activeTab === "research" ? "bg-teal-500/20 text-[#00D2B4] dark:bg-[#00D2B4]/15 dark:text-[#00D2B4]" : "bg-slate-300 text-slate-700 dark:bg-[#1A1A1A] dark:text-slate-400"
               }`}>
                 {LANDMARK_PAPERS.length + SEMINAL_BOOKS.length}
               </span>
@@ -289,14 +289,14 @@ export default function PapersVaultClient() {
               }}
               className={`flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeTab === "stem"
-                  ? "bg-[#0F172A] text-white shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#161616] dark:text-[#00D2B4] dark:border dark:border-[#00D2B4]/40"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414]"
               }`}
             >
               <span className="material-symbols-outlined text-[18px]">menu_book</span>
               <span>STEM &amp; Board Textbooks</span>
               <span className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
-                activeTab === "stem" ? "bg-teal-500/20 text-[#00D2B4]" : "bg-slate-300 text-slate-700"
+                activeTab === "stem" ? "bg-teal-500/20 text-[#00D2B4] dark:bg-[#00D2B4]/15 dark:text-[#00D2B4]" : "bg-slate-300 text-slate-700 dark:bg-[#1A1A1A] dark:text-slate-400"
               }`}>
                 {STEM_TEXTBOOKS.length}
               </span>
@@ -331,7 +331,7 @@ export default function PapersVaultClient() {
                   ? "Search papers, authors, equations..."
                   : "Search textbooks, chapters, topics..."
               }
-              className="w-full rounded-full border border-slate-200/90 bg-white py-2.5 pr-8 pl-10 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 shadow-2xs transition-all focus:border-[#00D2B4] focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20"
+              className="w-full rounded-full border border-slate-200/90 bg-white py-2.5 pr-8 pl-10 text-xs sm:text-sm text-[#0F172A] placeholder-slate-400 shadow-2xs transition-all focus:border-[#00D2B4] focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20 dark:bg-[#0D0D0D] dark:border-[#1F1F1F] dark:text-white dark:placeholder-slate-500 dark:focus:border-[#00D2B4]"
             />
             {searchQuery && (
               <button
@@ -341,7 +341,7 @@ export default function PapersVaultClient() {
                   setPapersPage(1);
                   setStemPage(1);
                 }}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
               >
                 Clear
               </button>
@@ -358,10 +358,10 @@ export default function PapersVaultClient() {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               {/* Type Switcher */}
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   View:
                 </span>
-                <div className="inline-flex rounded-xl border border-slate-200/90 bg-white p-1 shadow-2xs">
+                <div className="inline-flex rounded-xl border border-slate-200/90 bg-white dark:border-[#1F1F1F] dark:bg-[#0D0D0D] p-1 shadow-2xs">
                   <button
                     type="button"
                     onClick={() => {
@@ -370,8 +370,8 @@ export default function PapersVaultClient() {
                     }}
                     className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                       researchFilter === "all"
-                        ? "bg-[#0F172A] text-white shadow-xs"
-                        : "text-slate-600 hover:text-[#0F172A]"
+                        ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#161616] dark:text-white dark:border dark:border-[#262626]"
+                        : "text-slate-600 hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414]"
                     }`}
                   >
                     All Vault
@@ -384,8 +384,8 @@ export default function PapersVaultClient() {
                     }}
                     className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                       researchFilter === "papers"
-                        ? "bg-[#0F172A] text-white shadow-xs"
-                        : "text-slate-600 hover:text-[#0F172A]"
+                        ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#161616] dark:text-white dark:border dark:border-[#262626]"
+                        : "text-slate-600 hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414]"
                     }`}
                   >
                     Papers ({filteredPapers.length})
@@ -397,8 +397,8 @@ export default function PapersVaultClient() {
                     }}
                     className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                       researchFilter === "books"
-                        ? "bg-[#0F172A] text-white shadow-xs"
-                        : "text-slate-600 hover:text-[#0F172A]"
+                        ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#161616] dark:text-white dark:border dark:border-[#262626]"
+                        : "text-slate-600 hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414]"
                     }`}
                   >
                     Canon Books ({filteredBooks.length})
@@ -431,8 +431,8 @@ export default function PapersVaultClient() {
                         }}
                         className={`rounded-full px-3.5 py-1 text-xs font-bold transition-all cursor-pointer ${
                           isActive
-                            ? "bg-[#0F172A] text-white shadow-xs"
-                            : "border border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
+                            ? "bg-[#0F172A] text-white shadow-xs dark:bg-[#161616] dark:text-[#00D2B4] dark:border dark:border-[#00D2B4]/40"
+                            : "border border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50 dark:border-[#1F1F1F] dark:bg-[#0D0D0D] dark:text-slate-400 dark:hover:border-[#333333] dark:hover:text-white dark:hover:bg-[#161616]"
                         }`}
                       >
                         {cat}
@@ -448,20 +448,20 @@ export default function PapersVaultClient() {
               <div id="papers-list-section" className="scroll-mt-24">
                 <div className="flex items-center justify-between mb-5">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                       Landmark Research Papers
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                       The foundational research breakthroughs that shaped modern artificial intelligence from first principles.
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-slate-500">
-                    Showing <span className="font-bold text-[#0F172A]">{filteredPapers.length}</span> papers
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                    Showing <span className="font-bold text-[#0F172A] dark:text-white">{filteredPapers.length}</span> papers
                   </span>
                 </div>
 
                 {filteredPapers.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">
+                  <div className="rounded-2xl border border-dashed border-slate-300 bg-white dark:border-[#1F1F1F] dark:bg-[#0A0A0A] p-12 text-center text-sm text-slate-500 dark:text-slate-400">
                     No papers found matching "{searchQuery}".
                   </div>
                 ) : (
@@ -470,35 +470,35 @@ export default function PapersVaultClient() {
                       {paginatedPapers.map((paper) => (
                         <article
                           key={paper.id}
-                          className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-2xs hover:border-[#00D2B4] hover:shadow-md transition-all"
+                          className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-2xs hover:border-[#00D2B4] hover:shadow-md dark:border-[#1F1F1F] dark:bg-[#0A0A0A] dark:hover:border-[#00D2B4]/60 dark:hover:bg-[#0D0D0D] transition-all"
                         >
                           <div>
                             {/* Clean Top Meta Header */}
-                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-[#1F1F1F] pb-3">
                               <div className="flex items-center gap-2">
-                                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-mono font-bold text-slate-700">
+                                <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-mono font-bold text-slate-700 dark:bg-[#161616] dark:border dark:border-[#222222] dark:text-slate-300">
                                   {paper.year}
                                 </span>
-                                <span className="text-xs font-semibold text-slate-500">
+                                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                                   {paper.venue}
                                 </span>
                               </div>
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F766E] border border-teal-200/60">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#0F766E] border border-teal-200/60 dark:bg-[#00D2B4]/10 dark:text-[#00D2B4] dark:border-[#00D2B4]/30">
                                 <span className="h-1.5 w-1.5 rounded-full bg-[#00D2B4]" />
                                 {paper.category}
                               </span>
                             </div>
 
                             {/* Title & Clean Lead Author */}
-                            <h3 className="mt-3.5 text-base sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#00A890] transition-colors leading-snug">
+                            <h3 className="mt-3.5 text-base sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#00A890] dark:text-white dark:group-hover:text-[#00D2B4] transition-colors leading-snug">
                               {paper.title}
                             </h3>
-                            <p className="mt-1 text-xs font-medium text-slate-500">
+                            <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
                               {paper.leadAuthor || paper.authors}
                             </p>
 
                             {/* Unboxed Fluid Breakthrough Takeaway */}
-                            <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-3">
+                            <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 sm:line-clamp-3">
                               {paper.breakthrough}
                             </p>
 
@@ -507,7 +507,7 @@ export default function PapersVaultClient() {
                               {paper.tags.slice(0, 3).map((tag) => (
                                 <span
                                   key={tag}
-                                  className="rounded-md bg-slate-100/90 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-600"
+                                  className="rounded-md bg-slate-100/90 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-600 dark:bg-[#141414] dark:border dark:border-[#222222] dark:text-slate-300"
                                 >
                                   {tag}
                                 </span>
@@ -516,7 +516,7 @@ export default function PapersVaultClient() {
 
                             {/* Optional On-Demand Equation Accordion */}
                             {expandedEquations[paper.id] && paper.keyEquation && (
-                              <div className="mt-3.5 rounded-xl bg-slate-900 p-3 text-teal-200 font-mono text-xs overflow-x-auto border border-slate-800">
+                              <div className="mt-3.5 rounded-xl bg-slate-900 p-3 text-teal-200 font-mono text-xs overflow-x-auto border border-slate-800 dark:bg-[#080808] dark:border-[#1F1F1F]">
                                 <div className="text-[10px] font-mono uppercase tracking-wider text-[#00D2B4] mb-1 flex items-center justify-between">
                                   <span>Core Formulation</span>
                                   <button
@@ -535,9 +535,9 @@ export default function PapersVaultClient() {
                           </div>
 
                           {/* Clean Balanced Footer Actions */}
-                          <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5">
+                          <div className="mt-5 flex items-center justify-between border-t border-slate-100 dark:border-[#1F1F1F] pt-3.5">
                             <div className="flex items-center gap-2 sm:gap-3">
-                              <span className="text-[11px] font-mono font-medium text-slate-400">
+                              <span className="text-[11px] font-mono font-medium text-slate-400 dark:text-slate-500">
                                 {paper.citations}
                               </span>
                               {paper.keyEquation && (
@@ -546,8 +546,8 @@ export default function PapersVaultClient() {
                                   onClick={() => toggleEquation(paper.id)}
                                   className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[10px] font-mono font-semibold transition-all cursor-pointer ${
                                     expandedEquations[paper.id]
-                                      ? "bg-teal-100 text-[#0F766E] border border-teal-300"
-                                      : "text-slate-500 hover:text-[#0F172A] hover:bg-slate-100 border border-transparent"
+                                      ? "bg-teal-100 text-[#0F766E] border border-teal-300 dark:bg-[#00D2B4]/20 dark:text-[#00D2B4] dark:border-[#00D2B4]/40"
+                                      : "text-slate-500 hover:text-[#0F172A] hover:bg-slate-100 border border-transparent dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#1A1A1A]"
                                   }`}
                                   title="Toggle core equation"
                                 >
@@ -562,7 +562,7 @@ export default function PapersVaultClient() {
                                 href={paper.arxivUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#0F172A] transition-colors shadow-2xs"
+                                className="inline-flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#0F172A] dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#1A1A1A] dark:hover:border-[#333333] transition-colors shadow-2xs"
                               >
                                 <span>Abstract</span>
                                 <span className="material-symbols-outlined text-[13px]">open_in_new</span>
@@ -571,7 +571,7 @@ export default function PapersVaultClient() {
                                 href={paper.pdfUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#1E293B] transition-colors shadow-xs"
+                                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#1E293B] dark:bg-[#161616] dark:border dark:border-[#262626] dark:hover:bg-[#202020] dark:text-white transition-colors shadow-xs"
                               >
                                 <span>PDF</span>
                                 <span className="text-[#00D2B4]">↓</span>
@@ -594,7 +594,7 @@ export default function PapersVaultClient() {
                       totalItems={filteredPapers.length}
                       pageSize={PAPERS_PER_PAGE}
                       itemName="papers"
-                      className="mt-8 border-t border-slate-200/80 pt-6"
+                      className="mt-8 border-t border-slate-200/80 dark:border-[#1F1F1F] pt-6"
                     />
                   </>
                 )}
@@ -604,22 +604,22 @@ export default function PapersVaultClient() {
             {/* Seminal AI Books Section */}
             {(researchFilter === "all" || researchFilter === "books") && (
               <div className="pt-6">
-                <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-6">
+                <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-[#1F1F1F] pb-4 mb-6">
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+                    <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                       Seminal AI &amp; Tech Books
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                       Definitive canon textbooks with deep mathematical foundations, official open-access editions, and physical printings.
                     </p>
                   </div>
-                  <span className="font-mono text-xs text-slate-500 hidden sm:inline-block">
-                    Showing <span className="font-bold text-[#0F172A]">{filteredBooks.length}</span> canon books
+                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400 hidden sm:inline-block">
+                    Showing <span className="font-bold text-[#0F172A] dark:text-white">{filteredBooks.length}</span> canon books
                   </span>
                 </div>
 
                 {filteredBooks.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">
+                  <div className="rounded-2xl border border-dashed border-slate-300 bg-white dark:border-[#1F1F1F] dark:bg-[#0A0A0A] p-12 text-center text-sm text-slate-500 dark:text-slate-400">
                     No books found matching "{searchQuery}".
                   </div>
                 ) : (
@@ -627,7 +627,7 @@ export default function PapersVaultClient() {
                     {filteredBooks.map((book) => (
                       <div
                         key={book.id}
-                        className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-2xs hover:border-[#00D2B4] hover:shadow-md transition-all"
+                        className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-2xs hover:border-[#00D2B4] hover:shadow-md dark:border-[#1F1F1F] dark:bg-[#0A0A0A] dark:hover:border-[#00D2B4]/60 dark:hover:bg-[#0D0D0D] transition-all"
                       >
                         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
                           {/* 3D Physical Book Cover Visual Preview */}
@@ -637,23 +637,23 @@ export default function PapersVaultClient() {
 
                           {/* Metadata & Description */}
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                              <span className="font-mono text-xs font-bold text-slate-500">
+                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-[#1F1F1F] pb-2">
+                              <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
                                 {book.year} · {book.pages}p
                               </span>
-                              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">
+                              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:bg-[#161616] dark:border dark:border-[#222222] dark:text-slate-300">
                                 {book.level}
                               </span>
                             </div>
 
-                            <h3 className="mt-2.5 text-base sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#00A890] transition-colors leading-snug">
+                            <h3 className="mt-2.5 text-base sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#00A890] dark:text-white dark:group-hover:text-[#00D2B4] transition-colors leading-snug">
                               {book.title}
                             </h3>
-                            <div className="text-xs font-medium text-slate-500 mt-0.5">
+                            <div className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
                               By {book.author}
                             </div>
 
-                            <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
                               {book.summary}
                             </p>
 
@@ -662,7 +662,7 @@ export default function PapersVaultClient() {
                               {book.keyTopics.slice(0, 3).map((topic, i) => (
                                 <span
                                   key={i}
-                                  className="rounded-md bg-slate-100/90 px-2 py-0.5 text-[10px] font-medium text-slate-600"
+                                  className="rounded-md bg-slate-100/90 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-[#141414] dark:border dark:border-[#222222] dark:text-slate-300"
                                 >
                                   {topic}
                                 </span>
@@ -672,11 +672,11 @@ export default function PapersVaultClient() {
                         </div>
 
                         {/* Clean Actions: Get Physical Copy & Read Free Online */}
-                        <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+                        <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-[#1F1F1F] pt-3.5">
                           <button
                             type="button"
                             onClick={() => setActivePhysicalBook(book)}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#0F172A] transition-colors shadow-2xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#0F172A] dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#1A1A1A] transition-colors shadow-2xs cursor-pointer"
                           >
                             <span>Get Physical Copy</span>
                             <span className="text-slate-400">📖</span>
@@ -686,7 +686,7 @@ export default function PapersVaultClient() {
                             href={book.readUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#1E293B] transition-colors shadow-xs"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#1E293B] dark:bg-[#161616] dark:border dark:border-[#262626] dark:hover:bg-[#202020] dark:text-white transition-colors shadow-xs"
                           >
                             <span>Read Free Online</span>
                             <span className="text-[#00D2B4]">↗</span>
@@ -707,10 +707,10 @@ export default function PapersVaultClient() {
         {activeTab === "stem" && (
           <div className="mt-8 space-y-8">
             {/* Filter Bar */}
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-white dark:bg-[#0A0A0A] p-4 rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] shadow-2xs">
               {/* Grade Filter */}
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Grade:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -732,8 +732,8 @@ export default function PapersVaultClient() {
                         }}
                         className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[#0F172A] text-white shadow-2xs"
-                            : "text-slate-600 hover:bg-slate-100"
+                            ? "bg-[#0F172A] text-white shadow-2xs dark:bg-[#161616] dark:text-[#00D2B4] dark:border dark:border-[#00D2B4]/40"
+                            : "text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414]"
                         }`}
                       >
                         {g.label}
@@ -745,7 +745,7 @@ export default function PapersVaultClient() {
 
               {/* Subject Filter */}
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   Subject:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -761,8 +761,8 @@ export default function PapersVaultClient() {
                         }}
                         className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-teal-50 border border-teal-300 text-[#0F766E]"
-                            : "text-slate-600 hover:bg-slate-100"
+                            ? "bg-teal-50 border border-teal-300 text-[#0F766E] dark:bg-[#00D2B4]/15 dark:border-[#00D2B4]/40 dark:text-[#00D2B4]"
+                            : "text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414]"
                         }`}
                       >
                         {subj === "all" ? "All Subjects" : subj}
@@ -777,20 +777,20 @@ export default function PapersVaultClient() {
             <div id="stem-textbooks-header" className="scroll-mt-24">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+                  <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                     Official Board Curricula &amp; Textbooks
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
                     Punjab Curriculum &amp; Textbook Board (PCTB) and Federal Board aligned syllabi with interactive Theory of Intelligence lessons.
                   </p>
                 </div>
-                <span className="font-mono text-xs text-slate-500">
-                  Showing <span className="font-bold text-[#0F172A]">{filteredStemBooks.length}</span> textbooks
+                <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                  Showing <span className="font-bold text-[#0F172A] dark:text-white">{filteredStemBooks.length}</span> textbooks
                 </span>
               </div>
 
               {filteredStemBooks.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center text-sm text-slate-500">
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white dark:border-[#1F1F1F] dark:bg-[#0A0A0A] p-12 text-center text-sm text-slate-500 dark:text-slate-400">
                   No textbooks found matching your filters.
                 </div>
               ) : (
@@ -799,7 +799,7 @@ export default function PapersVaultClient() {
                     {paginatedStemBooks.map((tb) => (
                       <div
                         key={tb.id}
-                        className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-2xs hover:border-[#00D2B4] hover:shadow-md transition-all"
+                        className="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-2xs hover:border-[#00D2B4] hover:shadow-md dark:border-[#1F1F1F] dark:bg-[#0A0A0A] dark:hover:border-[#00D2B4]/60 dark:hover:bg-[#0D0D0D] transition-all"
                       >
                         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
                           {/* 3D Physical Board Textbook Visual Preview */}
@@ -809,23 +809,23 @@ export default function PapersVaultClient() {
 
                           {/* Textbook Metadata & Description */}
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                              <span className="font-mono text-xs font-bold text-slate-500">
+                            <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-[#1F1F1F] pb-2">
+                              <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
                                 Class {tb.grade} · {tb.chaptersCount} Units
                               </span>
-                              <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-[#0F766E] border border-teal-200/60 truncate max-w-[130px]">
+                              <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-[#0F766E] border border-teal-200/60 dark:bg-[#00D2B4]/10 dark:text-[#00D2B4] dark:border-[#00D2B4]/30 truncate max-w-[130px]">
                                 {tb.board}
                               </span>
                             </div>
 
-                            <h3 className="mt-2.5 text-base sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#00A890] transition-colors leading-snug">
+                            <h3 className="mt-2.5 text-base sm:text-lg font-bold tracking-tight text-[#0F172A] group-hover:text-[#00A890] dark:text-white dark:group-hover:text-[#00D2B4] transition-colors leading-snug">
                               {tb.title}
                             </h3>
-                            <div className="text-xs font-semibold text-[#00A890] mt-0.5">
+                            <div className="text-xs font-semibold text-[#00A890] dark:text-[#00D2B4] mt-0.5">
                               {tb.subject} Board Curriculum
                             </div>
 
-                            <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
                               {tb.description}
                             </p>
 
@@ -834,7 +834,7 @@ export default function PapersVaultClient() {
                               {tb.coreTopics.slice(0, 3).map((topic, i) => (
                                 <span
                                   key={i}
-                                  className="rounded-md bg-slate-100/90 px-2 py-0.5 text-[10px] font-medium text-slate-600"
+                                  className="rounded-md bg-slate-100/90 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-[#141414] dark:border dark:border-[#222222] dark:text-slate-300"
                                 >
                                   {topic}
                                 </span>
@@ -844,10 +844,10 @@ export default function PapersVaultClient() {
                         </div>
 
                         {/* Footer Actions: Strictly Educational (Zero Commerce) */}
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3.5">
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 dark:border-[#1F1F1F] pt-3.5">
                           <Link
                             href={tb.practiceHref}
-                            className="text-xs font-semibold text-slate-500 hover:text-[#0F172A] transition-colors flex items-center gap-1"
+                            className="text-xs font-semibold text-slate-500 hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white transition-colors flex items-center gap-1"
                           >
                             <span>Past Papers &amp; Quizzes</span>
                             <span className="text-slate-400">↗</span>
@@ -858,7 +858,7 @@ export default function PapersVaultClient() {
                               href={tb.portalUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#0F172A] transition-colors shadow-2xs"
+                              className="inline-flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:text-[#0F172A] dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-slate-300 dark:hover:text-white dark:hover:bg-[#1A1A1A] transition-colors shadow-2xs"
                             >
                               <span>Official PDF</span>
                               <span className="text-[#00D2B4]">↓</span>
@@ -866,7 +866,7 @@ export default function PapersVaultClient() {
 
                             <Link
                               href={tb.academyHref}
-                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#1E293B] transition-colors shadow-xs"
+                              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#1E293B] dark:bg-[#161616] dark:border dark:border-[#262626] dark:hover:bg-[#202020] transition-colors shadow-xs"
                             >
                               <span>Interactive Lessons</span>
                               <span className="text-[#00D2B4]">→</span>
@@ -889,7 +889,7 @@ export default function PapersVaultClient() {
                     totalItems={filteredStemBooks.length}
                     pageSize={STEM_PER_PAGE}
                     itemName="textbooks"
-                    className="mt-8 border-t border-slate-200/80 pt-6"
+                    className="mt-8 border-t border-slate-200/80 dark:border-[#1F1F1F] pt-6"
                   />
                 </>
               )}
@@ -924,7 +924,7 @@ export default function PapersVaultClient() {
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="flex items-center gap-2.5 rounded-2xl bg-[#0F172A] px-5 py-3 text-xs font-bold text-white shadow-2xl hover:bg-slate-800 transition-all border border-slate-700 cursor-pointer hover:scale-105"
+            className="flex items-center gap-2.5 rounded-2xl bg-[#0F172A] px-5 py-3 text-xs font-bold text-white shadow-2xl hover:bg-slate-800 dark:bg-[#161616] dark:border dark:border-[#262626] dark:hover:bg-[#202020] transition-all border border-slate-700 cursor-pointer hover:scale-105"
           >
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#00D2B4] text-[10px] text-slate-900 font-extrabold">
               {cartItems.reduce((acc, it) => acc + it.quantity, 0)}

@@ -1357,25 +1357,25 @@ export default function RoadmapHubClient() {
         : nodes.filter((n) => n.level === activeLevel);
 
     return (
-      <div className="mt-6 pt-6 border-t border-slate-200/80 space-y-5 animate-in fade-in slide-in-from-top-2 duration-200">
+      <div className="mt-6 pt-6 border-t border-slate-200/80 dark:border-[#1F1F1F] space-y-5 animate-in fade-in slide-in-from-top-2 duration-200">
         {/* Drawer Header Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100 dark:border-[#1F1F1F]">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-[20px] text-[#00A890]">
               schema
             </span>
             <div>
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 dark:text-white">
                 Visual Flowchart Pathway: {title}
               </div>
-              <div className="text-[11px] text-slate-500 font-sans">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
                 Progressive learning trajectory from bedrock fundamentals to production
               </div>
             </div>
           </div>
 
           {/* Flow Mode Switcher (Node Cards vs Mermaid Diagram) */}
-          <div className="flex items-center gap-1 p-0.5 bg-slate-100 rounded-xl text-xs font-bold self-start sm:self-auto">
+          <div className="flex items-center gap-1 p-0.5 bg-slate-100 dark:bg-[#121212] dark:border dark:border-[#1F1F1F] rounded-xl text-xs font-bold self-start sm:self-auto">
             <button
               type="button"
               onClick={() =>
@@ -1383,8 +1383,8 @@ export default function RoadmapHubClient() {
               }
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
                 activeMode === "nodes"
-                  ? "bg-white text-[#0F172A] shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white dark:bg-[#1C1C1C] text-[#0F172A] dark:text-[#00D2B4] shadow-2xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               <span>Connected Flow</span>
@@ -1416,8 +1416,8 @@ export default function RoadmapHubClient() {
               }}
               className={`px-3 py-1.5 rounded-lg transition cursor-pointer ${
                 activeMode === "mermaid"
-                  ? "bg-white text-[#0F172A] shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-white dark:bg-[#1C1C1C] text-[#0F172A] dark:text-[#00D2B4] shadow-2xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               <span>Mermaid Diagram</span>
@@ -1432,17 +1432,17 @@ export default function RoadmapHubClient() {
             {
               id: "beginner",
               label: "🌱 Basic / Beginner",
-              badgeColor: "text-emerald-700 bg-emerald-50 border-emerald-200",
+              badgeColor: "text-emerald-700 bg-emerald-50 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/50",
             },
             {
               id: "intermediate",
               label: "⚡ Intermediate",
-              badgeColor: "text-amber-700 bg-amber-50 border-amber-200",
+              badgeColor: "text-amber-700 bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/50",
             },
             {
               id: "advanced",
               label: "🚀 Advanced / Production",
-              badgeColor: "text-purple-700 bg-purple-50 border-purple-200",
+              badgeColor: "text-purple-700 bg-purple-50 border-purple-200 dark:bg-purple-950/40 dark:text-purple-400 dark:border-purple-800/50",
             },
           ].map((lvl) => (
             <button
@@ -1456,8 +1456,8 @@ export default function RoadmapHubClient() {
               }
               className={`px-3 py-1.5 rounded-xl border transition cursor-pointer ${
                 activeLevel === lvl.id
-                  ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
-                  : "bg-white border-slate-200/80 text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-[#0F172A] dark:bg-[#161616] text-white dark:text-[#00D2B4] border-[#0F172A] dark:border-[#00D2B4]/60 shadow-xs"
+                  : "bg-white dark:bg-[#0D0D0D] border-slate-200/80 dark:border-[#1F1F1F] text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-[#141414] hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               {lvl.label}
@@ -1478,36 +1478,36 @@ export default function RoadmapHubClient() {
                   {/* Directional Downward Connector to next node */}
                   {idx > 0 && (
                     <div className="flex items-center justify-center -my-1 py-1">
-                      <span className="material-symbols-outlined text-[16px] text-slate-300">
+                      <span className="material-symbols-outlined text-[16px] text-slate-300 dark:text-slate-600">
                         arrow_downward
                       </span>
                     </div>
                   )}
 
-                  <div className="rounded-2xl border border-slate-200/90 bg-[#f8fafc] p-4 hover:border-slate-300 transition-all">
+                  <div className="rounded-2xl border border-slate-200/90 dark:border-[#1F1F1F] bg-[#f8fafc] dark:bg-[#0D0D0D] p-4 hover:border-slate-300 dark:hover:border-[#2A2A2A] transition-all">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                       {/* Left: Step Info */}
                       <div className="space-y-1 flex-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 shadow-2xs">
+                          <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#222222] text-slate-700 dark:text-slate-300 shadow-2xs">
                             Step {node.step}
                           </span>
                           <span
                             className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-md border ${
                               isBeginner
-                                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                                ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-800/50"
                                 : isIntermediate
-                                ? "bg-amber-50 text-amber-700 border-amber-200"
-                                : "bg-purple-50 text-purple-700 border-purple-200"
+                                ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-800/50"
+                                : "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-400 dark:border-purple-800/50"
                             }`}
                           >
                             {node.levelLabel}
                           </span>
                         </div>
-                        <h4 className="text-sm font-bold text-[#0F172A]">
+                        <h4 className="text-sm font-bold text-[#0F172A] dark:text-white">
                           {node.title}
                         </h4>
-                        <p className="text-xs text-slate-600 leading-relaxed">
+                        <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                           {node.description}
                         </p>
 
@@ -1516,7 +1516,7 @@ export default function RoadmapHubClient() {
                           {node.keySkills.map((sk, sIdx) => (
                             <span
                               key={sIdx}
-                              className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white border border-slate-200/80 text-slate-600"
+                              className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-white dark:bg-[#141414] border border-slate-200/80 dark:border-[#222222] text-slate-600 dark:text-slate-400"
                             >
                               {sk}
                             </span>
@@ -1529,7 +1529,7 @@ export default function RoadmapHubClient() {
                         {node.labSlug && (
                           <Link
                             href={`/ai-lab?lab=${node.labSlug}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 border border-teal-200 text-[#00A890] text-xs font-bold hover:bg-teal-100/70 transition shadow-2xs cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 dark:bg-[#00D2B4]/15 border border-teal-200 dark:border-[#00D2B4]/30 text-[#00A890] dark:text-[#00D2B4] text-xs font-bold hover:bg-teal-100/70 dark:hover:bg-[#00D2B4]/25 transition shadow-2xs cursor-pointer"
                           >
                             <Beaker className="h-3.5 w-3.5" />
                             <span>Launch Simulation</span>
@@ -1537,7 +1537,7 @@ export default function RoadmapHubClient() {
                         )}
                         <Link
                           href={node.lessonHref}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-bold hover:bg-slate-800 transition shadow-2xs cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F172A] dark:bg-[#141414] dark:border dark:border-[#1F1F1F] dark:hover:bg-[#1E1E1E] text-white text-xs font-bold hover:bg-slate-800 transition shadow-2xs cursor-pointer"
                         >
                           <span>Read Lesson</span>
                           <ArrowRight className="h-3.5 w-3.5 text-[#00D2B4]" />
@@ -1553,9 +1553,9 @@ export default function RoadmapHubClient() {
 
         {/* Mermaid SVG Diagram Mode */}
         {activeMode === "mermaid" && (
-          <div className="min-h-[160px] p-4 bg-[#f8fafc] rounded-2xl border border-slate-100 flex items-center justify-center overflow-auto">
+          <div className="min-h-[160px] p-4 bg-[#f8fafc] dark:bg-[#070707] rounded-2xl border border-slate-100 dark:border-[#1F1F1F] flex items-center justify-center overflow-auto">
             {renderingCardSvg[cardId] ? (
-              <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
+              <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500 font-mono">
                 <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#00D2B4] border-t-transparent" />
                 <span>Rendering flowchart...</span>
               </div>
@@ -1565,7 +1565,7 @@ export default function RoadmapHubClient() {
                 className="w-full flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"
               />
             ) : (
-              <div className="text-xs text-slate-400 font-mono">
+              <div className="text-xs text-slate-400 dark:text-slate-500 font-mono">
                 Diagram not rendered
               </div>
             )}
@@ -1576,33 +1576,33 @@ export default function RoadmapHubClient() {
   };
 
   return (
-    <div className="w-full bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24">
+    <div className="w-full bg-[#f7f9fb] dark:bg-[#000000] text-[#0F172A] dark:text-[#E5E5E5] selection:bg-[#CCFBF1] selection:text-[#0F766E] pb-24 transition-colors">
       <div className="relative">
         {/* =========================================================================
             1. MONUMENTAL HERO SECTION (EDITORIAL 3-LINE SIGNATURE)
            ========================================================================= */}
-        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <section className="relative border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-7xl">
             {/* Massive Bold Headlines (3 Lines) */}
             <div className="space-y-1 sm:space-y-2 max-w-6xl">
-              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
                 Architect
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
                 <span>Your Learning</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   pathway.
                 </span>
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 dark:text-slate-600 uppercase leading-[0.9]">
                 From Bedrock to Frontier.
               </h1>
             </div>
 
             {/* Asymmetric Subtitle & Dual Action CTA */}
-            <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
+            <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 dark:border-[#1F1F1F] pt-8 sm:pt-10">
               <div className="lg:col-span-7">
-                <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl font-sans">
+                <p className="text-xl sm:text-2xl font-medium text-slate-700 dark:text-slate-300 leading-snug max-w-2xl font-sans">
                   The unified pedagogical architecture bridging secondary STEM
                   bedrock, university-grade vector spaces, deep neural compute
                   graphs, generative LLMs, and scalable production systems.
@@ -1618,7 +1618,7 @@ export default function RoadmapHubClient() {
                     const el = document.getElementById("roadmap-deck");
                     el?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] dark:bg-[#121212] dark:border dark:border-[#1F1F1F] dark:hover:bg-[#1A1A1A] dark:hover:border-[#00D2B4]/40 px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
                 >
                   <span>Explore AI/ML Roadmap</span>
                   <span className="text-[#00D2B4] font-mono text-sm group-hover:translate-x-1 transition-transform">
@@ -1632,7 +1632,7 @@ export default function RoadmapHubClient() {
                     const el = document.getElementById("roadmap-deck");
                     el?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] transition-all hover:bg-slate-50 shadow-sm active:scale-95 border-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#0D0D0D] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white transition-all hover:bg-slate-50 dark:hover:bg-[#161616] shadow-sm active:scale-95 border border-slate-200/80 dark:border-[#1F1F1F] cursor-pointer"
                 >
                   <span>STEM Academic Track</span>
                   <span className="text-[#00D2B4] font-mono text-xs">↓</span>
@@ -1645,37 +1645,37 @@ export default function RoadmapHubClient() {
         {/* =========================================================================
             2. HIGH-TRUST METRICS BAR (CRISP WHITE WITH 4-DISCIPLINE ACCENTS)
            ========================================================================= */}
-        <section className="border-b border-slate-200/60 bg-white py-10 px-6 font-mono shadow-2xs">
+        <section className="border-b border-slate-200/60 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] py-10 px-6 font-mono shadow-2xs">
           <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             <div className="border-l-[3px] border-[#00D2B4] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 10
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 AI / ML Career Phases
               </div>
             </div>
             <div className="border-l-[3px] border-[#8B5CF6] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 4
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 STEM Board Levels (9–12)
               </div>
             </div>
             <div className="border-l-[3px] border-[#FBB05B] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 37+
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 Interactive Lab Simulations
               </div>
             </div>
             <div className="border-l-[3px] border-[#047857] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#047857] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#047857] dark:text-emerald-400 font-sans">
                 0.0s
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 Setup Friction (Client WASM)
               </div>
             </div>
@@ -1685,16 +1685,16 @@ export default function RoadmapHubClient() {
         {/* =========================================================================
             3. INTERACTIVE PATH ADVISOR: "WHERE SHOULD I START?"
            ========================================================================= */}
-        <section className="border-b border-slate-200/60 bg-[#f7f9fb] py-14 sm:py-20 px-6">
+        <section className="border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] py-14 sm:py-20 px-6">
           <div className="mx-auto max-w-7xl">
-            <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-2xs">
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-slate-100">
+            <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-6 sm:p-10 shadow-2xs">
+              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-8 border-b border-slate-100 dark:border-[#1F1F1F]">
                 <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#00A890]">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
                     <Sparkles className="h-4 w-4 text-[#00D2B4]" />
                     <span>Personalized Curriculum Advisor</span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
                     Not sure where to begin? Answer two quick questions.
                   </h2>
                 </div>
@@ -1703,7 +1703,7 @@ export default function RoadmapHubClient() {
               <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 {/* Question 1: What is your primary objective? */}
                 <div className="space-y-3">
-                  <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+                  <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     1. What is your current goal or role?
                   </label>
                   <div className="grid grid-cols-2 gap-2 text-xs font-bold">
@@ -1719,8 +1719,8 @@ export default function RoadmapHubClient() {
                         onClick={() => setQuizRole(opt.id as any)}
                         className={`p-3 rounded-xl border text-left transition cursor-pointer ${
                           quizRole === opt.id
-                            ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
-                            : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                            ? "bg-[#0F172A] dark:bg-[#161616] text-white dark:text-[#00D2B4] border-[#0F172A] dark:border-[#00D2B4]/60 shadow-xs"
+                            : "bg-slate-50 dark:bg-[#0D0D0D] border-slate-200 dark:border-[#1F1F1F] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#141414]"
                         }`}
                       >
                         {opt.label}
@@ -1731,7 +1731,7 @@ export default function RoadmapHubClient() {
 
                 {/* Question 2: What is your current experience level? */}
                 <div className="space-y-3">
-                  <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+                  <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     2. What is your prior background in Math & Code?
                   </label>
                   <div className="grid grid-cols-3 gap-2 text-xs font-bold">
@@ -1746,8 +1746,8 @@ export default function RoadmapHubClient() {
                         onClick={() => setQuizLevel(opt.id as any)}
                         className={`p-3 rounded-xl border text-center transition cursor-pointer ${
                           quizLevel === opt.id
-                            ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
-                            : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+                            ? "bg-[#0F172A] dark:bg-[#161616] text-white dark:text-[#00D2B4] border-[#0F172A] dark:border-[#00D2B4]/60 shadow-xs"
+                            : "bg-slate-50 dark:bg-[#0D0D0D] border-slate-200 dark:border-[#1F1F1F] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#141414]"
                         }`}
                       >
                         {opt.label}
@@ -1758,21 +1758,21 @@ export default function RoadmapHubClient() {
               </div>
 
               {/* Dynamic Recommendation Card */}
-              <div className="mt-8 rounded-2xl bg-teal-50/70 border border-teal-200/80 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="mt-8 rounded-2xl bg-teal-50/70 dark:bg-[#0D0D0D] border border-teal-200/80 dark:border-[#1F1F1F] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="rounded-md bg-white border border-teal-200 px-2.5 py-0.5 text-[11px] font-mono font-bold text-[#00A890]">
+                  <span className="rounded-md bg-white dark:bg-[#161616] border border-teal-200 dark:border-[#00D2B4]/30 px-2.5 py-0.5 text-[11px] font-mono font-bold text-[#00A890] dark:text-[#00D2B4]">
                     {currentRec.phaseBadge}
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A]">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-white">
                     {currentRec.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
                     {currentRec.desc}
                   </p>
                 </div>
                 <Link
                   href={currentRec.href}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-2.5 text-xs font-bold text-white hover:bg-slate-800 transition shadow-xs cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] dark:bg-[#121212] dark:border dark:border-[#1F1F1F] dark:hover:bg-[#1A1A1A] px-5 py-2.5 text-xs font-bold text-white hover:bg-slate-800 transition shadow-xs cursor-pointer shrink-0"
                 >
                   <span>Start Recommended Unit</span>
                   <ArrowRight className="h-3.5 w-3.5 text-[#00D2B4]" />
@@ -1788,25 +1788,25 @@ export default function RoadmapHubClient() {
         <section id="roadmap-deck" className="py-12 sm:py-16 px-6">
           <div className="mx-auto max-w-7xl space-y-8">
             {/* Header & Section Title */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200/70">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200/70 dark:border-[#1F1F1F]">
               <div className="space-y-1">
-                <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                   Select Educational Track
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
                   Curriculum Roadmaps
                 </h2>
               </div>
 
               {/* View Mode Toggle: Cards vs Visual Flowchart */}
-              <div className="flex items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200/80 shadow-2xs">
+              <div className="flex items-center gap-1.5 p-1 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setViewMode("cards")}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     viewMode === "cards"
-                      ? "bg-[#0F172A] text-white shadow-xs"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      ? "bg-[#0F172A] dark:bg-[#161616] text-white dark:text-[#00D2B4] shadow-xs"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#141414]"
                   }`}
                 >
                   <Layers className="h-3.5 w-3.5 text-[#00D2B4]" />
@@ -1817,8 +1817,8 @@ export default function RoadmapHubClient() {
                   onClick={() => setViewMode("flowchart")}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     viewMode === "flowchart"
-                      ? "bg-[#0F172A] text-white shadow-xs"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      ? "bg-[#0F172A] dark:bg-[#161616] text-white dark:text-[#00D2B4] shadow-xs"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#141414]"
                   }`}
                 >
                   <Workflow className="h-3.5 w-3.5 text-[#00D2B4]" />
@@ -1835,33 +1835,33 @@ export default function RoadmapHubClient() {
                 onClick={() => setSelectedTrack("aiml")}
                 className={`text-left p-6 rounded-3xl border transition-all cursor-pointer relative overflow-hidden group ${
                   selectedTrack === "aiml"
-                    ? "bg-white border-[#0F172A] shadow-md ring-2 ring-[#0F172A]/10"
-                    : "bg-white/80 border-slate-200/80 hover:bg-white hover:border-slate-300"
+                    ? "bg-white dark:bg-[#0D0D0D] border-[#0F172A] dark:border-[#00D2B4]/60 shadow-md ring-2 ring-[#0F172A]/10 dark:ring-[#00D2B4]/20"
+                    : "bg-white/80 dark:bg-[#0A0A0A] border-slate-200/80 dark:border-[#1F1F1F] hover:bg-white dark:hover:bg-[#121212] hover:border-slate-300 dark:hover:border-[#2A2A2A]"
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
                   <div
                     className={`h-10 w-10 rounded-2xl flex items-center justify-center font-mono font-bold transition ${
                       selectedTrack === "aiml"
-                        ? "bg-[#0F172A] text-[#00D2B4]"
-                        : "bg-slate-100 text-slate-700 group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                        ? "bg-[#0F172A] dark:bg-[#161616] text-[#00D2B4]"
+                        : "bg-slate-100 dark:bg-[#141414] text-slate-700 dark:text-slate-300 group-hover:bg-[#0F172A] dark:group-hover:bg-[#161616] group-hover:text-[#00D2B4]"
                     }`}
                   >
                     <Brain className="h-5 w-5" />
                   </div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-[#00A890]">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-[#00D2B4]/15 text-[#00A890] dark:text-[#00D2B4]">
                     10 Phases · 250+ Units
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-[#0F172A] mb-1">
+                <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-1">
                   AI & ML Engineering Career
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   From Python memory & vector geometry to Transformers, RAG, and
                   production vLLM serving.
                 </p>
                 {selectedTrack === "aiml" && (
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-bold text-[#00A890]">
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center gap-1.5 text-xs font-bold text-[#00A890] dark:text-[#00D2B4]">
                     <CheckCircle2 className="h-4 w-4" />
                     <span>Active Track</span>
                   </div>
@@ -1874,33 +1874,33 @@ export default function RoadmapHubClient() {
                 onClick={() => setSelectedTrack("stem")}
                 className={`text-left p-6 rounded-3xl border transition-all cursor-pointer relative overflow-hidden group ${
                   selectedTrack === "stem"
-                    ? "bg-white border-[#0F172A] shadow-md ring-2 ring-[#0F172A]/10"
-                    : "bg-white/80 border-slate-200/80 hover:bg-white hover:border-slate-300"
+                    ? "bg-white dark:bg-[#0D0D0D] border-[#0F172A] dark:border-[#00D2B4]/60 shadow-md ring-2 ring-[#0F172A]/10 dark:ring-[#00D2B4]/20"
+                    : "bg-white/80 dark:bg-[#0A0A0A] border-slate-200/80 dark:border-[#1F1F1F] hover:bg-white dark:hover:bg-[#121212] hover:border-slate-300 dark:hover:border-[#2A2A2A]"
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
                   <div
                     className={`h-10 w-10 rounded-2xl flex items-center justify-center font-mono font-bold transition ${
                       selectedTrack === "stem"
-                        ? "bg-[#0F172A] text-[#00D2B4]"
-                        : "bg-slate-100 text-slate-700 group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                        ? "bg-[#0F172A] dark:bg-[#161616] text-[#00D2B4]"
+                        : "bg-slate-100 dark:bg-[#141414] text-slate-700 dark:text-slate-300 group-hover:bg-[#0F172A] dark:group-hover:bg-[#161616] group-hover:text-[#00D2B4]"
                     }`}
                   >
                     <GraduationCap className="h-5 w-5" />
                   </div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-400">
                     Class 9–12 · Matric & FSc
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-[#0F172A] mb-1">
+                <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-1">
                   STEM Curriculum & Board Prep
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Secondary & intermediate board mastery covering Physics,
                   Mathematics, CS, and Chemistry.
                 </p>
                 {selectedTrack === "stem" && (
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-bold text-[#00A890]">
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center gap-1.5 text-xs font-bold text-[#00A890] dark:text-[#00D2B4]">
                     <CheckCircle2 className="h-4 w-4" />
                     <span>Active Track</span>
                   </div>
@@ -1913,33 +1913,33 @@ export default function RoadmapHubClient() {
                 onClick={() => setSelectedTrack("crosswalk")}
                 className={`text-left p-6 rounded-3xl border transition-all cursor-pointer relative overflow-hidden group ${
                   selectedTrack === "crosswalk"
-                    ? "bg-white border-[#0F172A] shadow-md ring-2 ring-[#0F172A]/10"
-                    : "bg-white/80 border-slate-200/80 hover:bg-white hover:border-slate-300"
+                    ? "bg-white dark:bg-[#0D0D0D] border-[#0F172A] dark:border-[#00D2B4]/60 shadow-md ring-2 ring-[#0F172A]/10 dark:ring-[#00D2B4]/20"
+                    : "bg-white/80 dark:bg-[#0A0A0A] border-slate-200/80 dark:border-[#1F1F1F] hover:bg-white dark:hover:bg-[#121212] hover:border-slate-300 dark:hover:border-[#2A2A2A]"
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
                   <div
                     className={`h-10 w-10 rounded-2xl flex items-center justify-center font-mono font-bold transition ${
                       selectedTrack === "crosswalk"
-                        ? "bg-[#0F172A] text-[#00D2B4]"
-                        : "bg-slate-100 text-slate-700 group-hover:bg-[#0F172A] group-hover:text-[#00D2B4]"
+                        ? "bg-[#0F172A] dark:bg-[#161616] text-[#00D2B4]"
+                        : "bg-slate-100 dark:bg-[#141414] text-slate-700 dark:text-slate-300 group-hover:bg-[#0F172A] dark:group-hover:bg-[#161616] group-hover:text-[#00D2B4]"
                     }`}
                   >
                     <Zap className="h-5 w-5" />
                   </div>
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400">
                     Curriculum Crosswalk
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-[#0F172A] mb-1">
+                <h3 className="text-lg font-bold text-[#0F172A] dark:text-white mb-1">
                   Pakistani STEM ⇄ Modern AI
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Direct bridges showing how matric and intermediate textbooks
                   power modern frontier AI algorithms.
                 </p>
                 {selectedTrack === "crosswalk" && (
-                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-bold text-[#00A890]">
+                  <div className="mt-4 pt-3 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center gap-1.5 text-xs font-bold text-[#00A890] dark:text-[#00D2B4]">
                     <CheckCircle2 className="h-4 w-4" />
                     <span>Active Track</span>
                   </div>
@@ -1951,35 +1951,35 @@ export default function RoadmapHubClient() {
                 5. CONTENT PRESENTATION: FLOWCHART DAG VIEW
                ===================================================================== */}
             {viewMode === "flowchart" && (
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xs space-y-4">
+              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-6 shadow-2xs space-y-4">
                 {/* Visual Flowchart Toolbar */}
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-[#1F1F1F]">
                   <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-lg text-[#00A890]">
+                    <span className="material-symbols-outlined text-lg text-[#00A890] dark:text-[#00D2B4]">
                       schema
                     </span>
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                       Visual Architecture Graph: {selectedTrack.toUpperCase()}
                     </span>
                   </div>
 
                   {/* Zoom Controls */}
-                  <div className="flex items-center gap-1 bg-slate-100 rounded-xl p-1 text-xs font-bold">
+                  <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#121212] dark:border dark:border-[#1F1F1F] rounded-xl p-1 text-xs font-bold">
                     <button
                       type="button"
                       onClick={() => setZoomScale((z) => Math.max(0.6, z - 0.15))}
-                      className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#1C1C1C] transition cursor-pointer"
                       title="Zoom Out"
                     >
                       <ZoomOut className="h-4 w-4" />
                     </button>
-                    <span className="px-2 font-mono text-[11px] text-slate-500">
+                    <span className="px-2 font-mono text-[11px] text-slate-500 dark:text-slate-400">
                       {Math.round(zoomScale * 100)}%
                     </span>
                     <button
                       type="button"
                       onClick={() => setZoomScale((z) => Math.min(1.8, z + 0.15))}
-                      className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#1C1C1C] transition cursor-pointer"
                       title="Zoom In"
                     >
                       <ZoomIn className="h-4 w-4" />
@@ -1987,7 +1987,7 @@ export default function RoadmapHubClient() {
                     <button
                       type="button"
                       onClick={() => setZoomScale(1)}
-                      className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-white transition cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-[#1C1C1C] transition cursor-pointer"
                       title="Reset Zoom"
                     >
                       <RotateCcw className="h-4 w-4" />
@@ -1997,7 +1997,7 @@ export default function RoadmapHubClient() {
 
                 {/* Individual Milestone Jump Bar */}
                 <div className="flex flex-wrap items-center gap-1.5 pb-2 text-xs">
-                  <span className="text-[11px] font-mono text-slate-500 font-semibold mr-1">
+                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 font-semibold mr-1">
                     Open Individual Visual Architecture:
                   </span>
                   {selectedTrack === "aiml" &&
@@ -2005,7 +2005,7 @@ export default function RoadmapHubClient() {
                       <Link
                         key={p.id}
                         href={`/roadmap/visual/${p.id}`}
-                        className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 hover:bg-teal-50 hover:border-teal-300 hover:text-[#00A890] transition font-bold"
+                        className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0D0D0D] border border-slate-200/80 dark:border-[#1F1F1F] text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-[#00D2B4]/15 hover:border-teal-300 dark:hover:border-[#00D2B4]/40 hover:text-[#00A890] dark:hover:text-[#00D2B4] transition font-bold"
                       >
                         Phase {p.num}
                       </Link>
@@ -2015,7 +2015,7 @@ export default function RoadmapHubClient() {
                       <Link
                         key={s.id}
                         href={`/roadmap/visual/${s.id}`}
-                        className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-slate-700 hover:bg-teal-50 hover:border-teal-300 hover:text-[#00A890] transition font-bold"
+                        className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0D0D0D] border border-slate-200/80 dark:border-[#1F1F1F] text-slate-700 dark:text-slate-300 hover:bg-teal-50 dark:hover:bg-[#00D2B4]/15 hover:border-teal-300 dark:hover:border-[#00D2B4]/40 hover:text-[#00A890] dark:hover:text-[#00D2B4] transition font-bold"
                       >
                         {s.grade}
                       </Link>
@@ -2023,9 +2023,9 @@ export default function RoadmapHubClient() {
                 </div>
 
                 {/* SVG Render Canvas */}
-                <div className="min-h-[420px] overflow-auto flex items-center justify-center p-4 bg-[#f8fafc] rounded-2xl border border-slate-100">
+                <div className="min-h-[420px] overflow-auto flex items-center justify-center p-4 bg-[#f8fafc] dark:bg-[#050505] rounded-2xl border border-slate-100 dark:border-[#1F1F1F]">
                   {isRenderingSvg ? (
-                    <div className="flex items-center gap-2 text-sm text-slate-400 font-mono">
+                    <div className="flex items-center gap-2 text-sm text-slate-400 dark:text-slate-500 font-mono">
                       <div className="h-4 w-4 animate-spin rounded-full border-2 border-[#00D2B4] border-t-transparent" />
                       <span>Synthesizing vector graph...</span>
                     </div>
@@ -2040,7 +2040,7 @@ export default function RoadmapHubClient() {
                       className="w-full flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"
                     />
                   ) : (
-                    <div className="text-xs text-slate-400 font-mono">
+                    <div className="text-xs text-slate-400 dark:text-slate-500 font-mono">
                       Generating diagram layout...
                     </div>
                   )}
@@ -2054,7 +2054,7 @@ export default function RoadmapHubClient() {
             {viewMode === "cards" && selectedTrack === "aiml" && (
               <div className="space-y-6">
                 {/* Secondary Horizon Filter Tabs */}
-                <div className="flex flex-wrap items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200/80 shadow-2xs text-xs font-bold">
+                <div className="flex flex-wrap items-center gap-1.5 p-1 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] shadow-2xs text-xs font-bold">
                   {[
                     { id: "all", label: "All 10 Phases" },
                     { id: "bedrock", label: "01. Bedrock Foundations" },
@@ -2067,8 +2067,8 @@ export default function RoadmapHubClient() {
                       onClick={() => setAimlFilter(tab.id as any)}
                       className={`px-3.5 py-2 rounded-xl transition cursor-pointer ${
                         aimlFilter === tab.id
-                          ? "bg-[#0F172A] text-white shadow-xs"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                          ? "bg-[#0F172A] dark:bg-[#161616] text-white dark:text-[#00D2B4] shadow-xs"
+                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#141414]"
                       }`}
                     >
                       {tab.label}
@@ -2081,28 +2081,28 @@ export default function RoadmapHubClient() {
                   {visibleAimlPhases.map((phase) => (
                     <div
                       key={phase.id}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs hover:shadow-sm transition-all"
+                      className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-6 sm:p-8 shadow-2xs hover:shadow-sm transition-all"
                     >
                       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
                         {/* Left Info Column */}
                         <div className="space-y-3 flex-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-teal-50 text-[#00A890]">
+                            <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-teal-50 dark:bg-[#00D2B4]/15 text-[#00A890] dark:text-[#00D2B4]">
                               {phase.badge}
                             </span>
-                            <span className="text-slate-300 font-mono text-xs">
+                            <span className="text-slate-300 dark:text-slate-700 font-mono text-xs">
                               /
                             </span>
-                            <span className="font-mono text-[11px] text-slate-500 font-medium">
+                            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                               {phase.scope}
                             </span>
                           </div>
 
-                          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+                          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                             {phase.title}
                           </h3>
 
-                          <p className="text-sm text-slate-600 leading-relaxed max-w-3xl">
+                          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
                             {phase.description}
                           </p>
 
@@ -2111,7 +2111,7 @@ export default function RoadmapHubClient() {
                             {phase.highlights.map((h, i) => (
                               <div
                                 key={i}
-                                className="flex items-center gap-2 text-xs text-slate-700"
+                                className="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300"
                               >
                                 <span className="h-1.5 w-1.5 rounded-full bg-[#00D2B4] shrink-0" />
                                 <span>{h}</span>
@@ -2121,12 +2121,12 @@ export default function RoadmapHubClient() {
                         </div>
 
                         {/* Right Action & Lab Bridge Column (3 Action Buttons) */}
-                        <div className="lg:w-72 lg:shrink-0 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-slate-100 pt-4 lg:pt-0 lg:pl-6">
+                        <div className="lg:w-72 lg:shrink-0 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-[#1F1F1F] pt-4 lg:pt-0 lg:pl-6">
                           <div className="space-y-1">
-                            <span className="text-[11px] font-mono uppercase text-slate-400 font-medium">
+                            <span className="text-[11px] font-mono uppercase text-slate-400 dark:text-slate-500 font-medium">
                               Estimated Study Pace
                             </span>
-                            <div className="text-sm font-bold text-[#0F172A]">
+                            <div className="text-sm font-bold text-[#0F172A] dark:text-white">
                               {phase.duration}
                             </div>
                           </div>
@@ -2135,13 +2135,13 @@ export default function RoadmapHubClient() {
                           {phase.labSlug && (
                             <Link
                               href={`/ai-lab?lab=${phase.labSlug}`}
-                              className="rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200/70 p-3 transition text-left group"
+                              className="rounded-2xl bg-slate-50 dark:bg-[#0D0D0D] hover:bg-slate-100 dark:hover:bg-[#141414] border border-slate-200/70 dark:border-[#1F1F1F] p-3 transition text-left group"
                             >
-                              <div className="flex items-center gap-2 text-[11px] font-mono font-bold text-[#00A890] mb-0.5">
+                              <div className="flex items-center gap-2 text-[11px] font-mono font-bold text-[#00A890] dark:text-[#00D2B4] mb-0.5">
                                 <Beaker className="h-3.5 w-3.5" />
                                 <span>INTERACTIVE LAB</span>
                               </div>
-                              <div className="text-xs font-bold text-[#0F172A] group-hover:text-[#00A890] transition truncate">
+                              <div className="text-xs font-bold text-[#0F172A] dark:text-white group-hover:text-[#00A890] dark:group-hover:text-[#00D2B4] transition truncate">
                                 {phase.labTitle}
                               </div>
                             </Link>
@@ -2152,7 +2152,7 @@ export default function RoadmapHubClient() {
                             {/* Button: Dedicated Visual Architecture Roadmap */}
                             <Link
                               href={`/roadmap/visual/${phase.id}`}
-                              className="inline-flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] px-4 py-3 text-xs font-bold text-white hover:bg-slate-800 transition shadow-2xs group"
+                              className="inline-flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] dark:bg-[#121212] dark:border dark:border-[#1F1F1F] dark:hover:bg-[#1A1A1A] px-4 py-3 text-xs font-bold text-white hover:bg-slate-800 transition shadow-2xs group"
                             >
                               <div className="flex items-center gap-2">
                                 <Workflow className="h-4 w-4 text-[#00D2B4]" />
@@ -2175,7 +2175,7 @@ export default function RoadmapHubClient() {
             {viewMode === "cards" && selectedTrack === "stem" && (
               <div className="space-y-6">
                 {/* Secondary Grade Filter Tabs */}
-                <div className="flex flex-wrap items-center gap-1.5 p-1 bg-white rounded-2xl border border-slate-200/80 shadow-2xs text-xs font-bold">
+                <div className="flex flex-wrap items-center gap-1.5 p-1 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] shadow-2xs text-xs font-bold">
                   {[
                     { id: "all", label: "All Classes (9th–12th)" },
                     { id: "9th", label: "Class 9th (Matric I)" },
@@ -2189,8 +2189,8 @@ export default function RoadmapHubClient() {
                       onClick={() => setStemFilter(tab.id as any)}
                       className={`px-3.5 py-2 rounded-xl transition cursor-pointer ${
                         stemFilter === tab.id
-                          ? "bg-[#0F172A] text-white shadow-xs"
-                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                          ? "bg-[#0F172A] dark:bg-[#161616] text-white dark:text-[#00D2B4] shadow-xs"
+                          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#141414]"
                       }`}
                     >
                       {tab.label}
@@ -2203,27 +2203,27 @@ export default function RoadmapHubClient() {
                   {visibleStemStages.map((stage) => (
                     <div
                       key={stage.id}
-                      className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs hover:shadow-sm transition-all"
+                      className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-6 sm:p-8 shadow-2xs hover:shadow-sm transition-all"
                     >
-                      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-slate-100">
+                      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-slate-100 dark:border-[#1F1F1F]">
                         <div className="space-y-2 flex-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-violet-50 text-violet-700">
+                            <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-400">
                               {stage.examBoard}
                             </span>
-                            <span className="text-slate-300 font-mono text-xs">
+                            <span className="text-slate-300 dark:text-slate-700 font-mono text-xs">
                               /
                             </span>
-                            <span className="font-mono text-[11px] text-slate-500 font-medium">
+                            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400 font-medium">
                               {stage.scope}
                             </span>
                           </div>
 
-                          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A]">
+                          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                             {stage.levelName}
                           </h3>
 
-                          <p className="text-sm text-slate-600 leading-relaxed max-w-3xl">
+                          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
                             {stage.description}
                           </p>
                         </div>
@@ -2233,13 +2233,13 @@ export default function RoadmapHubClient() {
                           {/* Button 1: Lab Link */}
                           <Link
                             href={`/ai-lab?lab=${stage.labSlug}`}
-                            className="rounded-2xl bg-teal-50/60 hover:bg-teal-50 border border-teal-200/80 p-3 transition text-left group"
+                            className="rounded-2xl bg-teal-50/60 dark:bg-[#0D0D0D] hover:bg-teal-50 dark:hover:bg-[#141414] border border-teal-200/80 dark:border-[#1F1F1F] p-3 transition text-left group"
                           >
-                            <div className="flex items-center gap-2 text-[11px] font-mono font-bold text-[#00A890] mb-0.5">
+                            <div className="flex items-center gap-2 text-[11px] font-mono font-bold text-[#00A890] dark:text-[#00D2B4] mb-0.5">
                               <Beaker className="h-3.5 w-3.5" />
                               <span>LINKED EXPERIMENT</span>
                             </div>
-                            <div className="text-xs font-bold text-[#0F172A] group-hover:text-[#00A890] transition truncate">
+                            <div className="text-xs font-bold text-[#0F172A] dark:text-white group-hover:text-[#00A890] dark:group-hover:text-[#00D2B4] transition truncate">
                               {stage.labTitle}
                             </div>
                           </Link>
@@ -2247,7 +2247,7 @@ export default function RoadmapHubClient() {
                           {/* Button: Dedicated Visual Architecture Roadmap */}
                           <Link
                             href={`/roadmap/visual/${stage.id}`}
-                            className="inline-flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] px-4 py-3 text-xs font-bold text-white hover:bg-slate-800 transition shadow-2xs group"
+                            className="inline-flex items-center justify-between gap-2 rounded-xl bg-[#0F172A] dark:bg-[#121212] dark:border dark:border-[#1F1F1F] dark:hover:bg-[#1A1A1A] px-4 py-3 text-xs font-bold text-white hover:bg-slate-800 transition shadow-2xs group"
                           >
                             <div className="flex items-center gap-2">
                               <Workflow className="h-4 w-4 text-[#00D2B4]" />
@@ -2263,20 +2263,20 @@ export default function RoadmapHubClient() {
                         {stage.subjects.map((sub, i) => (
                           <div
                             key={i}
-                            className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1"
+                            className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0D0D0D] border border-slate-200/70 dark:border-[#1F1F1F] space-y-1"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="material-symbols-outlined text-[18px] text-[#00A890]">
+                              <span className="material-symbols-outlined text-[18px] text-[#00A890] dark:text-[#00D2B4]">
                                 {sub.icon}
                               </span>
-                              <span className="text-xs font-bold text-[#0F172A]">
+                              <span className="text-xs font-bold text-[#0F172A] dark:text-white">
                                 {sub.name}
                               </span>
                             </div>
-                            <div className="text-[10px] font-mono text-slate-400">
+                            <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
                               {sub.topicsCount}
                             </div>
-                            <p className="text-[11px] text-slate-600 leading-snug pt-1">
+                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-snug pt-1">
                               {sub.coreHighlights}
                             </p>
                           </div>
@@ -2292,15 +2292,15 @@ export default function RoadmapHubClient() {
                 8. CONTENT PRESENTATION: STEM ⇄ AI CROSSWALK TABLE & BRIDGES
                ===================================================================== */}
             {viewMode === "cards" && selectedTrack === "crosswalk" && (
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-8 shadow-2xs space-y-6">
+              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0A0A0A] p-6 sm:p-8 shadow-2xs space-y-6">
                 <div className="space-y-1">
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#00A890]">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
                     Direct Conceptual Mappings
                   </div>
-                  <h3 className="text-2xl font-bold tracking-tight text-[#0F172A]">
+                  <h3 className="text-2xl font-bold tracking-tight text-[#0F172A] dark:text-white">
                     How Pakistani STEM Textbooks Connect to Frontier AI
                   </h3>
-                  <p className="text-sm text-slate-600 max-w-3xl">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 max-w-3xl">
                     Every secondary science concept directly unlocks modern
                     artificial intelligence mechanisms. Here is the explicit
                     crosswalk matrix:
@@ -2310,7 +2310,7 @@ export default function RoadmapHubClient() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+                      <tr className="border-b border-slate-200 dark:border-[#1F1F1F] text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         <th className="py-3 px-4">Board Curriculum Level</th>
                         <th className="py-3 px-4">Foundational STEM Topic</th>
                         <th className="py-3 px-4">Computational Bridge</th>
@@ -2318,28 +2318,28 @@ export default function RoadmapHubClient() {
                         <th className="py-3 px-4 text-right">Interactive Lab</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 text-xs">
+                    <tbody className="divide-y divide-slate-100 dark:divide-[#1F1F1F] text-xs">
                       {STEM_AI_BRIDGES.map((b, i) => (
-                        <tr key={i} className="hover:bg-slate-50/70 transition">
-                          <td className="py-4 px-4 font-mono font-semibold text-slate-600">
+                        <tr key={i} className="hover:bg-slate-50/70 dark:hover:bg-[#121212] transition">
+                          <td className="py-4 px-4 font-mono font-semibold text-slate-600 dark:text-slate-400">
                             {b.schoolGrade}
                           </td>
-                          <td className="py-4 px-4 font-bold text-[#0F172A]">
+                          <td className="py-4 px-4 font-bold text-[#0F172A] dark:text-white">
                             {b.schoolTopic}
                           </td>
-                          <td className="py-4 px-4 font-medium text-[#00A890]">
+                          <td className="py-4 px-4 font-medium text-[#00A890] dark:text-[#00D2B4]">
                             {b.bridgeMechanism}
                           </td>
-                          <td className="py-4 px-4 text-slate-700">
+                          <td className="py-4 px-4 text-slate-700 dark:text-slate-300">
                             <div className="font-bold">{b.aiApplication}</div>
-                            <div className="text-[11px] font-mono text-slate-400">
+                            <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500">
                               {b.aiFramework}
                             </div>
                           </td>
                           <td className="py-4 px-4 text-right">
                             <Link
                               href={`/ai-lab?lab=${b.labSlug}`}
-                              className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#0F172A] hover:text-[#00A890] transition"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#0F172A] dark:text-white hover:text-[#00A890] dark:hover:text-[#00D2B4] transition"
                             >
                               <span>Launch</span>
                               <span>→</span>
@@ -2358,13 +2358,13 @@ export default function RoadmapHubClient() {
         {/* =========================================================================
             9. FREQUENTLY ASKED QUESTIONS (FAQ ACCORDION)
            ========================================================================= */}
-        <section className="border-t border-slate-200/60 bg-white py-16 sm:py-24 px-6">
+        <section className="border-t border-slate-200/60 dark:border-[#1F1F1F] bg-white dark:bg-[#000000] py-16 sm:py-24 px-6">
           <div className="mx-auto max-w-4xl space-y-8">
             <div className="text-center space-y-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#00A890]">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
                 Curriculum Inquiries
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -2390,22 +2390,22 @@ export default function RoadmapHubClient() {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-slate-200/80 bg-[#f7f9fb] overflow-hidden"
+                  className="rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#0D0D0D] overflow-hidden"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full flex items-center justify-between p-5 text-left text-sm font-bold text-[#0F172A] hover:bg-slate-100/60 transition cursor-pointer"
+                    className="w-full flex items-center justify-between p-5 text-left text-sm font-bold text-[#0F172A] dark:text-white hover:bg-slate-100/60 dark:hover:bg-[#141414] transition cursor-pointer"
                   >
                     <span>{item.q}</span>
                     <ChevronDown
-                      className={`h-4 w-4 text-slate-400 transition-transform ${
+                      className={`h-4 w-4 text-slate-400 dark:text-slate-500 transition-transform ${
                         openFaq === idx ? "rotate-180 text-[#00D2B4]" : ""
                       }`}
                     />
                   </button>
                   {openFaq === idx && (
-                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
+                    <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-200/60 dark:border-[#1F1F1F] pt-3">
                       {item.a}
                     </div>
                   )}

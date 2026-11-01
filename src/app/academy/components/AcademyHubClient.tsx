@@ -346,33 +346,33 @@ export default function AcademyHubClient() {
   const currentGradeMeta = GRADE_METADATA[activeTab];
 
   return (
-    <div className="w-full bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
+    <div className="w-full bg-[#f7f9fb] dark:bg-[#000000] text-[#0F172A] dark:text-white selection:bg-[#CCFBF1] selection:text-[#0F766E]">
       <div className="relative">
         {/* =========================================================================
             1. MONUMENTAL HERO SECTION (EDITORIAL HOMEPAGE ALIGNED)
            ========================================================================= */}
-        <section className="relative border-b border-slate-200/60 bg-[#f7f9fb] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
+        <section className="relative border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-7xl">
             {/* Massive Bold Headlines (3 Lines) */}
             <div className="space-y-1 sm:space-y-2 max-w-6xl">
-              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9]">
+              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
                 Master The
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
                 <span>Academic</span>
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   theory.
                 </span>
               </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9]">
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 dark:text-slate-500 uppercase leading-[0.9]">
                 Excel in Boards & STEM.
               </h1>
             </div>
 
             {/* Asymmetric Subtitle & Action Grid */}
-            <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
+            <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 dark:border-[#1F1F1F] pt-8 sm:pt-10">
               <div className="lg:col-span-7">
-                <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl font-sans">
+                <p className="text-xl sm:text-2xl font-medium text-slate-700 dark:text-slate-300 leading-snug max-w-2xl font-sans">
                   A first-principles curriculum covering Matriculation, Intermediate FSc,
                   and Pakistani Board Exams with step-by-step textbook solutions,
                   SLO-aligned MCQs, and interactive STEM simulations.
@@ -383,7 +383,7 @@ export default function AcademyHubClient() {
               <div className="lg:col-span-5 flex flex-wrap items-center lg:justify-end gap-3.5">
                 <a
                   href="#grade-subjects"
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#1E293B] hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-[#0F172A] dark:bg-white px-7 py-4 text-sm font-bold text-white dark:text-slate-950 transition-all hover:bg-[#1E293B] dark:hover:bg-slate-200 hover:shadow-lg hover:shadow-slate-900/15 active:scale-95 group border-0 cursor-pointer"
                 >
                   <span>Select Class ({activeTab.toUpperCase()})</span>
                   <span className="text-[#00D2B4] font-mono text-sm group-hover:translate-x-1 transition-transform">
@@ -392,18 +392,18 @@ export default function AcademyHubClient() {
                 </a>
                 <Link
                   href="/academy/exam-prep"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] transition-all hover:bg-slate-50 shadow-sm active:scale-95 border-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white border border-slate-200/70 dark:border-[#222222] transition-all hover:bg-slate-50 dark:hover:bg-[#1A1A1A] shadow-sm active:scale-95 cursor-pointer"
                 >
                   <span>Board Exam MCQs</span>
                   <span className="text-[#00D2B4] font-mono text-xs">→</span>
                 </Link>
                 <Link
                   href="/live-classes"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] transition-all hover:bg-[#00c2a6] shadow-sm active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] dark:text-slate-950 transition-all hover:bg-[#00c2a6] shadow-sm active:scale-95 cursor-pointer"
                 >
-                  <span className="h-2 w-2 rounded-full bg-[#0F172A] animate-pulse" />
+                  <span className="h-2 w-2 rounded-full bg-[#0F172A] dark:bg-slate-950 animate-pulse" />
                   <span>Join Class Waitlist</span>
-                  <span className="text-[#0F172A] font-mono text-xs">→</span>
+                  <span className="text-[#0F172A] dark:text-slate-950 font-mono text-xs">→</span>
                 </Link>
               </div>
             </div>
@@ -413,37 +413,37 @@ export default function AcademyHubClient() {
         {/* =========================================================================
             2. HIGH-TRUST METRICS BAR (CRISP WHITE WITH 4-DISCIPLINE ACCENTS)
            ========================================================================= */}
-        <section className="border-b border-slate-200/60 bg-white py-10 px-6 font-mono shadow-2xs">
+        <section className="border-b border-slate-200/60 dark:border-[#1F1F1F] bg-white dark:bg-[#070707] py-10 px-6 font-mono shadow-2xs">
           <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             <div className="border-l-[3px] border-[#00D2B4] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 4 Grades
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 9th, 10th, 11th & 12th
               </div>
             </div>
             <div className="border-l-[3px] border-[#8B5CF6] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 5 Fields
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 Physics, Math, CS, Chem, Bio
               </div>
             </div>
             <div className="border-l-[3px] border-[#FBB05B] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 550+ MCQs
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 SLO Board Question Bank
               </div>
             </div>
             <div className="border-l-[3px] border-[#3B82F6] pl-4">
-              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
                 100% Solved
               </div>
-              <div className="text-xs uppercase text-slate-500 mt-1">
+              <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
                 Book Questions & Derivations
               </div>
             </div>
@@ -462,24 +462,24 @@ export default function AcademyHubClient() {
                   Curriculum Subjects
                 </span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-[#0F172A] tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-black text-[#0F172A] dark:text-white tracking-tight">
                 Select a Class & Subject to Study
               </h2>
-              <p className="mt-2 text-base text-slate-600 max-w-2xl">
+              <p className="mt-2 text-base text-slate-600 dark:text-slate-400 max-w-2xl">
                 Choose your grade below to immediately view all textbook chapters, theory notes,
                 solved exercises, and board past papers without leaving this page.
               </p>
             </div>
 
             {/* Direct Grade Tabs (9th, 10th, 11th, 12th, Board Exam Prep) */}
-            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/50 rounded-2xl border border-slate-200/60 self-start md:self-auto">
+            <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/50 dark:bg-[#121212] rounded-2xl border border-slate-200/60 dark:border-[#1F1F1F] self-start md:self-auto">
               <button
                 type="button"
                 onClick={() => handleTabChange("9th")}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "9th"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-300/40 dark:hover:bg-[#1A1A1A] dark:border dark:border-transparent"
                 }`}
               >
                 9th Class
@@ -489,8 +489,8 @@ export default function AcademyHubClient() {
                 onClick={() => handleTabChange("10th")}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "10th"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-300/40 dark:hover:bg-[#1A1A1A] dark:border dark:border-transparent"
                 }`}
               >
                 10th Class
@@ -500,8 +500,8 @@ export default function AcademyHubClient() {
                 onClick={() => handleTabChange("11th")}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "11th"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-300/40 dark:hover:bg-[#1A1A1A] dark:border dark:border-transparent"
                 }`}
               >
                 11th Class (FSc)
@@ -511,8 +511,8 @@ export default function AcademyHubClient() {
                 onClick={() => handleTabChange("12th")}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "12th"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-300/40 dark:hover:bg-[#1A1A1A] dark:border dark:border-transparent"
                 }`}
               >
                 12th Class (FSc)
@@ -522,8 +522,8 @@ export default function AcademyHubClient() {
                 onClick={() => handleTabChange("o-level")}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "o-level"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-300/40 dark:hover:bg-[#1A1A1A] dark:border dark:border-transparent"
                 }`}
               >
                 O-Level / IGCSE
@@ -533,8 +533,8 @@ export default function AcademyHubClient() {
                 onClick={() => handleTabChange("a-level")}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "a-level"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-300/40 dark:hover:bg-[#1A1A1A] dark:border dark:border-transparent"
                 }`}
               >
                 A-Level (AS & A2)
@@ -544,8 +544,8 @@ export default function AcademyHubClient() {
                 onClick={() => handleTabChange("exam-prep")}
                 className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === "exam-prep"
-                    ? "bg-[#0F172A] text-white shadow-xs"
-                    : "text-slate-600 hover:text-[#0F172A]"
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-300/40 dark:hover:bg-[#1A1A1A] dark:border dark:border-transparent"
                 }`}
               >
                 Board Exam Prep
@@ -557,23 +557,23 @@ export default function AcademyHubClient() {
           {activeTab !== "exam-prep" && currentGradeMeta ? (
             <div>
               {/* Selected Grade Context Header */}
-              <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-white border border-slate-200/80 shadow-2xs">
+              <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl bg-white dark:bg-[#0D0D0D] border border-slate-200/80 dark:border-[#1F1F1F] shadow-2xs">
                 <div>
-                  <div className="inline-flex items-center gap-2 mb-2 px-3 py-0.5 rounded-full bg-[#E6FAF7] border border-[#B3F2E9] text-xs font-mono font-bold text-[#00A890]">
+                  <div className="inline-flex items-center gap-2 mb-2 px-3 py-0.5 rounded-full bg-[#E6FAF7] dark:bg-[#00D2B4]/15 border border-[#B3F2E9] dark:border-[#00D2B4]/30 text-xs font-mono font-bold text-[#00A890] dark:text-[#00D2B4]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#00D2B4]" />
                     <span>{currentGradeMeta.badge}</span>
                   </div>
-                  <h3 className="text-xl font-black text-[#0F172A] tracking-tight">
+                  <h3 className="text-xl font-black text-[#0F172A] dark:text-white tracking-tight">
                     {currentGradeMeta.gradeName}
                   </h3>
-                  <p className="text-sm text-slate-600 mt-0.5">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
                     {currentGradeMeta.description}
                   </p>
                 </div>
 
                 <Link
                   href="/academy/exam-prep"
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-100 hover:bg-[#0F172A] hover:text-white px-5 py-3 text-xs font-bold text-[#0F172A] transition-all shrink-0"
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-100 dark:bg-[#161616] hover:bg-[#0F172A] dark:hover:bg-[#222222] text-[#0F172A] dark:text-slate-200 hover:text-white px-5 py-3 text-xs font-bold transition-all shrink-0 dark:border dark:border-[#262626]"
                 >
                   <span className="material-symbols-outlined text-base text-[#00D2B4]">fact_check</span>
                   <span>{activeTab} Board MCQs & Schemes</span>
@@ -586,41 +586,41 @@ export default function AcademyHubClient() {
                 {currentGradeMeta.subjects.map((sub) => (
                   <div
                     key={sub.slug}
-                    className="group flex flex-col justify-between rounded-3xl border border-slate-200/70 bg-white p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5 hover:border-slate-300"
+                    className="group flex flex-col justify-between rounded-3xl border border-slate-200/70 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-7 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/5 dark:hover:border-[#333333] hover:border-slate-300"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-5">
-                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-[#0F172A] group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] transition-colors">
+                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 dark:bg-[#161616] text-[#0F172A] dark:text-white group-hover:bg-[#0F172A] dark:group-hover:bg-[#1F1F1F] group-hover:text-[#00D2B4] transition-colors">
                           <span className="material-symbols-outlined text-2xl">
                             {sub.icon}
                           </span>
                         </div>
                         {sub.chaptersCount ? (
-                          <span className="font-mono text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                          <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-[#161616] px-3 py-1 rounded-full">
                             {sub.chaptersCount}
                           </span>
                         ) : null}
                       </div>
 
-                      <h3 className="text-xl font-black text-[#0F172A] tracking-tight group-hover:text-[#00D2B4] transition-colors">
+                      <h3 className="text-xl font-black text-[#0F172A] dark:text-white tracking-tight group-hover:text-[#00D2B4] transition-colors">
                         {sub.title}
                       </h3>
                       {sub.topicCount ? (
-                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00A890] mt-0.5">
+                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4] mt-0.5">
                           {sub.topicCount}
                         </div>
                       ) : null}
 
-                      <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                      <p className="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                         {sub.description}
                       </p>
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="mt-6 pt-5 border-t border-slate-100 space-y-2">
+                    <div className="mt-6 pt-5 border-t border-slate-100 dark:border-[#1A1A1A] space-y-2">
                       <Link
                         href={`/academy/${activeTab}/${sub.slug}`}
-                        className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B]"
+                        className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
                       >
                         <span>Open Subject Dashboard</span>
                         <span className="font-mono text-sm text-[#00D2B4] group-hover:translate-x-1 transition-transform">
@@ -631,19 +631,19 @@ export default function AcademyHubClient() {
                       <div className="flex items-center gap-1.5 pt-1">
                         <Link
                           href={`/academy/${activeTab}/${sub.slug}?view=theory`}
-                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition-colors"
+                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 dark:bg-[#141414] dark:border dark:border-[#202020] text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#1E1E1E] dark:hover:text-white transition-colors"
                         >
                           Theory
                         </Link>
                         <Link
                           href={`/academy/${activeTab}/${sub.slug}?view=exercise`}
-                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition-colors"
+                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 dark:bg-[#141414] dark:border dark:border-[#202020] text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#1E1E1E] dark:hover:text-white transition-colors"
                         >
                           Exercises
                         </Link>
                         <Link
                           href={`/academy/${activeTab}/${sub.slug}?view=lectures`}
-                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 text-[11px] font-semibold text-slate-700 hover:bg-slate-200 transition-colors"
+                          className="flex-1 text-center py-1.5 rounded-lg bg-slate-100 dark:bg-[#141414] dark:border dark:border-[#202020] text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#1E1E1E] dark:hover:text-white transition-colors"
                         >
                           Videos
                         </Link>
@@ -658,20 +658,20 @@ export default function AcademyHubClient() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#E6FAF7] border border-[#B3F2E9] text-xs font-mono font-bold text-[#00A890]">
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#E6FAF7] dark:bg-[#00D2B4]/15 border border-[#B3F2E9] dark:border-[#00D2B4]/30 text-xs font-mono font-bold text-[#00A890] dark:text-[#00D2B4]">
                     <span>FBISE ISLAMABAD</span>
                   </div>
-                  <h3 className="text-xl font-bold text-[#0F172A]">
+                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">
                     Federal Board Pairing Schemes
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600">
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                     Official paper pattern, question distributions, SLO marks breakdowns for Class 9, 10, 11, and 12.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-100">
+                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-[#1A1A1A]">
                   <Link
                     href="/academy/exam-prep"
-                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B]"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
                   >
                     <span>View FBISE Schemes</span>
                     <span className="font-mono text-[#00D2B4]">→</span>
@@ -679,22 +679,22 @@ export default function AcademyHubClient() {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs flex flex-col justify-between">
+              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-7 shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-mono font-bold text-blue-700">
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/40 text-xs font-mono font-bold text-blue-700 dark:text-blue-400">
                     <span>PUNJAB BOARDS</span>
                   </div>
-                  <h3 className="text-xl font-bold text-[#0F172A]">
+                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">
                     Punjab Boards Pairing Schemes
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600">
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                     BISE Lahore, Rawalpindi, Faisalabad, Gujranwala, and Multan pairing schemes and model papers.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-100">
+                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-[#1A1A1A]">
                   <Link
                     href="/academy/exam-prep"
-                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B]"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
                   >
                     <span>View Punjab Schemes</span>
                     <span className="font-mono text-[#00D2B4]">→</span>
@@ -702,22 +702,22 @@ export default function AcademyHubClient() {
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs flex flex-col justify-between">
+              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-7 shadow-xs flex flex-col justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-mono font-bold text-amber-700">
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/40 text-xs font-mono font-bold text-amber-700 dark:text-amber-400">
                     <span>550+ MCQS</span>
                   </div>
-                  <h3 className="text-xl font-bold text-[#0F172A]">
+                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">
                     Interactive Board MCQ Bank
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600">
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                     Practice chapter-by-chapter past paper MCQs with real-time scoring and instant SLO rationales.
                   </p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-100">
+                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-[#1A1A1A]">
                   <Link
                     href="/academy/exam-prep"
-                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B]"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
                   >
                     <span>Launch MCQ Practice</span>
                     <span className="font-mono text-[#00D2B4]">→</span>
@@ -732,26 +732,30 @@ export default function AcademyHubClient() {
             3B. LIVE MENTORSHIP & 1-ON-1 ONLINE CLASSES PROMOTIONAL BANNER
            ========================================================================= */}
         <section className="mx-auto max-w-7xl px-6 pb-16">
-          <div className="rounded-3xl border border-[#00D2B4]/40 bg-gradient-to-br from-white via-[#f0fdfa] to-white p-8 sm:p-12 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00D2B4]/10 border border-[#00D2B4]/30 text-[#0F766E] text-xs font-mono font-bold uppercase tracking-wider">
+          <div className="relative overflow-hidden rounded-3xl border border-[#00D2B4]/40 dark:border-[#00D2B4]/30 bg-gradient-to-br from-white via-[#f0fdfa] to-white dark:bg-[#060a0a] dark:bg-gradient-to-br dark:from-[#081212] dark:via-[#060a0a] dark:to-[#030505] p-8 sm:p-12 shadow-sm dark:shadow-[0_0_50px_rgba(0,210,180,0.08)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            {/* Subtle atmospheric glow in dark mode */}
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#00D2B4]/10 blur-3xl" />
+            <div className="pointer-events-none absolute -left-20 -bottom-20 h-64 w-64 rounded-full bg-[#00D2B4]/5 blur-3xl" />
+
+            <div className="relative z-1 space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00D2B4]/10 border border-[#00D2B4]/30 text-[#0F766E] dark:text-[#00D2B4] text-xs font-mono font-bold uppercase tracking-wider">
                 <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
                 <span>Live 1-on-1 Mentorship &amp; Board Exam Coaching</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
                 Stuck on a Derivation or Preparing for Board Exams?
               </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 Live online classes with Abdullah Shahbaz are opening soon with a limited first batch. Join the waitlist to get first access to Physics, Mathematics, and Computer Science taught from first principles, with real-time derivations, digital whiteboards, and past-paper strategies.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="relative z-1 flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/live-classes"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 group"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white dark:bg-[#00D2B4] dark:hover:bg-[#00baa0] dark:text-slate-950 px-6 py-3.5 text-xs font-bold uppercase tracking-wider transition-all shadow-md dark:shadow-lg dark:shadow-[#00D2B4]/25 active:scale-95 group"
               >
                 <span>Join the Waitlist</span>
-                <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">→</span>
+                <span className="text-[#00D2B4] dark:text-slate-950 group-hover:translate-x-1 transition-transform">→</span>
               </Link>
             </div>
           </div>
