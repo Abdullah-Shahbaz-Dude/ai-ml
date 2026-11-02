@@ -1,52 +1,95 @@
 ---
 title: "4.5 Adjoint and Inverse"
-description: "Adjoint of a square matrix and the inverse via adj A / |A|."
+description: "Matrix of cofactors, adjoint matrix, non-singular condition, and multiplicative inverse."
 order: 5
 ---
 
 ## 4.5 Adjoint and Inverse of a Square Matrix
 
-For $A = [a_{ij}]_{3 \times 3}$ with cofactors $A_{ij}$, the **adjoint** is the transpose of the cofactor matrix:
+Let
 
 $$
-\operatorname{adj} A =
-\begin{bmatrix}
-A_{11} & A_{21} & A_{31} \\
-A_{12} & A_{22} & A_{32} \\
-A_{13} & A_{23} & A_{33}
-\end{bmatrix}
+A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
 $$
 
-If $A$ is nonsingular ($|A| \neq 0$) and $AB = BA = I$, then $B = A^{-1}$. Equivalently
+then the matrix of co-factors of $A = \begin{bmatrix} A_{11} & A_{12} & A_{13} \\ A_{21} & A_{22} & A_{23} \\ A_{31} & A_{32} & A_{33} \end{bmatrix}$, and
 
 $$
-A^{-1} = \dfrac{1}{|A|}\operatorname{adj} A
+\text{adj } A = \begin{bmatrix} A_{11} & A_{21} & A_{31} \\ A_{12} & A_{22} & A_{32} \\ A_{13} & A_{23} & A_{33} \end{bmatrix}
 $$
+
+**Inverse of a Square Matrix of Order $n \ge 3$:** Let $A$ be a non singular ($|A| \neq 0$) square matrix of order $n$. If there exists a matrix $B$ such that $AB = BA = I_n$, then $B$ is called the multiplicative inverse of $A$ and is denoted by $A^{-1}$. It is obvious that the order of $A^{-1}$ is $n \times n$.
+
+Thus, $AA^{-1} = I_n$ and $A^{-1}A = I_n$.
+
+If $A$ is non singular matrix then:
+
+$$
+A^{-1} = \frac{1}{|A|} \text{adj } A
+$$
+
+---
 
 #### Example 7
 
-Find $A^{-1}$ if $A = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 2 & 1 \\ 1 & -1 & 1 \end{bmatrix}$.
+Find $A^{-1}$ if
+
+$$
+A = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 2 & 1 \\ 1 & -1 & 1 \end{bmatrix}
+$$
 
 **Solution**
 
-Cofactors:
+We first find the cofactors of the elements of $A$:
 
 $$
-\begin{align*}
-A_{11} &= 3,\ A_{12} = 1,\ A_{13} = -2, \\
-A_{21} &= -2,\ A_{22} = -1,\ A_{23} = 1, \\
-A_{31} &= -4,\ A_{32} = -1,\ A_{33} = 2
-\end{align*}
+A_{11} = (-1)^{1+1}\begin{vmatrix} 2 & 1 \\ -1 & 1 \end{vmatrix} = 1 \cdot (2+1) = 3, \quad A_{12} = (-1)^{1+2}\begin{vmatrix} 0 & 1 \\ 1 & 1 \end{vmatrix} = (-1)(-1) = 1
 $$
 
 $$
-\operatorname{adj} A =
-\begin{bmatrix} 3 & -2 & -4 \\ 1 & -1 & -1 \\ -2 & 1 & 2 \end{bmatrix},
-\quad
-|A| = 1(3) + 0 + 2(-2) = -1
+A_{13} = (-1)^{1+3}\begin{vmatrix} 0 & 2 \\ 1 & -1 \end{vmatrix} = 1 \cdot (0-2) = -2, \quad A_{21} = (-1)^{2+1}\begin{vmatrix} 0 & 2 \\ -1 & 1 \end{vmatrix} = (-1)(0+2) = -2
 $$
 
 $$
-A^{-1} = \dfrac{1}{-1}\operatorname{adj} A =
-\begin{bmatrix} -3 & 2 & 4 \\ -1 & 1 & 1 \\ 2 & -1 & -2 \end{bmatrix}
+A_{22} = (-1)^{2+2}\begin{vmatrix} 1 & 2 \\ 1 & 1 \end{vmatrix} = 1 \cdot (1-2) = -1, \quad A_{23} = (-1)^{2+3}\begin{vmatrix} 1 & 0 \\ 1 & -1 \end{vmatrix} = (-1)(-1-0) = 1
+$$
+
+$$
+A_{31} = (-1)^{3+1}\begin{vmatrix} 0 & 2 \\ 2 & 1 \end{vmatrix} = 1 \cdot (0-4) = -4, \quad A_{32} = (-1)^{3+2}\begin{vmatrix} 1 & 2 \\ 0 & 1 \end{vmatrix} = (-1)(1-0) = -1
+$$
+
+$$
+A_{33} = (-1)^{3+3}\begin{vmatrix} 1 & 0 \\ 0 & 2 \end{vmatrix} = 1 \cdot (2-0) = 2
+$$
+
+Thus,
+
+$$
+[A_{ij}]_{3 \times 3} = \begin{bmatrix} A_{11} & A_{12} & A_{13} \\ A_{21} & A_{22} & A_{23} \\ A_{31} & A_{32} & A_{33} \end{bmatrix} = \begin{bmatrix} 3 & 1 & -2 \\ -2 & -1 & 1 \\ -4 & -1 & 2 \end{bmatrix}
+$$
+
+and
+
+$$
+\text{adj } A = [A_{ij}]^t_{3 \times 3} = \begin{bmatrix} 3 & -2 & -4 \\ 1 & -1 & -1 \\ -2 & 1 & 2 \end{bmatrix} \quad (\because A^t_{ij} = A_{ji} \text{ for } i,j = 1,2,3)
+$$
+
+Since
+
+$$
+|A| = a_{11}A_{11} + a_{12}A_{12} + a_{13}A_{13}
+$$
+
+$$
+= 1(3) + 0(1) + 2(-2)
+$$
+
+$$
+= 3 + 0 - 4 = -1
+$$
+
+So,
+
+$$
+A^{-1} = \frac{1}{|A|} \text{adj } A = \frac{1}{-1}\begin{bmatrix} 3 & -2 & -4 \\ 1 & -1 & -1 \\ -2 & 1 & 2 \end{bmatrix} = \begin{bmatrix} -3 & 2 & 4 \\ -1 & 1 & 1 \\ 2 & -1 & -2 \end{bmatrix}
 $$

@@ -1,82 +1,154 @@
 ---
 title: "4.2 Matrix Operations"
-description: "Addition, subtraction, scalar multiplication, and matrix multiplication."
+description: "Matrix addition, subtraction, scalar multiplication, matrix multiplication conformability, and powers."
 order: 2
 ---
 
 ## 4.2 Matrix Operations
 
-### 4.2.1 Addition
+Matrix operations involve various techniques and procedures applied to matrices. These operations are foundational in linear algebra and have applications in numerous fields such as computer graphics, physics, statistics, etc. Here are some key matrix operations:
 
-Two matrices are conformable for addition if they have the same order. If $A = [a_{ij}]$ and $B = [b_{ij}]$ are $m \times n$, then
+---
+
+### 4.2.1 Addition of Matrices
+
+Two matrices are conformable for addition if they are of the same order.
+
+The sum $A+B$ of two $m \times n$ matrices $A = [a_{ij}]$ and $B = [b_{ij}]$ is the $m \times n$ matrix $C = [c_{ij}]$ formed by adding the corresponding entries of $A$ and $B$ together. In symbols, we write as $C = A + B$, that is:
 
 $$
-A + B = [a_{ij} + b_{ij}]
+[c_{ij}] = [a_{ij} + b_{ij}] \quad \text{where} \quad c_{ij} = a_{ij} + b_{ij} \quad \text{for } i = 1, 2, 3, \dots, m; j = 1, 2, 3, \dots, n
 $$
 
-### 4.2.2 Subtraction
+---
+
+### 4.2.2 Subtraction of Matrices
+
+If $A = [a_{ij}]$ and $B = [b_{ij}]$ are matrices of order $m \times n$, then we define subtraction of $B$ from $A$ as:
 
 $$
-A - B = A + (-B) = [a_{ij} - b_{ij}]
+A - B = A + (-B) = [a_{ij}] + [-b_{ij}] = [a_{ij} + (-b_{ij})] = [a_{ij} - b_{ij}] \quad \text{for } i = 1, 2, 3, \dots, m; j = 1, 2, 3, \dots, n
 $$
+
+Thus, the matrix $A - B$ is formed by subtracting each entry of $B$ from the corresponding entry of $A$.
 
 #### Example 1
 
 If
+
 $$
-A = \begin{bmatrix} 1 & 0 & -1 & 2 \\ 3 & 1 & 2 & 5 \\ 0 & -2 & 1 & 6 \end{bmatrix},\quad
-B = \begin{bmatrix} 2 & -1 & 3 & 1 \\ 1 & 3 & -1 & 4 \\ 3 & 1 & 2 & -1 \end{bmatrix},
+A = \begin{bmatrix} 1 & 0 & -1 & 2 \\ 3 & 1 & 2 & 5 \\ 0 & -2 & 1 & 6 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 2 & -1 & 3 & 1 \\ 1 & 3 & -1 & 4 \\ 3 & 1 & 2 & -1 \end{bmatrix}
 $$
-show that $(A + B)^t = A^t + B^t$.
+
+then show that $(A + B)^t = A^t + B^t$.
 
 **Solution**
 
 $$
-A + B =
-\begin{bmatrix} 3 & -1 & 2 & 3 \\ 4 & 4 & 1 & 9 \\ 3 & -1 & 3 & 5 \end{bmatrix},
-\quad
-(A + B)^t =
-\begin{bmatrix} 3 & 4 & 3 \\ -1 & 4 & -1 \\ 2 & 1 & 3 \\ 3 & 9 & 5 \end{bmatrix}
+A + B = \begin{bmatrix} 1 & 0 & -1 & 2 \\ 3 & 1 & 2 & 5 \\ 0 & -2 & 1 & 6 \end{bmatrix} + \begin{bmatrix} 2 & -1 & 3 & 1 \\ 1 & 3 & -1 & 4 \\ 3 & 1 & 2 & -1 \end{bmatrix} = \begin{bmatrix} 1+2 & 0+(-1) & -1+3 & 2+1 \\ 3+1 & 1+3 & 2+(-1) & 5+4 \\ 0+3 & -2+1 & 1+2 & 6+(-1) \end{bmatrix}
 $$
 
 $$
-A^t + B^t =
-\begin{bmatrix} 3 & 4 & 3 \\ -1 & 4 & -1 \\ 2 & 1 & 3 \\ 3 & 9 & 5 \end{bmatrix}
+= \begin{bmatrix} 3 & -1 & 2 & 3 \\ 4 & 4 & 1 & 9 \\ 3 & -1 & 3 & 5 \end{bmatrix}
 $$
 
-Hence $(A + B)^t = A^t + B^t$.
+and
+
+$$
+(A + B)^t = \begin{bmatrix} 3 & 4 & 3 \\ -1 & 4 & -1 \\ 2 & 1 & 3 \\ 3 & 9 & 5 \end{bmatrix} \quad \text{(i)}
+$$
+
+Taking transpose of $A$ and $B$, we have
+
+$$
+A^t = \begin{bmatrix} 1 & 3 & 0 \\ 0 & 1 & -2 \\ -1 & 2 & 1 \\ 2 & 5 & 6 \end{bmatrix} \quad \text{and} \quad B^t = \begin{bmatrix} 2 & 1 & 3 \\ -1 & 3 & 1 \\ 3 & -1 & 2 \\ 1 & 4 & -1 \end{bmatrix}
+$$
+
+$$
+\Rightarrow A^t + B^t = \begin{bmatrix} 1 & 3 & 0 \\ 0 & 1 & -2 \\ -1 & 2 & 1 \\ 2 & 5 & 6 \end{bmatrix} + \begin{bmatrix} 2 & 1 & 3 \\ -1 & 3 & 1 \\ 3 & -1 & 2 \\ 1 & 4 & -1 \end{bmatrix} = \begin{bmatrix} 3 & 4 & 3 \\ -1 & 4 & -1 \\ 2 & 1 & 3 \\ 3 & 9 & 5 \end{bmatrix} \quad \text{(ii)}
+$$
+
+From (i) and (ii), we have $(A + B)^t = A^t + B^t$.
+
+---
 
 ### 4.2.3 Scalar Multiplication
 
-If $k$ is a scalar and $A = [a_{ij}]$, then $kA = [ka_{ij}]$.
-
-### 4.2.4 Multiplication of Two Matrices
-
-$A$ ($m \times n$) and $B$ ($n \times p$) are conformable for $AB$; the product is $m \times p$ with
+If $A = [a_{ij}]$ is an $m \times n$ matrix and $k$ is a real or complex number, then the product of $k$ and $A$, denoted by $kA$, is the matrix formed by multiplying each entry of $A$ by $k$, that is:
 
 $$
-c_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}
+kA = [ka_{ij}]
 $$
 
-In general $AB \neq BA$.
+Obviously, order of $kA$ is $m \times n$.
+
+> **Note**  
+> If $n$ is a positive integer, then $A + A + A + \dots \text{ to } n \text{ terms} = nA$.
+
+---
+
+### 4.2.4 Multiplication of two Matrices
+
+Two matrices $A$ and $B$ are said to be conformable for the product $AB$ if the number of columns of $A$ is equal to the number of rows of $B$.
+
+Let $A = [a_{ij}]$ be a $2 \times 3$ matrix and $B = [b_{ij}]$ be a $3 \times 2$ matrix, then the product $AB$ is defined to be the $2 \times 2$ matrix $C$ whose element $c_{ij}$ is the sum of products of the corresponding elements of the $i$th row of $A$ with elements of $j$th column of $B$. For example, the element $c_{21}$ of $C$ is:
+
+$$
+c_{21} = a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31}
+$$
+
+Thus,
+
+$$
+AB = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \end{bmatrix} \begin{bmatrix} b_{11} & b_{12} \\ b_{21} & b_{22} \\ b_{31} & b_{32} \end{bmatrix} = \begin{bmatrix} a_{11}b_{11} + a_{12}b_{21} + a_{13}b_{31} & a_{11}b_{12} + a_{12}b_{22} + a_{13}b_{32} \\ a_{21}b_{11} + a_{22}b_{21} + a_{23}b_{31} & a_{21}b_{12} + a_{22}b_{22} + a_{23}b_{32} \end{bmatrix} \quad \text{(i)}
+$$
+
+Similarly
+
+$$
+BA = \begin{bmatrix} b_{11} & b_{12} \\ b_{21} & b_{22} \\ b_{31} & b_{32} \end{bmatrix} \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \end{bmatrix}
+$$
+
+$$
+= \begin{bmatrix} b_{11}a_{11} + b_{12}a_{21} & b_{11}a_{12} + b_{12}a_{22} & b_{11}a_{13} + b_{12}a_{23} \\ b_{21}a_{11} + b_{22}a_{21} & b_{21}a_{12} + b_{22}a_{22} & b_{21}a_{13} + b_{22}a_{23} \\ b_{31}a_{11} + b_{32}a_{21} & b_{31}a_{12} + b_{32}a_{22} & b_{31}a_{13} + b_{32}a_{23} \end{bmatrix} \quad \text{(ii)}
+$$
+
+From (i) and (ii), $AB$ and $BA$ are calculated; their orders are $2 \times 2$ and $3 \times 3$ respectively.
+
+> **Note 1.** In general, $AB \neq BA$.  
+> **Note 2.** If the product $AB$ is defined, then the order of the product can be illustrated as given below:  
+> - Order of $A$: $m \times n$  
+> - Order of $B$: $n \times p$  
+> - Order of $AB$: $m \times p$
 
 #### Example 2
 
 If
+
 $$
-A = \begin{bmatrix} 2 & -1 & 0 \\ 1 & 2 & -3 \\ 1 & 2 & -2 \end{bmatrix},\quad
-B = \begin{bmatrix} 2 & -2 & 3 \\ -1 & -4 & 6 \\ 0 & -5 & 5 \end{bmatrix},
+A = \begin{bmatrix} 2 & -1 & 0 \\ 1 & 2 & -3 \\ 1 & 2 & -2 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 2 & -2 & 3 \\ -1 & -4 & 6 \\ 0 & -5 & 5 \end{bmatrix}
 $$
-compute $A^2 B$.
+
+then compute $A^2 B$.
 
 **Solution**
 
 $$
-A^2 =
-\begin{bmatrix} 3 & -4 & 3 \\ 1 & -3 & 0 \\ 2 & -1 & -2 \end{bmatrix},
-\quad
-A^2 B =
-\begin{bmatrix} 10 & -5 & 0 \\ 5 & 10 & -15 \\ 5 & 10 & -10 \end{bmatrix}
+A^2 = A \cdot A = \begin{bmatrix} 2 & -1 & 0 \\ 1 & 2 & -3 \\ 1 & 2 & -2 \end{bmatrix} \begin{bmatrix} 2 & -1 & 0 \\ 1 & 2 & -3 \\ 1 & 2 & -2 \end{bmatrix}
 $$
 
-Powers: $A^2 = AA$, $A^3 = AAA$, and so on for square matrices.
+$$
+= \begin{bmatrix} 4-1+0 & -2-2+0 & 0+3+0 \\ 2+2-3 & -1+4-6 & 0-6+6 \\ 2+2-2 & -1+4-4 & 0-6+4 \end{bmatrix} = \begin{bmatrix} 3 & -4 & 3 \\ 1 & -3 & 0 \\ 2 & -1 & -2 \end{bmatrix}
+$$
+
+$$
+\therefore A^2 B = \begin{bmatrix} 3 & -4 & 3 \\ 1 & -3 & 0 \\ 2 & -1 & -2 \end{bmatrix} \begin{bmatrix} 2 & -2 & 3 \\ -1 & -4 & 6 \\ 0 & -5 & 5 \end{bmatrix}
+$$
+
+$$
+= \begin{bmatrix} 6+4+0 & -6+16-15 & 9-24+15 \\ 2+3+0 & -2+12+0 & 3-18+0 \\ 4+1+0 & -4+4+10 & 6-6-10 \end{bmatrix} = \begin{bmatrix} 10 & -5 & 0 \\ 5 & 10 & -15 \\ 5 & 10 & -10 \end{bmatrix}
+$$
+
+> **Note:** Powers of square matrices are defined as:  
+> $A^2 = AA$, $A^3 = AAA$  
+> $A^n = AAA \dots \text{ to } n \text{ factors}$.

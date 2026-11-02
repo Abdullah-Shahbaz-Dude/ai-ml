@@ -1,106 +1,272 @@
 ---
 title: "4.4 Determinants"
-description: "Minors, cofactors, 3×3 determinant expansion, and determinant properties."
+description: "Minors, cofactors, 3×3 expansion, and properties of determinants."
 order: 4
 ---
 
 ## 4.4 Determinants
 
-For a $3 \times 3$ matrix $A = [a_{ij}]$, the determinant is written $|A|$ or $\det A$.
-
-### 4.4.1 Minor and Cofactor
-
-The **minor** $M_{ij}$ of $a_{ij}$ is the determinant of the matrix obtained by deleting row $i$ and column $j$.
-
-The **cofactor** is $A_{ij} = (-1)^{i+j} M_{ij}$.
-
-### 4.4.2 Determinant of Order $3$
-
-Expanding along a row or column:
+If
 
 $$
-|A| = a_{11}A_{11} + a_{12}A_{12} + a_{13}A_{13}
+A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
 $$
 
-or equivalently
+then the determinant of $A = |A| = \begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix}$.
+
+Now our aim is to compute the determinants of matrices of various orders.
+
+---
+
+### 4.4.1 Minor and Cofactor of an Element of a Matrix or its Determinant
+
+**Minor of an Element:** Let us consider a square matrix $A$ of order $n$, then the minor of an element $a_{ij}$, denoted by $M_{ij}$ is the determinant formed by deleting the $i$th row and the $j$th column of $A$ (or $|A|$).
+
+For example, consider a square matrix $A$ of order 3,
 
 $$
-|A| =
-a_{11}(a_{22}a_{33} - a_{23}a_{32})
-- a_{12}(a_{21}a_{33} - a_{23}a_{31})
-+ a_{13}(a_{21}a_{32} - a_{22}a_{31})
+A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
 $$
+
+To find the minor of the element $a_{12}$, delete the first row and second column of $A$:
+
+$$
+\begin{bmatrix} a_{11} & \cancel{a_{12}} & a_{13} \\ \cancel{a_{21}} & \cancel{a_{22}} & \cancel{a_{23}} \\ a_{31} & \cancel{a_{32}} & a_{33} \end{bmatrix}, \quad \text{that is} \quad M_{12} = \begin{vmatrix} a_{21} & a_{23} \\ a_{31} & a_{33} \end{vmatrix}
+$$
+
+**Cofactor of an Element:** The cofactor of an element $a_{ij}$ of a square matrix $A$ denoted by $A_{ij}$ is defined by:
+
+$$
+A_{ij} = (-1)^{i+j} M_{ij}
+$$
+
+For example,
+
+$$
+A_{12} = (-1)^{1+2} M_{12} = (-1)^3 \begin{vmatrix} a_{21} & a_{23} \\ a_{31} & a_{33} \end{vmatrix} = - \begin{vmatrix} a_{21} & a_{23} \\ a_{31} & a_{33} \end{vmatrix}
+$$
+
+---
+
+### 4.4.2 Determinant of a Square Matrix of Order $n=3$
+
+If $A$ is a matrix of order 3, that is,
+
+$$
+A = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
+$$
+
+then:
+
+$$
+|A| = a_{i1}A_{i1} + a_{i2}A_{i2} + a_{i3}A_{i3} \quad \text{for } i = 1, 2, 3
+$$
+
+or
+
+$$
+|A| = a_{1j}A_{1j} + a_{2j}A_{2j} + a_{3j}A_{3j} \quad \text{for } j = 1, 2, 3
+$$
+
+For example, for $i = 1, j = 1$ and $j = 2$, we have
+
+$$
+|A| = a_{11}A_{11} + a_{12}A_{12} + a_{13}A_{13} \quad \text{(i)}
+$$
+
+or
+
+$$
+|A| = a_{11}A_{11} + a_{21}A_{21} + a_{31}A_{31} \quad \text{(ii)}
+$$
+
+or
+
+$$
+|A| = a_{12}A_{12} + a_{22}A_{22} + a_{32}A_{32} \quad \text{(iii)}
+$$
+
+(iii) can be written as:
+
+$$
+|A| = a_{12}(-1)^{1+2}M_{12} + a_{22}(-1)^{2+2}M_{22} + a_{32}(-1)^{3+2}M_{32}
+$$
+
+i.e.,
+
+$$
+|A| = -a_{12}M_{12} + a_{22}M_{22} - a_{32}M_{32} \quad \text{(iv)}
+$$
+
+Similarly (i) can be written as:
+
+$$
+|A| = a_{11}M_{11} - a_{12}M_{12} + a_{13}M_{13} \quad \text{(v)}
+$$
+
+Putting the values of $M_{11}, M_{12}$ and $M_{13}$ in (v), we obtain:
+
+$$
+|A| = a_{11}\begin{vmatrix} a_{22} & a_{23} \\ a_{32} & a_{33} \end{vmatrix} - a_{12}\begin{vmatrix} a_{21} & a_{23} \\ a_{31} & a_{33} \end{vmatrix} + a_{13}\begin{vmatrix} a_{21} & a_{22} \\ a_{31} & a_{32} \end{vmatrix}
+$$
+
+or
+
+$$
+|A| = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31}) \quad \text{(vi)}
+$$
+
+or
+
+$$
+|A| = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33} - a_{13}a_{22}a_{31} \quad \text{(vii)}
+$$
+
+Equation (vii) is the required expansion of determinant of square matrix of order 3.
+
+---
 
 #### Example 4
 
-Evaluate $|A|$ for $A = \begin{bmatrix} 1 & -2 & 3 \\ -2 & 3 & 1 \\ 4 & -3 & 2 \end{bmatrix}$.
+Evaluate the determinant if
+
+$$
+A = \begin{bmatrix} 1 & -2 & 3 \\ -2 & 3 & 1 \\ 4 & -3 & 2 \end{bmatrix}
+$$
 
 **Solution**
 
 $$
-\begin{align*}
-|A|
-&= 1\begin{vmatrix} 3 & 1 \\ -3 & 2 \end{vmatrix}
-- (-2)\begin{vmatrix} -2 & 1 \\ 4 & 2 \end{vmatrix}
-+ 3\begin{vmatrix} -2 & 3 \\ 4 & -3 \end{vmatrix} \\
-&= (6 + 3) + 2(-4 - 4) + 3(6 - 12)
-= 9 - 16 - 18 = -25
-\end{align*}
+|A| = \begin{vmatrix} 1 & -2 & 3 \\ -2 & 3 & 1 \\ 4 & -3 & 2 \end{vmatrix}
 $$
+
+using $|A| = a_{11}M_{11} - a_{12}M_{12} + a_{13}M_{13}$, we get
+
+$$
+|A| = 1\begin{vmatrix} 3 & 1 \\ -3 & 2 \end{vmatrix} - (-2)\begin{vmatrix} -2 & 1 \\ 4 & 2 \end{vmatrix} + 3\begin{vmatrix} -2 & 3 \\ 4 & -3 \end{vmatrix}
+$$
+
+$$
+= 1[6 - (-3)] + 2[(-2)(2) - (1)(4)] + 3[(-2)(-3) - 12]
+$$
+
+$$
+= (6 + 3) + 2(-4 - 4) + 3(6 - 12) = 9 - 16 - 18 = -25
+$$
+
+---
 
 #### Example 5
 
-Find cofactors $A_{12}$, $A_{22}$, $A_{32}$ of the same matrix and verify $|A|$.
+Find the cofactors $A_{12}, A_{22}$ and $A_{32}$ of
+
+$$
+A = \begin{bmatrix} 1 & -2 & 3 \\ -2 & 3 & 1 \\ 4 & -3 & 2 \end{bmatrix}
+$$
+
+and find $|A|$.
 
 **Solution**
 
+We first find $M_{12}, M_{22}$ and $M_{32}$:
+
 $$
-M_{12} = -8,\ M_{22} = -10,\ M_{32} = 7
+M_{12} = \begin{vmatrix} -2 & 1 \\ 4 & 2 \end{vmatrix} = -4 - 4 = -8 ; \quad M_{22} = \begin{vmatrix} 1 & 3 \\ 4 & 2 \end{vmatrix} = 2 - 12 = -10
+$$
+
+and
+
+$$
+M_{32} = \begin{vmatrix} 1 & 3 \\ -2 & 1 \end{vmatrix} = 1 - (-6) = 7
+$$
+
+Thus,
+
+$$
+A_{12} = (-1)^{1+2}M_{12} = (-1)(-8) = 8; \quad A_{22} = (-1)^{2+2}M_{22} = 1(-10) = -10
 $$
 
 $$
-A_{12} = 8,\ A_{22} = -10,\ A_{32} = -7
+A_{32} = (-1)^{3+2}M_{32} = (-1)(7) = -7
+$$
+
+and
+
+$$
+|A| = a_{12}A_{12} + a_{22}A_{22} + a_{32}A_{32} = (-2)(8) + 3(-10) + (-3)(-7)
 $$
 
 $$
-|A| = (-2)(8) + 3(-10) + (-3)(-7) = -16 - 30 + 21 = -25
+= -16 - 30 + 21 = -25
 $$
+
+---
 
 ### 4.4.3 Properties of Determinants
 
-1. $|A^t| = |A|$
-2. Interchanging two rows (or columns) multiplies $|A|$ by $-1$
-3. Two identical rows (or columns) $\Rightarrow |A| = 0$
-4. A zero row (or column) $\Rightarrow |A| = 0$
-5. Multiplying a row (or column) by $k$ multiplies $|A|$ by $k$
-6. A row (or column) that is a sum of two vectors splits the determinant into a sum of two determinants
-7. Adding a multiple of one row (column) to another does not change $|A|$
-8. For a triangular matrix, $|A|$ is the product of the main-diagonal entries
+i. For a square matrix $A$, $|A^t| = |A|$.  
+ii. If in a square matrix $A$, two rows or two columns are interchanged, the determinant of the resulting matrix is $-|A|$.  
+iii. If a square matrix $A$ has two identical rows or two identical columns, then $|A| = 0$.  
+iv. If all the entries of a row (or a column) of a square matrix $A$ are zero, then $|A| = 0$.  
+v. If the entries of a row (or a column) in a square matrix $A$ are multiplied by a number $k \in \mathbb{R}$, then the determinant of the resulting matrix is $k|A|$.  
+vi. If each entry of a row (or a column) of a square matrix consists of two terms, then its determinant can be written as the sum of two determinants, i.e., if
+
+$$
+B = \begin{bmatrix} a_{11}+b_{11} & a_{12} & a_{13} \\ a_{21}+b_{21} & a_{22} & a_{23} \\ a_{31}+b_{31} & a_{32} & a_{33} \end{bmatrix}
+$$
+
+then
+
+$$
+|B| = \begin{vmatrix} a_{11}+b_{11} & a_{12} & a_{13} \\ a_{21}+b_{21} & a_{22} & a_{23} \\ a_{31}+b_{31} & a_{32} & a_{33} \end{vmatrix} = \begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix} + \begin{vmatrix} b_{11} & a_{12} & a_{13} \\ b_{21} & a_{22} & a_{23} \\ b_{31} & a_{32} & a_{33} \end{vmatrix}
+$$
+
+vii. If any row (column) of a determinant is multiplied by a non-zero number $k$ and the result is added to the corresponding entries of another row (column), the value of the determinant does not change.  
+viii. If a matrix is in triangular form, then the value of its determinant is the product of the entries on its main diagonal.
+
+> **Note**  
+> We shall define triangular matrices on page 61.
+
+---
 
 #### Example 6
 
 Without expansion, show that
+
 $$
-\begin{vmatrix}
-x & a+x & b+c \\
-x & b+x & c+a \\
-x & c+x & a+b
-\end{vmatrix} = 0.
+\begin{vmatrix} x & a+x & b+c \\ x & b+x & c+a \\ x & c+x & a+b \end{vmatrix} = 0
 $$
 
 **Solution**
 
-Add $C_3$ to $C_2$:
+Adding the entries of $C_3$ to the corresponding entries of $C_2$:
 
 $$
-\begin{vmatrix}
-x & a+b+c+x & b+c \\
-x & a+b+c+x & c+a \\
-x & a+b+c+x & a+b
-\end{vmatrix}
-= x(a+b+c+x)
-\begin{vmatrix} 1 & 1 & b+c \\ 1 & 1 & c+a \\ 1 & 1 & a+b \end{vmatrix}
-= 0
+\text{L.H.S} = \begin{vmatrix} x & a+b+c+x & b+c \\ x & a+b+c+x & c+a \\ x & a+b+c+x & a+b \end{vmatrix}
 $$
 
-since the first two columns of the last determinant are identical.
+$$
+= x(a+b+c+x)\begin{vmatrix} 1 & 1 & b+c \\ 1 & 1 & c+a \\ 1 & 1 & a+b \end{vmatrix} \quad \text{(by taking $x$ common from $C_1$ and $(a+b+c+x)$ common from $C_2$)}
+$$
+
+$$
+= x(a+b+c+x) \cdot 0 \quad (\because C_1 \text{ and } C_2 \text{ are identical})
+$$
+
+$$
+= 0 = \text{R.H.S}
+$$
+
+---
+
+### EXERCISE 4.2
+
+1. Evaluate the following determinants:
+   - (i) $\begin{vmatrix} 1 & -2 & -4 \\ 3 & -1 & -3 \\ -2 & 3 & 2 \end{vmatrix}$
+   - (ii) $\begin{vmatrix} a+b & a-b & a \\ a & a+b & a-b \\ a-b & a & a+b \end{vmatrix}$
+   - (iii) $\begin{vmatrix} 2x & x & x \\ y & 2y & y \\ z & z & 2z \end{vmatrix}$
+
+2. Without expansion show that:
+   - (i) $\begin{vmatrix} 7 & 8 & 9 \\ 5 & 6 & 7 \\ 1 & 2 & 3 \end{vmatrix} = 0$
+   - (ii) $\begin{vmatrix} 5 & 6 & -1 \\ 2 & 2 & 0 \\ -1 & 1 & 3 \end{vmatrix} = 0$
+   - (iii) $\begin{vmatrix} -a & 0 & b \\ 0 & a & -c \\ -b & c & 0 \end{vmatrix} = 0$

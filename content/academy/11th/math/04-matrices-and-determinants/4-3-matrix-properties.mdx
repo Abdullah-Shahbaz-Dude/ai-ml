@@ -1,40 +1,81 @@
 ---
 title: "4.3 Matrix Properties"
-description: "Properties of matrix addition, scalar multiplication, and multiplication."
+description: "Algebraic properties of matrix addition, scalar multiplication, and matrix multiplication."
 order: 3
 ---
 
-## 4.3 Properties of Matrix Operations
+## 4.3 Properties of Matrix Addition, Scalar Multiplication and Matrix Multiplication
 
-If $A$, $B$, $C$ are conformable for the indicated operations and $c$, $d$ are scalars:
+If $A$, $B$ and $C$ are conformable for the indicated sum or product of matrices and $c$ and $d$ are scalars, then following properties are true:
 
-1. $A + B = B + A$ (commutative addition)
-2. $(A + B) + C = A + (B + C)$ (associative addition)
-3. $(cd)A = c(dA)$
-4. $A + O = O + A = A$ (additive identity)
-5. $IA = AI = A$ (multiplicative identity)
-6. $c(A + B) = cA + cB$ and $(c + d)A = cA + dA$
-7. $A(BC) = (AB)C$ (associative multiplication)
-8. $A(B + C) = AB + AC$ (left distributive)
-9. $(A + B)C = AC + BC$ (right distributive)
-10. $c(AB) = (cA)B = A(cB)$
+(I) **Commutative property w.r.t. addition:** $A + B = B + A$  
+(II) **Associative property w.r.t. addition:** $(A + B) + C = A + (B + C)$  
+(III) **Associative property of scalar multiplication:** $(cd)A = c(dA)$  
+(IV) **Existence of additive identity:** $A + O = O + A = A$ ($O$ is null matrix and $A$ is a square matrix)  
+(V) **Existence of multiplicative identity:** $IA = AI = A$ ($I$ is unit/identity matrix)  
+(VI) **Distributive property w.r.t scalar multiplication:**  
+(a) $c(A + B) = cA + cB$  
+(b) $(c + d)A = cA + dA$  
+(VII) **Associative property w.r.t. multiplication:** $A(BC) = (AB)C$  
+(VIII) **Left distributive property:** $A(B + C) = AB + AC$  
+(IX) **Right distributive property:** $(A + B)C = AC + BC$  
+(X) $c(AB) = (cA)B = A(cB)$
+
+---
 
 #### Example 3
 
 Find $AB$ and $BA$ if
+
 $$
-A = \begin{bmatrix} 2 & 0 & 1 \\ 1 & 4 & 2 \\ 3 & 0 & 6 \end{bmatrix},\quad
-B = \begin{bmatrix} 1 & -1 & 0 \\ 2 & 3 & -1 \\ 1 & -2 & 3 \end{bmatrix}.
+A = \begin{bmatrix} 2 & 0 & 1 \\ 1 & 4 & 2 \\ 3 & 0 & 6 \end{bmatrix} \quad \text{and} \quad B = \begin{bmatrix} 1 & -1 & 0 \\ 2 & 3 & -1 \\ 1 & -2 & 3 \end{bmatrix}
 $$
 
 **Solution**
 
 $$
-AB =
-\begin{bmatrix} 3 & -4 & 3 \\ 11 & 7 & 2 \\ 9 & -15 & 18 \end{bmatrix},
-\quad
-BA =
-\begin{bmatrix} 1 & -4 & -1 \\ 4 & 12 & 2 \\ 9 & -8 & 15 \end{bmatrix}
+AB = \begin{bmatrix} 2 & 0 & 1 \\ 1 & 4 & 2 \\ 3 & 0 & 6 \end{bmatrix} \begin{bmatrix} 1 & -1 & 0 \\ 2 & 3 & -1 \\ 1 & -2 & 3 \end{bmatrix}
 $$
 
-Thus $AB \neq BA$. Matrix multiplication is not commutative in general.
+$$
+= \begin{bmatrix} 2 \times 1 + 0 \times 2 + 1 \times 1 & 2 \times (-1) + 0 \times 3 + 1 \times (-2) & 2 \times 0 + 0 \times (-1) + 1 \times 3 \\ 1 \times 1 + 4 \times 2 + 2 \times 1 & 1 \times (-1) + 4 \times 3 + 2 \times (-2) & 1 \times 0 + 4 \times (-1) + 2 \times 3 \\ 3 \times 1 + 0 \times 2 + 6 \times 1 & 3 \times (-1) + 0 \times 3 + 6 \times (-2) & 3 \times 0 + 0 \times (-1) + 6 \times 3 \end{bmatrix}
+$$
+
+$$
+= \begin{bmatrix} 3 & -4 & 3 \\ 11 & 7 & 2 \\ 9 & -15 & 18 \end{bmatrix} \quad \text{(i)}
+$$
+
+$$
+BA = \begin{bmatrix} 1 & -1 & 0 \\ 2 & 3 & -1 \\ 1 & -2 & 3 \end{bmatrix} \begin{bmatrix} 2 & 0 & 1 \\ 1 & 4 & 2 \\ 3 & 0 & 6 \end{bmatrix}
+$$
+
+$$
+= \begin{bmatrix} 1 \times 2 + (-1) \times 1 + 0 \times 3 & 1 \times 0 + (-1) \times 4 + 0 \times 0 & 1 \times 1 + (-1) \times 2 + 0 \times 6 \\ 2 \times 2 + 3 \times 1 + (-1) \times 3 & 2 \times 0 + 3 \times 4 + (-1) \times 0 & 2 \times 1 + 3 \times 2 + (-1) \times 6 \\ 1 \times 2 + (-2) \times 1 + 3 \times 3 & 1 \times 0 + (-2) \times 4 + 3 \times 0 & 1 \times 1 + (-2) \times 2 + 3 \times 6 \end{bmatrix}
+$$
+
+$$
+= \begin{bmatrix} 1 & -4 & -1 \\ 4 & 12 & 2 \\ 9 & -8 & 15 \end{bmatrix} \quad \text{(ii)}
+$$
+
+Thus, from (i) and (ii), $AB \neq BA$.
+
+> **Note**  
+> Matrix multiplication is not commutative in general.
+
+---
+
+### EXERCISE 4.1
+
+1. If $A = [a_{ij}]_{3 \times 4}$, then show that:
+   - (i) $I_3A = A$
+   - (ii) $AI_4 = A$
+
+2. If $A = \begin{bmatrix} 0 & -1 & 2 \\ 3 & 2 & 1 \\ -1 & 0 & 4 \end{bmatrix}$, $B = \begin{bmatrix} 2 & 1 & -1 \\ 1 & 2 & 4 \\ -1 & 2 & 1 \end{bmatrix}$ and $C = \begin{bmatrix} 1 & 0 & -2 \\ -1 & 5 & 0 \\ 3 & 4 & -1 \end{bmatrix}$, then find:
+   - (i) $A - B$
+   - (ii) $B - C$
+   - (iii) $(A - B) - C$
+   - (iv) $A - (B - C)$
+
+3. If $A = \begin{bmatrix} i & 2i \\ 1 & -i \end{bmatrix}$, $B = \begin{bmatrix} -1 & 1 \\ 2i & 1 \end{bmatrix}$ and $C = \begin{bmatrix} 2i & 1 \\ -i & i \end{bmatrix}$, then show that:
+   - (i) $(AB)C = A(BC)$
+   - (ii) $A(B + C) = AB + AC$

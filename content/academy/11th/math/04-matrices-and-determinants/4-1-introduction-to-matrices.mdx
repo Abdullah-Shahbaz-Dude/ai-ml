@@ -1,59 +1,155 @@
 ---
 title: "4.1 Introduction to Matrices"
-description: "Matrix definition, order, types, equality, and transpose."
+description: "Matrix definition, order, rows, columns, 11 types of matrices, equality, and transpose."
 order: 1
 ---
 
-## Introduction
+## Unit 4 Matrices and Determinants
 
-This unit introduces matrices and determinants: operations with real and complex entries, evaluating $3 \times 3$ determinants, row operations for inverse and rank, and solving homogeneous and non-homogeneous linear systems by inversion, Cramer's rule and Gaussian elimination. Applications include graphic design, cryptography and geometric transformations.
+### INTRODUCTION
 
-## 4.1 Matrix
+This unit introduces the fundamental concepts and operations of matrices, equipping students with the skills to perform matrix addition, subtraction and multiplication involving both real and complex entries. It explores the essential properties of determinants and provides techniques for evaluating the determinant of a $3 \times 3$ matrix using cofactors and determinant properties. Students will learn to apply row operations to determine the inverse and rank of matrices, as well as distinguish between consistent and inconsistent systems of linear equations through practical examples. The unit further explores into solving systems of linear equations, both homogeneous and non-homogeneous, using advanced methods such as matrix inversion, Cramer's Rule and Gaussian elimination. Emphasis is placed on the real-world applications of matrices in diverse fields such as graphic design, cryptography, data encryption, geometric transformations and highlighting the importance and versatility of matrix algebra in solving complex, practical problems.
 
-While solving linear systems, a compact notation was introduced. The word **matrix** was first used by James Sylvester (1814–1897). Arthur Cayley (1821–1895) developed the theory. Determinants were used earlier by Chinese and Japanese mathematicians; Seki Kowa and Leibniz are credited with their invention, and Cramer used them to solve linear systems.
+---
 
-A rectangular array of numbers enclosed by brackets is a matrix, for example
+### 4.1 Matrix
 
-$$
-\begin{bmatrix} 2 & -1 & 3 \\ -5 & 4 & 7 \end{bmatrix}
-\quad\text{or}\quad
-\begin{bmatrix} 2 & 3 & 0 \\ 1 & -1 & 4 \\ 3 & 2 & 6 \\ 4 & 1 & -1 \end{bmatrix}
-$$
+While solving linear systems of equations, a new notation was introduced to reduce the amount of writing. For this new notation the word matrix was first used by the English mathematician James Sylvester (1814 - 1897). Arthur Cayley (1821 - 1895) developed the theory of matrices and used them in the linear transformations. Now-a-days, matrices are used in high speed computers and also in other various disciplines.
 
-Horizontal lines are **rows**; vertical lines are **columns**. The numbers are **entries** (or elements).
+The concept of determinants was used by Chinese and Japanese mathematicians but the Japanese mathematician Seki Kowa (1642-1708) and the German Mathematician Gottfried Wilhelm Leibniz (1646-1716) are credited for the invention of determinants. G. Cramer (1704-1752) employed the determinants successfully for solving the systems of linear equations.
 
-An $m \times n$ matrix has $m$ rows and $n$ columns:
+A rectangular array of numbers enclosed by a pair of bracket is called a matrix such as:
 
 $$
-A = [a_{ij}]_{m \times n} =
-\begin{bmatrix}
-a_{11} & a_{12} & \dots & a_{1n} \\
-a_{21} & a_{22} & \dots & a_{2n} \\
-\vdots & \vdots & & \vdots \\
-a_{m1} & a_{m2} & \dots & a_{mn}
-\end{bmatrix}
+\begin{bmatrix} 2 & -1 & 3 \\ -5 & 4 & 7 \end{bmatrix} \quad \text{(i)} \quad \text{or} \quad \begin{bmatrix} 2 & 3 & 0 \\ 1 & -1 & 4 \\ 3 & 2 & 6 \\ 4 & 1 & -1 \end{bmatrix} \quad \text{(ii)}
 $$
 
-The entry $a_{ij}$ lies in the $i$th row and $j$th column. Elements are taken from $\mathbb{R}$ or $\mathbb{C}$.
+The horizontal lines are called rows and the vertical lines are called columns. The numbers used in rows or columns are said to be the entries or elements of the matrix.
 
-> **Note.** $A$ is a **real matrix** if all entries are real.
+The matrix in (i) has two rows and three columns while the matrix in (ii) has four rows and three columns. Note that the number of the elements of the matrix in (ii) is $4 \times 3 = 12$. Now the general definition of a matrix is:
 
-**Row matrix (row vector):** $1 \times n$ matrix, e.g. $[1\ -1\ 3\ 4]$.
+Generally, a bracketed rectangular array of $mn$ elements $a_{ij}$ ($i = 1, 2, 3, \dots, m; j = 1, 2, 3, \dots, n$), arranged in $m$ rows and $n$ columns such as:
 
-**Column matrix (column vector):** $m \times 1$ matrix, e.g. $\begin{bmatrix} 2 \\ -1 \\ 3 \end{bmatrix}$.
+$$
+\begin{bmatrix} a_{11} & a_{12} & a_{13} & \dots & a_{1n} \\ a_{21} & a_{22} & a_{23} & \dots & a_{2n} \\ \vdots & \vdots & \vdots & & \vdots \\ a_{m1} & a_{m2} & a_{m3} & \dots & a_{mn} \end{bmatrix} \quad \text{(iii)}
+$$
 
-**Rectangular matrix:** $m \neq n$.
+is called an $m$ by $n$ matrix (written as $m \times n$ matrix), where $m \times n$ is called the order of the matrix in (iii). The matrices are usually represented by the capital letters such as $A, B, C, X, Y$, etc., and small letters such as $a, b, c, l, m, n$, or $a_{11}, a_{12}, a_{13}, \dots$, etc., are used to indicate the entries of the matrices.
 
-**Square matrix:** $m = n$. The entries $a_{11}, a_{22}, \ldots, a_{nn}$ form the **principal (main) diagonal**; $a_{1n}, a_{2,n-1}, \ldots, a_{n1}$ form the **secondary diagonal**.
+Let the matrix in (iii) be denoted by $A$. The $i$th row and the $j$th column of $A$ are indicated in the following tabular representation of $A$:
 
-**Diagonal matrix:** square matrix with $a_{ij} = 0$ for $i \neq j$, and not all diagonal entries zero.
+$$
+\begin{array}{cc} & \begin{array}{ccccc} & & \text{$j$th column} & & \end{array} \\ \begin{array}{c} \\ \\ \text{$i$th row} \rightarrow \\ \\ \end{array} & \begin{bmatrix} a_{11} & a_{12} & a_{13} & \dots & a_{1n} \\ a_{21} & a_{22} & a_{23} & \dots & a_{2n} \\ \vdots & \vdots & \vdots & & \vdots \\ a_{i1} & a_{i2} & a_{i3} & \dots & a_{in} \\ \vdots & \vdots & \vdots & & \vdots \\ a_{m1} & a_{m2} & a_{m3} & \dots & a_{mn} \end{bmatrix} \end{array}
+$$
 
-**Scalar matrix:** diagonal matrix with all diagonal entries equal to the same non-zero scalar $k$.
+The elements of the $i$th row of $A$ are $a_{i1}, a_{i2}, a_{i3}, \dots, a_{in}$ while the elements of the $j$th column of $A$ are $a_{1j}, a_{2j}, a_{3j}, \dots, a_{mj}$. We note that $a_{ij}$ is the element of the $i$th row and $j$th column of $A$. The double subscripts are useful to name the elements of the matrices. For example, the element $7$ is at $a_{23}$ position in the matrix $\begin{bmatrix} 2 & -1 & 3 \\ -5 & 4 & 7 \end{bmatrix}$.
 
-**Unit (identity) matrix** $I_n$: diagonal entries $1$, off-diagonal $0$.
+For convenience, we shall write the matrix $A$ as:
 
-**Null (zero) matrix** $O$: every entry is $0$.
+$A = [a_{ij}]_{m \times n}$ or $A = [a_{ij}]$, for $i = 1, 2, 3, \dots, m; j = 1, 2, 3, \dots, n$, where $a_{ij}$ is the element of the $i$th row and $j$th column of $A$.
 
-**Equal matrices:** same order and $a_{ij} = b_{ij}$ for all $i, j$.
+The elements (entries) of matrices need not always be numbers but in the study of matrices, we shall take the elements of the matrices from $\mathbb{R}$ or $\mathbb{C}$.
 
-**Transpose:** if $A$ is $m \times n$, then $A^t$ is the $n \times m$ matrix with $(A^t)_{ij} = a_{ji}$.
+> **Note**  
+> The matrix $A$ is called real matrix if all of its elements are real.
+
+---
+
+### Types of Matrices
+
+**Row Matrix or Row vector:** A matrix, which has only one row, i.e., $1 \times n$ matrix of the form $[a_{i1}\ a_{i2}\ a_{i3}\ \dots\ a_{in}]$ is said to be a row matrix or a row vector.
+
+**Column Matrix or Column Vector:** A matrix which has only one column i.e., an $m \times 1$ matrix of the form:
+
+$$
+\begin{bmatrix} a_{1j} \\ a_{2j} \\ a_{3j} \\ \vdots \\ a_{mj} \end{bmatrix}
+$$
+
+is said to be a column matrix or a column vector.
+
+For example $[1\ -1\ 3\ 4]$ is a row matrix having 4 columns and $\begin{bmatrix} 2 \\ -1 \\ 3 \end{bmatrix}$ is a column matrix having 3 rows.
+
+**Rectangular Matrix:** If $m \neq n$, then the matrix is called a rectangular matrix of order $m \times n$, that is, the matrix in which the number of rows is not equal to the number of columns, is said to be a rectangular matrix. For example:
+
+$$
+\begin{bmatrix} 2 & 3 & 1 \\ -1 & 0 & 4 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 2 & -3 & 0 \\ 1 & 2 & 4 \\ 3 & -1 & 5 \\ 0 & 1 & 2 \end{bmatrix}
+$$
+
+are rectangular matrices of orders $2 \times 3$ and $4 \times 3$ respectively.
+
+**Square Matrix:** If $m = n$, then the matrix of order $m \times n$ is said to be a square matrix of order $n$ or $m$. i.e., the matrix which has the same number of rows and columns is called a square matrix. For example:
+
+$$
+[0], \quad \begin{bmatrix} 2 & 5 \\ -1 & 6 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 1 & 1 & 2 \\ 2 & -1 & 8 \\ 3 & 5 & 4 \end{bmatrix}
+$$
+
+are square matrices of orders 1, 2 and 3 respectively.
+
+In a square matrix $A = [a_{ij}]_{n \times n}$, the entries $a_{11}, a_{22}, a_{33}, \dots, a_{nn}$ form the principal diagonal for the matrix $A$ and the entries $a_{1n}, a_{2,n-1}, a_{3,n-2}, \dots, a_{n-1,2}, a_{n1}$ form the secondary diagonal for the matrix $A$. For example, in the matrix:
+
+$$
+\begin{bmatrix} a_{11} & a_{12} & a_{13} & a_{14} \\ a_{21} & a_{22} & a_{23} & a_{24} \\ a_{31} & a_{32} & a_{33} & a_{34} \\ a_{41} & a_{42} & a_{43} & a_{44} \end{bmatrix}
+$$
+
+the entries of the principal diagonal are $a_{11}, a_{22}, a_{33}, a_{44}$ and the entries of the secondary diagonal are $a_{14}, a_{23}, a_{32}, a_{41}$.
+
+The principal diagonal of a square matrix is also called the leading diagonal or main diagonal of the matrix.
+
+**Diagonal Matrix:** Let $A = [a_{ij}]$ be a square matrix of order $n$. If $a_{ij} = 0$ for all $i \neq j$ and at least one $a_{ij} \neq 0$ for $i = j$, that is, some elements of the principal diagonal of $A$ may be zero but not all, then the matrix $A$ is called a diagonal matrix. The matrices:
+
+$$
+[7], \quad \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 5 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 4 \end{bmatrix}
+$$
+
+are diagonal matrices.
+
+**Scalar Matrix:** Let $A = [a_{ij}]$ be a square matrix of order $n$. If $a_{ij} = 0$ for all $i \neq j$ and $a_{ij} = k$ (some non-zero scalar) for all $i = j$, then the matrix $A$ is called a scalar matrix of order $n$. For example:
+
+$$
+\begin{bmatrix} 7 & 0 \\ 0 & 7 \end{bmatrix}, \quad \begin{bmatrix} a & 0 & 0 \\ 0 & a & 0 \\ 0 & 0 & a \end{bmatrix} (a \neq 0) \quad \text{and} \quad \begin{bmatrix} 3 & 0 & 0 & 0 \\ 0 & 3 & 0 & 0 \\ 0 & 0 & 3 & 0 \\ 0 & 0 & 0 & 3 \end{bmatrix}
+$$
+
+are scalar matrices of order 2, 3 and 4 respectively.
+
+**Unit Matrix or Identity Matrix:** Let $A = [a_{ij}]$ be a square matrix of order $n$. If $a_{ij} = 0$ for all $i \neq j$ and $a_{ij} = 1$ for all $i = j$, then the matrix $A$ is called a unit matrix or identity matrix of order $n$. We denote such a matrix by $I_n$ or simply $I$ and it is of the form:
+
+$$
+I_n = \begin{bmatrix} 1 & 0 & 0 & \dots & 0 \\ 0 & 1 & 0 & \dots & 0 \\ 0 & 0 & 1 & \dots & 0 \\ \vdots & \vdots & \vdots & & \vdots \\ 0 & 0 & 0 & \dots & 1 \end{bmatrix}
+$$
+
+The identity matrix of order 3 is denoted by $I_3$, that is,
+
+$$
+I_3 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Null Matrix or Zero Matrix:** A square or rectangular matrix whose each element is zero, is called a null or zero matrix. An $m \times n$ matrix with all its elements equal to zero, is denoted by $O_{m \times n}$. Null matrices may be of any order. Here are some examples:
+
+$$
+[0], \quad [0 \quad 0 \quad 0], \quad \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}, \quad \begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}, \quad \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}, \quad \begin{bmatrix} 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+$$
+
+are null matrices of order 1, $1 \times 3$, $2 \times 3$, $2 \times 2$, $3 \times 1$, $3 \times 4$ respectively.
+
+> **Note**  
+> $O$ may be used to denote null matrix of any order if there is no confusion.
+
+**Equal Matrices:** Two matrices of the same order are said to be equal if their corresponding entries are equal. For example, $A = [a_{ij}]_{m \times n}$ and $B = [b_{ij}]_{m \times n}$ are equal, i.e., $A = B$ iff $a_{ij} = b_{ij}$ for $i = 1, 2, 3, \dots, m, j = 1, 2, 3, \dots, n$. In other words, $A$ and $B$ represent the same matrix.
+
+**Transpose of a Matrix:** If $A$ is a matrix of order $m \times n$ then an $n \times m$ matrix obtained by interchanging the rows and columns of $A$, is called the transpose of $A$. It is denoted by $A^t$. Let $A = [a_{ij}]_{m \times n}$, then the transpose of $A$ is defined as:
+
+$A^t = [a'_{ij}]_{n \times m}$ where $a'_{ij} = a_{ji}$ for $i = 1, 2, 3, \dots, n$ and $j = 1, 2, 3, \dots, m$.
+
+For example, if
+
+$$
+B = [b_{ij}]_{3 \times 4} = \begin{bmatrix} b_{11} & b_{12} & b_{13} & b_{14} \\ b_{21} & b_{22} & b_{23} & b_{24} \\ b_{31} & b_{32} & b_{33} & b_{34} \end{bmatrix}
+$$
+
+then $B^t = [b'_{ij}]_{4 \times 3}$ where $b'_{ij} = b_{ji}$ for $i = 1, 2, 3, 4$ and $j = 1, 2, 3$ i.e.,
+
+$$
+B^t = \begin{bmatrix} b'_{11} & b'_{12} & b'_{13} \\ b'_{21} & b'_{22} & b'_{23} \\ b'_{31} & b'_{32} & b'_{33} \\ b'_{41} & b'_{42} & b'_{43} \end{bmatrix} = \begin{bmatrix} b_{11} & b_{21} & b_{31} \\ b_{12} & b_{22} & b_{32} \\ b_{13} & b_{23} & b_{33} \\ b_{14} & b_{24} & b_{34} \end{bmatrix}
+$$
+
+Note that the 2nd row of $B$ has the same entries respectively as the 2nd column of $B^t$ and the 3rd row of $B^t$ has the same entries respectively as the 3rd column of $B$ etc.

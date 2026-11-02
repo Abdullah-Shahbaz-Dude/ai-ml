@@ -1,0 +1,158 @@
+---
+title: "4.7 Echelon and Reduced Echelon Forms"
+description: "Echelon form, reduced echelon form, finding matrix inverse using row operations, and matrix rank."
+order: 7
+---
+
+## 4.7 Echelon and Reduced Echelon Forms of Matrices
+
+In any non-zero row of a matrix, the first non-zero entry is called the leading entry of that row.
+
+**Echelon Form of a Matrix**  
+An $m \times n$ matrix $A$ is called in echelon form if:
+
+(i) The number of zeros before the leading entry is greater than the number zeros in the preceding row.  
+(ii) Every non-zero row in $A$ precedes every zero row (if any).  
+(iii) The first non-zero entry (or leading entry) in each row is 1.
+
+The matrices
+
+$$
+\begin{bmatrix} 0 & 1 & -2 & 4 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 1 & 2 & -3 & 4 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+are in echelon form.
+
+**Reduced Echelon Form of a Matrix:** An $m \times n$ matrix $A$ is said to be in reduced (row) echelon form if the first non-zero entry (or leading entry) in $R_i$ lies in $C_j$, then all other entries of $C_j$ are zero.
+
+The matrices
+
+$$
+\begin{bmatrix} 0 & 1 & 0 & 4 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 1 & 2 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}
+$$
+
+are in (row) reduced echelon form.
+
+---
+
+#### Example 8
+
+Reduce
+
+$$
+\begin{bmatrix} 2 & 3 & -1 & 9 \\ 1 & -1 & 2 & -3 \\ 3 & 1 & 3 & 2 \end{bmatrix}
+$$
+
+to (row) echelon and reduced (row) echelon form.
+
+**Solution**
+
+$$
+\begin{bmatrix} 2 & 3 & -1 & 9 \\ 1 & -1 & 2 & -3 \\ 3 & 1 & 3 & 2 \end{bmatrix} \cong \begin{bmatrix} 1 & -1 & 2 & -3 \\ 2 & 3 & -1 & 9 \\ 3 & 1 & 3 & 2 \end{bmatrix} \quad \text{By } R_1 \leftrightarrow R_2
+$$
+
+$$
+\cong \begin{bmatrix} 1 & -1 & 2 & -3 \\ 0 & 5 & -5 & 15 \\ 0 & 4 & -3 & 11 \end{bmatrix} \quad \text{By } R_2 + (-2)R_1 \rightarrow R'_2 \text{ and } R_3 + (-3)R_1 \rightarrow R'_3
+$$
+
+$$
+\cong \begin{bmatrix} 1 & -1 & 2 & -3 \\ 0 & 1 & -1 & 3 \\ 0 & 4 & -3 & 11 \end{bmatrix} \quad \text{By } \frac{1}{5}R_2 \rightarrow R'_2
+$$
+
+$$
+\cong \begin{bmatrix} 1 & -1 & 2 & -3 \\ 0 & 1 & -1 & 3 \\ 0 & 0 & 1 & -1 \end{bmatrix} \quad \text{By } R_3 + (-4)R_2 \rightarrow R'_3
+$$
+
+$$
+\cong \begin{bmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & -1 \end{bmatrix} \quad \text{By } R_1 + (1)R_3 \rightarrow R'_1 \text{ and } R_2 + 1R_3 \rightarrow R'_2
+$$
+
+Thus
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -3 \\ 0 & 1 & -1 & 3 \\ 0 & 0 & 1 & -1 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 1 & -1 \end{bmatrix}
+$$
+
+are (row) echelon and reduced (row) echelon forms of the given matrix respectively.
+
+---
+
+### Inverse of a Matrix by Row Operations
+
+**Inverse of a Matrix:** Let $A$ be a non-singular matrix. If the application of elementary row operations on $A : I$ in succession reduces $A$ to $I$, then the resulting matrix is $I : A^{-1}$.
+
+#### Example 9
+
+Find the inverse of the matrix
+
+$$
+A = \begin{bmatrix} 2 & 5 & -1 \\ 3 & 4 & 2 \\ 1 & 2 & -2 \end{bmatrix}
+$$
+
+**Solution**
+
+$$
+|A| = \begin{vmatrix} 2 & 5 & -1 \\ 3 & 4 & 2 \\ 1 & 2 & -2 \end{vmatrix} = 2(-8 - 4) - 5(-6 - 2) - 1(6 - 4) = -24 + 40 - 2 = 40 - 26 = 14
+$$
+
+As $|A| \neq 0$, so $A$ is non-singular.
+
+Appending $I_3$ on the right of the matrix $A$, we have:
+
+$$
+\begin{bmatrix} 2 & 5 & -1 & : & 1 & 0 & 0 \\ 3 & 4 & 2 & : & 0 & 1 & 0 \\ 1 & 2 & -2 & : & 0 & 0 & 1 \end{bmatrix}
+$$
+
+Interchanging $R_1$ and $R_3$ we get,
+
+$$
+\begin{bmatrix} 1 & 2 & -2 & : & 0 & 0 & 1 \\ 3 & 4 & 2 & : & 0 & 1 & 0 \\ 2 & 5 & -1 & : & 1 & 0 & 0 \end{bmatrix} \cong \begin{bmatrix} 1 & 2 & -2 & : & 0 & 0 & 1 \\ 0 & -2 & 8 & : & 0 & 1 & -3 \\ 0 & 1 & 3 & : & 1 & 0 & -2 \end{bmatrix} \quad \text{By } R_2 + (-3)R_1 \rightarrow R'_2 \text{ and } R_3 + (-2)R_1 \rightarrow R'_3
+$$
+
+By $-\frac{1}{2}R_2 \rightarrow R'_2$, we get:
+
+$$
+\begin{bmatrix} 1 & 2 & -2 & : & 0 & 0 & 1 \\ 0 & 1 & -4 & : & 0 & -\frac{1}{2} & \frac{3}{2} \\ 0 & 1 & 3 & : & 1 & 0 & -2 \end{bmatrix} \cong \begin{bmatrix} 1 & 0 & 6 & : & 0 & 1 & -2 \\ 0 & 1 & -4 & : & 0 & -\frac{1}{2} & \frac{3}{2} \\ 0 & 0 & 7 & : & 1 & \frac{1}{2} & -\frac{7}{2} \end{bmatrix} \quad \text{By } R_1 + (-1)R_2 \rightarrow R'_1 \text{ and } R_3 + (-1)R_2 \rightarrow R'_3
+$$
+
+By $\frac{1}{7}R_3 \rightarrow R'_3$, we have:
+
+$$
+\begin{bmatrix} 1 & 0 & 6 & : & 0 & 1 & -2 \\ 0 & 1 & -4 & : & 0 & -\frac{1}{2} & \frac{3}{2} \\ 0 & 0 & 1 & : & \frac{1}{7} & \frac{1}{14} & -\frac{1}{2} \end{bmatrix} \cong \begin{bmatrix} 1 & 0 & 0 & : & -\frac{6}{7} & \frac{4}{7} & 1 \\ 0 & 1 & 0 & : & \frac{4}{7} & -\frac{3}{14} & -\frac{1}{2} \\ 0 & 0 & 1 & : & \frac{1}{7} & \frac{1}{14} & -\frac{1}{2} \end{bmatrix} \quad \text{By } R_1 + (-6)R_3 \rightarrow R'_1 \text{ and } R_2 + 4R_3 \rightarrow R'_2
+$$
+
+Thus, the inverse of $A$ is:
+
+$$
+\begin{bmatrix} -\frac{6}{7} & \frac{4}{7} & 1 \\ \frac{4}{7} & -\frac{3}{14} & -\frac{1}{2} \\ \frac{1}{7} & \frac{1}{14} & -\frac{1}{2} \end{bmatrix}
+$$
+
+---
+
+### Rank of a Matrix
+
+**Rank of a Matrix:** Let $A$ be a non-zero matrix. If $r$ is the number of non-zero rows when it is reduced to the echelon form, then $r$ is called the rank of the matrix $A$.
+
+#### Example 10
+
+Find the rank of the matrix
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -3 \\ 2 & 0 & 7 & -7 \\ 3 & 1 & 12 & -11 \end{bmatrix}
+$$
+
+**Solution**
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -3 \\ 2 & 0 & 7 & -7 \\ 3 & 1 & 12 & -11 \end{bmatrix} \cong \begin{bmatrix} 1 & -1 & 2 & -3 \\ 0 & 2 & 3 & -1 \\ 0 & 4 & 6 & -2 \end{bmatrix} \quad \text{By } R_2 + (-2)R_1 \rightarrow R'_2 \text{ and } R_3 + (-3)R_1 \rightarrow R'_3
+$$
+
+$$
+\cong \begin{bmatrix} 1 & -1 & 2 & -3 \\ 0 & 1 & \frac{3}{2} & -\frac{1}{2} \\ 0 & 4 & 6 & -2 \end{bmatrix} \quad \text{By } \frac{1}{2}R_2 \rightarrow R'_2
+$$
+
+$$
+\cong \begin{bmatrix} 1 & -1 & 2 & -3 \\ 0 & 1 & \frac{3}{2} & -\frac{1}{2} \\ 0 & 0 & 0 & 0 \end{bmatrix} \quad \text{By } R_3 + (-4)R_2 \rightarrow R'_3
+$$
+
+As the number of non-zero rows is 2 when the given matrix is reduced to echelon form, therefore, the rank of the given matrix is 2.

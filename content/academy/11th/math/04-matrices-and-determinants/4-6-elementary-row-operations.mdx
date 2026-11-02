@@ -1,0 +1,50 @@
+---
+title: "4.6 Elementary Row Operations"
+description: "Elementary row operations, notation, equivalent matrices, and triangular matrices."
+order: 6
+---
+
+## 4.6 Elementary Row Operations on a Matrix
+
+Usually, a given system of linear equations is reduced to a simple equivalent system by applying elementary operations which are stated as below:
+
+(i) Interchanging two equations.  
+(ii) Multiplying an equation by a non-zero number.  
+(iii) Adding a multiple of one equation to another equation.
+
+Corresponding to these three elementary operations, the following elementary row operations are applied to matrices to obtain equivalent matrices:
+
+(i) Interchanging two rows  
+(ii) Multiplying a row by a non-zero number  
+(iii) Adding a multiple of one row to another row
+
+Notations that are used to represent row operations for (i) to (iii) are given below:
+
+*   Interchanging $R_i$ and $R_j$ is expressed as $R_i \leftrightarrow R_j$.
+*   $k$ times $R_i$ is denoted by $kR_i \rightarrow R'_i$.
+*   Adding $k$ times $R_j$ to $R_i$ is expressed as $R_i + kR_j \rightarrow R'_i$ ($R'_i$ is the new row obtained after applying the row operation).
+
+For equivalent matrices $A$ and $B$, we write $A \cong B$.  
+If $A \cong B$ then $B \cong A$.
+
+> **Note**  
+> Matrices $A$ and $B$ are equivalent if $B$ can be obtained by applying in turn a finite number of row operations on $A$.
+
+---
+
+### Triangular Matrices
+
+**Upper Triangular Matrix:** A square matrix $A = [a_{ij}]$ is called an upper triangular matrix if all elements below the principal diagonal are zero, that is, $a_{ij} = 0$ for all $i > j$.
+
+**Lower Triangular Matrix:** A square matrix $A = [a_{ij}]$ is said to be lower triangular matrix if all elements above the principal diagonal are zero, that is, $a_{ij} = 0$ for all $i < j$.
+
+**Triangular Matrix:** A square matrix $A$ is named as triangular matrix whether it is upper triangular or lower triangular. For example, the matrices:
+
+$$
+\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 0 & 0 & 6 \end{bmatrix} \quad \text{and} \quad \begin{bmatrix} 1 & 0 & 0 & 0 \\ 3 & 2 & 0 & 0 \\ 4 & 1 & 5 & 0 \\ -1 & 2 & 3 & 1 \end{bmatrix}
+$$
+
+are triangular matrices of order 3 and 4 respectively. The first matrix is upper triangular while the second is lower triangular.
+
+> **Remember!**  
+> Diagonal matrices are both upper triangular and lower triangular.

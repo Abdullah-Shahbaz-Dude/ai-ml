@@ -19,6 +19,7 @@ import { questionPartId } from "./exerciseQuestions";
 import type { AcademyWorkedExample } from "@/lib/content/academyUnitContent";
 import { StemLabRenderer } from "@/components/lab/stem/StemLabRegistry";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export type ReaderTheme = "paper" | "sepia" | "midnight";
 export type ReaderFontSize = "compact" | "normal" | "large";
@@ -923,6 +924,9 @@ export default function AcademyLessonPageLayout({
 
           {/* Right Controls */}
           <div className="flex items-center gap-1.5 shrink-0 z-10">
+            {/* Global Light/Night 1-Click Toggle */}
+            <ThemeToggle className="!h-8 !w-8 !rounded-lg" />
+
             {/* Reading Appearance Popover */}
             <div ref={appearanceRef} className="relative">
               <button
