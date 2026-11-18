@@ -27,18 +27,30 @@ export function extractExamplesFromMarkdown(
 
   let current: { id: string; title: string; lines: string[] } | null = null;
 
+  const seenIds = new Set<string>();
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const match = line.match(/^#{2,4}\s+Example\s*([\d\.\w]*)(.*)$/i);
+    const match = line.match(/^#{2,4}\s+Examples?\s*([\d\.\-\u2013\u2014]*)(.*)$/i);
 
     if (match) {
       if (current) rawExamples.push(current);
-      const exNum = match[1] || String(rawExamples.length + 1);
+      let exNum = match[1]?.trim() || "";
+      if (!exNum) {
+        // Try extracting numbers from the rest if any
+        const numInRest = match[2]?.match(/\d+([\.\-\u2013\u2014]\d+)?/);
+        exNum = numInRest ? numInRest[0] : String(rawExamples.length + 1);
+      }
       const rest = match[2] ? match[2].replace(/^[:\s\-]+/, "").trim() : "";
-      const cleanId = `example-${exNum.replace(/\./g, "-") || rawExamples.length + 1}`;
+      let cleanId = `example-${exNum.replace(/[\.\u2013\u2014]/g, "-") || rawExamples.length + 1}`;
+      if (seenIds.has(cleanId)) {
+        cleanId = `${cleanId}-${rawExamples.length + 1}`;
+      }
+      seenIds.add(cleanId);
+
       current = {
         id: cleanId,
-        title: rest ? `Example ${exNum}: ${rest}` : `Example ${exNum}`,
+        title: rest && !rest.startsWith("(") ? `Example ${exNum}: ${rest}` : `Example ${exNum}${rest ? ` ${rest}` : ""}`,
         lines: [],
       };
       continue;

@@ -1,57 +1,163 @@
 ---
 title: "13.1 Tangent and the Derivative"
-description: "Tangent as limit of secants; derivative as difference quotient; instantaneous velocity."
+description: "Tangent line as limit of secant lines, derivative as limit of difference quotient, average and instantaneous velocity."
 order: 1
 ---
 
-## Introduction
+The ancient Greeks knew the concepts of area, volume, centroids, etc., which are related to integral calculus. Later on, in the seventeenth century, Sir Isaac Newton, an English mathematician (1642–1727) and Gottfried Wilhelm Leibniz, a German mathematician (1646–1716), independently considered the problem of instantaneous rates of change. They arrived at the invention of differential calculus. After the development of calculus, mathematics became a powerful tool for analyzing rates of change and describing the physical universe.
 
-Newton and Leibniz developed differential calculus to study instantaneous rates of change. The derivative links the slope of a tangent to instantaneous velocity and other rates.
+## 13.1.1 Tangent to a Curve at a Point
 
-## 13.1 Tangent to a Curve
+Let $P(x, f(x))$ and $Q(x + \delta x, f(x + \delta x))$ be two distinct points on the arc $AB$ of the graph of $f$ defined by the equation $y = f(x)$, where $\delta x$ represents an increment in the value of $x$.
 
-For $y = f(x)$, the secant through $P(x,f(x))$ and $Q(x+\delta x, f(x+\delta x))$ has slope
-
-$$
-m_{\mathrm{sec}} = \dfrac{f(x+\delta x) - f(x)}{\delta x}
-$$
-
-As $\delta x \to 0$, $Q \to P$ and the secant becomes the **tangent**:
+The line $PQ$ is the **secant line** of the curve. The slope of the secant line passing through $P(x, f(x))$ and $Q(x + \delta x, f(x + \delta x))$ is given by:
 
 $$
-m_{\mathrm{tan}} = \lim_{\delta x \to 0} \dfrac{f(x+\delta x) - f(x)}{\delta x}
+m_{\text{sec}} = \frac{RQ}{PR} = \frac{f(x + \delta x) - f(x)}{\delta x} \quad \text{--- (1)}
 $$
+
+where $m_{\text{sec}}$ is the slope of the secant line.
+
+Revolving the secant line $PQ$ toward $P$, some of its successive positions $PQ_1, PQ_2, PQ_3, \dots$ bring the points $Q_i$ closer and closer to $P$, while the horizontal distance $PR = \delta x$ approaches zero.
+
+In other words, as $\delta x \to 0$, the point $Q$ approaches $P$ along the curve, and the secant line approaches a limiting position: the **tangent line** $PT$ at $P$. The slope of the tangent line $m_{\text{tan}}$ is therefore defined as:
+
+$$
+m_{\text{tan}} = \lim_{\delta x \to 0} \frac{f(x + \delta x) - f(x)}{\delta x} \quad \text{--- (2)}
+$$
+
+We see that $m_{\text{tan}}$ is the limit of $m_{\text{sec}}$ as $Q$ approaches $P$ along the curve $y = f(x)$.
 
 #### Example 1
 
-For $f(x) = x^2 - 2$ at $P(-1,-1)$: $m_{\mathrm{tan}} = -2$; tangent $y = -2x - 3$.
+Find the gradient and an equation of the tangent line to the graph of $f(x) = x^2 - 2$ at the point $P(-1, -1)$.
 
-## 13.2 Derivative as Limit of a Difference Quotient
+**Solution**
 
-The **average rate of change** on $[x, x_1]$ is $\dfrac{f(x_1)-f(x)}{x_1-x}$.
-
-The **derivative** (instantaneous rate of change) is
-
+To find the gradient (slope) of the tangent line at the point $(-1, -1)$, we set $x = -1$ in equation (2):
 $$
-f'(x) = \lim_{\delta x \to 0} \dfrac{f(x+\delta x) - f(x)}{\delta x}
-$$
-
-when the limit exists. Then $f$ is **differentiable** at $x$; finding $f'$ is **differentiation**.
-
-### 13.2.1 Instantaneous Velocity
-
-If position is $s(t)$, average velocity on $[t,t_1]$ is $\dfrac{s(t_1)-s(t)}{t_1-t}$. Instantaneous velocity:
-
-$$
-v_{\mathrm{inst}} = \lim_{\delta t \to 0} \dfrac{s(t+\delta t) - s(t)}{\delta t} = s'(t)
+\begin{aligned}
+m_{\text{tan}} &= \lim_{\delta x \to 0} \frac{f(-1 + \delta x) - f(-1)}{\delta x} \\
+&= \lim_{\delta x \to 0} \frac{\left[(-1 + \delta x)^2 - 2\right] - \left[(-1)^2 - 2\right]}{\delta x} \\
+&= \lim_{\delta x \to 0} \frac{\left(1 - 2\delta x + (\delta x)^2 - 2\right) - (1 - 2)}{\delta x} \\
+&= \lim_{\delta x \to 0} \frac{-2\delta x + (\delta x)^2 - 1 - (-1)}{\delta x} \\
+&= \lim_{\delta x \to 0} \frac{-2\delta x + (\delta x)^2}{\delta x} \\
+&= \lim_{\delta x \to 0} \frac{\delta x(-2 + \delta x)}{\delta x} \\
+&= \lim_{\delta x \to 0} (-2 + \delta x) = -2
+\end{aligned}
 $$
 
-For $s(t) = t^2 + t$, averages from $t = 3$ approach $7$ m/s — the instantaneous velocity at $t = 3$.
+The slope of the tangent line is $m = -2$.
+
+Now, to find the equation of the tangent line, we use the point-slope form with slope $m = -2$ and point $(-1, -1)$:
+$$
+y - y_1 = m(x - x_1)
+$$
+$$
+y - (-1) = -2(x - (-1)) \implies y + 1 = -2(x + 1)
+$$
+$$
+y + 1 = -2x - 2 \implies y = -2x - 3
+$$
+which is the required equation of the tangent line.
+
+## 13.1.2 Derivative as the Limit of a Difference Quotient
+
+Let $f$ be a real-valued function continuous in the interval $(x, x_1) \subseteq D_f$ (domain of $f$). Then the difference quotient:
+$$
+\frac{f(x_1) - f(x)}{x_1 - x} \quad \text{--- (i)}
+$$
+represents the **average rate of change** in the value of $f$ with respect to the change $x_1 - x$ in the independent variable $x$.
+
+If $x_1$ approaches $x$, then:
+$$
+\lim_{x_1 \to x} \frac{f(x_1) - f(x)}{x_1 - x}
+$$
+provided this limit exists, is called the **instantaneous rate of change** of $f$ with respect to $x$, denoted by $f'(x)$.
+
+If $x_1 = x + \delta x$, so that $x_1 - x = \delta x$, the difference quotient can be written as:
+$$
+\frac{f(x + \delta x) - f(x)}{\delta x} \quad \text{--- (ii)}
+$$
+and:
+$$
+\lim_{\delta x \to 0} \frac{f(x + \delta x) - f(x)}{\delta x} \quad \text{--- (iii)}
+$$
+provided the limit exists, is defined to be the **derivative of $f$** (or **differential coefficient of $f$**) with respect to $x$, denoted by $f'(x)$ (read as "$f$-prime of $x$").
+
+The domain of $f'$ consists of all $x$ for which the limit exists. If $x \in D_f$ and $f'(x)$ exists, then $f$ is said to be **differentiable at $x$**. The process of finding $f'$ is called **differentiation**.
+
+## 13.1.3 Rate of Change and Instantaneous Velocity
+
+The rate of change is a fundamental concept in describing the motion of an object moving in a straight line. In physics, this is analyzed using position, velocity, and acceleration, which are all related through derivatives.
+
+Suppose a particle moves in a straight line and its position at time $t$ is given by the function $s(t)$. The **average velocity** over the time interval from $t$ to $t_1$, denoted by $v_{\text{avg}}$, is defined as:
+$$
+v_{\text{avg}} = \frac{s(t_1) - s(t)}{t_1 - t} \quad \text{--- (i)}
+$$
+Equation (i) also represents the slope of the secant line passing through the points $(t, s(t))$ and $(t_1, s(t_1))$. If the interval $t_1 - t$ is not small, this average velocity does not accurately represent the rate of change at the exact instant $t$.
+
+To illustrate this, consider a particle whose position at time $t$ (in seconds) is given by $s(t) = t^2 + t$ (in metres). The average rate of change over various shrinking time intervals starting at $t = 3$ seconds is:
+
+| Interval | Average Velocity Formula | Result |
+| :--- | :--- | :--- |
+| $t = 3\text{ s}$ to $t = 5\text{ s}$ | $\frac{s(5) - s(3)}{5 - 3} = \frac{30 - 12}{2}$ | $9\text{ m/s}$ |
+| $t = 3\text{ s}$ to $t = 4\text{ s}$ | $\frac{s(4) - s(3)}{4 - 3} = \frac{20 - 12}{1}$ | $8\text{ m/s}$ |
+| $t = 3\text{ s}$ to $t = 3.5\text{ s}$ | $\frac{s(3.5) - s(3)}{3.5 - 3} = \frac{\frac{63}{4} - 12}{0.5}$ | $7.5\text{ m/s}$ |
+
+To obtain a closer approximation of the velocity at exactly $t = 3$ seconds, we use even smaller intervals:
+
+| Interval | Average Velocity Calculation | Result |
+| :--- | :--- | :--- |
+| $t = 3\text{ s}$ to $t = 3.1\text{ s}$ | $\frac{[(3.1)^2 + 3.1] - 12}{3.1 - 3} = \frac{0.71}{0.1}$ | $7.1\text{ m/s}$ |
+| $t = 3\text{ s}$ to $t = 3.01\text{ s}$ | $\frac{[(3.01)^2 + 3.01] - 12}{3.01 - 3} = \frac{0.0701}{0.01}$ | $7.01\text{ m/s}$ |
+| $t = 3\text{ s}$ to $t = 3.001\text{ s}$ | $\frac{[(3.001)^2 + 3.001] - 12}{3.001 - 3} = \frac{0.007001}{0.001}$ | $7.001\text{ m/s}$ |
+
+We see that as the length of the time interval decreases toward zero, the average velocity approaches the **instantaneous velocity** at $t = 3$, which is $7\text{ m/s}$.
+
+Mathematically, the instantaneous velocity $v_{\text{inst}}$ is given by:
+$$
+v_{\text{inst}} = \lim_{t_1 \to t} \frac{s(t_1) - s(t)}{t_1 - t}
+$$
+Setting $t_1 = t + \delta t$, as $t_1 \to t \implies \delta t \to 0$:
+$$
+v_{\text{inst}} = \lim_{\delta t \to 0} \frac{s(t + \delta t) - s(t)}{\delta t} = s'(t) \quad \text{--- (ii)}
+$$
+
+In other words, the instantaneous velocity is the derivative of the position function $s(t)$ with respect to time.
 
 #### Example 2
 
-$s(t) = 4t^2 + 2t + 1$:
+A particle moves along a line such that its position after $t$ hours is given by $s(t) = 4t^2 + 2t + 1$ (in miles).
+- (a) Find the average velocity over the interval $[2, 5]$.
+- (b) Find the instantaneous velocity at $t = 3$.
 
-**(a)** Average velocity on $[2,5]$: $30$ mi/h.
+**Solution**
 
-**(b)** Instantaneous velocity at $t = 3$: $26$ mi/h.
+**(a) Average velocity over $[2, 5]$:**
+$$
+v_{\text{avg}} = \frac{s(5) - s(2)}{5 - 2}
+$$
+$$
+s(5) = 4(5)^2 + 2(5) + 1 = 4(25) + 10 + 1 = 111
+$$
+$$
+s(2) = 4(2)^2 + 2(2) + 1 = 4(4) + 4 + 1 = 21
+$$
+$$
+v_{\text{avg}} = \frac{111 - 21}{3} = \frac{90}{3} = 30\text{ miles/hour}
+$$
+
+**(b) Instantaneous velocity at $t = 3$:**
+$$
+\begin{aligned}
+v_{\text{inst}} &= \lim_{\delta t \to 0} \frac{s(3 + \delta t) - s(3)}{\delta t} \\
+&= \lim_{\delta t \to 0} \frac{\left[4(3 + \delta t)^2 + 2(3 + \delta t) + 1\right] - \left[4(3)^2 + 2(3) + 1\right]}{\delta t} \\
+&= \lim_{\delta t \to 0} \frac{\left[4(9 + 6\delta t + (\delta t)^2) + 6 + 2\delta t + 1\right] - 43}{\delta t} \\
+&= \lim_{\delta t \to 0} \frac{36 + 24\delta t + 4(\delta t)^2 + 7 + 2\delta t - 43}{\delta t} \\
+&= \lim_{\delta t \to 0} \frac{43 + 26\delta t + 4(\delta t)^2 - 43}{\delta t} \\
+&= \lim_{\delta t \to 0} \frac{26\delta t + 4(\delta t)^2}{\delta t} \\
+&= \lim_{\delta t \to 0} (26 + 4\delta t) = 26\text{ miles/hour}
+\end{aligned}
+$$
+Thus, the instantaneous velocity at $t = 3$ is $26\text{ miles/hour}$.

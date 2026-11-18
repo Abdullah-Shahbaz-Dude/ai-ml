@@ -780,12 +780,14 @@ export default function AcademySubjectIndexClient({
                                       <Link
                                         key={sIdx}
                                         href={`${lesson.href}?subtopic=${sIdx}`}
-                                        className="group/sub flex items-center gap-2 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] transition-colors py-0.5 min-w-0"
+                                        className="group/sub flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-neutral-400 hover:text-slate-900 dark:hover:text-[#00D2B4] transition-colors py-1 min-w-0"
                                       >
-                                        <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all shrink-0" />
-                                        <span className="font-normal truncate">{renderMathText(sub)}</span>
+                                        <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all mt-1.5 shrink-0" />
+                                        <span className="font-normal leading-snug break-words flex-1">
+                                          {renderMathText(sub)}
+                                        </span>
                                         {isLab && (
-                                          <span className="text-[10px] font-mono text-[#00D2B4] font-semibold ml-1 shrink-0">
+                                          <span className="text-[10px] font-mono text-[#00D2B4] font-semibold shrink-0 mt-0.5">
                                             ✦ Lab
                                           </span>
                                         )}
@@ -796,155 +798,207 @@ export default function AcademySubjectIndexClient({
                                   return (
                                     <>
                                       {subtopics.length > 0 && (
-                                        <div className="mt-2.5 ml-8 sm:ml-9 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
-                                          <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-0.5">
+                                        <div className="mt-3 ml-8 sm:ml-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1">
+                                          <div className="space-y-1">
                                             {col1.map((sub, idx) => renderSubItem(sub, idx))}
                                           </div>
                                           {col2.length > 0 && (
-                                            <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-0.5">
+                                            <div className="space-y-1">
                                               {col2.map((sub, idx) => renderSubItem(sub, mid + idx))}
                                             </div>
                                           )}
                                         </div>
                                       )}
 
-                                      {/* Horizontal divider: Worked Examples & Textbook Practice Dropdowns */}
+                                      {/* Dedicated Footer Strip: Worked Examples & Textbook Practice */}
                                       {(hasExamples || hasExercise) && (
-                                        <div
-                                          className={`${
-                                            subtopics.length > 0
-                                              ? "mt-3 pt-2.5 border-t border-slate-200/70 dark:border-neutral-800/70"
-                                              : "mt-2.5"
-                                          } ml-8 sm:ml-9 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 items-start`}
-                                        >
-                                          {/* Examples Dropdown */}
-                                          <div className="pl-3.5 py-0.5 min-w-0">
-                                            {hasExamples && (() => {
-                                              const isExamplesOpen = Boolean(expandedExamples[lesson.href]);
-                                              return (
-                                                <div>
-                                                  <button
-                                                    type="button"
-                                                    onClick={() => toggleExamples(lesson.href)}
-                                                    className="group/sub flex items-center gap-1.5 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] transition-colors min-w-0 cursor-pointer w-full text-left"
-                                                    aria-expanded={isExamplesOpen}
+                                        <div className="mt-3.5 pt-3 border-t border-slate-100 dark:border-[#1E1E1E] ml-8 sm:ml-9">
+                                          <div className="rounded-xl bg-slate-50/80 dark:bg-[#141414] border border-slate-200/60 dark:border-[#222222] p-2 sm:px-3 flex flex-wrap items-center justify-between gap-2.5">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                              {/* Worked Examples Pill Button */}
+                                              {hasExamples && (
+                                                <button
+                                                  type="button"
+                                                  onClick={() => toggleExamples(lesson.href)}
+                                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                                                    expandedExamples[lesson.href]
+                                                      ? "bg-amber-500 text-white shadow-xs"
+                                                      : "bg-white dark:bg-[#1A1A1A] text-slate-700 dark:text-neutral-300 border border-slate-200 dark:border-[#2C2C2C] hover:border-amber-400 dark:hover:border-amber-500/50 hover:text-amber-700 dark:hover:text-amber-300"
+                                                  }`}
+                                                  aria-expanded={expandedExamples[lesson.href]}
+                                                >
+                                                  <span className={`material-symbols-outlined text-[15px] ${expandedExamples[lesson.href] ? "text-white" : "text-amber-500"}`}>
+                                                    lightbulb
+                                                  </span>
+                                                  <span>
+                                                    {lesson.exampleCount} Worked {lesson.exampleCount === 1 ? "Example" : "Examples"}
+                                                  </span>
+                                                  <span
+                                                    className={`material-symbols-outlined text-[14px] transition-transform duration-200 ${
+                                                      expandedExamples[lesson.href] ? "rotate-180" : ""
+                                                    }`}
                                                   >
-                                                    <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all shrink-0" />
-                                                    <span className="font-normal truncate">
-                                                      {lesson.exampleCount} Worked {lesson.exampleCount === 1 ? "Example" : "Examples"}
-                                                    </span>
-                                                    <span
-                                                      className={`material-symbols-outlined text-[15px] text-slate-400 group-hover/sub:text-[#0F172A] dark:group-hover/sub:text-[#00D2B4] transition-transform duration-200 shrink-0 ${
-                                                        isExamplesOpen ? "rotate-180" : ""
-                                                      }`}
-                                                    >
-                                                      expand_more
-                                                    </span>
-                                                  </button>
+                                                    expand_more
+                                                  </span>
+                                                </button>
+                                              )}
 
-                                                  {isExamplesOpen && (
-                                                    <div className="mt-2 ml-1 pl-3 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-1">
-                                                      {lesson.examples && lesson.examples.length > 0 ? (
-                                                        lesson.examples.map((ex) => (
-                                                          <Link
-                                                            key={ex.id}
-                                                            href={`${lesson.href}?tab=examples#${ex.id}`}
-                                                            className="group/ex flex items-start gap-2 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] py-0.5 transition-colors"
-                                                          >
-                                                            <span className="h-1 w-1 rounded-full bg-amber-400 dark:bg-amber-500 mt-1.5 shrink-0" />
-                                                            <span className="font-normal leading-relaxed">{renderMathText(ex.title || ex.label)}</span>
-                                                          </Link>
-                                                        ))
-                                                      ) : (
-                                                        <Link
-                                                          href={`${lesson.href}?tab=examples`}
-                                                          className="text-xs text-slate-500 dark:text-neutral-400 hover:underline"
-                                                        >
-                                                          View worked examples
-                                                        </Link>
-                                                      )}
-                                                      <div className="pt-1">
-                                                        <Link
-                                                          href={`${lesson.href}?tab=examples`}
-                                                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#00A896] hover:underline"
-                                                        >
-                                                          <span>Explore all solutions</span>
-                                                          <span className="material-symbols-outlined text-[12px]">arrow_forward</span>
-                                                        </Link>
-                                                      </div>
-                                                    </div>
-                                                  )}
-                                                </div>
-                                              );
-                                            })()}
+                                              {/* Textbook Exercise Pill Button */}
+                                              {hasExercise && (
+                                                <button
+                                                  type="button"
+                                                  onClick={() => toggleExercise(lesson.href)}
+                                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                                                    expandedExercise[lesson.href]
+                                                      ? "bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] shadow-xs"
+                                                      : "bg-white dark:bg-[#1A1A1A] text-slate-700 dark:text-neutral-300 border border-slate-200 dark:border-[#2C2C2C] hover:border-teal-400 dark:hover:border-[#00D2B4]/50 hover:text-teal-700 dark:hover:text-[#00D2B4]"
+                                                  }`}
+                                                  aria-expanded={expandedExercise[lesson.href]}
+                                                >
+                                                  <span className={`material-symbols-outlined text-[15px] ${expandedExercise[lesson.href] ? "text-white dark:text-[#0F172A]" : "text-teal-600 dark:text-[#00D2B4]"}`}>
+                                                    assignment
+                                                  </span>
+                                                  <span>
+                                                    {lesson.exerciseTitle || "Exercise"} ({lesson.questionCount} {lesson.questionCount === 1 ? "Question" : "Questions"})
+                                                  </span>
+                                                  <span
+                                                    className={`material-symbols-outlined text-[14px] transition-transform duration-200 ${
+                                                      expandedExercise[lesson.href] ? "rotate-180" : ""
+                                                    }`}
+                                                  >
+                                                    expand_more
+                                                  </span>
+                                                </button>
+                                              )}
+                                            </div>
+
+                                            {/* Quick Direct Link on Right */}
+                                            {hasExercise && (
+                                              <Link
+                                                href={`${lesson.href}?tab=exercise`}
+                                                className="group/solve inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-neutral-400 hover:text-teal-600 dark:hover:text-[#00D2B4] transition-colors"
+                                              >
+                                                <span>Solve in interactive solver</span>
+                                                <span className="material-symbols-outlined text-[12px] transition-transform group-hover/solve:translate-x-0.5">
+                                                  arrow_forward
+                                                </span>
+                                              </Link>
+                                            )}
                                           </div>
 
-                                          {/* Exercise Dropdown */}
-                                          <div className="pl-3.5 py-0.5 min-w-0">
-                                            {hasExercise && (() => {
-                                              const isExerciseOpen = Boolean(expandedExercise[lesson.href]);
-                                              return (
-                                                <div>
-                                                  <button
-                                                    type="button"
-                                                    onClick={() => toggleExercise(lesson.href)}
-                                                    className="group/sub flex items-center gap-1.5 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] transition-colors min-w-0 cursor-pointer w-full text-left"
-                                                    aria-expanded={isExerciseOpen}
-                                                  >
-                                                    <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all shrink-0" />
-                                                    <span className="font-normal truncate">
-                                                      {lesson.exerciseTitle || "Exercise"} ({lesson.questionCount} {lesson.questionCount === 1 ? "Question" : "Questions"})
-                                                    </span>
-                                                    <span
-                                                      className={`material-symbols-outlined text-[15px] text-slate-400 group-hover/sub:text-[#0F172A] dark:group-hover/sub:text-[#00D2B4] transition-transform duration-200 shrink-0 ${
-                                                        isExerciseOpen ? "rotate-180" : ""
-                                                      }`}
+                                          {/* Expanded Examples Drawer */}
+                                          {expandedExamples[lesson.href] && hasExamples && (
+                                            <div className="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#101010] border border-amber-400/40 dark:border-amber-500/30 shadow-xs space-y-2.5 animate-in fade-in-50 duration-150">
+                                              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#202020]">
+                                                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                                  <span className="material-symbols-outlined text-amber-500 text-sm">menu_book</span>
+                                                  Worked Examples Walkthrough
+                                                </span>
+                                                <Link
+                                                  href={`${lesson.href}?tab=examples`}
+                                                  className="text-[11px] font-mono font-medium text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1"
+                                                >
+                                                  <span>View full solutions</span>
+                                                  <span className="material-symbols-outlined text-[11px]">open_in_new</span>
+                                                </Link>
+                                              </div>
+                                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1 scrollbar-thin">
+                                                {lesson.examples && lesson.examples.length > 0 ? (
+                                                  lesson.examples.map((ex, exIdx) => (
+                                                    <Link
+                                                      key={`${lesson.href}-ex-${ex.id}-${exIdx}`}
+                                                      href={`${lesson.href}?tab=examples#${ex.id}`}
+                                                      className="group/ex flex items-start gap-2 p-2 rounded-lg bg-slate-50/70 dark:bg-[#181818] border border-slate-100 dark:border-[#242424] hover:border-amber-400/50 hover:bg-amber-50/30 dark:hover:bg-amber-950/20 transition-all text-xs text-slate-700 dark:text-neutral-300"
                                                     >
-                                                      expand_more
-                                                    </span>
-                                                  </button>
+                                                      <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300">
+                                                        {ex.label || "Ex"}
+                                                      </span>
+                                                      <span className="leading-snug line-clamp-2">
+                                                        {renderMathText(ex.title || ex.label)}
+                                                      </span>
+                                                    </Link>
+                                                  ))
+                                                ) : (
+                                                  <Link
+                                                    href={`${lesson.href}?tab=examples`}
+                                                    className="text-xs text-slate-500 hover:underline"
+                                                  >
+                                                    Explore worked examples walkthrough
+                                                  </Link>
+                                                )}
+                                              </div>
+                                            </div>
+                                          )}
 
-                                                  {isExerciseOpen && (
-                                                    <div className="mt-2 ml-1 pl-3 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-1 max-h-72 overflow-y-auto pr-1">
-                                                      {lesson.questions && lesson.questions.length > 0 ? (
-                                                        lesson.questions.map((q) => (
-                                                          <Link
-                                                            key={q.number}
-                                                            href={`${lesson.href}?tab=exercise&q=${q.number}`}
-                                                            className="group/q flex items-start gap-2 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] py-0.5 transition-colors"
-                                                          >
-                                                            <span className="h-1 w-1 rounded-full bg-indigo-400 dark:bg-indigo-400 mt-1.5 shrink-0" />
-                                                            <div className="font-normal text-xs text-slate-600 dark:text-neutral-300 leading-relaxed min-w-0">
-                                                              <span className="font-semibold text-slate-800 dark:text-white mr-1.5 shrink-0">
-                                                                Q{q.number}:
-                                                              </span>
-                                                              {renderMathText(q.statement)}
-                                                            </div>
-                                                          </Link>
-                                                        ))
-                                                      ) : (
-                                                        <Link
-                                                          href={`${lesson.href}?tab=exercise`}
-                                                          className="text-xs text-slate-500 dark:text-neutral-400 hover:underline"
-                                                        >
-                                                          Solve exercise questions
-                                                        </Link>
-                                                      )}
-                                                      <div className="pt-1">
-                                                        <Link
-                                                          href={`${lesson.href}?tab=exercise`}
-                                                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#00A896] hover:underline"
-                                                        >
-                                                          <span>Launch interactive solver</span>
-                                                          <span className="material-symbols-outlined text-[12px]">arrow_forward</span>
-                                                        </Link>
-                                                      </div>
-                                                    </div>
-                                                  )}
+                                          {/* Expanded Exercise Drawer */}
+                                          {expandedExercise[lesson.href] && hasExercise && (
+                                            <div className="mt-2.5 p-3.5 sm:p-4 rounded-xl bg-white dark:bg-[#101010] border border-slate-200/90 dark:border-[#282828] shadow-xs space-y-3 animate-in fade-in-50 duration-150">
+                                              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#202020]">
+                                                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                                                  <span className="material-symbols-outlined text-teal-600 dark:text-[#00D2B4] text-sm">quiz</span>
+                                                  {lesson.exerciseTitle || "Textbook Exercise"} Questions
+                                                </span>
+                                                <Link
+                                                  href={`${lesson.href}?tab=exercise`}
+                                                  className="text-[11px] font-mono font-medium text-teal-600 dark:text-[#00D2B4] hover:underline flex items-center gap-1"
+                                                >
+                                                  <span>Launch interactive solver</span>
+                                                  <span className="material-symbols-outlined text-[11px]">arrow_forward</span>
+                                                </Link>
+                                              </div>
+
+                                              {/* Quick-Jump Question Numbers */}
+                                              {lesson.questions && lesson.questions.length > 0 && (
+                                                <div>
+                                                  <div className="text-[10px] uppercase font-mono font-bold tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
+                                                    Jump to question
+                                                  </div>
+                                                  <div className="flex flex-wrap gap-1.5">
+                                                    {lesson.questions.map((q, qIdx) => (
+                                                      <Link
+                                                        key={`${lesson.href}-chip-${q.number}-${qIdx}`}
+                                                        href={`${lesson.href}?tab=exercise&q=${q.number}`}
+                                                        className="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-md font-mono text-xs font-medium bg-slate-100 dark:bg-[#1E1E1E] text-slate-700 dark:text-slate-300 hover:bg-[#0F172A] hover:text-white dark:hover:bg-[#00D2B4] dark:hover:text-black transition-colors"
+                                                        title={`Go to Question ${q.number}`}
+                                                      >
+                                                        Q{q.number}
+                                                      </Link>
+                                                    ))}
+                                                  </div>
                                                 </div>
-                                              );
-                                            })()}
-                                          </div>
+                                              )}
+
+                                              {/* Question List */}
+                                              <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1 scrollbar-thin divide-y divide-slate-100 dark:divide-[#1C1C1C]">
+                                                {lesson.questions && lesson.questions.length > 0 ? (
+                                                  lesson.questions.map((q, qIdx) => (
+                                                    <Link
+                                                      key={`${lesson.href}-q-${q.number}-${qIdx}`}
+                                                      href={`${lesson.href}?tab=exercise&q=${q.number}`}
+                                                      className="group/q flex items-start gap-2.5 pt-2 pb-1.5 px-2 rounded-lg hover:bg-slate-50 dark:hover:bg-[#161616] transition-colors"
+                                                    >
+                                                      <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-[#222] text-slate-700 dark:text-slate-300 group-hover/q:bg-teal-500/10 group-hover/q:text-teal-700 dark:group-hover/q:text-[#00D2B4]">
+                                                        Q{q.number}
+                                                      </span>
+                                                      <div className="text-xs text-slate-600 dark:text-neutral-300 leading-relaxed min-w-0 flex-1">
+                                                        {renderMathText(q.statement)}
+                                                      </div>
+                                                      <span className="material-symbols-outlined text-[13px] text-slate-300 dark:text-neutral-600 group-hover/q:text-teal-600 dark:group-hover/q:text-[#00D2B4] group-hover/q:translate-x-0.5 transition-all shrink-0 mt-0.5">
+                                                        arrow_forward
+                                                      </span>
+                                                    </Link>
+                                                  ))
+                                                ) : (
+                                                  <Link
+                                                    href={`${lesson.href}?tab=exercise`}
+                                                    className="text-xs text-slate-500 hover:underline"
+                                                  >
+                                                    Solve textbook exercise
+                                                  </Link>
+                                                )}
+                                              </div>
+                                            </div>
+                                          )}
                                         </div>
                                       )}
                                     </>

@@ -1,50 +1,154 @@
 ---
 title: "12.1 Limit of a Function"
-description: "Approaching zero, infinity, and a; concept of limit; limit theorems."
+description: "Meaning of x approaching zero, infinity, and a; geometric and numerical concepts of limit; limit definition and limit theorems."
 order: 1
 ---
 
-## Introduction
+In mathematics, the concept of limit and continuity is foundational in understanding the behaviour of functions and sequences, especially when applied to real-world scenarios. This unit introduces and explores how to demonstrate and find the limit of a sequence and a function, understand continuous and discontinuous functions, and apply these concepts in various contexts such as economics, finance, and natural sciences.
 
-Limits and continuity describe how functions and sequences behave near a point or at infinity — foundations for calculus, with uses in economics, finance, and the sciences.
+The concept of the limit of a function is the basis on which the entire structure of calculus rests. Before examining the formal definition of the limit of a function, it is necessary to establish a clear understanding of the following foundational phrases.
 
-## 12.1 Limit of a Function
+## 12.1.1 Meaning of the Phrase "$x$ approaches zero"
 
-### 12.1.1 "$x$ approaches zero"
-
-For $x_n = \dfrac{1}{n^2}$, the terms $1, \dfrac{1}{4}, \dfrac{1}{9}, \ldots$ become arbitrarily small as $n$ grows. We write $x_n \to 0$ as $n \to \infty$: the limit of the sequence is $0$.
-
-### 12.1.2 "$x$ approaches infinity"
-
-For $x_n = 10^n$, values grow without bound: $x_n \to \infty$ as $n \to \infty$.
-
-### 12.1.3 "$x$ approaches $a$"
-
-$x \to a$ means $x$ is arbitrarily close to $a$ from both sides, but $x \neq a$. Note: $x \to 0$ is not the same as $x = 0$.
-
-### 12.1.4 Concept of Limit
-
-**(I) Geometric.** Area of a regular $n$-gon inscribed in the unit circle approaches $\pi$ as $n \to \infty$.
-
-**(II) Numerical.** For $f(x) = x^3$, as $x \to 2$ from both sides, $f(x) \to 8$:
+Suppose a sequence $x_n = \frac{1}{n^2}$ assumes values as:
 
 $$
-\lim_{x \to 2} x^3 = 8
+1, \; \frac{1}{2^2}, \; \frac{1}{3^2}, \; \frac{1}{4^2}, \; \dots, \; \frac{1}{n^2}, \; \dots
 $$
 
-### 12.1.5 Definition
+We can see that the sequence $x_n = \frac{1}{n^2}$ becomes smaller and smaller as $n$ increases and can be made as small as we please by taking $n$ sufficiently large. In other words, $x_n = \frac{1}{n^2}$ becomes closer and closer to $0$ as $n$ becomes large.
 
-If $f$ is defined near $a$ (not necessarily at $a$) and $f(x)$ approaches a number $L$ as $x \to a$ from both sides, then $\lim_{x \to a} f(x) = L$.
+This unending decrease of $x_n$ is denoted by $x_n \to 0$ and read as "$x_n$ approaches zero" or "$x_n$ tends to zero as $n \to \infty$". That is, the limit of the sequence $x_n$ is $0$.
 
-### 12.1.6 Theorems on Limits
+## 12.1.2 Meaning of the Phrase "$x$ approaches infinity"
 
-If $\lim_{x \to a} f(x) = L$ and $\lim_{x \to a} g(x) = M$:
+Suppose a sequence $x_n = 10^n$ assumes values as:
 
-1. $\lim_{x \to a} x^p = a^p$ ($p > 0$); $\lim_{x \to a} c = c$
-2. Sum / difference: $\lim(f \pm g) = L \pm M$
-3. Constant multiple: $\lim(kf) = kL$
-4. Product: $\lim(fg) = LM$
-5. Quotient: $\lim\dfrac{f}{g} = \dfrac{L}{M}$ if $M \neq 0$
-6. Power: $\lim [f(x)]^n = L^n$
+$$
+1, \; 10, \; 10^2, \; 10^3, \; \dots, \; 10^n, \; \dots
+$$
 
-In practice, many limits are found by substituting $x = a$ when the expression is defined.
+It is clear that the sequence $x_n$ becomes larger and larger as $n$ increases and can be made as large as we please by taking $n$ sufficiently large. This unending increase of the sequence $x_n$ is symbolically written as:
+
+$$
+x_n \to \infty
+$$
+
+and is read as "$x_n$ approaches infinity" or "$x_n$ tends to infinity" as $n \to \infty$.
+
+## 12.1.3 Meaning of the Phrase "$x$ approaches $a$"
+
+Symbolically it is written as "$x \to a$", which means that $x$ is sufficiently close to $a$ but different from the number $a$, from both the left and right sides of $a$. That is, $|x - a|$ becomes smaller and smaller as we please, but $x - a \ne 0$.
+
+> [!NOTE]
+> **Point to remember:**
+> The symbol $x \to 0$ is quite different from $x = 0$:
+> - $x \to 0$ means that $x$ is very close to zero but not actually zero.
+> - $x = 0$ means that $x$ is actually zero.
+
+## 12.1.4 Geometric Concept of Limit (Inscribed Polygons)
+
+Consider a circle of unit radius which circumscribes a square ($4$-sided regular polygon).
+- The side length of the square is $\sqrt{2}$ and its area is $2$ square units. It is clear that the area of the inscribed $4$-sided polygon is less than the area of the circum-circle $\pi \approx 3.142$ ($\pi r^2 = \pi(1)^2 = \pi$).
+- Bisecting the arcs between the vertices of the square, we obtain an inscribed $8$-sided regular polygon. Its area is $2\sqrt{2} \approx 2.828$ square units, which is closer to the area of the circum-circle.
+- A further bisection of the arcs gives an inscribed $16$-sided regular polygon with area $3.061$ square units, which is even closer to the area of the circle.
+
+It follows that as $n$, the number of sides of the inscribed regular polygon, increases indefinitely, the area of the polygon increases and approaches $3.142$, which is the area of the unit circle.
+
+We express this situation by saying that the limiting value of the area of the inscribed polygon is the area of the circle as $n$ approaches infinity:
+
+$$
+\text{Area of inscribed polygon} \to \text{Area of circle} \quad \text{as } n \to \infty
+$$
+
+## 12.1.5 Numerical Approach and Definition of Limit
+
+Consider the function $f(x) = x^3$, whose domain is the set of all real numbers $\mathbb{R}$. Let us find the limit of $f(x) = x^3$ as $x$ approaches $2$.
+
+The table of values of $f(x)$ for different values of $x$ approaching $2$ from the left and right is:
+
+| Approach | $x$ | $f(x) = x^3$ |
+| :--- | :--- | :--- |
+| **From left of 2** | $1$ | $1$ |
+| | $1.5$ | $3.375$ |
+| | $1.8$ | $5.832$ |
+| | $1.9$ | $6.859$ |
+| | $1.99$ | $7.8806$ |
+| | $1.999$ | $7.98801$ |
+| | $1.9999$ | $7.9988$ |
+| **From right of 2** | $2.0001$ | $8.0012$ |
+| | $2.001$ | $8.012$ |
+| | $2.01$ | $8.1206$ |
+| | $2.1$ | $9.261$ |
+| | $2.2$ | $10.648$ |
+| | $2.5$ | $15.625$ |
+| | $3$ | $27$ |
+
+The table shows that as $x$ gets closer and closer to $2$ (sufficiently close to $2$) from both sides, $f(x)$ gets closer and closer to $8$:
+
+$$
+f(x) \to 8 \text{ as } x \to 2 \quad \text{or} \quad \lim_{x \to 2} x^3 = 8
+$$
+
+#### Definition of Limit of a Function
+
+Let a function $f(x)$ be defined in an open interval near the number $a$ (it need not be defined at $a$ itself). If, as $x$ approaches $a$ from both the left and right sides of $a$, $f(x)$ approaches a specific number $L$, then $L$ is called the **limit of $f(x)$ as $x$ approaches $a$**:
+
+$$
+\lim_{x \to a} f(x) = L
+$$
+
+read as "the limit of $f(x)$ as $x \to a$ is $L$".
+
+## 12.1.6 Theorems on Limits of Functions
+
+Let $f$ and $g$ be two functions for which $\lim_{x \to a} f(x) = L$ and $\lim_{x \to a} g(x) = M$. Then:
+
+#### Theorem 1: Basic Limits
+- **(i) Power of $x$:**
+  $$
+  \lim_{x \to a} x^p = a^p \quad (p > 0, \; p \in \mathbb{R})
+  $$
+- **(ii) Constant function:**
+  $$
+  \lim_{x \to a} c = c
+  $$
+
+#### Theorem 2: Limit Laws
+- **(a) Sum Rule:** The limit of the sum of two functions is equal to the sum of their limits:
+  $$
+  \lim_{x \to a} [f(x) + g(x)] = \lim_{x \to a} f(x) + \lim_{x \to a} g(x) = L + M
+  $$
+  *Example:* $\lim_{x \to 1} (x + 5) = \lim_{x \to 1} x + \lim_{x \to 1} 5 = 1 + 5 = 6$.
+
+- **(b) Difference Rule:** The limit of the difference of two functions is equal to the difference of their limits:
+  $$
+  \lim_{x \to a} [f(x) - g(x)] = \lim_{x \to a} f(x) - \lim_{x \to a} g(x) = L - M
+  $$
+  *Example:* $\lim_{x \to 3} (x - 5) = \lim_{x \to 3} x - \lim_{x \to 3} 5 = 3 - 5 = -2$.
+
+- **(c) Scalar Multiple Rule:** If $k$ is any real number:
+  $$
+  \lim_{x \to a} [k f(x)] = k \lim_{x \to a} f(x) = kL
+  $$
+  *Example:* $\lim_{x \to 2} (3x) = 3 \lim_{x \to 2} x = 3(2) = 6$.
+
+- **(d) Product Rule:** The limit of the product of two functions is equal to the product of their limits:
+  $$
+  \lim_{x \to a} [f(x) \cdot g(x)] = \lim_{x \to a} f(x) \cdot \lim_{x \to a} g(x) = LM
+  $$
+  *Example:* $\lim_{x \to 1} [(2x)(x + 4)] = \lim_{x \to 1} (2x) \cdot \lim_{x \to 1} (x + 4) = (2)(5) = 10$.
+
+- **(e) Quotient Rule:** The limit of the quotient of two functions is equal to the quotient of their limits, provided the limit of the denominator is non-zero:
+  $$
+  \lim_{x \to a} \left[ \frac{f(x)}{g(x)} \right] = \frac{\lim_{x \to a} f(x)}{\lim_{x \to a} g(x)} = \frac{L}{M} \quad (\text{provided } g(x) \ne 0 \text{ near } a \text{ and } M \ne 0)
+  $$
+  *Example:* $\lim_{x \to 2} \left[ \frac{3x + 4}{x + 3} \right] = \frac{\lim_{x \to 2} (3x + 4)}{\lim_{x \to 2} (x + 3)} = \frac{6 + 4}{2 + 3} = \frac{10}{5} = 2$.
+
+- **(f) Power Rule:** If $n$ is an integer:
+  $$
+  \lim_{x \to a} [f(x)]^n = \left[ \lim_{x \to a} f(x) \right]^n = L^n
+  $$
+  *Example:* $\lim_{x \to 4} (2x - 3)^3 = \left( \lim_{x \to 4} (2x - 3) \right)^3 = (5)^3 = 125$.
+
+We conclude from the limit theorems that for polynomial and well-behaved rational functions, limits are evaluated by directly substituting the value that $x$ approaches into the function.

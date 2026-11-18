@@ -1,28 +1,101 @@
 ---
 title: "13.4 Applications of Differentiation"
-description: "Marginal profit, particle motion, investments, and structural stress."
+description: "Real-world applications of derivatives: marginal profit, kinematics of particle motion, financial investments, and structural stress."
 order: 4
 ---
 
-## 13.7 Applications of Differentiation
+We apply the concept of differentiation to diverse real-world problems such as profits under diminishing returns, particle kinematics, financial investments, population growth, spread of diseases, transportation dynamics, structural stress, and engineering construction.
 
-Derivatives model marginal profit, velocity/acceleration, investment growth rates, and rates of change of stress.
+## 13.4.1 Marginal Profit in Economics
 
-#### Example 12 (Marginal profit)
+#### Example 12
 
-$P(x) = 100x - 5x^2$: $P'(x) = 100 - 10x$; $P'(8) = 20$.
+**Profits on Diminishing Returns**
 
-#### Example 13 (Particle motion)
+A company's profit function is given by $P(x) = 100x - 5x^2$, where $x$ is the number of units produced. Determine the marginal profit when $x = 8$ units.
 
-$s(t) = 4t^3 - 3t^2 + 2t$:
+**Solution**
 
-- $v(t) = 12t^2 - 6t + 2$; $v(2) = 38$ m/s
-- $a(t) = 24t - 6$; $a(2) = 42$ m/s$^2$
+The marginal profit is the instantaneous rate of change of the profit function with respect to the production level $x$, which is the derivative $P'(x)$:
+$$
+P'(x) = \frac{d}{dx}(100x - 5x^2) = 100 - 10x
+$$
+Substituting $x = 8$:
+$$
+P'(8) = 100 - 10(8) = 100 - 80 = 20
+$$
+So, the marginal profit is $20$ (in currency units per unit produced) when $8$ units are produced.
 
-#### Example 14 (Investment)
+## 13.4.2 Particle Kinematics: Velocity and Acceleration
 
-$V(t) = 5000(1+0.04t)^2$: $V'(t) = 400(1+0.04t)$; $V'(10) = 560$ (Rs/year).
+#### Example 13
 
-#### Example 15 (Structural stress)
+**Movement of Particles (Velocity and Acceleration)**
 
-$S(x) = 500x - 2x^3$: $S'(x) = 500 - 6x^2$; $S'(5) = 350$ Pa/m.
+A particle moves along a line according to the position function $s(t) = 4t^3 - 3t^2 + 2t$, where $s(t)$ is the position in metres and $t$ is the time in seconds. Find the velocity and acceleration at $t = 2$ seconds.
+
+**Solution**
+
+Velocity is the derivative of the position function with respect to time:
+$$
+v(t) = \frac{ds}{dt} = \frac{d}{dt}(4t^3 - 3t^2 + 2t) = 12t^2 - 6t + 2
+$$
+Substituting $t = 2$:
+$$
+v(2) = 12(2)^2 - 6(2) + 2 = 12(4) - 12 + 2 = 48 - 12 + 2 = 38\text{ m/s}
+$$
+So, the velocity at $t = 2$ seconds is $38\text{ m/s}$.
+
+Acceleration is the derivative of the velocity function with respect to time:
+$$
+a(t) = \frac{dv}{dt} = \frac{d}{dt}(12t^2 - 6t + 2) = 24t - 6
+$$
+Substituting $t = 2$:
+$$
+a(2) = 24(2) - 6 = 48 - 6 = 42\text{ m/s}^2
+$$
+So, the acceleration at $t = 2$ seconds is $42\text{ m/s}^2$.
+
+## 13.4.3 Financial Investments and Growth Rates
+
+#### Example 14
+
+**Financial Investments (Compound Value Rate of Change)**
+
+A bank offers a compound interest rate on an investment, and the value of the investment after $t$ years is given by:
+$$
+V(t) = 5000(1 + 0.04t)^2
+$$
+Find the rate of change of the investment value after $10$ years.
+
+**Solution**
+
+The rate of change of the investment value is the derivative $V'(t)$:
+$$
+V'(t) = \frac{d}{dt}\left[ 5000(1 + 0.04t)^2 \right] = 5000 \times 2(1 + 0.04t)(0.04) = 400(1 + 0.04t)
+$$
+Substituting $t = 10$:
+$$
+V'(10) = 400(1 + 0.04 \times 10) = 400(1 + 0.40) = 400 \times 1.4 = 560
+$$
+So, the investment value is growing at a rate of **Rs. 560 per year** after $10$ years.
+
+## 13.4.4 Structural Stress in Physical Systems
+
+#### Example 15
+
+**Structural Stress (Rate of Change of Stress)**
+
+The stress on a structural beam under a varying load is modeled by $S(x) = 500x - 2x^3$, where $S(x)$ is the stress in pascals (Pa) and $x$ is the distance (in metres) from the beam's fixed end. Find the rate of change of stress at $x = 5$ metres.
+
+**Solution**
+
+The rate of change of stress with respect to distance is the derivative $S'(x)$:
+$$
+S'(x) = \frac{d}{dx}(500x - 2x^3) = 500 - 6x^2
+$$
+Substituting $x = 5$:
+$$
+S'(5) = 500 - 6(5)^2 = 500 - 6(25) = 500 - 150 = 350
+$$
+So, the stress is increasing at a rate of **$350\text{ Pa per metre}$** at a distance of $5$ metres from the fixed end.

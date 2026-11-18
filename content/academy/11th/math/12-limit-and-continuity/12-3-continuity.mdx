@@ -1,19 +1,37 @@
 ---
 title: "12.3 Continuity and Discontinuity"
-description: "One-sided limits, existence criterion, and continuity at a point."
+description: "One-sided limits, limit existence criterion, definition of continuity at a point, and examples of continuous and discontinuous functions."
 order: 3
 ---
 
-## 12.3 Continuity and Discontinuity
+In earlier sections, we studied the overall limit of a function in an open interval containing $c$. However, in many cases, especially when functions have piecewise definitions or boundaries, it is necessary to examine how a function behaves when approaching a point strictly from one side.
 
-### 12.3.1 One-Sided Limits
+## 12.3.1 One-Sided Limits (Left-Hand and Right-Hand)
 
-- **Left:** $\lim_{x \to c^-} f(x) = L$ — $x$ approaches $c$ with $x < c$.
-- **Right:** $\lim_{x \to c^+} f(x) = M$ — $x$ approaches $c$ with $x > c$.
+#### (I) The Left Hand Limit
+The limit of $f(x)$ as $x$ approaches $c$ from the left is denoted by:
+$$
+\lim_{x \to c^-} f(x) = L
+$$
+This means that for all $x$ sufficiently close to $c$, but strictly less than $c$ ($x < c$), the value of $f(x)$ can be made as close as we please to $L$.
 
-**Remember:** $\lim_{x \to 0^-} \dfrac{1}{x} = -\infty$, $\lim_{x \to 0^+} \dfrac{1}{x} = +\infty$.
+#### (II) The Right Hand Limit
+The limit of $f(x)$ as $x$ approaches $c$ from the right is denoted by:
+$$
+\lim_{x \to c^+} f(x) = M
+$$
+This means that for all $x$ sufficiently close to $c$, but strictly greater than $c$ ($x > c$), the value of $f(x)$ can be made as close as we please to $M$.
 
-### 12.3.2 Existence Criterion
+> [!NOTE]
+> The arithmetic rules for evaluating left-hand and right-hand limits are identical to standard limit laws.
+> Keep in mind the fundamental directional behaviors:
+> $$
+> \lim_{x \to 0^-} \frac{1}{x} = -\infty \quad \text{and} \quad \lim_{x \to 0^+} \frac{1}{x} = +\infty
+> $$
+
+## 12.3.2 Criterion for Existence of a Limit
+
+The two-sided limit $\lim_{x \to c} f(x)$ exists and equals $L$ if and only if both the left-hand limit and the right-hand limit exist and are equal to $L$:
 
 $$
 \lim_{x \to c} f(x) = L \iff \lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x) = L
@@ -21,51 +39,120 @@ $$
 
 #### Example 9
 
+Determine whether $\lim_{x \to 2} f(x)$ and $\lim_{x \to 4} f(x)$ exist, when:
 $$
 f(x) =
 \begin{cases}
-2x+1 & 0 \le x \le 2 \\
-7-x & 2 < x < 4 \\
-x & 4 \le x \le 6
+2x + 1 & \text{if } 0 \le x \le 2 \\
+7 - x & \text{if } 2 < x < 4 \\
+x & \text{if } 4 \le x \le 6
 \end{cases}
 $$
 
-At $x = 2$: both one-sided limits are $5$, so the limit exists and equals $5$.
+**Solution**
 
-At $x = 4$: left limit $3$, right limit $4$ — limit **does not exist**.
+**(i) At $x = 2$:**
+- Left Hand Limit:
+  $$
+  \lim_{x \to 2^-} f(x) = \lim_{x \to 2^-} (2x + 1) = 2(2) + 1 = 5
+  $$
+- Right Hand Limit:
+  $$
+  \lim_{x \to 2^+} f(x) = \lim_{x \to 2^+} (7 - x) = 7 - 2 = 5
+  $$
+Since $\lim_{x \to 2^-} f(x) = \lim_{x \to 2^+} f(x) = 5$:
+$$
+\lim_{x \to 2} f(x) \text{ exists and equals } 5.
+$$
 
-### 12.3.3 Continuity at a Point
+**(ii) At $x = 4$:**
+- Left Hand Limit:
+  $$
+  \lim_{x \to 4^-} f(x) = \lim_{x \to 4^-} (7 - x) = 7 - 4 = 3
+  $$
+- Right Hand Limit:
+  $$
+  \lim_{x \to 4^+} f(x) = \lim_{x \to 4^+} (x) = 4
+  $$
+Since $\lim_{x \to 4^-} f(x) \ne \lim_{x \to 4^+} f(x)$:
+$$
+\lim_{x \to 4} f(x) \text{ does not exist.}
+$$
 
-$f$ is **continuous** at $c$ iff:
+## 12.3.3 Continuity and Discontinuity of a Function at a Point
 
-1. $f(c)$ is defined
-2. $\lim_{x \to c} f(x)$ exists
-3. $\lim_{x \to c} f(x) = f(c)$
+#### (a) Continuous Function
+A function $f$ is said to be **continuous at a number $c$** if and only if all three of the following conditions are satisfied:
+1. $f(c)$ is defined (i.e. $c$ is in the domain of $f$).
+2. $\lim_{x \to c} f(x)$ exists.
+3. $\lim_{x \to c} f(x) = f(c)$.
 
-Otherwise $f$ is **discontinuous** at $c$.
+#### (b) Discontinuous Function
+If one or more of these three conditions fails to hold at $c$, then the function $f$ is said to be **discontinuous at $c$**.
 
 #### Example 10
 
-$f(x) = \dfrac{x^2-1}{x-1}$ — $f(1)$ undefined $\Rightarrow$ discontinuous at $1$.
+Consider the function $f(x) = \frac{x^2 - 1}{x - 1}$. Discuss the continuity of $f$ at $x = 1$.
+
+**Solution**
+
+At $x = 1$, the denominator is $1 - 1 = 0$, so $f(1)$ is undefined.
+Because condition (1) fails, $f(x)$ is **discontinuous at $x = 1$** (a removable hole in the graph).
 
 #### Example 11
 
-$f(x) = 3x^2 - 5x + 4$ — continuous at $x = 1$ since $\lim = f(1) = 2$.
+For $f(x) = 3x^2 - 5x + 4$, discuss the continuity of $f$ at $x = 1$.
+
+**Solution**
+
+1. $f(1) = 3(1)^2 - 5(1) + 4 = 3 - 5 + 4 = 2$ (defined).
+2. $\lim_{x \to 1} f(x) = \lim_{x \to 1} (3x^2 - 5x + 4) = 3(1)^2 - 5(1) + 4 = 2$ (limit exists).
+3. $\lim_{x \to 1} f(x) = f(1) = 2$.
+
+All three conditions are satisfied. Therefore, $f(x)$ is **continuous at $x = 1$**.
 
 #### Example 12
 
-**(a)** $f(x) = \dfrac{x^2-9}{x-3}$ for $x \neq 3$, $f(3) = 6$: continuous at $3$ (limit $= 6 = f(3)$).
+Discuss the continuity of the functions $f(x)$ and $g(x)$ at $x = 3$:
+- (a) $f(x) = \begin{cases} \frac{x^2 - 9}{x - 3} & \text{if } x \ne 3 \\ 6 & \text{if } x = 3 \end{cases}$
+- (b) $g(x) = \begin{cases} \frac{x^2 - 9}{x - 3} & \text{if } x \ne 3 \end{cases}$
 
-**(b)** Same formula with $x \neq 3$ only (no value at $3$): discontinuous at $3$.
+**Solution**
+
+**(a) For $f(x)$:**
+1. $f(3) = 6$ (defined).
+2. The limit as $x \to 3$:
+   $$
+   \lim_{x \to 3} f(x) = \lim_{x \to 3} \frac{x^2 - 9}{x - 3} = \lim_{x \to 3} \frac{(x - 3)(x + 3)}{x - 3} = \lim_{x \to 3} (x + 3) = 3 + 3 = 6
+   $$
+3. $\lim_{x \to 3} f(x) = 6 = f(3)$.
+
+All three conditions hold, so $f(x)$ is **continuous at $x = 3$** (there is no break in the graph).
+
+**(b) For $g(x)$:**
+The function $g(x)$ is not defined at $x = 3$. Hence, condition (1) fails, and $g(x)$ is **discontinuous at $x = 3$** (there is a puncture hole at $(3, 6)$).
 
 #### Example 13
 
+Discuss the continuity of $f(x)$ at $x = 3$, when:
 $$
 f(x) =
 \begin{cases}
-x-1 & x < 3 \\
-2x+1 & x \ge 3
+x - 1 & \text{if } x < 3 \\
+2x + 1 & \text{if } x \ge 3
 \end{cases}
 $$
 
-$f(3) = 7$, but left limit $2 \neq$ right limit $7$ — discontinuous at $3$.
+**Solution**
+
+1. $f(3) = 2(3) + 1 = 7$ (condition 1 satisfied).
+2. Evaluating one-sided limits:
+   $$
+   \lim_{x \to 3^-} f(x) = \lim_{x \to 3^-} (x - 1) = 3 - 1 = 2
+   $$
+   $$
+   \lim_{x \to 3^+} f(x) = \lim_{x \to 3^+} (2x + 1) = 2(3) + 1 = 7
+   $$
+   Since $\lim_{x \to 3^-} f(x) \ne \lim_{x \to 3^+} f(x)$, the limit $\lim_{x \to 3} f(x)$ does not exist (condition 2 fails).
+
+Therefore, $f(x)$ is **discontinuous at $x = 3$** (there is a finite jump in the graph).

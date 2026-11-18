@@ -1,69 +1,304 @@
 ---
 title: "14.1 Vectors in Space"
-description: "3D coordinates, vector operations, magnitude, unit vectors, distance, and direction cosines."
+description: "Rectangular coordinate system in space, operations, magnitude, components, unit vectors, properties with proofs, distance formula, and direction cosines."
 order: 1
 ---
 
 ## Introduction
 
-This unit extends vectors to $\mathbb{R}^3$: the rectangular coordinate system, addition and scalar multiplication, then the **dot product** and **cross product**, with applications to area, work, and volume.
+In this unit, we will look into the rectangular coordinate system in three-dimensional space and explore the fundamental mathematical operations involving vectors in space. We will begin by understanding the dot product (or scalar product) and the cross product (or vector product) of two vectors and learn about their geometric interpretation. Further, we emphasize their practical applications. For example, we will see how these concepts can be used to calculate the area of a triangle and the area of a parallelogram. Finally, we will explore the extensive use of vectors in three-dimensional space, particularly in physics, where they play an important role in determining forces, velocities, and other essential physical quantities. For example, determining the work done by a constant force when moving an object along a specified vector.
 
 ## 14.1 Vectors (Recall)
 
-- **Scalar:** magnitude only (mass, time, speed, work, …).
-- **Vector:** magnitude and direction (displacement, velocity, force, …), drawn as $\overrightarrow{AB}$.
+In previous classes, we learned about two fundamental quantities: scalars and vectors. A **scalar** is a quantity that has only magnitude or size, such as mass, time, density, temperature, length, volume, speed, work etc. On the other hand, a **vector** is a quantity that has both magnitude and direction, for example displacement, velocity, acceleration, weight, force, momentum, electric and magnetic fields, etc.
 
-In $\mathbb{R}^2$: $\underline{u} = [x,y]$; $\underline{u}+\underline{v} = [x_1+x_2, y_1+y_2]$; $a\underline{u} = [ax, ay]$. Equal vectors have equal components. Parallel vectors are nonzero scalar multiples of each other. Magnitude: $|\underline{u}| = \sqrt{x^2+y^2}$.
+Geometrically, a vector is represented as a directed line segment $\overrightarrow{AB}$ with $A$ as its initial point and $B$ as the terminal point.
 
-### 14.1.1–14.1.3 Coordinates and Operations in Space
+In two dimensions ($\mathbb{R}^2$), a vector has components that can be represented by an ordered pair $[x, y]$ of real numbers. For the vector $\underline{u} = [x, y]$, $x$ and $y$ represent the components of $\underline{u}$.
 
-Three mutually orthogonal axes meet at the origin (right-hand rule: $+x$ toward reader, $+y$ right, $+z$ up). A point is $P(a,b,c)$.
+- **Addition of Vectors:** For any two vectors $\underline{u} = [x_1, y_1]$ and $\underline{v} = [x_2, y_2]$, we have:
+  $$
+  \underline{u} + \underline{v} = [x_1, y_1] + [x_2, y_2] = [x_1 + x_2, y_1 + y_2]
+  $$
+- **Scalar Multiplication of a Vector:** For $\underline{u} = [x, y]$ and $a \in \mathbb{R}$, we have:
+  $$
+  a\underline{u} = a[x, y] = [ax, ay]
+  $$
+- **Equal Vectors:** Two vectors $\underline{u} = [x_1, y_1]$ and $\underline{v} = [x_2, y_2]$ of $\mathbb{R}^2$ are said to be equal if and only if they have the same components. That is, $[x_1, y_1] = [x_2, y_2]$ if and only if $x_1 = x_2$ and $y_1 = y_2$, and we write $\underline{u} = \underline{v}$. In other words, two vectors $\underline{u}$ and $\underline{v}$ are said to be equal if they have the same magnitude and the same direction.
+- **Parallel Vectors:** Two vectors are parallel if and only if they are non-zero scalar multiples of each other. For example, vectors $\overrightarrow{AB}$, $-\overrightarrow{AB}$, and $\frac{3}{2}\overrightarrow{AB}$ are parallel.
+- **Magnitude of a Vector:** The magnitude (or norm or length) of a vector in 2D represents the length of the vector from the origin to the point represented by the vector. For any vector $\underline{u} = [x, y]$ in $\mathbb{R}^2$, we define the magnitude as the distance of the point $P(x, y)$ from the origin $O$:
+  $$
+  \text{Magnitude of } \overrightarrow{OP} = |\overrightarrow{OP}| = |\underline{u}| = \sqrt{x^2 + y^2}
+  $$
 
-$\mathbb{R}^3 = \{(x,y,z): x,y,z \in \mathbb{R}\}$. Position vector $\underline{u} = \overrightarrow{OP} = [x,y,z]$.
+### 14.1.1 Rectangular Coordinate System in Space
 
-- Addition: $[x,y,z] + [x',y',z'] = [x+x', y+y', z+z']$
-- Scalar: $a[x,y,z] = [ax, ay, az]$
-- $-\underline{u} = [-x,-y,-z]$; $\underline{v}-\underline{w} = \underline{v}+(-\underline{w})$; $\underline{o} = [0,0,0]$
-- Equality: components match
+In space, a rectangular coordinate system is constructed using three mutually orthogonal (perpendicular) axes, which have the origin as their common point of intersection. When sketching figures, we follow the convention that:
+- The positive $x$-axis points towards the reader.
+- The positive $y$-axis points to the right.
+- The positive $z$-axis points upwards.
 
-### 14.1.4–14.1.5 Magnitude and Components
+These axes are labeled in accordance with the **right-hand rule**: if the fingers of the right hand, pointing in the direction of the positive $x$-axis, are curled toward the positive $y$-axis, the thumb will point in the direction of the positive $z$-axis.
+
+A point $P$ in space has three coordinates: one along the $x$-axis, the second along the $y$-axis, and the third along the $z$-axis. If the directed distances along the $x$-axis, $y$-axis, and $z$-axis respectively are $a, b,$ and $c$, then the point $P$ is written with a unique triple of real numbers as $P(a, b, c)$.
+
+### 14.1.2 Concept of a Vector in Space
+
+The set $\mathbb{R}^3 = \{(x, y, z) : x, y, z \in \mathbb{R}\}$ is called 3-dimensional space. An element $(x, y, z)$ of $\mathbb{R}^3$ represents a point $P(x, y, z)$, which is uniquely determined by its coordinates $x, y,$ and $z$.
+
+Given a vector $\underline{u}$ in space, there exists a unique point $P(x, y, z)$ in space such that the vector $\overrightarrow{OP}$ is equal to $\underline{u}$. Now each element $(x, y, z) \in \mathbb{R}^3$ is associated with a unique ordered triple $[x, y, z]$, which represents the vector:
+$$
+\underline{u} = \overrightarrow{OP} = [x, y, z]
+$$
+
+### 14.1.3 Fundamental Mathematical Operations for Vectors in Space
+
+We define addition and scalar multiplication in $\mathbb{R}^3$ by:
+
+1. **Addition of Vectors:** For any two vectors $\underline{u} = [x, y, z]$ and $\underline{v} = [x', y', z']$:
+   $$
+   \underline{u} + \underline{v} = [x, y, z] + [x', y', z'] = [x + x', y + y', z + z']
+   $$
+2. **Scalar Multiplication of a Vector:** For $\underline{u} = [x, y, z]$ and $a \in \mathbb{R}$:
+   $$
+   a\underline{u} = a[x, y, z] = [ax, ay, az]
+   $$
+
+The set of all ordered triples $[x, y, z]$ of real numbers, together with the rules of addition and scalar multiplication, is called the set of vectors in $\mathbb{R}^3$. For the vector $\underline{u} = [x, y, z]$, $x, y,$ and $z$ are called the components of $\underline{u}$. 
+
+Similarly, we define in $\mathbb{R}^3$:
+- **Negative of a vector:** The negative of the vector $\underline{u} = [x, y, z]$ is:
+  $$
+  -\underline{u} = (-1)\underline{u} = [-x, -y, -z]
+  $$
+- **Difference of two vectors:** For $\underline{v} = [x', y', z']$ and $\underline{w} = [x'', y'', z'']$:
+  $$
+  \underline{v} - \underline{w} = \underline{v} + (-\underline{w}) = [x' - x'', y' - y'', z' - z'']
+  $$
+- **Zero vector:**
+  $$
+  \underline{o} = [0, 0, 0]
+  $$
+- **Equality of two vectors:** Two vectors $\underline{v} = [x', y', z']$ and $\underline{w} = [x'', y'', z'']$ are equal ($\underline{v} = \underline{w}$) if and only if $x' = x'', y' = y'',$ and $z' = z''$.
+- **Position Vector:** For any point $P(x, y, z)$ in $\mathbb{R}^3$, a vector $\underline{u} = [x, y, z]$ is represented by a directed line segment $\overrightarrow{OP}$, whose initial point is at the origin. Such vectors are called position vectors in $\mathbb{R}^3$.
+
+### 14.1.4 Magnitude of a Vector in Space
+
+We define the magnitude, norm, or length of a vector $\underline{u} = [x, y, z]$ in space by the distance of the point $P(x, y, z)$ from the origin $O$:
 
 $$
-|\underline{u}| = \sqrt{x^2 + y^2 + z^2}
+\therefore |\overrightarrow{OP}| = |\underline{u}| = \sqrt{x^2 + y^2 + z^2}
 $$
 
-Unit vectors: $\underline{i}=[1,0,0]$, $\underline{j}=[0,1,0]$, $\underline{k}=[0,0,1]$. Then
-$\underline{u} = x\underline{i} + y\underline{j} + z\underline{k}$.
+#### Example 1
 
-Unit vector in direction of $\underline{u}$: $\hat{\underline{u}} = \dfrac{\underline{u}}{|\underline{u}|}$.
+For the vectors $\underline{u} = [1, -2, 3]$, $\underline{v} = [2, 1, 3]$ and $\underline{w} = [-1, 4, 0]$, find the following:
+(i) $\underline{v} + \underline{w}$  
+(ii) $2\underline{w}$  
+(iii) $|\underline{u}|$  
+(iv) $|\underline{v} - 2\underline{w}|$  
+(v) $|2\underline{u} - \underline{v} + 3\underline{w}|$
 
-#### Examples 1–3
+**Solution**
 
-For $\underline{u}=[1,-2,3]$, $\underline{v}=[2,1,3]$, $\underline{w}=[-1,4,0]$: $\underline{v}+\underline{w}=[1,5,3]$; $|\underline{u}|=\sqrt{14}$; etc.
+**(i)** $\underline{v} + \underline{w} = [2 - 1, 1 + 4, 3 + 0] = [1, 5, 3]$
 
-$\hat{\underline{u}}$ for $2\underline{i}+5\underline{j}-\underline{k}$ is $\dfrac{1}{\sqrt{30}}(2\underline{i}+5\underline{j}-\underline{k})$.
+**(ii)** $2\underline{w} = 2[-1, 4, 0] = [-2, 8, 0]$
 
-$2\underline{u}=\underline{v}$ and $-3\underline{u}=\underline{w}$ $\Rightarrow$ $\underline{u},\underline{v},\underline{w}$ parallel.
+**(iii)** $|\underline{u}| = |[1, -2, 3]| = \sqrt{(1)^2 + (-2)^2 + (3)^2} = \sqrt{1 + 4 + 9} = \sqrt{14}$
 
-### 14.1.6 Properties
+**(iv)** $|\underline{v} - 2\underline{w}| = |[2 - 2(-1), 1 - 2(4), 3 - 2(0)]| = |[2 + 2, 1 - 8, 3 - 0]| = |[4, -7, 3]|$
+$$
+= \sqrt{(4)^2 + (-7)^2 + (3)^2} = \sqrt{16 + 49 + 9} = \sqrt{74}
+$$
 
-Commutative and associative addition; $\underline{u}+\underline{o}=\underline{u}$; $\underline{u}+(-\underline{u})=\underline{o}$; distributive laws for scalars.
+**(v)** $|2\underline{u} - \underline{v} + 3\underline{w}| = |2[1, -2, 3] - [2, 1, 3] + 3[-1, 4, 0]|$
+$$
+= |[2, -4, 6] - [2, 1, 3] + [-3, 12, 0]| = |[-3, 7, 3]|
+$$
+$$
+= \sqrt{(-3)^2 + (7)^2 + (3)^2} = \sqrt{9 + 49 + 9} = \sqrt{67}
+$$
 
-### 14.1.7 Distance
+### 14.1.5 Components of a Vector and Unit Vectors
+
+As in the plane, we introduce three special vectors in $\mathbb{R}^3$:
+$$
+\underline{i} = [1, 0, 0], \quad \underline{j} = [0, 1, 0], \quad \underline{k} = [0, 0, 1]
+$$
+Since:
+- $|\underline{i}| = \sqrt{1^2 + 0^2 + 0^2} = 1$
+- $|\underline{j}| = \sqrt{0^2 + 1^2 + 0^2} = 1$
+- $|\underline{k}| = \sqrt{0^2 + 0^2 + 1^2} = 1$
+
+$\underline{i}, \underline{j},$ and $\underline{k}$ are called **unit vectors** along the $x$-axis, $y$-axis, and $z$-axis respectively. Using the definitions of addition and scalar multiplication, any vector $[x, y, z]$ can be uniquely written as:
+$$
+\underline{u} = [x, y, z] = [x, 0, 0] + [0, y, 0] + [0, 0, z] = x[1, 0, 0] + y[0, 1, 0] + z[0, 0, 1] = x\underline{i} + y\underline{j} + z\underline{k}
+$$
+
+- **Unit Vector:** A unit vector is defined as a vector whose magnitude is unity ($1$). In three-dimensional space, the unit vector in the direction of the vector $\underline{u} = x\underline{i} + y\underline{j} + z\underline{k}$ is written as $\hat{\underline{u}}$ ($u$ hat) and is defined by:
+  $$
+  \hat{\underline{u}} = \frac{\underline{u}}{|\underline{u}|} = \frac{x}{\sqrt{x^2 + y^2 + z^2}}\underline{i} + \frac{y}{\sqrt{x^2 + y^2 + z^2}}\underline{j} + \frac{z}{\sqrt{x^2 + y^2 + z^2}}\underline{k}
+  $$
+- In terms of unit vectors $\underline{i}, \underline{j}, \underline{k}$, the sum $\underline{u} + \underline{v}$ of two vectors $\underline{u} = [x_1, y_1, z_1]$ and $\underline{v} = [x_2, y_2, z_2]$ is:
+  $$
+  \underline{u} + \underline{v} = (x_1 + x_2)\underline{i} + (y_1 + y_2)\underline{j} + (z_1 + z_2)\underline{k}
+  $$
+
+#### Example 2
+
+Find the unit vector of $\underline{u} = 2\underline{i} + 5\underline{j} - \underline{k}$.
+
+**Solution**
+
+Given vector $\underline{u} = 2\underline{i} + 5\underline{j} - \underline{k}$.
+$$
+|\underline{u}| = \sqrt{(2)^2 + (5)^2 + (-1)^2} = \sqrt{4 + 25 + 1} = \sqrt{30}
+$$
+The unit vector is:
+$$
+\hat{\underline{u}} = \frac{\underline{u}}{|\underline{u}|} = \frac{2\underline{i} + 5\underline{j} - \underline{k}}{\sqrt{30}} = \frac{1}{\sqrt{30}}(2\underline{i} + 5\underline{j} - \underline{k})
+$$
+Thus, $\hat{\underline{u}} = \dfrac{1}{\sqrt{30}}(2\underline{i} + 5\underline{j} - \underline{k})$ is the required unit vector.
+
+#### Example 3
+
+If $\underline{u} = 2\underline{i} + 3\underline{j} + \underline{k}$, $\underline{v} = 4\underline{i} + 6\underline{j} + 2\underline{k}$ and $\underline{w} = -6\underline{i} - 9\underline{j} - 3\underline{k}$, then show that $\underline{u}, \underline{v}$ and $\underline{w}$ are parallel to each other.
+
+**Solution**
 
 $$
-|\overrightarrow{P_1P_2}| = \sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}
+\underline{v} = 4\underline{i} + 6\underline{j} + 2\underline{k} = 2(2\underline{i} + 3\underline{j} + \underline{k}) \implies \underline{v} = 2\underline{u}
 $$
+Therefore, $\underline{u}$ and $\underline{v}$ are parallel vectors.
+$$
+\underline{w} = -6\underline{i} - 9\underline{j} - 3\underline{k} = -3(2\underline{i} + 3\underline{j} + \underline{k}) \implies \underline{w} = -3\underline{u}
+$$
+Therefore, $\underline{u}$ and $\underline{w}$ are parallel vectors.
+Hence, $\underline{u}, \underline{v}$ and $\underline{w}$ are parallel to each other.
+
+### 14.1.6 Properties of Vectors
+
+Let $\underline{u}, \underline{v},$ and $\underline{w}$ be vectors in space and let $a, b \in \mathbb{R}$. Then they have the following properties:
+1. $\underline{u} + \underline{v} = \underline{v} + \underline{u}$ (Commutative property)
+2. $(\underline{u} + \underline{v}) + \underline{w} = \underline{u} + (\underline{v} + \underline{w})$ (Associative property)
+3. $\underline{u} + \underline{o} = \underline{u}$ (Additive Identity)
+4. $\underline{u} + (-1)\underline{u} = \underline{u} - \underline{u} = \underline{o}$ (Additive Inverse)
+5. $a(\underline{v} + \underline{w}) = a\underline{v} + a\underline{w}$ (Distributive property)
+6. $a(b\underline{u}) = (ab)\underline{u}$ (Scalar multiplication)
+
+#### Proof of Properties
+
+**(i) Commutative Property:**  
+Since for any two real numbers $a, b \in \mathbb{R}$, $a + b = b + a$, it follows that for any two vectors $\underline{u} = [x, y, z]$ and $\underline{v} = [x', y', z']$ in $\mathbb{R}^3$:
+$$
+\underline{u} + \underline{v} = [x, y, z] + [x', y', z'] = [x + x', y + y', z + z']
+$$
+$$
+= [x' + x, y' + y, z' + z] \quad (\because a + b = b + a)
+$$
+$$
+= [x', y', z'] + [x, y, z] = \underline{v} + \underline{u}
+$$
+So, addition of vectors in $\mathbb{R}^3$ is commutative.
+
+**(ii) Associative Property:**  
+Since for any three real numbers $a, b, c \in \mathbb{R}$, $(a + b) + c = a + (b + c)$, it follows that for any three vectors $\underline{u} = [x, y, z]$, $\underline{v} = [x', y', z']$, and $\underline{w} = [x'', y'', z'']$ in $\mathbb{R}^3$:
+$$
+(\underline{u} + \underline{v}) + \underline{w} = [x + x', y + y', z + z'] + [x'', y'', z'']
+$$
+$$
+= [(x + x') + x'', (y + y') + y'', (z + z') + z'']
+$$
+$$
+= [x + (x' + x''), y + (y' + y''), z + (z' + z'')] \quad (\because (a + b) + c = a + (b + c))
+$$
+$$
+= [x, y, z] + [x' + x'', y' + y'', z' + z''] = \underline{u} + (\underline{v} + \underline{w})
+$$
+So, addition of vectors in $\mathbb{R}^3$ is associative.
+
+**(iii) Additive Identity:**  
+Since for any real number $a$, $a + 0 = a$, it follows that for any vector $\underline{u} = [x, y, z]$ and the zero vector $\underline{o} = [0, 0, 0]$:
+$$
+\underline{u} + \underline{o} = [x, y, z] + [0, 0, 0] = [x + 0, y + 0, z + 0] = [x, y, z] = \underline{u}
+$$
+Thus, $\underline{o}$ is the additive identity in $\mathbb{R}^3$.
+
+**(iv) Additive Inverse:**  
+Since for any real number $a$, there exists $-a$ such that $a + (-a) = 0$, it follows that for any vector $\underline{u} = [x, y, z]$, there exists $-\underline{u} = [-x, -y, -z]$ in $\mathbb{R}^3$ such that:
+$$
+\underline{u} + (-\underline{u}) = [x, y, z] + [-x, -y, -z] = [x + (-x), y + (-y), z + (-z)] = [0, 0, 0] = \underline{o}
+$$
+Thus, $-\underline{u}$ is the additive inverse of $\underline{u}$ in $\mathbb{R}^3$.
+
+### 14.1.7 Distance Between Two Points in Space
+
+If $\overrightarrow{OP_1}$ and $\overrightarrow{OP_2}$ are the position vectors of the points $P_1(x_1, y_1, z_1)$ and $P_2(x_2, y_2, z_2)$, then the vector $\overrightarrow{P_1P_2}$ is given by:
+$$
+\overrightarrow{P_1P_2} = \overrightarrow{OP_2} - \overrightarrow{OP_1} = [x_2 - x_1, y_2 - y_1, z_2 - z_1]
+$$
+The distance between $P_1$ and $P_2$ is:
+$$
+\text{Distance between } P_1 \text{ and } P_2 = |\overrightarrow{P_1P_2}| = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}
+$$
+This is called the **distance formula** between two points $P_1$ and $P_2$ in $\mathbb{R}^3$.
 
 #### Example 4
 
-Displacement between $(2,4,7)$ and $(6,1,3)$: $\sqrt{41} \approx 6.40$ m.
+Suppose a butterfly's flight path passed through points $(2, 4, 7)$ and $(6, 1, 3)$, where each unit represents a metre. What is the magnitude of the displacement the butterfly experienced in traveling between these two points?
 
-### 14.1.8 Direction Angles and Cosines
+**Solution**
 
-Angles $\alpha,\beta,\gamma$ between $\underline{r}=x\underline{i}+y\underline{j}+z\underline{k}$ and $\underline{i},\underline{j},\underline{k}$:
-
+The distance between two points in three-dimensional space is given by:
 $$
-\cos\alpha = \dfrac{x}{r},\quad \cos\beta = \dfrac{y}{r},\quad \cos\gamma = \dfrac{z}{r},\quad
+d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}
+$$
+Substitute the coordinates of the given points into the formula:
+$$
+d = \sqrt{(6 - 2)^2 + (1 - 4)^2 + (3 - 7)^2} = \sqrt{(4)^2 + (-3)^2 + (-4)^2} = \sqrt{16 + 9 + 16} = \sqrt{41} \approx 6.40\text{ m}
+$$
+The magnitude of the displacement the butterfly experienced in traveling between these two points is approximately $6.40$ metres.
+
+### 14.1.8 Direction Angles and Direction Cosines of a Vector
+
+Let $\underline{r} = \overrightarrow{OP} = x\underline{i} + y\underline{j} + z\underline{k}$ be a non-zero vector. Let $\alpha, \beta,$ and $\gamma$ denote the angles formed between $\underline{r}$ and the unit coordinate vectors $\underline{i}, \underline{j},$ and $\underline{k}$ respectively, where:
+$$
+0 \le \alpha \le \pi, \quad 0 \le \beta \le \pi, \quad 0 \le \gamma \le \pi
+$$
+1. The angles $\alpha, \beta,$ and $\gamma$ are called the **direction angles** of the vector $\underline{r}$.
+2. The numbers $\cos\alpha, \cos\beta,$ and $\cos\gamma$ are called the **direction cosines** of the vector $\underline{r}$.
+
+#### Important Result: Sum of Squares of Direction Cosines
+
+Prove that:
+$$
+\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1
+$$
+
+**Proof**
+
+Let $\underline{r} = [x, y, z] = x\underline{i} + y\underline{j} + z\underline{k}$, so that $|\underline{r}| = \sqrt{x^2 + y^2 + z^2} = r$.
+Then:
+$$
+\frac{\underline{r}}{|\underline{r}|} = \left[ \frac{x}{r}, \frac{y}{r}, \frac{z}{r} \right]
+$$
+is the unit vector in the direction of $\underline{r} = \overrightarrow{OP}$.
+
+In three dimensions, the triangle $OAP$ formed by the origin $O$, the projection $A(x, 0, 0)$ on the $x$-axis, and the point $P(x, y, z)$ is a right-angled triangle with $m\angle A = 90^\circ$. Therefore, in the right triangle $OAP$:
+$$
+\cos\alpha = \frac{OA}{OP} = \frac{x}{r}
+$$
+Similarly, projecting onto the $y$-axis and $z$-axis gives:
+$$
+\cos\beta = \frac{y}{r}, \quad \cos\gamma = \frac{z}{r}
+$$
+The numbers $\cos\alpha = \dfrac{x}{r}$, $\cos\beta = \dfrac{y}{r}$, and $\cos\gamma = \dfrac{z}{r}$ are the direction cosines of $\overrightarrow{OP}$.
+Now summing their squares:
+$$
+\cos^2\alpha + \cos^2\beta + \cos^2\gamma = \frac{x^2}{r^2} + \frac{y^2}{r^2} + \frac{z^2}{r^2} = \frac{x^2 + y^2 + z^2}{r^2} = \frac{r^2}{r^2} = 1
+$$
+Hence:
+$$
 \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1
 $$

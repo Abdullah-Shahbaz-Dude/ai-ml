@@ -3,6 +3,7 @@
 import React from "react";
 import type { SubtopicSection } from "@/lib/content/academySubtopics";
 import type { ReaderTheme } from "./AcademyLessonPageLayout";
+import { renderMathLabel } from "@/lib/renderMathLabel";
 
 type Props = {
   subtopics: SubtopicSection[];
@@ -68,7 +69,7 @@ export default function SubtopicStepper({
               isSepia ? "text-[#292524]" : isMidnight ? "text-slate-100" : "text-[#0F172A]"
             }`}
           >
-            {current.title}
+            {renderMathLabel(current.title)}
           </h3>
         </div>
 
@@ -157,7 +158,7 @@ export default function SubtopicStepper({
                   </span>
                 )}
                 <span className="max-w-[140px] truncate text-left">
-                  {sec.shortTitle}
+                  {renderMathLabel(sec.shortTitle)}
                 </span>
               </button>
             );

@@ -1,87 +1,314 @@
 ---
 title: "12.2 Limits of Important Functions"
-description: "Algebraic limits, limits at infinity, sequences, e, exponential limits, and sandwich theorem."
+description: "Algebraic limits, square root limits, limits at infinity, sequence limits, exponential limits, definition of e, and the Sandwich Theorem."
 order: 2
 ---
 
-## 12.2 Limits of Important Functions
+If by substituting the number that $x$ approaches into the function, we obtain the indeterminate form $\left(\frac{0}{0}\right)$, one standard method to evaluate the limit is to simplify the function using algebraic techniques (such as factoring or rationalizing) and cancel common factors.
 
-When substitution gives $\dfrac{0}{0}$, factor or rationalize, cancel, then take the limit.
+## 12.2.1 Algebraic Limit: $\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}$
 
-### 12.2.1 Power Difference
-
-$$
-\lim_{x \to a} \dfrac{x^n - a^n}{x - a} = n a^{n-1}
-\quad (n \in \mathbb{Z}\setminus\{0\},\; a > 0)
-$$
-
-For $n > 0$, factor $x^n - a^n = (x-a)(x^{n-1} + \cdots + a^{n-1})$. For $n = -m < 0$, reduce to the positive case.
-
-### 12.2.2 Square-Root Limit
+For any non-zero integer $n$ and $a > 0$:
 
 $$
-\lim_{x \to 0} \dfrac{\sqrt{x+a} - \sqrt{a}}{x} = \dfrac{1}{2\sqrt{a}} \quad (a > 0)
+\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}
 $$
 
-(Rationalize the numerator.)
+**Proof:**
+
+**Case I: When $n$ is a positive integer.**
+Direct substitution of $x = a$ gives the indeterminate form $\left(\frac{0}{0}\right)$. We factor the numerator:
+$$
+x^n - a^n = (x - a)(x^{n-1} + a x^{n-2} + a^2 x^{n-3} + \dots + a^{n-1})
+$$
+Dividing by $(x - a)$ for $x \ne a$:
+$$
+\begin{aligned}
+\lim_{x \to a} \frac{x^n - a^n}{x - a} &= \lim_{x \to a} \frac{(x - a)(x^{n-1} + a x^{n-2} + a^2 x^{n-3} + \dots + a^{n-1})}{x - a} \\
+&= \lim_{x \to a} (x^{n-1} + a x^{n-2} + a^2 x^{n-3} + \dots + a^{n-1}) \\
+&= a^{n-1} + a \cdot a^{n-2} + a^2 \cdot a^{n-3} + \dots + a^{n-1} \\
+&= \underbrace{a^{n-1} + a^{n-1} + a^{n-1} + \dots + a^{n-1}}_{n \text{ terms}} = n a^{n-1}
+\end{aligned}
+$$
+
+**Case II: When $n$ is a negative integer.**
+Let $n = -m$, where $m$ is a positive integer:
+$$
+\frac{x^n - a^n}{x - a} = \frac{x^{-m} - a^{-m}}{x - a} = \frac{\frac{1}{x^m} - \frac{1}{a^m}}{x - a} = \frac{a^m - x^m}{x^m a^m (x - a)} = -\frac{1}{x^m a^m} \left( \frac{x^m - a^m}{x - a} \right)
+$$
+Taking the limit as $x \to a$ and applying Case I to $\frac{x^m - a^m}{x - a}$:
+$$
+\lim_{x \to a} \frac{x^n - a^n}{x - a} = \lim_{x \to a} \left( \frac{-1}{x^m a^m} \right) \lim_{x \to a} \left( \frac{x^m - a^m}{x - a} \right) = \frac{-1}{a^m \cdot a^m} (m a^{m-1}) = -m a^{-m-1}
+$$
+Since $n = -m$:
+$$
+\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}
+$$
+
+## 12.2.2 Radical Limit: $\lim_{x \to 0} \frac{\sqrt{x + a} - \sqrt{a}}{x} = \frac{1}{2\sqrt{a}}$
+
+For $a > 0$:
+
+$$
+\lim_{x \to 0} \frac{\sqrt{x + a} - \sqrt{a}}{x} = \frac{1}{2\sqrt{a}}
+$$
+
+**Proof:**
+Direct substitution gives $\left(\frac{0}{0}\right)$. Rationalizing the numerator:
+$$
+\begin{aligned}
+\lim_{x \to 0} \frac{\sqrt{x + a} - \sqrt{a}}{x} &= \lim_{x \to 0} \left( \frac{\sqrt{x + a} - \sqrt{a}}{x} \cdot \frac{\sqrt{x + a} + \sqrt{a}}{\sqrt{x + a} + \sqrt{a}} \right) \\
+&= \lim_{x \to 0} \frac{(x + a) - a}{x(\sqrt{x + a} + \sqrt{a})} \\
+&= \lim_{x \to 0} \frac{x}{x(\sqrt{x + a} + \sqrt{a})} \\
+&= \lim_{x \to 0} \frac{1}{\sqrt{x + a} + \sqrt{a}} = \frac{1}{\sqrt{a} + \sqrt{a}} = \frac{1}{2\sqrt{a}}
+\end{aligned}
+$$
 
 #### Example 1
 
-**(i)** $\lim_{x \to 1} \dfrac{x^2-1}{x^2-x} = 2$
+Evaluate:
+- (i) $\lim_{x \to 1} \frac{x^2 - 1}{x^2 - x}$
+- (ii) $\lim_{x \to 3} \frac{x - 3}{\sqrt{x} - \sqrt{3}}$
 
-**(ii)** $\lim_{x \to 3} \dfrac{x-3}{\sqrt{x}-\sqrt{3}} = 2\sqrt{3}$
+**Solution**
 
-### 12.2.3–12.2.5 Limits at Infinity and Sequences
+**(i)** Direct substitution gives $\left(\frac{0}{0}\right)$. Factoring numerator and denominator:
+$$
+\lim_{x \to 1} \frac{x^2 - 1}{x^2 - x} = \lim_{x \to 1} \frac{(x - 1)(x + 1)}{x(x - 1)} = \lim_{x \to 1} \frac{x + 1}{x} = \frac{1 + 1}{1} = 2
+$$
 
-$\lim_{x \to \infty} \dfrac{1}{x} = 0$; $\lim_{x \to -\infty} \dfrac{1}{x} = 0$.
+**(ii)** Factoring numerator as a difference of squares:
+$$
+\lim_{x \to 3} \frac{x - 3}{\sqrt{x} - \sqrt{3}} = \lim_{x \to 3} \frac{(\sqrt{x} - \sqrt{3})(\sqrt{x} + \sqrt{3})}{\sqrt{x} - \sqrt{3}} = \lim_{x \to 3} (\sqrt{x} + \sqrt{3}) = \sqrt{3} + \sqrt{3} = 2\sqrt{3}
+$$
 
-**Theorem.** For positive rational $p$: $\lim_{x \to \pm\infty} \dfrac{a}{x^p} = 0$.
+## 12.2.3 Limits at Infinity and Rational Functions
 
-A sequence $\{a_n\}$ **converges** to $L$ if $\lim_{n \to \infty} a_n = L$; otherwise it **diverges** (e.g. unbounded growth or oscillation like $(-1)^n$).
+Let us investigate what happens to the limit of a function $f(x)$ when $x$ increases or decreases without bound ($x \to +\infty$ or $x \to -\infty$).
+
+- **Limit as $x \to +\infty$:** For $f(x) = \frac{1}{x}$ ($x \ne 0$), as $x$ becomes arbitrarily large:
+  $$
+  \lim_{x \to +\infty} \frac{1}{x} = 0
+  $$
+- **Limit as $x \to -\infty$:** Similarly, as $x$ becomes arbitrarily large in the negative direction:
+  $$
+  \lim_{x \to -\infty} \frac{1}{x} = 0 \quad (x \ne 0)
+  $$
+
+**Theorem:** Let $p$ be a positive rational number. If $x^p$ is defined, then:
+$$
+\lim_{x \to +\infty} \frac{a}{x^p} = 0 \quad \text{and} \quad \lim_{x \to -\infty} \frac{a}{x^p} = 0
+$$
+for any real constant $a$. For example, $\lim_{x \to +\infty} \frac{6}{x^3} = 0$ and $\lim_{x \to +\infty} \frac{-5}{\sqrt[3]{x}} = 0$.
+
+#### Methods for Evaluating Limits at Infinity
+
+To evaluate limits at infinity for rational expressions, divide every term in both the numerator and the denominator by the highest power of $x$ that appears in the denominator, then apply the limit theorems.
+
+#### Example 3
+
+Evaluate $\lim_{x \to +\infty} \frac{5x^4 - 10x^2 + 1}{-3x^3 + 10x^2 + 50}$.
+
+**Solution**
+
+Dividing numerator and denominator by $x^3$:
+$$
+\lim_{x \to +\infty} \frac{5x^4 - 10x^2 + 1}{-3x^3 + 10x^2 + 50} = \lim_{x \to +\infty} \frac{5x - \frac{10}{x} + \frac{1}{x^3}}{-3 + \frac{10}{x} + \frac{50}{x^3}} = \frac{\infty - 0 + 0}{-3 + 0 + 0} = -\infty
+$$
+
+#### Example 4
+
+Evaluate $\lim_{x \to -\infty} \frac{4x^4 - 5x^3}{-3x^5 + 2x^2 + 1}$.
+
+**Solution**
+
+Dividing numerator and denominator by $x^5$:
+$$
+\lim_{x \to -\infty} \frac{\frac{4}{x} - \frac{5}{x^2}}{-3 + \frac{2}{x^3} + \frac{1}{x^5}} = \frac{0 - 0}{-3 + 0 + 0} = \frac{0}{-3} = 0
+$$
+
+#### Example 5
+
+Evaluate:
+- (i) $\lim_{x \to -\infty} \frac{2 - 3x}{\sqrt{3 + 4x^2}}$
+- (ii) $\lim_{x \to +\infty} \frac{2 - 3x}{\sqrt{3 + 4x^2}}$
+
+**Solution**
+
+**(i)** For $x < 0$, $\sqrt{x^2} = |x| = -x$. Dividing numerator by $-x$ and denominator by $\sqrt{x^2}$:
+$$
+\lim_{x \to -\infty} \frac{2 - 3x}{\sqrt{3 + 4x^2}} = \lim_{x \to -\infty} \frac{\frac{2}{-x} + 3}{\sqrt{\frac{3}{x^2} + 4}} = \frac{0 + 3}{\sqrt{0 + 4}} = \frac{3}{2}
+$$
+
+**(ii)** For $x > 0$, $\sqrt{x^2} = |x| = x$. Dividing numerator and denominator by $x$:
+$$
+\lim_{x \to +\infty} \frac{2 - 3x}{\sqrt{3 + 4x^2}} = \lim_{x \to +\infty} \frac{\frac{2}{x} - 3}{\sqrt{\frac{3}{x^2} + 4}} = \frac{0 - 3}{\sqrt{0 + 4}} = -\frac{3}{2}
+$$
+
+## 12.2.4 Limit of a Sequence and Convergence
+
+Let $\{a_n\}$ be a sequence. The limit of the sequence $\{a_n\}$ is the value $L$ that the terms approach as $n \to \infty$:
+$$
+\lim_{n \to \infty} a_n = L
+$$
+
+- If such an $L$ exists, the sequence is said to **converge** to $L$, and $\{a_n\}$ is called a **convergent sequence**.
+- If no such $L$ exists, the sequence is said to **diverge**. Divergence can occur when terms grow without bound (e.g. $a_n = n^2 \to \infty$) or oscillate without settling (e.g. $a_n = (-1)^n$).
 
 #### Example 2
 
-$\lim_{n \to \infty} \dfrac{2n+3}{n+1} = 2$ (divide by $n$).
+Find the limit of the sequence $a_n = \frac{2n + 3}{n + 1}$.
 
-**Method at $\infty$:** divide numerator and denominator by the highest power of $x$ in the denominator.
+**Solution**
 
-#### Examples 3–5
+Dividing numerator and denominator by $n$:
+$$
+a_n = \frac{n\left(2 + \frac{3}{n}\right)}{n\left(1 + \frac{1}{n}\right)} = \frac{2 + \frac{3}{n}}{1 + \frac{1}{n}}
+$$
+As $n \to \infty, \frac{3}{n} \to 0$ and $\frac{1}{n} \to 0$:
+$$
+\lim_{n \to \infty} a_n = \frac{2 + 0}{1 + 0} = 2
+$$
+Thus, $\lim_{n \to \infty} \frac{2n + 3}{n + 1} = 2$.
 
-- $\lim_{x \to +\infty} \dfrac{5x^4 - 10x^2 + 1}{-3x^3 + 10x^2 + 50} = -\infty$
-- $\lim_{x \to -\infty} \dfrac{4x^4 - 5x^3}{-3x^5 + 2x^2 + 1} = 0$
-- $\lim_{x \to -\infty} \dfrac{2-3x}{\sqrt{3+4x^2}} = \dfrac{3}{2}$; as $x \to +\infty$ the same form gives $-\dfrac{3}{2}$
-  (use $\sqrt{x^2} = |x|$)
-
-### 12.2.6 The Number $e$
+## 12.2.5 The Number $e$ and Exponential Limits
 
 $$
-\lim_{n \to +\infty}\Bigl(1 + \dfrac{1}{n}\Bigr)^n = e \approx 2.71828\ldots
+\lim_{n \to +\infty} \left(1 + \frac{1}{n}\right)^n = e \approx 2.718281\dots
 $$
 
-**Deduction:** $\lim_{x \to 0}(1+x)^{1/x} = e$.
+**Proof:**
+Using the Binomial Theorem:
+$$
+\begin{aligned}
+\left(1 + \frac{1}{n}\right)^n &= 1 + n\left(\frac{1}{n}\right) + \frac{n(n-1)}{2!}\left(\frac{1}{n}\right)^2 + \frac{n(n-1)(n-2)}{3!}\left(\frac{1}{n}\right)^3 + \dots \\
+&= 1 + 1 + \frac{1}{2!}\left(1 - \frac{1}{n}\right) + \frac{1}{3!}\left(1 - \frac{1}{n}\right)\left(1 - \frac{2}{n}\right) + \dots
+\end{aligned}
+$$
+As $n \to +\infty$, each of $\frac{1}{n}, \frac{2}{n}, \frac{3}{n}, \dots$ tends to zero:
+$$
+\lim_{n \to +\infty} \left(1 + \frac{1}{n}\right)^n = 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \dots \approx 2.718281\dots = e
+$$
 
-### 12.2.7 Exponential Limit
+> [!NOTE]
+> It can also be shown that $\lim_{n \to -\infty} \left(1 + \frac{1}{n}\right)^n = e$, leading to the deduction:
+> $$
+> \lim_{x \to 0} (1 + x)^{\frac{1}{x}} = e
+> $$
+
+#### Limit of Exponential Functions
 
 $$
-\lim_{x \to 0} \dfrac{a^x - 1}{x} = \ln a,\qquad
-\lim_{x \to 0} \dfrac{e^x - 1}{x} = 1
+\lim_{x \to 0} \frac{a^x - 1}{x} = \log_e a
 $$
 
-Also: $\lim_{x \to \infty} e^x = \infty$, $\lim_{x \to -\infty} e^x = 0$.
+**Proof:**
+Let $a^x - 1 = y \implies a^x = 1 + y \implies x = \log_a(1 + y)$.
+When $x \to 0$, $y \to 0$:
+$$
+\lim_{x \to 0} \frac{a^x - 1}{x} = \lim_{y \to 0} \frac{y}{\log_a(1 + y)} = \lim_{y \to 0} \frac{1}{\frac{1}{y}\log_a(1 + y)} = \lim_{y \to 0} \frac{1}{\log_a(1 + y)^{1/y}} = \frac{1}{\log_a e} = \log_e a
+$$
+
+**Deduction:**
+For $a = e$:
+$$
+\lim_{x \to 0} \frac{e^x - 1}{x} = \log_e e = 1
+$$
+Also: $\lim_{x \to +\infty} e^x = \infty$ and $\lim_{x \to -\infty} e^x = 0$.
 
 #### Example 6
 
-$\lim_{n \to \infty}\bigl(1+\dfrac{3}{n}\bigr)^{2n} = e^6$;
-$\lim_{n \to 0}(1+2n)^{1/n} = e^2$.
+Express each limit in terms of $e$:
+- (i) $\lim_{n \to +\infty} \left(1 + \frac{3}{n}\right)^{2n}$
+- (ii) $\lim_{n \to 0} (1 + 2n)^{\frac{1}{n}}$
 
-### 12.2.8–12.2.9 Sandwich Theorem and $\sin\theta/\theta$
+**Solution**
 
-If $f \le g \le h$ near $c$ and $\lim f = \lim h = L$, then $\lim g = L$.
+**(i)** Let $m = \frac{n}{3}$. As $n \to +\infty, m \to +\infty$:
+$$
+\lim_{n \to +\infty} \left(1 + \frac{3}{n}\right)^{2n} = \lim_{m \to +\infty} \left[\left(1 + \frac{1}{m}\right)^m\right]^6 = e^6
+$$
 
-For $\theta$ in radians: $\lim_{\theta \to 0} \dfrac{\sin\theta}{\theta} = 1$
-(compare areas of triangle, sector, and larger triangle; then sandwich).
+**(ii)** Let $m = 2n$. As $n \to 0, m \to 0$:
+$$
+\lim_{n \to 0} (1 + 2n)^{\frac{1}{n}} = \lim_{m \to 0} \left[(1 + m)^{\frac{1}{m}}\right]^2 = e^2
+$$
 
-#### Examples 7–8
+## 12.2.6 The Sandwich Theorem and Trigonometric Limit
 
-$\lim_{\theta \to 0} \dfrac{\sin 7\theta}{\theta} = 7$;
-$\lim_{\theta \to 0} \dfrac{1-\cos\theta}{\theta} = 0$.
+#### The Sandwich Theorem Statement
+
+Let $f, g,$ and $h$ be functions such that $f(x) \le g(x) \le h(x)$ for all $x$ in some open interval containing $c$, except possibly at $c$ itself.
+If:
+$$
+\lim_{x \to c} f(x) = L \quad \text{and} \quad \lim_{x \to c} h(x) = L
+$$
+then:
+$$
+\lim_{x \to c} g(x) = L
+$$
+
+#### Derivation of Trigonometric Limit: $\lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1$
+
+If $\theta$ is measured in radians:
+$$
+\lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1
+$$
+
+**Proof:**
+Let $\theta$ be a positive acute central angle of a sector of a circle with radius $r = 1$. Let $OAB$ represent the sector. Join $A$ and $B$, extend $OB$ to $D$ such that $OA \perp AD$, and draw $BC \perp OA$.
+- Radius $|OA| = |OB| = 1$.
+- In right $\triangle OCB$: $\sin\theta = \frac{|BC|}{|OB|} = |BC|$.
+- In right $\triangle OAD$: $\tan\theta = \frac{|AD|}{|OA|} = |AD|$.
+
+Comparing geometric areas:
+1. $\text{Area of } \triangle OAB = \frac{1}{2}|OA| \cdot |BC| = \frac{1}{2}(1)(\sin\theta) = \frac{1}{2}\sin\theta$
+2. $\text{Area of sector } OAB = \frac{1}{2}r^2\theta = \frac{1}{2}(1)^2\theta = \frac{1}{2}\theta$
+3. $\text{Area of } \triangle OAD = \frac{1}{2}|OA| \cdot |AD| = \frac{1}{2}(1)(\tan\theta) = \frac{1}{2}\tan\theta$
+
+From the geometry:
+$$
+\text{Area of } \triangle OAB < \text{Area of sector } OAB < \text{Area of } \triangle OAD
+$$
+$$
+\frac{1}{2}\sin\theta < \frac{\theta}{2} < \frac{1}{2}\tan\theta
+$$
+
+Dividing by $\frac{1}{2}\sin\theta > 0$ for $0 < \theta < \frac{\pi}{2}$:
+$$
+1 < \frac{\theta}{\sin\theta} < \frac{1}{\cos\theta} \implies \cos\theta < \frac{\sin\theta}{\theta} < 1
+$$
+
+Taking the limit as $\theta \to 0^+$:
+$$
+\lim_{\theta \to 0^+} \cos\theta = 1 \quad \text{and} \quad \lim_{\theta \to 0^+} 1 = 1
+$$
+By the Sandwich Theorem, $\lim_{\theta \to 0^+} \frac{\sin\theta}{\theta} = 1$. Since $\frac{\sin(-\theta)}{-\theta} = \frac{\sin\theta}{\theta}$, the same limit holds for negative $\theta$. Hence:
+$$
+\lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1
+$$
+
+#### Example 7
+
+Evaluate $\lim_{\theta \to 0} \frac{\sin 7\theta}{\theta}$.
+
+**Solution**
+
+Let $x = 7\theta \implies \theta = \frac{x}{7}$. As $\theta \to 0, x \to 0$:
+$$
+\lim_{\theta \to 0} \frac{\sin 7\theta}{\theta} = \lim_{x \to 0} \frac{\sin x}{\frac{x}{7}} = 7 \lim_{x \to 0} \frac{\sin x}{x} = 7(1) = 7
+$$
+
+#### Example 8
+
+Evaluate $\lim_{\theta \to 0} \frac{1 - \cos\theta}{\theta}$.
+
+**Solution**
+
+$$
+\frac{1 - \cos\theta}{\theta} = \frac{(1 - \cos\theta)(1 + \cos\theta)}{\theta(1 + \cos\theta)} = \frac{\sin^2\theta}{\theta(1 + \cos\theta)} = \sin\theta \left( \frac{\sin\theta}{\theta} \right) \left( \frac{1}{1 + \cos\theta} \right)
+$$
+Taking the limit as $\theta \to 0$:
+$$
+\lim_{\theta \to 0} \left( \frac{1 - \cos\theta}{\theta} \right) = \lim_{\theta \to 0} \sin\theta \cdot \lim_{\theta \to 0} \frac{\sin\theta}{\theta} \cdot \lim_{\theta \to 0} \left( \frac{1}{1 + \cos\theta} \right) = (0)(1)\left( \frac{1}{1 + 1} \right) = 0
+$$

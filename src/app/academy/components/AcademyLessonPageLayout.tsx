@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import katex from "katex";
+import { renderMathLabel } from "@/lib/renderMathLabel";
 import logo from "@/app/logo.png";
 import AcademyTextbookPanel from "./AcademyTextbookPanel";
 import AcademyVideoCard from "./AcademyVideoCard";
@@ -75,61 +76,7 @@ function ComingSoonCard({
   );
 }
 
-function renderNavLabel(label: string): ReactNode {
-  const raw = String(label ?? "").trim();
-  if (!raw) return raw;
-
-  // If text contains double-escaped LaTeX (\\dfrac, \\sqrt), collapse to single backslash
-  let content = raw.replace(/\\\\([a-zA-Z]+)/g, "\\$1");
-
-  // If text contains raw LaTeX math without $, wrap it in $
-  if (!content.includes("$") && /\\[a-zA-Z]/.test(content)) {
-    content = `$${content}$`;
-  }
-
-  const parts: ReactNode[] = [];
-  const regex = /\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g;
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = regex.exec(content)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push(
-        <span key={`txt-${lastIndex}`}>
-          {content.slice(lastIndex, match.index)}
-        </span>,
-      );
-    }
-
-    const expr = (match[1] ?? match[2] ?? "").trim();
-    try {
-      const html = katex.renderToString(expr, {
-        throwOnError: false,
-        displayMode: false,
-        strict: "ignore",
-      });
-      parts.push(
-        <span
-          key={`math-${match.index}`}
-          className="inline-block max-w-full overflow-hidden text-ellipsis align-middle mx-0.5 [&_.katex]:text-inherit [&_.katex]:text-[1em]"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />,
-      );
-    } catch {
-      parts.push(<span key={`err-${match.index}`}>{expr}</span>);
-    }
-
-    lastIndex = regex.lastIndex;
-  }
-
-  if (lastIndex < content.length) {
-    parts.push(
-      <span key={`txt-${lastIndex}`}>{content.slice(lastIndex)}</span>,
-    );
-  }
-
-  return parts.length > 0 ? <>{parts}</> : raw;
-}
+const renderNavLabel = renderMathLabel;
 
 function titleFromSlug(slug: string) {
   const ex = slug.match(/^exercise-(\d+)-(\d+)$/i);
@@ -1400,7 +1347,7 @@ export default function AcademyLessonPageLayout({
                                     : "bg-slate-300 dark:bg-neutral-600"
                                 }`}
                               />
-                              <span className="truncate">{sub.shortTitle}</span>
+                              <span className="truncate">{renderNavLabel(sub.shortTitle)}</span>
                             </button>
                           );
                         })}
@@ -1454,7 +1401,7 @@ export default function AcademyLessonPageLayout({
             <header className="relative border-b border-slate-200/70 dark:border-neutral-800 pb-4 mb-6">
               {/* Orientation Eyebrow */}
               <div className="flex items-center gap-2 mb-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
-                <span>{displayTitle}</span>
+                <span>{renderNavLabel(displayTitle)}</span>
                 {subtopics.length > 1 && currentSubtopic ? (
                   <>
                     <span className="text-slate-300 dark:text-neutral-600">•</span>
@@ -1467,7 +1414,7 @@ export default function AcademyLessonPageLayout({
 
               {/* Topic Title */}
               <h1 className="font-sans text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-[1.25]">
-                {currentSubtopic ? currentSubtopic.title : displayTitle}
+                {renderNavLabel(currentSubtopic ? currentSubtopic.title : displayTitle)}
               </h1>
 
               {/* Optional custom header description when explicitly specified */}
@@ -1601,7 +1548,7 @@ export default function AcademyLessonPageLayout({
                             <span className="material-symbols-outlined text-[17px]">lightbulb</span>
                           </span>
                           <h3 className="font-bold text-base sm:text-lg text-[#0F172A] leading-snug">
-                            {ex.title}
+                            {renderNavLabel(ex.title)}
                           </h3>
                         </div>
 

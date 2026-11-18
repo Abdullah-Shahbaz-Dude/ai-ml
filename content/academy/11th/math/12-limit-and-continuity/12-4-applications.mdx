@@ -1,25 +1,93 @@
 ---
 title: "12.4 Applications of Limits"
-description: "Growth/decay, finance, economics, and astronomy via limits of transcendental models."
+description: "Growth/decay, finance, economics, and astronomy via limits of transcendental and rational models."
 order: 4
 ---
 
-## 12.4 Real-World Applications
+The limit and continuity of transcendental and rational functions are fundamental concepts in calculus with numerous real-world applications. These concepts help us model, analyze, and solve problems in various fields such as growth and decay, continuous compound interest, economics and market behavior, surveying, and physical sciences.
 
-Limits of exponential and rational models describe long-term behaviour in growth/decay, finance, economics, and astronomy.
+## 12.4.1 Exponential Models: Radioactive Decay and Finance
 
-#### Example 14 (Radioactive decay)
+#### Example 14
 
-$A(t) = A_0 e^{-kt}$. As $t \to \infty$, $e^{-kt} \to 0$, so $\lim_{t \to \infty} A(t) = 0$.
+**Growth and Decay (Radioactive Decay)**
 
-#### Example 15 (Continuous compounding)
+The radioactive decay of a substance is given by the function $A(t) = A_0 e^{-kt}$, where $A_0$ is the initial amount of the substance, $k$ is the positive decay constant, and $t$ is the time in years. Find the limit of the amount of substance as $t \to \infty$.
 
-$A(t) = P_0 e^{rt}$ ($r > 0$). As $t \to \infty$, $A(t) \to \infty$ — the investment grows without bound.
+**Solution**
 
-#### Example 16 (Demand)
+We compute the limit:
+$$
+\lim_{t \to \infty} A(t) = \lim_{t \to \infty} A_0 e^{-kt}
+$$
+Since $k > 0$, as $t \to \infty$, $-kt \to -\infty$, which implies:
+$$
+e^{-kt} = \frac{1}{e^{kt}} \to 0
+$$
+Therefore:
+$$
+\lim_{t \to \infty} A_0 e^{-kt} = A_0 \times 0 = 0
+$$
+Thus, the amount of radioactive substance approaches $0$ as time increases indefinitely.
 
-$D(p) = \dfrac{100}{p+1}$: $\lim_{p \to \infty} D(p) = 0$ — demand vanishes as price becomes arbitrarily large.
+#### Example 15
 
-#### Example 17 (Astronomy)
+**Finance (Compound Interest)**
 
-Brightness $B(d) = \dfrac{L}{d^2}$: $\lim_{d \to \infty} B(d) = 0$ — apparent brightness tends to zero with distance.
+The value of an investment grows according to the formula for continuous compounding $A(t) = P_0 e^{rt}$, where $P_0$ is the initial principal, $r > 0$ is the annual interest rate, and $t$ is the time in years. What happens to the value of the investment as $t \to \infty$?
+
+**Solution**
+
+We compute the limit:
+$$
+\lim_{t \to \infty} A(t) = \lim_{t \to \infty} P_0 e^{rt}
+$$
+Since $r > 0$, as $t \to \infty$, $e^{rt} \to \infty$. Therefore, for any positive principal $P_0$:
+$$
+\lim_{t \to \infty} P_0 e^{rt} = \infty
+$$
+Thus, the value of the continuously compounded investment grows without bound as time approaches infinity.
+
+## 12.4.2 Rational and Inverse-Square Models: Economics and Astronomy
+
+#### Example 16
+
+**Economics (Supply and Demand)**
+
+In economics, the demand function $D(p)$ decreases as the unit price $p$ increases. Suppose the demand function is given by:
+$$
+D(p) = \frac{100}{p + 1}
+$$
+where $p$ is the price in dollars. Find the limit of the demand as the price becomes very large ($p \to \infty$).
+
+**Solution**
+
+$$
+\lim_{p \to \infty} D(p) = \lim_{p \to \infty} \frac{100}{p + 1}
+$$
+As $p \to \infty$, the denominator becomes arbitrarily large while the numerator remains constant:
+$$
+\lim_{p \to \infty} \frac{100}{p + 1} = 0
+$$
+Thus, as the price becomes arbitrarily high, consumer demand approaches $0$.
+
+#### Example 17
+
+**Astronomy (Apparent Brightness)**
+
+The apparent brightness $B(d)$ of a star decreases as its distance $d$ from Earth increases according to the inverse-square law:
+$$
+B(d) = \frac{L}{d^2}
+$$
+where $L$ is the star's intrinsic luminosity. Find the limit of the brightness as $d \to \infty$.
+
+**Solution**
+
+$$
+\lim_{d \to \infty} B(d) = \lim_{d \to \infty} \frac{L}{d^2}
+$$
+As $d \to \infty$, the denominator $d^2 \to \infty$:
+$$
+\lim_{d \to \infty} \frac{L}{d^2} = 0
+$$
+Thus, as the distance increases indefinitely, the apparent brightness of the star approaches $0$.
