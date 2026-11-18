@@ -23,6 +23,14 @@ export function isAcademyPath(pathname: string) {
   return pathname === "/academy" || pathname.startsWith("/academy/");
 }
 
+export function isSubjectIndexPath(pathname: string) {
+  const parts = (pathname ?? "").split("/").filter(Boolean);
+  return (
+    (parts[0] === "academy" && parts.length === 3) ||
+    (parts[0] === "ai-ml" && parts.length === 2)
+  );
+}
+
 export function isRoadmapPath(pathname: string) {
   return pathname === "/roadmap" || pathname.startsWith("/roadmap/");
 }
@@ -106,7 +114,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       >
         {children}
       </main>
-      {isFullScreenApp ? null : <Footer />}
+      {isFullScreenApp || isSubjectIndexPath(pathname) ? null : <Footer />}
       {isAiTutor ? null : <FloatingChatWidget />}
     </>
   );

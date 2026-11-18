@@ -166,7 +166,7 @@ function extractToc(markdown: string): TocItem[] {
   const seen = new Map<string, number>();
 
   for (const line of lines) {
-    const m = /^(#{2,3})\s+(.+?)\s*$/.exec(line);
+    const m = /^(#{1,3})\s+(.+?)\s*$/.exec(line);
     if (!m) continue;
     const depth = m[1].length;
     const text = m[2].replace(/`/g, "").trim();
@@ -221,7 +221,7 @@ type Props = {
   gradeLabel?: string;
 };
 
-let cachedAcademyLeftNavOpen = true;
+let cachedAcademyLeftNavOpen = false;
 
 export default function AcademyLessonPageLayout({
   grade,
@@ -389,9 +389,21 @@ export default function AcademyLessonPageLayout({
   const [exampleScope, setExampleScope] = useState<"subtopic" | "all">("subtopic");
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const urlParams = new URLSearchParams(window.location.search);
+      const subParam = urlParams.get("subtopic");
+      if (subParam !== null) {
+        const idx = parseInt(subParam, 10);
+        if (!isNaN(idx) && idx >= 0 && idx < subtopics.length) {
+          setActiveSubtopicIndex(idx);
+          setSubtopicsDropdownOpen(true);
+          return;
+        }
+      }
+    }
     setActiveSubtopicIndex(0);
     setSubtopicsDropdownOpen(true);
-  }, [currentTopicSlug]);
+  }, [currentTopicSlug, subtopics.length]);
 
   const handleSelectSubtopic = (index: number) => {
     setActiveSubtopicIndex(index);
@@ -447,6 +459,19 @@ export default function AcademyLessonPageLayout({
     return Math.max(2, Math.ceil(wordCount / 180));
   }, [markdown, subtopics, currentSubtopic]);
 
+  // Clean Editorial: Strip leading subtopic heading line from body markdown since header h1 displays it
+  const subtopicTheoryMarkdown = useMemo(() => {
+    if (!currentSubtopic) return markdown || "";
+    const content = (currentSubtopic.content || "").trim();
+    return content.replace(/^#{1,4}\s+[^\n]+\n*/, "").trim();
+  }, [currentSubtopic, markdown]);
+
+  const subtopicExplanationMarkdown = useMemo(() => {
+    const raw = (currentSubtopic?.explanationContent || explanationMarkdown || "").trim();
+    if (!raw) return "";
+    return raw.replace(/^#{1,4}\s+[^\n]+\n*/, "").trim();
+  }, [currentSubtopic, explanationMarkdown]);
+
   // Build Dynamic TOC based on activeTab
   const currentToc = useMemo((): TocItem[] => {
     if (activeTab === "theory") {
@@ -457,7 +482,8 @@ export default function AcademyLessonPageLayout({
     }
 
     if (activeTab === "explanation") {
-      return explanationMarkdown ? extractToc(explanationMarkdown) : [];
+      const expl = currentSubtopic?.explanationContent || explanationMarkdown;
+      return expl ? extractToc(expl) : [];
     }
 
     if (activeTab === "exercise") {
@@ -1148,7 +1174,7 @@ export default function AcademyLessonPageLayout({
           } ${
             leftNavOpen
               ? "translate-x-0 w-72 sm:w-80 shadow-xl lg:shadow-none"
-              : "-translate-x-full lg:translate-x-0 w-72 sm:w-80 lg:w-0 lg:border-r-0 shadow-none pointer-events-none lg:pointer-events-auto"
+              : "-translate-x-full lg:translate-x-0 w-72 sm:w-80 lg:w-0 lg:border-r-0 shadow-none pointer-events-none"
           }`}
           aria-label="Lessons navigation drawer"
         >
@@ -1376,62 +1402,32 @@ export default function AcademyLessonPageLayout({
           }`}
         >
           <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16">
-            {/* ARTICLE HEADER (Shared across tabs) */}
-            <header className="relative border-b border-slate-200/80 dark:border-neutral-800 pb-6 mb-8">
-              {/* Category Kicker Breadcrumb */}
-              <div className="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
-                <div className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#00A890]">
-                  <span>{gradeLabel.toUpperCase()}</span>
-                  <span>•</span>
-                  <span>{subjectDisplayName(subject)}</span>
-                  <span>•</span>
-                  <span>{titleFromSlug(categorySlug)}</span>
-                  <span>•</span>
-                  <span className="text-slate-500">{displayTitle}</span>
-                </div>
-              </div>
-
-              {/* Sub-heading Elevated to Main Topic Title */}
-              <h1 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[#0F172A] tracking-tight leading-[1.2]">
-                {currentSubtopic ? currentSubtopic.title : displayTitle}
-              </h1>
-
-              {headerDescription || meta?.frontmatter.description ? (
-                <p className="mt-3 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
-                  {headerDescription || meta?.frontmatter.description}
-                </p>
-              ) : null}
-
-              <div className="reader-byline mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-500 font-medium">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="material-symbols-outlined text-[15px] text-slate-400">timer</span>
-                  <span>{readTimeMinutes} min read</span>
-                </span>
+            {/* ARTICLE HEADER (Clean Editorial — Option 1) */}
+            <header className="relative border-b border-slate-200/70 dark:border-neutral-800 pb-4 mb-6">
+              {/* Orientation Eyebrow */}
+              <div className="flex items-center gap-2 mb-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
+                <span>{displayTitle}</span>
                 {subtopics.length > 1 && currentSubtopic ? (
                   <>
-                    <span className="byline-sep text-slate-300">•</span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[15px] text-[#00D2B4]">format_list_bulleted</span>
-                      <span>
-                        Concept {activeSubtopicIndex + 1} of {subtopics.length}
-                      </span>
+                    <span className="text-slate-300 dark:text-neutral-600">•</span>
+                    <span className="text-slate-500 dark:text-neutral-400 font-medium">
+                      Concept {activeSubtopicIndex + 1} of {subtopics.length}
                     </span>
                   </>
                 ) : null}
-                <span className="byline-sep text-slate-300">•</span>
-                <a
-                  href="#lesson-discussion"
-                  onClick={() => {
-                    if (typeof window !== "undefined") {
-                      window.dispatchEvent(new CustomEvent("aiml:open-discussion"));
-                    }
-                  }}
-                  className="byline-comments inline-flex items-center gap-1.5 text-slate-700 hover:text-[#0F172A] hover:underline transition-colors cursor-pointer"
-                >
-                  <span className="material-symbols-outlined text-[15px]">forum</span>
-                  <span>Lesson Discussion</span>
-                </a>
               </div>
+
+              {/* Topic Title */}
+              <h1 className="font-sans text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-[1.25]">
+                {currentSubtopic ? currentSubtopic.title : displayTitle}
+              </h1>
+
+              {/* Optional custom header description when explicitly specified */}
+              {headerDescription ? (
+                <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-neutral-300 leading-relaxed max-w-2xl font-normal">
+                  {headerDescription}
+                </p>
+              ) : null}
             </header>
 
             {/* TAB 1: THEORY */}
@@ -1439,7 +1435,7 @@ export default function AcademyLessonPageLayout({
               <div className="space-y-6">
                 <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
                   <AcademyLessonMarkdownClient
-                    markdown={currentSubtopic ? currentSubtopic.content : markdown}
+                    markdown={subtopicTheoryMarkdown}
                     hideSimulations={true}
                   />
                 </article>
@@ -1466,10 +1462,10 @@ export default function AcademyLessonPageLayout({
             {/* TAB 2: EXPLANATION */}
             {activeTab === "explanation" ? (
               <div className="space-y-6">
-                {explanationMarkdown ? (
+                {subtopicExplanationMarkdown ? (
                   <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
                     <AcademyLessonMarkdownClient
-                      markdown={currentSubtopic?.explanationContent || explanationMarkdown}
+                      markdown={subtopicExplanationMarkdown}
                     />
                   </article>
                 ) : (
@@ -1906,7 +1902,7 @@ export default function AcademyLessonPageLayout({
                     <a
                       key={`${item.id}-${idx}`}
                       className={`block py-1.5 transition-all text-xs -ml-[2px] leading-snug rounded-r ${
-                        item.depth === 2
+                        item.depth <= 2
                           ? "pl-3.5 pr-2 font-medium"
                           : "pl-6 pr-2 text-[11px]"
                       } ${

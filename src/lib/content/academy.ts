@@ -48,6 +48,7 @@ export type AcademyCourseIndexLesson = {
   href: string;
   status?: "complete" | "play" | "locked";
   required?: boolean;
+  subtopics?: string[];
 };
 
 export type AcademyCourseIndexModule = {
@@ -201,6 +202,38 @@ function parseLessonCodeFromSlug(slug: string): string | undefined {
   return m[3] ? `${m[1]}.${m[2]}.${m[3]}` : `${m[1]}.${m[2]}`;
 }
 
+function extractSubtopicsFromMdx(raw: string, fm: AcademyTopicFrontmatter): string[] {
+  if (fm.subtopics && fm.subtopics.length > 0) {
+    return fm.subtopics;
+  }
+  const desc = fm.description || "";
+  if (/subtopics:\s*/i.test(desc)) {
+    const cleanDesc = desc.replace(/^.*subtopics:\s*/i, "");
+    const parts = cleanDesc.split(/,|\band\b/i);
+    const items = parts.map((p) => p.trim().replace(/\.$/, "")).filter(Boolean);
+    if (items.length > 0) return items;
+  }
+  const headingMatches = raw.matchAll(/^(?:###|##)\s+(?:(?:\d+\.)+\d*\s*[-:.]?\s*)?([^\n#]+)$/gm);
+  const results: string[] = [];
+  const ignored = new Set([
+    "introduction",
+    "overview",
+    "summary",
+    "key takeaways",
+    "conclusion",
+    "references",
+    "reference",
+    "book reference",
+  ]);
+  for (const m of headingMatches) {
+    const t = m[1]?.trim().replace(/^[*`]+|[*`]+$/g, "") ?? "";
+    if (t && !ignored.has(t.toLowerCase()) && !/^(example|question|exercise)\b/i.test(t)) {
+      results.push(t);
+    }
+  }
+  return results.slice(0, 5);
+}
+
 export async function getModuleTextbookMarkdown(
   grade: string,
   subject: string,
@@ -251,6 +284,7 @@ export function getAcademySubjectModules(
       lessonCode?: string;
       lessonSlug: string;
       title: string;
+      subtopics?: string[];
     }> = [];
 
     for (const file of files) {
@@ -260,11 +294,13 @@ export function getAcademySubjectModules(
       if ((fm as any)?.hidden === true) continue;
       const code = parseLessonCodeFromSlug(lessonSlug);
       const order = typeof fm.order === "number" ? fm.order : undefined;
+      const subtopics = extractSubtopicsFromMdx(raw, fm);
       lessons.push({
         lessonOrder: order,
         lessonCode: code,
         lessonSlug,
         title: fm.title || titleFromSlug(lessonSlug),
+        subtopics: subtopics.length > 0 ? subtopics : undefined,
       });
     }
 
@@ -299,6 +335,7 @@ export function getAcademySubjectModules(
         label: lessonCode ? `LESSON ${lessonCode}` : "LESSON",
         title: l.title,
         href: `${hrefBase}/${unitSlugParam}/${l.lessonSlug}`,
+        subtopics: l.subtopics,
       };
     });
 

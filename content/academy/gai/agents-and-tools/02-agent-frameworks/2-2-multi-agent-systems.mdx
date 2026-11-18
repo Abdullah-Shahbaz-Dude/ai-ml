@@ -1,7 +1,238 @@
 ---
-title: "2.2 Multi-Agent Systems"
-description: "Subtopics: Roles & Handoffs, Orchestration Patterns and Costs & Risks."
+title: "2.2 Multi-Agent Systems & LangGraph"
+description: "Why DAGs fail for autonomous agents, cyclic state machines with LangGraph, multi-agent collaboration patterns, supervisor architectures, and production guardrails."
 order: 2
 reference: "Beyond the books"
 subtopics: ["Roles & Handoffs", "Orchestration Patterns", "Costs & Risks"]
 ---
+
+> **Topic reference:** Generative AI & LLMs • Agents & Tool Use → 2.2 Multi-Agent Systems & LangGraph.
+
+## Introduction
+
+In lesson 2.1, we saw how linear chains and standard ReAct loops work. While a single agent with 5 tools can answer search queries or calculate simple numbers, real-world engineering tasks quickly break single-agent setups:
+* If you give one model 50 different tools, tool selection accuracy drops steeply.
+* If a task requires research, writing, code compilation, and security auditing, a single generalist prompt suffers from instruction dilution and confusion.
+* Real workflows are not one-way pipelines; they are **cyclical**. An agent writes code, runs a unit test, encounters a compiler error, loops backward to revise the code, and repeats until the tests pass.
+
+Linear frameworks and Directed Acyclic Graphs (DAGs) cannot cleanly model cycles without infinite loops or state loss. 
+
+To solve this, modern AI engineering uses **cyclic state graphs** and **multi-agent orchestration**. At the forefront of this shift is **LangGraph**.
+
+---
+
+### 2.2.1 Roles & Handoffs: Why Single Agents Fail
+
+As workflows scale, single-agent architectures hit three fundamental bottlenecks:
+
+1. **Context Window Pollution**: As an agent tries different tools, generates reasoning tokens, and receives verbose error traces, the context window fills with intermediate noise. The model loses track of the original objective.
+2. **Specialization vs. Generalization**: A system prompt optimized for creative writing struggles to adhere to rigorous schema validation and security checks.
+3. **Lack of Deterministic Control**: You cannot easily insert a human approval gate before a critical step (like sending an email or executing a database migration) inside a black-box `while True` loop.
+
+#### The Multi-Agent Mental Model
+
+Instead of one monolithic agent, we decompose the problem into a team of specialized agents, each equipped with:
+* A narrow system prompt (its **Role**).
+* A small, dedicated set of tools.
+* A clear protocol for transferring control to a teammate (a **Handoff**).
+
+```text
+               ┌────────────────────────┐
+               │    USER OBJECTIVE      │
+               └───────────┬────────────┘
+                           │
+                           ▼
+               ┌────────────────────────┐
+               │   SUPERVISOR / ROUTER   │
+               └─────┬────────────┬─────┘
+                     │            │
+       Handoff Task 1│            │Handoff Task 2
+                     ▼            ▼
+             ┌──────────────┐ ┌──────────────┐
+             │  RESEARCHER  │ │ CODER AGENT  │
+             │   (Search)   │ │  (Bash/Run)  │
+             └──────┬───────┘ └──────┬───────┘
+                    │                │
+                    └───────┬────────┘
+                            ▼
+                     ┌──────────────┐
+                     │ CRITIC / QA  │
+                     │  (Validator) │
+                     └──────────────┘
+```
+
+---
+
+### 2.2.2 Orchestration Patterns: From DAGs to LangGraph
+
+Most classic workflow engines (like Airflow, Prefect, or basic LangChain chains) are **DAGs (Directed Acyclic Graphs)**. In a DAG, data flows strictly forward: $A \to B \to C$.
+
+However, true agentic workflows require:
+* **Cycles (Loops)**: Write $\to$ Test $\to$ Error $\to$ Re-write.
+* **Shared State**: A single memory object that tracks message history, artifacts, and decisions across all nodes.
+* **Conditional Branching**: An agent inspects the state and chooses node $A$, node $B$, or terminates (`END`).
+* **Persistence & Time-Travel**: Pausing execution to ask a human for confirmation, then resuming from the exact same state checkpoint.
+
+This is the exact paradigm of **LangGraph**.
+
+#### The Core Primitives of LangGraph
+
+LangGraph models agent systems as **State Machines**:
+
+1. **State**: A structured schema (typically a TypedDict or Pydantic class) representing the shared memory of the graph.
+2. **Nodes**: Python functions that receive the current state, perform an action (e.g., call an LLM, run a tool, execute a script), and return an updated state.
+3. **Edges**: Connections between nodes:
+   * **Normal Edges**: Direct transitions ($A \to B$).
+   * **Conditional Edges**: Dynamic routing functions that inspect the state and determine the next node based on model output or status codes.
+4. **Checkpointer**: A database or in-memory backend that saves the graph state at every step, enabling human-in-the-loop and recovery.
+
+```text
+              START
+                │
+                ▼
+          [ Call Model ] ◄──────────────┐
+                │                       │
+      (Has Tool Calls?)                 │
+         /            \                 │
+       YES             NO               │ (Loop back)
+        │               │               │
+        ▼               ▼               │
+  [ Execute Tools ] ────┴───────────────┘
+        │
+       END
+```
+
+#### Code Example: A Stateful ReAct Agent in LangGraph
+
+Here is a complete, working example of a cyclic ReAct agent built with LangGraph:
+
+```python
+from typing import Annotated, TypedDict
+from langchain_core.messages import BaseMessage, HumanMessage
+from langchain_core.tools import tool
+from langchain_openai import ChatOpenAI
+from langgraph.graph import StateGraph, START, END
+from langgraph.graph.message import add_messages
+from langgraph.prebuilt import ToolNode
+
+# 1. Define the Shared Graph State
+class AgentState(TypedDict):
+    # 'add_messages' is a reducer: instead of overwriting, it appends new messages
+    messages: Annotated[list[BaseMessage], add_messages]
+
+# 2. Define Tools
+@tool
+def search_documentation(query: str) -> str:
+    """Look up technical documentation for LangChain and LangGraph."""
+    return f"LangGraph is a library for building stateful, multi-actor applications with LLMs."
+
+tools = [search_documentation]
+tool_node = ToolNode(tools)
+
+# 3. Define the Model Node
+model = ChatOpenAI(model="gpt-4o", temperature=0).bind_tools(tools)
+
+def call_model(state: AgentState):
+    response = model.invoke(state["messages"])
+    return {"messages": [response]}
+
+# 4. Define the Conditional Edge Logic (The Decision Fork)
+def should_continue(state: AgentState) -> str:
+    last_message = state["messages"][-1]
+    # If the LLM requested a tool call, route to the tool execution node
+    if last_message.tool_calls:
+        return "tools"
+    # Otherwise, we have our final answer — finish the graph
+    return END
+
+# 5. Build the Graph
+workflow = StateGraph(AgentState)
+
+# Add Nodes
+workflow.add_node("agent", call_model)
+workflow.add_node("tools", tool_node)
+
+# Add Edges
+workflow.add_edge(START, "agent")
+
+# Add Conditional Edge from 'agent' -> either 'tools' or END
+workflow.add_conditional_edges("agent", should_continue, {
+    "tools": "tools",
+    END: END
+})
+
+# Add Cyclic Edge: After executing tools, always cycle back to the agent
+workflow.add_edge("tools", "agent")
+
+# 6. Compile the Graph into a Runnable
+app = workflow.compile()
+
+# Run the agent
+inputs = {"messages": [HumanMessage(content="What is LangGraph used for?")]}
+for chunk in app.stream(inputs, stream_mode="values"):
+    last_msg = chunk["messages"][-1]
+    print(f"[{last_msg.type.upper()}]: {last_msg.content}")
+```
+
+---
+
+### 2.2.3 Multi-Agent Orchestration Patterns
+
+When scaling to multiple agents, three standard organizational patterns dominate production:
+
+#### Pattern 1: Supervisor / Router Architecture
+A centralized "Supervisor" LLM receives the user's prompt, maintains the high-level roadmap, and delegates sub-tasks to specialized worker nodes. Workers report their findings back to the supervisor, which decides whether the mission is complete or if further work is required.
+
+* **Best for**: Well-defined, task-oriented pipelines (e.g. data analysis, report generation).
+
+#### Pattern 2: Network / Peer Handoffs
+Agents act as peers. There is no central supervisor. An agent completes its sub-task and directly specifies which colleague should take over by outputting a transition command (e.g., `handoff_to_coder` or `handoff_to_auditor`).
+
+* **Best for**: Collaborative, creative tasks like game simulation, brainstorming, or customer support escalations.
+
+#### Pattern 3: Human-in-the-Loop (Approval Gates)
+Because LangGraph persists its state graph in a checkpointer (like PostgreSQL or Redis), execution can pause indefinitely before dangerous nodes:
+
+```python
+# Compile with a persistent checkpointer and a break point before tool execution
+from langgraph.checkpoint.memory import MemorySaver
+
+memory = MemorySaver()
+app = workflow.compile(checkpointer=memory, interrupt_before=["tools"])
+
+# Execution pauses here! Human inspects proposed tool call.
+# Human approves -> app.invoke(None, config=thread_config) resumes seamlessly.
+```
+
+---
+
+### 2.2.4 Costs, Latency & Failure Modes
+
+Multi-agent systems look impressive in demos, but in production, they introduce significant operational risks that every AI engineer must manage:
+
+```text
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │                      PRODUCTION RISK AUDIT                             │
+ ├──────────────────┬───────────────────┬─────────────────────────────────┤
+ │ Risk Factor      │ Root Cause        │ Mitigation Strategy             │
+ ├──────────────────┼───────────────────┼─────────────────────────────────┤
+ │ Token Inflation  │ Full context loop │ State pruning, summarization    │
+ │ Cascading Errors │ Bad worker output │ Independent Critic validation   │
+ │ Infinite Loops   │ Indecisive models │ Hard recursion limits (e.g. 15) │
+ │ High Latency     │ Sequential calls  │ Parallel node execution         │
+ └──────────────────┴───────────────────┴─────────────────────────────────┘
+```
+
+1. **Token Cost Multiplication**: If 4 agents participate in a 5-step conversation, and each model pass re-ingests the growing message history, token consumption grows quadratically ($O(N^2)$). Always use state reducers to prune raw tool outputs.
+2. **Cascading Hallucinations**: If the Researcher agent misidentifies an API endpoint, the Coder agent will write broken code, and the Tester agent will debug the wrong error. Add deterministic validation steps between handoffs.
+3. **Infinite Ping-Pong**: Agent A asks Agent B for clarification, Agent B re-asks Agent A, and both burn API credits until hitting a timeout. **Always enforce recursion limits**:
+   ```python
+   # Enforce maximum steps to prevent runaway billing
+   app.invoke(inputs, {"recursion_limit": 20})
+   ```
+
+> **Key Takeaways**
+> * **Single agents degrade** when overloaded with too many tools and conflicting personas.
+> * **Real agentic workflows require cycles**, which traditional DAGs cannot natively represent.
+> * **LangGraph models agents as stateful graphs**: nodes run logic, conditional edges route choices, and cyclic edges enable iterative self-correction.
+> * **Multi-agent patterns** (Supervisor, Peer Handoffs, Human-in-the-Loop) provide modularity, but require strict recursion limits and state pruning to control costs and latency.

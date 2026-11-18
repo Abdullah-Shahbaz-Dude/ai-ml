@@ -288,6 +288,17 @@ export default function LessonMarkdown({
   const parsed = parseTabsBlocks(normalized);
 
   const mdComponents = {
+    h1: (props: any) => {
+      const txt = normalizeText(props.children);
+      return (
+        <h1
+          id={headingId(txt)}
+          className="font-sans text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white mb-6 leading-tight"
+        >
+          {props.children}
+        </h1>
+      );
+    },
     h2: (props: any) => {
       const txt = normalizeText(props.children);
       return <h2 id={headingId(txt)}>{props.children}</h2>;

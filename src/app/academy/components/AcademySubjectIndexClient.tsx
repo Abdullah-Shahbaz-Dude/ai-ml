@@ -22,6 +22,7 @@ export type CourseIndexLesson = {
   href: string;
   status?: "complete" | "play" | "locked";
   required?: boolean;
+  subtopics?: string[];
 };
 
 export type CourseIndexModule = {
@@ -229,7 +230,7 @@ export default function AcademySubjectIndexClient({
   }, [subjectSlug]);
 
   return (
-    <div className="w-full overflow-x-hidden bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
+    <div className="w-full overflow-x-clip bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
       <div className="relative">
         {/* =========================================================================
             1. MONUMENTAL SUBJECT HERO
@@ -329,10 +330,11 @@ export default function AcademySubjectIndexClient({
         {/* =========================================================================
             3. DASHBOARD VIEWS & CHAPTER DIRECTORY
            ========================================================================= */}
-        <section id="chapters-curriculum" className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#f7f9fb] dark:bg-[#000000]">
-          <div className="mx-auto max-w-7xl space-y-8">
-            {/* Dashboard Navigation Tabs */}
-            <div className="flex items-center gap-2 border-b border-slate-200 dark:border-[#1F1F1F] pb-3 overflow-x-auto scrollbar-none">
+        <section id="chapters-curriculum" className="lg:h-screen lg:max-h-screen flex flex-col overflow-hidden bg-[#f7f9fb] dark:bg-[#000000]">
+          {/* Top: Navigation Tabs Bar */}
+          <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 bg-[#f7f9fb]/95 dark:bg-[#000000]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1F1F1F]">
+            <div className="mx-auto max-w-7xl flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 overflow-x-auto scrollbar-none min-w-0">
               <Link
                 href={baseHref}
                 scroll={false}
@@ -429,10 +431,25 @@ export default function AcademySubjectIndexClient({
                 </span>
                 <span>Concept Library</span>
               </Link>
+                </div>
+
+                {/* Quick Return to Overview */}
+                <button
+                  type="button"
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200/80 dark:border-[#1F1F1F] bg-white/80 dark:bg-[#111111]/80 text-[11px] font-mono text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors shrink-0 shadow-2xs cursor-pointer"
+                  title="Scroll back to Overview"
+                >
+                  <span>↑</span>
+                  <span>Overview</span>
+                </button>
+              </div>
             </div>
 
+          {/* Middle: Workstation Explorer (Fills remaining screen height) */}
+          <div className="flex-1 min-h-0 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-3 overflow-hidden flex flex-col">
             {subjectTabs && subjectTabs.length > 0 && (
-              <div className="flex items-center gap-1.5 overflow-x-auto rounded-xl bg-slate-200/50 dark:bg-[#141414] p-1.5">
+              <div className="shrink-0 flex items-center gap-1.5 overflow-x-auto rounded-xl bg-slate-200/50 dark:bg-[#141414] p-1.5 mb-2">
                 {subjectTabs.map((tab) => {
                   const isActive = tab.slug === subjectSlug;
                   return (
@@ -455,100 +472,120 @@ export default function AcademySubjectIndexClient({
 
             {/* TAB CONTENT: CONCEPTS, SYLLABUS, LECTURES, EXTRAS, OR CHAPTER VIEW */}
             {showConcepts ? (
-              <ConceptBookIndexView
-                subjectTitle={subjectTitle}
-                subjectSlug={subjectSlug}
-                concepts={concepts || []}
-                baseHref={baseHref}
-              />
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
+                <ConceptBookIndexView
+                  subjectTitle={subjectTitle}
+                  subjectSlug={subjectSlug}
+                  concepts={concepts || []}
+                  baseHref={baseHref}
+                />
+              </div>
             ) : showExtras && extrasKind ? (
-              <CourseExtrasView
-                kind={extrasKind}
-                title={copy.title}
-                description={copy.description}
-                items={extras?.items ?? []}
-                courseLabel={subjectKicker}
-              />
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
+                <CourseExtrasView
+                  kind={extrasKind}
+                  title={copy.title}
+                  description={copy.description}
+                  items={extras?.items ?? []}
+                  courseLabel={subjectKicker}
+                />
+              </div>
             ) : showSyllabus ? (
-              <CourseSyllabusView
-                title={copy.title}
-                description={copy.description}
-                tracks={[
-                  syllabusTrackFromModules(modules, {
-                    title: copy.title,
-                    description: copy.description,
-                    phaseTitle: subjectTitle,
-                  }),
-                ]}
-                activeTrackId="main"
-              />
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
+                <CourseSyllabusView
+                  title={copy.title}
+                  description={copy.description}
+                  tracks={[
+                    syllabusTrackFromModules(modules, {
+                      title: copy.title,
+                      description: copy.description,
+                      phaseTitle: subjectTitle,
+                    }),
+                  ]}
+                  activeTrackId="main"
+                />
+              </div>
             ) : showLecturesGallery ? (
-              <AcademyLecturesView
-                modules={modules}
-                videos={videos || { channelUrl: undefined, videos: {} }}
-                courseTitle={copy.title}
-                courseDescription={copy.description}
-              />
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
+                <AcademyLecturesView
+                  modules={modules}
+                  videos={videos || { channelUrl: undefined, videos: {} }}
+                  courseTitle={copy.title}
+                  courseDescription={copy.description}
+                />
+              </div>
             ) : (
               /* Two-Column Chapter & Lesson Explorer (Python Page Style) */
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                {/* Left Chapter Selector */}
-                <div className="lg:col-span-4 space-y-2 lg:sticky lg:top-24">
-                  <div className="flex items-center justify-between text-xs font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2 px-2">
-                    <span>Textbook Chapters</span>
-                    <span className="rounded-full bg-slate-200/70 dark:bg-[#1A1A1A] px-2 py-0.5 text-[11px] text-slate-600 dark:text-slate-300">
-                      {modules.length}
-                    </span>
-                  </div>
-                  <div className="space-y-1.5 max-h-[calc(100vh-140px)] overflow-y-auto pr-1 scrollbar-none">
-                    {modules.map((m, idx) => {
-                      const isActive = idx === activeModuleIdx;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => setActiveModuleIdx(idx)}
-                          className={`w-full text-left py-3 px-3.5 rounded-xl border transition-all cursor-pointer ${
-                            isActive
-                              ? "bg-[#0F172A] dark:bg-[#181818] border-[#0F172A] dark:border-[#333333] text-white shadow-sm"
-                              : "bg-white dark:bg-[#0D0D0D] border-slate-200/70 dark:border-[#1F1F1F] hover:bg-slate-50 dark:hover:bg-[#141414] hover:border-slate-300 dark:hover:border-[#2A2A2A] text-slate-700 dark:text-slate-300 shadow-2xs"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className={`font-mono text-xs font-bold uppercase tracking-wider ${
-                                isActive ? "text-[#00D2B4]" : "text-slate-400 dark:text-slate-500"
-                              }`}
-                            >
-                              {m.numberLabel}
-                            </span>
-                            <span
-                              className={`text-[11px] font-mono ${
-                                isActive ? "text-slate-300" : "text-slate-400 dark:text-slate-500"
-                              }`}
-                            >
-                              {m.lessons.length} {m.lessons.length === 1 ? "unit" : "units"}
-                            </span>
-                          </div>
-                          <h4
-                            className={`text-sm sm:text-[15px] font-semibold tracking-tight mt-1 line-clamp-1 ${
-                              isActive ? "text-white" : "text-slate-800 dark:text-slate-200"
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full min-h-0 items-stretch">
+                {/* Left Chapter Selector (Matching Card Shell) */}
+                <div className="lg:col-span-4 h-full min-h-0">
+                  <div className="h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 shadow-2xs">
+                    {/* Active Chapter Header matching Right Card */}
+                    <div className="shrink-0 pb-3 mb-2 border-b border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between">
+                      <div>
+                        <h2 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                          Textbook Chapters
+                        </h2>
+                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+                          {modules.length} Chapters • Syllabus
+                        </p>
+                      </div>
+                      <span className="rounded-full bg-slate-100 dark:bg-[#1A1A1A] px-2.5 py-0.5 text-[11px] font-mono font-medium text-slate-600 dark:text-slate-300">
+                        {totalLessons} units
+                      </span>
+                    </div>
+
+                    {/* Scrollable Chapters List inside the Card */}
+                    <div className="flex-1 min-h-0 space-y-1.5 overflow-y-auto overscroll-contain pr-1.5 scrollbar-thin">
+                      {modules.map((m, idx) => {
+                        const isActive = idx === activeModuleIdx;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setActiveModuleIdx(idx)}
+                            className={`w-full text-left py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
+                              isActive
+                                ? "bg-[#0F172A] dark:bg-[#181818] border-[#0F172A] dark:border-[#333333] text-white shadow-sm"
+                                : "bg-slate-50/70 dark:bg-[#121212] border-slate-200/70 dark:border-[#1F1F1F] hover:bg-slate-100/80 dark:hover:bg-[#181818] hover:border-slate-300 dark:hover:border-[#2A2A2A] text-slate-700 dark:text-slate-300"
                             }`}
                           >
-                            {m.title}
-                          </h4>
-                        </button>
-                      );
-                    })}
+                            <div className="flex items-center justify-between gap-2">
+                              <span
+                                className={`font-mono text-xs font-bold uppercase tracking-wider ${
+                                  isActive ? "text-[#00D2B4]" : "text-slate-400 dark:text-slate-500"
+                                }`}
+                              >
+                                {m.numberLabel}
+                              </span>
+                              <span
+                                className={`text-[11px] font-mono ${
+                                  isActive ? "text-slate-300" : "text-slate-400 dark:text-slate-500"
+                                }`}
+                              >
+                                {m.lessons.length} {m.lessons.length === 1 ? "unit" : "units"}
+                              </span>
+                            </div>
+                            <h4
+                              className={`text-sm sm:text-[14.5px] font-semibold tracking-tight mt-1 line-clamp-1 ${
+                                isActive ? "text-white" : "text-slate-800 dark:text-slate-200"
+                              }`}
+                            >
+                              {m.title}
+                            </h4>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
 
                 {/* Right Lessons List (Python Page Clean Editorial divide-y Design) */}
-                <div className="lg:col-span-8 space-y-4">
+                <div className="lg:col-span-8 h-full min-h-0">
                   {activeModule ? (
-                    <div className="bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-6 lg:p-7 shadow-2xs">
+                    <div className="h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 lg:p-6 shadow-2xs">
                       {/* Active Chapter Header */}
-                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-slate-100 dark:border-[#1F1F1F] pb-4 mb-2">
+                      <div className="shrink-0 pb-3 mb-2 border-b border-slate-100 dark:border-[#1F1F1F] flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                         <div>
                           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                             {activeModule.title}
@@ -561,72 +598,120 @@ export default function AcademySubjectIndexClient({
                       </div>
 
                       {activeModule.lessons.length === 0 ? (
-                        <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400 font-mono">
+                        <div className="flex-1 min-h-0 flex items-center justify-center py-12 text-center text-sm text-slate-500 dark:text-slate-400 font-mono">
                           {copy.emptyMessage || "No lessons available yet in this chapter."}
                         </div>
                       ) : (
-                        <div className="divide-y divide-slate-200/80 dark:divide-[#1F1F1F]">
+                        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-2 scrollbar-thin divide-y divide-slate-200/80 dark:divide-[#1F1F1F]">
                           {activeModule.lessons.map((lesson, lIdx) => {
                             const numStr = String(lIdx + 1).padStart(2, "0");
                             const isDone = isLessonDone(lesson.href);
                             const vKey = videoKeyFromHref(lesson.href);
                             const hasVideo = Boolean(String(videos?.videos?.[vKey]?.youtubeId ?? "").trim());
                             return (
-                              <Link
+                              <div
                                 key={lesson.href || lIdx}
-                                href={lesson.href}
-                                className={`group flex items-center justify-between py-4 px-3 sm:px-4 transition-all rounded-lg hover:pl-5 ${
+                                className={`py-3.5 px-3 sm:px-4 transition-all rounded-lg ${
                                   isDone
                                     ? "hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20"
                                     : "hover:bg-slate-100/60 dark:hover:bg-[#141414]"
                                 }`}
                               >
-                                <div className="flex items-baseline gap-4 min-w-0 flex-1">
-                                  {isDone ? (
-                                    <span className="material-symbols-outlined text-[17px] font-bold text-emerald-600 dark:text-emerald-400 transition-colors shrink-0 self-center">
-                                      check_circle
-                                    </span>
-                                  ) : (
-                                    <span className="text-sm font-mono font-bold text-slate-400 group-hover:text-[#0F172A] dark:group-hover:text-white transition-colors shrink-0">
-                                      {numStr}
-                                    </span>
-                                  )}
-                                  <span
-                                    className={`text-base sm:text-lg transition-colors ${
-                                      isDone
-                                        ? "font-medium text-slate-800 dark:text-slate-200 group-hover:text-emerald-950 dark:group-hover:text-emerald-300"
-                                        : "font-medium text-slate-800 dark:text-slate-200 group-hover:text-[#0F172A] dark:group-hover:text-white"
-                                    }`}
+                                <div className="flex items-center justify-between gap-3">
+                                  <Link
+                                    href={lesson.href}
+                                    className="group/title flex items-baseline gap-4 min-w-0 flex-1"
                                   >
-                                    {lesson.title}
-                                  </span>
+                                    {isDone ? (
+                                      <span className="material-symbols-outlined text-[17px] font-bold text-emerald-600 dark:text-emerald-400 transition-colors shrink-0 self-center">
+                                        check_circle
+                                      </span>
+                                    ) : (
+                                      <span className="text-sm font-mono font-bold text-slate-400 group-hover/title:text-[#0F172A] dark:group-hover/title:text-white transition-colors shrink-0">
+                                        {numStr}
+                                      </span>
+                                    )}
+                                    <span
+                                      className={`text-base sm:text-lg transition-colors ${
+                                        isDone
+                                          ? "font-medium text-slate-800 dark:text-slate-200 group-hover/title:text-emerald-950 dark:group-hover/title:text-emerald-300"
+                                          : "font-medium text-slate-800 dark:text-slate-200 group-hover/title:text-[#0F172A] dark:group-hover/title:text-white"
+                                      }`}
+                                    >
+                                      {lesson.title}
+                                    </span>
+                                  </Link>
+
+                                  <div className="flex items-center gap-2.5 shrink-0 ml-4">
+                                    {hasVideo && (
+                                      <span
+                                        title="Video lecture available"
+                                        className="inline-flex items-center gap-1 rounded-full bg-teal-500/10 dark:bg-[#00D2B4]/15 border border-teal-500/20 dark:border-[#00D2B4]/30 px-2.5 py-0.5 text-[11px] font-mono font-bold text-teal-700 dark:text-[#00D2B4]"
+                                      >
+                                        <span className="material-symbols-outlined text-[13px]">
+                                          smart_display
+                                        </span>
+                                        <span className="hidden sm:inline">Video</span>
+                                      </span>
+                                    )}
+                                    {isDone ? (
+                                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40 font-mono">
+                                        <span className="material-symbols-outlined text-[13px]">
+                                          check
+                                        </span>
+                                        <span className="hidden sm:inline">Completed</span>
+                                      </span>
+                                    ) : null}
+                                    <Link
+                                      href={lesson.href}
+                                      className="group/arrow flex items-center p-1"
+                                      title="Open lesson"
+                                    >
+                                      <span className="material-symbols-outlined text-slate-300 dark:text-slate-600 text-lg transition-transform group-hover/arrow:translate-x-1.5 group-hover/arrow:text-[#0F172A] dark:group-hover/arrow:text-white">
+                                        arrow_forward
+                                      </span>
+                                    </Link>
+                                  </div>
                                 </div>
 
-                                <div className="flex items-center gap-2.5 shrink-0 ml-4">
-                                  {hasVideo && (
-                                    <span
-                                      title="Video lecture available"
-                                      className="inline-flex items-center gap-1 rounded-full bg-teal-500/10 dark:bg-[#00D2B4]/15 border border-teal-500/20 dark:border-[#00D2B4]/30 px-2.5 py-0.5 text-[11px] font-mono font-bold text-teal-700 dark:text-[#00D2B4]"
-                                    >
-                                      <span className="material-symbols-outlined text-[13px]">
-                                        smart_display
-                                      </span>
-                                      <span>Video</span>
-                                    </span>
-                                  )}
-                                  {isDone ? (
-                                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40 font-mono">
-                                      <span className="material-symbols-outlined text-[13px]">
-                                        check
-                                      </span>
-                                      <span>Completed</span>
-                                    </span>
-                                  ) : null}
-                                  <span className="material-symbols-outlined text-slate-300 dark:text-slate-600 text-lg transition-transform group-hover:translate-x-1.5 group-hover:text-[#0F172A] dark:group-hover:text-white">
-                                    arrow_forward
-                                  </span>
-                                </div>
-                              </Link>
+                                {lesson.subtopics && lesson.subtopics.length > 0 && (() => {
+                                  const mid = Math.ceil(lesson.subtopics.length / 2);
+                                  const col1 = lesson.subtopics.slice(0, mid);
+                                  const col2 = lesson.subtopics.slice(mid);
+
+                                  const renderSubItem = (sub: string, sIdx: number) => {
+                                    const isLab = /lab|interactive|visualizer|simulator/i.test(sub);
+                                    return (
+                                      <Link
+                                        key={sIdx}
+                                        href={`${lesson.href}?subtopic=${sIdx}`}
+                                        className="group/sub flex items-center gap-2 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] transition-colors py-0.5 min-w-0"
+                                      >
+                                        <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all shrink-0" />
+                                        <span className="font-normal truncate">{sub}</span>
+                                        {isLab && (
+                                          <span className="text-[10px] font-mono text-[#00D2B4] font-semibold ml-1 shrink-0">
+                                            ✦ Lab
+                                          </span>
+                                        )}
+                                      </Link>
+                                    );
+                                  };
+
+                                  return (
+                                    <div className="mt-2.5 ml-8 sm:ml-9 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
+                                      <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-0.5">
+                                        {col1.map((sub, idx) => renderSubItem(sub, idx))}
+                                      </div>
+                                      {col2.length > 0 && (
+                                        <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-0.5">
+                                          {col2.map((sub, idx) => renderSubItem(sub, mid + idx))}
+                                        </div>
+                                      )}
+                                    </div>
+                                  );
+                                })()}
+                              </div>
                             );
                           })}
                         </div>
@@ -641,42 +726,46 @@ export default function AcademySubjectIndexClient({
               </div>
             )}
           </div>
-        </section>
 
-        {/* =========================================================================
-            4. WORKSTATION CALLOUT CARD
-           ========================================================================= */}
-        <section className="border-t border-slate-200/60 bg-[#0F172A] text-white px-4 sm:px-6 lg:px-8 py-16 sm:py-20 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#00D2B4_1px,transparent_1px)] [background-size:16px_16px]" />
-          <div className="relative mx-auto max-w-7xl flex flex-col lg:flex-row items-center justify-between gap-10">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 mb-4 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-mono font-semibold text-[#00D2B4]">
-                <span className="w-2 h-2 rounded-full bg-[#00D2B4]" />
-                <span>{workstationCallout.badge}</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-                {workstationCallout.title}
-              </h2>
-              <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-sans">
-                {workstationCallout.description}
-              </p>
+          {/* =========================================================================
+              3C. BOTTOM: CLEAN EDITORIAL BASELINE (Simple & Uncluttered)
+             ========================================================================= */}
+          <div className="shrink-0 h-9 sm:h-10 bg-white/90 dark:bg-[#0A0A0A]/90 backdrop-blur-md border-t border-slate-200/70 dark:border-[#1F1F1F] px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs">
+            {/* Left: Quiet Context / Brand Signature */}
+            <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+              <span className="font-semibold text-slate-700 dark:text-slate-300">
+                Theory of Intelligence
+              </span>
+              <span className="text-slate-300 dark:text-slate-700">/</span>
+              <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                {subjectKicker}
+              </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+            {/* Right: Clean Muted Links & Copyright */}
+            <div className="flex items-center gap-4 text-[11px] text-slate-400 dark:text-slate-500 shrink-0 pr-28 sm:pr-32 font-mono">
               <Link
-                href={workstationCallout.primaryActionHref}
-                className="inline-flex items-center gap-3 rounded-xl bg-[#00D2B4] px-8 py-4 text-sm font-bold text-[#0F172A] transition-all hover:bg-[#00ebd0] hover:shadow-lg hover:shadow-[#00D2B4]/20 active:scale-95"
+                href="/about"
+                className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
               >
-                <span className="material-symbols-outlined text-lg">science</span>
-                <span>{workstationCallout.primaryActionLabel}</span>
-                <span className="font-mono">→</span>
+                About
               </Link>
               <Link
                 href="/academy/exam-prep"
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-800 px-6 py-4 text-sm font-bold text-white transition-all hover:bg-slate-700 active:scale-95 border border-slate-700"
+                className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
               >
-                <span>Board MCQs & Past Papers</span>
+                Past Papers
               </Link>
+              <Link
+                href="/privacy"
+                className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
+              >
+                Privacy
+              </Link>
+              <span className="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+              <span className="hidden sm:inline text-[10.5px]">
+                © {new Date().getFullYear()}
+              </span>
             </div>
           </div>
         </section>
