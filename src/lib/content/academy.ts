@@ -5,6 +5,8 @@ import {
   academyReadUtf8Sync,
   academyReaddirSync,
 } from "@/lib/content/academyPaths";
+import { splitMarkdownSubtopics } from "@/lib/content/academySubtopics";
+import { extractExamplesFromMarkdown } from "@/lib/content/academyUnitContent";
 
 const QUESTION_SLUG_PREFIX = "questions-";
 
@@ -49,6 +51,11 @@ export type AcademyCourseIndexLesson = {
   status?: "complete" | "play" | "locked";
   required?: boolean;
   subtopics?: string[];
+  exampleCount?: number;
+  examples?: Array<{ id: string; label: string; title: string }>;
+  exerciseTitle?: string;
+  questionCount?: number;
+  questions?: Array<{ number: number; statement: string; partCount?: number }>;
 };
 
 export type AcademyCourseIndexModule = {
@@ -203,6 +210,12 @@ function parseLessonCodeFromSlug(slug: string): string | undefined {
 }
 
 function extractSubtopicsFromMdx(raw: string, fm: AcademyTopicFrontmatter): string[] {
+  // Use canonical splitMarkdownSubtopics parser so curriculum subtopics match lesson reader sidebar exactly
+  const sections = splitMarkdownSubtopics(raw);
+  if (sections.length > 1) {
+    return sections.map((s) => s.shortTitle);
+  }
+
   if (fm.subtopics && fm.subtopics.length > 0) {
     return fm.subtopics;
   }
@@ -213,25 +226,7 @@ function extractSubtopicsFromMdx(raw: string, fm: AcademyTopicFrontmatter): stri
     const items = parts.map((p) => p.trim().replace(/\.$/, "")).filter(Boolean);
     if (items.length > 0) return items;
   }
-  const headingMatches = raw.matchAll(/^(?:###|##)\s+(?:(?:\d+\.)+\d*\s*[-:.]?\s*)?([^\n#]+)$/gm);
-  const results: string[] = [];
-  const ignored = new Set([
-    "introduction",
-    "overview",
-    "summary",
-    "key takeaways",
-    "conclusion",
-    "references",
-    "reference",
-    "book reference",
-  ]);
-  for (const m of headingMatches) {
-    const t = m[1]?.trim().replace(/^[*`]+|[*`]+$/g, "") ?? "";
-    if (t && !ignored.has(t.toLowerCase()) && !/^(example|question|exercise)\b/i.test(t)) {
-      results.push(t);
-    }
-  }
-  return results.slice(0, 5);
+  return [];
 }
 
 export async function getModuleTextbookMarkdown(
@@ -285,6 +280,11 @@ export function getAcademySubjectModules(
       lessonSlug: string;
       title: string;
       subtopics?: string[];
+      exampleCount?: number;
+      examples?: Array<{ id: string; label: string; title: string }>;
+      exerciseTitle?: string;
+      questionCount?: number;
+      questions?: Array<{ number: number; statement: string; partCount?: number }>;
     }> = [];
 
     for (const file of files) {
@@ -295,12 +295,77 @@ export function getAcademySubjectModules(
       const code = parseLessonCodeFromSlug(lessonSlug);
       const order = typeof fm.order === "number" ? fm.order : undefined;
       const subtopics = extractSubtopicsFromMdx(raw, fm);
+
+      // Extract worked examples
+      const rawExamples = extractExamplesFromMarkdown(raw);
+      const exampleCount = rawExamples.length > 0 ? rawExamples.length : undefined;
+      const lessonExamples =
+        rawExamples.length > 0
+          ? rawExamples.map((ex, exIdx) => {
+              const match = ex.title.match(/Example\s*([\d\.\w]+)/i);
+              const label = match ? `Example ${match[1]}` : `Example ${exIdx + 1}`;
+              return {
+                id: ex.id,
+                label,
+                title: ex.title || label,
+              };
+            })
+          : undefined;
+
+      // Extract exercise questions
+      let questionCount: number | undefined = undefined;
+      let exerciseTitle: string | undefined = undefined;
+      let lessonQuestions: Array<{ number: number; statement: string; partCount?: number }> | undefined = undefined;
+
+      const mathMatch = lessonSlug.match(/^(\d+)-(\d+)(?:-.*)?$/);
+      const candidateExerciseSlugs: { slug: string; title: string }[] = [];
+      if (mathMatch) {
+        candidateExerciseSlugs.push({
+          slug: `exercise-${mathMatch[1]}-${mathMatch[2]}`,
+          title: `Exercise ${mathMatch[1]}.${mathMatch[2]}`,
+        });
+      }
+      candidateExerciseSlugs.push(
+        { slug: "questions-multiple-choice", title: "Multiple Choice Questions" },
+        { slug: "questions-short-answer", title: "Short Answer Questions" },
+        { slug: "questions-numerical-problems", title: "Numerical Problems" },
+        { slug: "questions-constructed-response", title: "Constructed Response Questions" },
+        { slug: "questions-comprehensive", title: "Comprehensive Questions" },
+      );
+
+      for (const cand of candidateExerciseSlugs) {
+        const qPath = academyJoin(unitDir, `${cand.slug}.questions.json`);
+        if (academyExists(qPath)) {
+          try {
+            const qRaw = academyReadUtf8Sync(qPath);
+            const parsed = JSON.parse(qRaw);
+            if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+              questionCount = parsed.questions.length;
+              exerciseTitle = cand.title;
+              lessonQuestions = parsed.questions.map((q: any) => ({
+                number: q.number,
+                statement: typeof q.statement === "string" ? q.statement.trim() : `Question ${q.number}`,
+                partCount: Array.isArray(q.parts) ? q.parts.length : 0,
+              }));
+              break;
+            }
+          } catch {
+            // ignore
+          }
+        }
+      }
+
       lessons.push({
         lessonOrder: order,
         lessonCode: code,
         lessonSlug,
         title: fm.title || titleFromSlug(lessonSlug),
         subtopics: subtopics.length > 0 ? subtopics : undefined,
+        exampleCount,
+        examples: lessonExamples,
+        exerciseTitle,
+        questionCount,
+        questions: lessonQuestions,
       });
     }
 
@@ -336,6 +401,11 @@ export function getAcademySubjectModules(
         title: l.title,
         href: `${hrefBase}/${unitSlugParam}/${l.lessonSlug}`,
         subtopics: l.subtopics,
+        exampleCount: l.exampleCount,
+        examples: l.examples,
+        exerciseTitle: l.exerciseTitle,
+        questionCount: l.questionCount,
+        questions: l.questions,
       };
     });
 

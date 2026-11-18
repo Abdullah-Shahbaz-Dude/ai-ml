@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import katex from "katex";
 import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import type { AcademyVideosFile } from "@/lib/content/academyVideos";
 import type {
@@ -23,6 +24,11 @@ export type CourseIndexLesson = {
   status?: "complete" | "play" | "locked";
   required?: boolean;
   subtopics?: string[];
+  exampleCount?: number;
+  examples?: Array<{ id: string; label: string; title: string }>;
+  exerciseTitle?: string;
+  questionCount?: number;
+  questions?: Array<{ number: number; statement: string; partCount?: number }>;
 };
 
 export type CourseIndexModule = {
@@ -116,6 +122,69 @@ const VIEW_COPY: Record<
   },
 };
 
+function renderMathText(text: string): ReactNode {
+  const raw = String(text ?? "").trim();
+  if (!raw) return raw;
+
+  // If text contains double-escaped LaTeX (\\dfrac, \\sqrt), collapse to single backslash
+  let content = raw.replace(/\\\\([a-zA-Z]+)/g, "\\$1");
+
+  // Regex for inline math $...$ or $$...$$
+  const regex = /\$\$([\s\S]+?)\$\$|\$([^$\n]+)\$/g;
+  if (!regex.test(content)) {
+    // If text contains unbracketed raw LaTeX command like \sqrt{...} or \log_
+    if (/\\[a-zA-Z]+/.test(content)) {
+      content = `$${content}$`;
+      regex.lastIndex = 0;
+    } else {
+      return raw;
+    }
+  }
+  regex.lastIndex = 0;
+
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(content)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(
+        <span key={`txt-${lastIndex}`}>
+          {content.slice(lastIndex, match.index)}
+        </span>,
+      );
+    }
+
+    const expr = (match[1] ?? match[2] ?? "").trim();
+    try {
+      const html = katex.renderToString(expr, {
+        throwOnError: false,
+        displayMode: false,
+        strict: "ignore",
+      });
+      parts.push(
+        <span
+          key={`math-${match.index}`}
+          className="inline-block max-w-full align-middle mx-0.5 [&_.katex]:text-inherit [&_.katex]:text-[1.05em]"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />,
+      );
+    } catch {
+      parts.push(<span key={`err-${match.index}`}>{expr}</span>);
+    }
+
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < content.length) {
+    parts.push(
+      <span key={`txt-${lastIndex}`}>{content.slice(lastIndex)}</span>,
+    );
+  }
+
+  return parts.length > 0 ? <>{parts}</> : raw;
+}
+
 export default function AcademySubjectIndexClient({
   grade,
   subjectTitle,
@@ -134,6 +203,22 @@ export default function AcademySubjectIndexClient({
 
   const [activeModuleIdx, setActiveModuleIdx] = useState<number>(0);
   const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
+  const [expandedExamples, setExpandedExamples] = useState<Record<string, boolean>>({});
+  const [expandedExercise, setExpandedExercise] = useState<Record<string, boolean>>({});
+
+  const toggleExamples = (href: string) => {
+    setExpandedExamples((prev) => ({
+      ...prev,
+      [href]: !prev[href],
+    }));
+  };
+
+  const toggleExercise = (href: string) => {
+    setExpandedExercise((prev) => ({
+      ...prev,
+      [href]: !prev[href],
+    }));
+  };
 
   useEffect(() => {
     try {
@@ -449,7 +534,7 @@ export default function AcademySubjectIndexClient({
           {/* Middle: Workstation Explorer (Fills remaining screen height) */}
           <div className="flex-1 min-h-0 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-3 overflow-hidden flex flex-col">
             {subjectTabs && subjectTabs.length > 0 && (
-              <div className="shrink-0 flex items-center gap-1.5 overflow-x-auto rounded-xl bg-slate-200/50 dark:bg-[#141414] p-1.5 mb-2">
+              <div className="shrink-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar scrollbar-none rounded-xl bg-slate-200/50 dark:bg-[#141414] p-1.5 mb-2">
                 {subjectTabs.map((tab) => {
                   const isActive = tab.slug === subjectSlug;
                   return (
@@ -674,10 +759,20 @@ export default function AcademySubjectIndexClient({
                                   </div>
                                 </div>
 
-                                {lesson.subtopics && lesson.subtopics.length > 0 && (() => {
-                                  const mid = Math.ceil(lesson.subtopics.length / 2);
-                                  const col1 = lesson.subtopics.slice(0, mid);
-                                  const col2 = lesson.subtopics.slice(mid);
+                                {(() => {
+                                  const subtopics = lesson.subtopics || [];
+                                  const hasExamples =
+                                    lesson.exampleCount !== undefined && lesson.exampleCount > 0;
+                                  const hasExercise =
+                                    lesson.questionCount !== undefined && lesson.questionCount > 0;
+
+                                  if (subtopics.length === 0 && !hasExamples && !hasExercise) {
+                                    return null;
+                                  }
+
+                                  const mid = Math.ceil(subtopics.length / 2);
+                                  const col1 = subtopics.slice(0, mid);
+                                  const col2 = subtopics.slice(mid);
 
                                   const renderSubItem = (sub: string, sIdx: number) => {
                                     const isLab = /lab|interactive|visualizer|simulator/i.test(sub);
@@ -688,7 +783,7 @@ export default function AcademySubjectIndexClient({
                                         className="group/sub flex items-center gap-2 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] transition-colors py-0.5 min-w-0"
                                       >
                                         <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all shrink-0" />
-                                        <span className="font-normal truncate">{sub}</span>
+                                        <span className="font-normal truncate">{renderMathText(sub)}</span>
                                         {isLab && (
                                           <span className="text-[10px] font-mono text-[#00D2B4] font-semibold ml-1 shrink-0">
                                             ✦ Lab
@@ -699,16 +794,160 @@ export default function AcademySubjectIndexClient({
                                   };
 
                                   return (
-                                    <div className="mt-2.5 ml-8 sm:ml-9 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
-                                      <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-0.5">
-                                        {col1.map((sub, idx) => renderSubItem(sub, idx))}
-                                      </div>
-                                      {col2.length > 0 && (
-                                        <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-0.5">
-                                          {col2.map((sub, idx) => renderSubItem(sub, mid + idx))}
+                                    <>
+                                      {subtopics.length > 0 && (
+                                        <div className="mt-2.5 ml-8 sm:ml-9 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1.5">
+                                          <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-0.5">
+                                            {col1.map((sub, idx) => renderSubItem(sub, idx))}
+                                          </div>
+                                          {col2.length > 0 && (
+                                            <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-0.5">
+                                              {col2.map((sub, idx) => renderSubItem(sub, mid + idx))}
+                                            </div>
+                                          )}
                                         </div>
                                       )}
-                                    </div>
+
+                                      {/* Horizontal divider: Worked Examples & Textbook Practice Dropdowns */}
+                                      {(hasExamples || hasExercise) && (
+                                        <div
+                                          className={`${
+                                            subtopics.length > 0
+                                              ? "mt-3 pt-2.5 border-t border-slate-200/70 dark:border-neutral-800/70"
+                                              : "mt-2.5"
+                                          } ml-8 sm:ml-9 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 items-start`}
+                                        >
+                                          {/* Examples Dropdown */}
+                                          <div className="pl-3.5 py-0.5 min-w-0">
+                                            {hasExamples && (() => {
+                                              const isExamplesOpen = Boolean(expandedExamples[lesson.href]);
+                                              return (
+                                                <div>
+                                                  <button
+                                                    type="button"
+                                                    onClick={() => toggleExamples(lesson.href)}
+                                                    className="group/sub flex items-center gap-1.5 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] transition-colors min-w-0 cursor-pointer w-full text-left"
+                                                    aria-expanded={isExamplesOpen}
+                                                  >
+                                                    <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all shrink-0" />
+                                                    <span className="font-normal truncate">
+                                                      {lesson.exampleCount} Worked {lesson.exampleCount === 1 ? "Example" : "Examples"}
+                                                    </span>
+                                                    <span
+                                                      className={`material-symbols-outlined text-[15px] text-slate-400 group-hover/sub:text-[#0F172A] dark:group-hover/sub:text-[#00D2B4] transition-transform duration-200 shrink-0 ${
+                                                        isExamplesOpen ? "rotate-180" : ""
+                                                      }`}
+                                                    >
+                                                      expand_more
+                                                    </span>
+                                                  </button>
+
+                                                  {isExamplesOpen && (
+                                                    <div className="mt-2 ml-1 pl-3 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-1">
+                                                      {lesson.examples && lesson.examples.length > 0 ? (
+                                                        lesson.examples.map((ex) => (
+                                                          <Link
+                                                            key={ex.id}
+                                                            href={`${lesson.href}?tab=examples#${ex.id}`}
+                                                            className="group/ex flex items-start gap-2 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] py-0.5 transition-colors"
+                                                          >
+                                                            <span className="h-1 w-1 rounded-full bg-amber-400 dark:bg-amber-500 mt-1.5 shrink-0" />
+                                                            <span className="font-normal leading-relaxed">{renderMathText(ex.title || ex.label)}</span>
+                                                          </Link>
+                                                        ))
+                                                      ) : (
+                                                        <Link
+                                                          href={`${lesson.href}?tab=examples`}
+                                                          className="text-xs text-slate-500 dark:text-neutral-400 hover:underline"
+                                                        >
+                                                          View worked examples
+                                                        </Link>
+                                                      )}
+                                                      <div className="pt-1">
+                                                        <Link
+                                                          href={`${lesson.href}?tab=examples`}
+                                                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#00A896] hover:underline"
+                                                        >
+                                                          <span>Explore all solutions</span>
+                                                          <span className="material-symbols-outlined text-[12px]">arrow_forward</span>
+                                                        </Link>
+                                                      </div>
+                                                    </div>
+                                                  )}
+                                                </div>
+                                              );
+                                            })()}
+                                          </div>
+
+                                          {/* Exercise Dropdown */}
+                                          <div className="pl-3.5 py-0.5 min-w-0">
+                                            {hasExercise && (() => {
+                                              const isExerciseOpen = Boolean(expandedExercise[lesson.href]);
+                                              return (
+                                                <div>
+                                                  <button
+                                                    type="button"
+                                                    onClick={() => toggleExercise(lesson.href)}
+                                                    className="group/sub flex items-center gap-1.5 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] transition-colors min-w-0 cursor-pointer w-full text-left"
+                                                    aria-expanded={isExerciseOpen}
+                                                  >
+                                                    <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-neutral-600 group-hover/sub:bg-[#00D2B4] group-hover/sub:scale-125 transition-all shrink-0" />
+                                                    <span className="font-normal truncate">
+                                                      {lesson.exerciseTitle || "Exercise"} ({lesson.questionCount} {lesson.questionCount === 1 ? "Question" : "Questions"})
+                                                    </span>
+                                                    <span
+                                                      className={`material-symbols-outlined text-[15px] text-slate-400 group-hover/sub:text-[#0F172A] dark:group-hover/sub:text-[#00D2B4] transition-transform duration-200 shrink-0 ${
+                                                        isExerciseOpen ? "rotate-180" : ""
+                                                      }`}
+                                                    >
+                                                      expand_more
+                                                    </span>
+                                                  </button>
+
+                                                  {isExerciseOpen && (
+                                                    <div className="mt-2 ml-1 pl-3 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1.5 py-1 max-h-72 overflow-y-auto pr-1">
+                                                      {lesson.questions && lesson.questions.length > 0 ? (
+                                                        lesson.questions.map((q) => (
+                                                          <Link
+                                                            key={q.number}
+                                                            href={`${lesson.href}?tab=exercise&q=${q.number}`}
+                                                            className="group/q flex items-start gap-2 text-xs text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-[#00D2B4] py-0.5 transition-colors"
+                                                          >
+                                                            <span className="h-1 w-1 rounded-full bg-indigo-400 dark:bg-indigo-400 mt-1.5 shrink-0" />
+                                                            <div className="font-normal text-xs text-slate-600 dark:text-neutral-300 leading-relaxed min-w-0">
+                                                              <span className="font-semibold text-slate-800 dark:text-white mr-1.5 shrink-0">
+                                                                Q{q.number}:
+                                                              </span>
+                                                              {renderMathText(q.statement)}
+                                                            </div>
+                                                          </Link>
+                                                        ))
+                                                      ) : (
+                                                        <Link
+                                                          href={`${lesson.href}?tab=exercise`}
+                                                          className="text-xs text-slate-500 dark:text-neutral-400 hover:underline"
+                                                        >
+                                                          Solve exercise questions
+                                                        </Link>
+                                                      )}
+                                                      <div className="pt-1">
+                                                        <Link
+                                                          href={`${lesson.href}?tab=exercise`}
+                                                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#00A896] hover:underline"
+                                                        >
+                                                          <span>Launch interactive solver</span>
+                                                          <span className="material-symbols-outlined text-[12px]">arrow_forward</span>
+                                                        </Link>
+                                                      </div>
+                                                    </div>
+                                                  )}
+                                                </div>
+                                              );
+                                            })()}
+                                          </div>
+                                        </div>
+                                      )}
+                                    </>
                                   );
                                 })()}
                               </div>

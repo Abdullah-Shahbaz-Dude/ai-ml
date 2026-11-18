@@ -38,8 +38,8 @@ function cleanHeadingTitle(raw: string): { title: string; shortTitle: string } {
   // Remove trailing tags or anchors
   cleaned = cleaned.replace(/\s*\{#[^}]+\}\s*$/, "").trim();
 
-  // Create short title: strip leading section numbering like "1.3 " or "1.3.1 "
-  const shortTitle = cleaned.replace(/^(\d+(\.\d+)*)\s*[-:]?\s*/, "").trim() || cleaned;
+  // Retain the textbook section numbering (e.g. "2.1", "2.1.3", "2.2.2") so titles match the textbook exactly
+  const shortTitle = cleaned;
 
   return { title: cleaned, shortTitle };
 }
