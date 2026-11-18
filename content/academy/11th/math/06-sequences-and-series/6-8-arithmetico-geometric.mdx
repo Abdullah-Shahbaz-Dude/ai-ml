@@ -1,49 +1,270 @@
 ---
-title: "6.8 Arithmetico-Geometric Progression"
-description: "A.G.P. sequences and series, finite and infinite sums."
+title: "6.8 Arithmetico-Geometric Progression (A.G.P.)"
+description: "Arithmetico-geometric progression, sum of n terms, sum to infinity, and Examples 19, 20, 21."
 order: 8
 ---
 
 ## 6.8 Arithmetico-Geometric Progression (A.G.P.)
 
-If $\{a_n\}$ is an A.P. and $\{b_n\}$ is a G.P., then $\{a_n b_n\}$ is an **arithmetico-geometric sequence**.
-
-With A.P. $a, a+d, \ldots$ and G.P. $b, br, \ldots$ ($r \neq 1$):
+Suppose $a_1, a_2, a_3, \dots, a_n, \dots$ is an A.P. and $b_1, b_2, b_3, \dots, b_n, \dots$ is a G.P. Then the sequence formed by multiplying the corresponding terms of A.P. and G.P., that is:
 
 $$
-ab,\ (a+d)br,\ (a+2d)br^2,\ \ldots,\ \bigl[a+(n-1)d\bigr]br^{n-1}
+a_1 b_1, \; a_2 b_2, \; a_3 b_3, \; \dots, \; a_n b_n, \; \dots
 $$
 
-### Sum of first $n$ terms
+is said to be an **arithmetico-geometric sequence**.
+
+Consider an A.P.:
 
 $$
-S_n = \dfrac{ab}{1-r} + \dfrac{dbr}{(1-r)^2} - \dfrac{dbr^n}{(1-r)^2} - \dfrac{\bigl[a+(n-1)d\bigr]br^n}{1-r}
+a, \; a+d, \; a+2d, \; \dots, \; \{a+(n-1)d\}
 $$
 
-### Sum to infinity ($|r| < 1$)
+and a G.P.:
+
+$$
+b, \; br, \; br^2, \; \dots, \; br^{n-1} \quad (r \neq 1)
+$$
+
+Multiplying the corresponding terms of A.P. and G.P., we get an arithmetico-geometric sequence:
+
+$$
+ab, \; (a+d)br, \; (a+2d)br^2, \; \dots, \; \{a+(n-1)d\}br^{n-1}
+$$
+
+Note that the $n^{th}$ term of an arithmetico-geometric sequence is the product of the $n^{th}$ term of the A.P. and the $n^{th}$ term of the G.P.
+
+---
+
+### 6.8.1 Arithmetico-Geometric Series
+
+The sum of the terms of an arithmetico-geometric sequence is called an **arithmetico-geometric series**:
+
+$$
+ab + (a+d)br + (a+2d)br^2 + \dots + \{a+(n-1)d\}br^{n-1}
+$$
+
+#### Sum of First $n$ Terms ($S_n$)
+
+Let:
+
+$$
+S_n = ab + (a+d)br + (a+2d)br^2 + \dots + [a+(n-1)d]br^{n-1} \quad \text{--- (i)}
+$$
+
+Then:
+
+$$
+r S_n = abr + (a+d)br^2 + \dots + [a+(n-2)d]br^{n-1} + [a+(n-1)d]br^n \quad \text{--- (ii)}
+$$
+
+Subtracting (ii) from (i), we get:
+
+$$
+(1-r)S_n = ab + [dbr + dbr^2 + \dots + dbr^{n-1}] - [a+(n-1)d]br^n
+$$
+
+$$
+= ab + \dfrac{dbr(1-r^{n-1})}{1-r} - [a+(n-1)d]br^n
+$$
+
+$$
+= ab + \dfrac{dbr}{1-r} - \dfrac{dbr^n}{1-r} - [a+(n-1)d]br^n
+$$
+
+Dividing across by $(1-r)$:
+
+$$
+S_n = \dfrac{ab}{1-r} + \dfrac{dbr}{(1-r)^2} - \dfrac{dbr^n}{(1-r)^2} - \dfrac{[a+(n-1)d]br^n}{1-r} \quad \text{--- (iii)}
+$$
+
+which is the sum of the $n$ terms of an arithmetico-geometric series.
+
+---
+
+### 6.8.2 Sum to Infinity of Arithmetico-Geometric Series
+
+If $|r| < 1$, then $r^n \to 0$ and $n r^n \to 0$ as $n \to \infty$.
+
+Therefore, formula (iii) reduces to:
 
 $$
 S_\infty = \dfrac{ab}{1-r} + \dfrac{dbr}{(1-r)^2}
 $$
 
-#### Example 19
+which is the sum to infinity of an arithmetico-geometric series.
 
-$2\cdot 1 + 3\cdot 2 + 4\cdot 2^2 + 5\cdot 2^3 + \cdots$ to $n$ terms: $S_n = n \cdot 2^n$.
+---
 
-#### Example 20
+### Example 19
+Sum the series up to $n$ terms:
 
-$2 + \dfrac{4}{3} + \dfrac{6}{9} + \dfrac{8}{27} + \cdots$:
+$$
+2 \cdot 1 + 3 \cdot 2 + 4 \cdot 2^2 + 5 \cdot 2^3 + \dots
+$$
+
+**Solution:**
+Let $S_n = 2 \cdot 1 + 3 \cdot 2 + 4 \cdot 2^2 + 5 \cdot 2^3 + \dots$ to $n$ terms.
+
+* $n^{th}$ term of the A.P. ($2, 3, 4, 5, \dots$) is:
+  $$
+  a_1 + (n-1)d = 2 + (n-1)(1) = 2 + n - 1 = n + 1
+  $$
+
+* $n^{th}$ term of the G.P. ($1, 2, 2^2, 2^3, \dots$) is:
+  $$
+  a_1 r^{n-1} = 1 \cdot 2^{n-1} = 2^{n-1}
+  $$
+
+So:
+
+$$
+S_n = 2 \cdot 1 + 3 \cdot 2 + 4 \cdot 2^2 + 5 \cdot 2^3 + \dots + (n+1)2^{n-1} \quad \text{--- (i)}
+$$
+
+Multiplying both sides by the common ratio $r = 2$ of the G.P.:
+
+$$
+2S_n = 2 \cdot 2 + 3 \cdot 2^2 + 4 \cdot 2^3 + \dots + n \cdot 2^{n-1} + (n+1)2^n \quad \text{--- (ii)}
+$$
+
+Subtracting (ii) from (i):
+
+$$
+S_n - 2S_n = 2 \cdot 1 + (3-2) \cdot 2 + (4-3) \cdot 2^2 + (5-4) \cdot 2^3 + \dots + (n+1-n)2^{n-1} - (n+1)2^n
+$$
+
+$$
+-S_n = 2 \cdot 1 + 1 \cdot 2 + 1 \cdot 2^2 + 1 \cdot 2^3 + \dots + 1 \cdot 2^{n-1} - (n+1)2^n
+$$
+
+$$
+-S_n = 2 + \{2 + 2^2 + 2^3 + \dots + 2^{n-1}\} - (n+1)2^n
+$$
+
+Using the geometric series sum formula for $\{2 + 2^2 + \dots + 2^{n-1}\}$ with $a = 2, r = 2$ and $(n-1)$ terms:
+
+$$
+-S_n = 2 + \dfrac{2(2^{n-1}-1)}{2-1} - (n+1) \cdot 2^n
+$$
+
+$$
+-S_n = 2 + (2^n - 2) - n \cdot 2^n - 2^n = -n \cdot 2^n
+$$
+
+$$
+S_n = n \cdot 2^n
+$$
+
+---
+
+### Example 20
+Sum the series up to $n$ terms:
+
+$$
+2 + \dfrac{4}{3} + \dfrac{6}{9} + \dfrac{8}{27} + \dots
+$$
+
+**Solution:**
+Let $S_n = 2 + \dfrac{4}{3} + \dfrac{6}{9} + \dfrac{8}{27} + \dots$ to $n$ terms.
+
+* $n^{th}$ term of the A.P. ($2, 4, 6, 8, \dots$) is $2 + (n-1)(2) = 2n$.
+* $n^{th}$ term of the G.P. ($1, \dfrac{1}{3}, \dfrac{1}{9}, \dots$) is $\left(\dfrac{1}{3}\right)^{n-1} = \dfrac{1}{3^{n-1}}$.
+
+So:
+
+$$
+S_n = 2 + \dfrac{4}{3} + \dfrac{6}{9} + \dfrac{8}{27} + \dots + \dfrac{2n}{3^{n-1}} \quad \text{--- (i)}
+$$
+
+Multiplying both sides by $r = \dfrac{1}{3}$:
+
+$$
+\dfrac{1}{3}S_n = \dfrac{2}{3} + \dfrac{4}{9} + \dfrac{6}{27} + \dots + \dfrac{2n-2}{3^{n-1}} + \dfrac{2n}{3^n} \quad \text{--- (ii)}
+$$
+
+Subtracting (ii) from (i):
+
+$$
+\left(1 - \dfrac{1}{3}\right)S_n = 2 + \dfrac{4-2}{3} + \dfrac{6-4}{9} + \dfrac{8-6}{27} + \dots + \dfrac{2n-(2n-2)}{3^{n-1}} - \dfrac{2n}{3^n}
+$$
+
+$$
+\dfrac{2}{3}S_n = 2 + \left[\dfrac{2}{3} + \dfrac{2}{9} + \dfrac{2}{27} + \dots + \dfrac{2}{3^{n-1}}\right] - \dfrac{2n}{3^n}
+$$
+
+$$
+\dfrac{2}{3}S_n = 2 + \dfrac{\dfrac{2}{3}\left\{1 - \left(\dfrac{1}{3}\right)^{n-1}\right\}}{1 - \dfrac{1}{3}} - \dfrac{2n}{3^n}
+$$
+
+$$
+= 2 + \left\{1 - \left(\dfrac{1}{3}\right)^{n-1}\right\} - \dfrac{2n}{3^n} = 3 - \left(\dfrac{1}{3}\right)^{n-1} - 2n\left(\dfrac{1}{3}\right)^n
+$$
+
+Multiplying both sides by $\dfrac{3}{2}$:
 
 $$
 S_n = \dfrac{9}{2} - \dfrac{3}{2}\left(\dfrac{1}{3}\right)^{n-1} - 3n\left(\dfrac{1}{3}\right)^n
 $$
 
-#### Example 21
+---
 
-$1 + 2x + 3x^2 + 4x^3 + \cdots$ ($x \neq 1$):
+### Example 21
+Find the sum to $n$ terms of the series:
 
 $$
-S_n = \dfrac{1 - (n+1)x^n + nx^{n+1}}{(1-x)^2}
+1 + 2x + 3x^2 + 4x^3 + \dots \quad (x \neq 1)
 $$
 
-If $|x| < 1$, then $S_\infty = \dfrac{1}{(1-x)^2}$.
+If $|x| < 1$, sum the series to infinity.
+
+**Solution:**
+Let:
+
+$$
+S_n = 1 + 2x + 3x^2 + 4x^3 + \dots + n x^{n-1} \quad \text{--- (i)}
+$$
+
+Multiplying by $x$:
+
+$$
+x S_n = x + 2x^2 + 3x^3 + \dots + (n-1)x^{n-1} + n x^n \quad \text{--- (ii)}
+$$
+
+Subtracting (ii) from (i):
+
+$$
+(1-x)S_n = 1 + x + x^2 + x^3 + \dots + x^{n-1} - n x^n
+$$
+
+$$
+= \dfrac{1(1 - x^n)}{1 - x} - n x^n = \dfrac{1 - x^n - n(1-x)x^n}{1 - x}
+$$
+
+$$
+= \dfrac{1 - x^n - n x^n + n x^{n+1}}{1 - x} = \dfrac{1 - (n+1)x^n + n x^{n+1}}{1 - x}
+$$
+
+Dividing by $(1 - x)$:
+
+$$
+S_n = \dfrac{1 - (n+1)x^n + n x^{n+1}}{(1 - x)^2}
+$$
+
+If $|x| < 1$, then $x^n \to 0$ and $n x^n \to 0$ as $n \to \infty$.  
+Therefore:
+
+$$
+S_\infty = \dfrac{1}{(1 - x)^2}
+$$
+
+---
+
+## EXERCISE 6.8 (Textbook Reference)
+
+1. Find the $8^{th}$ term of the arithmetico-geometric sequence, where the arithmetic part is $1, 4, 7, \dots$ and the geometric part is $5, 10, 20, \dots$
+2. Find the $n^{th}$ term of the arithmetico-geometric sequence, where the arithmetic part is $3, 7, 11, \dots$ and the geometric part is $2, 6, 18, \dots$
+3. Consider the arithmetico-geometric sequence defined by arithmetic part $a_{n+1} = 2n+5$ and geometric part $b_n = \dfrac{1}{9}(-3)^n$. Find the $n^{th}$ term and the sum of first three terms.
+4. Sum to $n$ terms the following series:  
+   (i) $1 \cdot 2 + 3 \cdot 4 + 5 \cdot 8 + 7 \cdot 16 + \dots$  
+   (ii) $2 \cdot 3 + 4 \cdot 3^2 + 6 \cdot 3^3 + 8 \cdot 3^4 + \dots$

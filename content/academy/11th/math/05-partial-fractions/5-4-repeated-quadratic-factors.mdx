@@ -1,40 +1,95 @@
 ---
-title: "5.4 Repeated Quadratic Factors"
-description: "Partial fractions when the denominator has repeated irreducible quadratic factors."
+title: "5.4 Case IV: Repeated Irreducible Quadratic Factors"
+description: "Resolution of rational fractions into partial fractions when the denominator contains repeated irreducible quadratic factors."
 order: 4
 ---
 
-## Case IV: Repeated Irreducible Quadratic Factors
+## Case IV: When $Q(x)$ has Repeated Irreducible Quadratic Factors
 
-If $Q(x)$ contains $(ax^2+bx+c)^n$ with $n \ge 2$, then
+If the polynomial $Q(x)$ contains repeated irreducible quadratic factors $(ax^2+bx+c)^n, n \ge 2$ and $n$ is a positive integer, then $\dfrac{P(x)}{Q(x)}$ may be written as the following identity:
 
 $$
-\dfrac{P(x)}{Q(x)}
-= \dfrac{A_1 x + B_1}{ax^2+bx+c}
-+ \dfrac{A_2 x + B_2}{(ax^2+bx+c)^2}
-+ \cdots
-+ \dfrac{A_n x + B_n}{(ax^2+bx+c)^n}
+\dfrac{P(x)}{Q(x)} = \dfrac{A_1x+B_1}{ax^2+bx+c} + \dfrac{A_2x+B_2}{(ax^2+bx+c)^2} + \dots + \dfrac{A_nx+B_n}{(ax^2+bx+c)^n}
 $$
 
-#### Example 8
+where $A_1, B_1, A_2, B_2, \dots, A_n, B_n$ are numbers to be found. The method is explained through the following example:
 
+---
+
+### Example 8
 Resolve $\dfrac{4x^2}{(x^2+1)^2(x-1)}$ into partial fractions.
 
-**Solution**
+**Solution:**
+Let:
 
 $$
-\dfrac{4x^2}{(x^2+1)^2(x-1)}
-= \dfrac{Ax+B}{x^2+1} + \dfrac{Cx+D}{(x^2+1)^2} + \dfrac{E}{x-1}
+\dfrac{4x^2}{(x^2+1)^2(x-1)} = \dfrac{Ax+B}{x^2+1} + \dfrac{Cx+D}{(x^2+1)^2} + \dfrac{E}{x-1}
 $$
 
 $$
-4x^2 = (Ax+B)(x^2+1)(x-1) + (Cx+D)(x-1) + E(x^2+1)^2
+\Rightarrow 4x^2 = (Ax+B)(x^2+1)(x-1) + (Cx+D)(x-1) + E(x^2+1)^2 \quad \text{--- (i)}
 $$
 
-$x = 1$ $\Rightarrow$ $E = 1$. Equating coefficients: $A = -1$, $B = -1$, $C = 2$, $D = 2$.
-
-Hence
+Expanding the right hand side:
 
 $$
-\dfrac{-x-1}{x^2+1} + \dfrac{2x+2}{(x^2+1)^2} + \dfrac{1}{x-1}
+(Ax+B)(x^3 - x^2 + x - 1) = Ax^4 - Ax^3 + Ax^2 - Ax + Bx^3 - Bx^2 + Bx - B
 $$
+
+$$
+(Cx+D)(x-1) = Cx^2 - Cx + Dx - D
+$$
+
+$$
+E(x^4 + 2x^2 + 1) = Ex^4 + 2Ex^2 + E
+$$
+
+Collecting like powers of $x$:
+
+$$
+\Rightarrow 4x^2 = (A+E)x^4 + (-A+B)x^3 + (A-B+C+2E)x^2 + (-A+B-C+D)x + (-B-D+E) \quad \text{--- (ii)}
+$$
+
+* For $E$, putting $x - 1 = 0 \Rightarrow x = 1$ in (i), we get:
+
+  $$
+  4(1)^2 = E(1^2+1)^2 \Rightarrow 4 = E(2)^2 \Rightarrow 4 = 4E \implies E = 1
+  $$
+
+* Equating the coefficients of $x^4, x^3, x^2, x$ in (ii), we get:
+
+  $$
+  0 = A + E \Rightarrow A = -E \implies A = -1
+  $$
+
+  $$
+  0 = -A + B \Rightarrow B = A \implies B = -1
+  $$
+
+  $$
+  4 = A - B + C + 2E \Rightarrow C = 4 - A + B - 2E = 4 - (-1) + (-1) - 2(1) = 4 + 1 - 1 - 2 \implies C = 2
+  $$
+
+  and:
+
+  $$
+  0 = -A + B - C + D \Rightarrow D = A - B + C = -1 - (-1) + 2 = -1 + 1 + 2 \implies D = 2
+  $$
+
+Hence:
+
+$$
+\dfrac{4x^2}{(x^2+1)^2(x-1)} = \dfrac{-x-1}{x^2+1} + \dfrac{2x+2}{(x^2+1)^2} + \dfrac{1}{x-1}
+$$
+
+---
+
+## EXERCISE 5.2 (Textbook Reference)
+
+Resolve into partial fractions:
+
+1. $\dfrac{2x^2+3x+3}{(x+1)(x^2+1)}$
+2. $\dfrac{2x+1}{(x-2)(x^2+3x+5)}$
+3. $\dfrac{2x+32}{(x-2)(x^2+2)^2}$
+4. $\dfrac{3x^2+3}{x^4}$
+5. $\dfrac{6x^4+40x^2}{...}$

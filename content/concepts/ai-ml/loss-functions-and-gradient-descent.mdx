@@ -1,0 +1,69 @@
+---
+title: "Loss Functions & Gradient Descent: How Networks Learn"
+slug: "loss-functions-and-gradient-descent"
+subject: "ai-ml"
+letter: "L"
+domain: "Optimization & Training"
+summary: "Understanding how loss functions quantify prediction error and how gradient descent navigates high-dimensional weight landscapes to minimize loss."
+formula: "\\mathbf{w}^{(t+1)} = \\mathbf{w}^{(t)} - \\eta \\, \\nabla_{\\mathbf{w}} \\mathcal{L}(\\mathbf{w})"
+textbookReferences:
+  - label: "Deep Learning • Training Deep Networks"
+    href: "/ai-ml/deep-learning/training-deep-networks"
+  - label: "Machine Learning • Supervised Learning"
+    href: "/ai-ml/machine-learning/supervised-learning"
+  - label: "Math for AI • Optimization"
+    href: "/ai-ml/math-for-ai/optimization"
+tags: ["gradient descent", "loss function", "optimization", "adam", "sgd", "cross-entropy", "mse"]
+relatedConcepts:
+  - "structure-of-a-neural-network"
+  - "activation-functions"
+---
+
+### 1. The Core Philosophy of Machine Learning Optimization
+
+A neural network is initialized with random weights $\mathbf{W}$ and biases $\mathbf{b}$. At first, its predictions are completely meaningless noise.
+
+Learning is the process of adjusting these parameters so that the model's outputs get progressively closer to the ground truth. To achieve this, two components are required:
+1. **A Loss Function ($\mathcal{L}$):** A mathematical scorekeeper that outputs a single real number representing *how bad* the model's current predictions are.
+2. **An Optimization Algorithm:** A mathematical rule that guides how to nudge each parameter to decrease the loss.
+
+---
+
+### 2. Standard Loss Functions
+
+#### A. Mean Squared Error (MSE) — for Regression
+Measures the average squared difference between predictions $\hat{y}_i$ and actual targets $y_i$:
+
+$$\text{MSE} = \frac{1}{N} \sum_{i=1}^{N} (y_i - \hat{y}_i)^2$$
+
+- Penalizes large outlier errors quadratically.
+- The gradient is smooth and proportional to the error magnitude: $\frac{\partial \text{MSE}}{\partial \hat{y}_i} = -\frac{2}{N}(y_i - \hat{y}_i)$.
+
+#### B. Cross-Entropy Loss — for Classification
+Measures the divergence between the true one-hot distribution $\mathbf{y}$ and the predicted probability distribution $\hat{\mathbf{y}}$:
+
+$$\mathcal{L}_{\text{CE}} = -\sum_{k=1}^{K} y_k \log(\hat{y}_k)$$
+
+In binary classification, this reduces to:
+$$\mathcal{L}_{\text{BCE}} = -[y \log(\hat{y}) + (1 - y) \log(1 - \hat{y})]$$
+
+- Heavily penalizes confident wrong predictions (as $\hat{y} \to 0$ when $y = 1$, $-\log(\hat{y}) \to \infty$).
+- Standard loss function for language models predicting next-token probabilities.
+
+---
+
+### 3. Gradient Descent: Walking Downhill
+
+Imagine being blindfolded on a foggy mountain and wanting to reach the bottom of the valley. At each step, you feel the slope of the ground beneath your feet and take a step in the direction of steepest descent.
+
+Mathematically, the gradient vector $\nabla_{\mathbf{w}} \mathcal{L}$ points in the direction of steepest increase. Therefore, stepping in the negative gradient direction decreases the loss:
+
+$$\mathbf{w}^{(t+1)} = \mathbf{w}^{(t)} - \eta \, \nabla_{\mathbf{w}} \mathcal{L}$$
+
+Where $\eta > 0$ is the **learning rate**:
+- **Too small $\eta$:** Training takes forever and can get trapped in shallow local minima.
+- **Too large $\eta$:** The parameters overshoot the minimum, oscillating wildly or diverging to infinity.
+
+#### Modern Optimizers: Beyond Plain SGD
+- **Momentum:** Accelerates gradient vectors in the right direction, dampening oscillations like a heavy ball rolling downhill.
+- **Adam (Adaptive Moment Estimation):** The standard optimizer in modern deep learning and LLMs. Dynamically tracks exponentially decaying moving averages of past gradients and squared gradients, adapting the learning rate individually for every single parameter.

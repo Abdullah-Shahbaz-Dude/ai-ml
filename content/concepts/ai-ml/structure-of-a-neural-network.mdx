@@ -1,0 +1,337 @@
+---
+title: "The Structure of a Neural Network: From Neuron to Network"
+slug: "structure-of-a-neural-network"
+subject: "ai-ml"
+letter: "S"
+domain: "Deep Learning & LLM Foundations"
+summary: "A ground-up conceptual guide to artificial neurons, weights, biases, activations, matrix layer propagation, and the architecture of modern LLMs."
+formula: "y = f\\left(\\sum_{i=1}^{n} w_i x_i + b\\right) \\quad \\text{and} \\quad \\mathbf{Z} = \\mathbf{X}\\mathbf{W} + \\mathbf{b}"
+textbookReferences:
+  - label: "Deep Learning • The Perceptron & Single Neurons"
+    href: "/ai-ml/deep-learning/neural-networks/01-from-biological-to-artificial-neurons/1-2-the-perceptron"
+  - label: "Deep Learning • Layers, Weights & Forward Pass"
+    href: "/ai-ml/deep-learning/neural-networks/02-multilayer-perceptrons/2-1-layers-weights-and-the-forward-pass"
+  - label: "Generative AI & LLMs • 1.1 What Is an LLM"
+    href: "/ai-ml/generative-ai-llms/llm-foundations/01-language-models/1-1-what-is-an-llm"
+tags: ["neural networks", "deep learning", "perceptron", "activation functions", "transformers", "llm", "matrix multiplication"]
+relatedConcepts:
+  - "time-complexity-big-o"
+---
+
+Before studying how modern Large Language Models (such as GPT-4, Claude, or LLaMA) generate human-like prose, solve code, or reason through complex problems, it is crucial to step back and develop a crystal-clear mental model of the atomic machinery beneath them.
+
+Every modern deep learning system — whether it is classifying medical scans, driving autonomous vehicles, or powering a trillion-parameter Transformer — is built from one foundational abstraction: **the artificial neuron**.
+
+We will build this understanding progressively:
+1. Understanding the single artificial neuron from first principles.
+2. Observing how inputs, weights, summation, bias, and activations combine.
+3. Connecting multiple neurons into layers via **matrix multiplication**.
+4. Understanding deep networks as **functional compositions**.
+5. Discovering where traditional neurons live inside modern **Generative Pre-trained Transformers (GPT)**.
+
+---
+
+### 1. What is an Artificial Neuron?
+
+An **artificial neuron** is a fundamental computational unit that receives numerical inputs, performs a parameterized linear combination, applies an activation function, and broadcasts an output.
+
+Think of it as a specialized mathematical function:
+
+![Anatomy of an Artificial Neuron](/images/concepts/single-artificial-neuron.svg)
+
+Every artificial neuron consists of **five structural elements**:
+1. **Inputs ($x_i$):** Numerical signals entering the neuron.
+2. **Weights ($w_i$):** Scalers that dictate the relative importance and sign of each input.
+3. **Summation ($\Sigma$):** The linear combination of all weighted inputs.
+4. **Bias ($b$):** An independent threshold offset parameter.
+5. **Activation Function ($f$):** A non-linear transformation shaping the final output.
+
+Mathematically, the entire neuron is expressed in a single elegant equation:
+
+$$
+y = f\left(\sum_{i=1}^{n} w_i x_i + b\right)
+$$
+
+---
+
+### 2. A Concrete Numerical Walkthrough
+
+To make this completely tangible, let us trace an exact calculation through a single artificial neuron.
+
+#### Step 1: The Inputs ($x$)
+Suppose our neuron receives three numerical inputs:
+
+$$
+x_1 = 2, \quad x_2 = 4, \quad x_3 = 3
+$$
+
+These are simply raw numbers. To the neuron, numbers have no intrinsic meaning — they could be pixels in an image, acoustic frequencies in an audio clip, or token embedding values inside an LLM.
+
+#### Step 2: The Weights ($w$)
+Every input channel has an assigned weight:
+
+$$
+w_1 = 0.5, \quad w_2 = 0.2, \quad w_3 = 0.8
+$$
+
+The neuron multiplies each input by its corresponding weight:
+
+$$
+x_1 w_1 = 2 \times 0.5 = 1.0
+$$
+
+$$
+x_2 w_2 = 4 \times 0.2 = 0.8
+$$
+
+$$
+x_3 w_3 = 3 \times 0.8 = 2.4
+$$
+
+> [!NOTE]
+> **Why Multiply?**  
+> Multiplication acts as an importance dial (attenuation or amplification). A large positive weight amplifies an input's contribution; a weight near zero silences it; a negative weight acts as an inhibitory signal, penalizing the neuron's activation. Crucially, **weights are not programmed by humans** — they are learned automatically through backpropagation and gradient descent during training.
+
+#### Step 3: Summation ($\Sigma$)
+Next, the neuron aggregates all weighted inputs into a single combined sum:
+
+$$
+\text{Weighted Sum} = x_1 w_1 + x_2 w_2 + x_3 w_3 = 1.0 + 0.8 + 2.4 = 4.2
+$$
+
+#### Step 4: Adding the Bias ($b$)
+Now, we introduce an additional parameter: the **bias**. Let:
+
+$$
+b = 0.5
+$$
+
+The neuron adds the bias to the weighted sum to produce the pre-activation value $z$:
+
+$$
+z = \sum_{i=1}^3 w_i x_i + b = 4.2 + 0.5 = 4.7
+$$
+
+> [!IMPORTANT]
+> **Why Do We Need Bias?**  
+> Without a bias term ($b = 0$), if all inputs are zero ($x_1 = x_2 = x_3 = 0$), the weighted sum is permanently trapped at $0$ regardless of what the weights are. The bias gives the neuron an independent parameter to shift its activation boundary up or down, allowing it to activate even with zero or low inputs, or stay silent despite moderate inputs. Geometrically, in the equation of a line $y = mx + c$, bias is the $y$-intercept $c$.
+
+#### Step 5: The Activation Function ($f(z)$)
+Finally, the pre-activation $z = 4.7$ passes through an activation function, such as the **Rectified Linear Unit (ReLU)**:
+
+$$
+\operatorname{ReLU}(z) = \max(0, z)
+$$
+
+$$
+f(4.7) = \max(0, 4.7) = 4.7
+$$
+
+The final output broadcast by the neuron is **$4.7$**.
+
+> [!TIP]
+> **Deep Dive: The Engine of Non-Linearity**  
+> Why can't we simply output $z = 4.7$ directly? Without non-linear activation functions, a network of 1,000 layers collapses mathematically into a single linear regression equation (The Linear Collapse Theorem). For an in-depth mathematical breakdown of ReLU, Sigmoid, Tanh, Softmax, and GELU, see our comprehensive guide on [Activation Functions in Neural Networks](/concepts/ai-ml/activation-functions).
+
+---
+
+### 3. Perceptron vs. Modern Artificial Neuron: What's the Difference?
+
+While people often use the terms interchangeably in casual conversation, a **perceptron** is a specific, early type of artificial neuron, whereas an **artificial neuron** (or node) is the broader, modern concept used in neural networks today.
+
+> [!NOTE]
+> **The Golden Rule:** Every perceptron is an artificial neuron, but not every artificial neuron is a perceptron.
+
+#### Key Differences
+
+| Feature | Perceptron | Modern Artificial Neuron (Node) |
+| :--- | :--- | :--- |
+| **Activation Function** | Strictly uses a **step function** (outputs a hard 0 or 1). | Uses smooth, non-linear functions like **ReLU, Sigmoid, or Tanh**. |
+| **Output Values** | **Binary only** (0 or 1, yes or no). | **Continuous numbers** (e.g., $0.87$, $4.2$, or $-0.15$). |
+| **Learning Capability** | Cannot be trained with backpropagation because a step function has no useful gradient (slope is $0$ everywhere except undefined at $0$). | Can be trained with backpropagation and gradient descent because its activation functions are smooth and differentiable. |
+| **Where It Is Used** | Standalone binary classifiers and historical 1950s models. | Inside hidden and output layers of modern Artificial Neural Networks (ANNs), Transformers, and LLMs. |
+
+#### Why the Confusion Happens
+
+* **Same Core Math:** Both take inputs, multiply them by weights, add a bias, and pass the sum through an activation function: $y = f(\mathbf{w}^T\mathbf{x} + b)$.
+* **Multi-Layer Perceptron (MLP) Naming:** Modern neural networks are still frequently called "Multi-Layer Perceptrons," even though the units inside them have evolved past the original step-function perceptron into modern artificial neurons equipped with smooth non-linearities.
+
+---
+
+### 4. Interactive Laboratory: Experiment with Neuron Parameters
+
+Use the live laboratory below to interactively adjust $w_1, w_2, w_3$, the bias $b$, and switch activation functions to observe how the signal transforms in real time:
+
+:::sim{type="neuron-lab"}
+:::
+
+---
+
+### 5. What is a Neural Network?
+
+A single neuron can only make linear decisions. But when we connect dozens, thousands, or billions of neurons together, we create an **Artificial Neural Network (ANN)**.
+
+#### Perceptron vs. Artificial Neural Network (ANN)
+
+A **perceptron** is a single artificial neuron designed for simple binary classification, whereas an **Artificial Neural Network (ANN)** is a broader network made up of multiple interconnected neurons organized into layers to solve complex problems. 
+
+> [!TIP]
+> **Mental Model:** Think of the perceptron as a single building block and an ANN as the entire structure built from those blocks.
+
+#### Core Differences
+
+| Feature | Perceptron | Artificial Neural Network (ANN) |
+| :--- | :--- | :--- |
+| **Architecture** | Consists of a single layer with one computational node (neuron). | Consists of multiple layers (input, one or more hidden layers, and output) with many interconnected neurons. |
+| **Problem Complexity** | Can only solve **linearly separable** problems (where data can be split by a single straight line or plane). | Can solve complex, **non-linear** problems (like image recognition, speech processing, and XOR logic). |
+| **Activation Functions** | Typically uses a simple **step function** (threshold) that outputs only binary values ($0$ or $1$). | Uses non-linear activation functions like **ReLU, Sigmoid, or Tanh** to learn intricate patterns. |
+| **Training Method** | Uses the basic **Perceptron Learning Rule** to adjust weights directly based on prediction errors. | Uses **gradient descent combined with backpropagation** to update weights across all hidden layers. |
+| **Output Type** | Limited to **binary classification** (two possible outcomes). | Supports binary classification, multi-class classification, and continuous value prediction (regression). |
+
+#### How They Relate
+
+* **Foundation:** The single-layer perceptron was the earliest mathematical model of a biological neuron and laid the groundwork for modern neural networks.
+* **Scaling Up:** When you stack multiple perceptrons together into hidden layers and swap the rigid step function for smooth, non-linear activation functions, you get a **Multi-Layer Perceptron (MLP)** — which is the standard form of a basic ANN.
+
+In a feedforward network, neurons are organized into distinct **layers**:
+
+![Neural Networks & Deep Learning Architecture](/images/concepts/deep-neural-network-architecture.svg)
+
+1. **Input Layer:** Receives the external raw feature vector (e.g., token IDs, pixel values). It performs no arithmetic; it merely holds the numbers.
+2. **Hidden Layers:** Intermediate layers where neurons perform parameterized transformations. "Hidden" simply means their outputs are internal to the network and not directly observed as the final target.
+3. **Output Layer:** The final layer that formats the result into the desired objective — such as a continuous value (regression), a binary decision (classification), or a probability distribution over a vocabulary (next-token prediction in LLMs).
+
+---
+
+### 6. How Layers Connect Mathematically: Matrix Multiplication
+
+Computing billions of neurons one by one in loops would be prohibitively slow. Instead, modern computing harnesses **linear algebra** to evaluate an entire layer of neurons simultaneously using **matrix multiplication**.
+
+Suppose an input vector with $3$ features enters a layer with $2$ neurons:
+
+$$
+\mathbf{X} = \begin{bmatrix} 2 & 4 & 3 \end{bmatrix} \quad (1 \times 3 \text{ vector})
+$$
+
+The weight matrix $\mathbf{W}$ contains the weights for all connections: each column represents the weights for one specific neuron:
+
+$$
+\mathbf{W} = \begin{bmatrix} 
+0.5 & 0.2 \\ 
+0.2 & 0.4 \\ 
+0.8 & 0.1 
+\end{bmatrix} \quad (3 \times 2 \text{ matrix})
+$$
+
+The forward calculation for the entire layer is:
+
+$$
+\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}
+$$
+
+Let the bias vector be $\mathbf{b} = \begin{bmatrix} 0 & 0 \end{bmatrix}$ for clarity:
+
+$$
+\mathbf{Z} = \begin{bmatrix} 2 & 4 & 3 \end{bmatrix} \begin{bmatrix} 0.5 & 0.2 \\ 0.2 & 0.4 \\ 0.8 & 0.1 \end{bmatrix}
+$$
+
+Calculating the two neuron outputs in parallel:
+* **Neuron 1 (Column 1):** $(2 \times 0.5) + (4 \times 0.2) + (3 \times 0.8) = 1.0 + 0.8 + 2.4 = \mathbf{4.2}$
+* **Neuron 2 (Column 2):** $(2 \times 0.2) + (4 \times 0.4) + (3 \times 0.1) = 0.4 + 1.6 + 0.3 = \mathbf{2.3}$
+
+$$
+\mathbf{Z} = \begin{bmatrix} 4.2 & 2.3 \end{bmatrix}
+$$
+
+In a single matrix operation, the network evaluated both neurons at the exact same moment. This mathematical elegance is why Graphics Processing Units (**GPUs**) — which contain thousands of tensor cores optimized for matrix multiplications — power the entire deep learning revolution.
+
+---
+
+### 7. Shallow vs. Deep: Composition of Functions
+
+* **Shallow Network:** A network with only one hidden layer.
+* **Deep Neural Network (DNN):** A network with multiple (often dozens or hundreds) of stacked hidden layers.
+
+The term **Deep Learning** literally refers to stacking multiple layers of non-linear transformations. 
+
+Mathematically, a neural network is nothing more than a **composition of functions**:
+
+$$
+\mathbf{h}_1 = f_1(\mathbf{X}\mathbf{W}_1 + \mathbf{b}_1)
+$$
+
+$$
+\mathbf{h}_2 = f_2(\mathbf{h}_1\mathbf{W}_2 + \mathbf{b}_2)
+$$
+
+$$
+\mathbf{y} = f_3(\mathbf{h}_2\mathbf{W}_3 + \mathbf{b}_3) = f_3\Big(f_2\big(f_1(\mathbf{X})\big)\Big)
+$$
+
+Each layer transforms the geometric representation of the data:
+* Early layers detect primitive features (edges in images, simple grammatical patterns in text).
+* Middle layers compose these into structured concepts (textures, semantic phrases).
+* Final layers synthesize high-level reasoning (object identity, next token probability).
+
+---
+
+### 8. How Does This Connect to LLMs and GPT?
+
+Now we reach the bridge to modern Large Language Models.
+
+When someone says *"GPT is a neural network,"* what does that actually mean? Is it just a massive collection of the neurons we just studied?
+
+A Transformer (the architecture behind GPT) is indeed a deep neural network, but with a highly specialized modular architecture:
+
+| Component | Structural Role | Relationship to Basic Neurons |
+| :--- | :--- | :--- |
+| **Token Embeddings** | Converts discrete words/tokens into continuous numerical vectors. | A lookup matrix acting as the initial input layer $\mathbf{X}$. |
+| **Multi-Head Attention** | Dynamically allows tokens to communicate across positions in a sentence. | Unlike fixed-weight neurons, attention weights are computed dynamically based on token relevance (Queries $\times$ Keys). |
+| **Feed-Forward Network (FFN / MLP)** | Processes and transforms the information extracted by attention at each token position. | **This is literally the exact dense neural network we just studied!** Two dense matrix multiplications with a non-linear activation (typically GELU or SwiGLU) in between. |
+| **Layer Normalization** | Stabilizes activations across layers to prevent gradients from exploding or vanishing. | Standardizes pre-activation values to zero mean and unit variance. |
+| **Output Projection Head (Unembedding)** | Projects final vector representations back to the vocabulary size (e.g. 50,000 words). | A large final linear layer followed by Softmax: $\operatorname{Softmax}(\mathbf{h} \mathbf{W}_{\text{vocab}})$. |
+
+![Transformer Block and Feed-Forward Neural Network](/images/concepts/transformer-ffn-neurons.svg)
+
+> [!TIP]
+> **The Key Takeaway for LLMs:**  
+> In GPT-3 (175 billion parameters), approximately **two-thirds of all parameters** reside inside the **Feed-Forward Networks (FFNs)** — which are pure dense layers composed of the matrix multiplications, weights, and biases we explored above. Attention determines *where to look*; the dense neurons store and recall the *factual knowledge and patterns*.
+
+---
+
+### 9. Test Your Conceptual Mastery
+
+:::details{title="Question 1: What happens if you remove the activation function f(z) from every layer in a deep network?" defaultOpen=false}
+**Answer:**
+If all activation functions are removed, every layer becomes a purely linear transformation: $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$. Because the composition of linear functions is always linear:
+$$\mathbf{W}_2(\mathbf{W}_1 \mathbf{X} + \mathbf{b}_1) + \mathbf{b}_2 = (\mathbf{W}_2 \mathbf{W}_1)\mathbf{X} + (\mathbf{W}_2 \mathbf{b}_1 + \mathbf{b}_2) = \mathbf{W}_{\text{effective}}\mathbf{X} + \mathbf{b}_{\text{effective}}$$
+A 100-layer deep network without non-linear activations collapses mathematically into a **single linear layer**, completely incapable of learning non-linear patterns, decision boundaries, or language modeling.
+:::
+
+:::details{title="Question 2: Why can't a single neuron with b = 0 model a threshold when all inputs are 0?" defaultOpen=false}
+**Answer:**
+When inputs $x_1 = x_2 = \dots = x_n = 0$, the weighted sum $\sum w_i x_i = 0$ regardless of what numerical values the weights hold. If bias $b = 0$, the pre-activation $z$ is unconditionally forced to be $0$. A bias term is mathematically required to shift the hyper-plane away from the origin, allowing the neuron to output non-zero values even when input features are inactive.
+:::
+
+:::details{title="Question 3: How does matrix multiplication compute multiple neurons simultaneously?" defaultOpen=false}
+**Answer:**
+In the matrix formulation $\mathbf{Z} = \mathbf{X}\mathbf{W} + \mathbf{b}$:
+* The input $\mathbf{X}$ has dimensions $B \times N_{\text{in}}$ (where $B$ is batch size and $N_{\text{in}}$ is input dimension).
+* The weight matrix $\mathbf{W}$ has dimensions $N_{\text{in}} \times N_{\text{out}}$. Each column $j$ of $\mathbf{W}$ contains the incoming weights for neuron $j$.
+* Taking the dot product of the input row with column $j$ computes the weighted sum for neuron $j$. Thus, all $N_{\text{out}}$ neurons are computed across the entire batch in one hardware-accelerated matrix multiplication.
+:::
+
+:::details{title="Question 4: Where do dense neurons appear inside a modern Transformer like GPT?" defaultOpen=false}
+**Answer:**
+Inside every single Transformer block, there is a dedicated **Feed-Forward Network (FFN)** sublayer directly following the Attention sublayer. The FFN consists of a linear projection that expands the token dimension (usually by $4\times$, e.g., $4096 \to 16384$), passes it through a non-linear activation (GELU or SwiGLU), and projects it back ($16384 \to 4096$). This MLP block accounts for roughly $66\%$ of the parameters in a decoder-only LLM.
+:::
+
+---
+
+### 10. Recommended Next Explorations
+
+To continue your journey from fundamental neurons to modern AI architectures:
+
+1. **[Deep Learning: Neural Networks Track](/ai-ml/deep-learning/neural-networks)** — Study perceptron learning rules, backpropagation gradients, and universal approximation.
+2. **[Generative AI: LLM Foundations](/ai-ml/generative-ai-llms/llm-foundations)** — Trace how dense layers combine with Multi-Head Attention to build language models.
+3. **[Build an LLM from Scratch](/ai-ml/generative-ai-llms/build-an-llm)** — Implement the Transformer architecture, multi-head attention, and feed-forward layers line-by-line in PyTorch.

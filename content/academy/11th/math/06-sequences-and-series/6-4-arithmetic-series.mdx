@@ -1,35 +1,278 @@
 ---
 title: "6.4 Arithmetic Series"
-description: "Sum of an arithmetic series and worked examples."
+description: "Series definition, derivation of sum of an arithmetic series, and Examples 7, 8, 9, 10, 11."
 order: 4
 ---
 
 ## 6.4 Series
 
-The sum of the terms of a sequence is a **series**. The $n$th partial sum is $S_n = a_1 + \cdots + a_n$.
+The sum of the terms of a sequence is called the **series** of the corresponding sequence.
 
-For an arithmetic series:
+For example, $1 + 2 + 3 + \dots + n$ is a finite series of the first $n$ natural numbers.
+
+The sum of the first $n$ terms of a series is denoted by $S_n$. We write:
 
 $$
-S_n = \dfrac{n}{2}(a_1 + a_n) = \dfrac{n}{2}\bigl[2a_1 + (n-1)d\bigr]
+S_n = a_1 + a_2 + \dots + a_n
 $$
 
-#### Example 7
+Here:
 
-Sum of first $100$ positive integers: $S_{100} = 5050$.
+$$
+S_1 = a_1
+$$
 
-#### Example 8
+$$
+S_2 = a_1 + a_2
+$$
 
-Series $2 + \dfrac{7}{2} + 5 + \dfrac{13}{2} + \cdots$: $d = \dfrac{3}{2}$, $a_{19} = 29$, $S_{19} = \dfrac{589}{2}$.
+$$
+S_3 = a_1 + a_2 + a_3
+$$
 
-#### Example 9
+$$
+S_n = a_1 + a_2 + a_3 + \dots + a_n \quad \text{is known as the } n^{th} \text{ partial sum.}
+$$
 
-$a_5 = 19$ and $S_4 = a_9 + 1$ $\Rightarrow$ $a_1 = 3$, $d = 4$; series $3 + 7 + 11 + \cdots$.
+The sum of the terms of an arithmetic sequence is called an **arithmetic series**.
 
-#### Example 10
+---
 
-How many terms of $-9 - 6 - 3 + 0 + \cdots$ sum to $66$? With $a_1 = -9$, $d = 3$: $n = 11$.
+### Derivation of the Formula for the Sum of an Arithmetic Series
 
-#### Example 11
+Consider an arithmetic series with $n$ terms:
 
-$a_1 = 9$, $a_n = 105$, $S_n = 741$ $\Rightarrow$ $n = 13$, $d = 8$; first three terms $9, 17, 25$.
+$$
+S_n = a_1 + (a_1+d) + (a_1+2d) + \dots + (a_n-2d) + (a_n-d) + a_n \quad \text{--- (i)}
+$$
+
+Writing the terms in reverse order:
+
+$$
+S_n = a_n + (a_n-d) + (a_n-2d) + \dots + (a_1+2d) + (a_1+d) + a_1 \quad \text{--- (ii)}
+$$
+
+Adding (i) and (ii) vertically term-by-term:
+
+$$
+2S_n = (a_1+a_n) + (a_1+a_n) + (a_1+a_n) + \dots + (a_1+a_n) \quad [n \text{ times}]
+$$
+
+$$
+2S_n = n(a_1 + a_n)
+$$
+
+$$
+S_n = \dfrac{n}{2}(a_1 + a_n)
+$$
+
+Since $a_n = a_1 + (n-1)d$:
+
+$$
+S_n = \dfrac{n}{2}[a_1 + a_1 + (n-1)d]
+$$
+
+$$
+S_n = \dfrac{n}{2}[2a_1 + (n-1)d]
+$$
+
+> **Key Concept:**  
+> The sum $S_n$ of the first $n$ terms of an arithmetic series is given by:
+> $$
+> S_n = \dfrac{n}{2}[2a_1 + (n-1)d] \quad \text{or} \quad S_n = \dfrac{n}{2}(a_1 + a_n)
+> $$
+
+---
+
+### Example 7
+Find the sum of the first 100 positive integers.
+
+**Solution:**
+The series is $1 + 2 + 3 + \dots + 100$.  
+Here $a_1 = 1$, $a_n = 100$, $n = 100$, and $d = 1$.
+
+**Method-1:**
+
+$$
+S_n = \dfrac{n}{2}(a_1 + a_n)
+$$
+
+$$
+S_{100} = \dfrac{100}{2}(1 + 100) = 50(101) = 5050
+$$
+
+**Method-2:**
+
+$$
+S_n = \dfrac{n}{2}[2a_1 + (n-1)d]
+$$
+
+$$
+S_{100} = \dfrac{100}{2}[2(1) + (100-1)(1)] = 50[2 + 99] = 50(101) = 5050
+$$
+
+---
+
+### Example 8
+Find the $19^{th}$ term and the partial sum of 19 terms of the arithmetic series:
+
+$$
+2 + \dfrac{7}{2} + 5 + \dfrac{13}{2} + \dots
+$$
+
+**Solution:**
+Here, $a_1 = 2$, $a_2 = \dfrac{7}{2}$, and $d = a_2 - a_1 = \dfrac{7}{2} - 2 = \dfrac{3}{2}$.
+
+Using $a_n = a_1 + (n-1)d$ with $n = 19$:
+
+$$
+a_{19} = 2 + (19-1)\left(\dfrac{3}{2}\right) = 2 + 18\left(\dfrac{3}{2}\right) = 2 + 27 = 29
+$$
+
+Using $S_n = \dfrac{n}{2}(a_1 + a_n)$:
+
+$$
+S_{19} = \dfrac{19}{2}(a_1 + a_{19}) = \dfrac{19}{2}(2 + 29) = \dfrac{19}{2}(31) = \dfrac{589}{2}
+$$
+
+---
+
+### Example 9
+Find the arithmetic series if its fifth term is $19$ and $S_4 = a_9 + 1$.
+
+**Solution:**
+Given that $a_5 = 19$, that is:
+
+$$
+a_1 + 4d = 19 \quad \text{--- (i)}
+$$
+
+Using the other given condition:
+
+$$
+S_4 = \dfrac{4}{2}[2a_1 + (4-1)d] = a_9 + 1
+$$
+
+$$
+2(2a_1 + 3d) = (a_1 + 8d) + 1
+$$
+
+$$
+4a_1 + 6d = a_1 + 8d + 1
+$$
+
+$$
+3a_1 - 1 = 2d
+$$
+
+Substituting $2d = 3a_1 - 1$ in (i):
+
+$$
+a_1 + 2(2d) = 19 \Rightarrow a_1 + 2(3a_1 - 1) = 19
+$$
+
+$$
+a_1 + 6a_1 - 2 = 19 \Rightarrow 7a_1 = 21 \implies a_1 = 3
+$$
+
+From (i):
+
+$$
+4d = 19 - a_1 = 19 - 3 = 16 \implies d = 4
+$$
+
+Thus, the series is:
+
+$$
+3 + 7 + 11 + \dots
+$$
+
+---
+
+### Example 10
+How many terms of the series $-9 - 6 - 3 + 0 + \dots$ amount to $66$?
+
+**Solution:**
+Here, $a_1 = -9$ and $d = -6 - (-9) = 3$.  
+Let $S_n = 66$.
+
+Using $S_n = \dfrac{n}{2}[2a_1 + (n-1)d]$, we have:
+
+$$
+66 = \dfrac{n}{2}[2(-9) + (n-1)(3)]
+$$
+
+$$
+132 = n[-18 + 3n - 3] = n[3n - 21]
+$$
+
+$$
+132 = 3n(n-7) \Rightarrow 44 = n(n-7)
+$$
+
+$$
+n^2 - 7n - 44 = 0
+$$
+
+Solving the quadratic equation:
+
+$$
+n = \dfrac{7 \pm \sqrt{(-7)^2 - 4(1)(-44)}}{2} = \dfrac{7 \pm \sqrt{49 + 176}}{2} = \dfrac{7 \pm \sqrt{225}}{2} = \dfrac{7 \pm 15}{2}
+$$
+
+$$
+\Rightarrow n = \dfrac{22}{2} = 11 \quad \text{or} \quad n = \dfrac{-8}{2} = -4
+$$
+
+Since the number of terms $n$ cannot be negative, $n = 11$.  
+That is, the sum of eleven terms is $66$.
+
+---
+
+### Example 11
+Find the first three terms of an arithmetic series in which $a_1 = 9$, $a_n = 105$ and $S_n = 741$.
+
+**Solution:**
+
+* **Step - I: Find $n$.**  
+  Since we know $a_1, a_n$ and $S_n$, we use $S_n = \dfrac{n}{2}(a_1 + a_n)$:
+
+  $$
+  741 = \dfrac{n}{2}(9 + 105) \Rightarrow 741 = 57n \implies n = 13
+  $$
+
+* **Step - II: Find $d$.**  
+  Using $a_n = a_1 + (n-1)d$:
+
+  $$
+  105 = 9 + (13-1)d \Rightarrow 96 = 12d \implies d = 8
+  $$
+
+* **Step - III: Determine $a_2$ and $a_3$.**  
+  $$
+  a_2 = a_1 + d = 9 + 8 = 17
+  $$
+
+  $$
+  a_3 = a_2 + d = 17 + 8 = 25
+  $$
+
+The first three terms are $9, 17$ and $25$.
+
+---
+
+## EXERCISE 6.4 (Textbook Reference)
+
+1. Sum the series:  
+   (i) $3 + 6 + 9 + \dots + a_{20}$  
+   (ii) $\dfrac{4}{\sqrt{5}} + \sqrt{5} + \dfrac{6}{\sqrt{5}} + \dots + a_n$
+
+2. Find $S_n$ for each arithmetic series:  
+   (i) $a_1 = 4, n = 25, a_{25} = 100$  
+   (ii) $a_1 = 40, n = 20, d = -3$  
+   (iii) $a_n = 52, n = 21, d = -4$
+
+3. Find $a_1$ for the arithmetic series: $d = 8, n = 19, S_n = 1786$.
+4. How many terms of the series $96 + 93 + 90 + \dots$ amount to $1071$?
+5. If the three sides of a right-angled triangle having perimeter $36\text{ cm}$ are in A.P., find them.
+6. Sum the series: $3 + 5 - 7 + 9 + 11 - 13 + 15 + 17 - 19 + \dots$ to $3n$ terms.

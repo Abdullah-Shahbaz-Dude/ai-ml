@@ -1,29 +1,102 @@
 ---
 title: "6.7 Geometric Series"
-description: "Sum of a geometric series and worked examples."
+description: "Geometric series definition, motivation via email tree problem, derivation of sum formula, and Example 18."
 order: 7
 ---
 
 ## 6.7 Geometric Series
 
-The sum of terms of a geometric sequence is a **geometric series**.
+Suppose you e-mail an Islamic quote to three friends on Monday. Each of those friends sends it to three of their friends on Tuesday. Each person who receives the quote on Tuesday sends it to three more people on Wednesday and so on.
+
+Notice that every day, the number of people who read your Islamic quote is three times the number that read it the day before. By Sunday, the number of people, including yourself, who have read the quote is:
 
 $$
-S_n = a_1 + a_1 r + \cdots + a_1 r^{n-1}
+1 + 3 + 9 + 27 + 81 + 243 + 729 + 2187 = 3280
 $$
 
-Multiply by $r$ and subtract:
+The numbers $1, 3, 9, 27, 81, 243, 729$ and $2187$ form a geometric sequence in which $a_1 = 1$ and $r = 3$. The indicated sum of the numbers in the sequence:
+
+$$
+1 + 3 + 9 + 27 + 81 + 243 + 729 + 2187
+$$
+
+is called a **geometric series**.
+
+---
+
+### Derivation of the Formula for the Sum of a Geometric Series
+
+Consider the sum of the first $n$ terms of a geometric series:
+
+$$
+S_n = a_1 + a_1 r + a_1 r^2 + \dots + a_1 r^{n-2} + a_1 r^{n-1} \quad \text{--- (i)}
+$$
+
+Multiplying both sides by $r$:
+
+$$
+r S_n = a_1 r + a_1 r^2 + a_1 r^3 + \dots + a_1 r^{n-1} + a_1 r^n \quad \text{--- (ii)}
+$$
+
+Subtracting (ii) from (i):
+
+$$
+S_n - r S_n = a_1 - a_1 r^n
+$$
+
+$$
+S_n(1 - r) = a_1(1 - r^n)
+$$
 
 $$
 S_n = \dfrac{a_1(1 - r^n)}{1 - r}, \quad r \neq 1
 $$
 
-If $r = 1$, then $S_n = na_1$.
+> **Note:** If $r = 1$, the series is $a_1 + a_1 + a_1 + \dots$ to $n$ terms, so:
+> $$
+> S_n = n a_1
+> $$
 
-#### Example 18
+---
 
-If $a_n = (-3)\bigl(\dfrac{2}{5}\bigr)^n$, rewrite as $a_n = \bigl(-\dfrac{6}{5}\bigr)\bigl(\dfrac{2}{5}\bigr)^{n-1}$. Then $a_1 = -\dfrac{6}{5}$, $r = \dfrac{2}{5}$, and
+### Example 18
+Find the sum of $n$ terms of the geometric series if $a_n = (-3)\left(\dfrac{2}{5}\right)^n$.
+
+**Solution:**
+We can write $(-3)\left(\dfrac{2}{5}\right)^n$ as:
 
 $$
-S_n = (-2)\left[1 - \left(\dfrac{2}{5}\right)^n\right]
+-3\left(\dfrac{2}{5}\right)\left(\dfrac{2}{5}\right)^{n-1} = \left(-\dfrac{6}{5}\right)\left(\dfrac{2}{5}\right)^{n-1}
 $$
+
+that is:
+
+$$
+a_n = \left(-\dfrac{6}{5}\right)\left(\dfrac{2}{5}\right)^{n-1}
+$$
+
+Comparing $\left(-\dfrac{6}{5}\right)\left(\dfrac{2}{5}\right)^{n-1}$ with $a_1 r^{n-1}$, we have:
+
+$$
+a_1 = -\dfrac{6}{5} \quad \text{and} \quad r = \dfrac{2}{5}
+$$
+
+Thus:
+
+$$
+S_n = \dfrac{a_1(1 - r^n)}{1 - r} = \dfrac{-\dfrac{6}{5}\left[1 - \left(\dfrac{2}{5}\right)^n\right]}{1 - \dfrac{2}{5}}
+$$
+
+$$
+= \left(-\dfrac{6}{5}\right)\left(\dfrac{5}{3}\right)\left[1 - \left(\dfrac{2}{5}\right)^n\right] = (-2)\left[1 - \left(\dfrac{2}{5}\right)^n\right]
+$$
+
+---
+
+## EXERCISE 6.7 (Textbook Reference)
+
+1. Find the sum of first 15 terms of the G.P.: $1, \dfrac{1}{3}, \dfrac{1}{9}, \dots$
+2. The $3^{rd}$ term of a G.P. is $16$ and the $6^{th}$ term is $-128$. Find the first term and the sum of the first seven terms.
+3. Sum to $n$ terms the series:  
+   (i) $0.2 + 0.22 + 0.222 + \dots$  
+   (ii) $3 + 33 + 333 + \dots$

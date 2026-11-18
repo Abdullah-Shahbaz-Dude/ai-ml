@@ -1,133 +1,328 @@
 ---
-title: "5.1 Partial Fractions Intro"
-description: "Rational fractions, proper vs improper, and Case I: non-repeated linear factors."
+title: "5.1 Introduction to Partial Fractions & Case I"
+description: "Unit 5 introduction, conditional equations vs identities, rational fractions (proper vs improper), and Case I: non-repeated linear factors."
 order: 1
 ---
 
-## Introduction
+# Unit 5: Partial Fractions
 
-We have learnt how to add rational fractions into a single fraction. For example:
+## INTRODUCTION
 
-$$
-\dfrac{1}{x-1} + \dfrac{2}{x+2} = \dfrac{3x}{(x-1)(x+2)}
-$$
+We have learnt in the previous classes how to add two or more rational fractions into a single rational fraction. For example,
 
-$$
-\dfrac{2}{x+1} + \dfrac{1}{(x+1)^2} + \dfrac{3}{x-2} = \dfrac{5x^2 + 5x - 3}{(x+1)^2(x-2)}
-$$
+(i) $\dfrac{1}{x-1} + \dfrac{2}{x+2} = \dfrac{3x}{(x-1)(x+2)}$
 
-In this unit we reverse that process: express a single rational fraction as a sum of simpler fractions called **partial fractions**. This is called **partial fraction resolution**, a valuable tool in calculus.
+and
 
-An open sentence using `$=$` is an **equation**.
+(ii) $\dfrac{2}{x+1} + \dfrac{1}{(x+1)^2} + \dfrac{3}{x-2} = \dfrac{5x^2+5x-3}{(x+1)^2(x-2)}$
 
-- **Conditional equation:** true only for particular values (e.g. $2x = 3$ when $x = \dfrac{3}{2}$).
-- **Identity:** true for all values of the variable (e.g. $(x+3)(x+4) = x^2 + 7x + 12$).
+In this unit we shall learn how to reverse the order in (i) and (ii) that is to express a single rational fraction as a sum of two or more single rational fractions which are called **Partial Fractions**.
 
-The symbol $\equiv$ may be used for both equation and identity.
+Expressing a rational fraction as a sum of partial fractions is called **Partial Fraction Resolution**. It is an extremely valuable tool in the study of calculus to decompose a complex rational fraction into a sum of simpler fractions.
+
+An open sentence formed by using the sign of equality '$=$' is called an **equation**. The equations can be divided into the following two kinds:
+
+**Conditional equation:** It is an equation in which two algebraic expressions are equal for particular values of the variable e.g.,
+
+(a) $2x = 3$ is a conditional equation and it is true only if $x = \dfrac{3}{2}$.
+
+(b) $x^2 + x - 6 = 0$ is a conditional equation and it is true for $x = 2, -3$ only.
+
+> **Note:** For simplicity, a conditional equation is called an equation.
+
+**Identity:** It is an equation which holds good for all values of the variable e.g.,
+
+(a) $(a+b)x = ax+bx$ is an identity and its two sides are equal for all values of $x$.
+
+(b) $(x+3)(x+4) = x^2+7x+12$ is also an identity which is true for all values of $x$.
+
+For convenience, the symbol "$\equiv$" shall be used both for equation and identity.
+
+---
 
 ## 5.1 Rational Fraction
 
-An expression $\dfrac{P(x)}{Q(x)}$, where $P(x)$ and $Q(x)$ are polynomials with real coefficients and $Q(x) \neq 0$, is a **rational fraction**.
+An expression of the form $\dfrac{P(x)}{Q(x)}$, where $P(x)$ and $Q(x)$ are polynomials in $x$ with real coefficients and $Q(x) \neq 0$, is called a **rational fraction**. A rational fraction is of two types.
 
 ### 5.1.1 Proper Rational Fraction
 
-$\dfrac{P(x)}{Q(x)}$ is **proper** if $\deg P < \deg Q$. Examples: $\dfrac{3}{x+1}$, $\dfrac{2x-5}{x^2+4}$, $\dfrac{9x^2}{x^3-1}$.
+A rational fraction $\dfrac{P(x)}{Q(x)}$ is called a **Proper Rational Fraction** if the degree of the polynomial $P(x)$ in the numerator is less than the degree of the polynomial $Q(x)$ in the denominator.
+
+For example, $\dfrac{3}{x+1}$, $\dfrac{2x-5}{x^2+4}$ and $\dfrac{9x^2}{x^3-1}$ are proper rational fractions or proper fractions.
 
 ### 5.1.2 Improper Rational Fraction
 
-$\dfrac{P(x)}{Q(x)}$ is **improper** if $\deg P \ge \deg Q$. Examples: $\dfrac{x}{2x-3}$, $\dfrac{x^2-3}{3x+1}$.
+A rational fraction $\dfrac{P(x)}{Q(x)}$ is called an **Improper Rational Fraction** if the degree of the polynomial $P(x)$ in the numerator is equal to or greater than the degree of the polynomial $Q(x)$ in the denominator.
 
-Any improper fraction can be reduced by division to a polynomial plus a proper fraction. For example:
+For example, $\dfrac{x}{2x-3}$, $\dfrac{(x-2)(x+1)}{(x-1)(x+4)}$, $\dfrac{x^2-3}{3x+1}$ and $\dfrac{x^3-x^2+x+1}{x^2+5}$ are improper rational fractions or improper fractions.
 
-$$
-\dfrac{3x^2 + 1}{x-2} = 3x + 6 + \dfrac{13}{x-2}
-$$
+Any improper rational fraction can be reduced by division to a mixed form, consisting of the sum of a polynomial and a proper rational fraction.
 
-When a rational fraction is separated into partial fractions, the result is an **identity**.
+For example, $\dfrac{3x^2+1}{x-2}$ is an improper rational fraction.
 
-### 5.1.3 Resolution into Partial Fractions
-
-If two polynomials are equal for all $x$, they have the same degree and equal coefficients of like powers.
-
-**Main steps:**
-
-1. Ensure $\deg P < \deg Q$ (divide first if not).
-2. Factorize $Q(x)$ into irreducible factors.
-3. Write the partial-fraction form and clear the denominator.
-4. Equate coefficients of like powers of $x$.
-5. Solve for the unknown coefficients.
-
-### Case I: Non-Repeated Linear Factors
-
-If $Q(x) = (x-a_1)(x-a_2)\cdots(x-a_n)$ with distinct $a_i$, then
+By long division we obtain:
 
 $$
-\dfrac{P(x)}{Q(x)} = \dfrac{A_1}{x-a_1} + \dfrac{A_2}{x-a_2} + \cdots + \dfrac{A_n}{x-a_n}
+\dfrac{3x^2+1}{x-2} = 3x + 6 + \dfrac{13}{x-2}
 $$
 
-#### Example 1
+that is, an improper rational fraction $\dfrac{3x^2+1}{x-2}$ has been reduced to the sum of a polynomial $3x + 6$ and a proper rational fraction $\dfrac{13}{x-2}$.
 
+When a rational fraction is separated into partial fractions, the result is an identity; i.e., it is true for all values of the variable in the domain of the identity.
+
+---
+
+## 5.1.3 Resolution of a Rational Fraction $\dfrac{P(x)}{Q(x)}$ into Partial Fractions
+
+The evaluation of the coefficients of the partial fractions is based on the following theorem:
+
+> **Theorem:** "If two polynomials are equal for all values of the variable, then the polynomials have same degree and the coefficients of like powers of the variable in both the polynomials must be equal".
+
+For example, if:
+
+$$
+px^3 + qx^2 - ax + b = 2x^3 - 3x^2 - 4x + 5, \quad \forall x
+$$
+
+then $p = 2$, $q = -3$, $a = 4$ and $b = 5$.
+
+### Main Points for Resolving $\dfrac{P(x)}{Q(x)}$ into Partial Fractions:
+
+(i) The degree of $P(x)$ must be less than that of $Q(x)$. If not, divide and work with the remainder theorem.
+
+(ii) Factorize the denominator $Q(x)$ into its irreducible factors, write the rational fraction into partial fractions.
+
+(iii) Multiply the identity with the denominator of left hand side.
+
+(iv) Equate the coefficients of like terms (powers of $x$).
+
+(v) Solve the resulting equations for the coefficients.
+
+We now discuss the following cases of partial fractions resolution.
+
+---
+
+## Case I: Resolution of $\dfrac{P(x)}{Q(x)}$ into Partial Fractions when $Q(x)$ has only Non-Repeated Linear Factors
+
+The polynomial $Q(x)$ may be written as:
+
+$$
+Q(x) = (x - a_1)(x - a_2) \dots (x - a_n), \quad \text{where } a_1 \neq a_2 \neq \dots \neq a_n
+$$
+
+$$
+\therefore \dfrac{P(x)}{Q(x)} = \dfrac{A_1}{x-a_1} + \dfrac{A_2}{x-a_2} + \dots + \dfrac{A_n}{x-a_n} \quad \text{is an identity.}
+$$
+
+Where $A_1, A_2, \dots, A_n$ are numbers to be found.
+
+The method is explained by the following examples:
+
+### Example 1
 Resolve $\dfrac{7x+25}{(x+3)(x+4)}$ into partial fractions.
 
-**Solution**
+**Solution:**
+Suppose:
 
 $$
 \dfrac{7x+25}{(x+3)(x+4)} = \dfrac{A}{x+3} + \dfrac{B}{x+4}
-\implies 7x + 25 = A(x+4) + B(x+3)
 $$
 
-Equating coefficients: $A + B = 7$, $4A + 3B = 25$ $\Rightarrow$ $A = 4$, $B = 3$.
+Multiplying both sides by $(x+3)(x+4)$, we get:
 
-**Alternative (cover-up):** put $x = -3$ $\Rightarrow$ $A = 4$; put $x = -4$ $\Rightarrow$ $B = 3$.
+$$
+7x + 25 = A(x+4) + B(x+3)
+$$
 
-Hence $\dfrac{4}{x+3} + \dfrac{3}{x+4}$.
+$$
+\Rightarrow 7x + 25 = Ax + 4A + Bx + 3B
+$$
 
-#### Example 2
+$$
+\Rightarrow 7x + 25 = (A+B)x + 4A + 3B
+$$
 
+this is an identity in $x$.
+
+So, equating the coefficients of like powers of $x$ we have:
+
+$$
+7 = A + B \quad \text{and} \quad 25 = 4A + 3B
+$$
+
+Solving these equations, we get $A = 4$ and $B = 3$.
+
+Hence the partial fractions are:
+
+$$
+\dfrac{4}{x+3} + \dfrac{3}{x+4}
+$$
+
+**Alternative method:**
+Suppose:
+
+$$
+\dfrac{7x+25}{(x+3)(x+4)} = \dfrac{A}{x+3} + \dfrac{B}{x+4}
+$$
+
+$$
+\Rightarrow 7x + 25 = A(x+4) + B(x+3)
+$$
+
+As two sides of the identity are equal for all values of $x$, let us put $x = -3$ and $x = -4$ in it.
+
+* For $A$, putting $x + 3 = 0$ i.e., $x = -3$, we get:
+
+  $$
+  -21 + 25 = A(-3 + 4) \Rightarrow A = 4
+  $$
+
+* For $B$, putting $x + 4 = 0$ i.e., $x = -4$, we get:
+
+  $$
+  -28 + 25 = B(-4 + 3) \Rightarrow B = 3
+  $$
+
+Hence the partial fractions are:
+
+$$
+\dfrac{4}{x+3} + \dfrac{3}{x+4}
+$$
+
+---
+
+### Example 2
 Resolve $\dfrac{x^2-10x+13}{(x-1)(x^2-5x+6)}$ into partial fractions.
 
-**Solution**
+**Solution:**
+The polynomial $x^2 - 5x + 6$ in the denominator can be factorized and its factors are $x - 3$ and $x - 2$.
 
-$x^2 - 5x + 6 = (x-2)(x-3)$, so
+$$
+\therefore \dfrac{x^2-10x+13}{(x-1)(x^2-5x+6)} = \dfrac{x^2-10x+13}{(x-1)(x-2)(x-3)}
+$$
+
+Suppose:
 
 $$
 \dfrac{x^2-10x+13}{(x-1)(x-2)(x-3)} = \dfrac{A}{x-1} + \dfrac{B}{x-2} + \dfrac{C}{x-3}
 $$
 
 $$
-x^2 - 10x + 13 = A(x-2)(x-3) + B(x-1)(x-3) + C(x-1)(x-2)
+\Rightarrow x^2 - 10x + 13 = A(x-2)(x-3) + B(x-1)(x-3) + C(x-1)(x-2)
 $$
 
-$x = 1$ $\Rightarrow$ $A = 2$; $x = 2$ $\Rightarrow$ $B = 3$; $x = 3$ $\Rightarrow$ $C = -4$.
+which is an identity in $x$.
 
-Hence $\dfrac{2}{x-1} + \dfrac{3}{x-2} - \dfrac{4}{x-3}$.
+* For $A$, putting $x - 1 = 0$ i.e., $x = 1$, we get:
 
-#### Example 3
+  $$
+  (1)^2 - 10(1) + 13 = A(1-2)(1-3) + B(1-1)(1-3) + C(1-1)(1-2)
+  $$
 
+  $$
+  \Rightarrow 1 - 10 + 13 = A(-1)(-2) + B(0)(-2) + C(0)(-1)
+  $$
+
+  $$
+  4 = 2A \implies A = 2
+  $$
+
+* For $B$, putting $x - 2 = 0$ i.e., $x = 2$, we get:
+
+  $$
+  (2)^2 - 10(2) + 13 = A(0)(2-3) + B(2-1)(2-3) + C(2-1)(0)
+  $$
+
+  $$
+  \Rightarrow 4 - 20 + 13 = B(1)(-1)
+  $$
+
+  $$
+  \Rightarrow -3 = -B \implies B = 3
+  $$
+
+* For $C$, putting $x - 3 = 0$ i.e., $x = 3$, we get:
+
+  $$
+  (3)^2 - 10(3) + 13 = A(3-2)(0) + B(3-1)(0) + C(3-1)(3-2)
+  $$
+
+  $$
+  \Rightarrow 9 - 30 + 13 = C(2)(1)
+  $$
+
+  $$
+  \Rightarrow -8 = 2C \implies C = -4
+  $$
+
+Hence:
+
+$$
+\dfrac{x^2-10x+13}{(x-1)(x^2-5x+6)} = \dfrac{2}{x-1} + \dfrac{3}{x-2} - \dfrac{4}{x-3}
+$$
+
+---
+
+### Example 3
 Resolve $\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)}$ into partial fractions.
 
-**Solution**
-
-The fraction is improper. Denominator $= 2x^3 + x^2 - 3x$. Division gives quotient $1$ and remainder $2x - 3$:
+**Solution:**
+$\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)}$ is an improper fraction so, first transform it into mixed form.
 
 $$
-\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)} = 1 + \dfrac{2x-3}{x(2x+3)(x-1)}
+\text{Denominator} = x(2x+3)(x-1) = 2x^3+x^2-3x
 $$
 
-Resolve the proper part:
+$\therefore$ Dividing $2x^3+x^2-x-3$ by $2x^3+x^2-3x$, we have:
+
+$$
+\text{Quotient} = 1 \quad \text{and} \quad \text{Remainder} = 2x - 3
+$$
+
+$$
+\therefore \dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)} = 1 + \dfrac{2x-3}{x(2x+3)(x-1)}
+$$
+
+Now resolve $\dfrac{2x-3}{x(2x+3)(x-1)}$ into partial fractions:
+
+Suppose:
 
 $$
 \dfrac{2x-3}{x(2x+3)(x-1)} = \dfrac{A}{x} + \dfrac{B}{2x+3} + \dfrac{C}{x-1}
 $$
 
 $$
-2x - 3 = A(2x+3)(x-1) + Bx(x-1) + Cx(2x+3)
+\Rightarrow 2x - 3 = A(2x+3)(x-1) + Bx(x-1) + Cx(2x+3) \quad \text{--- (i)}
 $$
 
-$x = 0$ $\Rightarrow$ $A = 1$; $x = 1$ $\Rightarrow$ $C = -\dfrac{1}{5}$; $x = -\dfrac{3}{2}$ $\Rightarrow$ $B = -\dfrac{8}{5}$.
+* For $A$, putting $x = 0$ in (i):
 
-Hence
+  $$
+  2(0) - 3 = A(3)(-1) + 0 + 0 \Rightarrow -3 = -3A \implies A = 1
+  $$
+
+* For $B$, putting $2x + 3 = 0 \Rightarrow x = -\dfrac{3}{2}$ in (i):
+
+  $$
+  2\left(-\dfrac{3}{2}\right) - 3 = B\left(-\dfrac{3}{2}\right)\left(-\dfrac{3}{2}-1\right)
+  $$
+
+  $$
+  -6 = B\left(-\dfrac{3}{2}\right)\left(-\dfrac{5}{2}\right) = B\left(\dfrac{15}{4}\right)
+  $$
+
+  $$
+  \Rightarrow B = -6 \times \dfrac{4}{15} = -\dfrac{8}{5}
+  $$
+
+* For $C$, putting $x - 1 = 0 \Rightarrow x = 1$ in (i):
+
+  $$
+  2(1) - 3 = C(1)(2(1)+3) \Rightarrow -1 = 5C \implies C = -\dfrac{1}{5}
+  $$
+
+Hence:
 
 $$
-1 + \dfrac{1}{x} - \dfrac{8}{5(2x+3)} - \dfrac{1}{5(x-1)}
+\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)} = 1 + \dfrac{1}{x} - \dfrac{8}{5(2x+3)} - \dfrac{1}{5(x-1)}
 $$

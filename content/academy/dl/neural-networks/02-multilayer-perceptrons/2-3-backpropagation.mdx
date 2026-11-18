@@ -47,6 +47,8 @@ The full training step:
 
 Repeat for many mini-batches (each full pass over the training data is an **epoch**).
 
+![The Forward and Backward Pass Through a Neural Network](/images/concepts/forward-backward-pass.svg)
+
 > 🎬 **Animation idea:** a three-layer network. A green wave flows left-to-right computing values (forward pass); the loss lights up red; then a red wave flows right-to-left, with each weight's arrow showing a small "+" or "−" nudge as its gradient arrives.
 
 ### 2.3.3 Backprop Step by Step
@@ -91,6 +93,29 @@ Why does the forward pass have to keep every layer's activations in memory?
 **Solution**
 
 The backward pass needs them: each weight's gradient uses the **input that flowed into it** (like h in ∂L/∂w₂ = ∂L/∂ŷ × h), and each activation's slope depends on its input value. Storing them is why training uses much more memory than inference.
+
+### 2.3.4 The Chain Rule Tree
+
+When a network has multiple layers, writing down all the chain rule products can feel overwhelming. The **chain rule tree** is a visual tool (popularized by Professor Leonard) that lets you read off any gradient without rethinking the calculus each time.
+
+**The rule:** Start with the loss $L$ at the root. Look at its formula and draw a branch to every variable inside it. If that variable has its own formula, it branches again. If it's a raw parameter (weight or bias), the branch stops.
+
+Consider the following network with 2 inputs, 2 hidden neurons, and 1 output:
+
+![Neural Network Architecture for Chain Rule](/images/concepts/chain-rule-neural-network.svg)
+
+Its chain rule tree looks like this — every edge is labelled with the **local partial derivative**:
+
+![The Complete Chain Rule Tree](/images/concepts/chain-rule-tree-backprop.svg)
+
+**To find any gradient,** trace from $L$ to the target parameter and multiply every label you cross:
+
+- **∂L/∂w₅** (output weight, 2 branches): $(a_2 - y) \cdot a_1$
+- **∂L/∂w₁** (hidden weight, 4 branches): $(a_2 - y) \cdot w_5 \cdot a_1(1 - a_1) \cdot x_0$
+
+Notice: deeper weights have **longer chains** of multiplied terms — this is why vanishing gradients become a problem in very deep networks (see topic 1.1 in Training Deep Networks).
+
+> For a fully worked derivation of all 9 gradients in this network, including the "when do you add paths?" question, see the concept page: [Backpropagation: The Chain Rule Tree](/concepts/ai-ml/backpropagation).
 
 **Initialization matters**
 

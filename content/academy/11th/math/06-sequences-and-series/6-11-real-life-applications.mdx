@@ -1,32 +1,244 @@
 ---
-title: "6.11 Real Life Applications"
-description: "Sequences and series in traffic, interest, design grids, and leasing."
+title: "6.11 Real Life Problems Involving Sequences and Series"
+description: "Real-world applications: vehicle arrival, simple and compound interest, grid columns, motor vehicle leasing, and Examples 27, 28, 29, 30, 31."
 order: 11
 ---
 
-## 6.11 Real Life Problems involving Sequences and Series
+## 6.11 Real Life Problems Involving Sequences and Series
 
-#### Example 27 — Vehicle arrivals
+---
 
-Cars arrive $4$ every $5$ minutes: A.P. $4, 8, 12, \ldots$ with $d = 4$. After $1$ hour ($n = 12$): $a_{12} = 48$ cars.
+### Example 27: Vehicle Arrival Sequence (Arithmetic Sequence)
+Vehicles arrive at a toll booth at a rate of 4 cars every 5 minutes. Represent the number of cars arriving over time as a sequence and predict the total number of cars after an hour.
 
-#### Example 28 — Simple interest
+**Solution:**
+The sequence of car arrivals is:
 
-Rs. $50000$ at $8\%$ simple interest for $11$ years: interest A.P. $4000, 8000, \ldots$ so $a_{11} =$ Rs. $44000$.
+$$
+4, \; 8, \; 12, \; 16, \; \dots
+$$
 
-#### Example 29 — Compound interest
+This is an A.P., with:
 
-Rs. $200000$ at $5\%$ compounded annually for $10$ years: amount $P(1.05)^{10} \approx$ Rs. $325778.92$.
+$$
+a_1 = 4, \quad d = 4, \quad n = \dfrac{60}{5} = 12, \quad a_{12} = ?
+$$
 
-#### Example 30 — Grid columns
+Using the formula for an arithmetic sequence:
 
-$12$ columns, first width $50$px, each $+10$px: $S_{12} = 1260$px.
+$$
+a_n = a_1 + (n-1)d
+$$
 
-#### Example 31 — Motor vehicle leasing
+$$
+a_{12} = 4 + (12-1)(4) = 4 + 11(4) = 4 + 44 = 48
+$$
 
-$a_1 = 15000$, $d = 500$, $n = 24$:
+Thus, after one hour there will be **48 cars**.
 
-1. $a_{24} =$ Rs. $26500$
-2. $S_{24} =$ Rs. $498000$
-3. Budget Rs. $400000$ is insufficient for $24$ months.
-4. Maximum $n$ with $S_n \le 400000$ is $n = 20$.
+---
+
+### Simple Interest on Loan (Arithmetic Sequence with Particular Term)
+
+### Example 28
+To buy furniture for a new apartment Tayyab borrowed Rs. 50,000 at 8% simple interest for 11 years. How much interest will he pay?
+
+**Solution:**
+Since 8% is the yearly interest rate, we have:
+
+$$
+\text{Interest after one year} = 50,000 \times \dfrac{8}{100} \times 1 = \text{Rs. } 4000
+$$
+
+$$
+\text{Interest after two years} = 50,000 \times \dfrac{8}{100} \times 2 = \text{Rs. } 8000
+$$
+
+Therefore, we have the A.P.:
+
+$$
+4000, \; 8000, \; 12000, \; \dots
+$$
+
+Here, $a_1 = 4000, \; a_2 = 8000, \; d = a_2 - a_1 = 4000, \; n = 11$.
+
+Using the formula:
+
+$$
+a_n = a_1 + (n-1)d
+$$
+
+$$
+a_{11} = 4000 + (11-1)(4000) = 4000 + 10(4000) = 4000 + 40000 = \text{Rs. } 44000
+$$
+
+Thus, Tayyab will pay a total interest of **Rs. 44,000** on borrowed amount of Rs. 50,000 after 11 years.
+
+---
+
+### Compound Interest on Loan (Geometric Sequence with Particular Term)
+
+### Example 29
+Amna invests Rs. 200,000 at 5% interest compounded annually. What total amount will she get after 10 years?
+
+**Solution:**
+Let the principal amount be $P$. Then:
+
+* The interest for the first year $= P \times \dfrac{5}{100} = P(0.05)$
+* The total amount after first year $= P + P(0.05) = P(1 + 0.05)$
+* The interest for the second year $= P(1 + 0.05) \times 0.05$
+* The total amount after second year $= P(1 + 0.05) + P(1 + 0.05) \times 0.05 = P(1 + 0.05)(1 + 0.05) = P(1 + 0.05)^2$
+* Similarly, the total amount after third year $= P(1 + 0.05)^3$
+
+Thus, we have the sequence of amounts:
+
+$$
+P(1.05), \; P(1.05)^2, \; P(1.05)^3, \; \dots
+$$
+
+which is clearly a G.P., with:
+
+$$
+a_1 = P(1.05), \quad r = 1.05, \quad n = 10, \quad a_{10} = ?
+$$
+
+Using the geometric sequence formula:
+
+$$
+a_n = a_1 r^{n-1}
+$$
+
+$$
+a_{10} = a_1 r^{10-1} = P(1.05) \times (1.05)^9 = P(1.05)^{10}
+$$
+
+Substituting $P = 200000$:
+
+$$
+a_{10} = (200000)(1.05)^{10} = (200000)(1.6288946) = 325,778.92
+$$
+
+Thus, the total amount Amna will get after 10 years will be **Rs. 325,778.92**.
+
+---
+
+### Grid Column Distribution (Arithmetic Series Sum of Terms)
+
+### Example 30
+A web designer is using a 12-column grid system where each column increases in width by 10px from the previous one. The first column width is 50px wide. Find the total width occupied by all 12 columns.
+
+**Solution:**
+This follows an arithmetic series with:
+
+$$
+a_1 = 50, \quad d = 10, \quad n = 12
+$$
+
+Using the formula for the sum of an arithmetic series:
+
+$$
+S_n = \dfrac{n}{2}[2a_1 + (n-1)d]
+$$
+
+$$
+S_{12} = \dfrac{12}{2}[2(50) + (12-1)(10)] = 6[100 + 11(10)] = 6[100 + 110] = 6[210] = 1260\text{px}
+$$
+
+Thus, the total width of all 12 columns is **1260px**.
+
+---
+
+### Motor Vehicle Leasing Using Arithmetic Sequence
+
+### Example 31
+A company leases a motor vehicle with the following terms:
+* The first monthly payment is Rs. 15,000.
+* Each subsequent payment increases by Rs. 500 due to inflation adjustments.
+* The lease term is 24 months.
+
+Find:
+(i) What is the payment in the $24^{th}$ month?  
+(ii) What is the total amount paid over 24 months?  
+(iii) If the company can only afford to pay a total of Rs. 400,000, can they complete the 24-months lease?  
+(iv) Find the maximum months $n$ such that total payment $S_n \le 400,000$.
+
+**Solution:**
+Given:
+
+$$
+\text{First term } a_1 = 15000, \quad \text{Common difference } d = 500, \quad \text{Number of terms } n = 24
+$$
+
+**(i) Payment in $24^{th}$ month:**
+
+Using $a_n = a_1 + (n-1)d$:
+
+$$
+a_{24} = 15000 + (24-1)(500) = 15000 + 23(500) = 15000 + 11500 = \text{Rs. } 26500
+$$
+
+**(ii) Total payment over 24 months:**
+
+Using $S_n = \dfrac{n}{2}(a_1 + a_n)$:
+
+$$
+S_{24} = \dfrac{24}{2}(15000 + 26500) = 12(41500) = \text{Rs. } 498000
+$$
+
+**(iii) Can the company afford the lease?**
+
+No, total payments (Rs. 498,000) exceed the budget of Rs. 400,000 by Rs. 98,000.
+
+**(iv) Maximum months $n$ such that $S_n \le 400,000$:**
+
+Using $S_n = \dfrac{n}{2}[2a_1 + (n-1)d] \le 400,000$:
+
+$$
+\dfrac{n}{2}[2(15000) + (n-1)(500)] \le 400,000
+$$
+
+$$
+n[15000 + 250(n-1)] \le 400,000
+$$
+
+$$
+n[15000 + 250n - 250] \le 400,000
+$$
+
+$$
+n(250n + 14750) \le 400,000
+$$
+
+$$
+250n^2 + 14750n - 400000 \le 0
+$$
+
+Dividing throughout by 250:
+
+$$
+n^2 + 59n - 1600 \le 0
+$$
+
+The associated equation is:
+
+$$
+n^2 + 59n - 1600 = 0
+$$
+
+Using the quadratic formula:
+
+$$
+n = \dfrac{-59 \pm \sqrt{(59)^2 - 4(1)(-1600)}}{2(1)} = \dfrac{-59 \pm \sqrt{3481 + 6400}}{2} = \dfrac{-59 \pm \sqrt{9881}}{2}
+$$
+
+$$
+n = \dfrac{-59 \pm 99.4}{2}
+$$
+
+$$
+n = \dfrac{-59 - 99.4}{2} = -79.2 \quad \text{or} \quad n = \dfrac{-59 + 99.4}{2} = 20.2
+$$
+
+Clearly $n = 20$ satisfies the inequality $n \le 20.2$.
+
+So, **$n = 20$** is the maximum number of months such that total payment $S_n \le 400,000$.

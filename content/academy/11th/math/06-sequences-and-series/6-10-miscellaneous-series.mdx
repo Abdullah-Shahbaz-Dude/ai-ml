@@ -1,48 +1,210 @@
 ---
 title: "6.10 Miscellaneous Series"
-description: "Sigma notation and formulae for sums of powers."
+description: "Sigma notation, telescoping evaluation, sum formulae for k, k^2, k^3, and Examples 25, 26."
 order: 10
 ---
 
 ## 6.10 Miscellaneous Series
 
-Sigma notation: $\displaystyle\sum_{i=m}^{n} a_i = a_m + a_{m+1} + \cdots + a_n$.
+The Greek letter $\Sigma$ (sigma) is used to denote sums of different types.
+
+For example, the notation $\sum_{i=m}^n a_i$ is used to express the sum $a_m + a_{m+1} + a_{m+2} + \dots + a_n$, and the sum expression $1 + 3 + 5 + \dots$ to $n$ terms is written as:
 
 $$
-\sum_{k=1}^{n} k,\quad \sum_{k=1}^{n} k^2,\quad \sum_{k=1}^{n} k^3
+\sum_{k=1}^n (2k-1)
 $$
 
-Telescoping identity: $\displaystyle\sum_{k=1}^{n}\bigl[k^m - (k-1)^m\bigr] = n^m$.
+where $2k-1$ is the $k^{th}$ term of the sum and $k$ is called the **index of summation**. $1$ and $n$ are called the **lower limit** and **upper limit** of summation respectively.
 
-**Properties:**
-
-$$
-\sum (a_k + b_k) = \sum a_k + \sum b_k, \qquad
-\sum \alpha a_k = \alpha \sum a_k
-$$
-
-**Standard formulae:**
+The sum of the first $n$ natural numbers, the sum of squares of the first $n$ natural numbers, and the sum of the cubes of the first $n$ natural numbers are expressed in sigma notation as:
 
 $$
-\sum_{k=1}^{n} k = \dfrac{n(n+1)}{2},
-\quad
-\sum_{k=1}^{n} k^2 = \dfrac{n(n+1)(2n+1)}{6},
-\quad
-\sum_{k=1}^{n} k^3 = \left[\dfrac{n(n+1)}{2}\right]^2
+1 + 2 + 3 + \dots + n = \sum_{k=1}^n k
 $$
 
-#### Example 25
-
-Sum of $1^3 + 3^3 + 5^3 + \cdots$ to $n$ terms: $T_k = (2k-1)^3$, and
-
 $$
-S_n = n^2(2n^2 - 1)
+1^2 + 2^2 + 3^2 + \dots + n^2 = \sum_{k=1}^n k^2
 $$
 
-#### Example 26
+$$
+1^3 + 2^3 + 3^3 + \dots + n^3 = \sum_{k=1}^n k^3
+$$
 
-If $T_n = n^3 + \dfrac{3}{2}n^2 + \dfrac{1}{2}n + 1$, then
+We evaluate $\sum_{k=1}^n [k^m - (k-1)^m]$ for any positive integer $m$:
 
 $$
-S_n = \dfrac{n}{4}(n^3 + 4n^2 + 5n + 6)
+\sum_{k=1}^n [k^m - (k-1)^m] = (1^m - 0^m) + (2^m - 1^m) + (3^m - 2^m) + \dots + [(n-1)^m - (n-2)^m] + [n^m - (n-1)^m] = n^m
+$$
+
+* If $m = 1$: $\sum_{k=1}^n [k^1 - (k-1)^1] = n^1 \implies \sum_{k=1}^n 1 = n$
+* If $m = 2$: $\sum_{k=1}^n [k^2 - (k-1)^2] = n^2$
+
+---
+
+### Properties of Summation
+
+(i) $\sum_{k=1}^n (a_k + b_k) = \sum_{k=1}^n a_k + \sum_{k=1}^n b_k$
+
+(ii) $\sum_{k=1}^n \alpha a_k = \alpha \sum_{k=1}^n a_k$
+
+---
+
+### Formulae for the Sums
+
+#### (i) Derivation of $\sum_{k=1}^n k$:
+We know that $(k-1)^2 = k^2 - 2k + 1$. This identity can be rewritten as:
+
+$$
+k^2 - (k-1)^2 = 2k - 1 \quad \text{--- (A)}
+$$
+
+Taking summation on both sides of (A) from $k = 1$ to $n$:
+
+$$
+\sum_{k=1}^n [k^2 - (k-1)^2] = \sum_{k=1}^n (2k - 1)
+$$
+
+$$
+n^2 = 2\sum_{k=1}^n k - \sum_{k=1}^n 1 \quad (\because \sum_{k=1}^n 1 = n)
+$$
+
+$$
+n^2 = 2\sum_{k=1}^n k - n
+$$
+
+$$
+2\sum_{k=1}^n k = n^2 + n = n(n+1)
+$$
+
+$$
+\sum_{k=1}^n k = \dfrac{n(n+1)}{2}
+$$
+
+#### (ii) Derivation of $\sum_{k=1}^n k^2$:
+Similarly, using $k^3 - (k-1)^3 = 3k^2 - 3k + 1$:
+
+$$
+\sum_{k=1}^n k^2 = \dfrac{n(n+1)(2n+1)}{6}
+$$
+
+#### (iii) Derivation of $\sum_{k=1}^n k^3$:
+Using $k^4 - (k-1)^4 = 4k^3 - 6k^2 + 4k - 1$:
+
+$$
+\sum_{k=1}^n k^3 = \left[\dfrac{n(n+1)}{2}\right]^2
+$$
+
+---
+
+### Example 25
+Find the sum of the series $1^3 + 3^3 + 5^3 + \dots$ to $n$ terms.
+
+**Solution:**
+
+$$
+T_k = (2k-1)^3 \quad (\because 1 + 2(k-1) = 2k-1)
+$$
+
+$$
+T_k = 8k^3 - 12k^2 + 6k - 1
+$$
+
+Let $S_n$ denote the sum of $n$ terms of the given series, then:
+
+$$
+S_n = \sum_{k=1}^n T_k = \sum_{k=1}^n (8k^3 - 12k^2 + 6k - 1)
+$$
+
+$$
+= 8\sum_{k=1}^n k^3 - 12\sum_{k=1}^n k^2 + 6\sum_{k=1}^n k - \sum_{k=1}^n 1
+$$
+
+$$
+= 8\left[\dfrac{n(n+1)}{2}\right]^2 - 12\left[\dfrac{n(n+1)(2n+1)}{6}\right] + 6\left[\dfrac{n(n+1)}{2}\right] - n
+$$
+
+$$
+= 2n^2(n+1)^2 - 2n(n+1)(2n+1) + 3n(n+1) - n
+$$
+
+$$
+= 2n^2(n^2+2n+1) - 2n(2n^2+3n+1) + n(3n+3) - n
+$$
+
+$$
+= 2n[n(n^2+2n+1) - (2n^2+3n+1)] + n(3n+3-1)
+$$
+
+$$
+= 2n(n^3+2n^2+n - 2n^2 - 3n - 1) + n(3n+2)
+$$
+
+$$
+= 2n(n^3 - 2n - 1) + n(3n+2)
+$$
+
+$$
+= n[2(n^3 - 2n - 1) + 3n + 2]
+$$
+
+$$
+= n[2n^3 - 4n - 2 + 3n + 2]
+$$
+
+$$
+= n[2n^3 - n] = n \cdot n(2n^2 - 1)
+$$
+
+$$
+= n^2(2n^2 - 1)
+$$
+
+---
+
+### Example 26
+Find the sum of $n$ terms of series whose $n^{th}$ term is $n^3 + \dfrac{3}{2}n^2 + \dfrac{1}{2}n + 1$.
+
+**Solution:**
+Given that:
+
+$$
+T_n = n^3 + \dfrac{3}{2}n^2 + \dfrac{1}{2}n + 1
+$$
+
+Thus:
+
+$$
+T_k = k^3 + \dfrac{3}{2}k^2 + \dfrac{1}{2}k + 1
+$$
+
+and:
+
+$$
+S_n = \sum_{k=1}^n \left(k^3 + \dfrac{3}{2}k^2 + \dfrac{1}{2}k + 1\right)
+$$
+
+$$
+= \sum_{k=1}^n k^3 + \dfrac{3}{2}\sum_{k=1}^n k^2 + \dfrac{1}{2}\sum_{k=1}^n k + \sum_{k=1}^n 1
+$$
+
+$$
+= \dfrac{n^2(n+1)^2}{4} + \dfrac{3}{2} \times \dfrac{n(n+1)(2n+1)}{6} + \dfrac{1}{2} \times \left[\dfrac{n(n+1)}{2}\right] + n
+$$
+
+$$
+= \dfrac{n^2(n+1)^2}{4} + \dfrac{n(n+1)(2n+1)}{4} + \dfrac{n(n+1)}{4} + \dfrac{4n}{4}
+$$
+
+Taking $\dfrac{n}{4}$ common:
+
+$$
+= \dfrac{n}{4}[n(n^2+2n+1) + (2n^2+3n+1) + (n+1) + 4]
+$$
+
+$$
+= \dfrac{n}{4}(n^3 + 2n^2 + n + 2n^2 + 3n + 1 + n + 1 + 4)
+$$
+
+$$
+= \dfrac{n}{4}(n^3 + 4n^2 + 5n + 6)
 $$

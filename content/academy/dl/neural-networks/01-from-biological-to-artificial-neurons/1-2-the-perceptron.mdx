@@ -34,9 +34,19 @@ In plain words: **add up the weighted evidence; if it reaches the bar, say "yes"
 
 That's exactly a **linear classifier**, like logistic regression without probabilities (ML track, Supervised Learning). Its decision boundary is a **straight line** (or flat plane): $\mathbf{w}^\top\mathbf{x} + b = 0$.
 
-A **perceptron** is a layer of one or more TLUs, each connected to **all** the inputs — a **fully connected** (or **dense**) layer. With several TLUs it can make several yes/no decisions at once (e.g. multilabel classification).
+![Anatomy of an Artificial Neuron](/images/concepts/single-artificial-neuron.svg)
 
-> 🎬 **Animation idea:** a 2-D scatter of two classes with a straight boundary line drawn from the TLU's weights. Sliders for w₁, w₂ and b rotate and shift the line, and points switch colour as they cross it.
+:::sim{type="neuron-lab"}
+:::
+
+#### Interactive Experimentation
+Use the sliders above to experiment with weights and biases. Notice how:
+- Positive weights amplify an input's influence, while negative weights inhibit it.
+- The bias shifts the firing threshold without altering the slopes.
+- When $x_1 = 2, x_2 = 4, x_3 = 3$ with weights $w_1 = 0.5, w_2 = 0.2, w_3 = 0.8$ and bias $b = 0.5$:
+  $$z = (2 \times 0.5) + (4 \times 0.2) + (3 \times 0.8) + 0.5 = 1.0 + 0.8 + 2.4 + 0.5 = 4.7$$
+
+> 📖 **Concept Library Link:** For an in-depth first-principles exploration of single neurons to deep networks, universal approximation, and matrix propagation, see [The Structure of a Neural Network: From Neuron to Network](/concepts/ai-ml/structure-of-a-neural-network).
 
 #### Example 1: Compute a TLU output
 
@@ -47,7 +57,46 @@ A TLU has weights w = [0.6, −0.4] and bias b = −0.1. What does it output for
 x = [1, 1]: z = 0.6 − 0.4 − 0.1 = **0.1** ≥ 0 → output **1**.
 x = [0, 1]: z = 0 − 0.4 − 0.1 = **−0.5** < 0 → output **0**.
 
-### 1.2.2 Perceptron Learning Rule
+### 1.2.2 Perceptron vs. Modern Artificial Neuron vs. ANN
+
+Students often ask: *"Is a perceptron the same thing as a neuron, and is it the same thing as a neural network?"* 
+
+While people often use the terms interchangeably in casual conversation, there are precise distinctions:
+
+#### 1. Perceptron vs. Modern Artificial Neuron (Node)
+
+> 💡 **The Golden Rule:** Every perceptron is an artificial neuron, but not every artificial neuron is a perceptron.
+
+| Feature | Perceptron (Rosenblatt, 1957) | Modern Artificial Neuron (Node) |
+|---|---|---|
+| **Activation Function** | Strictly uses a **step function** (outputs a hard 0 or 1). | Uses smooth, non-linear functions like **ReLU, Sigmoid, or Tanh**. |
+| **Output Values** | **Binary only** (0 or 1, yes or no). | **Continuous numbers** (e.g. 0.87, 4.2, or -0.15). |
+| **Learning Capability** | Cannot be trained with backpropagation because a step function has no useful gradient (slope = 0 almost everywhere). | Can be trained with backpropagation and gradient descent because its activation functions are smooth and differentiable. |
+| **Where It Is Used** | Standalone binary classifiers and historical 1950s models. | Inside hidden and output layers of modern Artificial Neural Networks (ANNs). |
+
+**Why the Confusion Happens:**
+- **Same Core Math:** Both take inputs, multiply them by weights, add a bias, and pass the sum through an activation function ($y = f(\mathbf{w}^\top\mathbf{x} + b)$).
+- **Multi-Layer Perceptron (MLP) Naming:** Modern neural networks are still frequently called "Multi-Layer Perceptrons," even though the units inside them have evolved past the original step-function perceptron into modern artificial neurons.
+
+#### 2. Perceptron vs. Artificial Neural Network (ANN)
+
+A **perceptron** is a single artificial neuron designed for simple binary classification, whereas an **Artificial Neural Network (ANN)** is a broader network made up of multiple interconnected neurons organized into layers to solve complex problems.
+
+> 🧱 **Mental Model:** Think of the perceptron as a **single building block** (a brick) and an ANN as the **entire structure** built from those blocks.
+
+| Feature | Perceptron | Artificial Neural Network (ANN) |
+|---|---|---|
+| **Architecture** | Consists of a single layer with one computational node (neuron). | Consists of multiple layers (input, one or more hidden layers, and output) with many interconnected neurons. |
+| **Problem Complexity** | Can only solve **linearly separable** problems (where data can be split by a single straight line or plane). | Can solve complex, **non-linear** problems (like image recognition, speech processing, and XOR logic). |
+| **Activation Functions** | Typically uses a simple **step function** (threshold) that outputs only binary values (0 or 1). | Uses non-linear activation functions like **ReLU, Sigmoid, or Tanh** to learn intricate patterns. |
+| **Training Method** | Uses the basic **Perceptron Learning Rule** to adjust weights directly based on prediction errors. | Uses **gradient descent combined with backpropagation** to update weights across all hidden layers. |
+| **Output Type** | Limited to **binary classification** (two possible outcomes). | Supports binary classification, multi-class classification, and continuous value prediction (regression). |
+
+**How They Relate:**
+- **Foundation:** The single-layer perceptron was the earliest mathematical model of a biological neuron and laid the groundwork for modern neural networks.
+- **Scaling Up:** When you stack multiple perceptrons together into hidden layers and swap the rigid step function for smooth, non-linear activation functions, you get a **Multi-Layer Perceptron (MLP)** — which is the standard form of a basic ANN.
+
+### 1.2.3 Perceptron Learning Rule
 
 How does a perceptron find good weights? It **learns from its mistakes**, one example at a time:
 
@@ -89,7 +138,7 @@ Update:
 
 Now z = 0.7 + 1.4 + 0.5 = 2.6 ≥ 0 → it would correctly say 1.
 
-### 1.2.3 Limits of a Single Perceptron
+### 1.2.4 Limits of a Single Perceptron
 
 The perceptron has serious weaknesses:
 

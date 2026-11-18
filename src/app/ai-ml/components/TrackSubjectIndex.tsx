@@ -11,6 +11,7 @@ import {
   getTrackModules,
   trackSubjectHref,
 } from "@/lib/content/academyTracks";
+import { getTrackSubjectConcepts } from "@/lib/content/concepts";
 
 type Props = {
   trackId: AcademyTrackId;
@@ -28,7 +29,7 @@ function subjectVideos(trackId: AcademyTrackId, slug: string) {
 }
 
 /** Chapter/topic index for one subject of an academy-format AI & ML track. */
-export default function TrackSubjectIndex({ trackId, subject, view }: Props) {
+export default async function TrackSubjectIndex({ trackId, subject, view }: Props) {
   const track = getTrack(trackId);
   // Legacy "exercise"/"examples" views map to the chapter directory, as in academy math.
   const activeView = view === "exercise" || view === "examples" ? "theory" : view;
@@ -39,6 +40,8 @@ export default function TrackSubjectIndex({ trackId, subject, view }: Props) {
     count: getTrackModules(trackId, s.slug).reduce((n, m) => n + m.lessons.length, 0),
     href: trackSubjectHref(track, s.slug),
   }));
+
+  const concepts = await getTrackSubjectConcepts(trackId, subject.slug);
 
   return (
     <AcademySubjectIndexClient
@@ -58,6 +61,7 @@ export default function TrackSubjectIndex({ trackId, subject, view }: Props) {
           ? getAcademyExtras(track.grade, subject.slug, activeView)
           : null
       }
+      concepts={concepts}
     />
   );
 }

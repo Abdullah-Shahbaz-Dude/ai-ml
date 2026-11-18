@@ -7,7 +7,8 @@ export type AcademyIndexView =
   | "lectures"
   | "labs"
   | "quizzes"
-  | "resources";
+  | "resources"
+  | "concepts";
 
 const NAMED_VIEWS = new Set<AcademyIndexView>([
   "grid",
@@ -18,6 +19,7 @@ const NAMED_VIEWS = new Set<AcademyIndexView>([
   "labs",
   "quizzes",
   "resources",
+  "concepts",
 ]);
 
 export function isPhysicsExerciseLessonSlug(slug: string): boolean {

@@ -1,34 +1,125 @@
 ---
 title: "6.1 Sequences"
-description: "Definition of a sequence, finite and infinite sequences, and finding terms."
+description: "Introduction to sequences and series, definition of sequence, finite and infinite sequences, and Example 1."
 order: 1
 ---
 
-## Introduction
+# Unit 6: Sequences and Series
 
-This unit covers arithmetic, geometric, and harmonic sequences and series, sigma notation, and real-world applications in finance, healthcare, and traffic modeling.
+## INTRODUCTION
 
-Patterns such as $5, 11, 17, 23, \ldots$ (add $6$) or $6, 12, 24, 48, \ldots$ (multiply by $2$) are **sequences** when a clear rule produces each next term.
+In this unit, students will learn to analyze and solve problems involving arithmetic, geometric, and harmonic sequences and series, including their real-world applications. Students will identify various sequence types, compute finite and infinite sums, and utilize sigma notation. Additionally, they will explore practical scenarios such as motor vehicle leasing, investment planning, and financial calculations. This unit also emphasizes applying these concepts to diverse fields, including healthcare, finance, and traffic modeling. Finally, students will be able to solve both theoretical and real-life problems using sequences and series effectively.
+
+Let us observe the following pattern of numbers:
+
+(i) $5, 11, 17, 23, \dots$
+
+(ii) $6, 12, 24, 48, \dots$
+
+(iii) $4, 2, 0, -2, -4, \dots$
+
+(iv) $\dfrac{2}{3}, \dfrac{4}{9}, \dfrac{8}{27}, \dfrac{16}{81}, \dots$
+
+In example (i), every number (except 5) is formed by adding 6 to the previous numbers. Hence a specific pattern is followed in the arrangement of these numbers. Similarly, in example (ii), every number is obtained by multiplying the previous number by 2. Similar cases are followed in example (iii) and (iv). When a set of numbers follows a pattern and there is a clear rule for finding next number in the pattern, then we have sequence as in above examples.
+
+---
 
 ## 6.1 Sequence
 
-A **sequence** is a function whose domain is $\mathbb{N}$. Terms are $a_1, a_2, \ldots$; the $n$th term $a_n$ is the **general term**.
+A **sequence** is a function whose domain is the set $\mathbb{N}$ of all natural numbers, whereas the range may be any subset of real numbers or complex numbers.
+
+The numbers in a sequence are called its **terms**. We denote the first term of a sequence as $a_1$, second term as $a_2$ and so on. The $n^{th}$ term of a sequence is denoted by $a_n$, which may also be referred to as the **general term** of the sequence, and the terms immediately preceding it are called the $(n-1)^{th}$ term, the $(n-2)^{nd}$ term and so on.
 
 ### 6.1.1 Finite and Infinite Sequences
 
-1. **Finite:** finitely many terms, e.g. $2, 5, 8, \ldots, 23$ (8 terms).
-2. **Infinite:** continues without end, e.g. $3, 10, 17, 24, \ldots$ with $a_n = 7n - 4$.
+1. **Finite Sequence:** A sequence which consists of a finite number of terms is called a finite sequence. For example, $2, 5, 8, 11, 14, 17, 20, 23$ is a finite sequence of 8 terms.
+2. **Infinite Sequence:** A sequence which consists of an infinite number of terms is called an infinite sequence. For example, $3, 10, 17, 24, \dots$ is an infinite sequence, or more generally as $3, 10, 17, 24, \dots, 7n - 4, \dots$ to show how each term was generated.
 
-#### Example 1
+> **Note:** If a sequence is given, then we can find its $n^{th}$ term and if the $n^{th}$ term of a sequence is given then we can find the terms of the sequence.
 
-Find the first four terms:
+---
 
-**(i)** $a_n = 3n + 1$ $\Rightarrow$ $4, 7, 10, 13$
+### Example 1
+Find the first four terms of the following sequences whose $n^{th}$ terms are given:
 
-**(ii)** $a_n = 3n^2 - 3$ $\Rightarrow$ $0, 9, 24, 45$
+(i) $a_n = 3n + 1$
 
-Progressions are classified as:
+(ii) $a_n = 3n^2 - 3$
 
-1. Arithmetic progression (A.P.)
-2. Geometric progression (G.P.)
-3. Harmonic progression (H.P.)
+**Solution:**
+
+**(i) $a_n = 3n + 1$**  
+Substituting $n = 1, 2, 3$ and $4$ we have:
+
+$$
+a_1 = 3(1) + 1 = 3 + 1 = 4
+$$
+
+$$
+a_2 = 3(2) + 1 = 6 + 1 = 7
+$$
+
+$$
+a_3 = 3(3) + 1 = 9 + 1 = 10
+$$
+
+$$
+a_4 = 3(4) + 1 = 12 + 1 = 13
+$$
+
+The first four terms of the sequence are $4, 7, 10, 13$.
+
+**(ii) $a_n = 3n^2 - 3$**  
+Substituting $n = 1, 2, 3$ and $4$ we have:
+
+$$
+a_1 = 3(1)^2 - 3 = 3(1) - 3 = 0
+$$
+
+$$
+a_2 = 3(2)^2 - 3 = 3(4) - 3 = 12 - 3 = 9
+$$
+
+$$
+a_3 = 3(3)^2 - 3 = 3(9) - 3 = 27 - 3 = 24
+$$
+
+$$
+a_4 = 3(4)^2 - 3 = 3(16) - 3 = 48 - 3 = 45
+$$
+
+The first four terms of the sequence are $0, 9, 24, 45$.
+
+---
+
+### Classification of Progressions
+
+Sequences of numbers are also called **progressions**. Depending on the pattern, the progressions are classified as follows:
+
+(i) **Arithmetic progression (A.P.)**  
+(ii) **Geometric progression (G.P.)**  
+(iii) **Harmonic progression (H.P.)**
+
+---
+
+## EXERCISE 6.1 (Textbook Reference)
+
+1. Find the next four terms of each sequence:
+   (i) $12, 16, 20, \dots$
+   (ii) $3, 1, -1, \dots$
+
+2. Write down the first three terms of each of the following sequences:
+   (i) $a_n = 3n + 5$
+   (ii) $a_{n+1} = 4a_n - 7$ and $a_1 = 3$
+   (iii) $a_n = (n-3)(n+1)$
+   (iv) $a_1 = -1, a_{n+1} = \dfrac{3}{a_n+2}$
+
+3. Write down the $n^{th}$ term of each of the following sequences:
+   (i) $1, 4, 9, \dots$
+   (ii) $1, 1+2, 1+2+3, \dots$
+   (iii) $a_1b_1, a_2b_2, a_3b_3, \dots$
+   (iv) $x, 2x^2, 3x^3, \dots$
+   (v) $a_1, a_1+d, a_1+2d, \dots$
+   (vi) $a_1, a_1r, a_1r^2, \dots$
+   (vii) $\dfrac{a_1}{b_1+c_1}, \dfrac{2a_2}{b_2+c_2}, \dfrac{3a_3}{b_3+c_3}, \dots$
+   (viii) $\dfrac{1}{a_1}, \dfrac{1}{a_1+d}, \dfrac{1}{a_1+2d}, \dots$

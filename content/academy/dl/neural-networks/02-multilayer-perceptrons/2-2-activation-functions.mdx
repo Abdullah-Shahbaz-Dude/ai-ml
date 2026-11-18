@@ -22,9 +22,17 @@ $$
 
 So 100 stacked linear layers collapse into **one** linear layer. To model curved, complex relationships, each hidden layer must apply a **non-linear** function to its outputs. With non-linear activations and enough neurons, an MLP can approximate essentially any continuous function (topic 2.4).
 
+![The Linear Collapse Theorem](/images/concepts/linear-collapse-theorem.svg)
+
+> [!NOTE]
+> **Master Concept Guide**  
+> For the complete mathematical proof of the Linear Collapse Theorem, interactive parameter manipulation, and comparisons between ReLU, GELU, Sigmoid, Tanh, and Softmax, see our standalone guide on [Activation Functions in Neural Networks](/concepts/ai-ml/activation-functions).
+
 Activation functions also need to be **differentiable** (or nearly so), so gradients can flow through them during backpropagation. That's why modern networks don't use the perceptron's step function: its slope is 0 everywhere (and undefined at 0), so gradient descent can't learn anything from it.
 
 ### 2.2.2 Sigmoid & Tanh
+
+![Comparison of Key Activation Functions](/images/concepts/activation-functions-comparison.svg)
 
 **Sigmoid (logistic):**
 
@@ -47,7 +55,8 @@ $$
 
 Both were the standard choices until around 2010; today they're mostly used in **output layers** (sigmoid) or inside special units (tanh in LSTMs).
 
-> 🎬 **Animation idea:** the sigmoid, tanh and ReLU curves drawn side by side, with their slopes (derivatives) shown underneath. A slider moves an input z; for large |z| the sigmoid's and tanh's slope shrink to nearly zero, while ReLU's slope stays at 1 for positive inputs.
+:::sim{type="neuron-lab"}
+:::
 
 #### Example 1: Evaluate activations
 

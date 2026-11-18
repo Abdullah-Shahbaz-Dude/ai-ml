@@ -1,0 +1,73 @@
+---
+title: "Self-Attention: The Foundation of Modern Transformers"
+slug: "self-attention-and-transformers"
+subject: "ai-ml"
+letter: "S"
+domain: "Transformer Architecture & LLMs"
+summary: "How scaled dot-product attention allows every token to dynamically query and weight all other tokens in a sequence, eliminating the sequential bottlenecks of RNNs."
+formula: "\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V"
+textbookReferences:
+  - label: "Generative AI & LLMs • 1.1 What Is an LLM"
+    href: "/ai-ml/generative-ai-llms/llm-foundations/01-language-models/1-1-what-is-an-llm"
+  - label: "Deep Learning • Sequences & Transformers"
+    href: "/ai-ml/deep-learning/sequences-and-transformers/04-attention-and-transformers"
+  - label: "Generative AI & LLMs • Build an LLM"
+    href: "/ai-ml/generative-ai-llms/build-an-llm"
+tags: ["self-attention", "transformers", "llm", "query key value", "deep learning", "gpt"]
+relatedConcepts:
+  - "structure-of-a-neural-network"
+  - "activation-functions"
+---
+
+### 1. The Core Bottleneck Before Transformers
+
+Before 2017, natural language processing relied on **Recurrent Neural Networks (RNNs)** and **LSTMs**. These models processed text sequentially, one word at a time:
+
+$$h_t = f(h_{t-1}, x_t)$$
+
+This sequential processing suffered from two crippling limitations:
+1. **Vanishing Context:** By the time the RNN reaches word 500, earlier context is compressed and forgotten.
+2. **Sequential Bottleneck:** You cannot process word $t$ until word $t-1$ finishes. GPUs could not train in parallel across the sequence length.
+
+The Transformer, introduced by Vaswani et al. in *"Attention Is All You Need"* (2017), replaced recurrence completely with **Self-Attention**.
+
+---
+
+### 2. The Retrieval Intuition: Query, Key, and Value
+
+Self-attention works like an intelligent database lookup:
+- **Query ($Q$):** What a token is looking for.
+- **Key ($K$):** What a token contains / offers.
+- **Value ($V$):** The actual semantic information passed along if a Query matches a Key.
+
+Consider the sentence:
+> *"The bank of the river was steep."*
+
+When the model processes the ambiguous word **"bank"**:
+- Its Query asks: *"Am I a financial institution or a geographic landform?"*
+- The Key of **"river"** responds: *"I am a body of flowing water."*
+- The dot product between $Q_{\text{bank}}$ and $K_{\text{river}}$ produces a high similarity score.
+- As a result, the Value $V_{\text{river}}$ is blended into the representation of "bank", disambiguating its meaning to geographical riverbank.
+
+---
+
+### 3. The Mathematical Mechanics
+
+For an input sequence embedded into matrix $\mathbf{X} \in \mathbb{R}^{T \times d_{\text{model}}}$, we project using learned weight matrices $\mathbf{W}_Q, \mathbf{W}_K, \mathbf{W}_V$:
+
+$$Q = \mathbf{X}\mathbf{W}_Q, \quad K = \mathbf{X}\mathbf{W}_K, \quad V = \mathbf{X}\mathbf{W}_V$$
+
+#### Step 1: Compatibility Scores
+Compute the pairwise dot products between all Queries and Keys:
+$$S = Q K^\top$$
+
+#### Step 2: Scaling by $\sqrt{d_k}$
+For large vector dimensions $d_k$, dot products grow large in magnitude, pushing softmax into regions with vanishingly small gradients. Dividing by $\sqrt{d_k}$ stabilizes the variance.
+
+#### Step 3: Softmax Normalization
+$$\mathbf{A} = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)$$
+The attention matrix $\mathbf{A} \in \mathbb{R}^{T \times T}$ contains probability weights summing to $1.0$ across each row.
+
+#### Step 4: Weighted Aggregation
+$$\text{Output} = \mathbf{A} V$$
+Each output token representation is a context-aware convex combination of all Value vectors in the sequence.

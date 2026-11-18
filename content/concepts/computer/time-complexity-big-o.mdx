@@ -1,0 +1,29 @@
+---
+title: "Big-O Notation and Time Complexity"
+slug: "time-complexity-big-o"
+subject: "computer"
+letter: "B"
+domain: "Algorithms & Data Structures"
+summary: "Mathematical notation describing the asymptotic upper bound of an algorithm's runtime as input size approaches infinity."
+formula: "f(n) = O(g(n)) \\iff \\exists c > 0, n_0 > 0 : |f(n)| \\le c|g(n)| \\; \\forall n \\ge n_0"
+textbookReferences:
+  - label: "Class 11 Computer Science • Algorithms"
+    href: "/academy/11th/computer"
+  - label: "DSA Track • Algorithm Design"
+    href: "/ai-ml/dsa"
+tags: ["algorithms", "big-o", "complexity", "computer science"]
+relatedConcepts: []
+---
+
+### Why Big-O Matters
+
+In computer science, comparing runtime in milliseconds is unreliable because hardware speeds differ. Big-O notation characterizes the fundamental scaling behavior of an algorithm independent of hardware:
+
+| Notation | Name | Typical Example |
+| :--- | :--- | :--- |
+| $O(1)$ | Constant Time | Hash table lookup |
+| $O(\log n)$ | Logarithmic Time | Binary search |
+| $O(n)$ | Linear Time | Linear array traversal |
+| $O(n \log n)$ | Linearithmic Time | Merge Sort / Quick Sort |
+| $O(n^2)$ | Quadratic Time | Nested loops / Bubble sort |
+| $O(2^n)$ | Exponential Time | Recursive Fibonacci |

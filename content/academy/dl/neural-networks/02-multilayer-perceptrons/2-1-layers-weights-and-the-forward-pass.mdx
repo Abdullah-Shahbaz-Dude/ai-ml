@@ -26,13 +26,7 @@ In a standard MLP, every neuron in a layer is connected to **every** neuron in t
 
 A network with **many** hidden layers is a **deep neural network (DNN)**. There's no exact cut-off; people say "deep" once there are several hidden layers.
 
-```
- input layer      hidden layer 1     hidden layer 2     output layer
-   x₁ ──┐          ○ ──┐              ○ ──┐
-   x₂ ──┼── all ──► ○ ──┼── all ──────► ○ ──┼── all ──► ŷ
-   x₃ ──┘   to all  ○ ──┘   to all      ○ ──┘   to all
-              (each arrow has its own weight)
-```
+![Neural Networks & Deep Learning Architecture](/images/concepts/deep-neural-network-architecture.svg)
 
 ### 2.1.2 Dense Layers as Matrix Multiplication
 
@@ -56,7 +50,7 @@ What each part means:
 
 This is why GPUs matter so much: they're extremely good at matrix multiplication.
 
-> 🎬 **Animation idea:** a batch of 3 input rows multiplies a 4×5 weight grid; each output cell lights up as a row of inputs combines with a column of weights, then the bias is added and the activation function "bends" each number.
+> 📖 **Concept Library Link:** For a complete visual and algebraic guide to dense layer transformations, deep network functional compositions, and the bridge to Transformer FFNs, see [The Structure of a Neural Network: From Neuron to Network](/concepts/ai-ml/structure-of-a-neural-network).
 
 #### Example 1: Count parameters
 

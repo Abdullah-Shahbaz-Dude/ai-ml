@@ -9,6 +9,7 @@ import {
   getAcademySubjectMeta,
   normalizeAcademySubjectSlug,
 } from "@/lib/content/academyMetadata";
+import { getSubjectConcepts } from "@/lib/content/concepts";
 
 type Props = {
   params: Promise<{ grade: string; subject: string }>;
@@ -41,6 +42,7 @@ export default async function AcademySubjectPage({
   const extras = isCourseExtraKind(activeView)
     ? getAcademyExtras(grade, subject, activeView)
     : null;
+  const concepts = await getSubjectConcepts(normalizedSubject);
 
   const { title, kicker, heroLine } = getAcademySubjectMeta(grade, subject);
 
@@ -55,6 +57,7 @@ export default async function AcademySubjectPage({
       activeView={activeView}
       videos={videos}
       extras={extras}
+      concepts={concepts}
     />
   );
 }

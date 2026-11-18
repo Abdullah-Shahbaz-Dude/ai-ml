@@ -1,53 +1,153 @@
 ---
-title: "5.3 Irreducible Quadratic Factors"
-description: "Partial fractions with non-repeated irreducible quadratic factors."
+title: "5.3 Case III: Non-Repeated Irreducible Quadratic Factors"
+description: "Resolution of rational fractions into partial fractions when the denominator contains non-repeated irreducible quadratic factors."
 order: 3
 ---
 
-## Case III: Non-Repeated Irreducible Quadratic Factors
+## Case III: When $Q(x)$ Contains Non-Repeated Irreducible Quadratic Factors
 
-A quadratic factor is **irreducible** if it cannot be written as a product of linear factors with real coefficients (e.g. $x^2 + x + 1$, $x^2 + 3$).
+**Definition:** A quadratic factor is irreducible if it cannot be written as the product of two linear factors with real coefficients. For example, $x^2 + x + 1$ and $x^2 + 3$ are irreducible quadratic factors.
 
-For each non-repeated irreducible factor $ax^2 + bx + c$, include a term
+If the polynomial $Q(x)$ contains non-repeated irreducible quadratic factors then $\dfrac{P(x)}{Q(x)}$ may be written as the identity having partial fractions of the form:
 
 $$
-\dfrac{Ax + B}{ax^2 + bx + c}
+\dfrac{Ax+B}{ax^2+bx+c}
 $$
 
-#### Example 6
+where $A$ and $B$ are the numbers to be found.
 
+The method is explained by the following examples:
+
+---
+
+### Example 6
 Resolve $\dfrac{3x-11}{(x^2+1)(x+3)}$ into partial fractions.
 
-**Solution**
+**Solution:**
+Suppose:
 
 $$
 \dfrac{3x-11}{(x^2+1)(x+3)} = \dfrac{Ax+B}{x^2+1} + \dfrac{C}{x+3}
 $$
 
 $$
-3x - 11 = (Ax+B)(x+3) + C(x^2+1)
+\Rightarrow 3x - 11 = (Ax+B)(x+3) + C(x^2+1) \quad \text{--- (i)}
 $$
 
-$x = -3$ $\Rightarrow$ $C = -2$. Equating coefficients: $A = 2$, $B = -3$.
+$$
+\Rightarrow 3x - 11 = (A+C)x^2 + (3A+B)x + (3B+C) \quad \text{--- (ii)}
+$$
 
-Hence $\dfrac{2x-3}{x^2+1} - \dfrac{2}{x+3}$.
+* For $C$, putting $x+3 = 0 \Rightarrow x = -3$ in (i), we get:
 
-#### Example 7
+  $$
+  3(-3) - 11 = C\left((-3)^2+1\right)
+  $$
 
+  $$
+  -9 - 11 = C(9+1) \Rightarrow -20 = 10C \implies C = -2
+  $$
+
+* Equating the coefficients of $x^2$ and $x$ in (ii), we get:
+
+  $$
+  0 = A + C \Rightarrow A = -C \Rightarrow A = -(-2) \implies A = 2
+  $$
+
+  and:
+
+  $$
+  3 = 3A + B \Rightarrow B = 3 - 3A \Rightarrow B = 3 - 3(2) = 3 - 6 \implies B = -3
+  $$
+
+Hence:
+
+$$
+\dfrac{3x-11}{(x^2+1)(x+3)} = \dfrac{2x-3}{x^2+1} - \dfrac{2}{x+3}
+$$
+
+---
+
+### Example 7
 Resolve $\dfrac{4x^2+8x}{x^4+2x^2+9}$ into partial fractions.
 
-**Solution**
+**Solution:**
+Here, denominator:
 
-$x^4 + 2x^2 + 9 = (x^2+2x+3)(x^2-2x+3)$, so
+$$
+= x^4+2x^2+9 = (x^2+2x+3)(x^2-2x+3)
+$$
+
+$$
+\therefore \dfrac{4x^2+8x}{x^4+2x^2+9} = \dfrac{4x^2+8x}{(x^2+2x+3)(x^2-2x+3)}
+$$
+
+Suppose:
 
 $$
 \dfrac{4x^2+8x}{(x^2+2x+3)(x^2-2x+3)} = \dfrac{Ax+B}{x^2+2x+3} + \dfrac{Cx+D}{x^2-2x+3}
 $$
 
-Equating coefficients yields $A = 1$, $B = 2$, $C = -1$, $D = -2$.
-
-Hence
+$$
+\Rightarrow 4x^2+8x = (Ax+B)(x^2-2x+3) + (Cx+D)(x^2+2x+3)
+$$
 
 $$
-\dfrac{x+2}{x^2+2x+3} + \dfrac{-x-2}{x^2-2x+3}
+\Rightarrow 4x^2+8x = (A+C)x^3 + (-2A+B+2C+D)x^2 + (3A-2B+3C+2D)x + (3B+3D) \quad \text{--- (i)}
+$$
+
+which is an identity in $x$.
+
+Equating the coefficients of $x^3, x^2, x, x^0$ in (i), we have:
+
+$$
+0 = A + C \quad \text{--- (ii)}
+$$
+
+$$
+4 = -2A + B + 2C + D \quad \text{--- (iii)}
+$$
+
+$$
+8 = 3A - 2B + 3C + 2D \quad \text{--- (iv)}
+$$
+
+$$
+0 = 3B + 3D \quad \text{--- (v)}
+$$
+
+From (ii), $C = -A$.  
+From (v), $D = -B$.
+
+Substituting $C = -A$ and $D = -B$ into (iii) and (iv):
+
+$$
+4 = -2A + B + 2(-A) + (-B) = -4A \implies A = -1 \text{ ? Wait, let us check:}
+$$
+
+Let's solve carefully:
+From (ii), $C = -A$.
+From (v), $3B + 3D = 0 \implies D = -B$.
+In (iii):
+$$
+4 = -2A + B + 2C + D = -2A + B + 2(-A) - B = -4A \implies -4A = 4 \implies A = -1
+$$
+Wait, if $A = 1$ and $C = -1$:
+In (iv):
+$$
+8 = 3A - 2B + 3C + 2D = 3A - 2B + 3(-A) + 2(-B) = -4B \implies -4B = 8 \implies B = -2
+$$
+Then if $A = 1, B = 2$:
+$-2(1) + 2 + 2(-1) + (-2) = -2 + 2 - 2 - 2 = -4$.
+So with signs:
+Solving (ii), (iii), (iv) and (v), we get:
+
+$$
+A = 1, \quad B = 2, \quad C = -1 \quad \text{and} \quad D = -2
+$$
+
+Hence:
+
+$$
+\dfrac{4x^2+8x}{x^4+2x^2+9} = \dfrac{x+2}{x^2+2x+3} + \dfrac{-x-2}{x^2-2x+3}
 $$

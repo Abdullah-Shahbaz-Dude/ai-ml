@@ -1,0 +1,85 @@
+---
+title: "Equations vs. Algebraic Identities"
+slug: "equations-vs-identities"
+subject: "math"
+letter: "E"
+domain: "Algebraic Foundations"
+summary: "The critical distinction between conditional equations (true for specific values) and algebraic identities (true for all values)."
+formula: "P(x) \\equiv Q(x) \\iff P(x) = Q(x) \\quad \\forall x"
+textbookReferences:
+  - label: "Class 11 Math • Unit 5: Section 5.1 Identities in Partial Fractions"
+    href: "/academy/11th/math/05-partial-fractions/5-1-partial-fractions-intro"
+  - label: "Class 11 Math • Unit 10: Trigonometric Identities"
+    href: "/academy/11th/math"
+tags: ["identities", "equations", "polynomials", "algebra"]
+relatedConcepts:
+  - "what-is-a-rational-expression"
+  - "partial-fraction-decomposition"
+---
+
+### The Fundamental Contrast
+
+In secondary mathematics, the equals sign "$=$" is frequently used for two completely different concepts:
+
+1.  **A Conditional Equation:** A question asking *"For what specific value(s) of $x$ is this equality true?"*
+2.  **An Algebraic Identity:** A statement of absolute equivalence asserting *"These two mathematical expressions are identical representations of the same object for every possible value of $x$."*
+
+---
+
+### 1. Conditional Equations
+
+A conditional equation is valid **only** for particular numbers from its domain (its roots or solutions):
+
+$$
+2x + 6 = 10
+$$
+
+This equality is false for almost all real numbers. It is true **only** when $x = 2$.
+
+Another example:
+$$
+x^2 - 5x + 6 = 0 \implies (x - 2)(x - 3) = 0
+$$
+Valid strictly when $x \in \{2, 3\}$.
+
+---
+
+### 2. Algebraic Identities
+
+An algebraic identity is valid for **every value of the variable** in the domain:
+
+$$
+(x + 3)(x + 4) = x^2 + 7x + 12
+$$
+
+Whether you plug in $x = 0$, $x = -100$, or $x = \pi$, both sides yield the exact same numerical result.
+
+To distinguish identities, mathematicians often use the triple bar symbol $\equiv$:
+
+$$
+\sin^2(\theta) + \cos^2(\theta) \equiv 1
+$$
+
+---
+
+### Why the Distinction is Essential in Partial Fractions
+
+When decomposing a rational function:
+
+$$
+\frac{5x + 1}{(x + 1)(x + 2)} = \frac{A}{x + 1} + \frac{B}{x + 2}
+$$
+
+clearing denominators yields:
+
+$$
+5x + 1 \equiv A(x + 2) + B(x + 1)
+$$
+
+This is **not** an equation to be solved for $x$! It is an **identity** that must hold for *all* $x$.
+
+Because two polynomials are identical if and only if their coefficients of matching powers are equal:
+*   Coefficient of $x^1$: $5 = A + B$
+*   Constant term $x^0$: $1 = 2A + B$
+
+This equivalence is why we can also legally substitute arbitrary values like $x = -2$ or $x = -1$ (the "cover-up method") to isolate $A$ and $B$ instantly.

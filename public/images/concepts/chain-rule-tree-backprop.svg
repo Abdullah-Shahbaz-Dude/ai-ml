@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 760" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="treeBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+
+    <!-- Node Color Schemes -->
+    <linearGradient id="tLoss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fee2e2"/>
+      <stop offset="100%" stop-color="#fca5a5"/>
+    </linearGradient>
+    <linearGradient id="tAct" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </linearGradient>
+    <linearGradient id="tSum" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </linearGradient>
+    <linearGradient id="tParam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="tParamGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d1fae5"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="treeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="pillShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+
+    <!-- Arrow Markers -->
+    <marker id="tArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="tArrGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect x="2" y="2" width="1336" height="756" rx="20" fill="url(#treeBg)" stroke="#e2e8f0" stroke-width="1.5" filter="url(#treeShadow)"/>
+
+  <!-- Top Title Header -->
+  <text x="670" y="38" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" fill="#0f172a" letter-spacing="-0.02em">
+    The Multivariable Chain Rule Dependency Tree (Left-to-Right Professor Leonard Style)
+  </text>
+  <text x="670" y="58" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#64748b" font-weight="500">
+    Trace your finger from L to any parameter in brackets [ ] and multiply every derivative along the path
+  </text>
+
+  <!-- Column Guides / Level Indicators -->
+  <g opacity="0.85" font-family="system-ui, sans-serif" font-size="11" font-weight="700">
+    <rect x="50" y="80" width="80" height="24" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="90" y="96" text-anchor="middle" fill="#475569">ROOT (L)</text>
+
+    <rect x="235" y="80" width="90" height="24" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+    <text x="280" y="96" text-anchor="middle" fill="#0f766e">OUTPUT a₂</text>
+
+    <rect x="420" y="80" width="120" height="24" rx="6" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+    <text x="480" y="96" text-anchor="middle" fill="#0f766e">HIDDEN a₀, a₁</text>
+
+    <rect x="635" y="80" width="90" height="24" rx="6" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+    <text x="680" y="96" text-anchor="middle" fill="#4338ca">SUMS z₀, z₁</text>
+
+    <rect x="830" y="80" width="170" height="24" rx="6" fill="#fef3c7" stroke="#fde68a" stroke-width="1"/>
+    <text x="915" y="96" text-anchor="middle" fill="#92400e">TUNABLE PARAMS [w, b]</text>
+  </g>
+
+  <!-- ==================== CONNECTING BRANCHES ==================== -->
+
+  <!-- Branch 1: L to a₂ (GREEN HIGHLIGHTED PATH START) -->
+  <path d="M 125 380 L 245 380" stroke="#059669" stroke-width="3.5" marker-end="url(#tArrGreen)"/>
+  <rect x="145" y="352" width="76" height="24" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.2" filter="url(#pillShadow)"/>
+  <text x="183" y="368" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#059669">∂L/∂a₂</text>
+  <text x="183" y="398" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#059669">(a₂ − y)</text>
+
+  <!-- Level 2 Branches from a₂ -->
+  <!-- a₂ -> w₄ -->
+  <path d="M 310 365 C 340 330, 370 145, 435 145" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="335" y="195" width="92" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="381" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂a₂/∂w₄ = a₀</text>
+
+  <!-- a₂ -> b₂ -->
+  <path d="M 310 370 C 350 340, 370 215, 435 215" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="345" y="255" width="84" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="387" y="270" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂a₂/∂b₂ = 1</text>
+
+  <!-- a₂ -> w₅ -->
+  <path d="M 315 375 C 360 360, 380 285, 435 285" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="345" y="315" width="92" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="391" y="330" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂a₂/∂w₅ = a₁</text>
+
+  <!-- a₂ -> a₀ -->
+  <path d="M 315 380 C 360 380, 380 355, 440 355" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="345" y="375" width="92" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="391" y="390" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂a₂/∂a₀ = w₄</text>
+
+  <!-- a₂ -> a₁ (GREEN HIGHLIGHTED PATH CONTINUED) -->
+  <path d="M 305 395 C 340 430, 375 510, 440 510" stroke="#059669" stroke-width="3.5" marker-end="url(#tArrGreen)"/>
+  <rect x="330" y="470" width="96" height="24" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.2" filter="url(#pillShadow)"/>
+  <text x="378" y="486" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#059669">∂a₂/∂a₁ = w₅</text>
+
+  <!-- Level 3 Branches: Activations -> Sums -->
+  <!-- a₀ -> z₀ -->
+  <path d="M 505 355 L 640 355" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="520" y="335" width="105" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="572" y="350" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#334155">∂a₀/∂z₀ = a₀(1−a₀)</text>
+
+  <!-- a₁ -> z₁ (GREEN HIGHLIGHTED PATH CONTINUED) -->
+  <path d="M 505 510 L 640 510" stroke="#059669" stroke-width="3.5" marker-end="url(#tArrGreen)"/>
+  <rect x="520" y="488" width="108" height="24" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.2" filter="url(#pillShadow)"/>
+  <text x="574" y="504" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#059669">∂a₁/∂z₁ = a₁(1−a₁)</text>
+
+  <!-- Level 4 Branches from z₀ -->
+  <!-- z₀ -> w₀ -->
+  <path d="M 705 345 C 735 320, 770 280, 840 280" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="740" y="275" width="80" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="780" y="290" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂z₀/∂w₀ = x₀</text>
+
+  <!-- z₀ -> w₂ -->
+  <path d="M 710 355 L 840 355" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="740" y="340" width="80" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="780" y="355" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂z₀/∂w₂ = x₁</text>
+
+  <!-- z₀ -> b₀ -->
+  <path d="M 705 365 C 735 390, 770 425, 840 425" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="740" y="405" width="80" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="780" y="420" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂z₀/∂b₀ = 1</text>
+
+  <!-- Level 4 Branches from z₁ -->
+  <!-- z₁ -> w₁ (GREEN HIGHLIGHTED PATH END) -->
+  <path d="M 705 500 C 735 480, 770 470, 840 470" stroke="#059669" stroke-width="3.5" marker-end="url(#tArrGreen)"/>
+  <rect x="735" y="455" width="88" height="24" rx="6" fill="#ecfdf5" stroke="#34d399" stroke-width="1.2" filter="url(#pillShadow)"/>
+  <text x="779" y="471" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#059669">∂z₁/∂w₁ = x₀</text>
+
+  <!-- z₁ -> w₃ -->
+  <path d="M 710 515 C 735 525, 770 545, 840 545" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="740" y="535" width="80" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="780" y="550" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂z₁/∂w₃ = x₁</text>
+
+  <!-- z₁ -> b₁ -->
+  <path d="M 705 525 C 735 560, 770 615, 840 615" stroke="#64748b" stroke-width="1.8" marker-end="url(#tArr)"/>
+  <rect x="740" y="595" width="80" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#pillShadow)"/>
+  <text x="780" y="610" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#334155">∂z₁/∂b₁ = 1</text>
+
+  <!-- ==================== NODES ==================== -->
+
+  <!-- Root Node L -->
+  <circle cx="90" cy="380" r="34" fill="url(#tLoss)" stroke="#ef4444" stroke-width="2.5" filter="url(#treeShadow)"/>
+  <text x="90" y="375" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="900" fill="#991b1b">L</text>
+  <text x="90" y="393" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#b91c1c">½(y−a₂)²</text>
+
+  <!-- Node a₂ -->
+  <circle cx="280" cy="380" r="30" fill="url(#tAct)" stroke="#0d9488" stroke-width="2.5" filter="url(#treeShadow)"/>
+  <text x="280" y="376" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="800" fill="#0f766e">a₂</text>
+  <text x="280" y="393" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#0d9488">output</text>
+
+  <!-- Leaf [w₄] -->
+  <rect x="440" y="130" width="70" height="32" rx="8" fill="url(#tParam)" stroke="#d97706" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="475" y="151" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e">[w₄]</text>
+  <circle cx="516" cy="146" r="4" fill="#dc2626"/>
+
+  <!-- Leaf [b₂] -->
+  <rect x="440" y="200" width="70" height="32" rx="8" fill="url(#tParam)" stroke="#d97706" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="475" y="221" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e">[b₂]</text>
+  <circle cx="516" cy="216" r="4" fill="#dc2626"/>
+
+  <!-- Leaf [w₅] -->
+  <rect x="440" y="270" width="70" height="32" rx="8" fill="url(#tParam)" stroke="#d97706" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="475" y="291" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e">[w₅]</text>
+  <circle cx="516" cy="286" r="4" fill="#dc2626"/>
+
+  <!-- Node a₀ (intermediate) -->
+  <circle cx="475" cy="355" r="28" fill="url(#tAct)" stroke="#0d9488" stroke-width="2" filter="url(#treeShadow)"/>
+  <text x="475" y="351" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f766e">a₀</text>
+  <text x="475" y="367" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#0d9488">σ(z₀)</text>
+
+  <!-- Node a₁ (intermediate - HIGHLIGHTED) -->
+  <circle cx="475" cy="510" r="30" fill="url(#tAct)" stroke="#059669" stroke-width="3.5" filter="url(#treeShadow)"/>
+  <text x="475" y="506" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#0f766e">a₁</text>
+  <text x="475" y="523" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#059669">σ(z₁)</text>
+
+  <!-- Node z₀ -->
+  <circle cx="675" cy="355" r="28" fill="url(#tSum)" stroke="#6366f1" stroke-width="2" filter="url(#treeShadow)"/>
+  <text x="675" y="359" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#3730a3">z₀</text>
+
+  <!-- Node z₁ (HIGHLIGHTED) -->
+  <circle cx="675" cy="510" r="30" fill="url(#tSum)" stroke="#059669" stroke-width="3.5" filter="url(#treeShadow)"/>
+  <text x="675" y="515" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#3730a3">z₁</text>
+
+  <!-- Leaves from z₀ -->
+  <rect x="845" y="265" width="70" height="32" rx="8" fill="url(#tParam)" stroke="#d97706" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="880" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e">[w₀]</text>
+  <circle cx="922" cy="281" r="4" fill="#dc2626"/>
+
+  <rect x="845" y="340" width="70" height="32" rx="8" fill="url(#tParam)" stroke="#d97706" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="880" y="361" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e">[w₂]</text>
+  <circle cx="922" cy="356" r="4" fill="#dc2626"/>
+
+  <rect x="845" y="410" width="70" height="32" rx="8" fill="url(#tParam)" stroke="#d97706" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="880" y="431" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e">[b₀]</text>
+  <circle cx="922" cy="426" r="4" fill="#dc2626"/>
+
+  <!-- Leaves from z₁ -->
+  <!-- Leaf [w₁] (GREEN HIGHLIGHTED STOP TARGET) -->
+  <rect x="845" y="455" width="76" height="34" rx="8" fill="url(#tParamGreen)" stroke="#059669" stroke-width="2.5" filter="url(#treeShadow)"/>
+  <text x="883" y="477" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="900" fill="#065f46">[w₁]</text>
+  <circle cx="928" cy="472" r="5" fill="#059669"/>
+
+  <rect x="845" y="530" width="70" height="32" rx="8" fill="url(#tParam)" stroke="#d97706" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="880" y="551" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e">[w₃]</text>
+  <circle cx="922" cy="546" r="4" fill="#dc2626"/>
+
+  <rect x="845" y="600" width="70" height="32" rx="8" fill="url(#tParam)" stroke="#d97706" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="880" y="621" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e">[b₁]</text>
+  <circle cx="922" cy="616" r="4" fill="#dc2626"/>
+
+  <!-- ==================== SIDE EXPLANATION CARDS ==================== -->
+
+  <!-- Green Highlighted Path Card -->
+  <rect x="960" y="445" width="345" height="110" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5" filter="url(#treeShadow)"/>
+  <text x="980" y="472" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#065f46">Highlighted Path: ∂L/∂w₁</text>
+  <text x="980" y="495" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#047857">Chain: L → a₂ → a₁ → z₁ → [w₁]</text>
+  <text x="980" y="520" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#065f46">
+    = (∂L/∂a₂)(∂a₂/∂a₁)(∂a₁/∂z₁)(∂z₁/∂w₁)
+  </text>
+  <text x="980" y="540" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0f766e">
+    = (a₂ − y) · w₅ · a₁(1 − a₁) · x₀
+  </text>
+
+  <!-- The Golden Rule Callout -->
+  <rect x="960" y="130" width="345" height="160" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" filter="url(#treeShadow)"/>
+  <text x="980" y="155" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0f172a">Tree Traversal Rules:</text>
+  <text x="980" y="178" font-family="system-ui, sans-serif" font-size="11" fill="#475569">1. Start at L, walk left-to-right</text>
+  <text x="980" y="198" font-family="system-ui, sans-serif" font-size="11" fill="#475569">2. Branch to every variable in the formula</text>
+  <text x="980" y="218" font-family="system-ui, sans-serif" font-size="11" fill="#475569">3. Stop [ ] at raw tunable parameters</text>
+  <text x="980" y="238" font-family="system-ui, sans-serif" font-size="11" fill="#475569">4. Multiply every label on the route</text>
+  <text x="980" y="260" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#d97706">5. Only 1 route per parameter → No + signs!</text>
+
+  <!-- Stop Symbol Legend -->
+  <rect x="960" y="310" width="345" height="50" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <circle cx="985" cy="335" r="5" fill="#dc2626"/>
+  <text x="1000" y="339" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#991b1b">
+    Red Dot = STOP (raw weight or bias knob)
+  </text>
+
+  <!-- Bottom Summary Bar -->
+  <rect x="50" y="695" width="1240" height="42" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="670" y="721" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#475569">
+    9 Total Parameters: Output layer (2 steps): w₄, w₅, b₂ | Hidden layer (4 steps): w₀, w₁, w₂, w₃, b₀, b₁
+  </text>
+</svg>

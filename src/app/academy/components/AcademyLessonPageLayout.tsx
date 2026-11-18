@@ -1353,6 +1353,13 @@ export default function AcademyLessonPageLayout({
                 <span className="material-symbols-outlined text-base text-[#00D2B4]">science</span>
                 <span>STEM Visual Labs</span>
               </Link>
+              <Link
+                href="/concepts"
+                className="flex items-center gap-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-white transition-colors duration-150"
+              >
+                <span className="material-symbols-outlined text-base text-[#00D2B4]">menu_book</span>
+                <span>Concept Book Index</span>
+              </Link>
             </div>
           </div>
         </aside>

@@ -1,0 +1,80 @@
+---
+title: "Rank of a Matrix and Echelon Forms"
+slug: "rank-and-echelon-forms"
+subject: "math"
+letter: "R"
+domain: "Linear Algebra"
+summary: "The fundamental dimension of information in a matrix, determined by row reduction into echelon and reduced echelon forms."
+formula: "\\operatorname{rank}(A) = \\text{number of non-zero rows in row-echelon form}"
+textbookReferences:
+  - label: "Class 11 Math • Unit 4: Section 4.7 Echelon Forms & Rank"
+    href: "/academy/11th/math/04-matrices-and-determinants/4-7-echelon-and-reduced-echelon-forms"
+  - label: "Class 11 Math • Unit 4: Section 4.6 Row Operations"
+    href: "/academy/11th/math/04-matrices-and-determinants/4-6-elementary-row-operations"
+tags: ["matrices", "linear algebra", "rank", "echelon form", "gaussian elimination"]
+relatedConcepts:
+  - "equations-vs-identities"
+---
+
+### What Does the Rank of a Matrix Really Measure?
+
+When you write down a matrix with $m$ rows and $n$ columns:
+
+$$
+A = \begin{bmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{m1} & a_{m2} & \dots & a_{mn} \end{bmatrix}
+$$
+
+you might think it contains $m$ independent equations or pieces of information. But what if one row is simply a linear combination of the other rows?
+
+> **The rank of a matrix measures the number of truly independent rows (or columns) that the matrix contains.**
+
+In geometrical terms:
+*   In a 3D system, if $\operatorname{rank}(A) = 3$, the vectors span full 3D space (volume).
+*   If $\operatorname{rank}(A) = 2$, the vectors are compressed into a 2D plane (area).
+*   If $\operatorname{rank}(A) = 1$, all rows are collinear along a single line (length).
+*   If $\operatorname{rank}(A) = 0$, it is the zero matrix (a single point at the origin).
+
+---
+
+### Echelon Form vs. Reduced Echelon Form
+
+To uncover the true rank, we use elementary row operations to systematically eliminate dependent variables.
+
+#### 1. Echelon Form (Staircase)
+An $m \times n$ matrix $A$ is in **echelon form** if:
+1.  All non-zero rows precede any row consisting entirely of zeros.
+2.  In each non-zero row, the first non-zero entry (the **leading entry**) is 1.
+3.  The leading entry of each row appears strictly to the right of the leading entry of the row above it.
+
+Example:
+$$
+\begin{bmatrix}
+1 & 2 & -3 & 4 \\
+0 & 0 & 1 & 2 \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$$
+
+#### 2. Reduced Echelon Form
+A matrix is in **reduced echelon form** if it is in echelon form and every column containing a leading 1 has zeros everywhere else in that column.
+
+Example:
+$$
+\begin{bmatrix}
+1 & 2 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix}
+$$
+
+---
+
+### Criterion for Consistency in Linear Systems
+
+For any linear system $Ax = B$, comparing $\operatorname{rank}(A)$ to the augmented matrix $\operatorname{rank}([A : B])$ dictates the solvability:
+
+| Rank Comparison | Geometric Meaning | Solution Status |
+| :--- | :--- | :--- |
+| $\operatorname{rank}(A) = \operatorname{rank}([A : B]) = n$ | All planes intersect at a single point | **Unique Solution** |
+| $\operatorname{rank}(A) = \operatorname{rank}([A : B]) < n$ | Planes intersect along a line or plane | **Infinitely Many Solutions** |
+| $\operatorname{rank}(A) < \operatorname{rank}([A : B])$ | Parallel non-intersecting planes | **Inconsistent (No Solution)** |

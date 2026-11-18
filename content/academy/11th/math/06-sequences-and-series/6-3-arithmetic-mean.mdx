@@ -1,31 +1,87 @@
 ---
-title: "6.3 Arithmetic Mean"
-description: "Arithmetic mean between two numbers and inserting n A.M.s."
+title: "6.3 Arithmetic Mean (A.M.)"
+description: "Arithmetic mean definition, derivation, n arithmetic means between two numbers, and Example 6."
 order: 3
 ---
 
 ## 6.3 Arithmetic Mean (A.M.)
 
-$A$ is the A.M. between $a$ and $b$ if $a, A, b$ are in A.P., so
+A number $A$ is said to be the **Arithmetic Mean (A.M.)** between the two numbers $a$ and $b$ if $a, A, b$ are in A.P.
+
+If $d$ is the common difference of this A.P., then:
 
 $$
-A = \dfrac{a + b}{2}
+A - a = d \quad \text{and} \quad b - A = d
 $$
 
-If $A_1, \ldots, A_n$ are $n$ A.M.s between $a$ and $b$, then $a, A_1, \ldots, A_n, b$ form an A.P.
-
-#### Example 6
-
-Find three A.M.s between $\sqrt{2}$ and $3\sqrt{2}$.
-
-**Solution**
-
-$\sqrt{2}, A_1, A_2, A_3, 3\sqrt{2}$ is an A.P. with $n = 5$:
+Thus:
 
 $$
-3\sqrt{2} = \sqrt{2} + 4d \implies d = \dfrac{1}{\sqrt{2}}
+A - a = b - A
 $$
 
 $$
-A_1 = \dfrac{3}{\sqrt{2}},\quad A_2 = 2\sqrt{2},\quad A_3 = \dfrac{5}{\sqrt{2}}
+2A = a + b \implies A = \dfrac{a+b}{2}
 $$
+
+> **Note:** If $A_1, A_2, A_3, \dots, A_n$ are said to be $n$ A.Ms. between two numbers $a$ and $b$, then:
+> $$
+> a, \; A_1, \; A_2, \; A_3, \; \dots, \; A_n, \; b \quad \text{are in A.P.}
+> $$
+
+---
+
+### Example 6
+Find three A.Ms. between $\sqrt{2}$ and $3\sqrt{2}$.
+
+**Solution:**
+Let $A_1, A_2, A_3$ be three A.Ms. between $\sqrt{2}$ and $3\sqrt{2}$. Then:
+
+$$
+\sqrt{2}, \; A_1, \; A_2, \; A_3, \; 3\sqrt{2} \quad \text{are in A.P.}
+$$
+
+Here $a_1 = \sqrt{2}$, $n = 5$, and $a_5 = 3\sqrt{2}$.
+
+Using $a_5 = a_1 + (5-1)d$, we have:
+
+$$
+3\sqrt{2} = \sqrt{2} + 4d
+$$
+
+$$
+\Rightarrow 4d = 3\sqrt{2} - \sqrt{2} = 2\sqrt{2}
+$$
+
+$$
+\Rightarrow d = \dfrac{2\sqrt{2}}{4} = \dfrac{\sqrt{2}}{2} = \dfrac{1}{\sqrt{2}}
+$$
+
+Now calculate the terms:
+
+$$
+A_1 = a_1 + d = \sqrt{2} + \dfrac{1}{\sqrt{2}} = \dfrac{2 + 1}{\sqrt{2}} = \dfrac{3}{\sqrt{2}}
+$$
+
+$$
+A_2 = A_1 + d = \dfrac{3}{\sqrt{2}} + \dfrac{1}{\sqrt{2}} = \dfrac{4}{\sqrt{2}} = 2\sqrt{2}
+$$
+
+$$
+A_3 = A_2 + d = 2\sqrt{2} + \dfrac{1}{\sqrt{2}} = \dfrac{4 + 1}{\sqrt{2}} = \dfrac{5}{\sqrt{2}}
+$$
+
+Therefore, $\dfrac{3}{\sqrt{2}}, \; 2\sqrt{2}, \; \dfrac{5}{\sqrt{2}}$ are the three A.Ms. between $\sqrt{2}$ and $3\sqrt{2}$.
+
+---
+
+### Key Properties & Notable Problems
+
+* **Sum of $n$ A.Ms.:** The sum of $n$ arithmetic means between $a$ and $b$ is equal to $n$ times the single A.M. between them:
+
+  $$
+  \sum_{i=1}^n A_i = n \left( \dfrac{a+b}{2} \right)
+  $$
+
+* **General Formula Problem:** For what value of $n$ is $\dfrac{a^n+b^n}{a^{n-1}+b^{n-1}}$ the A.M. between $a$ and $b$ ($a \neq b$)?  
+  Setting $\dfrac{a^n+b^n}{a^{n-1}+b^{n-1}} = \dfrac{a+b}{2}$ yields $n = 1$.

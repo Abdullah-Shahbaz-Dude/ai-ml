@@ -1,0 +1,83 @@
+---
+title: "What is a Rational Expression?"
+slug: "what-is-a-rational-expression"
+subject: "math"
+letter: "R"
+domain: "Algebraic Foundations"
+summary: "A mathematical expression written as the quotient of two polynomials P(x)/Q(x) where the denominator is non-zero."
+formula: "R(x) = \\frac{P(x)}{Q(x)}, \\quad Q(x) \\neq 0"
+textbookReferences:
+  - label: "Class 11 Math • Unit 5: Partial Fractions"
+    href: "/academy/11th/math/05-partial-fractions/5-1-partial-fractions-intro"
+  - label: "Class 9 Math • Unit 4: Algebraic Expressions"
+    href: "/academy/9th/math"
+tags: ["rational expressions", "polynomials", "domain", "asymptotes", "fractions"]
+relatedConcepts:
+  - "partial-fraction-decomposition"
+  - "equations-vs-identities"
+  - "asymptotes-hidden-geometry"
+---
+
+### The Fundamental Definition
+
+Just as a **rational number** is a fraction formed by two integers $\frac{a}{b}$ (with $b \neq 0$), a **rational expression** (or rational fraction) is an algebraic fraction formed by the quotient of two polynomials:
+
+$$
+R(x) = \frac{P(x)}{Q(x)}
+$$
+
+where $P(x)$ and $Q(x)$ are polynomials with real coefficients, and $Q(x)$ is not the zero polynomial.
+
+#### Concrete Examples:
+
+*   $\dfrac{3}{x + 1}$ (Numerator degree 0, Denominator degree 1)
+*   $\dfrac{5x^2 - 3x + 1}{x^2 - 4}$ (Numerator degree 2, Denominator degree 2)
+*   $\dfrac{x^3 + 7}{2x - 1}$ (Numerator degree 3, Denominator degree 1)
+
+---
+
+### Non-Examples: What is NOT a Rational Expression?
+
+If either the numerator or denominator contains a fractional exponent, root, or trigonometric/transcendental function, the expression is **not** rational:
+
+*   $\dfrac{\sqrt{x} + 1}{x - 3}$ (Not rational: $\sqrt{x}$ is not a polynomial)
+*   $\dfrac{\sin(x)}{x^2 + 1}$ (Not rational: $\sin(x)$ is transcendental)
+*   $\dfrac{2^x}{x + 5}$ (Not rational: exponential function in numerator)
+
+---
+
+### The Domain and Undefined Values (Poles)
+
+Unlike standard polynomials which are defined for all real numbers $x \in \mathbb{R}$, a rational expression is strictly restricted by its denominator:
+
+$$
+\text{Domain} = \{ x \in \mathbb{R} \mid Q(x) \neq 0 \}
+$$
+
+The roots of the denominator $Q(x) = 0$ represent **singularities**:
+1.  **Vertical Asymptotes (Poles):** Where the function blows up to $\pm \infty$.
+2.  **Removable Discontinuities (Holes):** Where a common factor cancels between numerator and denominator.
+
+---
+
+### Proper vs. Improper Rational Fractions
+
+Comparing the degree of the numerator $\deg(P)$ with the degree of the denominator $\deg(Q)$ establishes two distinct classifications:
+
+#### 1. Proper Rational Fraction
+$$
+\deg(P) < \deg(Q)
+$$
+*   Examples: $\dfrac{2x + 1}{x^2 + 5}$, $\dfrac{7}{x^3 - 1}$
+*   As $x \to \pm \infty$, the fraction naturally converges toward $0$.
+
+#### 2. Improper Rational Fraction
+$$
+\deg(P) \ge \deg(Q)
+$$
+*   Examples: $\dfrac{x^2 + 3}{x - 1}$, $\dfrac{4x^3 - 2}{2x^3 + 5}$
+*   Before performing advanced operations (like partial fraction decomposition or integration), any improper fraction must first be divided using polynomial long division into a polynomial quotient plus a proper remainder:
+
+$$
+\frac{P(x)}{Q(x)} = S(x) + \frac{R(x)}{Q(x)}, \quad \text{where } \deg(R) < \deg(Q)
+$$

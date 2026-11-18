@@ -69,6 +69,13 @@ const MORE_DROPDOWN_SECTIONS = [
     category: "Academic & Board Prep",
     items: [
       {
+        title: "Concept Book Index",
+        desc: "First-principles A–Z index of definitions, theorems & formulas",
+        href: "/concepts",
+        icon: "menu_book",
+        badge: "A–Z",
+      },
+      {
         title: "Board Exam Prep & MCQs",
         desc: "SLO questions, pairing schemes & guess papers",
         href: "/academy/exam-prep",

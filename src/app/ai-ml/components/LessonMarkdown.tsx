@@ -43,6 +43,8 @@ import MatrixCofactorLabSim from "@/app/academy/components/MatrixCofactorLabSim"
 import MatrixDeterminantRootLabSim from "@/app/academy/components/MatrixDeterminantRootLabSim";
 import MatrixGramAndInverseLabSim from "@/app/academy/components/MatrixGramAndInverseLabSim";
 import MatrixRowOperationsInverseLabSim from "@/app/academy/components/MatrixRowOperationsInverseLabSim";
+import NeuronLabSim from "@/app/academy/components/NeuronLabSim";
+import ActivationDerivativePlotterSim from "@/app/academy/components/ActivationDerivativePlotterSim";
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 
 type Props = {
@@ -825,6 +827,22 @@ export default function LessonMarkdown({
                 preset={block.attrs.preset as any}
               />
             );
+          }
+          if (
+            block.attrs.simType === "neuron-lab" ||
+            block.attrs.simType === "neuron-laboratory" ||
+            block.attrs.simType === "neuron-sim" ||
+            block.attrs.simType === "artificial-neuron"
+          ) {
+            return <NeuronLabSim key={`sim-neuron-${idx}`} />;
+          }
+          if (
+            block.attrs.simType === "activation-plotter" ||
+            block.attrs.simType === "activation-derivative-plotter" ||
+            block.attrs.simType === "activation-response" ||
+            block.attrs.simType === "relu-plotter"
+          ) {
+            return <ActivationDerivativePlotterSim key={`sim-actplot-${idx}`} />;
           }
           return null;
         };

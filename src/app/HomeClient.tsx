@@ -978,7 +978,7 @@ export default function HomeClient() {
             </div>
           </div>
 
-          <div className="hover:bg-[#f7f9fb] dark:hover:bg-[#121212] transition-colors">
+          <div className="border-b border-slate-100 dark:border-[#1F1F1F] hover:bg-[#f7f9fb] dark:hover:bg-[#121212] transition-colors">
             <div className="mx-auto max-w-7xl px-6 py-12 sm:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1 max-w-2xl">
                 <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#B45309] dark:text-[#FBB05B]">
@@ -998,6 +998,32 @@ export default function HomeClient() {
                 className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] dark:bg-[#181818] dark:hover:bg-[#222222] dark:border dark:border-[#262626] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
               >
                 <span>View Full Roadmap</span>
+                <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">
+                  →
+                </span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="hover:bg-[#f7f9fb] dark:hover:bg-[#121212] transition-colors">
+            <div className="mx-auto max-w-7xl px-6 py-12 sm:py-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="space-y-1 max-w-2xl">
+                <div className="font-mono text-xs font-bold uppercase tracking-widest text-[#00D2B4]">
+                  PLATFORM HUB 05
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white">
+                  Concept Library &amp; Book Index
+                </h3>
+                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed font-sans">
+                  The first-principles A–Z reference index of definitions, building blocks, and theorems.
+                  Connects textbook science and mathematics to higher-dimensional geometry, linear algebra, and real-world engineering.
+                </p>
+              </div>
+              <Link
+                href="/concepts"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] dark:bg-[#181818] dark:hover:bg-[#222222] dark:border dark:border-[#262626] px-6 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md whitespace-nowrap self-start md:self-auto group border-0"
+              >
+                <span>Browse Concept Index</span>
                 <span className="text-[#00D2B4] group-hover:translate-x-1 transition-transform">
                   →
                 </span>

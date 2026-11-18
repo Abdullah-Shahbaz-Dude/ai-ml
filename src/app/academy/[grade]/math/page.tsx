@@ -9,6 +9,7 @@ import { getAcademyVideos } from "@/lib/content/academyVideos";
 import { getAcademyExtras } from "@/lib/content/courseExtras";
 import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
+import { getSubjectConcepts } from "@/lib/content/concepts";
 
 type Props = {
   params: Promise<{ grade: string }>;
@@ -37,6 +38,7 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
   const extras = isCourseExtraKind(activeView)
     ? getAcademyExtras(grade, "math", activeView)
     : null;
+  const concepts = await getSubjectConcepts("math");
 
   const { title, kicker, heroLine } = getAcademySubjectMeta(grade, "math");
 
@@ -51,6 +53,7 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
       activeView={activeView}
       videos={videos}
       extras={extras}
+      concepts={concepts}
     />
   );
 }

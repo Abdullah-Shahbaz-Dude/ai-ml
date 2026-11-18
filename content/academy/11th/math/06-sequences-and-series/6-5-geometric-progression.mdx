@@ -1,46 +1,194 @@
 ---
-title: "6.5 Geometric Progression"
-description: "Geometric sequences, common ratio, nth term, and properties."
+title: "6.5 Geometric Progression (G.P.)"
+description: "Geometric progression, common ratio, nth term rule, properties of G.P., and Examples 12, 13, 14, 15, 16."
 order: 5
 ---
 
 ## 6.5 Geometric Progression (G.P.)
 
-A **geometric progression** multiplies each term after the first by a fixed nonzero **common ratio** $r$:
+A **geometric progression** or **geometric sequence** is a sequence in which each term after the first is found by multiplying the previous term by a non-zero constant $r$ called the **common ratio**.
+
+Like arithmetic progression, we can label the terms of a geometric sequence as $a_1, a_2, a_3$ and so on ($a_1 \neq 0$). The $n^{th}$ term is $a_n$ and the previous term is $a_{n-1}$.
+
+So:
 
 $$
-r = \dfrac{a_n}{a_{n-1}}, \qquad a_n = a_1 r^{n-1}
+a_n = r(a_{n-1}) \implies r = \dfrac{a_n}{a_{n-1}}
 $$
+
+That is, the common ratio can be found by dividing any term by its preceding term.
+
+---
+
+### 6.5.1 Rule for the $n^{th}$ Term of a G.P.
+
+Each term after the first term is an $r$ multiple of its preceding term. Thus, we have:
+
+$$
+a_2 = a_1 r = a_1 r^{2-1}
+$$
+
+$$
+a_3 = a_2 r = (a_1 r)r = a_1 r^2 = a_1 r^{3-1}
+$$
+
+$$
+a_4 = a_3 r = (a_1 r^2)r = a_1 r^3 = a_1 r^{4-1}
+$$
+
+$$
+\dots
+$$
+
+$$
+a_n = a_1 r^{n-1} \quad \text{which is the general term of a G.P.}
+$$
+
+---
 
 ### 6.5.2 Properties of G.P.
 
-1. Multiply/divide all terms by nonzero $k$ $\Rightarrow$ still a G.P.
-2. Reciprocals of a G.P. form a G.P.
-3. Raising each term to the same power preserves a G.P.
-4. $a, b, c$ in G.P. iff $b^2 = ac$.
-5. Positive G.P. $\Rightarrow$ logs form an A.P. (and conversely).
-6. Term-by-term product/quotient of two G.P.s is a G.P.
+(i) If each term of a G.P. is multiplied or divided by the same non-zero number $k$, then the resulting sequence is also a G.P.:  
+    (a) $k g_1, \; k g_2, \; k g_3, \; \dots$ are also in G.P.  
+    (b) $\dfrac{g_1}{k}, \; \dfrac{g_2}{k}, \; \dfrac{g_3}{k}, \; \dots$ are also in G.P.
 
-#### Example 12
+(ii) The reciprocals of the terms of a G.P. also form a G.P. That is, if $a, b, c$ are in G.P., then $\dfrac{1}{a}, \; \dfrac{1}{b}, \; \dfrac{1}{c}$ are also in G.P.
 
-$a_1 = -3$, $r = -2$: $a_8 = 384$.
+(iii) If each term of a G.P. is raised to the same power, the resulting numbers also form a G.P. That is, if $a, b, c$ are in G.P., then $a^n, \; b^n, \; c^n$ are also in G.P.
 
-#### Example 13
+(iv) Three numbers $a, b, c$ are in G.P. if and only if $b^2 = ac$.
 
-G.P. $3, 12, 48, \ldots$: $a_n = 3 \cdot 4^{n-1}$.
+(v) If the set of positive numbers $a_1, a_2, a_3, \dots, a_n, \dots$ are in G.P., then $\log a_1, \; \log a_2, \; \log a_3, \; \dots, \; \log a_n, \; \dots$ are in A.P. and vice-versa.
 
-#### Example 14
+(vi) Term by term multiplication or division of two G.Ps are again in G.P. That is, if $a_1, a_2, \dots$ and $b_1, b_2, \dots$ are in G.P., then $a_1 b_1, \; a_2 b_2, \; \dots$ and $\dfrac{a_1}{b_1}, \; \dfrac{a_2}{b_2}, \; \dots$ are also in G.P.
 
-$a_4 = 108$, $r = 3$ $\Rightarrow$ $a_1 = 4$, $a_{10} = 78732$.
+---
 
-#### Example 15
+### Example 12
+Find the eighth term of a geometric sequence for which $a_1 = -3$ and $r = -2$.
 
-$3, 6, 12, \ldots$: $r = 2$, $a_5 = 48$.
-
-#### Example 16
-
-$a_4 = \dfrac{8}{27}$, $a_7 = -\dfrac{64}{729}$ $\Rightarrow$ $r = -\dfrac{2}{3}$, $a_1 = -1$, so
+**Solution:**
+Here, $a_1 = -3, \; r = -2, \; n = 8$.
 
 $$
-a_n = (-1)^n \left(\dfrac{2}{3}\right)^{n-1}
+a_n = a_1 \cdot r^{n-1}
 $$
+
+$$
+a_8 = (-3) \cdot (-2)^{8-1} = (-3) \cdot (-2)^7
+$$
+
+$$
+a_8 = (-3) \cdot (-128) = 384
+$$
+
+---
+
+### Example 13
+Find the $n^{th}$ term of the G.P., $3, 12, 48, \dots$
+
+**Solution:**
+Here $a_1 = 3, \; r = \dfrac{12}{3} = 4$.
+
+$$
+a_n = a_1 \cdot r^{n-1}
+$$
+
+$$
+a_n = 3 \cdot 4^{n-1}
+$$
+
+---
+
+### Example 14
+Find the tenth term of the G.P., for which $a_4 = 108$ and $r = 3$.
+
+**Solution:**
+
+* **Step - 1: Find $a_1$.**  
+  Here, $n = 4, \; r = 3, \; a_4 = 108$.
+
+  $$
+  a_n = a_1 \cdot r^{n-1}
+  $$
+
+  $$
+  a_4 = a_1 \cdot 3^{4-1} \Rightarrow 108 = 27a_1 \implies a_1 = 4
+  $$
+
+* **Step - 2: Find $a_{10}$.**  
+  Here, $n = 10, \; a_1 = 4, \; r = 3$.
+
+  $$
+  a_n = a_1 \cdot r^{n-1}
+  $$
+
+  $$
+  a_{10} = 4 \cdot 3^{10-1} = 4 \cdot 3^9 = 4 \cdot (19683) = 78,732
+  $$
+
+---
+
+### Example 15
+Find the $5^{th}$ term of the G.P., $3, 6, 12, \dots$
+
+**Solution:**
+Here $a_1 = 3, \; a_2 = 6$, therefore $r = \dfrac{a_2}{a_1} = \dfrac{6}{3} = 2$.
+
+Using $a_n = a_1 r^{n-1}$ for $n = 5$:
+
+$$
+a_5 = a_1 r^{5-1} = 3 \cdot 2^{5-1} = 3 \cdot 2^4 = 3 \cdot 16 = 48
+$$
+
+---
+
+### Example 16
+Find $a_n$ if $a_4 = \dfrac{8}{27}$ and $a_7 = \dfrac{-64}{729}$ of a G.P.
+
+**Solution:**
+To find $a_n$ we have to find $a_1$ and $r$.
+
+Using $a_n = a_1 r^{n-1}$:
+
+$$
+a_4 = a_1 r^{4-1} = a_1 r^3 \implies a_1 r^3 = \dfrac{8}{27} \quad \text{--- (i)}
+$$
+
+$$
+a_7 = a_1 r^{7-1} = a_1 r^6 \implies a_1 r^6 = \dfrac{-64}{729} \quad \text{--- (ii)}
+$$
+
+Dividing (ii) by (i):
+
+$$
+\dfrac{a_1 r^6}{a_1 r^3} = \dfrac{-64/729}{8/27}
+$$
+
+$$
+r^3 = -\dfrac{64}{729} \times \dfrac{27}{8} = -\dfrac{8}{27} = \left(-\dfrac{2}{3}\right)^3
+$$
+
+$$
+\Rightarrow r = -\dfrac{2}{3} \quad \text{(taking only real value of } r\text{)}
+$$
+
+Put $r^3 = -\dfrac{8}{27}$ in (i) to obtain $a_1$:
+
+$$
+a_1 \left(-\dfrac{8}{27}\right) = \dfrac{8}{27} \implies a_1 = -1
+$$
+
+Now putting $a_1 = -1$ and $r = -\dfrac{2}{3}$ into $a_n = a_1 r^{n-1}$:
+
+$$
+a_n = (-1)\left(-\dfrac{2}{3}\right)^{n-1} = (-1)(-1)^{n-1} \cdot \left(\dfrac{2}{3}\right)^{n-1} = (-1)^n \left(\dfrac{2}{3}\right)^{n-1}
+$$
+
+---
+
+## EXERCISE 6.5 (Textbook Reference)
+
+1. Find the $6^{th}$ term of the G.P.: $-6, -3, -\dfrac{3}{2}, \dots$
+2. Find the $8^{th}$ term of the sequence: $3, 3^2, 3^3, \dots$
+3. The $n^{th}$ terms of the sequences $1, 2, 4, 8, \dots$ and $256, 128, 64, \dots$ are equal. Find $n$.

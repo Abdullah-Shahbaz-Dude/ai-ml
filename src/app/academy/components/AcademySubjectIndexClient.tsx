@@ -13,6 +13,8 @@ import CourseExtrasView from "../../ai-ml/components/CourseExtrasView";
 import CourseSyllabusView from "../../ai-ml/components/CourseSyllabusView";
 import { syllabusTrackFromModules } from "@/lib/content/syllabusFromModules";
 import AcademyLecturesView from "./AcademyLecturesView";
+import type { SubjectConcept } from "@/lib/content/concepts";
+import ConceptBookIndexView from "./ConceptBookIndexView";
 
 export type CourseIndexLesson = {
   label: string;
@@ -45,6 +47,7 @@ type Props = {
   activeView?: AcademyIndexView;
   videos?: AcademyVideosFile | null;
   extras?: CourseExtrasFile | null;
+  concepts?: SubjectConcept[] | null;
   /** Overrides the default `/academy/{grade}/{subject}` index URL. */
   baseHref?: string;
   /** Overrides the "{GRADE} • RIGOROUS CURRICULUM." hero line. */
@@ -106,6 +109,10 @@ const VIEW_COPY: Record<
     title: "Subject Resources",
     description: "Cheatsheets, formulas, and past-paper reference guides.",
   },
+  concepts: {
+    title: "Concept Library & Book Index",
+    description: "A–Z first-principles index of definitions, building blocks, theorems, and syllabus cross-references.",
+  },
 };
 
 export default function AcademySubjectIndexClient({
@@ -117,6 +124,7 @@ export default function AcademySubjectIndexClient({
   activeView = "theory",
   videos = null,
   extras = null,
+  concepts = null,
   baseHref = `/academy/${grade}/${subjectSlug}`,
   heroLine = `${grade.toUpperCase()} • RIGOROUS CURRICULUM.`,
   subjectTabs,
@@ -168,6 +176,7 @@ export default function AcademySubjectIndexClient({
     firstUncompleted?.href ||
     (allLessons.length > 0 ? allLessons[0].href : baseHref);
 
+  const showConcepts = activeView === "concepts";
   const showLecturesGallery =
     activeView === "lectures" && modules.length > 0;
   const showSyllabus = activeView === "syllabus";
@@ -401,6 +410,25 @@ export default function AcademySubjectIndexClient({
                 </span>
                 <span>Exam Prep & Resources</span>
               </Link>
+
+              <Link
+                href={`${baseHref}?view=concepts`}
+                scroll={false}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
+                  showConcepts
+                    ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
+                    : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414] dark:border dark:border-transparent"
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined text-base ${
+                    showConcepts ? "text-[#00D2B4]" : "text-slate-500"
+                  }`}
+                >
+                  menu_book
+                </span>
+                <span>Concept Library</span>
+              </Link>
             </div>
 
             {subjectTabs && subjectTabs.length > 0 && (
@@ -425,8 +453,15 @@ export default function AcademySubjectIndexClient({
               </div>
             )}
 
-            {/* TAB CONTENT: SYLLABUS, LECTURES, EXTRAS, OR CHAPTER VIEW */}
-            {showExtras && extrasKind ? (
+            {/* TAB CONTENT: CONCEPTS, SYLLABUS, LECTURES, EXTRAS, OR CHAPTER VIEW */}
+            {showConcepts ? (
+              <ConceptBookIndexView
+                subjectTitle={subjectTitle}
+                subjectSlug={subjectSlug}
+                concepts={concepts || []}
+                baseHref={baseHref}
+              />
+            ) : showExtras && extrasKind ? (
               <CourseExtrasView
                 kind={extrasKind}
                 title={copy.title}

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 440" width="100%" height="100%">
+  <defs>
+    <linearGradient id="afBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a101d"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="reluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="sigGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="tanhGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="geluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+    <filter id="plotShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="940" height="440" rx="16" fill="url(#afBg)" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Top Title Banner -->
+  <g transform="translate(470, 32)">
+    <text text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" letter-spacing="0.5">
+      Fundamental Activation Functions in Deep Learning
+    </text>
+    <text text-anchor="middle" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#94a3b8">
+      Non-linear transformations bending mathematical vector spaces into universal function approximators
+    </text>
+  </g>
+
+  <!-- ==================== PLOT 1: ReLU ==================== -->
+  <g transform="translate(35, 75)" filter="url(#plotShadow)">
+    <rect width="200" height="335" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    
+    <!-- Title & Formula -->
+    <rect x="12" y="12" width="176" height="46" rx="8" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-width="1"/>
+    <text x="100" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#38bdf8">1. ReLU</text>
+    <text x="100" y="47" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#bae6fd">f(x) = max(0, x)</text>
+    
+    <!-- Cartesian Axes: Center at (100, 195), Scale: 1 unit = 24px -->
+    <g transform="translate(0, 50)">
+      <!-- Grid lines -->
+      <line x1="20" y1="145" x2="180" y2="145" stroke="#334155" stroke-width="1.2"/>
+      <line x1="100" y1="40" x2="100" y2="200" stroke="#334155" stroke-width="1.2"/>
+      
+      <!-- Axis Labels -->
+      <text x="175" y="141" font-family="monospace" font-size="10" fill="#64748b">x</text>
+      <text x="105" y="52" font-family="monospace" font-size="10" fill="#64748b">y</text>
+      <text x="94" y="157" text-anchor="end" font-family="monospace" font-size="9" fill="#64748b">0</text>
+      <text x="148" y="157" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">+2</text>
+      <text x="52" y="157" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">-2</text>
+      
+      <!-- Curve: Flat 0 for x < 0, line y = x for x >= 0 -->
+      <!-- x from -3 (x=28) to 0 (x=100) y=145 -->
+      <!-- x from 0 (x=100, y=145) to +3 (x=172, y=73) -->
+      <line x1="24" y1="145" x2="100" y2="145" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+      <line x1="100" y1="145" x2="175" y2="70" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="100" cy="145" r="4.5" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- Properties Callout -->
+      <rect x="12" y="185" width="176" height="46" rx="6" fill="#1e293b" fill-opacity="0.6"/>
+      <text x="20" y="200" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#e2e8f0">• Range: [0, +∞)</text>
+      <text x="20" y="214" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#e2e8f0">• Derivative: 1 (x&gt;0), 0 (x&lt;0)</text>
+      <text x="20" y="226" font-family="system-ui, sans-serif" font-size="9" fill="#94a3b8">Default in hidden layers</text>
+    </g>
+  </g>
+
+  <!-- ==================== PLOT 2: Sigmoid ==================== -->
+  <g transform="translate(260, 75)" filter="url(#plotShadow)">
+    <rect width="200" height="335" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    
+    <!-- Title & Formula -->
+    <rect x="12" y="12" width="176" height="46" rx="8" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1"/>
+    <text x="100" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#34d399">2. Sigmoid</text>
+    <text x="100" y="47" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#a7f3d0">σ(x) = 1/(1 + e⁻ˣ)</text>
+    
+    <g transform="translate(0, 50)">
+      <!-- Grid & Asymptotes -->
+      <line x1="20" y1="145" x2="180" y2="145" stroke="#334155" stroke-width="1.2"/>
+      <line x1="100" y1="40" x2="100" y2="200" stroke="#334155" stroke-width="1.2"/>
+      <!-- Asymptotes at y=1 (y=85) and y=0 (y=145) -->
+      <line x1="20" y1="85" x2="180" y2="85" stroke="#059669" stroke-dasharray="3 3" stroke-width="1" stroke-opacity="0.5"/>
+      <text x="182" y="88" font-family="monospace" font-size="9" fill="#34d399">1.0</text>
+      <text x="94" y="117" text-anchor="end" font-family="monospace" font-size="9" fill="#34d399">0.5</text>
+      <circle cx="100" cy="115" r="3.5" fill="#34d399"/>
+      
+      <!-- Axis Labels -->
+      <text x="175" y="141" font-family="monospace" font-size="10" fill="#64748b">x</text>
+      <text x="94" y="157" text-anchor="end" font-family="monospace" font-size="9" fill="#64748b">0</text>
+      <text x="150" y="157" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">+3</text>
+      <text x="50" y="157" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">-3</text>
+      
+      <!-- Smooth Sigmoid Path -->
+      <path d="M 24 144 C 65 144, 75 138, 100 115 C 125 92, 135 86, 176 86" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Properties Callout -->
+      <rect x="12" y="185" width="176" height="46" rx="6" fill="#1e293b" fill-opacity="0.6"/>
+      <text x="20" y="200" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#e2e8f0">• Range: (0, 1)</text>
+      <text x="20" y="214" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#e2e8f0">• Output = Probabilities</text>
+      <text x="20" y="226" font-family="system-ui, sans-serif" font-size="9" fill="#94a3b8">Binary classification heads</text>
+    </g>
+  </g>
+
+  <!-- ==================== PLOT 3: Tanh ==================== -->
+  <g transform="translate(485, 75)" filter="url(#plotShadow)">
+    <rect width="200" height="335" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    
+    <!-- Title & Formula -->
+    <rect x="12" y="12" width="176" height="46" rx="8" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1"/>
+    <text x="100" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#fbbf24">3. Tanh</text>
+    <text x="100" y="47" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#fde68a">tanh(x) = (eˣ-e⁻ˣ)/(eˣ+e⁻ˣ)</text>
+    
+    <g transform="translate(0, 50)">
+      <!-- Grid & Asymptotes at y=+1 (y=80) and y=-1 (y=150) -->
+      <line x1="20" y1="115" x2="180" y2="115" stroke="#334155" stroke-width="1.2"/>
+      <line x1="100" y1="40" x2="100" y2="200" stroke="#334155" stroke-width="1.2"/>
+      <line x1="20" y1="75" x2="180" y2="75" stroke="#d97706" stroke-dasharray="3 3" stroke-width="1" stroke-opacity="0.5"/>
+      <line x1="20" y1="155" x2="180" y2="155" stroke="#d97706" stroke-dasharray="3 3" stroke-width="1" stroke-opacity="0.5"/>
+      <text x="182" y="78" font-family="monospace" font-size="9" fill="#fbbf24">+1</text>
+      <text x="182" y="158" font-family="monospace" font-size="9" fill="#fbbf24">-1</text>
+      
+      <!-- Axis Labels -->
+      <text x="175" y="111" font-family="monospace" font-size="10" fill="#64748b">x</text>
+      <text x="94" y="127" text-anchor="end" font-family="monospace" font-size="9" fill="#64748b">0</text>
+      <circle cx="100" cy="115" r="3.5" fill="#fbbf24"/>
+      
+      <!-- Smooth Tanh Path -->
+      <path d="M 24 153 C 65 153, 75 145, 100 115 C 125 85, 135 77, 176 77" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Properties Callout -->
+      <rect x="12" y="185" width="176" height="46" rx="6" fill="#1e293b" fill-opacity="0.6"/>
+      <text x="20" y="200" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#e2e8f0">• Range: (-1, +1)</text>
+      <text x="20" y="214" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#e2e8f0">• Zero-Centered symmetry</text>
+      <text x="20" y="226" font-family="system-ui, sans-serif" font-size="9" fill="#94a3b8">RNNs &amp; hidden representations</text>
+    </g>
+  </g>
+
+  <!-- ==================== PLOT 4: GELU ==================== -->
+  <g transform="translate(710, 75)" filter="url(#plotShadow)">
+    <rect width="200" height="335" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.2"/>
+    
+    <!-- Title & Formula -->
+    <rect x="12" y="12" width="176" height="46" rx="8" fill="#9333ea" fill-opacity="0.12" stroke="#9333ea" stroke-width="1"/>
+    <text x="100" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#c084fc">4. GELU</text>
+    <text x="100" y="47" text-anchor="middle" font-family="monospace" font-size="11" font-weight="600" fill="#e9d5ff">GELU(x) = x · Φ(x)</text>
+    
+    <g transform="translate(0, 50)">
+      <!-- Grid lines -->
+      <line x1="20" y1="145" x2="180" y2="145" stroke="#334155" stroke-width="1.2"/>
+      <line x1="100" y1="40" x2="100" y2="200" stroke="#334155" stroke-width="1.2"/>
+      
+      <!-- Axis Labels -->
+      <text x="175" y="141" font-family="monospace" font-size="10" fill="#64748b">x</text>
+      <text x="94" y="157" text-anchor="end" font-family="monospace" font-size="9" fill="#64748b">0</text>
+      <text x="148" y="157" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">+2</text>
+      <text x="52" y="157" text-anchor="middle" font-family="monospace" font-size="9" fill="#64748b">-2</text>
+      
+      <!-- GELU Curve: Flat near 0 for negative, gentle negative dip to -0.17 around x=-0.75, then linear slope 1 -->
+      <path d="M 24 145 C 55 145, 70 147, 85 149 C 93 150, 97 148, 100 145 C 115 130, 140 98, 174 72" fill="none" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="85" cy="149" r="3.5" fill="#e879f9" stroke="#0f172a" stroke-width="1.5"/>
+      <text x="75" y="162" font-family="monospace" font-size="8" fill="#e879f9">-0.17</text>
+
+      <!-- Properties Callout -->
+      <rect x="12" y="185" width="176" height="46" rx="6" fill="#1e293b" fill-opacity="0.6"/>
+      <text x="20" y="200" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#e2e8f0">• Smooth non-zero gradients</text>
+      <text x="20" y="214" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#e2e8f0">• Probabilistic gating</text>
+      <text x="20" y="226" font-family="system-ui, sans-serif" font-size="9" fill="#c084fc">Transformers: GPT &amp; BERT</text>
+    </g>
+  </g>
+</svg>

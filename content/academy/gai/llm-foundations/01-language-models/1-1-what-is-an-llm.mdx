@@ -1,7 +1,155 @@
 ---
 title: "1.1 What Is an LLM"
-description: "Subtopics: Language Modelling, What LLMs Can Do and Limitations."
+description: "From biological inspiration to artificial neurons, layers, and the modern Large Language Model architecture."
 order: 1
 reference: "Alammar & Grootendorst, Hands-On Large Language Models, Ch. 1"
-subtopics: ["Language Modelling", "What LLMs Can Do", "Limitations"]
+subtopics: ["Language Modelling", "Neural Network Foundations of LLMs", "What LLMs Can Do", "Limitations"]
 ---
+
+> **Book reference:** Alammar & Grootendorst, *Hands-On Large Language Models*, Chapter 1.
+
+Before dissecting complex generative architectures like GPT, Claude, or LLaMA, we must answer two fundamental questions:
+1. **What is an LLM at a high level?**
+2. **What is the mathematical engine running under the hood?**
+
+An LLM is not magic; it is an astronomical assembly of simple mathematical computing units—**artificial neurons**—working together through matrix transformations and activation functions.
+
+---
+
+### 1.1.1 Language Modelling: The Core Task
+
+At its core, a **Language Model (LM)** is a statistical or mathematical system that assigns probabilities to sequences of words (or tokens):
+
+$$P(w_1, w_2, \dots, w_T) = \prod_{t=1}^{T} P(w_t \mid w_1, w_2, \dots, w_{t-1})$$
+
+Given the prompt:
+> *"The capital of France is ___"*
+
+The model computes a probability distribution over its vocabulary:
+- $P(\text{"Paris"} \mid \text{prompt}) = 0.94$
+- $P(\text{"Lyon"} \mid \text{prompt}) = 0.02$
+- $P(\text{"banana"} \mid \text{prompt}) = 0.000001$
+
+#### What makes it "Large"?
+1. **Parameter Scale**: Traditional neural networks have thousands or millions of parameters. Large Language Models have tens to hundreds of **billions** of parameters.
+2. **Data Scale**: Pre-trained on trillions of tokens from books, codebases, academic papers, and the open web.
+3. **Emergent Capabilities**: At scale, models exhibit few-shot learning, cross-lingual reasoning, translation, and structured code synthesis without task-specific retraining.
+
+---
+
+### 1.1.2 The Atomic Engine: Artificial Neurons
+
+To understand how an LLM can predict the next word or reason about complex logic, you must look at its basic building block: the **artificial neuron** (or perceptron).
+
+![Anatomy of an Artificial Neuron](/images/concepts/single-artificial-neuron.svg)
+
+An artificial neuron is a mathematical function defined by five elements:
+1. **Inputs ($x_i$):** Numerical values passed into the neuron.
+2. **Weights ($w_i$):** Learned dials that scale the importance of each input.
+3. **Summation ($\sum$):** Aggregates the weighted evidence:
+   $$\sum_{i=1}^{n} x_i w_i$$
+4. **Bias ($b$):** An adjustable threshold that shifts the activation curve independently of the inputs:
+   $$z = \sum_{i=1}^{n} x_i w_i + b$$
+5. **Activation Function ($\sigma$ or $f$):** Introduces non-linearity, enabling the model to learn complex patterns:
+   $$y = f(z)$$
+
+#### Step-by-Step Calculation
+Suppose a neuron receives 3 inputs with the following configuration:
+- Inputs: $x_1 = 2$, $x_2 = 4$, $x_3 = 3$
+- Weights: $w_1 = 0.5$, $w_2 = 0.2$, $w_3 = 0.8$
+- Bias: $b = 0.5$
+
+1. **Multiply inputs by weights:**
+   $$x_1 w_1 = 2 \times 0.5 = 1.0$$
+   $$x_2 w_2 = 4 \times 0.2 = 0.8$$
+   $$x_3 w_3 = 3 \times 0.8 = 2.4$$
+
+2. **Compute weighted sum:**
+   $$z_{\text{sum}} = 1.0 + 0.8 + 2.4 = 4.2$$
+
+3. **Add the bias:**
+   $$z = 4.2 + 0.5 = 4.7$$
+
+4. **Pass through activation function:**
+   - With a Linear activation: $y = 4.7$
+   - With ReLU ($\max(0, z)$): $y = 4.7$
+   - With Sigmoid ($\frac{1}{1 + e^{-4.7}}$): $y \approx 0.991$
+
+---
+
+### Interactive Laboratory: Experiment with a Neuron
+
+Use the live simulator below to experiment with input weights, bias shifts, and activation functions. Observe in real-time how changing a weight scales an input's contribution, and how the bias slides the neuron's firing threshold:
+
+:::sim{type="neuron-lab"}
+:::
+
+> **Deep Dive Notes:**  
+> • For network layers, universal approximation, and matrix propagation, see [The Structure of a Neural Network: From Neuron to Network](/concepts/ai-ml/structure-of-a-neural-network).  
+> • For why non-linear activations prevent linear collapse and how GELU and Softmax power LLMs, see [Activation Functions in Neural Networks: The Engine of Non-Linearity](/concepts/ai-ml/activation-functions).
+
+---
+
+### 1.1.3 How Neurons Connect to Form LLMs
+
+A single neuron can only separate data linearly. But when millions of neurons are organized into **layers**, they form deep neural networks capable of approximating any continuous function:
+
+![Neural Networks & Deep Learning Architecture](/images/concepts/deep-neural-network-architecture.svg)
+
+In vectorized matrix notation, an entire layer computes:
+$$\mathbf{Z} = \mathbf{X} \mathbf{W} + \mathbf{b}$$
+$$\mathbf{H} = \sigma(\mathbf{Z})$$
+
+#### Where do these neurons live in a Transformer?
+Modern LLMs (like GPT-4, LLaMA-3, and Gemini) are based on the **Transformer architecture**. Inside every single Transformer decoder layer, there are two primary sub-blocks:
+1. **Multi-Head Self-Attention:** Computes dynamic relationships and context between all tokens in the sequence.
+2. **Feed-Forward Network (FFN):** A two-layer dense neural network with an activation function (such as GeLU or SwiGLU).
+
+$$\text{FFN}(x) = \sigma(x \mathbf{W}_1 + \mathbf{b}_1) \mathbf{W}_2 + \mathbf{b}_2$$
+
+The FFN layers contain approximately **two-thirds of all the parameters** in an LLM! They act as associative memory banks where the model stores factual knowledge, patterns, and representations.
+
+![Transformer Block and Feed-Forward Neural Network](/images/concepts/transformer-ffn-neurons.svg)
+
+---
+
+### 1.1.4 What LLMs Can Do
+
+Because LLMs compress and model linguistic and semantic representations across billions of parameters, they excel at:
+- **Generation & Completion:** Writing code, prose, documentation, and structured formats (JSON, YAML, SQL).
+- **Transformation:** Translating across languages, refactoring code, altering tone, and reformatting data.
+- **Extraction & Summarization:** Distilling lengthy documents, pulling key entity-relationship graphs, and synthesising literature.
+- **In-Context Learning:** Adapting to new tasks on the fly when provided with a few illustrative examples (*few-shot prompting*).
+
+---
+
+### 1.1.5 Critical Limitations & Failure Modes
+
+Understanding what an LLM *cannot* do is equally important for engineering robust applications:
+
+1. **Hallucination:** LLMs maximize probability, not objective truth. If factual details are missing or conflicting in its training data, it may generate fluent, highly plausible falsehoods.
+2. **Context Window Limits:** Although modern context windows have expanded to 128k, 1M, or 2M tokens, retrieval degradation ("needle in a haystack" loss) can still occur.
+3. **Static Knowledge:** The weights are frozen after training. An LLM does not know events past its training cutoff unless paired with external search tools or Retrieval-Augmented Generation (RAG).
+4. **Stochastic Nature:** Identical prompts may yield different outputs unless the sampling temperature is set strictly to 0, making deterministic debugging a key engineering consideration.
+
+---
+
+### Self-Assessment & Review
+
+<details>
+<summary><strong>1. Why is an activation function essential in a neural network?</strong></summary>
+
+Without non-linear activation functions (like ReLU, GeLU, or Sigmoid), stacking multiple linear layers $\mathbf{W}_2(\mathbf{W}_1 \mathbf{X} + \mathbf{b}_1) + \mathbf{b}_2$ simply collapses algebraically into a single linear transformation $\mathbf{W}' \mathbf{X} + \mathbf{b}'$. Non-linearities allow the network to bend decision boundaries and represent arbitrarily complex non-linear functions.
+</details>
+
+<details>
+<summary><strong>2. In the weighted sum calculation $z = \sum w_i x_i + b$, what is the role of the bias $b$?</strong></summary>
+
+The bias acts as an independent offset that allows the neuron to activate even when all inputs $x_i = 0$. In geometric terms, it shifts the activation function along the axis without changing the slope or steepness dictated by the weights.
+</details>
+
+<details>
+<summary><strong>3. Where do standard feed-forward neurons appear in the Transformer architecture?</strong></summary>
+
+Inside every Transformer block, following the Multi-Head Attention layer. The Feed-Forward Network (FFN) applies two dense linear transformations with an activation function to every token position, comprising the majority of parameter storage in the model.
+</details>

@@ -1,35 +1,105 @@
 ---
-title: "6.6 Geometric Mean"
-description: "Geometric mean between two numbers and inserting n G.M.s."
+title: "6.6 Geometric Mean (G.M.)"
+description: "Geometric mean definition, derivation, n geometric means between two numbers, and Example 17."
 order: 6
 ---
 
 ## 6.6 Geometric Mean (G.M.)
 
-$G$ is a G.M. between $a$ and $b$ if $a, G, b$ are in G.P.:
+A number $G$ is said to be a **geometric mean (G.M.)** between two numbers $a$ and $b$ if $a, G, b$ are in G.P. Therefore:
 
 $$
-G = \pm\sqrt{ab}
+\dfrac{G}{a} = \dfrac{b}{G}
 $$
 
-$G_1, \ldots, G_n$ are $n$ G.M.s between $a$ and $b$ if $a, G_1, \ldots, G_n, b$ form a G.P.
-
-#### Example 17
-
-Insert three G.M.s between $2$ and $\dfrac{1}{2}$.
-
-**Solution**
-
-$2, G_1, G_2, G_3, \dfrac{1}{2}$ is a G.P. with $n = 5$:
-
 $$
-\dfrac{1}{2} = 2r^4 \implies r^4 = \dfrac{1}{4} \implies r = \pm\dfrac{1}{\sqrt{2}}
+\Rightarrow G^2 = ab
 $$
 
-(also complex roots $\pm\dfrac{i}{\sqrt{2}}$). For real $r = \dfrac{1}{\sqrt{2}}$:
-
 $$
-G_1 = \sqrt{2},\quad G_2 = 1,\quad G_3 = \dfrac{1}{\sqrt{2}}
+\Rightarrow G = \pm\sqrt{ab}
 $$
 
-For $r = -\dfrac{1}{\sqrt{2}}$: $G_1 = -\sqrt{2}$, $G_2 = 1$, $G_3 = -\dfrac{1}{\sqrt{2}}$.
+> **Note:** $G_1, G_2, G_3, \dots, G_n$ are said to be $n$ G.Ms. between two numbers $a$ and $b$ if:
+> $$
+> a, \; G_1, \; G_2, \; G_3, \; \dots, \; G_n, \; b \quad \text{are in G.P.}
+> $$
+
+---
+
+### Example 17
+Insert three G.Ms. between $2$ and $\dfrac{1}{2}$.
+
+**Solution:**
+Let $G_1, G_2, G_3$ be three G.Ms. between $2$ and $\dfrac{1}{2}$. Therefore:
+
+$$
+2, \; G_1, \; G_2, \; G_3, \; \dfrac{1}{2} \quad \text{are in G.P.}
+$$
+
+Here $a_1 = 2$, $a_5 = \dfrac{1}{2}$ and $n = 5$.
+
+Using $a_n = a_1 r^{n-1}$:
+
+$$
+a_5 = a_1 r^{5-1} \Rightarrow a_5 = a_1 r^4 \quad \text{--- (i)}
+$$
+
+Substituting the values of $a_5$ and $a_1$ in (i):
+
+$$
+\dfrac{1}{2} = 2r^4 \implies r^4 = \dfrac{1}{4} \quad \text{--- (ii)}
+$$
+
+Taking the square root of (ii):
+
+$$
+r^2 = \pm\dfrac{1}{2}
+$$
+
+We have:
+
+$$
+r^2 = \dfrac{1}{2} \quad \text{or} \quad r^2 = -\dfrac{1}{2} = \dfrac{i^2}{2} \quad (\because -1 = i^2)
+$$
+
+$$
+\Rightarrow r = \pm\dfrac{1}{\sqrt{2}} \quad \text{or} \quad r = \pm\dfrac{i}{\sqrt{2}}
+$$
+
+Calculating the terms for each branch:
+
+* **Case 1: When $r = \dfrac{1}{\sqrt{2}}$:**
+  $$
+  G_1 = 2\left(\dfrac{1}{\sqrt{2}}\right) = \sqrt{2}, \quad G_2 = 2\left(\dfrac{1}{\sqrt{2}}\right)^2 = 1, \quad G_3 = 2\left(\dfrac{1}{\sqrt{2}}\right)^3 = \dfrac{1}{\sqrt{2}}
+  $$
+
+* **Case 2: When $r = -\dfrac{1}{\sqrt{2}}$:**
+  $$
+  G_1 = 2\left(-\dfrac{1}{\sqrt{2}}\right) = -\sqrt{2}, \quad G_2 = 2\left(-\dfrac{1}{\sqrt{2}}\right)^2 = 1, \quad G_3 = 2\left(-\dfrac{1}{\sqrt{2}}\right)^3 = -\dfrac{1}{\sqrt{2}}
+  $$
+
+* **Case 3: When $r = \dfrac{i}{\sqrt{2}}$:**
+  $$
+  G_1 = 2\left(\dfrac{i}{\sqrt{2}}\right) = \sqrt{2}i, \quad G_2 = 2\left(\dfrac{i}{\sqrt{2}}\right)^2 = -1, \quad G_3 = 2\left(\dfrac{i}{\sqrt{2}}\right)^3 = -\dfrac{i}{\sqrt{2}}
+  $$
+
+* **Case 4: When $r = -\dfrac{i}{\sqrt{2}}$:**
+  $$
+  G_1 = 2\left(-\dfrac{i}{\sqrt{2}}\right) = -\sqrt{2}i, \quad G_2 = 2\left(-\dfrac{i}{\sqrt{2}}\right)^2 = -1, \quad G_3 = 2\left(-\dfrac{i}{\sqrt{2}}\right)^3 = \dfrac{i}{\sqrt{2}}
+  $$
+
+> **Note:** The real values of $r$ are usually taken but here other cases are considered to widen the outlook of the students.
+
+---
+
+## EXERCISE 6.6 (Textbook Reference)
+
+1. Find G.M. between:  
+   (i) $-2$ and $8$  
+   (ii) $-2i$ and $8i$  
+   (iii) $6$ and $9$
+
+2. Insert four real geometric means between $3$ and $96$.
+3. If both $x$ and $y$ are positive distinct real numbers, show that the geometric mean between $x$ and $y$ is less than their arithmetic mean ($G < A$).
+4. For what value of $n$ is $\dfrac{a^n+b^n}{a^{n-1}+b^{n-1}}$ the positive geometric mean between $a$ and $b$?
