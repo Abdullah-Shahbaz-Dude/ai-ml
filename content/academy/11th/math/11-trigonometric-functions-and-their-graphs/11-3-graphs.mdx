@@ -1,35 +1,97 @@
 ---
-title: "11.4 Graphs of Trigonometric Functions"
-description: "Graphs and properties of sine, cosine, and tangent."
+title: "11.3 Graphs of Trigonometric Functions"
+description: "Tables of values, coordinate curves, continuity, and complete properties of sine, cosine, and tangent graphs."
 order: 3
 ---
 
-## 11.4 Values and Graphs
+## 11.3.1 Graph and Properties of the Sine Function
 
-Using allied-angle identities, values at standard angles extend to $\pm 30^\circ$, $\pm 45^\circ$, …, $\pm 360^\circ$ and their supplements.
+To plot the graph of the sine function $y = \sin x$ from $-2\pi$ to $2\pi$ ($-360^\circ$ to $360^\circ$), we follow systematic graphing steps:
 
-**Graphing steps:** build $(x,y)$ tables; plot angle on the $x$-axis and function value on the $y$-axis; join with a smooth curve. Trig graphs are continuous on their domains and repeat by periodicity.
+1. Construct a table of ordered pairs $(x, y)$ where $x$ is the angle in radians (or degrees) and $y = \sin x$.
+2. Measure angles along the horizontal $x$-axis.
+3. Plot function values along the vertical $y$-axis.
+4. Connect plotted coordinates with a smooth, continuous wave curve.
 
-### 11.4.2 Graph of $y = \sin x$
+#### Table of Ordered Pairs for $y = \sin x$ ($0 \le x \le 2\pi$)
 
-Range $[-1,1]$; period $2\pi$. One cycle on $[0, 2\pi]$; amplitude $1$.
+| $x$ (rad) | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ | $\frac{2\pi}{3}$ | $\frac{5\pi}{6}$ | $\pi$ | $\frac{7\pi}{6}$ | $\frac{4\pi}{3}$ | $\frac{3\pi}{2}$ | $\frac{5\pi}{3}$ | $\frac{11\pi}{6}$ | $2\pi$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $x$ (deg) | $0^\circ$ | $30^\circ$ | $60^\circ$ | $90^\circ$ | $120^\circ$ | $150^\circ$ | $180^\circ$ | $210^\circ$ | $240^\circ$ | $270^\circ$ | $300^\circ$ | $330^\circ$ | $360^\circ$ |
+| $y = \sin x$ | $0$ | $0.5$ | $0.87$ | $1$ | $0.87$ | $0.5$ | $0$ | $-0.5$ | $-0.87$ | $-1$ | $-0.87$ | $-0.5$ | $0$ |
 
-**Properties:**
+#### Continuity and Extension
 
-- Domain $\mathbb{R}$; range $[-1,1]$; continuous; period $2\pi$; odd
-- Max $1$ at $x = \dfrac{\pi}{2} + 2n\pi$; min $-1$ at $x = \dfrac{3\pi}{2} + 2n\pi$
-- $x$-intercepts at $x = n\pi$; $y$-intercept $0$; amplitude $1$
+The curve of $y = \sin x$ is a smooth wave with no sharp corners, breaks, or jumps throughout its entire domain. This behavior is called **continuity**. Because the fundamental period of sine is $2\pi$, the fundamental cycle on $[0, 2\pi]$ repeats identically in both positive and negative directions across intervals of length $2\pi$.
 
-### 11.4.3 Graph of $y = \cos x$
+#### 11 Properties of the Sine Graph ($y = \sin x$)
 
-Same domain/range/period/amplitude as sine; **even** (symmetric about $y$-axis).
+1. **Domain:** The domain is the set of all real numbers, $(-\infty < x < \infty)$.
+2. **Range:** The range includes all real numbers from $-1$ to $1$, inclusive: $[-1, 1]$.
+3. **Continuity:** The graph of the sine function is continuous for all real numbers.
+4. **Period:** The period of the sine function is $2\pi$. Mathematically: $\sin(x + 2\pi) = \sin x$.
+5. **Symmetry (Odd Function):** Sine is an odd function; its graph is symmetric about the origin: $\sin(-x) = -\sin x$.
+6. **Maximum Value:** The maximum value is $+1$, occurring at $x = \frac{\pi}{2} + 2n\pi$, where $n \in \mathbb{Z}$.
+7. **Minimum Value:** The minimum value is $-1$, occurring at $x = \frac{3\pi}{2} + 2n\pi$, where $n \in \mathbb{Z}$.
+8. **$x$-Intercepts:** The curve crosses the $x$-axis at $x = n\pi$, where $n \in \mathbb{Z}$.
+9. **$y$-Intercept:** The $y$-intercept is $(0, 0)$.
+10. **Amplitude:** The amplitude of the sine function is $1$ (maximum vertical displacement from the midline $y = 0$).
+11. **Unit Circle Relation:** On the unit circle, $\sin\theta$ equals the vertical $y$-coordinate of the terminal point $P(x, y)$.
 
-- Max $1$ at $x = 2n\pi$; min $-1$ at $x = (2n+1)\pi$
-- $x$-intercepts at $x = \dfrac{\pi}{2} + n\pi$; $y$-intercept $1$
+---
 
-### 11.4.4 Graph of $y = \tan x$
+## 11.3.2 Graph and Properties of the Cosine Function
 
-Undefined at $x = (2n+1)\dfrac{\pi}{2}$ (vertical asymptotes). Period $\pi$; odd; range $\mathbb{R}$; no amplitude (no max/min).
+Because $\cos x = \sin\left(x + \frac{\pi}{2}\right)$, the graph of $y = \cos x$ is identical in wave shape to the sine wave, but horizontally phase-shifted to the left by $\frac{\pi}{2}$ radians ($90^\circ$). The graph is bounded between the horizontal lines $y = 1$ and $y = -1$.
 
-- As $x \to \bigl(\dfrac{\pi}{2}\bigr)^-$, $\tan x \to +\infty$; as $x \to \bigl(\dfrac{\pi}{2}\bigr)^+$, $\tan x \to -\infty$
-- $x$-intercepts at $x = n\pi$; $y$-intercept $0$
+#### Table of Ordered Pairs for $y = \cos x$ ($0 \le x \le 2\pi$)
+
+| $x$ (rad) | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}$ | $\frac{2\pi}{3}$ | $\frac{5\pi}{6}$ | $\pi$ | $\frac{7\pi}{6}$ | $\frac{4\pi}{3}$ | $\frac{3\pi}{2}$ | $\frac{5\pi}{3}$ | $\frac{11\pi}{6}$ | $2\pi$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $x$ (deg) | $0^\circ$ | $30^\circ$ | $60^\circ$ | $90^\circ$ | $120^\circ$ | $150^\circ$ | $180^\circ$ | $210^\circ$ | $240^\circ$ | $270^\circ$ | $300^\circ$ | $330^\circ$ | $360^\circ$ |
+| $y = \cos x$ | $1$ | $0.87$ | $0.5$ | $0$ | $-0.5$ | $-0.87$ | $-1$ | $-0.87$ | $-0.5$ | $0$ | $0.5$ | $0.87$ | $1$ |
+
+#### 11 Properties of the Cosine Graph ($y = \cos x$)
+
+1. **Domain:** The domain is the set of all real numbers, $(-\infty < x < \infty)$.
+2. **Range:** The range includes all real numbers from $-1$ to $1$, inclusive: $[-1, 1]$.
+3. **Continuity:** The graph of the cosine function is continuous for all real numbers.
+4. **Period:** The period of the cosine function is $2\pi$. Mathematically: $\cos(x + 2\pi) = \cos x$.
+5. **Symmetry (Even Function):** Cosine is an even function; its graph is symmetric about the $y$-axis: $\cos(-x) = \cos x$.
+6. **Maximum Value:** The maximum value is $+1$, occurring at $x = 2n\pi$ (even multiples of $\pi$), where $n \in \mathbb{Z}$.
+7. **Minimum Value:** The minimum value is $-1$, occurring at $x = (2n + 1)\pi$ (odd multiples of $\pi$), where $n \in \mathbb{Z}$.
+8. **$x$-Intercepts:** The curve crosses the $x$-axis at odd multiples of $\frac{\pi}{2}$: $x = (2n + 1)\frac{\pi}{2} = \frac{\pi}{2} + n\pi$, where $n \in \mathbb{Z}$.
+9. **$y$-Intercept:** The $y$-intercept is $(0, 1)$.
+10. **Amplitude:** The amplitude of the cosine function is $1$.
+11. **Unit Circle Relation:** On the unit circle, $\cos\theta$ equals the horizontal $x$-coordinate of the terminal point $P(x, y)$.
+
+---
+
+## 11.3.3 Graph and Properties of the Tangent Function
+
+Because $\tan x = \frac{\sin x}{\cos x}$, the function is undefined wherever $\cos x = 0$, producing vertical asymptotes at odd multiples of $\frac{\pi}{2}$.
+
+#### Asymptotic Behaviour Near Vertical Discontinuities
+
+- As $x \to \left(\frac{\pi}{2}\right)^-$ (approaching $90^\circ$ from the left in Quadrant I), $\tan x \to +\infty$.
+- As $x \to \left(\frac{\pi}{2}\right)^+$ (approaching $90^\circ$ from the right in Quadrant II), $\tan x \to -\infty$.
+- As $x \to \left(-\frac{\pi}{2}\right)^-$ (approaching $-90^\circ$ from the left in Quadrant II), $\tan x \to +\infty$.
+- As $x \to \left(-\frac{\pi}{2}\right)^+$ (approaching $-90^\circ$ from the right in Quadrant IV), $\tan x \to -\infty$.
+
+#### Table of Ordered Pairs for $y = \tan x$ ($0 \le x \le \pi$)
+
+| $x$ (rad) | $0$ | $\frac{\pi}{6}$ | $\frac{\pi}{3}$ | $\frac{\pi}{2}^-$ | $\frac{\pi}{2}^+$ | $\frac{2\pi}{3}$ | $\frac{5\pi}{6}$ | $\pi$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| $x$ (deg) | $0^\circ$ | $30^\circ$ | $60^\circ$ | $90^\circ - 0$ | $90^\circ + 0$ | $120^\circ$ | $150^\circ$ | $180^\circ$ |
+| $y = \tan x$ | $0$ | $0.58$ | $1.73$ | $+\infty$ | $-\infty$ | $-1.73$ | $-0.58$ | $0$ |
+
+#### 8 Properties of the Tangent Graph ($y = \tan x$)
+
+1. **Domain:** The domain is all real numbers except odd multiples of $\frac{\pi}{2}$: $\mathbb{R} \setminus \left\{ (2n + 1)\frac{\pi}{2} \;\middle|\; n \in \mathbb{Z} \right\}$.
+2. **Range:** The range includes all real numbers: $(-\infty, \infty) = \mathbb{R}$.
+3. **Discontinuity:** The graph is not continuous across $\mathbb{R}$. It breaks with vertical asymptotes at $x = (2n + 1)\frac{\pi}{2}$, $n \in \mathbb{Z}$.
+4. **Period:** The fundamental period is $\pi$. Mathematically: $\tan(x + \pi) = \tan x$.
+5. **Symmetry (Odd Function):** Tangent is an odd function; its branches are symmetric about the origin: $\tan(-x) = -\tan x$.
+6. **$x$-Intercepts:** The curve passes through the $x$-axis at integral multiples of $\pi$: $x = n\pi$, where $n \in \mathbb{Z}$.
+7. **$y$-Intercept:** The $y$-intercept is $(0, 0)$.
+8. **Amplitude:** The amplitude is **undefined** because the tangent function increases and decreases without bound (no maximum or minimum values).

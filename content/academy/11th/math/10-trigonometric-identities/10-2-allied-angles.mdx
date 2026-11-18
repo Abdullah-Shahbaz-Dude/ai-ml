@@ -1,62 +1,196 @@
 ---
 title: "10.2 Allied Angles"
-description: "Trigonometric ratios of allied angles and the quadrant memory device."
+description: "Trigonometric ratios of allied angles, odd and even multiple rules, quadrant sign device, and exact value simplifications."
 order: 2
 ---
 
-## 10.2 Trigonometric Ratios of Allied Angles
+## 10.2.1 Concept and Formulas of Allied Angles
 
-Angles $\alpha$ and $\beta$ are **allied** if $\alpha \pm \beta = n\cdot 90^\circ$ for $n \in \mathbb{Z}$. Examples: $\pm\alpha$, $90^\circ\pm\alpha$, $180^\circ\pm\alpha$, $270^\circ\pm\alpha$, $360^\circ\pm\alpha$.
+Allied angles allow us to reduce the trigonometric evaluation of large positive or negative angles to standard acute reference angles.
 
-Key identities:
+Two angles $\alpha$ and $\beta$ are said to be **allied angles** if their sum or difference is an integral multiple of a right angle ($90^\circ$ or $\frac{\pi}{2}$):
 
 $$
-\begin{align*}
-\sin\bigl(\tfrac{\pi}{2}-\theta\bigr) &= \cos\theta, &
-\cos\bigl(\tfrac{\pi}{2}-\theta\bigr) &= \sin\theta, &
-\tan\bigl(\tfrac{\pi}{2}-\theta\bigr) &= \cot\theta \\
-\sin\bigl(\tfrac{\pi}{2}+\theta\bigr) &= \cos\theta, &
-\cos\bigl(\tfrac{\pi}{2}+\theta\bigr) &= -\sin\theta, &
-\tan\bigl(\tfrac{\pi}{2}+\theta\bigr) &= -\cot\theta \\
-\sin(\pi-\theta) &= \sin\theta, &
-\cos(\pi-\theta) &= -\cos\theta, &
-\tan(\pi-\theta) &= -\tan\theta \\
-\sin(\pi+\theta) &= -\sin\theta, &
-\cos(\pi+\theta) &= -\cos\theta, &
-\tan(\pi+\theta) &= \tan\theta \\
-\sin\bigl(\tfrac{3\pi}{2}-\theta\bigr) &= -\cos\theta, &
-\cos\bigl(\tfrac{3\pi}{2}-\theta\bigr) &= -\sin\theta \\
-\sin(2\pi-\theta) &= -\sin\theta, &
-\cos(2\pi-\theta) &= \cos\theta, &
-\tan(2\pi-\theta) &= -\tan\theta
-\end{align*}
+\alpha \pm \beta = n\left(\frac{\pi}{2}\right) = n(90^\circ), \quad n \in \mathbb{Z}
 $$
 
-**Memory device:**
+For any given angle $\theta$, common allied angles include:
+$$
+-\theta, \quad 90^\circ \pm \theta, \quad 180^\circ \pm \theta, \quad 270^\circ \pm \theta, \quad 360^\circ \pm \theta
+$$
 
-1. Odd multiples of $\dfrac{\pi}{2}$: ratios become co-ratios ($\sin\leftrightarrow\cos$, etc.).
-2. Even multiples of $\dfrac{\pi}{2}$: ratios stay the same type.
-3. Sign follows the quadrant of the terminal arm (ASTC: All–Sin–Tan–Cos positive).
+Using the Fundamental Law of Trigonometry $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$ and its primary deductions, we establish the following identities:
 
-| Angle form | Quadrant |
-| :--- | :---: |
-| $\dfrac{\pi}{2}-\theta$ | I |
-| $\dfrac{\pi}{2}+\theta$ or $\pi-\theta$ | II |
-| $\pi+\theta$ or $\dfrac{3\pi}{2}-\theta$ | III |
-| $\dfrac{3\pi}{2}+\theta$ or $2\pi-\theta$ | IV |
+| Angle | Sine | Cosine | Tangent |
+| :--- | :--- | :--- | :--- |
+| $\frac{\pi}{2} - \theta$ ($90^\circ - \theta$) | $\sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta$ | $\cos\left(\frac{\pi}{2} - \theta\right) = \sin\theta$ | $\tan\left(\frac{\pi}{2} - \theta\right) = \cot\theta$ |
+| $\frac{\pi}{2} + \theta$ ($90^\circ + \theta$) | $\sin\left(\frac{\pi}{2} + \theta\right) = \cos\theta$ | $\cos\left(\frac{\pi}{2} + \theta\right) = -\sin\theta$ | $\tan\left(\frac{\pi}{2} + \theta\right) = -\cot\theta$ |
+| $\pi - \theta$ ($180^\circ - \theta$) | $\sin(\pi - \theta) = \sin\theta$ | $\cos(\pi - \theta) = -\cos\theta$ | $\tan(\pi - \theta) = -\tan\theta$ |
+| $\pi + \theta$ ($180^\circ + \theta$) | $\sin(\pi + \theta) = -\sin\theta$ | $\cos(\pi + \theta) = -\cos\theta$ | $\tan(\pi + \theta) = \tan\theta$ |
+| $\frac{3\pi}{2} - \theta$ ($270^\circ - \theta$) | $\sin\left(\frac{3\pi}{2} - \theta\right) = -\cos\theta$ | $\cos\left(\frac{3\pi}{2} - \theta\right) = -\sin\theta$ | $\tan\left(\frac{3\pi}{2} - \theta\right) = \cot\theta$ |
+| $\frac{3\pi}{2} + \theta$ ($270^\circ + \theta$) | $\sin\left(\frac{3\pi}{2} + \theta\right) = -\cos\theta$ | $\cos\left(\frac{3\pi}{2} + \theta\right) = \sin\theta$ | $\tan\left(\frac{3\pi}{2} + \theta\right) = -\cot\theta$ |
+| $2\pi - \theta$ ($360^\circ - \theta$) | $\sin(2\pi - \theta) = -\sin\theta$ | $\cos(2\pi - \theta) = \cos\theta$ | $\tan(2\pi - \theta) = -\tan\theta$ |
+| $2\pi + \theta$ ($360^\circ + \theta$) | $\sin(2\pi + \theta) = \sin\theta$ | $\cos(2\pi + \theta) = \cos\theta$ | $\tan(2\pi + \theta) = \tan\theta$ |
+
+> [!NOTE]
+> The exact same transformation rules apply to the reciprocal trigonometric functions:
+> $$
+> \csc\theta = \frac{1}{\sin\theta}, \quad \sec\theta = \frac{1}{\cos\theta}, \quad \cot\theta = \frac{1}{\tan\theta}
+> $$
+
+## 10.2.2 The Quadrant Device for Evaluating Allied Angles
+
+Allied angle relationships can be quickly evaluated using the following three-step device:
+
+#### Rule 1: Multiples of Right Angles
+- **Odd multiples of right angles:** If $\theta$ is added to or subtracted from an odd multiple of $90^\circ$ (i.e. $(2n + 1)\frac{\pi}{2}$ where $n \in \mathbb{Z}$), the trigonometric ratio transforms into its **co-ratio** and vice versa:
+  $$
+  \sin \longleftrightarrow \cos, \quad \tan \longleftrightarrow \cot, \quad \sec \longleftrightarrow \csc
+  $$
+  For example: $\sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta$ and $\cos\left(\frac{3\pi}{2} + \theta\right) = \sin\theta$.
+- **Even multiples of right angles:** If $\theta$ is added to or subtracted from an even multiple of $90^\circ$ (i.e. $2n\left(\frac{\pi}{2}\right) = n\pi$ where $n \in \mathbb{Z}$), the trigonometric ratio remains the same:
+  $$
+  \sin \longrightarrow \sin, \quad \cos \longrightarrow \cos, \quad \tan \longrightarrow \tan
+  $$
+  For example: $\sin(\pi - \theta) = \sin\theta$ and $\cos(2\pi - \theta) = \cos\theta$.
+
+#### Rule 2: Sign Determination by Quadrant
+The algebraic sign ($+$ or $-$) of the result is determined strictly by the quadrant in which the terminal arm of the compound angle lies (assuming $\theta$ is acute):
+
+| Measure of the Angle | Quadrant | Signs of Ratios (ASTC Rule) |
+| :--- | :---: | :--- |
+| $\frac{\pi}{2} - \theta$ ($90^\circ - \theta$) | **I** | **All** ratios are positive ($+$) |
+| $\frac{\pi}{2} + \theta$ ($90^\circ + \theta$) or $\pi - \theta$ ($180^\circ - \theta$) | **II** | **$\sin$ and $\csc$** are positive ($+$); others are negative ($-$) |
+| $\pi + \theta$ ($180^\circ + \theta$) or $\frac{3\pi}{2} - \theta$ ($270^\circ - \theta$) | **III** | **$\tan$ and $\cot$** are positive ($+$); others are negative ($-$) |
+| $\frac{3\pi}{2} + \theta$ ($270^\circ + \theta$) or $2\pi - \theta$ ($360^\circ - \theta$) | **IV** | **$\cos$ and $\sec$** are positive ($+$); others are negative ($-$) |
+
+#### Case Analysis of Odd and Even Multiples
+
+**(a) Involving Odd Multiples of $\frac{\pi}{2}$:**
+Because odd multiples are involved, $\sin$ changes to $\cos$:
+1. $\left(\frac{\pi}{2} - \theta\right)$ lies in Quadrant I (where $\sin$ is $+$):
+   $$
+   \sin\left(\frac{\pi}{2} - \theta\right) = \cos\theta
+   $$
+2. $\left(\frac{\pi}{2} + \theta\right)$ lies in Quadrant II (where $\sin$ is $+$):
+   $$
+   \sin\left(\frac{\pi}{2} + \theta\right) = \cos\theta
+   $$
+3. $\left(\frac{3\pi}{2} - \theta\right)$ lies in Quadrant III (where $\sin$ is $-$):
+   $$
+   \sin\left(\frac{3\pi}{2} - \theta\right) = -\cos\theta
+   $$
+4. $\left(\frac{3\pi}{2} + \theta\right)$ lies in Quadrant IV (where $\sin$ is $-$):
+   $$
+   \sin\left(\frac{3\pi}{2} + \theta\right) = -\cos\theta
+   $$
+
+**(b) Involving Even Multiples of $\frac{\pi}{2}$:**
+Because even multiples are involved, $\cos$ remains $\cos$:
+1. $(\pi - \theta)$ lies in Quadrant II (where $\cos$ is $-$):
+   $$
+   \cos(\pi - \theta) = -\cos\theta
+   $$
+2. $(\pi + \theta)$ lies in Quadrant III (where $\cos$ is $-$):
+   $$
+   \cos(\pi + \theta) = -\cos\theta
+   $$
+3. $(2\pi - \theta)$ lies in Quadrant IV (where $\cos$ is $+$):
+   $$
+   \cos(2\pi - \theta) = \cos\theta
+   $$
+4. $(2\pi + \theta)$ lies in Quadrant I (where $\cos$ is $+$):
+   $$
+   \cos(2\pi + \theta) = \cos\theta
+   $$
+
+## 10.2.3 Evaluation and Simplification of Allied Angle Expressions
 
 #### Example 3
 
-**(i)** $\sin 225^\circ = \sin(180^\circ+45^\circ) = -\sin 45^\circ = -\dfrac{1}{\sqrt{2}}$
+Without using mathematical tables or a calculator, write down the values of:
+- **(i)** $\sin 225^\circ$
+- **(ii)** $\tan 600^\circ$
+- **(iii)** $\cot(-225^\circ)$
+- **(iv)** $\csc(-420^\circ)$
 
-**(ii)** $\tan 600^\circ = \tan 60^\circ = \sqrt{3}$
+**Solution**
 
-**(iii)** $\cot(-225^\circ) = -1$
+**(i)** For $\sin 225^\circ$:
+$$
+225^\circ = 180^\circ + 45^\circ = 2(90^\circ) + 45^\circ
+$$
+Terminal arm lies in Quadrant III, where $\sin$ is negative, and $2$ is an even multiple:
+$$
+\sin 225^\circ = \sin(180^\circ + 45^\circ) = -\sin 45^\circ = -\frac{1}{\sqrt{2}}
+$$
 
-**(iv)** $\operatorname{cosec}(-420^\circ) = -\dfrac{2}{\sqrt{3}}$
+**(ii)** For $\tan 600^\circ$:
+$$
+600^\circ = 540^\circ + 60^\circ = 6(90^\circ) + 60^\circ
+$$
+Terminal arm lies in Quadrant III, where $\tan$ is positive, and $6$ is an even multiple:
+$$
+\tan 600^\circ = \tan(540^\circ + 60^\circ) = \tan(6 \times 90^\circ + 60^\circ) = \tan 60^\circ = \sqrt{3}
+$$
+
+**(iii)** For $\cot(-225^\circ)$:
+Using the odd symmetry $\cot(-\theta) = -\cot\theta$:
+$$
+\cot(-225^\circ) = -\cot 225^\circ = -\cot(180^\circ + 45^\circ) = -\cot(2 \times 90^\circ + 45^\circ)
+$$
+Since $225^\circ$ is in Quadrant III where $\cot$ is positive:
+$$
+\cot(180^\circ + 45^\circ) = \cot 45^\circ = 1
+$$
+$$
+\cot(-225^\circ) = -(\cot 45^\circ) = -1
+$$
+
+**(iv)** For $\csc(-420^\circ)$:
+Using the odd symmetry $\csc(-\theta) = -\csc\theta$:
+$$
+\csc(-420^\circ) = -\csc 420^\circ = -\csc(360^\circ + 60^\circ) = -\csc(4 \times 90^\circ + 60^\circ)
+$$
+Since $420^\circ$ completes one full revolution plus $60^\circ$ into Quadrant I:
+$$
+\csc(360^\circ + 60^\circ) = \csc 60^\circ = \frac{2}{\sqrt{3}}
+$$
+$$
+\csc(-420^\circ) = -\csc 60^\circ = -\frac{2}{\sqrt{3}}
+$$
 
 #### Example 4
 
+Simplify the trigonometric expression:
+
 $$
-\dfrac{\sin(180^\circ-\theta)\cos(360^\circ-\theta)\tan(90^\circ+\theta)}{\sin(90^\circ-\theta)\cos(180^\circ+\theta)\tan(270^\circ-\theta)} = \tan\theta
+\frac{\sin(180^\circ - \theta)\cos(360^\circ - \theta)\tan(90^\circ + \theta)}{\sin(90^\circ - \theta)\cos(180^\circ + \theta)\tan(270^\circ - \theta)}
 $$
+
+**Solution**
+
+Evaluating each term using allied angle identities:
+- $\sin(180^\circ - \theta) = \sin\theta$ (Quadrant II)
+- $\cos(360^\circ - \theta) = \cos\theta$ (Quadrant IV)
+- $\tan(90^\circ + \theta) = -\cot\theta$ (Quadrant II, odd multiple of $90^\circ$)
+- $\sin(90^\circ - \theta) = \cos\theta$ (Quadrant I, odd multiple of $90^\circ$)
+- $\cos(180^\circ + \theta) = -\cos\theta$ (Quadrant III)
+- $\tan(270^\circ - \theta) = \cot\theta$ (Quadrant III, odd multiple of $90^\circ$)
+
+Substituting these values into the given fraction:
+
+$$
+\begin{aligned}
+\text{Expression} &= \frac{(\sin\theta) \cdot (\cos\theta) \cdot (-\cot\theta)}{(\cos\theta) \cdot (-\cos\theta) \cdot (\cot\theta)} \\
+&= \frac{-\sin\theta \cos\theta \cot\theta}{-\cos^2\theta \cot\theta}
+\end{aligned}
+$$
+
+Canceling common factors $-\cos\theta \cot\theta$:
+
+$$
+= \frac{\sin\theta}{\cos\theta} = \tan\theta
+$$
+
+Thus, the simplified result is $\tan\theta$.

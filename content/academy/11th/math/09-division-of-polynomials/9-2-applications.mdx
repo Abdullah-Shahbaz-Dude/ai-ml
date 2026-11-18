@@ -1,33 +1,156 @@
 ---
 title: "9.2 Applications of Remainder and Factor Theorems"
-description: "Polynomial regression, digital signal processing, and coding-theory uses of remainder and factor theorems."
+description: "Real-life applications of remainder and factor theorems to polynomial regression, digital signal processing (DSP), and system stability."
 order: 2
 ---
 
-## 9.2 Real-Life Applications
+## 9.2.1 Polynomial Regression Analysis
 
-Remainder and factor theorems appear in **polynomial regression** (statistical modelling), **signal processing** (filtering and error detection), and **coding theory** (encryption and error correction).
+The remainder and factor theorems are powerful analytical tools that extend far beyond theoretical mathematics. In this section, we demonstrate how these theorems are applied in statistical data modeling (polynomial regression) and communication systems (digital signal processing and filter stability).
 
-### Polynomial Regression
+**Regression Analysis** is a statistical method used to model and analyze the relationship between a dependent variable and one or more independent variables.
 
-The relationship between variables is modelled as an $n$th-degree polynomial. The factor theorem can reduce degree; the remainder theorem evaluates the model at a point.
+**Polynomial Regression** is a type of regression analysis where the relationship between the independent variable $x$ and the dependent variable $y$ is modeled as an $n^{\text{th}}$-degree polynomial:
+
+$$
+P(x) = a_n x^n + a_{n-1}x^{n-1} + \dots + a_1 x + a_0
+$$
+
+Polynomial regression is applied when empirical data exhibits a curved (non-linear) relationship, yet we want to fit a smooth, continuous mathematical model. In this context:
+- The **Factor Theorem** is useful for identifying roots and reducing the degree of a polynomial regression model.
+- The **Remainder Theorem** allows rapid numerical evaluation of the model at specific input values without performing cumbersome long division or multi-step substitution.
 
 #### Example 8
 
-Model $P(x) = x^3 + x^2 + 2x + 1$; observed sales in month $3$ are $40$.
+Consider a data set of monthly sales figures. A polynomial regression model:
 
-$P(3) = 43$, error $= 40 - 43 = -3$, percentage error $= \dfrac{|-3|}{40}\times 100 = 7.5\%$.
+$$
+P(x) = x^3 + x^2 + 2x + 1
+$$
+
+is fitted to this data, where $x$ represents the month number. If the observed sales in the $3^{\text{rd}}$ month are $40$ units, find the percentage error.
+
+**Solution**
+
+1. The prediction error is defined as:
+   $$
+   \text{Error} = \text{Observed Sales} - \text{Predicted Sales} = 40 - P(3)
+   $$
+
+2. By the Remainder Theorem, the predicted sales $P(3)$ is the remainder when $P(x)$ is divided by $x - 3$:
+   $$
+   \begin{aligned}
+   P(3) &= 3^3 + 3^2 + 2(3) + 1 \\
+   &= 27 + 9 + 6 + 1 \\
+   &= 43
+   \end{aligned}
+   $$
+
+3. Computing the error:
+   $$
+   \text{Error} = 40 - 43 = -3
+   $$
+
+4. The percentage error is:
+   $$
+   \text{Percentage Error} = \frac{|\text{Error}|}{\text{Observed Sales}} \times 100\% = \frac{|-3|}{40} \times 100\% = \frac{3}{40} \times 100\% = 7.5\%
+   $$
+
+Thus, the percentage error in the prediction for the $3^{\text{rd}}$ month is $7.5\%$.
 
 #### Example 9
 
-$P(x) = 3x^3 - 4x^2 + 2x - 5$; predicted value at $x = -1$ by remainder theorem:
+Suppose a polynomial regression model is given by:
 
-$P(-1) = -3 - 4 - 2 - 5 = -14$.
+$$
+P(x) = 3x^3 - 4x^2 + 2x - 5
+$$
 
-### Digital Signal Processing (DSP)
+If a data point at $x = -1$ is missing from the experimental record, what should be its predicted value?
 
-Transfer functions are rational: $H(z) = \dfrac{B(z)}{A(z)}$. Roots of $B(z)$ are **zeros**; roots of $A(z)$ are **poles**. If $B(z_0) = 0$, then $(z - z_0)$ is a factor of $B(z)$. For stability, all poles must satisfy $|p_0| < 1$ (inside the unit circle).
+**Solution**
+
+By the Remainder Theorem, the predicted value $P(-1)$ is the remainder obtained when $P(x)$ is divided by $x - (-1) = x + 1$:
+
+$$
+\begin{aligned}
+P(-1) &= 3(-1)^3 - 4(-1)^2 + 2(-1) - 5 \\
+&= 3(-1) - 4(1) - 2 - 5 \\
+&= -3 - 4 - 2 - 5 \\
+&= -14
+\end{aligned}
+$$
+
+So, the predicted value of the polynomial regression model at the missing point $x = -1$ is $-14$.
+
+## 9.2.2 Digital Signal Processing (DSP) and System Stability
+
+**Digital Signal Processing (DSP)** is the use of digital processing, by computers or specialized digital signal processors, to perform a wide variety of signal processing operations on signals like audio, images, telecommunications, and sensor data.
+
+In DSP, linear time-invariant systems are represented by **transfer functions** in the complex $z$-domain, denoted as $H(z)$. These transfer functions are rational functions—meaning they are expressed as ratios of two polynomials in $z$:
+
+$$
+H(z) = \frac{B(z)}{A(z)}
+$$
+
+where:
+- $B(z)$ is the numerator polynomial, whose roots determine the **zeros** of the system.
+- $A(z)$ is the denominator polynomial, whose roots determine the **poles** of the system.
+
+#### Significance of Zeros and Poles
+1. **Zeros of the System:**
+   Finding the roots of the numerator polynomial $B(z)$ yields the system zeros. If $B(z_0) = 0$, then by the Factor Theorem, $(z - z_0)$ is a factor of $B(z)$. If $|z_0| = 1$, this zero lies on the unit circle in the complex $z$-plane, which corresponds to an input frequency that the digital filter completely blocks or cancels out.
+
+2. **Poles and System Stability:**
+   Finding the roots of the denominator polynomial $A(z)$ yields the system poles. If $A(p_0) = 0$, then by the Factor Theorem, $(z - p_0)$ is a factor of $A(z)$. The geometric locations of these poles in the complex $z$-plane are crucial in determining system stability:
+
+> [!IMPORTANT]
+> **Stability Criterion in the $z$-Domain:**
+> For a discrete-time signal processing system to be **Bounded-Input Bounded-Output (BIBO) stable**, all its poles must lie strictly inside the unit circle of the complex $z$-plane:
+> $$
+> |p_0| < 1 \quad \text{for every pole } p_0
+> $$
 
 #### Example 10
 
-$A(z) = z^2 - 0.25 = (z - 0.5)(z + 0.5)$. Poles at $z = \pm 0.5$. Both have modulus $0.5 < 1$, so the system is **stable**.
+A signal processing system has a transfer function with the denominator polynomial:
+
+$$
+A(z) = z^2 - 0.25
+$$
+
+Use the Factor Theorem to find the poles of the system and determine whether the system is stable.
+
+**Solution**
+
+The poles of the transfer function occur at the roots of the denominator polynomial, that is, when $A(z) = 0$:
+
+$$
+z^2 - 0.25 = 0
+$$
+
+Recognizing this as a difference of two squares:
+
+$$
+z^2 - (0.5)^2 = 0
+$$
+$$
+(z - 0.5)(z + 0.5) = 0
+$$
+
+By the Factor Theorem, the linear factors $(z - 0.5)$ and $(z + 0.5)$ imply that the roots (poles) are:
+
+$$
+z - 0.5 = 0 \implies z = 0.5
+$$
+$$
+z + 0.5 = 0 \implies z = -0.5
+$$
+
+Thus, the system has two poles at $z = 0.5$ and $z = -0.5$.
+
+Now, we test the stability criterion by checking whether the magnitude of each pole is strictly less than $1$:
+- For $z = 0.5$: $|0.5| = 0.5 < 1$.
+- For $z = -0.5$: $|-0.5| = 0.5 < 1$.
+
+Since both poles lie strictly inside the unit circle ($|z| < 1$) in the complex $z$-plane, the signal processing system is **stable**.

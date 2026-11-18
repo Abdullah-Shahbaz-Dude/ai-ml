@@ -1,30 +1,202 @@
 ---
 title: "11.2 Even, Odd and Periodicity"
-description: "Even and odd trigonometric functions and their fundamental periods."
+description: "Even and odd symmetry of trigonometric functions, fundamental periods, and theorems on periodicity."
 order: 2
 ---
 
-## 11.2 Even and Odd Functions
+## 11.2.1 Even and Odd Trigonometric Functions and Symmetry
 
-- **Even:** $f(-x) = f(x)$ (graph symmetric about the $y$-axis). Example: $x^2$; also $\cos\theta$.
-- **Odd:** $f(-x) = -f(x)$ (symmetric about the origin). Example: $x^3$; also $\sin\theta$.
+The algebraic symmetry of a function with respect to negative inputs determines its geometric symmetry in the Cartesian coordinate plane.
 
-$\cos(-\theta) = \cos\theta$ (even); $\sin(-\theta) = -\sin\theta$ (odd). For each $x$ in the domain, $-x$ must also be in the domain.
+#### Definitions of Even and Odd Functions
 
-## 11.3 Period of Trigonometric Functions
+1. **Even Function:**  
+   A function $f$ is said to be an **even function** if:
+   $$
+   f(-x) = f(x)
+   $$
+   for every number $x$ in the domain of $f$.  
+   *Algebraic Example:* $f(x) = x^2$ is even because $f(-x) = (-x)^2 = x^2 = f(x)$.  
+   *Geometric Property:* The graph of an even function is symmetric with respect to the **$y$-axis**.
 
-A function is **periodic** if $f(\theta + p) = f(\theta)$ for all $\theta$ in the domain; the least positive such $p$ is the **period**.
+2. **Odd Function:**  
+   A function $f$ is said to be an **odd function** if:
+   $$
+   f(-x) = -f(x)
+   $$
+   for every number $x$ in the domain of $f$.  
+   *Algebraic Example:* $f(x) = x^3$ is odd because $f(-x) = (-x)^3 = -x^3 = -f(x)$.  
+   *Geometric Property:* The graph of an odd function is symmetric with respect to the **origin** (meaning a $180^\circ$ rotation about the origin leaves the graph invariant).
 
-**Theorem.** Period of $\sin$ is $2\pi$.
+> **Important Domain Condition:** In both cases, if $x$ belongs to the domain of $f$, then $-x$ must also belong to the domain of $f$.
 
-If $\sin(\theta + p) = \sin\theta$ for all $\theta$, then $\sin p = 0$. Checking candidates: $p = \pi$ fails ($\sin(\theta+\pi) = -\sin\theta$); $p = 2\pi$ works and is the least positive value.
+#### Trigonometric Even and Odd Nature
 
-**Theorem.** Period of $\tan$ is $\pi$ (since $\tan(\theta+\pi) = \tan\theta$).
+On the unit circle, replacing $\theta$ by $-\theta$ reflects the point $P(x, y)$ across the $x$-axis to $P'(x, -y)$:
 
-Likewise: period of $\cos$, $\csc$, $\sec$ is $2\pi$; period of $\cot$ is $\pi$.
+- **Cosine Function:**
+  $$
+  f(\theta) = \cos\theta \implies f(-\theta) = \cos(-\theta) = x = \cos\theta = f(\theta)
+  $$
+  Thus, $f(\theta) = \cos\theta$ is an **even function**, and its graph is symmetric about the $y$-axis.
+
+- **Sine Function:**
+  $$
+  f(\theta) = \sin\theta \implies f(-\theta) = \sin(-\theta) = -y = -\sin\theta = -f(\theta)
+  $$
+  Thus, $f(\theta) = \sin\theta$ is an **odd function**, and its graph is symmetric about the origin.
+
+- **Other Trigonometric Functions:**
+  - $\tan(-\theta) = \frac{\sin(-\theta)}{\cos(-\theta)} = \frac{-\sin\theta}{\cos\theta} = -\tan\theta$ (**odd**)
+  - $\cot(-\theta) = \frac{\cos(-\theta)}{\sin(-\theta)} = \frac{\cos\theta}{-\sin\theta} = -\cot\theta$ (**odd**)
+  - $\sec(-\theta) = \frac{1}{\cos(-\theta)} = \frac{1}{\cos\theta} = \sec\theta$ (**even**)
+  - $\csc(-\theta) = \frac{1}{\sin(-\theta)} = \frac{1}{-\sin\theta} = -\csc\theta$ (**odd**)
+
+---
+
+## 11.2.2 Concept and Theorems of Periodicity
+
+All six circular trigonometric functions repeat their values at regular intervals. For any angle $\theta$, adding or subtracting full revolutions $2n\pi$ ($n \in \mathbb{Z}$) returns to the exact same terminal ray on the unit circle. This repetitive characteristic is called **periodicity**.
+
+#### Definition of Period
+
+A function $f$ is called **periodic** if there exists a positive real number $p$ such that:
+
+$$
+f(\theta + p) = f(\theta)
+$$
+
+for all $\theta$ in the domain of $f$. The **smallest positive value** of $p$ is called the **fundamental period** (or simply the period) of the function.
+
+#### Theorem 11.1
+
+**Statement:** Sine is a periodic function and its fundamental period is $2\pi$.
+
+**Proof:**
+
+Suppose $p$ is the period of the sine function such that:
+
+$$
+\sin(\theta + p) = \sin\theta \quad \text{for all } \theta \in \mathbb{R} \quad \text{--- (A)}
+$$
+
+Since this must hold for all $\theta$, substitute $\theta = 0$:
+
+$$
+\sin(0 + p) = \sin 0 \implies \sin p = 0
+$$
+
+The solutions to $\sin p = 0$ are:
+
+$$
+p = 0, \pm\pi, \pm 2\pi, \pm 3\pi, \dots
+$$
+
+Since the period must be a positive number, we test the positive candidates:
+
+1. **If $p = \pi$:**  
+   Substituting into (A):
+   $$
+   \sin(\theta + \pi) = -\sin\theta \neq \sin\theta
+   $$
+   Hence, $\pi$ is not the period of $\sin\theta$.
+
+2. **If $p = 2\pi$:**  
+   Substituting into (A):
+   $$
+   \sin(\theta + 2\pi) = \sin\theta
+   $$
+   This is true for all $\theta \in \mathbb{R}$.
+
+Since $2\pi$ is the smallest positive real number satisfying $\sin(\theta + p) = \sin\theta$, **$2\pi$ is the fundamental period of $\sin\theta$**.
+
+#### Theorem 11.2
+
+**Statement:** Tangent is a periodic function and its fundamental period is $\pi$.
+
+**Proof:**
+
+Suppose $p$ is the period of the tangent function such that:
+
+$$
+\tan(\theta + p) = \tan\theta \quad \text{for all } \theta \text{ in the domain of } \tan \quad \text{--- (B)}
+$$
+
+Setting $\theta = 0$:
+
+$$
+\tan(0 + p) = \tan 0 \implies \tan p = 0 \implies p = 0, \pm\pi, \pm 2\pi, \dots
+$$
+
+Testing the smallest positive candidate $p = \pi$:
+
+$$
+\tan(\theta + \pi) = \frac{\tan\theta + \tan\pi}{1 - \tan\theta\tan\pi} = \frac{\tan\theta + 0}{1 - 0} = \tan\theta
+$$
+
+This is true for all values of $\theta$ in the domain of the tangent function.
+
+Since $\pi$ is the smallest positive number satisfying $\tan(\theta + p) = \tan\theta$, **$\pi$ is the fundamental period of $\tan\theta$**.
+
+#### Periods of the Remaining Trigonometric Functions
+
+Following the exact same procedure:
+
+1. **Period of $\cos\theta$ is $2\pi$**, since $\cos(\theta + 2\pi) = \cos\theta$ and $\cos(\theta + \pi) = -\cos\theta \neq \cos\theta$.
+2. **Period of $\sec\theta$ is $2\pi$**, as it is the reciprocal of cosine.
+3. **Period of $\csc\theta$ is $2\pi$**, as it is the reciprocal of sine.
+4. **Period of $\cot\theta$ is $\pi$**, as it is the reciprocal of tangent: $\cot(\theta + \pi) = \cot\theta$.
+
+---
+
+## 11.2.3 Period Calculations for Composite Functions
+
+For general composite trigonometric functions of the form $f(x) = A \sin(kx + c) + D$ or $f(x) = A \tan(kx + c) + D$:
+
+- The period depends strictly on the coefficient $k$ of the angle variable $x$.
+- Amplitudes ($A$), horizontal phase shifts ($c$), and vertical shifts ($D$) do **not** affect the period.
+- For sine, cosine, secant, and cosecant: $\text{Period} = \frac{2\pi}{k}$.
+- For tangent and cotangent: $\text{Period} = \frac{\pi}{k}$.
 
 #### Example 1
 
-**(i)** Period of $\sin 2x$: $\sin(2x + 2\pi) = \sin 2x \Rightarrow$ period $\pi$.
+Find the periods of:
 
-**(ii)** Period of $3 + \tan\dfrac{x}{3}$: $\tan$ has period $\pi$, so $\dfrac{x}{3}$ advances by $\pi$ when $x$ advances by $3\pi$. Constant $3$ does not change the period.
+(i) $\sin 2x$  
+(ii) $3 + \tan\frac{x}{3}$
+
+**Solution**
+
+**(i)** We know that the fundamental period of sine is $2\pi$:
+
+$$
+\sin(2x + 2\pi) = \sin 2x
+$$
+
+Factoring out the coefficient 2 from the angle argument:
+
+$$
+\sin\left[2(x + \pi)\right] = \sin 2x
+$$
+
+This indicates that the value of the function $\sin 2x$ repeats whenever $x$ increases by $\pi$.
+
+Hence, **the period of $\sin 2x$ is $\pi$**.
+
+**(ii)** To find the period of $3 + \tan\frac{x}{3}$, we focus on the variable term $\tan\frac{x}{3}$ because the vertical shift of $+3$ has no effect on horizontal periodicity.
+
+We know that the fundamental period of tangent is $\pi$:
+
+$$
+\tan\left(\frac{x}{3} + \pi\right) = \tan\frac{x}{3}
+$$
+
+Factoring out the coefficient $\frac{1}{3}$:
+
+$$
+\tan\left[\frac{1}{3}(x + 3\pi)\right] = \tan\frac{x}{3}
+$$
+
+This indicates that the value of $\tan\frac{x}{3}$ repeats whenever $x$ increases by $3\pi$.
+
+Hence, **the period of $3 + \tan\frac{x}{3}$ is $3\pi$**.

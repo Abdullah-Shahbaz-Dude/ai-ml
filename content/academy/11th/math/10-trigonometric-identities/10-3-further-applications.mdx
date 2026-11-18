@@ -1,56 +1,340 @@
 ---
 title: "10.3 Further Applications of Basic Identities"
-description: "Product identities, compound-angle evaluations, and triangle formulas."
+description: "Product identities, compound-angle evaluations, triangle identities, and harmonic form conversions."
 order: 3
 ---
 
-## 10.3 Further Applications of Basic Identities
+## 10.3.1 Compound Angle Identities and Exact Values
+
+The fundamental addition and subtraction formulas allow us to evaluate exact trigonometric ratios of non-standard angles without tables or calculators, prove compound angle factorizations, and simplify rational trigonometric expressions.
 
 #### Example 5
 
-Prove $\sin(\alpha+\beta)\sin(\alpha-\beta) = \sin^2\alpha - \sin^2\beta = \cos^2\beta - \cos^2\alpha$.
+Prove that:
 
-Expand as a difference of squares in $\sin\alpha\cos\beta$ and $\cos\alpha\sin\beta$, then rewrite using $1 - \sin^2$ / $1 - \cos^2$.
+$$
+\sin(\alpha + \beta)\sin(\alpha - \beta) = \sin^2\alpha - \sin^2\beta \quad \text{--- (i)}
+$$
+
+$$
+= \cos^2\beta - \cos^2\alpha \quad \text{--- (ii)}
+$$
+
+**Solution**
+
+$$
+\begin{aligned}
+\text{L.H.S.} &= \sin(\alpha + \beta)\sin(\alpha - \beta) \\
+&= (\sin\alpha\cos\beta + \cos\alpha\sin\beta)(\sin\alpha\cos\beta - \cos\alpha\sin\beta) \\
+&= \sin^2\alpha\cos^2\beta - \cos^2\alpha\sin^2\beta \\
+&= \sin^2\alpha(1 - \sin^2\beta) - (1 - \sin^2\alpha)\sin^2\beta \\
+&= \sin^2\alpha - \sin^2\alpha\sin^2\beta - \sin^2\beta + \sin^2\alpha\sin^2\beta \\
+&= \sin^2\alpha - \sin^2\beta \quad \text{--- (i)}
+\end{aligned}
+$$
+
+Now converting to cosines:
+
+$$
+\begin{aligned}
+&= (1 - \cos^2\alpha) - (1 - \cos^2\beta) \\
+&= 1 - \cos^2\alpha - 1 + \cos^2\beta \\
+&= \cos^2\beta - \cos^2\alpha \quad \text{--- (ii)}
+\end{aligned}
+$$
+
+Hence, both forms are established.
 
 #### Example 6
 
-All six trig functions of $105^\circ = 60^\circ + 45^\circ$:
+Without using tables, find the values of all trigonometric functions of $105^\circ$.
+
+**Solution**
+
+As $105^\circ = 60^\circ + 45^\circ$, we apply the addition formulas:
 
 $$
-\sin 105^\circ = \dfrac{\sqrt{3}+1}{2\sqrt{2}},\quad
-\cos 105^\circ = \dfrac{1-\sqrt{3}}{2\sqrt{2}},\quad
-\tan 105^\circ = \dfrac{1+\sqrt{3}}{1-\sqrt{3}}
+\begin{aligned}
+\sin 105^\circ &= \sin(60^\circ + 45^\circ) \\
+&= \sin 60^\circ\cos 45^\circ + \cos 60^\circ\sin 45^\circ \\
+&= \left(\frac{\sqrt{3}}{2}\right)\left(\frac{1}{\sqrt{2}}\right) + \left(\frac{1}{2}\right)\left(\frac{1}{\sqrt{2}}\right) \\
+&= \frac{\sqrt{3} + 1}{2\sqrt{2}}
+\end{aligned}
 $$
 
-and reciprocals for $\cot$, $\operatorname{cosec}$, $\sec$.
+$$
+\begin{aligned}
+\cos 105^\circ &= \cos(60^\circ + 45^\circ) \\
+&= \cos 60^\circ\cos 45^\circ - \sin 60^\circ\sin 45^\circ \\
+&= \left(\frac{1}{2}\right)\left(\frac{1}{\sqrt{2}}\right) - \left(\frac{\sqrt{3}}{2}\right)\left(\frac{1}{\sqrt{2}}\right) \\
+&= \frac{1 - \sqrt{3}}{2\sqrt{2}}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\tan 105^\circ &= \tan(60^\circ + 45^\circ) \\
+&= \frac{\tan 60^\circ + \tan 45^\circ}{1 - \tan 60^\circ\tan 45^\circ} \\
+&= \frac{\sqrt{3} + 1}{1 - \sqrt{3} \cdot 1} \\
+&= \frac{1 + \sqrt{3}}{1 - \sqrt{3}}
+\end{aligned}
+$$
+
+Taking reciprocals:
+
+$$
+\cot 105^\circ = \frac{1}{\tan 105^\circ} = \frac{1 - \sqrt{3}}{1 + \sqrt{3}}
+$$
+
+$$
+\operatorname{cosec} 105^\circ = \frac{1}{\sin 105^\circ} = \frac{2\sqrt{2}}{\sqrt{3} + 1}
+$$
+
+$$
+\sec 105^\circ = \frac{1}{\cos 105^\circ} = \frac{2\sqrt{2}}{1 - \sqrt{3}}
+$$
 
 #### Example 7
 
-$\dfrac{\cos 11^\circ + \sin 11^\circ}{\cos 11^\circ - \sin 11^\circ} = \tan 56^\circ$
+Prove that:
 
-(Write $\tan 56^\circ = \tan(45^\circ+11^\circ)$ and simplify.)
+$$
+\frac{\cos 11^\circ + \sin 11^\circ}{\cos 11^\circ - \sin 11^\circ} = \tan 56^\circ
+$$
+
+**Solution**
+
+Consider the right-hand side:
+
+$$
+\begin{aligned}
+\text{R.H.S.} &= \tan 56^\circ \\
+&= \tan(45^\circ + 11^\circ) \\
+&= \frac{\tan 45^\circ + \tan 11^\circ}{1 - \tan 45^\circ\tan 11^\circ} \\
+&= \frac{1 + \tan 11^\circ}{1 - \tan 11^\circ} \\
+&= \frac{1 + \frac{\sin 11^\circ}{\cos 11^\circ}}{1 - \frac{\sin 11^\circ}{\cos 11^\circ}} \\
+&= \frac{\frac{\cos 11^\circ + \sin 11^\circ}{\cos 11^\circ}}{\frac{\cos 11^\circ - \sin 11^\circ}{\cos 11^\circ}} \\
+&= \frac{\cos 11^\circ + \sin 11^\circ}{\cos 11^\circ - \sin 11^\circ} = \text{L.H.S.}
+\end{aligned}
+$$
+
+Hence:
+
+$$
+\frac{\cos 11^\circ + \sin 11^\circ}{\cos 11^\circ - \sin 11^\circ} = \tan 56^\circ
+$$
+
+---
+
+## 10.3.2 Quadrant Determination and Triangle Angle Identities
+
+When working with compound angles whose component angles lie in specific quadrants, the signs of all trigonometric ratios must be carefully determined. In triangle problems, the condition $\alpha + \beta + \gamma = 180^\circ$ produces symmetrical algebraic relations among the angles.
 
 #### Example 8
 
-Given $\cos\alpha = -\dfrac{7}{25}$ (Quad II) and $\tan\beta = \dfrac{12}{5}$ (Quad III):
+If $\cos\alpha = -\frac{7}{25}$ and $\tan\beta = \frac{12}{5}$, with the terminal side of $\alpha$ in Quadrant II and that of $\beta$ in Quadrant III, find:
 
-$\sin\alpha = \dfrac{24}{25}$, $\cos\beta = -\dfrac{5}{13}$, $\sin\beta = -\dfrac{12}{13}$.
+(i) $\sin(\alpha + \beta)$  
+(ii) $\cos(\alpha + \beta)$
+
+In which quadrant does the terminal side of $(\alpha + \beta)$ lie?
+
+**Solution**
+
+We know that $\sin^2\alpha + \cos^2\alpha = 1$, so:
 
 $$
-\sin(\alpha+\beta) = -\dfrac{36}{325},\quad
-\cos(\alpha+\beta) = \dfrac{323}{325}
+\sin\alpha = \pm\sqrt{1 - \cos^2\alpha} = \pm\sqrt{1 - \left(-\frac{7}{25}\right)^2} = \pm\sqrt{\frac{576}{625}} = \pm\frac{24}{25}
 $$
 
-Terminal arm of $\alpha+\beta$ lies in Quad IV.
+Since the terminal side of $\alpha$ is in Quadrant II, where sine is positive:
+
+$$
+\sin\alpha = \frac{24}{25}
+$$
+
+Now for $\beta$, using $\sec^2\beta = 1 + \tan^2\beta$:
+
+$$
+\sec\beta = \pm\sqrt{1 + \tan^2\beta} = \pm\sqrt{1 + \left(\frac{12}{5}\right)^2} = \pm\sqrt{\frac{169}{25}} = \pm\frac{13}{5}
+$$
+
+Since the terminal side of $\beta$ is in Quadrant III, secant is negative:
+
+$$
+\sec\beta = -\frac{13}{5} \implies \cos\beta = -\frac{5}{13}
+$$
+
+Then:
+
+$$
+\sin\beta = \pm\sqrt{1 - \cos^2\beta} = \pm\sqrt{1 - \left(-\frac{5}{13}\right)^2} = \pm\sqrt{\frac{144}{169}} = \pm\frac{12}{13}
+$$
+
+Since the terminal arm of $\beta$ is in Quadrant III, sine is negative:
+
+$$
+\sin\beta = -\frac{12}{13}
+$$
+
+Now evaluating the compound expressions:
+
+**(i)** Finding $\sin(\alpha + \beta)$:
+
+$$
+\begin{aligned}
+\sin(\alpha + \beta) &= \sin\alpha\cos\beta + \cos\alpha\sin\beta \\
+&= \left(\frac{24}{25}\right)\left(-\frac{5}{13}\right) + \left(-\frac{7}{25}\right)\left(-\frac{12}{13}\right) \\
+&= \frac{-120 + 84}{325} = -\frac{36}{325}
+\end{aligned}
+$$
+
+**(ii)** Finding $\cos(\alpha + \beta)$:
+
+$$
+\begin{aligned}
+\cos(\alpha + \beta) &= \cos\alpha\cos\beta - \sin\alpha\sin\beta \\
+&= \left(-\frac{7}{25}\right)\left(-\frac{5}{13}\right) - \left(\frac{24}{25}\right)\left(-\frac{12}{13}\right) \\
+&= \frac{35 + 288}{325} = \frac{323}{325}
+\end{aligned}
+$$
+
+**Quadrant Determination:**  
+Since $\sin(\alpha + \beta) < 0$ and $\cos(\alpha + \beta) > 0$, the terminal arm of the angle of measure $(\alpha + \beta)$ lies in **Quadrant IV**.
 
 #### Example 9
 
-In $\triangle ABC$, $\alpha+\beta+\gamma = 180^\circ$:
+If $\alpha, \beta, \gamma$ are the angles of $\triangle ABC$, prove that:
 
-**(i)** $\tan\alpha + \tan\beta + \tan\gamma = \tan\alpha\tan\beta\tan\gamma$
+(i) $\tan\alpha + \tan\beta + \tan\gamma = \tan\alpha\tan\beta\tan\gamma$  
+(ii) $\tan\frac{\alpha}{2}\tan\frac{\beta}{2} + \tan\frac{\beta}{2}\tan\frac{\gamma}{2} + \tan\frac{\gamma}{2}\tan\frac{\alpha}{2} = 1$
 
-**(ii)** $\tan\dfrac{\alpha}{2}\tan\dfrac{\beta}{2} + \tan\dfrac{\beta}{2}\tan\dfrac{\gamma}{2} + \tan\dfrac{\gamma}{2}\tan\dfrac{\alpha}{2} = 1$
+**Solution**
+
+As $\alpha, \beta, \gamma$ are the interior angles of $\triangle ABC$:
+
+$$
+\alpha + \beta + \gamma = 180^\circ \implies \alpha + \beta = 180^\circ - \gamma
+$$
+
+**(i)** Taking tangent of both sides:
+
+$$
+\begin{aligned}
+\tan(\alpha + \beta) &= \tan(180^\circ - \gamma) \\
+\frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta} &= -\tan\gamma
+\end{aligned}
+$$
+
+Cross-multiplying:
+
+$$
+\begin{aligned}
+\tan\alpha + \tan\beta &= -\tan\gamma(1 - \tan\alpha\tan\beta) \\
+\tan\alpha + \tan\beta &= -\tan\gamma + \tan\alpha\tan\beta\tan\gamma \\
+\tan\alpha + \tan\beta + \tan\gamma &= \tan\alpha\tan\beta\tan\gamma
+\end{aligned}
+$$
+
+**(ii)** Dividing by 2:
+
+$$
+\alpha + \beta + \gamma = 180^\circ \implies \frac{\alpha}{2} + \frac{\beta}{2} + \frac{\gamma}{2} = 90^\circ \implies \frac{\alpha}{2} + \frac{\beta}{2} = 90^\circ - \frac{\gamma}{2}
+$$
+
+Taking tangent of both sides:
+
+$$
+\tan\left(\frac{\alpha}{2} + \frac{\beta}{2}\right) = \tan\left(90^\circ - \frac{\gamma}{2}\right)
+$$
+
+$$
+\frac{\tan\frac{\alpha}{2} + \tan\frac{\beta}{2}}{1 - \tan\frac{\alpha}{2}\tan\frac{\beta}{2}} = \cot\frac{\gamma}{2} = \frac{1}{\tan\frac{\gamma}{2}}
+$$
+
+Cross-multiplying:
+
+$$
+\tan\frac{\gamma}{2}\left(\tan\frac{\alpha}{2} + \tan\frac{\beta}{2}\right) = 1 - \tan\frac{\alpha}{2}\tan\frac{\beta}{2}
+$$
+
+$$
+\tan\frac{\alpha}{2}\tan\frac{\gamma}{2} + \tan\frac{\beta}{2}\tan\frac{\gamma}{2} = 1 - \tan\frac{\alpha}{2}\tan\frac{\beta}{2}
+$$
+
+Rearranging the terms:
+
+$$
+\tan\frac{\alpha}{2}\tan\frac{\beta}{2} + \tan\frac{\beta}{2}\tan\frac{\gamma}{2} + \tan\frac{\gamma}{2}\tan\frac{\alpha}{2} = 1
+$$
+
+---
+
+## 10.3.3 Linear Combinations in Harmonic Form: r sin(θ + φ)
+
+Any linear combination of the form $A\sin\theta + B\cos\theta$ can be expressed as a single shifted sinusoid $r\sin(\theta + \phi)$ or $r\cos(\theta - \phi)$. This transformation is essential in physics and engineering for analyzing waves, simple harmonic motion, and alternating current circuits.
+
+#### General Transformation Principle
+
+To express $A\sin\theta + B\cos\theta$ in the form $r\sin(\theta + \phi)$:
+
+1. Let $A = r\cos\phi$ and $B = r\sin\phi$.
+2. Squaring and adding gives:
+   $$
+   A^2 + B^2 = r^2\cos^2\phi + r^2\sin^2\phi = r^2(\cos^2\phi + \sin^2\phi) = r^2 \implies r = \sqrt{A^2 + B^2} \quad (r > 0)
+   $$
+3. Dividing gives:
+   $$
+   \frac{r\sin\phi}{r\cos\phi} = \tan\phi = \frac{B}{A} \implies \phi = \tan^{-1}\left(\frac{B}{A}\right)
+   $$
+4. Substituting back:
+   $$
+   A\sin\theta + B\cos\theta = r\cos\phi\sin\theta + r\sin\phi\cos\theta = r(\sin\theta\cos\phi + \cos\theta\sin\phi) = r\sin(\theta + \phi)
+   $$
 
 #### Example 10
 
-$3\sin\theta + 4\cos\theta = 5\sin(\theta + \phi)$ where $\tan\phi = \dfrac{4}{3}$ and $\phi$ is in Quad I ($r = 5$, $r\cos\phi = 3$, $r\sin\phi = 4$).
+Express $3\sin\theta + 4\cos\theta$ in the form $r\sin(\theta + \phi)$, where the terminal side of the angle of measure $\phi$ is in Quadrant I.
+
+**Solution**
+
+Let:
+
+$$
+3 = r\cos\phi \quad \text{--- (i)}
+$$
+
+$$
+4 = r\sin\phi \quad \text{--- (ii)}
+$$
+
+Squaring and then adding (i) and (ii):
+
+$$
+\begin{aligned}
+3^2 + 4^2 &= r^2\cos^2\phi + r^2\sin^2\phi \\
+9 + 16 &= r^2(\cos^2\phi + \sin^2\phi) \\
+25 &= r^2(1) \\
+r &= \sqrt{25} = 5
+\end{aligned}
+$$
+
+Dividing equation (ii) by equation (i):
+
+$$
+\frac{r\sin\phi}{r\cos\phi} = \frac{4}{3} \implies \tan\phi = \frac{4}{3} \implies \phi = \tan^{-1}\left(\frac{4}{3}\right)
+$$
+
+Since both $\cos\phi = \frac{3}{5} > 0$ and $\sin\phi = \frac{4}{5} > 0$, $\phi$ lies in Quadrant I.
+
+Substituting $r$ and $\phi$ into the expression:
+
+$$
+\begin{aligned}
+3\sin\theta + 4\cos\theta &= r\cos\phi\sin\theta + r\sin\phi\cos\theta \\
+&= r(\sin\theta\cos\phi + \cos\theta\sin\phi) \\
+&= r\sin(\theta + \phi)
+\end{aligned}
+$$
+
+where $r = 5$ and $\phi = \tan^{-1}\left(\frac{4}{3}\right)$.

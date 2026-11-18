@@ -1,83 +1,329 @@
 ---
 title: "9.1 Polynomials and Division"
-description: "Polynomial functions, long division, remainder theorem, factor theorem, and synthetic division."
+description: "Polynomial functions, long division algorithm, remainder theorem, factor theorem, and synthetic division."
 order: 1
 ---
 
-## Introduction
+## 9.1.1 Polynomial Functions and Long Division
 
-Polynomial division yields a quotient and remainder. The **remainder theorem** evaluates polynomials efficiently; the **factor theorem** helps factorize cubics. Applications include polynomial regression, signal processing, and coding theory.
+Polynomials play a fundamental role in algebra and have wide-ranging applications in various fields, including engineering, data science, and digital communication. This unit explores polynomial division to determine the quotient and remainder. The remainder theorem is introduced as a powerful tool for evaluating polynomials efficiently, while the factor theorem is applied to factorize cubic polynomials. These concepts extend beyond theoretical mathematics, finding practical applications in polynomial regression, signal processing, and coding theory. By mastering these techniques, students will develop a deeper understanding of polynomials and their significance in solving real-world problems.
 
-## 9.1 Polynomial Function
-
-A polynomial in $x$ has the form
+A polynomial in $x$ is an expression of the form:
 
 $$
-a_n x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0
+a_n x^n + a_{n-1}x^{n-1} + a_{n-2}x^{n-2} + \dots + a_2 x^2 + a_1 x + a_0 \quad \text{--- (i)}
 $$
 
-where $n$ is a non-negative integer and the coefficients are real. If $a_n \neq 0$, the **degree** is $n$. Examples: $x^2 - 2x + 3$ (degree $2$), $3x^3 + 2x^2 - 5x + 4$ (degree $3$).
+where $n$ is a non-negative integer and the coefficients $a_n, a_{n-1}, a_{n-2}, \dots, a_1, a_0$ are real numbers. It can be considered as a polynomial function of $x$. The highest power of $x$ in a polynomial is called the **degree** of the polynomial. In expression (i), if $a_n \neq 0$, then it is a polynomial of degree $n$.
+
+For example:
+- $x^2 - 2x + 3$ is a polynomial of degree $2$ (quadratic polynomial).
+- $3x^3 + 2x^2 - 5x + 4$ is a polynomial of degree $3$ (cubic polynomial).
+
+When a polynomial $f(x)$ is divided by a divisor polynomial $d(x)$, we obtain a unique quotient $q(x)$ and remainder $R(x)$ such that:
+
+$$
+f(x) = d(x) \cdot q(x) + R(x)
+$$
+
+where either $R(x) = 0$ or the degree of $R(x)$ is strictly less than the degree of $d(x)$.
 
 #### Example 1
 
-Divide $3x^3 - 10x^2 + 13x - 6$ by $x - 2$.
+Divide the cubic polynomial $3x^3 - 10x^2 + 13x - 6$ by the linear polynomial $x - 2$. Also find the quotient and remainder.
 
-Long division gives quotient $3x^2 - 4x + 5$ and remainder $4$:
+**Solution**
+
+Performing long division:
 
 $$
-3x^3 - 10x^2 + 13x - 6 = (x-2)(3x^2 - 4x + 5) + 4
+\begin{array}{r}
+3x^2 - 4x + 5\phantom{)} \\
+x - 2{\overline{\smash{\big)}\,3x^3 - 10x^2 + 13x - 6\phantom{)}}} \\
+\underline{3x^3 - \phantom{0}6x^2\phantom{+00x-00}} \\
+-4x^2 + 13x\phantom{-0} \\
+\underline{-4x^2 + \phantom{0}8x\phantom{-0}} \\
+5x - 6 \\
+\underline{5x - 10} \\
+4
+\end{array}
 $$
+
+Hence, we can write:
+
+$$
+3x^3 - 10x^2 + 13x - 6 = (x - 2)(3x^2 - 4x + 5) + 4
+$$
+
+So, the quotient is $q(x) = 3x^2 - 4x + 5$ and the remainder is $R = 4$.
 
 #### Example 2
 
-Divide $x^4 - 3x^3 + 5x^2 - 7x + 2$ by $x^2 - x + 1$.
+Divide the polynomial $x^4 - 3x^3 + 5x^2 - 7x + 2$ by $x^2 - x + 1$. Also find the quotient and remainder.
 
-Quotient $= x^2 - 2x + 2$, remainder $= -3x$.
+**Solution**
 
-### 9.1.1 Remainder Theorem
+Performing long division:
 
-**Statement.** If a polynomial $f(x)$ of degree $n \ge 1$ is divided by $x - a$, the remainder is $f(a)$.
+$$
+\begin{array}{r}
+x^2 - 2x + 2\phantom{)} \\
+x^2 - x + 1{\overline{\smash{\big)}\,x^4 - 3x^3 + 5x^2 - 7x + 2\phantom{)}}} \\
+\underline{x^4 - \phantom{0}x^3 + \phantom{0}x^2\phantom{-00x+0}} \\
+-2x^3 + 4x^2 - 7x\phantom{+0} \\
+\underline{-2x^3 + 2x^2 - 2x\phantom{+0}} \\
+2x^2 - 5x + 2 \\
+\underline{2x^2 - 2x + 2} \\
+-3x
+\end{array}
+$$
 
-**Proof.** Write $f(x) = (x-a)q(x) + R$. Put $x = a$: $f(a) = R$.
+So, the quotient is $q(x) = x^2 - 2x + 2$ and the remainder is $R(x) = -3x$.
+
+## 9.1.2 The Remainder Theorem
+
+#### Statement
+If a polynomial $f(x)$ of degree $n \ge 1$ is divided by $x - a$ till no $x$-term exists in the remainder, then $f(a)$ is the remainder.
+
+#### Proof
+Suppose we divide the polynomial $f(x)$ by $(x - a)$. Since the divisor is of degree $1$, the remainder must be of degree $0$ (a constant number $R$). Then there exists a unique quotient polynomial $q(x)$ and a unique remainder $R$ such that:
+
+$$
+f(x) = (x - a)q(x) + R \quad \text{--- (i)}
+$$
+
+Substituting $x = a$ in equation (i), we obtain:
+
+$$
+f(a) = (a - a)q(a) + R
+$$
+$$
+f(a) = 0 \cdot q(a) + R
+$$
+$$
+f(a) = R
+$$
+
+Hence, the remainder is equal to $f(a)$.
 
 #### Example 3
 
-Remainder when $f(x) = x^4 + x^3 + x^2 + 1$ is divided by $x + 1$:
+Find the remainder without performing division when $f(x) = x^4 + x^3 + x^2 + 1$ is divided by $x + 1$.
 
-$a = -1$, so $f(-1) = 1 - 1 + 1 + 1 = 2$.
+**Solution**
+
+Here $f(x) = x^4 + x^3 + x^2 + 1$ and the divisor is $x - a = x + 1 \implies a = -1$.
+
+By the Remainder Theorem, the remainder is $R = f(-1)$:
+
+$$
+\begin{aligned}
+R = f(-1) &= (-1)^4 + (-1)^3 + (-1)^2 + 1 \\
+&= 1 + (-1) + 1 + 1 \\
+&= 2
+\end{aligned}
+$$
+
+Thus, the remainder is $2$.
 
 #### Example 4
 
-If $x^3 + kx^2 - 7x + 6$ has remainder $-4$ when divided by $x + 2$:
+Find the value of $k$ if the polynomial $x^3 + kx^2 - 7x + 6$ has a remainder $-4$ when divided by $x + 2$.
 
-$f(-2) = 4k + 12 = -4 \Rightarrow k = -4$.
+**Solution**
 
-### 9.1.2 Factor Theorem
+Let $f(x) = x^3 + kx^2 - 7x + 6$.
+The divisor is $x - a = x + 2 \implies a = -2$.
 
-**Statement.** $x - a$ is a factor of $f(x)$ iff $f(a) = 0$ (i.e. $x = a$ is a root of $f(x) = 0$).
+By the Remainder Theorem:
 
-**Proof.** $f(x) = (x-a)q(x) + R$ and $R = f(a)$. So $f(a) = 0 \Leftrightarrow R = 0 \Leftrightarrow (x-a)$ divides $f(x)$.
+$$
+\begin{aligned}
+\text{Remainder} = f(-2) &= (-2)^3 + k(-2)^2 - 7(-2) + 6 \\
+&= -8 + 4k + 14 + 6 \\
+&= 4k + 12
+\end{aligned}
+$$
+
+We are given that the remainder is $-4$:
+
+$$
+4k + 12 = -4
+$$
+$$
+4k = -4 - 12
+$$
+$$
+4k = -16 \implies k = -4
+$$
+
+Thus, the required value of $k$ is $-4$.
+
+## 9.1.3 The Factor Theorem
+
+#### Statement
+The polynomial $x - a$ is a factor of the polynomial $f(x)$ if and only if $f(a) = 0$.
+In other words, $x - a$ is a factor of $f(x)$ if and only if $x = a$ is a root of the polynomial equation $f(x) = 0$.
+
+#### Proof
+Suppose $q(x)$ is the quotient and $R$ is the remainder when the polynomial $f(x)$ is divided by $x - a$, till no $x$-term exists in the remainder:
+
+$$
+f(x) = (x - a)q(x) + R
+$$
+
+By the Remainder Theorem, $R = f(a)$, so:
+
+$$
+f(x) = (x - a)q(x) + f(a)
+$$
+
+1. **Direct Part:** Suppose $f(a) = 0$. Then $R = 0$, which gives:
+   $$
+   f(x) = (x - a)q(x)
+   $$
+   Therefore, $(x - a)$ is a factor of $f(x)$.
+
+2. **Converse Part:** Conversely, if $(x - a)$ is a factor of $f(x)$, then:
+   $$
+   f(x) = (x - a)q(x)
+   $$
+   for some polynomial $q(x)$. Substituting $x = a$:
+   $$
+   f(a) = (a - a)q(a) = 0 \cdot q(a) = 0
+   $$
+   which completes the proof.
+
+> [!NOTE]
+> To determine whether a given linear polynomial $x - a$ is a factor of $f(x)$, we only need to evaluate $f(a)$ and check whether $f(a) = 0$.
 
 #### Example 5
 
-Show $x - 2$ is a factor of $f(x) = x^3 - 7x + 6$: $f(2) = 8 - 14 + 6 = 0$.
+Show that $x - 2$ is a factor of $f(x) = x^3 - 7x + 6$ without factorizing.
+
+**Solution**
+
+Here, $f(x) = x^3 - 7x + 6$ and $a = 2$.
+
+Applying the Factor Theorem, evaluate $f(2)$:
+
+$$
+\begin{aligned}
+f(2) &= 2^3 - 7(2) + 6 \\
+&= 8 - 14 + 6 \\
+&= 0
+\end{aligned}
+$$
+
+Since $f(2) = 0$, by the Factor Theorem, $x - 2$ is a factor of $f(x)$.
 
 #### Example 6
 
-If $x + 1$ and $x - 2$ are factors of $x^3 + px^2 + qx + 2$:
+If $x + 1$ and $x - 2$ are factors of $x^3 + px^2 + qx + 2$, find the values of $p$ and $q$.
 
-$f(-1) = 0 \Rightarrow p - q = -1$, and $f(2) = 0 \Rightarrow 2p + q = -5$. Solving: $p = -2$, $q = -1$.
+**Solution**
 
-### 9.1.3 Synthetic Division
+Let $f(x) = x^3 + px^2 + qx + 2$.
 
-A shortcut for dividing $f(x)$ by $x - a$:
+1. Since $x + 1$ is a factor of $f(x)$, by the Factor Theorem:
+   $$
+   f(-1) = 0
+   $$
+   $$
+   (-1)^3 + p(-1)^2 + q(-1) + 2 = 0
+   $$
+   $$
+   -1 + p - q + 2 = 0 \implies p - q + 1 = 0 \implies p - q = -1 \quad \text{--- (i)}
+   $$
 
-1. Write coefficients of $f(x)$ in descending powers (use $0$ for missing terms).
-2. Place $a$ to the left.
-3. Bring down the leading coefficient; repeatedly multiply by $a$ and add (diagonal $\times a$, vertical add).
+2. Since $x - 2$ is also a factor of $f(x)$, by the Factor Theorem:
+   $$
+   f(2) = 0
+   $$
+   $$
+   (2)^3 + p(2)^2 + q(2) + 2 = 0
+   $$
+   $$
+   8 + 4p + 2q + 2 = 0 \implies 4p + 2q + 10 = 0 \implies 4p + 2q = -10
+   $$
+   Dividing by $2$:
+   $$
+   2p + q = -5 \quad \text{--- (ii)}
+   $$
+
+3. Adding equations (i) and (ii):
+   $$
+   (p - q) + (2p + q) = -1 + (-5)
+   $$
+   $$
+   3p = -6 \implies p = -2
+   $$
+
+4. Substituting $p = -2$ into equation (i):
+   $$
+   -2 - q = -1 \implies -q = -1 + 2 = 1 \implies q = -1
+   $$
+
+Thus, the required values are $p = -2$ and $q = -1$.
+
+## 9.1.4 Synthetic Division
+
+There is a convenient shortcut method for the long division of a polynomial $f(x)$ by a linear polynomial of the form $x - a$. This process of division is called **Synthetic Division**.
+
+To divide a polynomial, such as $px^3 + qx^2 + cx + d$, by $x - a$, we set up an abbreviated table containing only the coefficients.
+
+#### Outline of the Method
+1. Write down the coefficients of the dividend polynomial $f(x)$ from left to right in decreasing order of powers of $x$. Insert $0$ for any missing power of $x$.
+2. To the left of the vertical bar on the first line, write the root $a$ of the divisor $(x - a)$.
+3. Use the following calculation patterns to complete the table:
+   - **Vertical pattern ($\downarrow$):** Add the numbers in the column.
+   - **Diagonal pattern ($\nearrow$):** Multiply the previous sum by $a$ and write the result in the next column.
+4. The last number in the bottom row is the remainder $R$, and the preceding numbers from left to right are the coefficients of the quotient polynomial $q(x)$ in decreasing powers of $x$.
 
 #### Example 7
 
-$(x-2)$ and $(x+2)$ are factors of $x^4 - 13x^2 + 36$. Synthetic division with $2$ then $-2$ yields quotient $x^2 - 9 = (x+3)(x-3)$.
+If $(x - 2)$ and $(x + 2)$ are factors of $x^4 - 13x^2 + 36$, use synthetic division to find the other two factors.
 
-Other factors: $(x+3)$ and $(x-3)$.
+**Solution**
+
+Let $f(x) = x^4 - 13x^2 + 36$.
+Writing $f(x)$ in full descending powers with zero coefficients for missing terms:
+
+$$
+f(x) = x^4 + 0x^3 - 13x^2 + 0x + 36
+$$
+
+Here:
+- For divisor $x - 2$, $a = 2$.
+- For divisor $x + 2 = x - (-2)$, $a = -2$.
+
+Applying synthetic division successively:
+
+$$
+\begin{array}{r|rrrrr}
+2 & 1 & 0 & -13 & 0 & 36 \\
+ & \downarrow & 2 & 4 & -18 & -36 \\
+\hline
+-2 & 1 & 2 & -9 & -18 & 0 \\
+ & \downarrow & -2 & 0 & 18 & \\
+\hline
+ & 1 & 0 & -9 & 0 &
+\end{array}
+$$
+
+The first division by $2$ leaves remainder $0$, confirming that $x - 2$ is a factor, with depressed polynomial $x^3 + 2x^2 - 9x - 18$.
+The second division by $-2$ also leaves remainder $0$, confirming that $x + 2$ is a factor.
+
+The resulting quotient polynomial is:
+
+$$
+q(x) = 1x^2 + 0x - 9 = x^2 - 9
+$$
+
+Factoring the quotient:
+
+$$
+x^2 - 9 = (x - 3)(x + 3)
+$$
+
+Therefore, the other two factors of $x^4 - 13x^2 + 36$ are $(x + 3)$ and $(x - 3)$.

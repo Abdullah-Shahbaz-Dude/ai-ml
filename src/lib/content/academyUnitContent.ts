@@ -127,14 +127,41 @@ export async function resolveAssociatedExercise(
   if (isDirectExercise) {
     candidateSlugs.push(lessonSlug);
   } else {
-    // Case 2: Math topic (e.g. 1-1-complex-numbers -> exercise-1-1)
-    const mathMatch = lessonSlug.match(/^(\d+)-(\d+)(?:-.*)?$/);
-    if (mathMatch) {
-      candidateSlugs.push(`exercise-${mathMatch[1]}-${mathMatch[2]}`);
+    // Check if the lesson file has an explicit exercise setting in its frontmatter
+    let explicitExercise: string | boolean | undefined = undefined;
+    try {
+      const lessonRaw = await fs.readFile(`${unitDirAbs}/${lessonSlug}.mdx`, "utf8");
+      const match = lessonRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      if (match) {
+        const exMatch = match[1].match(/^exercise:\s*(.+)$/m);
+        if (exMatch) {
+          const val = exMatch[1].trim().replace(/^['"]|['"]$/g, "");
+          if (val === "false" || val === "null" || val === "none") {
+            explicitExercise = false;
+          } else {
+            explicitExercise = val;
+          }
+        }
+      }
+    } catch {
+      // ignore read errors
     }
 
-    // Case 3: chapter-level question files (Physics, Computer Science, Python, …)
-    {
+    if (explicitExercise === false) {
+      return result; // explicitly has no exercise
+    }
+
+    if (typeof explicitExercise === "string" && explicitExercise.length > 0) {
+      const cleanSlug = explicitExercise.replace(/\.questions\.json$/, "").replace(/\.mdx$/, "");
+      candidateSlugs.push(cleanSlug);
+    } else {
+      // Case 2: Math topic (e.g. 1-1-complex-numbers -> exercise-1-1)
+      const mathMatch = lessonSlug.match(/^(\d+)-(\d+)(?:-.*)?$/);
+      if (mathMatch) {
+        candidateSlugs.push(`exercise-${mathMatch[1]}-${mathMatch[2]}`);
+      }
+
+      // Case 3: chapter-level question files (Physics, Computer Science, Python, …)
       candidateSlugs.push(
         "questions-multiple-choice",
         "questions-short-answer",

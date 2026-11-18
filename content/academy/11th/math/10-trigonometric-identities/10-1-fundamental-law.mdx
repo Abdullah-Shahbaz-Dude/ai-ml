@@ -1,56 +1,250 @@
 ---
 title: "10.1 Fundamental Law of Trigonometry"
-description: "Distance formula, the cosine difference identity, and key deductions."
+description: "Distance formula in a plane, geometric proof of the fundamental law of trigonometry, and the ten primary deductions."
 order: 1
 ---
 
-## Introduction
+## 10.1.1 Distance Formula in a Plane
 
-Before trig identities, we recall the distance formula and establish the **fundamental law of trigonometry**.
+In this unit, we establish the fundamental law of trigonometry before discussing trigonometric identities. To derive this foundational relationship, we first recall the distance formula between two points in a Cartesian plane.
 
-## 10.1 Distance Formula
-
-For $P(x_1,y_1)$ and $Q(x_2,y_2)$:
+Let $P(x_1, y_1)$ and $Q(x_2, y_2)$ be two points in a Cartesian plane. If $d$ denotes the distance between them, then:
 
 $$
-d = |PQ| = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
+d = |PQ| = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
 $$
 
 #### Example 1
 
-**(i)** $|AB|$ for $A(3,8)$, $B(5,6)$: $\sqrt{4+4} = 2\sqrt{2}$.
+Find the distance between the following pairs of points:
+- **(i)** $A(3, 8)$ and $B(5, 6)$
+- **(ii)** $P(\cos x, \cos y)$ and $Q(\sin x, \sin y)$
 
-**(ii)** $P(\cos x, \cos y)$, $Q(\sin x, \sin y)$:
+**Solution**
+
+**(i)** For $A(3, 8)$ and $B(5, 6)$:
+$$
+\begin{aligned}
+\text{Distance} = |AB| &= \sqrt{(3 - 5)^2 + (8 - 6)^2} \\
+&= \sqrt{(-2)^2 + (2)^2} \\
+&= \sqrt{4 + 4} = \sqrt{8} = 2\sqrt{2}
+\end{aligned}
+$$
+
+**(ii)** For $P(\cos x, \cos y)$ and $Q(\sin x, \sin y)$:
+$$
+\begin{aligned}
+\text{Distance} = |PQ| &= \sqrt{(\cos x - \sin x)^2 + (\cos y - \sin y)^2} \\
+&= \sqrt{(\cos^2 x + \sin^2 x - 2\cos x \sin x) + (\cos^2 y + \sin^2 y - 2\cos y \sin y)} \\
+&= \sqrt{1 - 2\cos x \sin x + 1 - 2\cos y \sin y} \\
+&= \sqrt{2 - 2\cos x \sin x - 2\cos y \sin y} \\
+&= \sqrt{2 - 2(\cos x \sin x + \cos y \sin y)}
+\end{aligned}
+$$
+
+## 10.1.2 The Fundamental Law of Trigonometry
+
+#### Statement
+Let $\alpha$ and $\beta$ be any two angles (real numbers), then:
 
 $$
-|PQ| = \sqrt{2 - 2(\cos x\sin x + \cos y\sin y)}
+\cos(\alpha - \beta) = \cos\alpha \cos\beta + \sin\alpha \sin\beta
 $$
 
-### 10.1.1 Fundamental Law
+This identity is known as the **Fundamental Law of Trigonometry**.
 
-For any angles $\alpha$, $\beta$:
+#### Proof
+For convenience, let us assume that $\alpha > \beta > 0$.
 
-$$
-\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta
-$$
+Consider a unit circle (radius $r = 1$) centered at the origin $O$.
+1. Let the terminal sides of angles $\alpha$ and $\beta$ in standard position intersect the unit circle at points $A$ and $B$, respectively.
+   Evidently, the measure of angle $\angle AOB$ is:
+   $$
+   m\angle AOB = \alpha - \beta
+   $$
+2. Now, choose a point $C$ on the unit circle such that the angle in standard position has measure:
+   $$
+   m\angle XOC = m\angle AOB = \alpha - \beta
+   $$
+   Let point $D$ be $(1, 0)$ on the positive $x$-axis. Join $A$ to $B$ and $C$ to $D$.
+3. Since all angles are in standard position on the unit circle:
+   - The coordinates of $A$ are $(\cos\alpha, \sin\alpha)$.
+   - The coordinates of $B$ are $(\cos\beta, \sin\beta)$.
+   - The coordinates of $C$ are $(\cos(\alpha - \beta), \sin(\alpha - \beta))$.
+   - The coordinates of $D$ are $(1, 0)$.
+4. In triangles $\Delta AOB$ and $\Delta COD$:
+   - $|OA| = |OC| = 1$ (radii of the same circle)
+   - $|OB| = |OD| = 1$ (radii of the same circle)
+   - $m\angle AOB = m\angle COD = \alpha - \beta$ (by construction)
 
-**Proof (sketch).** On the unit circle, chords subtended by equal central angles are equal. Equating $|AB|^2 = |CD|^2$ via the distance formula yields the identity. It holds for all real $\alpha$, $\beta$.
+   By the SAS congruence postulate:
+   $$
+   \Delta AOB \cong \Delta COD \implies |AB| = |CD| \implies |AB|^2 = |CD|^2
+   $$
+
+5. Applying the distance formula:
+   $$
+   (\cos\alpha - \cos\beta)^2 + (\sin\alpha - \sin\beta)^2 = [\cos(\alpha - \beta) - 1]^2 + [\sin(\alpha - \beta) - 0]^2
+   $$
+   Expanding both sides:
+   $$
+   \begin{aligned}
+   \text{LHS} &= \cos^2\alpha + \cos^2\beta - 2\cos\alpha\cos\beta + \sin^2\alpha + \sin^2\beta - 2\sin\alpha\sin\beta \\
+   &= (\cos^2\alpha + \sin^2\alpha) + (\cos^2\beta + \sin^2\beta) - 2(\cos\alpha\cos\beta + \sin\alpha\sin\beta) \\
+   &= 1 + 1 - 2(\cos\alpha\cos\beta + \sin\alpha\sin\beta) \\
+   &= 2 - 2(\cos\alpha\cos\beta + \sin\alpha\sin\beta)
+   \end{aligned}
+   $$
+   $$
+   \begin{aligned}
+   \text{RHS} &= \cos^2(\alpha - \beta) + 1 - 2\cos(\alpha - \beta) + \sin^2(\alpha - \beta) \\
+   &= [\cos^2(\alpha - \beta) + \sin^2(\alpha - \beta)] + 1 - 2\cos(\alpha - \beta) \\
+   &= 1 + 1 - 2\cos(\alpha - \beta) \\
+   &= 2 - 2\cos(\alpha - \beta)
+   \end{aligned}
+   $$
+
+6. Equating LHS and RHS:
+   $$
+   2 - 2(\cos\alpha\cos\beta + \sin\alpha\sin\beta) = 2 - 2\cos(\alpha - \beta)
+   $$
+   Subtracting $2$ from both sides and dividing by $-2$:
+   $$
+   \cos(\alpha - \beta) = \cos\alpha \cos\beta + \sin\alpha \sin\beta
+   $$
+
+> [!NOTE]
+> Although this proof assumed $\alpha > \beta > 0$ for geometric clarity, the identity holds universally for all real values of $\alpha$ and $\beta$.
 
 #### Example 2
 
-$\sin\dfrac{5\pi}{12} = \sin\bigl(\dfrac{\pi}{4} + \dfrac{\pi}{6}\bigr) = \dfrac{\sqrt{3}+1}{2\sqrt{2}}$.
+Find the exact value of $\sin\frac{5\pi}{12}$ without using a calculator.
 
-### 10.1.2 Deductions
+**Solution**
 
-From the fundamental law:
+Notice that:
+$$
+\frac{5\pi}{12} = 75^\circ = 45^\circ + 30^\circ = \frac{\pi}{4} + \frac{\pi}{6}
+$$
 
-1. $\cos\bigl(\dfrac{\pi}{2} - \beta\bigr) = \sin\beta$
-2. $\cos\bigl(\dfrac{\pi}{2} + \alpha\bigr) = -\sin\alpha$
-3. $\sin\bigl(\dfrac{\pi}{2} + \alpha\bigr) = \cos\alpha$
-4. $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$
-5. $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$
-6. $\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta$
-7. $\cos(2\pi - \theta) = \cos\theta$
-8. $\sin(2\pi - \theta) = -\sin\theta$
-9. $\tan(\alpha + \beta) = \dfrac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}$
-10. $\tan(\alpha - \beta) = \dfrac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}$
+Using the sine addition formula derived from the fundamental law:
+$$
+\begin{aligned}
+\sin\frac{5\pi}{12} &= \sin\left(\frac{\pi}{4} + \frac{\pi}{6}\right) \\
+&= \sin\frac{\pi}{4}\cos\frac{\pi}{6} + \cos\frac{\pi}{4}\sin\frac{\pi}{6} \\
+&= \left(\frac{1}{\sqrt{2}}\right)\left(\frac{\sqrt{3}}{2}\right) + \left(\frac{1}{\sqrt{2}}\right)\left(\frac{1}{2}\right) \\
+&= \frac{\sqrt{3}}{2\sqrt{2}} + \frac{1}{2\sqrt{2}} \\
+&= \frac{\sqrt{3} + 1}{2\sqrt{2}}
+\end{aligned}
+$$
+
+## 10.1.3 Deductions from the Fundamental Law
+
+From the Fundamental Law $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$, we deduce ten essential identities:
+
+#### Deduction 1: $\cos\left(\frac{\pi}{2} - \beta\right) = \sin\beta$
+Substituting $\alpha = \frac{\pi}{2}$:
+$$
+\cos\left(\frac{\pi}{2} - \beta\right) = \cos\frac{\pi}{2}\cos\beta + \sin\frac{\pi}{2}\sin\beta
+$$
+Since $\cos\frac{\pi}{2} = 0$ and $\sin\frac{\pi}{2} = 1$:
+$$
+\cos\left(\frac{\pi}{2} - \beta\right) = 0 \cdot \cos\beta + 1 \cdot \sin\beta = \sin\beta \quad \text{--- (i)}
+$$
+
+#### Deduction 2: $\cos\left(\frac{\pi}{2} + \alpha\right) = -\sin\alpha$
+Substituting $\beta = -\frac{\pi}{2}$ into the Fundamental Law:
+$$
+\cos\left[\alpha - \left(-\frac{\pi}{2}\right)\right] = \cos\alpha\cos\left(-\frac{\pi}{2}\right) + \sin\alpha\sin\left(-\frac{\pi}{2}\right)
+$$
+Since $\cos\left(-\frac{\pi}{2}\right) = \cos\frac{\pi}{2} = 0$ and $\sin\left(-\frac{\pi}{2}\right) = -\sin\frac{\pi}{2} = -1$:
+$$
+\cos\left(\alpha + \frac{\pi}{2}\right) = \cos\alpha(0) + \sin\alpha(-1) = -\sin\alpha \quad \text{--- (ii)}
+$$
+
+#### Deduction 3: $\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha$
+From Deduction 1, $\cos\left(\frac{\pi}{2} - \beta\right) = \sin\beta$. Putting $\beta = \frac{\pi}{2} + \alpha$:
+$$
+\cos\left[\frac{\pi}{2} - \left(\frac{\pi}{2} + \alpha\right)\right] = \sin\left(\frac{\pi}{2} + \alpha\right)
+$$
+$$
+\cos(-\alpha) = \sin\left(\frac{\pi}{2} + \alpha\right)
+$$
+Since $\cos(-\alpha) = \cos\alpha$:
+$$
+\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha \quad \text{--- (iii)}
+$$
+
+#### Deduction 4: $\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta$
+Replacing $\beta$ with $-\beta$ in the Fundamental Law:
+$$
+\cos[\alpha - (-\beta)] = \cos\alpha\cos(-\beta) + \sin\alpha\sin(-\beta)
+$$
+Since $\cos(-\beta) = \cos\beta$ and $\sin(-\beta) = -\sin\beta$:
+$$
+\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta \quad \text{--- (iv)}
+$$
+
+#### Deduction 5: $\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$
+In Deduction 4, replace $\alpha$ with $\frac{\pi}{2} + \alpha$:
+$$
+\cos\left[\left(\frac{\pi}{2} + \alpha\right) + \beta\right] = \cos\left(\frac{\pi}{2} + \alpha\right)\cos\beta - \sin\left(\frac{\pi}{2} + \alpha\right)\sin\beta
+$$
+Using $\cos\left(\frac{\pi}{2} + \theta\right) = -\sin\theta$, $\cos\left(\frac{\pi}{2} + \alpha\right) = -\sin\alpha$, and $\sin\left(\frac{\pi}{2} + \alpha\right) = \cos\alpha$:
+$$
+-\sin(\alpha + \beta) = -\sin\alpha\cos\beta - \cos\alpha\sin\beta = -[\sin\alpha\cos\beta + \cos\alpha\sin\beta]
+$$
+Multiplying by $-1$:
+$$
+\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta \quad \text{--- (v)}
+$$
+
+#### Deduction 6: $\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta$
+Replacing $\beta$ with $-\beta$ in Deduction 5:
+$$
+\sin[\alpha + (-\beta)] = \sin\alpha\cos(-\beta) + \cos\alpha\sin(-\beta)
+$$
+Since $\cos(-\beta) = \cos\beta$ and $\sin(-\beta) = -\sin\beta$:
+$$
+\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta \quad \text{--- (vi)}
+$$
+
+#### Deduction 7: $\cos(2\pi - \theta) = \cos\theta$
+In the Fundamental Law, set $\alpha = 2\pi$ and $\beta = \theta$:
+$$
+\cos(2\pi - \theta) = \cos 2\pi\cos\theta + \sin 2\pi\sin\theta
+$$
+Since $\cos 2\pi = 1$ and $\sin 2\pi = 0$:
+$$
+\cos(2\pi - \theta) = 1 \cdot \cos\theta + 0 \cdot \sin\theta = \cos\theta \quad \text{--- (vii)}
+$$
+
+#### Deduction 8: $\sin(2\pi - \theta) = -\sin\theta$
+In Deduction 6, set $\alpha = 2\pi$ and $\beta = \theta$:
+$$
+\sin(2\pi - \theta) = \sin 2\pi\cos\theta - \cos 2\pi\sin\theta
+$$
+Since $\sin 2\pi = 0$ and $\cos 2\pi = 1$:
+$$
+\sin(2\pi - \theta) = 0 \cdot \cos\theta - 1 \cdot \sin\theta = -\sin\theta \quad \text{--- (viii)}
+$$
+
+#### Deduction 9: $\tan(\alpha + \beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}$
+Using the quotient definition of tangent:
+$$
+\tan(\alpha + \beta) = \frac{\sin(\alpha + \beta)}{\cos(\alpha + \beta)} = \frac{\sin\alpha\cos\beta + \cos\alpha\sin\beta}{\cos\alpha\cos\beta - \sin\alpha\sin\beta}
+$$
+Dividing numerator and denominator by $\cos\alpha\cos\beta$ (assuming $\cos\alpha\cos\beta \neq 0$):
+$$
+\tan(\alpha + \beta) = \frac{\frac{\sin\alpha\cos\beta}{\cos\alpha\cos\beta} + \frac{\cos\alpha\sin\beta}{\cos\alpha\cos\beta}}{\frac{\cos\alpha\cos\beta}{\cos\alpha\cos\beta} - \frac{\sin\alpha\sin\beta}{\cos\alpha\cos\beta}} = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta} \quad \text{--- (ix)}
+$$
+
+#### Deduction 10: $\tan(\alpha - \beta) = \frac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta}$
+Using the quotient definition:
+$$
+\tan(\alpha - \beta) = \frac{\sin(\alpha - \beta)}{\cos(\alpha - \beta)} = \frac{\sin\alpha\cos\beta - \cos\alpha\sin\beta}{\cos\alpha\cos\beta + \sin\alpha\sin\beta}
+$$
+Dividing numerator and denominator by $\cos\alpha\cos\beta$:
+$$
+\tan(\alpha - \beta) = \frac{\frac{\sin\alpha\cos\beta}{\cos\alpha\cos\beta} - \frac{\cos\alpha\sin\beta}{\cos\alpha\cos\beta}}{\frac{\cos\alpha\cos\beta}{\cos\alpha\cos\beta} + \frac{\sin\alpha\sin\beta}{\cos\alpha\cos\beta}} = \frac{\tan\alpha - \tan\beta}{1 + \tan\alpha\tan\beta} \quad \text{--- (x)}
+$$

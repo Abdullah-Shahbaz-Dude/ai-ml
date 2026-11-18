@@ -317,21 +317,32 @@ export function getAcademySubjectModules(
       let exerciseTitle: string | undefined = undefined;
       let lessonQuestions: Array<{ number: number; statement: string; partCount?: number }> | undefined = undefined;
 
-      const mathMatch = lessonSlug.match(/^(\d+)-(\d+)(?:-.*)?$/);
       const candidateExerciseSlugs: { slug: string; title: string }[] = [];
-      if (mathMatch) {
-        candidateExerciseSlugs.push({
-          slug: `exercise-${mathMatch[1]}-${mathMatch[2]}`,
-          title: `Exercise ${mathMatch[1]}.${mathMatch[2]}`,
-        });
+      const explicitExercise = (fm as any)?.exercise;
+
+      if (explicitExercise === false || explicitExercise === null || explicitExercise === "none") {
+        // Explicitly no exercise for this lesson
+      } else if (typeof explicitExercise === "string" && explicitExercise.trim().length > 0) {
+        const cleanSlug = explicitExercise.trim().replace(/\.questions\.json$/, "").replace(/\.mdx$/, "");
+        const exMatch = cleanSlug.match(/exercise-(\d+)-(\d+)/);
+        const title = exMatch ? `Exercise ${exMatch[1]}.${exMatch[2]}` : titleFromSlug(cleanSlug);
+        candidateExerciseSlugs.push({ slug: cleanSlug, title });
+      } else {
+        const mathMatch = lessonSlug.match(/^(\d+)-(\d+)(?:-.*)?$/);
+        if (mathMatch) {
+          candidateExerciseSlugs.push({
+            slug: `exercise-${mathMatch[1]}-${mathMatch[2]}`,
+            title: `Exercise ${mathMatch[1]}.${mathMatch[2]}`,
+          });
+        }
+        candidateExerciseSlugs.push(
+          { slug: "questions-multiple-choice", title: "Multiple Choice Questions" },
+          { slug: "questions-short-answer", title: "Short Answer Questions" },
+          { slug: "questions-numerical-problems", title: "Numerical Problems" },
+          { slug: "questions-constructed-response", title: "Constructed Response Questions" },
+          { slug: "questions-comprehensive", title: "Comprehensive Questions" },
+        );
       }
-      candidateExerciseSlugs.push(
-        { slug: "questions-multiple-choice", title: "Multiple Choice Questions" },
-        { slug: "questions-short-answer", title: "Short Answer Questions" },
-        { slug: "questions-numerical-problems", title: "Numerical Problems" },
-        { slug: "questions-constructed-response", title: "Constructed Response Questions" },
-        { slug: "questions-comprehensive", title: "Comprehensive Questions" },
-      );
 
       for (const cand of candidateExerciseSlugs) {
         const qPath = academyJoin(unitDir, `${cand.slug}.questions.json`);

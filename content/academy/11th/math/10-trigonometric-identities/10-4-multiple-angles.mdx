@@ -1,68 +1,290 @@
 ---
 title: "10.4 Double, Half and Triple Angles"
-description: "Double-angle, half-angle, and triple-angle identities with worked examples."
+description: "Derivations, proofs, and applications of double-angle, half-angle, and triple-angle identities."
 order: 4
 ---
 
-## 10.4 Double-Angle Identities
+## 10.4.1 Double Angle Identities
 
-From the addition formulas with $\beta = \alpha$:
+By setting $\beta = \alpha$ in the fundamental addition formulas, we deduce the double angle identities for sine, cosine, and tangent.
+
+#### 1. Double Angle Formula for Sine
+
+Starting with the sum formula for sine:
+
+$$
+\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta
+$$
+
+Setting $\beta = \alpha$:
+
+$$
+\sin(\alpha + \alpha) = \sin\alpha\cos\alpha + \cos\alpha\sin\alpha
+$$
 
 $$
 \sin 2\alpha = 2\sin\alpha\cos\alpha
 $$
 
+#### 2. Double Angle Formula for Cosine
+
+Starting with the sum formula for cosine:
+
 $$
-\cos 2\alpha = \cos^2\alpha - \sin^2\alpha = 2\cos^2\alpha - 1 = 1 - 2\sin^2\alpha
+\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta
+$$
+
+Setting $\beta = \alpha$:
+
+$$
+\cos(\alpha + \alpha) = \cos\alpha\cos\alpha - \sin\alpha\sin\alpha
 $$
 
 $$
-\tan 2\alpha = \dfrac{2\tan\alpha}{1 - \tan^2\alpha}
+\cos 2\alpha = \cos^2\alpha - \sin^2\alpha
 $$
 
-## 10.5 Half-Angle Identities
+By substituting the Pythagorean identities, we obtain two alternative forms:
+
+1. In terms of cosine only (substituting $\sin^2\alpha = 1 - \cos^2\alpha$):
+   $$
+   \begin{aligned}
+   \cos 2\alpha &= \cos^2\alpha - (1 - \cos^2\alpha) \\
+   &= \cos^2\alpha - 1 + \cos^2\alpha \\
+   \cos 2\alpha &= 2\cos^2\alpha - 1
+   \end{aligned}
+   $$
+
+2. In terms of sine only (substituting $\cos^2\alpha = 1 - \sin^2\alpha$):
+   $$
+   \begin{aligned}
+   \cos 2\alpha &= (1 - \sin^2\alpha) - \sin^2\alpha \\
+   \cos 2\alpha &= 1 - 2\sin^2\alpha
+   \end{aligned}
+   $$
+
+#### 3. Double Angle Formula for Tangent
+
+Starting with the sum formula for tangent:
 
 $$
-\cos\dfrac{\alpha}{2} = \pm\sqrt{\dfrac{1+\cos\alpha}{2}},\quad
-\sin\dfrac{\alpha}{2} = \pm\sqrt{\dfrac{1-\cos\alpha}{2}},\quad
-\tan\dfrac{\alpha}{2} = \pm\sqrt{\dfrac{1-\cos\alpha}{1+\cos\alpha}}
+\tan(\alpha + \beta) = \frac{\tan\alpha + \tan\beta}{1 - \tan\alpha\tan\beta}
 $$
 
-(Sign depends on the quadrant of $\dfrac{\alpha}{2}$.)
+Setting $\beta = \alpha$:
 
-## 10.6 Triple-Angle Identities
+$$
+\tan(\alpha + \alpha) = \frac{\tan\alpha + \tan\alpha}{1 - \tan\alpha\tan\alpha}
+$$
+
+$$
+\tan 2\alpha = \frac{2\tan\alpha}{1 - \tan^2\alpha}
+$$
+
+---
+
+## 10.4.2 Half Angle Identities
+
+The alternative forms of the cosine double angle formula express squared terms in terms of linear cosines of double the angle. Replacing $\alpha$ by $\frac{\alpha}{2}$ produces the half-angle identities:
+
+#### 1. Half Angle Formula for Cosine
+
+From $\cos\alpha = 2\cos^2\frac{\alpha}{2} - 1$:
+
+$$
+2\cos^2\frac{\alpha}{2} = 1 + \cos\alpha \implies \cos^2\frac{\alpha}{2} = \frac{1 + \cos\alpha}{2}
+$$
+
+$$
+\cos\frac{\alpha}{2} = \pm\sqrt{\frac{1 + \cos\alpha}{2}}
+$$
+
+#### 2. Half Angle Formula for Sine
+
+From $\cos\alpha = 1 - 2\sin^2\frac{\alpha}{2}$:
+
+$$
+2\sin^2\frac{\alpha}{2} = 1 - \cos\alpha \implies \sin^2\frac{\alpha}{2} = \frac{1 - \cos\alpha}{2}
+$$
+
+$$
+\sin\frac{\alpha}{2} = \pm\sqrt{\frac{1 - \cos\alpha}{2}}
+$$
+
+#### 3. Half Angle Formula for Tangent
+
+Taking the ratio of sine and cosine:
+
+$$
+\tan\frac{\alpha}{2} = \frac{\sin\frac{\alpha}{2}}{\cos\frac{\alpha}{2}} = \frac{\pm\sqrt{\frac{1 - \cos\alpha}{2}}}{\pm\sqrt{\frac{1 + \cos\alpha}{2}}}
+$$
+
+$$
+\tan\frac{\alpha}{2} = \pm\sqrt{\frac{1 - \cos\alpha}{1 + \cos\alpha}}
+$$
+
+> **Note on Sign:** The appropriate $+$ or $-$ sign in each formula is chosen based on the quadrant in which the terminal side of $\frac{\alpha}{2}$ lies.
+
+---
+
+## 10.4.3 Triple Angle Identities
+
+Triple angle identities express $\sin 3\alpha$, $\cos 3\alpha$, and $\tan 3\alpha$ purely in terms of powers of single-angle functions $\sin\alpha$, $\cos\alpha$, and $\tan\alpha$.
+
+#### 1. Identity for $\sin 3\alpha$
 
 $$
 \sin 3\alpha = 3\sin\alpha - 4\sin^3\alpha
 $$
 
+**Proof:**
+
+$$
+\begin{aligned}
+\sin 3\alpha &= \sin(2\alpha + \alpha) \\
+&= \sin 2\alpha\cos\alpha + \cos 2\alpha\sin\alpha \\
+&= (2\sin\alpha\cos\alpha)\cos\alpha + (1 - 2\sin^2\alpha)\sin\alpha \\
+&= 2\sin\alpha\cos^2\alpha + \sin\alpha - 2\sin^3\alpha \\
+&= 2\sin\alpha(1 - \sin^2\alpha) + \sin\alpha - 2\sin^3\alpha \\
+&= 2\sin\alpha - 2\sin^3\alpha + \sin\alpha - 2\sin^3\alpha \\
+&= 3\sin\alpha - 4\sin^3\alpha
+\end{aligned}
+$$
+
+#### 2. Identity for $\cos 3\alpha$
+
 $$
 \cos 3\alpha = 4\cos^3\alpha - 3\cos\alpha
 $$
 
+**Proof:**
+
 $$
-\tan 3\alpha = \dfrac{3\tan\alpha - \tan^3\alpha}{1 - 3\tan^2\alpha}
+\begin{aligned}
+\cos 3\alpha &= \cos(2\alpha + \alpha) \\
+&= \cos 2\alpha\cos\alpha - \sin 2\alpha\sin\alpha \\
+&= (2\cos^2\alpha - 1)\cos\alpha - (2\sin\alpha\cos\alpha)\sin\alpha \\
+&= 2\cos^3\alpha - \cos\alpha - 2\sin^2\alpha\cos\alpha \\
+&= 2\cos^3\alpha - \cos\alpha - 2(1 - \cos^2\alpha)\cos\alpha \\
+&= 2\cos^3\alpha - \cos\alpha - 2\cos\alpha + 2\cos^3\alpha \\
+&= 4\cos^3\alpha - 3\cos\alpha
+\end{aligned}
 $$
 
-**Proof of $\sin 3\alpha$:** $\sin(2\alpha+\alpha) = 2\sin\alpha\cos^2\alpha + (1-2\sin^2\alpha)\sin\alpha$, then replace $\cos^2\alpha = 1-\sin^2\alpha$.
+#### 3. Identity for $\tan 3\alpha$
+
+$$
+\tan 3\alpha = \frac{3\tan\alpha - \tan^3\alpha}{1 - 3\tan^2\alpha}
+$$
+
+**Proof:**
+
+$$
+\begin{aligned}
+\tan 3\alpha &= \tan(2\alpha + \alpha) \\
+&= \frac{\tan 2\alpha + \tan\alpha}{1 - \tan 2\alpha\tan\alpha} \\
+&= \frac{\frac{2\tan\alpha}{1 - \tan^2\alpha} + \tan\alpha}{1 - \left(\frac{2\tan\alpha}{1 - \tan^2\alpha}\right)\tan\alpha} \\
+&= \frac{\frac{2\tan\alpha + \tan\alpha(1 - \tan^2\alpha)}{1 - \tan^2\alpha}}{\frac{(1 - \tan^2\alpha) - 2\tan^2\alpha}{1 - \tan^2\alpha}} \\
+&= \frac{2\tan\alpha + \tan\alpha - \tan^3\alpha}{1 - \tan^2\alpha - 2\tan^2\alpha} \\
+&= \frac{3\tan\alpha - \tan^3\alpha}{1 - 3\tan^2\alpha}
+\end{aligned}
+$$
+
+---
+
+## 10.4.4 Worked Examples and Power Reductions
 
 #### Example 11
 
-$\dfrac{\sin\theta + \sin 2\theta}{1 + \cos\theta + \cos 2\theta} = \tan\theta$
+Prove that:
 
-(Use $\sin 2\theta = 2\sin\theta\cos\theta$ and $\cos 2\theta = 2\cos^2\theta - 1$.)
+$$
+\frac{\sin\theta + \sin 2\theta}{1 + \cos\theta + \cos 2\theta} = \tan\theta
+$$
+
+**Solution**
+
+Applying $\sin 2\theta = 2\sin\theta\cos\theta$ and $\cos 2\theta = 2\cos^2\theta - 1$:
+
+$$
+\begin{aligned}
+\text{L.H.S.} &= \frac{\sin\theta + \sin 2\theta}{1 + \cos\theta + \cos 2\theta} \\
+&= \frac{\sin\theta + 2\sin\theta\cos\theta}{1 + \cos\theta + 2\cos^2\theta - 1} \\
+&= \frac{\sin\theta(1 + 2\cos\theta)}{\cos\theta + 2\cos^2\theta} \\
+&= \frac{\sin\theta(1 + 2\cos\theta)}{\cos\theta(1 + 2\cos\theta)} \\
+&= \frac{\sin\theta}{\cos\theta} = \tan\theta = \text{R.H.S.}
+\end{aligned}
+$$
+
+Hence:
+
+$$
+\frac{\sin\theta + \sin 2\theta}{1 + \cos\theta + \cos 2\theta} = \tan\theta
+$$
 
 #### Example 12
 
+Show that:
+
+(i) $\sin 2\theta = \frac{2\tan\theta}{1 + \tan^2\theta}$  
+(ii) $\cos 2\theta = \frac{1 - \tan^2\theta}{1 + \tan^2\theta}$
+
+**Solution**
+
+**(i)** Expressing in terms of $\sin$ and $\cos$, then dividing numerator and denominator by $\cos^2\theta$:
+
 $$
-\sin 2\theta = \dfrac{2\tan\theta}{1+\tan^2\theta},\qquad
-\cos 2\theta = \dfrac{1-\tan^2\theta}{1+\tan^2\theta}
+\begin{aligned}
+\sin 2\theta &= 2\sin\theta\cos\theta = \frac{2\sin\theta\cos\theta}{1} \\
+&= \frac{2\sin\theta\cos\theta}{\cos^2\theta + \sin^2\theta} \\
+&= \frac{\frac{2\sin\theta\cos\theta}{\cos^2\theta}}{\frac{\cos^2\theta + \sin^2\theta}{\cos^2\theta}} \\
+&= \frac{2\left(\frac{\sin\theta}{\cos\theta}\right)}{\frac{\cos^2\theta}{\cos^2\theta} + \frac{\sin^2\theta}{\cos^2\theta}} \\
+&= \frac{2\tan\theta}{1 + \tan^2\theta}
+\end{aligned}
+$$
+
+**(ii)** Similarly, starting with $\cos 2\theta = \cos^2\theta - \sin^2\theta$:
+
+$$
+\begin{aligned}
+\cos 2\theta &= \frac{\cos^2\theta - \sin^2\theta}{1} \\
+&= \frac{\cos^2\theta - \sin^2\theta}{\cos^2\theta + \sin^2\theta} \\
+&= \frac{\frac{\cos^2\theta - \sin^2\theta}{\cos^2\theta}}{\frac{\cos^2\theta + \sin^2\theta}{\cos^2\theta}} \\
+&= \frac{\frac{\cos^2\theta}{\cos^2\theta} - \frac{\sin^2\theta}{\cos^2\theta}}{\frac{\cos^2\theta}{\cos^2\theta} + \frac{\sin^2\theta}{\cos^2\theta}} \\
+&= \frac{1 - \tan^2\theta}{1 + \tan^2\theta}
+\end{aligned}
 $$
 
 #### Example 13
 
-Reduce $\cos^4\theta$ to first powers of multiple angles:
+Reduce $\cos^4\theta$ to an expression involving only functions of multiples of $\theta$, raised to the first power.
+
+**Solution**
+
+We know from the half/double-angle relations that:
 
 $$
-\cos^4\theta = \dfrac{1}{8}\bigl(3 + 4\cos 2\theta + \cos 4\theta\bigr)
+2\cos^2\theta = 1 + \cos 2\theta \implies \cos^2\theta = \frac{1 + \cos 2\theta}{2}
+$$
+
+Squaring both sides:
+
+$$
+\begin{aligned}
+\cos^4\theta &= (\cos^2\theta)^2 \\
+&= \left[\frac{1 + \cos 2\theta}{2}\right]^2 \\
+&= \frac{1 + 2\cos 2\theta + \cos^2 2\theta}{4} \\
+&= \frac{1}{4}[1 + 2\cos 2\theta + \cos^2 2\theta]
+\end{aligned}
+$$
+
+Applying the reduction again to $\cos^2 2\theta$, using $\cos^2 2\theta = \frac{1 + \cos 4\theta}{2}$:
+
+$$
+\begin{aligned}
+\cos^4\theta &= \frac{1}{4}\left[1 + 2\cos 2\theta + \frac{1 + \cos 4\theta}{2}\right] \\
+&= \frac{1}{4 \times 2}[2(1 + 2\cos 2\theta) + (1 + \cos 4\theta)] \\
+&= \frac{1}{8}[2 + 4\cos 2\theta + 1 + \cos 4\theta] \\
+&= \frac{1}{8}[3 + 4\cos 2\theta + \cos 4\theta]
+\end{aligned}
 $$

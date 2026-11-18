@@ -2,6 +2,7 @@
 title: "12.1 Limit of a Function"
 description: "Meaning of x approaching zero, infinity, and a; geometric and numerical concepts of limit; limit definition and limit theorems."
 order: 1
+exercise: false
 ---
 
 In mathematics, the concept of limit and continuity is foundational in understanding the behaviour of functions and sequences, especially when applied to real-world scenarios. This unit introduces and explores how to demonstrate and find the limit of a sequence and a function, understand continuous and discontinuous functions, and apply these concepts in various contexts such as economics, finance, and natural sciences.
@@ -46,7 +47,9 @@ Symbolically it is written as "$x \to a$", which means that $x$ is sufficiently 
 > - $x \to 0$ means that $x$ is very close to zero but not actually zero.
 > - $x = 0$ means that $x$ is actually zero.
 
-## 12.1.4 Geometric Concept of Limit (Inscribed Polygons)
+## 12.1.4 Concept of Limit of a Function
+
+### (i) By Finding the Area of Inscribed Regular Polygon
 
 Consider a circle of unit radius which circumscribes a square ($4$-sided regular polygon).
 - The side length of the square is $\sqrt{2}$ and its area is $2$ square units. It is clear that the area of the inscribed $4$-sided polygon is less than the area of the circum-circle $\pi \approx 3.142$ ($\pi r^2 = \pi(1)^2 = \pi$).
@@ -61,7 +64,7 @@ $$
 \text{Area of inscribed polygon} \to \text{Area of circle} \quad \text{as } n \to \infty
 $$
 
-## 12.1.5 Numerical Approach and Definition of Limit
+### (ii) Numerical Approach
 
 Consider the function $f(x) = x^3$, whose domain is the set of all real numbers $\mathbb{R}$. Let us find the limit of $f(x) = x^3$ as $x$ approaches $2$.
 
@@ -90,7 +93,7 @@ $$
 f(x) \to 8 \text{ as } x \to 2 \quad \text{or} \quad \lim_{x \to 2} x^3 = 8
 $$
 
-#### Definition of Limit of a Function
+## 12.1.5 Limit of a Function
 
 Let a function $f(x)$ be defined in an open interval near the number $a$ (it need not be defined at $a$ itself). If, as $x$ approaches $a$ from both the left and right sides of $a$, $f(x)$ approaches a specific number $L$, then $L$ is called the **limit of $f(x)$ as $x$ approaches $a$**:
 
@@ -99,6 +102,8 @@ $$
 $$
 
 read as "the limit of $f(x)$ as $x \to a$ is $L$".
+
+It is neither desirable nor practicable to find the limit of a function by numerical approach. We must be able to evaluate a limit in some mechanical way. The theorems on limits will serve this purpose. Their proofs will be discussed in higher classes.
 
 ## 12.1.6 Theorems on Limits of Functions
 
