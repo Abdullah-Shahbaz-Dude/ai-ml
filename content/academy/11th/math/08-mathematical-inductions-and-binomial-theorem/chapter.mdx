@@ -1,0 +1,43 @@
+---
+title: "Unit 08: Mathematical Inductions And Binomial Theorem"
+description: "Mathematical induction, induction of hypothesis, extended induction, and real-life modeling applications."
+order: 8
+---
+
+## INTRODUCTION
+
+In mathematics and theoretical computer science, we often observe patterns across numbers and wish to prove that a given formula or property holds for every positive integer without exception.
+
+**Francesco Maurolico** (1494–1575) first devised the method of mathematical induction and applied it to prove that the sum of the first $n$ odd positive integers equals $n^2$. In modern computer science, mathematical induction plays a pivotal role in designing, verifying, and analyzing algorithms for correctness and computational complexity.
+
+### The Danger of Incomplete Induction: Euler's Counterexample
+
+A single counterexample is sufficient to disprove any mathematical conjecture.
+
+Consider the quadratic expression proposed by Leonhard Euler (1707–1783):
+$$
+S(n) = n^2 - n + 41
+$$
+Let us evaluate $S(n)$ for the first several natural numbers:
+
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **$S(n)$** | 41 | 43 | 47 | 53 | 61 | 71 | 83 | 97 | 113 | 131 | 151 |
+
+Every single one of these values is a prime number! In fact, $S(n)$ yields a prime number for all integers from $n = 1$ up to $n = 40$.
+
+However, when we test $n = 41$:
+$$
+S(41) = 41^2 - 41 + 41 = 41^2 = 1681 = 41 \times 41
+$$
+which is clearly composite! Thus, testing special cases—no matter how many succeed—never constitutes a mathematical proof. A rigorous deductive technique is required: **Mathematical Induction**.
+
+---
+
+## Unit Curriculum Overview
+
+- **8.1 Principle of Mathematical Induction:** Mathematical induction, induction of hypothesis, extended induction, and real-life modeling applications.
+- **8.2 Binomial Theorem for Positive Integral Index:** Binomial expansion formula, proof by induction, middle term, properties of coefficients, and deductions.
+- **8.3 Binomial Theorem for Negative and Fractional Indices:** Infinite binomial series, condition of validity, standard particular expansions, algebraic coefficients, and approximations.
+- **8.4 Pascal's Triangle:** Construction of Pascal's triangle, Pascal's rule, and combinatorial binomial expansion.
+- **8.5 Applications of Binomial Theorem:** Approximations, finding remainders, last digits, divisibility tests, comparing large numbers, and compound interest forecasting.

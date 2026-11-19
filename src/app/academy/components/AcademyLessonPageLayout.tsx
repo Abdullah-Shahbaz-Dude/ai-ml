@@ -860,7 +860,7 @@ export default function AcademyLessonPageLayout({
     >
       {/* Reader Top Header Bar */}
       <header
-        className={`sticky top-0 z-40 h-14 border-b backdrop-blur-md shrink-0 w-full transition-colors ${
+        className={`sticky top-0 z-40 border-b backdrop-blur-md shrink-0 w-full transition-colors ${
           zenMode ? "hidden" : ""
         } ${
           theme === "sepia"
@@ -878,9 +878,9 @@ export default function AcademyLessonPageLayout({
           />
         </div>
 
-        <div className="relative flex h-full w-full items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="relative flex h-14 w-full items-center justify-between px-3 sm:px-4 lg:px-6">
           {/* Left Brand + Lessons Drawer Toggle */}
-          <div className="flex items-center gap-3 shrink-0 z-10">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 z-10">
             <Link
               href="/"
               className="flex shrink-0 items-center text-indigo-800 hover:opacity-80 transition-opacity"
@@ -895,11 +895,11 @@ export default function AcademyLessonPageLayout({
                 priority
               />
             </Link>
-            <div className="h-4 w-px bg-slate-200" aria-hidden="true" />
+            <div className="h-4 w-px bg-slate-200 dark:bg-neutral-800" aria-hidden="true" />
             <button
               type="button"
               onClick={() => updateLeftNavOpen((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
                 leftNavOpen
                   ? "border-slate-400 bg-slate-100 text-[#0F172A] dark:border-neutral-700 dark:bg-[#1C1C1C] dark:text-white"
                   : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50 dark:border-neutral-800 dark:bg-[#121212] dark:text-neutral-300 dark:hover:bg-[#1C1C1C]"
@@ -913,50 +913,52 @@ export default function AcademyLessonPageLayout({
             </button>
           </div>
 
-          {/* Center Segmented Reader Tabs */}
-          <nav
-            className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-1 rounded-xl bg-slate-100/90 dark:bg-[#121212] p-1 border border-slate-200/80 dark:border-[#222222] shrink-0 shadow-2xs z-10 pointer-events-auto"
-            aria-label="Learning modes"
-          >
-            {tabs.map((tab) => {
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                  }}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] shadow-2xs font-bold border border-[#0F172A] dark:border-[#2E2E2E]"
-                      : "text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#18181B]"
-                  }`}
-                >
-                  <span
-                    className={`material-symbols-outlined text-[15px] ${
-                      active ? "text-[#00D2B4]" : "text-slate-500"
+          {/* Center Segmented Reader Tabs (Desktop xl+) */}
+          <div className="hidden xl:flex items-center justify-center min-w-0 flex-1 px-3">
+            <nav
+              className="flex items-center gap-1 rounded-xl bg-slate-100/90 dark:bg-[#121212] p-1 border border-slate-200/80 dark:border-[#222222] shrink-0 shadow-2xs pointer-events-auto max-w-full overflow-x-auto scrollbar-none"
+              aria-label="Learning modes"
+            >
+              {tabs.map((tab) => {
+                const active = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setActiveTab(tab.id);
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 2xl:px-3 py-1 text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                      active
+                        ? "bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] shadow-2xs font-bold border border-[#0F172A] dark:border-[#2E2E2E]"
+                        : "text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#18181B]"
                     }`}
-                    style={active ? { fontVariationSettings: "'FILL' 1" } : undefined}
                   >
-                    {tab.icon}
-                  </span>
-                  <span>{tab.label}</span>
-                  {tab.count !== undefined && tab.count > 0 ? (
                     <span
-                      className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
-                        active
-                          ? "bg-white/20 text-[#00D2B4]"
-                          : "bg-slate-200/80 text-slate-600"
+                      className={`material-symbols-outlined text-[15px] ${
+                        active ? "text-[#00D2B4]" : "text-slate-500"
                       }`}
+                      style={active ? { fontVariationSettings: "'FILL' 1" } : undefined}
                     >
-                      {tab.count}
+                      {tab.icon}
                     </span>
-                  ) : null}
-                </button>
-              );
-            })}
-          </nav>
+                    <span>{tab.label}</span>
+                    {tab.count !== undefined && tab.count > 0 ? (
+                      <span
+                        className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                          active
+                            ? "bg-white/20 text-[#00D2B4]"
+                            : "bg-slate-200/80 text-slate-600 dark:bg-neutral-800 dark:text-neutral-300"
+                        }`}
+                      >
+                        {tab.count}
+                      </span>
+                    ) : null}
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
 
           {/* Right Controls */}
           <div className="flex items-center gap-1.5 shrink-0 z-10">
@@ -1120,8 +1122,17 @@ export default function AcademyLessonPageLayout({
           </div>
         </div>
 
-        {/* Mobile Sub-Header Mode Tabs */}
-        <div className="flex md:hidden items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-slate-200 bg-slate-50/80 scrollbar-none">
+        {/* Responsive Sub-Header Mode Tabs (< xl: tablet, split-screen, mobile) */}
+        <div
+          className={`flex xl:hidden h-11 items-center gap-1.5 overflow-x-auto px-3 sm:px-4 border-t scrollbar-none ${
+            theme === "sepia"
+              ? "border-[#e5d8be] bg-[#f5ebd6]/60 text-[#292524]"
+              : theme === "midnight"
+                ? "border-[#1F1F1F] bg-[#0a0a0a] text-neutral-200"
+                : "border-slate-200/80 bg-slate-50/90 text-slate-800"
+          }`}
+          aria-label="Learning modes"
+        >
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -1129,16 +1140,17 @@ export default function AcademyLessonPageLayout({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition-all ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
                   active
-                    ? "bg-[#0F172A] text-white border border-[#0F172A] shadow-2xs font-bold"
-                    : "text-slate-600 hover:text-[#0F172A] bg-transparent"
+                    ? "bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] border border-[#0F172A] dark:border-[#2E2E2E] shadow-2xs font-bold"
+                    : "text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#18181B]"
                 }`}
               >
                 <span
                   className={`material-symbols-outlined text-[15px] ${
-                    active ? "text-[#00D2B4]" : ""
+                    active ? "text-[#00D2B4]" : "text-slate-500"
                   }`}
+                  style={active ? { fontVariationSettings: "'FILL' 1" } : undefined}
                 >
                   {tab.icon}
                 </span>
@@ -1148,7 +1160,7 @@ export default function AcademyLessonPageLayout({
                     className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
                       active
                         ? "bg-white/20 text-[#00D2B4]"
-                        : "bg-slate-200/80 text-slate-600"
+                        : "bg-slate-200/80 text-slate-600 dark:bg-neutral-800 dark:text-neutral-300"
                     }`}
                   >
                     {tab.count}
@@ -1165,7 +1177,7 @@ export default function AcademyLessonPageLayout({
         {/* Left Drawer Backdrop (Mobile only) */}
         {leftNavOpen ? (
           <div
-            className="fixed inset-0 top-14 z-40 bg-black/5 lg:hidden"
+            className="fixed inset-0 top-[100px] z-40 bg-black/5 lg:hidden"
             onClick={() => updateLeftNavOpen(false)}
             aria-hidden="true"
           />
@@ -1173,7 +1185,7 @@ export default function AcademyLessonPageLayout({
 
         {/* Left Navigation Sidebar / Drawer */}
         <aside
-          className={`fixed lg:relative left-0 top-14 lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-3.5rem)] lg:h-full flex-col justify-between border-r transition-[transform,width] duration-200 ease-in-out shrink-0 overflow-hidden ${
+          className={`fixed lg:relative left-0 top-[100px] lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-100px)] lg:h-full flex-col justify-between border-r transition-[transform,width] duration-200 ease-in-out shrink-0 overflow-hidden ${
             zenMode ? "hidden!" : ""
           } ${
             theme === "sepia"
@@ -1700,7 +1712,7 @@ export default function AcademyLessonPageLayout({
         {/* Right Drawer Backdrop (Mobile only) */}
         {rightTocOpen ? (
           <div
-            className="fixed inset-0 z-40 bg-black/5 lg:hidden"
+            className="fixed inset-0 top-[100px] z-40 bg-black/5 lg:hidden"
             onClick={() => setRightTocOpen(false)}
             aria-hidden="true"
           />
@@ -1708,7 +1720,7 @@ export default function AcademyLessonPageLayout({
 
         {/* Right Dynamic Outline Drawer (TOC) */}
         <aside
-          className={`fixed lg:relative right-0 top-14 lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-3.5rem)] lg:h-full flex-col border-l transition-all duration-300 ease-in-out shrink-0 overflow-hidden ${
+          className={`fixed lg:relative right-0 top-[100px] lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-100px)] lg:h-full flex-col border-l transition-all duration-300 ease-in-out shrink-0 overflow-hidden ${
             zenMode ? "hidden!" : ""
           } ${
             theme === "sepia"
