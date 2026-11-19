@@ -1,0 +1,211 @@
+---
+title: "1.4 Exponential Functions"
+description: "Properties of exponential functions: domain, range, positivity, continuity, injectivity, horizontal asymptotes, and graphing growth vs decay curves."
+order: 4
+exercise: "exercise-1-2"
+---
+
+## 1.4 Exponential Functions
+
+The function defined by:
+
+$$
+f(x) = a^x \quad \text{for all } x \in \mathbb{R}, \; \text{where } a > 0 \text{ and } a \neq 1
+$$
+
+is called an **exponential function**. The number $a$ is called the **base** of the exponential function.
+
+The function $f(x) = e^x$ is called the **natural exponential function**, where $e$ is a transcendental number defined by the infinite series:
+
+$$
+e = \sum_{n=0}^{\infty} \frac{1}{n!} = 1 + 1 + \frac{1}{2!} + \frac{1}{3!} + \dots \approx 2.71828
+$$
+
+- The exponential functions $f(x) = e^x$ and $g(x) = 2^x$ represent **exponential growth**.
+- The exponential function $f(x) = \left(\frac{1}{2}\right)^x$ represents **exponential decay**.
+
+---
+
+## 1.4.1 Graph of Exponential Function
+
+Before sketching the graph of an exponential function, we study its essential properties that determine its overall shape and behaviour. These include the domain and range, intercepts, monotonicity, and asymptotic behaviour. Understanding these features helps us to predict the graph without plotting many points. After this analysis, we use representative values to draw a smooth and accurate sketch of the function.
+
+---
+
+## 1.4.2 Properties of the Exponential Function
+
+Consider the general exponential function:
+
+$$
+y = a^x \quad (a > 0, \; a \neq 1) \quad \dots(1)
+$$
+
+### (i) Domain, Continuity, Positivity and Range
+
+- **Domain:** The exponential function is defined for all real values of $x$. We can substitute any real number (positive, negative, or zero) in place of $x$, and the expression $a^x$ is always meaningful. Hence, the domain of the exponential function is:
+  $$
+  \operatorname{Dom}(f) = ]-\infty, \infty[
+  $$
+
+- **Continuity:** Continuity at any point $c \in ]-\infty, \infty[$ is demonstrated by:
+  $$
+  \lim_{x \to c} a^x = a^c
+  $$
+  This confirms that the exponential function is continuous on its entire domain $]-\infty, \infty[$. Thus, its graph contains no breaks, jumps, or holes.
+
+- **Positivity:**
+  - If $x = n$ (a positive integer), $a^n = a \cdot a \cdot \dots \cdot a$ ($n$ times). Since $a > 0$, the product of positive numbers is positive: $a^n > 0$.
+  - For negative integers, $a^{-n} = \frac{1}{a^n} > 0$.
+  - At zero, $a^0 = 1 > 0$.
+  - If $x$ is rational ($x = \frac{p}{q}$ where $p \in \mathbb{Z}, q \in \mathbb{N}$):
+    $$
+    a^x = a^{\frac{p}{q}} = \sqrt[q]{a^p} > 0
+    $$
+    Because $a^p > 0$ and the $q^{\text{th}}$ root of a positive real number is positive, $a^{\frac{p}{q}} > 0$.
+  - For irrational exponents, $a^x$ remains strictly positive.
+  
+  Hence, $y = a^x > 0$ for all real numbers $x$. It follows that the graph of an exponential function **always lies strictly above the $x$-axis**.
+
+- **Range:** By combining:
+  1. $\lim_{x \to \infty} a^x = \infty$ and $\lim_{x \to -\infty} a^x = 0$ (when $a > 1$).
+  2. $\lim_{x \to -\infty} a^x = \infty$ and $\lim_{x \to \infty} a^x = 0$ (when $0 < a < 1$).
+  3. Continuity of $a^x$ on $]-\infty, \infty[$.
+  4. Positivity $a^x > 0$ for all $x \in \mathbb{R}$.
+  
+  We conclude that the range of the exponential function is:
+  $$
+  \operatorname{Range}(f) = ]0, \infty[
+  $$
+
+---
+
+### (ii) Intercepts of Exponential Function
+
+- **$y$-intercept:** Set $x = 0$ in equation (1):
+  $$
+  y = a^0 = 1
+  $$
+  So, the graph of $y = a^x$ cuts the $y$-axis at the point **$(0, 1)$**.
+- **$x$-intercept:** Set $y = 0 \implies a^x = 0$. But since $a^x > 0$ for all real $x$, there is **no $x$-intercept**.
+
+---
+
+### (iii) Monotonicity: Strictly Increasing or Strictly Decreasing
+
+> **Definition (Strictly Increasing / Decreasing):**  
+> Let $y = f(x)$ be a real-valued function and let $x_1, x_2 \in D_f$ such that $x_1 < x_2$.
+> 1. **Strictly increasing** if $f(x_1) < f(x_2)$ (the graph rises from left to right).
+> 2. **Strictly decreasing** if $f(x_1) > f(x_2)$ (the graph falls from left to right).
+
+Let $f(x) = a^x$ ($a > 0, a \neq 1$) and let $x_1 < x_2 \implies x_2 - x_1 > 0$. Then:
+
+$$
+a^{x_2} = a^{x_1} \cdot a^{x_2 - x_1}
+$$
+
+- **Case-1 (If $a > 1$):**  
+  Since $x_2 - x_1 > 0$ and $a > 1$, we have $a^{x_2 - x_1} > 1$. Therefore:
+  $$
+  a^{x_2} = a^{x_1} \cdot a^{x_2 - x_1} > a^{x_1} \implies a^{x_1} < a^{x_2}
+  $$
+  Hence, $y = a^x$ is **strictly increasing** when $a > 1$.
+
+- **Case-2 (If $0 < a < 1$):**  
+  Since $0 < a < 1$ and $x_2 - x_1 > 0$, we have $a^{x_2 - x_1} < 1$. Therefore:
+  $$
+  a^{x_2} = a^{x_1} \cdot a^{x_2 - x_1} < a^{x_1} \implies a^{x_1} > a^{x_2}
+  $$
+  Hence, $y = a^x$ is **strictly decreasing** when $0 < a < 1$.
+
+---
+
+### (iv) Injectivity of Exponential Functions
+
+> **Definition (Injective / One-to-One):**  
+> A function $y = f(x)$ is injective if different inputs always produce different outputs: $f(x_1) = f(x_2) \implies x_1 = x_2$. Geometrically, every horizontal line intersects its graph at most once.
+
+Let $f(x_1) = f(x_2) \implies a^{x_1} = a^{x_2}$.
+- If $x_1 < x_2$, then either $a^{x_1} < a^{x_2}$ (for $a > 1$) or $a^{x_1} > a^{x_2}$ (for $0 < a < 1$), contradicting equality.
+- If $x_1 > x_2$, similarly a contradiction arises.
+
+Hence, we must have $x_1 = x_2$. Consequently, **$f(x) = a^x$ is injective (one-to-one)** and passes the Horizontal Line Test.
+
+---
+
+### (v) Horizontal Asymptote of Exponential Function
+
+> **Definition (Horizontal Asymptote):**  
+> The horizontal line $y = c$ is called a **horizontal asymptote** for $y = f(x)$ if $\lim_{x \to -\infty} f(x) = c$ or $\lim_{x \to \infty} f(x) = c$.
+
+- For $a > 1$: as $x \to -\infty$, $a^x \to 0^+$.
+- For $0 < a < 1$: as $x \to \infty$, $a^x \to 0^+$.
+
+Hence, the horizontal line **$y = 0$ ($x$-axis)** is the **horizontal asymptote** for every exponential function $y = a^x$.
+
+---
+
+### Worked Examples
+
+#### Example 7: Graph of $f(x) = e^x$
+
+**Solution:**
+
+For the natural exponential function $f(x) = e^x$:
+- **Domain:** $\mathbb{R} = (-\infty, \infty)$
+- **Range:** $(0, \infty)$
+- **$y$-intercept:** $(0, 1)$
+- **Horizontal Asymptote:** $y = 0$ as $x \to -\infty$
+- **Monotonicity:** Continuous and strictly increasing ($e \approx 2.718 > 1$)
+
+| $x$ | $f(x) = e^x$ |
+| :--- | :--- |
+| $1$ | $e \approx 2.718$ |
+| $2$ | $7.389$ |
+| $3$ | $20.085$ |
+| $10$ | $22026.465$ |
+| $100$ | $2.688 \times 10^{43}$ |
+| $\to +\infty$ | $\to +\infty$ |
+
+| $x$ | $f(x) = e^x$ |
+| :--- | :--- |
+| $-1$ | $0.367$ |
+| $-2$ | $0.135$ |
+| $-3$ | $0.0497$ |
+| $-10$ | $0.0000454$ |
+| $-100$ | $3.720 \times 10^{-44}$ |
+| $\to -\infty$ | $\to 0$ |
+
+The curve passes through $(0, 1)$, rises rapidly toward $+\infty$ on the right, and approaches the $x$-axis ($y = 0$) asymptotically on the left.
+
+---
+
+#### Example 8: Graph of $f(x) = \left(\frac{1}{2}\right)^x = \frac{1}{2^x}$
+
+**Solution:**
+
+For $f(x) = \left(\frac{1}{2}\right)^x$:
+- **Domain:** $\mathbb{R} = (-\infty, \infty)$
+- **Range:** $(0, \infty)$
+- **$y$-intercept:** $(0, 1)$
+- **Horizontal Asymptote:** $y = 0$ as $x \to +\infty$
+- **Monotonicity:** Continuous and strictly decreasing ($a = \frac{1}{2} < 1$)
+
+| $x$ | $f(x) = \left(\frac{1}{2}\right)^x$ |
+| :--- | :--- |
+| $1$ | $0.5$ |
+| $2$ | $0.25$ |
+| $3$ | $0.125$ |
+| $10$ | $0.0009766$ |
+| $100$ | $7.89 \times 10^{-31}$ |
+| $\to +\infty$ | $\to 0$ |
+
+| $x$ | $f(x) = \left(\frac{1}{2}\right)^x$ |
+| :--- | :--- |
+| $-1$ | $2$ |
+| $-2$ | $4$ |
+| $-3$ | $8$ |
+| $-10$ | $1024$ |
+| $-100$ | $1.267 \times 10^{30}$ |
+| $\to -\infty$ | $\to \infty$ |
+
+The curve passes through $(0, 1)$, rises toward $+\infty$ as $x \to -\infty$, and decreases toward the horizontal asymptote $y = 0$ as $x \to +\infty$.

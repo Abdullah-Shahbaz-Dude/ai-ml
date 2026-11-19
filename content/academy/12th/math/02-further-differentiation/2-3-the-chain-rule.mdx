@@ -1,0 +1,146 @@
+---
+title: "2.3 The Chain Rule"
+description: "Composition of functions, Theorem 1 (The Chain Rule), parametric equations, and implicit differentiation."
+order: 3
+exercise: "exercise-2-1"
+---
+
+## 2.3 The Chain Rule
+
+### 2.3.1 Composition of Functions
+
+Let $g: X \to Y$, and $f: Y \to Z$, then their composition $f \circ g: X \to Y$ is defined as:
+
+$$
+f \circ g(x) = f(g(x))
+$$
+
+For example, consider two real valued functions $g(x) = x^2 - x$ and $f(x) = \sin x$, then
+
+$$
+f \circ g(x) = f(g(x)) = f(x^2 - x) = \sin(x^2 - x)
+$$
+
+---
+
+### Theorem 1: (The Chain Rule)
+
+If $f(u)$ is differentiable at the point $u = g(x)$ and $g(x)$ is differentiable at $x$, then the composite function $f \circ g(x) = f(g(x))$ is differentiable at $x$, and $(f \circ g)'(x) = f'(g(x)) \cdot g'(x)$.
+
+In Leibniz's notation, if $y = f(u)$ and $u = g(x)$, then
+
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
+$$
+
+#### Critical Thinking
+Suppose $f(x) = x^2$ and $g(x) = |x|$. Then the composition $(f \circ g)(x) = x^2$ is differentiable at $x = 0$, although $g(x)$ is not differentiable at $x = 0$. Does this contradict the Chain Rule?
+
+---
+
+#### Example 3
+Differentiate $y = \sin(x^2 - x)$ w.r.t '$x$'.
+
+**Solution:** Let $u = x^2 - x \quad \dots(1)$
+
+Substituting $u = x^2 - x$ into $y = \sin(x^2 - x)$, we have $y = \sin u$.
+
+Now, we have $y = \sin u$ and $u = x^2 - x$.
+
+Differentiate with respect to $u$:
+$$
+\frac{dy}{du} = \cos u
+$$
+
+Differentiate with respect to $x$:
+$$
+\frac{du}{dx} = 2x - 1
+$$
+
+By Chain Rule:
+$$
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = \cos u(2x - 1)
+$$
+
+$$
+\frac{dy}{dx} = \cos(x^2 - x)(2x - 1) \qquad \text{(By using equation 1)}
+$$
+
+---
+
+### 2.3.2 Derivative of a Function Given in the Form of Parametric Equations
+
+Let a function be represented by parametric equations:
+
+$$
+x = f(t) \quad \text{and} \quad y = g(t)
+$$
+
+From $x = f(t)$, we have:
+
+$$
+t = f^{-1}(x) \qquad \text{(Provided } f \text{ is bijective)}
+$$
+
+Now, by Chain Rule applying to $y = g(t)$ and $t = f^{-1}(x)$, we get:
+
+$$
+\frac{dy}{dx} = \frac{dy}{dt} \cdot \frac{dt}{dx}
+$$
+
+$$
+\frac{dy}{dx} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}} \qquad \left(\because \frac{dt}{dx} = \frac{1}{\frac{dx}{dt}}\right)
+$$
+
+#### Example 4
+Find $\frac{dy}{dx}$ if $y = a \cos t$ and $x = a \sin t$.
+
+**Solution:** Differentiate $y = a \cos t$ and $x = a \sin t$ w.r.t '$t$':
+
+$$
+\frac{dy}{dt} = -a \sin t \quad \text{and} \quad \frac{dx}{dt} = a \cos t
+$$
+
+Apply the Chain Rule:
+$$
+\frac{dy}{dx} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}} = \frac{-a \sin t}{a \cos t} = -\tan t
+$$
+
+---
+
+### 2.3.3 Implicit Differentiation
+
+When an implicit relation cannot be easily solved for $y$ (or when multiple explicit functions are involved), we can still compute $\frac{dy}{dx}$ using implicit differentiation. The steps are as follows:
+
+1.  Differentiate both sides of $F(x,y) = 0$ with respect to $x$, treating $y$ as an implicit function of $x$.
+2.  Apply the Chain Rule to terms containing $y$.
+3.  Solve the resulting equation for $\frac{dy}{dx}$.
+
+#### Example 5
+Find $\frac{dy}{dx}$ if $x + y^2 + \sin(xy^2) = 0$.
+
+**Solution:** Differentiate $x + y^2 + \sin(xy^2) = 0$ with respect to $x$ to obtain:
+
+$$
+\frac{d}{dx}(x) + \frac{d}{dx}(y^2) + \frac{d}{dx}(\sin(xy^2)) = 0
+$$
+
+$$
+1 + 2y\frac{dy}{dx} + \cos(xy^2)\frac{d}{dx}(xy^2) = 0
+$$
+
+$$
+2y\frac{dy}{dx} + \cos(xy^2)\left\{y^2 + x\left(2y\frac{dy}{dx}\right)\right\} = -1
+$$
+
+$$
+2y\frac{dy}{dx} + y^2 \cos(xy^2) + 2xy\frac{dy}{dx}\cos(xy^2) = -1
+$$
+
+$$
+2y\frac{dy}{dx}\{1 + x\cos(xy^2)\} = -1 - y^2 \cos(xy^2)
+$$
+
+$$
+\frac{dy}{dx} = -\frac{1 + y^2 \cos(xy^2)}{2y\{1 + x \cos(xy^2)\}}
+$$

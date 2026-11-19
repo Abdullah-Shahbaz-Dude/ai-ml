@@ -799,11 +799,11 @@ export default function AcademySubjectIndexClient({
                                     <>
                                       {subtopics.length > 0 && (
                                         <div className="mt-3 ml-8 sm:ml-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1">
-                                          <div className="space-y-1">
+                                          <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1 py-0.5">
                                             {col1.map((sub, idx) => renderSubItem(sub, idx))}
                                           </div>
                                           {col2.length > 0 && (
-                                            <div className="space-y-1">
+                                            <div className="pl-3.5 border-l-2 border-slate-200/80 dark:border-neutral-800 space-y-1 py-0.5">
                                               {col2.map((sub, idx) => renderSubItem(sub, mid + idx))}
                                             </div>
                                           )}

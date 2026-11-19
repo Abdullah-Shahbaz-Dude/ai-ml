@@ -1,0 +1,101 @@
+---
+title: "2.11 Local Linear Approximations"
+description: "Linearization formula L(x) = f(a) + f'(a)(x-a) using tangent lines and evaluating numerical approximations."
+order: 11
+exercise: "exercise-2-5"
+---
+
+## 2.11 Local Linear Approximations
+
+When zooming in closely on the graph of a differentiable function $y = f(x)$ near a point $(a, f(a))$, the curve closely resembles its tangent line. We use this tangent line as a **local linear approximation** (or **linearization**) of $f(x)$ for values of $x$ close to $a$.
+
+---
+
+### Linearization Formula
+
+The point-slope equation of the tangent line to $y = f(x)$ at $x = a$ is:
+
+$$
+y - f(a) = f'(a)(x - a) \implies y = f(a) + f'(a)(x - a)
+$$
+
+The **local linear approximation** of $f(x)$ at $x = a$ is denoted by $L(x)$:
+
+$$
+L(x) = f(a) + f'(a)(x - a)
+$$
+
+For values of $x$ close to $a$:
+
+$$
+f(x) \approx L(x) = f(a) + f'(a)(x - a)
+$$
+
+---
+
+### Illustrative Examples
+
+#### Example 1: Linear Approximation of Square Root
+
+Find the linear approximation of $f(x) = \sqrt{x}$ at $a = 25$, and use it to estimate $\sqrt{26}$ and $\sqrt{24.8}$.
+
+**Solution:**
+
+1. Compute $f(a)$ at $a = 25$:
+   $$
+   f(25) = \sqrt{25} = 5
+   $$
+
+2. Compute the derivative $f'(x)$:
+   $$
+   f'(x) = \frac{1}{2\sqrt{x}} \implies f'(25) = \frac{1}{2\sqrt{25}} = \frac{1}{10} = 0.1
+   $$
+
+3. Construct the linearization $L(x)$:
+   $$
+   L(x) = f(25) + f'(25)(x - 25) = 5 + 0.1(x - 25)
+   $$
+
+4. Evaluate the approximations:
+   - For $\sqrt{26}$ ($x = 26$):
+     $$
+     \sqrt{26} \approx L(26) = 5 + 0.1(26 - 25) = 5 + 0.1 = 5.1
+     $$
+     *(Exact value: $\approx 5.0990$, relative error $< 0.02\%$)*
+
+   - For $\sqrt{24.8}$ ($x = 24.8$):
+     $$
+     \sqrt{24.8} \approx L(24.8) = 5 + 0.1(24.8 - 25) = 5 - 0.02 = 4.98
+     $$
+
+---
+
+#### Example 2: Linear Approximation of Trigonometric Function
+
+Find the linear approximation of $f(x) = \sin x$ at $a = 0$, and approximate $\sin(2^\circ)$.
+
+**Solution:**
+
+1. Values at $a = 0$:
+   $$
+   f(0) = \sin 0 = 0
+   $$
+   $$
+   f'(x) = \cos x \implies f'(0) = \cos 0 = 1
+   $$
+
+2. Construct $L(x)$:
+   $$
+   L(x) = f(0) + f'(0)(x - 0) = 0 + 1(x) = x
+   $$
+   Thus, for small angles near zero in radians, $\sin x \approx x$.
+
+3. Convert $2^\circ$ to radians:
+   $$
+   2^\circ = 2 \times \frac{\pi}{180} = \frac{\pi}{90} \approx 0.034907 \text{ rad}
+   $$
+
+4. Approximate:
+   $$
+   \sin(2^\circ) \approx \frac{\pi}{90} \approx 0.0349
+   $$

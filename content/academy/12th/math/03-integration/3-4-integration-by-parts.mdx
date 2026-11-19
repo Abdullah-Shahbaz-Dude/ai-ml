@@ -1,38 +1,275 @@
 ---
 title: "3.4 Integration by Parts"
-description: "The product rule for integration, the ILATE selection rule, and recursive integrals."
+description: "The product rule in integral form, integration by parts, and special integrals."
 order: 4
 ---
 
-## Introduction
+## 3.4 Integration by Parts
 
-Integration by parts is the integral counterpart of the differential product rule.
-
-## 3.4 Integration by Parts Formula
-
+The rule that corresponds to the Product Rule for differentiation is called **integration by parts**. Integration by parts is a technique for simplifying integrals of the form
 $$
-\int u \frac{dv}{dx} \, dx = u v - \int v \frac{du}{dx} \, dx \quad \text{or} \quad \int u \, dv = uv - \int v \, du
+\int f(x)g(x) dx
 $$
 
-### 3.4.1 Priority for Selecting $u$ (ILATE Rule)
-1. **I:** Inverse trigonometric functions ($\arcsin x, \arctan x$)
-2. **L:** Logarithmic functions ($\ln x, \log x$)
-3. **A:** Algebraic functions ($x^n, x^2 + 1$)
-4. **T:** Trigonometric functions ($\sin x, \cos x$)
-5. **E:** Exponential functions ($e^x, a^x$)
+**Product Rule in Integral Form**
 
-### 3.4.2 Special Exponential Theorem
+Suppose that $f(x)$ and $h(x)$ are two differentiable functions. According to the product rule,
 $$
-\int e^{ax} [a f(x) + f'(x)] \, dx = e^{ax} f(x) + C
+\frac{d}{dx}[f(x)h(x)] = f(x)h'(x) + h(x)f'(x)
+$$
+Integrating both sides with respect to $x$ gives:
+$$
+f(x)h(x) = \int [f(x)h'(x) + h(x)f'(x)] dx
+$$
+Splitting the integral, we have:
+$$
+f(x)h(x) = \int f(x)h'(x) dx + \int h(x)f'(x) dx
+$$
+Rearranging terms, we obtain:
+$$
+\int f(x)h'(x) dx = f(x)h(x) - \int h(x)f'(x) dx \qquad \dots(1)
+$$
+Now, let $h'(x) = g(x)$, then $h(x) = \int g(x)dx$.  
+Substituting into (1), we get:
+$$
+\int f(x)g(x)dx = f(x)\int g(x)dx - \int \left[\int g(x)dx \cdot f'(x)\right] dx \qquad \dots(2)
 $$
 
-#### Example 1
+#### Example 29
 
-Evaluate $\int x e^x \, dx$.
+Evaluate $\int x \sin nx dx$, $n \neq 0$.
 
-**Solution**
-Choose $u = x$ (algebraic) and $dv = e^x dx$ (exponential).
-Then $du = dx$ and $v = e^x$.
+**Solution:** $\int x \sin nx dx$; Integrating by parts taking $x$ as first function, we have
 $$
-\int x e^x \, dx = x e^x - \int e^x \, dx = x e^x - e^x + C = (x - 1)e^x + C
+= x\left(\frac{-\cos nx}{n}\right) - \int \left(\frac{-\cos nx}{n}\right)(1)dx = \frac{-x \cos nx}{n} + \frac{1}{n} \int \cos nx dx
+$$
+$$
+= \frac{-x \cos nx}{n} + \frac{1}{n} \cdot \frac{\sin nx}{n} + c = \frac{-x \cos nx}{n} + \frac{\sin nx}{n^2} + c
+$$
+
+#### Example 30
+
+Evaluate $\int x e^{ax} dx$
+
+**Solution:** Applying the formula for integration by parts, we have
+$$
+\int x e^{ax} dx = x \frac{e^{ax}}{a} - \int \frac{e^{ax}}{a} \cdot 1 dx = x \frac{e^{ax}}{a} - \frac{1}{a} \int e^{ax} dx = x \frac{e^{ax}}{a} - \frac{1}{a} \cdot \frac{e^{ax}}{a} + c
+$$
+$$
+= e^{ax}\left(\frac{x}{a} - \frac{1}{a^2}\right) + c = e^{ax}\left(\frac{ax - 1}{a^2}\right) + c
+$$
+
+#### Example 31
+
+Evaluate $\int \frac{x}{\cos^2 x} dx$
+
+**Solution:** $\int \frac{x}{\cos^2 x} dx = \int x \sec^2 x dx$  
+Applying the formula for integration by parts, we have
+$$
+\int x \sec^2 x dx = x \cdot \tan x - \int \tan x \cdot 1 dx = x \cdot \tan x - \int \frac{\sin x}{\cos x} dx
+$$
+$$
+= x \cdot \tan x + \int \frac{-\sin x}{\cos x} dx = x \cdot \tan x + \ln|\cos x| + c
+$$
+
+#### Example 32
+
+Evaluate $\int \ln(\sin x) \cdot \sin 2x dx$
+
+**Solution:** $\int \ln(\sin x) \cdot \sin 2x dx = \int \ln(\sin x) \cdot 2 \sin x \cdot \cos x dx$
+$$
+= 2 \int \ln(\sin x) \cdot \sin x \cos x dx \quad \text{Put } u = \sin x, \; \frac{du}{dx} = \cos x \implies du = \cos x dx
+$$
+$$
+= 2 \int \ln u \cdot u du = 2 \left[ \ln u \cdot \frac{u^2}{2} - \int \frac{u^2}{2} \cdot \frac{1}{u} du \right] = \ln u \cdot u^2 - \int u du = u^2 \ln u - \frac{u^2}{2} + c
+$$
+$$
+= \sin^2 x \ln(\sin x) - \frac{\sin^2 x}{2} + c = \sin^2 x \left[ \ln(\sin x) - \frac{1}{2} \right] + c
+$$
+
+**Note!**
+$$
+\int e^{f(x)}[f'(x)g(x) + g'(x)] dx = e^{f(x)}g(x) + c
+$$
+
+#### Example 33
+
+Evaluate $\int e^{x^2}(\cos x + 2x \sin x) dx$
+
+**Solution:**
+$$
+\int e^{x^2}(\cos x + 2x \sin x) dx = \int e^{x^2} \cos x dx + \int e^{x^2} 2x \sin x dx
+$$
+$$
+= e^{x^2}(\sin x) - \int (\sin x)e^{x^2} 2x dx + \int e^{x^2} 2x \sin x dx = e^{x^2} \sin x + c
+$$
+
+#### Example 34
+
+Evaluate $\int \sin^{-1}\left(\frac{x}{\sqrt{1 + x^2}}\right) dx$
+
+**Solution:** $\int \sin^{-1}\left(\frac{x}{\sqrt{1 + x^2}}\right) dx$; Putting $x = \tan \theta$; $\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, $dx = \sec^2 \theta d\theta$
+$$
+= \int \sin^{-1}\left(\frac{\tan \theta}{\sqrt{1 + \tan^2 \theta}}\right) \cdot \sec^2 \theta d\theta = \int \sin^{-1}\left(\frac{\tan \theta}{\sec \theta}\right) \cdot \sec^2 \theta d\theta
+$$
+$$
+= \int \sin^{-1}\left(\frac{\sin \theta}{\cos \theta} \cdot \cos \theta\right) \cdot \sec^2 \theta d\theta = \int \sin^{-1}(\sin \theta) \cdot \sec^2 \theta d\theta
+$$
+$$
+= \int \theta \cdot \sec^2 \theta d\theta = \theta \tan \theta - \int (\tan \theta)(1) d\theta = \theta \tan \theta - \ln|\sec \theta| + c
+$$
+$$
+= \theta \tan \theta - \ln|\sqrt{\sec^2 \theta}| + c = \theta \tan \theta - \frac{1}{2} \ln|1 + \tan^2 \theta| + c = (\tan^{-1} x) \cdot x - \frac{1}{2} \ln|1 + x^2| + c
+$$
+$$
+= x \tan^{-1} x - \frac{1}{2} \ln(1 + x^2) + c
+$$
+
+#### Example 35
+
+Show that $\int e^{ax} \sin bx dx = \frac{1}{\sqrt{a^2 + b^2}} e^{ax} \sin\left(bx - \tan^{-1}\frac{b}{a}\right) + c$
+
+**Solution:** Let $I = \int e^{ax} \sin bx dx$. Integrating by parts, we have:
+$$
+= e^{ax}\left(\frac{-\cos bx}{b}\right) - \int \left(\frac{-\cos bx}{b}\right) e^{ax} \cdot a dx
+$$
+$$
+= -\frac{e^{ax} \cos bx}{b} + \frac{a}{b} \int e^{ax} \cos bx dx
+$$
+Again, integrating by parts, we have:
+$$
+= -\frac{e^{ax} \cos bx}{b} + \frac{a}{b} \left[ e^{ax}\left(\frac{\sin bx}{b}\right) - \int \left(\frac{\sin bx}{b}\right) e^{ax} \cdot a dx \right]
+$$
+$$
+= -\frac{e^{ax} \cos bx}{b} + \frac{ae^{ax} \sin bx}{b^2} - \frac{a^2}{b^2} \int e^{ax} \sin bx dx
+$$
+$$
+I = -\frac{e^{ax} \cos bx}{b} + \frac{ae^{ax} \sin bx}{b^2} - \frac{a^2}{b^2} I
+$$
+$$
+I + \frac{a^2}{b^2} I = \frac{-e^{ax} \cos bx}{b} + \frac{ae^{ax} \sin bx}{b^2}
+$$
+$$
+\left(\frac{b^2 + a^2}{b^2}\right) I = \frac{e^{ax}}{b^2}(a \sin bx - b \cos bx) \implies I = \frac{e^{ax}}{a^2 + b^2}(a \sin bx - b \cos bx)
+$$
+Substituting $a = r \cos \theta$ and $b = r \sin \theta$, we have:
+$$
+I = \frac{e^{ax}}{a^2 + b^2}(r \cos \theta \sin bx - r \sin \theta \cos bx)
+$$
+$$
+= \frac{1}{a^2 + b^2} e^{ax} r(\sin bx \cos \theta - \cos bx \sin \theta) = \frac{1}{a^2 + b^2} e^{ax} r \sin(bx - \theta)
+$$
+Since $a = r \cos \theta$ and $b = r \sin \theta$:  
+Squaring and adding, we have $r^2 = a^2 + b^2 \implies r = \sqrt{a^2 + b^2}$ and $\frac{r \sin \theta}{r \cos \theta} = \frac{b}{a} \implies \tan \theta = \frac{b}{a} \implies \theta = \tan^{-1}\left(\frac{b}{a}\right)$.
+$$
+\therefore I = \frac{1}{a^2 + b^2} e^{ax} \sqrt{a^2 + b^2} \sin\left(bx - \tan^{-1}\frac{b}{a}\right) = \frac{1}{\sqrt{a^2 + b^2}} e^{ax} \sin\left(bx - \tan^{-1}\frac{b}{a}\right) + c
+$$
+
+#### Example 36
+
+Evaluate $\int x \sin^2 x dx$
+
+**Solution:** $\int x \sin^2 x dx = \int x \cdot \frac{1 - \cos 2x}{2} dx = \frac{1}{2} \int (x - x \cos 2x) dx$
+$$
+= \frac{1}{2} \int x dx - \frac{1}{2} \int x \cos 2x dx
+$$
+Integrating the second integral by parts:
+$$
+= \frac{1}{2}\left(\frac{x^2}{2}\right) - \frac{1}{2}\left[ x\left(\frac{\sin 2x}{2}\right) - \int \left(\frac{\sin 2x}{2}\right) \cdot 1 dx \right] = \frac{x^2}{4} - \frac{x \sin 2x}{4} + \frac{1}{4} \int \sin 2x dx
+$$
+$$
+= \frac{x^2}{4} - \frac{x \sin 2x}{4} + \frac{1}{4}\left(-\frac{\cos 2x}{2}\right) + c = \frac{x^2}{4} - \frac{x \sin 2x}{4} - \frac{1}{8} \cos 2x + c
+$$
+
+**Special Integral**
+$$
+\int \sqrt{x^2 + a^2} dx = \frac{x}{2}\sqrt{x^2 + a^2} + \frac{a^2}{2} \ln\left|x + \sqrt{x^2 + a^2}\right| + c
+$$
+
+**Proof:** Let $I = \int \sqrt{x^2 + a^2} dx = \int \sqrt{x^2 + a^2} (1) dx$. Integrating by parts, we have:
+$$
+= \sqrt{x^2 + a^2} (x) - \int x \frac{d}{dx}\left[ (x^2 + a^2)^{\frac{1}{2}} \right] dx = x\sqrt{x^2 + a^2} - \int x \cdot \frac{1}{2}(x^2 + a^2)^{-\frac{1}{2}} \cdot (2x) dx
+$$
+$$
+= x\sqrt{x^2 + a^2} - \int \frac{x^2}{\sqrt{x^2 + a^2}} dx = x\sqrt{x^2 + a^2} - \int \frac{x^2 + a^2 - a^2}{\sqrt{x^2 + a^2}} dx
+$$
+$$
+= x\sqrt{x^2 + a^2} - \int \frac{x^2 + a^2}{\sqrt{x^2 + a^2}} dx + \int \frac{a^2}{\sqrt{x^2 + a^2}} dx
+$$
+$$
+= x\sqrt{x^2 + a^2} - \int \sqrt{x^2 + a^2} dx + a^2 \int \frac{1}{\sqrt{x^2 + a^2}} dx
+$$
+$$
+I = x\sqrt{x^2 + a^2} - I + a^2 \int \frac{1}{\sqrt{x^2 + a^2}} dx
+$$
+$$
+2I = x\sqrt{x^2 + a^2} + a^2 \ln\left|x + \sqrt{x^2 + a^2}\right| + c_1
+$$
+$$
+I = \frac{1}{2}x\sqrt{x^2 + a^2} + \frac{a^2}{2} \ln\left|x + \sqrt{x^2 + a^2}\right| + c
+$$
+Thus, $\int \sqrt{x^2 + a^2} dx = \frac{x}{2}\sqrt{x^2 + a^2} + \frac{a^2}{2} \ln\left|x + \sqrt{x^2 + a^2}\right| + c$.
+
+**Challenge!**  
+Prove that:  
+(i) $\int \sqrt{a^2 - x^2} dx = \frac{x}{2}\sqrt{a^2 - x^2} + \frac{a^2}{2} \sin^{-1}\left(\frac{x}{a}\right) + c$  
+(ii) $\int \sqrt{x^2 - a^2} dx = \frac{x}{2}\sqrt{x^2 - a^2} - \frac{a^2}{2} \ln\left|x + \sqrt{x^2 - a^2}\right| + c$
+
+#### Example 37
+
+Evaluate $\int \sqrt{x^2 - 4x + 13} dx$
+
+**Solution:**
+$$
+\int \sqrt{x^2 - 4x + 13} dx = \int \sqrt{(x^2 - 4x + 4) + 13 - 4} dx = \int \sqrt{(x - 2)^2 + 9} dx = \int \sqrt{(x - 2)^2 + (3)^2} dx
+$$
+Let $x - 2 = u$, so $du = dx$.
+$$
+\int \sqrt{(x - 2)^2 + (3)^2} dx = \int \sqrt{u^2 + 3^2} du = \frac{u}{2}\sqrt{u^2 + 3^2} + \frac{3^2}{2} \ln\left|u + \sqrt{u^2 + 3^2}\right| + c
+$$
+Replace $u$ with $x - 2$:
+$$
+= \frac{x - 2}{2}\sqrt{(x - 2)^2 + 9} + \frac{9}{2} \ln\left|(x - 2) + \sqrt{(x - 2)^2 + 9}\right| + c
+$$
+$$
+= \frac{x - 2}{2}\sqrt{x^2 - 4x + 13} + \frac{9}{2} \ln\left|(x - 2) + \sqrt{x^2 - 4x + 13}\right| + c
+$$
+
+#### Example 38
+
+Evaluate $\int \sqrt{8x - x^2 - 7} dx$
+
+**Solution:**
+$$
+\int \sqrt{8x - x^2 - 7} dx = \int \sqrt{-(x^2 - 8x) - 7} dx = \int \sqrt{-(x^2 - 8x + 16 - 16) - 7} dx = \int \sqrt{-[(x - 4)^2 - 16] - 7} dx
+$$
+$$
+= \int \sqrt{3^2 - (x - 4)^2} dx \qquad \text{Let } x - 4 = u, \text{ so } dx = du
+$$
+$$
+= \int \sqrt{3^2 - u^2} du = \frac{u}{2}\sqrt{3^2 - u^2} + \frac{3^2}{2} \sin^{-1}\left(\frac{u}{3}\right) + c
+$$
+Substitute back $u = x - 4$:
+$$
+= \frac{x - 4}{2}\sqrt{9 - (x - 4)^2} + \frac{9}{2} \sin^{-1}\left(\frac{x - 4}{3}\right) + c = \frac{x - 4}{2}\sqrt{8x - x^2 - 7} + \frac{9}{2} \sin^{-1}\left(\frac{x - 4}{3}\right) + c
+$$
+
+#### Example 39
+
+Evaluate $\int \sqrt{x^2 - 8x + 7} dx$
+
+**Solution:**
+$$
+\int \sqrt{x^2 - 8x + 7} dx = \int \sqrt{(x^2 - 8x + 16) + 7 - 16} dx = \int \sqrt{(x - 4)^2 - 9} dx = \int \sqrt{(x - 4)^2 - 3^2} dx
+$$
+Let $u = x - 4$, so $du = dx$:
+$$
+= \int \sqrt{u^2 - 3^2} du = \frac{u}{2}\sqrt{u^2 - 3^2} - \frac{3^2}{2} \ln\left|u + \sqrt{u^2 - 3^2}\right| + c
+$$
+Substitute back $u = x - 4$:
+$$
+= \frac{x - 4}{2}\sqrt{(x - 4)^2 - 9} - \frac{9}{2} \ln\left|x - 4 + \sqrt{(x - 4)^2 - 9}\right| + c
+$$
+$$
+= \frac{x - 4}{2}\sqrt{x^2 - 8x + 7} - \frac{9}{2} \ln\left|x - 4 + \sqrt{x^2 - 8x + 7}\right| + c
 $$

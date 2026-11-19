@@ -1,40 +1,354 @@
 ---
 title: "6.5 Tangents and Normals to Conics"
-description: "Condition of tangency y = mx + c, point-form equations T = 0, and equations of normals to conic sections."
+description: "Conditions of tangency, point-form equations, and complete derivations of tangents and normals to parabolas, ellipses, and hyperbolas."
 order: 5
+exercise: exercise-6-5
 ---
 
-## Introduction
+## Tangents and Normals in Conic Sections
 
-The geometry of tangents and normals is fundamental to optics, satellite communications, and orbital mechanics.
+In differential and analytic geometry, a **tangent line** to a conic section touches the curve at exactly one point (the **point of contact**), while a **normal line** is perpendicular to the tangent at that same contact point.
 
-## 6.5 Condition of Tangency
+The geometric and algebraic properties of tangents and normals are fundamental across mathematics, physics, optics, orbital maneuvers, and structural engineering.
 
-The line $y = mx + c$ is tangent to:
-1. **Circle ($x^2 + y^2 = r^2$):**
-   $$
-   c^2 = r^2(1 + m^2) \implies y = mx \pm r\sqrt{1 + m^2}
-   $$
-2. **Parabola ($y^2 = 4ax$):**
-   $$
-   c = \frac{a}{m} \implies y = mx + \frac{a}{m}
-   $$
-3. **Ellipse ($\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$):**
-   $$
-   c^2 = a^2 m^2 + b^2 \implies y = mx \pm \sqrt{a^2 m^2 + b^2}
-   $$
-4. **Hyperbola ($\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$):**
-   $$
-   c^2 = a^2 m^2 - b^2 \implies y = mx \pm \sqrt{a^2 m^2 - b^2}
-   $$
+---
 
-#### Example 1
+## 1. Conditions of Tangency (Slope Form: $y = mx + c$)
 
-Find the equation of the tangents to the parabola $y^2 = 8x$ having slope $m = 2$.
-
-**Solution**
-For $y^2 = 4ax \implies 4a = 8 \implies a = 2$.
-Using $y = mx + \dfrac{a}{m}$:
+When a straight line $y = mx + c$ intersects a conic section, substituting $y = mx + c$ produces a quadratic equation in $x$:
 $$
-y = 2x + \frac{2}{2} = 2x + 1 \implies 2x - y + 1 = 0
+A x^2 + B x + C = 0
 $$
+
+The nature of the intersection is determined by the discriminant $\Delta = B^2 - 4AC$:
+* **$\Delta > 0$:** The line is a **secant**, intersecting the conic at two distinct real points.
+* **$\Delta = 0$:** The line is a **tangent**, touching the conic at a single point of contact.
+* **$\Delta < 0$:** The line misses the conic entirely, having no real intersections.
+
+Setting $\Delta = 0$ yields the **condition of tangency** for each standard conic:
+
+| Conic Section | Standard Equation | Condition of Tangency | Equations of Tangents ($m$) |
+| :--- | :--- | :--- | :--- |
+| **Circle** | $x^2 + y^2 = r^2$ | $c^2 = r^2(1 + m^2)$ | $y = mx \pm r\sqrt{1 + m^2}$ |
+| **Parabola** | $y^2 = 4ax$ | $c = \dfrac{a}{m}$ | $y = mx + \dfrac{a}{m} \quad (m \neq 0)$ |
+| **Ellipse** | $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ | $c^2 = a^2m^2 + b^2$ | $y = mx \pm \sqrt{a^2m^2 + b^2}$ |
+| **Hyperbola** | $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$ | $c^2 = a^2m^2 - b^2$ | $y = mx \pm \sqrt{a^2m^2 - b^2} \quad (a^2m^2 > b^2)$ |
+
+---
+
+## 2. Derivation of Tangency Condition for Hyperbola
+
+Consider the hyperbola:
+$$
+\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \qquad \dots(1)
+$$
+and the line:
+$$
+y = mx + c \qquad \dots(2)
+$$
+
+Substitute equation (2) into equation (1):
+$$
+\frac{x^2}{a^2} - \frac{(mx + c)^2}{b^2} = 1
+$$
+
+Clearing denominators by multiplying through by $a^2b^2$:
+$$
+b^2x^2 - a^2(mx + c)^2 = a^2b^2
+$$
+
+Expanding $(mx + c)^2 = m^2x^2 + 2mcx + c^2$:
+$$
+b^2x^2 - a^2m^2x^2 - 2a^2mcx - a^2c^2 - a^2b^2 = 0
+$$
+
+Grouping powers of $x$:
+$$
+(b^2 - a^2m^2)x^2 - 2a^2mcx - a^2(c^2 + b^2) = 0 \qquad \dots(3)
+$$
+
+Equation (3) is quadratic in $x$. Tangency occurs when this quadratic has equal roots, which requires the discriminant $D = 0$:
+
+$$
+(-2a^2mc)^2 - 4(b^2 - a^2m^2)[-a^2(c^2 + b^2)] = 0
+$$
+
+$$
+4a^4m^2c^2 + 4a^2(b^2 - a^2m^2)(c^2 + b^2) = 0
+$$
+
+Factoring out $4a^2$ (since $a \neq 0$):
+$$
+a^2m^2c^2 + (b^2 - a^2m^2)(c^2 + b^2) = 0
+$$
+
+Expanding the product:
+$$
+a^2m^2c^2 + b^2c^2 + b^4 - a^2m^2c^2 - a^2m^2b^2 = 0
+$$
+
+$$
+-a^2m^2b^2 + b^2c^2 + b^4 = 0
+$$
+
+Dividing through by $b^2$ ($b \neq 0$):
+$$
+-a^2m^2 + c^2 + b^2 = 0 \implies \boxed{c^2 = a^2m^2 - b^2}
+$$
+
+Hence:
+$$
+c = \pm\sqrt{a^2m^2 - b^2} \quad \text{provided } a^2m^2 > b^2
+$$
+
+Substituting $c$ into $y = mx + c$ yields the two tangent lines of slope $m$:
+$$
+y = mx \pm \sqrt{a^2m^2 - b^2}
+$$
+
+### Point of Contact
+Applying the quadratic formula to equation (3) with $D = 0$:
+$$
+x = \frac{-(-2a^2mc)}{2(b^2 - a^2m^2)} = \frac{a^2mc}{b^2 - a^2m^2}
+$$
+Since $b^2 - a^2m^2 = -c^2$:
+$$
+x = -\frac{a^2m}{c}, \quad y = m\left(-\frac{a^2m}{c}\right) + c = \frac{c^2 - a^2m^2}{c} = -\frac{b^2}{c}
+$$
+
+---
+
+## 3. Tangent and Normal to the Ellipse at $(x_1, y_1)$
+
+### Example 22 (Textbook)
+
+**Find equation of the tangent and normal to the ellipse $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ at the point $(x_1, y_1)$.**
+
+**Solution:**
+
+Equation of the ellipse:
+$$
+\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1
+$$
+
+Differentiating implicitly with respect to $x$:
+$$
+\frac{2x}{a^2} + \frac{2y}{b^2}\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{b^2}{a^2}\frac{x}{y}
+$$
+
+Thus, the slope of the tangent at $(x_1, y_1)$ is:
+$$
+\left(\frac{dy}{dx}\right)_{(x_1, y_1)} = -\frac{b^2x_1}{a^2y_1}
+$$
+
+#### Equation of the Tangent:
+$$
+y - y_1 = -\frac{b^2x_1}{a^2y_1}(x - x_1)
+$$
+
+Multiplying through by $\frac{y_1}{b^2}$:
+$$
+\frac{yy_1}{b^2} - \frac{y_1^2}{b^2} = -\frac{xx_1}{a^2} + \frac{x_1^2}{a^2}
+$$
+
+Rearranging terms:
+$$
+\frac{xx_1}{a^2} + \frac{yy_1}{b^2} = \frac{x_1^2}{a^2} + \frac{y_1^2}{b^2}
+$$
+
+Since $(x_1, y_1)$ lies on the ellipse, it satisfies $\frac{x_1^2}{a^2} + \frac{y_1^2}{b^2} = 1$. Hence:
+$$
+\boxed{\frac{xx_1}{a^2} + \frac{yy_1}{b^2} = 1}
+$$
+
+#### Equation of the Normal:
+The slope of the normal is the negative reciprocal of the tangent's slope:
+$$
+m_{\text{normal}} = \frac{a^2y_1}{b^2x_1}
+$$
+
+Thus:
+$$
+y - y_1 = \frac{a^2y_1}{b^2x_1}(x - x_1)
+$$
+
+Multiplying through by $b^2x_1$:
+$$
+b^2x_1y - b^2x_1y_1 = a^2y_1x - a^2x_1y_1
+$$
+
+Rearranging:
+$$
+a^2y_1x - b^2x_1y = x_1y_1(a^2 - b^2)
+$$
+
+Dividing both sides by $x_1y_1$ (assuming $x_1 \neq 0, y_1 \neq 0$):
+$$
+\boxed{\frac{a^2x}{x_1} - \frac{b^2y}{y_1} = a^2 - b^2}
+$$
+
+---
+
+## 4. Tangent and Normal to the Hyperbola at $(x_1, y_1)$
+
+### Example 27 (Textbook)
+
+**Find equation of the tangent and normal to the hyperbola $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ at the point $(x_1, y_1)$.**
+
+**Solution:**
+
+Equation of the hyperbola:
+$$
+\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1
+$$
+
+Differentiating implicitly with respect to $x$:
+$$
+\frac{2x}{a^2} - \frac{2y}{b^2}\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = \frac{b^2}{a^2}\frac{x}{y}
+$$
+
+Thus, the slope at $(x_1, y_1)$ is:
+$$
+\left(\frac{dy}{dx}\right)_{(x_1, y_1)} = \frac{b^2x_1}{a^2y_1}
+$$
+
+#### Equation of the Tangent:
+$$
+y - y_1 = \frac{b^2x_1}{a^2y_1}(x - x_1)
+$$
+
+Multiplying through by $\frac{y_1}{b^2}$:
+$$
+\frac{yy_1}{b^2} - \frac{y_1^2}{b^2} = \frac{xx_1}{a^2} - \frac{x_1^2}{a^2}
+$$
+
+Rearranging:
+$$
+\frac{xx_1}{a^2} - \frac{yy_1}{b^2} = \frac{x_1^2}{a^2} - \frac{y_1^2}{b^2}
+$$
+
+Since $(x_1, y_1)$ lies on the hyperbola, $\frac{x_1^2}{a^2} - \frac{y_1^2}{b^2} = 1$. Hence:
+$$
+\boxed{\frac{xx_1}{a^2} - \frac{yy_1}{b^2} = 1}
+$$
+
+#### Equation of the Normal:
+The slope of the normal is:
+$$
+m_{\text{normal}} = -\frac{a^2y_1}{b^2x_1}
+$$
+
+Thus:
+$$
+y - y_1 = -\frac{a^2y_1}{b^2x_1}(x - x_1)
+$$
+
+Multiplying through by $b^2x_1$:
+$$
+b^2x_1y - b^2x_1y_1 = -a^2y_1x + a^2x_1y_1
+$$
+
+Rearranging:
+$$
+a^2y_1x + b^2x_1y = x_1y_1(a^2 + b^2)
+$$
+
+Dividing both sides by $x_1y_1$ (assuming $x_1 \neq 0, y_1 \neq 0$):
+$$
+\boxed{\frac{a^2x}{x_1} + \frac{b^2y}{y_1} = a^2 + b^2}
+$$
+
+---
+
+## 5. Tangents from an External Point
+
+### Example 28 (Textbook)
+
+**Find the equations of the tangents to the hyperbola $2x^2 - 3y^2 = 24$ that pass through the point $(2, -4)$.**
+
+**Solution:**
+
+Given equation:
+$$
+2x^2 - 3y^2 = 24
+$$
+
+Divide through by 24:
+$$
+\frac{x^2}{12} - \frac{y^2}{8} = 1 \implies a^2 = 12, \quad b^2 = 8
+$$
+
+For $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$, the tangent with slope $m$ is:
+$$
+y = mx \pm \sqrt{a^2m^2 - b^2}
+$$
+
+Substitute $a^2 = 12, b^2 = 8$:
+$$
+y = mx \pm \sqrt{12m^2 - 8}
+$$
+
+Substitute $x = 2, y = -4$:
+$$
+-4 = 2m \pm \sqrt{12m^2 - 8} \implies -4 - 2m = \pm\sqrt{12m^2 - 8}
+$$
+
+Square both sides:
+$$
+16 + 16m + 4m^2 = 12m^2 - 8
+$$
+
+$$
+8m^2 - 16m - 24 = 0 \implies m^2 - 2m - 3 = 0
+$$
+
+Factorizing:
+$$
+(m - 3)(m + 1) = 0 \implies m = 3 \quad \text{or} \quad m = -1
+$$
+
+#### For $m = 3$:
+$$
+y = 3x \pm \sqrt{12(9) - 8} = 3x \pm \sqrt{108 - 8} = 3x \pm 10
+$$
+
+Check which sign satisfies $(2, -4)$:
+* Check $y = 3x + 10$: At $x = 2, y = 3(2) + 10 = 16 \neq -4$. (Does not lie on the line).
+* Check $y = 3x - 10$: At $x = 2, y = 3(2) - 10 = -4$. (Satisfies $(2, -4)$).
+
+So the tangent is:
+$$
+3x - y - 10 = 0
+$$
+
+#### For $m = -1$:
+$$
+y = -x \pm \sqrt{12(1) - 8} = -x \pm \sqrt{12 - 8} = -x \pm 2
+$$
+
+Check which sign satisfies $(2, -4)$:
+* Check $y = -x + 2$: At $x = 2, y = -2 + 2 = 0 \neq -4$. (Does not lie on the line).
+* Check $y = -x - 2$: At $x = 2, y = -2 - 2 = -4$. (Satisfies $(2, -4)$).
+
+So the tangent is:
+$$
+x + y + 2 = 0
+$$
+
+---
+
+## 6. Point-Form ($T = 0$) Summary Across All Conics
+
+Using the classic Cartesian replacement transformation for a point $(x_1, y_1)$ on any second-degree curve:
+* $x^2 \to xx_1$
+* $y^2 \to yy_1$
+* $2x \to x + x_1$
+* $2y \to y + y_1$
+* $2xy \to xy_1 + x_1y$
+
+| Conic | Standard Equation | Tangent at $(x_1, y_1)$ | Normal at $(x_1, y_1)$ |
+| :--- | :--- | :--- | :--- |
+| **Circle** | $x^2 + y^2 = r^2$ | $xx_1 + yy_1 = r^2$ | $xy_1 - yx_1 = 0$ (passes through centre) |
+| **Parabola** | $y^2 = 4ax$ | $yy_1 = 2a(x + x_1)$ | $y - y_1 = -\dfrac{y_1}{2a}(x - x_1)$ |
+| **Ellipse** | $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ | $\dfrac{xx_1}{a^2} + \dfrac{yy_1}{b^2} = 1$ | $\dfrac{a^2x}{x_1} - \dfrac{b^2y}{y_1} = a^2 - b^2$ |
+| **Hyperbola** | $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$ | $\dfrac{xx_1}{a^2} - \dfrac{yy_1}{b^2} = 1$ | $\dfrac{a^2x}{x_1} + \dfrac{b^2y}{y_1} = a^2 + b^2$ |

@@ -1,72 +1,70 @@
 ---
-title: "10.5 Product-to-Sum and Sum-to-Product Identities"
-description: "Convert products of sines and cosines into sums or differences, and convert sums or differences into products."
+title: "10.7 Express the Product as Sums or Differences"
+description: "Expressing products of sines and cosines as sums or differences and vice versa."
 order: 5
 ---
 
-## 10.5.1 Product to Sum and Difference Formulas
+## 10.7 Express the Product (of sines and cosines) as Sums or Differences (of sines and cosines)
 
-By adding and subtracting the fundamental addition and subtraction formulas for sine and cosine, we derive formulas that express products of trigonometric functions as sums or differences.
-
-#### Derivations from Addition and Subtraction Formulas
-
-Recall the fundamental identities:
-
+We know that:
 $$
-\sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta \quad \text{--- (i)}
-$$
-
-$$
-\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta \quad \text{--- (ii)}
+\begin{aligned}
+\sin(\alpha + \beta) &= \sin\alpha\cos\beta + \cos\alpha\sin\beta \quad &\text{--- (i)} \\
+\sin(\alpha - \beta) &= \sin\alpha\cos\beta - \cos\alpha\sin\beta \quad &\text{--- (ii)} \\
+\cos(\alpha + \beta) &= \cos\alpha\cos\beta - \sin\alpha\sin\beta \quad &\text{--- (iii)} \\
+\cos(\alpha - \beta) &= \cos\alpha\cos\beta + \sin\alpha\sin\beta \quad &\text{--- (iv)}
+\end{aligned}
 $$
 
+Adding (i) and (ii) we get:
 $$
-\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta \quad \text{--- (iii)}
-$$
-
-$$
-\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta \quad \text{--- (iv)}
+\sin(\alpha + \beta) + \sin(\alpha - \beta) = 2\sin\alpha\cos\beta \quad \text{--- (v)}
 $$
 
-1. **Adding (i) and (ii):**
-   $$
-   \sin(\alpha + \beta) + \sin(\alpha - \beta) = 2\sin\alpha\cos\beta
-   $$
-   $$
-   2\sin\alpha\cos\beta = \sin(\alpha + \beta) + \sin(\alpha - \beta)
-   $$
+Subtracting (ii) from (i) we get:
+$$
+\sin(\alpha + \beta) - \sin(\alpha - \beta) = 2\cos\alpha\sin\beta \quad \text{--- (vi)}
+$$
 
-2. **Subtracting (ii) from (i):**
-   $$
-   \sin(\alpha + \beta) - \sin(\alpha - \beta) = 2\cos\alpha\sin\beta
-   $$
-   $$
-   2\cos\alpha\sin\beta = \sin(\alpha + \beta) - \sin(\alpha - \beta)
-   $$
+Adding (iii) and (iv) we get:
+$$
+\cos(\alpha + \beta) + \cos(\alpha - \beta) = 2\cos\alpha\cos\beta \quad \text{--- (vii)}
+$$
 
-3. **Adding (iii) and (iv):**
-   $$
-   \cos(\alpha + \beta) + \cos(\alpha - \beta) = 2\cos\alpha\cos\beta
-   $$
-   $$
-   2\cos\alpha\cos\beta = \cos(\alpha + \beta) + \cos(\alpha - \beta)
-   $$
+Subtracting (iv) from (iii), we get:
+$$
+\cos(\alpha + \beta) - \cos(\alpha - \beta) = -2\sin\alpha\sin\beta \quad \text{--- (viii)}
+$$
 
-4. **Subtracting (iv) from (iii):**
-   $$
-   \cos(\alpha + \beta) - \cos(\alpha - \beta) = -2\sin\alpha\sin\beta
-   $$
-   $$
-   -2\sin\alpha\sin\beta = \cos(\alpha + \beta) - \cos(\alpha - \beta)
-   $$
+So, we get four identities as:
+$$
+\begin{aligned}
+2\sin\alpha\cos\beta &= \sin(\alpha + \beta) + \sin(\alpha - \beta) \\
+2\cos\alpha\sin\beta &= \sin(\alpha + \beta) - \sin(\alpha - \beta) \\
+2\cos\alpha\cos\beta &= \cos(\alpha + \beta) + \cos(\alpha - \beta) \\
+-2\sin\alpha\sin\beta &= \cos(\alpha + \beta) - \cos(\alpha - \beta)
+\end{aligned}
+$$
+
+Now putting $\alpha + \beta = P$ and $\alpha - \beta = Q$, we get:
+$$
+\alpha = \frac{P + Q}{2} \quad \text{and} \quad \beta = \frac{P - Q}{2}
+$$
+
+$$
+\begin{aligned}
+\sin P + \sin Q &= 2\sin\frac{P + Q}{2}\cos\frac{P - Q}{2} \\
+\sin P - \sin Q &= 2\cos\frac{P + Q}{2}\sin\frac{P - Q}{2} \\
+\cos P + \cos Q &= 2\cos\frac{P + Q}{2}\cos\frac{P - Q}{2} \\
+\cos P - \cos Q &= -2\sin\frac{P + Q}{2}\sin\frac{P - Q}{2}
+\end{aligned}
+$$
 
 #### Example 14
 
 Express $2\sin 7\theta\cos 3\theta$ as a sum or difference.
 
 **Solution**
-
-Applying $2\sin\alpha\cos\beta = \sin(\alpha + \beta) + \sin(\alpha - \beta)$ with $\alpha = 7\theta$ and $\beta = 3\theta$:
 
 $$
 \begin{aligned}
@@ -77,7 +75,7 @@ $$
 
 #### Example 15
 
-Prove without using a table or calculator that:
+Prove without using table / calculator, that:
 
 $$
 \sin 19^\circ\cos 11^\circ + \sin 71^\circ\sin 11^\circ = \frac{1}{2}
@@ -85,75 +83,20 @@ $$
 
 **Solution**
 
-Multiplying and dividing by 2 to apply product-to-sum identities:
-
 $$
 \begin{aligned}
 \text{L.H.S.} &= \sin 19^\circ\cos 11^\circ + \sin 71^\circ\sin 11^\circ \\
-&= \frac{1}{2}\left[2\sin 19^\circ\cos 11^\circ + 2\sin 71^\circ\sin 11^\circ\right]
-\end{aligned}
-$$
-
-Applying $2\sin\alpha\cos\beta = \sin(\alpha + \beta) + \sin(\alpha - \beta)$ and $-2\sin\alpha\sin\beta = \cos(\alpha + \beta) - \cos(\alpha - \beta)$, so $2\sin\alpha\sin\beta = \cos(\alpha - \beta) - \cos(\alpha + \beta)$:
-
-$$
-\begin{aligned}
-&= \frac{1}{2}\left[\{\sin(19^\circ + 11^\circ) + \sin(19^\circ - 11^\circ)\} + \{\cos(71^\circ - 11^\circ) - \cos(71^\circ + 11^\circ)\}\right] \\
-&= \frac{1}{2}\left[\sin 30^\circ + \sin 8^\circ + \cos 60^\circ - \cos 82^\circ\right]
-\end{aligned}
-$$
-
-Using the allied angle relation $\cos 82^\circ = \cos(90^\circ - 8^\circ) = \sin 8^\circ$:
-
-$$
-\begin{aligned}
-&= \frac{1}{2}\left[\frac{1}{2} + \sin 8^\circ + \frac{1}{2} - \sin 8^\circ\right] \\
+&= \frac{1}{2}[2\sin 19^\circ\cos 11^\circ + 2\sin 71^\circ\sin 11^\circ] \\
+&= \frac{1}{2}[\{\sin(19^\circ + 11^\circ) + \sin(19^\circ - 11^\circ)\} - \{\cos(71^\circ + 11^\circ) - \cos(71^\circ - 11^\circ)\}] \\
+&= \frac{1}{2}[\sin 30^\circ + \sin 8^\circ - \cos 82^\circ + \cos 60^\circ] \\
+&= \frac{1}{2}\left[\frac{1}{2} + \sin 8^\circ - \cos(90^\circ - 8^\circ) + \frac{1}{2}\right] \\
+&= \frac{1}{2}\left[\frac{1}{2} + \sin 8^\circ - \sin 8^\circ + \frac{1}{2}\right] \quad (\because \cos 82^\circ = \cos(90^\circ - 8^\circ) = \sin 8^\circ) \\
 &= \frac{1}{2}\left[\frac{1}{2} + \frac{1}{2}\right] \\
-&= \frac{1}{2}(1) = \frac{1}{2} = \text{R.H.S.}
+&= \frac{1}{2} = \text{R.H.S.}
 \end{aligned}
 $$
 
 Hence, $\sin 19^\circ\cos 11^\circ + \sin 71^\circ\sin 11^\circ = \frac{1}{2}$.
-
----
-
-## 10.5.2 Sum and Difference to Product Formulas (P-Q Formulas)
-
-To convert sums or differences of sines and cosines into products, we make the substitutions:
-
-$$
-\alpha + \beta = P \quad \text{and} \quad \alpha - \beta = Q
-$$
-
-Adding these two equations gives:
-
-$$
-2\alpha = P + Q \implies \alpha = \frac{P + Q}{2}
-$$
-
-Subtracting these two equations gives:
-
-$$
-2\beta = P - Q \implies \beta = \frac{P - Q}{2}
-$$
-
-Substituting $\alpha$ and $\beta$ into the four product-to-sum identities yields the **sum-to-product** (or $P$-$Q$) formulas:
-
-$$
-\sin P + \sin Q = 2\sin\frac{P + Q}{2}\cos\frac{P - Q}{2}
-$$
-
-$$
-\sin P - \sin Q = 2\cos\frac{P + Q}{2}\sin\frac{P - Q}{2}
-$$
-
-$$
-\cos P + \cos Q = 2\cos\frac{P + Q}{2}\cos\frac{P - Q}{2}
-$$
-
-$$
-\cos P - \cos Q = -2\sin\frac{P + Q}{2}\sin\frac{P - Q}{2}
-$$
 
 #### Example 16
 
@@ -161,27 +104,13 @@ Express $\sin 5x + \sin 7x$ as a product.
 
 **Solution**
 
-Applying $\sin P + \sin Q = 2\sin\frac{P + Q}{2}\cos\frac{P - Q}{2}$ with $P = 5x$ and $Q = 7x$:
-
 $$
 \begin{aligned}
 \sin 5x + \sin 7x &= 2\sin\frac{5x + 7x}{2}\cos\frac{5x - 7x}{2} \\
-&= 2\sin\left(\frac{12x}{2}\right)\cos\left(\frac{-2x}{2}\right) \\
-&= 2\sin 6x\cos(-x)
+&= 2\sin 6x\cos(-x) \\
+&= 2\sin 6x\cos x \quad (\because \cos(-\theta) = \cos\theta)
 \end{aligned}
 $$
-
-Since cosine is an even function, $\cos(-x) = \cos x$:
-
-$$
-\sin 5x + \sin 7x = 2\sin 6x\cos x
-$$
-
----
-
-## 10.5.3 Multi-Term and Numerical Product Evaluations
-
-By grouping terms in pairs and combining sum-to-product with product-to-sum identities, we can factorize multi-angle series and evaluate products of trigonometric functions of non-standard angles.
 
 #### Example 17
 
@@ -189,46 +118,21 @@ Express $\cos\theta + \cos 3\theta + \cos 5\theta + \cos 7\theta$ as a product.
 
 **Solution**
 
-Group the terms in pairs:
-
 $$
 \begin{aligned}
-\cos\theta + \cos 3\theta + \cos 5\theta + \cos 7\theta &= (\cos 3\theta + \cos\theta) + (\cos 7\theta + \cos 5\theta)
-\end{aligned}
-$$
-
-Applying $\cos P + \cos Q = 2\cos\frac{P+Q}{2}\cos\frac{P-Q}{2}$ to each pair:
-
-$$
-\begin{aligned}
+&\cos\theta + \cos 3\theta + \cos 5\theta + \cos 7\theta \\
+&= (\cos 3\theta + \cos\theta) + (\cos 7\theta + \cos 5\theta) \\
 &= 2\cos\frac{3\theta + \theta}{2}\cos\frac{3\theta - \theta}{2} + 2\cos\frac{7\theta + 5\theta}{2}\cos\frac{7\theta - 5\theta}{2} \\
-&= 2\cos 2\theta\cos\theta + 2\cos 6\theta\cos\theta
-\end{aligned}
-$$
-
-Factoring out the common factor $2\cos\theta$:
-
-$$
-= 2\cos\theta(\cos 6\theta + \cos 2\theta)
-$$
-
-Applying the sum-to-product formula to the bracketed term:
-
-$$
-\begin{aligned}
+&= 2\cos 2\theta\cos\theta + 2\cos 6\theta\cos\theta \\
+&= 2\cos\theta(\cos 6\theta + \cos 2\theta) \\
 &= 2\cos\theta\left[2\cos\frac{6\theta + 2\theta}{2}\cos\frac{6\theta - 2\theta}{2}\right] \\
-&= 2\cos\theta\left[2\cos 4\theta\cos 2\theta\right] \\
-&= 4\cos\theta\cos 2\theta\cos 4\theta
+&= 2\cos\theta(2\cos 4\theta\cos 2\theta) = 4\cos\theta\cos 2\theta\cos 4\theta
 \end{aligned}
 $$
 
 #### Example 18
 
-Show that:
-
-$$
-\cos 20^\circ\cos 40^\circ\cos 80^\circ = \frac{1}{8}
-$$
+Show that $\cos 20^\circ\cos 40^\circ\cos 80^\circ = \frac{1}{8}$.
 
 **Solution**
 
@@ -236,49 +140,15 @@ $$
 \begin{aligned}
 \text{L.H.S.} &= \cos 20^\circ\cos 40^\circ\cos 80^\circ \\
 &= \frac{1}{4}(4\cos 20^\circ\cos 40^\circ\cos 80^\circ) \\
-&= \frac{1}{4}[(2\cos 40^\circ\cos 20^\circ) \cdot 2\cos 80^\circ]
-\end{aligned}
-$$
-
-Applying $2\cos\alpha\cos\beta = \cos(\alpha + \beta) + \cos(\alpha - \beta)$ to the first bracket:
-
-$$
-\begin{aligned}
-&= \frac{1}{4}[(\cos(40^\circ + 20^\circ) + \cos(40^\circ - 20^\circ)) \cdot 2\cos 80^\circ] \\
-&= \frac{1}{4}[(\cos 60^\circ + \cos 20^\circ) \cdot 2\cos 80^\circ]
-\end{aligned}
-$$
-
-Since $\cos 60^\circ = \frac{1}{2}$:
-
-$$
-\begin{aligned}
+&= \frac{1}{4}[(2\cos 40^\circ\cos 20^\circ) \cdot 2\cos 80^\circ] \\
+&= \frac{1}{4}[(\cos 60^\circ + \cos 20^\circ) \cdot 2\cos 80^\circ] \\
 &= \frac{1}{4}\left[\left(\frac{1}{2} + \cos 20^\circ\right) \cdot 2\cos 80^\circ\right] \\
-&= \frac{1}{4}\left[\cos 80^\circ + 2\cos 80^\circ\cos 20^\circ\right]
+&= \frac{1}{4}(\cos 80^\circ + 2\cos 80^\circ\cos 20^\circ) \\
+&= \frac{1}{4}(\cos 80^\circ + \cos 100^\circ + \cos 60^\circ) \\
+&= \frac{1}{4}[\cos 80^\circ + \cos(180^\circ - 80^\circ) + \cos 60^\circ] \\
+&= \frac{1}{4}\left[\cos 80^\circ - \cos 80^\circ + \frac{1}{2}\right] \quad [\because \cos(180^\circ - \theta) = -\cos\theta] \\
+&= \frac{1}{4}\left(\frac{1}{2}\right) = \frac{1}{8} = \text{R.H.S.}
 \end{aligned}
 $$
 
-Applying product-to-sum again to $2\cos 80^\circ\cos 20^\circ$:
-
-$$
-\begin{aligned}
-&= \frac{1}{4}\left[\cos 80^\circ + \cos(80^\circ + 20^\circ) + \cos(80^\circ - 20^\circ)\right] \\
-&= \frac{1}{4}\left[\cos 80^\circ + \cos 100^\circ + \cos 60^\circ\right]
-\end{aligned}
-$$
-
-Using allied angles, $\cos 100^\circ = \cos(180^\circ - 80^\circ) = -\cos 80^\circ$:
-
-$$
-\begin{aligned}
-&= \frac{1}{4}\left[\cos 80^\circ - \cos 80^\circ + \frac{1}{2}\right] \\
-&= \frac{1}{4}\left(0 + \frac{1}{2}\right) \\
-&= \frac{1}{8} = \text{R.H.S.}
-\end{aligned}
-$$
-
-Hence:
-
-$$
-\cos 20^\circ\cos 40^\circ\cos 80^\circ = \frac{1}{8}
-$$
+Hence, $\cos 20^\circ\cos 40^\circ\cos 80^\circ = \frac{1}{8}$.

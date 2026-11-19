@@ -1,48 +1,298 @@
 ---
 title: "8.5 Applications of Binomial Theorem"
-description: "Approximations, remainders, last digits, divisibility, and compound interest."
+description: "Approximations, finding remainders, last digits, divisibility tests, comparing large numbers, and compound interest forecasting."
 order: 5
+exercise: "exercise-8-4"
 ---
 
 ## 8.5 Applications of Binomial Theorem
 
-### 8.5.1 Approximations and Infinite Series
+The Binomial Theorem is not only an algebraic expansion tool, but a powerful engine used across arithmetic approximation, number theory, computer algorithms, and financial economics.
 
-For $|x| < 1$, higher powers of $x$ shrink, so early terms approximate $(1+x)^n$. Match a given series to $(1+x)^n$ to find its sum.
+---
+
+### 8.5.1 Finding Approximate Values and Infinite Series Summation
+
+When $|x| < 1$, successive powers of $x$ decrease rapidly in magnitude:
+$$
+|x| > |x^2| > |x^3| > |x^4| > \dots
+$$
+Therefore, when calculating radicals or powers of quantities close to $1$, retaining the first three or four terms of the binomial series provides very high numerical accuracy.
+
+Furthermore, infinite series can be summed in closed form by comparing their terms with the coefficients of the standard series:
+$$
+(1 + x)^n = 1 + nx + \dfrac{n(n-1)}{2!}x^2 + \dfrac{n(n-1)(n-2)}{3!}x^3 + \dots
+$$
 
 #### Example 24
 
-$(1-2x)^{1/3}$ to four terms; with $x = 0.1$: $(0.8)^{1/3} \approx 0.928$.
+Expand $(1 - 2x)^{1/3}$ to four terms and apply it to evaluate $(0.8)^{1/3}$ correct to three decimal places.
+
+**Solution**
+
+This expansion is valid for $|2x| < 1 \implies |x| < \dfrac{1}{2}$:
+
+$$
+\begin{aligned}
+(1 - 2x)^{1/3} &= 1 + \dfrac{1}{3}(-2x) + \dfrac{\frac{1}{3}\left(\frac{1}{3}-1\right)}{2!}(-2x)^2 + \dfrac{\frac{1}{3}\left(\frac{1}{3}-1\right)\left(\frac{1}{3}-2\right)}{3!}(-2x)^3 + \dots \\
+&= 1 - \dfrac{2}{3}x + \dfrac{\frac{1}{3}\left(-\frac{2}{3}\right)}{2}(4x^2) + \dfrac{\frac{1}{3}\left(-\frac{2}{3}\right)\left(-\frac{5}{3}\right)}{6}(-8x^3) + \dots \\
+&= 1 - \dfrac{2}{3}x - \dfrac{4}{9}x^2 - \dfrac{40}{81}x^3 - \dots
+\end{aligned}
+$$
+
+To evaluate $(0.8)^{1/3}$, express $0.8$ as $1 - 2x$:
+$$
+1 - 2x = 0.8 \implies 2x = 0.2 \implies x = 0.1
+$$
+
+Substituting $x = 0.1$:
+$$
+\begin{aligned}
+(0.8)^{1/3} &\approx 1 - \dfrac{2}{3}(0.1) - \dfrac{4}{9}(0.1)^2 - \dfrac{40}{81}(0.1)^3 \\
+&= 1 - \dfrac{0.2}{3} - \dfrac{0.04}{9} - \dfrac{0.040}{81} \\
+&\approx 1 - 0.06666 - 0.00444 - 0.00049 \\
+&= 1 - 0.07159 = 0.92841 \approx 0.928
+\end{aligned}
+$$
+
+---
 
 #### Example 25
 
-$\sqrt[3]{30} = 3\bigl(1+\dfrac{1}{9}\bigr)^{1/3} \approx 3.107$.
+Evaluate $\sqrt[3]{30}$ correct to three decimal places.
 
-### 8.5.2 Remainders
+**Solution**
+
+Express $30$ around the nearest convenient cube ($27 = 3^3$):
+$$
+\begin{aligned}
+\sqrt[3]{30} = (30)^{1/3} &= (27 + 3)^{1/3} \\
+&= \left[27\left(1 + \dfrac{3}{27}\right)\right]^{1/3} \\
+&= (27)^{1/3}\left(1 + \dfrac{1}{9}\right)^{1/3} \\
+&= 3\left(1 + \dfrac{1}{9}\right)^{1/3}
+\end{aligned}
+$$
+
+Expanding $\left(1 + \dfrac{1}{9}\right)^{1/3}$ with $x = \dfrac{1}{9}$ and $n = \dfrac{1}{3}$:
+$$
+\begin{aligned}
+\left(1 + \dfrac{1}{9}\right)^{1/3} &= 1 + \dfrac{1}{3}\left(\dfrac{1}{9}\right) + \dfrac{\frac{1}{3}\left(\frac{1}{3}-1\right)}{2!}\left(\dfrac{1}{9}\right)^2 + \dfrac{\frac{1}{3}\left(\frac{1}{3}-1\right)\left(\frac{1}{3}-2\right)}{3!}\left(\dfrac{1}{9}\right)^3 + \dots \\
+&= 1 + \dfrac{1}{27} - \dfrac{1}{9}\left(\dfrac{1}{81}\right) + \dfrac{5}{81}\left(\dfrac{1}{729}\right) + \dots \\
+&= 1 + \dfrac{1}{27} - \left(\dfrac{1}{27}\right)^2 + \dots \\
+&\approx 1 + 0.037037 - 0.001372 = 1.035665
+\end{aligned}
+$$
+
+Multiplying by $3$:
+$$
+\sqrt[3]{30} \approx 3 \times 1.035665 = 3.106995 \approx 3.107
+$$
+
+---
+
+### 8.5.2 Finding the Remainder Using Binomial Theorem
+
+The Binomial Theorem allows us to find the remainder when a large exponent is divided by an integer, without ever computing the full power.
 
 #### Example 26
 
-$5^{99}$ divided by $13$: remainder $8$.
+Using the binomial theorem, find the remainder when $5^{99}$ is divided by $13$.
+
+**Solution**
+
+Rewrite $5^{99}$ in terms of multiples of $13$:
+$$
+\begin{aligned}
+5^{99} &= 5 \cdot 5^{98} = 5 \cdot (5^2)^{49} = 5 \cdot (25)^{49} \\
+&= 5 \cdot (26 - 1)^{49}
+\end{aligned}
+$$
+
+Notice that $26 = 2 \times 13$. Expanding $(26 - 1)^{49}$:
+$$
+(26 - 1)^{49} = \begin{pmatrix} 49 \\ 0 \end{pmatrix} 26^{49} - \begin{pmatrix} 49 \\ 1 \end{pmatrix} 26^{48} + \begin{pmatrix} 49 \\ 2 \end{pmatrix} 26^{47} - \dots - \begin{pmatrix} 49 \\ 49 \end{pmatrix} 1^{49}
+$$
+
+Every term except the last is divisible by $26$ (and hence by $13$). The last term is $-1$:
+$$
+(26 - 1)^{49} = 13m - 1 \quad \text{for some integer } m
+$$
+
+Multiplying by $5$:
+$$
+5 \cdot (26 - 1)^{49} = 5(13m - 1) = 13(5m) - 5
+$$
+
+Since the remainder must be positive and less than $13$, add and subtract $13$:
+$$
+5 \cdot (26 - 1)^{49} = 13(5m) - 13 + 8 = 13(5m - 1) + 8 = 13k + 8
+$$
+where $k$ is an integer.
+
+Hence, the remainder when $5^{99}$ is divided by $13$ is **$8$**.
+
+---
 
 #### Example 27
 
-$11^n - 10n$ leaves remainder $1$ when divided by $100$.
+Using the binomial theorem, show that $11^n - 10n$ leaves a remainder of $1$ when divided by $100$ for all positive integers $n$.
 
-### 8.5.3 Last Digits, Divisibility, Comparisons
+**Solution**
 
-#### Example 28
+Express $11^n$ as $(1 + 10)^n$:
+$$
+\begin{aligned}
+11^n &= (1 + 10)^n \\
+&= \begin{pmatrix} n \\ 0 \end{pmatrix} 10^0 + \begin{pmatrix} n \\ 1 \end{pmatrix} 10^1 + \begin{pmatrix} n \\ 2 \end{pmatrix} 10^2 + \begin{pmatrix} n \\ 3 \end{pmatrix} 10^3 + \dots + \begin{pmatrix} n \\ n \end{pmatrix} 10^n \\
+&= 1 + 10n + \begin{pmatrix} n \\ 2 \end{pmatrix} 100 + \begin{pmatrix} n \\ 3 \end{pmatrix} 1000 + \dots + 10^n
+\end{aligned}
+$$
 
-Last two digits of $11^{12}$ are $2,1$.
+Subtracting $10n$ from both sides:
+$$
+\begin{aligned}
+11^n - 10n &= 1 + 100 \left[ \begin{pmatrix} n \\ 2 \end{pmatrix} + \begin{pmatrix} n \\ 3 \end{pmatrix} 10 + \dots + 10^{n-2} \right] \\
+&= 1 + 100 \times (\text{an integer } k) \\
+&= 100k + 1
+\end{aligned}
+$$
 
-#### Example 29
+This shows that $11^n - 10n$ leaves a remainder of **$1$** when divided by $100$ for all $n \in \mathbb{N}$.
 
-$15^{13} + 13^{15}$ is divisible by $14$.
+---
 
-#### Example 30
+### 8.5.3 Number Theory Applications: Last Digits, Divisibility, and Comparisons
 
-$51^{25} > 49^{25} + 50^{25}$.
+#### Example 28: Finding the Last Two Digits of a Large Number
 
-#### Example 31 — Compound interest
+Using the binomial theorem, find the last two digits of $11^{12}$.
 
-$P = 100000$, $5\%$ for $3$ years:
-$A = 100000(1.05)^3 = 115762.5$ rupees.
+**Solution**
+
+Express $11^{12}$ as $(10 + 1)^{12}$:
+$$
+(10 + 1)^{12} = \begin{pmatrix} 12 \\ 0 \end{pmatrix} 10^{12} + \begin{pmatrix} 12 \\ 1 \end{pmatrix} 10^{11} + \dots + \begin{pmatrix} 12 \\ 10 \end{pmatrix} 10^2 + \begin{pmatrix} 12 \\ 11 \end{pmatrix} 10^1 + \begin{pmatrix} 12 \\ 12 \end{pmatrix} 10^0
+$$
+
+Every term with $10^2$ or a higher power is a multiple of $100$ and ends in $00$. Therefore, only the last two terms contribute to the tens and units digits:
+$$
+\begin{aligned}
+\text{Last two terms} &= \begin{pmatrix} 12 \\ 11 \end{pmatrix} 10^1 (1) + \begin{pmatrix} 12 \\ 12 \end{pmatrix} (1) \\
+&= 12 \times 10 + 1 \\
+&= 120 + 1 = 121
+\end{aligned}
+$$
+
+The last two digits of $121$ are $2$ and $1$.  
+Hence, the last two digits of $11^{12}$ are **$21$**.
+
+---
+
+#### Example 29: Divisibility Test
+
+Show that $(15)^{13} + (13)^{15}$ is divisible by $14$.
+
+**Solution**
+
+Express both bases in terms of $14$:
+$$
+15 = 14 + 1 \quad \text{and} \quad 13 = 14 - 1
+$$
+
+Expanding using the binomial theorem:
+$$
+(14 + 1)^{13} = \left[ {}^{13}C_0 14^{13} + {}^{13}C_1 14^{12} + \dots + {}^{13}C_{12} (14) + 1 \right]
+$$
+$$
+(14 - 1)^{15} = \left[ {}^{15}C_0 14^{15} - {}^{15}C_1 14^{14} + \dots + {}^{15}C_{14} (14) - 1 \right]
+$$
+
+Adding the two equations, the constant terms $+1$ and $-1$ cancel out:
+$$
+\begin{aligned}
+(15)^{13} + (13)^{15} &= 14 \Big[ {}^{13}C_0 14^{12} + {}^{13}C_1 14^{11} + \dots + {}^{13}C_{12} \\
+&\qquad + {}^{15}C_0 14^{14} - {}^{15}C_1 14^{13} + \dots + {}^{15}C_{14} \Big] \\
+&= 14k \quad \text{where } k \text{ is an integer}
+\end{aligned}
+$$
+
+Thus, $(15)^{13} + (13)^{15}$ is divisible by $14$.
+
+---
+
+#### Example 30: Comparing Two Large Numbers
+
+Which number is larger: $51^{25}$ or $49^{25} + 50^{25}$?
+
+**Solution**
+
+Write $51 = 50 + 1$ and $49 = 50 - 1$:
+$$
+51^{25} = (50 + 1)^{25} = 50^{25} + \begin{pmatrix} 25 \\ 1 \end{pmatrix} 50^{24} + \begin{pmatrix} 25 \\ 2 \end{pmatrix} 50^{23} + \begin{pmatrix} 25 \\ 3 \end{pmatrix} 50^{22} + \dots
+$$
+$$
+49^{25} = (50 - 1)^{25} = 50^{25} - \begin{pmatrix} 25 \\ 1 \end{pmatrix} 50^{24} + \begin{pmatrix} 25 \\ 2 \end{pmatrix} 50^{23} - \begin{pmatrix} 25 \\ 3 \end{pmatrix} 50^{22} + \dots
+$$
+
+Subtracting $49^{25}$ from $51^{25}$:
+$$
+\begin{aligned}
+51^{25} - 49^{25} &= 2\left[ \begin{pmatrix} 25 \\ 1 \end{pmatrix} 50^{24} + \begin{pmatrix} 25 \\ 3 \end{pmatrix} 50^{22} + \dots \right] \\
+&= 2\left[ 25 \cdot 50^{24} + \dfrac{25 \cdot 24 \cdot 23}{6} 50^{22} + \dots \right] \\
+&= 2(25) \cdot 50^{24} + 2\left[ \dfrac{25 \cdot 24 \cdot 23}{6} 50^{22} + \dots \right] \\
+&= 50 \cdot 50^{24} + (\text{positive terms}) \\
+&= 50^{25} + (\text{strictly positive terms})
+\end{aligned}
+$$
+
+Therefore:
+$$
+51^{25} - 49^{25} > 50^{25} \implies 51^{25} > 49^{25} + 50^{25}
+$$
+
+Hence, **$51^{25}$** is greater than $49^{25} + 50^{25}$.
+
+---
+
+### 8.5.4 Economic Forecasting with Compound Interest
+
+#### Example 31
+
+A bank offers a compound interest rate of $5\%$ per year. Samaira invests Rs. $100{,}000$ for $3$ years. How much will her investment be worth at the end of $3$ years?
+
+**Solution**
+
+The future value formula for compound interest is:
+$$
+A = P\left(1 + \dfrac{r}{n}\right)^{nt}
+$$
+where:
+- Principal $P = 100{,}000$
+- Annual interest rate $r = 0.05$
+- Compounded annually ($n = 1$)
+- Time in years $t = 3$
+
+Substituting the values:
+$$
+A = 100{,}000(1 + 0.05)^{1 \times 3} = 100{,}000(1.05)^3
+$$
+
+Expanding $(1 + 0.05)^3$ via the binomial expansion:
+$$
+\begin{aligned}
+(1 + 0.05)^3 &= 1 + 3(0.05) + 3(0.05)^2 + (0.05)^3 \\
+&= 1 + 0.15 + 3(0.0025) + 0.000125 \\
+&= 1 + 0.15 + 0.0075 + 0.000125 \\
+&= 1.157625
+\end{aligned}
+$$
+
+Now calculate the total future value:
+$$
+\begin{aligned}
+A &= 100{,}000 \times 1.157625 \\
+&= \text{Rs. } 115{,}762.50
+\end{aligned}
+$$
+
+So, after $3$ years, the investment will be worth **Rs. $115{,}762.50$**.

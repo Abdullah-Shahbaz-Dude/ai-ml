@@ -285,7 +285,7 @@ export default async function AcademyLessonView({
         subject={subject}
         categorySlug={module}
         topicsInCategory={topicsInCategory}
-        currentTopicSlug={onDiskLesson}
+        currentTopicSlug={theoryLessonSlug}
         meta={meta}
         markdown={theoryContent}
         explanationMarkdown={explanationMarkdown}

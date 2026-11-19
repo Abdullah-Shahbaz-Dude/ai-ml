@@ -1,42 +1,139 @@
 ---
-title: "8.1 Errors and The Bisection Method"
-description: "Numerical errors, Intermediate Value Theorem, and the bracket-halving Bisection algorithm for roots."
+title: "8.1 Location of Root Theorem and Graphical Method"
+description: "Introduction to nonlinear equations, the Location of Root Theorem (LRT), and graphical approximation of roots."
 order: 1
 ---
 
 ## Introduction
 
-When transcendental or high-degree algebraic equations cannot be solved analytically, numerical iterative methods approximate the roots to any desired precision.
+An equation of the form $f(x) = 0$, where $f$ is not a linear function in the variable $x$, that is, $f(x)$ cannot be expressed in the form $ax + b$ for some real numbers $a$ and $b$ with $a \neq 0$, is called a **nonlinear equation**. In such equations, the variable may appear with powers greater than one or inside trigonometric, exponential, logarithmic or other nonlinear functions. For example:
 
-## 8.1 The Bisection Method
+1. $x^3 - 1 = 0$
+2. $x^3 + 2x + 5 = 0$
+3. $x - \cos x = 0$
 
-### 8.1.1 Intermediate Value Property
-If $f(x)$ is continuous on $[a, b]$ and $f(a) \cdot f(b) < 0$, then there exists at least one root $c \in (a, b)$ such that $f(c) = 0$.
+Note that $x = 1$ is a root of the cubic function $y = x^3 - 1$ which can easily be found analytically. Consider another cubic function $y = x^3 + 2x + 5$. This equation has an exact root given by:
 
-### 8.1.2 Bisection Algorithm
-1. Compute midpoint $m_1 = \dfrac{a + b}{2}$.
-2. If $f(m_1) = 0$, $m_1$ is an exact root.
-3. If $f(a) \cdot f(m_1) < 0$, set $b = m_1$; otherwise set $a = m_1$.
-4. Repeat the process until the interval width $|b - a| < \epsilon$ (the tolerance).
-
-At each step, the error is halved:
 $$
-\text{Error}_n \leq \frac{b - a}{2^n}
+x = \sqrt[3]{-\frac{5}{2} + \frac{\sqrt{707}}{108}} + \sqrt[3]{-\frac{5}{2} - \frac{\sqrt{707}}{108}}
 $$
+
+which can be obtained analytically using algebraic methods, but the expression is complicated and difficult to handle in practice. On the other hand, its approximate root (correct to two decimal places) $x \approx -1.33$ can easily be obtained using graphical or numerical methods. In fact, formulas for solving quadratic, cubic, and quartic equations do exist, but no general algebraic formula is available for quintic or higher-degree polynomials. Therefore, numerical methods are essential for finding approximate roots in such cases.
+
+Before exploring these methods, we need to introduce a basic result known as the **Location of Root Theorem (LRT)**.
+
+## 8.1 Location of Root Theorem (LRT)
+
+### 8.1.1 Location of Root Theorem (LRT)
+
+#### Theorem 1
+
+Let $f$ be a real-valued function which is continuous on a closed interval $[a, b]$. If $f(a)f(b) < 0$, then $f$ has at least one real root $c$ in the open interval $]a, b[$.
+
+**Geometric Interpretation**
+
+The geometric idea of the Location of Root Theorem (LRT) comes from the behavior of a continuous graph. If a function is continuous on an interval $[a, b]$, its graph can be drawn without lifting the pencil from the paper.
+
+Since $f(a)f(b) < 0$, the values of $f(a)$ and $f(b)$ have opposite signs. Without loss of generality, assume that $f(a) < 0$ and $f(b) > 0$. In this case, the point $(a, f(a))$ lies below the $x$-axis and the point $(b, f(b))$ lies above the $x$-axis.
+
+Since $f$ is continuous on $[a, b]$, the graph can be drawn continuously from the point $(a, f(a))$ to the point $(b, f(b))$ without any jump or break, in particular, at the $x$-axis. As the graph moves from below the $x$-axis to above the $x$-axis, it must cross the $x$-axis at some point $c$ in the interval $[a, b]$. At this point, $f(c) = 0$, which shows that $c$ is a real root in the interval $[a, b]$. This confirms that at least one root must exist.
+
+We call the interval $[a, b]$ an **interval of sign change for the function $f$**, because the function changes sign from positive to negative or vice versa.
 
 #### Example 1
 
-Find an interval containing a root of $f(x) = x^3 - x - 2 = 0$.
+Show that the function $f(x) = x^4 - 200x - 50$ has at least two real roots by finding its intervals of sign change.
 
 **Solution**
-$f(1) = 1^3 - 1 - 2 = -2 < 0$
-$f(2) = 2^3 - 2 - 2 = 4 > 0$
-Since $f(1) \cdot f(2) < 0$, a root lies in $[1, 2]$.
-First midpoint:
+
+The given function is:
+
 $$
-m_1 = \frac{1 + 2}{2} = 1.5
+f(x) = x^4 - 200x - 50
 $$
+
+**Continuity:**
+
 $$
-f(1.5) = (1.5)^3 - 1.5 - 2 = 3.375 - 3.5 = -0.125 < 0
+\lim_{x \to c} f(x) = \lim_{x \to c}(x^4 - 200x - 50) = f(c) \quad \forall c \in \mathbb{R}
 $$
-Since $f(1.5) < 0$ and $f(2) > 0$, the root lies in $[1.5, 2]$.
+
+$\implies f$ is continuous at every real number.
+
+**Interval of sign change:**
+- At $x = -3$: $f(-3) = (-3)^4 - 200(-3) - 50 = 81 + 600 - 50 = 631 > 0$
+- At $x = -2$: $f(-2) = 16 + 400 - 50 = 366 > 0$
+
+Similar calculations are given in the table below:
+
+| $x$ | $-3$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| $f(x)$ | $631$ | $366$ | $151$ | $-50$ | $-249$ | $-434$ | $-569$ | $-594$ | $-425$ | $46$ |
+| Sign of $f(x)$ | $+$ | $+$ | $+$ | $-$ | $-$ | $-$ | $-$ | $-$ | $-$ | $+$ |
+
+Note that $f(-1)f(0) < 0$. It means that $[-1, 0]$ is an interval of sign change for $f$. Similarly, $f(5)f(6) < 0$. Thus, $[5, 6]$ is another interval of sign change.
+
+We have shown two intervals of sign change for $f$. Since $f$ is continuous on these intervals, it has at least two real roots.
+
+## 8.2 Graphical Method for Approximating Real Roots
+
+After learning the Location of Root Theorem (LRT), we can use a graphical method to approximate roots of nonlinear equations. This method provides a visual way to locate where a function crosses the $x$-axis.
+
+The graphical method is mainly suitable for obtaining the root correct up to one or two decimal places and is used to provide an initial estimate for numerical methods such as the Bisection Method, Regula-Falsi Method, and Newton-Raphson Method.
+
+### Steps of Graphical Method
+
+1. Identify the interval of sign change where $f(a) \cdot f(b) < 0$, if not provided.
+2. Draw the graph of $y = f(x)$ on the $xy$-plane within the interval of sign change only.
+3. Observe where the graph crosses the $x$-axis.
+
+#### Example 2
+
+Find a root of the equation $x - \cos x = 0$ graphically, approximate to two decimal places.
+
+**Solution**
+
+**Fixing Calculator:** Fix the calculator to two decimal places.
+
+Let $y = f(x) = x - \cos x$.
+
+**Continuity:**
+
+$$
+f(c) = \lim_{x \to c}(x - \cos x) \quad \forall c \in \mathbb{R}
+$$
+
+$\implies f$ is continuous at every real number.
+
+**Identify Interval of Sign Change:**
+- $f(0) = 0 - \cos 0 = -1 < 0$
+- $f(1) = 1 - \cos(1) \approx 0.46 > 0$
+
+Thus, $[0, 1]$ is the interval of sign change and hence by LRT, a root lies within this interval.
+
+**Draw the Graph:**
+
+Calculate functional values at sample points inside the interval $[0, 1]$:
+
+| $x$ | $f(x)$ |
+| :--- | :--- |
+| $0.1$ | $-0.89$ |
+| $0.2$ | $-0.78$ |
+| $0.3$ | $-0.66$ |
+| $0.4$ | $-0.52$ |
+| $0.5$ | $-0.38$ |
+| $0.6$ | $-0.23$ |
+| $0.7$ | $-0.06$ |
+| $0.8$ | $0.10$ |
+| $0.9$ | $0.28$ |
+
+**Read the Root:**
+
+The curve crosses the $x$-axis at $x \approx 0.74$. Hence, the required root approximate to two decimal places is:
+
+$$
+x \approx 0.74
+$$
+
+> **Note**
+> While performing calculations with trigonometric equations, always keep your calculator in radian mode.

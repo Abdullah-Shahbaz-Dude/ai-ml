@@ -1,43 +1,244 @@
 ---
 title: "7.2 Permutations"
-description: "Permutations of distinct objects, formula, and seating/arrangement examples."
+description: "Arrangements of distinct objects, formula and proof for nPr, shelf arrangements, and seating problems."
 order: 2
+exercise: "exercise-7-2"
 ---
 
-## 7.2 Permutations
+## 7.2 Permutations of Distinct Objects
 
-An arrangement of all or part of a set of objects in a specific order is a **permutation**.
+An arrangement of all or part of a set of objects in a specific order is called a **permutation**.
+
+When the order of selection or placement matters, each distinct sequence produces a new outcome. The number of permutations of $r$ objects taken from a set of $n$ distinct objects ($r \le n$) is denoted by:
 
 $$
-{}^n P_r = P(n,r) = \dfrac{n!}{(n-r)!} \quad (r \le n)
+{}^n P_r \quad \text{or} \quad P(n, r)
 $$
 
-**Theorem.** ${}^n P_r = n(n-1)\cdots(n-r+1) = \dfrac{n!}{(n-r)!}$.
+### Fundamental Examples of Permutations
 
-**Proof.** First place: $n$ choices; second: $n-1$; …; $r$th: $n-r+1$. Multiply by the fundamental principle.
+1. **Arranging 3 Mathematics Books:**  
+   Three distinct textbooks of mathematics for grades 1, 2, and 3 can be arranged in a row taken all at a time ($n = 3$, $r = 3$):
+   $$
+   {}^3 P_3 = \dfrac{3!}{(3-3)!} = \dfrac{3!}{0!} = \dfrac{6}{1} = 6 \text{ ways}
+   $$
 
-Reason $0! = 1$: when $n = r$, ${}^n P_n = \dfrac{n!}{0!} = n!$ forces $0! = 1$.
+2. **Arranging Letters of the Word "WORD":**  
+   The word has $4$ distinct letters ($n = 4$). The number of ways to arrange all $4$ letters taken all at a time is:
+   $$
+   {}^4 P_4 = \dfrac{4!}{(4-4)!} = \dfrac{4!}{0!} = 4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24 \text{ ways}
+   $$
+
+> **Challenge!**  
+> Can you list all $24$ permutations for the word "WORD" systematically?
+
+> **Do you know!**  
+> In 1974, **Ernő Rubik** invented a popular 3D mechanical puzzle called the **Rubik's Cube**. Each turn of the cube produces a distinct permutation of colors across its faces!
+
+---
+
+### 7.2.1 Theorem and Proof for ${}^n P_r$
+
+**Theorem:**  
+Prove that for non-negative integers $n$ and $r$ with $r \le n$:
+
+$$
+{}^n P_r = n(n-1)(n-2)\cdots(n-r+1) = \dfrac{n!}{(n-r)!}
+$$
+
+**Proof:**  
+Suppose we have $n$ distinct objects and $r$ vacant places to fill in order:
+
+$$
+\underbrace{[\;\text{Place 1}\;]}_{n \text{ choices}} \quad \underbrace{[\;\text{Place 2}\;]}_{n-1 \text{ choices}} \quad \underbrace{[\;\text{Place 3}\;]}_{n-2 \text{ choices}} \quad \cdots \quad \underbrace{[\;\text{Place } r\;]}_{n-(r-1) \text{ choices}}
+$$
+
+1. The first place can be filled by any one of the $n$ objects ($n$ ways).
+2. Since repetitions are not allowed, after filling the first place, $(n-1)$ objects remain. Thus, the second place can be filled in $(n-1)$ ways.
+3. The third place can be filled in $(n-2)$ ways.
+4. Continuing in this manner, the $r^{\text{th}}$ place can be filled in:
+   $$
+   n - (r - 1) = n - r + 1 \text{ ways}
+   $$
+
+By the Fundamental Principle of Counting, the total number of ways to fill the $r$ places is:
+
+$$
+{}^n P_r = n(n-1)(n-2)\cdots(n-r+1)
+$$
+
+Multiplying and dividing the right-hand side by $(n-r)! = (n-r)(n-r-1)\cdots 3 \cdot 2 \cdot 1$:
+
+$$
+\begin{aligned}
+{}^n P_r &= \dfrac{n(n-1)(n-2)\cdots(n-r+1) \cdot (n-r)!}{(n-r)!} \\
+&= \dfrac{n!}{(n-r)!}
+\end{aligned}
+$$
+
+This completes the proof.
+
+---
+
+### 7.2.2 Reason for Defining $0! = 1$
+
+When all $n$ objects are taken at a time ($r = n$):
+
+$$
+{}^n P_n = \dfrac{n!}{(n-n)!} = \dfrac{n!}{0!}
+$$
+
+On the other hand, by direct counting:
+$$
+{}^n P_n = n(n-1)(n-2)\cdots 3 \cdot 2 \cdot 1 = n!
+$$
+
+Equating the two expressions:
+$$
+n! = \dfrac{n!}{0!} \implies 0! = \dfrac{n!}{n!} = 1
+$$
+
+Thus, defining $0! = 1$ is mathematically consistent and necessary for the permutation formula to hold when $r = n$.
+
+---
+
+### 7.2.3 Worked Examples
 
 #### Example 4
 
-Different $4$-digit numbers from $1,2,3,4,5,6$ (no repeat): ${}^6 P_4 = 360$.
+How many different 4-digit numbers can be formed from the digits $1, 2, 3, 4, 5, 6$, when no digit is repeated?
+
+**Solution**
+
+- Total number of digits available: $n = 6$
+- Number of digits to be chosen for each number: $r = 4$
+
+Since the order of digits determines the value of the number and no digit is repeated, we use permutations:
+
+$$
+\begin{aligned}
+{}^6 P_4 &= \dfrac{6!}{(6-4)!} = \dfrac{6!}{2!} \\
+&= \dfrac{6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1}{2 \cdot 1} \\
+&= 6 \cdot 5 \cdot 4 \cdot 3 = 360
+\end{aligned}
+$$
+
+Hence, $360$ different 4-digit numbers can be formed.
+
+---
 
 #### Example 5
 
-$4$ math, $3$ physics, $2$ chemistry books on a shelf of $9$:
+In how many ways can a set of $4$ different mathematics books, $3$ different physics books, and $2$ different chemistry books be placed on a shelf with a space for $9$ books, if:
 
-**(a)** No restriction: $9! = 362880$.
+**(a)** all the books are kept without any restriction  
+**(b)** all the books of the same subject are kept together  
+**(c)** only the mathematics books are kept together  
 
-**(b)** Same subjects together: treat $3$ subject blocks $\Rightarrow$ $4!\,3!\,2!\,3! = 1728$.
+**Solution**
 
-**(c)** Only math together: $4!\,6! = 17280$.
+**(a) When all the books are kept without restriction:**  
+Total number of books:
+$$
+n = 4 + 3 + 2 = 9
+$$
+The number of ways to arrange $9$ distinct books in $9$ spaces is:
+$$
+{}^9 P_9 = 9! = 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 362{,}880 \text{ ways}
+$$
+
+**(b) When all the books of the same subject are kept together:**  
+1. Group each subject into a single block:
+   - $1$ Math block
+   - $1$ Physics block
+   - $1$ Chemistry block  
+   These $3$ subject blocks can be arranged on the shelf in:
+   $$
+   {}^3 P_3 = 3! = 6 \text{ ways}
+   $$
+2. Inside each block, the books can be permuted among themselves:
+   - $4$ Math books: ${}^4 P_4 = 4! = 24$ ways
+   - $3$ Physics books: ${}^3 P_3 = 3! = 6$ ways
+   - $2$ Chemistry books: ${}^2 P_2 = 2! = 2$ ways
+
+By the Fundamental Principle of Counting:
+$$
+\begin{aligned}
+\text{Total ways} &= 3! \cdot 4! \cdot 3! \cdot 2! \\
+&= 6 \cdot 24 \cdot 6 \cdot 2 = 1{,}728 \text{ ways}
+\end{aligned}
+$$
+
+**(c) When only the mathematics books are kept together:**  
+1. Treat the $4$ mathematics books as one single block.
+2. The remaining books are $3$ physics books and $2$ chemistry books ($5$ individual books).
+3. Total units to arrange:
+   $$
+   1 \text{ (math block)} + 5 \text{ (other books)} = 6 \text{ units}
+   $$
+   These $6$ units can be arranged in:
+   $$
+   {}^6 P_6 = 6! = 720 \text{ ways}
+   $$
+4. Within the math block, the $4$ mathematics books can be arranged among themselves in:
+   $$
+   {}^4 P_4 = 4! = 24 \text{ ways}
+   $$
+
+Therefore:
+$$
+\text{Total ways} = 6! \cdot 4! = 720 \cdot 24 = 17{,}280 \text{ ways}
+$$
+
+> **Challenge!**  
+> Find the number of ways if only physics books are kept together.  
+> *Solution:* Treat $3$ physics books as $1$ block. Total units $= 1 + 4 \text{ (math)} + 2 \text{ (chem)} = 7$ units.  
+> Ways $= 7! \cdot 3! = 5040 \cdot 6 = 30{,}240$ ways.
+
+---
 
 #### Example 6
 
-Seat $5$ people on a bench:
+In how many ways can $5$ people be seated on a bench if:
 
-**(a)** No restriction: $5! = 120$.
+**(a)** there are no restrictions  
+**(b)** two specific people can sit next to each other  
+**(c)** two specific people cannot sit next to each other  
 
-**(b)** Two particular people together: $4!\,2! = 48$.
+**Solution**
 
-**(c)** Those two not together: $120 - 48 = 72$.
+**(a) When there is no restriction:**  
+$$
+{}^5 P_5 = 5! = 120 \text{ ways}
+$$
+
+**(b) When two specific people must sit next to each other:**  
+1. Tie the two people together as one single block.
+2. We now have this block plus the remaining $3$ people, giving $4$ units in total.
+3. The $4$ units can be seated in:
+   $$
+   {}^4 P_4 = 4! = 24 \text{ ways}
+   $$
+4. The two people within the block can arrange themselves in:
+   $$
+   {}^2 P_2 = 2! = 2 \text{ ways}
+   $$
+
+Total ways:
+$$
+4! \cdot 2! = 24 \cdot 2 = 48 \text{ ways}
+$$
+
+**(c) When two specific people cannot sit next to each other:**  
+We subtract the number of ways where the two people sit together from the total unrestricted ways:
+
+$$
+\begin{aligned}
+\text{Required ways} &= (\text{Total ways without restriction}) - (\text{Ways where they sit together}) \\
+&= 5! - 48 \\
+&= 120 - 48 = 72 \text{ ways}
+\end{aligned}
+$$
+
+> **Try yourself!**  
+> In how many ways can $6$ people be seated at a straight table if $3$ specific people cannot sit next to each other?

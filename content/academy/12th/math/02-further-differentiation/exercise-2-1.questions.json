@@ -11,58 +11,70 @@
     },
     {
       "number": 2,
-      "statement": "In 2 - 6, differentiate with respect to the variable involved.",
+      "statement": "Differentiate with respect to the variable involved: $y = x^2 \\cos x$",
       "parts": []
     },
     {
       "number": 3,
-      "statement": "$y = x^2 \\cos x$",
+      "statement": "Differentiate with respect to the variable involved: $y = x \\sec x + \\dfrac{1}{x}$",
       "parts": []
     },
     {
       "number": 4,
-      "statement": "$y = \\dfrac{\\sin t}{1 - \\cos t}$",
+      "statement": "Differentiate with respect to the variable involved: $y = \\dfrac{\\sin t}{1 - \\cos t}$",
       "parts": []
     },
     {
       "number": 5,
-      "statement": "$y = (1 + \\csc t) \\sin t$",
+      "statement": "Differentiate with respect to the variable involved: $y = (1 + \\csc t) \\sin t$",
       "parts": []
     },
     {
       "number": 6,
-      "statement": "$y = \\sec x + 4\\sqrt{x} - 10$",
+      "statement": "Differentiate with respect to the variable involved: $y = \\sec x + 4\\sqrt{x} - 10$",
       "parts": []
     },
     {
       "number": 7,
-      "statement": "In 7 - 9, find $\\dfrac{dy}{dx}$ by making suitable substitutions and applying the Chain Rule.",
-      "parts": [
-        { "label": "7", "text": "$y = \\sqrt{\\dfrac{1 + x}{1 - x}}$" },
-        { "label": "8", "text": "$y = (\\sin x + \\cos x)^{3/2}$" }
-      ]
+      "statement": "Find $\\dfrac{dy}{dx}$ by making suitable substitutions and applying the Chain Rule: $y = \\sqrt{\\dfrac{1 + x}{1 - x}}$",
+      "parts": []
+    },
+    {
+      "number": 8,
+      "statement": "Find $\\dfrac{dy}{dx}$ by making suitable substitutions and applying the Chain Rule: $y = (\\sin x + \\cos x)^{3/2}$",
+      "parts": []
     },
     {
       "number": 9,
-      "statement": "In 9 - 12, differentiate w.r.t. the variable involved.",
-      "parts": [
-        { "label": "9", "text": "$y = \\sec(\\tan x)$" },
-        { "label": "10", "text": "$y = \\sqrt{\\sin x + \\cos x}$" },
-        { "label": "11", "text": "$y = \\tan^2 x + \\cot(x^2)$" },
-        { "label": "12", "text": "$y = \\sin^3 (\\cos 2v)$" }
-      ]
+      "statement": "Differentiate w.r.t. the variable involved: $y = \\sec(\\tan x)$",
+      "parts": []
+    },
+    {
+      "number": 10,
+      "statement": "Differentiate w.r.t. the variable involved: $y = \\sqrt{\\sin x} + \\cos\\sqrt{x}$",
+      "parts": []
+    },
+    {
+      "number": 11,
+      "statement": "Differentiate w.r.t. the variable involved: $y = \\tan^2 x + \\cot(x^2)$",
+      "parts": []
+    },
+    {
+      "number": 12,
+      "statement": "Differentiate w.r.t. the variable involved: $y = \\sin^3(\\cos 2v)$",
+      "parts": []
     },
     {
       "number": 13,
       "statement": "Find $\\dfrac{dy}{dx}$ for the following parametric equations:",
       "parts": [
         { "label": "i", "text": "$x = \\sin^2 t$ and $y = \\cos 2t$" },
-        { "label": "ii", "text": "$x = \\sqrt{1 + \\sec t}$, and $y = \\sqrt{\\tan t}$" }
+        { "label": "ii", "text": "$x = \\sqrt{1 + \\sec t}$ and $y = \\sqrt{\\tan t}$" }
       ]
     },
     {
       "number": 14,
-      "statement": "If $x = a \\sec t$ and $y = b \\tan t$, show that $\\dfrac{dy}{dx} = \\dfrac{-b^2 x}{a^2 y}$.",
+      "statement": "If $x = a \\sec t$ and $y = b \\tan t$, show that $\\dfrac{dy}{dx} = -\\dfrac{b^2 x}{a^2 y}$.",
       "parts": []
     },
     {
@@ -75,12 +87,12 @@
     },
     {
       "number": 16,
-      "statement": "Differentiate w.r.t. the variables involved.",
+      "statement": "Differentiate w.r.t. the variables involved:",
       "parts": [
-        { "label": "i", "text": "$\\sin^{-1} \\left( \\dfrac{x}{a} \\right)$" },
-        { "label": "ii", "text": "$\\csc^{-1} \\left( \\dfrac{x^2 + 1}{x^2 - 1} \\right)$" },
-        { "label": "iii", "text": "$\\cot^{-1} \\left( \\sqrt{x} \\right) + \\sqrt{\\cot^{-1} x}$" },
-        { "label": "iv", "text": "$(\\tan t)^{-1} + \\dfrac{1}{\\tan^{-1} t}$" }
+        { "label": "i", "text": "$\\sin^{-1}\\left(\\dfrac{x}{a}\\right)$" },
+        { "label": "ii", "text": "$\\csc^{-1}\\left(\\dfrac{x^2 + 1}{x^2 - 1}\\right)$" },
+        { "label": "iii", "text": "$\\cot^{-1}(\\sqrt{x}) + \\sqrt{\\cot^{-1} x}$" },
+        { "label": "iv", "text": "$\\tan^{-1} t + \\dfrac{1}{\\tan^{-1} t}$" }
       ]
     }
   ]

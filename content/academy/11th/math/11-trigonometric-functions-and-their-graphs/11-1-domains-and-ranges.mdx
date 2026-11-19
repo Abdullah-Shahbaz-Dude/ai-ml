@@ -4,39 +4,43 @@ description: "Detailed derivations of the domains and ranges of the six trigonom
 order: 1
 ---
 
-## 11.1.1 Domains and Ranges of Sine and Cosine Functions
+## Introduction
 
-Let $P(x, y)$ be any point on the unit circle $x^2 + y^2 = 1$ with centre at the origin $O(0, 0)$ such that $m\angle XOP = \theta$ in standard position. By the definition of circular trigonometric functions:
+In this unit, students will explore key concepts essential for understanding the role of trigonometry in mathematics and its real-life applications. We will begin by learning how to determine the domain and range of trigonometric functions to understand their behavior. Next, we will discuss even and odd functions, along with their periodicity, which explains their repeating patterns.
+
+Students will then learn how to graph and analyze sine, cosine, and tangent functions, following this, we will focus on calculating the maximum and minimum values of sinusoidal functions and examining their unique properties such as amplitude, frequency, and phase shifts.
+
+Finally, students will apply these trigonometric concepts to solve practical problems in navigation, engineering, and physics, including calculating distances, optimizing solar panel angles, and analyzing forces in structures. Mastering these concepts will enable students to solve both theoretical and real-world problems using trigonometry.
+
+Let us first find domains and ranges of trigonometric functions before drawing their graphs.
+
+## 11.1 Domains and Ranges of Sine and Cosine Functions
+
+We have already defined trigonometric functions $\sin\theta, \cos\theta, \tan\theta, \csc\theta, \sec\theta$ and $\cot\theta$. We know that if $P(x, y)$ is any point on unit circle with centre at the origin $O$ such that $m\angle XOP = \theta$ in standard position, then
 
 $$
 \cos\theta = x \quad \text{and} \quad \sin\theta = y
 $$
 
-For every real number $\theta$, there corresponds one and only one point $P(x, y)$ on the unit circle, meaning there is one and only one value for each of $x$ and $y$ (and hence for $\cos\theta$ and $\sin\theta$).
+$\Rightarrow$ for any real number $\theta$ there is one and only one value of each $x$ and $y$ i.e., of each $\cos\theta$ and $\sin\theta$.
 
-Therefore, $\sin\theta$ and $\cos\theta$ are well-defined functions for all real values of $\theta$:
+Hence $\sin\theta$ and $\cos\theta$ are the functions of $\theta$ and their domain is $\mathbb{R}$, the set of real numbers.
 
-- **Domain of Sine Function:** $\mathbb{R} = (-\infty, \infty)$
-- **Domain of Cosine Function:** $\mathbb{R} = (-\infty, \infty)$
-
-Since $P(x, y)$ lies on the boundary of the unit circle of radius $r = 1$, its coordinates are bounded:
+Since $P(x, y)$ is a point on the unit circle with centre at the origin $O$, therefore:
 
 $$
--1 \le x \le 1 \implies -1 \le \cos\theta \le 1
+-1 \le x \le 1 \quad \text{and} \quad -1 \le y \le 1
 $$
 
 $$
--1 \le y \le 1 \implies -1 \le \sin\theta \le 1
+\Rightarrow -1 \le \cos\theta \le 1 \quad \text{and} \quad -1 \le \sin\theta \le 1
 $$
 
-Thus, the outputs of the sine and cosine functions are bounded between $-1$ and $+1$:
-
-- **Range of Sine Function:** $[-1, 1]$
-- **Range of Cosine Function:** $[-1, 1]$
+Thus, the range of sine and cosine functions is $[-1, 1]$.
 
 ---
 
-## 11.1.2 Domains and Ranges of Tangent and Cotangent Functions
+## 11.1.1 Domains and Ranges of Tangent and Cotangent Functions
 
 #### 1. Tangent Function
 
@@ -88,9 +92,7 @@ Similarly, taking $x = \frac{1}{2}$, $\cot\theta = \frac{1}{2y}$. As $y \to 0$, 
 
 ---
 
-## 11.1.3 Domains and Ranges of Secant and Cosecant Functions
-
-#### 1. Secant Function
+## 11.1.2 Domain and Range of Secant Function
 
 The secant function is the reciprocal of cosine:
 
@@ -98,19 +100,22 @@ $$
 \sec\theta = \frac{1}{x}, \quad x \neq 0
 $$
 
-The terminal side $\overrightarrow{OP}$ cannot lie along the $y$-axis, so $x \neq 0$:
+The terminal side $\overrightarrow{OP}$ should not coincide with $OY$ or $OY'$ (the $Y$-axis), so $x \neq 0$:
 
 $$
-\theta \neq (2n + 1)\frac{\pi}{2}, \quad n \in \mathbb{Z}
+\theta \neq \pm\frac{\pi}{2}, \pm\frac{3\pi}{2}, \pm\frac{5\pi}{2}, \dots \implies \theta \neq (2n + 1)\frac{\pi}{2}, \quad n \in \mathbb{Z}
 $$
 
-- **Domain of Secant Function:** $\mathbb{R} \setminus \left\{ \theta \;\middle|\; \theta = (2n + 1)\frac{\pi}{2},\; n \in \mathbb{Z} \right\}$
+Domain of secant function = $\mathbb{R} \setminus \left\{ x \;\middle|\; x = (2n + 1)\frac{\pi}{2}, n \in \mathbb{Z} \right\}$.
 
-For the range, when $0 < x \le 1$, $\frac{1}{x} \ge 1 \implies \sec\theta \ge 1$. When $-1 \le x < 0$, $\frac{1}{x} \le -1 \implies \sec\theta \le -1$. Therefore, $\sec\theta$ takes on all real values except those strictly between $-1$ and $1$:
+As $0 \le x \le 1$ so, $\frac{1}{x} \ge 1 \implies \sec\theta \ge 1$ and $-1 \le x \le 0$ so, $\frac{1}{x} \le -1 \implies \sec\theta \le -1$.
+As $\sec\theta$ attains all real values except those between $-1$ and $1$:
 
-- **Range of Secant Function:** $\mathbb{R} \setminus (-1, 1) = (-\infty, -1] \cup [1, \infty)$
+Range of secant function = $\mathbb{R} \setminus \{x \mid -1 < x < 1\} = (-\infty, -1] \cup [1, \infty)$.
 
-#### 2. Cosecant Function
+---
+
+## 11.1.3 Domain and Range of Cosecant Function
 
 The cosecant function is the reciprocal of sine:
 
@@ -118,23 +123,19 @@ $$
 \csc\theta = \frac{1}{y}, \quad y \neq 0
 $$
 
-The terminal side $\overrightarrow{OP}$ cannot lie along the $x$-axis, so $y \neq 0$:
+The terminal side $\overrightarrow{OP}$ should not coincide with $OX$ or $OX'$ (the $X$-axis), so $y \neq 0$:
 
 $$
-\theta \neq n\pi, \quad n \in \mathbb{Z}
+\theta \neq 0, \pm\pi, \pm 2\pi, \dots \implies \theta \neq n\pi, \quad n \in \mathbb{Z}
 $$
 
-- **Domain of Cosecant Function:** $\mathbb{R} \setminus \{ \theta \mid \theta = n\pi,\; n \in \mathbb{Z} \}$
+Domain of cosecant function = $\mathbb{R} \setminus \{ x \mid x = n\pi, n \in \mathbb{Z} \}$.
 
-When $0 < y \le 1$, $\frac{1}{y} \ge 1 \implies \csc\theta \ge 1$. When $-1 \le y < 0$, $\frac{1}{y} \le -1 \implies \csc\theta \le -1$. Thus, $\csc\theta$ never assumes values in the open interval $(-1, 1)$:
+As $\csc\theta$ attains all values except those between $-1$ and $1$:
 
-- **Range of Cosecant Function:** $\mathbb{R} \setminus (-1, 1) = (-\infty, -1] \cup [1, \infty)$
+Range of cosecant function = $\mathbb{R} \setminus \{x \mid -1 < x < 1\} = (-\infty, -1] \cup [1, \infty)$.
 
----
-
-## 11.1.4 Summary Table of Trigonometric Domains and Ranges
-
-The domains and ranges of the six circular trigonometric functions are summarized below:
+The following table summarizes the domains and ranges of the trigonometric functions:
 
 | Function | Domain | Range | Discontinuities / Excluded Points |
 | :--- | :--- | :--- | :--- |

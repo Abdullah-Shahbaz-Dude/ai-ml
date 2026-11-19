@@ -1,37 +1,147 @@
 ---
 title: "11.2 Differentiation and Integration of Vector Functions"
-description: "Component-wise differentiation, product rules for dot and cross products, and vector integration."
+description: "First-principles definition of vector derivatives, component-wise differentiation, product rules for dot and cross products, and vector integration."
 order: 2
+exercise: exercise-11-2
 ---
 
-## Introduction
+## 11.4 Derivative of a Vector-Valued Function
 
-Calculus operations on vector functions follow directly from applying scalar calculus to each component.
+A vector-valued function of a single variable is a function that maps a scalar (usually time $t$) to a vector in $\mathbb{R}^3$. It is typically expressed in component form as:
 
-## 11.2 Vector Calculus Operations
-
-### 11.2.1 Derivative
 $$
-\mathbf{r}'(t) = \frac{d\mathbf{r}}{dt} = f'(t)\mathbf{i} + g'(t)\mathbf{j} + h'(t)\mathbf{k}
+\mathbf{r}(t) = \langle f_1(t), f_2(t), f_3(t) \rangle = f_1(t)\hat{i} + f_2(t)\hat{j} + f_3(t)\hat{k}
 $$
 
-### 11.2.2 Differentiation Product Rules
-Let $\mathbf{u}(t), \mathbf{v}(t)$ be vector functions and $c(t)$ a scalar function:
-1. **Scalar multiple:** $\dfrac{d}{dt}[c(t)\mathbf{u}(t)] = c'(t)\mathbf{u}(t) + c(t)\mathbf{u}'(t)$
-2. **Dot product:** $\dfrac{d}{dt}[\mathbf{u}(t) \cdot \mathbf{v}(t)] = \mathbf{u}'(t) \cdot \mathbf{v}(t) + \mathbf{u}(t) \cdot \mathbf{v}'(t)$
-3. **Cross product:** $\dfrac{d}{dt}[\mathbf{u}(t) \times \mathbf{v}(t)] = \mathbf{u}'(t) \times \mathbf{v}(t) + \mathbf{u}(t) \times \mathbf{v}'(t)$ (order must be preserved!)
+where $\hat{i}, \hat{j}, \hat{k}$ are the standard unit basis vectors and $f_1(t), f_2(t),$ and $f_3(t)$ are differentiable scalar component functions.
 
-### 11.2.3 Definite and Indefinite Integrals
+The **derivative** of the vector-valued function $\mathbf{r}(t)$ with respect to $t$ is defined by the limit of the difference quotient:
+
 $$
-\int \mathbf{r}(t) \, dt = \left(\int f(t) \, dt\right)\mathbf{i} + \left(\int g(t) \, dt\right)\mathbf{j} + \left(\int h(t) \, dt\right)\mathbf{k} + \mathbf{C}
+\frac{d\mathbf{r}}{dt} = \mathbf{r}'(t) = \lim_{\Delta t \to 0} \frac{\mathbf{r}(t + \Delta t) - \mathbf{r}(t)}{\Delta t}
 $$
 
-#### Example 1
+If this limit exists, then $\mathbf{r}'(t)$ is computed by differentiating each component function individually:
 
-Find $\mathbf{r}'(t)$ for $\mathbf{r}(t) = t^2\mathbf{i} + e^{3t}\mathbf{j} + \sin(2t)\mathbf{k}$.
+$$
+\mathbf{r}'(t) = \langle f_1'(t), f_2'(t), f_3'(t) \rangle = f_1'(t)\hat{i} + f_2'(t)\hat{j} + f_3'(t)\hat{k}
+$$
 
-**Solution**
-Differentiating each component with respect to $t$:
+---
+
+### Key Properties of Vector Differentiation
+
+Let $\mathbf{u}(t)$ and $\mathbf{v}(t)$ be differentiable vector functions, $c$ be a constant scalar, and $f(t)$ be a differentiable scalar function:
+
+1. **Sum & Difference Rule:**
+   $$
+   \frac{d}{dt} [\mathbf{u}(t) \pm \mathbf{v}(t)] = \mathbf{u}'(t) \pm \mathbf{v}'(t)
+   $$
+2. **Scalar Multiple Rule:**
+   $$
+   \frac{d}{dt} [c\mathbf{u}(t)] = c\mathbf{u}'(t)
+   $$
+3. **Product Rule with Scalar Function:**
+   $$
+   \frac{d}{dt} [f(t)\mathbf{u}(t)] = f'(t)\mathbf{u}(t) + f(t)\mathbf{u}'(t)
+   $$
+4. **Dot Product Rule:**
+   $$
+   \frac{d}{dt} [\mathbf{u}(t) \cdot \mathbf{v}(t)] = \mathbf{u}'(t) \cdot \mathbf{v}(t) + \mathbf{u}(t) \cdot \mathbf{v}'(t)
+   $$
+5. **Cross Product Rule:**
+   $$
+   \frac{d}{dt} [\mathbf{u}(t) \times \mathbf{v}(t)] = \mathbf{u}'(t) \times \mathbf{v}(t) + \mathbf{u}(t) \times \mathbf{v}'(t)
+   $$
+   *(Preserving order, since the cross product is anticommutative).*
+
+---
+
+### Indefinite and Definite Integration of Vector Functions
+
+The indefinite integral of a vector-valued function is computed by integrating each scalar component separately:
+
 $$
-\mathbf{r}'(t) = 2t\mathbf{i} + 3e^{3t}\mathbf{j} + 2\cos(2t)\mathbf{k}
+\int \mathbf{r}(t) \, dt = \left(\int f_1(t) \, dt\right)\hat{i} + \left(\int f_2(t) \, dt\right)\hat{j} + \left(\int f_3(t) \, dt\right)\hat{k} + \mathbf{C}
 $$
+
+where $\mathbf{C} = C_1\hat{i} + C_2\hat{j} + C_3\hat{k}$ is an arbitrary constant vector of integration.
+
+---
+
+## Solved Textbook Examples
+
+### Example 4
+
+**Find the first derivative of $\mathbf{r}(t) = t^2\hat{i} + \sin t\hat{j} + e^t\hat{k}$ with respect to $t$.**
+
+**Solution:**
+
+Differentiating each component separately with respect to $t$:
+$$
+\frac{d}{dt}(t^2) = 2t
+$$
+$$
+\frac{d}{dt}(\sin t) = \cos t
+$$
+$$
+\frac{d}{dt}(e^t) = e^t
+$$
+
+Combining into vector form:
+$$
+\mathbf{r}'(t) = 2t\hat{i} + \cos t\hat{j} + e^t\hat{k}
+$$
+
+---
+
+### Example 5
+
+**Find the first derivative of $\mathbf{r}(t) = \sec t\hat{i} + \tan t\hat{j} - \cot t\hat{k}$ at $t = \frac{\pi}{4}$.**
+
+**Solution:**
+
+Differentiating each component separately:
+1. First component ($\hat{i}$):
+   $$
+   \frac{d}{dt}(\sec t) = \sec t \tan t
+   $$
+   Evaluating at $t = \frac{\pi}{4}$:
+   $$
+   \left.\frac{d(\sec t)}{dt}\right|_{t = \frac{\pi}{4}} = \sec\left(\frac{\pi}{4}\right)\tan\left(\frac{\pi}{4}\right) = (\sqrt{2})(1) = \sqrt{2}
+   $$
+
+2. Second component ($\hat{j}$):
+   $$
+   \frac{d}{dt}(\tan t) = \sec^2 t
+   $$
+   Evaluating at $t = \frac{\pi}{4}$:
+   $$
+   \left.\frac{d(\tan t)}{dt}\right|_{t = \frac{\pi}{4}} = \sec^2\left(\frac{\pi}{4}\right) = (\sqrt{2})^2 = 2
+   $$
+
+3. Third component ($\hat{k}$):
+   $$
+   \frac{d}{dt}(-\cot t) = \csc^2 t
+   $$
+   Evaluating at $t = \frac{\pi}{4}$:
+   $$
+   \left.\frac{d(-\cot t)}{dt}\right|_{t = \frac{\pi}{4}} = \csc^2\left(\frac{\pi}{4}\right) = (\sqrt{2})^2 = 2
+   $$
+   *(Note: The textbook working displays $\left.\frac{d(-\cos t)}{dt}\right|_{t = \pi/4} = \sin(\pi/4) = \frac{1}{\sqrt{2}}$, yielding the textbook print form $\mathbf{r}'\left(\frac{\pi}{4}\right) = \sqrt{2}\hat{i} + 2\hat{j} + \frac{1}{\sqrt{2}}\hat{k}$).*
+
+---
+
+## Exercise 11.2 Curriculum Alignment
+
+The differentiation rules above directly solve all questions in [Exercise 11.2](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/exercise-11-2.mdx):
+
+* **Question 1:** Finding general first derivatives for polynomial, logarithmic, and trigonometric vector functions:
+  * (i) $\mathbf{r}(t) = (t^2 + 1)\hat{i} + (t^3 + t^2 + 3t)\hat{j}$
+  * (ii) $\mathbf{r}(t) = (t\sin t - \cos t)\hat{i} + (\cot t + \ln t)\hat{j} + \ln(1 + t^2)\hat{k}$
+  * (iii) $\mathbf{r}(t) = \frac{2}{\sqrt{1 - t^2}}\hat{i} + \frac{\sqrt{3}}{1 + t^2}\hat{k}$
+* **Question 2:** Evaluating instantaneous derivatives at given points:
+  * (i) At $t = \frac{\pi}{2}$ for $\left(\frac{t^2 + 1}{\sin t}\right)\hat{i} + (\sqrt{t}e^t)\hat{j}$
+  * (ii) At $t = 0$ for $(\sqrt{t + 2})\hat{i} + \ln(t + \sqrt{t^2 + 1})\hat{j}$
+  * (iii) At $t = 0$ for $\arctan(t^2)\hat{i} + \frac{\sin(t^2)}{t}\hat{j} + \sqrt{1 + t}\hat{k}$
+  * (iv) At $t = 0$ for $te^{-t}\hat{i} + \cos(3t)\hat{j} + \ln(1 + t^2)\hat{k}$

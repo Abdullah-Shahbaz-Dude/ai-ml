@@ -1,0 +1,106 @@
+---
+title: "2.2 Derivatives of Trigonometric Functions"
+description: "Derivatives of the sine function, cosine function, other trigonometric functions, and the derivatives of six trigonometric functions."
+order: 2
+exercise: "exercise-2-1"
+---
+
+## 2.2 Derivatives of Trigonometric Functions
+
+### Derivative of the Sine Function
+
+While finding derivatives of trigonometric functions, we assume that the angle is measured in radians. To calculate the derivative of $f(x) = \sin x$.
+
+Here, $f(x+h) = \sin(x+h)$, and
+
+$$
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} \qquad \text{(By the definition of derivative)}
+$$
+
+$$
+= \lim_{h \to 0} \frac{\sin(x+h) - \sin x}{h} \qquad \text{(By substituting the values)}
+$$
+
+$$
+= \lim_{h \to 0} \frac{2 \cos\left(\frac{x+h+x}{2}\right) \sin\left(\frac{x+h-x}{2}\right)}{h} \qquad \because \sin p - \sin q = 2 \cos\frac{p+q}{2} \sin\frac{p-q}{2}
+$$
+
+$$
+= \lim_{h \to 0} \frac{2 \cos\left(\frac{2x+h}{2}\right) \sin\left(\frac{h}{2}\right)}{h}
+$$
+
+$$
+= \lim_{h \to 0} \cos\left(\frac{2x+h}{2}\right) \lim_{h \to 0} \frac{\sin(h/2)}{h/2} \qquad \text{applying limit } h \to 0
+$$
+
+$$
+= \cos x(1) = \cos x \qquad \left(\because \lim_{\theta \to 0} \frac{\sin \theta}{\theta} = 1, \theta \text{ is measured in radians}\right)
+$$
+
+Thus $\frac{d}{dx}(\sin x) = \cos x$.
+
+#### Try yourself!
+Prove by definition
+$$
+\frac{d}{dx}(\cos x) = -\sin x.
+$$
+
+#### The derivative of the sine function is the cosine function
+$$
+\frac{d}{dx}(\sin x) = \cos x
+$$
+
+---
+
+### Derivative of the Other Trigonometric Functions
+
+After finding derivatives of $\sin x$ and $\cos x$ by definition, the derivatives of the remaining trigonometric functions can be found using product rule and quotient rule of differentiation.
+
+#### Example 1
+Find $f'(x)$ if $f(x) = \tan x$ (By using definition)
+
+**Solution:** $f(x) = \tan x = \frac{\sin x}{\cos x}$
+
+Differentiating w.r.t. '$x$', we have
+
+$$
+f'(x) = \frac{(\sin x)' \cos x - \sin x (\cos x)'}{\cos^2 x} \qquad \because \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}
+$$
+
+$$
+= \frac{\cos x \cos x - \sin x (-\sin x)}{\cos^2 x} \qquad \because (\sin x)' = \cos x, (\cos x)' = -\sin x
+$$
+
+$$
+= \frac{\cos^2 x + \sin^2 x}{\cos^2 x}
+$$
+
+$$
+= \frac{1}{\cos^2 x} = \sec^2 x \qquad \because \sin^2 x + \cos^2 x = 1
+$$
+
+Thus, $\frac{d}{dx}(\tan x) = \sec^2 x$.
+
+---
+
+### The Derivatives of Six Trigonometric Functions
+
+(i) $\frac{d}{dx}(\sin x) = \cos x$  
+(ii) $\frac{d}{dx}(\cos x) = -\sin x$  
+(iii) $\frac{d}{dx}(\tan x) = \sec^2 x$  
+(iv) $\frac{d}{dx}(\cot x) = -\csc^2 x$  
+(v) $\frac{d}{dx}(\sec x) = \sec x \tan x$  
+(vi) $\frac{d}{dx}(\csc x) = -\csc x \cot x$
+
+---
+
+#### Example 2
+Find $\frac{dy}{dx}$ if $y = x^2 \csc x$
+
+**Solution:** $y = x^2 \csc x$
+
+Differentiating w.r.t. '$x$'
+
+$$
+\frac{dy}{dx} = (x^2)' \csc x + x^2 (\csc x)' = 2x \csc x + x^2 (-\csc x \cot x) = x \csc x(2 - x \cot x)
+$$

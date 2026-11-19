@@ -1,12 +1,14 @@
 ---
-title: "9.1 Polynomials and Division"
+title: "9.1 Polynomial Function"
 description: "Polynomial functions, long division algorithm, remainder theorem, factor theorem, and synthetic division."
 order: 1
 ---
 
-## 9.1.1 Polynomial Functions and Long Division
+## Introduction
 
-Polynomials play a fundamental role in algebra and have wide-ranging applications in various fields, including engineering, data science, and digital communication. This unit explores polynomial division to determine the quotient and remainder. The remainder theorem is introduced as a powerful tool for evaluating polynomials efficiently, while the factor theorem is applied to factorize cubic polynomials. These concepts extend beyond theoretical mathematics, finding practical applications in polynomial regression, signal processing, and coding theory. By mastering these techniques, students will develop a deeper understanding of polynomials and their significance in solving real-world problems.
+Polynomials play a fundamental role in algebra and have wide-ranging applications in various fields, including engineering, data science and digital communication. This unit explores polynomial division to determine the quotient and remainder. The remainder theorem is introduced as a powerful tool for evaluating polynomials efficiently, while the factor theorem is applied to factorize cubic polynomials. These concepts extend beyond theoretical mathematics, finding practical applications in polynomial regression, signal processing and coding theory. By mastering these techniques, students will develop a deeper understanding of polynomials and their significance in solving real-world problems.
+
+## 9.1 Polynomial Function
 
 A polynomial in $x$ is an expression of the form:
 
@@ -14,7 +16,7 @@ $$
 a_n x^n + a_{n-1}x^{n-1} + a_{n-2}x^{n-2} + \dots + a_2 x^2 + a_1 x + a_0 \quad \text{--- (i)}
 $$
 
-where $n$ is a non-negative integer and the coefficients $a_n, a_{n-1}, a_{n-2}, \dots, a_1, a_0$ are real numbers. It can be considered as a polynomial function of $x$. The highest power of $x$ in a polynomial is called the **degree** of the polynomial. In expression (i), if $a_n \neq 0$, then it is a polynomial of degree $n$.
+where $n$ is a non-negative integer and the coefficients $a_n, a_{n-1}, a_{n-2}, \dots, a_1$ and $a_0$ are real numbers. It can be considered as a polynomial function of $x$, the highest power of $x$ in a polynomial is called the **degree** of the polynomial. In the expression (i) if $a_n \neq 0$ then it is a polynomial of degree $n$.
 
 For example:
 - $x^2 - 2x + 3$ is a polynomial of degree $2$ (quadratic polynomial).
@@ -80,7 +82,7 @@ $$
 
 So, the quotient is $q(x) = x^2 - 2x + 2$ and the remainder is $R(x) = -3x$.
 
-## 9.1.2 The Remainder Theorem
+## 9.1.1 Remainder Theorem
 
 #### Statement
 If a polynomial $f(x)$ of degree $n \ge 1$ is divided by $x - a$ till no $x$-term exists in the remainder, then $f(a)$ is the remainder.
@@ -159,7 +161,7 @@ $$
 
 Thus, the required value of $k$ is $-4$.
 
-## 9.1.3 The Factor Theorem
+## 9.1.2 Factor Theorem
 
 #### Statement
 The polynomial $x - a$ is a factor of the polynomial $f(x)$ if and only if $f(a) = 0$.
@@ -266,7 +268,7 @@ Let $f(x) = x^3 + px^2 + qx + 2$.
 
 Thus, the required values are $p = -2$ and $q = -1$.
 
-## 9.1.4 Synthetic Division
+## 9.1.3 Synthetic Division
 
 There is a convenient shortcut method for the long division of a polynomial $f(x)$ by a linear polynomial of the form $x - a$. This process of division is called **Synthetic Division**.
 

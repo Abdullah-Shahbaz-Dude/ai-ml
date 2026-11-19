@@ -1,43 +1,251 @@
 ---
-title: "3.7 Area Under and Between Curves"
-description: "Computing geometric area between curves and axes or between two intersecting functions."
+title: "3.8 Real-Life Applications of Definite Integrals"
+description: "Moment of inertia, rectilinear motion (displacement vs distance), average value of a function, and pharmacokinetic drug concentration AUC."
 order: 7
 ---
 
-## Introduction
+## 3.8 Applications of Integration
 
-The definite integral enables the exact determination of geometric areas enclosed by curves, eliminating the approximations of elementary geometry.
+Definite integration extends far beyond calculating static geometric areas. It is an indispensable tool in mechanics, biology, physics, and medicine to accumulate continuously varying rates of change.
 
-## 3.7 Area Formulas
+---
 
-### 3.7.1 Area Between a Curve and the $x$-Axis
-If $y = f(x) \geq 0$ on $[a, b]$, the area bounded by the curve, the $x$-axis, and the vertical lines $x = a$ and $x = b$ is:
+### 3.8.1 Moment of Inertia of Laminas
 
-$$
-A = \int_a^b f(x) \, dx
-$$
+The **moment of inertia** measures an object's resistance to rotational acceleration about a given axis.
 
-If the curve falls below the $x$-axis ($f(x) < 0$), the geometric area is:
+For a uniform rectangular lamina of mass $M$ with dimensions $2a$ and $2b$, its moment of inertia about the line $OX$ (a line through its center and parallel to the side of length $2a$) is obtained by summing infinitesimal strips:
 
 $$
-A = \int_a^b |f(x)| \, dx
+I = \int_{-a}^a \frac{M}{2a} \cdot \frac{b^2}{3} \, dx = \frac{Mb^2}{6a} \int_{-a}^a 1 \, dx = \frac{Mb^2}{6a}[x]_{-a}^a = \frac{Mb^2}{6a}(2a) = \frac{1}{3}Mb^2
 $$
 
-### 3.7.2 Area Between Two Curves
-If $f(x) \geq g(x)$ on $[a, b]$, the enclosed area between $y = f(x)$ and $y = g(x)$ is:
+Hence, the moment of inertia of the rectangular lamina about a line through the centre and parallel to the side with length $2a$ is **$\frac{1}{3}Mb^2$**.
 
-$$
-A = \int_a^b [f(x) - g(x)] \, dx
-$$
+---
 
-#### Example 1
+### 3.8.2 Distance, Velocity, and Acceleration
 
-Find the area bounded by the parabola $y = 4 - x^2$ and the $x$-axis.
+Suppose a particle moves along a straight coordinate line with position function $s(t)$, velocity function $v(t)$, and acceleration function $a(t)$.
 
-**Solution**
-1. Find intercepts by setting $y = 0$: $4 - x^2 = 0 \implies x = \pm 2$.
-2. The parabola is above the $x$-axis on $[-2, 2]$.
-3. By symmetry:
+1. Since $s'(t) = v(t)$, the Fundamental Theorem of Calculus gives the **displacement**:
    $$
-   A = \int_{-2}^2 (4 - x^2) \, dx = 2 \int_0^2 (4 - x^2) \, dx = 2 \left[4x - \frac{x^3}{3}\right]_0^2 = 2\left(8 - \frac{8}{3}\right) = \frac{32}{3} \text{ square units}
+   \text{Displacement} = \int_{t_1}^{t_2} v(t) \, dt = [s(t)]_{t_1}^{t_2} = s(t_2) - s(t_1) \quad \dots (1)
    $$
+
+2. Since $v'(t) = a(t)$, the Fundamental Theorem gives the **velocity change**:
+   $$
+   \int_{t_1}^{t_2} a(t) \, dt = v(t_2) - v(t_1) \quad \dots (2)
+   $$
+
+3. **Displacement vs. Total Distance:**
+   - When $v(t) \ge 0$, the particle moves forward (to the right).
+   - When $v(t) \le 0$, the particle moves backward (to the left).
+   
+   To compute the **total distance traveled**, we must integrate the particle's speed $|v(t)|$:
+   $$
+   \text{Total Distance} = \int_{t_1}^{t_2} |v(t)| \, dt
+   $$
+
+In terms of the areas bounded by the velocity curve and the time axis:
+$$
+\text{Displacement} = \int_{t_1}^{t_2} v(t) \, dt = A_1 - A_2 + A_3
+$$
+$$
+\text{Total Distance} = \int_{t_1}^{t_2} |v(t)| \, dt = A_1 + A_2 + A_3
+$$
+
+---
+
+#### Example 68
+
+A particle moves along a straight line with acceleration $a(t) = 6t - 18\text{ m/s}^2$ and initial velocity $v(0) = 15\text{ m/s}$.
+1. Find the velocity function $v(t)$.
+2. Find the displacement of the particle during $0 \le t \le 3$.
+3. Find the total distance traveled during $0 \le t \le 3$.
+
+**Solution:**
+
+**(a) Find $v(t)$:**  
+Velocity is the indefinite integral of acceleration:
+$$
+v(t) = \int a(t) \, dt = \int (6t - 18) \, dt = 3t^2 - 18t + c
+$$
+Using the initial condition $v(0) = 15$:
+$$
+15 = 3(0)^2 - 18(0) + c \implies c = 15
+$$
+Hence:
+$$
+v(t) = 3t^2 - 18t + 15
+$$
+
+**(b) Displacement on $0 \le t \le 3$:**
+$$
+\begin{aligned}
+S &= \int_0^3 (3t^2 - 18t + 15) \, dt \\
+&= [t^3 - 9t^2 + 15t]_0^3 \\
+&= [27 - 9(9) + 15(3)] - 0 \\
+&= 27 - 81 + 45 = -9\text{ m}
+\end{aligned}
+$$
+*This means the particle's net position is $9\text{ m}$ to the left of its starting location.*
+
+**(c) Total distance traveled on $0 \le t \le 3$:**  
+Factor the velocity expression to locate directional turning points:
+$$
+v(t) = 3(t^2 - 6t + 5) = 3(t - 1)(t - 5)
+$$
+- On $[0, 1]$: $v(t) \ge 0$ (moving to the right).
+- On $[1, 3]$: $v(t) \le 0$ (moving to the left).
+
+Split the integral at $t = 1$:
+$$
+\begin{aligned}
+\text{Distance} &= \int_0^3 |v(t)| \, dt = \int_0^1 v(t) \, dt + \int_1^3 (-v(t)) \, dt \\
+&= [t^3 - 9t^2 + 15t]_0^1 - [t^3 - 9t^2 + 15t]_1^3 \\
+&= [(1 - 9 + 15) - 0] - [(27 - 81 + 45) - (1 - 9 + 15)] \\
+&= 7 - [(-9) - 7] = 7 - (-16) = 7 + 16 = 23\text{ m}
+\end{aligned}
+$$
+
+---
+
+#### Example 69: Growth Rate of Population
+
+A town's population growth rate (in people per year) is given by:
+$$
+P'(t) = 5000 + 200t
+$$
+where $t$ is the number of years after 2020. In 2020 ($t = 0$), the population was $100,000$.
+1. Find the population function $P(t)$.
+2. What will the population be in 2030?
+3. Find the total population increase from 2022 to 2028.
+
+**Solution:**
+
+**(a) Population function $P(t)$:**
+$$
+P(t) = \int (5000 + 200t) \, dt = 5000t + 100t^2 + C
+$$
+Using $P(0) = 100,000$:
+$$
+100,000 = 0 + 0 + C \implies C = 100,000
+$$
+$$
+P(t) = 100,000 + 5000t + 100t^2
+$$
+
+**(b) Population in 2030 ($t = 10$):**
+$$
+\begin{aligned}
+P(10) &= 100,000 + 5000(10) + 100(10)^2 \\
+&= 100,000 + 50,000 + 10,000 = 160,000\text{ people}
+\end{aligned}
+$$
+
+**(c) Population increase from 2022 ($t_1 = 2$) to 2028 ($t_2 = 8$):**
+$$
+\text{Increase} = P(8) - P(2) = \int_2^8 P'(t) \, dt
+$$
+$$
+P(8) = 100,000 + 5000(8) + 100(64) = 100,000 + 40,000 + 6,400 = 146,400
+$$
+$$
+P(2) = 100,000 + 5000(2) + 100(4) = 100,000 + 10,000 + 400 = 110,400
+$$
+$$
+\text{Increase} = 146,400 - 110,400 = 36,000\text{ people}
+$$
+
+---
+
+### 3.8.3 Average Value of a Function
+
+> **Definition:** If $f$ is continuous on $[a, b]$, its **average value** (or mean value) on $[a, b]$ is:
+> $$
+> f_{\text{av}} = \frac{1}{b - a} \int_a^b f(x) \, dx
+> $$
+
+---
+
+#### Example 70
+
+Find the average value of the function $f(x) = x^2 + 2$ over the interval $[-1, 2]$.
+
+**Solution:**
+
+Here $a = -1$ and $b = 2$:
+
+$$
+\begin{aligned}
+f_{\text{av}} &= \frac{1}{2 - (-1)} \int_{-1}^2 (x^2 + 2) \, dx \\
+&= \frac{1}{3} \left[\frac{x^3}{3} + 2x\right]_{-1}^2 \\
+&= \frac{1}{3} \left[\left(\frac{8}{3} + 4\right) - \left(-\frac{1}{3} - 2\right)\right] \\
+&= \frac{1}{3} \left[\frac{8}{3} + \frac{1}{3} + 4 + 2\right] \\
+&= \frac{1}{3}(3 + 6) = 3
+\end{aligned}
+$$
+
+Thus, the average value of $f(x) = x^2 + 2$ over $[-1, 2]$ is **$3$**.
+
+---
+
+#### Example 71
+
+A temperature sensor moves slowly along a $10$-meter track, continuously measuring temperature. The temperature at position $x$ is given by $T(x) = 20 + x$ ($^\circ\text{C}$). Find the average temperature measured by the sensor from $x = 0$ to $x = 10$ meters.
+
+**Solution:**
+
+$$
+\begin{aligned}
+T_{\text{av}} &= \frac{1}{10 - 0} \int_0^{10} (20 + x) \, dx \\
+&= \frac{1}{10} \left[20x + \frac{x^2}{2}\right]_0^{10} \\
+&= \frac{1}{10} \left[20(10) + \frac{100}{2} - 0\right] \\
+&= \frac{1}{10}(200 + 50) = 25^\circ\text{C}
+\end{aligned}
+$$
+
+---
+
+### 3.8.4 Drug Dosage Required by Integrating Concentration
+
+In pharmacokinetics, administering a medication creates a blood plasma drug concentration $C(t)$ that varies over time:
+- **Drug Concentration $C(t)$:** The concentration of active drug in the bloodstream at time $t$.
+- **Minimum Inhibitory Concentration (MIC):** The minimum concentration threshold required to suppress bacterial proliferation.
+- **Area Under the Curve (AUC):** The definite integral of drug concentration over time, representing **total drug exposure**:
+  $$
+  \text{AUC} = \int_{t_1}^{t_2} C(t) \, dt
+  $$
+
+---
+
+#### Example 72: Basic AUC Calculation
+
+A patient is given an intravenous dose of an antibiotic. The blood concentration over time is modeled by:
+$$
+C(t) = 8e^{-0.15t}\text{ mg/L}, \quad \text{where } t \text{ is in hours}
+$$
+1. Find the total drug exposure (AUC) from $t = 0$ to $t = 6$ hours.
+2. Find the AUC from $t = 0$ to infinity ($\infty$).
+3. If the minimum required total exposure over the first $6$ hours is $40\text{ mg}\cdot\text{hr/L}$, is the exposure from this dose sufficient?
+
+**Solution:**
+
+**(a) AUC from $t = 0$ to $t = 6$:**
+$$
+\begin{aligned}
+\text{AUC}_{0 \to 6} &= \int_0^6 8e^{-0.15t} \, dt \\
+&= 8 \left[\frac{e^{-0.15t}}{-0.15}\right]_0^6 = \frac{8}{-0.15}(e^{-0.9} - e^0) \\
+&= \frac{8}{0.15}(1 - e^{-0.9}) \approx 53.333 \times (1 - 0.4066) \approx 31.65\text{ mg}\cdot\text{hr/L}
+\end{aligned}
+$$
+
+**(b) AUC from $t = 0$ to $\infty$:**
+$$
+\text{AUC}_{0 \to \infty} = \int_0^\infty 8e^{-0.15t} \, dt = \frac{8}{0.15}(1 - 0) \approx 53.33\text{ mg}\cdot\text{hr/L}
+$$
+
+**(c) Sufficiency evaluation:**  
+The actual AUC over the first $6$ hours ($31.65\text{ mg}\cdot\text{hr/L}$) is strictly less than the required minimum of $40\text{ mg}\cdot\text{hr/L}$.  
+**Conclusion:** No, this single dose is insufficient for a $6$-hour treatment.

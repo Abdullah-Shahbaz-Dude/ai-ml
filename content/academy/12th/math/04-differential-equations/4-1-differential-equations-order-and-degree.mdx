@@ -1,38 +1,141 @@
 ---
-title: "4.1 Introduction to Differential Equations"
-description: "Classifying differential equations by order and degree, general vs particular solutions, and formation of equations."
+title: "4.1 Definition, Order, Degree & Modeling First-Order Differential Equations"
+description: "Classification of differential equations by order and degree, and constructing mathematical models for population growth, Newton cooling, inflation, and RC/RL circuits."
 order: 1
 ---
 
-## Introduction
+## INTRODUCTION
 
-A differential equation is an equation relating an unknown function and one or more of its derivatives. Differential equations are the primary language used to formulate physical laws in mechanics, electricity, chemistry, and biology.
+The idea of differential equations was first proposed by Isaac Newton and Gottfried Leibniz during the development of calculus. The term "differential equation" was introduced by Leibniz in 1676. In the $18^{\text{th}}$ century, mathematicians like Euler and Lagrange made significant contributions to the theory of these equations. Over the centuries, research conducted by hundreds of mathematicians, physicists, economists, chemists and other scientists around the world has broadened the range of applications and methods to solve differential equations.
 
-## 4.1 Order and Degree
+For example, if a particle covers a distance $s$ in time $t$, then its velocity $v$ and acceleration $a$ can be represented by the differential equations as follows:
 
-- **Order:** The order of the highest derivative present in the differential equation.
-- **Degree:** The power (exponent) of the highest derivative occurring in the equation, after the equation has been rationalized and freed of radicals and fractional exponents involving derivatives.
-
-### Examples of Order and Degree
-1. $\dfrac{dy}{dx} + 5y = e^x$: Order $1$, Degree $1$.
-2. $\left(\dfrac{d^2y}{dx^2}\right)^3 + \left(\dfrac{dy}{dx}\right)^4 + y = 0$: Order $2$, Degree $3$.
-3. $\sqrt{1 + \left(\dfrac{dy}{dx}\right)^2} = \dfrac{d^2y}{dx^2}$: Squaring both sides yields degree $2$ for order $2$.
-
-## 4.2 Solutions of Differential Equations
-- **General Solution:** A solution containing as many arbitrary constants as the order of the differential equation.
-- **Particular Solution:** A solution obtained from the general solution by assigning specific values to the arbitrary constants using initial or boundary conditions.
-
-#### Example 1
-
-Verify that $y = A\cos(2x) + B\sin(2x)$ is a general solution of $\dfrac{d^2y}{dx^2} + 4y = 0$.
-
-**Solution**
 $$
-y' = -2A\sin(2x) + 2B\cos(2x)
+v = \frac{ds}{dt} \qquad \text{and} \qquad a = \frac{dv}{dt}
 $$
+
+To begin our study with this important topic, we will first define differential equation and classify their various types.
+
+---
+
+## 4.1 Differential equations: Definition, Order and Degree
+
+An equation that involves at least one derivative of a dependent variable with respect to an independent variable is called a **differential equation**, and this is particularly called an **ordinary differential equation (ODE)**.
+
+### Examples of Differential Equations
+
+1. $\dfrac{dy}{dx} + y \cos y = \sin x$
+2. $\dfrac{d^2y}{dx^2} + xy\left(\dfrac{dy}{dx}\right)^2 = 0$
+3. $\sqrt{\dfrac{dy}{dx}} = \dfrac{d^2y}{dx^2}$
+4. $\dfrac{d^2y}{dx^2} + 1 = \cos\left(\dfrac{d^3y}{dx^3}\right)$
+5. $\sqrt{xy}\dfrac{dy}{dx} + \left(\dfrac{dy}{dx}\right)^2 = \sin y$
+6. $\dfrac{d^2y}{dx^2} + \dfrac{dy}{dx} = 0$
+
+### Order of a Differential Equation
+
+The **order** of a differential equation is the order of the highest derivative that appears in the differential equation:
+- Equations (1) and (5) have **order 1** (first-order differential equations).
+- Equations (2), (3), and (6) have **order 2** (second-order differential equations).
+- Equation (4) has **order 3** (third-order differential equation).
+
+### Degree of a Differential Equation
+
+The **degree** of a differential equation is the greatest exponent of the highest-order derivative appearing in the equation when it can be expressed as a polynomial in its derivatives:
+- In equation (2), the highest derivative is $\frac{d^2y}{dx^2}$ with exponent $1$, so its degree is **1**.
+- In equation (5), the equation is a polynomial in $\frac{dy}{dx}$ with highest exponent $2$, so its degree is **2**.
+- In equation (4), the derivative $\frac{d^3y}{dx^3}$ is enclosed inside a cosine function, so the equation is not a polynomial in its derivatives; its degree is **undefined**.
+
+---
+
+## 4.1.1 Construction of First-Order Differential Equations from Practical Situations
+
+First-order differential equations model problems where the rate of change of a quantity depends on the quantity itself or on time:
+
+---
+
+#### Example 1: Population Growth / Decay
+
+The rate of change of population is proportional to the population itself.
+
+**Mathematical Model:**  
+Let $P$ represent the population at time $t$. Since the rate of change of population is proportional to the population at that time:
+
 $$
-y'' = -4A\cos(2x) - 4B\sin(2x) = -4[A\cos(2x) + B\sin(2x)] = -4y
+\frac{dP}{dt} \propto P \implies \frac{dP}{dt} = kP
 $$
+
+where $k$ is the constant of proportionality.
+
+**Observations:**
+1. If $k > 0$, the population increases (**growth**).
+2. If $k < 0$, the population decreases (**decay**).
+3. If $k = 0$, the population remains constant.
+
+---
+
+#### Example 2: Temperature Problem (Newton's Law of Cooling / Heating)
+
+Let $T$ represent the temperature of a body at time $t$, and let $T_s$ be the constant temperature of the surrounding medium. According to Newton's law of cooling (or heating), the rate of change of the body's temperature with respect to time is proportional to the difference between the body's temperature and the surrounding temperature.
+
+**Mathematical Model:**
+
 $$
-y'' + 4y = -4y + 4y = 0 \quad \text{(Verified)}
+\frac{dT}{dt} \propto (T_s - T) \implies \frac{dT}{dt} = k(T_s - T) \quad (k > 0)
+$$
+
+**Observations:**
+1. If $T < T_s$, the body is warming up and $\frac{dT}{dt} > 0$.
+2. If $T > T_s$, the body is cooling down and $\frac{dT}{dt} < 0$.
+
+---
+
+#### Example 3: Inflation / Deflation Problem in Economics
+
+**Inflation** means the price of goods is increasing over time, while **deflation** means the price of goods is decreasing over time.
+
+**Mathematical Model:**  
+Let $P$ represent the price of a good at time $t$. Assuming the rate of change of price is proportional to the current price:
+
+$$
+\frac{dP}{dt} \propto P \implies \frac{dP}{dt} = kP
+$$
+
+where $k > 0$ represents the rate of inflation and $k < 0$ represents the rate of deflation.
+
+---
+
+#### Example 4: Flow of Electricity in Series Circuits
+
+#### (i) Charging a Capacitor Through a Resistor (RC Circuit Model)
+
+An RC circuit consists of a resistor of resistance $R$ ohms and a capacitor of capacitance $C$ farads connected in series with a DC voltage source of constant emf $V_s$ volts.
+
+At time $t = 0$, the switch is closed. Let $q$ be the charge on the capacitor at time $t$ and $I$ the current flowing through the circuit.
+- Voltage across the capacitor: $V_C = \frac{q}{C}$
+- Voltage across the resistor (Ohm's Law): $V_R = IR$
+
+By Kirchhoff's voltage law:
+
+$$
+V_s = V_R + V_C = IR + \frac{q}{C}
+$$
+
+Since $I = \frac{dq}{dt}$:
+
+$$
+R\frac{dq}{dt} + \frac{q}{C} = V_s \iff RC\frac{dq}{dt} = CV_s - q
+$$
+
+#### (ii) Charging an Inductor Through a Resistor (RL Circuit Model)
+
+An RL circuit consists of a resistor of resistance $R$ ohms and an inductor of inductance $L$ henries connected in series with a DC voltage source of constant emf $V_s$ volts.
+
+At time $t = 0$, the switch is closed. Let $I$ be the current flowing through the circuit at time $t$.
+- Voltage across the inductor: $V_L = L\frac{dI}{dt}$
+- Voltage across the resistor: $V_R = RI$
+
+By Kirchhoff's voltage law:
+
+$$
+V_s = V_L + V_R = L\frac{dI}{dt} + RI \implies L\frac{dI}{dt} = V_s - RI
 $$

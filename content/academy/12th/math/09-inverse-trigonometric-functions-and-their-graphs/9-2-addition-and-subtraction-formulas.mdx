@@ -1,42 +1,196 @@
 ---
 title: "9.2 Addition and Subtraction Formulas for Inverse Trig"
-description: "Algebraic addition identities for inverse sine, cosine, and tangent functions."
+description: "Algebraic addition identities for inverse sine, cosine, and tangent functions, double-angle substitutions, and algebraic equation solving."
 order: 2
+exercise: exercise-9-2
 ---
-
-## Introduction
-
-Identities connecting inverse trigonometric functions allow simplification of expressions and analytical solutions of equations.
 
 ## 9.2 Key Addition and Subtraction Identities
 
+Identities connecting inverse trigonometric functions allow algebraic simplification of complicated expressions and the analytical solution of trigonometric equations.
+
+---
+
 ### 9.2.1 Inverse Tangent Formulas
-For $x y < 1$:
 
-$$
-\arctan x + \arctan y = \arctan\left(\frac{x + y}{1 - xy}\right)
-$$
+1. **Sum of Two Inverse Tangents ($xy < 1$):**
+   $$
+   \tan^{-1} x + \tan^{-1} y = \tan^{-1}\left(\frac{x + y}{1 - xy}\right)
+   $$
 
-For $x y > -1$:
+2. **Difference of Two Inverse Tangents ($xy > -1$):**
+   $$
+   \tan^{-1} x - \tan^{-1} y = \tan^{-1}\left(\frac{x - y}{1 + xy}\right)
+   $$
 
-$$
-\arctan x - \arctan y = \arctan\left(\frac{x - y}{1 + xy}\right)
-$$
+3. **Three-Term Inverse Tangent Sum:**
+   $$
+   \tan^{-1} x + \tan^{-1} y + \tan^{-1} z = \tan^{-1}\left(\frac{x + y + z - xyz}{1 - (xy + yz + zx)}\right)
+   $$
+
+---
 
 ### 9.2.2 Inverse Sine and Cosine Formulas
+
+1. **Inverse Sine Addition & Subtraction:**
+   $$
+   \sin^{-1} x \pm \sin^{-1} y = \sin^{-1}\left(x\sqrt{1 - y^2} \pm y\sqrt{1 - x^2}\right)
+   $$
+
+2. **Inverse Cosine Addition & Subtraction:**
+   $$
+   \cos^{-1} x \pm \cos^{-1} y = \cos^{-1}\left(xy \mp \sqrt{1 - x^2}\sqrt{1 - y^2}\right)
+   $$
+
+---
+
+### 9.2.3 Double-Angle Transformations via $2\tan^{-1} x$
+
+Let $x = \tan\theta \implies \theta = \tan^{-1} x$:
+
+1. **Sine Representation ($-1 \le x \le 1$):**
+   $$
+   2\tan^{-1} x = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)
+   $$
+   *Proof:* $\sin 2\theta = \frac{2\tan\theta}{1 + \tan^2\theta} = \frac{2x}{1 + x^2} \implies 2\theta = \sin^{-1}\left(\frac{2x}{1 + x^2}\right) \implies 2\tan^{-1} x = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)$.
+
+2. **Cosine Representation ($x \ge 0$):**
+   $$
+   2\tan^{-1} x = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)
+   $$
+   *Proof:* $\cos 2\theta = \frac{1 - \tan^2\theta}{1 + \tan^2\theta} = \frac{1 - x^2}{1 + x^2} \implies 2\theta = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right) \implies 2\tan^{-1} x = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$.
+
+3. **Tangent Representation ($-1 < x < 1$):**
+   $$
+   2\tan^{-1} x = \tan^{-1}\left(\frac{2x}{1 - x^2}\right)
+   $$
+
+---
+
+## Solved Proofs and Equations (Textbook Selected Problems)
+
+### Problem 18: Sum of Three Angles Equaling $\pi$
+
+**If $\tan^{-1}x + \tan^{-1}y + \tan^{-1}z = \pi$, show that $x + y + z = xyz$.**
+
+**Proof:**
+
+Let $\tan^{-1}x = A$, $\tan^{-1}y = B$, and $\tan^{-1}z = C$, such that:
 $$
-\arcsin x \pm \arcsin y = \arcsin\left(x\sqrt{1 - y^2} \pm y\sqrt{1 - x^2}\right)
-$$
-$$
-\arccos x \pm \arccos y = \arccos\left(xy \mp \sqrt{1 - x^2}\sqrt{1 - y^2}\right)
+x = \tan A, \quad y = \tan B, \quad z = \tan C
 $$
 
-#### Example 1
-
-Prove that $\arctan\left(\frac{1}{2}\right) + \arctan\left(\frac{1}{3}\right) = \frac{\pi}{4}$.
-
-**Solution**
-Since $xy = (1/2)(1/3) = 1/6 < 1$:
+Given:
 $$
-\arctan\left(\frac{1/2 + 1/3}{1 - (1/2)(1/3)}\right) = \arctan\left(\frac{5/6}{1 - 1/6}\right) = \arctan\left(\frac{5/6}{5/6}\right) = \arctan(1) = \frac{\pi}{4}
+A + B + C = \pi \implies A + B = \pi - C
 $$
+
+Taking the tangent of both sides:
+$$
+\tan(A + B) = \tan(\pi - C) = -\tan C
+$$
+
+Applying the tangent addition formula:
+$$
+\frac{\tan A + \tan B}{1 - \tan A \tan B} = -\tan C
+$$
+
+Substituting $x, y, z$:
+$$
+\frac{x + y}{1 - xy} = -z
+$$
+
+Multiplying through by $(1 - xy)$:
+$$
+x + y = -z(1 - xy) = -z + xyz
+$$
+
+Rearranging:
+$$
+x + y + z = xyz
+$$
+
+---
+
+### Problem 19: Solving an Inverse Tangent Equation
+
+**Find the value of $x$ if:**
+$$
+\tan^{-1}\left(\frac{2x - 1}{3x - 1}\right) + \tan^{-1}\left(\frac{2x + 1}{3x + 1}\right) = \frac{\pi}{4}
+$$
+
+**Solution:**
+
+Let $\alpha = \frac{2x - 1}{3x - 1}$ and $\beta = \frac{2x + 1}{3x + 1}$.
+Using $\tan^{-1}\alpha + \tan^{-1}\beta = \tan^{-1}\left(\frac{\alpha + \beta}{1 - \alpha\beta}\right) = \frac{\pi}{4}$:
+$$
+\frac{\alpha + \beta}{1 - \alpha\beta} = \tan\left(\frac{\pi}{4}\right) = 1
+$$
+$$
+\alpha + \beta = 1 - \alpha\beta
+$$
+
+Substitute $\alpha$ and $\beta$:
+$$
+\frac{2x - 1}{3x - 1} + \frac{2x + 1}{3x + 1} = 1 - \left(\frac{2x - 1}{3x - 1}\right)\left(\frac{2x + 1}{3x + 1}\right)
+$$
+
+Combine with a common denominator $(3x - 1)(3x + 1) = 9x^2 - 1$:
+$$
+\frac{(2x - 1)(3x + 1) + (2x + 1)(3x - 1)}{9x^2 - 1} = \frac{(9x^2 - 1) - (4x^2 - 1)}{9x^2 - 1}
+$$
+
+Expanding numerators:
+$$
+(6x^2 - x - 1) + (6x^2 + x - 1) = 9x^2 - 1 - 4x^2 + 1
+$$
+$$
+12x^2 - 2 = 5x^2
+$$
+$$
+7x^2 = 2 \implies x^2 = \frac{2}{7} \implies x = \pm\sqrt{\frac{2}{7}}
+$$
+
+---
+
+### Problem 20: Double-Angle Parameter Substitution
+
+**If $\sin^{-1}\left(\frac{2p}{1 + p^2}\right) + \cos^{-1}\left(\frac{1 - q^2}{1 + q^2}\right) = \tan^{-1}\left(\frac{2y}{1 - y^2}\right)$, show that $y = \frac{p + q}{1 - pq}$.**
+
+**Proof:**
+
+Using the double-angle substitution identities:
+1. $\sin^{-1}\left(\frac{2p}{1 + p^2}\right) = 2\tan^{-1} p$
+2. $\cos^{-1}\left(\frac{1 - q^2}{1 + q^2}\right) = 2\tan^{-1} q$
+3. $\tan^{-1}\left(\frac{2y}{1 - y^2}\right) = 2\tan^{-1} y$
+
+Substituting these into the given equation:
+$$
+2\tan^{-1} p + 2\tan^{-1} q = 2\tan^{-1} y
+$$
+
+Dividing by 2:
+$$
+\tan^{-1} p + \tan^{-1} q = \tan^{-1} y
+$$
+
+Applying the inverse tangent addition identity to the left side:
+$$
+\tan^{-1}\left(\frac{p + q}{1 - pq}\right) = \tan^{-1} y
+$$
+
+Taking the tangent of both sides:
+$$
+y = \frac{p + q}{1 - pq}
+$$
+
+---
+
+## Exercise 9.2 Curriculum Alignment
+
+The proofs and algebraic identities above provide the analytical foundation for all 20 problems in [Exercise 9.2](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/exercise-9-2.mdx):
+
+* **Questions 1–8:** Numerical addition proofs involving inverse sines, cosines, and tangents (e.g. $\sin^{-1}\frac{7}{25} + \sin^{-1}\frac{15}{17} = \cos^{-1}\frac{87}{425}$).
+* **Questions 9–11:** Multi-term sums and reciprocal square identities $\sec^2(\tan^{-1}\frac{1}{4}) + \csc^2(\cot^{-1}\frac{2}{5}) = \frac{889}{400}$.
+* **Questions 12–17:** Transformation identities $2\tan^{-1}x = \sin^{-1}(\frac{2x}{1+x^2})$, $\tan(\sin^{-1}x) = \frac{x}{\sqrt{1-x^2}}$, and half-angle forms.
+* **Questions 18–20:** Triple-angle identity $x + y + z = xyz$, algebraic root extraction, and double-angle rational substitutions.

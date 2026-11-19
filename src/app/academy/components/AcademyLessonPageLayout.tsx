@@ -556,7 +556,22 @@ export default function AcademyLessonPageLayout({
   const effectiveSideNavItems: SideNavItem[] = useMemo(() => {
     if (sideNavItems && sideNavItems.length > 0) return sideNavItems;
 
-    const allSlugs = new Set(topicsInCategory.map((t) => t.slug));
+    const isExerciseSlug = (slug: string) =>
+      slug.startsWith("exercise-") ||
+      slug.startsWith("exercise") ||
+      slug.startsWith("review-exercise") ||
+      slug.startsWith("questions-");
+
+    const hasTheoryTopics = topicsInCategory.some(
+      (t) =>
+        !isExerciseSlug(t.slug) &&
+        t.slug !== "explanation" &&
+        !t.slug.endsWith("-explanation") &&
+        !t.slug.startsWith("explanation-") &&
+        t.slug !== "textbook" &&
+        !t.slug.endsWith("-textbook") &&
+        (t.frontmatter as any)?.hidden !== true
+    );
 
     const sorted = [...topicsInCategory].sort((a, b) => {
       const aOrder = a.frontmatter.order;
@@ -582,12 +597,12 @@ export default function AcademyLessonPageLayout({
         return false;
       }
 
-      const match = t.slug.match(/^exercise-(\d+)-(\d+)$/);
-      if (match) {
-        const prefix = `${match[1]}-${match[2]}-`;
-        const hasTheoryCounterpart = Array.from(allSlugs).some((s) => s.startsWith(prefix));
-        if (hasTheoryCounterpart) return false;
+      // If the module has theory lessons, keep the sidebar dedicated to theory lessons;
+      // exercises are accessed through the top "Exercises" tab like Chapter 1.
+      if (hasTheoryTopics && isExerciseSlug(t.slug)) {
+        return false;
       }
+
       return true;
     });
 
@@ -1316,7 +1331,7 @@ export default function AcademyLessonPageLayout({
                           const isSubActive = activeSubtopicIndex === sIdx;
                           return (
                             <button
-                              key={sub.id}
+                              key={`${sub.id}-${sIdx}`}
                               type="button"
                               onClick={() => {
                                 setActiveSubtopicIndex(sIdx);

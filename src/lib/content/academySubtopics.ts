@@ -166,6 +166,7 @@ export function splitMarkdownSubtopics(
     lines: string[];
   }> = [];
 
+  const preambleLines: string[] = [];
   let currentHeadingLine = "";
   let currentLevel = 2;
   let currentLines: string[] = [];
@@ -175,8 +176,9 @@ export function splitMarkdownSubtopics(
     // Match ## or ### headings, but exclude #### Example ...
     const match = line.match(/^(#{2,3})\s+(.+)$/);
     const isExampleHeading = match && /example\b/i.test(match[2]);
+    const isExerciseHeading = match && /(?:review\s+)?exercise\b/i.test(match[2]);
 
-    if (match && !isExampleHeading) {
+    if (match && !isExampleHeading && !isExerciseHeading) {
       if (currentHeadingLine !== "") {
         rawSections.push({
           headingLine: currentHeadingLine,
@@ -187,8 +189,24 @@ export function splitMarkdownSubtopics(
       currentHeadingLine = line;
       currentLevel = match[1].length;
       currentLines = [];
+    } else if (isExerciseHeading) {
+      // Exercise sections belong in the dedicated Exercises tab, not as a theory subtopic.
+      // Flush any accumulated section and do not treat exercise content as subtopic theory.
+      if (currentHeadingLine !== "") {
+        rawSections.push({
+          headingLine: currentHeadingLine,
+          level: currentLevel,
+          lines: currentLines,
+        });
+        currentHeadingLine = "";
+        currentLines = [];
+      }
     } else {
-      currentLines.push(line);
+      if (currentHeadingLine !== "") {
+        currentLines.push(line);
+      } else {
+        preambleLines.push(line);
+      }
     }
   }
 
@@ -199,6 +217,11 @@ export function splitMarkdownSubtopics(
       level: currentLevel,
       lines: currentLines,
     });
+  }
+
+  // Prepend any preamble lines to the first section so introductory text is never lost
+  if (preambleLines.length > 0 && rawSections.length > 0 && preambleLines.some((l) => l.trim() !== "")) {
+    rawSections[0].lines = [...preambleLines, ...rawSections[0].lines];
   }
 
   // Filter out completely empty sections
@@ -228,6 +251,8 @@ export function splitMarkdownSubtopics(
     ];
   }
 
+  const seenIds = new Map<string, number>();
+
   return filtered.map((sec, idx) => {
     let headingText = sec.headingLine.trim();
     if (!headingText) {
@@ -235,7 +260,10 @@ export function splitMarkdownSubtopics(
     }
 
     const { title, shortTitle } = cleanHeadingTitle(headingText);
-    const id = slugifyHeading(title || `section-${idx + 1}`);
+    const baseId = slugifyHeading(title || `section-${idx + 1}`);
+    const count = (seenIds.get(baseId) || 0) + 1;
+    seenIds.set(baseId, count);
+    const id = count === 1 ? baseId : `${baseId}-${count}`;
 
     // The subtopic content starts with its heading followed by its body lines
     const content = (sec.headingLine ? `${sec.headingLine}\n\n` : "") + sec.lines.join("\n");

@@ -1,57 +1,269 @@
 ---
-title: "4.3 Homogeneous Differential Equations and Applications"
-description: "Homogeneous differential equations solved via y = vx substitution, orthogonal trajectories, and growth-decay modeling."
+title: "4.2.2 Homogeneous Differential Equations & 4.3 Real-Life Applications"
+description: "Solving homogeneous first-order differential equations using y = vx substitution, and real-world mathematical modeling of population growth, radioactive decay, and deflation."
 order: 3
 ---
 
-## Introduction
+## 4.2.2 Homogeneous Differential Equations
 
-When a differential equation is not separable, algebraic substitutions often transform it into a separable form.
-
-## 4.3 Homogeneous Differential Equations
-
-A function $f(x, y)$ is **homogeneous of degree $n$** if:
+A first-order, first-degree differential equation is called **homogeneous** if it can be expressed in the form:
 
 $$
-f(\lambda x, \lambda y) = \lambda^n f(x, y)
+\frac{dy}{dx} = F\left(\frac{y}{x}\right)
 $$
 
-A differential equation $\dfrac{dy}{dx} = \dfrac{M(x, y)}{N(x, y)}$ is homogeneous if $M$ and $N$ are homogeneous functions of the same degree.
+where the right-hand side is a function strictly of the ratio $\frac{y}{x}$.
 
-### 4.3.1 Substitution Method
-Substitute $y = v x$, so $\dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$. This converts the equation into a separable equation in $v$ and $x$.
-
-## 4.4 Applications: Radioactive Decay and Population Growth
-The rate of growth or decay of a quantity $N(t)$ proportional to its current amount satisfies:
+*Example:*  
+The equation $\dfrac{dy}{dx} = \dfrac{x^3 + xy^2}{y^3 - x^2y}$ is homogeneous because dividing numerator and denominator by $x^3$ yields:
 
 $$
-\frac{dN}{dt} = k N \implies N(t) = N_0 e^{kt}
+\frac{dy}{dx} = \frac{1 + \left(\frac{y}{x}\right)^2}{\left(\frac{y}{x}\right)^3 - \left(\frac{y}{x}\right)} = F\left(\frac{y}{x}\right)
 $$
 
-- If $k > 0$, it models exponential growth (e.g., bacteria).
-- If $k < 0$, it models exponential decay (e.g., radioactive carbon-14).
+On the other hand, $\dfrac{dy}{dx} = x + y$ is **not** homogeneous because $x + y$ cannot be expressed as a function of $\frac{y}{x}$.
 
-#### Example 1
+---
 
-Solve $(x^2 + y^2) \, dx - 2xy \, dy = 0$.
+### Method to Solve a Homogeneous Differential Equation
 
-**Solution**
-Rewrite as:
+1. **Substitute:** Let $y = vx \implies \dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$.
+2. **Transform into a Separable Equation:**
+   $$
+   v + x\frac{dv}{dx} = F(v) \implies x\frac{dv}{dx} = F(v) - v
+   $$
+   Separating variables:
+   $$
+   \frac{1}{F(v) - v} \, dv = \frac{1}{x} \, dx
+   $$
+3. **Integrate both sides:**
+   $$
+   \int \frac{1}{F(v) - v} \, dv = \int \frac{1}{x} \, dx
+   $$
+4. **Back-Substitute:** Replace $v = \dfrac{y}{x}$ to obtain the general solution in $x$ and $y$.
+
+> **Note:** On substituting $y = vx$, the right-hand side $f(x, y)$ can be simplified easily by replacing $x$ with $1$ and $y$ with $v$. For instance, in $\frac{dy}{dx} = \frac{x+y}{y-x}$, setting $x = 1, y = v$ immediately gives $\frac{1+v}{v-1}$.
+
+---
+
+#### Example 4
+
+Find the general solution of the differential equation:
+
 $$
-\frac{dy}{dx} = \frac{x^2 + y^2}{2xy}
+\frac{dy}{dx} = \frac{x+y}{y-x} \quad \dots (1)
 $$
-Substitute $y = vx$, $\dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$:
+
+**Solution:**
+
+Since every term in both numerator and denominator has degree 1, the equation is homogeneous. Substitute $y = vx$ and $\frac{dy}{dx} = v + x\frac{dv}{dx}$:
+
 $$
-v + x\frac{dv}{dx} = \frac{x^2 + v^2 x^2}{2x(vx)} = \frac{1 + v^2}{2v}
+v + x\frac{dv}{dx} = \frac{1+v}{v-1}
 $$
 $$
-x\frac{dv}{dx} = \frac{1 + v^2}{2v} - v = \frac{1 - v^2}{2v}
+x\frac{dv}{dx} = \frac{1+v}{v-1} - v = \frac{1+v - v^2 + v}{v-1} = \frac{-v^2 + 2v + 1}{v-1}
 $$
+
 Separating variables:
+
 $$
-\frac{2v}{1 - v^2} \, dv = \frac{dx}{x}
+\frac{v-1}{-v^2 + 2v + 1} \, dv = \frac{1}{x} \, dx
 $$
-Integrating:
+
+Integrating both sides:
+
 $$
--\ln|1 - v^2| = \ln|x| + C_1 \implies \ln|x(1 - v^2)| = C_2 \implies x\left(1 - \frac{y^2}{x^2}\right) = C \implies x^2 - y^2 = Cx
+\int \frac{v-1}{-v^2 + 2v + 1} \, dv = \int \frac{1}{x} \, dx
 $$
+
+Multiply the left integrand numerator by $-2$ and adjust by $-\frac{1}{2}$:
+
+$$
+-\frac{1}{2} \int \frac{-2v + 2}{-v^2 + 2v + 1} \, dv = \ln|x| + \ln|c|
+$$
+$$
+-\frac{1}{2} \ln|-v^2 + 2v + 1| = \ln|cx| \implies \ln|-v^2 + 2v + 1| = \ln|cx|^{-2}
+$$
+$$
+|-v^2 + 2v + 1| = \frac{1}{c^2 x^2}
+$$
+
+Substitute back $v = \frac{y}{x}$:
+
+$$
+\left|-\frac{y^2}{x^2} + \frac{2y}{x} + 1\right| = \frac{1}{c^2 x^2} \implies \frac{|-y^2 + 2xy + x^2|}{x^2} = \frac{1}{c^2 x^2}
+$$
+$$
+|-y^2 + 2xy + x^2| = \frac{1}{c^2} \implies x^2 + 2xy - y^2 = \pm\frac{1}{c^2}
+$$
+
+Renaming the non-zero arbitrary constant:
+
+$$
+x^2 + 2xy - y^2 = C
+$$
+
+---
+
+#### Example 5
+
+Solve the differential equation:
+
+$$
+x \sin\left(\frac{y}{x}\right) \, dy - \left[y \sin\left(\frac{y}{x}\right) - x\right] \, dx = 0
+$$
+
+**Solution:**
+
+Rearranging into derivative form:
+
+$$
+\frac{dy}{dx} = \frac{y \sin\left(\frac{y}{x}\right) - x}{x \sin\left(\frac{y}{x}\right)} = \frac{\frac{y}{x}\sin\left(\frac{y}{x}\right) - 1}{\sin\left(\frac{y}{x}\right)}
+$$
+
+This is homogeneous. Substitute $y = vx$ and $\frac{dy}{dx} = v + x\frac{dv}{dx}$:
+
+$$
+v + x\frac{dv}{dx} = \frac{v \sin v - 1}{\sin v}
+$$
+$$
+x\frac{dv}{dx} = \frac{v \sin v - 1}{\sin v} - v = \frac{v \sin v - 1 - v \sin v}{\sin v} = -\frac{1}{\sin v}
+$$
+
+Separating variables:
+
+$$
+-\sin v \, dv = \frac{1}{x} \, dx
+$$
+
+Integrating both sides:
+
+$$
+\int (-\sin v) \, dv = \int \frac{1}{x} \, dx \implies \cos v = \ln|x| + \ln|c| = \ln|cx|
+$$
+
+Substituting back $v = \frac{y}{x}$:
+
+$$
+\cos\left(\frac{y}{x}\right) = \ln|cx|
+$$
+
+---
+
+## 4.3 Applications of First Order Differential Equations in Real-Life Problems
+
+First-order differential equations model physical, chemical, biological, and economic processes where quantities evolve continuously over time.
+
+---
+
+#### Example 6 (Population Growth)
+
+In a culture, there are $100$ bacteria initially and they double in $2$ hours. Find the number of bacteria $7$ hours later.
+
+**Solution:**
+
+Let $N(t)$ denote the population at time $t$ (in hours):
+$$
+N(0) = 100, \quad N(2) = 200
+$$
+
+The population growth differential equation is:
+$$
+\frac{dN}{dt} = kN \quad (k > 0)
+$$
+
+Separating variables and integrating:
+$$
+\int \frac{1}{N} \, dN = \int k \, dt \implies \ln|N| = kt + C \implies N(t) = N_0 e^{kt}
+$$
+
+Using $N(0) = 100$:
+$$
+N(t) = 100 e^{kt}
+$$
+
+Using $N(2) = 200$:
+$$
+200 = 100 e^{2k} \implies e^{2k} = 2 \implies 2k = \ln 2 \implies k = \frac{1}{2}\ln 2 = \ln\sqrt{2}
+$$
+
+Thus:
+$$
+N(t) = 100 e^{(\ln\sqrt{2})t} = 100 (\sqrt{2})^t = 100 \cdot 2^{t/2}
+$$
+
+At $t = 7$ hours:
+$$
+N(7) = 100 \cdot 2^{7/2} = 100 \cdot \sqrt{128} \approx 100 \times 11.3137 \approx 1131
+$$
+
+Hence, there will be approximately **$1131$ bacteria** after $7$ hours.
+
+---
+
+#### Example 7 (Radioactive Decay)
+
+A radioactive substance has an initial mass of $80\text{ grams}$. After $10\text{ hours}$, only $50\text{ grams}$ remain.
+1. Find the decay constant $k$.
+2. How much substance will remain after $24\text{ hours}$?
+3. After how many hours will only $20\text{ grams}$ remain?
+
+**Solution:**
+
+Let $M(t)$ represent mass at time $t$:
+$$
+\frac{dM}{dt} = -kM \implies M(t) = M_0 e^{-kt}
+$$
+
+Given $M(0) = 80 \implies M_0 = 80$:
+$$
+M(t) = 80 e^{-kt}
+$$
+
+**(a) Find decay constant $k$:**  
+Using $M(10) = 50$:
+$$
+50 = 80 e^{-10k} \implies e^{-10k} = \frac{5}{8} \implies -10k = \ln\left(\frac{5}{8}\right)
+$$
+$$
+k = -\frac{1}{10}\ln\left(\frac{5}{8}\right) \approx -\frac{1}{10}(-0.4700) \approx 0.047\text{ hr}^{-1}
+$$
+
+**(b) Mass after $24$ hours:**
+$$
+M(24) = 80 e^{-0.047 \times 24} = 80 e^{-1.128} \approx 80(0.3237) \approx 25.89\text{ g} \approx 26\text{ grams}
+$$
+
+**(c) Time when $M(t) = 20\text{ grams}$:**
+$$
+20 = 80 e^{-0.047t} \implies e^{-0.047t} = \frac{1}{4}
+$$
+$$
+-0.047t = \ln(0.25) = -\ln 4 \implies t = \frac{\ln 4}{0.047} \approx \frac{1.3863}{0.047} \approx 29.5\text{ hours}
+$$
+
+---
+
+#### Example 8 (Deflation Problem in Economics)
+
+Suppose an economy is experiencing deflation at $4\%$ per year. If the current price of an item is $\text{Rs. } 500$, find its expected price after $3$ years.
+
+**Solution:**
+
+Let $P(t)$ be the price at time $t$ (in years):
+$$
+\frac{dP}{dt} = -0.04 P \implies P(t) = P_0 e^{-0.04t}
+$$
+
+Given initial price $P_0 = 500$:
+$$
+P(t) = 500 e^{-0.04t}
+$$
+
+For $t = 3$ years:
+$$
+P(3) = 500 e^{-0.04(3)} = 500 e^{-0.12} \approx 500 \times 0.88692 \approx \text{Rs. } 443.46
+$$
+
+Thus, the expected price after 3 years is **$\text{Rs. } 443.46$**.

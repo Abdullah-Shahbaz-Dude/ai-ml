@@ -1,39 +1,185 @@
 ---
-title: "3.5 Integration by Partial Fractions"
-description: "Decomposing rational fractions into distinct linear, repeated linear, and irreducible quadratic partial fractions."
+title: "3.5 Integration by Using Partial Fractions"
+description: "Decomposition into linear and quadratic factors across the four rational cases."
 order: 5
 ---
 
-## Introduction
+## 3.5 Integration by Using Partial Fractions
 
-Rational functions $\dfrac{P(x)}{Q(x)}$ where $\operatorname{deg}(P) < \operatorname{deg}(Q)$ can be decomposed into elementary partial fractions that are directly integrable.
+If $P(x), Q(x)$ are polynomial functions and the denominator $Q(x)$ ($x \neq 0$), in the rational function $\frac{P(x)}{Q(x)}$, can be factorized into linear and quadratic (irreducible) factors, then the rational function $\frac{P(x)}{Q(x)}$ is written as a sum of simpler rational functions, each of which can be integrated by methods already known to us.
 
-## 3.5 Decomposition Cases
+Here, we will give examples of the following four cases when the denominator $Q(x)$ contains:
+- **Case-I:** Non-repeated linear factors.
+- **Case-II:** Repeated and non-repeated linear factors.
+- **Case-III:** Linear and non-repeated irreducible quadratic factors.
+- **Case-IV:** Linear and repeated irreducible quadratic factors.
 
-1. **Distinct Linear Factors:**
-   $$
-   \frac{P(x)}{(x - a)(x - b)} = \frac{A}{x - a} + \frac{B}{x - b}
-   $$
-2. **Repeated Linear Factors:**
-   $$
-   \frac{P(x)}{(x - a)^2} = \frac{A}{x - a} + \frac{B}{(x - a)^2}
-   $$
-3. **Irreducible Quadratic Factors:**
-   $$
-   \frac{P(x)}{(x - a)(x^2 + bx + c)} = \frac{A}{x - a} + \frac{Bx + C}{x^2 + bx + c}
-   $$
+**Case-I:** Integration of $\int \frac{P(x)}{Q(x)} dx$ where $Q(x)$ has non-repeated linear factors
 
-#### Example 1
+#### Example 40
 
-Evaluate $\int \frac{1}{x^2 - 1} \, dx$.
+Integrate $\int \frac{3x - 2}{x(x - 1)(x - 2)} dx$
 
-**Solution**
-Decompose $\dfrac{1}{(x - 1)(x + 1)} = \dfrac{A}{x - 1} + \dfrac{B}{x + 1}$:
+**Solution:**
 $$
-1 = A(x + 1) + B(x - 1)
+\int \frac{3x - 2}{x(x - 1)(x - 2)} dx
 $$
-- Setting $x = 1 \implies 1 = 2A \implies A = 1/2$.
-- Setting $x = -1 \implies 1 = -2B \implies B = -1/2$.
+Let $\frac{3x - 2}{x(x - 1)(x - 2)} = \frac{A}{x} + \frac{B}{x - 1} + \frac{C}{x - 2}$.
+
+Multiplying both sides by $x(x - 1)(x - 2)$ we have:
 $$
-\int \frac{1}{x^2 - 1} \, dx = \frac{1}{2}\int \frac{dx}{x - 1} - \frac{1}{2}\int \frac{dx}{x + 1} = \frac{1}{2}\ln\left|\frac{x - 1}{x + 1}\right| + C
+3x - 2 = A(x - 1)(x - 2) + B(x)(x - 2) + C(x)(x - 1) \qquad \dots(1)
+$$
+Putting $x = 0$ in (1):
+$$
+3(0) - 2 = A(0 - 1)(0 - 2) + B(0)(0 - 2) + C(0)(0 - 1) \implies -2 = 2A \implies A = -1
+$$
+Putting $x = 1$ in (1):
+$$
+3(1) - 2 = A(1 - 1)(1 - 2) + B(1)(1 - 2) + C(1)(1 - 1) \implies 1 = -B \implies B = -1
+$$
+Putting $x = 2$ in (1):
+$$
+3(2) - 2 = A(2 - 1)(2 - 2) + B(2)(2 - 2) + C(2)(2 - 1) \implies 4 = 2C \implies C = 2
+$$
+$$
+\therefore \frac{3x - 2}{x(x - 1)(x - 2)} = \frac{-1}{x} + \frac{-1}{x - 1} + \frac{2}{x - 2}
+$$
+Thus,
+$$
+\int \frac{3x - 2}{x(x - 1)(x - 2)} dx = \int \left[ \frac{-1}{x} + \frac{-1}{x - 1} + \frac{2}{x - 2} \right] dx
+$$
+$$
+= -\int \frac{1}{x} dx - \int \frac{1}{x - 1} dx + 2 \int \frac{1}{x - 2} dx = -\ln|x| - \ln|x - 1| + 2\ln|x - 2| + c
+$$
+
+**Case-II:** Integration of $\int \frac{P(x)}{Q(x)} dx$ where $Q(x)$ has repeated linear factors:
+
+#### Example 41
+
+Evaluate $\int \frac{6x - 10}{(x + 1)(x - 3)^2} dx$
+
+**Solution:** Let $\frac{6x - 10}{(x + 1)(x - 3)^2} = \frac{A}{x + 1} + \frac{B}{x - 3} + \frac{C}{(x - 3)^2}$.
+
+Multiplying both sides by $(x + 1)(x - 3)^2$:
+$$
+6x - 10 = A(x - 3)^2 + B(x + 1)(x - 3) + C(x + 1) \qquad \dots(1)
+$$
+From equation (1),
+$$
+0 \cdot x^2 + 6x - 10 = A(x^2 - 6x + 9) + B(x^2 - 2x - 3) + C(x + 1) \qquad \dots(2)
+$$
+Let $x + 1 = 0 \implies x = -1$. Putting $x = -1$ in (1):
+$$
+6(-1) - 10 = A(-1 - 3)^2 + B(0) + C(0) \implies -16 = 16A \implies A = -1
+$$
+Let $x - 3 = 0 \implies x = 3$. Putting $x = 3$ in (1):
+$$
+6(3) - 10 = A(0)^2 + B(0) + C(3 + 1) \implies 8 = 4C \implies C = 2
+$$
+Comparing coefficient of $x^2$ on both sides of equation (2):
+$$
+A + B = 0 \implies B = -A \implies B = -(-1) \implies B = 1
+$$
+So (1) becomes:
+$$
+\frac{6x - 10}{(x + 1)(x - 3)^2} = \frac{-1}{x + 1} + \frac{1}{x - 3} + \frac{2}{(x - 3)^2}
+$$
+Thus,
+$$
+\int \frac{6x - 10}{(x + 1)(x - 3)^2} dx = \int \left[ \frac{-1}{x + 1} + \frac{1}{x - 3} + \frac{2}{(x - 3)^2} \right] dx
+$$
+$$
+= -\int \frac{1}{x + 1} dx + \int \frac{1}{x - 3} dx + 2 \int (x - 3)^{-2} dx = -\ln|x + 1| + \ln|x - 3| + 2 \frac{(x - 3)^{-2 + 1}}{-2 + 1} + c
+$$
+$$
+= \ln|x - 3| - \ln|x + 1| + 2 \frac{(x - 3)^{-1}}{-1} + c = \ln\left|\frac{x - 3}{x + 1}\right| - \frac{2}{x - 3} + c
+$$
+
+**Case-III:** Integration of $\int \frac{P(x)}{Q(x)} dx$ where $Q(x)$ has at least one non-repeated irreducible quadratic factor.
+
+#### Example 42
+
+Find $\int \frac{5x^2 + 3x + 2}{(x + 1)(x^2 + 1)} dx$
+
+**Solution:**
+$$
+\frac{5x^2 + 3x + 2}{(x + 1)(x^2 + 1)} = \frac{A}{x + 1} + \frac{Bx + C}{x^2 + 1}
+$$
+Multiplying both sides by $(x + 1)(x^2 + 1)$ to clear fractions:
+$$
+5x^2 + 3x + 2 = A(x^2 + 1) + (Bx + C)(x + 1) \qquad \dots(1)
+$$
+Put $x + 1 = 0 \implies x = -1$ in equation (1):
+$$
+5(-1)^2 + 3(-1) + 2 = A[(-1)^2 + 1] + [B(-1) + C](-1 + 1) \implies 4 = 2A \implies A = 2
+$$
+From (1):
+$$
+5x^2 + 3x + 2 = Ax^2 + A + Bx^2 + Bx + Cx + C = (A + B)x^2 + (B + C)x + C + A
+$$
+Equating coefficients of $x^2$:
+$$
+5 = A + B \implies 5 = 2 + B \implies B = 3
+$$
+Equating constants:
+$$
+2 = A + C \implies 2 = C + 2 \implies C = 0
+$$
+Now, the integrand becomes:
+$$
+\frac{5x^2 + 3x + 2}{(x + 1)(x^2 + 1)} = \frac{2}{x + 1} + \frac{3x + 0}{x^2 + 1}
+$$
+$$
+\int \frac{5x^2 + 3x + 2}{(x + 1)(x^2 + 1)} dx = 2 \int \frac{1}{x + 1} dx + \int \frac{3x}{x^2 + 1} dx = 2 \int \frac{1}{x + 1} dx + \frac{3}{2} \int \frac{2x}{x^2 + 1} dx
+$$
+$$
+= 2\ln|x + 1| + \frac{3}{2} \ln|x^2 + 1| + c = 2\ln|x + 1| + \frac{3}{2} \ln(x^2 + 1) + c
+$$
+
+**Case-IV:** Integration of $\int \frac{P(x)}{Q(x)} dx$ where $Q(x)$ has repeated irreducible quadratic factors:
+
+#### Example 43
+
+Evaluate $\int \frac{x^3 + 2x + 1}{(x^2 + 1)^2} dx$
+
+**Solution:**
+$$
+\frac{x^3 + 2x + 1}{(x^2 + 1)^2} = \frac{x^3 + x + x + 1}{(x^2 + 1)^2} = \frac{x(x^2 + 1) + x + 1}{(x^2 + 1)^2} = \frac{x(x^2 + 1)}{(x^2 + 1)^2} + \frac{x + 1}{(x^2 + 1)^2}
+$$
+$$
+= \frac{x}{x^2 + 1} + \frac{x}{(x^2 + 1)^2} + \frac{1}{(x^2 + 1)^2}
+$$
+Thus,
+$$
+\int \frac{x^3 + 2x + 1}{(x^2 + 1)^2} dx = \int \frac{x}{x^2 + 1} dx + \int \frac{x}{(x^2 + 1)^2} dx + \int \frac{1}{(x^2 + 1)^2} dx
+$$
+$$
+= \frac{1}{2} \int \frac{2x}{x^2 + 1} dx + \frac{1}{2} \int (x^2 + 1)^{-2}(2x) dx + \int \frac{1}{(x^2 + 1)^2} dx
+$$
+$$
+= \frac{1}{2} \ln(x^2 + 1) + \frac{1}{2} \frac{(x^2 + 1)^{-1}}{-1} + \int \frac{1}{(x^2 + 1)^2} dx \qquad \dots(1)
+$$
+To evaluate $\int \frac{1}{(x^2 + 1)^2} dx$, put $x = \tan \theta$, $dx = \sec^2 \theta d\theta$:
+$$
+\int \frac{1}{(x^2 + 1)^2} dx = \int \frac{1}{(\tan^2 \theta + 1)^2} \cdot \sec^2 \theta d\theta = \int \frac{1}{(\sec^2 \theta)^2} \cdot \sec^2 \theta d\theta = \int \frac{1}{\sec^2 \theta} d\theta
+$$
+$$
+= \int \cos^2 \theta d\theta = \int \left(\frac{1 + \cos 2\theta}{2}\right) d\theta = \frac{1}{2} \int \left[1 + \cos 2\theta\right] d\theta = \frac{1}{2} \left[ \theta + \frac{\sin 2\theta}{2} \right] = \frac{1}{2} \left[ \theta + \frac{2 \sin \theta \cos \theta}{2} \right]
+$$
+$$
+= \frac{1}{2} \left[ \theta + \sin \theta \cos \theta \right] = \frac{1}{2} \left[ \theta + \frac{\sin \theta \cos^2 \theta}{\cos \theta} \right] = \frac{1}{2} \left[ \theta + \frac{\tan \theta}{\sec^2 \theta} \right] = \frac{1}{2} \left[ \theta + \frac{\tan \theta}{1 + \tan^2 \theta} \right]
+$$
+$$
+= \frac{1}{2} \left[ \tan^{-1} x + \frac{x}{1 + x^2} \right]
+$$
+(1) becomes:
+$$
+\int \frac{x^3 + 2x + 1}{(x^2 + 1)^2} dx = \frac{1}{2} \ln(x^2 + 1) - \frac{1}{2} \cdot \frac{1}{x^2 + 1} + \frac{1}{2} \tan^{-1} x + \frac{1}{2} \frac{x}{1 + x^2} + c
+$$
+$$
+= \frac{1}{2} \ln(x^2 + 1) + \frac{1}{2} \tan^{-1} x + \frac{1}{2}\left(\frac{x}{1 + x^2} - \frac{1}{x^2 + 1}\right) + c
+$$
+$$
+= \frac{1}{2} \ln(x^2 + 1) + \frac{1}{2} \tan^{-1} x + \frac{x - 1}{2(x^2 + 1)} + c
 $$

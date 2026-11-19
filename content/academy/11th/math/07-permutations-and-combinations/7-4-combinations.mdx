@@ -1,69 +1,313 @@
 ---
-title: "7.4 Combinations"
-description: "Combinations, complementary combinations, and real-life applications."
+title: "7.4 Combinations and Real-Life Applications"
+description: "Selections, combination formula and proof, complementary combinations, difference from permutations, cryptography, and probability applications."
 order: 4
+exercise: "exercise-7-4"
 ---
 
 ## 7.4 Combinations
 
-A **combination** of $r$ objects from $n$ is a subset of size $r$ (order does not matter).
+Suppose a teacher selects students to form a team for a writing competition: Ahmad, Sana, Hamza, and Danish.
+
+As a combination of team members:
+$$
+(\text{Ahmad, Sana, Hamza, Danish}) \quad \text{is identical to} \quad (\text{Hamza, Ahmad, Danish, Sana})
+$$
+because the exact same four students belong to the team. The order in which their names are called or listed does not change the membership of the team.
+
+When we are interested solely in the **membership or selection** of objects and **not** in their order or arrangement, we study **combinations**.
+
+### Definition of Combination
+
+A **combination** of $r$ objects taken out of a set of $n$ distinct objects is an unordered subset of $r$ objects ($r \le n$).
+
+The total number of combinations of $n$ different objects taken $r$ at a time is denoted by:
 
 $$
-{}^n C_r = C(n,r) = \binom{n}{r} = \dfrac{n!}{r!(n-r)!}
+{}^n C_r \quad \text{or} \quad C(n, r) \quad \text{or} \quad \begin{pmatrix} n \\ r \end{pmatrix}
 $$
 
-**Proof.** Each combination of $r$ objects yields $r!$ permutations, so ${}^n C_r \cdot r! = {}^n P_r$.
-
-**Corollaries:** ${}^n C_n = 1$, ${}^n C_0 = 1$.
-
-### 7.4.1 Applications
-
-#### Example 9
-
-Select $5$ fruits from $8$: ${}^8 C_5 = 56$.
-
-#### Example 10
-
-$12$ girls, $8$ boys; select $5$ students:
-
-- Exactly $2$ girls: ${}^{12}C_2 \cdot {}^8 C_3 = 3696$
-- Exactly $5$ boys: ${}^8 C_5 = 56$
-- Exactly $2$ boys: ${}^8 C_2 \cdot {}^{12}C_3 = 36960$
-
-### 7.4.2 Complementary Combinations
+and is given by the formula:
 
 $$
-{}^n C_r = {}^n C_{n-r}
+{}^n C_r = \dfrac{n!}{r!(n - r)!}
 $$
 
-Useful when $r > \dfrac{n}{2}$ (e.g. ${}^{12}C_{10} = {}^{12}C_2 = 66$).
+> **Remember!**  
+> The expressions ${}^n P_r$ and ${}^n C_r$ are also called **counting formulae** because they allow us to count astronomical numbers of possibilities directly without listing them out individually.
+
+---
+
+### 7.4.1 Proof of the Combination Formula and Corollaries
+
+**Theorem:**  
+Prove that for any non-negative integers $n$ and $r$ with $r \le n$:
+
+$$
+{}^n C_r = \dfrac{n!}{r!(n - r)!}
+$$
+
+**Proof:**  
+1. Suppose there are ${}^n C_r$ combinations of $n$ objects taken $r$ at a time.
+2. Each individual combination is an unordered subset consisting of $r$ distinct objects.
+3. These $r$ distinct objects can be arranged among themselves in:
+   $$
+   {}^r P_r = r! \text{ ways}
+   $$
+4. Therefore, each combination gives rise to $r!$ distinct ordered arrangements (permutations).
+5. The total number of permutations of $n$ objects taken $r$ at a time is:
+   $$
+   {}^n C_r \times r! = {}^n P_r
+   $$
+6. Substituting ${}^n P_r = \dfrac{n!}{(n - r)!}$:
+   $$
+   {}^n C_r \times r! = \dfrac{n!}{(n - r)!} \implies {}^n C_r = \dfrac{n!}{r!(n - r)!}
+   $$
+
+This completes the proof.
+
+#### Corollaries
+
+1. **When all $n$ objects are selected ($r = n$):**
+   $$
+   {}^n C_n = \dfrac{n!}{n!(n - n)!} = \dfrac{n!}{n! \, 0!} = \dfrac{1}{1} = 1
+   $$
+   There is exactly $1$ way to select all $n$ objects from a set of $n$ items.
+
+2. **When no objects are selected ($r = 0$):**
+   $$
+   {}^n C_0 = \dfrac{n!}{0!(n - 0)!} = \dfrac{n!}{0! \, n!} = 1
+   $$
+   There is exactly $1$ way to choose the empty selection.
+
+---
+
+### 7.4.2 Differences Between Permutations and Combinations
+
+| Feature | Permutation (${}^n P_r$) | Combination (${}^n C_r$) |
+| :--- | :--- | :--- |
+| **Importance of Order** | **Order is important.** The sequence alters the outcome. | **Order is not important.** Only the group membership matters. |
+| **Equivalence Example** | $ab$ and $ba$ are **different** arrangements ($ab \ne ba$). | $ab$ and $ba$ are the **same** combination ($\{a, b\} = \{b, a\}$). |
+| **Action Performed** | **Arrangement** / ordering of objects. | **Selection** / grouping of objects. |
+| **Real-life Examples** | • Arrangement of colored balls in a row<br/>• Order of letters in a word<br/>• People seated on specific chairs | • Selection of different colors from a palette<br/>• Selecting team members<br/>• Choosing food items for a menu |
+
+---
+
+### 7.4.3 Complementary Combinations
+
+**Theorem:**  
+Prove that:
+
+$$
+{}^n C_r = {}^n C_{n - r}
+$$
+
+**Proof:**  
+Whenever we select $r$ objects from a set of $n$ distinct objects, $(n - r)$ objects are left behind.  
+Thus, corresponding to every choice of $r$ objects to include, there is a unique corresponding choice of $(n - r)$ objects to exclude, and vice versa.  
+
+Analytically, evaluating the right-hand side using the combination formula:
+
+$$
+\begin{aligned}
+{}^n C_{n - r} &= \dfrac{n!}{(n - r)! \, [n - (n - r)]!} \\
+&= \dfrac{n!}{(n - r)! \, (n - n + r)!} \\
+&= \dfrac{n!}{(n - r)! \, r!} \\
+&= \dfrac{n!}{r! \, (n - r)!} = {}^n C_r
+\end{aligned}
+$$
+
+> **Note.**  
+> ${}^n C_r$ and ${}^n C_{n - r}$ are called **complementary combinations**. This result is extremely useful for calculating ${}^n C_r$ when $r > \dfrac{n}{2}$:
+> 
+> $$
+> {}^{12}C_{10} = {}^{12}C_{12 - 10} = {}^{12}C_2 = \dfrac{12 \times 11}{2 \times 1} = 66
+> $$
 
 #### Example 11
 
-Diagonals of a hexagon: ${}^6 C_2 - 6 = 9$.
+Find the number of diagonals of a 6-sided polygon (hexagon).
 
-| Permutation | Combination |
-| --- | --- |
-| Order matters | Order does not matter |
-| Arrangements | Selections |
+**Solution**
 
-#### Example 12 — Passwords
+A 6-sided figure (hexagon) has $6$ vertices ($n = 6$).  
+By joining any two vertices with a straight line segment, we select $2$ vertices out of $6$:
 
-$36$ characters (letters+digits), length $6$:
+$$
+\text{Total line segments} = {}^6 C_2 = \dfrac{6!}{2!(6-2)!} = \dfrac{6 \cdot 5}{2 \cdot 1} = 15
+$$
 
-- No repetition: ${}^{36}P_6 = 1{,}402{,}410{,}240$
-- With repetition: $36^6$
+These $15$ line segments include both the outer boundary sides of the polygon and the internal diagonals. Since the hexagon has $6$ sides:
 
-#### Example 13 — Lottery
+$$
+\begin{aligned}
+\text{Number of diagonals} &= (\text{Total line segments}) - (\text{Number of sides}) \\
+&= 15 - 6 = 9 \text{ diagonals}
+\end{aligned}
+$$
 
-$15$ cards, pick $5$; win if first five even multiples of $2$:
+---
 
-- Order matters: chance $\dfrac{1}{{}^{15}P_5} = \dfrac{1}{360360}$
-- Order irrelevant: chance $\dfrac{1}{{}^{15}C_5} = \dfrac{1}{3003}$
+### 7.4.4 Real-Life Applications of Combinations
 
-#### Example 14 — Songs
+#### Example 9
 
-$10$ songs, choose $5$:
+Zain has $8$ different fruits. He wants to select $5$ fruits out of the $8$ fruits to make a fruit chaat. How many different combinations of fruits can he select?
 
-- Order matters: ${}^{10}P_5 = 30240$
-- Order irrelevant: ${}^{10}C_5 = 252$
+**Solution**
+
+Here, the order in which fruits are selected does not matter:
+- Total number of fruits: $n = 8$
+- Number of fruits to be selected: $r = 5$
+
+$$
+\begin{aligned}
+{}^8 C_5 &= \dfrac{8!}{5!(8 - 5)!} = \dfrac{8!}{5! \cdot 3!} \\
+&= \dfrac{8 \cdot 7 \cdot 6 \cdot 5!}{5! \cdot (3 \cdot 2 \cdot 1)} \\
+&= \dfrac{8 \cdot 7 \cdot 6}{6} = 56 \text{ ways}
+\end{aligned}
+$$
+
+Zain has $56$ different ways to select $5$ fruits for his fruit chaat.
+
+---
+
+#### Example 10
+
+In a school, a class consists of $12$ girls and $8$ boys. The teacher wants to select $5$ students for an extracurricular activity. In how many ways can the students be selected including:
+
+**(i)** exactly $2$ girls  
+**(ii)** exactly $5$ boys  
+**(iii)** exactly $2$ boys  
+
+**Solution**
+
+Total girls $= 12$, Total boys $= 8$. Total students required $= 5$.
+
+**(i) Selecting exactly 2 girls (and therefore 3 boys):**
+$$
+\begin{aligned}
+\text{Ways} &= {}^{12}C_2 \cdot {}^8 C_3 \\
+&= \dfrac{12 \cdot 11}{2 \cdot 1} \cdot \dfrac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} \\
+&= 66 \cdot 56 = 3{,}696 \text{ ways}
+\end{aligned}
+$$
+
+**(ii) Selecting exactly 5 boys (and 0 girls):**
+$$
+\begin{aligned}
+\text{Ways} &= {}^8 C_5 = {}^8 C_3 \\
+&= \dfrac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} = 56 \text{ ways}
+\end{aligned}
+$$
+
+**(iii) Selecting exactly 2 boys (and therefore 3 girls):**
+$$
+\begin{aligned}
+\text{Ways} &= {}^8 C_2 \cdot {}^{12}C_3 \\
+&= \dfrac{8 \cdot 7}{2 \cdot 1} \cdot \dfrac{12 \cdot 11 \cdot 10}{3 \cdot 2 \cdot 1} \\
+&= 28 \cdot 220 = 6{,}160 \text{ ways}
+\end{aligned}
+$$
+
+> *(Note: The textbook calculation in part (iii) is ${}^8 C_2 \cdot {}^{12}C_3 = 28 \cdot 220 = 6{,}160$ ways).*
+
+> **Challenge!**  
+> A restaurant offers $6$ flavours of pizza. How many ways are there to select $2$ flavours of pizza?  
+> *Solution:* ${}^6 C_2 = \dfrac{6 \times 5}{2 \times 1} = 15$ ways.
+
+---
+
+#### Example 12: Cryptography & Password Generation
+
+Zain wants to generate a password for his laptop to secure his data. The password must be exactly $6$ characters long. Each character can either be an uppercase letter $(\text{A} - \text{Z})$ or a digit $(0 - 9)$.
+
+Determine how many passwords can be generated:
+**(i)** if repetition of characters is not allowed  
+**(ii)** if repetition of characters is allowed  
+
+**Solution**
+
+- Total number of uppercase English letters $= 26$
+- Total number of decimal digits $= 10$
+- Total pool of characters available: $n = 26 + 10 = 36$
+- Length of password required: $r = 6$
+
+**(i) If repetition of characters is not allowed:**  
+Because order matters in a password and characters cannot repeat, we compute permutations ${}^{36}P_6$:
+
+$$
+\begin{aligned}
+{}^{36}P_6 &= \dfrac{36!}{(36 - 6)!} = \dfrac{36!}{30!} \\
+&= 36 \cdot 35 \cdot 34 \cdot 33 \cdot 32 \cdot 31 \\
+&= 1{,}402{,}410{,}240 \text{ passwords}
+\end{aligned}
+$$
+
+**(ii) If repetition of characters is allowed:**  
+By the Fundamental Principle of Counting, each of the $6$ positions can be filled by any of the $36$ available characters:
+
+$$
+\text{Total passwords} = 36 \times 36 \times 36 \times 36 \times 36 \times 36 = 36^6 = 2{,}176{,}782{,}336 \text{ passwords}
+$$
+
+---
+
+#### Example 13: Estimating the Odds of Winning a Lottery
+
+A box contains $15$ cards numbered from $1$ to $15$. Danish is to select $5$ cards. If all the selected cards are the first five multiples of $2$ (i.e. $\{2, 4, 6, 8, 10\}$), then Danish wins the game. Find Danish's chance (probability) of winning the game when:
+
+**(i)** order of selection is important  
+**(ii)** order of selection is not important  
+
+**Solution**
+
+Total number of cards: $n = 15$. Number of cards drawn: $r = 5$.  
+The winning set of cards is $\{2, 4, 6, 8, 10\}$.
+
+**(i) When order is important:**  
+Total possible ordered outcomes:
+$$
+{}^{15}P_5 = \dfrac{15!}{(15 - 5)!} = \dfrac{15!}{10!} = 15 \cdot 14 \cdot 13 \cdot 12 \cdot 11 = 360{,}360 \text{ ways}
+$$
+Only $1$ specific ordered sequence wins the game.  
+Hence, the probability of winning is:
+$$
+P(\text{Win}) = \dfrac{1}{360{,}360} \approx 0.000002775
+$$
+
+**(ii) When order is not important:**  
+Total possible unordered selections:
+$$
+{}^{15}C_5 = \dfrac{15!}{5!(15 - 5)!} = \dfrac{15 \cdot 14 \cdot 13 \cdot 12 \cdot 11}{5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} = 3{,}003 \text{ ways}
+$$
+There is only $1$ correct subset of $5$ cards that matches the first five multiples of $2$.  
+Hence, the probability of winning is:
+$$
+P(\text{Win}) = \dfrac{1}{3{,}003} \approx 0.00033
+$$
+
+---
+
+#### Example 14: Choosing Sets of Songs for an Occasion
+
+On Independence Day, a DJ has a playlist of $10$ different national songs. He wants to select any $5$ national songs to play. Find in how many ways he can select and play the songs:
+
+**(i)** if the order of playing the songs matters  
+**(ii)** if the order of playing the songs does not matter  
+
+**Solution**
+
+Total national songs available: $n = 10$. Songs to be played: $r = 5$.
+
+**(i) When order matters:**  
+$$
+{}^{10}P_5 = \dfrac{10!}{(10 - 5)!} = \dfrac{10!}{5!} = 10 \cdot 9 \cdot 8 \cdot 7 \cdot 6 = 30{,}240 \text{ ways}
+$$
+The DJ can sequence and play the songs in $30{,}240$ different ways.
+
+**(ii) When order does not matter:**  
+$$
+{}^{10}C_5 = \dfrac{10!}{5!(10 - 5)!} = \dfrac{10 \cdot 9 \cdot 8 \cdot 7 \cdot 6}{5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} = 252 \text{ ways}
+$$
+The DJ can choose the group of five songs in $252$ different ways.

@@ -1,0 +1,86 @@
+---
+title: "2.5 Derivative of Exponential Functions"
+description: "Definition of exponential functions, first-principles derivation of a^x, and chain rule applications."
+order: 5
+exercise: "exercise-2-2"
+---
+
+## 2.5 Derivative of Exponential Functions
+
+A function defined by
+$$
+f(x) = a^x, \text{ where } a > 0 \text{ and } a \neq 1
+$$
+is called an exponential function.
+
+If $a = e \approx 2.71828$ then $f(x) = e^x$, is called natural exponential function.
+
+---
+
+### Recall!
+$$
+\lim_{h \to 0} \frac{a^h - 1}{h} = \ln a
+$$
+
+Now, we shall find the derivative of $f(x) = a^x$, using the definition.
+
+Let $f(x) = a^x \quad \dots(1)$
+
+From equation (1) we have $f(x+h) = a^{x+h} \quad \dots(2)$
+
+$$
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} \qquad \text{(definition of derivative)}
+$$
+
+After substituting the expression for $f(x)$ and $f(x+h)$ from equations (1) and (2), we get:
+
+$$
+= \lim_{h \to 0} \frac{a^{x+h} - a^x}{h} = \lim_{h \to 0} \frac{a^x(a^h - 1)}{h}
+$$
+
+$$
+= a^x \lim_{h \to 0} \frac{a^h - 1}{h} = a^x \ln a
+$$
+
+Hence, we have proved that $\frac{d}{dx}(a^x) = a^x \ln a$.
+
+---
+
+### Challenge!
+*   Prove that $\frac{d}{dx}(e^x) = e^x$
+*   Do you know $\ln e = 1$?
+
+---
+
+### Example 7
+Find $\frac{dy}{dx}$ if (i) $y = e^{\sin^2 x}$ (ii) $a^{x^3}$
+
+**Solution:**
+
+(i) Differentiate $y = e^{\sin^2 x}$ w.r.t. $x$ and apply the Chain Rule, to obtain:
+
+$$
+\frac{dy}{dx} = e^{\sin^2 x} \frac{d}{dx}(\sin^2 x) \qquad \left(\because \frac{d}{dx}(e^u) = e^u \frac{du}{dx}\right)
+$$
+
+$$
+\frac{dy}{dx} = e^{\sin^2 x} 2\sin x \frac{d}{dx}(\sin x) = 2\sin x e^{\sin^2 x} \cos x
+$$
+
+$$
+= 2\sin x \cos x e^{\sin^2 x}
+$$
+
+(ii) Differentiate $y = a^{x^3}$ w.r.t. $x$ and apply the Chain Rule, to obtain:
+
+$$
+\frac{dy}{dx} = a^{x^3} \ln a \frac{d}{dx}(x^3) \qquad \left(\because \frac{d}{dx}(a^u) = a^u \ln a \cdot \frac{du}{dx}\right)
+$$
+
+$$
+= a^{x^3} \ln a(3x^2)
+$$
+
+$$
+= 3x^2 a^{x^3} \ln a
+$$

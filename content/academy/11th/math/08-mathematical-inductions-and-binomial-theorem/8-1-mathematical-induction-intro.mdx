@@ -1,75 +1,542 @@
 ---
-title: "8.1 Mathematical Induction"
-description: "Principle of mathematical induction, extended induction, and real-life examples."
+title: "8.1 Principle of Mathematical Induction"
+description: "Mathematical induction, induction of hypothesis, extended induction, and real-life modeling applications."
 order: 1
+exercise: "exercise-8-1"
 ---
 
 ## Introduction
 
-Francesco Maurolico used induction to prove that the sum of the first $n$ odd positives is $n^2$. A single **counterexample** can refute a claim (e.g. Euler's $n^2 - n + 41$ fails at $n = 41$). Pattern-spotting is not a proof; induction is.
+In mathematics and theoretical computer science, we often observe patterns across numbers and wish to prove that a given formula or property holds for every positive integer without exception.
 
-Sums of odd numbers suggest $1 + 3 + \cdots + (2n-1) = n^2$, but infinitely many checks are impossible — induction handles this.
+**Francesco Maurolico** (1494–1575) first devised the method of mathematical induction and applied it to prove that the sum of the first $n$ odd positive integers equals $n^2$. In modern computer science, mathematical induction plays a pivotal role in designing, verifying, and analyzing algorithms for correctness and computational complexity.
+
+### The Danger of Incomplete Induction: Euler's Counterexample
+
+A single counterexample is sufficient to disprove any mathematical conjecture.
+
+Consider the quadratic expression proposed by Leonhard Euler (1707–1783):
+$$
+S(n) = n^2 - n + 41
+$$
+Let us evaluate $S(n)$ for the first several natural numbers:
+
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **$S(n)$** | 41 | 43 | 47 | 53 | 61 | 71 | 83 | 97 | 113 | 131 | 151 |
+
+Every single one of these values is a prime number! In fact, $S(n)$ yields a prime number for all integers from $n = 1$ up to $n = 40$.
+
+However, when we test $n = 41$:
+$$
+S(41) = 41^2 - 41 + 41 = 41^2 = 1681 = 41 \times 41
+$$
+which is clearly composite! Thus, testing special cases—no matter how many succeed—never constitutes a mathematical proof. A rigorous deductive technique is required: **Mathematical Induction**.
+
+---
+
+### Sums of Odd Numbers and Inductive Hypothesis
+
+Consider the sum of the first $n$ odd natural numbers:
+
+| $n$ (Number of terms) | Sum of Odd Numbers | Value as a Square |
+| :---: | :--- | :---: |
+| 1 | $1$ | $1^2$ |
+| 2 | $1 + 3 = 4$ | $2^2$ |
+| 3 | $1 + 3 + 5 = 9$ | $3^2$ |
+| 4 | $1 + 3 + 5 + 7 = 16$ | $4^2$ |
+| 5 | $1 + 3 + 5 + 7 + 9 = 25$ | $5^2$ |
+| 6 | $1 + 3 + 5 + 7 + 9 + 11 = 36$ | $6^2$ |
+
+The sequence of sums is $1^2, 2^2, 3^2, 4^2, 5^2, 6^2, \dots$ Each sum equals the square of the number of terms:
+
+$$
+1 + 3 + 5 + \dots + (2n - 1) = n^2 \quad \text{for every } n \in \mathbb{N}
+$$
+
+Because natural numbers are infinite, we cannot verify this statement by testing every number one by one. The Principle of Mathematical Induction bridges this infinite gap in a finite, logical step.
+
+#### Definitions
+
+- **Hypothesis:** An educated conjecture or proposed explanation based on preliminary observation that serves as the foundation for further investigation.
+- **Induction of Hypothesis:** The formal process of formulating and proving a universal proposition based on structured inductive reasoning.
+
+---
 
 ## 8.1 Principle of Mathematical Induction
 
-For a statement $S(n)$ on positive integers:
+Let $S(n)$ be a proposition or statement involving a positive integer $n$. If:
 
-1. **Base case:** $S(1)$ is true.
-2. **Inductive step:** If $S(k)$ is true, then $S(k+1)$ is true.
-3. **Conclusion:** $S(n)$ holds for all positive integers $n$.
+1. **Base Case:** $S(1)$ is true (i.e. the statement holds for $n = 1$).
+2. **Induction of Hypothesis:** Whenever $S(k)$ is assumed true for an arbitrary positive integer $k$, it follows that $S(k + 1)$ is also true.
+3. **Conclusion:** Then $S(n)$ is true for all positive integers $n \in \mathbb{N}$.
+
+### Standard Procedure for Proofs by Induction
+
+1. **Step 1 (Base Case):** Substitute $n = 1$ and verify that the left-hand side equals the right-hand side.
+2. **Step 2 (Inductive Hypothesis):** Assume that the statement is true for $n = k$, writing down the equation $S(k)$.
+3. **Step 3 (Inductive Step):** Show that $S(k + 1)$ is true, either by adding the $(k+1)^{\text{th}}$ term to both sides of $S(k)$ or by performing algebraic manipulations on $S(k)$.
+4. **Step 4 (Conclusion):** Conclude that by the principle of mathematical induction, $S(n)$ holds for all natural numbers $n$.
+
+---
+
+### 8.1.1 Worked Examples: Series and Divisibility
 
 #### Example 1
 
-Prove $3 + 6 + \cdots + 3n = \dfrac{3n(n+1)}{2}$.
+Use mathematical induction to prove that:
+$$
+3 + 6 + 9 + \dots + 3n = \dfrac{3n(n+1)}{2}
+$$
+for every positive integer $n$.
 
-Base $n=1$: $3 = 3$. Assume for $k$; add $3(k+1)$ to get the formula for $k+1$.
+**Solution**
+
+Let $S(n)$ be the given statement:
+$$
+S(n): 3 + 6 + 9 + \dots + 3n = \dfrac{3n(n+1)}{2}
+$$
+
+**Base Case ($n = 1$):**  
+$$
+\text{L.H.S.} = 3(1) = 3
+$$
+$$
+\text{R.H.S.} = \dfrac{3(1)(1+1)}{2} = \dfrac{3(2)}{2} = 3
+$$
+Since $\text{L.H.S.} = \text{R.H.S.}$, $S(1)$ is true. The base case is satisfied.
+
+**Induction of Hypothesis:**  
+Assume $S(n)$ is true for $n = k \in \mathbb{N}$:
+$$
+S(k): 3 + 6 + 9 + \dots + 3k = \dfrac{3k(k+1)}{2} \quad \text{--- (A)}
+$$
+
+Now we want to prove that $S(k+1)$ is true, which is:
+$$
+S(k+1): 3 + 6 + 9 + \dots + 3k + 3(k+1) = \dfrac{3(k+1)(k+2)}{2} \quad \text{--- (B)}
+$$
+
+Adding the next term $3(k+1)$ to both sides of equation (A):
+$$
+\begin{aligned}
+3 + 6 + 9 + \dots + 3k + 3(k+1) &= \dfrac{3k(k+1)}{2} + 3(k+1) \\
+&= 3(k+1)\left[\dfrac{k}{2} + 1\right] \\
+&= 3(k+1)\left[\dfrac{k + 2}{2}\right] \\
+&= \dfrac{3(k+1)(k+2)}{2}
+\end{aligned}
+$$
+
+Thus, $S(k+1)$ is true whenever $S(k)$ is true.
+
+**Conclusion:**  
+Since both the base case and the inductive step are satisfied, by mathematical induction, $S(n)$ is true for all positive integers $n \in \mathbb{N}$.
+
+---
 
 #### Example 2
 
-Prove $1^2 + \cdots + n^2 = \dfrac{n(n+1)(2n+1)}{6}$.
+Use mathematical induction to prove that for any positive integer $n$:
+$$
+1^2 + 2^2 + 3^2 + \dots + n^2 = \dfrac{n(n+1)(2n+1)}{6}
+$$
+
+**Solution**
+
+Let $S(n)$ be the statement:
+$$
+S(n): 1^2 + 2^2 + 3^2 + \dots + n^2 = \dfrac{n(n+1)(2n+1)}{6}
+$$
+
+**Base Case ($n = 1$):**  
+$$
+S(1): 1^2 = \dfrac{1(1+1)(2\cdot 1 + 1)}{6} = \dfrac{1 \cdot 2 \cdot 3}{6} = 1
+$$
+The base case is satisfied.
+
+**Induction of Hypothesis:**  
+Assume that $S(k)$ is true for an arbitrary positive integer $k$:
+$$
+S(k): 1^2 + 2^2 + 3^2 + \dots + k^2 = \dfrac{k(k+1)(2k+1)}{6} \quad \text{--- (A)}
+$$
+
+We must show that $S(k+1)$ holds:
+$$
+S(k+1): 1^2 + 2^2 + \dots + k^2 + (k+1)^2 = \dfrac{(k+1)(k+2)(2k+3)}{6} \quad \text{--- (B)}
+$$
+
+Adding $(k+1)^2$ to both sides of equation (A):
+$$
+\begin{aligned}
+1^2 + 2^2 + \dots + k^2 + (k+1)^2 &= \dfrac{k(k+1)(2k+1)}{6} + (k+1)^2 \\
+&= (k+1)\left[\dfrac{k(2k+1) + 6(k+1)}{6}\right] \\
+&= \dfrac{k+1}{6}\left[2k^2 + k + 6k + 6\right] \\
+&= \dfrac{k+1}{6}\left[2k^2 + 7k + 6\right] \\
+&= \dfrac{(k+1)(k+2)(2k+3)}{6}
+\end{aligned}
+$$
+
+Thus, the formula holds for $k+1$.
+
+**Conclusion:**  
+By mathematical induction, the formula holds for all positive integers $n \in \mathbb{N}$.
+
+---
 
 #### Example 3
 
-Show $\dfrac{n^3 + 2n}{3}$ is an integer for all $n \in \mathbb{N}$.
+Show that $\dfrac{n^3 + 2n}{3}$ represents an integer for all $n \in \mathbb{N}$.
+
+**Solution**
+
+Let $S(n): \dfrac{n^3 + 2n}{3} \in \mathbb{Z}$ for all $n \in \mathbb{N}$.
+
+**Base Case ($n = 1$):**  
+$$
+S(1) = \dfrac{1^3 + 2(1)}{3} = \dfrac{3}{3} = 1 \in \mathbb{Z}
+$$
+The base case holds.
+
+**Induction of Hypothesis:**  
+Assume that $S(k)$ is true, so that $\dfrac{k^3 + 2k}{3} = m$ for some integer $m \in \mathbb{Z}$.
+
+Now for $n = k + 1$:
+$$
+\begin{aligned}
+S(k+1) &= \dfrac{(k+1)^3 + 2(k+1)}{3} \\
+&= \dfrac{(k^3 + 3k^2 + 3k + 1) + (2k + 2)}{3} \\
+&= \dfrac{(k^3 + 2k) + (3k^2 + 3k + 3)}{3} \\
+&= \dfrac{k^3 + 2k}{3} + \dfrac{3(k^2 + k + 1)}{3} \\
+&= \dfrac{k^3 + 2k}{3} + (k^2 + k + 1)
+\end{aligned}
+$$
+
+By assumption, $\dfrac{k^3 + 2k}{3}$ is an integer, and for any $k \in \mathbb{N}$, $k^2 + k + 1$ is also an integer. Since the sum of two integers is an integer, $S(k+1)$ is an integer.
+
+**Conclusion:**  
+By mathematical induction, $\dfrac{n^3 + 2n}{3}$ is an integer for all natural numbers $n$.
+
+---
 
 #### Example 4
 
-Prove $3 + 3\cdot 5 + \cdots + 3\cdot 5^n = \dfrac{3(5^{n+1}-1)}{4}$ for $n \in W$ (base at $n=0$).
+Use mathematical induction to prove that:
+$$
+3 + 3 \cdot 5 + 3 \cdot 5^2 + \dots + 3 \cdot 5^n = \dfrac{3(5^{n+1} - 1)}{4}
+$$
+whenever $n$ is a non-negative integer ($n \in W$).
+
+**Solution**
+
+**Base Case ($n = 0$):**  
+$$
+\text{L.H.S.} = 3 \cdot 5^0 = 3(1) = 3
+$$
+$$
+\text{R.H.S.} = \dfrac{3(5^{0+1} - 1)}{4} = \dfrac{3(5 - 1)}{4} = \dfrac{3(4)}{4} = 3
+$$
+The base case $S(0)$ holds.
+
+**Induction of Hypothesis:**  
+Assume $S(k)$ holds for $k \ge 0$:
+$$
+3 + 3 \cdot 5 + 3 \cdot 5^2 + \dots + 3 \cdot 5^k = \dfrac{3(5^{k+1} - 1)}{4} \quad \text{--- (A)}
+$$
+
+Adding $3 \cdot 5^{k+1}$ to both sides:
+$$
+\begin{aligned}
+3 + 3 \cdot 5 + \dots + 3 \cdot 5^k + 3 \cdot 5^{k+1} &= \dfrac{3(5^{k+1} - 1)}{4} + 3 \cdot 5^{k+1} \\
+&= \dfrac{3(5^{k+1} - 1) + 12 \cdot 5^{k+1}}{4} \\
+&= \dfrac{3 \cdot 5^{k+1} - 3 + 12 \cdot 5^{k+1}}{4} \\
+&= \dfrac{15 \cdot 5^{k+1} - 3}{4} \\
+&= \dfrac{3(5 \cdot 5^{k+1} - 1)}{4} \\
+&= \dfrac{3(5^{k+2} - 1)}{4}
+\end{aligned}
+$$
+
+This matches $S(k+1)$.
+
+**Conclusion:**  
+By mathematical induction, the statement is true for all whole numbers $n \in W$.
+
+---
 
 #### Example 5
 
-Prove $4^n + 6n - 1$ is divisible by $9$ for all $n \in \mathbb{N}$.
+Prove that $4^n + 6n - 1$ is divisible by $9$ for all $n \in \mathbb{N}$.
+
+**Solution**
+
+Let $S(n) = 4^n + 6n - 1$.
+
+**Base Case ($n = 1$):**  
+$$
+S(1) = 4^1 + 6(1) - 1 = 4 + 6 - 1 = 9
+$$
+Since $9$ is divisible by $9$, $S(1)$ is true.
+
+**Induction of Hypothesis:**  
+Assume $S(k)$ is divisible by $9$:
+$$
+S(k) = 4^k + 6k - 1 = 9k_1 \quad \text{for some integer } k_1
+$$
+This implies:
+$$
+4^k = 9k_1 - 6k + 1
+$$
+
+Now for $n = k + 1$:
+$$
+\begin{aligned}
+S(k+1) &= 4^{k+1} + 6(k+1) - 1 \\
+&= 4 \cdot 4^k + 6k + 6 - 1 \\
+&= 4(9k_1 - 6k + 1) + 6k + 5 \\
+&= 36k_1 - 24k + 4 + 6k + 5 \\
+&= 36k_1 - 18k + 9 \\
+&= 9(4k_1 - 2k + 1)
+\end{aligned}
+$$
+
+Since $(4k_1 - 2k + 1)$ is an integer, $S(k+1)$ is a multiple of $9$, hence divisible by $9$.
+
+**Conclusion:**  
+By mathematical induction, $4^n + 6n - 1$ is divisible by $9$ for all $n \ge 1$.
+
+---
 
 #### Example 6
 
-Prove $\displaystyle\sum_{k=1}^{n} \dfrac{1}{(2k-1)(2k+1)} = \dfrac{n}{2n+1}$.
+Use mathematical induction to prove that:
+$$
+\sum_{k=1}^n \dfrac{1}{(2k-1)(2k+1)} = \dfrac{n}{2n+1}
+$$
+whenever $n$ is a positive integer.
 
-### 8.1.1 Extended Mathematical Induction
+**Solution**
 
-Base at integer $i$; if $S(k)$ implies $S(k+1)$ for $k \ge i$, then $S(n)$ for all $n \ge i$.
+**Base Case ($n = 1$):**  
+$$
+\text{L.H.S.} = \dfrac{1}{(2\cdot 1 - 1)(2\cdot 1 + 1)} = \dfrac{1}{1 \cdot 3} = \dfrac{1}{3}
+$$
+$$
+\text{R.H.S.} = \dfrac{1}{2(1) + 1} = \dfrac{1}{3}
+$$
+$S(1)$ holds.
+
+**Induction of Hypothesis:**  
+Assume true for $n = m$:
+$$
+\sum_{k=1}^m \dfrac{1}{(2k-1)(2k+1)} = \dfrac{m}{2m+1}
+$$
+
+For $n = m + 1$:
+$$
+\begin{aligned}
+\sum_{k=1}^{m+1} \dfrac{1}{(2k-1)(2k+1)} &= \dfrac{m}{2m+1} + \dfrac{1}{(2(m+1)-1)(2(m+1)+1)} \\
+&= \dfrac{m}{2m+1} + \dfrac{1}{(2m+1)(2m+3)} \\
+&= \dfrac{m(2m+3) + 1}{(2m+1)(2m+3)} \\
+&= \dfrac{2m^2 + 3m + 1}{(2m+1)(2m+3)} \\
+&= \dfrac{(m+1)(2m+1)}{(2m+1)(2m+3)} \\
+&= \dfrac{m+1}{2m+3} = \dfrac{m+1}{2(m+1)+1}
+\end{aligned}
+$$
+
+**Conclusion:**  
+By the principle of mathematical induction, the identity holds for all $n \in \mathbb{N}$.
+
+---
+
+## 8.1.2 Principle of Extended Mathematical Induction
+
+In some mathematical problems, a proposition is not valid for $n = 1$, but holds for all integers greater than or equal to some specific starting integer $i$ (e.g. $n \ge 2$, or $n \ge -2$, or $n \ge 4$).
+
+**Statement:**  
+Let $i$ be an integer. A statement $S(n)$ for $n \ge i$ is true for all integers $n \ge i$ if:
+1. **Base Case:** $S(i)$ is true.
+2. **Induction of Hypothesis:** For any integer $k \ge i$, if $S(k)$ is true, then $S(k+1)$ is true.
+3. **Conclusion:** $S(n)$ is true for all integers $n \ge i$.
+
+---
+
+### Worked Examples: Extended Induction
 
 #### Example 7
 
-$1 + 3 + \cdots + (2n+5) = (n+3)^2$ for $n \ge -2$.
+Show that $1 + 3 + 5 + \dots + (2n + 5) = (n + 3)^2$ for integral values of $n \ge -2$.
+
+**Solution**
+
+**Base Case ($n = -2$):**  
+$$
+\text{L.H.S.} = 2(-2) + 5 = -4 + 5 = 1
+$$
+$$
+\text{R.H.S.} = (-2 + 3)^2 = 1^2 = 1
+$$
+Thus, $S(-2)$ is true.
+
+**Induction of Hypothesis:**  
+Assume true for $n = k \ge -2$:
+$$
+1 + 3 + 5 + \dots + (2k + 5) = (k + 3)^2 \quad \text{--- (A)}
+$$
+
+Now for $n = k + 1$, the next term is $2(k+1) + 5 = 2k + 7$. Adding $(2k + 7)$ to both sides:
+$$
+\begin{aligned}
+1 + 3 + \dots + (2k + 5) + (2k + 7) &= (k + 3)^2 + (2k + 7) \\
+&= k^2 + 6k + 9 + 2k + 7 \\
+&= k^2 + 8k + 16 \\
+&= (k + 4)^2 = ((k+1) + 3)^2
+\end{aligned}
+$$
+
+**Conclusion:**  
+$S(n)$ is true for all integers $n \ge -2$.
+
+---
 
 #### Example 8
 
-$4^n > 3^n + 4$ for $n \ge 2$.
+Show that the inequality $4^n > 3^n + 4$ is true for integral values of $n \ge 2$.
+
+**Solution**
+
+Let $S(n): 4^n > 3^n + 4$ for $n \ge 2$.
+
+**Base Case ($n = 2$):**  
+$$
+4^2 = 16, \quad 3^2 + 4 = 9 + 4 = 13 \implies 16 > 13
+$$
+Base case $S(2)$ holds.
+
+**Induction of Hypothesis:**  
+Assume true for $k \ge 2$:
+$$
+4^k > 3^k + 4 \quad \text{--- (A)}
+$$
+
+Multiplying both sides of (A) by $4$:
+$$
+\begin{aligned}
+4 \cdot 4^k &> 4(3^k + 4) \\
+4^{k+1} &> (3 + 1)3^k + 16 \\
+4^{k+1} &> 3^{k+1} + 3^k + 16 \\
+4^{k+1} &> 3^{k+1} + 4 + (3^k + 12)
+\end{aligned}
+$$
+Since $k \ge 2$, $3^k + 12 > 0$. Dropping this strictly positive quantity:
+$$
+4^{k+1} > 3^{k+1} + 4
+$$
+
+**Conclusion:**  
+By extended mathematical induction, $4^n > 3^n + 4$ is true for all integers $n \ge 2$.
+
+---
 
 #### Example 9
 
-If $a_n = 2^{2^n} + 1$ and $n > 1$, the last digit of $a_n$ is $7$.
+If $a_n = 2^{2^n} + 1$, show that for all $n > 1$, the unit digit (last digit) of $a_n$ is $7$.
 
-### 8.1.2 Real-Life Applications
+**Solution**
 
-#### Example 10
+**Base Case ($n = 2$):**  
+$$
+a_2 = 2^{2^2} + 1 = 2^4 + 1 = 16 + 1 = 17
+$$
+The unit digit of $17$ is $7$. Thus, the base case holds.
 
-Savings $S(n) = 1000n$ rupees after $n$ months (deposit $1000$ each month).
+**Inductive Hypothesis:**  
+Assume that for $k > 1$, the last digit of $a_k$ is $7$. That is:
+$$
+a_k = 2^{2^k} + 1 = 10m + 7 \implies 2^{2^k} = 10m + 6 \quad (m \in \mathbb{N})
+$$
 
-#### Example 11
+Now for $n = k + 1$:
+$$
+\begin{aligned}
+a_{k+1} &= 2^{2^{k+1}} + 1 = 2^{2^k \cdot 2} + 1 \\
+&= \left(2^{2^k}\right)^2 + 1 \\
+&= (10m + 6)^2 + 1 \\
+&= 100m^2 + 120m + 36 + 1 \\
+&= 100m^2 + 120m + 30 + 7 \\
+&= 10\left(10m^2 + 12m + 3\right) + 7
+\end{aligned}
+$$
 
-Push-ups: day $1$ has $10$, then $+2$ each day; total after $n$ days is $n^2 + 9n$.
+Since $10\left(10m^2 + 12m + 3\right)$ is a multiple of $10$, the unit digit of $a_{k+1}$ is identically $7$.
 
-#### Example 12
+**Conclusion:**  
+By mathematical induction, the unit digit of $a_n$ is $7$ for all integers $n > 1$.
 
-Calorie intake $2500 - 50n$ after $n$ weeks (reduce by $50$ each week).
+---
+
+## 8.1.3 Real-Life Applications of Mathematical Induction
+
+Mathematical induction is widely used to prove deterministic patterns in finance, health routines, and discrete arithmetic progressions.
+
+#### Example 10: Savings Plan
+
+Faris starts a savings plan where he deposits $1{,}000$ rupees into his bank account every month. Using mathematical induction, prove that the total amount saved after $n$ months is:
+$$
+S(n) = 1000 \times n \text{ rupees}
+$$
+where $n \in \mathbb{N}$.
+
+**Solution**
+
+- **Base Case ($n = 1$):** After the first month, Faris saves $1000$ rupees. $S(1) = 1000 \times 1 = 1000$. True.
+- **Induction of Hypothesis:** Assume true for $k$ months: $S(k) = 1000 \times k$.  
+  In the $(k+1)^{\text{th}}$ month, Faris deposits an additional Rs. $1000$:
+  $$
+  S(k+1) = S(k) + 1000 = 1000k + 1000 = 1000(k + 1)
+  $$
+- **Conclusion:** By mathematical induction, total savings after $n$ months is $1000n$ rupees.
+
+---
+
+#### Example 11: Daily Exercise Routine
+
+Ali starts a daily workout where he increases his daily push-ups by $2$ each day. On the first day, he does $10$ push-ups. Prove by mathematical induction that the total cumulative push-ups Ali has completed after $n$ days is:
+$$
+S(n) = n^2 + 9n
+$$
+
+**Solution**
+
+- **Base Case ($n = 1$):** On day 1, Ali completes $10$ push-ups.  
+  $$S(1) = 1^2 + 9(1) = 10$$
+  The base case holds.
+- **Induction of Hypothesis:** Assume the total push-ups after $k$ days is $S(k) = k^2 + 9k$.  
+  On the $(k+1)^{\text{th}}$ day, the number of push-ups done is the arithmetic term $10 + 2k$.  
+  The cumulative total after $k + 1$ days is:
+  $$
+  \begin{aligned}
+  S(k+1) &= S(k) + (10 + 2k) \\
+  &= k^2 + 9k + 2k + 10 \\
+  &= (k^2 + 2k + 1) + (9k + 9) \\
+  &= (k+1)^2 + 9(k+1)
+  \end{aligned}
+  $$
+- **Conclusion:** By induction, total push-ups after $n$ days is $n^2 + 9n$.
+
+---
+
+#### Example 12: Caloric Deficit Plan
+
+Suppose you aim to lose weight by reducing your daily caloric intake by $50$ calories each week. If you start at $2500$ calories, prove by mathematical induction that your daily intake after $n$ weeks is:
+$$
+S(n) = 2500 - 50n \text{ calories}
+$$
+
+**Solution**
+
+- **Base Case ($n = 1$):** After week 1, daily intake is $2500 - 50 = 2450$. $S(1) = 2500 - 50(1) = 2450$. Holds true.
+- **Induction of Hypothesis:** Assume true for week $k$: $S(k) = 2500 - 50k$.  
+  After week $k + 1$, the intake is reduced by another $50$ calories:
+  $$
+  S(k+1) = S(k) - 50 = (2500 - 50k) - 50 = 2500 - 50(k + 1)
+  $$
+- **Conclusion:** By mathematical induction, daily intake after $n$ weeks is $2500 - 50n$ calories.

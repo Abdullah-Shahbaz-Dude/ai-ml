@@ -1,35 +1,197 @@
 ---
-title: "3.3 Trigonometric Integrals and Substitutions"
-description: "Integrals of tangent, cotangent, secant, cosecant, and trigonometric substitutions for radical forms."
+title: "3.3 Trigonometric Substitution"
+description: "Trigonometric substitution using radicals and special integral formulae."
 order: 3
 ---
 
-## Introduction
+## 3.3 Trigonometric Substitution
 
-Trigonometric identities enable integration of powers and products of trigonometric functions, while trigonometric substitutions resolve algebraic integrals containing square roots.
-
-## 3.3 Key Trigonometric Results
-
+Integrals involving the radicals $\sqrt{a^2 - x^2}, \sqrt{a^2 + x^2},$ and $\sqrt{x^2 - a^2}$ (where $a > 0$) can often be evaluated by making a substitution involving a trigonometric function. The objective of trigonometric substitution is to eliminate the radical in the integrand. We do this by using the Pythagorean identities:
 $$
-\begin{aligned}
-\int \tan x \, dx &= \ln|\sec x| + C \\[6pt]
-\int \cot x \, dx &= \ln|\sin x| + C \\[6pt]
-\int \sec x \, dx &= \ln|\sec x + \tan x| + C \\[6pt]
-\int \csc x \, dx &= \ln|\csc x - \cot x| + C
-\end{aligned}
+\sin^2 \theta + \cos^2 \theta = 1 \quad \text{and} \quad \sec^2 \theta - \tan^2 \theta = 1
 $$
 
-### 3.3.1 Trigonometric Substitutions
-- For $\sqrt{a^2 - x^2}$: substitute $x = a\sin\theta$, $\sqrt{a^2 - x^2} = a\cos\theta$.
-- For $\sqrt{a^2 + x^2}$: substitute $x = a\tan\theta$, $\sqrt{a^2 + x^2} = a\sec\theta$.
-- For $\sqrt{x^2 - a^2}$: substitute $x = a\sec\theta$, $\sqrt{x^2 - a^2} = a\tan\theta$.
+**Case 1:** Integrals involving $\sqrt{a^2 - x^2}$ (where, $a > 0$) can frequently be reduced to a simpler form by using the substitution $x = a \sin \theta$.
 
-#### Example 1
+**Case 2:** Integrals involving $\sqrt{a^2 + x^2}$ (where, $a > 0$) can frequently be reduced to a simpler form by using the substitution $x = a \tan \theta$.
 
-Evaluate $\int \frac{dx}{\sqrt{9 - x^2}}$.
+**Case 3:** Finally, integrals involving $\sqrt{x^2 - a^2}$ (where, $a > 0$) can frequently be reduced to a simpler form by using the substitution $x = a \sec \theta$.
 
-**Solution**
-Let $x = 3\sin\theta \implies dx = 3\cos\theta \, d\theta$.
+**Some Special Integrals as Formulae**
+
+(i) $\int \frac{1}{a^2 - x^2} dx = \frac{1}{2a} \ln\left|\frac{a + x}{a - x}\right| + c$  
+(ii) $\int \frac{dx}{\sqrt{a^2 - x^2}} = \sin^{-1}\left(\frac{x}{a}\right) + c$, where $a > 0$
+
+**Proof:**
+
+**(i)** We want to evaluate $\int \frac{1}{a^2 - x^2} dx$  
+The denominator $a^2 - x^2 = (a - x)(a + x)$, so
 $$
-\int \frac{3\cos\theta \, d\theta}{\sqrt{9 - 9\sin^2\theta}} = \int \frac{3\cos\theta}{3\cos\theta} \, d\theta = \int 1 \, d\theta = \theta + C = \arcsin\left(\frac{x}{3}\right) + C
+\int \frac{1}{a^2 - x^2} dx = \int \frac{1}{(a - x)(a + x)} dx
+$$
+$$
+= \frac{1}{2a} \int \frac{(a - x) + (a + x)}{(a - x)(a + x)} dx
+$$
+$$
+= \frac{1}{2a} \int \left[ \frac{(a - x)}{(a - x)(a + x)} + \frac{(a + x)}{(a - x)(a + x)} \right] dx
+$$
+$$
+= \frac{1}{2a} \int \left( \frac{1}{a + x} + \frac{1}{a - x} \right) dx
+$$
+$$
+= \frac{1}{2a} \int \left( \frac{1}{a + x} - \frac{-1}{a - x} \right) dx
+$$
+$$
+= \frac{1}{2a} (\ln|a + x| - \ln|a - x|) + c
+$$
+$$
+= \frac{1}{2a} \ln\left|\frac{a + x}{a - x}\right| + c
+$$
+
+**(ii)** We want to evaluate $\int \frac{1}{\sqrt{a^2 - x^2}} dx$, where $a$ is a positive constant and the domain is $-a < x < a$ so that the square root is real.
+
+Let $x = a \sin \theta, -\frac{\pi}{2} < \theta < \frac{\pi}{2}$, then $dx = a \cos \theta d\theta$.
+
+Also:
+$$
+\sqrt{a^2 - x^2} = \sqrt{a^2 - (a \sin \theta)^2} = \sqrt{a^2 - a^2 \sin^2 \theta} = \sqrt{a^2(1 - \sin^2 \theta)} = \sqrt{a^2 \cos^2 \theta} = a|\cos \theta|
+$$
+On the interval $-\frac{\pi}{2} < \theta < \frac{\pi}{2}$, $\cos \theta > 0$, so $|\cos \theta| = \cos \theta$. Thus, $\sqrt{a^2 - x^2} = a \cos \theta$.
+
+Substitute into the integral:
+$$
+\int \frac{1}{\sqrt{a^2 - x^2}} dx = \int \frac{1}{a \cos \theta} \cdot a \cos \theta d\theta = \int 1 d\theta = \theta + c
+$$
+We have $x = a \sin \theta \implies \sin \theta = \frac{x}{a}$, and since $\theta$ is in the principal range $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, $\theta = \sin^{-1}\left(\frac{x}{a}\right)$.
+
+Thus,
+$$
+\int \frac{1}{\sqrt{a^2 - x^2}} dx = \sin^{-1}\left(\frac{x}{a}\right) + c
+$$
+
+**Challenge!**  
+Prove the given formulae:  
+(i) $\int \frac{1}{x^2 - a^2} dx = \frac{1}{2a} \ln\left|\frac{x - a}{x + a}\right| + c$  
+(ii) $\int \frac{1}{a^2 + x^2} dx = \frac{1}{a} \tan^{-1}\left(\frac{x}{a}\right) + c$  
+(iii) $\int \frac{dx}{\sqrt{a^2 + x^2}} = \ln\left|x + \sqrt{a^2 + x^2}\right| + c$, where $a > 0$  
+(iv) $\int \frac{dx}{\sqrt{x^2 - a^2}} = \ln\left|x + \sqrt{x^2 - a^2}\right| + c$, where $a > 0$  
+(v) $\int \frac{dx}{x\sqrt{x^2 - a^2}} = \frac{1}{a} \sec^{-1}\left(\frac{x}{a}\right) + c$, where $a > 0$
+
+#### Example 22
+
+Evaluate $\int \frac{\sqrt{9 - x^2}}{x^2} dx$
+
+**Solution:** Let $x = 3 \sin \theta$, where $\theta \in \left[-\frac{\pi}{2}, 0\right) \cup \left(0, \frac{\pi}{2}\right]$, then $dx = 3 \cos \theta d\theta$.
+$$
+\sqrt{9 - x^2} = \sqrt{9 - (3 \sin \theta)^2} = \sqrt{9(1 - \sin^2 \theta)} = \sqrt{9 \cos^2 \theta} = 3 \cos \theta
+$$
+$$
+\int \frac{\sqrt{9 - x^2}}{x^2} dx = \int \frac{3 \cos \theta}{(3 \sin \theta)^2} \cdot 3 \cos \theta d\theta = \int \cot^2 \theta d\theta
+$$
+$$
+= \int (\csc^2 \theta - 1) d\theta = -\cot \theta - \theta + c \qquad \dots(1)
+$$
+We have $x = 3 \sin \theta \implies \sin \theta = \frac{x}{3}$. So, $\theta = \sin^{-1}\left(\frac{x}{3}\right)$.
+$$
+\cot \theta = \frac{\cos \theta}{\sin \theta} = \frac{\sqrt{1 - \sin^2 \theta}}{\sin \theta} = \frac{\sqrt{1 - \left(\frac{x}{3}\right)^2}}{\frac{x}{3}} = \frac{\sqrt{9 - x^2}}{x}
+$$
+Thus, equation becomes:
+$$
+\int \frac{\sqrt{9 - x^2}}{x^2} dx = -\frac{\sqrt{9 - x^2}}{x} - \sin^{-1}\left(\frac{x}{3}\right) + c
+$$
+
+#### Example 23
+
+Evaluate $\int \frac{1}{x\sqrt{x^4 + 1}} dx$
+
+**Solution:**
+$$
+\int \frac{1}{x\sqrt{x^4 + 1}} dx = \frac{1}{2} \int \frac{2x}{x^2\sqrt{(x^2)^2 + 1}} dx
+$$
+Let $x^2 = \tan \theta$, where $\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, then $2x dx = \sec^2 \theta d\theta$.
+$$
+= \frac{1}{2} \int \frac{\sec^2 \theta}{\tan \theta \sqrt{\tan^2 \theta + 1}} d\theta = \frac{1}{2} \int \frac{\sec^2 \theta}{\tan \theta \sec \theta} d\theta
+$$
+$$
+= \frac{1}{2} \int \frac{\sec \theta}{\tan \theta} d\theta = \frac{1}{2} \int \csc \theta d\theta = \frac{1}{2} \ln|\csc \theta - \cot \theta| + c
+$$
+$$
+= \frac{1}{2} \ln\left|\sqrt{1 + \cot^2 \theta} - \cot \theta\right| + c = \frac{1}{2} \ln\left|\sqrt{1 + \left(\frac{1}{x^2}\right)^2} - \frac{1}{x^2}\right| + c
+$$
+$$
+= \frac{1}{2} \ln\left|\frac{\sqrt{x^4 + 1}}{x^2} - \frac{1}{x^2}\right| + c = \frac{1}{2} \ln\left|\frac{\sqrt{x^4 + 1} - 1}{x^2}\right| + c
+$$
+
+#### Example 23 (Alternative)
+
+Evaluate $\int \frac{\sqrt{x^2 - 9}}{x} dx$, $(x > 3)$
+
+**Solution:** Let $x = 3 \sec \theta$, then $dx = 3 \sec \theta \tan \theta d\theta$.
+$$
+\int \frac{\sqrt{x^2 - 9}}{x} dx = \int \frac{\sqrt{(3 \sec \theta)^2 - 9}}{3 \sec \theta} \cdot 3 \sec \theta \tan \theta d\theta
+$$
+$$
+= \int \sqrt{9(\sec^2 \theta - 1)} \cdot \tan \theta d\theta = \int 3 \tan \theta \tan \theta d\theta
+$$
+$$
+= 3 \int \tan^2 \theta d\theta = 3 \int (\sec^2 \theta - 1) d\theta = 3(\tan \theta - \theta) + c = 3\left[\sqrt{\sec^2 \theta - 1} - \theta\right] + c
+$$
+$$
+= 3\left[\sqrt{\left(\frac{x}{3}\right)^2 - 1} - \sec^{-1}\left(\frac{x}{3}\right)\right] + c = \sqrt{x^2 - 9} - 3 \sec^{-1}\left(\frac{x}{3}\right) + c
+$$
+
+#### Example 24
+
+Evaluate $\int \frac{(x + 1)e^x}{1 + x^2e^{2x}} dx$
+
+**Solution:** Let $u = xe^x$, then $\frac{du}{dx} = xe^x + e^x(1) \implies du = (x + 1)e^x dx$.
+$$
+\int \frac{(x + 1)e^x}{1 + x^2e^{2x}} dx = \int \frac{(x + 1)e^x}{1 + (xe^x)^2} dx = \int \frac{du}{1 + u^2} = \tan^{-1} u + c = \tan^{-1}(xe^x) + c
+$$
+
+#### Example 26
+
+Evaluate $\int \frac{1}{x\sqrt{1 - x^3}} dx$, $x \in (-\infty, 0) \cup (0, 1)$.
+
+**Solution:**
+$$
+\int \frac{1}{x\sqrt{1 - x^3}} dx = -\frac{1}{3} \int \frac{-3x^2}{x^3\sqrt{1 - x^3}} dx
+$$
+Put $u = \sqrt{1 - x^3} \implies u^2 = 1 - x^3 \implies 2u du = -3x^2 dx$.
+$$
+= -\frac{1}{3} \int \frac{2u}{(1 - u^2)u} du = \frac{2}{3} \int \frac{1}{u^2 - 1} du = \frac{2}{3} \cdot \frac{1}{2(1)} \ln\left|\frac{u - 1}{u + 1}\right| = \frac{1}{3} \ln\left|\frac{\sqrt{1 - x^3} - 1}{\sqrt{1 - x^3} + 1}\right| + c
+$$
+
+#### Example 27
+
+Evaluate $\int \frac{2x}{\sqrt{x^4 + 9}} dx$
+
+**Solution:** Let $u = x^2$, then $du = 2x dx$.  
+The integral becomes:
+$$
+\int \frac{1}{\sqrt{u^2 + 9}} du = \int \frac{1}{\sqrt{u^2 + 3^2}} du = \ln\left|u + \sqrt{u^2 + 3^2}\right| + c = \ln\left|u + \sqrt{u^2 + 9}\right| + c
+$$
+Substitute $u$ with $x^2$:
+$$
+\int \frac{1}{\sqrt{u^2 + 9}} du = \ln\left|x^2 + \sqrt{x^4 + 9}\right| + c
+$$
+
+#### Example 28
+
+Evaluate $\int \frac{dx}{(x - 2)\sqrt{x^2 - 4x + 3}}$
+
+**Solution:** We have $x^2 - 4x + 3$:
+$$
+x^2 - 4x + 3 = (x^2 - 4x + 4) + 3 - 4 = (x - 2)^2 - 1
+$$
+$$
+\int \frac{dx}{(x - 2)\sqrt{x^2 - 4x + 3}} = \int \frac{dx}{(x - 2)\sqrt{(x - 2)^2 - 1}}
+$$
+Let $u = x - 2$, then $du = dx$, the integral becomes:
+$$
+\int \frac{du}{u\sqrt{u^2 - 1}} = \int \frac{du}{u\sqrt{u^2 - 1^2}} = \frac{1}{1} \sec^{-1}\left|\frac{u}{1}\right| + c = \sec^{-1}|u| + c
+$$
+Substitute $u$ with $x - 2$:
+$$
+\int \frac{du}{u\sqrt{u^2 - 1}} = \sec^{-1}|x - 2| + c
 $$

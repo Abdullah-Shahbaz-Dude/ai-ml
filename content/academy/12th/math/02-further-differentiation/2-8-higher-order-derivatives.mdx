@@ -1,0 +1,180 @@
+---
+title: "2.8 Higher-Order Derivatives"
+description: "Notations for higher-order derivatives, successive differentiation, and worked examples."
+order: 8
+exercise: "exercise-2-3"
+---
+
+## 2.8 Higher-Order Derivatives
+
+The derivative $f'$ of a function $f$ is itself a function and hence may have a derivative of its own. If $f'$ is differentiable, then its derivative is denoted by $f''$ and is called the second derivative of $f$. As long as the new function remains differentiable, we can continue the process of differentiating to obtain the third, fourth, fifth, and even higher derivatives of $f$. These successive derivatives are called higher-order derivatives.
+
+The following are the commonly used notations for higher-order derivatives:
+
+| $1^{\text{st}}$ derivative | $2^{\text{nd}}$ derivative | $3^{\text{rd}}$ derivative | $\dots$ | $n^{\text{th}}$ derivative |
+| :--- | :--- | :--- | :--- | :--- |
+| $y'$ | $y''$ | $y'''$ | $\dots$ | $y^{(n)}$ |
+| $\frac{dy}{dx}$ | $\frac{d^2y}{dx^2}$ | $\frac{d^3y}{dx^3}$ | $\dots$ | $\frac{d^ny}{dx^n}$ |
+| $f'(x)$ | $f''(x)$ | $f'''(x)$ | $\dots$ | $f^{(n)}(x)$ |
+| $y_1$ | $y_2$ | $y_3$ | $\dots$ | $y_n$ |
+| $Dy$ | $D^2y$ | $D^3y$ | $\dots$ | $D^ny$ |
+| $\frac{df}{dx}$ | $\frac{d^2f}{dx^2}$ | $\frac{d^3f}{dx^3}$ | $\dots$ | $\frac{d^nf}{dx^n}$ |
+
+---
+
+### Example 11
+Find the higher-order derivatives of the function
+$$
+f(x) = \frac{1}{4}x^4 - x^3 + \frac{1}{2}x^2 - 3
+$$
+
+**Solution:**
+Differentiate $f(x) = \frac{1}{4}x^4 - x^3 + \frac{1}{2}x^2 - 3$ to find its higher-order derivatives.
+
+$$
+f'(x) = \frac{1}{4}4x^3 - 3x^2 + \frac{1}{2}2x - 0
+$$
+
+$$
+f''(x) = 3x^2 - 6x + 1
+$$
+
+$$
+f'''(x) = 6x - 6
+$$
+
+$$
+f^{(4)}(x) = 6
+$$
+
+$$
+f^{(5)}(x) = 0
+$$
+
+$$
+\vdots
+$$
+
+$$
+f^{(n)}(x) = 0 \quad (n \ge 5)
+$$
+
+---
+
+### Example 13
+Find all higher-order derivatives of the function $y = e^{ax}$.
+
+**Solution:** We differentiate $y = e^{ax}$ to find its higher-order derivatives.
+
+$$
+\frac{dy}{dx} = e^{ax} \cdot \frac{d}{dx}(ax) = e^{ax} \cdot a = ae^{ax}
+$$
+
+Differentiate with respect to '$x$', to obtain:
+
+$$
+\frac{d^2y}{dx^2} = a(a \cdot e^{ax}) = a^2 e^{ax}
+$$
+
+$$
+\frac{d^3y}{dx^3} = a^2(e^{ax} \cdot a) = a^3 e^{ax}
+$$
+
+$$
+\frac{d^4y}{dx^4} = a^4 e^{ax}
+$$
+
+$$
+\vdots
+$$
+
+$$
+\frac{d^ny}{dx^n} = a^n e^{ax} \quad (n \ge 1) = a^n y
+$$
+
+---
+
+### Example 12
+If $x = e^{at}$ and $y = e^{2at}$, show that $x^2 \frac{d^2y}{dx^2} - 2y = 0$.
+
+**Solution:** Given: $x = e^{at} \quad \dots(1)$ and $y = e^{2at} \quad \dots(2)$
+
+Differentiate equations (1) and (2) with respect to '$t$', to get:
+
+$$
+\frac{dx}{dt} = ae^{at} \text{ and } \frac{dy}{dt} = 2ae^{2at}
+$$
+
+Using equations (1) and (2), we have:
+
+$$
+\frac{dx}{dt} = ax \text{ and } \frac{dy}{dt} = 2ay
+$$
+
+Apply the Chain Rule to obtain:
+
+$$
+\frac{dy}{dx} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}} = \frac{2ay}{ax}
+$$
+
+$$
+\frac{dy}{dx} = \frac{2y}{x} \quad \dots(3)
+$$
+
+Differentiate with respect to '$x$', to obtain:
+
+$$
+\frac{d^2y}{dx^2} = 2\frac{x \frac{dy}{dx} - y \cdot 1}{x^2}
+$$
+
+Using equation (3), we get:
+
+$$
+= 2\frac{x \cdot \frac{2y}{x} - y}{x^2} = 2\frac{y}{x^2}
+$$
+
+$$
+x^2 \frac{d^2y}{dx^2} = 2y \implies x^2 \frac{d^2y}{dx^2} - 2y = 0
+$$
+
+---
+
+### Example 14:
+Find $y_4$ if $y = \ln\sqrt{\frac{2x-3}{x+1}}$.
+
+**Solution:** We are given: $y = \ln\sqrt{\frac{2x-3}{x+1}}$
+
+Before differentiating we apply properties of logarithm:
+
+$$
+y = \frac{1}{2} \ln\left(\frac{2x-3}{x+1}\right) = \frac{1}{2}[\ln(2x-3) - \ln(x+1)]
+$$
+
+$$
+y_1 = \frac{1}{2}\left(\frac{2}{2x-3} - \frac{1}{x+1}\right) \qquad \text{(By differentiating w.r.t. } x)
+$$
+
+$$
+= \frac{1}{2}\left(2(2x-3)^{-1} - (x+1)^{-1}\right)
+$$
+
+$$
+y_2 = \frac{1}{2}\left(-2(2x-3)^{-2} + (x+1)^{-2}\right) \qquad \text{(By differentiating w.r.t. } x)
+$$
+
+$$
+y_3 = \frac{1}{2}\left(4(2x-3)^{-3} - 2(x+1)^{-3}\right) \qquad \text{(By differentiating w.r.t. } x)
+$$
+
+$$
+y_4 = \frac{1}{2}\left(-12(2x-3)^{-4} + 6(x+1)^{-4}\right) \qquad \text{(By differentiating w.r.t. } x)
+$$
+
+$$
+y_4 = \frac{1}{2}\left[\frac{-12}{(2x-3)^4} + \frac{6}{(x+1)^4}\right] = \frac{-6}{(2x-3)^4} + \frac{3}{(x+1)^4}
+$$
+
+---
+
+### Challenge!
+Find $y_{10}$ in example 16.

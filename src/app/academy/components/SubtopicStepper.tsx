@@ -122,7 +122,7 @@ export default function SubtopicStepper({
             const completed = idx < currentIndex;
             return (
               <button
-                key={sec.id}
+                key={`${sec.id}-${idx}`}
                 type="button"
                 onClick={() => onSelect(idx)}
                 className={`group flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium transition-all cursor-pointer shrink-0 ${

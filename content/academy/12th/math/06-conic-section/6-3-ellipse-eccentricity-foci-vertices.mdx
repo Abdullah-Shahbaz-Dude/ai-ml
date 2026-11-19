@@ -1,36 +1,190 @@
 ---
 title: "6.3 The Ellipse"
-description: "Standard equation of an ellipse, eccentricity e < 1, major and minor axes, foci, vertices, and directrices."
+description: "Standard equation of an ellipse, eccentricity e < 1, major and minor axes, foci, vertices, directrices, and equations of tangent and normal."
 order: 3
+exercise: exercise-6-4
 ---
 
-## Introduction
+## Introduction to the Ellipse
 
-An ellipse is the locus of a point that moves such that the ratio of its distance from a focus to its distance from a directrix is a constant $e < 1$ (eccentricity). Equivalently, it is the set of points where the sum of distances to two foci is constant: $PF_1 + PF_2 = 2a$.
+An **ellipse** is one of the fundamental conic sections formed by intersecting a right circular cone with a plane that slices entirely through one nappe at an angle inclined to the axis.
 
-## 6.3 Standard Ellipse Formulation
+In analytic geometry, the ellipse can be formulated through two equivalent geometric definitions:
+
+1. **Focus-Directrix Definition:**
+   The locus of a point $P(x, y)$ that moves such that the ratio of its distance from a fixed point (the **focus**) to its perpendicular distance from a fixed straight line (the **directrix**) is a constant $e < 1$ called the **eccentricity**:
+   $$
+   \frac{|PF|}{|PM|} = e < 1
+   $$
+
+2. **Bifocal (Focal Radii) Definition:**
+   The locus of a point $P(x, y)$ such that the sum of its distances from two fixed points $F'$ and $F$ (the **foci**) is a constant $2a$ (where $2a > |F'F|$):
+   $$
+   |PF'| + |PF| = 2a
+   $$
+
+---
+
+## 6.3 Standard Form of the Equation of an Ellipse
+
+Placing the foci symmetrically on the $x$-axis at $F'(-c, 0)$ and $F(c, 0)$, the origin $(0, 0)$ becomes the centre of the ellipse. Setting the sum of focal distances to $2a$:
 
 $$
-\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1, \quad (a > b > 0)
+\sqrt{(x + c)^2 + y^2} + \sqrt{(x - c)^2 + y^2} = 2a
 $$
 
-### 6.3.1 Key Properties ($a > b$)
-- **Relation:** $b^2 = a^2(1 - e^2) \implies c^2 = a^2 - b^2$, where $c = ae$.
-- **Eccentricity:** $e = \dfrac{c}{a} = \dfrac{\sqrt{a^2 - b^2}}{a} < 1$.
-- **Foci:** $(\pm c, 0) = (\pm ae, 0)$.
-- **Vertices:** $(\pm a, 0)$.
-- **Major Axis:** Length $2a$ along $x$-axis.
-- **Minor Axis:** Length $2b$ along $y$-axis.
-- **Directrices:** $x = \pm \dfrac{a}{e}$.
-- **Length of Latus Rectum:** $\dfrac{2b^2}{a}$.
+Isolating one radical, squaring, simplifying, and defining $b^2 = a^2 - c^2$ (since $a > c \implies a^2 - c^2 > 0$), we obtain the standard equation:
 
-#### Example 1
+$$
+\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \qquad (a > b > 0)
+$$
 
-Find the foci, vertices, and eccentricity of $\dfrac{x^2}{25} + \dfrac{y^2}{16} = 1$.
+where:
+$$
+c^2 = a^2 - b^2 \implies c = \sqrt{a^2 - b^2}
+$$
 
-**Solution**
-Here $a^2 = 25 \implies a = 5$, and $b^2 = 16 \implies b = 4$.
-1. $c = \sqrt{a^2 - b^2} = \sqrt{25 - 16} = \sqrt{9} = 3$.
-2. Eccentricity: $e = \dfrac{c}{a} = \dfrac{3}{5} = 0.6$.
-3. Foci: $(\pm 3, 0)$.
-4. Vertices: $(\pm 5, 0)$.
+---
+
+### 6.3.1 Key Features of the Ellipse
+
+* **Centre:** The midpoint of the focal segment, $C(0, 0)$.
+* **Vertices:** Setting $y = 0$ gives $x = \pm a$. The points $A'(-a, 0)$ and $A(a, 0)$ are the **vertices**.
+* **Major Axis:** The line segment $A'A$ connecting the vertices along the $x$-axis. Length $= 2a$.
+* **Minor Axis:** Setting $x = 0$ gives $y = \pm b$. The segment $B'B$ connecting $B'(0, -b)$ and $B(0, b)$ is the **minor axis**. Length $= 2b$.
+* **Foci:** The points $F'(-c, 0)$ and $F(c, 0)$, where $c = ae$.
+* **Eccentricity:**
+  $$
+  e = \frac{c}{a} = \frac{\sqrt{a^2 - b^2}}{a} < 1
+  $$
+* **Directrices:** Two straight lines perpendicular to the major axis given by:
+  $$
+  x = \pm \frac{a}{e}
+  $$
+* **Latus Rectum:** The focal chords perpendicular to the major axis. The length of each latus rectum is:
+  $$
+  \text{Length of Latus Rectum} = \frac{2b^2}{a}
+  $$
+* **Parametric Equations:**
+  $$
+  x = a \cos \theta, \quad y = b \sin \theta \quad (0 \le \theta < 2\pi)
+  $$
+
+---
+
+### Horizontal vs. Vertical Ellipse
+
+| Feature | Horizontal Major Axis ($a > b$) | Vertical Major Axis ($a > b$) |
+| :--- | :--- | :--- |
+| **Standard Equation** | $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$ | $\dfrac{y^2}{a^2} + \dfrac{x^2}{b^2} = 1$ |
+| **Centre** | $(0, 0)$ | $(0, 0)$ |
+| **Major Axis** | Along $x$-axis, length $2a$ | Along $y$-axis, length $2a$ |
+| **Minor Axis** | Along $y$-axis, length $2b$ | Along $x$-axis, length $2b$ |
+| **Vertices** | $(\pm a, 0)$ | $(0, \pm a)$ |
+| **Foci** | $(\pm c, 0)$ | $(0, \pm c)$ |
+| **Directrices** | $x = \pm \dfrac{a}{e}$ | $y = \pm \dfrac{a}{e}$ |
+| **Eccentricity** | $e = \dfrac{c}{a} = \dfrac{\sqrt{a^2 - b^2}}{a}$ | $e = \dfrac{c}{a} = \dfrac{\sqrt{a^2 - b^2}}{a}$ |
+| **Length of Latus Rectum** | $\dfrac{2b^2}{a}$ | $\dfrac{2b^2}{a}$ |
+
+#### Translated Forms (Centre at $(h, k)$)
+
+1. **Horizontal Major Axis:**
+   $$
+   \frac{(x - h)^2}{a^2} + \frac{(y - k)^2}{b^2} = 1
+   $$
+   Vertices: $(h \pm a, k)$, Foci: $(h \pm c, k)$, Directrices: $x = h \pm \frac{a}{e}$.
+
+2. **Vertical Major Axis:**
+   $$
+   \frac{(y - k)^2}{a^2} + \frac{(x - h)^2}{b^2} = 1
+   $$
+   Vertices: $(h, k \pm a)$, Foci: $(h, k \pm c)$, Directrices: $y = k \pm \frac{a}{e}$.
+
+---
+
+## 6.3.2 Tangents and Normals to the Ellipse
+
+### Example 22 (Textbook)
+
+**Find equation of the tangent and normal to the ellipse $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ at the point $(x_1, y_1)$.**
+
+**Solution:**
+
+Equation of the ellipse is:
+$$
+\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1
+$$
+
+Differentiating implicitly with respect to $x$:
+$$
+\frac{2x}{a^2} + \frac{2y}{b^2}\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{b^2}{a^2}\frac{x}{y}
+$$
+
+Thus, the slope at $(x_1, y_1)$ is:
+$$
+\left(\frac{dy}{dx}\right)_{(x_1, y_1)} = -\frac{b^2x_1}{a^2y_1}
+$$
+
+#### Equation of the Tangent:
+Using point-slope form:
+$$
+y - y_1 = -\frac{b^2x_1}{a^2y_1}(x - x_1)
+$$
+
+Multiplying through by $\frac{y_1}{b^2}$:
+$$
+\frac{yy_1}{b^2} - \frac{y_1^2}{b^2} = -\frac{xx_1}{a^2} + \frac{x_1^2}{a^2}
+$$
+
+Rearranging:
+$$
+\frac{xx_1}{a^2} + \frac{yy_1}{b^2} = \frac{x_1^2}{a^2} + \frac{y_1^2}{b^2}
+$$
+
+Since $(x_1, y_1)$ lies on the ellipse, it satisfies the ellipse equation:
+$$
+\frac{x_1^2}{a^2} + \frac{y_1^2}{b^2} = 1
+$$
+
+Hence, the equation of the tangent is:
+$$
+\frac{xx_1}{a^2} + \frac{yy_1}{b^2} = 1
+$$
+
+#### Equation of the Normal:
+The normal is perpendicular to the tangent at $(x_1, y_1)$. Its slope is the negative reciprocal of the tangent's slope:
+$$
+m_{\text{normal}} = \frac{a^2y_1}{b^2x_1}
+$$
+
+Thus:
+$$
+y - y_1 = \frac{a^2y_1}{b^2x_1}(x - x_1)
+$$
+
+Multiplying through by $b^2x_1$:
+$$
+b^2x_1y - b^2x_1y_1 = a^2y_1x - a^2x_1y_1
+$$
+
+Rearranging terms:
+$$
+a^2y_1x - b^2x_1y = x_1y_1(a^2 - b^2)
+$$
+
+Dividing both sides by $x_1y_1$ (assuming $x_1 \neq 0, y_1 \neq 0$):
+$$
+\frac{a^2x}{x_1} - \frac{b^2y}{y_1} = a^2 - b^2
+$$
+
+---
+
+## Exercise 6.4 Curriculum Mapping
+
+The concepts developed in this section directly solve the problems in [Exercise 6.4](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-4.mdx):
+
+* **Question 1:** Constructing ellipse equations given foci $(0, \pm 5)$ and minor axis $8$; vertices $(-2, 5), (-2, -3)$ and foci $(-2, 4), (-2, -2)$; vertices $(\pm 6, 0)$ and $e = 2/3$; or centre $(-3, 1)$ with axis lengths $10$ and $6$.
+* **Question 2:** Finding centre, foci, vertices, eccentricity, and directrices for $4x^2 + 9y^2 = 36$ and $4x^2 + 24x + 9y^2 - 36y + 36 = 0$.
+* **Question 3:** Deriving the locus where $|PF_1| + |PF_2| = 10$ with foci $(\pm 3, 0)$.
+* **Questions 4–8:** Geometric tangency to coordinate axes, circumscribed and inscribed rectangles, distance optimization from $P(3\cos\theta, 2\sin\theta)$, and minimum distance to the line $x + y = 6$.
+* **Questions 9–13:** Condition of tangency $c^2 = a^2m^2 + b^2$, classification of lines as secant/tangent/external, and the focal-axis intercept identity $\frac{a^2}{|CP|^2} + \frac{b^2}{|CQ|^2} = 1$.

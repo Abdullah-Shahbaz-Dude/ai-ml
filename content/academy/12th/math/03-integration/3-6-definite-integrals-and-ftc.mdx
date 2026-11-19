@@ -1,39 +1,127 @@
 ---
-title: "3.6 Definite Integrals and Fundamental Theorem of Calculus"
-description: "Riemann sums, the Fundamental Theorem of Calculus, and algebraic properties of definite integrals."
+title: "3.6 The Definite Integral & Properties"
+description: "Definition of the definite integral, Fundamental Theorems of Calculus, substitution, parts, and properties."
 order: 6
 ---
 
-## Introduction
+## 3.6 The Definite Integral
 
-A definite integral computes the accumulated value or signed area of a function over a closed interval $[a, b]$.
-
-## 3.6 Fundamental Theorem of Calculus (FTC)
-
-If $f$ is continuous on $[a, b]$ and $F$ is any antiderivative of $f$ ($F' = f$):
-
+**Definition:** Let $f$ be a continuous function on the closed interval $[a, b]$. The **definite integral** of $f$ from $a$ to $b$ is defined as:
 $$
-\int_a^b f(x) \, dx = [F(x)]_a^b = F(b) - F(a)
+\int_a^b f(x) dx = F(b) - F(a)
+$$
+where $F'(x) = f(x)$.  
+Here, $a$ is the **lower limit** and $b$ the **upper limit** of the integration.
+
+**Remark:** The value of a definite integral is a real number, not a family of functions, as is the case for indefinite integrals. The numbers $a$ and $b$ are the **limits of integration**.
+
+**Theorem 3.2: First Fundamental Theorem of Calculus (FTC)**  
+If $f$ is continuous on $[a, b]$ and $F(x) = \int_a^x f(t) dt$ for every $x$ in $[a, b]$, then $F'(x) = f(x)$, on $[a, b]$.  
+The derivative with respect to upper limit of the integral of $f$ is just $f(x)$.
+
+**Theorem 3.3: Second Fundamental Theorem of Calculus (FTC)**  
+If $f$ is continuous on $[a, b]$ and $F'(x) = f(x)$ on $[a, b]$, then:
+$$
+\int_a^b f(x) dx = F(b) - F(a).
 $$
 
-### 3.6.1 Key Properties
-1. $\int_a^b f(x) \, dx = -\int_b^a f(x) \, dx$
-2. $\int_a^a f(x) \, dx = 0$
-3. $\int_a^b f(x) \, dx = \int_a^c f(x) \, dx + \int_c^b f(x) \, dx$
-4. If $f$ is an **odd function** ($f(-x) = -f(x)$):
-   $$
-   \int_{-a}^a f(x) \, dx = 0
-   $$
-5. If $f$ is an **even function** ($f(-x) = f(x)$):
-   $$
-   \int_{-a}^a f(x) \, dx = 2 \int_0^a f(x) \, dx
-   $$
+#### Example 44
 
-#### Example 1
+Evaluate: $\int_{-1}^1 (x^5 + 1) dx$
 
-Evaluate $\int_0^2 (3x^2 + 1) \, dx$.
-
-**Solution**
+**Solution:**
 $$
-\int_0^2 (3x^2 + 1) \, dx = \left[x^3 + x\right]_0^2 = (2^3 + 2) - (0^3 + 0) = 10 - 0 = 10
+\int_{-1}^1 (x^5 + 1) dx = \left( \frac{x^{5+1}}{5+1} + x \right)_{-1}^1 = \left( \frac{x^6}{6} + x \right)_{-1}^1
+$$
+$$
+= \left( \frac{(1)^6}{6} + 1 \right) - \left( \frac{(-1)^6}{6} + (-1) \right) = \frac{1}{6} + 1 - \frac{1}{6} + 1 = 2
+$$
+
+#### Example 45
+
+Evaluate $\int_0^{\pi/4} \frac{\sec \theta}{\sin \theta + \cos \theta} d\theta$
+
+**Solution:**
+$$
+\int_0^{\pi/4} \frac{\sec \theta}{\sin \theta + \cos \theta} d\theta = \int_0^{\pi/4} \frac{\sec \theta}{\cos \theta(\tan \theta + 1)} d\theta = \int_0^{\pi/4} \frac{\sec^2 \theta}{1 + \tan \theta} d\theta
+$$
+$$
+= \left[ \ln|1 + \tan \theta| \right]_0^{\pi/4} = \ln\left|1 + \tan\frac{\pi}{4}\right| - \ln|1 + 0| = \ln|1 + 1| - 0 = \ln 2
+$$
+
+#### Example 46
+
+Evaluate $\int_0^{\sqrt{7}} \frac{x}{\sqrt{x^2 + 9}} dx$
+
+**Solution:** Let $f(x) = x^2 + 9$, then $f'(x) = 2x$, so:
+$$
+\int_0^{\sqrt{7}} \frac{x}{\sqrt{x^2 + 9}} dx = \frac{1}{2} \int_0^{\sqrt{7}} (x^2 + 9)^{-\frac{1}{2}} (2x) dx = \frac{1}{2} \left[ \frac{(x^2 + 9)^{\frac{1}{2}}}{\frac{1}{2}} \right]_0^{\sqrt{7}}
+$$
+$$
+= \left[ \sqrt{x^2 + 9} \right]_0^{\sqrt{7}} = \left[ \sqrt{7 + 9} - \sqrt{0 + 9} \right] = \sqrt{16} - \sqrt{9} = 4 - 3 = 1
+$$
+
+**Substitution in a Definite Integral (Change of variables)**
+
+Suppose that $g$ is differentiable function on $[a, b]$. Also suppose that $f$ is continuous on the range of $g$. Then:
+$$
+\int_a^b f(g(x))g'(x) dx = \int_{g(a)}^{g(b)} f(u) du
+$$
+
+#### Example 47
+
+Evaluate $\int_0^2 2x e^{x^2} dx$
+
+**Solution:** Let $g(x) = x^2$. Then $g'(x) = 2x$.  
+The integrand is $e^{x^2} \cdot 2x = f(g(x)) \cdot g'(x)$ with $f(u) = e^u$.  
+When $x = 0$, $u = g(0) = 0^2 = 0$.  
+When $x = 2$, $u = g(2) = 2^2 = 4$.  
+Therefore,
+$$
+\int_0^2 2x e^{x^2} dx = \int_0^4 e^u du = \left[ e^u \right]_0^4 = e^4 - e^0 = e^4 - 1
+$$
+
+**Integration by Parts Formula for Definite Integrals**
+
+Let $f(x)$ and $g(x)$ be functions with continuous derivatives on the interval $[a, b]$. Then the integration by parts formula for definite integrals is:
+$$
+\int_a^b f(x)g(x) dx = \left[ f(x) \int g(x) dx \right]_a^b - \int_a^b \left( \int g(x) dx \right) f'(x) dx
+$$
+
+#### Example 48
+
+If $f(0) = f(\pi) = 0$, show that $\int_0^\pi f(x) \sin x dx = -\int_0^\pi f''(x) \sin x dx$
+
+**Solution:** $\int_0^\pi f(x) \sin x dx$ Applying integration by parts:
+$$
+= \left[ f(x)(-\cos x) \right]_0^\pi - \int_0^\pi f'(x)(-\cos x) dx = -f(\pi)\cos \pi + f(0)\cos 0 + \int_0^\pi f'(x) \cos x dx
+$$
+$$
+= -(0)(-1) + (0)(1) + \left[ f'(x) \sin x \right]_0^\pi - \int_0^\pi \sin x \cdot f''(x) dx
+$$
+$$
+= 0 + 0 + f'(\pi)\sin(\pi) - f'(0)\sin(0) - \int_0^\pi f''(x) \sin x dx
+$$
+$$
+= f'(\pi)(0) - f'(0)(0) - \int_0^\pi f''(x) \sin x dx = -\int_0^\pi f''(x) \sin x dx
+$$
+
+## 3.6.1 Properties of the Definite Integrals
+
+Throughout this section, assume $f$ is a continuous function on the given interval.
+
+**Property-I:** $\int_a^b f(x) dx = \int_a^b f(t) dt$.
+
+**Property-II:** $\int_a^b f(x) dx = -\int_b^a f(x) dx$.
+
+**Property-III:** $\int_a^b f(x) dx = \int_a^c f(x) dx + \int_c^b f(x) dx$, where $a < c < b$.  
+This result can be generalized as follows:
+$$
+\int_a^b f(x) dx = \int_{c_0}^{c_1} f(x) dx + \int_{c_1}^{c_2} f(x) dx + \dots + \int_{c_{n-1}}^{c_n} f(x) dx + \int_{c_n}^b f(x) dx
+$$
+where $a < c_1 < c_2 < c_3 < \dots < c_{n-1} < c_n < b$.
+
+**Remember!**
+$$
+\int_a^a f(x) dx = 0
 $$

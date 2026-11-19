@@ -1,53 +1,174 @@
 ---
-title: "8.3 Newton-Raphson Method"
-description: "Open-bracket tangent method for root finding with quadratic rate of convergence."
+title: "8.3 Trapezium (Trapezoidal) Rule"
+description: "Numerical estimation of definite integrals using the Trapezium (Trapezoidal) Rule."
 order: 3
 ---
 
-## Introduction
+## 8.4 Estimating the Value of a Definite Integral
 
-The Newton-Raphson method is one of the most widely used root-finding algorithms due to its rapid (quadratic) convergence near simple roots.
+In many practical problems, however, the objective is to evaluate a definite integral of a function over a given interval. Similar to nonlinear equations, definite integrals are not always easy to evaluate analytically, and in some cases exact solutions are impossible to obtain using standard integration techniques.
 
-## 8.3 Formula and Derivation
+For example, the integrals:
 
-Starting with an initial estimate $x_0$, the tangent line to $y = f(x)$ at $(x_0, f(x_0))$ has equation:
+1. $\int_0^1 e^{-x^2} \, dx$
+2. $\int_0^\pi \sin(x^2) \, dx$
 
-$$
-y - f(x_0) = f'(x_0)(x - x_0)
-$$
+cannot be evaluated easily by elementary methods. In such situations, numerical methods are used to estimate the value of definite integrals with reasonable accuracy. One of the important numerical methods used for this purpose is the **Trapezium Rule**, which will be developed and applied in this section.
 
-Setting $y = 0$ to find the $x$-intercept $x_1$:
+### 8.4.1 Trapezium (Trapezoidal) Rule
 
-$$
-x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}
-$$
+Consider a continuous function $f(x) \ge 0$ on $[a, b]$.
 
-In general:
+Let $h = \dfrac{b - a}{n}$ for some positive integer $n$. Divide the interval $[a, b]$ into $n$ subintervals of equal length $h$ as follows:
 
 $$
-x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \quad (f'(x_n) \neq 0)
+[a, a + h], [a + h, a + 2h], [a + 2h, a + 3h], \dots, [a + (n - 1)h, a + nh = b]
 $$
 
-### 8.3.1 Order of Convergence
-The Newton-Raphson method has **quadratic convergence** (order $2$): the number of correct decimal places roughly doubles with each iteration.
+Let $x_i = a + ih$ for $i = 0, 1, 2, \dots, n$. In this way, the subintervals can be written as:
+
+$$
+[a = x_0, x_1], [x_1, x_2], [x_2, x_3], \dots, [x_{n-1}, x_n = b]
+$$
+
+The function values $f(x_0), f(x_1), f(x_2), \dots, f(x_n)$ at the end points of each subinterval represent the lengths of parallel sides of $n$ trapeziums. The length of the base of each trapezium is $h$, that is, the distance between the parallel sides of these trapeziums.
+
+Thus, the areas of these trapeziums are given by:
+
+$$
+A_i = \frac{h}{2}[f(x_{i-1}) + f(x_i)], \quad i = 1, 2, \dots, n
+$$
+
+Since the value of the definite integral $\int_a^b f(x) \, dx$ is approximately equal to the sum of the areas of the trapeziums, we have:
+
+$$
+\begin{aligned}
+\int_a^b f(x) \, dx &\approx \sum_{i=1}^n A_i = A_1 + A_2 + A_3 + \dots + A_n \\[8pt]
+&= \frac{h}{2}[f(x_0) + f(x_1)] + \frac{h}{2}[f(x_1) + f(x_2)] + \frac{h}{2}[f(x_2) + f(x_3)] + \dots + \frac{h}{2}[f(x_{n-1}) + f(x_n)] \\[8pt]
+&= \frac{h}{2}[f(x_0) + 2f(x_1) + 2f(x_2) + \dots + 2f(x_{n-1}) + f(x_n)]
+\end{aligned}
+$$
+
+Hence,
+
+$$
+\int_a^b f(x) \, dx \approx \frac{h}{2}[f(x_0) + 2f(x_1) + 2f(x_2) + \dots + 2f(x_{n-1}) + f(x_n)]
+$$
+
+> **Note**
+> 1. The accuracy of the approximation improves as $n$ is taken sufficiently large, because increasing the number of trapeziums reduces the gap between the exact area and the approximated area.
+> 2. While applying the Trapezium Rule, the values obtained from the calculator should be rounded to at least four decimal places to maintain accuracy in the final result.
+> 3. Although the rule is motivated using a positive function only to represent area, it is generally true for any continuous function on $[a, b]$ including those that take negative values. In such cases, each trapezium approximates the signed area, and the sum provides a reliable estimate of the integral.
 
 #### Example 1
 
-Calculate $\sqrt{7}$ to three decimal places using the Newton-Raphson method.
+Use trapezium rule to approximate the definite integral $\int_0^1 e^{-x^2} \, dx$ by dividing the closed interval $[0, 1]$ into 7 subintervals of equal length.
 
 **Solution**
-Let $x = \sqrt{7} \implies x^2 - 7 = 0$. So $f(x) = x^2 - 7$ and $f'(x) = 2x$.
-Iteration formula:
+
+Here, $f(x) = e^{-x^2}$, with $a = 0, b = 1, n = 7$.
+
+**Continuity:**
+
 $$
-x_{n+1} = x_n - \frac{x_n^2 - 7}{2x_n} = \frac{x_n^2 + 7}{2x_n}
+f(c) = \lim_{x \to c}(e^{-x^2}) \quad \forall c \in [0, 1] \implies f(x) = e^{-x^2} \text{ is continuous on } [0, 1].
 $$
-Start with $x_0 = 2.5$:
+
+**Step size:**
+
 $$
-x_1 = \frac{(2.5)^2 + 7}{2(2.5)} = \frac{6.25 + 7}{5} = \frac{13.25}{5} = 2.65
+h = \frac{b - a}{n} = \frac{1 - 0}{7} = \frac{1}{7} \approx 0.1429
 $$
+
+**Compute function values (rounded to 4 decimal places):**
+- $x_0 = 0 \implies f(0) = 1$
+- $x_1 = \frac{1}{7} \implies f\left(\frac{1}{7}\right) = e^{-1/49} \approx 0.9798$
+- $x_2 = \frac{2}{7} \implies f\left(\frac{2}{7}\right) = e^{-4/49} \approx 0.9216$
+- $x_3 = \frac{3}{7} \implies f\left(\frac{3}{7}\right) = e^{-9/49} \approx 0.8322$
+- $x_4 = \frac{4}{7} \implies f\left(\frac{4}{7}\right) = e^{-16/49} \approx 0.7214$
+- $x_5 = \frac{5}{7} \implies f\left(\frac{5}{7}\right) = e^{-25/49} \approx 0.6004$
+- $x_6 = \frac{6}{7} \implies f\left(\frac{6}{7}\right) = e^{-36/49} \approx 0.4797$
+- $x_7 = 1 \implies f(1) = e^{-1} \approx 0.3679$
+
+**Apply Trapezium Rule:**
+
 $$
-x_2 = \frac{(2.65)^2 + 7}{2(2.65)} = \frac{7.0225 + 7}{5.3} \approx 2.64575
+\begin{aligned}
+\int_0^1 e^{-x^2} \, dx &\approx \frac{1}{14} \left[ 1 + 2(0.9798 + 0.9216 + 0.8322 + 0.7214 + 0.6004 + 0.4797) + 0.3679 \right] \\[8pt]
+&= \frac{1}{14}[1 + 2(4.5351) + 0.3679] \\[8pt]
+&= \frac{1}{14}[1 + 9.0702 + 0.3679] = \frac{10.4381}{14} \approx 0.7456
+\end{aligned}
 $$
+
+Hence,
+
 $$
-\sqrt{7} \approx 2.646
+\int_0^1 e^{-x^2} \, dx \approx 0.7456
 $$
+
+#### Example 2
+
+Use Trapezium Rule to approximate the definite integral:
+
+$$
+\int_0^6 \frac{x}{1 + x^2} \, dx
+$$
+
+by subdividing the closed interval $[0, 6]$ into subintervals each of length 1. Also compare the answer by solving the integral using the Fundamental Theorem of Calculus.
+
+**Solution**
+
+Given: $a = 0, b = 6, h = 1$.
+
+**Number of subintervals:**
+
+$$
+n = \frac{b - a}{h} = \frac{6 - 0}{1} = 6
+$$
+
+**Points:** $x_0 = 0, x_1 = 1, x_2 = 2, x_3 = 3, x_4 = 4, x_5 = 5, x_6 = 6$.
+
+**Function:** $f(x) = \dfrac{x}{1 + x^2}$.
+
+**Continuity:**
+
+$$
+f(c) = \lim_{x \to c}\left(\frac{x}{1 + x^2}\right) \quad \forall c \in [0, 6] \implies f(x) \text{ is continuous on } [0, 6].
+$$
+
+**Compute function values (4 decimal places):**
+- $f(0) = \frac{0}{1 + 0} = 0.0000$
+- $f(1) = \frac{1}{1 + 1} = 0.5000$
+- $f(2) = \frac{2}{1 + 4} = 0.4000$
+- $f(3) = \frac{3}{1 + 9} = 0.3000$
+- $f(4) = \frac{4}{1 + 16} = \frac{4}{17} \approx 0.2353$
+- $f(5) = \frac{5}{1 + 25} = \frac{5}{26} \approx 0.1923$
+- $f(6) = \frac{6}{1 + 36} = \frac{6}{37} \approx 0.1622$
+
+**Apply Trapezium Rule:**
+
+$$
+\begin{aligned}
+\int_0^6 \frac{x}{1 + x^2} \, dx &\approx \frac{1}{2} \left[ 0 + 2(0.5000 + 0.4000 + 0.3000 + 0.2353 + 0.1923) + 0.1622 \right] \\[8pt]
+&= 0.5 [2(1.6276) + 0.1622] \\[8pt]
+&= 0.5(3.2552 + 0.1622) = 0.5(3.4174) = 1.7087
+\end{aligned}
+$$
+
+**Exact Value using Fundamental Theorem of Calculus:**
+
+$$
+\begin{aligned}
+\int_0^6 \frac{x}{1 + x^2} \, dx &= \frac{1}{2} \int_0^6 \frac{2x}{1 + x^2} \, dx = \frac{1}{2} [\ln|1 + x^2|]_0^6 \\[8pt]
+&= \frac{1}{2} [\ln(37) - \ln(1)] = \frac{1}{2} \ln(37) \approx 0.5 \times 3.6109 \approx 1.8055
+\end{aligned}
+$$
+
+**Comparison:**
+
+$$
+\int_0^6 \frac{x}{1 + x^2} \, dx \approx 1.7087 \text{ (By Trapezium Rule)} \qquad \int_0^6 \frac{x}{1 + x^2} \, dx \approx 1.8055 \text{ (Exact Value)}
+$$
+
+> **Note**
+> The difference between the approximate value and the exact value of the definite integral is $|1.7087 - 1.8055| = 0.0968 \approx 0.098$, which can be decreased by increasing the number of subintervals.

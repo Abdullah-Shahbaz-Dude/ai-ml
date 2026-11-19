@@ -1,0 +1,81 @@
+---
+title: "2.7 Equations of Tangent and Normal Lines to a Curve"
+description: "Tangent line equation, vertical tangent, normal line equation, and worked example."
+order: 7
+exercise: "exercise-2-3"
+---
+
+## 2.7 Equations of Tangent and Normal Lines to a Curve
+
+**Tangent Line:** Suppose that $x_0$ is a point in the domain of the function $f(x)$. The tangent line to the curve $y = f(x)$ at the point $(x_0, f(x_0))$ is the line with equation
+
+$$
+y - y_0 = m(x - x_0)
+$$
+
+where $m = f'(x_0) = \left.\frac{dy}{dx}\right|_{x=x_0}$, provided $f'(x_0)$ exists.
+
+---
+
+### Need to Know!
+#### Vertical Tangent
+If $m$ is $\infty$ or $-\infty$ at $x = x_0$, then $x = x_0$ is tangent to the curve $y = f(x)$ is called vertical tangent.
+
+---
+
+### Normal Line:
+A line through point $(x_0, f(x_0))$ of the curve $y = f(x)$ and perpendicular to tangent line is called normal line to the curve $y = f(x)$.
+
+If $m = f'(x_0)$ is non zero, then equation of the normal line is $y - y_0 = -\frac{1}{m}(x - x_0)$ and if $m = f'(x_0) = 0$, then $x = x_0$ is the equation of the normal line.
+
+---
+
+### Note
+Slope of tangent line to a curve at a point is also known as slope of the curve at the point.
+
+---
+
+### Example 10
+Find the equations of the tangent and normal to the curve $y = \sec x$ at the point where $x = \frac{\pi}{4}$.
+
+**Solution:** Here, $y = \sec x \quad \dots(1)$
+
+Differentiating (1) with respect to $x$:
+
+$$
+\frac{dy}{dx} = \sec x \tan x
+$$
+
+$$
+m = \left.\frac{dy}{dx}\right|_{x=\pi/4} = \sec\left(\frac{\pi}{4}\right) \tan\left(\frac{\pi}{4}\right) = \sqrt{2} \quad \text{(Slope of tangent line)}
+$$
+
+Put $x = \frac{\pi}{4}$ in (1), $y = \sec\left(\frac{\pi}{4}\right) = \sqrt{2}$
+
+The equation of tangent at $\left(\frac{\pi}{4}, \sqrt{2}\right) = (x_0, y_0)$ with slope $m = \sqrt{2}$ is:
+
+$$
+y - \sqrt{2} = \sqrt{2}\left(x - \frac{\pi}{4}\right) \qquad \because y - y_0 = m(x - x_0)
+$$
+
+$$
+y - \sqrt{2} = \sqrt{2}x - \frac{\pi\sqrt{2}}{4}
+$$
+
+$$
+4y - 4\sqrt{2} = 4\sqrt{2}x - \pi\sqrt{2}
+$$
+
+$$
+4\sqrt{2}x - 4y + 4\sqrt{2} - \pi\sqrt{2} = 0
+$$
+
+The equation of normal to given curve at $\left(\frac{\pi}{4}, \sqrt{2}\right) = (x_0, y_0)$ is:
+
+$$
+y - \sqrt{2} = -\frac{1}{\sqrt{2}}\left(x - \frac{\pi}{4}\right)
+$$
+
+$$
+4\sqrt{2}y - 8 = -4x + \pi \implies 4x + 4\sqrt{2}y - 8 - \pi = 0
+$$

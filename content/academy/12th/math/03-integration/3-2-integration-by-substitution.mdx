@@ -1,37 +1,141 @@
 ---
-title: "3.2 Integration by Substitution"
-description: "Variable substitution, chain rule reversal, and standard differential forms."
+title: "3.2 Method of Substitution or Change of Variable"
+description: "The method of substitution, change of variable, composite functions, and Rule 4."
 order: 2
 ---
 
-## Introduction
+## 3.2 Method of Substitution or Change of Variable
 
-Integration by substitution transforms a complicated integral into a familiar basic form by changing the independent variable from $x$ to $u$.
-
-## 3.2 Substitution Theorem
-
-If $u = g(x)$ is a differentiable function whose range is an interval $I$, and $f$ is continuous on $I$:
-
+The method stems from reversing the Chain Rule for derivatives. Recall that for the differentiable functions $y = F(u)$ and $u = g(x)$ the Chain Rule states that
 $$
-\int f(g(x)) g'(x) \, dx = \int f(u) \, du
+\frac{d}{dx}[F(g(x))] = F'(g(x))g'(x).
+$$
+In terms of definite integrals $\int F'(g(x))g'(x) = F(g(x)) + c$.
+
+**Theorem 3.1: Antidifferentiation of a Composite Function**
+
+Let $g$ be a function whose range is an interval $I$, and let $f$ be a function that is continuous on $I$. If $g$ is differentiable on its domain and $F$ is an antiderivative of $f$ ($F' = f$) on $I$, then $\int f(g(x)) \cdot g'(x)dx = F(u) + c$.
+
+Letting $u = g(x)$ gives $du = g'(x)dx$ and $\int f(u)du = F(u) + c$.
+
+This equation $\int f(u)du = F(u) + c$ has the same form as the basic antiderivative formula, $\int f(x)dx = F(x) + c$, but the independent variable is now $u$.
+
+The process of replacing $x$ with a new variable $u = g(x)$ (and $dx$ with the corresponding $du$) is called a **change of variable or the method of substitution**.
+
+**Recall! The Rule 4**
+$$
+\int \frac{f'(x)}{f(x)} dx = \ln|f(x)| + c
 $$
 
-### 3.2.1 Core Patterns
-1. **Power Pattern:**
-   $$
-   \int [f(x)]^n f'(x) \, dx = \frac{[f(x)]^{n+1}}{n+1} + C, \quad (n \neq -1)
-   $$
-2. **Logarithmic Pattern:**
-   $$
-   \int \frac{f'(x)}{f(x)} \, dx = \ln|f(x)| + C
-   $$
+Let $u = f(x)$. Then $du = f'(x)dx$.  
+Substituting into the given integral, we have $\int \frac{f'(x)}{f(x)}dx = \int \frac{1}{u}du$.  
+We know from basic integration rules that $\int \frac{1}{u}du = \ln|u| + c$.  
+Finally, substituting $u = f(x)$, we obtain $\int \frac{f'(x)}{f(x)}dx = \ln|f(x)| + c$.
 
-#### Example 1
+#### Example 13
 
-Evaluate $\int 2x \sqrt{x^2 + 1} \, dx$.
+Evaluate $\int (5x^5 + 5)^3 x^4 dx$
 
-**Solution**
-Let $u = x^2 + 1$, then $du = 2x \, dx$:
+**Solution:** When an integrand contains an expression raised to a power, such as $(5x^5 + 5)^3$, a useful strategy is to substitute $u$ for that expression.
+
+Let $u = 5x^5 + 5$. Then $du = 25x^4 dx$.
 $$
-\int \sqrt{u} \, du = \int u^{1/2} \, du = \frac{u^{3/2}}{3/2} + C = \frac{2}{3}(x^2 + 1)^{3/2} + C
+\int (5x^5 + 5)^3 x^4 dx = \frac{1}{25} \int (5x^5 + 5)^3 \cdot 25x^4 dx = \frac{1}{25} \int u^3 du = \frac{1}{25} \cdot \frac{u^4}{4} + c = \frac{1}{100}u^4 + c
+$$
+Finally, substitute back $u = 5x^5 + 5$:
+$$
+\int (5x^5 + 5)^3 x^4 dx = \frac{1}{100}(5x^5 + 5)^4 + c
+$$
+
+#### Example 14
+
+Integrate $\int \sqrt{x} \sqrt{1 + \sqrt{x}} dx$
+
+**Solution:** Let $1 + \sqrt{x} = u$. Then, $\sqrt{x} = u - 1$ and $x = (u - 1)^2 \implies dx = 2(u - 1)du$.
+
+Substitute $\sqrt{x} = u - 1$ and $dx = 2(u - 1)du$ into the integral:
+$$
+\int \sqrt{x} \sqrt{1 + \sqrt{x}} dx = \int (u - 1)\sqrt{u} \cdot 2(u - 1)du = 2\int (u - 1)^2 u^{\frac{1}{2}} du
+$$
+$$
+= 2\int (u^2 - 2u + 1)u^{\frac{1}{2}} du = 2\int \left(u^{\frac{5}{2}} - 2u^{\frac{3}{2}} + u^{\frac{1}{2}}\right) du = 2\left[\frac{2}{7}u^{\frac{7}{2}} - \frac{4}{5}u^{\frac{5}{2}} + \frac{2}{3}u^{\frac{3}{2}}\right] + c
+$$
+$$
+= \frac{4}{7}u^{\frac{7}{2}} - \frac{8}{5}u^{\frac{5}{2}} + \frac{4}{3}u^{\frac{3}{2}} + c = \frac{4}{7}(1 + \sqrt{x})^{\frac{7}{2}} - \frac{8}{5}(1 + \sqrt{x})^{\frac{5}{2}} + \frac{4}{3}(1 + \sqrt{x})^{\frac{3}{2}} + c \quad \because u = 1 + \sqrt{x}
+$$
+
+#### Example 15
+
+Evaluate $\int \frac{x}{\sqrt{1 + x^2} + 1 + x^2} dx$
+
+**Solution:** Let $u = \sqrt{1 + x^2}$. Then $u^2 = 1 + x^2 \implies 2u du = 2x dx \implies u du = x dx$.
+$$
+\int \frac{x}{\sqrt{1 + x^2} + 1 + x^2} dx = \int \frac{u}{u + u^2} du = \int \frac{u}{u(1 + u)} du = \int \frac{1}{1 + u} du = \ln|1 + u| + c
+$$
+$$
+= \ln\left(1 + \sqrt{1 + x^2}\right) + c
+$$
+where we can remove the absolute value signs since $1 + \sqrt{1 + x^2} > 0$ for all $x$.
+
+#### Example 16
+
+Evaluate $\int \frac{\sin x}{e^{\cos x}} dx$
+
+**Solution:** Let $u = \cos x$. Then $du = -\sin x dx$.
+$$
+\int \frac{\sin x}{e^{\cos x}} dx = \int \frac{-du}{e^u} = -\int e^{-u} du = -\frac{e^{-u}}{-1} + c = e^{-u} + c = e^{-\cos x} + c
+$$
+
+#### Example 17
+
+Evaluate $\int \frac{e^{\tan^{-1} x}}{1 + x^2} dx$
+
+**Solution:** Let $u = \tan^{-1} x$, then $du = \frac{1}{1 + x^2} dx$.
+$$
+\int \frac{e^{\tan^{-1} x}}{1 + x^2} dx = \int e^u du = e^u + c = e^{\tan^{-1} x} + c
+$$
+
+#### Example 18
+
+Evaluate $\int \frac{e^{2x} + 2e^x}{(e^x + 1)^2} dx$
+
+**Solution:** Let $e^x + 1 = u \implies e^x = u - 1 \implies e^x dx = du$.
+$$
+\int \frac{e^{2x} + 2e^x}{(e^x + 1)^2} dx = \int \frac{e^x + 2}{(e^x + 1)^2} \cdot e^x dx = \int \frac{u - 1 + 2}{u^2} du = \int \frac{u + 1}{u^2} du = \int \left(\frac{u}{u^2} + \frac{1}{u^2}\right) du
+$$
+$$
+= \int \left(\frac{1}{u} + u^{-2}\right) du = \ln|u| + \frac{u^{-1}}{-1} + c = \ln|u| - \frac{1}{u} + c = \ln|e^x + 1| - \frac{1}{e^x + 1} + c
+$$
+
+#### Example 19
+
+Evaluate $\int \frac{e^x \ln(1 + e^x)}{1 + e^x} dx$
+
+**Solution:** Let $u = \ln(1 + e^x)$, then $du = \frac{e^x}{1 + e^x} dx$.
+$$
+\int \frac{e^x \ln(1 + e^x)}{1 + e^x} dx = \int u du = \frac{u^2}{2} + c = \frac{1}{2}\left[\ln(1 + e^x)\right]^2 + c
+$$
+
+#### Example 20
+
+Evaluate $\int \frac{\ln(1 + x) - \ln x}{x(1 + x)} dx$
+
+**Solution:** Let $u = \ln(1 + x) - \ln x$.  
+Then, $\frac{du}{dx} = \frac{1}{1 + x} - \frac{1}{x} = \frac{x - (1 + x)}{x(1 + x)} = \frac{x - 1 - x}{x(1 + x)} = \frac{-1}{x(1 + x)}$
+$$
+\frac{du}{dx} = \frac{-1}{x(1 + x)} \implies -du = \frac{1}{x(1 + x)} dx
+$$
+$$
+\int \frac{\ln(1 + x) - \ln x}{x(1 + x)} dx = \int u(-du) = -\int u du = -\frac{u^2}{2} + c = -\frac{1}{2}[\ln(1 + x) - \ln x]^2 + c
+$$
+
+#### Example 21
+
+Evaluate $\int \frac{x^2 \tan^{-1}(x^3)}{1 + x^6} dx$
+
+**Solution:** Let $u = \tan^{-1}(x^3)$,  
+then $\frac{du}{dx} = \frac{1}{1 + (x^3)^2} \frac{d}{dx}(x^3) \implies du = \frac{3x^2}{1 + x^6} dx \implies \frac{1}{3}du = \frac{x^2}{1 + x^6} dx$.  
+Thus,
+$$
+\int \frac{x^2 \tan^{-1}(x^3)}{1 + x^6} dx = \int u \frac{1}{3} du = \frac{1}{3} \int u du = \frac{u^2}{6} + c = \frac{1}{6}\left[\tan^{-1}(x^3)\right]^2 + c
 $$

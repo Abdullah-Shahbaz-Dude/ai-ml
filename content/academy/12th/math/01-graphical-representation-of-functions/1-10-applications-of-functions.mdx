@@ -1,0 +1,204 @@
+---
+title: "1.10 Real-Life Applications of Exponential and Logarithmic Functions"
+description: "Mathematical modeling of natural population growth, radioactive decay, acoustic sound intensity in decibels, and compound interest."
+order: 10
+exercise: "exercise-1-5"
+---
+
+## 1.10 Real-Life Applications of Exponential and Logarithmic Functions
+
+Exponential and logarithmic functions serve as the primary mathematical language for processes involving rapid multiplication, proportional decay, wide-range sensory measurements, and continuous financial accumulation.
+
+---
+
+## 1.10.1 Exponential Growth and Population Models
+
+When the rate of growth of a population is proportional to its current size, the population $N(t)$ after time $t$ follows the **law of natural exponential growth**:
+
+$$
+N(t) = N_0 e^{kt}
+$$
+
+where:
+- $N_0$ is the **initial population** at time $t = 0$.
+- $k > 0$ is the **growth constant** (or growth rate per unit time).
+- $t$ is the elapsed time.
+
+---
+
+#### Example 1
+
+A bacteria population is given by $N = 300 e^{0.02t}$, where $t$ is measured in hours. Find the time required for the population to reach $600$.
+
+**Solution:**
+
+Set $N(t) = 600$:
+$$
+600 = 300 e^{0.02t} \implies e^{0.02t} = 2
+$$
+
+Take the natural logarithm of both sides:
+$$
+0.02t = \ln 2 \implies t = \frac{\ln 2}{0.02} \approx \frac{0.69315}{0.02} \approx 34.66\text{ hours}
+$$
+
+Thus, the population doubles to $600$ after approximately **$34.66$ hours**.
+
+---
+
+#### Example 2
+
+A culture grows according to $N = 150 e^{kt}$, where time $t$ is in hours. After $10$ hours, the population becomes $250$. Find the growth constant $k$.
+
+**Solution:**
+
+Substitute $t = 10$ and $N = 250$ into the model:
+$$
+250 = 150 e^{10k} \implies e^{10k} = \frac{250}{150} = \frac{5}{3}
+$$
+
+Take the natural logarithm of both sides:
+$$
+10k = \ln\left(\frac{5}{3}\right) \implies k = \frac{\ln(1.6667)}{10} \approx \frac{0.5108}{10} \approx 0.0511\text{ hr}^{-1}
+$$
+
+Thus, the growth constant is **$k \approx 0.0511$**.
+
+---
+
+## 1.10.2 Radioactive Decay Models
+
+Radioactive decay describes the reduction of an unstable isotope over time, modeled by:
+
+$$
+N(t) = N_0 e^{-kt} \quad (k > 0)
+$$
+
+where $N_0$ is the initial quantity and $k$ is the **decay constant**.
+
+---
+
+#### Example 3
+
+A radioactive substance decays according to $N = 800 e^{-0.05t}$, where $t$ is in hours. Find the time when the amount reduces to $200$.
+
+**Solution:**
+
+Set $N = 200$:
+$$
+200 = 800 e^{-0.05t} \implies e^{-0.05t} = \frac{200}{800} = \frac{1}{4} = 0.25
+$$
+
+Take natural logarithms:
+$$
+-0.05t = \ln(0.25) = -\ln 4 \implies t = \frac{\ln 4}{0.05} \approx \frac{1.3863}{0.05} \approx 27.73\text{ hours}
+$$
+
+Thus, the substance reduces to $200$ after approximately **$27.73$ hours**.
+
+---
+
+## 1.10.3 Sound Intensity and the Decibel Scale
+
+Human hearing responds logarithmically to sound pressure rather than linearly. The **sound level $L$** in **decibels (dB)** is defined by:
+
+$$
+L = 10 \log_{10}\left(\frac{I}{I_0}\right)
+$$
+
+where:
+- $I$ is the sound intensity in watts per square metre ($\text{W/m}^2$).
+- $I_0 = 10^{-12}\text{ W/m}^2$ is the **threshold of hearing** (the reference intensity).
+
+### Comparing Two Sounds
+
+If two sounds have intensity levels $L_1$ and $L_2$ with intensities $I_1$ and $I_2$:
+
+$$
+L_1 - L_2 = 10 \log_{10}\left(\frac{I_1}{I_0}\right) - 10 \log_{10}\left(\frac{I_2}{I_0}\right) = 10 \log_{10}\left(\frac{I_1}{I_2}\right)
+$$
+
+Hence:
+
+$$
+\frac{I_1}{I_2} = 10^{\frac{L_1 - L_2}{10}}
+$$
+
+---
+
+#### Example 4
+
+A sound has intensity $I = 10^{-6}\text{ W/m}^2$ and reference intensity $I_0 = 10^{-12}\text{ W/m}^2$. Find the sound level in decibels.
+
+**Solution:**
+
+Using the decibel formula:
+$$
+L = 10 \log_{10}\left(\frac{10^{-6}}{10^{-12}}\right) = 10 \log_{10}(10^6) = 10 \times 6 = 60\text{ dB}
+$$
+
+Thus, the sound level is **$60\text{ dB}$**.
+
+---
+
+#### Example 5
+
+Two sounds have levels $L_1 = 85\text{ dB}$ and $L_2 = 65\text{ dB}$. Find the ratio $\frac{I_1}{I_2}$.
+
+**Solution:**
+
+$$
+85 - 65 = 20 = 10 \log_{10}\left(\frac{I_1}{I_2}\right) \implies \log_{10}\left(\frac{I_1}{I_2}\right) = 2 \implies \frac{I_1}{I_2} = 10^2 = 100
+$$
+
+Thus, the first sound is **$100$ times more intense** than the second sound.
+
+---
+
+## 1.10.4 Compound Interest Models
+
+### Periodic Compounding
+
+If a principal $P$ is invested at an annual interest rate $r$ (in decimal form) compounded $n$ times per year for $t$ years:
+
+$$
+A = P\left(1 + \frac{r}{n}\right)^{nt}
+$$
+
+### Continuous Compounding
+
+When compounding occurs continuously ($n \to \infty$):
+
+$$
+A = \lim_{n \to \infty} P\left(1 + \frac{r}{n}\right)^{nt} = P e^{rt}
+$$
+
+---
+
+#### Example 6
+
+A sum of $\text{Rs. } 4000$ is invested at $6\%$ per annum, compounded annually for $3$ years. Find the final amount.
+
+**Solution:**
+
+Here $P = 4000$, $r = 0.06$, $n = 1$, and $t = 3$:
+$$
+A = 4000(1 + 0.06)^3 = 4000(1.06)^3 = 4000 \times 1.191016 \approx \text{Rs. } 4764.06
+$$
+
+Thus, the final amount is **$\text{Rs. } 4764.06$**.
+
+---
+
+#### Example 7
+
+A sum of $\text{Rs. } 3000$ is invested at $5\%$ per annum, compounded continuously for $4$ years. Find the final amount.
+
+**Solution:**
+
+Here $P = 3000$, $r = 0.05$, and $t = 4$:
+$$
+A = P e^{rt} = 3000 e^{0.05 \times 4} = 3000 e^{0.20} \approx 3000 \times 1.22140 \approx \text{Rs. } 3664.21
+$$
+
+Thus, the continuously compounded final amount is **$\text{Rs. } 3664.21$**.

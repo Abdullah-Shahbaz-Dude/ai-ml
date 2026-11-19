@@ -1,52 +1,140 @@
 ---
 title: "11.3 Tangent Vectors, Velocity, Acceleration, and Curvature"
-description: "Unit tangent vector, velocity and acceleration vectors in 3D, and the curvature of space curves."
+description: "Velocity and acceleration vectors, physical motion along space curves, unit tangent vectors, and curvature."
 order: 3
+exercise: exercise-11-3
 ---
 
-## Introduction
+## 11.5 Velocity and Acceleration
 
-Vector-valued functions provide the mathematical framework for dynamics and differential geometry.
-
-## 11.3 Geometric and Physical Quantities
-
-### 11.3.1 Velocity, Speed, and Acceleration
-If $\mathbf{r}(t)$ is the position vector of a moving particle:
-- **Velocity vector:** $\mathbf{v}(t) = \mathbf{r}'(t)$ (points in direction of motion).
-- **Speed:** The magnitude of velocity:
+If $\mathbf{r}(t)$ is the position vector of a particle moving along a smooth curve in space, then:
+* The first derivative $\frac{d}{dt}\mathbf{r}(t)$ represents the **velocity vector** of the particle, which is always tangent to the curve at the point of motion:
+  $$
+  \mathbf{v}(t) = \frac{d\mathbf{r}}{dt} = \mathbf{r}'(t)
+  $$
+* The magnitude of the velocity vector is the scalar **speed** of the particle:
   $$
   v(t) = \|\mathbf{v}(t)\| = \sqrt{[f'(t)]^2 + [g'(t)]^2 + [h'(t)]^2}
   $$
-- **Acceleration vector:** $\mathbf{a}(t) = \mathbf{v}'(t) = \mathbf{r}''(t)$.
+* The derivative of the velocity vector with respect to time $t$ is the **acceleration vector** of the particle, denoted by $\mathbf{a}(t)$:
+  $$
+  \mathbf{a}(t) = \frac{d\mathbf{v}}{dt} = \frac{d^2\mathbf{r}}{dt^2} = \mathbf{r}''(t)
+  $$
 
-### 11.3.2 Unit Tangent Vector
-The unit tangent vector $\mathbf{T}(t)$ indicates the instantaneous direction of the curve:
+---
+
+### Example 6: Vibrating Conveyor Belt in a Factory Sorting System
+
+**A small metal part moves on a conveyor belt in a factory. The belt transports the part eastward ($x$-direction) at a constant speed $v_0$ while simultaneously vibrating sideways (north-south, $y$-direction) in simple harmonic motion with amplitude $A$ and angular frequency $\omega$.**
+
+1. **Position Vector:**
+   Taking eastward as the positive $x$-axis and northward as the positive $y$-axis:
+   $$
+   \mathbf{r}(t) = (v_0 t)\hat{i} + (A \sin \omega t)\hat{j}
+   $$
+
+2. **Velocity Vector:**
+   Differentiating $\mathbf{r}(t)$ with respect to time:
+   $$
+   \mathbf{v}(t) = \mathbf{r}'(t) = v_0\hat{i} + (A\omega \cos \omega t)\hat{j}
+   $$
+   * The eastward component of velocity is constant: $v_x = v_0$.
+   * The transverse vibration velocity oscillates with maximum speed $A\omega$ at the centerline ($y = 0$).
+
+3. **Speed:**
+   $$
+   \|\mathbf{v}(t)\| = \sqrt{v_0^2 + A^2\omega^2\cos^2(\omega t)}
+   $$
+
+4. **Acceleration Vector:**
+   Differentiating $\mathbf{v}(t)$ with respect to time:
+   $$
+   \mathbf{a}(t) = \mathbf{v}'(t) = 0\hat{i} - (A\omega^2 \sin \omega t)\hat{j} = -(A\omega^2 \sin \omega t)\hat{j}
+   $$
+   Notice that the acceleration is purely directed transverse to the belt's motion, proportional to the displacement and directed back toward the centerline (restoring acceleration).
+
+---
+
+## Geometric Quantities of Space Curves
+
+### Unit Tangent Vector $\mathbf{T}(t)$
+
+The **unit tangent vector** $\mathbf{T}(t)$ points in the instantaneous direction of motion and has a constant magnitude of $1$:
 
 $$
-\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}
+\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|} = \frac{\mathbf{v}(t)}{v(t)}
 $$
 
-### 11.3.3 Curvature $\kappa$
-The curvature $\kappa$ measures how sharply a curve turns:
+---
+
+### Curvature $\kappa(t)$
+
+The **curvature** $\kappa$ measures the rate at which the curve changes direction per unit of arc length:
 
 $$
-\kappa(t) = \frac{\|\mathbf{r}'(t) \times \mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3}
+\kappa(t) = \frac{\|\mathbf{T}'(t)\|}{\|\mathbf{r}'(t)\|} = \frac{\|\mathbf{r}'(t) \times \mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3}
 $$
 
-#### Example 1
+For a straight line, $\kappa = 0$; for a circle of radius $R$, $\kappa = \frac{1}{R}$.
 
-Find the unit tangent vector $\mathbf{T}(t)$ for $\mathbf{r}(t) = 3\cos t \,\mathbf{i} + 3\sin t \,\mathbf{j} + 4t \,\mathbf{k}$.
+---
 
-**Solution**
-1. Velocity:
+### Example 1 (Helical Space Curve)
+
+**Find the unit tangent vector $\mathbf{T}(t)$ and curvature $\kappa(t)$ for the circular helix:**
+$$
+\mathbf{r}(t) = 3\cos t \,\hat{i} + 3\sin t \,\hat{j} + 4t \,\hat{k}
+$$
+
+**Solution:**
+
+1. **Velocity vector:**
    $$
-   \mathbf{r}'(t) = -3\sin t \,\mathbf{i} + 3\cos t \,\mathbf{j} + 4\,\mathbf{k}
+   \mathbf{r}'(t) = -3\sin t \,\hat{i} + 3\cos t \,\hat{j} + 4\,\hat{k}
    $$
-2. Speed:
+
+2. **Speed:**
    $$
-   \|\mathbf{r}'(t)\| = \sqrt{(-3\sin t)^2 + (3\cos t)^2 + 4^2} = \sqrt{9(\sin^2 t + \cos^2 t) + 16} = \sqrt{9 + 16} = 5
+   \|\mathbf{r}'(t)\| = \sqrt{(-3\sin t)^2 + (3\cos t)^2 + 4^2} = \sqrt{9(\sin^2 t + \cos^2 t) + 16} = \sqrt{9 + 16} = \sqrt{25} = 5
    $$
-3. Unit Tangent Vector:
+
+3. **Unit tangent vector:**
    $$
-   \mathbf{T}(t) = \frac{\mathbf{r}'(t)}{5} = -\frac{3}{5}\sin t \,\mathbf{i} + \frac{3}{5}\cos t \,\mathbf{j} + \frac{4}{5}\,\mathbf{k}
+   \mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|} = -\frac{3}{5}\sin t \,\hat{i} + \frac{3}{5}\cos t \,\hat{j} + \frac{4}{5}\,\hat{k}
    $$
+
+4. **Acceleration vector:**
+   $$
+   \mathbf{r}''(t) = -3\cos t \,\hat{i} - 3\sin t \,\hat{j} + 0\,\hat{k}
+   $$
+
+5. **Cross product $\mathbf{r}'(t) \times \mathbf{r}''(t)$:**
+   $$
+   \mathbf{r}'(t) \times \mathbf{r}''(t) = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ -3\sin t & 3\cos t & 4 \\ -3\cos t & -3\sin t & 0 \end{vmatrix}
+   $$
+   $$
+   = \hat{i}(0 - (-12\sin t)) - \hat{j}(0 - (-12\cos t)) + \hat{k}(9\sin^2 t - (-9\cos^2 t))
+   $$
+   $$
+   = 12\sin t \,\hat{i} - 12\cos t \,\hat{j} + 9\,\hat{k}
+   $$
+
+   Magnitude:
+   $$
+   \|\mathbf{r}'(t) \times \mathbf{r}''(t)\| = \sqrt{(12\sin t)^2 + (-12\cos t)^2 + 9^2} = \sqrt{144 + 81} = \sqrt{225} = 15
+   $$
+
+6. **Curvature:**
+   $$
+   \kappa = \frac{\|\mathbf{r}'(t) \times \mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3} = \frac{15}{5^3} = \frac{15}{125} = \frac{3}{25} = 0.12
+   $$
+
+---
+
+## Exercise 11.3 Curriculum Alignment
+
+The motion and curvature formulations developed in this lesson apply directly to all problems in [Exercise 11.3](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/exercise-11-3.mdx):
+
+* **Questions 1–4:** Calculating velocity, acceleration, and speed for 2D and 3D paths at specified times.
+* **Questions 5–8:** Unit tangent vectors $\mathbf{T}(t)$ and principal unit normal vectors $\mathbf{N}(t)$.
+* **Questions 9–13:** Evaluating the curvature $\kappa(t)$ and radius of curvature $\rho = 1/\kappa$ for space curves and planar trajectories.

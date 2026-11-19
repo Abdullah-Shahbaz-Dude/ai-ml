@@ -1,0 +1,148 @@
+---
+title: "2.4 Derivatives of Inverse Trigonometric Functions"
+description: "Derivatives of inverse trigonometric functions, proofs for sine, cotangent, and secant inverse, challenge exercises, and worked examples."
+order: 4
+exercise: "exercise-2-1"
+---
+
+## 2.4 Derivatives of Inverse Trigonometric Functions
+
+Here, we will prove that:
+
+(i) $\frac{d}{dx}(\sin^{-1} x) = \frac{1}{\sqrt{1 - x^2}}$, for $x \in (-1, 1)$  
+(ii) $\frac{d}{dx}(\cos^{-1} x) = -\frac{1}{\sqrt{1 - x^2}}$, for $x \in (-1, 1)$  
+(iii) $\frac{d}{dx}(\tan^{-1} x) = \frac{1}{1 + x^2}$, for $x \in \mathbb{R}$  
+(iv) $\frac{d}{dx}(\cot^{-1} x) = -\frac{1}{1 + x^2}$, for $x \in \mathbb{R}$  
+(v) $\frac{d}{dx}(\sec^{-1} x) = \frac{1}{|x|\sqrt{x^2 - 1}}$, for $x \in (-\infty, -1) \cup (1, \infty)$  
+(vi) $\frac{d}{dx}(\csc^{-1} x) = -\frac{1}{|x|\sqrt{x^2 - 1}}$, for $x \in (-\infty, -1) \cup (1, \infty)$
+
+---
+
+### Proof (1):
+Let $y = \sin^{-1}(x)$, where $x \in [-1, 1]$ and $y \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$.
+
+$$
+\sin y = x \quad \dots(1)
+$$
+
+Differentiate equation (1) w.r.t. $x$, we have
+
+$$
+\cos y \frac{dy}{dx} = 1
+$$
+
+$$
+\frac{dy}{dx} = \frac{1}{\cos y} = \frac{1}{\sqrt{\cos^2 y}} = \frac{1}{\sqrt{1 - \sin^2 y}}
+$$
+
+$$
+\frac{d}{dx}(\sin^{-1} x) = \frac{1}{\sqrt{1 - x^2}}, \text{ for } x \in (-1, 1) \quad (\because \sin y = x)
+$$
+
+---
+
+### Proof (2):
+Let $y = \cot^{-1}(x)$, where $y \in (0, \pi)$ and $x \in \mathbb{R}$.
+
+$$
+\cot y = x \quad \dots(2)
+$$
+
+We differentiate equation (1) w.r.t. $x$,
+
+$$
+-\csc^2 y \frac{dy}{dx} = 1 \qquad \left((\cot y)' = -\csc^2 y\right)
+$$
+
+$$
+\frac{dy}{dx} = -\frac{1}{\csc^2 y} \qquad (\csc y \neq 0, \text{ for } y \in (0, \pi))
+$$
+
+$$
+= -\frac{1}{1 + \cot^2 y} \qquad (\because 1 + \cot^2 y = \csc^2 y)
+$$
+
+$$
+\frac{d}{dx}(\cot^{-1} x) = -\frac{1}{1 + x^2} \text{ for } x \in \mathbb{R} \qquad (\because \cot y = x)
+$$
+
+---
+
+### Proof (3):
+Let $y = \sec^{-1} x$, where $x \in (-\infty, -1] \cup [1, \infty)$ and $y \in [0, \pi] - \left\{\frac{\pi}{2}\right\}$
+
+$$
+\sec y = x \quad \dots(1), \quad |x| \ge 1
+$$
+
+We differentiate equation (1) w.r.t. $x$:
+
+$$
+\sec y \tan y \frac{dy}{dx} = 1 \qquad (\because (\sec y)' = \sec y \tan y)
+$$
+
+$$
+\frac{dy}{dx} = \frac{1}{\sec y \tan y} \qquad \text{where, } \sec y \neq 0 \text{ and } \tan y \neq 0
+$$
+
+$\tan y \neq 0 \implies y \neq 0 \text{ and } y \neq \pi \implies x \neq -1, 1 \text{ and from equation (1).}$
+
+$$
+\frac{dy}{dx} = \frac{1}{x \tan y} \quad \dots(2) \qquad (\because \sec y = x)
+$$
+
+$$
+\tan y = \begin{cases} \sqrt{\tan^2 y}, & y \in \left(0, \frac{\pi}{2}\right) \\ -\sqrt{\tan^2 y}, & y \in \left(\frac{\pi}{2}, \pi\right) \end{cases} = \begin{cases} \sqrt{\sec^2 y - 1}, & y \in \left(0, \frac{\pi}{2}\right) \\ -\sqrt{\sec^2 y - 1}, & y \in \left(\frac{\pi}{2}, \pi\right) \end{cases}
+$$
+
+$$
+\tan y = \begin{cases} \sqrt{x^2 - 1}, & x \in (1, \infty) \\ -\sqrt{x^2 - 1}, & x \in (-\infty, -1) \end{cases}
+$$
+
+#### Challenge!
+Prove formulae (2), (3) and (5).
+
+$$
+\tan y = \begin{cases} \sqrt{x^2 - 1}, & x \in (1, \infty) \\ -\sqrt{x^2 - 1}, & x \in (-\infty, -1) \end{cases} \qquad \left(\because \sec y = x, \text{ and } x \in (1, \infty) \text{ when } y \in \left(0, \frac{\pi}{2}\right)\right.
+$$
+
+$$
+\text{while } x \in (-\infty, -1) \text{ when } y \in \left(\frac{\pi}{2}, \pi\right)
+$$
+
+Substitute the value of $\tan y$ in equation (2):
+
+$$
+\frac{dy}{dx} = \begin{cases} \frac{1}{x\sqrt{x^2 - 1}}, & x \in (1, \infty) \\ \frac{1}{-x\sqrt{x^2 - 1}}, & x \in (-\infty, -1) \end{cases}
+$$
+
+#### Recall!
+$$
+\sqrt{x^2} = \begin{cases} x, & \text{if } x \ge 0 \\ -x, & \text{if } x < 0 \end{cases}
+$$
+
+Hence, $\frac{d}{dx}(\sec^{-1} x) = \frac{1}{|x|\sqrt{x^2 - 1}}$, where $x \in (-\infty, -1) \cup (1, \infty) \quad \left(\because |x| = \begin{cases} x, & \text{if } x \ge 0 \\ -x, & \text{if } x < 0 \end{cases}\right)$.
+
+---
+
+#### Example 6
+Find $\frac{dy}{dx}$ if $y = x \cos^{-1}\left(\frac{x}{a}\right) - \sqrt{a^2 - x^2}$.
+
+**Solution:** Differentiate $y = x \cos^{-1}\left(\frac{x}{a}\right) - \sqrt{a^2 - x^2}$ w.r.t. $x$ to obtain:
+
+$$
+\frac{dy}{dx} = \cos^{-1}\left(\frac{x}{a}\right) + x \left(-\frac{1}{\sqrt{1 - (x/a)^2}} \frac{d}{dx}\left(\frac{x}{a}\right)\right) - \frac{1}{2}(a^2 - x^2)^{-1/2} \frac{d}{dx}(a^2 - x^2)
+$$
+
+$$
+= \cos^{-1}\left(\frac{x}{a}\right) - \frac{x}{\sqrt{a^2 - x^2}} \cdot \frac{1}{a} - \frac{1}{2} \cdot \frac{1}{\sqrt{a^2 - x^2}} (-2x)
+$$
+
+$$
+\frac{dy}{dx} = \cos^{-1}\left(\frac{x}{a}\right) - \frac{x}{\sqrt{a^2 - x^2}} + \frac{x}{\sqrt{a^2 - x^2}} = \cos^{-1}\left(\frac{x}{a}\right)
+$$
+
+---
+
+#### Point to Note
+$\left|\frac{x^2+1}{x^2-1}\right| = \frac{x^2+1}{x^2-1} > 1$ for $x \in (-\infty, -1) \cup (1, \infty)$, and $\frac{x^2+1}{x^2-1} < -1$ has no solution.

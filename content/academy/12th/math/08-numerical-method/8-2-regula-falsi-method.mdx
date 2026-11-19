@@ -1,35 +1,349 @@
 ---
-title: "8.2 Regula-Falsi Method (False Position Method)"
-description: "Linear interpolation method for root approximation with guaranteed bracketed convergence."
+title: "8.2 Numerical Methods for Nonlinear Equations"
+description: "Bisection, Regula-Falsi, and Newton-Raphson iterative methods for solving nonlinear equations."
 order: 2
 ---
 
-## Introduction
+## 8.3 Numerical Methods for Solving Nonlinear Equations
 
-The Regula-Falsi (False Position) method improves upon the Bisection method by connecting points $(a, f(a))$ and $(b, f(b))$ with a secant line rather than simply bisecting the interval.
+To find roots accurate to two or more decimal places, we need systematic numerical methods. These methods use the concept of intervals where the function changes sign to progressively narrow down the root. In this section, we will study three important numerical techniques: the **Bisection Method**, the **Regula-Falsi Method**, and the **Newton-Raphson Method**.
 
-## 8.2 Formulation
+### 8.3.1 General Rule of Accuracy, Tolerance and Calculator Setup
 
-The $x$-intercept of the secant line joining $(a, f(a))$ and $(b, f(b))$ is:
+Before applying any numerical method for solving nonlinear equations, it is important to decide the desired accuracy of the root. This is done using a tolerance value, which determines how close the approximate root should be to the actual root to achieve the required number of decimal places.
+
+**Decide tolerance based on desired decimal places:**
+
+There are several methods to check the accuracy of a root in numerical methods, such as reducing the interval length and checking the function value. In this chapter, we will follow the function value criterion and consider the root accurate when $|f(x)|$ is sufficiently close to zero.
+
+If $n$ is the number of decimal places required for the root $c$ of the function $f(x)$, then:
+
+$$
+|f(c)| \le \frac{10^{-n}}{2}
+$$
+
+**Examples:**
+- For 2 decimal places ($n = 2$): $|f(c)| < 0.005 \approx 0.01$
+- For 3 decimal places ($n = 3$): $|f(c)| < 0.0005 \approx 0.001$
+
+**Calculator Setup:**
+- To obtain a root correct to $n$ decimal places, fix the calculator to at least $n + 1$ decimal places through all the intermediate calculations and round the final answer to the required accuracy.
+- Use radian mode if trigonometric functions are involved.
+
+### 8.3.2 Bisection Method
+
+The Bisection Method is a simple and reliable numerical technique to find roots of nonlinear equations in one variable. It is based on the Location of Root Theorem (LRT): if a continuous function $f(x)$ changes sign over an interval $[a, b]$, that is, $f(a)f(b) < 0$, then at least one root exists within that interval. The method systematically halves the interval to narrow down the location of the root until the desired accuracy is reached.
+
+#### Steps of Bisection Method
+
+1. Check the continuity of $f$ on $[a, b]$ and the condition $f(a)f(b) < 0$.
+2. Compute the midpoint:
+   $$
+   c = \frac{a + b}{2}
+   $$
+3. Check the function value $f(c)$:
+   - If $|f(c)| \approx 0$, then $c$ is the desired root.
+   - Otherwise, determine the subinterval containing the root:
+     - If $f(a) \cdot f(c) < 0$, the root lies in $[a, c]$. Set $b = c$.
+     - If $f(c) \cdot f(b) < 0$, the root lies in $[c, b]$. Set $a = c$.
+4. Repeat Steps 2–3 until $|f(c)|$ is near zero.
+
+> **Note**
+> The Bisection Method guarantees that, after a finite number of steps, there must exist $c \in ]a, b[$ such that $|f(c)| \approx 0$ up to the desired accuracy.
+
+#### Example 3
+
+Use bisection method to find a root of $f(x) = x^3 - 3x - 10$ within the interval $[2, 3]$ accurate up to two decimal places.
+
+**Solution**
+
+**Check Initial Interval and Continuity:**
+
+$$
+f(c) = \lim_{x \to c}(x^3 - 3x - 10) \quad \forall c \in [2, 3]
+$$
+
+$\implies f$, being a polynomial in $x$, is continuous on $[2, 3]$.
+
+$$
+f(2) = 2^3 - 3(2) - 10 = -8 < 0
+$$
+
+$$
+f(3) = 3^3 - 3(3) - 10 = 8 > 0
+$$
+
+Sign change occurs: $f(2)f(3) < 0 \implies$ root exists in $[2, 3]$.
+
+**Apply Bisection Method:** (Intermediate values rounded to 4 decimal places)
+
+- **Iteration 1:** $a = 2, b = 3$
+  $$
+  c = \frac{2 + 3}{2} = 2.5, \quad f(2.5) = (2.5)^3 - 3(2.5) - 10 = 15.625 - 7.5 - 10 = -1.875 < 0
+  $$
+  Since $f(2.5) < 0$ and $f(3) = 8 > 0$, the root lies in $]2.5, 3[$. Set $a = c = 2.5$.
+
+- **Iteration 2:** $a = 2.5, b = 3$
+  $$
+  c = \frac{2.5 + 3}{2} = 2.75, \quad f(2.75) = 20.7969 - 8.25 - 10 = 2.5469 > 0
+  $$
+  Root lies in $]2.5, 2.75[$. Set $b = c = 2.75$.
+
+- **Iteration 3:** $a = 2.5, b = 2.75$
+  $$
+  c = \frac{2.5 + 2.75}{2} = 2.625, \quad f(2.625) = 18.087 - 7.875 - 10 = 0.212 > 0
+  $$
+  Root lies in $[2.5, 2.625]$. Set $b = c = 2.625$.
+
+Continuing the same process, the results are summarized in the following table:
+
+| Iteration | $a$ | $b$ | $c = \frac{a+b}{2}$ | $f(c)$ | New Interval |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | $2\ (-)$ | $3\ (+)$ | $2.50\ (-)$ | $-1.875$ | $[2.5, 3]$ |
+| 2 | $2.5\ (-)$ | $3\ (+)$ | $2.75\ (+)$ | $2.547$ | $[2.5, 2.75]$ |
+| 3 | $2.5\ (-)$ | $2.75\ (+)$ | $2.625\ (+)$ | $0.212$ | $[2.5, 2.625]$ |
+| 4 | $2.5\ (-)$ | $2.625\ (+)$ | $2.5625\ (-)$ | $-0.8611$ | $[2.5625, 2.625]$ |
+| 5 | $2.5625\ (-)$ | $2.625\ (+)$ | $2.5938\ (-)$ | $-0.3308$ | $[2.5938, 2.625]$ |
+| 6 | $2.5938\ (-)$ | $2.625\ (+)$ | $2.6094\ (-)$ | $-0.0609$ | $[2.6094, 2.625]$ |
+| 7 | $2.6094\ (-)$ | $2.625\ (+)$ | $2.6172\ (+)$ | $0.0755$ | $[2.6094, 2.6172]$ |
+| 8 | $2.6094\ (-)$ | $2.6172\ (+)$ | $2.6133\ (+)$ | $0.0072$ | Stop |
+
+**Approximate Root:** $|f(2.6133)| = 0.0072 \approx 0.01$
+
+$$
+x \approx 2.61 \text{ (correct to 2 decimal places)}
+$$
+
+### 8.3.3 Regula-Falsi Method (False Position Method)
+
+The Regula-Falsi Method (False Position) is a numerical method used to find a real root of a nonlinear equation $f(x) = 0$. Like the Bisection Method, this method is based directly on the Location of Root Theorem (LRT).
+
+Suppose the function $y = f(x)$ is continuous on an interval $[a, b]$ and $f(a)f(b) < 0$, then there exists at least one root in $[a, b]$. Without loss of generality, we assume that $f(a) < 0$ and $f(b) > 0$. The idea of Regula-Falsi is to approximate the root by drawing a straight line through the points $(a, f(a))$ and $(b, f(b))$ (called **secant line**) and finding where this line crosses the $x$-axis. This intersection is often a better approximation of the root than the simple midpoint $c = \frac{a+b}{2}$ used in the Bisection Method.
+
+Slope of the secant line passing through the points $(a, f(a))$ and $(b, f(b))$ is:
+
+$$
+m = \frac{f(b) - f(a)}{b - a}
+$$
+
+Thus, the equation of the secant line is:
+
+$$
+y - f(a) = \frac{f(b) - f(a)}{b - a}(x - a)
+$$
+
+For the $x$-intercept of the secant line, substitute $y = 0$ and $x = c$:
+
+$$
+0 - f(a) = \frac{f(b) - f(a)}{b - a}(c - a)
+$$
+
+$$
+c = a - \frac{f(a)(b - a)}{f(b) - f(a)}
+$$
+
+On simplifying:
 
 $$
 c = \frac{a f(b) - b f(a)}{f(b) - f(a)}
 $$
 
-### 8.2.1 Algorithm
-1. Verify $f(a) \cdot f(b) < 0$.
-2. Calculate $c$ using the formula above.
-3. If $f(c) = 0$, $c$ is the root.
-4. If $f(a) \cdot f(c) < 0$, set $b = c$; else set $a = c$.
-5. Repeat until convergence.
+#### Steps of the Regula-Falsi Method
 
-#### Example 1
+1. Check the continuity of $f$ on $[a, b]$ and the condition $f(a)f(b) < 0$.
+2. Compute the value of $c$ using the Regula-Falsi formula:
+   $$
+   c = \frac{a f(b) - b f(a)}{f(b) - f(a)}
+   $$
+3. Check the function value $f(c)$:
+   - If $|f(c)| \approx 0$, then $c$ is the desired root.
+   - Otherwise, determine the subinterval containing the root:
+     - If $f(a) \cdot f(c) < 0$, the root lies in $[a, c]$. Set $b = c$.
+     - If $f(c) \cdot f(b) < 0$, the root lies in $[c, b]$. Set $a = c$.
+4. Repeat Steps 2–3 until $|f(c)|$ is less than the desired tolerance.
 
-Apply one iteration of Regula-Falsi to $f(x) = x^3 - 2x - 5 = 0$ on $[2, 3]$.
+> **Note**
+> The Regula-Falsi method guarantees that, after a finite number of steps, there exists some $c \in ]a, b[$ such that $|f(c)| \approx 0$ up to the desired accuracy.
+
+#### Example 4
+
+Use Regula-Falsi method to find a root of $f(x) = x^3 - 3x - 10$ within the interval $[2, 3]$ accurate up to two decimal places.
 
 **Solution**
-$f(2) = 8 - 4 - 5 = -1$
-$f(3) = 27 - 6 - 5 = 16$
+
+We set $a = 2, b = 3$:
+- $f(2) = -8 < 0$
+- $f(3) = 8 > 0 \implies f$ has a root in $[2, 3]$.
+
+**Continuity:**
+
 $$
-c_1 = \frac{2(16) - 3(-1)}{16 - (-1)} = \frac{32 + 3}{17} = \frac{35}{17} \approx 2.0588
+f(c) = \lim_{x \to c}(x^3 - 3x - 10) \quad \forall c \in [2, 3] \implies f \text{ is continuous on } [2, 3].
+$$
+
+- **Iteration 1:** $a = 2, b = 3$
+  $$
+  f(a) = f(2) = -8, \quad f(b) = f(3) = 8
+  $$
+  $$
+  c = \frac{(2)(8) - (3)(-8)}{8 - (-8)} = \frac{16 + 24}{16} = 2.5
+  $$
+  $$
+  f(c) = f(2.5) = (2.5)^3 - 3(2.5) - 10 = -1.8750 < 0
+  $$
+  Since $f(2.5)f(3) < 0$, the root lies in $[2.5, 3]$. Set $a = 2.5$.
+
+- **Iteration 2:** $a = 2.5, b = 3$
+  $$
+  f(a) = -1.8750, \quad f(b) = 8
+  $$
+  $$
+  c = \frac{(2.5)(8) - (3)(-1.875)}{8 - (-1.875)} = \frac{20 + 5.625}{9.875} = 2.5949
+  $$
+  $$
+  f(c) = f(2.5949) = -0.3119 < 0
+  $$
+  Since $f(2.5949)f(3) < 0$, the root lies in $[2.5949, 3]$. Set $a = 2.5949$.
+
+- **Iteration 3:** $a = 2.5949, b = 3$
+  $$
+  f(a) = -0.3119, \quad f(b) = 8
+  $$
+  $$
+  c = \frac{(2.5949)(8) - (3)(-0.3119)}{8 - (-0.3119)} = 2.6101
+  $$
+  $$
+  f(c) = f(2.6101) = -0.0487 < 0
+  $$
+  Since $f(2.6101)f(3) < 0$, the root lies in $[2.6101, 3]$. Set $a = 2.6101$.
+
+- **Iteration 4:** $a = 2.6101, b = 3$
+  $$
+  f(a) = -0.0487, \quad f(b) = 8
+  $$
+  $$
+  c = \frac{(2.6101)(8) - (3)(-0.0487)}{8 - (-0.0487)} = 2.6125
+  $$
+  $$
+  f(c) = f(2.6125) = -0.0068 < 0
+  $$
+
+Since $|f(2.6125)| = |-0.0068| = 0.0068 < 0.01$, $2.6125$ is the root.
+
+$$
+x \approx 2.61 \text{ (correct to 2 decimal places)}
+$$
+
+### 8.3.4 Newton-Raphson Method
+
+The Newton-Raphson Method is a numerical method used to find an approximate real root of a nonlinear equation $f(x) = 0$. This method works by drawing a tangent to the curve $y = f(x)$ at a point near the root and using the point where this tangent crosses the $x$-axis as a better approximation of the root. The initial guess chosen is based on a sign-change interval.
+
+Since this method requires the function to be differentiable (having a slope of tangent), it usually reaches a good approximation faster than the Bisection or Regula-Falsi methods. The derivative of $f$ should not be zero near the root. This method does not rely directly on the Location of Root Theorem (LRT).
+
+Suppose $x_0$ is an initial guess for the root of $f(x) = 0$, where:
+1. $f$ is differentiable near $x_0$, and
+2. $f'(x) \neq 0$ near $x_0$.
+
+The slope of the tangent line to the curve $y = f(x)$ at the point $(x_0, f(x_0))$ is given by $f'(x_0)$. The equation of the tangent line is:
+
+$$
+y - f(x_0) = f'(x_0)(x - x_0)
+$$
+
+This tangent intersects the $x$-axis at $x = x_1$. Substituting $y = 0$ and $x = x_1$:
+
+$$
+0 - f(x_0) = f'(x_0)(x_1 - x_0)
+$$
+
+$$
+x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}
+$$
+
+Similarly, if we draw a tangent at $x = x_1$, its $x$-intercept $x_2$ is:
+
+$$
+x_2 = x_1 - \frac{f(x_1)}{f'(x_1)}
+$$
+
+Repeating this process produces a sequence of $x$-intercepts:
+
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \quad n = 0, 1, 2, \dots, \quad (f'(x_n) \neq 0)
+$$
+
+This is the **Newton-Raphson formula**. Each new approximation $x_{n+1}$ is closer to the root $x = c$ than the previous one $x_n$.
+
+#### Steps of Newton-Raphson Method
+
+1. **Prepare the equation:** Write the given equation in the form $f(x) = 0$. Choose an initial approximation $x_0$ from the interval where the function changes sign and ensure that:
+   - $f(x)$ is differentiable within this interval.
+   - $f'(x) \neq 0$ near $x_0$.
+2. **Set up the formula:**
+   $$
+   x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \quad n = 0, 1, 2, \dots
+   $$
+   Use this to compute successive approximations.
+3. **Check for convergence:** If $|f(x_{n+1})| \approx 0$, then stop.
+4. **Conclude the root:** $x = x_{n+1}$ is the root correct to the desired accuracy.
+
+#### Example 5
+
+Use Newton-Raphson method to find a root of $f(x) = x^3 + 2x^2 + 10x - 20$ correct to two decimal places.
+
+**Solution**
+
+Given:
+
+$$
+f(x) = x^3 + 2x^2 + 10x - 20
+$$
+
+**Choose initial approximation:**
+- $f(1) = 1 + 2 + 10 - 20 = -7 < 0$
+- $f(2) = 8 + 8 + 20 - 20 = 16 > 0$
+
+$\implies f$ has a root in $[1, 2]$.
+
+Take initial guess: $x_0 = 1.500$. Calculator fixed to 3 decimal places.
+
+**Derivative:**
+
+$$
+f'(x) = 3x^2 + 4x + 10
+$$
+
+Note that $f'(x) \neq 0$ around $x_0 = 1.5$. Newton-Raphson method can be applied.
+
+- **Initial Evaluation:**
+  $$
+  f(1.5) = (1.5)^3 + 2(1.5)^2 + 10(1.5) - 20 = 3.375 + 4.500 + 15 - 20 = 2.875
+  $$
+
+- **Iteration 1:**
+  $$
+  f'(1.5) = 3(1.5)^2 + 4(1.5) + 10 = 6.750 + 6 + 10 = 22.750
+  $$
+  $$
+  x_1 = 1.500 - \frac{2.875}{22.750} = 1.374
+  $$
+  $$
+  f(x_1) = f(1.374) \approx (1.374)^3 + 2(1.374)^2 + 10(1.374) - 20 \approx 0.110
+  $$
+
+- **Iteration 2:**
+  $$
+  f'(1.374) \approx 3(1.374)^2 + 4(1.374) + 10 \approx 21.160
+  $$
+  $$
+  x_2 = 1.374 - \frac{0.110}{21.160} = 1.369
+  $$
+  $$
+  f(x_2) = f(1.369) \approx 1.369^3 + 2(1.369)^2 + 10(1.369) - 20 \approx 0.002
+  $$
+
+**Stop iterations:** $|f(1.369)| \approx 0.002 < 0.01$.
+
+$$
+x \approx 1.37 \text{ (accurate to two decimal places)}
 $$

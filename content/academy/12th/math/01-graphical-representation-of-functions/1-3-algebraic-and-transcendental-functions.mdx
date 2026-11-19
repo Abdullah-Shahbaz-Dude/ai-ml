@@ -1,0 +1,123 @@
+---
+title: "1.3 Algebraic and Transcendental Functions"
+description: "Classification of functions into algebraic vs transcendental, and fundamental vs non-fundamental transcendental functions."
+order: 3
+exercise: "exercise-1-2"
+---
+
+## 1.3 Algebraic and Transcendental Functions
+
+Algebraic and transcendental functions are two fundamental classes of functions studied in mathematics. Together, they play a vital role in modeling and understanding a wide range of real-world phenomena. In this section, we focus on classifying functions and exploring the fundamental transcendental functions, namely exponential and logarithmic functions.
+
+---
+
+### (i) Algebraic Functions
+
+A function $y = f(x)$ is **algebraic** if it satisfies a polynomial equation of the form:
+
+$$
+P_n(x)y^n + P_{n-1}(x)y^{n-1} + \dots + P_1(x)y + P_0(x) = 0
+$$
+
+where each $P_i(x)$ is a polynomial in $x$ for $i = 0, 1, 2, \dots, n$ and at least one $P_i(x)$ is not identically zero for $i = 1, 2, 3, \dots, n$.
+
+In simple words, a function $y = f(x)$ is algebraic if it is obtained from $x$ using a finite number of algebraic operations such as addition, subtraction, multiplication, division, and $n^{\text{th}}$ roots.
+
+*Examples of algebraic functions:*
+- $f(x) = 2x^2 - 3x$ (polynomial)
+- $g(x) = \dfrac{x^2 + 1}{x - 3}, \quad x \neq 3$ (rational)
+- $h(x) = (x + 1)^{\frac{2}{3}}$ (rational exponent)
+- $k(x) = \sqrt{x + 1}$ (radical)
+
+---
+
+### (ii) Transcendental Functions
+
+A function is called a **transcendental function** if it is not algebraic.
+
+*Examples of transcendental functions:*
+- $y = e^x$
+- $y = 2^x$
+- $y = \ln x$
+- $y = \sin x$
+- $y = \sin^{-1} x$
+- $y = \sin x + \ln x$
+- $y = e^{x^2}$
+
+---
+
+## 1.3.1 Fundamental Transcendental Functions
+
+**Fundamental transcendental functions** are the commonly used standard transcendental functions like:
+- $y = a^x \quad (a > 0, \; a \neq 1)$
+- $y = \ln x$
+- $y = \sin x$
+- $y = \sin^{-1} x$
+
+These form the base for constructing more complex transcendental functions.
+
+---
+
+## 1.3.2 Non-Fundamental Transcendental Functions
+
+Functions formed by combining transcendental functions with algebraic functions, or by applying transformations and composition, are **non-fundamental transcendental functions**.
+
+*Examples:*
+- $y = \sin x + \ln x$
+- $y = e^{x^2}$
+- $y = x \sin x$
+- $y = \ln 2x$
+
+> **Note**  
+> On the other hand, $y = 10^{2x}$ is a standard (fundamental) transcendental function, because it can be rewritten as:
+> $$
+> y = (10^2)^x = 100^x
+> $$
+
+---
+
+### Worked Examples
+
+#### Example 5
+
+Given the following functions:
+
+$$
+f(x) = \sqrt{x + 1}, \quad g(x) = e^x, \quad h(x) = \frac{x + 1}{x^2 - 2x + 1}, \quad q(x) = \ln 2x, \quad r(x) = \sin x
+$$
+
+Classify each function as algebraic or transcendental.
+
+**Solution:**
+
+- **Algebraic functions:**
+  $$
+  f(x) = \sqrt{x + 1}, \quad h(x) = \frac{x + 1}{x^2 - 2x + 1}
+  $$
+- **Transcendental functions:**
+  $$
+  g(x) = e^x, \quad q(x) = \ln 2x, \quad r(x) = \sin x
+  $$
+
+---
+
+#### Example 6
+
+Given the following functions:
+
+$$
+f(x) = \cos 2x + 1, \quad g(x) = 3^x, \quad h(x) = \tan^{-1} x^2, \quad q(x) = \ln x + e^x, \quad r(x) = \tan x
+$$
+
+Classify each function as fundamental or non-fundamental transcendental functions.
+
+**Solution:**
+
+- **Fundamental transcendental functions:**
+  $$
+  g(x) = 3^x, \quad r(x) = \tan x
+  $$
+- **Non-fundamental transcendental functions:**
+  $$
+  f(x) = \cos 2x + 1, \quad h(x) = \tan^{-1}(x^2), \quad q(x) = \ln x + e^x
+  $$

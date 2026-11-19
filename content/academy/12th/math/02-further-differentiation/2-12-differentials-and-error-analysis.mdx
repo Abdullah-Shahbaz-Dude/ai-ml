@@ -1,0 +1,112 @@
+---
+title: "2.12 Differentials and Error Analysis"
+description: "Independent differential dx, dependent differential dy, comparison between Delta y and dy, and error propagation."
+order: 12
+exercise: "exercise-2-6"
+---
+
+## 2.12 Differentials and Error Analysis
+
+Let $y = f(x)$ be a differentiable function:
+- The **independent differential** $dx$ is an arbitrary change in the input: $dx = \Delta x$.
+- The **dependent differential** $dy$ is defined by:
+
+$$
+dy = f'(x) \, dx
+$$
+
+---
+
+### Comparison Between $\Delta y$ and $dy$
+
+- **$\Delta y = f(x + \Delta x) - f(x)$:** Represents the **exact actual change** in the function value as the input moves from $x$ to $x + \Delta x$.
+- **$dy = f'(x) \, dx$:** Represents the **linear approximation of the change** along the tangent line.
+
+For sufficiently small increments $\Delta x$:
+
+$$
+\Delta y \approx dy = f'(x) \, dx
+$$
+
+---
+
+### Measurement Errors and Percentage Errors
+
+In physical experiments and engineering measurements, a measured value $x$ contains an uncertainty/error $dx = \Delta x$. Differentials quantify how this measurement error propagates into a calculated quantity $y = f(x)$.
+
+#### Error Definitions
+
+1. **Absolute Error:**
+   $$
+   \Delta y \approx |dy| = |f'(x) \, dx|
+   $$
+
+2. **Relative Error:**
+   $$
+   \text{Relative Error} = \frac{dy}{y} = \frac{f'(x) \, dx}{f(x)}
+   $$
+
+3. **Percentage Error:**
+   $$
+   \text{Percentage Error} = \frac{dy}{y} \times 100\%
+   $$
+
+---
+
+### Illustrative Examples
+
+#### Example 1: Approximation Using Differentials
+Use differentials to find an approximate value of $\sqrt[3]{126}$.
+
+**Solution:**
+
+Let $y = f(x) = x^{1/3}$. Choose nearby perfect cube $x = 125$ with increment $dx = 126 - 125 = 1$.
+
+1. Compute $f(125)$:
+   $$
+   f(125) = (125)^{1/3} = 5
+   $$
+
+2. Compute the differential $dy$:
+   $$
+   dy = f'(x) \, dx = \frac{1}{3x^{2/3}} \, dx = \frac{1}{3(125)^{2/3}}(1) = \frac{1}{3(25)} = \frac{1}{75} \approx 0.0133
+   $$
+
+3. Approximate:
+   $$
+   \sqrt[3]{126} = f(125 + 1) \approx f(125) + dy = 5 + \frac{1}{75} \approx 5.0133
+   $$
+
+---
+
+#### Example 2: Volume Error Propagation in a Sphere
+
+The radius of a sphere is measured as $r = 10\text{ cm}$ with a possible error of $dr = \pm 0.02\text{ cm}$. Estimate the percentage error in the calculated volume of the sphere.
+
+**Solution:**
+
+The volume of a sphere is:
+$$
+V = \frac{4}{3}\pi r^3
+$$
+
+Differentiating with respect to $r$:
+$$
+dV = 4\pi r^2 \, dr
+$$
+
+The relative error in volume is:
+$$
+\frac{dV}{V} = \frac{4\pi r^2 \, dr}{\frac{4}{3}\pi r^3} = 3\left(\frac{dr}{r}\right)
+$$
+
+Substitute the given values:
+$$
+\frac{dV}{V} = 3\left(\frac{0.02}{10}\right) = 3(0.002) = 0.006
+$$
+
+The percentage error in volume is:
+$$
+\text{Percentage Error} = 0.006 \times 100\% = 0.6\%
+$$
+*(Note that the percentage error in volume is three times the percentage error in radius, reflecting the cubic relationship $V \propto r^3$.)*

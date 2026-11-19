@@ -1,45 +1,229 @@
 ---
-title: "7.1 Fundamental Counting"
-description: "Fundamental principle of counting and factorial notation."
+title: "7.1 Fundamental Principle of Counting"
+description: "Introduction to combinatorics, tree diagrams, multiplication principle of counting, and factorial notation."
 order: 1
+exercise: "exercise-7-1"
 ---
 
 ## Introduction
 
-Permutations and combinations count arrangements and selections. They appear in probability, biology (DNA sequences), computer science (passwords), and encryption.
+In our daily life, permutations and combinations play a vital role in counting the total number of possibilities, as well as in arrangements and selections of objects. They are used in many fields of science and modern technology:
 
-**History.** Cauchy is often called the father of permutations; Pascal and Fermat developed combinations; Pascal and Leibniz founded modern combinatorics.
+- **Probability Theory:** Permutations and combinations are used to compute how many times an event can occur in various scenarios and to estimate the odds of winning a lottery or game of chance.
+- **Biology:** These principles are used to calculate the total number of possible DNA and RNA sequences and genetic variations.
+- **Computer Science:** They are essential for counting the possible number of secure passwords of a given length formed by specific character sets.
+- **Cryptography & Security:** Combinatorial counting forms the backbone of modern encryption algorithms to guarantee the privacy, authenticity, and integrity of digital datasets.
+
+### Historical Notes
+
+- **Augustin-Louis Cauchy** (1789–1857) is regarded as the father of permutations for formalizing symmetric groups and permutation notation.
+- **Blaise Pascal** and **Pierre de Fermat** (1607–1665) established the mathematical foundation of combinations and probability theory through their correspondence on games of chance.
+- **Pascal** and **Gottfried Wilhelm Leibniz** are recognized as the founders of modern combinatorics.
+
+---
 
 ## 7.1 Fundamental Principle of Counting
 
-If event $A$ can occur in $m$ ways and event $B$ in $n$ ways, then both can occur (one after another) in $m \times n$ ways.
+To understand the concept of counting outcomes across multiple stages, consider two introductory practical problems:
 
-**Proof sketch.** If $A = \{a_1,\ldots,a_m\}$ and $B = \{b_1,\ldots,b_n\}$, then pairs $(a_i,b_j)$ form $A \times B$ with $mn$ elements.
+1. **Danish's Invitation Cards:**  
+   Danish wants to prepare invitation cards of $5$ different colours (red, blue, green, orange, and yellow) by choosing any of $3$ geometrical shapes (circle, square, and rectangle). How many different styles of cards can Danish make?
 
-For three events with $m$, $n$, $k$ ways: total $= m \cdot n \cdot k$.
+2. **Purchasing a Table:**  
+   Danish's father wants to buy a table and has asked his son to help him decide. He has narrowed down his options by material ($4$ types: wood, plastic, glass, and marble) and by shape ($3$ types: circle, square, and rectangle). What is the total number of table choices available?
 
-**Example.** $4$ materials and $3$ shapes $\Rightarrow$ $4 \times 3 = 12$ table choices.
+### 7.1.1 Tree Diagram and Multiplication Principle
 
-### Factorial
+There are two primary ways to determine the total number of choices:
+
+#### 1st Way: By Making a Tree Diagram
+
+We can represent each decision stage as branches of a tree:
+
+```
+[Start]
+  ├── Wood
+  │     ├── Circle    ──> (Wood, Circle)
+  │     ├── Square    ──> (Wood, Square)
+  │     └── Rectangle ──> (Wood, Rectangle)
+  ├── Plastic
+  │     ├── Circle    ──> (Plastic, Circle)
+  │     ├── Square    ──> (Plastic, Square)
+  │     └── Rectangle ──> (Plastic, Rectangle)
+  ├── Glass
+  │     ├── Circle    ──> (Glass, Circle)
+  │     ├── Square    ──> (Glass, Square)
+  │     └── Rectangle ──> (Glass, Rectangle)
+  └── Marble
+        ├── Circle    ──> (Marble, Circle)
+        ├── Square    ──> (Marble, Square)
+        └── Rectangle ──> (Marble, Rectangle)
+```
+
+From the tree diagram, it is evident that there are $12$ distinct choices for Danish's father to buy a table with one type of material and one shape.
+
+#### 2nd Way: By the Multiplication Rule
+
+Instead of drawing branches, we can directly multiply the number of options at each stage:
 
 $$
-n! =
-\begin{cases}
-1 & \text{if } n = 0 \\
-n(n-1)\cdots 2 \cdot 1 & \text{if } n \ge 1
+\begin{aligned}
+\text{Total number of table choices} &= (\text{Total types of material}) \times (\text{Total types of shape}) \\
+&= 4 \times 3 = 12 \text{ choices}
+\end{aligned}
+$$
+
+> **Challenge!**  
+> Make a tree diagram and find how many distinct invitation cards Danish can make.  
+> *Answer:* $5 \times 3 = 15$ different cards.
+
+---
+
+### 7.1.2 Formal Statement and Proof
+
+**Statement (Fundamental Principle of Counting / Product Rule):**  
+Suppose $A$ and $B$ are two events. If the event $A$ can occur in $m$ different ways, and following event $A$, the event $B$ can occur in $n$ different ways, then the total number of ways that the two events can occur one after another is $m \times n$ ways.
+
+$$
+\text{Total number of ways} = mn
+$$
+
+**Proof:**  
+Let the $m$ outcomes of event $A$ be represented by the set:
+$$
+A = \{a_1, a_2, a_3, \dots, a_m\}
+$$
+and let the $n$ outcomes of event $B$ be represented by the set:
+$$
+B = \{b_1, b_2, b_3, \dots, b_n\}
+$$
+Let $P$ denote the compound event that both events $A$ and $B$ occur together in order. Then $P$ is represented by the Cartesian product set:
+$$
+P = \{(a_i, b_j) : a_i \in A,\; b_j \in B,\; 1 \le i \le m,\; 1 \le j \le n\} = A \times B
+$$
+Hence, the total number of ways in which both events $A$ and $B$ can occur is the cardinality of $A \times B$:
+$$
+n(A \times B) = n(A) \times n(B) = m \times n = mn
+$$
+
+#### Extension to Three or More Events
+
+This principle extends naturally to any finite sequence of events. For instance, if event $A$ can occur in $m$ ways, event $B$ can occur in $n$ ways, and event $C$ can occur in $k$ ways, the number of ways that the three events can occur together is:
+
+$$
+m \cdot n \cdot k
+$$
+
+> **Try yourself!**  
+> If three dice are rolled together, how many total outcomes can occur?  
+> *Solution:* Each die has $6$ possible faces. By the multiplication principle:  
+> $$6 \times 6 \times 6 = 216 \text{ total outcomes}$$
+
+---
+
+### 7.1.3 Factorial Notation
+
+Suppose there are four chairs to be occupied by four students, and we want to count all the possible ways the students can be seated:
+
+1. For the first chair, any of the $4$ students can be chosen ($4$ options).
+2. For the second chair, only $3$ students remain ($3$ options).
+3. For the third chair, only $2$ students remain ($2$ options).
+4. For the fourth chair, only $1$ student remains ($1$ option).
+
+By the Fundamental Principle of Counting, the total number of seating arrangements is:
+$$
+4 \cdot 3 \cdot 2 \cdot 1 = 24 \text{ ways}
+$$
+
+Problems of this kind frequently occur in mathematics where we multiply the first $n$ consecutive natural numbers:
+$$
+n(n-1)(n-2)\cdots 3 \cdot 2 \cdot 1
+$$
+We call this product the **factorial of $n$** and denote it by $n!$ or $\underline{n}$.
+
+> **Historical Note.**  
+> The factorial notation ($!$) was introduced by French mathematician **Christian Kramp** (1760–1826) in 1808.
+
+#### Definition of Factorial
+
+For any non-negative integer $n$, the factorial is defined as:
+
+$$
+n! = \underline{n} = 
+\begin{cases} 
+1 & \text{if } n = 0 \\ 
+n(n-1)(n-2)\cdots 3 \cdot 2 \cdot 1 & \text{if } n \ge 1 
 \end{cases}
 $$
 
-Also $n! = n(n-1)!$ for $n \ge 1$. (Notation introduced by Christian Kramp, 1808.)
+**Standard Values:**
+- $0! = 1$
+- $1! = 1$
+- $2! = 2 \cdot 1 = 2$
+- $3! = 3 \cdot 2 \cdot 1 = 6$
+- $4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$
+- $5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$
+- $6! = 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 720$
+
+**Recursive Property:**  
+For any integer $n \ge 1$:
+$$
+n! = n(n-1)!
+$$
+
+---
+
+### 7.1.4 Worked Examples
 
 #### Example 1
 
-$\dfrac{8!}{6!} = 8 \cdot 7 = 56$.
+Evaluate $\dfrac{8!}{6!}$.
+
+**Solution**
+
+$$
+\begin{aligned}
+\dfrac{8!}{6!} &= \dfrac{8 \cdot 7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1}{6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} \\
+&= \dfrac{8 \cdot 7 \cdot (6!)}{6!} \\
+&= 8 \cdot 7 = 56
+\end{aligned}
+$$
+
+---
 
 #### Example 2
 
-$8 \cdot 7 \cdot 6 \cdot 5 = \dfrac{8!}{4!}$.
+Write $8 \cdot 7 \cdot 6 \cdot 5$ in factorial form.
+
+**Solution**
+
+Multiply and divide by $4! = 4 \cdot 3 \cdot 2 \cdot 1$:
+
+$$
+\begin{aligned}
+8 \cdot 7 \cdot 6 \cdot 5 &= \dfrac{8 \cdot 7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1}{4 \cdot 3 \cdot 2 \cdot 1} \\
+&= \dfrac{8!}{4!}
+\end{aligned}
+$$
+
+> **Challenge!**  
+> Can you find out $\dfrac{8!}{3!}$?  
+> *Solution:* $\dfrac{8!}{3!} = 8 \cdot 7 \cdot 6 \cdot 5 \cdot 4 = 6720$.
+
+---
 
 #### Example 3
 
-$\dfrac{9!}{6!\,3!} = 84$.
+Evaluate $\dfrac{9!}{6!\,3!}$.
+
+**Solution**
+
+Expanding the larger factorial in the numerator until it reaches $6!$:
+
+$$
+\begin{aligned}
+\dfrac{9!}{6!\,3!} &= \dfrac{9 \cdot 8 \cdot 7 \cdot 6!}{6! \cdot (3 \cdot 2 \cdot 1)} \\
+&= \dfrac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} \\
+&= \dfrac{504}{6} = 84
+\end{aligned}
+$$

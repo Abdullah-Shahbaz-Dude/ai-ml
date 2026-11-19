@@ -1,47 +1,137 @@
 ---
-title: "7.3 Objects Not All Different"
-description: "Permutations with repeated objects and circular permutations."
+title: "7.3 Permutations of Objects Not All Different and Circular Permutations"
+description: "Arranging objects with repeated elements, circular arrangements with distinct and identical directions."
 order: 3
+exercise: "exercise-7-3"
 ---
 
 ## 7.3 Permutation of Objects Not All Different
 
-If among $n$ objects there are $n_1$ alike of one kind, $n_2$ of another, etc., then
+In the preceding section, all objects were assumed to be mutually distinct. However, in many problems, some objects in the set are identical.
 
-$$
-\dfrac{n!}{n_1!\, n_2!\, n_3!\, \cdots}
-$$
+Consider finding the permutations of the letters of the word **$\text{BITTER}$** using all $6$ letters:
 
-distinct arrangements (taken all at a time).
+1. If the two letters $\text{T}$ were distinct (say, $\text{T}_1$ and $\text{T}_2$), the word $\text{BIT}_1\text{T}_2\text{ER}$ would consist of $6$ distinct letters, yielding $6! = 720$ permutations.
+2. But the two $\text{T}$'s are indistinguishable. Swapping $\text{T}_1$ and $\text{T}_2$ in any permutation produces the exact same word:
+   $$
+   2! = 2 \text{ identical arrangements}
+   $$
+3. Therefore, the true number of distinct arrangements is obtained by dividing by $2!$:
+   $$
+   \dfrac{6!}{2!} = \dfrac{720}{2} = 360 \text{ ways}
+   $$
+
+> **Remember!**  
+> If among $n$ objects, there are:
+> - $n_1$ alike objects of the first kind,
+> - $n_2$ alike objects of the second kind,
+> - $n_3$ alike objects of the third kind, and so on,  
+> then the number of permutations of all $n$ objects taken all at a time is given by:
+> 
+> $$
+> \dfrac{n!}{n_1! \cdot n_2! \cdot n_3! \cdots} = \begin{pmatrix} n \\ n_1, n_2, n_3, \dots \end{pmatrix}
+> $$
+
+---
+
+### 7.3.1 Worked Example: Repeated Letters
 
 #### Example 7
 
-MISSISSIPPI ($11$ letters: I×4, S×4, P×2, M×1):
+In how many ways can the letters of the word **$\text{MISSISSIPPI}$** be arranged when all the letters are to be used?
+
+**Solution**
+
+Count the occurrences of each letter in $\text{MISSISSIPPI}$:
+- Total number of letters: $n = 11$
+- $\text{I}$ is repeated $4$ times $\implies n_1 = 4$
+- $\text{S}$ is repeated $4$ times $\implies n_2 = 4$
+- $\text{P}$ is repeated $2$ times $\implies n_3 = 2$
+- $\text{M}$ occurs only $1$ time $\implies n_4 = 1$
+
+Note that $4 + 4 + 2 + 1 = 11$.
+
+Applying the formula for permutations with repeated elements:
 
 $$
-\dfrac{11!}{4!\,4!\,2!\,1!} = 34650
+\begin{aligned}
+\text{Required number of permutations} &= \dfrac{11!}{4! \cdot 4! \cdot 2! \cdot 1!} \\
+&= \dfrac{11 \cdot 10 \cdot 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5 \cdot 4!}{4! \cdot (4 \cdot 3 \cdot 2 \cdot 1) \cdot (2 \cdot 1) \cdot 1} \\
+&= \dfrac{11 \cdot 10 \cdot 9 \cdot 8 \cdot 7 \cdot 6 \cdot 5}{24 \cdot 2} \\
+&= \dfrac{1{,}663{,}200}{48} = 34{,}650 \text{ ways}
+\end{aligned}
 $$
 
-### Circular Permutations
+---
 
-**Case I — Clockwise and anticlockwise different**
+## 7.3.2 Circular Permutations
 
-Rotations of the same seating are identical. For $n$ distinct objects:
+Permutations in which objects are arranged along a closed curve or circular order are known as **circular permutations**.
+
+In a straight row (linear permutation), shifting the positions of objects relative to the ends produces a new arrangement. However, in a circle, rotating the entire ring does not alter the relative positions of the objects with respect to one another:
+
+For example, consider three people $A, B$, and $C$ seated around a round table:
+- The linear arrangements $A - B - C$, $B - C - A$, and $C - A - B$ are identical in circular order because each is simply a cyclic rotation of the other.
+- Thus, $3$ linear permutations correspond to only $1$ circular permutation.
+- For $n$ objects:
+  $$
+  \text{Number of circular permutations} = \dfrac{n!}{n} = (n-1)!
+  $$
+
+Circular permutations are classified into two distinct cases:
+
+### Case I: Clockwise and Anticlockwise Orders are Considered Different
+
+When the direction around the circle matters (such as people sitting around a dining or meeting table where having person $B$ on your right is distinct from having person $B$ on your left), the number of distinct circular permutations of $n$ distinct objects is:
 
 $$
-(n-1)!
+(n - 1)!
 $$
 
-**Case II — Clockwise and anticlockwise identical** (e.g. necklace/beads)
+### Case II: Clockwise and Anticlockwise Orders are Considered Identical
+
+In many physical situations, viewing the arrangement from the opposite side or turning the object over (reflection) converts a clockwise order into an anticlockwise order. Examples include:
+- Beads strung onto a necklace or bracelet.
+- Keys threaded onto a circular key ring.
+- Flowers woven into a garland.
+
+Because the necklace or key ring can be flipped over, each clockwise arrangement is physically identical to its anticlockwise mirror image. To eliminate symmetrical duplicates, we divide by $2$:
 
 $$
-\dfrac{(n-1)!}{2}
+\dfrac{(n - 1)!}{2}
 $$
+
+---
+
+### 7.3.3 Worked Example: Round Table Arrangements
 
 #### Example 8
 
-$4$ persons at a round table:
+In how many ways can $4$ persons be seated at a round table, when:
 
-**(i)** Directions different: $(4-1)! = 6$.
+**(i)** clockwise and anticlockwise orders are considered different  
+**(ii)** clockwise and anticlockwise orders are considered identical  
 
-**(ii)** Directions identical: $\dfrac{3!}{2} = 3$.
+**Solution**
+
+Let the four persons be $A, B, C$, and $D$. Here $n = 4$.
+
+**(i) When clockwise and anticlockwise orders are different:**  
+According to **Case I**:
+$$
+\begin{aligned}
+\text{Possible number of ways} &= (n - 1)! \\
+&= (4 - 1)! = 3! \\
+&= 3 \cdot 2 \cdot 1 = 6 \text{ ways}
+\end{aligned}
+$$
+
+**(ii) When clockwise and anticlockwise orders are identical:**  
+According to **Case II**:
+$$
+\begin{aligned}
+\text{Possible number of ways} &= \dfrac{(n - 1)!}{2} \\
+&= \dfrac{(4 - 1)!}{2} = \dfrac{3!}{2} \\
+&= \dfrac{6}{2} = 3 \text{ ways}
+\end{aligned}
+$$

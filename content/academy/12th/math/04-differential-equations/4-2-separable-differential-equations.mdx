@@ -1,51 +1,140 @@
 ---
-title: "4.2 Separable Differential Equations"
-description: "Solving first-order first-degree equations by separating variables and integrating both sides."
+title: "4.2 Separable Differential Equations & Initial Value Problems"
+description: "General forms, initial value problems, separation of variables, and integration techniques for first-order first-degree differential equations."
 order: 2
 ---
 
-## Introduction
+## 4.2 Solution of First-Order and First-Degree Differential Equations
 
-A first-order differential equation is **separable** if the variables $x$ and $y$ can be segregated so that each side depends on only one variable.
-
-## 4.2 Method of Solution
-
-A separable equation has the form:
+The general form of a first-order, first-degree differential equation is:
 
 $$
-\frac{dy}{dx} = g(x) h(y)
+\frac{dy}{dx} = f(x, y)
 $$
 
-Rewriting in differential form:
+where $f$ is a function of two variables $x$ and $y$, defined on some region of the $xy$-plane.
+
+It is always possible to write the equation in **differential form**:
 
 $$
-\frac{1}{h(y)} \, dy = g(x) \, dx, \quad (h(y) \neq 0)
+M(x, y) \, dx + N(x, y) \, dy = 0
 $$
 
-Integrating both sides yields the general solution:
+where $M(x, y)$ and $N(x, y)$ are functions of $x$ and $y$.
+
+*Examples:*
+1. $\dfrac{dy}{dx} = \dfrac{x+y}{y-x} \iff (x+y) \, dx + (x-y) \, dy = 0$
+2. $\dfrac{dy}{dx} = -\dfrac{x}{y} \iff x \, dx + y \, dy = 0$
+
+### Solutions and Initial Value Problems (IVP)
+
+A **solution** of a differential equation is a function defined on an interval $I$ that satisfies the equation identically.
+
+- A condition specifying the value of the solution at a specific point:
+  $$
+  y = y_0 \quad \text{at } x = x_0, \quad \text{written as } y(x_0) = y_0
+  $$
+  is called an **initial value condition** (or one-point boundary condition).
+- A differential equation accompanied by an initial condition is called an **Initial Value Problem (IVP)**.
+
+---
+
+## 4.2.1 Separable Differential Equation
+
+A first-order, first-degree differential equation is called **separable** if it can be written as:
 
 $$
-\int \frac{1}{h(y)} \, dy = \int g(x) \, dx + C
+\frac{dy}{dx} = g(x)h(y) \quad \text{or} \quad \frac{1}{h(y)} \, dy = g(x) \, dx
 $$
 
-#### Example 1
+*Examples:*
+- $\dfrac{dy}{dx} = -\dfrac{x}{y}$ is separable because it can be written as $y \, dy = -x \, dx$.
+- $\dfrac{dy}{dx} = \dfrac{x+y}{y-x}$ is **not** separable.
 
-Solve $\dfrac{dy}{dx} = -\dfrac{x}{y}$, given that $y(0) = 4$.
+### Method to Solve a Separable Differential Equation
 
-**Solution**
-Separate variables:
+1. Separate the variables so all $y$-terms and $dy$ are on one side, and all $x$-terms and $dx$ are on the other:
+   $$
+   \frac{1}{h(y)} \, dy = g(x) \, dx
+   $$
+2. Integrate both sides:
+   $$
+   \int \frac{1}{h(y)} \, dy = \int g(x) \, dx
+   $$
+3. Simplify and combine constants of integration into a single arbitrary constant $C$ to obtain the **general solution**.
+
+---
+
+#### Example 2
+
+Find the general solution of the differential equation:
+
+$$
+x \, dx + y \, dy = 0
+$$
+
+**Solution:**
+
+The given differential equation is separable. Separate the variables:
+
 $$
 y \, dy = -x \, dx
 $$
-Integrate both sides:
+
+Integrating both sides:
+
 $$
-\int y \, dy = -\int x \, dx \implies \frac{y^2}{2} = -\frac{x^2}{2} + C_1 \implies x^2 + y^2 = 2C_1 = C
+\int y \, dy = -\int x \, dx
 $$
-Apply initial condition $x = 0, y = 4$:
 $$
-0^2 + 4^2 = C \implies C = 16
+\frac{y^2}{2} = -\frac{x^2}{2} + c \implies y^2 = -x^2 + 2c
 $$
-The particular solution is the circle:
+
+Since the constant $c$ is arbitrary, renaming $2c = C$:
+
 $$
-x^2 + y^2 = 16
+x^2 + y^2 = C
 $$
+
+Hence, the general solution represents a family of concentric circles centered at the origin.
+
+---
+
+#### Example 3
+
+Find the general solution for the differential equation:
+
+$$
+x^2(2y + 1)\frac{dy}{dx} - 1 = 0
+$$
+
+**Solution:**
+
+Isolate $\frac{dy}{dx}$:
+
+$$
+\frac{dy}{dx} = \frac{1}{x^2(2y + 1)}
+$$
+
+Separating variables:
+
+$$
+(2y + 1) \, dy = \frac{1}{x^2} \, dx = x^{-2} \, dx
+$$
+
+Integrating both sides:
+
+$$
+\int (2y + 1) \, dy = \int x^{-2} \, dx
+$$
+$$
+2\frac{y^2}{2} + y = \frac{x^{-1}}{-1} + C \implies y^2 + y = -\frac{1}{x} + C
+$$
+
+Rearranging:
+
+$$
+y^2 + y + \frac{1}{x} = C
+$$
+
+where $C$ is an arbitrary constant.

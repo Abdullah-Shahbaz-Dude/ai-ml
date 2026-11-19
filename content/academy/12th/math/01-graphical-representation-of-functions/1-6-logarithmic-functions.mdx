@@ -1,0 +1,166 @@
+---
+title: "1.6 Logarithmic Function"
+description: "Definition as inverse of exponential, laws of logarithms, change of base, and graphical behavior: injectivity, vertical asymptotes, monotonicity, and intercepts."
+order: 6
+exercise: "exercise-1-3"
+---
+
+## 1.6 Logarithmic Function
+
+A **logarithmic function** is defined by:
+
+$$
+y = \log_a x \quad (a > 0, \; a \neq 1, \; x > 0)
+$$
+
+It assigns to each positive real number $x$ a unique real number $y$, such that $a^y = x$.
+
+### Logarithmic Function as Inverse of Exponential Function
+
+We know that the exponential function:
+
+$$
+y = a^x \quad (a > 0, \; a \neq 1)
+$$
+
+is a one-to-one function with domain $]-\infty, \infty[$ and range $]0, \infty[$. Thus, it is invertible. Interchanging $x$ and $y$, we obtain:
+
+$$
+x = a^y \implies y = \log_a x
+$$
+
+Hence, the logarithmic function is the **inverse of the exponential function** with:
+- **Domain:** $]0, \infty[$
+- **Range:** $]-\infty, \infty[$
+
+A logarithm with base 10 is called a **common logarithm**, and a logarithm with base $e$ is called a **natural logarithm**:
+
+$$
+\log_{10} b = \log b, \quad \log_e b = \ln b
+$$
+
+---
+
+### Basic Logarithmic Identities
+
+For $a > 0, a \neq 1, x > 0$:
+
+$$
+\log_a 1 = 0, \quad \log_a a = 1
+$$
+$$
+\log_a(a^x) = x, \quad a^{\log_a x} = x
+$$
+
+---
+
+### Laws of Logarithms and Change of Base Formula
+
+For $a > 0, a \neq 1, x > 0, y > 0, t \in \mathbb{R}$:
+
+1. **Product Law:**
+   $$
+   \log_a(xy) = \log_a x + \log_a y
+   $$
+2. **Quotient Law:**
+   $$
+   \log_a\left(\frac{x}{y}\right) = \log_a x - \log_a y
+   $$
+3. **Power Law:**
+   $$
+   \log_a(x^t) = t \log_a x
+   $$
+4. **Change of Base Formula:**  
+   For every $b > 0, b \neq 1$:
+   $$
+   \log_a x = \frac{\log_b x}{\log_b a}
+   $$
+   In particular:
+   $$
+   \log_a x = \frac{\ln x}{\ln a} \quad \text{or} \quad \log_a x = \frac{\log x}{\log a}
+   $$
+
+---
+
+## 1.6.1 Graphical Behaviour of Logarithmic Functions
+
+For a logarithmic function $y = \log_a x$ with domain $]0, \infty[$ and range $]-\infty, \infty[$, we analyze its vertical asymptotic behaviour, intercepts, continuity, injectivity, and monotonic properties:
+
+### (i) Injectivity of Logarithmic Functions
+
+Let $f(x) = \log_a x$, where $a > 0, a \neq 1$, and $x \in ]0, \infty[$. Let $s, t \in ]0, \infty[$ such that $f(s) = f(t)$:
+
+$$
+\log_a s = \log_a t \implies a^{\log_a s} = a^{\log_a t} \implies s = t
+$$
+
+Hence, the logarithmic function is **one-to-one (injective)**.
+
+---
+
+### (ii) Vertical Asymptote of Logarithmic Functions
+
+Let $f(x) = \log_a x \iff x = a^y$ for $x > 0$:
+
+- **Case-1 ($a > 1$):**  
+  As $x \to 0^+$, $a^y \to 0^+ \implies y \to -\infty$.  
+  Hence:
+  $$
+  \lim_{x \to 0^+} \log_a x = -\infty
+  $$
+- **Case-2 ($0 < a < 1$):**  
+  As $x \to 0^+$, $a^y \to 0^+ \implies y \to \infty$.  
+  Hence:
+  $$
+  \lim_{x \to 0^+} \log_a x = \infty
+  $$
+
+In both cases:
+$$
+\lim_{x \to 0^+} f(x) = \pm\infty
+$$
+
+Hence, the vertical line **$x = 0$ ($y$-axis) is the vertical asymptote** of $f(x) = \log_a x$. Since $y = \log_a x$ is defined for all positive values of $x$, there is no other asymptote except $x = 0$.
+
+> **Definition (Vertical Asymptote):**  
+> A vertical line $x = c$ is called a vertical asymptote of $y = f(x)$ if $\lim_{x \to c^+} f(x) = \pm\infty$ or $\lim_{x \to c^-} f(x) = \pm\infty$.
+
+---
+
+### (iii) Logarithmic Functions are Strictly Increasing or Strictly Decreasing
+
+Consider $y = \log_a x$ ($a > 0, a \neq 1, x > 0$). Let $x_1, x_2 \in ]0, \infty[$ such that $x_1 < x_2$.  
+Let $y_1 = \log_a x_1$ and $y_2 = \log_a x_2 \implies x_1 = a^{y_1}$ and $x_2 = a^{y_2}$.  
+Since $x_1 < x_2$, we have $a^{y_1} < a^{y_2}$.
+
+- **Case-1 ($a > 1$):**  
+  $a^{y_1} < a^{y_2} \implies y_1 < y_2 \implies f(x_1) < f(x_2)$.  
+  Hence, $y = \log_a x$ is **strictly increasing** when $a > 1$.
+- **Case-2 ($0 < a < 1$):**  
+  $a^{y_1} < a^{y_2} \implies y_1 > y_2 \implies f(x_1) > f(x_2)$.  
+  Hence, $y = \log_a x$ is **strictly decreasing** when $0 < a < 1$.
+
+---
+
+### (iv) Intercepts and Continuity of Logarithmic Functions
+
+- **$x$-intercept:** Put $y = 0 \implies \log_a x = 0 \implies x = a^0 = 1$.  
+  Hence, the graph of $y = \log_a x$ intersects the $x$-axis at the point **$(1, 0)$**.
+- **$y$-intercept:** Since $y = \log_a x$ is undefined at $x = 0$, it has **no $y$-intercept**.
+- **Continuity:** The function $y = \log_a x$ is continuous for all $x > 0$:
+  $$
+  \lim_{x \to c} \log_a x = \log_a c \quad \text{for all } c > 0
+  $$
+  Hence, the function has no breaks or jumps in its domain.
+
+---
+
+## 1.6.2 Graph of Logarithmic Function
+
+The graph of the logarithmic function $y = \log_a x$ is constructed using these verified properties:
+- Domain $]0, \infty[$, range $]-\infty, \infty[$.
+- Vertical asymptote at the line $x = 0$.
+- Fixed $x$-intercept at $(1, 0)$.
+- Smooth, unbroken continuity everywhere on $]0, \infty[$.
+- **When $a > 1$:** The graph starts at $-\infty$ near $x = 0$, rises through $(1, 0)$, and increases without bound.
+- **When $0 < a < 1$:** The graph starts at $+\infty$ near $x = 0$, falls through $(1, 0)$, and decreases toward $-\infty$.

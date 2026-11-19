@@ -1,43 +1,262 @@
 ---
-title: "8.3 Binomial Series"
-description: "Binomial expansion for negative or fractional index when |x| < 1."
+title: "8.3 Binomial Theorem for Negative and Fractional Indices"
+description: "Infinite binomial series, condition of validity, standard particular expansions, algebraic coefficients, and approximations."
 order: 3
+exercise: "exercise-8-3"
 ---
 
-## 8.3 Binomial Theorem (Negative or Fractional Index)
+## 8.3 The Binomial Theorem for Negative or Fractional Index
 
-For $|x| < 1$ and $n$ not necessarily a positive integer:
+When the exponent $n$ is a negative integer or a fraction, the expansion of $(1 + x)^n$ produces an infinite series known as the **binomial series**.
+
+### Statement of the Theorem
+
+For any real number $n$ (negative integer or fraction):
 
 $$
-(1+x)^n = 1 + nx + \dfrac{n(n-1)}{2!}x^2 + \cdots
-+ \dfrac{n(n-1)\cdots(n-r+1)}{r!}x^r + \cdots
+\begin{aligned}
+(1 + x)^n &= 1 + nx + \dfrac{n(n-1)}{2!}x^2 + \dfrac{n(n-1)(n-2)}{3!}x^3 + \dots \\
+&\quad + \dfrac{n(n-1)(n-2)\cdots(n-r+1)}{r!}x^r + \dots
+\end{aligned}
 $$
 
-General term: $T_{r+1} = \dfrac{n(n-1)\cdots(n-r+1)}{r!}x^r$.
+**Condition of Validity:**  
+This series converges and is mathematically valid if and only if:
+$$
+|x| < 1 \quad (\text{or } -1 < x < 1)
+$$
+
+### Important Notes
+
+1. The proof of this general theorem requires tools of mathematical analysis and calculus (Taylor's series).
+2. The factorial combination symbols $\begin{pmatrix} n \\ 0 \end{pmatrix}, \begin{pmatrix} n \\ 1 \end{pmatrix}, \begin{pmatrix} n \\ 2 \end{pmatrix}, \dots$ are strictly defined only for positive integers and are **not** used when $n$ is a negative number or fraction.
+3. The **general term** ($T_{r+1}$) in this infinite series is:
+   $$
+   T_{r+1} = \dfrac{n(n-1)(n-2)\cdots(n-r+1)}{r!}x^r
+   $$
+
+---
+
+### 8.3.1 Worked Example: General Term
 
 #### Example 18
 
-For $(1+x)^{-3}$: $T_{r+1} = (-1)^r \dfrac{(r+1)(r+2)}{2}x^r$.
+Find the general term in the expansion of $(1 + x)^{-3}$ when $|x| < 1$.
 
-**Particular cases:**
+**Solution**
+
+Here $n = -3$. The general term is:
 
 $$
-\begin{align*}
-(1+x)^{-1} &= 1 - x + x^2 - x^3 + \cdots \\
-(1+x)^{-2} &= 1 - 2x + 3x^2 - 4x^3 + \cdots \\
-(1-x)^{-1} &= 1 + x + x^2 + x^3 + \cdots \\
-(1-x)^{-2} &= 1 + 2x + 3x^2 + \cdots
-\end{align*}
+\begin{aligned}
+T_{r+1} &= \dfrac{(-3)(-4)(-5)\cdots(-3-r+1)}{r!} x^r \\
+&= \dfrac{(-1)^r \cdot 3 \cdot 4 \cdot 5 \cdots (r+2)}{r!} x^r
+\end{aligned}
 $$
+
+Multiply the numerator and denominator by $1 \cdot 2 = 2!$:
+
+$$
+\begin{aligned}
+T_{r+1} &= (-1)^r \dfrac{1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 \cdots (r+2)}{1 \cdot 2 \cdot r!} x^r \\
+&= (-1)^r \dfrac{(r+2)!}{2 \cdot r!} x^r \\
+&= (-1)^r \dfrac{r! \cdot (r+1)(r+2)}{2 \cdot r!} x^r \\
+&= (-1)^r \dfrac{(r+1)(r+2)}{2} x^r
+\end{aligned}
+$$
+
+---
+
+## 8.3.2 Particular Cases of the Binomial Expansion
+
+The following six particular expansions frequently appear in algebra, calculus, and physics ($|x| < 1$):
+
+1. **$(1 + x)^{-1}$:**
+   $$
+   (1 + x)^{-1} = 1 - x + x^2 - x^3 + \dots + (-1)^r x^r + \dots
+   $$
+
+2. **$(1 + x)^{-2}$:**
+   $$
+   (1 + x)^{-2} = 1 - 2x + 3x^2 - 4x^3 + \dots + (-1)^r (r+1)x^r + \dots
+   $$
+
+3. **$(1 + x)^{-3}$:**
+   $$
+   (1 + x)^{-3} = 1 - 3x + 6x^2 - 10x^3 + \dots + (-1)^r \dfrac{(r+1)(r+2)}{2}x^r + \dots
+   $$
+
+4. **$(1 - x)^{-1}$:**
+   $$
+   (1 - x)^{-1} = 1 + x + x^2 + x^3 + \dots + x^r + \dots
+   $$
+
+5. **$(1 - x)^{-2}$:**
+   $$
+   (1 - x)^{-2} = 1 + 2x + 3x^2 + 4x^3 + \dots + (r+1)x^r + \dots
+   $$
+
+6. **$(1 - x)^{-3}$:**
+   $$
+   (1 - x)^{-3} = 1 + 3x + 6x^2 + 10x^3 + \dots + \dfrac{(r+1)(r+2)}{2}x^r + \dots
+   $$
+
+---
+
+### 8.3.3 Worked Examples: Coefficients, Approximations, and Series Summation
 
 #### Example 19
 
-Coefficient of $x^n$ in $\dfrac{1-x}{(1+x)^2}$ is $(-1)^n(2n+1)$.
+Find the coefficient of $x^n$ in the expansion of $\dfrac{1 - x}{(1 + x)^2}$.
+
+**Solution**
+
+Express the quotient as a product:
+$$
+\dfrac{1 - x}{(1 + x)^2} = (1 - x)(1 + x)^{-2} = (1 - x)\sum_{r=0}^\infty (-1)^r (r+1)x^r
+$$
+
+Expanding $(1 + x)^{-2}$:
+$$
+(1 + x)^{-2} = 1 - 2x + 3x^2 - 4x^3 + \dots + (-1)^{n-1} n x^{n-1} + (-1)^n (n+1)x^n + \dots
+$$
+
+Multiplying by $(1 - x)$:
+- Multiplication by $1$ produces the $x^n$ term from $(-1)^n (n+1)x^n$:
+  $$
+  (-1)^n (n+1)
+  $$
+- Multiplication by $-x$ produces the $x^n$ term from $(-x) \cdot \left[(-1)^{n-1} n x^{n-1}\right]$:
+  $$
+  (-1)(-1)^{n-1} n = (-1)^n n
+  $$
+
+Adding these two contributions:
+$$
+\begin{aligned}
+\text{Coefficient of } x^n &= (-1)^n (n+1) + (-1)^n n \\
+&= (-1)^n [ (n + 1) + n ] \\
+&= (-1)^n (2n + 1)
+\end{aligned}
+$$
+
+---
 
 #### Example 20
 
-For small $x$ (neglect $x^3+$): $\sqrt{\dfrac{1-x}{1+x}} \approx 1 - x + \dfrac{1}{2}x^2$.
+If $x$ is so small that its cube and higher powers can be neglected, show that:
+$$
+\sqrt{\dfrac{1 - x}{1 + x}} \approx 1 - x + \dfrac{1}{2}x^2
+$$
+
+**Solution**
+
+Write the radical as a product of fractional binomial powers:
+$$
+\sqrt{\dfrac{1 - x}{1 + x}} = (1 - x)^{1/2}(1 + x)^{-1/2}
+$$
+
+Expand each factor up to terms in $x^2$:
+
+1. For $(1 - x)^{1/2}$ ($n = 1/2$):
+   $$
+   \begin{aligned}
+   (1 - x)^{1/2} &= 1 + \left(\dfrac{1}{2}\right)(-x) + \dfrac{\frac{1}{2}\left(\frac{1}{2}-1\right)}{2!}(-x)^2 + \dots \\
+   &= 1 - \dfrac{1}{2}x - \dfrac{1}{8}x^2 + \dots
+   \end{aligned}
+   $$
+
+2. For $(1 + x)^{-1/2}$ ($n = -1/2$):
+   $$
+   \begin{aligned}
+   (1 + x)^{-1/2} &= 1 + \left(-\dfrac{1}{2}\right)x + \dfrac{\left(-\frac{1}{2}\right)\left(-\frac{1}{2}-1\right)}{2!}x^2 + \dots \\
+   &= 1 - \dfrac{1}{2}x + \dfrac{\left(-\frac{1}{2}\right)\left(-\frac{3}{2}\right)}{2}x^2 + \dots \\
+   &= 1 - \dfrac{1}{2}x + \dfrac{3}{8}x^2 + \dots
+   \end{aligned}
+   $$
+
+Multiplying the two expansions:
+$$
+\begin{aligned}
+\sqrt{\dfrac{1 - x}{1 + x}} &= \left(1 - \dfrac{1}{2}x - \dfrac{1}{8}x^2\right)\left(1 - \dfrac{1}{2}x + \dfrac{3}{8}x^2\right) \\
+&= 1\left(1 - \dfrac{1}{2}x + \dfrac{3}{8}x^2\right) - \dfrac{1}{2}x\left(1 - \dfrac{1}{2}x\right) - \dfrac{1}{8}x^2(1) \\
+&= 1 - \dfrac{1}{2}x + \dfrac{3}{8}x^2 - \dfrac{1}{2}x + \dfrac{1}{4}x^2 - \dfrac{1}{8}x^2 \\
+&= 1 - \left(\dfrac{1}{2} + \dfrac{1}{2}\right)x + \left(\dfrac{3}{8} + \dfrac{2}{8} - \dfrac{1}{8}\right)x^2 \\
+&= 1 - x + \dfrac{4}{8}x^2 \\
+&= 1 - x + \dfrac{1}{2}x^2
+\end{aligned}
+$$
+
+This completes the proof.
+
+---
 
 #### Example 21
 
-Given series for $y$, show $5y^2 + 10y - 4 = 0$ by matching $(1+x)^n$ with $n = -\dfrac{1}{2}$, $x = -\dfrac{4}{9}$.
+For $y = \dfrac{1}{2}\left(\dfrac{4}{9}\right) + \dfrac{1 \cdot 3}{2^2 \cdot 2!}\left(\dfrac{4}{9}\right)^2 + \dfrac{1 \cdot 3 \cdot 5}{2^3 \cdot 3!}\left(\dfrac{4}{9}\right)^3 + \dots$, show that:
+$$
+5y^2 + 10y - 4 = 0
+$$
+
+**Solution**
+
+Given:
+$$
+y = \dfrac{1}{2}\left(\dfrac{4}{9}\right) + \dfrac{1 \cdot 3}{4 \cdot 2!}\left(\dfrac{4}{9}\right)^2 + \dfrac{1 \cdot 3 \cdot 5}{8 \cdot 3!}\left(\dfrac{4}{9}\right)^3 + \dots \quad \text{--- (A)}
+$$
+
+Adding $1$ to both sides of equation (A):
+$$
+1 + y = 1 + \dfrac{1}{2}\left(\dfrac{4}{9}\right) + \dfrac{1 \cdot 3}{2!}\left(\dfrac{2}{9}\right)^2 + \dfrac{1 \cdot 3 \cdot 5}{3!}\left(\dfrac{2}{9}\right)^3 + \dots \quad \text{--- (B)}
+$$
+
+Compare the right-hand side of (B) with the standard binomial series:
+$$
+(1 + x)^n = 1 + nx + \dfrac{n(n-1)}{2!}x^2 + \dots
+$$
+
+Equating the first two variable terms:
+$$
+nx = \dfrac{1}{2}\left(\dfrac{4}{9}\right) = \dfrac{2}{9} \implies x = \dfrac{2}{9n} \quad \text{--- (i)}
+$$
+$$
+\dfrac{n(n-1)}{2}x^2 = \dfrac{1 \cdot 3}{4 \cdot 2}\left(\dfrac{4}{9}\right)^2 = \dfrac{3}{8} \cdot \dfrac{16}{81} = \dfrac{2}{27} \quad \text{--- (ii)}
+$$
+
+Substitute $x = \dfrac{2}{9n}$ from (i) into (ii):
+$$
+\begin{aligned}
+\dfrac{n(n-1)}{2}\left(\dfrac{2}{9n}\right)^2 &= \dfrac{2}{27} \\
+\dfrac{n(n-1)}{2} \cdot \dfrac{4}{81n^2} &= \dfrac{2}{27} \\
+\dfrac{2(n-1)}{81n} &= \dfrac{2}{27} \\
+\dfrac{n-1}{3n} &= 1 \\
+n - 1 &= 3n \implies 2n = -1 \implies n = -\dfrac{1}{2}
+\end{aligned}
+$$
+
+Substitute $n = -\dfrac{1}{2}$ back into (i):
+$$
+x = \dfrac{2}{9\left(-\frac{1}{2}\right)} = -\dfrac{4}{9}
+$$
+
+Since $|x| = \left|-\dfrac{4}{9}\right| < 1$, the binomial expansion is valid. Thus:
+$$
+1 + y = (1 + x)^n = \left(1 - \dfrac{4}{9}\right)^{-1/2} = \left(\dfrac{5}{9}\right)^{-1/2} = \left(\dfrac{9}{5}\right)^{1/2} = \dfrac{3}{\sqrt{5}}
+$$
+
+Cross-multiplying:
+$$
+\sqrt{5}(1 + y) = 3
+$$
+
+Squaring both sides:
+$$
+\begin{aligned}
+5(1 + y)^2 &= 9 \\
+5(1 + 2y + y^2) &= 9 \\
+5 + 10y + 5y^2 &= 9 \\
+5y^2 + 10y - 4 &= 0
+\end{aligned}
+$$
+
+This completes the proof.
