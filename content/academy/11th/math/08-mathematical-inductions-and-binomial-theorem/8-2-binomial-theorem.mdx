@@ -107,7 +107,25 @@ Hence, by mathematical induction, the theorem is established for all positive in
 
 ---
 
-### 8.2.2 Key Properties and the General Term
+### 8.2.2 Combinatorial Intuition: The "Picking Logic"
+
+While mathematical induction proves that the Binomial Theorem holds true algebraically, combinatorics reveals **why** the coefficients must be combinations $\binom{n}{r}$.
+
+When expanding $(a + b)^n = \underbrace{(a + b)(a + b) \dots (a + b)}_{n \text{ factors}}$:
+1. Every term in the expansion is created by choosing either $a$ or $b$ from each bracket and multiplying them together.
+2. To create a term of the form $a^{n-r}b^r$, we must select the term $b$ from exactly $r$ brackets, forcing the remaining $(n - r)$ brackets to contribute $a$.
+3. The number of distinct ways to choose which $r$ brackets out of the $n$ brackets contribute $b$ is given by the combination formula:
+   $$
+   \binom{n}{r} = \frac{n!}{r!(n-r)!}
+   $$
+4. Since each such choice produces one copy of $a^{n-r}b^r$, grouping identical like-terms yields exactly $\binom{n}{r} a^{n-r}b^r$.
+
+> **Concept Deep Dive:** Read the comprehensive first-principles breakdown—covering the slot mental model, geometric 2D area vs. 3D cube volume, and $n$-dimensional hypercubes—in the dedicated Concept Library guide:  
+> [Understanding Binomial Expansion and Combinations ↗](/concepts/math/binomial-expansion-and-combinations).
+
+---
+
+### 8.2.3 Key Properties and the General Term
 
 The coefficients $\begin{pmatrix} n \\ 0 \end{pmatrix}, \begin{pmatrix} n \\ 1 \end{pmatrix}, \begin{pmatrix} n \\ 2 \end{pmatrix}, \dots, \begin{pmatrix} n \\ n \end{pmatrix}$ are called the **binomial coefficients**.
 
@@ -131,7 +149,7 @@ The expansion of $(a + b)^n$ exhibits the following universal properties:
 
 ---
 
-### 8.2.3 Worked Examples: Expansion and Specific Terms
+### 8.2.4 Worked Examples: Expansion and Specific Terms
 
 #### Example 13
 
@@ -262,7 +280,7 @@ Hence, its coefficient is $\dfrac{77}{16}$.
 
 ---
 
-## 8.2.4 The Middle Term in the Expansion of $(a+b)^n$
+## 8.2.5 The Middle Term in the Expansion of $(a+b)^n$
 
 In the expansion of $(a + b)^n$, the total number of terms is $(n + 1)$. The position of the middle term depends on whether $n$ is even or odd:
 
@@ -328,7 +346,7 @@ $$
 
 ---
 
-## 8.2.5 Deductions from the Binomial Expansion
+## 8.2.6 Deductions from the Binomial Expansion
 
 Setting specific values for $a$ and $b$ in $(a + b)^n = \sum_{r=0}^n \begin{pmatrix} n \\ r \end{pmatrix} a^{n-r} b^r$ yields several fundamental identities:
 

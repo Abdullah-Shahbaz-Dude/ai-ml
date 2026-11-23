@@ -64,6 +64,18 @@ function getSimMeta(simType?: string, preset?: string, mode?: string, customTitl
     };
   }
 
+  if (
+    simType === "seismometer" ||
+    simType === "inertial-seismometer" ||
+    simType === "seismometer-response"
+  ) {
+    return {
+      title: "Inertial Seismometer & Earthquake Waveform Lab",
+      subtitle: "Interactive Runge-Kutta numerical integration, bedrock vs. inertial mass displacement, and damping regimes",
+      badge: "Geophysics Lab",
+    };
+  }
+
   if (simType === "braking-distance" || simType === "braking-sim" || simType === "car-braking") {
     return {
       title: "Vehicle Kinematics & Braking Runway Simulation",

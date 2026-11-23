@@ -45,6 +45,7 @@ import MatrixGramAndInverseLabSim from "@/app/academy/components/MatrixGramAndIn
 import MatrixRowOperationsInverseLabSim from "@/app/academy/components/MatrixRowOperationsInverseLabSim";
 import NeuronLabSim from "@/app/academy/components/NeuronLabSim";
 import ActivationDerivativePlotterSim from "@/app/academy/components/ActivationDerivativePlotterSim";
+import SeismometerResponseSim from "@/app/academy/components/SeismometerResponseSim";
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
 
 type Props = {
@@ -544,6 +545,13 @@ export default function LessonMarkdown({
                 allowSwitching={!block.attrs.preset}
               />
             );
+          }
+          if (
+            block.attrs.simType === "seismometer" ||
+            block.attrs.simType === "inertial-seismometer" ||
+            block.attrs.simType === "seismometer-response"
+          ) {
+            return <SeismometerResponseSim key={`sim-seismo-${idx}`} />;
           }
           if (
             block.attrs.simType === "radioactive-decay" ||
