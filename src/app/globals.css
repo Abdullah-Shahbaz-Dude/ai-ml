@@ -1138,4 +1138,136 @@ div[id^="mermaid-"]:not(.mermaid-diagram *) {
   animation: gradient-border-spin 4s ease infinite;
 }
 
+/* Exact Quarto Cosmo HTML Theme Styling */
+.quarto-cosmo-article {
+  font-family: var(--font-cosmo), "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #373a3c;
+}
+
+.quarto-cosmo-article h1,
+.quarto-cosmo-article h2,
+.quarto-cosmo-article h3,
+.quarto-cosmo-article h4 {
+  display: block !important;
+  color: #373a3c;
+  font-family: inherit;
+  scroll-margin-top: 90px;
+}
+
+.quarto-cosmo-article h1 {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.quarto-cosmo-article h2 {
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e1e1e2;
+}
+
+.quarto-cosmo-article h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.quarto-cosmo-article h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.quarto-cosmo-article > :first-child {
+  margin-top: 0 !important;
+}
+
+.quarto-cosmo-article p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #373a3c;
+  line-height: 1.55;
+}
+
+.quarto-cosmo-article ul,
+.quarto-cosmo-article ol {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding-left: 2rem;
+  color: #373a3c;
+}
+
+.quarto-cosmo-article ul,
+.prose ul {
+  list-style-type: disc;
+}
+
+.quarto-cosmo-article ol,
+.prose ol {
+  list-style-type: decimal;
+}
+
+.quarto-cosmo-article li {
+  margin-bottom: 0.35rem;
+  line-height: 1.55;
+}
+
+.quarto-cosmo-article strong {
+  font-weight: 600;
+  color: #212529;
+}
+
+.quarto-cosmo-article a {
+  color: #2761e3;
+  text-decoration: underline;
+}
+
+.quarto-cosmo-article a:hover {
+  color: #1a4bb8;
+}
+
+.quarto-cosmo-article hr {
+  margin: 1.5rem 0;
+  border: 0;
+  border-top: 1px solid #e1e1e2;
+  opacity: 1;
+}
+
+.dark .quarto-cosmo-article,
+.dark .quarto-cosmo-article p,
+.dark .quarto-cosmo-article li,
+.dark .quarto-cosmo-article ul,
+.dark .quarto-cosmo-article ol {
+  color: #dee2e6;
+}
+
+.dark .quarto-cosmo-article h1,
+.dark .quarto-cosmo-article h2,
+.dark .quarto-cosmo-article h3,
+.dark .quarto-cosmo-article h4,
+.dark .quarto-cosmo-article strong {
+  color: #f8f9fa;
+}
+
+.dark .quarto-cosmo-article h2 {
+  border-bottom-color: #2d3238;
+}
+
+.dark .quarto-cosmo-article hr {
+  border-top-color: #2d3238;
+}
+
+
 

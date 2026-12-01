@@ -477,13 +477,13 @@ export default function QuadraticVertexSim({
     return Number(y.toFixed(2));
   }, [cfg, probeX]);
 
-  // Coordinate transforms for SVG Canvas (viewBox 0 0 680 320)
+  // Coordinate transforms for compact SVG Canvas (viewBox 0 0 680 210)
   const svgW = 680;
-  const svgH = 320;
-  const padL = 60;
-  const padR = 30;
-  const padT = 30;
-  const padB = 40;
+  const svgH = 210;
+  const padL = 52;
+  const padR = 24;
+  const padT = 22;
+  const padB = 24;
   const plotW = svgW - padL - padR;
   const plotH = svgH - padT - padB;
 
@@ -509,35 +509,56 @@ export default function QuadraticVertexSim({
   const px = toSvgX(probeX);
   const py = toSvgY(probeY);
 
-  // Render 1: Mathematical Parabola & Range Graph
+  // Render 1: Mathematical Parabola & Range Graph (Quarto Cosmo Light Theme)
   const renderParabolaGraph = () => (
-    <div className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+    <div className="flex flex-col rounded-[0.375rem] border border-[#e1e1e2] bg-white p-3 sm:p-3.5 space-y-2.5">
       {/* Graph Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e1e1e2] pb-2">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-[#00A890]">
-            <span className="material-symbols-outlined text-lg">show_chart</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded bg-[#e9f2fc] text-[#2780e3]">
+            <span className="material-symbols-outlined text-[16px]">show_chart</span>
           </span>
           <div className="flex items-center gap-2">
             <span
-              className="text-sm font-bold text-slate-800 [&_.katex]:text-[1.05em]"
+              className="text-xs sm:text-sm font-bold text-[#373a3c] [&_.katex]:text-[1.02em]"
               dangerouslySetInnerHTML={{ __html: renderLatexToHtml(cfg.funcLatex, false) }}
             />
             <span className="text-slate-300">•</span>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 font-sans">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6c757d]">
               {cfg.isMin ? "Minimum Vertex Form" : "Maximum Vertex Form"}
             </span>
           </div>
         </div>
-        <span className="font-mono text-xs font-black text-[#00A890] bg-[#E6FAF7] px-2.5 py-1 rounded-lg border border-teal-200 tabular-nums">
+        <span className="font-mono text-[11px] font-semibold text-[#2780e3] bg-[#e9f2fc] px-2 py-0.5 rounded border border-[#2780e3]/25 tabular-nums">
           Probe: ({probeX.toFixed(2)}, {probeY.toFixed(2)})
         </span>
       </div>
 
-      {/* SVG Canvas */}
-      <div className="relative rounded-2xl border border-slate-800 bg-[#090D16] p-3 sm:p-4 overflow-hidden shadow-inner">
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-auto select-none overflow-visible">
-          {/* Grid lines */}
+      {/* SVG Canvas (Exact Quarto Plot Light White Theme) */}
+      <div className="relative rounded-lg border border-[#cbd5e1] bg-white p-2 overflow-hidden">
+        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full max-h-[220px] h-auto select-none overflow-visible">
+          {/* Subtle Light Grid Lines */}
+          {[0.25, 0.5, 0.75].map((frac) => (
+            <React.Fragment key={`grid-${frac}`}>
+              <line
+                x1={padL + frac * plotW}
+                y1={padT}
+                x2={padL + frac * plotW}
+                y2={svgH - padB}
+                stroke="#e2e8f0"
+                strokeWidth="1"
+              />
+              <line
+                x1={padL}
+                y1={padT + frac * plotH}
+                x2={svgW - padR}
+                y2={padT + frac * plotH}
+                stroke="#e2e8f0"
+                strokeWidth="1"
+              />
+            </React.Fragment>
+          ))}
+
           {/* Vertical axis line (x = 0) */}
           {cfg.xMin <= 0 && cfg.xMax >= 0 && (
             <line
@@ -545,7 +566,7 @@ export default function QuadraticVertexSim({
               y1={padT}
               x2={toSvgX(0)}
               y2={svgH - padB}
-              stroke="#334155"
+              stroke="#64748b"
               strokeWidth="1.5"
             />
           )}
@@ -556,7 +577,7 @@ export default function QuadraticVertexSim({
               y1={toSvgY(0)}
               x2={svgW - padR}
               y2={toSvgY(0)}
-              stroke="#334155"
+              stroke="#64748b"
               strokeWidth="1.5"
             />
           )}
@@ -568,8 +589,8 @@ export default function QuadraticVertexSim({
               y1={toSvgY(cfg.k)}
               x2={padL - 12}
               y2={padT}
-              stroke="#10B981"
-              strokeWidth="4"
+              stroke="#16a34a"
+              strokeWidth="3.5"
               strokeLinecap="round"
             />
           ) : (
@@ -578,15 +599,15 @@ export default function QuadraticVertexSim({
               y1={toSvgY(cfg.k)}
               x2={padL - 12}
               y2={svgH - padB}
-              stroke="#F43F5E"
-              strokeWidth="4"
+              stroke="#dc2626"
+              strokeWidth="3.5"
               strokeLinecap="round"
             />
           )}
           <text
             x={padL - 18}
             y={toSvgY(cfg.k) + (cfg.isMin ? -10 : 16)}
-            fill={cfg.isMin ? "#10B981" : "#F43F5E"}
+            fill={cfg.isMin ? "#16a34a" : "#dc2626"}
             fontSize="10"
             fontFamily="monospace"
             fontWeight="bold"
@@ -595,21 +616,21 @@ export default function QuadraticVertexSim({
             Range: {cfg.isMin ? `[${cfg.k}, ∞)` : `(-∞, ${cfg.k}]`}
           </text>
 
-          {/* Axis of Symmetry (Dashed Vertical Line x = h) */}
+          {/* Axis of Symmetry (Dashed Green Line x = h matching Quarto HTML) */}
           <line
             x1={vx}
             y1={padT}
             x2={vx}
             y2={svgH - padB}
-            stroke="#38BDF8"
-            strokeWidth="1.8"
-            strokeDasharray="4 4"
+            stroke="#16a34a"
+            strokeWidth="2"
+            strokeDasharray="6 6"
           />
           <text
             x={vx}
             y={padT - 8}
-            fill="#38BDF8"
-            fontSize="10"
+            fill="#16a34a"
+            fontSize="11"
             fontFamily="monospace"
             fontWeight="bold"
             textAnchor="middle"
@@ -617,42 +638,41 @@ export default function QuadraticVertexSim({
             Axis: x = {cfg.h}
           </text>
 
-          {/* Parabola Curve */}
+          {/* Parabola Curve (#2563eb Quarto Plot Blue) */}
           <path
             d={curvePath}
             fill="none"
-            stroke={cfg.isMin ? "#00D2B4" : "#FB7185"}
-            strokeWidth="3.5"
+            stroke={cfg.isMin ? "#2563eb" : "#dc2626"}
+            strokeWidth="3"
             strokeLinecap="round"
           />
 
-          {/* Vertex Point with Glow */}
+          {/* Vertex Point */}
           <circle
             cx={vx}
             cy={vy}
-            r="8"
-            fill={cfg.isMin ? "#10B981" : "#F43F5E"}
-            stroke="#FFFFFF"
-            strokeWidth="2.5"
-            className="animate-pulse"
+            r="6.5"
+            fill={cfg.isMin ? "#2563eb" : "#dc2626"}
+            stroke="#ffffff"
+            strokeWidth="2"
           />
           {/* Vertex Callout Badge */}
           <g transform={`translate(${vx}, ${vy + (cfg.isMin ? 24 : -18)})`}>
             <rect
-              x="-75"
+              x="-72"
               y="-12"
-              width="150"
+              width="144"
               height="22"
               rx="5"
-              fill="#0F172A"
-              stroke={cfg.isMin ? "#10B981" : "#F43F5E"}
+              fill="#ffffff"
+              stroke={cfg.isMin ? "#2563eb" : "#dc2626"}
               strokeWidth="1.2"
             />
             <text
               x="0"
               y="3"
-              fill="#FFFFFF"
-              fontSize="10"
+              fill="#1e293b"
+              fontSize="10.5"
               fontFamily="monospace"
               fontWeight="bold"
               textAnchor="middle"
@@ -667,7 +687,7 @@ export default function QuadraticVertexSim({
             y1={svgH - padB}
             x2={px}
             y2={py}
-            stroke="#E2E8F0"
+            stroke="#94a3b8"
             strokeWidth="1.2"
             strokeDasharray="3 3"
           />
@@ -676,29 +696,29 @@ export default function QuadraticVertexSim({
             y1={py}
             x2={px}
             y2={py}
-            stroke="#E2E8F0"
+            stroke="#94a3b8"
             strokeWidth="1.2"
             strokeDasharray="3 3"
           />
           <circle
             cx={px}
             cy={py}
-            r="6"
-            fill="#FFFFFF"
-            stroke="#0F172A"
+            r="5.5"
+            fill="#ffffff"
+            stroke="#2563eb"
             strokeWidth="2"
           />
         </svg>
       </div>
 
-      {/* Live Coordinate Breakdown */}
-      <div className="rounded-xl border border-teal-200/90 bg-[#F0FDFB] p-4 font-mono text-xs text-slate-800 space-y-1">
-        <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+      {/* Live Coordinate Breakdown (Exact Quarto #f8fafc summary box) */}
+      <div className="rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-4 py-3 font-mono text-xs text-[#373a3c] space-y-1">
+        <span className="text-[10px] font-bold text-[#6c757d] uppercase tracking-wider">
           Live Parabola Evaluation:
         </span>
-        <div className="text-sm font-semibold text-[#0F172A] tabular-nums">
+        <div className="text-sm font-semibold text-[#373a3c] tabular-nums">
           f({probeX.toFixed(2)}) = {cfg.a}·({probeX.toFixed(2)})² + ({cfg.b})·({probeX.toFixed(2)}) + ({cfg.c}) ={" "}
-          <span className="text-[#00A890] font-black">{probeY}</span>
+          <span className="text-[#2563eb] font-bold">{probeY}</span>
         </div>
       </div>
     </div>
@@ -706,14 +726,14 @@ export default function QuadraticVertexSim({
 
   // Render 2: Step-by-Step Completing the Square Showcase
   const renderCompletingSquareStepper = () => (
-    <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-xs space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
-        <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-sm text-[#00A890]">auto_stories</span>
+    <div className="flex flex-col rounded-[0.375rem] border border-[#e1e1e2] bg-white p-4 sm:p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e1e1e2] pb-3">
+        <span className="text-xs font-semibold uppercase tracking-wider text-[#373a3c] flex items-center gap-1.5">
+          <span className="material-symbols-outlined text-sm text-[#2780e3]">auto_stories</span>
           Completing the Square Algebraic Derivation
         </span>
-        <div className="inline-flex items-center gap-1.5 text-xs text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200 font-medium shadow-2xs shrink-0 whitespace-nowrap">
-          <span className="text-slate-400 font-sans whitespace-nowrap">Form:</span>
+        <div className="inline-flex items-center gap-1.5 text-xs text-[#373a3c] bg-[#f8fafc] px-2.5 py-1 rounded border border-[#e1e1e2] font-medium shrink-0 whitespace-nowrap">
+          <span className="text-[#6c757d] font-sans whitespace-nowrap">Form:</span>
           <span className="whitespace-nowrap inline-block" dangerouslySetInnerHTML={{ __html: renderLatexToHtml("a(x - h)^2 + k", false) }} />
         </div>
       </div>
@@ -723,23 +743,23 @@ export default function QuadraticVertexSim({
         {cfg.steps.map((st, idx) => (
           <div
             key={`step-${idx}`}
-            className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-2.5"
+            className="rounded-lg border border-[#e1e1e2] bg-[#f8fafc] p-4 space-y-2.5"
           >
             <div className="flex items-center gap-2">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0F172A] text-white text-[10px] font-bold">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#2780e3] text-white text-[10px] font-bold">
                 {idx + 1}
               </span>
-              <span className="text-xs font-bold text-slate-800 uppercase tracking-wide font-mono">
+              <span className="text-xs font-semibold text-[#373a3c] uppercase tracking-wide font-mono">
                 {st.title}
               </span>
             </div>
-            <div className="rounded-xl bg-slate-50/90 p-3 sm:p-4 border border-slate-200 text-[#0F172A] overflow-x-auto shadow-inner">
+            <div className="rounded bg-white p-3 sm:p-4 border border-[#e1e1e2] text-[#373a3c] overflow-x-auto">
               <div 
                 className="w-fit mx-auto max-w-none text-center [&_.katex-display]:my-0 [&_.katex]:text-sm sm:[&_.katex]:text-base"
                 dangerouslySetInnerHTML={{ __html: renderLatexToHtml(st.latex, true) }}
               />
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed pt-0.5">
+            <p className="text-xs text-[#6c757d] leading-relaxed pt-0.5">
               {st.explanation}
             </p>
           </div>
@@ -749,33 +769,30 @@ export default function QuadraticVertexSim({
   );
 
   return (
-    <div className="not-prose my-6 w-full rounded-3xl border-2 border-slate-200/90 bg-white p-5 sm:p-7 shadow-sm space-y-6">
+    <div className="not-prose my-4 w-full max-w-[780px] mx-auto rounded-[0.375rem] border border-[#cbd5e1] bg-[#f8fafc] p-3.5 sm:p-4 space-y-3">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-50 text-[#00A890]">
-              <span className="material-symbols-outlined text-[16px]">functions</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#e1e1e2]">
+        <div className="flex items-center gap-2">
+          <span className="flex h-6 w-6 items-center justify-center rounded bg-[#e9f2fc] text-[#2780e3]">
+            <span className="material-symbols-outlined text-[15px]">functions</span>
+          </span>
+          <div>
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#2780e3] block leading-none">
+              Interactive Parabola Explorer • Unit 1
             </span>
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#00A890]">
-              Quadratic Extrema Laboratory • Exercise 3.1
-            </span>
+            <h3 className="text-sm sm:text-base font-semibold text-[#373a3c] leading-snug mt-0.5">
+              {cfg.title}
+            </h3>
           </div>
-          <h3 className="text-lg sm:text-2xl font-bold text-[#0F172A] mt-0.5">
-            {cfg.title}
-          </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Vertex form transformation, axis of symmetry, and global domain &amp; range analysis.
-          </p>
         </div>
 
         {/* Extrema Badge */}
-        <div className="flex items-center gap-2 font-mono text-xs self-start sm:self-auto">
+        <div className="flex items-center gap-2 font-mono text-[11px]">
           <span
-            className={`px-3 py-1.5 rounded-xl border font-bold tabular-nums whitespace-nowrap ${
+            className={`px-2.5 py-1 rounded border font-semibold tabular-nums whitespace-nowrap ${
               cfg.isMin
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                : "bg-rose-50 text-rose-700 border-rose-200"
+                ? "bg-[#ecf8e8] text-[#166534] border-[#3fb618]/40"
+                : "bg-[#ffe6eb] text-[#991b1b] border-[#ff0039]/30"
             }`}
           >
             {cfg.isMin ? `Min = ${cfg.k} at x = ${cfg.h}` : `Max = ${cfg.k} at x = ${cfg.h}`}
@@ -786,10 +803,10 @@ export default function QuadraticVertexSim({
       {/* Preset Subpart Selector (if allowed) */}
       {allowSwitching && (
         <div className="space-y-1.5">
-          <span className="text-[11px] font-mono font-bold text-slate-500 uppercase tracking-wider">
-            Select Question 1 or Question 2 Sub-Part:
+          <span className="text-[11px] font-semibold text-[#6c757d] uppercase tracking-wider">
+            Select Preset Curve:
           </span>
-          <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs font-bold">
+          <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs font-semibold">
             {(Object.keys(PRESETS) as VertexPresetKey[]).map((key) => {
               const isSelected = presetKey === key;
               return (
@@ -797,10 +814,10 @@ export default function QuadraticVertexSim({
                   key={key}
                   type="button"
                   onClick={() => setPresetKey(key)}
-                  className={`px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer whitespace-nowrap ${
+                  className={`px-2.5 py-1 rounded border transition-colors cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
-                      : "bg-slate-100/80 text-slate-700 border-slate-200 hover:bg-slate-200/80"
+                      ? "bg-[#2780e3] text-white border-[#2780e3]"
+                      : "bg-white text-[#373a3c] border-[#e1e1e2] hover:bg-[#e9f2fc] hover:border-[#2780e3]/40"
                   }`}
                 >
                   {key.toUpperCase()}
@@ -812,59 +829,59 @@ export default function QuadraticVertexSim({
       )}
 
       {/* 3-Way Responsive View Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80">
-        <span className="text-[11px] font-mono font-bold text-slate-500 uppercase px-2 flex items-center gap-1.5">
-          <span className="material-symbols-outlined text-[15px] text-[#00A890]">visibility</span>
-          Arrange Display View:
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-1.5 rounded-lg border border-[#e1e1e2]">
+        <span className="text-[11px] font-semibold text-[#6c757d] uppercase px-2 flex items-center gap-1.5">
+          <span className="material-symbols-outlined text-[15px] text-[#2780e3]">visibility</span>
+          View Mode:
         </span>
-        <div className="flex items-center gap-1 font-mono text-xs font-bold">
+        <div className="flex items-center gap-1 font-sans text-xs font-semibold">
           <button
             type="button"
             onClick={() => setViewMode("graph")}
-            className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded transition-colors cursor-pointer flex items-center gap-1.5 ${
               viewMode === "graph"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
+                ? "bg-[#2780e3] text-white"
+                : "text-[#373a3c] hover:bg-[#f8f9fa]"
             }`}
           >
             <span className="material-symbols-outlined text-sm">show_chart</span>
-            <span>Parabola &amp; Range Graph</span>
+            <span>Parabola Graph</span>
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode("stepper")}
-            className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded transition-colors cursor-pointer flex items-center gap-1.5 ${
               viewMode === "stepper"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
+                ? "bg-[#2780e3] text-white"
+                : "text-[#373a3c] hover:bg-[#f8f9fa]"
             }`}
           >
             <span className="material-symbols-outlined text-sm">auto_stories</span>
-            <span>Completing Square Stepper</span>
+            <span>Completing Square</span>
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode("both")}
-            className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded transition-colors cursor-pointer flex items-center gap-1.5 ${
               viewMode === "both"
-                ? "bg-[#0F172A] text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900 bg-white/60 hover:bg-white border border-transparent"
+                ? "bg-[#2780e3] text-white"
+                : "text-[#373a3c] hover:bg-[#f8f9fa]"
             }`}
           >
             <span className="material-symbols-outlined text-sm">view_agenda</span>
-            <span>Both (Stacked)</span>
+            <span>Both</span>
           </button>
         </div>
       </div>
 
       {/* Main Interactive Stage */}
-      <div className="space-y-6">
+      <div className="space-y-5">
         {viewMode === "graph" && renderParabolaGraph()}
         {viewMode === "stepper" && renderCompletingSquareStepper()}
         {viewMode === "both" && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {renderParabolaGraph()}
             {renderCompletingSquareStepper()}
           </div>
@@ -872,69 +889,74 @@ export default function QuadraticVertexSim({
       </div>
 
       {/* 3-Column Stats Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         {/* Card 1: Vertex Point */}
-        <div className="rounded-xl border border-teal-200 bg-[#F0FDFB] p-3.5 font-mono min-h-[110px] flex flex-col justify-between">
-          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1 whitespace-nowrap">
-            <span className="material-symbols-outlined text-sm text-[#00A890]">adjust</span>
-            {cfg.isMin ? "Minimum Vertex Point" : "Maximum Vertex Point"}
+        <div className="rounded-lg border border-[#e1e1e2] bg-white p-2.5 font-mono flex flex-col justify-between gap-1">
+          <span className="text-[10px] font-bold text-[#6c757d] uppercase tracking-wider flex items-center gap-1 whitespace-nowrap">
+            <span className="material-symbols-outlined text-[13px] text-[#2780e3]">adjust</span>
+            {cfg.isMin ? "Minimum Vertex" : "Maximum Vertex"}
           </span>
-          <div className="text-2xl font-black text-[#0F172A] tabular-nums whitespace-nowrap my-1">
+          <div className="text-lg font-bold text-[#373a3c] tabular-nums whitespace-nowrap">
             ({cfg.h}, {cfg.k})
           </div>
-          <div className="flex items-center justify-between text-xs text-slate-600 pt-1.5 border-t border-teal-200/60 whitespace-nowrap">
-            <span>Extrema Value:</span>
-            <span className="font-bold text-[#00A890] tabular-nums">{cfg.k}</span>
+          <div className="flex items-center justify-between text-[11px] text-[#6c757d] pt-1 border-t border-[#e1e1e2] whitespace-nowrap">
+            <span>Extrema:</span>
+            <span className="font-bold text-[#2563eb] tabular-nums">{cfg.k}</span>
           </div>
         </div>
 
         {/* Card 2: Axis of Symmetry */}
-        <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs font-mono min-h-[110px] flex flex-col justify-between">
-          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1 whitespace-nowrap">
-            <span className="material-symbols-outlined text-sm text-blue-600">vertical_align_center</span>
+        <div className="rounded-lg border border-[#e1e1e2] bg-white p-2.5 font-mono flex flex-col justify-between gap-1">
+          <span className="text-[10px] font-bold text-[#6c757d] uppercase tracking-wider flex items-center gap-1 whitespace-nowrap">
+            <span className="material-symbols-outlined text-[13px] text-[#16a34a]">vertical_align_center</span>
             Axis of Symmetry
           </span>
-          <div className="text-xl sm:text-2xl font-black text-blue-600 tabular-nums whitespace-nowrap my-1 flex items-center">
+          <div className="text-lg font-bold text-[#16a34a] tabular-nums whitespace-nowrap flex items-center">
             <span dangerouslySetInnerHTML={{ __html: renderLatexToHtml(`x = ${cfg.h}`, false) }} />
           </div>
-          <div className="text-[11px] text-slate-500 pt-1.5 border-t border-slate-100 whitespace-nowrap flex items-center gap-1">
+          <div className="text-[11px] text-[#6c757d] pt-1 border-t border-[#e1e1e2] whitespace-nowrap flex items-center gap-1">
             <span>Formula:</span>
             <span dangerouslySetInnerHTML={{ __html: renderLatexToHtml("x = -\\frac{b}{2a}", false) }} />
           </div>
         </div>
 
         {/* Card 3: Domain & Range */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 text-xs text-slate-600 min-h-[110px] flex flex-col justify-between">
-          <div className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
-            Domain &amp; Range:
+        <div className="rounded-lg border border-[#e1e1e2] bg-white p-2.5 text-xs text-[#373a3c] flex flex-col justify-between gap-1">
+          <div className="text-[10px] font-mono font-bold text-[#6c757d] uppercase tracking-wider whitespace-nowrap">
+            Domain &amp; Range
           </div>
-          <div className="text-[11px] leading-relaxed space-y-0.5">
+          <div className="text-[11px] leading-snug space-y-0.5">
             <div className="flex items-center gap-1.5">
-              <span className="text-slate-500 font-sans">Domain:</span>
+              <span className="text-[#6c757d] font-sans">Domain:</span>
               <span dangerouslySetInnerHTML={{ __html: renderLatexToHtml("\\mathbb{R} = (-\\infty, \\infty)", false) }} />
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-slate-500 font-sans">Range:</span>
+              <span className="text-[#6c757d] font-sans">Range:</span>
               <span dangerouslySetInnerHTML={{ __html: renderLatexToHtml(cfg.isMin ? `[${cfg.k}, \\infty)` : `(-\\infty, ${cfg.k}]`, false) }} />
             </div>
           </div>
-          <div className="text-[10px] text-teal-700 font-bold pt-1.5 border-t border-slate-200/60 whitespace-nowrap">
+          <div className="text-[10px] text-[#16a34a] font-semibold pt-1 border-t border-[#e1e1e2] whitespace-nowrap">
             ★ Continuous across all x
           </div>
         </div>
       </div>
 
-      {/* Interactive X-Scrubber (Anti-Vibration 3-Row Layout) */}
-      <div className="space-y-2 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
-        <div className="flex items-center justify-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-teal-200/90 shadow-2xs font-mono text-xs font-bold text-[#00A890] tabular-nums whitespace-nowrap">
-            <span className="material-symbols-outlined text-sm text-[#00A890]">explore</span>
-            <span>Probe: x = {probeX.toFixed(2)}</span>
+      {/* Interactive X-Scrubber */}
+      <div className="space-y-1.5 bg-white p-2.5 sm:p-3 rounded-lg border border-[#e1e1e2]">
+        <div className="flex items-center justify-between flex-wrap gap-2">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#e9f2fc] border border-[#2780e3]/25 font-mono text-[11px] font-semibold text-[#2780e3] tabular-nums whitespace-nowrap">
+            <span className="material-symbols-outlined text-[14px] text-[#2780e3]">explore</span>
+            <span>x = {probeX.toFixed(2)}</span>
             <span className="text-slate-300">•</span>
             <span>f(x) = {probeY.toFixed(2)}</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-slate-500 font-semibold">{probeX === cfg.h ? "At Vertex!" : `Δx = ${(probeX - cfg.h).toFixed(2)}`}</span>
           </div>
+          <button
+            type="button"
+            onClick={() => setProbeX(cfg.h)}
+            className="text-[11px] font-mono text-[#2780e3] font-semibold hover:underline cursor-pointer"
+          >
+            ★ Snap to Vertex (x = {cfg.h})
+          </button>
         </div>
 
         <input
@@ -944,18 +966,12 @@ export default function QuadraticVertexSim({
           step="0.05"
           value={probeX}
           onChange={(e) => setProbeX(parseFloat(e.target.value))}
-          className="w-full h-2.5 bg-slate-200 rounded-lg appearance-none accent-[#00A890] cursor-pointer"
+          className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none accent-[#2780e3] cursor-pointer"
         />
 
-        <div className="flex items-center justify-between text-[11px] font-mono font-semibold text-slate-500 select-none pt-0.5">
+        <div className="flex items-center justify-between text-[10px] font-mono font-semibold text-[#6c757d] select-none">
           <span>x = {cfg.xMin}</span>
-          <button
-            type="button"
-            onClick={() => setProbeX(cfg.h)}
-            className="text-[#00A890] font-bold hover:underline cursor-pointer"
-          >
-            ★ Snap to Vertex (x = {cfg.h})
-          </button>
+          <span>{probeX === cfg.h ? "At Vertex!" : `Δx = ${(probeX - cfg.h).toFixed(2)}`}</span>
           <span>x = {cfg.xMax}</span>
         </div>
       </div>

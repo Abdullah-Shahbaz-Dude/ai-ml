@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import LessonMarkdown from "../../ai-ml/components/LessonMarkdown";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 
@@ -9,19 +10,19 @@ type Props = {
   collapseSimulationsByDefault?: boolean;
 };
 
-export default function AcademyLessonMarkdownClient({
+const AcademyLessonMarkdownClient = memo(function AcademyLessonMarkdownClient({
   markdown,
   hideSimulations = false,
   collapseSimulationsByDefault = false,
 }: Props) {
-  const headingId = (text: string) => slugifyHeading(text);
-
   return (
     <LessonMarkdown
       markdown={markdown}
-      headingId={headingId}
+      headingId={slugifyHeading}
       hideSimulations={hideSimulations}
       collapseSimulationsByDefault={collapseSimulationsByDefault}
     />
   );
-}
+});
+
+export default AcademyLessonMarkdownClient;

@@ -150,7 +150,14 @@ Modern seismometers (geophones) do not use mechanical pens and ink drums. Instea
    \mathcal{E}(t) = -B L \frac{dx}{dt} = -B L \dot{x}(t)
    $$
 
-> **Key takeaway:** The induced electromotive force (voltage signal) is directly proportional to the **velocity of relative ground motion**. Electronic integrators in seismic acquisition stations then integrate the signal to output both ground displacement and acceleration.
+::: {.callout-tip}
+### Key Takeaway: Velocity Proportionality
+The induced electromotive force (voltage signal) is directly proportional to the **velocity of relative ground motion**:
+$$
+\mathcal{E}(t) = -B L \dot{x}(t)
+$$
+Electronic integrators in modern seismic acquisition stations integrate this signal in real time to output ground displacement, velocity, and acceleration waveforms.
+:::
 
 ---
 

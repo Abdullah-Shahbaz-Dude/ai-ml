@@ -23,6 +23,7 @@ import {
 import { splitMarkdownSubtopics } from "@/lib/content/academySubtopics";
 import AcademyLessonPageLayout, {
   type AcademyReaderTab,
+  type ChapterTopicBundle,
 } from "@/app/academy/components/AcademyLessonPageLayout";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 
@@ -110,7 +111,7 @@ export default async function AcademyLessonView({
     onDiskLesson.startsWith("questions-") ||
     onDiskLesson.startsWith("review-exercise");
 
-  const initialTab: AcademyReaderTab = isExerciseUrl ? "exercise" : "theory";
+  const initialTab: AcademyReaderTab = isExerciseUrl ? "exercise" : "unified";
 
   // Determine theory slug
   let theoryLessonSlug = onDiskLesson;
@@ -224,13 +225,113 @@ export default async function AcademyLessonView({
     }
   }
 
-  // Subtopics segmentation
+  // Subtopics segmentation for the active topic
   const subtopics = splitMarkdownSubtopics(
     theoryContent,
     exerciseData.questions,
     examples,
     subject,
     explanationMarkdown,
+  );
+
+  // Load all theory topics in the chapter/unit so the Unified Guide scrolls through the entire chapter
+  const isExerciseSlug = (slug: string) =>
+    slug.startsWith("exercise-") ||
+    slug.startsWith("exercise") ||
+    slug.startsWith("review-exercise") ||
+    slug.startsWith("questions-");
+
+  const hasTheoryTopics = topicsInCategory.some(
+    (t) =>
+      !isExerciseSlug(t.slug) &&
+      t.slug !== "explanation" &&
+      !t.slug.endsWith("-explanation") &&
+      !t.slug.startsWith("explanation-") &&
+      t.slug !== "textbook" &&
+      !t.slug.endsWith("-textbook") &&
+      (t.frontmatter as any)?.hidden !== true,
+  );
+
+  const chapterTopicMetas = [...topicsInCategory]
+    .sort((a, b) => {
+      const aOrder = a.frontmatter.order;
+      const bOrder = b.frontmatter.order;
+      if (typeof aOrder === "number" || typeof bOrder === "number") {
+        return (aOrder ?? 1e9) - (bOrder ?? 1e9);
+      }
+      return (a.frontmatter.title || a.slug).localeCompare(b.frontmatter.title || b.slug);
+    })
+    .filter((t) => {
+      if (
+        t.slug === "explanation" ||
+        t.slug.endsWith("-explanation") ||
+        t.slug.startsWith("explanation-") ||
+        t.slug === "textbook" ||
+        t.slug.endsWith("-textbook") ||
+        (t.frontmatter as any)?.hidden === true
+      ) {
+        return false;
+      }
+      if (hasTheoryTopics && isExerciseSlug(t.slug)) {
+        return false;
+      }
+      return true;
+    });
+
+  const chapterTopics: ChapterTopicBundle[] = await Promise.all(
+    chapterTopicMetas.map(async (t) => {
+      if (t.slug === theoryLessonSlug) {
+        return {
+          slug: t.slug,
+          title: String(t.frontmatter.title ?? t.slug),
+          description: t.frontmatter.description,
+          markdown: theoryContent,
+          subtopics,
+          examples,
+          exerciseQuestions: exerciseData.questions,
+          exerciseMarkdown: exerciseData.exerciseMarkdown,
+          exerciseSlug: exerciseData.exerciseSlug,
+        };
+      }
+
+      let tMd = "";
+      try {
+        const raw = await fs.readFile(
+          academyAbs(grade, subject, onDiskModule, `${t.slug}.mdx`),
+          "utf8",
+        );
+        tMd = raw.replace(/^---[\s\S]*?---\s*/m, "");
+      } catch {
+        tMd = "## Content coming soon";
+      }
+      tMd = withPlannedSubtopics(
+        tMd,
+        String(t.frontmatter.title ?? ""),
+        t.frontmatter.reference,
+        t.frontmatter.subtopics,
+      );
+      const tExamples = extractExamplesFromMarkdown(tMd);
+      const tExercise = await resolveAssociatedExercise(unitDirAbs, t.slug, subject);
+      const tSubtopics = splitMarkdownSubtopics(
+        tMd,
+        tExercise.questions,
+        tExamples,
+        subject,
+        null,
+      );
+
+      return {
+        slug: t.slug,
+        title: String(t.frontmatter.title ?? t.slug),
+        description: t.frontmatter.description,
+        markdown: tMd,
+        subtopics: tSubtopics,
+        examples: tExamples,
+        exerciseQuestions: tExercise.questions,
+        exerciseMarkdown: tExercise.exerciseMarkdown,
+        exerciseSlug: tExercise.exerciseSlug,
+      };
+    }),
   );
 
   const lessonClean =
@@ -286,6 +387,7 @@ export default async function AcademyLessonView({
         categorySlug={module}
         topicsInCategory={topicsInCategory}
         currentTopicSlug={theoryLessonSlug}
+        chapterTopics={chapterTopics}
         meta={meta}
         markdown={theoryContent}
         explanationMarkdown={explanationMarkdown}

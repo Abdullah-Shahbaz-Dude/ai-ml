@@ -25,7 +25,7 @@ import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export type ReaderTheme = "paper" | "sepia" | "midnight";
 export type ReaderFontSize = "compact" | "normal" | "large";
-export type AcademyReaderTab = "explanation" | "theory" | "exercise" | "examples" | "lab" | "lecture" | "textbook";
+export type AcademyReaderTab = "unified" | "explanation" | "theory" | "exercise" | "examples" | "lab" | "lecture" | "textbook";
 
 type TocItem = {
   depth: number;
@@ -137,12 +137,25 @@ type LessonVideoProp = {
   watchUrl?: string | null;
 };
 
+export type ChapterTopicBundle = {
+  slug: string;
+  title: string;
+  description?: string;
+  markdown: string;
+  subtopics: SubtopicSection[];
+  examples: AcademyWorkedExample[];
+  exerciseQuestions?: ExerciseQuestion[] | null;
+  exerciseMarkdown?: string | null;
+  exerciseSlug?: string | null;
+};
+
 type Props = {
   grade: string;
   subject: string;
   categorySlug: string;
   topicsInCategory: AcademyTopicMeta[];
   currentTopicSlug: string;
+  chapterTopics?: ChapterTopicBundle[];
   meta?: AcademyTopicMeta;
   headerTitle?: string;
   headerDescription?: string;
@@ -161,6 +174,7 @@ type Props = {
   footerNav?: React.ReactNode;
   video?: LessonVideoProp | null;
   textbookMarkdown?: string | null;
+  textbookPdfUrl?: string | null;
   subtopics?: SubtopicSection[];
   children?: React.ReactNode;
   /** Overrides the default `/academy/{grade}/{subject}` subject URL. */
@@ -177,12 +191,13 @@ export default function AcademyLessonPageLayout({
   categorySlug,
   topicsInCategory,
   currentTopicSlug,
+  chapterTopics,
   meta,
   headerTitle,
   headerDescription,
   markdown,
   explanationMarkdown,
-  initialTab = "theory",
+  initialTab = "unified",
   exerciseQuestions,
   exerciseMarkdown,
   exerciseSlug,
@@ -195,6 +210,7 @@ export default function AcademyLessonPageLayout({
   footerNav,
   video,
   textbookMarkdown,
+  textbookPdfUrl,
   subtopics: propSubtopics,
   children,
   baseHref = `/academy/${grade}/${subject}`,
@@ -207,6 +223,7 @@ export default function AcademyLessonPageLayout({
     if (
       tabParam &&
       [
+        "unified",
         "theory",
         "explanation",
         "exercise",
@@ -249,6 +266,7 @@ export default function AcademyLessonPageLayout({
     if (
       tabParam &&
       [
+        "unified",
         "theory",
         "explanation",
         "exercise",
@@ -278,10 +296,38 @@ export default function AcademyLessonPageLayout({
   const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => cachedAcademyLeftNavOpen);
   const [rightTocOpen, setRightTocOpen] = useState(false);
   const [textbookOpen, setTextbookOpen] = useState(false);
+  const [splitTextbookOpen, setSplitTextbookOpen] = useState(false);
+  const [splitWidthPercent, setSplitWidthPercent] = useState(55);
+  const [textbookZoom, setTextbookZoom] = useState(1.0);
+  const isResizingSplit = useRef(false);
+
+  const startResizeSplit = (e: React.MouseEvent) => {
+    e.preventDefault();
+    isResizingSplit.current = true;
+    const handleMouseMove = (moveEvent: MouseEvent) => {
+      if (!isResizingSplit.current) return;
+      const containerWidth = window.innerWidth;
+      const newPercent = (moveEvent.clientX / containerWidth) * 100;
+      if (newPercent >= 30 && newPercent <= 75) {
+        setSplitWidthPercent(Math.round(newPercent));
+      }
+    };
+    const handleMouseUp = () => {
+      isResizingSplit.current = false;
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+  };
+
   const [zenMode, setZenMode] = useState(false);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const lastTopicSlugRef = useRef<string | null>(null);
+  const lastSubIdxRef = useRef<number>(0);
+  const lastSectionIdRef = useRef<string | null>(null);
 
   // Active Question and Part for the In-Tab Exercise Solver
   const [activeExerciseQuestionNum, setActiveExerciseQuestionNum] = useState<number>(
@@ -374,6 +420,8 @@ export default function AcademyLessonPageLayout({
   }, [propSubtopics, markdown, exerciseQuestions, examples, subject, explanationMarkdown]);
 
   const [activeSubtopicIndex, setActiveSubtopicIndex] = useState(0);
+  const [activeTopicSlug, setActiveTopicSlug] = useState<string>(currentTopicSlug);
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [subtopicsDropdownOpen, setSubtopicsDropdownOpen] = useState(true);
   const [exerciseScope, setExerciseScope] = useState<"subtopic" | "all">(() => {
     if (searchParams.get("q")) return "all";
@@ -382,6 +430,7 @@ export default function AcademyLessonPageLayout({
   const [exampleScope, setExampleScope] = useState<"subtopic" | "all">("subtopic");
 
   useEffect(() => {
+    setActiveTopicSlug(currentTopicSlug);
     const subParam = searchParams.get("subtopic");
     if (subParam !== null) {
       const idx = parseInt(subParam, 10);
@@ -393,10 +442,40 @@ export default function AcademyLessonPageLayout({
     }
     setActiveSubtopicIndex(0);
     setSubtopicsDropdownOpen(true);
-  }, [currentTopicSlug, subtopics.length, searchParams]);
+
+    // If user navigated directly to topic 2, 3, 4... scroll main container to that topic
+    if (chapterTopics && chapterTopics.length > 1 && chapterTopics[0].slug !== currentTopicSlug) {
+      const t = setTimeout(() => {
+        const el = document.getElementById(`chapter-topic-${currentTopicSlug}`);
+        if (el && mainRef.current) {
+          const mainRect = mainRef.current.getBoundingClientRect();
+          const targetRect = el.getBoundingClientRect();
+          const offset = targetRect.top - mainRect.top + mainRef.current.scrollTop - 16;
+          mainRef.current.scrollTo({ top: Math.max(0, offset), behavior: "auto" });
+        }
+      }, 120);
+      return () => clearTimeout(t);
+    }
+  }, [currentTopicSlug, subtopics.length, searchParams, chapterTopics]);
 
   const handleSelectSubtopic = (index: number) => {
     setActiveSubtopicIndex(index);
+    const sub = subtopics[index];
+    if (sub && sub.id) {
+      setActiveSectionId(sub.id);
+      const el = document.getElementById(sub.id);
+      if (el && mainRef.current) {
+        const mainRect = mainRef.current.getBoundingClientRect();
+        const targetRect = el.getBoundingClientRect();
+        const currentScroll = mainRef.current.scrollTop;
+        const targetOffset = targetRect.top - mainRect.top + currentScroll - 24;
+        mainRef.current.scrollTo({
+          top: Math.max(0, targetOffset),
+          behavior: "smooth",
+        });
+        return;
+      }
+    }
     if (mainRef.current) {
       mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -444,7 +523,14 @@ export default function AcademyLessonPageLayout({
     return filtered.length > 0 ? filtered : examples;
   }, [currentSubtopic, examples, exampleScope]);
 
-  const hasLab = Boolean(currentSubtopic?.interactiveLabId);
+  const hasLab = Boolean(
+    currentSubtopic?.interactiveLabId ||
+      subtopics.some((s) => Boolean(s.interactiveLabId)),
+  );
+  const hasExercises = Boolean(
+    (exerciseQuestions && exerciseQuestions.length > 0) || exerciseMarkdown,
+  );
+  const hasExamples = Boolean(examples && examples.length > 0);
 
   const readTimeMinutes = useMemo(() => {
     if (subtopics.length > 1 && currentSubtopic) {
@@ -454,25 +540,82 @@ export default function AcademyLessonPageLayout({
     return Math.max(2, Math.ceil(wordCount / 180));
   }, [markdown, subtopics, currentSubtopic]);
 
-  // Clean Editorial: Strip leading subtopic heading line from body markdown since header h1 displays it
-  const subtopicTheoryMarkdown = useMemo(() => {
-    if (!currentSubtopic) return markdown || "";
-    const content = (currentSubtopic.content || "").trim();
-    return content.replace(/^#{1,4}\s+[^\n]+\n*/, "").trim();
-  }, [currentSubtopic, markdown]);
+  // Single continuous scroll: render full markdown directly
+  const fullTheoryMarkdown = useMemo(() => {
+    return (markdown || "").trim();
+  }, [markdown]);
+
+  const subtopicTheoryMarkdown = fullTheoryMarkdown;
+
+  const markdownHasExamples = useMemo(
+    () => /#+\s+(?:Textbook\s+)?Examples?/i.test(markdown || ""),
+    [markdown],
+  );
+  const markdownHasExercises = useMemo(
+    () => /#+\s+(?:Complete\s+Solutions\s+to\s+)?(?:Review\s+)?Exercise/i.test(markdown || ""),
+    [markdown],
+  );
 
   const subtopicExplanationMarkdown = useMemo(() => {
-    const raw = (currentSubtopic?.explanationContent || explanationMarkdown || "").trim();
+    const raw = (explanationMarkdown || currentSubtopic?.explanationContent || "").trim();
     if (!raw) return "";
-    return raw.replace(/^#{1,4}\s+[^\n]+\n*/, "").trim();
+    return raw;
   }, [currentSubtopic, explanationMarkdown]);
 
   // Build Dynamic TOC based on activeTab
   const currentToc = useMemo((): TocItem[] => {
-    if (activeTab === "theory") {
-      if (subtopics.length > 1 && currentSubtopic) {
-        return extractToc(currentSubtopic.content);
+    if (activeTab === "unified") {
+      const items: TocItem[] = [];
+      const theoryToc =
+        tocItems && tocItems.length > 0
+          ? tocItems
+          : extractToc(markdown);
+
+      items.push(...theoryToc);
+
+      const expl = currentSubtopic?.explanationContent || explanationMarkdown;
+      if (expl) {
+        items.push({
+          depth: 2,
+          id: "unified-explanation",
+          text: "Visual Mechanics & Deep Dive",
+          children: extractToc(expl),
+        });
       }
+
+      if (currentSubtopic?.interactiveLabId) {
+        items.push({
+          depth: 2,
+          id: "unified-lab",
+          text: "Virtual Simulation Lab",
+        });
+      }
+
+      if (examples && examples.length > 0) {
+        items.push({
+          depth: 2,
+          id: "unified-examples",
+          text: `Worked Examples (${activeSubtopicExamples.length})`,
+          children: activeSubtopicExamples.map((ex) => ({
+            depth: 3,
+            id: ex.id,
+            text: ex.title,
+          })),
+        });
+      }
+
+      if (hasExercises) {
+        items.push({
+          depth: 2,
+          id: "unified-exercises",
+          text: `Practice Exercises (${exerciseQuestions?.length ?? 0})`,
+        });
+      }
+
+      return items;
+    }
+
+    if (activeTab === "theory") {
       return tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
     }
 
@@ -542,6 +685,7 @@ export default function AcademyLessonPageLayout({
     textbookMarkdown,
     subtopics,
     currentSubtopic,
+    hasExercises,
   ]);
 
   const [activeTocId, setActiveTocId] = useState<string | null>(
@@ -682,20 +826,33 @@ export default function AcademyLessonPageLayout({
     return () => document.removeEventListener("mousedown", onMouseDown);
   }, [appearanceOpen]);
 
-  // Track scroll progress
+  // Track scroll progress on main content pane via direct DOM ref (zero React re-renders)
   useEffect(() => {
     const el = mainRef.current;
     if (!el) return;
-    const onScroll = () => {
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
       const maxScroll = el.scrollHeight - el.clientHeight;
-      if (maxScroll > 0) {
-        setScrollProgress(
-          Math.min(100, Math.max(0, (el.scrollTop / maxScroll) * 100)),
-        );
+      const pct =
+        maxScroll > 0
+          ? Math.min(100, Math.max(0, (el.scrollTop / maxScroll) * 100))
+          : 0;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${pct}%`;
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateProgress);
       }
     };
     el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
+    updateProgress();
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Keyboard escape
@@ -712,6 +869,135 @@ export default function AcademyLessonPageLayout({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  // High-performance 60fps Scrollspy using requestAnimationFrame on main content pane
+  useEffect(() => {
+    const el = mainRef.current;
+    if (!el) return;
+
+    let ticking = false;
+
+    const commitScrollSpy = (
+      topicSlug: string | null,
+      subIdx: number,
+      sectionId: string | null,
+    ) => {
+      if (topicSlug !== null && lastTopicSlugRef.current !== topicSlug) {
+        lastTopicSlugRef.current = topicSlug;
+        setActiveTopicSlug(topicSlug);
+      }
+      if (lastSubIdxRef.current !== subIdx) {
+        lastSubIdxRef.current = subIdx;
+        setActiveSubtopicIndex(subIdx);
+      }
+      if (sectionId && lastSectionIdRef.current !== sectionId) {
+        lastSectionIdRef.current = sectionId;
+        setActiveSectionId(sectionId);
+      }
+    };
+
+    const onScrollSpy = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          if (!el) return;
+          const containerTop = el.getBoundingClientRect().top;
+          const isBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
+
+          if (activeTab === "unified" && chapterTopics && chapterTopics.length > 0) {
+            if (isBottom) {
+              const lastTopic = chapterTopics[chapterTopics.length - 1];
+              const lastSubIdx = Math.max(0, lastTopic.subtopics.length - 1);
+              const lastSub = lastTopic.subtopics[lastSubIdx];
+              commitScrollSpy(lastTopic.slug, lastSubIdx, lastSub?.id ?? null);
+              ticking = false;
+              return;
+            }
+
+            let bestTopic = chapterTopics[0];
+            let bestTopicTop = -Infinity;
+
+            for (const ct of chapterTopics) {
+              const secEl = document.getElementById(`chapter-topic-${ct.slug}`);
+              if (secEl) {
+                const relTop = secEl.getBoundingClientRect().top - containerTop;
+                if (relTop <= 140 && relTop > bestTopicTop) {
+                  bestTopicTop = relTop;
+                  bestTopic = ct;
+                }
+              }
+            }
+
+            if (bestTopic) {
+              const topicContainer = document.getElementById(`chapter-topic-${bestTopic.slug}`);
+              let bestIdx = 0;
+              let bestId = bestTopic.subtopics[0]?.id || null;
+              let bestTop = -Infinity;
+
+              for (let i = 0; i < bestTopic.subtopics.length; i++) {
+                const sub = bestTopic.subtopics[i];
+                const headingEl =
+                  topicContainer?.querySelector(`[id="${sub.id}"]`) ??
+                  document.getElementById(sub.id);
+                if (headingEl) {
+                  const relativeTop = headingEl.getBoundingClientRect().top - containerTop;
+                  if (relativeTop <= 140 && relativeTop > bestTop) {
+                    bestTop = relativeTop;
+                    bestIdx = i;
+                    bestId = sub.id;
+                  }
+                }
+              }
+
+              commitScrollSpy(bestTopic.slug, bestIdx, bestId);
+            }
+
+            ticking = false;
+            return;
+          }
+
+          if (subtopics.length === 0) {
+            ticking = false;
+            return;
+          }
+
+          if (isBottom) {
+            const lastIdx = subtopics.length - 1;
+            commitScrollSpy(null, lastIdx, subtopics[lastIdx]?.id ?? null);
+            ticking = false;
+            return;
+          }
+
+          let bestIdx = 0;
+          let bestId = subtopics[0]?.id || null;
+          let bestTop = -Infinity;
+
+          for (let i = 0; i < subtopics.length; i++) {
+            const sub = subtopics[i];
+            const headingEl = document.getElementById(sub.id);
+            if (headingEl) {
+              const relativeTop = headingEl.getBoundingClientRect().top - containerTop;
+              if (relativeTop <= 140 && relativeTop > bestTop) {
+                bestTop = relativeTop;
+                bestIdx = i;
+                bestId = sub.id;
+              }
+            }
+          }
+
+          commitScrollSpy(null, bestIdx, bestId);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    el.addEventListener("scroll", onScrollSpy, { passive: true });
+    const t = setTimeout(onScrollSpy, 150);
+    return () => {
+      el.removeEventListener("scroll", onScrollSpy);
+      clearTimeout(t);
+    };
+  }, [subtopics, chapterTopics, activeTab]);
 
   // TOC active intersection tracking
   useEffect(() => {
@@ -782,71 +1068,131 @@ export default function AcademyLessonPageLayout({
     `${subjectDisplayName(subject)} (${gradeLabel})`;
   const effectiveBackHref = backHref || subjectIndexHref;
 
-  const hasExercises = (exerciseQuestions && exerciseQuestions.length > 0) || !!exerciseMarkdown;
-  const hasExamples = examples && examples.length > 0;
-
   const tabs: Array<{
     id: AcademyReaderTab;
     label: string;
     icon: string;
     count?: number;
+    disabled?: boolean;
   }> = [
-    { id: "theory", label: "Theory", icon: "menu_book" },
+    { id: "unified", label: "Unified Guide", icon: "menu_book" },
+    { id: "theory", label: "Theory", icon: "auto_stories" },
     { id: "explanation", label: "Explanation", icon: "psychology" },
     {
       id: "textbook" as AcademyReaderTab,
       label: "Book Pages",
-      icon: "auto_stories",
+      icon: "import_contacts",
     },
-    ...(hasExercises
-      ? [
-          {
-            id: "exercise" as AcademyReaderTab,
-            label: "Exercises",
-            icon: "edit_note",
-            count:
-              exerciseScope === "subtopic" &&
-              currentSubtopic &&
-              currentSubtopic.questionNumbers.length > 0
-                ? currentSubtopic.questionNumbers.length
-                : exerciseQuestions?.length,
-          },
-        ]
-      : []),
-    ...(hasExamples
-      ? [
-          {
-            id: "examples" as AcademyReaderTab,
-            label: "Examples",
-            icon: "lightbulb",
-            count:
-              exampleScope === "subtopic" &&
-              currentSubtopic &&
-              currentSubtopic.exampleIds.length > 0
-                ? currentSubtopic.exampleIds.length
-                : examples.length,
-          },
-        ]
-      : []),
-    ...(hasLab
-      ? [
-          {
-            id: "lab" as AcademyReaderTab,
-            label: "Simulation Lab",
-            icon: "science",
-          },
-        ]
-      : []),
-    ...(video
-      ? [
-          {
-            id: "lecture" as AcademyReaderTab,
-            label: "Lecture",
-            icon: "smart_display",
-          },
-        ]
-      : []),
+    {
+      id: "exercise" as AcademyReaderTab,
+      label: "Exercises",
+      icon: "edit_note",
+      disabled: !hasExercises,
+      count: hasExercises ? exerciseQuestions?.length : undefined,
+    },
+    {
+      id: "examples" as AcademyReaderTab,
+      label: "Examples",
+      icon: "lightbulb",
+      disabled: !hasExamples,
+      count: hasExamples ? examples.length : undefined,
+    },
+    {
+      id: "lab" as AcademyReaderTab,
+      label: "Simulation Lab",
+      icon: "science",
+      disabled: !hasLab,
+    },
+    {
+      id: "lecture" as AcademyReaderTab,
+      label: "Lecture",
+      icon: "smart_display",
+      disabled: !video,
+    },
   ];
+
+  const unifiedChapterContent = useMemo(() => {
+    if (!chapterTopics || chapterTopics.length === 0) return null;
+    const shownExercises = new Set<string>();
+    if (markdownHasExercises && exerciseSlug) {
+      shownExercises.add(exerciseSlug);
+    }
+    return chapterTopics.map((topic, tIdx) => {
+      const tHasExercisesInMd =
+        /#+\s+(?:Complete\s+Solutions\s+to\s+)?(?:Review\s+)?Exercise/i.test(
+          topic.markdown || "",
+        );
+      const shouldShowTopicExercise =
+        tIdx > 0 &&
+        !tHasExercisesInMd &&
+        topic.exerciseSlug &&
+        !shownExercises.has(topic.exerciseSlug) &&
+        ((topic.exerciseQuestions && topic.exerciseQuestions.length > 0) ||
+          !!topic.exerciseMarkdown);
+
+      if (topic.exerciseSlug && (tHasExercisesInMd || shouldShowTopicExercise)) {
+        shownExercises.add(topic.exerciseSlug);
+      }
+
+      return (
+        <section
+          key={topic.slug}
+          id={`chapter-topic-${topic.slug}`}
+          className="scroll-mt-6 space-y-6"
+        >
+          {tIdx > 0 ? (
+            <div className="pt-8 pb-4 border-t-2 border-[#e1e1e2] dark:border-[#2d3238]">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#2780e3] dark:text-[#6ea8fe] mb-1">
+                Section {String(tIdx + 1).padStart(2, "0")} of {chapterTopics.length}
+              </div>
+              <h1 className="text-[2rem] font-normal text-[#373a3c] dark:text-[#f8f9fa] leading-[1.2] m-0">
+                {renderNavLabel(topic.title)}
+              </h1>
+              {topic.description ? (
+                <p className="mt-1.5 text-[1.05rem] font-light text-[#6c757d] dark:text-[#adb5bd] leading-[1.5]">
+                  {topic.description}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
+          <article className="quarto-cosmo-article w-full max-w-none break-words">
+            <AcademyLessonMarkdownClient
+              markdown={topic.markdown}
+              hideSimulations={false}
+            />
+          </article>
+
+          {shouldShowTopicExercise ? (
+            <div className="pt-6 border-t border-[#e1e1e2] dark:border-[#2d3238] space-y-4">
+              <div className="flex items-center gap-2 pb-1">
+                <span className="flex h-7 w-7 items-center justify-center rounded bg-[#e9f2fc] text-[#2780e3]">
+                  <span className="material-symbols-outlined text-[18px]">edit_note</span>
+                </span>
+                <h2 className="text-lg font-semibold text-[#373a3c] dark:text-white">
+                  {normalizeExerciseTitle(topic.exerciseSlug || "Practice Exercises")}
+                </h2>
+              </div>
+              {topic.exerciseQuestions && topic.exerciseQuestions.length > 0 ? (
+                <ExerciseQuestionList
+                  grade={grade}
+                  subject={subject}
+                  module={categorySlug}
+                  lesson={topic.slug}
+                  exerciseSlug={topic.exerciseSlug || undefined}
+                  questions={topic.exerciseQuestions}
+                />
+              ) : topic.exerciseMarkdown ? (
+                <article className="quarto-cosmo-article w-full max-w-none break-words">
+                  <AcademyLessonMarkdownClient markdown={topic.exerciseMarkdown} />
+                </article>
+              ) : null}
+            </div>
+          ) : null}
+        </section>
+      );
+    });
+  }, [chapterTopics, markdownHasExercises, exerciseSlug, grade, subject, categorySlug]);
 
   return (
     <div
@@ -854,8 +1200,8 @@ export default function AcademyLessonPageLayout({
         theme === "sepia"
           ? "bg-[#fbf7ee] text-[#292524]"
           : theme === "midnight"
-            ? "bg-[#000000] text-neutral-100"
-            : "bg-[#f7f9fb] text-slate-900"
+            ? "bg-[#212529] text-neutral-100"
+            : "bg-white text-[#373a3c]"
       }`}
     >
       {/* Reader Top Header Bar */}
@@ -873,8 +1219,9 @@ export default function AcademyLessonPageLayout({
         {/* Scroll Reading Progress Bar */}
         <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-slate-100/70 overflow-hidden pointer-events-none">
           <div
-            className="h-full bg-gradient-to-r from-[#0F172A] via-[#00D2B4] to-[#00D2B4] transition-all duration-75 ease-out"
-            style={{ width: `${scrollProgress}%` }}
+            ref={progressBarRef}
+            className="h-full bg-gradient-to-r from-[#0F172A] via-[#00D2B4] to-[#00D2B4]"
+            style={{ width: "0%" }}
           />
         </div>
 
@@ -925,13 +1272,16 @@ export default function AcademyLessonPageLayout({
                   <button
                     key={tab.id}
                     type="button"
+                    disabled={tab.disabled}
                     onClick={() => {
-                      setActiveTab(tab.id);
+                      if (!tab.disabled) setActiveTab(tab.id);
                     }}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 2xl:px-3 py-1 text-xs font-semibold transition-all cursor-pointer shrink-0 ${
-                      active
-                        ? "bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] shadow-2xs font-bold border border-[#0F172A] dark:border-[#2E2E2E]"
-                        : "text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#18181B]"
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 2xl:px-3 py-1 text-xs font-semibold transition-all shrink-0 ${
+                      tab.disabled
+                        ? "opacity-40 cursor-not-allowed text-slate-400 dark:text-neutral-600"
+                        : active
+                          ? "bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] shadow-2xs font-bold border border-[#0F172A] dark:border-[#2E2E2E] cursor-pointer"
+                          : "text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#18181B] cursor-pointer"
                     }`}
                   >
                     <span
@@ -1098,6 +1448,28 @@ export default function AcademyLessonPageLayout({
               </span>
             </button>
 
+            {/* Split Screen Textbook Companion Button */}
+            <button
+              type="button"
+              onClick={() => setSplitTextbookOpen((v) => !v)}
+              title={splitTextbookOpen ? "Close Split Textbook" : "Open Split Textbook Companion"}
+              aria-label={splitTextbookOpen ? "Close split textbook" : "Open split textbook"}
+              className={`hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
+                splitTextbookOpen
+                  ? "border-[#00D2B4] bg-[#00D2B4]/10 text-[#00A890] dark:text-[#00D2B4] font-bold"
+                  : theme === "midnight"
+                    ? "border-[#1e293b] bg-[#111827] text-slate-300 hover:border-slate-500 hover:text-white"
+                    : theme === "sepia"
+                      ? "border-[#e5d8be] bg-[#f5eedc] text-[#292524] hover:border-amber-400"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
+              }`}
+            >
+              <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">
+                menu_book
+              </span>
+              <span className="hidden lg:inline">{splitTextbookOpen ? "Close Split" : "Split Textbook"}</span>
+            </button>
+
             {/* Outline Drawer Toggle Button */}
             <button
               type="button"
@@ -1139,11 +1511,16 @@ export default function AcademyLessonPageLayout({
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer ${
-                  active
-                    ? "bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] border border-[#0F172A] dark:border-[#2E2E2E] shadow-2xs font-bold"
-                    : "text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#18181B]"
+                disabled={tab.disabled}
+                onClick={() => {
+                  if (!tab.disabled) setActiveTab(tab.id);
+                }}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
+                  tab.disabled
+                    ? "opacity-40 cursor-not-allowed text-slate-400 dark:text-neutral-600"
+                    : active
+                      ? "bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] border border-[#0F172A] dark:border-[#2E2E2E] shadow-2xs font-bold cursor-pointer"
+                      : "text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#18181B] cursor-pointer"
                 }`}
               >
                 <span
@@ -1177,7 +1554,7 @@ export default function AcademyLessonPageLayout({
         {/* Left Drawer Backdrop (Mobile only) */}
         {leftNavOpen ? (
           <div
-            className="fixed inset-0 top-[100px] z-40 bg-black/5 lg:hidden"
+            className="fixed inset-0 top-[56px] z-40 bg-black/5 lg:hidden"
             onClick={() => updateLeftNavOpen(false)}
             aria-hidden="true"
           />
@@ -1185,14 +1562,14 @@ export default function AcademyLessonPageLayout({
 
         {/* Left Navigation Sidebar / Drawer */}
         <aside
-          className={`fixed lg:relative left-0 top-[100px] lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-100px)] lg:h-full flex-col justify-between border-r transition-[transform,width] duration-200 ease-in-out shrink-0 overflow-hidden ${
+          className={`fixed lg:relative left-0 top-[56px] lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-56px)] lg:h-full flex-col justify-between border-r transition-[transform,width] duration-200 ease-in-out shrink-0 overflow-hidden ${
             zenMode ? "hidden!" : ""
           } ${
             theme === "sepia"
               ? "border-[#e5d8be] bg-[#fbf7ee]"
               : theme === "midnight"
-                ? "border-[#1F1F1F] bg-[#000000] text-neutral-200"
-                : "border-slate-200 bg-white"
+                ? "border-[#1F1F1F] bg-[#212529] text-neutral-200"
+                : "border-[#e1e1e2] bg-[#f8f9fa]"
           } ${
             leftNavOpen
               ? "translate-x-0 w-72 sm:w-80 shadow-xl lg:shadow-none"
@@ -1223,10 +1600,10 @@ export default function AcademyLessonPageLayout({
             </div>
 
             {currentNavIdx >= 0 ? (
-              <div className="mx-5 mb-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#121212] border border-slate-200/60 dark:border-neutral-800 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-neutral-400 shrink-0">
+              <div className="mx-5 mb-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121212] border border-[#e1e1e2] dark:border-neutral-800 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-neutral-400 shrink-0">
                 <span>Unit {currentNavIdx + 1} of {effectiveSideNavItems.length}</span>
                 <span className="flex items-center gap-1 text-slate-500 dark:text-neutral-400">
-                  <span className="material-symbols-outlined text-[13px] text-[#00D2B4]">timer</span>
+                  <span className="material-symbols-outlined text-[13px] text-[#2780e3]">timer</span>
                   ~{readTimeMinutes} min read
                 </span>
               </div>
@@ -1234,10 +1611,29 @@ export default function AcademyLessonPageLayout({
 
             <nav className="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-100 dark:divide-neutral-800/80 pb-6">
               {effectiveSideNavItems.map((item, idx) => {
-                const active = !!item.active;
-                const numStr = String(idx + 1).padStart(2, "0");
                 const itemSlug = item.href.split("/").pop() || "";
+                const isUnifiedChapter = activeTab === "unified" && !!chapterTopics && chapterTopics.length > 0;
+                const active = isUnifiedChapter ? itemSlug === activeTopicSlug : !!item.active;
+                const topicSubtopics = isUnifiedChapter
+                  ? (chapterTopics?.find((ct) => ct.slug === itemSlug)?.subtopics ?? [])
+                  : subtopics;
+                const numStr = String(idx + 1).padStart(2, "0");
                 const isItemCompleted = !!(completedMap[itemSlug] || completedMap[item.href]);
+
+                const scrollToTopicSection = () => {
+                  setActiveTopicSlug(itemSlug);
+                  setSubtopicsDropdownOpen(true);
+                  const sec = document.getElementById(`chapter-topic-${itemSlug}`);
+                  if (sec && mainRef.current) {
+                    const mainRect = mainRef.current.getBoundingClientRect();
+                    const targetRect = sec.getBoundingClientRect();
+                    const offset = targetRect.top - mainRect.top + mainRef.current.scrollTop - 16;
+                    mainRef.current.scrollTo({ top: Math.max(0, offset), behavior: "smooth" });
+                  }
+                  if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                    updateLeftNavOpen(false);
+                  }
+                };
 
                 return (
                   <div key={`${item.href}-${idx}`} className="flex flex-col">
@@ -1251,7 +1647,14 @@ export default function AcademyLessonPageLayout({
                       <Link
                         href={item.href}
                         onClick={(e) => {
-                          if (active && subtopics.length > 1) {
+                          if (isUnifiedChapter && document.getElementById(`chapter-topic-${itemSlug}`)) {
+                            e.preventDefault();
+                            if (active && topicSubtopics.length > 1) {
+                              setSubtopicsDropdownOpen((prev) => !prev);
+                            } else {
+                              scrollToTopicSection();
+                            }
+                          } else if (active && topicSubtopics.length > 1) {
                             e.preventDefault();
                             setSubtopicsDropdownOpen((prev) => !prev);
                           } else if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -1287,7 +1690,7 @@ export default function AcademyLessonPageLayout({
                       </Link>
 
                       {/* Dropdown toggle arrow if active and has subtopics */}
-                      {active && subtopics.length > 1 ? (
+                      {active && topicSubtopics.length > 1 ? (
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1314,14 +1717,17 @@ export default function AcademyLessonPageLayout({
                       ) : (
                         <Link
                           href={item.href}
-                          onClick={() => {
-                            if (typeof window !== "undefined" && window.innerWidth < 1024) {
+                          onClick={(e) => {
+                            if (isUnifiedChapter && document.getElementById(`chapter-topic-${itemSlug}`)) {
+                              e.preventDefault();
+                              scrollToTopicSection();
+                            } else if (typeof window !== "undefined" && window.innerWidth < 1024) {
                               updateLeftNavOpen(false);
                             }
                           }}
                           className="material-symbols-outlined text-[20px] shrink-0 ml-1.5 text-slate-300 group-hover:text-[#0F172A] transition-colors"
-                          title="Open lesson"
-                          aria-label="Open lesson"
+                          title="Jump to section"
+                          aria-label="Jump to section"
                         >
                           expand_more
                         </Link>
@@ -1329,7 +1735,7 @@ export default function AcademyLessonPageLayout({
                     </div>
 
                     {/* Subtopics Accordion Under Active Unit */}
-                    {active && subtopics.length > 1 && subtopicsDropdownOpen ? (
+                    {active && topicSubtopics.length > 1 && subtopicsDropdownOpen ? (
                       <div
                         className={`border-t py-1.5 pl-6 pr-3 space-y-1 transition-colors dark:border-[#1F1F1F] dark:bg-[#000000] ${
                           theme === "sepia"
@@ -1339,18 +1745,29 @@ export default function AcademyLessonPageLayout({
                               : "border-slate-200/70 bg-[#F8FAFC] dark:bg-[#000000] dark:border-[#1F1F1F]"
                         }`}
                       >
-                        {subtopics.map((sub, sIdx) => {
-                          const isSubActive = activeSubtopicIndex === sIdx;
+                        {topicSubtopics.map((sub, sIdx) => {
+                          const isSubActive = activeSectionId ? activeSectionId === sub.id : activeSubtopicIndex === sIdx;
                           return (
                             <button
                               key={`${sub.id}-${sIdx}`}
                               type="button"
                               onClick={() => {
                                 setActiveSubtopicIndex(sIdx);
-                                if (!["theory", "explanation", "exercise", "examples"].includes(activeTab)) {
-                                  setActiveTab("theory");
-                                }
-                                if (mainRef.current) {
+                                setActiveSectionId(sub.id);
+                                const topicContainer = document.getElementById(`chapter-topic-${itemSlug}`);
+                                const el =
+                                  topicContainer?.querySelector(`[id="${sub.id}"]`) ??
+                                  document.getElementById(sub.id);
+                                if (el && mainRef.current) {
+                                  const mainRect = mainRef.current.getBoundingClientRect();
+                                  const targetRect = el.getBoundingClientRect();
+                                  const currentScroll = mainRef.current.scrollTop;
+                                  const targetOffset = targetRect.top - mainRect.top + currentScroll - 24;
+                                  mainRef.current.scrollTo({
+                                    top: Math.max(0, targetOffset),
+                                    behavior: "smooth",
+                                  });
+                                } else if (mainRef.current) {
                                   mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
                                 }
                                 if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -1415,69 +1832,281 @@ export default function AcademyLessonPageLayout({
         {/* Main Focus Reading Container */}
         <main
           ref={mainRef}
+          style={splitTextbookOpen ? { width: `${splitWidthPercent}%`, flex: "none" } : undefined}
           className={`relative min-h-0 min-w-0 flex-1 overflow-y-auto reader-font-${fontSize} ${
             theme === "sepia"
               ? "bg-[#fbf7ee]"
               : theme === "midnight"
-                ? "bg-[#000000]"
-                : "bg-[#f7f9fb]"
+                ? "bg-[#212529]"
+                : "bg-white"
           }`}
         >
-          <div className="mx-auto w-full max-w-3xl px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16">
-            {/* ARTICLE HEADER (Clean Editorial — Option 1) */}
-            <header className="relative border-b border-slate-200/70 dark:border-neutral-800 pb-4 mb-6">
+          <div
+            style={{ fontFamily: 'var(--font-cosmo), "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
+            className="mx-auto w-full max-w-[1360px] px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16"
+          >
+            {/* ARTICLE HEADER (Exact Quarto Cosmo Title Block Header) */}
+            <header className="relative border-b border-[#e1e1e2] dark:border-[#2d3238] pb-5 mb-6">
               {/* Orientation Eyebrow */}
-              <div className="flex items-center gap-2 mb-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4]">
-                <span>{renderNavLabel(displayTitle)}</span>
-                {subtopics.length > 1 && currentSubtopic ? (
-                  <>
-                    <span className="text-slate-300 dark:text-neutral-600">•</span>
-                    <span className="text-slate-500 dark:text-neutral-400 font-medium">
-                      Concept {activeSubtopicIndex + 1} of {subtopics.length}
-                    </span>
-                  </>
-                ) : null}
+              <div className="flex items-center gap-2 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2780e3] dark:text-[#6ea8fe]">
+                <span>{subjectDisplayName(subject)} • Class {gradeLabel.toUpperCase()}</span>
               </div>
 
-              {/* Topic Title */}
-              <h1 className="font-sans text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-white tracking-tight leading-[1.25]">
-                {renderNavLabel(currentSubtopic ? currentSubtopic.title : displayTitle)}
+              {/* Topic Title (Cosmo h1.title: 2rem, font-weight 400, #373a3c) */}
+              <h1 className="text-[2rem] font-normal text-[#373a3c] dark:text-[#f8f9fa] leading-[1.2] tracking-normal m-0">
+                {renderNavLabel(displayTitle)}
               </h1>
 
-              {/* Optional custom header description when explicitly specified */}
+              {/* Subtitle Lead */}
               {headerDescription ? (
-                <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-neutral-300 leading-relaxed max-w-2xl font-normal">
+                <p className="mt-1.5 text-[1.15rem] font-light text-[#6c757d] dark:text-[#adb5bd] leading-[1.5]">
                   {headerDescription}
                 </p>
               ) : null}
+
+              {/* Quarto Title Meta Block */}
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[0.9rem]">
+                <div>
+                  <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-[#6c757d] dark:text-[#adb5bd] block">
+                    Author
+                  </span>
+                  <span className="font-normal text-[#373a3c] dark:text-[#dee2e6]">
+                    Master Mathematics Lecture Notes &amp; Interactive Laboratory
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-[#6c757d] dark:text-[#adb5bd] block">
+                    Format
+                  </span>
+                  <span className="font-normal text-[#373a3c] dark:text-[#dee2e6]">
+                    Interactive Graphs &amp; Collapsible Step-by-Step Solutions
+                  </span>
+                </div>
+              </div>
             </header>
+
+            {/* TAB: UNIFIED GUIDE (Quarto-style integrated pedagogical document) */}
+            {activeTab === "unified" ? (
+              <div className="space-y-10">
+                {/* Pedagogical Stream Quick-Nav Pills */}
+                <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white/70 dark:bg-[#111] backdrop-blur-xs text-xs font-medium">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-neutral-500 px-2">Jump to:</span>
+                  <a
+                    href="#unified-theory"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-sm text-[#00D2B4]">menu_book</span>
+                    <span>Core Theory</span>
+                  </a>
+                  {subtopicExplanationMarkdown ? (
+                    <a
+                      href="#unified-explanation"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-sm text-indigo-500">psychology</span>
+                      <span>Visual Mechanics</span>
+                    </a>
+                  ) : null}
+                  {currentSubtopic?.interactiveLabId ? (
+                    <a
+                      href="#unified-lab"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-sm text-emerald-500">science</span>
+                      <span>Virtual Lab</span>
+                    </a>
+                  ) : null}
+                  {examples && examples.length > 0 ? (
+                    <a
+                      href={markdownHasExamples ? "#textbook-examples-graphs-visible-details-in-dropdowns" : "#unified-examples"}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-sm text-amber-500">lightbulb</span>
+                      <span>Worked Examples ({examples.length})</span>
+                    </a>
+                  ) : null}
+                  {hasExercises ? (
+                    <a
+                      href={markdownHasExercises ? "#complete-solutions-to-exercise-11" : "#unified-exercises"}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
+                    >
+                      <span className="material-symbols-outlined text-sm text-sky-500">edit_note</span>
+                      <span>Exercises</span>
+                    </a>
+                  ) : null}
+                </div>
+
+                {/* Section 1: Full Chapter Core Theory, Examples & Exercises */}
+                <section id="unified-theory" className="scroll-mt-24 space-y-10">
+                  {unifiedChapterContent ? (
+                    unifiedChapterContent
+                  ) : (
+                    <article className="quarto-cosmo-article w-full max-w-none break-words">
+                      <AcademyLessonMarkdownClient
+                        markdown={subtopicTheoryMarkdown}
+                        hideSimulations={false}
+                      />
+                    </article>
+                  )}
+                </section>
+
+                {/* Section 2: Visual Mechanics & Intuition (if present) */}
+                {subtopicExplanationMarkdown ? (
+                  <section id="unified-explanation" className="scroll-mt-24 pt-8 border-t border-slate-200/80 dark:border-neutral-800 space-y-4">
+                    <div className="flex items-center gap-2 pb-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400">
+                        <span className="material-symbols-outlined text-[19px]">psychology</span>
+                      </span>
+                      <div>
+                        <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+                          Visual Mechanics &amp; Intuitive Breakdown
+                        </h2>
+                        <p className="text-xs text-slate-500 dark:text-neutral-400">
+                          Geometric intuition, real-world analogies, and interactive concept models
+                        </p>
+                      </div>
+                    </div>
+                    <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
+                      <AcademyLessonMarkdownClient
+                        markdown={subtopicExplanationMarkdown}
+                        hideSimulations={false}
+                      />
+                    </article>
+                  </section>
+                ) : null}
+
+                {/* Section 3: Interactive Virtual Lab (if present) */}
+                {currentSubtopic?.interactiveLabId ? (
+                  <section id="unified-lab" className="scroll-mt-24 pt-8 border-t border-slate-200/80 dark:border-neutral-800 space-y-4">
+                    <div className="flex items-center gap-2 pb-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
+                        <span className="material-symbols-outlined text-[19px]">science</span>
+                      </span>
+                      <div>
+                        <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+                          Interactive STEM Simulation
+                        </h2>
+                        <p className="text-xs text-slate-500 dark:text-neutral-400">
+                          Manipulate parameters live to inspect the mathematical state transitions
+                        </p>
+                      </div>
+                    </div>
+                    <StemLabRenderer labId={currentSubtopic.interactiveLabId} />
+                  </section>
+                ) : null}
+
+                {/* Section 4: Worked Examples with Collapsible Solutions (when not already in markdown) */}
+                {!markdownHasExamples && examples && examples.length > 0 ? (
+                  <section id="unified-examples" className="scroll-mt-24 pt-8 border-t border-slate-200/80 dark:border-neutral-800 space-y-5">
+                    <div className="flex items-center justify-between pb-2">
+                      <div className="flex items-center gap-2">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">
+                          <span className="material-symbols-outlined text-[19px]">lightbulb</span>
+                        </span>
+                        <div>
+                          <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+                            Worked Step-by-Step Examples
+                          </h2>
+                          <p className="text-xs text-slate-500 dark:text-neutral-400">
+                            Apply the principles to standard examination &amp; proof scenarios
+                          </p>
+                        </div>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full text-xs font-mono font-semibold bg-amber-100/70 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+                        {examples.length} Examples
+                      </span>
+                    </div>
+
+                    <div className="space-y-5">
+                      {examples.map((ex, idx) => (
+                        <div
+                          key={ex.id}
+                          id={ex.id}
+                          className="scroll-mt-24 rounded-2xl border border-slate-200/90 dark:border-neutral-800 bg-white dark:bg-[#121212] p-5 sm:p-7 shadow-2xs space-y-4"
+                        >
+                          <div className="flex items-center gap-2.5 pb-2.5 border-b border-slate-100 dark:border-neutral-800">
+                            <span className="flex h-6 w-6 items-center justify-center rounded bg-amber-500 text-white font-mono text-xs font-bold">
+                              {idx + 1}
+                            </span>
+                            <h3 className="font-bold text-base sm:text-lg text-[#0F172A] dark:text-white leading-snug">
+                              {renderNavLabel(ex.title)}
+                            </h3>
+                          </div>
+
+                          <div className="text-slate-800 dark:text-neutral-200 leading-relaxed text-sm sm:text-base">
+                            <AcademyLessonMarkdownClient markdown={ex.statement} />
+                          </div>
+
+                          {ex.solution ? (
+                            <details className="group rounded-md border border-l-[5px] border-l-teal-500 border-slate-200/90 dark:border-neutral-800 bg-teal-50/30 dark:bg-[#091a18]/30 overflow-hidden transition-all duration-150">
+                              <summary className="flex items-center justify-between cursor-pointer px-3.5 py-2.5 sm:px-4 sm:py-2.5 bg-teal-100/50 hover:bg-teal-100/70 dark:bg-teal-950/40 dark:hover:bg-teal-950/60 transition-colors select-none text-sm font-semibold text-teal-950 dark:text-teal-100">
+                                <span className="flex items-center gap-2 tracking-tight">
+                                  <span className="material-symbols-outlined text-[19px] text-teal-600 dark:text-teal-400">
+                                    check_circle
+                                  </span>
+                                  <span>Step-by-Step Solution</span>
+                                </span>
+                                <span className="material-symbols-outlined text-slate-400 dark:text-neutral-400 text-lg group-open:rotate-180 transition-transform duration-200 shrink-0">
+                                  expand_more
+                                </span>
+                              </summary>
+                              <div className="px-4 py-3.5 sm:px-5 sm:py-4 text-[14.5px] leading-relaxed text-slate-800 dark:text-slate-200 border-t border-teal-100/80 dark:border-teal-900/30 bg-white/40 dark:bg-transparent">
+                                <AcademyLessonMarkdownClient markdown={ex.solution} />
+                              </div>
+                            </details>
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+
+                {/* Section 5: Exercises & Practice Problems (when not already in markdown) */}
+                {!markdownHasExercises && hasExercises ? (
+                  <section id="unified-exercises" className="scroll-mt-24 pt-8 border-t border-slate-200/80 dark:border-neutral-800 space-y-4">
+                    <div className="flex items-center gap-2 pb-2">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-50 dark:bg-sky-950/50 text-sky-600 dark:text-sky-400">
+                        <span className="material-symbols-outlined text-[19px]">edit_note</span>
+                      </span>
+                      <div>
+                        <h2 className="text-xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
+                          Practice Exercises &amp; Verification
+                        </h2>
+                        <p className="text-xs text-slate-500 dark:text-neutral-400">
+                          Solve questions and verify your working with step-by-step checking
+                        </p>
+                      </div>
+                    </div>
+
+                    {exerciseQuestions && exerciseQuestions.length > 0 ? (
+                      <ExerciseQuestionList
+                        grade={grade}
+                        subject={subject}
+                        module={categorySlug}
+                        lesson={currentTopicSlug}
+                        exerciseSlug={exerciseSlug || undefined}
+                        questions={exerciseQuestions}
+                        onOpenOutline={() => setRightTocOpen((prev) => !prev)}
+                      />
+                    ) : exerciseMarkdown ? (
+                      <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
+                        <AcademyLessonMarkdownClient markdown={exerciseMarkdown} />
+                      </article>
+                    ) : null}
+                  </section>
+                ) : null}
+              </div>
+            ) : null}
 
             {/* TAB 1: THEORY */}
             {activeTab === "theory" ? (
               <div className="space-y-6">
-                <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
+                <article className="quarto-cosmo-article w-full max-w-none break-words">
                   <AcademyLessonMarkdownClient
                     markdown={subtopicTheoryMarkdown}
-                    hideSimulations={true}
+                    hideSimulations={false}
                   />
                 </article>
-
-                {subtopics.length > 1 ? (
-                  <SubtopicBottomNav
-                    subtopics={subtopics}
-                    currentIndex={activeSubtopicIndex}
-                    onSelect={handleSelectSubtopic}
-                    hasExercises={hasExercises}
-                    exerciseCount={activeSubtopicQuestions?.length}
-                    theme={theme}
-                    onGoToExercises={() => {
-                      setActiveTab("exercise");
-                      if (mainRef.current) {
-                        mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
-                      }
-                    }}
-                  />
-                ) : null}
               </div>
             ) : null}
 
@@ -1708,6 +2337,121 @@ export default function AcademyLessonPageLayout({
             )}
           </div>
         </main>
+
+        {/* Split Screen Textbook Resizer & Companion Panel */}
+        {splitTextbookOpen ? (
+          <div
+            onMouseDown={startResizeSplit}
+            className="relative z-20 hidden md:flex w-2 cursor-col-resize select-none items-center justify-center bg-slate-200/80 hover:bg-[#00D2B4] active:bg-[#00D2B4] transition-colors border-x border-slate-300/60 dark:bg-neutral-800 dark:border-neutral-700 group"
+            title="Drag to resize textbook split view"
+          >
+            <div className="h-8 w-1 rounded-full bg-slate-400 group-hover:bg-white transition-colors" />
+          </div>
+        ) : null}
+
+        {splitTextbookOpen ? (
+          <aside
+            style={{ width: `${100 - splitWidthPercent}%` }}
+            className={`relative min-h-0 shrink-0 hidden md:flex flex-col border-l border-slate-200 dark:border-neutral-800 overflow-hidden ${
+              theme === "sepia"
+                ? "bg-[#f5eedc]"
+                : theme === "midnight"
+                  ? "bg-[#090d16] text-white"
+                  : "bg-slate-50 text-slate-900"
+            }`}
+            aria-label="Textbook companion view"
+          >
+            {/* Textbook Header toolbar with Zoom, presets & close */}
+            <div className="flex h-11 items-center justify-between px-3 border-b border-slate-200 dark:border-neutral-800 bg-white/70 dark:bg-black/40 backdrop-blur-xs shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="material-symbols-outlined text-base text-[#00D2B4]">menu_book</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 truncate">
+                  Textbook Companion
+                </span>
+                <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-neutral-800 text-slate-500">
+                  {textbookPdfUrl ? "PDF" : "Original Book"}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1 shrink-0">
+                {/* Preset 50:50 / 65:35 */}
+                <button
+                  type="button"
+                  onClick={() => setSplitWidthPercent((p) => (p === 50 ? 65 : 50))}
+                  className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border border-slate-200 dark:border-neutral-700 hover:bg-slate-100 dark:hover:bg-neutral-800 cursor-pointer"
+                  title="Toggle 50/50 vs 65/35 split width"
+                >
+                  {splitWidthPercent === 50 ? "50 : 50" : "65 : 35"}
+                </button>
+
+                {/* Zoom Out */}
+                <button
+                  type="button"
+                  onClick={() => setTextbookZoom((z) => Math.max(75, z - 10))}
+                  className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+                  title="Zoom Out"
+                >
+                  <span className="material-symbols-outlined text-[16px]">zoom_out</span>
+                </button>
+                <span className="text-[10px] font-mono text-slate-500 w-8 text-center">{textbookZoom}%</span>
+                {/* Zoom In */}
+                <button
+                  type="button"
+                  onClick={() => setTextbookZoom((z) => Math.min(150, z + 10))}
+                  className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+                  title="Zoom In"
+                >
+                  <span className="material-symbols-outlined text-[16px]">zoom_in</span>
+                </button>
+                {/* Reset Zoom */}
+                <button
+                  type="button"
+                  onClick={() => setTextbookZoom(100)}
+                  className="h-7 px-1.5 flex items-center justify-center rounded text-[10px] hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-500 cursor-pointer"
+                  title="Reset Zoom"
+                >
+                  100%
+                </button>
+
+                {/* Close button */}
+                <button
+                  type="button"
+                  onClick={() => setSplitTextbookOpen(false)}
+                  className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-500 hover:text-slate-800 cursor-pointer ml-1"
+                  title="Close Split View"
+                >
+                  <span className="material-symbols-outlined text-[16px]">close</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Textbook Content: Embedded PDF iframe or Rich Markdown Textbook */}
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6" style={{ fontSize: `${textbookZoom}%` }}>
+              {textbookPdfUrl ? (
+                <iframe
+                  src={textbookPdfUrl}
+                  title="Textbook PDF Viewer"
+                  className="w-full h-full border-0 rounded-lg shadow-2xs"
+                />
+              ) : textbookMarkdown ? (
+                <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
+                  <AcademyLessonMarkdownClient markdown={textbookMarkdown} />
+                </article>
+              ) : (
+                <div className="p-8 text-center space-y-3">
+                  <span className="material-symbols-outlined text-4xl text-slate-300 dark:text-neutral-600">menu_book</span>
+                  <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">Textbook Transcription</h4>
+                  <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+                    Displaying official textbook text and exercises corresponding to this unit.
+                  </p>
+                  <article className="prose prose-slate lesson-article text-left mt-6 w-full max-w-none! break-words">
+                    <AcademyLessonMarkdownClient markdown={subtopicTheoryMarkdown} />
+                  </article>
+                </div>
+              )}
+            </div>
+          </aside>
+        ) : null}
 
         {/* Right Drawer Backdrop (Mobile only) */}
         {rightTocOpen ? (

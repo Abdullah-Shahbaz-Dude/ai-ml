@@ -1,7 +1,9 @@
+import { memo, useMemo } from "react";
 import remarkGfm from "remark-gfm";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import { renderMathLabel } from "@/lib/renderMathLabel";
 import CodeBlock from "@/app/ai-ml/components/CodeBlock";
 import MermaidDiagram from "@/app/ai-ml/components/MermaidDiagram";
 import Tabs from "@/app/ai-ml/components/Tabs";
@@ -29,6 +31,8 @@ import LakePollutionDecaySim, { type LakeDecayPart } from "@/app/academy/compone
 import BuildingTreeRaceSim, { type BuildingTreePart } from "@/app/academy/components/BuildingTreeRaceSim";
 import StockGrowthSim, { type StockGrowthPart } from "@/app/academy/components/StockGrowthSim";
 import QuadraticVertexSim, { type VertexPresetKey } from "@/app/academy/components/QuadraticVertexSim";
+import InteractiveFunctionPlotter from "@/app/academy/components/InteractiveFunctionPlotter";
+import QuadraticExplorerSim, { type QuadraticExplorerMode } from "@/app/academy/components/QuadraticExplorerSim";
 import QuadraticInverseSim, { type InversePresetKey } from "@/app/academy/components/QuadraticInverseSim";
 import AbsoluteValueQuadraticSim, { type AbsolutePresetKey } from "@/app/academy/components/AbsoluteValueQuadraticSim";
 import ReducibleQuadraticSim, { type ReduciblePresetKey } from "@/app/academy/components/ReducibleQuadraticSim";
@@ -63,7 +67,12 @@ function normalizeText(children: unknown): string {
     typeof children === "object" &&
     "props" in (children as any)
   ) {
-    return normalizeText((children as any).props?.children);
+    const p = (children as any).props;
+    const className = p?.className;
+    if (typeof className === "string" && className.includes("katex-mathml")) {
+      return "";
+    }
+    return normalizeText(p?.children);
   }
   return "";
 }
@@ -74,6 +83,15 @@ type SimAttrs = {
   mode?: string;
   preset?: string;
   expression?: string;
+  expr?: string;
+  labels?: string;
+  points?: string;
+  xmin?: number;
+  xmax?: number;
+  ymin?: number;
+  ymax?: number;
+  xsym?: number;
+  color?: string;
   title?: string;
   vi?: number;
   a?: number;
@@ -90,12 +108,17 @@ type ParsedBlock =
       defaultValue?: string;
       tabs: Array<{ value?: string; label?: string; content: string }>;
     }
-  | { type: "sim"; attrs: SimAttrs }
   | {
       type: "details";
       title: string;
+      kind?: "solution" | "proof" | "tip" | "note" | "warning" | "important" | "caution" | "default";
+      collapsible?: boolean;
       defaultOpen?: boolean;
       content: string;
+    }
+  | {
+      type: "sim";
+      attrs: SimAttrs;
     };
 
 function parseAttrNumber(attrs: string, name: string): number | undefined {
@@ -127,6 +150,15 @@ function parseSimAttrs(attrs: string): SimAttrs {
     mode,
     preset,
     expression: parseAttrString(attrs, "expression"),
+    expr: parseAttrString(attrs, "expr"),
+    labels: parseAttrString(attrs, "labels"),
+    points: parseAttrString(attrs, "points"),
+    xmin: parseAttrNumber(attrs, "xmin"),
+    xmax: parseAttrNumber(attrs, "xmax"),
+    ymin: parseAttrNumber(attrs, "ymin"),
+    ymax: parseAttrNumber(attrs, "ymax"),
+    xsym: parseAttrNumber(attrs, "xsym"),
+    color: parseAttrString(attrs, "color"),
     title: parseAttrString(attrs, "title"),
     vi: parseAttrNumber(attrs, "vi"),
     a: parseAttrNumber(attrs, "a"),
@@ -166,25 +198,86 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
       continue;
     }
 
-    const detailsStart = line.match(
-      /^\s*:::(?:details|collapse|accordion)\{([^}]*)\}\s*$/,
+    // Match Quarto callouts: ::: {.callout-note} or ::: {.callout-tip collapse="true"}
+    const quartoCalloutStart = line.match(
+      /^\s*:::\s*\{\s*([^{}]*\.callout-[^{}]*)\s*\}\s*$/i,
     );
-    if (detailsStart) {
+    // Match named tags: :::callout-note, :::note, :::tip, :::warning, :::important, :::caution, :::solution, :::proof, :::details, :::collapse, :::accordion
+    const directTagStart = line.match(
+      /^\s*:::(?:callout-)?(note|tip|warning|caution|important|solution|proof|details|collapse|accordion)\b(?:\{([^}]*)\})?\s*$/i,
+    );
+
+    if (quartoCalloutStart || directTagStart) {
       flushBuffer();
-      const attrs = detailsStart[1] ?? "";
-      const title =
-        parseAttrString(attrs, "title") ??
-        parseAttrString(attrs, "label") ??
-        "Deep Dive & Conceptual Explanation";
-      const openAttr = parseAttrString(attrs, "open");
-      const defaultOpen = openAttr === "true" || openAttr === "1";
+      let kind: "solution" | "proof" | "tip" | "note" | "warning" | "important" | "caution" | "default" = "default";
+      let collapsible = false;
+      let defaultOpen = true;
+      let title = "";
+      const rawAttrs = quartoCalloutStart ? quartoCalloutStart[1] : (directTagStart?.[2] ?? "");
+
+      if (quartoCalloutStart) {
+        const qKindMatch = rawAttrs.match(/\.callout-([a-zA-Z0-9_-]+)/i);
+        const qKind = qKindMatch?.[1]?.toLowerCase();
+        if (qKind === "tip") kind = "tip";
+        else if (qKind === "note") kind = "note";
+        else if (qKind === "warning") kind = "warning";
+        else if (qKind === "caution") kind = "caution";
+        else if (qKind === "important") kind = "important";
+        else if (qKind === "solution") kind = "solution";
+        else if (qKind === "proof") kind = "proof";
+
+        const collapseMatch = rawAttrs.match(/\bcollapse\s*=\s*["']?([^"'\s]+)["']?/i);
+        if (collapseMatch) {
+          collapsible = true;
+          defaultOpen = collapseMatch[1].toLowerCase() === "false";
+        } else {
+          collapsible = false;
+          defaultOpen = true;
+        }
+
+        title = parseAttrString(rawAttrs, "title") ?? parseAttrString(rawAttrs, "label") ?? "";
+      } else if (directTagStart) {
+        const tag = directTagStart[1].toLowerCase();
+        if (tag === "solution") kind = "solution";
+        else if (tag === "proof") kind = "proof";
+        else if (tag === "tip") kind = "tip";
+        else if (tag === "note") kind = "note";
+        else if (tag === "warning") kind = "warning";
+        else if (tag === "caution") kind = "caution";
+        else if (tag === "important") kind = "important";
+
+        const kindAttr = parseAttrString(rawAttrs, "type") || parseAttrString(rawAttrs, "kind");
+        if (kindAttr) kind = kindAttr as any;
+
+        title = parseAttrString(rawAttrs, "title") ?? parseAttrString(rawAttrs, "label") ?? "";
+
+        const openAttr = parseAttrString(rawAttrs, "open");
+        const collapseMatch = rawAttrs.match(/\bcollapse\s*=\s*["']?([^"'\s]+)["']?/i);
+
+        if (tag === "details" || tag === "collapse" || tag === "accordion") {
+          collapsible = true;
+          defaultOpen = openAttr === "true" || openAttr === "1" || (collapseMatch ? collapseMatch[1].toLowerCase() === "false" : false);
+        } else if (tag === "solution" || tag === "proof") {
+          collapsible = true;
+          defaultOpen = openAttr === "true" || openAttr === "1";
+        } else if (collapseMatch) {
+          collapsible = true;
+          defaultOpen = collapseMatch[1].toLowerCase() === "false";
+        } else {
+          collapsible = false;
+          defaultOpen = true;
+        }
+      }
 
       i += 1;
       const detailLines: string[] = [];
       let depth = 1;
       while (i < lines.length) {
         const curLine = lines[i].replace(/\r$/, "");
-        if (curLine.match(/^\s*:::(?:details|collapse|accordion)\{/)) {
+        if (
+          curLine.match(/^\s*:::\s*\{\s*[^{}]*\.callout-/) ||
+          curLine.match(/^\s*:::(?:callout-)?(?:note|tip|warning|caution|important|solution|proof|details|collapse|accordion|sim|tabs|tab)\b/)
+        ) {
           depth += 1;
         } else if (curLine.match(/^\s*:::\s*$/)) {
           depth -= 1;
@@ -197,9 +290,49 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
         i += 1;
       }
 
+      // Check first non-empty line inside detailLines for markdown heading (### Title)
+      let firstNonEmptyIdx = 0;
+      while (firstNonEmptyIdx < detailLines.length && detailLines[firstNonEmptyIdx].trim() === "") {
+        firstNonEmptyIdx++;
+      }
+
+      if (firstNonEmptyIdx < detailLines.length) {
+        const headingMatch = detailLines[firstNonEmptyIdx].match(/^#{1,4}\s+(.+)$/);
+        if (headingMatch) {
+          if (!title) {
+            title = headingMatch[1].trim();
+          }
+          detailLines.splice(0, firstNonEmptyIdx + 1);
+        }
+      }
+
+      if (title) {
+        // Strip out noisy "(Click to expand)", "[Click to view]", etc.
+        title = title.replace(/\s*[\(\[]\s*click to (?:expand|view|reveal|read)\s*[\)\]]/gi, "").trim();
+      } else {
+        title =
+          kind === "tip"
+            ? "Tip"
+            : kind === "note"
+              ? "Note"
+              : kind === "warning"
+                ? "Warning"
+                : kind === "caution"
+                  ? "Caution"
+                  : kind === "important"
+                    ? "Important"
+                    : kind === "solution"
+                      ? "Step-by-step Solution"
+                      : kind === "proof"
+                        ? "Mathematical Proof"
+                        : "Details";
+      }
+
       blocks.push({
         type: "details",
         title,
+        kind,
+        collapsible,
         defaultOpen,
         content: detailLines.join("\n").trim(),
       });
@@ -276,17 +409,85 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
   return blocks;
 }
 
-export default function LessonMarkdown({
+function normalizeDisplayMath(md: string): string {
+  const lines = md.split("\n");
+  const out: string[] = [];
+  let inCodeFence = false;
+  let inDisplayMath = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i].replace(/\r$/, "");
+    if (/^\s*```/.test(raw)) {
+      inCodeFence = !inCodeFence;
+      out.push(raw);
+      continue;
+    }
+    if (inCodeFence) {
+      out.push(raw);
+      continue;
+    }
+
+    // Multi-line $$ delimiter line
+    const fenceOnly = raw.match(/^([ \t]*)\$\$\s*$/);
+    if (fenceOnly) {
+      const indent = fenceOnly[1];
+      if (!inDisplayMath) {
+        if (out.length > 0 && out[out.length - 1].trim() !== "") {
+          out.push("");
+        }
+        out.push(`${indent}$$`);
+        inDisplayMath = true;
+      } else {
+        out.push(`${indent}$$`);
+        inDisplayMath = false;
+        if (i + 1 < lines.length && lines[i + 1].trim() !== "") {
+          out.push("");
+        }
+      }
+      continue;
+    }
+
+    if (inDisplayMath) {
+      out.push(raw);
+      continue;
+    }
+
+    // Single-line display math: $$ expr $$
+    const singleLine = raw.match(/^([ \t]*)\$\$((?:(?!\$\$).)+)\$\$\s*$/);
+    if (singleLine) {
+      const indent = singleLine[1];
+      const expr = singleLine[2].trim();
+      if (out.length > 0 && out[out.length - 1].trim() !== "") {
+        out.push("");
+      }
+      out.push(`${indent}$$`);
+      out.push(`${indent}${expr}`);
+      out.push(`${indent}$$`);
+      if (i + 1 < lines.length && lines[i + 1].trim() !== "") {
+        out.push("");
+      }
+      continue;
+    }
+
+    out.push(raw);
+  }
+
+  return out.join("\n");
+}
+
+const LessonMarkdown = memo(function LessonMarkdown({
   markdown,
   headingId,
   hideSimulations = false,
   collapseSimulationsByDefault = false,
 }: Props) {
-  const normalized = markdown
-    .replace(/^\s*#\s+.*\n+/, "")
-    .replace(/^\s*\n+/, "");
+  const normalized = normalizeDisplayMath(
+    markdown
+      .replace(/^\s*#\s+.*\n+/, "")
+      .replace(/^\s*\n+/, ""),
+  );
 
-  const parsed = parseTabsBlocks(normalized);
+  const parsed = useMemo(() => parseTabsBlocks(normalized), [normalized]);
 
   const mdComponents = {
     h1: (props: any) => {
@@ -400,6 +601,41 @@ export default function LessonMarkdown({
           if (hideSimulations) return null;
 
           const renderSimElement = () => {
+            if (
+              block.attrs.simType === "interactive-graph" ||
+              (block.attrs.simType === "function-graph" &&
+                Boolean(block.attrs.expr || block.attrs.expression))
+            ) {
+              return (
+                <InteractiveFunctionPlotter
+                  key={`sim-fn-graph-${idx}`}
+                  expr={block.attrs.expr || block.attrs.expression || "x^2"}
+                  labels={block.attrs.labels}
+                  title={block.attrs.title}
+                  xmin={block.attrs.xmin}
+                  xmax={block.attrs.xmax}
+                  ymin={block.attrs.ymin}
+                  ymax={block.attrs.ymax}
+                  xsym={block.attrs.xsym}
+                  color={block.attrs.color}
+                  points={block.attrs.points}
+                />
+              );
+            }
+            if (
+              block.attrs.simType === "quadratic-anatomy" ||
+              block.attrs.simType === "quadratic-vertex-transform" ||
+              block.attrs.simType === "quadratic-discriminant" ||
+              block.attrs.simType === "quadratic-explorer"
+            ) {
+              const mode: QuadraticExplorerMode =
+                block.attrs.simType === "quadratic-vertex-transform" || block.attrs.mode === "vertex-form"
+                  ? "vertex-form"
+                  : block.attrs.simType === "quadratic-discriminant" || block.attrs.mode === "discriminant"
+                    ? "discriminant"
+                    : "anatomy";
+              return <QuadraticExplorerSim key={`sim-qexp-${idx}-${mode}`} mode={mode} />;
+            }
             if (block.attrs.simType === "uniform-acceleration") {
             return (
               <UniformAccelerationSim
@@ -888,31 +1124,167 @@ export default function LessonMarkdown({
       }
 
         if (block.type === "details") {
-          return (
-            <details
-              key={`details-${idx}`}
-              className="my-5 rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 sm:p-5 transition-all group open:bg-white open:shadow-sm open:border-[#00D2B4]/40"
-              open={block.defaultOpen}
-            >
-              <summary className="flex items-center justify-between cursor-pointer list-none select-none font-bold text-slate-800 text-sm">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-[#00A890] group-open:bg-[#00A890] group-open:text-white transition-colors">
-                    <span className="material-symbols-outlined text-[17px]">school</span>
+          const kind = block.kind ?? "default";
+          const isCollapsible = block.collapsible !== false;
+
+          const themes: Record<
+            string,
+            {
+              border: string;
+              borderLeft: string;
+              bg: string;
+              headerBg: string;
+              headerText: string;
+              iconColor: string;
+              icon: string;
+              contentBorder: string;
+              contentBg: string;
+            }
+          > = {
+            note: {
+              border: "border-[#e1e1e2] dark:border-neutral-800",
+              borderLeft: "border-l-[#2780e3] dark:border-l-[#2780e3]",
+              bg: "bg-white dark:bg-[#16181c]",
+              headerBg: "bg-[#e9f2fc] dark:bg-sky-950/50",
+              headerText: "text-[#373a3c] dark:text-sky-100",
+              iconColor: "text-[#2373cc] dark:text-sky-400",
+              icon: "info",
+              contentBorder: "border-transparent",
+              contentBg: "bg-white dark:bg-transparent",
+            },
+            tip: {
+              border: "border-[#e1e1e2] dark:border-neutral-800",
+              borderLeft: "border-l-[#3fb618] dark:border-l-[#3fb618]",
+              bg: "bg-white dark:bg-[#16181c]",
+              headerBg: "bg-[#ecf8e8] dark:bg-emerald-950/50",
+              headerText: "text-[#373a3c] dark:text-emerald-100",
+              iconColor: "text-[#38a416] dark:text-emerald-400",
+              icon: "lightbulb",
+              contentBorder: "border-transparent",
+              contentBg: "bg-white dark:bg-transparent",
+            },
+            warning: {
+              border: "border-[#e1e1e2] dark:border-neutral-800",
+              borderLeft: "border-l-[#ff7518] dark:border-l-[#ff7518]",
+              bg: "bg-white dark:bg-[#16181c]",
+              headerBg: "bg-[#fff1e8] dark:bg-amber-950/50",
+              headerText: "text-[#373a3c] dark:text-amber-100",
+              iconColor: "text-[#e56916] dark:text-amber-400",
+              icon: "warning",
+              contentBorder: "border-transparent",
+              contentBg: "bg-white dark:bg-transparent",
+            },
+            caution: {
+              border: "border-[#e1e1e2] dark:border-neutral-800",
+              borderLeft: "border-l-[#f0ad4e] dark:border-l-[#f0ad4e]",
+              bg: "bg-white dark:bg-[#16181c]",
+              headerBg: "bg-[#fef7ed] dark:bg-yellow-950/50",
+              headerText: "text-[#373a3c] dark:text-yellow-100",
+              iconColor: "text-[#d89b46] dark:text-yellow-400",
+              icon: "report_problem",
+              contentBorder: "border-transparent",
+              contentBg: "bg-white dark:bg-transparent",
+            },
+            important: {
+              border: "border-[#e1e1e2] dark:border-neutral-800",
+              borderLeft: "border-l-[#ff0039] dark:border-l-[#ff0039]",
+              bg: "bg-white dark:bg-[#16181c]",
+              headerBg: "bg-[#ffe6eb] dark:bg-rose-950/50",
+              headerText: "text-[#373a3c] dark:text-rose-100",
+              iconColor: "text-[#e50033] dark:text-rose-400",
+              icon: "error_outline",
+              contentBorder: "border-transparent",
+              contentBg: "bg-white dark:bg-transparent",
+            },
+            solution: {
+              border: "border-[#e1e1e2] dark:border-neutral-800",
+              borderLeft: "border-l-[#3fb618] dark:border-l-[#3fb618]",
+              bg: "bg-white dark:bg-[#16181c]",
+              headerBg: "bg-[#ecf8e8] dark:bg-emerald-950/50",
+              headerText: "text-[#373a3c] dark:text-emerald-100",
+              iconColor: "text-[#38a416] dark:text-emerald-400",
+              icon: "check_circle",
+              contentBorder: "border-transparent",
+              contentBg: "bg-white dark:bg-transparent",
+            },
+            proof: {
+              border: "border-[#e1e1e2] dark:border-neutral-800",
+              borderLeft: "border-l-[#2780e3] dark:border-l-[#2780e3]",
+              bg: "bg-white dark:bg-[#16181c]",
+              headerBg: "bg-[#e9f2fc] dark:bg-sky-950/50",
+              headerText: "text-[#373a3c] dark:text-sky-100",
+              iconColor: "text-[#2373cc] dark:text-sky-400",
+              icon: "functions",
+              contentBorder: "border-transparent",
+              contentBg: "bg-white dark:bg-transparent",
+            },
+            default: {
+              border: "border-[#e1e1e2] dark:border-neutral-800",
+              borderLeft: "border-l-[#6c757d] dark:border-l-slate-500",
+              bg: "bg-white dark:bg-[#16181c]",
+              headerBg: "bg-[#f8f9fa] dark:bg-neutral-800/60",
+              headerText: "text-[#373a3c] dark:text-slate-100",
+              iconColor: "text-[#6c757d] dark:text-slate-400",
+              icon: "info",
+              contentBorder: "border-transparent",
+              contentBg: "bg-white dark:bg-transparent",
+            },
+          };
+
+          const t = themes[kind] ?? themes.default;
+
+          if (isCollapsible) {
+            return (
+              <details
+                key={`callout-details-${idx}`}
+                className={`my-5 rounded-[0.375rem] border border-l-[5px] overflow-hidden group ${t.border} ${t.borderLeft} ${t.bg}`}
+                open={block.defaultOpen}
+              >
+                <summary className={`flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none px-4 py-2.5 text-[15px] font-semibold opacity-95 ${t.headerBg} ${t.headerText} hover:opacity-100 transition-opacity`}>
+                  <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                    <span className={`material-symbols-outlined text-[19px] shrink-0 ${t.iconColor}`}>
+                      {t.icon}
+                    </span>
+                    <span className="font-semibold leading-snug">
+                      {renderMathLabel(block.title)}
+                    </span>
+                  </div>
+                  <span className="material-symbols-outlined text-[#373a3c]/70 dark:text-neutral-400 text-[20px] group-open:rotate-180 transition-transform duration-200 shrink-0">
+                    expand_more
                   </span>
-                  <span className="text-[14px] font-semibold text-slate-900">{block.title}</span>
+                </summary>
+                <div className={`px-5 py-4 text-[16px] leading-[1.8] text-[#334155] dark:text-slate-200 [&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_.katex-display]:my-4 [&_.katex-display]:text-[1.12em] [&_ol]:space-y-3 [&_ul]:space-y-2 [&_li]:leading-[1.75] [&_p]:my-3 ${t.contentBg}`}>
+                  <LessonMarkdown
+                    markdown={block.content}
+                    headingId={headingId}
+                    hideSimulations={hideSimulations}
+                  />
                 </div>
-                <span className="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform text-lg">
-                  expand_more
+              </details>
+            );
+          }
+
+          return (
+            <div
+              key={`callout-static-${idx}`}
+              className={`my-5 rounded-[0.375rem] border border-l-[5px] overflow-hidden ${t.border} ${t.borderLeft} ${t.bg}`}
+            >
+              <div className={`flex items-center gap-2.5 px-4 py-2.5 text-[15px] font-semibold opacity-95 ${t.headerBg} ${t.headerText}`}>
+                <span className={`material-symbols-outlined text-[19px] shrink-0 ${t.iconColor}`}>
+                  {t.icon}
                 </span>
-              </summary>
-              <div className="mt-4 pt-4 border-t border-slate-100 text-slate-700">
+                <span className="font-semibold leading-snug">
+                  {renderMathLabel(block.title)}
+                </span>
+              </div>
+              <div className={`px-5 py-4 text-[16px] leading-[1.8] text-[#334155] dark:text-slate-200 [&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_.katex-display]:my-4 [&_.katex-display]:text-[1.12em] [&_ol]:space-y-3 [&_ul]:space-y-2 [&_li]:leading-[1.75] [&_p]:my-3 ${t.contentBg}`}>
                 <LessonMarkdown
                   markdown={block.content}
                   headingId={headingId}
                   hideSimulations={hideSimulations}
                 />
               </div>
-            </details>
+            </div>
           );
         }
 
@@ -938,4 +1310,6 @@ export default function LessonMarkdown({
       })}
     </>
   );
-}
+});
+
+export default LessonMarkdown;

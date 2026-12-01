@@ -170,15 +170,54 @@ export function splitMarkdownSubtopics(
   let currentHeadingLine = "";
   let currentLevel = 2;
   let currentLines: string[] = [];
+  let insideCallout = false;
+  let insideCode = false;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    // Match ## or ### headings, but exclude #### Example ...
-    const match = line.match(/^(#{2,3})\s+(.+)$/);
-    const isExampleHeading = match && /example\b/i.test(match[2]);
-    const isExerciseHeading = match && /(?:review\s+)?exercise\b/i.test(match[2]);
+    const trimmed = line.trim();
 
-    if (match && !isExampleHeading && !isExerciseHeading) {
+    // Toggle code block state
+    if (trimmed.startsWith("```")) {
+      insideCode = !insideCode;
+      if (currentHeadingLine !== "") {
+        currentLines.push(line);
+      } else {
+        preambleLines.push(line);
+      }
+      continue;
+    }
+
+    // Toggle callout state (::: {.callout-...}, :::note, etc.)
+    if (trimmed.startsWith(":::")) {
+      if (trimmed === ":::") {
+        insideCallout = false;
+      } else if (!trimmed.startsWith(":::sim")) {
+        insideCallout = true;
+      }
+      if (currentHeadingLine !== "") {
+        currentLines.push(line);
+      } else {
+        preambleLines.push(line);
+      }
+      continue;
+    }
+
+    if (insideCode || insideCallout) {
+      if (currentHeadingLine !== "") {
+        currentLines.push(line);
+      } else {
+        preambleLines.push(line);
+      }
+      continue;
+    }
+
+    // Match top-level ## or ### headings outside callouts and code
+    const match = line.match(/^(#{1,3})\s+(.+)$/);
+    // Exclude sub-part solution titles or deep exercise labels if any
+    const isSubPartHeading = match && /^step-by-step\s+solution/i.test(match[2].trim());
+
+    if (match && !isSubPartHeading) {
       if (currentHeadingLine !== "") {
         rawSections.push({
           headingLine: currentHeadingLine,
@@ -189,18 +228,6 @@ export function splitMarkdownSubtopics(
       currentHeadingLine = line;
       currentLevel = match[1].length;
       currentLines = [];
-    } else if (isExerciseHeading) {
-      // Exercise sections belong in the dedicated Exercises tab, not as a theory subtopic.
-      // Flush any accumulated section and do not treat exercise content as subtopic theory.
-      if (currentHeadingLine !== "") {
-        rawSections.push({
-          headingLine: currentHeadingLine,
-          level: currentLevel,
-          lines: currentLines,
-        });
-        currentHeadingLine = "";
-        currentLines = [];
-      }
     } else {
       if (currentHeadingLine !== "") {
         currentLines.push(line);

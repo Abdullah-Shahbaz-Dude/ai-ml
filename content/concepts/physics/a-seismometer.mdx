@@ -1,0 +1,79 @@
+---
+title: "A Seismometer"
+slug: "a-seismometer"
+subject: "physics"
+letter: "S"
+domain: "Electromagnetism & Geophysics"
+summary: "An inertial instrument that detects earthquakes and subsurface vibrations by converting ground motion into induced electric currents via Faraday's law of electromagnetic induction."
+formula: "\\mathcal{E} = -N\\frac{d\\Phi_B}{dt} = -BL\\dot{x}(t)"
+textbookReferences:
+  - label: "Class 11 Physics • Unit 10: Electromagnetism (10.10 A Seismometer)"
+    href: "/academy/11th/physics/electromagnetism/10-10-a-seismometer"
+tags: ["electromagnetism", "faradays law", "seismometer", "induction", "inertial frame", "earthquakes", "p-waves", "s-waves"]
+relatedConcepts:
+  - "conservation-of-energy"
+---
+
+### 1. The Fundamental Principle: Inertial Reference
+
+An earthquake releases immense energy that propagates as elastic vibrations through the Earth's crust. Measuring ground motion poses an intrinsic physical paradox:
+
+> If an instrument rests directly on shaking bedrock, both the instrument and the bedrock move together—registering zero relative displacement.
+
+The solution is the **inertial seismometer**:
+1. A heavy inertial weight (mass $m$) is suspended from a support frame using a compliant spring.
+2. The outer support frame is anchored rigidly to the ground.
+3. When seismic waves strike, the ground and frame accelerate, but the heavy mass **tends to stay stationary in space due to its inertia**.
+4. This creates **relative motion** $x(t)$ between the stationary mass and the vibrating frame.
+
+![Electromagnetic Seismometer](/academy/11th/physics/10-electromagnetism/fig-10-19-electromagnetic-seismometer.webp)
+
+---
+
+### 2. Transduction via Faraday's Law of Electromagnetic Induction
+
+A permanent magnet attached to the inertial mass moves within a coil of wire fixed to the instrument frame.
+
+According to **Faraday's Law of Electromagnetic Induction**, a changing magnetic flux $\Phi_B$ through the $N$-turn coil induces an electromotive force (emf) $\mathcal{E}$:
+
+$$
+\mathcal{E} = -N \frac{d\Phi_B}{dt}
+$$
+
+For a uniform magnetic field $B$ cutting across a total wire length $L$, the induced voltage is directly proportional to the **relative velocity** of ground motion:
+
+$$
+\mathcal{E}(t) = -B L \frac{dx}{dt} = -B L \dot{x}(t)
+$$
+
+The generated electrical signals are amplified, digitized, and recorded by electronic data acquisition systems, yielding precise data on the amplitude, frequency, and duration of the seismic tremors.
+
+---
+
+### 3. Underground Vault Isolation
+
+To detect faint microseisms from distant tectonic ruptures, seismometers must be shielded from cultural noise:
+
+![Seismometer in an Underground Vault](/academy/11th/physics/10-electromagnetism/seismometer-underground-vault.webp)
+
+- **Installation Depth:** Buried at depths of $50$ to $1000\text{ metres}$ beneath the surface.
+- **Protective Vault:** Housed in a cylindrical steel tank ($1\text{ m}$ diameter, $2\text{ m}$ deep) bolted onto a concrete pad bonded directly to unweathered bedrock.
+- **Noise Rejection:** Isolates the sensor from wind turbulence, road traffic, acoustic waves, and daily atmospheric temperature swings.
+
+---
+
+### 4. Seismic Body Waves: P-Waves vs. S-Waves
+
+Earthquake ruptures emit two primary classifications of elastic body waves through the Earth's interior:
+
+![Types of Seismic Waves: P-Waves vs. S-Waves](/academy/11th/physics/10-electromagnetism/seismic-waves-p-vs-s.webp)
+
+1. **P-Waves (Primary / Longitudinal):**
+   - Compressions and rarefactions where particle motion is **parallel** to the direction of wave propagation.
+   - Travel fastest ($6.0\text{ to }8.0\text{ km/s}$) and arrive first at recording stations.
+   - Propagate through both solids and liquids.
+
+2. **S-Waves (Secondary / Transverse):**
+   - Shear waves with crests and troughs where particle motion is **perpendicular** (up-and-down / transverse) to propagation direction.
+   - Slower ($3.5\text{ to }4.5\text{ km/s}$) and arrive second with significantly larger, destructive amplitudes.
+   - Propagate **only through solids** (cannot transmit through liquids or the Earth's molten outer core).

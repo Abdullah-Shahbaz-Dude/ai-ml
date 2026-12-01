@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import path from "node:path";
 import { NextResponse } from "next/server";
 import { academyAbs, academyJoin } from "@/lib/content/academyPaths";
 import { getAllBlogSlugs } from "@/lib/content/blogData";
@@ -300,6 +301,27 @@ export async function GET(request: Request) {
               }
             }
           }
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  // 8. Visual Concepts & Subject Libraries
+  try {
+    const conceptsBase = path.join(process.cwd(), "content", "concepts");
+    if (await fileExists(conceptsBase)) {
+      add("/concepts", 0.9, "weekly");
+      const subjDirs = await fs.readdir(conceptsBase, { withFileTypes: true });
+      for (const sd of subjDirs) {
+        if (!sd.isDirectory() || sd.name.startsWith(".")) continue;
+        add(`/concepts/${encodeURIComponent(sd.name)}`, 0.85, "weekly");
+        const conceptFiles = await fs.readdir(path.join(conceptsBase, sd.name), { withFileTypes: true });
+        for (const cf of conceptFiles) {
+          if (!cf.isFile() || (!cf.name.endsWith(".mdx") && !cf.name.endsWith(".md"))) continue;
+          const cSlug = cf.name.replace(/\.mdx?$/, "");
+          add(`/concepts/${encodeURIComponent(sd.name)}/${encodeURIComponent(cSlug)}`, 0.8, "monthly");
         }
       }
     }
