@@ -8,6 +8,7 @@ import katex from "katex";
 import { renderMathLabel } from "@/lib/renderMathLabel";
 import logo from "@/app/logo.png";
 import AcademyTextbookPanel from "./AcademyTextbookPanel";
+import RealBookScanPanel, { type RealBookLayoutMode } from "./RealBookScanPanel";
 import AcademyVideoCard from "./AcademyVideoCard";
 import LessonDiscussion from "@/app/ai-ml/components/LessonDiscussion";
 import ExerciseQuestionList from "./ExerciseQuestionList";
@@ -112,8 +113,32 @@ function extractToc(markdown: string): TocItem[] {
   const lines = markdown.split("\n");
   const toc: TocItem[] = [];
   const seen = new Map<string, number>();
+  let inCodeFence = false;
+  let calloutDepth = 0;
 
-  for (const line of lines) {
+  for (const raw of lines) {
+    const line = raw.replace(/\r$/, "");
+    if (/^\s*```/.test(line)) {
+      inCodeFence = !inCodeFence;
+      continue;
+    }
+    if (inCodeFence) continue;
+
+    if (
+      /^\s*:::\s*\{\s*[^{}]*\.callout-/.test(line) ||
+      /^\s*:::(?:callout-)?(?:note|tip|warning|caution|important|solution|proof|details|collapse|accordion|sim|tabs|tab)\b/.test(
+        line,
+      )
+    ) {
+      calloutDepth += 1;
+      continue;
+    }
+    if (/^\s*:::\s*$/.test(line) && calloutDepth > 0) {
+      calloutDepth -= 1;
+      continue;
+    }
+    if (calloutDepth > 0) continue;
+
     const m = /^(#{1,3})\s+(.+?)\s*$/.exec(line);
     if (!m) continue;
     const depth = m[1].length;
@@ -126,6 +151,40 @@ function extractToc(markdown: string): TocItem[] {
   }
 
   return toc;
+}
+
+function extractBookModeMarkdown(rawMd: string): string {
+  const md = (rawMd || "").trim();
+  if (!md) return "";
+  // If the guide has an explicit MODULE 2: Textbook Curriculum section, extract it (stopping at MODULE 3 if present)
+  const mod2Match = md.match(/^#\s+MODULE\s+2\b[^\n]*\n+/im);
+  if (mod2Match && mod2Match.index !== undefined) {
+    const afterMod2 = md.slice(mod2Match.index + mod2Match[0].length);
+    const mod3Match = afterMod2.match(/^#\s+MODULE\s+3\b[^\n]*/im);
+    if (mod3Match && mod3Match.index !== undefined) {
+      return afterMod2.slice(0, mod3Match.index).trim();
+    }
+    return afterMod2.trim();
+  }
+  return md;
+}
+
+function extractExpandedGuideMarkdown(rawMd: string): string {
+  const md = (rawMd || "").trim();
+  if (!md) return "";
+  // Strip verbatim MODULE 2 book section from Full Guide so it never duplicates the Textbook Companion
+  const mod2Match = md.match(/^#\s+MODULE\s+2\b[^\n]*\n+/im);
+  if (mod2Match && mod2Match.index !== undefined) {
+    const before = md.slice(0, mod2Match.index).trimEnd();
+    const afterMod2 = md.slice(mod2Match.index + mod2Match[0].length);
+    const mod3Match = afterMod2.match(/^#\s+MODULE\s+3\b[^\n]*\n*/im);
+    if (mod3Match && mod3Match.index !== undefined) {
+      const mod3Body = afterMod2.slice(mod3Match.index + mod3Match[0].length).trimStart();
+      return mod3Body ? `${before}\n\n---\n\n${mod3Body}` : before;
+    }
+    return before;
+  }
+  return md;
 }
 
 type LessonVideoProp = {
@@ -175,6 +234,8 @@ type Props = {
   video?: LessonVideoProp | null;
   textbookMarkdown?: string | null;
   textbookPdfUrl?: string | null;
+  textbookScanImages?: string[];
+  textbookScanFolderHint?: string;
   subtopics?: SubtopicSection[];
   children?: React.ReactNode;
   /** Overrides the default `/academy/{grade}/{subject}` subject URL. */
@@ -211,6 +272,8 @@ export default function AcademyLessonPageLayout({
   video,
   textbookMarkdown,
   textbookPdfUrl,
+  textbookScanImages = [],
+  textbookScanFolderHint,
   subtopics: propSubtopics,
   children,
   baseHref = `/academy/${grade}/${subject}`,
@@ -298,7 +361,70 @@ export default function AcademyLessonPageLayout({
   const [textbookOpen, setTextbookOpen] = useState(false);
   const [splitTextbookOpen, setSplitTextbookOpen] = useState(false);
   const [splitWidthPercent, setSplitWidthPercent] = useState(55);
-  const [textbookZoom, setTextbookZoom] = useState(1.0);
+  const [textbookZoom, setTextbookZoom] = useState(100);
+  const [realBookOpen, setRealBookOpen] = useState(false);
+  const [realBookLayout, setRealBookLayout] = useState<RealBookLayoutMode>("side");
+
+  // Floating Pop-Up Window state (draggable & resizable across the entire screen)
+  const [popupRect, setPopupRect] = useState({ x: 80, y: 76, width: 640, height: 540 });
+  const [isPopupInteracting, setIsPopupInteracting] = useState(false);
+
+  const startPopupDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const initRect = { ...popupRect };
+    setIsPopupInteracting(true);
+
+    const onMove = (ev: PointerEvent) => {
+      const maxX = Math.max(16, window.innerWidth - 180);
+      const maxY = Math.max(16, window.innerHeight - 120);
+      setPopupRect((prev) => ({
+        ...prev,
+        x: Math.max(8, Math.min(maxX, initRect.x + (ev.clientX - startX))),
+        y: Math.max(8, Math.min(maxY, initRect.y + (ev.clientY - startY))),
+      }));
+    };
+    const onUp = () => {
+      setIsPopupInteracting(false);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
+
+  const startPopupResize = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const initRect = { ...popupRect };
+    setIsPopupInteracting(true);
+
+    const onMove = (ev: PointerEvent) => {
+      const maxW = Math.max(360, window.innerWidth - initRect.x - 12);
+      const maxH = Math.max(280, window.innerHeight - initRect.y - 12);
+      setPopupRect((prev) => ({
+        ...prev,
+        width: Math.max(340, Math.min(maxW, initRect.width + (ev.clientX - startX))),
+        height: Math.max(260, Math.min(maxH, initRect.height + (ev.clientY - startY))),
+      }));
+    };
+    const onUp = () => {
+      setIsPopupInteracting(false);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
+
+  const hasRightSplitPane =
+    splitTextbookOpen || (realBookOpen && realBookLayout !== "popup");
+
   const isResizingSplit = useRef(false);
 
   const startResizeSplit = (e: React.MouseEvent) => {
@@ -531,6 +657,8 @@ export default function AcademyLessonPageLayout({
     (exerciseQuestions && exerciseQuestions.length > 0) || exerciseMarkdown,
   );
   const hasExamples = Boolean(examples && examples.length > 0);
+  const hasPractice = hasExercises || hasExamples;
+  const practiceCount = (exerciseQuestions?.length ?? 0) + (examples?.length ?? 0);
 
   const readTimeMinutes = useMemo(() => {
     if (subtopics.length > 1 && currentSubtopic) {
@@ -546,6 +674,10 @@ export default function AcademyLessonPageLayout({
   }, [markdown]);
 
   const subtopicTheoryMarkdown = fullTheoryMarkdown;
+  const bookModeMarkdown = useMemo(
+    () => extractBookModeMarkdown(subtopicTheoryMarkdown),
+    [subtopicTheoryMarkdown],
+  );
 
   const markdownHasExamples = useMemo(
     () => /#+\s+(?:Textbook\s+)?Examples?/i.test(markdown || ""),
@@ -566,10 +698,7 @@ export default function AcademyLessonPageLayout({
   const currentToc = useMemo((): TocItem[] => {
     if (activeTab === "unified") {
       const items: TocItem[] = [];
-      const theoryToc =
-        tocItems && tocItems.length > 0
-          ? tocItems
-          : extractToc(markdown);
+      const theoryToc = extractToc(extractExpandedGuideMarkdown(markdown));
 
       items.push(...theoryToc);
 
@@ -591,20 +720,15 @@ export default function AcademyLessonPageLayout({
         });
       }
 
-      if (examples && examples.length > 0) {
+      if (!markdownHasExamples && examples && examples.length > 0) {
         items.push({
           depth: 2,
           id: "unified-examples",
-          text: `Worked Examples (${activeSubtopicExamples.length})`,
-          children: activeSubtopicExamples.map((ex) => ({
-            depth: 3,
-            id: ex.id,
-            text: ex.title,
-          })),
+          text: `Worked Examples (${examples.length})`,
         });
       }
 
-      if (hasExercises) {
+      if (!markdownHasExercises && hasExercises) {
         items.push({
           depth: 2,
           id: "unified-exercises",
@@ -616,7 +740,7 @@ export default function AcademyLessonPageLayout({
     }
 
     if (activeTab === "theory") {
-      return tocItems && tocItems.length > 0 ? tocItems : extractToc(markdown);
+      return extractToc(bookModeMarkdown);
     }
 
     if (activeTab === "explanation") {
@@ -675,15 +799,17 @@ export default function AcademyLessonPageLayout({
   }, [
     activeTab,
     markdown,
+    bookModeMarkdown,
     explanationMarkdown,
     exerciseScope,
     exerciseQuestions,
     activeSubtopicQuestions,
     exerciseMarkdown,
+    examples,
     activeSubtopicExamples,
-    tocItems,
+    markdownHasExamples,
+    markdownHasExercises,
     textbookMarkdown,
-    subtopics,
     currentSubtopic,
     hasExercises,
   ]);
@@ -1075,33 +1201,13 @@ export default function AcademyLessonPageLayout({
     count?: number;
     disabled?: boolean;
   }> = [
-    { id: "unified", label: "Unified Guide", icon: "menu_book" },
-    { id: "theory", label: "Theory", icon: "auto_stories" },
-    { id: "explanation", label: "Explanation", icon: "psychology" },
-    {
-      id: "textbook" as AcademyReaderTab,
-      label: "Book Pages",
-      icon: "import_contacts",
-    },
+    { id: "unified", label: "Full Guide", icon: "menu_book" },
     {
       id: "exercise" as AcademyReaderTab,
-      label: "Exercises",
+      label: "Practice",
       icon: "edit_note",
-      disabled: !hasExercises,
-      count: hasExercises ? exerciseQuestions?.length : undefined,
-    },
-    {
-      id: "examples" as AcademyReaderTab,
-      label: "Examples",
-      icon: "lightbulb",
-      disabled: !hasExamples,
-      count: hasExamples ? examples.length : undefined,
-    },
-    {
-      id: "lab" as AcademyReaderTab,
-      label: "Simulation Lab",
-      icon: "science",
-      disabled: !hasLab,
+      disabled: !hasPractice,
+      count: hasPractice && practiceCount > 0 ? practiceCount : undefined,
     },
     {
       id: "lecture" as AcademyReaderTab,
@@ -1158,7 +1264,7 @@ export default function AcademyLessonPageLayout({
 
           <article className="quarto-cosmo-article w-full max-w-none break-words">
             <AcademyLessonMarkdownClient
-              markdown={topic.markdown}
+              markdown={extractExpandedGuideMarkdown(topic.markdown)}
               hideSimulations={false}
             />
           </article>
@@ -1689,114 +1795,14 @@ export default function AcademyLessonPageLayout({
                         </span>
                       </Link>
 
-                      {/* Dropdown toggle arrow if active and has subtopics */}
-                      {active && topicSubtopics.length > 1 ? (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            setSubtopicsDropdownOpen((prev) => !prev);
-                          }}
-                          className="p-1 rounded-md hover:bg-slate-200/70 text-[#00A890] transition-colors cursor-pointer shrink-0 ml-1.5 flex items-center justify-center"
-                          aria-label={subtopicsDropdownOpen ? "Collapse subtopics" : "Expand subtopics"}
-                          title={subtopicsDropdownOpen ? "Collapse subtopics" : "Expand subtopics"}
-                        >
-                          <span
-                            className={`material-symbols-outlined text-[20px] block transition-transform duration-200 ${
-                              subtopicsDropdownOpen ? "rotate-180" : "rotate-0"
-                            }`}
-                          >
-                            expand_more
-                          </span>
-                        </button>
-                      ) : isItemCompleted ? (
+                      {isItemCompleted ? (
                         <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded shrink-0">
                           Done
                         </span>
-                      ) : (
-                        <Link
-                          href={item.href}
-                          onClick={(e) => {
-                            if (isUnifiedChapter && document.getElementById(`chapter-topic-${itemSlug}`)) {
-                              e.preventDefault();
-                              scrollToTopicSection();
-                            } else if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                              updateLeftNavOpen(false);
-                            }
-                          }}
-                          className="material-symbols-outlined text-[20px] shrink-0 ml-1.5 text-slate-300 group-hover:text-[#0F172A] transition-colors"
-                          title="Jump to section"
-                          aria-label="Jump to section"
-                        >
-                          expand_more
-                        </Link>
-                      )}
+                      ) : active ? (
+                        <span className="h-2 w-2 rounded-full bg-[#00D2B4] shrink-0 ml-1.5" />
+                      ) : null}
                     </div>
-
-                    {/* Subtopics Accordion Under Active Unit */}
-                    {active && topicSubtopics.length > 1 && subtopicsDropdownOpen ? (
-                      <div
-                        className={`border-t py-1.5 pl-6 pr-3 space-y-1 transition-colors dark:border-[#1F1F1F] dark:bg-[#000000] ${
-                          theme === "sepia"
-                            ? "border-[#e5d8be] bg-[#f4ebd9]/70"
-                            : theme === "midnight"
-                              ? "border-[#1F1F1F] bg-[#000000]"
-                              : "border-slate-200/70 bg-[#F8FAFC] dark:bg-[#000000] dark:border-[#1F1F1F]"
-                        }`}
-                      >
-                        {topicSubtopics.map((sub, sIdx) => {
-                          const isSubActive = activeSectionId ? activeSectionId === sub.id : activeSubtopicIndex === sIdx;
-                          return (
-                            <button
-                              key={`${sub.id}-${sIdx}`}
-                              type="button"
-                              onClick={() => {
-                                setActiveSubtopicIndex(sIdx);
-                                setActiveSectionId(sub.id);
-                                const topicContainer = document.getElementById(`chapter-topic-${itemSlug}`);
-                                const el =
-                                  topicContainer?.querySelector(`[id="${sub.id}"]`) ??
-                                  document.getElementById(sub.id);
-                                if (el && mainRef.current) {
-                                  const mainRect = mainRef.current.getBoundingClientRect();
-                                  const targetRect = el.getBoundingClientRect();
-                                  const currentScroll = mainRef.current.scrollTop;
-                                  const targetOffset = targetRect.top - mainRect.top + currentScroll - 24;
-                                  mainRef.current.scrollTo({
-                                    top: Math.max(0, targetOffset),
-                                    behavior: "smooth",
-                                  });
-                                } else if (mainRef.current) {
-                                  mainRef.current.scrollTo({ top: 0, behavior: "smooth" });
-                                }
-                                if (typeof window !== "undefined" && window.innerWidth < 1024) {
-                                  updateLeftNavOpen(false);
-                                }
-                              }}
-                              className={`w-full flex items-center gap-2.5 py-1.5 px-2.5 rounded-lg text-xs transition-all text-left cursor-pointer ${
-                                isSubActive
-                                  ? theme === "sepia"
-                                    ? "bg-[#fbf7ee] text-[#292524] font-bold border border-[#e0d2b7] shadow-2xs"
-                                    : "bg-white text-[#0F172A] font-bold border border-slate-200/90 shadow-2xs dark:bg-[#161616] dark:text-[#00D2B4] dark:border-[#27272A]"
-                                  : theme === "sepia"
-                                    ? "text-[#574c43] hover:text-[#292524] hover:bg-[#eae0cb]/60 font-medium"
-                                    : "text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50 font-medium dark:text-neutral-300 dark:hover:text-white dark:hover:bg-[#141414]"
-                              }`}
-                            >
-                              <span
-                                className={`h-1.5 w-1.5 rounded-full shrink-0 transition-colors ${
-                                  isSubActive
-                                    ? "bg-[#00D2B4] ring-2 ring-[#00D2B4]/20"
-                                    : "bg-slate-300 dark:bg-neutral-600"
-                                }`}
-                              />
-                              <span className="truncate">{renderNavLabel(sub.shortTitle)}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ) : null}
                   </div>
                 );
               })}
@@ -1832,7 +1838,18 @@ export default function AcademyLessonPageLayout({
         {/* Main Focus Reading Container */}
         <main
           ref={mainRef}
-          style={splitTextbookOpen ? { width: `${splitWidthPercent}%`, flex: "none" } : undefined}
+          style={
+            hasRightSplitPane
+              ? {
+                  width: `${
+                    splitTextbookOpen && realBookOpen && realBookLayout === "side"
+                      ? Math.min(splitWidthPercent, 42)
+                      : splitWidthPercent
+                  }%`,
+                  flex: "none",
+                }
+              : undefined
+          }
           className={`relative min-h-0 min-w-0 flex-1 overflow-y-auto reader-font-${fontSize} ${
             theme === "sepia"
               ? "bg-[#fbf7ee]"
@@ -1845,96 +1862,26 @@ export default function AcademyLessonPageLayout({
             style={{ fontFamily: 'var(--font-cosmo), "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
             className="mx-auto w-full max-w-[1360px] px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16"
           >
-            {/* ARTICLE HEADER (Exact Quarto Cosmo Title Block Header) */}
-            <header className="relative border-b border-[#e1e1e2] dark:border-[#2d3238] pb-5 mb-6">
-              {/* Orientation Eyebrow */}
+            {/* ARTICLE HEADER */}
+            <header className="relative border-b border-[#e1e1e2] dark:border-[#2d3238] pb-4 mb-6">
               <div className="flex items-center gap-2 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2780e3] dark:text-[#6ea8fe]">
                 <span>{subjectDisplayName(subject)} • Class {gradeLabel.toUpperCase()}</span>
               </div>
 
-              {/* Topic Title (Cosmo h1.title: 2rem, font-weight 400, #373a3c) */}
               <h1 className="text-[2rem] font-normal text-[#373a3c] dark:text-[#f8f9fa] leading-[1.2] tracking-normal m-0">
                 {renderNavLabel(displayTitle)}
               </h1>
 
-              {/* Subtitle Lead */}
               {headerDescription ? (
-                <p className="mt-1.5 text-[1.15rem] font-light text-[#6c757d] dark:text-[#adb5bd] leading-[1.5]">
+                <p className="mt-1.5 text-[1.05rem] font-light text-[#6c757d] dark:text-[#adb5bd] leading-[1.5]">
                   {headerDescription}
                 </p>
               ) : null}
-
-              {/* Quarto Title Meta Block */}
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[0.9rem]">
-                <div>
-                  <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-[#6c757d] dark:text-[#adb5bd] block">
-                    Author
-                  </span>
-                  <span className="font-normal text-[#373a3c] dark:text-[#dee2e6]">
-                    Master Mathematics Lecture Notes &amp; Interactive Laboratory
-                  </span>
-                </div>
-                <div>
-                  <span className="text-[0.75rem] font-semibold uppercase tracking-wider text-[#6c757d] dark:text-[#adb5bd] block">
-                    Format
-                  </span>
-                  <span className="font-normal text-[#373a3c] dark:text-[#dee2e6]">
-                    Interactive Graphs &amp; Collapsible Step-by-Step Solutions
-                  </span>
-                </div>
-              </div>
             </header>
 
-            {/* TAB: UNIFIED GUIDE (Quarto-style integrated pedagogical document) */}
+            {/* TAB: FULL GUIDE (Integrated deep intuition + textbook + examples + exercises) */}
             {activeTab === "unified" ? (
               <div className="space-y-10">
-                {/* Pedagogical Stream Quick-Nav Pills */}
-                <div className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-white/70 dark:bg-[#111] backdrop-blur-xs text-xs font-medium">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-neutral-500 px-2">Jump to:</span>
-                  <a
-                    href="#unified-theory"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
-                  >
-                    <span className="material-symbols-outlined text-sm text-[#00D2B4]">menu_book</span>
-                    <span>Core Theory</span>
-                  </a>
-                  {subtopicExplanationMarkdown ? (
-                    <a
-                      href="#unified-explanation"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-sm text-indigo-500">psychology</span>
-                      <span>Visual Mechanics</span>
-                    </a>
-                  ) : null}
-                  {currentSubtopic?.interactiveLabId ? (
-                    <a
-                      href="#unified-lab"
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-sm text-emerald-500">science</span>
-                      <span>Virtual Lab</span>
-                    </a>
-                  ) : null}
-                  {examples && examples.length > 0 ? (
-                    <a
-                      href={markdownHasExamples ? "#textbook-examples-graphs-visible-details-in-dropdowns" : "#unified-examples"}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-sm text-amber-500">lightbulb</span>
-                      <span>Worked Examples ({examples.length})</span>
-                    </a>
-                  ) : null}
-                  {hasExercises ? (
-                    <a
-                      href={markdownHasExercises ? "#complete-solutions-to-exercise-11" : "#unified-exercises"}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00D2B4]/15 hover:text-[#00A890] dark:bg-neutral-800 dark:hover:bg-[#00D2B4]/20 dark:hover:text-[#00D2B4] text-slate-700 dark:text-neutral-300 transition-colors"
-                    >
-                      <span className="material-symbols-outlined text-sm text-sky-500">edit_note</span>
-                      <span>Exercises</span>
-                    </a>
-                  ) : null}
-                </div>
 
                 {/* Section 1: Full Chapter Core Theory, Examples & Exercises */}
                 <section id="unified-theory" className="scroll-mt-24 space-y-10">
@@ -1943,7 +1890,7 @@ export default function AcademyLessonPageLayout({
                   ) : (
                     <article className="quarto-cosmo-article w-full max-w-none break-words">
                       <AcademyLessonMarkdownClient
-                        markdown={subtopicTheoryMarkdown}
+                        markdown={extractExpandedGuideMarkdown(subtopicTheoryMarkdown)}
                         hideSimulations={false}
                       />
                     </article>
@@ -2098,12 +2045,38 @@ export default function AcademyLessonPageLayout({
               </div>
             ) : null}
 
-            {/* TAB 1: THEORY */}
+            {/* TAB: BOOK MODE (Concise Board Textbook) */}
             {activeTab === "theory" ? (
               <div className="space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-neutral-800 bg-slate-50/80 dark:bg-[#121212] px-4 py-2.5 text-xs">
+                  <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-medium">
+                    <span className="material-symbols-outlined text-[17px] text-[#2780e3]">auto_stories</span>
+                    <span>
+                      <strong>Book Mode:</strong> Concise board textbook curriculum (exact definitions, formulas &amp; examples)
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {(textbookPdfUrl || textbookMarkdown) ? (
+                      <button
+                        type="button"
+                        onClick={() => setSplitTextbookOpen(true)}
+                        className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-100 cursor-pointer"
+                      >
+                        Side-by-Side Book Pages
+                      </button>
+                    ) : null}
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("unified")}
+                      className="px-2.5 py-1 rounded-lg bg-[#0F172A] dark:bg-[#1C1C1C] text-white dark:text-[#00D2B4] font-semibold hover:opacity-90 cursor-pointer"
+                    >
+                      Open Full Guide →
+                    </button>
+                  </div>
+                </div>
                 <article className="quarto-cosmo-article w-full max-w-none break-words">
                   <AcademyLessonMarkdownClient
-                    markdown={subtopicTheoryMarkdown}
+                    markdown={bookModeMarkdown}
                     hideSimulations={false}
                   />
                 </article>
@@ -2126,7 +2099,7 @@ export default function AcademyLessonPageLayout({
                     onReadTheory={() => setActiveTab("theory")}
                   >
                     A detailed explanation with visuals, analogies and key points for{" "}
-                    <strong>{displayTitle}</strong> will be added soon. Meanwhile, read the Theory tab.
+                    <strong>{displayTitle}</strong> will be added soon. Meanwhile, read Book Mode.
                   </ComingSoonCard>
                 )}
 
@@ -2149,9 +2122,51 @@ export default function AcademyLessonPageLayout({
               </div>
             ) : null}
 
-            {/* TAB 2: EXERCISES */}
+            {/* TAB: PRACTICE (Worked Examples + Exercises) */}
             {activeTab === "exercise" ? (
-              <div className="space-y-6">
+              <div className="space-y-10">
+                {examples && examples.length > 0 ? (
+                  <section className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-neutral-800 pb-2.5">
+                      <div className="flex items-center gap-2">
+                        <span className="material-symbols-outlined text-[20px] text-amber-500">lightbulb</span>
+                        <h2 className="text-lg font-bold text-[#0F172A] dark:text-white">
+                          Worked Examples ({examples.length})
+                        </h2>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      {examples.map((ex, idx) => (
+                        <details
+                          key={ex.id}
+                          id={ex.id}
+                          className="group rounded-md border border-l-[5px] border-l-[#2780e3] border-slate-200/90 dark:border-neutral-800 bg-white dark:bg-[#16181c] overflow-hidden"
+                        >
+                          <summary className="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none px-4 py-2.5 bg-[#e9f2fc] dark:bg-sky-950/40 text-[15px] font-semibold text-[#373a3c] dark:text-sky-100">
+                            <span className="flex items-center gap-2 min-w-0 pr-2">
+                              <span className="font-mono text-xs font-bold text-[#2780e3] shrink-0">
+                                Ex {idx + 1}
+                              </span>
+                              <span className="truncate">{renderNavLabel(ex.title)}</span>
+                            </span>
+                            <span className="material-symbols-outlined text-[20px] text-slate-500 group-open:rotate-180 transition-transform duration-200 shrink-0">
+                              expand_more
+                            </span>
+                          </summary>
+                          <div className="px-5 py-4 text-[16px] leading-[1.8] space-y-3 text-slate-800 dark:text-slate-200">
+                            <AcademyLessonMarkdownClient markdown={ex.statement} />
+                            {ex.solution ? (
+                              <div className="pt-3 border-t border-slate-100 dark:border-neutral-800">
+                                <AcademyLessonMarkdownClient markdown={ex.solution} />
+                              </div>
+                            ) : null}
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
+                ) : null}
+
                 {exerciseQuestions && exerciseQuestions.length > 0 ? (
                   <ExerciseQuestionList
                     grade={grade}
@@ -2176,15 +2191,15 @@ export default function AcademyLessonPageLayout({
                   <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
                     <AcademyLessonMarkdownClient markdown={exerciseMarkdown} />
                   </article>
-                ) : (
+                ) : !examples || examples.length === 0 ? (
                   <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3 shadow-2xs">
                     <span className="material-symbols-outlined text-3xl text-slate-400">edit_note</span>
-                    <h3 className="font-bold text-[#0F172A] text-base">Exercises Synchronizing</h3>
+                    <h3 className="font-bold text-[#0F172A] text-base">Practice Synchronizing</h3>
                     <p className="text-xs text-slate-600 max-w-sm mx-auto">
-                      Exercise practice questions for this unit are being prepared. Check back shortly!
+                      Practice questions for this unit are being prepared. Check back shortly!
                     </p>
                   </div>
-                )}
+                ) : null}
               </div>
             ) : null}
 
@@ -2338,21 +2353,31 @@ export default function AcademyLessonPageLayout({
           </div>
         </main>
 
-        {/* Split Screen Textbook Resizer & Companion Panel */}
-        {splitTextbookOpen ? (
+        {/* Split Screen Textbook Resizer & Companion / Real Book Panel */}
+        {hasRightSplitPane ? (
           <div
             onMouseDown={startResizeSplit}
             className="relative z-20 hidden md:flex w-2 cursor-col-resize select-none items-center justify-center bg-slate-200/80 hover:bg-[#00D2B4] active:bg-[#00D2B4] transition-colors border-x border-slate-300/60 dark:bg-neutral-800 dark:border-neutral-700 group"
-            title="Drag to resize textbook split view"
+            title="Drag to resize split view"
           >
             <div className="h-8 w-1 rounded-full bg-slate-400 group-hover:bg-white transition-colors" />
           </div>
         ) : null}
 
-        {splitTextbookOpen ? (
+        {hasRightSplitPane ? (
           <aside
-            style={{ width: `${100 - splitWidthPercent}%` }}
-            className={`relative min-h-0 shrink-0 hidden md:flex flex-col border-l border-slate-200 dark:border-neutral-800 overflow-hidden ${
+            style={{
+              width: `${
+                splitTextbookOpen && realBookOpen && realBookLayout === "side"
+                  ? 100 - Math.min(splitWidthPercent, 42)
+                  : 100 - splitWidthPercent
+              }%`,
+            }}
+            className={`relative min-h-0 shrink-0 hidden md:flex ${
+              splitTextbookOpen && realBookOpen && realBookLayout === "side"
+                ? "flex-row"
+                : "flex-col"
+            } border-l border-slate-200 dark:border-neutral-800 overflow-hidden ${
               theme === "sepia"
                 ? "bg-[#f5eedc]"
                 : theme === "midnight"
@@ -2361,96 +2386,156 @@ export default function AcademyLessonPageLayout({
             }`}
             aria-label="Textbook companion view"
           >
-            {/* Textbook Header toolbar with Zoom, presets & close */}
-            <div className="flex h-11 items-center justify-between px-3 border-b border-slate-200 dark:border-neutral-800 bg-white/70 dark:bg-black/40 backdrop-blur-xs shrink-0">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="material-symbols-outlined text-base text-[#00D2B4]">menu_book</span>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 truncate">
-                  Textbook Companion
-                </span>
-                <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-neutral-800 text-slate-500">
-                  {textbookPdfUrl ? "PDF" : "Original Book"}
-                </span>
-              </div>
+            {/* Textbook Companion Column (only when splitTextbookOpen is true) */}
+            {splitTextbookOpen ? (
+              <div
+                className={`flex flex-col min-w-0 min-h-0 overflow-hidden ${
+                  realBookOpen && realBookLayout === "side"
+                    ? "w-1/2 border-r border-slate-200 dark:border-neutral-800"
+                    : "flex-1"
+                }`}
+              >
+                {/* Textbook Header toolbar with Original Scan button, Zoom, presets & close */}
+                <div className="flex h-11 items-center justify-between gap-2 px-3 border-b border-slate-200 dark:border-neutral-800 bg-white/80 dark:bg-black/40 backdrop-blur-xs shrink-0 overflow-x-auto scrollbar-none">
+                  <div className="flex items-center gap-2 min-w-0 shrink-0">
+                    <span className="material-symbols-outlined text-base text-[#00D2B4]">menu_book</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 truncate">
+                      Textbook Companion
+                    </span>
+                  </div>
 
-              <div className="flex items-center gap-1 shrink-0">
-                {/* Preset 50:50 / 65:35 */}
-                <button
-                  type="button"
-                  onClick={() => setSplitWidthPercent((p) => (p === 50 ? 65 : 50))}
-                  className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border border-slate-200 dark:border-neutral-700 hover:bg-slate-100 dark:hover:bg-neutral-800 cursor-pointer"
-                  title="Toggle 50/50 vs 65/35 split width"
-                >
-                  {splitWidthPercent === 50 ? "50 : 50" : "65 : 35"}
-                </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {/* Original Scan (3-Split or Floating Pop-Up Window) trigger */}
+                    <button
+                      type="button"
+                      onClick={() => setRealBookOpen((prev) => !prev)}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer whitespace-nowrap ${
+                        realBookOpen
+                          ? "bg-[#00A890] text-white border-[#00A890] shadow-2xs"
+                          : "bg-[#E6FAF7] dark:bg-teal-950/40 text-[#007a69] dark:text-[#00D2B4] border-[#00D2B4]/40 hover:bg-[#ccf5ee]"
+                      }`}
+                      title="View original textbook PDF (3-Split or Floating Pop-Up Window)"
+                    >
+                      <span className="material-symbols-outlined text-[15px]">document_scanner</span>
+                      <span>Original Scan</span>
+                    </button>
 
-                {/* Zoom Out */}
-                <button
-                  type="button"
-                  onClick={() => setTextbookZoom((z) => Math.max(75, z - 10))}
-                  className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-600 dark:text-slate-300 cursor-pointer"
-                  title="Zoom Out"
-                >
-                  <span className="material-symbols-outlined text-[16px]">zoom_out</span>
-                </button>
-                <span className="text-[10px] font-mono text-slate-500 w-8 text-center">{textbookZoom}%</span>
-                {/* Zoom In */}
-                <button
-                  type="button"
-                  onClick={() => setTextbookZoom((z) => Math.min(150, z + 10))}
-                  className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-600 dark:text-slate-300 cursor-pointer"
-                  title="Zoom In"
-                >
-                  <span className="material-symbols-outlined text-[16px]">zoom_in</span>
-                </button>
-                {/* Reset Zoom */}
-                <button
-                  type="button"
-                  onClick={() => setTextbookZoom(100)}
-                  className="h-7 px-1.5 flex items-center justify-center rounded text-[10px] hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-500 cursor-pointer"
-                  title="Reset Zoom"
-                >
-                  100%
-                </button>
+                    {/* Preset 50:50 / 65:35 */}
+                    {!(realBookOpen && realBookLayout === "side") ? (
+                      <button
+                        type="button"
+                        onClick={() => setSplitWidthPercent((p) => (p === 50 ? 65 : 50))}
+                        className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold border border-slate-200 dark:border-neutral-700 hover:bg-slate-100 dark:hover:bg-neutral-800 cursor-pointer"
+                        title="Toggle 50/50 vs 65/35 split width"
+                      >
+                        {splitWidthPercent === 50 ? "50 : 50" : "65 : 35"}
+                      </button>
+                    ) : null}
 
-                {/* Close button */}
-                <button
-                  type="button"
-                  onClick={() => setSplitTextbookOpen(false)}
-                  className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-500 hover:text-slate-800 cursor-pointer ml-1"
-                  title="Close Split View"
-                >
-                  <span className="material-symbols-outlined text-[16px]">close</span>
-                </button>
-              </div>
-            </div>
+                    {/* Zoom Out */}
+                    <button
+                      type="button"
+                      onClick={() => setTextbookZoom((z) => Math.max(75, z - 10))}
+                      className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+                      title="Zoom Out"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">zoom_out</span>
+                    </button>
+                    <span className="text-[10px] font-mono text-slate-500 w-8 text-center">{textbookZoom}%</span>
+                    {/* Zoom In */}
+                    <button
+                      type="button"
+                      onClick={() => setTextbookZoom((z) => Math.min(150, z + 10))}
+                      className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-600 dark:text-slate-300 cursor-pointer"
+                      title="Zoom In"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">zoom_in</span>
+                    </button>
+                    {/* Reset Zoom */}
+                    <button
+                      type="button"
+                      onClick={() => setTextbookZoom(100)}
+                      className="h-7 px-1.5 flex items-center justify-center rounded text-[10px] hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-500 cursor-pointer"
+                      title="Reset Zoom"
+                    >
+                      100%
+                    </button>
 
-            {/* Textbook Content: Embedded PDF iframe or Rich Markdown Textbook */}
-            <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6" style={{ fontSize: `${textbookZoom}%` }}>
-              {textbookPdfUrl ? (
-                <iframe
-                  src={textbookPdfUrl}
-                  title="Textbook PDF Viewer"
-                  className="w-full h-full border-0 rounded-lg shadow-2xs"
-                />
-              ) : textbookMarkdown ? (
-                <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
-                  <AcademyLessonMarkdownClient markdown={textbookMarkdown} />
-                </article>
-              ) : (
-                <div className="p-8 text-center space-y-3">
-                  <span className="material-symbols-outlined text-4xl text-slate-300 dark:text-neutral-600">menu_book</span>
-                  <h4 className="text-sm font-bold text-slate-700 dark:text-slate-300">Textbook Transcription</h4>
-                  <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                    Displaying official textbook text and exercises corresponding to this unit.
-                  </p>
-                  <article className="prose prose-slate lesson-article text-left mt-6 w-full max-w-none! break-words">
-                    <AcademyLessonMarkdownClient markdown={subtopicTheoryMarkdown} />
+                    {/* Close Textbook Companion ONLY (keeps Real Book Scan open if open) */}
+                    <button
+                      type="button"
+                      onClick={() => setSplitTextbookOpen(false)}
+                      className="h-7 w-7 flex items-center justify-center rounded hover:bg-slate-100 dark:hover:bg-neutral-800 text-slate-500 hover:text-slate-800 cursor-pointer ml-1"
+                      title="Close Textbook Companion (keeps Real Book Scan open)"
+                    >
+                      <span className="material-symbols-outlined text-[16px]">close</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Concise Board Textbook Markdown */}
+                <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6" style={{ fontSize: `${textbookZoom}%` }}>
+                  <article className="quarto-cosmo-article w-full max-w-none break-words">
+                    <AcademyLessonMarkdownClient markdown={textbookMarkdown || bookModeMarkdown} />
                   </article>
                 </div>
-              )}
-            </div>
+              </div>
+            ) : null}
+
+            {/* 3rd Split / Standalone Real Book Scan Pane */}
+            {realBookOpen && realBookLayout === "side" ? (
+              <div
+                className={`flex flex-col min-w-0 min-h-0 overflow-hidden ${
+                  !splitTextbookOpen ? "flex-1" : "w-1/2"
+                }`}
+              >
+                <RealBookScanPanel
+                  pdfUrl={textbookPdfUrl}
+                  scanImages={textbookScanImages}
+                  folderHint={textbookScanFolderHint}
+                  layout={realBookLayout}
+                  onChangeLayout={setRealBookLayout}
+                  onClose={() => setRealBookOpen(false)}
+                  isDark={theme === "midnight"}
+                />
+              </div>
+            ) : null}
           </aside>
+        ) : null}
+
+        {/* Floating, Draggable & Resizable Pop-Up Window for Real Book Scan (non-blocking!) */}
+        {realBookOpen && realBookLayout === "popup" ? (
+          <div
+            style={{
+              left: `${popupRect.x}px`,
+              top: `${popupRect.y}px`,
+              width: `${popupRect.width}px`,
+              height: `${popupRect.height}px`,
+            }}
+            className="fixed z-50 rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(15,23,42,0.28)] border border-slate-300 dark:border-neutral-700 bg-white dark:bg-[#0b0f19] flex flex-col"
+          >
+            <RealBookScanPanel
+              pdfUrl={textbookPdfUrl}
+              scanImages={textbookScanImages}
+              folderHint={textbookScanFolderHint}
+              layout={realBookLayout}
+              onChangeLayout={setRealBookLayout}
+              onClose={() => setRealBookOpen(false)}
+              isDark={theme === "midnight"}
+              onHeaderPointerDown={startPopupDrag}
+              isInteracting={isPopupInteracting}
+            />
+            {/* Bottom-right Resize Grip */}
+            <div
+              onPointerDown={startPopupResize}
+              className="absolute bottom-0 right-0 z-40 h-5 w-5 cursor-nwse-resize flex items-end justify-end p-1 text-slate-400 hover:text-[#00A890] select-none"
+              title="Drag to resize window"
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M9 1L1 9M9 5L5 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
         ) : null}
 
         {/* Right Drawer Backdrop (Mobile only) */}
@@ -2479,7 +2564,7 @@ export default function AcademyLessonPageLayout({
           }`}
           aria-label="Outline navigation drawer"
         >
-          <div className="w-72 sm:w-80 h-full flex flex-col p-5 shrink-0">
+          <div className="w-72 sm:w-80 h-full flex flex-col p-5 pb-16 shrink-0">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 shrink-0">
               <div className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-base text-[#00D2B4]">
@@ -2488,13 +2573,13 @@ export default function AcademyLessonPageLayout({
                 <div>
                   <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-700 leading-none">
                     {activeTab === "theory"
-                      ? "Theory Outline"
+                      ? "Book Mode Outline"
                       : activeTab === "explanation"
                         ? "Explanation Outline"
                         : activeTab === "textbook"
                           ? "Book Pages Outline"
                           : activeTab === "exercise"
-                            ? "Questions Outline"
+                            ? "Practice Outline"
                             : activeTab === "examples"
                               ? "Examples Outline"
                               : activeTab === "lecture"

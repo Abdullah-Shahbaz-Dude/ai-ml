@@ -5,100 +5,172 @@ order: 2
 exercise: "exercise-1-1"
 ---
 
+# MODULE 1: Zero-Knowledge Intuition & Professor Leonard Guide
+
+## How Can You Rebuild an Entire Equation Just by Looking at a Picture?
+
+Imagine you're a detective who walks into a room and sees a **parabola drawn on paper**, but someone erased its equation! Can you figure out the exact formula $f(x) = ax^2 + bx + c$?
+
+**Yes—and you only need 3 clues!** (Think of it like GPS triangulation: 1 tower gives a circle, 2 towers narrow it down, 3 towers pinpoint your exact spot.)
+
+### The "Pin-the-Feet + Stretch-the-Arch" Analogy
+Suppose two tent poles are pinned to the ground at $x = h$ and $x = k$:
+1. **The two $x$-intercepts $(h, 0)$ and $(k, 0)$ pin the feet to the ground.**  
+   Because $y$ must equal $0$ at $x = h$ and $x = k$, the equation **must** contain $(x - h)(x - k)$.
+2. **Why isn't that enough by itself?**  
+   Because you can pull the middle of that tent arch **up high** ($a = -4$), **gently up** ($a = -1$), or **push it down underground** ($a = +2$) while keeping the two feet pinned in the exact same spots!
+3. **One extra point $(x_0, y_0)$ locks in the exact curve!**  
+   Plug that third point into $y = a(x - h)(x - k)$ and solve for the single unknown number $a$.
+
+> **What if the graph only TOUCHES the $x$-axis at one spot $(h, 0)$?**  
+> Think of a bouncing ball just kissing the floor at $x = h$. Both roots merged into one! So the factored form is simply $y = a(x - h)^2$, and you only need **one** other point $(x_0, y_0)$ to find $a$!
+
+::: {.callout-warning}
+### Common Student Traps ("Watch Out!")
+1. **Always check the signs inside parentheses:** If a root is at $x = -2$, then $(x - h) = (x - (-2)) = \mathbf{(x + 2)}$, NOT $(x - 2)$.
+2. **Don't pick one of the $x$-intercepts as your third point!** Plugging $(h, 0)$ back in gives $0 = a \cdot 0$, which tells you nothing about $a$. Always pick a point **away** from the $x$-intercepts (like the $y$-intercept or vertex).
+3. **Expand at the end if asked for standard form:** Multiply out $a(x - h)(x - k)$ carefully, keeping $a$ in front until you've expanded $(x - h)(x - k)$.
+:::
+
+### Deep-Dive Walkthrough of Textbook Examples 3 & 4
+- **Textbook Example 3 (Figure 1.5):** Look at the Textbook Companion graph—it crosses the $x$-axis at $-1$ and $+1$, so $(x+1)(x-1)$ locks the roots. Why is $a = -4$ negative? Because the parabola opens **downward** to its peak at $(0, 4)$!
+- **Textbook Example 4:** Here the roots are $1$ and $2$, and the third clue is $(3, 4)$. Because $3$ is to the right of both roots and $y = +4 > 0$, the parabola curves upward on the right, guaranteeing $a > 0$ ($a = 2$).
+
+---
+
+### Complete Solutions to Exercise 1.1 (Equation Prediction: Q2–Q5)
+
+::: {.callout-tip collapse="true"}
+### Solution Q2 (i): $x$-intercepts $(-2, 0), (1, 0)$ through $\left(\frac{3}{2}, -\frac{7}{4}\right)$
+
+:::sim{type="function-graph" expr="-x^2-x+2" labels="y = -x^2 - x + 2" xmin="-3.5" xmax="3.5" ymin="-3.5" ymax="3.5" xsym="-0.5" color="#2563eb" title="Q2 (i): y = -x² - x + 2" points="(-2,0):(-2, 0)|#dc2626; (1,0):(1, 0)|#dc2626; (1.5,-1.75):(3/2, -7/4)|#ea580c; (0,2):(0, 2)|#9333ea; (-0.5,2.25):Vertex (-0.5, 2.25)|#2563eb"}
+:::
+
+1. **Read $x$-intercepts:** $h = -2$ and $k = 1 \implies y = a(x + 2)(x - 1)$.
+2. **Substitute $\left(\frac{3}{2}, -\frac{7}{4}\right)$:**
+   $$ -\frac{7}{4} = a\left(\frac{3}{2} + 2\right)\left(\frac{3}{2} - 1\right) = a\left(\frac{7}{2}\right)\left(\frac{1}{2}\right) = \frac{7}{4}a \implies a = -1 $$
+3. **Expand:** $y = -1(x + 2)(x - 1) = \mathbf{-x^2 - x + 2}$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Solution Q2 (ii): Touches $x$-axis at $(2, 0)$ through $(1, 1)$
+
+:::sim{type="function-graph" expr="(x-2)^2" labels="y = x^2 - 4x + 4" xmin="-0.5" xmax="4.5" ymin="-1" ymax="6" xsym="2" color="#2563eb" title="Q2 (ii): y = x² - 4x + 4" points="(2,0):Vertex (2, 0)|#dc2626; (1,1):Point (1, 1)|#ea580c; (0,4):y-int (0, 4)|#9333ea"}
+:::
+
+1. **Repeated Factor (Case II):** Touches at $(2, 0) \implies y = a(x - 2)^2$.
+2. **Substitute $(1, 1)$:** $1 = a(1 - 2)^2 = a \implies a = 1$.
+3. **Expand:** $y = (x - 2)^2 = \mathbf{x^2 - 4x + 4}$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Q3: $x$-intercepts $x = -1, -2$ passing through $(-3, 2)$
+
+:::sim{type="function-graph" expr="x^2+3*x+2" labels="y = x^2 + 3x + 2" xmin="-4" xmax="1" ymin="-1" ymax="4.5" xsym="-1.5" color="#2563eb" title="Q3: y = x² + 3x + 2" points="(-1,0):Root (-1, 0)|#dc2626; (-2,0):Root (-2, 0)|#dc2626; (-3,2):Point (-3, 2)|#ea580c; (-1.5,-0.25):Vertex (-1.5, -0.25)|#2563eb"}
+:::
+
+1. **Factor form:** $y = a(x + 1)(x + 2)$.
+2. **Substitute $(-3, 2)$:** $2 = a(-3 + 1)(-3 + 2) = 2a \implies a = 1$.
+3. **Result:** $y = \mathbf{x^2 + 3x + 2}$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Q4: Touches $x$-axis at $x = -1$ and cuts $y$-axis at $y = -2$
+
+:::sim{type="function-graph" expr="-2*(x+1)^2" labels="y = -2(x + 1)^2" xmin="-3" xmax="1" ymin="-5" ymax="1.5" xsym="-1" color="#dc2626" title="Q4: y = -2(x + 1)²" points="(-1,0):Vertex (-1, 0)|#dc2626; (0,-2):y-int (0, -2)|#9333ea"}
+:::
+
+1. **Case II Tangency:** Touches at $x = -1 \implies y = a(x + 1)^2$.
+2. **Substitute $(0, -2)$:** $-2 = a(0 + 1)^2 \implies a = -2$.
+3. **Result:** $y = -2(x + 1)^2 = \mathbf{-2x^2 - 4x - 2}$.
+:::
+
+::: {.callout-tip collapse="true"}
+### Q5: Cuts $x$-axis at $x = -1, 1$ with vertex at $(0, -2)$
+
+:::sim{type="function-graph" expr="2*(x+1)*(x-1)" labels="y = 2(x + 1)(x - 1)" xmin="-2.5" xmax="2.5" ymin="-3" ymax="5" xsym="0" color="#2563eb" title="Q5: y = 2(x + 1)(x - 1)" points="(-1,0):Root (-1, 0)|#dc2626; (1,0):Root (1, 0)|#dc2626; (0,-2):Vertex (0, -2)|#2563eb"}
+:::
+
+1. **Factor form:** $y = a(x + 1)(x - 1)$.
+2. **Substitute $(0, -2)$:** $-2 = a(1)(-1) = -a \implies a = 2$.
+3. **Result:** $y = 2(x^2 - 1) = \mathbf{2x^2 - 2}$.
+:::
+
+---
+
+# MODULE 2: Textbook Curriculum (Section 1.2)
+
 ## 1.2 Predicting a Quadratic Function from its Graph
 
-A quadratic function $f(x) = ax^2 + bx + c$ can be determined from its graph by using the **factor form** if the $x$-intercepts and one additional point on the curve are known.
-
+A quadratic function $f(x) = ax^2 + bx + c$ can be determined from its graph by using the **factor form** if the $x$-intercepts and one additional point on the curve are known.  
 If the graph crosses the $x$-axis at $x = h$ and $x = k$, then the function can be written as:
 
 $$
 f(x) = a(x - h)(x - k)
 $$
 
-Here, $a$ is a constant that determines the shape and direction of the parabola:
-- If $a > 0$, the parabola opens upward.
-- If $a < 0$, the parabola opens downward.
-
-To find the value of $a$, substitute the coordinates of a third known point $(x_0, y_0)$ on the curve into the equation.
+Here, $a$ is a constant that determines the shape and direction of the parabola. To find $a$, substitute the coordinates of a third known point $(x_0, y_0)$ on the curve into the equation.
 
 ---
 
-### Worked Examples
+### Example 3
+Find the function whose graph is shown in Figure 1.5.
 
-::: {.callout-note collapse="true"}
-## Example 3: Find the quadratic function with $x$-intercepts $h = -1$, $k = 1$ passing through $(0, 4)$
-
-:::sim{type="function-graph" expr="-4*x^2+4" labels="y = -4x^2 + 4" xmin="-2.5" xmax="2.5" ymin="-5" ymax="6" xsym="0" color="#2563eb" title="Example 3: y = -4x² + 4" points="(-1,0):Root (-1, 0)|#dc2626; (1,0):Root (1, 0)|#dc2626; (0,4):Vertex (0, 4)|#2563eb"}
+:::sim{type="function-graph" expr="-4*x^2+4" labels="y = -4x^2 + 4" xmin="-2.5" xmax="2.5" ymin="-2" ymax="5.5" xsym="0" color="#0284c7" title="Figure 1.5" points="(-1,0):(-1, 0)|#dc2626; (1,0):(1, 0)|#dc2626; (0,4):(0, 4)|#2563eb"}
 :::
 
-**Solution:**
+**Solution:** From figure it is clear that $x$-intercepts of the graph are $h = -1$ and $k = 1$.  
+Therefore, the function can be written as:
 
-From the given information, the $x$-intercepts of the graph are $h = -1$ and $k = 1$.  
-Therefore, the function can be written in factored form as:
-
-$$
-y = a(x - (-1))(x - 1) = a(x + 1)(x - 1) \quad \dots(1)
-$$
+$$ y = a(x - (-1))(x - 1) = a(x + 1)(x - 1) \quad \dots (1) $$
 
 To find the value of $a$, substitute the point $(0, 4)$ into equation (1):
 
-$$
-4 = a(0 + 1)(0 - 1)
-$$
-$$
-4 = -a \implies a = -4
-$$
+$$ 4 = a(0 + 1)(0 - 1) $$
+$$ 4 = -a \quad \Rightarrow \quad a = -4 $$
 
-Substituting the value of $a = -4$ into equation (1):
+Substituting the value of $a$ into the equation (1):
 
-$$
-y = -4(x + 1)(x - 1) = -4(x^2 - 1) = -4x^2 + 4
-$$
-
-Thus, the quadratic function is:
-
-$$
-f(x) = -4x^2 + 4
-$$
-:::
-
-::: {.callout-note collapse="true"}
-## Example 4: Find the equation with $x$-intercepts $x = 1$, $x = 2$ passing through $(3, 4)$
-
-:::sim{type="function-graph" expr="2*(x-1)*(x-2)" labels="y = 2x^2 - 6x + 4" xmin="-0.5" xmax="4.5" ymin="-2" ymax="6" xsym="1.5" color="#2563eb" title="Example 4: y = 2x² - 6x + 4" points="(1,0):Root (1, 0)|#dc2626; (2,0):Root (2, 0)|#dc2626; (3,4):Point (3, 4)|#ea580c; (1.5,-0.5):Vertex (1.5, -0.5)|#2563eb; (0,4):y-int (0, 4)|#9333ea"}
-:::
-
-**Solution:**
-
-Since the $x$-intercepts are $x = 1$ and $x = 2$, the function can be written in factored form as:
-
-$$
-y = a(x - 1)(x - 2) \quad \dots(1)
-$$
-
-To find $a$, substitute the coordinates of the known point $(3, 4)$ into equation (1):
-
-$$
-4 = a(3 - 1)(3 - 2) = a(2)(1) = 2a \implies a = \frac{4}{2} = 2
-$$
-
-Substituting $a = 2$ into equation (1):
-
-$$
-y = 2(x - 1)(x - 2) = 2(x^2 - 3x + 2) = 2x^2 - 6x + 4
-$$
-
-Thus, the equation of the graph is:
-
-$$
-y = 2x^2 - 6x + 4
-$$
-:::
+$$ y = -4(x + 1)(x - 1) = -4(x^2 - 1) $$
+$$ y = -4x^2 + 4 $$
 
 ---
 
-## EXERCISE 1.1 Summary
+### Example 4
+Find an equation of the graph whose $x$-intercepts are $x = 1$ and $x = 2$ and passes through the point $(3, 4)$.
 
-The concepts of Sections 1.1 and 1.2 are assessed in **Exercise 1.1**:
-1. **Sketching from Factors:** Graphing functions such as $y = 3(x+1)(x-1)$, $f(x) = -2(x-1)(x-2)$, $y = (2x-1)(2x+1)$, $y = 2x^2 + x - 3$, and $y = 3(x-1)^2$.
-2. **Predicting Equations from Graphs:** Reconstructing equations given coordinate features, vertex locations, and points of contact.
+:::sim{type="function-graph" expr="2*(x-1)*(x-2)" labels="y = 2x^2 - 6x + 4" xmin="-0.5" xmax="4.5" ymin="-2" ymax="6" xsym="1.5" color="#0284c7" title="Example 4: y = 2x² - 6x + 4" points="(1,0):(1, 0)|#dc2626; (2,0):(2, 0)|#dc2626; (3,4):(3, 4)|#ea580c; (1.5,-0.5):Vertex (1.5, -0.5)|#2563eb; (0,4):(0, 4)|#9333ea"}
+:::
+
+**Solution:** Since the $x$-intercepts are $x = 1$ and $x = 2$, the function can be written in factorized form as:
+
+$$ y = a(x - 1)(x - 2) \quad \dots (1) $$
+
+To find $a$, use the point $(3, 4)$:
+
+$$ 4 = a(3 - 1)(3 - 2) = 2a \quad \Rightarrow \quad a = \frac{4}{2} = 2 $$
+
+Substituting the value of $a$ into the equation (1):
+
+$$ y = 2(x - 1)(x - 2) $$
+$$ y = 2(x^2 - 3x + 2) = 2x^2 - 6x + 4 $$
+
+---
+
+## EXERCISE 1.1 (Questions 2–5)
+
+**2. Find the functions whose graphs are shown in the following figures:**
+
+**Figure 2(i):** Parabola cutting the $x$-axis at $(-2, 0)$ and $(1, 0)$, passing through $\left(\frac{3}{2}, -\frac{7}{4}\right)$ and $(0, 2)$.
+
+:::sim{type="function-graph" expr="-x^2-x+2" xmin="-3.5" xmax="3.5" ymin="-3.5" ymax="3.5" color="#0284c7" title="Figure 2(i): Identify the Equation" points="(-2,0):(-2, 0)|#dc2626; (1,0):(1, 0)|#dc2626; (1.5,-1.75):(3/2, -7/4)|#ea580c; (0,2):(0, 2)|#9333ea"}
+:::
+
+**Figure 2(ii):** Parabola touching the $x$-axis at $(2, 0)$ and passing through $(1, 1)$ and $(0, 4)$.
+
+:::sim{type="function-graph" expr="(x-2)^2" xmin="-0.5" xmax="4.5" ymin="-1" ymax="6" color="#0284c7" title="Figure 2(ii): Identify the Equation" points="(2,0):(2, 0)|#dc2626; (1,1):(1, 1)|#ea580c; (0,4):(0, 4)|#9333ea"}
+:::
+
+**3.** Find an equation of the graph whose $x$-intercepts are $x = -1$ and $x = -2$ and which passes through the point $(-3, 2)$.  
+**4.** Find an equation of the graph which touches $x$-axis at $x = -1$ and cuts $y$-axis at $y = -2$.  
+**5.** Find an equation of the function whose graph cuts $x$-axis at $x = -1$ and $x = 1$, and whose vertex is at $(0, -2)$.

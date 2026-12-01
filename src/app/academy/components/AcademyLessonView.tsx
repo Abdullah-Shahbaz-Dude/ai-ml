@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
+import path from "node:path";
 
 import {
   getAcademySubjectTopics,
@@ -71,6 +72,61 @@ function withPlannedSubtopics(
     if (!written) markdown += `\n\n### ${number} ${name}\n\n_Content coming soon._`;
   });
   return markdown;
+}
+
+const BOOK_PDF_CHAPTER_PAGES: Record<string, Record<string, number>> = {
+  "12/math": {
+    "01-graphical-representation-of-functions": 3,
+    "02-further-differentiation": 36,
+    "03-integration": 73,
+    "04-differential-equations": 126,
+    "05-analytical-geometry": 142,
+    "06-conic-section": 165,
+    "07-kinematics": 219,
+    "08-numerical-method": 234,
+    "09-inverse-trigonometric-functions-and-their-graphs": 256,
+    "10-solution-of-trigonometric-equations": 276,
+    "11-vector-valued-functions-and-their-differentiations": 288,
+  },
+};
+
+const BOOK_PDF_LESSON_PAGES: Record<string, Record<string, number>> = {
+  "12/math/01-graphical-representation-of-functions": {
+    chapter: 3,
+    "1-1-graph-of-quadratic-function-using-factors": 3,
+    "1-2-predicting-a-quadratic-function-from-its-graph": 5,
+    "exercise-1-1": 6,
+    "1-3-algebraic-and-transcendental-functions": 6,
+    "1-4-exponential-functions": 7,
+    "1-5-hyperbolic-and-inverse-hyperbolic-functions": 11,
+    "exercise-1-2": 16,
+    "1-6-logarithmic-functions": 17,
+    "1-7-modulus-function-and-its-graph": 20,
+    "1-8-inverse-functions-and-transformations": 20,
+    "exercise-1-3": 25,
+    "1-9-exponential-and-logarithmic-equations": 26,
+    "exercise-1-4": 30,
+    "1-10-applications-of-functions": 31,
+    "exercise-1-5": 35,
+  },
+};
+
+function resolveBookPdfPage(
+  gradeKey: string,
+  subject: string,
+  moduleSlug: string,
+  lessonSlug: string,
+  frontmatter: Record<string, unknown>,
+): number | null {
+  const fmPageRaw = frontmatter.bookPage;
+  if (typeof fmPageRaw === "number" && Number.isFinite(fmPageRaw) && fmPageRaw > 0) {
+    return Math.floor(fmPageRaw);
+  }
+  return (
+    BOOK_PDF_LESSON_PAGES[`${gradeKey}/${subject}/${moduleSlug}`]?.[lessonSlug] ??
+    BOOK_PDF_CHAPTER_PAGES[`${gradeKey}/${subject}`]?.[moduleSlug] ??
+    null
+  );
 }
 
 /** Server-rendered academy reader shared by /academy and other academy-format tracks. */
@@ -199,12 +255,85 @@ export default async function AcademyLessonView({
     lessonTitle,
   );
 
-  // Textbook
+  // Textbook markdown
   const textbookMarkdown = await getModuleTextbookMarkdown(
     grade,
     subject,
     onDiskModule,
   );
+
+  // Auto-discover real textbook PDF or scanned images in public/academy/.../book/ or public/books/{subject}/{grade}.pdf
+  let textbookPdfUrl: string | null = null;
+  let textbookScanImages: string[] = [];
+  const gradeKey = grade.replace(/\D+/g, "") || grade;
+  const candidatePublicFolders = Array.from(new Set([onDiskModule, videoModuleSlug]));
+  for (const folder of candidatePublicFolders) {
+    const publicRelBase = `/academy/${grade}/${subject}/${folder}`;
+    const publicAbsDir = path.join(process.cwd(), "public", "academy", grade, subject, folder);
+    const bookSubDir = path.join(publicAbsDir, "book");
+    try {
+      const bookEntries = await fs.readdir(bookSubDir, { withFileTypes: true });
+      const files = bookEntries
+        .filter((e) => e.isFile())
+        .map((e) => e.name)
+        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+      const pdfFile = files.find((f) => /\.pdf$/i.test(f));
+      if (pdfFile && !textbookPdfUrl) {
+        textbookPdfUrl = `${publicRelBase}/book/${pdfFile}`;
+      }
+      const imgs = files.filter((f) => /\.(png|jpe?g|webp)$/i.test(f));
+      if (imgs.length > 0 && textbookScanImages.length === 0) {
+        textbookScanImages = imgs.map((f) => `${publicRelBase}/book/${f}`);
+      }
+    } catch {
+      // book/ subfolder optional
+    }
+    if (!textbookPdfUrl) {
+      for (const pdfCandidate of ["textbook.pdf", "book.pdf"]) {
+        try {
+          await fs.access(path.join(publicAbsDir, pdfCandidate));
+          textbookPdfUrl = `${publicRelBase}/${pdfCandidate}`;
+          break;
+        } catch {
+          // optional
+        }
+      }
+    }
+    if (textbookPdfUrl || textbookScanImages.length > 0) break;
+  }
+
+  // Whole-book PDF under public/books/{subject}/{gradeNumber}.pdf (e.g. public/books/math/12.pdf)
+  if (!textbookPdfUrl) {
+    for (const candidateRel of [
+      `/books/${subject}/${gradeKey}.pdf`,
+      `/books/${subject}/${grade}.pdf`,
+    ]) {
+      const candidateAbs = path.join(process.cwd(), "public", candidateRel.replace(/^\//, ""));
+      try {
+        await fs.access(candidateAbs);
+        textbookPdfUrl = candidateRel;
+        break;
+      } catch {
+        // optional whole-book PDF
+      }
+    }
+  }
+
+  // Open exact chapter/section page when viewing a book PDF
+  if (textbookPdfUrl && !textbookPdfUrl.includes("#page=")) {
+    const bookPage = resolveBookPdfPage(
+      gradeKey,
+      subject,
+      onDiskModule,
+      onDiskLesson,
+      meta.frontmatter as Record<string, unknown>,
+    );
+    if (bookPage && bookPage > 0) {
+      textbookPdfUrl = `${textbookPdfUrl}#page=${bookPage}`;
+    }
+  }
+
+  const textbookScanFolderHint = `public/books/${subject}/${gradeKey}.pdf`;
 
   // Check for custom explanation MDX file
   let explanationMarkdown: string | null = null;
@@ -398,6 +527,9 @@ export default async function AcademyLessonView({
         examples={examples}
         video={video}
         textbookMarkdown={textbookMarkdown}
+        textbookPdfUrl={textbookPdfUrl}
+        textbookScanImages={textbookScanImages}
+        textbookScanFolderHint={textbookScanFolderHint}
         subtopics={subtopics}
         baseHref={baseHref}
         gradeLabel={gradeLabel}
