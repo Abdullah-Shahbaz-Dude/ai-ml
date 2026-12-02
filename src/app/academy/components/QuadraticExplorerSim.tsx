@@ -214,16 +214,17 @@ function CleanPlotSVG({
     if (!rect.width || !rect.height) return;
 
     if (dragRef.current) {
-      const dxPx = e.clientX - dragRef.current.clientX;
-      const dyPx = e.clientY - dragRef.current.clientY;
+      const { clientX, clientY, panX: startPanX, panY: startPanY } = dragRef.current;
+      const dxPx = e.clientX - clientX;
+      const dyPx = e.clientY - clientY;
       const dxSvg = (dxPx / rect.width) * width;
       const dySvg = (dyPx / rect.height) * height;
       const dxMath = (dxSvg / plotW) * xSpan;
       const dyMath = (dySvg / plotH) * ySpan;
       setView((prev) => ({
         ...prev,
-        panX: dragRef.current!.panX - dxMath,
-        panY: dragRef.current!.panY + dyMath,
+        panX: startPanX - dxMath,
+        panY: startPanY + dyMath,
       }));
       return;
     }

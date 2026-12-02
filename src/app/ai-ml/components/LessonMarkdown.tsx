@@ -111,9 +111,16 @@ type ParsedBlock =
   | {
       type: "details";
       title: string;
-      kind?: "solution" | "proof" | "tip" | "note" | "warning" | "important" | "caution" | "default";
+      kind?: "solution" | "proof" | "tip" | "note" | "warning" | "important" | "caution" | "intuition" | "default";
       collapsible?: boolean;
       defaultOpen?: boolean;
+      content: string;
+    }
+  | {
+      type: "media";
+      src: string;
+      alt?: string;
+      side?: "left" | "right";
       content: string;
     }
   | {
@@ -149,9 +156,9 @@ function parseSimAttrs(attrs: string): SimAttrs {
     part,
     mode,
     preset,
-    expression: parseAttrString(attrs, "expression"),
-    expr: parseAttrString(attrs, "expr"),
-    labels: parseAttrString(attrs, "labels"),
+    expression: parseAttrString(attrs, "expression")?.replace(/\\\*/g, "*"),
+    expr: parseAttrString(attrs, "expr")?.replace(/\\\*/g, "*"),
+    labels: parseAttrString(attrs, "labels")?.replace(/\\\*/g, "*"),
     points: parseAttrString(attrs, "points"),
     xmin: parseAttrNumber(attrs, "xmin"),
     xmax: parseAttrNumber(attrs, "xmax"),
@@ -198,18 +205,56 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
       continue;
     }
 
+    const mediaStart = line.match(/^\s*:::media\{([^}]*)\}\s*$/i);
+    if (mediaStart) {
+      flushBuffer();
+      const rawAttrs = mediaStart[1] ?? "";
+      const src = parseAttrString(rawAttrs, "src") ?? "";
+      const alt = parseAttrString(rawAttrs, "alt");
+      const sideRaw = parseAttrString(rawAttrs, "side")?.toLowerCase();
+      const side: "left" | "right" = sideRaw === "left" ? "left" : "right";
+      i += 1;
+      const bodyLines: string[] = [];
+      let depth = 1;
+      while (i < lines.length) {
+        const curLine = lines[i].replace(/\r$/, "");
+        if (
+          curLine.match(/^\s*:::\s*\{\s*[^{}]*\.callout-/) ||
+          curLine.match(/^\s*:::(?:callout-)?(?:note|tip|warning|caution|important|solution|proof|details|collapse|accordion|sim|tabs|tab|media)\b/)
+        ) {
+          depth += 1;
+        } else if (curLine.match(/^\s*:::\s*$/)) {
+          depth -= 1;
+          if (depth === 0) {
+            i += 1;
+            break;
+          }
+        }
+        bodyLines.push(curLine);
+        i += 1;
+      }
+      blocks.push({
+        type: "media",
+        src,
+        alt,
+        side,
+        content: bodyLines.join("\n").trim(),
+      });
+      continue;
+    }
+
     // Match Quarto callouts: ::: {.callout-note} or ::: {.callout-tip collapse="true"}
     const quartoCalloutStart = line.match(
       /^\s*:::\s*\{\s*([^{}]*\.callout-[^{}]*)\s*\}\s*$/i,
     );
-    // Match named tags: :::callout-note, :::note, :::tip, :::warning, :::important, :::caution, :::solution, :::proof, :::details, :::collapse, :::accordion
+    // Match named tags: :::callout-note, :::note, :::tip, :::warning, :::important, :::caution, :::solution, :::proof, :::intuition, :::details, :::collapse, :::accordion
     const directTagStart = line.match(
-      /^\s*:::(?:callout-)?(note|tip|warning|caution|important|solution|proof|details|collapse|accordion)\b(?:\{([^}]*)\})?\s*$/i,
+      /^\s*:::(?:callout-)?(note|tip|warning|caution|important|solution|proof|intuition|details|collapse|accordion)\b(?:\{([^}]*)\})?\s*$/i,
     );
 
     if (quartoCalloutStart || directTagStart) {
       flushBuffer();
-      let kind: "solution" | "proof" | "tip" | "note" | "warning" | "important" | "caution" | "default" = "default";
+      let kind: "solution" | "proof" | "tip" | "note" | "warning" | "important" | "caution" | "intuition" | "default" = "default";
       let collapsible = false;
       let defaultOpen = true;
       let title = "";
@@ -225,6 +270,7 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
         else if (qKind === "important") kind = "important";
         else if (qKind === "solution") kind = "solution";
         else if (qKind === "proof") kind = "proof";
+        else if (qKind === "intuition") kind = "intuition";
 
         const collapseMatch = rawAttrs.match(/\bcollapse\s*=\s*["']?([^"'\s]+)["']?/i);
         if (collapseMatch) {
@@ -245,6 +291,7 @@ function parseTabsBlocks(markdown: string): ParsedBlock[] {
         else if (tag === "warning") kind = "warning";
         else if (tag === "caution") kind = "caution";
         else if (tag === "important") kind = "important";
+        else if (tag === "intuition") kind = "intuition";
 
         const kindAttr = parseAttrString(rawAttrs, "type") || parseAttrString(rawAttrs, "kind");
         if (kindAttr) kind = kindAttr as any;
@@ -511,14 +558,19 @@ const LessonMarkdown = memo(function LessonMarkdown({
     },
     hr: () => <hr className="my-10" />,
     img: (props: any) => (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        {...props}
-        className={
-          "my-10 w-full rounded-2xl border border-slate-200 shadow-[0_16px_40px_rgba(15,23,42,0.08)]"
-        }
-        alt={props.alt ?? ""}
-      />
+      <span className="not-prose my-6 block mx-auto max-w-lg rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#111827] p-3 shadow-[0_6px_20px_rgba(15,23,42,0.06)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          {...props}
+          className="mx-auto max-h-[340px] w-auto max-w-full rounded-lg object-contain"
+          alt={props.alt ?? ""}
+        />
+        {props.alt ? (
+          <span className="mt-2 block text-center text-xs font-medium text-slate-500 dark:text-slate-400">
+            {props.alt}
+          </span>
+        ) : null}
+      </span>
     ),
     table: ({ children }: any) => (
       <div className="not-prose my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
@@ -1218,6 +1270,17 @@ const LessonMarkdown = memo(function LessonMarkdown({
               contentBorder: "border-transparent",
               contentBg: "bg-white dark:bg-transparent",
             },
+            intuition: {
+              border: "border-slate-200 dark:border-neutral-800",
+              borderLeft: "",
+              bg: "bg-slate-50/40 dark:bg-neutral-900/30",
+              headerBg: "bg-transparent hover:bg-slate-100/70 dark:hover:bg-neutral-800/50",
+              headerText: "text-slate-700 dark:text-slate-200",
+              iconColor: "text-slate-500 dark:text-slate-400",
+              icon: "chevron_right",
+              contentBorder: "border-t border-slate-200/70 dark:border-neutral-800",
+              contentBg: "bg-white/70 dark:bg-transparent",
+            },
             default: {
               border: "border-[#e1e1e2] dark:border-neutral-800",
               borderLeft: "border-l-[#6c757d] dark:border-l-slate-500",
@@ -1232,26 +1295,33 @@ const LessonMarkdown = memo(function LessonMarkdown({
           };
 
           const t = themes[kind] ?? themes.default;
+          const isIntuition = kind === "intuition";
 
           if (isCollapsible) {
             return (
               <details
                 key={`callout-details-${idx}`}
-                className={`my-5 rounded-[0.375rem] border border-l-[5px] overflow-hidden group ${t.border} ${t.borderLeft} ${t.bg}`}
+                className={`my-4 overflow-hidden group ${
+                  isIntuition
+                    ? `rounded-lg border ${t.border} ${t.bg}`
+                    : `rounded-[0.375rem] border border-l-[5px] ${t.border} ${t.borderLeft} ${t.bg}`
+                }`}
                 open={block.defaultOpen}
               >
-                <summary className={`flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none px-4 py-2.5 text-[15px] font-semibold opacity-95 ${t.headerBg} ${t.headerText} hover:opacity-100 transition-opacity`}>
-                  <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                    <span className={`material-symbols-outlined text-[19px] shrink-0 ${t.iconColor}`}>
+                <summary className={`flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden select-none px-3.5 py-2 text-[14.5px] font-medium ${t.headerBg} ${t.headerText} transition-colors`}>
+                  <div className="flex items-center gap-2 min-w-0 pr-2">
+                    <span className={`material-symbols-outlined text-[18px] shrink-0 ${t.iconColor} ${isIntuition ? "group-open:rotate-90 transition-transform duration-150" : ""}`}>
                       {t.icon}
                     </span>
                     <span className="font-semibold leading-snug">
                       {renderMathLabel(block.title)}
                     </span>
                   </div>
-                  <span className="material-symbols-outlined text-[#373a3c]/70 dark:text-neutral-400 text-[20px] group-open:rotate-180 transition-transform duration-200 shrink-0">
-                    expand_more
-                  </span>
+                  {!isIntuition ? (
+                    <span className="material-symbols-outlined text-[#373a3c]/70 dark:text-neutral-400 text-[20px] group-open:rotate-180 transition-transform duration-200 shrink-0">
+                      expand_more
+                    </span>
+                  ) : null}
                 </summary>
                 <div className={`px-5 py-4 text-[16px] leading-[1.8] text-[#334155] dark:text-slate-200 [&>:first-child]:mt-0 [&>:last-child]:mb-0 [&_.katex-display]:my-4 [&_.katex-display]:text-[1.12em] [&_ol]:space-y-3 [&_ul]:space-y-2 [&_li]:leading-[1.75] [&_p]:my-3 ${t.contentBg}`}>
                   <LessonMarkdown
@@ -1283,6 +1353,41 @@ const LessonMarkdown = memo(function LessonMarkdown({
                   headingId={headingId}
                   hideSimulations={hideSimulations}
                 />
+              </div>
+            </div>
+          );
+        }
+
+        if (block.type === "media") {
+          const isLeft = block.side === "left";
+          return (
+            <div
+              key={`media-${idx}`}
+              className="my-6 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6 items-center"
+            >
+              <div className={`min-w-0 ${isLeft ? "lg:order-2" : ""}`}>
+                <LessonMarkdown
+                  markdown={block.content}
+                  headingId={headingId}
+                  hideSimulations={hideSimulations}
+                />
+              </div>
+              <div
+                className={`not-prose rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#111827] p-3 shadow-[0_6px_20px_rgba(15,23,42,0.06)] ${
+                  isLeft ? "lg:order-1" : ""
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={block.src}
+                  alt={block.alt ?? ""}
+                  className="mx-auto max-h-[340px] w-auto max-w-full rounded-lg object-contain"
+                />
+                {block.alt ? (
+                  <p className="mt-2 text-center text-xs font-medium text-slate-500 dark:text-slate-400">
+                    {block.alt}
+                  </p>
+                ) : null}
               </div>
             </div>
           );
