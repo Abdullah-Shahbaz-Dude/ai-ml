@@ -81,3 +81,14 @@ export function getAcademyExtras(
   );
   return readExtrasFile(path);
 }
+
+export function getAcademyExtrasAll(
+  grade: string,
+  subject: string,
+): Record<CourseExtraKind, CourseExtrasFile> {
+  return {
+    labs: getAcademyExtras(grade, subject, "labs"),
+    quizzes: getAcademyExtras(grade, subject, "quizzes"),
+    resources: getAcademyExtras(grade, subject, "resources"),
+  };
+}

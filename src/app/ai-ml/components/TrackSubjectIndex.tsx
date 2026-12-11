@@ -1,9 +1,7 @@
 import AcademySubjectIndexClient from "@/app/academy/components/AcademySubjectIndexClient";
-import type { AcademyIndexView } from "@/lib/content/academyExercises";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
-import { getAcademyExtras } from "@/lib/content/courseExtras";
+import { getAcademyExtrasAll } from "@/lib/content/courseExtras";
 import { getLearnVideos } from "@/lib/content/learnVideos";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 import {
   type AcademyTrackId,
   type TrackSubject,
@@ -16,7 +14,6 @@ import { getTrackSubjectConcepts } from "@/lib/content/concepts";
 type Props = {
   trackId: AcademyTrackId;
   subject: TrackSubject;
-  view: AcademyIndexView;
 };
 
 /** Per-subject lesson videos, falling back to the track's YouTube channel. */
@@ -29,10 +26,8 @@ function subjectVideos(trackId: AcademyTrackId, slug: string) {
 }
 
 /** Chapter/topic index for one subject of an academy-format AI & ML track. */
-export default async function TrackSubjectIndex({ trackId, subject, view }: Props) {
+export default async function TrackSubjectIndex({ trackId, subject }: Props) {
   const track = getTrack(trackId);
-  // Legacy "exercise"/"examples" views map to the chapter directory, as in academy math.
-  const activeView = view === "exercise" || view === "examples" ? "theory" : view;
 
   const subjectTabs = track.subjects.map((s) => ({
     slug: s.slug,
@@ -53,14 +48,9 @@ export default async function TrackSubjectIndex({ trackId, subject, view }: Prop
       heroLine={track.heroLine}
       baseHref={trackSubjectHref(track, subject.slug)}
       subjectTabs={subjectTabs}
-      modules={getTrackModules(trackId, subject.slug)}
-      activeView={activeView}
-      videos={activeView === "lectures" ? subjectVideos(trackId, subject.slug) : null}
-      extras={
-        isCourseExtraKind(activeView)
-          ? getAcademyExtras(track.grade, subject.slug, activeView)
-          : null
-      }
+      allModules={getTrackModules(trackId, subject.slug)}
+      videos={subjectVideos(trackId, subject.slug)}
+      extrasAll={getAcademyExtrasAll(track.grade, subject.slug)}
       concepts={concepts}
     />
   );

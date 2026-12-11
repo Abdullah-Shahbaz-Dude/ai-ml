@@ -4,6 +4,13 @@ import TrackLessonPage, {
   trackLessonMetadata,
 } from "@/app/ai-ml/components/TrackLessonPage";
 
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata(props: {
   params: Promise<TrackLessonParams>;
 }): Promise<Metadata> {

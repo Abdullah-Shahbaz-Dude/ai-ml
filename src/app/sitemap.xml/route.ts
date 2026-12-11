@@ -16,17 +16,9 @@ function normalizeSiteUrl(input: string) {
   return `https://${trimmed}`;
 }
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-function getSiteUrl(request?: Request) {
-  if (request) {
-    const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
-    const proto = request.headers.get("x-forwarded-proto") || "https";
-    if (host && !host.includes("localhost") && !host.startsWith("127.0.0.1")) {
-      return `${proto}://${host}`.replace(/\/+$/, "");
-    }
-  }
-
+function getSiteUrl() {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   if (explicit && !explicit.includes("abdullahshahbaz.com")) {
     return normalizeSiteUrl(explicit);
@@ -105,8 +97,8 @@ interface SitemapEntry {
   priority: number;
 }
 
-export async function GET(request: Request) {
-  const siteUrl = getSiteUrl(request);
+export async function GET() {
+  const siteUrl = getSiteUrl();
   const entriesMap = new Map<string, SitemapEntry>();
 
   const add = (

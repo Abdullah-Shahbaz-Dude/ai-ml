@@ -1,34 +1,25 @@
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
 import { getAcademySubjectModules } from "@/lib/content/academy";
-import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
-import { getAcademyExtras } from "@/lib/content/courseExtras";
+import { getAcademyExtrasAll } from "@/lib/content/courseExtras";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
+
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = {
   params: Promise<{ grade: string }>;
-  searchParams: Promise<{ view?: string; exercise?: string }>;
 };
 
-export default async function AcademyChemistryPage({
-  params,
-  searchParams,
-}: Props) {
+export default async function AcademyChemistryPage({ params }: Props) {
   const { grade } = await params;
-  const activeView = resolveAcademyIndexView(await searchParams);
 
   const allModules = getAcademySubjectModules(grade, "chemistry");
-  const modules =
-    activeView === "theory" ||
-    activeView === "lectures" ||
-    activeView === "syllabus"
-      ? allModules
-      : [];
-
-  const extras = isCourseExtraKind(activeView)
-    ? getAcademyExtras(grade, "chemistry", activeView)
-    : null;
+  const extrasAll = getAcademyExtrasAll(grade, "chemistry");
 
   const { title, kicker, heroLine } = getAcademySubjectMeta(grade, "chemistry");
 
@@ -39,10 +30,10 @@ export default async function AcademyChemistryPage({
       subjectKicker={kicker}
       subjectTitle={title}
       heroLine={heroLine}
-      modules={modules}
-      activeView={activeView}
+      allModules={allModules}
+      moduleFilter="basic"
       videos={getAcademyVideos(grade, "chemistry")}
-      extras={extras}
+      extrasAll={extrasAll}
     />
   );
 }

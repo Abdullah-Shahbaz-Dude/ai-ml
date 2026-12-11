@@ -16,6 +16,13 @@ import {
   getAcademyLessonVideo,
 } from "@/lib/content/academyVideos";
 
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
+
 type QuestionsManifest = {
   questions?: Array<{
     number: number;

@@ -1,43 +1,28 @@
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
 import { getAcademySubjectModules } from "@/lib/content/academy";
-import {
-  filterModulesBySlug,
-  isMathTheoryLessonSlug,
-  resolveAcademyIndexView,
-} from "@/lib/content/academyExercises";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
-import { getAcademyExtras } from "@/lib/content/courseExtras";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
+import { getAcademyExtrasAll } from "@/lib/content/courseExtras";
 import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
 import { getSubjectConcepts } from "@/lib/content/concepts";
 
-type Props = {
-  params: Promise<{ grade: string }>;
-  searchParams: Promise<{ view?: string; exercise?: string }>;
-};
+export const revalidate = 86400;
+export const dynamicParams = true;
 
-function theoryModules(
-  allModules: ReturnType<typeof getAcademySubjectModules>,
-) {
-  const filtered = filterModulesBySlug(allModules, isMathTheoryLessonSlug);
-  if (filtered.length > 0) return filtered;
-  return allModules;
+export function generateStaticParams() {
+  return [];
 }
 
-export default async function AcademyMathPage({ params, searchParams }: Props) {
+type Props = {
+  params: Promise<{ grade: string }>;
+};
+
+export default async function AcademyMathPage({ params }: Props) {
   const { grade } = await params;
-  const rawView = resolveAcademyIndexView(await searchParams);
-  // In the unified subject experience, legacy "exercise" or "examples" view modes map to canonical chapter directory
-  const activeView =
-    rawView === "exercise" || rawView === "examples" ? "theory" : rawView;
 
   const allModules = getAcademySubjectModules(grade, "math");
-  const modules = theoryModules(allModules);
 
   const videos = getAcademyVideos(grade, "math");
-  const extras = isCourseExtraKind(activeView)
-    ? getAcademyExtras(grade, "math", activeView)
-    : null;
+  const extrasAll = getAcademyExtrasAll(grade, "math");
   const concepts = await getSubjectConcepts("math");
 
   const { title, kicker, heroLine } = getAcademySubjectMeta(grade, "math");
@@ -49,10 +34,10 @@ export default async function AcademyMathPage({ params, searchParams }: Props) {
       subjectKicker={kicker}
       subjectTitle={title}
       heroLine={heroLine}
-      modules={modules}
-      activeView={activeView}
+      allModules={allModules}
+      moduleFilter="math"
       videos={videos}
-      extras={extras}
+      extrasAll={extrasAll}
       concepts={concepts}
     />
   );

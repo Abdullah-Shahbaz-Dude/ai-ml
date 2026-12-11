@@ -1,18 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
+import { checkRateLimit, clientIp } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
+const ALLOWED_TYPES = new Set(["solve", "derivative", "simplify", "evaluate"]);
+
 export async function POST(req: NextRequest) {
   try {
+    if (!checkRateLimit(`math:${clientIp(req)}`, 30, 60_000)) {
+      return NextResponse.json(
+        { error: "Too many requests. Please wait a moment and try again." },
+        { status: 429 }
+      );
+    }
+
     const { equation, type = "solve", variable = "x" } = await req.json();
 
-    if (!equation || typeof equation !== "string") {
+    if (!equation || typeof equation !== "string" || equation.length > 500) {
       return NextResponse.json(
-        { error: "Equation string is required" },
+        { error: "Equation string is required (max 500 characters)" },
         { status: 400 }
       );
     }
+
+    const safeType = typeof type === "string" && ALLOWED_TYPES.has(type) ? type : "solve";
+    const safeVariable =
+      typeof variable === "string" && variable.length <= 20 ? variable : "x";
 
     const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY;
 
@@ -21,7 +35,7 @@ export async function POST(req: NextRequest) {
       .replace(/\s+/g, "")
       .match(/^([+-]?\d*)x\^?2([+-]\d*)x([+-]\d+)=0$/i);
 
-    if (quadMatch && type === "solve") {
+    if (quadMatch && safeType === "solve") {
       const a = quadMatch[1] === "" || quadMatch[1] === "+" ? 1 : quadMatch[1] === "-" ? -1 : parseFloat(quadMatch[1]);
       const b = quadMatch[2] === "+" ? 1 : quadMatch[2] === "-" ? -1 : parseFloat(quadMatch[2]);
       const c = parseFloat(quadMatch[3]);
@@ -52,7 +66,7 @@ export async function POST(req: NextRequest) {
     if (apiKey) {
       const ai = new GoogleGenAI({ apiKey });
       const prompt = `You are a precise symbolic mathematics engine.
-Task: ${type === "derivative" ? `Compute the symbolic derivative with respect to ${variable}` : `Solve the algebraic equation for ${variable}`}:
+Task: ${safeType === "derivative" ? `Compute the symbolic derivative with respect to ${safeVariable}` : `Solve the algebraic equation for ${safeVariable}`}:
 Equation/Expression: ${equation}
 
 Return ONLY valid JSON with no markdown wrapping or backticks matching this schema:
@@ -66,7 +80,7 @@ Return ONLY valid JSON with no markdown wrapping or backticks matching this sche
 }`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-3.8-flash",
+        model: "gemini-2.5-flash",
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         config: {
           temperature: 0.1,

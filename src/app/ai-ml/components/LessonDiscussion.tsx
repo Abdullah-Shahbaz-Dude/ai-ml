@@ -472,19 +472,7 @@ export default function LessonDiscussion({
       }).catch(() => {});
     } catch {}
 
-    // 2. Fire direct Web3Forms email notification from browser
-    try {
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: "f8164ab3-3d37-4779-a15c-a598216f159b",
-          subject: `💬 New Lesson Comment on "${lessonTitle}" from ${name}`,
-          from_name: name,
-          message: `A new comment was posted on Theory of Intelligence:\n\nLesson: ${lessonTitle}\nLesson ID: ${lessonKey}\nAuthor: ${name}\n\nComment:\n"${trimmed}"\n\nTimestamp: ${new Date().toISOString()}`,
-        }),
-      }).catch(() => {});
-    } catch {}
+    // Email notification is sent server-side by /api/comments
   };
 
   const handlePostReply = (commentId: string) => {
@@ -535,19 +523,7 @@ export default function LessonDiscussion({
       }).catch(() => {});
     } catch {}
 
-    // 2. Fire direct Web3Forms email notification from browser
-    try {
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: "f8164ab3-3d37-4779-a15c-a598216f159b",
-          subject: `💬 New Reply on "${lessonTitle}" from ${name}`,
-          from_name: name,
-          message: `A new reply was posted on Theory of Intelligence:\n\nLesson: ${lessonTitle}\nLesson ID: ${lessonKey}\nAuthor: ${name}\n\nReply:\n"${trimmed}"\n\nTimestamp: ${new Date().toISOString()}`,
-        }),
-      }).catch(() => {});
-    } catch {}
+    // Email notification is sent server-side by /api/comments
   };
 
   const toggleUpvoteComment = (commentId: string) => {

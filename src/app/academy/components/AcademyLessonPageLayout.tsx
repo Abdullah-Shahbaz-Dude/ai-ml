@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import katex from "katex";
 import { renderMathLabel } from "@/lib/renderMathLabel";
@@ -34,6 +33,11 @@ type TocItem = {
   text: string;
   children?: TocItem[];
 };
+
+function getSearchParam(name: string): string | null {
+  if (typeof window === "undefined") return null;
+  return new URLSearchParams(window.location.search).get(name);
+}
 
 function flattenToc(items: TocItem[]): TocItem[] {
   return items.flatMap((item) => [
@@ -279,27 +283,8 @@ export default function AcademyLessonPageLayout({
   baseHref = `/academy/${grade}/${subject}`,
   gradeLabel = grade,
 }: Props) {
-  const searchParams = useSearchParams();
   const { resolvedTheme } = useTheme();
-  const [activeTab, setActiveTab] = useState<AcademyReaderTab>(() => {
-    const tabParam = searchParams.get("tab");
-    if (
-      tabParam &&
-      [
-        "unified",
-        "theory",
-        "explanation",
-        "exercise",
-        "examples",
-        "lab",
-        "lecture",
-        "textbook",
-      ].includes(tabParam)
-    ) {
-      return tabParam as AcademyReaderTab;
-    }
-    return initialTab;
-  });
+  const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
   const [theme, setTheme] = useState<ReaderTheme>(() => {
     if (typeof window !== "undefined") {
       const savedTheme = localStorage.getItem("academy_reader_theme") as ReaderTheme;
@@ -322,7 +307,7 @@ export default function AcademyLessonPageLayout({
   // Sync tab with URL query parameter (?tab=lecture, etc.) or hash
   useEffect(() => {
     const tabParam =
-      searchParams.get("tab") ||
+      getSearchParam("tab") ||
       (typeof window !== "undefined" && window.location.hash
         ? window.location.hash.replace("#", "")
         : null);
@@ -342,7 +327,7 @@ export default function AcademyLessonPageLayout({
       setActiveTab(tabParam as AcademyReaderTab);
     }
 
-    const qParam = searchParams.get("q");
+    const qParam = getSearchParam("q");
     if (qParam && exerciseQuestions && exerciseQuestions.length > 0) {
       const qNum = parseInt(qParam, 10);
       const found = exerciseQuestions.find((q) => q.number === qNum);
@@ -353,7 +338,7 @@ export default function AcademyLessonPageLayout({
         setExpandedQuestionsMap((prev) => ({ ...prev, [found.number]: true }));
       }
     }
-  }, [searchParams, exerciseQuestions]);
+  }, [exerciseQuestions]);
 
   const [fontSize, setFontSize] = useState<ReaderFontSize>("normal");
   const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => cachedAcademyLeftNavOpen);
@@ -457,34 +442,12 @@ export default function AcademyLessonPageLayout({
 
   // Active Question and Part for the In-Tab Exercise Solver
   const [activeExerciseQuestionNum, setActiveExerciseQuestionNum] = useState<number>(
-    () => {
-      const qParam = searchParams.get("q");
-      if (qParam) {
-        const num = parseInt(qParam, 10);
-        if (!isNaN(num)) return num;
-      }
-      return exerciseQuestions?.[0]?.number ?? 1;
-    },
+    () => exerciseQuestions?.[0]?.number ?? 1,
   );
   const [activeExercisePartLabel, setActiveExercisePartLabel] = useState<string | null>(
-    () => {
-      const qParam = searchParams.get("q");
-      if (qParam && exerciseQuestions) {
-        const num = parseInt(qParam, 10);
-        const found = exerciseQuestions.find((q) => q.number === num);
-        if (found) return found.parts?.[0]?.label ?? null;
-      }
-      return exerciseQuestions?.[0]?.parts?.[0]?.label ?? null;
-    },
+    () => exerciseQuestions?.[0]?.parts?.[0]?.label ?? null,
   );
-  const [expandedQuestionsMap, setExpandedQuestionsMap] = useState<Record<number, boolean>>(() => {
-    const qParam = searchParams.get("q");
-    if (qParam) {
-      const num = parseInt(qParam, 10);
-      if (!isNaN(num)) return { [num]: true };
-    }
-    return { 1: true };
-  });
+  const [expandedQuestionsMap, setExpandedQuestionsMap] = useState<Record<number, boolean>>({ 1: true });
 
   const toggleQuestionExpanded = (qNum: number) => {
     setExpandedQuestionsMap((prev) => ({
@@ -549,15 +512,12 @@ export default function AcademyLessonPageLayout({
   const [activeTopicSlug, setActiveTopicSlug] = useState<string>(currentTopicSlug);
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [subtopicsDropdownOpen, setSubtopicsDropdownOpen] = useState(true);
-  const [exerciseScope, setExerciseScope] = useState<"subtopic" | "all">(() => {
-    if (searchParams.get("q")) return "all";
-    return "subtopic";
-  });
+  const [exerciseScope, setExerciseScope] = useState<"subtopic" | "all">("subtopic");
   const [exampleScope, setExampleScope] = useState<"subtopic" | "all">("subtopic");
 
   useEffect(() => {
     setActiveTopicSlug(currentTopicSlug);
-    const subParam = searchParams.get("subtopic");
+    const subParam = getSearchParam("subtopic");
     if (subParam !== null) {
       const idx = parseInt(subParam, 10);
       if (!isNaN(idx) && idx >= 0 && idx < subtopics.length) {
@@ -582,7 +542,7 @@ export default function AcademyLessonPageLayout({
       }, 120);
       return () => clearTimeout(t);
     }
-  }, [currentTopicSlug, subtopics.length, searchParams, chapterTopics]);
+  }, [currentTopicSlug, subtopics.length, chapterTopics]);
 
   const handleSelectSubtopic = (index: number) => {
     setActiveSubtopicIndex(index);
@@ -622,7 +582,7 @@ export default function AcademyLessonPageLayout({
   }, [currentSubtopic, exerciseQuestions, exerciseScope]);
 
   useEffect(() => {
-    const qParam = searchParams.get("q");
+    const qParam = getSearchParam("q");
     if (qParam) {
       setExerciseScope("all");
       return;
@@ -635,7 +595,7 @@ export default function AcademyLessonPageLayout({
       setActiveExercisePartLabel(firstQ.parts?.[0]?.label ?? null);
       setExpandedQuestionsMap({ [firstQ.number]: true });
     }
-  }, [activeSubtopicIndex, currentTopicSlug, searchParams]);
+  }, [activeSubtopicIndex, currentTopicSlug]);
 
   const activeSubtopicExamples = useMemo(() => {
     if (!examples || examples.length === 0) return [];

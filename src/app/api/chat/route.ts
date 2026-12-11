@@ -1,7 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
+import { checkRateLimit, clientIp } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
+
+const MAX_MESSAGES = 50;
+const MAX_MESSAGE_CHARS = 8000;
+const MAX_CONTEXT_CHARS = 4000;
+const MAX_ROLE_CHARS = 40;
+const MAX_MODEL_CHARS = 100;
 
 const ROLE_PROMPTS: Record<string, string> = {
   problem_solver: `You are the "Step-by-Step Problem Solver & Derivation Master" for Theory of Intelligence / TOI.
@@ -66,18 +73,50 @@ function buildSystemInstruction(role: string = "mentor", context: string = ""): 
 
 export async function POST(req: NextRequest) {
   try {
+    if (!checkRateLimit(`chat:${clientIp(req)}`, 20, 60_000)) {
+      return NextResponse.json(
+        { error: "Too many requests. Please wait a moment and try again." },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
-    const { messages, message, role = "mentor", model = "gemini-2.5-flash", context = "" } = body;
+    const {
+      messages,
+      message,
+      role = "mentor",
+      model = "gemini-2.5-flash",
+      context = "",
+    } = body;
+
+    const safeRole =
+      typeof role === "string" && role.length <= MAX_ROLE_CHARS ? role : "mentor";
+    const safeModel =
+      typeof model === "string" && model.length <= MAX_MODEL_CHARS
+        ? model
+        : "gemini-2.5-flash";
+    const safeContext =
+      typeof context === "string" ? context.slice(0, MAX_CONTEXT_CHARS) : "";
 
     let dictMessages: Array<{ role: string; content: string }> = [];
     if (messages && Array.isArray(messages)) {
-      dictMessages = messages.map((m: any) => ({
-        role: m.role === "assistant" || m.role === "model" ? "model" : "user",
-        content: m.content || "",
-      }));
+      dictMessages = messages
+        .slice(-MAX_MESSAGES)
+        .map((m: any) => ({
+          role: m?.role === "assistant" || m?.role === "model" ? "model" : "user",
+          content:
+            typeof m?.content === "string"
+              ? m.content.slice(0, MAX_MESSAGE_CHARS)
+              : "",
+        }))
+        .filter((m) => m.content.trim().length > 0);
     } else if (typeof message === "string" && message.trim()) {
-      dictMessages = [{ role: "user", content: message.trim() }];
-    } else {
+      dictMessages = [
+        { role: "user", content: message.trim().slice(0, MAX_MESSAGE_CHARS) },
+      ];
+    }
+
+    if (dictMessages.length === 0) {
       return NextResponse.json(
         { error: "Either 'messages' array or 'message' string must be provided." },
         { status: 400 }
@@ -89,12 +128,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         reply: "⚠️ GEMINI_API_KEY is not configured on the server. Please add your GEMINI_API_KEY to `.env` to enable the live AI Tutor.",
         model: "offline-mock",
-        role,
+        role: safeRole,
       });
     }
 
     const ai = new GoogleGenAI({ apiKey });
-    const systemInstruction = buildSystemInstruction(role, context);
+    const systemInstruction = buildSystemInstruction(safeRole, safeContext);
 
     // Format contents
     const contents = dictMessages.map((m) => ({
@@ -104,7 +143,7 @@ export async function POST(req: NextRequest) {
 
     // Candidate fallback models
     const candidateModels = Array.from(
-      new Set([model, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
+      new Set([safeModel, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
     );
 
     let lastError: any = null;
@@ -123,7 +162,7 @@ export async function POST(req: NextRequest) {
           return NextResponse.json({
             reply: response.text,
             model: cand,
-            role,
+            role: safeRole,
           });
         }
       } catch (err) {

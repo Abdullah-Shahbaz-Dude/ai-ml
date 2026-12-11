@@ -11,6 +11,13 @@ import {
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
 
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
+
 type Params = {
   grade: string;
   subject: string;

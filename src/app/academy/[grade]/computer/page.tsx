@@ -1,54 +1,25 @@
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
 import { getAcademySubjectModules } from "@/lib/content/academy";
-import {
-  filterModulesBySlug,
-  isComputerExampleLessonSlug,
-  isComputerExerciseLessonSlug,
-  resolveAcademyIndexView,
-} from "@/lib/content/academyExercises";
-import { getAcademyExtras } from "@/lib/content/courseExtras";
+import { getAcademyExtrasAll } from "@/lib/content/courseExtras";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
-import { isCourseExtraKind } from "@/lib/content/courseExtrasTypes";
 import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
+
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = {
   params: Promise<{ grade: string }>;
-  searchParams: Promise<{ view?: string; exercise?: string }>;
 };
 
-export default async function AcademyComputerPage({
-  params,
-  searchParams,
-}: Props) {
+export default async function AcademyComputerPage({ params }: Props) {
   const { grade } = await params;
-  const activeView = resolveAcademyIndexView(await searchParams);
 
   const allModules = getAcademySubjectModules(grade, "computer");
-  const modules =
-    activeView === "exercise"
-      ? filterModulesBySlug(allModules, isComputerExerciseLessonSlug, {
-          lessonLabel: "EXERCISE",
-          open: false,
-        })
-      : activeView === "examples"
-        ? filterModulesBySlug(allModules, isComputerExampleLessonSlug, {
-            lessonLabel: "EXAMPLE",
-            open: false,
-          })
-        : activeView === "theory" ||
-            activeView === "lectures" ||
-            activeView === "syllabus"
-          ? filterModulesBySlug(
-              allModules,
-              (slug) =>
-                !isComputerExerciseLessonSlug(slug) &&
-                !isComputerExampleLessonSlug(slug),
-            )
-          : [];
-
-  const extras = isCourseExtraKind(activeView)
-    ? getAcademyExtras(grade, "computer", activeView)
-    : null;
+  const extrasAll = getAcademyExtrasAll(grade, "computer");
 
   const { title, kicker, heroLine } = getAcademySubjectMeta(grade, "computer");
 
@@ -59,10 +30,10 @@ export default async function AcademyComputerPage({
       subjectKicker={kicker}
       subjectTitle={title}
       heroLine={heroLine}
-      modules={modules}
-      activeView={activeView}
+      allModules={allModules}
+      moduleFilter="computer"
       videos={getAcademyVideos(grade, "computer")}
-      extras={extras}
+      extrasAll={extrasAll}
     />
   );
 }

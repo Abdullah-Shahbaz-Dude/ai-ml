@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import katex from "katex";
-import type { AcademyIndexView } from "@/lib/content/academyExercises";
+import {
+  filterModulesBySlug,
+  isComputerExampleLessonSlug,
+  isComputerExerciseLessonSlug,
+  isMathTheoryLessonSlug,
+  isPhysicsExampleLessonSlug,
+  isPhysicsExerciseLessonSlug,
+  resolveAcademyIndexView,
+  type AcademyIndexView,
+} from "@/lib/content/academyExercises";
 import type { AcademyVideosFile } from "@/lib/content/academyVideos";
 import type {
   CourseExtraKind,
@@ -45,15 +54,19 @@ export type SubjectTab = {
   href: string;
 };
 
+type ModuleFilterMode = "all" | "basic" | "math" | "physics" | "computer";
+
 type Props = {
   grade: string;
   subjectTitle: string;
   subjectKicker: string;
-  modules: CourseIndexModule[];
+  allModules: CourseIndexModule[];
+  /** How to filter allModules per resolved view (mirrors previous server-side logic). */
+  moduleFilter?: ModuleFilterMode;
   subjectSlug: string;
   activeView?: AcademyIndexView;
   videos?: AcademyVideosFile | null;
-  extras?: CourseExtrasFile | null;
+  extrasAll?: Partial<Record<CourseExtraKind, CourseExtrasFile | null>>;
   concepts?: SubjectConcept[] | null;
   /** Overrides the default `/academy/{grade}/{subject}` index URL. */
   baseHref?: string;
@@ -62,6 +75,11 @@ type Props = {
   /** Sibling subjects shown as a pill row above the chapter list. */
   subjectTabs?: SubjectTab[];
 };
+
+function getQueryParam(name: string): string | null {
+  if (typeof window === "undefined") return null;
+  return new URLSearchParams(window.location.search).get(name);
+}
 
 function videoKeyFromHref(href: string): string {
   const learn = href.match(/^\/ai-ml\/[^/]+\/(.+)$/);
@@ -189,17 +207,119 @@ export default function AcademySubjectIndexClient({
   grade,
   subjectTitle,
   subjectKicker,
-  modules,
+  allModules,
+  moduleFilter = "all",
   subjectSlug,
-  activeView = "theory",
+  activeView: activeViewProp = "theory",
   videos = null,
-  extras = null,
+  extrasAll,
   concepts = null,
   baseHref = `/academy/${grade}/${subjectSlug}`,
   heroLine = `${grade.toUpperCase()} • RIGOROUS CURRICULUM.`,
   subjectTabs,
 }: Props) {
+  const [viewOverride, setViewOverride] = useState<AcademyIndexView | null>(null);
+
+  // Resolve ?view= / ?exercise= deep links on mount (pages are statically rendered)
+  useEffect(() => {
+    setViewOverride(
+      resolveAcademyIndexView({
+        view: getQueryParam("view") ?? undefined,
+        exercise: getQueryParam("exercise") ?? undefined,
+      }),
+    );
+  }, []);
+
+  // Keep the URL in sync when the user switches tabs client-side
+  useEffect(() => {
+    const onPopState = () => {
+      setViewOverride(
+        resolveAcademyIndexView({
+          view: getQueryParam("view") ?? undefined,
+          exercise: getQueryParam("exercise") ?? undefined,
+        }),
+      );
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const selectView = (view: AcademyIndexView) => {
+    setViewOverride(view);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("exercise");
+    if (view === "theory") url.searchParams.delete("view");
+    else url.searchParams.set("view", view);
+    window.history.pushState(null, "", url);
+  };
+
+  const rawActiveView = viewOverride ?? activeViewProp;
+  const activeView: AcademyIndexView =
+    rawActiveView === "exercise" || rawActiveView === "examples"
+      ? "theory"
+      : rawActiveView;
   const copy = VIEW_COPY[activeView] || VIEW_COPY.theory;
+
+  // Mirror the per-subject module filtering that pages previously applied server-side
+  const modules = useMemo<CourseIndexModule[]>(() => {
+    switch (moduleFilter) {
+      case "math": {
+        const filtered = filterModulesBySlug(allModules, isMathTheoryLessonSlug);
+        return filtered.length > 0 ? filtered : allModules;
+      }
+      case "physics":
+        return rawActiveView === "exercise"
+          ? filterModulesBySlug(allModules, isPhysicsExerciseLessonSlug, {
+              lessonLabel: "EXERCISE",
+              open: false,
+            })
+          : rawActiveView === "examples"
+            ? filterModulesBySlug(allModules, isPhysicsExampleLessonSlug, {
+                lessonLabel: "EXAMPLE",
+                open: false,
+              })
+            : rawActiveView === "theory" ||
+                rawActiveView === "lectures" ||
+                rawActiveView === "syllabus"
+              ? filterModulesBySlug(
+                  allModules,
+                  (slug) =>
+                    !isPhysicsExerciseLessonSlug(slug) &&
+                    !isPhysicsExampleLessonSlug(slug),
+                )
+              : [];
+      case "computer":
+        return rawActiveView === "exercise"
+          ? filterModulesBySlug(allModules, isComputerExerciseLessonSlug, {
+              lessonLabel: "EXERCISE",
+              open: false,
+            })
+          : rawActiveView === "examples"
+            ? filterModulesBySlug(allModules, isComputerExampleLessonSlug, {
+                lessonLabel: "EXAMPLE",
+                open: false,
+              })
+            : rawActiveView === "theory" ||
+                rawActiveView === "lectures" ||
+                rawActiveView === "syllabus"
+              ? filterModulesBySlug(
+                  allModules,
+                  (slug) =>
+                    !isComputerExerciseLessonSlug(slug) &&
+                    !isComputerExampleLessonSlug(slug),
+                )
+              : [];
+      case "basic":
+        return rawActiveView === "theory" ||
+          rawActiveView === "lectures" ||
+          rawActiveView === "syllabus"
+          ? allModules
+          : [];
+      default:
+        return allModules;
+    }
+  }, [allModules, moduleFilter, rawActiveView]);
 
   const [activeModuleIdx, setActiveModuleIdx] = useState<number>(0);
   const [completedMap, setCompletedMap] = useState<Record<string, boolean>>({});
@@ -270,6 +390,7 @@ export default function AcademySubjectIndexClient({
   const extrasKind: CourseExtraKind | null = showExtras
     ? (activeView as CourseExtraKind)
     : null;
+  const extras = extrasKind ? (extrasAll?.[extrasKind] ?? null) : null;
 
   const activeModule = modules[activeModuleIdx] || modules[0];
 
@@ -420,18 +541,18 @@ export default function AcademySubjectIndexClient({
           <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 bg-[#f7f9fb]/95 dark:bg-[#000000]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1F1F1F]">
             <div className="mx-auto max-w-7xl flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 overflow-x-auto scrollbar-none min-w-0">
-              <Link
-                href={baseHref}
-                scroll={false}
+              <button
+                type="button"
+                onClick={() => selectView("theory")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
-                  activeView === "theory" || activeView === "exercise" || activeView === "examples"
+                  activeView === "theory"
                     ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
                     : "text-slate-600 dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-[#141414] dark:border dark:border-transparent"
                 }`}
               >
                 <span
                   className={`material-symbols-outlined text-base ${
-                    activeView === "theory" || activeView === "exercise" || activeView === "examples"
+                    activeView === "theory"
                       ? "text-[#00D2B4]"
                       : "text-slate-500"
                   }`}
@@ -439,11 +560,11 @@ export default function AcademySubjectIndexClient({
                   format_list_bulleted
                 </span>
                 <span>Curriculum & Chapters</span>
-              </Link>
+              </button>
 
-              <Link
-                href={`${baseHref}?view=lectures`}
-                scroll={false}
+              <button
+                type="button"
+                onClick={() => selectView("lectures")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
                   activeView === "lectures"
                     ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
@@ -458,11 +579,11 @@ export default function AcademySubjectIndexClient({
                   smart_display
                 </span>
                 <span>Video Lectures</span>
-              </Link>
+              </button>
 
-              <Link
-                href={`${baseHref}?view=syllabus`}
-                scroll={false}
+              <button
+                type="button"
+                onClick={() => selectView("syllabus")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
                   showSyllabus
                     ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
@@ -477,11 +598,11 @@ export default function AcademySubjectIndexClient({
                   account_tree
                 </span>
                 <span>Curriculum Syllabus</span>
-              </Link>
+              </button>
 
-              <Link
-                href={`${baseHref}?view=resources`}
-                scroll={false}
+              <button
+                type="button"
+                onClick={() => selectView("resources")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
                   showExtras
                     ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
@@ -496,11 +617,11 @@ export default function AcademySubjectIndexClient({
                   folder_open
                 </span>
                 <span>Exam Prep & Resources</span>
-              </Link>
+              </button>
 
-              <Link
-                href={`${baseHref}?view=concepts`}
-                scroll={false}
+              <button
+                type="button"
+                onClick={() => selectView("concepts")}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold transition-all shrink-0 ${
                   showConcepts
                     ? "bg-[#0F172A] text-white dark:bg-[#1A1A1A] dark:text-white dark:border dark:border-[#00D2B4]/50 dark:shadow-[0_0_15px_rgba(0,210,180,0.15)] shadow-xs font-bold"
@@ -515,7 +636,7 @@ export default function AcademySubjectIndexClient({
                   menu_book
                 </span>
                 <span>Concept Library</span>
-              </Link>
+              </button>
                 </div>
 
                 {/* Quick Return to Overview */}

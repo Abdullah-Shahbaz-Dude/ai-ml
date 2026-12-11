@@ -1,7 +1,15 @@
 import { NextResponse } from "next/server";
+import { checkRateLimit, clientIp } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
   try {
+    if (!checkRateLimit(`contact:${clientIp(request)}`, 10, 60_000)) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests. Please wait a moment and try again." },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json().catch(() => null);
 
     if (!body) {
@@ -27,9 +35,25 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!message || typeof message !== "string" || message.trim().length < 5) {
+    if (
+      !message ||
+      typeof message !== "string" ||
+      message.trim().length < 5 ||
+      message.length > 5000
+    ) {
       return NextResponse.json(
-        { success: false, error: "Message must be at least 5 characters long." },
+        { success: false, error: "Message must be between 5 and 5000 characters." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      name.length > 100 ||
+      email.length > 200 ||
+      (typeof subject === "string" && subject.length > 200)
+    ) {
+      return NextResponse.json(
+        { success: false, error: "One or more fields exceed the maximum allowed length." },
         { status: 400 }
       );
     }
@@ -51,7 +75,10 @@ export async function POST(request: Request) {
         id: "msg_" + Date.now(),
         name: name.trim(),
         email: email.trim(),
-        subject: subject || "New Inquiry",
+        subject:
+          typeof subject === "string" && subject.trim()
+            ? subject.trim().slice(0, 200)
+            : "New Inquiry",
         message: message.trim(),
         createdAt: new Date().toISOString(),
       });

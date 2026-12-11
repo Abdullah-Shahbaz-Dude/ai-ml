@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import AcademyLessonView from "@/app/academy/components/AcademyLessonView";
 import { buildPageMetadata } from "@/lib/seo";
 
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return [];
+}
+
 type Params = {
   grade: string;
   subject: string;

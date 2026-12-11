@@ -1,18 +1,13 @@
 import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
-import { resolveAcademyIndexView } from "@/lib/content/academyExercises";
 import { getTrack } from "@/lib/content/academyTracks";
 
-type Props = {
-  searchParams: Promise<{ view?: string }>;
-};
+export const revalidate = 86400;
 
-export default async function PythonPage({ searchParams }: Props) {
-  const view = resolveAcademyIndexView(await searchParams);
+export default function PythonPage() {
   return (
     <TrackSubjectIndex
       trackId="python"
       subject={getTrack("python").subjects[0]}
-      view={view}
     />
   );
 }

@@ -93,22 +93,6 @@ export default function CommentSection({
           "Your comment has been posted! Abdullah has been notified in his inbox."
         );
         setTimeout(() => setSuccessMsg(null), 6000);
-
-        // Fire direct Web3Forms email notification from browser
-        try {
-          fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: "f8164ab3-3d37-4779-a15c-a598216f159b",
-              subject: `💬 New Reader Comment on "${pageTitle}" from ${authorName.trim()}`,
-              from_name: authorName.trim(),
-              replyto: authorEmail.trim() || "no-reply@theoryofintelligence.com",
-              email: authorEmail.trim() || undefined,
-              message: `A new comment was posted on Theory of Intelligence:\n\nArticle: ${pageTitle}\nPage: ${pageSlug}\nAuthor: ${authorName.trim()} (${authorEmail.trim() || "No email provided"})\n\nComment:\n"${content.trim()}"\n\nTimestamp: ${new Date().toISOString()}`,
-            }),
-          }).catch(() => {});
-        } catch {}
       } else {
         setErrorMsg(data?.error || "Failed to post comment. Please try again.");
       }

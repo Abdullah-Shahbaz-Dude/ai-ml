@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { checkRateLimit, clientIp } from "@/lib/rateLimit";
 
 interface CommentItem {
   id: string;
@@ -40,7 +41,14 @@ export async function GET(request: Request) {
     const all = await loadComments();
     const filtered = slug ? all.filter((c) => c.pageSlug === slug) : all;
 
-    return NextResponse.json({ success: true, comments: filtered });
+    return NextResponse.json(
+      { success: true, comments: filtered },
+      {
+        headers: {
+          "cache-control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (error) {
     console.error("Error in GET /api/comments:", error);
     return NextResponse.json(
@@ -52,6 +60,13 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    if (!checkRateLimit(`comments:${clientIp(request)}`, 10, 60_000)) {
+      return NextResponse.json(
+        { success: false, error: "Too many requests. Please wait a moment and try again." },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json().catch(() => null);
 
     if (!body) {
@@ -77,20 +92,40 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!content || typeof content !== "string" || content.trim().length < 3) {
+    if (
+      !content ||
+      typeof content !== "string" ||
+      content.trim().length < 3 ||
+      content.length > 5000
+    ) {
       return NextResponse.json(
-        { success: false, error: "Comment must be at least 3 characters." },
+        { success: false, error: "Comment must be between 3 and 5000 characters." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      pageSlug.length > 300 ||
+      authorName.length > 100 ||
+      (typeof authorEmail === "string" && authorEmail.length > 200) ||
+      (pageTitle != null && String(pageTitle).length > 300)
+    ) {
+      return NextResponse.json(
+        { success: false, error: "One or more fields exceed the maximum allowed length." },
         { status: 400 }
       );
     }
 
     const newComment: CommentItem = {
       id: "cmt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-      pageSlug: pageSlug.trim(),
-      pageTitle: (pageTitle || pageSlug).trim(),
-      authorName: authorName.trim(),
-      authorEmail: authorEmail?.trim() || undefined,
-      content: content.trim(),
+      pageSlug: pageSlug.trim().slice(0, 300),
+      pageTitle: String(pageTitle || pageSlug).trim().slice(0, 300),
+      authorName: authorName.trim().slice(0, 100),
+      authorEmail:
+        typeof authorEmail === "string"
+          ? authorEmail.trim().slice(0, 200) || undefined
+          : undefined,
+      content: content.trim().slice(0, 5000),
       createdAt: new Date().toISOString(),
     };
 
