@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { inferErrorType, logMistake } from "@/lib/mistakeBank";
 
 type Props = {
   lessonTitle: string;
@@ -177,6 +178,27 @@ export default function LessonTabExerciseView({
 
   const handleSelect = (questionId: string, optionIdx: number) => {
     setSelectedAnswers((prev) => ({ ...prev, [questionId]: optionIdx }));
+    const currentItem = allItems[activeIndex];
+    if (currentItem?.type !== "mcq") return;
+    const mcq = currentItem.item as McqQuestion;
+    if (mcq.id !== questionId || optionIdx === mcq.correctIndex) return;
+    try {
+      logMistake({
+        question: mcq.question,
+        topic: lessonTitle,
+        subject: sectionLabel,
+        classLevel: "AI/ML",
+        board: "Other",
+        wrongAnswer: mcq.options[optionIdx] ?? "",
+        correctAnswer: mcq.options[mcq.correctIndex] ?? "",
+        explanation: mcq.explanation,
+        errorType: inferErrorType(mcq.question, mcq.explanation),
+        source: "quiz",
+        sourceId: `exercise:${lessonTitle}:${mcq.id}`,
+      });
+    } catch {
+      // Keep exercise answering independent of Mistake Bank storage.
+    }
   };
 
   const toggleSolution = (conceptId: string) => {

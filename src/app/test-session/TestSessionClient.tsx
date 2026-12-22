@@ -13,6 +13,7 @@ import {
   type RadarCatalog,
   type SubjectOption,
 } from "@/lib/test-session/types";
+import { inferErrorType, logMistake } from "@/lib/mistakeBank";
 
 type ViewMode = "radar" | "paper" | "session" | "print" | "results";
 
@@ -163,6 +164,28 @@ export function TestSessionClient({
       setReport(data.report);
       setView("results");
       setSessionStarted(false);
+      try {
+        const report = data.report as GradeReport;
+        paper.sectionA.questions.forEach((question) => {
+          const result = report.mcqResults.find((row) => row.id === question.id);
+          if (!result || result.correct || result.selected === null) return;
+          logMistake({
+            question: question.prompt,
+            topic: question.chapter,
+            subject: paper.subjectLabel,
+            classLevel: paper.grade,
+            board: paper.board === "fbise" ? "FBISE" : "Punjab BISE",
+            wrongAnswer: question.options[result.selected] ?? "",
+            correctAnswer: question.options[question.correctIndex] ?? "",
+            explanation: question.explanation ?? "",
+            errorType: inferErrorType(question.prompt, question.explanation ?? ""),
+            source: "test-session",
+            sourceId: `test-session:${paper.id}:${question.id}`,
+          });
+        });
+      } catch {
+        // Mistake Bank capture must never block grading results.
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Grading failed.");
     } finally {
@@ -590,13 +613,21 @@ export function TestSessionClient({
                   </div>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={() => setView("radar")}
-                className="mt-5 rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold"
-              >
-                Back to frequency radar
-              </button>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setView("radar")}
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold"
+                >
+                  Back to frequency radar
+                </button>
+                <Link
+                  href="/mistakes"
+                  className="rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white"
+                >
+                  Review in Mistake Bank
+                </Link>
+              </div>
             </div>
           </section>
         )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { inferErrorType, logMistake } from "@/lib/mistakeBank";
 
 type Props = {
   lessonTitle: string;
@@ -119,6 +120,27 @@ export default function LessonTabQuizView({
   const handleSubmit = () => {
     setSubmitted(true);
     goToItem(questions.length);
+    try {
+      questions.forEach((question) => {
+        const selected = selectedAnswers[question.id];
+        if (selected === undefined || selected === question.correctIndex) return;
+        logMistake({
+          question: question.question,
+          topic: lessonTitle,
+          subject: sectionLabel,
+          classLevel: "AI/ML",
+          board: "Other",
+          wrongAnswer: question.options[selected] ?? "",
+          correctAnswer: question.options[question.correctIndex] ?? "",
+          explanation: question.explanation,
+          errorType: inferErrorType(question.question, question.explanation),
+          source: "quiz",
+          sourceId: `quiz:${lessonTitle}:${question.id}`,
+        });
+      });
+    } catch {
+      // Keep quiz scoring independent of Mistake Bank storage.
+    }
   };
 
   const handleReset = () => {
