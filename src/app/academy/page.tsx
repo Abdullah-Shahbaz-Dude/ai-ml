@@ -129,7 +129,24 @@ export default function AcademyHomePage() {
         </div>
       }
     >
-      <AcademyHubClient />
+      <>
+        <AcademyHubClient />
+        <div className="mx-auto mb-12 w-full max-w-7xl px-4">
+          <Link
+            href="/parent-report"
+            className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#0F766E]">For families</p>
+              <p className="mt-1 text-lg font-black text-slate-900">Parent weekly progress report</p>
+              <p className="mt-1 text-sm text-slate-600">
+                Preview this week&apos;s study card, then share a private read-only link with parents on Pro.
+              </p>
+            </div>
+            <span className="mt-3 text-sm font-bold text-[#0F766E] sm:mt-0">Open report →</span>
+          </Link>
+        </div>
+      </>
     </Suspense>
   );
 }

@@ -1,6 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import {
+  defaultPhotoPrompt,
+  type ChatImagePayload,
+  type ExamBoard,
+  type PhotoSolverMode,
+} from "@/lib/ai/photoDoubt";
 
 export type ChatRole = "mentor" | "problem_solver" | "coder" | "quizzer" | "bilingual";
 
@@ -19,6 +25,16 @@ export interface ChatMessage {
   model?: string;
   roleMode?: ChatRole;
   isStreaming?: boolean;
+  imagePreviewUrl?: string;
+  board?: ExamBoard;
+  solverMode?: PhotoSolverMode;
+}
+
+export interface SendMessageOptions {
+  contextOverride?: string;
+  image?: ChatImagePayload & { previewUrl?: string };
+  board?: ExamBoard;
+  solverMode?: PhotoSolverMode;
 }
 
 export const DEFAULT_WELCOME_MESSAGE: ChatMessage = {
@@ -380,6 +396,19 @@ export function useGeminiChat(initialContext: string = "") {
       localStorage.setItem(CURRENT_SESSION_STORAGE_KEY, currentSessionId);
     } catch (e) {
       console.error("Error saving chat sessions", e);
+      try {
+        const slimSessions = sessions.map((session) => ({
+          ...session,
+          messages: session.messages.map((message) => {
+            const rest = { ...message };
+            delete rest.imagePreviewUrl;
+            return rest;
+          }),
+        }));
+        localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(slimSessions));
+      } catch (slimError) {
+        console.error("Error saving slim chat sessions", slimError);
+      }
     }
   }, [sessions, currentSessionId]);
 
@@ -447,25 +476,42 @@ export function useGeminiChat(initialContext: string = "") {
   const sendMessage = useCallback(
     async (
       userText: string,
-      contextOverride?: string,
+      contextOverrideOrOptions?: string | SendMessageOptions,
     ): Promise<{ ok: boolean; quotaExceeded?: boolean; anonymousLimit?: boolean }> => {
-      if (!userText.trim() || isLoading) return { ok: false };
+      const options: SendMessageOptions =
+        typeof contextOverrideOrOptions === "string"
+          ? { contextOverride: contextOverrideOrOptions }
+          : contextOverrideOrOptions || {};
+
+      const attachedImage = options.image;
+      const board = options.board || "punjab";
+      const solverMode = options.solverMode || "solve";
+      const trimmed = userText.trim();
+      const content =
+        trimmed ||
+        (attachedImage ? defaultPhotoPrompt(solverMode, board) : "");
+
+      if (!content || isLoading) return { ok: false };
 
       const userMsg: ChatMessage = {
         id: `user-${Date.now()}`,
         role: "user",
-        content: userText.trim(),
+        content,
         timestamp: Date.now(),
         roleMode: role,
         model,
+        imagePreviewUrl: attachedImage?.previewUrl,
+        board: attachedImage ? board : undefined,
+        solverMode: attachedImage ? solverMode : undefined,
       };
 
       const updatedMessages = [...messages, userMsg];
 
       // Auto-title if it's the first user message
       const shouldAutoTitle = currentSession.title === "New Conversation";
+      const titleSource = trimmed || (attachedImage ? "Photo doubt" : content);
       const newTitle = shouldAutoTitle
-        ? userText.trim().replace(/^[^a-zA-Z0-9]+/, "").slice(0, 36) + (userText.trim().length > 36 ? "..." : "")
+        ? titleSource.replace(/^[^a-zA-Z0-9]+/, "").slice(0, 36) + (titleSource.length > 36 ? "..." : "")
         : currentSession.title;
 
       setSessions((prev) =>
@@ -493,8 +539,18 @@ export function useGeminiChat(initialContext: string = "") {
               role: m.role,
               content: m.content,
             })),
-            role,
-            context: contextOverride || activeContext,
+            role: attachedImage ? "problem_solver" : role,
+            context: options.contextOverride || activeContext,
+            ...(attachedImage
+              ? {
+                  image: {
+                    mimeType: attachedImage.mimeType,
+                    data: attachedImage.data,
+                  },
+                  board,
+                  solverMode,
+                }
+              : {}),
           }),
         });
 

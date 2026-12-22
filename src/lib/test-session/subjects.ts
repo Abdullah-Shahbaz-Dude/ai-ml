@@ -1,4 +1,4 @@
-import { academyAbs, academyExists, academyReaddirSync } from "@/lib/content/academyPaths";
+import { academyExists, academyReaddirSync } from "@/lib/content/academyPaths";
 import type { AcademySubjectSlug, GradeId, SubjectOption } from "./types";
 
 const SUBJECT_LABELS: Record<AcademySubjectSlug, string> = {
@@ -48,10 +48,9 @@ export function classLevelFromGrade(grade: GradeId): "9" | "10" | "11" | "12" {
 }
 
 export function listAcademySubjects(grade: GradeId): SubjectOption[] {
-  const base = academyAbs(grade);
-  if (!academyExists(base)) return [];
+  if (!academyExists(grade)) return [];
   const present = new Set(
-    academyReaddirSync(base)
+    academyReaddirSync(grade)
       .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
       .map((entry) => entry.name),
   );

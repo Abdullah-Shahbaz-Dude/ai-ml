@@ -97,6 +97,13 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "New",
       },
       {
+        title: "Parent Weekly Report",
+        desc: "Study card preview and Pro parent accountability link",
+        href: "/parent-report",
+        icon: "family_restroom",
+        badge: "Parents",
+      },
+      {
         title: "Online Classes",
         desc: "Join the waitlist · first batch opening soon",
         href: "/live-classes",
@@ -1595,7 +1602,8 @@ export default function Header() {
                 ].some((p) => pathname.startsWith(p)) ||
                 pathname.includes("/academy/exam-prep") ||
                 pathname.startsWith("/practicals") ||
-                pathname.startsWith("/test-session")
+                pathname.startsWith("/test-session") ||
+                pathname.startsWith("/parent-report")
                   ? "text-[#0F172A] font-bold"
                   : "text-slate-700 hover:text-[#00D2B4]"
               }`}

@@ -9,7 +9,7 @@ import {
   subscribeAnonymousQuestionCount,
   writeAnonymousQuestionCount,
 } from "@/lib/tutor/anonymousGateStorage";
-import { useGeminiChat } from "@/lib/useGeminiChat";
+import { useGeminiChat, type SendMessageOptions } from "@/lib/useGeminiChat";
 import { useTutorSession } from "@/lib/useTutorSession";
 
 function getServerQuestionCount() {
@@ -49,8 +49,12 @@ export function useTutorFreemium(initialContext: string = "") {
   }, []);
 
   const sendTutorMessage = useCallback(
-    async (userText: string, contextOverride?: string) => {
-      if (!userText.trim() || chat.isLoading) return;
+    async (userText: string, contextOverrideOrOptions?: string | SendMessageOptions) => {
+      const options =
+        typeof contextOverrideOrOptions === "string"
+          ? undefined
+          : contextOverrideOrOptions;
+      if ((!userText.trim() && !options?.image) || chat.isLoading) return;
 
       if (
         session.status !== "signed-in" &&
@@ -68,7 +72,7 @@ export function useTutorFreemium(initialContext: string = "") {
         writeAnonymousQuestionCount(optimisticCount);
       }
 
-      const result = await chat.sendMessage(userText, contextOverride);
+      const result = await chat.sendMessage(userText, contextOverrideOrOptions);
 
       if (result?.quotaExceeded || result?.anonymousLimit) {
         writeAnonymousQuestionCount(ANONYMOUS_CHAT_FREE_QUESTIONS);
