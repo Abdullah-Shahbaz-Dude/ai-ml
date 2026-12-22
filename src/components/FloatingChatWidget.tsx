@@ -55,7 +55,7 @@ export function FloatingChatWidget() {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages, isLoading, isOpen]);
+  }, [messages, isLoading, isOpen, showInlineSignIn]);
 
   useEffect(() => {
     const handleOpen = (e?: Event) => {

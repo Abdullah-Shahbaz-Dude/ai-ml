@@ -106,7 +106,7 @@ export default function AiTutorWorkstationClient() {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isLoading]);
+  }, [messages, isLoading, showInlineSignIn]);
 
   // Keyboard shortcut Ctrl/Cmd+N for New Chat
   useEffect(() => {

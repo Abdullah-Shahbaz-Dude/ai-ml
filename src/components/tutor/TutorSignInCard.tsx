@@ -32,10 +32,10 @@ export function TutorSignInCard({
         Sign in free to save your solutions and unlock more daily questions
       </h2>
       <p className={`mt-1.5 text-slate-600 ${compact ? "text-xs" : "text-sm"}`}>
-        Your last answer stays here so you can read, scroll, and copy it. Create a free
+        Your last answer stays above so you can read, scroll, and copy it. Create a free
         account to keep this conversation and continue learning.
       </p>
-      <div className="mt-4">
+      <div className="mt-3">
         <TutorSignInActions
           redirectPath={redirectPath}
           onBeforeSignIn={onBeforeSignIn}
