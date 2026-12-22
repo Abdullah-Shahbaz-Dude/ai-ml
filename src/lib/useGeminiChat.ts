@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 export type ChatRole = "mentor" | "problem_solver" | "coder" | "quizzer" | "bilingual";
 
@@ -239,6 +239,9 @@ export interface ChatSession {
 
 const SESSIONS_STORAGE_KEY = "firstprinciples:gemini_sessions_v2";
 const LEGACY_STORAGE_KEY = "firstprinciples:gemini_chat_history_v1";
+const CURRENT_SESSION_STORAGE_KEY = "firstprinciples:gemini_current_session_v1";
+const ANONYMOUS_CONVERSATION_SNAPSHOT_KEY =
+  "firstprinciples:anonymous_tutor_conversation_v1";
 
 function createDefaultSession(role: ChatRole = "mentor", model: GeminiModelId = "gemini-3.8-flash"): ChatSession {
   return {
@@ -256,6 +259,13 @@ export function useGeminiChat(initialContext: string = "") {
   const [sessions, setSessions] = useState<ChatSession[]>(() => {
     if (typeof window === "undefined") return [createDefaultSession()];
     try {
+      const snapshotRaw = localStorage.getItem(ANONYMOUS_CONVERSATION_SNAPSHOT_KEY);
+      if (snapshotRaw) {
+        const snapshot = JSON.parse(snapshotRaw) as { sessions?: ChatSession[] };
+        if (Array.isArray(snapshot?.sessions) && snapshot.sessions.length > 0) {
+          return snapshot.sessions;
+        }
+      }
       const stored = localStorage.getItem(SESSIONS_STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
@@ -295,6 +305,26 @@ export function useGeminiChat(initialContext: string = "") {
   });
 
   const [currentSessionId, setCurrentSessionId] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const snapshotRaw = localStorage.getItem(ANONYMOUS_CONVERSATION_SNAPSHOT_KEY);
+        if (snapshotRaw) {
+          const snapshot = JSON.parse(snapshotRaw) as {
+            sessions?: ChatSession[];
+            currentSessionId?: string;
+          };
+          if (snapshot?.currentSessionId && snapshot.sessions?.some((s) => s.id === snapshot.currentSessionId)) {
+            return snapshot.currentSessionId;
+          }
+        }
+        const storedId = localStorage.getItem(CURRENT_SESSION_STORAGE_KEY);
+        if (storedId && sessions.some((s) => s.id === storedId)) {
+          return storedId;
+        }
+      } catch {
+        // Fall through to the first session.
+      }
+    }
     return sessions[0]?.id || `session-${Date.now()}`;
   });
 
@@ -308,14 +338,50 @@ export function useGeminiChat(initialContext: string = "") {
   const role = currentSession.role;
   const model = currentSession.model;
 
+  // Restore a conversation saved immediately before sign-in, then persist.
+  useEffect(() => {
+    try {
+      const snapshotRaw = localStorage.getItem(ANONYMOUS_CONVERSATION_SNAPSHOT_KEY);
+      if (snapshotRaw) {
+        const snapshot = JSON.parse(snapshotRaw) as {
+          sessions?: ChatSession[];
+          currentSessionId?: string;
+        };
+        if (Array.isArray(snapshot?.sessions) && snapshot.sessions.length > 0) {
+          const snapshotHasUser = snapshot.sessions.some((session) =>
+            session.messages.some((message) => message.role === "user"),
+          );
+          const currentHasUser = sessions.some((session) =>
+            session.messages.some((message) => message.role === "user"),
+          );
+          if (snapshotHasUser && !currentHasUser) {
+            setSessions(snapshot.sessions);
+            if (
+              snapshot.currentSessionId &&
+              snapshot.sessions.some((session) => session.id === snapshot.currentSessionId)
+            ) {
+              setCurrentSessionId(snapshot.currentSessionId);
+            }
+          }
+        }
+        localStorage.removeItem(ANONYMOUS_CONVERSATION_SNAPSHOT_KEY);
+      }
+    } catch (e) {
+      console.error("Error restoring tutor conversation", e);
+    }
+    // Restore once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Persist sessions
   useEffect(() => {
     try {
       localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(sessions));
+      localStorage.setItem(CURRENT_SESSION_STORAGE_KEY, currentSessionId);
     } catch (e) {
       console.error("Error saving chat sessions", e);
     }
-  }, [sessions]);
+  }, [sessions, currentSessionId]);
 
   // Update role for active session
   const setRole = useCallback((newRole: ChatRole) => {
@@ -379,8 +445,11 @@ export function useGeminiChat(initialContext: string = "") {
 
   // Send message in active session
   const sendMessage = useCallback(
-    async (userText: string, contextOverride?: string) => {
-      if (!userText.trim() || isLoading) return;
+    async (
+      userText: string,
+      contextOverride?: string,
+    ): Promise<{ ok: boolean; quotaExceeded?: boolean; anonymousLimit?: boolean }> => {
+      if (!userText.trim() || isLoading) return { ok: false };
 
       const userMsg: ChatMessage = {
         id: `user-${Date.now()}`,
@@ -431,6 +500,23 @@ export function useGeminiChat(initialContext: string = "") {
 
         const data = await res.json();
         if (!res.ok) {
+          const anonymousLimit =
+            res.status === 429 && data?.code === "ANONYMOUS_CHAT_LIMIT";
+          if (anonymousLimit) {
+            setSessions((prev) =>
+              prev.map((s) =>
+                s.id === currentSessionId
+                  ? {
+                      ...s,
+                      messages: s.messages.filter((m) => m.id !== userMsg.id),
+                      updatedAt: Date.now(),
+                    }
+                  : s
+              )
+            );
+            setError(null);
+            return { ok: false, quotaExceeded: true, anonymousLimit: true };
+          }
           throw new Error(data.error || "Failed to get AI response");
         }
 
@@ -454,13 +540,16 @@ export function useGeminiChat(initialContext: string = "") {
               : s
           )
         );
-      } catch (err: any) {
+        return { ok: true };
+      } catch (err: unknown) {
         console.error("Chat error:", err);
-        setError(err.message || "Something went wrong.");
+        const message =
+          err instanceof Error ? err.message : "Something went wrong.";
+        setError(message);
         const fallbackMsg: ChatMessage = {
           id: `bot-err-${Date.now()}`,
           role: "model",
-          content: `⚠️ Error: ${err.message || "Unable to reach AI tutor. Please check your network or API key."}`,
+          content: `⚠️ Error: ${message || "Unable to reach AI tutor. Please check your network or API key."}`,
           timestamp: Date.now(),
           model,
           roleMode: role,
@@ -476,6 +565,7 @@ export function useGeminiChat(initialContext: string = "") {
               : s
           )
         );
+        return { ok: false };
       } finally {
         setIsLoading(false);
       }
