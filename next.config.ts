@@ -15,18 +15,37 @@ const nextConfig: NextConfig = {
     mdxRs: true,
   },
 
+  // Academy MDX/JSON is read from disk at request time (ISR + dynamicParams).
+  // Keep explicit includes so Vercel serverless functions still ship those files
+  // after fs traces are scoped to content/academy instead of the whole repo.
   outputFileTracingIncludes: {
+    "/academy": ["./content/academy/**/*"],
     "/academy/**": ["./content/academy/**/*"],
+    "/sitemap.xml": ["./content/academy/**/*"],
+    "/ai-ml/math-for-ai": ["./content/academy/ai-ml/**/*"],
     "/ai-ml/math-for-ai/**": ["./content/academy/ai-ml/**/*"],
+    "/ai-ml/machine-learning": ["./content/academy/ml/**/*"],
     "/ai-ml/machine-learning/**": ["./content/academy/ml/**/*"],
+    "/ai-ml/deep-learning": ["./content/academy/dl/**/*"],
     "/ai-ml/deep-learning/**": ["./content/academy/dl/**/*"],
+    "/ai-ml/python": ["./content/academy/py/**/*"],
     "/ai-ml/python/**": ["./content/academy/py/**/*"],
+    "/ai-ml/data-handling": ["./content/academy/dh/**/*"],
     "/ai-ml/data-handling/**": ["./content/academy/dh/**/*"],
+    "/ai-ml/dsa": ["./content/academy/dsa/**/*"],
     "/ai-ml/dsa/**": ["./content/academy/dsa/**/*"],
+    "/ai-ml/generative-ai-llms": ["./content/academy/gai/**/*"],
     "/ai-ml/generative-ai-llms/**": ["./content/academy/gai/**/*"],
+    "/ai-ml/ai-engineering": ["./content/academy/aie/**/*"],
     "/ai-ml/ai-engineering/**": ["./content/academy/aie/**/*"],
+    "/ai-ml/backend-engineering": ["./content/academy/be/**/*"],
     "/ai-ml/backend-engineering/**": ["./content/academy/be/**/*"],
+    "/ai-ml/ai-specializations": ["./content/academy/aisp/**/*"],
     "/ai-ml/ai-specializations/**": ["./content/academy/aisp/**/*"],
+  },
+
+  outputFileTracingExcludes: {
+    "/*": ["./scripts/**/*", "./docs/**/*", "./supabase/**/*"],
   },
 
   async rewrites() {
