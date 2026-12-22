@@ -20,12 +20,12 @@ import {
   Check,
   Cpu,
 } from "lucide-react";
-import {
-  useGeminiChat,
-  ChatRole,
-  getPageSuggestions,
-} from "@/lib/useGeminiChat";
+import { ChatRole, getPageSuggestions } from "@/lib/useGeminiChat";
+import { useTutorFreemium } from "@/lib/useTutorFreemium";
 import { ChatMessageBubble } from "@/components/ChatMessageBubble";
+import { TutorFreeQuestionCounter } from "@/components/tutor/TutorFreeQuestionCounter";
+import { TutorSignInCard } from "@/components/tutor/TutorSignInCard";
+import { TutorSignInModal } from "@/components/tutor/TutorSignInModal";
 
 const ROLES: Array<{
   id: ChatRole;
@@ -94,11 +94,19 @@ export default function AiTutorWorkstationClient() {
     model,
     sendMessage,
     clearHistory,
-  } = useGeminiChat();
+    remainingQuestions,
+    showCounter,
+    showInlineSignIn,
+    composerLocked,
+    signInModalOpen,
+    openSignInModal,
+    closeSignInModal,
+    persistConversationForSignIn,
+  } = useTutorFreemium();
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isLoading]);
+  }, [messages, isLoading, showInlineSignIn]);
 
   // Keyboard shortcut Ctrl/Cmd+N for New Chat
   useEffect(() => {
@@ -122,7 +130,12 @@ export default function AiTutorWorkstationClient() {
   }, []);
 
   const handleSend = () => {
-    if (!inputPrompt.trim() || isLoading) return;
+    if (isLoading) return;
+    if (composerLocked) {
+      openSignInModal();
+      return;
+    }
+    if (!inputPrompt.trim()) return;
     sendMessage(inputPrompt);
     setInputPrompt("");
     if (textareaRef.current) {
@@ -329,7 +342,13 @@ export default function AiTutorWorkstationClient() {
                 <ChatMessageBubble
                   key={msg.id}
                   message={msg}
-                  onSelectPrompt={(p) => sendMessage(p)}
+                  onSelectPrompt={(p) => {
+                    if (composerLocked) {
+                      openSignInModal();
+                      return;
+                    }
+                    void sendMessage(p);
+                  }}
                 />
               ))
             )}
@@ -354,6 +373,14 @@ export default function AiTutorWorkstationClient() {
         {/* Bottom Input Console with Near-Chat Model & Persona Selector Bar (Like Grok / Perplexity) */}
         <div className="border-t border-slate-200/80 bg-white p-3 sm:p-4 shrink-0 z-10 shadow-lg">
           <div className="max-w-4xl mx-auto space-y-2.5">
+            {showInlineSignIn ? (
+              <TutorSignInCard
+                redirectPath="/ai-tutor"
+                onBeforeSignIn={persistConversationForSignIn}
+                onAskAnother={openSignInModal}
+              />
+            ) : (
+              <>
             {/* Quick Suggestions Touching Chat Box Top Edge */}
             {messages.length <= 1 && (
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -375,6 +402,10 @@ export default function AiTutorWorkstationClient() {
                   ))}
                 </div>
               </div>
+            )}
+
+            {showCounter && (
+              <TutorFreeQuestionCounter remaining={remainingQuestions} />
             )}
 
             <div className="relative rounded-2xl border-2 border-slate-200 bg-white focus-within:border-[#00D2B4] focus-within:shadow-md transition-all">
@@ -486,9 +517,17 @@ export default function AiTutorWorkstationClient() {
               <span>Press ↵ to send • Shift + ↵ for new line</span>
               <span>Full Math LaTeX ($...$ and $$...$$) supported</span>
             </div>
+              </>
+            )}
           </div>
         </div>
       </main>
+      <TutorSignInModal
+        open={signInModalOpen}
+        redirectPath="/ai-tutor"
+        onBeforeSignIn={persistConversationForSignIn}
+        onClose={closeSignInModal}
+      />
     </div>
   );
 }

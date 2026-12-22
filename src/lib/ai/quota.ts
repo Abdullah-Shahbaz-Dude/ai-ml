@@ -7,26 +7,33 @@ import { getAuthenticatedUser } from "@/lib/auth/session";
 import { getEntitlementsForUser } from "@/lib/billing/entitlements";
 import { FEATURE_AI_TUTOR_PRO } from "@/lib/billing/plans";
 import { clientIp } from "@/lib/rateLimit";
+import {
+  ANONYMOUS_CHAT_FREE_QUESTIONS,
+  ANONYMOUS_CHAT_LIMIT_CODE,
+} from "@/lib/ai/anonymousLimits";
 
-export type AiFeature = "chat" | "math" | "viva";
+export type AiFeature = "chat" | "math" | "viva" | "test-session";
 
 type QuotaLimits = { daily: number; monthly: number };
 
 const LIMITS: Record<"anonymous" | "free" | "pro", Record<AiFeature, QuotaLimits>> = {
   anonymous: {
-    chat: { daily: 5, monthly: 40 },
+    chat: { daily: ANONYMOUS_CHAT_FREE_QUESTIONS, monthly: ANONYMOUS_CHAT_FREE_QUESTIONS },
     math: { daily: 8, monthly: 60 },
     viva: { daily: 8, monthly: 40 },
+    "test-session": { daily: 0, monthly: 0 },
   },
   free: {
     chat: { daily: 20, monthly: 200 },
     math: { daily: 30, monthly: 300 },
     viva: { daily: 24, monthly: 160 },
+    "test-session": { daily: 0, monthly: 0 },
   },
   pro: {
     chat: { daily: 200, monthly: 3000 },
     math: { daily: 250, monthly: 4000 },
     viva: { daily: 400, monthly: 6000 },
+    "test-session": { daily: 24, monthly: 240 },
   },
 };
 
@@ -38,8 +45,21 @@ export async function consumeAiQuota(
   request: Request,
   feature: AiFeature,
 ): Promise<
-  | { ok: true; userId: string | null; tier: "anonymous" | "free" | "pro" }
-  | { ok: false; status: number; error: string }
+  | {
+      ok: true;
+      userId: string | null;
+      tier: "anonymous" | "free" | "pro";
+      dailyCount: number;
+      dailyLimit: number;
+      remainingDaily: number;
+    }
+  | {
+      ok: false;
+      status: number;
+      error: string;
+      code?: string;
+      tier?: "anonymous" | "free" | "pro";
+    }
 > {
   if (!hasSupabaseAdminConfig()) {
     return {
@@ -73,14 +93,35 @@ export async function consumeAiQuota(
     return { ok: false, status: 503, error: "Unable to check usage quota." };
   }
 
-  const result = data as { allowed?: boolean; reason?: string } | null;
+  const result = data as {
+    allowed?: boolean;
+    reason?: string;
+    day_count?: number;
+    daily_limit?: number;
+  } | null;
   if (!result?.allowed) {
     const upgradeHint =
-      tier === "pro"
-        ? "You have reached this period's AI usage limit."
-        : "You have reached the free AI usage limit. Sign in or upgrade to AI Tutor Pro for higher quotas.";
-    return { ok: false, status: 429, error: upgradeHint };
+      tier === "anonymous" && feature === "chat"
+        ? "You've used your 3 free AI Tutor questions. Sign in free to save your solutions and unlock more daily questions."
+        : tier === "pro"
+          ? "You have reached this period's AI usage limit."
+          : "You have reached the free AI usage limit. Sign in or upgrade to AI Tutor Pro for higher quotas.";
+    return {
+      ok: false,
+      status: 429,
+      error: upgradeHint,
+      code: tier === "anonymous" && feature === "chat" ? ANONYMOUS_CHAT_LIMIT_CODE : "QUOTA_EXCEEDED",
+      tier,
+    };
   }
 
-  return { ok: true, userId: user?.id ?? null, tier };
+  const dailyCount = typeof result.day_count === "number" ? result.day_count : 0;
+  return {
+    ok: true,
+    userId: user?.id ?? null,
+    tier,
+    dailyCount,
+    dailyLimit: limits.daily,
+    remainingDaily: Math.max(0, limits.daily - dailyCount),
+  };
 }
