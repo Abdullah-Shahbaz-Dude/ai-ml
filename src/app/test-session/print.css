@@ -1,0 +1,47 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  header,
+  footer,
+  .no-print,
+  .fixed.bottom-6 {
+    display: none !important;
+  }
+
+  main {
+    overflow: visible !important;
+  }
+
+  .exam-print-sheet {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .exam-print-sheet * {
+    color: #111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .exam-print-sheet .print-box {
+    border: 1.5px solid #111 !important;
+  }
+
+  .exam-print-sheet .answer-key {
+    break-before: page;
+  }
+}

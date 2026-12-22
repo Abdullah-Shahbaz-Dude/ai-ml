@@ -437,6 +437,13 @@ export function ExamPrepPortal() {
                 Official SLO-aligned mock quizzes, chapter-wise drills, verified pairing schemes,
                 and past-paper guess questions for FBISE, Punjab, Sindh & KPK STEM students.
               </p>
+              <Link
+                href="/test-session"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white"
+              >
+                Open past-paper frequency radar & AI test session
+                <span className="text-[#00D2B4]">→</span>
+              </Link>
             </div>
           </div>
         </section>

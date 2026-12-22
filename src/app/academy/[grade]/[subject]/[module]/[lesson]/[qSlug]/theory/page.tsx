@@ -1,12 +1,11 @@
 import { notFound } from "next/navigation";
-import fs from "node:fs/promises";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 import { getAcademySubjectTopics } from "@/lib/content/academy";
 import {
   academyAbs,
-  academyJoin,
+  academyReadUtf8,
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
@@ -39,8 +38,12 @@ export default async function Page(props: { params: Promise<Params> }) {
   const { grade, subject, module, lesson, qSlug } = await props.params;
 
   const onDiskModule = await resolveAcademyModuleDir(grade, subject, module);
-  const unitDirAbs = academyAbs(grade, subject, onDiskModule);
-  const onDiskLesson = await resolveAcademyLessonSlug(unitDirAbs, lesson);
+  const onDiskLesson = await resolveAcademyLessonSlug(
+    grade,
+    subject,
+    onDiskModule,
+    lesson,
+  );
 
   const topics = getAcademySubjectTopics(grade, subject);
   const topicsInCategory = topics.filter(
@@ -50,11 +53,25 @@ export default async function Page(props: { params: Promise<Params> }) {
   const qNum = parseQuestionNumber(qSlug);
   if (!qNum) notFound();
 
-  const mdxPath = academyJoin(unitDirAbs, onDiskLesson, `q${qNum}`, "theory.mdx");
+  const mdxPath = academyAbs(
+    grade,
+    subject,
+    onDiskModule,
+    onDiskLesson,
+    `q${qNum}`,
+    "theory.mdx",
+  );
 
   let raw = "";
   try {
-    raw = await fs.readFile(mdxPath, "utf8");
+    raw = await academyReadUtf8(
+      grade,
+      subject,
+      onDiskModule,
+      onDiskLesson,
+      `q${qNum}`,
+      "theory.mdx",
+    );
   } catch {
     const missingMarkdown = `## Theory coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPath}\n\`\`\``;
     return (

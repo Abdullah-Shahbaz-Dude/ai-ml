@@ -7,7 +7,7 @@ import {
   getModuleTextbookMarkdown,
 } from "@/lib/content/academy";
 import {
-  academyAbs,
+  academyReadUtf8,
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
@@ -148,8 +148,12 @@ export default async function AcademyLessonView({
   const topics = getAcademySubjectTopics(grade, subject);
 
   const onDiskModule = await resolveAcademyModuleDir(grade, subject, module);
-  const unitDirAbs = academyAbs(grade, subject, onDiskModule);
-  const onDiskLesson = await resolveAcademyLessonSlug(unitDirAbs, lesson);
+  const onDiskLesson = await resolveAcademyLessonSlug(
+    grade,
+    subject,
+    onDiskModule,
+    lesson,
+  );
 
   const meta = topics.find(
     (t) =>
@@ -184,24 +188,22 @@ export default async function AcademyLessonView({
   // Read Theory MDX
   let theoryContent = "";
   try {
-    const theoryPath = academyAbs(
+    const raw = await academyReadUtf8(
       grade,
       subject,
       onDiskModule,
       `${theoryLessonSlug}.mdx`,
     );
-    const raw = await fs.readFile(theoryPath, "utf8");
     theoryContent = raw.replace(/^---[\s\S]*?---\s*/m, "");
   } catch {
     // If not found, fallback to onDiskLesson
     try {
-      const fallbackPath = academyAbs(
+      const raw = await academyReadUtf8(
         grade,
         subject,
         onDiskModule,
         `${onDiskLesson}.mdx`,
       );
-      const raw = await fs.readFile(fallbackPath, "utf8");
       theoryContent = raw.replace(/^---[\s\S]*?---\s*/m, "");
     } catch {
       theoryContent = "## Content coming soon";
@@ -218,19 +220,25 @@ export default async function AcademyLessonView({
 
   // Resolve Associated Exercise (questions & markdown)
   const exerciseData = await resolveAssociatedExercise(
-    unitDirAbs,
-    theoryLessonSlug,
+    grade,
     subject,
+    onDiskModule,
+    theoryLessonSlug,
   );
 
   // Extract or load worked examples
   let examples: AcademyWorkedExample[] = extractExamplesFromMarkdown(theoryContent);
 
-  // If no inline examples found, check if examples-*.mdx files exist in unitDirAbs
+  // If no inline examples found, check if examples-*.mdx files exist in the unit directory
   if (examples.length === 0) {
     for (const exFile of ["examples-a.mdx", "examples-b.mdx", "examples.mdx"]) {
       try {
-        const exRaw = await fs.readFile(`${unitDirAbs}/${exFile}`, "utf8");
+        const exRaw = await academyReadUtf8(
+          grade,
+          subject,
+          onDiskModule,
+          exFile,
+        );
         const clean = exRaw.replace(/^---[\s\S]*?---\s*/m, "");
         const extracted = extractExamplesFromMarkdown(clean);
         if (extracted.length > 0) {
@@ -346,7 +354,12 @@ export default async function AcademyLessonView({
   ];
   for (const explFile of possibleExplanationFiles) {
     try {
-      const explRaw = await fs.readFile(`${unitDirAbs}/${explFile}`, "utf8");
+      const explRaw = await academyReadUtf8(
+        grade,
+        subject,
+        onDiskModule,
+        explFile,
+      );
       explanationMarkdown = explRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
       if (explanationMarkdown) break;
     } catch {
@@ -425,9 +438,11 @@ export default async function AcademyLessonView({
 
       let tMd = "";
       try {
-        const raw = await fs.readFile(
-          academyAbs(grade, subject, onDiskModule, `${t.slug}.mdx`),
-          "utf8",
+        const raw = await academyReadUtf8(
+          grade,
+          subject,
+          onDiskModule,
+          `${t.slug}.mdx`,
         );
         tMd = raw.replace(/^---[\s\S]*?---\s*/m, "");
       } catch {
@@ -440,7 +455,12 @@ export default async function AcademyLessonView({
         t.frontmatter.subtopics,
       );
       const tExamples = extractExamplesFromMarkdown(tMd);
-      const tExercise = await resolveAssociatedExercise(unitDirAbs, t.slug, subject);
+      const tExercise = await resolveAssociatedExercise(
+        grade,
+        subject,
+        onDiskModule,
+        t.slug,
+      );
       const tSubtopics = splitMarkdownSubtopics(
         tMd,
         tExercise.questions,
