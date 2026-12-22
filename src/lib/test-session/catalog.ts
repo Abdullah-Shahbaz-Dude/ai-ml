@@ -51,8 +51,8 @@ function parseNumericPrefix(input: string): number | null {
 }
 
 function loadQuestionFile(
-  grade: GradeId,
-  subject: AcademySubjectSlug,
+  grade: string,
+  subject: string,
   folder: string,
   fileName: string,
 ): AcademyQuestion[] {

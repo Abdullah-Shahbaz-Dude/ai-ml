@@ -13,8 +13,6 @@ import {
   ThumbsUp,
   ThumbsDown,
   Sparkles,
-  Zap,
-  HelpCircle,
 } from "lucide-react";
 
 interface ChatMessageBubbleProps {
@@ -103,7 +101,29 @@ export const ChatMessageBubble: React.FC<ChatMessageBubbleProps> = ({
             }}
           />
         ) : (
-          <p className="whitespace-pre-wrap font-medium text-white">{message.content}</p>
+          <div className="space-y-2">
+            {message.imagePreviewUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={message.imagePreviewUrl}
+                alt="Uploaded question or solution"
+                className="max-h-40 w-auto max-w-full rounded-xl border border-white/15 object-contain bg-black/20"
+              />
+            )}
+            {(message.board || message.solverMode) && (
+              <p className="text-[10px] font-mono uppercase tracking-wider text-[#00D2B4]">
+                {message.solverMode === "grade" ? "Grade attempt" : "Solve question"}
+                {message.board === "punjab"
+                  ? " · Punjab Board"
+                  : message.board === "federal"
+                    ? " · Federal Board"
+                    : message.board === "general"
+                      ? " · General"
+                      : ""}
+              </p>
+            )}
+            <p className="whitespace-pre-wrap font-medium text-white">{message.content}</p>
+          </div>
         )}
 
         {/* Action Toolbar for AI message */}

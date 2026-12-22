@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
     "/academy": ["./content/academy/**/*"],
     "/academy/**": ["./content/academy/**/*"],
     "/sitemap.xml": ["./content/academy/**/*"],
+    "/test-session": ["./content/academy/**/*"],
+    "/test-session/**": ["./content/academy/**/*"],
+    "/api/test-session": ["./content/academy/**/*"],
+    "/api/test-session/**": ["./content/academy/**/*"],
     "/ai-ml/math-for-ai": [
       "./content/academy/ai-ml/**/*",
       "./content/academy/videos/ai-ml/**/*",
@@ -248,6 +252,11 @@ const nextConfig: NextConfig = {
         source: "/academy/ai-ml/:path*",
         destination: "/ai-ml/math-for-ai/:path*",
         permanent: true,
+      },
+      {
+        source: "/practical-viva",
+        destination: "/practicals",
+        permanent: false,
       },
       {
         source: "/academy/matric",

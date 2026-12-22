@@ -6,7 +6,7 @@ import AiTutorWorkstationClient from "./AiTutorWorkstationClient";
 export const metadata: Metadata = buildPageMetadata({
   title: "TOI AI Tutor & Interactive Workstation",
   description:
-    "Interactive first-principles AI companion and STEM tutor for Theory of Intelligence. Mathematical derivations, code analysis, and exam prep powered by Google Gemini.",
+    "Interactive first-principles AI companion and STEM tutor for Theory of Intelligence. Photo Doubt Solver with Punjab Board and Federal Board marking, mathematical derivations, and exam prep powered by Google Gemini.",
   path: "/ai-tutor",
   keywords: [
     "TOI Tutor",
@@ -14,6 +14,9 @@ export const metadata: Metadata = buildPageMetadata({
     "Physics Problem Solver",
     "Calculus Step by Step",
     "AI Code Assistant",
+    "Photo Doubt Solver",
+    "Punjab Board BISE",
+    "FBISE Federal Board",
   ],
 });
 
