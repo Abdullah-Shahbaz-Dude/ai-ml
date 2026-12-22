@@ -23,8 +23,9 @@ Fill `.env.local` with real values. Never commit secrets.
    - Redirect URLs: `https://www.theoryofintelligence.com/auth/callback`, `http://localhost:3000/auth/callback`
 4. Enable Email auth. Optionally enable Google and GitHub providers and paste their client IDs/secrets in the Supabase dashboard (not in this repo).
 5. Open the SQL editor and run `supabase/migrations/20261222100000_init_auth_billing_comments.sql`.
+6. Then run `supabase/migrations/20261222120000_parent_weekly_progress_reports.sql`.
 
-The migration creates `profiles`, `subscriptions`, `entitlements`, `payment_events`, `checkout_sessions`, `comments`, and `ai_usage_counters`, plus RLS policies and the `consume_ai_quota` function.
+The first migration creates `profiles`, `subscriptions`, `entitlements`, `payment_events`, `checkout_sessions`, `comments`, and `ai_usage_counters`, plus RLS policies and the `consume_ai_quota` function. The second migration adds parent share tokens and weekly progress snapshots. Students manage only their own token. Parents open `/parent-report/[token]` and receive a public summary only.
 
 ### 2. Gemini
 

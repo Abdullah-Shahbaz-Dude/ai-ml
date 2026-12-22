@@ -64,6 +64,7 @@ export default function PricingClient() {
             <li>Academy and AI/ML curriculum</li>
             <li>Limited AI Tutor and math-solver usage</li>
             <li>Community comments</li>
+            <li>Weekly parent progress card preview</li>
           </ul>
           <Link
             href="/login?tab=signup"
@@ -81,6 +82,7 @@ export default function PricingClient() {
           <ul className="mt-6 space-y-2 text-sm text-slate-200">
             <li>AI Tutor Pro daily and monthly quotas</li>
             <li>FSc Physics and Math-for-ML study packs</li>
+            <li>Live parent weekly report and WhatsApp share link</li>
             <li>Server-side entitlement checks</li>
           </ul>
           <div className="mt-8 flex flex-col gap-3">
