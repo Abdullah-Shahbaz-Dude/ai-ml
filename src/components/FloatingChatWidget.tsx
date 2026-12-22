@@ -24,6 +24,8 @@ import { ChatMessageBubble } from "./ChatMessageBubble";
 import { TutorFreeQuestionCounter } from "@/components/tutor/TutorFreeQuestionCounter";
 import { TutorSignInCard } from "@/components/tutor/TutorSignInCard";
 import { TutorSignInModal } from "@/components/tutor/TutorSignInModal";
+import { PhotoDoubtControls, PhotoDropOverlay } from "@/components/tutor/PhotoDoubtControls";
+import { usePhotoDoubtAttachment } from "@/components/tutor/usePhotoDoubtAttachment";
 
 export function FloatingChatWidget() {
   const pathname = usePathname() || "";
@@ -50,6 +52,7 @@ export function FloatingChatWidget() {
     closeSignInModal,
     persistConversationForSignIn,
   } = useTutorFreemium();
+  const photo = usePhotoDoubtAttachment(isOpen);
 
   useEffect(() => {
     if (isOpen) {
@@ -79,14 +82,25 @@ export function FloatingChatWidget() {
   }, [setRole]);
 
   const handleSend = () => {
-    if (isLoading) return;
+    if (isLoading || photo.isPreparing) return;
     if (composerLocked) {
       openSignInModal();
       return;
     }
-    if (!inputPrompt.trim()) return;
-    sendMessage(inputPrompt);
+    if (!inputPrompt.trim() && !photo.attachment) return;
+    sendMessage(inputPrompt, {
+      image: photo.attachment
+        ? {
+            mimeType: photo.attachment.mimeType,
+            data: photo.attachment.data,
+            previewUrl: photo.attachment.previewUrl,
+          }
+        : undefined,
+      board: photo.board,
+      solverMode: photo.solverMode,
+    });
     setInputPrompt("");
+    photo.clearAttachment();
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
     }
@@ -143,7 +157,9 @@ export function FloatingChatWidget() {
               ? "inset-4 md:inset-10"
               : "bottom-5 right-5 w-[94vw] sm:w-[440px] h-[600px] max-h-[88vh]"
           }`}
+          {...photo.dragHandlers}
         >
+          <PhotoDropOverlay visible={photo.isDragging} />
           {/* Header */}
           <div className="flex items-center justify-between border-b border-slate-800 bg-[#0F172A] px-4 py-3 text-white shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -295,7 +311,7 @@ export function FloatingChatWidget() {
           )}
 
           {/* Clean Input Box or inline signup wall */}
-          <div className="border-t border-slate-200/80 p-3 bg-white shrink-0 shadow-lg">
+          <div className="border-t border-slate-200/80 p-3 bg-white shrink-0 shadow-lg space-y-2">
             {showInlineSignIn ? (
               <TutorSignInCard
                 compact
@@ -310,6 +326,21 @@ export function FloatingChatWidget() {
                     <TutorFreeQuestionCounter remaining={remainingQuestions} />
                   </div>
                 )}
+                <PhotoDoubtControls
+                  compact
+                  board={photo.board}
+                  onBoardChange={photo.setBoard}
+                  solverMode={photo.solverMode}
+                  onSolverModeChange={photo.setSolverMode}
+                  attachment={photo.attachment}
+                  onClearAttachment={photo.clearAttachment}
+                  photoError={photo.photoError}
+                  isPreparing={photo.isPreparing}
+                  cameraInputRef={photo.cameraInputRef}
+                  galleryInputRef={photo.galleryInputRef}
+                  onCameraChange={photo.onCameraChange}
+                  onGalleryChange={photo.onGalleryChange}
+                />
                 <div className="relative flex items-end rounded-2xl border-2 border-slate-200 bg-slate-50/70 p-1.5 focus-within:bg-white focus-within:border-[#00D2B4] focus-within:shadow-xs transition-all">
                   <textarea
                     ref={textareaRef}
@@ -320,14 +351,18 @@ export function FloatingChatWidget() {
                       e.target.style.height = `${Math.min(e.target.scrollHeight, 100)}px`;
                     }}
                     onKeyDown={handleKeyDown}
-                    placeholder="Ask TOI about physics, math, PyTorch, derivations..."
+                    placeholder={
+                      photo.attachment
+                        ? "Add a note or send the photo..."
+                        : "Ask TOI about physics, math, PyTorch, derivations..."
+                    }
                     rows={1}
                     className="w-full resize-none border-0 bg-transparent px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:outline-none max-h-[100px] leading-relaxed"
                   />
                   <button
                     type="button"
                     onClick={handleSend}
-                    disabled={!inputPrompt.trim() || isLoading}
+                    disabled={(!inputPrompt.trim() && !photo.attachment) || isLoading || photo.isPreparing}
                     className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white hover:bg-[#1E293B] border border-slate-800 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-xs cursor-pointer active:scale-95"
                     title="Send message"
                   >
@@ -335,7 +370,7 @@ export function FloatingChatWidget() {
                   </button>
                 </div>
                 <p className="mt-1 text-center text-[9px] font-mono text-slate-400">
-                  Google Gemini 2.5 • Press Enter to send, Shift+Enter for new line
+                  Photo Doubt: camera, upload, drop, or paste • Enter to send
                 </p>
               </>
             )}

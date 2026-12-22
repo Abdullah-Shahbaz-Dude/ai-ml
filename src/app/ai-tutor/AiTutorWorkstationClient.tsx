@@ -26,6 +26,8 @@ import { ChatMessageBubble } from "@/components/ChatMessageBubble";
 import { TutorFreeQuestionCounter } from "@/components/tutor/TutorFreeQuestionCounter";
 import { TutorSignInCard } from "@/components/tutor/TutorSignInCard";
 import { TutorSignInModal } from "@/components/tutor/TutorSignInModal";
+import { PhotoDoubtControls, PhotoDropOverlay } from "@/components/tutor/PhotoDoubtControls";
+import { usePhotoDoubtAttachment } from "@/components/tutor/usePhotoDoubtAttachment";
 
 const ROLES: Array<{
   id: ChatRole;
@@ -76,7 +78,7 @@ export default function AiTutorWorkstationClient() {
   const [inputPrompt, setInputPrompt] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Near-chat dropdown popovers
   const [inputPersonaMenuOpen, setInputPersonaMenuOpen] = useState(false);
@@ -104,6 +106,8 @@ export default function AiTutorWorkstationClient() {
     persistConversationForSignIn,
   } = useTutorFreemium();
 
+  const photo = usePhotoDoubtAttachment(true);
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isLoading, showInlineSignIn]);
@@ -130,14 +134,25 @@ export default function AiTutorWorkstationClient() {
   }, []);
 
   const handleSend = () => {
-    if (isLoading) return;
+    if (isLoading || photo.isPreparing) return;
     if (composerLocked) {
       openSignInModal();
       return;
     }
-    if (!inputPrompt.trim()) return;
-    sendMessage(inputPrompt);
+    if (!inputPrompt.trim() && !photo.attachment) return;
+    sendMessage(inputPrompt, {
+      image: photo.attachment
+        ? {
+            mimeType: photo.attachment.mimeType,
+            data: photo.attachment.data,
+            previewUrl: photo.attachment.previewUrl,
+          }
+        : undefined,
+      board: photo.board,
+      solverMode: photo.solverMode,
+    });
     setInputPrompt("");
+    photo.clearAttachment();
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
     }
@@ -153,12 +168,21 @@ export default function AiTutorWorkstationClient() {
   const currentRoleObj = ROLES.find((r) => r.id === role) || ROLES[0];
 
   return (
-    <div className="flex h-full w-full overflow-hidden bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
+    <div className="relative flex h-full w-full overflow-hidden bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
       {/* Left Sidebar: ChatGPT / Grok Style Conversation History */}
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="md:hidden absolute inset-y-0 right-0 left-64 z-20 bg-[#0F172A]/35"
+          aria-label="Close conversation history"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       <aside
         className={`${
           sidebarOpen ? "w-64 sm:w-72" : "w-0 -translate-x-full"
-        } shrink-0 transition-all duration-300 border-r border-slate-200/80 bg-[#fbfcfd] flex flex-col justify-between overflow-hidden shadow-xs z-20`}
+        } shrink-0 transition-all duration-300 border-r border-slate-200/80 bg-[#fbfcfd] flex flex-col justify-between overflow-hidden shadow-xs z-30 max-md:absolute max-md:inset-y-0 max-md:left-0`}
       >
         <div className="flex flex-col h-full justify-between p-3">
           {/* Top: + New chat button */}
@@ -261,7 +285,11 @@ export default function AiTutorWorkstationClient() {
       </aside>
 
       {/* Main Workstation Canvas */}
-      <main className="flex-1 flex flex-col min-w-0 bg-[#f7f9fb] h-full relative overflow-hidden">
+      <main
+        className="flex-1 flex flex-col min-w-0 bg-[#f7f9fb] h-full relative overflow-hidden"
+        {...photo.dragHandlers}
+      >
+        <PhotoDropOverlay visible={photo.isDragging} />
         {/* Top Control Bar with Clean Workstation Title & Live Status */}
         <header className="h-14 border-b border-slate-200/80 bg-white px-4 sm:px-6 flex items-center justify-between shrink-0 z-10 shadow-xs">
           <div className="flex items-center gap-3">
@@ -408,6 +436,21 @@ export default function AiTutorWorkstationClient() {
               <TutorFreeQuestionCounter remaining={remainingQuestions} />
             )}
 
+            <PhotoDoubtControls
+              board={photo.board}
+              onBoardChange={photo.setBoard}
+              solverMode={photo.solverMode}
+              onSolverModeChange={photo.setSolverMode}
+              attachment={photo.attachment}
+              onClearAttachment={photo.clearAttachment}
+              photoError={photo.photoError}
+              isPreparing={photo.isPreparing}
+              cameraInputRef={photo.cameraInputRef}
+              galleryInputRef={photo.galleryInputRef}
+              onCameraChange={photo.onCameraChange}
+              onGalleryChange={photo.onGalleryChange}
+            />
+
             <div className="relative rounded-2xl border-2 border-slate-200 bg-white focus-within:border-[#00D2B4] focus-within:shadow-md transition-all">
               {/* Near-Chat Toolbar: Persona Pill + Model Pill + Clear Action */}
               <div className="flex items-center justify-between px-3 pt-2.5 pb-1 border-b border-slate-100 text-xs">
@@ -497,7 +540,13 @@ export default function AiTutorWorkstationClient() {
                   e.target.style.height = `${Math.min(e.target.scrollHeight, 180)}px`;
                 }}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask TOI any derivation, numerical formula, or Python autograd code..."
+                placeholder={
+                  photo.attachment
+                    ? photo.solverMode === "grade"
+                      ? "Optional note about your attempt, then send to grade..."
+                      : "Optional note about the photo, then send to solve..."
+                    : "Ask TOI any derivation, numerical formula, or Python autograd code..."
+                }
                 className="w-full resize-none bg-transparent px-4 py-3 pr-14 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none min-h-[50px] max-h-[180px] leading-relaxed"
                 rows={1}
                 disabled={isLoading}
@@ -505,7 +554,7 @@ export default function AiTutorWorkstationClient() {
               <button
                 type="button"
                 onClick={handleSend}
-                disabled={!inputPrompt.trim() || isLoading}
+                disabled={(!inputPrompt.trim() && !photo.attachment) || isLoading || photo.isPreparing}
                 className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white disabled:opacity-40 transition-all cursor-pointer active:scale-95 shadow-sm"
                 aria-label="Send query"
               >
@@ -513,9 +562,9 @@ export default function AiTutorWorkstationClient() {
               </button>
             </div>
 
-            <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
-              <span>Press ↵ to send • Shift + ↵ for new line</span>
-              <span>Full Math LaTeX ($...$ and $$...$$) supported</span>
+            <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between text-[11px] font-mono text-slate-400 px-1">
+              <span>Press ↵ to send • Shift + ↵ for new line • Ctrl/Cmd+V to paste a photo</span>
+              <span>Punjab & Federal Board marking • Full Math LaTeX supported</span>
             </div>
               </>
             )}

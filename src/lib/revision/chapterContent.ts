@@ -1,9 +1,7 @@
 import "server-only";
 
 import {
-  academyAbs,
   academyExists,
-  academyJoin,
   academyReadUtf8Sync,
   academyReaddirSync,
 } from "@/lib/content/academyPaths";
@@ -26,28 +24,26 @@ export function loadChapterRevisionSource(
   subject: string,
   chapterId: string,
 ): { title: string; markdown: string } | null {
-  const unitDir = academyAbs(grade, subject, chapterId);
-  if (!academyExists(unitDir)) return null;
+  if (!academyExists(grade, subject, chapterId)) return null;
 
   const chunks: string[] = [];
-  const chapterPath = academyJoin(unitDir, "chapter.mdx");
   let title = chapterId;
 
-  if (academyExists(chapterPath)) {
-    const raw = academyReadUtf8Sync(chapterPath);
+  if (academyExists(grade, subject, chapterId, "chapter.mdx")) {
+    const raw = academyReadUtf8Sync(grade, subject, chapterId, "chapter.mdx");
     const titleMatch = raw.match(/^title:\s*"([^"]+)"/m) || raw.match(/^title:\s*(.+)$/m);
     if (titleMatch?.[1]) title = titleMatch[1].trim();
     chunks.push(stripFrontmatter(raw));
   }
 
-  const files = academyReaddirSync(unitDir)
+  const files = academyReaddirSync(grade, subject, chapterId)
     .filter((entry) => entry.isFile() && isLessonMdx(entry.name))
     .map((entry) => entry.name)
     .sort();
 
   for (const fileName of files) {
     if (fileName === "chapter.mdx") continue;
-    const raw = academyReadUtf8Sync(academyJoin(unitDir, fileName));
+    const raw = academyReadUtf8Sync(grade, subject, chapterId, fileName);
     const lessonTitle =
       raw.match(/^title:\s*"([^"]+)"/m)?.[1] || fileName.replace(/\.mdx$/, "");
     chunks.push(`## ${lessonTitle}\n${stripFrontmatter(raw)}`);

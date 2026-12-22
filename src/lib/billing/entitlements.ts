@@ -5,6 +5,7 @@ import { hasSupabaseAdminConfig } from "@/lib/supabase/env";
 import {
   FEATURE_AI_TUTOR_PRO,
   FEATURE_REVISION_PRO,
+  FEATURE_PARENT_REPORT,
   FEATURE_STUDY_PACKS,
   PLANS,
   type PlanId,
@@ -64,7 +65,13 @@ export async function getEntitlementsForUser(
     isPaid: paid || features.includes(FEATURE_AI_TUTOR_PRO),
     features: paid
       ? Array.from(
-          new Set([...features, FEATURE_AI_TUTOR_PRO, FEATURE_STUDY_PACKS, FEATURE_REVISION_PRO]),
+          new Set([
+            ...features,
+            FEATURE_AI_TUTOR_PRO,
+            FEATURE_STUDY_PACKS,
+            FEATURE_REVISION_PRO,
+            FEATURE_PARENT_REPORT,
+          ]),
         )
       : features,
     planId: subscription?.plan_id ?? null,

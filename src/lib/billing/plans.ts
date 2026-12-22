@@ -1,6 +1,7 @@
 export const FEATURE_AI_TUTOR_PRO = "ai_tutor_pro";
 export const FEATURE_STUDY_PACKS = "study_packs";
 export const FEATURE_REVISION_PRO = "revision_pro";
+export const FEATURE_PARENT_REPORT = "parent_report";
 
 export type PlanId = "pro_monthly";
 
@@ -17,8 +18,13 @@ export const PLANS: Record<PlanId, PlanDefinition> = {
     id: "pro_monthly",
     name: "AI Tutor Pro",
     description:
-      "Higher daily and monthly AI Tutor quotas, plus paid STEM and AI study packs.",
-    features: [FEATURE_AI_TUTOR_PRO, FEATURE_STUDY_PACKS, FEATURE_REVISION_PRO],
+      "Higher daily and monthly AI Tutor quotas, paid STEM and AI study packs, revision flashcards, and a live parent weekly progress link.",
+    features: [
+      FEATURE_AI_TUTOR_PRO,
+      FEATURE_STUDY_PACKS,
+      FEATURE_REVISION_PRO,
+      FEATURE_PARENT_REPORT,
+    ],
     intervalDays: 31,
   },
 };

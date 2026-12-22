@@ -1,9 +1,7 @@
 import "server-only";
 
 import {
-  academyAbs,
   academyExists,
-  academyJoin,
   academyReadUtf8Sync,
   academyReaddirSync,
 } from "@/lib/content/academyPaths";
@@ -35,9 +33,8 @@ function titleFromSlug(slug: string): string {
 }
 
 function readChapterTitle(grade: string, subject: string, dirName: string): string {
-  const chapterPath = academyJoin(academyAbs(grade, subject, dirName), "chapter.mdx");
-  if (academyExists(chapterPath)) {
-    const raw = academyReadUtf8Sync(chapterPath);
+  if (academyExists(grade, subject, dirName, "chapter.mdx")) {
+    const raw = academyReadUtf8Sync(grade, subject, dirName, "chapter.mdx");
     const titleMatch = raw.match(/^title:\s*"([^"]+)"/m) || raw.match(/^title:\s*(.+)$/m);
     if (titleMatch?.[1]) return titleMatch[1].trim();
   }
@@ -46,10 +43,9 @@ function readChapterTitle(grade: string, subject: string, dirName: string): stri
 }
 
 function listSubjectChapters(grade: string, subject: string): RevisionCatalogChapter[] {
-  const baseDir = academyAbs(grade, subject);
-  if (!academyExists(baseDir)) return [];
+  if (!academyExists(grade, subject)) return [];
 
-  const entries = academyReaddirSync(baseDir).filter(
+  const entries = academyReaddirSync(grade, subject).filter(
     (entry) => entry.isDirectory() && !entry.name.startsWith("."),
   );
   const hasNumberedUnits = entries.some((entry) => parseNumericPrefix(entry.name).num);
@@ -80,10 +76,9 @@ export function getRevisionCatalog(): RevisionCatalog {
   const grades: RevisionCatalogGrade[] = [];
 
   for (const grade of REVISION_GRADES) {
-    const gradeDir = academyAbs(grade);
-    if (!academyExists(gradeDir)) continue;
+    if (!academyExists(grade)) continue;
     const meta = getAcademyGradeMeta(grade);
-    const subjectDirs = academyReaddirSync(gradeDir).filter(
+    const subjectDirs = academyReaddirSync(grade).filter(
       (entry) => entry.isDirectory() && !entry.name.startsWith("."),
     );
 

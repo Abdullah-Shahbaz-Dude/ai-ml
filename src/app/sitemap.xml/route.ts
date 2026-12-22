@@ -1,11 +1,16 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
-import { academyAbs, academyJoin } from "@/lib/content/academyPaths";
+import {
+  academyExists,
+  academyReadUtf8,
+  academyReaddir,
+} from "@/lib/content/academyPaths";
 import { getAllBlogSlugs } from "@/lib/content/blogData";
 import { getQuestions } from "@/lib/content/practice";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import { ACADEMY_TRACKS, trackForGrade, trackSubjectHref } from "@/lib/content/academyTracks";
+import { PRACTICALS } from "@/lib/content/practicals";
 
 function normalizeSiteUrl(input: string) {
   const trimmed = input.trim().replace(/\/+$/, "");
@@ -137,6 +142,11 @@ export async function GET() {
   add("/academy/12th", 0.85, "weekly");
   add("/academy/exam-prep", 0.85, "weekly");
   add("/revision", 0.9, "weekly");
+  add("/practicals", 0.85, "weekly");
+  for (const practical of PRACTICALS) {
+    add(`/practicals/${practical.slug}`, 0.75, "weekly");
+  }
+  add("/test-session", 0.85, "weekly");
 
   // 3. AI Lab Simulations & Workstations
   const labPaths = [
@@ -210,9 +220,8 @@ export async function GET() {
   }
 
   // 7. STEM Academy MDX Lessons, Questions, & Parts
-  const academyRoot = academyAbs();
   try {
-    const gradeDirs = await fs.readdir(academyRoot, { withFileTypes: true });
+    const gradeDirs = await academyReaddir();
 
     for (const gradeDir of gradeDirs) {
       if (!gradeDir.isDirectory()) continue;
@@ -224,8 +233,7 @@ export async function GET() {
         add(`/academy/${encodeURIComponent(grade)}`, 0.85, "weekly");
       }
 
-      const gradeAbs = academyAbs(grade);
-      const subjectDirs = await fs.readdir(gradeAbs, { withFileTypes: true });
+      const subjectDirs = await academyReaddir(grade);
 
       for (const subjectDir of subjectDirs) {
         if (!subjectDir.isDirectory()) continue;
@@ -237,8 +245,7 @@ export async function GET() {
           : `/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}`;
         add(subjectUrl, 0.8, "weekly");
 
-        const subjectAbs = academyAbs(grade, subject);
-        const moduleDirs = await fs.readdir(subjectAbs, { withFileTypes: true });
+        const moduleDirs = await academyReaddir(grade, subject);
 
         for (const moduleDir of moduleDirs) {
           if (!moduleDir.isDirectory()) continue;
@@ -247,9 +254,8 @@ export async function GET() {
           const moduleOnDisk = moduleDir.name;
           const { rest } = parseNumericPrefix(moduleOnDisk);
           const moduleParam = (rest || moduleOnDisk).trim();
-          const moduleAbs = academyAbs(grade, subject, moduleOnDisk);
 
-          const lessonFiles = (await fs.readdir(moduleAbs, { withFileTypes: true }))
+          const lessonFiles = (await academyReaddir(grade, subject, moduleOnDisk))
             .filter((f) => f.isFile() && f.name.endsWith(".mdx"))
             .map((f) => f.name);
 
@@ -258,12 +264,16 @@ export async function GET() {
             const lessonPath = `${subjectUrl}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
             add(lessonPath, 0.75, "monthly");
 
-            const questionsAbs = academyJoin(moduleAbs, `${lessonSlug}.questions.json`);
-            if (!(await fileExists(questionsAbs))) continue;
+            if (!academyExists(grade, subject, moduleOnDisk, `${lessonSlug}.questions.json`)) continue;
 
             let manifest: QuestionsManifest | null = null;
             try {
-              const raw = await fs.readFile(questionsAbs, "utf8");
+              const raw = await academyReadUtf8(
+                grade,
+                subject,
+                moduleOnDisk,
+                `${lessonSlug}.questions.json`,
+              );
               manifest = JSON.parse(raw) as QuestionsManifest;
             } catch {
               manifest = null;

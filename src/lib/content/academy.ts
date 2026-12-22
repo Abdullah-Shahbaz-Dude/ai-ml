@@ -1,7 +1,5 @@
 import {
-  academyAbs,
   academyExists,
-  academyJoin,
   academyReadUtf8Sync,
   academyReaddirSync,
 } from "@/lib/content/academyPaths";
@@ -120,10 +118,9 @@ export function getAcademySubjectTopics(
   grade: string,
   subject: string,
 ): AcademyTopicMeta[] {
-  const baseDir = academyAbs(grade, subject);
-  if (!academyExists(baseDir)) return [];
+  if (!academyExists(grade, subject)) return [];
 
-  const entries = academyReaddirSync(baseDir);
+  const entries = academyReaddirSync(grade, subject);
   const topics: AcademyTopicMeta[] = [];
 
   for (const entry of entries) {
@@ -132,8 +129,7 @@ export function getAcademySubjectTopics(
     if (isAcademyAuxiliaryMdx(entry.name)) continue;
 
     const slug = entry.name.replace(/\.mdx?$/, "");
-    const fullPath = academyJoin(baseDir, entry.name);
-    const raw = academyReadUtf8Sync(fullPath);
+    const raw = academyReadUtf8Sync(grade, subject, entry.name);
     const frontmatter = parseFrontmatter(raw);
     if (frontmatter.hidden) continue;
     if (!frontmatter.title) frontmatter.title = slug;
@@ -144,15 +140,13 @@ export function getAcademySubjectTopics(
     if (!entry.isDirectory()) continue;
     if (entry.name.startsWith(".")) continue;
 
-    const categoryDir = academyJoin(baseDir, entry.name);
-    const files = academyReaddirSync(categoryDir).filter(
+    const files = academyReaddirSync(grade, subject, entry.name).filter(
       (f) => f.isFile() && f.name.endsWith(".mdx") && !isAcademyAuxiliaryMdx(f.name),
     );
 
     for (const file of files) {
       const slug = file.name.replace(/\.mdx?$/, "");
-      const fullPath = academyJoin(categoryDir, file.name);
-      const raw = academyReadUtf8Sync(fullPath);
+      const raw = academyReadUtf8Sync(grade, subject, entry.name, file.name);
       const frontmatter = parseFrontmatter(raw);
       if (frontmatter.hidden) continue;
       if (!frontmatter.category) frontmatter.category = entry.name;
@@ -234,14 +228,20 @@ export async function getModuleTextbookMarkdown(
   subject: string,
   moduleDir: string,
 ): Promise<string | null> {
-  const unitDir = academyAbs(grade, subject, moduleDir);
-  if (!academyExists(unitDir)) return null;
+  if (!academyExists(grade, subject, moduleDir)) return null;
 
   // Only a dedicated textbook counts; the Book Pages tab shows "coming soon" otherwise
-  const textbookPath = academyJoin(unitDir, "textbook", "textbook.mdx");
-  if (!academyExists(textbookPath)) return null;
+  if (!academyExists(grade, subject, moduleDir, "textbook", "textbook.mdx")) {
+    return null;
+  }
 
-  const raw = academyReadUtf8Sync(textbookPath);
+  const raw = academyReadUtf8Sync(
+    grade,
+    subject,
+    moduleDir,
+    "textbook",
+    "textbook.mdx",
+  );
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "").trim();
   return content || null;
 }
@@ -251,10 +251,9 @@ export function getAcademySubjectModules(
   subject: string,
   hrefBase = `/academy/${grade}/${subject}`,
 ): AcademyCourseIndexModule[] {
-  const baseDir = academyAbs(grade, subject);
-  if (!academyExists(baseDir)) return [];
+  if (!academyExists(grade, subject)) return [];
 
-  const entries = academyReaddirSync(baseDir).filter(
+  const entries = academyReaddirSync(grade, subject).filter(
     (e) => e.isDirectory() && !e.name.startsWith("."),
   );
 
@@ -269,8 +268,7 @@ export function getAcademySubjectModules(
     const unitSlugParam = (rest || dir.name).trim();
     const unitTitle = titleFromSlug(rest || dir.name);
 
-    const unitDir = academyJoin(baseDir, unitSlugOnDisk);
-    const files = academyReaddirSync(unitDir).filter(
+    const files = academyReaddirSync(grade, subject, unitSlugOnDisk).filter(
       (f) => f.isFile() && f.name.endsWith(".mdx") && !isAcademyAuxiliaryMdx(f.name),
     );
 
@@ -289,7 +287,7 @@ export function getAcademySubjectModules(
 
     for (const file of files) {
       const lessonSlug = file.name.replace(/\.mdx?$/, "");
-      const raw = academyReadUtf8Sync(academyJoin(unitDir, file.name));
+      const raw = academyReadUtf8Sync(grade, subject, unitSlugOnDisk, file.name);
       const fm = parseFrontmatter(raw);
       if ((fm as any)?.hidden === true) continue;
       const code = parseLessonCodeFromSlug(lessonSlug);
@@ -345,10 +343,14 @@ export function getAcademySubjectModules(
       }
 
       for (const cand of candidateExerciseSlugs) {
-        const qPath = academyJoin(unitDir, `${cand.slug}.questions.json`);
-        if (academyExists(qPath)) {
+        if (academyExists(grade, subject, unitSlugOnDisk, `${cand.slug}.questions.json`)) {
           try {
-            const qRaw = academyReadUtf8Sync(qPath);
+            const qRaw = academyReadUtf8Sync(
+              grade,
+              subject,
+              unitSlugOnDisk,
+              `${cand.slug}.questions.json`,
+            );
             const parsed = JSON.parse(qRaw);
             if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
               questionCount = parsed.questions.length;

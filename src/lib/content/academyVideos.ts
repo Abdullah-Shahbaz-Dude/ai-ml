@@ -1,5 +1,4 @@
 import {
-  academyAbs,
   academyExists,
   academyReadUtf8Sync,
 } from "@/lib/content/academyPaths";
@@ -44,12 +43,11 @@ export function getAcademyVideos(
   grade: string,
   subject: string,
 ): AcademyVideosFile {
-  const path = academyAbs("videos", grade, `${subject}.json`);
-  if (!academyExists(path)) {
+  if (!academyExists("videos", grade, `${subject}.json`)) {
     return { channelUrl: undefined, videos: {} };
   }
   try {
-    const raw = academyReadUtf8Sync(path);
+    const raw = academyReadUtf8Sync("videos", grade, `${subject}.json`);
     const parsed = JSON.parse(raw) as AcademyVideosFile;
     return {
       channelUrl: parsed.channelUrl,
