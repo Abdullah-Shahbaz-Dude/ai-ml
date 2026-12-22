@@ -83,6 +83,13 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "Quizzes",
       },
       {
+        title: "Board Test Session",
+        desc: "Past-paper frequency radar & AI BISE mock papers",
+        href: "/test-session",
+        icon: "timer",
+        badge: "New",
+      },
+      {
         title: "Online Classes",
         desc: "Join the waitlist · first batch opening soon",
         href: "/live-classes",
@@ -349,6 +356,23 @@ const SEARCH_DATA = [
       "formula",
       "matric",
       "fsc",
+    ],
+  },
+  {
+    title: "AI Board Test Session & Frequency Predictor",
+    description:
+      "Past-paper frequency radar, free chapter preview, and Pro BISE mock papers with timed marking",
+    category: "Exam Prep",
+    url: "/test-session",
+    keywords: [
+      "test session",
+      "mock paper",
+      "frequency",
+      "bise",
+      "fbise",
+      "predictor",
+      "printable",
+      "pdf",
     ],
   },
   {
