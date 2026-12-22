@@ -405,6 +405,13 @@ export default function AcademyHubClient() {
                   <span className="text-[#00D2B4] font-mono text-xs">→</span>
                 </Link>
                 <Link
+                  href="/paper-grader"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white border border-slate-200/70 dark:border-[#222222] transition-all hover:bg-slate-50 dark:hover:bg-[#1A1A1A] shadow-sm active:scale-95 cursor-pointer"
+                >
+                  <span>Paper Grader</span>
+                  <span className="text-[#00D2B4] font-mono text-xs">→</span>
+                </Link>
+                <Link
                   href="/live-classes"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] dark:text-slate-950 transition-all hover:bg-[#00c2a6] shadow-sm active:scale-95 cursor-pointer"
                 >
@@ -662,7 +669,7 @@ export default function AcademyHubClient() {
             </div>
           ) : (
             /* Board Exam Prep Content Card */
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#E6FAF7] dark:bg-[#00D2B4]/15 border border-[#B3F2E9] dark:border-[#00D2B4]/30 text-xs font-mono font-bold text-[#00A890] dark:text-[#00D2B4]">
@@ -750,6 +757,29 @@ export default function AcademyHubClient() {
                     className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
                   >
                     <span>Open Test Session</span>
+                    <span className="font-mono text-[#00D2B4]">→</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-7 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-0.5 rounded-full bg-[#E6FAF7] dark:bg-[#00D2B4]/15 border border-[#B3F2E9] dark:border-[#00D2B4]/30 text-xs font-mono font-bold text-[#00A890] dark:text-[#00D2B4]">
+                    <span>HANDWRITTEN SHEETS</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">
+                    Paper Presentation Grader
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    Snap a handwritten answer and get a strict BISE presentation mark, deduction checklist, and Topper Format rewrite.
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-[#1A1A1A]">
+                  <Link
+                    href="/paper-grader"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
+                  >
+                    <span>Open Paper Grader</span>
                     <span className="font-mono text-[#00D2B4]">→</span>
                   </Link>
                 </div>

@@ -339,13 +339,22 @@ export function ExamPrepPortal() {
                 Official SLO-aligned mock quizzes, chapter-wise drills, verified pairing schemes,
                 and past-paper guess questions for FBISE, Punjab, Sindh & KPK STEM students.
               </p>
-              <Link
-                href="/test-session"
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white"
-              >
-                Open past-paper frequency radar & AI test session
-                <span className="text-[#00D2B4]">→</span>
-              </Link>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link
+                  href="/test-session"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white"
+                >
+                  Open past-paper frequency radar & AI test session
+                  <span className="text-[#00D2B4]">→</span>
+                </Link>
+                <Link
+                  href="/paper-grader"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] dark:border-[#2A2A2A] dark:bg-[#121212] dark:text-white"
+                >
+                  Grade a handwritten answer sheet
+                  <span className="text-[#00D2B4]">→</span>
+                </Link>
+              </div>
             </div>
           </div>
         </section>
