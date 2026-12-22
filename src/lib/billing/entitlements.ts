@@ -2,7 +2,13 @@ import "server-only";
 
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { hasSupabaseAdminConfig } from "@/lib/supabase/env";
-import { FEATURE_AI_TUTOR_PRO, FEATURE_STUDY_PACKS, PLANS, type PlanId } from "./plans";
+import {
+  FEATURE_AI_TUTOR_PRO,
+  FEATURE_REVISION_PRO,
+  FEATURE_STUDY_PACKS,
+  PLANS,
+  type PlanId,
+} from "./plans";
 
 export type EntitlementSnapshot = {
   isPaid: boolean;
@@ -57,7 +63,9 @@ export async function getEntitlementsForUser(
   return {
     isPaid: paid || features.includes(FEATURE_AI_TUTOR_PRO),
     features: paid
-      ? Array.from(new Set([...features, FEATURE_AI_TUTOR_PRO, FEATURE_STUDY_PACKS]))
+      ? Array.from(
+          new Set([...features, FEATURE_AI_TUTOR_PRO, FEATURE_STUDY_PACKS, FEATURE_REVISION_PRO]),
+        )
       : features,
     planId: subscription?.plan_id ?? null,
     status: subscription?.status ?? null,

@@ -136,6 +136,7 @@ export async function GET() {
   add("/academy/11th", 0.85, "weekly");
   add("/academy/12th", 0.85, "weekly");
   add("/academy/exam-prep", 0.85, "weekly");
+  add("/revision", 0.9, "weekly");
 
   // 3. AI Lab Simulations & Workstations
   const labPaths = [

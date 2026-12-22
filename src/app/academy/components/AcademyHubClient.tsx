@@ -398,6 +398,13 @@ export default function AcademyHubClient() {
                   <span className="text-[#00D2B4] font-mono text-xs">→</span>
                 </Link>
                 <Link
+                  href="/revision"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white border border-slate-200/70 dark:border-[#222222] transition-all hover:bg-slate-50 dark:hover:bg-[#1A1A1A] shadow-sm active:scale-95 cursor-pointer"
+                >
+                  <span>Revision Flashcards</span>
+                  <span className="text-[#00D2B4] font-mono text-xs">→</span>
+                </Link>
+                <Link
                   href="/live-classes"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-6 py-3.5 text-sm font-extrabold text-[#0F172A] dark:text-slate-950 transition-all hover:bg-[#00c2a6] shadow-sm active:scale-95 cursor-pointer"
                 >

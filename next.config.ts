@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
 
   outputFileTracingIncludes: {
     "/academy/**": ["./content/academy/**/*"],
+    "/revision": ["./content/academy/**/*"],
+    "/api/revision": ["./content/academy/**/*"],
+    "/api/revision/**": ["./content/academy/**/*"],
     "/ai-ml/math-for-ai/**": ["./content/academy/ai-ml/**/*"],
     "/ai-ml/machine-learning/**": ["./content/academy/ml/**/*"],
     "/ai-ml/deep-learning/**": ["./content/academy/dl/**/*"],

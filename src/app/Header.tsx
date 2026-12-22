@@ -83,6 +83,13 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "Quizzes",
       },
       {
+        title: "Revision Flashcards & Recaps",
+        desc: "SM-2 flashcards and 3-minute English + Urdu audio",
+        href: "/revision",
+        icon: "style",
+        badge: "Study",
+      },
+      {
         title: "Online Classes",
         desc: "Join the waitlist · first batch opening soon",
         href: "/live-classes",
@@ -331,6 +338,24 @@ function getStemSubjectHref(
 
 // Comprehensive search data - all content across the website
 const SEARCH_DATA = [
+  {
+    title: "Smart Revision Flashcards & Audio Recaps",
+    description:
+      "Board-exam flashcards, SM-2 spaced repetition, and 3-minute English + Urdu chapter recaps",
+    category: "Revision",
+    url: "/revision",
+    keywords: [
+      "revision",
+      "flashcards",
+      "audio",
+      "recap",
+      "urdu",
+      "spaced",
+      "repetition",
+      "notes",
+      "photo",
+    ],
+  },
   {
     title: "Pakistani Board Exam Prep & SLO MCQs",
     description:
@@ -1528,6 +1553,7 @@ export default function Header() {
                   "/about",
                   "/ai-lab",
                   "/practice",
+                  "/revision",
                 ].some((p) => pathname.startsWith(p)) ||
                 pathname.includes("/academy/exam-prep")
                   ? "text-[#0F172A] font-bold"
