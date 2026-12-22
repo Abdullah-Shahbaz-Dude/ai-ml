@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
-import { checkRateLimit, clientIp } from "@/lib/rateLimit";
+import { consumeAiQuota } from "@/lib/ai/quota";
+import { getGeminiApiKey, getGeminiFallbackModels, getLockedGeminiModel } from "@/lib/ai/gemini";
 
 export const runtime = "nodejs";
 
@@ -8,7 +9,6 @@ const MAX_MESSAGES = 50;
 const MAX_MESSAGE_CHARS = 8000;
 const MAX_CONTEXT_CHARS = 4000;
 const MAX_ROLE_CHARS = 40;
-const MAX_MODEL_CHARS = 100;
 
 const ROLE_PROMPTS: Record<string, string> = {
   problem_solver: `You are the "Step-by-Step Problem Solver & Derivation Master" for Theory of Intelligence / TOI.
@@ -73,28 +73,18 @@ function buildSystemInstruction(role: string = "mentor", context: string = ""): 
 
 export async function POST(req: NextRequest) {
   try {
-    if (!checkRateLimit(`chat:${clientIp(req)}`, 20, 60_000)) {
-      return NextResponse.json(
-        { error: "Too many requests. Please wait a moment and try again." },
-        { status: 429 }
-      );
+    const quota = await consumeAiQuota(req, "chat");
+    if (!quota.ok) {
+      return NextResponse.json({ error: quota.error }, { status: quota.status });
     }
 
     const body = await req.json();
-    const {
-      messages,
-      message,
-      role = "mentor",
-      model = "gemini-2.5-flash",
-      context = "",
-    } = body;
+    const { messages, message, role = "mentor", context = "" } = body;
 
     const safeRole =
-      typeof role === "string" && role.length <= MAX_ROLE_CHARS ? role : "mentor";
-    const safeModel =
-      typeof model === "string" && model.length <= MAX_MODEL_CHARS
-        ? model
-        : "gemini-2.5-flash";
+      typeof role === "string" && role.length <= MAX_ROLE_CHARS && ROLE_PROMPTS[role]
+        ? role
+        : "mentor";
     const safeContext =
       typeof context === "string" ? context.slice(0, MAX_CONTEXT_CHARS) : "";
 
@@ -102,7 +92,7 @@ export async function POST(req: NextRequest) {
     if (messages && Array.isArray(messages)) {
       dictMessages = messages
         .slice(-MAX_MESSAGES)
-        .map((m: any) => ({
+        .map((m: { role?: string; content?: unknown }) => ({
           role: m?.role === "assistant" || m?.role === "model" ? "model" : "user",
           content:
             typeof m?.content === "string"
@@ -123,31 +113,24 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+    const apiKey = getGeminiApiKey();
     if (!apiKey) {
-      return NextResponse.json({
-        reply: "⚠️ GEMINI_API_KEY is not configured on the server. Please add your GEMINI_API_KEY to `.env` to enable the live AI Tutor.",
-        model: "offline-mock",
-        role: safeRole,
-      });
+      return NextResponse.json(
+        { error: "GEMINI_API_KEY is not configured on the server." },
+        { status: 503 },
+      );
     }
 
     const ai = new GoogleGenAI({ apiKey });
     const systemInstruction = buildSystemInstruction(safeRole, safeContext);
 
-    // Format contents
     const contents = dictMessages.map((m) => ({
       role: m.role,
       parts: [{ text: m.content }],
     }));
 
-    // Candidate fallback models
-    const candidateModels = Array.from(
-      new Set([safeModel, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"])
-    );
-
-    let lastError: any = null;
-    for (const cand of candidateModels) {
+    let lastError: unknown = null;
+    for (const cand of getGeminiFallbackModels()) {
       try {
         const response = await ai.models.generateContent({
           model: cand,
@@ -163,6 +146,7 @@ export async function POST(req: NextRequest) {
             reply: response.text,
             model: cand,
             role: safeRole,
+            tier: quota.tier,
           });
         }
       } catch (err) {
@@ -172,14 +156,23 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(
-      { error: lastError?.message || "All Gemini candidate models failed." },
+      {
+        error:
+          lastError instanceof Error
+            ? lastError.message
+            : "All Gemini candidate models failed.",
+      },
       { status: 500 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in /api/chat route:", error);
     return NextResponse.json(
-      { error: error?.message || "Internal server error" },
+      { error: error instanceof Error ? error.message : "Internal server error" },
       { status: 500 }
     );
   }
+}
+
+export async function GET() {
+  return NextResponse.json({ model: getLockedGeminiModel() });
 }

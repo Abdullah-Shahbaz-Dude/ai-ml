@@ -23,7 +23,6 @@ import {
 import {
   useGeminiChat,
   ChatRole,
-  GeminiModelId,
   getPageSuggestions,
 } from "@/lib/useGeminiChat";
 import { ChatMessageBubble } from "@/components/ChatMessageBubble";
@@ -72,43 +71,6 @@ const ROLES: Array<{
   },
 ];
 
-const MODELS: Array<{
-  id: GeminiModelId;
-  label: string;
-  tag: string;
-  desc: string;
-  badge: string;
-}> = [
-  {
-    id: "gemini-3.8-flash",
-    label: "Gemini 3.8 Flash",
-    tag: "Recommended",
-    desc: "Next-gen low latency derivations, code analysis & STEM mentor",
-    badge: "Fast & Sharp",
-  },
-  {
-    id: "gemini-3-flash-preview",
-    label: "Gemini 3 Flash",
-    tag: "Preview",
-    desc: "Active preview endpoint with cutting-edge reasoning",
-    badge: "Latest",
-  },
-  {
-    id: "gemini-2.5-flash",
-    label: "Gemini 2.5 Flash",
-    tag: "Ultra-Fast",
-    desc: "Low latency derivations, code analysis & general STEM mentor",
-    badge: "1M Context",
-  },
-  {
-    id: "gemini-2.5-pro",
-    label: "Gemini 2.5 Pro",
-    tag: "Deep Reasoning",
-    desc: "Extended mathematical thinking & complex multivariable proofs",
-    badge: "Deep Thinking",
-  },
-];
-
 export default function AiTutorWorkstationClient() {
   const suggestions = getPageSuggestions("/ai-tutor");
   const [inputPrompt, setInputPrompt] = useState("");
@@ -118,7 +80,6 @@ export default function AiTutorWorkstationClient() {
 
   // Near-chat dropdown popovers
   const [inputPersonaMenuOpen, setInputPersonaMenuOpen] = useState(false);
-  const [inputModelMenuOpen, setInputModelMenuOpen] = useState(false);
 
   const {
     sessions,
@@ -131,7 +92,6 @@ export default function AiTutorWorkstationClient() {
     role,
     setRole,
     model,
-    setModel,
     sendMessage,
     clearHistory,
   } = useGeminiChat();
@@ -156,7 +116,6 @@ export default function AiTutorWorkstationClient() {
   useEffect(() => {
     const handleClickOutside = () => {
       setInputPersonaMenuOpen(false);
-      setInputModelMenuOpen(false);
     };
     window.addEventListener("click", handleClickOutside);
     return () => window.removeEventListener("click", handleClickOutside);
@@ -179,7 +138,6 @@ export default function AiTutorWorkstationClient() {
   };
 
   const currentRoleObj = ROLES.find((r) => r.id === role) || ROLES[0];
-  const currentModelObj = MODELS.find((m) => m.id === model) || MODELS[0];
 
   return (
     <div className="flex h-full w-full overflow-hidden bg-[#f7f9fb] text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
@@ -432,7 +390,6 @@ export default function AiTutorWorkstationClient() {
                       type="button"
                       onClick={() => {
                         setInputPersonaMenuOpen((prev) => !prev);
-                        setInputModelMenuOpen(false);
                       }}
                       className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200/80 text-slate-800 transition cursor-pointer"
                     >
@@ -477,51 +434,13 @@ export default function AiTutorWorkstationClient() {
 
                   {/* Near-Chat Model Selector Pill */}
                   <div className="relative">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setInputModelMenuOpen((prev) => !prev);
-                        setInputPersonaMenuOpen(false);
-                      }}
-                      className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200/80 text-slate-800 transition cursor-pointer"
+                    <div
+                      className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold bg-slate-100 text-slate-800"
+                      title="The server selects the Gemini model. Client model names are ignored."
                     >
                       <Cpu className="h-3 w-3 text-[#00A890]" />
-                      <span>{currentModelObj.label}</span>
-                      <ChevronDown className="h-3 w-3 text-slate-400" />
-                    </button>
-
-                    {inputModelMenuOpen && (
-                      <div className="absolute left-0 bottom-full mb-1.5 w-60 rounded-xl border border-slate-200 bg-white p-2 shadow-xl z-50">
-                        <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-2 pb-1 border-b border-slate-100 mb-1">
-                          Switch Model
-                        </div>
-                        {MODELS.map((m) => (
-                          <button
-                            key={m.id}
-                            type="button"
-                            onClick={() => {
-                              setModel(m.id);
-                              setInputModelMenuOpen(false);
-                            }}
-                            className={`w-full flex items-center justify-between rounded-lg px-2 py-1.5 text-xs text-left cursor-pointer ${
-                              model === m.id
-                                ? "bg-[#0F172A] text-white font-bold"
-                                : "text-slate-700 hover:bg-slate-50"
-                            }`}
-                          >
-                            <div>
-                              <div>{m.label}</div>
-                              <div className="text-[9px] text-slate-400 font-normal">
-                                {m.tag}
-                              </div>
-                            </div>
-                            {model === m.id && (
-                              <Check className="h-3.5 w-3.5 text-[#00D2B4]" />
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                      <span>Server model</span>
+                    </div>
                   </div>
                 </div>
 

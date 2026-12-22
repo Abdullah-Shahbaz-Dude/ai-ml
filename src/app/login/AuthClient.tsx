@@ -5,6 +5,12 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import logo from "../logo.png";
+import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+
+function getSafeRedirect(value: string | null): string {
+  if (value && value.startsWith("/") && !value.startsWith("//")) return value;
+  return "/ai-ml";
+}
 
 export default function AuthClient() {
   const router = useRouter();
@@ -16,7 +22,6 @@ export default function AuthClient() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
   const [role, setRole] = useState("student");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,11 +31,17 @@ export default function AuthClient() {
     if (searchParams.get("tab") === "signup") {
       setMode("signup");
     }
+    if (searchParams.get("error") === "auth_callback") {
+      setError("Sign-in could not be completed. Please try again.");
+    }
   }, [searchParams]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const redirectUrl = getSafeRedirect(searchParams.get("redirect"));
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setSuccess(null);
 
     if (!email || !email.includes("@")) {
       setError("Please enter a valid email address.");
@@ -49,70 +60,97 @@ export default function AuthClient() {
 
     setLoading(true);
 
-    setTimeout(() => {
-      setLoading(false);
-      const user = {
-        name: mode === "signup" ? fullName.trim() : email.split("@")[0],
-        email: email.trim(),
-        role: mode === "signup" ? role : "learner",
-        signedInAt: Date.now(),
-      };
+    try {
+      const supabase = createBrowserSupabaseClient();
 
-      try {
-        localStorage.setItem("aiml_auth_user", JSON.stringify(user));
-        window.dispatchEvent(new CustomEvent("aiml_auth_changed"));
+      if (mode === "signup") {
+        const { data, error: signUpError } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: {
+            data: {
+              full_name: fullName.trim(),
+              learning_track: role,
+            },
+            emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectUrl)}`,
+          },
+        });
+        if (signUpError) throw signUpError;
 
-        if (mode === "signup") {
-          fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({
-              access_key: "f8164ab3-3d37-4779-a15c-a598216f159b",
-              subject: `🎓 New Student Registration: ${fullName.trim()}`,
-              from_name: fullName.trim(),
-              replyto: email.trim(),
-              email: email.trim(),
-              message: `A new student has registered on Theory of Intelligence:\n\nName: ${fullName.trim()}\nEmail: ${email.trim()}\nSelected Track/Role: ${role}\nTimestamp: ${new Date().toISOString()}`,
-            }),
-          }).catch(() => {});
+        if (!data.session) {
+          setSuccess("Account created. Check your email to confirm your address, then sign in.");
+          setLoading(false);
+          return;
         }
-      } catch {}
+      } else {
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
+        if (signInError) throw signInError;
+      }
 
       setSuccess(
         mode === "signup"
           ? "Account created successfully! Redirecting..."
           : "Signed in successfully! Redirecting..."
       );
-
-      setTimeout(() => {
-        const redirectUrl = searchParams.get("redirect") || "/ai-ml";
-        router.push(redirectUrl);
-      }, 700);
-    }, 600);
+      router.push(redirectUrl);
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Authentication failed.");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const handleSocialLogin = (provider: "Google" | "GitHub") => {
+  const handleSocialLogin = async (provider: "google" | "github") => {
     setLoading(true);
-    setTimeout(() => {
+    setError(null);
+    try {
+      const supabase = createBrowserSupabaseClient();
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectUrl)}`,
+        },
+      });
+      if (oauthError) throw oauthError;
+    } catch (err) {
       setLoading(false);
-      const user = {
-        name: provider === "Google" ? "Learner (Google)" : "Developer (GitHub)",
-        email: `user@${provider.toLowerCase()}.com`,
-        role: "developer",
-        signedInAt: Date.now(),
-      };
-      try {
-        localStorage.setItem("aiml_auth_user", JSON.stringify(user));
-        window.dispatchEvent(new CustomEvent("aiml_auth_changed"));
-      } catch {}
-      router.push("/ai-ml");
-    }, 500);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Social sign-in is not configured. Enable the provider in the Supabase dashboard.",
+      );
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    setError(null);
+    setSuccess(null);
+    if (!email || !email.includes("@")) {
+      setError("Enter your email address first, then request a reset link.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const supabase = createBrowserSupabaseClient();
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/login")}`,
+      });
+      if (resetError) throw resetError;
+      setSuccess("If that email is registered, a password reset link has been sent.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to send reset email.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="min-h-screen w-full bg-[#f7f9fb] flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-[#0F172A] selection:bg-[#CCFBF1] selection:text-[#0F766E]">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        {/* Brand Logo & Heading */}
         <div className="flex flex-col items-center text-center">
           <Link
             href="/"
@@ -150,7 +188,6 @@ export default function AuthClient() {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
         <div className="bg-white py-8 px-6 sm:px-10 shadow-xl shadow-slate-200/50 rounded-3xl border border-slate-200/80">
-          {/* Mode Switcher Tabs */}
           <div className="grid grid-cols-2 p-1 mb-6 bg-slate-100 rounded-xl border border-slate-200/60 text-xs font-bold">
             <button
               type="button"
@@ -246,7 +283,7 @@ export default function AuthClient() {
                 {mode === "signin" && (
                   <button
                     type="button"
-                    onClick={() => alert("Password reset link sent to your email address.")}
+                    onClick={handleForgotPassword}
                     className="text-xs font-semibold text-[#00A890] hover:text-[#0F766E] transition-colors cursor-pointer"
                   >
                     Forgot password?
@@ -293,21 +330,6 @@ export default function AuthClient() {
               </div>
             )}
 
-            <div className="flex items-center justify-between pt-1">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-[#0F172A] focus:ring-[#00D2B4]"
-                />
-                <span className="text-xs font-medium text-slate-600">
-                  Keep me signed in
-                </span>
-              </label>
-            </div>
-
-            {/* Primary Action: Solid Obsidian Black Button */}
             <div className="pt-2">
               <button
                 type="submit"
@@ -330,7 +352,6 @@ export default function AuthClient() {
             </div>
           </form>
 
-          {/* Social Sign-In Divider */}
           <div className="mt-6">
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
@@ -344,8 +365,9 @@ export default function AuthClient() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={() => handleSocialLogin("Google")}
-                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white py-2.5 px-4 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer"
+                onClick={() => handleSocialLogin("google")}
+                disabled={loading}
+                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white py-2.5 px-4 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer disabled:opacity-70"
               >
                 <svg className="h-4 w-4" viewBox="0 0 24 24">
                   <path
@@ -370,8 +392,9 @@ export default function AuthClient() {
 
               <button
                 type="button"
-                onClick={() => handleSocialLogin("GitHub")}
-                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white py-2.5 px-4 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer"
+                onClick={() => handleSocialLogin("github")}
+                disabled={loading}
+                className="flex items-center justify-center gap-2 rounded-xl border border-slate-200/80 bg-white py-2.5 px-4 text-xs font-bold text-slate-700 shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer disabled:opacity-70"
               >
                 <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                   <path
@@ -386,15 +409,14 @@ export default function AuthClient() {
           </div>
         </div>
 
-        {/* Footer info */}
         <p className="mt-8 text-center text-xs text-slate-500 font-sans">
           By signing in, you agree to our{" "}
-          <Link href="/about" className="underline hover:text-slate-800">
+          <Link href="/terms" className="underline hover:text-slate-800">
             Terms of Service
           </Link>{" "}
           and{" "}
-          <Link href="/about" className="underline hover:text-slate-800">
-            First-Principles Open Pedagogy
+          <Link href="/privacy" className="underline hover:text-slate-800">
+            Privacy Policy
           </Link>
           .
         </p>

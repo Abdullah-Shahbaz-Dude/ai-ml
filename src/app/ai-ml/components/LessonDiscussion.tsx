@@ -94,277 +94,6 @@ function getRandomColor(name: string): string {
   return AVATAR_COLORS[idx];
 }
 
-function getStarterComments(lessonTitle: string, tab: ReaderTab = "theory"): LessonComment[] {
-  if (tab === "exercise") {
-    return [
-      {
-        id: "seed-ex-1",
-        author: "Marcus Chen",
-        role: "Student",
-        avatarColor: "from-blue-600 to-indigo-600",
-        createdAt: "1 day ago",
-        content: `For the coding challenge in this exercise, I initially wrote a nested loop, but refactoring with a lookup set dropped the execution time from O(n²) to O(n).`,
-        upvotes: 7,
-        userUpvoted: false,
-        replies: [
-          {
-            id: "seed-ex-reply-1",
-            author: "Elena Vance",
-            role: "Mentor",
-            avatarColor: "from-purple-600 to-indigo-600",
-            createdAt: "20 hours ago",
-            content: `Excellent optimization, Marcus! Set hashing in Python provides amortized O(1) membership checks, which is the idiomatic way to solve lookup challenges.`,
-            upvotes: 4,
-            userUpvoted: false,
-          },
-        ],
-      },
-      {
-        id: "seed-ex-2",
-        author: "Zainab Malik",
-        role: "Student",
-        avatarColor: "from-emerald-600 to-teal-600",
-        createdAt: "2 days ago",
-        content: `On the multiple-choice question about mutable defaults, remember that default arguments are evaluated once when the function is defined, not every time it is called!`,
-        upvotes: 5,
-        userUpvoted: false,
-        replies: [
-          {
-            id: "seed-ex-reply-2",
-            author: "Devon Miller",
-            role: "Contributor",
-            avatarColor: "from-amber-600 to-orange-600",
-            createdAt: "1 day ago",
-            content: `Spot on, Zainab! That's one of the classic Python pitfalls. Always default to \`None\` and initialize inside the function body if needed.`,
-            upvotes: 3,
-            userUpvoted: false,
-          },
-        ],
-      },
-    ];
-  }
-
-  if (tab === "examples") {
-    return [
-      {
-        id: "seed-eg-1",
-        author: "David Kim",
-        role: "Student",
-        avatarColor: "from-emerald-600 to-teal-600",
-        createdAt: "1 day ago",
-        content: `In Example 2, the idiomatic use of \`enumerate(..., start=1)\` and zip packing made the loop so readable. Much cleaner than manual indexing.`,
-        upvotes: 6,
-        userUpvoted: false,
-        replies: [
-          {
-            id: "seed-eg-reply-1",
-            author: "Elena Vance",
-            role: "Mentor",
-            avatarColor: "from-purple-600 to-indigo-600",
-            createdAt: "16 hours ago",
-            content: `Clean readability is central to PEP 20 (The Zen of Python). Eliminating counter variables avoids off-by-one errors completely.`,
-            upvotes: 4,
-            userUpvoted: false,
-          },
-        ],
-      },
-      {
-        id: "seed-eg-2",
-        author: "Sofia Torres",
-        role: "Student",
-        avatarColor: "from-violet-600 to-purple-600",
-        createdAt: "3 days ago",
-        content: `Has anyone adapted Example 3 for asynchronous streaming pipelines? Wondering if generator expressions keep memory consumption strictly bounded.`,
-        upvotes: 4,
-        userUpvoted: false,
-        replies: [
-          {
-            id: "seed-eg-reply-2",
-            author: "Alex Rivera",
-            role: "Student",
-            avatarColor: "from-blue-600 to-indigo-600",
-            createdAt: "2 days ago",
-            content: `Yes! Combining \`async for\` with an async generator worked seamlessly and kept memory flat when iterating through large records.`,
-            upvotes: 3,
-            userUpvoted: false,
-          },
-        ],
-      },
-    ];
-  }
-
-  if (tab === "lab") {
-    return [
-      {
-        id: "seed-lab-1",
-        author: "Jordan Lee",
-        role: "Student",
-        avatarColor: "from-cyan-600 to-blue-600",
-        createdAt: "1 day ago",
-        content: `The interactive Pyodide playground runs right in WebAssembly! Being able to tweak the parameters directly in the sandbox without leaving the lesson is super fast.`,
-        upvotes: 8,
-        userUpvoted: false,
-        replies: [
-          {
-            id: "seed-lab-reply-1",
-            author: "Elena Vance",
-            role: "Mentor",
-            avatarColor: "from-purple-600 to-indigo-600",
-            createdAt: "14 hours ago",
-            content: `Tip for the lab: you can also test edge conditions like empty collections or negative values directly in the code editor to verify your assertions!`,
-            upvotes: 5,
-            userUpvoted: false,
-          },
-        ],
-      },
-      {
-        id: "seed-lab-2",
-        author: "Lucas Bennett",
-        role: "Student",
-        avatarColor: "from-amber-600 to-orange-600",
-        createdAt: "2 days ago",
-        content: `If you get a \`NameError\` in the interactive editor, ensure you hit 'Run Code' on the prerequisite definition block first so the scope is populated.`,
-        upvotes: 5,
-        userUpvoted: false,
-        replies: [
-          {
-            id: "seed-lab-reply-2",
-            author: "Devon Miller",
-            role: "Contributor",
-            avatarColor: "from-rose-600 to-pink-600",
-            createdAt: "1 day ago",
-            content: `Exactly. Pyodide preserves state across executions in the same browser session, so subsequent code cells share the global namespace.`,
-            upvotes: 4,
-            userUpvoted: false,
-          },
-        ],
-      },
-    ];
-  }
-
-  if (tab === "lecture") {
-    return [
-      {
-        id: "seed-lec-1",
-        author: "Amina Yusuf",
-        role: "Student",
-        avatarColor: "from-purple-600 to-indigo-600",
-        createdAt: "2 days ago",
-        content: `The visual walkthrough around 04:15 really clarified how memory allocation and reference counting work under the hood.`,
-        upvotes: 6,
-        userUpvoted: false,
-        replies: [
-          {
-            id: "seed-lec-reply-1",
-            author: "Elena Vance",
-            role: "Mentor",
-            avatarColor: "from-emerald-600 to-teal-600",
-            createdAt: "1 day ago",
-            content: `Visual diagrams make all the difference for abstract concepts! Feel free to pause and test the same snippet directly in the Lab tab.`,
-            upvotes: 4,
-            userUpvoted: false,
-          },
-        ],
-      },
-      {
-        id: "seed-lec-2",
-        author: "Christopher Davis",
-        role: "Student",
-        avatarColor: "from-blue-600 to-indigo-600",
-        createdAt: "3 days ago",
-        content: `Great lecture delivery. The architectural comparison table presented halfway through gave a really clear mental model of trade-offs.`,
-        upvotes: 5,
-        userUpvoted: false,
-      },
-    ];
-  }
-
-  if (tab === "quiz") {
-    return [
-      {
-        id: "seed-qz-1",
-        author: "Tariq Mahmood",
-        role: "Student",
-        avatarColor: "from-rose-600 to-pink-600",
-        createdAt: "1 day ago",
-        content: `Question 2 was a great trick question—it tested operator precedence between bitwise and comparison operators. Make sure to use parentheses!`,
-        upvotes: 7,
-        userUpvoted: false,
-        replies: [
-          {
-            id: "seed-qz-reply-1",
-            author: "Elena Vance",
-            role: "Mentor",
-            avatarColor: "from-purple-600 to-indigo-600",
-            createdAt: "18 hours ago",
-            content: `Great catch, Tariq! In Python, comparison operators like \`<, >\` have higher precedence than bitwise operators \`&, |\`, which catches many people off guard.`,
-            upvotes: 4,
-            userUpvoted: false,
-          },
-        ],
-      },
-      {
-        id: "seed-qz-2",
-        author: "Rachel Green",
-        role: "Student",
-        avatarColor: "from-emerald-600 to-teal-600",
-        createdAt: "2 days ago",
-        content: `Scored 100% on the diagnostic quiz after working through the exercises and theory tab! Excellent knowledge check for this unit.`,
-        upvotes: 6,
-        userUpvoted: false,
-      },
-    ];
-  }
-
-  // Default: theory tab
-  return [
-    {
-      id: "seed-comm-1",
-      author: "Alex Rivera",
-      role: "Student",
-      avatarColor: "from-blue-600 to-indigo-600",
-      createdAt: "1 day ago",
-      content: `Really helpful foundational walkthrough on ${lessonTitle}! Understanding the conceptual invariants and why this architecture was chosen makes the practical code much easier to reason about.`,
-      upvotes: 6,
-      userUpvoted: false,
-      replies: [
-        {
-          id: "seed-reply-1",
-          author: "Elena Vance",
-          role: "Mentor",
-          avatarColor: "from-purple-600 to-indigo-600",
-          createdAt: "18 hours ago",
-          content: `Glad it resonated, Alex! When you understand the conceptual invariant, adapting it across different domains becomes second nature.`,
-          upvotes: 3,
-          userUpvoted: false,
-        },
-      ],
-    },
-    {
-      id: "seed-comm-2",
-      author: "Priya Sharma",
-      role: "Student",
-      avatarColor: "from-emerald-600 to-teal-600",
-      createdAt: "3 days ago",
-      content: `Quick question: In Python 3.10+, does pattern matching replace standard \`if/elif/else\` blocks completely for this pattern, or should we still stick to standard idioms?`,
-      upvotes: 4,
-      userUpvoted: false,
-      replies: [
-        {
-          id: "seed-reply-2",
-          author: "Devon Miller",
-          role: "Contributor",
-          avatarColor: "from-amber-600 to-orange-600",
-          createdAt: "2 days ago",
-          content: `Standard \`if/elif/else\` remains best for simple boolean decisions. Pattern matching (\`match/case\`) shines when deconstructing nested data structures, tuples, or dictionaries!`,
-          upvotes: 5,
-          userUpvoted: false,
-        },
-      ],
-    },
-  ];
-}
-
 export default function LessonDiscussion({
   lessonKey,
   lessonTitle,
@@ -407,23 +136,43 @@ export default function LessonDiscussion({
   useEffect(() => {
     setMounted(true);
     try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved) {
-        setComments(JSON.parse(saved));
-      } else {
-        const seed = getStarterComments(lessonTitle, activeTab);
-        setComments(seed);
-        localStorage.setItem(storageKey, JSON.stringify(seed));
-      }
       const savedAuthor = localStorage.getItem("aiml_comment_author");
       if (savedAuthor) {
         setAuthorName(savedAuthor);
         setReplyAuthor(savedAuthor);
       }
-    } catch {
-      setComments(getStarterComments(lessonTitle, activeTab));
-    }
-  }, [storageKey, lessonTitle, activeTab]);
+    } catch {}
+
+    let cancelled = false;
+    fetch(`/api/comments?slug=${encodeURIComponent(lessonKey)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (cancelled) return;
+        if (data?.success && Array.isArray(data.comments) && data.comments.length > 0) {
+          setComments(
+            data.comments.map((comment: { id: string; authorName: string; content: string; createdAt: string }) => ({
+              id: comment.id,
+              author: comment.authorName,
+              role: "Student" as const,
+              avatarColor: getRandomColor(comment.authorName),
+              createdAt: comment.createdAt,
+              content: comment.content,
+              upvotes: 0,
+              replies: [],
+            })),
+          );
+        } else {
+          setComments([]);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setComments([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storageKey, lessonTitle, activeTab, lessonKey]);
 
   const saveComments = (newComments: LessonComment[]) => {
     setComments(newComments);
