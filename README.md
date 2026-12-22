@@ -28,7 +28,7 @@ The migration creates `profiles`, `subscriptions`, `entitlements`, `payment_even
 
 ### 2. Gemini
 
-Set `GEMINI_API_KEY` as a server-only Vercel env var. Do not set `NEXT_PUBLIC_GEMINI_API_KEY`. Model selection is locked on the server (`GEMINI_MODEL`, default `gemini-2.5-flash`).
+Set `GEMINI_API_KEY` as a server-only Vercel env var. Do not set `NEXT_PUBLIC_GEMINI_API_KEY`. Model selection is locked on the server (`GEMINI_MODEL`, default `gemini-3.5-flash-lite`). Allowed values are `gemini-3.5-flash-lite`, `gemini-3.8-flash`, and `gemini-3.1-flash-lite`.
 
 ### 3. Paddle (international cards)
 

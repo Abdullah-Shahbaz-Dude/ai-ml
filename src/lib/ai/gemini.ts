@@ -1,12 +1,12 @@
 import "server-only";
 
 const ALLOWED_MODELS = new Set([
-  "gemini-2.5-flash",
-  "gemini-2.0-flash",
-  "gemini-1.5-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-3.1-flash-lite",
 ]);
 
-export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 export function getGeminiApiKey(): string | null {
   const key = process.env.GEMINI_API_KEY?.trim();
@@ -20,5 +20,5 @@ export function getLockedGeminiModel(): string {
 
 export function getGeminiFallbackModels(): string[] {
   const primary = getLockedGeminiModel();
-  return Array.from(new Set([primary, "gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]));
+  return Array.from(new Set([primary, "gemini-3.5-flash-lite", "gemini-3.8-flash"]));
 }
