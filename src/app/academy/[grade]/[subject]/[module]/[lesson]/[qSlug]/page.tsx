@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import fs from "node:fs/promises";
 import Link from "next/link";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
@@ -7,7 +6,7 @@ import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonM
 import { getAcademySubjectTopics } from "@/lib/content/academy";
 import {
   academyAbs,
-  academyJoin,
+  academyReadUtf8,
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
@@ -58,8 +57,12 @@ export default async function Page(props: { params: Promise<Params> }) {
   const { grade, subject, module, lesson, qSlug } = await props.params;
 
   const onDiskModule = await resolveAcademyModuleDir(grade, subject, module);
-  const unitDirAbs = academyAbs(grade, subject, onDiskModule);
-  const onDiskLesson = await resolveAcademyLessonSlug(unitDirAbs, lesson);
+  const onDiskLesson = await resolveAcademyLessonSlug(
+    grade,
+    subject,
+    onDiskModule,
+    lesson,
+  );
 
   const topics = getAcademySubjectTopics(grade, subject);
   const topicsInCategory = topics.filter(
@@ -82,11 +85,14 @@ export default async function Page(props: { params: Promise<Params> }) {
   const qNum = parseQuestionNumber(qSlug);
   if (!qNum) notFound();
 
-  const questionsPath = academyAbs(grade, subject, onDiskModule, `${onDiskLesson}.questions.json`);
-
   let manifest: QuestionsManifest | null = null;
   try {
-    const rawQuestions = await fs.readFile(questionsPath, "utf8");
+    const rawQuestions = await academyReadUtf8(
+      grade,
+      subject,
+      onDiskModule,
+      `${onDiskLesson}.questions.json`,
+    );
     manifest = JSON.parse(rawQuestions) as QuestionsManifest;
   } catch {
     manifest = null;
@@ -168,11 +174,25 @@ export default async function Page(props: { params: Promise<Params> }) {
           active: num === qNum,
         }));
 
-  const mdxPath = academyJoin(unitDirAbs, onDiskLesson, `q${qNum}`, "solution.mdx");
+  const mdxPath = academyAbs(
+    grade,
+    subject,
+    onDiskModule,
+    onDiskLesson,
+    `q${qNum}`,
+    "solution.mdx",
+  );
 
   let raw = "";
   try {
-    raw = await fs.readFile(mdxPath, "utf8");
+    raw = await academyReadUtf8(
+      grade,
+      subject,
+      onDiskModule,
+      onDiskLesson,
+      `q${qNum}`,
+      "solution.mdx",
+    );
   } catch {
     const missingMarkdown = `## Solution coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPath}\n\`\`\``;
     return (

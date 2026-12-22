@@ -15,18 +15,117 @@ const nextConfig: NextConfig = {
     mdxRs: true,
   },
 
+  // Academy MDX/JSON is read from disk at request time (ISR + dynamicParams).
+  // Keep explicit includes so Vercel serverless functions still ship those files
+  // after fs traces are scoped to content/academy instead of the whole repo.
   outputFileTracingIncludes: {
+    "/academy": ["./content/academy/**/*"],
     "/academy/**": ["./content/academy/**/*"],
-    "/ai-ml/math-for-ai/**": ["./content/academy/ai-ml/**/*"],
-    "/ai-ml/machine-learning/**": ["./content/academy/ml/**/*"],
-    "/ai-ml/deep-learning/**": ["./content/academy/dl/**/*"],
-    "/ai-ml/python/**": ["./content/academy/py/**/*"],
-    "/ai-ml/data-handling/**": ["./content/academy/dh/**/*"],
-    "/ai-ml/dsa/**": ["./content/academy/dsa/**/*"],
-    "/ai-ml/generative-ai-llms/**": ["./content/academy/gai/**/*"],
-    "/ai-ml/ai-engineering/**": ["./content/academy/aie/**/*"],
-    "/ai-ml/backend-engineering/**": ["./content/academy/be/**/*"],
-    "/ai-ml/ai-specializations/**": ["./content/academy/aisp/**/*"],
+    "/sitemap.xml": ["./content/academy/**/*"],
+    "/ai-ml/math-for-ai": [
+      "./content/academy/ai-ml/**/*",
+      "./content/academy/videos/ai-ml/**/*",
+      "./content/academy/extras/ai-ml/**/*",
+    ],
+    "/ai-ml/math-for-ai/**": [
+      "./content/academy/ai-ml/**/*",
+      "./content/academy/videos/ai-ml/**/*",
+      "./content/academy/extras/ai-ml/**/*",
+    ],
+    "/ai-ml/machine-learning": [
+      "./content/academy/ml/**/*",
+      "./content/academy/videos/ml/**/*",
+      "./content/academy/extras/ml/**/*",
+    ],
+    "/ai-ml/machine-learning/**": [
+      "./content/academy/ml/**/*",
+      "./content/academy/videos/ml/**/*",
+      "./content/academy/extras/ml/**/*",
+    ],
+    "/ai-ml/deep-learning": [
+      "./content/academy/dl/**/*",
+      "./content/academy/videos/dl/**/*",
+      "./content/academy/extras/dl/**/*",
+    ],
+    "/ai-ml/deep-learning/**": [
+      "./content/academy/dl/**/*",
+      "./content/academy/videos/dl/**/*",
+      "./content/academy/extras/dl/**/*",
+    ],
+    "/ai-ml/python": [
+      "./content/academy/py/**/*",
+      "./content/academy/videos/py/**/*",
+      "./content/academy/extras/py/**/*",
+    ],
+    "/ai-ml/python/**": [
+      "./content/academy/py/**/*",
+      "./content/academy/videos/py/**/*",
+      "./content/academy/extras/py/**/*",
+    ],
+    "/ai-ml/data-handling": [
+      "./content/academy/dh/**/*",
+      "./content/academy/videos/dh/**/*",
+      "./content/academy/extras/dh/**/*",
+    ],
+    "/ai-ml/data-handling/**": [
+      "./content/academy/dh/**/*",
+      "./content/academy/videos/dh/**/*",
+      "./content/academy/extras/dh/**/*",
+    ],
+    "/ai-ml/dsa": [
+      "./content/academy/dsa/**/*",
+      "./content/academy/videos/dsa/**/*",
+      "./content/academy/extras/dsa/**/*",
+    ],
+    "/ai-ml/dsa/**": [
+      "./content/academy/dsa/**/*",
+      "./content/academy/videos/dsa/**/*",
+      "./content/academy/extras/dsa/**/*",
+    ],
+    "/ai-ml/generative-ai-llms": [
+      "./content/academy/gai/**/*",
+      "./content/academy/videos/gai/**/*",
+      "./content/academy/extras/gai/**/*",
+    ],
+    "/ai-ml/generative-ai-llms/**": [
+      "./content/academy/gai/**/*",
+      "./content/academy/videos/gai/**/*",
+      "./content/academy/extras/gai/**/*",
+    ],
+    "/ai-ml/ai-engineering": [
+      "./content/academy/aie/**/*",
+      "./content/academy/videos/aie/**/*",
+      "./content/academy/extras/aie/**/*",
+    ],
+    "/ai-ml/ai-engineering/**": [
+      "./content/academy/aie/**/*",
+      "./content/academy/videos/aie/**/*",
+      "./content/academy/extras/aie/**/*",
+    ],
+    "/ai-ml/backend-engineering": [
+      "./content/academy/be/**/*",
+      "./content/academy/videos/be/**/*",
+      "./content/academy/extras/be/**/*",
+    ],
+    "/ai-ml/backend-engineering/**": [
+      "./content/academy/be/**/*",
+      "./content/academy/videos/be/**/*",
+      "./content/academy/extras/be/**/*",
+    ],
+    "/ai-ml/ai-specializations": [
+      "./content/academy/aisp/**/*",
+      "./content/academy/videos/aisp/**/*",
+      "./content/academy/extras/aisp/**/*",
+    ],
+    "/ai-ml/ai-specializations/**": [
+      "./content/academy/aisp/**/*",
+      "./content/academy/videos/aisp/**/*",
+      "./content/academy/extras/aisp/**/*",
+    ],
+  },
+
+  outputFileTracingExcludes: {
+    "/*": ["./scripts/**/*", "./docs/**/*", "./supabase/**/*"],
   },
 
   async rewrites() {
