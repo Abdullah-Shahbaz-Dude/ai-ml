@@ -16,6 +16,7 @@ interface PrimaryNavLink {
 const PRIMARY_NAV_LINKS: PrimaryNavLink[] = [
   { href: "/ai-ml", label: "AI & ML" },
   { href: "/academy", label: "STEM Academy" },
+  { href: "/focus-rooms", label: "Focus Rooms" },
 ];
 
 const MORE_DROPDOWN_SECTIONS = [
@@ -83,6 +84,20 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "Quizzes",
       },
       {
+        title: "Study With Me Focus Rooms",
+        desc: "Silent Pomodoro halls, live peer presence, and daily streaks",
+        href: "/focus-rooms",
+        icon: "self_improvement",
+        badge: "Live",
+      },
+      {
+        title: "Practical & Viva Examiner",
+        desc: "BISE/FBISE practical sheets, STEM labs & 5-minute mock viva",
+        href: "/practicals",
+        icon: "science",
+        badge: "Viva",
+      },
+      {
         title: "Board Test Session",
         desc: "Past-paper frequency radar & AI BISE mock papers",
         href: "/test-session",
@@ -95,6 +110,13 @@ const MORE_DROPDOWN_SECTIONS = [
         href: "/paper-grader",
         icon: "rate_review",
         badge: "New",
+      },
+      {
+        title: "Parent Weekly Report",
+        desc: "Study card preview and Pro parent accountability link",
+        href: "/parent-report",
+        icon: "family_restroom",
+        badge: "Parents",
       },
       {
         title: "Online Classes",
@@ -201,6 +223,7 @@ type StemSubjectItem = {
   desc: string;
   icon: string;
   isExamPrep?: boolean;
+  isPracticals?: boolean;
 };
 
 const NATIONAL_STEM_SUBJECTS: StemSubjectItem[] = [
@@ -240,6 +263,13 @@ const NATIONAL_STEM_SUBJECTS: StemSubjectItem[] = [
     desc: "SLO MCQs, Pairing Schemes & Past Papers",
     icon: "fact_check",
     isExamPrep: true,
+  },
+  {
+    slug: "practicals",
+    title: "Practical & Viva",
+    desc: "Apparatus sheets, viva traps & mock examiner",
+    icon: "science",
+    isPracticals: true,
   },
 ];
 
@@ -333,7 +363,11 @@ function getStemSubjectHref(
   grade: StemGradeId,
   slug: string,
   isExamPrep?: boolean,
+  isPracticals?: boolean,
 ) {
+  if (isPracticals) {
+    return "/practicals";
+  }
   if (isExamPrep) {
     if (grade === "o-level" || grade === "a-level") {
       return `/academy/${grade}`;
@@ -345,6 +379,43 @@ function getStemSubjectHref(
 
 // Comprehensive search data - all content across the website
 const SEARCH_DATA = [
+  {
+    title: "Study With Me Focus Rooms",
+    description:
+      "Silent Pomodoro rooms for Matric, FSc, and STEM with live peer presence, daily streaks, and a weekly leaderboard",
+    category: "Focus Rooms",
+    url: "/focus-rooms",
+    keywords: [
+      "focus",
+      "pomodoro",
+      "study with me",
+      "streak",
+      "rooms",
+      "matric",
+      "fsc",
+      "timer",
+    ],
+  },
+  {
+    title: "AI Board Practical & Viva Examiner",
+    description:
+      "Punjab BISE and FBISE Matric/FSc practical sheets, viva traps, STEM labs, and a 5-minute mock viva scored out of 30",
+    category: "Practicals",
+    url: "/practicals",
+    keywords: [
+      "practical",
+      "viva",
+      "vernier",
+      "screw gauge",
+      "ohm",
+      "titration",
+      "bise",
+      "fbise",
+      "matric",
+      "fsc",
+      "examiner",
+    ],
+  },
   {
     title: "Pakistani Board Exam Prep & SLO MCQs",
     description:
@@ -1477,6 +1548,7 @@ export default function Header() {
                             selectedStemGrade,
                             s.slug,
                             s.isExamPrep,
+                            s.isPracticals,
                           );
                           return (
                             <Link
@@ -1577,10 +1649,13 @@ export default function Header() {
                   "/about",
                   "/ai-lab",
                   "/practice",
+                  "/focus-rooms",
                 ].some((p) => pathname.startsWith(p)) ||
                 pathname.includes("/academy/exam-prep") ||
+                pathname.startsWith("/practicals") ||
                 pathname.startsWith("/test-session") ||
-                pathname.startsWith("/paper-grader")
+                pathname.startsWith("/paper-grader") ||
+                pathname.startsWith("/parent-report")
                   ? "text-[#0F172A] font-bold"
                   : "text-slate-700 hover:text-[#00D2B4]"
               }`}
@@ -1985,6 +2060,7 @@ export default function Header() {
                             selectedStemGrade,
                             s.slug,
                             s.isExamPrep,
+                            s.isPracticals,
                           );
                           return (
                             <Link
@@ -2000,7 +2076,7 @@ export default function Header() {
                                 <span>{s.title}</span>
                               </span>
                               <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">
-                                {s.isExamPrep ? "Prep" : selectedStemGrade}
+                                {s.isPracticals ? "Viva" : s.isExamPrep ? "Prep" : selectedStemGrade}
                               </span>
                             </Link>
                           );

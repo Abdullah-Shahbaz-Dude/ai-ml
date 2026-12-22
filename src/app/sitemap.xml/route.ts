@@ -10,6 +10,7 @@ import { getAllBlogSlugs } from "@/lib/content/blogData";
 import { getQuestions } from "@/lib/content/practice";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import { ACADEMY_TRACKS, trackForGrade, trackSubjectHref } from "@/lib/content/academyTracks";
+import { PRACTICALS } from "@/lib/content/practicals";
 
 function normalizeSiteUrl(input: string) {
   const trimmed = input.trim().replace(/\/+$/, "");
@@ -140,6 +141,10 @@ export async function GET() {
   add("/academy/11th", 0.85, "weekly");
   add("/academy/12th", 0.85, "weekly");
   add("/academy/exam-prep", 0.85, "weekly");
+  add("/practicals", 0.85, "weekly");
+  for (const practical of PRACTICALS) {
+    add(`/practicals/${practical.slug}`, 0.75, "weekly");
+  }
   add("/test-session", 0.85, "weekly");
   add("/paper-grader", 0.85, "weekly");
 
