@@ -1,5 +1,4 @@
-import fs from "node:fs/promises";
-import { academyAbs } from "./academyPaths";
+import { academyReadUtf8 } from "./academyPaths";
 import type { ExerciseQuestion } from "@/app/academy/components/exerciseQuestions";
 
 export type AcademyWorkedExample = {
@@ -106,9 +105,10 @@ export type AssociatedExerciseResult = {
  * Resolves the associated exercise questions and markdown for a given lesson topic.
  */
 export async function resolveAssociatedExercise(
-  unitDirAbs: string,
-  lessonSlug: string,
+  grade: string,
   subject: string,
+  moduleDir: string,
+  lessonSlug: string,
 ): Promise<AssociatedExerciseResult> {
   const result: AssociatedExerciseResult = {
     exerciseSlug: null,
@@ -130,7 +130,12 @@ export async function resolveAssociatedExercise(
     // Check if the lesson file has an explicit exercise setting in its frontmatter
     let explicitExercise: string | boolean | undefined = undefined;
     try {
-      const lessonRaw = await fs.readFile(`${unitDirAbs}/${lessonSlug}.mdx`, "utf8");
+      const lessonRaw = await academyReadUtf8(
+        grade,
+        subject,
+        moduleDir,
+        `${lessonSlug}.mdx`,
+      );
       const match = lessonRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
       if (match) {
         const exMatch = match[1].match(/^exercise:\s*(.+)$/m);
@@ -175,11 +180,13 @@ export async function resolveAssociatedExercise(
 
   // Search candidate exercise slugs
   for (const slug of candidateSlugs) {
-    const qPath = `${unitDirAbs}/${slug}.questions.json`;
-    const mdxPath = `${unitDirAbs}/${slug}.mdx`;
-
     try {
-      const qRaw = await fs.readFile(qPath, "utf8");
+      const qRaw = await academyReadUtf8(
+        grade,
+        subject,
+        moduleDir,
+        `${slug}.questions.json`,
+      );
       const parsed = JSON.parse(qRaw) as { questions?: ExerciseQuestion[] };
       if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
         result.exerciseSlug = slug;
@@ -188,17 +195,24 @@ export async function resolveAssociatedExercise(
         const loadedQuestions = await Promise.all(
           parsed.questions.map(async (q) => {
             const possibleQDirs = [
-              `${unitDirAbs}/${slug}/q${q.number}`,
-              `${unitDirAbs}/${lessonSlug}/q${q.number}`,
+              [slug, `q${q.number}`] as const,
+              [lessonSlug, `q${q.number}`] as const,
             ];
 
             let solutionMarkdown: string | undefined = undefined;
             let theoryMarkdown: string | undefined = undefined;
-            let matchedQDir: string | null = null;
+            let matchedQDir: readonly [string, string] | null = null;
 
             for (const qDir of possibleQDirs) {
               try {
-                const solRaw = await fs.readFile(`${qDir}/solution.mdx`, "utf8");
+                const solRaw = await academyReadUtf8(
+                  grade,
+                  subject,
+                  moduleDir,
+                  qDir[0],
+                  qDir[1],
+                  "solution.mdx",
+                );
                 const cleanSol = solRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
                 if (cleanSol) {
                   solutionMarkdown = cleanSol;
@@ -218,7 +232,14 @@ export async function resolveAssociatedExercise(
 
             if (matchedQDir) {
               try {
-                const thRaw = await fs.readFile(`${matchedQDir}/theory.mdx`, "utf8");
+                const thRaw = await academyReadUtf8(
+                  grade,
+                  subject,
+                  moduleDir,
+                  matchedQDir[0],
+                  matchedQDir[1],
+                  "theory.mdx",
+                );
                 const cleanTh = thRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
                 if (cleanTh) {
                   theoryMarkdown = cleanTh;
@@ -228,7 +249,14 @@ export async function resolveAssociatedExercise(
               }
 
               try {
-                const expRaw = await fs.readFile(`${matchedQDir}/explanation.mdx`, "utf8");
+                const expRaw = await academyReadUtf8(
+                  grade,
+                  subject,
+                  moduleDir,
+                  matchedQDir[0],
+                  matchedQDir[1],
+                  "explanation.mdx",
+                );
                 const cleanExp = expRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
                 if (cleanExp) {
                   explanationMarkdown = cleanExp;
@@ -247,16 +275,23 @@ export async function resolveAssociatedExercise(
                   const cleanLabel = labelRaw.replace(/[^a-z0-9]/g, "");
 
                   const candidatePartFiles = [
-                    `${matchedQDir}/p-${labelRaw}.mdx`,
-                    `${matchedQDir}/p-${cleanLabel}.mdx`,
-                    `${matchedQDir}/${labelRaw}.mdx`,
-                    `${matchedQDir}/${cleanLabel}.mdx`,
+                    `p-${labelRaw}.mdx`,
+                    `p-${cleanLabel}.mdx`,
+                    `${labelRaw}.mdx`,
+                    `${cleanLabel}.mdx`,
                   ];
 
                   let partSolution: string | undefined = undefined;
                   for (const pFile of candidatePartFiles) {
                     try {
-                      const pRaw = await fs.readFile(pFile, "utf8");
+                      const pRaw = await academyReadUtf8(
+                        grade,
+                        subject,
+                        moduleDir,
+                        matchedQDir[0],
+                        matchedQDir[1],
+                        pFile,
+                      );
                       const cleanP = pRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
                       if (cleanP) {
                         partSolution = cleanP;
@@ -268,16 +303,23 @@ export async function resolveAssociatedExercise(
                   }
 
                   const candidatePartExpFiles = [
-                    `${matchedQDir}/p-${labelRaw}-explanation.mdx`,
-                    `${matchedQDir}/p-${cleanLabel}-explanation.mdx`,
-                    `${matchedQDir}/${labelRaw}-explanation.mdx`,
-                    `${matchedQDir}/${cleanLabel}-explanation.mdx`,
+                    `p-${labelRaw}-explanation.mdx`,
+                    `p-${cleanLabel}-explanation.mdx`,
+                    `${labelRaw}-explanation.mdx`,
+                    `${cleanLabel}-explanation.mdx`,
                   ];
 
                   let partExplanation: string | undefined = undefined;
                   for (const pFile of candidatePartExpFiles) {
                     try {
-                      const pRaw = await fs.readFile(pFile, "utf8");
+                      const pRaw = await academyReadUtf8(
+                        grade,
+                        subject,
+                        moduleDir,
+                        matchedQDir[0],
+                        matchedQDir[1],
+                        pFile,
+                      );
                       const cleanP = pRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
                       if (cleanP) {
                         partExplanation = cleanP;
@@ -314,7 +356,12 @@ export async function resolveAssociatedExercise(
     }
 
     try {
-      const mdRaw = await fs.readFile(mdxPath, "utf8");
+      const mdRaw = await academyReadUtf8(
+        grade,
+        subject,
+        moduleDir,
+        `${slug}.mdx`,
+      );
       const cleanMd = mdRaw.replace(/^---[\s\S]*?---\s*/m, "");
       if (cleanMd.trim()) {
         if (!result.exerciseSlug) result.exerciseSlug = slug;

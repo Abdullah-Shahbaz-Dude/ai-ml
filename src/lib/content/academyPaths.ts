@@ -4,43 +4,45 @@ import {
   readFileSync,
   type Dirent,
 } from "node:fs";
-import { readdir, stat } from "node:fs/promises";
-import { sep } from "node:path";
+import { readdir, readFile, stat } from "node:fs/promises";
+import path from "node:path";
 
-function joinAbs(parts: string[]): string {
-  let out = "";
-  for (const part of parts) {
-    if (!part) continue;
-    if (!out) {
-      out = part;
-      continue;
-    }
-    const left = out.endsWith(sep) ? out.slice(0, -1) : out;
-    const right = part.startsWith(sep) ? part.slice(1) : part;
-    out = `${left}${sep}${right}`;
-  }
-  return out;
+/**
+ * Academy content lives under content/academy. Keep the "content" and "academy"
+ * literals in this file so Turbopack/NFT can scope fs traces to that directory
+ * instead of treating every academy read as a whole-project glob.
+ */
+function academyPath(...segments: string[]): string {
+  return path.join(process.cwd(), "content", "academy", ...segments);
 }
 
-/** Absolute path under content/academy, built without path.join so bundlers do not glob the tree. */
+/** Absolute path under content/academy. */
 export function academyAbs(...segments: string[]): string {
-  return joinAbs([process.cwd(), "content", "academy", ...segments]);
+  return academyPath(...segments);
 }
 
-export function academyJoin(baseAbs: string, ...segments: string[]): string {
-  return joinAbs([baseAbs, ...segments]);
+export function academyExists(...segments: string[]): boolean {
+  return existsSync(academyPath(...segments));
 }
 
-export function academyExists(absPath: string): boolean {
-  return existsSync(absPath);
+export function academyReaddirSync(...segments: string[]): Dirent[] {
+  return readdirSync(academyPath(...segments), { withFileTypes: true });
 }
 
-export function academyReaddirSync(absPath: string): Dirent[] {
-  return readdirSync(absPath, { withFileTypes: true });
+export function academyReadUtf8Sync(...segments: string[]): string {
+  return readFileSync(academyPath(...segments), "utf8");
 }
 
-export function academyReadUtf8Sync(absPath: string): string {
-  return readFileSync(absPath, "utf8");
+export async function academyReaddir(...segments: string[]): Promise<Dirent[]> {
+  return readdir(academyPath(...segments), { withFileTypes: true });
+}
+
+export async function academyReadUtf8(...segments: string[]): Promise<string> {
+  return readFile(academyPath(...segments), "utf8");
+}
+
+export async function academyStat(...segments: string[]) {
+  return stat(academyPath(...segments));
 }
 
 export async function resolveAcademyModuleDir(
@@ -48,16 +50,15 @@ export async function resolveAcademyModuleDir(
   subject: string,
   moduleParam: string,
 ): Promise<string> {
-  const baseDir = academyAbs(grade, subject);
   try {
-    const st = await stat(academyAbs(grade, subject, moduleParam));
+    const st = await academyStat(grade, subject, moduleParam);
     if (st.isDirectory()) return moduleParam;
   } catch {
     // ignore
   }
 
   try {
-    const entries = await readdir(baseDir, { withFileTypes: true });
+    const entries = await academyReaddir(grade, subject);
     const match = entries.find(
       (e) =>
         e.isDirectory() &&
@@ -72,18 +73,25 @@ export async function resolveAcademyModuleDir(
 }
 
 export async function resolveAcademyLessonSlug(
-  unitDirAbs: string,
+  grade: string,
+  subject: string,
+  moduleDir: string,
   lessonParam: string,
 ): Promise<string> {
   try {
-    const st = await stat(academyJoin(unitDirAbs, `${lessonParam}.mdx`));
+    const st = await academyStat(
+      grade,
+      subject,
+      moduleDir,
+      `${lessonParam}.mdx`,
+    );
     if (st.isFile()) return lessonParam;
   } catch {
     // ignore
   }
 
   try {
-    const entries = await readdir(unitDirAbs, { withFileTypes: true });
+    const entries = await academyReaddir(grade, subject, moduleDir);
     const match = entries.find(
       (e) =>
         e.isFile() &&
