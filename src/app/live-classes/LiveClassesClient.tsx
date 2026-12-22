@@ -82,31 +82,21 @@ export default function LiveClassesClient() {
 
     setLoading(true);
 
-    const accessKey = "f8164ab3-3d37-4779-a15c-a598216f159b";
-
     try {
-      const emailSubject = `🎓 Class Waitlist: [${track}] - ${formData.name.trim()} (${formData.studentClass}, ${formData.city.trim()})`;
+      const emailSubject = `Class Waitlist: [${track}] - ${formData.name.trim()} (${formData.studentClass}, ${formData.city.trim()})`;
       const detailedMessage = `New Online Class Waitlist Signup:\n\nStudent: ${formData.name.trim()}\nWhatsApp / Phone: ${formData.phone.trim()}\nEmail: ${formData.email.trim() || "Not given"}\nClass: ${formData.studentClass}\nCity: ${formData.city.trim()}\nSubject / Track: ${track}\n\nWants to learn:\n${formData.note.trim() || "Not specified"}\n\nSubmitted on: ${new Date().toISOString()}`;
 
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: accessKey,
-          subject: emailSubject,
-          from_name: formData.name.trim(),
           name: formData.name.trim(),
-          email: formData.email.trim() || undefined,
-          replyto: formData.email.trim() || undefined,
-          track,
-          phone: formData.phone.trim(),
-          student_class: formData.studentClass,
-          city: formData.city.trim(),
+          email: formData.email.trim(),
+          subject: emailSubject,
           message: detailedMessage,
-          botcheck: "",
         }),
       });
 

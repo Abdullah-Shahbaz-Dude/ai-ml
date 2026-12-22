@@ -118,15 +118,13 @@ export default function Footer() {
       const subscriberEmail = email.trim();
       setSubscribed(true);
       try {
-        fetch("https://api.web3forms.com/submit", {
+        fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            access_key: "f8164ab3-3d37-4779-a15c-a598216f159b",
-            subject: "📬 New Theory of Intelligence Newsletter Subscriber",
-            from_name: "Newsletter Subscriber",
-            replyto: subscriberEmail,
+            name: "Newsletter Subscriber",
             email: subscriberEmail,
+            subject: "New Theory of Intelligence Newsletter Subscriber",
             message: `New student/reader subscribed to the Theory of Intelligence newsletter: ${subscriberEmail}`,
           }),
         }).catch(() => {});

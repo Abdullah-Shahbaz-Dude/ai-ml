@@ -77,29 +77,22 @@ export default function ContactClient() {
 
     setLoading(true);
 
-    const accessKey = "f8164ab3-3d37-4779-a15c-a598216f159b";
-
     try {
       const emailSubject = formData.subject.trim()
         ? `[Theory of Intelligence - ${formData.topic}] ${formData.subject.trim()}`
         : `[Theory of Intelligence - ${formData.topic}] Inquiry from ${formData.name.trim()}`;
 
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: accessKey,
-          subject: emailSubject,
-          from_name: formData.name.trim(),
           name: formData.name.trim(),
           email: formData.email.trim(),
-          replyto: formData.email.trim(),
-          topic: formData.topic,
+          subject: emailSubject,
           message: formData.message.trim(),
-          botcheck: "",
         }),
       });
 

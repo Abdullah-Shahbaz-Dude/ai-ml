@@ -101,6 +101,20 @@ const MORE_DROPDOWN_SECTIONS = [
         icon: "info",
         badge: "Manifesto",
       },
+      {
+        title: "Pricing & AI Tutor Pro",
+        desc: "Paddle for international cards, Safepay for Pakistan",
+        href: "/pricing",
+        icon: "workspace_premium",
+        badge: "Pro",
+      },
+      {
+        title: "Study Packs",
+        desc: "Paid derivation and ML foundation packs",
+        href: "/study-packs",
+        icon: "menu_book",
+        badge: "Pro",
+      },
     ],
   },
 ];
@@ -887,27 +901,38 @@ export default function Header() {
   );
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("aiml_auth_user");
-      if (saved) setUser(JSON.parse(saved));
-    } catch {}
+    let cancelled = false;
 
-    const handleAuthChange = () => {
+    const loadSession = async () => {
       try {
-        const saved = localStorage.getItem("aiml_auth_user");
-        if (saved) setUser(JSON.parse(saved));
-        else setUser(null);
-      } catch {}
+        const res = await fetch("/api/auth/session", { cache: "no-store" });
+        const data = await res.json().catch(() => null);
+        if (!cancelled) {
+          if (data?.user) {
+            setUser({
+              name: data.user.name || "Learner",
+              email: data.user.email || "",
+            });
+          } else {
+            setUser(null);
+          }
+        }
+      } catch {
+        if (!cancelled) setUser(null);
+      }
     };
 
-    window.addEventListener("aiml_auth_changed", handleAuthChange);
-    return () =>
-      window.removeEventListener("aiml_auth_changed", handleAuthChange);
+    loadSession();
+    window.addEventListener("aiml_auth_changed", loadSession);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("aiml_auth_changed", loadSession);
+    };
   }, []);
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
     try {
-      localStorage.removeItem("aiml_auth_user");
+      await fetch("/api/auth/logout", { method: "POST" });
       window.dispatchEvent(new CustomEvent("aiml_auth_changed"));
     } catch {}
     setUser(null);
@@ -1639,14 +1664,14 @@ export default function Header() {
             </button>
           ) : (
             <Link
-              href="/contact"
+              href="/login"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900 group"
-              title="Contact Editorial Office & Founder"
+              title="Sign in to Theory of Intelligence"
             >
               <span className="material-symbols-outlined text-[16px] text-[#00D2B4] group-hover:scale-110 transition-transform">
-                mail
+                login
               </span>
-              <span>Contact</span>
+              <span>Sign In</span>
             </Link>
           )}
 
@@ -1765,14 +1790,14 @@ export default function Header() {
                 </div>
               ) : (
                 <Link
-                  href="/contact"
+                  href="/login"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white text-center shadow-xs hover:bg-[#1E293B]"
                 >
                   <span className="material-symbols-outlined text-[16px] text-[#00D2B4]">
-                    mail
+                    login
                   </span>
-                  <span>Contact Editorial &amp; Founder</span>
+                  <span>Sign In</span>
                 </Link>
               )}
             </li>

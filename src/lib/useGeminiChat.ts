@@ -426,7 +426,6 @@ export function useGeminiChat(initialContext: string = "") {
               content: m.content,
             })),
             role,
-            model,
             context: contextOverride || activeContext,
           }),
         });

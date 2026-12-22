@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Theory of Intelligence
 
-## Getting Started
+Next.js app for [theoryofintelligence.com](https://www.theoryofintelligence.com).
 
-First, run the development server:
+## Local development
 
 ```bash
+cp .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill `.env.local` with real values. Never commit secrets.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production setup (Supabase, auth, payments)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. Create a Supabase project
 
-## Learn More
+1. Create a project at [https://supabase.com](https://supabase.com).
+2. Copy the project URL, anon/publishable key, and service role key into Vercel and `.env.local`.
+3. In **Authentication → URL configuration**, set:
+   - Site URL: `https://www.theoryofintelligence.com`
+   - Redirect URLs: `https://www.theoryofintelligence.com/auth/callback`, `http://localhost:3000/auth/callback`
+4. Enable Email auth. Optionally enable Google and GitHub providers and paste their client IDs/secrets in the Supabase dashboard (not in this repo).
+5. Open the SQL editor and run `supabase/migrations/20261222100000_init_auth_billing_comments.sql`.
 
-To learn more about Next.js, take a look at the following resources:
+The migration creates `profiles`, `subscriptions`, `entitlements`, `payment_events`, `checkout_sessions`, `comments`, and `ai_usage_counters`, plus RLS policies and the `consume_ai_quota` function.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Gemini
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Set `GEMINI_API_KEY` as a server-only Vercel env var. Do not set `NEXT_PUBLIC_GEMINI_API_KEY`. Model selection is locked on the server (`GEMINI_MODEL`, default `gemini-2.5-flash`).
 
-## Deploy on Vercel
+### 3. Paddle (international cards)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Stripe and PayPal are not used.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a Paddle Billing catalog price for AI Tutor Pro monthly and set `PADDLE_PRICE_ID_PRO_MONTHLY`.
+2. Create an API key and set `PADDLE_API_KEY`.
+3. Add a webhook destination: `https://www.theoryofintelligence.com/api/webhooks/paddle`.
+4. Subscribe to `subscription.created`, `subscription.updated`, `subscription.activated`, `subscription.canceled`, `subscription.past_due`, and `transaction.completed`.
+5. Copy the destination secret into `PADDLE_WEBHOOK_SECRET`.
+6. Set `PADDLE_ENVIRONMENT=sandbox` until you go live, then `production`.
+
+### 4. Safepay (Pakistan)
+
+1. Create sandbox keys and set `SAFEPAY_API_KEY` (public merchant key) and `SAFEPAY_SECRET_KEY`.
+2. Add a webhook endpoint: `https://www.theoryofintelligence.com/api/webhooks/safepay`.
+3. Copy the endpoint shared secret into `SAFEPAY_WEBHOOK_SECRET`.
+4. Set `SAFEPAY_ENVIRONMENT=sandbox` until live, then `production`.
+5. Amount is `SAFEPAY_PRO_MONTHLY_AMOUNT_PAISA` (PKR 1,499.00 = `149900`).
+6. Safepay checkout is a one-time monthly payment. A successful webhook grants 31 days of Pro access. Customers renew from `/pricing`.
+
+JazzCash, Easypaisa, and local cards are presented on Safepay hosted checkout after those methods are enabled on the Safepay merchant account.
+
+### 5. Required Vercel environment variables
+
+See `.env.example` for the full list and comments.
+
+## Scripts
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```

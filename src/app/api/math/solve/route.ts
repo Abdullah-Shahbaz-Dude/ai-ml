@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
-import { checkRateLimit, clientIp } from "@/lib/rateLimit";
+import { consumeAiQuota } from "@/lib/ai/quota";
+import { getGeminiApiKey, getLockedGeminiModel } from "@/lib/ai/gemini";
 
 export const runtime = "nodejs";
 
@@ -8,11 +9,9 @@ const ALLOWED_TYPES = new Set(["solve", "derivative", "simplify", "evaluate"]);
 
 export async function POST(req: NextRequest) {
   try {
-    if (!checkRateLimit(`math:${clientIp(req)}`, 30, 60_000)) {
-      return NextResponse.json(
-        { error: "Too many requests. Please wait a moment and try again." },
-        { status: 429 }
-      );
+    const quota = await consumeAiQuota(req, "math");
+    if (!quota.ok) {
+      return NextResponse.json({ error: quota.error }, { status: quota.status });
     }
 
     const { equation, type = "solve", variable = "x" } = await req.json();
@@ -28,9 +27,8 @@ export async function POST(req: NextRequest) {
     const safeVariable =
       typeof variable === "string" && variable.length <= 20 ? variable : "x";
 
-    const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+    const apiKey = getGeminiApiKey();
 
-    // Direct analytical quadratic solver if format matches ax^2 + bx + c = 0
     const quadMatch = equation
       .replace(/\s+/g, "")
       .match(/^([+-]?\d*)x\^?2([+-]\d*)x([+-]\d+)=0$/i);
@@ -62,7 +60,6 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Use Gemini for advanced algebraic, radical, and calculus symbolic derivations
     if (apiKey) {
       const ai = new GoogleGenAI({ apiKey });
       const prompt = `You are a precise symbolic mathematics engine.
@@ -72,7 +69,7 @@ Equation/Expression: ${equation}
 Return ONLY valid JSON with no markdown wrapping or backticks matching this schema:
 {
   "status": "success",
-  "original": "${equation}",
+  "original": "${equation.replace(/"/g, '\\"')}",
   "latex_expression": "Clean LaTeX string of equation",
   "solutions": ["string solution 1", "string solution 2"],
   "latex_solutions": ["x = ...", "x = ..."],
@@ -80,7 +77,7 @@ Return ONLY valid JSON with no markdown wrapping or backticks matching this sche
 }`;
 
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: getLockedGeminiModel(),
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         config: {
           temperature: 0.1,
@@ -93,7 +90,6 @@ Return ONLY valid JSON with no markdown wrapping or backticks matching this sche
           const parsed = JSON.parse(response.text);
           return NextResponse.json(parsed);
         } catch {
-          // If JSON parsing fails, return raw text in payload
           return NextResponse.json({
             status: "success",
             original: equation,
@@ -111,10 +107,10 @@ Return ONLY valid JSON with no markdown wrapping or backticks matching this sche
       original: equation,
       message: "Analytical solver completed. Set GEMINI_API_KEY for step-by-step calculus proofs.",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Error in math solver route:", err);
     return NextResponse.json(
-      { error: err?.message || "Failed to solve mathematical expression." },
+      { error: err instanceof Error ? err.message : "Failed to solve mathematical expression." },
       { status: 500 }
     );
   }

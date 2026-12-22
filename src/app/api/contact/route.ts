@@ -28,7 +28,10 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!email || typeof email !== "string" || !email.includes("@")) {
+    const normalizedEmail =
+      typeof email === "string" && email.trim() ? email.trim() : "no-reply@theoryofintelligence.com";
+
+    if (!normalizedEmail.includes("@") || normalizedEmail.length > 200) {
       return NextResponse.json(
         { success: false, error: "A valid email is required." },
         { status: 400 }
@@ -49,7 +52,7 @@ export async function POST(request: Request) {
 
     if (
       name.length > 100 ||
-      email.length > 200 ||
+      normalizedEmail.length > 200 ||
       (typeof subject === "string" && subject.length > 200)
     ) {
       return NextResponse.json(
@@ -58,8 +61,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const accessKey =
-      process.env.WEB3FORMS_ACCESS_KEY || "f8164ab3-3d37-4779-a15c-a598216f159b";
+    const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
 
     // 1. Persist message locally in .data/messages.json
     try {
@@ -74,7 +76,7 @@ export async function POST(request: Request) {
       existing.unshift({
         id: "msg_" + Date.now(),
         name: name.trim(),
-        email: email.trim(),
+        email: normalizedEmail,
         subject:
           typeof subject === "string" && subject.trim()
             ? subject.trim().slice(0, 200)
@@ -87,8 +89,8 @@ export async function POST(request: Request) {
       console.error("Failed to backup message locally:", saveErr);
     }
 
-    // 2. Dispatch to Web3Forms
-    try {
+    // 2. Dispatch to Web3Forms when a server-side access key is configured
+    if (accessKey) try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
@@ -99,9 +101,9 @@ export async function POST(request: Request) {
           access_key: accessKey,
           subject: `[Theory of Intelligence] ${subject || "New Inquiry"} from ${name.trim()}`,
           from_name: name.trim(),
-          replyto: email.trim(),
+          replyto: normalizedEmail,
           name: name.trim(),
-          email: email.trim(),
+          email: normalizedEmail,
           message: message.trim(),
           timestamp: new Date().toISOString(),
         }),
