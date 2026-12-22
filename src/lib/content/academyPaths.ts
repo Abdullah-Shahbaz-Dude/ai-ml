@@ -8,12 +8,18 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
 /**
- * Academy content lives under content/academy. Keep the "content" and "academy"
- * literals in this file so Turbopack/NFT can scope fs traces to that directory
- * instead of treating every academy read as a whole-project glob.
+ * Academy MDX/JSON is resolved at request time from content/academy.
+ * turbopackIgnore keeps Next.js from globbing the academy tree (12k+ files)
+ * during production builds. Runtime availability on Vercel is guaranteed by
+ * outputFileTracingIncludes in next.config.ts.
  */
 function academyPath(...segments: string[]): string {
-  return path.join(process.cwd(), "content", "academy", ...segments);
+  return path.join(
+    /* turbopackIgnore: true */ process.cwd(),
+    "content",
+    "academy",
+    ...segments,
+  );
 }
 
 /** Absolute path under content/academy. */
@@ -22,27 +28,34 @@ export function academyAbs(...segments: string[]): string {
 }
 
 export function academyExists(...segments: string[]): boolean {
-  return existsSync(academyPath(...segments));
+  return existsSync(/* turbopackIgnore: true */ academyPath(...segments));
 }
 
 export function academyReaddirSync(...segments: string[]): Dirent[] {
-  return readdirSync(academyPath(...segments), { withFileTypes: true });
+  return readdirSync(/* turbopackIgnore: true */ academyPath(...segments), {
+    withFileTypes: true,
+  });
 }
 
 export function academyReadUtf8Sync(...segments: string[]): string {
-  return readFileSync(academyPath(...segments), "utf8");
+  return readFileSync(
+    /* turbopackIgnore: true */ academyPath(...segments),
+    "utf8",
+  );
 }
 
 export async function academyReaddir(...segments: string[]): Promise<Dirent[]> {
-  return readdir(academyPath(...segments), { withFileTypes: true });
+  return readdir(/* turbopackIgnore: true */ academyPath(...segments), {
+    withFileTypes: true,
+  });
 }
 
 export async function academyReadUtf8(...segments: string[]): Promise<string> {
-  return readFile(academyPath(...segments), "utf8");
+  return readFile(/* turbopackIgnore: true */ academyPath(...segments), "utf8");
 }
 
 export async function academyStat(...segments: string[]) {
-  return stat(academyPath(...segments));
+  return stat(/* turbopackIgnore: true */ academyPath(...segments));
 }
 
 export async function resolveAcademyModuleDir(
