@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { getProUpgradeCtaLabel } from "@/lib/billing/plans";
 
 type SessionPayload = {
   user: { id: string; email: string | null; name: string } | null;
@@ -87,7 +88,7 @@ export default function AccountClient() {
             href="/pricing"
             className="rounded-xl bg-[#0F172A] px-4 py-2 text-sm font-bold text-white"
           >
-            {paid ? "Manage billing" : "Upgrade to Pro"}
+            {paid ? "Manage billing" : getProUpgradeCtaLabel()}
           </Link>
           <Link
             href="/study-packs"

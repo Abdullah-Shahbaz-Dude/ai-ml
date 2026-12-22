@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { hasSupabaseAdminConfig } from "@/lib/supabase/env";
-import { isPlanId } from "@/lib/billing/plans";
+import { isPlanId, planSupportsProvider } from "@/lib/billing/plans";
 import { createPaddleCheckout } from "@/lib/billing/paddle";
 import { createSafepayCheckout } from "@/lib/billing/safepay";
 
@@ -23,6 +23,17 @@ export async function POST(request: Request) {
 
   if (!isPlanId(planId) || !provider) {
     return NextResponse.json({ error: "Invalid plan or payment provider." }, { status: 400 });
+  }
+  if (!planSupportsProvider(planId, provider)) {
+    return NextResponse.json(
+      {
+        error:
+          planId === "pro_exam_pass"
+            ? "Exam Season Pass is a one-time Pakistan checkout through Safepay."
+            : "This plan is not available with the selected payment provider.",
+      },
+      { status: 400 },
+    );
   }
 
   const admin = createAdminSupabaseClient();

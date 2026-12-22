@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { playFocusChime } from "@/lib/focus/chime";
+import { getProStartingPriceLabel } from "@/lib/billing/plans";
 import { formatClock, getRoomClock, localStudyDate } from "@/lib/focus/clock";
 import {
   getOrCreateGuestName,
@@ -420,7 +421,7 @@ export default function FocusRoomsClient() {
           <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
             {notice}{" "}
             <Link href="/pricing" className="font-bold underline">
-              View Pro
+              View Pro from {getProStartingPriceLabel()}
             </Link>
           </div>
         )}
@@ -769,7 +770,7 @@ export default function FocusRoomsClient() {
                     Free rooms include 4 completed sessions per day and the 60 / 90 / 120
                     targets.{" "}
                     <Link href="/pricing" className="font-bold underline">
-                      Pro
+                      Pro from {getProStartingPriceLabel()}
                     </Link>{" "}
                     unlocks unlimited sessions, custom targets, full streak history, and
                     leaderboard badges.

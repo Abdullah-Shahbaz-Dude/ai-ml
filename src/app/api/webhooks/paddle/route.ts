@@ -5,7 +5,7 @@ import {
   markPaymentEventProcessed,
   recordPaymentEvent,
 } from "@/lib/billing/entitlements";
-import { isPlanId, type PlanId } from "@/lib/billing/plans";
+import { addPlanIntervalDays, isPlanId, PLANS, type PlanId } from "@/lib/billing/plans";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { hasSupabaseAdminConfig } from "@/lib/supabase/env";
 
@@ -40,17 +40,25 @@ function mapPaddleStatus(status: string | undefined): "active" | "trialing" | "p
   }
 }
 
-async function resolveUserId(customData: Record<string, unknown> | null | undefined, checkoutSessionId?: string) {
-  const fromCustom = typeof customData?.user_id === "string" ? customData.user_id : null;
-  if (fromCustom) return fromCustom;
-  if (!checkoutSessionId) return null;
+async function resolveCheckout(customData: Record<string, unknown> | null | undefined, checkoutSessionId?: string) {
   const admin = createAdminSupabaseClient();
+  const fromCustomUser = typeof customData?.user_id === "string" ? customData.user_id : null;
+  const fromCustomPlan = typeof customData?.plan_id === "string" ? customData.plan_id : null;
+
+  if (!checkoutSessionId) {
+    return { userId: fromCustomUser, planId: fromCustomPlan };
+  }
+
   const { data } = await admin
     .from("checkout_sessions")
-    .select("user_id")
+    .select("user_id, plan_id")
     .eq("id", checkoutSessionId)
     .maybeSingle();
-  return data?.user_id ?? null;
+
+  return {
+    userId: fromCustomUser || data?.user_id || null,
+    planId: fromCustomPlan || data?.plan_id || null,
+  };
 }
 
 export async function POST(request: Request) {
@@ -85,12 +93,14 @@ export async function POST(request: Request) {
     const customData = event.data?.custom_data ?? null;
     const checkoutSessionId =
       typeof customData?.checkout_session_id === "string" ? customData.checkout_session_id : undefined;
-    const userId = await resolveUserId(customData, checkoutSessionId);
-    const planRaw = typeof customData?.plan_id === "string" ? customData.plan_id : "pro_monthly";
-    const planId: PlanId = isPlanId(planRaw) ? planRaw : "pro_monthly";
+    const checkout = await resolveCheckout(customData, checkoutSessionId);
+    const userId = checkout.userId;
+    const planRaw = checkout.planId ?? "pro_monthly";
+    const planId: PlanId | null = isPlanId(planRaw) ? planRaw : null;
 
     if (
       userId &&
+      planId &&
       (eventType === "subscription.created" ||
         eventType === "subscription.updated" ||
         eventType === "subscription.activated" ||
@@ -114,12 +124,30 @@ export async function POST(request: Request) {
       }
     }
 
-    if (userId && eventType === "transaction.completed" && checkoutSessionId) {
+    if (userId && eventType === "transaction.completed") {
       const admin = createAdminSupabaseClient();
-      await admin
-        .from("checkout_sessions")
-        .update({ status: "completed", updated_at: new Date().toISOString() })
-        .eq("id", checkoutSessionId);
+      if (checkoutSessionId) {
+        await admin
+          .from("checkout_sessions")
+          .update({ status: "completed", updated_at: new Date().toISOString() })
+          .eq("id", checkoutSessionId);
+      }
+
+      const transactionId = event.data?.id;
+      const isOneTimePlan = Boolean(planId && PLANS[planId].billing === "one_time");
+      const hasSubscription = Boolean(event.data?.subscription_id);
+      if (planId && transactionId && isOneTimePlan && !hasSubscription) {
+        await grantPlanEntitlements({
+          userId,
+          planId,
+          provider: "paddle",
+          providerCustomerId: event.data?.customer_id ?? null,
+          providerSubscriptionId: transactionId,
+          status: "active",
+          currentPeriodEnd: addPlanIntervalDays(planId).toISOString(),
+          metadata: { event_type: eventType, checkout_session_id: checkoutSessionId ?? null },
+        });
+      }
     }
 
     await markPaymentEventProcessed("paddle", eventId);
