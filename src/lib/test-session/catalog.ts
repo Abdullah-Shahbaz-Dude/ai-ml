@@ -3,7 +3,6 @@ import "server-only";
 import {
   academyAbs,
   academyExists,
-  academyJoin,
   academyReadUtf8Sync,
   academyReaddirSync,
 } from "@/lib/content/academyPaths";
@@ -52,11 +51,17 @@ function parseNumericPrefix(input: string): number | null {
   return Number.isFinite(num) ? num : null;
 }
 
-function loadQuestionFile(unitDir: string, fileName: string): AcademyQuestion[] {
-  const fullPath = academyJoin(unitDir, fileName);
-  if (!academyExists(fullPath)) return [];
+function loadQuestionFile(
+  grade: GradeId,
+  subject: AcademySubjectSlug,
+  folder: string,
+  fileName: string,
+): AcademyQuestion[] {
+  if (!academyExists(grade, subject, folder, fileName)) return [];
   try {
-    const parsed = JSON.parse(academyReadUtf8Sync(fullPath)) as {
+    const parsed = JSON.parse(
+      academyReadUtf8Sync(grade, subject, folder, fileName),
+    ) as {
       questions?: AcademyQuestion[];
     };
     return Array.isArray(parsed.questions) ? parsed.questions : [];
@@ -106,10 +111,9 @@ function textMentionsChapter(text: string, title: string, chapterNo: number): bo
 
 export function listAcademyChapters(grade: GradeId, subject: AcademySubjectSlug) {
   const modules = getAcademySubjectModules(grade, subject);
-  const baseDir = academyAbs(grade, subject);
-  if (!academyExists(baseDir)) return [];
+  if (!academyExists(grade, subject)) return [];
 
-  const folders = academyReaddirSync(baseDir)
+  const folders = academyReaddirSync(grade, subject)
     .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
     .map((entry) => entry.name);
 
@@ -122,11 +126,13 @@ export function listAcademyChapters(grade: GradeId, subject: AcademySubjectSlug)
       if (!folder) return null;
       if (/answer/i.test(folder) || /exam-resources/i.test(folder)) return null;
 
-      const unitDir = academyJoin(baseDir, folder);
-      const chapterPath = academyJoin(unitDir, "chapter.mdx");
+      const unitDir = academyAbs(grade, subject, folder);
       const fallbackTitle = mod.title;
-      const title = academyExists(chapterPath)
-        ? parseChapterTitle(academyReadUtf8Sync(chapterPath), fallbackTitle)
+      const title = academyExists(grade, subject, folder, "chapter.mdx")
+        ? parseChapterTitle(
+            academyReadUtf8Sync(grade, subject, folder, "chapter.mdx"),
+            fallbackTitle,
+          )
         : fallbackTitle;
       const slug = folder.replace(/^\d+[-_.\s]+/, "");
       const firstLesson = mod.lessons[0];
@@ -139,12 +145,37 @@ export function listAcademyChapters(grade: GradeId, subject: AcademySubjectSlug)
         academyHref: `/academy/${grade}/${subject}/${slug}`,
         lessonHref: firstLesson?.href ?? `/academy/${grade}/${subject}`,
         unitDir,
-        shorts: loadQuestionFile(unitDir, "questions-short-answer.questions.json"),
-        mcqs: loadQuestionFile(unitDir, "questions-multiple-choice.questions.json"),
-        numericals: loadQuestionFile(unitDir, "questions-numerical-problems.questions.json"),
+        shorts: loadQuestionFile(
+          grade,
+          subject,
+          folder,
+          "questions-short-answer.questions.json",
+        ),
+        mcqs: loadQuestionFile(
+          grade,
+          subject,
+          folder,
+          "questions-multiple-choice.questions.json",
+        ),
+        numericals: loadQuestionFile(
+          grade,
+          subject,
+          folder,
+          "questions-numerical-problems.questions.json",
+        ),
         longs: [
-          ...loadQuestionFile(unitDir, "questions-comprehensive.questions.json"),
-          ...loadQuestionFile(unitDir, "questions-constructed-response.questions.json"),
+          ...loadQuestionFile(
+            grade,
+            subject,
+            folder,
+            "questions-comprehensive.questions.json",
+          ),
+          ...loadQuestionFile(
+            grade,
+            subject,
+            folder,
+            "questions-constructed-response.questions.json",
+          ),
         ],
       };
     })
