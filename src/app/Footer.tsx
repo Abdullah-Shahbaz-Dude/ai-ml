@@ -269,6 +269,12 @@ export default function Footer() {
               FOCUS ROOMS
             </Link>
             <Link
+              href="/practicals"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              PRACTICALS
+            </Link>
+            <Link
               href="/concepts"
               className="hover:text-[#00D2B4] transition-colors font-bold text-[#009688] dark:text-[#00D2B4]"
             >
