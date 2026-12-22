@@ -30,6 +30,8 @@ The migration creates `profiles`, `subscriptions`, `entitlements`, `payment_even
 
 Set `GEMINI_API_KEY` as a server-only Vercel env var. Do not set `NEXT_PUBLIC_GEMINI_API_KEY`. Model selection is locked on the server (`GEMINI_MODEL`, default `gemini-3.5-flash-lite`). Allowed values are `gemini-3.5-flash-lite`, `gemini-3.8-flash`, and `gemini-3.1-flash-lite`.
 
+The AI Tutor Photo Doubt Solver sends a compressed JPEG, PNG, or WebP image to `/api/chat` as base64 `inlineData`. Choose Punjab Board (BISE), Federal Board (FBISE), or General, then Solve Question or Grade My Attempt. Text-only chat requests stay unchanged.
+
 ### 3. Paddle (international cards)
 
 Stripe and PayPal are not used.
