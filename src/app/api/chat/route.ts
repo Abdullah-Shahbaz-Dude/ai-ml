@@ -75,7 +75,10 @@ export async function POST(req: NextRequest) {
   try {
     const quota = await consumeAiQuota(req, "chat");
     if (!quota.ok) {
-      return NextResponse.json({ error: quota.error }, { status: quota.status });
+      return NextResponse.json(
+        { error: quota.error, code: quota.code, tier: quota.tier },
+        { status: quota.status },
+      );
     }
 
     const body = await req.json();
@@ -147,6 +150,7 @@ export async function POST(req: NextRequest) {
             model: cand,
             role: safeRole,
             tier: quota.tier,
+            remainingDaily: quota.remainingDaily,
           });
         }
       } catch (err) {

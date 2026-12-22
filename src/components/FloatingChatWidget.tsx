@@ -12,19 +12,18 @@ import {
   Trash2,
   Zap,
   GraduationCap,
-  ChevronDown,
   Languages,
   Code2,
   CheckCircle,
   ExternalLink,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
-import {
-  useGeminiChat,
-  ChatRole,
-  getPageSuggestions,
-} from "@/lib/useGeminiChat";
+import { ChatRole, getPageSuggestions } from "@/lib/useGeminiChat";
+import { useTutorFreemium } from "@/lib/useTutorFreemium";
 import { ChatMessageBubble } from "./ChatMessageBubble";
+import { TutorFreeQuestionCounter } from "@/components/tutor/TutorFreeQuestionCounter";
+import { TutorSignInCard } from "@/components/tutor/TutorSignInCard";
+import { TutorSignInModal } from "@/components/tutor/TutorSignInModal";
 
 export function FloatingChatWidget() {
   const pathname = usePathname() || "";
@@ -35,8 +34,22 @@ export function FloatingChatWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const { messages, isLoading, role, setRole, sendMessage, clearHistory } =
-    useGeminiChat();
+  const {
+    messages,
+    isLoading,
+    role,
+    setRole,
+    sendMessage,
+    clearHistory,
+    remainingQuestions,
+    showCounter,
+    showInlineSignIn,
+    composerLocked,
+    signInModalOpen,
+    openSignInModal,
+    closeSignInModal,
+    persistConversationForSignIn,
+  } = useTutorFreemium();
 
   useEffect(() => {
     if (isOpen) {
@@ -66,7 +79,12 @@ export function FloatingChatWidget() {
   }, [setRole]);
 
   const handleSend = () => {
-    if (!inputPrompt.trim() || isLoading) return;
+    if (isLoading) return;
+    if (composerLocked) {
+      openSignInModal();
+      return;
+    }
+    if (!inputPrompt.trim()) return;
     sendMessage(inputPrompt);
     setInputPrompt("");
     if (textareaRef.current) {
@@ -255,7 +273,7 @@ export function FloatingChatWidget() {
           </div>
 
           {/* Quick Suggestions Touching Chat Box Top Edge */}
-          {messages.length <= 1 && (
+          {!showInlineSignIn && messages.length <= 1 && (
             <div className="px-3 pt-2 pb-0.5 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 shrink-0 flex items-center gap-1">
                 <Sparkles className="h-3 w-3 text-[#00D2B4]" />
@@ -276,38 +294,60 @@ export function FloatingChatWidget() {
             </div>
           )}
 
-          {/* Clean Input Box */}
+          {/* Clean Input Box or inline signup wall */}
           <div className="border-t border-slate-200/80 p-3 bg-white shrink-0 shadow-lg">
-            <div className="relative flex items-end rounded-2xl border-2 border-slate-200 bg-slate-50/70 p-1.5 focus-within:bg-white focus-within:border-[#00D2B4] focus-within:shadow-xs transition-all">
-              <textarea
-                ref={textareaRef}
-                value={inputPrompt}
-                onChange={(e) => {
-                  setInputPrompt(e.target.value);
-                  e.target.style.height = "auto";
-                  e.target.style.height = `${Math.min(e.target.scrollHeight, 100)}px`;
-                }}
-                onKeyDown={handleKeyDown}
-                placeholder="Ask TOI about physics, math, PyTorch, derivations..."
-                rows={1}
-                className="w-full resize-none border-0 bg-transparent px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:outline-none max-h-[100px] leading-relaxed"
+            {showInlineSignIn ? (
+              <TutorSignInCard
+                compact
+                redirectPath={pathname || "/ai-tutor"}
+                onBeforeSignIn={persistConversationForSignIn}
+                onAskAnother={openSignInModal}
               />
-              <button
-                type="button"
-                onClick={handleSend}
-                disabled={!inputPrompt.trim() || isLoading}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white hover:bg-[#1E293B] border border-slate-800 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-xs cursor-pointer active:scale-95"
-                title="Send message"
-              >
-                <Send className="h-3.5 w-3.5 text-[#00D2B4]" />
-              </button>
-            </div>
-            <p className="mt-1 text-center text-[9px] font-mono text-slate-400">
-              Google Gemini 2.5 • Press Enter to send, Shift+Enter for new line
-            </p>
+            ) : (
+              <>
+                {showCounter && (
+                  <div className="mb-1.5">
+                    <TutorFreeQuestionCounter remaining={remainingQuestions} />
+                  </div>
+                )}
+                <div className="relative flex items-end rounded-2xl border-2 border-slate-200 bg-slate-50/70 p-1.5 focus-within:bg-white focus-within:border-[#00D2B4] focus-within:shadow-xs transition-all">
+                  <textarea
+                    ref={textareaRef}
+                    value={inputPrompt}
+                    onChange={(e) => {
+                      setInputPrompt(e.target.value);
+                      e.target.style.height = "auto";
+                      e.target.style.height = `${Math.min(e.target.scrollHeight, 100)}px`;
+                    }}
+                    onKeyDown={handleKeyDown}
+                    placeholder="Ask TOI about physics, math, PyTorch, derivations..."
+                    rows={1}
+                    className="w-full resize-none border-0 bg-transparent px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:outline-none max-h-[100px] leading-relaxed"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSend}
+                    disabled={!inputPrompt.trim() || isLoading}
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#0F172A] text-white hover:bg-[#1E293B] border border-slate-800 transition disabled:opacity-40 disabled:cursor-not-allowed shadow-xs cursor-pointer active:scale-95"
+                    title="Send message"
+                  >
+                    <Send className="h-3.5 w-3.5 text-[#00D2B4]" />
+                  </button>
+                </div>
+                <p className="mt-1 text-center text-[9px] font-mono text-slate-400">
+                  Google Gemini 2.5 • Press Enter to send, Shift+Enter for new line
+                </p>
+              </>
+            )}
           </div>
         </div>
       )}
+      <TutorSignInModal
+        open={signInModalOpen}
+        redirectPath={pathname || "/ai-tutor"}
+        onBeforeSignIn={persistConversationForSignIn}
+        onClose={closeSignInModal}
+      />
     </>
   );
 }
