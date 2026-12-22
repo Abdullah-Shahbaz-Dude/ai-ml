@@ -83,6 +83,13 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "Quizzes",
       },
       {
+        title: "Parent Weekly Report",
+        desc: "Study card preview and Pro parent accountability link",
+        href: "/parent-report",
+        icon: "family_restroom",
+        badge: "Parents",
+      },
+      {
         title: "Online Classes",
         desc: "Join the waitlist · first batch opening soon",
         href: "/live-classes",
