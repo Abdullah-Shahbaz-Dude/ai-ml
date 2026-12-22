@@ -250,6 +250,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/practical-viva",
+        destination: "/practicals",
+        permanent: false,
+      },
+      {
         source: "/academy/matric",
         destination: "/academy/9th",
         permanent: true,

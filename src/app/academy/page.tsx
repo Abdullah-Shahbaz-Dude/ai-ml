@@ -110,6 +110,21 @@ export default function AcademyHomePage() {
                 </ul>
               </div>
             ))}
+            <div className="p-6 rounded-2xl border border-slate-200 bg-white">
+              <h2 className="font-bold text-lg text-slate-900 mb-3">Board Practicals & Viva</h2>
+              <ul className="space-y-2">
+                <li>
+                  <Link href="/practicals" className="text-sm text-teal-600 hover:underline">
+                    AI Board Practical & Viva Examiner →
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/academy/exam-prep" className="text-sm text-teal-600 hover:underline">
+                    Board Exam Prep & MCQs →
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       }
