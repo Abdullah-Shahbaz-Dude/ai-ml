@@ -3,10 +3,13 @@ import "server-only";
 import {
   academyAbs,
   academyExists,
-  academyJoin,
   academyReadUtf8Sync,
   academyReaddirSync,
 } from "@/lib/content/academyPaths";
+
+function joinAcademyFsPath(base: string, segment: string): string {
+  return `${base.replace(/\/+$/, "")}/${segment}`;
+}
 import { COMPREHENSIVE_MCQ_BANK } from "@/lib/content/examMcqBank";
 import { GUESS_PAPERS } from "@/lib/content/examPrepData";
 import { getAcademySubjectModules } from "@/lib/content/academy";
@@ -53,7 +56,7 @@ function parseNumericPrefix(input: string): number | null {
 }
 
 function loadQuestionFile(unitDir: string, fileName: string): AcademyQuestion[] {
-  const fullPath = academyJoin(unitDir, fileName);
+  const fullPath = joinAcademyFsPath(unitDir, fileName);
   if (!academyExists(fullPath)) return [];
   try {
     const parsed = JSON.parse(academyReadUtf8Sync(fullPath)) as {
@@ -122,8 +125,8 @@ export function listAcademyChapters(grade: GradeId, subject: AcademySubjectSlug)
       if (!folder) return null;
       if (/answer/i.test(folder) || /exam-resources/i.test(folder)) return null;
 
-      const unitDir = academyJoin(baseDir, folder);
-      const chapterPath = academyJoin(unitDir, "chapter.mdx");
+      const unitDir = joinAcademyFsPath(baseDir, folder);
+      const chapterPath = joinAcademyFsPath(unitDir, "chapter.mdx");
       const fallbackTitle = mod.title;
       const title = academyExists(chapterPath)
         ? parseChapterTitle(academyReadUtf8Sync(chapterPath), fallbackTitle)

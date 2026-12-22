@@ -91,6 +91,11 @@ export default function AcademyHomePage() {
             <h1 className="text-3xl font-black text-slate-900 tracking-tight">
               STEM Academy & Board Exam Preparation
             </h1>
+            <p className="mt-3">
+              <Link href="/derivations" className="text-sm text-teal-600 hover:underline">
+                Interactive Derivation & Proof Builder →
+              </Link>
+            </p>
             <p className="text-slate-600 mt-2">
               National Curriculum, FBISE Federal Board & Punjab Boards Solved Syllabi
             </p>
