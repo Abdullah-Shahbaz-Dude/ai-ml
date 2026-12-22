@@ -12,6 +12,7 @@ import {
 } from "@/lib/content/practicals";
 import { PracticalLabEmbed } from "../PracticalLabEmbed";
 import { MockVivaPanel } from "../MockVivaPanel";
+import { getProUpgradeCtaLabel } from "@/lib/billing/plans";
 
 export function PracticalPrepClient({
   practical,
@@ -55,7 +56,7 @@ export function PracticalPrepClient({
               href="/pricing"
               className="rounded-xl bg-[#0F172A] px-5 py-3 text-sm font-bold text-white"
             >
-              Upgrade to Pro
+              {getProUpgradeCtaLabel()}
             </Link>
             {!isAuthenticated && (
               <Link

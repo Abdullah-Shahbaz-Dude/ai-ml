@@ -250,7 +250,7 @@ export async function logFocusSession(params: {
       return {
         ok: false,
         status: 429,
-        error: `Free focus rooms include ${FREE_DAILY_SESSION_LIMIT} completed sessions per day. Upgrade to AI Tutor Pro for unlimited sessions.`,
+        error: `Free focus rooms include ${FREE_DAILY_SESSION_LIMIT} completed sessions per day. Upgrade to AI Tutor Pro from /pricing for unlimited sessions.`,
       };
     }
 

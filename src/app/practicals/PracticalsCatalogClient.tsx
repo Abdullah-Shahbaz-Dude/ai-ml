@@ -12,6 +12,7 @@ import {
   type PracticalGrade,
   type PracticalSubject,
 } from "@/lib/content/practicals";
+import { getProStartingPriceLabel } from "@/lib/billing/plans";
 
 type AccessState = {
   isAuthenticated: boolean;
@@ -123,7 +124,7 @@ export function PracticalsCatalogClient() {
           Two flagship practicals are free to explore, including a mock viva. Unlock the full
           catalog and unlimited mock vivas with{" "}
           <Link href="/pricing" className="font-bold underline">
-            AI Tutor Pro
+            AI Tutor Pro from {getProStartingPriceLabel()}
           </Link>
           {!access.isAuthenticated && (
             <>

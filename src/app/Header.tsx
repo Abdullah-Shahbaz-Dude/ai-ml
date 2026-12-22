@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import logo from "./logo.png";
 import { ThemeToggle, MobileThemeToggle } from "@/components/theme/ThemeToggle";
+import { getProStartingPriceLabel } from "@/lib/billing/plans";
 
 interface PrimaryNavLink {
   href: string;
@@ -132,7 +133,7 @@ const MORE_DROPDOWN_SECTIONS = [
       },
       {
         title: "Pricing & AI Tutor Pro",
-        desc: "Paddle for international cards, Safepay for Pakistan",
+        desc: `Pro from ${getProStartingPriceLabel()} · Safepay in Pakistan, Paddle overseas`,
         href: "/pricing",
         icon: "workspace_premium",
         badge: "Pro",
