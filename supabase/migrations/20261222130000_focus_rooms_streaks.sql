@@ -1,5 +1,6 @@
 -- Study With Me: focus sessions, daily streaks, and weekly leaderboard.
--- Apply after 20261222100000_init_auth_billing_comments.sql.
+-- Apply after 20261222100000_init_auth_billing_comments.sql
+-- and 20261222120000_parent_weekly_progress_reports.sql.
 -- Realtime Presence/Broadcast use public channels named focus-room:<room_id>
 -- and do not require extra tables.
 

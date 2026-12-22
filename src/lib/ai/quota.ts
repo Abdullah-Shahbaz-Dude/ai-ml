@@ -12,7 +12,7 @@ import {
   ANONYMOUS_CHAT_LIMIT_CODE,
 } from "@/lib/ai/anonymousLimits";
 
-export type AiFeature = "chat" | "math";
+export type AiFeature = "chat" | "math" | "test-session";
 
 type QuotaLimits = { daily: number; monthly: number };
 
@@ -20,14 +20,17 @@ const LIMITS: Record<"anonymous" | "free" | "pro", Record<AiFeature, QuotaLimits
   anonymous: {
     chat: { daily: ANONYMOUS_CHAT_FREE_QUESTIONS, monthly: ANONYMOUS_CHAT_FREE_QUESTIONS },
     math: { daily: 8, monthly: 60 },
+    "test-session": { daily: 0, monthly: 0 },
   },
   free: {
     chat: { daily: 20, monthly: 200 },
     math: { daily: 30, monthly: 300 },
+    "test-session": { daily: 0, monthly: 0 },
   },
   pro: {
     chat: { daily: 200, monthly: 3000 },
     math: { daily: 250, monthly: 4000 },
+    "test-session": { daily: 24, monthly: 240 },
   },
 };
 

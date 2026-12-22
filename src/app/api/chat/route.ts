@@ -1,9 +1,25 @@
 import { NextRequest, NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
 import { consumeAiQuota } from "@/lib/ai/quota";
-import { getGeminiApiKey, getGeminiFallbackModels, getLockedGeminiModel } from "@/lib/ai/gemini";
+import {
+  getGeminiApiKey,
+  getGeminiFallbackModels,
+  getLockedGeminiModel,
+  parseChatImagePayload,
+} from "@/lib/ai/gemini";
+import {
+  MAX_CHAT_REQUEST_BYTES,
+  defaultPhotoPrompt,
+  isExamBoard,
+  isPhotoSolverMode,
+  type ChatImagePayload,
+  type ExamBoard,
+  type PhotoSolverMode,
+} from "@/lib/ai/photoDoubt";
+import { buildPhotoDoubtInstruction } from "@/lib/ai/photoDoubtPrompt";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const MAX_MESSAGES = 50;
 const MAX_MESSAGE_CHARS = 8000;
@@ -62,17 +78,55 @@ Formatting & Style Rules:
 - Keep tone supportive, educational, authoritative, and respectful.
 `;
 
-function buildSystemInstruction(role: string = "mentor", context: string = ""): string {
+function buildSystemInstruction(
+  role: string = "mentor",
+  context: string = "",
+  photoInstruction: string = "",
+): string {
   const rolePrompt = ROLE_PROMPTS[role] || ROLE_PROMPTS.mentor;
   let base = `You are **TOI** (Theory of Intelligence AI Learning Companion), an expert tutor built specifically for Theory of Intelligence and STEM/AI students.\n\n${rolePrompt}\n\n${CURRICULUM_MASTERY}`;
+  if (photoInstruction) {
+    base += `\n\n${photoInstruction}\n`;
+  }
   if (context) {
     base += `\n\nActive Page/Context from Student: ${context}\n`;
   }
   return base;
 }
 
+type IncomingMessage = {
+  role?: string;
+  content?: unknown;
+  image?: unknown;
+};
+
+type GeminiPart =
+  | { text: string }
+  | { inlineData: { mimeType: string; data: string } };
+
+function extractImageCandidate(body: {
+  image?: unknown;
+  messages?: IncomingMessage[];
+}): unknown {
+  if (body.image != null) return body.image;
+  if (!Array.isArray(body.messages) || body.messages.length === 0) return null;
+  for (let i = body.messages.length - 1; i >= 0; i -= 1) {
+    const message = body.messages[i];
+    if (message?.image != null) return message.image;
+  }
+  return null;
+}
+
 export async function POST(req: NextRequest) {
   try {
+    const contentLength = Number(req.headers.get("content-length") || "0");
+    if (Number.isFinite(contentLength) && contentLength > MAX_CHAT_REQUEST_BYTES) {
+      return NextResponse.json(
+        { error: "Request is too large. Compress the photo and try again." },
+        { status: 413 },
+      );
+    }
+
     const quota = await consumeAiQuota(req, "chat");
     if (!quota.ok) {
       return NextResponse.json(
@@ -91,11 +145,22 @@ export async function POST(req: NextRequest) {
     const safeContext =
       typeof context === "string" ? context.slice(0, MAX_CONTEXT_CHARS) : "";
 
+    const parsedImage = parseChatImagePayload(extractImageCandidate(body));
+    if (!parsedImage.ok) {
+      return NextResponse.json({ error: parsedImage.error }, { status: 400 });
+    }
+    const image: ChatImagePayload | null = parsedImage.image;
+
+    const board: ExamBoard = isExamBoard(body.board) ? body.board : "general";
+    const solverMode: PhotoSolverMode = isPhotoSolverMode(body.solverMode)
+      ? body.solverMode
+      : "solve";
+
     let dictMessages: Array<{ role: string; content: string }> = [];
     if (messages && Array.isArray(messages)) {
       dictMessages = messages
         .slice(-MAX_MESSAGES)
-        .map((m: { role?: string; content?: unknown }) => ({
+        .map((m: IncomingMessage) => ({
           role: m?.role === "assistant" || m?.role === "model" ? "model" : "user",
           content:
             typeof m?.content === "string"
@@ -107,6 +172,20 @@ export async function POST(req: NextRequest) {
       dictMessages = [
         { role: "user", content: message.trim().slice(0, MAX_MESSAGE_CHARS) },
       ];
+    }
+
+    if (image && dictMessages.length === 0) {
+      dictMessages = [
+        {
+          role: "user",
+          content: defaultPhotoPrompt(solverMode, board).slice(0, MAX_MESSAGE_CHARS),
+        },
+      ];
+    } else if (image && dictMessages[dictMessages.length - 1]?.role !== "user") {
+      dictMessages.push({
+        role: "user",
+        content: defaultPhotoPrompt(solverMode, board).slice(0, MAX_MESSAGE_CHARS),
+      });
     }
 
     if (dictMessages.length === 0) {
@@ -125,12 +204,26 @@ export async function POST(req: NextRequest) {
     }
 
     const ai = new GoogleGenAI({ apiKey });
-    const systemInstruction = buildSystemInstruction(safeRole, safeContext);
+    const photoInstruction = image ? buildPhotoDoubtInstruction(board, solverMode) : "";
+    const systemInstruction = buildSystemInstruction(safeRole, safeContext, photoInstruction);
 
-    const contents = dictMessages.map((m) => ({
-      role: m.role,
-      parts: [{ text: m.content }],
-    }));
+    const lastUserIndex = [...dictMessages]
+      .map((m, index) => ({ m, index }))
+      .reverse()
+      .find((entry) => entry.m.role === "user")?.index;
+
+    const contents = dictMessages.map((m, index) => {
+      const parts: GeminiPart[] = [{ text: m.content }];
+      if (image && index === lastUserIndex) {
+        parts.push({
+          inlineData: {
+            mimeType: image.mimeType,
+            data: image.data,
+          },
+        });
+      }
+      return { role: m.role, parts };
+    });
 
     let lastError: unknown = null;
     for (const cand of getGeminiFallbackModels()) {
@@ -140,7 +233,7 @@ export async function POST(req: NextRequest) {
           contents,
           config: {
             systemInstruction,
-            temperature: 0.7,
+            temperature: image ? 0.35 : 0.7,
           },
         });
 

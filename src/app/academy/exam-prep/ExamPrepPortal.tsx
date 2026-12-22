@@ -36,6 +36,12 @@ import {
 } from "@/lib/content/examPrepData";
 import { COMPREHENSIVE_MCQ_BANK, BoardMcq } from "@/lib/content/examMcqBank";
 import { parseMathMarkdown } from "@/lib/katexHelper";
+import {
+  mapExamClassToGrade,
+  readStudentProfile,
+  recordQuizAttempt,
+  writeStudentProfile,
+} from "@/lib/parent-report/progressStore";
 
 type ExamPrepTab = "mcq" | "pairing" | "guess" | "formulas" | "presentation";
 type QuizMode = "drill" | "mock";
@@ -90,8 +96,30 @@ export function ExamPrepPortal() {
   const [mockFlagged, setMockFlagged] = useState<Record<string, boolean>>({});
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const recordedMockRef = useRef<string | null>(null);
+  const drillRecordTimer = useRef<NodeJS.Timeout | null>(null);
+  const [profileHydrated, setProfileHydrated] = useState(false);
 
   const boardProfile = BOARD_PROFILES[selectedBoard];
+
+  useEffect(() => {
+    const profile = readStudentProfile();
+    if (profile.board === "fbise" || profile.board === "punjab" || profile.board === "sindh" || profile.board === "kpk") {
+      setSelectedBoard(profile.board);
+    }
+    if (profile.grade === "9th" || profile.grade === "10th" || profile.grade === "11th" || profile.grade === "12th") {
+      setSelectedClass(profile.grade.replace("th", "") as ClassLevel);
+    }
+    setProfileHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!profileHydrated) return;
+    writeStudentProfile({
+      board: selectedBoard,
+      grade: mapExamClassToGrade(selectedClass),
+    });
+  }, [profileHydrated, selectedBoard, selectedClass]);
 
   // Base Subject Questions
   const baseSubjectMcqs = useMemo(() => {
@@ -296,6 +324,76 @@ export function ExamPrepPortal() {
     }));
   }, [filteredMcqs, mockAnswers]);
 
+  const buildAttemptPayload = (
+    answers: Record<string, number>,
+    kind: "drill" | "mock",
+  ) => {
+    let correct = 0;
+    let attempted = 0;
+    let applicationCorrect = 0;
+    let applicationTotal = 0;
+    const chapterMap = new Map<string, { correct: number; total: number }>();
+
+    filteredMcqs.forEach((mcq) => {
+      const chapter = chapterMap.get(mcq.chapter) ?? { correct: 0, total: 0 };
+      chapter.total += 1;
+      const answered = answers[mcq.id] !== undefined;
+      if (answered) attempted += 1;
+      const isCorrect = answers[mcq.id] === mcq.correctAnswer;
+      if (isCorrect) {
+        correct += 1;
+        chapter.correct += 1;
+      }
+      if (mcq.cognitiveLevel === "Application") {
+        applicationTotal += 1;
+        if (isCorrect) applicationCorrect += 1;
+      }
+      chapterMap.set(mcq.chapter, chapter);
+    });
+
+    return {
+      kind,
+      classLevel: selectedClass,
+      subject: selectedSubject,
+      board: selectedBoard,
+      chapter: quizScope === "chapter" ? selectedChapter : "Mixed chapters",
+      correct,
+      attempted,
+      total: filteredMcqs.length,
+      percentage: filteredMcqs.length > 0 ? Math.round((correct / filteredMcqs.length) * 100) : 0,
+      applicationCorrect,
+      applicationTotal,
+      chapterScores: Array.from(chapterMap.entries()).map(([chapter, value]) => ({
+        chapter,
+        correct: value.correct,
+        total: value.total,
+        percentage: value.total > 0 ? Math.round((value.correct / value.total) * 100) : 0,
+      })),
+    };
+  };
+
+  useEffect(() => {
+    if (drillScore.attempted < 1) return;
+    if (drillRecordTimer.current) clearTimeout(drillRecordTimer.current);
+    drillRecordTimer.current = setTimeout(() => {
+      recordQuizAttempt(buildAttemptPayload(drillAnswers, "drill"));
+    }, 2500);
+    return () => {
+      if (drillRecordTimer.current) clearTimeout(drillRecordTimer.current);
+    };
+    // Record a drill snapshot after the student pauses answering.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [drillAnswers, drillScore.attempted, selectedClass, selectedSubject, selectedBoard]);
+
+  useEffect(() => {
+    if (!mockFinished) return;
+    const key = `${selectedClass}-${selectedSubject}-${mockScore.correct}-${mockScore.attempted}-${filteredMcqs.length}`;
+    if (recordedMockRef.current === key) return;
+    recordedMockRef.current = key;
+    recordQuizAttempt(buildAttemptPayload(mockAnswers, "mock"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mockFinished]);
+
   const formatTimer = (seconds: number) => {
     if (timerMode === "untimed") return "Untimed";
     const mins = Math.floor(seconds / 60);
@@ -339,6 +437,13 @@ export function ExamPrepPortal() {
                 Official SLO-aligned mock quizzes, chapter-wise drills, verified pairing schemes,
                 and past-paper guess questions for FBISE, Punjab, Sindh & KPK STEM students.
               </p>
+              <Link
+                href="/test-session"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white"
+              >
+                Open past-paper frequency radar & AI test session
+                <span className="text-[#00D2B4]">→</span>
+              </Link>
             </div>
           </div>
         </section>
