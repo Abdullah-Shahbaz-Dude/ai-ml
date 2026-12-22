@@ -95,7 +95,27 @@ export default function AccountClient() {
           >
             Study packs
           </Link>
+          <Link
+            href="/parent-report"
+            className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-[#0F172A]"
+          >
+            Parent weekly report
+          </Link>
         </div>
+      </div>
+
+      <div className="mt-6 rounded-3xl border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-black text-[#0F172A]">Parent accountability</h2>
+        <p className="mt-2 text-sm text-slate-600">
+          Preview this week&apos;s study card for free. Pro unlocks a private read-only parent link,
+          WhatsApp sharing, and weekly auto-updates.
+        </p>
+        <Link
+          href="/parent-report"
+          className="mt-4 inline-flex rounded-xl bg-[#0F172A] px-4 py-2 text-sm font-bold text-white"
+        >
+          Open parent report
+        </Link>
       </div>
     </div>
   );
