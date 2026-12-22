@@ -16,6 +16,7 @@ interface PrimaryNavLink {
 const PRIMARY_NAV_LINKS: PrimaryNavLink[] = [
   { href: "/ai-ml", label: "AI & ML" },
   { href: "/academy", label: "STEM Academy" },
+  { href: "/focus-rooms", label: "Focus Rooms" },
 ];
 
 const MORE_DROPDOWN_SECTIONS = [
@@ -81,6 +82,13 @@ const MORE_DROPDOWN_SECTIONS = [
         href: "/academy/exam-prep",
         icon: "fact_check",
         badge: "Quizzes",
+      },
+      {
+        title: "Study With Me Focus Rooms",
+        desc: "Silent Pomodoro halls, live peer presence, and daily streaks",
+        href: "/focus-rooms",
+        icon: "self_improvement",
+        badge: "Live",
       },
       {
         title: "Practical & Viva Examiner",
@@ -364,6 +372,23 @@ function getStemSubjectHref(
 
 // Comprehensive search data - all content across the website
 const SEARCH_DATA = [
+  {
+    title: "Study With Me Focus Rooms",
+    description:
+      "Silent Pomodoro rooms for Matric, FSc, and STEM with live peer presence, daily streaks, and a weekly leaderboard",
+    category: "Focus Rooms",
+    url: "/focus-rooms",
+    keywords: [
+      "focus",
+      "pomodoro",
+      "study with me",
+      "streak",
+      "rooms",
+      "matric",
+      "fsc",
+      "timer",
+    ],
+  },
   {
     title: "AI Board Practical & Viva Examiner",
     description:
@@ -1599,6 +1624,7 @@ export default function Header() {
                   "/about",
                   "/ai-lab",
                   "/practice",
+                  "/focus-rooms",
                 ].some((p) => pathname.startsWith(p)) ||
                 pathname.includes("/academy/exam-prep") ||
                 pathname.startsWith("/practicals") ||

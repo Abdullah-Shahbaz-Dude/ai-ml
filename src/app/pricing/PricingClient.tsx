@@ -63,6 +63,7 @@ export default function PricingClient() {
           <ul className="mt-6 space-y-2 text-sm text-slate-700">
             <li>Academy and AI/ML curriculum</li>
             <li>Limited AI Tutor and math-solver usage</li>
+            <li>Focus rooms with 4 completed sessions per day</li>
             <li>Community comments</li>
             <li>Weekly parent progress card preview</li>
           </ul>
@@ -82,6 +83,7 @@ export default function PricingClient() {
           <ul className="mt-6 space-y-2 text-sm text-slate-200">
             <li>AI Tutor Pro daily and monthly quotas</li>
             <li>FSc Physics and Math-for-ML study packs</li>
+            <li>Unlimited focus sessions, custom targets, and streak badges</li>
             <li>Live parent weekly report and WhatsApp share link</li>
             <li>Server-side entitlement checks</li>
           </ul>
