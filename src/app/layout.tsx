@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import SiteChrome from "./SiteChrome";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { Analytics } from "@vercel/analytics/next";
 
 const uiFont = Inter({ subsets: ["latin"], variable: "--font-ui" });
 const serifFont = Newsreader({
@@ -207,6 +208,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
