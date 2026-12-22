@@ -106,6 +106,13 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "New",
       },
       {
+        title: "Paper Presentation Grader",
+        desc: "Snap a handwritten answer sheet for BISE presentation marks",
+        href: "/paper-grader",
+        icon: "rate_review",
+        badge: "New",
+      },
+      {
         title: "Parent Weekly Report",
         desc: "Study card preview and Pro parent accountability link",
         href: "/parent-report",
@@ -445,6 +452,24 @@ const SEARCH_DATA = [
       "predictor",
       "printable",
       "pdf",
+    ],
+  },
+  {
+    title: "AI Handwritten Answer-Sheet Grader",
+    description:
+      "Strict Punjab BISE and FBISE presentation grading, mark deductions, and a Topper Format rewrite",
+    category: "Exam Prep",
+    url: "/paper-grader",
+    keywords: [
+      "paper grader",
+      "handwritten",
+      "answer sheet",
+      "presentation",
+      "bise",
+      "fbise",
+      "topper",
+      "units",
+      "numerical",
     ],
   },
   {
@@ -1630,6 +1655,7 @@ export default function Header() {
                 pathname.includes("/academy/exam-prep") ||
                 pathname.startsWith("/practicals") ||
                 pathname.startsWith("/test-session") ||
+                pathname.startsWith("/paper-grader") ||
                 pathname.startsWith("/parent-report")
                   ? "text-[#0F172A] font-bold"
                   : "text-slate-700 hover:text-[#00D2B4]"

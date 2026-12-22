@@ -34,6 +34,8 @@ Set `GEMINI_API_KEY` as a server-only Vercel env var. Do not set `NEXT_PUBLIC_GE
 
 The AI Tutor Photo Doubt Solver sends a compressed JPEG, PNG, or WebP image to `/api/chat` as base64 `inlineData`. Choose Punjab Board (BISE), Federal Board (FBISE), or General, then Solve Question or Grade My Attempt. Text-only chat requests stay unchanged.
 
+The handwritten answer-sheet grader lives at `/paper-grader`. It posts the same compressed photo payload to `/api/paper-grader`, which reuses the Gemini vision models and returns a structured BISE/FBISE presentation grade. Sample demos work without a photo; live grading falls back to the presentation rubric if `GEMINI_API_KEY` is missing.
+
 ### 3. Paddle (international cards)
 
 Stripe and PayPal are not used.

@@ -34,6 +34,7 @@ export async function GET() {
     "Allow: /",
     "Disallow: /api/chat",
     "Disallow: /api/math",
+    "Disallow: /api/paper-grader",
     "",
     "# Global Search Engines",
     "User-agent: Googlebot",

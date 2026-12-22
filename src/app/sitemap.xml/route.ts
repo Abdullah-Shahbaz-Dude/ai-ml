@@ -146,6 +146,7 @@ export async function GET() {
     add(`/practicals/${practical.slug}`, 0.75, "weekly");
   }
   add("/test-session", 0.85, "weekly");
+  add("/paper-grader", 0.85, "weekly");
 
   // 3. AI Lab Simulations & Workstations
   const labPaths = [
