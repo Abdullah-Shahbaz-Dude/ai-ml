@@ -1,7 +1,10 @@
-import TrackSubjectIndex from "@/app/ai-ml/components/TrackSubjectIndex";
+import TrackSubjectIndex, {
+  trackSubjectMetadata,
+} from "@/app/ai-ml/components/TrackSubjectIndex";
 import { getTrack } from "@/lib/content/academyTracks";
 
-export const revalidate = 86400;
+export const dynamic = "force-static";
+export const metadata = trackSubjectMetadata("python");
 
 export default function PythonPage() {
   return (

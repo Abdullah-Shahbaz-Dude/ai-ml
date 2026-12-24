@@ -1,15 +1,19 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import VisualArchitectureGraphClient from "../components/VisualArchitectureGraphClient";
 import {
   getMilestoneById,
   AIML_PHASES,
 } from "../data/roadmapData";
 
-export const metadata: Metadata = {
-  title: "Visual Architecture Graph | Theory of Intelligence",
-  description: "Interactive visual learning pathway architecture and flowcharts.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Visual Architecture Graph",
+  description:
+    "Interactive visual learning pathway architecture and flowcharts from STEM foundations through frontier AI.",
+  path: "/roadmap/visual",
+  keywords: ["Visual AI Roadmap", "Learning Flowchart", "AI Architecture"],
+});
 
 interface PageProps {
   searchParams?: Promise<{ phase?: string }>;

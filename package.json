@@ -5,9 +5,14 @@
   "scripts": {
     "dev": "next dev",
     "dev:webpack": "next dev --webpack",
+    "build:manifest": "npx tsx scripts/build-academy-manifest.ts",
+    "prebuild": "npm run build:manifest",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "vercel": "vercel",
+    "vercel:link": "vercel link --scope abdullahshahbazanddudes-9460",
+    "vercel:deploy": "vercel deploy --prod"
   },
   "dependencies": {
     "@google/genai": "^2.31.0",
@@ -48,6 +53,8 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.19.4",
+    "typescript": "^5",
+    "vercel": "^41.4.0"
   }
 }

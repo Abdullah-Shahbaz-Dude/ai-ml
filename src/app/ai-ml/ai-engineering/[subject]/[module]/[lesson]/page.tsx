@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { generateTrackLessonParams } from "@/lib/content/academyRouteIndex";
 import TrackLessonPage, {
   type TrackLessonParams,
   trackLessonMetadata,
 } from "@/app/ai-ml/components/TrackLessonPage";
 
-export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [];
+  return generateTrackLessonParams("ai-engineering");
 }
 
 export async function generateMetadata(props: {

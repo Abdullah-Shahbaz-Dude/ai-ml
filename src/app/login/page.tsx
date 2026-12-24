@@ -1,12 +1,16 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import AuthClient from "./AuthClient";
 
-export const metadata: Metadata = {
-  title: "Sign In & Create Account | Theory of Intelligence",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Sign In & Create Account",
   description:
     "Sign in to access your lesson progress, interactive 3D simulations, and AI Tutor on Theory of Intelligence.",
-};
+  path: "/login",
+  noIndex: true,
+  follow: true,
+});
 
 export default function LoginPage() {
   return (

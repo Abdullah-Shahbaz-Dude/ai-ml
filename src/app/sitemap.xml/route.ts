@@ -6,36 +6,25 @@ import {
   academyReadUtf8,
   academyReaddir,
 } from "@/lib/content/academyPaths";
+import { isAcademyAuxiliaryMdx } from "@/lib/content/academy";
+import { getAcademyGradeMeta } from "@/lib/content/academyMetadata";
+import {
+  ACADEMY_TRACKS,
+  trackForGrade,
+  trackSubjectHref,
+} from "@/lib/content/academyTracks";
 import { getAllBlogSlugs } from "@/lib/content/blogData";
 import { getQuestions } from "@/lib/content/practice";
-import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
-import { ACADEMY_TRACKS, trackForGrade, trackSubjectHref } from "@/lib/content/academyTracks";
 import { PRACTICALS } from "@/lib/content/practicals";
-
-function normalizeSiteUrl(input: string) {
-  const trimmed = input.trim().replace(/\/+$/, "");
-  if (!trimmed) return trimmed;
-  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-    return trimmed;
-  }
-  return `https://${trimmed}`;
-}
+import {
+  getCategoryStaticParams,
+  getDemoStaticParams,
+  getTopicStaticParams,
+} from "@/lib/ai-lab/catalog";
+import { getAllMilestoneIds } from "@/app/roadmap/data/roadmapData";
+import { getCanonicalSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
-
-function getSiteUrl() {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit && !explicit.includes("abdullahshahbaz.com")) {
-    return normalizeSiteUrl(explicit);
-  }
-
-  const vercelUrl = process.env.VERCEL_URL;
-  if (vercelUrl && !vercelUrl.includes("abdullahshahbaz.com")) {
-    return `https://${vercelUrl}`.replace(/\/$/, "");
-  }
-
-  return "https://www.theoryofintelligence.com";
-}
 
 function escapeXml(s: string) {
   return s
@@ -103,160 +92,162 @@ interface SitemapEntry {
 }
 
 export async function GET() {
-  const siteUrl = getSiteUrl();
+  const siteUrl = getCanonicalSiteUrl();
   const entriesMap = new Map<string, SitemapEntry>();
 
   const add = (
-    path: string,
+    routePath: string,
     priority: number = 0.7,
-    changefreq: SitemapEntry["changefreq"] = "weekly"
+    changefreq: SitemapEntry["changefreq"] = "weekly",
   ) => {
-    const fullUrl = path.startsWith("http") ? path : `${siteUrl}${path.startsWith("/") ? "" : "/"}${path}`;
+    const cleanPath =
+      routePath === "/"
+        ? ""
+        : routePath.startsWith("/")
+          ? routePath.replace(/\/+$/, "")
+          : `/${routePath.replace(/\/+$/, "")}`;
+    const fullUrl = routePath.startsWith("http")
+      ? routePath
+      : `${siteUrl}${cleanPath}`;
     if (!entriesMap.has(fullUrl)) {
       entriesMap.set(fullUrl, { url: fullUrl, priority, changefreq });
     }
   };
 
-  // 1. Core Primary Destinations
+  // 1. Core Primary & Product Destinations (only HTTP 200 canonical routes)
   add("/", 1.0, "daily");
-  add("/about", 0.9, "monthly");
-  add("/ai-tutor", 0.95, "weekly");
-  add("/ai-ml", 0.95, "daily");
   add("/academy", 0.95, "daily");
+  add("/academy/exam-prep", 0.9, "weekly");
+  add("/ai-ml", 0.95, "daily");
   add("/ai-lab", 0.9, "weekly");
+  add("/ai-tutor", 0.9, "weekly");
+  add("/test-session", 0.9, "weekly");
+  add("/paper-grader", 0.85, "weekly");
+  add("/practicals", 0.85, "weekly");
   add("/practice", 0.9, "weekly");
-  add("/papers", 0.85, "monthly");
+  add("/concepts", 0.9, "weekly");
   add("/blog", 0.9, "weekly");
   add("/roadmap", 0.85, "monthly");
+  add("/roadmap/visual", 0.85, "monthly");
+  add("/focus-rooms", 0.85, "weekly");
+  add("/pricing", 0.85, "weekly");
+  add("/study-packs", 0.8, "weekly");
+  add("/live-classes", 0.8, "weekly");
+  add("/parent-report", 0.75, "monthly");
+  add("/papers", 0.85, "monthly");
+  add("/videos", 0.7, "monthly");
+  add("/projects", 0.7, "monthly");
+  add("/about", 0.8, "monthly");
   add("/now", 0.6, "monthly");
   add("/uses", 0.6, "monthly");
   add("/newsletter", 0.7, "monthly");
+  add("/contact", 0.7, "monthly");
   add("/privacy", 0.5, "monthly");
   add("/terms", 0.5, "monthly");
-  add("/contact", 0.7, "monthly");
 
-  // 2. STEM Academy Grade Hubs & Exam Prep
-  add("/academy/9th", 0.85, "weekly");
-  add("/academy/10th", 0.85, "weekly");
-  add("/academy/11th", 0.85, "weekly");
-  add("/academy/12th", 0.85, "weekly");
-  add("/academy/exam-prep", 0.85, "weekly");
-  add("/practicals", 0.85, "weekly");
+  // 2. Board Practicals & Viva Pages
   for (const practical of PRACTICALS) {
-    add(`/practicals/${practical.slug}`, 0.75, "weekly");
-  }
-  add("/test-session", 0.85, "weekly");
-  add("/paper-grader", 0.85, "weekly");
-
-  // 3. AI Lab Simulations & Workstations
-  const labPaths = [
-    "/ai-lab/linear-algebra",
-    "/ai-lab/statistics",
-    "/ai-lab/machine-learning",
-    "/ai-lab/linear-algebra/matrix",
-    "/ai-lab/linear-algebra/vectors",
-    "/ai-lab/statistics/foundations",
-    "/ai-lab/machine-learning/perceptron",
-    "/ai-lab/linear-algebra/matrix/mixing-eigenvectors",
-    "/ai-lab/machine-learning/perceptron/deep-dive",
-  ];
-  for (const lp of labPaths) {
-    add(lp, 0.8, "monthly");
+    add(`/practicals/${practical.slug}`, 0.8, "weekly");
   }
 
-  // 4. Research Blog Essays
+  // 3. Visual Learning Roadmap Phases
+  for (const phaseId of getAllMilestoneIds()) {
+    add(`/roadmap/visual/${encodeURIComponent(phaseId)}`, 0.75, "monthly");
+  }
+
+  // 4. AI Lab Interactive Categories, Topics & Simulations (catalog-driven)
+  for (const { category } of getCategoryStaticParams()) {
+    add(`/ai-lab/${encodeURIComponent(category)}`, 0.85, "monthly");
+  }
+  for (const { category, topic } of getTopicStaticParams()) {
+    add(
+      `/ai-lab/${encodeURIComponent(category)}/${encodeURIComponent(topic)}`,
+      0.8,
+      "monthly",
+    );
+  }
+  for (const { category, topic, demo } of getDemoStaticParams()) {
+    add(
+      `/ai-lab/${encodeURIComponent(category)}/${encodeURIComponent(topic)}/${encodeURIComponent(demo)}`,
+      0.8,
+      "monthly",
+    );
+  }
+
+  // 5. Research Blog Essays
   try {
-    const blogSlugs = getAllBlogSlugs();
-    for (const slug of blogSlugs) {
-      add(`/blog/${slug}`, 0.85, "monthly");
+    for (const slug of getAllBlogSlugs()) {
+      add(`/blog/${encodeURIComponent(slug)}`, 0.85, "monthly");
     }
   } catch (e) {
     console.error("Error generating blog sitemap entries:", e);
   }
 
-  // 5. Interactive Practice Challenges
+  // 6. Interactive Practice Challenges
   try {
-    const practiceQuestions = getQuestions();
-    for (const q of practiceQuestions) {
-      add(`/practice/${q.id}`, 0.8, "monthly");
+    for (const q of getQuestions()) {
+      add(`/practice/${encodeURIComponent(q.id)}`, 0.8, "monthly");
     }
   } catch (e) {
     console.error("Error generating practice sitemap entries:", e);
   }
 
-  // 6. AI & Machine Learning Track Hubs & Lessons
-  const aiMlSections = [
-    "data-handling",
-    "python",
-    "math-for-ai",
-    "machine-learning",
-    "deep-learning",
-    "ai-engineering",
-    "backend-engineering",
-    "ai-specializations",
-    "mlops-deployment",
-    "dsa",
-    "software-engineering-for-ai",
-    "generative-ai-llms",
-    "rag-and-llms",
-  ];
-
-  for (const sec of aiMlSections) {
-    add(`/ai-ml/${sec}`, 0.85, "weekly");
-    // These tracks use the academy format; their lessons are listed in section 7.
-    if (sec in ACADEMY_TRACKS) continue;
-    try {
-      const topics = getAiMlSectionTopics(sec);
-      for (const t of topics) {
-        if (t.frontmatter.category) {
-          add(`/ai-ml/${sec}/${encodeURIComponent(t.frontmatter.category)}/${encodeURIComponent(t.slug)}`, 0.8, "monthly");
-        } else {
-          add(`/ai-ml/${sec}/${encodeURIComponent(t.slug)}`, 0.8, "monthly");
-        }
-      }
-    } catch {
-      // ignore missing track directories
+  // 7. AI & ML Curriculum Track Hubs & Subject Pages
+  for (const track of Object.values(ACADEMY_TRACKS)) {
+    add(track.base, 0.9, "weekly");
+    for (const subj of track.subjects) {
+      add(trackSubjectHref(track, encodeURIComponent(subj.slug)), 0.85, "weekly");
     }
   }
 
-  // 7. STEM Academy MDX Lessons, Questions, & Parts
+  // 8. STEM Academy & AI-ML Academy-Format MDX Lessons, Questions & Parts
   try {
     const gradeDirs = await academyReaddir();
 
     for (const gradeDir of gradeDirs) {
-      if (!gradeDir.isDirectory()) continue;
-      if (gradeDir.name.startsWith(".")) continue;
+      if (!gradeDir.isDirectory() || gradeDir.name.startsWith(".")) continue;
 
       const grade = gradeDir.name;
       const track = trackForGrade(grade);
-      if (!track) {
-        add(`/academy/${encodeURIComponent(grade)}`, 0.85, "weekly");
-      }
+      const gradeMeta = getAcademyGradeMeta(grade);
+
+      // Skip auxiliary trees like content/academy/videos and content/academy/extras
+      if (!track && !gradeMeta) continue;
 
       const subjectDirs = await academyReaddir(grade);
 
       for (const subjectDir of subjectDirs) {
-        if (!subjectDir.isDirectory()) continue;
-        if (subjectDir.name.startsWith(".")) continue;
+        if (!subjectDir.isDirectory() || subjectDir.name.startsWith(".")) continue;
 
         const subject = subjectDir.name;
         const subjectUrl = track
           ? trackSubjectHref(track, encodeURIComponent(subject))
           : `/academy/${encodeURIComponent(grade)}/${encodeURIComponent(subject)}`;
-        add(subjectUrl, 0.8, "weekly");
+        add(subjectUrl, 0.85, "weekly");
 
-        const moduleDirs = await academyReaddir(grade, subject);
+        const moduleDirs = (await academyReaddir(grade, subject)).filter(
+          (e) => e.isDirectory() && !e.name.startsWith("."),
+        );
+        const hasNumberedUnits = moduleDirs.some(
+          (e) => typeof parseNumericPrefix(e.name).num === "number",
+        );
 
         for (const moduleDir of moduleDirs) {
-          if (!moduleDir.isDirectory()) continue;
-          if (moduleDir.name.startsWith(".")) continue;
-
           const moduleOnDisk = moduleDir.name;
-          const { rest } = parseNumericPrefix(moduleOnDisk);
+          const { num: moduleNum, rest } = parseNumericPrefix(moduleOnDisk);
+          if (hasNumberedUnits && typeof moduleNum !== "number") continue;
+
           const moduleParam = (rest || moduleOnDisk).trim();
 
-          const lessonFiles = (await academyReaddir(grade, subject, moduleOnDisk))
-            .filter((f) => f.isFile() && f.name.endsWith(".mdx"))
+          const lessonFiles = (
+            await academyReaddir(grade, subject, moduleOnDisk)
+          )
+            .filter(
+              (f) =>
+                f.isFile() &&
+                f.name.endsWith(".mdx") &&
+                !isAcademyAuxiliaryMdx(f.name),
+            )
             .map((f) => f.name);
 
           for (const lessonFile of lessonFiles) {
@@ -264,7 +255,19 @@ export async function GET() {
             const lessonPath = `${subjectUrl}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
             add(lessonPath, 0.75, "monthly");
 
-            if (!academyExists(grade, subject, moduleOnDisk, `${lessonSlug}.questions.json`)) continue;
+            // Only /academy/[grade]/... routes expose question and part pages.
+            if (track) continue;
+
+            if (
+              !academyExists(
+                grade,
+                subject,
+                moduleOnDisk,
+                `${lessonSlug}.questions.json`,
+              )
+            ) {
+              continue;
+            }
 
             let manifest: QuestionsManifest | null = null;
             try {
@@ -281,7 +284,7 @@ export async function GET() {
 
             const questions = manifest?.questions ?? [];
             for (const q of questions) {
-              if (typeof q?.number !== "number") continue;
+              if (typeof q?.number !== "number" || q.number <= 0) continue;
 
               const qPath = `${lessonPath}/q${q.number}`;
               add(qPath, 0.7, "monthly");
@@ -294,7 +297,7 @@ export async function GET() {
 
                 const roman = romanToInt(label);
                 const numeric = Number(label);
-                const partSeg = Number.isFinite(numeric)
+                const partSeg = Number.isFinite(numeric) && numeric > 0
                   ? `p${numeric}`
                   : typeof roman === "number"
                     ? `p${roman}`
@@ -311,20 +314,30 @@ export async function GET() {
     // ignore
   }
 
-  // 8. Visual Concepts & Subject Libraries
+  // 9. Visual Concepts Library (only /concepts + /concepts/<subject>/<slug>; skip redirecting /concepts/<subject>)
   try {
     const conceptsBase = path.join(process.cwd(), "content", "concepts");
     if (await fileExists(conceptsBase)) {
-      add("/concepts", 0.9, "weekly");
       const subjDirs = await fs.readdir(conceptsBase, { withFileTypes: true });
       for (const sd of subjDirs) {
         if (!sd.isDirectory() || sd.name.startsWith(".")) continue;
-        add(`/concepts/${encodeURIComponent(sd.name)}`, 0.85, "weekly");
-        const conceptFiles = await fs.readdir(path.join(conceptsBase, sd.name), { withFileTypes: true });
+        const conceptFiles = await fs.readdir(
+          path.join(conceptsBase, sd.name),
+          { withFileTypes: true },
+        );
         for (const cf of conceptFiles) {
-          if (!cf.isFile() || (!cf.name.endsWith(".mdx") && !cf.name.endsWith(".md"))) continue;
+          if (
+            !cf.isFile() ||
+            (!cf.name.endsWith(".mdx") && !cf.name.endsWith(".md"))
+          ) {
+            continue;
+          }
           const cSlug = cf.name.replace(/\.mdx?$/, "");
-          add(`/concepts/${encodeURIComponent(sd.name)}/${encodeURIComponent(cSlug)}`, 0.8, "monthly");
+          add(
+            `/concepts/${encodeURIComponent(sd.name)}/${encodeURIComponent(cSlug)}`,
+            0.8,
+            "monthly",
+          );
         }
       }
     }
@@ -335,7 +348,6 @@ export async function GET() {
   const now = new Date().toISOString().split("T")[0];
 
   const sortedEntries = Array.from(entriesMap.values()).sort((a, b) => {
-    // Sort primarily by priority descending, then URL alphabetical
     if (b.priority !== a.priority) return b.priority - a.priority;
     return a.url.localeCompare(b.url);
   });
@@ -351,7 +363,7 @@ export async function GET() {
           `    <lastmod>${now}</lastmod>\n` +
           `    <changefreq>${e.changefreq}</changefreq>\n` +
           `    <priority>${e.priority.toFixed(2)}</priority>\n` +
-          `  </url>`
+          `  </url>`,
       )
       .join("\n") +
     `\n</urlset>\n`;

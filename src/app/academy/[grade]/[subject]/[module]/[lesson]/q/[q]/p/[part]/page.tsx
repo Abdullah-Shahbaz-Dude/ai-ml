@@ -1,20 +1,22 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { generateAcademyQuestionLegacyPartParams } from "@/lib/content/academyRouteIndex";
+import { buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
-import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 import { getAcademySubjectTopics } from "@/lib/content/academy";
 import {
   academyAbs,
-  academyReadUtf8,
+  academyTryReadUtf8,
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
 
-export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [];
+  return generateAcademyQuestionLegacyPartParams();
 }
 
 type Params = {
@@ -25,6 +27,23 @@ type Params = {
   q: string;
   part: string;
 };
+
+export async function generateMetadata(props: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { grade, subject, module, lesson, q, part } = await props.params;
+  const qNum = Number(q);
+  return buildAcademyQuestionMetadata({
+    grade,
+    subject,
+    module,
+    lesson,
+    qNum: Number.isFinite(qNum) ? qNum : null,
+    kind: "part",
+    partLabel: decodeURIComponent(part),
+    legacyRoute: true,
+  });
+}
 
 
 export default async function Page(props: { params: Promise<Params> }) {
@@ -61,41 +80,35 @@ export default async function Page(props: { params: Promise<Params> }) {
     `p-${safePart}.mdx`,
   );
 
-  let raw = "";
-  try {
-    raw = await academyReadUtf8(
+  const raw =
+    (await academyTryReadUtf8(
       grade,
       subject,
       onDiskModule,
       onDiskLesson,
       `q${qNum}`,
       `p-${safePart}.mdx`,
+    )) ??
+    (await academyTryReadUtf8(
+      grade,
+      subject,
+      onDiskModule,
+      onDiskLesson,
+      `q${qNum}`,
+      `${safePart}.mdx`,
+    ));
+  if (raw === null) {
+    const missingMarkdown = `## Part solution coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPathPrimary}\n\`\`\``;
+    return (
+      <AcademyLessonPageLayout
+        grade={grade}
+        subject={subject}
+        categorySlug={module}
+        topicsInCategory={topicsInCategory}
+        currentTopicSlug={onDiskLesson}
+        markdown={missingMarkdown}
+      />
     );
-  } catch {
-    try {
-      raw = await academyReadUtf8(
-        grade,
-        subject,
-        onDiskModule,
-        onDiskLesson,
-        `q${qNum}`,
-        `${safePart}.mdx`,
-      );
-    } catch {
-      const missingMarkdown = `## Part solution coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPathPrimary}\n\`\`\``;
-      return (
-        <AcademyLessonPageLayout
-          grade={grade}
-          subject={subject}
-          categorySlug={module}
-          topicsInCategory={topicsInCategory}
-          currentTopicSlug={onDiskLesson}
-          markdown={missingMarkdown}
-        >
-          <AcademyLessonMarkdownClient markdown={missingMarkdown} />
-        </AcademyLessonPageLayout>
-      );
-    }
   }
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
@@ -108,8 +121,6 @@ export default async function Page(props: { params: Promise<Params> }) {
       topicsInCategory={topicsInCategory}
       currentTopicSlug={onDiskLesson}
       markdown={content}
-    >
-      <AcademyLessonMarkdownClient markdown={content} />
-    </AcademyLessonPageLayout>
+    />
   );
 }

@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
-import fs from "node:fs/promises";
-import path from "node:path";
 
 import {
   getAcademySubjectTopics,
   getModuleTextbookMarkdown,
+  type AcademyTopicMeta,
 } from "@/lib/content/academy";
 import {
-  academyReadUtf8,
+  academyTryReadUtf8,
+  publicExists,
+  publicReaddir,
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
@@ -26,7 +27,6 @@ import AcademyLessonPageLayout, {
   type AcademyReaderTab,
   type ChapterTopicBundle,
 } from "@/app/academy/components/AcademyLessonPageLayout";
-import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 
 export type Crumb = { name: string; path: string };
 
@@ -129,6 +129,167 @@ function resolveBookPdfPage(
   );
 }
 
+type PublicBookAssets = {
+  basePdfUrl: string | null;
+  scanImages: string[];
+};
+
+const publicBookAssetsCache = new Map<string, Promise<PublicBookAssets>>();
+const chapterTopicBundleCache = new Map<string, Promise<ChapterTopicBundle>>();
+
+async function discoverPublicBookAssets(
+  grade: string,
+  subject: string,
+  gradeKey: string,
+  onDiskModule: string,
+  videoModuleSlug: string,
+): Promise<PublicBookAssets> {
+  const run = async (): Promise<PublicBookAssets> => {
+    let basePdfUrl: string | null = null;
+    let scanImages: string[] = [];
+    const candidatePublicFolders = Array.from(
+      new Set([onDiskModule, videoModuleSlug]),
+    );
+
+    for (const folder of candidatePublicFolders) {
+      const publicRelBase = `/academy/${grade}/${subject}/${folder}`;
+      if (publicExists("academy", grade, subject, folder, "book")) {
+        try {
+          const bookEntries = await publicReaddir(
+            "academy",
+            grade,
+            subject,
+            folder,
+            "book",
+          );
+          const files = bookEntries
+            .filter((e) => e.isFile())
+            .map((e) => e.name)
+            .sort((a, b) =>
+              a.localeCompare(b, undefined, {
+                numeric: true,
+                sensitivity: "base",
+              }),
+            );
+          const pdfFile = files.find((f) => /\.pdf$/i.test(f));
+          if (pdfFile && !basePdfUrl) {
+            basePdfUrl = `${publicRelBase}/book/${pdfFile}`;
+          }
+          const imgs = files.filter((f) => /\.(png|jpe?g|webp)$/i.test(f));
+          if (imgs.length > 0 && scanImages.length === 0) {
+            scanImages = imgs.map((f) => `${publicRelBase}/book/${f}`);
+          }
+        } catch {
+          // book/ subfolder optional
+        }
+      }
+      if (!basePdfUrl) {
+        for (const pdfCandidate of ["textbook.pdf", "book.pdf"]) {
+          if (publicExists("academy", grade, subject, folder, pdfCandidate)) {
+            basePdfUrl = `${publicRelBase}/${pdfCandidate}`;
+            break;
+          }
+        }
+      }
+      if (basePdfUrl || scanImages.length > 0) break;
+    }
+
+    // Whole-book PDF under public/books/{subject}/{gradeNumber}.pdf (e.g. public/books/math/12.pdf)
+    if (!basePdfUrl) {
+      const wholeBookCandidates = [
+        {
+          rel: `/books/${subject}/${gradeKey}.pdf`,
+          segments: ["books", subject, `${gradeKey}.pdf`] as const,
+        },
+        {
+          rel: `/books/${subject}/${grade}.pdf`,
+          segments: ["books", subject, `${grade}.pdf`] as const,
+        },
+      ];
+      for (const candidate of wholeBookCandidates) {
+        if (publicExists(...candidate.segments)) {
+          basePdfUrl = candidate.rel;
+          break;
+        }
+      }
+    }
+
+    return { basePdfUrl, scanImages };
+  };
+
+  if (process.env.NODE_ENV === "production") {
+    const cacheKey = `${grade}/${subject}/${onDiskModule}/${videoModuleSlug}`;
+    const cached = publicBookAssetsCache.get(cacheKey);
+    if (cached) return cached;
+    const pending = run();
+    publicBookAssetsCache.set(cacheKey, pending);
+    return pending;
+  }
+
+  return run();
+}
+
+async function getChapterTopicBundle(
+  grade: string,
+  subject: string,
+  onDiskModule: string,
+  t: AcademyTopicMeta,
+): Promise<ChapterTopicBundle> {
+  const build = async (): Promise<ChapterTopicBundle> => {
+    const raw = await academyTryReadUtf8(
+      grade,
+      subject,
+      onDiskModule,
+      `${t.slug}.mdx`,
+    );
+    let tMd = raw ? raw.replace(/^---[\s\S]*?---\s*/m, "") : "## Content coming soon";
+    tMd = withPlannedSubtopics(
+      tMd,
+      String(t.frontmatter.title ?? ""),
+      t.frontmatter.reference,
+      t.frontmatter.subtopics,
+    );
+    const tExamples = extractExamplesFromMarkdown(tMd);
+    const tExercise = await resolveAssociatedExercise(
+      grade,
+      subject,
+      onDiskModule,
+      t.slug,
+      raw ?? undefined,
+    );
+    const tSubtopics = splitMarkdownSubtopics(
+      tMd,
+      tExercise.questions,
+      tExamples,
+      subject,
+      null,
+    );
+
+    return {
+      slug: t.slug,
+      title: String(t.frontmatter.title ?? t.slug),
+      description: t.frontmatter.description,
+      markdown: tMd,
+      subtopics: tSubtopics,
+      examples: tExamples,
+      exerciseQuestions: tExercise.questions,
+      exerciseMarkdown: tExercise.exerciseMarkdown,
+      exerciseSlug: tExercise.exerciseSlug,
+    };
+  };
+
+  if (process.env.NODE_ENV === "production") {
+    const cacheKey = `${grade}/${subject}/${onDiskModule}/${t.slug}`;
+    const cached = chapterTopicBundleCache.get(cacheKey);
+    if (cached) return cached;
+    const pending = build();
+    chapterTopicBundleCache.set(cacheKey, pending);
+    return pending;
+  }
+
+  return build();
+}
+
 /** Server-rendered academy reader shared by /academy and other academy-format tracks. */
 export default async function AcademyLessonView({
   grade,
@@ -186,28 +347,25 @@ export default async function AcademyLessonView({
   }
 
   // Read Theory MDX
+  const theoryFileRaw = await academyTryReadUtf8(
+    grade,
+    subject,
+    onDiskModule,
+    `${theoryLessonSlug}.mdx`,
+  );
   let theoryContent = "";
-  try {
-    const raw = await academyReadUtf8(
+  if (theoryFileRaw !== null) {
+    theoryContent = theoryFileRaw.replace(/^---[\s\S]*?---\s*/m, "");
+  } else {
+    const fallbackRaw = await academyTryReadUtf8(
       grade,
       subject,
       onDiskModule,
-      `${theoryLessonSlug}.mdx`,
+      `${onDiskLesson}.mdx`,
     );
-    theoryContent = raw.replace(/^---[\s\S]*?---\s*/m, "");
-  } catch {
-    // If not found, fallback to onDiskLesson
-    try {
-      const raw = await academyReadUtf8(
-        grade,
-        subject,
-        onDiskModule,
-        `${onDiskLesson}.mdx`,
-      );
-      theoryContent = raw.replace(/^---[\s\S]*?---\s*/m, "");
-    } catch {
-      theoryContent = "## Content coming soon";
-    }
+    theoryContent = fallbackRaw
+      ? fallbackRaw.replace(/^---[\s\S]*?---\s*/m, "")
+      : "## Content coming soon";
   }
 
   // Planned subtopics from frontmatter become "coming soon" sections until written
@@ -224,6 +382,7 @@ export default async function AcademyLessonView({
     subject,
     onDiskModule,
     theoryLessonSlug,
+    theoryFileRaw ?? undefined,
   );
 
   // Extract or load worked examples
@@ -232,21 +391,18 @@ export default async function AcademyLessonView({
   // If no inline examples found, check if examples-*.mdx files exist in the unit directory
   if (examples.length === 0) {
     for (const exFile of ["examples-a.mdx", "examples-b.mdx", "examples.mdx"]) {
-      try {
-        const exRaw = await academyReadUtf8(
-          grade,
-          subject,
-          onDiskModule,
-          exFile,
-        );
-        const clean = exRaw.replace(/^---[\s\S]*?---\s*/m, "");
-        const extracted = extractExamplesFromMarkdown(clean);
-        if (extracted.length > 0) {
-          examples = extracted;
-          break;
-        }
-      } catch {
-        // ignore
+      const exRaw = await academyTryReadUtf8(
+        grade,
+        subject,
+        onDiskModule,
+        exFile,
+      );
+      if (!exRaw) continue;
+      const clean = exRaw.replace(/^---[\s\S]*?---\s*/m, "");
+      const extracted = extractExamplesFromMarkdown(clean);
+      if (extracted.length > 0) {
+        examples = extracted;
+        break;
       }
     }
   }
@@ -271,61 +427,16 @@ export default async function AcademyLessonView({
   );
 
   // Auto-discover real textbook PDF or scanned images in public/academy/.../book/ or public/books/{subject}/{grade}.pdf
-  let textbookPdfUrl: string | null = null;
-  let textbookScanImages: string[] = [];
   const gradeKey = grade.replace(/\D+/g, "") || grade;
-  const candidatePublicFolders = Array.from(new Set([onDiskModule, videoModuleSlug]));
-  for (const folder of candidatePublicFolders) {
-    const publicRelBase = `/academy/${grade}/${subject}/${folder}`;
-    const publicAbsDir = path.join(process.cwd(), "public", "academy", grade, subject, folder);
-    const bookSubDir = path.join(publicAbsDir, "book");
-    try {
-      const bookEntries = await fs.readdir(bookSubDir, { withFileTypes: true });
-      const files = bookEntries
-        .filter((e) => e.isFile())
-        .map((e) => e.name)
-        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
-      const pdfFile = files.find((f) => /\.pdf$/i.test(f));
-      if (pdfFile && !textbookPdfUrl) {
-        textbookPdfUrl = `${publicRelBase}/book/${pdfFile}`;
-      }
-      const imgs = files.filter((f) => /\.(png|jpe?g|webp)$/i.test(f));
-      if (imgs.length > 0 && textbookScanImages.length === 0) {
-        textbookScanImages = imgs.map((f) => `${publicRelBase}/book/${f}`);
-      }
-    } catch {
-      // book/ subfolder optional
-    }
-    if (!textbookPdfUrl) {
-      for (const pdfCandidate of ["textbook.pdf", "book.pdf"]) {
-        try {
-          await fs.access(path.join(publicAbsDir, pdfCandidate));
-          textbookPdfUrl = `${publicRelBase}/${pdfCandidate}`;
-          break;
-        } catch {
-          // optional
-        }
-      }
-    }
-    if (textbookPdfUrl || textbookScanImages.length > 0) break;
-  }
-
-  // Whole-book PDF under public/books/{subject}/{gradeNumber}.pdf (e.g. public/books/math/12.pdf)
-  if (!textbookPdfUrl) {
-    for (const candidateRel of [
-      `/books/${subject}/${gradeKey}.pdf`,
-      `/books/${subject}/${grade}.pdf`,
-    ]) {
-      const candidateAbs = path.join(process.cwd(), "public", candidateRel.replace(/^\//, ""));
-      try {
-        await fs.access(candidateAbs);
-        textbookPdfUrl = candidateRel;
-        break;
-      } catch {
-        // optional whole-book PDF
-      }
-    }
-  }
+  const publicBookAssets = await discoverPublicBookAssets(
+    grade,
+    subject,
+    gradeKey,
+    onDiskModule,
+    videoModuleSlug,
+  );
+  let textbookPdfUrl = publicBookAssets.basePdfUrl;
+  const textbookScanImages = publicBookAssets.scanImages;
 
   // Open exact chapter/section page when viewing a book PDF
   if (textbookPdfUrl && !textbookPdfUrl.includes("#page=")) {
@@ -345,26 +456,25 @@ export default async function AcademyLessonView({
 
   // Check for custom explanation MDX file
   let explanationMarkdown: string | null = null;
-  const possibleExplanationFiles = [
-    `${theoryLessonSlug}-explanation.mdx`,
-    `${onDiskLesson}-explanation.mdx`,
-    "explanation.mdx",
-    `explanation-${theoryLessonSlug}.mdx`,
-    `explanation-${onDiskLesson}.mdx`,
-  ];
+  const possibleExplanationFiles = Array.from(
+    new Set([
+      `${theoryLessonSlug}-explanation.mdx`,
+      `${onDiskLesson}-explanation.mdx`,
+      "explanation.mdx",
+      `explanation-${theoryLessonSlug}.mdx`,
+      `explanation-${onDiskLesson}.mdx`,
+    ]),
+  );
   for (const explFile of possibleExplanationFiles) {
-    try {
-      const explRaw = await academyReadUtf8(
-        grade,
-        subject,
-        onDiskModule,
-        explFile,
-      );
-      explanationMarkdown = explRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-      if (explanationMarkdown) break;
-    } catch {
-      // ignore
-    }
+    const explRaw = await academyTryReadUtf8(
+      grade,
+      subject,
+      onDiskModule,
+      explFile,
+    );
+    if (!explRaw) continue;
+    explanationMarkdown = explRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+    if (explanationMarkdown) break;
   }
 
   // Subtopics segmentation for the active topic
@@ -436,50 +546,12 @@ export default async function AcademyLessonView({
         };
       }
 
-      let tMd = "";
-      try {
-        const raw = await academyReadUtf8(
-          grade,
-          subject,
-          onDiskModule,
-          `${t.slug}.mdx`,
-        );
-        tMd = raw.replace(/^---[\s\S]*?---\s*/m, "");
-      } catch {
-        tMd = "## Content coming soon";
-      }
-      tMd = withPlannedSubtopics(
-        tMd,
-        String(t.frontmatter.title ?? ""),
-        t.frontmatter.reference,
-        t.frontmatter.subtopics,
-      );
-      const tExamples = extractExamplesFromMarkdown(tMd);
-      const tExercise = await resolveAssociatedExercise(
+      return getChapterTopicBundle(
         grade,
         subject,
         onDiskModule,
-        t.slug,
+        t,
       );
-      const tSubtopics = splitMarkdownSubtopics(
-        tMd,
-        tExercise.questions,
-        tExamples,
-        subject,
-        null,
-      );
-
-      return {
-        slug: t.slug,
-        title: String(t.frontmatter.title ?? t.slug),
-        description: t.frontmatter.description,
-        markdown: tMd,
-        subtopics: tSubtopics,
-        examples: tExamples,
-        exerciseQuestions: tExercise.questions,
-        exerciseMarkdown: tExercise.exerciseMarkdown,
-        exerciseSlug: tExercise.exerciseSlug,
-      };
     }),
   );
 
@@ -553,9 +625,7 @@ export default async function AcademyLessonView({
         subtopics={subtopics}
         baseHref={baseHref}
         gradeLabel={gradeLabel}
-      >
-        <AcademyLessonMarkdownClient markdown={theoryContent} />
-      </AcademyLessonPageLayout>
+      />
     </>
   );
 }

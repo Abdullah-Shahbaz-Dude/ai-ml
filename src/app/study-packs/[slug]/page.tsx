@@ -1,9 +1,30 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { buildPageMetadata } from "@/lib/seo";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import { userHasFeature } from "@/lib/billing/entitlements";
 import { FEATURE_STUDY_PACKS, getProUpgradeCtaLabel } from "@/lib/billing/plans";
 import { getStudyPack } from "@/lib/content/studyPacks";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const pack = getStudyPack(slug);
+  if (!pack) {
+    return { title: "Study Pack Not Found", robots: { index: false, follow: true } };
+  }
+  return buildPageMetadata({
+    title: pack.title,
+    description: pack.summary,
+    path: `/study-packs/${slug}`,
+    noIndex: true,
+    follow: true,
+  });
+}
 
 export default async function StudyPackDetailPage({
   params,

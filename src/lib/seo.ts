@@ -1,51 +1,105 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://www.theoryofintelligence.com";
+export const DEFAULT_SITE_URL = "https://www.theoryofintelligence.com";
+
+function normalizeCanonicalUrl(input: string): string {
+  const trimmed = input.trim().replace(/\/+$/, "");
+  if (!trimmed) return DEFAULT_SITE_URL;
+  return trimmed.startsWith("http://") || trimmed.startsWith("https://")
+    ? trimmed
+    : `https://${trimmed}`;
+}
+
+/**
+ * Resolves the canonical public origin for SEO metadata, sitemaps, and robots.txt.
+ * Never emits legacy domains or ephemeral preview URLs.
+ */
+export function getCanonicalSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (
+    explicit &&
+    !explicit.includes("abdullahshahbaz.com") &&
+    !explicit.includes(".vercel.app")
+  ) {
+    return normalizeCanonicalUrl(explicit);
+  }
+  return DEFAULT_SITE_URL;
+}
+
+export const SITE_URL = getCanonicalSiteUrl();
 
 interface PageMetadataOptions {
   title: string;
   description: string;
   path: string;
+  canonicalPath?: string;
   keywords?: string[];
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
   authorName?: string;
+  noIndex?: boolean;
+  follow?: boolean;
 }
 
 /**
  * Builds standard, search-engine-optimized Next.js metadata.
- * Ensures a unique, non-cyclic canonical URL, OpenGraph tags, and Twitter cards.
+ * Ensures a unique, non-cyclic canonical URL, OpenGraph tags, Twitter cards, and robots controls.
  */
 export function buildPageMetadata({
   title,
   description,
   path,
+  canonicalPath,
   keywords = [],
   type = "website",
   publishedTime,
   modifiedTime,
   authorName = "Abdullah Shahbaz",
+  noIndex = false,
+  follow = true,
 }: PageMetadataOptions): Metadata {
-  const cleanPath = path.startsWith("/") ? path : `/${path}`;
-  const canonicalUrl = `${SITE_URL}${cleanPath}`;
+  const targetPath = canonicalPath ?? path;
+  const cleanPath =
+    targetPath === "/"
+      ? "/"
+      : targetPath.startsWith("/")
+        ? targetPath.replace(/\/+$/, "")
+        : `/${targetPath.replace(/\/+$/, "")}`;
+  const canonicalUrl = `${SITE_URL}${cleanPath === "/" ? "" : cleanPath}`;
   const cleanDesc = description.replace(/\s+/g, " ").trim().slice(0, 160);
-
-  return {
-    title,
-    description: cleanDesc,
-    keywords: [
+  const cleanTitle = title.replace(/\s*\|\s*Theory of Intelligence$/i, "").trim();
+  const dedupedKeywords = Array.from(
+    new Set([
       ...keywords,
       "Theory of Intelligence",
       "TOI",
       "First Principles AI",
       "STEM Education",
-    ],
+    ]),
+  );
+
+  return {
+    title: cleanTitle,
+    description: cleanDesc,
+    keywords: dedupedKeywords,
     alternates: {
       canonical: canonicalUrl,
     },
+    ...(noIndex
+      ? {
+          robots: {
+            index: false,
+            follow,
+            googleBot: {
+              index: false,
+              follow,
+            },
+          },
+        }
+      : {}),
     openGraph: {
-      title,
+      title: cleanTitle,
       description: cleanDesc,
       url: canonicalUrl,
       type,
@@ -59,19 +113,19 @@ export function buildPageMetadata({
         : {}),
       images: [
         {
-          url: "/apple-icon.png",
-          width: 512,
-          height: 512,
-          alt: `${title} - Theory of Intelligence`,
+          url: `${SITE_URL}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: `${cleanTitle} - Theory of Intelligence`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: cleanTitle,
       description: cleanDesc,
       creator: "@TheoryOfIntel",
-      images: ["/apple-icon.png"],
+      images: [`${SITE_URL}/opengraph-image`],
     },
   };
 }

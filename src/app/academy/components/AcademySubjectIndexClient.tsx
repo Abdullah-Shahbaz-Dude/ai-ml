@@ -445,13 +445,15 @@ export default function AcademySubjectIndexClient({
           <div className="mx-auto max-w-7xl">
             {/* Responsive Bold Headlines */}
             <div className="space-y-1 sm:space-y-2 max-w-5xl">
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words">
-                Master
-              </h1>
-              <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.95] flex flex-wrap items-baseline gap-2 sm:gap-4">
-                <span>{subjectKicker}</span>
-                <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
-                  first principles.
+              <h1 className="space-y-1 sm:space-y-2">
+                <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words">
+                  Master
+                </span>
+                <span className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.95] flex flex-wrap items-baseline gap-2 sm:gap-4">
+                  <span>{subjectKicker}</span>
+                  <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
+                    first principles.
+                  </span>
                 </span>
               </h1>
               <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter text-slate-400 uppercase leading-[0.95] break-words">
