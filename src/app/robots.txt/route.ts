@@ -1,66 +1,43 @@
 import { NextResponse } from "next/server";
-
-function normalizeSiteUrl(input: string) {
-  const trimmed = input.trim().replace(/\/+$/, "");
-  if (!trimmed) return trimmed;
-  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-    return trimmed;
-  }
-  return `https://${trimmed}`;
-}
+import { getCanonicalSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
-function getSiteUrl() {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit && !explicit.includes("abdullahshahbaz.com")) {
-    return normalizeSiteUrl(explicit);
-  }
+const DISALLOW_PATHS = [
+  "/api/",
+  "/auth/",
+  "/account",
+  "/login",
+  "/signup",
+  "/parent-report/",
+  "/board-test-session",
+];
 
-  const vercelUrl = process.env.VERCEL_URL;
-  if (vercelUrl && !vercelUrl.includes("abdullahshahbaz.com")) {
-    return `https://${vercelUrl}`.replace(/\/$/, "");
-  }
-
-  return "https://www.theoryofintelligence.com";
+function crawlerRuleBlock(agent: string): string[] {
+  return [
+    `User-agent: ${agent}`,
+    "Allow: /",
+    ...DISALLOW_PATHS.map((p) => `Disallow: ${p}`),
+    "",
+  ];
 }
 
 export async function GET() {
-  const siteUrl = getSiteUrl();
+  const siteUrl = getCanonicalSiteUrl();
 
   const body = [
     "# Theory of Intelligence Robots Directive",
-    "User-agent: *",
-    "Allow: /",
-    "Disallow: /api/chat",
-    "Disallow: /api/math",
-    "",
+    ...crawlerRuleBlock("*"),
     "# Global Search Engines",
-    "User-agent: Googlebot",
-    "Allow: /",
-    "",
-    "User-agent: Bingbot",
-    "Allow: /",
-    "",
-    "User-agent: Applebot",
-    "Allow: /",
-    "",
-    "User-agent: DuckDuckBot",
-    "Allow: /",
-    "",
-    "User-agent: YandexBot",
-    "Allow: /",
-    "",
+    ...crawlerRuleBlock("Googlebot"),
+    ...crawlerRuleBlock("Bingbot"),
+    ...crawlerRuleBlock("Applebot"),
+    ...crawlerRuleBlock("DuckDuckBot"),
+    ...crawlerRuleBlock("YandexBot"),
     "# AI Research & Discovery Crawlers",
-    "User-agent: GPTBot",
-    "Allow: /",
-    "",
-    "User-agent: ClaudeBot",
-    "Allow: /",
-    "",
-    "User-agent: PerplexityBot",
-    "Allow: /",
-    "",
+    ...crawlerRuleBlock("GPTBot"),
+    ...crawlerRuleBlock("ClaudeBot"),
+    ...crawlerRuleBlock("PerplexityBot"),
     `Sitemap: ${siteUrl}/sitemap.xml`,
     "",
   ].join("\n");

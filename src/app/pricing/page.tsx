@@ -5,7 +5,7 @@ import PricingClient from "./PricingClient";
 export const metadata: Metadata = buildPageMetadata({
   title: "Pricing & AI Tutor Pro",
   description:
-    "Subscribe to AI Tutor Pro with Paddle for international cards or Safepay for JazzCash, Easypaisa, and Pakistani cards.",
+    "Compare Free and Pro plans for Matric and FSc. Pakistan checkout uses Safepay for JazzCash, Easypaisa, and local cards. Overseas checkout uses Paddle.",
   path: "/pricing",
 });
 

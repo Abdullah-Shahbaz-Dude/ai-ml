@@ -5,7 +5,7 @@ import {
   markPaymentEventProcessed,
   recordPaymentEvent,
 } from "@/lib/billing/entitlements";
-import { isPlanId, PLANS, type PlanId } from "@/lib/billing/plans";
+import { addPlanIntervalDays, isPlanId, type PlanId } from "@/lib/billing/plans";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { hasSupabaseAdminConfig } from "@/lib/supabase/env";
 
@@ -76,8 +76,7 @@ export async function POST(request: Request) {
 
       if (userId && isPlanId(planRaw)) {
         const planId: PlanId = planRaw;
-        const periodEnd = new Date();
-        periodEnd.setUTCDate(periodEnd.getUTCDate() + PLANS[planId].intervalDays);
+        const periodEnd = addPlanIntervalDays(planId);
         await grantPlanEntitlements({
           userId,
           planId,

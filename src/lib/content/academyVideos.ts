@@ -39,22 +39,37 @@ export function youtubeWatchUrl(youtubeId: string): string {
   return `https://www.youtube.com/watch?v=${youtubeId}`;
 }
 
+const videosFileCache = new Map<string, AcademyVideosFile>();
+
 export function getAcademyVideos(
   grade: string,
   subject: string,
 ): AcademyVideosFile {
+  const isProd = process.env.NODE_ENV === "production";
+  const cacheKey = `${grade}/${subject}`;
+  if (isProd) {
+    const cached = videosFileCache.get(cacheKey);
+    if (cached) return cached;
+  }
+
   if (!academyExists("videos", grade, `${subject}.json`)) {
-    return { channelUrl: undefined, videos: {} };
+    const empty: AcademyVideosFile = { channelUrl: undefined, videos: {} };
+    if (isProd) videosFileCache.set(cacheKey, empty);
+    return empty;
   }
   try {
     const raw = academyReadUtf8Sync("videos", grade, `${subject}.json`);
     const parsed = JSON.parse(raw) as AcademyVideosFile;
-    return {
+    const result: AcademyVideosFile = {
       channelUrl: parsed.channelUrl,
       videos: parsed.videos ?? {},
     };
+    if (isProd) videosFileCache.set(cacheKey, result);
+    return result;
   } catch {
-    return { channelUrl: undefined, videos: {} };
+    const empty: AcademyVideosFile = { channelUrl: undefined, videos: {} };
+    if (isProd) videosFileCache.set(cacheKey, empty);
+    return empty;
   }
 }
 

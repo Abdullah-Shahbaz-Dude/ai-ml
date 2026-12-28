@@ -1,4 +1,4 @@
-import { academyReadUtf8 } from "./academyPaths";
+import { academyTryReadUtf8 } from "./academyPaths";
 import type { ExerciseQuestion } from "@/app/academy/components/exerciseQuestions";
 
 export type AcademyWorkedExample = {
@@ -101,6 +101,24 @@ export type AssociatedExerciseResult = {
   exerciseMarkdown: string | null;
 };
 
+const associatedExerciseCache = new Map<string, Promise<AssociatedExerciseResult>>();
+
+function stripFrontmatterTrim(raw: string): string {
+  return raw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+}
+
+async function readFirstNonEmptyMdx(
+  segmentLists: ReadonlyArray<readonly string[]>,
+): Promise<string | undefined> {
+  for (const segments of segmentLists) {
+    const raw = await academyTryReadUtf8(...segments);
+    if (!raw) continue;
+    const clean = stripFrontmatterTrim(raw);
+    if (clean) return clean;
+  }
+  return undefined;
+}
+
 /**
  * Resolves the associated exercise questions and markdown for a given lesson topic.
  */
@@ -109,6 +127,38 @@ export async function resolveAssociatedExercise(
   subject: string,
   moduleDir: string,
   lessonSlug: string,
+  preloadedLessonRaw?: string,
+): Promise<AssociatedExerciseResult> {
+  if (process.env.NODE_ENV === "production") {
+    const cacheKey = `${grade}/${subject}/${moduleDir}/${lessonSlug}`;
+    const cached = associatedExerciseCache.get(cacheKey);
+    if (cached) return cached;
+    const pending = resolveAssociatedExerciseUncached(
+      grade,
+      subject,
+      moduleDir,
+      lessonSlug,
+      preloadedLessonRaw,
+    );
+    associatedExerciseCache.set(cacheKey, pending);
+    return pending;
+  }
+
+  return resolveAssociatedExerciseUncached(
+    grade,
+    subject,
+    moduleDir,
+    lessonSlug,
+    preloadedLessonRaw,
+  );
+}
+
+async function resolveAssociatedExerciseUncached(
+  grade: string,
+  subject: string,
+  moduleDir: string,
+  lessonSlug: string,
+  preloadedLessonRaw?: string,
 ): Promise<AssociatedExerciseResult> {
   const result: AssociatedExerciseResult = {
     exerciseSlug: null,
@@ -122,20 +172,17 @@ export async function resolveAssociatedExercise(
     lessonSlug.startsWith("questions-") ||
     lessonSlug.startsWith("review-exercise");
 
-  let candidateSlugs: string[] = [];
+  const candidateSlugs: string[] = [];
 
   if (isDirectExercise) {
     candidateSlugs.push(lessonSlug);
   } else {
     // Check if the lesson file has an explicit exercise setting in its frontmatter
     let explicitExercise: string | boolean | undefined = undefined;
-    try {
-      const lessonRaw = await academyReadUtf8(
-        grade,
-        subject,
-        moduleDir,
-        `${lessonSlug}.mdx`,
-      );
+    const lessonRaw =
+      preloadedLessonRaw ??
+      (await academyTryReadUtf8(grade, subject, moduleDir, `${lessonSlug}.mdx`));
+    if (lessonRaw) {
       const match = lessonRaw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
       if (match) {
         const exMatch = match[1].match(/^exercise:\s*(.+)$/m);
@@ -148,8 +195,6 @@ export async function resolveAssociatedExercise(
           }
         }
       }
-    } catch {
-      // ignore read errors
     }
 
     if (explicitExercise === false) {
@@ -180,32 +225,33 @@ export async function resolveAssociatedExercise(
 
   // Search candidate exercise slugs
   for (const slug of candidateSlugs) {
-    try {
-      const qRaw = await academyReadUtf8(
-        grade,
-        subject,
-        moduleDir,
-        `${slug}.questions.json`,
-      );
-      const parsed = JSON.parse(qRaw) as { questions?: ExerciseQuestion[] };
-      if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
-        result.exerciseSlug = slug;
+    const qRaw = await academyTryReadUtf8(
+      grade,
+      subject,
+      moduleDir,
+      `${slug}.questions.json`,
+    );
+    if (qRaw) {
+      try {
+        const parsed = JSON.parse(qRaw) as { questions?: ExerciseQuestion[] };
+        if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
+          result.exerciseSlug = slug;
 
-        // Load solutions and theory for each question and its parts
-        const loadedQuestions = await Promise.all(
-          parsed.questions.map(async (q) => {
-            const possibleQDirs = [
-              [slug, `q${q.number}`] as const,
-              [lessonSlug, `q${q.number}`] as const,
-            ];
+          // Load solutions and theory for each question and its parts
+          const loadedQuestions = await Promise.all(
+            parsed.questions.map(async (q) => {
+              const possibleQDirs: Array<readonly [string, string]> = [
+                [slug, `q${q.number}`],
+                ...(lessonSlug !== slug
+                  ? [[lessonSlug, `q${q.number}`] as const]
+                  : []),
+              ];
 
-            let solutionMarkdown: string | undefined = undefined;
-            let theoryMarkdown: string | undefined = undefined;
-            let matchedQDir: readonly [string, string] | null = null;
+              let solutionMarkdown: string | undefined = undefined;
+              let matchedQDir: readonly [string, string] | null = null;
 
-            for (const qDir of possibleQDirs) {
-              try {
-                const solRaw = await academyReadUtf8(
+              for (const qDir of possibleQDirs) {
+                const solRaw = await academyTryReadUtf8(
                   grade,
                   subject,
                   moduleDir,
@@ -213,162 +259,124 @@ export async function resolveAssociatedExercise(
                   qDir[1],
                   "solution.mdx",
                 );
-                const cleanSol = solRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
+                if (!solRaw) continue;
+                const cleanSol = stripFrontmatterTrim(solRaw);
                 if (cleanSol) {
                   solutionMarkdown = cleanSol;
                   matchedQDir = qDir;
                   break;
                 }
-              } catch {
-                // ignore
               }
-            }
 
-            if (!matchedQDir && possibleQDirs[0]) {
-              matchedQDir = possibleQDirs[0];
-            }
+              if (!matchedQDir && possibleQDirs[0]) {
+                matchedQDir = possibleQDirs[0];
+              }
 
-            let explanationMarkdown: string | undefined = undefined;
+              let theoryMarkdown: string | undefined = undefined;
+              let explanationMarkdown: string | undefined = undefined;
 
-            if (matchedQDir) {
-              try {
-                const thRaw = await academyReadUtf8(
-                  grade,
-                  subject,
-                  moduleDir,
-                  matchedQDir[0],
-                  matchedQDir[1],
-                  "theory.mdx",
-                );
-                const cleanTh = thRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-                if (cleanTh) {
-                  theoryMarkdown = cleanTh;
+              if (matchedQDir) {
+                const [thRaw, expRaw] = await Promise.all([
+                  academyTryReadUtf8(
+                    grade,
+                    subject,
+                    moduleDir,
+                    matchedQDir[0],
+                    matchedQDir[1],
+                    "theory.mdx",
+                  ),
+                  academyTryReadUtf8(
+                    grade,
+                    subject,
+                    moduleDir,
+                    matchedQDir[0],
+                    matchedQDir[1],
+                    "explanation.mdx",
+                  ),
+                ]);
+                if (thRaw) {
+                  const cleanTh = stripFrontmatterTrim(thRaw);
+                  if (cleanTh) theoryMarkdown = cleanTh;
                 }
-              } catch {
-                // ignore
-              }
-
-              try {
-                const expRaw = await academyReadUtf8(
-                  grade,
-                  subject,
-                  moduleDir,
-                  matchedQDir[0],
-                  matchedQDir[1],
-                  "explanation.mdx",
-                );
-                const cleanExp = expRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-                if (cleanExp) {
-                  explanationMarkdown = cleanExp;
+                if (expRaw) {
+                  const cleanExp = stripFrontmatterTrim(expRaw);
+                  if (cleanExp) explanationMarkdown = cleanExp;
                 }
-              } catch {
-                // ignore
               }
-            }
 
-            let loadedParts = q.parts;
-            if (Array.isArray(q.parts) && q.parts.length > 0) {
-              loadedParts = await Promise.all(
-                q.parts.map(async (p) => {
-                  if (!matchedQDir) return p;
-                  const labelRaw = String(p.label ?? "").trim().toLowerCase();
-                  const cleanLabel = labelRaw.replace(/[^a-z0-9]/g, "");
+              let loadedParts = q.parts;
+              if (Array.isArray(q.parts) && q.parts.length > 0 && matchedQDir) {
+                const qDir = matchedQDir;
+                loadedParts = await Promise.all(
+                  q.parts.map(async (p) => {
+                    const labelRaw = String(p.label ?? "").trim().toLowerCase();
+                    const cleanLabel = labelRaw.replace(/[^a-z0-9]/g, "");
 
-                  const candidatePartFiles = [
-                    `p-${labelRaw}.mdx`,
-                    `p-${cleanLabel}.mdx`,
-                    `${labelRaw}.mdx`,
-                    `${cleanLabel}.mdx`,
-                  ];
+                    const candidatePartFiles: Array<readonly string[]> = [
+                      [grade, subject, moduleDir, qDir[0], qDir[1], `p-${labelRaw}.mdx`],
+                      ...(cleanLabel && cleanLabel !== labelRaw
+                        ? [[grade, subject, moduleDir, qDir[0], qDir[1], `p-${cleanLabel}.mdx`]]
+                        : []),
+                      [grade, subject, moduleDir, qDir[0], qDir[1], `${labelRaw}.mdx`],
+                      ...(cleanLabel && cleanLabel !== labelRaw
+                        ? [[grade, subject, moduleDir, qDir[0], qDir[1], `${cleanLabel}.mdx`]]
+                        : []),
+                    ];
 
-                  let partSolution: string | undefined = undefined;
-                  for (const pFile of candidatePartFiles) {
-                    try {
-                      const pRaw = await academyReadUtf8(
-                        grade,
-                        subject,
-                        moduleDir,
-                        matchedQDir[0],
-                        matchedQDir[1],
-                        pFile,
-                      );
-                      const cleanP = pRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-                      if (cleanP) {
-                        partSolution = cleanP;
-                        break;
-                      }
-                    } catch {
-                      // ignore
-                    }
-                  }
+                    const candidatePartExpFiles: Array<readonly string[]> = [
+                      [grade, subject, moduleDir, qDir[0], qDir[1], `p-${labelRaw}-explanation.mdx`],
+                      ...(cleanLabel && cleanLabel !== labelRaw
+                        ? [[grade, subject, moduleDir, qDir[0], qDir[1], `p-${cleanLabel}-explanation.mdx`]]
+                        : []),
+                      [grade, subject, moduleDir, qDir[0], qDir[1], `${labelRaw}-explanation.mdx`],
+                      ...(cleanLabel && cleanLabel !== labelRaw
+                        ? [[grade, subject, moduleDir, qDir[0], qDir[1], `${cleanLabel}-explanation.mdx`]]
+                        : []),
+                    ];
 
-                  const candidatePartExpFiles = [
-                    `p-${labelRaw}-explanation.mdx`,
-                    `p-${cleanLabel}-explanation.mdx`,
-                    `${labelRaw}-explanation.mdx`,
-                    `${cleanLabel}-explanation.mdx`,
-                  ];
+                    const [partSolution, partExplanation] = await Promise.all([
+                      readFirstNonEmptyMdx(candidatePartFiles),
+                      readFirstNonEmptyMdx(candidatePartExpFiles),
+                    ]);
 
-                  let partExplanation: string | undefined = undefined;
-                  for (const pFile of candidatePartExpFiles) {
-                    try {
-                      const pRaw = await academyReadUtf8(
-                        grade,
-                        subject,
-                        moduleDir,
-                        matchedQDir[0],
-                        matchedQDir[1],
-                        pFile,
-                      );
-                      const cleanP = pRaw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-                      if (cleanP) {
-                        partExplanation = cleanP;
-                        break;
-                      }
-                    } catch {
-                      // ignore
-                    }
-                  }
+                    return {
+                      ...p,
+                      solutionMarkdown: partSolution || solutionMarkdown,
+                      explanationMarkdown: partExplanation || explanationMarkdown,
+                    };
+                  }),
+                );
+              }
 
-                  return {
-                    ...p,
-                    solutionMarkdown: partSolution || solutionMarkdown,
-                    explanationMarkdown: partExplanation || explanationMarkdown,
-                  };
-                })
-              );
-            }
+              return {
+                ...q,
+                parts: loadedParts,
+                solutionMarkdown,
+                theoryMarkdown,
+                explanationMarkdown,
+              };
+            }),
+          );
 
-            return {
-              ...q,
-              parts: loadedParts,
-              solutionMarkdown,
-              theoryMarkdown,
-              explanationMarkdown,
-            };
-          })
-        );
-
-        result.questions = loadedQuestions;
+          result.questions = loadedQuestions;
+        }
+      } catch {
+        // ignore invalid JSON
       }
-    } catch {
-      // ignore
     }
 
-    try {
-      const mdRaw = await academyReadUtf8(
-        grade,
-        subject,
-        moduleDir,
-        `${slug}.mdx`,
-      );
+    const mdRaw = await academyTryReadUtf8(
+      grade,
+      subject,
+      moduleDir,
+      `${slug}.mdx`,
+    );
+    if (mdRaw) {
       const cleanMd = mdRaw.replace(/^---[\s\S]*?---\s*/m, "");
       if (cleanMd.trim()) {
         if (!result.exerciseSlug) result.exerciseSlug = slug;
         result.exerciseMarkdown = cleanMd;
       }
-    } catch {
-      // ignore
     }
 
     if (result.questions || result.exerciseMarkdown) {

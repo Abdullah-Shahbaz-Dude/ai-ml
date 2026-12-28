@@ -1,12 +1,38 @@
 ---
-title: "Exercise 14 2 — Question 11 (i)"
-description: "Solution for question 11 part i."
+title: "Exercise 14.2 — Question 11 (i)"
+description: "Prove b = c cos A + a cos C."
 ---
 
-### (i)
-
-$b = c\cos A + a\cos C$
+### (i) Prove $b = c\cos A + a\cos C$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Let $\mathbf{a} = \overrightarrow{BC}$, $\mathbf{b} = \overrightarrow{CA}$, and $\mathbf{c} = \overrightarrow{AB}$ so that $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$. Rearrange for $\mathbf{b}$:
+
+$$
+\mathbf{b} = -\mathbf{c} - \mathbf{a}
+$$
+
+Take the dot product of both sides with $\mathbf{b}$:
+
+$$
+\mathbf{b} \cdot \mathbf{b} = -(\mathbf{b} \cdot \mathbf{c}) - (\mathbf{b} \cdot \mathbf{a})
+$$
+
+Since the angle between $\mathbf{b}$ and $\mathbf{c}$ is $\pi - A$, and the angle between $\mathbf{b}$ and $\mathbf{a}$ is $\pi - C$:
+
+$$
+b^2 = -bc\cos(\pi - A) - ba\cos(\pi - C)
+$$
+
+Using $\cos(\pi - \theta) = -\cos\theta$:
+
+$$
+b^2 = -bc(-\cos A) - ab(-\cos C) = bc\cos A + ab\cos C
+$$
+
+Divide both sides by $b > 0$:
+
+$$
+\boxed{b = c\cos A + a\cos C}
+$$

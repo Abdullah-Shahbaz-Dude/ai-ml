@@ -1,0 +1,13 @@
+---
+title: "Exercise 14.1 — Question 9 (Theory)"
+description: "Parallel vectors, opposite direction scaling, and component ratios."
+---
+
+## Theory
+
+Two non-zero vectors $\mathbf{v}$ and $\mathbf{w}$ in $\mathbb{R}^3$ are **parallel** if and only if there exists a non-zero scalar $c$ such that $\mathbf{v} = c\mathbf{w}$ (equivalently $\mathbf{w} = k\mathbf{v}$):
+
+- If $c > 0$, $\mathbf{v}$ and $\mathbf{w}$ point in the **same direction**.
+- If $c < 0$, $\mathbf{v}$ and $\mathbf{w}$ point in **opposite directions**.
+- **Scaling to target length $L$:** The two vectors of length $L$ parallel to $\mathbf{v}$ are $\pm L\hat{\mathbf{v}} = \pm \dfrac{L}{|\mathbf{v}|}\mathbf{v}$.
+- **Component proportionality:** $[x_1, y_1, z_1] = c[x_2, y_2, z_2]$ yields three equations $x_1 = cx_2$, $y_1 = cy_2$, $z_1 = cz_2$ that uniquely determine $c$ and any unknown components.

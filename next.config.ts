@@ -19,8 +19,17 @@ const nextConfig: NextConfig = {
   // Keep explicit includes so Vercel serverless functions still ship those files
   // after fs traces are scoped to content/academy instead of the whole repo.
   outputFileTracingIncludes: {
-    "/academy": ["./content/academy/**/*"],
-    "/academy/**": ["./content/academy/**/*"],
+    "/academy": [
+      "./content/academy/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+    ],
+    "/academy/**": [
+      "./content/academy/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/**/*",
+    ],
     "/sitemap.xml": ["./content/academy/**/*"],
     "/test-session": ["./content/academy/**/*"],
     "/test-session/**": ["./content/academy/**/*"],
@@ -35,6 +44,9 @@ const nextConfig: NextConfig = {
       "./content/academy/ai-ml/**/*",
       "./content/academy/videos/ai-ml/**/*",
       "./content/academy/extras/ai-ml/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/ai-ml/**/*",
     ],
     "/ai-ml/machine-learning": [
       "./content/academy/ml/**/*",
@@ -45,6 +57,9 @@ const nextConfig: NextConfig = {
       "./content/academy/ml/**/*",
       "./content/academy/videos/ml/**/*",
       "./content/academy/extras/ml/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/ml/**/*",
     ],
     "/ai-ml/deep-learning": [
       "./content/academy/dl/**/*",
@@ -55,6 +70,9 @@ const nextConfig: NextConfig = {
       "./content/academy/dl/**/*",
       "./content/academy/videos/dl/**/*",
       "./content/academy/extras/dl/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/dl/**/*",
     ],
     "/ai-ml/python": [
       "./content/academy/py/**/*",
@@ -65,6 +83,9 @@ const nextConfig: NextConfig = {
       "./content/academy/py/**/*",
       "./content/academy/videos/py/**/*",
       "./content/academy/extras/py/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/py/**/*",
     ],
     "/ai-ml/data-handling": [
       "./content/academy/dh/**/*",
@@ -75,6 +96,9 @@ const nextConfig: NextConfig = {
       "./content/academy/dh/**/*",
       "./content/academy/videos/dh/**/*",
       "./content/academy/extras/dh/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/dh/**/*",
     ],
     "/ai-ml/dsa": [
       "./content/academy/dsa/**/*",
@@ -85,6 +109,9 @@ const nextConfig: NextConfig = {
       "./content/academy/dsa/**/*",
       "./content/academy/videos/dsa/**/*",
       "./content/academy/extras/dsa/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/dsa/**/*",
     ],
     "/ai-ml/generative-ai-llms": [
       "./content/academy/gai/**/*",
@@ -95,6 +122,9 @@ const nextConfig: NextConfig = {
       "./content/academy/gai/**/*",
       "./content/academy/videos/gai/**/*",
       "./content/academy/extras/gai/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/gai/**/*",
     ],
     "/ai-ml/ai-engineering": [
       "./content/academy/aie/**/*",
@@ -105,6 +135,9 @@ const nextConfig: NextConfig = {
       "./content/academy/aie/**/*",
       "./content/academy/videos/aie/**/*",
       "./content/academy/extras/aie/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/aie/**/*",
     ],
     "/ai-ml/backend-engineering": [
       "./content/academy/be/**/*",
@@ -115,6 +148,9 @@ const nextConfig: NextConfig = {
       "./content/academy/be/**/*",
       "./content/academy/videos/be/**/*",
       "./content/academy/extras/be/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/be/**/*",
     ],
     "/ai-ml/ai-specializations": [
       "./content/academy/aisp/**/*",
@@ -125,6 +161,9 @@ const nextConfig: NextConfig = {
       "./content/academy/aisp/**/*",
       "./content/academy/videos/aisp/**/*",
       "./content/academy/extras/aisp/**/*",
+      "./generated/academy-module-map.json",
+      "./generated/academy-lesson-map.json",
+      "./generated/academy/aisp/**/*",
     ],
   },
 
@@ -143,6 +182,12 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "theoryofintelligence.com" }],
+        destination: "https://www.theoryofintelligence.com/:path*",
+        statusCode: 301,
+      },
       {
         source: "/learn",
         destination: "/ai-ml",

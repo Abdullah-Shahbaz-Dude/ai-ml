@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
+
+export const metadata: Metadata = {
+  title: "MLOps & Deployment (Updating)",
+  robots: { index: false, follow: true },
+};
 
 export default function MlopsDeploymentPage() {
   const topics = getAiMlSectionTopics("mlops-deployment");
@@ -23,7 +29,7 @@ export default function MlopsDeploymentPage() {
         {topics.map((topic) => (
           <Link
             key={topic.slug}
-            href={`/learn/mlops-deployment/${topic.slug}`}
+            href={`/ai-ml/mlops-deployment/${topic.slug}`}
             className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 shadow-sm shadow-slate-200/60 hover:border-emerald-400 hover:bg-slate-100"
           >
             <h2 className="mb-1 text-sm font-semibold text-slate-900">

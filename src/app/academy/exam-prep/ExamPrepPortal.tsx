@@ -487,9 +487,16 @@ export function ExamPrepPortal() {
                 </Link>
                 <Link
                   href="/mistakes"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] dark:border-[#2A2A2A] dark:bg-[#121212] dark:text-white"
                 >
                   Open Mistake Bank
+                  <span className="text-[#00D2B4]">→</span>
+                </Link>
+                <Link
+                  href="/paper-grader"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] dark:border-[#2A2A2A] dark:bg-[#121212] dark:text-white"
+                >
+                  Grade a handwritten answer sheet
                   <span className="text-[#00D2B4]">→</span>
                 </Link>
               </div>

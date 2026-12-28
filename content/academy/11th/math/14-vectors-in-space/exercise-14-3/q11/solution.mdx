@@ -1,0 +1,37 @@
+---
+title: "Exercise 14.3 — Question 11 (Solution)"
+description: "Prove |a x b|^2 = |a|^2 |b|^2 - (a . b)^2."
+---
+
+## Solution
+
+If $\mathbf{a} = \mathbf{0}$ or $\mathbf{b} = \mathbf{0}$, both sides equal $0$ trivially. Otherwise, let $\theta$ ($0 \le \theta \le \pi$) be the angle between $\mathbf{a}$ and $\mathbf{b}$.
+
+From the definition of the cross product:
+
+$$
+|\mathbf{a} \times \mathbf{b}| = |\mathbf{a}||\mathbf{b}|\sin\theta
+$$
+
+Square both sides:
+
+$$
+|\mathbf{a} \times \mathbf{b}|^2 = |\mathbf{a}|^2 |\mathbf{b}|^2 \sin^2\theta
+$$
+
+Substitute the trigonometric identity $\sin^2\theta = 1 - \cos^2\theta$:
+
+$$
+\begin{aligned}
+|\mathbf{a} \times \mathbf{b}|^2
+&= |\mathbf{a}|^2 |\mathbf{b}|^2 (1 - \cos^2\theta) \\
+&= |\mathbf{a}|^2 |\mathbf{b}|^2 - |\mathbf{a}|^2 |\mathbf{b}|^2 \cos^2\theta \\
+&= |\mathbf{a}|^2 |\mathbf{b}|^2 - (|\mathbf{a}||\mathbf{b}|\cos\theta)^2
+\end{aligned}
+$$
+
+Since $\mathbf{a} \cdot \mathbf{b} = |\mathbf{a}||\mathbf{b}|\cos\theta$:
+
+$$
+\boxed{|\mathbf{a} \times \mathbf{b}|^2 = |\mathbf{a}|^2 |\mathbf{b}|^2 - (\mathbf{a} \cdot \mathbf{b})^2}
+$$

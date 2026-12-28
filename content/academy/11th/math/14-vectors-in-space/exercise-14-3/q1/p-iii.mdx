@@ -1,12 +1,45 @@
 ---
-title: "Exercise 14 3 — Question 1 (iii)"
-description: "Solution for question 1 part iii."
+title: "Exercise 14.3 — Question 1 (iii)"
+description: "Cross products of 2i-2j+k and -i+j+3k."
 ---
 
-### (iii)
-
-$\mathbf{a} = 2\mathbf{i} - 2\mathbf{j} + \mathbf{k}$, $\mathbf{b} = -\mathbf{i} + \mathbf{j} + 3\mathbf{k}$
+### (iii) $\mathbf{a} = 2\mathbf{i} - 2\mathbf{j} + \mathbf{k}$, $\mathbf{b} = -\mathbf{i} + \mathbf{j} + 3\mathbf{k}$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Compute $\mathbf{a} \times \mathbf{b}$:
+
+$$
+\begin{aligned}
+\mathbf{a} \times \mathbf{b}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+2 & -2 & 1 \\
+-1 & 1 & 3
+\end{vmatrix} \\
+&= \mathbf{i}[(-2)(3) - (1)(1)] - \mathbf{j}[(2)(3) - (1)(-1)] + \mathbf{k}[(2)(1) - (-2)(-1)] \\
+&= \mathbf{i}(-6 - 1) - \mathbf{j}(6 + 1) + \mathbf{k}(2 - 2) \\
+&= -7\mathbf{i} - 7\mathbf{j}
+\end{aligned}
+$$
+
+Hence:
+
+$$
+\mathbf{b} \times \mathbf{a} = -(\mathbf{a} \times \mathbf{b}) = 7\mathbf{i} + 7\mathbf{j}
+$$
+
+**Perpendicularity Verification:**
+
+$$
+\begin{aligned}
+\mathbf{a} \cdot (\mathbf{a} \times \mathbf{b}) &= (2)(-7) + (-2)(-7) + (1)(0) = -14 + 14 + 0 = 0 \\
+\mathbf{b} \cdot (\mathbf{a} \times \mathbf{b}) &= (-1)(-7) + (1)(-7) + (3)(0) = 7 - 7 + 0 = 0
+\end{aligned}
+$$
+
+And because $\mathbf{b} \times \mathbf{a} = -(\mathbf{a} \times \mathbf{b})$, both dot products with $\mathbf{b} \times \mathbf{a}$ are also $0$.
+
+$$
+\boxed{\mathbf{a} \times \mathbf{b} = -7\mathbf{i} - 7\mathbf{j}; \quad \mathbf{b} \times \mathbf{a} = 7\mathbf{i} + 7\mathbf{j}}
+$$

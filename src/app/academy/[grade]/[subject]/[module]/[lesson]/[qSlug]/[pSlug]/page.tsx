@@ -1,21 +1,47 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { generateAcademyQuestionSlugPartParams } from "@/lib/content/academyRouteIndex";
+import { buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
 import Link from "next/link";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
-import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 import { getAcademySubjectTopics } from "@/lib/content/academy";
 import {
   academyAbs,
-  academyReadUtf8,
+  academyTryReadUtf8,
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
 
-export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [];
+  return generateAcademyQuestionSlugPartParams();
+}
+
+export async function generateMetadata(props: {
+  params: Promise<{
+    grade: string;
+    subject: string;
+    module: string;
+    lesson: string;
+    qSlug: string;
+    pSlug: string;
+  }>;
+}): Promise<Metadata> {
+  const { grade, subject, module, lesson, qSlug, pSlug } = await props.params;
+  const m = qSlug.trim().match(/^q(\d+)$/i);
+  const qNum = m ? Number(m[1]) : null;
+  return buildAcademyQuestionMetadata({
+    grade,
+    subject,
+    module,
+    lesson,
+    qNum: qNum && Number.isFinite(qNum) && qNum > 0 ? qNum : null,
+    kind: "part",
+    partLabel: pSlug,
+  });
 }
 
 type QuestionsManifest = {
@@ -149,16 +175,18 @@ export default async function Page(props: { params: Promise<Params> }) {
   );
 
   let manifest: QuestionsManifest | null = null;
-  try {
-    const rawQuestions = await academyReadUtf8(
-      grade,
-      subject,
-      onDiskModule,
-      `${onDiskLesson}.questions.json`,
-    );
-    manifest = JSON.parse(rawQuestions) as QuestionsManifest;
-  } catch {
-    manifest = null;
+  const rawQuestions = await academyTryReadUtf8(
+    grade,
+    subject,
+    onDiskModule,
+    `${onDiskLesson}.questions.json`,
+  );
+  if (rawQuestions) {
+    try {
+      manifest = JSON.parse(rawQuestions) as QuestionsManifest;
+    } catch {
+      manifest = null;
+    }
   }
 
   const question = (manifest?.questions ?? []).find((x) => x.number === qNum);
@@ -263,41 +291,35 @@ export default async function Page(props: { params: Promise<Params> }) {
     `p-${safePart}.mdx`,
   );
 
-  let raw = "";
-  try {
-    raw = await academyReadUtf8(
+  const raw =
+    (await academyTryReadUtf8(
       grade,
       subject,
       onDiskModule,
       onDiskLesson,
       `q${qNum}`,
       `p-${safePart}.mdx`,
+    )) ??
+    (await academyTryReadUtf8(
+      grade,
+      subject,
+      onDiskModule,
+      onDiskLesson,
+      `q${qNum}`,
+      `${safePart}.mdx`,
+    ));
+  if (raw === null) {
+    const missingMarkdown = `## Part solution coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPathPrimary}\n\`\`\``;
+    return (
+      <AcademyLessonPageLayout
+        grade={grade}
+        subject={subject}
+        categorySlug={module}
+        topicsInCategory={topicsInCategory}
+        currentTopicSlug={onDiskLesson}
+        markdown={missingMarkdown}
+      />
     );
-  } catch {
-    try {
-      raw = await academyReadUtf8(
-        grade,
-        subject,
-        onDiskModule,
-        onDiskLesson,
-        `q${qNum}`,
-        `${safePart}.mdx`,
-      );
-    } catch {
-      const missingMarkdown = `## Part solution coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPathPrimary}\n\`\`\``;
-      return (
-        <AcademyLessonPageLayout
-          grade={grade}
-          subject={subject}
-          categorySlug={module}
-          topicsInCategory={topicsInCategory}
-          currentTopicSlug={onDiskLesson}
-          markdown={missingMarkdown}
-        >
-          <AcademyLessonMarkdownClient markdown={missingMarkdown} />
-        </AcademyLessonPageLayout>
-      );
-    }
   }
 
   const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
@@ -317,8 +339,6 @@ export default async function Page(props: { params: Promise<Params> }) {
       backLabel={`Question ${qNum}`}
       sideNavTitle={sideNavTitle}
       sideNavItems={sideNavItems}
-    >
-      <AcademyLessonMarkdownClient markdown={content} />
-    </AcademyLessonPageLayout>
+    />
   );
 }

@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { getCanonicalSiteUrl } from "@/lib/seo";
 import HomeClient from "./HomeClient";
 
+const siteUrl = getCanonicalSiteUrl();
+
 export const metadata: Metadata = {
-  title: "Theory of Intelligence • First-Principles AI & STEM Education",
+  title: {
+    absolute: "Theory of Intelligence • First-Principles AI & STEM Education",
+  },
   description:
-    "Learn machine learning, deep learning, and STEM from continuous physics and first principles. 33+ WebGL visual labs, multivariable derivations, PyTorch autograd from scratch, and board STEM foundations.",
+    "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
   keywords: [
     "Machine Learning from first principles",
     "Deep Learning derivations",
@@ -15,14 +20,32 @@ export const metadata: Metadata = {
     "FBISE physics solved numericals",
     "Matric and FSc textbooks",
     "Interactive AI Lab",
-    "TOI AI ",
+    "TOI AI",
   ],
+  alternates: {
+    canonical: `${siteUrl}/`,
+  },
   openGraph: {
     title: "Theory of Intelligence • First-Principles AI & STEM Education",
     description:
-      "Learn machine learning, deep learning, and STEM from continuous physics and first principles. 33+ WebGL visual labs, multivariable derivations, and board foundations.",
+      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
     type: "website",
-    url: "/",
+    url: `${siteUrl}/`,
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Theory of Intelligence Platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Theory of Intelligence • First-Principles AI & STEM Education",
+    description:
+      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
+    images: [`${siteUrl}/opengraph-image`],
   },
 };
 

@@ -1,0 +1,57 @@
+---
+title: "Exercise 14.4 — Question 10 (Solution)"
+description: "Find height of parallelepiped with base spanned by u and v."
+---
+
+## Solution
+
+Given:
+
+$$
+\mathbf{u} = 2\mathbf{i} + 4\mathbf{j} - 3\mathbf{k}, \quad
+\mathbf{v} = 5\mathbf{i} - 3\mathbf{j} + 6\mathbf{k}, \quad
+\mathbf{w} = 4\mathbf{i} - 7\mathbf{j} - 2\mathbf{k}
+$$
+
+**Step 1: Find the base normal $\mathbf{u} \times \mathbf{v}$ and base area $|\mathbf{u} \times \mathbf{v}|$.**
+
+$$
+\begin{aligned}
+\mathbf{u} \times \mathbf{v}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+2 & 4 & -3 \\
+5 & -3 & 6
+\end{vmatrix} \\
+&= \mathbf{i}[(4)(6) - (-3)(-3)] - \mathbf{j}[(2)(6) - (-3)(5)] + \mathbf{k}[(2)(-3) - (4)(5)] \\
+&= \mathbf{i}(24 - 9) - \mathbf{j}(12 + 15) + \mathbf{k}(-6 - 20) \\
+&= 15\mathbf{i} - 27\mathbf{j} - 26\mathbf{k}
+\end{aligned}
+$$
+
+$$
+\text{Base Area} = |\mathbf{u} \times \mathbf{v}| = \sqrt{15^2 + (-27)^2 + (-26)^2} = \sqrt{225 + 729 + 676} = \sqrt{1630}
+$$
+
+**Step 2: Find the volume $|(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{w}|$.**
+
+$$
+\begin{aligned}
+(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{w}
+&= (15\mathbf{i} - 27\mathbf{j} - 26\mathbf{k}) \cdot (4\mathbf{i} - 7\mathbf{j} - 2\mathbf{k}) \\
+&= (15)(4) + (-27)(-7) + (-26)(-2) \\
+&= 60 + 189 + 52 = 301
+\end{aligned}
+$$
+
+So $\text{Volume} = 301$ cubic units.
+
+**Step 3: Divide Volume by Base Area to find the height $h$.**
+
+$$
+h = \frac{|(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{w}|}{|\mathbf{u} \times \mathbf{v}|} = \frac{301}{\sqrt{1630}} \text{ units}
+$$
+
+$$
+\boxed{h = \frac{301}{\sqrt{1630}}\text{ units}}
+$$

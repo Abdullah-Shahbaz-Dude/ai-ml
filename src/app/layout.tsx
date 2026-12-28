@@ -5,6 +5,7 @@ import "./globals.css";
 import SiteChrome from "./SiteChrome";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { Analytics } from "@vercel/analytics/next";
+import { getCanonicalSiteUrl } from "@/lib/seo";
 
 const uiFont = Inter({ subsets: ["latin"], variable: "--font-ui" });
 const serifFont = Newsreader({
@@ -22,23 +23,7 @@ const cosmoFont = Source_Sans_3({
   weight: ["300", "400", "600", "700"],
 });
 
-function normalizeSiteUrl(input: string) {
-  const trimmed = input.trim().replace(/\/+$/, "");
-  if (!trimmed) return trimmed;
-  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-    return trimmed;
-  }
-  return `https://${trimmed}`;
-}
-
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const siteUrl =
-  rawSiteUrl && !rawSiteUrl.includes("abdullahshahbaz.com")
-    ? normalizeSiteUrl(rawSiteUrl)
-    : process.env.VERCEL_URL &&
-        !process.env.VERCEL_URL.includes("abdullahshahbaz.com")
-      ? `https://${process.env.VERCEL_URL}`
-      : "https://www.theoryofintelligence.com";
+const siteUrl = getCanonicalSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -47,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Theory of Intelligence",
   },
   description:
-    "Master artificial intelligence, deep learning, and STEM from continuous physics and first principles. 33+ interactive WebGL labs, multivariable derivations, pure Python autograd, and board STEM foundations.",
+    "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
   keywords: [
     "Artificial Intelligence",
     "Machine Learning from First Principles",
@@ -87,10 +72,10 @@ export const metadata: Metadata = {
     siteName: "Theory of Intelligence",
     title: "Theory of Intelligence • First-Principles AI & STEM Education",
     description:
-      "Master machine learning, deep learning, and STEM from continuous physics and first principles. 33+ interactive WebGL simulations, derivations, and board foundations.",
+      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
     images: [
       {
-        url: "/apple-icon.png",
+        url: `${siteUrl}/opengraph-image`,
         width: 1200,
         height: 630,
         alt: "Theory of Intelligence Platform",
@@ -101,9 +86,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Theory of Intelligence • First-Principles AI & STEM Education",
     description:
-      "Master machine learning, deep learning, and STEM from continuous physics and first principles. 33+ interactive WebGL simulations, derivations, and board foundations.",
+      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
     creator: "@TheoryOfIntel",
-    images: ["/apple-icon.png"],
+    images: [`${siteUrl}/opengraph-image`],
   },
   icons: {
     icon: [
@@ -130,16 +115,6 @@ export default function RootLayout({
         name: "Theory of Intelligence",
         description:
           "Open first-principles education platform bridging continuous physics, applied mathematics, and modern AI foundation models.",
-        potentialAction: [
-          {
-            "@type": "SearchAction",
-            target: {
-              "@type": "EntryPoint",
-              urlTemplate: `${siteUrl}/?search={search_term_string}`,
-            },
-            "query-input": "required name=search_term_string",
-          },
-        ],
       },
       {
         "@type": "EducationalOrganization",
@@ -153,9 +128,9 @@ export default function RootLayout({
           jobTitle: "Founder & AI Systems Researcher",
           description:
             "Physics and applied mathematics background, bridging continuous geometry, GPU systems architecture, and first-principles AI education.",
-          sameAs: ["https://github.com/abdullah-shahbaz", "https://x.com"],
+          sameAs: ["https://github.com/abdullah-shahbaz"],
         },
-        sameAs: ["https://github.com/abdullah-shahbaz", "https://x.com"],
+        sameAs: ["https://github.com/abdullah-shahbaz"],
       },
     ],
   };

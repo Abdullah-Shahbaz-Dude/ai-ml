@@ -1,0 +1,60 @@
+.dark .topper-rewrite .inline-math {
+  background: rgba(0, 210, 180, 0.14);
+  color: #f8fafc;
+  border-color: rgba(0, 210, 180, 0.35);
+}
+
+.dark .topper-rewrite [class*="bg-stone-50"] {
+  background: #121212;
+  border-color: #2a2a2a;
+  color: #f8fafc;
+}
+
+.dark .topper-rewrite [class*="text-stone-500"] {
+  color: #cbd5e1;
+}
+
+.dark .topper-rewrite .katex,
+.dark .topper-rewrite .katex * {
+  color: #f8fafc;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  header,
+  footer,
+  .no-print,
+  .fixed.bottom-6 {
+    display: none !important;
+  }
+
+  main {
+    overflow: visible !important;
+  }
+
+  .topper-print-sheet {
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .topper-print-sheet * {
+    color: #111 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}

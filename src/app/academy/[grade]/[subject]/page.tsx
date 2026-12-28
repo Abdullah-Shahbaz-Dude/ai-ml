@@ -1,24 +1,32 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { generateAcademyGradeSubjectParams } from "@/lib/content/academyRouteIndex";
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
 import { getAcademySubjectModules } from "@/lib/content/academy";
 import { getAcademyVideos } from "@/lib/content/academyVideos";
 import { getAcademyExtrasAll } from "@/lib/content/courseExtras";
 import {
+  buildAcademySubjectMetadata,
   getAcademySubjectMeta,
   normalizeAcademySubjectSlug,
 } from "@/lib/content/academyMetadata";
 import { getSubjectConcepts } from "@/lib/content/concepts";
 
-export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [];
+  return generateAcademyGradeSubjectParams();
 }
 
 type Props = {
   params: Promise<{ grade: string; subject: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { grade, subject } = await params;
+  return buildAcademySubjectMetadata(grade, subject);
+}
 
 export default async function AcademySubjectPage({ params }: Props) {
   const { grade, subject } = await params;

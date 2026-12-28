@@ -383,7 +383,7 @@ export default function PracticeWorkstation({
                 <div className="border-t border-slate-100 dark:border-[#1F1F1F] pt-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed prose prose-sm dark:prose-invert max-w-none">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm, remarkMath]}
-                    rehypePlugins={[rehypeKatex]}
+                    rehypePlugins={[[rehypeKatex, { strict: false }]]}
                     components={{
                       code({ node, className, children, ...props }: any) {
                         const isInline = !className?.includes("language-");

@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Interactive Math & AI Projects",
+  description:
+    "Hands-on interactive visualizations and mathematical intuition projects turning linear algebra and machine learning theory into live systems.",
+  path: "/projects",
+  keywords: ["AI Projects", "Linear Algebra Visualization", "Interactive Math"],
+});
 
 const projects = [
   {

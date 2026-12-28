@@ -1,0 +1,29 @@
+---
+title: "Exercise 14.3 — Question 8 (Solution)"
+description: "Prove a x (b+c) + b x (c+a) + c x (a+b) = 0."
+---
+
+## Solution
+
+Expand the left-hand side using the distributive property of the cross product over vector addition:
+
+$$
+\begin{aligned}
+\text{LHS}
+&= \mathbf{a} \times (\mathbf{b} + \mathbf{c}) + \mathbf{b} \times (\mathbf{c} + \mathbf{a}) + \mathbf{c} \times (\mathbf{a} + \mathbf{b}) \\
+&= (\mathbf{a} \times \mathbf{b} + \mathbf{a} \times \mathbf{c}) + (\mathbf{b} \times \mathbf{c} + \mathbf{b} \times \mathbf{a}) + (\mathbf{c} \times \mathbf{a} + \mathbf{c} \times \mathbf{b})
+\end{aligned}
+$$
+
+Apply anti-commutativity ($\mathbf{b} \times \mathbf{a} = -\mathbf{a} \times \mathbf{b}$, $\mathbf{a} \times \mathbf{c} = -\mathbf{c} \times \mathbf{a}$, $\mathbf{c} \times \mathbf{b} = -\mathbf{b} \times \mathbf{c}$):
+
+$$
+\begin{aligned}
+\text{LHS}
+&= \mathbf{a} \times \mathbf{b} - \mathbf{c} \times \mathbf{a} + \mathbf{b} \times \mathbf{c} - \mathbf{a} \times \mathbf{b} + \mathbf{c} \times \mathbf{a} - \mathbf{b} \times \mathbf{c} \\
+&= (\mathbf{a} \times \mathbf{b} - \mathbf{a} \times \mathbf{b}) + (\mathbf{b} \times \mathbf{c} - \mathbf{b} \times \mathbf{c}) + (\mathbf{c} \times \mathbf{a} - \mathbf{c} \times \mathbf{a}) \\
+&= \mathbf{0} = \text{RHS}
+\end{aligned}
+$$
+
+Hence proved.

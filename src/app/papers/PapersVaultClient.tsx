@@ -15,6 +15,7 @@ import { BookCoverPreview } from "./BookCoverPreview";
 import { StemCoverPreview } from "./StemCoverPreview";
 import { BookCartDrawer, CartItem } from "./BookCartDrawer";
 import { PhysicalCopyModal } from "./PhysicalCopyModal";
+import { ToiNotesCollection } from "./ToiNotesCollection";
 
 type VaultTab = "research" | "stem";
 type ResearchSubfilter = "all" | "papers" | "books";
@@ -772,6 +773,8 @@ export default function PapersVaultClient() {
                 </div>
               </div>
             </div>
+
+            <ToiNotesCollection grade={selectedStemGrade} subject={selectedStemSubject} search={searchQuery} />
 
             {/* Textbooks Grid */}
             <div id="stem-textbooks-header" className="scroll-mt-24">
