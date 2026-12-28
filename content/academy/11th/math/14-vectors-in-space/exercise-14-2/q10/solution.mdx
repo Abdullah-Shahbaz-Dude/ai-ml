@@ -1,0 +1,36 @@
+---
+title: "Exercise 14.2 — Question 10 (Solution)"
+description: "Prove cos(alpha + beta) = cos(alpha)cos(beta) - sin(alpha)sin(beta)."
+---
+
+## Solution
+
+Let $\overrightarrow{OA}$ and $\overrightarrow{OB}$ be two unit vectors in the $xy$-plane making angles $\alpha$ and $-\beta$ respectively with the positive $x$-axis, so that the angle between $\overrightarrow{OA}$ and $\overrightarrow{OB}$ is $\alpha - (-\beta) = \alpha + \beta$ (for $0 \le \alpha + \beta \le \pi$).
+
+Express both unit vectors in component form:
+
+$$
+\begin{aligned}
+\overrightarrow{OA} &= \cos\alpha\,\mathbf{i} + \sin\alpha\,\mathbf{j} \\
+\overrightarrow{OB} &= \cos(-\beta)\,\mathbf{i} + \sin(-\beta)\,\mathbf{j} = \cos\beta\,\mathbf{i} - \sin\beta\,\mathbf{j}
+\end{aligned}
+$$
+
+**Method 1 (Component form of dot product):**
+
+$$
+\overrightarrow{OA} \cdot \overrightarrow{OB} = (\cos\alpha)(\cos\beta) + (\sin\alpha)(-\sin\beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta
+$$
+
+**Method 2 (Geometric definition of dot product):**  
+Since $|\overrightarrow{OA}| = |\overrightarrow{OB}| = 1$:
+
+$$
+\overrightarrow{OA} \cdot \overrightarrow{OB} = |\overrightarrow{OA}||\overrightarrow{OB}|\cos(\alpha + \beta) = (1)(1)\cos(\alpha + \beta) = \cos(\alpha + \beta)
+$$
+
+Equating the two expressions yields:
+
+$$
+\boxed{\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta}
+$$

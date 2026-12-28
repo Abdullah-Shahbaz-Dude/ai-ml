@@ -273,6 +273,13 @@ export default function AcademyGradeHubClient({ grade }: { grade: string }) {
               <span className="text-[#00D2B4] font-mono">→</span>
             </Link>
             <Link
+              href="/paper-grader"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-xs font-bold text-[#0F172A] border border-slate-200 transition-all hover:bg-slate-50 shadow-xs active:scale-95"
+            >
+              <span>Handwritten Paper Grader</span>
+              <span className="text-[#00D2B4] font-mono">→</span>
+            </Link>
+            <Link
               href="/ai-lab"
               className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-5 py-3.5 text-xs font-bold text-slate-700 transition-all hover:bg-slate-200 active:scale-95"
             >

@@ -1,12 +1,35 @@
 ---
-title: "Exercise 14 2 — Question 11 (iv)"
-description: "Solution for question 11 part iv."
+title: "Exercise 14.2 — Question 11 (iv)"
+description: "Prove c^2 = a^2 + b^2 - 2ab cos C."
 ---
 
-### (iv)
-
-$c^2 = a^2 + b^2 - 2ab\cos C$
+### (iv) Prove $c^2 = a^2 + b^2 - 2ab\cos C$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+From $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$, isolate $\mathbf{c}$:
+
+$$
+\mathbf{c} = -(\mathbf{a} + \mathbf{b})
+$$
+
+Take the dot product of each side with itself:
+
+$$
+\mathbf{c} \cdot \mathbf{c} = [-(\mathbf{a} + \mathbf{b})] \cdot [-(\mathbf{a} + \mathbf{b})] = (\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b})
+$$
+$$
+c^2 = \mathbf{a}\cdot\mathbf{a} + 2(\mathbf{a}\cdot\mathbf{b}) + \mathbf{b}\cdot\mathbf{b}
+$$
+
+Since the angle between $\mathbf{a}$ and $\mathbf{b}$ is $\pi - C$:
+
+$$
+c^2 = a^2 + 2ab\cos(\pi - C) + b^2
+$$
+
+Using $\cos(\pi - C) = -\cos C$:
+
+$$
+\boxed{c^2 = a^2 + b^2 - 2ab\cos C}
+$$

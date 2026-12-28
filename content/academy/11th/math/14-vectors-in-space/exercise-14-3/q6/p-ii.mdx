@@ -1,12 +1,32 @@
 ---
-title: "Exercise 14 3 — Question 6 (ii)"
-description: "Solution for question 6 part ii."
+title: "Exercise 14.3 — Question 6 (ii)"
+description: "Test parallelism and orthogonality for u, v, w in part (ii)."
 ---
 
-### (ii)
-
-$\mathbf{u} = \mathbf{i} + 2\mathbf{j} - \mathbf{k}; \mathbf{v} = -\mathbf{i} + \mathbf{j} + \mathbf{k}; \mathbf{w} = -\dfrac{\pi}{2}\mathbf{i} - \pi\mathbf{j} + \dfrac{\pi}{2}\mathbf{k}$
+### (ii) $\mathbf{u} = \mathbf{i} + 2\mathbf{j} - \mathbf{k}$, $\mathbf{v} = -\mathbf{i} + \mathbf{j} + \mathbf{k}$, $\mathbf{w} = -\dfrac{\pi}{2}\mathbf{i} - \pi\mathbf{j} + \dfrac{\pi}{2}\mathbf{k}$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+**1. Check for parallel vectors:**  
+Factor $-\dfrac{\pi}{2}$ out of $\mathbf{w}$:
+
+$$
+\mathbf{w} = -\frac{\pi}{2}(\mathbf{i} + 2\mathbf{j} - \mathbf{k}) = -\frac{\pi}{2}\mathbf{u}
+$$
+
+Hence $\mathbf{u}$ and $\mathbf{w}$ are **parallel**. $\mathbf{v}$ is not a scalar multiple of $\mathbf{u}$ or $\mathbf{w}$.
+
+**2. Check for perpendicular vectors:**  
+Compute the pairwise dot products:
+
+$$
+\begin{aligned}
+\mathbf{u} \cdot \mathbf{v} &= (1)(-1) + (2)(1) + (-1)(1) = -1 + 2 - 1 = 0 \implies \mathbf{u} \perp \mathbf{v} \\
+\mathbf{v} \cdot \mathbf{w} &= (-1)\left(-\frac{\pi}{2}\right) + (1)(-\pi) + (1)\left(\frac{\pi}{2}\right) = \frac{\pi}{2} - \pi + \frac{\pi}{2} = 0 \implies \mathbf{v} \perp \mathbf{w} \\
+\mathbf{u} \cdot \mathbf{w} &= -\frac{\pi}{2} - 2\pi - \frac{\pi}{2} = -3\pi \ne 0
+\end{aligned}
+$$
+
+$$
+\boxed{\text{Parallel: } \mathbf{u} \text{ and } \mathbf{w}; \quad \text{Perpendicular: } \mathbf{u} \text{ and } \mathbf{v}, \text{ and } \mathbf{v} \text{ and } \mathbf{w}}
+$$

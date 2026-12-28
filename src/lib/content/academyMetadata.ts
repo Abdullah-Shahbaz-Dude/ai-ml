@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { getAcademySubjectModules } from "./academy";
 import type { SubjectTab } from "@/app/academy/components/AcademySubjectIndexClient";
 
@@ -331,5 +333,31 @@ export function getAcademySubjectTabs(
       count,
       href: `/academy/${grade}/${s.slug}`,
     };
+  });
+}
+
+export function buildAcademySubjectMetadata(
+  grade: string,
+  subjectSlug: string,
+): Metadata {
+  const normalizedGrade = normalizeAcademyGrade(grade);
+  const normalizedSubject = normalizeAcademySubjectSlug(subjectSlug);
+  const { title, kicker } = getAcademySubjectMeta(grade, normalizedSubject);
+  const gradeMeta = getAcademyGradeMeta(normalizedGrade);
+  const gradeLabel = gradeMeta ? gradeMeta.name : `Class ${grade.toUpperCase()}`;
+
+  return buildPageMetadata({
+    title: `${title} – Syllabus, Notes & Solved Exercises`,
+    description: `Complete ${title} curriculum for ${gradeLabel}. Read chapter notes, derivations, worked examples, solved exercises, and video walkthroughs.`,
+    path: `/academy/${grade}/${normalizedSubject}`,
+    keywords: [
+      title,
+      gradeLabel,
+      kicker,
+      `${title} solved exercises`,
+      `${title} notes`,
+      "FBISE",
+      "Punjab Board",
+    ],
   });
 }

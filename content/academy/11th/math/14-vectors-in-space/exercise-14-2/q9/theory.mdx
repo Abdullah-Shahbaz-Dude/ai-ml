@@ -1,0 +1,12 @@
+---
+title: "Exercise 14.2 — Question 9 (Theory)"
+description: "Testing right-angled triangles via dot products and side vectors."
+---
+
+## Theory
+
+To verify that three vectors or three spatial points form a **right triangle**:
+
+1. **Triangle Closure (for three given vectors $\mathbf{u}, \mathbf{v}, \mathbf{w}$):** Verify that the vectors close head-to-tail (either $\mathbf{u} + \mathbf{v} + \mathbf{w} = \mathbf{0}$ or two vectors sum to the third, e.g. $\mathbf{v} + \mathbf{w} = \mathbf{u}$) and are non-collinear.
+2. **Side Vectors from Points $P, Q, R$:** Compute $\overrightarrow{PQ} = Q - P$, $\overrightarrow{QR} = R - Q$, and $\overrightarrow{PR} = R - P$ (note automatically $\overrightarrow{PQ} + \overrightarrow{QR} = \overrightarrow{PR}$).
+3. **Right-Angle Check:** At least one pair of adjacent side vectors must have a zero dot product (equivalently, the side lengths squared satisfy $a^2 + b^2 = c^2$).

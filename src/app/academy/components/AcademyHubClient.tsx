@@ -354,20 +354,20 @@ export default function AcademyHubClient() {
         <section className="relative border-b border-slate-200/60 dark:border-[#1F1F1F] bg-[#f7f9fb] dark:bg-[#000000] px-6 pt-12 pb-20 sm:pt-20 sm:pb-28">
           <div className="mx-auto max-w-7xl">
             {/* Massive Bold Headlines (3 Lines) */}
-            <div className="space-y-1 sm:space-y-2 max-w-6xl">
-              <h1 className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
-                Master The
-              </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
-                <span>Academic</span>
+            <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
+              <span className="block text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
+                Master The{" "}
+              </span>
+              <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
+                <span>Academic</span>{" "}
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   theory.
-                </span>
-              </h1>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 dark:text-slate-500 uppercase leading-[0.9]">
+                </span>{" "}
+              </span>
+              <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 dark:text-slate-500 uppercase leading-[0.9]">
                 Excel in Boards & STEM.
-              </h1>
-            </div>
+              </span>
+            </h1>
 
             {/* Asymmetric Subtitle & Action Grid */}
             <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 dark:border-[#1F1F1F] pt-8 sm:pt-10">
@@ -416,6 +416,13 @@ export default function AcademyHubClient() {
                   className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white border border-slate-200/70 dark:border-[#222222] transition-all hover:bg-slate-50 dark:hover:bg-[#1A1A1A] shadow-sm active:scale-95 cursor-pointer"
                 >
                   <span>Derivation Builder</span>
+                  <span className="text-[#00D2B4] font-mono text-xs">→</span>
+                </Link>
+                <Link
+                  href="/paper-grader"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white border border-slate-200/70 dark:border-[#222222] transition-all hover:bg-slate-50 dark:hover:bg-[#1A1A1A] shadow-sm active:scale-95 cursor-pointer"
+                >
+                  <span>Paper Grader</span>
                   <span className="text-[#00D2B4] font-mono text-xs">→</span>
                 </Link>
                 <Link
@@ -810,6 +817,29 @@ export default function AcademyHubClient() {
                     className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
                   >
                     <span>Open Derivation Builder</span>
+                    <span className="font-mono text-[#00D2B4]">→</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-7 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-0.5 rounded-full bg-[#E6FAF7] dark:bg-[#00D2B4]/15 border border-[#B3F2E9] dark:border-[#00D2B4]/30 text-xs font-mono font-bold text-[#00A890] dark:text-[#00D2B4]">
+                    <span>HANDWRITTEN SHEETS</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">
+                    Paper Presentation Grader
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    Snap a handwritten answer and get a strict BISE presentation mark, deduction checklist, and Topper Format rewrite.
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-[#1A1A1A]">
+                  <Link
+                    href="/paper-grader"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
+                  >
+                    <span>Open Paper Grader</span>
                     <span className="font-mono text-[#00D2B4]">→</span>
                   </Link>
                 </div>

@@ -4,9 +4,10 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { hasSupabaseAdminConfig } from "@/lib/supabase/env";
 import {
   FEATURE_AI_TUTOR_PRO,
-  FEATURE_PARENT_REPORT,
-  FEATURE_STUDY_PACKS,
   PLANS,
+  PRO_FEATURES,
+  addPlanIntervalDays,
+  isPlanId,
   type PlanId,
 } from "./plans";
 
@@ -58,13 +59,17 @@ export async function getEntitlementsForUser(
 
   const periodOk =
     !subscription?.current_period_end || subscription.current_period_end > nowIso;
-  const paid = Boolean(subscription && isActiveStatus(subscription.status) && periodOk);
+  const paid = Boolean(
+    subscription &&
+      isActiveStatus(subscription.status) &&
+      periodOk &&
+      typeof subscription.plan_id === "string" &&
+      isPlanId(subscription.plan_id),
+  );
 
   return {
     isPaid: paid || features.includes(FEATURE_AI_TUTOR_PRO),
-    features: paid
-      ? Array.from(new Set([...features, FEATURE_AI_TUTOR_PRO, FEATURE_STUDY_PACKS, FEATURE_PARENT_REPORT]))
-      : features,
+    features: paid ? Array.from(new Set([...features, ...PRO_FEATURES])) : features,
     planId: subscription?.plan_id ?? null,
     status: subscription?.status ?? null,
     currentPeriodEnd: subscription?.current_period_end ?? null,
@@ -105,7 +110,11 @@ export async function grantPlanEntitlements(params: {
         plan_id: params.planId,
         status: params.status,
         current_period_start: params.currentPeriodStart ?? new Date().toISOString(),
-        current_period_end: params.currentPeriodEnd ?? null,
+        current_period_end:
+          params.currentPeriodEnd ??
+          (params.status === "active" || params.status === "trialing"
+            ? addPlanIntervalDays(params.planId).toISOString()
+            : null),
         cancel_at_period_end: params.cancelAtPeriodEnd ?? false,
         metadata: params.metadata ?? {},
         updated_at: new Date().toISOString(),
@@ -135,7 +144,8 @@ export async function grantPlanEntitlements(params: {
         feature_key: feature,
         source: params.provider,
         subscription_id: subscription.id,
-        expires_at: params.currentPeriodEnd ?? null,
+        expires_at:
+          params.currentPeriodEnd ?? addPlanIntervalDays(params.planId).toISOString(),
       },
       { onConflict: "user_id,feature_key" },
     );

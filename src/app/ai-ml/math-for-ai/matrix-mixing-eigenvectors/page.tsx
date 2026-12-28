@@ -1,3 +1,15 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Matrix Mixing & Eigenvectors Interactive Simulation",
+  description:
+    "Interactive visualization of symmetric linear transformations, matrix mixing, and eigenvector alignment.",
+  path: "/ai-ml/math-for-ai/matrix-mixing-eigenvectors",
+  canonicalPath: "/ai-lab/linear-algebra/matrix/mixing-eigenvectors",
+  noIndex: true,
+});
+
 export default function MatrixMixingEigenvectorsPage() {
   return (
     <section className="space-y-4">

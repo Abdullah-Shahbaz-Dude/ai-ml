@@ -1,12 +1,30 @@
 ---
-title: "Exercise 14 4 — Question 1 (iii)"
-description: "Solution for question 1 part iii."
+title: "Exercise 14.4 — Question 1 (iii)"
+description: "Volume of parallelepiped for u=i-2j+3k, v=2i-j-k, w=j+k."
 ---
 
-### (iii)
-
-$\mathbf{u} = \mathbf{i} - 2\mathbf{j} + 3\mathbf{k};\; \mathbf{v} = 2\mathbf{i} - \mathbf{j} - \mathbf{k};\; \mathbf{w} = \mathbf{j} + \mathbf{k}$
+### (iii) $\mathbf{u} = \mathbf{i} - 2\mathbf{j} + 3\mathbf{k}$, $\mathbf{v} = 2\mathbf{i} - \mathbf{j} - \mathbf{k}$, $\mathbf{w} = \mathbf{j} + \mathbf{k}$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+With $\mathbf{w} = [0, 1, 1]$, evaluate the scalar triple product determinant:
+
+$$
+\begin{aligned}
+[\mathbf{u}\;\mathbf{v}\;\mathbf{w}]
+&= \begin{vmatrix}
+1 & -2 & 3 \\
+2 & -1 & -1 \\
+0 & 1 & 1
+\end{vmatrix} \\
+&= 1[(-1)(1) - (-1)(1)] - (-2)[(2)(1) - (-1)(0)] + 3[(2)(1) - (-1)(0)] \\
+&= 1(-1 + 1) + 2(2 - 0) + 3(2 - 0) \\
+&= 0 + 4 + 6 = 10
+\end{aligned}
+$$
+
+Thus the volume of the parallelepiped is $10$ cubic units.
+
+$$
+\boxed{V = 10\text{ cubic units}}
+$$

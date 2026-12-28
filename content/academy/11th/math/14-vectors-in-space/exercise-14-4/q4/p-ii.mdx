@@ -1,12 +1,37 @@
 ---
-title: "Exercise 14 4 — Question 4 (ii)"
-description: "Solution for question 4 part ii."
+title: "Exercise 14.4 — Question 4 (ii)"
+description: "Find alpha for coplanar vectors in part (ii)."
 ---
 
-### (ii)
-
-$\mathbf{i} - 2\alpha\mathbf{j} - \mathbf{k}$, $\mathbf{i} - 2\mathbf{j} + 2\mathbf{k}$ and $\alpha\mathbf{i} - 2\mathbf{j} + \mathbf{k}$
+### (ii) $\mathbf{i} - 2\alpha\mathbf{j} - \mathbf{k}$, $\mathbf{i} - 2\mathbf{j} + 2\mathbf{k}$, and $\alpha\mathbf{i} - 2\mathbf{j} + \mathbf{k}$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Set the scalar triple product determinant to $0$:
+
+$$
+\begin{vmatrix}
+1 & -2\alpha & -1 \\
+1 & -2 & 2 \\
+\alpha & -2 & 1
+\end{vmatrix} = 0
+$$
+
+Expand along the first row:
+
+$$
+1[(-2)(1) - (2)(-2)] - (-2\alpha)[(1)(1) - (2)(\alpha)] + (-1)[(1)(-2) - (-2)(\alpha)] = 0
+$$
+$$
+1(-2 + 4) + 2\alpha(1 - 2\alpha) - 1(-2 + 2\alpha) = 0
+$$
+$$
+2 + 2\alpha - 4\alpha^2 + 2 - 2\alpha = 0
+$$
+$$
+4 - 4\alpha^2 = 0 \implies \alpha^2 = 1 \implies \alpha = \pm 1
+$$
+
+$$
+\boxed{\alpha = \pm 1}
+$$

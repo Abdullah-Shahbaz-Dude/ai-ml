@@ -133,13 +133,13 @@ export default function HomeClient() {
             {/* Massive Bold Headlines (Single semantic H1 for search engines, styled across lines) */}
             <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
               <span className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words block">
-                Decode
+                Decode{" "}
               </span>
               <span className="text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words flex flex-wrap items-baseline gap-4">
-                <span>Artificial</span>
+                <span>Artificial</span>{" "}
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   minds.
-                </span>
+                </span>{" "}
               </span>
               <span className="text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 uppercase leading-[0.9] break-words block">
                 And Core Science.
@@ -150,9 +150,10 @@ export default function HomeClient() {
             <div className="mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-t border-slate-200/60 pt-8 sm:pt-10">
               <div className="lg:col-span-7">
                 <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl">
-                  First-principles notes, interactive visual workstations, and
-                  rigorous foundations spanning modern AI systems and
-                  high-school STEM.
+                  Theory of Intelligence brings first-principles AI and STEM
+                  education together—helping you decode artificial minds and
+                  core science through machine learning, deep learning, PyTorch
+                  autograd, WebGL labs, and high-school board foundations.
                 </p>
               </div>
 

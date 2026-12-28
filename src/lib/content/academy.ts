@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import {
   academyExists,
   academyReadUtf8Sync,
@@ -114,11 +116,23 @@ function parseFrontmatter(raw: string): AcademyTopicFrontmatter {
   return frontmatter;
 }
 
+const subjectTopicsCache = new Map<string, AcademyTopicMeta[]>();
+
 export function getAcademySubjectTopics(
   grade: string,
   subject: string,
 ): AcademyTopicMeta[] {
-  if (!academyExists(grade, subject)) return [];
+  const isProd = process.env.NODE_ENV === "production";
+  const cacheKey = `${grade}/${subject}`;
+  if (isProd) {
+    const cached = subjectTopicsCache.get(cacheKey);
+    if (cached) return cached;
+  }
+
+  if (!academyExists(grade, subject)) {
+    if (isProd) subjectTopicsCache.set(cacheKey, []);
+    return [];
+  }
 
   const entries = academyReaddirSync(grade, subject);
   const topics: AcademyTopicMeta[] = [];
@@ -155,6 +169,7 @@ export function getAcademySubjectTopics(
     }
   }
 
+  if (isProd) subjectTopicsCache.set(cacheKey, topics);
   return topics;
 }
 
@@ -223,15 +238,28 @@ function extractSubtopicsFromMdx(raw: string, fm: AcademyTopicFrontmatter): stri
   return [];
 }
 
+const moduleTextbookCache = new Map<string, string | null>();
+const subjectModulesCache = new Map<string, AcademyCourseIndexModule[]>();
+
 export async function getModuleTextbookMarkdown(
   grade: string,
   subject: string,
   moduleDir: string,
 ): Promise<string | null> {
-  if (!academyExists(grade, subject, moduleDir)) return null;
+  const isProd = process.env.NODE_ENV === "production";
+  const cacheKey = `${grade}/${subject}/${moduleDir}`;
+  if (isProd && moduleTextbookCache.has(cacheKey)) {
+    return moduleTextbookCache.get(cacheKey) ?? null;
+  }
+
+  if (!academyExists(grade, subject, moduleDir)) {
+    if (isProd) moduleTextbookCache.set(cacheKey, null);
+    return null;
+  }
 
   // Only a dedicated textbook counts; the Book Pages tab shows "coming soon" otherwise
   if (!academyExists(grade, subject, moduleDir, "textbook", "textbook.mdx")) {
+    if (isProd) moduleTextbookCache.set(cacheKey, null);
     return null;
   }
 
@@ -242,11 +270,68 @@ export async function getModuleTextbookMarkdown(
     "textbook",
     "textbook.mdx",
   );
-  const content = raw.replace(/^---[\s\S]*?---\s*/m, "").trim();
-  return content || null;
+  const content = raw.replace(/^---[\s\S]*?---\s*/m, "").trim() || null;
+  if (isProd) moduleTextbookCache.set(cacheKey, content);
+  return content;
 }
 
+function academySubjectManifestPath(grade: string, subject: string): string {
+  return path.join(
+    /* turbopackIgnore: true */ process.cwd(),
+    "generated",
+    "academy",
+    grade,
+    `${subject}-index.json`,
+  );
+}
+
+/** Read prebuilt sidebar index when manifest exists (production builds). */
 export function getAcademySubjectModules(
+  grade: string,
+  subject: string,
+  hrefBase = `/academy/${grade}/${subject}`,
+): AcademyCourseIndexModule[] {
+  const isProd = process.env.NODE_ENV === "production";
+  const cacheKey = `${grade}/${subject}`;
+  let baseModules = isProd ? subjectModulesCache.get(cacheKey) : undefined;
+
+  if (!baseModules) {
+    const manifestPath = academySubjectManifestPath(grade, subject);
+    if (fs.existsSync(/* turbopackIgnore: true */ manifestPath)) {
+      try {
+        const parsed = JSON.parse(
+          fs.readFileSync(/* turbopackIgnore: true */ manifestPath, "utf8"),
+        ) as AcademyCourseIndexModule[];
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          baseModules = parsed;
+        }
+      } catch {
+        // fall through to disk scan
+      }
+    }
+    if (!baseModules) {
+      baseModules = getAcademySubjectModulesFromDisk(grade, subject);
+    }
+    if (isProd) {
+      subjectModulesCache.set(cacheKey, baseModules);
+    }
+  }
+
+  const defaultBase = `/academy/${grade}/${subject}`;
+  if (hrefBase === defaultBase) {
+    return baseModules;
+  }
+  return baseModules.map((mod) => ({
+    ...mod,
+    lessons: mod.lessons.map((lesson) => ({
+      ...lesson,
+      href: lesson.href.replace(defaultBase, hrefBase),
+    })),
+  }));
+}
+
+/** Scans every lesson MDX in a subject (dev / manifest miss). */
+export function getAcademySubjectModulesFromDisk(
   grade: string,
   subject: string,
   hrefBase = `/academy/${grade}/${subject}`,

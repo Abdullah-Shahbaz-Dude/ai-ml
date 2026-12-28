@@ -1,0 +1,23 @@
+export type LessonSimAttrs = {
+  simType?: string;
+  part?: string;
+  mode?: string;
+  preset?: string;
+  expression?: string;
+  expr?: string;
+  labels?: string;
+  points?: string;
+  xmin?: number;
+  xmax?: number;
+  ymin?: number;
+  ymax?: number;
+  xsym?: number;
+  color?: string;
+  title?: string;
+  vi?: number;
+  a?: number;
+  b?: number;
+  t?: number;
+  vf?: number;
+  s?: number;
+};

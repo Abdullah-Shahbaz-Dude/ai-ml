@@ -1,8 +1,17 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { memo } from "react";
-import LessonMarkdown from "../../ai-ml/components/LessonMarkdown";
 import { slugifyHeading } from "@/lib/slugifyHeading";
+
+const LessonMarkdown = dynamic(
+  () => import("../../ai-ml/components/LessonMarkdown"),
+  {
+    loading: () => (
+      <p className="text-sm text-slate-500 animate-pulse">Loading lesson content…</p>
+    ),
+  },
+);
 
 type Props = {
   markdown: string;

@@ -1,12 +1,38 @@
 ---
-title: "Exercise 14 2 — Question 11 (ii)"
-description: "Solution for question 11 part ii."
+title: "Exercise 14.2 — Question 11 (ii)"
+description: "Prove c = a cos B + b cos A."
 ---
 
-### (ii)
-
-$c = a\cos B + b\cos A$
+### (ii) Prove $c = a\cos B + b\cos A$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+From $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$, isolate $\mathbf{c}$:
+
+$$
+\mathbf{c} = -\mathbf{a} - \mathbf{b}
+$$
+
+Take the dot product of both sides with $\mathbf{c}$:
+
+$$
+\mathbf{c} \cdot \mathbf{c} = -(\mathbf{c} \cdot \mathbf{a}) - (\mathbf{c} \cdot \mathbf{b})
+$$
+
+Since the angle between $\mathbf{c}$ and $\mathbf{a}$ is $\pi - B$, and the angle between $\mathbf{c}$ and $\mathbf{b}$ is $\pi - A$:
+
+$$
+c^2 = -ca\cos(\pi - B) - cb\cos(\pi - A)
+$$
+
+Using $\cos(\pi - \theta) = -\cos\theta$:
+
+$$
+c^2 = -ca(-\cos B) - cb(-\cos A) = ac\cos B + bc\cos A
+$$
+
+Divide both sides by $c > 0$:
+
+$$
+\boxed{c = a\cos B + b\cos A}
+$$

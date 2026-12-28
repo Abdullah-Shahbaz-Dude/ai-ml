@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { parseMathMarkdown } from "@/lib/katexHelper";
 import type { PracticalBoard } from "@/lib/content/practicals";
+import { getProStartingPriceLabel } from "@/lib/billing/plans";
 
 type ChatTurn = { role: "user" | "model"; content: string };
 
@@ -269,7 +270,7 @@ export function MockVivaPanel({
           {error}{" "}
           {error.toLowerCase().includes("pro") && (
             <Link href="/pricing" className="font-bold underline">
-              View pricing
+              View pricing from {getProStartingPriceLabel()}
             </Link>
           )}
         </p>

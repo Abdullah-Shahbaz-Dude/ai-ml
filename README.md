@@ -34,16 +34,20 @@ Set `GEMINI_API_KEY` as a server-only Vercel env var. Do not set `NEXT_PUBLIC_GE
 
 The AI Tutor Photo Doubt Solver sends a compressed JPEG, PNG, or WebP image to `/api/chat` as base64 `inlineData`. Choose Punjab Board (BISE), Federal Board (FBISE), or General, then Solve Question or Grade My Attempt. Text-only chat requests stay unchanged.
 
+The handwritten answer-sheet grader lives at `/paper-grader`. It posts the same compressed photo payload to `/api/paper-grader`, which reuses the Gemini vision models and returns a structured BISE/FBISE presentation grade. Sample demos work without a photo; live grading falls back to the presentation rubric if `GEMINI_API_KEY` is missing.
+
 ### 3. Paddle (international cards)
 
 Stripe and PayPal are not used.
 
-1. Create a Paddle Billing catalog price for AI Tutor Pro monthly and set `PADDLE_PRICE_ID_PRO_MONTHLY`.
-2. Create an API key and set `PADDLE_API_KEY`.
-3. Add a webhook destination: `https://www.theoryofintelligence.com/api/webhooks/paddle`.
-4. Subscribe to `subscription.created`, `subscription.updated`, `subscription.activated`, `subscription.canceled`, `subscription.past_due`, and `transaction.completed`.
-5. Copy the destination secret into `PADDLE_WEBHOOK_SECRET`.
-6. Set `PADDLE_ENVIRONMENT=sandbox` until you go live, then `production`.
+1. Create a Paddle Billing catalog price for Monthly Pro (`$9/mo`, or `$7/mo` while launch pricing is on) and set `PADDLE_PRICE_ID_PRO_MONTHLY`. Optionally set `PADDLE_PRICE_ID_PRO_MONTHLY_LAUNCH` for the `$7` launch price.
+2. Create a one-time Paddle price for Full Board Year Annual (`$59/yr`) and set `PADDLE_PRICE_ID_PRO_ANNUAL`.
+3. Create an API key and set `PADDLE_API_KEY`.
+4. Add a webhook destination: `https://www.theoryofintelligence.com/api/webhooks/paddle`.
+5. Subscribe to `subscription.created`, `subscription.updated`, `subscription.activated`, `subscription.canceled`, `subscription.past_due`, and `transaction.completed`.
+6. Copy the destination secret into `PADDLE_WEBHOOK_SECRET`.
+7. Set `PADDLE_ENVIRONMENT=sandbox` until you go live, then `production`.
+8. Optional: set `NEXT_PUBLIC_GUMROAD_PRO_URL` to show a Gumroad fallback on the overseas pricing view. Paddle stays the primary overseas checkout.
 
 ### 4. Safepay (Pakistan)
 
@@ -51,8 +55,11 @@ Stripe and PayPal are not used.
 2. Add a webhook endpoint: `https://www.theoryofintelligence.com/api/webhooks/safepay`.
 3. Copy the endpoint shared secret into `SAFEPAY_WEBHOOK_SECRET`.
 4. Set `SAFEPAY_ENVIRONMENT=sandbox` until live, then `production`.
-5. Amount is `SAFEPAY_PRO_MONTHLY_AMOUNT_PAISA` (PKR 1,499.00 = `149900`).
-6. Safepay checkout is a one-time monthly payment. A successful webhook grants 31 days of Pro access. Customers renew from `/pricing`.
+5. Safepay amounts default from `NEXT_PUBLIC_PRO_LAUNCH_DISCOUNT` (on unless set to `false`):
+   - Monthly Pro: launch `49900` paisa (PKR 499) or standard `79900` (PKR 799). Override with `SAFEPAY_PRO_MONTHLY_AMOUNT_PAISA`.
+   - Exam Season Pass: launch `149900` (PKR 1,499) or standard `199900` (PKR 1,999). Override with `SAFEPAY_PRO_EXAM_PASS_AMOUNT_PAISA`.
+   - Annual: launch `399900` (PKR 3,999) or standard `499900` (PKR 4,999). Override with `SAFEPAY_PRO_ANNUAL_AMOUNT_PAISA`.
+6. Safepay checkout is a one-time payment for every Pro plan. A successful webhook grants 31, 93, or 365 days of Pro access. Exam Season Pass has no recurring auto-debit. Customers renew from `/pricing`.
 
 JazzCash, Easypaisa, and local cards are presented on Safepay hosted checkout after those methods are enabled on the Safepay merchant account.
 

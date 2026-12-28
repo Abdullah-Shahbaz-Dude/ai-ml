@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Video Explanation",
+  robots: { index: false, follow: true },
+};
+
 type Props = {
   params: Promise<{ slug: string }>;
 };

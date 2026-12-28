@@ -1,12 +1,40 @@
 ---
-title: "Exercise 14 2 — Question 9 (ii)"
-description: "Solution for question 9 part ii."
+title: "Exercise 14.2 — Question 9 (ii)"
+description: "Right triangle test for points P(4,-1,2), Q(1,3,-1), R(-2,4,6)."
 ---
 
-### (ii)
-
-Show that the set of points $P(4, -1, 2)$, $Q(1, 3, -1)$ and $R(-2, 4, 6)$ form a right triangle.
+### (ii) Show that the set of points $P(4, -1, 2)$, $Q(1, 3, -1)$, and $R(-2, 4, 6)$ form a right triangle
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Compute the three edge vectors of $\triangle PQR$:
+
+$$
+\begin{aligned}
+\overrightarrow{PQ} &= (1 - 4)\mathbf{i} + (3 - (-1))\mathbf{j} + (-1 - 2)\mathbf{k} = -3\mathbf{i} + 4\mathbf{j} - 3\mathbf{k} \\
+\overrightarrow{QR} &= (-2 - 1)\mathbf{i} + (4 - 3)\mathbf{j} + (6 - (-1))\mathbf{k} = -3\mathbf{i} + \mathbf{j} + 7\mathbf{k} \\
+\overrightarrow{PR} &= (-2 - 4)\mathbf{i} + (4 - (-1))\mathbf{j} + (6 - 2)\mathbf{k} = -6\mathbf{i} + 5\mathbf{j} + 4\mathbf{k}
+\end{aligned}
+$$
+
+**Step 1: Check all three pairwise dot products.**
+
+$$
+\begin{aligned}
+\overrightarrow{PQ} \cdot \overrightarrow{QR} &= (-3)(-3) + (4)(1) + (-3)(7) = 9 + 4 - 21 = -8 \ne 0 \\
+\overrightarrow{PQ} \cdot \overrightarrow{PR} &= (-3)(-6) + (4)(5) + (-3)(4) = 18 + 20 - 12 = 26 \ne 0 \\
+\overrightarrow{QR} \cdot \overrightarrow{PR} &= (-3)(-6) + (1)(5) + (7)(4) = 18 + 5 + 28 = 51 \ne 0
+\end{aligned}
+$$
+
+**Step 2: Cross-check squared side lengths via the Pythagorean theorem.**
+
+$$
+|\overrightarrow{PQ}|^2 = (-3)^2 + 4^2 + (-3)^2 = 34, \quad
+|\overrightarrow{QR}|^2 = (-3)^2 + 1^2 + 7^2 = 59, \quad
+|\overrightarrow{PR}|^2 = (-6)^2 + 5^2 + 4^2 = 77
+$$
+
+Since $34 + 59 = 93 \ne 77$, none of the angles in $\triangle PQR$ is $90^\circ$.
+
+> **Textbook Erratum Note:** The coordinates $P(4, -1, 2)$, $Q(1, 3, -1)$, $R(-2, 4, 6)$ printed in the PECTAA 2025–26 textbook contain a misprint and **do not** form a right triangle (notice $\overrightarrow{OP} \cdot \overrightarrow{OR} = 4(-2) + (-1)(4) + 2(6) = 0$ with respect to the origin $O$, which makes $\triangle OPR$ right-angled at $O$, not $\triangle PQR$).

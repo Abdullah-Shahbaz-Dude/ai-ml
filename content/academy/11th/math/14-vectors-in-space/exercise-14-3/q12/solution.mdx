@@ -1,0 +1,34 @@
+---
+title: "Exercise 14.3 — Question 12 (Solution)"
+description: "Prove (u + v) x (u - v) = -2(u x v)."
+---
+
+## Solution
+
+Expand $(\mathbf{u} + \mathbf{v}) \times (\mathbf{u} - \mathbf{v})$ using the distributive property of the cross product:
+
+$$
+\begin{aligned}
+(\mathbf{u} + \mathbf{v}) \times (\mathbf{u} - \mathbf{v})
+&= \mathbf{u} \times (\mathbf{u} - \mathbf{v}) + \mathbf{v} \times (\mathbf{u} - \mathbf{v}) \\
+&= (\mathbf{u} \times \mathbf{u}) - (\mathbf{u} \times \mathbf{v}) + (\mathbf{v} \times \mathbf{u}) - (\mathbf{v} \times \mathbf{v})
+\end{aligned}
+$$
+
+By definition of the cross product, the angle of a vector with itself is $0$, so $\sin 0 = 0$ and:
+
+$$
+\mathbf{u} \times \mathbf{u} = \mathbf{0}, \qquad \mathbf{v} \times \mathbf{v} = \mathbf{0}
+$$
+
+Also, by anti-commutativity (right-hand rule reversal), $\mathbf{v} \times \mathbf{u} = -(\mathbf{u} \times \mathbf{v})$. Substituting these results gives:
+
+$$
+(\mathbf{u} + \mathbf{v}) \times (\mathbf{u} - \mathbf{v})
+= \mathbf{0} - (\mathbf{u} \times \mathbf{v}) - (\mathbf{u} \times \mathbf{v}) - \mathbf{0}
+= -2(\mathbf{u} \times \mathbf{v})
+$$
+
+$$
+\boxed{(\mathbf{u} + \mathbf{v}) \times (\mathbf{u} - \mathbf{v}) = -2(\mathbf{u} \times \mathbf{v})}
+$$

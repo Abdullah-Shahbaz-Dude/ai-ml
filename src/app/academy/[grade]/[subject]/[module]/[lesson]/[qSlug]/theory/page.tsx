@@ -1,20 +1,22 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { generateAcademyQuestionSlugTheoryParams } from "@/lib/content/academyRouteIndex";
+import { buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
-import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
 import { getAcademySubjectTopics } from "@/lib/content/academy";
 import {
   academyAbs,
-  academyReadUtf8,
+  academyTryReadUtf8,
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
 } from "@/lib/content/academyPaths";
 
-export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [];
+  return generateAcademyQuestionSlugTheoryParams();
 }
 
 type Params = {
@@ -32,6 +34,20 @@ function parseQuestionNumber(qSlug: string): number | null {
   if (!m) return null;
   const n = Number(m[1]);
   return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+export async function generateMetadata(props: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { grade, subject, module, lesson, qSlug } = await props.params;
+  return buildAcademyQuestionMetadata({
+    grade,
+    subject,
+    module,
+    lesson,
+    qNum: parseQuestionNumber(qSlug),
+    kind: "theory",
+  });
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
@@ -62,17 +78,15 @@ export default async function Page(props: { params: Promise<Params> }) {
     "theory.mdx",
   );
 
-  let raw = "";
-  try {
-    raw = await academyReadUtf8(
-      grade,
-      subject,
-      onDiskModule,
-      onDiskLesson,
-      `q${qNum}`,
-      "theory.mdx",
-    );
-  } catch {
+  const raw = await academyTryReadUtf8(
+    grade,
+    subject,
+    onDiskModule,
+    onDiskLesson,
+    `q${qNum}`,
+    "theory.mdx",
+  );
+  if (raw === null) {
     const missingMarkdown = `## Theory coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPath}\n\`\`\``;
     return (
       <AcademyLessonPageLayout
@@ -82,9 +96,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         topicsInCategory={topicsInCategory}
         currentTopicSlug={onDiskLesson}
         markdown={missingMarkdown}
-      >
-        <AcademyLessonMarkdownClient markdown={missingMarkdown} />
-      </AcademyLessonPageLayout>
+      />
     );
   }
 
@@ -98,8 +110,6 @@ export default async function Page(props: { params: Promise<Params> }) {
       topicsInCategory={topicsInCategory}
       currentTopicSlug={onDiskLesson}
       markdown={content}
-    >
-      <AcademyLessonMarkdownClient markdown={content} />
-    </AcademyLessonPageLayout>
+    />
   );
 }

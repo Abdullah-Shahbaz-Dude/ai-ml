@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "STEM & AI Video Explanations",
+  description:
+    "Focused, intuition-first visual explanations pairing linear algebra, derivations, and AI concepts with interactive labs.",
+  path: "/videos",
+  keywords: ["AI Videos", "Eigenvectors Video", "Visual Math"],
+});
 
 const videos = [
   {

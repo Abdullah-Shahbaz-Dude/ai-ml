@@ -1,0 +1,33 @@
+---
+title: "Exercise 14.4 — Question 3 (Solution)"
+description: "Prove three vectors are coplanar using scalar triple product."
+---
+
+## Solution
+
+Let:
+
+$$
+\mathbf{u} = \mathbf{i} - 2\mathbf{j} + 3\mathbf{k}, \quad
+\mathbf{v} = -2\mathbf{i} + 3\mathbf{j} - 4\mathbf{k}, \quad
+\mathbf{w} = \mathbf{i} - 3\mathbf{j} + 5\mathbf{k}
+$$
+
+Compute the scalar triple product $[\mathbf{u}\;\mathbf{v}\;\mathbf{w}]$:
+
+$$
+\begin{aligned}
+[\mathbf{u}\;\mathbf{v}\;\mathbf{w}]
+&= \begin{vmatrix}
+1 & -2 & 3 \\
+-2 & 3 & -4 \\
+1 & -3 & 5
+\end{vmatrix} \\
+&= 1[(3)(5) - (-4)(-3)] - (-2)[(-2)(5) - (-4)(1)] + 3[(-2)(-3) - (3)(1)] \\
+&= 1(15 - 12) + 2(-10 + 4) + 3(6 - 3) \\
+&= 3 + 2(-6) + 3(3) \\
+&= 3 - 12 + 9 = 0
+\end{aligned}
+$$
+
+Because $[\mathbf{u}\;\mathbf{v}\;\mathbf{w}] = 0$, the three given vectors are **coplanar**.

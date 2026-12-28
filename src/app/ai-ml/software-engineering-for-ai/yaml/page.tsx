@@ -1,4 +1,14 @@
 import React from "react";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "YAML for AI Engineering & MLOps Configuration",
+  description:
+    "Master YAML syntax, anchors, Kubernetes manifests, and ML pipeline configuration files for production AI engineering.",
+  path: "/ai-ml/ai-engineering/yaml",
+  keywords: ["YAML", "AI Engineering", "MLOps Config", "Kubernetes YAML"],
+});
 
 export default function GeminiStyleTutorial() {
   return (

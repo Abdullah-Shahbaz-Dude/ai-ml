@@ -1,0 +1,16 @@
+---
+title: "Exercise 14.2 — Question 1 (Theory)"
+description: "Cosine of the angle between two 3D vectors via dot product."
+---
+
+## Theory
+
+The **cosine of the angle $\theta$** ($0 \le \theta \le \pi$) between two non-zero vectors $\mathbf{u} = a_1\mathbf{i} + b_1\mathbf{j} + c_1\mathbf{k}$ and $\mathbf{v} = a_2\mathbf{i} + b_2\mathbf{j} + c_2\mathbf{k}$ follows directly from the dot product definition $\mathbf{u} \cdot \mathbf{v} = |\mathbf{u}||\mathbf{v}|\cos\theta$:
+
+$$
+\cos\theta = \frac{\mathbf{u} \cdot \mathbf{v}}{|\mathbf{u}||\mathbf{v}|} = \frac{a_1a_2 + b_1b_2 + c_1c_2}{\sqrt{a_1^2 + b_1^2 + c_1^2}\,\sqrt{a_2^2 + b_2^2 + c_2^2}}
+$$
+
+- If $\mathbf{u} \cdot \mathbf{v} > 0$, $\theta$ is acute ($0 \le \theta < \pi/2$).
+- If $\mathbf{u} \cdot \mathbf{v} = 0$, $\theta = \pi/2$ (orthogonal).
+- If $\mathbf{u} \cdot \mathbf{v} < 0$, $\theta$ is obtuse ($\pi/2 < \theta \le \pi$).

@@ -4,7 +4,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { listStudyPackSummaries } from "@/lib/content/studyPacks";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import { userHasFeature } from "@/lib/billing/entitlements";
-import { FEATURE_STUDY_PACKS } from "@/lib/billing/plans";
+import { FEATURE_STUDY_PACKS, getProStartingPriceLabel } from "@/lib/billing/plans";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Paid Study Packs",
@@ -25,7 +25,7 @@ export default async function StudyPacksPage() {
       </p>
       {!allowed && (
         <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-          These packs require AI Tutor Pro.{" "}
+          These packs require AI Tutor Pro, starting from {getProStartingPriceLabel()}.{" "}
           <Link href="/pricing" className="font-bold underline">
             View pricing
           </Link>

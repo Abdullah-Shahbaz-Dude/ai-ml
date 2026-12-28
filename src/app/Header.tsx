@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import logo from "./logo.png";
 import { ThemeToggle, MobileThemeToggle } from "@/components/theme/ThemeToggle";
+import { getProStartingPriceLabel } from "@/lib/billing/plans";
 
 interface PrimaryNavLink {
   href: string;
@@ -112,6 +113,13 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "Board",
       },
       {
+        title: "Paper Presentation Grader",
+        desc: "Snap a handwritten answer sheet for BISE presentation marks",
+        href: "/paper-grader",
+        icon: "rate_review",
+        badge: "New",
+      },
+      {
         title: "Parent Weekly Report",
         desc: "Study card preview and Pro parent accountability link",
         href: "/parent-report",
@@ -139,7 +147,7 @@ const MORE_DROPDOWN_SECTIONS = [
       },
       {
         title: "Pricing & AI Tutor Pro",
-        desc: "Paddle for international cards, Safepay for Pakistan",
+        desc: `Pro from ${getProStartingPriceLabel()} · Safepay in Pakistan, Paddle overseas`,
         href: "/pricing",
         icon: "workspace_premium",
         badge: "Pro",
@@ -451,6 +459,24 @@ const SEARCH_DATA = [
       "predictor",
       "printable",
       "pdf",
+    ],
+  },
+  {
+    title: "AI Handwritten Answer-Sheet Grader",
+    description:
+      "Strict Punjab BISE and FBISE presentation grading, mark deductions, and a Topper Format rewrite",
+    category: "Exam Prep",
+    url: "/paper-grader",
+    keywords: [
+      "paper grader",
+      "handwritten",
+      "answer sheet",
+      "presentation",
+      "bise",
+      "fbise",
+      "topper",
+      "units",
+      "numerical",
     ],
   },
   {
@@ -1147,7 +1173,7 @@ export default function Header() {
         >
           <Image
             src={logo}
-            alt=""
+            alt="Theory of Intelligence logo"
             width={48}
             height={48}
             className="h-11 w-11 sm:h-12 sm:w-12 object-contain group-hover:scale-105 transition-transform"
@@ -1648,6 +1674,7 @@ export default function Header() {
                 pathname.includes("/academy/exam-prep") ||
                 pathname.startsWith("/practicals") ||
                 pathname.startsWith("/test-session") ||
+                pathname.startsWith("/paper-grader") ||
                 pathname.startsWith("/parent-report")
                   ? "text-[#0F172A] font-bold"
                   : "text-slate-700 hover:text-[#00D2B4]"

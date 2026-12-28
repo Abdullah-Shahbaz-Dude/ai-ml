@@ -1,0 +1,44 @@
+---
+title: "Exercise 14.2 — Question 6 (Solution)"
+description: "Find z so triangle ABC is right-angled at C."
+---
+
+## Solution
+
+Given vertices $A(3, 0, -2)$, $B(0, 3, 1)$, and $C(1, 1, z)$:
+
+Form the vectors starting at the right-angle vertex $C$:
+
+$$
+\overrightarrow{CA} = (3 - 1)\mathbf{i} + (0 - 1)\mathbf{j} + (-2 - z)\mathbf{k} = 2\mathbf{i} - \mathbf{j} - (z + 2)\mathbf{k}
+$$
+$$
+\overrightarrow{CB} = (0 - 1)\mathbf{i} + (3 - 1)\mathbf{j} + (1 - z)\mathbf{k} = -\mathbf{i} + 2\mathbf{j} + (1 - z)\mathbf{k}
+$$
+
+Since $\angle C = 90^\circ$, $\overrightarrow{CA} \perp \overrightarrow{CB}$, so $\overrightarrow{CA} \cdot \overrightarrow{CB} = 0$:
+
+$$
+(2)(-1) + (-1)(2) + [-(z + 2)](1 - z) = 0
+$$
+$$
+-2 - 2 + (z + 2)(z - 1) = 0
+$$
+$$
+-4 + (z^2 + z - 2) = 0
+$$
+$$
+z^2 + z - 6 = 0
+$$
+
+Factor the quadratic:
+
+$$
+(z + 3)(z - 2) = 0 \implies z = 2 \quad \text{or} \quad z = -3
+$$
+
+For both $z = 2$ and $z = -3$, $\overrightarrow{CA}$ and $\overrightarrow{CB}$ are non-zero and orthogonal.
+
+$$
+\boxed{z = 2 \quad \text{or} \quad z = -3}
+$$

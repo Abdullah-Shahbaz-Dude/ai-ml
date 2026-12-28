@@ -1,0 +1,46 @@
+---
+title: "Exercise 14.2 — Question 2 (Solution)"
+description: "Angle between a and b given a+b+c=0 and magnitudes 3, 5, 7."
+---
+
+## Solution
+
+Given $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$ with $|\mathbf{a}| = 3$, $|\mathbf{b}| = 5$, and $|\mathbf{c}| = 7$, isolate $\mathbf{a} + \mathbf{b}$:
+
+$$
+\mathbf{a} + \mathbf{b} = -\mathbf{c}
+$$
+
+Take the dot product of each side with itself:
+
+$$
+(\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b}) = (-\mathbf{c}) \cdot (-\mathbf{c})
+$$
+$$
+\mathbf{a}\cdot\mathbf{a} + 2(\mathbf{a}\cdot\mathbf{b}) + \mathbf{b}\cdot\mathbf{b} = \mathbf{c}\cdot\mathbf{c}
+$$
+$$
+|\mathbf{a}|^2 + 2|\mathbf{a}||\mathbf{b}|\cos\theta + |\mathbf{b}|^2 = |\mathbf{c}|^2
+$$
+
+where $\theta$ is the angle between $\mathbf{a}$ and $\mathbf{b}$. Substitute the given magnitudes:
+
+$$
+3^2 + 2(3)(5)\cos\theta + 5^2 = 7^2
+$$
+$$
+9 + 30\cos\theta + 25 = 49
+$$
+$$
+34 + 30\cos\theta = 49 \implies 30\cos\theta = 15 \implies \cos\theta = \frac{15}{30} = \frac{1}{2}
+$$
+
+Since $0^\circ \le \theta \le 180^\circ$:
+
+$$
+\theta = \cos^{-1}\left(\frac{1}{2}\right) = 60^\circ \quad \left(\text{or } \frac{\pi}{3}\text{ rad}\right)
+$$
+
+$$
+\boxed{\theta = 60^\circ}
+$$
