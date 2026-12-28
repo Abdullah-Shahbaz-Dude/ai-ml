@@ -17,6 +17,46 @@ import {
 } from "@/lib/dashboard/storage";
 import { findAssignment } from "@/lib/dashboard/teacherStore";
 import type { DashboardBoardId, DashboardGradeId, DashboardSnapshot } from "@/lib/dashboard/types";
+import type { ParentReportSnapshot } from "@/lib/parent-report/types";
+import { getKarachiWeekRange } from "@/lib/parent-report/progressStore";
+
+function parentSnapshotFromDashboard(snapshot: DashboardSnapshot): ParentReportSnapshot {
+  const { weekStart, weekEnd } = getKarachiWeekRange();
+  return {
+    displayName: snapshot.displayName,
+    gradeLabel: snapshot.gradeLabel,
+    boardLabel: snapshot.boardLabel,
+    weekStart,
+    weekEnd,
+    summary: {
+      activeDays: snapshot.parentPreview.activeDays,
+      streakDays: snapshot.streakDays,
+      lessonsCompleted: snapshot.parentPreview.lessonsCompleted,
+      chaptersCompleted: snapshot.parentPreview.lessonsCompleted,
+      lessonsStudiedThisWeek: snapshot.analytics.academyVisits,
+      quizAttempts: snapshot.analytics.quizAttempts,
+      quizAveragePercent: snapshot.analytics.quizAveragePercent,
+      mockAttempts: snapshot.analytics.mockAttempts,
+      mockAveragePercent: snapshot.analytics.mockAveragePercent,
+      overallAveragePercent: snapshot.parentPreview.overallAveragePercent,
+      practicalViva: {
+        readinessLabel: snapshot.parentPreview.vivaReadinessLabel,
+        readinessPercent: snapshot.parentPreview.vivaReadinessPercent,
+        scienceLessonsStudied: snapshot.analytics.academyVisits,
+        applicationAccuracy: snapshot.analytics.mockAveragePercent,
+        summary: snapshot.parentPreview.friendlyNote,
+        nextSteps: snapshot.weakTopics.slice(0, 3).map((topic) => topic.reason),
+      },
+      weakTopics: snapshot.weakTopics.slice(0, 3).map((topic) => ({
+        topic: topic.topic,
+        subject: topic.subject,
+        reason: topic.reason,
+        nextStep: `Practise ${topic.topic} for 10 minutes.`,
+      })),
+      friendlyNote: snapshot.parentPreview.friendlyNote,
+    },
+  };
+}
 
 type SessionPayload = {
   user: { id: string; email: string | null; name: string } | null;
@@ -140,13 +180,14 @@ export default function DashboardClient() {
   }, []);
 
   const parentSnapshot = useMemo(() => {
-    if (!ready) return null;
+    if (!ready || !snapshot) return null;
     try {
-      return buildLocalParentSnapshot(snapshot?.displayName || "Student");
+      if (sampleView) return parentSnapshotFromDashboard(snapshot);
+      return buildLocalParentSnapshot(snapshot.displayName || "Student");
     } catch {
       return null;
     }
-  }, [ready, snapshot?.displayName, sampleView, live]);
+  }, [ready, snapshot, sampleView, live]);
 
   const startCheckout = async (provider: "paddle" | "safepay") => {
     setError(null);

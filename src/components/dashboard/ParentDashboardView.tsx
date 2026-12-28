@@ -83,12 +83,14 @@ export default function ParentDashboardView({
               <p className="text-sm text-slate-500">No mock scores recorded yet this week.</p>
             ) : (
               mocks.map((attempt) => (
-                <div key={attempt.id} className="flex items-center gap-3">
-                  <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-neutral-800">
+                <div key={attempt.id} className="rounded-2xl bg-slate-50 p-3 dark:bg-neutral-900">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">{attempt.title}</p>
+                    <p className="shrink-0 text-sm font-black">{attempt.percentage}%</p>
+                  </div>
+                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-neutral-800">
                     <div className="h-full rounded-full bg-[#00D2B4]" style={{ width: `${attempt.percentage}%` }} />
                   </div>
-                  <p className="w-40 truncate text-xs font-semibold text-slate-600">{attempt.title}</p>
-                  <p className="w-12 text-right text-sm font-black">{attempt.percentage}%</p>
                 </div>
               ))
             )}

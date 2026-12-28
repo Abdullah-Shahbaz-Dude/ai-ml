@@ -104,6 +104,9 @@ function ProGate({
             >
               {upgrading === "paddle" ? "Starting Paddle…" : "Upgrade with Paddle"}
             </button>
+            <Link href="/pricing" className="text-xs font-bold text-[#0F766E] hover:underline dark:text-[#00D2B4]">
+              Compare Free and Pro
+            </Link>
           </div>
         </div>
       </div>
