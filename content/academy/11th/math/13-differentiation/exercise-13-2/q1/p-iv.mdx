@@ -1,6 +1,5 @@
 ---
-title: "Exercise 13 2 — Question 1 (iv)"
-description: "Solution for question 1 part iv."
+title: "Exercise 13.2 — Question 1 (iv)"
 ---
 
 ### (iv)
@@ -9,4 +8,22 @@ $\dfrac{(1 + \sqrt{x})(x - x)}{\sqrt{x}}$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+The official scan prints the second factor as $x-x$, with no readable superscript. Using the expression exactly as printed, for $x>0$,
+
+$$y=\frac{(1+\sqrt{x})(x-x)}{\sqrt{x}}=0.$$
+
+The derivative of the literal expression is therefore $\boxed{y'=0}$.
+
+**Likely intended expression:** The answer key gives $(1-3x)/(2\sqrt{x})$, which is consistent with a missing exponent $3/2$ on the second $x$. If the question was intended to be
+
+$$
+y=\frac{(1+\sqrt{x})(x-x^{3/2})}{\sqrt{x}},
+$$
+
+then $y=(1+\sqrt{x})\sqrt{x}(1-\sqrt{x})=\sqrt{x}(1-x)$. Differentiating yields
+
+$$
+\boxed{y'=\frac1{2\sqrt{x}}-\frac32\sqrt{x}=\frac{1-3x}{2\sqrt{x}}}.
+$$
+
+This agrees with the answer key; the missing exponent is an inference, not readable in the printed exercise.

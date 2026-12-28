@@ -1,12 +1,30 @@
 ---
-title: "Exercise 2 1 — Question 16 (ii)"
-description: "Solution for question 16 part ii."
+title: "Exercise 2.1 — Question 16 (ii)"
+description: "Worked solution for part ii."
+reference: "Class 12 Mathematics, Unit 2, printed page 41"
 ---
 
-### (ii)
+## Differentiate the inverse cosecant
 
-$\csc^{-1} \left( \dfrac{x^2 + 1}{x^2 - 1} \right)$
+Let $u=(x^2+1)/(x^2-1)$. The quotient rule gives
 
-## Solution
+$$
+u'=\frac{2x(x^2-1)-2x(x^2+1)}{(x^2-1)^2}
+=-\frac{4x}{(x^2-1)^2}.
+$$
 
-Content coming soon. Replace this with the worked solution for this part.
+With the conventional real inverse cosecant branch, $\frac{d}{dx}\csc^{-1}u=-u'/(|u|\sqrt{u^2-1})$. Since
+
+$$
+|u|\sqrt{u^2-1}
+=\frac{x^2+1}{|x^2-1|}\frac{2|x|}{|x^2-1|}
+=\frac{2|x|(x^2+1)}{(x^2-1)^2},
+$$
+
+we obtain
+
+$$
+\boxed{\frac{d}{dx}\csc^{-1}\left(\frac{x^2+1}{x^2-1}\right)=\frac{2x}{|x|(x^2+1)}}.
+$$
+
+The result is valid for $x\ne0,1,-1$; the absolute value preserves the correct sign on each real branch.

@@ -1,0 +1,23 @@
+---
+title: "Exercise 9.1 — Question 1 (v)"
+---
+
+### (v)
+
+$(3x^4 - 5x^3 + 4x - 6) \div (x^2 - 3x + 5)$
+
+## Solution
+
+For polynomials $P,D$ with $D\ne0$, division gives $P=DQ+R$ and either $R=0$ or $\deg R<\deg D$. Divide the leading terms and subtract the corresponding multiple of $D$ until that degree condition holds.
+
+Divide the leading term by the leading term of the divisor, multiply, and subtract repeatedly. The subtraction steps are:
+
+$$
+\begin{aligned}
+3 x^{4} - 5 x^{3} + 4 x - 6-(3 x^{2})(x^{2} - 3 x + 5)&=4 x^{3} - 15 x^{2} + 4 x - 6\\4 x^{3} - 15 x^{2} + 4 x - 6-(4 x)(x^{2} - 3 x + 5)&=- 3 x^{2} - 16 x - 6\\- 3 x^{2} - 16 x - 6-(-3)(x^{2} - 3 x + 5)&=9 - 25 x
+\end{aligned}
+$$
+
+$$
+\boxed{Q(x)=3 x^{2} + 4 x - 3,\quad R(x)=9 - 25 x}
+$$

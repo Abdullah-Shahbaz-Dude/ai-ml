@@ -1,0 +1,16 @@
+---
+title: "Exercise 4.2 — Question 3 (v)"
+description: "Step-by-step solution."
+---
+
+## (v)
+
+$$
+\begin{vmatrix}1&1&1\\a + 1&b + 1&c + 1\\\left(a + 1\right)^{2}&\left(b + 1\right)^{2}&\left(c + 1\right)^{2}\end{vmatrix}=\left(- a + c\right) \left(a - b\right) \left(b - c\right)
+$$
+
+Replace $R_2$ by $R_2-R_1$. Then replace $R_3$ by $R_3-2R_2-R_1$, using the updated $R_2$:
+$$
+D=\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}.
+$$
+This is the transpose of the Vandermonde determinant in part (iv). Transposition leaves the determinant unchanged, so $D=\boxed{(a-b)(b-c)(c-a)}$.

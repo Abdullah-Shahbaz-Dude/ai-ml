@@ -4,128 +4,187 @@ description: "Resolution of rational fractions into partial fractions when the d
 order: 2
 ---
 
-## Case II: When $Q(x)$ has Repeated Linear Factors
+## Case II: Repeated Linear Factors
 
-If the polynomial $Q(x)$ contains a repeated linear factor $(x-a)^n, n \ge 2$ and $n$ is a positive integer, then the rational fraction $\dfrac{P(x)}{Q(x)}$ may be written as the identity having partial fractions of the form:
+When Q(x) contains a repeated linear factor $(x - a)^{n}$ with $n \ge 2$, every consecutive power from 1 up to n gets its own partial fraction with a constant numerator.
 
-$$
-\dfrac{P(x)}{Q(x)} = \dfrac{A_1}{x-a} + \dfrac{A_2}{(x-a)^2} + \dots + \dfrac{A_n}{(x-a)^n}
-$$
+### Case II Template for Repeated Linear Factors
 
-where $A_1, A_2, \dots, A_n$ are numbers to be found. The method is explained by the following examples:
-
----
-
-### Example 4
-Resolve $\dfrac{x^2+x-1}{(x+2)^3}$ into partial fractions.
-
-**Solution:**
-Suppose:
+If a linear factor (x − a) occurs n times (where $n \ge 2$ is a positive integer) in the denominator Q(x), then in the partial fraction resolution we must include n separate terms — one for each power from 1 up to n — each with a constant numerator:
 
 $$
-\dfrac{x^2+x-1}{(x+2)^3} = \dfrac{A}{x+2} + \dfrac{B}{(x+2)^2} + \dfrac{C}{(x+2)^3}
+\frac{P(x)}{(x - a)^{n}} = \frac{A_{1}}{x - a} + \frac{A_{2}}{(x - a)^{2}} + \cdots + \frac{A_{n}}{(x - a)^{n}} (n \ge 2, positive integer)
 $$
 
-$$
-\Rightarrow x^2+x-1 = A(x+2)^2 + B(x+2) + C \quad \text{--- (i)}
-$$
+Why can’t we just write a single term $\frac{A}{(x - a)^{n}}$ or skip lower powers? Think of shifting the variable to $u = x - a$. After clearing the denominator $(x - a)^{3}$, $\frac{A}{x - a}$ supplies the $u^{2}$ term, $\frac{B}{(x - a)^{2}}$ supplies the $u^{1}$ term, and $\frac{C}{(x - a)^{3}}$ supplies the constant $u^{0}$ term. Leaving out either lower power removes a needed term, so the identity could never match a general quadratic numerator!
+
+:::note
+
+**Why every slot is needed**
+
+Let $u=x-a$ and multiply the expression by $u^3$.
+
+| Partial fraction | Polynomial term produced |
+| --- | --- |
+| $A/u$ | $Au^2$ |
+| $B/u^2$ | $Bu$ |
+| $C/u^3$ | $C$ |
+
+The three independent terms match the coefficients of $u^2,u,1$.
+
+Under the shift $u = x - a$, the three slots cleanly supply $u^{2}$, $u^{1}$, and $u^{0}$.
+
+:::
+
+How to solve Case II efficiently: (1) plug in every real linear root first — the repeated root $x = a$ immediately gives the highest-power constant $A_{n}$, and any other distinct root gives its constant; (2) then expand and equate coefficients of the highest power of x (or constant term) to find the remaining unknowns. When Q(x) is purely $(x - a)^{n}$, substituting $u = x - a$ ($x = u + a$) finds all constants simultaneously!
+
+:::note
+
+**Repeated linear factors: the power staircase**
 
 $$
-\Rightarrow x^2+x-1 = A(x^2+4x+4) + B(x+2) + C
+\frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\frac{A_3}{(x-a)^3}
 $$
 
-$$
-\Rightarrow x^2+x-1 = Ax^2 + (4A+B)x + (4A+2B+C) \quad \text{--- (ii)}
-$$
+Every power from 1 to $n$ needs a slot. Odd powers change sign across the pole; even powers have the same sign on either side.
 
-Equating the coefficients of $x^2$ and $x$ in (ii), we get:
+Ascending powers 1 through n, plus how odd powers flip sign while even powers spike on the same side.
 
-$$
-A = 1
-$$
+:::
 
-and:
+**Interactive Visual · Case II Repeated Pole Behavior $\frac{A}{x+2} + \frac{B}{(x+2)^{2}} + \frac{C}{(x+2)^{3}}$**
 
-$$
-1 = 4A + B \Rightarrow 1 = 4(1) + B \Rightarrow B = -3
-$$
+#### Case II Repeated Linear Poles: $\frac{A}{x + 2} + \frac{B}{(x + 2)^{2}} + \frac{C}{(x + 2)^{3}}$
 
-Putting $x = -2$ in (i), we get:
+Compare Example 4 ($A = 1$, $B = -3$, $C = 1$): odd powers flip sign across $x = -2$, while even power $(x + 2)^{2}$ stays same-sign!
 
-$$
-(-2)^2 + (-2) - 1 = C
-$$
+:::sim{type="partial-fractions" preset="u5_repeated_pole"}
+:::
+
+Each repeated power has its own unique shape near $x = -2$! Try zeroing A and C to see the symmetric same-sign spike of $\frac{B}{(x + 2)^{2}}$, then bring C back to watch the steep opposite-sign cube pole dominate!
+
+### Key formulas
 
 $$
-4 - 2 - 1 = C \implies C = 1
+\frac{P(x)}{(x - a)^{n}} = \frac{A_{1}}{x - a} + \frac{A_{2}}{(x - a)^{2}} + \cdots + \frac{A_{n}}{(x - a)^{n}}
 $$
 
-Hence:
+Pure-power shift: let $u = x - a$ (so $x = u + a$), expand, and divide term-by-term by $u^{n}$
+
+Hybrid rule: plug linear roots first to get $A_{n}$ and distinct constants, then match coefficients
+
+:::intuition
+
+**Easy intuition:** Never skip lower powers! A triple factor $(x + 2)^{3}$ always requires three consecutive slots: power 1, power 2, and power 3.
+
+:::
+
+## Worked examples
+
+### Example 4 — Case II — Repeated Linear Factor $(x + 2)^{3}$
+
+Resolve $\frac{x^{2} + x - 1}{(x + 2)^{3}}$ into partial fractions.
+
+:::note
+
+Case II triple repeated linear pole at $x = -2$.
+
+:::
+
+**Solution**
+
+1. Proper fraction (deg $2 < deg$ 3). Form: $\frac{A}{x + 2} + \frac{B}{(x + 2)^{2}} + \frac{C}{(x + 2)^{3}}$.
+
+2. Clear denominator: $x^{2} + x - 1 = A(x + 2)^{2} + B(x + 2) + C$.
+
+3. Put $x = -2$: $4 - 2 - 1 = C \Rightarrow C = 1$.
+
+4. Expand RHS: $Ax^{2} + (4A + B)x + (4A + 2B + 1)$.
+
+5. Equate $x^{2}$: $A = 1$. Equate x: $4(1) + B = 1 \Rightarrow B = -3$.
+
+:::important
+
+**Final answer**
 
 $$
-\dfrac{x^2+x-1}{(x+2)^3} = \dfrac{1}{x+2} - \dfrac{3}{(x+2)^2} + \dfrac{1}{(x+2)^3}
+\frac{1}{x + 2} - \frac{3}{(x + 2)^{2}} + \frac{1}{(x + 2)^{3}}
 $$
 
----
+:::
 
-### Example 5
-Resolve $\dfrac{1}{(x+1)^2(x^2-1)}$ into partial fractions.
+:::note
 
-**Solution:**
-Here denominator:
+Supporting Visual · Shifting the origin to $u = x + 2$ turns the numerator directly into $u^{2} - 3u + 1$.
 
-$$
-= (x+1)^2(x^2-1) = (x+1)^2(x+1)(x-1) = (x+1)^3(x-1)
-$$
+:::
 
-$$
-\therefore \dfrac{1}{(x+1)^2(x^2-1)} = \dfrac{1}{(x+1)^3(x-1)}
-$$
+:::tip
 
-Suppose:
+**Easy tip:** Shift shortcut: let $u = x + 2$ ($x = u - 2$), expand $(u - 2)^{2} + (u - 2) - 1 = u^{2} - 3u + 1$, and read off $A = 1$, $B = -3$, $C = 1$!
 
-$$
-\dfrac{1}{(x-1)(x+1)^3} = \dfrac{A}{x-1} + \dfrac{B}{x+1} + \dfrac{C}{(x+1)^2} + \dfrac{D}{(x+1)^3}
-$$
+:::
 
-$$
-\Rightarrow 1 = A(x+1)^3 + B(x+1)^2(x-1) + C(x-1)(x+1) + D(x-1) \quad \text{--- (i)}
-$$
+#### Case II Repeated Linear Poles: $\frac{A}{x + 2} + \frac{B}{(x + 2)^{2}} + \frac{C}{(x + 2)^{3}}$
 
-$$
-\Rightarrow 1 = A(x^3+3x^2+3x+1) + B(x^3+x^2-x-1) + C(x^2-1) + D(x-1)
-$$
+Compare Example 4 ($A = 1$, $B = -3$, $C = 1$): odd powers flip sign across $x = -2$, while even power $(x + 2)^{2}$ stays same-sign!
 
-$$
-\Rightarrow 1 = (A+B)x^3 + (3A+B+C)x^2 + (3A-B+D)x + (A-B-C-D) \quad \text{--- (ii)}
-$$
+:::sim{type="partial-fractions" preset="u5_repeated_pole"}
+:::
 
-* For $A$, putting $x - 1 = 0 \Rightarrow x = 1$ in (i), we get:
+Each repeated power has its own unique shape near $x = -2$! Try zeroing A and C to see the symmetric same-sign spike of $\frac{B}{(x + 2)^{2}}$, then bring C back to watch the steep opposite-sign cube pole dominate!
 
-  $$
-  1 = A(1+1)^3 \Rightarrow 1 = A(2)^3 \Rightarrow A = \dfrac{1}{8}
-  $$
+### Example 5 — Case II — Hidden Triple Root $(x + 1)^{2}$($x^{2} - 1$)
 
-* For $D$, putting $x + 1 = 0 \Rightarrow x = -1$ in (i), we get:
+Resolve $\frac{1}{(x + 1)^{2}(x^{2} - 1)}$ into partial fractions.
 
-  $$
-  1 = D(-1-1) \Rightarrow 1 = -2D \Rightarrow D = -\dfrac{1}{2}
-  $$
+:::note
 
-Equating the coefficients of $x^3$ and $x^2$ in (ii), we get:
+Combining $(x + 1)^{2}$($x^{2} - 1$) into (x − 1)(x + 1)³ before decomposing.
 
-$$
-0 = A + B \Rightarrow B = -A \Rightarrow B = -\dfrac{1}{8}
-$$
+:::
 
-and:
+**Solution**
+
+1. Factor $x^{2} - 1 = (x - 1)(x + 1)$, combining powers to get $Q(x) = (x - 1)(x + 1)^{3}$.
+
+2. Form: $\frac{A}{x - 1} + \frac{B}{x + 1} + \frac{C}{(x + 1)^{2}} + \frac{D}{(x + 1)^{3}}.$
+
+3. Clear denominator: $1 = A(x + 1)^{3} + B(x - 1)(x + 1)^{2} + C(x - 1)(x + 1) + D(x - 1)$.
+
+4. Put $x = 1$: $1 = 8A \Rightarrow A = \frac{1}{8}$. Put $x = -1$: $1 = -2D \Rightarrow D = -\frac{1}{2}$.
+
+5. Equate x³: $A + B = 0 \Rightarrow B = -\frac{1}{8.}$
+
+6. Equate constant ($x = 0$): $1 = A - B - C - D = \frac{1}{8} + \frac{1}{8} - C + \frac{1}{2} \Rightarrow 1 = \frac{3}{4} - C \Rightarrow C = -\frac{1}{4}$.
+
+:::important
+
+**Final answer**
 
 $$
-0 = 3A + B + C \Rightarrow 0 = 3\left(\dfrac{1}{8}\right) - \dfrac{1}{8} + C \Rightarrow 0 = \dfrac{2}{8} + C \Rightarrow C = -\dfrac{1}{4}
+\frac{1}{8(x - 1)} - \frac{1}{8(x + 1)} - \frac{1}{4(x + 1)^{2}} - \frac{1}{2(x + 1)^{3}}
 $$
 
-Hence the partial fractions are:
+:::
 
-$$
-\dfrac{1}{8(x-1)} - \dfrac{1}{8(x+1)} - \dfrac{1}{4(x+1)^2} - \dfrac{1}{2(x+1)^3}
-$$
+:::note
+
+Supporting Visual · Cracking open ($x^{2} - 1$) exposes the extra (x + 1) tile that fuses into a triple pole.
+
+:::
+
+:::tip
+
+**Easy tip:** Always combine repeated factors like $(x + 1)^{2}$ and (x + 1) into $(x + 1)^{3}$ BEFORE setting up the partial fraction template!
+
+:::
+
+#### Case II Repeated Linear Poles: $\frac{A}{x + 2} + \frac{B}{(x + 2)^{2}} + \frac{C}{(x + 2)^{3}}$
+
+Compare Example 4 ($A = 1$, $B = -3$, $C = 1$): odd powers flip sign across $x = -2$, while even power $(x + 2)^{2}$ stays same-sign!
+
+:::sim{type="partial-fractions" preset="u5_repeated_pole"}
+:::
+
+Each repeated power has its own unique shape near $x = -2$! Try zeroing A and C to see the symmetric same-sign spike of $\frac{B}{(x + 2)^{2}}$, then bring C back to watch the steep opposite-sign cube pole dominate!

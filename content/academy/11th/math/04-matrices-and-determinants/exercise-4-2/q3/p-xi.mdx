@@ -1,0 +1,22 @@
+---
+title: "Exercise 4.2 — Question 3 (xi)"
+description: "Step-by-step solution."
+---
+
+## (xi)
+
+$$
+\begin{vmatrix}1&1&1\\a^{2} + 1&b^{2} + 1&c^{2} + 1\\a^{3} + a&b^{3} + b&c^{3} + c\end{vmatrix}=\left(- a + c\right) \left(a - b\right) \left(b - c\right) \left(a b + a c + b c - 1\right)
+$$
+
+Put $S=a+b+c$, $P=ab+bc+ca$, $Q=abc$. Each of $u=a,b,c$ satisfies $u^3=Su^2-Pu+Q$ by expanding $(u-a)(u-b)(u-c)=0$.
+
+Replace $R_2$ by $R_2-R_1$ to obtain entries $a^2,b^2,c^2$. Now replace $R_3$ by $R_3-SR_2-QR_1$. Its entries become $(1-P)a,(1-P)b,(1-P)c$. Therefore
+$$
+D=(1-P)\begin{vmatrix}1&1&1\\a^2&b^2&c^2\\a&b&c\end{vmatrix}
+=(P-1)\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}.
+$$
+The Vandermonde identity gives
+$$
+\boxed{D=(a-b)(b-c)(c-a)(ab+bc+ca-1)}.
+$$

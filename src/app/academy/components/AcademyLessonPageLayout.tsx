@@ -13,6 +13,8 @@ import LessonDiscussion from "@/app/ai-ml/components/LessonDiscussion";
 import ExerciseQuestionList from "./ExerciseQuestionList";
 import AcademyLessonMarkdownClient from "./AcademyLessonMarkdownClient";
 import SubtopicBottomNav from "./SubtopicBottomNav";
+import Chapter5GuidedReader from "./Chapter5GuidedReader";
+import { isChapter5Guided, splitChapter5Guide } from "@/lib/content/chapter5Guide";
 import { splitMarkdownSubtopics, type SubtopicSection } from "@/lib/content/academySubtopics";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import type { AcademyTopicMeta } from "@/lib/content/academy";
@@ -284,6 +286,8 @@ export default function AcademyLessonPageLayout({
   gradeLabel = grade,
 }: Props) {
   const { resolvedTheme } = useTheme();
+  const chapter5Academic = grade === "11th" && subject === "math" && categorySlug === "partial-fractions";
+  const chapter5Guided = initialTab !== "exercise" && isChapter5Guided(grade, subject, categorySlug, currentTopicSlug) && splitChapter5Guide(currentTopicSlug, markdown).length > 0;
   const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
   const [theme, setTheme] = useState<ReaderTheme>(() => {
     if (typeof window !== "undefined") {
@@ -657,6 +661,7 @@ export default function AcademyLessonPageLayout({
   // Build Dynamic TOC based on activeTab
   const currentToc = useMemo((): TocItem[] => {
     if (activeTab === "unified") {
+      if (chapter5Guided) return [];
       const items: TocItem[] = [];
       const theoryToc = extractToc(extractExpandedGuideMarkdown(markdown));
 
@@ -758,6 +763,7 @@ export default function AcademyLessonPageLayout({
     return [];
   }, [
     activeTab,
+    chapter5Guided,
     markdown,
     bookModeMarkdown,
     explanationMarkdown,
@@ -958,6 +964,7 @@ export default function AcademyLessonPageLayout({
 
   // High-performance 60fps Scrollspy using requestAnimationFrame on main content pane
   useEffect(() => {
+    if (chapter5Guided && activeTab === "unified") return;
     const el = mainRef.current;
     if (!el) return;
 
@@ -1083,7 +1090,7 @@ export default function AcademyLessonPageLayout({
       el.removeEventListener("scroll", onScrollSpy);
       clearTimeout(t);
     };
-  }, [subtopics, chapterTopics, activeTab]);
+  }, [subtopics, chapterTopics, activeTab, chapter5Guided]);
 
   // TOC active intersection tracking
   useEffect(() => {
@@ -1161,7 +1168,7 @@ export default function AcademyLessonPageLayout({
     count?: number;
     disabled?: boolean;
   }> = [
-    { id: "unified", label: "Full Guide", icon: "menu_book" },
+    { id: "unified", label: chapter5Guided ? "Lesson Guide" : "Full Guide", icon: "menu_book" },
     {
       id: "exercise" as AcademyReaderTab,
       label: "Practice",
@@ -1178,7 +1185,7 @@ export default function AcademyLessonPageLayout({
   ];
 
   const unifiedChapterContent = useMemo(() => {
-    if (!chapterTopics || chapterTopics.length === 0) return null;
+    if (chapter5Guided || !chapterTopics || chapterTopics.length === 0) return null;
     const shownExercises = new Set<string>();
     if (markdownHasExercises && exerciseSlug) {
       shownExercises.add(exerciseSlug);
@@ -1223,7 +1230,7 @@ export default function AcademyLessonPageLayout({
           ) : null}
 
           <article className="quarto-cosmo-article w-full max-w-none break-words">
-            <AcademyLessonMarkdownClient
+            <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"}
               markdown={extractExpandedGuideMarkdown(topic.markdown)}
               hideSimulations={false}
             />
@@ -1250,7 +1257,7 @@ export default function AcademyLessonPageLayout({
                 />
               ) : topic.exerciseMarkdown ? (
                 <article className="quarto-cosmo-article w-full max-w-none break-words">
-                  <AcademyLessonMarkdownClient markdown={topic.exerciseMarkdown} />
+                  <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={topic.exerciseMarkdown} />
                 </article>
               ) : null}
             </div>
@@ -1258,7 +1265,7 @@ export default function AcademyLessonPageLayout({
         </section>
       );
     });
-  }, [chapterTopics, markdownHasExercises, exerciseSlug, grade, subject, categorySlug]);
+  }, [chapterTopics, markdownHasExercises, exerciseSlug, grade, subject, categorySlug, chapter5Guided]);
 
   return (
     <div
@@ -1537,7 +1544,7 @@ export default function AcademyLessonPageLayout({
             </button>
 
             {/* Outline Drawer Toggle Button */}
-            <button
+            {!(chapter5Guided && activeTab === "unified") ? <button
               type="button"
               onClick={() => setRightTocOpen((v) => !v)}
               className={`relative inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs cursor-pointer ${
@@ -1556,7 +1563,7 @@ export default function AcademyLessonPageLayout({
                   {currentToc.length}
                 </span>
               ) : null}
-            </button>
+            </button> : null}
           </div>
         </div>
 
@@ -1678,7 +1685,7 @@ export default function AcademyLessonPageLayout({
             <nav className="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-100 dark:divide-neutral-800/80 pb-6">
               {effectiveSideNavItems.map((item, idx) => {
                 const itemSlug = item.href.split("/").pop() || "";
-                const isUnifiedChapter = activeTab === "unified" && !!chapterTopics && chapterTopics.length > 0;
+                const isUnifiedChapter = !chapter5Guided && activeTab === "unified" && !!chapterTopics && chapterTopics.length > 0;
                 const active = isUnifiedChapter ? itemSlug === activeTopicSlug : !!item.active;
                 const topicSubtopics = isUnifiedChapter
                   ? (chapterTopics?.find((ct) => ct.slug === itemSlug)?.subtopics ?? [])
@@ -1720,7 +1727,7 @@ export default function AcademyLessonPageLayout({
                             } else {
                               scrollToTopicSection();
                             }
-                          } else if (active && topicSubtopics.length > 1) {
+                          } else if (!chapter5Guided && active && topicSubtopics.length > 1) {
                             e.preventDefault();
                             setSubtopicsDropdownOpen((prev) => !prev);
                           } else if (typeof window !== "undefined" && window.innerWidth < 1024) {
@@ -1840,7 +1847,9 @@ export default function AcademyLessonPageLayout({
             </header>
 
             {/* TAB: FULL GUIDE (Integrated deep intuition + textbook + examples + exercises) */}
-            {activeTab === "unified" ? (
+            {activeTab === "unified" && chapter5Guided ? (
+              <Chapter5GuidedReader topic={currentTopicSlug} markdown={markdown} chapterTopics={chapterTopics} explanationMarkdown={explanationMarkdown} subtopics={subtopics} basePath={`${baseHref}/${categorySlug}`} />
+            ) : activeTab === "unified" ? (
               <div className="space-y-10">
 
                 {/* Section 1: Full Chapter Core Theory, Examples & Exercises */}
@@ -1849,7 +1858,7 @@ export default function AcademyLessonPageLayout({
                     unifiedChapterContent
                   ) : (
                     <article className="quarto-cosmo-article w-full max-w-none break-words">
-                      <AcademyLessonMarkdownClient
+                      <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"}
                         markdown={extractExpandedGuideMarkdown(subtopicTheoryMarkdown)}
                         hideSimulations={false}
                       />
@@ -1874,7 +1883,7 @@ export default function AcademyLessonPageLayout({
                       </div>
                     </div>
                     <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
-                      <AcademyLessonMarkdownClient
+                      <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"}
                         markdown={subtopicExplanationMarkdown}
                         hideSimulations={false}
                       />
@@ -1941,7 +1950,7 @@ export default function AcademyLessonPageLayout({
                           </div>
 
                           <div className="text-slate-800 dark:text-neutral-200 leading-relaxed text-sm sm:text-base">
-                            <AcademyLessonMarkdownClient markdown={ex.statement} />
+                            <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={ex.statement} />
                           </div>
 
                           {ex.solution ? (
@@ -1958,7 +1967,7 @@ export default function AcademyLessonPageLayout({
                                 </span>
                               </summary>
                               <div className="px-4 py-3.5 sm:px-5 sm:py-4 text-[14.5px] leading-relaxed text-slate-800 dark:text-slate-200 border-t border-teal-100/80 dark:border-teal-900/30 bg-white/40 dark:bg-transparent">
-                                <AcademyLessonMarkdownClient markdown={ex.solution} />
+                                <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={ex.solution} />
                               </div>
                             </details>
                           ) : null}
@@ -1997,7 +2006,7 @@ export default function AcademyLessonPageLayout({
                       />
                     ) : exerciseMarkdown ? (
                       <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
-                        <AcademyLessonMarkdownClient markdown={exerciseMarkdown} />
+                        <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={exerciseMarkdown} />
                       </article>
                     ) : null}
                   </section>
@@ -2035,7 +2044,7 @@ export default function AcademyLessonPageLayout({
                   </div>
                 </div>
                 <article className="quarto-cosmo-article w-full max-w-none break-words">
-                  <AcademyLessonMarkdownClient
+                  <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"}
                     markdown={bookModeMarkdown}
                     hideSimulations={false}
                   />
@@ -2048,7 +2057,7 @@ export default function AcademyLessonPageLayout({
               <div className="space-y-6">
                 {subtopicExplanationMarkdown ? (
                   <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A] dark:prose-headings:text-slate-100">
-                    <AcademyLessonMarkdownClient
+                    <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"}
                       markdown={subtopicExplanationMarkdown}
                     />
                   </article>
@@ -2114,10 +2123,10 @@ export default function AcademyLessonPageLayout({
                             </span>
                           </summary>
                           <div className="px-5 py-4 text-[16px] leading-[1.8] space-y-3 text-slate-800 dark:text-slate-200">
-                            <AcademyLessonMarkdownClient markdown={ex.statement} />
+                            <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={ex.statement} />
                             {ex.solution ? (
                               <div className="pt-3 border-t border-slate-100 dark:border-neutral-800">
-                                <AcademyLessonMarkdownClient markdown={ex.solution} />
+                                <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={ex.solution} />
                               </div>
                             ) : null}
                           </div>
@@ -2149,7 +2158,7 @@ export default function AcademyLessonPageLayout({
                   />
                 ) : exerciseMarkdown ? (
                   <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
-                    <AcademyLessonMarkdownClient markdown={exerciseMarkdown} />
+                    <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={exerciseMarkdown} />
                   </article>
                 ) : !examples || examples.length === 0 ? (
                   <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3 shadow-2xs">
@@ -2184,7 +2193,7 @@ export default function AcademyLessonPageLayout({
                         </div>
 
                         <div className="text-slate-800 leading-relaxed">
-                          <AcademyLessonMarkdownClient markdown={ex.statement} />
+                          <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={ex.statement} />
                         </div>
 
                         {ex.solution ? (
@@ -2194,7 +2203,7 @@ export default function AcademyLessonPageLayout({
                               <span>Step-by-step Solution</span>
                             </div>
                             <div className="text-slate-700 leading-relaxed">
-                              <AcademyLessonMarkdownClient markdown={ex.solution} />
+                              <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={ex.solution} />
                             </div>
                           </div>
                         ) : null}
@@ -2244,7 +2253,7 @@ export default function AcademyLessonPageLayout({
               <div className="space-y-6">
                 {textbookMarkdown ? (
                   <article className="prose prose-slate lesson-article w-full max-w-none! break-words prose-headings:text-[#0F172A]">
-                    <AcademyLessonMarkdownClient markdown={textbookMarkdown} />
+                    <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={textbookMarkdown} />
                   </article>
                 ) : (
                   <ComingSoonCard
@@ -2271,7 +2280,7 @@ export default function AcademyLessonPageLayout({
             </div>
 
             {/* Rich Next / Previous Lesson Progression Cards */}
-            {footerNav ?? (
+            {!(chapter5Guided && activeTab === "unified") ? (footerNav ?? (
               <div className="mt-8 grid grid-cols-1 gap-4 pt-8 border-t border-slate-200 sm:grid-cols-2">
                 {prevNav ? (
                   <Link
@@ -2309,7 +2318,7 @@ export default function AcademyLessonPageLayout({
                   </Link>
                 ) : null}
               </div>
-            )}
+            )) : null}
           </div>
         </main>
 
@@ -2436,7 +2445,7 @@ export default function AcademyLessonPageLayout({
                 {/* Concise Board Textbook Markdown */}
                 <div className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6" style={{ fontSize: `${textbookZoom}%` }}>
                   <article className="quarto-cosmo-article w-full max-w-none break-words">
-                    <AcademyLessonMarkdownClient markdown={textbookMarkdown || bookModeMarkdown} />
+                    <AcademyLessonMarkdownClient variant={chapter5Academic ? "academic" : "classic"} markdown={textbookMarkdown || bookModeMarkdown} />
                   </article>
                 </div>
               </div>

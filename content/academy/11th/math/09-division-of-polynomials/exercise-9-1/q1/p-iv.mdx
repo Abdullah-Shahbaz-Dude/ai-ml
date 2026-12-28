@@ -1,6 +1,5 @@
 ---
-title: "Exercise 9 1 — Question 1 (iv)"
-description: "Solution for question 1 part iv."
+title: "Exercise 9.1 — Question 1 (iv)"
 ---
 
 ### (iv)
@@ -9,4 +8,16 @@ $(5x^4 - 3x^3 + 2x^2 - 1) \div (x^2 + 4)$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+For polynomials $P,D$ with $D\ne0$, division gives $P=DQ+R$ and either $R=0$ or $\deg R<\deg D$. Divide the leading terms and subtract the corresponding multiple of $D$ until that degree condition holds.
+
+Divide the leading term by the leading term of the divisor, multiply, and subtract repeatedly. The subtraction steps are:
+
+$$
+\begin{aligned}
+5 x^{4} - 3 x^{3} + 2 x^{2} - 1-(5 x^{2})(x^{2} + 4)&=- 3 x^{3} - 18 x^{2} - 1\\- 3 x^{3} - 18 x^{2} - 1-(- 3 x)(x^{2} + 4)&=- 18 x^{2} + 12 x - 1\\- 18 x^{2} + 12 x - 1-(-18)(x^{2} + 4)&=12 x + 71
+\end{aligned}
+$$
+
+$$
+\boxed{Q(x)=5 x^{2} - 3 x - 18,\quad R(x)=12 x + 71}
+$$

@@ -1,5 +1,23 @@
 ---
 title: Part (x)
+description: "Step-by-step solution."
 ---
 
-**\( \dfrac{n(n+1)^2(n+2)}{12} \)**
+### (x) $ 1^2 + (1^2+2^2) + (1^2+2^2+3^2) + \cdots $
+
+The $ r^{th} $ group is
+$$
+s_r = \sum_{k=1}^{r} k^2 = \frac{r(r+1)(2r+1)}{6}.
+$$
+
+$$
+S_n = \sum_{r=1}^{n} \frac{r(r+1)(2r+1)}{6} = \frac{1}{6}\sum (2r^3 + 3r^2 + r)
+= \frac{1}{6}\Bigl[2\left(\frac{n(n+1)}{2}\right)^2 + 3\cdot\frac{n(n+1)(2n+1)}{6} + \frac{n(n+1)}{2}\Bigr]
+= \frac{1}{6}\Bigl[\frac{n^2(n+1)^2}{2} + \frac{n(n+1)(2n+1)}{2} + \frac{n(n+1)}{2}\Bigr]
+= \frac{n(n+1)}{12}\Bigl[n(n+1) + (2n+1) + 1\Bigr]
+= \frac{n(n+1)}{12}(n^2 + n + 2n + 1 + 1)
+= \frac{n(n+1)(n^2 + 3n + 2)}{12}
+= \frac{n(n+1)^2(n+2)}{12}.
+$$
+
+**Answer:** $ \dfrac{n(n+1)^2(n+2)}{12} $

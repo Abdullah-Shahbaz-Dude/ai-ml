@@ -1,0 +1,23 @@
+---
+title: "Exercise 4.2 — Question 3 (vii)"
+description: "Step-by-step solution."
+---
+
+## (vii)
+
+$$
+\begin{vmatrix}a&b&c\\b + c&a + c&a + b\\a + b&b + c&a + c\end{vmatrix}=a^{3} - 3 a b c + b^{3} + c^{3}
+$$
+
+Write $S=a+b+c$ and replace $R_2$ by $R_2+R_1$. Every entry in row 2 is now $S$, so factor it out. Then subtract column 1 from columns 2 and 3:
+$$
+D=S\begin{vmatrix}a&b-a&c-a\\1&0&0\\a+b&c-a&c-b\end{vmatrix}.
+$$
+Expand along row 2:
+$$
+\begin{aligned}
+D&=S[(c-a)^2-(b-a)(c-b)]\\
+&=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)\\
+&=\boxed{a^3+b^3+c^3-3abc}.
+\end{aligned}
+$$

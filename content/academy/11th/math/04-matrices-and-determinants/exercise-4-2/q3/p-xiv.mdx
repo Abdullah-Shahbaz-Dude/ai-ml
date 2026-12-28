@@ -1,0 +1,22 @@
+---
+title: "Exercise 4.2 — Question 3 (xiv)"
+description: "Step-by-step determinant proof."
+---
+
+## (xiv)
+
+$$
+\begin{vmatrix}2x+3&x+2&x+a\\2x+5&x+3&x+b\\2x+7&x+4&x+c\end{vmatrix}=0,\quad 2b=a+c
+$$
+
+Let the rows be $R_1,R_2,R_3$. The given condition $2b=a+c$ means that the middle row is the average of the other two:
+
+$$
+R_1+R_3=(4x+10,2x+6,2x+a+c)=2R_2.
+$$
+
+Replace $R_2$ by $R_2-\frac12R_1-\frac12R_3$. This leaves the determinant unchanged but gives a zero row. Therefore
+
+$$
+\boxed{D=0}.
+$$

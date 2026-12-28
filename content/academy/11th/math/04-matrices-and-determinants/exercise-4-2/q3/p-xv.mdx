@@ -1,0 +1,40 @@
+---
+title: "Exercise 4.2 — Question 3 (xv)"
+description: "Step-by-step determinant proof."
+---
+
+## (xv)
+
+$$
+\begin{vmatrix}a&b&c\\c&a&b\\b&c&a\end{vmatrix}=(a+b+c)(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)
+$$
+
+For a nonreal cube root of unity, $\omega^3=1$ and $1+\omega+\omega^2=0$.
+
+First expand the determinant along row 1:
+
+$$
+\begin{aligned}
+D&=a(a^2-bc)-b(ac-b^2)+c(c^2-ab)\\
+ &=a^3+b^3+c^3-3abc.
+\end{aligned}
+$$
+
+Now multiply the two factors involving $\omega$. Using $\omega\omega^2=1$ and $\omega+\omega^2=-1$,
+
+$$
+(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)
+=a^2+b^2+c^2-ab-bc-ca.
+$$
+
+The cubic factorization identity gives
+
+$$
+(a+b+c)(a^2+b^2+c^2-ab-bc-ca)=a^3+b^3+c^3-3abc=D.
+$$
+
+Consequently,
+
+$$
+\boxed{D=(a+b+c)(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)}.
+$$

@@ -1,10 +1,54 @@
 ---
 title: "Exercise 5.1 — Question 2"
-description: "Final answer."
+description: "Worked solution."
 ---
 
-## Answer
+## Solution
+
+Exercise 5.1 Q2
+
+Resolve $\frac{a - b}{(x - a)(x - b)}, (a \ne b)$ into partial fractions.
+
+:::note
+
+Symbolic Case I identity with parameters $a \ne b$.
+
+:::
+
+Proper fraction (deg $0 < deg$ 2). Form: $\frac{A}{x - a} + \frac{B}{x - b}$.
+
+Clear denominator:
 
 $$
-\boxed{\frac{a-b}{(x-a)(x-b)}=\frac{1}{x-a}-\frac{1}{x-b}}
+a - b = A(x - b) + B(x - a)\text{.}
 $$
+
+Put $x = a$:
+
+$$
+a - b = A(a - b)
+$$
+
+$\Rightarrow A = 1. Put x = b: a - b = B(b - a)$
+
+$$
+\Rightarrow B = -1\text{.}
+$$
+
+Hence, the required result is $\frac{1}{x - a} - \frac{1}{x - b}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{x - a} - \frac{1}{x - b}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** A classic telescoping identity: $(x - b) - (x - a) = a - b$ directly in one line!
+
+:::

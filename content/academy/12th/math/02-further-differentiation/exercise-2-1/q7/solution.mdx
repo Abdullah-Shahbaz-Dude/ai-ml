@@ -1,8 +1,25 @@
 ---
-title: "Exercise 2 1 — Question 7 (Solution)"
-description: "Worked solution for question 7."
+title: "Exercise 2.1 — Question 7 (Solution)"
+description: "Original, step-by-step worked solution."
+reference: "Class 12 Mathematics, Unit 2, printed page 41"
 ---
 
-## Solution
+## Substitute the inner fraction
 
-### Question\n\nIn 7 - 9, find $\dfrac{dy}{dx}$ by making suitable substitutions and applying the Chain Rule.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Set $u=(1+x)/(1-x)$ and $y=u^{1/2}$.
+
+$$
+\frac{du}{dx}=\frac{1-x+(1+x)}{(1-x)^2}=\frac2{(1-x)^2}.
+$$
+
+Multiply the outer derivative by the inner derivative.
+
+$$
+\begin{aligned}
+\frac{dy}{dx}
+&=\frac{1}{2\sqrt u}\frac2{(1-x)^2}\\
+&=\boxed{\frac1{(1-x)\sqrt{1-x^2}}}.
+\end{aligned}
+$$
+
+The real-valued differentiable domain used here is $-1<x<1$.

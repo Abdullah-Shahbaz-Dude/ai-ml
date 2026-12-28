@@ -1,10 +1,96 @@
 ---
 title: "Exercise 5.1 — Question 8"
-description: "Final answer."
+description: "Worked solution."
 ---
 
-## Answer
+## Solution
+
+Exercise 5.1 Q8
+
+Resolve $\frac{(x - 1)(x - 2)(x - 3)}{(x - 4)(x - 5)(x - 6)}$ into partial fractions.
+
+:::note
+
+Monic improper cubic solved directly by cover-up without expanding.
+
+:::
+
+:::note
+
+Supporting Visual · Leading terms $1 \cdot x^{3}$ ÷ $1 \cdot x^{3}$ immediately give $q = 1$, letting you apply cover-up straight on the factored form.
+
+:::
+
+Both numerator and denominator are monic cubics
+
+⇒   Improper with quotient $q = 1$.
 
 $$
-\boxed{\frac{(x-1)(x-2)(x-3)}{(x-4)(x-5)(x-6)}=1+\frac{3}{x-4}-\frac{24}{x-5}+\frac{30}{x-6}}
+Write 1 + \frac{A}{x - 4} + \frac{B}{x - 5} + \frac{C}{x - 6}\text{.}
 $$
+
+Multiply by Q(x):
+
+$$
+P(x) = Q(x) + A(x - 5)(x - 6) + B(x - 4)(x - 6) + C(x - 4)(x - 5)\text{.}
+$$
+
+Put $x = 4$:
+
+$$
+(3)(2)(1) = A(-1)(-2)
+$$
+
+$$
+\Rightarrow 6 = 2A
+$$
+
+$$
+\Rightarrow A = 3\text{.}
+$$
+
+Put $x = 5$:
+
+$$
+(4)(3)(2) = B(1)(-1)
+$$
+
+$$
+\Rightarrow 24 = -B
+$$
+
+$$
+\Rightarrow B = -24\text{.}
+$$
+
+Put $x = 6$:
+
+$$
+(5)(4)(3) = C(2)(1)
+$$
+
+$$
+\Rightarrow 60 = 2C
+$$
+
+$$
+\Rightarrow C = 30\text{.}
+$$
+
+Hence, the required result is $1 + \frac{3}{x - 4} - \frac{24}{x - 5} + \frac{30}{x - 6}$.
+
+:::important
+
+**Official answer**
+
+$$
+1 + \frac{3}{x - 4} - \frac{24}{x - 5} + \frac{30}{x - 6}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** You never even need to expand the cubics — cover-up works straight on the original factored form after pulling out quotient 1!
+
+:::

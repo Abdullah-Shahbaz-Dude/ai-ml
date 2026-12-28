@@ -1,6 +1,5 @@
 ---
-title: "Exercise 9 1 — Question 1 (i)"
-description: "Solution for question 1 part i."
+title: "Exercise 9.1 — Question 1 (i)"
 ---
 
 ### (i)
@@ -9,4 +8,16 @@ $(3x^2 - x + 2) \div (x-1)$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+For polynomials $P,D$ with $D\ne0$, division gives $P=DQ+R$ and either $R=0$ or $\deg R<\deg D$. Divide the leading terms and subtract the corresponding multiple of $D$ until that degree condition holds.
+
+Divide the leading term by the leading term of the divisor, multiply, and subtract repeatedly. The subtraction steps are:
+
+$$
+\begin{aligned}
+3 x^{2} - x + 2-(3 x)(x - 1)&=2 x + 2\\2 x + 2-(2)(x - 1)&=4
+\end{aligned}
+$$
+
+$$
+\boxed{Q(x)=3 x + 2,\quad R(x)=4}
+$$

@@ -5,44 +5,62 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Let $t=x^2$. Then:
+Exercise 5.1 Q9
+
+Resolve $\frac{x^{2}}{(x^{2} + a)(x^{2} + b)(x^{2} + c)}$ into partial fractions.
+
+:::note
+
+$u = x^{2}$ substitution reduces degree-6 fraction to Case I.
+
+:::
+
+:::note
+
+Supporting Visual · Because only even powers appear, $u = x^{2}$ bridges the degree-6 fraction directly into 3-line Case I.
+
+:::
+
+Because only even powers $x^{2}$ appear, substitute $u = x^{2}$ to get proper Case I fraction u / \[(u + a)(u + b)(u + c)\].
 
 $$
-\frac{x^2}{(x^2+a)(x^2+b)(x^2+c)}=\frac{t}{(t+a)(t+b)(t+c)}
+Write \frac{A}{u + a} + \frac{B}{u + b} + \frac{C}{u + c}\text{.}
 $$
 
-Assume:
+Put $u = -a$:
 
 $$
-\frac{t}{(t+a)(t+b)(t+c)}=\frac{A}{t+a}+\frac{B}{t+b}+\frac{C}{t+c}
+A = -\frac{a}{(b - a)(c - a)} = \frac{a}{(a - b)(c - a)}\text{.}
 $$
 
-So:
+Put $u = -b$:
 
 $$
-t=A(t+b)(t+c)+B(t+a)(t+c)+C(t+a)(t+b)
+B = -\frac{b}{(a - b)(c - b)} = \frac{b}{(a - b)(b - c)}\text{.}
 $$
 
-Put $t=-a$:
+Put $u = -c$:
 
 $$
--a=A(b-a)(c-a)\Rightarrow A=\frac{a}{(a-b)(a-c)}
+C = -\frac{c}{(a - c)(b - c)} = \frac{c}{(c - a)(b - c)}\text{.}
 $$
 
-Put $t=-b$:
+Substitute back $u = x^{2}$ to obtain the cyclic symmetric decomposition.
+
+Hence, the required result is a/\[(a−b)(c−a)($x^{2}+a$)\] + b/\[(a−b)(b−c)($x^{2}+b$)\] + c/\[(c−a)(b−c)($x^{2}+c$)\].
+
+:::important
+
+**Official answer**
 
 $$
--b=B(a-b)(c-b)\Rightarrow B=\frac{b}{(b-a)(b-c)}
+\frac{a}{(a-b)(c-a)(x^{2}+a)} + \frac{b}{(a-b)(b-c)(x^{2}+b)} + \frac{c}{(c-a)(b-c)(x^{2}+c)}
 $$
 
-Put $t=-c$:
+:::
 
-$$
--c=C(a-c)(b-c)\Rightarrow C=\frac{c}{(c-a)(c-b)}
-$$
+:::tip
 
-Now replace $t=x^2$:
+**Easy tip:** Substituting $u = x^{2}$ turns a degree-6 Case III problem into a 3-line Case I cover-up!
 
-$$
-\boxed{\frac{x^2}{(x^2+a)(x^2+b)(x^2+c)}=\frac{\dfrac{a}{(a-b)(a-c)}}{x^2+a}+\frac{\dfrac{b}{(b-a)(b-c)}}{x^2+b}+\frac{\dfrac{c}{(c-a)(c-b)}}{x^2+c}}
-$$
+:::

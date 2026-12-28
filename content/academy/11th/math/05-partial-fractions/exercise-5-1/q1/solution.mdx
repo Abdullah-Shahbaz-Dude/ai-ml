@@ -5,36 +5,58 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-$$
-\frac{2}{x^2-1}=\frac{2}{(x-1)(x+1)}
-$$
+Exercise 5.1 Q1
 
-Let:
+Resolve $\frac{2}{x^{2} - 1}$ into partial fractions.
 
-$$
-\frac{2}{(x-1)(x+1)}=\frac{A}{x-1}+\frac{B}{x+1}
-$$
+:::note
 
-Multiply by $(x-1)(x+1)$:
+Case I resolution of $\frac{2}{x^{2} - 1}$.
 
-$$
-2=A(x+1)+B(x-1)
-$$
+:::
 
-Put $x=1$:
+Proper fraction (deg $0 < deg$ 2). Factor:
 
 $$
-2=2A\Rightarrow A=1
+x^{2} - 1 = (x - 1)(x + 1)\text{.}
 $$
 
-Put $x=-1$:
+Form:
 
 $$
-2=-2B\Rightarrow B=-1
+\frac{2}{(x - 1)(x + 1)} = \frac{A}{x - 1} + \frac{B}{x + 1}
 $$
 
-Hence:
+$$
+\Rightarrow 2 = A(x + 1) + B(x - 1)\text{.}
+$$
+
+Put $x = 1$:
 
 $$
-\boxed{\frac{2}{x^2-1}=\frac{1}{x-1}-\frac{1}{x+1}}
+2 = 2A
 $$
+
+$\Rightarrow A = 1. Put x = -1: 2 = -2B$
+
+$$
+\Rightarrow B = -1\text{.}
+$$
+
+Hence, the required result is $\frac{1}{x - 1} - \frac{1}{x + 1}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{x - 1} - \frac{1}{x + 1}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = -2$; $RHS = -1 - 1 = -2$ ✓.
+
+:::

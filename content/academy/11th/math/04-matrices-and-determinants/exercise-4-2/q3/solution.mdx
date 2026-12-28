@@ -1,0 +1,278 @@
+---
+title: "Exercise 4.2 — Question 3 (Solution)"
+description: "Step-by-step solution."
+---
+
+## Solution
+
+### (i)
+
+$$
+\begin{vmatrix}3&5&0\\5&25&10\\7&25&1\end{vmatrix}=25\begin{vmatrix}3&1&0\\1&1&2\\7&5&1\end{vmatrix}
+$$
+
+First take 5 from row 2, then take another 5 from column 2:
+$$
+\begin{vmatrix}3&5&0\\5&25&10\\7&25&1\end{vmatrix}
+=5\begin{vmatrix}3&5&0\\1&5&2\\7&25&1\end{vmatrix}
+=25\begin{vmatrix}3&1&0\\1&1&2\\7&5&1\end{vmatrix}.
+$$
+This is exactly the required identity.
+
+---
+
+### (ii)
+
+$$
+\begin{vmatrix}a + x&a&a\\a&a + x&a\\a&a&a + x\end{vmatrix}=x^{2} \left(3 a + x\right)
+$$
+
+Replace $C_2$ by $C_2-C_1$ and $C_3$ by $C_3-C_1$. Factor $x$ from each changed column:
+$$
+D=x^2\begin{vmatrix}a+x&-1&-1\\a&1&0\\a&0&1\end{vmatrix}.
+$$
+Now add rows 2 and 3 to row 1. It becomes $(3a+x,0,0)$. Expansion along row 1 yields
+$$
+\boxed{D=x^2(3a+x)}.
+$$
+
+---
+
+### (iii)
+
+$$
+\begin{vmatrix}1&x&y z\\1&y&x z\\1&z&x y\end{vmatrix}=\begin{vmatrix}1&x&x^{2}\\1&y&y^{2}\\1&z&z^{2}\end{vmatrix}
+$$
+
+Let $P=x+y+z$ and $Q=xy+yz+zx$. The relations $yz=x^2-Px+Q$, $zx=y^2-Py+Q$, and $xy=z^2-Pz+Q$ hold by expansion.
+
+Thus apply $C_3\to C_3+PC_2-QC_1$. The new column 3 contains $x^2,y^2,z^2$. Such column additions preserve the determinant, proving the identity.
+
+---
+
+### (iv)
+
+$$
+\begin{vmatrix}1&x&x^{2}\\1&y&y^{2}\\1&z&z^{2}\end{vmatrix}=\left(- x + z\right) \left(x - y\right) \left(y - z\right)
+$$
+
+Subtract row 1 from rows 2 and 3. Factor $y-x$ and $z-x$ from those rows:
+$$
+D=(y-x)(z-x)\begin{vmatrix}1&x&x^2\\0&1&y+x\\0&1&z+x\end{vmatrix}.
+$$
+Expansion down column 1 yields $(y-x)(z-x)(z-y)$. Reversing two differences keeps the sign, so
+$$
+\boxed{D=(x-y)(y-z)(z-x)}.
+$$
+
+---
+
+### (v)
+
+$$
+\begin{vmatrix}1&1&1\\a + 1&b + 1&c + 1\\\left(a + 1\right)^{2}&\left(b + 1\right)^{2}&\left(c + 1\right)^{2}\end{vmatrix}=\left(- a + c\right) \left(a - b\right) \left(b - c\right)
+$$
+
+Replace $R_2$ by $R_2-R_1$. Then replace $R_3$ by $R_3-2R_2-R_1$, using the updated $R_2$:
+$$
+D=\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}.
+$$
+This is the transpose of the Vandermonde determinant in part (iv). Transposition leaves the determinant unchanged, so $D=\boxed{(a-b)(b-c)(c-a)}$.
+
+---
+
+### (vi)
+
+$$
+\begin{vmatrix}a^{2} + b^{2}&c^{2}&c^{2}\\a^{2}&b^{2} + c^{2}&a^{2}\\b^{2}&b^{2}&a^{2} + c^{2}\end{vmatrix}=4 a^{2} b^{2} c^{2}
+$$
+
+Set $A=a^2$, $B=b^2$, $C=c^2$. Apply $C_3\to C_3-C_2$:
+$$
+D=\begin{vmatrix}A+B&C&0\\A&B+C&A-B-C\\B&B&A+C-B\end{vmatrix}.
+$$
+Expand along column 3:
+$$
+\begin{aligned}
+D&=(A+C-B)[(A+B)(B+C)-AC]\\
+&\quad-(A-B-C)[(A+B)B-BC]\\
+&=4ABC.
+\end{aligned}
+$$
+Substitute the definitions to obtain $\boxed{D=4a^2b^2c^2}$.
+
+---
+
+### (vii)
+
+$$
+\begin{vmatrix}a&b&c\\b + c&a + c&a + b\\a + b&b + c&a + c\end{vmatrix}=a^{3} - 3 a b c + b^{3} + c^{3}
+$$
+
+Write $S=a+b+c$ and replace $R_2$ by $R_2+R_1$. Every entry in row 2 is now $S$, so factor it out. Then subtract column 1 from columns 2 and 3:
+$$
+D=S\begin{vmatrix}a&b-a&c-a\\1&0&0\\a+b&c-a&c-b\end{vmatrix}.
+$$
+Expand along row 2:
+$$
+\begin{aligned}
+D&=S[(c-a)^2-(b-a)(c-b)]\\
+&=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)\\
+&=\boxed{a^3+b^3+c^3-3abc}.
+\end{aligned}
+$$
+
+---
+
+### (viii)
+
+$$
+\begin{vmatrix}a + t&a&a\\b&b + t&b\\c&c&c + t\end{vmatrix}=t^{2} \left(a + b + c + t\right)
+$$
+
+Subtract column 1 from columns 2 and 3 and extract $t$ from each:
+$$
+D=t^2\begin{vmatrix}a+t&-1&-1\\b&1&0\\c&0&1\end{vmatrix}.
+$$
+Add rows 2 and 3 to row 1. The first row becomes $(a+b+c+t,0,0)$. Expansion gives $\boxed{D=t^2(a+b+c+t)}$.
+
+---
+
+### (ix)
+
+$$
+\begin{vmatrix}a - b - c&2 a&2 a\\2 b&- a + b - c&2 b\\2 c&2 c&- a - b + c\end{vmatrix}=\left(a + b + c\right)^{3}
+$$
+
+Let $S=a+b+c$. The diagonal entries can be written $2a-S$, $2b-S$, $2c-S$. Subtract column 1 from columns 2 and 3, then factor $S$ from each changed column:
+$$
+D=S^2\begin{vmatrix}2a-S&1&1\\2b&-1&0\\2c&0&-1\end{vmatrix}.
+$$
+Adding rows 2 and 3 to row 1 produces $(S,0,0)$. Expansion gives
+$$
+D=S^2\cdot S\cdot(-1)(-1)=\boxed{(a+b+c)^3}.
+$$
+
+---
+
+### (x)
+
+$$
+\begin{vmatrix}y + z&x + z&x + y\\x&y&z\\x^{2}&y^{2}&z^{2}\end{vmatrix}=\left(- x + z\right) \left(x - y\right) \left(y - z\right) \left(x + y + z\right)
+$$
+
+Add row 2 to row 1. Its entries become $S=x+y+z$. Extract the common factor:
+$$
+D=S\begin{vmatrix}1&1&1\\x&y&z\\x^2&y^2&z^2\end{vmatrix}.
+$$
+The remaining determinant is the transpose of the one in part (iv), so
+$$
+\boxed{D=(x+y+z)(x-y)(y-z)(z-x)}.
+$$
+
+---
+
+### (xi)
+
+$$
+\begin{vmatrix}1&1&1\\a^{2} + 1&b^{2} + 1&c^{2} + 1\\a^{3} + a&b^{3} + b&c^{3} + c\end{vmatrix}=\left(- a + c\right) \left(a - b\right) \left(b - c\right) \left(a b + a c + b c - 1\right)
+$$
+
+Put $S=a+b+c$, $P=ab+bc+ca$, $Q=abc$. Each of $u=a,b,c$ satisfies $u^3=Su^2-Pu+Q$ by expanding $(u-a)(u-b)(u-c)=0$.
+
+Replace $R_2$ by $R_2-R_1$ to obtain entries $a^2,b^2,c^2$. Now replace $R_3$ by $R_3-SR_2-QR_1$. Its entries become $(1-P)a,(1-P)b,(1-P)c$. Therefore
+$$
+D=(1-P)\begin{vmatrix}1&1&1\\a^2&b^2&c^2\\a&b&c\end{vmatrix}
+=(P-1)\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}.
+$$
+The Vandermonde identity gives
+$$
+\boxed{D=(a-b)(b-c)(c-a)(ab+bc+ca-1)}.
+$$
+
+---
+
+### (xii)
+
+$$
+\begin{vmatrix}a + 1&1&1\\1&b + 1&1\\1&1&c + 1\end{vmatrix}=a b c + a b + a c + b c
+$$
+
+Let $u=(1,1,1)^T$ and $e_1,e_2,e_3$ be the standard basis columns. The matrix has columns $u+ae_1$, $u+be_2$, $u+ce_3$.
+
+By multilinearity of the determinant, expand these three column sums. Every term with two or more identical columns $u$ equals zero. The terms with exactly one $u$ are $ab$, $bc$, $ca$, while the term with no $u$ is $abc$. Hence
+$$
+\boxed{D=abc+ab+bc+ca}.
+$$
+
+---
+
+### (xiii)
+
+$$
+\begin{vmatrix}1&a&a^{2} - b c\\1&b&- a c + b^{2}\\1&c&- a b + c^{2}\end{vmatrix}=0
+$$
+
+Set $S=a+b+c$ and $P=ab+bc+ca$. The identity
+$$
+a^2-bc=Sa-P
+$$
+holds by expanding the right side. Likewise $b^2-ca=Sb-P$ and $c^2-ab=Sc-P$. Thus $C_3=SC_2-PC_1$. The columns are linearly dependent, proving $\boxed{D=0}$.
+
+---
+
+### (xiv)
+
+$$
+\begin{vmatrix}2x+3&x+2&x+a\\2x+5&x+3&x+b\\2x+7&x+4&x+c\end{vmatrix}=0,\quad 2b=a+c
+$$
+
+Let the rows be $R_1,R_2,R_3$. The given condition $2b=a+c$ means that the middle row is the average of the other two:
+
+$$
+R_1+R_3=(4x+10,2x+6,2x+a+c)=2R_2.
+$$
+
+Replace $R_2$ by $R_2-\frac12R_1-\frac12R_3$. This leaves the determinant unchanged but gives a zero row. Therefore
+
+$$
+\boxed{D=0}.
+$$
+
+---
+
+### (xv)
+
+$$
+\begin{vmatrix}a&b&c\\c&a&b\\b&c&a\end{vmatrix}=(a+b+c)(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)
+$$
+
+For a nonreal cube root of unity, $\omega^3=1$ and $1+\omega+\omega^2=0$.
+
+First expand the determinant along row 1:
+
+$$
+\begin{aligned}
+D&=a(a^2-bc)-b(ac-b^2)+c(c^2-ab)\\
+ &=a^3+b^3+c^3-3abc.
+\end{aligned}
+$$
+
+Now multiply the two factors involving $\omega$. Using $\omega\omega^2=1$ and $\omega+\omega^2=-1$,
+
+$$
+(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)
+=a^2+b^2+c^2-ab-bc-ca.
+$$
+
+The cubic factorization identity gives
+
+$$
+(a+b+c)(a^2+b^2+c^2-ab-bc-ca)=a^3+b^3+c^3-3abc=D.
+$$
+
+Consequently,
+
+$$
+\boxed{D=(a+b+c)(a+b\omega+c\omega^2)(a+b\omega^2+c\omega)}.
+$$

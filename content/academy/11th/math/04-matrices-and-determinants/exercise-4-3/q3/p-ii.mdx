@@ -1,10 +1,32 @@
 ---
 title: "Exercise 4.3 — Question 3 (ii)"
-description: "Final answer."
+description: "Step-by-step solution."
 ---
 
 ## (ii)
 
+The matrix form is $AX=B$, where
 $$
-\boxed{x_1=\frac{68}{55},\; x_2=\frac{59}{55},\; x_3=\frac{62}{55}}
+A=\begin{bmatrix}1&2&-3\\4&-1&1\\-2&3&2\end{bmatrix},\quad X=\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix},\quad B=\begin{bmatrix}0\\5\\3\end{bmatrix}
+$$
+
+$$
+D=\det A=-55
+$$
+Replace one column of $A$ at a time with $B$:
+
+$$
+D_{x_1}=\begin{vmatrix}0&2&-3\\5&-1&1\\3&3&2\end{vmatrix}=-68
+$$
+
+$$
+D_{x_2}=\begin{vmatrix}1&0&-3\\4&5&1\\-2&3&2\end{vmatrix}=-59
+$$
+
+$$
+D_{x_3}=\begin{vmatrix}1&2&0\\4&-1&5\\-2&3&3\end{vmatrix}=-62
+$$
+Cramer’s rule gives the unknowns by dividing each new determinant by $D$:
+$$
+\boxed{x_1=\frac{D_{x_1}}D=\frac{68}{55},\quad x_2=\frac{D_{x_2}}D=\frac{59}{55},\quad x_3=\frac{D_{x_3}}D=\frac{62}{55}}
 $$

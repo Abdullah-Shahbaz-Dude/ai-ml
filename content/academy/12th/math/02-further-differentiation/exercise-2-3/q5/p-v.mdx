@@ -1,12 +1,37 @@
 ---
-title: "Exercise 2 3 — Question 5 (v)"
-description: "Solution for question 5 part v."
+title: "Exercise 2.3 — Question 5 (v)"
+description: "Worked solution for part v."
+reference: "Class 12 Mathematics, Unit 2, printed page 48"
 ---
 
-### (v)
+## Differentiate the ellipse implicitly
 
-$x^2 - xy + y^2 = 7$
+The first derivative of $x^2-xy+y^2=7$ gives
 
-## Solution
+$$
+(2y-x)y'=y-2x.
+$$
 
-Content coming soon. Replace this with the worked solution for this part.
+Differentiate this equation once more:
+
+$$
+(2y'-1)y'+(2y-x)y''=y'-2.
+$$
+
+Therefore,
+
+$$
+y''=\frac{-2+2y'-2(y')^2}{2y-x}.
+$$
+
+Substitute $y'=(y-2x)/(2y-x)$, then combine terms. The numerator simplifies using $x^2-xy+y^2=7$:
+
+$$
+\begin{aligned}
+y''&=-\frac{2[(2y-x)^2-(y-2x)(2y-x)+(y-2x)^2]}{(2y-x)^3}\\
+&=-\frac{6(x^2-xy+y^2)}{(2y-x)^3}
+=\boxed{-\frac{42}{(2y-x)^3}}.
+\end{aligned}
+$$
+
+This formula is valid wherever $2y-x\ne0$.

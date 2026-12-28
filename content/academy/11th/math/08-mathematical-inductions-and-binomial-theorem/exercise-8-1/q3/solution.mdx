@@ -1,0 +1,7 @@
+---
+title: "Exercise 8.1 — Question 3 (Solution)"
+---
+
+## Solution
+
+The printed equality does not hold for $n=1$: the left is $r$, but the right is $r+1$ for $r\ne1$. The correct identity for lower index 1 is $\sum_{j=1}^n r^j=(r^{n+1}-r)/(r-1)$, $r\ne1$. For $n=1$ this gives $r$. Assume it holds at $k$; adding $r^{k+1}$ gives $\frac{r^{k+1}-r+r^{k+1}(r-1)}{r-1}=\frac{r^{k+2}-r}{r-1}$. Induction proves the corrected formula. The original numerator is correct if the summation starts at $j=0$. For $r=1$, the sum from 1 to $n$ is $n$.

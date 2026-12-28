@@ -1,0 +1,17 @@
+---
+title: "Exercise 4.2 — Question 2 (vi)"
+description: "Step-by-step solution."
+---
+
+## (vi)
+
+$$
+\begin{vmatrix}b c&a&a^{2}\\a c&b&b^{2}\\a b&c&c^{2}\end{vmatrix}=\begin{vmatrix}1&a^{2}&a^{3}\\1&b^{2}&b^{3}\\1&c^{2}&c^{3}\end{vmatrix}
+$$
+
+Let $D$ be the determinant on the left. Multiply rows 1, 2 and 3 by $a,b,c$, respectively. The resulting determinant is $abcD$:
+$$
+abcD=\begin{vmatrix}abc&a^2&a^3\\abc&b^2&b^3\\abc&c^2&c^3\end{vmatrix}
+=abc\begin{vmatrix}1&a^2&a^3\\1&b^2&b^3\\1&c^2&c^3\end{vmatrix}.
+$$
+When $abc\ne0$, divide by $abc$. The identity extends to $abc=0$ as both determinants are polynomials in $a,b,c$ (or by direct substitution).

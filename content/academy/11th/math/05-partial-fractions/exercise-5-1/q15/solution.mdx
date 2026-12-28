@@ -5,20 +5,66 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Let:
+Exercise 5.1 Q15
+
+Resolve $\frac{12x^{2} - 48}{(x - 2)^{2}(x + 2)^{2}}$ into partial fractions.
+
+:::note
+
+Common factor cancellation reduces Case II to Case I.
+
+:::
+
+:::note
+
+Supporting Visual · Canceling ($x^{2} - 4$) collapses a 4-unknown Case II problem into a 2-unknown Case I mental split.
+
+:::
+
+Factor numerator:
 
 $$
-\frac{12x^2-48}{(x-2)^2(x+2)^2}=\frac{A}{x-2}+\frac{B}{(x-2)^2}+\frac{C}{x+2}+\frac{D}{(x+2)^2}
+12(x^{2} - 4) = 12(x - 2)(x + 2)\text{.}
 $$
 
-Solving gives:
+Cancel common factor (x − 2)(x + 2)
 
 $$
-A=3,\quad B=0,\quad C=-3,\quad D=0
+\Rightarrow \frac{12}{(x - 2)(x + 2)} (simple Case I!)\text{.}
 $$
 
-Hence:
+Set up $\frac{A}{x - 2} + \frac{B}{x + 2}$
 
 $$
-\boxed{\frac{12x^2-48}{(x-2)^2(x+2)^2}=\frac{3}{x-2}-\frac{3}{x+2}}
+\Rightarrow 12 = A(x + 2) + B(x - 2)\text{.}
 $$
+
+Put $x = 2$:
+
+$$
+12 = 4A
+$$
+
+$\Rightarrow A = 3. Put x = -2: 12 = -4B$
+
+$$
+\Rightarrow B = -3\text{.}
+$$
+
+Hence, the required result is $\frac{3}{x - 2} - \frac{3}{x + 2}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{3}{x - 2} - \frac{3}{x + 2}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Always factor the numerator too! Canceling ($x^{2} - 4$) turns a 4-unknown problem into a 10-second mental solution.
+
+:::

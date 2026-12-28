@@ -1,0 +1,46 @@
+---
+title: "Exercise 13.1 — Question 4 (Solution)"
+---
+
+## Solution
+
+### (i)
+
+$(3x - 2)^{-2}$
+
+Write $u=3x-2$. The increment in $u$ is $3h$.
+
+$$
+\frac{(u+3h)^{-2}-u^{-2}}h
+=\frac{u^2-(u+3h)^2}{hu^2(u+3h)^2}
+=\frac{-6u-9h}{u^2(u+3h)^2}.
+$$
+
+Let $h\to0$, with $u\ne0$: $\boxed{-6/(3x-2)^3}$.
+
+
+### (ii)
+
+$(2t + 3)^5$
+
+Set $u=2t+3$. By the binomial theorem,
+
+$$
+\frac{(u+2h)^5-u^5}{h}
+=10u^4+40u^3h+80u^2h^2+80uh^3+32h^4.
+$$
+
+Take $h\to0$: $\boxed{\frac{d}{dt}(2t+3)^5=10(2t+3)^4}$.
+
+
+### (iii)
+
+$(aw + b)^7$
+
+Set $u=aw+b$. Expanding the increment by the binomial theorem,
+
+$$
+\frac{(u+ah)^7-u^7}h=7au^6+21a^2u^5h+\cdots+a^7h^6.
+$$
+
+All terms involving positive powers of $h$ vanish in the limit. Therefore $\boxed{\frac{d}{dw}(aw+b)^7=7a(aw+b)^6}$.

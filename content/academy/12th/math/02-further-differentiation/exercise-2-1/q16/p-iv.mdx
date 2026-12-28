@@ -1,12 +1,24 @@
 ---
-title: "Exercise 2 1 — Question 16 (iv)"
-description: "Solution for question 16 part iv."
+title: "Exercise 2.1 — Question 16 (iv)"
+description: "Worked solution for part iv."
+reference: "Class 12 Mathematics, Unit 2, printed page 41"
 ---
 
-### (iv)
+## Distinguish reciprocal notation from an inverse function
 
-$(\tan t)^{-1} + \dfrac{1}{\tan^{-1} t}$
+The first expression is $(\tan t)^{-1}=1/\tan t=\cot t$. The second is the reciprocal of the inverse tangent $\tan^{-1}t$.
 
-## Solution
+$$
+\begin{aligned}
+\frac{d}{dt}(\tan t)^{-1}&=-\csc^2t,\\
+\frac{d}{dt}\left(\frac1{\tan^{-1}t}\right)&=-\frac{1}{(1+t^2)(\tan^{-1}t)^2}.
+\end{aligned}
+$$
 
-Content coming soon. Replace this with the worked solution for this part.
+Thus,
+
+$$
+\boxed{\frac{dy}{dt}=-\csc^2t-\frac1{(1+t^2)(\tan^{-1}t)^2}}.
+$$
+
+All original denominators and functions must be defined.

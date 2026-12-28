@@ -1,12 +1,18 @@
 ---
-title: "Exercise 12 1 — Question 5 (viii)"
-description: "Solution for question 5 part viii."
+title: "Exercise 12.1 — Question 5 (viii)"
+description: "Worked mathematics explanation."
 ---
+
+## Method
+
+Use $\lim_{u\to0}(1+u)^{1/u}=e$, and $\lim_{u\to0}(e^u-1)/u=1$. For positive bases, fixed real powers preserve the limit.
 
 ### (viii)
 
 $\lim_{x \to 0}\dfrac{e^{ax} - e^{bx}}{abx}$
 
-## Solution
+For nonzero $a,b$,
 
-Content coming soon. Replace this with the worked solution for this part.
+$$
+\frac{e^{ax}-e^{bx}}{abx}=\frac1b\frac{e^{ax}-1}{ax}-\frac1a\frac{e^{bx}-1}{bx}\to\boxed{\frac{a-b}{ab}}.
+$$

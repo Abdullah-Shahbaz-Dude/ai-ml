@@ -32,8 +32,9 @@ function cleanInlineLabel(raw: string): string {
 }
 
 const ExerciseQuestionList = memo(function ExerciseQuestionList({
-  questions,
+  questions, grade, subject, module,
 }: Props) {
+  const academic = grade === "11th" && subject === "math" && module === "partial-fractions";
   // Sync with window.location.hash on mount or hash change to scroll to target
   useEffect(() => {
     const handleHash = () => {
@@ -71,7 +72,7 @@ const ExerciseQuestionList = memo(function ExerciseQuestionList({
 
               {hasRealTheory && q.theoryMarkdown ? (
                 <div className="rounded-[0.375rem] border border-[#e1e1e2] border-l-[5px] border-l-[#2780e3] bg-[#e9f2fc]/40 dark:bg-sky-950/20 px-3.5 py-2 text-[0.9rem] text-[#373a3c] dark:text-neutral-200">
-                  <AcademyLessonMarkdownClient markdown={q.theoryMarkdown} />
+                  <AcademyLessonMarkdownClient variant={academic ? "academic" : "classic"} markdown={q.theoryMarkdown} />
                 </div>
               ) : null}
 
@@ -99,7 +100,7 @@ const ExerciseQuestionList = memo(function ExerciseQuestionList({
                     </summary>
                     <div className="px-3.5 py-2.5 text-[0.9rem] leading-[1.55] text-[#373a3c] dark:text-slate-200 [&>:first-child]:mt-0 [&>:last-child]:mb-0 bg-white dark:bg-transparent">
                       {part.solutionMarkdown ? (
-                        <AcademyLessonMarkdownClient markdown={part.solutionMarkdown} />
+                        <AcademyLessonMarkdownClient variant={academic ? "academic" : "classic"} markdown={part.solutionMarkdown} />
                       ) : (
                         <div className="text-slate-500 dark:text-neutral-400 italic text-sm">
                           Detailed working steps are available in the solution reference.
@@ -136,7 +137,7 @@ const ExerciseQuestionList = memo(function ExerciseQuestionList({
             </summary>
             <div className="px-3.5 py-2.5 text-[0.9rem] leading-[1.55] text-[#373a3c] dark:text-slate-200 [&>:first-child]:mt-0 [&>:last-child]:mb-0 bg-white dark:bg-transparent">
               {q.solutionMarkdown ? (
-                <AcademyLessonMarkdownClient markdown={q.solutionMarkdown} />
+                <AcademyLessonMarkdownClient variant={academic ? "academic" : "classic"} markdown={q.solutionMarkdown} />
               ) : (
                 <div className="text-slate-500 dark:text-neutral-400 italic text-sm">
                   Detailed working steps are available in the solution reference.

@@ -1,0 +1,112 @@
+---
+title: "Exercise 12.1 — Question 4 Solution"
+description: "Worked mathematics explanation."
+---
+
+## Method
+
+Angles are in radians. Apply $\lim_{u\to0}\sin u/u=1$, $1-\cos u=2\sin^2(u/2)$, and standard algebraic or exponential limits.
+
+## Solution
+
+### (i)
+
+$\lim_{x \to 0}\dfrac{\sin 5x}{x}$
+
+$$
+\frac{\sin5x}{x}=5\frac{\sin5x}{5x}\to\boxed5.
+$$
+
+### (ii)
+
+$\lim_{x \to 0}\dfrac{\sin x^2}{x}$
+
+$$
+\frac{\sin x^2}{x}=x\frac{\sin(x^2)}{x^2}\to\boxed0.
+$$
+
+### (iii)
+
+$\lim_{\theta \to 0}\dfrac{1 - \cos\theta}{\sin\theta}$
+
+$$
+\frac{1-\cos\theta}{\sin\theta}=\frac{\sin\theta}{1+\cos\theta}\to\boxed0.
+$$
+
+### (iv)
+
+$\lim_{x \to \frac{\pi}{4}}\dfrac{\sin x - \cos x}{x - \frac{\pi}{4}}$
+
+Set $h=x-\pi/4$. Then $\sin x-\cos x=\sqrt2\sin h$, so
+
+$$
+\frac{\sqrt2\sin h}{h}\to\boxed{\sqrt2}.
+$$
+
+### (v)
+
+$\lim_{x \to 0}\dfrac{\cos ax - \cos bx}{x^2}$
+
+Write the numerator as $(1-\cos bx)-(1-\cos ax)$. Since $(1-\cos kx)/x^2\to k^2/2$, the result is
+
+$$
+\boxed{\frac{b^2-a^2}{2}}.
+$$
+
+### (vi)
+
+$\lim_{x \to \frac{\pi}{4}}\dfrac{\tan x - 1}{x - \frac{\pi}{4}}$
+
+Set $h=x-\pi/4$. Using $\tan x-1=(\sin x-\cos x)/\cos x$,
+
+$$
+\frac{\tan x-1}{h}=\frac{\sqrt2}{\cos x}\frac{\sin h}{h}\to\boxed2.
+$$
+
+### (vii)
+
+$\lim_{x \to 0}\dfrac{1 - \cos 2x}{x^2}$
+
+$$
+\frac{1-\cos2x}{x^2}=2\left(\frac{\sin x}{x}\right)^2\to\boxed2.
+$$
+
+### (viii)
+
+$\lim_{x \to 0}\dfrac{\cos ax - \cos bx}{\cos cx - \cos dx}$
+
+Divide numerator and denominator by $x^2$. Each cosine difference has limit coefficient $(b^2-a^2)/2$ or $(d^2-c^2)/2$, respectively. Thus
+
+$$
+\boxed{\frac{b^2-a^2}{d^2-c^2}}
+$$
+
+ provided $d^2\ne c^2$. Otherwise the denominator is identically zero.
+
+### (ix)
+
+$\lim_{x \to 1}\dfrac{x^3 - 1}{x^2 - 1}$
+
+$$
+\frac{x^3-1}{x^2-1}=\frac{(x-1)(x^2+x+1)}{(x-1)(x+1)}\to\boxed{\frac32}.
+$$
+
+### (x)
+
+$\lim_{x \to 3}\dfrac{x^2 - x\log x + 3\log x - 9}{x - 3}$
+
+$$
+x^2-9-(x-3)\log x=(x-3)(x+3-\log x).
+$$
+
+ Hence the quotient tends to $\boxed{6-\log3}$.
+
+### (xi)
+
+$\lim_{x \to 0}\dfrac{x(2^x - 1)}{1 - \cos x}$
+
+$$
+\frac{x(2^x-1)}{1-\cos x}=\frac{(2^x-1)/x}{(1-\cos x)/x^2}\to\frac{\ln2}{1/2}=\boxed{2\ln2}.
+$$
+
+ Here $(2^x-1)/x\to\ln2$.

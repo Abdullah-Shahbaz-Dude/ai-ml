@@ -5,26 +5,62 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Let:
+Exercise 5.1 Q14
+
+Resolve $\frac{4x^{2} - 3x + 1}{(x + 1)(x - 1)^{2}}$ into partial fractions.
+
+:::note
+
+Hybrid root + $x^{2}$-coefficient solution.
+
+:::
 
 $$
-\frac{4x^2-3x+1}{(x+1)(x-1)^2}=\frac{A}{x+1}+\frac{B}{x-1}+\frac{C}{(x-1)^2}
+\text{Form:}\;\; \frac{A}{x + 1} + \frac{B}{x - 1} + \frac{C}{(x - 1)^{2}}\text{.}
 $$
 
-Multiply by $(x+1)(x-1)^2$:
+Clear:
 
 $$
-4x^2-3x+1=A(x-1)^2+B(x+1)(x-1)+C(x+1)
+4x^{2} - 3x + 1 = A(x - 1)^{2} + B(x + 1)(x - 1) + C(x + 1)\text{.}
 $$
 
-Solving gives:
+Put $x = -1$:
 
 $$
-A=2,\quad B=2,\quad C=1
+4 + 3 + 1 = 4A
 $$
 
-Hence:
+$\Rightarrow A = 2. Put x = 1: 4 - 3 + 1 = 2C$
 
 $$
-\boxed{\frac{4x^2-3x+1}{(x+1)(x-1)^2}=\frac{2}{x+1}+\frac{2}{x-1}+\frac{1}{(x-1)^2}}
+\Rightarrow C = 1\text{.}
 $$
+
+Equate $x^{2}$:
+
+$$
+A + B = 4
+$$
+
+$$
+\Rightarrow B = 2\text{.}
+$$
+
+Hence, the required result is $\frac{2}{x + 1} + \frac{2}{x - 1} + \frac{1}{(x - 1)^{2}}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{2}{x + 1} + \frac{2}{x - 1} + \frac{1}{(x - 1)^{2}}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = \frac{1}{1} = 1$; $RHS = 2 - 2 + 1 = 1$ ✓.
+
+:::

@@ -2,10 +2,28 @@
 title: Solution
 ---
 
-Arithmetic part given by recurrence \(a_{n+1}=2n+5\). With care on indexing, find explicit form.
+## Solution
 
-Geometric: \(b_{n-2}=\dfrac{1}{9}(-3)^n\).
+In $a_{n+1}=2n+5$, replace the index variable by $n-1$:
 
-The \(n^{th}\) term of the A.G. sequence is product of corresponding arithmetic and geometric terms. Sum of first three terms follows by direct computation once the first three terms are listed.
+$$
+a_n=2(n-1)+5=2n+3.
+$$
 
-(Exact closed form depends on consistent indexing of \(a_n\) and \(b_n\) from the given relations.)
+In $b_{n-2}=(-3)^n/9$, replace the index variable by $n+2$:
+
+$$
+b_n=\frac{(-3)^{n+2}}9=(-3)^n.
+$$
+
+The arithmetico-geometric term is the product of the corresponding terms:
+
+$$
+\boxed{t_n=a_nb_n=(2n+3)(-3)^n.}
+$$
+
+The first three terms are $t_1=5(-3)=-15$, $t_2=7(9)=63$ and $t_3=9(-27)=-243$. Therefore
+
+$$
+\boxed{S_3=-15+63-243=-195.}
+$$

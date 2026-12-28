@@ -4,325 +4,595 @@ description: "Unit 5 introduction, conditional equations vs identities, rational
 order: 1
 ---
 
-# Unit 5: Partial Fractions
+## Introduction: Partial Fractions, Conditional Equation vs Identity
 
-## INTRODUCTION
+Shows how partial fraction resolution reverses fraction addition using concrete examples, defines partial fractions and their role in calculus, and clearly distinguishes a conditional equation from an identity.
 
-We have learnt in the previous classes how to add two or more rational fractions into a single rational fraction. For example,
+### Reversing Addition of Algebraic Fractions
 
-(i) $\dfrac{1}{x-1} + \dfrac{2}{x+2} = \dfrac{3x}{(x-1)(x+2)}$
+In earlier algebra you learned how to add two or three simple fractions over a common denominator to obtain a single rational fraction. For example, combining $\frac{1}{x - 1} + \frac{2}{x + 2}$ gives 3x / \[(x − 1)(x + 2)\], and combining $\frac{2}{x + 1} + \frac{1}{(x + 1)^{2}} + \frac{3}{x - 2}$ gives ($5x^{2} + 5x - 3$) / \[(x + 1)²(x − 2)\]. Now suppose we are given the single combined fraction on the right and asked to recover the simpler fractions on the left. That reverse process is what this chapter teaches.
 
-and
+:::note
 
-(ii) $\dfrac{2}{x+1} + \dfrac{1}{(x+1)^2} + \dfrac{3}{x-2} = \dfrac{5x^2+5x-3}{(x+1)^2(x-2)}$
+**Combine and resolve**
 
-In this unit we shall learn how to reverse the order in (i) and (ii) that is to express a single rational fraction as a sum of two or more single rational fractions which are called **Partial Fractions**.
+| Combine (common denominator) | Resolve (partial fractions) |
+| --- | --- |
+| $\frac{1}{x-1}+\frac{2}{x+2}$ | $\frac{3x}{(x-1)(x+2)}$ |
+| $\frac{2}{x+1}+\frac{1}{(x+1)^2}+\frac{3}{x-2}$ | $\frac{5x^2+5x-3}{(x+1)^2(x-2)}$ |
 
-Expressing a rational fraction as a sum of partial fractions is called **Partial Fraction Resolution**. It is an extremely valuable tool in the study of calculus to decompose a complex rational fraction into a sum of simpler fractions.
+Both directions are equivalent. Check the first numerator: $(x+2)+2(x-1)=3x$.
 
-An open sentence formed by using the sign of equality '$=$' is called an **equation**. The equations can be divided into the following two kinds:
+Combine vs resolve: reversing common-denominator addition recovers the exact simpler fractions.
 
-**Conditional equation:** It is an equation in which two algebraic expressions are equal for particular values of the variable e.g.,
+:::
 
-(a) $2x = 3$ is a conditional equation and it is true only if $x = \dfrac{3}{2}$.
+The individual simpler fractions obtained after splitting a single rational fraction are called partial fractions. The method of breaking a single rational fraction into a sum of its partial fractions is called partial fraction resolution. This technique is especially valuable in calculus, where integrating a sum of simple fractions is far easier than integrating one complicated fraction.
 
-(b) $x^2 + x - 6 = 0$ is a conditional equation and it is true for $x = 2, -3$ only.
+### Equation: Conditional Equation vs Identity
 
-> **Note:** For simplicity, a conditional equation is called an equation.
+An equation is an open sentence containing the equality sign “=”. Equations are divided into two kinds depending on which values of the variable make the statement true:
 
-**Identity:** It is an equation which holds good for all values of the variable e.g.,
+- Conditional Equation: true ONLY for particular values of the variable. Examples: (a) $2x = 3$ holds only when $x = \frac{3}{2}$; (b) $x^{2} + x - 6 = 0$ holds only when $x = 2$ or $x = -3$.
+- Identity: holds true for ALL values of the variable in the domain of the identity (excluding any value that makes a denominator zero). Examples: (a) $(a + b)x = ax + bx$ holds for every real x; (b) $(x + 3)(x + 4) = x^{2} + 7x + 12$ holds for every real x.
 
-(a) $(a+b)x = ax+bx$ is an identity and its two sides are equal for all values of $x$.
+:::note
 
-(b) $(x+3)(x+4) = x^2+7x+12$ is also an identity which is true for all values of $x$.
+Notation Convention: For simplicity, a conditional equation is usually called just an “equation”. For convenience, the same symbol “=” is used for both an equation and an identity throughout our derivations (even though “≡” is sometimes used to highlight an identity).
 
-For convenience, the symbol "$\equiv$" shall be used both for equation and identity.
+:::
 
----
+:::note
 
-## 5.1 Rational Fraction
+**What does equality mean?**
 
-An expression of the form $\dfrac{P(x)}{Q(x)}$, where $P(x)$ and $Q(x)$ are polynomials in $x$ with real coefficients and $Q(x) \neq 0$, is called a **rational fraction**. A rational fraction is of two types.
+| Equation | When is it true? |
+| --- | --- |
+| $2x=3$ | Only $x=\frac32$ |
+| $x^2+x-6=0$ | Only $x=-3,2$ |
+| $(a+b)x=ax+bx$ | Every real $x$ |
+| $(x+3)(x+4)=x^2+7x+12$ | Every real $x$ |
 
-### 5.1.1 Proper Rational Fraction
+A conditional equation has isolated solutions. An identity holds everywhere in its domain.
 
-A rational fraction $\dfrac{P(x)}{Q(x)}$ is called a **Proper Rational Fraction** if the degree of the polynomial $P(x)$ in the numerator is less than the degree of the polynomial $Q(x)$ in the denominator.
+Conditional equations hold only at isolated dots ($x = \frac{3}{2}$ or $x = -3$, 2), while identities overlap across every real x.
 
-For example, $\dfrac{3}{x+1}$, $\dfrac{2x-5}{x^2+4}$ and $\dfrac{9x^2}{x^3-1}$ are proper rational fractions or proper fractions.
+:::
 
-### 5.1.2 Improper Rational Fraction
+:::note
 
-A rational fraction $\dfrac{P(x)}{Q(x)}$ is called an **Improper Rational Fraction** if the degree of the polynomial $P(x)$ in the numerator is equal to or greater than the degree of the polynomial $Q(x)$ in the denominator.
+**Truth-set check**
 
-For example, $\dfrac{x}{2x-3}$, $\dfrac{(x-2)(x+1)}{(x-1)(x+4)}$, $\dfrac{x^2-3}{3x+1}$ and $\dfrac{x^3-x^2+x+1}{x^2+5}$ are improper rational fractions or improper fractions.
+| Test | Result |
+| --- | --- |
+| $2x-6=0$ | True only at $x=3$ |
+| $x^2-5x+6=0$ | True only at $x=2,3$ |
+| $2x-6=0$ at $x=0$ | $-6\ne0$ (false) |
+| $(x+3)(x+4)=x^2+7x+12$ | True for all real $x$ |
 
-Any improper rational fraction can be reduced by division to a mixed form, consisting of the sum of a polynomial and a proper rational fraction.
+When denominators are cleared, partial-fraction resolution uses a polynomial identity.
 
-For example, $\dfrac{3x^2+1}{x-2}$ is an improper rational fraction.
+Quick comparison of truth sets and why partial fraction decomposition produces an identity.
 
-By long division we obtain:
+:::
 
-$$
-\dfrac{3x^2+1}{x-2} = 3x + 6 + \dfrac{13}{x-2}
-$$
+### Domain of an Identity &amp; Why Clearing Denominators Removes Holes
 
-that is, an improper rational fraction $\dfrac{3x^2+1}{x-2}$ has been reduced to the sum of a polynomial $3x + 6$ and a proper rational fraction $\dfrac{13}{x-2}$.
+The domain of an identity is the set of all real values of x for which BOTH sides of the statement are defined — meaning no denominator is zero. Whenever a rational identity contains a factor like (x + 3) or (x + 4) in the denominator, setting that factor to zero reveals an excluded value (an open hole on the number line and a vertical asymptote on the graph).
 
-When a rational fraction is separated into partial fractions, the result is an identity; i.e., it is true for all values of the variable in the domain of the identity.
+:::note
 
----
-
-## 5.1.3 Resolution of a Rational Fraction $\dfrac{P(x)}{Q(x)}$ into Partial Fractions
-
-The evaluation of the coefficients of the partial fractions is based on the following theorem:
-
-> **Theorem:** "If two polynomials are equal for all values of the variable, then the polynomials have same degree and the coefficients of like powers of the variable in both the polynomials must be equal".
-
-For example, if:
-
-$$
-px^3 + qx^2 - ax + b = 2x^3 - 3x^2 - 4x + 5, \quad \forall x
-$$
-
-then $p = 2$, $q = -3$, $a = 4$ and $b = 5$.
-
-### Main Points for Resolving $\dfrac{P(x)}{Q(x)}$ into Partial Fractions:
-
-(i) The degree of $P(x)$ must be less than that of $Q(x)$. If not, divide and work with the remainder theorem.
-
-(ii) Factorize the denominator $Q(x)$ into its irreducible factors, write the rational fraction into partial fractions.
-
-(iii) Multiply the identity with the denominator of left hand side.
-
-(iv) Equate the coefficients of like terms (powers of $x$).
-
-(v) Solve the resulting equations for the coefficients.
-
-We now discuss the following cases of partial fractions resolution.
-
----
-
-## Case I: Resolution of $\dfrac{P(x)}{Q(x)}$ into Partial Fractions when $Q(x)$ has only Non-Repeated Linear Factors
-
-The polynomial $Q(x)$ may be written as:
+**Domain and excluded roots**
 
 $$
-Q(x) = (x - a_1)(x - a_2) \dots (x - a_n), \quad \text{where } a_1 \neq a_2 \neq \dots \neq a_n
+\frac{7x+25}{(x+3)(x+4)}=\frac4{x+3}+\frac3{x+4}
 $$
 
-$$
-\therefore \dfrac{P(x)}{Q(x)} = \dfrac{A_1}{x-a_1} + \dfrac{A_2}{x-a_2} + \dots + \dfrac{A_n}{x-a_n} \quad \text{is an identity.}
-$$
+| Factor | Excluded value |
+| --- | --- |
+| $x+4$ | $x=-4$ |
+| $x+3$ | $x=-3$ |
 
-Where $A_1, A_2, \dots, A_n$ are numbers to be found.
+Domain: $\mathbb R\setminus\{-4,-3\}$. Never divide by zero.
 
-The method is explained by the following examples:
+In the rational form $x = -4$, −3 are excluded ($Q(x) = 0$), but after clearing Q(x) the polynomial identity holds everywhere — allowing safe substitution!
 
-### Example 1
-Resolve $\dfrac{7x+25}{(x+3)(x+4)}$ into partial fractions.
+:::
 
-**Solution:**
-Suppose:
+Here is the big question students always ask: “If $x = -3$ and $x = -4$ are forbidden because they cause division by zero, why are we allowed to substitute $x = -3$ and $x = -4$ to find A and B?” The answer is simple and crucial: we NEVER substitute them into the original fraction. Instead, we first multiply both sides by Q(x) (which is completely valid for every $x \ne -4$, −3). That produces two polynomials — 7x + 25 and A(x + 4) + B(x + 3) — that agree at infinitely many points (every real number except two). By the Equal Polynomials Theorem, two polynomials matching everywhere else must have identical coefficients, so their graphs coincide everywhere — including at the filled-in points $x = -4$ and $x = -3$!
 
-$$
-\dfrac{7x+25}{(x+3)(x+4)} = \dfrac{A}{x+3} + \dfrac{B}{x+4}
-$$
+:::note
 
-Multiplying both sides by $(x+3)(x+4)$, we get:
+**Rational world vs polynomial world**
 
-$$
-7x + 25 = A(x+4) + B(x+3)
-$$
+| Rational identity | Cleared polynomial identity |
+| --- | --- |
+| $\frac{7x+25}{(x+3)(x+4)}$ | $7x+25=A(x+4)+B(x+3)$ |
+| Undefined at $x=-4,-3$ | Valid for all real $x$ |
+| Do not substitute excluded roots | Substitution is safe after clearing denominators |
 
-$$
-\Rightarrow 7x + 25 = Ax + 4A + Bx + 3B
-$$
+Multiply by $(x+3)(x+4)$ first; the polynomial identity is continuous everywhere.
 
-$$
-\Rightarrow 7x + 25 = (A+B)x + 4A + 3B
-$$
+Multiplying by (x + 3)(x + 4) turns a curve with vertical walls into a continuous straight line with no gaps, making $x = -4$ and $x = -3$ completely safe to substitute.
 
-this is an identity in $x$.
+:::
 
-So, equating the coefficients of like powers of $x$ we have:
+:::note
 
-$$
-7 = A + B \quad \text{and} \quad 25 = 4A + 3B
-$$
+**Check the identity**
 
-Solving these equations, we get $A = 4$ and $B = 3$.
+| $x$ | LHS | RHS | Status |
+| --- | --- | --- | --- |
+| $-5$ | $-5$ | $-2-3=-5$ | Match |
+| $-4$ | Undefined | Undefined | Excluded |
+| $-3$ | Undefined | Undefined | Excluded |
+| $0$ | $25/12$ | $4/3+3/4=25/12$ | Match |
 
-Hence the partial fractions are:
+At the excluded roots, use the cleared equation instead: $x=-4$ gives $B=3$; $x=-3$ gives $A=4$.
 
-$$
-\dfrac{4}{x+3} + \dfrac{3}{x+4}
-$$
+Every valid x makes LHS and RHS match identically; at the two holes (−4 and −3), the fraction divides by zero while the cleared polynomial directly reveals $B = 3$ and $A = 4$.
 
-**Alternative method:**
-Suppose:
+:::
 
-$$
-\dfrac{7x+25}{(x+3)(x+4)} = \dfrac{A}{x+3} + \dfrac{B}{x+4}
-$$
+- Case I (Distinct linear factors): Set each $(x - a_{i}) = 0$. Every distinct linear factor creates one open hole at $x = a_{i}$.
+- Case II (Repeated linear factor $(x - a)^{n}$): Even a triple power like $(x + 2)^{3}$ has only one zero — so only the single point $x = -2$ is excluded.
+- Case III &amp; IV (Irreducible quadratic, Δ &lt; 0): Because $ax^{2} + bx + c$ never crosses zero on the real line (e.g., $x^{2} + 1 \ge 1 > 0$), it creates ZERO real excluded values! If the entire denominator is irreducible, the domain is all $\mathbb{R}$.
+- Canceled common factors: When you cancel a shared factor like (x + 1) in Ex 5.1 Q11, the ORIGINAL fraction is still undefined at $x = -1$ — always list excluded values from the original denominator before canceling.
 
-$$
-\Rightarrow 7x + 25 = A(x+4) + B(x+3)
-$$
+:::note
 
-As two sides of the identity are equal for all values of $x$, let us put $x = -3$ and $x = -4$ in it.
+**Excluded values in all four cases**
 
-* For $A$, putting $x + 3 = 0$ i.e., $x = -3$, we get:
+| Original denominator | Real values excluded |
+| --- | --- |
+| $(x+3)(x+4)$ | $-4,-3$ |
+| $(x+2)^3$ | $-2$ |
+| $(x^2+1)(x^2+3)$ | None |
+| $(x^2+1)^2$ | None |
 
-  $$
-  -21 + 25 = A(-3 + 4) \Rightarrow A = 4
-  $$
+If a common factor cancels, keep its original excluded value in the domain.
 
-* For $B$, putting $x + 4 = 0$ i.e., $x = -4$, we get:
+Visual number-line guide showing open holes in Case I, Case II, irreducible quadratics (no holes!), and canceled factors.
 
-  $$
-  -28 + 25 = B(-4 + 3) \Rightarrow B = 3
-  $$
+:::
 
-Hence the partial fractions are:
+:::note
 
-$$
-\dfrac{4}{x+3} + \dfrac{3}{x+4}
-$$
+Practical Habit: When checking your final partial fraction answer by plugging in a test number (like $x = 0$ or $x = 1$), always make sure your chosen number is inside the domain — never pick a zero of the denominator!
 
----
+:::
 
-### Example 2
-Resolve $\dfrac{x^2-10x+13}{(x-1)(x^2-5x+6)}$ into partial fractions.
-
-**Solution:**
-The polynomial $x^2 - 5x + 6$ in the denominator can be factorized and its factors are $x - 3$ and $x - 2$.
+### Key formulas
 
 $$
-\therefore \dfrac{x^2-10x+13}{(x-1)(x^2-5x+6)} = \dfrac{x^2-10x+13}{(x-1)(x-2)(x-3)}
-$$
-
-Suppose:
-
-$$
-\dfrac{x^2-10x+13}{(x-1)(x-2)(x-3)} = \dfrac{A}{x-1} + \dfrac{B}{x-2} + \dfrac{C}{x-3}
+\frac{1}{x - 1} + \frac{2}{x + 2} = \frac{3x}{(x - 1)(x + 2)} (x \ne 1, -2)
 $$
 
 $$
-\Rightarrow x^2 - 10x + 13 = A(x-2)(x-3) + B(x-1)(x-3) + C(x-1)(x-2)
+\text{Domain of an identity:}\;\; all x \in \mathbb{R} such that original Q(x) \ne 0
 $$
 
-which is an identity in $x$.
+Cleared polynomial identity: holds for ALL $x \in \mathbb{R}$ (even the excluded roots of Q(x)!)
 
-* For $A$, putting $x - 1 = 0$ i.e., $x = 1$, we get:
+:::intuition
 
-  $$
-  (1)^2 - 10(1) + 13 = A(1-2)(1-3) + B(1-1)(1-3) + C(1-1)(1-2)
-  $$
+**Easy intuition:** Adding simple fractions merges them into one big fraction; partial fractions runs that exact process backward! Remember: never plug excluded roots into the fraction (÷ 0) — plug them into the cleared polynomial equation instead, where the holes are filled in.
 
-  $$
-  \Rightarrow 1 - 10 + 13 = A(-1)(-2) + B(0)(-2) + C(0)(-1)
-  $$
+:::
 
-  $$
-  4 = 2A \implies A = 2
-  $$
+## Rational Fraction: Proper (5.1.1), Improper (5.1.2) &amp; Equal Polynomials
 
-* For $B$, putting $x - 2 = 0$ i.e., $x = 2$, we get:
+Defines rational fractions $\frac{P(x)}{Q(x)}$, distinguishes proper from improper fractions by comparing degrees, illustrates polynomial long division step-by-step, and states the Equal Polynomials Theorem.
 
-  $$
-  (2)^2 - 10(2) + 13 = A(0)(2-3) + B(2-1)(2-3) + C(2-1)(0)
-  $$
+### 5.1 Rational Fraction
 
-  $$
-  \Rightarrow 4 - 20 + 13 = B(1)(-1)
-  $$
+An expression of the form $\frac{P(x)}{Q(x)}$, where P(x) and Q(x) are polynomials in x with real coefficients and $Q(x) \ne 0$, is called a rational fraction. The degree of a polynomial is the highest power of x appearing with a non-zero coefficient. Comparing the degree of the numerator P(x) with the degree of the denominator Q(x) splits all rational fractions into two families: proper and improper.
 
-  $$
-  \Rightarrow -3 = -B \implies B = 3
-  $$
+- 5.1.1 Proper Rational Fraction: deg $P(x) < deg$ Q(x). The bottom grows faster than the top, so the fraction settles toward 0 for large |x|. Examples: $\frac{3}{x + 1}$, $\frac{2x - 5}{x^{2} + 4}$, and $\frac{9x^{2}}{x^{3} - 1}$.
+- 5.1.2 Improper Rational Fraction: deg $P(x) \ge deg$ Q(x). The top is as big as or bigger than the bottom. Examples: $\frac{x}{2x - 3}$, (x − 2)(x + 1)/\[(x − 1)(x + 4)\], $\frac{x^{2} - 3}{3x + 1}$, and $\frac{x^{3} - x^{2} + x + 1}{x^{2} + 5}$.
 
-* For $C$, putting $x - 3 = 0$ i.e., $x = 3$, we get:
+:::note
 
-  $$
-  (3)^2 - 10(3) + 13 = A(3-2)(0) + B(3-1)(0) + C(3-1)(3-2)
-  $$
+Quick Degree Tip (No Expanding Needed!): For a constant like 3, $deg(3) = 0$. For a single term like $9x^{2}$, $deg(9x^{2}) = 2$. For a product of factors like (x − 2)(x + 1), just add the highest powers: $1 + 1 = 2$ — so (x − 2)(x + 1)/\[(x − 1)(x + 4)\] has deg 2 on top and deg 2 on bottom (improper!).
 
-  $$
-  \Rightarrow 9 - 30 + 13 = C(2)(1)
-  $$
+:::
 
-  $$
-  \Rightarrow -8 = 2C \implies C = -4
-  $$
+:::note
 
-Hence:
+**The degree gate**
 
-$$
-\dfrac{x^2-10x+13}{(x-1)(x^2-5x+6)} = \dfrac{2}{x-1} + \dfrac{3}{x-2} - \dfrac{4}{x-3}
-$$
+| Example | Degree comparison | Next action |
+| --- | --- | --- |
+| $\frac3{x+1}$ | $0<1$ | Decompose |
+| $\frac{2x-5}{x^2+4}$ | $1<2$ | Decompose |
+| $\frac{9x^2}{x^3-1}$ | $2<3$ | Decompose |
+| $\frac{3x^2+1}{x-2}$ | $2\ge1$ | Divide first |
 
----
+Proper fractions enter Cases I–IV directly; improper fractions require polynomial division.
 
-### Example 3
-Resolve $\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)}$ into partial fractions.
+Light numerator (deg $P < deg$ Q) enters Cases I–IV directly; top-heavy numerator (deg $P \ge deg$ Q) must be divided first.
 
-**Solution:**
-$\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)}$ is an improper fraction so, first transform it into mixed form.
+:::
 
-$$
-\text{Denominator} = x(2x+3)(x-1) = 2x^3+x^2-3x
-$$
+### Reducing an Improper Fraction by Long Division
 
-$\therefore$ Dividing $2x^3+x^2-x-3$ by $2x^3+x^2-3x$, we have:
+Before decomposing an improper rational fraction into partial fractions, we divide P(x) by Q(x) using polynomial long division. This separates it into a polynomial quotient q(x) plus a proper remainder fraction $\frac{R(x)}{Q(x)}$ whose numerator has strictly lower degree than Q(x). For example, dividing $3x^{2} + 1$ by x − 2 gives quotient 3x + 6 and remainder 13, so $\frac{3x^{2} + 1}{x - 2} = 3x + 6 + \frac{13}{x - 2}$. Note that separating a rational fraction into partial fractions yields an identity valid for all x where the denominators are non-zero.
+
+$\frac{P(x)}{Q(x)} = q(x) + \frac{R(x)}{Q(x)}, \text{ where } deg R(x) < deg Q(x)$
+
+:::note
+
+**Proper or improper?**
+
+| Proper fraction | Improper fraction |
+| --- | --- |
+| $\frac{7x+25}{(x+3)(x+4)}$ | $\frac{3x^2+1}{x-2}$ |
+| $1<2$ | $2\ge1$ |
+| Go straight to Cases I–IV | Divide first |
 
 $$
-\text{Quotient} = 1 \quad \text{and} \quad \text{Remainder} = 2x - 3
+\frac{3x^2+1}{x-2}=3x+6+\frac{13}{x-2}
+$$
+
+Side-by-side summary of proper vs improper fractions with the long division tableau for $\frac{3x^{2} + 1}{x - 2}$.
+
+:::
+
+:::note
+
+**Polynomial division, step by step**
+
+1. Divide $3x^2$ by $x$: quotient term $3x$.
+2. Multiply $3x(x-2)=3x^2-6x$; subtract to obtain $6x+1$.
+3. Divide $6x$ by $x$: quotient term $6$.
+4. Multiply $6(x-2)=6x-12$; subtract to obtain remainder $13$.
+
+$$
+\frac{3x^2+1}{x-2}=3x+6+\frac{13}{x-2}
+$$
+
+Each Divide → Multiply → Subtract step peels off part of the quotient until deg $R < deg$ Q; on the graph, the curve hugs $y = 3x + 6$.
+
+:::
+
+**Interactive Visual · Improper Fraction Quotient y = q(x) + Proper Remainder**
+
+#### Improper Fraction Division: ($x^{2} + 1$)/\[(x + 1)(x − 1)\] = $1 + \frac{2}{x^{2} - 1}$
+
+See why an improper fraction (deg $2 = deg$ 2) approaches horizontal quotient $y = 1$ while proper remainders decay to 0
+
+:::sim{type="interactive-graph" expr="(x^2+1)/(x^2-1);2/(x^2-1);1" labels="Improper;Proper remainder;Quotient" xmin="-6" xmax="6" ymin="-8" ymax="10"}
+:::
+
+Long division pulls out the horizontal quotient line $y = 1$ (gold dashed). Subtracting 1 drops the curve down to the green proper remainder, which glides to $y = 0$ at both ends!
+
+### Equal Polynomials Theorem
+
+If two polynomials in x are equal for all values of x, then they must have the same degree and the coefficients of like powers of x on both sides must be equal. For instance, if $px^{3} + qx^{2} - ax + b = 2x^{3} - 3x^{2} - 4x + 5$ for all x, comparing matching columns immediately gives $p = 2$, $q = -3$, $a = 4$, and $b = 5$. Notice the minus sign on −ax: $-a = -4$ forces $a = 4$.
+
+:::note
+
+**Match coefficients column by column**
+
+$$
+px^3+qx^2-ax+b=2x^3-3x^2-4x+5
+$$
+
+| Power | Matching coefficients | Result |
+| --- | --- | --- |
+| $x^3$ | $p=2$ | $p=2$ |
+| $x^2$ | $q=-3$ | $q=-3$ |
+| $x$ | $-a=-4$ | $a=4$ |
+| Constant | $b=5$ | $b=5$ |
+
+Watch signs carefully.
+
+Color-coded power columns showing how equal polynomials force $p = 2$, $q = -3$, $a = 4$, and $b = 5$.
+
+:::
+
+### Key formulas
+
+Proper: deg $P(x) < deg$ Q(x)   |   Improper: deg $P(x) \ge deg$ Q(x)
+
+$$
+\text{Long Division:}\;\; \frac{P(x)}{Q(x)} = q(x) + \frac{R(x)}{Q(x)} with deg R(x) < deg Q(x)
 $$
 
 $$
-\therefore \dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)} = 1 + \dfrac{2x-3}{x(2x+3)(x-1)}
+\text{Equal Polynomials:}\;\; matching powers of x have strictly equal coefficients
 $$
 
-Now resolve $\dfrac{2x-3}{x(2x+3)(x-1)}$ into partial fractions:
+:::intuition
 
-Suppose:
+**Easy intuition:** Check degree first every single time! If the top degree is equal to or higher than the bottom degree, divide first — just like turning $\frac{7}{3}$ into $2 + \frac{1}{3}$.
+
+:::
+
+## 5.1.3 Resolution into Partial Fractions &amp; Case I (Non-Repeated Linear Factors)
+
+Outlines the five main steps (i)–(v) for resolving any proper rational fraction into partial fractions, then explains Case I (distinct linear factors) using both coefficient matching and the zero/substitution shortcut.
+
+### Five Main Points for Resolution into Partial Fractions
+
+Every partial fraction problem follows the same clear five-step sequence. Keep this roadmap in front of you whenever you solve any question:
+
+- (i) Ensure the fraction $\frac{P(x)}{Q(x)}$ is proper (deg $P(x) < deg$ Q(x)). If improper, divide P(x) by Q(x) using polynomial long division so $\frac{P(x)}{Q(x)} = q(x) + \frac{R(x)}{Q(x)}$, and decompose the proper remainder $\frac{R(x)}{Q(x)}$ (note: this uses the division algorithm remainder, not Remainder Theorem point evaluation).
+- (ii) Factor the denominator Q(x) completely into irreducible linear or quadratic factors over $\mathbb{R}$, and write the appropriate partial fraction form with unknown constants A, B, C, ….
+- (iii) Multiply both sides of the identity by the entire denominator Q(x) to clear all fractions.
+- (iv) Expand and equate coefficients of like powers of x (using the Equal Polynomials Theorem) — or substitute roots of linear factors to isolate constants quickly.
+- (v) Solve the resulting linear equations to find the constants, substitute them back, and verify with an easy non-root value of x.
+
+:::note
+
+**Five-step resolution workflow**
+
+1. **Check degree:** if $\deg P\ge\deg Q$, divide first.
+2. **Factor and assign form:** use Cases I–IV.
+3. **Clear denominators:** multiply by the common denominator.
+4. **Find constants:** choose roots or equate matching coefficients.
+5. **Verify:** substitute a permissible value of $x$.
+
+Illustrated five-step procedure from degree check through solving and verifying constants.
+
+:::
+
+:::note
+
+Helpful Check: Before assigning unknown constants, always see whether P(x) and Q(x) share a common factor that can be canceled (as in Ex 5.1 Q11 and Q15). Canceling early reduces the number of unknowns immediately.
+
+:::
+
+:::note
+
+**Factor first**
+
+| Pattern | Useful identity |
+| --- | --- |
+| Cancel common factors | $\frac{x^2+x}{(x^2-1)^2}=\frac{x}{(x+1)(x-1)^2}$ |
+| Difference of squares | $x^2-a^2=(x-a)(x+a)$ |
+| Sum/difference of cubes | $x^3\pm a^3=(x\pm a)(x^2\mp ax+a^2)$ |
+| Quartic completing the square | $x^4+2x^2+9=(x^2+3)^2-(2x)^2$ |
+
+Keep the original domain when cancelling shared factors.
+
+Summary of common-factor cancellation, quadratic splitting, cubes, and quartic completing the square.
+
+:::
+
+### Case I — Non-Repeated Linear Factors
+
+When the denominator Q(x) consists of distinct (non-repeated) linear factors ($x - a_{1}$)($x - a_{2}$)···(x − $a_{n}$) with $a_{1} \ne a_{2}$ ≠ ··· ≠ $a_{n}$ (all roots strictly distinct — if any two are equal, the factor repeats and belongs to Case II), each factor corresponds to one partial fraction with a constant numerator $A_{i}$:
 
 $$
-\dfrac{2x-3}{x(2x+3)(x-1)} = \dfrac{A}{x} + \dfrac{B}{2x+3} + \dfrac{C}{x-1}
+\frac{P(x)}{(x - a_{1})(x - a_{2}) \cdots (x - a_{n})} = \frac{A_{1}}{x - a_{1}} + \frac{A_{2}}{x - a_{2}} + \cdots + \frac{A_{n}}{x - a_{n}} (a_{1} \ne a_{2} \ne \cdots \ne a_{n})
 $$
 
-$$
-\Rightarrow 2x - 3 = A(2x+3)(x-1) + Bx(x-1) + Cx(2x+3) \quad \text{--- (i)}
-$$
+After clearing denominators, you can find $A_{1}$, $A_{2}$, …, $A_{n}$ in two completely equivalent ways: (1) Equating coefficients of like powers of x, or (2) the Alternative Method (Zero / Substitution or Cover-Up) — substitute $x = a_{i}$ into the cleared polynomial identity so every other term becomes zero and $A_{i}$ pops out instantly! Both methods are demonstrated side-by-side in Example 1.
 
-* For $A$, putting $x = 0$ in (i):
+:::note
 
-  $$
-  2(0) - 3 = A(3)(-1) + 0 + 0 \Rightarrow -3 = -3A \implies A = 1
-  $$
-
-* For $B$, putting $2x + 3 = 0 \Rightarrow x = -\dfrac{3}{2}$ in (i):
-
-  $$
-  2\left(-\dfrac{3}{2}\right) - 3 = B\left(-\dfrac{3}{2}\right)\left(-\dfrac{3}{2}-1\right)
-  $$
-
-  $$
-  -6 = B\left(-\dfrac{3}{2}\right)\left(-\dfrac{5}{2}\right) = B\left(\dfrac{15}{4}\right)
-  $$
-
-  $$
-  \Rightarrow B = -6 \times \dfrac{4}{15} = -\dfrac{8}{5}
-  $$
-
-* For $C$, putting $x - 1 = 0 \Rightarrow x = 1$ in (i):
-
-  $$
-  2(1) - 3 = C(1)(2(1)+3) \Rightarrow -1 = 5C \implies C = -\dfrac{1}{5}
-  $$
-
-Hence:
+**The zero / cover-up method**
 
 $$
-\dfrac{2x^3+x^2-x-3}{x(2x+3)(x-1)} = 1 + \dfrac{1}{x} - \dfrac{8}{5(2x+3)} - \dfrac{1}{5(x-1)}
+7x+25=A(x+4)+B(x+3)
 $$
+
+| Substitute | Zero term | Remaining equation |
+| --- | --- | --- |
+| $x=-3$ | $B(x+3)=0$ | $4=A(1)$ |
+| $x=-4$ | $A(x+4)=0$ | $-3=B(-1)$ |
+
+Hence $A=4$ and $B=3$. Each residue controls its corresponding pole.
+
+Substituting $x = -3$ turns B(x + 3) into zero, exposing $A = 4$ directly; each constant also measures the strength of its vertical asymptote.
+
+:::
+
+:::note
+
+**Case I template**
+
+$$
+\frac{P(x)}{(x-a)(x-b)(x-c)}=\frac A{x-a}+\frac B{x-b}+\frac C{x-c}
+$$
+
+Distinct real roots give one constant numerator per factor. Clear the common denominator, then substitute $x=a,b,c$ one at a time.
+
+Standard Case I template applied directly to (7x + 25)/\[(x + 3)(x + 4)\] with $x \ne -3$, −4.
+
+:::
+
+**Interactive Visual · Case I Superposition $\frac{A}{x + 3} + \frac{B}{x + 4}$**
+
+#### Partial Fraction Superposition &amp; Vertical Asymptotes
+
+Adjust A and B in $\frac{A}{x + 3} + \frac{B}{x + 4}$ to watch the composite rational curve morph live around $x = -3$ and $x = -4$
+
+:::sim{type="partial-fractions" preset="u5_asymptotes"}
+:::
+
+Each dashed partial fraction owns one single vertical asymptote ($x = -3$ or $x = -4$). Flip the sign of A or B to watch the branches reverse immediately!
+
+### Key formulas
+
+$$
+\text{Case I:}\;\; \frac{P(x)}{(x - a_{1})(x - a_{2}) \cdots (x - a_{n})} = \frac{A_{1}}{x - a_{1}} + \frac{A_{2}}{x - a_{2}} + \cdots + \frac{A_{n}}{x - a_{n}}
+$$
+
+Zero / Substitution Method: clear Q(x), then put $x = a_{i}$ to isolate $A_{i}$ instantly
+
+Quick Check: plug $x = 0$ or $x = 1$ into both original and final expressions
+
+:::intuition
+
+**Easy intuition:** Each distinct linear factor (x − a) owns one simple constant A on top — and plugging in $x = a$ switches off every other term so A reveals itself in one line!
+
+:::
+
+## Worked examples
+
+### Example 1 — Case I — Non-Repeated Linear Factors (Both Methods)
+
+Resolve $\frac{7x + 25}{(x + 3)(x + 4)}$ into partial fractions.
+
+:::note
+
+Complete Case I decomposition of (7x + 25)/\[(x + 3)(x + 4)\].
+
+:::
+
+**Solution**
+
+1. Degree of numerator (1) &lt; degree of denominator (2) ⇒ Proper fraction.
+
+2. Suppose (7x + 25)/\[(x + 3)(x + 4)\] = $\frac{A}{x + 3} + \frac{B}{x + 4}$.
+
+3. Multiply both sides by (x + 3)(x + 4): $7x + 25 = A(x + 4) + B(x + 3)$  … (i).
+
+4. Method 1 (Equating coeffs): Expand $7x + 25 = (A + B)x + (4A + 3B) \Rightarrow A + B = 7$ and $4A + 3B = 25 \Rightarrow A = 4$, $B = 3$.
+
+5. Method 2 (Alternative Method — Zero / Cover-Up): Put $x = -3$ in $(i) \Rightarrow -21 + 25 = A(1) \Rightarrow A = 4$; put $x = -4 \Rightarrow -28 + 25 = B(-1) \Rightarrow B = 3$.
+
+:::important
+
+**Final answer**
+
+$$
+\frac{4}{x + 3} + \frac{3}{x + 4}
+$$
+
+:::
+
+:::note
+
+Calculus View · Breaking one combined rational fraction into two simple fractions makes integration straightforward.
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$ (domain: $x \ne -3$, −4): $LHS = \frac{25}{12}$; $RHS = \frac{4}{3} + \frac{3}{4} = \frac{25}{12}$ ✓.
+
+:::
+
+#### Partial Fraction Superposition &amp; Vertical Asymptotes
+
+Adjust A and B in $\frac{A}{x + 3} + \frac{B}{x + 4}$ to watch the composite rational curve morph live around $x = -3$ and $x = -4$
+
+:::sim{type="partial-fractions" preset="u5_asymptotes"}
+:::
+
+Each dashed partial fraction owns one single vertical asymptote ($x = -3$ or $x = -4$). Flip the sign of A or B to watch the branches reverse immediately!
+
+### Example 2 — Case I — Factor Quadratic Denominator First
+
+Resolve $\frac{x^{2} - 10x + 13}{(x - 1)(x^{2} - 5x + 6)}$ into partial fractions.
+
+:::note
+
+Factoring $x^{2} - 5x + 6$ and applying the zero-method at $x = 1$, 2, 3.
+
+:::
+
+**Solution**
+
+1. Factor quadratic: $x^{2} - 5x + 6 = (x - 2)(x - 3)$. So $Q(x) = (x - 1)(x - 2)(x - 3)$.
+
+2. Deg $2 < deg$ 3 ⇒ Proper. Write $\frac{A}{x - 1} + \frac{B}{x - 2} + \frac{C}{x - 3}$.
+
+3. Clear denominator: $x^{2} - 10x + 13 = A(x - 2)(x - 3) + B(x - 1)(x - 3) + C(x - 1)(x - 2)$.
+
+4. Put $x = 1$: $1 - 10 + 13 = A(-1)(-2) \Rightarrow 4 = 2A \Rightarrow A = 2$.
+
+5. Put $x = 2$: $4 - 20 + 13 = B(1)(-1) \Rightarrow -3 = -B \Rightarrow B = 3$.
+
+6. Put $x = 3$: $9 - 30 + 13 = C(2)(1) \Rightarrow -8 = 2C \Rightarrow C = -4$.
+
+:::important
+
+**Final answer**
+
+$$
+\frac{2}{x - 1} + \frac{3}{x - 2} - \frac{4}{x - 3}
+$$
+
+:::
+
+:::note
+
+Supporting Visual · Checking Δ &gt; 0 reveals two real roots ($x = 2$, 3), producing three poles with residues +2, +3, and −4.
+
+:::
+
+:::tip
+
+**Easy tip:** Always check whether a quadratic factor splits over $\mathbb{R}$ before jumping to Case III!
+
+:::
+
+#### Partial Fraction Superposition &amp; Vertical Asymptotes
+
+Adjust A and B in $\frac{A}{x + 3} + \frac{B}{x + 4}$ to watch the composite rational curve morph live around $x = -3$ and $x = -4$
+
+:::sim{type="partial-fractions" preset="u5_asymptotes"}
+:::
+
+Each dashed partial fraction owns one single vertical asymptote ($x = -3$ or $x = -4$). Flip the sign of A or B to watch the branches reverse immediately!
+
+### Example 3 — Improper Fraction + Case I Decomposition
+
+Resolve $\frac{2x^{3} + x^{2} - x - 3}{x(2x + 3)(x - 1)}$ into partial fractions.
+
+:::note
+
+Long division yields $q = 1$ and $R = 2x - 3$ before Case I splitting.
+
+:::
+
+**Solution**
+
+1. Expand denominator: $x(2x + 3)(x - 1) = x(2x^{2} + x - 3) = 2x^{3} + x^{2} - 3x$.
+
+2. deg $P = 3 = deg$ Q ⇒ Improper! Divide: $(2x^{3} + x^{2} - x - 3) - 1 \cdot (2x^{3} + x^{2} - 3x) = 2x - 3$.
+
+3. Rewrite as 1 + (2x − 3) / \[x(2x + 3)(x − 1)\]. Now decompose proper fraction as $\frac{A}{x} + \frac{B}{2x + 3} + \frac{C}{x - 1}$.
+
+4. Clear denominator: $2x - 3 = A(2x + 3)(x - 1) + Bx(x - 1) + Cx(2x + 3)$.
+
+5. Put $x = 0$: $-3 = -3A \Rightarrow A = 1$.
+
+6. Put $x = -\frac{3}{2}$: $-6 = B(-\frac{3}{2})(-\frac{5}{2}) = (\frac{15}{4})B \Rightarrow B = -\frac{8}{5}$.
+
+7. Put $x = 1$: $-1 = C(1)(5) \Rightarrow C = -\frac{1}{5}$.
+
+:::important
+
+**Final answer**
+
+$$
+1 + \frac{1}{x} - \frac{8}{5(2x + 3)} - \frac{1}{5(x - 1)}
+$$
+
+:::
+
+:::note
+
+Supporting Visual · Pulling out the horizontal quotient floor $y = 1$ leaves three poles decaying cleanly toward zero.
+
+:::
+
+:::tip
+
+**Easy tip:** Never forget to keep the quotient "1 +" in front of the final answer!
+
+:::
+
+#### Improper Fraction Division: ($x^{2} + 1$)/\[(x + 1)(x − 1)\] = $1 + \frac{2}{x^{2} - 1}$
+
+See why an improper fraction (deg $2 = deg$ 2) approaches horizontal quotient $y = 1$ while proper remainders decay to 0
+
+:::sim{type="interactive-graph" expr="(x^2+1)/(x^2-1);2/(x^2-1);1" labels="Improper;Proper remainder;Quotient" xmin="-6" xmax="6" ymin="-8" ymax="10"}
+:::
+
+Long division pulls out the horizontal quotient line $y = 1$ (gold dashed). Subtracting 1 drops the curve down to the green proper remainder, which glides to $y = 0$ at both ends!

@@ -5,27 +5,60 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-$$
-\frac{4x^3+5x^2-3x-2}{x^2-1}
-=\frac{4x^3+5x^2-3x-2}{(x-1)(x+1)}
-$$
+Exercise 5.1 Q6
 
-Divide first:
+Resolve $\frac{4x^{3} + 5x^{2} - 3x - 2}{x^{2} - 1}$ into partial fractions.
 
-$$
-\frac{4x^3+5x^2-3x-2}{x^2-1}=4x+5+\frac{2x+3}{x^2-1}
-$$
+:::note
 
-Now:
+Improper cubic divided first, then remainder split by Case I.
 
-$$
-\frac{2x+3}{(x-1)(x+1)}=\frac{A}{x-1}+\frac{B}{x+1}
-$$
+:::
 
-Solving gives $A=2$, $B=-1$.
+:::note
 
-Hence:
+Supporting Visual · Slant quotient line $y = 4x + 5$ plus the decaying proper remainder.
+
+:::
+
+Improper (deg $3 > deg$ 2)! Long divide ($4x^{3} + 5x^{2} - 3x - 2$) by ($x^{2} - 1$): quotient $q(x) = 4x + 5$, remainder $R(x) = x + 3$.
 
 $$
-\boxed{\frac{4x^3+5x^2-3x-2}{x^2-1}=4x+5+\frac{2}{x-1}-\frac{1}{x+1}}
+Write 4x + 5 + \frac{x + 3}{(x - 1)(x + 1)} = 4x + 5 + \frac{A}{x - 1} + \frac{B}{x + 1}\text{.}
 $$
+
+Clear remainder:
+
+$$
+x + 3 = A(x + 1) + B(x - 1)\text{.}
+$$
+
+Put $x = 1$:
+
+$$
+4 = 2A
+$$
+
+$\Rightarrow A = 2. Put x = -1: 2 = -2B$
+
+$$
+\Rightarrow B = -1\text{.}
+$$
+
+Hence, the required result is $4x + 5 + \frac{2}{x - 1} - \frac{1}{x + 1}$.
+
+:::important
+
+**Official answer**
+
+$$
+4x + 5 + \frac{2}{x - 1} - \frac{1}{x + 1}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = -\frac{2}{-1} = 2$; $RHS = 5 - 2 - 1 = 2$ ✓.
+
+:::

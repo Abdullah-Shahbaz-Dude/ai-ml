@@ -1,5 +1,32 @@
 ---
 title: Answer
+description: "Worked solution."
 ---
 
-See solution.mdx
+## Solution
+
+The $k$-th term is $(3k-1)x^{k-1}$. Write
+$$
+S_n=2+5x+8x^2+\cdots+(3n-1)x^{n-1}.
+$$
+Multiply by $x$ and subtract term by term:
+$$
+(1-x)S_n=2+3(x+x^2+\cdots+x^{n-1})-(3n-1)x^n.
+$$
+If $x\ne1$, the geometric sum inside the bracket is $(x-x^n)/(1-x)$. Thus
+$$
+\begin{aligned}
+(1-x)^2S_n&=2(1-x)+3(x-x^n)-(3n-1)x^n(1-x)\\
+&=2+x-(3n+2)x^n+(3n-1)x^{n+1}.
+\end{aligned}
+$$
+Therefore
+$$
+\boxed{S_n=\frac{2+x-(3n+2)x^n+(3n-1)x^{n+1}}{(1-x)^2}}\quad(x\ne1).
+$$
+When $x=1$, the sequence is arithmetic and $S_n=n(3n+1)/2$.
+
+If $|x|<1$, both $x^n$ and $nx^n$ tend to zero. Taking the limit in the finite sum,
+$$
+\boxed{S_\infty=\frac{2+x}{(1-x)^2}}.
+$$

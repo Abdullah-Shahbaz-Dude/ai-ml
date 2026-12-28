@@ -1,12 +1,13 @@
 ---
-title: "Exercise 8 1 — Question 1 (iii)"
-description: "Solution for question 1 part iii."
+title: "Exercise 8.1 — Question 1 (iii)"
 ---
-
-### (iii)
-
-$2 + (2+5) + (2+5+8) + \cdots + \dfrac{n}{2}(3n+1) = \dfrac{n}{4}(n+1)^2$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+**Base case:** The printed right-hand side gives $1$ at $n=1$, while the left gives $2$, so it is false as written. The corrected formula $S_n=n(n+1)^2/2$ gives $2$ at $n=1$.
+
+**Induction hypothesis:** Assume $S_k=k(k+1)^2/2$.
+
+**Inductive step:** $S_{k+1}=\frac{k(k+1)^2}{2}+\frac{(k+1)(3k+4)}2=\frac{(k+1)(k^2+4k+4)}2=\frac{(k+1)(k+2)^2}2$.
+
+The base and step prove the assertion by induction.

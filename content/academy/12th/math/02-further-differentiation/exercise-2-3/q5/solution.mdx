@@ -1,8 +1,141 @@
 ---
-title: "Exercise 2 3 — Question 5 (Solution)"
-description: "Worked solution for question 5."
+title: "Exercise 2.3 — Question 5 (Solution)"
+description: "Original, step-by-step worked solution."
+reference: "Class 12 Mathematics, Unit 2, printed page 48"
 ---
 
-## Solution
+### Part (i)
 
-### Question\n\nFind $y_2$ if:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## Apply the power rule twice
+
+$$
+\begin{aligned}
+y'&=4x^3-6x+4,\\
+y''&=\boxed{12x^2-6}.
+\end{aligned}
+$$
+
+### Part (ii)
+
+## Differentiate a logarithm
+
+For $y=\ln(2x+3)$, use the chain rule twice.
+
+$$
+\begin{aligned}
+y'&=\frac2{2x+3},\\
+y''&=-2(2x+3)^{-2}\cdot2
+=\boxed{-\frac4{(2x+3)^2}}.
+\end{aligned}
+$$
+
+The logarithm requires $2x+3>0$.
+
+### Part (iii)
+
+## Use the product rule twice
+
+For $y=x^3e^{2x}$,
+
+$$
+y'=e^{2x}(3x^2+2x^3).
+$$
+
+Differentiate this factored form:
+
+$$
+\begin{aligned}
+y''&=2e^{2x}(3x^2+2x^3)+e^{2x}(6x+6x^2)\\
+&=\boxed{e^{2x}(4x^3+12x^2+6x)}.
+\end{aligned}
+$$
+
+### Part (iv)
+
+## Implicit differentiation
+
+From $x^2-y^2=4$, differentiate to obtain $2x-2yy'=0$. Thus $y'=x/y$ if $y\ne0$. Differentiate again:
+
+$$
+y''=\frac{y-xy'}{y^2}
+=\frac{y^2-x^2}{y^3}
+=\boxed{-\frac4{y^3}},
+$$
+
+where the last equality uses the original equation.
+
+### Part (v)
+
+## Differentiate the ellipse implicitly
+
+The first derivative of $x^2-xy+y^2=7$ gives
+
+$$
+(2y-x)y'=y-2x.
+$$
+
+Differentiate this equation once more:
+
+$$
+(2y'-1)y'+(2y-x)y''=y'-2.
+$$
+
+Therefore,
+
+$$
+y''=\frac{-2+2y'-2(y')^2}{2y-x}.
+$$
+
+Substitute $y'=(y-2x)/(2y-x)$, then combine terms. The numerator simplifies using $x^2-xy+y^2=7$:
+
+$$
+\begin{aligned}
+y''&=-\frac{2[(2y-x)^2-(y-2x)(2y-x)+(y-2x)^2]}{(2y-x)^3}\\
+&=-\frac{6(x^2-xy+y^2)}{(2y-x)^3}
+=\boxed{-\frac{42}{(2y-x)^3}}.
+\end{aligned}
+$$
+
+This formula is valid wherever $2y-x\ne0$.
+
+### Part (vi)
+
+## Differentiate twice with respect to the parameter
+
+Given $x=a\cos t$ and $y=b\sin t$, we have $dx/dt=-a\sin t$ and $dy/dt=b\cos t$. For $a\ne0$ and $\sin t\ne0$,
+
+$$
+y'=\frac{dy/dt}{dx/dt}=-\frac ba\cot t.
+$$
+
+To find the second derivative, differentiate $y'$ with respect to $t$ and divide by $dx/dt$:
+
+$$
+\begin{aligned}
+\frac{d^2y}{dx^2}
+&=\frac{(b/a)\csc^2t}{-a\sin t}\\
+&=\boxed{-\frac{b}{a^2\sin^3t}}.
+\end{aligned}
+$$
+
+Unlike $d^2y/dt^2$, this is the derivative of the slope with respect to $x$.
+
+### Part (vii)
+
+## Differentiate the parametric equations
+
+With $x=t^2$ and $y=2t^3$,
+
+$$
+\frac{dx}{dt}=2t,\qquad \frac{dy}{dt}=6t^2.
+$$
+
+For $t\ne0$, the first derivative is $y'=3t$. Then,
+
+$$
+\frac{d^2y}{dx^2}
+=\frac{d(3t)/dt}{dx/dt}
+=\boxed{\frac3{2t}}.
+$$
+
+The second derivative formula excludes $t=0$, where the parameter derivative of $x$ vanishes.

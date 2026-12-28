@@ -1,10 +1,94 @@
 ---
 title: "Exercise 5.2 — Question 3"
-description: "Final answer."
+description: "Worked solution."
 ---
 
-## Answer
+## Solution
+
+Exercise 5.2 Q3
+
+Resolve $\frac{2x + 32}{(x - 2)(x^{2} + 2)^{2}}$ into partial fractions.
+
+:::note
+
+Case IV matching powers $x^{4}$ down to $x^{1}$ systematically.
+
+:::
+
+Case IV mixed form: $\frac{A}{x - 2} + \frac{Bx + C}{x^{2} + 2} + \frac{Dx + E}{(x^{2} + 2)^{2}}$.
+
+Clear:
 
 $$
-\boxed{\frac{2x+32}{(x-2)(x^2+2)^2}=\frac{1}{x-2}-\frac{x+2}{x^2+2}-\frac{6x+10}{(x^2+2)^2}}
+2x + 32 = A(x^{2} + 2)^{2} + (Bx + C)(x - 2)(x^{2} + 2) + (Dx + E)(x - 2)\text{.}
 $$
+
+Put $x = 2$:
+
+$$
+36 = A(36)
+$$
+
+$$
+\Rightarrow A = 1\text{.}
+$$
+
+Equate $x^{4}$:
+
+$$
+A + B = 0
+$$
+
+$$
+\Rightarrow B = -1. Equate x^{3}: C - 2B = 0
+$$
+
+$$
+\Rightarrow C = -2\text{.}
+$$
+
+Equate $x^{2}$:
+
+$$
+4A + 2B - 2C + D = 0
+$$
+
+$$
+\Rightarrow 4 - 2 + 4 + D = 0
+$$
+
+$$
+\Rightarrow D = -6\text{.}
+$$
+
+Equate $x^{1}$:
+
+$$
+2C - 4B + E - 2D = 2
+$$
+
+$$
+\Rightarrow -4 + 4 + E + 12 = 2
+$$
+
+$$
+\Rightarrow E = -10\text{.}
+$$
+
+Hence, the required result is $\frac{1}{x - 2} - \frac{x + 2}{x^{2} + 2} - \frac{2(3x + 5)}{(x^{2} + 2)^{2}}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{x - 2} - \frac{x + 2}{x^{2} + 2} - \frac{2(3x + 5)}{(x^{2} + 2)^{2}}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = \frac{32}{-8} = -4$; $RHS = -\frac{1}{2} - \frac{2}{2} - \frac{10}{4} = -4$ ✓!
+
+:::

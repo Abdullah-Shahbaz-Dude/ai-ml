@@ -1,0 +1,14 @@
+---
+title: "Exercise 4.2 — Question 3 (iii)"
+description: "Step-by-step solution."
+---
+
+## (iii)
+
+$$
+\begin{vmatrix}1&x&y z\\1&y&x z\\1&z&x y\end{vmatrix}=\begin{vmatrix}1&x&x^{2}\\1&y&y^{2}\\1&z&z^{2}\end{vmatrix}
+$$
+
+Let $P=x+y+z$ and $Q=xy+yz+zx$. The relations $yz=x^2-Px+Q$, $zx=y^2-Py+Q$, and $xy=z^2-Pz+Q$ hold by expansion.
+
+Thus apply $C_3\to C_3+PC_2-QC_1$. The new column 3 contains $x^2,y^2,z^2$. Such column additions preserve the determinant, proving the identity.

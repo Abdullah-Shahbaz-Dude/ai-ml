@@ -1,10 +1,72 @@
 ---
 title: "Exercise 5.1 — Question 5"
-description: "Final answer."
+description: "Worked solution."
 ---
 
-## Answer
+## Solution
+
+Exercise 5.1 Q5
+
+Resolve $\frac{x^{2} + 4x + 5}{(x + 1)(x^{2} + 5x + 6)}$ into partial fractions.
+
+:::note
+
+Factoring $x^{2} + 5x + 6$ gives three linear poles.
+
+:::
+
+Factor quadratic:
+
+$x^{2} + 5x + 6 = (x + 2)(x + 3). Proper (deg 2 < deg 3).$
 
 $$
-\boxed{\frac{x^2+4x+5}{(x+1)(x^2+5x+6)}=\frac{1}{x+1}-\frac{1}{x+2}+\frac{1}{x+3}}
+\text{Form:}\;\; \frac{A}{x + 1} + \frac{B}{x + 2} + \frac{C}{x + 3}\text{.}
 $$
+
+Put $x = -1$:
+
+$$
+\frac{1 - 4 + 5}{1 \cdot 2} = \frac{2}{2}
+$$
+
+$$
+\Rightarrow A = 1\text{.}
+$$
+
+Put $x = -2$:
+
+$$
+\frac{4 - 8 + 5}{(-1) \cdot 1} = \frac{1}{-1}
+$$
+
+$$
+\Rightarrow B = -1\text{.}
+$$
+
+Put $x = -3$:
+
+$$
+\frac{9 - 12 + 5}{(-2)(-1)} = \frac{2}{2}
+$$
+
+$$
+\Rightarrow C = 1\text{.}
+$$
+
+Hence, the required result is $\frac{1}{x + 1} - \frac{1}{x + 2} + \frac{1}{x + 3}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{x + 1} - \frac{1}{x + 2} + \frac{1}{x + 3}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Clean alternating unit residues (+1, −1, +1)! Check $x = 0$: $\frac{5}{6} = 1 - \frac{1}{2} + \frac{1}{3}$ ✓.
+
+:::

@@ -1,5 +1,18 @@
 ---
 title: Part (ii)
+description: "Step-by-step solution."
 ---
 
-**\( \dfrac{n(2n^2 + 9n - 11)}{6} \)**
+### (ii) $ u_n = n^2 + 2n - 3 $
+
+$$
+S_n = \sum k^2 + 2\sum k - 3\sum 1
+= \frac{n(n+1)(2n+1)}{6} + 2\cdot\frac{n(n+1)}{2} - 3n
+= \frac{n(n+1)(2n+1)}{6} + n(n+1) - 3n
+= \frac{n}{6}\Bigl[(n+1)(2n+1) + 6(n+1) - 18\Bigr]
+= \frac{n}{6}(2n^2 + n + 2n + 1 + 6n + 6 - 18)
+= \frac{n}{6}(2n^2 + 9n - 11)
+= \frac{n(2n^2 + 9n - 11)}{6}.
+$$
+
+**Answer:** $ \dfrac{n(2n^2 + 9n - 11)}{6} $

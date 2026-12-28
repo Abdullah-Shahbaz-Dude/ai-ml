@@ -21,6 +21,14 @@ This leads to a well-known fundamental theorem:
 > $$
 > However, the converse is not necessarily true: **a function can be continuous at a point without being differentiable there.**
 
+**Why differentiability implies continuity:** If $f'(a)$ is finite, write
+
+$$
+f(a+h)-f(a)=h\frac{f(a+h)-f(a)}{h}.
+$$
+
+As $h\to0$, the factor $h$ tends to zero and the difference quotient tends to the finite number $f'(a)$. Their product tends to zero, proving $\lim_{h\to0}f(a+h)=f(a)$.
+
 #### Non-Differentiability of $f(x) = |x|$ at $x = 0$
 
 Consider the absolute value function $f(x) = |x|$. Clearly, this function is continuous at $x = 0$ because:
@@ -55,7 +63,7 @@ This implies that the derivative of $f(x) = |x|$ does not exist at $x = 0$, and 
 
 In earlier sections, we established two basic formulas:
 1. **Constant Rule:** $\frac{d}{dx}(c) = 0$
-2. **Power Rule:** $\frac{d}{dx}(x^n) = n x^{n-1}$ for any real number $n$
+2. **Power Rule:** $\frac{d}{dx}(x^n) = n x^{n-1}$ for real $n$ and $x>0$ (and elsewhere where the power is differentiable).
 
 If $f$ is differentiable at $x$ and $c$ is a constant:
 $$
@@ -243,3 +251,16 @@ $$
 &= \frac{2x^4 + 6x^2 - 16x}{(x^2 + 1)^2}
 \end{aligned}
 $$
+
+
+## Composite powers (support for Exercise 13.2)
+
+Sometimes the power is applied to an entire expression rather than directly to $x$. For a differentiable inner function $g(x)$, the chain rule gives
+
+$$
+\frac{d}{dx}[g(x)]^n=n[g(x)]^{n-1}g'(x)
+$$
+
+where the powers involved are defined and differentiable. Notice the factor $g'(x)$: it captures the rate of change of the inner expression. For example, if $y=(3x+2)^4$, then $y'=12(3x+2)^3$.
+
+For a square root, rewrite $y=\sqrt{g(x)}=[g(x)]^{1/2}$ and obtain $y'=g'(x)/(2\sqrt{g(x)})$ wherever $g(x)>0$. If $g$ is itself a quotient, calculate its derivative using the quotient rule first.

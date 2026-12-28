@@ -1,5 +1,20 @@
 ---
 title: Part (viii)
+description: "Step-by-step solution."
 ---
 
-**\( \dfrac{n(n+1)(9n^2 + 13n + 2)}{12} \)**
+### (viii) $ 4\times 1^2 + 7\times 2^2 + 10\times 3^2 + \cdots $
+
+$$
+u_n = (3n+1)n^2 = 3n^3 + n^2.
+$$
+
+$$
+S_n = 3\left(\frac{n(n+1)}{2}\right)^2 + \frac{n(n+1)(2n+1)}{6}
+= \frac{3n^2(n+1)^2}{4} + \frac{n(n+1)(2n+1)}{6}
+= \frac{n(n+1)}{12}\Bigl[9n(n+1) + 2(2n+1)\Bigr]
+= \frac{n(n+1)}{12}(9n^2 + 9n + 4n + 2)
+= \frac{n(n+1)(9n^2 + 13n + 2)}{12}.
+$$
+
+**Answer:** $ \dfrac{n(n+1)(9n^2 + 13n + 2)}{12} $

@@ -1,12 +1,26 @@
 ---
-title: "Exercise 12 1 — Question 3 (ix)"
-description: "Solution for question 3 part ix."
+title: "Exercise 12.1 — Question 3 (ix)"
+description: "Worked mathematics explanation."
 ---
+
+## Method
+
+If substitution gives $0/0$, factor the numerator and denominator or multiply by a suitable conjugate. Cancellation is legitimate in a punctured neighborhood (not at the excluded point).
 
 ### (ix)
 
 $\lim_{x \to a}\dfrac{x^n - a^n}{x^m - a^m}$
 
-## Solution
+For positive integers $m,n$ and $a\ne0$, use the difference-of-powers factorization:
 
-Content coming soon. Replace this with the worked solution for this part.
+$$
+x^k-a^k=(x-a)\sum_{j=0}^{k-1}x^{k-1-j}a^j.
+$$
+
+ After cancellation the numerator tends to $na^{n-1}$ and denominator to $ma^{m-1}$, giving
+
+$$
+\boxed{\frac nm a^{n-m}}.
+$$
+
+ If $a=0$, the quotient is $x^{n-m}$: zero for $n>m$, one for $n=m$, and no finite limit for $n<m$.

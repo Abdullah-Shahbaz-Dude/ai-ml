@@ -1,12 +1,13 @@
 ---
-title: "Exercise 8 1 — Question 1 (vii)"
-description: "Solution for question 1 part vii."
+title: "Exercise 8.1 — Question 1 (vii)"
 ---
-
-### (vii)
-
-$r + r^2 + r^3 + \cdots + r^n = \dfrac{r(1-r^n)}{1-r}$, $(r \neq 1)$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+**Base case:** For $n=1$, $r=r(1-r)/(1-r)$.
+
+**Induction hypothesis:** Assume $S_k=r(1-r^k)/(1-r)$, $r\ne1$.
+
+**Inductive step:** $S_{k+1}=\frac{r-r^{k+1}}{1-r}+r^{k+1}=\frac{r-r^{k+2}}{1-r}$.
+
+The base and step prove the assertion by induction.

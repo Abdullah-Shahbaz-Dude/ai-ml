@@ -5,15 +5,62 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Let:
+Exercise 5.1 Q7
+
+Resolve $\frac{3x^{2} - 12x + 11}{(x - 1)(x - 2)(x - 3)}$ into partial fractions.
+
+:::note
+
+Symmetric logarithmic-derivative decomposition with $A = B = C = 1$.
+
+:::
+
+Proper (deg $2 < deg$ 3). Form: $\frac{A}{x - 1} + \frac{B}{x - 2} + \frac{C}{x - 3}$.
+
+Put $x = 1$:
 
 $$
-\frac{3x^2-12x+11}{(x-1)(x-2)(x-3)}
-=\frac{A}{x-1}+\frac{B}{x-2}+\frac{C}{x-3}
+\frac{3 - 12 + 11}{(-1)(-2)} = \frac{2}{2}
 $$
 
-Solving gives $A=1$, $B=1$, $C=1$.
+$$
+\Rightarrow A = 1\text{.}
+$$
+
+Put $x = 2$:
 
 $$
-\boxed{\frac{3x^2-12x+11}{(x-1)(x-2)(x-3)}=\frac{1}{x-1}+\frac{1}{x-2}+\frac{1}{x-3}}
+\frac{12 - 24 + 11}{(1)(-1)} = -\frac{1}{-1}
 $$
+
+$$
+\Rightarrow B = 1\text{.}
+$$
+
+Put $x = 3$:
+
+$$
+\frac{27 - 36 + 11}{(2)(1)} = \frac{2}{2}
+$$
+
+$$
+\Rightarrow C = 1\text{.}
+$$
+
+Hence, the required result is $\frac{1}{x - 1} + \frac{1}{x - 2} + \frac{1}{x - 3}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{x - 1} + \frac{1}{x - 2} + \frac{1}{x - 3}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Notice the numerator is literally the derivative of the denominator (x−1)(x−2)(x−3)! That always gives all residues = 1.
+
+:::

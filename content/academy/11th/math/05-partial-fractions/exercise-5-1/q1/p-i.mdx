@@ -1,10 +1,62 @@
 ---
 title: "Exercise 5.1 — Question 1"
-description: "Final answer."
+description: "Worked solution."
 ---
 
-## Answer
+## Solution
+
+Exercise 5.1 Q1
+
+Resolve $\frac{2}{x^{2} - 1}$ into partial fractions.
+
+:::note
+
+Case I resolution of $\frac{2}{x^{2} - 1}$.
+
+:::
+
+Proper fraction (deg $0 < deg$ 2). Factor:
 
 $$
-\boxed{\frac{2}{x^2-1}=\frac{1}{x-1}-\frac{1}{x+1}}
+x^{2} - 1 = (x - 1)(x + 1)\text{.}
 $$
+
+Form:
+
+$$
+\frac{2}{(x - 1)(x + 1)} = \frac{A}{x - 1} + \frac{B}{x + 1}
+$$
+
+$$
+\Rightarrow 2 = A(x + 1) + B(x - 1)\text{.}
+$$
+
+Put $x = 1$:
+
+$$
+2 = 2A
+$$
+
+$\Rightarrow A = 1. Put x = -1: 2 = -2B$
+
+$$
+\Rightarrow B = -1\text{.}
+$$
+
+Hence, the required result is $\frac{1}{x - 1} - \frac{1}{x + 1}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{x - 1} - \frac{1}{x + 1}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = -2$; $RHS = -1 - 1 = -2$ ✓.
+
+:::

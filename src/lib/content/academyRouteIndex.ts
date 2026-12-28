@@ -68,13 +68,13 @@ function partSlugForLabel(label: string): string {
     return `p${numeric}`;
   }
   const romanMap: Record<string, number> = {
-    i: 1,
-    v: 5,
-    x: 10,
-    l: 50,
-    c: 100,
-    d: 500,
-    m: 1000,
+    I: 1,
+    V: 5,
+    X: 10,
+    L: 50,
+    C: 100,
+    D: 500,
+    M: 1000,
   };
   const upper = labelRaw.toUpperCase();
   if (/^[IVXLCDM]+$/.test(upper)) {
@@ -208,11 +208,23 @@ function buildAcademyRouteCatalog(): AcademyRouteCatalog {
               const partLabel = String(p.label ?? "").trim().toLowerCase();
               if (!partLabel) continue;
               questionsLegacyParts.push({ ...base, q: qStr, part: partLabel });
+              const canonicalPartSlug = partSlugForLabel(p.label);
               questionsSlugParts.push({
                 ...base,
                 qSlug,
-                pSlug: partSlugForLabel(p.label),
+                pSlug: canonicalPartSlug,
               });
+              // Retain the original letter-based URLs that older route
+              // catalogs generated, while also serving the numeric links used
+              // by the exercise and part navigation components.
+              const legacyPartSlug = `p${encodeURIComponent(partLabel)}`;
+              if (legacyPartSlug !== canonicalPartSlug) {
+                questionsSlugParts.push({
+                  ...base,
+                  qSlug,
+                  pSlug: legacyPartSlug,
+                });
+              }
             }
           }
         }

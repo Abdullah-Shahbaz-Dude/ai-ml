@@ -1,8 +1,35 @@
 ---
-title: "Exercise 2 1 — Question 13 (Solution)"
-description: "Worked solution for question 13."
+title: "Exercise 2.1 — Question 13 (Solution)"
+description: "Original, step-by-step worked solution."
+reference: "Class 12 Mathematics, Unit 2, printed page 41"
 ---
 
-## Solution
+### Part (i)
 
-### Question\n\nFind $\dfrac{dy}{dx}$ for the following parametric equations:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## Use the parameter derivatives
+
+$$
+\frac{dx}{dt}=2\sin t\cos t=\sin 2t,
+\qquad \frac{dy}{dt}=-2\sin 2t.
+$$
+
+Where $\sin 2t\ne0$, their ratio is $\boxed{-2}$. In fact, $y=\cos 2t=1-2\sin^2t=1-2x$, so the curve is a straight line of slope $-2$.
+
+### Part (ii)
+
+## Differentiate each square root
+
+For $x=\sqrt{1+\sec t}$ and $y=\sqrt{\tan t}$,
+
+$$
+\frac{dx}{dt}=\frac{\sec t\tan t}{2\sqrt{1+\sec t}},\qquad
+\frac{dy}{dt}=\frac{\sec^2t}{2\sqrt{\tan t}}.
+$$
+
+Dividing,
+
+$$
+\boxed{\frac{dy}{dx}=\frac{\sec t\sqrt{1+\sec t}}{\tan t\sqrt{\tan t}}}.
+$$
+
+This calculation requires positive radicands and a nonzero $dx/dt$.

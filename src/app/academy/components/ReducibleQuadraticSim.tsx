@@ -204,7 +204,7 @@ const PRESETS: Record<ReduciblePresetKey, PresetConfig> = {
     svgBounds: { xMin: -0.2, xMax: 1.5, yMin: -6, yMax: 12 },
   },
   "q1-v": {
-    title: "Q1 (v): Radical Substitution Equation",
+    title: "Q1 (vi): Radical Substitution Equation",
     badge: "Radical Substitution u = √(x² + 5x + 1)",
     equationLatex: "3x^2 + 15x - 2\\sqrt{x^2 + 5x + 1} = 2",
     solutionLatex: "x = \\frac{1}{3}, \\; -\\frac{16}{3}",
@@ -242,7 +242,7 @@ const PRESETS: Record<ReduciblePresetKey, PresetConfig> = {
     svgBounds: { xMin: -7, xMax: 2, yMin: -4, yMax: 15 },
   },
   "q1-vi": {
-    title: "Q1 (vi): Double Radical with Extraneous Root",
+    title: "Q1 (vii): Double Radical with Extraneous Root",
     badge: "Extraneous Root Showcase",
     equationLatex: "\\sqrt{2x + 8} + \\sqrt{x + 5} = 7",
     solutionLatex: "x = 4 \\quad (x = 284 \\text{ is extraneous})",
@@ -281,7 +281,7 @@ const PRESETS: Record<ReduciblePresetKey, PresetConfig> = {
     svgBounds: { xMin: -4, xMax: 15, yMin: 0, yMax: 10 },
   },
   "q1-vii": {
-    title: "Q1 (vii): Radical with Constant Shift",
+    title: "Q1 (viii): Radical with Constant Shift",
     badge: "Double Radical with Constant",
     equationLatex: "\\sqrt{3x + 4} = 2 + \\sqrt{2x - 4}",
     solutionLatex: "x = 4, \\; 20",
@@ -321,7 +321,7 @@ const PRESETS: Record<ReduciblePresetKey, PresetConfig> = {
     svgBounds: { xMin: 2, xMax: 24, yMin: 0, yMax: 10 },
   },
   "q1-viii": {
-    title: "Q1 (viii): Radical Difference Equation",
+    title: "Q1 (x): Radical Difference Equation",
     badge: "Radical Difference = Constant",
     equationLatex: "\\sqrt{x + 5} - \\sqrt{x - 3} = 2",
     solutionLatex: "x = 4",

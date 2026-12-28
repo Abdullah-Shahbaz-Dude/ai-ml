@@ -1,0 +1,19 @@
+---
+title: "Exercise 4.2 — Question 3 (ix)"
+description: "Step-by-step solution."
+---
+
+## (ix)
+
+$$
+\begin{vmatrix}a - b - c&2 a&2 a\\2 b&- a + b - c&2 b\\2 c&2 c&- a - b + c\end{vmatrix}=\left(a + b + c\right)^{3}
+$$
+
+Let $S=a+b+c$. The diagonal entries can be written $2a-S$, $2b-S$, $2c-S$. Subtract column 1 from columns 2 and 3, then factor $S$ from each changed column:
+$$
+D=S^2\begin{vmatrix}2a-S&1&1\\2b&-1&0\\2c&0&-1\end{vmatrix}.
+$$
+Adding rows 2 and 3 to row 1 produces $(S,0,0)$. Expansion gives
+$$
+D=S^2\cdot S\cdot(-1)(-1)=\boxed{(a+b+c)^3}.
+$$

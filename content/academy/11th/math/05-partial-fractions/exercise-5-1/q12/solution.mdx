@@ -5,26 +5,44 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Let:
+Exercise 5.1 Q12
+
+Resolve $\frac{3x^{2} + 4x - 5}{(x - 1)^{3}}$ into partial fractions.
+
+:::note
+
+Pure-power shift $u = x - 1$ gives $A = 3$, $B = 10$, $C = 2$ instantly.
+
+:::
+
+Use pure-power shift $u = x - 1$ (so $x = u + 1$).
+
+Expand numerator:
 
 $$
-\frac{3x^2+4x-5}{(x-1)^3}=\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{(x-1)^3}
+3(u + 1)^{2} + 4(u + 1) - 5 = 3u^{2} + 6u + 3 + 4u + 4 - 5 = 3u^{2} + 10u + 2\text{.}
 $$
 
-Multiply by $(x-1)^3$:
+Divide by $u^{3}$:
 
 $$
-3x^2+4x-5=A(x-1)^2+B(x-1)+C
+\frac{3}{u} + \frac{10}{u^{2}} + \frac{2}{u^{3}.} Replace u = x - 1\text{.}
 $$
 
-Solving gives:
+Hence, the required result is $\frac{3}{x - 1} + \frac{10}{(x - 1)^{2}} + \frac{2}{(x - 1)^{3}}$.
+
+:::important
+
+**Official answer**
 
 $$
-A=3,\quad B=10,\quad C=2
+\frac{3}{x - 1} + \frac{10}{(x - 1)^{2}} + \frac{2}{(x - 1)^{3}}
 $$
 
-Hence:
+:::
 
-$$
-\boxed{\frac{3x^2+4x-5}{(x-1)^3}=\frac{3}{x-1}+\frac{10}{(x-1)^2}+\frac{2}{(x-1)^3}}
-$$
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = -\frac{5}{-1} = 5$; $RHS = -3 + 10 - 2 = 5$ ✓.
+
+:::

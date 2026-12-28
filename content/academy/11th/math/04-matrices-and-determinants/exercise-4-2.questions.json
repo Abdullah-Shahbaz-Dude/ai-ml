@@ -1,6 +1,120 @@
 {
   "questions": [
     {
+      "number": 1,
+      "statement": "Compute each determinant.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\begin{vmatrix}1&-2&-4\\\\3&-1&-3\\\\-2&3&2\\end{vmatrix}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\begin{vmatrix}a + b&a - b&a\\\\a&a + b&a - b\\\\a - b&a&a + b\\end{vmatrix}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\begin{vmatrix}2 x&x&x\\\\y&2 y&y\\\\z&z&2 z\\end{vmatrix}$"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "statement": "Establish the determinant identities without direct expansion.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\begin{vmatrix}7&8&9\\\\5&6&7\\\\2&3&4\\end{vmatrix}=0$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\begin{vmatrix}5&6&-1\\\\2&2&0\\\\2&-8&10\\end{vmatrix}=0$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\begin{vmatrix}- a&0&b\\\\0&a&- c\\\\c&- b&0\\end{vmatrix}=0$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\begin{vmatrix}l&m + n&1\\\\m&l + n&1\\\\n&l + m&1\\end{vmatrix}=0$"
+        },
+        {
+          "label": "v",
+          "text": "$\\begin{vmatrix}2&1&3 x\\\\2&3&9 x\\\\3&5&15 x\\end{vmatrix}=0$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\begin{vmatrix}b c&a&a^{2}\\\\a c&b&b^{2}\\\\a b&c&c^{2}\\end{vmatrix}=\\begin{vmatrix}1&a^{2}&a^{3}\\\\1&b^{2}&b^{3}\\\\1&c^{2}&c^{3}\\end{vmatrix}$"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "statement": "Establish each identity using determinant properties.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\begin{vmatrix}3&5&0\\\\5&25&10\\\\7&25&1\\end{vmatrix}=25\\begin{vmatrix}3&1&0\\\\1&1&2\\\\7&5&1\\end{vmatrix}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\begin{vmatrix}a + x&a&a\\\\a&a + x&a\\\\a&a&a + x\\end{vmatrix}=x^{2} \\left(3 a + x\\right)$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\begin{vmatrix}1&x&y z\\\\1&y&x z\\\\1&z&x y\\end{vmatrix}=\\begin{vmatrix}1&x&x^{2}\\\\1&y&y^{2}\\\\1&z&z^{2}\\end{vmatrix}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\begin{vmatrix}1&x&x^{2}\\\\1&y&y^{2}\\\\1&z&z^{2}\\end{vmatrix}=\\left(- x + z\\right) \\left(x - y\\right) \\left(y - z\\right)$"
+        },
+        {
+          "label": "v",
+          "text": "$\\begin{vmatrix}1&1&1\\\\a + 1&b + 1&c + 1\\\\\\left(a + 1\\right)^{2}&\\left(b + 1\\right)^{2}&\\left(c + 1\\right)^{2}\\end{vmatrix}=\\left(- a + c\\right) \\left(a - b\\right) \\left(b - c\\right)$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\begin{vmatrix}a^{2} + b^{2}&c^{2}&c^{2}\\\\a^{2}&b^{2} + c^{2}&a^{2}\\\\b^{2}&b^{2}&a^{2} + c^{2}\\end{vmatrix}=4 a^{2} b^{2} c^{2}$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\begin{vmatrix}a&b&c\\\\b + c&a + c&a + b\\\\a + b&b + c&a + c\\end{vmatrix}=a^{3} - 3 a b c + b^{3} + c^{3}$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\begin{vmatrix}a + t&a&a\\\\b&b + t&b\\\\c&c&c + t\\end{vmatrix}=t^{2} \\left(a + b + c + t\\right)$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\begin{vmatrix}a - b - c&2 a&2 a\\\\2 b&- a + b - c&2 b\\\\2 c&2 c&- a - b + c\\end{vmatrix}=\\left(a + b + c\\right)^{3}$"
+        },
+        {
+          "label": "x",
+          "text": "$\\begin{vmatrix}y + z&x + z&x + y\\\\x&y&z\\\\x^{2}&y^{2}&z^{2}\\end{vmatrix}=\\left(- x + z\\right) \\left(x - y\\right) \\left(y - z\\right) \\left(x + y + z\\right)$"
+        },
+        {
+          "label": "xi",
+          "text": "$\\begin{vmatrix}1&1&1\\\\a^{2} + 1&b^{2} + 1&c^{2} + 1\\\\a^{3} + a&b^{3} + b&c^{3} + c\\end{vmatrix}=\\left(- a + c\\right) \\left(a - b\\right) \\left(b - c\\right) \\left(a b + a c + b c - 1\\right)$"
+        },
+        {
+          "label": "xii",
+          "text": "$\\begin{vmatrix}a + 1&1&1\\\\1&b + 1&1\\\\1&1&c + 1\\end{vmatrix}=a b c + a b + a c + b c$"
+        },
+        {
+          "label": "xiii",
+          "text": "$\\begin{vmatrix}1&a&a^{2} - b c\\\\1&b&- a c + b^{2}\\\\1&c&- a b + c^{2}\\end{vmatrix}=0$"
+        },
+        {
+          "label": "xiv",
+          "text": "$\\begin{vmatrix}2x+3&x+2&x+a\\\\2x+5&x+3&x+b\\\\2x+7&x+4&x+c\\end{vmatrix}=0,\\quad 2b=a+c$"
+        },
+        {
+          "label": "xv",
+          "text": "$\\begin{vmatrix}a&b&c\\\\c&a&b\\\\b&c&a\\end{vmatrix}=(a+b+c)(a+b\\omega+c\\omega^2)(a+b\\omega^2+c\\omega)$ where $\\omega$ is a nonreal cube root of unity."
+        }
+      ]
+    },
+    {
       "number": 4,
       "statement": "If $A=\\begin{bmatrix}1&2&-3\\\\0&-5&0\\\\-2&-2&7\\end{bmatrix}$ and $B=\\begin{bmatrix}-5&-2&5\\\\-3&-1&4\\\\-2&-1&2\\end{bmatrix}$, then find:",
       "parts": [

@@ -1,12 +1,24 @@
 ---
-title: "Exercise 2 1 — Question 16 (iii)"
-description: "Solution for question 16 part iii."
+title: "Exercise 2.1 — Question 16 (iii)"
+description: "Worked solution for part iii."
+reference: "Class 12 Mathematics, Unit 2, printed page 41"
 ---
 
-### (iii)
+## Split the sum
 
-$\cot^{-1} \left( \sqrt{x} \right) + \sqrt{\cot^{-1} x}$
+With the standard decreasing real inverse cotangent branch, $(\cot^{-1}u)'=-u'/(1+u^2)$. Apply this rule to both terms.
 
-## Solution
+$$
+\begin{aligned}
+\frac{d}{dx}\cot^{-1}(\sqrt{x})&=-\frac1{2\sqrt{x}(1+x)},\\
+\frac{d}{dx}\sqrt{\cot^{-1}x}&=-\frac1{2(1+x^2)\sqrt{\cot^{-1}x}}.
+\end{aligned}
+$$
 
-Content coming soon. Replace this with the worked solution for this part.
+Their sum is
+
+$$
+\boxed{-\frac1{2\sqrt{x}(1+x)}-\frac1{2(1+x^2)\sqrt{\cot^{-1}x}}}.
+$$
+
+Use the formula for $x>0$ on the stated branch.

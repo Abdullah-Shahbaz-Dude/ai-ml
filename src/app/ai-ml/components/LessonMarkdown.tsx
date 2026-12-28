@@ -9,6 +9,7 @@ import MermaidDiagram from "@/app/ai-ml/components/MermaidDiagram";
 import Tabs from "@/app/ai-ml/components/Tabs";
 import dynamic from "next/dynamic";
 import CollapsibleSimCard from "@/app/academy/components/CollapsibleSimCard";
+import { academicCardMeta } from "@/app/academy/components/academicCardMeta";
 import type { LessonSimAttrs } from "./lessonSimTypes";
 
 const LessonMarkdownSimRenderer = dynamic(
@@ -22,6 +23,7 @@ type Props = {
   headingId: (text: string) => string;
   hideSimulations?: boolean;
   collapseSimulationsByDefault?: boolean;
+  variant?: "classic" | "academic";
 };
 
 function normalizeText(children: unknown): string {
@@ -492,7 +494,9 @@ const LessonMarkdown = memo(function LessonMarkdown({
   headingId,
   hideSimulations = false,
   collapseSimulationsByDefault = false,
+  variant = "classic",
 }: Props) {
+  const academic = variant === "academic";
   const normalized = normalizeDisplayMath(
     markdown
       .replace(/^\s*#\s+.*\n+/, "")
@@ -519,8 +523,14 @@ const LessonMarkdown = memo(function LessonMarkdown({
     },
     h3: (props: any) => {
       const txt = normalizeText(props.children);
-      return <h3 id={headingId(txt)}>{props.children}</h3>;
+      return <h3 id={headingId(txt)} data-academic-example={academic && /^Example\s+\d/i.test(txt) ? true : undefined}>{props.children}</h3>;
     },
+    ...(academic ? {
+      p: (props: any) => <p data-academic-solution={/^Solution$/.test(normalizeText(props.children).trim()) ? true : undefined}>{props.children}</p>,
+      ol: (props: any) => <ol start={props.start} data-academic-steps>{props.children}</ol>,
+      tbody: (props: any) => <tbody role="rowgroup">{props.children}</tbody>,
+      tr: (props: any) => <tr role="row">{props.children}</tr>,
+    } : {}),
     hr: () => <hr className="my-10" />,
     img: (props: any) => (
       <span className="not-prose my-6 block mx-auto max-w-lg rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#111827] p-3 shadow-[0_6px_20px_rgba(15,23,42,0.06)]">
@@ -537,19 +547,23 @@ const LessonMarkdown = memo(function LessonMarkdown({
         ) : null}
       </span>
     ),
-    table: ({ children }: any) => (
+    table: ({ children }: any) => academic ? (
+      <div data-academic-table className="not-prose">
+        <table role="table">{children}</table>
+      </div>
+    ) : (
       <div className="not-prose my-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-2xs">
         <table className="w-full border-collapse text-sm">{children}</table>
       </div>
     ),
     thead: ({ children }: any) => (
-      <thead className="bg-slate-50 border-b border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider">{children}</thead>
+      <thead role={academic ? "rowgroup" : undefined} className={academic ? undefined : "bg-slate-50 border-b border-slate-200 text-slate-800 text-xs font-bold uppercase tracking-wider"}>{children}</thead>
     ),
     th: ({ children }: any) => (
-      <th className="px-4 py-3.5 text-left font-bold">{children}</th>
+      <th scope={academic ? "col" : undefined} role={academic ? "columnheader" : undefined} className={academic ? undefined : "px-4 py-3.5 text-left font-bold"}>{children}</th>
     ),
     td: ({ children }: any) => (
-      <td className="px-4 py-3.5 align-middle text-slate-700 border-t border-slate-100">{children}</td>
+      <td role={academic ? "cell" : undefined} className={academic ? undefined : "px-4 py-3.5 align-middle text-slate-700 border-t border-slate-100"}>{children}</td>
     ),
     pre: (props: any) => {
       const child = Array.isArray(props.children)
@@ -649,6 +663,42 @@ const LessonMarkdown = memo(function LessonMarkdown({
         if (block.type === "details") {
           const kind = block.kind ?? "default";
           const isCollapsible = block.collapsible !== false;
+
+          if (academic) {
+            const card = academicCardMeta(kind, block.title, block.content);
+            const header = (
+              <>
+                <span data-academic-tag>
+                  <span aria-hidden="true" className="material-symbols-outlined">{card.icon}</span>
+                  {card.label}
+                </span>
+                <span data-academic-title role="heading" aria-level={4}>{renderMathLabel(card.title)}</span>
+              </>
+            );
+            const body = (
+              <div data-academic-body>
+                {card.layout === "combine" ? (
+                  <div data-academic-flow aria-label="Combine from simple fractions to one fraction; resolve in reverse">
+                    <span data-direction="combine"><span>Combine</span><span aria-hidden="true">→</span><span>One fraction</span></span>
+                    <span data-direction="resolve"><span>Simple fractions</span><span aria-hidden="true">←</span><span>Resolve</span></span>
+                  </div>
+                ) : null}
+                <LessonMarkdown markdown={card.content} headingId={headingId} hideSimulations={hideSimulations} variant={variant} />
+              </div>
+            );
+            return isCollapsible ? (
+              <details key={`academic-details-${idx}`} data-academic-card data-tone={card.tone} data-layout={card.layout} open={block.defaultOpen}>
+                <summary data-academic-heading>{header}<span aria-hidden="true" data-academic-chevron className="material-symbols-outlined">expand_more</span></summary>
+                {body}
+              </details>
+            ) : (
+              <section key={`academic-card-${idx}`} data-academic-card data-tone={card.tone} data-layout={card.layout}>
+                <header data-academic-heading>{header}</header>
+                {body}
+              </section>
+            );
+          }
+
 
           const themes: Record<
             string,
@@ -823,6 +873,7 @@ const LessonMarkdown = memo(function LessonMarkdown({
                   markdown={block.content}
                   headingId={headingId}
                   hideSimulations={hideSimulations}
+                  variant={variant}
                 />
               </div>
             </div>
@@ -841,6 +892,7 @@ const LessonMarkdown = memo(function LessonMarkdown({
                   markdown={block.content}
                   headingId={headingId}
                   hideSimulations={hideSimulations}
+                  variant={variant}
                 />
               </div>
               <div

@@ -5,32 +5,38 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Let:
+Exercise 5.1 Q10
+
+Resolve $\frac{x + 1}{(x - 1)^{2}}$ into partial fractions.
+
+:::note
+
+Direct numerator rewrite for double linear factor.
+
+:::
+
+Case II proper fraction. Rewrite $x + 1 = (x - 1) + 2$.
+
+Divide term-by-term by $(x - 1)^{2}$:
 
 $$
-\frac{x+1}{(x-1)^2}=\frac{A}{x-1}+\frac{B}{(x-1)^2}
+\frac{x - 1}{(x - 1)^{2}} + \frac{2}{(x - 1)^{2}} = \frac{1}{x - 1} + \frac{2}{(x - 1)^{2}}\text{.}
 $$
 
-Multiply by $(x-1)^2$:
+Hence, the required result is $\frac{1}{x - 1} + \frac{2}{(x - 1)^{2}}$.
+
+:::important
+
+**Official answer**
 
 $$
-x+1=A(x-1)+B
+\frac{1}{x - 1} + \frac{2}{(x - 1)^{2}}
 $$
 
-Put $x=1$:
+:::
 
-$$
-2=B
-$$
+:::tip
 
-Compare coefficients of $x$:
+**Easy tip:** Check at $x = 0$: $LHS = \frac{1}{1} = 1$; $RHS = -1 + 2 = 1$ ✓.
 
-$$
-1=A
-$$
-
-Hence:
-
-$$
-\boxed{\frac{x+1}{(x-1)^2}=\frac{1}{x-1}+\frac{2}{(x-1)^2}}
-$$
+:::
