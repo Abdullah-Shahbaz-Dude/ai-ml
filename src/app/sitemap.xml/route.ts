@@ -146,6 +146,8 @@ export async function GET() {
   add("/privacy", 0.5, "monthly");
   add("/terms", 0.5, "monthly");
 
+  add("/derivations", 0.85, "weekly");
+
   // 2. Board Practicals & Viva Pages
   for (const practical of PRACTICALS) {
     add(`/practicals/${practical.slug}`, 0.8, "weekly");

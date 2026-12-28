@@ -113,6 +113,13 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "Tracker",
       },
       {
+        title: "Derivation & Proof Builder",
+        desc: "Guided BISE step marking for Physics & Math proofs",
+        href: "/derivations",
+        icon: "functions",
+        badge: "Board",
+      },
+      {
         title: "Paper Presentation Grader",
         desc: "Snap a handwritten answer sheet for BISE presentation marks",
         href: "/paper-grader",
@@ -1599,28 +1606,40 @@ export default function Header() {
                         })}
                       </div>
 
-                      <div className="mt-3 pt-3 border-t border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between text-[11px] bg-slate-50 dark:bg-[#0E0E0E] -mx-4 -mb-4 p-3 rounded-b-2xl">
-                        <span className="text-slate-600 dark:text-slate-400 font-medium">
-                          {selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
-                            ? "Preparing for Cambridge CAIE Exams?"
-                            : "Preparing for FBISE or Punjab Boards?"}
-                        </span>
-                        <Link
-                          href={
-                            selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
-                              ? `/academy/${selectedStemGrade}`
-                              : `/academy/exam-prep?grade=${selectedStemGrade}`
-                          }
-                          onClick={() => setStemDropdownOpen(false)}
-                          className="font-bold text-[#0F172A] dark:text-white hover:text-[#00D2B4] dark:hover:text-[#00D2B4] inline-flex items-center gap-1 transition-colors"
-                        >
-                          <span>
+                      <div className="mt-3 pt-3 border-t border-slate-100 dark:border-[#1F1F1F] flex flex-col gap-2 text-[11px] bg-slate-50 dark:bg-[#0E0E0E] -mx-4 -mb-4 p-3 rounded-b-2xl">
+                        <div className="flex items-center justify-between">
+                          <span className="text-slate-600 dark:text-slate-400 font-medium">
                             {selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
-                              ? "Classified Past Papers & Schemes"
-                              : "Past Papers & Formulas"}
+                              ? "Preparing for Cambridge CAIE Exams?"
+                              : "Preparing for FBISE or Punjab Boards?"}
                           </span>
-                          <span className="text-[#00D2B4]">→</span>
-                        </Link>
+                          <Link
+                            href={
+                              selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
+                                ? `/academy/${selectedStemGrade}`
+                                : `/academy/exam-prep?grade=${selectedStemGrade}`
+                            }
+                            onClick={() => setStemDropdownOpen(false)}
+                            className="font-bold text-[#0F172A] dark:text-white hover:text-[#00D2B4] dark:hover:text-[#00D2B4] inline-flex items-center gap-1 transition-colors"
+                          >
+                            <span>
+                              {selectedStemGrade === "o-level" || selectedStemGrade === "a-level"
+                                ? "Classified Past Papers & Schemes"
+                                : "Past Papers & Formulas"}
+                            </span>
+                            <span className="text-[#00D2B4]">→</span>
+                          </Link>
+                        </div>
+                        {selectedStemGrade !== "o-level" && selectedStemGrade !== "a-level" && (
+                          <Link
+                            href="/derivations"
+                            onClick={() => setStemDropdownOpen(false)}
+                            className="inline-flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 hover:text-[#00D2B4]"
+                          >
+                            Derivation & Proof Builder
+                            <span className="text-[#00D2B4]">→</span>
+                          </Link>
+                        )}
                       </div>
                     </div>
                   )}

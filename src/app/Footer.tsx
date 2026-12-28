@@ -293,6 +293,12 @@ export default function Footer() {
               PRACTICE
             </Link>
             <Link
+              href="/derivations"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              DERIVATIONS
+            </Link>
+            <Link
               href="/blog"
               className="hover:text-[#00D2B4] transition-colors font-bold text-[#0F172A]"
             >
