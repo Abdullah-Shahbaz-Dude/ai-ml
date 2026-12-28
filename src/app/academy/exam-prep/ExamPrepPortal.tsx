@@ -37,6 +37,13 @@ import {
 import { COMPREHENSIVE_MCQ_BANK, BoardMcq } from "@/lib/content/examMcqBank";
 import { parseMathMarkdown } from "@/lib/katexHelper";
 import {
+  inferErrorType,
+  logMistake,
+  mapExamPrepBoard,
+  mapExamPrepClass,
+  mapExamPrepSubject,
+} from "@/lib/mistakeBank";
+import {
   mapExamClassToGrade,
   readStudentProfile,
   recordQuizAttempt,
@@ -248,10 +255,33 @@ export function ExamPrepPortal() {
     };
   }, [mockStarted, mockFinished, timerMode]);
 
+  const captureExamPrepMistake = (mcq: BoardMcq, selectedIdx: number) => {
+    if (selectedIdx === mcq.correctAnswer) return;
+    try {
+      logMistake({
+        question: mcq.question,
+        topic: mcq.chapter,
+        subject: mapExamPrepSubject(mcq.subject),
+        classLevel: mapExamPrepClass(mcq.classLevel),
+        board: mapExamPrepBoard(selectedBoard),
+        wrongAnswer: mcq.options[selectedIdx] ?? "",
+        correctAnswer: mcq.options[mcq.correctAnswer] ?? "",
+        explanation: mcq.explanation,
+        errorType: inferErrorType(mcq.question, mcq.explanation),
+        source: "exam-prep",
+        sourceId: `exam-prep:${mcq.id}`,
+      });
+    } catch {
+      // Never interrupt the quiz if Mistake Bank storage is unavailable.
+    }
+  };
+
   // Drill handlers
   const handleSelectDrillOption = (mcqId: string, optIdx: number) => {
     setDrillAnswers((prev) => ({ ...prev, [mcqId]: optIdx }));
     setDrillRevealed((prev) => ({ ...prev, [mcqId]: true }));
+    const mcq = COMPREHENSIVE_MCQ_BANK.find((item) => item.id === mcqId);
+    if (mcq) captureExamPrepMistake(mcq, optIdx);
   };
 
   const drillScore = useMemo(() => {
@@ -292,6 +322,16 @@ export function ExamPrepPortal() {
     if (timerRef.current) clearInterval(timerRef.current);
     setMockFinished(true);
   };
+
+  useEffect(() => {
+    if (!mockFinished) return;
+    filteredMcqs.forEach((mcq) => {
+      const selected = mockAnswers[mcq.id];
+      if (typeof selected === "number") captureExamPrepMistake(mcq, selected);
+    });
+    // Capture once when a mock paper is submitted or times out.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mockFinished]);
 
   const mockScore = useMemo(() => {
     let correct = 0;
@@ -443,6 +483,13 @@ export function ExamPrepPortal() {
                   className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white"
                 >
                   Open past-paper frequency radar & AI test session
+                  <span className="text-[#00D2B4]">→</span>
+                </Link>
+                <Link
+                  href="/mistakes"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] dark:border-[#2A2A2A] dark:bg-[#121212] dark:text-white"
+                >
+                  Open Mistake Bank
                   <span className="text-[#00D2B4]">→</span>
                 </Link>
                 <Link
