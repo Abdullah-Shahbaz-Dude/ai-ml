@@ -75,14 +75,16 @@ export const SAMPLE_TEACHER_CLASS: TeacherClass = {
   ],
 };
 
-export function readTeacherClass(): TeacherClass | null {
-  const stored = readJson<TeacherClass | null>(TEACHER_CLASS_KEY, null);
+const accountKey = (key: string, userId?: string) => userId ? key + ":" + userId : key;
+
+export function readTeacherClass(userId?: string): TeacherClass | null {
+  const stored = readJson<TeacherClass | null>(accountKey(TEACHER_CLASS_KEY, userId), null);
   if (!stored || !stored.id || !Array.isArray(stored.students)) return null;
   return { ...stored, sample: false };
 }
 
-export function writeTeacherClass(next: TeacherClass) {
-  writeJson(TEACHER_CLASS_KEY, { ...next, sample: false });
+export function writeTeacherClass(next: TeacherClass, userId?: string) {
+  writeJson(accountKey(TEACHER_CLASS_KEY, userId), { ...next, sample: false });
   return next;
 }
 
@@ -90,7 +92,7 @@ export function createTeacherClass(input: {
   name: string;
   board: DashboardBoardId;
   grade: DashboardGradeId;
-}): TeacherClass {
+}, userId?: string): TeacherClass {
   const next: TeacherClass = {
     id: `class-${Date.now()}`,
     name: input.name.trim() || "My board class",
@@ -99,10 +101,10 @@ export function createTeacherClass(input: {
     students: [],
     sample: false,
   };
-  return writeTeacherClass(next);
+  return writeTeacherClass(next, userId);
 }
 
-export function addTeacherStudent(classroom: TeacherClass, name: string): TeacherClass {
+export function addTeacherStudent(classroom: TeacherClass, name: string, userId?: string): TeacherClass {
   const trimmed = name.trim();
   if (!trimmed) return classroom;
   const next: TeacherClass = {
@@ -119,17 +121,17 @@ export function addTeacherStudent(classroom: TeacherClass, name: string): Teache
       },
     ],
   };
-  return writeTeacherClass(next);
+  return writeTeacherClass(next, userId);
 }
 
-export function readAssignments(): TeacherAssignment[] {
-  const items = readJson<TeacherAssignment[]>(TEACHER_ASSIGNMENTS_KEY, []);
+export function readAssignments(userId?: string): TeacherAssignment[] {
+  const items = readJson<TeacherAssignment[]>(accountKey(TEACHER_ASSIGNMENTS_KEY, userId), []);
   return Array.isArray(items) ? items : [];
 }
 
-export function saveAssignment(assignment: TeacherAssignment) {
-  const next = [assignment, ...readAssignments()].slice(0, 20);
-  writeJson(TEACHER_ASSIGNMENTS_KEY, next);
+export function saveAssignment(assignment: TeacherAssignment, userId?: string) {
+  const next = [assignment, ...readAssignments(userId)].slice(0, 20);
+  writeJson(accountKey(TEACHER_ASSIGNMENTS_KEY, userId), next);
   return next;
 }
 

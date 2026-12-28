@@ -92,6 +92,7 @@ export const DEMO_DASHBOARD: DashboardSnapshot = {
     },
   ],
   accuracyTrend: [58, 61, 67, 64, 72, 78],
+  weeklyActivity: [true, true, false, true, true, false, true],
   analytics: {
     tutorSessions: 5,
     tutorQuestionsUsed: 2,

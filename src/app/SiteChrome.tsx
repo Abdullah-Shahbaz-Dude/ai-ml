@@ -76,6 +76,7 @@ export function isLoginPath(pathname: string) {
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isAiTutor = isAiTutorPath(pathname);
+  const isDashboard = pathname === "/dashboard";
   const isReader = isLessonReaderPath(pathname);
   const isPracticeIDE = isPracticeIDEPath(pathname);
   const isFullScreenApp = isReader || isPracticeIDE || isAiTutor;
@@ -114,8 +115,8 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       >
         {children}
       </main>
-      {isFullScreenApp || isSubjectIndexPath(pathname) ? null : <Footer />}
-      {isAiTutor ? null : <FloatingChatWidget />}
+      {isFullScreenApp || isDashboard || isSubjectIndexPath(pathname) ? null : <Footer />}
+      {isAiTutor || isDashboard ? null : <FloatingChatWidget />}
     </>
   );
 }

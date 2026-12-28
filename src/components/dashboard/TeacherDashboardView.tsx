@@ -27,9 +27,9 @@ function scoreTone(score: number | null): string {
   return "bg-rose-50 text-rose-800";
 }
 
-export default function TeacherDashboardView() {
-  const [classroom, setClassroom] = useState<TeacherClass | null>(() => readTeacherClass());
-  const [assignments, setAssignments] = useState<TeacherAssignment[]>(() => readAssignments());
+export default function TeacherDashboardView({ userId }: { userId: string }) {
+  const [classroom, setClassroom] = useState<TeacherClass | null>(() => readTeacherClass(userId));
+  const [assignments, setAssignments] = useState<TeacherAssignment[]>(() => readAssignments(userId));
   const [className, setClassName] = useState("Class 10-A");
   const [studentName, setStudentName] = useState("");
   const [board, setBoard] = useState<DashboardBoardId>("punjab");
@@ -42,20 +42,23 @@ export default function TeacherDashboardView() {
 
   const showingSample = !classroom;
   const visibleClass = classroom ?? SAMPLE_TEACHER_CLASS;
+  const scores = visibleClass.students.flatMap(student => student.recentMockPercent === null ? [] : [student.recentMockPercent]);
+  const classAverage = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
   const chapters = useMemo(() => chaptersFor(grade, subject), [grade, subject]);
 
   const createClass = () => {
-    const next = createTeacherClass({ name: className, board, grade });
+    const next = createTeacherClass({ name: className, board, grade }, userId);
     setClassroom(next);
   };
 
   const addStudent = () => {
     if (!classroom) return;
-    setClassroom(addTeacherStudent(classroom, studentName));
+    setClassroom(addTeacherStudent(classroom, studentName, userId));
     setStudentName("");
   };
 
   const assignWholeClass = () => {
+    if (!classroom) return;
     const code = makeAssignmentCode();
     const href = assignmentHref({ board, grade, subject, kind, chapter, code });
     const next = saveAssignment({
@@ -70,7 +73,7 @@ export default function TeacherDashboardView() {
       dueDate: dueDate || "No due date",
       href,
       createdAt: new Date().toISOString(),
-    });
+    }, userId);
     setAssignments(next);
   };
 
@@ -88,7 +91,7 @@ export default function TeacherDashboardView() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">Teacher class hub</p>
+        <p className="font-sans text-xs font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">Teacher class hub</p>
         <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-5xl">See the class, then assign once</h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
           Roster, streaks, mock scores, and weak-topic pills stay on one screen. Assign a chapter or full mock to the whole class and copy a WhatsApp-ready link.
@@ -97,17 +100,21 @@ export default function TeacherDashboardView() {
 
       {showingSample ? (
         <p className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Sample / demo class data is showing because no class has been created on this device yet. Create a real class below to replace it.
+          Sample class only. Create your own roster below. Real classes and assignments are saved on this device for this account, not synchronized across devices.
         </p>
       ) : null}
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+      {!showingSample && <p className="text-xs text-slate-400">This roster is stored on this device. Student progress is not automatically linked or synced.</p>}
+      <section aria-label="Class statistics" className="grid gap-3 sm:grid-cols-3">
+        {[["Students", visibleClass.students.length.toString()], ["Average mock score", classAverage === null ? "—" : classAverage + "%"], ["Assignments", assignments.length.toString()]].map(([label, value]) => <div key={label} className="rounded-xl border border-slate-700 bg-[#14212b] p-4"><p className="text-xs text-slate-400">{label}</p><p className="mt-2 text-2xl font-bold">{value}</p></div>)}
+      </section>
+      <section id="class-roster" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">Class roster</p>
+            <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-400">Class roster</p>
             <h2 className="mt-1 text-xl font-black">{visibleClass.name}</h2>
           </div>
-          <p className="text-xs font-semibold text-slate-500">{visibleClass.students.length} students</p>
+          <p className="text-xs font-semibold text-slate-500">{visibleClass.students.length} student{visibleClass.students.length === 1 ? "" : "s"}</p>
         </div>
         <div className="mt-4 overflow-x-auto">
           <table className="min-w-full text-left text-sm">
@@ -149,9 +156,9 @@ export default function TeacherDashboardView() {
         </div>
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-2">
+      <section id="class-management" className="scroll-mt-24 grid gap-4 lg:grid-cols-2">
         <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">Class management</p>
+          <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-400">Class management</p>
           <h2 className="mt-1 text-xl font-black">{classroom ? "Add a student" : "Create your class"}</h2>
           {!classroom ? (
             <div className="mt-4 space-y-3">
@@ -181,7 +188,7 @@ export default function TeacherDashboardView() {
         </div>
 
         <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
-          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">Assign to whole class</p>
+          <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-400">Assign to whole class</p>
           <h2 className="mt-1 text-xl font-black">One click, one WhatsApp link</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <select value={board} onChange={(event) => setBoard(event.target.value as DashboardBoardId)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-black">
@@ -232,14 +239,14 @@ export default function TeacherDashboardView() {
             ) : null}
             <input type="date" value={dueDate} onChange={(event) => setDueDate(event.target.value)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-black sm:col-span-2" />
           </div>
-          <button type="button" onClick={assignWholeClass} className="mt-4 rounded-xl bg-[#00D2B4] px-4 py-2 text-sm font-black text-[#0F172A]">
+          <button type="button" onClick={assignWholeClass} disabled={!classroom} className="mt-4 rounded-xl bg-[#00D2B4] px-4 py-2 text-sm font-black text-slate-950 disabled:opacity-40">
             Assign to whole class
           </button>
         </div>
       </section>
 
       <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400">Recent assignments</p>
+        <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-400 scroll-mt-24" id="class-assignments">Recent assignments</p>
         <div className="mt-3 space-y-3">
           {assignments.length === 0 ? (
             <p className="text-sm text-slate-500">No assignments yet. Create one above to get a copyable class code.</p>

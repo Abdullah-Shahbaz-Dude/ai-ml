@@ -137,29 +137,6 @@ function collectWeakTopics(grade: string): DashboardWeakTopic[] {
     });
   }
 
-  if (merged.length === 0) {
-    merged.push(
-      {
-        id: "starter-vectors",
-        topic: "Chapter 2 Vectors",
-        subject: "Mathematics",
-        reason: "A high-yield Matric chapter. Start with three MCQs, then one short question.",
-        source: "exam-prep",
-        href: `/academy/${grade}/math`,
-        practiceHref: "/test-session",
-      },
-      {
-        id: "starter-practical",
-        topic: "Vernier Calipers readings",
-        subject: "Physics practical",
-        reason: "Board vivas usually start with least count and zero error.",
-        source: "academy",
-        href: "/practicals",
-        practiceHref: "/practicals",
-      },
-    );
-  }
-
   return merged.slice(0, 5);
 }
 
@@ -215,6 +192,9 @@ function pickNextAction(params: {
       minutes: 10,
     };
   }
+  if (params.streakDays === 0) {
+    return { title: "Start with a short chapter diagnostic", detail: "Complete a practice quiz to identify the topics that need your attention.", href: "/academy/exam-prep", cta: "Find a practice quiz", minutes: 10 };
+  }
   if (params.practicalCount === 0) {
     return {
       title: "Run a 5-min Vernier Calipers Viva",
@@ -222,15 +202,6 @@ function pickNextAction(params: {
       href: "/practicals",
       cta: "Start mock viva",
       minutes: 5,
-    };
-  }
-  if (params.streakDays === 0) {
-    return {
-      title: "Open today's chapter and mark one lesson complete",
-      detail: "A short sitting is enough to start the streak.",
-      href: "/academy",
-      cta: "Open STEM Academy",
-      minutes: 10,
     };
   }
   return {
@@ -410,7 +381,7 @@ export function buildLiveDashboard(options: {
     .slice(-6);
 
   return {
-    displayName: profile.displayName.trim() || options.displayNameFallback || "Student",
+    displayName: options.displayNameFallback || profile.displayName.trim() || "Student",
     grade,
     board,
     gradeLabel: gradeLabel(grade),
@@ -425,6 +396,11 @@ export function buildLiveDashboard(options: {
     weakTopics,
     mockHistory: mocks,
     accuracyTrend,
+    weeklyActivity: Array.from({ length: 7 }, (_, i) => {
+      const day = new Date(weekStart + "T12:00:00Z");
+      day.setUTCDate(day.getUTCDate() + i);
+      return activityDays.includes(day.toISOString().slice(0, 10));
+    }),
     analytics: {
       tutorSessions: tutor.sessions.length,
       tutorQuestionsUsed: tutor.questionsUsed,

@@ -72,6 +72,7 @@ export type DashboardSnapshot = {
   weakTopics: DashboardWeakTopic[];
   mockHistory: DashboardMockAttempt[];
   accuracyTrend: number[];
+  weeklyActivity: boolean[];
   analytics: FeatureAnalytics;
   tools: ToolReadiness[];
   parentPreview: {
