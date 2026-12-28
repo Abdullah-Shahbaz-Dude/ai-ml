@@ -116,6 +116,7 @@ export async function GET() {
 
   // 1. Core Primary & Product Destinations (only HTTP 200 canonical routes)
   add("/", 1.0, "daily");
+  add("/dashboard", 0.95, "daily");
   add("/academy", 0.95, "daily");
   add("/academy/exam-prep", 0.9, "weekly");
   add("/ai-ml", 0.95, "daily");
@@ -123,6 +124,7 @@ export async function GET() {
   add("/ai-tutor", 0.9, "weekly");
   add("/test-session", 0.9, "weekly");
   add("/paper-grader", 0.85, "weekly");
+  add("/derivations", 0.85, "weekly");
   add("/practicals", 0.85, "weekly");
   add("/practice", 0.9, "weekly");
   add("/concepts", 0.9, "weekly");

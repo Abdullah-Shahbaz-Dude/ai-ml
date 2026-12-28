@@ -15,6 +15,7 @@ interface PrimaryNavLink {
 }
 
 const PRIMARY_NAV_LINKS: PrimaryNavLink[] = [
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/ai-ml", label: "AI & ML" },
   { href: "/academy", label: "STEM Academy" },
   { href: "/focus-rooms", label: "Focus Rooms" },
@@ -71,6 +72,13 @@ const MORE_DROPDOWN_SECTIONS = [
     category: "Academic & Board Prep",
     items: [
       {
+        title: "Student Dashboard",
+        desc: "Student launchpad, parent weekly card, and teacher class hub",
+        href: "/dashboard",
+        icon: "dashboard",
+        badge: "Home",
+      },
+      {
         title: "Concept Book Index",
         desc: "First-principles A–Z index of definitions, theorems & formulas",
         href: "/concepts",
@@ -104,6 +112,13 @@ const MORE_DROPDOWN_SECTIONS = [
         href: "/test-session",
         icon: "timer",
         badge: "New",
+      },
+      {
+        title: "Derivation & Proof Builder",
+        desc: "Guided BISE step marking for Physics & Math proofs",
+        href: "/derivations",
+        icon: "functions",
+        badge: "Board",
       },
       {
         title: "Paper Presentation Grader",
@@ -380,6 +395,25 @@ function getStemSubjectHref(
 
 // Comprehensive search data - all content across the website
 const SEARCH_DATA = [
+  {
+    title: "Unified Student Dashboard",
+    description:
+      "Student, Parent, and Teacher hub for Matric and FSc board prep: streak, weak topics, next best action, and class assignments",
+    category: "Dashboard",
+    url: "/dashboard",
+    keywords: [
+      "dashboard",
+      "streak",
+      "progress",
+      "weak topics",
+      "matric",
+      "fsc",
+      "bise",
+      "fbise",
+      "parent",
+      "teacher",
+    ],
+  },
   {
     title: "Study With Me Focus Rooms",
     description:
@@ -1157,8 +1191,8 @@ export default function Header() {
   if (hideHeader) return null;
 
   return (
-    <header className="sticky top-0 z-50 h-16 w-full border-b border-slate-200/70 dark:border-neutral-800 bg-[#f7f9fb]/90 dark:bg-black/90 backdrop-blur-md transition-colors px-6">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 sm:gap-6">
+    <header className="sticky top-0 z-50 h-16 w-full overflow-x-clip border-b border-slate-200/70 dark:border-neutral-800 bg-[#f7f9fb]/90 dark:bg-black/90 backdrop-blur-md transition-colors px-3 sm:px-6">
+      <div className="mx-auto flex h-full w-full min-w-0 max-w-7xl items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
           className="flex shrink-0 items-center gap-3 group -ml-1.5 transition-all"
@@ -1187,7 +1221,7 @@ export default function Header() {
 
         {/* Global Search */}
         <div
-          className="relative hidden flex-1 max-w-xs md:max-w-sm lg:block"
+          className="relative hidden min-w-0 max-w-[9.5rem] flex-1 xl:block"
           ref={searchRef}
         >
           <div className="relative">
@@ -1209,10 +1243,10 @@ export default function Header() {
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
                 />
               </svg>
-              <span className="flex-1 text-left font-sans text-xs">
+              <span className="min-w-0 flex-1 truncate text-left font-sans text-xs">
                 Search 350+ lessons...
               </span>
-              <kbd className="hidden sm:inline-flex items-center gap-0.5 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 border border-slate-200">
+              <kbd className="hidden 2xl:inline-flex items-center gap-0.5 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 border border-slate-200">
                 <span>⌘</span>K
               </kbd>
             </button>
@@ -1325,7 +1359,7 @@ export default function Header() {
 
         {/* Desktop nav: visible from lg up */}
         <nav
-          className="hidden items-center gap-5 text-xs font-semibold text-slate-600 lg:flex"
+          className="hidden items-center gap-3 text-xs font-semibold text-slate-600 lg:flex xl:gap-5"
           aria-label="Main navigation"
         >
           {PRIMARY_NAV_LINKS.map(({ href, label, isLab }) => {
@@ -1598,6 +1632,16 @@ export default function Header() {
                           </span>
                           <span className="text-[#00D2B4]">→</span>
                         </Link>
+                        {selectedStemGrade !== "o-level" && selectedStemGrade !== "a-level" && (
+                          <Link
+                            href="/derivations"
+                            onClick={() => setStemDropdownOpen(false)}
+                            className="inline-flex items-center gap-1 font-bold text-slate-600 dark:text-slate-300 hover:text-[#00D2B4]"
+                          >
+                            Derivation & Proof Builder
+                            <span className="text-[#00D2B4]">→</span>
+                          </Link>
+                        )}
                       </div>
                     </div>
                   )}
@@ -1607,14 +1651,19 @@ export default function Header() {
 
             const active =
               pathname === href || (href !== "/" && pathname.startsWith(href));
+            const isDashboard = href === "/dashboard";
             return (
               <Link
                 key={href}
                 href={href}
                 className={`whitespace-nowrap transition-colors flex items-center gap-1.5 ${
-                  active
-                    ? "text-[#0F172A] font-bold"
-                    : "text-slate-700 hover:text-[#00D2B4]"
+                  isDashboard
+                    ? active
+                      ? "rounded-full bg-[#0F172A] px-3 py-1.5 text-white font-bold dark:bg-[#00D2B4] dark:text-[#0F172A]"
+                      : "rounded-full border border-[#00D2B4]/50 bg-teal-50 px-3 py-1.5 font-bold text-[#0F766E] hover:bg-[#00D2B4] hover:text-[#0F172A] dark:bg-[#00D2B4]/10 dark:text-[#00D2B4]"
+                    : active
+                      ? "text-[#0F172A] font-bold"
+                      : "text-slate-700 hover:text-[#00D2B4]"
                 }`}
               >
                 {isLab && (
@@ -1656,7 +1705,9 @@ export default function Header() {
                 pathname.startsWith("/practicals") ||
                 pathname.startsWith("/test-session") ||
                 pathname.startsWith("/paper-grader") ||
-                pathname.startsWith("/parent-report")
+                pathname.startsWith("/derivations") ||
+                pathname.startsWith("/parent-report") ||
+                pathname.startsWith("/dashboard")
                   ? "text-[#0F172A] font-bold"
                   : "text-slate-700 hover:text-[#00D2B4]"
               }`}
@@ -1748,11 +1799,11 @@ export default function Header() {
         </nav>
 
         {/* Right Action: Live Class + Flagship TOI + Contact */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           {/* Live Online Classes Button */}
           <Link
             href="/live-classes"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 hover:border-[#00D2B4] px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold uppercase tracking-wider text-[#0F172A] transition-all shadow-2xs hover:shadow-xs active:scale-[0.98] whitespace-nowrap group"
+            className="hidden 2xl:inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white hover:bg-slate-50 hover:border-[#00D2B4] px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold uppercase tracking-wider text-[#0F172A] transition-all shadow-2xs hover:shadow-xs active:scale-[0.98] whitespace-nowrap group"
             title="Online classes open soon — join the waitlist for the first batch"
           >
             <span className="h-2 w-2 rounded-full bg-[#00D2B4] animate-pulse" />
@@ -1762,13 +1813,13 @@ export default function Header() {
           {/* Flagship Prominent TOI Button (Vibrant Teal) */}
           <Link
             href="/ai-tutor"
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#00D2B4] hover:bg-[#00c2a6] px-3 py-1.5 sm:px-4 sm:py-2 text-xs font-black uppercase tracking-wider text-[#0F172A] transition-all shadow-[0_2px_12px_rgba(0,210,180,0.35)] hover:shadow-[0_4px_16px_rgba(0,210,180,0.45)] hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
+            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#00D2B4] hover:bg-[#00c2a6] px-2.5 py-1.5 sm:px-4 sm:py-2 text-xs font-black uppercase tracking-wider text-[#0F172A] transition-all shadow-[0_2px_12px_rgba(0,210,180,0.35)] hover:shadow-[0_4px_16px_rgba(0,210,180,0.45)] hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
             title="Launch TOI "
           >
             <span className="material-symbols-outlined text-[17px] text-[#0F172A] group-hover:rotate-12 transition-transform">
               auto_awesome
             </span>
-            <span>Ask TOI</span>
+            <span className="hidden sm:inline">Ask TOI</span>
           </Link>
 
           {/* Black Sign In / User Profile Button */}
@@ -1776,7 +1827,7 @@ export default function Header() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-white transition-all shadow-xs cursor-pointer border border-slate-800"
+              className="hidden lg:inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-white transition-all shadow-xs cursor-pointer border border-slate-800"
               title="Click to sign out"
             >
               <div className="h-4 w-4 rounded-full bg-[#00D2B4] text-[#0F172A] text-[10px] font-black flex items-center justify-center shrink-0">
@@ -1792,7 +1843,7 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900 group"
+              className="hidden lg:inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900 group"
               title="Sign in to Theory of Intelligence"
             >
               <span className="material-symbols-outlined text-[16px] text-[#00D2B4] group-hover:scale-110 transition-transform">
@@ -1803,7 +1854,9 @@ export default function Header() {
           )}
 
           {/* Theme Switcher Toggle */}
-          <ThemeToggle />
+          <div className="hidden lg:block">
+            <ThemeToggle />
+          </div>
         </div>
 
         {/* Mobile: hamburger button */}
@@ -2103,7 +2156,11 @@ export default function Header() {
                   <Link
                     href={href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50 hover:text-[#00D2B4]"
+                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold transition-colors hover:bg-slate-50 hover:text-[#00D2B4] ${
+                      href === "/dashboard"
+                        ? "bg-teal-50 text-[#0F766E] dark:bg-[#00D2B4]/10 dark:text-[#00D2B4]"
+                        : "text-slate-800"
+                    }`}
                   >
                     <span className="flex items-center gap-2">
                       {isLab && (
