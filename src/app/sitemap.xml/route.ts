@@ -123,6 +123,7 @@ export async function GET() {
   add("/ai-lab", 0.9, "weekly");
   add("/ai-tutor", 0.9, "weekly");
   add("/test-session", 0.9, "weekly");
+  add("/mistakes", 0.8, "weekly");
   add("/paper-grader", 0.85, "weekly");
   add("/practicals", 0.85, "weekly");
   add("/practice", 0.9, "weekly");

@@ -343,9 +343,12 @@ function buildTools(params: {
       id: "mistakes",
       title: "Mistake Bank",
       href: "/mistakes",
-      status: params.mistakes > 0 ? "ready" : "preview",
-      summary: params.mistakes > 0 ? `${params.mistakes} items waiting for a retry` : "Preview tile until Mistake Bank lands",
-      metric: params.mistakes > 0 ? `${params.mistakes} open` : "Preview",
+      status: "ready",
+      summary:
+        params.mistakes > 0
+          ? `${params.mistakes} item${params.mistakes === 1 ? "" : "s"} waiting for a retry`
+          : "Save missed MCQs and run a 10-minute weak-topic drill",
+      metric: params.mistakes > 0 ? `${params.mistakes} open` : "Ready",
     },
     {
       id: "paper-grader",

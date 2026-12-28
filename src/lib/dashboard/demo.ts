@@ -185,7 +185,7 @@ export const DEMO_DASHBOARD: DashboardSnapshot = {
       id: "mistakes",
       title: "Mistake Bank",
       href: "/mistakes",
-      status: "preview",
+      status: "ready",
       summary: "4 unfixed MCQs waiting",
       metric: "4 open",
     },

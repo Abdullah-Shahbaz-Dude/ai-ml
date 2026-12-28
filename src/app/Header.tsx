@@ -114,6 +114,13 @@ const MORE_DROPDOWN_SECTIONS = [
         badge: "New",
       },
       {
+        title: "Mistake Bank",
+        desc: "Save lost marks, tag error types, and drill weak topics",
+        href: "/mistakes",
+        icon: "psychology_alt",
+        badge: "Tracker",
+      },
+      {
         title: "Derivation & Proof Builder",
         desc: "Guided BISE step marking for Physics & Math proofs",
         href: "/derivations",
@@ -486,6 +493,22 @@ const SEARCH_DATA = [
       "predictor",
       "printable",
       "pdf",
+    ],
+  },
+  {
+    title: "Personal Mistake Bank & Weak-Topic Tracker",
+    description:
+      "Save board-exam mistakes, tag error types, and run a spaced-repetition drill",
+    category: "Exam Prep",
+    url: "/mistakes",
+    keywords: [
+      "mistake bank",
+      "weak topics",
+      "error types",
+      "spaced repetition",
+      "bise",
+      "fbise",
+      "review",
     ],
   },
   {
@@ -1708,6 +1731,7 @@ export default function Header() {
                 pathname.startsWith("/test-session") ||
                 pathname.startsWith("/paper-grader") ||
                 pathname.startsWith("/derivations") ||
+                pathname.startsWith("/mistakes") ||
                 pathname.startsWith("/parent-report") ||
                 pathname.startsWith("/dashboard")
                   ? "text-[#0F172A] font-bold"

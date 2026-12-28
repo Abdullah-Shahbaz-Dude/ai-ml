@@ -36,7 +36,7 @@ const DERIVATION_KEYS = [
   "toi-derivations-v1",
   "toi_derivation_progress",
 ];
-const MISTAKE_KEYS = ["toi_mistakes", "toi_mistake_bank", "toi-mistakes-v1"];
+const MISTAKE_KEYS = ["toi_mistake_bank_v1", "toi_mistakes", "toi_mistake_bank", "toi-mistakes-v1"];
 const PAPER_GRADER_KEYS = [
   "firstprinciples:paper_grader_free_grades_v1",
   "toi_paper_grader",
@@ -324,7 +324,11 @@ export function readPracticalHistory(): LooseProgressItem[] {
 
 export function readMistakeItems(): LooseProgressItem[] {
   for (const key of MISTAKE_KEYS) {
-    const items = collectLooseItems(readJson<unknown>(key, null));
+    const items = collectLooseItems(readJson<unknown>(key, null)).filter((item) => {
+      const status = (item as { status?: string; isDemo?: boolean }).status;
+      const isDemo = (item as { isDemo?: boolean }).isDemo;
+      return !isDemo && status !== "Mastered";
+    });
     if (items.length > 0) return items;
   }
   return [];

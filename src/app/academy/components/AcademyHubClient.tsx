@@ -412,6 +412,13 @@ export default function AcademyHubClient() {
                   <span className="text-[#00D2B4] font-mono text-xs">→</span>
                 </Link>
                 <Link
+                  href="/mistakes"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white border border-slate-200/70 dark:border-[#222222] transition-all hover:bg-slate-50 dark:hover:bg-[#1A1A1A] shadow-sm active:scale-95 cursor-pointer"
+                >
+                  <span>Mistake Bank</span>
+                  <span className="text-[#00D2B4] font-mono text-xs">→</span>
+                </Link>
+                <Link
                   href="/derivations"
                   className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white border border-slate-200/70 dark:border-[#222222] transition-all hover:bg-slate-50 dark:hover:bg-[#1A1A1A] shadow-sm active:scale-95 cursor-pointer"
                 >
@@ -794,6 +801,29 @@ export default function AcademyHubClient() {
                     className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
                   >
                     <span>Open Test Session</span>
+                    <span className="font-mono text-[#00D2B4]">→</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-3xl border border-slate-200/80 dark:border-[#1F1F1F] bg-white dark:bg-[#0D0D0D] p-7 shadow-xs flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 mb-3 px-3 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/40 text-xs font-mono font-bold text-rose-700 dark:text-rose-400">
+                    <span>WEAK TOPICS</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">
+                    Personal Mistake Bank
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    Auto-capture wrong MCQs, tag why marks were lost, and repair weak chapters with a 10-minute spaced-repetition drill.
+                  </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-[#1A1A1A]">
+                  <Link
+                    href="/mistakes"
+                    className="inline-flex w-full items-center justify-between rounded-xl bg-[#0F172A] dark:bg-[#181818] dark:border dark:border-[#262626] px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#1E293B] dark:hover:bg-[#222222]"
+                  >
+                    <span>Open Mistake Bank</span>
                     <span className="font-mono text-[#00D2B4]">→</span>
                   </Link>
                 </div>
