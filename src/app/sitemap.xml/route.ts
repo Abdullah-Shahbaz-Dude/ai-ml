@@ -124,7 +124,6 @@ export async function GET() {
   add("/ai-tutor", 0.9, "weekly");
   add("/test-session", 0.9, "weekly");
   add("/paper-grader", 0.85, "weekly");
-  add("/derivations", 0.85, "weekly");
   add("/practicals", 0.85, "weekly");
   add("/practice", 0.9, "weekly");
   add("/concepts", 0.9, "weekly");
@@ -146,6 +145,8 @@ export async function GET() {
   add("/contact", 0.7, "monthly");
   add("/privacy", 0.5, "monthly");
   add("/terms", 0.5, "monthly");
+
+  add("/derivations", 0.85, "weekly");
 
   // 2. Board Practicals & Viva Pages
   for (const practical of PRACTICALS) {
