@@ -4,7 +4,7 @@ import { getEntitlementsForUser } from "@/lib/billing/entitlements";
 import { fetchSafepayTracker } from "@/lib/billing/safepay";
 import { grantPlanEntitlements } from "@/lib/billing/entitlements";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
-import { isPlanId } from "@/lib/billing/plans";
+import { addPlanIntervalDays, isPlanId } from "@/lib/billing/plans";
 
 export const runtime = "nodejs";
 
@@ -29,8 +29,7 @@ export async function GET(request: Request) {
           .maybeSingle();
 
         if (checkout && checkout.user_id === user.id && isPlanId(checkout.plan_id)) {
-          const periodEnd = new Date();
-          periodEnd.setUTCDate(periodEnd.getUTCDate() + 31);
+          const periodEnd = addPlanIntervalDays(checkout.plan_id);
           await grantPlanEntitlements({
             userId: user.id,
             planId: checkout.plan_id,

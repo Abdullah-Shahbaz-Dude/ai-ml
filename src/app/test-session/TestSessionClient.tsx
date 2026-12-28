@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { getProStartingPriceLabel, getProUpgradeCtaLabel } from "@/lib/billing/plans";
 import {
   BOARD_OPTIONS,
   GRADE_OPTIONS,
@@ -187,7 +188,8 @@ export function TestSessionClient({
           </h1>
           <p className="mt-3 max-w-2xl text-base text-slate-600">
             Choose Punjab BISE or Federal FBISE, then preview the first two academy chapters free.
-            AI Tutor Pro unlocks a full BISE-format paper, timed marking, and a printable exam PDF.
+            AI Tutor Pro unlocks a full BISE-format paper, timed marking, and a printable exam PDF,
+            starting from {getProStartingPriceLabel()}.
           </p>
         </div>
       </section>
@@ -303,7 +305,7 @@ export function TestSessionClient({
                         href="/pricing"
                         className="mt-3 inline-flex rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-bold text-white"
                       >
-                        Upgrade to Pro
+                        {getProUpgradeCtaLabel()}
                       </Link>
                     </div>
                   )}
@@ -340,8 +342,8 @@ export function TestSessionClient({
                     <p className="font-bold">Preview the locked Pro generator</p>
                     <p className="mt-1 text-xs">
                       {signedIn
-                        ? "Your account is on the free plan. Upgrade to sit a timed paper or print a BISE PDF."
-                        : "Sign in, then upgrade to AI Tutor Pro to generate and mark a full paper."}
+                        ? `Your account is on the free plan. Upgrade from ${getProStartingPriceLabel()} to sit a timed paper or print a BISE PDF.`
+                        : `Sign in, then upgrade to AI Tutor Pro from ${getProStartingPriceLabel()} to generate and mark a full paper.`}
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {!signedIn && (
@@ -356,7 +358,7 @@ export function TestSessionClient({
                         href="/pricing"
                         className="rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-bold text-white"
                       >
-                        View pricing
+                        View pricing from {getProStartingPriceLabel()}
                       </Link>
                     </div>
                   </div>

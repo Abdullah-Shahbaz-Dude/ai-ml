@@ -5,7 +5,7 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { hasSupabaseAdminConfig } from "@/lib/supabase/env";
 import { getAuthenticatedUser } from "@/lib/auth/session";
 import { getEntitlementsForUser } from "@/lib/billing/entitlements";
-import { FEATURE_AI_TUTOR_PRO } from "@/lib/billing/plans";
+import { FEATURE_AI_TUTOR_PRO, getProStartingPriceLabel } from "@/lib/billing/plans";
 import { clientIp } from "@/lib/rateLimit";
 import {
   ANONYMOUS_CHAT_FREE_QUESTIONS,
@@ -108,7 +108,7 @@ export async function consumeAiQuota(
         ? "You've used your 3 free AI Tutor questions. Sign in free to save your solutions and unlock more daily questions."
         : tier === "pro"
           ? "You have reached this period's AI usage limit."
-          : "You have reached the free AI usage limit. Sign in or upgrade to AI Tutor Pro for higher quotas.";
+          : `You have reached the free AI usage limit. Sign in or upgrade to AI Tutor Pro from ${getProStartingPriceLabel()} at /pricing.`;
     return {
       ok: false,
       status: 429,
