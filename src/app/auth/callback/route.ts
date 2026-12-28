@@ -2,7 +2,15 @@ import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { safeDashboardRedirect } from "@/lib/dashboard/roles";
 import { getAccountDashboardRole } from "@/lib/auth/dashboardRole";
-import { getSiteUrl } from "@/lib/siteUrl";
+
+// A relative Location keeps the OAuth session cookie on the exact origin that
+// received the callback (localhost, preview, or canonical production host).
+function redirectWithinOrigin(path: string) {
+  return new NextResponse(null, {
+    status: 303,
+    headers: { Location: safeDashboardRedirect(path), "Cache-Control": "no-store" },
+  });
+}
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -15,9 +23,9 @@ export async function GET(request: Request) {
     if (!error && data.user) {
       const { role } = await getAccountDashboardRole(data.user.id);
       const destination = role ? safeNext : "/dashboard";
-      return NextResponse.redirect(`${getSiteUrl()}${destination}`);
+      return redirectWithinOrigin(destination);
     }
   }
 
-  return NextResponse.redirect(`${getSiteUrl()}/login?error=auth_callback`);
+  return redirectWithinOrigin("/login?error=auth_callback");
 }

@@ -234,9 +234,9 @@ export default function DashboardClient() {
     }
   };
 
-  if (!ready) return <div className="flex min-h-[60vh] items-center justify-center bg-[#0b1118] text-slate-300"><span className="h-8 w-8 animate-spin rounded-full border-4 border-[#00D2B4] border-t-transparent" role="status" aria-label="Loading dashboard" /></div>;
-  if (sessionError || session?.user?.roleUnavailable) return <div className="min-h-[60vh] bg-[#0b1118] px-6 py-16 text-slate-100"><div className="mx-auto max-w-xl"><h1 className="text-2xl font-bold">Workspace temporarily unavailable</h1><p className="mt-3 text-slate-400">Your account details could not be verified. No role has been changed.</p><button onClick={() => window.location.reload()} className="mt-5 rounded-lg bg-[#00D2B4] px-4 py-2 font-bold text-slate-950">Try again</button></div></div>;
-  if (signedIn && !role) return <div className="min-h-[calc(100vh-4rem)] bg-[#0b1118] text-white"><RolePicker onChoose={chooseRole} busy={roleBusy} error={error} /></div>;
+  if (!ready) return <div className="flex min-h-[60vh] items-center justify-center bg-[#f7f9fb] text-slate-600 dark:bg-[#0b1118] dark:text-slate-300"><span className="h-8 w-8 animate-spin rounded-full border-4 border-[#00D2B4] border-t-transparent" role="status" aria-label="Loading dashboard" /></div>;
+  if (sessionError || session?.user?.roleUnavailable) return <div className="min-h-[60vh] bg-[#f7f9fb] px-6 py-16 text-slate-900 dark:bg-[#0b1118] dark:text-slate-100"><div className="mx-auto max-w-xl"><h1 className="text-2xl font-bold">Workspace temporarily unavailable</h1><p className="mt-3 text-slate-600 dark:text-slate-400">Your account details could not be verified. No role has been changed.</p><button onClick={() => window.location.reload()} className="mt-5 rounded-lg bg-[#00D2B4] px-4 py-2 font-bold text-slate-950">Try again</button></div></div>;
+  if (signedIn && !role) return <div className="min-h-[calc(100vh-4rem)] bg-[#f7f9fb] text-slate-900 dark:bg-[#0b1118] dark:text-white"><RolePicker onChoose={chooseRole} busy={roleBusy} error={error} /></div>;
   if (!role) return null;
 
   const whatsappLink = parentSnapshot ? whatsappHref(parentSnapshot, isPro ? share?.shareUrl : null) : null;
@@ -244,7 +244,7 @@ export default function DashboardClient() {
   return (
     <DashboardShell role={role} guest={!signedIn} name={session?.user?.name}>
       <div className="flex flex-col gap-6">
-        {!signedIn && <section className="flex flex-col gap-3 rounded-2xl border border-teal-500/30 bg-teal-950/35 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-widest text-[#00D2B4]">Free preview · sample data</p><p className="mt-1 text-sm text-slate-200">Explore the student workspace. Create an account to choose your permanent role.</p></div><Link href="/login?tab=signup&redirect=/dashboard" className="shrink-0 rounded-xl bg-[#00D2B4] px-4 py-2.5 text-center text-sm font-black text-slate-950">Create free account</Link></section>}
+        {!signedIn && <section className="flex flex-col gap-3 rounded-2xl border border-teal-500/30 bg-teal-50 dark:bg-teal-950/35 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-[#00D2B4]">Free preview · sample data</p><p className="mt-1 text-sm text-slate-700 dark:text-slate-200">Explore the student workspace. Create an account to choose your permanent role.</p></div><Link href="/login?tab=signup&redirect=/dashboard" className="shrink-0 rounded-xl bg-[#00D2B4] px-4 py-2.5 text-center text-sm font-black text-slate-950">Create free account</Link></section>}
         {error ? <p className="text-sm font-semibold text-rose-700">{error}</p> : null}
         {message ? <p className="text-sm font-semibold text-[#0F766E] dark:text-[#00D2B4]">{message}</p> : null}
 

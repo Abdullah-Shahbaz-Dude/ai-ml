@@ -100,7 +100,7 @@ returns text
 language sql
 immutable
 as $$
-  select encode(digest(convert_to(p_token, 'UTF8'), 'sha256'), 'hex');
+  select encode(extensions.digest(convert_to(p_token, 'UTF8'), 'sha256'), 'hex');
 $$;
 
 revoke all on function public.hash_parent_report_token(text) from public;

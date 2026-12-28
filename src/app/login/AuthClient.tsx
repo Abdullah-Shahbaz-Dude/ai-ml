@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import logo from "../logo.png";
 import { ROLE_OPTIONS, isDashboardRole, safeDashboardRedirect } from "@/lib/dashboard/roles";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 
 export default function AuthClient() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const initialTab = searchParams.get("tab") === "signup" ? "signup" : "signin";
 
@@ -81,16 +80,16 @@ export default function AuthClient() {
         if (signInError) throw signInError;
       }
 
-      setSuccess(
-        mode === "signup"
-          ? "Account created successfully! Redirecting..."
-          : "Signed in successfully! Redirecting..."
-      );
-      const res = await fetch("/api/auth/session", { cache: "no-store" });
+      const res = await fetch("/api/auth/session", { cache: "no-store", credentials: "same-origin" });
       const session = await res.json().catch(() => null);
+      if (!res.ok || !session?.user) {
+        throw new Error("Sign-in succeeded, but the website could not verify your session. Please check that cookies are enabled and try again on the same website address.");
+      }
+      setSuccess(mode === "signup" ? "Account created successfully! Redirecting..." : "Signed in successfully! Redirecting...");
       window.dispatchEvent(new Event("aiml_auth_changed"));
-      router.push(session?.user?.role ? redirectUrl : "/dashboard");
-      router.refresh();
+      // A full same-origin navigation reloads the header from the verified cookie
+      // rather than carrying an unauthenticated client layout across the login.
+      window.location.assign(session.user.role ? redirectUrl : "/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed.");
     } finally {
