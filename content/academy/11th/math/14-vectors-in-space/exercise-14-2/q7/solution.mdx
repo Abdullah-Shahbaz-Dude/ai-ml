@@ -1,0 +1,35 @@
+---
+title: "Exercise 14.2 — Question 7 (Solution)"
+description: "Prove sin(theta) = (1/2)|a_hat - b_hat|."
+---
+
+## Solution
+
+Since $\hat{\mathbf{a}}$ and $\hat{\mathbf{b}}$ are unit vectors, $|\hat{\mathbf{a}}| = 1$ and $|\hat{\mathbf{b}}| = 1$. The angle between them is $2\theta$ (with $0 \le 2\theta \le \pi$, so $0 \le \theta \le \frac{\pi}{2}$ and $\sin\theta \ge 0$).
+
+Take the squared magnitude of $\hat{\mathbf{a}} - \hat{\mathbf{b}}$:
+
+$$
+\begin{aligned}
+|\hat{\mathbf{a}} - \hat{\mathbf{b}}|^2
+&= (\hat{\mathbf{a}} - \hat{\mathbf{b}}) \cdot (\hat{\mathbf{a}} - \hat{\mathbf{b}}) \\
+&= \hat{\mathbf{a}}\cdot\hat{\mathbf{a}} - 2(\hat{\mathbf{a}}\cdot\hat{\mathbf{b}}) + \hat{\mathbf{b}}\cdot\hat{\mathbf{b}} \\
+&= |\hat{\mathbf{a}}|^2 + |\hat{\mathbf{b}}|^2 - 2|\hat{\mathbf{a}}||\hat{\mathbf{b}}|\cos(2\theta) \\
+&= 1^2 + 1^2 - 2(1)(1)\cos(2\theta) \\
+&= 2(1 - \cos 2\theta)
+\end{aligned}
+$$
+
+Recall the identity $1 - \cos 2\theta = 2\sin^2\theta$:
+
+$$
+|\hat{\mathbf{a}} - \hat{\mathbf{b}}|^2 = 2(2\sin^2\theta) = 4\sin^2\theta
+$$
+
+Take the non-negative square root of both sides (as $\sin\theta \ge 0$ on $0 \le \theta \le \frac{\pi}{2}$):
+
+$$
+|\hat{\mathbf{a}} - \hat{\mathbf{b}}| = 2\sin\theta \implies \sin\theta = \frac{1}{2}|\hat{\mathbf{a}} - \hat{\mathbf{b}}|
+$$
+
+Hence proved.

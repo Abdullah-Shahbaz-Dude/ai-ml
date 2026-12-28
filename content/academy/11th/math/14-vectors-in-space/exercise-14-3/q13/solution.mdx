@@ -1,0 +1,40 @@
+---
+title: "Exercise 14.3 — Question 13 (Solution)"
+description: "Moment about M(1,-3,3) of force AB."
+---
+
+## Solution
+
+Given pivot point $M(1, -3, 3)$ and force $\mathbf{F} = \overrightarrow{AB}$ where $A(4, 3, -1)$ and $B(-1, 3, 7)$:
+
+First compute the force vector $\mathbf{F} = \overrightarrow{AB}$:
+
+$$
+\mathbf{F} = (-1 - 4)\mathbf{i} + (3 - 3)\mathbf{j} + (7 - (-1))\mathbf{k} = -5\mathbf{i} + 0\mathbf{j} + 8\mathbf{k}
+$$
+
+Next find the position vector $\mathbf{r} = \overrightarrow{MA}$ from the pivot $M$ to point $A$:
+
+$$
+\mathbf{r} = (4 - 1)\mathbf{i} + (3 - (-3))\mathbf{j} + (-1 - 3)\mathbf{k} = 3\mathbf{i} + 6\mathbf{j} - 4\mathbf{k}
+$$
+
+Compute the moment $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$:
+
+$$
+\begin{aligned}
+\boldsymbol{\tau}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+3 & 6 & -4 \\
+-5 & 0 & 8
+\end{vmatrix} \\
+&= \mathbf{i}[(6)(8) - (-4)(0)] - \mathbf{j}[(3)(8) - (-4)(-5)] + \mathbf{k}[(3)(0) - (6)(-5)] \\
+&= \mathbf{i}(48 - 0) - \mathbf{j}(24 - 20) + \mathbf{k}(0 + 30) \\
+&= 48\mathbf{i} - 4\mathbf{j} + 30\mathbf{k}
+\end{aligned}
+$$
+
+$$
+\boxed{\boldsymbol{\tau} = 48\mathbf{i} - 4\mathbf{j} + 30\mathbf{k}}
+$$

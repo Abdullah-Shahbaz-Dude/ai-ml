@@ -1,0 +1,53 @@
+---
+title: "Exercise 14.4 — Question 9 (Solution)"
+description: "Prove (u+v) . [(v+w) x (w+u)] = 2[u v w]."
+---
+
+## Solution
+
+Start by expanding the cross product $(\mathbf{v} + \mathbf{w}) \times (\mathbf{w} + \mathbf{u})$ using the distributive property:
+
+$$
+\begin{aligned}
+(\mathbf{v} + \mathbf{w}) \times (\mathbf{w} + \mathbf{u})
+&= (\mathbf{v} \times \mathbf{w}) + (\mathbf{v} \times \mathbf{u}) + (\mathbf{w} \times \mathbf{w}) + (\mathbf{w} \times \mathbf{u})
+\end{aligned}
+$$
+
+Since $\mathbf{w} \times \mathbf{w} = \mathbf{0}$:
+
+$$
+(\mathbf{v} + \mathbf{w}) \times (\mathbf{w} + \mathbf{u}) = (\mathbf{v} \times \mathbf{w}) + (\mathbf{v} \times \mathbf{u}) + (\mathbf{w} \times \mathbf{u})
+$$
+
+Now take the dot product with $(\mathbf{u} + \mathbf{v})$ and distribute:
+
+$$
+\begin{aligned}
+(\mathbf{u} + \mathbf{v}) \cdot [(\mathbf{v} + \mathbf{w}) \times (\mathbf{w} + \mathbf{u})]
+&= \mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) + \mathbf{u} \cdot (\mathbf{v} \times \mathbf{u}) + \mathbf{u} \cdot (\mathbf{w} \times \mathbf{u}) \\
+&\quad + \mathbf{v} \cdot (\mathbf{v} \times \mathbf{w}) + \mathbf{v} \cdot (\mathbf{v} \times \mathbf{u}) + \mathbf{v} \cdot (\mathbf{w} \times \mathbf{u})
+\end{aligned}
+$$
+
+Every scalar triple product with two identical vectors equals $0$ (because the cross product is orthogonal to each factor):
+
+$$
+\mathbf{u} \cdot (\mathbf{v} \times \mathbf{u}) = 0, \quad
+\mathbf{u} \cdot (\mathbf{w} \times \mathbf{u}) = 0, \quad
+\mathbf{v} \cdot (\mathbf{v} \times \mathbf{w}) = 0, \quad
+\mathbf{v} \cdot (\mathbf{v} \times \mathbf{u}) = 0
+$$
+
+Only two terms remain:
+
+$$
+(\mathbf{u} + \mathbf{v}) \cdot [(\mathbf{v} + \mathbf{w}) \times (\mathbf{w} + \mathbf{u})]
+= \mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) + \mathbf{v} \cdot (\mathbf{w} \times \mathbf{u})
+$$
+
+By cyclic invariance of the scalar triple product, $\mathbf{v} \cdot (\mathbf{w} \times \mathbf{u}) = \mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) = [\mathbf{u}\;\mathbf{v}\;\mathbf{w}]$. Hence:
+
+$$
+\boxed{(\mathbf{u} + \mathbf{v}) \cdot [(\mathbf{v} + \mathbf{w}) \times (\mathbf{w} + \mathbf{u})] = 2[\mathbf{u}\;\mathbf{v}\;\mathbf{w}]}
+$$

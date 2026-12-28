@@ -1,12 +1,48 @@
 ---
-title: "Exercise 14 3 — Question 4 (ii)"
-description: "Solution for question 4 part ii."
+title: "Exercise 14.3 — Question 4 (ii)"
+description: "Area of parallelogram A(4,5,6), B(1,3,2), C(-2,0,1), D(1,2,5)."
 ---
 
-### (ii)
-
-$A(4, 5, 6); B(1, 3, 2); C(-2, 0, 1); D(1, 2, 5)$
+### (ii) $A(4, 5, 6)$, $B(1, 3, 2)$, $C(-2, 0, 1)$, $D(1, 2, 5)$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Check consecutive vertex order:
+
+$$
+\overrightarrow{AB} = (1 - 4)\mathbf{i} + (3 - 5)\mathbf{j} + (2 - 6)\mathbf{k} = -3\mathbf{i} - 2\mathbf{j} - 4\mathbf{k}
+$$
+$$
+\overrightarrow{DC} = (-2 - 1)\mathbf{i} + (0 - 2)\mathbf{j} + (1 - 5)\mathbf{k} = -3\mathbf{i} - 2\mathbf{j} - 4\mathbf{k}
+$$
+
+Since $\overrightarrow{AB} = \overrightarrow{DC}$, $\overrightarrow{AB}$ and $\overrightarrow{AD}$ are adjacent edges:
+
+$$
+\overrightarrow{AD} = (1 - 4)\mathbf{i} + (2 - 5)\mathbf{j} + (5 - 6)\mathbf{k} = -3\mathbf{i} - 3\mathbf{j} - \mathbf{k}
+$$
+
+Compute $\overrightarrow{AB} \times \overrightarrow{AD}$:
+
+$$
+\begin{aligned}
+\overrightarrow{AB} \times \overrightarrow{AD}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+-3 & -2 & -4 \\
+-3 & -3 & -1
+\end{vmatrix} \\
+&= \mathbf{i}(2 - 12) - \mathbf{j}(3 - 12) + \mathbf{k}(9 - 6) \\
+&= -10\mathbf{i} + 9\mathbf{j} + 3\mathbf{k}
+\end{aligned}
+$$
+
+Find the magnitude:
+
+$$
+\text{Area} = |\overrightarrow{AB} \times \overrightarrow{AD}| = \sqrt{(-10)^2 + 9^2 + 3^2} = \sqrt{100 + 81 + 9} = \sqrt{190} \text{ square units}
+$$
+
+$$
+\boxed{\sqrt{190}\text{ square units}}
+$$

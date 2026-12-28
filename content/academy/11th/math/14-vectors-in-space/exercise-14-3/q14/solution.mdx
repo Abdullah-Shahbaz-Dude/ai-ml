@@ -1,0 +1,34 @@
+---
+title: "Exercise 14.3 — Question 14 (Solution)"
+description: "Moment of F = 6i+4j-4k at A(1,-1,2) about B(3,-2,3)."
+---
+
+## Solution
+
+Given $\mathbf{F} = 6\mathbf{i} + 4\mathbf{j} - 4\mathbf{k}$ applied at $A(1, -1, 2)$, and pivot point $B(3, -2, 3)$:
+
+Compute the lever-arm vector $\mathbf{r} = \overrightarrow{BA}$ from $B$ to $A$:
+
+$$
+\mathbf{r} = (1 - 3)\mathbf{i} + (-1 - (-2))\mathbf{j} + (2 - 3)\mathbf{k} = -2\mathbf{i} + \mathbf{j} - \mathbf{k}
+$$
+
+Evaluate the moment $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$:
+
+$$
+\begin{aligned}
+\boldsymbol{\tau}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+-2 & 1 & -1 \\
+6 & 4 & -4
+\end{vmatrix} \\
+&= \mathbf{i}[(1)(-4) - (-1)(4)] - \mathbf{j}[(-2)(-4) - (-1)(6)] + \mathbf{k}[(-2)(4) - (1)(6)] \\
+&= \mathbf{i}(-4 + 4) - \mathbf{j}(8 + 6) + \mathbf{k}(-8 - 6) \\
+&= -14\mathbf{j} - 14\mathbf{k}
+\end{aligned}
+$$
+
+$$
+\boxed{\boldsymbol{\tau} = -14\mathbf{j} - 14\mathbf{k}}
+$$

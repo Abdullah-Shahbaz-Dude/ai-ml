@@ -1,0 +1,47 @@
+---
+title: "Exercise 14.1 — Question 3 (Solution)"
+description: "Solve |2i + (t-1)j + tk| = sqrt(13)."
+---
+
+## Solution
+
+We are given:
+
+$$
+|2\mathbf{i} + (t - 1)\mathbf{j} + t\mathbf{k}| = \sqrt{13}
+$$
+
+Apply the Euclidean magnitude formula:
+
+$$
+\sqrt{2^2 + (t - 1)^2 + t^2} = \sqrt{13}
+$$
+
+Square both sides:
+
+$$
+4 + (t - 1)^2 + t^2 = 13
+$$
+
+Expand $(t - 1)^2 = t^2 - 2t + 1$ and collect terms:
+
+$$
+\begin{aligned}
+4 + (t^2 - 2t + 1) + t^2 &= 13 \\
+2t^2 - 2t + 5 &= 13 \\
+2t^2 - 2t - 8 &= 0 \\
+t^2 - t - 4 &= 0
+\end{aligned}
+$$
+
+Apply the quadratic formula $t = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ with $a = 1$, $b = -1$, $c = -4$:
+
+$$
+t = \frac{-(-1) \pm \sqrt{(-1)^2 - 4(1)(-4)}}{2(1)} = \frac{1 \pm \sqrt{1 + 16}}{2} = \frac{1 \pm \sqrt{17}}{2}
+$$
+
+Both values of $t$ satisfy $2^2 + (t - 1)^2 + t^2 = 13$, so both are valid solutions.
+
+$$
+\boxed{t = \frac{1 \pm \sqrt{17}}{2}}
+$$

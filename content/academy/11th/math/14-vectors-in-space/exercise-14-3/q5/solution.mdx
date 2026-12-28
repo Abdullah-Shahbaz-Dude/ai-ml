@@ -1,0 +1,31 @@
+---
+title: "Exercise 14.3 — Question 5 (Solution)"
+description: "Find a and b when u x v = 0."
+---
+
+## Solution
+
+Given $\mathbf{u} = 7\mathbf{i} - 4\mathbf{j} + 5\mathbf{k}$ and $\mathbf{v} = a\mathbf{i} - b\mathbf{j} + 3\mathbf{k}$ with $\mathbf{u} \times \mathbf{v} = \mathbf{0}$:
+
+Compute $\mathbf{u} \times \mathbf{v}$:
+
+$$
+\begin{aligned}
+\mathbf{u} \times \mathbf{v}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+7 & -4 & 5 \\
+a & -b & 3
+\end{vmatrix} \\
+&= \mathbf{i}(-12 + 5b) - \mathbf{j}(21 - 5a) + \mathbf{k}(-7b + 4a)
+\end{aligned}
+$$
+
+Setting $\mathbf{u} \times \mathbf{v} = \mathbf{0}$ means every component equals zero:
+- From the $\mathbf{i}$-component: $-12 + 5b = 0 \implies b = \dfrac{12}{5}$
+- From the $\mathbf{j}$-component: $-(21 - 5a) = 0 \implies a = \dfrac{21}{5}$
+- Check the $\mathbf{k}$-component: $-7\left(\dfrac{12}{5}\right) + 4\left(\dfrac{21}{5}\right) = \dfrac{-84 + 84}{5} = 0$ (consistent)
+
+$$
+\boxed{a = \frac{21}{5}, \quad b = \frac{12}{5}}
+$$

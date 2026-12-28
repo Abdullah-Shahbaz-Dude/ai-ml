@@ -356,13 +356,13 @@ export default function AcademyHubClient() {
             {/* Massive Bold Headlines (3 Lines) */}
             <h1 className="space-y-1 sm:space-y-2 max-w-6xl">
               <span className="block text-5xl sm:text-7xl md:text-8xl xl:text-9xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9]">
-                Master The
+                Master The{" "}
               </span>
               <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.75rem] font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.9] flex items-baseline gap-3 sm:gap-4 flex-nowrap whitespace-nowrap">
-                <span>Academic</span>
+                <span>Academic</span>{" "}
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   theory.
-                </span>
+                </span>{" "}
               </span>
               <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-black tracking-tighter text-slate-400 dark:text-slate-500 uppercase leading-[0.9]">
                 Excel in Boards & STEM.

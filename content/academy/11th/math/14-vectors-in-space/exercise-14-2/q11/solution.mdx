@@ -1,0 +1,149 @@
+---
+title: "Exercise 14.2 — Question 11 (Solution)"
+description: "Complete solution for Question 11 parts (i) to (iv)."
+---
+
+## Complete Solution — Question 11
+
+Let the directed sides of $\triangle ABC$ be $\mathbf{a} = \overrightarrow{BC}$, $\mathbf{b} = \overrightarrow{CA}$, and $\mathbf{c} = \overrightarrow{AB}$ with lengths $a, b, c$, so $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$.
+
+---
+
+### (i) Prove $b = c\cos A + a\cos C$
+
+## Solution
+
+Let $\mathbf{a} = \overrightarrow{BC}$, $\mathbf{b} = \overrightarrow{CA}$, and $\mathbf{c} = \overrightarrow{AB}$ so that $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$. Rearrange for $\mathbf{b}$:
+
+$$
+\mathbf{b} = -\mathbf{c} - \mathbf{a}
+$$
+
+Take the dot product of both sides with $\mathbf{b}$:
+
+$$
+\mathbf{b} \cdot \mathbf{b} = -(\mathbf{b} \cdot \mathbf{c}) - (\mathbf{b} \cdot \mathbf{a})
+$$
+
+Since the angle between $\mathbf{b}$ and $\mathbf{c}$ is $\pi - A$, and the angle between $\mathbf{b}$ and $\mathbf{a}$ is $\pi - C$:
+
+$$
+b^2 = -bc\cos(\pi - A) - ba\cos(\pi - C)
+$$
+
+Using $\cos(\pi - \theta) = -\cos\theta$:
+
+$$
+b^2 = -bc(-\cos A) - ab(-\cos C) = bc\cos A + ab\cos C
+$$
+
+Divide both sides by $b > 0$:
+
+$$
+\boxed{b = c\cos A + a\cos C}
+$$
+
+
+---
+
+### (ii) Prove $c = a\cos B + b\cos A$
+
+## Solution
+
+From $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$, isolate $\mathbf{c}$:
+
+$$
+\mathbf{c} = -\mathbf{a} - \mathbf{b}
+$$
+
+Take the dot product of both sides with $\mathbf{c}$:
+
+$$
+\mathbf{c} \cdot \mathbf{c} = -(\mathbf{c} \cdot \mathbf{a}) - (\mathbf{c} \cdot \mathbf{b})
+$$
+
+Since the angle between $\mathbf{c}$ and $\mathbf{a}$ is $\pi - B$, and the angle between $\mathbf{c}$ and $\mathbf{b}$ is $\pi - A$:
+
+$$
+c^2 = -ca\cos(\pi - B) - cb\cos(\pi - A)
+$$
+
+Using $\cos(\pi - \theta) = -\cos\theta$:
+
+$$
+c^2 = -ca(-\cos B) - cb(-\cos A) = ac\cos B + bc\cos A
+$$
+
+Divide both sides by $c > 0$:
+
+$$
+\boxed{c = a\cos B + b\cos A}
+$$
+
+
+---
+
+### (iii) Prove $b^2 = c^2 + a^2 - 2ca\cos B$
+
+## Solution
+
+From $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$, isolate $\mathbf{b}$:
+
+$$
+\mathbf{b} = -(\mathbf{c} + \mathbf{a})
+$$
+
+Take the dot product of each side with itself:
+
+$$
+\mathbf{b} \cdot \mathbf{b} = [-(\mathbf{c} + \mathbf{a})] \cdot [-(\mathbf{c} + \mathbf{a})] = (\mathbf{c} + \mathbf{a}) \cdot (\mathbf{c} + \mathbf{a})
+$$
+$$
+b^2 = \mathbf{c}\cdot\mathbf{c} + 2(\mathbf{c}\cdot\mathbf{a}) + \mathbf{a}\cdot\mathbf{a}
+$$
+
+Since the angle between $\mathbf{c}$ and $\mathbf{a}$ is $\pi - B$:
+
+$$
+b^2 = c^2 + 2ca\cos(\pi - B) + a^2
+$$
+
+Using $\cos(\pi - B) = -\cos B$:
+
+$$
+\boxed{b^2 = c^2 + a^2 - 2ca\cos B}
+$$
+
+
+---
+
+### (iv) Prove $c^2 = a^2 + b^2 - 2ab\cos C$
+
+## Solution
+
+From $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$, isolate $\mathbf{c}$:
+
+$$
+\mathbf{c} = -(\mathbf{a} + \mathbf{b})
+$$
+
+Take the dot product of each side with itself:
+
+$$
+\mathbf{c} \cdot \mathbf{c} = [-(\mathbf{a} + \mathbf{b})] \cdot [-(\mathbf{a} + \mathbf{b})] = (\mathbf{a} + \mathbf{b}) \cdot (\mathbf{a} + \mathbf{b})
+$$
+$$
+c^2 = \mathbf{a}\cdot\mathbf{a} + 2(\mathbf{a}\cdot\mathbf{b}) + \mathbf{b}\cdot\mathbf{b}
+$$
+
+Since the angle between $\mathbf{a}$ and $\mathbf{b}$ is $\pi - C$:
+
+$$
+c^2 = a^2 + 2ab\cos(\pi - C) + b^2
+$$
+
+Using $\cos(\pi - C) = -\cos C$:
+
+$$
+\boxed{c^2 = a^2 + b^2 - 2ab\cos C}
+$$

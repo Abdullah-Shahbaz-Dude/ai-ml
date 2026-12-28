@@ -183,6 +183,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/:path*",
+        has: [{ type: "host", value: "theoryofintelligence.com" }],
+        destination: "https://www.theoryofintelligence.com/:path*",
+        statusCode: 301,
+      },
+      {
         source: "/learn",
         destination: "/ai-ml",
         permanent: true,

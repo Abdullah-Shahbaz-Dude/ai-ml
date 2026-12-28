@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: "%s | Theory of Intelligence",
   },
   description:
-    "Master artificial intelligence, deep learning, and STEM from continuous physics and first principles. 33+ interactive WebGL labs, multivariable derivations, pure Python autograd, and board STEM foundations.",
+    "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
   keywords: [
     "Artificial Intelligence",
     "Machine Learning from First Principles",
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     siteName: "Theory of Intelligence",
     title: "Theory of Intelligence • First-Principles AI & STEM Education",
     description:
-      "Master machine learning, deep learning, and STEM from continuous physics and first principles. 33+ interactive WebGL simulations, derivations, and board foundations.",
+      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
     images: [
       {
         url: `${siteUrl}/opengraph-image`,
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Theory of Intelligence • First-Principles AI & STEM Education",
     description:
-      "Master machine learning, deep learning, and STEM from continuous physics and first principles. 33+ interactive WebGL simulations, derivations, and board foundations.",
+      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
     creator: "@TheoryOfIntel",
     images: [`${siteUrl}/opengraph-image`],
   },

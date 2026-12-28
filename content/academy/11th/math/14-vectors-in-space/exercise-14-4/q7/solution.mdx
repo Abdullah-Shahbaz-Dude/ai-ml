@@ -1,0 +1,88 @@
+---
+title: "Exercise 14.4 — Question 7 (Solution)"
+description: "Complete solution for Question 7 parts (i) and (ii)."
+---
+
+## Complete Solution — Question 7
+
+### (i) Vertices $A(0, 1, 2)$, $B(3, 2, 1)$, $C(1, 2, 1)$, and $D(5, 5, 6)$
+
+## Solution
+
+Compute the three edge vectors radiating from $A(0, 1, 2)$:
+
+$$
+\begin{aligned}
+\overrightarrow{AB} &= (3 - 0)\mathbf{i} + (2 - 1)\mathbf{j} + (1 - 2)\mathbf{k} = 3\mathbf{i} + \mathbf{j} - \mathbf{k} \\
+\overrightarrow{AC} &= (1 - 0)\mathbf{i} + (2 - 1)\mathbf{j} + (1 - 2)\mathbf{k} = \mathbf{i} + \mathbf{j} - \mathbf{k} \\
+\overrightarrow{AD} &= (5 - 0)\mathbf{i} + (5 - 1)\mathbf{j} + (6 - 2)\mathbf{k} = 5\mathbf{i} + 4\mathbf{j} + 4\mathbf{k}
+\end{aligned}
+$$
+
+Evaluate their scalar triple product:
+
+$$
+\begin{aligned}
+[\overrightarrow{AB}\;\overrightarrow{AC}\;\overrightarrow{AD}]
+&= \begin{vmatrix}
+3 & 1 & -1 \\
+1 & 1 & -1 \\
+5 & 4 & 4
+\end{vmatrix} \\
+&= 3[(1)(4) - (-1)(4)] - 1[(1)(4) - (-1)(5)] + (-1)[(1)(4) - (1)(5)] \\
+&= 3(4 + 4) - 1(4 + 5) - 1(4 - 5) \\
+&= 24 - 9 + 1 = 16
+\end{aligned}
+$$
+
+Divide by $6$:
+
+$$
+V = \frac{1}{6}|16| = \frac{16}{6} = \frac{8}{3} \text{ cubic units}
+$$
+
+$$
+\boxed{V = \frac{8}{3}\text{ cubic units}}
+$$
+
+
+---
+
+### (ii) Vertices $A(2, 1, 8)$, $B(3, 2, 9)$, $C(2, 1, 4)$, and $D(3, 3, 10)$
+
+## Solution
+
+Compute the three edge vectors radiating from $A(2, 1, 8)$:
+
+$$
+\begin{aligned}
+\overrightarrow{AB} &= (3 - 2)\mathbf{i} + (2 - 1)\mathbf{j} + (9 - 8)\mathbf{k} = \mathbf{i} + \mathbf{j} + \mathbf{k} \\
+\overrightarrow{AC} &= (2 - 2)\mathbf{i} + (1 - 1)\mathbf{j} + (4 - 8)\mathbf{k} = 0\mathbf{i} + 0\mathbf{j} - 4\mathbf{k} \\
+\overrightarrow{AD} &= (3 - 2)\mathbf{i} + (3 - 1)\mathbf{j} + (10 - 8)\mathbf{k} = \mathbf{i} + 2\mathbf{j} + 2\mathbf{k}
+\end{aligned}
+$$
+
+Evaluate their scalar triple product (expanding along the second row):
+
+$$
+\begin{aligned}
+[\overrightarrow{AB}\;\overrightarrow{AC}\;\overrightarrow{AD}]
+&= \begin{vmatrix}
+1 & 1 & 1 \\
+0 & 0 & -4 \\
+1 & 2 & 2
+\end{vmatrix} \\
+&= -(-4)\begin{vmatrix} 1 & 1 \\ 1 & 2 \end{vmatrix} \\
+&= 4(2 - 1) = 4
+\end{aligned}
+$$
+
+Divide by $6$:
+
+$$
+V = \frac{1}{6}|4| = \frac{4}{6} = \frac{2}{3} \text{ cubic units}
+$$
+
+$$
+\boxed{V = \frac{2}{3}\text{ cubic units}}
+$$

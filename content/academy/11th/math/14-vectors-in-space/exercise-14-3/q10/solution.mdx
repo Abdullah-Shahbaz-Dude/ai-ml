@@ -1,0 +1,45 @@
+---
+title: "Exercise 14.3 — Question 10 (Solution)"
+description: "Prove sin(alpha - beta) = sin(alpha)cos(beta) - cos(alpha)sin(beta)."
+---
+
+## Solution
+
+> **Textbook Erratum Note:** The PECTAA 2025–26 print textbook misprints a `$+$` sign on the right-hand side ($\sin(\alpha - \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta$). The mathematically correct identity is $\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta$, proved below.
+
+Let $\overrightarrow{OA}$ and $\overrightarrow{OB}$ be unit vectors in the $xy$-plane making angles $\alpha$ and $\beta$ ($\alpha > \beta$, $0 \le \alpha - \beta \le \pi$) with the positive $x$-axis respectively:
+
+$$
+\overrightarrow{OA} = \cos\alpha\,\mathbf{i} + \sin\alpha\,\mathbf{j} + 0\mathbf{k}
+$$
+$$
+\overrightarrow{OB} = \cos\beta\,\mathbf{i} + \sin\beta\,\mathbf{j} + 0\mathbf{k}
+$$
+
+**Method 1 (Geometric definition of cross product):**  
+Curling right-hand fingers from $\overrightarrow{OB}$ (at angle $\beta$) counterclockwise by $\alpha - \beta$ to $\overrightarrow{OA}$ (at angle $\alpha$) points the thumb along $+\mathbf{k}$:
+
+$$
+\overrightarrow{OB} \times \overrightarrow{OA} = |\overrightarrow{OB}||\overrightarrow{OA}|\sin(\alpha - \beta)\,\mathbf{k} = (1)(1)\sin(\alpha - \beta)\,\mathbf{k} = \sin(\alpha - \beta)\,\mathbf{k}
+$$
+
+**Method 2 (Determinant formula):**
+
+$$
+\begin{aligned}
+\overrightarrow{OB} \times \overrightarrow{OA}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+\cos\beta & \sin\beta & 0 \\
+\cos\alpha & \sin\alpha & 0
+\end{vmatrix} \\
+&= 0\,\mathbf{i} - 0\,\mathbf{j} + (\sin\alpha\cos\beta - \cos\alpha\sin\beta)\mathbf{k} \\
+&= (\sin\alpha\cos\beta - \cos\alpha\sin\beta)\mathbf{k}
+\end{aligned}
+$$
+
+Equating the $\mathbf{k}$-components from both methods:
+
+$$
+\boxed{\sin(\alpha - \beta) = \sin\alpha\cos\beta - \cos\alpha\sin\beta}
+$$

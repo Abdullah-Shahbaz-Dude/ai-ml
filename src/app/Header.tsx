@@ -1166,7 +1166,7 @@ export default function Header() {
         >
           <Image
             src={logo}
-            alt=""
+            alt="Theory of Intelligence logo"
             width={48}
             height={48}
             className="h-11 w-11 sm:h-12 sm:w-12 object-contain group-hover:scale-105 transition-transform"

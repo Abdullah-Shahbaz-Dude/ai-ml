@@ -67,7 +67,11 @@ export function buildPageMetadata({
         ? targetPath.replace(/\/+$/, "")
         : `/${targetPath.replace(/\/+$/, "")}`;
   const canonicalUrl = `${SITE_URL}${cleanPath === "/" ? "" : cleanPath}`;
-  const cleanDesc = description.replace(/\s+/g, " ").trim().slice(0, 160);
+  const normalizedDesc = description.replace(/\s+/g, " ").trim();
+  const cleanDesc =
+    normalizedDesc.length <= 155
+      ? normalizedDesc
+      : `${normalizedDesc.slice(0, 152).replace(/\s+\S*$/, "")}...`;
   const cleanTitle = title.replace(/\s*\|\s*Theory of Intelligence$/i, "").trim();
   const dedupedKeywords = Array.from(
     new Set([

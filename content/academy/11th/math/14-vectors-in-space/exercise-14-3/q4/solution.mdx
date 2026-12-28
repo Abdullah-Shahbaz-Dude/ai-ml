@@ -1,0 +1,97 @@
+---
+title: "Exercise 14.3 — Question 4 (Solution)"
+description: "Complete solution for Question 4 parts (i) and (ii)."
+---
+
+## Complete Solution — Question 4
+
+### (i) $A(1, 1, 1)$, $B(4, 2, 3)$, $C(5, 6, 7)$, $D(2, 5, 5)$
+
+## Solution
+
+First check consecutive vertex order:
+
+$$
+\overrightarrow{AB} = (4 - 1)\mathbf{i} + (2 - 1)\mathbf{j} + (3 - 1)\mathbf{k} = 3\mathbf{i} + \mathbf{j} + 2\mathbf{k}
+$$
+$$
+\overrightarrow{DC} = (5 - 2)\mathbf{i} + (6 - 5)\mathbf{j} + (7 - 5)\mathbf{k} = 3\mathbf{i} + \mathbf{j} + 2\mathbf{k}
+$$
+
+Since $\overrightarrow{AB} = \overrightarrow{DC}$, $A, B, C, D$ are in cyclic order, so $\overrightarrow{AB}$ and $\overrightarrow{AD}$ are adjacent sides:
+
+$$
+\overrightarrow{AD} = (2 - 1)\mathbf{i} + (5 - 1)\mathbf{j} + (5 - 1)\mathbf{k} = \mathbf{i} + 4\mathbf{j} + 4\mathbf{k}
+$$
+
+Compute $\overrightarrow{AB} \times \overrightarrow{AD}$:
+
+$$
+\begin{aligned}
+\overrightarrow{AB} \times \overrightarrow{AD}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+3 & 1 & 2 \\
+1 & 4 & 4
+\end{vmatrix} \\
+&= \mathbf{i}(4 - 8) - \mathbf{j}(12 - 2) + \mathbf{k}(12 - 1) \\
+&= -4\mathbf{i} - 10\mathbf{j} + 11\mathbf{k}
+\end{aligned}
+$$
+
+Find the magnitude:
+
+$$
+\text{Area} = |\overrightarrow{AB} \times \overrightarrow{AD}| = \sqrt{(-4)^2 + (-10)^2 + 11^2} = \sqrt{16 + 100 + 121} = \sqrt{237} \text{ square units}
+$$
+
+$$
+\boxed{\sqrt{237}\text{ square units}}
+$$
+
+
+---
+
+### (ii) $A(4, 5, 6)$, $B(1, 3, 2)$, $C(-2, 0, 1)$, $D(1, 2, 5)$
+
+## Solution
+
+Check consecutive vertex order:
+
+$$
+\overrightarrow{AB} = (1 - 4)\mathbf{i} + (3 - 5)\mathbf{j} + (2 - 6)\mathbf{k} = -3\mathbf{i} - 2\mathbf{j} - 4\mathbf{k}
+$$
+$$
+\overrightarrow{DC} = (-2 - 1)\mathbf{i} + (0 - 2)\mathbf{j} + (1 - 5)\mathbf{k} = -3\mathbf{i} - 2\mathbf{j} - 4\mathbf{k}
+$$
+
+Since $\overrightarrow{AB} = \overrightarrow{DC}$, $\overrightarrow{AB}$ and $\overrightarrow{AD}$ are adjacent edges:
+
+$$
+\overrightarrow{AD} = (1 - 4)\mathbf{i} + (2 - 5)\mathbf{j} + (5 - 6)\mathbf{k} = -3\mathbf{i} - 3\mathbf{j} - \mathbf{k}
+$$
+
+Compute $\overrightarrow{AB} \times \overrightarrow{AD}$:
+
+$$
+\begin{aligned}
+\overrightarrow{AB} \times \overrightarrow{AD}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+-3 & -2 & -4 \\
+-3 & -3 & -1
+\end{vmatrix} \\
+&= \mathbf{i}(2 - 12) - \mathbf{j}(3 - 12) + \mathbf{k}(9 - 6) \\
+&= -10\mathbf{i} + 9\mathbf{j} + 3\mathbf{k}
+\end{aligned}
+$$
+
+Find the magnitude:
+
+$$
+\text{Area} = |\overrightarrow{AB} \times \overrightarrow{AD}| = \sqrt{(-10)^2 + 9^2 + 3^2} = \sqrt{100 + 81 + 9} = \sqrt{190} \text{ square units}
+$$
+
+$$
+\boxed{\sqrt{190}\text{ square units}}
+$$
