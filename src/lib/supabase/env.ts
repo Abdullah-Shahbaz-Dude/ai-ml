@@ -21,3 +21,14 @@ export function hasSupabasePublicConfig(): boolean {
 export function hasSupabaseAdminConfig(): boolean {
   return Boolean(getSupabaseUrl() && getSupabaseServiceRoleKey());
 }
+
+export const SUPABASE_NOT_CONFIGURED_MESSAGE =
+  "Sign-in is not configured on this server. You can keep using Theory of Intelligence as a guest.";
+
+export function friendlyAuthError(error: unknown, fallback: string): string {
+  const message = error instanceof Error ? error.message : "";
+  if (message.includes("Supabase public environment variables are not configured")) {
+    return SUPABASE_NOT_CONFIGURED_MESSAGE;
+  }
+  return message || fallback;
+}

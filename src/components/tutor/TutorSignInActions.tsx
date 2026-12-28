@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { friendlyAuthError, hasSupabasePublicConfig, SUPABASE_NOT_CONFIGURED_MESSAGE } from "@/lib/supabase/env";
 
 type TutorSignInActionsProps = {
   redirectPath: string;
@@ -44,6 +45,10 @@ export function TutorSignInActions({
 
   const startOAuth = async (provider: "google" | "github") => {
     setError(null);
+    if (!hasSupabasePublicConfig()) {
+      setError(SUPABASE_NOT_CONFIGURED_MESSAGE);
+      return;
+    }
     setLoading(provider);
     onBeforeSignIn();
     try {
@@ -57,11 +62,7 @@ export function TutorSignInActions({
       if (oauthError) throw oauthError;
     } catch (err) {
       setLoading(null);
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Sign-in is not configured. Continue with email instead.",
-      );
+      setError(friendlyAuthError(err, "Sign-in is not configured. Continue with email instead."));
     }
   };
 
