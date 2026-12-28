@@ -6,6 +6,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import React, { useState, useEffect } from "react";
 import logo from "../logo.png";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import {
+  SUPABASE_NOT_CONFIGURED_MESSAGE,
+  friendlyAuthError,
+  hasSupabasePublicConfig,
+} from "@/lib/supabase/env";
 
 function getSafeRedirect(value: string | null): string {
   if (value && value.startsWith("/") && !value.startsWith("//")) return value;
@@ -26,6 +31,7 @@ export default function AuthClient() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const authConfigured = hasSupabasePublicConfig();
 
   useEffect(() => {
     if (searchParams.get("tab") === "signup") {
@@ -34,7 +40,10 @@ export default function AuthClient() {
     if (searchParams.get("error") === "auth_callback") {
       setError("Sign-in could not be completed. Please try again.");
     }
-  }, [searchParams]);
+    if (searchParams.get("error") === "auth_unconfigured" || !authConfigured) {
+      setError(SUPABASE_NOT_CONFIGURED_MESSAGE);
+    }
+  }, [searchParams, authConfigured]);
 
   const redirectUrl = getSafeRedirect(searchParams.get("redirect"));
 
@@ -55,6 +64,11 @@ export default function AuthClient() {
 
     if (mode === "signup" && !fullName.trim()) {
       setError("Please enter your full name.");
+      return;
+    }
+
+    if (!authConfigured) {
+      setError(SUPABASE_NOT_CONFIGURED_MESSAGE);
       return;
     }
 
@@ -98,15 +112,19 @@ export default function AuthClient() {
       router.push(redirectUrl);
       router.refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Authentication failed.");
+      setError(friendlyAuthError(err, "Authentication failed."));
     } finally {
       setLoading(false);
     }
   };
 
   const handleSocialLogin = async (provider: "google" | "github") => {
-    setLoading(true);
     setError(null);
+    if (!authConfigured) {
+      setError(SUPABASE_NOT_CONFIGURED_MESSAGE);
+      return;
+    }
+    setLoading(true);
     try {
       const supabase = createBrowserSupabaseClient();
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
@@ -119,9 +137,10 @@ export default function AuthClient() {
     } catch (err) {
       setLoading(false);
       setError(
-        err instanceof Error
-          ? err.message
-          : "Social sign-in is not configured. Enable the provider in the Supabase dashboard.",
+        friendlyAuthError(
+          err,
+          "Social sign-in is not configured. Enable the provider in the Supabase dashboard.",
+        ),
       );
     }
   };
@@ -133,6 +152,10 @@ export default function AuthClient() {
       setError("Enter your email address first, then request a reset link.");
       return;
     }
+    if (!authConfigured) {
+      setError(SUPABASE_NOT_CONFIGURED_MESSAGE);
+      return;
+    }
     setLoading(true);
     try {
       const supabase = createBrowserSupabaseClient();
@@ -142,7 +165,7 @@ export default function AuthClient() {
       if (resetError) throw resetError;
       setSuccess("If that email is registered, a password reset link has been sent.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to send reset email.");
+      setError(friendlyAuthError(err, "Unable to send reset email."));
     } finally {
       setLoading(false);
     }
