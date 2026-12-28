@@ -1,0 +1,113 @@
+---
+title: "Exercise 14.3 — Question 7 (Solution)"
+description: "Complete solution for Question 7 parts (i) to (iv)."
+---
+
+## Complete Solution — Question 7
+
+### (i) Prove $\mathbf{u} \times (-\mathbf{u}) = \mathbf{0}$
+
+## Solution
+
+If $\mathbf{u} = \mathbf{0}$, then $-\mathbf{u} = \mathbf{0}$ and the cross product is $\mathbf{0}$ by convention.
+
+Suppose $\mathbf{u} \ne \mathbf{0}$. The vector $-\mathbf{u}$ points in the direction diametrically opposite to $\mathbf{u}$, so the angle between $\mathbf{u}$ and $-\mathbf{u}$ is $\theta = \pi$ ($180^\circ$).
+
+By the definition of the cross product:
+
+$$
+\mathbf{u} \times (-\mathbf{u}) = (|\mathbf{u}||-\mathbf{u}|\sin\pi)\,\hat{\mathbf{n}}
+$$
+
+Since $\sin\pi = 0$:
+
+$$
+\mathbf{u} \times (-\mathbf{u}) = (|\mathbf{u}|^2 \cdot 0)\,\hat{\mathbf{n}} = \mathbf{0}
+$$
+
+Hence $\mathbf{u} \times (-\mathbf{u}) = \mathbf{0}$.
+
+
+---
+
+### (ii) Prove $\mathbf{u} \times \mathbf{v} = -(\mathbf{v} \times \mathbf{u})$
+
+## Solution
+
+If either $\mathbf{u} = \mathbf{0}$, $\mathbf{v} = \mathbf{0}$, or $\mathbf{u} \parallel \mathbf{v}$, both sides equal $\mathbf{0}$.
+
+Otherwise, let $\theta$ ($0 < \theta < \pi$) be the angle between $\mathbf{u}$ and $\mathbf{v}$:
+- Both $\mathbf{u} \times \mathbf{v}$ and $\mathbf{v} \times \mathbf{u}$ have the exact same magnitude $|\mathbf{u}||\mathbf{v}|\sin\theta$.
+- By the **right-hand rule**, curling the right-hand fingers from $\mathbf{u}$ to $\mathbf{v}$ gives unit normal $\hat{\mathbf{n}}$ perpendicular to the plane of $\mathbf{u}$ and $\mathbf{v}$, whereas curling from $\mathbf{v}$ to $\mathbf{u}$ reverses the sense of rotation and points the thumb in the opposite direction $-\hat{\mathbf{n}}$.
+
+Therefore:
+
+$$
+\mathbf{v} \times \mathbf{u} = (|\mathbf{v}||\mathbf{u}|\sin\theta)(-\hat{\mathbf{n}}) = -(|\mathbf{u}||\mathbf{v}|\sin\theta)\,\hat{\mathbf{n}} = -(\mathbf{u} \times \mathbf{v})
+$$
+
+Multiplying by $-1$ gives:
+
+$$
+\mathbf{u} \times \mathbf{v} = -\mathbf{v} \times \mathbf{u}
+$$
+
+
+---
+
+### (iii) Prove $\mathbf{u} \times (k\mathbf{v}) = (k\mathbf{u}) \times \mathbf{v} = k(\mathbf{u} \times \mathbf{v})$
+
+## Solution
+
+If $\mathbf{u} = \mathbf{0}$, $\mathbf{v} = \mathbf{0}$, $\mathbf{u} \parallel \mathbf{v}$, or $k = 0$, all three expressions evaluate to $\mathbf{0}$. Assume $\mathbf{u} \not\parallel \mathbf{v}$ and let $\theta \in (0, \pi)$ be the angle between $\mathbf{u}$ and $\mathbf{v}$, with right-hand unit normal $\hat{\mathbf{n}}$ for $\mathbf{u} \times \mathbf{v}$.
+
+**Case 1 ($k > 0$):**  
+Scaling $\mathbf{v}$ or $\mathbf{u}$ by a positive scalar $k$ keeps both the angle $\theta$ and the right-hand normal $\hat{\mathbf{n}}$ unchanged while multiplying the length by $k$:
+
+$$
+\mathbf{u} \times (k\mathbf{v}) = (|\mathbf{u}|(k|\mathbf{v}|)\sin\theta)\,\hat{\mathbf{n}} = k(|\mathbf{u}||\mathbf{v}|\sin\theta)\,\hat{\mathbf{n}} = k(\mathbf{u} \times \mathbf{v})
+$$
+$$
+(k\mathbf{u}) \times \mathbf{v} = ((k|\mathbf{u}|)|\mathbf{v}|\sin\theta)\,\hat{\mathbf{n}} = k(\mathbf{u} \times \mathbf{v})
+$$
+
+**Case 2 ($k < 0$):**  
+Write $k = -|k|$. Scaling one vector by $-|k|$ reverses its direction, so the angle changes from $\theta$ to $\pi - \theta$ (with $\sin(\pi - \theta) = \sin\theta$) and the right-hand normal reverses from $\hat{\mathbf{n}}$ to $-\hat{\mathbf{n}}$:
+
+$$
+\mathbf{u} \times (k\mathbf{v}) = (|\mathbf{u}|(|k||\mathbf{v}|)\sin(\pi - \theta))(-\hat{\mathbf{n}}) = (-|k|)(|\mathbf{u}||\mathbf{v}|\sin\theta)\,\hat{\mathbf{n}} = k(\mathbf{u} \times \mathbf{v})
+$$
+
+The same holds for $(k\mathbf{u}) \times \mathbf{v}$ because reversing $\mathbf{u}$ also changes the angle to $\pi - \theta$ and flips the normal to $-\hat{\mathbf{n}}$.
+
+Hence $\mathbf{u} \times (k\mathbf{v}) = (k\mathbf{u}) \times \mathbf{v} = k(\mathbf{u} \times \mathbf{v})$ for all $k \in \mathbb{R}$.
+
+
+---
+
+### (iv) Prove $\mathbf{u} \times (\mathbf{v} + \mathbf{w}) = (\mathbf{u} \times \mathbf{v}) + (\mathbf{u} \times \mathbf{w})$
+
+## Solution
+
+If $\mathbf{u} = \mathbf{0}$, both sides are $\mathbf{0}$. Suppose $\mathbf{u} \ne \mathbf{0}$, and let $\Pi$ be the plane through the origin perpendicular to $\mathbf{u}$.
+
+For any vector $\mathbf{x}$, decompose $\mathbf{x} = \mathbf{x}_{\parallel} + \mathbf{x}_{\perp}$, where $\mathbf{x}_{\parallel}$ is parallel to $\mathbf{u}$ and $\mathbf{x}_{\perp}$ is the orthogonal projection of $\mathbf{x}$ onto $\Pi$.
+
+1. **Dependence only on the perpendicular component:** Since $|\mathbf{x}_{\perp}| = |\mathbf{x}|\sin\theta$ and $\mathbf{x}_{\perp}$ lies in $\Pi$ on the same side of $\mathbf{u}$ as $\mathbf{x}$, the cross product satisfies:
+   $$
+   \mathbf{u} \times \mathbf{x} = \mathbf{u} \times \mathbf{x}_{\perp}
+   $$
+   Geometrically, $\mathbf{u} \times \mathbf{x}_{\perp}$ is obtained by taking $\mathbf{x}_{\perp} \in \Pi$, scaling its length by $|\mathbf{u}|$, and rotating it counterclockwise by $90^\circ$ in the plane $\Pi$ (as seen looking down from the tip of $\mathbf{u}$).
+
+2. **Linearity of projection, scaling, and rotation:**
+   - Orthogonal projection onto $\Pi$ preserves sums: $(\mathbf{v} + \mathbf{w})_{\perp} = \mathbf{v}_{\perp} + \mathbf{w}_{\perp}$.
+   - Scaling every vector in $\Pi$ by $|\mathbf{u}|$ and rotating the entire plane $\Pi$ rigidly by $90^\circ$ preserves vector addition (parallelograms remain parallelograms under scaling and rigid rotation).
+
+Therefore:
+
+$$
+\mathbf{u} \times (\mathbf{v} + \mathbf{w})
+= \mathbf{u} \times (\mathbf{v}_{\perp} + \mathbf{w}_{\perp})
+= (\mathbf{u} \times \mathbf{v}_{\perp}) + (\mathbf{u} \times \mathbf{w}_{\perp})
+= (\mathbf{u} \times \mathbf{v}) + (\mathbf{u} \times \mathbf{w})
+$$

@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "First-Principles AI & STEM Newsletter",
+  description:
+    "Weekly notes on vectors, gradients, continuous physics, first-principles machine learning, and platform updates from Theory of Intelligence.",
+  path: "/newsletter",
+});
+
 export default function NewsletterPage() {
   const issues = [
     { title: "Issue #1 — Starting from vectors", date: "2026-03-16" },

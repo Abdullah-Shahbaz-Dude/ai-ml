@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
+
+export const metadata: Metadata = {
+  title: "Software Engineering for AI (Updating)",
+  robots: { index: false, follow: true },
+};
 
 type Params = { slug: string };
 

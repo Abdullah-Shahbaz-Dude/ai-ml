@@ -1,0 +1,43 @@
+---
+title: "Exercise 14.1 — Question 7 (Solution)"
+description: "Find x and y so that u, v, w form a triangle."
+---
+
+## Solution
+
+Given the three side vectors:
+
+$$
+\mathbf{u} = x\mathbf{i} + 2\mathbf{j} + 3\mathbf{k}, \quad
+\mathbf{v} = \mathbf{i} + y\mathbf{j} - 3\mathbf{k}, \quad
+\mathbf{w} = -2\mathbf{i} - 3\mathbf{j} + 0\mathbf{k}
+$$
+
+Notice that the $\mathbf{k}$-components of $\mathbf{u}$ and $\mathbf{v}$ are $3$ and $-3$, whose sum $3 + (-3) = 0$ matches the $\mathbf{k}$-component of $\mathbf{w}$. By the triangle law of vector addition with $\mathbf{w}$ closing the triangle from the tail of $\mathbf{u}$ to the head of $\mathbf{v}$:
+
+$$
+\mathbf{u} + \mathbf{v} = \mathbf{w}
+$$
+
+Substitute the component forms:
+
+$$
+(x\mathbf{i} + 2\mathbf{j} + 3\mathbf{k}) + (\mathbf{i} + y\mathbf{j} - 3\mathbf{k}) = -2\mathbf{i} - 3\mathbf{j} + 0\mathbf{k}
+$$
+
+Combine like components on the left-hand side:
+
+$$
+(x + 1)\mathbf{i} + (2 + y)\mathbf{j} + (3 - 3)\mathbf{k} = -2\mathbf{i} - 3\mathbf{j} + 0\mathbf{k}
+$$
+
+Equate corresponding coefficients:
+- From $\mathbf{i}$-components: $x + 1 = -2 \implies x = -3$
+- From $\mathbf{j}$-components: $2 + y = -3 \implies y = -5$
+- From $\mathbf{k}$-components: $0 = 0$ (consistent)
+
+*(Remark: Under cyclic orientation $\mathbf{u} + \mathbf{v} + \mathbf{w} = \mathbf{0}$, one obtains $x = 1, y = 1$; the triangle-law resultant convention $\mathbf{u} + \mathbf{v} = \mathbf{w}$ corresponds to the textbook answer key.)*
+
+$$
+\boxed{x = -3, \quad y = -5}
+$$

@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
+
+export const metadata: Metadata = {
+  title: "RAG & LLMs (Updating)",
+  robots: { index: false, follow: true },
+};
 
 export default function RagAndLlmsPage() {
   const topics = getAiMlSectionTopics("rag-and-llms");

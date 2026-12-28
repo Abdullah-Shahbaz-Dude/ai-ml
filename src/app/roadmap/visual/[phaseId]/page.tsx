@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { buildPageMetadata } from "@/lib/seo";
 import VisualArchitectureGraphClient from "../../components/VisualArchitectureGraphClient";
 import {
   getMilestoneById,
@@ -23,20 +24,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const milestone = getMilestoneById(phaseId);
 
   if (!milestone) {
-    return {
-      title: "Visual Architecture Graph | Theory of Intelligence",
+    return buildPageMetadata({
+      title: "Visual Architecture Graph",
       description: "Interactive visual learning pathway architecture and flowcharts.",
-    };
+      path: `/roadmap/visual/${phaseId}`,
+      noIndex: true,
+    });
   }
 
   const title = isAimlPhase(milestone)
-    ? `Phase ${milestone.num}: ${milestone.title} | Visual Architecture Graph`
-    : `${milestone.levelName} | Visual Architecture Graph`;
+    ? `Phase ${milestone.num}: ${milestone.title} – Visual Roadmap`
+    : `${milestone.levelName} – Visual Roadmap`;
 
-  return {
+  return buildPageMetadata({
     title,
     description: milestone.description,
-  };
+    path: `/roadmap/visual/${milestone.id}`,
+    keywords: [
+      isAimlPhase(milestone) ? milestone.title : milestone.levelName,
+      "Visual Roadmap",
+      "AI Learning Path",
+    ],
+  });
 }
 
 export default async function VisualRoadmapPage({ params }: PageProps) {

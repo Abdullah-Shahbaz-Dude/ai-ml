@@ -1,0 +1,52 @@
+---
+title: "Exercise 14.1 — Question 5 (Solution)"
+description: "Unit vector parallel to 4u - 3v + 2w."
+---
+
+## Solution
+
+Given:
+
+$$
+\mathbf{u} = 2\mathbf{i} + \mathbf{j} - 3\mathbf{k}, \quad
+\mathbf{v} = -\mathbf{i} + 4\mathbf{j} + 2\mathbf{k}, \quad
+\mathbf{w} = 3\mathbf{i} - 2\mathbf{j} + \mathbf{k}
+$$
+
+Let $\mathbf{r} = 4\mathbf{u} - 3\mathbf{v} + 2\mathbf{w}$. Compute each scaled vector:
+
+$$
+\begin{aligned}
+4\mathbf{u} &= 8\mathbf{i} + 4\mathbf{j} - 12\mathbf{k} \\
+-3\mathbf{v} &= 3\mathbf{i} - 12\mathbf{j} - 6\mathbf{k} \\
+2\mathbf{w} &= 6\mathbf{i} - 4\mathbf{j} + 2\mathbf{k}
+\end{aligned}
+$$
+
+Add the components to find $\mathbf{r}$:
+
+$$
+\begin{aligned}
+\mathbf{r}
+&= (8 + 3 + 6)\mathbf{i} + (4 - 12 - 4)\mathbf{j} + (-12 - 6 + 2)\mathbf{k} \\
+&= 17\mathbf{i} - 12\mathbf{j} - 16\mathbf{k}
+\end{aligned}
+$$
+
+Next, compute the magnitude $|\mathbf{r}|$:
+
+$$
+|\mathbf{r}| = \sqrt{17^2 + (-12)^2 + (-16)^2} = \sqrt{289 + 144 + 256} = \sqrt{689}
+$$
+
+($689 = 13 \times 53$ is square-free.) Therefore, a unit vector parallel to $4\mathbf{u} - 3\mathbf{v} + 2\mathbf{w}$ (in the same direction) is:
+
+$$
+\hat{\mathbf{r}} = \frac{\mathbf{r}}{|\mathbf{r}|} = \frac{17\mathbf{i} - 12\mathbf{j} - 16\mathbf{k}}{\sqrt{689}}
+$$
+
+(Note: the opposite vector $-\hat{\mathbf{r}} = \dfrac{-17\mathbf{i} + 12\mathbf{j} + 16\mathbf{k}}{\sqrt{689}}$ is also a unit vector parallel to $\mathbf{r}$.)
+
+$$
+\boxed{\frac{17\mathbf{i} - 12\mathbf{j} - 16\mathbf{k}}{\sqrt{689}}}
+$$

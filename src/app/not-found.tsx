@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Page Not Found (404) | Theory of Intelligence",
+  title: "Page Not Found (404)",
   description:
     "The requested page could not be found. Explore our AI curriculum, 33+ interactive labs, STEM academy, or practice arena.",
   robots: {

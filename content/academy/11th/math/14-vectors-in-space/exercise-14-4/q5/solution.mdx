@@ -1,0 +1,49 @@
+---
+title: "Exercise 14.4 — Question 5 (Solution)"
+description: "Prove points A, B, C, D are coplanar."
+---
+
+## Solution
+
+Given the position vectors of the four points:
+
+$$
+\begin{aligned}
+\overrightarrow{OA} &= -6\mathbf{i} + 3\mathbf{j} + 2\mathbf{k}, &
+\overrightarrow{OB} &= 3\mathbf{i} - 2\mathbf{j} + 4\mathbf{k}, \\
+\overrightarrow{OC} &= 5\mathbf{i} + 7\mathbf{j} + 3\mathbf{k}, &
+\overrightarrow{OD} &= -13\mathbf{i} + 17\mathbf{j} - \mathbf{k}
+\end{aligned}
+$$
+
+Form the three edge vectors radiating from $A$:
+
+$$
+\begin{aligned}
+\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}
+&= (3 - (-6))\mathbf{i} + (-2 - 3)\mathbf{j} + (4 - 2)\mathbf{k} = 9\mathbf{i} - 5\mathbf{j} + 2\mathbf{k} \\
+\overrightarrow{AC} = \overrightarrow{OC} - \overrightarrow{OA}
+&= (5 - (-6))\mathbf{i} + (7 - 3)\mathbf{j} + (3 - 2)\mathbf{k} = 11\mathbf{i} + 4\mathbf{j} + \mathbf{k} \\
+\overrightarrow{AD} = \overrightarrow{OD} - \overrightarrow{OA}
+&= (-13 - (-6))\mathbf{i} + (17 - 3)\mathbf{j} + (-1 - 2)\mathbf{k} = -7\mathbf{i} + 14\mathbf{j} - 3\mathbf{k}
+\end{aligned}
+$$
+
+Compute their scalar triple product:
+
+$$
+\begin{aligned}
+[\overrightarrow{AB}\;\overrightarrow{AC}\;\overrightarrow{AD}]
+&= \begin{vmatrix}
+9 & -5 & 2 \\
+11 & 4 & 1 \\
+-7 & 14 & -3
+\end{vmatrix} \\
+&= 9[(4)(-3) - (1)(14)] - (-5)[(11)(-3) - (1)(-7)] + 2[(11)(14) - (4)(-7)] \\
+&= 9(-12 - 14) + 5(-33 + 7) + 2(154 + 28) \\
+&= 9(-26) + 5(-26) + 2(182) \\
+&= -234 - 130 + 364 = 0
+\end{aligned}
+$$
+
+Since $[\overrightarrow{AB}\;\overrightarrow{AC}\;\overrightarrow{AD}] = 0$, the points $A, B, C,$ and $D$ lie in the same plane and are **coplanar**.

@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Uses – Stack, Tools & ML Libraries",
+  description:
+    "Tools, programming languages, deep learning frameworks, and foundational STEM learning resources used at Theory of Intelligence.",
+  path: "/uses",
+});
+
 export default function UsesPage() {
   return (
     <section className="space-y-6">

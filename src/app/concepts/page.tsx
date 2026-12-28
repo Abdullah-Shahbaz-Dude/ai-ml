@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getSubjectConcepts } from "@/lib/content/concepts";
+import { buildPageMetadata } from "@/lib/seo";
 import ConceptBookIndexView from "../academy/components/ConceptBookIndexView";
 
 const SUBJECTS = [
@@ -14,6 +16,33 @@ const SUBJECTS = [
 type Props = {
   searchParams: Promise<{ subject?: string }>;
 };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { subject } = await searchParams;
+  const active = SUBJECTS.find((s) => s.slug === subject);
+  if (active) {
+    return buildPageMetadata({
+      title: `${active.title} Concept Library & A–Z Index`,
+      description: `Alphabetical first-principles reference of ${active.title} concepts, theorems, formulas, and chapter cross-links on Theory of Intelligence.`,
+      path: `/concepts?subject=${active.slug}`,
+      canonicalPath: "/concepts",
+      keywords: [active.title, "Concept Library", "STEM Definitions", "Theorems"],
+    });
+  }
+  return buildPageMetadata({
+    title: "STEM & AI Concept Library & A–Z Book Index",
+    description:
+      "An alphabetical, first-principles index of definitions, theorems, formulas, and building blocks across Mathematics, Physics, Computer Science, and AI.",
+    path: "/concepts",
+    keywords: [
+      "Concept Library",
+      "STEM Definitions",
+      "Mathematics Glossary",
+      "Physics Concepts",
+      "AI Concepts",
+    ],
+  });
+}
 
 export default async function GlobalConceptsPage({ searchParams }: Props) {
   const { subject = "math" } = await searchParams;

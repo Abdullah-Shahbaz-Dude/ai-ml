@@ -162,9 +162,9 @@ export function createAiMlTopicMetadata(
       type: "article",
       images: [
         {
-          url: "/apple-icon.png",
-          width: 512,
-          height: 512,
+          url: "https://www.theoryofintelligence.com/opengraph-image",
+          width: 1200,
+          height: 630,
           alt: `${title} - Theory of Intelligence`,
         },
       ],
@@ -173,7 +173,7 @@ export function createAiMlTopicMetadata(
       card: "summary_large_image",
       title: `${title} – ${sectionTitle}`,
       description: description.slice(0, 160),
-      images: ["/apple-icon.png"],
+      images: ["https://www.theoryofintelligence.com/opengraph-image"],
     },
   };
 }

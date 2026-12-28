@@ -1,12 +1,49 @@
 ---
-title: "Exercise 14 3 — Question 2 (ii)"
-description: "Solution for question 2 part ii."
+title: "Exercise 14.3 — Question 2 (ii)"
+description: "Unit normal and sin(theta) for -i-j-k and 2i-3j+4k."
 ---
 
-### (ii)
-
-$\mathbf{a} = -\mathbf{i} - \mathbf{j} - \mathbf{k}$, $\mathbf{b} = 2\mathbf{i} - 3\mathbf{j} + 4\mathbf{k}$
+### (ii) $\mathbf{a} = -\mathbf{i} - \mathbf{j} - \mathbf{k}$, $\mathbf{b} = 2\mathbf{i} - 3\mathbf{j} + 4\mathbf{k}$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Compute $\mathbf{a} \times \mathbf{b}$:
+
+$$
+\begin{aligned}
+\mathbf{a} \times \mathbf{b}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+-1 & -1 & -1 \\
+2 & -3 & 4
+\end{vmatrix} \\
+&= \mathbf{i}(-4 - 3) - \mathbf{j}(-4 - (-2)) + \mathbf{k}(3 - (-2)) \\
+&= -7\mathbf{i} + 2\mathbf{j} + 5\mathbf{k}
+\end{aligned}
+$$
+
+Find the magnitudes:
+
+$$
+|\mathbf{a} \times \mathbf{b}| = \sqrt{(-7)^2 + 2^2 + 5^2} = \sqrt{49 + 4 + 25} = \sqrt{78}
+$$
+$$
+|\mathbf{a}| = \sqrt{(-1)^2 + (-1)^2 + (-1)^2} = \sqrt{3}, \qquad
+|\mathbf{b}| = \sqrt{2^2 + (-3)^2 + 4^2} = \sqrt{4 + 9 + 16} = \sqrt{29}
+$$
+
+Unit vector perpendicular to the plane:
+
+$$
+\hat{\mathbf{n}} = \frac{-7\mathbf{i} + 2\mathbf{j} + 5\mathbf{k}}{\sqrt{78}}
+$$
+
+Sine of the angle between $\mathbf{a}$ and $\mathbf{b}$ ($\sqrt{3}\sqrt{29} = \sqrt{87}$):
+
+$$
+\sin\theta = \frac{\sqrt{78}}{\sqrt{3}\sqrt{29}} = \sqrt{\frac{78}{87}}
+$$
+
+$$
+\boxed{\hat{\mathbf{n}} = \frac{-7\mathbf{i} + 2\mathbf{j} + 5\mathbf{k}}{\sqrt{78}}, \quad \sin\theta = \frac{\sqrt{78}}{\sqrt{87}}}
+$$

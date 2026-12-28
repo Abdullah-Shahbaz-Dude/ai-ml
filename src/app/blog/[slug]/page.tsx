@@ -12,7 +12,7 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -44,11 +44,19 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
+  const articleUrl = `${SITE_URL}/blog/${slug}`;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: post.title,
     description: post.excerpt,
+    url: articleUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+    image: `${SITE_URL}/opengraph-image`,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt || post.publishedAt,
     author: {
@@ -59,9 +67,10 @@ export default async function BlogPostPage({ params }: Props) {
     publisher: {
       "@type": "Organization",
       name: "Theory of Intelligence",
+      url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: "/icon.png",
+        url: `${SITE_URL}/icon.png`,
       },
     },
     keywords: post.tags.join(", "),

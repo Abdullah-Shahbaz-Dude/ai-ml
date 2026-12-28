@@ -24,7 +24,7 @@ export default function BlogMarkdown({ markdown, headingId }: Props) {
     <div className="blog-article-content max-w-none font-sans text-slate-800">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[rehypeKatex]}
+        rehypePlugins={[[rehypeKatex, { strict: false }]]}
         components={{
           h1: (props: any) => {
             const txt = normalizeText(props.children);

@@ -1,0 +1,114 @@
+---
+title: "Exercise 14.1 — Question 9 (Solution)"
+description: "Complete solution for Question 9 parts (a) to (d)."
+---
+
+## Complete Solution — Question 9
+
+### (a) Find two vectors of length $2$ parallel to $\mathbf{v} = 2\mathbf{i} - 4\mathbf{j} + 4\mathbf{k}$
+
+## Solution
+
+First find the magnitude of $\mathbf{v}$:
+
+$$
+|\mathbf{v}| = \sqrt{2^2 + (-4)^2 + 4^2} = \sqrt{4 + 16 + 16} = \sqrt{36} = 6
+$$
+
+Form the unit vector along $\mathbf{v}$:
+
+$$
+\hat{\mathbf{v}} = \frac{2\mathbf{i} - 4\mathbf{j} + 4\mathbf{k}}{6} = \frac{1}{3}\mathbf{i} - \frac{2}{3}\mathbf{j} + \frac{2}{3}\mathbf{k}
+$$
+
+Multiply by $+2$ (same direction) and $-2$ (opposite direction):
+
+$$
+2\hat{\mathbf{v}} = \frac{2}{3}\mathbf{i} - \frac{4}{3}\mathbf{j} + \frac{4}{3}\mathbf{k}, \qquad
+-2\hat{\mathbf{v}} = -\frac{2}{3}\mathbf{i} + \frac{4}{3}\mathbf{j} - \frac{4}{3}\mathbf{k}
+$$
+
+$$
+\boxed{\frac{2}{3}\mathbf{i} - \frac{4}{3}\mathbf{j} + \frac{4}{3}\mathbf{k} \quad\text{and}\quad -\frac{2}{3}\mathbf{i} + \frac{4}{3}\mathbf{j} - \frac{4}{3}\mathbf{k}}
+$$
+
+
+---
+
+### (b) Find $a$ so that $\mathbf{v} = \mathbf{i} - 3\mathbf{j} + 4\mathbf{k}$ and $\mathbf{w} = a\mathbf{i} + 9\mathbf{j} - 12\mathbf{k}$ are parallel
+
+## Solution
+
+For $\mathbf{w}$ and $\mathbf{v}$ to be parallel, there must exist a non-zero scalar $c$ such that $\mathbf{w} = c\mathbf{v}$:
+
+$$
+a\mathbf{i} + 9\mathbf{j} - 12\mathbf{k} = c(\mathbf{i} - 3\mathbf{j} + 4\mathbf{k}) = c\mathbf{i} - 3c\mathbf{j} + 4c\mathbf{k}
+$$
+
+Equating corresponding components:
+- $\mathbf{j}$-components: $9 = -3c \implies c = -3$
+- $\mathbf{k}$-components: $-12 = 4c \implies c = -3$ (consistent)
+- $\mathbf{i}$-components: $a = c = -3$
+
+$$
+\boxed{a = -3}
+$$
+
+
+---
+
+### (c) Find a vector of length $5$ in the direction opposite to $\mathbf{v} = \mathbf{i} - 2\mathbf{j} + 3\mathbf{k}$
+
+## Solution
+
+Compute the magnitude of $\mathbf{v}$:
+
+$$
+|\mathbf{v}| = \sqrt{1^2 + (-2)^2 + 3^2} = \sqrt{1 + 4 + 9} = \sqrt{14}
+$$
+
+The unit vector in the direction of $\mathbf{v}$ is:
+
+$$
+\hat{\mathbf{v}} = \frac{\mathbf{i} - 2\mathbf{j} + 3\mathbf{k}}{\sqrt{14}}
+$$
+
+To get length $5$ in the **opposite** direction, multiply by $-5$:
+
+$$
+-5\hat{\mathbf{v}} = -\frac{5}{\sqrt{14}}(\mathbf{i} - 2\mathbf{j} + 3\mathbf{k}) = -\frac{5\mathbf{i}}{\sqrt{14}} + \frac{10\mathbf{j}}{\sqrt{14}} - \frac{15\mathbf{k}}{\sqrt{14}}
+$$
+
+$$
+\boxed{-\frac{5\mathbf{i}}{\sqrt{14}} + \frac{10\mathbf{j}}{\sqrt{14}} - \frac{15\mathbf{k}}{\sqrt{14}}}
+$$
+
+
+---
+
+### (d) Find $a$ and $b$ so that $3\mathbf{i} - \mathbf{j} + 4\mathbf{k}$ and $a\mathbf{i} + b\mathbf{j} - 2\mathbf{k}$ are parallel
+
+## Solution
+
+Let $\mathbf{v} = 3\mathbf{i} - \mathbf{j} + 4\mathbf{k}$ and $\mathbf{w} = a\mathbf{i} + b\mathbf{j} - 2\mathbf{k}$. Since $\mathbf{w}$ is parallel to $\mathbf{v}$, there exists a non-zero scalar $c$ such that $\mathbf{w} = c\mathbf{v}$:
+
+$$
+a\mathbf{i} + b\mathbf{j} - 2\mathbf{k} = c(3\mathbf{i} - \mathbf{j} + 4\mathbf{k}) = 3c\mathbf{i} - c\mathbf{j} + 4c\mathbf{k}
+$$
+
+Equate the $\mathbf{k}$-components first to find $c$:
+
+$$
+4c = -2 \implies c = -\frac{1}{2}
+$$
+
+Now substitute $c = -\dfrac{1}{2}$ into the remaining two components:
+
+$$
+a = 3c = 3\left(-\frac{1}{2}\right) = -\frac{3}{2}, \qquad
+b = -c = -\left(-\frac{1}{2}\right) = \frac{1}{2}
+$$
+
+$$
+\boxed{a = -\frac{3}{2}, \quad b = \frac{1}{2}}
+$$

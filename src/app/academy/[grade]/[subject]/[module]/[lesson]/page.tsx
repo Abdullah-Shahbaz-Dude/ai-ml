@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { generateAcademyLessonParams } from "@/lib/content/academyRouteIndex";
 import AcademyLessonView from "@/app/academy/components/AcademyLessonView";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const revalidate = 86400;
-export const dynamicParams = true;
+export const dynamic = "force-static";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [];
+  return generateAcademyLessonParams();
 }
 
 type Params = {

@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAiMlSectionTopics } from "@/lib/content/ai-ml";
 import LearnTopicPage from "../../LearnTopicPage";
+
+export const metadata: Metadata = {
+  title: "RAG & LLMs (Updating)",
+  robots: { index: false, follow: true },
+};
 
 type Params = { slug: string };
 

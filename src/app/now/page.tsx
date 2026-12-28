@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Now – Current Research & Writing Focus",
+  description:
+    "What Abdullah Shahbaz and Theory of Intelligence are currently researching, building, and writing across physics, math, and AI.",
+  path: "/now",
+});
+
 export default function NowPage() {
   return (
     <section className="space-y-3">
