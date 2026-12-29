@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
     mdxRs: true,
   },
 
+  // Academy lesson SSG can exceed Next.js's 60s default on slower builders.
+  staticPageGenerationTimeout: 180,
+
   // Academy MDX/JSON is read from disk at request time (ISR + dynamicParams).
   // Keep explicit includes so Vercel serverless functions still ship those files
   // after fs traces are scoped to content/academy instead of the whole repo.
