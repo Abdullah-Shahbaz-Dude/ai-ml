@@ -1,8 +1,15 @@
 ---
-title: "Exercise 7 4 — Question 20 (Solution)"
-description: "Worked solution for question 20."
+title: "Exercise 7.4 — Question 20 (Solution)"
 ---
 
 ## Solution
 
-### Question\n\nOn Defense Day, Teacher I compiles a list of 10 distinct national songs, while Teacher II prepares a separate list of 10 different national songs (with no overlap between the two lists). The principal needs to select 3 songs from Teacher I's list, and 3 songs from Teacher II's list. Determine the number of possible selection methods when:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+There are $\binom{10}3^2=120^2$ selections of three distinct songs from each list.
+
+### (i)
+
+After choosing the six songs, a global performance sequence may arrange them in any of $6!$ orders. Thus $\binom{10}3^2\cdot6!=14400\cdot720=\boxed{10368000}$. If order is required only within each teacher\'s list and the two lists remain separate, the count is $P(10,3)^2=518400$.
+
+### (ii)
+
+Only the two selections matter: $\binom{10}3\binom{10}3=120^2=\boxed{14400}$.

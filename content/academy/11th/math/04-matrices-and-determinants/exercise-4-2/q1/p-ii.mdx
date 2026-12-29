@@ -1,0 +1,20 @@
+---
+title: "Exercise 4.2 — Question 1 (ii)"
+description: "Step-by-step solution."
+---
+
+## (ii)
+
+$$
+\begin{vmatrix}a + b&a - b&a\\a&a + b&a - b\\a - b&a&a + b\end{vmatrix}
+$$
+
+Replace column 1 by $C_1+C_2+C_3$. It is $3a$ in each row. Factor out $3a$, then subtract row 1 from rows 2 and 3:
+$$
+D=3a\begin{vmatrix}1&a-b&a\\1&a+b&a-b\\1&a&a+b\end{vmatrix}
+=3a\begin{vmatrix}1&a-b&a\\0&2b&-b\\0&b&b\end{vmatrix}.
+$$
+Expand along column 1:
+$$
+D=3a(2b^2+b^2)=\boxed{9ab^2}.
+$$

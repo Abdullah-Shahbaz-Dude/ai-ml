@@ -5,31 +5,80 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-$$
-\frac{6x^4+40x^2}{(4-x^2)(x^2+4)^2}
-$$
+Exercise 5.2 Q6
 
-Note $4-x^2=-(x^2-4)=-(x-2)(x+2)$. So:
+Resolve $\frac{6x^{4} + 40x^{2}}{(4 - x^{2})(x^{2} + 4)^{2}}$ into partial fractions.
 
-$$
-\frac{6x^4+40x^2}{(4-x^2)(x^2+4)^2}=-\frac{6x^4+40x^2}{(x-2)(x+2)(x^2+4)^2}
-$$
+:::note
 
-Let:
+Even substitution $u = x^{2}$ solves all 6 constants effortlessly.
 
-$$
--\frac{6x^4+40x^2}{(x-2)(x+2)(x^2+4)^2}
-=\frac{A}{x-2}+\frac{B}{x+2}+\frac{Cx+D}{x^2+4}+\frac{Ex+F}{(x^2+4)^2}
-$$
+:::
 
-Solving gives:
+:::note
 
-$$
-A=-1,\quad B=1,\quad C=0,\quad D=-2,\quad E=0,\quad F=-8
-$$
+Supporting Visual · Mirror symmetry $f(-x) = f(x)$ explains why only even terms and a symmetric pole pair survive.
 
-Hence:
+:::
+
+Substitute $u = x^{2}$ (all powers are even!)
 
 $$
-\boxed{\frac{6x^4+40x^2}{(4-x^2)(x^2+4)^2}=-\frac{1}{x-2}+\frac{1}{x+2}-\frac{2}{x^2+4}-\frac{8}{(x^2+4)^2}}
+\Rightarrow \frac{6u^{2} + 40u}{(4 - u)(u + 4)^{2}}\text{.}
 $$
+
+Split into Case I + II in u: $\frac{A}{4 - u} + \frac{B}{u + 4} + \frac{C}{(u + 4)^{2}}$.
+
+Put $u = 4$:
+
+$$
+(96 + 160) = 64A
+$$
+
+$$
+\Rightarrow 256 = 64A
+$$
+
+$$
+\Rightarrow A = 4\text{.}
+$$
+
+Put $u = -4$:
+
+$$
+(96 - 160) = 8C
+$$
+
+$$
+\Rightarrow -64 = 8C
+$$
+
+$$
+\Rightarrow C = -8\text{.}
+$$
+
+Equate $u^{2}$ in $6u^{2} + 40u = A(u + 4)^{2} + B(4 - u)(u + 4) + C(4 - u)$: $6 = A - B$
+
+$$
+\Rightarrow B = A - 6 = -2\text{.}
+$$
+
+Now replace $u = x^{2}$ and split $\frac{4}{4 - x^{2}} = \frac{1}{2 - x} + \frac{1}{2 + x}$!
+
+Hence, the required result is $\frac{1}{2 - x} + \frac{1}{2 + x} - \frac{2}{x^{2} + 4} - \frac{8}{(x^{2} + 4)^{2}}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{2 - x} + \frac{1}{2 + x} - \frac{2}{x^{2} + 4} - \frac{8}{(x^{2} + 4)^{2}}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Even-function trick $u = x^{2}$ cuts a 6-constant Case IV nightmare down to 3 constants!
+
+:::

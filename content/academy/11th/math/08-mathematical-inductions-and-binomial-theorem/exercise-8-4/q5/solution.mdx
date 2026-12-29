@@ -1,0 +1,27 @@
+---
+title: "Exercise 8.4 — Question 5 (Solution)"
+---
+
+## Solution
+
+Reduce each expression modulo its stated divisor; this also reveals an error in part (iv).
+
+### (i)
+
+Write $5=6-1$ and $7=6+1$. Terms with $6^2$ are divisible by 36. Modulo 36, $(6-1)^7\equiv-1+42=41$, $(6+1)^5\equiv1+30=31$. Their sum is 72, a multiple of 36.
+
+### (ii)
+
+Write $17=18-1$ and $13=12+1$. Modulo 6, the binomial constant terms are $(-1)^{15}=-1$ and $1^7=1$. The sum is 0 modulo 6.
+
+### (iii)
+
+Write $21=20+1$ and $19=20-1$. Modulo 20 the constant terms are $1^9=1$ and $(-1)^{11}=-1$. The sum is divisible by 20.
+
+### (iv)
+
+As printed this claim is **false**. Modulo 30, $(30+1)^4+(30-1)^6\equiv1^4+(-1)^6=2$. Hence the remainder is 2, not 0. Changing the plus sign to minus would give a divisible expression, but that is a different problem.
+
+### (v)
+
+Write $101=100+1$ and $99=100-1$. Modulo 100, $(100+1)^5+(100-1)^7\equiv1+(-1)=0$. Thus it is divisible by 100.

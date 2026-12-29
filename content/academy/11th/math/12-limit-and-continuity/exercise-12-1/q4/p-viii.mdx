@@ -1,12 +1,20 @@
 ---
-title: "Exercise 12 1 — Question 4 (viii)"
-description: "Solution for question 4 part viii."
+title: "Exercise 12.1 — Question 4 (viii)"
+description: "Worked mathematics explanation."
 ---
+
+## Method
+
+Angles are in radians. Apply $\lim_{u\to0}\sin u/u=1$, $1-\cos u=2\sin^2(u/2)$, and standard algebraic or exponential limits.
 
 ### (viii)
 
 $\lim_{x \to 0}\dfrac{\cos ax - \cos bx}{\cos cx - \cos dx}$
 
-## Solution
+Divide numerator and denominator by $x^2$. Each cosine difference has limit coefficient $(b^2-a^2)/2$ or $(d^2-c^2)/2$, respectively. Thus
 
-Content coming soon. Replace this with the worked solution for this part.
+$$
+\boxed{\frac{b^2-a^2}{d^2-c^2}}
+$$
+
+ provided $d^2\ne c^2$. Otherwise the denominator is identically zero.

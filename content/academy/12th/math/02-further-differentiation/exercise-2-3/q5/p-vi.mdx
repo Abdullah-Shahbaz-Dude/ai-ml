@@ -1,0 +1,25 @@
+---
+title: "Exercise 2.3 — Question 5 (vi)"
+description: "Worked solution for part vi."
+reference: "Class 12 Mathematics, Unit 2, printed page 48"
+---
+
+## Differentiate twice with respect to the parameter
+
+Given $x=a\cos t$ and $y=b\sin t$, we have $dx/dt=-a\sin t$ and $dy/dt=b\cos t$. For $a\ne0$ and $\sin t\ne0$,
+
+$$
+y'=\frac{dy/dt}{dx/dt}=-\frac ba\cot t.
+$$
+
+To find the second derivative, differentiate $y'$ with respect to $t$ and divide by $dx/dt$:
+
+$$
+\begin{aligned}
+\frac{d^2y}{dx^2}
+&=\frac{(b/a)\csc^2t}{-a\sin t}\\
+&=\boxed{-\frac{b}{a^2\sin^3t}}.
+\end{aligned}
+$$
+
+Unlike $d^2y/dt^2$, this is the derivative of the slope with respect to $x$.

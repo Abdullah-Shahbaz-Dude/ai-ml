@@ -1,0 +1,31 @@
+---
+title: "Exercise 9.1 — Question 6 (Solution)"
+---
+
+## Solution
+
+The synthetic-division coefficient rows for $c=-1$ and $c=2$ are
+
+$$
+\begin{array}{r|rrrr}
+-1&1&-p&q&2\\
+\hline
+&1&-p-1&p+q+1&1-p-q
+\end{array}
+\qquad
+\begin{array}{r|rrrr}
+2&1&-p&q&2\\
+\hline
+&1&2-p&q+4-2p&10+2q-4p
+\end{array}
+$$
+
+The last entry of each row is the remainder. Set both remainders to zero.
+
+$$
+\begin{aligned}
+P(-1)&=-1-p-q+2=1-p-q=0\\P(2)&=8-4p+2q+2=10-4p+2q=0\\p+q&=1,\quad 2p-q=5\\3p&=6\implies p=2,\quad q=-1
+\end{aligned}
+$$
+
+Checking: $x^3-2x^2-x+2=(x+1)(x-1)(x-2)$.

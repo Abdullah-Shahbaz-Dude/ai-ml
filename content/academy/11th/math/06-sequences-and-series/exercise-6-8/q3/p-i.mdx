@@ -1,5 +1,30 @@
 ---
 title: Answer
+description: "Worked solution."
 ---
 
-See solution.mdx
+## Solution
+
+In $a_{n+1}=2n+5$, replace the index variable by $n-1$:
+
+$$
+a_n=2(n-1)+5=2n+3.
+$$
+
+In $b_{n-2}=(-3)^n/9$, replace the index variable by $n+2$:
+
+$$
+b_n=\frac{(-3)^{n+2}}9=(-3)^n.
+$$
+
+The arithmetico-geometric term is the product of the corresponding terms:
+
+$$
+\boxed{t_n=a_nb_n=(2n+3)(-3)^n.}
+$$
+
+The first three terms are $t_1=5(-3)=-15$, $t_2=7(9)=63$ and $t_3=9(-27)=-243$. Therefore
+
+$$
+\boxed{S_3=-15+63-243=-195.}
+$$

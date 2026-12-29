@@ -1,5 +1,33 @@
 ---
 title: Part (iv)
+description: "Step-by-step solution."
 ---
 
-See solution.mdx
+## (iv)
+
+
+For $r\ne1$, write
+$$
+S_n=a+(a+d)r+\cdots+(a+(n-1)d)r^{n-1}.
+$$
+Multiplying by $r$ and subtracting, then matching like powers, yields
+$$
+(1-r)S_n=a+d(r+\cdots+r^{n-1})-[a+(n-1)d]r^n.
+$$
+Since the geometric sum is $(r-r^n)/(1-r)$, substitution and simplification give
+$$
+\boxed{S_n=\frac{a+(d-a)r-(a+nd)r^n+[a+(n-1)d]r^{n+1}}{(1-r)^2}}.
+$$
+
+
+
+The $k$-th term is $ (2k-1)5^{-(k-1)} $. Express the series in powers beginning at $r^0$: $a=1$, $d=2$ and $r=\frac{1}{5}$.
+
+Applying the formula,
+$$
+S_n=\frac{1+(1)(\frac{1}{5})-(1+2n)(\frac{1}{5})^n+[ 1+2(n-1)](\frac{1}{5})^{n+1}}{(1-\frac{1}{5})^2}.
+$$
+Collect the terms with the same power and simplify:
+$$
+\boxed{S_n=\frac{15}{8}-\frac{20n+15}{8\cdot5^n}}.
+$$

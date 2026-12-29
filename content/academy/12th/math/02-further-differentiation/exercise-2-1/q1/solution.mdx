@@ -1,8 +1,55 @@
 ---
-title: "Exercise 2 1 — Question 1 (Solution)"
-description: "Worked solution for question 1."
+title: "Exercise 2.1 — Question 1 (Solution)"
+description: "Original, step-by-step worked solution."
+reference: "Class 12 Mathematics, Unit 2, printed page 41"
 ---
 
-## Solution
+### Part (a)
 
-### Question\n\nDerive the formula for the derivative of the following functions w.r.t. $x$:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## Differentiate secant
+
+Use the reciprocal $\sec x=1/\cos x$. By the chain rule, remembering that $(\cos x)'=-\sin x$,
+
+$$
+\begin{aligned}
+\frac{d}{dx}\sec x
+&=-\frac{-\sin x}{\cos^2x}\\
+&=\frac{1}{\cos x}\frac{\sin x}{\cos x}
+=\boxed{\sec x\tan x}.
+\end{aligned}
+$$
+
+This applies where $\cos x\ne0$.
+
+### Part (b)
+
+## Differentiate cosecant
+
+Write $\csc x=(\sin x)^{-1}$ and differentiate the reciprocal.
+
+$$
+\begin{aligned}
+\frac{d}{dx}\csc x
+&=-\frac{\cos x}{\sin^2x}\\
+&=-\frac{1}{\sin x}\frac{\cos x}{\sin x}
+=\boxed{-\csc x\cot x}.
+\end{aligned}
+$$
+
+This applies where $\sin x\ne0$.
+
+### Part (c)
+
+## Differentiate cotangent
+
+Apply the quotient rule to $\cot x=\cos x/\sin x$.
+
+$$
+\begin{aligned}
+\frac{d}{dx}\cot x
+&=\frac{-\sin^2x-\cos^2x}{\sin^2x}\\
+&=\boxed{-\csc^2x},
+\end{aligned}
+$$
+
+using $\sin^2x+\cos^2x=1$, with $\sin x\ne0$.

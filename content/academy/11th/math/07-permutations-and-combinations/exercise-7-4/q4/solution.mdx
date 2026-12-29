@@ -1,7 +1,15 @@
 ---
-title: Solution
+title: "Exercise 7.4 — Question 4 (Solution)"
 ---
 
-See detailed working.
+## Solution
 
-**Answer:** (computed)
+Derive both identities from the factorial definition.
+
+### (i)
+
+Choose $r$ elements from $n+1$ objects with one object marked. Either exclude it ($\binom nr$) or include it ($\binom n{r-1}$). Adding these cases gives $\binom nr+\binom n{r-1}=\binom{n+1}r$.
+
+### (ii)
+
+$r\binom nr=\frac{n!}{(r-1)!(n-r)!}$. Also $(n-r+1)\binom n{r-1}=\frac{(n-r+1)n!}{(r-1)!(n-r+1)!}=\frac{n!}{(r-1)!(n-r)!}$. The expressions agree.

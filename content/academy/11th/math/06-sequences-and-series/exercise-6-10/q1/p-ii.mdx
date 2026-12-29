@@ -1,5 +1,19 @@
 ---
 title: Part (ii)
+description: "Step-by-step solution."
 ---
 
-**\( \dfrac{n(n+1)(2n+3)}{2} \)**
+### (ii) $ 1\times 5 + 2\times 8 + 3\times 11 + \cdots $
+
+$$
+u_n = n(3n+2) = 3n^2 + 2n.
+$$
+
+$$
+S_n = 3\cdot\frac{n(n+1)(2n+1)}{6} + 2\cdot\frac{n(n+1)}{2}
+= \frac{n(n+1)(2n+1)}{2} + n(n+1)
+= \frac{n(n+1)}{2}\bigl[(2n+1) + 2\bigr]
+= \frac{n(n+1)(2n+3)}{2}.
+$$
+
+**Answer:** $ \dfrac{n(n+1)(2n+3)}{2} $

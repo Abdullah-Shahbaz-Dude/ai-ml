@@ -1,45 +1,54 @@
 ---
 title: "Exercise 3.2 — Question 1 (viii)"
-description: "Solve sqrt(x+5) - sqrt(x-3) = 2."
+description: "Solve sqrt(3x+4) = 2 + sqrt(2x-4)."
 ---
 
 # Question 1 (viii)
 
 Solve the radical equation:
-$$\sqrt{x + 5} - \sqrt{x - 3} = 2$$
+$$\sqrt{3x + 4} = 2 + \sqrt{2x - 4}$$
 
-:::sim{type="reducible-quadratic" preset="q1-viii"}
+:::sim{type="reducible-quadratic" preset="q1-vii"}
 :::
 
 ---
 
 ## Step-by-Step Solution
 
-**Step 1: Transpose negative radical to the right**
+**Step 1: Square both sides**
 
-$$\sqrt{x + 5} = 2 + \sqrt{x - 3}$$
+$$\left(\sqrt{3x + 4}\right)^2 = \left(2 + \sqrt{2x - 4}\right)^2$$
 
-**Step 2: Square both sides**
+$$3x + 4 = 4 + 4\sqrt{2x - 4} + (2x - 4)$$
 
-$$\left(\sqrt{x + 5}\right)^2 = \left(2 + \sqrt{x - 3}\right)^2$$
+$$3x + 4 = 2x + 4\sqrt{2x - 4}$$
 
-$$x + 5 = 4 + 4\sqrt{x - 3} + (x - 3)$$
+$$x + 4 = 4\sqrt{2x - 4}$$
 
-$$x + 5 = x + 1 + 4\sqrt{x - 3}$$
+**Step 2: Square both sides again**
 
-**Step 3: Isolate and solve for $x$**
+$$(x + 4)^2 = \left(4\sqrt{2x - 4}\right)^2$$
 
-Subtract $x + 1$ from both sides:
-$$4 = 4\sqrt{x - 3}$$
+$$x^2 + 8x + 16 = 16(2x - 4)$$
 
-Divide by $4$:
-$$\sqrt{x - 3} = 1$$
+$$x^2 + 8x + 16 = 32x - 64$$
 
-Square both sides:
-$$x - 3 = 1^2 \implies x = 4$$
+$$x^2 - 24x + 80 = 0$$
 
-**Step 4: Check solution**
+**Step 3: Factorize**
 
-$$\text{LHS} = \sqrt{4 + 5} - \sqrt{4 - 3} = \sqrt{9} - \sqrt{1} = 3 - 1 = 2 = \text{RHS} \quad \checkmark$$
+$$(x - 4)(x - 20) = 0$$
 
-$$\boxed{\text{Solution Set: } \{4\}}$$
+$$x = 4 \quad \text{or} \quad x = 20$$
+
+**Step 4: Check solutions**
+
+- For $x = 4$:
+  $$\text{LHS} = \sqrt{3(4) + 4} = \sqrt{16} = 4$$
+  $$\text{RHS} = 2 + \sqrt{2(4) - 4} = 2 + 2 = 4 = \text{LHS} \quad \checkmark$$
+
+- For $x = 20$:
+  $$\text{LHS} = \sqrt{3(20) + 4} = \sqrt{64} = 8$$
+  $$\text{RHS} = 2 + \sqrt{2(20) - 4} = 2 + 6 = 8 = \text{LHS} \quad \checkmark$$
+
+$$\boxed{\text{Solution Set: } \{4, \; 20\}}$$

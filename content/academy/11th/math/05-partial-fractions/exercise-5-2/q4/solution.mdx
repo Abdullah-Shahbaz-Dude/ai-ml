@@ -5,26 +5,72 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Factor:
+Exercise 5.2 Q4
+
+Resolve $\frac{3x^{2} + 3}{x^{3} + 1}$ into partial fractions.
+
+:::note
+
+Sum of cubes factoring $x^{3} + 1 = (x + 1)(x^{2} - x + 1)$.
+
+:::
+
+:::note
+
+Supporting Visual · $x^{3} + 1$ splits into one real pole at $x = -1$ and an always-positive parabola (minimum $\frac{3}{4}$ at $x = \frac{1}{2}$).
+
+:::
+
+Factor sum of cubes: $x^{3} + 1 = (x + 1)(x^{2} - x + 1)$. Note Δ = $1 - 4 = -3 < 0$ (irreducible).
+
+Form:
 
 $$
-x^3+1=(x+1)(x^2-x+1)
+\frac{A}{x + 1} + \frac{Bx + C}{x^{2} - x + 1}
 $$
 
-Let:
-
 $$
-\frac{3x^2+3}{x^3+1}=\frac{A}{x+1}+\frac{Bx+C}{x^2-x+1}
+\Rightarrow 3x^{2} + 3 = A(x^{2} - x + 1) + (Bx + C)(x + 1)\text{.}
 $$
 
-Solving gives:
+Put $x = -1$:
 
 $$
-A=2,\quad B=1,\quad C=1
+6 = 3A
 $$
 
-Hence:
+$$
+\Rightarrow A = 2\text{.}
+$$
+
+Equate $x^{2}$:
 
 $$
-\boxed{\frac{3x^2+3}{x^3+1}=\frac{2}{x+1}+\frac{x+1}{x^2-x+1}}
+A + B = 3
 $$
+
+$$
+\Rightarrow B = 1. Equate x^{0}: A + C = 3
+$$
+
+$$
+\Rightarrow C = 1\text{.}
+$$
+
+Hence, the required result is $\frac{2}{x + 1} + \frac{x + 1}{x^{2} - x + 1}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{2}{x + 1} + \frac{x + 1}{x^{2} - x + 1}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = 3$; $RHS = 2 + 1 = 3$ ✓.
+
+:::

@@ -1,0 +1,17 @@
+---
+title: "Exercise 4.2 — Question 3 (xii)"
+description: "Step-by-step solution."
+---
+
+## (xii)
+
+$$
+\begin{vmatrix}a + 1&1&1\\1&b + 1&1\\1&1&c + 1\end{vmatrix}=a b c + a b + a c + b c
+$$
+
+Let $u=(1,1,1)^T$ and $e_1,e_2,e_3$ be the standard basis columns. The matrix has columns $u+ae_1$, $u+be_2$, $u+ce_3$.
+
+By multilinearity of the determinant, expand these three column sums. Every term with two or more identical columns $u$ equals zero. The terms with exactly one $u$ are $ab$, $bc$, $ca$, while the term with no $u$ is $abc$. Hence
+$$
+\boxed{D=abc+ab+bc+ca}.
+$$

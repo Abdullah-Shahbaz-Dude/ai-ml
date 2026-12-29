@@ -1,5 +1,22 @@
 ---
 title: Part (iv)
+description: "Step-by-step solution."
 ---
 
-**\( \dfrac{n(n+1)(n+4)(n+5)}{4} \)**
+### (iv) $ 1\times 3\times 5 + 2\times 4\times 6 + 3\times 5\times 7 + \cdots $
+
+$$
+u_n = n(n+2)(n+4) = n(n^2 + 6n + 8) = n^3 + 6n^2 + 8n.
+$$
+
+$$
+S_n = \sum k^3 + 6\sum k^2 + 8\sum k
+= \left(\frac{n(n+1)}{2}\right)^2 + 6\cdot\frac{n(n+1)(2n+1)}{6} + 8\cdot\frac{n(n+1)}{2}
+= \frac{n^2(n+1)^2}{4} + n(n+1)(2n+1) + 4n(n+1)
+= \frac{n(n+1)}{4}\Bigl[n(n+1) + 4(2n+1) + 16\Bigr]
+= \frac{n(n+1)}{4}(n^2 + n + 8n + 4 + 16)
+= \frac{n(n+1)}{4}(n^2 + 9n + 20)
+= \frac{n(n+1)(n+4)(n+5)}{4}.
+$$
+
+**Answer:** $ \dfrac{n(n+1)(n+4)(n+5)}{4} $

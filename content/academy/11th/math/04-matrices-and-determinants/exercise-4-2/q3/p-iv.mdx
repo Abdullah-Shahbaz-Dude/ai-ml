@@ -1,0 +1,19 @@
+---
+title: "Exercise 4.2 — Question 3 (iv)"
+description: "Step-by-step solution."
+---
+
+## (iv)
+
+$$
+\begin{vmatrix}1&x&x^{2}\\1&y&y^{2}\\1&z&z^{2}\end{vmatrix}=\left(- x + z\right) \left(x - y\right) \left(y - z\right)
+$$
+
+Subtract row 1 from rows 2 and 3. Factor $y-x$ and $z-x$ from those rows:
+$$
+D=(y-x)(z-x)\begin{vmatrix}1&x&x^2\\0&1&y+x\\0&1&z+x\end{vmatrix}.
+$$
+Expansion down column 1 yields $(y-x)(z-x)(z-y)$. Reversing two differences keeps the sign, so
+$$
+\boxed{D=(x-y)(y-z)(z-x)}.
+$$

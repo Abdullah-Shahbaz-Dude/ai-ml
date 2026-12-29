@@ -4,150 +4,192 @@ description: "Resolution of rational fractions into partial fractions when the d
 order: 3
 ---
 
-## Case III: When $Q(x)$ Contains Non-Repeated Irreducible Quadratic Factors
+## Case III: Non-Repeated Irreducible Quadratic Factors
 
-**Definition:** A quadratic factor is irreducible if it cannot be written as the product of two linear factors with real coefficients. For example, $x^2 + x + 1$ and $x^2 + 3$ are irreducible quadratic factors.
+Defines irreducible quadratic factors (such as $x^{2} + x + 1$ and $x^{2} + 3$) over the real numbers, explains geometrically why their numerator is linear (Ax + B), and shows how to solve them cleanly.
 
-If the polynomial $Q(x)$ contains non-repeated irreducible quadratic factors then $\dfrac{P(x)}{Q(x)}$ may be written as the identity having partial fractions of the form:
+### What Is an Irreducible Quadratic Factor?
 
-$$
-\dfrac{Ax+B}{ax^2+bx+c}
-$$
+A quadratic factor $ax^{2} + bx + c$ ($a \ne 0$) is called irreducible over the real numbers $\mathbb{R}$ if it cannot be factored into real linear factors — which happens exactly when its discriminant is negative: Δ = $b^{2} - 4ac < 0$. Classic examples are $x^{2} + x + 1$ (Δ = $1 - 4 = -3 < 0$) and $x^{2} + 3$ (Δ = $0 - 12 = -12 < 0$). By contrast, $x^{2} - 1$ has Δ = $4 > 0$, so it splits into (x − 1)(x + 1) and belongs to Case I.
 
-where $A$ and $B$ are the numbers to be found.
+When a non-repeated irreducible quadratic factor ($ax^{2} + bx + c$) appears in Q(x), its corresponding partial fraction takes a linear numerator (Ax + B) — one degree lower than the quadratic denominator:
 
-The method is explained by the following examples:
+Corresponding Partial Fraction Form:   $\frac{Ax + B}{ax^{2} + bx + c}$,     where  $b^{2} - 4ac < 0$
 
----
+:::note
 
-### Example 6
-Resolve $\dfrac{3x-11}{(x^2+1)(x+3)}$ into partial fractions.
+**Does the quadratic meet the x-axis?**
 
-**Solution:**
-Suppose:
+| Quadratic | Discriminant | Real roots |
+| --- | --- | --- |
+| $x^2-1$ | $4$ | $-1,1$ |
+| $x^2+x+1$ | $-3$ | None |
+| $x^2+3$ | $-12$ | None |
 
-$$
-\dfrac{3x-11}{(x^2+1)(x+3)} = \dfrac{Ax+B}{x^2+1} + \dfrac{C}{x+3}
-$$
+Irreducible quadratics have no real roots. Their partial fractions use linear numerators $Ax+B$.
 
-$$
-\Rightarrow 3x - 11 = (Ax+B)(x+3) + C(x^2+1) \quad \text{--- (i)}
-$$
+$x^{2} - 1$ crosses the x-axis twice (two real poles), while $x^{2} + x + 1$ and $x^{2} + 3$ float strictly above $y = 0$, yielding smooth bell and wave terms from Ax + B.
 
-$$
-\Rightarrow 3x - 11 = (A+C)x^2 + (3A+B)x + (3B+C) \quad \text{--- (ii)}
-$$
+:::
 
-* For $C$, putting $x+3 = 0 \Rightarrow x = -3$ in (i), we get:
+Because an irreducible quadratic has no real root, you cannot plug in a zero to eliminate it directly. Instead, plug in any real roots from accompanying linear factors first (to grab their constants instantly), then expand and equate coefficients of matching powers of x (Equal Polynomials Theorem) to find A and B.
 
-  $$
-  3(-3) - 11 = C\left((-3)^2+1\right)
-  $$
+:::note
 
-  $$
-  -9 - 11 = C(9+1) \Rightarrow -20 = 10C \implies C = -2
-  $$
+**The quadratic templates**
 
-* Equating the coefficients of $x^2$ and $x$ in (ii), we get:
+| Case | Decomposition form |
+| --- | --- |
+| III: distinct irreducible quadratic | $\frac{A}{x+3}+\frac{Bx+C}{x^2+1}$ |
+| IV: repeated irreducible quadratic | $\frac{Ax+B}{x^2+1}+\frac{Cx+D}{(x^2+1)^2}$ |
 
-  $$
-  0 = A + C \Rightarrow A = -C \Rightarrow A = -(-2) \implies A = 2
-  $$
+Check $\Delta=b^2-4ac<0$ before using these templates.
 
-  and:
+Exact templates for non-repeated and repeated irreducible quadratic factors, plus sum/difference of cubes.
 
-  $$
-  3 = 3A + B \Rightarrow B = 3 - 3A \Rightarrow B = 3 - 3(2) = 3 - 6 \implies B = -3
-  $$
+:::
 
-Hence:
+**Interactive Visual · Case III Smooth Quadratic Term vs Linear Pole**
 
-$$
-\dfrac{3x-11}{(x^2+1)(x+3)} = \dfrac{2x-3}{x^2+1} - \dfrac{2}{x+3}
-$$
+#### Case III Decomposition: Smooth Irreducible Quadratic vs Linear Pole
 
----
+Slide c in 1/\[(x − 1)($x^{2} + c$)\] to compare irreducible $x^{2} + c$ ($c > 0$, smooth!) against the pole at $x = 1$
 
-### Example 7
-Resolve $\dfrac{4x^2+8x}{x^4+2x^2+9}$ into partial fractions.
+:::sim{type="partial-fractions" preset="u5_quadratic_decomp"}
+:::
 
-**Solution:**
-Here, denominator:
+Because $x^{2} + c > 0$ everywhere when $c > 0$, the golden quadratic component stays completely smooth and finite with zero vertical asymptotes, leaving only the single pole at $x = 1$!
+
+### Key formulas
 
 $$
-= x^4+2x^2+9 = (x^2+2x+3)(x^2-2x+3)
+Irreducible test over \mathbb{R}: \Delta = b^{2} - 4ac < 0 (e.g., x^{2} + x + 1, x^{2} + 3, x^{2} + 1)
 $$
 
 $$
-\therefore \dfrac{4x^2+8x}{x^4+2x^2+9} = \dfrac{4x^2+8x}{(x^2+2x+3)(x^2-2x+3)}
-$$
-
-Suppose:
-
-$$
-\dfrac{4x^2+8x}{(x^2+2x+3)(x^2-2x+3)} = \dfrac{Ax+B}{x^2+2x+3} + \dfrac{Cx+D}{x^2-2x+3}
+\text{Case III term:}\;\; \frac{Ax + B}{ax^{2} + bx + c}
 $$
 
 $$
-\Rightarrow 4x^2+8x = (Ax+B)(x^2-2x+3) + (Cx+D)(x^2+2x+3)
+\text{Sum / difference of cubes:}\;\; x^{3} \pm a^{3} = (x \pm a)(x^{2} \mp ax + a^{2})
 $$
 
-$$
-\Rightarrow 4x^2+8x = (A+C)x^3 + (-2A+B+2C+D)x^2 + (3A-2B+3C+2D)x + (3B+3D) \quad \text{--- (i)}
-$$
+:::intuition
 
-which is an identity in $x$.
+**Easy intuition:** Check Δ = $b^{2} - 4ac$ before assuming a quadratic is irreducible! When Δ &lt; 0, its parabola never hits zero, so its top term is always a smooth linear blend Ax + B.
 
-Equating the coefficients of $x^3, x^2, x, x^0$ in (i), we have:
+:::
 
-$$
-0 = A + C \quad \text{--- (ii)}
-$$
+## Worked examples
 
-$$
-4 = -2A + B + 2C + D \quad \text{--- (iii)}
-$$
+### Example 6 — Case III — Irreducible Quadratic + Linear
 
-$$
-8 = 3A - 2B + 3C + 2D \quad \text{--- (iv)}
-$$
+Resolve $\frac{3x - 11}{(x^{2} + 1)(x + 3)}$ into partial fractions.
 
-$$
-0 = 3B + 3D \quad \text{--- (v)}
-$$
+:::note
 
-From (ii), $C = -A$.  
-From (v), $D = -B$.
+Case III decomposition resolved via the real linear root $x = -3$ plus coefficient matching.
 
-Substituting $C = -A$ and $D = -B$ into (iii) and (iv):
+:::
 
-$$
-4 = -2A + B + 2(-A) + (-B) = -4A \implies A = -1 \text{ ? Wait, let us check:}
-$$
+**Solution**
 
-Let's solve carefully:
-From (ii), $C = -A$.
-From (v), $3B + 3D = 0 \implies D = -B$.
-In (iii):
-$$
-4 = -2A + B + 2C + D = -2A + B + 2(-A) - B = -4A \implies -4A = 4 \implies A = -1
-$$
-Wait, if $A = 1$ and $C = -1$:
-In (iv):
-$$
-8 = 3A - 2B + 3C + 2D = 3A - 2B + 3(-A) + 2(-B) = -4B \implies -4B = 8 \implies B = -2
-$$
-Then if $A = 1, B = 2$:
-$-2(1) + 2 + 2(-1) + (-2) = -2 + 2 - 2 - 2 = -4$.
-So with signs:
-Solving (ii), (iii), (iv) and (v), we get:
+1. Since $x^{2} + 1$ has Δ = $-4 < 0$, it is irreducible over $\mathbb{R}$. Proper fraction (deg $1 < deg$ 3).
+
+2. Suppose (3x − 11)/\[($x^{2} + 1$)(x + 3)\] = $\frac{Ax + B}{x^{2} + 1} + \frac{C}{x + 3}$.
+
+3. Clear denominator: $3x - 11 = (Ax + B)(x + 3) + C(x^{2} + 1)$  … (i).
+
+4. Expand: $3x - 11 = (A + C)x^{2} + (3A + B)x + (3B + C)$  … (ii).
+
+5. Put $x = -3$ in (i): $-9 - 11 = C(9 + 1) \Rightarrow -20 = 10C \Rightarrow C = -2$.
+
+6. Equate $x^{2}$ in (ii): $0 = A + C \Rightarrow A = -C = 2$.
+
+7. Equate x in (ii): $3 = 3A + B \Rightarrow B = 3 - 6 = -3$.
+
+:::important
+
+**Final answer**
 
 $$
-A = 1, \quad B = 2, \quad C = -1 \quad \text{and} \quad D = -2
+\frac{2x - 3}{x^{2} + 1} - \frac{2}{x + 3}
 $$
 
-Hence:
+:::
+
+:::note
+
+Supporting Visual · Exact graph sum of one vertical pole $-\frac{2}{x + 3}$ and one smooth finite wave $\frac{2x - 3}{x^{2} + 1}$.
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = -\frac{11}{3}$; $RHS = -3 - \frac{2}{3} = -\frac{11}{3}$ ✓.
+
+:::
+
+#### Case III Decomposition: Smooth Irreducible Quadratic vs Linear Pole
+
+Slide c in 1/\[(x − 1)($x^{2} + c$)\] to compare irreducible $x^{2} + c$ ($c > 0$, smooth!) against the pole at $x = 1$
+
+:::sim{type="partial-fractions" preset="u5_quadratic_decomp"}
+:::
+
+Because $x^{2} + c > 0$ everywhere when $c > 0$, the golden quadratic component stays completely smooth and finite with zero vertical asymptotes, leaving only the single pole at $x = 1$!
+
+### Example 7 — Case III — Two Irreducible Quadratics (Completing the Square)
+
+Resolve $\frac{4x^{2} + 8x}{x^{4} + 2x^{2} + 9}$ into partial fractions.
+
+:::note
+
+Completing the square on $x^{4} + 2x^{2} + 9$ with numerically verified signs.
+
+:::
+
+**Solution**
+
+1. Factor denominator by completing the square: $x^{4} + 2x^{2} + 9 = (x^{4} + 6x^{2} + 9) - 4x^{2} = (x^{2} + 3)^{2} - (2x)^{2} = (x^{2} + 2x + 3)(x^{2} - 2x + 3)$.
+
+2. Both quadratics have Δ = $-8 < 0$ (irreducible). Set up $\frac{Ax + B}{x^{2} + 2x + 3} + \frac{Cx + D}{x^{2} - 2x + 3}$.
+
+3. Clear denominator: $4x^{2} + 8x = (Ax + B)(x^{2} - 2x + 3) + (Cx + D)(x^{2} + 2x + 3)$.
+
+4. Equate coefficients: $x^{3} \Rightarrow A + C = 0$ ($C = -A$); $x^{0} \Rightarrow 3B + 3D = 0$ ($D = -B$).
+
+5. Substitute $C = -A$, $D = -B$ into $x^{2}$ and $x^{1}$ equations: $x^{2} \Rightarrow -2A + B - 2A - B = 4 \Rightarrow -4A = 4 \Rightarrow A = -1$; $x^{1} \Rightarrow 3A - 2B - 3A - 2B = 8 \Rightarrow -4B = 8 \Rightarrow B = -2$.
+
+6. Thus $C = 1$ and $D = 2$. Sign Check at $x = 1$: $LHS = \frac{12}{12}$ = +1; $RHS = -\frac{3}{6} + \frac{3}{2} = -0.5 + 1.5$ = +1 ✓ (watch carefully not to flip A, B, C, D signs!).
+
+:::important
+
+**Final answer**
 
 $$
-\dfrac{4x^2+8x}{x^4+2x^2+9} = \dfrac{x+2}{x^2+2x+3} + \dfrac{-x-2}{x^2-2x+3}
+-\frac{x + 2}{x^{2} + 2x + 3} + \frac{x + 2}{x^{2} - 2x + 3}
 $$
+
+:::
+
+:::note
+
+Supporting Visual · Area proof of $(x^{2} + 3)^{2} - (2x)^{2}$ plus numerical sign verification at $x = 1$.
+
+:::
+
+:::tip
+
+**Easy tip:** Add and subtract $4x^{2}$ to rewrite $x^{4} + 2x^{2} + 9$ as $(x^{2} + 3)^{2} - (2x)^{2}$ whenever a quartic has no odd powers!
+
+:::
+
+#### Case III Decomposition: Smooth Irreducible Quadratic vs Linear Pole
+
+Slide c in 1/\[(x − 1)($x^{2} + c$)\] to compare irreducible $x^{2} + c$ ($c > 0$, smooth!) against the pole at $x = 1$
+
+:::sim{type="partial-fractions" preset="u5_quadratic_decomp"}
+:::
+
+Because $x^{2} + c > 0$ everywhere when $c > 0$, the golden quadratic component stays completely smooth and finite with zero vertical asymptotes, leaving only the single pole at $x = 1$!

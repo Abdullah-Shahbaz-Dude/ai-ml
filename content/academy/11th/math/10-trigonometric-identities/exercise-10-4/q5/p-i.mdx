@@ -1,6 +1,5 @@
 ---
-title: "Exercise 10 4 — Question 5 (i)"
-description: "Solution for question 5 part i."
+title: "Exercise 10.4 — Question 5 (i)"
 ---
 
 ### (i)
@@ -9,4 +8,11 @@ $\cos 20^\circ \cos 40^\circ \cos 60^\circ \cos 80^\circ = \dfrac{1}{16}$
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Use addition formulas to convert products to sums: $2\sin A\cos B=\sin(A+B)+\sin(A-B)$, $2\cos A\cos B=\cos(A+B)+\cos(A-B)$, $2\sin A\sin B=\cos(A-B)-\cos(A+B)$. Sums are converted by applying the same identities in reverse, with average and half-difference.
+
+$$
+\begin{aligned}
+\sin160^\circ&=2\sin80^\circ\cos80^\circ\\&=4\sin40^\circ\cos40^\circ\cos80^\circ\\&=8\sin20^\circ\cos20^\circ\cos40^\circ\cos80^\circ\\\sin160^\circ=\sin20^\circ&\implies\cos20^\circ\cos40^\circ\cos80^\circ=1/8
+\end{aligned}
+$$
+Multiply by $\cos60^\circ=1/2$ to get $\boxed{1/16}$.

@@ -1,5 +1,19 @@
 ---
 title: Part (iii)
+description: "Step-by-step solution."
 ---
 
-**\( n^2(n+1) \)**
+### (iii) $ 1\times 2 + 2\times 5 + 3\times 8 + \cdots $
+
+$$
+u_n = n(3n-1) = 3n^2 - n.
+$$
+
+$$
+S_n = 3\cdot\frac{n(n+1)(2n+1)}{6} - \frac{n(n+1)}{2}
+= \frac{n(n+1)(2n+1)}{2} - \frac{n(n+1)}{2}
+= \frac{n(n+1)}{2}\bigl(2n+1-1\bigr)
+= n^2(n+1).
+$$
+
+**Answer:** $ n^2(n+1) $

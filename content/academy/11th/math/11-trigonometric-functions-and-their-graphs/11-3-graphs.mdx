@@ -8,6 +8,17 @@ order: 3
 
 Trigonometric functions can be evaluated for any real angle in radian or degree measure. Tables of values provide the foundational coordinates $(x, y)$ required to construct accurate graphical representations of these periodic waves across coordinate axes.
 
+The reference angle gives the magnitude of each trigonometric value while the quadrant determines its sign. Useful identities (where tangent is defined) are:
+
+| Angle | Sine | Cosine | Tangent |
+| --- | --- | --- | --- |
+| $-\theta$ | $-\sin\theta$ | $\cos\theta$ | $-\tan\theta$ |
+| $\pi-\theta$ | $\sin\theta$ | $-\cos\theta$ | $-\tan\theta$ |
+| $\pi+\theta$ | $-\sin\theta$ | $-\cos\theta$ | $\tan\theta$ |
+| $2\pi-\theta$ | $-\sin\theta$ | $\cos\theta$ | $-\tan\theta$ |
+
+For example, $150^\circ=180^\circ-30^\circ$, so $\sin150^\circ=1/2$, $\cos150^\circ=-\sqrt3/2$ and $\tan150^\circ=-1/\sqrt3$. Similarly, $225^\circ=180^\circ+45^\circ$ gives $\sin225^\circ=-\sqrt2/2$, $\cos225^\circ=-\sqrt2/2$, and $\tan225^\circ=1$. These values supply graph coordinates.
+
 ## 11.4.1 Graphs of Trigonometric Functions
 
 To graph a trigonometric function such as $y = f(x)$, we establish a rectangular Cartesian coordinate system:
@@ -26,6 +37,11 @@ To plot the graph of the sine function $y = \sin x$ from $-2\pi$ to $2\pi$ ($-36
 2. Measure angles along the horizontal $x$-axis.
 3. Plot function values along the vertical $y$-axis.
 4. Connect plotted coordinates with a smooth, continuous wave curve.
+
+
+
+:::sim{type="interactive-graph" expr="sin(x)" labels="sin x" xmin="-6.28318530718" xmax="6.28318530718" ymin="-1.4" ymax="1.4" title="Graph of sine"}
+:::
 
 #### Table of Ordered Pairs for $y = \sin x$ ($0 \le x \le 2\pi$)
 
@@ -57,6 +73,11 @@ The curve of $y = \sin x$ is a smooth wave with no sharp corners, breaks, or jum
 ## 11.4.3 Graph of y = cos x from -2π to 2π
 
 Because $\cos x = \sin\left(x + \frac{\pi}{2}\right)$, the graph of $y = \cos x$ is identical in wave shape to the sine wave, but horizontally phase-shifted to the left by $\frac{\pi}{2}$ radians ($90^\circ$). The graph is bounded between the horizontal lines $y = 1$ and $y = -1$.
+
+
+
+:::sim{type="interactive-graph" expr="cos(x)" labels="cos x" xmin="-6.28318530718" xmax="6.28318530718" ymin="-1.4" ymax="1.4" title="Graph of cosine"}
+:::
 
 #### Table of Ordered Pairs for $y = \cos x$ ($0 \le x \le 2\pi$)
 
@@ -91,6 +112,11 @@ Because $\tan x = \frac{\sin x}{\cos x}$, the function is undefined wherever $\c
 - As $x \to \left(\frac{\pi}{2}\right)^+$ (approaching $90^\circ$ from the right in Quadrant II), $\tan x \to -\infty$.
 - As $x \to \left(-\frac{\pi}{2}\right)^-$ (approaching $-90^\circ$ from the left in Quadrant II), $\tan x \to +\infty$.
 - As $x \to \left(-\frac{\pi}{2}\right)^+$ (approaching $-90^\circ$ from the right in Quadrant IV), $\tan x \to -\infty$.
+
+
+
+:::sim{type="interactive-graph" expr="tan(x)" labels="tan x" xmin="-3.14159265359" xmax="3.14159265359" ymin="-4" ymax="4" title="Graph of tangent"}
+:::
 
 #### Table of Ordered Pairs for $y = \tan x$ ($0 \le x \le \pi$)
 

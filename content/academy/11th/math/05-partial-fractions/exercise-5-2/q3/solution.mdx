@@ -5,20 +5,90 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Let:
+Exercise 5.2 Q3
+
+Resolve $\frac{2x + 32}{(x - 2)(x^{2} + 2)^{2}}$ into partial fractions.
+
+:::note
+
+Case IV matching powers $x^{4}$ down to $x^{1}$ systematically.
+
+:::
+
+Case IV mixed form: $\frac{A}{x - 2} + \frac{Bx + C}{x^{2} + 2} + \frac{Dx + E}{(x^{2} + 2)^{2}}$.
+
+Clear:
 
 $$
-\frac{2x+32}{(x-2)(x^2+2)^2}=\frac{A}{x-2}+\frac{Bx+C}{x^2+2}+\frac{Dx+E}{(x^2+2)^2}
+2x + 32 = A(x^{2} + 2)^{2} + (Bx + C)(x - 2)(x^{2} + 2) + (Dx + E)(x - 2)\text{.}
 $$
 
-Clearing denominators and solving gives:
+Put $x = 2$:
 
 $$
-A=1,\quad B=-1,\quad C=-2,\quad D=-6,\quad E=-10
+36 = A(36)
 $$
 
-Hence:
+$$
+\Rightarrow A = 1\text{.}
+$$
+
+Equate $x^{4}$:
 
 $$
-\boxed{\frac{2x+32}{(x-2)(x^2+2)^2}=\frac{1}{x-2}-\frac{x+2}{x^2+2}-\frac{6x+10}{(x^2+2)^2}}
+A + B = 0
 $$
+
+$$
+\Rightarrow B = -1. Equate x^{3}: C - 2B = 0
+$$
+
+$$
+\Rightarrow C = -2\text{.}
+$$
+
+Equate $x^{2}$:
+
+$$
+4A + 2B - 2C + D = 0
+$$
+
+$$
+\Rightarrow 4 - 2 + 4 + D = 0
+$$
+
+$$
+\Rightarrow D = -6\text{.}
+$$
+
+Equate $x^{1}$:
+
+$$
+2C - 4B + E - 2D = 2
+$$
+
+$$
+\Rightarrow -4 + 4 + E + 12 = 2
+$$
+
+$$
+\Rightarrow E = -10\text{.}
+$$
+
+Hence, the required result is $\frac{1}{x - 2} - \frac{x + 2}{x^{2} + 2} - \frac{2(3x + 5)}{(x^{2} + 2)^{2}}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{x - 2} - \frac{x + 2}{x^{2} + 2} - \frac{2(3x + 5)}{(x^{2} + 2)^{2}}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = \frac{32}{-8} = -4$; $RHS = -\frac{1}{2} - \frac{2}{2} - \frac{10}{4} = -4$ ✓!
+
+:::

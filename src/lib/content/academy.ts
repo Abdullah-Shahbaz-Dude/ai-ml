@@ -22,6 +22,7 @@ export type AcademyTopicFrontmatter = {
   hidden?: boolean;
   reference?: string;
   subtopics?: string[];
+  exercise?: string | false | null;
 };
 
 export function isAcademyAuxiliaryMdx(fileNameOrSlug: string): boolean {
@@ -92,6 +93,13 @@ function parseFrontmatter(raw: string): AcademyTopicFrontmatter {
       }
       if (key.trim() === "category") frontmatter.category = value;
       if (key.trim() === "reference") frontmatter.reference = value;
+      if (key.trim() === "exercise") {
+        const exercise = value.replace(/^'|'$/g, "").trim();
+        frontmatter.exercise =
+          exercise === "false" || exercise === "none" || exercise === "null"
+            ? false
+            : exercise;
+      }
       if (key.trim() === "subtopics") {
         try {
           frontmatter.subtopics = JSON.parse(value) as string[];
@@ -401,7 +409,7 @@ export function getAcademySubjectModulesFromDisk(
       let lessonQuestions: Array<{ number: number; statement: string; partCount?: number }> | undefined = undefined;
 
       const candidateExerciseSlugs: { slug: string; title: string }[] = [];
-      const explicitExercise = (fm as any)?.exercise;
+      const explicitExercise = fm.exercise;
 
       if (explicitExercise === false || explicitExercise === null || explicitExercise === "none") {
         // Explicitly no exercise for this lesson

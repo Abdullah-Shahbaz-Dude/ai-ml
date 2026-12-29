@@ -5,20 +5,52 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Let:
+Exercise 5.1 Q4
+
+Resolve $\frac{2x + 3}{(x + 1)(x + 2)(x + 3)}$ into partial fractions.
+
+:::note
+
+Three distinct linear factors evaluated by zero-method.
+
+:::
+
+Proper (deg $1 < deg$ 3). Form: $\frac{A}{x + 1} + \frac{B}{x + 2} + \frac{C}{x + 3}$.
+
+Clear:
 
 $$
-\frac{2x+3}{(x+1)(x+2)(x+3)}=\frac{A}{x+1}+\frac{B}{x+2}+\frac{C}{x+3}
+2x + 3 = A(x + 2)(x + 3) + B(x + 1)(x + 3) + C(x + 1)(x + 2)\text{.}
 $$
 
-Then:
+Put $x = -1$:
 
 $$
-2x+3=A(x+2)(x+3)+B(x+1)(x+3)+C(x+1)(x+2)
+1 = 2A
 $$
 
-Solving gives $A=\tfrac12$, $B=1$, $C=-\tfrac32$.
+$\Rightarrow A = \frac{1}{2.} Put x = -2: -1 = -B$
+
+$\Rightarrow B = 1. Put x = -3: -3 = 2C$
 
 $$
-\boxed{\frac{2x+3}{(x+1)(x+2)(x+3)}=\frac{1}{2(x+1)}+\frac{1}{x+2}-\frac{3}{2(x+3)}}
+\Rightarrow C = -\frac{3}{2}\text{.}
 $$
+
+Hence, the required result is 1/\[2(x + 1)\] + $\frac{1}{x + 2} - 3$/\[2(x + 3)\].
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{2(x + 1)} + \frac{1}{x + 2} - \frac{3}{2(x + 3)}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = \frac{3}{6} = \frac{1}{2}$; $RHS = \frac{1}{2} + \frac{1}{2} - \frac{1}{2} = \frac{1}{2}$ ✓.
+
+:::

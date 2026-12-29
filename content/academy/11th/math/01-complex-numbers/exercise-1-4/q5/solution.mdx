@@ -1,0 +1,26 @@
+---
+title: "Exercise 1.4 — Question 5 (Solution)"
+description: "Step-by-step solution."
+---
+
+## Solution
+
+### Step 1: Reduce the exponents
+Because $\omega^3=1$, the powers $2^j$ alternate between $1$ and $2$ modulo $3$. The consecutive factors therefore alternate:
+$$
+\begin{aligned}
+A&=1-\omega+\omega^2=-2\omega,\\
+B&=1-\omega^2+\omega=-2\omega^2.
+\end{aligned}
+$$
+Here $1+\omega+\omega^2=0$ was used twice.
+
+### Step 2: Group into pairs
+$$
+AB=(-2\omega)(-2\omega^2)=4\omega^3=4.
+$$
+There are $n$ pairs in $2n$ factors, hence
+$$
+(AB)^n=4^n=\boxed{2^{2n}}.
+$$
+This identity uses either non-real cube root of unity; it does not hold for $\omega=1$.

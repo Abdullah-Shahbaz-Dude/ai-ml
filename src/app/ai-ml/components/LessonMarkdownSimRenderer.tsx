@@ -25,6 +25,7 @@ import BuildingTreeRaceSim, { type BuildingTreePart } from "@/app/academy/compon
 import StockGrowthSim, { type StockGrowthPart } from "@/app/academy/components/StockGrowthSim";
 import QuadraticVertexSim, { type VertexPresetKey } from "@/app/academy/components/QuadraticVertexSim";
 import InteractiveFunctionPlotter from "@/app/academy/components/InteractiveFunctionPlotter";
+import PartialFractionsExplorer from "@/app/academy/components/PartialFractionsExplorer";
 import QuadraticExplorerSim, { type QuadraticExplorerMode } from "@/app/academy/components/QuadraticExplorerSim";
 import QuadraticInverseSim, { type InversePresetKey } from "@/app/academy/components/QuadraticInverseSim";
 import AbsoluteValueQuadraticSim, { type AbsolutePresetKey } from "@/app/academy/components/AbsoluteValueQuadraticSim";
@@ -52,6 +53,9 @@ type Props = { attrs: LessonSimAttrs; idx: number };
 export default function LessonMarkdownSimRenderer({ attrs, idx }: Props) {
   const block = { attrs };
   const renderSimElement = () => {
+    if (block.attrs.simType === "partial-fractions") {
+      return <PartialFractionsExplorer key={`sim-partial-fractions-${idx}-${block.attrs.preset}`} preset={block.attrs.preset} />;
+    }
     if (
       block.attrs.simType === "interactive-graph" ||
       (block.attrs.simType === "function-graph" &&

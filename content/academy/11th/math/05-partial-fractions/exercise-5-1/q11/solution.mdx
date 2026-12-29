@@ -5,26 +5,76 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Factor:
+Exercise 5.1 Q11
+
+Resolve $\frac{x^{2} + x}{(x^{2} - 1)^{2}}$ into partial fractions.
+
+:::note
+
+Cancel (x + 1) first to simplify to 3 constants.
+
+:::
+
+:::note
+
+Supporting Visual · Crossing out one shared (x + 1) pair drops the setup from 4 unknowns down to 3 (valid for $x \ne -1$, 1).
+
+:::
+
+Factor numerator &amp; denominator first: x(x + 1) / \[(x + 1)²(x − 1)²\].
+
+Cancel common factor (x + 1)
 
 $$
-(x^2-1)^2=(x-1)^2(x+1)^2
+\Rightarrow \frac{x}{(x + 1)(x - 1)^{2}}\text{.}
 $$
 
-Let:
+Form:
 
 $$
-\frac{x^2+x}{(x-1)^2(x+1)^2}=\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{x+1}+\frac{D}{(x+1)^2}
+\frac{A}{x + 1} + \frac{B}{x - 1} + \frac{C}{(x - 1)^{2}}
 $$
 
-Solving gives:
-
 $$
-A=\frac14,\quad B=\frac12,\quad C=-\frac14,\quad D=0
+\Rightarrow x = A(x - 1)^{2} + B(x + 1)(x - 1) + C(x + 1)\text{.}
 $$
 
-Hence:
+Put $x = -1$:
 
 $$
-\boxed{\frac{x^2+x}{(x^2-1)^2}=\frac{1}{4(x-1)}+\frac{1}{2(x-1)^2}-\frac{1}{4(x+1)}}
+-1 = 4A
 $$
+
+$\Rightarrow A = -\frac{1}{4.} Put x = 1: 1 = 2C$
+
+$$
+\Rightarrow C = \frac{1}{2}\text{.}
+$$
+
+Equate $x^{2}$:
+
+$$
+A + B = 0
+$$
+
+$$
+\Rightarrow B = -A = \frac{1}{4}\text{.}
+$$
+
+Hence, the required result is −1/\[4(x + 1)\] + 1/\[4(x − 1)\] + 1/\[2(x − 1)²\].
+
+:::important
+
+**Official answer**
+
+$$
+-\frac{1}{4(x + 1)} + \frac{1}{4(x - 1)} + \frac{1}{2(x - 1)^{2}}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Canceling (x + 1) at the start saves an entire extra unknown constant!
+
+:::

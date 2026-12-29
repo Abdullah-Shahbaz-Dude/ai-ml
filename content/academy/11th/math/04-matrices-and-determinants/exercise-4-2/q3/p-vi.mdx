@@ -1,0 +1,24 @@
+---
+title: "Exercise 4.2 — Question 3 (vi)"
+description: "Step-by-step solution."
+---
+
+## (vi)
+
+$$
+\begin{vmatrix}a^{2} + b^{2}&c^{2}&c^{2}\\a^{2}&b^{2} + c^{2}&a^{2}\\b^{2}&b^{2}&a^{2} + c^{2}\end{vmatrix}=4 a^{2} b^{2} c^{2}
+$$
+
+Set $A=a^2$, $B=b^2$, $C=c^2$. Apply $C_3\to C_3-C_2$:
+$$
+D=\begin{vmatrix}A+B&C&0\\A&B+C&A-B-C\\B&B&A+C-B\end{vmatrix}.
+$$
+Expand along column 3:
+$$
+\begin{aligned}
+D&=(A+C-B)[(A+B)(B+C)-AC]\\
+&\quad-(A-B-C)[(A+B)B-BC]\\
+&=4ABC.
+\end{aligned}
+$$
+Substitute the definitions to obtain $\boxed{D=4a^2b^2c^2}$.

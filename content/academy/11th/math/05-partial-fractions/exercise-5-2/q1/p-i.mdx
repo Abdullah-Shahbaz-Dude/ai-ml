@@ -1,10 +1,66 @@
 ---
 title: "Exercise 5.2 — Question 1"
-description: "Final answer."
+description: "Worked solution."
 ---
 
-## Answer
+## Solution
+
+Exercise 5.2 Q1
+
+Resolve $\frac{2x^{2} + 3x + 3}{(x + 1)(x^{2} + 1)}$ into partial fractions.
+
+:::note
+
+Case III linear + irreducible quadratic $x^{2} + 1$.
+
+:::
+
+Case III ($x^{2} + 1$ irreducible). Form: $\frac{A}{x + 1} + \frac{Bx + C}{x^{2} + 1}$.
+
+Clear:
 
 $$
-\boxed{\frac{2x^2+3x+3}{(x+1)(x^2+1)}=\frac{1}{x+1}+\frac{x+2}{x^2+1}}
+2x^{2} + 3x + 3 = A(x^{2} + 1) + (Bx + C)(x + 1)\text{.}
 $$
+
+Put $x = -1$:
+
+$$
+2 - 3 + 3 = 2A
+$$
+
+$$
+\Rightarrow A = 1\text{.}
+$$
+
+Equate $x^{2}$:
+
+$$
+A + B = 2
+$$
+
+$$
+\Rightarrow B = 1. Equate x^{0}: A + C = 3
+$$
+
+$$
+\Rightarrow C = 2\text{.}
+$$
+
+Hence, the required result is $\frac{1}{x + 1} + \frac{x + 2}{x^{2} + 1}$.
+
+:::important
+
+**Official answer**
+
+$$
+\frac{1}{x + 1} + \frac{x + 2}{x^{2} + 1}
+$$
+
+:::
+
+:::tip
+
+**Easy tip:** Check at $x = 0$: $LHS = 3$; $RHS = 1 + 2 = 3$ ✓.
+
+:::

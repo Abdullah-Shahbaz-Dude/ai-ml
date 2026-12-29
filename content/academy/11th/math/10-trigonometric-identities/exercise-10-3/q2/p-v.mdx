@@ -1,6 +1,5 @@
 ---
-title: "Exercise 10 3 — Question 2 (v)"
-description: "Solution for question 2 part v."
+title: "Exercise 10.3 — Question 2 (v)"
 ---
 
 ### (v)
@@ -9,4 +8,12 @@ $\sqrt{\dfrac{1 + \sin\alpha}{1 - \sin\alpha}} = \dfrac{\sin\dfrac{\alpha}{2} + 
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Use $\sin2u=2\sin u\cos u$, $\cos2u=\cos^2u-\sin^2u$, $\tan2u=2\tan u/(1-\tan^2u)$ and $\sin^2u+\cos^2u=1$. Keep division denominators nonzero.
+
+Take $u=\alpha/2$. Since $1\pm\sin\alpha=(\cos u\pm\sin u)^2$,
+$$
+\begin{aligned}
+\sqrt{\frac{1+\sin\alpha}{1-\sin\alpha}}&=\left|\frac{\cos u+\sin u}{\cos u-\sin u}\right|
+\end{aligned}
+$$
+The absolute value cannot in general be discarded. The printed right side with denominator $\sin u-\cos u$ has the wrong sign for acute $\alpha$ (for example $\alpha=30^\circ$ gives $\sqrt3\ne-\sqrt3$). The corrected general identity is the absolute-value expression above.

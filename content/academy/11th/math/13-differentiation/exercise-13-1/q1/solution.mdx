@@ -1,0 +1,60 @@
+---
+title: "Exercise 13.1 — Question 1 (Solution)"
+---
+
+## Solution
+
+### (i)
+
+$2x^2 + 1$
+
+Let $f(x)=2x^2+1$. Apply the difference quotient.
+
+$$
+\frac{f(x+h)-f(x)}h=\frac{2(x+h)^2-2x^2}{h}=4x+2h.
+$$
+
+Taking $h\to0$ gives $\boxed{f'(x)=4x}$.
+
+
+### (ii)
+
+$2 - \sqrt{x}$
+
+For $x>0$, rationalize the numerator.
+
+$$
+\frac{f(x+h)-f(x)}h
+=\frac{\sqrt{x}-\sqrt{x+h}}h
+=-\frac1{\sqrt{x}+\sqrt{x+h}}.
+$$
+
+Hence $\boxed{f'(x)=-1/(2\sqrt{x})}$. At zero there is no finite derivative.
+
+
+### (iii)
+
+$\dfrac{1}{\sqrt{x}}$
+
+For $x>0$,
+
+$$
+\frac{1/\sqrt{x+h}-1/\sqrt{x}}h
+=\frac{\sqrt{x}-\sqrt{x+h}}{h\sqrt{x+h}\sqrt{x}}
+=-\frac1{\sqrt{x+h}\sqrt{x}(\sqrt{x+h}+\sqrt{x})}.
+$$
+
+Let $h\to0$: $\boxed{f'(x)=-1/(2x^{3/2})}$.
+
+
+### (iv)
+
+$x(x - 3)$
+
+Expand $f(x)=x^2-3x$. Then
+
+$$
+\frac{(x+h)^2-3(x+h)-(x^2-3x)}h=2x+h-3.
+$$
+
+The limit gives $\boxed{f'(x)=2x-3}$.

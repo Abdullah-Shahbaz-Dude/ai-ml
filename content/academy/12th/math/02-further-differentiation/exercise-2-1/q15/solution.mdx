@@ -1,8 +1,44 @@
 ---
-title: "Exercise 2 1 — Question 15 (Solution)"
-description: "Worked solution for question 15."
+title: "Exercise 2.1 — Question 15 (Solution)"
+description: "Original, step-by-step worked solution."
+reference: "Class 12 Mathematics, Unit 2, printed page 41"
 ---
 
-## Solution
+### Part (i)
 
-### Question\n\nUse implicit differentiation to find $\dfrac{dy}{dx}$ if:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## Differentiate the relation implicitly
+
+Assume $a,b,g,f,c$ are constants and $y=y(x)$. Differentiating every term gives
+
+$$
+2ax+2by\frac{dy}{dx}+2g+2f\frac{dy}{dx}=0.
+$$
+
+Collect the terms containing $dy/dx$:
+
+$$
+(by+f)\frac{dy}{dx}=-(ax+g).
+$$
+
+Hence $\boxed{\frac{dy}{dx}=-\frac{ax+g}{by+f}}$ wherever $by+f\ne0$.
+
+### Part (ii)
+
+## Apply the chain rule to tangent
+
+For $x+\tan(xy)=0$,
+
+$$
+1+\sec^2(xy)\left(y+x\frac{dy}{dx}\right)=0.
+$$
+
+Rearrange:
+
+$$
+\begin{aligned}
+y+x\frac{dy}{dx}&=-\cos^2(xy),\\
+\frac{dy}{dx}&=\boxed{-\frac{y+\cos^2(xy)}{x}}.
+\end{aligned}
+$$
+
+The formula is valid where the relation is defined and $x\ne0$.

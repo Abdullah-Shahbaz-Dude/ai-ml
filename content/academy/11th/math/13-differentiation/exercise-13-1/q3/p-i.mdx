@@ -1,6 +1,5 @@
 ---
-title: "Exercise 13 1 — Question 3 (i)"
-description: "Solution for question 3 part i."
+title: "Exercise 13.1 — Question 3 (i)"
 ---
 
 ### (i)
@@ -9,4 +8,12 @@ Find the derivative of $x^{\frac{2}{3}}$ at $x = 8$ from the first principle.
 
 ## Solution
 
-Content coming soon. Replace this with the worked solution for this part.
+Put $u=\sqrt[3]{8+h}$, so $h=u^3-8$. The difference quotient is
+
+$$
+\frac{(8+h)^{2/3}-4}{h}
+=\frac{u^2-4}{u^3-8}
+=\frac{u+2}{u^2+2u+4}.
+$$
+
+As $h\to0$, $u\to2$, giving $\boxed{f'(8)=4/12=1/3}$.

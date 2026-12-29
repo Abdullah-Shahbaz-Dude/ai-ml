@@ -1,8 +1,31 @@
 ---
-title: "Exercise 2 1 — Question 14 (Solution)"
-description: "Worked solution for question 14."
+title: "Exercise 2.1 — Question 14 (Solution)"
+description: "Original, step-by-step worked solution."
+reference: "Class 12 Mathematics, Unit 2, printed page 41"
 ---
 
-## Solution
+## Differentiate with respect to the parameter
 
-### Question\n\nIf $x = a \sec t$ and $y = b \tan t$, show that $\dfrac{dy}{dx} = \dfrac{-b^2 x}{a^2 y}$.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+For $x=a\sec t$ and $y=b\tan t$,
+
+$$
+\frac{dx}{dt}=a\sec t\tan t,\qquad
+\frac{dy}{dt}=b\sec^2t.
+$$
+
+Assuming $a,b\ne0$ and $dx/dt\ne0$,
+
+$$
+\begin{aligned}
+\frac{dy}{dx}
+&=\frac{b\sec^2t}{a\sec t\tan t}
+=\frac{b\sec t}{a\tan t}\\
+&=\boxed{\frac{b^2x}{a^2y}}.
+\end{aligned}
+$$
+
+## Check by eliminating the parameter
+
+The identity $\sec^2t-\tan^2t=1$ implies $x^2/a^2-y^2/b^2=1$. Differentiating gives $2x/a^2-2y y'/b^2=0$, which produces the same positive sign.
+
+**Textbook note:** The requested negative sign in the printed question is inconsistent with the given parametric equations. Both independent methods agree on the positive expression above.

@@ -5,24 +5,40 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
+Exercise 5.1 Q3
+
+Resolve $\frac{x^{2} + 1}{(x + 1)(x - 1)}$ into partial fractions.
+
+:::note
+
+Improper quadratic reduced to quotient 1 + Q1.
+
+:::
+
+:::note
+
+Supporting Visual · Pulling out $y = 1$ splits $\frac{x^{2} + 1}{x^{2} - 1}$ into a horizontal quotient floor plus two decaying poles.
+
+:::
+
+Expand denominator: $x^{2} - 1$. Since deg $2 = deg$ 2 (Improper!), rewrite $x^{2} + 1 = (x^{2} - 1) + 2$.
+
+Divide: 1 + 2/\[(x + 1)(x − 1)\]. Now use Q1 result: $\frac{2}{x^{2} - 1} = \frac{1}{x - 1} - \frac{1}{x + 1}$.
+
+Hence, the required result is $1 + \frac{1}{x - 1} - \frac{1}{x + 1}$.
+
+:::important
+
+**Official answer**
+
 $$
-\frac{x^2+1}{(x+1)(x-1)}
+1 + \frac{1}{x - 1} - \frac{1}{x + 1}
 $$
 
-First make it a mixed form:
+:::
 
-$$
-\frac{x^2+1}{x^2-1}=1+\frac{2}{x^2-1}
-$$
+:::tip
 
-Now:
+**Easy tip:** Always pull out the quotient 1 first when numerator and denominator share equal degree!
 
-$$
-\frac{2}{x^2-1}=\frac{1}{x-1}-\frac{1}{x+1}
-$$
-
-Hence:
-
-$$
-\boxed{\frac{x^2+1}{(x+1)(x-1)}=1+\frac{1}{x-1}-\frac{1}{x+1}}
-$$
+:::

@@ -5,34 +5,50 @@ description: "Resolve into partial fractions."
 
 ## Solution
 
-Note:
+Exercise 5.2 Q5
+
+Resolve $\frac{x^{4}}{x^{4} + 2x^{2} + 1}$ into partial fractions.
+
+:::note
+
+Improper quartic reduced via \[($x^{2} + 1$) − 1\]².
+
+:::
+
+:::note
+
+Supporting Visual · Letting $t = x^{2} + 1$ rewrites $x^{4} = (t - 1)^{2} = t^{2} - 2t + 1$ so division happens term-by-term.
+
+:::
+
+Recognize denominator is a perfect square:
 
 $$
-x^4+2x^2+1=(x^2+1)^2
+x^{4} + 2x^{2} + 1 = (x^{2} + 1)^{2}\text{.}
 $$
 
-So:
+Rewrite numerator in powers of ($x^{2} + 1$):
 
 $$
-\frac{x^4}{x^4+2x^2+1}=\frac{x^4}{(x^2+1)^2}
+x^{4} = [(x^{2} + 1) - 1]^{2} = (x^{2} + 1)^{2} - 2(x^{2} + 1) + 1\text{.}
 $$
 
-Divide first:
+Divide term-by-term by $(x^{2} + 1)^{2}$: $1 - \frac{2}{x^{2} + 1} + \frac{1}{(x^{2} + 1)^{2}}$.
+
+Hence, the required result is $1 - \frac{2}{x^{2} + 1} + \frac{1}{(x^{2} + 1)^{2}}$.
+
+:::important
+
+**Official answer**
 
 $$
-\frac{x^4}{(x^2+1)^2}=1+\frac{-2x^2-1}{(x^2+1)^2}
+1 - \frac{2}{x^{2} + 1} + \frac{1}{(x^{2} + 1)^{2}}
 $$
 
-Now write:
+:::
 
-$$
-\frac{-2x^2-1}{(x^2+1)^2}=\frac{Ax+B}{x^2+1}+\frac{Cx+D}{(x^2+1)^2}
-$$
+:::tip
 
-Solving gives $A=0$, $B=-2$, $C=0$, $D=1$.
+**Easy tip:** Spotting $x^{4}$ = \[($x^{2} + 1$) − 1\]² finishes this entire Case IV question in 2 lines!
 
-Hence:
-
-$$
-\boxed{\frac{x^4}{x^4+2x^2+1}=1-\frac{2}{x^2+1}+\frac{1}{(x^2+1)^2}}
-$$
+:::

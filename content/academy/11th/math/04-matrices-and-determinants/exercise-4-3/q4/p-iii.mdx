@@ -1,10 +1,27 @@
 ---
 title: "Exercise 4.3 — Question 4 (iii)"
-description: "Final answer."
+description: "Step-by-step solution."
 ---
 
 ## (iii)
 
+The matrix form is $AX=B$, where
 $$
-\boxed{x=1,\; y=1,\; z=1}
+A=\begin{bmatrix}1&1&0\\2&0&-1\\0&2&-3\end{bmatrix},\quad X=\begin{bmatrix}x\\y\\z\end{bmatrix},\quad B=\begin{bmatrix}2\\1\\-1\end{bmatrix}
+$$
+
+$$
+\det A=8\ne0,\quad \operatorname{adj}(A)=\begin{bmatrix}2&3&-1\\6&-3&1\\4&-2&-2\end{bmatrix}
+$$
+Since the determinant is nonzero, use the adjugate formula:
+$$
+A^{-1}=\frac{\operatorname{adj}(A)}{\det A}=\begin{bmatrix}\frac{1}{4}&\frac{3}{8}&- \frac{1}{8}\\\frac{3}{4}&- \frac{3}{8}&\frac{1}{8}\\\frac{1}{2}&- \frac{1}{4}&- \frac{1}{4}\end{bmatrix}
+$$
+Multiply both sides of $AX=B$ by the inverse:
+$$
+X=A^{-1}B=\begin{bmatrix}\frac{1}{4}&\frac{3}{8}&- \frac{1}{8}\\\frac{3}{4}&- \frac{3}{8}&\frac{1}{8}\\\frac{1}{2}&- \frac{1}{4}&- \frac{1}{4}\end{bmatrix}\begin{bmatrix}2\\1\\-1\end{bmatrix}=\begin{bmatrix}1\\1\\1\end{bmatrix}
+$$
+
+$$
+\boxed{x=1,\quad y=1,\quad z=1}
 $$

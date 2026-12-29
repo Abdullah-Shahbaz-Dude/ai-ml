@@ -3,14 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import logo from "../logo.png";
+import { ROLE_OPTIONS, isDashboardRole, safeDashboardRedirect } from "@/lib/dashboard/roles";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
-
-function getSafeRedirect(value: string | null): string {
-  if (value && value.startsWith("/") && !value.startsWith("//")) return value;
-  return "/ai-ml";
-}
 
 export default function AuthClient() {
   const router = useRouter();
@@ -22,21 +18,12 @@ export default function AuthClient() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [role, setRole] = useState("student");
+  const [role, setRole] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(searchParams.get("error") === "auth_callback" ? "Sign-in could not be completed. Please try again." : null);
   const [success, setSuccess] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (searchParams.get("tab") === "signup") {
-      setMode("signup");
-    }
-    if (searchParams.get("error") === "auth_callback") {
-      setError("Sign-in could not be completed. Please try again.");
-    }
-  }, [searchParams]);
-
-  const redirectUrl = getSafeRedirect(searchParams.get("redirect"));
+  const redirectUrl = safeDashboardRedirect(searchParams.get("redirect"));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,6 +45,10 @@ export default function AuthClient() {
       return;
     }
 
+    if (mode === "signup" && !isDashboardRole(role)) {
+      setError("Please select your account role.");
+      return;
+    }
     setLoading(true);
 
     try {
@@ -70,7 +61,7 @@ export default function AuthClient() {
           options: {
             data: {
               full_name: fullName.trim(),
-              learning_track: role,
+              signup_dashboard_role: role,
             },
             emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectUrl)}`,
           },
@@ -95,7 +86,10 @@ export default function AuthClient() {
           ? "Account created successfully! Redirecting..."
           : "Signed in successfully! Redirecting..."
       );
-      router.push(redirectUrl);
+      const res = await fetch("/api/auth/session", { cache: "no-store" });
+      const session = await res.json().catch(() => null);
+      window.dispatchEvent(new Event("aiml_auth_changed"));
+      router.push(session?.user?.role ? redirectUrl : "/dashboard");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed.");
@@ -315,18 +309,17 @@ export default function AuthClient() {
             {mode === "signup" && (
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                  Primary Learning Track
+                  Account role (chosen once)
                 </label>
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-[#0F172A] focus:bg-white focus:border-[#00D2B4] focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20 transition-all"
                 >
-                  <option value="student">Pakistani STEM Student (9th–12th FBISE / Punjab)</option>
-                  <option value="ai-engineer">AI &amp; Machine Learning Engineer</option>
-                  <option value="researcher">Foundational Math &amp; Physics Researcher</option>
-                  <option value="hobbyist">Self-Taught Programmer</option>
+                  <option value="" disabled>Select your role</option>
+                  {ROLE_OPTIONS.map((option) => <option key={option.id} value={option.id}>{option.label} — {option.hint}</option>)}
                 </select>
+                <p className="mt-1.5 text-xs text-slate-500">Your role is permanent. Google and GitHub users choose after signing in.</p>
               </div>
             )}
 

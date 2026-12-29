@@ -1,0 +1,17 @@
+---
+title: "Exercise 11.2 - Question 2 (ii)"
+---
+
+## Solution
+
+Plot on common axes over $[0,2\pi]$. Both amplitudes equal $1$; the periods are $2\pi$ and $\pi$.
+
+| $x$ | $0$ | $\pi/4$ | $\pi/2$ | $3\pi/4$ | $\pi$ | $5\pi/4$ | $3\pi/2$ | $7\pi/4$ | $2\pi$ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $\cos x$ | $1$ | $\frac{\sqrt2}{2}$ | $0$ | $-\frac{\sqrt2}{2}$ | $-1$ | $-\frac{\sqrt2}{2}$ | $0$ | $\frac{\sqrt2}{2}$ | $1$ |
+| $\cos2x$ | $1$ | $0$ | $-1$ | $0$ | $1$ | $0$ | $-1$ | $0$ | $1$ |
+
+Both start at $1$. The faster cosine returns to its maximum at $x=\pi$, whereas the slower one reaches its minimum there.
+
+:::sim{type="interactive-graph" expr="cos(x);cos(2*x)" labels="cos x;cos 2x" xmin="0" xmax="6.28318530718" ymin="-1.4" ymax="1.4" title="Cosine waves compared"}
+:::

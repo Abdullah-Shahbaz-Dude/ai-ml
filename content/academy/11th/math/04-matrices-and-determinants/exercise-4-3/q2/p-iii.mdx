@@ -1,10 +1,87 @@
 ---
 title: "Exercise 4.3 — Question 2 (iii)"
-description: "Final answer."
+description: "Step-by-step solution."
 ---
 
 ## (iii)
 
+Row reduction preserves rank. Begin with
 $$
-\boxed{\operatorname{rank}=4}
+A=\begin{bmatrix}3&-1&3&0&1\\1&2&-1&-3&-2\\2&3&4&2&1\\2&5&-2&-3&3\end{bmatrix}
+$$
+Apply $R_{2}\leftrightarrow R_{1}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\3&-1&3&0&1\\2&3&4&2&1\\2&5&-2&-3&3\end{bmatrix}
+$$
+
+Apply $R_{2}\to R_{2}-3R_{1}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&-7&6&9&7\\2&3&4&2&1\\2&5&-2&-3&3\end{bmatrix}
+$$
+
+Apply $R_{3}\to R_{3}-2R_{1}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&-7&6&9&7\\0&-1&6&8&5\\2&5&-2&-3&3\end{bmatrix}
+$$
+
+Apply $R_{4}\to R_{4}-2R_{1}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&-7&6&9&7\\0&-1&6&8&5\\0&1&0&3&7\end{bmatrix}
+$$
+
+Apply $R_{3}\leftrightarrow R_{2}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&-1&6&8&5\\0&-7&6&9&7\\0&1&0&3&7\end{bmatrix}
+$$
+
+Apply $R_{2}\to -1R_{2}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&1&-6&-8&-5\\0&-7&6&9&7\\0&1&0&3&7\end{bmatrix}
+$$
+
+Apply $R_{3}\to R_{3}+7R_{2}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&1&-6&-8&-5\\0&0&-36&-47&-28\\0&1&0&3&7\end{bmatrix}
+$$
+
+Apply $R_{4}\to R_{4}-R_{2}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&1&-6&-8&-5\\0&0&-36&-47&-28\\0&0&6&11&12\end{bmatrix}
+$$
+
+Apply $R_{4}\leftrightarrow R_{3}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&1&-6&-8&-5\\0&0&6&11&12\\0&0&-36&-47&-28\end{bmatrix}
+$$
+
+Apply $R_{3}\to \frac{1}{6}R_{3}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&1&-6&-8&-5\\0&0&1&\frac{11}{6}&2\\0&0&-36&-47&-28\end{bmatrix}
+$$
+
+Apply $R_{4}\to R_{4}+36R_{3}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&1&-6&-8&-5\\0&0&1&\frac{11}{6}&2\\0&0&0&19&44\end{bmatrix}
+$$
+
+Apply $R_{4}\to \frac{1}{19}R_{4}$:
+
+$$
+\begin{bmatrix}1&2&-1&-3&-2\\0&1&-6&-8&-5\\0&0&1&\frac{11}{6}&2\\0&0&0&1&\frac{44}{19}\end{bmatrix}
+$$
+
+The final echelon matrix has 4 pivot rows, so
+$$
+\boxed{\operatorname{rank}(A)=4}
 $$

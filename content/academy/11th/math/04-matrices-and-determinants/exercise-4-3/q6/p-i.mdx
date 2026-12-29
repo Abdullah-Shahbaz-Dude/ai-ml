@@ -1,10 +1,52 @@
 ---
 title: "Exercise 4.3 — Question 6 (i)"
-description: "Final answer."
+description: "Step-by-step solution."
 ---
 
 ## (i)
 
+The matrix form is $AX=B$, where
 $$
-\boxed{x=0,\; y=0,\; z=0}
+A=\begin{bmatrix}1&4&-2\\2&1&5\\5&2&8\end{bmatrix},\quad X=\begin{bmatrix}x\\y\\z\end{bmatrix},\quad B=\begin{bmatrix}0\\0\\0\end{bmatrix}
+$$
+Begin with the augmented matrix:
+$$
+\left[\begin{array}{ccc|c}1&4&-2&0\\2&1&5&0\\5&2&8&0\end{array}\right]
+$$
+Apply $R_{2}\to R_{2}-2R_{1}$:
+
+$$
+\left[\begin{array}{ccc|c}1&4&-2&0\\0&-7&9&0\\5&2&8&0\end{array}\right]
+$$
+
+Apply $R_{3}\to R_{3}-5R_{1}$:
+
+$$
+\left[\begin{array}{ccc|c}1&4&-2&0\\0&-7&9&0\\0&-18&18&0\end{array}\right]
+$$
+
+Apply $R_{2}\to - \frac{1}{7}R_{2}$:
+
+$$
+\left[\begin{array}{ccc|c}1&4&-2&0\\0&1&- \frac{9}{7}&0\\0&-18&18&0\end{array}\right]
+$$
+
+Apply $R_{3}\to R_{3}+18R_{2}$:
+
+$$
+\left[\begin{array}{ccc|c}1&4&-2&0\\0&1&- \frac{9}{7}&0\\0&0&- \frac{36}{7}&0\end{array}\right]
+$$
+
+Apply $R_{3}\to - \frac{7}{36}R_{3}$:
+
+$$
+\left[\begin{array}{ccc|c}1&4&-2&0\\0&1&- \frac{9}{7}&0\\0&0&1&0\end{array}\right]
+$$
+The nonzero rows yield
+$$
+\begin{aligned}x + 4 y - 2 z&=0\\y - \frac{9 z}{7}&=0\\z&=0\end{aligned}
+$$
+Back-substitution leaves only the trivial solution:
+$$
+\boxed{x=0,y=0,z=0}
 $$

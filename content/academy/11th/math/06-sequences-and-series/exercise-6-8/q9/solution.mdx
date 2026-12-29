@@ -2,14 +2,27 @@
 title: Solution
 ---
 
-Let \( r=\dfrac{2n+1}{2n-1} \). Series: \(r+3r^2+5r^3+\cdots\)
+## Solution
 
-This is an infinite-looking form in the problem statement as sum to \(n\) terms of an AG series in powers of \(r\).
-
-\[
-S=\sum_{k=1}^{n}(2k-1)r^k
-\]
-
-Using formula for \(\sum(2k-1)x^k\).
-
-**Answer:** Closed form via AG sum with this \(r\).
+Set $r=\frac{2n+1}{2n-1}$, with $n$ a positive integer. Then
+$$
+S=\sum_{k=1}^n (2k-1)r^k.
+$$
+Multiply by $r$ and subtract:
+$$
+(1-r)S=r+2(r^2+\cdots+r^n)-(2n-1)r^{n+1}.
+$$
+Use the geometric sum $(r^2-r^{n+1})/(1-r)$:
+$$
+\begin{aligned}
+(1-r)^2S&=r+r^2+r^{n+1}[(2n-1)r-(2n+1)].
+\end{aligned}
+$$
+The bracket vanishes by the definition of $r$. Hence
+$$
+\begin{aligned}
+S&=\frac{r(1+r)}{(1-r)^2}\\
+&=\frac{\frac{2n+1}{2n-1}\cdot\frac{4n}{2n-1}}{\left(-\frac{2}{2n-1}\right)^2}\\
+&=\boxed{n(2n+1)}.
+\end{aligned}
+$$

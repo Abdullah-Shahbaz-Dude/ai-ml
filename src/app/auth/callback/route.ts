@@ -1,18 +1,21 @@
 import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { safeDashboardRedirect } from "@/lib/dashboard/roles";
+import { getAccountDashboardRole } from "@/lib/auth/dashboardRole";
 import { getSiteUrl } from "@/lib/siteUrl";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  const next = url.searchParams.get("next") || "/ai-ml";
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/ai-ml";
+  const safeNext = safeDashboardRedirect(url.searchParams.get("next"));
 
   if (code) {
     const supabase = await createServerSupabaseClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) {
-      return NextResponse.redirect(`${getSiteUrl()}${safeNext}`);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error && data.user) {
+      const { role } = await getAccountDashboardRole(data.user.id);
+      const destination = role ? safeNext : "/dashboard";
+      return NextResponse.redirect(`${getSiteUrl()}${destination}`);
     }
   }
 
