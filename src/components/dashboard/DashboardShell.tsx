@@ -43,7 +43,7 @@ export default function DashboardShell({ role, guest, name, children }: { role: 
             <nav aria-label="Dashboard tools" className="space-y-5">
               {groups.map(group => <div key={group.title}>
                 <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">{group.title}</p>
-                {group.items.map(([label, href, icon]) => { const Icon = icons[icon]; return <Link key={href} href={href} onClick={() => setMobileOpen(false)} aria-current={href === "/dashboard" ? "page" : undefined} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition ${href === "/dashboard" ? "bg-[#00D2B4]/12 text-[#00D2B4]" : "text-slate-300 hover:bg-slate-800 hover:text-white"}`}><Icon size={17} strokeWidth={1.8} className="shrink-0" aria-hidden />{label}{href === "/flashcards" && <span className="ml-auto text-[10px] text-slate-500">Preview</span>}</Link> })}
+                {group.items.map(([label, href, icon]) => { const Icon = icons[icon]; return <Link key={href} href={href} onClick={() => setMobileOpen(false)} aria-current={href === "/dashboard" ? "page" : undefined} className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition ${href === "/dashboard" ? "bg-[#00D2B4]/12 text-[#00D2B4]" : "text-slate-300 hover:bg-slate-800 hover:text-white"}`}><Icon size={17} strokeWidth={1.8} className="shrink-0" aria-hidden />{label}</Link> })}
               </div>)}
             </nav>
             <div className="mt-6 border-t border-slate-700 pt-4">

@@ -269,6 +269,12 @@ export default function Footer() {
               ACADEMY
             </Link>
             <Link
+              href="/revision"
+              className="hover:text-[#00D2B4] transition-colors"
+            >
+              REVISION
+            </Link>
+            <Link
               href="/focus-rooms"
               className="hover:text-[#00D2B4] transition-colors"
             >

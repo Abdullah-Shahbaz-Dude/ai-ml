@@ -17,6 +17,7 @@ const FREE_FEATURES = [
   "3 free AI Tutor questions",
   "Past-paper frequency badges and preview questions for Chapters 1–2",
   "4 daily Focus Room sessions",
+  "Preview revision deck: Class 11 Physics Measurements",
   "Weekly parent progress card preview",
   "Student Dashboard preview: streak, weak topics, and one next action",
 ];

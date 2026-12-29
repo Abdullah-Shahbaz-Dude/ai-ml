@@ -1,6 +1,24 @@
 // Comprehensive search data - all content across the website
 export const SEARCH_DATA = [
   {
+    title: "Smart Revision Flashcards & Audio Recaps",
+    description:
+      "Board-exam flashcards, SM-2 spaced repetition, and 3-minute English + Urdu chapter recaps",
+    category: "Revision",
+    url: "/revision",
+    keywords: [
+      "revision",
+      "flashcards",
+      "audio",
+      "recap",
+      "urdu",
+      "spaced",
+      "repetition",
+      "notes",
+      "photo",
+    ],
+  },
+  {
     title: "Unified Student Dashboard",
     description:
       "Student, Parent, and Teacher hub for Matric and FSc board prep: streak, weak topics, next best action, and class assignments",

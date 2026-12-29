@@ -1,11 +1,13 @@
 export const FEATURE_AI_TUTOR_PRO = "ai_tutor_pro";
 export const FEATURE_STUDY_PACKS = "study_packs";
 export const FEATURE_PARENT_REPORT = "parent_report";
+export const FEATURE_REVISION_PRO = "revision_pro";
 
 export const PRO_FEATURES = [
   FEATURE_AI_TUTOR_PRO,
   FEATURE_STUDY_PACKS,
   FEATURE_PARENT_REPORT,
+  FEATURE_REVISION_PRO,
 ] as const;
 
 export type PlanId = "pro_monthly" | "pro_exam_pass" | "pro_annual";

@@ -15,6 +15,7 @@ const PUBLIC_LINKS = [
   { label: "Pricing", href: "/pricing" },
 ];
 const MORE_LINKS = [
+  { label: "Revision", href: "/revision" },
   { label: "Research blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Online classes", href: "/live-classes" },

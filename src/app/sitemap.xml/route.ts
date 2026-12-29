@@ -147,6 +147,7 @@ export async function GET() {
   add("/privacy", 0.5, "monthly");
   add("/terms", 0.5, "monthly");
 
+  add("/revision", 0.9, "weekly");
   add("/derivations", 0.85, "weekly");
 
   // 2. Board Practicals & Viva Pages
