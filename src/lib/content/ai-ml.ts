@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/seo";
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
@@ -137,7 +138,7 @@ export function createAiMlTopicMetadata(
   const description =
     meta?.frontmatter.description ||
     `Master ${title} in the ${sectionTitle} curriculum on Theory of Intelligence (TOI). First-principles tutorials, math derivations, and hands-on code.`;
-  const url = `https://www.theoryofintelligence.com/ai-ml/${section}/${slug}/${topic}`;
+  const url = `${SITE_URL}/ai-ml/${section}/${slug}/${topic}`;
 
   return {
     title: `${title} – ${sectionTitle}`,
@@ -162,7 +163,7 @@ export function createAiMlTopicMetadata(
       type: "article",
       images: [
         {
-          url: "https://www.theoryofintelligence.com/opengraph-image",
+          url: `${SITE_URL}/opengraph-image`,
           width: 1200,
           height: 630,
           alt: `${title} - Theory of Intelligence`,
@@ -173,7 +174,7 @@ export function createAiMlTopicMetadata(
       card: "summary_large_image",
       title: `${title} – ${sectionTitle}`,
       description: description.slice(0, 160),
-      images: ["https://www.theoryofintelligence.com/opengraph-image"],
+      images: [`${SITE_URL}/opengraph-image`],
     },
   };
 }
@@ -193,25 +194,25 @@ export function createAiMlBreadcrumbSchema(
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://www.theoryofintelligence.com",
+        "item": SITE_URL,
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "AI & ML Curriculum",
-        "item": "https://www.theoryofintelligence.com/ai-ml",
+        "item": `${SITE_URL}/ai-ml`,
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": sectionTitle,
-        "item": `https://www.theoryofintelligence.com/ai-ml/${section}`,
+        "item": `${SITE_URL}/ai-ml/${section}`,
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": topicTitle,
-        "item": `https://www.theoryofintelligence.com/ai-ml/${section}/${slug}/${topic}`,
+        "item": `${SITE_URL}/ai-ml/${section}/${slug}/${topic}`,
       },
     ],
   };

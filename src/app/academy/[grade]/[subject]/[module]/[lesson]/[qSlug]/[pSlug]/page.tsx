@@ -312,7 +312,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       `${safePart}.mdx`,
     ));
   if (raw === null) {
-    const missingMarkdown = `## Part solution coming soon\n\nCreate this file:\n\n\`\`\`\n${mdxPathPrimary}\n\`\`\``;
+    const missingMarkdown = `## Part solution coming soon\n\nThis material has not been published yet. You can return to the exercise to continue practising.`;
     return (
       <AcademyLessonPageLayout
         grade={grade}

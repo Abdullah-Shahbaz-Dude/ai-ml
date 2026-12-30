@@ -7,6 +7,7 @@ import {
   getTrackSubject,
   trackSubjectHref,
 } from "@/lib/content/academyTracks";
+import { isPublishedAcademyLesson, lessonFrontmatterText, resolveAcademySeoSource } from "@/lib/content/academyIndexability";
 import { buildPageMetadata } from "@/lib/seo";
 
 export type TrackLessonParams = {
@@ -19,16 +20,19 @@ function titleCase(slug: string) {
   return slug.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-export function trackLessonMetadata(
+export async function trackLessonMetadata(
   trackId: AcademyTrackId,
   { subject, module, lesson }: TrackLessonParams,
-): Metadata {
+): Promise<Metadata> {
   const track = getTrack(trackId);
   const subjectLabel = getTrackSubject(trackId, subject)?.label ?? titleCase(subject);
-  const lessonClean = titleCase(lesson);
+  const source = await resolveAcademySeoSource(track.grade,subject,module,lesson);
+  const published = await isPublishedAcademyLesson(track.grade,subject,source.moduleDir,source.lessonSlug,source.raw);
+  const lessonClean = lessonFrontmatterText(source.raw,"title") || titleCase(lesson);
   return buildPageMetadata({
     title: `${lessonClean} – ${subjectLabel} | ${track.label}`,
-    description: `${track.lessonBlurb} for ${lessonClean} (${titleCase(module)}) in ${subjectLabel}.`,
+    description: published ? lessonFrontmatterText(source.raw,"description") || `${lessonClean} in the ${subjectLabel} curriculum.` : `${lessonClean} in the ${subjectLabel} curriculum. This lesson is not yet published.`,
+    noIndex: !published,
     path: `${trackSubjectHref(track, subject)}/${module}/${lesson}`,
     type: "article",
     keywords: [lessonClean, subjectLabel, ...track.keywords],

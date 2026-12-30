@@ -7,9 +7,11 @@ const DISALLOW_PATHS = [
   "/api/",
   "/auth/",
   "/account",
+  "/dashboard",
+  "/mistakes",
   "/login",
   "/signup",
-  "/parent-report/",
+  "/parent-report",
   "/board-test-session",
 ];
 
@@ -34,10 +36,13 @@ export async function GET() {
     ...crawlerRuleBlock("Applebot"),
     ...crawlerRuleBlock("DuckDuckBot"),
     ...crawlerRuleBlock("YandexBot"),
-    "# AI Research & Discovery Crawlers",
+    "# AI Search & Discovery Crawlers",
+    ...crawlerRuleBlock("OAI-SearchBot"),
+    ...crawlerRuleBlock("Claude-SearchBot"),
+    ...crawlerRuleBlock("PerplexityBot"),
+    "# Existing model-training crawler permissions (unchanged)",
     ...crawlerRuleBlock("GPTBot"),
     ...crawlerRuleBlock("ClaudeBot"),
-    ...crawlerRuleBlock("PerplexityBot"),
     `Sitemap: ${siteUrl}/sitemap.xml`,
     "",
   ].join("\n");

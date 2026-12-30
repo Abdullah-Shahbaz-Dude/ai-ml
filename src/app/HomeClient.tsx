@@ -1047,8 +1047,8 @@ export default function HomeClient() {
             <div className="rounded-3xl bg-white dark:bg-[#0D0D0D] p-6 sm:p-10 shadow-[0_12px_45px_-10px_rgba(15,23,42,0.06)] border-0 dark:border dark:border-[#1F1F1F] divide-y divide-slate-100 dark:divide-[#1F1F1F]">
               {[
                 {
-                  q: "Is this platform really 100% free forever?",
-                  a: "Yes. All 350+ interactive lessons, 33+ visual lab workstations, and 550+ Pakistani board MCQs are free and open-access. There are no paywalls, subscriptions, or credit card requirements.",
+                  q: "What can I use for free?",
+                  a: "Explore the open-access lessons, interactive labs and board practice without a subscription. Optional advanced tools, including AI Tutor Pro, have paid plans.",
                 },
                 {
                   q: "How does the code execute without any servers?",
@@ -1056,7 +1056,7 @@ export default function HomeClient() {
                 },
                 {
                   q: "How are Pakistani board pairing schemes and MCQs aligned?",
-                  a: "Our exam prep content is strictly updated for 2026 SLO examinations across the Federal Board (FBISE Islamabad) and Punjab Boards (BISE Lahore, Rawalpindi, Faisalabad, etc.). Every question includes step-by-step conceptual derivations.",
+                  a: "Our exam prep is organized around Federal Board (FBISE) and Punjab Board subjects and topics. Worked explanations are provided where available and expanded as the curriculum grows.",
                 },
                 {
                   q: "What makes this different from generic AI courses?",
@@ -1097,7 +1097,7 @@ export default function HomeClient() {
                 <span className="text-[#00D2B4]">From First Principles.</span>
               </h2>
               <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto font-sans leading-relaxed">
-                Join thousands of students, engineers, and researchers exploring
+                Join students, engineers, and researchers exploring
                 the mathematics, systems, and algorithms shaping modern
                 artificial intelligence.
               </p>

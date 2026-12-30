@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Theory of Intelligence",
   },
   description:
-    "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
+    "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
   keywords: [
     "Artificial Intelligence",
     "Machine Learning from First Principles",
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     siteName: "Theory of Intelligence",
     title: "Theory of Intelligence • First-Principles AI & STEM Education",
     description:
-      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
+      "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
     images: [
       {
         url: `${siteUrl}/opengraph-image`,
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Theory of Intelligence • First-Principles AI & STEM Education",
     description:
-      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
+      "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
     creator: "@TheoryOfIntel",
     images: [`${siteUrl}/opengraph-image`],
   },
@@ -126,7 +126,7 @@ export default function RootLayout({
         founder: {
           "@type": "Person",
           name: "Abdullah Shahbaz",
-          jobTitle: "Founder & AI Systems Researcher",
+          jobTitle: "Founder",
           description:
             "Physics and applied mathematics background, bridging continuous geometry, GPU systems architecture, and first-principles AI education.",
           sameAs: ["https://github.com/abdullah-shahbaz"],

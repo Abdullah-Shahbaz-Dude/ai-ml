@@ -476,10 +476,10 @@ export default function AcademyHubClient() {
             </div>
             <div className="border-l-[3px] border-[#3B82F6] pl-4">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white font-sans">
-                100% Solved
+                Worked Examples
               </div>
               <div className="text-xs uppercase text-slate-500 dark:text-slate-400 mt-1">
-                Book Questions & Derivations
+                Available Solutions & Derivations
               </div>
             </div>
           </div>

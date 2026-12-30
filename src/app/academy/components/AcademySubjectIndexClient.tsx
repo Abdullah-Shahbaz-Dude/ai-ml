@@ -518,10 +518,10 @@ export default function AcademySubjectIndexClient({
             </div>
             <div className="border-l-[3px] border-[#FBB05B] pl-4">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
-                100%
+                Step-by-step
               </div>
               <div className="text-xs uppercase text-slate-500 mt-1">
-                Solved Derivations
+                Available worked solutions
               </div>
             </div>
             <div className="border-l-[3px] border-[#52C69D] pl-4">

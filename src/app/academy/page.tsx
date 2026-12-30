@@ -7,7 +7,7 @@ import AcademyHubClient from "./components/AcademyHubClient";
 export const metadata: Metadata = buildPageMetadata({
   title: "STEM Academy & Board Exam Prep (Class 9th–12th)",
   description:
-    "Master secondary and intermediate sciences from first principles. Complete curriculum across Class 9th, 10th, 11th, 12th, FBISE, and Punjab Boards with solved textbook exercises and past-paper MCQs.",
+    "Explore Class 9–12 STEM notes, textbook practice, available worked solutions, and board exam preparation for Punjab Boards and FBISE.",
   path: "/academy",
   keywords: [
     "STEM Academy",

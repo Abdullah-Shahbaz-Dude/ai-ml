@@ -7,6 +7,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Save board-exam mistakes, tag why marks were lost, and run a 10-minute spaced-repetition drill for FBISE and Punjab BISE Matric and FSc students.",
   path: "/mistakes",
+  noIndex: true,
+  follow: false,
   keywords: [
     "Mistake Bank",
     "weak topics",

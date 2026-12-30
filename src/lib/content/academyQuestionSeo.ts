@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isPublishedAcademySource, readAcademyQuestionSource, readAcademyQuestionManifest, resolveAcademySeoSource, canonicalAcademyPartSlug } from "./academyIndexability";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   getAcademyGradeMeta,
@@ -11,31 +12,7 @@ function titleCaseSlug(input: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-function romanToNumberString(raw: string): string {
-  const cleaned = raw.trim().toLowerCase().replace(/^p/i, "");
-  const numeric = Number(cleaned);
-  if (Number.isFinite(numeric) && numeric > 0) return `p${numeric}`;
-
-  const romanMap: Record<string, number> = {
-    i: 1,
-    ii: 2,
-    iii: 3,
-    iv: 4,
-    v: 5,
-    vi: 6,
-    vii: 7,
-    viii: 8,
-    ix: 9,
-    x: 10,
-    xi: 11,
-    xii: 12,
-  };
-  const romanNum = romanMap[cleaned];
-  if (romanNum) return `p${romanNum}`;
-  return `p${cleaned}`;
-}
-
-export function buildAcademyQuestionMetadata({
+export async function buildAcademyQuestionMetadata({
   grade,
   subject,
   module,
@@ -53,7 +30,7 @@ export function buildAcademyQuestionMetadata({
   kind: "solution" | "theory" | "part";
   partLabel?: string;
   legacyRoute?: boolean;
-}): Metadata {
+}): Promise<Metadata> {
   if (!qNum || qNum <= 0) {
     return {
       title: "Question Not Found",
@@ -62,36 +39,47 @@ export function buildAcademyQuestionMetadata({
   }
 
   const gradeMeta = getAcademyGradeMeta(grade);
-  const { title: subjectTitle } = getAcademySubjectMeta(grade, subject);
+  const subjectTitle = getAcademySubjectMeta(grade, subject).title.replace(/\s*\([^)]*\)$/, "");
   const gradeLabel = gradeMeta ? gradeMeta.shortName : grade.toUpperCase();
   const lessonClean = titleCaseSlug(lesson);
   const moduleClean = titleCaseSlug(module);
   const qSlug = `q${qNum}`;
   const canonicalBase = `/academy/${grade}/${subject}/${module}/${lesson}/${qSlug}`;
 
-  let title = `Question ${qNum} Solution – ${lessonClean} | ${subjectTitle}`;
+  const sourceLocation = await resolveAcademySeoSource(grade, subject, module, lesson);
+  const pSlug = partLabel ? canonicalAcademyPartSlug(partLabel.replace(/^p/i,"")) : undefined;
+  const raw = await readAcademyQuestionSource(grade, subject, sourceLocation.moduleDir, sourceLocation.lessonSlug, qNum, kind, pSlug);
+  const published = isPublishedAcademySource(raw, kind);
+  const manifest = await readAcademyQuestionManifest(grade, subject, sourceLocation.moduleDir, sourceLocation.lessonSlug);
+  const question = manifest?.questions?.find(item=>item.number===qNum);
+  let title = `Question ${qNum} Solution – ${lessonClean} | ${gradeLabel} ${subjectTitle}`;
   let description = `Step-by-step worked solution for Question ${qNum} of ${lessonClean} (${moduleClean}) in ${gradeLabel} ${subjectTitle}.`;
   let canonicalPath = canonicalBase;
 
   if (kind === "theory") {
-    title = `Question ${qNum} Theory & Concept – ${lessonClean} | ${subjectTitle}`;
+    title = `Question ${qNum} Theory & Concept – ${lessonClean} | ${gradeLabel} ${subjectTitle}`;
     description = `First-principles theory and formula derivations for Question ${qNum} of ${lessonClean} (${moduleClean}) in ${gradeLabel} ${subjectTitle}.`;
     canonicalPath = `${canonicalBase}/theory`;
   } else if (kind === "part" && partLabel) {
-    const pSlug = romanToNumberString(partLabel);
     const displayPart = partLabel.replace(/^p/i, "");
-    title = `Question ${qNum} Part (${displayPart}) Solution – ${lessonClean} | ${subjectTitle}`;
+    title = `Question ${qNum} Part (${displayPart}) Solution – ${lessonClean} | ${gradeLabel} ${subjectTitle}`;
     description = `Step-by-step solution for Question ${qNum} Part (${displayPart}) of ${lessonClean} (${moduleClean}) in ${gradeLabel} ${subjectTitle}.`;
     canonicalPath = `${canonicalBase}/${pSlug}`;
   }
 
+  if (!published) { title = `Question ${qNum} – ${lessonClean} | ${gradeLabel} ${subjectTitle}`; description = `Practice question ${qNum} in ${gradeLabel} ${subjectTitle}. Detailed ${kind === "theory" ? "theory" : "solution"} is not yet published.`; }
+  else if (question?.statement?.trim()) {
+    const part = kind === "part" ? question.parts?.find(p=>p.label && canonicalAcademyPartSlug(p.label)===pSlug) : undefined;
+    const text = (part?.text || question.statement).replace(/\s+/g," ").trim();
+    description = `${gradeLabel} ${subjectTitle}, ${lessonClean}, Q${qNum}: ${text}`;
+  }
   return buildPageMetadata({
     title,
     description,
     path: canonicalPath,
     canonicalPath,
     type: "article",
-    noIndex: legacyRoute,
+    noIndex: legacyRoute || !published,
     follow: true,
     keywords: [
       `Question ${qNum}`,
@@ -99,7 +87,7 @@ export function buildAcademyQuestionMetadata({
       moduleClean,
       subjectTitle,
       gradeLabel,
-      "Solved Exercise",
+      published ? "Solved Exercise" : "Practice Question",
     ],
   });
 }

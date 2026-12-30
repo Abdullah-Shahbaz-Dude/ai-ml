@@ -7,6 +7,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Preview a weekly STEM study card and, with AI Tutor Pro, share a private read-only parent accountability link.",
   path: "/parent-report",
+  noIndex: true,
+  follow: false,
 });
 
 export default function ParentReportPage() {

@@ -6,6 +6,7 @@ import {
   academyReadUtf8,
   academyReaddir,
 } from "@/lib/content/academyPaths";
+import { isPublishedAcademyLesson, isPublishedAcademySource, readAcademyQuestionSource, canonicalAcademyPartSlug } from "@/lib/content/academyIndexability";
 import { isAcademyAuxiliaryMdx } from "@/lib/content/academy";
 import { getAcademyGradeMeta } from "@/lib/content/academyMetadata";
 import {
@@ -49,33 +50,6 @@ type QuestionsManifest = {
   }>;
 };
 
-function romanToInt(raw: string): number | null {
-  const s = String(raw ?? "")
-    .trim()
-    .toUpperCase();
-  if (!s || !/^[IVXLCDM]+$/.test(s)) return null;
-
-  const map: Record<string, number> = {
-    I: 1,
-    V: 5,
-    X: 10,
-    L: 50,
-    C: 100,
-    D: 500,
-    M: 1000,
-  };
-
-  let total = 0;
-  for (let i = 0; i < s.length; i += 1) {
-    const cur = map[s[i]];
-    const next = i + 1 < s.length ? map[s[i + 1]] : 0;
-    if (!cur) return null;
-    if (next > cur) total -= cur;
-    else total += cur;
-  }
-  return total > 0 ? total : null;
-}
-
 async function fileExists(absPath: string) {
   try {
     await fs.stat(absPath);
@@ -116,14 +90,12 @@ export async function GET() {
 
   // 1. Core Primary & Product Destinations (only HTTP 200 canonical routes)
   add("/", 1.0, "daily");
-  add("/dashboard", 0.95, "daily");
   add("/academy", 0.95, "daily");
   add("/academy/exam-prep", 0.9, "weekly");
   add("/ai-ml", 0.95, "daily");
   add("/ai-lab", 0.9, "weekly");
   add("/ai-tutor", 0.9, "weekly");
   add("/test-session", 0.9, "weekly");
-  add("/mistakes", 0.8, "weekly");
   add("/paper-grader", 0.85, "weekly");
   add("/practicals", 0.85, "weekly");
   add("/practice", 0.9, "weekly");
@@ -135,7 +107,6 @@ export async function GET() {
   add("/pricing", 0.85, "weekly");
   add("/study-packs", 0.8, "weekly");
   add("/live-classes", 0.8, "weekly");
-  add("/parent-report", 0.75, "monthly");
   add("/papers", 0.85, "monthly");
   add("/videos", 0.7, "monthly");
   add("/projects", 0.7, "monthly");
@@ -257,7 +228,7 @@ export async function GET() {
           for (const lessonFile of lessonFiles) {
             const lessonSlug = lessonFile.replace(/\.mdx?$/, "");
             const lessonPath = `${subjectUrl}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
-            add(lessonPath, 0.75, "monthly");
+            if (await isPublishedAcademyLesson(grade, subject, moduleOnDisk, lessonSlug)) add(lessonPath, 0.75, "monthly");
 
             // Only /academy/[grade]/... routes expose question and part pages.
             if (track) continue;
@@ -291,23 +262,19 @@ export async function GET() {
               if (typeof q?.number !== "number" || q.number <= 0) continue;
 
               const qPath = `${lessonPath}/q${q.number}`;
-              add(qPath, 0.7, "monthly");
-              add(`${qPath}/theory`, 0.7, "monthly");
+              const solution = await readAcademyQuestionSource(grade, subject, moduleOnDisk, lessonSlug, q.number, "solution");
+              if (isPublishedAcademySource(solution, "solution")) add(qPath, 0.7, "monthly");
+              const theory = await readAcademyQuestionSource(grade, subject, moduleOnDisk, lessonSlug, q.number, "theory");
+              if (isPublishedAcademySource(theory, "theory")) add(`${qPath}/theory`, 0.7, "monthly");
 
               const parts = q.parts ?? [];
               for (const p of parts) {
                 const label = String(p?.label ?? "").trim();
                 if (!label) continue;
 
-                const roman = romanToInt(label);
-                const numeric = Number(label);
-                const partSeg = Number.isFinite(numeric) && numeric > 0
-                  ? `p${numeric}`
-                  : typeof roman === "number"
-                    ? `p${roman}`
-                    : `p${encodeURIComponent(label)}`;
-
-                add(`${qPath}/${partSeg}`, 0.65, "monthly");
+                const partSeg = canonicalAcademyPartSlug(label);
+                const source = await readAcademyQuestionSource(grade, subject, moduleOnDisk, lessonSlug, q.number, "part", partSeg);
+                if (isPublishedAcademySource(source, "part")) add(`${qPath}/${partSeg}`, 0.65, "monthly");
               }
             }
           }
@@ -349,8 +316,6 @@ export async function GET() {
     // ignore
   }
 
-  const now = new Date().toISOString().split("T")[0];
-
   const sortedEntries = Array.from(entriesMap.values()).sort((a, b) => {
     if (b.priority !== a.priority) return b.priority - a.priority;
     return a.url.localeCompare(b.url);
@@ -364,7 +329,6 @@ export async function GET() {
         (e) =>
           `  <url>\n` +
           `    <loc>${escapeXml(e.url)}</loc>\n` +
-          `    <lastmod>${now}</lastmod>\n` +
           `    <changefreq>${e.changefreq}</changefreq>\n` +
           `    <priority>${e.priority.toFixed(2)}</priority>\n` +
           `  </url>`,

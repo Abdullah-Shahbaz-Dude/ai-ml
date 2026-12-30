@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { generateAcademyLessonParams } from "@/lib/content/academyRouteIndex";
 import AcademyLessonView from "@/app/academy/components/AcademyLessonView";
+import { isPublishedAcademyLesson, lessonFrontmatterText, resolveAcademySeoSource } from "@/lib/content/academyIndexability";
+import { getAcademyGradeMeta, getAcademySubjectMeta } from "@/lib/content/academyMetadata";
 import { buildPageMetadata } from "@/lib/seo";
 
 // Lesson content is generated at build time and served from the static cache.
@@ -24,9 +26,11 @@ export async function generateMetadata(props: {
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { grade, subject, module, lesson } = await props.params;
-  const gradeFormatted = grade.toUpperCase();
-  const subjectFormatted = subject.charAt(0).toUpperCase() + subject.slice(1);
-  const lessonClean = lesson
+  const gradeLabel = getAcademyGradeMeta(grade)?.shortName ?? grade;
+  const subjectFormatted = getAcademySubjectMeta(grade,subject).title.replace(/\s*\([^)]*\)$/, "");
+  const source = await resolveAcademySeoSource(grade,subject,module,lesson);
+  const published = await isPublishedAcademyLesson(grade,subject,source.moduleDir,source.lessonSlug,source.raw);
+  const lessonClean = lessonFrontmatterText(source.raw,"title") || lesson
     .replaceAll("-", " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
   const moduleClean = module
@@ -36,14 +40,15 @@ export async function generateMetadata(props: {
   const path = `/academy/${grade}/${subject}/${module}/${lesson}`;
 
   return buildPageMetadata({
-    title: `${lessonClean} – Class ${gradeFormatted} ${subjectFormatted}`,
-    description: `Complete textbook theory, derived formulas, solved examples, and numerical exercises for ${lessonClean} (${moduleClean}) in Class ${gradeFormatted} ${subjectFormatted}. FBISE & Punjab Board curriculum.`,
+    title: `${lessonClean} – ${gradeLabel} ${subjectFormatted}`,
+    description: published ? lessonFrontmatterText(source.raw,"description") || `${gradeLabel} ${subjectFormatted}: ${lessonClean} in ${moduleClean}. Explore the available theory notes and textbook practice material.` : `${gradeLabel} ${subjectFormatted}: ${lessonClean}. This lesson is not yet published.`,
+    noIndex: !published,
     path,
     type: "article",
     keywords: [
       lessonClean,
       moduleClean,
-      `Class ${gradeFormatted} ${subjectFormatted}`,
+      `${gradeLabel} ${subjectFormatted}`,
       `${subjectFormatted} numericals`,
       "FBISE Federal Board",
       "Punjab Textbook Board",

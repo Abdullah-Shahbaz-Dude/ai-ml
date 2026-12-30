@@ -1,3 +1,4 @@
+import { getCanonicalSiteUrl } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
 import {
@@ -583,6 +584,7 @@ export default async function AcademyLessonView({
     { name: lessonClean, path: lessonPath },
   ];
 
+  const siteUrl = getCanonicalSiteUrl();
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -592,14 +594,14 @@ export default async function AcademyLessonView({
           "@type": "ListItem",
           position: i + 1,
           name: b.name,
-          item: `https://www.theoryofintelligence.com${b.path}`,
+          item: `${siteUrl}${b.path}`,
         })),
       },
       {
         "@type": "LearningResource",
         name: `${lessonClean} • ${educationalLevel} ${subject.charAt(0).toUpperCase() + subject.slice(1)}`,
-        description: `Complete textbook theory, derived formulas, solved examples, and numerical exercises for ${lessonClean}.`,
-        url: `https://www.theoryofintelligence.com${lessonPath}`,
+        description: `Study material for ${lessonClean}, including the available explanations and textbook practice.`,
+        url: `${siteUrl}${lessonPath}`,
         educationalLevel,
         learningResourceType: "Lesson",
         isAccessibleForFree: true,
@@ -607,7 +609,7 @@ export default async function AcademyLessonView({
         publisher: {
           "@type": "Organization",
           name: "Theory of Intelligence",
-          url: "https://www.theoryofintelligence.com",
+          url: siteUrl,
         },
       },
     ],

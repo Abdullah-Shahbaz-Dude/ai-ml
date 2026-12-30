@@ -6,10 +6,10 @@ const siteUrl = getCanonicalSiteUrl();
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Theory of Intelligence • First-Principles AI & STEM Education",
+    absolute: "Theory of Intelligence | Class 9–12 STEM Notes & AI Education",
   },
   description:
-    "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
+    "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
   keywords: [
     "Machine Learning from first principles",
     "Deep Learning derivations",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/`,
   },
   openGraph: {
-    title: "Theory of Intelligence • First-Principles AI & STEM Education",
+    title: "Theory of Intelligence | Class 9–12 STEM Notes & AI Education",
     description:
-      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
+      "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
     type: "website",
     url: `${siteUrl}/`,
     images: [
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Theory of Intelligence • First-Principles AI & STEM Education",
+    title: "Theory of Intelligence | Class 9–12 STEM Notes & AI Education",
     description:
-      "First-principles AI and STEM education: decode machine learning, deep learning, PyTorch autograd, 33+ WebGL labs, and board science foundations.",
+      "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
     images: [`${siteUrl}/opengraph-image`],
   },
 };

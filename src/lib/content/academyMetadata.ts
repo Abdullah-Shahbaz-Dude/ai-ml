@@ -348,7 +348,7 @@ export function buildAcademySubjectMetadata(
 
   return buildPageMetadata({
     title: `${title} – Syllabus, Notes & Solved Exercises`,
-    description: `Complete ${title} curriculum for ${gradeLabel}. Read chapter notes, derivations, worked examples, solved exercises, and video walkthroughs.`,
+    description: `Explore ${title} for ${gradeLabel}. Browse available chapter notes, worked examples, practice questions, solutions and video lessons.`,
     path: `/academy/${grade}/${normalizedSubject}`,
     keywords: [
       title,

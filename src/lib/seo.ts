@@ -5,6 +5,11 @@ export const DEFAULT_SITE_URL = "https://www.theoryofintelligence.com";
 function normalizeCanonicalUrl(input: string): string {
   const trimmed = input.trim().replace(/\/+$/, "");
   if (!trimmed) return DEFAULT_SITE_URL;
+  // The production apex permanently redirects to www. Keep all SEO consumers
+  // on the actual serving origin even if the environment still names the apex.
+  if (/^(?:https?:\/\/)?(?:www\.)?theoryofintelligence\.com$/i.test(trimmed)) {
+    return DEFAULT_SITE_URL;
+  }
   return trimmed.startsWith("http://") || trimmed.startsWith("https://")
     ? trimmed
     : `https://${trimmed}`;

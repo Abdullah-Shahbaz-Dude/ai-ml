@@ -479,7 +479,7 @@ export default function BlogHubClient() {
                 Stay ahead of mathematical AI breakthroughs.
               </h3>
               <p className="max-w-xl text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Curated mathematical derivations, interactive lab releases, and research breakdowns. 100% free, client-side executable, and engineered for thinkers and builders.
+                Curated mathematical derivations, interactive lab releases, and research breakdowns. Open-access articles and browser-based examples for thinkers and builders.
               </p>
             </div>
 

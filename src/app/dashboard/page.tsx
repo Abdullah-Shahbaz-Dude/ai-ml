@@ -11,6 +11,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Three-role board hub for Punjab BISE and FBISE: student launchpad, read-only parent weekly card, and teacher class roster with whole-class assignments.",
   path: "/dashboard",
+  noIndex: true,
+  follow: false,
   keywords: [
     "student dashboard",
     "parent weekly report",

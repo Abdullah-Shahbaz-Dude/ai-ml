@@ -166,8 +166,8 @@ export default function Footer() {
 
             <p className="text-xs sm:text-sm text-slate-600 font-sans leading-relaxed max-w-xl">
               The open, first-principles curriculum in artificial intelligence,
-              mathematics, and core science. 100% free, client-side executable,
-              and engineered for thinkers and builders worldwide.
+              mathematics, and core science. Open-access learning resources and
+              optional advanced study tools for students and builders worldwide.
             </p>
 
             {/* Social Media Links */}
