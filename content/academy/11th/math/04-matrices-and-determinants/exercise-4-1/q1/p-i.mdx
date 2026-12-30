@@ -1,29 +1,16 @@
 ---
 title: "Exercise 4.1 — Question 1 (i)"
-description: "Show that I3 A = A for any 3x3 matrix."
+description: "Show that I3 A = A for a 3 by 4 matrix."
 ---
 
-## Part (i): Proof that $I_3 A = A$
+Let $A=[a_{ij}]_{3\times4}$. The identity on the left must be $3\times3$, and the identity on the right must be $4\times4$, so the inner dimensions agree in each multiplication.
 
-:::sim{type="matrix-multiplication-lab" preset="q1-i"}
-:::
+### Part (i): $I_3A=A$
 
-### Step-by-Step Proof
-
-Let $A = [a_{ij}]_{3 \times 3}$ and $I_3 = [\delta_{ij}]_{3 \times 3}$:
+A row of $I_3$ has a single $1$ and zeros elsewhere. Row $i$ therefore selects the corresponding row of $A$:
 
 $$
-I_3 A = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix}
+(I_3A)_{ij}=\sum_{k=1}^{3}\delta_{ik}a_{kj}=a_{ij}.
 $$
 
-For each element $(i, j)$:
-
-$$
-(I_3 A)_{ij} = \sum_{k=1}^3 \delta_{ik} a_{kj} = \delta_{i1} a_{1j} + \delta_{i2} a_{2j} + \delta_{i3} a_{3j} = a_{ij}
-$$
-
-Since each corresponding entry equals $a_{ij}$:
-
-$$
-\boxed{I_3 A = A}
-$$
+This holds for $1\le i\le3$ and $1\le j\le4$, so $\boxed{I_3A=A}$.

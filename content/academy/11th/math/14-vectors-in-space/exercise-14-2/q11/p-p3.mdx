@@ -1,0 +1,35 @@
+---
+title: "Exercise 14.2 — Question 11 (iii)"
+description: "Prove b^2 = c^2 + a^2 - 2ca cos B."
+---
+
+### (iii) Prove $b^2 = c^2 + a^2 - 2ca\cos B$
+
+## Solution
+
+From $\mathbf{a} + \mathbf{b} + \mathbf{c} = \mathbf{0}$, isolate $\mathbf{b}$:
+
+$$
+\mathbf{b} = -(\mathbf{c} + \mathbf{a})
+$$
+
+Take the dot product of each side with itself:
+
+$$
+\mathbf{b} \cdot \mathbf{b} = [-(\mathbf{c} + \mathbf{a})] \cdot [-(\mathbf{c} + \mathbf{a})] = (\mathbf{c} + \mathbf{a}) \cdot (\mathbf{c} + \mathbf{a})
+$$
+$$
+b^2 = \mathbf{c}\cdot\mathbf{c} + 2(\mathbf{c}\cdot\mathbf{a}) + \mathbf{a}\cdot\mathbf{a}
+$$
+
+Since the angle between $\mathbf{c}$ and $\mathbf{a}$ is $\pi - B$:
+
+$$
+b^2 = c^2 + 2ca\cos(\pi - B) + a^2
+$$
+
+Using $\cos(\pi - B) = -\cos B$:
+
+$$
+\boxed{b^2 = c^2 + a^2 - 2ca\cos B}
+$$

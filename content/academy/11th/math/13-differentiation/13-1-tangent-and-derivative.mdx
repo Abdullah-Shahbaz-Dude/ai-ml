@@ -1,18 +1,20 @@
 ---
-title: "13.1 Tangent and the Derivative"
+title: "13.1–13.2 Tangent and the Derivative"
 description: "Tangent line as limit of secant lines, derivative as limit of difference quotient, average and instantaneous velocity."
 order: 1
 ---
 
-## INTRODUCTION
+## From a change over an interval to a change at a point
 
-The ancient Greeks knew the concepts of area, volume, centroids, etc., which are related to integral calculus. Later on, in the seventeenth century, Sir Isaac Newton, an English mathematician (1642–1727) and Gottfried Wilhelm Leibniz, a German mathematician (1646–1716), independently considered the problem of instantaneous rates of change. They arrived at the invention of differential calculus. After the development of calculus, mathematics became a powerful tool for analyzing rates of change and describing the physical universe.
+Newton and Leibniz independently developed differential calculus in the seventeenth century. Its central idea grows naturally from limits: compare two nearby values, measure the change per unit of input, then let the input separation shrink toward zero.
 
----
-
-## 13.1.1 Tangent to a Curve at a Point
+## 13.1 Tangent to a Curve at a Point
 
 Let $P(x, f(x))$ and $Q(x + \delta x, f(x + \delta x))$ be two distinct points on the arc $AB$ of the graph of $f$ defined by the equation $y = f(x)$, where $\delta x$ represents an increment in the value of $x$.
+
+![Two points P and Q on a curve with horizontal increment h and vertical increment f(x+h)−f(x), slope equals rise over run.](/academy/11th/math/13-differentiation/figures/secant-rise-run.svg)
+
+The horizontal increment is not zero, so the slope of the line joining the two points can be computed using rise divided by run.
 
 The line $PQ$ is the **secant line** of the curve. The slope of the secant line passing through $P(x, f(x))$ and $Q(x + \delta x, f(x + \delta x))$ is given by:
 
@@ -24,7 +26,9 @@ where $m_{\text{sec}}$ is the slope of the secant line.
 
 Revolving the secant line $PQ$ toward $P$, some of its successive positions $PQ_1, PQ_2, PQ_3, \dots$ bring the points $Q_i$ closer and closer to $P$, while the horizontal distance $PR = \delta x$ approaches zero.
 
-In other words, as $\delta x \to 0$, the point $Q$ approaches $P$ along the curve, and the secant line approaches a limiting position: the **tangent line** $PT$ at $P$. The slope of the tangent line $m_{\text{tan}}$ is therefore defined as:
+![Secant slopes approach the tangent slope. Q approaches P. The dashed secants approach the red tangent.](/academy/11th/math/13-differentiation/figures/secant-shrinking.svg)
+
+In other words, provided the difference-quotient limit exists and is finite, as $\delta x \to 0$, the point $Q$ approaches $P$ along the curve, and the secant line approaches a limiting position: the **tangent line** $PT$ at $P$. The slope of the tangent line $m_{\text{tan}}$ is therefore defined as:
 
 $$
 m_{\text{tan}} = \lim_{\delta x \to 0} \frac{f(x + \delta x) - f(x)}{\delta x} \quad \text{--- (2)}
@@ -35,6 +39,8 @@ We see that $m_{\text{tan}}$ is the limit of $m_{\text{sec}}$ as $Q$ approaches 
 #### Example 1
 
 Find the gradient and an equation of the tangent line to the graph of $f(x) = x^2 - 2$ at the point $P(-1, -1)$.
+
+:::question-visual{src="/academy/11th/math/13-differentiation/figures/example-1.svg" alt="f(x)=x²−2. Find gradient and tangent at P(−1,−1)."}
 
 **Solution**
 
@@ -65,9 +71,23 @@ y + 1 = -2x - 2 \implies y = -2x - 3
 $$
 which is the required equation of the tangent line.
 
-## 13.1.2 Derivative as the Limit of a Difference Quotient
+![Curve and its tangent at P(−1,−1). Red tangent: y=−2x−3; green curve: y=x²−2.](/academy/11th/math/13-differentiation/figures/example-1-tangent.svg)
 
-Let $f$ be a real-valued function continuous in the interval $(x, x_1) \subseteq D_f$ (domain of $f$). Then the difference quotient:
+### Try tangent slopes and equations
+
+:::practice-question{group="exercise-13-1" number="5"}
+
+:::practice-question{group="exercise-13-1" number="6"}
+
+:::practice-question{group="exercise-13-1" number="7"}
+
+:::practice-question{group="exercise-13-1" number="8"}
+
+:::practice-question{group="exercise-13-1" number="9"}
+
+## 13.2 Derivative as the Limit of a Difference Quotient
+
+Let $f$ be a real-valued function defined at the two distinct inputs $x$ and $x_1$, with nearby inputs in its domain. Then the difference quotient:
 $$
 \frac{f(x_1) - f(x)}{x_1 - x} \quad \text{--- (i)}
 $$
@@ -91,7 +111,7 @@ provided the limit exists, is defined to be the **derivative of $f$** (or **diff
 
 The domain of $f'$ consists of all $x$ for which the limit exists. If $x \in D_f$ and $f'(x)$ exists, then $f$ is said to be **differentiable at $x$**. The process of finding $f'$ is called **differentiation**.
 
-## 13.1.3 Rate of Change and Instantaneous Velocity
+## 13.2.1 Rate of Change and Instantaneous Velocity
 
 The rate of change is a fundamental concept in describing the motion of an object moving in a straight line. In physics, this is analyzed using position, velocity, and acceleration, which are all related through derivatives.
 
@@ -108,6 +128,8 @@ To illustrate this, consider a particle whose position at time $t$ (in seconds) 
 | $t = 3\text{ s}$ to $t = 5\text{ s}$ | $\frac{s(5) - s(3)}{5 - 3} = \frac{30 - 12}{2}$ | $9\text{ m/s}$ |
 | $t = 3\text{ s}$ to $t = 4\text{ s}$ | $\frac{s(4) - s(3)}{4 - 3} = \frac{20 - 12}{1}$ | $8\text{ m/s}$ |
 | $t = 3\text{ s}$ to $t = 3.5\text{ s}$ | $\frac{s(3.5) - s(3)}{3.5 - 3} = \frac{\frac{63}{4} - 12}{0.5}$ | $7.5\text{ m/s}$ |
+
+![Average velocities 9,8,7.5,7.1,7.01 approach 7 m/s as interval h shrinks, for s(t)=t squared plus t starting at t=3.](/academy/11th/math/13-differentiation/figures/velocity-shrinking-intervals.svg)
 
 To obtain a closer approximation of the velocity at exactly $t = 3$ seconds, we use even smaller intervals:
 
@@ -135,6 +157,8 @@ In other words, the instantaneous velocity is the derivative of the position fun
 A particle moves along a line such that its position after $t$ hours is given by $s(t) = 4t^2 + 2t + 1$ (in miles).
 - (a) Find the average velocity over the interval $[2, 5]$.
 - (b) Find the instantaneous velocity at $t = 3$.
+
+:::question-visual{src="/academy/11th/math/13-differentiation/figures/example-2.svg" alt="Given s(t)=4t²+2t+1; [2,5] and t=3. Find average and instantaneous velocity."}
 
 **Solution**
 
@@ -165,3 +189,12 @@ v_{\text{inst}} &= \lim_{\delta t \to 0} \frac{s(3 + \delta t) - s(3)}{\delta t}
 \end{aligned}
 $$
 Thus, the instantaneous velocity at $t = 3$ is $26\text{ miles/hour}$.
+
+
+### Try average and instantaneous rates
+
+:::practice-question{group="exercise-13-1" number="10"}
+
+:::practice-question{group="exercise-13-1" number="11"}
+
+:::practice-question{group="exercise-13-1" number="12"}

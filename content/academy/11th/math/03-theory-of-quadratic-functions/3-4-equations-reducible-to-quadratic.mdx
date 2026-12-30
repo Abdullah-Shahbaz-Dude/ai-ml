@@ -12,9 +12,15 @@ Some equations do not look quadratic but can be reduced to a quadratic equation.
 
 A rational equation contains one or more rational expressions, typically with a variable in a denominator.
 
+![Two denominators must be nonzero before multiplication, then candidate roots are checked.](/academy/11th/math/03-theory-of-quadratic-functions/figures/rational-domain.svg)
+
+Multiplying by a denominator is reversible only where that denominator is nonzero. Write the restrictions before clearing fractions, and compare all candidates with them afterward.
+
 #### Example 7
 
 Solve $\dfrac{1}{x} + \dfrac{2}{x + 1} = 1$, where $x \neq 0$, $x \neq -1$.
+
+:::question-visual{src="/academy/11th/math/03-theory-of-quadratic-functions/figures/example-7.svg" alt="Original rational equation, with the two denominator restrictions given."}
 
 **Solution**
 
@@ -35,9 +41,15 @@ Solution set $= \{1 \pm \sqrt{2}\}$.
 
 Radical equations involve radical expressions of the variable. Clear radicals by squaring; every solution of the radical equation is a solution of the radical-free equation, but the new equation may introduce **extraneous roots** that must be checked and discarded.
 
+![Squaring x=3 yields x squared=9, but the squared equation also permits minus three.](/academy/11th/math/03-theory-of-quadratic-functions/figures/radical-check.svg)
+
+Squaring both sides removes signs as well as square roots. Keep the radical domains and the sign condition of any isolated radical.
+
 #### Example 8
 
 Solve $\sqrt{x + 8} + \sqrt{x + 3} = \sqrt{12x + 13}$.
+
+:::question-visual{src="/academy/11th/math/03-theory-of-quadratic-functions/figures/example-8.svg" alt="Original radical equation grouped into left and right expressions."}
 
 **Solution**
 
@@ -61,4 +73,7 @@ x &= -\dfrac{23}{24} \quad \text{or} \quad x = 1
 \end{align*}
 $$
 
-Checking shows $-\dfrac{23}{24}$ is extraneous. Solution set $= \{1\}$.
+After isolating the radical we require $5x+1\ge0$. At $x=-\frac{23}{24}$, $5x+1=-\frac{91}{24}<0$, so it cannot equal a nonnegative square root. At $x=1$, the original equation gives $3+2=5$. Solution set $= \{1\}$.
+
+
+:::practice-question{group="exercise-3-2" number="1"}

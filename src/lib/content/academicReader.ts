@@ -9,6 +9,10 @@ const releasePhysicsModules: Record<string, ReadonlySet<string>> = {
 };
 
 // The separately reviewed Class 12 Mathematics book remains enabled.
+const releaseMath11Modules = new Set([
+  "complex-numbers", "functions-and-graphs", "theory-of-quadratic-functions", "matrices-and-determinants", "sequences-and-series", "permutations-and-combinations", "mathematical-inductions-and-binomial-theorem", "division-of-polynomials", "trigonometric-identities", "trigonometric-functions-and-their-graphs", "limit-and-continuity", "differentiation", "vectors-in-space",
+]);
+
 const releaseMath12Modules = new Set([
   "graphical-representation-of-functions", "further-differentiation",
   "integration", "differential-equations", "analytical-geometry", "conic-section",
@@ -25,6 +29,7 @@ const releaseComputerModules: Record<string, ReadonlySet<string>> = {
 
 export function isNationalBoardReader(grade: string, subject: string, module: string) {
   const slug = module.replace(/^\d+-/, "");
+  if (subject === "math" && grade === "11th") return releaseMath11Modules.has(slug);
   if (subject === "math" && grade === "12th") return releaseMath12Modules.has(slug);
   if (subject === "computer") return !!releaseComputerModules[grade]?.has(slug);
   return subject === "physics" && !!releasePhysicsModules[grade]?.has(slug);

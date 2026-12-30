@@ -2,15 +2,27 @@
   "questions": [
     {
       "number": 1,
-      "statement": "A substance decays exponentially following the formula $A(t) = A_0 e^{-0.1 t}$, where $A_0$ is the initial amount. Find the limit of $A(t)$ as $t \\to \\infty$."
+      "statement": "A substance decays exponentially following the formula $A(t) = A_0 e^{-0.1 t}$, where $A_0$ is the initial amount. Find the limit of $A(t)$ as $t \\to \\infty$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-3-q1.svg",
+        "alt": "Mathematical model A(t)=A₀ e^(−0.1t); input t → ∞, output Amount. Find model limit."
+      }
     },
     {
       "number": 2,
-      "statement": "A town’s population is modeled by $P(t) = \\dfrac{100,000}{1 + 9e^{-0.5 t}}$. What is the long-term population as $t \\to \\infty$."
+      "statement": "A town’s population is modeled by $P(t) = \\dfrac{100,000}{1 + 9e^{-0.5 t}}$. What is the long-term population as $t \\to \\infty$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-3-q2.svg",
+        "alt": "Mathematical model P(t)=100000/(1+9e^(−0.5t)); input t → ∞, output Population. Find the long-term population."
+      }
     },
     {
       "number": 3,
-      "statement": "A company’s weekly sales (in thousands) follow the function $S(t) = \\dfrac{500t}{t + 10}$. What is the limit of $S(t)$ as $t \\to \\infty$ and what does it represent?"
+      "statement": "A company’s weekly sales (in thousands) follow the function $S(t) = \\dfrac{500t}{t + 10}$. What is the limit of $S(t)$ as $t \\to \\infty$ and what does it represent?",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-3-q3.svg",
+        "alt": "Mathematical model S(t)=500t/(t+10); input t → ∞, output Sales (thousands). Interpret model limit."
+      }
     },
     {
       "number": 4,
@@ -24,7 +36,11 @@
           "label": "ii",
           "text": "What happens to signal strength as $d \\to \\infty$?"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-3-q4.svg",
+        "alt": "Mathematical model S(d)=1000/d²; input d = 10, d → ∞, output Signal strength. Find value and limiting behavior."
+      }
     },
     {
       "number": 5,
@@ -38,11 +54,19 @@
           "label": "ii",
           "text": "Calculate the price after 10 years."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-3-q5.svg",
+        "alt": "Mathematical model P(t)=50e^(0.05t); input 10 years; t → ∞, output Model price. Calculate finite value and limit."
+      }
     },
     {
       "number": 6,
-      "statement": "The factory’s cost function is given as: $C(x) = \\begin{cases} 10x + 500 & \\text{if } x \\le 100 \\\\ 12x + 300 & \\text{if } x > 100 \\end{cases}$. Is the cost function continuous at $x = 100$?"
+      "statement": "The factory’s cost function is given as: $C(x) = \\begin{cases} 10x + 500 & \\text{if } x \\le 100 \\\\ 12x + 300 & \\text{if } x > 100 \\end{cases}$. Is the cost function continuous at $x = 100$?",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-3-q6.svg",
+        "alt": "Piecewise function: 10x+500 on the left, 12x+300 on the right, cutoff 100, value left rule. Is the cost model continuous?."
+      }
     },
     {
       "number": 7,
@@ -56,11 +80,19 @@
           "label": "ii",
           "text": "What is the expected price index after 10 years?"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-3-q7.svg",
+        "alt": "Mathematical model I(t)=I₀ e^(0.03t); input 5 and 10 years, output Price index. Distinguish rate from index."
+      }
     },
     {
       "number": 8,
-      "statement": "The cost to produce $x$ units is: $C(x) = \\begin{cases} 5x + 20 & \\text{if } x \\le 10 \\\\ 6x + 10 & \\text{if } x > 10 \\end{cases}$. Is the cost function continuous at $x = 10$?"
+      "statement": "The cost to produce $x$ units is: $C(x) = \\begin{cases} 5x + 20 & \\text{if } x \\le 10 \\\\ 6x + 10 & \\text{if } x > 10 \\end{cases}$. Is the cost function continuous at $x = 10$?",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-3-q8.svg",
+        "alt": "Piecewise function: 5x+20 on the left, 6x+10 on the right, cutoff 10, value left rule. Is the cost model continuous?."
+      }
     }
   ]
 }

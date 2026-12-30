@@ -6,7 +6,7 @@ order: 1
 
 ## Introduction
 
-In this unit, we shall first establish the fundamental law of trigonometry before discussing the Trigonometric Identities. For this we should know the formula to find the distance between two points in a plane.
+An angle is a rotation. When we compare two rotations on the unit circle, the distance between their endpoints depends on their angular difference. We will turn that geometric observation into an algebraic identity, then use it to discover the other formulas instead of memorising them independently.
 
 ## 10.1 Distance Formula: (Recall)
 
@@ -14,11 +14,17 @@ Let $P(x_1, y_1)$ and $Q(x_2, y_2)$ be two points. If "$d$" denotes the distance
 then $d = |PQ| = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$
 or $= \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
 
+![Right triangle with horizontal displacement x2 minus x1 and vertical displacement y2 minus y1; diagonal distance.](/academy/11th/math/10-trigonometric-identities/figures/distance-components.svg)
+
+The horizontal and vertical displacements form perpendicular sides. Squaring removes their signs, so the same distance results whichever point is chosen first.
+
 #### Example 1
 
 Find the distance between the following pairs of points:
 - **(i)** $A(3, 8)$ and $B(5, 6)$
 - **(ii)** $P(\cos x, \cos y)$ and $Q(\sin x, \sin y)$
+
+:::question-visual{src="/academy/11th/math/10-trigonometric-identities/figures/example-1.svg" alt="Two points A(3,8) and B(5,6) joined by a segment; distance is unknown."}
 
 **Solution**
 
@@ -50,8 +56,12 @@ $$
 $$
 which is called the **Fundamental Law of Trigonometry**.
 
+![Two unit-circle triangles have equal radii and equal included angle alpha minus beta, so their chords have equal lengths.](/academy/11th/math/10-trigonometric-identities/figures/equal-chords.svg)
+
+Rotating both endpoints through the same angle leaves their distance unchanged. The two unit-radius triangles have the same included angle and therefore equal chords. The following proof computes those chord lengths in coordinates.
+
 #### Proof
-For convenience, let us assume that $\alpha > \beta > 0$.
+For the drawn configuration, take $0<\beta<\alpha<\pi/2$. The identity extends to all real angles: the squared chord length depends only on the rotation difference, irrespective of where the two rays start.
 
 Consider a unit circle (radius $r = 1$) centered at the origin $O$.
 1. Let the terminal sides of angles $\alpha$ and $\beta$ in standard position intersect the unit circle at points $A$ and $B$, respectively.
@@ -117,6 +127,8 @@ Consider a unit circle (radius $r = 1$) centered at the origin $O$.
 
 Find the exact value of $\sin\frac{5\pi}{12}$ without using a calculator.
 
+:::question-visual{src="/academy/11th/math/10-trigonometric-identities/figures/example-2.svg" alt="Angle 5π/12 shown by its terminal ray. Find sin of the angle."}
+
 **Solution**
 
 Notice that:
@@ -136,6 +148,10 @@ $$
 $$
 
 ## 10.1.2 Deductions from Fundamental Law
+
+![Two successive angular rotations alpha and beta combine into one terminal ray at alpha plus beta.](/academy/11th/math/10-trigonometric-identities/figures/angle-sum-rotation.svg)
+
+The difference formula becomes a sum formula if we replace the second rotation by its negative. A quarter-turn changes coordinates and thus links sine and cosine. These two ideas generate the deductions below. For expressions involving tangent, cotangent or reciprocals, the identities apply wherever both sides are defined.
 
 We know that:
 $$

@@ -1,74 +1,20 @@
 ---
 title: "Exercise 2.1 — Question 9 (Solution)"
-description: "Check bijectivity of f(x) = e^x on R+."
 ---
 
-## Solution — Question 9
+## Solution
 
-Consider the function:
-$$
-f : \mathbb{R}^+ \to \mathbb{R}^+, \quad f(x) = e^x
-$$
-where $\mathbb{R}^+ = (0, \infty)$ is the set of strictly positive real numbers.
+The printed question gives $f(x)=e^{-x}$ and $f:\mathbb R^+\to\mathbb R^+$, with $\mathbb R^+=(0,\infty)$. Its requested conclusion is false as stated.
 
-:::sim{type="function-bijectivity" preset="q9"}
-:::
+If $f(x_1)=f(x_2)$, then $e^{-x_1}=e^{-x_2}$. Taking logarithms yields $-x_1=-x_2$, hence $x_1=x_2$. It is one-to-one.
 
----
-
-### 1. One-to-One (Injective) Check
-
-Assume $f(x_1) = f(x_2)$ for $x_1, x_2 \in \mathbb{R}^+$:
-$$
-e^{x_1} = e^{x_2}
-$$
-
-Take the natural logarithm ($\ln$) on both sides:
-$$
-\ln(e^{x_1}) = \ln(e^{x_2}) \implies x_1 = x_2
-$$
-
-- **Sample Input Check:**
-  - $f(1) = e^1 \approx 2.718$
-  - $f(2) = e^2 \approx 7.389$
-  - Since $1 \neq 2$ produces $2.718 \neq 7.389$, distinct inputs always produce distinct outputs.
-
-Therefore, $f$ is **one-to-one (injective)**.
-
----
-
-### 2. Onto (Surjective) Check
-
-For $f$ to be onto, every element $y$ in the co-domain $\mathbb{R}^+ = (0, \infty)$ must have a corresponding pre-image $x \in \mathbb{R}^+ = (0, \infty)$ such that $f(x) = y$:
-$$
-e^x = y \implies x = \ln y
-$$
-
-- For $x$ to be in the domain $\mathbb{R}^+$, we require:
-  $$
-  x > 0 \implies \ln y > 0 \implies y > 1
-  $$
-- **Counterexample:** Choose $y = 0.5 \in \mathbb{R}^+$:
-  $$
-  x = \ln(0.5) \approx -0.693
-  $$
-  Since $-0.693 \le 0$, $x \notin \mathbb{R}^+$. Thus, $y = 0.5$ has no pre-image in the domain $\mathbb{R}^+$.
-
-The actual range for domain $(0, \infty)$ is $(1, \infty)$, which does not equal the declared co-domain $(0, \infty)$:
-$$
-\text{Range}(f) = (1, \infty) \neq \mathbb{R}^+
-$$
-
-Therefore, $f$ is **not onto (not surjective)**.
-
----
-
-### Conclusion
-A function is **bijective** if and only if it is both one-to-one and onto.
-Since $f$ is not onto, it is **not bijective**.
+For an output $y=e^{-x}$, its input would be $x=-\ln y$. Positive input requires $0<y<1$. So
 
 $$
-\boxed{f \text{ is one-to-one but not onto } \mathbb{R}^+ \implies f \text{ is not bijective}}
+\operatorname{Range}f=(0,1)\ne(0,\infty).
 $$
 
-*(Note: If the co-domain were restricted to $(1, \infty)$, then $f$ would be bijective).*
+For example $y=2$ has no positive preimage. Therefore $f$ is **injective but not onto** and is not bijective as written. With domain all real numbers, or codomain restricted to $(0,1)$, the corresponding function would be bijective.
+
+
+![e^(−x) for x>0: outputs between 0 and1; 2 is an unreachable codomain target.](/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q9-positive-decay-solution.svg)

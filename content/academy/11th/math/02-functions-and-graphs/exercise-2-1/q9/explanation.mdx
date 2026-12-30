@@ -1,24 +1,7 @@
 ---
-title: "Question 9 — Comprehensive Conceptual Explanation"
-description: "Exponential mapping, domain-codomain restrictions, and bijectivity failure."
+title: "Reading the horizontal-line tests"
 ---
 
-### Deep-Dive Analysis: Exponential Function on Positive Reals
+Every horizontal line meets this decreasing exponential at most once, but levels above 1 never meet the graph on the positive domain.
 
-#### 1. Why Is $f(x) = e^x$ Injective Everywhere?
-The exponential function $e^x$ is **strictly increasing** throughout its entire domain:
-- Its derivative is $f'(x) = e^x > 0$ for all real numbers.
-- A strictly increasing function never turns around or doubles back; every horizontal line $y = c$ intersects the curve at most once.
-- Taking the logarithm $\ln(e^{x_1}) = \ln(e^{x_2})$ is a strictly valid one-to-one algebraic inverse operation.
-
----
-
-#### 2. The Nuance of Surjectivity: Why Co-domain Matters
-Many students think $e^x$ is always bijective because they know $\ln x$ is its inverse. However, bijectivity depends entirely on the **sets** between which the function is defined:
-- If $f: \mathbb{R} \to (0, \infty)$, then $f$ is bijective (every positive real has a pre-image).
-- But here, the domain is restricted to strictly positive reals $\mathbb{R}^+ = (0, \infty)$:
-  - When $x > 0$, $e^x > e^0 = 1$.
-  - The actual outputs only cover $(1, \infty)$.
-  - Any number between $0$ and $1$ (such as $y = 0.5$ or $y = 0.1$) requires a negative input $x = \ln(0.5) < 0$.
-  - Because negative numbers are excluded from the domain $\mathbb{R}^+$, these target values are left completely unmapped!
-  - Therefore, $f$ fails surjectivity on $(0, \infty)$.
+![e^(−x) for x>0: outputs between 0 and1; 2 is an unreachable codomain target.](/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q9-positive-decay-solution.svg)

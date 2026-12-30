@@ -16,7 +16,11 @@
           "label": "iii",
           "text": "$|3\\mathbf{v} + \\mathbf{w}|$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q1.svg",
+        "alt": "Vectors from a shared origin: u (3, 2, −5), v (1, −5, −1), w (−4, −1, 7). Find the requested linear combinations"
+      }
     },
     {
       "number": 2,
@@ -34,19 +38,35 @@
           "label": "iii",
           "text": "$\\mathbf{v} = -6\\mathbf{i} + 8\\mathbf{j}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q2.svg",
+        "alt": "Vectors from a shared origin: v (3, −2, 6). First part: find magnitude and direction cosines"
+      }
     },
     {
       "number": 3,
-      "statement": "Find $t$, so that $|2\\mathbf{i} + (t - 1)\\mathbf{j} + t\\mathbf{k}| = \\sqrt{13}$."
+      "statement": "Find $t$, so that $|2\\mathbf{i} + (t - 1)\\mathbf{j} + t\\mathbf{k}| = \\sqrt{13}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q3.svg",
+        "alt": "Given u=(2,t−1,t); |u|=√13. Find t"
+      }
     },
     {
       "number": 4,
-      "statement": "Find a unit vector in the direction of $\\mathbf{v} = -\\mathbf{i} + 4\\mathbf{j} - 8\\mathbf{k}$."
+      "statement": "Find a unit vector in the direction of $\\mathbf{v} = -\\mathbf{i} + 4\\mathbf{j} - 8\\mathbf{k}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q4.svg",
+        "alt": "Vectors from a shared origin: v (−1, 4, −8). Find a unit vector along v"
+      }
     },
     {
       "number": 5,
-      "statement": "If $\\mathbf{u} = 2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}$, $\\mathbf{v} = -\\mathbf{i} + 4\\mathbf{j} + 2\\mathbf{k}$ and $\\mathbf{w} = 3\\mathbf{i} - 2\\mathbf{j} + \\mathbf{k}$, Find a unit vector parallel to $4\\mathbf{u} - 3\\mathbf{v} + 2\\mathbf{w}$."
+      "statement": "If $\\mathbf{u} = 2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}$, $\\mathbf{v} = -\\mathbf{i} + 4\\mathbf{j} + 2\\mathbf{k}$ and $\\mathbf{w} = 3\\mathbf{i} - 2\\mathbf{j} + \\mathbf{k}$, Find a unit vector parallel to $4\\mathbf{u} - 3\\mathbf{v} + 2\\mathbf{w}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q5.svg",
+        "alt": "Vectors from a shared origin: u (2, 1, −3), v (−1, 4, 2), w (3, −2, 1). Find a unit vector parallel to 4u−3v+2w"
+      }
     },
     {
       "number": 6,
@@ -60,15 +80,27 @@
           "label": "ii",
           "text": "magnitude is 7 and is parallel to $-\\mathbf{i} + \\mathbf{j} + \\mathbf{k}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q6.svg",
+        "alt": "Vectors from a shared origin: v (3, 4, −1). First part: find a parallel vector of magnitude 5"
+      }
     },
     {
       "number": 7,
-      "statement": "If $\\mathbf{u} = x\\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k}$, $\\mathbf{v} = \\mathbf{i} + y\\mathbf{j} - 3\\mathbf{k}$ and $\\mathbf{w} = -2\\mathbf{i} - 3\\mathbf{j}$ represent the sides of a triangle. Find the values of $x$ and $y$."
+      "statement": "If $\\mathbf{u} = x\\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k}$, $\\mathbf{v} = \\mathbf{i} + y\\mathbf{j} - 3\\mathbf{k}$ and $\\mathbf{w} = -2\\mathbf{i} - 3\\mathbf{j}$ represent the sides of a triangle. Find the values of $x$ and $y$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q7.svg",
+        "alt": "Given u=(x,2,3); v=(1,y,−3); w=(−2,−3,0). Find x,y for the directed triangle"
+      }
     },
     {
       "number": 8,
-      "statement": "The position vectors of the points $A, B, C$ and $D$ are $\\mathbf{u} = \\mathbf{i} + 2\\mathbf{j} + \\mathbf{k}$, $\\mathbf{v} = 7\\mathbf{i} + 8\\mathbf{j} + 4\\mathbf{k}$, $\\mathbf{w} = -\\mathbf{i} + \\mathbf{k}$ and $\\mathbf{z} = \\mathbf{i} + 2\\mathbf{j} + 2\\mathbf{k}$ respectively. Show that $\\overrightarrow{AB}$ is parallel to $\\overrightarrow{CD}$."
+      "statement": "The position vectors of the points $A, B, C$ and $D$ are $\\mathbf{u} = \\mathbf{i} + 2\\mathbf{j} + \\mathbf{k}$, $\\mathbf{v} = 7\\mathbf{i} + 8\\mathbf{j} + 4\\mathbf{k}$, $\\mathbf{w} = -\\mathbf{i} + \\mathbf{k}$ and $\\mathbf{z} = \\mathbf{i} + 2\\mathbf{j} + 2\\mathbf{k}$ respectively. Show that $\\overrightarrow{AB}$ is parallel to $\\overrightarrow{CD}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q8.svg",
+        "alt": "Given coordinates A (1, 2, 1), B (7, 8, 4), C (−1, 0, 1), D (1, 2, 2). Test AB and CD for parallelism"
+      }
     },
     {
       "number": 9,
@@ -90,11 +122,19 @@
           "label": "d",
           "text": "Find $a$ and $b$ so that the vectors $3\\mathbf{i} - \\mathbf{j} + 4\\mathbf{k}$ and $a\\mathbf{i} + b\\mathbf{j} - 2\\mathbf{k}$ are parallel."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q9.svg",
+        "alt": "Vectors from a shared origin: v (2, −4, 4). First part: two parallel vectors of length 2"
+      }
     },
     {
       "number": 10,
-      "statement": "A spacecraft moves from point $(120, 240, -50)$ to point $(130, 210, 80)$ in kilometres. What is the magnitude of the displacement vector in kilometres?"
+      "statement": "A spacecraft moves from point $(120, 240, -50)$ to point $(130, 210, 80)$ in kilometres. What is the magnitude of the displacement vector in kilometres?",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q10.svg",
+        "alt": "Given coordinates P (120, 240, −50), Q (130, 210, 80). Find displacement magnitude (km)"
+      }
     },
     {
       "number": 11,
@@ -112,7 +152,11 @@
           "label": "iii",
           "text": "$\\overrightarrow{PQ}$ where $P(9, 3, 13)$ and $Q(11, 6, 19)$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q11.svg",
+        "alt": "Vectors from a shared origin: u (−6, 3, 2). First vector: find direction cosines"
+      }
     },
     {
       "number": 12,
@@ -130,7 +174,11 @@
           "label": "iii",
           "text": "$45^\\circ, 60^\\circ, 60^\\circ$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-1-q12.svg",
+        "alt": "Given 45°, 45°, 60°; 30°, 45°, 60°; 45°, 60°, 60°. Which triple is possible?"
+      }
     }
   ]
 }

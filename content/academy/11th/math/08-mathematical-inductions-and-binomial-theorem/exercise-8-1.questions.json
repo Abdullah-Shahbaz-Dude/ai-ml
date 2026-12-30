@@ -52,7 +52,11 @@
           "label": "xii",
           "text": "The sum of first $n$ odd natural numbers is $n^2$."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q1.svg",
+        "alt": "Given Exercise 8.1 question 1 statement: log(xⁿ) = n log(x); proof stages unfilled."
+      }
     },
     {
       "number": 2,
@@ -70,47 +74,91 @@
           "label": "iii",
           "text": "$8 \\times 10^n - 2$ is divisible by 6"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q2.svg",
+        "alt": "Given Exercise 8.1 question 2 statement: n²+n divisible by 2; proof stages unfilled."
+      }
     },
     {
       "number": 3,
-      "statement": "Prove that $\\sum_{k=1}^{n} r^k = \\dfrac{r^{n+1}-1}{r-1}$, whenever $n$ is a positive integer."
+      "statement": "Prove that $\\sum_{k=1}^{n} r^k = \\dfrac{r^{n+1}-1}{r-1}$, whenever $n$ is a positive integer.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q3.svg",
+        "alt": "Given Exercise 8.1 question 3 statement: Σ from k=1 to n of rᵏ; proof stages unfilled."
+      }
     },
     {
       "number": 4,
-      "statement": "$x - y$ is a factor of $x^n - y^n$ for all positive integral values of $n$, $(x \\neq y)$."
+      "statement": "$x - y$ is a factor of $x^n - y^n$ for all positive integral values of $n$, $(x \\neq y)$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q4.svg",
+        "alt": "Given Exercise 8.1 question 4 statement: x−y is a factor of xⁿ−yⁿ; proof stages unfilled."
+      }
     },
     {
       "number": 5,
-      "statement": "$n! > 2^n - 1$ for integral values of $n \\ge 4$."
+      "statement": "$n! > 2^n - 1$ for integral values of $n \\ge 4$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q5.svg",
+        "alt": "Given Exercise 8.1 question 5 statement: n! > 2ⁿ−1; proof stages unfilled."
+      }
     },
     {
       "number": 6,
-      "statement": "$4^n > 3^n + 2^{n-1}$ for integral values of $n \\ge 2$."
+      "statement": "$4^n > 3^n + 2^{n-1}$ for integral values of $n \\ge 2$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q6.svg",
+        "alt": "Given Exercise 8.1 question 6 statement: 4ⁿ > 3ⁿ+2ⁿ⁻¹; proof stages unfilled."
+      }
     },
     {
       "number": 7,
-      "statement": "$1 + nx \\le (1+x)^n$ for $n \\ge 2$ and $x > -1$."
+      "statement": "$1 + nx \\le (1+x)^n$ for $n \\ge 2$ and $x > -1$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q7.svg",
+        "alt": "Given Exercise 8.1 question 7 statement: 1+nx ≤ (1+x)ⁿ; proof stages unfilled."
+      }
     },
     {
       "number": 8,
-      "statement": "Aliza invests Rs. 1,000,000 in a business that promises a 6% return compounded annually. Prove by mathematical induction that the amount of money after $n$ years is $1,000,000(1.06)^n$."
+      "statement": "Aliza invests Rs. 1,000,000 in a business that promises a 6% return compounded annually. Prove by mathematical induction that the amount of money after $n$ years is $1,000,000(1.06)^n$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q8.svg",
+        "alt": "Given Exercise 8.1 question 8 statement: Rs 1,000,000; 6% compound growth; proof stages unfilled."
+      }
     },
     {
       "number": 9,
-      "statement": "A bank offers an investment with an annual interest rate $r$. If $P$ rupees are invested, the amount after $n$ years is given by: $A(n) = P(1+r)^n$. Prove by induction that this formula holds for all $n \\ge 0$."
+      "statement": "A bank offers an investment with an annual interest rate $r$. If $P$ rupees are invested, the amount after $n$ years is given by: $A(n) = P(1+r)^n$. Prove by induction that this formula holds for all $n \\ge 0$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q9.svg",
+        "alt": "Given Exercise 8.1 question 9 statement: A(n)=P(1+r)ⁿ; proof stages unfilled."
+      }
     },
     {
       "number": 10,
-      "statement": "Sikander saves Rs. 500 in the first month and increases his savings by Rs. 500 every subsequent month. Using mathematical induction, determine whether his total savings will reach at least Rs. 12,000 after 24 months."
+      "statement": "Sikander saves Rs. 500 in the first month and increases his savings by Rs. 500 every subsequent month. Using mathematical induction, determine whether his total savings will reach at least Rs. 12,000 after 24 months.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q10.svg",
+        "alt": "Given Exercise 8.1 question 10 statement: Month 1: Rs 500; increase Rs 500 each month; proof stages unfilled."
+      }
     },
     {
       "number": 11,
-      "statement": "Prove by mathematical induction that if Ali takes a loan of Rs. 2,000,000 and pays Rs. 50,000 at the end of each year, the remaining balance after $n$ years is $R_n = 2,000,000 - 50,000n$."
+      "statement": "Prove by mathematical induction that if Ali takes a loan of Rs. 2,000,000 and pays Rs. 50,000 at the end of each year, the remaining balance after $n$ years is $R_n = 2,000,000 - 50,000n$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q11.svg",
+        "alt": "Given Exercise 8.1 question 11 statement: Initial Rs 2,000,000; pay Rs 50,000 per year; proof stages unfilled."
+      }
     },
     {
       "number": 12,
-      "statement": "If Salman starts savings with Rs. 5,000 and saves an additional Rs. 1,000 at the end of every month, derive a formula $S(n)$ for his total savings after $n$ months. Prove the correctness of your formula using mathematical induction."
+      "statement": "If Salman starts savings with Rs. 5,000 and saves an additional Rs. 1,000 at the end of every month, derive a formula $S(n)$ for his total savings after $n$ months. Prove the correctness of your formula using mathematical induction.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-1-q12.svg",
+        "alt": "Given Exercise 8.1 question 12 statement: Initial Rs 5000; add Rs 1000 per month; proof stages unfilled."
+      }
     }
   ]
 }

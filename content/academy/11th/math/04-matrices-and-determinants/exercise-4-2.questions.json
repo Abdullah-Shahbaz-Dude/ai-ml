@@ -16,7 +16,11 @@
           "label": "iii",
           "text": "$\\begin{vmatrix}2 x&x&x\\\\y&2 y&y\\\\z&z&2 z\\end{vmatrix}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q1.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 1; Evaluate these determinants. No computed result."
+      }
     },
     {
       "number": 2,
@@ -46,7 +50,11 @@
           "label": "vi",
           "text": "$\\begin{vmatrix}b c&a&a^{2}\\\\a c&b&b^{2}\\\\a b&c&c^{2}\\end{vmatrix}=\\begin{vmatrix}1&a^{2}&a^{3}\\\\1&b^{2}&b^{3}\\\\1&c^{2}&c^{3}\\end{vmatrix}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q2.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 2; Establish identities without expansion. No computed result."
+      }
     },
     {
       "number": 3,
@@ -112,7 +120,11 @@
           "label": "xv",
           "text": "$\\begin{vmatrix}a&b&c\\\\c&a&b\\\\b&c&a\\end{vmatrix}=(a+b+c)(a+b\\omega+c\\omega^2)(a+b\\omega^2+c\\omega)$ where $\\omega$ is a nonreal cube root of unity."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q3.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 3; Use determinant properties. No computed result."
+      }
     },
     {
       "number": 4,
@@ -120,13 +132,17 @@
       "parts": [
         {
           "label": "i",
-          "text": "$A_{31},\\,A_{32},\\,A_{33}$ and $|A|$"
+          "text": "$A_{13},\\,A_{23},\\,A_{33}$ and $|A|$"
         },
         {
           "label": "ii",
           "text": "$B_{31},\\,B_{32},\\,B_{33}$ and $|B|$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q4.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 4; Find indicated cofactors and determinants. No computed result."
+      }
     },
     {
       "number": 5,
@@ -144,7 +160,11 @@
           "label": "iii",
           "text": "$\\left|\\begin{matrix}1&1&1\\\\2&x&2\\\\3&6&x\\end{matrix}\\right|=0$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q5.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 5; Find x from each determinant equation. No computed result."
+      }
     },
     {
       "number": 6,
@@ -158,12 +178,20 @@
           "label": "ii",
           "text": "$A=\\begin{bmatrix}3&1\\\\2&2\\\\1&3\\end{bmatrix}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q6.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 6; Evaluate both product determinants. No computed result."
+      }
     },
     {
       "number": 7,
       "statement": "If $A$ is a square matrix of order 3, then show that $|kA|=k^3|A|$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q7.svg",
+        "alt": "A square matrix of order three and a scalar multiplier k; show determinant scaling."
+      }
     },
     {
       "number": 8,
@@ -177,12 +205,20 @@
           "label": "ii",
           "text": "$B=\\begin{bmatrix}-2&4&5\\\\1&-2&1\\\\2&\\lambda&0\\end{bmatrix}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q8.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 8; Find λ for singularity. No computed result."
+      }
     },
     {
       "number": 9,
       "statement": "Find the inverse of $A=\\begin{bmatrix}1&2&1\\\\-5&0&4\\\\5&4&0\\end{bmatrix}$ and show that $A^{-1}A=I_3$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q9.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 9; Find inverse and verify. No computed result."
+      }
     },
     {
       "number": 10,
@@ -196,7 +232,11 @@
           "label": "ii",
           "text": "$A=\\begin{bmatrix}1&2\\\\1&4\\\\2&1\\end{bmatrix}$ and $B=\\begin{bmatrix}1&-3\\\\-2&1\\end{bmatrix}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/04-matrices-and-determinants/figures/ex4-2-q10.svg",
+        "alt": "Given source matrix or determinant for exercise 4.2 question 10; Verify transpose product identity. No computed result."
+      }
     }
   ]
 }

@@ -6,17 +6,13 @@ order: 1
 
 ## Introduction
 
-In this unit, students will explore key concepts essential for understanding the role of trigonometry in mathematics and its real-life applications. We will begin by learning how to determine the domain and range of trigonometric functions to understand their behavior. Next, we will discuss even and odd functions, along with their periodicity, which explains their repeating patterns.
-
-Students will then learn how to graph and analyze sine, cosine, and tangent functions, following this, we will focus on calculating the maximum and minimum values of sinusoidal functions and examining their unique properties such as amplitude, frequency, and phase shifts.
-
-Finally, students will apply these trigonometric concepts to solve practical problems in navigation, engineering, and physics, including calculating distances, optimizing solar panel angles, and analyzing forces in structures. Mastering these concepts will enable students to solve both theoretical and real-world problems using trigonometry.
-
-Let us first find domains and ranges of trigonometric functions before drawing their graphs.
+In the previous chapter we used identities to connect angles. Now the angle becomes the input of a function. Let the point move around a circle and track one coordinate or a ratio. That turns the geometry into a graph, and eventually a model for repeated real-world changes.
 
 ## 11.1 Domains and Ranges of Sine and Cosine Functions
 
 We have already defined trigonometric functions $\sin\theta, \cos\theta, \tan\theta, \csc\theta, \sec\theta$ and $\cot\theta$. We know that if $P(x, y)$ is any point on unit circle with centre at the origin $O$ such that $m\angle XOP = \theta$ in standard position, then
+
+![Unit circle, point P on it and signed horizontal cosine and vertical sine projections; each coordinate is between minus one and one.](/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/unit-circle-projections.svg)
 
 $$
 \cos\theta = x \quad \text{and} \quad \sin\theta = y
@@ -42,6 +38,10 @@ Thus, the range of sine and cosine functions is $[-1, 1]$.
 
 ## 11.1.1 Domains and Ranges of Tangent and Cotangent Functions
 
+![Two unit circles highlight vertical axis points where cosine is zero, and horizontal axis points where sine is zero.](/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/unit-circle-exclusions.svg)
+
+Before dividing coordinates, inspect which coordinate is in the denominator. Whenever that coordinate is zero, the angle is outside the domain.
+
 #### 1. Tangent Function
 
 The tangent ratio is defined as:
@@ -62,7 +62,7 @@ $$
 
 - **Domain of Tangent Function:** $\mathbb{R} \setminus \left\{ \theta \;\middle|\; \theta = (2n + 1)\frac{\pi}{2},\; n \in \mathbb{Z} \right\}$
 
-For the range, if we fix $y = \frac{1}{2}$, then $\tan\theta = \frac{1}{2x}$. As $x \to 0^+$ from the right, $\frac{1}{2x} \to +\infty$; as $x \to 0^-$ from the left, $\frac{1}{2x} \to -\infty$. Thus, $\tan\theta$ assumes every real value from $-\infty$ to $+\infty$:
+For any real number $m$, choose the unit-circle point $(1/\sqrt{1+m^2},m/\sqrt{1+m^2})$. Its horizontal coordinate is positive, and its ratio $y/x$ equals $m$. Thus every real slope occurs. As the point approaches a vertical ray, the ratio grows without bound.
 
 - **Range of Tangent Function:** $\mathbb{R} = (-\infty, \infty)$
 
@@ -86,7 +86,7 @@ $$
 
 - **Domain of Cotangent Function:** $\mathbb{R} \setminus \{ \theta \mid \theta = n\pi,\; n \in \mathbb{Z} \}$
 
-Similarly, taking $x = \frac{1}{2}$, $\cot\theta = \frac{1}{2y}$. As $y \to 0$, $\frac{1}{2y} \to \pm\infty$, spanning all real numbers:
+Likewise, the unit-circle point $(m/\sqrt{1+m^2},1/\sqrt{1+m^2})$ has $x/y=m$ for every real $m$. Cotangent therefore also has the full real range.
 
 - **Range of Cotangent Function:** $\mathbb{R} = (-\infty, \infty)$
 
@@ -108,7 +108,9 @@ $$
 
 Domain of secant function = $\mathbb{R} \setminus \left\{ x \;\middle|\; x = (2n + 1)\frac{\pi}{2}, n \in \mathbb{Z} \right\}$.
 
-As $0 \le x \le 1$ so, $\frac{1}{x} \ge 1 \implies \sec\theta \ge 1$ and $-1 \le x \le 0$ so, $\frac{1}{x} \le -1 \implies \sec\theta \le -1$.
+![A bounded nonzero coordinate between minus 1 and 1 maps to an output whose magnitude is at least 1 under reciprocal.](/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/reciprocal-range-number-line.svg)
+
+As $0 < x \le 1$ so, $\frac{1}{x} \ge 1 \implies \sec\theta \ge 1$ and $-1 \le x < 0$ so, $\frac{1}{x} \le -1 \implies \sec\theta \le -1$.
 As $\sec\theta$ attains all real values except those between $-1$ and $1$:
 
 Range of secant function = $\mathbb{R} \setminus \{x \mid -1 < x < 1\} = (-\infty, -1] \cup [1, \infty)$.

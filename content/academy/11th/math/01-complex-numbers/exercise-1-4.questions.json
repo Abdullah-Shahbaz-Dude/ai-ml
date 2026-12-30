@@ -24,17 +24,29 @@
           "label": "v",
           "text": "$-125$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q1-cube-root-targets.svg",
+        "alt": "Five given values; determine three cube roots of each, no roots plotted."
+      }
     },
     {
       "number": 2,
       "statement": "Determine the four fourth roots for $16$, $81$ and $625$; verify that each set has sum zero.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q2-fourth-root-targets.svg",
+        "alt": "Three given target values 16,81,625 with four roots and sum to find."
+      }
     },
     {
       "number": 3,
       "statement": "For cube roots of unity $1,\\omega,\\omega^2$, establish $1+\\omega^n+\\omega^{2n}=3$ when $3$ divides $n$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q3-exponent-multiple.svg",
+        "alt": "Exponent n a multiple of 3; show given three-term expression equals 3."
+      }
     },
     {
       "number": 4,
@@ -48,32 +60,56 @@
           "label": "ii",
           "text": "$(-1+\\sqrt{-3})^5+(-1-\\sqrt{-3})^5$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q4-expressions.svg",
+        "alt": "Two source expressions involving pairs of conjugate nonreal bases, results unknown."
+      }
     },
     {
       "number": 5,
       "statement": "For a non-real cube root of unity $\\omega$, establish that the product of $2n$ factors $(1-\\omega+\\omega^2)(1-\\omega^2+\\omega^4)(1-\\omega^4+\\omega^8)(1-\\omega^8+\\omega^{16})\\cdots$ equals $2^{2n}$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q5-product.svg",
+        "alt": "Given product of successive omega powers with four initial factors; prove value for 2n factors."
+      }
     },
     {
       "number": 6,
       "statement": "Establish the identity $\\left(\\frac{i+\\sqrt3}{2}\\right)^8+\\left(\\frac{i-\\sqrt3}{2}\\right)^8=-1$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q6-eighth-powers.svg",
+        "alt": "Given sum of two eighth powers, prove minus one."
+      }
     },
     {
       "number": 7,
       "statement": "Determine $\\displaystyle\\sum_{k=0}^{5}\\omega^{2k}$ for a non-real cube root of unity $\\omega$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q7-summation.svg",
+        "alt": "Sigma from k=0 to 5 of omega to 2k; sum to determine."
+      }
     },
     {
       "number": 8,
       "statement": "For a non-real cube root of unity $\\omega$, establish $\\frac{a+b\\omega^2+c\\omega}{a\\omega^2+b\\omega+c}=\\omega$ whenever the denominator is nonzero.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q8-quotient.svg",
+        "alt": "Given numerator and denominator with omega; identity to be proved."
+      }
     },
     {
       "number": 9,
       "statement": "For a cube root of unity $\\omega$, establish $\\frac{a\\omega^{12}+b\\omega^{17}+c\\omega^{19}}{a\\omega^{14}+b\\omega^{22}+c\\omega^{30}}=\\omega$ whenever the denominator is nonzero.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-4-q9-quotient-powers.svg",
+        "alt": "Given high omega powers in rational expression, prove equality to omega."
+      }
     }
   ]
 }

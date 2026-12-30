@@ -5,13 +5,12 @@ description: "Compute and simplify the difference quotient."
 
 ## Complete Solution — Question 2
 
-We compute and simplify the difference quotient:
+We compute and simplify the difference quotient for $h\ne0$ and for inputs where $f(a)$ and $f(a+h)$ exist:
 $$
 \frac{f(a+h) - f(a)}{h}
 $$
 
-:::sim{type="difference-quotient"}
-:::
+
 
 ---
 
@@ -55,20 +54,25 @@ $$
 
 ---
 
-### (iii) $f(x) = x^2 + x^2 - 1 = 2x^2 - 1$
+### (iii) $f(x)=x^3+x^2-1$
 
-1. $f(a+h) = 2(a+h)^2 - 1 = 2a^2 + 4ah + 2h^2 - 1$
-2. $f(a) = 2a^2 - 1$
-3. Difference quotient:
-   $$
-   \frac{f(a+h) - f(a)}{h} = \frac{(2a^2 + 4ah + 2h^2 - 1) - (2a^2 - 1)}{h} = \frac{4ah + 2h^2}{h} = 4a + 2h
-   $$
-
-- **Input check ($a=2, h=1$):** $\dfrac{f(3) - f(2)}{1} = \dfrac{17 - 7}{1} = 10 = 4(2) + 2(1)$.
+The first term in the printed textbook is cubic. Expand the difference:
 
 $$
-\boxed{4a + 2h}
+\begin{aligned}
+f(a+h)-f(a)&=(a+h)^3+(a+h)^2-1-(a^3+a^2-1)\\
+&=3a^2h+3ah^2+h^3+2ah+h^2\\
+&=h(3a^2+3ah+h^2+2a+h).
+\end{aligned}
 $$
+
+For $h\ne0$,
+
+$$
+\boxed{\frac{f(a+h)-f(a)}h=h^2+3ah+h+3a^2+2a}
+$$
+
+Check $a=2,h=1$: $f(3)-f(2)=35-11=24$, matching the simplified expression and printed answer.
 
 ---
 
@@ -88,3 +92,5 @@ $$
 $$
 \boxed{\frac{\sin h}{h\cos(a+h)\cos a}}
 $$
+
+For tangent, additionally require $\cos a\ne0$ and $\cos(a+h)\ne0$.

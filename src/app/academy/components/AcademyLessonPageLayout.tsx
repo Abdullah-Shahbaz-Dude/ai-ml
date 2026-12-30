@@ -270,7 +270,12 @@ function ChapterDirection({
     ? `${side} chapter: ${destination.number}. ${destination.title}`
     : `No ${direction} chapter`;
   const icon = direction === "previous" ? "chevron_left" : "chevron_right";
-  const style = "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-600 dark:text-slate-300 transition-colors";
+  const style = "inline-flex h-8 min-w-0 flex-1 items-center justify-center gap-1 rounded-md border border-current/15 px-1 text-[11px] font-semibold whitespace-nowrap text-slate-600 dark:text-slate-300 transition-colors";
+  const content = <>
+    {direction === "previous" && <span aria-hidden="true" className="material-symbols-outlined shrink-0 text-[17px]">{icon}</span>}
+    {destination && <span data-reader-chapter-destination>Ch. {destination.number}</span>}
+    {direction === "next" && <span aria-hidden="true" className="material-symbols-outlined shrink-0 text-[17px]">{icon}</span>}
+  </>;
   return destination ? (
     <Link
       href={destination.href}
@@ -280,14 +285,23 @@ function ChapterDirection({
       data-reader-chapter-direction={direction}
       className={`${style} hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-neutral-800 dark:hover:text-teal-200 focus-visible:outline-2 focus-visible:outline-teal-600`}
     >
-      <span aria-hidden="true" className="material-symbols-outlined text-[19px]">{icon}</span>
+      {content}
     </Link>
   ) : (
     <button type="button" disabled aria-label={label} title={label}
       data-reader-chapter-direction={direction}
       className={`${style} cursor-not-allowed opacity-30`}>
-      <span aria-hidden="true" className="material-symbols-outlined text-[19px]">{icon}</span>
+      {content}
     </button>
+  );
+}
+
+function ChapterContentsNavigation({ navigation }: { navigation: AcademyChapterNavigation }) {
+  return (
+    <nav aria-label="Chapter navigation" data-reader-chapter-footer className="flex shrink-0 items-stretch gap-2 border-t border-current/10 px-3 py-2">
+      <ChapterDirection direction="previous" destination={navigation.previous} />
+      <ChapterDirection direction="next" destination={navigation.next} />
+    </nav>
   );
 }
 
@@ -1584,20 +1598,6 @@ export default function AcademyLessonPageLayout({
                 priority
               />
             </Link>
-            {chapterNavigation ? (
-              <nav aria-label="Chapter navigation" className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white/60 dark:bg-neutral-900/30">
-                <ChapterDirection direction="previous" destination={chapterNavigation.previous} />
-                <span
-                  data-reader-current-chapter
-                  className="hidden sm:block max-w-[140px] px-1 text-[11px] font-semibold leading-tight text-slate-700 dark:text-slate-300"
-                  title={`Chapter ${chapterNavigation.current.number}: ${chapterNavigation.current.title}`}
-                >
-                  <span className="2xl:hidden">Ch. {chapterNavigation.current.number}</span>
-                  <span className="hidden 2xl:block truncate">{chapterNavigation.current.number}. {chapterNavigation.current.title}</span>
-                </span>
-                <ChapterDirection direction="next" destination={chapterNavigation.next} />
-              </nav>
-            ) : (
             <Link
               href={subjectIndexHref}
               data-reader-toolbar-control
@@ -1607,7 +1607,6 @@ export default function AcademyLessonPageLayout({
             >
               <span aria-hidden="true" className="material-symbols-outlined text-[18px]">arrow_back</span><span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">Back to chapters</span>
             </Link>
-            )}
             {!(guidedReader && activeTab === "lecture") && <><div className="h-4 w-px bg-slate-200 dark:bg-neutral-800" aria-hidden="true" />
             <button
               type="button"
@@ -1624,7 +1623,7 @@ export default function AcademyLessonPageLayout({
               <span className="material-symbols-outlined text-[16px] text-slate-500">
                 menu
               </span>
-              <span className={chapterNavigation ? "hidden sm:inline" : ""}>Lessons</span>
+              <span>Lessons</span>
             </button></>}
           </div>
 
@@ -2117,6 +2116,7 @@ export default function AcademyLessonPageLayout({
                 <span>Concept Book Index</span>
               </Link>
             </div> : null}
+            {chapterNavigation && <ChapterContentsNavigation navigation={chapterNavigation} />}
           </div>
         </aside>
 
@@ -2126,6 +2126,7 @@ export default function AcademyLessonPageLayout({
               <div data-reader-sidebar-heading className="flex items-center justify-between gap-2 border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide"><span>{specialChapter5Guided ? "Chapter 5 · Partial Fractions" : identity.chapter}</span><button type="button" onClick={() => updateLeftNavOpen(false)} className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/15 hover:bg-slate-100/60 dark:hover:bg-neutral-800 cursor-pointer" aria-label="Close chapter contents" title="Close chapter contents"><span aria-hidden="true" className="material-symbols-outlined text-[16px]">chevron_left</span></button></div>
               <nav aria-label="Chapter sections" className="px-2 py-1.5">{renderChapterLinks()}</nav>
               {(!chapterNavigation || backHref) && <Link href={effectiveBackHref} className="block border-t border-current/10 px-3 py-2 text-[11px] hover:text-teal-700">‹ {effectiveBackLabel}</Link>}
+              {chapterNavigation && <ChapterContentsNavigation navigation={chapterNavigation} />}
             </aside>
           ) : null}
         {/* Main Focus Reading Container */}

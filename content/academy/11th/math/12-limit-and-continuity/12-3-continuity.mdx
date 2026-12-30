@@ -9,6 +9,10 @@ In earlier sections, we studied the overall limit of a function in an open inter
 
 ## 12.3.1 One-Sided Limits (Left-Hand and Right-Hand)
 
+![Values from left and right move progressively nearer to an excluded point a while maintaining a nonzero distance.](/academy/11th/math/12-limit-and-continuity/figures/approach-never-equals.svg)
+
+Follow the rule that applies to the side from which you approach. A formula valid only on the other side cannot be substituted in its place.
+
 #### (I) The Left Hand Limit
 The limit of $f(x)$ as $x$ approaches $c$ from the left is denoted by:
 $$
@@ -50,6 +54,8 @@ x & \text{if } 4 \le x \le 6
 \end{cases}
 $$
 
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-9.svg" alt="Piecewise function: 2x+1; then 7−x on the left, x on the right, cutoff 2 and 4, value given by piecewise rules. Find limits at both boundaries."}
+
 **Solution**
 
 **(i) At $x = 2$:**
@@ -80,7 +86,19 @@ $$
 \lim_{x \to 4} f(x) \text{ does not exist.}
 $$
 
+![Three pieces: matching at x=2, jumping at x=4. Left and right approach the same height at 2, but differ at 4.](/academy/11th/math/12-limit-and-continuity/figures/example-9-branches.svg)
+
+### Try one-sided limits
+
+:::practice-question{group="exercise-12-2" number="1"}
+
+:::practice-question{group="exercise-12-2" number="4"}
+
 ## 12.3.3 Continuity and Discontinuity of a Function at a Point
+
+![Three distinct checks: value defined, both one-sided limits agree, common limit equals function value.](/academy/11th/math/12-limit-and-continuity/figures/continuity-three-checks.svg)
+
+A matching limit is not automatically continuity. We must also inspect the actual function value at the cutoff.
 
 #### (a) Continuous Function
 A function $f$ is said to be **continuous at a number $c$** if and only if all three of the following conditions are satisfied:
@@ -95,14 +113,20 @@ If one or more of these three conditions fails to hold at $c$, then the function
 
 Consider the function $f(x) = \frac{x^2 - 1}{x - 1}$. Discuss the continuity of $f$ at $x = 1$.
 
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-10.svg" alt="Given (x²−1)/(x−1), input approaches 1. Test continuity."}
+
 **Solution**
 
 At $x = 1$, the denominator is $1 - 1 = 0$, so $f(1)$ is undefined.
 Because condition (1) fails, $f(x)$ is **discontinuous at $x = 1$** (a removable hole in the graph).
 
+![Near x=1, (x²−1)/(x−1) agrees with x+1. Cancel only for x≠1; the nearby values still approach 2.](/academy/11th/math/12-limit-and-continuity/figures/factor-cancellation-hole.svg)
+
 #### Example 11
 
 For $f(x) = 3x^2 - 5x + 4$, discuss the continuity of $f$ at $x = 1$.
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-11.svg" alt="Given 3x²−5x+4, input approaches 1. Test continuity."}
 
 **Solution**
 
@@ -112,11 +136,15 @@ For $f(x) = 3x^2 - 5x + 4$, discuss the continuity of $f$ at $x = 1$.
 
 All three conditions are satisfied. Therefore, $f(x)$ is **continuous at $x = 1$**.
 
+![f(x)=3x²−5x+4 near x=1. The point lies on the uninterrupted curve.](/academy/11th/math/12-limit-and-continuity/figures/example-11-continuous.svg)
+
 #### Example 12
 
 Discuss the continuity of the functions $f(x)$ and $g(x)$ at $x = 3$:
 - (a) $f(x) = \begin{cases} \frac{x^2 - 9}{x - 3} & \text{if } x \ne 3 \\ 6 & \text{if } x = 3 \end{cases}$
 - (b) $g(x) = \begin{cases} \frac{x^2 - 9}{x - 3} & \text{if } x \ne 3 \end{cases}$
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-12.svg" alt="Piecewise function: (x²−9)/(x−3) on the left, same expression on the right, cutoff 3, value f(3)=6; g(3) not given. Discuss both functions."}
 
 **Solution**
 
@@ -130,8 +158,12 @@ Discuss the continuity of the functions $f(x)$ and $g(x)$ at $x = 3$:
 
 All three conditions hold, so $f(x)$ is **continuous at $x = 3$** (there is no break in the graph).
 
+![f(x): the missing point is filled at (3,6). The assigned point agrees with the common limit.](/academy/11th/math/12-limit-and-continuity/figures/example-12-filled.svg)
+
 **(b) For $g(x)$:**
 The function $g(x)$ is not defined at $x = 3$. Hence, condition (1) fails, and $g(x)$ is **discontinuous at $x = 3$** (there is a puncture hole at $(3, 6)$).
+
+![g(x): the same nearby curve has a hole at (3,6). The limit exists, but the point value is missing.](/academy/11th/math/12-limit-and-continuity/figures/example-12-hole.svg)
 
 #### Example 13
 
@@ -143,6 +175,8 @@ x - 1 & \text{if } x < 3 \\
 2x + 1 & \text{if } x \ge 3
 \end{cases}
 $$
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-13.svg" alt="Piecewise function: x−1 on the left, 2x+1 on the right, cutoff 3, value right-hand rule. Discuss continuity."}
 
 **Solution**
 
@@ -157,3 +191,18 @@ $$
    Since $\lim_{x \to 3^-} f(x) \ne \lim_{x \to 3^+} f(x)$, the limit $\lim_{x \to 3} f(x)$ does not exist (condition 2 fails).
 
 Therefore, $f(x)$ is **discontinuous at $x = 3$** (there is a finite jump in the graph).
+
+
+![f(x)=x−1 to the left; 2x+1 from x=3. Different side limits mean no common two-sided limit.](/academy/11th/math/12-limit-and-continuity/figures/example-13-jump.svg)
+
+### Try continuity and missing values
+
+:::practice-question{group="exercise-12-2" number="2"}
+
+:::practice-question{group="exercise-12-2" number="3"}
+
+:::practice-question{group="exercise-12-2" number="5"}
+
+:::practice-question{group="exercise-12-2" number="6"}
+
+:::practice-question{group="exercise-12-2" number="7"}

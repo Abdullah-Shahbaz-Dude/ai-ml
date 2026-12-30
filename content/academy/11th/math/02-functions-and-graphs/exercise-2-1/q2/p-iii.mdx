@@ -1,52 +1,25 @@
 ---
 title: "Exercise 2.1 — Question 2 (iii)"
-description: "Difference quotient for f(x) = x^2 + x^2 - 1 = 2x^2 - 1."
 ---
 
-## (iii) $f(x) = x^2 + x^2 - 1 = 2x^2 - 1$
+## Solution
 
-Find and simplify:
-$$
-\frac{f(a+h) - f(a)}{h}
-$$
+### (iii) $f(x)=x^3+x^2-1$
 
-:::sim{type="difference-quotient" part="iii"}
-:::
-
-### Step-by-Step Solution
-
-1. **Simplify the function:**
-   $$
-   f(x) = x^2 + x^2 - 1 = 2x^2 - 1
-   $$
-
-2. **Evaluate $f(a+h)$ and $f(a)$:**
-   $$
-   \begin{aligned}
-   f(a+h) &= 2(a+h)^2 - 1 \\
-          &= 2(a^2 + 2ah + h^2) - 1 \\
-          &= 2a^2 + 4ah + 2h^2 - 1 \\
-   f(a) &= 2a^2 - 1
-   \end{aligned}
-   $$
-
-3. **Substitute into the difference quotient:**
-   $$
-   \frac{f(a+h) - f(a)}{h} = \frac{(2a^2 + 4ah + 2h^2 - 1) - (2a^2 - 1)}{h}
-   $$
-
-4. **Factor and cancel $h$:**
-   $$
-   = \frac{4ah + 2h^2}{h} = \frac{h(4a + 2h)}{h} = 4a + 2h
-   $$
-
-### Sample Input Verification
-- Choose $a = 2$ and $h = 1$:
-  - $f(a) = f(2) = 2(2^2) - 1 = 2(4) - 1 = 7$
-  - $f(a+h) = f(3) = 2(3^2) - 1 = 2(9) - 1 = 17$
-  - Direct quotient: $\dfrac{17 - 7}{1} = 10$
-  - Formula: $4(2) + 2(1) = 8 + 2 = 10$
+The first term in the printed textbook is cubic. Expand the difference:
 
 $$
-\boxed{\frac{f(a+h) - f(a)}{h} = 4a + 2h}
+\begin{aligned}
+f(a+h)-f(a)&=(a+h)^3+(a+h)^2-1-(a^3+a^2-1)\\
+&=3a^2h+3ah^2+h^3+2ah+h^2\\
+&=h(3a^2+3ah+h^2+2a+h).
+\end{aligned}
 $$
+
+For $h\ne0$,
+
+$$
+\boxed{\frac{f(a+h)-f(a)}h=h^2+3ah+h+3a^2+2a}
+$$
+
+Check $a=2,h=1$: $f(3)-f(2)=35-11=24$, matching the simplified expression and printed answer.

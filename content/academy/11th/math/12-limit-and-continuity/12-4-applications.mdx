@@ -9,11 +9,17 @@ The limit and continuity of transcendental and rational functions are fundamenta
 
 ## 12.4.1 Exponential Models: Radioactive Decay and Finance
 
+![Illustrative normalized exponential growth and decay. ](/academy/11th/math/12-limit-and-continuity/figures/model-growth-decay.svg)
+
+A positive exponential exponent and a negative one create very different long-run behaviors. The curves here show this contrast for normalized example values, not any actual market or substance. Evaluate the equations as mathematical models, rather than guarantees about future conditions.
+
 #### Example 14
 
 **Growth and Decay (Radioactive Decay)**
 
 The radioactive decay of a substance is given by the function $A(t) = A_0 e^{-kt}$, where $A_0$ is the initial amount of the substance, $k$ is the positive decay constant, and $t$ is the time in years. Find the limit of the amount of substance as $t \to \infty$.
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-14.svg" alt="Mathematical model A(t)=A₀ e^(−kt); input t → ∞, output Amount. Find the limiting amount, k>0."}
 
 **Solution**
 
@@ -37,6 +43,8 @@ Thus, the amount of radioactive substance approaches $0$ as time increases indef
 
 The value of an investment grows according to the formula for continuous compounding $A(t) = P_0 e^{rt}$, where $P_0$ is the initial principal, $r > 0$ is the annual interest rate, and $t$ is the time in years. What happens to the value of the investment as $t \to \infty$?
 
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-15.svg" alt="Mathematical model A(t)=P₀ e^(rt); input t → ∞, output Model value. Find the model limit, r>0."}
+
 **Solution**
 
 We compute the limit:
@@ -49,6 +57,16 @@ $$
 $$
 Thus, the value of the continuously compounded investment grows without bound as time approaches infinity.
 
+### Try exponential models
+
+:::practice-question{group="exercise-12-3" number="1"}
+
+:::practice-question{group="exercise-12-3" number="2"}
+
+:::practice-question{group="exercise-12-3" number="5"}
+
+:::practice-question{group="exercise-12-3" number="7"}
+
 ## 12.4.2 Rational and Inverse-Square Models: Economics and Astronomy
 
 #### Example 16
@@ -60,6 +78,8 @@ $$
 D(p) = \frac{100}{p + 1}
 $$
 where $p$ is the price in dollars. Find the limit of the demand as the price becomes very large ($p \to \infty$).
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-16.svg" alt="Mathematical model D(p)=100/(p+1); input p → ∞, output Demand. Find the limiting demand."}
 
 **Solution**
 
@@ -82,6 +102,8 @@ B(d) = \frac{L}{d^2}
 $$
 where $L$ is the star's intrinsic luminosity. Find the limit of the brightness as $d \to \infty$.
 
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-17.svg" alt="Mathematical model B(d)=L/d²; input d → ∞, output Brightness. Find the limiting brightness."}
+
 **Solution**
 
 $$
@@ -92,3 +114,16 @@ $$
 \lim_{d \to \infty} \frac{L}{d^2} = 0
 $$
 Thus, as the distance increases indefinitely, the apparent brightness of the star approaches $0$.
+
+
+### Try rational models
+
+:::practice-question{group="exercise-12-3" number="3"}
+
+:::practice-question{group="exercise-12-3" number="4"}
+
+### Test piecewise cost models at their cutoffs
+
+:::practice-question{group="exercise-12-3" number="6"}
+
+:::practice-question{group="exercise-12-3" number="8"}

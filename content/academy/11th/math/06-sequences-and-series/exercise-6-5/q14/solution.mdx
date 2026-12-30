@@ -2,21 +2,26 @@
 title: Solution
 ---
 
-$a_p=q=ar^{p-1}$, $a_q=p=ar^{q-1}$
+Suppose $p,q$ are distinct positive integer indices and the common ratio is positive, as in the usual real-power convention.
 
 $$
-a_{p+q}=ar^{p+q-1}
+a_p=ar^{p-1}=q,\qquad a_q=ar^{q-1}=p.
 $$
 
-From the two equations:
+Dividing the two equations:
+
 $$
-\dfrac{q}{p}=r^{p-q}\implies r=\left(\dfrac{q}{p}\right)^{\frac{1}{p-q}}
+r^{p-q}=\frac qp,\qquad r=\left(\frac qp\right)^{1/(p-q)}.
 $$
 
-Then one obtains
-$$
-a_{p+q}=(q^p\cdot p^q)^{\frac{1}{p-q}}
-$$
-(as required; careful algebra with powers of $a$ and $r$).
+The term at index $p+q$ is the term at index $p$ multiplied by $r^q$:
 
-**Proved.**
+$$
+\begin{aligned}
+a_{p+q}&=q r^q\\
+&=q\left(\frac qp\right)^{q/(p-q)}\\
+&=\left(\frac{q^p}{p^q}\right)^{1/(p-q)}.
+\end{aligned}
+$$
+
+This is the printed quotient (division), not a product. If a negative common ratio is permitted, solve $r^{p-q}=q/p$ for all admissible real signs; the positive-root expression alone need not describe every case.

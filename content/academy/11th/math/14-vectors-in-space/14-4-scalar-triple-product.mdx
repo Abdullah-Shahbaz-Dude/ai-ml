@@ -22,6 +22,10 @@ $$
 
 ### 14.4.1 The Volume of the Parallelepiped
 
+![A parallelepiped has base spanned by u,v and height equal to the absolute projection of w along the unit normal to their plane.](/academy/11th/math/14-vectors-in-space/figures/triple-product-base-height.svg)
+
+First use a cross product to obtain base area and normal direction, then use a dot product to obtain the signed perpendicular height contribution. The scalar triple product is oriented volume: its absolute value is the ordinary nonnegative volume.
+
 The scalar triple product represents the volume of the parallelepiped having $\underline{u}, \underline{v},$ and $\underline{w}$ as its coterminous edges.
 
 From the definition of the dot and cross products:
@@ -49,6 +53,10 @@ $$
 $$
 
 ### 14.4.2 The Volume of the Tetrahedron
+
+![A tetrahedron from three common-origin edges has triangular base half of corresponding parallelogram, and one third of its prism volume.](/academy/11th/math/14-vectors-in-space/figures/tetrahedron-sixth-volume.svg)
+
+For the same three common-origin edges, the tetrahedron uses half the parallelogram base area and one third of the corresponding prism volume. This gives the factor one sixth.
 
 A tetrahedron $ABCD$ with coterminous edges $\overrightarrow{AB} = \underline{u}$, $\overrightarrow{AC} = \underline{v}$, and $\overrightarrow{AD} = \underline{w}$ is a pyramid whose base is a triangle.
 
@@ -104,6 +112,8 @@ $$
 \underline{u} \cdot (\underline{v} \times \underline{w}) = (\underline{u} \times \underline{v}) \cdot \underline{w}
 $$
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-23.svg" alt="parallelogram schematic. Prove cyclic equivalence of the scalar triple product"}
+
 **Proof**
 
 Let $\underline{u} = a_1\underline{i} + b_1\underline{j} + c_1\underline{k}$, $\underline{v} = a_2\underline{i} + b_2\underline{j} + c_2\underline{k}$, and $\underline{w} = a_3\underline{i} + b_3\underline{j} + c_3\underline{k}$.
@@ -158,6 +168,8 @@ $$
 \underline{i} \cdot (\underline{j} \times \underline{k}) = \underline{j} \cdot (\underline{k} \times \underline{i}) = \underline{k} \cdot (\underline{i} \times \underline{j}) = 1
 $$
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-24.svg" alt="Given i=(1,0,0); j=(0,1,0); k=(0,0,1). Compare three cyclic scalar triple products"}
+
 **Solution**
 
 In component form:
@@ -204,6 +216,8 @@ $$
 \underline{u} = \underline{i} + 2\underline{j} - \underline{k}, \quad \underline{v} = \underline{i} - 2\underline{j} + 3\underline{k}, \quad \underline{w} = \underline{i} - 7\underline{j} - 4\underline{k}
 $$
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-25.svg" alt="Vectors from a shared origin: u (1, 2, −1), v (1, −2, 3), w (1, −7, −4). Find parallelepiped volume"}
+
 **Solution**
 
 $$
@@ -227,6 +241,8 @@ $$
 #### Example 26
 
 Find the volume of the tetrahedron whose vertices are $A(2, 1, 8)$, $B(3, 2, 9)$, $C(2, 1, 4)$, and $D(3, 3, 0)$.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-26.svg" alt="Given coordinates A (2, 1, 8), B (3, 2, 9), C (2, 1, 4), D (3, 3, 0). Find tetrahedron volume"}
 
 **Solution**
 
@@ -261,7 +277,23 @@ $$
 \therefore \text{Volume of Tetrahedron} = \frac{1}{6}(4) = \frac{2}{3} \text{ cubic units}
 $$
 
+### Try scalar triple products and volumes
+
+:::practice-question{group="exercise-14-4" number="1"}
+
+:::practice-question{group="exercise-14-4" number="2"}
+
+:::practice-question{group="exercise-14-4" number="6"}
+
+:::practice-question{group="exercise-14-4" number="7"}
+
+:::practice-question{group="exercise-14-4" number="9"}
+
+:::practice-question{group="exercise-14-4" number="10"}
+
 ### 14.4.4 Coplanar Vectors and Condition for Coplanarity of Three Vectors
+
+When all three vectors lie in a common plane, the height measured normal to that plane is zero. A zero determinant therefore detects coplanarity, including degenerate cases where the base vectors are parallel.
 
 Vectors are **coplanar** if they lie in the same geometric plane or can be shifted to lie parallel to the same plane.
 
@@ -287,6 +319,8 @@ $$
 #### Example 27
 
 Prove that the four points $A(-3, 5, -4)$, $B(-1, 1, 1)$, $C(-1, 2, 2)$, and $D(-3, 4, -5)$ are coplanar.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-27.svg" alt="Given coordinates A (−3, 5, −4), B (−1, 1, 1), C (−1, 2, 2), D (−3, 4, −5). Test the points for coplanarity"}
 
 **Proof**
 
@@ -323,6 +357,8 @@ Since the scalar triple product is zero, the volume of the parallelepiped formed
 
 Find the value of $\alpha$ so that the vectors $\alpha\underline{i} + \underline{j}$, $\underline{i} + \underline{j} + 3\underline{k}$, and $2\underline{i} + \underline{j} - 2\underline{k}$ are coplanar.
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-28.svg" alt="Given u=(α,1,0); v=(1,1,3); w=(2,1,−2). Determine α for coplanarity"}
+
 **Solution**
 
 Let $\underline{u} = \alpha\underline{i} + \underline{j} + 0\underline{k}$, $\underline{v} = \underline{i} + \underline{j} + 3\underline{k}$, and $\underline{w} = 2\underline{i} + \underline{j} - 2\underline{k}$.
@@ -346,11 +382,25 @@ $$
 -5\alpha - 1(-8) = 0 \implies -5\alpha + 8 = 0 \implies 5\alpha = 8 \implies \alpha = \frac{8}{5}
 $$
 
+### Try coplanarity
+
+:::practice-question{group="exercise-14-4" number="3"}
+
+:::practice-question{group="exercise-14-4" number="4"}
+
+:::practice-question{group="exercise-14-4" number="5"}
+
+:::practice-question{group="exercise-14-4" number="8"}
+
 ### 14.4.5 Applications of Vectors in Real World
+
+A component vector is useful whenever different quantities share a consistent basis or item order. Forces use spatial axes; revenue and profit examples use item categories. Their dot product pairs matching entries, while torque uses a spatial cross product.
 
 #### Example 29
 
 A plumber exerts a force of 30 pounds along the negative $y$-axis on a lever connected to a machine. The pivot point of the lever is at the origin $(0, 0, 0)$, and the force is applied at the point $(1.2\text{ ft}, 0.5\text{ ft}, 0\text{ ft})$. Determine the torque produced by this force about the pivot point.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-29.svg" alt="Given O=(0,0,0), P=(1.2,0.5,0) ft, F=(0,−30,0) lb. Find torque about the pivot. Pivot-to-application arm and force are schematic."}
 
 **Solution**
 
@@ -383,6 +433,8 @@ Thus, the torque has a magnitude of 36 foot-pounds directed along the negative $
 
 During building construction, a crane exerts a force to pull a concrete block, represented by the vector $\underline{F} = [4500, 3300, 2140]$ Newtons. Each component corresponds to the force exerted along the $x, y,$ and $z$ axes, respectively. What is the magnitude of this force?
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-30.svg" alt="Vectors from a shared origin: F (4500, 3300, 2140). Find magnitude in newtons"}
+
 **Solution**
 
 Using the formula for the magnitude of a vector in three-dimensional space:
@@ -405,6 +457,8 @@ The magnitude of the force exerted by the crane is approximately $5976.59\text{ 
 
 The components of $\underline{u} = 300\underline{i} + 250\underline{j} + 180\underline{k}$ represent the respective numbers of jackets, shoes, and handbags sold at a store. The components of $\underline{v} = 3500\underline{i} + 4200\underline{j} + 6840\underline{k}$ represent the respective prices (in rupees) per unit for each product. Find $\underline{u} \cdot \underline{v}$ and explain what the result tells us in real life.
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-31.svg" alt="Given items jackets: 300 units, Rs 3500 each, shoes: 250 units, Rs 4200 each, handbags: 180 units, Rs 6840 each. Find total revenue"}
+
 **Solution**
 
 The dot product of $\underline{u}$ and $\underline{v}$ is:
@@ -416,3 +470,16 @@ $$
 $$
 
 The result $\underline{u} \cdot \underline{v} = 3,331,200$ tells us that the total revenue generated from selling all three products is **Rs. 3,331,200**.
+
+
+### Try applications
+
+:::practice-question{group="exercise-14-4" number="11"}
+
+:::practice-question{group="exercise-14-4" number="12"}
+
+:::practice-question{group="exercise-14-4" number="13"}
+
+:::practice-question{group="exercise-14-4" number="14"}
+
+:::practice-question{group="exercise-14-4" number="15"}

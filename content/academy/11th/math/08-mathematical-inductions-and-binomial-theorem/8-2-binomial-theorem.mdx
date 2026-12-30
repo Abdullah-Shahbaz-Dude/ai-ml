@@ -21,6 +21,10 @@ The right-hand sides of (i) and (ii) are called the **binomial expansions** of $
 
 In general, the formula for expanding a binomial raised to any positive integer power $n$ is known as the **Binomial Theorem for positive integral index $n$**.
 
+![Three binomial factors each supply a or b; three different choices of one b give the same product a squared b.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/binomial-picking.svg)
+
+Multiplying brackets means choosing one entry from each bracket. Different choices can produce the same powers, which is why the coefficient counts combinations from the chapter just studied.
+
 ### Statement of the Binomial Theorem
 
 For any positive integer $n$ and any real (or complex) numbers $a$ and $b$:
@@ -125,12 +129,16 @@ When expanding $(a + b)^n = \underbrace{(a + b)(a + b) \dots (a + b)}_{n \text{ 
 
 ---
 
+![In expansion of (a+b)^4, as power of a decreases from four to zero, power of b increases from zero to four.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/binomial-exponent-balance.svg)
+
+Keep track of the two exponents independently. The total number of picked factors is fixed, even when the exponent of one variable is reduced by a negative power inside the substituted binomial.
+
 ### 8.2.3 Key Properties and the General Term
 
 The coefficients $\begin{pmatrix} n \\ 0 \end{pmatrix}, \begin{pmatrix} n \\ 1 \end{pmatrix}, \begin{pmatrix} n \\ 2 \end{pmatrix}, \dots, \begin{pmatrix} n \\ n \end{pmatrix}$ are called the **binomial coefficients**.
 
 The expansion of $(a + b)^n$ exhibits the following universal properties:
-1. **Total Number of Terms:** The expansion contains exactly $(n + 1)$ terms—one more than its index.
+1. **Total Number of Terms:** The formal binomial expansion contains $(n+1)$ terms before any special-value substitutions or simplifications.
 2. **Sum of Exponents:** In each term, the sum of the exponents of $a$ and $b$ is constant and equal to $n$:
    $$
    (n - r) + r = n
@@ -154,6 +162,8 @@ The expansion of $(a + b)^n$ exhibits the following universal properties:
 #### Example 13
 
 Expand $\left(\dfrac{a}{2} - \dfrac{2}{a}\right)^6$ and also find its general term.
+
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-13.svg" alt="Given expression (a/2 − 2/a)⁶; Find expansion and general term."}
 
 **Solution**
 
@@ -196,6 +206,8 @@ $$
 
 Evaluate $(9.9)^5$ using the binomial theorem.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-14.svg" alt="Given expression (9.9)⁵; Evaluate."}
+
 **Solution**
 
 Express $9.9$ as $(10 - 0.1)$:
@@ -222,6 +234,8 @@ Find the specified term in the expansion of $\left(\dfrac{3}{2}x - \dfrac{1}{3x}
 **(ii)** the fifth term  
 **(iii)** the sixth term from the end  
 **(iv)** the coefficient of the term involving $x^{-1}$  
+
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-15.svg" alt="Given expression (3x/2 − 1/(3x))¹¹; Find specified terms and coefficient."}
 
 **Solution**
 
@@ -298,6 +312,26 @@ In the expansion of $(a + b)^n$, the total number of terms is $(n + 1)$. The pos
 
 ---
 
+![Even degree has one middle term; odd degree has two central terms in the formal expansion.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/binomial-middle-positions.svg)
+
+Count the positions from the first term, indexed by $r=0$. The term number is $r+1$, not $r$. An odd number of formal terms has one middle position; an even number has two.
+
+### Practice expansion and coefficient selection
+
+:::practice-question{group="exercise-8-2" number="1"}
+
+:::practice-question{group="exercise-8-2" number="2"}
+
+:::practice-question{group="exercise-8-2" number="3"}
+
+:::practice-question{group="exercise-8-2" number="4"}
+
+:::practice-question{group="exercise-8-2" number="5"}
+
+:::practice-question{group="exercise-8-2" number="6"}
+
+:::practice-question{group="exercise-8-2" number="7"}
+
 ### Worked Example: Middle Term and Term Independent of $x$
 
 #### Example 16
@@ -306,6 +340,8 @@ Find the following in the expansion of $\left(\dfrac{x}{2} + \dfrac{2}{x^2}\righ
 
 **(i)** the term independent of $x$  
 **(ii)** the middle term  
+
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-16.svg" alt="Given expression (x/2 + 2/x²)¹²; Independent of x; middle term."}
 
 **Solution**
 
@@ -377,6 +413,12 @@ Setting specific values for $a$ and $b$ in $(a + b)^n = \sum_{r=0}^n \begin{pmat
 
 ---
 
+### Practice middle and independent terms
+
+:::practice-question{group="exercise-8-2" number="8"}
+
+:::practice-question{group="exercise-8-2" number="9"}
+
 ### Worked Example: Sum of Weighted Coefficients
 
 #### Example 17
@@ -385,6 +427,8 @@ Show that:
 $$
 \begin{pmatrix} n \\ 1 \end{pmatrix} + 2\begin{pmatrix} n \\ 2 \end{pmatrix} + 3\begin{pmatrix} n \\ 3 \end{pmatrix} + \dots + n\begin{pmatrix} n \\ n \end{pmatrix} = n \cdot 2^{n-1}
 $$
+
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-17.svg" alt="Given expression Σ r·C(n,r); Prove n·2ⁿ⁻¹."}
 
 **Solution**
 
@@ -403,3 +447,6 @@ $$
 $$
 
 This completes the proof.
+
+
+:::practice-question{group="exercise-8-2" number="10"}

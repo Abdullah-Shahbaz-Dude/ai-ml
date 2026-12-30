@@ -4,25 +4,58 @@
       "number": 1,
       "statement": "Find the multiplicative inverse of each complex number.",
       "parts": [
-        { "label": "i", "text": "$(-4, 7)$" },
-        { "label": "ii", "text": "$(\\sqrt{2}, -\\sqrt{5})$" },
-        { "label": "iii", "text": "$(1, 0)$" }
-      ]
+        {
+          "label": "i",
+          "text": "$(-4, 7)$"
+        },
+        {
+          "label": "ii",
+          "text": "$(\\sqrt{2}, -\\sqrt{5})$"
+        },
+        {
+          "label": "iii",
+          "text": "$(1, 0)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q1-inverse.svg",
+        "alt": "Given three complex numbers in ordered pair form; find a multiplicative inverse for each."
+      }
     },
     {
       "number": 2,
       "statement": "Separate the real and imaginary parts (write as a + bi).",
       "parts": [
-        { "label": "i", "text": "$\\dfrac{2-7i}{4+5i}$" },
-        { "label": "ii", "text": "$\\dfrac{(-2+3i)^2}{1+i}$" },
-        { "label": "iii", "text": "$\\dfrac{i}{1+i}$" },
-        { "label": "iv", "text": "$\\dfrac{(4+3i)^2}{4-3i}$" }
-      ]
+        {
+          "label": "i",
+          "text": "$\\dfrac{2-7i}{4+5i}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\dfrac{(-2+3i)^2}{1+i}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\dfrac{i}{1+i}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\dfrac{(4+3i)^2}{4-3i}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q2-division.svg",
+        "alt": "Four source quotients with an unknown real and imaginary output."
+      }
     },
     {
       "number": 3,
       "statement": "Prove that $z=\\bar{z}$ if and only if $z$ is real.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q3-self-conjugate.svg",
+        "alt": "Complex plane with a point marked z and a question about equality with its conjugate, no reflected point given."
+      }
     },
     {
       "number": 4,
@@ -36,38 +69,77 @@
           "label": "ii",
           "text": "$\\dfrac{z-\\bar{z}}{2i}=\\operatorname{Im}(z)$"
         },
-        { "label": "iii", "text": "$|z|^2=z\\,\\bar{z}$" }
-      ]
+        {
+          "label": "iii",
+          "text": "$|z|^2=z\\,\\bar{z}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q4-conjugate-identities.svg",
+        "alt": "Given arbitrary complex number and conjugate; three operations whose identities are to be proved."
+      }
     },
     {
       "number": 5,
-      "statement": "If $z_1=2+i$, $z_2=3-2i$, $z_3=1+3i$, express $\\dfrac{z_1z_3}{z_2}$ in the form $a+ib$.",
-      "parts": []
+      "statement": "If $z_1=2+i$, $z_2=3-2i$, $z_3=1+3i$, express $\\dfrac{\\overline{z_1z_3}}{z_2}$ in the form $a+ib$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q5-product-conjugate.svg",
+        "alt": "Given z1, z2, z3 and conjugate of the product z1 z3 divided by z2; final real and imaginary parts unknown."
+      }
     },
     {
       "number": 6,
       "statement": "If $z_1=2+7i$ and $z_2=-5+3i$, evaluate the following.",
       "parts": [
-        { "label": "i", "text": "$|2z_1-4z_2|$" },
-        { "label": "ii", "text": "$|3z_1+2z_2|$" },
-        { "label": "iii", "text": "$|-7z_2+2\\bar{z_2}|$" },
-        { "label": "iv", "text": "$|(z_1+z_2)^3|$" }
-      ]
+        {
+          "label": "i",
+          "text": "$|2z_1-4z_2|$"
+        },
+        {
+          "label": "ii",
+          "text": "$|3z_1+2\\overline{z_1}|$"
+        },
+        {
+          "label": "iii",
+          "text": "$|-7z_2+2\\bar{z_2}|$"
+        },
+        {
+          "label": "iv",
+          "text": "$|(z_1+z_2)^3|$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q6-modulus.svg",
+        "alt": "Given z1=2+7i and z2=−5+3i plotted; all requested combinations remain unsolved."
+      }
     },
     {
       "number": 7,
       "statement": "Show that $i^{n+1}+i^{n+2}+i^{n+3}+i^{n+4}=0$, for all $n\\in\\mathbb{N}$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q7-four-successive-powers.svg",
+        "alt": "Four consecutive exponents of i; sum is the claim to prove, with no power values filled in."
+      }
     },
     {
       "number": 8,
       "statement": "Find the least positive value of $n$, if $\\left(\\dfrac{1+i}{1-i}\\right)^{2n}=1$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q8-least-n.svg",
+        "alt": "Given the quotient (1+i)/(1−i) raised to 2n, find the first positive n for the expression to equal one."
+      }
     },
     {
       "number": 9,
       "statement": "Show that for $n\\in\\mathbb{N}$, $n>4$, we have $i^n=i^r$, where $r$ is the remainder when $n$ is divided by $4$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-1-q9-remainder.svg",
+        "alt": "Divide an arbitrary exponent n by 4, with quotient and remainder unknown."
+      }
     }
   ]
 }

@@ -223,7 +223,15 @@ function buildAcademyRouteCatalog(): AcademyRouteCatalog {
             questionsSlugTheory.push({ ...base, qSlug });
 
             const question = manifest?.questions?.find((x) => x.number === qNum);
-            const parts = question?.parts ?? [];
+            const parts = [...(question?.parts ?? [])];
+            // Preserve a previous published extra-practice URL, without
+            // adding an eighth part to the corrected printed exercise.
+            if (grade === "11th" && subject === "math" && moduleUrl === "complex-numbers" &&
+              lessonSlug === "exercise-1-5" && qNum === 2 && !parts.some(p => p.label.toLowerCase() === "viii") &&
+              academyExists(grade, subject, unit.name, lessonSlug, "q2", "p-viii.mdx") &&
+              hasAuthoredQuestionSolution(academyReadUtf8Sync(grade, subject, unit.name, lessonSlug, "q2", "p-viii.mdx"))) {
+              parts.push({ label: "viii" });
+            }
             for (const p of parts) {
               const partLabel = String(p.label ?? "").trim().toLowerCase();
               if (!partLabel) continue;

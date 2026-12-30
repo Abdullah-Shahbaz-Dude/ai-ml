@@ -1,32 +1,7 @@
 ---
-title: "Question 10 — Comprehensive Conceptual Explanation"
-description: "Why quadratic functions fail both injectivity and surjectivity on real numbers."
+title: "Reading the horizontal-line tests"
 ---
 
-### Deep-Dive Analysis: Quadratic Polynomials and Bijectivity Failure
+The cubic crosses the horizontal axis three times, failing one-to-one. Its opposite unbounded ends and continuity ensure every horizontal level is met.
 
-#### 1. Geometric Symmetry and Injectivity Failure
-The graph of $g(x) = x^2 - 3x$ is a parabola opening upward:
-- **Axis of Symmetry**: $x = -\frac{b}{2a} = -\frac{-3}{2(1)} = 1.5$.
-- Because parabolas are symmetric across their axis of symmetry, any horizontal line positioned above the vertex will intersect the curve at **two distinct points**:
-  $$
-  x_1 = 1.5 - d \quad \text{and} \quad x_2 = 1.5 + d \implies x_1 + x_2 = 3
-  $$
-- Both symmetric inputs produce identical outputs (e.g., $x=0$ and $x=3$, or $x=1$ and $x=2$).
-- Thus, quadratic functions defined on all of $\mathbb{R}$ **always fail the Horizontal Line Test** and can never be injective.
-
----
-
-#### 2. The Vertex and Surjectivity Failure
-Completing the square on $g(x)$:
-$$
-g(x) = \left(x - \frac{3}{2}\right)^2 - \frac{9}{4}
-$$
-Because any squared real quantity is non-negative:
-$$
-\left(x - \frac{3}{2}\right)^2 \ge 0 \implies g(x) \ge -\frac{9}{4}
-$$
-- The lowest point (vertex) on the parabola is $\left(\frac{3}{2}, -\frac{9}{4}\right)$.
-- Any value below $-\frac{9}{4}$ (such as $-3$, $-5$, $-100$) can never be achieved by real inputs.
-- Therefore, the range is restricted to $\left[-\frac{9}{4}, \infty\right)$, leaving an entire infinite interval $\left(-\infty, -\frac{9}{4}\right)$ of the co-domain empty.
-- This is why $g$ fails surjectivity on $\mathbb{R}$.
+![Cubic x³−3x goes from negative infinity to positive infinity, repeated zeros at −√3,0,√3.](/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q10-cubic-solution.svg)

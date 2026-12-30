@@ -1,0 +1,43 @@
+---
+title: "Exercise 14.4 — Question 7 (ii)"
+description: "Volume of tetrahedron with vertices (2,1,8), (3,2,9), (2,1,4), (3,3,10)."
+---
+
+### (ii) Vertices $A(2, 1, 8)$, $B(3, 2, 9)$, $C(2, 1, 4)$, and $D(3, 3, 10)$
+
+## Solution
+
+Compute the three edge vectors radiating from $A(2, 1, 8)$:
+
+$$
+\begin{aligned}
+\overrightarrow{AB} &= (3 - 2)\mathbf{i} + (2 - 1)\mathbf{j} + (9 - 8)\mathbf{k} = \mathbf{i} + \mathbf{j} + \mathbf{k} \\
+\overrightarrow{AC} &= (2 - 2)\mathbf{i} + (1 - 1)\mathbf{j} + (4 - 8)\mathbf{k} = 0\mathbf{i} + 0\mathbf{j} - 4\mathbf{k} \\
+\overrightarrow{AD} &= (3 - 2)\mathbf{i} + (3 - 1)\mathbf{j} + (10 - 8)\mathbf{k} = \mathbf{i} + 2\mathbf{j} + 2\mathbf{k}
+\end{aligned}
+$$
+
+Evaluate their scalar triple product (expanding along the second row):
+
+$$
+\begin{aligned}
+[\overrightarrow{AB}\;\overrightarrow{AC}\;\overrightarrow{AD}]
+&= \begin{vmatrix}
+1 & 1 & 1 \\
+0 & 0 & -4 \\
+1 & 2 & 2
+\end{vmatrix} \\
+&= -(-4)\begin{vmatrix} 1 & 1 \\ 1 & 2 \end{vmatrix} \\
+&= 4(2 - 1) = 4
+\end{aligned}
+$$
+
+Divide by $6$:
+
+$$
+V = \frac{1}{6}|4| = \frac{4}{6} = \frac{2}{3} \text{ cubic units}
+$$
+
+$$
+\boxed{V = \frac{2}{3}\text{ cubic units}}
+$$

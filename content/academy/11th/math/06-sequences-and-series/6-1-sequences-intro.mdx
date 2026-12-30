@@ -26,16 +26,20 @@ In example (i), every number (except 5) is formed by adding 6 to the previous nu
 
 ## 6.1 Sequence
 
-A **sequence** is a function whose domain is the set $\mathbb{N}$ of all natural numbers, whereas the range may be any subset of real numbers or complex numbers.
+A **sequence** is a function assigning one value to each consecutive positive-integer index. An infinite sequence has domain $\mathbb{N}$; a finite sequence has domain $\{1,2,\ldots,n\}$. Its values may be real or complex.
 
 The numbers in a sequence are called its **terms**. We denote the first term of a sequence as $a_1$, second term as $a_2$ and so on. The $n^{th}$ term of a sequence is denoted by $a_n$, which may also be referred to as the **general term** of the sequence, and the terms immediately preceding it are called the $(n-1)^{th}$ term, the $(n-2)^{nd}$ term and so on.
+
+![Natural-number positions map to values of a sequence; 2 and 4 are different positions even if some values repeat.](/academy/11th/math/06-sequences-and-series/figures/sequence-as-function.svg)
+
+Read the index as a position and the term as the value at that position. Changing the position does not necessarily change the value. A sequence therefore differs from an unordered set.
 
 ### 6.1.1 Finite and Infinite Sequences
 
 1. **Finite Sequence:** A sequence which consists of a finite number of terms is called a finite sequence. For example, $2, 5, 8, 11, 14, 17, 20, 23$ is a finite sequence of 8 terms.
 2. **Infinite Sequence:** A sequence which consists of an infinite number of terms is called an infinite sequence. For example, $3, 10, 17, 24, \dots$ is an infinite sequence, or more generally as $3, 10, 17, 24, \dots, 7n - 4, \dots$ to show how each term was generated.
 
-> **Note:** If a sequence is given, then we can find its $n^{th}$ term and if the $n^{th}$ term of a sequence is given then we can find the terms of the sequence.
+> **Note:** Given a general rule, substitute each index to obtain its term. A finite list of terms can suggest a rule, but more than one rule may fit those terms without additional information.
 
 ---
 
@@ -45,6 +49,8 @@ Find the first four terms of the following sequences whose $n^{th}$ terms are gi
 (i) $a_n = 3n + 1$
 
 (ii) $a_n = 3n^2 - 3$
+
+:::question-visual{src="/academy/11th/math/06-sequences-and-series/figures/example-1.svg" alt="First source rule a_n=3n+1; the outputs at n=1,2,3,4 are left blank."}
 
 **Solution:**
 
@@ -99,3 +105,12 @@ Sequences of numbers are also called **progressions**. Depending on the pattern,
 (i) **Arithmetic progression (A.P.)**  
 (ii) **Geometric progression (G.P.)**  
 (iii) **Harmonic progression (H.P.)**
+
+
+:::practice-question{group="exercise-6-1" number="1"}
+
+:::practice-question{group="exercise-6-1" number="2"}
+
+:::practice-question{group="exercise-6-1" number="3"}
+
+:::practice-question{group="exercise-6-1" number="4"}

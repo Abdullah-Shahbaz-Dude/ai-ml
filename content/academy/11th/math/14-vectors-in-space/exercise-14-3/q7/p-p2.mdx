@@ -1,0 +1,26 @@
+---
+title: "Exercise 14.3 — Question 7 (ii)"
+description: "Prove u x v = - v x u from definition."
+---
+
+### (ii) Prove $\mathbf{u} \times \mathbf{v} = -(\mathbf{v} \times \mathbf{u})$
+
+## Solution
+
+If either $\mathbf{u} = \mathbf{0}$, $\mathbf{v} = \mathbf{0}$, or $\mathbf{u} \parallel \mathbf{v}$, both sides equal $\mathbf{0}$.
+
+Otherwise, let $\theta$ ($0 < \theta < \pi$) be the angle between $\mathbf{u}$ and $\mathbf{v}$:
+- Both $\mathbf{u} \times \mathbf{v}$ and $\mathbf{v} \times \mathbf{u}$ have the exact same magnitude $|\mathbf{u}||\mathbf{v}|\sin\theta$.
+- By the **right-hand rule**, curling the right-hand fingers from $\mathbf{u}$ to $\mathbf{v}$ gives unit normal $\hat{\mathbf{n}}$ perpendicular to the plane of $\mathbf{u}$ and $\mathbf{v}$, whereas curling from $\mathbf{v}$ to $\mathbf{u}$ reverses the sense of rotation and points the thumb in the opposite direction $-\hat{\mathbf{n}}$.
+
+Therefore:
+
+$$
+\mathbf{v} \times \mathbf{u} = (|\mathbf{v}||\mathbf{u}|\sin\theta)(-\hat{\mathbf{n}}) = -(|\mathbf{u}||\mathbf{v}|\sin\theta)\,\hat{\mathbf{n}} = -(\mathbf{u} \times \mathbf{v})
+$$
+
+Multiplying by $-1$ gives:
+
+$$
+\mathbf{u} \times \mathbf{v} = -\mathbf{v} \times \mathbf{u}
+$$

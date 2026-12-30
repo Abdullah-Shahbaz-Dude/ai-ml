@@ -28,6 +28,10 @@ A solution of the system (i) other than $(0,0,0)$ is called a **non-trivial solu
 
 ### 4.9.1 Solution of System of Homogeneous Linear Equations by Gaussian Elimination Method
 
+![Two distinct lines through the origin have only the zero solution; two coincident lines have infinitely many solutions through the origin.](/academy/11th/math/04-matrices-and-determinants/figures/homogeneous-origin.svg)
+
+The zero vector always satisfies a homogeneous system. Nonzero solutions occur precisely when at least one variable is free.
+
 The Gaussian elimination method is named after the German mathematician Carl Friedrich Gauss (1777–1855). In this method, the augmented matrix of the system is reduced to echelon form using elementary row operations, and then the solution is obtained by back-substitution.
 
 #### Example 14
@@ -41,6 +45,8 @@ x + 2y + z &= 0 \\
 4x + 3y + 2z &= 0
 \end{align*}
 $$
+
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-14.svg" alt="Given matrix or coefficient array for example 14; Solve using Gaussian elimination. No solution supplied."}
 
 **Solution**
 
@@ -99,6 +105,8 @@ x_1 + 3x_2 - x_3 &= 0
 \end{align*}
 $$
 
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-15.svg" alt="Given matrix or coefficient array for example 15; Solve homogeneous system. No solution supplied."}
+
 **Solution**
 
 The augmented matrix is
@@ -155,3 +163,6 @@ From above examples we observe that:
 
 *   **Rule - I:** Homogeneous system of linear equation has only trivial solution if $\text{rank of } A = \text{number of variables}$.
 *   **Rule - II:** Homogeneous system of linear equation has non-trivial solution if $\text{rank of } A < \text{number of variables}$.
+
+
+:::practice-question{group="exercise-4-3" number="6"}

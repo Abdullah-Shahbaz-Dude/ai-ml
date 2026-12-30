@@ -8,6 +8,8 @@ import {
 } from "@/lib/content/academyPaths";
 import { isPublishedAcademyLesson, isPublishedAcademySource, readAcademyQuestionSource, canonicalAcademyPartSlug } from "@/lib/content/academyIndexability";
 import { isAcademyAuxiliaryMdx } from "@/lib/content/academy";
+import { isNationalBoardReader } from "@/lib/content/academicReader";
+import { hasAuthoredQuestionSolution } from "@/lib/content/academySolutionStatus";
 import { getAcademyGradeMeta } from "@/lib/content/academyMetadata";
 import {
   ACADEMY_TRACKS,
@@ -46,6 +48,7 @@ function parseNumericPrefix(input: string): { num?: number; rest: string } {
 type QuestionsManifest = {
   questions?: Array<{
     number: number;
+    statement?: string;
     parts?: Array<{ label: string; text: string }>;
   }>;
 };
@@ -221,14 +224,21 @@ export async function GET() {
               (f) =>
                 f.isFile() &&
                 f.name.endsWith(".mdx") &&
-                !isAcademyAuxiliaryMdx(f.name),
+                (!isAcademyAuxiliaryMdx(f.name) ||
+                  (!track && (subject === "physics" || subject === "computer") &&
+                    isNationalBoardReader(grade, subject, moduleOnDisk) && f.name.startsWith("questions-"))),
             )
             .map((f) => f.name);
 
           for (const lessonFile of lessonFiles) {
             const lessonSlug = lessonFile.replace(/\.mdx?$/, "");
             const lessonPath = `${subjectUrl}/${encodeURIComponent(moduleParam)}/${encodeURIComponent(lessonSlug)}`;
-            if (await isPublishedAcademyLesson(grade, subject, moduleOnDisk, lessonSlug)) add(lessonPath, 0.75, "monthly");
+            const auxiliaryRootOnly = lessonSlug.startsWith("questions-");
+            const publishedLesson = await isPublishedAcademyLesson(grade, subject, moduleOnDisk, lessonSlug);
+            // Published chapter-end groups are internal containers; only
+            // canonical authored qN roots are discovery URLs.
+            if (auxiliaryRootOnly && !publishedLesson) continue;
+            if (publishedLesson && !auxiliaryRootOnly) add(lessonPath, 0.75, "monthly");
 
             // Only /academy/[grade]/... routes expose question and part pages.
             if (track) continue;
@@ -260,14 +270,28 @@ export async function GET() {
             const questions = manifest?.questions ?? [];
             for (const q of questions) {
               if (typeof q?.number !== "number" || q.number <= 0) continue;
+              if (auxiliaryRootOnly && (!Number.isInteger(q.number) ||
+                !q.statement?.trim() ||
+                /\b(?:content|solution|theory|part solution) coming soon\b|write (?:the )?full solution here|replace this with (?:the )?worked solution|create this file:/i.test(q.statement))) continue;
 
               const qPath = `${lessonPath}/q${q.number}`;
               const solution = await readAcademyQuestionSource(grade, subject, moduleOnDisk, lessonSlug, q.number, "solution");
+              if (auxiliaryRootOnly) {
+                if (hasAuthoredQuestionSolution(solution) && isPublishedAcademySource(solution, "solution")) add(qPath, 0.7, "monthly");
+                continue;
+              }
               if (isPublishedAcademySource(solution, "solution")) add(qPath, 0.7, "monthly");
               const theory = await readAcademyQuestionSource(grade, subject, moduleOnDisk, lessonSlug, q.number, "theory");
               if (isPublishedAcademySource(theory, "theory")) add(`${qPath}/theory`, 0.7, "monthly");
 
-              const parts = q.parts ?? [];
+              const parts = [...(q.parts ?? [])];
+              // The earlier site published this supplemental practice part;
+              // retain its canonical discovery URL without altering the
+              // supplied textbook's seven-part question manifest.
+              if (grade === "11th" && subject === "math" && moduleParam === "complex-numbers" &&
+                lessonSlug === "exercise-1-5" && q.number === 2 && !parts.some(p => p.label.toLowerCase() === "viii")) {
+                parts.push({ label: "viii", text: "" });
+              }
               for (const p of parts) {
                 const label = String(p?.label ?? "").trim();
                 if (!label) continue;

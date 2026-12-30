@@ -5,13 +5,9 @@ order: 1
 exercise: false
 ---
 
-## INTRODUCTION
+## Start with getting closer
 
-In mathematics, the concept of limit and continuity is foundational in understanding the behaviour of functions and sequences, especially when applied to real-world scenarios. This unit introduces and explores how to demonstrate and find the limit of a sequence and a function, understand continuous and discontinuous functions, and apply these concepts in various contexts such as economics, finance, and natural sciences.
-
-The concept of the limit of a function is the basis on which the entire structure of calculus rests. Before examining the formal definition of the limit of a function, it is necessary to establish a clear understanding of the following foundational phrases.
-
----
+Imagine choosing inputs closer and closer to a number. The corresponding outputs might settle near one value, even if there is no value at the target input itself. A limit describes this nearby behavior, and continuity asks whether the actual point agrees with it.
 
 ## 12.1.1 Meaning of the Phrase "$x$ approaches zero"
 
@@ -20,6 +16,10 @@ Suppose a sequence $x_n = \frac{1}{n^2}$ assumes values as:
 $$
 1, \; \frac{1}{2^2}, \; \frac{1}{3^2}, \; \frac{1}{4^2}, \; \dots, \; \frac{1}{n^2}, \; \dots
 $$
+
+![Bars of length 1, 1/4, 1/9, 1/16 and 1/25 decrease towards zero as the index increases.](/academy/11th/math/12-limit-and-continuity/figures/sequence-shrinking.svg)
+
+The sequence is $1/n^2$: the second term is $1/4$, the third is $1/9$, and so on.
 
 We can see that the sequence $x_n = \frac{1}{n^2}$ becomes smaller and smaller as $n$ increases and can be made as small as we please by taking $n$ sufficiently large. In other words, $x_n = \frac{1}{n^2}$ becomes closer and closer to $0$ as $n$ becomes large.
 
@@ -33,6 +33,8 @@ $$
 1, \; 10, \; 10^2, \; 10^3, \; \dots, \; 10^n, \; \dots
 $$
 
+![Sequence powers of ten written as increasing values 1, 10, 100, 1000, and then continue without bound.](/academy/11th/math/12-limit-and-continuity/figures/sequence-growing.svg)
+
 It is clear that the sequence $x_n$ becomes larger and larger as $n$ increases and can be made as large as we please by taking $n$ sufficiently large. This unending increase of the sequence $x_n$ is symbolically written as:
 
 $$
@@ -44,6 +46,8 @@ and is read as "$x_n$ approaches infinity" or "$x_n$ tends to infinity" as $n \t
 ## 12.1.3 Meaning of the Phrase "$x$ approaches $a$"
 
 Symbolically it is written as "$x \to a$", which means that $x$ is sufficiently close to $a$ but different from the number $a$, from both the left and right sides of $a$. That is, $|x - a|$ becomes smaller and smaller as we please, but $x - a \ne 0$.
+
+![Values from left and right move progressively nearer to an excluded point a while maintaining a nonzero distance.](/academy/11th/math/12-limit-and-continuity/figures/approach-never-equals.svg)
 
 > [!NOTE]
 > **Point to remember:**
@@ -60,7 +64,9 @@ Consider a circle of unit radius which circumscribes a square ($4$-sided regular
 - Bisecting the arcs between the vertices of the square, we obtain an inscribed $8$-sided regular polygon. Its area is $2\sqrt{2} \approx 2.828$ square units, which is closer to the area of the circum-circle.
 - A further bisection of the arcs gives an inscribed $16$-sided regular polygon with area $3.061$ square units, which is even closer to the area of the circle.
 
-It follows that as $n$, the number of sides of the inscribed regular polygon, increases indefinitely, the area of the polygon increases and approaches $3.142$, which is the area of the unit circle.
+![Equal unit circles contain inscribed regular 4, 8 and 16-sided polygons; their areas approach pi as their sides increase.](/academy/11th/math/12-limit-and-continuity/figures/polygon-area-approaches-circle.svg)
+
+It follows that as $n$, the number of sides of the inscribed regular polygon, increases indefinitely, the area of the polygon increases and approaches $\pi\approx3.142$, the area of the unit circle.
 
 We express this situation by saying that the limiting value of the area of the inscribed polygon is the area of the circle as $n$ approaches infinity:
 
@@ -91,6 +97,8 @@ The table of values of $f(x)$ for different values of $x$ approaching $2$ from t
 | | $2.5$ | $15.625$ |
 | | $3$ | $27$ |
 
+![f(x)=x³ near x=2. Inputs converge toward 2; outputs from either side converge toward 8.](/academy/11th/math/12-limit-and-continuity/figures/cubic-approach-2.svg)
+
 The table shows that as $x$ gets closer and closer to $2$ (sufficiently close to $2$) from both sides, $f(x)$ gets closer and closer to $8$:
 
 $$
@@ -107,7 +115,7 @@ $$
 
 read as "the limit of $f(x)$ as $x \to a$ is $L$".
 
-It is neither desirable nor practicable to find the limit of a function by numerical approach. We must be able to evaluate a limit in some mechanical way. The theorems on limits will serve this purpose. Their proofs will be discussed in higher classes.
+Numerical values and sketches suggest a limit, but a finite sample cannot establish it. The limit laws allow us to justify the value algebraically.
 
 ## 12.1.6 Theorems on Limits of Functions
 
@@ -161,3 +169,8 @@ Let $f$ and $g$ be two functions for which $\lim_{x \to a} f(x) = L$ and $\lim_{
   *Example:* $\lim_{x \to 4} (2x - 3)^3 = \left( \lim_{x \to 4} (2x - 3) \right)^3 = (5)^3 = 125$.
 
 We conclude from the limit theorems that for polynomial and well-behaved rational functions, limits are evaluated by directly substituting the value that $x$ approaches into the function.
+
+
+### Try direct substitution where justified
+
+:::practice-question{group="exercise-12-1" number="2"}

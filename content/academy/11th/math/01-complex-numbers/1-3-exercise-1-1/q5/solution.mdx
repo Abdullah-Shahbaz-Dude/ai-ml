@@ -1,36 +1,31 @@
 ---
 title: "Exercise 1.1 — Question 5 (Solution)"
-description: "Solution steps for Question 5."
+description: "Conjugate the product, then divide."
 ---
 
 ## Solution
 
+First multiply the two numbers.
+
+$$
+z_1z_3=(2+i)(1+3i)=2+7i+3i^2=-1+7i
+$$
+
+Now take the conjugate of the entire product, as required by the overbar in the numerator.
+
+$$
+\overline{z_1z_3}=-1-7i
+$$
+
+To make the denominator real, multiply both numerator and denominator by the conjugate of $3-2i$.
+
 $$
 \begin{aligned}
-& \boxed{\text{Given } z_1=2+i,\ z_2=3-2i,\ z_3=1+3i.} \\
-\\
-& \boxed{\text{First find } z_1z_3:} \\
-\\
-& z_1z_3=(2+i)(1+3i) \\
-& = 2+6i+i+3i^2 \\
-& = 2+7i-3 = -1+7i \\
-\\
-& \boxed{\text{Now divide by } z_2 \text{ using conjugate } (3+2i):} \\
-\\
-& \frac{z_1z_3}{z_2}=\frac{-1+7i}{3-2i}\cdot\frac{3+2i}{3+2i} \\
-& = \frac{(-1+7i)(3+2i)}{(3-2i)(3+2i)} \\
-\\
-& \boxed{\text{Expand numerator:}} \\
-\\
-& (-1+7i)(3+2i) = -3-2i+21i+14i^2 \\
-& = -3+19i-14 = -17+19i \\
-\\
-& \boxed{\text{Simplify denominator:}} \\
-\\
-& (3-2i)(3+2i)=3^2+2^2=9+4=13 \\
-\\
-& \boxed{\text{Write in } a+ib \text{ form:}} \\
-\\
-& \frac{-17+19i}{13} = -\frac{17}{13}+\frac{19}{13}i
+\frac{\overline{z_1z_3}}{z_2}
+&=\frac{-1-7i}{3-2i}\cdot\frac{3+2i}{3+2i}\\
+&=\frac{-3-2i-21i-14i^2}{9+4}\\
+&=\boxed{\frac{11}{13}-\frac{23}{13}i}
 \end{aligned}
 $$
+
+The result agrees with the printed answer key. Omitting the overbar changes the expression and gives a different result.

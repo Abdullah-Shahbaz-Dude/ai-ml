@@ -1,29 +1,18 @@
 ---
 title: "Exercise 4.1 — Question 1 (ii)"
-description: "Show that A I3 = A for any 3x3 matrix."
+description: "Show that A I4 = A for a 3 by 4 matrix."
 ---
 
-## Part (ii): Proof that $A I_3 = A$
+Let $A=[a_{ij}]_{3\times4}$.
 
-:::sim{type="matrix-multiplication-lab" preset="q1-ii"}
-:::
+### Part (ii): $AI_4=A$
 
-### Step-by-Step Proof
-
-Multiplying $A$ by the $3 \times 3$ identity matrix $I_3$ on the right:
+The $j$th column of $I_4$ has a single $1$ at position $j$. It selects the $j$th column of $A$:
 
 $$
-A I_3 = \begin{bmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{bmatrix} \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+(AI_4)_{ij}=\sum_{k=1}^{4}a_{ik}\delta_{kj}=a_{ij}.
 $$
 
-Evaluating entry $(i, j)$ via the column sum:
+Again this holds for every entry of the $3\times4$ product. Therefore $\boxed{AI_4=A}$.
 
-$$
-(A I_3)_{ij} = \sum_{k=1}^3 a_{ik} \delta_{kj} = a_{i1} \delta_{1j} + a_{i2} \delta_{2j} + a_{i3} \delta_{3j} = a_{ij}
-$$
-
-Because all corresponding entries are identical:
-
-$$
-\boxed{A I_3 = A}
-$$
+Both products preserve the rectangular matrix. It is the side of multiplication, not the shape of $A$ alone, that determines the size of identity needed.

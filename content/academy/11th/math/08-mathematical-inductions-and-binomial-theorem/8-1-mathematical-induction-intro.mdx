@@ -21,9 +21,7 @@ S(n) = n^2 - n + 41
 $$
 Let us evaluate $S(n)$ for the first several natural numbers:
 
-| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **$S(n)$** | 41 | 43 | 47 | 53 | 61 | 71 | 83 | 97 | 113 | 131 | 151 |
+![Forty green tested indices give prime values, one red index 41 yields composite 1681.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/finite-tests-counterexample.svg)
 
 Every single one of these values is a prime number! In fact, $S(n)$ yields a prime number for all integers from $n = 1$ up to $n = 40$.
 
@@ -39,14 +37,7 @@ which is clearly composite! Thus, testing special cases—no matter how many suc
 
 Consider the sum of the first $n$ odd natural numbers:
 
-| $n$ (Number of terms) | Sum of Odd Numbers | Value as a Square |
-| :---: | :--- | :---: |
-| 1 | $1$ | $1^2$ |
-| 2 | $1 + 3 = 4$ | $2^2$ |
-| 3 | $1 + 3 + 5 = 9$ | $3^2$ |
-| 4 | $1 + 3 + 5 + 7 = 16$ | $4^2$ |
-| 5 | $1 + 3 + 5 + 7 + 9 = 25$ | $5^2$ |
-| 6 | $1 + 3 + 5 + 7 + 9 + 11 = 36$ | $6^2$ |
+![Adding successive L-shaped layers of 1,3,5,7 unit squares builds square arrays of 1,4,9,16 cells.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/odd-number-square-growth.svg)
 
 The sequence of sums is $1^2, 2^2, 3^2, 4^2, 5^2, 6^2, \dots$ Each sum equals the square of the number of terms:
 
@@ -59,7 +50,7 @@ Because natural numbers are infinite, we cannot verify this statement by testing
 #### Definitions
 
 - **Hypothesis:** An educated conjecture or proposed explanation based on preliminary observation that serves as the foundation for further investigation.
-- **Induction of Hypothesis:** The formal process of formulating and proving a universal proposition based on structured inductive reasoning.
+- **Inductive hypothesis:** A temporary assumption that the statement holds for an arbitrary index $k$. It is used to establish the implication to $k+1$, not to assume the final conclusion.
 
 ---
 
@@ -68,8 +59,12 @@ Because natural numbers are infinite, we cannot verify this statement by testing
 Let $S(n)$ be a proposition or statement involving a positive integer $n$. If:
 
 1. **Base Case:** $S(1)$ is true (i.e. the statement holds for $n = 1$).
-2. **Induction of Hypothesis:** Whenever $S(k)$ is assumed true for an arbitrary positive integer $k$, it follows that $S(k + 1)$ is also true.
+2. **Inductive Hypothesis:** Whenever $S(k)$ is assumed true for an arbitrary positive integer $k$, it follows that $S(k + 1)$ is also true.
 3. **Conclusion:** Then $S(n)$ is true for all positive integers $n \in \mathbb{N}$.
+
+![The first block is established and the implication from each block to the next carries the proof along every index.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/induction-domino-chain.svg)
+
+The base case connects the proof to an actual starting statement. The second condition says that whenever a statement is established, its immediate successor follows. Neither condition alone proves the whole chain.
 
 ### Standard Procedure for Proofs by Induction
 
@@ -90,6 +85,8 @@ $$
 $$
 for every positive integer $n$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-1.svg" alt="Given statement for textbook Example 1: 3 + 6 + … + 3n = 3n(n+1)/2; induction stages are unfilled."}
+
 **Solution**
 
 Let $S(n)$ be the given statement:
@@ -97,7 +94,7 @@ $$
 S(n): 3 + 6 + 9 + \dots + 3n = \dfrac{3n(n+1)}{2}
 $$
 
-**Base Case ($n = 1$):**  
+**Base Case ($n = 1$):**
 $$
 \text{L.H.S.} = 3(1) = 3
 $$
@@ -106,7 +103,7 @@ $$
 $$
 Since $\text{L.H.S.} = \text{R.H.S.}$, $S(1)$ is true. The base case is satisfied.
 
-**Induction of Hypothesis:**  
+**Inductive Hypothesis:**
 Assume $S(n)$ is true for $n = k \in \mathbb{N}$:
 $$
 S(k): 3 + 6 + 9 + \dots + 3k = \dfrac{3k(k+1)}{2} \quad \text{--- (A)}
@@ -129,7 +126,7 @@ $$
 
 Thus, $S(k+1)$ is true whenever $S(k)$ is true.
 
-**Conclusion:**  
+**Conclusion:**
 Since both the base case and the inductive step are satisfied, by mathematical induction, $S(n)$ is true for all positive integers $n \in \mathbb{N}$.
 
 ---
@@ -141,6 +138,8 @@ $$
 1^2 + 2^2 + 3^2 + \dots + n^2 = \dfrac{n(n+1)(2n+1)}{6}
 $$
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-2.svg" alt="Given statement for textbook Example 2: 1² + 2² + … + n² = n(n+1)(2n+1)/6; induction stages are unfilled."}
+
 **Solution**
 
 Let $S(n)$ be the statement:
@@ -148,13 +147,13 @@ $$
 S(n): 1^2 + 2^2 + 3^2 + \dots + n^2 = \dfrac{n(n+1)(2n+1)}{6}
 $$
 
-**Base Case ($n = 1$):**  
+**Base Case ($n = 1$):**
 $$
 S(1): 1^2 = \dfrac{1(1+1)(2\cdot 1 + 1)}{6} = \dfrac{1 \cdot 2 \cdot 3}{6} = 1
 $$
 The base case is satisfied.
 
-**Induction of Hypothesis:**  
+**Inductive Hypothesis:**
 Assume that $S(k)$ is true for an arbitrary positive integer $k$:
 $$
 S(k): 1^2 + 2^2 + 3^2 + \dots + k^2 = \dfrac{k(k+1)(2k+1)}{6} \quad \text{--- (A)}
@@ -178,7 +177,7 @@ $$
 
 Thus, the formula holds for $k+1$.
 
-**Conclusion:**  
+**Conclusion:**
 By mathematical induction, the formula holds for all positive integers $n \in \mathbb{N}$.
 
 ---
@@ -187,17 +186,19 @@ By mathematical induction, the formula holds for all positive integers $n \in \m
 
 Show that $\dfrac{n^3 + 2n}{3}$ represents an integer for all $n \in \mathbb{N}$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-3.svg" alt="Given statement for textbook Example 3: (n³ + 2n)/3 is an integer; induction stages are unfilled."}
+
 **Solution**
 
 Let $S(n): \dfrac{n^3 + 2n}{3} \in \mathbb{Z}$ for all $n \in \mathbb{N}$.
 
-**Base Case ($n = 1$):**  
+**Base Case ($n = 1$):**
 $$
 S(1) = \dfrac{1^3 + 2(1)}{3} = \dfrac{3}{3} = 1 \in \mathbb{Z}
 $$
 The base case holds.
 
-**Induction of Hypothesis:**  
+**Inductive Hypothesis:**
 Assume that $S(k)$ is true, so that $\dfrac{k^3 + 2k}{3} = m$ for some integer $m \in \mathbb{Z}$.
 
 Now for $n = k + 1$:
@@ -213,7 +214,7 @@ $$
 
 By assumption, $\dfrac{k^3 + 2k}{3}$ is an integer, and for any $k \in \mathbb{N}$, $k^2 + k + 1$ is also an integer. Since the sum of two integers is an integer, $S(k+1)$ is an integer.
 
-**Conclusion:**  
+**Conclusion:**
 By mathematical induction, $\dfrac{n^3 + 2n}{3}$ is an integer for all natural numbers $n$.
 
 ---
@@ -226,9 +227,11 @@ $$
 $$
 whenever $n$ is a non-negative integer ($n \in W$).
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-4.svg" alt="Given statement for textbook Example 4: 3 + 3·5 + … + 3·5ⁿ = 3(5ⁿ⁺¹−1)/4; induction stages are unfilled."}
+
 **Solution**
 
-**Base Case ($n = 0$):**  
+**Base Case ($n = 0$):**
 $$
 \text{L.H.S.} = 3 \cdot 5^0 = 3(1) = 3
 $$
@@ -237,7 +240,7 @@ $$
 $$
 The base case $S(0)$ holds.
 
-**Induction of Hypothesis:**  
+**Inductive Hypothesis:**
 Assume $S(k)$ holds for $k \ge 0$:
 $$
 3 + 3 \cdot 5 + 3 \cdot 5^2 + \dots + 3 \cdot 5^k = \dfrac{3(5^{k+1} - 1)}{4} \quad \text{--- (A)}
@@ -257,7 +260,7 @@ $$
 
 This matches $S(k+1)$.
 
-**Conclusion:**  
+**Conclusion:**
 By mathematical induction, the statement is true for all whole numbers $n \in W$.
 
 ---
@@ -266,17 +269,19 @@ By mathematical induction, the statement is true for all whole numbers $n \in W$
 
 Prove that $4^n + 6n - 1$ is divisible by $9$ for all $n \in \mathbb{N}$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-5.svg" alt="Given statement for textbook Example 5: 4ⁿ + 6n − 1 is divisible by 9; induction stages are unfilled."}
+
 **Solution**
 
 Let $S(n) = 4^n + 6n - 1$.
 
-**Base Case ($n = 1$):**  
+**Base Case ($n = 1$):**
 $$
 S(1) = 4^1 + 6(1) - 1 = 4 + 6 - 1 = 9
 $$
 Since $9$ is divisible by $9$, $S(1)$ is true.
 
-**Induction of Hypothesis:**  
+**Inductive Hypothesis:**
 Assume $S(k)$ is divisible by $9$:
 $$
 S(k) = 4^k + 6k - 1 = 9k_1 \quad \text{for some integer } k_1
@@ -300,7 +305,7 @@ $$
 
 Since $(4k_1 - 2k + 1)$ is an integer, $S(k+1)$ is a multiple of $9$, hence divisible by $9$.
 
-**Conclusion:**  
+**Conclusion:**
 By mathematical induction, $4^n + 6n - 1$ is divisible by $9$ for all $n \ge 1$.
 
 ---
@@ -313,9 +318,11 @@ $$
 $$
 whenever $n$ is a positive integer.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-6.svg" alt="Given statement for textbook Example 6: Σ 1/[(2k−1)(2k+1)] = n/(2n+1); induction stages are unfilled."}
+
 **Solution**
 
-**Base Case ($n = 1$):**  
+**Base Case ($n = 1$):**
 $$
 \text{L.H.S.} = \dfrac{1}{(2\cdot 1 - 1)(2\cdot 1 + 1)} = \dfrac{1}{1 \cdot 3} = \dfrac{1}{3}
 $$
@@ -324,7 +331,7 @@ $$
 $$
 $S(1)$ holds.
 
-**Induction of Hypothesis:**  
+**Inductive Hypothesis:**
 Assume true for $n = m$:
 $$
 \sum_{k=1}^m \dfrac{1}{(2k-1)(2k+1)} = \dfrac{m}{2m+1}
@@ -342,22 +349,36 @@ $$
 \end{aligned}
 $$
 
-**Conclusion:**  
+**Conclusion:**
 By the principle of mathematical induction, the identity holds for all $n \in \mathbb{N}$.
 
 ---
+
+### Practice base-case and induction proofs
+
+:::practice-question{group="exercise-8-1" number="1"}
+
+:::practice-question{group="exercise-8-1" number="2"}
+
+:::practice-question{group="exercise-8-1" number="3"}
+
+:::practice-question{group="exercise-8-1" number="4"}
 
 ## 8.1.2 Principle of Extended Mathematical Induction
 
 In some mathematical problems, a proposition is not valid for $n = 1$, but holds for all integers greater than or equal to some specific starting integer $i$ (e.g. $n \ge 2$, or $n \ge -2$, or $n \ge 4$).
 
-**Statement:**  
+**Statement:**
 Let $i$ be an integer. A statement $S(n)$ for $n \ge i$ is true for all integers $n \ge i$ if:
 1. **Base Case:** $S(i)$ is true.
-2. **Induction of Hypothesis:** For any integer $k \ge i$, if $S(k)$ is true, then $S(k+1)$ is true.
+2. **Inductive Hypothesis:** For any integer $k \ge i$, if $S(k)$ is true, then $S(k+1)$ is true.
 3. **Conclusion:** $S(n)$ is true for all integers $n \ge i$.
 
 ---
+
+![Induction can start at any fixed integer m, not just one.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/extended-base.svg)
+
+Choose the base index from the domain of the theorem; proving a case outside that domain is not a substitute for the correct starting point.
 
 ### Worked Examples: Extended Induction
 
@@ -365,9 +386,11 @@ Let $i$ be an integer. A statement $S(n)$ for $n \ge i$ is true for all integers
 
 Show that $1 + 3 + 5 + \dots + (2n + 5) = (n + 3)^2$ for integral values of $n \ge -2$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-7.svg" alt="Given statement for textbook Example 7: 1 + 3 + … + (2n+5) = (n+3)²; induction stages are unfilled."}
+
 **Solution**
 
-**Base Case ($n = -2$):**  
+**Base Case ($n = -2$):**
 $$
 \text{L.H.S.} = 2(-2) + 5 = -4 + 5 = 1
 $$
@@ -376,7 +399,7 @@ $$
 $$
 Thus, $S(-2)$ is true.
 
-**Induction of Hypothesis:**  
+**Inductive Hypothesis:**
 Assume true for $n = k \ge -2$:
 $$
 1 + 3 + 5 + \dots + (2k + 5) = (k + 3)^2 \quad \text{--- (A)}
@@ -392,7 +415,7 @@ $$
 \end{aligned}
 $$
 
-**Conclusion:**  
+**Conclusion:**
 $S(n)$ is true for all integers $n \ge -2$.
 
 ---
@@ -401,17 +424,19 @@ $S(n)$ is true for all integers $n \ge -2$.
 
 Show that the inequality $4^n > 3^n + 4$ is true for integral values of $n \ge 2$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-8.svg" alt="Given statement for textbook Example 8: 4ⁿ > 3ⁿ + 4; induction stages are unfilled."}
+
 **Solution**
 
 Let $S(n): 4^n > 3^n + 4$ for $n \ge 2$.
 
-**Base Case ($n = 2$):**  
+**Base Case ($n = 2$):**
 $$
 4^2 = 16, \quad 3^2 + 4 = 9 + 4 = 13 \implies 16 > 13
 $$
 Base case $S(2)$ holds.
 
-**Induction of Hypothesis:**  
+**Inductive Hypothesis:**
 Assume true for $k \ge 2$:
 $$
 4^k > 3^k + 4 \quad \text{--- (A)}
@@ -431,7 +456,7 @@ $$
 4^{k+1} > 3^{k+1} + 4
 $$
 
-**Conclusion:**  
+**Conclusion:**
 By extended mathematical induction, $4^n > 3^n + 4$ is true for all integers $n \ge 2$.
 
 ---
@@ -440,15 +465,17 @@ By extended mathematical induction, $4^n > 3^n + 4$ is true for all integers $n 
 
 If $a_n = 2^{2^n} + 1$, show that for all $n > 1$, the unit digit (last digit) of $a_n$ is $7$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-9.svg" alt="Given statement for textbook Example 9: aₙ = 2^(2ⁿ)+1; last digit 7; induction stages are unfilled."}
+
 **Solution**
 
-**Base Case ($n = 2$):**  
+**Base Case ($n = 2$):**
 $$
 a_2 = 2^{2^2} + 1 = 2^4 + 1 = 16 + 1 = 17
 $$
 The unit digit of $17$ is $7$. Thus, the base case holds.
 
-**Inductive Hypothesis:**  
+**Inductive Hypothesis:**
 Assume that for $k > 1$, the last digit of $a_k$ is $7$. That is:
 $$
 a_k = 2^{2^k} + 1 = 10m + 7 \implies 2^{2^k} = 10m + 6 \quad (m \in \mathbb{N})
@@ -468,10 +495,18 @@ $$
 
 Since $10\left(10m^2 + 12m + 3\right)$ is a multiple of $10$, the unit digit of $a_{k+1}$ is identically $7$.
 
-**Conclusion:**  
+**Conclusion:**
 By mathematical induction, the unit digit of $a_n$ is $7$ for all integers $n > 1$.
 
 ---
+
+### Practice extended induction
+
+:::practice-question{group="exercise-8-1" number="5"}
+
+:::practice-question{group="exercise-8-1" number="6"}
+
+:::practice-question{group="exercise-8-1" number="7"}
 
 ## 8.1.3 Real-Life Applications of Mathematical Induction
 
@@ -485,10 +520,12 @@ S(n) = 1000 \times n \text{ rupees}
 $$
 where $n \in \mathbb{N}$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-10.svg" alt="Given statement for textbook Example 10: Monthly deposit Rs 1000; S(n)=1000n; induction stages are unfilled."}
+
 **Solution**
 
 - **Base Case ($n = 1$):** After the first month, Faris saves $1000$ rupees. $S(1) = 1000 \times 1 = 1000$. True.
-- **Induction of Hypothesis:** Assume true for $k$ months: $S(k) = 1000 \times k$.  
+- **Inductive Hypothesis:** Assume true for $k$ months: $S(k) = 1000 \times k$.
   In the $(k+1)^{\text{th}}$ month, Faris deposits an additional Rs. $1000$:
   $$
   S(k+1) = S(k) + 1000 = 1000k + 1000 = 1000(k + 1)
@@ -504,13 +541,15 @@ $$
 S(n) = n^2 + 9n
 $$
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-11.svg" alt="Given statement for textbook Example 11: Initial count 10, daily increment 2; induction stages are unfilled."}
+
 **Solution**
 
-- **Base Case ($n = 1$):** On day 1, Ali completes $10$ push-ups.  
+- **Base Case ($n = 1$):** On day 1, Ali completes $10$ push-ups.
   $$S(1) = 1^2 + 9(1) = 10$$
   The base case holds.
-- **Induction of Hypothesis:** Assume the total push-ups after $k$ days is $S(k) = k^2 + 9k$.  
-  On the $(k+1)^{\text{th}}$ day, the number of push-ups done is the arithmetic term $10 + 2k$.  
+- **Inductive Hypothesis:** Assume the total push-ups after $k$ days is $S(k) = k^2 + 9k$.
+  On the $(k+1)^{\text{th}}$ day, the number of push-ups done is the arithmetic term $10 + 2k$.
   The cumulative total after $k + 1$ days is:
   $$
   \begin{aligned}
@@ -524,19 +563,32 @@ $$
 
 ---
 
-#### Example 12: Caloric Deficit Plan
+#### Example 12: Arithmetic Recurrence (Textbook Caloric Example)
 
-Suppose you aim to lose weight by reducing your daily caloric intake by $50$ calories each week. If you start at $2500$ calories, prove by mathematical induction that your daily intake after $n$ weeks is:
+The textbook uses a hypothetical numerical intake that begins at 2500 and decreases by 50 per week. Treat this only as an arithmetic recurrence, not a recommendation to reduce food intake. Prove the stated model for an index $n$:
 $$
 S(n) = 2500 - 50n \text{ calories}
 $$
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-12.svg" alt="Given statement for textbook Example 12: Given quantity 2500; fixed weekly change −50; induction stages are unfilled."}
+
 **Solution**
 
 - **Base Case ($n = 1$):** After week 1, daily intake is $2500 - 50 = 2450$. $S(1) = 2500 - 50(1) = 2450$. Holds true.
-- **Induction of Hypothesis:** Assume true for week $k$: $S(k) = 2500 - 50k$.  
+- **Inductive Hypothesis:** Assume true for week $k$: $S(k) = 2500 - 50k$.
   After week $k + 1$, the intake is reduced by another $50$ calories:
   $$
   S(k+1) = S(k) - 50 = (2500 - 50k) - 50 = 2500 - 50(k + 1)
   $$
-- **Conclusion:** By mathematical induction, daily intake after $n$ weeks is $2500 - 50n$ calories.
+- **Conclusion:** By mathematical induction, the recurrence has the algebraic expression $2500-50n$. It is not a real nutritional or weight-loss plan and cannot be extrapolated to prescribe intake.
+
+
+:::practice-question{group="exercise-8-1" number="8"}
+
+:::practice-question{group="exercise-8-1" number="9"}
+
+:::practice-question{group="exercise-8-1" number="10"}
+
+:::practice-question{group="exercise-8-1" number="11"}
+
+:::practice-question{group="exercise-8-1" number="12"}

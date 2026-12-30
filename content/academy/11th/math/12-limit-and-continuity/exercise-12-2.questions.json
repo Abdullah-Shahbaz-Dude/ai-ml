@@ -16,7 +16,11 @@
           "label": "iii",
           "text": "$f(x) = |x - 5|$, $c = 5$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-2-q1.svg",
+        "alt": "Given First function: 2x²+x−5, input approaches 1. Find both one-sided limits."
+      }
     },
     {
       "number": 2,
@@ -30,15 +34,27 @@
           "label": "ii",
           "text": "$f(x) = \\begin{cases} 3x - 1 & \\text{if } x < 1 \\\\ 4 & \\text{if } x = 1 \\\\ 2x & \\text{if } x > 1 \\end{cases}$, $c = 1$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-2-q2.svg",
+        "alt": "Piecewise function: 2x+5 on the left, 4x+1 on the right, cutoff 2, value left rule. Test the first function."
+      }
     },
     {
       "number": 3,
-      "statement": "If $f(x) = \\begin{cases} 3x & \\text{if } x \\le -2 \\\\ x^2 - 1 & \\text{if } -2 < x < 2 \\\\ 3 & \\text{if } x \\ge 2 \\end{cases}$. Discuss continuity at $x = 2$ and $x = -2$."
+      "statement": "If $f(x) = \\begin{cases} 3x & \\text{if } x \\le -2 \\\\ x^2 - 1 & \\text{if } -2 < x < 2 \\\\ 3 & \\text{if } x \\ge 2 \\end{cases}$. Discuss continuity at $x = 2$ and $x = -2$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-2-q3.svg",
+        "alt": "Piecewise function: 3x; x²−1 on the left, 3 on the right, cutoff −2 and 2, value use given endpoint rules. Compare both cutoffs."
+      }
     },
     {
       "number": 4,
-      "statement": "If $f(x) = \\begin{cases} x + 2 & x \\le -1 \\\\ c + 2 & x > -1 \\end{cases}$, find “$c$” so that $\\lim_{x \\to -1} f(x)$ exists."
+      "statement": "If $f(x) = \\begin{cases} x + 2 & x \\le -1 \\\\ c + 2 & x > -1 \\end{cases}$, find “$c$” so that $\\lim_{x \\to -1} f(x)$ exists.",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-2-q4.svg",
+        "alt": "Piecewise function: x+2 on the left, c+2 on the right, cutoff −1, value left rule. Determine c so the limit exists."
+      }
     },
     {
       "number": 5,
@@ -52,15 +68,27 @@
           "label": "ii",
           "text": "$f(x) = \\begin{cases} mx & \\text{if } x < 3 \\\\ x^2 & \\text{if } x \\ge 3 \\end{cases}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-2-q5.svg",
+        "alt": "Piecewise function: mx on the left, −2x+9 on the right, cutoff 3, value n. Find m and n."
+      }
     },
     {
       "number": 6,
-      "statement": "$f(x) = \\begin{cases} \\dfrac{\\sqrt{2x + 5} - \\sqrt{x + 7}}{x - 2} & , x \\ne 2 \\\\ k & , x = 2 \\end{cases}$. Find value of $k$ so that $f$ is continuous at $x = 2$."
+      "statement": "$f(x) = \\begin{cases} \\dfrac{\\sqrt{2x + 5} - \\sqrt{x + 7}}{x - 2} & , x \\ne 2 \\\\ k & , x = 2 \\end{cases}$. Find value of $k$ so that $f$ is continuous at $x = 2$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-2-q6.svg",
+        "alt": "Given (√(2x+5)−√(x+7))/(x−2), input approaches 2. Choose k for continuity."
+      }
     },
     {
       "number": 7,
-      "statement": "Given the function $f(x) = \\begin{cases} 2x + 3, & x \\le 1 \\\\ -x + 4, & x > 1 \\end{cases}$. Discuss the limit and continuity at $x = 1$."
+      "statement": "Given the function $f(x) = \\begin{cases} 2x + 3, & x \\le 1 \\\\ -x + 4, & x > 1 \\end{cases}$. Discuss the limit and continuity at $x = 1$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/12-limit-and-continuity/figures/ex12-2-q7.svg",
+        "alt": "Piecewise function: 2x+3 on the left, −x+4 on the right, cutoff 1, value left rule. Discuss limit and continuity."
+      }
     }
   ]
 }

@@ -2,4 +2,18 @@
 title: Answer
 ---
 
-**9 ways**
+Imagine all four balls and boxes labelled by colour. Without restrictions there are $4!=24$ placements.
+
+Count placements having a matching ball and box using inclusion–exclusion. Fixing a specified set of $k$ matching colours leaves $(4-k)!$ ways to place the others. There are $\binom4k$ ways to specify those colours.
+
+$$
+\begin{aligned}
+D_4&=4!-\binom41 3!+\binom42 2!-\binom43 1!+\binom44 0!\\
+&=24-24+12-4+1\\
+&=9.
+\end{aligned}
+$$
+
+Subtract the single-match cases, add back double matches that were counted twice, and continue the alternating correction. This leaves exactly the arrangements with no same-colour match.
+
+**Answer:** $\boxed{9}$ arrangements.

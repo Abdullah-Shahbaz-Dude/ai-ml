@@ -1,0 +1,31 @@
+---
+title: "Exercise 14.3 — Question 7 (iii)"
+description: "Prove scalar associativity of cross product from definition."
+---
+
+### (iii) Prove $\mathbf{u} \times (k\mathbf{v}) = (k\mathbf{u}) \times \mathbf{v} = k(\mathbf{u} \times \mathbf{v})$
+
+## Solution
+
+If $\mathbf{u} = \mathbf{0}$, $\mathbf{v} = \mathbf{0}$, $\mathbf{u} \parallel \mathbf{v}$, or $k = 0$, all three expressions evaluate to $\mathbf{0}$. Assume $\mathbf{u} \not\parallel \mathbf{v}$ and let $\theta \in (0, \pi)$ be the angle between $\mathbf{u}$ and $\mathbf{v}$, with right-hand unit normal $\hat{\mathbf{n}}$ for $\mathbf{u} \times \mathbf{v}$.
+
+**Case 1 ($k > 0$):**
+Scaling $\mathbf{v}$ or $\mathbf{u}$ by a positive scalar $k$ keeps both the angle $\theta$ and the right-hand normal $\hat{\mathbf{n}}$ unchanged while multiplying the length by $k$:
+
+$$
+\mathbf{u} \times (k\mathbf{v}) = (|\mathbf{u}|(k|\mathbf{v}|)\sin\theta)\,\hat{\mathbf{n}} = k(|\mathbf{u}||\mathbf{v}|\sin\theta)\,\hat{\mathbf{n}} = k(\mathbf{u} \times \mathbf{v})
+$$
+$$
+(k\mathbf{u}) \times \mathbf{v} = ((k|\mathbf{u}|)|\mathbf{v}|\sin\theta)\,\hat{\mathbf{n}} = k(\mathbf{u} \times \mathbf{v})
+$$
+
+**Case 2 ($k < 0$):**
+Write $k = -|k|$. Scaling one vector by $-|k|$ reverses its direction, so the angle changes from $\theta$ to $\pi - \theta$ (with $\sin(\pi - \theta) = \sin\theta$) and the right-hand normal reverses from $\hat{\mathbf{n}}$ to $-\hat{\mathbf{n}}$:
+
+$$
+\mathbf{u} \times (k\mathbf{v}) = (|\mathbf{u}|(|k||\mathbf{v}|)\sin(\pi - \theta))(-\hat{\mathbf{n}}) = (-|k|)(|\mathbf{u}||\mathbf{v}|\sin\theta)\,\hat{\mathbf{n}} = k(\mathbf{u} \times \mathbf{v})
+$$
+
+The same holds for $(k\mathbf{u}) \times \mathbf{v}$ because reversing $\mathbf{u}$ also changes the angle to $\pi - \theta$ and flips the normal to $-\hat{\mathbf{n}}$.
+
+Hence $\mathbf{u} \times (k\mathbf{v}) = (k\mathbf{u}) \times \mathbf{v} = k(\mathbf{u} \times \mathbf{v})$ for all $k \in \mathbb{R}$.

@@ -6,6 +6,10 @@ order: 2
 
 ## 1.2 Equality of Two Complex Numbers
 
+![Equality a+bi=c+di compares horizontal real components and vertical imaginary coefficients independently.](/academy/11th/math/01-complex-numbers/figures/1-2-equality-components.svg)
+
+A complex number has two independent coordinates. Equality means the two points coincide; matching only one coordinate is not enough. The same principle lets us turn one complex equation into two ordinary real equations.
+
 The two complex numbers $z_1 = a + bi$ and $z_2 = c + di$ are said to be equal if and only if their real and imaginary parts are equal:
 
 $$
@@ -15,6 +19,8 @@ $$
 #### Example 4
 
 If $(3 + 2i)(x + iy) = 5 + 12i$, where $x, y \in \mathbb{R}$, then find the values of $x$ and $y$.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-4-complex-equality.svg" alt="Given equation (3+2i)(x+iy)=5+12i; find real unknown components."}
 
 **Solution**
 
@@ -58,11 +64,35 @@ $$
 
 Thus $x = 3$, $y = 2$.
 
+### Practice: matching real and imaginary components
+
+:::practice-question{group="exercise-1-2" number="1"}
+
+:::practice-question{group="exercise-1-2" number="2"}
+
+:::practice-question{group="exercise-1-2" number="4"}
+
+:::practice-question{group="exercise-1-2" number="5"}
+
+:::practice-question{group="exercise-1-2" number="6"}
+
+:::practice-question{group="exercise-1-2" number="9"}
+
+:::practice-question{group="exercise-1-2" number="10"}
+
+:::practice-question{group="exercise-1-2" number="11"}
+
+:::practice-question{group="exercise-1-2" number="12"}
+
 ## 1.2.1 Square Root of a Complex Number
 
 The square root of a complex number is another complex number that, when squared, gives the original complex number.
 
-Let $w = p + iq$ be a square root of $z = x + iy$, where $p, q, x, y \in \mathbb{R}$. Then $w = \sqrt{z}$, so $w^2 = z$:
+Let $w = p + iq$ be a square root of $z = x + iy$, where $p,q,x,y\in\mathbb R$. The defining equation is $w^2=z$. If $w$ satisfies it, then so does $-w$, since $(-w)^2=w^2$. This is why a nonzero complex number has two square roots.
+
+![Squaring p+iq gives real p squared minus q squared and imaginary coefficient 2pq; match x and y.](/academy/11th/math/01-complex-numbers/figures/1-2-square-root-discovery.svg)
+
+Matching the real and imaginary coefficients produces two real relations:
 
 $$
 (p + iq)^2 = x + iy \implies p^2 + 2pqi - q^2 = x + iy
@@ -96,10 +126,10 @@ From $y = 2pq$:
 - $y < 0$ if $p$ and $q$ have opposite signs
 - $y = 0$ if $p = 0$ or $q = 0$
 
-Therefore the square root of $z = x + iy$ is
+For $y\ne0$, the two solutions of $w^2=z=x+iy$ are
 
 $$
-\sqrt{z} = \sqrt{x + iy} = \pm\left(
+w = \pm\left(
 \sqrt{\dfrac{\sqrt{x^2 + y^2} + x}{2}}
 + \dfrac{iy}{|y|}
 \sqrt{\dfrac{\sqrt{x^2 + y^2} - x}{2}}
@@ -109,18 +139,20 @@ $$
 or equivalently, with $|z| = \sqrt{x^2 + y^2} \ge 0$:
 
 $$
-\sqrt{z} = \pm\left(
+w = \pm\left(
 \sqrt{\dfrac{|z| + x}{2}}
 + \dfrac{iy}{|y|}
 \sqrt{\dfrac{|z| - x}{2}}
 \right) \tag{v}
 $$
 
-Equation (v) is the required formula for the square root of $x + iy$.
+Equation (v) applies when $y\ne0$, so $y/|y|$ is defined. If $y=0$, use the real-axis cases instead: $w=\pm\sqrt{x}$ for $x>0$, $w=\pm i\sqrt{-x}$ for $x<0$, and $w=0$ for $x=0$. The radical symbol $\sqrt z$ can denote the principal square root by convention; here we are solving for both roots.
 
 #### Example 5
 
-Find the square root of the complex number $5 + 12i$.
+Find both square roots of the complex number $5+12i$ and represent them on an Argand diagram.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-5-square-root.svg" alt="Given 5+12i, find both square roots and plot on blank Argand axes."}
 
 **Solution**
 
@@ -128,7 +160,7 @@ Here $x = 5$ and $y = 12 > 0$, so $|z| = |5 + 12i| = \sqrt{5^2 + 12^2} = 13$.
 
 $$
 \begin{align*}
-\sqrt{5 + 12i}
+w
 &= \pm\left(
 \sqrt{\dfrac{13 + 5}{2}}
 + \dfrac{12i}{12}
@@ -140,3 +172,15 @@ $$
 $$
 
 Thus the square roots of $5 + 12i$ are $3 + 2i$ and $-3 - 2i$.
+
+![Both square roots of 5+12i, 3+2i and −3−2i, plotted opposite each other.](/academy/11th/math/01-complex-numbers/figures/1-2-example5-root-pair.svg)
+
+Both points have the same modulus and are opposites, not conjugates. Squaring either one returns $5+12i$.
+
+### Practice: square roots
+
+:::practice-question{group="exercise-1-2" number="3"}
+
+:::practice-question{group="exercise-1-2" number="7"}
+
+:::practice-question{group="exercise-1-2" number="8"}

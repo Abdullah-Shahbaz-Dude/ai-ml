@@ -28,7 +28,11 @@
           "label": "vi",
           "text": "$\\tan 105^\\circ$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q1.svg",
+        "alt": "Angle 15° shown by its terminal ray. Find exact trigonometric ratios."
+      }
     },
     {
       "number": 2,
@@ -42,7 +46,11 @@
           "label": "ii",
           "text": "$\\cos(\\alpha + 45^\\circ) = \\dfrac{1}{\\sqrt{2}}(\\cos\\alpha - \\sin\\alpha)$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q2.svg",
+        "alt": "Two given angle arguments 45° and α; Use addition laws."
+      }
     },
     {
       "number": 3,
@@ -68,15 +76,27 @@
           "label": "v",
           "text": "$\\dfrac{1 - \\tan\\theta \\tan\\phi}{1 + \\tan\\theta \\tan\\phi} = \\dfrac{\\cos(\\theta + \\phi)}{\\cos(\\theta - \\phi)}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q3.svg",
+        "alt": "Two given angle arguments 45°+A and 45°−A; Prove the first product equals 1."
+      }
     },
     {
       "number": 4,
-      "statement": "Show that: $\\cos(\\alpha + \\beta)\\cos(\\alpha - \\beta) = \\cos^2\\alpha - \\sin^2\\beta = \\cos^2\\beta - \\sin^2\\alpha$."
+      "statement": "Show that: $\\cos(\\alpha + \\beta)\\cos(\\alpha - \\beta) = \\cos^2\\alpha - \\sin^2\\beta = \\cos^2\\beta - \\sin^2\\alpha$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q4.svg",
+        "alt": "Two given angle arguments α+β and α−β; Expand the cosine factors."
+      }
     },
     {
       "number": 5,
-      "statement": "Show that: $\\dfrac{\\sin(\\alpha + \\beta) + \\sin(\\alpha - \\beta)}{\\cos(\\alpha + \\beta) + \\cos(\\alpha - \\beta)} = \\tan\\alpha$."
+      "statement": "Show that: $\\dfrac{\\sin(\\alpha + \\beta) + \\sin(\\alpha - \\beta)}{\\cos(\\alpha + \\beta) + \\cos(\\alpha - \\beta)} = \\tan\\alpha$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q5.svg",
+        "alt": "Two given angle arguments α+β and α−β; Simplify the quotient of sine/cosine sums."
+      }
     },
     {
       "number": 6,
@@ -90,7 +110,11 @@
           "label": "ii",
           "text": "$\\sin^2\\alpha + \\sin^2\\beta + \\cos^2(\\alpha + \\beta) + 2\\sin\\alpha\\sin\\beta\\cos(\\alpha + \\beta) = 1$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q6.svg",
+        "alt": "Two given angle arguments α+β/2 and α−β/2; Difference of squared sines."
+      }
     },
     {
       "number": 7,
@@ -116,11 +140,19 @@
           "label": "v",
           "text": "$\\cot(\\alpha + \\beta) = \\dfrac{\\cot\\alpha \\cot\\beta - 1}{\\cot\\alpha + \\cot\\beta}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q7.svg",
+        "alt": "Two given angle arguments α and β; Convert between tangent, cotangent and reciprocal ratios."
+      }
     },
     {
       "number": 8,
-      "statement": "If $\\sin\\alpha = \\dfrac{24}{25}$ and $\\cos\\beta = \\dfrac{20}{29}$, where $0 < \\alpha < \\dfrac{\\pi}{2}$ and $0 < \\beta < \\dfrac{\\pi}{2}$. Show that $\\sin(\\alpha - \\beta) = \\dfrac{333}{725}$."
+      "statement": "If $\\sin\\alpha = \\dfrac{24}{25}$ and $\\cos\\beta = \\dfrac{20}{29}$, where $0 < \\alpha < \\dfrac{\\pi}{2}$ and $0 < \\beta < \\dfrac{\\pi}{2}$. Show that $\\sin(\\alpha - \\beta) = \\dfrac{333}{725}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q8.svg",
+        "alt": "Two angle inputs: sin α = 24/25 and cos β = 20/29. Both angles in quadrant I."
+      }
     },
     {
       "number": 9,
@@ -150,7 +182,11 @@
           "label": "vi",
           "text": "$\\tan(\\alpha - \\beta)$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q9.svg",
+        "alt": "Two angle inputs: sin α = −8/17 and cos β = −4/5. Determine sums, differences and quadrants."
+      }
     },
     {
       "number": 10,
@@ -164,23 +200,43 @@
           "label": "ii",
           "text": "$\\tan\\alpha = -\\dfrac{15}{8}$ and $\\sin\\beta = -\\dfrac{7}{25}$ and neither the terminal side of the angle of measure $\\alpha$ nor that of $\\beta$ is in the quadrant IV."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q10.svg",
+        "alt": "Two angle inputs: tan α = 3/4 and cos β = 5/13. First part: neither angle in quadrant I."
+      }
     },
     {
       "number": 11,
-      "statement": "Prove that: $\\dfrac{\\cos 19^\\circ + \\sin 19^\\circ}{\\cos 19^\\circ - \\sin 19^\\circ} = \\tan 64^\\circ$."
+      "statement": "Prove that: $\\dfrac{\\cos 19^\\circ + \\sin 19^\\circ}{\\cos 19^\\circ - \\sin 19^\\circ} = \\tan 64^\\circ$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q11.svg",
+        "alt": "Two given angle arguments 19° and 64°; Compare the quotient with tan 64°."
+      }
     },
     {
       "number": 12,
-      "statement": "Prove that: $\\cos(60^\\circ + \\theta)\\cos(60^\\circ - \\theta) + \\sin(60^\\circ + \\theta)\\sin(60^\\circ - \\theta) = \\cos 2\\theta$."
+      "statement": "Prove that: $\\cos(60^\\circ + \\theta)\\cos(60^\\circ - \\theta) + \\sin(60^\\circ + \\theta)\\sin(60^\\circ - \\theta) = \\cos 2\\theta$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q12.svg",
+        "alt": "Two given angle arguments 60°+θ and 60°−θ; Apply the fundamental law."
+      }
     },
     {
       "number": 13,
-      "statement": "If $\\alpha, \\beta, \\gamma$ are the angles of a triangle $ABC$, show that $\\cot\\dfrac{\\alpha}{2} + \\cot\\dfrac{\\beta}{2} + \\cot\\dfrac{\\gamma}{2} = \\cot\\dfrac{\\alpha}{2}\\cot\\dfrac{\\beta}{2}\\cot\\dfrac{\\gamma}{2}$."
+      "statement": "If $\\alpha, \\beta, \\gamma$ are the angles of a triangle $ABC$, show that $\\cot\\dfrac{\\alpha}{2} + \\cot\\dfrac{\\beta}{2} + \\cot\\dfrac{\\gamma}{2} = \\cot\\dfrac{\\alpha}{2}\\cot\\dfrac{\\beta}{2}\\cot\\dfrac{\\gamma}{2}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q13.svg",
+        "alt": "Triangle ABC with angles alpha, beta and gamma; Relate the cotangents of half-angles."
+      }
     },
     {
       "number": 14,
-      "statement": "If $\\alpha + \\beta + \\gamma = 180^\\circ$, show that: $\\cot\\alpha \\cot\\beta + \\cot\\beta \\cot\\gamma + \\cot\\gamma \\cot\\alpha = 1$."
+      "statement": "If $\\alpha + \\beta + \\gamma = 180^\\circ$, show that: $\\cot\\alpha \\cot\\beta + \\cot\\beta \\cot\\gamma + \\cot\\gamma \\cot\\alpha = 1$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q14.svg",
+        "alt": "Triangle ABC with angles alpha, beta and gamma; Angles add to 180°; relate cotangents."
+      }
     },
     {
       "number": 15,
@@ -210,7 +266,11 @@
           "label": "vi",
           "text": "$13\\sin\\theta - 84\\cos\\theta$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/10-trigonometric-identities/figures/ex10-2-q15.svg",
+        "alt": "Coefficient rectangle with legs 24 and 7; determine amplitude r and angle phi. First expression: rewrite as one sine."
+      }
     }
   ]
 }

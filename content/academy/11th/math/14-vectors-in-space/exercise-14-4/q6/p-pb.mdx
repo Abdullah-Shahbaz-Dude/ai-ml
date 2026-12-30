@@ -1,0 +1,58 @@
+---
+title: "Exercise 14.4 — Question 6 (b)"
+description: "Prove cyclic sum of scalar triple products equals 3 u . (v x w)."
+---
+
+### (b) Prove that $\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) + \mathbf{v} \cdot (\mathbf{w} \times \mathbf{u}) + \mathbf{w} \cdot (\mathbf{u} \times \mathbf{v}) = 3\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})$
+
+## Solution
+
+Let $\mathbf{u} = [a_1, b_1, c_1]$, $\mathbf{v} = [a_2, b_2, c_2]$, and $\mathbf{w} = [a_3, b_3, c_3]$. By the determinant formula for the scalar triple product:
+
+$$
+\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) =
+\begin{vmatrix}
+a_1 & b_1 & c_1 \\
+a_2 & b_2 & c_2 \\
+a_3 & b_3 & c_3
+\end{vmatrix}
+$$
+
+Swapping two rows reverses the sign of a determinant. To pass from $\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})$ to $\mathbf{v} \cdot (\mathbf{w} \times \mathbf{u})$, perform two row interchanges ($R_1 \leftrightarrow R_2$, then $R_2 \leftrightarrow R_3$):
+
+$$
+\mathbf{v} \cdot (\mathbf{w} \times \mathbf{u}) =
+\begin{vmatrix}
+a_2 & b_2 & c_2 \\
+a_3 & b_3 & c_3 \\
+a_1 & b_1 & c_1
+\end{vmatrix}
+= (-1)^2
+\begin{vmatrix}
+a_1 & b_1 & c_1 \\
+a_2 & b_2 & c_2 \\
+a_3 & b_3 & c_3
+\end{vmatrix}
+= \mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})
+$$
+
+Applying another cyclic shift (two more row swaps) gives:
+
+$$
+\mathbf{w} \cdot (\mathbf{u} \times \mathbf{v}) =
+\begin{vmatrix}
+a_3 & b_3 & c_3 \\
+a_1 & b_1 & c_1 \\
+a_2 & b_2 & c_2
+\end{vmatrix}
+= \mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})
+$$
+
+Summing the three equal terms:
+
+$$
+\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w}) + \mathbf{v} \cdot (\mathbf{w} \times \mathbf{u}) + \mathbf{w} \cdot (\mathbf{u} \times \mathbf{v})
+= 3\mathbf{u} \cdot (\mathbf{v} \times \mathbf{w})
+$$
+
+Hence proved.

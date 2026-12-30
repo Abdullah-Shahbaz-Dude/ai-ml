@@ -13,20 +13,26 @@ The Binomial Theorem is not only an algebraic expansion tool, but a powerful eng
 
 ### 8.5.1 Finding Approximate Values and Infinite Series Summation
 
-When $|x| < 1$, successive powers of $x$ decrease rapidly in magnitude:
+When $0<|x|<1$, successive powers of $x$ decrease in magnitude (rapidly if $|x|$ is sufficiently small):
 $$
 |x| > |x^2| > |x^3| > |x^4| > \dots
 $$
-Therefore, when calculating radicals or powers of quantities close to $1$, retaining the first three or four terms of the binomial series provides very high numerical accuracy.
+Therefore, when calculating radicals or powers of quantities close to $1$, retaining a few terms may give a useful approximation. Check the omitted terms and retain enough terms to justify the requested rounding.
 
 Furthermore, infinite series can be summed in closed form by comparing their terms with the coefficients of the standard series:
 $$
 (1 + x)^n = 1 + nx + \dfrac{n(n-1)}{2!}x^2 + \dfrac{n(n-1)(n-2)}{3!}x^3 + \dots
 $$
 
+![Factor a nearby convenient number from a radical, leaving 1 plus a small correction.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/nearby-perfect-power.svg)
+
+First factor out a nearby perfect power, then expand only the factor close to one. This makes the small quantity visible and tells us whether the generalized series is valid.
+
 #### Example 24
 
 Expand $(1 - 2x)^{1/3}$ to four terms and apply it to evaluate $(0.8)^{1/3}$ correct to three decimal places.
+
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-24.svg" alt="Given expression (1−2x)^(1/3); First four terms; evaluate 0.8^(1/3)."}
 
 **Solution**
 
@@ -61,6 +67,8 @@ $$
 
 Evaluate $\sqrt[3]{30}$ correct to three decimal places.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-25.svg" alt="Given expression 30^(1/3); Approximate value."}
+
 **Solution**
 
 Express $30$ around the nearest convenient cube ($27 = 3^3$):
@@ -90,13 +98,23 @@ $$
 
 ---
 
+### Practice approximating roots
+
+:::practice-question{group="exercise-8-4" number="1"}
+
 ### 8.5.2 Finding the Remainder Using Binomial Theorem
 
 The Binomial Theorem allows us to find the remainder when a large exponent is divided by an integer, without ever computing the full power.
 
+![Expansion of (m+1)^n consists of a constant plus terms containing at least one factor of m, which do not affect the remainder modulo m.](/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/binomial-remainder-intuition.svg)
+
+Express the base as a convenient multiple of the divisor plus a small remainder. Terms still containing a divisor factor vanish modulo that divisor.
+
 #### Example 26
 
 Using the binomial theorem, find the remainder when $5^{99}$ is divided by $13$.
+
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-26.svg" alt="Find the remainder when 5 to the power 99 is divided by 13."}
 
 **Solution**
 
@@ -137,6 +155,8 @@ Hence, the remainder when $5^{99}$ is divided by $13$ is **$8$**.
 
 Using the binomial theorem, show that $11^n - 10n$ leaves a remainder of $1$ when divided by $100$ for all positive integers $n$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-27.svg" alt="Prove that 11 to the power n minus ten n leaves remainder one when divided by 100."}
+
 **Solution**
 
 Express $11^n$ as $(1 + 10)^n$:
@@ -167,6 +187,8 @@ This shows that $11^n - 10n$ leaves a remainder of **$1$** when divided by $100$
 
 Using the binomial theorem, find the last two digits of $11^{12}$.
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-28.svg" alt="Find the last two digits of eleven raised to twelve."}
+
 **Solution**
 
 Express $11^{12}$ as $(10 + 1)^{12}$:
@@ -191,6 +213,8 @@ Hence, the last two digits of $11^{12}$ are **$21$**.
 #### Example 29: Divisibility Test
 
 Show that $(15)^{13} + (13)^{15}$ is divisible by $14$.
+
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-29.svg" alt="Given expression 15¹³+13¹⁵; Prove divisible by 14."}
 
 **Solution**
 
@@ -224,6 +248,8 @@ Thus, $(15)^{13} + (13)^{15}$ is divisible by $14$.
 
 Which number is larger: $51^{25}$ or $49^{25} + 50^{25}$?
 
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-30.svg" alt="Given expression 51²⁵ or 49²⁵+50²⁵; Which is larger?."}
+
 **Solution**
 
 Write $51 = 50 + 1$ and $49 = 50 - 1$:
@@ -254,11 +280,35 @@ Hence, **$51^{25}$** is greater than $49^{25} + 50^{25}$.
 
 ---
 
+### Practice remainders, divisibility and comparisons
+
+:::practice-question{group="exercise-8-4" number="2"}
+
+:::practice-question{group="exercise-8-4" number="3"}
+
+:::practice-question{group="exercise-8-4" number="4"}
+
+:::practice-question{group="exercise-8-4" number="5"}
+
+:::practice-question{group="exercise-8-4" number="6"}
+
+:::practice-question{group="exercise-8-4" number="7"}
+
+:::practice-question{group="exercise-8-4" number="8"}
+
+:::practice-question{group="exercise-8-4" number="9"}
+
+:::practice-question{group="exercise-8-4" number="10"}
+
+:::practice-question{group="exercise-8-4" number="11"}
+
 ### 8.5.4 Economic Forecasting with Compound Interest
 
 #### Example 31
 
 A bank offers a compound interest rate of $5\%$ per year. Samaira invests Rs. $100{,}000$ for $3$ years. How much will her investment be worth at the end of $3$ years?
+
+:::question-visual{src="/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/example-31.svg" alt="Given principal Rs 100000, annual compound interest five percent for three years."}
 
 **Solution**
 
@@ -296,3 +346,8 @@ A &= 100{,}000 \times 1.157625 \\
 $$
 
 So, after $3$ years, the investment will be worth **Rs. $115{,}762.50$**.
+
+
+:::practice-question{group="exercise-8-4" number="12"}
+
+:::practice-question{group="exercise-8-4" number="13"}

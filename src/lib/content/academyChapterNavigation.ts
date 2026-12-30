@@ -44,7 +44,10 @@ export function getAcademyChapterNavigation(
   const groups = new Map<string, AcademyTopicMeta[]>();
   for (const topic of topics) {
     const category = topic.frontmatter.category ?? "";
-    if (!chapterFolder(category) || topic.frontmatter.hidden || !isNationalBoardReader(grade, subject, category)) continue;
+    // The approved special Chapter 5 reader remains unchanged but is a real
+    // neighboring chapter destination for the newly released Grade 11 book.
+    const approvedSpecialChapter = grade === "11th" && subject === "math" && chapterFolder(category)?.slug === "partial-fractions";
+    if (!chapterFolder(category) || topic.frontmatter.hidden || (!isNationalBoardReader(grade, subject, category) && !approvedSpecialChapter)) continue;
     if (/^(?:exercise(?:-|$)|review(?:-|$)|questions-|examples-|chapter$|textbook$|explanation(?:-|$))/.test(topic.slug)
       || /-(?:explanation|textbook)$/.test(topic.slug)) continue;
     const list = groups.get(category) ?? [];

@@ -16,9 +16,15 @@ Matrices play a crucial role in solving real-world problems across various field
 *   To reflect a matrix over the $y$-axis, we have to multiply it by $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$
 *   To reflect a matrix over the line $y=x$, we have to multiply it by $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$
 
+![Coordinate plane with original triangle vertices and their reflected images.](/academy/11th/math/04-matrices-and-determinants/figures/reflection-geometry.svg)
+
+Reflection across the horizontal axis preserves the x-coordinate and reverses the y-coordinate.
+
 #### Example 16
 
 A triangle has the vertices $A(2,3), B(-1,4)$ and $C(3,-2)$. Find the vertices of the reflected triangle over the $x$-axis by using transformation matrix.
+
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-16.svg" alt="Coordinate plane with original triangle vertices and the requested reflection axis, image not supplied."}
 
 **Solution**
 
@@ -47,6 +53,8 @@ $$
 = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix} \begin{bmatrix} 3 \\ -2 \end{bmatrix} = \begin{bmatrix} 3-0 \\ 0+2 \end{bmatrix} = \begin{bmatrix} 3 \\ 2 \end{bmatrix} = (3, 2)
 $$
 
+![Coordinate plane with original triangle vertices and their reflected images.](/academy/11th/math/04-matrices-and-determinants/figures/example-16-solved.svg)
+
 Thus, the vertices of the reflected triangle are $A'(2,-3), B'(-1,-4)$ and $C'(3,2)$.
 
 ---
@@ -57,9 +65,15 @@ Thus, the vertices of the reflected triangle are $A'(2,-3), B'(-1,-4)$ and $C'(3
 
 To decode a message, we multiply coded matrix by the inverse of the given matrix.
 
+![A simple classroom letter encoding scheme maps HI to a vector via A then decodes via inverse A.](/academy/11th/math/04-matrices-and-determinants/figures/toy-letter-coding.svg)
+
+Treat this as a reversible arithmetic demonstration, not a modern secure encryption method. Each block is a vector, and an invertible matrix makes the reverse process possible.
+
 #### Example 17
 
 Use matrix $A = \begin{bmatrix} 1 & 2 \\ 3 & 1 \end{bmatrix}$ to encode the message: **ATTACK**, where letters A to Z are corresponding to the numbers 1 to 26.
+
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-17.svg" alt="Given matrix or coefficient array for example 17; Encode the supplied letter groups. No solution supplied."}
 
 **Solution**
 
@@ -107,3 +121,14 @@ So, the desired coded message is:
 $$
 \begin{bmatrix} 41 & 22 & 25 \\ 23 & 61 & 20 \end{bmatrix}
 $$
+
+
+:::practice-question{group="exercise-4-3" number="7"}
+
+:::practice-question{group="exercise-4-3" number="8"}
+
+:::practice-question{group="exercise-4-3" number="9"}
+
+:::practice-question{group="exercise-4-3" number="10"}
+
+:::practice-question{group="exercise-4-3" number="11"}

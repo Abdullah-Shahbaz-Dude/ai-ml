@@ -10,6 +10,10 @@ One of the key multiplication operations involving vectors in space is the **cro
 
 ### 14.3.1 The Cross Product or Vector Product of Two Vectors and Its Geometrical Interpretation
 
+![Two arrows lie in a plane; their cross product points along the normal, and reversing the input order reverses that direction.](/academy/11th/math/14-vectors-in-space/figures/cross-product-normal.svg)
+
+Unlike the dot product, the result here is a vector. Its magnitude measures the perpendicular spread of the two arrows, and its direction is normal to their plane. Curl the fingers of the right hand from the first vector toward the second; the thumb points along the positive normal. Reversing order reverses that normal.
+
 Let $\underline{u}$ and $\underline{v}$ be two non-zero vectors. The cross (or vector) product of $\underline{u}$ and $\underline{v}$ gives a vector that is perpendicular to both $\underline{u}$ and $\underline{v}$. Written as $\underline{u} \times \underline{v}$, it is defined by:
 
 $$
@@ -40,6 +44,10 @@ Conversely, if $\underline{u} \times \underline{v} = \underline{0}$, then either
 > The zero vector is both parallel and perpendicular to every vector. This apparent convention causes no issues, since the angle between two vectors is never defined when one of them is the zero vector.
 
 ### 14.3.3 Derivation of Useful Results of Cross Products
+
+![Positive cyclic products i cross j gives k, j cross k gives i, k cross i gives j. Reverse order changes sign.](/academy/11th/math/14-vectors-in-space/figures/cross-product-cyclic-order.svg)
+
+A cyclic step through the right-handed basis gives a positive product; reversing a pair changes the sign. The cross product of a vector with itself is zero.
 
 By applying the definition of the cross product to the Cartesian unit vectors $\underline{i}, \underline{j},$ and $\underline{k}$:
 
@@ -138,6 +146,8 @@ which is known as the **determinant formula for $\underline{u} \times \underline
 
 Find a vector perpendicular to each of the vectors $\underline{a} = 2\underline{i} - \underline{j} + \underline{k}$ and $\underline{b} = 4\underline{i} + 2\underline{j} - \underline{k}$. Also verify that $\underline{a}$ and $\underline{b}$ are perpendicular to $\underline{a} \times \underline{b}$.
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-15.svg" alt="Vectors from a shared origin: a (2, −1, 1), b (4, 2, −1). Find and verify a common perpendicular"}
+
 **Solution**
 
 A vector perpendicular to both $\underline{a}$ and $\underline{b}$ is given by their cross product $\underline{a} \times \underline{b}$:
@@ -179,6 +189,8 @@ $$
 #### Example 16
 
 If $\underline{a} = 4\underline{i} + 3\underline{j} + \underline{k}$ and $\underline{b} = 2\underline{i} - \underline{j} + 2\underline{k}$, find a unit vector perpendicular to both $\underline{a}$ and $\underline{b}$. Also find the sine of the angle between vectors $\underline{a}$ and $\underline{b}$.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-16.svg" alt="Vectors from a shared origin: a (4, 3, 1), b (2, −1, 2). Find unit normal and sine of angle"}
 
 **Solution**
 
@@ -223,6 +235,8 @@ $$
 \sin(\alpha + \beta) = \sin\alpha \cos\beta + \cos\alpha \sin\beta
 $$
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-17.svg" alt="Given OA=(cos α, sin α, 0); OB=(cos β, −sin β, 0). Prove the sine addition formula"}
+
 **Proof**
 
 Let $\overrightarrow{OA}$ and $\overrightarrow{OB}$ be two unit vectors in the $xy$-plane making angles $\alpha$ and $-\beta$ with the positive $x$-axis respectively, so that $m\angle AOB = \alpha - (-\beta) = \alpha + \beta$.
@@ -263,6 +277,8 @@ In any triangle $ABC$, prove that:
 $$
 \frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} \quad (\text{Law of Sines})
 $$
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-18.svg" alt="Triangle with directed sides and vertices A, B, C. Establish the law of sines"}
 
 **Proof**
 
@@ -309,6 +325,8 @@ If $\underline{u} = 2\underline{i} - \underline{j} + \underline{k}$ and $\underl
 - (ii) $\underline{u} \times \underline{v}$
 - (iii) $\underline{v} \times \underline{u}$
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-19.svg" alt="Vectors from a shared origin: u (2, −1, 1), v (4, 2, −1). Evaluate u×u, u×v and v×u"}
+
 **Solution**
 
 **(i)**
@@ -344,7 +362,33 @@ $$
 = \underline{i}(2 - (-1)) - \underline{j}(4 - (-2)) + \underline{k}(-4 - 2) = \underline{i} - 6\underline{j} - 8\underline{k} = -(\underline{u} \times \underline{v})
 $$
 
+### Try normals, parallel tests and cross product identities
+
+:::practice-question{group="exercise-14-3" number="1"}
+
+:::practice-question{group="exercise-14-3" number="2"}
+
+:::practice-question{group="exercise-14-3" number="5"}
+
+:::practice-question{group="exercise-14-3" number="6"}
+
+:::practice-question{group="exercise-14-3" number="7"}
+
+:::practice-question{group="exercise-14-3" number="8"}
+
+:::practice-question{group="exercise-14-3" number="9"}
+
+:::practice-question{group="exercise-14-3" number="10"}
+
+:::practice-question{group="exercise-14-3" number="11"}
+
+:::practice-question{group="exercise-14-3" number="12"}
+
 ### 14.3.7 Real World Applications on Cross or Vector Product
+
+![A parallelogram spanned by u and v has base length u and perpendicular height magnitude v sine theta; its diagonal divides it into equal triangles.](/academy/11th/math/14-vectors-in-space/figures/cross-product-area-height.svg)
+
+The perpendicular component supplies the height, so the cross-product magnitude is the parallelogram area. A diagonal divides that area into two equal triangles.
 
 #### (a) Area of Parallelogram
 
@@ -363,6 +407,8 @@ $$
 #### Example 20
 
 Find the area of the parallelogram whose vertices are $P(0, 0, 0)$, $Q(-1, 2, 4)$, $R(2, -1, 4)$, and $S(1, 1, 8)$.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-20.svg" alt="Given coordinates P (0, 0, 0), Q (−1, 2, 4), R (2, −1, 4), S (1, 1, 8). Find parallelogram area"}
 
 **Solution**
 
@@ -393,6 +439,8 @@ $$
 #### Example 21
 
 Find the area of the triangle with vertices $A(1, -1, 1)$, $B(2, 1, -1)$, and $C(-1, 1, 2)$. Also find a unit vector perpendicular to the plane of triangle $ABC$.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-21.svg" alt="Given coordinates A (1, −1, 1), B (2, 1, −1), C (−1, 1, 2). Find triangle area and a unit normal"}
 
 **Solution**
 
@@ -430,7 +478,15 @@ $$
 \underline{n} = \frac{\overrightarrow{AB} \times \overrightarrow{AC}}{|\overrightarrow{AB} \times \overrightarrow{AC}|} = \frac{6\underline{i} + 3\underline{j} + 6\underline{k}}{9} = \frac{1}{3}(2\underline{i} + \underline{j} + 2\underline{k})
 $$
 
+### Try areas
+
+:::practice-question{group="exercise-14-3" number="3"}
+
+:::practice-question{group="exercise-14-3" number="4"}
+
 #### (c) Moment of Force (Torque)
+
+Choose the pivot first, then form the position vector from that pivot to the point where the force is applied. Cross that arm with the force in the stated order; this gives the signed vector moment.
 
 Let a force $\underline{F}$ act at a point $P$ with position vector $\underline{r} = \overrightarrow{OP}$ relative to an origin $O$. The moment of $\underline{F}$ about $O$ is defined as:
 $$
@@ -440,6 +496,8 @@ $$
 #### Example 22
 
 Find the moment about the point $M(-2, 4, -6)$ of the force represented by $\overrightarrow{AB}$, where coordinates of points $A$ and $B$ are $(1, 2, -3)$ and $(3, -4, 2)$ respectively.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-22.svg" alt="Given M=(−2,4,−6), A=(1,2,−3), B=(3,−4,2). Find moment of force AB about M. Pivot-to-application arm and force are schematic."}
 
 **Solution**
 
@@ -471,3 +529,14 @@ The magnitude of the moment:
 $$
 |\underline{\tau}| = \sqrt{8^2 + (-9)^2 + (-14)^2} = \sqrt{64 + 81 + 196} = \sqrt{341}
 $$
+
+
+### Try moments of force
+
+:::practice-question{group="exercise-14-3" number="13"}
+
+:::practice-question{group="exercise-14-3" number="14"}
+
+:::practice-question{group="exercise-14-3" number="15"}
+
+:::practice-question{group="exercise-14-3" number="16"}

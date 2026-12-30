@@ -10,6 +10,14 @@ Two angles $\alpha$ and $\beta$ are said to be allied, if $\alpha \pm \beta = n(
 
 For example, $\pm\alpha, 90^\circ \pm \alpha, 180^\circ \pm \alpha, 270^\circ \pm \alpha$ and $360^\circ \pm \alpha$ are some allied angles of $\alpha$.
 
+![A first quadrant ray with projection coordinates c,s rotates by 90 degrees; new coordinates minus s,c. Another 90 degrees gives minus c,minus s.](/academy/11th/math/10-trigonometric-identities/figures/quarter-turn-swaps.svg)
+
+Write a point on the circle as $(c,s)=(\cos\theta,\sin\theta)$. A quarter-turn sends it to $(-s,c)$; a half-turn sends it to $(-c,-s)$. This is why odd quarter-turns swap the trigonometric coordinate roles and even ones keep those roles.
+
+![Quadrants marked by sign pairs of horizontal cosine and vertical sine coordinates, with positive tangent when signs agree.](/academy/11th/math/10-trigonometric-identities/figures/quadrant-coordinate-signs.svg)
+
+For an acute reference angle, use the quadrant of the actual terminal ray to assign the sign. The formulas hold on their common domains even beyond that reference-angle picture.
+
 Using fundamental law of trigonometry, $\cos(\alpha - \beta) = \cos\alpha\cos\beta + \sin\alpha\sin\beta$ and its deductions, we derive the following identities:
 
 $$
@@ -34,12 +42,7 @@ $$
 3. So far as the sign of the results is concerned, it is determined by the quadrant in which the terminal arm of the angle lies.  
    e.g. $\sin(\pi - \theta) = \sin\theta, \; \tan(\pi + \theta) = \tan\theta, \; \cos(2\pi - \theta) = \cos\theta$.
 
-| Measure of the angle | Quad. |
-| :--- | :---: |
-| $\frac{\pi}{2} - \theta$ | I |
-| $\frac{\pi}{2} + \theta \text{ or } \pi - \theta$ | II |
-| $\pi + \theta \text{ or } \frac{3\pi}{2} - \theta$ | III |
-| $\frac{3\pi}{2} + \theta \text{ or } 2\pi - \theta$ | IV |
+The quadrant descriptions below assume an acute reference angle. Angles on an axis are checked directly from their coordinates; some ratios are undefined there.
 
 **(a)** In $\sin\left(\frac{\pi}{2} - \theta\right), \sin\left(\frac{\pi}{2} + \theta\right), \sin\left(\frac{3\pi}{2} - \theta\right)$ and $\sin\left(\frac{3\pi}{2} + \theta\right)$ odd multiples of $\frac{\pi}{2}$ are involved.  
 Therefore, $\sin$ will change into $\cos$.  
@@ -65,6 +68,8 @@ Without using the tables, write down the values of:
 (iii) $\cot(-225^\circ)$  
 (iv) $\operatorname{cosec}(-420^\circ)$
 
+:::question-visual{src="/academy/11th/math/10-trigonometric-identities/figures/example-3.svg" alt="Angle 225° shown by its terminal ray. First requested value: sin."}
+
 **Solution**
 - **(i)** $\sin 225^\circ = \sin(180 + 45)^\circ = -\sin 45^\circ = -\frac{1}{\sqrt{2}}$
 - **(ii)** $\tan 600^\circ = \tan(540 + 60)^\circ = \tan(6 \times 90 + 60)^\circ = \tan 60^\circ = \sqrt{3}$
@@ -78,6 +83,8 @@ Simplify:
 $$
 \frac{\sin(180^\circ - \theta)\cos(360^\circ - \theta)\tan(90^\circ + \theta)}{\sin(90^\circ - \theta)\cos(180^\circ + \theta)\tan(270^\circ - \theta)}
 $$
+
+:::question-visual{src="/academy/11th/math/10-trigonometric-identities/figures/example-4.svg" alt="Two given angle arguments 180°−θ and 360°−θ; Use reference angles for the factors."}
 
 **Solution**
 
@@ -94,3 +101,20 @@ Therefore,
 $$
 \frac{\sin\theta \cdot \cos\theta \cdot (-\cot\theta)}{\cos\theta \cdot (-\cos\theta) \cdot \cot\theta} = \frac{-\sin\theta}{-\cos\theta} = \tan\theta
 $$
+
+
+### Practise allied angles
+
+:::practice-question{group="exercise-10-1" number="1"}
+
+:::practice-question{group="exercise-10-1" number="2"}
+
+:::practice-question{group="exercise-10-1" number="3"}
+
+:::practice-question{group="exercise-10-1" number="4"}
+
+:::practice-question{group="exercise-10-1" number="5"}
+
+### Triangle-angle relationships
+
+:::practice-question{group="exercise-10-1" number="6"}

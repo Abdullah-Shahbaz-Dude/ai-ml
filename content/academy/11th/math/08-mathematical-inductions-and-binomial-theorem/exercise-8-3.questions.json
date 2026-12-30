@@ -20,7 +20,11 @@
           "label": "iv",
           "text": "$\\dfrac{\\sqrt{1+2x}}{1-x}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q1.svg",
+        "alt": "Given expression (1+x)^(−1/3); First four terms."
+      }
     },
     {
       "number": 2,
@@ -34,7 +38,11 @@
           "label": "ii",
           "text": "$\\dfrac{(1+x)^2}{(1-x)^2}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q2.svg",
+        "alt": "Given expression (1+x²)/(1+x)²; Coefficient of xⁿ."
+      }
     },
     {
       "number": 3,
@@ -56,7 +64,11 @@
           "label": "iv",
           "text": "$\\dfrac{\\sqrt{4+x}}{(1-x)^3} \\approx 2 + \\dfrac{25}{4}x$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q3.svg",
+        "alt": "Given expression (1−x)/√(1+x); First order in x."
+      }
     },
     {
       "number": 4,
@@ -70,31 +82,59 @@
           "label": "ii",
           "text": "$\\sqrt{\\dfrac{1+x}{1-x}} \\approx 1 + x + \\dfrac{1}{2}x^2$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q4.svg",
+        "alt": "Given expression √(1−x−2x²); Through degree two."
+      }
     },
     {
       "number": 5,
-      "statement": "If $x$ is very nearly equal to 1, then prove that $px^p - qx^q \\approx (p-q)x^{p+q}$."
+      "statement": "If $x$ is very nearly equal to 1, then prove that $px^p - qx^q \\approx (p-q)x^{p+q}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q5.svg",
+        "alt": "Given expression pxᵖ−qxᑫ; Compare with (p−q)x^(p+q)."
+      }
     },
     {
       "number": 6,
-      "statement": "Identify the generalized binomial series and find its sum: $1-\\frac12(\\frac14)+\\frac{1\\cdot3}{2!\\,4}(\\frac14)^2-\\frac{1\\cdot3\\cdot5}{3!\\,8}(\\frac14)^3+\\cdots$."
+      "statement": "Identify the generalized binomial series and find its sum: $1-\\frac12(\\frac14)+\\frac{1\\cdot3}{2!\\,4}(\\frac14)^2-\\frac{1\\cdot3\\cdot5}{3!\\,8}(\\frac14)^3+\\cdots$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q6.svg",
+        "alt": "Given expression 1−(1/2)(1/4)+…; Identify and sum the series."
+      }
     },
     {
       "number": 7,
-      "statement": "Use binomial theorem to show that $1 + \\dfrac{1}{4} + \\dfrac{1\\cdot 3}{4\\cdot 8} + \\dfrac{1\\cdot 3\\cdot 5}{4\\cdot 8\\cdot 12} + \\cdots = \\sqrt{2}$."
+      "statement": "Use binomial theorem to show that $1 + \\dfrac{1}{4} + \\dfrac{1\\cdot 3}{4\\cdot 8} + \\dfrac{1\\cdot 3\\cdot 5}{4\\cdot 8\\cdot 12} + \\cdots = \\sqrt{2}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q7.svg",
+        "alt": "Given expression 1+1/4+(1·3)/(4·8)+…; Prove sum √2."
+      }
     },
     {
       "number": 8,
-      "statement": "If $y = \\dfrac{1}{3} + \\dfrac{1\\cdot 3}{2!}\\left(\\dfrac{1}{3}\\right)^2 + \\dfrac{1\\cdot 3\\cdot 5}{3!}\\left(\\dfrac{1}{3}\\right)^3 + \\cdots$ prove that $y^2 + 2y - 2 = 0$."
+      "statement": "If $y = \\dfrac{1}{3} + \\dfrac{1\\cdot 3}{2!}\\left(\\dfrac{1}{3}\\right)^2 + \\dfrac{1\\cdot 3\\cdot 5}{3!}\\left(\\dfrac{1}{3}\\right)^3 + \\cdots$ prove that $y^2 + 2y - 2 = 0$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q8.svg",
+        "alt": "Given expression y = 1/3 + (1·3)/2!·(1/3)² + …; Prove y²+2y−2=0."
+      }
     },
     {
       "number": 9,
-      "statement": "If $2y = \\dfrac{1}{2^2} + \\dfrac{1\\cdot 3}{2!}\\cdot \\dfrac{1}{2^4} + \\dfrac{1\\cdot 3\\cdot 5}{3!}\\cdot \\dfrac{1}{2^6} + \\cdots$, prove that $4y^2 + 4y - 1 = 0$."
+      "statement": "If $2y = \\dfrac{1}{2^2} + \\dfrac{1\\cdot 3}{2!}\\cdot \\dfrac{1}{2^4} + \\dfrac{1\\cdot 3\\cdot 5}{3!}\\cdot \\dfrac{1}{2^6} + \\cdots$, prove that $4y^2 + 4y - 1 = 0$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q9.svg",
+        "alt": "Given expression 2y = 1/4 + (1·3)/2!·1/16 + …; Prove 4y²+4y−1=0."
+      }
     },
     {
       "number": 10,
-      "statement": "Show that the coefficient of $x^r$ in $\\dfrac{x}{(1-px)(1-qx)}$ is $\\dfrac{p^r - q^r}{p-q}$."
+      "statement": "Show that the coefficient of $x^r$ in $\\dfrac{x}{(1-px)(1-qx)}$ is $\\dfrac{p^r - q^r}{p-q}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/08-mathematical-inductions-and-binomial-theorem/figures/ex8-3-q10.svg",
+        "alt": "Given expression x/[(1−px)(1−qx)]; Coefficient of xʳ."
+      }
     }
   ]
 }

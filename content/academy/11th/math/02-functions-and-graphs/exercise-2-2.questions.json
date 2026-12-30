@@ -20,7 +20,11 @@
           "label": "iv",
           "text": "$y=3x+\\dfrac{3}{2}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-2-q1-intercept-setup.svg",
+        "alt": "Four given line equations; locate their axis intercepts. Representative first equation."
+      }
     },
     {
       "number": 2,
@@ -58,7 +62,11 @@
           "label": "viii",
           "text": "$f(x)=-x^2-3x+2,\\; g(x)=x+6$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-2-q2-intersection-setup.svg",
+        "alt": "Eight function pairs; representative f=2x+5, g=−x+5; find shared points."
+      }
     },
     {
       "number": 3,
@@ -92,11 +100,15 @@
           "label": "vii",
           "text": "$y=\\sqrt[3]{x^2+x-2}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-2-q3-root-graph-setup.svg",
+        "alt": "Seven source square and cube-root graphs; representative first rule."
+      }
     },
     {
       "number": 4,
-      "statement": "A building's height over time is modeled by $H(t)=100+20t$ (metres) where $t$ is the time in months. The height of a growing tree nearby is given by $T(t)=50+10t+t^2$.",
+      "statement": "A building's height over time is modeled by $H(t)=100+20t$ (metres) where $t$ is the time in months. The height of a growing tree nearby is given by $T(t)=50+10t+t^2$. Sketch both graphs and determine when the tree overtakes the building.",
       "parts": [
         {
           "label": "i",
@@ -106,12 +118,20 @@
           "label": "ii",
           "text": "What will that height be?"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-2-q4-building-tree.svg",
+        "alt": "Given building and tree height models, find equal height and overtaking time."
+      }
     },
     {
       "number": 5,
       "statement": "A radioactive substance has a half-life ($t_{1/2}$) of 2 years. If the initial quantity $Q_0$ is 200 grams and the exponential decay function is $Q(t)=Q_0\\left(\\dfrac{1}{2}\\right)^{t/2}$, then find the remaining quantity after 6 years graphically.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-2-q5-half-life.svg",
+        "alt": "Given 200 grams initial quantity, half-life 2 years; find mass at 6 years graphically."
+      }
     }
   ]
 }

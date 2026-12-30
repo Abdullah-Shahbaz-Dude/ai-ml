@@ -7,6 +7,10 @@ exercise: "exercise-12-1"
 
 If by substituting the number that $x$ approaches into the function, we obtain the indeterminate form $\left(\frac{0}{0}\right)$, one standard method to evaluate the limit is to simplify the function using algebraic techniques (such as factoring or rationalizing) and cancel common factors.
 
+![Near x=1, (x²−1)/(x−1) agrees with x+1. Cancel only for x≠1; the nearby values still approach 2.](/academy/11th/math/12-limit-and-continuity/figures/factor-cancellation-hole.svg)
+
+The form $0/0$ does not tell us the limit. A useful simplification may agree with the original expression at nearby inputs (but not at the excluded point). The limit depends on those nearby values, so cancellation is valid only where the canceled factor is nonzero.
+
 ## 12.2.1 Algebraic Limit: $\lim_{x \to a} \frac{x^n - a^n}{x - a} = n a^{n-1}$
 
 For any non-zero integer $n$ and $a > 0$:
@@ -48,6 +52,10 @@ $$
 
 ## 12.2.2 Radical Limit: $\lim_{x \to 0} \frac{\sqrt{x + a} - \sqrt{a}}{x} = \frac{1}{2\sqrt{a}}$
 
+![Multiplying opposite-sign radical factors yields a difference of squares, x; a common factor can then cancel for nonzero x.](/academy/11th/math/12-limit-and-continuity/figures/conjugate-cancels-radical.svg)
+
+A radical difference becomes a difference of squares when multiplied by its conjugate. This produces a common factor without changing the fraction at allowed inputs. The assumption $a>0$ ensures the remaining denominator has a nonzero limit.
+
 For $a > 0$:
 
 $$
@@ -71,6 +79,8 @@ Evaluate:
 - (i) $\lim_{x \to 1} \frac{x^2 - 1}{x^2 - x}$
 - (ii) $\lim_{x \to 3} \frac{x - 3}{\sqrt{x} - \sqrt{3}}$
 
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-1.svg" alt="Given (x²−1)/(x²−x), input approaches 1. Find the limit."}
+
 **Solution**
 
 **(i)** Direct substitution gives $\left(\frac{0}{0}\right)$. Factoring numerator and denominator:
@@ -83,7 +93,15 @@ $$
 \lim_{x \to 3} \frac{x - 3}{\sqrt{x} - \sqrt{3}} = \lim_{x \to 3} \frac{(\sqrt{x} - \sqrt{3})(\sqrt{x} + \sqrt{3})}{\sqrt{x} - \sqrt{3}} = \lim_{x \to 3} (\sqrt{x} + \sqrt{3}) = \sqrt{3} + \sqrt{3} = 2\sqrt{3}
 $$
 
+### Try factoring and rationalizing
+
+:::practice-question{group="exercise-12-1" number="3"}
+
 ## 12.2.3 Limits at Infinity and Rational Functions
+
+![f(x)=1/x as |x| grows. Each tail approaches the horizontal axis; x=0 is excluded.](/academy/11th/math/12-limit-and-continuity/figures/reciprocal-tail.svg)
+
+Notice the two tails of $1/x$ approach the same height from opposite signs. The input becomes unbounded; it does not take an actual value called infinity.
 
 Let us investigate what happens to the limit of a function $f(x)$ when $x$ increases or decreases without bound ($x \to +\infty$ or $x \to -\infty$).
 
@@ -112,9 +130,15 @@ $$
 - If such an $L$ exists, the sequence is said to **converge** to $L$, and $\{a_n\}$ is called a **convergent sequence**.
 - If no such $L$ exists, the sequence is said to **diverge**. Divergence can occur when terms grow without bound (e.g. $a_n = n^2 \to \infty$) or oscillate without settling (e.g. $a_n = (-1)^n$).
 
+![The sequence 1/n approaches zero while (-1)^n continues to alternate between minus one and one.](/academy/11th/math/12-limit-and-continuity/figures/sequence-convergent-vs-oscillatory.svg)
+
+The sequence $1/n$ approaches zero, whereas $(-1)^n$ never settles. An unbounded sequence also diverges in the sense that it has no finite real limit.
+
 #### Example 2
 
 Find the limit of the sequence $a_n = \frac{2n + 3}{n + 1}$.
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-2.svg" alt="Given (2n+3)/(n+1), input approaches ∞. Sequence limit."}
 
 **Solution**
 
@@ -128,13 +152,23 @@ $$
 $$
 Thus, $\lim_{n \to \infty} \frac{2n + 3}{n + 1} = 2$.
 
+### Try sequence limits
+
+:::practice-question{group="exercise-12-1" number="1"}
+
 ## 12.2.5 Methods for Evaluating Limits at Infinity
+
+![After dividing by the denominator leading power, terms carrying reciprocal powers vanish, leaving leading terms.](/academy/11th/math/12-limit-and-continuity/figures/dominant-power-at-infinity.svg)
+
+After dividing by a suitable power, inverse powers tend to zero. Preserve the sign when factoring a square root: $\sqrt{x^2}=|x|$, not always $x$.
 
 To evaluate limits at infinity for rational expressions, divide every term in both the numerator and the denominator by the highest power of $x$ that appears in the denominator, then apply the limit theorems.
 
 #### Example 3
 
 Evaluate $\lim_{x \to +\infty} \frac{5x^4 - 10x^2 + 1}{-3x^3 + 10x^2 + 50}$.
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-3.svg" alt="Given (5x⁴−10x²+1)/(−3x³+10x²+50), input approaches +∞. Determine tail behavior."}
 
 **Solution**
 
@@ -146,6 +180,8 @@ $$
 #### Example 4
 
 Evaluate $\lim_{x \to -\infty} \frac{4x^4 - 5x^3}{-3x^5 + 2x^2 + 1}$.
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-4.svg" alt="Given (4x⁴−5x³)/(−3x⁵+2x²+1), input approaches −∞. Determine tail behavior."}
 
 **Solution**
 
@@ -159,6 +195,8 @@ $$
 Evaluate:
 - (i) $\lim_{x \to -\infty} \frac{2 - 3x}{\sqrt{3 + 4x^2}}$
 - (ii) $\lim_{x \to +\infty} \frac{2 - 3x}{\sqrt{3 + 4x^2}}$
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-5.svg" alt="Given (2−3x)/√(3+4x²), input approaches ±∞. Compare opposite tails."}
 
 **Solution**
 
@@ -177,6 +215,10 @@ $$
 $$
 \lim_{n \to +\infty} \left(1 + \frac{1}{n}\right)^n = e \approx 2.718281\dots
 $$
+
+![(1+1/n)ⁿ for positive integer n. The curve guides the eye; sequence values occur only at integer n.](/academy/11th/math/12-limit-and-continuity/figures/sequence-approaches-e.svg)
+
+The marked terms suggest a finite limiting number. The binomial argument below explains why it exists and identifies it.
 
 **Proof:**
 Using the Binomial Theorem:
@@ -225,6 +267,8 @@ Express each limit in terms of $e$:
 - (i) $\lim_{n \to +\infty} \left(1 + \frac{3}{n}\right)^{2n}$
 - (ii) $\lim_{n \to 0} (1 + 2n)^{\frac{1}{n}}$
 
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-6.svg" alt="Given (1+3/n)^(2n), input approaches ∞. Express using e."}
+
 **Solution**
 
 **(i)** Let $m = \frac{n}{3}$. As $n \to +\infty, m \to +\infty$:
@@ -237,7 +281,15 @@ $$
 \lim_{n \to 0} (1 + 2n)^{\frac{1}{n}} = \lim_{m \to 0} \left[(1 + m)^{\frac{1}{m}}\right]^2 = e^2
 $$
 
+### Try the exponential limit forms
+
+:::practice-question{group="exercise-12-1" number="5"}
+
 ## 12.2.8 The Sandwich Theorem
+
+![Three functions near zero. ](/academy/11th/math/12-limit-and-continuity/figures/squeeze-graph.svg)
+
+If an oscillatory expression is trapped between two functions that both approach the same number, the middle expression is forced toward that number too.
 
 Let $f, g,$ and $h$ be functions such that $f(x) \le g(x) \le h(x)$ for all $x$ in some open interval containing $c$, except possibly at $c$ itself.
 If:
@@ -289,9 +341,15 @@ $$
 \lim_{\theta \to 0} \frac{\sin\theta}{\theta} = 1
 $$
 
+![Unit circle sector between an inner triangle OAB and outer tangent triangle OAD; their areas are half sine theta, half theta and half tangent theta.](/academy/11th/math/12-limit-and-continuity/figures/sine-limit-sector.svg)
+
+The geometric comparison uses radians because the unit-circle sector area is $\theta/2$ only in radian measure. For negative angles the ratio $\sin\theta/\theta$ is even, so the same limit follows from the other side.
+
 #### Example 7
 
 Evaluate $\lim_{\theta \to 0} \frac{\sin 7\theta}{\theta}$.
+
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-7.svg" alt="Given sin(7θ)/θ, input approaches 0. Find the limit."}
 
 **Solution**
 
@@ -304,6 +362,8 @@ $$
 
 Evaluate $\lim_{\theta \to 0} \frac{1 - \cos\theta}{\theta}$.
 
+:::question-visual{src="/academy/11th/math/12-limit-and-continuity/figures/example-8.svg" alt="Given (1−cos θ)/θ, input approaches 0. Find the limit."}
+
 **Solution**
 
 $$
@@ -313,3 +373,8 @@ Taking the limit as $\theta \to 0$:
 $$
 \lim_{\theta \to 0} \left( \frac{1 - \cos\theta}{\theta} \right) = \lim_{\theta \to 0} \sin\theta \cdot \lim_{\theta \to 0} \frac{\sin\theta}{\theta} \cdot \lim_{\theta \to 0} \left( \frac{1}{1 + \cos\theta} \right) = (0)(1)\left( \frac{1}{1 + 1} \right) = 0
 $$
+
+
+### Try the trigonometric and mixed limits
+
+:::practice-question{group="exercise-12-1" number="4"}

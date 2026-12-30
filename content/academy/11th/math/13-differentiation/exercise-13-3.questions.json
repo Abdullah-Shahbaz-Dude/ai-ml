@@ -2,11 +2,19 @@
   "questions": [
     {
       "number": 1,
-      "statement": "A car’s position at time $t$ is given by $s(t) = 5t^3 - 3t^2 + t$. Find the velocity by differentiating the position function with respect to time."
+      "statement": "A car’s position at time $t$ is given by $s(t) = 5t^3 - 3t^2 + t$. Find the velocity by differentiating the position function with respect to time.",
+      "questionVisual": {
+        "src": "/academy/11th/math/13-differentiation/figures/ex13-3-q1.svg",
+        "alt": "Given s(t)=5t³−3t²+t; time t. Determine velocity."
+      }
     },
     {
       "number": 2,
-      "statement": "Structural stress on a bridge is modeled by the function $S(x) = 100 - 5x^2$, where $x$ is the distance from the center of the bridge. Calculate the rate of change of stress at that point."
+      "statement": "Structural stress on a bridge is modeled by the function $S(x) = 100 - 5x^2$, where $x$ is the distance from the center of the bridge. Calculate the rate of change of stress at that point.",
+      "questionVisual": {
+        "src": "/academy/11th/math/13-differentiation/figures/ex13-3-q2.svg",
+        "alt": "Given S(x)=100−5x²; distance x. Find modeled stress rate; point unspecified."
+      }
     },
     {
       "number": 3,
@@ -20,7 +28,11 @@
           "label": "ii",
           "text": "Determine the marginal profit when $x = 15$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/13-differentiation/figures/ex13-3-q3.svg",
+        "alt": "Given two expressions R=1000x−10x² and C=300x+2000; Find profit and marginal profit at 15 units."
+      }
     },
     {
       "number": 4,
@@ -34,7 +46,11 @@
           "label": "ii",
           "text": "What is the investment value after 8 years?"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/13-differentiation/figures/ex13-3-q4.svg",
+        "alt": "Given A(t)=10000(1+0.05t)³; t=8 years. Find value and rate of model change."
+      }
     },
     {
       "number": 5,
@@ -52,7 +68,11 @@
           "label": "iii",
           "text": "When is the particle at rest?"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/13-differentiation/figures/ex13-3-q5.svg",
+        "alt": "Given s(t)=5t³−12t²+8t; t=4 s. Find velocity, acceleration and rest times."
+      }
     },
     {
       "number": 6,
@@ -66,15 +86,27 @@
           "label": "ii",
           "text": "Determine the car’s acceleration at $t = 3$ hours"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/13-differentiation/figures/ex13-3-q6.svg",
+        "alt": "Given x(t)=30t²−4t³; t=3 h. Find velocity and acceleration."
+      }
     },
     {
       "number": 7,
-      "statement": "The stress on a beam under a varying load is given by $S(x) = 400x - x^3$, where $S(x)$ is the stress in pascals (Pa) and $x$ is the distance from the fixed end in metres. Calculate the rate of change of stress at 6 meters."
+      "statement": "The stress on a beam under a varying load is given by $S(x) = 400x - x^3$, where $S(x)$ is the stress in pascals (Pa) and $x$ is the distance from the fixed end in metres. Calculate the rate of change of stress at 6 meters.",
+      "questionVisual": {
+        "src": "/academy/11th/math/13-differentiation/figures/ex13-3-q7.svg",
+        "alt": "Given S(x)=400x−x³; x=6 m. Find spatial rate of modeled stress."
+      }
     },
     {
       "number": 8,
-      "statement": "The cost $C(r)$ to construct a cylindrical tank depends on the radius of the base, and is given by $C(r) = 8000\\pi r^2 + \\dfrac{150000}{r}$, where the first term represents the cost of the base and the second term represents the cost of the walls. Determine the rate of change of the cost at $r = 4$ metres."
+      "statement": "The cost $C(r)$ to construct a cylindrical tank depends on the radius of the base, and is given by $C(r) = 8000\\pi r^2 + \\dfrac{150000}{r}$, where the first term represents the cost of the base and the second term represents the cost of the walls. Determine the rate of change of the cost at $r = 4$ metres.",
+      "questionVisual": {
+        "src": "/academy/11th/math/13-differentiation/figures/ex13-3-q8.svg",
+        "alt": "Cylinder base radius r, with cost model C(r)=8000πr²+150000/r; find cost rate at r=4 metres."
+      }
     }
   ]
 }

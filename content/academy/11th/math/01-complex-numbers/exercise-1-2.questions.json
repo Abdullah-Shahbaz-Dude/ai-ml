@@ -10,18 +10,26 @@
         },
         {
           "label": "ii",
-          "text": "$(x+iy)(1-i)=(2-3i)(-5+5i)-\\dfrac{3}{5}i$"
+          "text": "$(x+iy)(1-i)=(2-3i)(-5+5i)\\left(-\\dfrac{3}{5}i\\right)$"
         },
         {
           "label": "iii",
           "text": "$\\dfrac{x}{2+i}+\\dfrac{y}{3-i}=4+5i$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q1-equations.svg",
+        "alt": "Three source equations in real unknowns x and y, not yet solved."
+      }
     },
     {
       "number": 2,
       "statement": "If $z_1=-13+24i$ and $z_2=x+yi$, find the real values of $x$ and $y$ such that $z_1-z_2=-27+15i$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q2-setup.svg",
+        "alt": "Given (−13 + 24i) − (x + yi) = −27 + 15i; determine x, y = ?."
+      }
     },
     {
       "number": 3,
@@ -39,22 +47,38 @@
           "label": "iii",
           "text": "$(x+iy)^2=\\dfrac{2i-3}{3+i}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q3-square-equations.svg",
+        "alt": "Three given equations for squared x+iy, with real unknowns; no roots given."
+      }
     },
     {
       "number": 4,
       "statement": "Let $z_1=2+3i$, $z_2=1-\\alpha$. Find real $\\alpha$ if $\\operatorname{Im}(z_1z_2)=7$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q4-setup.svg",
+        "alt": "Given Im[(2 + 3i)(1 − α)] = 7; determine α = ?."
+      }
     },
     {
       "number": 5,
       "statement": "If $z_1=x+yi$ and $z_2=a+bi$, find $x,y,a,b$ such that $z_1+z_2=10+4i$ and $z_1-z_2=6+2i$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q5-sum-difference.svg",
+        "alt": "Two unknown complex numbers have given sum and difference; find their four real components."
+      }
     },
     {
       "number": 6,
       "statement": "Show that for all $z_1,z_2\\in\\mathbb{C}$, $\\overline{z_1z_2}=\\bar{z_1}\\,\\bar{z_2}$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q6-conjugate-product.svg",
+        "alt": "Compare conjugating a product and multiplying two conjugates, without carrying out either calculation."
+      }
     },
     {
       "number": 7,
@@ -76,32 +100,56 @@
           "label": "iv",
           "text": "$119+120i$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q7-square-roots.svg",
+        "alt": "The four given complex targets for square roots, with results not shown."
+      }
     },
     {
       "number": 8,
       "statement": "Find the square root of $13-20\\sqrt{3}i$ and represent it on an Argand diagram.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q8-root-plot.svg",
+        "alt": "Find both square roots of 13−20√3 i and plot on empty Argand plane."
+      }
     },
     {
       "number": 9,
       "statement": "Find the real values of $x$ and $y$ if $(-7+i)(x+yi)+(-1-5i)=i(11-i)$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q9-setup.svg",
+        "alt": "Given (−7 + i)(x + yi) + (−1 − 5i) = i(11 − i); determine x, y = ?."
+      }
     },
     {
       "number": 10,
       "statement": "Find the real values of $x$ and $y$ if $(5-2i)(x+yi)+3=i(11-i)-4i$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q10-setup.svg",
+        "alt": "Given (5 − 2i)(x + yi) + 3 = i(11 − i) − 4i; determine x, y = ?."
+      }
     },
     {
       "number": 11,
       "statement": "Solve for real $u,v$: $\\frac{u-2}{2+i}+\\frac{v-3}{2-i}=4i$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q11-fractions.svg",
+        "alt": "Given sum of two complex fractions with real numerator unknowns u and v."
+      }
     },
     {
       "number": 12,
       "statement": "If $z_1=4+5i$ and $z_2=a-2i$, find the real values of $a$ such that $\\operatorname{Re}(z_1z_2)=20$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/01-complex-numbers/figures/ex1-2-q12-setup.svg",
+        "alt": "Given Re[(4 + 5i)(α − 2i)] = 20; determine α = ?."
+      }
     }
   ]
 }

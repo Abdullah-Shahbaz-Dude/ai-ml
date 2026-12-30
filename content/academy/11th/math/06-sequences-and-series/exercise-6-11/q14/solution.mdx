@@ -2,19 +2,13 @@
 title: Solution
 ---
 
-Temperatures: 20%, 17%, 14%, … form an A.P. with common difference $ -3\% $.
+The temperature percentages form an A.P. with common difference $-3$ percentage points; the fourth is $11\%$.
 
-Fourth measurement temperature = $ 20 - 3\times 3 = 11\% $.
+The given information establishes only that current decreases as temperature decreases. It does **not** specify a numerical relationship between temperature and current, so the exact current is not determined without an additional assumption.
 
-Assuming current is proportional to the temperature percentage and the initial current 1080 mA corresponds to the first measurement (20%):
-
+If we assume the exercise intends a proportional mathematical model, with 1080 mA corresponding to 20%, then:
 $$
-\frac{1080}{20} = 54 \implies \text{current at 11\%} = 11\times 54 = 594\,\text{mA}.
-$$
-
-Alternatively, the successive currents themselves form an A.P.:
-$$
-1080,\; 1080\times\frac{17}{20}=918,\; 918\times\frac{14}{17}=756,\; 756\times\frac{11}{14}=594.
+\frac{I_4}{1080}=\frac{11}{20}\implies I_4=594\text{ mA}.
 $$
 
-**Answer:** 594 mA
+Thus $\boxed{594\text{ mA}}$ is the conditional classroom answer under that proportional model, not a general rule for actual integrated circuits.

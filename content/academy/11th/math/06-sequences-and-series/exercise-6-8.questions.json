@@ -2,15 +2,27 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Find the 8th term of the arithmetico-geometric sequence, where the arithmetic part is $1, 4, 7, \\ldots$ and the geometric part is $5, 10, 20, \\ldots$."
+      "statement": "Find the 8th term of the arithmetico-geometric sequence, where the arithmetic part is $1, 4, 7, \\ldots$ and the geometric part is $5, 10, 20, \\ldots$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q1.svg",
+        "alt": "Given setup for Exercise 6.8 question 1: Find eighth product term."
+      }
     },
     {
       "number": 2,
-      "statement": "Find the $n^{th}$ term of the arithmetico-geometric sequence, where the arithmetic part is $3, 7, 11, \\ldots$ and the geometric part is $2, 6, 18, \\ldots$."
+      "statement": "Find the $n^{th}$ term of the arithmetico-geometric sequence, where the arithmetic part is $3, 7, 11, \\ldots$ and the geometric part is $2, 6, 18, \\ldots$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q2.svg",
+        "alt": "Given setup for Exercise 6.8 question 2: Find general product term."
+      }
     },
     {
       "number": 3,
-      "statement": "Consider the arithmetico-geometric sequence defined by arithmetic part: $a_{n+1} = 2n + 5$ and geometric part: $b_{n-2} = \\dfrac{1}{9}(-3)^n$. Find the $n^{th}$ term and the sum of first three terms of the arithmetico-geometric sequence."
+      "statement": "Consider the arithmetico-geometric sequence defined by arithmetic part: $a_{n+1} = 2n + 5$ and geometric part: $b_{n-2} = \\dfrac{1}{9}(-3)^n$. Find the $n^{th}$ term and the sum of first three terms of the arithmetico-geometric sequence.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q3.svg",
+        "alt": "Given setup for Exercise 6.8 question 3: Find general term and first three sum."
+      }
     },
     {
       "number": 4,
@@ -36,7 +48,11 @@
           "label": "v",
           "text": "$1 + \\dfrac{4}{3} + \\dfrac{7}{9} + \\dfrac{10}{27} + \\cdots$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q4.svg",
+        "alt": "Given setup for Exercise 6.8 question 4: Find partial sum."
+      }
     },
     {
       "number": 5,
@@ -50,31 +66,59 @@
           "label": "ii",
           "text": "$2 + \\dfrac{5}{3} + \\dfrac{8}{9} + \\dfrac{11}{27} + \\cdots$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q5.svg",
+        "alt": "Given setup for Exercise 6.8 question 5: Find infinite sum."
+      }
     },
     {
       "number": 6,
-      "statement": "Show that $2^{\\frac{1}{2}} \\cdot 4^{\\frac{1}{4}} \\cdot 8^{\\frac{1}{8}} \\cdot 16^{\\frac{1}{16}} \\cdots \\infty = 4$."
+      "statement": "Show that $2^{\\frac{1}{2}} \\cdot 4^{\\frac{1}{4}} \\cdot 8^{\\frac{1}{8}} \\cdot 16^{\\frac{1}{16}} \\cdots \\infty = 4$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q6.svg",
+        "alt": "Given setup for Exercise 6.8 question 6: Prove infinite product."
+      }
     },
     {
       "number": 7,
-      "statement": "Show that $\\sqrt{4} \\cdot \\sqrt[4]{16} \\cdot \\sqrt[8]{64} \\cdot \\sqrt[16]{256} \\cdots \\infty = 16$."
+      "statement": "Show that $\\sqrt{4} \\cdot \\sqrt[4]{16} \\cdot \\sqrt[8]{64} \\cdot \\sqrt[16]{256} \\cdots \\infty = 16$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q7.svg",
+        "alt": "Given setup for Exercise 6.8 question 7: Prove infinite product."
+      }
     },
     {
       "number": 8,
-      "statement": "Sum to $n$ terms the series $2 + 4x + 6x^2 + 8x^3 + \\cdots$ where $x \\neq 1$."
+      "statement": "Sum to $n$ terms the series $2 + 4x + 6x^2 + 8x^3 + \\cdots$ where $x \\neq 1$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q8.svg",
+        "alt": "Given setup for Exercise 6.8 question 8: Sum n terms for x ≠ 1."
+      }
     },
     {
       "number": 9,
-      "statement": "Find the sum to $n$ terms of the series: $\\dfrac{2n+1}{2n-1} + 3\\left(\\dfrac{2n+1}{2n-1}\\right)^2 + 5\\left(\\dfrac{2n+1}{2n-1}\\right)^3 + \\cdots$."
+      "statement": "Find the sum to $n$ terms of the series: $\\dfrac{2n+1}{2n-1} + 3\\left(\\dfrac{2n+1}{2n-1}\\right)^2 + 5\\left(\\dfrac{2n+1}{2n-1}\\right)^3 + \\cdots$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q9.svg",
+        "alt": "Given setup for Exercise 6.8 question 9: Find partial sum."
+      }
     },
     {
       "number": 10,
-      "statement": "Prove that $1 + 2\\left(1+\\dfrac{1}{n}\\right) + 3\\left(1+\\dfrac{1}{n}\\right)^2 + \\cdots$ to $n$ terms $= n^2$."
+      "statement": "Prove that $1 + 2\\left(1+\\dfrac{1}{n}\\right) + 3\\left(1+\\dfrac{1}{n}\\right)^2 + \\cdots$ to $n$ terms $= n^2$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q10.svg",
+        "alt": "Given setup for Exercise 6.8 question 10: Prove the required sum."
+      }
     },
     {
       "number": 11,
-      "statement": "Sum the series to $n$ terms $2 + 5x + 8x^2 + 11x^3 + \\cdots$ and deduce the sum to infinity if $|x| < 1$."
+      "statement": "Sum the series to $n$ terms $2 + 5x + 8x^2 + 11x^3 + \\cdots$ and deduce the sum to infinity if $|x| < 1$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/06-sequences-and-series/figures/ex6-8-q11.svg",
+        "alt": "Given setup for Exercise 6.8 question 11: Find finite and infinite sums."
+      }
     }
   ]
 }

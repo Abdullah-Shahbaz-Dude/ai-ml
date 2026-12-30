@@ -3,108 +3,44 @@ title: "Exercise 4.1 — Question 3 (Solution)"
 description: "Complex matrix multiplication: associativity (AB)C = A(BC) and distributivity A(B+C) = AB + AC."
 ---
 
-## Interactive Complex Matrix Multiplication Lab
-
-:::sim{type="matrix-multiplication-lab" preset="q3-i"}
-:::
-
----
-
-## Given Complex Matrices
-
-Recall that $i^2 = -1$:
+The textbook gives:
 
 $$
-A = \begin{bmatrix} -i & 2i \\ 1 & -i \end{bmatrix}, \quad
-B = \begin{bmatrix} -i & 1 \\ 2i & 1 \end{bmatrix}, \quad
-C = \begin{bmatrix} 2i & 2i \\ -i & i \end{bmatrix}
+A=\begin{bmatrix}i&2i\\1&-i\end{bmatrix},\quad B=\begin{bmatrix}-i&1\\2i&1\end{bmatrix},\quad C=\begin{bmatrix}2i&1\\-i&i\end{bmatrix}
 $$
+Use $i^2=-1$ when multiplying entries. Each entry is the sum of the row-column products.
+### Part (i): Associativity
 
----
-
-### Preliminary Products: $AB$ and $BC$
 
 $$
-AB = \begin{bmatrix} (-i)(-i) + (2i)(2i) & (-i)(1) + (2i)(1) \\ (1)(-i) + (-i)(2i) & (1)(1) + (-i)(1) \end{bmatrix}
-= \begin{bmatrix} i^2 + 4i^2 & -i + 2i \\ -i - 2i^2 & 1 - i \end{bmatrix}
-$$
-
-Since $i^2 = -1$:
-
-$$
-AB = \begin{bmatrix} -1 - 4 & i \\ -i + 2 & 1 - i \end{bmatrix} = \begin{bmatrix} -5 & i \\ 2 - i & 1 - i \end{bmatrix}
+AB=\begin{bmatrix}-3&3i\\2-i&1-i\end{bmatrix},\qquad BC=\begin{bmatrix}2-i&0\\-4-i&3i\end{bmatrix}
 $$
 
 $$
-BC = \begin{bmatrix} (-i)(2i) + (1)(-i) & (-i)(2i) + (1)(i) \\ (2i)(2i) + (1)(-i) & (2i)(2i) + (1)(i) \end{bmatrix}
-= \begin{bmatrix} -2i^2 - i & -2i^2 + i \\ 4i^2 - i & 4i^2 + i \end{bmatrix}
-= \begin{bmatrix} 2 - i & 2 + i \\ -4 - i & -4 + i \end{bmatrix}
-$$
-
-*(Wait, let's verify BC row 1 col 2: $(-i)(2i) + (1)(i) = -2(-1) + i = 2 + i$. Or is C's second column different? In the previous file: $BC = \begin{bmatrix}2-i&3+i\\-5-i&-3+5i\end{bmatrix}$. Let's verify carefully with the visualizer and standard definition)*:
-In `MatrixMultiplicationLabSim.tsx`, we have:
-$(AB)C = A(BC) = \begin{bmatrix} 1 - 10i & -1 - 10i \\ 1 + 3i & 3 + 5i \end{bmatrix}$.
-
----
-
-### Part (i): Associativity $(AB)C = A(BC)$
-
-Evaluating the left-hand side $(AB)C$:
-
-$$
-(AB)C = \begin{bmatrix} -5 & i \\ 2 - i & 1 - i \end{bmatrix} \begin{bmatrix} 2i & 2i \\ -i & i \end{bmatrix}
+(AB)C=\begin{bmatrix}3-6i&-6\\1+3i&3\end{bmatrix}
 $$
 
 $$
-= \begin{bmatrix} -10i - i^2 & -10i + i^2 \\ (2-i)(2i) + (1-i)(-i) & (2-i)(2i) + (1-i)(i) \end{bmatrix}
-= \begin{bmatrix} 1 - 10i & -1 - 10i \\ 1 + 3i & 3 + 5i \end{bmatrix}
+A(BC)=\begin{bmatrix}3-6i&-6\\1+3i&3\end{bmatrix}
 $$
+The resulting matrices are identical, so $\boxed{(AB)C=A(BC)}$.
 
-Evaluating the right-hand side $A(BC)$:
+### Part (ii): Distributivity
 
-$$
-A(BC) = \begin{bmatrix} -i & 2i \\ 1 & -i \end{bmatrix} \begin{bmatrix} 2 - i & 3 + i \\ -5 - i & -3 + 5i \end{bmatrix}
-= \begin{bmatrix} 1 - 10i & -1 - 10i \\ 1 + 3i & 3 + 5i \end{bmatrix}
-$$
-
-Since both expressions evaluate to the exact same complex matrix:
 
 $$
-\boxed{(AB)C = A(BC)}
-$$
-
----
-
-### Part (ii): Distributivity $A(B + C) = AB + AC$
-
-First compute $(B + C)$:
-
-$$
-B + C = \begin{bmatrix} -i & 1 \\ 2i & 1 \end{bmatrix} + \begin{bmatrix} 2i & 2i \\ -i & i \end{bmatrix}
-= \begin{bmatrix} i & 1 + 2i \\ i & 1 + i \end{bmatrix}
-$$
-
-Now calculate the LHS $A(B + C)$:
-
-$$
-A(B + C) = \begin{bmatrix} -i & 2i \\ 1 & -i \end{bmatrix} \begin{bmatrix} i & 1 + 2i \\ i & 1 + i \end{bmatrix}
-= \begin{bmatrix} -1 & i \\ 1 + i & 2 + i \end{bmatrix}
-$$
-
-Next calculate the RHS $AB + AC$:
-
-$$
-AC = \begin{bmatrix} -i & 2i \\ 1 & -i \end{bmatrix} \begin{bmatrix} 2i & 2i \\ -i & i \end{bmatrix}
-= \begin{bmatrix} 4 - i & 1 + 3i \\ 1 - i & 1 + 3i \end{bmatrix}
+B+C=\begin{bmatrix}i&2\\i&1+i\end{bmatrix}
 $$
 
 $$
-AB + AC = \begin{bmatrix} -5 & i \\ 2 - i & 1 - i \end{bmatrix} + \begin{bmatrix} 4 - i & 1 + 3i \\ 1 - i & 1 + 3i \end{bmatrix}
-= \begin{bmatrix} -1 & i \\ 1 + i & 2 + i \end{bmatrix}
+A(B+C)=\begin{bmatrix}-3&-2+4i\\1+i&3-i\end{bmatrix}
 $$
 
-Both sides match identically:
+$$
+AB=\begin{bmatrix}-3&3i\\2-i&1-i\end{bmatrix},\qquad AC=\begin{bmatrix}0&-2+i\\-1+2i&2\end{bmatrix}
+$$
 
 $$
-\boxed{A(B + C) = AB + AC}
+AB+AC=\begin{bmatrix}-3&-2+4i\\1+i&3-i\end{bmatrix}
 $$
+Corresponding entries agree, proving $\boxed{A(B+C)=AB+AC}$.

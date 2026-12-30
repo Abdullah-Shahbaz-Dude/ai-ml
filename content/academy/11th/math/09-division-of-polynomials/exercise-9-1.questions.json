@@ -24,7 +24,11 @@
           "label": "v",
           "text": "$(3x^4 - 5x^3 + 4x - 6) \\div (x^2 - 3x + 5)$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q1.svg",
+        "alt": "Dividend 3x² − x + 2 and divisor x − 1; quotient and remainder are unknown."
+      }
     },
     {
       "number": 2,
@@ -50,7 +54,11 @@
           "label": "v",
           "text": "$x^4 + x^3 + 2$, $x+2$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q2.svg",
+        "alt": "Input x − 2 = 0 into polynomial x² + 5x + 6; Find the remainder for the first pair."
+      }
     },
     {
       "number": 3,
@@ -76,7 +84,11 @@
           "label": "v",
           "text": "$x-3$, $x^4 - 3x^3 + x^2 - x + 1$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q3.svg",
+        "alt": "Input x + 1 = 0 into polynomial x² − 1; Is the linear polynomial a factor?."
+      }
     },
     {
       "number": 4,
@@ -94,31 +106,59 @@
           "label": "iii",
           "text": "$2x^4 + 7x^3 - 4x^2 - 27x - 18$, $x=2, x=-3$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q4.svg",
+        "alt": "Synthetic division with root 2 and coefficient row 1, 0, −7, 6; unknown result."
+      }
     },
     {
       "number": 5,
-      "statement": "Use synthetic division to find the quotient and the remainder when the polynomial $x^4 - 10x^2 - 2x + 4$ is divided by $x+3$."
+      "statement": "Use synthetic division to find the quotient and the remainder when the polynomial $x^4 - 10x^2 - 2x + 4$ is divided by $x+3$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q5.svg",
+        "alt": "Synthetic division with root −3 and coefficient row 1, 0, −10, −2, 4; unknown result."
+      }
     },
     {
       "number": 6,
-      "statement": "If $x+1$ and $x-2$ are factors of $x^3 - px^2 + qx + 2$. Using synthetic division, find the values of $p$ and $q$."
+      "statement": "If $x+1$ and $x-2$ are factors of $x^3 - px^2 + qx + 2$. Using synthetic division, find the values of $p$ and $q$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q6.svg",
+        "alt": "Synthetic division with root −1, 2 and coefficient row 1, −p, q, 2; unknown result."
+      }
     },
     {
       "number": 7,
-      "statement": "When the polynomial $4x^4 + 2x^3 + kx^2 + 13$ is divided by $x+1$, the remainder is 16. Find the value of $k$."
+      "statement": "When the polynomial $4x^4 + 2x^3 + kx^2 + 13$ is divided by $x+1$, the remainder is 16. Find the value of $k$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q7.svg",
+        "alt": "Input −1 into polynomial 4x⁴+2x³+kx²+13; Remainder 16; find k."
+      }
     },
     {
       "number": 8,
-      "statement": "When the polynomial $x^3 + x^2 + x + k$ is divided by $x+1$, the remainder is 7. Find the value of $k$."
+      "statement": "When the polynomial $x^3 + x^2 + x + k$ is divided by $x+1$, the remainder is 7. Find the value of $k$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q8.svg",
+        "alt": "Input −1 into polynomial x³+x²+x+k; Remainder 7; find k."
+      }
     },
     {
       "number": 9,
-      "statement": "Use factor theorem to find the values of $p$ and $q$ if $x+1$ and $x-2$ are the factors of the polynomial $x^3 + px^2 + qx + 3$."
+      "statement": "Use factor theorem to find the values of $p$ and $q$ if $x+1$ and $x-2$ are the factors of the polynomial $x^3 + px^2 + qx + 3$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q9.svg",
+        "alt": "Input −1, 2 into polynomial x³+px²+qx+3; Both outputs zero; determine p and q."
+      }
     },
     {
       "number": 10,
-      "statement": "Use factor theorem to find the values of $a$ and $b$ if $-2$ and 2 are the roots of the polynomial $2x^3 + 4x^2 + ax + b$."
+      "statement": "Use factor theorem to find the values of $a$ and $b$ if $-2$ and 2 are the roots of the polynomial $2x^3 + 4x^2 + ax + b$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/09-division-of-polynomials/figures/ex9-1-q10.svg",
+        "alt": "Input −2, 2 into polynomial 2x³+4x²+ax+b; Both outputs zero; determine a and b."
+      }
     }
   ]
 }

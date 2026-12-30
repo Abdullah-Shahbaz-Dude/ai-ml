@@ -1,0 +1,49 @@
+---
+title: "Exercise 14.3 — Question 2 (iii)"
+description: "Unit normal and sin(theta) for i+j+k and i-j-k."
+---
+
+### (iii) $\mathbf{a} = \mathbf{i} + \mathbf{j} + \mathbf{k}$, $\mathbf{b} = \mathbf{i} - \mathbf{j} - \mathbf{k}$
+
+## Solution
+
+Compute $\mathbf{a} \times \mathbf{b}$:
+
+$$
+\begin{aligned}
+\mathbf{a} \times \mathbf{b}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+1 & 1 & 1 \\
+1 & -1 & -1
+\end{vmatrix} \\
+&= \mathbf{i}(-1 - (-1)) - \mathbf{j}(-1 - 1) + \mathbf{k}(-1 - 1) \\
+&= 0\mathbf{i} + 2\mathbf{j} - 2\mathbf{k} = 2\mathbf{j} - 2\mathbf{k}
+\end{aligned}
+$$
+
+Find the magnitudes:
+
+$$
+|\mathbf{a} \times \mathbf{b}| = \sqrt{0^2 + 2^2 + (-2)^2} = \sqrt{8} = 2\sqrt{2}
+$$
+$$
+|\mathbf{a}| = \sqrt{1^2 + 1^2 + 1^2} = \sqrt{3}, \qquad
+|\mathbf{b}| = \sqrt{1^2 + (-1)^2 + (-1)^2} = \sqrt{3}
+$$
+
+Unit vector perpendicular to the plane:
+
+$$
+\hat{\mathbf{n}} = \frac{2\mathbf{j} - 2\mathbf{k}}{2\sqrt{2}} = \frac{\mathbf{j} - \mathbf{k}}{\sqrt{2}}
+$$
+
+Sine of the angle between $\mathbf{a}$ and $\mathbf{b}$:
+
+$$
+\sin\theta = \frac{2\sqrt{2}}{\sqrt{3}\sqrt{3}} = \frac{2\sqrt{2}}{3}
+$$
+
+$$
+\boxed{\hat{\mathbf{n}} = \frac{\mathbf{j} - \mathbf{k}}{\sqrt{2}}, \quad \sin\theta = \frac{2\sqrt{2}}{3}}
+$$

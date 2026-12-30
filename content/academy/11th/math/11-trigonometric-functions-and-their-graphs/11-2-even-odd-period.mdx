@@ -30,7 +30,13 @@ The algebraic symmetry of a function with respect to negative inputs determines 
 
 > **Important Domain Condition:** In both cases, if $x$ belongs to the domain of $f$, then $-x$ must also belong to the domain of $f$.
 
+![Cosine is mirror-symmetric; sine is origin-symmetric. ](/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/even-odd-graphs.svg)
+
+Test the same input magnitude on opposite sides of zero. For an even function the heights match; for an odd function the pair of points are opposite across the origin. Neither conclusion applies unless the original domain is symmetric.
+
 #### Trigonometric Even and Odd Nature
+
+![Terminal points at positive and negative angle have equal horizontal coordinate and opposite vertical coordinates.](/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/unit-circle-reflection.svg)
 
 On the unit circle, replacing $\theta$ by $-\theta$ reflects the point $P(x, y)$ across the $x$-axis to $P'(x, -y)$:
 
@@ -54,9 +60,17 @@ On the unit circle, replacing $\theta$ by $-\theta$ reflects the point $P(x, y)$
 
 ---
 
+### Try symmetry
+
+:::practice-question{group="exercise-11-1" number="1"}
+
 ## 11.3 Period of Trigonometric Functions
 
 All six circular trigonometric functions repeat their values at regular intervals. For any angle $\theta$, adding or subtracting full revolutions $2n\pi$ ($n \in \mathbb{Z}$) returns to the exact same terminal ray on the unit circle. This repetitive characteristic is called **periodicity**.
+
+![A full repeated shape, not just one matching height. ](/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/period-comparison.svg)
+
+A repeat must reproduce the entire shape and domain, not just one output. The shorter curve in this comparison repeats twice while the other completes one cycle.
 
 #### Definition of Period
 
@@ -66,7 +80,7 @@ $$
 f(\theta + p) = f(\theta)
 $$
 
-for all $\theta$ in the domain of $f$. The **smallest positive value** of $p$ is called the **fundamental period** (or simply the period) of the function.
+for all $\theta$ in the domain of $f$. For the nonconstant trigonometric functions considered here, the **smallest positive value** of $p$ is called the **fundamental period** (or simply the period) of the function.
 
 #### Theorem 11.1
 
@@ -146,12 +160,18 @@ By adopting the procedure used in finding the periods of sine and tangent, we ca
 (iii) $2\pi$ is the period of $\sec\theta$  
 (iv) $\pi$ is the period of $\cot\theta$.
 
+### What changes the period?
+
+A nonzero multiplier inside the argument, $kx+d$, scales the repeat distance from the base period $P$ to $P/|k|$. Vertical scaling by a nonzero constant and vertical translation do not change that horizontal distance. If the function becomes constant, there is no smallest positive period.
+
 #### Example 1
 
 Find the periods of:
 
 (i) $\sin 2x$  
 (ii) $3 + \tan\frac{x}{3}$
+
+:::question-visual{src="/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/example-1.svg" alt="Given sin 2x ; 3 + tan(x/3); x → x + p; Find the least positive p for each."}
 
 **Solution**
 
@@ -188,3 +208,8 @@ $$
 This indicates that the value of $\tan\frac{x}{3}$ repeats whenever $x$ increases by $3\pi$.
 
 Hence, **the period of $3 + \tan\frac{x}{3}$ is $3\pi$**.
+
+
+### Try finding periods
+
+:::practice-question{group="exercise-11-1" number="2"}

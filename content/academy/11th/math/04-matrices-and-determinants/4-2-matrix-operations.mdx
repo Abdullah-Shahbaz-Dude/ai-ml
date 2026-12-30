@@ -12,6 +12,10 @@ Matrix operations involve various techniques and procedures applied to matrices.
 
 ### 4.2.1 Addition of Matrices
 
+![Corresponding highlighted entries in two matrices combine in the same position in their sum.](/academy/11th/math/04-matrices-and-determinants/figures/entrywise-addition.svg)
+
+Addition is coordinatewise: combine entries in matching positions.
+
 Two matrices are conformable for addition if they are of the same order.
 
 The sum $A+B$ of two $m \times n$ matrices $A = [a_{ij}]$ and $B = [b_{ij}]$ is the $m \times n$ matrix $C = [c_{ij}]$ formed by adding the corresponding entries of $A$ and $B$ together. In symbols, we write as $C = A + B$, that is:
@@ -41,6 +45,8 @@ A = \begin{bmatrix} 1 & 0 & -1 & 2 \\ 3 & 1 & 2 & 5 \\ 0 & -2 & 1 & 6 \end{bmatr
 $$
 
 then show that $(A + B)^t = A^t + B^t$.
+
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-1.svg" alt="Given matrix or coefficient array for example 1; Prove transpose identity. No solution supplied."}
 
 **Solution**
 
@@ -89,6 +95,10 @@ Obviously, order of $kA$ is $m \times n$.
 
 ### 4.2.4 Multiplication of two Matrices
 
+![The second row of A and first column of B determine entry C21 of their product.](/academy/11th/math/04-matrices-and-determinants/figures/row-column-product.svg)
+
+Matrix multiplication builds each output entry from one entire row and one entire column. Equal inner dimensions allow those pairings; the outer dimensions determine the answer shape.
+
 Two matrices $A$ and $B$ are said to be conformable for the product $AB$ if the number of columns of $A$ is equal to the number of rows of $B$.
 
 Let $A = [a_{ij}]$ be a $2 \times 3$ matrix and $B = [b_{ij}]$ be a $3 \times 2$ matrix, then the product $AB$ is defined to be the $2 \times 2$ matrix $C$ whose element $c_{ij}$ is the sum of products of the corresponding elements of the $i$th row of $A$ with elements of $j$th column of $B$. For example, the element $c_{21}$ of $C$ is:
@@ -131,6 +141,8 @@ $$
 
 then compute $A^2 B$.
 
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-2.svg" alt="Given matrix or coefficient array for example 2; Compute A²B. No solution supplied."}
+
 **Solution**
 
 $$
@@ -152,3 +164,10 @@ $$
 > **Note:** Powers of square matrices are defined as:  
 > $A^2 = AA$, $A^3 = AAA$  
 > $A^n = AAA \dots \text{ to } n \text{ factors}$.
+
+
+:::practice-question{group="exercise-4-1" number="2"}
+
+:::practice-question{group="exercise-4-1" number="3"}
+
+:::practice-question{group="exercise-4-1" number="6"}

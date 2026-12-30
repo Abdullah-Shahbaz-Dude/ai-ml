@@ -2,26 +2,29 @@
 title: Solution
 ---
 
-Three consecutive A.P.: $a-d,\ a,\ a+d$, sum $3a=6\implies a=2$
+The original three A.P. terms have sum 6, so write them as $2-d,2,2+d$. The textbook adds $1,4,13$ respectively; this produces $3-d,6,15+d$.
 
-Increased by 1,4,15:
-$$
-3-d,\ 6,\ 17+d
-$$
-in G.P.
+For these to be a G.P.:
 
 $$
-36=(3-d)(17+d)=51+3d-17d-d^2=51-14d-d^2
-$$
-$$
-d^2+14d-15=0\implies(d+15)(d-1)=0
-$$
-$$
-d=1\text{ or }-15
+\begin{aligned}
+6^2&=(3-d)(15+d)\\
+36&=45-12d-d^2\\
+d^2+12d-9&=0\\
+d&=-6\pm3\sqrt5.
+\end{aligned}
 $$
 
-For $d=1$: numbers $1,2,3$
+Substitute each value back into the original A.P. terms:
 
-For $d=-15$: $17,2,-13$
+$$
+\boxed{8-3\sqrt5,\;2,\;-4+3\sqrt5}
+$$
 
-**Answer:** $1,2,3$ (or $17,2,-13$)
+or
+
+$$
+\boxed{8+3\sqrt5,\;2,\;-4-3\sqrt5}.
+$$
+
+Both satisfy the given sum and the transformed geometric-mean relation; the resulting progression has nonzero entries.

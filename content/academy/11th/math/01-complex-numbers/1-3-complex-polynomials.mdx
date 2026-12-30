@@ -20,11 +20,15 @@ For example:
 - $P_2(z) = (5 - 4i)z^2 + (2 + i)z + (3 - 4i)$ (quadratic)
 - $P_3(z) = (2 - i)z^3 + 2z^2 i + (5 + 3i)$ (cubic)
 
-If $n = 0$, then $P(z)$ is a constant polynomial.
+If $n = 0$, then $P(z)$ is a constant polynomial. The zero polynomial is excluded from this degree definition.
+
+In the previous section, $z^2=-4$ has solutions $z=\pm2i$, while the corresponding real equation has no solution. So an expression that cannot be split into real linear factors may split over the larger system.
+
+![A quadratic without real roots factors into two complex linear factors; roots ±2i on imaginary axis.](/academy/11th/math/01-complex-numbers/figures/1-3-complex-factorisation.svg)
 
 A fundamental property of complex polynomials is that they can always be factored into a product of linear factors.
 
-According to the **Fundamental Theorem of Algebra**, a polynomial of degree $n \ge 1$ has exactly $n$ roots in the complex number system $\mathbb{C}$.
+According to the **Fundamental Theorem of Algebra**, a polynomial of degree $n \ge 1$ has exactly $n$ roots in the complex number system $\mathbb{C}$, counting multiplicity.
 
 A corollary states that any polynomial $P(z)$ of degree $n$ can be factored completely into a constant $a$ and $n$ linear factors over $\mathbb{C}$:
 
@@ -44,9 +48,17 @@ where $2i$ and $-2i$ are the complex roots of $z^2 + 4 = 0$.
 
 > **Note.** If $P(z)$ is a polynomial function, the values of $z$ that satisfy $P(z) = 0$ are called the **zeros** of $P(z)$ and the **roots** of the equation $P(z) = 0$.
 
+### See how grouping creates a factor
+
+![Split middle coefficient into two terms, group matching factors, and extract common binomial.](/academy/11th/math/01-complex-numbers/figures/1-3-grouping.svg)
+
+A factor appears when both groups contain the same binomial; extracting it uses the distributive law in reverse.
+
 #### Example 6
 
 Factorize the polynomial $P(z) = z^2 + (i - 3)z - 3i$.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-6-factor-setup.svg" alt="Given z² + (i − 3)z − 3i; find its linear factors."}
 
 **Solution**
 
@@ -63,6 +75,8 @@ $$
 #### Example 7
 
 Factorize the polynomial $P(z) = z^2 - 4iz + 12$.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-7-factor-setup.svg" alt="Given z² − 4iz + 12; find its linear factors."}
 
 **Solution**
 
@@ -82,6 +96,8 @@ $$
 
 Factorize the polynomial $P(z) = z^3 + (1 + i)z^2 + iz$.
 
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-8-factor-setup.svg" alt="Given z³ + (1 + i)z² + iz; find its linear factors."}
+
 **Solution**
 
 $$
@@ -96,7 +112,7 @@ P(z)
 \end{align*}
 $$
 
-### 1.3.1 Rational Root Theorem
+### Key concept: Rational Root Theorem
 
 The Rational Root Theorem finds possible rational roots of a polynomial with integer coefficients. If
 
@@ -112,6 +128,8 @@ has integer coefficients, then every rational root $\dfrac{p}{q}$ (in lowest ter
 #### Example 9
 
 Factorize the polynomial $P(z) = z^3 - 3z^2 + z + 5$.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-9-factor-setup.svg" alt="Given z³ − 3z² + z + 5; find its linear factors."}
 
 **Solution**
 
@@ -156,13 +174,35 @@ $$
 z^3 - 3z^2 + z + 5 = (z + 1)(z - 2 - i)(z - 2 + i)
 $$
 
-## 1.3.2 Solution of Quadratic Equations by Completing the Square
+### Practice: factorisation and constructing polynomials
 
-Completing the square rewrites $ax^2 + bx + c = 0$ as a perfect-square trinomial, then solves by taking square roots. It works for any quadratic, including those with irrational or complex roots.
+:::practice-question{group="exercise-1-3" number="1"}
+
+:::practice-question{group="exercise-1-3" number="2"}
+
+:::practice-question{group="exercise-1-3" number="3"}
+
+:::practice-question{group="exercise-1-3" number="5"}
+
+:::practice-question{group="exercise-1-3" number="6"}
+
+:::practice-question{group="exercise-1-3" number="7"}
+
+:::practice-question{group="exercise-1-3" number="8"}
+
+## 1.3.1 Solution of Quadratic Equations by Completing the Square
+
+Completing the square rewrites a monic quadratic by adding the square of half its linear coefficient to both sides. The area picture below illustrates the algebraic identity for real positive lengths; the identity itself remains true for complex values.
+
+![Add the missing corner square to x squared and two strips of dimensions x times b/2; obtain (x+b/2) squared.](/academy/11th/math/01-complex-numbers/figures/1-3-complete-square.svg)
+
+After dividing by a nonzero leading coefficient, write the equation as $z^2+2hz=k$; add $h^2$ to both sides and obtain $(z+h)^2=k+h^2$. The method works even if the right-hand side has non-real square roots.
 
 #### Example 10
 
 Solve $2z^2 - 12z + 50 = 0$ by completing the square, and express it as a product of linear factors.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-10-factor-setup.svg" alt="Given 2z² − 12z + 50 = 0; find its linear factors."}
 
 **Solution**
 
@@ -193,3 +233,7 @@ $$
 &= 2(z - 3 - 4i)(z - 3 + 4i)
 \end{align*}
 $$
+
+### Practice: completing the square
+
+:::practice-question{group="exercise-1-3" number="4"}

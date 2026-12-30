@@ -16,6 +16,10 @@ x & \text{if } x \ge 0 \\
 \end{cases}
 $$
 
+![The negative portion of x squared minus four is reflected above the x-axis by absolute value.](/academy/11th/math/03-theory-of-quadratic-functions/figures/absolute-fold.svg)
+
+Absolute value preserves points already above the axis and reflects negative outputs upward. For a nonnegative constant $d$, $|u|=d$ means $u=d$ or $u=-d$. If $d<0$, no real solution exists.
+
 ### 3.3.1 Absolute Value Quadratic Equations
 
 To solve absolute value quadratic equations, substitute candidate answers back into the original equation. Extraneous solutions may appear and must be eliminated.
@@ -23,6 +27,8 @@ To solve absolute value quadratic equations, substitute candidate answers back i
 #### Example 5
 
 Solve $|x^2 - 4| = 5$.
+
+:::question-visual{src="/academy/11th/math/03-theory-of-quadratic-functions/figures/example-5.svg" alt="Blank axes for |x² − 4| = 5; Find real roots."}
 
 **Solution**
 
@@ -52,9 +58,15 @@ $$
 |ax^2 + bx + c| \ge d
 $$
 
+![The graph y=x squared minus one compared with horizontal bounds y=3 and y=−3.](/academy/11th/math/03-theory-of-quadratic-functions/figures/absolute-band.svg)
+
+The condition $|u|<d$ for $d>0$ means the graph must lie strictly between $-d$ and $d$. For $|u|>d$, choose the regions outside the band. Including equality includes boundary points. If the right side depends on $x$, first require that it be nonnegative (positive for strict less-than).
+
 #### Example 6
 
 Solve $|x^2 - 6x - 4| < 3$.
+
+:::question-visual{src="/academy/11th/math/03-theory-of-quadratic-functions/figures/example-6.svg" alt="Blank axes for |x² − 6x − 4| < 3; Find intervals."}
 
 **Solution**
 
@@ -93,3 +105,6 @@ $$
 \bigl[(-\infty, 3 - \sqrt{10}) \cup (3 + \sqrt{10}, \infty)\bigr] \cap (-1, 7)
 = (-1, 3 - \sqrt{10}) \cup (3 + \sqrt{10}, 7)
 $$
+
+
+:::practice-question{group="exercise-3-1" number="4"}

@@ -1,0 +1,31 @@
+---
+title: "Exercise 14.3 — Question 7 (iv)"
+description: "Prove distributivity of cross product from geometric definition."
+---
+
+### (iv) Prove $\mathbf{u} \times (\mathbf{v} + \mathbf{w}) = (\mathbf{u} \times \mathbf{v}) + (\mathbf{u} \times \mathbf{w})$
+
+## Solution
+
+If $\mathbf{u} = \mathbf{0}$, both sides are $\mathbf{0}$. Suppose $\mathbf{u} \ne \mathbf{0}$, and let $\Pi$ be the plane through the origin perpendicular to $\mathbf{u}$.
+
+For any vector $\mathbf{x}$, decompose $\mathbf{x} = \mathbf{x}_{\parallel} + \mathbf{x}_{\perp}$, where $\mathbf{x}_{\parallel}$ is parallel to $\mathbf{u}$ and $\mathbf{x}_{\perp}$ is the orthogonal projection of $\mathbf{x}$ onto $\Pi$.
+
+1. **Dependence only on the perpendicular component:** Since $|\mathbf{x}_{\perp}| = |\mathbf{x}|\sin\theta$ and $\mathbf{x}_{\perp}$ lies in $\Pi$ on the same side of $\mathbf{u}$ as $\mathbf{x}$, the cross product satisfies:
+   $$
+   \mathbf{u} \times \mathbf{x} = \mathbf{u} \times \mathbf{x}_{\perp}
+   $$
+   Geometrically, $\mathbf{u} \times \mathbf{x}_{\perp}$ is obtained by taking $\mathbf{x}_{\perp} \in \Pi$, scaling its length by $|\mathbf{u}|$, and rotating it counterclockwise by $90^\circ$ in the plane $\Pi$ (as seen looking down from the tip of $\mathbf{u}$).
+
+2. **Linearity of projection, scaling, and rotation:**
+   - Orthogonal projection onto $\Pi$ preserves sums: $(\mathbf{v} + \mathbf{w})_{\perp} = \mathbf{v}_{\perp} + \mathbf{w}_{\perp}$.
+   - Scaling every vector in $\Pi$ by $|\mathbf{u}|$ and rotating the entire plane $\Pi$ rigidly by $90^\circ$ preserves vector addition (parallelograms remain parallelograms under scaling and rigid rotation).
+
+Therefore:
+
+$$
+\mathbf{u} \times (\mathbf{v} + \mathbf{w})
+= \mathbf{u} \times (\mathbf{v}_{\perp} + \mathbf{w}_{\perp})
+= (\mathbf{u} \times \mathbf{v}_{\perp}) + (\mathbf{u} \times \mathbf{w}_{\perp})
+= (\mathbf{u} \times \mathbf{v}) + (\mathbf{u} \times \mathbf{w})
+$$

@@ -2,12 +2,18 @@
 title: Solution
 ---
 
-This is the number of derangements of 4 distinct objects:
+Imagine all four balls and boxes labelled by colour. Without restrictions there are $4!=24$ placements.
 
-\[
-!4 = 4!\left(1 - 1 + \dfrac12 - \dfrac16 + \dfrac1{24}\right) = 24\left(\dfrac12 - \dfrac16 + \dfrac1{24}\right) = 24\cdot\dfrac{12-4+1}{24} = 9.
-\]
+Count placements having a matching ball and box using inclusion–exclusion. Fixing a specified set of $k$ matching colours leaves $(4-k)!$ ways to place the others. There are $\binom4k$ ways to specify those colours.
 
-(Alternatively: total permutations \( 4! = 24 \), subtract those with at least one fixed point using inclusion-exclusion yields 9.)
+$$
+\begin{aligned}
+D_4&=4!-\binom41 3!+\binom42 2!-\binom43 1!+\binom44 0!\\
+&=24-24+12-4+1\\
+&=9.
+\end{aligned}
+$$
 
-**Answer:** 9 ways
+Subtract the single-match cases, add back double matches that were counted twice, and continue the alternating correction. This leaves exactly the arrangements with no same-colour match.
+
+**Answer:** $\boxed{9}$ arrangements.

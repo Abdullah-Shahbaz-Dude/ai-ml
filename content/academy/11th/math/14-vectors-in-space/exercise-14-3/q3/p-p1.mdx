@@ -1,0 +1,48 @@
+---
+title: "Exercise 14.3 — Question 3 (i)"
+description: "Area of triangle P(2,3,5), Q(1,2,0), R(4,1,2)."
+---
+
+### (i) $P(2, 3, 5)$, $Q(1, 2, 0)$, $R(4, 1, 2)$
+
+## Solution
+
+Compute two adjacent side vectors from $P$:
+
+$$
+\overrightarrow{PQ} = (1 - 2)\mathbf{i} + (2 - 3)\mathbf{j} + (0 - 5)\mathbf{k} = -\mathbf{i} - \mathbf{j} - 5\mathbf{k}
+$$
+$$
+\overrightarrow{PR} = (4 - 2)\mathbf{i} + (1 - 3)\mathbf{j} + (2 - 5)\mathbf{k} = 2\mathbf{i} - 2\mathbf{j} - 3\mathbf{k}
+$$
+
+Compute the cross product $\overrightarrow{PQ} \times \overrightarrow{PR}$:
+
+$$
+\begin{aligned}
+\overrightarrow{PQ} \times \overrightarrow{PR}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+-1 & -1 & -5 \\
+2 & -2 & -3
+\end{vmatrix} \\
+&= \mathbf{i}(3 - 10) - \mathbf{j}(3 - (-10)) + \mathbf{k}(2 - (-2)) \\
+&= -7\mathbf{i} - 13\mathbf{j} + 4\mathbf{k}
+\end{aligned}
+$$
+
+Calculate its magnitude:
+
+$$
+|\overrightarrow{PQ} \times \overrightarrow{PR}| = \sqrt{(-7)^2 + (-13)^2 + 4^2} = \sqrt{49 + 169 + 16} = \sqrt{234} = \sqrt{9 \times 26} = 3\sqrt{26}
+$$
+
+Therefore:
+
+$$
+\text{Area}(\triangle PQR) = \frac{1}{2}|\overrightarrow{PQ} \times \overrightarrow{PR}| = \frac{3\sqrt{26}}{2} \text{ square units}
+$$
+
+$$
+\boxed{\frac{3\sqrt{26}}{2}\text{ square units}}
+$$

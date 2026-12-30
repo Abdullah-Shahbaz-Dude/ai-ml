@@ -1,0 +1,45 @@
+---
+title: "Exercise 14.3 — Question 1 (iv)"
+description: "Cross products of -4i+j-2k and 2i+j+k."
+---
+
+### (iv) $\mathbf{a} = -4\mathbf{i} + \mathbf{j} - 2\mathbf{k}$, $\mathbf{b} = 2\mathbf{i} + \mathbf{j} + \mathbf{k}$
+
+## Solution
+
+Compute $\mathbf{a} \times \mathbf{b}$:
+
+$$
+\begin{aligned}
+\mathbf{a} \times \mathbf{b}
+&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+-4 & 1 & -2 \\
+2 & 1 & 1
+\end{vmatrix} \\
+&= \mathbf{i}[(1)(1) - (-2)(1)] - \mathbf{j}[(-4)(1) - (-2)(2)] + \mathbf{k}[(-4)(1) - (1)(2)] \\
+&= \mathbf{i}(1 + 2) - \mathbf{j}(-4 + 4) + \mathbf{k}(-4 - 2) \\
+&= 3\mathbf{i} - 6\mathbf{k}
+\end{aligned}
+$$
+
+Hence:
+
+$$
+\mathbf{b} \times \mathbf{a} = -(\mathbf{a} \times \mathbf{b}) = -3\mathbf{i} + 6\mathbf{k}
+$$
+
+**Perpendicularity Verification:**
+
+$$
+\begin{aligned}
+\mathbf{a} \cdot (\mathbf{a} \times \mathbf{b}) &= (-4)(3) + (1)(0) + (-2)(-6) = -12 + 0 + 12 = 0 \\
+\mathbf{b} \cdot (\mathbf{a} \times \mathbf{b}) &= (2)(3) + (1)(0) + (1)(-6) = 6 + 0 - 6 = 0
+\end{aligned}
+$$
+
+Negating $\mathbf{a} \times \mathbf{b}$ gives $\mathbf{a} \cdot (\mathbf{b} \times \mathbf{a}) = 0$ and $\mathbf{b} \cdot (\mathbf{b} \times \mathbf{a}) = 0$ as well.
+
+$$
+\boxed{\mathbf{a} \times \mathbf{b} = 3\mathbf{i} - 6\mathbf{k}; \quad \mathbf{b} \times \mathbf{a} = -3\mathbf{i} + 6\mathbf{k}}
+$$

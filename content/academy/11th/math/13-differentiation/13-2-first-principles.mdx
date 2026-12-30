@@ -1,10 +1,12 @@
 ---
-title: "13.2 Differentiation from First Principles"
+title: "13.3–13.4 First Principles and the Power Rule"
 description: "Derivative notations, four-step definition method (ab-initio), and derivation of the power rule for positive and negative integers."
 order: 2
 ---
 
-## 13.2.1 Notation of the Derivative
+## 13.3 Process of Finding Derivative by Definition
+
+### 13.3.1 Notation of the Derivative
 
 Several notations are used for derivatives. For a function $y = f(x)$, if an increment $\delta x$ is given to $x$, then the corresponding increment in $y$ is $\delta y$:
 
@@ -54,7 +56,11 @@ $$
 $$
 where $f'(a)$ is called the **derivative (or gradient)** of $f$ at $x = a$.
 
-## 13.2.2 Finding Derivatives from First Principles (Ab-Initio Method)
+## 13.3.2 Finding Derivatives from First Principles (Ab-Initio Method)
+
+![Four stages of first-principles differentiation: shift input, subtract, divide by nonzero increment, then take the limit.](/academy/11th/math/13-differentiation/figures/first-principles-four-stages.svg)
+
+The limit is the final step, not the first. Putting $h=0$ before dividing produces an undefined quotient. Simplify the nearby expression for $h\ne0$, then take its limit.
 
 Given a function $f$, the derivative $f'(x)$ (if it exists) can be found using the following four systematic steps:
 
@@ -73,6 +79,8 @@ The method of finding derivatives by this four-step process is called **differen
 Find the derivative of the following functions by definition:
 - (a) $f(x) = c$
 - (b) $f(x) = x^2$
+
+:::question-visual{src="/academy/11th/math/13-differentiation/figures/example-3.svg" alt="Given f(x)=c or f(x)=x²; x. Differentiate both by definition."}
 
 **Solution**
 
@@ -95,6 +103,8 @@ Thus, $f'(x) = 2x$, that is, $\frac{d}{dx}(x^2) = 2x$.
 #### Example 4
 
 Find the derivative of $\sqrt{x}$ at $x = a$ from first principles, assuming $a>0$.
+
+:::question-visual{src="/academy/11th/math/13-differentiation/figures/example-4.svg" alt="Given f(x)=√x; x=a. Find derivative by first principles."}
 
 **Solution**
 
@@ -131,6 +141,8 @@ $$
 
 If $y = \frac{1}{x^2}$, find $\frac{dy}{dx}$ at $x = -1$ by the ab-initio method.
 
+:::question-visual{src="/academy/11th/math/13-differentiation/figures/example-5.svg" alt="Given y=1/x²; x=−1. Find derivative by first principles."}
+
 **Solution**
 
 Let $y = \frac{1}{x^2}$ (i), then:
@@ -158,7 +170,11 @@ $$
 $$
 The gradient of $f$ at $x = -1$ is $m = 2$.
 
-## 13.2.3 Derivation of the Power Rule: $\frac{d}{dx}(x^n) = n x^{n-1}$
+## 13.4 Derivation of the Power Rule: $\frac{d}{dx}(x^n) = n x^{n-1}$
+
+![For the cubic increment, after subtracting x cubed and dividing by h, the 3x squared term remains while h terms tend to zero.](/academy/11th/math/13-differentiation/figures/binomial-power-rule-survivor.svg)
+
+The binomial expansion separates the constant term in the increment from higher powers. After subtraction and division by the increment, only one term survives the limit.
 
 #### Case I: When $n$ is a Positive Integer
 
@@ -227,9 +243,20 @@ $$
 $$
 
 > [!NOTE]
-> The formula $\frac{d}{dx}(x^n) = n x^{n-1}$ is known as the **Power Rule**.
+> The formula $\frac{d}{dx}(x^n) = n x^{n-1}$ is known as the **Power Rule**. For $n=0$ the function is constant (derivative zero); for negative integer powers we exclude zero. Rational and other real powers require the applicable real domain and differentiability; on $x>0$ the general real-power rule holds.
 > For any real exponent $n$, this formula holds at $x>0$. For integer and certain rational exponents it also holds on other intervals where the function and derivative exist. In particular, negative integer powers exclude zero. The integer proofs above are not by themselves a proof for all real exponents.
 > For example:
 > $$
 > \frac{d}{dx}\left(x^{\frac{2}{3}}\right) = \frac{2}{3}x^{\frac{2}{3} - 1} = \frac{2}{3}x^{-\frac{1}{3}} = \frac{2}{3x^{\frac{1}{3}}}
 > $$
+
+
+### Try differentiation by definition
+
+:::practice-question{group="exercise-13-1" number="1"}
+
+:::practice-question{group="exercise-13-1" number="2"}
+
+:::practice-question{group="exercise-13-1" number="3"}
+
+:::practice-question{group="exercise-13-1" number="4"}

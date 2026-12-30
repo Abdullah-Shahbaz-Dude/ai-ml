@@ -12,15 +12,27 @@
           "label": "ii",
           "text": "$\\mathbf{u} = [-3, 2, 5]$, $\\mathbf{v} = [1, 6, -2]$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q1.svg",
+        "alt": "Vectors from a shared origin: u (2, 3, 1), v (−1, 2, 2). First pair: find cosine of angle"
+      }
     },
     {
       "number": 2,
-      "statement": "If $\\mathbf{a} + \\mathbf{b} + \\mathbf{c} = 0$ and $|\\mathbf{a}| = 3$, $|\\mathbf{b}| = 5$ and $|\\mathbf{c}| = 7$. Find the angle between $\\mathbf{a}$ and $\\mathbf{b}$."
+      "statement": "If $\\mathbf{a} + \\mathbf{b} + \\mathbf{c} = 0$ and $|\\mathbf{a}| = 3$, $|\\mathbf{b}| = 5$ and $|\\mathbf{c}| = 7$. Find the angle between $\\mathbf{a}$ and $\\mathbf{b}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q2.svg",
+        "alt": "Given a+b+c=0; |a|=3, |b|=5, |c|=7. Find angle between a and b"
+      }
     },
     {
       "number": 3,
-      "statement": "If $|\\mathbf{a}| = 3$, $|\\mathbf{b}| = 4$ and $|\\mathbf{a} + \\mathbf{b}| = 5$. Find the angle between $\\mathbf{a}$ and $\\mathbf{b}$."
+      "statement": "If $|\\mathbf{a}| = 3$, $|\\mathbf{b}| = 4$ and $|\\mathbf{a} + \\mathbf{b}| = 5$. Find the angle between $\\mathbf{a}$ and $\\mathbf{b}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q3.svg",
+        "alt": "Given |a|=3, |b|=4; |a+b|=5. Find the angle"
+      }
     },
     {
       "number": 4,
@@ -34,7 +46,11 @@
           "label": "ii",
           "text": "$\\mathbf{a} = 4\\mathbf{i} - 2\\mathbf{j} + 3\\mathbf{k}$, $\\mathbf{b} = \\mathbf{i} + \\mathbf{j} + \\mathbf{k}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q4.svg",
+        "alt": "Vectors from a shared origin: a (2, 3, −1), b (1, −2, 4). First pair: find signed projections"
+      }
     },
     {
       "number": 5,
@@ -48,19 +64,35 @@
           "label": "ii",
           "text": "$\\mathbf{u} = \\alpha\\mathbf{i} + 2\\alpha\\mathbf{j} - \\mathbf{k}$, $\\mathbf{v} = \\mathbf{i} + \\alpha\\mathbf{j} + 3\\mathbf{k}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q5.svg",
+        "alt": "Given u=(α,3,1); v=(1,−2,α). First pair: find α for perpendicularity"
+      }
     },
     {
       "number": 6,
-      "statement": "Find the number $z$ so that the triangle with vertices $A(3, 0, -2)$, $B(0, 3, 1)$ and $C(1, 1, z)$ is a right triangle with right angle at $C$."
+      "statement": "Find the number $z$ so that the triangle with vertices $A(3, 0, -2)$, $B(0, 3, 1)$ and $C(1, 1, z)$ is a right triangle with right angle at $C$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q6.svg",
+        "alt": "Given A=(3,0,−2); B=(0,3,1); C=(1,1,z). Find z for right angle at C"
+      }
     },
     {
       "number": 7,
-      "statement": "If $\\hat{\\mathbf{a}}$ and $\\hat{\\mathbf{b}}$ are unit vectors and $2\\theta$ is the angle between them, show that $\\sin\\theta = \\dfrac{1}{2}|\\hat{\\mathbf{a}} - \\hat{\\mathbf{b}}|$."
+      "statement": "If $\\hat{\\mathbf{a}}$ and $\\hat{\\mathbf{b}}$ are unit vectors and $2\\theta$ is the angle between them, show that $\\sin\\theta = \\dfrac{1}{2}|\\hat{\\mathbf{a}} - \\hat{\\mathbf{b}}|$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q7.svg",
+        "alt": "Given Two unit vectors: â, b̂; Angle between them: 2θ. Relate chord length and sin θ"
+      }
     },
     {
       "number": 8,
-      "statement": "If $|\\mathbf{a} + \\mathbf{b}| = |\\mathbf{a} - \\mathbf{b}|$, then show that $\\mathbf{a}$ and $\\mathbf{b}$ are perpendicular."
+      "statement": "If $|\\mathbf{a} + \\mathbf{b}| = |\\mathbf{a} - \\mathbf{b}|$, then show that $\\mathbf{a}$ and $\\mathbf{b}$ are perpendicular.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q8.svg",
+        "alt": "Given |a+b| = |a−b|. Relate the equal lengths to perpendicularity"
+      }
     },
     {
       "number": 9,
@@ -74,11 +106,19 @@
           "label": "ii",
           "text": "Show that the set of points $P(4, -1, 2)$, $Q(1, 3, -1)$ and $R(-2, 4, 6)$ form a right triangle."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q9.svg",
+        "alt": "Vectors from a shared origin: u (3, −2, 1), v (1, −3, 5), w (2, 1, −4). First part: verify the right triangle"
+      }
     },
     {
       "number": 10,
-      "statement": "Prove that the $\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$."
+      "statement": "Prove that the $\\cos(\\alpha + \\beta) = \\cos\\alpha\\cos\\beta - \\sin\\alpha\\sin\\beta$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q10.svg",
+        "alt": "Given u=(cos α,sin α); v=(cos β,−sin β). Prove cosine addition"
+      }
     },
     {
       "number": 11,
@@ -100,27 +140,51 @@
           "label": "iv",
           "text": "$c^2 = a^2 + b^2 - 2ab\\cos C$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q11.svg",
+        "alt": "Triangle with directed sides and vertices A, B, C. Prove the projection and cosine laws"
+      }
     },
     {
       "number": 12,
-      "statement": "Show that for any vectors $\\mathbf{a}$ and $\\mathbf{b}$, $||\\mathbf{a}| - |\\mathbf{b}|| \\le |\\mathbf{a} + \\mathbf{b}| \\le |\\mathbf{a}| + |\\mathbf{b}|$."
+      "statement": "Show that for any vectors $\\mathbf{a}$ and $\\mathbf{b}$, $||\\mathbf{a}| - |\\mathbf{b}|| \\le |\\mathbf{a} + \\mathbf{b}| \\le |\\mathbf{a}| + |\\mathbf{b}|$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q12.svg",
+        "alt": "Given |a|, |b| and |a+b|. Prove the triangle inequalities"
+      }
     },
     {
       "number": 13,
-      "statement": "Find the work done, if the point at which the constant force $\\mathbf{F} = 2\\mathbf{i} + 5\\mathbf{j} + 3\\mathbf{k}$ is applied to an object, moves it from $P_1(2, -3, 1)$ to $P_2(7, 5, 3)$."
+      "statement": "Find the work done, if the point at which the constant force $\\mathbf{F} = 2\\mathbf{i} + 5\\mathbf{j} + 3\\mathbf{k}$ is applied to an object, moves it from $P_1(2, -3, 1)$ to $P_2(7, 5, 3)$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q13.svg",
+        "alt": "Given F=(2,5,3); P₁=(2,−3,1); P₂=(7,5,3). Find work. Diagram is schematic."
+      }
     },
     {
       "number": 14,
-      "statement": "A particle, acted by constant forces $\\mathbf{F}_1 = 3\\mathbf{i} + 4\\mathbf{j} - 3\\mathbf{k}$ and $\\mathbf{F}_2 = \\mathbf{i} + 4\\mathbf{j} - \\mathbf{k}$, is displaced from $A(2, 1, 3)$ to $B(5, 4, 4)$. Find the work done."
+      "statement": "A particle, acted by constant forces $\\mathbf{F}_1 = 3\\mathbf{i} + 4\\mathbf{j} - 3\\mathbf{k}$ and $\\mathbf{F}_2 = \\mathbf{i} + 4\\mathbf{j} - \\mathbf{k}$, is displaced from $A(2, 1, 3)$ to $B(5, 4, 4)$. Find the work done.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q14.svg",
+        "alt": "Given F₁=(3,4,−3); F₂=(1,4,−1); A=(2,1,3); B=(5,4,4). Find work. Diagram is schematic."
+      }
     },
     {
       "number": 15,
-      "statement": "A particle is displaced from the point $A(5, -5, -7)$ to the point $B(6, 2, -2)$ under the action of constant forces defined by $10\\mathbf{i} - \\mathbf{j} + 11\\mathbf{k}$, $4\\mathbf{i} + 5\\mathbf{j} + 9\\mathbf{k}$ and $-2\\mathbf{i} + \\mathbf{j} - 9\\mathbf{k}$. Show that the total work done by the force is 102 units."
+      "statement": "A particle is displaced from the point $A(5, -5, -7)$ to the point $B(6, 2, -2)$ under the action of constant forces defined by $10\\mathbf{i} - \\mathbf{j} + 11\\mathbf{k}$, $4\\mathbf{i} + 5\\mathbf{j} + 9\\mathbf{k}$ and $-2\\mathbf{i} + \\mathbf{j} - 9\\mathbf{k}$. Show that the total work done by the force is 102 units.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q15.svg",
+        "alt": "Given F₁=(10,−1,11); F₂=(4,5,9); F₃=(−2,1,−9); A=(5,−5,−7); B=(6,2,−2). Verify total work. Diagram is schematic."
+      }
     },
     {
       "number": 16,
-      "statement": "A force of magnitude 6 units acting parallel to $4\\mathbf{i} + 3\\mathbf{j} - \\mathbf{k}$ displace the point of application from $A(2, -1, 3)$ to $B(7, 3, 2)$. Find the work done."
+      "statement": "A force of magnitude 6 units acting parallel to $4\\mathbf{i} + 3\\mathbf{j} - \\mathbf{k}$ displace the point of application from $A(2, -1, 3)$ to $B(7, 3, 2)$. Find the work done.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-2-q16.svg",
+        "alt": "Given |F|=6; F parallel to (4,3,−1); A=(2,−1,3); B=(7,3,2). Find work; state direction convention. Diagram is schematic."
+      }
     }
   ]
 }

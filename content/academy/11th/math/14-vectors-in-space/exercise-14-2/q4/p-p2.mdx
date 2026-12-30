@@ -1,0 +1,46 @@
+---
+title: "Exercise 14.2 — Question 4 (ii)"
+description: "Projections between 4i-2j+3k and i+j+k."
+---
+
+### (ii) $\mathbf{a} = 4\mathbf{i} - 2\mathbf{j} + 3\mathbf{k}$, $\mathbf{b} = \mathbf{i} + \mathbf{j} + \mathbf{k}$
+
+## Solution
+
+First compute the dot product and squared magnitudes:
+
+$$
+\mathbf{a} \cdot \mathbf{b} = (4)(1) + (-2)(1) + (3)(1) = 4 - 2 + 3 = 5
+$$
+$$
+|\mathbf{a}|^2 = 4^2 + (-2)^2 + 3^2 = 16 + 4 + 9 = 29 \implies |\mathbf{a}| = \sqrt{29}
+$$
+$$
+|\mathbf{b}|^2 = 1^2 + 1^2 + 1^2 = 3 \implies |\mathbf{b}| = \sqrt{3}
+$$
+
+**1. Projection of $\mathbf{a}$ along $\mathbf{b}$:**
+- **Scalar projection:**
+  $$
+  \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{b}|} = \frac{5}{\sqrt{3}}
+  $$
+- **Vector projection:**
+  $$
+  \left(\frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{b}|^2}\right)\mathbf{b} = \frac{5}{3}\mathbf{b} = \frac{5}{3}(\mathbf{i} + \mathbf{j} + \mathbf{k})
+  $$
+
+**2. Projection of $\mathbf{b}$ along $\mathbf{a}$:**
+- **Scalar projection:**
+  $$
+  \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|} = \frac{5}{\sqrt{29}}
+  $$
+- **Vector projection:**
+  $$
+  \left(\frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|^2}\right)\mathbf{a} = \frac{5}{29}\mathbf{a} = \frac{5}{29}(4\mathbf{i} - 2\mathbf{j} + 3\mathbf{k})
+  $$
+
+*(Textbook erratum note: The printed answer key swaps the two labels, writing $\frac{5}{29}\mathbf{a}$ first and $\frac{5}{3}\mathbf{b}$ second.)*
+
+$$
+\boxed{\text{Scalar: } \frac{5}{\sqrt{3}},\; \frac{5}{\sqrt{29}} \quad\Big|\quad \text{Vector: } \frac{5}{3}\mathbf{b},\; \frac{5}{29}\mathbf{a}}
+$$

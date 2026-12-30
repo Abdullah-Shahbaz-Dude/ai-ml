@@ -24,6 +24,10 @@ is called a **geometric series**.
 
 ---
 
+![Two geometric sums align after multiplying by r; matching interior terms cancel and only edge terms remain.](/academy/11th/math/06-sequences-and-series/figures/geometric-subtract-shift.svg)
+
+Multiplying by the ratio shifts each power one position. Every repeated interior term cancels when the two rows are subtracted. This is the reason the final formula depends mainly on the two ends.
+
 ### Derivation of the Formula for the Sum of a Geometric Series
 
 Consider the sum of the first $n$ terms of a geometric series:
@@ -59,8 +63,14 @@ $$
 
 ---
 
+![Successive positive halves of a unit strip fill the strip without exceeding it.](/academy/11th/math/06-sequences-and-series/figures/geometric-infinite-pieces.svg)
+
+For a convergent geometric series with $|r|<1$, $r^n$ tends to zero. The finite-sum formula then gives $S_\infty=a_1/(1-r)$. The example above grows, so it is not a convergent infinite series.
+
 ### Example 18
 Find the sum of $n$ terms of the geometric series if $a_n = (-3)\left(\dfrac{2}{5}\right)^n$.
+
+:::question-visual{src="/academy/11th/math/06-sequences-and-series/figures/example-18.svg" alt="Given setup for textbook Example 18: Sum first n terms."}
 
 **Solution:**
 We can write $(-3)\left(\dfrac{2}{5}\right)^n$ as:
@@ -90,3 +100,16 @@ $$
 $$
 = \left(-\dfrac{6}{5}\right)\left(\dfrac{5}{3}\right)\left[1 - \left(\dfrac{2}{5}\right)^n\right] = (-2)\left[1 - \left(\dfrac{2}{5}\right)^n\right]
 $$
+
+
+:::practice-question{group="exercise-6-7" number="1"}
+
+:::practice-question{group="exercise-6-7" number="2"}
+
+:::practice-question{group="exercise-6-7" number="3"}
+
+:::practice-question{group="exercise-6-7" number="4"}
+
+:::practice-question{group="exercise-6-7" number="5"}
+
+:::practice-question{group="exercise-6-7" number="6"}

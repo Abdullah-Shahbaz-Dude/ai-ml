@@ -31,6 +31,10 @@ Now we will solve the system of non-homogeneous linear equations with the help o
 
 ### 4.8.1 Reduced Echelon Form
 
+![Three equations in three variables become coefficients and an explicit constants column.](/academy/11th/math/04-matrices-and-determinants/figures/system-to-augmented.svg)
+
+Keep the constants as the final column: every row operation represents the same operation on the entire equation.
+
 There are following steps to solve a system of non-homogeneous linear equations:
 
 (i) Convert to augmented matrix, i.e.:
@@ -41,6 +45,10 @@ $$
 
 (ii) Convert to reduced echelon form  
 (iii) Solve by back substitution
+
+![Three mini-plots illustrate unique intersection, coincident lines and distinct parallel lines.](/academy/11th/math/04-matrices-and-determinants/figures/linear-systems-geometry.svg)
+
+In two variables, consistency means the lines share at least one point. Three-variable systems can behave similarly: one solution, infinitely many, or no solution.
 
 #### Example 11
 
@@ -75,6 +83,8 @@ x - y + 2z &= 1 \\
 3x + 5y + 4z &= -3
 \end{align*}
 $$
+
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-11.svg" alt="Given matrix or coefficient array for example 11; Solve and classify the systems. No solution supplied."}
 
 **Solution**
 
@@ -222,6 +232,8 @@ x_1 - 2x_2 + x_3 &= -4 \\
 \end{align*}
 $$
 
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-12.svg" alt="Given matrix or coefficient array for example 12; Solve by matrix inversion. No solution supplied."}
+
 **Solution**
 
 The matrix form of the given system is:
@@ -366,6 +378,8 @@ x_1 + x_2 - 2x_3 &= -4 \\
 \end{align*}
 $$
 
+:::question-visual{src="/academy/11th/math/04-matrices-and-determinants/figures/example-13.svg" alt="Given matrix or coefficient array for example 13; Solve using Cramer’s rule. No solution supplied."}
+
 **Solution**
 
 Here
@@ -391,3 +405,10 @@ $$
 Hence $x_1 = -1, x_2 = 1, x_3 = 2$.
 
 Thus, the solution set is $\{(x_1, x_2, x_3)\} = \{(-1, 1, 2)\}$.
+
+
+:::practice-question{group="exercise-4-3" number="3"}
+
+:::practice-question{group="exercise-4-3" number="4"}
+
+:::practice-question{group="exercise-4-3" number="5"}

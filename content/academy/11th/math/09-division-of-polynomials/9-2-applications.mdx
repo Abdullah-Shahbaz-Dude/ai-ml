@@ -6,15 +6,19 @@ order: 2
 
 ## 9.2 Real Life Applications of Remainder and Factor Theorems
 
-In this article, we shall demonstrate how remainder and factor theorems are applied in different areas such as polynomial regression (used in statistical modeling), signal processing (used for filtering and error detection) and coding theory (used in data encryption and error correction in communication systems). These applications highlight the significance of polynomial analysis beyond theoretical mathematics.
+### A model is a prediction, not an observation
 
-**Regression Analysis:** It is a statistical method used to model the relationship between a dependent variable and one or more independent variables.
+A curve fitted to data predicts one output for each input. If an observation is known at that input, the prediction error measures their difference. If the observation is missing, the polynomial supplies a model-based estimate rather than a measured value.
 
-**Polynomial Regression:** It is a type of regression analysis where the relationship between the independent and dependent variables is modeled as an $n^{\text{th}}$-degree polynomial. It is used when the data shows a curved (non-linear) relationship, but we still want to fit a smooth, continuous function. Factor theorem is useful for reducing polynomial regression degree and remainder theorem helps in evaluating polynomials at given points.
+![Curve through modeled values with a point apart from the curve; vertical gap shows observed minus predicted.](/academy/11th/math/09-division-of-polynomials/figures/regression-observed-predicted.svg)
+
+In polynomial regression, a polynomial approximates the relationship between an input and a response. Evaluate the polynomial directly (or through the remainder theorem) to get the prediction. For these exercises, signed error means observed minus predicted; percentage error uses its absolute value, divided by the nonzero observed amount.
 
 #### Example 8
 
 Consider a data set of monthly sales figures. A polynomial regression model $P(x) = x^3 + x^2 + 2x + 1$ is fitted to this data. If the observed sales in the $3^{\text{rd}}$ month are 40 units, find the percentage error.
+
+:::question-visual{src="/academy/11th/math/09-division-of-polynomials/figures/example-8.svg" alt="At P(3), model P(x)=x³+x²+2x+1 predicts an unknown quantity; observation 40 units."}
 
 **Solution**
 
@@ -42,6 +46,8 @@ $$
 
 Suppose a polynomial regression model $P(x) = 3x^3 - 4x^2 + 2x - 5$. If a data point at $x = -1$ is missing. What should be its predicted value?
 
+:::question-visual{src="/academy/11th/math/09-division-of-polynomials/figures/example-9.svg" alt="Input x = −1 into polynomial 3x³ − 4x² + 2x − 5; Recover the missing predicted value."}
+
 **Solution**
 
 By remainder theorem:
@@ -55,15 +61,31 @@ $$
 
 So, the predicted value of given polynomial regression model at $x = -1$ is $-14$.
 
-**Digital Signal Processing (DSP):** It is used in computers or digital devices to analyze, change or improve signals like sound, images or sensor data. In the context of DSP, we often deal with systems represented by transfer functions in the $z$-domain, denoted as $H(z)$. These transfer functions are rational functions, meaning they are ratios of two polynomials in $z$ i.e., $H(z) = \frac{B(z)}{A(z)}$, where $B(z)$ represents the numerator polynomial (related to the system's zeros) and $A(z)$ represents the denominator polynomial (related to the system's poles).
+### Try prediction and error
 
-In signal processing, finding the roots of the numerator polynomial $B(z)$ provides the zeros of the system. If $B(z_0) = 0$, then $(z - z_0)$ is a factor of $B(z)$. If $|z_0| = 1$, this corresponds to a frequency that the system blocks.
+:::practice-question{group="exercise-9-2" number="1"}
 
-Similarly, finding the roots of the denominator polynomial $A(z)$ provides the poles of the system. If $A(p_0) = 0$, then $(z - p_0)$ is a factor of $A(z)$. The locations of these poles in the complex $z$-plane are crucial for determining the stability of the system. For a stable system, all poles must lie inside the unit circle ($|p_0| < 1$).
+:::practice-question{group="exercise-9-2" number="2"}
+
+### Apply factorization to digital signals
+
+Digital filters can be represented by a ratio of polynomials,
+
+$$
+H(z)=\frac{B(z)}{A(z)}.
+$$
+
+Zeros arise at numerator roots where the ratio is defined; poles arise at uncancelled denominator roots. Use the factor theorem to identify each factor and check for common factors before treating its root as a zero or pole. A zero on the unit circle corresponds to a frequency where the filter response vanishes, provided there is no cancelling denominator factor.
+
+![Complex plane with one example pole inside the unit circle and another outside, compared by absolute value.](/academy/11th/math/09-division-of-polynomials/figures/dsp-stability-circle.svg)
+
+For the **causal rational systems** assumed in these textbook exercises, stability requires all actual poles strictly inside the unit circle. Without the causal-system assumption, the region of convergence matters as well. The radius of a pole is its complex modulus, not simply its signed real part.
 
 #### Example 10
 
 A signal processing system has a transfer function with a denominator $A(z) = z^2 - 0.25$. Use factor theorem to find the poles of the system and determine if the system is stable.
+
+:::question-visual{src="/academy/11th/math/09-division-of-polynomials/figures/example-10.svg" alt="Polynomial A(z)=z²−0.25; Locate poles and assess stability. The coordinate plane is a guide, not a solved graph."}
 
 **Solution**
 
@@ -78,4 +100,17 @@ z = 0.5 \quad &\text{or} \quad z = -0.5
 \end{aligned}
 $$
 
-Thus, the system has poles at $z = 0.5$ and $z = -0.5$. For stable system, all poles must lie inside the unit circle ($|z| < 1$). Here, $|0.5| = 0.5 < 1$ and $|-0.5| = 0.5 < 1$. Since both poles are inside the unit circle, the system is stable.
+Thus, the system has poles at $z = 0.5$ and $z = -0.5$. For the assumed causal rational system, all poles must lie inside the unit circle ($|z| < 1$). Here, $|0.5| = 0.5 < 1$ and $|-0.5| = 0.5 < 1$. Since both poles are inside the unit circle, the system is stable.
+
+
+### Try the factor theorem in signal processing
+
+:::practice-question{group="exercise-9-2" number="3"}
+
+:::practice-question{group="exercise-9-2" number="4"}
+
+:::practice-question{group="exercise-9-2" number="5"}
+
+:::practice-question{group="exercise-9-2" number="6"}
+
+:::practice-question{group="exercise-9-2" number="7"}

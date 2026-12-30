@@ -1,0 +1,46 @@
+---
+title: "Exercise 14.2 — Question 4 (i)"
+description: "Projections between 2i+3j-k and i-2j+4k."
+---
+
+### (i) $\mathbf{a} = 2\mathbf{i} + 3\mathbf{j} - \mathbf{k}$, $\mathbf{b} = \mathbf{i} - 2\mathbf{j} + 4\mathbf{k}$
+
+## Solution
+
+First compute the dot product and squared magnitudes:
+
+$$
+\mathbf{a} \cdot \mathbf{b} = (2)(1) + (3)(-2) + (-1)(4) = 2 - 6 - 4 = -8
+$$
+$$
+|\mathbf{a}|^2 = 2^2 + 3^2 + (-1)^2 = 4 + 9 + 1 = 14 \implies |\mathbf{a}| = \sqrt{14}
+$$
+$$
+|\mathbf{b}|^2 = 1^2 + (-2)^2 + 4^2 = 1 + 4 + 16 = 21 \implies |\mathbf{b}| = \sqrt{21}
+$$
+
+**1. Projection of $\mathbf{a}$ along $\mathbf{b}$:**
+- **Scalar projection:**
+  $$
+  \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{b}|} = -\frac{8}{\sqrt{21}}
+  $$
+- **Vector projection:**
+  $$
+  \left(\frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{b}|^2}\right)\mathbf{b} = -\frac{8}{21}\mathbf{b} = -\frac{8}{21}(\mathbf{i} - 2\mathbf{j} + 4\mathbf{k})
+  $$
+
+**2. Projection of $\mathbf{b}$ along $\mathbf{a}$:**
+- **Scalar projection:**
+  $$
+  \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|} = -\frac{8}{\sqrt{14}}
+  $$
+- **Vector projection:**
+  $$
+  \left(\frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}|^2}\right)\mathbf{a} = -\frac{8}{14}\mathbf{a} = -\frac{4}{7}\mathbf{a} = -\frac{4}{7}(2\mathbf{i} + 3\mathbf{j} - \mathbf{k})
+  $$
+
+*(Textbook erratum note: The printed answer key swaps the two labels, listing $-\frac{4}{7}\mathbf{a}$ under "projection of $\mathbf{a}$ along $\mathbf{b}$" and $-\frac{8}{21}\mathbf{b}$ under "projection of $\mathbf{b}$ along $\mathbf{a}$".)*
+
+$$
+\boxed{\text{Scalar: } -\frac{8}{\sqrt{21}},\; -\frac{8}{\sqrt{14}} \quad\Big|\quad \text{Vector: } -\frac{8}{21}\mathbf{b},\; -\frac{4}{7}\mathbf{a}}
+$$

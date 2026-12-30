@@ -36,17 +36,37 @@
           "label": "viii",
           "text": "(b) If $f(x)=\\sqrt{2x+3}$, find $f(x^2+3)$."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q1-evaluate-two-rules.svg",
+        "alt": "Given f(x)=x²−1 and f(x)=√(2x+3), evaluate at four given inputs."
+      }
     },
     {
       "number": 2,
       "statement": "Find $\\dfrac{f(a+h)-f(a)}{h}$ and simplify where:",
       "parts": [
-        { "label": "i", "text": "$f(x)=4x+7$" },
-        { "label": "ii", "text": "$f(x)=\\sin x$" },
-        { "label": "iii", "text": "$f(x)=x^2+x^2-1$" },
-        { "label": "iv", "text": "$f(x)=\\tan x$" }
-      ]
+        {
+          "label": "i",
+          "text": "$f(x)=4x+7$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x)=\\sin x$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x)=x^3+x^2-1$"
+        },
+        {
+          "label": "iv",
+          "text": "$f(x)=\\tan x$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q2-secant-setup.svg",
+        "alt": "Two points on an illustrative function at a and a+h; calculate difference quotient for given expressions."
+      }
     },
     {
       "number": 3,
@@ -64,26 +84,50 @@
           "label": "c",
           "text": "The surface area $S$ of a cube as a function of its volume $V$."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q3-geometry.svg",
+        "alt": "Given square perimeter P, circle area A, cube volume V; express requested dependent quantities."
+      }
     },
     {
       "number": 4,
       "statement": "Find the domain and the range of the function $g$ defined below:",
       "parts": [
-        { "label": "i", "text": "$g(x)=5-x$" },
-        { "label": "ii", "text": "$g(x)=\\sqrt{x+2}$" },
+        {
+          "label": "i",
+          "text": "$g(x)=5-x$"
+        },
+        {
+          "label": "ii",
+          "text": "$g(x)=\\sqrt{x+2}$"
+        },
         {
           "label": "iii",
           "text": "$g(x)=\\begin{cases}6x+7,&x\\le -2\\\\4-3x,&x>-2\\end{cases}$"
         },
-        { "label": "iv", "text": "$g(x)=|x-5|$" },
-        { "label": "v", "text": "$g(x)=\\dfrac{x+2}{3-x}$" }
-      ]
+        {
+          "label": "iv",
+          "text": "$g(x)=|x-5|$"
+        },
+        {
+          "label": "v",
+          "text": "$g(x)=\\dfrac{x+2}{3-x}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q4-domain-range.svg",
+        "alt": "Five given functions include line, root, piecewise, absolute and rational; find domain and range."
+      }
     },
     {
       "number": 5,
       "statement": "Given $f(x)=x^3-ax^2+bx+1$, if $f(2)=-3$ and $f(-1)=0$, find the values of $a$ and $b$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q5-parameters.svg",
+        "alt": "Given cubic with unknown a,b and two input-output conditions."
+      }
     },
     {
       "number": 6,
@@ -93,14 +137,24 @@
           "label": "i",
           "text": "What is the height of stone when $x=1$ sec, $x=1.5$ sec, and $x=1.7$ sec?"
         },
-        { "label": "ii", "text": "When does the stone strike the ground?" }
-      ]
+        {
+          "label": "ii",
+          "text": "When does the stone strike the ground?"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q6-stone-height.svg",
+        "alt": "Given stone height model, times and ground arrival unknown. Printed initial-height inconsistency addressed in solution."
+      }
     },
     {
       "number": 7,
       "statement": "Consider the function $f(x)=3x-5$.",
       "parts": [
-        { "label": "i", "text": "Determine the domain and range of $f(x)$." },
+        {
+          "label": "i",
+          "text": "Determine the domain and range of $f(x)$."
+        },
         {
           "label": "ii",
           "text": "Is the function one-to-one? Justify your answer."
@@ -109,26 +163,51 @@
           "label": "iii",
           "text": "Is the function onto if the co-domain is all real numbers? Explain."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q7-linear.svg",
+        "alt": "Given f(x)=3x−5; investigate domain, range, injectivity and surjectivity."
+      }
     },
     {
       "number": 8,
       "statement": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be defined by $f(x)=\\dfrac{2x-3}{x+1}$.",
       "parts": [
-        { "label": "i", "text": "Find the domain and range of $f(x)$." },
-        { "label": "ii", "text": "Determine whether $f(x)$ is onto." },
-        { "label": "iii", "text": "Prove that $f(x)$ is one-to-one." }
-      ]
+        {
+          "label": "i",
+          "text": "Find the domain and range of $f(x)$."
+        },
+        {
+          "label": "ii",
+          "text": "Determine whether $f(x)$ is onto."
+        },
+        {
+          "label": "iii",
+          "text": "Prove that $f(x)$ is one-to-one."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q8-rational-function.svg",
+        "alt": "Given rational mapping (2x−3)/(x+1); determine defined inputs and outputs."
+      }
     },
     {
       "number": 9,
-      "statement": "Consider the function $f:\\mathbb{R}^+\\to\\mathbb{R}^+$ defined by $f(x)=e^x$. Show that $f$ is bijective.",
-      "parts": []
+      "statement": "Consider the function $f:\\mathbb{R}^+\\to\\mathbb{R}^+$ defined by $f(x)=e^{-x}$. Show that $f(x)$ is bijective.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q9-exponential.svg",
+        "alt": "Given f(x)=e^(−x) on positive real inputs/outputs; test bijection."
+      }
     },
     {
       "number": 10,
-      "statement": "Let $g:\\mathbb{R}\\to\\mathbb{R}$ be given by $g(x)=x^2-3x$. Determine if $g$ is injective and/or surjective.",
-      "parts": []
+      "statement": "Let $g:\\mathbb{R}\\to\\mathbb{R}$ be given by $g(x)=x^3-3x$. Determine if $g$ is injective and/or surjective.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/math/02-functions-and-graphs/figures/ex2-1-q10-cubic.svg",
+        "alt": "Given g(x)=x³−3x over real inputs/outputs; test injectivity and surjectivity."
+      }
     }
   ]
 }

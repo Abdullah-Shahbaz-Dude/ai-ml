@@ -19,6 +19,10 @@ The functions of the form $f(\theta) = a + b\sin\theta, g(\theta) = a + b\cos\th
 Now consider the general form of sinusoidal function $f_1(\theta) = a + b\sin(c\theta + d)$ --- (i)  
 here '$a$' represent the vertical shift refers to the vertical translation of the graph of the function, achieved by shifting the entire graph upward or downward. This shift, also known as the vertical displacement, moves the function's position along the $y$-axis without altering its shape or period. Amplitude $|b|$ is the maximum height of a wave measured from its midline. For nonzero $b$ and $c$, the fundamental period is $\frac{2\pi}{|c|}$. Writing $c\theta+d=c(\theta+d/c)$ shows that the signed horizontal shift is $-d/c$. If $b=0$ or $c=0$, the function is constant, with no least positive period.
 
+![f(θ) = 1 + 3 sin(2θ). Vertical shift 1, amplitude 3, one full cycle every π.](/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/sinusoidal-amplitude-midline.svg)
+
+A sinusoid has four controls: its midline, its vertical distance from that line, its horizontal repeat distance and its horizontal shift. Read the example from the graph before calculating the bounds.
+
 For Example, consider the function $f(\theta) = 1 + 3\sin(2\theta)$. Here $a = 1$ is vertical shift, amplitude = $|b| = |3| = 3$ and period = $\frac{2\pi}{2} = \pi$.
 
 Now, finding the maximum and minimum values of the functions $f(\theta) = a + b\sin(c\theta + d)$ and $g(\theta) = a + b\cos(c\theta + d)$ is not a difficult task. We know that the maximum absolute values of sine and cosine are equal to 1, so the maximum value of the product $b\sin\theta$ is $|b|$.
@@ -30,12 +34,18 @@ $$
 \text{Amplitude} = \frac{\text{Maximum value} - \text{Minimum value}}{2}
 $$
 
+### Reciprocals need a domain check
+
+If the denominator range lies entirely on one side of zero, taking reciprocals reverses the order of its endpoints. If the denominator reaches or crosses zero, the reciprocal is undefined there and may be unbounded; simply flipping the endpoints does not determine both extrema.
+
 #### Example 2
 
 Find the maximum and minimum values of the following functions:  
 (i) $2 + 3\sin x$  
 (ii) $5 - 2\cos 3x$  
 (iii) reciprocal of (ii)
+
+:::question-visual{src="/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/example-2.svg" alt="Given 2 + 3 sin x ; 5 − 2 cos 3x; all real x; Find both extrema and reciprocal extrema."}
 
 **Solution**
 
@@ -61,15 +71,21 @@ After finding the maximum and minimum values take their reciprocal. The reciproc
 Maximum value of $g(x) = \frac{1}{m} = \frac{1}{3} \approx 0.33$
 Minimum value of $g(x) = \frac{1}{M} = \frac{1}{7} \approx 0.14$
 
+### Try extrema and reciprocal functions
+
+:::practice-question{group="exercise-11-3" number="1"}
+
 ## 11.5.1 Real World Applications
 
 **Ferris Wheel Problems**
 
-The first Ferris wheel was invented by George W. Ferris. He built the first one for 1893 World's Fair. A Ferris wheel is an important example of periodic motion that can be described using trigonometric functions, specifically sinusoidal functions. When we model the height of a rider on a Ferris wheel over time, we can use these functions to capture the periodic nature of the motion. The motion of Ferris wheel can be modeled by $f(t) = a + b\sin(ct + d)$ or $f(t) = a + b\cos(ct + d)$.
+A rider on a wheel moves through one repeated cycle every revolution. The radius supplies the amplitude; the centre height is the midline. The initial position fixes the phase. When a prompt does not specify the rider's initial position, choose and clearly state a starting assumption before finding heights at particular times.
 
 #### Example 3
 
 A Ferris wheel with a radius of 45 feet has its lowest point located 5 feet above the ground. It completes one full revolution every 60 seconds in counter clock wise direction. Model an equation that describes the height of a rider on the Ferris wheel as a function of time $t$. How high is the rider from the ground after 40 seconds? Also graph the model equation.
+
+:::question-visual{src="/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/example-3.svg" alt="Vertical wheel shown with radius 45 ft, lowest point 5 ft, period 60 s; height at t = 40 s?. Choose bottom start (as in textbook solution)."}
 
 **Solution**
 
@@ -84,7 +100,7 @@ $$
 a = 5 + b = 5 + 45 = 50
 $$
 
-We can model the height of a rider using (sine or cosine), because it reflects the periodic nature of the motion. We usually choose a cosine function if the rider starts at the maximum or minimum height, or a sine function if the rider starts at the midpoint. Since the rider starts at the lowest point and goes up, we can easily model the required equation as a negative cosine function so,
+We can model the height of a rider using (sine or cosine), because it reflects the periodic nature of the motion. We usually choose a cosine function if the rider starts at the maximum or minimum height, or a sine function if the rider starts at the midpoint. Assume the rider starts at the lowest point and goes up, following the textbook solution, we can easily model the required equation as a negative cosine function so,
 $$
 h(t) = -b\cos(ct) + a
 $$
@@ -102,6 +118,8 @@ h(40) = -45\cos\left(\frac{\pi}{30} \cdot 40\right) + 50 = 72.5\text{ feet}
 $$
 Thus, height of rider after 40 seconds is 72.5 feet.
 
+![Height over one revolution. One cycle starts at 5 ft and returns to 5 ft at 60 seconds.](/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/ferris-example-3-height.svg)
+
 :::sim{type="interactive-graph" expr="50-45*cos(pi*x/30)" labels="height (ft)" xmin="0" xmax="60" ymin="0" ymax="100" title="Ferris wheel height over one revolution" points="(0,5):Minimum; (30,95):Maximum; (40,72.5):Height at 40 s"}
 :::
 
@@ -116,6 +134,8 @@ $$
 where $t$ denotes the time (in hours). The water level oscillates 4 feet above and below an average level of 8 feet.  
 (a) Find the water level at $t = 3$ hours?  
 (b) What is the minimum water level?
+
+:::question-visual{src="/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/example-4.svg" alt="Given L(t)=8+4 sin(πt/6); t = 3 h; Find level and minimum (ft)."}
 
 **Solution**
 
@@ -132,9 +152,15 @@ L(t) = 8 + 4(-1) = 8 - 4 = 4
 $$
 Thus, minimum water level of the tidal river is 4 feet.
 
+### Find height using two lines of sight
+
+In the next problem the lake acts as a horizontal mirror: the virtual image lies the same distance below the surface as the real peak lies above. The two tangent ratios share the same horizontal distance.
+
 #### Example 5
 
 From a point 100 m above the surface of a lake, the angle of elevation of a peak of a cliff is found to be $15^\circ$ and the angle of depression of the image of the peak is $30^\circ$. Find the height of the peak.
+
+:::question-visual{src="/academy/11th/math/11-trigonometric-functions-and-their-graphs/figures/example-5.svg" alt="Observer is 100 metres above lake; elevation to peak 15 degrees and depression to its reflected image 30 degrees; unknown peak height."}
 
 **Solution**
 
@@ -163,3 +189,24 @@ $$
 $$
 
 Hence height of the peak = 273 m. (approximately)
+
+
+### Practise heights and periodic models
+
+:::practice-question{group="exercise-11-3" number="5"}
+
+:::practice-question{group="exercise-11-3" number="6"}
+
+:::practice-question{group="exercise-11-3" number="7"}
+
+:::practice-question{group="exercise-11-3" number="2"}
+
+:::practice-question{group="exercise-11-3" number="8"}
+
+:::practice-question{group="exercise-11-3" number="9"}
+
+### Practise elevation and depression
+
+:::practice-question{group="exercise-11-3" number="3"}
+
+:::practice-question{group="exercise-11-3" number="4"}

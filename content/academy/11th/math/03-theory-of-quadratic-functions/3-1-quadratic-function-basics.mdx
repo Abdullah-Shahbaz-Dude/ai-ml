@@ -27,11 +27,17 @@ The graph of $f(x) = ax^2 + bx + c$ is a **parabola**. It opens upward or downwa
 
 The tip of the parabola is the **vertex** $(h, k)$. The vertical line through the vertex is the **axis of symmetry**. The vertex is a turning point where the graph changes direction.
 
+![An upward quadratic has a minimum at (0,−2); a downward quadratic has a maximum at (0,2).](/academy/11th/math/03-theory-of-quadratic-functions/figures/vertex-direction.svg)
+
+The sign of the squared term controls the opening. The vertex is not always an intercept: the curve can turn entirely above or below the horizontal axis.
+
 For sketching, find the $x$-intercept(s), $y$-intercept and vertex. Then indicate whether the vertex is a max or min and the intervals where the function is increasing or decreasing.
 
 #### Example 1
 
 Sketch and analyze $y = -x^2 - 2x + 3$.
+
+:::question-visual{src="/academy/11th/math/03-theory-of-quadratic-functions/figures/example-1.svg" alt="Blank axes for y = −x² − 2x + 3; Sketch and analyze."}
 
 **Solution**
 
@@ -52,7 +58,13 @@ $$
 
 So the vertex $(-1, 4)$ is a maximum point. The function is increasing on $(-\infty, -1)$ and decreasing on $(-1, \infty)$.
 
+![Graph of y = −x² − 2x + 3, with turning point (-1, 4) and symmetry axis.](/academy/11th/math/03-theory-of-quadratic-functions/figures/example-1-solution.svg)
+
 ### 3.1.2 Finding Maximum and Minimum Values by Completing the Square
+
+![A square of side x and two strips of width 2 need a final 2 by 2 square to complete a larger square.](/academy/11th/math/03-theory-of-quadratic-functions/figures/complete-square.svg)
+
+Look for the missing corner: half the coefficient of the linear term gives the side of this corner. Add and subtract its square, so the expression itself is unchanged. When the leading coefficient is not one, factor it out of the quadratic and linear terms first.
 
 Completing the square rewrites $f(x) = ax^2 + bx + c$ in vertex form
 
@@ -68,6 +80,8 @@ where the vertex is $(h, k)$, with $h = -\dfrac{b}{2a}$ and $k = c - \dfrac{b^2}
 #### Example 2
 
 Find the maximum or minimum value of $f(x) = -2x^2 + 4x + 3$ by completing the square.
+
+:::question-visual{src="/academy/11th/math/03-theory-of-quadratic-functions/figures/example-2.svg" alt="Blank axes for f(x) = −2x² + 4x + 3; Find extremum."}
 
 **Solution**
 
@@ -88,6 +102,8 @@ Here $a = -2 < 0$, so the maximum value is $5$, which occurs when $x = 1$.
 
 Find the maximum or minimum value of $f(x) = x^2 - 2x - 3$.
 
+:::question-visual{src="/academy/11th/math/03-theory-of-quadratic-functions/figures/example-3.svg" alt="Blank axes for f(x) = x² − 2x − 3; Find extremum."}
+
 **Solution**
 
 Here $a = 1$, $b = -2$, $c = -3$:
@@ -98,3 +114,8 @@ k = -3 - \dfrac{(-2)^2}{4(1)} = -4
 $$
 
 Since $a = 1 > 0$, the minimum value of $f$ at $x = 1$ is $-4$.
+
+
+:::practice-question{group="exercise-3-1" number="1"}
+
+:::practice-question{group="exercise-3-1" number="2"}

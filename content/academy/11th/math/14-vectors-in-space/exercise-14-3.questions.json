@@ -20,7 +20,11 @@
           "label": "iv",
           "text": "$\\mathbf{a} = -4\\mathbf{i} + \\mathbf{j} - 2\\mathbf{k}$, $\\mathbf{b} = 2\\mathbf{i} + \\mathbf{j} + \\mathbf{k}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q1.svg",
+        "alt": "Vectors from a shared origin: a (2, 1, −1), b (1, −1, 1). First pair: compute both cross-product orders"
+      }
     },
     {
       "number": 2,
@@ -42,7 +46,11 @@
           "label": "iv",
           "text": "$\\mathbf{a} = 5\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}$, $\\mathbf{b} = -2\\mathbf{i} + 4\\mathbf{j} + \\mathbf{k}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q2.svg",
+        "alt": "Vectors from a shared origin: a (1, 6, −3), b (2, 1, 3). First pair: find unit normal and sine of angle"
+      }
     },
     {
       "number": 3,
@@ -56,7 +64,11 @@
           "label": "ii",
           "text": "$P(0, 0, 1); Q(2, -1, 2); R(-1, 3, 2)$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q3.svg",
+        "alt": "Given coordinates P (2, 3, 5), Q (1, 2, 0), R (4, 1, 2). First triangle: find area"
+      }
     },
     {
       "number": 4,
@@ -70,11 +82,19 @@
           "label": "ii",
           "text": "$A(4, 5, 6); B(1, 3, 2); C(-2, 0, 1); D(1, 2, 5)$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q4.svg",
+        "alt": "Given coordinates A (1, 1, 1), B (4, 2, 3), C (5, 6, 7), D (2, 5, 5). First parallelogram: find area"
+      }
     },
     {
       "number": 5,
-      "statement": "If the cross product of the vectors $\\mathbf{u} = 7\\mathbf{i} - 4\\mathbf{j} + 5\\mathbf{k}$ and $\\mathbf{v} = a\\mathbf{i} - b\\mathbf{j} + 3\\mathbf{k}$ is zero, then find the values of $a$ and $b$."
+      "statement": "If the cross product of the vectors $\\mathbf{u} = 7\\mathbf{i} - 4\\mathbf{j} + 5\\mathbf{k}$ and $\\mathbf{v} = a\\mathbf{i} - b\\mathbf{j} + 3\\mathbf{k}$ is zero, then find the values of $a$ and $b$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q5.svg",
+        "alt": "Given u=(7,−4,5); v=(a,−b,3); u×v=0. Find a and b"
+      }
     },
     {
       "number": 6,
@@ -88,7 +108,11 @@
           "label": "ii",
           "text": "$\\mathbf{u} = \\mathbf{i} + 2\\mathbf{j} - \\mathbf{k}; \\mathbf{v} = -\\mathbf{i} + \\mathbf{j} + \\mathbf{k}; \\mathbf{w} = -\\dfrac{\\pi}{2}\\mathbf{i} - \\pi\\mathbf{j} + \\dfrac{\\pi}{2}\\mathbf{k}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q6.svg",
+        "alt": "Vectors from a shared origin: u (5, −1, 1), v (0, 1, −5), w (−15, 3, −3). First set: test parallelism and perpendicularity"
+      }
     },
     {
       "number": 7,
@@ -110,43 +134,83 @@
           "label": "iv",
           "text": "$\\mathbf{u} \\times (\\mathbf{v} + \\mathbf{w}) = (\\mathbf{u} \\times \\mathbf{v}) + (\\mathbf{u} \\times \\mathbf{w})$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q7.svg",
+        "alt": "Given u, v, w and scalar k. Prove the given cross-product properties"
+      }
     },
     {
       "number": 8,
-      "statement": "Prove that: $\\mathbf{a} \\times (\\mathbf{b} + \\mathbf{c}) + \\mathbf{b} \\times (\\mathbf{c} + \\mathbf{a}) + \\mathbf{c} \\times (\\mathbf{a} + \\mathbf{b}) = 0$."
+      "statement": "Prove that: $\\mathbf{a} \\times (\\mathbf{b} + \\mathbf{c}) + \\mathbf{b} \\times (\\mathbf{c} + \\mathbf{a}) + \\mathbf{c} \\times (\\mathbf{a} + \\mathbf{b}) = 0$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q8.svg",
+        "alt": "Given a×(b+c); b×(c+a); c×(a+b). Show their sum is zero"
+      }
     },
     {
       "number": 9,
-      "statement": "If $\\mathbf{a} + \\mathbf{b} + \\mathbf{c} = 0$, then prove that $\\mathbf{a} \\times \\mathbf{b} = \\mathbf{b} \\times \\mathbf{c} = \\mathbf{c} \\times \\mathbf{a}$."
+      "statement": "If $\\mathbf{a} + \\mathbf{b} + \\mathbf{c} = 0$, then prove that $\\mathbf{a} \\times \\mathbf{b} = \\mathbf{b} \\times \\mathbf{c} = \\mathbf{c} \\times \\mathbf{a}$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q9.svg",
+        "alt": "Given a+b+c=0. Compare three cross products"
+      }
     },
     {
       "number": 10,
-      "statement": "Prove that: $\\sin(\\alpha - \\beta) = \\sin\\alpha\\cos\\beta - \\cos\\alpha\\sin\\beta$ (note: the PECTAA 2025–26 print edition misprints $+$ on the right-hand side)."
+      "statement": "Prove that: $\\sin(\\alpha - \\beta) = \\sin\\alpha\\cos\\beta - \\cos\\alpha\\sin\\beta$ (note: the PECTAA 2025–26 print edition misprints $+$ on the right-hand side).",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q10.svg",
+        "alt": "Given α and β; sin(α−β). Derive the correct sine difference formula"
+      }
     },
     {
       "number": 11,
-      "statement": "Show that $|\\mathbf{a} \\times \\mathbf{b}|^2 = |\\mathbf{a}|^2 |\\mathbf{b}|^2 - (\\mathbf{a} \\cdot \\mathbf{b})^2$."
+      "statement": "Show that $|\\mathbf{a} \\times \\mathbf{b}|^2 = |\\mathbf{a}|^2 |\\mathbf{b}|^2 - (\\mathbf{a} \\cdot \\mathbf{b})^2$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q11.svg",
+        "alt": "Given a·b and a×b. Relate squared magnitudes"
+      }
     },
     {
       "number": 12,
-      "statement": "Use the definition of cross product, prove that for any vectors $\\mathbf{u}$ and $\\mathbf{v}$ $(\\mathbf{u} + \\mathbf{v}) \\times (\\mathbf{u} - \\mathbf{v}) = -2(\\mathbf{u} \\times \\mathbf{v})$."
+      "statement": "Use the definition of cross product, prove that for any vectors $\\mathbf{u}$ and $\\mathbf{v}$ $(\\mathbf{u} + \\mathbf{v}) \\times (\\mathbf{u} - \\mathbf{v}) = -2(\\mathbf{u} \\times \\mathbf{v})$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q12.svg",
+        "alt": "Given u+v; u−v. Expand the cross product"
+      }
     },
     {
       "number": 13,
-      "statement": "Find the moment about the point $M(1, -3, 3)$ of the force represented by $\\overrightarrow{AB}$, where the coordinates of points $A(4, 3, -1)$ and $B(-1, 3, 7)$ are given."
+      "statement": "Find the moment about the point $M(1, -3, 3)$ of the force represented by $\\overrightarrow{AB}$, where the coordinates of points $A(4, 3, -1)$ and $B(-1, 3, 7)$ are given.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q13.svg",
+        "alt": "Given M=(1,−3,3), A=(4,3,−1), B=(−1,3,7). Find moment of AB. Pivot-to-application arm and force are schematic."
+      }
     },
     {
       "number": 14,
-      "statement": "A force $\\mathbf{F} = 6\\mathbf{i} + 4\\mathbf{j} - 4\\mathbf{k}$ is applied at the point $A(1, -1, 2)$. Find the moment of the force about the point $B(3, -2, 3)$."
+      "statement": "A force $\\mathbf{F} = 6\\mathbf{i} + 4\\mathbf{j} - 4\\mathbf{k}$ is applied at the point $A(1, -1, 2)$. Find the moment of the force about the point $B(3, -2, 3)$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q14.svg",
+        "alt": "Given B=(3,−2,3), A=(1,−1,2), F=(6,4,−4). Find moment about B. Pivot-to-application arm and force are schematic."
+      }
     },
     {
       "number": 15,
-      "statement": "Give a force $\\mathbf{F} = 2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}$ acting at a point $A(1, -2, 1)$. Find the moment of $\\mathbf{F}$ about the point $B(2, 0, -2)$."
+      "statement": "Give a force $\\mathbf{F} = 2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}$ acting at a point $A(1, -2, 1)$. Find the moment of $\\mathbf{F}$ about the point $B(2, 0, -2)$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q15.svg",
+        "alt": "Given B=(2,0,−2), A=(1,−2,1), F=(2,1,−3). Find moment about B. Pivot-to-application arm and force are schematic."
+      }
     },
     {
       "number": 16,
-      "statement": "A force $\\mathbf{F} = -2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}$ is applied at $P(-1, -3, 2)$. Find its moment about the point $Q(4, 2, 2)$."
+      "statement": "A force $\\mathbf{F} = -2\\mathbf{i} + \\mathbf{j} - 3\\mathbf{k}$ is applied at $P(-1, -3, 2)$. Find its moment about the point $Q(4, 2, 2)$.",
+      "questionVisual": {
+        "src": "/academy/11th/math/14-vectors-in-space/figures/ex14-3-q16.svg",
+        "alt": "Given Q=(4,2,2), P=(−1,−3,2), F=(−2,1,−3). Find moment about Q. Pivot-to-application arm and force are schematic."
+      }
     }
   ]
 }

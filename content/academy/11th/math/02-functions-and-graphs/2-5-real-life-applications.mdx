@@ -8,6 +8,10 @@ order: 5
 
 ### 2.5.1 Growth and Decay in Finance (Predicting Long-Term Stock Prices)
 
+![Illustrative normalized growing and decaying curves starting at same amount.](/academy/11th/math/02-functions-and-graphs/figures/2-5-growth-decay-comparison.svg)
+
+A model describes how a quantity changes, not a guarantee of future behaviour. Stock Example 12 assumes continuous growth at a constant rate; actual stock prices rise or fall.
+
 When something increases in quantity or size over time, it is called **growth**. For example, money in a bank account earning interest, or a population of rabbits increasing over months.
 
 When something decreases in quantity or size over time, it is called **decay**. For example, a radioactive substance losing strength over years, or a cup of hot coffee cooling down.
@@ -19,6 +23,8 @@ The value of a stock follows the exponential growth model $P(t) = P_0 e^{rt}$, w
 (i) Find the value of the stock after $10$ years.
 
 (ii) After how many years will the stock double in value?
+
+:::question-visual{src="/academy/11th/math/02-functions-and-graphs/figures/example-12-stock-growth.svg" alt="Textbook model initial stock Rs5000, continuous 5% yearly growth, find year10 value and doubling time."}
 
 **Solution**
 
@@ -48,6 +54,8 @@ $$
 
 So the stock doubles in about $14$ years.
 
+![P(t)=5000e^(0.05t); year10 value about 8244, double after 13.86 years.](/academy/11th/math/02-functions-and-graphs/figures/example-12-stock-growth-solution.svg)
+
 :::sim{type="stock-growth"}
 :::
 
@@ -64,6 +72,8 @@ where $t$ is the time in days since the pollutant was introduced.
 (i) What is the concentration after $4$ days?
 
 (ii) After how many days will the concentration drop below $10$ ppm?
+
+:::question-visual{src="/academy/11th/math/02-functions-and-graphs/figures/example-13-lake-pollutant.svg" alt="Lake pollutant concentration model; find concentration after 4 days and when below 10ppm."}
 
 **Solution**
 
@@ -82,7 +92,15 @@ $$
 \implies t = 99
 $$
 
-After $99$ days, the concentration drops below $10$ ppm.
+At exactly 99 days the concentration equals 10 ppm. Strictly below means $t>99$ days (day 100 if counting whole completed days).
+
+![C(t)=100/√(t+1); C(4)=44.72, C(99)=10, strictly below after t99.](/academy/11th/math/02-functions-and-graphs/figures/example-13-pollutant-solution.svg)
 
 :::sim{type="lake-pollution"}
 :::
+
+### Practice: real-life function models
+
+:::practice-question{group="exercise-2-2" number="4"}
+
+:::practice-question{group="exercise-2-2" number="5"}

@@ -21,6 +21,10 @@ Consider finding the permutations of the letters of the word **$\text{BITTER}$**
    \dfrac{6!}{2!} = \dfrac{720}{2} = 360 \text{ ways}
    $$
 
+![Two labelled T tokens swapped in the word BITTER produce the same visible word.](/academy/11th/math/07-permutations-and-combinations/figures/identical-letter-swap.svg)
+
+Temporarily labelling identical objects makes us overcount. Every visible arrangement is repeated by the possible reorderings within each indistinguishable group; divide by those factorials.
+
 > **Remember!**  
 > If among $n$ objects, there are:
 > - $n_1$ alike objects of the first kind,
@@ -39,6 +43,8 @@ Consider finding the permutations of the letters of the word **$\text{BITTER}$**
 #### Example 7
 
 In how many ways can the letters of the word **$\text{MISSISSIPPI}$** be arranged when all the letters are to be used?
+
+:::question-visual{src="/academy/11th/math/07-permutations-and-combinations/figures/example-7.svg" alt="All letters of MISSISSIPPI and eleven open positions."}
 
 **Solution**
 
@@ -78,6 +84,10 @@ For example, consider three people $A, B$, and $C$ seated around a round table:
   \text{Number of circular permutations} = \dfrac{n!}{n} = (n-1)!
   $$
 
+![Two circles with the same cyclic order A B C D, rotated relative to their page positions.](/academy/11th/math/07-permutations-and-combinations/figures/circle-rotation.svg)
+
+Nothing changed except the starting position on the page. Fixing one object removes this rotational duplication.
+
 Circular permutations are classified into two distinct cases:
 
 ### Case I: Clockwise and Anticlockwise Orders are Considered Different
@@ -103,6 +113,10 @@ $$
 
 ---
 
+![Two circular orders are mirror images: clockwise A B C D, clockwise A D C B.](/academy/11th/math/07-permutations-and-combinations/figures/circle-reflection.svg)
+
+For $n\ge3$ distinct objects, a reflection pairs two different orientations. Divide by two only if turning the ring over is permitted; an ordinary round-table seating distinguishes left and right. For one or two distinct objects, there is only one circular order.
+
 ### 7.3.3 Worked Example: Round Table Arrangements
 
 #### Example 8
@@ -111,6 +125,8 @@ In how many ways can $4$ persons be seated at a round table, when:
 
 **(i)** clockwise and anticlockwise orders are considered different  
 **(ii)** clockwise and anticlockwise orders are considered identical  
+
+:::question-visual{src="/academy/11th/math/07-permutations-and-combinations/figures/example-8.svg" alt="Four empty seats around one round table; compare treats mirror images separately or identically."}
 
 **Solution**
 
@@ -135,3 +151,32 @@ $$
 &= \dfrac{6}{2} = 3 \text{ ways}
 \end{aligned}
 $$
+
+
+:::practice-question{group="exercise-7-3" number="1"}
+
+:::practice-question{group="exercise-7-3" number="2"}
+
+:::practice-question{group="exercise-7-3" number="3"}
+
+:::practice-question{group="exercise-7-3" number="4"}
+
+:::practice-question{group="exercise-7-3" number="5"}
+
+:::practice-question{group="exercise-7-3" number="6"}
+
+:::practice-question{group="exercise-7-3" number="7"}
+
+:::practice-question{group="exercise-7-3" number="8"}
+
+:::practice-question{group="exercise-7-3" number="9"}
+
+:::practice-question{group="exercise-7-3" number="10"}
+
+:::practice-question{group="exercise-7-3" number="11"}
+
+:::practice-question{group="exercise-7-3" number="12"}
+
+:::practice-question{group="exercise-7-3" number="13"}
+
+:::practice-question{group="exercise-7-3" number="14"}

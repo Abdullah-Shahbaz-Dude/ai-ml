@@ -33,6 +33,10 @@ In two dimensions ($\mathbb{R}^2$), a vector has components that can be represen
 
 ### 14.1.1 Rectangular Coordinate System in Space
 
+![Oblique three-dimensional axes with a vector to P(a,b,c), dashed paths expose the three independent coordinate components.](/academy/11th/math/14-vectors-in-space/figures/rectangular-space-coordinates.svg)
+
+A coordinate describes signed displacement along one axis. The three axis directions are mutually perpendicular in space, though their projection on the screen is oblique. The position vector starts at the origin and reaches the point.
+
 In space, a rectangular coordinate system is constructed using three mutually orthogonal (perpendicular) axes, which have the origin as their common point of intersection. When sketching figures, we follow the convention that:
 - The positive $x$-axis points towards the reader.
 - The positive $y$-axis points to the right.
@@ -52,6 +56,10 @@ $$
 $$
 
 ### 14.1.3 Fundamental Mathematical Operations for Vectors in Space
+
+![Two vector paths head-to-tail reach the same endpoint; their diagonal resultant is the sum.](/academy/11th/math/14-vectors-in-space/figures/vector-head-to-tail.svg)
+
+A vector can be moved parallel to itself without changing its components. The head-to-tail path adds displacement; reversing a vector changes the signs of its components.
 
 We define addition and scalar multiplication in $\mathbb{R}^3$ by:
 
@@ -84,6 +92,10 @@ Similarly, we define in $\mathbb{R}^3$:
 
 ### 14.1.4 Magnitude of a Vector in Space
 
+![First use the two base coordinate components to find planar length; then combine the planar length with height using Pythagoras.](/academy/11th/math/14-vectors-in-space/figures/vector-length-pythagoras.svg)
+
+The magnitude is a nonnegative length, not the sum of signed coordinates. First form the horizontal length, then combine it with the third axis using Pythagoras.
+
 We define the magnitude, norm, or length of a vector $\underline{u} = [x, y, z]$ in space by the distance of the point $P(x, y, z)$ from the origin $O$:
 
 $$
@@ -98,6 +110,8 @@ For the vectors $\underline{u} = [1, -2, 3]$, $\underline{v} = [2, 1, 3]$ and $\
 (iii) $|\underline{u}|$  
 (iv) $|\underline{v} - 2\underline{w}|$  
 (v) $|2\underline{u} - \underline{v} + 3\underline{w}|$
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-1.svg" alt="Vectors from a shared origin: u (1, −2, 3), v (2, 1, 3), w (−1, 4, 0). Combine the vectors and compute requested magnitudes"}
 
 **Solution**
 
@@ -145,9 +159,15 @@ $$
   \underline{u} + \underline{v} = (x_1 + x_2)\underline{i} + (y_1 + y_2)\underline{j} + (z_1 + z_2)\underline{k}
   $$
 
+![Vector scaled down along same ray from O; length changes to 1 but direction stays the same.](/academy/11th/math/14-vectors-in-space/figures/normalize-direction.svg)
+
+Normalization changes only magnitude: the direction of a nonzero vector remains unchanged when it is divided by its own length. The zero vector cannot be normalized.
+
 #### Example 2
 
 Find the unit vector of $\underline{u} = 2\underline{i} + 5\underline{j} - \underline{k}$.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-2.svg" alt="Vectors from a shared origin: u (2, 5, −1). Find the unit vector along u"}
 
 **Solution**
 
@@ -165,6 +185,8 @@ Thus, $\hat{\underline{u}} = \dfrac{1}{\sqrt{30}}(2\underline{i} + 5\underline{j
 
 If $\underline{u} = 2\underline{i} + 3\underline{j} + \underline{k}$, $\underline{v} = 4\underline{i} + 6\underline{j} + 2\underline{k}$ and $\underline{w} = -6\underline{i} - 9\underline{j} - 3\underline{k}$, then show that $\underline{u}, \underline{v}$ and $\underline{w}$ are parallel to each other.
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-3.svg" alt="Vectors from a shared origin: u (2, 3, 1), v (4, 6, 2), w (−6, −9, −3). Determine whether the vectors are parallel"}
+
 **Solution**
 
 $$
@@ -176,6 +198,22 @@ $$
 $$
 Therefore, $\underline{u}$ and $\underline{w}$ are parallel vectors.
 Hence, $\underline{u}, \underline{v}$ and $\underline{w}$ are parallel to each other.
+
+### Try vector combinations and unit vectors
+
+:::practice-question{group="exercise-14-1" number="1"}
+
+:::practice-question{group="exercise-14-1" number="3"}
+
+:::practice-question{group="exercise-14-1" number="4"}
+
+:::practice-question{group="exercise-14-1" number="5"}
+
+:::practice-question{group="exercise-14-1" number="6"}
+
+:::practice-question{group="exercise-14-1" number="7"}
+
+:::practice-question{group="exercise-14-1" number="9"}
 
 ### 14.1.6 Properties of Vectors
 
@@ -263,6 +301,8 @@ This is called the **distance formula** between two points $P_1$ and $P_2$ in $\
 
 Suppose a butterfly's flight path passed through points $(2, 4, 7)$ and $(6, 1, 3)$, where each unit represents a metre. What is the magnitude of the displacement the butterfly experienced in traveling between these two points?
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-4.svg" alt="Given coordinates P (2, 4, 7), Q (6, 1, 3). Find displacement magnitude (metres)"}
+
 **Solution**
 
 The distance between two points in three-dimensional space is given by:
@@ -275,7 +315,17 @@ d = \sqrt{(6 - 2)^2 + (1 - 4)^2 + (3 - 7)^2} = \sqrt{(4)^2 + (-3)^2 + (-4)^2} = 
 $$
 The magnitude of the displacement the butterfly experienced in traveling between these two points is approximately $6.40$ metres.
 
+### Try displacement and parallel position vectors
+
+:::practice-question{group="exercise-14-1" number="8"}
+
+:::practice-question{group="exercise-14-1" number="10"}
+
 ### 14.1.8 Direction Angles and Direction Cosines of a Vector
+
+![Three signed components are projections on the corresponding axes divided by the vector length.](/academy/11th/math/14-vectors-in-space/figures/direction-cosines-projections.svg)
+
+Dividing the three signed coordinates by the common length gives the three direction cosines; the normalized vector has squared length one.
 
 Let $\underline{r} = \overrightarrow{OP} = x\underline{i} + y\underline{j} + z\underline{k}$ be a non-zero vector. Let $\alpha, \beta,$ and $\gamma$ denote the angles formed between $\underline{r}$ and the unit coordinate vectors $\underline{i}, \underline{j},$ and $\underline{k}$ respectively, where:
 $$
@@ -317,3 +367,12 @@ Hence:
 $$
 \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1
 $$
+
+
+### Try direction cosines
+
+:::practice-question{group="exercise-14-1" number="2"}
+
+:::practice-question{group="exercise-14-1" number="11"}
+
+:::practice-question{group="exercise-14-1" number="12"}

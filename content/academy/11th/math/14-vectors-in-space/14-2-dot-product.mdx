@@ -17,6 +17,10 @@ We shall now consider products of two vectors that originated in the study of ph
 
 ### 14.2.1 Dot or Scalar Product of Two Vectors and Its Geometrical Interpretation
 
+![Three pairs of vectors at acute, right and obtuse angles illustrate positive, zero and negative dot products.](/academy/11th/math/14-vectors-in-space/figures/dot-product-angle-sign.svg)
+
+Do the two arrows mostly point together, at right angles, or apart? The dot product measures their directional alignment, with a positive, zero or negative signed result. Zero vectors have zero dot product with every vector, but no defined angle.
+
 **Definition 1:** Let two non-zero vectors $\underline{u}$ and $\underline{v}$, in the plane or in space, have the same initial point. The dot product of $\underline{u}$ and $\underline{v}$, written as $\underline{u} \cdot \underline{v}$, is defined by:
 
 $$
@@ -43,6 +47,8 @@ where $\theta$ is the angle between $\underline{u}$ and $\underline{v}$ and $0 \
 Prove the equivalence of the above two definitions of the dot product of two vectors:
 - (i) If $\underline{v} = [x_1, y_1]$ and $\underline{w} = [x_2, y_2]$ are two vectors in the plane, then $\underline{v} \cdot \underline{w} = x_1x_2 + y_1y_2$.
 - (ii) If $\underline{v}$ and $\underline{w}$ are two non-zero vectors in the plane, then $\underline{v} \cdot \underline{w} = |\underline{v}| |\underline{w}| \cos\theta$, where $\theta$ is the angle between $\underline{v}$ and $\underline{w}$ and $0 \le \theta \le \pi$.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-5.svg" alt="Triangle with directed sides and vertices O, V, W. Compare the geometric and component dot products"}
 
 **Proof**
 
@@ -101,6 +107,10 @@ By applying the definition of the dot product to the standard unit vectors $\und
   $$
 
 ### 14.2.3 Projection of a Vector along Another Vector
+
+![A vector v above the base u projects to the point M; signed projection is magnitude v times cosine theta, multiplied by length u gives dot product.](/academy/11th/math/14-vectors-in-space/figures/dot-product-projection.svg)
+
+A projection answers how much of one vector acts along another direction. It is signed: if the angle is obtuse, the projection lies opposite to the chosen positive direction. Scalar projection and vector projection are different outputs; the latter adds a direction.
 
 In many physical applications, it is required to know "how much" of a vector is applied along a given direction. For this purpose, we find the projection of one vector along the other vector.
 
@@ -188,6 +198,8 @@ Hence, the dot product of two vectors is the sum of the products of their corres
 
 Show that the components of a vector are the projections of that vector along $\underline{i}, \underline{j},$ and $\underline{k}$ respectively.
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-6.svg" alt="Given v=(a,b,c); i, j and k. Show that components equal the three projections"}
+
 **Proof**
 
 Let $\underline{v} = a\underline{i} + b\underline{j} + c\underline{k}$. Then:
@@ -208,6 +220,8 @@ Hence, components $a, b,$ and $c$ of vector $\underline{v} = a\underline{i} + b\
 Prove that in any triangle $ABC$:
 - (i) $a^2 = b^2 + c^2 - 2bc \cos A$ (Cosine Law)
 - (ii) $a = b \cos C + c \cos B$ (Projection Law)
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-7.svg" alt="Triangle with directed sides and vertices A, B, C. Prove cosine and projection laws"}
 
 **Proof**
 
@@ -261,6 +275,8 @@ $$
 \cos(\alpha - \beta) = \cos\alpha \cos\beta + \sin\alpha \sin\beta
 $$
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-8.svg" alt="Given u=(cos α, sin α); v=(cos β, sin β). Compare the dot product forms"}
+
 **Proof**
 
 Let $\overrightarrow{OA}$ and $\overrightarrow{OB}$ be unit vectors in the $xy$-plane making angles $\alpha$ and $\beta$ respectively with the positive $x$-axis, so that $m\angle AOB = \alpha - \beta$.
@@ -293,6 +309,20 @@ $$
 \cos(\alpha - \beta) = \cos\alpha \cos\beta + \sin\alpha \sin\beta
 $$
 
+### Try projections and dot product relationships
+
+:::practice-question{group="exercise-14-2" number="4"}
+
+:::practice-question{group="exercise-14-2" number="7"}
+
+:::practice-question{group="exercise-14-2" number="8"}
+
+:::practice-question{group="exercise-14-2" number="10"}
+
+:::practice-question{group="exercise-14-2" number="11"}
+
+:::practice-question{group="exercise-14-2" number="12"}
+
 ### 14.2.6 Orthogonality of Two Vectors
 
 Two non-zero vectors $\underline{u}$ and $\underline{v}$ are **orthogonal** (perpendicular) if and only if their dot product is zero:
@@ -308,6 +338,8 @@ $$
 
 If $\underline{u} = 3\underline{i} - \underline{j} - 2\underline{k}$ and $\underline{v} = \underline{i} + 2\underline{j} - \underline{k}$, then find $\underline{u} \cdot \underline{v}$.
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-9.svg" alt="Vectors from a shared origin: u (3, −1, −2), v (1, 2, −1). Find u · v"}
+
 **Solution**
 
 $$
@@ -317,6 +349,8 @@ $$
 #### Example 10
 
 If $\underline{u} = 2\underline{i} - 4\underline{j} + 5\underline{k}$ and $\underline{v} = 4\underline{i} - 3\underline{j} - 4\underline{k}$, then prove that $\underline{u}$ and $\underline{v}$ are orthogonal.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-10.svg" alt="Vectors from a shared origin: u (2, −4, 5), v (4, −3, −4). Test orthogonality"}
 
 **Solution**
 
@@ -329,6 +363,8 @@ Since $\underline{u} \cdot \underline{v} = 0$, $\underline{u}$ and $\underline{v
 #### Example 11
 
 Find a scalar $a$ so that the vectors $2\underline{i} + a\underline{j} + 5\underline{k}$ and $3\underline{i} + \underline{j} + a\underline{k}$ are orthogonal.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-11.svg" alt="Given u=(2,a,5); v=(3,1,a). Find a that makes them orthogonal"}
 
 **Solution**
 
@@ -368,6 +404,8 @@ $$
 
 Find the angle between the vectors $\underline{u} = 2\underline{i} - \underline{j} + \underline{k}$ and $\underline{v} = -\underline{i} + \underline{j}$.
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-12.svg" alt="Vectors from a shared origin: u (2, −1, 1), v (−1, 1, 0). Find the angle between them"}
+
 **Solution**
 
 $$
@@ -394,6 +432,8 @@ $$
 
 Show that the vectors $\overrightarrow{AB} = 2\underline{i} - \underline{j} + \underline{k}$, $\overrightarrow{BC} = \underline{i} - 3\underline{j} - 5\underline{k}$, and $\overrightarrow{AC} = 3\underline{i} - 4\underline{j} - 4\underline{k}$ are the sides of a right triangle.
 
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-13.svg" alt="Vectors from a shared origin: AB (2, −1, 1), BC (1, −3, −5), AC (3, −4, −4). Show the vectors form a right triangle"}
+
 **Solution**
 
 First, check if the vectors form a triangle:
@@ -411,7 +451,23 @@ Since $\overrightarrow{AB} \cdot \overrightarrow{BC} = 0$, $\overrightarrow{AB} 
 
 Hence, $\triangle ABC$ is a right triangle with right angle at vertex $B$.
 
+### Try angles and perpendicularity
+
+:::practice-question{group="exercise-14-2" number="1"}
+
+:::practice-question{group="exercise-14-2" number="2"}
+
+:::practice-question{group="exercise-14-2" number="3"}
+
+:::practice-question{group="exercise-14-2" number="5"}
+
+:::practice-question{group="exercise-14-2" number="6"}
+
+:::practice-question{group="exercise-14-2" number="9"}
+
 ### 14.2.8 Work Done By a Constant Force
+
+The dot product of force and displacement measures the work contributed by the force component along the motion. A perpendicular component contributes zero; an opposing component contributes negative work.
 
 If a constant force $\underline{F}$, applied to a body, acts at an angle $\theta$ to the direction of motion, then the **work done** by $\underline{F}$ is defined to be the product of the component of $\underline{F}$ in the direction of displacement and the distance that the body moves.
 
@@ -427,6 +483,8 @@ where $\underline{d} = \overrightarrow{AB}$ is the displacement vector.
 #### Example 14
 
 The constant forces $2\underline{i} + 5\underline{j} + 6\underline{k}$ and $-\underline{i} - 2\underline{j} - \underline{k}$ act on a body displaced from position $P(4, -3, -2)$ to $Q(6, 1, -3)$. Find the total work done.
+
+:::question-visual{src="/academy/11th/math/14-vectors-in-space/figures/example-14.svg" alt="Given F₁=(2,5,6); F₂=(−1,−2,−1); P=(4,−3,−2); Q=(6,1,−3). Find total work done. Diagram is schematic."}
 
 **Solution**
 
@@ -444,3 +502,14 @@ Therefore, the work done is:
 $$
 W = \underline{F} \cdot \underline{d} = (\underline{i} + 3\underline{j} + 5\underline{k}) \cdot (2\underline{i} + 4\underline{j} - \underline{k}) = (1)(2) + (3)(4) + (5)(-1) = 2 + 12 - 5 = 9 \text{ units}
 $$
+
+
+### Try work problems
+
+:::practice-question{group="exercise-14-2" number="13"}
+
+:::practice-question{group="exercise-14-2" number="14"}
+
+:::practice-question{group="exercise-14-2" number="15"}
+
+:::practice-question{group="exercise-14-2" number="16"}

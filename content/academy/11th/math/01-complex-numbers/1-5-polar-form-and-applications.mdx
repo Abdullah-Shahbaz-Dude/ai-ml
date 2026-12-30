@@ -6,9 +6,15 @@ order: 5
 
 ## 1.5.1 Polar Coordinates System
 
+The printed chapter has inconsistent numbering for the polar-coordinate headings; this site keeps the established 1.5 lesson route and follows the book’s topic order.
+
 Polar coordinates are often more convenient than Cartesian coordinates when a problem involves circular symmetry or depends on distance from a fixed point and an angle from a reference direction.
 
 Just as Cartesian coordinates use an ordered pair $(x, y)$, polar coordinates describe a point by a directed distance $r$ from a fixed origin $O$ (the **pole**) and an angle $\theta$ that the ray from the origin to the point makes with the **polar axis** (typically the positive $x$-axis). The location of a point $P$ is written $(r, \theta)$, where $r$ and $\theta$ are real numbers.
+
+![Same point 3+4i described by Cartesian legs and polar distance r and angle theta.](/academy/11th/math/01-complex-numbers/figures/1-5-polar-cartesian.svg)
+
+Cartesian coordinates record horizontal and vertical displacement. Polar coordinates describe the same point using a distance along a directed ray and an angle. To plot a negative radius, turn the ray around rather than changing the angle sign.
 
 While $r$ is typically non-negative ($r \ge 0$), $r$ may also be negative.
 
@@ -16,6 +22,12 @@ While $r$ is typically non-negative ($r \ge 0$), $r$ may also be negative.
 - When $r < 0$, the point lies $|r|$ units in the opposite direction (at angle $\theta + \pi$). For example, $\bigl(-5, \dfrac{\pi}{4}\bigr)$ is $5$ units from the pole in the direction $\dfrac{\pi}{4} + \pi = \dfrac{5\pi}{4}$.
 
 > **Note.** $\bigl(-5, \dfrac{\pi}{4}\bigr)$ and $\bigl(5, \dfrac{5\pi}{4}\bigr)$ represent the same point.
+
+![Positive and negative radius at 45 degrees place points on opposite rays, with negative radius equivalent to adding pi.](/academy/11th/math/01-complex-numbers/figures/1-5-negative-radius.svg)
+
+### Practice: plotting polar points
+
+:::practice-question{group="exercise-1-5" number="1"}
 
 ## 1.5.2 Polar Form of a Complex Number
 
@@ -28,14 +40,16 @@ $$
 where
 
 $$
-r = |z| = \sqrt{x^2 + y^2}, \quad \theta = \tan^{-1}\dfrac{y}{x}
+r=|z|=\sqrt{x^2+y^2},\quad \tan\theta=\dfrac{y}{x}\quad (x\ne0)
 $$
 
-Equation (i) is the **polar form** of $z$.
+Equation (i) is the **polar form** of $z$. Here $r=|z|\ge0$, regardless of the signed radius used to locate a polar point. For $z\ne0$, choose an angle in the correct quadrant; for $z=0$ the argument is undefined.
 
 #### Example 12
 
 Express $1 + i\sqrt{3}$ in polar form.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-12-polar-form.svg" alt="Given 1+i√3 complex number plotted; determine its modulus and argument."}
 
 **Solution**
 
@@ -72,10 +86,20 @@ $$
 The **principal argument** of $z = a + bi$ is the angle between the positive real axis and the line joining $(a, b)$ to the origin in the Argand plane:
 
 $$
-\operatorname{Arg} z = \theta = \tan^{-1}\left(\dfrac{b}{a}\right) \quad (a \neq 0)
+\operatorname{Arg}z=\operatorname{atan2}(b,a)\in(-\pi,\pi]\quad(z\ne0)
 $$
 
-It is a single specific value of the argument, typically chosen in the range $\operatorname{Arg} z \in (-\pi, \pi]$.
+The ordinary inverse tangent of $b/a$ gives only a reference angle when $a<0$; two opposite points have the same ratio but different directions. Choose the correct quadrant (or use the two-argument angle function $\operatorname{atan2}(b,a)$). All arguments have the form $\operatorname{Arg}z+2k\pi$, with $k\in\mathbb Z$.
+
+![Points 2+2i and minus2−2i have same y/x ratio but different principal arguments.](/academy/11th/math/01-complex-numbers/figures/1-5-argument-quadrants.svg)
+
+### Practice: rectangular and polar conversion
+
+:::practice-question{group="exercise-1-5" number="2"}
+
+:::practice-question{group="exercise-1-5" number="3"}
+
+:::practice-question{group="exercise-1-5" number="9"}
 
 ## 1.5.3 Operations on Complex Numbers in Polar Form
 
@@ -87,6 +111,8 @@ z_2 = r_2(\cos\theta_2 + i\sin\theta_2)
 $$
 
 ### Addition and subtraction
+
+Add or subtract the Cartesian components; there is no general rule to add or subtract the moduli and arguments separately.
 
 $$
 \begin{align*}
@@ -108,13 +134,19 @@ z_1 \cdot z_2
 \end{align*}
 $$
 
-So moduli multiply and arguments add: $\arg(z_1 \cdot z_2) = \arg(z_1) + \arg(z_2)$.
+So moduli multiply and arguments add modulo $2\pi$ for nonzero factors. In principal form, reduce the resulting angle to $(-\pi,\pi]$.
+
+![Multiplying by modulus 2 and argument 60 degrees doubles length and rotates the initial vector by 60 degrees.](/academy/11th/math/01-complex-numbers/figures/1-5-multiplication-rotation.svg)
+
+A complex multiplication combines two changes: scale the length by the second modulus, and rotate by the second argument.
 
 #### Example 13
 
 Find the product of
 $5\bigl(\cos\dfrac{\pi}{6} + i\sin\dfrac{\pi}{6}\bigr)$ and
 $4\bigl(\cos\dfrac{3\pi}{2} + i\sin\dfrac{3\pi}{2}\bigr)$.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-13-product.svg" alt="Given polar factors 5∠π/6 and 4∠3π/2; find product."}
 
 **Solution**
 
@@ -138,8 +170,9 @@ $$
 = \dfrac{r_1}{r_2}\bigl[\cos(\theta_1 - \theta_2) + i\sin(\theta_1 - \theta_2)\bigr]
 $$
 
-So the modulus of the quotient is the ratio of the moduli, and
-$\arg\bigl(\dfrac{z_1}{z_2}\bigr) = \arg(z_1) - \arg(z_2)$.
+For $z_2\ne0$ the quotient modulus is the ratio of the moduli. For nonzero numerator, the argument difference is taken modulo $2\pi$; reduce to the principal interval when required.
+
+![Divide by a complex number of modulus 2 and angle 60 degrees: halve length, rotate back by 60 degrees.](/academy/11th/math/01-complex-numbers/figures/1-5-division-rotation.svg)
 
 #### Example 14
 
@@ -147,6 +180,8 @@ Divide
 $\dfrac{2}{7}\bigl(\cos\dfrac{7\pi}{6} + i\sin\dfrac{7\pi}{6}\bigr)$
 by
 $\dfrac{3}{5}\bigl(\cos\bigl(-\dfrac{\pi}{2}\bigr) + i\sin\bigl(-\dfrac{\pi}{2}\bigr)\bigr)$.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-14-quotient.svg" alt="Given polar factors 2/7∠7π/6 and 3/5∠−π/2; find quotient."}
 
 **Solution**
 
@@ -166,6 +201,8 @@ $$
 #### Example 15
 
 If $z = x + iy$, write $|3z - i| = |3\bar{z} + 7|$ in terms of $x$ and $y$.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/ex1-5-q151-locus.svg" alt="Given equal moduli; write Cartesian equation."}
 
 **Solution**
 
@@ -197,6 +234,8 @@ The equation $y = -7x - 8$ represents a straight line in the complex plane.
 
 Show that $(x + 2)^2 + y^2 = 8$ if $\arg\dfrac{z + 2i}{z - 2i} = \dfrac{3\pi}{4}$ for $z = x + iy$.
 
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-16-argument-locus.svg" alt="Given (z+2i)/(z−2i) with argument 3π/4 and two reference points; show circle equation."}
+
 **Solution**
 
 $$
@@ -224,11 +263,45 @@ $$
 (x + 2)^2 + y^2 = 8
 $$
 
+The equation is necessary for the original argument condition. Since $3\pi/4$ lies in quadrant II and the denominator is positive for $z\ne2i$, the imaginary numerator $4x$ must be positive and the real numerator negative. Thus the actual locus is the arc with $x>0$, excluding undefined endpoints $z=\pm2i$. Using tangent alone would include other points of the circle.
+
+### Practice: operations and loci
+
+:::practice-question{group="exercise-1-5" number="4"}
+
+:::practice-question{group="exercise-1-5" number="5"}
+
+:::practice-question{group="exercise-1-5" number="6"}
+
+:::practice-question{group="exercise-1-5" number="7"}
+
+:::practice-question{group="exercise-1-5" number="8"}
+
+:::practice-question{group="exercise-1-5" number="10"}
+
+:::practice-question{group="exercise-1-5" number="11"}
+
+:::practice-question{group="exercise-1-5" number="12"}
+
+:::practice-question{group="exercise-1-5" number="13"}
+
+:::practice-question{group="exercise-1-5" number="14"}
+
+:::practice-question{group="exercise-1-5" number="15"}
+
+:::practice-question{group="exercise-1-5" number="16"}
+
+:::practice-question{group="exercise-1-5" number="17"}
+
 ## 1.5.4 Complex Numbers in the Real World
 
 ### Voltage, current and impedance
 
-Ohm's Law relates voltage $V$, current $I$ and resistance $R$ by $V = IR$. In AC circuits, resistance generalizes to **impedance** $Z$. Reactance from inductor and capacitor is $X = X_L - X_C$, and $Z = R + iX$. Then
+Ohm's Law relates voltage $V$, current $I$ and resistance $R$ by $V = IR$. In sinusoidal AC circuit phasor algebra, impedance $Z=R+iX$ combines resistance $R$ and signed reactance $X=X_L-X_C$, where inductive and capacitive reactances depend on frequency.
+
+![Impedance Z=R+iX; right triangle with horizontal resistance R, vertical reactance X, and magnitude of Z.](/academy/11th/math/01-complex-numbers/figures/1-5-impedance-triangle.svg)
+
+Then
 
 $$
 V = I \cdot Z
@@ -237,6 +310,8 @@ $$
 #### Example 17
 
 If the impedance is $11(\cos 55.35^\circ + i\sin 55.35^\circ)$ ohms at voltage $25(\cos 30^\circ + i\sin 30^\circ)$ V, find the current.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-17-current.svg" alt="Given voltage 25∠30 degrees and impedance 11∠55.35 degrees; find AC current."}
 
 **Solution**
 
@@ -251,15 +326,25 @@ I
 \end{align*}
 $$
 
-Thus the current is $2.04 - 0.95i$ A.
+Keeping full precision, the current is approximately $2.05-0.97i$ A. The textbook rounds cosine and sine early to obtain $2.04-0.95i$ A; the polar expression $25/11$ at $-25.35^\circ$ is the exact result for the given values.
+
+### Practice: impedance and current
+
+:::practice-question{group="exercise-1-5" number="18"}
+
+:::practice-question{group="exercise-1-5" number="19"}
 
 ### Cryptography
 
-Cryptography secures information by transforming plaintext into ciphertext with mathematical algorithms and keys (encryption), then recovering the original message (decryption).
+Cryptography protects information using mathematical algorithms and keys. The textbook examples demonstrate reversible complex-number arithmetic as a simple classroom encoding model, not secure modern encryption. Anyone who obtains a plaintext/ciphertext pair may recover this simple key.
+
+![Plaintext numeric input, nonzero complex key multiplication, and inverse division recover the number; classroom demonstration only.](/academy/11th/math/01-complex-numbers/figures/1-5-reversible-complex-operation.svg)
 
 #### Example 18
 
 Encrypt the word "MATH" by multiplying by $k = 2 + 3i$, then decrypt using the multiplicative inverse. Letters map as $A = 1$, $B = 2$, $\ldots$, $Z = 26$.
+
+:::question-visual{src="/academy/11th/math/01-complex-numbers/figures/example-18-math.svg" alt="Given MATH and classroom reversible complex key 2 + 3i; encrypt and recover without results."}
 
 **Solution**
 
@@ -273,3 +358,11 @@ Assign each letter a complex number with zero imaginary part:
 | H | $8 + 0i$ | $16 + 24i$ | $8 + 0i$ |
 
 Encryption multiplies by $k$; decryption divides by $k$ (equivalently multiplies by $k^{-1}$).
+
+### Practice: reversible encoding
+
+:::practice-question{group="exercise-1-5" number="20"}
+
+:::practice-question{group="exercise-1-5" number="21"}
+
+:::practice-question{group="exercise-1-5" number="22"}

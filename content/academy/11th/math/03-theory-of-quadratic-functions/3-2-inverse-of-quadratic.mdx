@@ -8,9 +8,15 @@ order: 2
 
 Quadratic functions are typically not one-to-one over their entire domain. To find an inverse, restrict the domain to a portion where the function is one-to-one. Commonly, restrict to $x \ge h$ or $x \le h$, where $h$ is the $x$-coordinate of the vertex.
 
+![The right branch of y=x squared, x≥0 and its inverse y=square root x, reflected across y=x.](/academy/11th/math/03-theory-of-quadratic-functions/figures/inverse-reflection.svg)
+
+A horizontal line crosses the whole parabola twice, but it crosses either chosen branch only once. Reflect that branch across $y=x$ to exchange input and output. The inverse domain is exactly the original range; an excluded boundary remains excluded when these sets exchange.
+
 #### Example 4
 
 Find the inverse of $f(x) = x^2 + 4x + 3$, $x \ge -2$. Also find its domain and range.
+
+:::question-visual{src="/academy/11th/math/03-theory-of-quadratic-functions/figures/example-4.svg" alt="Blank axes for f(x) = x² + 4x + 3; Inverse on x ≥ −2."}
 
 **Solution**
 
@@ -30,7 +36,7 @@ y
 \end{align*}
 $$
 
-So $f^{-1}(x) = -2 \pm \sqrt{1 + x}$. Choose the correct branch using domain and range of $f$.
+These are the two candidate branches of the inverse relation. Only one satisfies the given restriction; apply the original domain to select it.
 
 Domain of $f = [-2, \infty)$. Completing the square:
 
@@ -55,3 +61,6 @@ Hence
 $$
 f^{-1}(x) = -2 + \sqrt{1 + x}
 $$
+
+
+:::practice-question{group="exercise-3-1" number="3"}
