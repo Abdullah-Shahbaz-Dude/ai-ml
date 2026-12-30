@@ -6,6 +6,10 @@ order: 408
 
 ## 4.8 Interconversion of Potential Energy and Kinetic Energy
 
+![Energy conversion in free fall. At release: higher position. During fall: lower position. Without drag, mechanical energy stays constant](/academy/11th/physics/04-work-energy-and-power/figures/theory-8.svg)
+
+Mechanical energy can exchange between motion and position. Air resistance transfers some of that mechanical energy into thermal energy, rather than destroying total energy.
+
 Consider a body of mass $m$ at rest, at a height $h$ above the surface of the Earth as shown in Fig. 4.12. At position $A$, the body has P.E. $= mgh$ and K.E. $= 0$. We release the body and as it falls, we can examine how kinetic and potential energies associated with it interchange.
 
 Let us calculate P.E. and K.E. at the position $B$ when the body has fallen a distance $x$, ignoring air friction.
@@ -74,23 +78,45 @@ Thus **Loss in P.E. = Gain in K.E. + Work done against friction**
 
 A car weighing $1100\,\mathrm{kg}$ is moving with a velocity of $12\,\mathrm{m\,s^{-1}}$. When it is at point $P$, its engine stops. If the frictional force is $120\,\mathrm{N}$, what will be its velocity at point $Q$? How far beyond $Q$ will it go before coming to rest?
 
+:::question-visual{src="/academy/11th/physics/04-work-energy-and-power/figures/example-5.svg" alt="Car with engine switched off. 1100 kg; 12 m/s at P. 24 m slope; rise 1.5 m. 120 N friction; Q and stopping distance?"}
+
 **Solution**
 
-The kinetic energy possessed by the car at point $P$ will partly be converted into P.E. and partly used up in doing work against friction as it reaches point $Q$. Therefore:
+The diagram in the textbook gives a slope length of 24 m and a rise of 1.5 m. Beyond Q, the track is horizontal. Use the energy balance.
 
-Loss of K.E. = Gain in P.E. + Work against friction
-
-$$
-\tfrac{1}{2} \times 1100\,\mathrm{kg} \times 109.4\,\mathrm{m^{2}\,s^{-2}} = 120\,\mathrm{kg\,m\,s^{-2}} \times S
-$$
+**At point Q**
 
 $$
-\mathbf{S = 501\,\mathrm{m}\ \text{approximately}}
+K_P=\tfrac12(1100)(12)^2=79200\,\mathrm J
 $$
+
+$$
+\Delta U=1100(9.8)(1.5)=16170\,\mathrm J,\qquad W_f=-120(24)=-2880\,\mathrm J
+$$
+
+$$
+K_Q=79200-16170-2880=60150\,\mathrm J
+$$
+
+$$
+v_Q=\sqrt{\frac{2(60150)}{1100}}\approx\mathbf{10.46\,m/s}
+$$
+
+**Beyond Q**
+
+The remaining kinetic energy is spent against friction on the horizontal track.
+
+$$
+120s=60150\quad\Rightarrow\quad s=\mathbf{501.25\,m}
+$$
+
+The car stops about 501 m beyond Q.
 
 ### Example 4.6
 
 An object of mass $3\,\mathrm{kg}$ falls from a height of $15\,\mathrm{m}$. If it strikes the ground with a velocity of $16\,\mathrm{m/s}$, calculate the average frictional force of the air.
+
+:::question-visual{src="/academy/11th/physics/04-work-energy-and-power/figures/example-6.svg" alt="Object falling through air. 3 kg. 15 m. 16 m/s impact; average friction ?"}
 
 **Solution**
 
@@ -113,3 +139,6 @@ or
 $$
 f = \frac{(441\,\mathrm{kg\,m^{2}\,s^{-2}} - 384\,\mathrm{kg\,m^{2}\,s^{-2}})}{15\,\mathrm{m}} = 3.8\,\mathrm{kg\,m\,s^{-2}} = \mathbf{3.8\,\mathrm{N}}
 $$
+
+
+:::practice-question{group="questions-numerical-problems" number="4"}

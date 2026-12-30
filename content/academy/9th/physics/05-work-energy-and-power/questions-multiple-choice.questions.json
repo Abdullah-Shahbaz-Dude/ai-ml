@@ -4,91 +4,235 @@
       "number": 1,
       "statement": "Work done is maximum when the angle between the force F and the displacement d is:",
       "parts": [
-        { "label": "a", "text": "0°" },
-        { "label": "b", "text": "30°" },
-        { "label": "c", "text": "60°" },
-        { "label": "d", "text": "90°" }
-      ]
+        {
+          "label": "a",
+          "text": "0°"
+        },
+        {
+          "label": "b",
+          "text": "30°"
+        },
+        {
+          "label": "c",
+          "text": "60°"
+        },
+        {
+          "label": "d",
+          "text": "90°"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-work-angle.svg",
+        "alt": "Force makes an unspecified angle with displacement; compare options."
+      }
     },
     {
       "number": 2,
       "statement": "A joule can also be written as:",
       "parts": [
-        { "label": "a", "text": "kg m s⁻²" },
-        { "label": "b", "text": "kg m s⁻¹" },
-        { "label": "c", "text": "kg m² s⁻³" },
-        { "label": "d", "text": "kg m² s⁻²" }
-      ]
+        {
+          "label": "a",
+          "text": "kg m s⁻²"
+        },
+        {
+          "label": "b",
+          "text": "kg m s⁻¹"
+        },
+        {
+          "label": "c",
+          "text": "kg m² s⁻³"
+        },
+        {
+          "label": "d",
+          "text": "kg m² s⁻²"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-work-unit.svg",
+        "alt": "Force and distance written as a product; units not supplied."
+      }
     },
     {
       "number": 3,
       "statement": "The SI unit of power is:",
       "parts": [
-        { "label": "a", "text": "joule" },
-        { "label": "b", "text": "newton" },
-        { "label": "c", "text": "watt" },
-        { "label": "d", "text": "second" }
-      ]
+        {
+          "label": "a",
+          "text": "joule"
+        },
+        {
+          "label": "b",
+          "text": "newton"
+        },
+        {
+          "label": "c",
+          "text": "watt"
+        },
+        {
+          "label": "d",
+          "text": "second"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-power-unit.svg",
+        "alt": "Energy or work divided by time, with unknown unit."
+      }
     },
     {
       "number": 4,
       "statement": "The power of a water pump is 2 kW. The amount of water it can raise in one minute to a height of 5 metres is:",
       "parts": [
-        { "label": "a", "text": "1000 litres" },
-        { "label": "b", "text": "1200 litres" },
-        { "label": "c", "text": "2000 litres" },
-        { "label": "d", "text": "2400 litres" }
-      ]
+        {
+          "label": "a",
+          "text": "1000 litres"
+        },
+        {
+          "label": "b",
+          "text": "1200 litres"
+        },
+        {
+          "label": "c",
+          "text": "2000 litres"
+        },
+        {
+          "label": "d",
+          "text": "2400 litres"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-water-pump.svg",
+        "alt": "Water pump with 2 kW power raises water 5 m in 60 seconds; unknown volume."
+      }
     },
     {
       "number": 5,
-      "statement": "A bullet of mass 0.05 kg has a speed of 300 m s⁻¹. Its kinetic energy will be:",
+      "statement": "Independent concept practice: A 2 kg ball rolls at 3 m/s. What is its kinetic energy of translation?",
       "parts": [
-        { "label": "a", "text": "2250 J" },
-        { "label": "b", "text": "4500 J" },
-        { "label": "c", "text": "1500 J" },
-        { "label": "d", "text": "1125 J" }
-      ]
+        {
+          "label": "a",
+          "text": "3 J"
+        },
+        {
+          "label": "b",
+          "text": "6 J"
+        },
+        {
+          "label": "c",
+          "text": "9 J"
+        },
+        {
+          "label": "d",
+          "text": "18 J"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-moving-body.svg",
+        "alt": "A moving ball labelled mass 2 kg and speed 3 m/s; translational kinetic energy is unknown."
+      }
     },
     {
       "number": 6,
       "statement": "If a car doubles its speed, its kinetic energy will be:",
       "parts": [
-        { "label": "a", "text": "the same" },
-        { "label": "b", "text": "doubled" },
-        { "label": "c", "text": "increased to three times" },
-        { "label": "d", "text": "increased to four times" }
-      ]
+        {
+          "label": "a",
+          "text": "the same"
+        },
+        {
+          "label": "b",
+          "text": "doubled"
+        },
+        {
+          "label": "c",
+          "text": "increased to three times"
+        },
+        {
+          "label": "d",
+          "text": "increased to four times"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-double-speed.svg",
+        "alt": "Same car changes speed from v to 2v; compare energies."
+      }
     },
     {
       "number": 7,
       "statement": "The energy possessed by a body by virtue of its position is:",
       "parts": [
-        { "label": "a", "text": "kinetic energy" },
-        { "label": "b", "text": "potential energy" },
-        { "label": "c", "text": "chemical energy" },
-        { "label": "d", "text": "solar energy" }
-      ]
+        {
+          "label": "a",
+          "text": "kinetic energy"
+        },
+        {
+          "label": "b",
+          "text": "potential energy"
+        },
+        {
+          "label": "c",
+          "text": "chemical energy"
+        },
+        {
+          "label": "d",
+          "text": "solar energy"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-position.svg",
+        "alt": "Object is moved upward to greater height; compare stored energy associated with position."
+      }
     },
     {
       "number": 8,
       "statement": "The magnitude of momentum of an object is doubled. The kinetic energy of the object will:",
       "parts": [
-        { "label": "a", "text": "double" },
-        { "label": "b", "text": "increase to four times" },
-        { "label": "c", "text": "reduce to one-half" },
-        { "label": "d", "text": "remain the same" }
-      ]
+        {
+          "label": "a",
+          "text": "double"
+        },
+        {
+          "label": "b",
+          "text": "increase to four times"
+        },
+        {
+          "label": "c",
+          "text": "reduce to one-half"
+        },
+        {
+          "label": "d",
+          "text": "remain the same"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-double-momentum.svg",
+        "alt": "Same object has momentum p and later 2p; compare kinetic energy."
+      }
     },
     {
       "number": 9,
       "statement": "Which of the following is not a renewable energy source?",
       "parts": [
-        { "label": "a", "text": "hydroelectric energy" },
-        { "label": "b", "text": "fossil fuels" },
-        { "label": "c", "text": "wind energy" },
-        { "label": "d", "text": "solar energy" }
-      ]
+        {
+          "label": "a",
+          "text": "hydroelectric energy"
+        },
+        {
+          "label": "b",
+          "text": "fossil fuels"
+        },
+        {
+          "label": "c",
+          "text": "wind energy"
+        },
+        {
+          "label": "d",
+          "text": "solar energy"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/05-work-energy-and-power/figures/question-sources.svg",
+        "alt": "Four textbook options equally illustrated: hydroelectric station, fossil fuel, wind turbine and solar panel."
+      }
     }
   ]
 }

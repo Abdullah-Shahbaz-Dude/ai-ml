@@ -1,0 +1,81 @@
+import type { AcademyTopicMeta } from "./academy";
+import { isNationalBoardReader } from "./academicReader";
+
+export type ChapterDestination = {
+  number: number;
+  title: string;
+  href: string;
+};
+
+export type AcademyChapterNavigation = {
+  current: ChapterDestination;
+  previous: ChapterDestination | null;
+  next: ChapterDestination | null;
+};
+
+function chapterFolder(category: string) {
+  const match = category.match(/^(\d+)[-_.\s]+(.+)$/);
+  return match ? { order: Number(match[1]), slug: match[2] } : null;
+}
+
+function chapterTitle(slug: string) {
+  const smallWords = new Set(["and", "of", "the", "in", "to", "for", "with", "at"]);
+  return slug.split(/[-_]/g).filter(Boolean).map((word, i) =>
+    i && smallWords.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)
+  ).join(" ");
+}
+
+/**
+ * Use the same visible topic metadata that feeds the reader. Numeric folder
+ * order is textbook order; the lesson code supplies the printed chapter number
+ * (e.g. Class 12 Physics folder 01 starts at textbook Chapter 13).
+ * Exclude auxiliary, exercise/review and hidden records, so each destination
+ * is the first actual lesson URL, never a bare module URL.
+ */
+export function getAcademyChapterNavigation(
+  grade: string,
+  subject: string,
+  module: string,
+  topics: readonly AcademyTopicMeta[],
+  baseHref = `/academy/${grade}/${subject}`,
+): AcademyChapterNavigation | undefined {
+  if (!isNationalBoardReader(grade, subject, module)) return undefined;
+
+  const groups = new Map<string, AcademyTopicMeta[]>();
+  for (const topic of topics) {
+    const category = topic.frontmatter.category ?? "";
+    if (!chapterFolder(category) || topic.frontmatter.hidden || !isNationalBoardReader(grade, subject, category)) continue;
+    if (/^(?:exercise(?:-|$)|review(?:-|$)|questions-|examples-|chapter$|textbook$|explanation(?:-|$))/.test(topic.slug)
+      || /-(?:explanation|textbook)$/.test(topic.slug)) continue;
+    const list = groups.get(category) ?? [];
+    list.push(topic);
+    groups.set(category, list);
+  }
+
+  const chapters = Array.from(groups.entries()).map(([folder, lessons]) => {
+    const chapter = chapterFolder(folder)!;
+    const first = [...lessons].sort((a, b) =>
+      (a.frontmatter.order ?? Number.MAX_SAFE_INTEGER) - (b.frontmatter.order ?? Number.MAX_SAFE_INTEGER)
+      || a.slug.localeCompare(b.slug, undefined, { numeric: true })
+    )[0];
+    const printedChapter = first.slug.match(/^(\d+)[-_.]\d+(?:[-_.]|$)/);
+    return {
+      folder,
+      order: chapter.order,
+      slug: chapter.slug,
+      destination: {
+        number: printedChapter ? Number(printedChapter[1]) : chapter.order,
+        title: chapterTitle(chapter.slug),
+        href: `${baseHref}/${chapter.slug}/${first.slug}`,
+      },
+    };
+  }).sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+
+  const at = chapters.findIndex(chapter => chapter.folder === module || chapter.slug === module);
+  if (at < 0) return undefined;
+  return {
+    current: chapters[at].destination,
+    previous: chapters[at - 1]?.destination ?? null,
+    next: chapters[at + 1]?.destination ?? null,
+  };
+}

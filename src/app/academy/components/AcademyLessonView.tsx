@@ -1,3 +1,4 @@
+import { getAcademyChapterNavigation } from "@/lib/content/academyChapterNavigation";
 import { getCanonicalSiteUrl } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
@@ -644,6 +645,7 @@ export default async function AcademyLessonView({
         grade={grade}
         subject={subject}
         categorySlug={module}
+        chapterNavigation={getAcademyChapterNavigation(grade, subject, onDiskModule, topics, baseHref)}
         topicsInCategory={topicsInCategory}
         currentTopicSlug={theoryLessonSlug}
         chapterTopics={chapterTopics}

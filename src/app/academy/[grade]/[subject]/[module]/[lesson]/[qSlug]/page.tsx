@@ -1,3 +1,4 @@
+import { getAcademyChapterNavigation } from "@/lib/content/academyChapterNavigation";
 import { isNationalBoardReader } from "@/lib/content/academicReader";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -229,6 +230,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         grade={grade}
         subject={subject}
         categorySlug={module}
+        chapterNavigation={getAcademyChapterNavigation(grade, subject, onDiskModule, topics)}
         topicsInCategory={topicsInCategory}
         currentTopicSlug={onDiskLesson}
         markdown={"## Solution coming soon\n\nThis material has not been published yet. You can return to the exercise to continue practising."}
@@ -292,6 +294,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       grade={grade}
       subject={subject}
       categorySlug={module}
+      chapterNavigation={getAcademyChapterNavigation(grade, subject, onDiskModule, topics)}
       topicsInCategory={topicsInCategory}
       currentTopicSlug={onDiskLesson}
       markdown={content}

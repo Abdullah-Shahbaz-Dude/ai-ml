@@ -7,7 +7,7 @@ export type AcademicQuestionBlock =
   | { kind: "question"; group: string; number: number }
   | { kind: "unavailable" };
 
-const marker = /^:::practice-question\{group="((?:questions|exercise)-[a-z0-9]+(?:-[a-z0-9]+)*)" number="([1-9]\d*)"\}$/;
+const marker = /^:::practice-question\{group="((?:questions|exercise|review-exercise)-[a-z0-9]+(?:-[a-z0-9]+)*)" number="([1-9]\d*)"\}$/;
 
 export function splitAcademicQuestionMarkers(markdown: string): AcademicQuestionBlock[] {
   // Preserve original Markdown byte-for-byte when this feature isn't used.

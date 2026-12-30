@@ -27,6 +27,7 @@ import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import readingStyles from "./AcademicReading.module.css";
 import { AcademicChapterReader, AcademicPractice, AcademicVideoLessons, collectAcademicCatalog, type AcademicExerciseGroup } from "./AcademicChapterReader";
 import { isNationalBoardReader } from "@/lib/content/academicReader";
+import type { AcademyChapterNavigation, ChapterDestination } from "@/lib/content/academyChapterNavigation";
 import { chapter5Transition } from "@/lib/chapter5Transition";
 
 export type ReaderTheme = "paper" | "sepia" | "midnight";
@@ -224,6 +225,7 @@ type Props = {
   grade: string;
   subject: string;
   categorySlug: string;
+  chapterNavigation?: AcademyChapterNavigation;
   topicsInCategory: AcademyTopicMeta[];
   currentTopicSlug: string;
   chapterTopics?: ChapterTopicBundle[];
@@ -257,12 +259,45 @@ type Props = {
   gradeLabel?: string;
 };
 
+function ChapterDirection({
+  direction, destination,
+}: {
+  direction: "previous" | "next";
+  destination: ChapterDestination | null;
+}) {
+  const side = direction === "previous" ? "Previous" : "Next";
+  const label = destination
+    ? `${side} chapter: ${destination.number}. ${destination.title}`
+    : `No ${direction} chapter`;
+  const icon = direction === "previous" ? "chevron_left" : "chevron_right";
+  const style = "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-slate-600 dark:text-slate-300 transition-colors";
+  return destination ? (
+    <Link
+      href={destination.href}
+      prefetch={false}
+      aria-label={label}
+      title={label}
+      data-reader-chapter-direction={direction}
+      className={`${style} hover:bg-teal-50 hover:text-teal-700 dark:hover:bg-neutral-800 dark:hover:text-teal-200 focus-visible:outline-2 focus-visible:outline-teal-600`}
+    >
+      <span aria-hidden="true" className="material-symbols-outlined text-[19px]">{icon}</span>
+    </Link>
+  ) : (
+    <button type="button" disabled aria-label={label} title={label}
+      data-reader-chapter-direction={direction}
+      className={`${style} cursor-not-allowed opacity-30`}>
+      <span aria-hidden="true" className="material-symbols-outlined text-[19px]">{icon}</span>
+    </button>
+  );
+}
+
 let cachedAcademyLeftNavOpen = false;
 
 export default function AcademyLessonPageLayout({
   grade,
   subject,
   categorySlug,
+  chapterNavigation,
   topicsInCategory,
   currentTopicSlug: initialTopicSlug,
   chapterTopics,
@@ -1317,7 +1352,7 @@ export default function AcademyLessonPageLayout({
   };
 
   const compactChapterOutline = guidedReader && (activeTab === "unified" || activeTab === "exercise" || activeTab === "lecture");
-  const prominentReaderSidebars = !chapter5Academic && (activeTab === "unified" || activeTab === "theory" || activeTab === "explanation");
+  const prominentReaderSidebars = !chapter5Academic && (activeTab === "unified" || activeTab === "theory" || activeTab === "explanation" || genericGuided && (activeTab === "exercise" || activeTab === "lecture"));
   const readerSidebarTint = prominentReaderSidebars ? readingStyles.readerSidebarTint : "";
   const renderChapterLinks = () => effectiveSideNavItems.map(item => {
                 const slug = item.href.split("/").pop() || "";
@@ -1344,8 +1379,8 @@ export default function AcademyLessonPageLayout({
                 );
               });
   const renderCompactOutline = (className: string) => activeTab === "exercise" && (chapterPractice || generalPractice) ? (
-    <aside aria-label="Practice question shortcuts" className={`${className} [overflow-anchor:none] border rounded-md shrink-0 self-start ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
-      <div className="border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide">{(generalPractice ? displayedPracticeGroup : practiceGroup) === "examples" ? "Jump to example" : "Jump to question"}</div>
+    <aside aria-label="Practice question shortcuts" className={`${className} ${readerSidebarTint} [overflow-anchor:none] border rounded-md shrink-0 self-start ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
+      <div data-reader-sidebar-heading className="border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide">{(generalPractice ? displayedPracticeGroup : practiceGroup) === "examples" ? "Jump to example" : "Jump to question"}</div>
       <nav aria-label="Numbered shortcuts" className="grid grid-cols-5 gap-1.5 p-3">
         {currentToc.map(item => <button key={item.id} type="button" aria-label={item.text} aria-current={activeTocId === item.id ? "location" : undefined} onClick={() => scrollToSection(item.id)} className={`aspect-square rounded border text-xs font-semibold transition-colors ${activeTocId === item.id ? "border-teal-600 bg-teal-50 text-teal-800 dark:bg-teal-900/30 dark:text-teal-200" : "border-current/15 hover:border-teal-500 hover:text-teal-700"}`}>{item.text.split(" ").at(-1)}</button>)}
       </nav>
@@ -1549,6 +1584,20 @@ export default function AcademyLessonPageLayout({
                 priority
               />
             </Link>
+            {chapterNavigation ? (
+              <nav aria-label="Chapter navigation" className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white/60 dark:bg-neutral-900/30">
+                <ChapterDirection direction="previous" destination={chapterNavigation.previous} />
+                <span
+                  data-reader-current-chapter
+                  className="hidden sm:block max-w-[140px] px-1 text-[11px] font-semibold leading-tight text-slate-700 dark:text-slate-300"
+                  title={`Chapter ${chapterNavigation.current.number}: ${chapterNavigation.current.title}`}
+                >
+                  <span className="2xl:hidden">Ch. {chapterNavigation.current.number}</span>
+                  <span className="hidden 2xl:block truncate">{chapterNavigation.current.number}. {chapterNavigation.current.title}</span>
+                </span>
+                <ChapterDirection direction="next" destination={chapterNavigation.next} />
+              </nav>
+            ) : (
             <Link
               href={subjectIndexHref}
               data-reader-toolbar-control
@@ -1558,6 +1607,7 @@ export default function AcademyLessonPageLayout({
             >
               <span aria-hidden="true" className="material-symbols-outlined text-[18px]">arrow_back</span><span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">Back to chapters</span>
             </Link>
+            )}
             {!(guidedReader && activeTab === "lecture") && <><div className="h-4 w-px bg-slate-200 dark:bg-neutral-800" aria-hidden="true" />
             <button
               type="button"
@@ -1574,7 +1624,7 @@ export default function AcademyLessonPageLayout({
               <span className="material-symbols-outlined text-[16px] text-slate-500">
                 menu
               </span>
-              <span>Lessons</span>
+              <span className={chapterNavigation ? "hidden sm:inline" : ""}>Lessons</span>
             </button></>}
           </div>
 
@@ -1907,6 +1957,11 @@ export default function AcademyLessonPageLayout({
         >
           <div className={`${guidedReader ? "w-[228px]" : "w-72 sm:w-80"} h-full flex flex-col justify-between shrink-0`}>
             <div data-reader-sidebar-heading className={`mb-2 ${guidedReader ? "px-3" : "px-5 border-b border-slate-100 dark:border-neutral-800"} pt-4 shrink-0 flex items-center justify-between pb-3`}>
+              {chapterNavigation && !backHref ? (
+                <span className="min-w-0 pr-2 text-xs font-semibold leading-snug text-slate-700 dark:text-slate-200">
+                  {chapterNavigation.current.number}. {chapterNavigation.current.title}
+                </span>
+              ) : (
               <Link
                 href={effectiveBackHref}
                 className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white transition-colors duration-150"
@@ -1916,6 +1971,7 @@ export default function AcademyLessonPageLayout({
                 </span>
                 <span>{effectiveBackLabel}</span>
               </Link>
+              )}
               <button
                 type="button"
                 onClick={() => updateLeftNavOpen(false)}
@@ -2069,7 +2125,7 @@ export default function AcademyLessonPageLayout({
             <aside aria-label="Chapter contents" className={`${readerSidebarTint} ${genericGuided ? readingStyles.genericDesktopChapterOutline : ""} ${genericGuided ? "hidden lg:block lg:absolute w-[220px] left-0 ml-3 2xl:ml-8" : "hidden xl:block xl:absolute w-[260px] left-0 ml-8"} top-6 z-30 max-h-[calc(100%_-_3rem)] overflow-y-auto border rounded-md shadow-lg ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
               <div data-reader-sidebar-heading className="flex items-center justify-between gap-2 border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide"><span>{specialChapter5Guided ? "Chapter 5 · Partial Fractions" : identity.chapter}</span><button type="button" onClick={() => updateLeftNavOpen(false)} className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/15 hover:bg-slate-100/60 dark:hover:bg-neutral-800 cursor-pointer" aria-label="Close chapter contents" title="Close chapter contents"><span aria-hidden="true" className="material-symbols-outlined text-[16px]">chevron_left</span></button></div>
               <nav aria-label="Chapter sections" className="px-2 py-1.5">{renderChapterLinks()}</nav>
-              <Link href={effectiveBackHref} className="block border-t border-current/10 px-3 py-2 text-[11px] hover:text-teal-700">‹ {genericGuided ? `${subjectDisplayName(subject)} (${gradeLabel})` : "Mathematics (11th)"}</Link>
+              {(!chapterNavigation || backHref) && <Link href={effectiveBackHref} className="block border-t border-current/10 px-3 py-2 text-[11px] hover:text-teal-700">‹ {effectiveBackLabel}</Link>}
             </aside>
           ) : null}
         {/* Main Focus Reading Container */}

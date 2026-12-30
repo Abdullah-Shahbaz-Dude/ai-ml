@@ -1506,70 +1506,98 @@ a.caseRoadmapNode:hover,a.caseRoadmapNode:focus-visible{border-color:var(--case-
 }
 
 
-/* Generic academic Practice category accents. The data attribute is emitted
-   exclusively by AcademicPractice, not the Chapter 5 reader or Video Lessons. */
-.studio.practiceStudio :global([data-academic-practice-category="questions-comprehensive"]) {
+/* One quiet category language for generic Lesson Guide, Practice and Video.
+   Data attributes are emitted only by AcademicChapterReader and its generic
+   Practice/Video components. Chapter 5's dedicated reader is unaffected. */
+.studio :global([data-academic-practice-category="questions-comprehensive"]),
+.studio :global([data-academic-practice-category="questions-long"]) {
   --practice-accent: #5543a2;
 }
-.studio.practiceStudio :global([data-academic-practice-category="questions-constructed-response"]) {
+.studio :global([data-academic-practice-category="questions-constructed-response"]) {
   --practice-accent: #986018;
 }
-.studio.practiceStudio :global([data-academic-practice-category="questions-multiple-choice"]) {
+.studio :global([data-academic-practice-category="questions-multiple-choice"]) {
   --practice-accent: #2866a5;
 }
-.studio.practiceStudio :global([data-academic-practice-category="questions-short-answer"]) {
+.studio :global([data-academic-practice-category="questions-short-answer"]) {
   --practice-accent: #22776b;
 }
-.studio.practiceStudio :global([data-academic-practice-category="questions-numerical-problems"]) {
+.studio :global([data-academic-practice-category="questions-numerical-problems"]) {
   --practice-accent: #a64769;
 }
-:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-comprehensive"]),
-:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-comprehensive"]) {
+.studio :global([data-academic-practice-category="examples"]) {
+  --practice-accent: #2364aa;
+}
+.studio :global([data-academic-practice-category="numbered-exercise"]) {
+  --practice-accent: #326b36;
+}
+.studio :global([data-academic-practice-category="review-exercise"]) {
+  --practice-accent: #66538d;
+}
+.studio :global([data-academic-practice-category="theory"]) {
+  --practice-accent: #13756d;
+}
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="questions-comprehensive"]),
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="questions-long"]) {
   --practice-accent: #b9aaf0;
 }
-:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-constructed-response"]),
-:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-constructed-response"]) {
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="questions-constructed-response"]) {
   --practice-accent: #e3b875;
 }
-:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-multiple-choice"]),
-:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-multiple-choice"]) {
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="questions-multiple-choice"]) {
   --practice-accent: #93c5f7;
 }
-:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-short-answer"]),
-:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-short-answer"]) {
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="questions-short-answer"]) {
   --practice-accent: #80d3bc;
 }
-:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-numerical-problems"]),
-:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-numerical-problems"]) {
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="questions-numerical-problems"]) {
   --practice-accent: #e4a4bd;
 }
-.studio.practiceStudio .practiceTab:global([data-academic-practice-category]) {
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="examples"]) {
+  --practice-accent: #b9dafe;
+}
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="numbered-exercise"]) {
+  --practice-accent: #c2e6b5;
+}
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="review-exercise"]) {
+  --practice-accent: #c9b9ea;
+}
+:is(:global(.dark), :global(.reader-theme-midnight)) .studio :global([data-academic-practice-category="theory"]) {
+  --practice-accent: #99e2d8;
+}
+.studio:is(.practiceStudio,.videoStudio) .practiceTab:global([data-academic-practice-category]) {
   color: var(--practice-accent);
 }
-.studio.practiceStudio .practiceTab:global([data-academic-practice-category])[aria-selected="true"] {
+.studio:is(.practiceStudio,.videoStudio) .practiceTab:global([data-academic-practice-category])[aria-selected="true"] {
   border-bottom-color: var(--practice-accent);
   background: color-mix(in srgb, var(--practice-accent) 5%, var(--studio-bg));
 }
-.studio.practiceStudio .practiceTab:global([data-academic-practice-category]) .practiceTabCount {
+.studio:is(.practiceStudio,.videoStudio) .practiceTab:global([data-academic-practice-category]) .practiceTabCount {
   color: var(--practice-accent);
   background: color-mix(in srgb, var(--practice-accent) 11%, var(--studio-bg));
 }
-.studio.practiceStudio .practiceTab:global([data-academic-practice-category]):focus-visible {
+.studio:is(.practiceStudio,.videoStudio) .practiceTab:global([data-academic-practice-category]):focus-visible {
   outline-color: var(--practice-accent);
 }
-.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"]) {
+/* The established example and numbered exercise cards retain their exact
+   blue and green backgrounds. True categories and review exercises use the
+   same subtle tint on both linked Lesson Guide cards and Practice rows. */
+.studio .questionCard:global([data-academic-practice-category]):not([data-academic-practice-category="examples"]):not([data-academic-practice-category="numbered-exercise"]) {
   --question-accent: var(--practice-accent);
 }
-.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"]) > .questionSummary {
+.studio .questionCard:global([data-academic-practice-category]):not([data-academic-practice-category="examples"]):not([data-academic-practice-category="numbered-exercise"]) > .questionSummary {
   background: color-mix(in srgb, var(--practice-accent) 6%, var(--studio-bg));
 }
-.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"]) > .questionSummary:hover,
-.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"])[open] > .questionSummary {
+.studio .questionCard:global([data-academic-practice-category]):not([data-academic-practice-category="examples"]):not([data-academic-practice-category="numbered-exercise"]) > .questionSummary:hover,
+.studio .questionCard:global([data-academic-practice-category]):not([data-academic-practice-category="examples"]):not([data-academic-practice-category="numbered-exercise"])[open] > .questionSummary {
   background: color-mix(in srgb, var(--practice-accent) 12%, var(--studio-bg));
 }
-.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"]) .questionNumber {
+.studio .questionCard:global([data-academic-practice-category]):not([data-academic-practice-category="examples"]):not([data-academic-practice-category="numbered-exercise"]) .questionNumber {
   color: var(--practice-accent);
   background: color-mix(in srgb, var(--practice-accent) 13%, var(--studio-bg));
+}
+.studio .questionCard:global([data-academic-practice-category]) > .questionSummary:focus-visible {
+  outline-color: var(--practice-accent);
 }
 
 /* Shared, generic lesson navigation: stronger solid panel separation, no
@@ -1629,6 +1657,74 @@ a.caseRoadmapNode:hover,a.caseRoadmapNode:focus-visible{border-color:var(--case-
   color: var(--nav-active-ink);
 }
 .readerSidebarTint nav [data-sidebar-active="true"] a > span { color: inherit; }
+
+/* Generic Practice and Video navigation retain the quiet reader palette.
+   Video category selection accents below do not recolor the overall sidebar. */
+.readerSidebarTint[aria-label="Practice question shortcuts"] nav button {
+  border-color: var(--nav-line);
+  background: transparent;
+}
+.readerSidebarTint[aria-label="Practice question shortcuts"] nav button:hover {
+  border-color: var(--nav-accent);
+  background: var(--nav-hover);
+}
+.readerSidebarTint[aria-label="Practice question shortcuts"] nav button[aria-current="location"] {
+  border-color: var(--nav-accent);
+  color: var(--nav-active-ink);
+  background: var(--nav-active);
+}
+.readerSidebarTint.videoPlaylistSidebar :is(.videoPlaylistHeading,.videoPlaylistItem > button) {
+  border-bottom-color: var(--nav-line);
+}
+.readerSidebarTint.videoPlaylistSidebar .videoPlaylistHeading span {
+  color: var(--nav-ink);
+}
+.readerSidebarTint.videoPlaylistSidebar :is(.videoPlaylistIndex,.videoPlaylistTitle small,.videoPlaylistParts small) {
+  color: var(--nav-ink);
+}
+.readerSidebarTint.videoPlaylistSidebar .videoPlaylistItem > button[aria-pressed="true"] {
+  background: var(--nav-active);
+  border-left-color: var(--nav-accent);
+  color: var(--nav-active-ink);
+}
+.readerSidebarTint.videoPlaylistSidebar .videoPlaylistParts button[aria-pressed="true"] {
+  color: var(--nav-active-ink);
+  background: var(--nav-active);
+}
+.readerSidebarTint.videoPlaylistSidebar nav button:focus-visible,
+.readerSidebarTint[aria-label="Practice question shortcuts"] nav button:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: -2px;
+}
+
+/* Only the selected video row and small index marks inherit its real group
+   color; the neutral playlist surface, status text and link behavior stay put. */
+.studio.videoStudio .readerSidebarTint.videoPlaylistSidebar:global([data-academic-practice-category]) .videoPlaylistHeading strong {
+  color: var(--practice-accent);
+}
+.studio.videoStudio .readerSidebarTint.videoPlaylistSidebar:global([data-academic-practice-category]) .videoPlaylistIndex {
+  background: color-mix(in srgb, var(--practice-accent) 10%, var(--nav-paper));
+  color: var(--practice-accent);
+  text-align: center;
+  padding: .12rem .2rem;
+  border-radius: .25rem;
+}
+.studio.videoStudio .readerSidebarTint.videoPlaylistSidebar:global([data-academic-practice-category]) .videoPlaylistItem > button[aria-pressed="true"],
+.studio.videoStudio .readerSidebarTint.videoPlaylistSidebar:global([data-academic-practice-category]) .videoPlaylistParts button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--practice-accent) 10%, var(--nav-paper));
+  border-left-color: var(--practice-accent);
+  color: var(--practice-accent);
+}
+.studio.videoStudio .readerSidebarTint.videoPlaylistSidebar:global([data-academic-practice-category]) nav button:focus-visible {
+  outline-color: var(--practice-accent);
+}
+.studio.videoStudio .videoWatchLayout:global([data-academic-practice-category]) .videoSelectedHeader .videoLessonInfo h2 {
+  color: var(--practice-accent);
+}
+.studio.videoStudio .videoWatchLayout:global([data-academic-practice-category]) .videoSelectedRead,
+.studio.videoStudio .videoWatchLayout:global([data-academic-practice-category]) .videoPlaylistNav button:not(:disabled) {
+  color: var(--practice-accent);
+}
 
 /* Center within the actual, possibly max-width constrained reading column.
    Add back half the space consumed by the adjacent desktop outline only when

@@ -6,17 +6,30 @@ order: 212
 
 ## 2.12 Solving Problems for Motion Under Gravity
 
-Three **equations of motion** are used to solve problems for the motion of bodies. If v_i is the initial velocity of the body, v_f is the final velocity, t is the time taken, S is the distance covered, and a is the acceleration, then:
+The equations connect initial and final velocities, displacement, elapsed time and constant acceleration. Choose a positive direction before substituting. All vector components along the chosen axis must use consistent signs.
 
-```
-v_f = v_i + at              ............ (1)
-S = v_i t + 1/2 at²         ............ (2)
-2aS = v_f² − v_i²           ............ (3)
-```
+$$
+v_f=v_i+at
 
-While applying these equations, the following assumptions are made:
+$$
 
-1. Motion is always considered along a straight line.
-2. Only the magnitudes of vector quantities are used.
-3. Acceleration is assumed to be uniform.
-4. The direction of initial velocity is taken as positive. Other quantities which are in the direction of initial velocity are taken as positive. The quantities in the direction opposite to the initial velocity are taken as negative.
+From the average velocity under uniform acceleration,
+
+$$
+S=\frac{v_i+v_f}{2}t=v_it+\frac12at^2.
+
+$$
+
+Eliminate time using the first equation to get
+
+$$
+v_f^2=v_i^2+2aS.
+
+$$
+
+Use the equation that contains the known quantities and the single quantity you need. In these equations $S$ is signed displacement, not necessarily cumulative path length. They apply to uniform acceleration along the selected axis.
+
+:::practice-question{group="questions-multiple-choice" number="4"}
+:::practice-question{group="questions-multiple-choice" number="5"}
+:::practice-question{group="questions-numerical-problems" number="5"}
+:::practice-question{group="questions-numerical-problems" number="6"}

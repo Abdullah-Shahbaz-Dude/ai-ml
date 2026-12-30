@@ -1,3 +1,4 @@
+import { getAcademyChapterNavigation } from "@/lib/content/academyChapterNavigation";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { generateAcademyQuestionSlugTheoryParams } from "@/lib/content/academyRouteIndex";
@@ -93,6 +94,7 @@ export default async function Page(props: { params: Promise<Params> }) {
         grade={grade}
         subject={subject}
         categorySlug={module}
+        chapterNavigation={getAcademyChapterNavigation(grade, subject, onDiskModule, topics)}
         topicsInCategory={topicsInCategory}
         currentTopicSlug={onDiskLesson}
         markdown={missingMarkdown}
@@ -107,6 +109,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       grade={grade}
       subject={subject}
       categorySlug={module}
+      chapterNavigation={getAcademyChapterNavigation(grade, subject, onDiskModule, topics)}
       topicsInCategory={topicsInCategory}
       currentTopicSlug={onDiskLesson}
       markdown={content}
