@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
-import { getTestSessionAccess } from "@/lib/test-session/access";
-import { buildRadarCatalog } from "@/lib/test-session/catalog";
-import { listAcademySubjects } from "@/lib/test-session/subjects";
-import { TestSessionClient } from "./TestSessionClient";
+import TestSessionExperience from "./TestSessionExperience";
 import "./print.css";
 
 export const dynamic = "force-dynamic";
@@ -23,22 +20,6 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-export default async function TestSessionPage() {
-  const access = await getTestSessionAccess();
-  const subjects = listAcademySubjects("9th");
-  const catalog = buildRadarCatalog({
-    board: "punjab",
-    grade: "9th",
-    subject: "physics",
-    isPro: access.isPro,
-  });
-
-  return (
-    <TestSessionClient
-      initialCatalog={catalog}
-      initialSubjects={subjects}
-      initialIsPro={access.isPro}
-      initialSignedIn={Boolean(access.userId)}
-    />
-  );
+export default function TestSessionPage() {
+  return <TestSessionExperience />;
 }

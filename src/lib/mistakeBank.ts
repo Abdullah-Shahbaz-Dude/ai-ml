@@ -64,6 +64,7 @@ export type MistakeRecord = {
   createdAt: string;
   source: MistakeSource;
   sourceId?: string;
+  attachmentId?: string;
   isDemo?: boolean;
 };
 
@@ -86,6 +87,7 @@ export type LogMistakeInput = {
   errorType?: ErrorType;
   source?: MistakeSource;
   sourceId?: string;
+  attachmentId?: string;
 };
 
 export type LogMistakeResult =
@@ -252,6 +254,7 @@ function sanitizeMistake(raw: unknown): MistakeRecord | null {
     createdAt: typeof row.createdAt === "string" ? row.createdAt : nowIso(),
     source: row.source ?? "manual",
     sourceId: typeof row.sourceId === "string" ? row.sourceId : undefined,
+    attachmentId: typeof row.attachmentId === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(row.attachmentId) ? row.attachmentId : undefined,
     isDemo: Boolean(row.isDemo),
   };
 }
@@ -454,6 +457,7 @@ export function logMistake(input: LogMistakeInput, options?: { isPro?: boolean }
       createdAt: nowIso(),
       source: input.source ?? "manual",
       sourceId,
+      attachmentId: input.attachmentId,
       isDemo: false,
     };
 

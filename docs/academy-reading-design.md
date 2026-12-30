@@ -1,0 +1,73 @@
+# TOI Academy — Textbook Reading Design Rules
+
+Reference implementation: Class 11 Mathematics, Chapter 5 (Partial Fractions), sections 5.1–5.4. These rules record the design reviewed with Abdullah on 29 December 2026. Approved scope: use this design consistently for all four sections (5.1–5.4) of Class 11 Mathematics Chapter 5 only. Do not apply it to any other chapter or deploy it to the live site without a separate request.
+
+## 1. Reading flow
+
+- Design a web-native textbook, not a dashboard or a collection of cards. Retain all authored theory, examples, equations, diagrams, interactive graphs, and exercise numbering.
+- One numbered section per reading page (5.1, 5.2, etc.); include theory, relevant visuals, worked examples and exercises. Previous/Next and the Chapter 5 contents links swap the preloaded section bundle in the browser, maintaining the reader shell and updating the real URL using browser history; direct URLs remain static pages. Keep chapter-level navigation in a compact 260px sticky left contents window matching the right outline on desktop (use the drawer on smaller screens), with a flat numbered contents list on white matching the right outline, short section labels and a subtle active left edge; no completion checkmarks, badges, unit status card or footer quick links. Default to open on desktop and closed on smaller screens; remember deliberate desktop changes separately for Chapter 5; do not repeat it as tiles above the reading area. Use the right outline to jump to actual internal numbered subtopics and the current section’s theory, worked examples and exercises. The current-section outline is a separate compact, non-collapsible window (228px desktop, short inline window on smaller screens) with small text, grouped by major topics; keep nested headings closed until the reader reaches their parent group or selects it. Only one group expands at a time. Clicking a chevron toggles the group without changing the page scroll position; clicking a topic title jumps directly to the exact heading without scrolling through or highlighting intermediate groups. Manual expansion persists until the reader enters a different group, when automatic tracking resumes. On desktop keep the outline sticky inside the reading scroll area, with a 2rem right inset so the main scrollbar stays at the outer edge. Do not repeat a second anchor strip above the chapter.
+- Prefer locally stored, lazy-loaded, source-accurate SVG figures for fixed textbook explanations; no runtime plotting or external API is needed. Inline SVG may use a brief, purposeful CSS explanation animation with reduced-motion fallback (no continuous looping or JS); the static final diagram must always be understandable. Keep interactive explorers only when changing parameters serves a real learning objective. Repeated examples use static reference graphs; figures sit in the reading flow without extra card wrappers. Illustrations can use a richer, purposeful accent palette (teal, purple, blue, amber, pink) than the surrounding reader. Match colors to mathematical meaning, maintain contrast and use labels as well as color. A thin rounded border may frame a standalone explanatory SVG, as with the Combine and Resolve illustration, which replaces the redundant table. Retain the surrounding theory and useful algebra check.
+- Keep the reading toolbar editorial: plain text mode tabs, a thin teal selected underline, quiet minimal controls with accessible labels, no dark filled pills or badge containers. Preserve theme, focus, lessons and split-textbook functions.
+- A person-led introductory illustration may appear before the theory when it communicates the mathematical purpose. Use a compact, code-drawn static SVG with intrinsic dimensions and a short accurate color-linked formula caption alongside it, rather than image generation or server processing at request time. Use one shared unboxed opener (no outer frame): highlight only the full-width title and equation with a soft, cloud-shaped static SVG background and provide a small gap above the person/text row. Layout: a full-width headline, then a full-width horizontal color-linked equation flow, then the person on the left and a prominent problem statement on the right. Place the separate fraction-splitting challenge SVG immediately below the student opener: show two colored puzzle-shaped question marks on the left, a Combine arrow, and the known fraction on the right. No cloud or outer frame; the following prose explains working backwards. Restore the original two-arrow Combine/Resolve diagram once in the written theory, preserving the surrounding algebra and check.
+- Use properly typeset LaTeX for complete algebraic expressions and display equations when the computation is the focus; never leave a complex fraction as raw slash-and-bracket text.
+- Treat the introductory sentence as a short labelled preview note in a single continuous frame, then begin the actual teaching with the first substantive topic; do not present a long introductory title as a competing main heading.
+- Serve authored lesson routes as static, build-time pages (force-static, pre-generated parameters, no periodic revalidation); let browser-side reader controls handle navigation, graphs and interactive behavior. Do not replace static generation with request-time SSR or sacrifice search-visible content for client-only fetching.
+- Keep textbook theory fully visible. Added enrichment beyond the textbook may be grouped into one closed-by-default, clearly labelled optional disclosure, as with the optional equality and truth-set checks. Place the separate clearing-denominators/domain disclosure directly after Example 1, once the method has been introduced. Preserve textbook Example 1–3 in Case I, 4–5 in Case II, 6–7 in Case III and 8 in Case IV; close every example by default. Fold the separate additional Deeper Understanding lesson into its own optional disclosure. Preserve its full content and keep the main reading order uninterrupted. Use meaningful headings, spacious readable paragraphs and equations; remove decorative category tags and redundant nested wrappers. Do not remove instructional material to reduce clutter.
+- Exercise question summaries use the original Practice light green #ecf8e8, hover/open #e4f3de, question number #326b36 on #d9efcf and accent #629c58. Preserve square corners and all existing behavior. Only worked examples and exercise questions use a disclosure: one row with the original question number, complete question statement and up/down chevron; closed by default. Inside an expanded solution, use ordinary unboxed derivation equations and plain numbered steps. Reserve a distinct rounded green highlight for the official/final result, and semantic flat notes where helpful. Show the full question statement only once, in the disclosure header; remove confirmed repeated exercise ID/question prefixes from the rendered solution without changing source content. Present introductory method notes as plain prose, not as a generic Worked Illustration card. Keep the official/final answer title as plain green text and its equation as one rounded result highlight; remove the surrounding answer wrapper.
+
+## 2. Color scheme — semantic, not decorative
+
+| Role | Light theme accent / title | Surface and shape |
+| --- | --- | --- |
+| Tables | Dark teal `#145b56` header with white text | All body rows use the same 3% `#0d9488` tint mixed into the reading background (approximately `#f8fcfb` on white). Thin dividers and square corners. |
+| Notation, symbols and conventions | Teal edge `#0f766e`, title `#115e59` | 4% teal tint; 3px colored left edge, square corners, no outer border or card header. |
+| Practical habits, quick tips and helpful checks | Amber edge `#b7791f`, title `#92400e` | 4% amber tint; same flat note treatment. Use this family for Quick Degree Tip, Practical Habit, Helpful Check. |
+| Easy Tip (solution verification tip) | Red text `#b91c1c` (dark mode `#fca5a5`) | Plain text on the reading background; no card, border, or colored fill. |
+| Easy Intuition / conceptual insight | Green `#126450` (`--studio-green`) | 6% green tint; simple left accent and plain title. |
+| Worked examples | Practice blue `#2780e3` | Flat pale blue `#e9f2fc`, hover/open `#dceafa`, number label `#2364aa` on `#d6e7fb`; square question row and number label. |
+| Exercise / practice questions | Green `#326b36`, accent `#629c58` | Flat light green `#ecf8e8` for the question row, `#e4f3de` on hover/open, `#d9efcf` for the number label. Square corners; no gradient. |
+| Formula highlights and solution interiors | Existing semantic tones (teal, indigo, amber, green) | Preserve meaningful rounded theory highlights and final answers; routine solution derivation equations are not boxed. Do not globally force square corners. The specific power staircase highlight uses a flat square lavender surface. |
+
+Use the same role/color for the same kind of information across chapters. Avoid unrelated colors per row, badges such as Concept/Method/Condition/Result, heavy shadows, decorative gradients, and boxed wrappers around already framed elements. In dark/sepia mode, use the theme reading background and accessible lighter accent variants; keep text contrast and semantic consistency.
+
+## 3. Corner and highlight decision rules (important)
+
+Choose the shape from the function of the content, not from personal decoration. Use this order:
+
+| Content type | Corner radius | Exact rule and reference |
+| --- | --- | --- |
+| Table / comparison / list of cases | `0` (square) | The table is itself the visual object: teal header `#145b56`, white header text, uniform near-white body `#f8fcfb`, thin dividers. Never put a rounded outer card around the table. |
+| Question disclosure row and question-number label | `0` (square) | Examples use Practice blue `#2780e3`; exercises use light green `#629c58`. Closing/opening the question must not round the row. |
+| Short notation, tips, habits, checks and intuition | `0` (square) | One colored 3px left accent and pale fill, no box around the text. Preserve the heading, but no additional color badge. Use the semantic color from section 2. |
+| Easy Tip within solutions | No card or corner | Red `#b91c1c` title and explanation, no padding wrapper, border or tinted fill. Distinct from the green rounded final answer. |
+| Standalone important formula, identity, condition or final result | `0.8rem` (rounded) | A concise, focused math expression deserves an isolated soft highlight. Use the reader's soft surface `#f2f7f3` and line `#dce6df` in light mode, or the appropriate semantic result tone. **Domain and Excluded Roots is the example: keep its rounded equation above the square table.** The enclosing section remains unboxed. |
+| Procedural workflow / ordered steps in theory | `0` (flat) | Unboxed heading and numbered list, indigo `#4f46e5` numbers and subtle progressive 3–7% indigo row tints with thin reader-line `#dce6df` dividers; contiguous square bands, no individual step cards or outer rounded wrapper. Examples: Five-step resolution workflow and Polynomial division, step by step. Keep any final equation in its separate rounded highlight. |
+| Multi-step solution interior | No card for routine work | Display ordinary calculation equations without a frame, fill or radius and numbered steps as plain list items. Only the official/final formula uses the rounded green result highlight. Supporting method notes use plain headings and text; keep important advisory notes and interactive graphs functional. |
+| One interactive graph and its controls | `0.5rem` on the single outer graph frame | A restrained frame is functional; no nested frames. Plot before sliders. |
+| Repeated linear factors: power staircase | `0` (square, explicit exception) | A flat violet highlight (`#4f46e5` at 9% over the theme paper), matching its reviewed Chapter 5.2 design. Do not generalize this exception to all equations. |
+| Ordinary prose, heading, or section wrapper | No card or border | Normal textbook flow. If a section contains a table and a highlighted equation, use the respective shapes individually. |
+
+### Palette for meaningful formula and solution highlights
+
+| Semantic role | Accent | Strong text | Pale fill | Border |
+| --- | --- | --- | --- | --- |
+| Concept / explanation | `#0f766e` | `#115e59` | `#f4fbf9` | `#99d5cb` |
+| Method / worked step | `#4f46e5` | `#3730a3` | `#f7f7ff` | `#bdc5f5` |
+| Condition / restriction | `#b45309` | `#92400e` | `#fffbf1` | `#efcf95` |
+| Result / final answer | `#15803d` | `#166534` | `#f2fbf5` | `#a9d8b9` |
+
+These are the existing semantic tokens for solution/highlight styling, not a requirement to enclose every concept in a rounded panel. Use a rounded formula only when a formula or key result needs focused visual emphasis. Reserve flat notes for advisory prose and square tables for structured comparisons. Do not remove a highlight solely because another element nearby is square.
+
+## 4. Tables and figures
+
+- Keep a proper semantic table. Headers are the visual emphasis, every body row is the same subtle almost-white tint, and cell dividers distinguish the rows. No second outer card surrounding the table.
+- Combine and Resolve: use the approved colorful fraction-decomposition SVG instead of a redundant table. Keep its thin rounded border and the surrounding theory and algebra check. On narrow screens keep the illustration readable without horizontal page overflow.
+- Graphs: one restrained frame containing title, visual plot, then sliders below. Keep reset, zoom, drag and hover coordinates working. Reserve stable space for dynamic legend coordinates so the header and graph do not jump or vibrate; do not wrap the graph in another card.
+
+## 5. Implementation / QA
+
+The reference styles live in `src/app/academy/components/AcademicReading.module.css`, the semantic layout mapping in `academicCardMeta.ts`, and the interactive graph components in `PartialFractionsExplorer.tsx` and `InteractiveFunctionPlotter.tsx`.
+
+Before applying to a new chapter: verify section order, number of questions, default disclosure state, formula rendering, all table row fills, note category colors, graph slider/reset/hover behavior, mobile wrapping, and light/dark reading modes. Keep mathematical content and existing functionality intact. Review locally before deploying.
+
+- Optional enrichment disclosures are visually distinct: light teal `#e8f6f1`, rounded `0.8rem`, subtle `#a5d0c3` border only while open, and a small Optional label. Use the exact existing inner reading styles and leave textbook example dropdowns square.

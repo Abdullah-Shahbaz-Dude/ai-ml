@@ -11,5 +11,14 @@ export function isDashboardRole(value: unknown): value is DashboardRole {
 }
 
 export function safeDashboardRedirect(value: string | null): string {
-  return value && /^\/(?![\/\\])/.test(value) && !value.includes("\\") ? value : "/dashboard";
+  if (!value || !value.startsWith("/") || value.startsWith("//") || /[\\\u0000-\u001f\u007f]/.test(value)) {
+    return "/dashboard";
+  }
+  try {
+    const base = "http://internal.invalid";
+    const url = new URL(value, base);
+    return url.origin === base && !url.pathname.startsWith("//") ? url.pathname + url.search + url.hash : "/dashboard";
+  } catch {
+    return "/dashboard";
+  }
 }

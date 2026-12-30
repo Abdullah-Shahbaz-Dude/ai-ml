@@ -9,76 +9,98 @@ Exercise 5.2 Q6
 
 Resolve $\frac{6x^{4} + 40x^{2}}{(4 - x^{2})(x^{2} + 4)^{2}}$ into partial fractions.
 
-:::note
+Case IV: a repeated irreducible quadratic and two distinct linear factors. The fraction is proper. Since every power of $x$ is even, write $u=x^2$ to reduce the calculation to three constants.
 
-Even substitution $u = x^{2}$ solves all 6 constants effortlessly.
+**Substitute $u=x^2$ and set up.**
+
+![Substitution flow: replace each occurrence of x squared by u; the two denominator factors become linear in u.](/academy/11th/math/05-partial-fractions/figures/exercise-5-2-q6-even-substitution.svg)
+
+$$
+\frac{6x^4+40x^2}{(4-x^2)(x^2+4)^2}=\frac{6u^2+40u}{(4-u)(u+4)^2}
+$$
+
+$$
+\frac{6u^2+40u}{(4-u)(u+4)^2}=\frac{A}{4-u}+\frac{B}{u+4}+\frac{C}{(u+4)^2}
+$$
+
+**Clear the denominators.**
+
+Multiply both sides by $(4-u)(u+4)^2$.
+
+$$
+6u^2+40u=A(u+4)^2+B(4-u)(u+4)+C(4-u)
+$$
+
+**Find $A$ and $C$ by substitution.**
+
+Put $u=4$ in the cleared identity:
+
+$$
+6(16)+40(4)=A(8)^2+B(0)(8)+C(0)
+$$
+
+$$
+256=64A\quad\Rightarrow\quad A=4
+$$
+
+:::details{title="Why? | Put u = −4 in the cleared identity."}
+
+For real $x$, $u=x^2$ is nonnegative. However, after clearing denominators, the two polynomials agree at infinitely many allowed nonnegative values of $u$. So they are identical polynomials and agree for every real $u$, including $-4$. This does not mean that a real $x$ satisfies $x^2=-4$.
 
 :::
 
-:::note
-
-Supporting Visual · Mirror symmetry $f(-x) = f(x)$ explains why only even terms and a symmetric pole pair survive.
-
-:::
-
-Substitute $u = x^{2}$ (all powers are even!)
-
 $$
-\Rightarrow \frac{6u^{2} + 40u}{(4 - u)(u + 4)^{2}}\text{.}
-$$
-
-Split into Case I + II in u: $\frac{A}{4 - u} + \frac{B}{u + 4} + \frac{C}{(u + 4)^{2}}$.
-
-Put $u = 4$:
-
-$$
-(96 + 160) = 64A
+6(16)+40(-4)=A(0)^2+B(8)(0)+C(8)
 $$
 
 $$
-\Rightarrow 256 = 64A
+-64=8C\quad\Rightarrow\quad C=-8
 $$
 
-$$
-\Rightarrow A = 4\text{.}
-$$
-
-Put $u = -4$:
+**Find $B$ by equating coefficients.**
 
 $$
-(96 - 160) = 8C
+6u^2+40u=(A-B)u^2+(8A-C)u+(16A+16B+4C)
 $$
 
-$$
-\Rightarrow -64 = 8C
-$$
+Compare coefficients of $u^2$:
 
 $$
-\Rightarrow C = -8\text{.}
+6=A-B\quad\Rightarrow\quad B=4-6=-2
 $$
 
-Equate $u^{2}$ in $6u^{2} + 40u = A(u + 4)^{2} + B(4 - u)(u + 4) + C(4 - u)$: $6 = A - B$
+**Return to $x$ and resolve the remaining linear factors.**
 
 $$
-\Rightarrow B = A - 6 = -2\text{.}
+\frac{4}{4-x^2}-\frac{2}{x^2+4}-\frac{8}{(x^2+4)^2}
 $$
 
-Now replace $u = x^{2}$ and split $\frac{4}{4 - x^{2}} = \frac{1}{2 - x} + \frac{1}{2 + x}$!
+Since $4-x^2=(2-x)(2+x)$,
 
-Hence, the required result is $\frac{1}{2 - x} + \frac{1}{2 + x} - \frac{2}{x^{2} + 4} - \frac{8}{(x^{2} + 4)^{2}}$.
+$$
+\frac{4}{(2-x)(2+x)}=\frac{(2+x)+(2-x)}{(2-x)(2+x)}=\frac{1}{2-x}+\frac{1}{2+x}
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
-\frac{1}{2 - x} + \frac{1}{2 + x} - \frac{2}{x^{2} + 4} - \frac{8}{(x^{2} + 4)^{2}}
+\frac{1}{2-x}+\frac{1}{2+x}-\frac{2}{x^2+4}-\frac{8}{(x^2+4)^2}
 $$
 
 :::
 
-:::tip
+:::details{title="Visual intuition: why this works"}
 
-**Easy tip:** Even-function trick $u = x^{2}$ cuts a 6-constant Case IV nightmare down to 3 constants!
+Because every occurrence of $x$ is through $x^2$, the substitution $u=x^2$ makes each denominator linear in $u$. Although $u=x^2\geq0$ for real $x$, the cleared polynomial identity holds for all real $u$, so $u=-4$ is valid there. Returning to $x$ exposes the two linear factors $2-x$ and $2+x$, and both powers of the irreducible quadratic remain. The original domain excludes $x=\pm2$.
+
+Choose the allowed input $x=1$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+1 + \frac{1}{3} - \frac{2}{5} - \frac{8}{25}=\frac{46}{75}
+$$
+
+![Exercise 5.2 Q6: the signed contributions add to 46/75.](/academy/11th/math/05-partial-fractions/figures/exercise-5-2-q6-signed-values.svg)
 
 :::

@@ -31,6 +31,7 @@ export const CHAPTER5_GUIDE: readonly Chapter5GuideSection[] = [
   { id: "examples-6-7", topic: caseIII, title: "Examples 6–7: irreducible quadratics", group: "Case III", start: "## Worked examples" },
   { id: "case-iv", topic: caseIV, title: "Case IV: repeated irreducible quadratics", group: "Case IV" },
   { id: "example-8", topic: caseIV, title: "Example 8: repeated irreducible quadratic", group: "Case IV", start: "## Worked examples" },
+  { id: "chapter-5-quick-revision", topic: "5-quick-revision", title: "Chapter 5 Quick Revision", group: "Revision" },
 ];
 
 export function isChapter5Guided(grade: string, subject: string, module: string, topic: string) {
@@ -96,4 +97,132 @@ export function resolveChapter5GuideSelection(
     if (fromLegacy) return fromLegacy.id;
   }
   return pages[0]?.id ?? "";
+}
+
+
+/** Keep the source intact. Collapse only explicitly marked solutions; the graph
+ * or heading after each example remains outside the disclosure. */
+export type Chapter5ReadingBlock = { kind: "markdown" | "solution"; markdown: string };
+export function splitChapter5SolutionBlocks(markdown: string): Chapter5ReadingBlock[] {
+  const lines = markdown.split("\n");
+  const blocks: Chapter5ReadingBlock[] = [];
+  let cursor = 0;
+  for (let i = 0; i < lines.length; i++) {
+    if (!/^\s*\*\*Solution\*\*\s*$/.test(lines[i])) continue;
+    const prefix = lines.slice(cursor, i).join("\n");
+    if (prefix.trim()) blocks.push({ kind: "markdown", markdown: prefix });
+    let end = i + 1;
+    while (end < lines.length && !/^#{1,4}\s+/.test(lines[end])) end++;
+    const solution = lines.slice(i + 1, end).join("\n");
+    if (solution.trim()) blocks.push({ kind: "solution", markdown: solution });
+    else blocks.push({ kind: "markdown", markdown: lines[i] });
+    cursor = end;
+    i = end - 1;
+  }
+  const tail = lines.slice(cursor).join("\n");
+  if (tail.trim()) blocks.push({ kind: "markdown", markdown: tail });
+  return blocks;
+}
+
+
+/** Each authored example keeps its question in the summary and all supporting
+ * notes, solution steps, answer and example-specific visuals in one disclosure.
+ * Non-example headings and theory are preserved verbatim. */
+export type Chapter5ExampleBlock =
+  | { kind: "markdown"; markdown: string }
+  | { kind: "example"; title: string; number: string; statement: string; body: string };
+
+export function splitChapter5ExampleCards(markdown: string): Chapter5ExampleBlock[] {
+  const lines = markdown.split("\n");
+  const blocks: Chapter5ExampleBlock[] = [];
+  let cursor = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const heading = lines[i].match(/^### (Example (\d+)\b.*)$/);
+    if (!heading) continue;
+    let end = i + 1;
+    while (end < lines.length && !/^#{1,3}\s+/.test(lines[end])) end++;
+    let start = i + 1;
+    while (start < end && !lines[start].trim()) start++;
+    let statementEnd = start;
+    while (statementEnd < end && lines[statementEnd].trim()) statementEnd++;
+    const statement = lines.slice(start, statementEnd).join(" ").trim();
+    if (!statement || !lines.slice(statementEnd, end).some(line => /^\s*\*\*Solution\*\*\s*$/.test(line))) continue;
+    const prefix = lines.slice(cursor, i).join("\n");
+    if (prefix.trim()) blocks.push({ kind: "markdown", markdown: prefix });
+    blocks.push({ kind: "example", title: heading[1], number: heading[2], statement, body: lines.slice(statementEnd, end).join("\n") });
+    cursor = end;
+    i = end - 1;
+  }
+  const tail = lines.slice(cursor).join("\n");
+  if (tail.trim()) blocks.push({ kind: "markdown", markdown: tail });
+  return blocks;
+}
+
+/** Presentation-only: remove a confirmed duplicated question prefix and unwrap
+ * the introductory note as ordinary prose. The authored solution is unchanged. */
+export function chapter5QuestionSolution(markdown: string, statement?: string) {
+  let body = markdown.trim();
+  if (statement) {
+    const prefix = body.match(/^## Solution\s*\n+Exercise 5\.[12] Q\d+\s*\n+([^\n]+)\s*(?:\n|$)/i);
+    const normalize = (value: string) => value.replace(/\s+/g, " ").trim();
+    if (prefix && normalize(prefix[1]) === normalize(statement)) body = body.slice(prefix[0].length).trimStart();
+  }
+  // Keep the educational summary, but no synthetic Worked illustration card/header.
+  body = body.replace(/^:::note\s*\n([\s\S]*?)\n:::\s*(?:\n|$)/, (_match, note: string) => `${note.trim()}\n\n`);
+  return body;
+}
+
+/** Make the book's numbered subtopics addressable without changing the source. */
+export function chapter5NumberedSubtopics(markdown: string) {
+  return markdown.replace(/^-[ \t]+(5\.1\.[12] (?:Proper|Improper) Rational Fraction):[ \t]*(.+)$/gm, "### $1\n\n$2\n");
+}
+
+
+/** Lightweight, cached textbook figures; keep the main interactive explorations. */
+export function chapter5StaticFigures(markdown: string, inExample = false) {
+  const folder = "/academy/11th/math/05-partial-fractions/figures";
+  const image = (name: string, caption: string) => `![${caption}](${folder}/${name}.svg)`;
+  let text = markdown.replace(
+    /:::note\s*\n\s*\*\*Combine and resolve\*\*[\s\S]*?\n:::/,
+    note => {
+      const check = note.split("\n").find(line => line.startsWith("Both directions are equivalent."));
+      return `${image("what-are-partial-fractions", "Partial fraction resolution reverses common-denominator addition.")}${check ? "\n\n" + check : ""}`;
+    }
+  ).replace(
+    /- Identity: holds true for ALL values of the variable[^\n]+/,
+    match => `${match}\n\n${image("conditional-vs-identity", "A conditional equation intersects at particular values; an identity overlaps everywhere.")}`
+  ).replace(
+    /\*\*Interactive Visual · Improper Fraction Quotient/g,
+    "**Visual · Improper Fraction Quotient"
+  ).replace(
+    /:::sim\{type="interactive-graph" expr="\(x\^2\+1\)\/\(x\^2-1\);2\/\(x\^2-1\);1"[^}]*\}\s*\n:::/g,
+    image("quotient-remainder", "Quotient and proper remainder: the original function approaches y = 1.")
+  ).replace(
+    /Visual number-line guide showing open holes in Case I, Case II, irreducible quadratics \(no holes!\), and canceled factors\.\s*\n:::/,
+    match => `${match}\n\n${image("excluded-roots", "Open circles identify excluded values in the original denominator.")}`
+  );
+  if (inExample) {
+    const presets: Record<string, [string, string]> = {
+      u5_asymptotes: ["distinct-linear-poles", "Reference graph: two distinct linear poles (A = 4, B = 3)."],
+      u5_repeated_pole: ["repeated-linear-pole", "Reference graph: first, second and third powers at the same pole."],
+      u5_quadratic_decomp: ["irreducible-quadratic", "Reference graph: the linear pole and smooth quadratic component (c = 1)."],
+    };
+    text = text.replace(/:::sim\{type="partial-fractions" preset="([^"]+)"\}\s*\n:::/g, (match, preset: string) => {
+      const figure = presets[preset];
+      return figure ? image(...figure) : match;
+    }).replace(/^Adjust A and B in (.+?) to watch the composite rational curve morph live around (.+)$/gm, "Compare the components of $1 with A = 4 and B = 3 around $2.")
+      .replace(/Flip the sign of A or B to watch the branches reverse immediately!/g, "Changing the sign of either coefficient reverses that component's branches.")
+      .replace(/Try zeroing A and C to see the symmetric same-sign spike of (.+?), then bring C back to watch the steep opposite-sign cube pole dominate!/g, "The even-power term $1 has a symmetric same-sign spike, while the cube term has opposite signs on the two sides.")
+      .replace(/^Slide c in (.+?) to compare (.+)$/gm, "With c = 1 in $1, compare $2.");
+  }
+  return text;
+}
+
+/** Keep textbook material visible; group the added equality/domain deep dive in one disclosure. */
+export function splitChapter5SupplementaryTheory(markdown: string) {
+  const start = markdown.search(/:::note\s*\n\s*\*\*What does equality mean\?\*\*/);
+  const end = markdown.indexOf("## Rational Fraction:", Math.max(0, start));
+  const domainStart = markdown.indexOf("### Domain of an Identity", Math.max(0, start));
+  if (start < 0 || domainStart <= start || end <= domainStart) return null;
+  return { before: markdown.slice(0, start), extra: markdown.slice(start, domainStart), domain: markdown.slice(domainStart, end), after: markdown.slice(end) };
 }

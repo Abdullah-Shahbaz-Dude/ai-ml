@@ -9,25 +9,49 @@ Exercise 5.1 Q10
 
 Resolve $\frac{x + 1}{(x - 1)^{2}}$ into partial fractions.
 
-:::note
+Case II: a proper fraction with a repeated linear factor.
 
-Direct numerator rewrite for double linear factor.
-
-:::
-
-Case II proper fraction. Rewrite $x + 1 = (x - 1) + 2$.
-
-Divide term-by-term by $(x - 1)^{2}$:
+**Set up the Case II partial fractions.**
 
 $$
-\frac{x - 1}{(x - 1)^{2}} + \frac{2}{(x - 1)^{2}} = \frac{1}{x - 1} + \frac{2}{(x - 1)^{2}}\text{.}
+\frac{x+1}{(x-1)^2}=\frac{A}{x-1}+\frac{B}{(x-1)^2}
 $$
 
-Hence, the required result is $\frac{1}{x - 1} + \frac{2}{(x - 1)^{2}}$.
+Clear the denominator by multiplying both sides by $(x-1)^2$:
+
+$$
+x+1=A(x-1)+B
+$$
+
+**Expand and equate coefficients.**
+
+$$
+x+1=Ax-A+B
+$$
+
+$$
+x+1=Ax+(B-A)
+$$
+
+Comparing coefficients of $x$:
+
+$$
+A=1
+$$
+
+Comparing constant terms:
+
+$$
+B-A=1
+$$
+
+$$
+B=1+A=1+1=2
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
 \frac{1}{x - 1} + \frac{2}{(x - 1)^{2}}
@@ -38,5 +62,57 @@ $$
 :::tip
 
 **Easy tip:** Check at $x = 0$: $LHS = \frac{1}{1} = 1$; $RHS = -1 + 2 = 1$ ✓.
+
+:::
+
+:::details{title="Special shortcut: rewrite the numerator to match the denominator factor"}
+
+The factor in the denominator is $x-1$. We want to make the same factor appear in the numerator, without changing its value.
+
+![Numerator rewrite: introducing x minus 1 creates a matching factor and leaves 2.](/academy/11th/math/05-partial-fractions/figures/exercise-5-1-q10-numerator-rewrite.svg)
+
+$$
+x+1=x-1+1+1=(x-1)+2
+$$
+
+Adding and subtracting 1 changes nothing. The remaining constants add to 2.
+
+Now compare the rewritten numerator with the cleared identity.
+
+$$
+\underbrace{1}_{A}(x-1)+\underbrace{2}_{B}=A(x-1)+B
+$$
+
+$$
+A=1,\qquad B=2
+$$
+
+**Split and cancel.**
+
+$$
+\frac{x+1}{(x-1)^2}=\frac{(x-1)+2}{(x-1)^2}
+$$
+
+$$
+=\frac{x-1}{(x-1)^2}+\frac{2}{(x-1)^2}
+$$
+
+$$
+=\frac{\cancel{x-1}}{(x-1)\cancel{(x-1)}}+\frac{2}{(x-1)^2}
+$$
+
+:::
+
+:::details{title="Visual intuition: why this works"}
+
+This shortcut works because the numerator already has the same linear coefficient as the denominator factor. Their difference is the constant 2: $(x+1)-(x-1)=2$. The optional numerator-rewrite shortcut identifies both constants instantly, while the standard method compares coefficients. The original fraction excludes $x=1$.
+
+Choose the allowed input $x=2$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+1 + 2=3
+$$
+
+![Exercise 5.1 Q10: the signed contributions add to 3.](/academy/11th/math/05-partial-fractions/figures/exercise-5-1-q10-signed-values.svg)
 
 :::

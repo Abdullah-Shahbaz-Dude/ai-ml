@@ -17,3 +17,21 @@
     border: 1px solid #cbd5e1 !important;
   }
 }
+
+
+@media print {
+  body:has(.dashboard-parent-report) aside,
+  body:has(.dashboard-parent-report) [aria-label="Development role preview"] {
+    display: none !important;
+  }
+  body:has(.dashboard-parent-report) :is([data-dashboard-content], #__next, main),
+  body:has(.dashboard-parent-report) :is([class*="lg:overflow-hidden"], [class*="lg:min-h-0"]) {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body:has(.dashboard-parent-report) [data-dashboard-content] {
+    padding: 0 !important;
+  }
+}

@@ -28,6 +28,14 @@ export function academicCardMeta(kind: string, originalTitle: string, raw: strin
 
   const labels = { concept: "Concept", method: "Method", condition: "Condition", result: "Result" } as const;
   const icons = { concept: "lightbulb", method: "functions", condition: "warning_amber", result: "check_circle" } as const;
-  const layout = /combine and resolve/i.test(title) ? "combine" : table ? "table" : content.includes("\n") ? "standard" : "compact";
+  const layout = /^Easy intuition:?$/i.test(title) ? "intuition"
+    : /^Easy tip:?$/i.test(title) ? "easy-tip"
+    : /^Notation Convention:?$/i.test(title) ? "notation-note"
+    : /^(Practical Habit:?|Quick Degree Tip(?: \(No Expanding Needed!\))?:?|Helpful Check:?)$/i.test(title) ? "habit-note"
+    : /^(Five-step resolution workflow|Polynomial division, step by step)$/i.test(title) ? "workflow"
+    : /^(Official answer|Final answer):?$/i.test(title) ? "answer-highlight"
+    : /^Why every slot is needed$/i.test(title) ? "slot-map"
+    : /^Repeated linear factors: the power staircase$/i.test(title) ? "power-staircase"
+    : /combine and resolve/i.test(title) ? "combine" : table ? "table" : content.includes("\n") ? "standard" : "compact";
   return { title, content, tone, label: labels[tone], icon: icons[tone], layout };
 }

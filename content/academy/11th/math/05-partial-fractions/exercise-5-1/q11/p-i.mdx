@@ -9,63 +9,85 @@ Exercise 5.1 Q11
 
 Resolve $\frac{x^{2} + x}{(x^{2} - 1)^{2}}$ into partial fractions.
 
-:::note
+Case II: factor and simplify the rational fraction before choosing partial fractions.
 
-Cancel (x + 1) first to simplify to 3 constants.
+![Factor tree: (x squared minus 1) squared branches into two copies of x squared minus 1. Each branches into x plus 1 and x minus 1.](/academy/11th/math/05-partial-fractions/figures/exercise-5-1-q11-factor-tree.svg)
+
+From the original fraction, take the common $x$ out of its numerator.
+
+$$
+x^2+x=x\cdot x+x\cdot1=x(x+1)
+$$
+
+:::details{title="Step detail: Cancel the common factor."}
+
+$$
+\frac{x\cancel{(x+1)}}{\cancel{(x+1)}(x+1)(x-1)^2}
+$$
 
 :::
 
-:::note
+$$
+\frac{x^2+x}{(x^2-1)^2}=\frac{x}{(x+1)(x-1)^2}
+$$
 
-Supporting Visual · Crossing out one shared (x + 1) pair drops the setup from 4 unknowns down to 3 (valid for $x \ne -1$, 1).
+The original expression excludes $x=-1,1$.
+
+**Set up the partial fractions.**
+
+$$
+\frac{x}{(x+1)(x-1)^2}=\frac{A}{x+1}+\frac{B}{x-1}+\frac{C}{(x-1)^2}
+$$
+
+:::details{title="Step detail: Clear the denominators."}
+
+Multiply both sides by $(x+1)(x-1)^2$.
+
+$$
+\frac{x\cancel{(x+1)(x-1)^2}}{\cancel{(x+1)(x-1)^2}}=\frac{A\cancel{(x+1)}(x-1)^2}{\cancel{x+1}}+\frac{B(x+1)(x-1)\cancel{(x-1)}}{\cancel{x-1}}+\frac{C(x+1)\cancel{(x-1)^2}}{\cancel{(x-1)^2}}
+$$
 
 :::
 
-Factor numerator &amp; denominator first: x(x + 1) / \[(x + 1)²(x − 1)²\].
-
-Cancel common factor (x + 1)
-
 $$
-\Rightarrow \frac{x}{(x + 1)(x - 1)^{2}}\text{.}
+x=A(x-1)^2+B(x+1)(x-1)+C(x+1)
 $$
 
-Form:
+**Find $A$ and $C$ by substitution.**
+
+Put $x=-1$ in the cleared identity:
 
 $$
-\frac{A}{x + 1} + \frac{B}{x - 1} + \frac{C}{(x - 1)^{2}}
+-1=A(-2)^2+B(0)(-2)+C(0)
 $$
 
 $$
-\Rightarrow x = A(x - 1)^{2} + B(x + 1)(x - 1) + C(x + 1)\text{.}
+-1=4A\quad\Rightarrow\quad A=-\frac14
 $$
 
-Put $x = -1$:
+Put $x=1$:
 
 $$
--1 = 4A
-$$
-
-$\Rightarrow A = -\frac{1}{4.} Put x = 1: 1 = 2C$
-
-$$
-\Rightarrow C = \frac{1}{2}\text{.}
-$$
-
-Equate $x^{2}$:
-
-$$
-A + B = 0
+1=A(0)^2+B(2)(0)+C(2)
 $$
 
 $$
-\Rightarrow B = -A = \frac{1}{4}\text{.}
+1=2C\quad\Rightarrow\quad C=\frac12
 $$
 
-Hence, the required result is −1/\[4(x + 1)\] + 1/\[4(x − 1)\] + 1/\[2(x − 1)²\].
+**Find $B$ by equating coefficients.**
+
+$$
+x=(A+B)x^2+(-2A+C)x+(A-B+C)
+$$
+
+$$
+0=A+B\quad\Rightarrow\quad B=-A=\frac14
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
 -\frac{1}{4(x + 1)} + \frac{1}{4(x - 1)} + \frac{1}{2(x - 1)^{2}}
@@ -73,8 +95,16 @@ $$
 
 :::
 
-:::tip
+:::details{title="Visual intuition: why this works"}
 
-**Easy tip:** Canceling (x + 1) at the start saves an entire extra unknown constant!
+Cancel one copy of x + 1 first. Only three terms remain, and the original excluded values −1 and 1 stay excluded. At zero all three contributions cancel.
+
+Choose the allowed input $x=0$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+-\frac{1}{4} - \frac{1}{4} + \frac{1}{2}=0
+$$
+
+![Exercise 5.1 Q11: the signed contributions add to 0.](/academy/11th/math/05-partial-fractions/figures/exercise-5-1-q11-signed-values.svg)
 
 :::

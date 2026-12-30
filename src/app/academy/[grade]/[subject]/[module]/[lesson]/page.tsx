@@ -3,8 +3,11 @@ import { generateAcademyLessonParams } from "@/lib/content/academyRouteIndex";
 import AcademyLessonView from "@/app/academy/components/AcademyLessonView";
 import { buildPageMetadata } from "@/lib/seo";
 
+// Lesson content is generated at build time and served from the static cache.
+// The interactive reader hydrates in the browser; no request-time SSR or periodic regeneration.
 export const dynamic = "force-static";
 export const dynamicParams = false;
+export const revalidate = false;
 
 export function generateStaticParams() {
   return generateAcademyLessonParams();

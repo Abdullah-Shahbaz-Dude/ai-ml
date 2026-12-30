@@ -33,6 +33,7 @@ export type RadarChapter = {
   pairingHint: string;
   unlocked: boolean;
   highYieldQuestions: HighYieldQuestion[];
+  questionCount: number;
   lockedQuestionCount: number;
 };
 
@@ -60,6 +61,7 @@ export type RadarCatalog = {
   freeChapterCount: number;
   isPro: boolean;
   chapters: RadarChapter[];
+  practiceQuestionCount: number;
 };
 
 export type PaperMcq = {
@@ -190,3 +192,36 @@ export const GRADE_OPTIONS: GradeOption[] = [
   { id: "11th", label: "1st Year / FSc Part 1", shortLabel: "1st Year" },
   { id: "12th", label: "2nd Year / FSc Part 2", shortLabel: "2nd Year" },
 ];
+
+
+export type PracticeQuestion = {
+  id: string;
+  chapterNo: number;
+  chapterTitle: string;
+  statement: string;
+  parts: Array<{ label: string; text: string }>;
+  multipleChoice: boolean;
+};
+export type PracticePaper = {
+  board: BoardId;
+  grade: GradeId;
+  subject: AcademySubjectSlug;
+  subjectLabel: string;
+  questions: PracticeQuestion[];
+};
+
+
+export type PracticeMark = {
+  id: string;
+  status: "correct" | "incorrect" | "unanswered" | "needs-marking";
+  correctIndex: number | null;
+  explanation: string | null;
+  earned: number | null;
+  possible: number | null;
+};
+export type PracticeReview = {
+  marks: PracticeMark[];
+  earned: number;
+  possible: number;
+  needsMarking: number;
+};

@@ -6,78 +6,279 @@ order: 2
 
 ## Case II: Repeated Linear Factors
 
-When Q(x) contains a repeated linear factor $(x - a)^{n}$ with $n \ge 2$, every consecutive power from 1 up to n gets its own partial fraction with a constant numerator.
+In Case I, each linear factor appeared only once. What happens if the **same factor appears more than once**?
 
-### Case II Template for Repeated Linear Factors
-
-If a linear factor (x − a) occurs n times (where $n \ge 2$ is a positive integer) in the denominator Q(x), then in the partial fraction resolution we must include n separate terms — one for each power from 1 up to n — each with a constant numerator:
+**Consider this question from Example 4: Resolve into partial fractions.**
 
 $$
-\frac{P(x)}{(x - a)^{n}} = \frac{A_{1}}{x - a} + \frac{A_{2}}{(x - a)^{2}} + \cdots + \frac{A_{n}}{(x - a)^{n}} (n \ge 2, positive integer)
+\frac{x^2+x-1}{(x+2)^3}
 $$
 
-Why can’t we just write a single term $\frac{A}{(x - a)^{n}}$ or skip lower powers? Think of shifting the variable to $u = x - a$. After clearing the denominator $(x - a)^{3}$, $\frac{A}{x - a}$ supplies the $u^{2}$ term, $\frac{B}{(x - a)^{2}}$ supplies the $u^{1}$ term, and $\frac{C}{(x - a)^{3}}$ supplies the constant $u^{0}$ term. Leaving out either lower power removes a needed term, so the identity could never match a general quadratic numerator!
+The numerator has degree two and the denominator has degree three, so the fraction is proper. But the denominator contains the same linear factor three times. How should we write the partial fractions?
 
-:::note
+![Three copies of x plus 2 connect to the first, second and third denominator powers.](/academy/11th/math/05-partial-fractions/figures/case-two-repeated-factor-student.svg)
 
-**Why every slot is needed**
-
-Let $u=x-a$ and multiply the expression by $u^3$.
-
-| Partial fraction | Polynomial term produced |
-| --- | --- |
-| $A/u$ | $Au^2$ |
-| $B/u^2$ | $Bu$ |
-| $C/u^3$ | $C$ |
-
-The three independent terms match the coefficients of $u^2,u,1$.
-
-Under the shift $u = x - a$, the three slots cleanly supply $u^{2}$, $u^{1}$, and $u^{0}$.
-
-:::
-
-How to solve Case II efficiently: (1) plug in every real linear root first — the repeated root $x = a$ immediately gives the highest-power constant $A_{n}$, and any other distinct root gives its constant; (2) then expand and equate coefficients of the highest power of x (or constant term) to find the remaining unknowns. When Q(x) is purely $(x - a)^{n}$, substituting $u = x - a$ ($x = u + a$) finds all constants simultaneously!
-
-:::note
-
-**Repeated linear factors: the power staircase**
+The illustration gives us the proposed form:
 
 $$
-\frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\frac{A_3}{(x-a)^3}
+\frac{x^2+x-1}{(x+2)^3}=\frac{A}{x+2}+\frac{B}{(x+2)^2}+\frac{C}{(x+2)^3}
 $$
 
-Every power from 1 to $n$ needs a slot. Odd powers change sign across the pole; even powers have the same sign on either side.
+Here $A$, $B$ and $C$ are unknown constants, which we will find in Example 4. Before finding them, let us understand **why this form needs all three powers**.
 
-Ascending powers 1 through n, plus how odd powers flip sign while even powers spike on the same side.
 
-:::
+### Follow the Same Question
 
-**Interactive Visual · Case II Repeated Pole Behavior $\frac{A}{x+2} + \frac{B}{(x+2)^{2}} + \frac{C}{(x+2)^{3}}$**
-
-#### Case II Repeated Linear Poles: $\frac{A}{x + 2} + \frac{B}{(x + 2)^{2}} + \frac{C}{(x + 2)^{3}}$
-
-Compare Example 4 ($A = 1$, $B = -3$, $C = 1$): odd powers flip sign across $x = -2$, while even power $(x + 2)^{2}$ stays same-sign!
-
-:::sim{type="partial-fractions" preset="u5_repeated_pole"}
-:::
-
-Each repeated power has its own unique shape near $x = -2$! Try zeroing A and C to see the symmetric same-sign spike of $\frac{B}{(x + 2)^{2}}$, then bring C back to watch the steep opposite-sign cube pole dominate!
-
-### Key formulas
+We want to find the constants $A$, $B$ and $C$. The denominators make it difficult to compare the two sides, so we multiply **the entire equation** by the common denominator $(x+2)^3$.
 
 $$
-\frac{P(x)}{(x - a)^{n}} = \frac{A_{1}}{x - a} + \frac{A_{2}}{(x - a)^{2}} + \cdots + \frac{A_{n}}{(x - a)^{n}}
+\frac{x^2+x-1}{(x+2)^3}(x+2)^3
+=\frac{A}{x+2}(x+2)^3+\frac{B}{(x+2)^2}(x+2)^3+\frac{C}{(x+2)^3}(x+2)^3
 $$
 
-Pure-power shift: let $u = x - a$ (so $x = u + a$), expand, and divide term-by-term by $u^{n}$
+On the left, the denominator cancels completely, leaving the original numerator $x^2+x-1$. On the right, each fraction cancels a different number of copies of the factor $x+2$. The remaining terms must add up to that original numerator.
 
-Hybrid rule: plug linear roots first to get $A_{n}$ and distinct constants, then match coefficients
+![Each of the three partial fractions contributes a different power of x plus two to the numerator when the denominator is cleared.](/academy/11th/math/05-partial-fractions/figures/case-two-example4-clear.svg)
 
-:::intuition
+$$
+x^2+x-1=A(x+2)^2+B(x+2)+C
+$$
 
-**Easy intuition:** Never skip lower powers! A triple factor $(x + 2)^{3}$ always requires three consecutive slots: power 1, power 2, and power 3.
+**Each of the three partial fractions contributes a different power of x + 2 to the numerator when the denominator is cleared.**
 
-:::
+The result in the illustration is a **cleared polynomial identity**. Since the denominators are gone, we can use coefficient comparison to find the unknown constants.
+
+#### Do we really need all three partial fractions?
+
+Instead of immediately putting all three partial fractions, suppose a student thinks the first and second powers are enough. Let us try this shorter setup and see whether it gives a valid identity for the original fraction.
+
+$$
+\frac{x^2+x-1}{(x+2)^3}\overset{?}{=}\frac{A}{x+2}+\frac{B}{(x+2)^2}
+$$
+
+![A student tests all three two-power combinations. Omitting C fails at the root, omitting B gives the wrong linear coefficient, and omitting A loses the quadratic term. All three contributions are required for this example.](/academy/11th/math/05-partial-fractions/figures/case-two-example4-all-choices.svg)
+
+Here we are testing whether two fractions can resolve the original fraction, without assuming the cubed-denominator term is needed.
+
+Multiplying by $(x+2)^3$ gives
+
+$$
+x^2+x-1\overset{?}{=}A(x+2)^2+B(x+2)
+$$
+
+At $x=-2$, both terms on the right vanish, but the original numerator equals $4-2-1=1$.
+
+$$
+1\ne0
+$$
+
+We are testing the cleared polynomial identity, not substituting into the original fraction (where $x=-2$ is excluded). So no choice of $A$ and $B$ can make this two-fraction form an identity. The cubed denominator is needed to supply a contribution that remains when the repeated factor is zero.
+
+#### Could we keep the first and third powers instead?
+
+$$
+\frac{x^2+x-1}{(x+2)^3}\overset{?}{=}\frac{A}{x+2}+\frac{C}{(x+2)^3}
+$$
+
+We have seen that the highest power cannot be left out for this question. What if we keep it but omit the middle fraction containing $B$? Let us test whether these two terms can reconstruct the original numerator.
+
+Clear the denominator and expand:
+
+$$
+x^2+x-1\overset{?}{=}A(x+2)^2+C=Ax^2+4Ax+4A+C
+$$
+
+Comparing the quadratic coefficients forces $A=1$. But then the linear coefficient on the right is $4$, whereas the original numerator has coefficient $1$.
+
+$$
+x^2+x-1\overset{?}{=}x^2+4x+4+C
+$$
+
+Changing $C$ can adjust the constant term only. It cannot change the coefficient of $x$. The incomplete form simply does not have enough independent terms to reproduce the original numerator.
+
+#### What about the second and third powers?
+
+$$
+\frac{x^2+x-1}{(x+2)^3}\overset{?}{=}\frac{B}{(x+2)^2}+\frac{C}{(x+2)^3}
+$$
+
+After clearing the denominator, the right-hand side becomes $B(x+2)+C$. It is at most linear, so it cannot produce the required quadratic term $x^2$. Thus this last two-fraction combination also fails.
+
+These are all three ways to choose two distinct powers out of the first, second and third powers. A single fraction cannot work either, because it is an even more restricted version of one of these failed combinations. So for this question, the complete three-term form is necessary.
+
+**Complete form:** the three contributions match all the coefficients.
+
+![The missing middle fraction B over x plus two squared contributes B times x plus two. B equals minus three corrects the linear coefficient from four to one; C equals one completes the constant term.](/academy/11th/math/05-partial-fractions/figures/case-two-example4-restore.svg)
+
+### Why Do We Need Every Power?
+
+Each consecutive denominator power supplies a different numerator contribution after clearing the denominator. Together these contributions give us the independent constants needed to match the original numerator.
+
+#### The mathematical reason behind the rule
+
+A proper rational fraction with denominator $(x+2)^3$ can have a numerator of degree at most two. We can express any such numerator using the three building blocks $(x+2)^2$, $(x+2)$, and $1$. Each partial fraction supplies one of these blocks after clearing the denominator, with an independent coefficient to adjust its contribution.
+
+The same reason applies to any linear factor $x-a$. Let $u=x-a$. A repeated factor $(x-a)^n$ becomes $u^n$, and a proper numerator can contain every power of $u$ from $u^{n-1}$ down to the constant term.
+
+$$
+\frac{A_1}{u}+\frac{A_2}{u^2}+\cdots+\frac{A_n}{u^n}
+=\frac{A_1u^{n-1}+A_2u^{n-2}+\cdots+A_n}{u^n}
+$$
+
+Thus, every consecutive denominator power enables one of the possible numerator powers. If a particular numerator term is absent, its corresponding coefficient will simply become zero when we solve. We must still include its partial fraction at the beginning, rather than assume in advance that it is unnecessary.
+
+### Extra explanation: a simpler x-cubed example
+
+**A simpler case: the repeated factor is x**
+
+**Resolve the following proper rational fraction into partial fractions.**
+
+$$
+\frac{x^2+2x+1}{x^3},\qquad x\ne0
+$$
+
+Notice that the numerator contains a quadratic term $x^2$, a linear term $2x$, and a constant $1$. Its degree is two, less than the denominator degree three. How can we separate the fraction so that each of those numerator terms is represented?
+
+![The numerator is separated into three terms while the denominator remains x cubed. Each fraction is then simplified.](/academy/11th/math/05-partial-fractions/figures/case-two-missing-piece-challenge.svg)
+
+**How do the different powers appear?**
+
+Recall that when several terms share a denominator, they can be separated into individual fractions. For example, $\frac{4+2+1}{8}=\frac48+\frac28+\frac18$. The denominator does not change; it divides each term of the numerator.
+
+The same principle applies here:
+
+$$
+\frac{x^2+2x+1}{x^3}=\frac{x^2}{x^3}+\frac{2x}{x^3}+\frac{1}{x^3}
+$$
+
+Because $x^3=x\cdot x\cdot x$, we can cancel two copies of $x$ in the first fraction, one copy in the second, and none in the third.
+
+$$
+\frac{x^2}{x^3}=\frac1x,\qquad \frac{2x}{x^3}=\frac2{x^2},\qquad \frac{1}{x^3}=\frac1{x^3}
+$$
+
+Putting the three simplified fractions together gives our solution:
+
+$$
+\boxed{\frac{x^2+2x+1}{x^3}=\frac1x+\frac2{x^2}+\frac1{x^3}}
+$$
+
+So the different powers of $x$ in the partial fractions are not arbitrary. They come from the different powers in the original numerator.
+
+**The mistake: leaving out a denominator power**
+
+![The attempted resolution with only A over x and C over x cubed leaves the linear term missing from the numerator.](/academy/11th/math/05-partial-fractions/figures/case-two-two-power-mistake.svg)
+
+A student may think that because the denominator is $x^3$, it is enough to write the first power $x$ and the highest power $x^3$. The intermediate power $x^2$ might look unnecessary, since it is already part of $x^3$. **But these are different divisors, not interchangeable copies of the same fraction.**
+
+Let us deliberately try the incomplete form to find out what goes wrong. Suppose we leave out $\frac{B}{x^2}$ and write only $\frac{A}{x}$ and $\frac{C}{x^3}$:
+
+$$
+\frac{x^2+2x+1}{x^3}\overset{?}{=}\frac{A}{x}+\frac{C}{x^3}
+$$
+
+To determine whether this is possible, combine the right-hand fractions using the common denominator $x^3$.
+
+$$
+\frac{A}{x}+\frac{C}{x^3}=\frac{Ax^2+C}{x^3}
+$$
+
+Compare the resulting numerator with the one we are trying to reconstruct:
+
+$$
+\underbrace{x^2}_{\text{quadratic}}+\underbrace{2x}_{\text{linear}}+\underbrace{1}_{\text{constant}}
+\ \overset{?}{=}\ 
+\underbrace{Ax^2}_{\text{quadratic}}+\underbrace{0x}_{\text{missing linear term}}+\underbrace{C}_{\text{constant}}
+$$
+
+Why is the linear term absent? To turn $\frac{A}{x}$ into a fraction over $x^3$, we multiply its numerator by $x^2$, so it gives $Ax^2$. The fraction $\frac{C}{x^3}$ already has the required denominator, so it contributes only $C$. Neither creates an $x$ term.
+
+Choosing $A=1$ and $C=1$ gives $x^2+1$, but our target is $x^2+2x+1$. The missing part is exactly $2x$, corresponding to $\frac{2x}{x^3}=\frac{2}{x^2}$. This is what the middle fraction must supply.
+
+This gives the impossible coefficient comparison $2=0$. The middle fraction was not lost during simplification; we left it out of the proposed form at the beginning. That is why the proposed form can never equal the original fraction.
+
+**Why Do We Need Every Power?**
+
+![The missing middle fraction B over x squared supplies the linear numerator term, completing the resolution.](/academy/11th/math/05-partial-fractions/figures/case-two-why-three-powers.svg)
+
+The missing linear term can be produced by including a fraction with denominator $x^2$.
+
+$$
+\frac{B}{x^2}=\frac{Bx}{x^3}
+$$
+
+The complete resolution therefore has three unknown constants:
+
+$$
+\frac{x^2+2x+1}{x^3}=\frac{A}{x}+\frac{B}{x^2}+\frac{C}{x^3}
+$$
+
+Multiplying by $x^3$, we obtain the cleared identity:
+
+$$
+x^2+2x+1=Ax^2+Bx+C
+$$
+
+Now all three numerator terms can be matched. The answer is $A=1$, $B=2$, $C=1$.
+
+The same pattern applies to any linear factor. For a different example, consider $(x-3)^4$. The factor $x-3$ occurs four times, so it contributes four partial fractions.
+
+#### The power rule at a glance
+
+When a linear factor is repeated, its highest power tells us how many partial fractions it contributes.
+
+![Each extra copy of x minus 3 adds one partial fraction, from the first power through the fourth power.](/academy/11th/math/05-partial-fractions/figures/case-two-powers-build-up.svg)
+
+Each numerator is its own unknown constant because the underlying factor is linear. We keep the factor itself unchanged because all the fractions belong to the same repeated root, $x=3$.
+
+**Why increase the denominator power one at a time?**
+
+![Starting from the common power four, subtract denominator powers one, two, three and four. The remaining numerator powers are three, two, one and zero.](/academy/11th/math/05-partial-fractions/figures/case-two-power-count.svg)
+
+When the common denominator $(x-3)^4$ is cleared, the four fractions produce $(x-3)^3$, $(x-3)^2$, $(x-3)$ and $1$, each with its own independent constant. These are the building blocks for any numerator of degree less than four. **Skipping one would remove an independent contribution.**
+
+**How do these four contributions construct a polynomial?**
+
+Suppose the original numerator is $P(x)=x^3-7x^2+14x-2$. After multiplying the partial fractions by their common denominator $(x-3)^4$, we need to reconstruct that polynomial using the four powers of $x-3$.
+
+$$
+x^3-7x^2+14x-2=A_1(x-3)^3+A_2(x-3)^2+A_3(x-3)+A_4
+$$
+
+![Four colored contributions expand and combine into the original cubic polynomial: the cube of x minus three, twice its square, minus the linear factor, and four.](/academy/11th/math/05-partial-fractions/figures/case-two-quartic-numerator.svg)
+
+Here the four constants are $1,2,-1,4$. The four contributions combine to form the original cubic numerator, just as the three contributions formed the quadratic numerator in Example 4.
+
+### Case II: Writing the Partial Fractions
+
+We can now generalize the pattern from three repeated copies to any number of copies. In $(x-a)^n$, $a$ identifies the root of the linear factor and $n$ is the number of times that same factor appears. For Case II, $n$ is a positive integer greater than or equal to two.
+
+![The exponent n tells us the number of fraction terms. Each term has its own indexed constant, the same factor x minus a, and a denominator power that increases from one to n. The dots mean continue the pattern.](/academy/11th/math/05-partial-fractions/figures/case-two-general-form.svg)
+
+For a proper fraction whose entire denominator is this repeated factor, the general identity is:
+
+$$
+\frac{P(x)}{(x-a)^n}=\frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\cdots+\frac{A_n}{(x-a)^n}
+$$
+
+Here $A_1,A_2,\ldots,A_n$ are independent unknown constants, not powers of $A$. The subscript tells us which denominator power each constant belongs to. The dots mean include all the powers between the second and the $n$th, without skipping any.
+
+If there are other factors in the denominator, this repeated factor contributes the same sequence of terms, and the other factors contribute terms according to their own cases. We will see that combination in Example 5.
+
+### Extra explanation: shifting the variable
+
+When the denominator is just a power of one factor, a substitution can make the calculation even shorter. In Example 4, let $u=x+2$, so $x=u-2$.
+
+$$
+x^2+x-1=(u-2)^2+(u-2)-1=u^2-3u+1
+$$
+
+$$
+\frac{u^2-3u+1}{u^3}
+=\frac1u-\frac3{u^2}+\frac1{u^3}
+$$
+
+Replace $u$ with $x+2$ to recover the partial fractions. The shortcut gives the same answer as the coefficient method taught in the book.
 
 ## Worked examples
 
@@ -85,23 +286,48 @@ Hybrid rule: plug linear roots first to get $A_{n}$ and distinct constants, then
 
 Resolve $\frac{x^{2} + x - 1}{(x + 2)^{3}}$ into partial fractions.
 
-:::note
-
-Case II triple repeated linear pole at $x = -2$.
-
-:::
 
 **Solution**
 
-1. Proper fraction (deg $2 < deg$ 3). Form: $\frac{A}{x + 2} + \frac{B}{(x + 2)^{2}} + \frac{C}{(x + 2)^{3}}$.
+Assign partial fractions:
 
-2. Clear denominator: $x^{2} + x - 1 = A(x + 2)^{2} + B(x + 2) + C$.
+$$
+\frac{x^2+x-1}{(x+2)^3}=\frac{A}{x+2}+\frac{B}{(x+2)^2}+\frac{C}{(x+2)^3}
+$$
 
-3. Put $x = -2$: $4 - 2 - 1 = C \Rightarrow C = 1$.
+Clear the denominator:
 
-4. Expand RHS: $Ax^{2} + (4A + B)x + (4A + 2B + 1)$.
+$$
+\frac{(x^2+x-1)(x+2)^3}{(x+2)^3}=\frac{A(x+2)^3}{x+2}+\frac{B(x+2)^3}{(x+2)^2}+\frac{C(x+2)^3}{(x+2)^3}
+$$
 
-5. Equate $x^{2}$: $A = 1$. Equate x: $4(1) + B = 1 \Rightarrow B = -3$.
+$$
+x^2+x-1=A(x+2)^2+B(x+2)+C
+$$
+
+![At x equal to minus 2, the terms with x plus 2 vanish and leave C. Next compare the two remaining coefficients.](/academy/11th/math/05-partial-fractions/figures/case-two-find-constants.svg)
+
+At the repeated root, lower-power contributions vanish in the cleared polynomial identity. This is why we can find $C$ first. (The root is excluded from the original rational fraction.)
+
+Put x = −2:
+
+$$
+4-2-1=A(0)^2+B(0)+C\quad\Rightarrow\quad C=1
+$$
+
+Expand and compare coefficients:
+
+$$
+x^2+x-1=Ax^2+(4A+B)x+(4A+2B+1)
+$$
+
+$$
+\begin{aligned}A&=1\\4A+B&=1\end{aligned}
+$$
+
+$$
+B=1-4(1)=-3
+$$
 
 :::important
 
@@ -113,50 +339,87 @@ $$
 
 :::
 
-:::note
 
-Supporting Visual · Shifting the origin to $u = x + 2$ turns the numerator directly into $u^{2} - 3u + 1$.
+:::details{title="Visual intuition: what the answer means"}
+
+The repeated factor requires the first, second and third powers of the same denominator. Together they reproduce the original fraction.
+
+At $x=-1$, the colored parts add to the original fraction’s value. Positive contributions increase the total; negative ones decrease it.
+
+![A student compares the signed contributions of Example 4, ending at -1.](/academy/11th/math/05-partial-fractions/figures/example-4-signed-contributions.svg)
+
+$$
+1 - 3 + 1=-1
+$$
+
+All three parts share one excluded input, x = −2. The square term stays negative on both sides, while the first and third powers change signs. These different shapes explain why each power is needed.
+
+![The actual original fraction and each of its partial fractions, with the same input marked.](/academy/11th/math/05-partial-fractions/figures/example-4-actual-graph.svg)
+
+The purple curve is the sum of the colored parts at each allowed input, not a sum of different horizontal positions.
 
 :::
-
-:::tip
-
-**Easy tip:** Shift shortcut: let $u = x + 2$ ($x = u - 2$), expand $(u - 2)^{2} + (u - 2) - 1 = u^{2} - 3u + 1$, and read off $A = 1$, $B = -3$, $C = 1$!
-
-:::
-
-#### Case II Repeated Linear Poles: $\frac{A}{x + 2} + \frac{B}{(x + 2)^{2}} + \frac{C}{(x + 2)^{3}}$
-
-Compare Example 4 ($A = 1$, $B = -3$, $C = 1$): odd powers flip sign across $x = -2$, while even power $(x + 2)^{2}$ stays same-sign!
-
-:::sim{type="partial-fractions" preset="u5_repeated_pole"}
-:::
-
-Each repeated power has its own unique shape near $x = -2$! Try zeroing A and C to see the symmetric same-sign spike of $\frac{B}{(x + 2)^{2}}$, then bring C back to watch the steep opposite-sign cube pole dominate!
 
 ### Example 5 — Case II — Hidden Triple Root $(x + 1)^{2}$($x^{2} - 1$)
 
 Resolve $\frac{1}{(x + 1)^{2}(x^{2} - 1)}$ into partial fractions.
 
-:::note
-
-Combining $(x + 1)^{2}$($x^{2} - 1$) into (x − 1)(x + 1)³ before decomposing.
-
-:::
 
 **Solution**
 
-1. Factor $x^{2} - 1 = (x - 1)(x + 1)$, combining powers to get $Q(x) = (x - 1)(x + 1)^{3}$.
+Factor the denominator:
 
-2. Form: $\frac{A}{x - 1} + \frac{B}{x + 1} + \frac{C}{(x + 1)^{2}} + \frac{D}{(x + 1)^{3}}.$
+$$
+(x+1)^2(x^2-1)=(x+1)^2(x-1)(x+1)=(x-1)(x+1)^3
+$$
 
-3. Clear denominator: $1 = A(x + 1)^{3} + B(x - 1)(x + 1)^{2} + C(x - 1)(x + 1) + D(x - 1)$.
+![The third copy of x plus 1 joins the first two, so the denominator has a triple repeated factor and one distinct factor.](/academy/11th/math/05-partial-fractions/figures/case-two-hidden-factor.svg)
 
-4. Put $x = 1$: $1 = 8A \Rightarrow A = \frac{1}{8}$. Put $x = -1$: $1 = -2D \Rightarrow D = -\frac{1}{2}$.
+The distinct factor $x-1$ uses Case I, while the repeated factor $x+1$ uses Case II. We combine both forms.
 
-5. Equate x³: $A + B = 0 \Rightarrow B = -\frac{1}{8.}$
+Assign partial fractions:
 
-6. Equate constant ($x = 0$): $1 = A - B - C - D = \frac{1}{8} + \frac{1}{8} - C + \frac{1}{2} \Rightarrow 1 = \frac{3}{4} - C \Rightarrow C = -\frac{1}{4}$.
+$$
+\frac{1}{(x-1)(x+1)^3}=\frac{A}{x-1}+\frac{B}{x+1}+\frac{C}{(x+1)^2}+\frac{D}{(x+1)^3}
+$$
+
+Clear the denominator:
+
+$$
+1=A(x+1)^3+B(x-1)(x+1)^2+C(x-1)(x+1)+D(x-1)
+$$
+
+Put x = 1 and x = −1:
+
+$$
+1=8A\quad\Rightarrow\quad A=\frac18
+$$
+
+$$
+1=-2D\quad\Rightarrow\quad D=-\frac12
+$$
+
+Expand and collect like powers:
+
+$$
+1=(A+B)x^3+(3A+B+C)x^2+(3A-B+D)x+(A-B-C-D)
+$$
+
+Compare the cubic coefficient:
+
+$$
+0=A+B\quad\Rightarrow\quad B=-A=-\frac18
+$$
+
+Compare the square coefficient:
+
+$$
+0=3A+B+C=\frac38-\frac18+C
+$$
+
+$$
+C=-\frac14
+$$
 
 :::important
 
@@ -168,11 +431,6 @@ $$
 
 :::
 
-:::note
-
-Supporting Visual · Cracking open ($x^{2} - 1$) exposes the extra (x + 1) tile that fuses into a triple pole.
-
-:::
 
 :::tip
 
@@ -180,11 +438,23 @@ Supporting Visual · Cracking open ($x^{2} - 1$) exposes the extra (x + 1) tile 
 
 :::
 
-#### Case II Repeated Linear Poles: $\frac{A}{x + 2} + \frac{B}{(x + 2)^{2}} + \frac{C}{(x + 2)^{3}}$
+:::details{title="Visual intuition: what the answer means"}
 
-Compare Example 4 ($A = 1$, $B = -3$, $C = 1$): odd powers flip sign across $x = -2$, while even power $(x + 2)^{2}$ stays same-sign!
+Factoring exposes the third copy of x + 1. That is why three powers of the factor are needed.
 
-:::sim{type="partial-fractions" preset="u5_repeated_pole"}
+At $x=0$, the colored parts add to the original fraction’s value. Positive contributions increase the total; negative ones decrease it.
+
+![A student compares the signed contributions of Example 5, ending at -1.](/academy/11th/math/05-partial-fractions/figures/example-5-signed-contributions.svg)
+
+$$
+-\frac{1}{8} - \frac{1}{8} - \frac{1}{4} - \frac{1}{2}=-1
+$$
+
+Factoring x² − 1 reveals a third copy of x + 1. Three terms describe the behavior near x = −1, while the other term describes the separate pole at x = 1.
+
+![The actual original fraction and each of its partial fractions, with the same input marked.](/academy/11th/math/05-partial-fractions/figures/example-5-actual-graph.svg)
+
+The purple curve is the sum of the colored parts at each allowed input, not a sum of different horizontal positions.
+
 :::
 
-Each repeated power has its own unique shape near $x = -2$! Try zeroing A and C to see the symmetric same-sign spike of $\frac{B}{(x + 2)^{2}}$, then bring C back to watch the steep opposite-sign cube pole dominate!

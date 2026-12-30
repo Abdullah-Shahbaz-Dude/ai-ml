@@ -1,3 +1,4 @@
+import { classMatches, boardMatches, type StudyScope } from "@/lib/dashboard/toolRoutes";
 import {
   boardLabel,
   gradeLabel,
@@ -173,13 +174,13 @@ function buildWeakTopics(
   return topics.slice(0, 3);
 }
 
-export function buildLocalParentSnapshot(displayNameFallback = "Student"): ParentReportSnapshot {
+export function buildLocalParentSnapshot(displayNameFallback = "Student", scope?: StudyScope): ParentReportSnapshot {
   const profile = readStudentProfile();
   const { weekStart, weekEnd } = getKarachiWeekRange();
   const today = karachiDateKey();
   const activityDays = readActivityDays();
-  const visits = readAcademyVisits();
-  const quizzes = readQuizAttempts();
+  const visits = readAcademyVisits().filter(item => !scope || classMatches(item.grade,scope.grade));
+  const quizzes = readQuizAttempts().filter(item => !scope || (classMatches(item.classLevel,scope.grade) && boardMatches(item.board,scope.board)));
   const completed = readCompletedLessons();
 
   const visitsThisWeek = visits.filter((visit) => inWeek(visit.visitedAt, weekStart, weekEnd));
@@ -230,8 +231,8 @@ export function buildLocalParentSnapshot(displayNameFallback = "Student"): Paren
 
   return {
     displayName: profile.displayName.trim() || displayNameFallback,
-    gradeLabel: gradeLabel(profile.grade),
-    boardLabel: boardLabel(profile.board),
+    gradeLabel: gradeLabel(scope?.grade ?? profile.grade),
+    boardLabel: boardLabel(scope?.board ?? profile.board),
     weekStart,
     weekEnd,
     summary,

@@ -1,6 +1,9 @@
+import PageSkeleton from "@/components/ui/PageSkeleton";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
+import { isDashboardRole } from "@/lib/dashboard/roles";
+import { readStudyScope } from "@/lib/dashboard/toolRoutes";
 import AccountClient from "./AccountClient";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -11,10 +14,12 @@ export const metadata: Metadata = buildPageMetadata({
   follow: false,
 });
 
-export default function AccountPage() {
+export default async function AccountPage({searchParams}: {searchParams:Promise<{preview?:string;grade?:string;board?:string}>}) {
+  const {preview,grade,board} = await searchParams;
+  const role = process.env.NODE_ENV === "development" && process.env.TOI_DEV_ROLE_PREVIEW === "1" && isDashboardRole(preview) ? preview : undefined;
   return (
-    <Suspense fallback={<p className="px-6 py-16 text-sm text-slate-500">Loading account…</p>}>
-      <AccountClient />
+    <Suspense fallback={<PageSkeleton label="Loading account" />}>
+      <AccountClient previewRole={role} previewScope={role ? readStudyScope(grade,board) : undefined} />
     </Suspense>
   );
 }

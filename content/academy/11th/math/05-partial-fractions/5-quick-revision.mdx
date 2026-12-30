@@ -1,0 +1,44 @@
+---
+title: "Chapter 5 Quick Revision"
+description: "Review all four partial fraction cases, proper fractions, identities and excluded values."
+order: 5
+---
+
+### 1. Proper or improper?
+
+$$
+\deg P<\deg Q\quad\text{(proper)},\qquad \deg P\geq\deg Q\quad\text{(improper)}
+$$
+
+### 2. Divide an improper fraction first.
+
+$$
+\frac{P(x)}{Q(x)}=q(x)+\frac{R(x)}{Q(x)},\qquad R=0\ \text{or}\ \deg R<\deg Q
+$$
+
+**3. Equal Polynomials Theorem.** If two polynomials are identical, the coefficients of corresponding powers are equal.
+
+### 4. Choose the appropriate partial fraction form for every denominator factor.
+
+| Factor type | Form |
+| --- | --- |
+| Case I: linear factor $(x-a)$ | $\frac{A}{x-a}$ |
+| Case II: repeated linear factor $(x-a)^m$ | $\frac{A_1}{x-a}+\frac{A_2}{(x-a)^2}+\cdots+\frac{A_m}{(x-a)^m}$ |
+| Case III: irreducible quadratic $Q(x)$ | $\frac{Ax+B}{Q(x)}$ |
+| Case IV: repeated irreducible quadratic $Q(x)^m$ | $\frac{A_1x+B_1}{Q(x)}+\frac{A_2x+B_2}{Q(x)^2}+\cdots+\frac{A_mx+B_m}{Q(x)^m}$ |
+
+**5. Solve and verify.** Clear the denominator, solve by matching coefficients or substituting roots in the cleared identity, and check the final answer at an allowed value of $x$. Keep excluded values from the original denominator.
+
+
+### 6. Keep track of the original domain.
+
+| Original denominator | Real excluded values |
+| --- | --- |
+| $(x+3)(x+4)$ | $-3,-4$ |
+| $(x+2)^3$ | $-2$ |
+| $(x^2+1)(x^2+3)$ | None |
+| $(x^2+1)^2$ | None |
+
+A repeated factor has only one distinct excluded root. An irreducible quadratic has no real roots. If a common factor cancels, the original excluded value remains excluded. Substitute an excluded root only in the cleared polynomial identity, never in the original rational fraction.
+
+![Number-line guide to original excluded values in partial fractions.](/academy/11th/math/05-partial-fractions/figures/excluded-roots.svg)

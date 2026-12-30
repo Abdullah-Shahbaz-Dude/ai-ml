@@ -21,6 +21,7 @@ interface PhotoDoubtControlsProps {
   photoError: string | null;
   isPreparing: boolean;
   compact?: boolean;
+  showOptions?: boolean;
   cameraInputRef: React.RefObject<HTMLInputElement | null>;
   galleryInputRef: React.RefObject<HTMLInputElement | null>;
   onCameraChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
@@ -37,6 +38,7 @@ export function PhotoDoubtControls({
   photoError,
   isPreparing,
   compact = false,
+  showOptions = true,
   cameraInputRef,
   galleryInputRef,
   onCameraChange,
@@ -44,6 +46,7 @@ export function PhotoDoubtControls({
 }: PhotoDoubtControlsProps) {
   return (
     <div className={compact ? "space-y-2" : "space-y-2.5"}>
+      {showOptions && <>
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 shrink-0">
           Photo Doubt
@@ -114,6 +117,7 @@ export function PhotoDoubtControls({
         </button>
       </div>
 
+      </>}
       <input
         ref={cameraInputRef}
         type="file"
@@ -165,7 +169,7 @@ export function PhotoDoubtControls({
       {photoError && (
         <p className="text-[11px] font-medium text-rose-600">{photoError}</p>
       )}
-      {!compact && (
+      {showOptions && !compact && (
         <p className="text-[10px] font-mono text-slate-400">
           Snap a textbook page, drop an image, or paste a screenshot with Ctrl+V / Cmd+V.
         </p>

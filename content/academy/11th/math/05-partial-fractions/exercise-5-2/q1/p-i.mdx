@@ -9,58 +9,76 @@ Exercise 5.2 Q1
 
 Resolve $\frac{2x^{2} + 3x + 3}{(x + 1)(x^{2} + 1)}$ into partial fractions.
 
-:::note
+Case III: one linear factor and one irreducible quadratic. The fraction is proper, since $2<3$.
 
-Case III linear + irreducible quadratic $x^{2} + 1$.
-
-:::
-
-Case III ($x^{2} + 1$ irreducible). Form: $\frac{A}{x + 1} + \frac{Bx + C}{x^{2} + 1}$.
-
-Clear:
+**Set up the partial fractions.**
 
 $$
-2x^{2} + 3x + 3 = A(x^{2} + 1) + (Bx + C)(x + 1)\text{.}
+\frac{2x^2+3x+3}{(x+1)(x^2+1)}=\frac{A}{x+1}+\frac{Bx+C}{x^2+1}
 $$
 
-Put $x = -1$:
+**Clear the denominators.**
+
+Multiply both sides by $(x+1)(x^2+1)$.
 
 $$
-2 - 3 + 3 = 2A
+\frac{(2x^2+3x+3)\cancel{(x+1)(x^2+1)}}{\cancel{(x+1)(x^2+1)}}=\frac{A\cancel{(x+1)}(x^2+1)}{\cancel{x+1}}+\frac{(Bx+C)(x+1)\cancel{(x^2+1)}}{\cancel{x^2+1}}
 $$
 
 $$
-\Rightarrow A = 1\text{.}
+2x^2+3x+3=A(x^2+1)+(Bx+C)(x+1)
 $$
 
-Equate $x^{2}$:
+**Find $A$ by substitution.**
+
+Put $x=-1$ in the cleared identity:
 
 $$
-A + B = 2
-$$
-
-$$
-\Rightarrow B = 1. Equate x^{0}: A + C = 3
+2-3+3=A(1+1)+(B(-1)+C)(0)
 $$
 
 $$
-\Rightarrow C = 2\text{.}
+2=2A\quad\Rightarrow\quad A=1
 $$
 
-Hence, the required result is $\frac{1}{x + 1} + \frac{x + 2}{x^{2} + 1}$.
+**Find $B$ and $C$ by equating coefficients.**
+
+$$
+2x^2+3x+3=(A+B)x^2+(B+C)x+(A+C)
+$$
+
+Compare coefficients of $x^2$:
+
+$$
+2=A+B\quad\Rightarrow\quad B=2-1=1
+$$
+
+Compare constant terms:
+
+$$
+3=A+C\quad\Rightarrow\quad C=3-1=2
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
-\frac{1}{x + 1} + \frac{x + 2}{x^{2} + 1}
+\frac{1}{x+1}+\frac{x+2}{x^2+1}
 $$
 
 :::
 
-:::tip
+:::details{title="Visual intuition: why this works"}
 
-**Easy tip:** Check at $x = 0$: $LHS = 3$; $RHS = 1 + 2 = 3$ ✓.
+The linear factor takes a constant numerator; the irreducible quadratic needs a linear numerator. The cleared polynomial identity supplies the equations for those three constants. The original fraction excludes $x=-1$, but substituting that value into the cleared identity is valid.
+
+Choose the allowed input $x=0$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+1 + 2=3
+$$
+
+![Exercise 5.2 Q1: the signed contributions add to 3.](/academy/11th/math/05-partial-fractions/figures/exercise-5-2-q1-signed-values.svg)
 
 :::

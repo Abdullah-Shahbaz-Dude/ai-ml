@@ -1,5 +1,6 @@
 "use client";
 
+import PageSkeleton from "@/components/ui/PageSkeleton";
 import { useEffect, useState } from "react";
 import ParentReportCard from "@/components/parent-report/ParentReportCard";
 import ParentReportActions from "@/components/parent-report/ParentReportActions";
@@ -36,7 +37,7 @@ export default function PublicParentReportClient({
   }
 
   if (!snapshot) {
-    return <p className="px-6 py-16 text-sm text-slate-500">Loading weekly parent report…</p>;
+    return <PageSkeleton variant="report" label="Loading weekly parent report" />;
   }
 
   return (

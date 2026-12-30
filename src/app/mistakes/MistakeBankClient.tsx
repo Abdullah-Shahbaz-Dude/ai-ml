@@ -2,6 +2,8 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
+import { classMatches, boardMatches, type StudyScope } from "@/lib/dashboard/toolRoutes";
 import {
   BOARD_OPTIONS,
   CLASS_LEVELS,
@@ -26,6 +28,35 @@ import {
   type MistakeRecord,
 } from "@/lib/mistakeBank";
 import { FEATURE_AI_TUTOR_PRO } from "@/lib/billing/plans";
+import { prepareChatImage } from "@/lib/ai/imageClient";
+import type { PreparedChatImage } from "@/lib/ai/photoDoubt";
+import { MAX_MISTAKE_PHOTO_BYTES, MISTAKE_PHOTO_ACCEPT, saveMistakePhoto, loadMistakePhoto, removeMistakePhoto } from "@/lib/mistakePhotoStore";
+
+type SelectedMistakePhoto = { file: File; prepared: PreparedChatImage };
+
+function OriginalMistakePhoto({ owner, attachmentId }: { owner: string; attachmentId: string }) {
+  const [url, setUrl] = useState("");
+  const [missing, setMissing] = useState(false);
+  useEffect(() => {
+    let active = true;
+    let objectUrl = "";
+    loadMistakePhoto(owner, attachmentId).then((blob) => {
+      if (!active) return;
+      if (!blob) { setMissing(true); return; }
+      objectUrl = URL.createObjectURL(blob);
+      setUrl(objectUrl);
+    }).catch(() => { if (active) setMissing(true); });
+    return () => { active = false; if (objectUrl) URL.revokeObjectURL(objectUrl); };
+  }, [owner, attachmentId]);
+  if (missing) return <p className="mt-2 text-xs text-slate-500">Original photo is not available on this browser/account.</p>;
+  if (!url) return null;
+  return <details className="mt-3 rounded-xl border border-slate-200 p-2 dark:border-slate-700">
+    <summary className="cursor-pointer text-xs font-bold text-teal-700 dark:text-teal-300">View original photo</summary>
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={url} alt="Original mistake paper" className="mt-2 max-h-[480px] w-full rounded-lg object-contain" />
+    <a href={url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-bold text-teal-700 dark:text-teal-300">Open full-size photo ↗</a>
+  </details>;
+}
 
 type SessionPayload = {
   user: { id: string } | null;
@@ -90,9 +121,10 @@ function BarList({
   );
 }
 
-export function MistakeBankClient() {
+export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
+  const scopedForm = {...EMPTY_FORM,...(scope ? {classLevel:scope.grade,board:scope.board === "fbise" ? "FBISE" : "Punjab BISE"} : {})};
   const [ready, setReady] = useState(false);
-  const [mistakes, setMistakes] = useState<MistakeRecord[]>([]);
+  const [allMistakes, setMistakes] = useState<MistakeRecord[]>([]);
   const [meta, setMeta] = useState<MistakeBankMeta>({
     demoMode: true,
     drillStreak: 0,
@@ -101,7 +133,14 @@ export function MistakeBankClient() {
   });
   const [isPro, setIsPro] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
-  const [form, setForm] = useState(EMPTY_FORM);
+  const [photoOwner, setPhotoOwner] = useState<string | null>(null);
+  const [photo, setPhoto] = useState<SelectedMistakePhoto | null>(null);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [extracting, setExtracting] = useState(false);
+  const [extractedText, setExtractedText] = useState("");
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState(scopedForm);
   const [formError, setFormError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [filterSubject, setFilterSubject] = useState("all");
@@ -125,15 +164,18 @@ export function MistakeBankClient() {
       .then((res) => res.json())
       .then((data: SessionPayload) => {
         setSignedIn(Boolean(data?.user));
+        setPhotoOwner(data?.user?.id || "guest");
         const features = data?.entitlements?.features ?? [];
         setIsPro(Boolean(data?.entitlements?.isPaid) || features.includes(FEATURE_AI_TUTOR_PRO));
       })
       .catch(() => {
         setSignedIn(false);
+        setPhotoOwner("guest");
         setIsPro(false);
       });
   }, []);
 
+  const mistakes = useMemo(() => scope ? allMistakes.filter(item => classMatches(item.classLevel,scope.grade) && boardMatches(item.board,scope.board)) : allMistakes,[allMistakes,scope]);
   const analytics = useMemo(() => buildMistakeAnalytics(mistakes), [mistakes]);
   const savedCount = ready ? countSavedMistakes() : 0;
   const showingDemo = meta.demoMode && savedCount === 0;
@@ -155,41 +197,93 @@ export function MistakeBankClient() {
     setNotice(next.demoMode ? "Demo mistakes are visible again." : "Demo mode is off. Add your own mistakes or sit a quiz.");
   }
 
-  function handleAdd(event: FormEvent) {
+  async function choosePhoto(file?: File) {
+    setPhotoError(null);
+    setExtractedText("");
+    setPhoto(null);
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > MAX_MISTAKE_PHOTO_BYTES) {
+      setPhotoError("Choose a JPEG, PNG or WebP photo up to 12 MB.");
+      return;
+    }
+    setPhotoBusy(true);
+    try {
+      const prepared = await prepareChatImage(file);
+      setPhoto({ file, prepared });
+    } catch (error) { setPhotoError(error instanceof Error ? error.message : "Could not read the photo."); }
+    finally { setPhotoBusy(false); }
+  }
+
+  async function extractPhotoText() {
+    if (!photo || extracting) return;
+    setPhotoError(null); setExtracting(true); setExtractedText("");
+    try {
+      const res = await fetch("/api/mistakes/extract", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: { mimeType: photo.prepared.mimeType, data: photo.prepared.data } }),
+      });
+      const data = await res.json();
+      if (!res.ok || typeof data.text !== "string") throw new Error(data.error || "Text extraction failed.");
+      const text = data.text.trim();
+      if (form.question.trim()) setExtractedText(text);
+      else setForm((prev) => ({ ...prev, question: text }));
+      setNotice("Text extracted. Check the wording and formulas before saving.");
+    } catch (error) { setPhotoError(error instanceof Error ? error.message : "Text extraction failed."); }
+    finally { setExtracting(false); }
+  }
+
+  async function handleAdd(event: FormEvent) {
     event.preventDefault();
+    if (saving || photoBusy || extracting) return;
     setFormError(null);
     if (!canAddMistake(isPro)) {
       setFormError(`Free Mistake Bank holds ${FREE_MISTAKE_LIMIT} mistakes. Upgrade to Pro for unlimited capacity.`);
       return;
     }
-    const result = logMistake(
-      {
-        question: form.question,
-        topic: form.topic || form.question,
-        subject: form.subject,
-        classLevel: form.classLevel,
-        board: form.board,
-        wrongAnswer: form.wrongAnswer,
-        correctAnswer: form.correctAnswer,
-        explanation: form.explanation,
-        errorType: form.errorType,
-        source: "manual",
-      },
-      { isPro },
-    );
-    if (!result.ok) {
-      setFormError(result.message);
-      return;
-    }
-    setForm(EMPTY_FORM);
-    setNotice("Mistake saved. It is due for review today.");
-    refreshFromStorage();
+    if (!form.question.trim() && !photo) { setFormError("Enter a question or attach a photo."); return; }
+    if (photo && !photoOwner) { setFormError("Wait for your account to load before saving the photo."); return; }
+    setSaving(true);
+    let attachmentId: string | undefined;
+    try {
+      if (photo && photoOwner) {
+        attachmentId = crypto.randomUUID();
+        await saveMistakePhoto(photoOwner, attachmentId, photo.file);
+      }
+      const result = logMistake(
+        {
+          question: form.question.trim() || form.topic.trim() || "Photo of a mistake",
+          topic: form.topic || form.question || "Photo mistake",
+          subject: form.subject,
+          classLevel: scope?.grade ?? form.classLevel,
+          board: scope ? scopedForm.board : form.board,
+          wrongAnswer: form.wrongAnswer,
+          correctAnswer: form.correctAnswer,
+          explanation: form.explanation,
+          errorType: form.errorType,
+          source: "manual",
+          attachmentId,
+        },
+        { isPro },
+      );
+      if (!result.ok) throw new Error(result.message);
+      if (!loadMistakes().some((item) => item.id === result.mistake.id)) throw new Error("Mistake storage is full or unavailable.");
+      setForm(scopedForm); setPhoto(null); setExtractedText(""); setPhotoError(null);
+      setNotice("Mistake saved. It is due for review today.");
+      refreshFromStorage();
+    } catch (error) {
+      if (attachmentId && photoOwner) await removeMistakePhoto(photoOwner, attachmentId).catch(() => {});
+      setFormError(error instanceof Error ? error.message : "Could not save this mistake.");
+    } finally { setSaving(false); }
   }
 
-  function handleDelete(id: string) {
+  async function handleDelete(id: string) {
     if (showingDemo) return;
-    deleteMistake(id);
-    refreshFromStorage();
+    const entry = allMistakes.find((item) => item.id === id);
+    try {
+      if (entry?.attachmentId && photoOwner) await removeMistakePhoto(photoOwner, entry.attachmentId);
+      deleteMistake(id);
+      refreshFromStorage();
+    } catch { setNotice("Could not remove the saved photo. Try again."); }
   }
 
   function startDrill() {
@@ -254,7 +348,7 @@ export function MistakeBankClient() {
       setDiagnoseError("AI 7-day error-pattern diagnosis is a Pro feature.");
       return;
     }
-    const personal = loadMistakes().filter((item) => !item.isDemo);
+    const personal = loadMistakes().filter((item) => !item.isDemo && (!scope || (classMatches(item.classLevel,scope.grade) && boardMatches(item.board,scope.board))));
     const payload = (personal.length > 0 ? personal : mistakes).slice(0, 20);
     if (payload.length === 0) {
       setDiagnoseError("Save a few mistakes first so the plan can see a pattern.");
@@ -281,9 +375,10 @@ export function MistakeBankClient() {
   const currentDrill = drill?.queue[drill.index] ?? null;
 
   return (
-    <div className="w-full bg-[#f7f9fb] pb-24 text-[#0F172A]">
-      <section className="border-b border-slate-200/70 px-6 pt-10 pb-10">
-        <div className="mx-auto max-w-7xl">
+    <div className={scope ? "w-full" : "w-full bg-[#f7f9fb] pb-24 text-[#0F172A]"}>
+      <section className={scope?"mb-5":"border-b border-slate-200/70 px-6 pt-10 pb-10"}>
+        <div className={scope?"":"mx-auto max-w-7xl"}>
+          {scope ? <DashboardToolHeading title="Mistake Bank" description="Review and practise mistakes from your selected class." /> : <>
           <div className="mb-4 flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500">
             <Link href="/academy" className="hover:text-[#0F172A]">
               STEM Academy
@@ -298,8 +393,8 @@ export function MistakeBankClient() {
           <p className="mt-3 max-w-2xl text-base text-slate-600">
             Capture every lost mark from FBISE and Punjab BISE practice, tag why it happened, and
             repair it with a 10-minute spaced-repetition drill before the board paper.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          </p></>}
+          <div className={scope?"flex flex-wrap gap-3":"mt-6 flex flex-wrap gap-3"}>
             <button
               type="button"
               onClick={startDrill}
@@ -315,7 +410,7 @@ export function MistakeBankClient() {
               {meta.demoMode ? "Hide demo mistakes" : "Show demo mistakes"}
             </button>
             <Link
-              href="/academy/exam-prep"
+              href={scope ? "/academy/exam-prep?grade="+scope.grade+"&board="+scope.board : "/academy/exam-prep"}
               className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold"
             >
               Practise board MCQs
@@ -327,7 +422,7 @@ export function MistakeBankClient() {
       <div className="mx-auto grid max-w-7xl gap-6 px-6 pt-8 lg:grid-cols-12">
         <div className="grid gap-3 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-5">
           {[
-            { label: "Saved mistakes", value: showingDemo ? `${mistakes.length} demo` : String(savedCount) },
+            { label: "Saved mistakes", value: showingDemo ? `${mistakes.length} demo` : String(scope ? mistakes.length : savedCount) },
             { label: "Due today", value: String(analytics.dueToday) },
             { label: "Needs review", value: String(analytics.needsReview) },
             { label: "Mastered", value: String(analytics.mastered) },
@@ -468,6 +563,7 @@ export function MistakeBankClient() {
                     <p className="mt-1 text-xs text-emerald-700">Correct: {item.correctAnswer}</p>
                   )}
                   {item.explanation && <p className="mt-2 text-xs text-slate-600">{item.explanation}</p>}
+                  {item.attachmentId && photoOwner && <OriginalMistakePhoto key={photoOwner + item.attachmentId} owner={photoOwner} attachmentId={item.attachmentId} />}
                   {!item.isDemo && (
                     <button
                       type="button"
@@ -492,11 +588,31 @@ export function MistakeBankClient() {
             <p className="mt-1 text-sm text-slate-600">
               Log a past-paper slip, numerical, or short-question miss. Auto-capture also runs after wrong MCQs.
             </p>
+            <div className="mt-4 rounded-2xl border border-dashed border-slate-300 p-4 dark:border-slate-600">
+              <label className="block text-sm font-bold text-slate-700 dark:text-slate-200">Attach a photo of your mistake
+                <input type="file" accept={MISTAKE_PHOTO_ACCEPT} disabled={photoBusy || extracting || saving}
+                  onChange={(event) => { void choosePhoto(event.target.files?.[0]); event.target.value = ""; }}
+                  className="mt-2 block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-teal-50 file:px-3 file:py-2 file:font-bold file:text-teal-800" />
+              </label>
+              <p className="mt-2 text-xs text-slate-500">JPEG, PNG or WebP up to 12 MB. Original stays on this browser, not synced. Extract Text sends a compressed copy to Gemini; crop out personal information first.</p>
+              {photoBusy && <p className="mt-2 text-xs text-slate-500" role="status">Preparing photo…</p>}
+              {photo && <div className="mt-3 flex flex-wrap items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo.prepared.previewUrl} alt="Selected mistake photo" className="max-h-32 max-w-full rounded-lg border border-slate-200 object-contain" />
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" disabled={extracting || saving} onClick={extractPhotoText} className="rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 disabled:opacity-50" >{extracting ? "Extracting…" : "Extract text"}</button>
+                  <button type="button" disabled={extracting || saving} onClick={() => { setPhoto(null); setExtractedText(""); setPhotoError(null); }} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">Remove photo</button>
+                </div>
+              </div>}
+              {extractedText && <div className="mt-3 space-y-2"><label className="block text-xs font-bold">Extracted text<textarea value={extractedText} onChange={(e) => setExtractedText(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></label><button type="button" onClick={() => { setForm((prev) => ({ ...prev, question: extractedText })); setExtractedText(""); }} className="rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800">Use extracted text as question</button></div>}
+              {photoError && <p role="alert" className="mt-2 text-xs font-semibold text-rose-600">{photoError}</p>}
+            </div>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <label className="sm:col-span-2 text-xs font-bold text-slate-600">
                 Question / topic prompt
                 <textarea
-                  required
+                  required={!photo}
+                  disabled={extracting || saving}
                   value={form.question}
                   onChange={(event) => setForm({ ...form, question: event.target.value })}
                   rows={3}
@@ -546,7 +662,7 @@ export function MistakeBankClient() {
                   onChange={(event) => setForm({ ...form, classLevel: event.target.value })}
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
                 >
-                  {CLASS_LEVELS.map((level) => (
+                  {CLASS_LEVELS.filter(level => !scope || level === scope.grade).map((level) => (
                     <option key={level} value={level}>
                       {level}
                     </option>
@@ -560,7 +676,7 @@ export function MistakeBankClient() {
                   onChange={(event) => setForm({ ...form, board: event.target.value })}
                   className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
                 >
-                  {BOARD_OPTIONS.map((board) => (
+                  {BOARD_OPTIONS.filter(board => !scope || boardMatches(board,scope.board)).map((board) => (
                     <option key={board} value={board}>
                       {board}
                     </option>
@@ -606,10 +722,10 @@ export function MistakeBankClient() {
             )}
             <button
               type="submit"
-              disabled={atFreeLimit}
+              disabled={atFreeLimit || saving || photoBusy || extracting}
               className="mt-4 rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50"
             >
-              Save to Mistake Bank
+              {saving ? "Saving…" : "Save to Mistake Bank"}
             </button>
           </form>
         </section>

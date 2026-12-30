@@ -9,53 +9,67 @@ Exercise 5.1 Q15
 
 Resolve $\frac{12x^{2} - 48}{(x - 2)^{2}(x + 2)^{2}}$ into partial fractions.
 
-:::note
+Case II initially. Factor the numerator; cancelling its common factors reduces this to Case I.
 
-Common factor cancellation reduces Case II to Case I.
+![Factor tree: the denominator splits into two squared factors, each branching into two matching linear factors.](/academy/11th/math/05-partial-fractions/figures/exercise-5-1-q15-factor-tree.svg)
+
+Factor the numerator of the original fraction:
+
+$$
+12x^2-48=12(x^2-4)=12(x-2)(x+2)
+$$
+
+:::details{title="Step detail: Cancel the common factors."}
+
+$$
+\frac{12\cancel{(x-2)}\cancel{(x+2)}}{\cancel{(x-2)}(x-2)\cancel{(x+2)}(x+2)}
+$$
 
 :::
 
-:::note
+$$
+\frac{12x^2-48}{(x-2)^2(x+2)^2}=\frac{12}{(x-2)(x+2)}
+$$
 
-Supporting Visual · Canceling ($x^{2} - 4$) collapses a 4-unknown Case II problem into a 2-unknown Case I mental split.
+The original expression excludes $x=2,-2$.
+
+**Set up the partial fractions.**
+
+$$
+\frac{12}{(x-2)(x+2)}=\frac{A}{x-2}+\frac{B}{x+2}
+$$
+
+:::details{title="Step detail: Clear the denominators."}
+
+Multiply both sides by $(x-2)(x+2)$.
+
+$$
+\frac{12\cancel{(x-2)(x+2)}}{\cancel{(x-2)(x+2)}}=\frac{A\cancel{(x-2)}(x+2)}{\cancel{x-2}}+\frac{B(x-2)\cancel{(x+2)}}{\cancel{x+2}}
+$$
 
 :::
 
-Factor numerator:
-
 $$
-12(x^{2} - 4) = 12(x - 2)(x + 2)\text{.}
+12=A(x+2)+B(x-2)
 $$
 
-Cancel common factor (x − 2)(x + 2)
+**Find $A$ and $B$ by substitution.**
+
+Put $x=2$ in the cleared identity:
 
 $$
-\Rightarrow \frac{12}{(x - 2)(x + 2)} (simple Case I!)\text{.}
+12=4A+B(0)\quad\Rightarrow\quad A=3
 $$
 
-Set up $\frac{A}{x - 2} + \frac{B}{x + 2}$
+Put $x=-2$:
 
 $$
-\Rightarrow 12 = A(x + 2) + B(x - 2)\text{.}
+12=A(0)-4B\quad\Rightarrow\quad B=-3
 $$
-
-Put $x = 2$:
-
-$$
-12 = 4A
-$$
-
-$\Rightarrow A = 3. Put x = -2: 12 = -4B$
-
-$$
-\Rightarrow B = -3\text{.}
-$$
-
-Hence, the required result is $\frac{3}{x - 2} - \frac{3}{x + 2}$.
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
 \frac{3}{x - 2} - \frac{3}{x + 2}
@@ -63,8 +77,16 @@ $$
 
 :::
 
-:::tip
+:::details{title="Visual intuition: why this works"}
 
-**Easy tip:** Always factor the numerator too! Canceling ($x^{2} - 4$) turns a 4-unknown problem into a 10-second mental solution.
+The numerator contains both common factors. Cancelling reduces the setup to two distinct denominators; the original exclusions ±2 still apply.
+
+Choose the allowed input $x=0$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+-\frac{3}{2} - \frac{3}{2}=-3
+$$
+
+![Exercise 5.1 Q15: the signed contributions add to -3.](/academy/11th/math/05-partial-fractions/figures/exercise-5-1-q15-signed-values.svg)
 
 :::

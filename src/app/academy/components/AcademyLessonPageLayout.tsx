@@ -13,8 +13,8 @@ import LessonDiscussion from "@/app/ai-ml/components/LessonDiscussion";
 import ExerciseQuestionList from "./ExerciseQuestionList";
 import AcademyLessonMarkdownClient from "./AcademyLessonMarkdownClient";
 import SubtopicBottomNav from "./SubtopicBottomNav";
-import Chapter5GuidedReader from "./Chapter5GuidedReader";
-import { isChapter5Guided, splitChapter5Guide } from "@/lib/content/chapter5Guide";
+import Chapter5GuidedReader, { Chapter5Practice, Chapter5VideoLessons, collectChapter5Practice, type Chapter5PracticeGroup } from "./Chapter5GuidedReader";
+import { isChapter5Guided, splitChapter5Guide, splitChapter5ExampleCards, chapter5NumberedSubtopics, splitChapter5SupplementaryTheory } from "@/lib/content/chapter5Guide";
 import { splitMarkdownSubtopics, type SubtopicSection } from "@/lib/content/academySubtopics";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import type { AcademyTopicMeta } from "@/lib/content/academy";
@@ -24,6 +24,8 @@ import type { AcademyWorkedExample } from "@/lib/content/academyUnitContent";
 import { StemLabRenderer } from "@/components/lab/stem/StemLabRegistry";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import readingStyles from "./AcademicReading.module.css";
+import { chapter5Transition } from "@/lib/chapter5Transition";
 
 export type ReaderTheme = "paper" | "sepia" | "midnight";
 export type ReaderFontSize = "compact" | "normal" | "large";
@@ -212,6 +214,8 @@ export type ChapterTopicBundle = {
   exerciseQuestions?: ExerciseQuestion[] | null;
   exerciseMarkdown?: string | null;
   exerciseSlug?: string | null;
+  explanationMarkdown?: string | null;
+  video?: LessonVideoProp | null;
 };
 
 type Props = {
@@ -257,36 +261,49 @@ export default function AcademyLessonPageLayout({
   subject,
   categorySlug,
   topicsInCategory,
-  currentTopicSlug,
+  currentTopicSlug: initialTopicSlug,
   chapterTopics,
-  meta,
+  meta: initialMeta,
   headerTitle,
   headerDescription,
-  markdown,
-  explanationMarkdown,
+  markdown: initialMarkdown,
+  explanationMarkdown: initialExplanationMarkdown,
   initialTab = "unified",
-  exerciseQuestions,
-  exerciseMarkdown,
-  exerciseSlug,
-  examples = [],
+  exerciseQuestions: initialExerciseQuestions,
+  exerciseMarkdown: initialExerciseMarkdown,
+  exerciseSlug: initialExerciseSlug,
+  examples: initialExamples = [],
   tocItems,
   sideNavTitle,
   sideNavItems,
   backHref,
   backLabel: propBackLabel,
   footerNav,
-  video,
+  video: initialVideo,
   textbookMarkdown,
   textbookPdfUrl,
   textbookScanImages = [],
   textbookScanFolderHint,
-  subtopics: propSubtopics,
+  subtopics: initialSubtopics,
   children,
   baseHref = `/academy/${grade}/${subject}`,
   gradeLabel = grade,
 }: Props) {
   const { resolvedTheme } = useTheme();
   const chapter5Academic = grade === "11th" && subject === "math" && categorySlug === "partial-fractions";
+  const localChapterNavigation = chapter5Academic && initialTab !== "exercise" && isChapter5Guided(grade, subject, categorySlug, initialTopicSlug);
+  const [selectedChapterSlug, setSelectedChapterSlug] = useState(initialTopicSlug);
+  const chapterBundle = localChapterNavigation && selectedChapterSlug !== initialTopicSlug ? chapterTopics?.find(topic => topic.slug === selectedChapterSlug) : undefined;
+  const currentTopicSlug = chapterBundle?.slug ?? initialTopicSlug;
+  const markdown = chapterBundle?.markdown ?? initialMarkdown;
+  const explanationMarkdown = chapterBundle ? chapterBundle.explanationMarkdown : initialExplanationMarkdown;
+  const exerciseQuestions = chapterBundle ? chapterBundle.exerciseQuestions : initialExerciseQuestions;
+  const exerciseMarkdown = chapterBundle ? chapterBundle.exerciseMarkdown : initialExerciseMarkdown;
+  const exerciseSlug = chapterBundle ? chapterBundle.exerciseSlug : initialExerciseSlug;
+  const examples = chapterBundle ? chapterBundle.examples : initialExamples;
+  const propSubtopics = chapterBundle ? chapterBundle.subtopics : initialSubtopics;
+  const video = chapterBundle ? chapterBundle.video : initialVideo;
+  const meta = chapterBundle ? topicsInCategory.find(topic => topic.slug === chapterBundle.slug) : initialMeta;
   const chapter5Guided = initialTab !== "exercise" && isChapter5Guided(grade, subject, categorySlug, currentTopicSlug) && splitChapter5Guide(currentTopicSlug, markdown).length > 0;
   const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
   const [theme, setTheme] = useState<ReaderTheme>(() => {
@@ -485,15 +502,58 @@ export default function AcademyLessonPageLayout({
   const updateLeftNavOpen = (value: boolean | ((prev: boolean) => boolean)) => {
     setLeftNavOpen((prev) => {
       const next = typeof value === "function" ? value(prev) : value;
-      cachedAcademyLeftNavOpen = next;
+      if (!chapter5Guided) cachedAcademyLeftNavOpen = next;
       try {
-        localStorage.setItem("academy_left_nav_open", String(next));
+        if (!chapter5Guided || window.innerWidth >= 1024) {
+          localStorage.setItem(chapter5Guided ? "academy_chapter5_left_nav_open" : "academy_left_nav_open", String(next));
+        }
       } catch {}
       return next;
     });
   };
 
   const mainRef = useRef<HTMLElement>(null);
+  const switchReaderMode = (tab: AcademyReaderTab) => {
+    if (tab === activeTab) return;
+    const update = () => { setActiveTab(tab); if (chapter5Guided) mainRef.current?.scrollTo({ top: 0, behavior: "instant" }); };
+    if (chapter5Guided) chapter5Transition(update);
+    else update();
+  };
+  const changeChapterSection = (slug: string, href: string) => {
+    if (!localChapterNavigation || !chapterTopics?.some(topic => topic.slug === slug)) return false;
+    if (slug === currentTopicSlug && activeTab === "unified") {
+      mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
+      return true;
+    }
+    chapter5Transition(() => {
+      // Native history updates the address bar without a Next route fetch.
+      if (slug !== currentTopicSlug) window.history.pushState(null, "", href);
+      setSelectedChapterSlug(slug);
+      setActiveTab("unified");
+      if (window.innerWidth < 1024) updateLeftNavOpen(false);
+      mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
+    });
+    return true;
+  };
+  useEffect(() => {
+    if (!localChapterNavigation) return;
+    const prefix = `${baseHref}/${categorySlug}/`;
+    const onPopState = () => {
+      if (!location.pathname.startsWith(prefix)) return;
+      const slug = location.pathname.slice(prefix.length).replace(/\/$/, "");
+      if (!chapterTopics?.some(topic => topic.slug === slug)) return;
+      setSelectedChapterSlug(slug);
+      setActiveTab("unified");
+      mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [localChapterNavigation, baseHref, categorySlug, chapterTopics]);
+  useEffect(() => {
+    if (!localChapterNavigation) return;
+    const title = topicsInCategory.find(topic => topic.slug === currentTopicSlug)?.frontmatter.title;
+    if (title) document.title = `${title} – Class 11 Mathematics | Theory of Intelligence`;
+  }, [localChapterNavigation, currentTopicSlug, topicsInCategory]);
   const appearanceRef = useRef<HTMLDivElement>(null);
 
   const displayTitle = normalizeExerciseTitle(
@@ -534,7 +594,7 @@ export default function AcademyLessonPageLayout({
     setSubtopicsDropdownOpen(true);
 
     // If user navigated directly to topic 2, 3, 4... scroll main container to that topic
-    if (chapterTopics && chapterTopics.length > 1 && chapterTopics[0].slug !== currentTopicSlug) {
+    if (!chapter5Guided && chapterTopics && chapterTopics.length > 1 && chapterTopics[0].slug !== currentTopicSlug) {
       const t = setTimeout(() => {
         const el = document.getElementById(`chapter-topic-${currentTopicSlug}`);
         if (el && mainRef.current) {
@@ -621,8 +681,10 @@ export default function AcademyLessonPageLayout({
     (exerciseQuestions && exerciseQuestions.length > 0) || exerciseMarkdown,
   );
   const hasExamples = Boolean(examples && examples.length > 0);
-  const hasPractice = hasExercises || hasExamples;
-  const practiceCount = (exerciseQuestions?.length ?? 0) + (examples?.length ?? 0);
+  const chapterPractice = useMemo(() => chapter5Guided ? collectChapter5Practice(chapterTopics) : null, [chapter5Guided, chapterTopics]);
+  const [practiceGroup, setPracticeGroup] = useState<Chapter5PracticeGroup>("examples");
+  const hasPractice = chapterPractice ? chapterPractice.count > 0 : hasExercises || hasExamples;
+  const practiceCount = chapterPractice ? chapterPractice.count : (exerciseQuestions?.length ?? 0) + (examples?.length ?? 0);
 
   const readTimeMinutes = useMemo(() => {
     if (subtopics.length > 1 && currentSubtopic) {
@@ -661,7 +723,35 @@ export default function AcademyLessonPageLayout({
   // Build Dynamic TOC based on activeTab
   const currentToc = useMemo((): TocItem[] => {
     if (activeTab === "unified") {
-      if (chapter5Guided) return [];
+      if (chapter5Guided) {
+        if (currentTopicSlug === "5-quick-revision") return extractToc(markdown);
+        const supplementary = splitChapter5SupplementaryTheory(markdown);
+        const outlineMarkdown = supplementary ? `${supplementary.before}\n### Extra understanding: equality\n\n${supplementary.after}` : markdown;
+        const visibleTheory = splitChapter5ExampleCards(chapter5NumberedSubtopics(outlineMarkdown))
+          .filter(block => block.kind === "markdown")
+          .map(block => block.markdown)
+          .join("\n")
+          .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+        const flat = extractToc(visibleTheory).filter(item => !/^Key formulas$/i.test(item.text) && item.text.trim() !== "5.1 Rational Fraction" && item.text.trim() !== "Chapter 5 Quick Revision");
+        const items: TocItem[] = [];
+        for (const item of flat) {
+          const parent = items.at(-1);
+          if (parent && item.depth > parent.depth) {
+            parent.children = [...(parent.children ?? []), item];
+          } else {
+            items.push({ ...item });
+          }
+        }
+        if (supplementary) {
+          const extra = { depth: 3, id: "extra-understanding-clearing-denominators", text: "Why clearing denominators works" };
+          const examples = items.find(item => /^Worked examples$/i.test(item.text));
+          if (examples) examples.children = [...(examples.children ?? []), extra];
+          else items.push({ ...extra, depth: 2 });
+        }
+        if (explanationMarkdown) items.push({ depth: 2, id: "unified-explanation", text: currentTopicSlug === "5-1-partial-fractions-intro" ? "Where is partial fraction resolution used?" : "Deeper understanding (optional)" });
+        items.push({ depth: 2, id: "unified-exercises", text: currentTopicSlug.startsWith("5-1-") || currentTopicSlug.startsWith("5-2-") ? "Exercise 5.1" : "Exercise 5.2" });
+        return items;
+      }
       const items: TocItem[] = [];
       const theoryToc = extractToc(extractExpandedGuideMarkdown(markdown));
 
@@ -714,6 +804,11 @@ export default function AcademyLessonPageLayout({
     }
 
     if (activeTab === "exercise") {
+      if (chapterPractice) {
+        if (practiceGroup === "examples") return chapterPractice.examples.map(block => ({ depth: 2, id: `practice-example-${block.number}`, text: `Example ${block.number}` }));
+        const exercise = chapterPractice.exercises.find(item => item.slug === practiceGroup);
+        return (exercise?.questions ?? []).map(q => ({ depth: 2, id: `practice-${practiceGroup}-q${q.number}`, text: `Question ${q.number}` }));
+      }
       const qList = exerciseScope === "all" ? exerciseQuestions : activeSubtopicQuestions;
       if (qList && qList.length > 0) {
         return qList.map((q) => ({
@@ -764,6 +859,9 @@ export default function AcademyLessonPageLayout({
   }, [
     activeTab,
     chapter5Guided,
+    chapterPractice,
+    practiceGroup,
+    currentTopicSlug,
     markdown,
     bookModeMarkdown,
     explanationMarkdown,
@@ -781,12 +879,20 @@ export default function AcademyLessonPageLayout({
   ]);
 
   const [activeTocId, setActiveTocId] = useState<string | null>(
-    () => currentToc[0]?.id ?? null,
+    () => chapter5Guided ? null : currentToc[0]?.id ?? null,
   );
 
+  const activeOutlineGroup = currentToc.find(item => item.id === activeTocId || item.children?.some(child => child.id === activeTocId))?.id ?? null;
+  const [manualOutlineGroup, setManualOutlineGroup] = useState<{ anchor: string | null; open: string | null } | null>(null);
+  const openOutlineGroup = manualOutlineGroup?.anchor === activeOutlineGroup ? manualOutlineGroup.open : activeOutlineGroup;
+
   useEffect(() => {
-    setActiveTocId(currentToc[0]?.id ?? null);
-  }, [activeTab, currentToc]);
+    setManualOutlineGroup(null);
+  }, [activeOutlineGroup, currentToc]);
+
+  useEffect(() => {
+    setActiveTocId(chapter5Guided && activeTab === "unified" ? null : currentToc[0]?.id ?? null);
+  }, [activeTab, currentToc, chapter5Guided]);
 
   // Sidebar curriculum topics (filtering out redundant standalone exercise files when their theory counterpart exists)
   const effectiveSideNavItems: SideNavItem[] = useMemo(() => {
@@ -879,8 +985,10 @@ export default function AcademyLessonPageLayout({
       if (savedCompleted) {
         setCompletedMap(JSON.parse(savedCompleted));
       }
-      const savedNav = localStorage.getItem("academy_left_nav_open");
-      if (savedNav !== null) {
+      const savedNav = localStorage.getItem(chapter5Guided ? "academy_chapter5_left_nav_open" : "academy_left_nav_open");
+      if (chapter5Guided) {
+        setLeftNavOpen(window.innerWidth >= 1024 && savedNav !== "false");
+      } else if (savedNav !== null) {
         const val = savedNav === "true";
         cachedAcademyLeftNavOpen = val;
         setLeftNavOpen(val);
@@ -1097,6 +1205,38 @@ export default function AcademyLessonPageLayout({
     if (currentToc.length === 0) return;
 
     const flatToc = flattenToc(currentToc);
+    if (chapter5Guided && activeTab === "unified") {
+      const root = mainRef.current;
+      if (!root) return;
+      let frame = 0;
+      const update = () => {
+        frame = 0;
+        const threshold = root.getBoundingClientRect().top + 100;
+        let active: string | null = null;
+        let best = -Infinity;
+        for (const item of flatToc) {
+          const el = document.getElementById(item.id);
+          if (!el || !el.getClientRects().length) continue;
+          const top = el.getBoundingClientRect().top;
+          if (top <= threshold && top >= best) { best = top; active = item.id; }
+        }
+        setActiveTocId(active);
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+      root.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+      const resize = new ResizeObserver(schedule);
+      for (const el of Array.from(root.children)) resize.observe(el);
+      schedule();
+      const initial = window.setTimeout(schedule, 400);
+      return () => {
+        root.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+        clearTimeout(initial);
+        resize.disconnect();
+        if (frame) cancelAnimationFrame(frame);
+      };
+    }
     const depthById = new Map(flatToc.map((t) => [t.id, t.depth]));
     const els = flatToc
       .map((t) => document.getElementById(t.id))
@@ -1138,22 +1278,91 @@ export default function AcademyLessonPageLayout({
     for (const el of els) observer.observe(el);
 
     return () => observer.disconnect();
-  }, [currentToc, activeTab]);
+  }, [currentToc, activeTab, chapter5Guided]);
 
   const scrollToSection = (id: string) => {
+    setManualOutlineGroup(null);
     setActiveTocId(id);
     const target = document.getElementById(id);
     if (target && mainRef.current) {
-      const mainRect = mainRef.current.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const currentScroll = mainRef.current.scrollTop;
-      const targetOffset = targetRect.top - mainRect.top + currentScroll - 24;
-      mainRef.current.scrollTo({
-        top: Math.max(0, targetOffset),
-        behavior: "smooth",
-      });
+      const root = mainRef.current;
+      const jump = () => {
+        const targetOffset = target.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 24;
+        root.scrollTo({ top: Math.max(0, targetOffset), behavior: chapter5Guided && activeTab === "unified" ? "instant" : "smooth" });
+      };
+      // A direct jump avoids activating intermediate outline groups along a lengthy smooth scroll.
+      jump();
     }
   };
+
+  const compactChapterOutline = chapter5Guided && (activeTab === "unified" || activeTab === "exercise" || activeTab === "lecture");
+  const renderChapterLinks = () => effectiveSideNavItems.map(item => {
+                const slug = item.href.split("/").pop() || "";
+                const label = ({
+                  "5-1-partial-fractions-intro": ["5.1", "Introduction & Case I"],
+                  "5-2-repeated-linear-factors": ["5.2", "Repeated linear factors"],
+                  "5-3-irreducible-quadratic-factors": ["5.3", "Irreducible quadratics"],
+                  "5-4-repeated-quadratic-factors": ["5.4", "Repeated quadratics"],
+                  "5-quick-revision": ["", "Quick Revision"],
+                } as Record<string, [string, string]>)[slug] ?? ["", item.label];
+                const active = !!item.active;
+                return (
+                  <Link key={item.href} href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={e => {
+                      if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && changeChapterSection(slug, item.href)) e.preventDefault();
+                      else if (window.innerWidth < 1024) updateLeftNavOpen(false);
+                    }}
+                    className={`${readingStyles.simpleChapterLink} ${active ? readingStyles.simpleChapterLinkActive : ""}`}>
+                    <span className={readingStyles.chapterNumber}>{label[0]}</span>
+                    <span>{renderNavLabel(label[1])}</span>
+                  </Link>
+                );
+              });
+  const renderCompactOutline = (className: string) => activeTab === "exercise" && chapterPractice ? (
+    <aside aria-label="Practice question shortcuts" className={`${className} [overflow-anchor:none] border rounded-md shrink-0 self-start ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
+      <div className="border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide">{practiceGroup === "examples" ? "Jump to example" : "Jump to question"}</div>
+      <nav aria-label="Numbered shortcuts" className="grid grid-cols-5 gap-1.5 p-3">
+        {currentToc.map(item => <button key={item.id} type="button" aria-label={item.text} aria-current={activeTocId === item.id ? "location" : undefined} onClick={() => scrollToSection(item.id)} className={`aspect-square rounded border text-xs font-semibold transition-colors ${activeTocId === item.id ? "border-teal-600 bg-teal-50 text-teal-800 dark:bg-teal-900/30 dark:text-teal-200" : "border-current/15 hover:border-teal-500 hover:text-teal-700"}`}>{item.text.split(" ").at(-1)}</button>)}
+      </nav>
+    </aside>
+  ) : (
+    <aside aria-label="Current section outline" className={`${className} [overflow-anchor:none] border rounded-md shrink-0 self-start ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
+      <div className="border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide">In this section</div>
+      <nav aria-label="Internal topics" className="max-h-[360px] overflow-y-auto px-2 py-1.5">
+        {currentToc.map(item => {
+          const children = item.children ?? [];
+          const expanded = children.length > 0 && item.id === openOutlineGroup;
+          const selected = item.id === activeOutlineGroup;
+          const label = item.id === "introduction-partial-fractions-conditional-equation-vs-identity" ? "Introduction" :
+            item.id === "rational-fraction-proper-511-improper-512-equal-polynomials" ? "5.1 Rational Fractions" : item.text;
+          return (
+            <div key={item.id} data-outline-group={item.id}>
+              <div className={`flex items-start gap-1 border-l-2 ${selected ? "border-teal-600 text-teal-700 dark:text-teal-300" : "border-transparent"}`}>
+                <a href={`#${item.id}`} aria-current={item.id === activeTocId ? "location" : undefined}
+                  onClick={e => { e.preventDefault(); scrollToSection(item.id); }}
+                  className="min-w-0 flex-1 block py-1.5 pl-1.5 pr-1 text-[11px] leading-snug font-semibold hover:text-teal-700 dark:hover:text-teal-300">
+                  {renderNavLabel(label)}
+                </a>
+                {children.length ? <button type="button" aria-label={`${expanded ? "Collapse" : "Expand"} ${label}`} aria-expanded={expanded}
+                  className="shrink-0 flex items-center justify-center w-6 h-7 cursor-pointer hover:text-teal-700 dark:hover:text-teal-300"
+                  onClick={() => setManualOutlineGroup({ anchor: activeOutlineGroup, open: expanded ? null : item.id })}>
+                  <svg className={expanded ? "rotate-180" : ""} width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                </button> : null}
+              </div>
+              {expanded ? <div className="ml-2 pb-1">
+                {children.map(child => <a key={child.id} href={`#${child.id}`} aria-current={activeTocId === child.id ? "location" : undefined}
+                  onClick={e => { e.preventDefault(); scrollToSection(child.id); }}
+                  className={`block border-l-2 py-1.5 pl-2 pr-1 text-[11px] leading-snug ${activeTocId === child.id ? "border-teal-600 text-teal-700 dark:text-teal-300 font-semibold" : "border-transparent hover:text-teal-700 dark:hover:text-teal-300"}`}>
+                  {renderNavLabel(child.text)}
+                </a>)}
+              </div> : null}
+            </div>
+          );
+        })}
+      </nav>
+    </aside>
+  );
 
   const effectiveBackLabel =
     propBackLabel?.trim() ||
@@ -1178,9 +1387,9 @@ export default function AcademyLessonPageLayout({
     },
     {
       id: "lecture" as AcademyReaderTab,
-      label: "Lecture",
+      label: chapter5Guided ? "Video Lessons" : "Lecture",
       icon: "smart_display",
-      disabled: !video,
+      disabled: !chapter5Guided && !video,
     },
   ];
 
@@ -1279,7 +1488,7 @@ export default function AcademyLessonPageLayout({
     >
       {/* Reader Top Header Bar */}
       <header
-        className={`sticky top-0 z-40 border-b backdrop-blur-md shrink-0 w-full transition-colors ${
+        className={`sticky top-0 z-40 border-b backdrop-blur-md shrink-0 w-full transition-colors ${chapter5Guided ? readingStyles.quietReaderToolbar : ""} ${
           zenMode ? "hidden" : ""
         } ${
           theme === "sepia"
@@ -1293,6 +1502,7 @@ export default function AcademyLessonPageLayout({
         <div className="absolute top-0 left-0 right-0 h-[2.5px] bg-slate-100/70 overflow-hidden pointer-events-none">
           <div
             ref={progressBarRef}
+            data-reader-progress
             className="h-full bg-gradient-to-r from-[#0F172A] via-[#00D2B4] to-[#00D2B4]"
             style={{ width: "0%" }}
           />
@@ -1315,10 +1525,12 @@ export default function AcademyLessonPageLayout({
                 priority
               />
             </Link>
-            <div className="h-4 w-px bg-slate-200 dark:bg-neutral-800" aria-hidden="true" />
+            {!(chapter5Guided && activeTab === "lecture") && <><div className="h-4 w-px bg-slate-200 dark:bg-neutral-800" aria-hidden="true" />
             <button
               type="button"
               onClick={() => updateLeftNavOpen((v) => !v)}
+              data-reader-toolbar-control
+              aria-pressed={leftNavOpen}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
                 leftNavOpen
                   ? "border-slate-400 bg-slate-100 text-[#0F172A] dark:border-neutral-700 dark:bg-[#1C1C1C] dark:text-white"
@@ -1330,7 +1542,7 @@ export default function AcademyLessonPageLayout({
                 menu
               </span>
               <span>Lessons</span>
-            </button>
+            </button></>}
           </div>
 
           {/* Center Segmented Reader Tabs (Desktop xl+) */}
@@ -1346,8 +1558,9 @@ export default function AcademyLessonPageLayout({
                     key={tab.id}
                     type="button"
                     disabled={tab.disabled}
+                    aria-pressed={active}
                     onClick={() => {
-                      if (!tab.disabled) setActiveTab(tab.id);
+                      if (!tab.disabled) switchReaderMode(tab.id);
                     }}
                     className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 2xl:px-3 py-1 text-xs font-semibold transition-all shrink-0 ${
                       tab.disabled
@@ -1368,6 +1581,7 @@ export default function AcademyLessonPageLayout({
                     <span>{tab.label}</span>
                     {tab.count !== undefined && tab.count > 0 ? (
                       <span
+                        data-reader-mode-count
                         className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
                           active
                             ? "bg-white/20 text-[#00D2B4]"
@@ -1386,13 +1600,15 @@ export default function AcademyLessonPageLayout({
           {/* Right Controls */}
           <div className="flex items-center gap-1.5 shrink-0 z-10">
             {/* Global Light/Night 1-Click Toggle */}
-            <ThemeToggle className="!h-8 !w-8 !rounded-lg" />
+            <ThemeToggle className={`!h-8 !w-8 !rounded-lg ${chapter5Guided ? readingStyles.quietToolbarIcon : ""}`} />
 
             {/* Reading Appearance Popover */}
             <div ref={appearanceRef} className="relative">
               <button
                 type="button"
                 onClick={() => setAppearanceOpen((v) => !v)}
+                data-reader-toolbar-control
+                aria-expanded={appearanceOpen}
                 className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs cursor-pointer ${
                   appearanceOpen
                     ? "border-slate-400 bg-slate-100 text-[#0F172A]"
@@ -1507,6 +1723,7 @@ export default function AcademyLessonPageLayout({
               type="button"
               onClick={() => setZenMode(true)}
               title="Zen Focus Mode"
+              data-reader-toolbar-control
               aria-label="Zen Focus Mode"
               className={`hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
                 theme === "midnight"
@@ -1525,6 +1742,8 @@ export default function AcademyLessonPageLayout({
             <button
               type="button"
               onClick={() => setSplitTextbookOpen((v) => !v)}
+              data-reader-toolbar-control
+              aria-pressed={splitTextbookOpen}
               title={splitTextbookOpen ? "Close Split Textbook" : "Open Split Textbook Companion"}
               aria-label={splitTextbookOpen ? "Close split textbook" : "Open split textbook"}
               className={`hidden md:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
@@ -1544,7 +1763,7 @@ export default function AcademyLessonPageLayout({
             </button>
 
             {/* Outline Drawer Toggle Button */}
-            {!(chapter5Guided && activeTab === "unified") ? <button
+            {!compactChapterOutline ? <button
               type="button"
               onClick={() => setRightTocOpen((v) => !v)}
               className={`relative inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs cursor-pointer ${
@@ -1585,8 +1804,9 @@ export default function AcademyLessonPageLayout({
                 key={tab.id}
                 type="button"
                 disabled={tab.disabled}
+                    aria-pressed={active}
                 onClick={() => {
-                  if (!tab.disabled) setActiveTab(tab.id);
+                  if (!tab.disabled) switchReaderMode(tab.id);
                 }}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-all ${
                   tab.disabled
@@ -1607,7 +1827,8 @@ export default function AcademyLessonPageLayout({
                 <span>{tab.label}</span>
                 {tab.count !== undefined && tab.count > 0 ? (
                   <span
-                    className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                    data-reader-mode-count
+                        className={`ml-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
                       active
                         ? "bg-white/20 text-[#00D2B4]"
                         : "bg-slate-200/80 text-slate-600 dark:bg-neutral-800 dark:text-neutral-300"
@@ -1625,7 +1846,7 @@ export default function AcademyLessonPageLayout({
       {/* Symmetrical 3-Column Body Below Header */}
       <div className="flex flex-1 min-h-0 w-full overflow-hidden relative">
         {/* Left Drawer Backdrop (Mobile only) */}
-        {leftNavOpen ? (
+        {leftNavOpen && !(chapter5Guided && activeTab === "lecture") ? (
           <div
             className="fixed inset-0 top-[56px] z-40 bg-black/5 lg:hidden"
             onClick={() => updateLeftNavOpen(false)}
@@ -1636,22 +1857,23 @@ export default function AcademyLessonPageLayout({
         {/* Left Navigation Sidebar / Drawer */}
         <aside
           className={`fixed lg:relative left-0 top-[56px] lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-56px)] lg:h-full flex-col justify-between border-r transition-[transform,width] duration-200 ease-in-out shrink-0 overflow-hidden ${
-            zenMode ? "hidden!" : ""
+            zenMode || chapter5Guided && activeTab === "lecture" ? "hidden!" : compactChapterOutline && !hasRightSplitPane ? "xl:hidden" : ""
           } ${
             theme === "sepia"
               ? "border-[#e5d8be] bg-[#fbf7ee]"
               : theme === "midnight"
                 ? "border-[#1F1F1F] bg-[#212529] text-neutral-200"
-                : "border-[#e1e1e2] bg-[#f8f9fa]"
+                : chapter5Guided ? "border-slate-200 bg-white text-slate-600" : "border-[#e1e1e2] bg-[#f8f9fa]"
           } ${
             leftNavOpen
-              ? "translate-x-0 w-72 sm:w-80 shadow-xl lg:shadow-none"
-              : "-translate-x-full lg:translate-x-0 w-72 sm:w-80 lg:w-0 lg:border-r-0 shadow-none pointer-events-none"
+              ? `translate-x-0 ${chapter5Guided ? "w-[228px]" : "w-72 sm:w-80"} shadow-xl lg:shadow-none`
+              : `-translate-x-full lg:translate-x-0 ${chapter5Guided ? "w-[228px]" : "w-72 sm:w-80"} lg:w-0 lg:border-r-0 shadow-none pointer-events-none`
           }`}
+          data-chapter5-sidebar={chapter5Guided || undefined}
           aria-label="Lessons navigation drawer"
         >
-          <div className="w-72 sm:w-80 h-full flex flex-col justify-between shrink-0">
-            <div className="mb-2 px-5 pt-4 shrink-0 flex items-center justify-between border-b border-slate-100 dark:border-neutral-800 pb-3">
+          <div className={`${chapter5Guided ? "w-[228px]" : "w-72 sm:w-80"} h-full flex flex-col justify-between shrink-0`}>
+            <div className={`mb-2 ${chapter5Guided ? "px-3" : "px-5 border-b border-slate-100 dark:border-neutral-800"} pt-4 shrink-0 flex items-center justify-between pb-3`}>
               <Link
                 href={effectiveBackHref}
                 className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-neutral-400 hover:text-[#0F172A] dark:hover:text-white transition-colors duration-150"
@@ -1672,7 +1894,9 @@ export default function AcademyLessonPageLayout({
               </button>
             </div>
 
-            {currentNavIdx >= 0 ? (
+            {chapter5Guided ? (
+              <div className="px-4 pt-2 pb-1 text-xs font-medium text-slate-500 dark:text-slate-400">Chapter 5 · Partial Fractions</div>
+            ) : currentNavIdx >= 0 ? (
               <div className="mx-5 mb-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121212] border border-[#e1e1e2] dark:border-neutral-800 flex items-center justify-between text-[11px] font-medium text-slate-500 dark:text-neutral-400 shrink-0">
                 <span>Unit {currentNavIdx + 1} of {effectiveSideNavItems.length}</span>
                 <span className="flex items-center gap-1 text-slate-500 dark:text-neutral-400">
@@ -1682,8 +1906,8 @@ export default function AcademyLessonPageLayout({
               </div>
             ) : null}
 
-            <nav className="flex-1 min-h-0 overflow-y-auto divide-y divide-slate-100 dark:divide-neutral-800/80 pb-6">
-              {effectiveSideNavItems.map((item, idx) => {
+            <nav className={`flex-1 min-h-0 overflow-y-auto pb-6 ${chapter5Guided ? "px-2" : "divide-y divide-slate-100 dark:divide-neutral-800/80"}`}>
+              {chapter5Guided ? renderChapterLinks() : effectiveSideNavItems.map((item, idx) => {
                 const itemSlug = item.href.split("/").pop() || "";
                 const isUnifiedChapter = !chapter5Guided && activeTab === "unified" && !!chapterTopics && chapterTopics.length > 0;
                 const active = isUnifiedChapter ? itemSlug === activeTopicSlug : !!item.active;
@@ -1711,7 +1935,7 @@ export default function AcademyLessonPageLayout({
                 return (
                   <div key={`${item.href}-${idx}`} className="flex flex-col">
                     <div
-                      className={`group flex items-center justify-between py-3 px-4 transition-all ${
+                      className={`group flex items-center justify-between ${compactChapterOutline ? "py-2.5 px-3" : "py-3 px-4"} transition-all ${
                         active
                           ? "bg-slate-100/90 dark:bg-[#161616] text-[#0F172A] dark:text-white font-bold border-l-[3px] border-[#00D2B4]"
                           : "text-slate-700 dark:text-neutral-300 hover:bg-slate-50 dark:hover:bg-[#121212] hover:text-[#0F172A] dark:hover:text-white hover:pl-5"
@@ -1758,11 +1982,16 @@ export default function AcademyLessonPageLayout({
                               : "font-normal text-slate-700 group-hover:text-[#0F172A] transition-colors"
                           }`}
                         >
-                          {renderNavLabel(item.label)}
+                          {renderNavLabel(compactChapterOutline ? ({
+                            "5-1-partial-fractions-intro": "5.1 Introduction & Case I",
+                            "5-2-repeated-linear-factors": "5.2 Case II — Repeated linear factors",
+                            "5-3-irreducible-quadratic-factors": "5.3 Case III — Irreducible quadratics",
+                            "5-4-repeated-quadratic-factors": "5.4 Case IV — Repeated quadratics",
+                          } as Record<string, string>)[itemSlug] ?? item.label : item.label)}
                         </span>
                       </Link>
 
-                      {isItemCompleted ? (
+                      {isItemCompleted && !compactChapterOutline ? (
                         <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded shrink-0">
                           Done
                         </span>
@@ -1775,8 +2004,8 @@ export default function AcademyLessonPageLayout({
               })}
             </nav>
 
-            {/* Bottom Quick Links */}
-            <div className="mt-auto shrink-0 space-y-1 px-5 py-3 border-t border-slate-100 dark:border-slate-800">
+            {/* Bottom Quick Links (not in the compact Chapter 5 text reader) */}
+            {!chapter5Guided ? <div className="mt-auto shrink-0 space-y-1 px-4 py-3 border-t border-slate-100 dark:border-slate-800">
               <Link
                 href="/academy/exam-prep"
                 className="flex items-center gap-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-[#0F172A] transition-colors duration-150"
@@ -1798,7 +2027,7 @@ export default function AcademyLessonPageLayout({
                 <span className="material-symbols-outlined text-base text-[#00D2B4]">menu_book</span>
                 <span>Concept Book Index</span>
               </Link>
-            </div>
+            </div> : null}
           </div>
         </aside>
 
@@ -1817,7 +2046,7 @@ export default function AcademyLessonPageLayout({
                 }
               : undefined
           }
-          className={`relative min-h-0 min-w-0 flex-1 overflow-y-auto reader-font-${fontSize} ${
+          className={`relative min-h-0 min-w-0 flex-1 overflow-y-auto reader-font-${fontSize} ${compactChapterOutline ? "xl:flex xl:items-start" : ""} ${chapter5Guided && activeTab === "lecture" ? readingStyles.videoDashboardMain : ""} ${
             theme === "sepia"
               ? "bg-[#fbf7ee]"
               : theme === "midnight"
@@ -1825,12 +2054,20 @@ export default function AcademyLessonPageLayout({
                 : "bg-white"
           }`}
         >
+          {compactChapterOutline && activeTab !== "lecture" && leftNavOpen && !zenMode && !hasRightSplitPane ? (
+            <aside aria-label="Chapter contents" className={`hidden xl:block xl:sticky top-6 w-[260px] mt-6 ml-8 mb-6 border rounded-md shrink-0 self-start ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
+              <div className="border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide">Chapter 5 · Partial Fractions</div>
+              <nav aria-label="Chapter sections" className="px-2 py-1.5">{renderChapterLinks()}</nav>
+              <Link href={effectiveBackHref} className="block border-t border-current/10 px-3 py-2 text-[11px] hover:text-teal-700">‹ Mathematics (11th)</Link>
+            </aside>
+          ) : null}
           <div
+            data-chapter5-mode={chapter5Guided ? activeTab : undefined}
             style={{ fontFamily: 'var(--font-cosmo), "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
-            className="mx-auto w-full max-w-[1360px] px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16"
+            className={`mx-auto w-full max-w-[1360px] px-4 pt-6 pb-12 sm:px-6 md:px-8 md:pt-7 md:pb-16  ${compactChapterOutline ? "min-w-0 xl:flex-1" : ""} ${chapter5Guided && activeTab === "lecture" ? readingStyles.videoDashboardContent : ""}`} 
           >
             {/* ARTICLE HEADER */}
-            <header className="relative border-b border-[#e1e1e2] dark:border-[#2d3238] pb-4 mb-6">
+            {!(chapter5Guided && (activeTab === "unified" || activeTab === "exercise" || activeTab === "lecture")) ? <header className="relative border-b border-[#e1e1e2] dark:border-[#2d3238] pb-4 mb-6">
               <div className="flex items-center gap-2 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#2780e3] dark:text-[#6ea8fe]">
                 <span>{subjectDisplayName(subject)} • Class {gradeLabel.toUpperCase()}</span>
               </div>
@@ -1844,11 +2081,11 @@ export default function AcademyLessonPageLayout({
                   {headerDescription}
                 </p>
               ) : null}
-            </header>
+            </header> : null}
 
             {/* TAB: FULL GUIDE (Integrated deep intuition + textbook + examples + exercises) */}
             {activeTab === "unified" && chapter5Guided ? (
-              <Chapter5GuidedReader topic={currentTopicSlug} markdown={markdown} chapterTopics={chapterTopics} explanationMarkdown={explanationMarkdown} subtopics={subtopics} basePath={`${baseHref}/${categorySlug}`} />
+              <><div className="mx-auto max-w-[830px] xl:hidden mb-4">{renderCompactOutline("w-full max-w-[280px] [&_nav]:max-h-[168px]")}</div><Chapter5GuidedReader key={currentTopicSlug} topic={currentTopicSlug} markdown={markdown} chapterTopics={chapterTopics} explanationMarkdown={explanationMarkdown} basePath={`${baseHref}/${categorySlug}`} navigateSection={changeChapterSection} /></>
             ) : activeTab === "unified" ? (
               <div className="space-y-10">
 
@@ -2092,7 +2329,7 @@ export default function AcademyLessonPageLayout({
             ) : null}
 
             {/* TAB: PRACTICE (Worked Examples + Exercises) */}
-            {activeTab === "exercise" ? (
+            {activeTab === "exercise" && chapterPractice ? <Chapter5Practice data={chapterPractice} group={practiceGroup} onGroupChange={group => { if (group !== practiceGroup) chapter5Transition(() => { setPracticeGroup(group); setActiveTocId(null); mainRef.current?.scrollTo({ top: 0, behavior: "instant" }); }); }} mobileOutline={renderCompactOutline("xl:hidden mb-4 w-full max-w-[300px]")} /> : activeTab === "exercise" ? (
               <div className="space-y-10">
                 {examples && examples.length > 0 ? (
                   <section className="space-y-4">
@@ -2232,7 +2469,7 @@ export default function AcademyLessonPageLayout({
             ) : null}
 
             {/* TAB 4: LECTURE VIDEO */}
-            {activeTab === "lecture" && video ? (
+            {activeTab === "lecture" && chapter5Guided ? <Chapter5VideoLessons chapterTopics={chapterTopics} basePath={`${baseHref}/${categorySlug}`} navigateSection={changeChapterSection} /> : activeTab === "lecture" && video ? (
               <div className="space-y-6">
                 <div id="lecture-player" className="scroll-mt-24">
                   <AcademyVideoCard
@@ -2267,8 +2504,8 @@ export default function AcademyLessonPageLayout({
               </div>
             ) : null}
 
-            {/* Discussion & Community Comments Section */}
-            <div className="mt-12">
+            {/* Discussion stays in the reading view; the video dashboard is a fixed workspace. */}
+            {!(chapter5Guided && activeTab === "lecture") && <div className="mt-12">
               <LessonDiscussion
                 key={`academy_${grade}_${subject}_${categorySlug}_${currentTopicSlug}`}
                 lessonKey={`academy_${grade}_${subject}_${categorySlug}_${currentTopicSlug}`}
@@ -2277,10 +2514,10 @@ export default function AcademyLessonPageLayout({
                 tabLabel="Lesson"
                 theme={theme}
               />
-            </div>
+            </div>}
 
             {/* Rich Next / Previous Lesson Progression Cards */}
-            {!(chapter5Guided && activeTab === "unified") ? (footerNav ?? (
+            {!(chapter5Guided && (activeTab === "unified" || activeTab === "exercise" || activeTab === "lecture")) ? (footerNav ?? (
               <div className="mt-8 grid grid-cols-1 gap-4 pt-8 border-t border-slate-200 sm:grid-cols-2">
                 {prevNav ? (
                   <Link
@@ -2320,6 +2557,7 @@ export default function AcademyLessonPageLayout({
               </div>
             )) : null}
           </div>
+          {compactChapterOutline && activeTab !== "lecture" && !zenMode ? renderCompactOutline("hidden xl:block xl:sticky top-6 w-[228px] mt-6 mr-8 mb-6 [&_nav]:max-h-[min(360px,calc(100vh-150px))]") : null}
         </main>
 
         {/* Split Screen Textbook Resizer & Companion / Real Book Panel */}
@@ -2508,7 +2746,7 @@ export default function AcademyLessonPageLayout({
         ) : null}
 
         {/* Right Drawer Backdrop (Mobile only) */}
-        {rightTocOpen ? (
+        {rightTocOpen && !compactChapterOutline ? (
           <div
             className="fixed inset-0 top-[100px] z-40 bg-black/5 lg:hidden"
             onClick={() => setRightTocOpen(false)}
@@ -2517,7 +2755,7 @@ export default function AcademyLessonPageLayout({
         ) : null}
 
         {/* Right Dynamic Outline Drawer (TOC) */}
-        <aside
+        {compactChapterOutline ? null : <aside
           className={`fixed lg:relative right-0 top-[100px] lg:top-0 z-50 lg:z-10 flex h-[calc(100vh-100px)] lg:h-full flex-col border-l transition-all duration-300 ease-in-out shrink-0 overflow-hidden ${
             zenMode ? "hidden!" : ""
           } ${
@@ -2768,7 +3006,7 @@ export default function AcademyLessonPageLayout({
               </a>
             </div>
           </div>
-        </aside>
+        </aside>}
 
         {/* Floating Zen Focus Mode Exit Pill */}
         {zenMode ? (

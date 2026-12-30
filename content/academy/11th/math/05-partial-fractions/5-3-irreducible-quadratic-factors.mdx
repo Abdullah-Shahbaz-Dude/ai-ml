@@ -6,77 +6,141 @@ order: 3
 
 ## Case III: Non-Repeated Irreducible Quadratic Factors
 
-Defines irreducible quadratic factors (such as $x^{2} + x + 1$ and $x^{2} + 3$) over the real numbers, explains geometrically why their numerator is linear (Ax + B), and shows how to solve them cleanly.
+In Cases I and II, we found the real linear factors of the denominator and gave each factor its own partial fraction. Let us try that same idea with a quadratic.
+
+Compare $x^2-1$ and $x^2+1$. They look almost identical. Can we break both into real linear factors? Look at where their curves meet the horizontal axis.
+
+![A student compares two parabolas: x squared minus one crosses the horizontal axis, while x squared plus one remains above it.](/academy/11th/math/05-partial-fractions/figures/case-three-irreducible-student.svg)
+
+The first curve crosses zero at two real roots, so the familiar factorization $(x-1)(x+1)$ works. The second never reaches zero. There is no real linear factor to split it into, so we must leave $x^2+1$ intact.
 
 ### What Is an Irreducible Quadratic Factor?
 
-A quadratic factor $ax^{2} + bx + c$ ($a \ne 0$) is called irreducible over the real numbers $\mathbb{R}$ if it cannot be factored into real linear factors — which happens exactly when its discriminant is negative: Δ = $b^{2} - 4ac < 0$. Classic examples are $x^{2} + x + 1$ (Δ = $1 - 4 = -3 < 0$) and $x^{2} + 3$ (Δ = $0 - 12 = -12 < 0$). By contrast, $x^{2} - 1$ has Δ = $4 > 0$, so it splits into (x − 1)(x + 1) and belongs to Case I.
+A quadratic $ax^2+bx+c$, with $a\ne0$, is irreducible over the real numbers if it cannot be factored into two linear factors with real coefficients. How can we recognize this without drawing a graph each time? The discriminant tells us how many real roots the quadratic has:
 
-When a non-repeated irreducible quadratic factor ($ax^{2} + bx + c$) appears in Q(x), its corresponding partial fraction takes a linear numerator (Ax + B) — one degree lower than the quadratic denominator:
+$$
+\Delta=b^2-4ac
+$$
 
-Corresponding Partial Fraction Form:   $\frac{Ax + B}{ax^{2} + bx + c}$,     where  $b^{2} - 4ac < 0$
+- **Case I:** $\Delta>0$ — Two distinct real roots; two different linear factors.
+- **Case II:** $\Delta=0$ — One repeated real root; a repeated linear factor.
+- **Case III:** $\Delta<0$ — No real roots; the quadratic remains irreducible.
 
-:::note
+:::details{title="Visual comparison: reducible and irreducible quadratic factors"}
 
-**Does the quadratic meet the x-axis?**
-
-| Quadratic | Discriminant | Real roots |
-| --- | --- | --- |
-| $x^2-1$ | $4$ | $-1,1$ |
-| $x^2+x+1$ | $-3$ | None |
-| $x^2+3$ | $-12$ | None |
-
-Irreducible quadratics have no real roots. Their partial fractions use linear numerators $Ax+B$.
-
-$x^{2} - 1$ crosses the x-axis twice (two real poles), while $x^{2} + x + 1$ and $x^{2} + 3$ float strictly above $y = 0$, yielding smooth bell and wave terms from Ax + B.
+![Two algebraic paths compare x squared minus 1 with x squared plus 1: real roots lead to linear factors; no real roots means the quadratic stays intact.](/academy/11th/math/05-partial-fractions/figures/case-three-factorization-comparison.svg)
 
 :::
 
-Because an irreducible quadratic has no real root, you cannot plug in a zero to eliminate it directly. Instead, plug in any real roots from accompanying linear factors first (to grab their constants instantly), then expand and equate coefficients of matching powers of x (Equal Polynomials Theorem) to find A and B.
-
-:::note
-
-**The quadratic templates**
-
-| Case | Decomposition form |
-| --- | --- |
-| III: distinct irreducible quadratic | $\frac{A}{x+3}+\frac{Bx+C}{x^2+1}$ |
-| IV: repeated irreducible quadratic | $\frac{Ax+B}{x^2+1}+\frac{Cx+D}{(x^2+1)^2}$ |
-
-Check $\Delta=b^2-4ac<0$ before using these templates.
-
-Exact templates for non-repeated and repeated irreducible quadratic factors, plus sum/difference of cubes.
-
-:::
-
-**Interactive Visual · Case III Smooth Quadratic Term vs Linear Pole**
-
-#### Case III Decomposition: Smooth Irreducible Quadratic vs Linear Pole
-
-Slide c in 1/\[(x − 1)($x^{2} + c$)\] to compare irreducible $x^{2} + c$ ($c > 0$, smooth!) against the pole at $x = 1$
-
-:::sim{type="partial-fractions" preset="u5_quadratic_decomp"}
-:::
-
-Because $x^{2} + c > 0$ everywhere when $c > 0$, the golden quadratic component stays completely smooth and finite with zero vertical asymptotes, leaving only the single pole at $x = 1$!
-
-### Key formulas
+Use the same test on the two examples in the textbook:
 
 $$
-Irreducible test over \mathbb{R}: \Delta = b^{2} - 4ac < 0 (e.g., x^{2} + x + 1, x^{2} + 3, x^{2} + 1)
+x^2+x+1:\quad \Delta=1-4=-3<0
 $$
 
 $$
-\text{Case III term:}\;\; \frac{Ax + B}{ax^{2} + bx + c}
+x^2+3:\quad \Delta=0-12=-12<0
+$$
+
+![Actual graphs of both textbook quadratics. The minimum of x squared plus x plus 1 is three quarters and the minimum of x squared plus 3 is three; neither crosses zero.](/academy/11th/math/05-partial-fractions/figures/case-three-textbook-quadratics.svg)
+
+Both have a negative discriminant, so they remain intact when we resolve a rational fraction.
+
+### What Can Go Above an Irreducible Quadratic?
+
+In Cases I and II, every linear factor received a constant numerator. Now we have a new type of factor: a quadratic that cannot be split into real linear factors. We must keep it intact. But can we still use the same constant-numerator rule?
+
+Consider this proper rational fraction:
+
+$$
+\frac{2x+1}{x^2+1}
+$$
+
+Its denominator is irreducible. Suppose a student tries to use a constant $B$, just as before:
+
+$$
+\frac{2x+1}{x^2+1}\overset{?}{=}\frac{B}{x^2+1}
+$$
+
+For this proposed decomposition to be valid, it must be an **identity**: both sides must agree for every real value of $x$, not just one selected value. Since $x^2+1>0$ for all real $x$, we can multiply both sides by the common denominator without changing the equality.
+
+$$
+\cancel{(x^2+1)}\cdot\frac{2x+1}{\cancel{x^2+1}}
+\overset{?}{=}
+\cancel{(x^2+1)}\cdot\frac{B}{\cancel{x^2+1}}
 $$
 
 $$
-\text{Sum / difference of cubes:}\;\; x^{3} \pm a^{3} = (x \pm a)(x^{2} \mp ax + a^{2})
+2x+1\overset{?}{=}B
 $$
 
-:::intuition
+Let us test this proposed identity at two different values of $x$.
 
-**Easy intuition:** Check Δ = $b^{2} - 4ac$ before assuming a quadratic is irreducible! When Δ &lt; 0, its parabola never hits zero, so its top term is always a smooth linear blend Ax + B.
+![Two substitutions into the same numerator: at x=0 the required constant is 1; at x=1 the required constant is 3. The same constant cannot satisfy both.](/academy/11th/math/05-partial-fractions/figures/case-three-constant-contradiction.svg)
+
+If we choose $B=1$, the equality works at $x=0$ but fails at $x=1$. If we choose $B=3$, the reverse happens. A partial fraction must reproduce the original expression at **every** allowed input, so neither choice is valid. The numerator must be able to change as $x$ changes.
+
+**How could we discover a better numerator?**
+
+Look at the original numerator $2x+1$. It is built from two independent kinds of terms: an $x$-term and a constant term. Our earlier guess $B$ gives us only the constant. Rather than guess another number, we can introduce a separate unknown multiplier $A$ to supply the missing $x$-term.
+
+![The numerator has two x-tiles and one unit tile. A constant supplies only the unit part; the additional Ax term supplies the x-part. Together, Ax and B reproduce both kinds of terms.](/academy/11th/math/05-partial-fractions/figures/case-three-discover-linear-numerator.svg)
+
+The denominator has degree two, so a proper numerator may contain terms of degree one and degree zero, but not a nonzero $x^2$ term. Therefore $Ax+B$ is not an arbitrary guess: it is the most general proper numerator for a quadratic denominator. The two coefficients give us exactly the flexibility we need to match the two kinds of terms independently.
+
+**What if we test this new form?**
+
+Our new proposed form is
+
+$$
+\frac{2x+1}{x^2+1}\overset{?}{=}\frac{Ax+B}{x^2+1}
+$$
+
+After clearing the common denominator:
+
+$$
+2x+1\overset{?}{=}Ax+B
+$$
+
+Use the very same two inputs that caused the contradiction before:
+
+$$
+\begin{aligned}
+x=0:&\quad 1=B\\
+x=1:&\quad 3=A+B\\[3pt]
+&\quad A=3-1=2
+\end{aligned}
+$$
+
+Now substitute $A=2$ and $B=1$ back into the proposed numerator. We get $2x+1=2x+1$, an identity for every real $x$. The new term has resolved the contradiction!
+
+We can see the difference geometrically as well: the constant is a horizontal line, while the new $Ax$ term lets the line change with $x$. Compare the graphs of the **numerators only**, not the entire fractions.
+
+![The target numerator 2x+1 is a sloping line. A constant only moves a horizontal line vertically; allowing Ax+B matches its slope and intercept exactly.](/academy/11th/math/05-partial-fractions/figures/case-three-numerator-degree.svg)
+
+On the left, changing $B$ moves the horizontal line up or down, but it cannot follow the target's slope. On the right, $A=2$ controls the slope and $B=1$ controls the vertical intercept, so the two lines coincide. We need both coefficients to represent any linear numerator, including a constant when $A=0$.
+
+For each non-repeated irreducible quadratic factor, the book's partial fraction form is
+
+$$
+\frac{Ax+B}{ax^2+bx+c},\qquad b^2-4ac<0
+$$
+
+Here $A$ and $B$ are the unknown numbers we will find. If a polynomial contains several *distinct* irreducible quadratics, each one gets its own linear numerator.
+
+:::details{title="Extra explanation: recognizing a sum or difference of cubes"}
+
+A cubic may also hide a linear factor and a quadratic. The factoring identities are
+
+$$
+x^3+a^3=(x+a)(x^2-ax+a^2)
+$$
+
+$$
+x^3-a^3=(x-a)(x^2+ax+a^2)
+$$
+
+For example, $x^3+1=(x+1)(x^2-x+1)$. The quadratic has discriminant $-3$, so its partial fraction has a linear numerator. This is the method used later in Exercise 5.2, Question 4.
 
 :::
 
@@ -86,27 +150,52 @@ $$
 
 Resolve $\frac{3x - 11}{(x^{2} + 1)(x + 3)}$ into partial fractions.
 
-:::note
-
-Case III decomposition resolved via the real linear root $x = -3$ plus coefficient matching.
-
-:::
 
 **Solution**
 
-1. Since $x^{2} + 1$ has Δ = $-4 < 0$, it is irreducible over $\mathbb{R}$. Proper fraction (deg $1 < deg$ 3).
+The denominator contains two different kinds of factors: the familiar linear factor $x+3$ and the irreducible quadratic $x^2+1$.
 
-2. Suppose (3x − 11)/\[($x^{2} + 1$)(x + 3)\] = $\frac{Ax + B}{x^{2} + 1} + \frac{C}{x + 3}$.
+$$
+\Delta_{x^2+1}=0^2-4(1)(1)=-4<0
+$$
 
-3. Clear denominator: $3x - 11 = (Ax + B)(x + 3) + C(x^{2} + 1)$  … (i).
+Combine the two rules. Give the quadratic its linear numerator $Ax+B$ and the linear factor its constant numerator $C$.
 
-4. Expand: $3x - 11 = (A + C)x^{2} + (3A + B)x + (3B + C)$  … (ii).
+![The quadratic factor gets Ax plus B, and the separate linear factor gets C.](/academy/11th/math/05-partial-fractions/figures/case-three-mixed-factors.svg)
 
-5. Put $x = -3$ in (i): $-9 - 11 = C(9 + 1) \Rightarrow -20 = 10C \Rightarrow C = -2$.
+$$
+\frac{3x-11}{(x^2+1)(x+3)}=\frac{Ax+B}{x^2+1}+\frac{C}{x+3}
+$$
 
-6. Equate $x^{2}$ in (ii): $0 = A + C \Rightarrow A = -C = 2$.
+Clear and expand:
 
-7. Equate x in (ii): $3 = 3A + B \Rightarrow B = 3 - 6 = -3$.
+$$
+3x-11=(Ax+B)(x+3)+C(x^2+1)
+$$
+
+$$
+3x-11=(A+C)x^2+(3A+B)x+(3B+C)
+$$
+
+:::details{title="Why? | Put x = −3 to find C."}
+
+The $(x+3)$ term vanishes, leaving only $C$. Although $x=-3$ is excluded from the original rational fraction, the cleared polynomial identity holds for all real $x$, including $-3$. We are substituting into the identity, not into the original fraction.
+
+:::
+
+$$
+-9-11=C(9+1)\quad\Rightarrow\quad C=-2
+$$
+
+Compare coefficients to find $A$ and $B$:
+
+$$
+0=A+C\quad\Rightarrow\quad A=2
+$$
+
+$$
+3=3A+B\quad\Rightarrow\quad B=3-6=-3
+$$
 
 :::important
 
@@ -118,11 +207,6 @@ $$
 
 :::
 
-:::note
-
-Supporting Visual · Exact graph sum of one vertical pole $-\frac{2}{x + 3}$ and one smooth finite wave $\frac{2x - 3}{x^{2} + 1}$.
-
-:::
 
 :::tip
 
@@ -130,38 +214,115 @@ Supporting Visual · Exact graph sum of one vertical pole $-\frac{2}{x + 3}$ and
 
 :::
 
-#### Case III Decomposition: Smooth Irreducible Quadratic vs Linear Pole
+:::details{title="Visual intuition: what the answer means"}
 
-Slide c in 1/\[(x − 1)($x^{2} + c$)\] to compare irreducible $x^{2} + c$ ($c > 0$, smooth!) against the pole at $x = 1$
+A linear denominator needs a constant numerator; an irreducible quadratic needs a linear numerator.
 
-:::sim{type="partial-fractions" preset="u5_quadratic_decomp"}
+At $x=0$, the colored parts add to the original fraction’s value. Positive contributions increase the total; negative ones decrease it.
+
+![A student compares the signed contributions of Example 6, ending at -11/3.](/academy/11th/math/05-partial-fractions/figures/example-6-signed-contributions.svg)
+
+$$
+-3 - \frac{2}{3}=-\frac{11}{3}
+$$
+
+The quadratic part is smooth everywhere because x² + 1 never vanishes. The linear part alone produces the vertical asymptote at x = −3.
+
+![The actual original fraction and each of its partial fractions, with the same input marked.](/academy/11th/math/05-partial-fractions/figures/example-6-actual-graph.svg)
+
+The purple curve is the sum of the colored parts at each allowed input, not a sum of different horizontal positions.
+
 :::
-
-Because $x^{2} + c > 0$ everywhere when $c > 0$, the golden quadratic component stays completely smooth and finite with zero vertical asymptotes, leaving only the single pole at $x = 1$!
 
 ### Example 7 — Case III — Two Irreducible Quadratics (Completing the Square)
 
 Resolve $\frac{4x^{2} + 8x}{x^{4} + 2x^{2} + 9}$ into partial fractions.
 
-:::note
-
-Completing the square on $x^{4} + 2x^{2} + 9$ with numerically verified signs.
-
-:::
 
 **Solution**
 
-1. Factor denominator by completing the square: $x^{4} + 2x^{2} + 9 = (x^{4} + 6x^{2} + 9) - 4x^{2} = (x^{2} + 3)^{2} - (2x)^{2} = (x^{2} + 2x + 3)(x^{2} - 2x + 3)$.
+:::details{title="Why? | Recognize the hidden quadratic factors."}
 
-2. Both quadratics have Δ = $-8 < 0$ (irreducible). Set up $\frac{Ax + B}{x^{2} + 2x + 3} + \frac{Cx + D}{x^{2} - 2x + 3}$.
+The first and last terms, $x^4$ and $9$, are both squares. They suggest trying $(x^2+3)^2$. Its middle term is $6x^2$, whereas the given polynomial contains $2x^2$. The extra $4x^2$ is itself a square, so subtracting it creates a difference of two squares and exposes the factors.
 
-3. Clear denominator: $4x^{2} + 8x = (Ax + B)(x^{2} - 2x + 3) + (Cx + D)(x^{2} + 2x + 3)$.
+:::
 
-4. Equate coefficients: $x^{3} \Rightarrow A + C = 0$ ($C = -A$); $x^{0} \Rightarrow 3B + 3D = 0$ ($D = -B$).
+$$
+(x^2+3)^2=x^4+6x^2+9
+$$
 
-5. Substitute $C = -A$, $D = -B$ into $x^{2}$ and $x^{1}$ equations: $x^{2} \Rightarrow -2A + B - 2A - B = 4 \Rightarrow -4A = 4 \Rightarrow A = -1$; $x^{1} \Rightarrow 3A - 2B - 3A - 2B = 8 \Rightarrow -4B = 8 \Rightarrow B = -2$.
+Subtract the extra $4x^2$:
 
-6. Thus $C = 1$ and $D = 2$. Sign Check at $x = 1$: $LHS = \frac{12}{12}$ = +1; $RHS = -\frac{3}{6} + \frac{3}{2} = -0.5 + 1.5$ = +1 ✓ (watch carefully not to flip A, B, C, D signs!).
+$$
+\begin{aligned}
+x^4+2x^2+9
+&=x^4+6x^2+9-4x^2\\
+&=(x^2+3)^2-(2x)^2
+\end{aligned}
+$$
+
+Now the difference-of-squares identity reveals two quadratic factors.
+
+![The quartic becomes a difference of squares and splits into two irreducible quadratic factors.](/academy/11th/math/05-partial-fractions/figures/case-three-quartic-factor.svg)
+
+$$
+(x^2+3)^2-(2x)^2=(x^2+2x+3)(x^2-2x+3)
+$$
+
+Both quadratics have discriminant $\Delta=(\pm 2)^2-4(1)(3)=-8<0$. They are distinct irreducible factors, so each receives its own linear numerator.
+
+Assign partial fractions:
+
+$$
+\frac{4x^2+8x}{(x^2+2x+3)(x^2-2x+3)}=\frac{Ax+B}{x^2+2x+3}+\frac{Cx+D}{x^2-2x+3}
+$$
+
+Clear and compare coefficients:
+
+$$
+4x^2+8x=(Ax+B)(x^2-2x+3)+(Cx+D)(x^2+2x+3)
+$$
+
+$$
+4x^2+8x=(A+C)x^3+(-2A+B+2C+D)x^2+(3A-2B+3C+2D)x+3B+3D
+$$
+
+Equate the coefficients of $x^3$, $x^2$, $x$ and the constant term, respectively:
+
+$$
+\begin{aligned}
+A+C&=0\\
+-2A+B+2C+D&=4\\
+3A-2B+3C+2D&=8\\
+3B+3D&=0
+\end{aligned}
+$$
+
+From the first and fourth equations:
+
+$$
+C=-A,\qquad D=-B
+$$
+
+Find A and B:
+
+$$
+-2A+B+2C+D=4\quad\Rightarrow\quad -4A=4\quad\Rightarrow\quad A=-1
+$$
+
+$$
+3A-2B+3C+2D=8\quad\Rightarrow\quad -4B=8\quad\Rightarrow\quad B=-2
+$$
+
+$$
+C=1,\qquad D=2
+$$
+
+Check at x = 1:
+
+$$
+\frac{12}{12}=1,\qquad -\frac36+\frac32=1
+$$
 
 :::important
 
@@ -173,23 +334,30 @@ $$
 
 :::
 
-:::note
-
-Supporting Visual · Area proof of $(x^{2} + 3)^{2} - (2x)^{2}$ plus numerical sign verification at $x = 1$.
-
-:::
 
 :::tip
 
-**Easy tip:** Add and subtract $4x^{2}$ to rewrite $x^{4} + 2x^{2} + 9$ as $(x^{2} + 3)^{2} - (2x)^{2}$ whenever a quartic has no odd powers!
+**Sign check:** The textbook’s printed final signs in Example 7 are reversed. Substituting $x=1$ confirms the corrected answer above: $-\frac12+\frac32=1$, matching the original fraction.
 
 :::
 
-#### Case III Decomposition: Smooth Irreducible Quadratic vs Linear Pole
+:::details{title="Visual intuition: what the answer means"}
 
-Slide c in 1/\[(x − 1)($x^{2} + c$)\] to compare irreducible $x^{2} + c$ ($c > 0$, smooth!) against the pole at $x = 1$
+Completing the square exposes two irreducible quadratic factors hidden in the quartic.
 
-:::sim{type="partial-fractions" preset="u5_quadratic_decomp"}
+At $x=1$, the colored parts add to the original fraction’s value. Positive contributions increase the total; negative ones decrease it.
+
+![A student compares the signed contributions of Example 7, ending at 1.](/academy/11th/math/05-partial-fractions/figures/example-7-signed-contributions.svg)
+
+$$
+-\frac{1}{2} + \frac{3}{2}=1
+$$
+
+Both quadratics stay positive for every real input, so neither component has a vertical asymptote. At x = 1, the negative and positive components partly cancel to leave a positive total.
+
+![The actual original fraction and each of its partial fractions, with the same input marked.](/academy/11th/math/05-partial-fractions/figures/example-7-actual-graph.svg)
+
+The purple curve is the sum of the colored parts at each allowed input, not a sum of different horizontal positions.
+
 :::
 
-Because $x^{2} + c > 0$ everywhere when $c > 0$, the golden quadratic component stays completely smooth and finite with zero vertical asymptotes, leaving only the single pole at $x = 1$!

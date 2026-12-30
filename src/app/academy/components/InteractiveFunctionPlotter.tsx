@@ -27,6 +27,7 @@ export type InteractiveFunctionPlotterProps = {
   points?: string;
   xsym?: number;
   color?: string;
+  stableLegend?: boolean;
 };
 
 const CURVE_COLORS = ["#2780e3", "#3fb618", "#e50033", "#ff7518", "#6f42c1"];
@@ -262,6 +263,7 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
   points,
   xsym,
   color,
+  stableLegend = false,
 }: InteractiveFunctionPlotterProps) {
   const [view, setView] = useState({ zoom: 1, panX: 0, panY: 0 });
   const [isDragging, setIsDragging] = useState(false);
@@ -480,8 +482,8 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
 
   return (
     <div className="my-3 rounded-[0.375rem] border border-[#e1e1e2] dark:border-neutral-800 bg-[#f8f9fa] dark:bg-[#16181c] overflow-hidden max-w-[740px]">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[#ffffff] dark:bg-neutral-900 border-b border-[#e1e1e2] dark:border-neutral-800">
-        <div className="flex flex-wrap items-center gap-3 text-[12px]">
+      <div data-plot-toolbar className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-[#ffffff] dark:bg-neutral-900 border-b border-[#e1e1e2] dark:border-neutral-800">
+        <div data-plot-legend className="flex flex-wrap items-center gap-3 text-[12px]">
           {title ? (
             <span className="font-semibold text-[#373a3c] dark:text-slate-200">
               {title}
@@ -490,6 +492,7 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
           {curves.map((c, i) => (
             <span
               key={`leg-${i}`}
+              data-plot-legend-item
               className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-[#373a3c] dark:text-slate-300"
             >
               <span
@@ -500,7 +503,11 @@ const InteractiveFunctionPlotter = memo(function InteractiveFunctionPlotter({
                 }}
               />
               <span>{c.label}</span>
-              {hoverX !== null && !isDragging ? (
+              {stableLegend ? (
+                <span data-plot-legend-value className="text-[#6c757d] dark:text-slate-400">
+                  {hoverX !== null && !isDragging ? `(${formatNum(hoverX)}, ${formatNum(c.fn(hoverX))})` : "—"}
+                </span>
+              ) : hoverX !== null && !isDragging ? (
                 <span className="text-[#6c757d] dark:text-slate-400">
                   ({formatNum(hoverX)}, {formatNum(c.fn(hoverX))})
                 </span>

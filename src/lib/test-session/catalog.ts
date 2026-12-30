@@ -24,6 +24,7 @@ import {
   type HighYieldQuestion,
   type RadarCatalog,
   type RadarChapter,
+  type PracticeQuestion,
 } from "./types";
 
 type AcademyQuestion = {
@@ -129,6 +130,19 @@ export function listAcademyChapters(grade: GradeId, subject: AcademySubjectSlug)
         : fallbackTitle;
       const slug = folder.replace(/^\d+[-_.\s]+/, "");
       const firstLesson = mod.lessons[0];
+      // Load each saved exercise file once. A numbered record counts once, even
+      // if it includes multiple subparts or choices.
+      const questionFiles = academyReaddirSync(grade, subject, folder)
+        .filter(entry=>entry.isFile() && entry.name.endsWith(".questions.json"))
+        .map(entry=>entry.name);
+      const questionsByFile = new Map(questionFiles.map(file=>[file,loadQuestionFile(grade,subject,folder,file)]));
+      const storedQuestions: PracticeQuestion[] = [...questionsByFile.entries()].flatMap(([file,questions])=>questions.flatMap((question,index)=>{
+        const parts = (Array.isArray(question.parts)?question.parts:[]).filter(part=>typeof part.text==="string" && part.text.trim()).map((part,i)=>({label:part.label || String(i+1), text:part.text!}));
+        const statement = typeof question.statement==="string" ? question.statement.trim() : "";
+        if(!statement && !parts.length) return [];
+        return [{id:`${folder}/${file}/${index+1}`,chapterNo,chapterTitle:title,statement,parts,multipleChoice:file.includes("multiple-choice") && parts.length>=2}];
+      }));
+      const storedQuestionCount = storedQuestions.length;
 
       return {
         chapterNo,
@@ -137,12 +151,14 @@ export function listAcademyChapters(grade: GradeId, subject: AcademySubjectSlug)
         title,
         academyHref: `/academy/${grade}/${subject}/${slug}`,
         lessonHref: firstLesson?.href ?? `/academy/${grade}/${subject}`,
-        shorts: loadQuestionFile(grade, subject, folder, "questions-short-answer.questions.json"),
-        mcqs: loadQuestionFile(grade, subject, folder, "questions-multiple-choice.questions.json"),
-        numericals: loadQuestionFile(grade, subject, folder, "questions-numerical-problems.questions.json"),
+        storedQuestionCount,
+        storedQuestions,
+        shorts: questionsByFile.get("questions-short-answer.questions.json") ?? [],
+        mcqs: questionsByFile.get("questions-multiple-choice.questions.json") ?? [],
+        numericals: questionsByFile.get("questions-numerical-problems.questions.json") ?? [],
         longs: [
-          ...loadQuestionFile(grade, subject, folder, "questions-comprehensive.questions.json"),
-          ...loadQuestionFile(grade, subject, folder, "questions-constructed-response.questions.json"),
+          ...(questionsByFile.get("questions-comprehensive.questions.json") ?? []),
+          ...(questionsByFile.get("questions-constructed-response.questions.json") ?? []),
         ],
       };
     })
@@ -340,6 +356,15 @@ function scoreChapter(params: {
   };
 }
 
+export function uniquePracticeQuestions(chapters: ReturnType<typeof listAcademyChapters>): PracticeQuestion[] {
+  const seen = new Set<string>();
+  return chapters.flatMap(chapter=>chapter.storedQuestions).filter(question=>{
+    const key = JSON.stringify([question.statement,...question.parts.map(part=>part.text)].map(value=>value.trim().replace(/\s+/g," ").toLowerCase()));
+    if(seen.has(key)) return false;
+    seen.add(key);return true;
+  });
+}
+
 export function buildRadarCatalog(params: {
   board: BoardId;
   grade: GradeId;
@@ -388,7 +413,8 @@ export function buildRadarCatalog(params: {
       pairingHint,
       unlocked,
       highYieldQuestions: unlocked ? highYield : [],
-      lockedQuestionCount: unlocked ? 0 : Math.max(highYield.length, 4),
+      questionCount: chapter.storedQuestionCount,
+      lockedQuestionCount: unlocked ? 0 : highYield.length,
     };
   });
 
@@ -405,5 +431,6 @@ export function buildRadarCatalog(params: {
     freeChapterCount: FREE_CHAPTER_COUNT,
     isPro: params.isPro,
     chapters: radar,
+    practiceQuestionCount: uniquePracticeQuestions(chapters).length,
   };
 }

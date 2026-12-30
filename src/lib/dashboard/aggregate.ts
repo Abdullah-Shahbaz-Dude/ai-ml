@@ -20,6 +20,7 @@ import {
   readVisitsSafe,
   storageKeysPresent,
 } from "./storage";
+import { classMatches, boardMatches, type StudyScope } from "./toolRoutes";
 import type {
   DashboardMockAttempt,
   DashboardNextAction,
@@ -45,11 +46,10 @@ function chapterPracticeHref(grade: string): string {
   return `/academy/exam-prep?grade=${grade}`;
 }
 
-function collectWeakTopics(grade: string): DashboardWeakTopic[] {
-  const quizzes = readQuizzesSafe();
-  const mistakes = readMistakeItems();
-  const tutor = readTutorSnapshot();
-  const visits = readVisitsSafe();
+function collectWeakTopics({grade,board}: StudyScope): DashboardWeakTopic[] {
+  const quizzes = readQuizzesSafe().filter(item => classMatches(item.classLevel,grade) && boardMatches(item.board,board));
+  const mistakes = readMistakeItems().filter(item => classMatches(item.classLevel ?? item.grade,grade) && boardMatches(item.board,board));
+  const visits = readVisitsSafe().filter(item => classMatches(item.grade,grade));
   const chapterMap = new Map<string, { subject: string; correct: number; total: number }>();
 
   for (const attempt of quizzes) {
@@ -82,6 +82,7 @@ function collectWeakTopics(grade: string): DashboardWeakTopic[] {
     }));
 
   const fromMocks: DashboardWeakTopic[] = readTestSessionHistory()
+    .filter(item => classMatches(item.classLevel ?? item.grade,grade) && boardMatches(item.board,board))
     .filter((item) => (item.percentage ?? item.score ?? 100) < 70)
     .slice(0, 3)
     .map((item, index) => ({
@@ -104,22 +105,8 @@ function collectWeakTopics(grade: string): DashboardWeakTopic[] {
     practiceHref: "/mistakes",
   }));
 
-  const fromTutor: DashboardWeakTopic[] = tutor.lastUserDoubt
-    ? [
-        {
-          id: "tutor-latest",
-          topic: tutor.lastUserDoubt,
-          subject: "AI Tutor",
-          reason: "This is the latest doubt saved on this device.",
-          source: "ai-tutor",
-          href: "/ai-tutor",
-          practiceHref: "/ai-tutor",
-        },
-      ]
-    : [];
-
   const merged: DashboardWeakTopic[] = [];
-  for (const topic of [...fromQuizzes, ...fromMocks, ...fromMistakes, ...fromTutor]) {
+  for (const topic of [...fromQuizzes, ...fromMocks, ...fromMistakes]) {
     if (merged.some((item) => item.topic.toLowerCase() === topic.topic.toLowerCase())) continue;
     merged.push(topic);
     if (merged.length >= 5) break;
@@ -140,8 +127,8 @@ function collectWeakTopics(grade: string): DashboardWeakTopic[] {
   return merged.slice(0, 5);
 }
 
-function collectMockHistory(): DashboardMockAttempt[] {
-  const quizzes = readQuizzesSafe()
+function collectMockHistory({grade,board}: StudyScope): DashboardMockAttempt[] {
+  const quizzes = readQuizzesSafe().filter(item => classMatches(item.classLevel,grade) && boardMatches(item.board,board))
     .slice()
     .reverse()
     .map((attempt) => ({
@@ -153,7 +140,7 @@ function collectMockHistory(): DashboardMockAttempt[] {
       kind: attempt.kind,
     }));
 
-  const tests = readTestSessionHistory().map((item, index) => ({
+  const tests = readTestSessionHistory().filter(item => classMatches(item.classLevel ?? item.grade,grade) && boardMatches(item.board,board)).map((item, index) => ({
     id: `test-${index}-${item.finishedAt ?? index}`,
     title: item.title || item.chapter || "Board test session",
     subject: subjectLabel(item.subject || "physics"),
@@ -194,15 +181,6 @@ function pickNextAction(params: {
   }
   if (params.streakDays === 0) {
     return { title: "Start with a short chapter diagnostic", detail: "Complete a practice quiz to identify the topics that need your attention.", href: "/academy/exam-prep", cta: "Find a practice quiz", minutes: 10 };
-  }
-  if (params.practicalCount === 0) {
-    return {
-      title: "Run a 5-min Vernier Calipers Viva",
-      detail: "Board practicals reward least count, zero error, and a calm spoken explanation.",
-      href: "/practicals",
-      cta: "Start mock viva",
-      minutes: 5,
-    };
   }
   return {
     title: "Launch the next timed board mock",
@@ -347,13 +325,14 @@ export function buildLiveDashboard(options: {
   const activityDays = readActivityDaysSafe();
   const focus = readFocusSnapshot();
   const tutor = readTutorSnapshot();
-  const quizzes = readQuizzesSafe();
-  const visits = readVisitsSafe();
+  const scope = {grade,board};
+  const quizzes = readQuizzesSafe().filter(item => classMatches(item.classLevel,grade) && boardMatches(item.board,board));
+  const visits = readVisitsSafe().filter(item => classMatches(item.grade,grade));
   const completed = readCompletedSafe();
-  const mocks = collectMockHistory();
-  const practicals = readPracticalHistory();
-  const mistakes = readMistakeItems();
-  const parent = buildLocalParentSnapshot(options.displayNameFallback || "Student");
+  const mocks = collectMockHistory(scope);
+  const practicals = readPracticalHistory().filter(item => classMatches(item.classLevel ?? item.grade,grade));
+  const mistakes = readMistakeItems().filter(item => classMatches(item.classLevel ?? item.grade,grade) && boardMatches(item.board,board));
+  const parent = buildLocalParentSnapshot(options.displayNameFallback || "Student",scope);
 
   const streakDays = Math.max(computeStreak(activityDays, today), focus.streakDays, parent.summary.streakDays);
   const dailyGoalMinutes = focus.dailyTargetMinutes || 45;
@@ -367,10 +346,10 @@ export function buildLiveDashboard(options: {
     [quizAverage, mockAverage, parent.summary.overallAveragePercent].filter((value): value is number => value !== null),
   );
   const remaining = options.signedIn ? null : remainingAnonymousQuestions(tutor.questionsUsed);
-  const weakTopics = collectWeakTopics(grade);
+  const weakTopics = collectWeakTopics(scope);
   const nextAction = pickNextAction({
     weakTopics,
-    lastDoubt: tutor.lastUserDoubt,
+    lastDoubt: null,
     practicalCount: practicals.length,
     streakDays,
   });
@@ -410,7 +389,7 @@ export function buildLiveDashboard(options: {
       quizAveragePercent: quizAverage,
       mockAttempts: mocks.length,
       mockAveragePercent: mockAverage,
-      lessonsCompleted: Object.values(completed).filter(Boolean).length,
+      lessonsCompleted: new Set(visits.filter(visit => visit.completed || completed[visit.href]).map(visit => visit.href)).size,
       academyVisits: visits.length,
       practicalHint:
         practicals.length > 0

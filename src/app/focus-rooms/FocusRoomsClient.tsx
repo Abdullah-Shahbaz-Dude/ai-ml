@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronDown, Maximize2, Timer } from "lucide-react";
+import type { ReactNode } from "react";
 import {
   useCallback,
   useEffect,
@@ -48,6 +50,11 @@ const PULSE_LABELS: Record<FocusPulse, string> = {
   done: "Done",
 };
 
+function FocusDisclosure({compact,title,children}: {compact:boolean;title:string;children:ReactNode}) {
+  if (!compact) return <>{children}</>;
+  return <details className="group rounded-xl border border-slate-200 dark:border-neutral-700"><summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200">{title}<ChevronDown size={15} aria-hidden className="shrink-0 text-slate-500 group-open:rotate-180"/></summary><div className="border-t border-slate-100 p-3 dark:border-neutral-800">{children}</div></details>;
+}
+
 function subscribeToNothing() {
   return () => {};
 }
@@ -67,8 +74,9 @@ function emptyState(displayName: string): FocusStateSnapshot {
   };
 }
 
-export default function FocusRoomsClient() {
-  const [roomId, setRoomId] = useState<FocusRoomId>("stem");
+export default function FocusRoomsClient({studyGrade}: {studyGrade?: "9th"|"10th"|"11th"|"12th"} = {}) {
+  const scopedRoom = studyGrade === "11th" ? "fsc1" : studyGrade === "12th" ? "fsc2" : studyGrade ? "matric" : undefined;
+  const [roomId, setRoomId] = useState<FocusRoomId>(scopedRoom ?? "stem");
   const room = getFocusRoom(roomId) ?? FOCUS_ROOMS[3];
   const [cycle, setCycle] = useState<FocusCycleKind>(room.defaultCycle);
   const [nowMs, setNowMs] = useState<number | null>(null);
@@ -89,7 +97,7 @@ export default function FocusRoomsClient() {
   const [activity, setActivity] = useState<FocusActivity>("reading");
   const [leaderboard, setLeaderboard] = useState<FocusLeaderboardEntry[]>([]);
   const [leaderboardScope, setLeaderboardScope] = useState<FocusRoomId | "overall">(
-    "overall",
+    scopedRoom ?? "overall",
   );
   const [customTarget, setCustomTarget] = useState("75");
   const [notice, setNotice] = useState<string | null>(null);
@@ -384,13 +392,16 @@ export default function FocusRoomsClient() {
     "General STEM Focus",
   ].map((label) => ({
     label,
-    rooms: FOCUS_ROOMS.filter((item) => item.groupLabel === label),
-  }));
+    rooms: FOCUS_ROOMS.filter((item) => item.groupLabel === label && (!scopedRoom || item.id === scopedRoom)),
+  })).filter(group => group.rooms.length > 0);
 
+  const compact = Boolean(studyGrade);
+  const dashboardMode = compact && !fullFocus;
   const shell = (
     <div className={fullFocus ? "min-h-screen bg-[#0b1220] text-white" : ""}>
-      <div className={`mx-auto max-w-7xl px-4 py-8 sm:px-6 ${fullFocus ? "py-6" : "py-10"}`}>
-        {!fullFocus && (
+      <div className={studyGrade && !fullFocus ? "w-full" : `mx-auto max-w-7xl px-4 py-8 sm:px-6 ${fullFocus ? "py-6" : "py-10"}`}>
+
+        {!fullFocus && !studyGrade && (
           <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">
@@ -426,8 +437,8 @@ export default function FocusRoomsClient() {
           </div>
         )}
 
-        {!fullFocus && (
-          <div className="mb-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        {!fullFocus && !compact && (
+          <div className={studyGrade?"mb-5 grid gap-3":"mb-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4"}>
             {groupedRooms.map((group) => (
               <div
                 key={group.label}
@@ -461,18 +472,19 @@ export default function FocusRoomsClient() {
           </div>
         )}
 
-        <div className={`grid gap-6 ${fullFocus ? "" : "xl:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]"}`}>
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0d0d0d]">
+        <div className={`grid ${dashboardMode ? "gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)]" : "gap-6"} ${fullFocus || dashboardMode ? "" : "xl:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]"}`}>
+          <section className={dashboardMode ? "rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                {!dashboardMode && <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   {room.groupLabel}
-                </div>
-                <h2 className="text-2xl font-black text-[#0F172A] dark:text-white">
+                </div>}
+                {dashboardMode && <p className="flex items-center gap-1.5 text-xs font-medium text-slate-500"><Timer size={14} aria-hidden/> Focus room</p>}
+                <h2 className={dashboardMode ? "mt-1 text-lg font-extrabold text-[#0F172A] dark:text-white" : "text-2xl font-black text-[#0F172A] dark:text-white"}>
                   {room.title}
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2">
+              {dashboardMode ? <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500"><span className="h-2 w-2 rounded-full bg-teal-500"/>{presence.liveCount} studying now</div> : <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => setCycle("classic")}
@@ -495,10 +507,10 @@ export default function FocusRoomsClient() {
                 >
                   Deep work 50/10
                 </button>
-              </div>
+              </div>}
             </div>
 
-            <div className="mt-8 flex flex-col items-center">
+            <div className={dashboardMode ? "py-9 sm:py-12 flex flex-col items-center" : "mt-8 flex flex-col items-center"}>
               <div className="text-xs font-mono uppercase tracking-[0.3em] text-[#0F766E] dark:text-[#00D2B4]">
                 {!clockReady
                   ? "Syncing room clock"
@@ -509,10 +521,7 @@ export default function FocusRoomsClient() {
               <div className="mt-3 font-mono text-7xl font-black tracking-tight text-[#0F172A] dark:text-white sm:text-8xl">
                 {clockReady ? formatClock(clock.remainingMs) : "--:--"}
               </div>
-              <p className="mt-3 text-center text-xs text-slate-500">
-                Synced to the room clock. Everyone on {cycle === "classic" ? "25/5" : "50/10"}{" "}
-                shares the same countdown.
-              </p>
+              <p className="mt-3 text-center text-xs text-slate-500">{dashboardMode ? `${durations.focusMinutes} min focus · ${durations.breakMinutes} min break · Shared countdown` : <>Synced to the room clock. Everyone on {cycle === "classic" ? "25/5" : "50/10"} shares the same countdown.</>}</p>
               <div className="mt-5 h-2 w-full max-w-md overflow-hidden rounded-full bg-slate-100 dark:bg-neutral-800">
                 <div
                   className="h-full rounded-full bg-[#00D2B4] transition-[width] duration-300"
@@ -521,20 +530,20 @@ export default function FocusRoomsClient() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
-              <button
+            <div className={dashboardMode ? "flex flex-wrap items-center justify-center gap-2" : "mt-6 flex flex-wrap items-center justify-center gap-2"}>
+              {!dashboardMode && <button
                 type="button"
                 onClick={() => setChimeEnabled((value) => !value)}
                 className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 dark:border-neutral-700 dark:text-slate-200"
               >
                 Chime {chimeEnabled ? "on" : "off"}
-              </button>
+              </button>}
               <button
                 type="button"
                 onClick={() => setFullFocus((value) => !value)}
                 className="rounded-xl bg-[#00D2B4] px-3 py-2 text-xs font-black text-[#0F172A]"
               >
-                {fullFocus ? "Exit full-focus" : "Distraction-free full-focus"}
+                {dashboardMode ? <span className="inline-flex items-center gap-2"><Maximize2 size={15}/> Enter focus mode</span> : fullFocus ? "Exit full-focus" : "Distraction-free full-focus"}
               </button>
               <button
                 type="button"
@@ -551,7 +560,13 @@ export default function FocusRoomsClient() {
               </button>
             </div>
 
-            <div className="mt-8">
+            {dashboardMode && <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-neutral-700 dark:bg-[#121212]" aria-label="Focus timer length">
+                {(["classic","deep"] as const).map(mode=><button type="button" key={mode} aria-pressed={cycle===mode} onClick={()=>setCycle(mode)} className={`rounded-lg px-3 py-1.5 text-xs font-bold ${cycle===mode?"bg-[#0F172A] text-white":"text-slate-600 hover:text-teal-700 dark:text-slate-300"}`}>{mode==="classic"?"25 / 5 min":"50 / 10 min"}</button>)}
+              </div>
+              <button type="button" onClick={()=>setChimeEnabled(value=>!value)} aria-pressed={chimeEnabled} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-neutral-700">Chime {chimeEnabled?"on":"off"}</button>
+            </div>}
+            <div className={dashboardMode ? "mt-6 border-t border-slate-100 pt-4 dark:border-neutral-800" : "mt-8"}>
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
                   Session goals
@@ -594,9 +609,7 @@ export default function FocusRoomsClient() {
               </form>
               <ul className="mt-3 space-y-2">
                 {goals.length === 0 && (
-                  <li className="text-xs text-slate-500">
-                    Add a quiet checklist for this sitting, such as “Revise Ohm&apos;s Law derivation”.
-                  </li>
+                  <li className="text-xs text-slate-500">{dashboardMode ? "Add a goal for this focus block." : <>Add a quiet checklist for this sitting, such as “Revise Ohm&apos;s Law derivation”.</>}</li>
                 )}
                 {goals.map((goal) => (
                   <li key={goal.id}>
@@ -624,8 +637,10 @@ export default function FocusRoomsClient() {
           </section>
 
           {!fullFocus && (
-            <aside className="space-y-6">
-              <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+            <aside className={dashboardMode ? "flex flex-col gap-3" : "space-y-6"}>
+              <section className={dashboardMode ? "order-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
+                {dashboardMode && <><h3 className="text-sm font-extrabold">Your room status</h3><div className="mt-2 grid grid-cols-4 gap-1.5">{(Object.keys(PULSE_LABELS) as FocusPulse[]).map(pulse=><button key={pulse} type="button" aria-pressed={ownPulse===pulse} onClick={()=>void sendPulse(pulse)} className={`rounded-lg border px-1 py-2 text-xs font-semibold capitalize ${ownPulse===pulse?"border-teal-500 bg-teal-50 text-teal-700 dark:bg-teal-950 dark:text-teal-300":"border-slate-200 text-slate-600 dark:border-neutral-700 dark:text-slate-200"}`}>{pulse}</button>)}</div></>}
+                <div className={dashboardMode?"mt-3":""}><FocusDisclosure compact={dashboardMode} title="Who’s studying">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
                     Silent peer presence
@@ -680,7 +695,7 @@ export default function FocusRoomsClient() {
                 </div>
 
                 <div className="mt-5">
-                  <div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  {!dashboardMode && <><div className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     One-tap status pulse
                   </div>
                   <div className="grid grid-cols-4 gap-2">
@@ -694,10 +709,10 @@ export default function FocusRoomsClient() {
                         {pulse}
                       </button>
                     ))}
-                  </div>
+                  </div></>}
                   {(ownPulse === "stuck" || presence.recentPulse?.pulse === "stuck") && (
                     <Link
-                      href="/ai-tutor"
+                      href={studyGrade ? "/dashboard/tools/ai-tutor" : "/ai-tutor"}
                       className="mt-3 inline-flex text-xs font-bold text-[#0F766E] underline dark:text-[#00D2B4]"
                     >
                       Stuck? Open the AI Tutor for a hint
@@ -707,15 +722,16 @@ export default function FocusRoomsClient() {
                     Tap stuck yourself to jump to a hint without opening chat.
                   </p>
                   <Link
-                    href="/ai-tutor"
+                    href={studyGrade ? "/dashboard/tools/ai-tutor" : "/ai-tutor"}
                     className="mt-2 inline-flex rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 dark:border-neutral-700 dark:text-slate-200"
                   >
                     Open AI Tutor
                   </Link>
                 </div>
+                </FocusDisclosure></div>
               </section>
 
-              <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+              <section className={dashboardMode ? "order-1 rounded-2xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
                 <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
                   Daily focus goal
                 </h3>
@@ -726,6 +742,7 @@ export default function FocusRoomsClient() {
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-neutral-800">
                   <div className="h-full bg-[#00D2B4]" style={{ width: `${targetProgress}%` }} />
                 </div>
+                <div className={dashboardMode ? "mt-4" : ""}><FocusDisclosure compact={dashboardMode} title="Goal settings & history">
                 <div className="mt-3 flex flex-wrap gap-2">
                   {FREE_TARGET_PRESETS.map((preset) => (
                     <button
@@ -779,7 +796,7 @@ export default function FocusRoomsClient() {
                 {!user && (
                   <p className="mt-2 text-xs text-slate-500">
                     Guests can try a session on this device.{" "}
-                    <Link href="/login?redirect=/focus-rooms" className="font-bold underline">
+                    <Link href={studyGrade ? "/login?redirect="+encodeURIComponent("/dashboard/tools/focus-rooms") : "/login?redirect=/focus-rooms"} className="font-bold underline">
                       Sign in
                     </Link>{" "}
                     to persist streaks.
@@ -810,9 +827,11 @@ export default function FocusRoomsClient() {
                     </li>
                   ))}
                 </ul>
+                </FocusDisclosure></div>
               </section>
 
-              <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+              <section className={dashboardMode ? "order-3" : "rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"}>
+                <FocusDisclosure compact={dashboardMode} title="Weekly leaderboard">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
                     Weekly streak leaderboard
@@ -824,11 +843,7 @@ export default function FocusRoomsClient() {
                     }
                     className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-neutral-700 dark:bg-[#121212] dark:text-white"
                   >
-                    <option value="overall">Overall</option>
-                    <option value="matric">Matric</option>
-                    <option value="fsc1">FSc Part 1</option>
-                    <option value="fsc2">FSc Part 2</option>
-                    <option value="stem">General STEM</option>
+                    {!scopedRoom && <option value="overall">Overall</option>}{FOCUS_ROOMS.filter(item => !scopedRoom || item.id === scopedRoom).map(item => <option key={item.id} value={item.id}>{item.groupLabel}</option>)}
                   </select>
                 </div>
                 <ol className="mt-3 space-y-2">
@@ -861,6 +876,7 @@ export default function FocusRoomsClient() {
                     </li>
                   ))}
                 </ol>
+                </FocusDisclosure>
               </section>
             </aside>
           )}

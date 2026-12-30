@@ -519,20 +519,40 @@ const LessonMarkdown = memo(function LessonMarkdown({
     },
     h2: (props: any) => {
       const txt = normalizeText(props.children);
-      return <h2 id={headingId(txt)}>{props.children}</h2>;
+      const id = headingId(txt);
+      const chapter5Intro = academic && id === "introduction-partial-fractions-conditional-equation-vs-identity";
+      const chapter5Rational = academic && id === "rational-fraction-proper-511-improper-512-equal-polynomials";
+      return <h2 id={id} data-chapter5-intro={chapter5Intro || undefined}>{chapter5Intro ? "Introduction" : chapter5Rational ? "5.1 Rational Fractions" : props.children}</h2>;
     },
     h3: (props: any) => {
       const txt = normalizeText(props.children);
+      if (academic && txt.trim() === "5.1 Rational Fraction") return <span id={headingId(txt)} aria-hidden="true" />;
       return <h3 id={headingId(txt)} data-academic-example={academic && /^Example\s+\d/i.test(txt) ? true : undefined}>{props.children}</h3>;
     },
+    h4: (props: any) => {
+      const label = normalizeText(props.children).trim();
+      const stage = label === "Common setup" ? "setup" : label === "Method 1: Equating coefficients" ? "coefficients" : label === "Method 2: Substitution" ? "substitution" : undefined;
+      return <h4 data-chapter5-solution-stage={academic ? stage : undefined}>{props.children}</h4>;
+    },
     ...(academic ? {
-      p: (props: any) => <p data-academic-solution={/^Solution$/.test(normalizeText(props.children).trim()) ? true : undefined}>{props.children}</p>,
+      p: (props: any) => {
+        const text = normalizeText(props.children).trim();
+        const contributionTakeaway = text === "Each of the three partial fractions contributes a different power of x + 2 to the numerator when the denominator is cleared.";
+        const takeaway = text === "The improper fraction has become a sum of a polynomial and a proper rational fraction." || contributionTakeaway;
+        return <p data-academic-solution={/^Solution$/.test(text) ? true : undefined} data-chapter5-division-takeaway={takeaway || undefined} data-chapter5-contribution-takeaway={contributionTakeaway || undefined}>{takeaway && <svg aria-hidden="true" viewBox="0 0 820 100" preserveAspectRatio="none" focusable="false" className="chapter5-takeaway-cloud"><path d="M45 15Q85 1 137 12Q200 0 258 10Q330 0 393 9Q465 0 535 12Q603 2 661 12Q739 2 779 18Q818 27 808 50Q823 77 776 87Q716 101 662 90Q596 100 534 89Q461 100 397 90Q328 100 263 89Q200 101 136 89Q73 100 32 86Q-4 77 12 50Q-1 29 45 15Z" fill="currentColor" /></svg>}{props.children}</p>;
+      },
       ol: (props: any) => <ol start={props.start} data-academic-steps>{props.children}</ol>,
       tbody: (props: any) => <tbody role="rowgroup">{props.children}</tbody>,
       tr: (props: any) => <tr role="row">{props.children}</tr>,
     } : {}),
     hr: () => <hr className="my-10" />,
-    img: (props: any) => (
+    img: (props: any) => typeof props.src === "string" && props.src.startsWith("/academy/11th/math/05-partial-fractions/figures/") ? (
+      <span className="not-prose my-5 block mx-auto max-w-[780px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={props.src} alt={props.alt ?? ""} width={820} height={props.src.endsWith("/what-are-partial-fractions.svg") ? 174 : props.src.endsWith("/degree-decision-tree.svg") ? 156 : props.src.endsWith("/degrees-without-expanding.svg") ? 160 : props.src.endsWith("/textbook-quotient-remainder-graph.svg") ? 330 : props.src.endsWith("/equal-polynomials-matching.svg") ? 210 : props.src.endsWith("/partial-fraction-five-step-roadmap.svg") ? 378 : props.src.endsWith("/case-one-factor-to-fraction.svg") ? 232 : props.src.endsWith("/case-one-factor-labels.svg") ? 223 : props.src.endsWith("/case-one-two-methods.svg") ? 316 : props.src.endsWith("/example-one-graph.svg") ? 326 : props.src.endsWith("/example-one-stacked-heights.svg") ? 225 : props.src.endsWith("/four-partial-fraction-cases.svg") ? 390 : props.src.endsWith("/factoring-cancel-common.svg") ? 199 : props.src.endsWith("/resolve-only-remainder.svg") ? 167 : props.src.endsWith("/student-sorting-division.svg") ? 223 : props.src.endsWith("/why-divide-first.svg") ? 161 : props.src.endsWith("/textbook-polynomial-long-division.svg") ? 254 : props.src.endsWith("/proper-improper-intuition.svg") ? 180 : props.src.endsWith("/rational-fraction-degree-stacks.svg") ? 310 : props.src.endsWith("/equality-substitution.svg") ? 110 : props.src.endsWith("/truth-set-numberlines.svg") ? 160 : props.src.endsWith("/clearing-denominators-domain.svg") ? 190 : props.src.endsWith("/excluded-roots.svg") ? 400 : props.src.endsWith("/equation-balance-illustration.svg") ? 260 : props.src.endsWith("/conditional-vs-identity.svg") ? 280 : props.src.endsWith("/degree-comparison.svg") ? 370 : 408} loading="lazy" decoding="async" className={`block w-full h-auto ${/\/degree-comparison\.svg$/.test(props.src) ? "rounded-lg border border-slate-200 dark:border-slate-700" : ""}`} />
+        {props.alt && !/\/(what-are-partial-fractions|conditional-vs-identity|example-one-graph|example-one-stacked-heights|case-two-example4-clear)\.svg$/.test(props.src) ? <span className="mt-2 block text-center text-xs text-slate-500 dark:text-slate-400">{props.alt}</span> : null}
+      </span>
+    ) : (
       <span className="not-prose my-6 block mx-auto max-w-lg rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#111827] p-3 shadow-[0_6px_20px_rgba(15,23,42,0.06)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -663,6 +683,30 @@ const LessonMarkdown = memo(function LessonMarkdown({
         if (block.type === "details") {
           const kind = block.kind ?? "default";
           const isCollapsible = block.collapsible !== false;
+
+          if (academic && isCollapsible && block.title.startsWith("Visual intuition:")) {
+            return <details key={"visual-intuition-" + idx} data-academic-visual-intuition>
+              <summary><span>Why this works · Visual explanation</span><span data-visual-intuition-action>Optional <span aria-hidden="true" data-why-chevron>⌄</span></span></summary>
+              <div data-visual-intuition-body><LessonMarkdown markdown={block.content} headingId={headingId} hideSimulations={hideSimulations} variant={variant} /></div>
+            </details>;
+          }
+
+          if (academic && isCollapsible && block.title.startsWith("Step detail: ")) {
+            const step = block.title.slice("Step detail: ".length);
+            return <details key={"step-detail-" + idx} data-academic-step-detail>
+              <summary><span>{renderMathLabel(step)}</span><svg data-step-chevron aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+              <div data-step-detail-body><LessonMarkdown markdown={block.content} headingId={headingId} hideSimulations={hideSimulations} variant={variant} /></div>
+            </details>;
+          }
+
+          if (academic && isCollapsible && block.title.startsWith("Why? | ")) {
+            const step = block.title.slice("Why? | ".length);
+            const numberedStep = /^(\d+)\.\s+(.+)$/.exec(step);
+            return <details key={"why-" + idx} data-academic-why>
+              <summary><span data-why-step>{numberedStep ? <><span data-why-number>{numberedStep[1]}.</span> {renderMathLabel(numberedStep[2])}</> : renderMathLabel(step)}</span><span data-why-action>Why? <span aria-hidden="true" data-why-chevron>⌄</span></span></summary>
+              <div data-why-explanation><LessonMarkdown markdown={block.content} headingId={headingId} hideSimulations={hideSimulations} variant={variant} /></div>
+            </details>;
+          }
 
           if (academic) {
             const card = academicCardMeta(kind, block.title, block.content);

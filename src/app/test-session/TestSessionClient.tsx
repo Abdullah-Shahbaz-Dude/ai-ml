@@ -2,6 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import logo from "@/app/logo.png";
+import CustomPracticeBuilder from "./CustomPracticeBuilder";
+import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
 import { getProStartingPriceLabel, getProUpgradeCtaLabel } from "@/lib/billing/plans";
 import {
   BOARD_OPTIONS,
@@ -17,6 +21,10 @@ import {
 import { inferErrorType, logMistake } from "@/lib/mistakeBank";
 
 type ViewMode = "radar" | "paper" | "session" | "print" | "results";
+
+const DASHBOARD_SUBJECTS: SubjectOption[] = [
+  {slug:"physics",label:"Physics"},{slug:"math",label:"Mathematics"},{slug:"computer",label:"Computer Science"},{slug:"chemistry",label:"Chemistry"},{slug:"biology",label:"Biology"},
+];
 
 function formatClock(totalSeconds: number): string {
   const mins = Math.floor(totalSeconds / 60);
@@ -36,11 +44,15 @@ export function TestSessionClient({
   initialSubjects,
   initialIsPro,
   initialSignedIn,
+  scopeLocked = false,
+  practicePreview = false,
 }: {
   initialCatalog: RadarCatalog;
   initialSubjects: SubjectOption[];
   initialIsPro: boolean;
   initialSignedIn: boolean;
+  scopeLocked?: boolean;
+  practicePreview?: boolean;
 }) {
   const [board, setBoard] = useState<BoardId>(initialCatalog.board);
   const [grade, setGrade] = useState<GradeId>(initialCatalog.grade);
@@ -53,6 +65,8 @@ export function TestSessionClient({
   const [error, setError] = useState<string | null>(null);
 
   const [view, setView] = useState<ViewMode>("radar");
+  const [practiceOpen,setPracticeOpen] = useState(false);
+  const [testMode,setTestMode] = useState<"mock"|"practice">("mock");
   const [paper, setPaper] = useState<MockPaper | null>(null);
   const [generating, setGenerating] = useState(false);
   const [showAnswerKey, setShowAnswerKey] = useState(false);
@@ -68,6 +82,9 @@ export function TestSessionClient({
   useEffect(() => {
     let cancelled = false;
     async function load() {
+      if (scopeLocked && !initialSubjects.some(item=>item.slug===subject)) {
+        setLoadingCatalog(false); setError(null); return;
+      }
       setLoadingCatalog(true);
       setError(null);
       try {
@@ -94,7 +111,7 @@ export function TestSessionClient({
     return () => {
       cancelled = true;
     };
-  }, [board, grade, subject]);
+  }, [board, grade, subject, scopeLocked, initialSubjects]);
 
   useEffect(() => {
     if (view !== "session" || !sessionStarted) return;
@@ -113,6 +130,10 @@ export function TestSessionClient({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [secondsLeft, view, sessionStarted]);
 
+  const selectedAvailable = !scopeLocked || initialSubjects.some(item=>item.slug===subject);
+  const catalogMatches = catalog.subject===subject && catalog.grade===grade && catalog.board===board;
+  const dashboardContentReady = !scopeLocked || (selectedAvailable && catalogMatches && catalog.chapters.length>0);
+  const availableQuestionCount = catalog.chapters.reduce((sum,chapter)=>sum+chapter.questionCount,0);
   const lockedCount = useMemo(
     () => catalog.chapters.filter((chapter) => !chapter.unlocked).length,
     [catalog.chapters],
@@ -195,8 +216,8 @@ export function TestSessionClient({
   }
 
   return (
-    <div className="w-full bg-[#f7f9fb] text-[#0F172A] pb-24">
-      <section className="no-print border-b border-slate-200/70 bg-[#f7f9fb] px-6 pt-10 pb-10">
+    <div className={scopeLocked ? "w-full" : "w-full bg-[#f7f9fb] text-[#0F172A] pb-24"}>
+      {scopeLocked ? <DashboardToolHeading title="Board Test Session" description="Class-specific practice, exam radar and timed mock papers." /> : <section className="no-print border-b border-slate-200/70 bg-[#f7f9fb] px-6 pt-10 pb-10">
         <div className="mx-auto max-w-7xl">
           <div className="mb-4 flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500">
             <Link href="/academy" className="hover:text-[#0F172A]">
@@ -215,26 +236,32 @@ export function TestSessionClient({
             starting from {getProStartingPriceLabel()}.
           </p>
         </div>
-      </section>
+      </section>}
 
-      <div className="mx-auto max-w-7xl space-y-6 px-4 pt-6 sm:px-6">
+      <div className={scopeLocked ? "space-y-5" : "mx-auto max-w-7xl space-y-6 px-4 pt-6 sm:px-6"}>
         {error && (
           <div className="no-print rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
             {error}
           </div>
         )}
 
-        <div className="no-print rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        {scopeLocked && <div className="no-print flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1 w-fit dark:bg-slate-800" role="group" aria-label="Test mode">{(["mock","practice"] as const).map(mode=><button key={mode} type="button" aria-pressed={testMode===mode} disabled={view!=="radar"||generating||practiceOpen} onClick={()=>setTestMode(mode)} className={`rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-60 ${testMode===mode?"bg-white text-teal-800 shadow-sm dark:bg-[#14212b] dark:text-teal-200":"text-slate-600 dark:text-slate-300"}`}>{mode==="mock"?"Board Mock":"Custom Practice"}</button>)}</div>}
+        {scopeLocked ? <div className="no-print border-b border-slate-200 pb-3 dark:border-slate-700">
+          <div role="group" aria-label="Select subject" className="flex flex-wrap items-center gap-2">
+            {DASHBOARD_SUBJECTS.map(item=><button key={item.slug} type="button" onClick={()=>{setSubject(item.slug);setError(null);}} aria-pressed={subject===item.slug} disabled={view !== "radar" || generating || practiceOpen} className={`rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:opacity-60 ${subject===item.slug?"bg-[#0F172A] text-white dark:bg-teal-700":"border border-slate-200 bg-white text-slate-700 hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:bg-[#14212b] dark:text-slate-200"}`}>{item.label}</button>)}
+          </div>
+          {dashboardContentReady && <p className="mt-3 text-xs text-slate-500" aria-live="polite">{loadingCatalog ? "Updating exam radar…" : `${availableQuestionCount} textbook questions · ${catalog.chapters.length} chapters · ${catalog.totalMarks} marks · ${catalog.timeAllowed}`}</p>}
+        </div> : <div className="no-print rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="grid gap-4 lg:grid-cols-3">
             <SelectorGroup
               label="Board"
-              options={BOARD_OPTIONS.map((item) => ({ id: item.id, label: item.label }))}
+              options={BOARD_OPTIONS.filter(item => !scopeLocked || item.id === board).map((item) => ({ id: item.id, label: item.label }))}
               value={board}
               onChange={(value) => setBoard(value as BoardId)}
             />
             <SelectorGroup
               label="Grade"
-              options={GRADE_OPTIONS.map((item) => ({ id: item.id, label: item.shortLabel }))}
+              options={GRADE_OPTIONS.filter(item => !scopeLocked || item.id === grade).map((item) => ({ id: item.id, label: item.shortLabel }))}
               value={grade}
               onChange={(value) => {
                 const nextGrade = value as GradeId;
@@ -255,9 +282,13 @@ export function TestSessionClient({
             {catalog.timeAllowed}
             {loadingCatalog ? " · updating radar…" : ""}
           </p>
-        </div>
+        </div>}
 
-        {view === "radar" && (
+        {scopeLocked && view==="radar" && !dashboardContentReady && <section aria-live="polite" className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-[#14212b]">
+          {selectedAvailable && (!catalogMatches || loadingCatalog) && !error ? <p className="text-sm text-slate-500">Loading {DASHBOARD_SUBJECTS.find(item=>item.slug===subject)?.label}…</p> : error && selectedAvailable && !catalogMatches ? <p className="text-sm text-slate-500">Could not load this subject. Choose another tab and try again.</p> : <><h2 className="text-lg font-bold">{DASHBOARD_SUBJECTS.find(item=>item.slug===subject)?.label}</h2><p className="mt-2 text-sm text-slate-500">Chapter practice and mock-paper content for this class is not available yet.</p></>}
+        </section>}
+        {scopeLocked && testMode === "practice" && view === "radar" && dashboardContentReady && <CustomPracticeBuilder key={catalog.subject+catalog.grade+catalog.board} catalog={catalog} isPro={isPro} preview={practicePreview} onPracticeOpen={setPracticeOpen}/> }
+        {view === "radar" && dashboardContentReady && !practiceOpen && (!scopeLocked || testMode==="mock") && (
           <>
             <div className="no-print grid gap-4 md:grid-cols-2">
               {catalog.chapters.map((chapter) => (
@@ -271,6 +302,7 @@ export function TestSessionClient({
                         Chapter {chapter.chapterNo}
                       </p>
                       <h2 className="mt-1 text-lg font-black">{chapter.title}</h2>
+                      <p className="mt-1 text-sm font-bold text-teal-700 dark:text-teal-300">{chapter.questionCount} textbook question{chapter.questionCount===1?"":"s"}</p>
                     </div>
                     <span
                       className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide ${badgeClass(chapter.badge)}`}
@@ -291,10 +323,10 @@ export function TestSessionClient({
 
                   {chapter.unlocked ? (
                     <div className="mt-4 space-y-3">
-                      {chapter.highYieldQuestions.map((question) => (
+                      {chapter.highYieldQuestions.map((question,index) => (
                         <div key={question.id} className="rounded-xl bg-slate-50 p-3">
                           <p className="text-[10px] font-bold uppercase tracking-wider text-[#0F766E]">
-                            {question.type} · {question.source}
+                            Q{index+1} · {question.type} · {question.source}
                           </p>
                           <p className="mt-1 text-sm text-slate-700">{question.prompt}</p>
                           {question.options && question.options.length > 0 && (
@@ -321,7 +353,7 @@ export function TestSessionClient({
                     <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
                       <p className="text-sm font-bold">Locked preview</p>
                       <p className="mt-1 text-xs text-slate-600">
-                        {chapter.lockedQuestionCount} high-yield questions from this chapter unlock
+                        {chapter.lockedQuestionCount} high-yield preview prompts from this chapter unlock
                         with AI Tutor Pro, along with the full mock paper generator.
                       </p>
                       <Link
@@ -355,7 +387,7 @@ export function TestSessionClient({
                   <button
                     type="button"
                     onClick={() => void generatePaper()}
-                    disabled={generating}
+                    disabled={generating || (scopeLocked && (loadingCatalog || !dashboardContentReady))}
                     className="rounded-xl bg-[#0F172A] px-5 py-3 text-sm font-bold text-white disabled:opacity-60"
                   >
                     {generating ? "Generating paper…" : "Generate full mock paper"}
@@ -371,7 +403,7 @@ export function TestSessionClient({
                     <div className="mt-3 flex flex-wrap gap-2">
                       {!signedIn && (
                         <Link
-                          href="/login?redirect=/test-session"
+                          href={scopeLocked ? "/login?redirect="+encodeURIComponent("/dashboard/tools/test-session?"+new URLSearchParams({grade,board}).toString()) : "/login?redirect=/test-session"}
                           className="rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-bold"
                         >
                           Sign in
@@ -413,7 +445,7 @@ export function TestSessionClient({
                 onClick={() => setView("print")}
                 className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold"
               >
-                Printable exam view
+                Print / Save PDF
               </button>
               {view === "print" && (
                 <>
@@ -682,6 +714,7 @@ function PrintablePaper({
   return (
     <article className="exam-print-sheet rounded-2xl border-2 border-slate-900 bg-white p-6 text-slate-900 sm:p-10">
       <div className="print-box border-2 border-slate-900 p-4 text-center">
+        <div className="mb-3 flex items-center justify-center gap-2"><Image src={logo} alt="Theory of Intelligence logo" width={44} height={44} unoptimized/><div><p className="text-lg font-black">Theory of Intelligence Academy</p><p className="text-xs">theoryofintelligence.com</p></div></div>
         <p className="text-xs font-bold uppercase tracking-[0.2em]">{paper.boardName}</p>
         <h2 className="mt-2 font-serif text-2xl font-bold uppercase">{paper.subjectLabel}</h2>
         <p className="text-sm font-semibold">{paper.gradeLabel}</p>

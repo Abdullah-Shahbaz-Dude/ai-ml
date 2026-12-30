@@ -1,8 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Header from "./Header";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { ChevronDown, PanelTop } from "lucide-react";
 import Footer from "./Footer";  
 import { rememberNavPath } from "./components/SidebarBackLink";
 import { FloatingChatWidget } from "@/components/FloatingChatWidget";
@@ -73,10 +75,26 @@ export function isLoginPath(pathname: string) {
   );
 }
 
+function DashboardHeader() {
+  const [open,setOpen]=useState(false);
+  useEffect(()=>{
+    const dismiss=(event:KeyboardEvent)=>{if(event.key==="Escape") setOpen(false);};
+    window.addEventListener("keydown",dismiss);
+    return ()=>window.removeEventListener("keydown",dismiss);
+  },[]);
+  return <div className="sticky top-0 z-[60] h-12 shrink-0 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#101923]">
+    <div className="flex h-full items-center justify-between px-3 sm:px-5">
+      <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Theory of Intelligence <span className="ml-2 hidden text-xs font-medium text-slate-500 sm:inline">Workspace</span></span>
+      <div className="flex items-center gap-2"><ThemeToggle className="!h-8 !w-8"/><button type="button" aria-expanded={open} aria-controls="dashboard-website-nav" onClick={()=>setOpen(!open)} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"><PanelTop size={15} aria-hidden/>Website menu<ChevronDown size={13} className={open?"rotate-180":""} aria-hidden/></button></div>
+    </div>
+    <div id="dashboard-website-nav" className={open?"absolute inset-x-0 top-full shadow-lg":"hidden"}><Header/></div>
+  </div>;
+}
+
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const isAiTutor = isAiTutorPath(pathname);
-  const isDashboard = pathname === "/dashboard";
+  const isDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
   const isReader = isLessonReaderPath(pathname);
   const isPracticeIDE = isPracticeIDEPath(pathname);
   const isFullScreenApp = isReader || isPracticeIDE || isAiTutor;
@@ -105,12 +123,14 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <Header />
+      {isDashboard ? <DashboardHeader key={pathname} /> : <Header />}
       <main
         className={
           isFullScreenApp
             ? "flex min-h-0 w-full flex-1 flex-col overflow-hidden"
-            : "flex min-h-0 w-full flex-1 flex-col"
+            : isDashboard
+              ? "flex min-h-0 w-full flex-1 flex-col lg:h-[calc(100dvh-3rem)] lg:flex-none lg:overflow-hidden"
+              : "flex min-h-0 w-full flex-1 flex-col"
         }
       >
         {children}

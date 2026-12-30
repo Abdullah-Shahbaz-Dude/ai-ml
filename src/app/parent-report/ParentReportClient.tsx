@@ -9,6 +9,9 @@ import { BOARD_OPTIONS, GRADE_OPTIONS } from "@/lib/parent-report/labels";
 import { readStudentProfile, writeStudentProfile } from "@/lib/parent-report/progressStore";
 import type { ParentReportSnapshot } from "@/lib/parent-report/types";
 import "@/components/parent-report/parent-report.css";
+import type { StudyScope } from "@/lib/dashboard/toolRoutes";
+import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
+import PageSkeleton from "@/components/ui/PageSkeleton";
 import { getProUpgradeCtaLabel } from "@/lib/billing/plans";
 
 type SessionPayload = {
@@ -24,7 +27,7 @@ type SharePayload = {
   error?: string;
 };
 
-export default function ParentReportClient() {
+export default function ParentReportClient({ embedded = false, scope, previewMode = false, displayNameOverride }: {embedded?: boolean; scope?: StudyScope; previewMode?: boolean; displayNameOverride?: string} = {}) {
   const [session, setSession] = useState<SessionPayload | null>(null);
   const [share, setShare] = useState<SharePayload | null>(null);
   const [snapshot, setSnapshot] = useState<ParentReportSnapshot | null>(null);
@@ -36,23 +39,26 @@ export default function ParentReportClient() {
   const [error, setError] = useState<string | null>(null);
 
   const refreshSnapshot = (nameFallback: string) => {
-    const next = buildLocalParentSnapshot(nameFallback);
+    const next = buildLocalParentSnapshot(nameFallback, scope);
+    if (embedded && displayNameOverride) next.displayName = displayNameOverride;
     setSnapshot(next);
     return next;
   };
 
   useEffect(() => {
     const profile = readStudentProfile();
-    setGrade(profile.grade);
-    setBoard(profile.board);
-    setDisplayName(profile.displayName);
+    setGrade(scope?.grade ?? profile.grade);
+    setBoard(scope?.board ?? profile.board);
+    setDisplayName(displayNameOverride ?? profile.displayName);
+    refreshSnapshot(displayNameOverride || profile.displayName || "Student");
+    if (previewMode) return;
 
     fetch("/api/auth/session")
       .then((res) => res.json())
       .then(async (json: SessionPayload) => {
         setSession(json);
-        const fallback = profile.displayName || json.user?.name || "Student";
-        if (!profile.displayName && json.user?.name) {
+        const fallback = displayNameOverride || profile.displayName || json.user?.name || "Student";
+        if (!embedded && !profile.displayName && json.user?.name) {
           setDisplayName(json.user.name);
           writeStudentProfile({ displayName: json.user.name });
         }
@@ -71,7 +77,9 @@ export default function ParentReportClient() {
         }
       })
       .catch(() => setError("Unable to load account details. You can still preview this week's card."));
-  }, []);
+    // The report is mounted with a stable dashboard scope.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope?.grade, scope?.board, previewMode, displayNameOverride, embedded]);
 
   const isPro = Boolean(share?.isPro || session?.entitlements?.isPaid);
   const shareUrl = isPro ? share?.shareUrl ?? null : null;
@@ -133,11 +141,12 @@ export default function ParentReportClient() {
   const preview = useMemo(() => snapshot, [snapshot]);
 
   if (!preview) {
-    return <p className="px-6 py-16 text-sm text-slate-500">Preparing this week&apos;s progress card…</p>;
+    return <PageSkeleton label="Preparing this week’s progress card" />;
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
+    <div className={embedded ? "dashboard-parent-report max-w-4xl" : "mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16"}>
+      {embedded ? <DashboardToolHeading title="Progress card & accountability link" description="Preview this week’s study summary and manage your private parent report." /> : <>
       <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#0F766E]">
         Parent weekly report
       </p>
@@ -145,12 +154,12 @@ export default function ParentReportClient() {
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
         Preview this week&apos;s study summary for free. AI Tutor Pro adds a private read-only link that
         parents can open on their phone, plus WhatsApp sharing of the live report.
-      </p>
+      </p></>}
 
       {error ? <p className="mt-4 text-sm font-semibold text-rose-700">{error}</p> : null}
       {message ? <p className="mt-4 text-sm font-semibold text-[#0F766E]">{message}</p> : null}
 
-      <section className="parent-report-controls mt-8 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
+      {embedded ? <section className="parent-report-controls rounded-2xl border border-slate-200 bg-white p-5"><h2 className="text-lg font-black text-[#0F172A]">Student details</h2><p className="mt-2 text-sm text-slate-600">{displayName || "Student"} · {preview.gradeLabel} · {preview.boardLabel}</p><Link href={previewMode ? "/dashboard/account?" + new URLSearchParams({preview:"student",...(scope ?? {})}).toString() : "/dashboard/account"} className="mt-3 inline-block text-sm font-bold text-teal-600">Edit in Account Settings</Link></section> : <section className="parent-report-controls mt-8 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
         <h2 className="text-lg font-black text-[#0F172A]">Student details</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <label className="text-xs font-bold text-slate-600">
@@ -198,13 +207,13 @@ export default function ParentReportClient() {
         >
           Save details
         </button>
-      </section>
+      </section>}
 
       <section className="parent-report-controls mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6">
         <h2 className="text-lg font-black text-[#0F172A]">Parent Progress Link</h2>
-        {!session?.user ? (
+        {previewMode ? <p className="mt-2 text-sm text-slate-600">Development preview: private links are disabled. No real account data is changed.</p> : !session?.user ? (
           <p className="mt-2 text-sm text-slate-600">
-            <Link href="/login?redirect=/parent-report" className="font-bold text-[#0F766E]">
+            <Link href={"/login?redirect=" + encodeURIComponent(embedded ? "/dashboard/tools/parent-report" + (scope ? "?" + new URLSearchParams(scope).toString() : "") : "/parent-report")} className="font-bold text-[#0F766E]">
               Sign in
             </Link>{" "}
             to save this card and manage a parent link.

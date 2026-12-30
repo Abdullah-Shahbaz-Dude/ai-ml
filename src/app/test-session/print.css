@@ -45,3 +45,31 @@
     break-before: page;
   }
 }
+
+
+@media print {
+  body:has(.exam-print-sheet) aside,
+  body:has(.exam-print-sheet) nav,
+  body:has(.exam-print-sheet) [aria-label="Development role preview"],
+  body:has(.exam-print-sheet) [aria-label="Dashboard tools"] {
+    display: none !important;
+  }
+  body:has(.exam-print-sheet) :is([data-dashboard-content], main, [class*="lg:overflow-hidden"], [class*="lg:min-h-0"]) {
+    height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important;
+  }
+  body:has(.exam-print-sheet) [data-dashboard-content] {padding:0 !important;}
+  .practice-paper-sheet { display:block!important; }
+  .practice-question { break-inside: avoid; }
+  .practice-paper-brand { break-after: avoid; }
+}
+
+
+.practice-circled { display:inline-block; flex-shrink:0; border:1.8px solid #0f766e; padding:0 4px; border-radius:50%; font-weight:700; }
+.practice-correct-mark { color:#15803d; }
+.practice-wrong-mark { color:#b91c1c; }
+@media print {
+  .exam-print-sheet .practice-circled { border-color:#0f766e!important; color:#0f766e!important; }
+  .exam-print-sheet .practice-correct-mark,.exam-print-sheet .practice-correct-mark * { color:#15803d!important; }
+  .exam-print-sheet .practice-wrong-mark,.exam-print-sheet .practice-wrong-mark * { color:#b91c1c!important; }
+  .practice-response { break-inside:avoid; }
+}

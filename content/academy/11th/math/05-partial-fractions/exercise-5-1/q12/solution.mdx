@@ -9,31 +9,57 @@ Exercise 5.1 Q12
 
 Resolve $\frac{3x^{2} + 4x - 5}{(x - 1)^{3}}$ into partial fractions.
 
-:::note
+Case II: the repeated factor $x-1$ has power 3, so we need three partial fractions.
 
-Pure-power shift $u = x - 1$ gives $A = 3$, $B = 10$, $C = 2$ instantly.
-
-:::
-
-Use pure-power shift $u = x - 1$ (so $x = u + 1$).
-
-Expand numerator:
+**Set up and clear the denominator.**
 
 $$
-3(u + 1)^{2} + 4(u + 1) - 5 = 3u^{2} + 6u + 3 + 4u + 4 - 5 = 3u^{2} + 10u + 2\text{.}
+\frac{3x^2+4x-5}{(x-1)^3}=\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{(x-1)^3}
 $$
 
-Divide by $u^{3}$:
+Multiply both sides by $(x-1)^3$:
 
 $$
-\frac{3}{u} + \frac{10}{u^{2}} + \frac{2}{u^{3}.} Replace u = x - 1\text{.}
+3x^2+4x-5=A(x-1)^2+B(x-1)+C
 $$
 
-Hence, the required result is $\frac{3}{x - 1} + \frac{10}{(x - 1)^{2}} + \frac{2}{(x - 1)^{3}}$.
+**Find $C$ by substitution.**
+
+Put $x=1$ in the cleared identity:
+
+$$
+3+4-5=A(0)^2+B(0)+C
+$$
+
+$$
+C=2
+$$
+
+**Find $A$ and $B$ by equating coefficients.**
+
+$$
+3x^2+4x-5=Ax^2+(-2A+B)x+(A-B+C)
+$$
+
+Compare coefficients of $x^2$:
+
+$$
+A=3
+$$
+
+Compare coefficients of $x$:
+
+$$
+4=-2A+B
+$$
+
+$$
+B=4+2(3)=10
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
 \frac{3}{x - 1} + \frac{10}{(x - 1)^{2}} + \frac{2}{(x - 1)^{3}}
@@ -41,8 +67,38 @@ $$
 
 :::
 
-:::tip
+:::details{title="Special shortcut: shift the variable"}
 
-**Easy tip:** Check at $x = 0$: $LHS = -\frac{5}{-1} = 5$; $RHS = -3 + 10 - 2 = 5$ ✓.
+Because the denominator is a power of $x-1$, let $u=x-1$, so $x=u+1$.
+
+$$
+3x^2+4x-5=3(u+1)^2+4(u+1)-5
+$$
+
+$$
+=3u^2+6u+3+4u+4-5=3u^2+10u+2
+$$
+
+Now divide each term by $u^3$.
+
+$$
+\frac{3u^2+10u+2}{u^3}=\frac{3}{u}+\frac{10}{u^2}+\frac{2}{u^3}
+$$
+
+Return to $u=x-1$ to get the same constants $A=3$, $B=10$, $C=2$.
+
+:::
+
+:::details{title="Visual intuition: why this works"}
+
+The same repeated linear factor contributes the first, second and third powers. After clearing the denominator, they produce independent contributions to the numerator. The optional shift method reaches the same result.
+
+Choose the allowed input $x=2$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+3 + 10 + 2=15
+$$
+
+![Exercise 5.1 Q12: the signed contributions add to 15.](/academy/11th/math/05-partial-fractions/figures/exercise-5-1-q12-signed-values.svg)
 
 :::

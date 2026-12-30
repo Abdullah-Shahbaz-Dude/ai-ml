@@ -1,0 +1,32 @@
+.loading {
+  min-height: 45vh;
+  width: 100%;
+  background: transparent;
+}
+.track {
+  display: block;
+  overflow: hidden;
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: color-mix(in srgb, #0f766e 12%, transparent);
+  pointer-events: none;
+}
+.bar {
+  display: block;
+  width: 32%;
+  height: 100%;
+  background: #0f766e;
+  border-radius: 0 3px 3px 0;
+  animation: toiLoad 1.3s ease-in-out infinite;
+}
+@keyframes toiLoad {
+  from { transform: translateX(-104%); }
+  to { transform: translateX(420%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar { animation: none; width: 100%; background: #0f766e; }
+}

@@ -9,46 +9,70 @@ Exercise 5.2 Q5
 
 Resolve $\frac{x^{4}}{x^{4} + 2x^{2} + 1}$ into partial fractions.
 
-:::note
+Case IV: the denominator is a repeated quadratic. The original fraction is improper because both degrees are 4.
 
-Improper quartic reduced via \[($x^{2} + 1$) − 1\]².
-
-:::
-
-:::note
-
-Supporting Visual · Letting $t = x^{2} + 1$ rewrites $x^{4} = (t - 1)^{2} = t^{2} - 2t + 1$ so division happens term-by-term.
-
-:::
-
-Recognize denominator is a perfect square:
+**Factor the denominator.**
 
 $$
-x^{4} + 2x^{2} + 1 = (x^{2} + 1)^{2}\text{.}
+x^4+2x^2+1=(x^2+1)^2
 $$
 
-Rewrite numerator in powers of ($x^{2} + 1$):
+**Separate the polynomial quotient.**
+
+Divide the first term of the numerator by the first term of the denominator.
 
 $$
-x^{4} = [(x^{2} + 1) - 1]^{2} = (x^{2} + 1)^{2} - 2(x^{2} + 1) + 1\text{.}
+\frac{x^4}{x^4}=1
 $$
 
-Divide term-by-term by $(x^{2} + 1)^{2}$: $1 - \frac{2}{x^{2} + 1} + \frac{1}{(x^{2} + 1)^{2}}$.
+The quotient is $1$. Multiply the **entire denominator** by $1$, then subtract it from the numerator, as shown in the long division.
 
-Hence, the required result is $1 - \frac{2}{x^{2} + 1} + \frac{1}{(x^{2} + 1)^{2}}$.
+![Long division: the leading terms cancel, the missing terms in the dividend are zero, and subtracting the whole divisor leaves minus two x squared minus one.](/academy/11th/math/05-partial-fractions/figures/exercise-5-2-q5-quotient-remainder.svg)
+
+$$
+R(x)=x^4-1(x^4+2x^2+1)=0-2x^2-1=-2x^2-1
+$$
+
+$$
+\frac{x^4}{(x^2+1)^2}=1+\frac{-2x^2-1}{(x^2+1)^2}
+$$
+
+**Resolve the proper remainder.**
+
+Rewrite its numerator using the repeated factor:
+
+$$
+-2x^2-1=-2(x^2+1)+1
+$$
+
+$$
+\frac{-2(x^2+1)+1}{(x^2+1)^2}=\frac{-2\cancel{(x^2+1)}}{(x^2+1)\cancel{(x^2+1)}}+\frac{1}{(x^2+1)^2}
+$$
+
+$$
+=-\frac{2}{x^2+1}+\frac{1}{(x^2+1)^2}
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
-1 - \frac{2}{x^{2} + 1} + \frac{1}{(x^{2} + 1)^{2}}
+1-\frac{2}{x^2+1}+\frac{1}{(x^2+1)^2}
 $$
 
 :::
 
-:::tip
+:::details{title="Visual intuition: why this works"}
 
-**Easy tip:** Spotting $x^{4}$ = \[($x^{2} + 1$) − 1\]² finishes this entire Case IV question in 2 lines!
+Let $t=x^2+1$. Then $x^4=(t-1)^2=t^2-2t+1$. Dividing by $t^2$ separates the quotient $1$ from both denominator powers. This is a direct shortcut for this particular Case IV expression; it follows the same improper-fraction rule.
+
+Choose the allowed input $x=1$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+1 - 1 + \frac{1}{4}=\frac{1}{4}
+$$
+
+![Exercise 5.2 Q5: the signed contributions add to 1/4.](/academy/11th/math/05-partial-fractions/figures/exercise-5-2-q5-signed-values.svg)
 
 :::

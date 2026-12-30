@@ -9,86 +9,100 @@ Exercise 5.2 Q3
 
 Resolve $\frac{2x + 32}{(x - 2)(x^{2} + 2)^{2}}$ into partial fractions.
 
-:::note
+Case IV: the denominator contains a linear factor and a repeated irreducible quadratic. The fraction is proper.
 
-Case IV matching powers $x^{4}$ down to $x^{1}$ systematically.
+**Set up the partial fractions.**
 
-:::
-
-Case IV mixed form: $\frac{A}{x - 2} + \frac{Bx + C}{x^{2} + 2} + \frac{Dx + E}{(x^{2} + 2)^{2}}$.
-
-Clear:
+Use a linear numerator for each power of $x^2+2$.
 
 $$
-2x + 32 = A(x^{2} + 2)^{2} + (Bx + C)(x - 2)(x^{2} + 2) + (Dx + E)(x - 2)\text{.}
+\frac{2x+32}{(x-2)(x^2+2)^2}=\frac{A}{x-2}+\frac{Bx+C}{x^2+2}+\frac{Dx+E}{(x^2+2)^2}
 $$
 
-Put $x = 2$:
+**Clear the denominators.**
+
+Multiply both sides by $(x-2)(x^2+2)^2$.
 
 $$
-36 = A(36)
+2x+32=A(x^2+2)^2+(Bx+C)(x-2)(x^2+2)+(Dx+E)(x-2)
 $$
 
-$$
-\Rightarrow A = 1\text{.}
-$$
+**Find $A$ by substitution.**
 
-Equate $x^{4}$:
+Put $x=2$ in the cleared identity:
 
 $$
-A + B = 0
+36=A(4+2)^2+(2B+C)(0)(6)+(2D+E)(0)
 $$
 
 $$
-\Rightarrow B = -1. Equate x^{3}: C - 2B = 0
+36=36A\quad\Rightarrow\quad A=1
+$$
+
+**Expand and collect like powers.**
+
+$$
+2x+32=A(x^4+4x^2+4)+(Bx+C)(x^3-2x^2+2x-4)+(Dx+E)(x-2)
 $$
 
 $$
-\Rightarrow C = -2\text{.}
+2x+32=(A+B)x^4+(C-2B)x^3+(4A+2B-2C+D)x^2+(2C-4B+E-2D)x+(4A-4C-2E)
 $$
 
-Equate $x^{2}$:
+**Equate coefficients.**
+
+Compare coefficients of $x^4$:
 
 $$
-4A + 2B - 2C + D = 0
+0=A+B\quad\Rightarrow\quad B=-1
 $$
 
-$$
-\Rightarrow 4 - 2 + 4 + D = 0
-$$
+Compare coefficients of $x^3$:
 
 $$
-\Rightarrow D = -6\text{.}
+0=C-2B\quad\Rightarrow\quad C=2(-1)=-2
 $$
 
-Equate $x^{1}$:
+Compare coefficients of $x^2$:
 
 $$
-2C - 4B + E - 2D = 2
-$$
-
-$$
-\Rightarrow -4 + 4 + E + 12 = 2
+0=4A+2B-2C+D
 $$
 
 $$
-\Rightarrow E = -10\text{.}
+0=4-2+4+D\quad\Rightarrow\quad D=-6
 $$
 
-Hence, the required result is $\frac{1}{x - 2} - \frac{x + 2}{x^{2} + 2} - \frac{2(3x + 5)}{(x^{2} + 2)^{2}}$.
+Compare coefficients of $x$:
+
+$$
+2=2C-4B+E-2D
+$$
+
+$$
+2=-4+4+E+12\quad\Rightarrow\quad E=-10
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
-\frac{1}{x - 2} - \frac{x + 2}{x^{2} + 2} - \frac{2(3x + 5)}{(x^{2} + 2)^{2}}
+\frac{1}{x-2}-\frac{x+2}{x^2+2}-\frac{2(3x+5)}{(x^2+2)^2}
 $$
 
 :::
 
-:::tip
+:::details{title="Visual intuition: why this works"}
 
-**Easy tip:** Check at $x = 0$: $LHS = \frac{32}{-8} = -4$; $RHS = -\frac{1}{2} - \frac{2}{2} - \frac{10}{4} = -4$ ✓!
+The repeated quadratic contributes two independent linear numerators, one for each denominator power. The separate linear factor contributes a constant numerator. At $x=2$ in the cleared identity, the two quadratic contributions vanish, leaving $A$. The constant-coefficient check is $4A-4C-2E=4+8+20=32$.
+
+Choose the allowed input $x=0$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+-\frac{1}{2} - 1 - \frac{5}{2}=-4
+$$
+
+![Exercise 5.2 Q3: the signed contributions add to -4.](/academy/11th/math/05-partial-fractions/figures/exercise-5-2-q3-signed-values.svg)
 
 :::

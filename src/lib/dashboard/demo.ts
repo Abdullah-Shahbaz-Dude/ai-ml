@@ -1,3 +1,5 @@
+import { boardLabel, gradeLabel } from "@/lib/parent-report/labels";
+import type { StudyScope } from "./toolRoutes";
 import type { DashboardSnapshot } from "./types";
 
 export const DEMO_DASHBOARD: DashboardSnapshot = {
@@ -209,3 +211,13 @@ export const DEMO_DASHBOARD: DashboardSnapshot = {
   },
   hasLocalProgress: true,
 };
+
+export function sampleDashboardForScope({grade,board}: StudyScope): DashboardSnapshot {
+  const sample = {...DEMO_DASHBOARD,grade,board,gradeLabel:gradeLabel(grade),boardLabel:boardLabel(board)};
+  if (grade === DEMO_DASHBOARD.grade && board === DEMO_DASHBOARD.board) return sample;
+  return {...sample, weakTopics:[],mockHistory:[],accuracyTrend:[],projectedScore:null,projectedLabel:"Projected score available after your first test",
+    nextAction:{title:"Start your Class "+grade.replace("th","")+" practice",detail:"Choose a subject and work through a short class-specific diagnostic.",href:"/test-session",cta:"Start practice",minutes:10},
+    analytics:{...sample.analytics,quizAttempts:0,quizAveragePercent:null,mockAttempts:0,mockAveragePercent:null,lessonsCompleted:0,academyVisits:0,practicalHint:"No class-specific records yet"},
+    tools:sample.tools.map(tool=>({...tool,summary:"Open "+tool.title,metric:null})),
+    parentPreview:{...sample.parentPreview,lessonsCompleted:0,overallAveragePercent:null,vivaReadinessPercent:0,vivaReadinessLabel:"Not assessed",friendlyNote:"Select a subject and practise to start your class-specific progress."},hasLocalProgress:false};
+}

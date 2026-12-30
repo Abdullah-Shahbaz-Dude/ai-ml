@@ -6,86 +6,81 @@ order: 4
 
 ## Case IV: Repeated Irreducible Quadratic Factors
 
-Extends Case III to repeated powers $(ax^{2} + bx + c)^{n}$ ($n \ge 2$), where every consecutive power from 1 up to n receives its own linear numerator ($A_{k}$x + $B_{k}$), plus a summary flowchart of all four cases.
+We have already learned two important ideas: in Case II, a repeated factor requires every consecutive power; in Case III, an irreducible quadratic requires a linear numerator. What happens when the same irreducible quadratic is repeated?
 
-### Case IV Template for Repeated Irreducible Quadratics
+Case IV combines both ideas. For example, $(x^2+1)^2$ contains two copies of a quadratic with no real roots. Each power must get its own linear numerator.
 
-When an irreducible quadratic factor ($ax^{2} + bx + c$) is repeated n times (where $n \ge 2$ is a positive integer) in the denominator Q(x), include one partial fraction for every consecutive power from 1 up to n — and give each one its own linear numerator ($A_{k}$x + $B_{k}$):
+![A student combines the repeated-power rule of Case II with the linear-numerator rule of Case III.](/academy/11th/math/05-partial-fractions/figures/case-four-combining-rules.svg)
 
-$$
-\frac{A_{1}x + B_{1}}{ax^{2} + bx + c} + \frac{A_{2}x + B_{2}}{(ax^{2} + bx + c)^{2}} + \cdots + \frac{A_{n}x + B_{n}}{(ax^{2} + bx + c)^{n}}
-$$
+### Case IV: Writing the Partial Fractions
 
-Just as in Case II, skipping any lower power breaks the identity. Because each quadratic factor has degree 2, every power adds 2 unknown constants ($A_{k}$ and $B_{k}$). To solve cleanly without messy algebra, substitute any linear factor roots first, then expand and equate coefficients systematically from the highest power of x down to the constant term $x^{0}$.
-
-:::note
-
-**Repeated irreducible quadratic**
-
-Let $Q(x)=ax^2+bx+c$ with $\Delta<0$.
-
-| Power | Numerator |
-| --- | --- |
-| $Q(x)$ | $A_1x+B_1$ |
-| $Q(x)^2$ | $A_2x+B_2$ |
-| $Q(x)^3$ | $A_3x+B_3$ |
-
-Every power receives two unknown coefficients. Begin matching from the highest power.
-
-Every power 1, 2, …, n of an irreducible quadratic takes its own ($A_{k}$x + $B_{k}$) numerator; stepping down from the highest power unlocks constants cleanly.
-
-:::
-
-### Summary Flowchart: Choosing Between Cases I–IV
-
-Use this single visual decision chart to identify the right setup for every problem in Exercises 5.1 and 5.2 within seconds:
-
-:::note
-
-**Choose the correct partial fraction case**
-
-1. Cancel common factors first; preserve the original domain.
-2. If $\deg P\ge\deg Q$, divide.
-3. Factor $Q(x)$ over $\mathbb R$; check each quadratic discriminant.
-4. Assign the appropriate form:
-
-| Denominator factor | Case |
-| --- | --- |
-| Distinct linear | I |
-| Repeated linear | II |
-| Distinct irreducible quadratic | III |
-| Repeated irreducible quadratic | IV |
-
-Clear denominators, solve for unknowns, and verify.
-
-Complete step-by-step decision path covering the degree gate and all four partial fraction cases.
-
-:::
-
-**Interactive Visual · Irreducible Quadratic Component Explorer**
-
-#### Case III Decomposition: Smooth Irreducible Quadratic vs Linear Pole
-
-Slide c in 1/\[(x − 1)($x^{2} + c$)\] to compare irreducible $x^{2} + c$ ($c > 0$, smooth!) against the pole at $x = 1$
-
-:::sim{type="partial-fractions" preset="u5_quadratic_decomp"}
-:::
-
-Because $x^{2} + c > 0$ everywhere when $c > 0$, the golden quadratic component stays completely smooth and finite with zero vertical asymptotes, leaving only the single pole at $x = 1$!
-
-### Key formulas
+Let $q(x)=ax^2+bx+c$ be an irreducible quadratic, so $b^2-4ac<0$. When it occurs $n$ times, where $n\ge2$ is an integer, the corresponding terms are
 
 $$
-\text{Case IV:}\;\; \frac{A_{1}x + B_{1}}{Q} + \frac{A_{2}x + B_{2}}{Q^{2}} + \cdots + \frac{A_{n}x + B_{n}}{Q^{n}} (Q = ax^{2} + bx + c, \Delta < 0)
+\frac{A_1x+B_1}{q(x)}+\frac{A_2x+B_2}{q(x)^2}+\cdots+\frac{A_nx+B_n}{q(x)^n}
 $$
 
-Golden Rule: numerator degree is always 1 less than the base factor degree
+Every power from 1 to $n$ receives **two unknown coefficients**, $A_k$ and $B_k$. For a proper fraction with only this repeated factor as the denominator, the expression above equals $P(x)/q(x)^n$. Other factors contribute their own terms.
 
-Solving order: linear roots first → equate $x^{n}$ down to $x^{0}$ → verify at $x = 0$ or $x = 1$
+### Why Do Both Powers Need Linear Numerators?
 
-:::intuition
+Consider this proper fraction. Its denominator has degree four, so the numerator can contain a cubic term, a square term, a linear term and a constant:
 
-**Easy intuition:** Case IV simply combines Case II (list every power 1 to n) with Case III (put $A_{k}$x + $B_{k}$ over every irreducible quadratic)!
+$$
+\frac{x^3+2x^2+3x+4}{(x^2+1)^2}
+$$
+
+Could we use only the first power, with a linear numerator?
+
+$$
+\frac{x^3+2x^2+3x+4}{(x^2+1)^2}
+\overset{?}{=}\frac{Ax+B}{x^2+1}
+$$
+
+Clearing the denominator gives
+
+$$
+(Ax+B)(x^2+1)=Ax^3+Bx^2+Ax+B
+$$
+
+To match the cubic and square terms, we must choose $A=1$ and $B=2$. But those choices automatically produce $x+2$ for the lower-degree terms, whereas our original numerator needs $3x+4$. We still need $2x+2$.
+
+![The first fraction produces x cubed plus 2x squared plus x plus 2. The second fraction supplies the missing 2x plus 2, completing the original numerator.](/academy/11th/math/05-partial-fractions/figures/case-four-four-coefficients.svg)
+
+The second power lets us add the missing linear and constant terms without disturbing the cubic and square terms. Using only the second power would give a linear numerator and could never produce the cubic or square terms at all. Together, both powers give us four independent coefficients:
+
+$$
+\begin{aligned}
+(Ax+B)(x^2+1)+(Cx+D)
+&=Ax^3+Bx^2+(A+C)x+(B+D)
+\end{aligned}
+$$
+
+So in our example, $A=1$, $B=2$, $C=2$ and $D=2$. The complete decomposition is
+
+$$
+\frac{x^3+2x^2+3x+4}{(x^2+1)^2}
+=\frac{x+2}{x^2+1}+\frac{2x+2}{(x^2+1)^2}
+$$
+
+Every consecutive quadratic power supplies its own pair of independent coefficients. Some may be zero for a particular question, but we need all of them in the general setup.
+
+:::details{title="Extra explanation: a repeated-quadratic shortcut"}
+
+Occasionally, recognising a perfect square makes the working shorter. Exercise 5.2, Question 5, has the denominator
+
+$$
+x^4+2x^2+1=(x^2+1)^2
+$$
+
+With $t=x^2+1$, the numerator becomes $x^4=(t-1)^2$. Thus
+
+$$
+\frac{x^4}{(x^2+1)^2}=\frac{(t-1)^2}{t^2}
+=1-\frac2t+\frac1{t^2}
+$$
+
+Replace $t$ with $x^2+1$. Notice how the quotient 1 and both consecutive powers naturally appear.
 
 :::
 
@@ -95,25 +90,58 @@ Solving order: linear roots first → equate $x^{n}$ down to $x^{0}$ → verify 
 
 Resolve $\frac{4x^{2}}{(x^{2} + 1)^{2}(x - 1)}$ into partial fractions.
 
-:::note
-
-Case IV repeated irreducible quadratic matching powers $x^{4}$ through $x^{0}$.
-
-:::
 
 **Solution**
 
-1. Form: $\frac{Ax + B}{x^{2} + 1} + \frac{Cx + D}{(x^{2} + 1)^{2}} + \frac{E}{x - 1}$.
+The denominator combines the repeated irreducible quadratic $(x^2+1)^2$ with the linear factor $x-1$. The quadratic contributes two linear numerators, while the linear factor contributes a constant. The original domain excludes only $x=1$.
 
-2. Clear denominator: $4x^{2} = (Ax + B)(x^{2} + 1)(x - 1) + (Cx + D)(x - 1) + E(x^{2} + 1)^{2}$  … (i).
+![The squared quadratic receives two linear numerators and the separate linear factor receives a constant.](/academy/11th/math/05-partial-fractions/figures/case-four-mixed-factors.svg)
 
-3. Put $x = 1$ in (i): $4(1)^{2} = E(1 + 1)^{2} \Rightarrow 4 = 4E \Rightarrow E = 1$.
+Assign partial fractions:
 
-4. Equate $x^{4}$: $0 = A + E \Rightarrow A = -1$. Equate $x^{3}$: $0 = -A + B \Rightarrow B = A = -1$.
+$$
+\frac{4x^2}{(x^2+1)^2(x-1)}=\frac{Ax+B}{x^2+1}+\frac{Cx+D}{(x^2+1)^2}+\frac{E}{x-1}
+$$
 
-5. Equate x²: $4 = A - B + C + 2E \Rightarrow C = 4 + 1 - 1 - 2 = 2.$
+Clear the denominator:
 
-6. Equate x¹: $0 = -A + B - C + D \Rightarrow D = A - B + C = -1 + 1 + 2 = 2.$
+$$
+4x^2=(Ax+B)(x^2+1)(x-1)+(Cx+D)(x-1)+E(x^2+1)^2
+$$
+
+Expand and collect like powers:
+
+$$
+4x^2=(A+E)x^4+(-A+B)x^3+(A-B+C+2E)x^2+(-A+B-C+D)x+(-B-D+E)
+$$
+
+![The linear root isolates E, then matching descending powers gives A, B, C and D in sequence.](/academy/11th/math/05-partial-fractions/figures/case-four-coefficient-sequence.svg)
+
+Put $x=1$ in the cleared polynomial identity to isolate $E$:
+
+$$
+4=E(1+1)^2=4E\quad\Rightarrow\quad E=1
+$$
+
+Match the highest powers:
+
+$$
+0=A+E\quad\Rightarrow\quad A=-1
+$$
+
+$$
+0=-A+B\quad\Rightarrow\quad B=-1
+$$
+
+Match x² and x:
+
+$$
+4=A-B+C+2E\quad\Rightarrow\quad C=2
+$$
+
+$$
+0=-A+B-C+D\quad\Rightarrow\quad D=2
+$$
 
 :::important
 
@@ -125,11 +153,6 @@ $$
 
 :::
 
-:::note
-
-Supporting Visual · Domino cascade showing how one instant root ($E = 1$) unlocks A, B, C, and D sequentially.
-
-:::
 
 :::tip
 
@@ -137,11 +160,22 @@ Supporting Visual · Domino cascade showing how one instant root ($E = 1$) unloc
 
 :::
 
-#### Case III Decomposition: Smooth Irreducible Quadratic vs Linear Pole
+:::details{title="Visual intuition: what the answer means"}
 
-Slide c in 1/\[(x − 1)($x^{2} + c$)\] to compare irreducible $x^{2} + c$ ($c > 0$, smooth!) against the pole at $x = 1$
+The repeated quadratic needs a linear numerator for each power, while the separate linear factor needs a constant.
 
-:::sim{type="partial-fractions" preset="u5_quadratic_decomp"}
+At $x=0$, the colored parts add to the original fraction’s value. Positive contributions increase the total; negative ones decrease it.
+
+![A student compares the signed contributions of Example 8, ending at 0.](/academy/11th/math/05-partial-fractions/figures/example-8-signed-contributions.svg)
+
+$$
+-1 + 2 - 1=0
+$$
+
+The two quadratic terms remain smooth, even after squaring the denominator. At zero they exactly balance the third term. The only real vertical asymptote comes from x − 1.
+
+![The actual original fraction and each of its partial fractions, with the same input marked.](/academy/11th/math/05-partial-fractions/figures/example-8-actual-graph.svg)
+
+The purple curve is the sum of the colored parts at each allowed input, not a sum of different horizontal positions.
+
 :::
-
-Because $x^{2} + c > 0$ everywhere when $c > 0$, the golden quadratic component stays completely smooth and finite with zero vertical asymptotes, leaving only the single pole at $x = 1$!

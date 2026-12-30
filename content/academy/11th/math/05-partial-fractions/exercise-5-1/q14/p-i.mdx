@@ -9,49 +9,55 @@ Exercise 5.1 Q14
 
 Resolve $\frac{4x^{2} - 3x + 1}{(x + 1)(x - 1)^{2}}$ into partial fractions.
 
-:::note
+Case II: one distinct factor $x+1$ and a repeated factor $x-1$ of power 2.
 
-Hybrid root + $x^{2}$-coefficient solution.
-
-:::
+**Set up and clear the denominators.**
 
 $$
-\text{Form:}\;\; \frac{A}{x + 1} + \frac{B}{x - 1} + \frac{C}{(x - 1)^{2}}\text{.}
+\frac{4x^2-3x+1}{(x+1)(x-1)^2}=\frac{A}{x+1}+\frac{B}{x-1}+\frac{C}{(x-1)^2}
 $$
 
-Clear:
+Multiply both sides by $(x+1)(x-1)^2$:
 
 $$
-4x^{2} - 3x + 1 = A(x - 1)^{2} + B(x + 1)(x - 1) + C(x + 1)\text{.}
+4x^2-3x+1=A(x-1)^2+B(x+1)(x-1)+C(x+1)
 $$
 
-Put $x = -1$:
+**Find $A$ and $C$ by substitution.**
+
+Put $x=-1$ in the cleared identity:
 
 $$
-4 + 3 + 1 = 4A
-$$
-
-$\Rightarrow A = 2. Put x = 1: 4 - 3 + 1 = 2C$
-
-$$
-\Rightarrow C = 1\text{.}
-$$
-
-Equate $x^{2}$:
-
-$$
-A + B = 4
+4+3+1=A(-2)^2+B(0)(-2)+C(0)
 $$
 
 $$
-\Rightarrow B = 2\text{.}
+8=4A\quad\Rightarrow\quad A=2
 $$
 
-Hence, the required result is $\frac{2}{x + 1} + \frac{2}{x - 1} + \frac{1}{(x - 1)^{2}}$.
+Put $x=1$:
+
+$$
+4-3+1=A(0)^2+B(2)(0)+C(2)
+$$
+
+$$
+2=2C\quad\Rightarrow\quad C=1
+$$
+
+**Find $B$ by equating coefficients.**
+
+$$
+4x^2-3x+1=(A+B)x^2+(-2A+C)x+(A-B+C)
+$$
+
+$$
+4=A+B\quad\Rightarrow\quad B=4-2=2
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
 \frac{2}{x + 1} + \frac{2}{x - 1} + \frac{1}{(x - 1)^{2}}
@@ -59,8 +65,16 @@ $$
 
 :::
 
-:::tip
+:::details{title="Visual intuition: why this works"}
 
-**Easy tip:** Check at $x = 0$: $LHS = \frac{1}{1} = 1$; $RHS = 2 - 2 + 1 = 1$ ✓.
+The single factor x + 1 contributes one term, while x − 1 contributes two powers. At zero the two first-power terms cancel.
+
+Choose the allowed input $x=0$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+2 - 2 + 1=1
+$$
+
+![Exercise 5.1 Q14: the signed contributions add to 1.](/academy/11th/math/05-partial-fractions/figures/exercise-5-1-q14-signed-values.svg)
 
 :::

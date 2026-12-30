@@ -9,68 +9,84 @@ Exercise 5.2 Q4
 
 Resolve $\frac{3x^{2} + 3}{x^{3} + 1}$ into partial fractions.
 
-:::note
+Case III after factoring the denominator. The fraction is proper, since $2<3$.
 
-Sum of cubes factoring $x^{3} + 1 = (x + 1)(x^{2} - x + 1)$.
+**Factor the denominator.**
 
-:::
+Use the sum-of-cubes identity with $a=x$ and $b=1$.
 
-:::note
+![Factor tree: x cubed plus one cubed splits into x plus one and x squared minus x plus one.](/academy/11th/math/05-partial-fractions/figures/exercise-5-2-q4-factor-tree.svg)
 
-Supporting Visual · $x^{3} + 1$ splits into one real pole at $x = -1$ and an always-positive parabola (minimum $\frac{3}{4}$ at $x = \frac{1}{2}$).
-
-:::
-
-Factor sum of cubes: $x^{3} + 1 = (x + 1)(x^{2} - x + 1)$. Note Δ = $1 - 4 = -3 < 0$ (irreducible).
-
-Form:
+The quadratic is irreducible:
 
 $$
-\frac{A}{x + 1} + \frac{Bx + C}{x^{2} - x + 1}
+\Delta=(-1)^2-4(1)(1)=-3<0
 $$
 
-$$
-\Rightarrow 3x^{2} + 3 = A(x^{2} - x + 1) + (Bx + C)(x + 1)\text{.}
-$$
-
-Put $x = -1$:
+**Set up the partial fractions.**
 
 $$
-6 = 3A
+\frac{3x^2+3}{(x+1)(x^2-x+1)}=\frac{A}{x+1}+\frac{Bx+C}{x^2-x+1}
 $$
 
-$$
-\Rightarrow A = 2\text{.}
-$$
+**Clear the denominators.**
 
-Equate $x^{2}$:
+Multiply both sides by $(x+1)(x^2-x+1)$.
 
 $$
-A + B = 3
+3x^2+3=A(x^2-x+1)+(Bx+C)(x+1)
+$$
+
+**Find $A$ by substitution.**
+
+Put $x=-1$ in the cleared identity:
+
+$$
+6=A(1+1+1)+(-B+C)(0)
 $$
 
 $$
-\Rightarrow B = 1. Equate x^{0}: A + C = 3
+6=3A\quad\Rightarrow\quad A=2
 $$
 
+**Find $B$ and $C$ by equating coefficients.**
+
 $$
-\Rightarrow C = 1\text{.}
+3x^2+3=(A+B)x^2+(-A+B+C)x+(A+C)
 $$
 
-Hence, the required result is $\frac{2}{x + 1} + \frac{x + 1}{x^{2} - x + 1}$.
+Compare coefficients of $x^2$:
+
+$$
+3=A+B\quad\Rightarrow\quad B=3-2=1
+$$
+
+Compare constant terms:
+
+$$
+3=A+C\quad\Rightarrow\quad C=3-2=1
+$$
 
 :::important
 
-**Official answer**
+**Final answer**
 
 $$
-\frac{2}{x + 1} + \frac{x + 1}{x^{2} - x + 1}
+\frac{2}{x+1}+\frac{x+1}{x^2-x+1}
 $$
 
 :::
 
-:::tip
+:::details{title="Visual intuition: why this works"}
 
-**Easy tip:** Check at $x = 0$: $LHS = 3$; $RHS = 2 + 1 = 3$ ✓.
+Factoring the sum of cubes reveals one linear factor and one irreducible quadratic. In fact, $x^2-x+1=(x-\frac12)^2+\frac34>0$, so only $x=-1$ is excluded. The different kinds of factors explain the two numerator forms.
+
+Choose the allowed input $x=0$. Evaluate each term in the final answer at that same input. The colored bars add these contributions to recover the original fraction’s value.
+
+$$
+2 + 1=3
+$$
+
+![Exercise 5.2 Q4: the signed contributions add to 3.](/academy/11th/math/05-partial-fractions/figures/exercise-5-2-q4-signed-values.svg)
 
 :::

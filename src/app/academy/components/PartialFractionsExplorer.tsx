@@ -62,24 +62,24 @@ export default function PartialFractionsExplorer({ preset }: { preset?: string }
   const [xmin, xmax, ymin, ymax] = graph.range;
 
   return (
-    <section className="not-prose my-6 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
+    <section data-partial-fractions-explorer className="not-prose my-6 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
+      <div data-partial-fractions-header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 dark:border-neutral-800 dark:bg-neutral-900">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-300">Interactive explorer</div>
+          <div data-partial-fractions-label className="text-xs font-semibold uppercase tracking-wider text-teal-700 dark:text-teal-300">Interactive explorer</div>
           <h4 className="mt-1 text-sm font-bold text-slate-900 dark:text-white sm:text-base">{graph.title}</h4>
         </div>
         <button type="button" onClick={() => setValues(defaults())} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 focus-visible:outline-2 focus-visible:outline-teal-600 dark:border-neutral-700 dark:bg-neutral-900 dark:text-slate-200">Reset</button>
       </div>
-      <div className="grid grid-cols-1 gap-4 px-4 py-4 sm:grid-cols-2">
+      <div data-partial-fractions-plot className="min-w-0 px-2 pb-2 sm:px-4 sm:pb-4">
+        <InteractiveFunctionPlotter stableLegend expr={expr} labels={labels} xmin={xmin} xmax={xmax} ymin={ymin} ymax={ymax} />
+      </div>
+      <div data-partial-fractions-controls className="grid grid-cols-1 gap-4 px-4 py-4 sm:grid-cols-2">
         {graph.sliders.map(s => (
           <label key={s.key} className="block min-w-0 text-sm text-slate-800 dark:text-slate-100">
             <span className="flex items-center justify-between gap-2"><span>{s.label}</span><output className="rounded-md bg-teal-50 px-2 py-1 font-mono font-semibold text-teal-800 dark:bg-teal-950 dark:text-teal-300">{values[s.key]}</output></span>
             <input type="range" min={s.min} max={s.max} step={s.step} value={values[s.key]} onChange={e => setValues(v => ({ ...v, [s.key]: Number(e.target.value) }))} className="mt-2 block w-full accent-teal-700 focus-visible:outline-2 focus-visible:outline-teal-600" aria-label={s.label} />
           </label>
         ))}
-      </div>
-      <div className="min-w-0 px-2 pb-2 sm:px-4 sm:pb-4">
-        <InteractiveFunctionPlotter expr={expr} labels={labels} xmin={xmin} xmax={xmax} ymin={ymin} ymax={ymax} />
       </div>
     </section>
   );

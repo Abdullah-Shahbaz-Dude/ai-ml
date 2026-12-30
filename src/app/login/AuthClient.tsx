@@ -2,14 +2,21 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
 import logo from "../logo.png";
 import { ROLE_OPTIONS, isDashboardRole, safeDashboardRedirect } from "@/lib/dashboard/roles";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 
+function callbackUrl(next: string): string {
+  // Keep redirectTo an exact allowlisted path. The return destination is stored
+  // on this origin, not embedded in Supabase's redirect URL.
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `toi_auth_next=${encodeURIComponent(safeDashboardRedirect(next))}; Path=/; Max-Age=3600; SameSite=Lax${secure}`;
+  return `${window.location.origin}/auth/callback`;
+}
+
 export default function AuthClient() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const initialTab = searchParams.get("tab") === "signup" ? "signup" : "signin";
 
@@ -63,7 +70,7 @@ export default function AuthClient() {
               full_name: fullName.trim(),
               signup_dashboard_role: role,
             },
-            emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectUrl)}`,
+            emailRedirectTo: callbackUrl(redirectUrl),
           },
         });
         if (signUpError) throw signUpError;
@@ -81,16 +88,16 @@ export default function AuthClient() {
         if (signInError) throw signInError;
       }
 
-      setSuccess(
-        mode === "signup"
-          ? "Account created successfully! Redirecting..."
-          : "Signed in successfully! Redirecting..."
-      );
-      const res = await fetch("/api/auth/session", { cache: "no-store" });
+      const res = await fetch("/api/auth/session", { cache: "no-store", credentials: "same-origin" });
       const session = await res.json().catch(() => null);
+      if (!res.ok || !session?.user) {
+        throw new Error("Sign-in succeeded, but the website could not verify your session. Please check that cookies are enabled and try again on the same website address.");
+      }
+      setSuccess(mode === "signup" ? "Account created successfully! Redirecting..." : "Signed in successfully! Redirecting...");
       window.dispatchEvent(new Event("aiml_auth_changed"));
-      router.push(session?.user?.role ? redirectUrl : "/dashboard");
-      router.refresh();
+      // A full same-origin navigation reloads the header from the verified cookie
+      // rather than carrying an unauthenticated client layout across the login.
+      window.location.assign(session.user.role ? redirectUrl : "/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Authentication failed.");
     } finally {
@@ -106,7 +113,7 @@ export default function AuthClient() {
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectUrl)}`,
+          redirectTo: callbackUrl(redirectUrl),
         },
       });
       if (oauthError) throw oauthError;
@@ -131,7 +138,7 @@ export default function AuthClient() {
     try {
       const supabase = createBrowserSupabaseClient();
       const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/login")}`,
+        redirectTo: callbackUrl("/login"),
       });
       if (resetError) throw resetError;
       setSuccess("If that email is registered, a password reset link has been sent.");

@@ -27,9 +27,9 @@ function scoreTone(score: number | null): string {
   return "bg-rose-50 text-rose-800";
 }
 
-export default function TeacherDashboardView({ userId }: { userId: string }) {
-  const [classroom, setClassroom] = useState<TeacherClass | null>(() => readTeacherClass(userId));
-  const [assignments, setAssignments] = useState<TeacherAssignment[]>(() => readAssignments(userId));
+export default function TeacherDashboardView({ userId, preview = false }: { userId: string; preview?: boolean }) {
+  const [classroom, setClassroom] = useState<TeacherClass | null>(() => preview ? null : readTeacherClass(userId));
+  const [assignments, setAssignments] = useState<TeacherAssignment[]>(() => preview ? [] : readAssignments(userId));
   const [className, setClassName] = useState("Class 10-A");
   const [studentName, setStudentName] = useState("");
   const [board, setBoard] = useState<DashboardBoardId>("punjab");
@@ -47,18 +47,19 @@ export default function TeacherDashboardView({ userId }: { userId: string }) {
   const chapters = useMemo(() => chaptersFor(grade, subject), [grade, subject]);
 
   const createClass = () => {
+    if (preview) return;
     const next = createTeacherClass({ name: className, board, grade }, userId);
     setClassroom(next);
   };
 
   const addStudent = () => {
-    if (!classroom) return;
+    if (preview || !classroom) return;
     setClassroom(addTeacherStudent(classroom, studentName, userId));
     setStudentName("");
   };
 
   const assignWholeClass = () => {
-    if (!classroom) return;
+    if (preview || !classroom) return;
     const code = makeAssignmentCode();
     const href = assignmentHref({ board, grade, subject, kind, chapter, code });
     const next = saveAssignment({
@@ -104,21 +105,21 @@ export default function TeacherDashboardView({ userId }: { userId: string }) {
         </p>
       ) : null}
 
-      {!showingSample && <p className="text-xs text-slate-400">This roster is stored on this device. Student progress is not automatically linked or synced.</p>}
+      {!showingSample && <p className="text-xs text-slate-500 dark:text-slate-400">This roster is stored on this device. Student progress is not automatically linked or synced.</p>}
       <section aria-label="Class statistics" className="grid gap-3 sm:grid-cols-3">
-        {[["Students", visibleClass.students.length.toString()], ["Average mock score", classAverage === null ? "—" : classAverage + "%"], ["Assignments", assignments.length.toString()]].map(([label, value]) => <div key={label} className="rounded-xl border border-slate-700 bg-[#14212b] p-4"><p className="text-xs text-slate-400">{label}</p><p className="mt-2 text-2xl font-bold">{value}</p></div>)}
+        {[["Students", visibleClass.students.length.toString()], ["Average mock score", classAverage === null ? "—" : classAverage + "%"], ["Assignments", assignments.length.toString()]].map(([label, value]) => <div key={label} className="rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-[#14212b] p-4"><p className="text-xs text-slate-500 dark:text-slate-400">{label}</p><p className="mt-2 text-2xl font-bold">{value}</p></div>)}
       </section>
       <section id="class-roster" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-400">Class roster</p>
+            <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Class roster</p>
             <h2 className="mt-1 text-xl font-black">{visibleClass.name}</h2>
           </div>
           <p className="text-xs font-semibold text-slate-500">{visibleClass.students.length} student{visibleClass.students.length === 1 ? "" : "s"}</p>
         </div>
         <div className="mt-4 overflow-x-auto">
           <table className="min-w-full text-left text-sm">
-            <thead className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <thead className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <tr>
                 <th className="pb-2 pr-4">Student</th>
                 <th className="pb-2 pr-4">Streak</th>
@@ -139,7 +140,7 @@ export default function TeacherDashboardView({ userId }: { userId: string }) {
                   <td className="py-3">
                     <div className="flex flex-wrap gap-1.5">
                       {student.weakTopics.length === 0 ? (
-                        <span className="text-xs text-slate-400">No flags yet</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">No flags yet</span>
                       ) : (
                         student.weakTopics.map((topic) => (
                           <span key={topic} className="rounded-full bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-700">
@@ -158,7 +159,7 @@ export default function TeacherDashboardView({ userId }: { userId: string }) {
 
       <section id="class-management" className="scroll-mt-24 grid gap-4 lg:grid-cols-2">
         <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
-          <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-400">Class management</p>
+          <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Class management</p>
           <h2 className="mt-1 text-xl font-black">{classroom ? "Add a student" : "Create your class"}</h2>
           {!classroom ? (
             <div className="mt-4 space-y-3">
@@ -168,7 +169,7 @@ export default function TeacherDashboardView({ userId }: { userId: string }) {
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-black"
                 placeholder="Class name"
               />
-              <button type="button" onClick={createClass} className="rounded-xl bg-[#0F172A] px-4 py-2 text-sm font-bold text-white">
+              <button type="button" onClick={createClass} disabled={preview} className="rounded-xl bg-[#0F172A] px-4 py-2 text-sm font-bold text-white">
                 Create class
               </button>
             </div>
@@ -188,7 +189,7 @@ export default function TeacherDashboardView({ userId }: { userId: string }) {
         </div>
 
         <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
-          <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-400">Assign to whole class</p>
+          <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Assign to whole class</p>
           <h2 className="mt-1 text-xl font-black">One click, one WhatsApp link</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <select value={board} onChange={(event) => setBoard(event.target.value as DashboardBoardId)} className="rounded-xl border border-slate-200 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-black">
@@ -246,7 +247,7 @@ export default function TeacherDashboardView({ userId }: { userId: string }) {
       </section>
 
       <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
-        <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-400 scroll-mt-24" id="class-assignments">Recent assignments</p>
+        <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 scroll-mt-24" id="class-assignments">Recent assignments</p>
         <div className="mt-3 space-y-3">
           {assignments.length === 0 ? (
             <p className="text-sm text-slate-500">No assignments yet. Create one above to get a copyable class code.</p>

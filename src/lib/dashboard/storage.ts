@@ -61,6 +61,9 @@ export type TutorLocalSnapshot = {
 };
 
 export type LooseProgressItem = {
+  classLevel?: string;
+  grade?: string;
+  board?: string;
   topic?: string;
   chapter?: string;
   subject?: string;

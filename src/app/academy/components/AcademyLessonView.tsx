@@ -257,12 +257,23 @@ async function getChapterTopicBundle(
       t.slug,
       raw ?? undefined,
     );
+    const chapter5Bundle = grade === "11th" && subject === "math" && academyModuleUrlSlug(onDiskModule) === "partial-fractions";
+    let tExplanation: string | null = null;
+    if (chapter5Bundle) {
+      for (const file of [`${t.slug}-explanation.mdx`, "explanation.mdx", `explanation-${t.slug}.mdx`]) {
+        const explanation = await academyTryReadUtf8(grade, subject, onDiskModule, file);
+        if (explanation) {
+          tExplanation = explanation.replace(/^---[\s\S]*?---\s*/m, "").trim() || null;
+          if (tExplanation) break;
+        }
+      }
+    }
     const tSubtopics = splitMarkdownSubtopics(
       tMd,
       tExercise.questions,
       tExamples,
       subject,
-      null,
+      tExplanation,
     );
 
     return {
@@ -275,6 +286,10 @@ async function getChapterTopicBundle(
       exerciseQuestions: tExercise.questions,
       exerciseMarkdown: tExercise.exerciseMarkdown,
       exerciseSlug: tExercise.exerciseSlug,
+      ...(chapter5Bundle ? {
+        explanationMarkdown: tExplanation,
+        video: getAcademyLessonVideo(grade, subject, academyModuleUrlSlug(onDiskModule), t.slug, String(t.frontmatter.title ?? t.slug)),
+      } : {}),
     };
   };
 
@@ -543,6 +558,8 @@ export default async function AcademyLessonView({
           exerciseQuestions: exerciseData.questions,
           exerciseMarkdown: exerciseData.exerciseMarkdown,
           exerciseSlug: exerciseData.exerciseSlug,
+          explanationMarkdown,
+          video,
         };
       }
 

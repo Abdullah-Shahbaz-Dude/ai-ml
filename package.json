@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:admin": "TOI_DEV_ROLE_PREVIEW=1 next dev --hostname 127.0.0.1",
     "dev:webpack": "next dev --webpack",
     "build:manifest": "npx tsx scripts/build-academy-manifest.ts",
     "prebuild": "npm run build:manifest",
