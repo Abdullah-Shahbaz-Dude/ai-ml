@@ -86,3 +86,14 @@ export function listReviewableMockPapers(): MockPaperSummary[] { return summariz
 export function getReviewableMockPaper(slug: string): PublishedMockPaper | null {
   return loadPapers(true).find(({ paper }) => paper.slug === slug) ?? null;
 }
+
+
+// Public seasonal navigation: never surface draft/held papers.
+export function getPublished2027MockLink(grade?: string, subject?: string): { href: string; label: string } | null {
+  const papers = listPublishedMockPapers().filter(p => p.board === "punjab" && p.year === 2027);
+  if (!papers.length) return null;
+  const matching = papers.find(p => p.grade === grade && p.subject === subject);
+  return matching
+    ? { href: MOCK_PAPERS_PATH + "/" + matching.slug, label: "2027 Punjab mock · PDF + timed" }
+    : { href: MOCK_PAPERS_PATH, label: "Browse 2027 Punjab mocks" };
+}

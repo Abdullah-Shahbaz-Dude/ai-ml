@@ -13,9 +13,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const record = getReviewableMockPaper(slug);
   if (!record || record.paper.publicationStatus === "draft") return { title: record?.paper.title ?? "Mock paper not found", robots: { index: false, follow: false } };
+  const subject = record.paper.subject === "math" ? "Mathematics" : record.paper.subject === "computer" ? "Computer Science" : record.paper.subject === "physics" ? "Physics" : record.paper.subject;
+  const grade = record.paper.grade.replace("th", "");
+  const label = `Class ${grade} ${subject}`;
   return buildPageMetadata({
-    title: record.paper.title,
-    description: "Original Punjab Board-format practice paper with a printable question PDF, independent worked marking key and timed online practice. Not an official board paper.",
+    title: `${label} Punjab Board Mock Paper ${record.paper.year}${record.paper.title.match(/Mock(?: Paper)?\s+(\d+)/i)?.[1] ? " · " + record.paper.title.match(/Mock(?: Paper)?\s+(\d+)/i)?.[1] : ""}`,
+    description: `${label} original ${record.paper.year} practice mock: ${record.paper.totalMarks} marks, ${record.paper.timeMinutes} min. Printable PDF, timed test and worked key. Not official.`,
     path: MOCK_PAPERS_PATH + "/" + slug,
   });
 }

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { generateAcademyQuestionSlugParams } from "@/lib/content/academyRouteIndex";
 import { hasAuthoredQuestionSolution } from "@/lib/content/academySolutionStatus";
-import { buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
+import { academyQuestionHeading, buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
 import Link from "next/link";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
@@ -134,7 +134,7 @@ export default async function Page(props: { params: Promise<Params> }) {
   const isChapterExercise = isNationalBoardReader(grade, subject, onDiskModule) && onDiskLesson.startsWith("questions-");
   if (isChapterExercise && !question) notFound();
 
-  const headerTitle = `Question ${qNum}`;
+  const headerTitle = /^(9|10|11|12)th$/.test(grade) ? academyQuestionHeading(onDiskModule, onDiskLesson, qNum, lessonMeta?.frontmatter.title) : `Question ${qNum}`;
   const headerDescription = String(question?.statement ?? "").trim();
 
   const manifestQuestionNumbers = (manifest?.questions ?? [])

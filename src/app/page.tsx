@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getCanonicalSiteUrl } from "@/lib/seo";
 import HomeClient from "./HomeClient";
+import { getPublished2027MockLink } from "@/lib/mock-papers/catalog";
 
 const siteUrl = getCanonicalSiteUrl();
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
     absolute: "Theory of Intelligence | Class 9–12 STEM Notes & AI Education",
   },
   description:
-    "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
+    "Class 9–12 Mathematics, Physics and Computer Science notes, solved exercises and Punjab Board mock papers, plus first-principles AI and ML lessons.",
   keywords: [
     "Machine Learning from first principles",
     "Deep Learning derivations",
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Theory of Intelligence | Class 9–12 STEM Notes & AI Education",
     description:
-      "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
+      "Class 9–12 Mathematics, Physics and Computer Science notes, solved exercises and Punjab Board mock papers, plus first-principles AI and ML lessons.",
     type: "website",
     url: `${siteUrl}/`,
     images: [
@@ -44,11 +45,11 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Theory of Intelligence | Class 9–12 STEM Notes & AI Education",
     description:
-      "Explore Class 9–12 Mathematics and Physics notes, textbook practice, Punjab Board and FBISE exam prep, plus first-principles AI, ML and programming lessons.",
+      "Class 9–12 Mathematics, Physics and Computer Science notes, solved exercises and Punjab Board mock papers, plus first-principles AI and ML lessons.",
     images: [`${siteUrl}/opengraph-image`],
   },
 };
 
 export default function HomePage() {
-  return <HomeClient />;
+  return <HomeClient mockPaperLink={getPublished2027MockLink()} />;
 }

@@ -2,7 +2,7 @@ import { getAcademyChapterNavigation } from "@/lib/content/academyChapterNavigat
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { generateAcademyQuestionSlugPartParams } from "@/lib/content/academyRouteIndex";
-import { buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
+import { academyQuestionHeading, buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
 import Link from "next/link";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
@@ -196,7 +196,6 @@ export default async function Page(props: { params: Promise<Params> }) {
   const question = (manifest?.questions ?? []).find((x) => x.number === qNum);
   const parts = question?.parts ?? [];
 
-  const headerTitle = `Question ${qNum}`;
   const headerDescription = String(question?.statement ?? "").trim();
   const partIndex = parts.findIndex((p) => {
     const label = String(p?.label ?? "").trim();
@@ -214,6 +213,7 @@ export default async function Page(props: { params: Promise<Params> }) {
     return false;
   });
 
+  const headerTitle = /^(9|10|11|12)th$/.test(grade) ? `${academyQuestionHeading(onDiskModule, onDiskLesson, qNum)} · Part (${parts[partIndex]?.label ?? partLabel})` : `Question ${qNum}`;
   const prevPart = partIndex > 0 ? parts[partIndex - 1] : undefined;
   const nextPart =
     partIndex >= 0 && partIndex < parts.length - 1

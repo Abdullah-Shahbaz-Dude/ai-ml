@@ -467,18 +467,18 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
             {/* Headlines */}
             <div className="space-y-1 max-w-5xl">
               <h1 className="text-4xl sm:text-6xl md:text-7xl font-black tracking-tighter text-[#0F172A] dark:text-white uppercase leading-[0.95]">
-                Conquer The{" "}
+                Class 9–12{" "}
                 <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
                   board
                 </span>{" "}
-                exams.
+                exam prep.
               </h1>
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-sans font-medium pt-2 max-w-2xl leading-relaxed">
-                Official SLO-aligned mock quizzes, chapter-wise drills, verified pairing schemes,
-                and past-paper guess questions for FBISE, Punjab, Sindh & KPK STEM students.
+                Chapter quizzes, revision questions and pairing references for FBISE, Punjab, Sindh and KPK STEM students.
+                Older practice references may follow earlier syllabuses. The separately labelled 2027 Punjab mock papers are independent practice, not official papers or predictions.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {hasOriginalMockPapers && <Link href="/academy/exam-prep/mock-papers" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white">Original mock papers · printable + timed <span>→</span></Link>}
+                {hasOriginalMockPapers && <Link href="/academy/exam-prep/mock-papers" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white">2027 Punjab mock papers · PDF + timed <span>→</span></Link>}
                 <Link
                   href="/test-session"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white"
@@ -629,7 +629,7 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
               },
               {
                 id: "guess",
-                label: `High-Yield Questions (${filteredGuesses.length})`,
+                label: `Revision Questions (${filteredGuesses.length})`,
                 icon: <Target className="h-4 w-4" />,
               },
               {
@@ -966,7 +966,7 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
                           Simulated Board Examination (Section A)
                         </h3>
                         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-md mx-auto">
-                          Official examination conditions for {boardProfile.shortName} • Scope: <strong>{quizScope === "full" ? "Full Book" : quizScope === "half1" ? "1st Half" : quizScope === "half2" ? "2nd Half" : selectedChapter}</strong>.
+                          Board-style practice conditions for {boardProfile.shortName} • Scope: <strong>{quizScope === "full" ? "Full Book" : quizScope === "half1" ? "1st Half" : quizScope === "half2" ? "2nd Half" : selectedChapter}</strong>.
                         </p>
                       </div>
 
@@ -1358,7 +1358,7 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-[#1F1F1F] pb-4">
                     <div>
                       <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#00A890] dark:text-[#00D2B4] bg-emerald-50 dark:bg-[#00D2B4]/10 px-2.5 py-0.5 rounded-full">
-                        Official Exam Scheme
+                        Exam scheme reference
                       </span>
                       <h3 className="text-lg font-black text-[#0F172A] dark:text-white tracking-tight mt-1">
                         {activePairingScheme.title}
@@ -1433,7 +1433,7 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
                 </div>
               ) : (
                 <div className="rounded-2xl border border-dashed border-slate-300 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                  Pairing scheme currently verified and populated for Class 9, 10, 11, and 12 Math and Physics.
+                  Pairing references are available for selected Class 9–12 Mathematics and Physics combinations. Check the current official board notification.
                 </div>
               )}
             </div>
@@ -1481,7 +1481,7 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
 
               {filteredGuesses.length === 0 && (
                 <div className="rounded-2xl border border-dashed border-slate-300 dark:border-[#222222] bg-white dark:bg-[#0A0A0A] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                  No guess questions registered for this combination. Try Class 9 or 11 Physics/Math.
+                  No revision questions registered for this combination. Try Class 9 or 11 Physics/Math.
                 </div>
               )}
             </div>
@@ -1534,7 +1534,7 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
                   Board Topper Paper Attempting Strategy
                 </h3>
                 <p className="text-slate-500 dark:text-slate-400 mt-0.5">
-                  Verified techniques followed by Position Holders across FBISE, BISE Lahore, Rawalpindi, and Faisalabad.
+                  Practical revision and answer-presentation tips for board examination preparation.
                 </p>
               </div>
 
@@ -1582,7 +1582,7 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
                   <Printer className="h-4 w-4" />
                 </span>
                 <div>
-                  <h4 className="font-bold text-sm text-[#0F172A] dark:text-white">Official Board Examination Paper Preview</h4>
+                  <h4 className="font-bold text-sm text-[#0F172A] dark:text-white">Board-style Practice Paper Preview</h4>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">Section-A Objective & OMR Bubble Sheet Simulation</p>
                 </div>
               </div>
@@ -1673,7 +1673,7 @@ export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalM
               {/* OMR BUBBLE SHEET PREVIEW */}
               <div className="pt-6 border-t-2 border-dashed border-slate-400 dark:border-[#333333] space-y-3">
                 <div className="text-center font-mono font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                  --- OFFICIAL OMR BUBBLE RESPONSE GRID ---
+                  --- PRACTICE OMR BUBBLE RESPONSE GRID ---
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 p-4 bg-slate-50 dark:bg-[#121212] rounded-xl border border-slate-200 dark:border-[#1F1F1F]">
                   {filteredMcqs.map((_, qi) => (

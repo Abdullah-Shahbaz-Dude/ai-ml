@@ -1,3 +1,4 @@
+import { getPublished2027MockLink } from "@/lib/mock-papers/catalog";
 import type { Metadata } from "next";
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
 import { generateAcademyGradeShortcutParams } from "@/lib/content/academyRouteIndex";
@@ -36,6 +37,7 @@ export default async function AcademyPhysicsPage({ params }: Props) {
   return (
     <AcademySubjectIndexClient
       grade={grade}
+      mockPaperLink={/^(9|10|11|12)th$/.test(grade) ? getPublished2027MockLink(grade, "physics") : null}
       subjectSlug="physics"
       subjectKicker={kicker}
       subjectTitle={title}

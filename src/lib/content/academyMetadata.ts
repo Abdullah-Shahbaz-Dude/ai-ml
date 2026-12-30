@@ -103,7 +103,7 @@ const GRADE_METAS: Record<string, GradeMetaConfig> = {
     name: "Class 11 (Intermediate / FSc Part I)",
     shortName: "Class 11",
     badge: "FSC / ICS PART I • FBISE & PUNJAB BOARDS",
-    heroLine: "CLASS 11 (FSC PART I) • HIGHER SECONDARY FOUNDATIONS",
+    heroLine: "CLASS 11 (FSC / ICS PART I) • HIGHER SECONDARY STEM",
     subjects: [
       {
         slug: "math",
@@ -142,7 +142,7 @@ const GRADE_METAS: Record<string, GradeMetaConfig> = {
     name: "Class 12 (Intermediate / FSc Part II)",
     shortName: "Class 12",
     badge: "FSC / ICS PART II • FBISE & PUNJAB BOARDS",
-    heroLine: "CLASS 12 (FSC PART II) • ADVANCED CALCULUS & SYSTEMS",
+    heroLine: "CLASS 12 (FSC / ICS PART II) • HIGHER SECONDARY STEM",
     subjects: [
       {
         slug: "math",
@@ -346,9 +346,14 @@ export function buildAcademySubjectMetadata(
   const gradeMeta = getAcademyGradeMeta(normalizedGrade);
   const gradeLabel = gradeMeta ? gradeMeta.name : `Class ${grade.toUpperCase()}`;
 
+  const boardGrade = /^(9|10|11|12)th$/.test(normalizedGrade);
+  const cleanTitle = boardGrade ? `${kicker} ${title.replace(/\s*\(Class \d+\)$/, "")}` : title;
+
   return buildPageMetadata({
-    title: `${title} – Syllabus, Notes & Solved Exercises`,
-    description: `Explore ${title} for ${gradeLabel}. Browse available chapter notes, worked examples, practice questions, solutions and video lessons.`,
+    title: `${cleanTitle} – Notes & Solved Exercises`,
+    description: boardGrade
+      ? `${cleanTitle} chapter notes, examples and solved textbook exercises. Study the syllabus and practice available board exam questions.`
+      : `${cleanTitle}: study chapter notes, worked examples and available practice questions.`,
     path: `/academy/${grade}/${normalizedSubject}`,
     keywords: [
       title,

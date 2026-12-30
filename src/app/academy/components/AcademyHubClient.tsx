@@ -316,7 +316,7 @@ const GRADE_METADATA: Record<
 
 type ActiveGradeTab = "9th" | "10th" | "11th" | "12th" | "o-level" | "a-level" | "exam-prep";
 
-export default function AcademyHubClient() {
+export default function AcademyHubClient({ mockPaperLink = null }: { mockPaperLink?: { href: string; label: string } | null }) {
   const searchParams = useSearchParams();
   const initialGradeParam = searchParams.get("grade") as ActiveGradeTab | null;
 
@@ -397,6 +397,12 @@ export default function AcademyHubClient() {
                   <span>Board Exam MCQs</span>
                   <span className="text-[#00D2B4] font-mono text-xs">→</span>
                 </Link>
+                {mockPaperLink && (
+                  <Link href={mockPaperLink.href} prefetch={false}
+                    className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-teal-50 px-5 py-3.5 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100">
+                    2027 Punjab Board Mock Papers · PDF + timed <span aria-hidden="true">→</span>
+                  </Link>
+                )}
                 <Link
                   href="/practicals"
                   className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#121212] px-6 py-3.5 text-sm font-bold text-[#0F172A] dark:text-white border border-slate-200/70 dark:border-[#222222] transition-all hover:bg-slate-50 dark:hover:bg-[#1A1A1A] shadow-sm active:scale-95 cursor-pointer"
@@ -700,7 +706,7 @@ export default function AcademyHubClient() {
                     Federal Board Pairing Schemes
                   </h3>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                    Official paper pattern, question distributions, SLO marks breakdowns for Class 9, 10, 11, and 12.
+                    Paper pattern references, question distributions and marking practice for Classes 9–12. Check the current board notice.
                   </p>
                 </div>
                 <div className="mt-6 pt-4 border-t border-slate-100 dark:border-[#1A1A1A]">

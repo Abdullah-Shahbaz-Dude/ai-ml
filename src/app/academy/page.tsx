@@ -3,11 +3,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
 import AcademyHubClient from "./components/AcademyHubClient";
+import { getPublished2027MockLink } from "@/lib/mock-papers/catalog";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "STEM Academy & Board Exam Prep (Class 9th–12th)",
   description:
-    "Explore Class 9–12 STEM notes, textbook practice, available worked solutions, and board exam preparation for Punjab Boards and FBISE.",
+    "Class 9–12 Physics, Mathematics and Computer Science notes, solved exercises, independent Punjab Board mock papers and board exam preparation.",
   path: "/academy",
   keywords: [
     "STEM Academy",
@@ -83,6 +84,7 @@ const CRAWLER_GRADES = [
 ];
 
 export default function AcademyHomePage() {
+  const mockPaperLink = getPublished2027MockLink();
   return (
     <Suspense
       fallback={
@@ -99,6 +101,7 @@ export default function AcademyHomePage() {
             <p className="text-slate-600 mt-2">
               National Curriculum, FBISE Federal Board & Punjab Boards Solved Syllabi
             </p>
+            {mockPaperLink && <Link href={mockPaperLink.href} prefetch={false} className="mt-4 inline-flex rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white">2027 Punjab Board Mock Papers · PDF + timed →</Link>}
           </header>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {CRAWLER_GRADES.map((g) => (
@@ -135,7 +138,7 @@ export default function AcademyHomePage() {
       }
     >
       <>
-        <AcademyHubClient />
+        <AcademyHubClient mockPaperLink={mockPaperLink} />
         <div className="mx-auto mb-12 w-full max-w-7xl px-4">
           <Link
             href="/parent-report"

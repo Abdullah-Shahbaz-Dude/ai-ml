@@ -74,6 +74,8 @@ type Props = {
   heroLine?: string;
   /** Sibling subjects shown as a pill row above the chapter list. */
   subjectTabs?: SubjectTab[];
+  /** A verified public paper or catalog link, provided by the server only. */
+  mockPaperLink?: { href: string; label: string } | null;
 };
 
 function getQueryParam(name: string): string | null {
@@ -217,6 +219,7 @@ export default function AcademySubjectIndexClient({
   baseHref = `/academy/${grade}/${subjectSlug}`,
   heroLine = `${grade.toUpperCase()} • RIGOROUS CURRICULUM.`,
   subjectTabs,
+  mockPaperLink = null,
 }: Props) {
   const [viewOverride, setViewOverride] = useState<AcademyIndexView | null>(null);
 
@@ -392,7 +395,12 @@ export default function AcademySubjectIndexClient({
     : null;
   const extras = extrasKind ? (extrasAll?.[extrasKind] ?? null) : null;
 
+  const isAnswersAppendix = (m: CourseIndexModule) => grade === "10th" && subjectSlug === "math" && m.lessons.some(l => l.href === "/academy/10th/math/answers/answers");
+  const chapterCount = modules.filter(m => !isAnswersAppendix(m)).length;
   const activeModule = modules[activeModuleIdx] || modules[0];
+  const boardGrade = /^(9|10|11|12)th$/.test(grade);
+  const showChapterLinks = boardGrade && ["math", "physics", "computer"].includes(subjectSlug);
+  const subjectHeadline = boardGrade ? `${subjectKicker} ${subjectTitle.replace(/\s*\(Class \d+\)$/, "")}` : subjectKicker;
 
   const workstationCallout = useMemo(() => {
     if (subjectSlug === "physics") {
@@ -447,12 +455,12 @@ export default function AcademySubjectIndexClient({
             <div className="space-y-1 sm:space-y-2 max-w-5xl">
               <h1 className="space-y-1 sm:space-y-2">
                 <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.9] break-words">
-                  Master{" "}
+                  {boardGrade ? "Study" : "Master"}{" "}
                 </span>
                 <span className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter text-[#0F172A] uppercase leading-[0.95] flex flex-wrap items-baseline gap-2 sm:gap-4">
-                  <span>{subjectKicker}</span>{" "}
+                  <span>{subjectHeadline}</span>{" "}
                   <span className="font-serif italic font-normal text-[#00D2B4] lowercase tracking-normal">
-                    first principles.
+                    {boardGrade ? "notes & practice." : "first principles."}
                   </span>
                 </span>
               </h1>
@@ -490,6 +498,12 @@ export default function AcademySubjectIndexClient({
                   <span>Browse Chapters</span>
                   <span className="text-[#00D2B4] font-mono text-xs">↓</span>
                 </a>
+                {mockPaperLink && (
+                  <Link href={mockPaperLink.href} prefetch={false}
+                    className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-teal-50 px-5 py-3.5 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100">
+                    {mockPaperLink.label}<span aria-hidden="true">→</span>
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -502,7 +516,7 @@ export default function AcademySubjectIndexClient({
           <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             <div className="border-l-[3px] border-[#00D2B4] pl-4">
               <div className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] font-sans">
-                {modules.length}
+                {chapterCount}
               </div>
               <div className="text-xs uppercase text-slate-500 mt-1">
                 Textbook Chapters
@@ -735,7 +749,7 @@ export default function AcademySubjectIndexClient({
                           Textbook Chapters
                         </h2>
                         <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
-                          {modules.length} Chapters • Syllabus
+                          {chapterCount} Chapters • Syllabus
                         </p>
                       </div>
                       <span className="rounded-full bg-slate-100 dark:bg-[#1A1A1A] px-2.5 py-0.5 text-[11px] font-mono font-medium text-slate-600 dark:text-slate-300">
@@ -747,12 +761,13 @@ export default function AcademySubjectIndexClient({
                     <div className="flex-1 min-h-0 space-y-1.5 overflow-y-auto overscroll-contain pr-1.5 scrollbar-thin">
                       {modules.map((m, idx) => {
                         const isActive = idx === activeModuleIdx;
+                        const appendix = isAnswersAppendix(m);
                         return (
+                          <div key={idx} className="flex items-stretch gap-1.5">
                           <button
-                            key={idx}
                             type="button"
                             onClick={() => setActiveModuleIdx(idx)}
-                            className={`w-full text-left py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
+                            className={`min-w-0 flex-1 text-left py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
                               isActive
                                 ? "bg-[#0F172A] dark:bg-[#181818] border-[#0F172A] dark:border-[#333333] text-white shadow-sm"
                                 : "bg-slate-50/70 dark:bg-[#121212] border-slate-200/70 dark:border-[#1F1F1F] hover:bg-slate-100/80 dark:hover:bg-[#181818] hover:border-slate-300 dark:hover:border-[#2A2A2A] text-slate-700 dark:text-slate-300"
@@ -764,7 +779,7 @@ export default function AcademySubjectIndexClient({
                                   isActive ? "text-[#00D2B4]" : "text-slate-400 dark:text-slate-500"
                                 }`}
                               >
-                                {m.numberLabel}
+                                {appendix ? "Appendix" : m.numberLabel}
                               </span>
                               <span
                                 className={`text-[11px] font-mono ${
@@ -782,6 +797,19 @@ export default function AcademySubjectIndexClient({
                               {m.title}
                             </h4>
                           </button>
+                          {showChapterLinks && m.lessons[0]?.href && (
+                            <Link
+                              href={m.lessons[0].href}
+                              prefetch={false}
+                              aria-label={appendix ? "Open Answers appendix" : `Open Chapter ${m.numberLabel}: ${m.title}`}
+                              title={`Open ${m.title}`}
+                              className="inline-flex w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/70 bg-white text-teal-700 transition-colors hover:border-teal-300 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-teal-600 dark:border-[#1F1F1F] dark:bg-[#121212] dark:text-[#00D2B4]"
+                            >
+                              <span aria-hidden="true" className="text-xl font-semibold leading-none">→</span>
+                              <span className="sr-only">{appendix ? "Answers appendix" : `Chapter ${m.numberLabel}: ${m.title}`}</span>
+                            </Link>
+                          )}
+                          </div>
                         );
                       })}
                     </div>
@@ -800,7 +828,7 @@ export default function AcademySubjectIndexClient({
                           </h2>
                           <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
                             {activeModule.lessons.length}{" "}
-                            {activeModule.lessons.length === 1 ? "Lesson" : "Lessons"} • Chapter {activeModule.numberLabel}
+                            {activeModule.lessons.length === 1 ? "Lesson" : "Lessons"} • {isAnswersAppendix(activeModule) ? "Answers appendix" : `Chapter ${activeModule.numberLabel}`}
                           </p>
                         </div>
                       </div>

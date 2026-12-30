@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-export default function HomeClient() {
+export default function HomeClient({ mockPaperLink = null }: { mockPaperLink?: { href: string; label: string } | null }) {
   // --- Doola-Style Path Finder State (2 Questions) ---
   const [goal, setGoal] = useState<"ai" | "stem" | "lab" | "practice">("ai");
   const [level, setLevel] = useState<"beginner" | "intermediate" | "advanced">(
@@ -47,7 +47,7 @@ export default function HomeClient() {
       href: "/academy/9th",
       duration: "Full Year",
       units: 24,
-      desc: "Core Physics, Mathematics, and Chemistry with intuitive analogies and conceptual chapter breakdowns.",
+      desc: "Physics, Mathematics and Computer Science with intuitive explanations and conceptual chapter breakdowns.",
     },
     "stem-intermediate": {
       title: "Higher Secondary FSc Calculus & Vector Physics",
@@ -61,7 +61,7 @@ export default function HomeClient() {
       href: "/academy/exam-prep",
       duration: "550+ MCQs",
       units: 18,
-      desc: "Official board pairing schemes, repeated past-paper SLO MCQs, and topper presentation techniques.",
+      desc: "Board format practice, chapter questions and independent mock papers with worked marking keys.",
     },
     "lab-beginner": {
       title: "Interactive AI Lab: Matrix & Vector Visualizer",
@@ -152,8 +152,9 @@ export default function HomeClient() {
                 <p className="text-xl sm:text-2xl font-medium text-slate-700 leading-snug max-w-2xl">
                   Theory of Intelligence brings first-principles AI and STEM
                   education together—helping you decode artificial minds and
-                  core science through machine learning, deep learning, PyTorch
-                  autograd, WebGL labs, and high-school board foundations.
+                  core science through machine learning and interactive labs,
+                  plus Class 9–12 Mathematics, Physics and Computer Science
+                  notes, solved exercises and board exam preparation.
                 </p>
               </div>
 
@@ -175,6 +176,12 @@ export default function HomeClient() {
                   <span>Launch 33+ Labs</span>
                   <span className="text-[#00D2B4] font-mono text-xs">●</span>
                 </Link>
+                {mockPaperLink && (
+                  <Link href={mockPaperLink.href} prefetch={false}
+                    className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-teal-50 px-5 py-3.5 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100">
+                    2027 Punjab Board Mock Papers · PDF + timed <span aria-hidden="true">→</span>
+                  </Link>
+                )}
               </div>
             </div>
           </div>
