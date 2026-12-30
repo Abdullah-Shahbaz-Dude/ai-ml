@@ -1,337 +1,266 @@
 ---
-title: "6.2 Tangents and Normals to a Circle"
-description: "Equations of tangent and normal to standard and general circles, position of a point, and line-circle intersection."
+title: "6.2 Tangent and Normal to a Curve"
+description: "Tangent and normal to circles, point position, intersections and tangent length."
 order: 2
+exercise: "exercise-6-2"
 ---
 
 ## 6.2 Tangent and Normal to a Curve
 
-If a line touches a curve at exactly one point, it is called a **tangent** to the curve, and the point is called the **point of contact**.
+![The radius to a circle point is the normal direction and meets the tangent at right angles.](/academy/12th/math/06-conic-section/figures/circle-tangent-normal.svg)
 
-The line perpendicular to the tangent at its point of contact is called the **normal** to the curve at that point.
+A tangent gives the local direction of a smooth curve at a point; the normal is perpendicular to it. For a nondegenerate circle, each tangent meets the circle only at the contact point; this single-intersection definition is not generally valid for arbitrary curves.
 
-### 6.2.1 Equation of Tangent to a Circle
+### 6.2.1 Equation of a tangent to a circle
 
-#### (a) Circle centered at origin: $x^2 + y^2 = r^2$
-
-Let $P(x_1, y_1)$ be a point on the circle:
+Differentiating $x^2+y^2=r^2$ gives $2x+2y\,dy/dx=0$. At $P(x_1,y_1)$ with $y_1\ne0$, the tangent slope is $-x_1/y_1$. Cross-multiplication yields a formula which also handles vertical tangents:
 
 $$
-x^2 + y^2 = r^2 \qquad \dots(i)
+xx_1+yy_1=r^2.
 $$
 
-Differentiating both sides of the equation with respect to $x$, we have:
+For general circle $x^2+y^2+2gx+2fy+c=0$, differentiate to obtain
 
 $$
-2x + 2y\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = -\frac{x}{y}
+(x+g)+(y+f)\frac{dy}{dx}=0.
 $$
 
-The slope of the tangent at $P(x_1, y_1)$ is the value of $\dfrac{dy}{dx}$ at this point:
+Equivalently use the normal vector $(x_1+g,y_1+f)$ at $P$:
 
 $$
-m_T = \left(\frac{dy}{dx}\right)_{(x_1, y_1)} = -\frac{x_1}{y_1}
+(x_1+g)(x-x_1)+(y_1+f)(y-y_1)=0.
 $$
 
-Therefore, the equation of the tangent at $P(x_1, y_1)$ is:
+Since $P$ satisfies the original circle, rearrange to obtain
 
 $$
-y - y_1 = -\frac{x_1}{y_1}(x - x_1), \quad (y_1 \neq 0)
+xx_1+yy_1+g(x+x_1)+f(y+y_1)+c=0.
 $$
 
-$$
-y_1(y - y_1) = -x_1(x - x_1)
-$$
+### 6.2.2 Rule for writing a tangent equation
+
+At a verified contact point substitute $x^2\mapsto xx_1$, $y^2\mapsto yy_1$, $x\mapsto(x+x_1)/2$, $y\mapsto(y+y_1)/2$. Keep the constant unchanged. This symmetric replacement is a shorthand for the derivation, not a rule for a point off the curve.
+
+### 6.2.3 Equation of a normal
+
+The normal passes through the point of contact and the centre. For origin-centred circles,
 
 $$
-yy_1 - y_1^2 = -xx_1 + x_1^2
+xy_1-yx_1=0.
 $$
 
-$$
-xx_1 + yy_1 = x_1^2 + y_1^2 \qquad \dots(ii)
-$$
+For a general centre $(h,k)$, use $(y-y_1)(x_1-h)=(x-x_1)(y_1-k)$.
 
-Since $P(x_1, y_1)$ lies on the circle $x^2 + y^2 = r^2$, we have:
+### Example 10
 
-$$
-x_1^2 + y_1^2 = r^2 \qquad \dots(iii)
-$$
+Find the tangent and normal to $x^2+y^2-4x+6y+12=0$ at the point whose ordinate is $-2$.
 
-From equations $(ii)$ and $(iii)$, we obtain the required equation of the tangent:
-
-$$
-xx_1 + yy_1 = r^2
-$$
-
-#### (b) General circle: $x^2 + y^2 + 2gx + 2fy + c = 0$
-
-Let $P(x_1, y_1)$ be a point on the circle.
-
-Differentiating both sides with respect to $x$:
-
-$$
-2x + 2y\frac{dy}{dx} + 2g + 2f\frac{dy}{dx} = 0
-$$
-
-$$
-2y\frac{dy}{dx} + 2f\frac{dy}{dx} = -2x - 2g
-$$
-
-$$
-2(y + f)\frac{dy}{dx} = -2(x + g) \implies \frac{dy}{dx} = -\frac{x + g}{y + f}
-$$
-
-The slope of the tangent at $P(x_1, y_1)$ is:
-
-$$
-m_T = \left(\frac{dy}{dx}\right)_{(x_1, y_1)} = -\frac{x_1 + g}{y_1 + f}
-$$
-
-Hence, the equation of the tangent is:
-
-$$
-y - y_1 = -\frac{x_1 + g}{y_1 + f}(x - x_1)
-$$
-
-Multiplying both sides by $(y_1 + f)$:
-
-$$
-(y - y_1)(y_1 + f) = -(x_1 + g)(x - x_1)
-$$
-
-$$
-yy_1 + fy - y_1^2 - fy_1 = -xx_1 + x_1^2 - gx + gx_1
-$$
-
-Rearranging terms:
-
-$$
-xx_1 + yy_1 + gx + fy = x_1^2 + y_1^2 + gx_1 + fy_1
-$$
-
-Adding $gx_1 + fy_1$ to both sides:
-
-$$
-xx_1 + yy_1 + gx + gx_1 + fy + fy_1 = x_1^2 + y_1^2 + 2gx_1 + 2fy_1 \qquad \dots(3)
-$$
-
-Since $P(x_1, y_1)$ lies on the circle, we have:
-
-$$
-x_1^2 + y_1^2 + 2gx_1 + 2fy_1 + c = 0
-$$
-
-$$
-\implies x_1^2 + y_1^2 + 2gx_1 + 2fy_1 = -c \qquad \dots(4)
-$$
-
-Substituting equation $(4)$ into equation $(3)$ and rearranging gives the required equation:
-
-$$
-xx_1 + yy_1 + g(x + x_1) + f(y + y_1) + c = 0
-$$
-
-### 6.2.2 Rule for Writing the Equation of a Tangent to a Circle
-
-We have proved above that the equation of the tangent to the circle
-
-$$
-x^2 + y^2 + 2gx + 2fy + c = 0
-$$
-
-at the point $(x_1, y_1)$ is:
-
-$$
-xx_1 + yy_1 + g(x + x_1) + f(y + y_1) + c = 0
-$$
-
-This can be obtained directly from the equation of the circle by making the following substitutions:
-1. $x^2 \to xx_1$
-2. $y^2 \to yy_1$
-3. $x \to \dfrac{x + x_1}{2}$
-4. $y \to \dfrac{y + y_1}{2}$
-5. The constant term $c$ remains unchanged.
-
-> **Note**
-> The rule holds for all second-degree curves (conics) as well.
-
-### 6.2.3 Equation of Normal to a Circle at $P(x_1, y_1)$
-
-The tangent to the circle $x^2 + y^2 = r^2$ at $P(x_1, y_1)$ is $xx_1 + yy_1 = r^2$. Since the normal is perpendicular to the tangent and passes through $P(x_1, y_1)$, its slope is $m_N = \dfrac{y_1}{x_1}$.
-
-The equation of the normal is:
-
-$$
-y - y_1 = \frac{y_1}{x_1}(x - x_1) \implies x_1(y - y_1) = y_1(x - x_1) \implies x_1y - x_1y_1 = y_1x - x_1y_1
-$$
-
-$$
-xy_1 - yx_1 = 0 \quad \text{or} \quad \frac{x}{x_1} = \frac{y}{y_1}
-$$
-
-> **Note**
-> The centre of the circle, $(0, 0)$, satisfies the equation of the normal, confirming that the normal to a circle always passes through its centre.
-
-#### Example 10
-
-Find the equation of the tangent and normal to the circle $x^2 + y^2 - 4x + 6y + 12 = 0$ at the point on the circle whose ordinate is $-2$.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-10-prompt.svg" alt="Given circle geometry for Example 10; determine the requested equation."}
 
 **Solution**
 
-The equation of the circle is:
-
 $$
-x^2 + y^2 - 4x + 6y + 12 = 0
-$$
-
-Here, $y = -2$. Substituting into the given equation of the circle:
-
-$$
-x^2 + (-2)^2 - 4x + 6(-2) + 12 = 0 \implies x^2 + 4 - 4x - 12 + 12 = 0
+(x-2)^2+(y+3)^2=1
 $$
 
 $$
-x^2 - 4x + 4 = 0 \implies (x - 2)^2 = 0 \implies x = 2
+y=-2\quad\Rightarrow\quad (x-2)^2=0\quad\Rightarrow\quad x=2
 $$
 
-Thus, the point of contact is $P(2, -2)$.
-
-The equation of the tangent at $(x_1, y_1)$ is:
+Thus $P(2,-2)$ is directly above the centre $(2,-3)$. Its radius is vertical.
 
 $$
-xx_1 + yy_1 - 2(x + x_1) + 3(y + y_1) + 12 = 0
+\boxed{\text{Tangent: }y=-2,\quad\text{normal: }x=2}
 $$
 
-Substituting $x_1 = 2$ and $y_1 = -2$:
+:::practice-question{group="exercise-6-2" number="1"}
+
+### 6.2.4 Position of a point with respect to a circle
+
+![Distances to the centre classify points as inside, on or outside.](/academy/12th/math/06-conic-section/figures/circle-position-test.svg)
+
+**Theorem 1.** For a real nondegenerate circle, normalize the squared coefficients to one and write $S(x,y)=x^2+y^2+2gx+2fy+c$.
 
 $$
-2x + (-2)y - 2(x + 2) + 3(y - 2) + 12 = 0
+S(P)=|CP|^2-r^2.
 $$
 
-$$
-2x - 2y - 2x - 4 + 3y - 6 + 12 = 0 \implies y + 2 = 0
-$$
+Thus $S(P)>0$ means outside, $S(P)=0$ on the circle, and $S(P)<0$ inside.
 
-So, the equation of the tangent is $y = -2$.
+### Example 11
 
-Since the tangent is horizontal ($y = -2$), the normal through $(2, -2)$ is the vertical line:
+Determine whether $P(2,3)$ is outside, on or inside $x^2+y^2+2x-3y-10=0$.
 
-$$
-x = 2
-$$
-
-### 6.2.4 Position of a Point with Respect to a Circle
-
-#### Theorem 1
-
-The point $P(x_1, y_1)$ lies outside, on, or inside the circle:
-
-$$
-x^2 + y^2 + 2gx + 2fy + c = 0
-$$
-
-according as:
-
-$$
-x_1^2 + y_1^2 + 2gx_1 + 2fy_1 + c \gtrless 0
-$$
-
-**Proof**
-
-The centre of the circle is $C(-g, -f)$ and radius is $r = \sqrt{g^2 + f^2 - c}$.
-
-The point $P(x_1, y_1)$ lies outside, on, or inside the circle according as:
-
-$$
-|\overline{CP}| > r, \quad |\overline{CP}| = r, \quad \text{or} \quad |\overline{CP}| < r
-$$
-
-that is, according as:
-
-$$
-\sqrt{(x_1 + g)^2 + (y_1 + f)^2} \gtrless \sqrt{g^2 + f^2 - c}
-$$
-
-Squaring both sides (since all quantities are non-negative):
-
-$$
-(x_1 + g)^2 + (y_1 + f)^2 \gtrless g^2 + f^2 - c
-$$
-
-$$
-x_1^2 + 2gx_1 + g^2 + y_1^2 + 2fy_1 + f^2 \gtrless g^2 + f^2 - c
-$$
-
-Cancelling $g^2$ and $f^2$ from both sides:
-
-$$
-x_1^2 + y_1^2 + 2gx_1 + 2fy_1 \gtrless -c
-$$
-
-Thus:
-
-$$
-x_1^2 + y_1^2 + 2gx_1 + 2fy_1 + c \gtrless 0
-$$
-
-#### Example 11
-
-Determine whether the point $P(2, 3)$ lies outside, on, or inside the circle:
-
-$$
-x^2 + y^2 + 2x - 3y - 10 = 0
-$$
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-11-prompt.svg" alt="Given circle geometry for Example 11; determine the requested equation."}
 
 **Solution**
 
-Substituting $x = 2$ and $y = 3$ into the left-hand side of the circle's equation:
-
 $$
-(2)^2 + (3)^2 + 2(2) - 3(3) - 10 = 4 + 9 + 4 - 9 - 10 = -2 < 0
-$$
-
-Thus, the point $P(2, 3)$ lies **inside** the circle.
-
-### 6.2.5 Intersection of a Line and a Circle
-
-Let the equation of the line be:
-
-$$
-y = mx + c \qquad \dots(1)
-$$
-
-and the equation of the circle be:
-
-$$
-x^2 + y^2 = a^2 \qquad \dots(2)
-$$
-
-Substituting equation $(1)$ into equation $(2)$:
-
-$$
-x^2 + (mx + c)^2 = a^2
+S(2,3)=4+9+4-9-10=-2<0
 $$
 
 $$
-x^2 + m^2x^2 + 2mcx + c^2 = a^2
+\boxed{\text{P lies inside the circle}}
+$$
+
+### 6.2.5 Intersection of a line and a circle
+
+![Lines may intersect a circle twice, touch it once or miss it.](/academy/12th/math/06-conic-section/figures/line-circle-intersection.svg)
+
+Substitute $y=mx+c$ into $x^2+y^2=a^2$:
+
+$$
+(1+m^2)x^2+2mcx+c^2-a^2=0.
+$$
+
+The discriminant is $D=4[a^2(1+m^2)-c^2]$. Two real roots ($D>0$) produce a secant, one repeated root ($D=0$) a tangent, and no real roots ($D<0$) a line missing the circle.
+
+**Corollary 1.** A tangent with finite slope $m$ has equation
+
+$$
+y=mx\pm a\sqrt{1+m^2}.
+$$
+
+**Corollary 2.** The contact point is the perpendicular foot from the centre. For sign $s=\pm1$ in the tangent equation it is
+
+$$
+T=\left(\frac{-sam}{\sqrt{1+m^2}},\frac{sa}{\sqrt{1+m^2}}\right).
+$$
+
+A vertical tangent is $x=\pm a$, with contact $(\pm a,0)$. For any circle and any line the equivalent distance-to-line test is often easier.
+
+:::practice-question{group="exercise-6-2" number="2"}
+
+:::practice-question{group="exercise-6-2" number="3"}
+
+:::practice-question{group="exercise-6-2" number="4"}
+
+### 6.2.6 Tangents from a point to a circle
+
+![An exterior point produces exactly two tangent directions.](/academy/12th/math/06-conic-section/figures/two-tangents-from-point.svg)
+
+**Theorem 2.** Exterior points have two distinct real tangents; a point on the circle has one; an interior point has none.
+
+For circle $x^2+y^2=a^2$ and a finite-slope tangent through $P(x_1,y_1)$, use $c=y_1-mx_1$ in $c^2=a^2(1+m^2)$:
+
+$$
+(x_1^2-a^2)m^2-2x_1y_1m+y_1^2-a^2=0.
+$$
+
+Its discriminant is $4a^2(x_1^2+y_1^2-a^2)$. If $x_1^2=a^2$, the equation is linear or degenerates; check the vertical tangent separately. The direction count is also evident from the right triangle formed by the radius and tangent segment.
+
+### Example 12
+
+Tangents from $(4,5)$ touch $x^2+y^2=29$. Find the chord of contact.
+
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-12-prompt.svg" alt="Given circle geometry for Example 12; determine the requested equation."}
+
+**Solution**
+
+For each contact $(u,v)$ its tangent is $ux+vy=29$. Both tangents pass through $(4,5)$, so both contact points satisfy $4u+5v=29$.
+
+$$
+\boxed{4x+5y=29}
+$$
+
+### Example 13
+
+Find the combined equation of both tangents drawn from $(5,0)$ to $x^2+y^2=9$.
+
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-13-prompt.svg" alt="Given circle geometry for Example 13; determine the requested equation."}
+
+**Solution**
+
+$$
+(25-9)m^2-9=0\quad\Rightarrow\quad m=\pm\frac34
 $$
 
 $$
-(1 + m^2)x^2 + 2mcx + (c^2 - a^2) = 0 \qquad \dots(3)
+y=\pm\frac34(x-5)
 $$
 
-This is a quadratic equation in $x$. Its discriminant is:
-
 $$
-\Delta = (2mc)^2 - 4(1 + m^2)(c^2 - a^2) = 4m^2c^2 - 4(c^2 - a^2 + m^2c^2 - m^2a^2) = 4[a^2(1 + m^2) - c^2]
+\boxed{9(x-5)^2-16y^2=0}
 $$
 
-- **Secant Line ($\Delta > 0$):** The line intersects the circle at two distinct real points if $c^2 < a^2(1 + m^2)$.
-- **Tangent Line ($\Delta = 0$):** The line touches the circle at exactly one point if:
-  $$
-  c^2 = a^2(1 + m^2) \implies c = \pm a\sqrt{1 + m^2}
-  $$
-  Hence, the equations of tangents of slope $m$ to the circle $x^2 + y^2 = a^2$ are:
-  $$
-  y = mx \pm a\sqrt{1 + m^2}
-  $$
-- **No Real Intersection ($\Delta < 0$):** The line misses the circle if $c^2 > a^2(1 + m^2)$.
+### Example 14
+
+Find the tangents from $(4,-1)$ to $x^2+y^2-2x+4y=0$ and their points of contact.
+
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-14-prompt.svg" alt="Given circle geometry for Example 14; determine the requested equation."}
+
+**Solution**
+
+Centre $(1,-2)$, radius $\sqrt5$. A finite-slope line through $(4,-1)$ is $mx-y-4m-1=0$.
+
+$$
+\frac{|-3m+1|}{\sqrt{m^2+1}}=\sqrt5
+$$
+
+$$
+2m^2-3m-2=(m-2)(2m+1)=0
+$$
+
+$$
+\boxed{2x-y-9=0,\quad x+2y-2=0}
+$$
+
+Substitution in the circle (or perpendicular projection of the centre) gives respectively
+
+$$
+\boxed{(3,-3),\quad(2,0)}
+$$
+
+![The two actual tangents and contacts.](/academy/12th/math/06-conic-section/figures/example-14-solved.svg)
+
+:::practice-question{group="exercise-6-2" number="5"}
+
+### 6.2.7 Length of the tangent from a point to a circle
+
+**Theorem 3.** In the right triangle with hypotenuse $PC$ and leg $CT=r$,
+
+$$
+PT^2=PC^2-r^2=x_1^2+y_1^2+2gx_1+2fy_1+c.
+$$
+
+### 6.2.8 Working rule
+
+Normalize the given circle equation so the squared coefficients are one, make the right side zero, substitute the external point, then take the nonnegative square root. If the expression is negative, no real tangent length exists.
+
+### Example 15
+
+Find the tangent length from $P(2,-5)$ to $5x^2+5y^2+10x+14y-15=0$.
+
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-15-prompt.svg" alt="Given circle geometry for Example 15; determine the requested equation."}
+
+**Solution**
+
+$$
+x^2+y^2+2x+\frac{14}{5}y-3=0
+$$
+
+$$
+PT=\sqrt{4+25+4-14-3}
+$$
+
+$$
+\boxed{PT=4}
+$$
+
+### Example 16
+
+Find the length of the intercept cut from $y=mx+c$ by $x^2+y^2=a^2$.
+
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-16-prompt.svg" alt="Given circle geometry for Example 16; determine the requested equation."}
+
+**Solution**
+
+The perpendicular from the centre bisects the chord. The centre-to-line distance is $d=|c|/\sqrt{1+m^2}$, so half the chord has length $\sqrt{a^2-d^2}$.
+
+$$
+\boxed{PQ=\frac{2\sqrt{a^2(1+m^2)-c^2}}{\sqrt{1+m^2}}}
+$$
+
+The expression exists for $c^2\le a^2(1+m^2)$; equality gives a degenerate chord of length zero. The same result follows from the difference of the two quadratic roots.
+
+:::practice-question{group="exercise-6-2" number="6"}

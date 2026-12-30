@@ -1,8 +1,35 @@
 ---
-title: "Exercise 8.2 — Question 1 (ii)"
-description: "Coming soon."
+title: "Exercise 8.2 — Question 1 (Part ii)"
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=3x-\cos x-1
+$$
 
-Coming soon.
+$$
+f(0)\approx-2,\quad f(1)\approx1.459698
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&0.0000000&1.0000000&0.5000000&-0.3775826\\2&0.5000000&1.0000000&0.7500000&0.5183111\\3&0.5000000&0.7500000&0.6250000&0.0640369\\4&0.5000000&0.6250000&0.5625000&-0.1584245\\5&0.5625000&0.6250000&0.5937500&-0.0475985\\6&0.5937500&0.6250000&0.6093750&0.0081191\\7&0.5937500&0.6093750&0.6015625&-0.0197649\\8&0.6015625&0.6093750&0.6054688&-0.0058292\\9&0.6054688&0.6093750&0.6074219&0.0011434\\10&0.6054688&0.6074219&0.6064453&-0.0023433\\11&0.6064453&0.6074219&0.6069336&-0.0006000\\12&0.6069336&0.6074219&0.6071777&0.0002717\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(0.6065)\,f(0.6075)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 0.607}
+$$

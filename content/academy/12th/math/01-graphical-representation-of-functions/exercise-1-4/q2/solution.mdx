@@ -1,15 +1,95 @@
 ---
-title: "Exercise 1 4 — Question 2 (Solution)"
-description: "Worked solution for question 2."
+title: "Exercise 1.4 — Question 2"
+description: "Step-by-step worked solution."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+## Part (i)
 
-### Explanation
+Let $u=2^x>0$. Then $2^{1-x}=2/u$. Multiply by the positive $u$ without reversing the sign:
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+$$
+u+\frac2u\le3
+\quad\Longrightarrow\quad (u-1)(u-2)\le0.
+$$
 
-*Add the detailed solution here.*
-:::
+Thus $1\le u\le2$. Because base 2 is increasing,
+
+$$
+1\le2^x\le2\quad\Longrightarrow\quad 0\le x\le1.
+$$
+
+**Solution set:** $[0,1]$.
+
+## Part (ii)
+
+Evaluate the constant: $\log_2(16)=4=2^2$. Therefore $2^x\ge2^2$. The exponential with base 2 is increasing, so $x\ge2$.
+
+**Solution set:** $[2,\infty)$.
+
+## Part (iii)
+
+Both arguments must be positive: $x-1>0$ and $5-x>0$, so the domain is $1<x<5$. Since base 2 is increasing,
+
+$$
+x-1\ge5-x\quad\Longrightarrow\quad x\ge3.
+$$
+
+Intersect with the original domain.
+
+**Solution set:** $[3,5)$.
+
+The printed answer key includes 5; that endpoint is invalid because $\log_2(5-5)=\log_2 0$ is undefined.
+
+## Part (iv)
+
+The printed inequality is strict and has base $1/3$.
+
+$$
+(x-1)(x-3)>0,\qquad 2x-1>0.
+$$
+
+Their common domain is $(1/2,1)\cup(3,\infty)$. Since the logarithm decreases for base $1/3$, reverse the inequality:
+
+$$
+x^2-4x+3<2x-1
+\quad\Longrightarrow\quad x^2-6x+4<0.
+$$
+
+The roots of the quadratic are $3\pm\sqrt5$. The quadratic is negative between its roots, excluding the roots because the inequality is strict.
+
+Intersect $(3-\sqrt5,3+\sqrt5)$ with the original domain.
+
+**Solution set:** $(3-\sqrt5,1)\cup(3,3+\sqrt5)$.
+
+The book's key gives $1/2$ as the first lower bound, but values just above $1/2$ do not satisfy the quadratic inequality. The correct lower bound is $3-\sqrt5$.
+
+## Part (v)
+
+The domain is $x>3$. Combine the positive arguments:
+
+$$
+\log_2[(x-2)(x-3)]\ge3
+\quad\Longrightarrow\quad (x-2)(x-3)\ge8.
+$$
+
+So $x^2-5x-2\ge0$. Its roots are $(5\pm\sqrt{33})/2$, and its nonnegative region lies outside the interval between the roots. Intersect with $x>3$.
+
+**Solution set:** $\left[\dfrac{5+\sqrt{33}}2,\infty\right)$.
+
+## Part (vi)
+
+The four logarithmic arguments require $x>3$. Apply the product rule to both sides:
+
+$$
+\log[x(x-3)]\ge\log[2x(x-1)].
+$$
+
+Common logarithms increase, so $x(x-3)\ge2x(x-1)$. Since the domain gives $x>0$, divide by $x$:
+
+$$
+x-3\ge2x-2\quad\Longrightarrow\quad x\le-1.
+$$
+
+No number can satisfy $x>3$ and $x\le-1$ simultaneously.
+
+**Solution set:** $\varnothing$.

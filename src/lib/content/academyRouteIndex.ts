@@ -171,7 +171,7 @@ function buildAcademyRouteCatalog(): AcademyRouteCatalog {
           (f) =>
             f.isFile() &&
             f.name.endsWith(".mdx") &&
-            (!isAcademyAuxiliaryMdx(f.name) || (isNationalBoardReader(grade, subject, unit.name) && f.name.startsWith("questions-"))),
+            (!isAcademyAuxiliaryMdx(f.name) || (subject === "physics" && isNationalBoardReader(grade, subject, unit.name) && f.name.startsWith("questions-"))),
         );
 
         for (const file of lessonFiles) {

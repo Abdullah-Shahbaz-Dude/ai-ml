@@ -1,131 +1,115 @@
 ---
 title: "1.3 Algebraic and Transcendental Functions"
-description: "Classification of functions into algebraic vs transcendental, and fundamental vs non-fundamental transcendental functions."
+description: "Recognize algebraic functions using polynomial relations, distinguish standard and non-standard transcendental functions, and work through textbook Examples 5–6."
 order: 3
 exercise: "exercise-1-2"
 ---
 
 ## 1.3 Algebraic and Transcendental Functions
 
-Algebraic and transcendental functions are two fundamental classes of functions studied in mathematics. Together, they play a vital role in modeling and understanding a wide range of real-world phenomena. In this section, we focus on classifying functions and exploring the fundamental transcendental functions, namely exponential and logarithmic functions.
+In Sections 1.1–1.2, the input $x$ in a quadratic entered a polynomial: we added, subtracted and multiplied it. But not every function is built this way. Compare $y=\sqrt{x+1}$ with $y=2^x$. Can we express their outputs using only an equation in powers of $x$ and $y$?
 
-```
-                                  FUNCTIONS
-                                      │
-            ┌─────────────────────────┴─────────────────────────┐
-            ▼                                                   ▼
-   ALGEBRAIC FUNCTIONS                               TRANSCENDENTAL FUNCTIONS
-   • Polynomials (Degree 1, 2, 3...)                 • Trigonometric (sin, cos, tan...)
-   • Rational functions (P(x)/Q(x))                  • Inverse Trigonometric (arcsin...)
-   • Radical / Root functions (√x)                   • Exponential (aˣ, eˣ)
-                                                     • Logarithmic (log x, ln x)
-                                                     • Hyperbolic (sinh, cosh...)
-```
+![Construction comparison: a radical gives a polynomial relation, while 2 to the power x is a standard exponential.](/academy/12th/math/01-graphical-representation-of-functions/figures/function-construction.svg)
 
----
+The radical expression gives the polynomial relation $y^2-x-1=0$. In the exponential function the input sits in the exponent; this is a different family, called transcendental.
 
-### (i) Algebraic Functions
+### (i) Algebraic functions
 
-A function $y = f(x)$ is **algebraic** if it satisfies a polynomial equation of the form:
+An algebraic function $y=f(x)$ satisfies some nontrivial polynomial relation in $x$ and $y$:
 
 $$
-P_n(x)y^n + P_{n-1}(x)y^{n-1} + \dots + P_1(x)y + P_0(x) = 0
+P_n(x)y^n+P_{n-1}(x)y^{n-1}+\cdots+P_1(x)y+P_0(x)=0.
 $$
 
-where each $P_i(x)$ is a polynomial in $x$ for $i = 0, 1, 2, \dots, n$ and at least one $P_i(x)$ is not identically zero for $i = 1, 2, 3, \dots, n$.
+Here $n\ge1$, every $P_i(x)$ is a polynomial in $x$, and at least one of $P_1,\ldots,P_n$ is not identically zero. Expressions built from finite additions, subtractions, multiplications, divisions and integer roots are familiar algebraic functions.
 
-**What it says:** A function $y = f(x)$ is algebraic if it satisfies a polynomial equation in $y$ whose coefficients are themselves polynomials in $x$. Anything that cannot be written this way (such as $e^x$, $\sin x$, or $\ln x$) is called transcendental.
+| Function | Polynomial relation | Restriction |
+| :--- | :--- | :--- |
+| $y=2x^2-3x$ | $y-2x^2+3x=0$ | $x\in\mathbb R$ |
+| $y=\dfrac{x^2+1}{x-3}$ | $(x-3)y-x^2-1=0$ | $x\ne3$ |
+| $y=(x+1)^{3/2}$ | $y^2-(x+1)^3=0$ | $x\ge-1$ |
+| $y=\sqrt{x+1}$ | $y^2-(x+1)=0$ | $x\ge-1$ |
 
-In simple words, a function $y = f(x)$ is algebraic if it is obtained from $x$ using a finite number of algebraic operations such as addition, subtraction, multiplication, division, and $n^{\text{th}}$ roots.
+A polynomial relation alone may describe more than one branch. The given formula and its domain tell us which branch is the function. For example, $y=\sqrt{x+1}$ selects the non-negative square root.
 
-_Examples of algebraic functions:_
+### (ii) Transcendental functions
 
-- $f(x) = 2x^2 - 3x$ (polynomial)
-- $g(x) = \dfrac{x^2 + 1}{x - 3}, \quad x \neq 3$ (rational)
-- $h(x) = (x + 1)^{\frac{2}{3}}$ (rational exponent)
-- $k(x) = \sqrt{x + 1}$ (radical)
+A function that is not algebraic is called **transcendental**. The standard exponential, logarithmic and trigonometric functions provide familiar examples, such as $e^x$, $2^x$, $\ln x$, $\sin x$ and $\sin^{-1}x$. Examples built from these include $\sin x+\ln x$ and $e^{x^2}$.
 
----
-
-### (ii) Transcendental Functions
-
-A function is called a **transcendental function** if it is not algebraic.
-
-_Examples of transcendental functions:_
-
-- $y = e^x$
-- $y = 2^x$
-- $y = \ln x$
-- $y = \sin x$
-- $y = \sin^{-1} x$
-- $y = \sin x + \ln x$
-- $y = e^{x^2}$
-
----
+Do not classify by the appearance of a graph, or just by the presence of a symbol such as a fraction. For example, $1/x$ is algebraic but $1/\cos x=\sec x$ is transcendental.
 
 ## 1.3.1 Fundamental Transcendental Functions
 
-**Fundamental transcendental functions** are the commonly used standard transcendental functions like:
+The textbook treats the standard exponential, logarithmic, trigonometric and inverse trigonometric forms as the basic building blocks in this exercise.
 
-- $y = a^x \quad (a > 0, \; a \neq 1)$
-- $y = \ln x$
-- $y = \sin x$
-- $y = \sin^{-1} x$
-
-These form the base for constructing more complex transcendental functions.
-
----
+| Family | Standard examples |
+| :--- | :--- |
+| Exponential | $a^x$ with $a>0$ and $a\ne1$ |
+| Logarithmic | $\ln x$, $\log_a x$ |
+| Trigonometric | $\sin x$, $\cos x$, $\tan x$ |
+| Inverse trigonometric | $\sin^{-1}x$, $\tan^{-1}x$ |
 
 ## 1.3.2 Non-Fundamental Transcendental Functions
 
-Functions formed by combining transcendental functions with algebraic functions, or by applying transformations and composition, are **non-fundamental transcendental functions**.
+When a transcendental function is transformed or combined so that its expression is no longer a standard form, the textbook classifies it as non-fundamental in this section. Examples include $\sin x+\ln x$, $e^{x^2}$, $x\sin x$ and $\ln(2x)$.
 
-_Examples:_
+But always simplify first. A multiplier in an exponent can sometimes be absorbed into the base:
 
-- $y = \sin x + \ln x$
-- $y = e^{x^2}$
-- $y = x \sin x$
-- $y = \ln 2x$
+$$
+10^{2x}=(10^2)^x=100^x.
+$$
 
-> **Note**  
-> On the other hand, $y = 10^{2x}$ is a standard (fundamental) transcendental function, because it can be rewritten as:
->
-> $$
-> y = (10^2)^x = 100^x
-> $$
+The result has the standard form $a^x$, so it is fundamental.
 
----
+:::important
 
-### Worked Examples
+**Classification habit**
 
-::: {.callout-note collapse="true"}
+First decide whether the function is algebraic. If not, simplify its formula and check whether it is one of the standard transcendental forms used in this exercise.
 
-## Example 5: Classify as algebraic or transcendental: $f(x)=\sqrt{x+1},\; g(x)=e^x,\; h(x)=\frac{x+1}{x^2-2x+1},\; q(x)=\ln 2x,\; r(x)=\sin x$
+:::
 
-**Solution:**
+## Worked examples
 
-- **Algebraic functions:**
-  $$
-  f(x) = \sqrt{x + 1}, \quad h(x) = \frac{x + 1}{x^2 - 2x + 1}
-  $$
-- **Transcendental functions:**
-  $$
-  g(x) = e^x, \quad q(x) = \ln 2x, \quad r(x) = \sin x
-  $$
-  :::
+### Example 5 — Algebraic or transcendental?
 
-::: {.callout-note collapse="true"}
+Classify $f(x)=\sqrt{x+1}$, $g(x)=e^x$, $h(x)=\dfrac{x+1}{x^2-2x+1}$, $q(x)=\ln(2x)$ and $r(x)=\sin x$.
 
-## Example 6: Classify as fundamental or non-fundamental transcendental: $f(x)=\cos 2x+1,\; g(x)=3^x,\; h(x)=\tan^{-1}x^2,\; q(x)=\ln x+e^x,\; r(x)=\tan x$
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-5-prompt.svg" alt="Original setup for Example 5, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-**Solution:**
+**Solution**
 
-- **Fundamental transcendental functions:**
-  $$
-  g(x) = 3^x, \quad r(x) = \tan x
-  $$
-- **Non-fundamental transcendental functions:**
-  $$
-  f(x) = \cos 2x + 1, \quad h(x) = \tan^{-1}(x^2), \quad q(x) = \ln x + e^x
-  $$
-  :::
+| Function | Reason | Class |
+| :--- | :--- | :--- |
+| $f(x)$ | Integer root of a polynomial | Algebraic |
+| $g(x)$ | Standard exponential | Transcendental |
+| $h(x)$ | Quotient of polynomials | Algebraic |
+| $q(x)$ | Logarithm of $2x$ | Transcendental |
+| $r(x)$ | Standard trigonometric function | Transcendental |
+
+The algebraic pair is $f,h$; the transcendental group is $g,q,r$.
+
+### Example 6 — Fundamental or non-fundamental?
+
+Classify $f(x)=\cos(2x)+1$, $g(x)=3^x$, $h(x)=\tan^{-1}(x^2)$, $q(x)=\ln x+e^x$ and $r(x)=\tan x$.
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-6-prompt.svg" alt="Original setup for Example 6, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+- $g(x)=3^x$ and $r(x)=\tan x$ are standard fundamental forms.
+- $f(x)$ combines a transformed cosine with a constant; $h(x)$ feeds a squared input into inverse tangent; $q(x)$ adds logarithmic and exponential functions. These are non-fundamental.
+
+:::important
+
+**Final answer:** Fundamental: $g,r$. Non-fundamental: $f,h,q$.
+
+:::
+
+:::practice-question{group="exercise-1-2" number="1"}
+
+:::practice-question{group="exercise-1-2" number="3"}
+
+The next section answers a new question: what does an exponential graph look like, and why does changing the base change its direction?
+
+*Textbook alignment: Unit 1, printed pp. 4–5, Examples 5–6.*

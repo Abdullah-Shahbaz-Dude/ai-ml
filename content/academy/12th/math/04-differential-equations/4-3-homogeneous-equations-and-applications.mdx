@@ -1,269 +1,99 @@
 ---
-title: "4.2.2 Homogeneous Differential Equations & 4.3 Real-Life Applications"
-description: "Solving homogeneous first-order differential equations using y = vx substitution, and real-world mathematical modeling of population growth, radioactive decay, and deflation."
+title: "4.3 Applications of First Order Differential Equations in Real-Life Problems"
+description: "Exponential models, Newton cooling, and ideal electrical circuits."
 order: 3
----
-
-## 4.2.2 Homogeneous Differential Equations
-
-A first-order, first-degree differential equation is called **homogeneous** if it can be expressed in the form:
-
-$$
-\frac{dy}{dx} = F\left(\frac{y}{x}\right)
-$$
-
-where the right-hand side is a function strictly of the ratio $\frac{y}{x}$.
-
-*Example:*  
-The equation $\dfrac{dy}{dx} = \dfrac{x^3 + xy^2}{y^3 - x^2y}$ is homogeneous because dividing numerator and denominator by $x^3$ yields:
-
-$$
-\frac{dy}{dx} = \frac{1 + \left(\frac{y}{x}\right)^2}{\left(\frac{y}{x}\right)^3 - \left(\frac{y}{x}\right)} = F\left(\frac{y}{x}\right)
-$$
-
-On the other hand, $\dfrac{dy}{dx} = x + y$ is **not** homogeneous because $x + y$ cannot be expressed as a function of $\frac{y}{x}$.
-
----
-
-### Method to Solve a Homogeneous Differential Equation
-
-1. **Substitute:** Let $y = vx \implies \dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$.
-2. **Transform into a Separable Equation:**
-   $$
-   v + x\frac{dv}{dx} = F(v) \implies x\frac{dv}{dx} = F(v) - v
-   $$
-   Separating variables:
-   $$
-   \frac{1}{F(v) - v} \, dv = \frac{1}{x} \, dx
-   $$
-3. **Integrate both sides:**
-   $$
-   \int \frac{1}{F(v) - v} \, dv = \int \frac{1}{x} \, dx
-   $$
-4. **Back-Substitute:** Replace $v = \dfrac{y}{x}$ to obtain the general solution in $x$ and $y$.
-
-> **Note:** On substituting $y = vx$, the right-hand side $f(x, y)$ can be simplified easily by replacing $x$ with $1$ and $y$ with $v$. For instance, in $\frac{dy}{dx} = \frac{x+y}{y-x}$, setting $x = 1, y = v$ immediately gives $\frac{1+v}{v-1}$.
-
----
-
-#### Example 4
-
-Find the general solution of the differential equation:
-
-$$
-\frac{dy}{dx} = \frac{x+y}{y-x} \quad \dots (1)
-$$
-
-**Solution:**
-
-Since every term in both numerator and denominator has degree 1, the equation is homogeneous. Substitute $y = vx$ and $\frac{dy}{dx} = v + x\frac{dv}{dx}$:
-
-$$
-v + x\frac{dv}{dx} = \frac{1+v}{v-1}
-$$
-$$
-x\frac{dv}{dx} = \frac{1+v}{v-1} - v = \frac{1+v - v^2 + v}{v-1} = \frac{-v^2 + 2v + 1}{v-1}
-$$
-
-Separating variables:
-
-$$
-\frac{v-1}{-v^2 + 2v + 1} \, dv = \frac{1}{x} \, dx
-$$
-
-Integrating both sides:
-
-$$
-\int \frac{v-1}{-v^2 + 2v + 1} \, dv = \int \frac{1}{x} \, dx
-$$
-
-Multiply the left integrand numerator by $-2$ and adjust by $-\frac{1}{2}$:
-
-$$
--\frac{1}{2} \int \frac{-2v + 2}{-v^2 + 2v + 1} \, dv = \ln|x| + \ln|c|
-$$
-$$
--\frac{1}{2} \ln|-v^2 + 2v + 1| = \ln|cx| \implies \ln|-v^2 + 2v + 1| = \ln|cx|^{-2}
-$$
-$$
-|-v^2 + 2v + 1| = \frac{1}{c^2 x^2}
-$$
-
-Substitute back $v = \frac{y}{x}$:
-
-$$
-\left|-\frac{y^2}{x^2} + \frac{2y}{x} + 1\right| = \frac{1}{c^2 x^2} \implies \frac{|-y^2 + 2xy + x^2|}{x^2} = \frac{1}{c^2 x^2}
-$$
-$$
-|-y^2 + 2xy + x^2| = \frac{1}{c^2} \implies x^2 + 2xy - y^2 = \pm\frac{1}{c^2}
-$$
-
-Renaming the non-zero arbitrary constant:
-
-$$
-x^2 + 2xy - y^2 = C
-$$
-
----
-
-#### Example 5
-
-Solve the differential equation:
-
-$$
-x \sin\left(\frac{y}{x}\right) \, dy - \left[y \sin\left(\frac{y}{x}\right) - x\right] \, dx = 0
-$$
-
-**Solution:**
-
-Rearranging into derivative form:
-
-$$
-\frac{dy}{dx} = \frac{y \sin\left(\frac{y}{x}\right) - x}{x \sin\left(\frac{y}{x}\right)} = \frac{\frac{y}{x}\sin\left(\frac{y}{x}\right) - 1}{\sin\left(\frac{y}{x}\right)}
-$$
-
-This is homogeneous. Substitute $y = vx$ and $\frac{dy}{dx} = v + x\frac{dv}{dx}$:
-
-$$
-v + x\frac{dv}{dx} = \frac{v \sin v - 1}{\sin v}
-$$
-$$
-x\frac{dv}{dx} = \frac{v \sin v - 1}{\sin v} - v = \frac{v \sin v - 1 - v \sin v}{\sin v} = -\frac{1}{\sin v}
-$$
-
-Separating variables:
-
-$$
--\sin v \, dv = \frac{1}{x} \, dx
-$$
-
-Integrating both sides:
-
-$$
-\int (-\sin v) \, dv = \int \frac{1}{x} \, dx \implies \cos v = \ln|x| + \ln|c| = \ln|cx|
-$$
-
-Substituting back $v = \frac{y}{x}$:
-
-$$
-\cos\left(\frac{y}{x}\right) = \ln|cx|
-$$
-
+exercise: "exercise-4-3"
 ---
 
 ## 4.3 Applications of First Order Differential Equations in Real-Life Problems
 
-First-order differential equations model physical, chemical, biological, and economic processes where quantities evolve continuously over time.
+The models in Section 4.1 describe rates of change. Here we solve them and use observed values to determine the unknown constants.
 
----
+![A rate law leads to a family of solutions; initial data identifies the particular model.](/academy/12th/math/04-differential-equations/figures/model-to-initial-value.svg)
 
-#### Example 6 (Population Growth)
+A proportional rate $A'=kA$ leads to $A(t)=A_0e^{kt}$. When $k<0$, the value decreases exponentially. The half-life is the time for the amount to halve, which for $M'=-kM$ and $k>0$ is $\ln2/k$.
 
-In a culture, there are $100$ bacteria initially and they double in $2$ hours. Find the number of bacteria $7$ hours later.
-
-**Solution:**
-
-Let $N(t)$ denote the population at time $t$ (in hours):
+For cooling toward a fixed surrounding temperature $T_s$, it is the difference $T-T_s$ that decays:
 $$
-N(0) = 100, \quad N(2) = 200
+T(t)=T_s+(T_0-T_s)e^{-kt}.
 $$
 
-The population growth differential equation is:
+In the ideal electric circuits of Section 4.1, the quantity approaches an equilibrium exponentially. For the RL model the limiting current is $V_s/R$, and the time scale is $L/R$; for the RC model the limiting charge is $CV_s$ and the time scale is $RC$.
+
+### Example 9
+
+In a culture there are initially 100 bacteria, doubling in 2 hours. Find the number 7 hours later.
+
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-9-prompt.svg" alt="Given observations or ideal circuit for Example 9; model result unknown."}
+
+**Solution**
+
+Use $N\prime=kN$. Separation gives $\ln N=kt+C$, and $N(0)=100$ gives $N=100e^{kt}$. At $t=2$, $e^{2k}=2$, so $k=\ln2/2$.
+
 $$
-\frac{dN}{dt} = kN \quad (k > 0)
+\boxed{N(7)=100\,2^{7/2}\approx1131}
 $$
 
-Separating variables and integrating:
+:::practice-question{group="exercise-4-3" number="2"}
+
+### Example 10
+
+A radioactive substance initially has mass 80 g. After 10 h, 50 g remain. (a) Find decay constant. (b) Find mass after 24 h. (c) When will 20 g remain?
+
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-10-prompt.svg" alt="Given observations or ideal circuit for Example 10; model result unknown."}
+
+**Solution**
+
+For the textbook decay model $M\prime=-kM$, separation gives $M=80e^{-kt}$. Inserting the 10-hour observation yields $e^{-10k}=5/8$. Keep the exact logarithm until the final evaluations.
+
 $$
-\int \frac{1}{N} \, dN = \int k \, dt \implies \ln|N| = kt + C \implies N(t) = N_0 e^{kt}
+\begin{aligned}k&=\boxed{\frac1{10}\ln(8/5)}\approx0.0470\ \mathrm{h}^{-1}\\M(24)&=80(5/8)^{24/10}\approx\boxed{25.9\text{ g}}\\t&=\frac{\ln4}{k}\approx\boxed{29.5\text{ h}}\end{aligned}
 $$
 
-Using $N(0) = 100$:
+:::practice-question{group="exercise-4-3" number="4"}
+
+### Example 11
+
+Suppose a price decreases at a continuous rate of 4% per year. The current price is Rs. 500. Find the expected price after three years.
+
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-11-prompt.svg" alt="Given observations or ideal circuit for Example 11; model result unknown."}
+
+**Solution**
+
+Use the textbook continuous deflation model $P\prime=-0.04P$ with $P(0)=500$. The separation gives $P(t)=500e^{-0.04t}$.
+
 $$
-N(t) = 100 e^{kt}
+\boxed{P(3)=500e^{-0.12}\approx443.46\text{ Rs.}}
 $$
 
-Using $N(2) = 200$:
+### Example 12
+
+Coffee at $90^\circ\mathrm C$ is in a room at $25^\circ\mathrm C$. After 10 minutes it is $60^\circ\mathrm C$. Find its temperature after 20 minutes.
+
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-12-prompt.svg" alt="Given observations or ideal circuit for Example 12; model result unknown."}
+
+**Solution**
+
+Newton cooling gives $T=25+Ce^{-kt}$. The initial reading gives $C=65$. At ten minutes $35=65e^{-10k}$, so $e^{-10k}=7/13$. After twenty minutes the temperature difference has been multiplied by this factor twice.
+
 $$
-200 = 100 e^{2k} \implies e^{2k} = 2 \implies 2k = \ln 2 \implies k = \frac{1}{2}\ln 2 = \ln\sqrt{2}
+\boxed{T(20)=25+65(7/13)^2\approx43.85\ ^\circ\mathrm C}
 $$
 
-Thus:
+:::practice-question{group="exercise-4-3" number="8"}
+
+### Example 13
+
+An RL circuit has emf 5 V, resistance 50 Ω, inductance 1 H and zero initial current. Find $I(t)$.
+
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-13-prompt.svg" alt="Given observations or ideal circuit for Example 13; model result unknown."}
+
+**Solution**
+
+The rate equation is $I\prime=5-50I$. Separate $dI/(5-50I)=dt$ and integrate: $-\ln|1-10I|/50=t+C$. Initial condition $I(0)=0$ gives $C=0$ and selects the positive branch $1-10I=e^{-50t}$.
+
 $$
-N(t) = 100 e^{(\ln\sqrt{2})t} = 100 (\sqrt{2})^t = 100 \cdot 2^{t/2}
+\boxed{I(t)=\tfrac1{10}(1-e^{-50t})\text{ A}}
 $$
 
-At $t = 7$ hours:
-$$
-N(7) = 100 \cdot 2^{7/2} = 100 \cdot \sqrt{128} \approx 100 \times 11.3137 \approx 1131
-$$
-
-Hence, there will be approximately **$1131$ bacteria** after $7$ hours.
-
----
-
-#### Example 7 (Radioactive Decay)
-
-A radioactive substance has an initial mass of $80\text{ grams}$. After $10\text{ hours}$, only $50\text{ grams}$ remain.
-1. Find the decay constant $k$.
-2. How much substance will remain after $24\text{ hours}$?
-3. After how many hours will only $20\text{ grams}$ remain?
-
-**Solution:**
-
-Let $M(t)$ represent mass at time $t$:
-$$
-\frac{dM}{dt} = -kM \implies M(t) = M_0 e^{-kt}
-$$
-
-Given $M(0) = 80 \implies M_0 = 80$:
-$$
-M(t) = 80 e^{-kt}
-$$
-
-**(a) Find decay constant $k$:**  
-Using $M(10) = 50$:
-$$
-50 = 80 e^{-10k} \implies e^{-10k} = \frac{5}{8} \implies -10k = \ln\left(\frac{5}{8}\right)
-$$
-$$
-k = -\frac{1}{10}\ln\left(\frac{5}{8}\right) \approx -\frac{1}{10}(-0.4700) \approx 0.047\text{ hr}^{-1}
-$$
-
-**(b) Mass after $24$ hours:**
-$$
-M(24) = 80 e^{-0.047 \times 24} = 80 e^{-1.128} \approx 80(0.3237) \approx 25.89\text{ g} \approx 26\text{ grams}
-$$
-
-**(c) Time when $M(t) = 20\text{ grams}$:**
-$$
-20 = 80 e^{-0.047t} \implies e^{-0.047t} = \frac{1}{4}
-$$
-$$
--0.047t = \ln(0.25) = -\ln 4 \implies t = \frac{\ln 4}{0.047} \approx \frac{1.3863}{0.047} \approx 29.5\text{ hours}
-$$
-
----
-
-#### Example 8 (Deflation Problem in Economics)
-
-Suppose an economy is experiencing deflation at $4\%$ per year. If the current price of an item is $\text{Rs. } 500$, find its expected price after $3$ years.
-
-**Solution:**
-
-Let $P(t)$ be the price at time $t$ (in years):
-$$
-\frac{dP}{dt} = -0.04 P \implies P(t) = P_0 e^{-0.04t}
-$$
-
-Given initial price $P_0 = 500$:
-$$
-P(t) = 500 e^{-0.04t}
-$$
-
-For $t = 3$ years:
-$$
-P(3) = 500 e^{-0.04(3)} = 500 e^{-0.12} \approx 500 \times 0.88692 \approx \text{Rs. } 443.46
-$$
-
-Thus, the expected price after 3 years is **$\text{Rs. } 443.46$**.
+:::practice-question{group="exercise-4-3" number="10"}

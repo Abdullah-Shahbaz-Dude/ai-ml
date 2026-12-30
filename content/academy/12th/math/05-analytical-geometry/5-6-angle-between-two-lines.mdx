@@ -1,0 +1,116 @@
+---
+title: "5.6 Angle Between Two Lines"
+description: "Textbook-aligned analytical geometry with original coordinate diagrams and worked examples."
+order: 6
+exercise: false
+---
+
+## 5.6 Angle Between Two Lines
+
+![Two lines have direction angles measured from the positive x-axis.](/academy/12th/math/05-analytical-geometry/figures/angle-rotation.svg)
+
+At an intersection there are two supplementary angles. For the directed angle from the first line to the second, measure counterclockwise modulo $180^\circ$. The smaller unoriented angle is the acute angle (or $90^\circ$ if perpendicular).
+
+### Theorem 7
+
+If the inclinations of two nonvertical lines are $\alpha_1,\alpha_2$, then $\theta=\alpha_2-\alpha_1$ modulo $180^\circ$ and the tangent subtraction identity gives
+
+$$
+\tan\theta=\frac{m_2-m_1}{1+m_1m_2}.
+$$
+
+For two finite slopes, equal slopes mean parallel lines or coincidence; $m_1m_2=-1$ means perpendicular lines and the angle is $90^\circ$ (tangent undefined). When a line is vertical, use its direction vector instead.
+
+### Example 12
+
+Find the angle from the line with slope $-7/3$ to the line with slope $5/2$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-12-prompt.svg" alt="Given geometry for Example 12; construct the requested equation or relation."}
+
+**Solution**
+
+$$
+m_1=-\frac{7}{3},\quad m_2=\frac{5}{2}
+$$
+
+$$
+\tan\theta=\frac{m_2-m_1}{1+m_1m_2}=-1
+$$
+
+Choose the counterclockwise direction in $[0^\circ,180^\circ)$.
+
+$$
+\boxed{\theta\approx 135.00^\circ}
+$$
+
+### Example 13
+
+Find the angles of the triangle with vertices $A(1,2)$, $B(7,3)$ and $C(4,9)$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-13-prompt.svg" alt="Given geometry for Example 13; construct the requested equation or relation."}
+
+**Solution**
+
+At each vertex, use the vectors pointing from that vertex to its two adjacent vertices, rather than unoriented line slopes. Their angle is given by
+
+$$
+\cos\theta=\frac{\mathbf u\cdot\mathbf v}{|\mathbf u||\mathbf v|}.
+$$
+
+At vertex A:
+
+$$
+\mathbf u=\left(3,7\right),\quad \mathbf v=\left(6,1\right)
+$$
+
+$$
+\cos A=\frac{25}{\sqrt{2146}}
+$$
+
+$$
+\boxed{A\approx 57.34^\circ}
+$$
+
+At vertex B:
+
+$$
+\mathbf u=\left(-6,-1\right),\quad \mathbf v=\left(-3,6\right)
+$$
+
+$$
+\cos B=\frac{12}{\sqrt{1665}}
+$$
+
+$$
+\boxed{B\approx 72.90^\circ}
+$$
+
+At vertex C:
+
+$$
+\mathbf u=\left(3,-6\right),\quad \mathbf v=\left(-3,-7\right)
+$$
+
+$$
+\cos C=\frac{33}{\sqrt{2610}}
+$$
+
+$$
+\boxed{C\approx 49.76^\circ}
+$$
+
+Check: the interior angles sum to $180^\circ$.
+
+:::practice-question{group="exercise-5-2" number="1"}
+
+:::practice-question{group="exercise-5-2" number="2"}
+
+:::practice-question{group="exercise-5-2" number="3"}
+
+:::practice-question{group="exercise-5-2" number="4"}
+
+:::practice-question{group="exercise-5-2" number="5"}
+
+:::practice-question{group="exercise-5-2" number="6"}
+
+:::practice-question{group="exercise-5-2" number="7"}

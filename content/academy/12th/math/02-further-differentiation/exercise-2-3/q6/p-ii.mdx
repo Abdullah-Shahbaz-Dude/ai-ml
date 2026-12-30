@@ -1,12 +1,40 @@
 ---
-title: "Exercise 2 3 — Question 6 (ii)"
-description: "Solution for question 6 part ii."
+title: "Exercise 2.3 — Question 6 (ii)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 47–48"
 ---
 
-### (ii)
+## Split the logarithm into linear factors
 
-$y = \ln(x^2 - a^2)$
+On $|x|>|a|$, using absolute values preserves both branches:
 
-## Solution
+$$
+y=\ln|x-a|+\ln|x+a|.
+$$
 
-Content coming soon. Replace this with the worked solution for this part.
+Successive differentiation gives
+
+$$
+\begin{aligned}
+y_1&=\frac1{x-a}+\frac1{x+a},\\
+y_2&=-\frac1{(x-a)^2}-\frac1{(x+a)^2},\\
+y_3&=\frac2{(x-a)^3}+\frac2{(x+a)^3},\\
+y_4&=\boxed{-\frac6{(x-a)^4}-\frac6{(x+a)^4}}.
+\end{aligned}
+$$
+
+In general,
+
+$$
+y_n=(-1)^{n-1}(n-1)!\left[(x-a)^{-n}+(x+a)^{-n}\right].
+$$
+
+Therefore the unevaluated expressions are
+
+$$
+\boxed{y_{10}=(-1)^9 9!\left[(x-a)^{-10}+(x+a)^{-10}\right]}
+$$
+
+$$
+\boxed{y_{11}=(-1)^{10}10!\left[(x-a)^{-11}+(x+a)^{-11}\right]}.
+$$

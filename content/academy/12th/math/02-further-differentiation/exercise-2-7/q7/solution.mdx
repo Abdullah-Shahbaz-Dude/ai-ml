@@ -1,8 +1,33 @@
 ---
-title: "Exercise 2 7 — Question 7 (Solution)"
-description: "Worked solution for question 7."
+title: "Exercise 2.7 — Question 7 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 70"
 ---
 
-## Solution
+## Separate printed and full dimensions
 
-### Question\n\nA poster must have 200 cm$^2$ printed area with margins of 2 cm on top/bottom and 3 cm on sides. Find poster dimensions to minimize paper used.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Let printed width be $x$ and height $y$ centimetres. Their area is fixed: $xy=200$, so $y=200/x$.
+
+The full poster includes 3 cm margins on each side and 2 cm at both top and bottom. Its area is
+
+$$
+P=(x+6)(y+4)=224+4x+\frac{1200}{x}.
+$$
+
+$$
+P'=4-\frac{1200}{x^2}=0\implies x^2=300.
+$$
+
+The feasible width is positive, so $x=10\sqrt3$. The second derivative is $2400/x^3>0$; the area tends to infinity at both ends of the feasible range, confirming the global minimum.
+
+$$
+y=\frac{200}{10\sqrt3}=\frac{20}{\sqrt3}.
+$$
+
+Thus the full poster dimensions are
+
+$$
+\boxed{(6+10\sqrt3)\,\mathrm{cm}\times(4+20/\sqrt3)\,\mathrm{cm}}.
+$$
+
+Approximately $23.32\times15.55$ cm.

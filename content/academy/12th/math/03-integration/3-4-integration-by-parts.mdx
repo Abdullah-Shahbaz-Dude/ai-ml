@@ -1,45 +1,38 @@
 ---
 title: "3.4 Integration by Parts"
-description: "The product rule in integral form, integration by parts, and special integrals."
+description: "Reverse the product rule to transfer differentiation to a simpler factor."
 order: 4
+exercise: "exercise-3-3"
 ---
 
 ## 3.4 Integration by Parts
 
-The rule that corresponds to the Product Rule for differentiation is called **integration by parts**. Integration by parts is a technique for simplifying integrals of the form
-$$
-\int f(x)g(x) dx
-$$
+Substitution reversed the chain rule. A product such as $x\sin nx$ instead suggests the product rule: differentiating a product produces two terms. Can we reverse a product's derivative if we know only one term?
 
-**Product Rule in Integral Form**
+![Two factors u and dv: differentiate u and integrate dv, then combine using the integration by parts formula.](/academy/12th/math/03-integration/figures/integration-by-parts-flow.svg)
 
-Suppose that $f(x)$ and $h(x)$ are two differentiable functions. According to the product rule,
+The product rule says
 $$
-\frac{d}{dx}[f(x)h(x)] = f(x)h'(x) + h(x)f'(x)
+(uv)'=uv'+vu'.
 $$
-Integrating both sides with respect to $x$ gives:
+Integrate and rearrange:
 $$
-f(x)h(x) = \int [f(x)h'(x) + h(x)f'(x)] dx
+uv=\int uv'\,dx+\int vu'\,dx,
 $$
-Splitting the integral, we have:
 $$
-f(x)h(x) = \int f(x)h'(x) dx + \int h(x)f'(x) dx
+\boxed{\int u\,dv=uv-\int v\,du}.
 $$
-Rearranging terms, we obtain:
-$$
-\int f(x)h'(x) dx = f(x)h(x) - \int h(x)f'(x) dx \qquad \dots(1)
-$$
-Now, let $h'(x) = g(x)$, then $h(x) = \int g(x)dx$.  
-Substituting into (1), we get:
-$$
-\int f(x)g(x)dx = f(x)\int g(x)dx - \int \left[\int g(x)dx \cdot f'(x)\right] dx \qquad \dots(2)
-$$
+Choose $u$ so differentiation simplifies it, and $dv$ so its antiderivative $v$ is accessible. For instance, a polynomial loses a power when differentiated; logarithms and inverse trigonometric functions often simplify to rational expressions. The remaining integral must be easier, or return to the original integral so we can solve algebraically.
 
-#### Example 29
+### Example 29
 
 Evaluate $\int x \sin nx dx$, $n \neq 0$.
 
-**Solution:** $\int x \sin nx dx$; Integrating by parts taking $x$ as first function, we have
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-29-prompt.svg" alt="Graph of the given integrand for Example 29; the antiderivative is the task."}
+
+**Solution**
+
+$\int x \sin nx dx$; Integrating by parts taking $x$ as first function, we have
 $$
 = x\left(\frac{-\cos nx}{n}\right) - \int \left(\frac{-\cos nx}{n}\right)(1)dx = \frac{-x \cos nx}{n} + \frac{1}{n} \int \cos nx dx
 $$
@@ -47,11 +40,15 @@ $$
 = \frac{-x \cos nx}{n} + \frac{1}{n} \cdot \frac{\sin nx}{n} + c = \frac{-x \cos nx}{n} + \frac{\sin nx}{n^2} + c
 $$
 
-#### Example 30
+### Example 30
 
 Evaluate $\int x e^{ax} dx$
 
-**Solution:** Applying the formula for integration by parts, we have
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-30-prompt.svg" alt="Graph of the given integrand for Example 30; the antiderivative is the task."}
+
+**Solution**
+
+For $a\ne0$, applying integration by parts gives
 $$
 \int x e^{ax} dx = x \frac{e^{ax}}{a} - \int \frac{e^{ax}}{a} \cdot 1 dx = x \frac{e^{ax}}{a} - \frac{1}{a} \int e^{ax} dx = x \frac{e^{ax}}{a} - \frac{1}{a} \cdot \frac{e^{ax}}{a} + c
 $$
@@ -59,11 +56,17 @@ $$
 = e^{ax}\left(\frac{x}{a} - \frac{1}{a^2}\right) + c = e^{ax}\left(\frac{ax - 1}{a^2}\right) + c
 $$
 
-#### Example 31
+If $a=0$, the integrand is $x$, so the answer is $x^2/2+C$.
+
+### Example 31
 
 Evaluate $\int \frac{x}{\cos^2 x} dx$
 
-**Solution:** $\int \frac{x}{\cos^2 x} dx = \int x \sec^2 x dx$  
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-31-prompt.svg" alt="Graph of the given integrand for Example 31; the antiderivative is the task."}
+
+**Solution**
+
+$\int \frac{x}{\cos^2 x} dx = \int x \sec^2 x dx$
 Applying the formula for integration by parts, we have
 $$
 \int x \sec^2 x dx = x \cdot \tan x - \int \tan x \cdot 1 dx = x \cdot \tan x - \int \frac{\sin x}{\cos x} dx
@@ -72,11 +75,17 @@ $$
 = x \cdot \tan x + \int \frac{-\sin x}{\cos x} dx = x \cdot \tan x + \ln|\cos x| + c
 $$
 
-#### Example 32
+:::practice-question{group="exercise-3-3" number="4"}
+
+### Example 32
 
 Evaluate $\int \ln(\sin x) \cdot \sin 2x dx$
 
-**Solution:** $\int \ln(\sin x) \cdot \sin 2x dx = \int \ln(\sin x) \cdot 2 \sin x \cdot \cos x dx$
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-32-prompt.svg" alt="Graph of the given integrand for Example 32; the antiderivative is the task."}
+
+**Solution**
+
+$\int \ln(\sin x) \cdot \sin 2x dx = \int \ln(\sin x) \cdot 2 \sin x \cdot \cos x dx$
 $$
 = 2 \int \ln(\sin x) \cdot \sin x \cos x dx \quad \text{Put } u = \sin x, \; \frac{du}{dx} = \cos x \implies du = \cos x dx
 $$
@@ -92,11 +101,14 @@ $$
 \int e^{f(x)}[f'(x)g(x) + g'(x)] dx = e^{f(x)}g(x) + c
 $$
 
-#### Example 33
+### Example 33
 
 Evaluate $\int e^{x^2}(\cos x + 2x \sin x) dx$
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-33-prompt.svg" alt="Graph of the given integrand for Example 33; the antiderivative is the task."}
+
+**Solution**
+
 $$
 \int e^{x^2}(\cos x + 2x \sin x) dx = \int e^{x^2} \cos x dx + \int e^{x^2} 2x \sin x dx
 $$
@@ -104,11 +116,17 @@ $$
 = e^{x^2}(\sin x) - \int (\sin x)e^{x^2} 2x dx + \int e^{x^2} 2x \sin x dx = e^{x^2} \sin x + c
 $$
 
-#### Example 34
+:::practice-question{group="exercise-3-3" number="10"}
+
+### Example 34
 
 Evaluate $\int \sin^{-1}\left(\frac{x}{\sqrt{1 + x^2}}\right) dx$
 
-**Solution:** $\int \sin^{-1}\left(\frac{x}{\sqrt{1 + x^2}}\right) dx$; Putting $x = \tan \theta$; $\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, $dx = \sec^2 \theta d\theta$
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-34-prompt.svg" alt="Graph of the given integrand for Example 34; the antiderivative is the task."}
+
+**Solution**
+
+$\int \sin^{-1}\left(\frac{x}{\sqrt{1 + x^2}}\right) dx$; Putting $x = \tan \theta$; $\theta \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, $dx = \sec^2 \theta d\theta$
 $$
 = \int \sin^{-1}\left(\frac{\tan \theta}{\sqrt{1 + \tan^2 \theta}}\right) \cdot \sec^2 \theta d\theta = \int \sin^{-1}\left(\frac{\tan \theta}{\sec \theta}\right) \cdot \sec^2 \theta d\theta
 $$
@@ -125,11 +143,15 @@ $$
 = x \tan^{-1} x - \frac{1}{2} \ln(1 + x^2) + c
 $$
 
-#### Example 35
+### Example 35
 
 Show that $\int e^{ax} \sin bx dx = \frac{1}{\sqrt{a^2 + b^2}} e^{ax} \sin\left(bx - \tan^{-1}\frac{b}{a}\right) + c$
 
-**Solution:** Let $I = \int e^{ax} \sin bx dx$. Integrating by parts, we have:
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-35-prompt.svg" alt="Graph of the given integrand for Example 35; the antiderivative is the task."}
+
+**Solution**
+
+The stated phase form assumes $a>0$. For $b\ne0$, apply integration by parts twice. Let $I = \int e^{ax} \sin bx dx$. Integrating by parts, we have:
 $$
 = e^{ax}\left(\frac{-\cos bx}{b}\right) - \int \left(\frac{-\cos bx}{b}\right) e^{ax} \cdot a dx
 $$
@@ -159,17 +181,23 @@ $$
 $$
 = \frac{1}{a^2 + b^2} e^{ax} r(\sin bx \cos \theta - \cos bx \sin \theta) = \frac{1}{a^2 + b^2} e^{ax} r \sin(bx - \theta)
 $$
-Since $a = r \cos \theta$ and $b = r \sin \theta$:  
+Since $a = r \cos \theta$ and $b = r \sin \theta$:
 Squaring and adding, we have $r^2 = a^2 + b^2 \implies r = \sqrt{a^2 + b^2}$ and $\frac{r \sin \theta}{r \cos \theta} = \frac{b}{a} \implies \tan \theta = \frac{b}{a} \implies \theta = \tan^{-1}\left(\frac{b}{a}\right)$.
 $$
 \therefore I = \frac{1}{a^2 + b^2} e^{ax} \sqrt{a^2 + b^2} \sin\left(bx - \tan^{-1}\frac{b}{a}\right) = \frac{1}{\sqrt{a^2 + b^2}} e^{ax} \sin\left(bx - \tan^{-1}\frac{b}{a}\right) + c
 $$
 
-#### Example 36
+The more general form $e^{ax}(a\sin bx-b\cos bx)/(a^2+b^2)+C$ holds whenever $(a,b)\ne(0,0)$; for $b=0$ the integrand is zero. If $a<0$, the principal arctangent alone does not select the correct phase quadrant.
+
+### Example 36
 
 Evaluate $\int x \sin^2 x dx$
 
-**Solution:** $\int x \sin^2 x dx = \int x \cdot \frac{1 - \cos 2x}{2} dx = \frac{1}{2} \int (x - x \cos 2x) dx$
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-36-prompt.svg" alt="Graph of the given integrand for Example 36; the antiderivative is the task."}
+
+**Solution**
+
+$\int x \sin^2 x dx = \int x \cdot \frac{1 - \cos 2x}{2} dx = \frac{1}{2} \int (x - x \cos 2x) dx$
 $$
 = \frac{1}{2} \int x dx - \frac{1}{2} \int x \cos 2x dx
 $$
@@ -181,7 +209,7 @@ $$
 = \frac{x^2}{4} - \frac{x \sin 2x}{4} + \frac{1}{4}\left(-\frac{\cos 2x}{2}\right) + c = \frac{x^2}{4} - \frac{x \sin 2x}{4} - \frac{1}{8} \cos 2x + c
 $$
 
-**Special Integral**
+**Special Integral** (for $a>0$)
 $$
 \int \sqrt{x^2 + a^2} dx = \frac{x}{2}\sqrt{x^2 + a^2} + \frac{a^2}{2} \ln\left|x + \sqrt{x^2 + a^2}\right| + c
 $$
@@ -210,16 +238,21 @@ I = \frac{1}{2}x\sqrt{x^2 + a^2} + \frac{a^2}{2} \ln\left|x + \sqrt{x^2 + a^2}\r
 $$
 Thus, $\int \sqrt{x^2 + a^2} dx = \frac{x}{2}\sqrt{x^2 + a^2} + \frac{a^2}{2} \ln\left|x + \sqrt{x^2 + a^2}\right| + c$.
 
-**Challenge!**  
-Prove that:  
-(i) $\int \sqrt{a^2 - x^2} dx = \frac{x}{2}\sqrt{a^2 - x^2} + \frac{a^2}{2} \sin^{-1}\left(\frac{x}{a}\right) + c$  
+**Challenge!**
+Prove that:
+(i) $\int \sqrt{a^2 - x^2} dx = \frac{x}{2}\sqrt{a^2 - x^2} + \frac{a^2}{2} \sin^{-1}\left(\frac{x}{a}\right) + c$
 (ii) $\int \sqrt{x^2 - a^2} dx = \frac{x}{2}\sqrt{x^2 - a^2} - \frac{a^2}{2} \ln\left|x + \sqrt{x^2 - a^2}\right| + c$
 
-#### Example 37
+:::practice-question{group="exercise-3-3" number="21"}
+
+### Example 37
 
 Evaluate $\int \sqrt{x^2 - 4x + 13} dx$
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-37-prompt.svg" alt="Graph of the given integrand for Example 37; the antiderivative is the task."}
+
+**Solution**
+
 $$
 \int \sqrt{x^2 - 4x + 13} dx = \int \sqrt{(x^2 - 4x + 4) + 13 - 4} dx = \int \sqrt{(x - 2)^2 + 9} dx = \int \sqrt{(x - 2)^2 + (3)^2} dx
 $$
@@ -235,11 +268,14 @@ $$
 = \frac{x - 2}{2}\sqrt{x^2 - 4x + 13} + \frac{9}{2} \ln\left|(x - 2) + \sqrt{x^2 - 4x + 13}\right| + c
 $$
 
-#### Example 38
+### Example 38
 
 Evaluate $\int \sqrt{8x - x^2 - 7} dx$
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-38-prompt.svg" alt="Graph of the given integrand for Example 38; the antiderivative is the task."}
+
+**Solution**
+
 $$
 \int \sqrt{8x - x^2 - 7} dx = \int \sqrt{-(x^2 - 8x) - 7} dx = \int \sqrt{-(x^2 - 8x + 16 - 16) - 7} dx = \int \sqrt{-[(x - 4)^2 - 16] - 7} dx
 $$
@@ -254,11 +290,14 @@ $$
 = \frac{x - 4}{2}\sqrt{9 - (x - 4)^2} + \frac{9}{2} \sin^{-1}\left(\frac{x - 4}{3}\right) + c = \frac{x - 4}{2}\sqrt{8x - x^2 - 7} + \frac{9}{2} \sin^{-1}\left(\frac{x - 4}{3}\right) + c
 $$
 
-#### Example 39
+### Example 39
 
 Evaluate $\int \sqrt{x^2 - 8x + 7} dx$
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-39-prompt.svg" alt="Graph of the given integrand for Example 39; the antiderivative is the task."}
+
+**Solution**
+
 $$
 \int \sqrt{x^2 - 8x + 7} dx = \int \sqrt{(x^2 - 8x + 16) + 7 - 16} dx = \int \sqrt{(x - 4)^2 - 9} dx = \int \sqrt{(x - 4)^2 - 3^2} dx
 $$

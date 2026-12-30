@@ -1,8 +1,35 @@
 ---
 title: "Exercise 8.4 — Question 1 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=x^2+0.2x-0.04
+$$
 
-Coming soon.
+$$
+f(0)\approx-0.04,\quad f(1)\approx1.16
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&0.0000000&1.0000000&0.5000000&0.3100000\\2&0.0000000&0.5000000&0.2500000&0.0725000\\3&0.0000000&0.2500000&0.1250000&0.0006250\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(0.115)\,f(0.125)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 0.12}
+$$

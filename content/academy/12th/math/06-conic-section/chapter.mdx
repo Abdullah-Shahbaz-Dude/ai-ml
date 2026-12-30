@@ -1,77 +1,20 @@
 ---
-title: "Conic Section"
-description: "Classical and analytic foundations of conic sections: circles, parabolas, ellipses, hyperbolas, tangency, normals, and real-world applications in astronomy, optics, and engineering."
+title: "Conics"
+description: "Conics as distance loci, standard equations, tangent and normal methods, and geometric applications."
 order: 6
 ---
 
-## Introduction to Conic Sections
+## Introduction
 
-The Greek mathematicians **Apollonius of Perga** (260–200 B.C.) and **Pappus of Alexandria** (early fourth century A.D.) made pioneering contributions to the geometric investigation of conic sections. In modern mathematics, we combine Euclidean spatial intuition with the powerful machinery of **Cartesian analytic geometry** to model and analyze these curves.
+A plane slicing a double cone produces a circle, ellipse, parabola or hyperbola. Each has a defining geometric condition, and each equation follows from translating that condition into distances. This chapter uses one method repeatedly: observe the geometry, choose coordinates, then simplify the algebra.
 
-The theory of conics is foundational to science and technology, underlying **celestial mechanics** (planetary, lunar, and satellite orbits), **optics and acoustics** (parabolic reflectors, whispering galleries, and telescopes), **structural engineering** (suspension bridges and parabolic arches), and **global radio navigation** (LORAN).
+## Unit curriculum
 
----
+- 6.1 Circle
+- 6.2 Tangent and Normal to a Curve
+- 6.3 Parabola
+- 6.4 Ellipse
+- 6.5 Hyperbola
+- 6.6 Applying Concepts of Conics to Real-Life World Problems
 
-### Geometric Formation: The Double Right Circular Cone
-
-Consider a circle with centre $C$ in a horizontal plane. Draw a vertical line $RS$ passing through $C$ perpendicular to the plane of the circle. Choose a fixed point $A$ on this line. 
-
-From $A$, draw every possible straight line passing through a point on the circle. These lines together generate a surface known as a **right circular cone**:
-* **Generators (Rulings):** Each straight line through the vertex $A$ lying on the surface.
-* **Vertex:** The fixed meeting point $A$.
-* **Axis:** The fixed central line $RS$.
-* **Nappes:** The two symmetrical halves of the conical surface meeting at vertex $A$.
-
-```
-           \  |  /
-            \ | /    Upper Nappe
-             \|/
-              A      Vertex
-             /|\
-            / | \    Lower Nappe
-           /  |  \
-          /   |   \
-         [=== C ===] Plane of Base
-              |
-```
-
-When a flat plane cuts through this double cone, the curve formed along the intersection is called a **conic section** (or **conic**):
-
-1. **Circle:** The cutting plane is strictly perpendicular to the axis of the cone, intersecting a single nappe in a closed curve of uniform radius.
-2. **Ellipse:** The plane is slightly inclined to the axis, slicing entirely through one nappe at an angle greater than the generator angle, producing an elongated closed curve.
-3. **Parabola:** The cutting plane is parallel to one of the generator lines of the cone, cutting only one nappe to form an open, unbounded curve.
-4. **Hyperbola:** The cutting plane is parallel to the axis of the cone, intersecting **both nappes** to yield a two-branched unbounded curve.
-
-> **Degenerate Conics**
-> If the slicing plane passes directly through the vertex $A$, the resulting intersection degenerates into a **single point** (point ellipse/circle), a **single line** (tangent plane), or a **pair of intersecting lines** (hyperbolic limit).
-
----
-
-### The Unified Focal-Directrix Definition
-
-In analytic geometry, a conic section can be universally defined in a plane:
-
-> **Universal Definition of a Conic**
-> A conic is the locus of a point $P(x, y)$ whose distance from a fixed point $F$ (the **focus**) bears a constant ratio $e$ (the **eccentricity**) to its perpendicular distance from a fixed straight line $M$ (the **directrix**):
->
-> $$
-> \frac{|PF|}{|PM|} = e
-> $$
-
-* **$e = 0$:** Circle (limiting case where directrix is at infinity).
-* **$e < 1$:** Ellipse (closed orbit; sum of focal distances is constant: $|PF_1| + |PF_2| = 2a$).
-* **$e = 1$:** Parabola (equal focal and directrix distance: $|PF| = |PM|$).
-* **$e > 1$:** Hyperbola (two branches; difference of focal distances is constant: $||PF_1| - |PF_2|| = 2a$).
-
----
-
-### Unit Roadmap & Curriculum Overview
-
-| Section | Topic | Core Mathematical Content | Practice Exercise |
-| :--- | :--- | :--- | :--- |
-| **6.1** | [Circle Equations and Tangents](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/6-1-circle-equations-and-tangents.mdx) | Standard form $(x-h)^2 + (y-k)^2 = r^2$, general form $x^2 + y^2 + 2gx + 2fy + c = 0$, parametric equations, diameter form, and circles through 3 points or touching lines. | [Exercise 6.1](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-1.mdx) & [Exercise 6.2](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-2.mdx) |
-| **6.2** | [The Parabola](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/6-2-parabola-focus-directrix-axis.mdx) | Focal property $e=1$, four standard orientations ($y^2 = \pm 4ax$, $x^2 = \pm 4ay$), vertex, focus, axis, directrix, and latus rectum $4a$. | [Exercise 6.3](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-3.mdx) |
-| **6.3** | [The Ellipse](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/6-3-ellipse-eccentricity-foci-vertices.mdx) | Standard forms $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, major and minor axes, foci $(\pm c, 0)$, eccentricity $e = c/a < 1$, directrices $x = \pm a/e$, and tangents/normals. | [Exercise 6.4](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-4.mdx) |
-| **6.4** | [The Hyperbola](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/6-4-hyperbola-asymptotes-and-standard-equations.mdx) | Standard forms $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$, first-principles derivation, transverse/conjugate axes, asymptotes $y = \pm \frac{b}{a}x$, translated forms, and rectangular hyperbolas. | [Exercise 6.5](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-5.mdx) |
-| **6.5** | [Tangents and Normals to Conics](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/6-5-tangents-and-normals-to-conics.mdx) | Conditions of tangency ($c^2 = a^2m^2 \pm b^2$), implicit differentiation derivations of tangents and normals at point $(x_1, y_1)$, and tangents from external points. | [Exercise 6.5](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-5.mdx) |
-| **6.6** | [Applications and Reflective Properties](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/6-6-applications-and-reflective-properties.mdx) | Parabolic reflectors and flashlight design, suspension bridges, planetary/electron orbits, satellite apogee-perigee eccentricity formulas, and LORAN hyperbolic positioning. | [Exercise 6.6](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-6.mdx) |
+An optional tangent and normal reference follows the six printed sections.

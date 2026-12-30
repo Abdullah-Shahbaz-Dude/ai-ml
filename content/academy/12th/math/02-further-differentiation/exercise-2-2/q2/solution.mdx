@@ -1,8 +1,133 @@
 ---
-title: "Exercise 2 2 — Question 2 (Solution)"
-description: "Worked solution for question 2."
+title: "Exercise 2.2 — Question 2 (Solution)"
+description: "Original step-by-step solutions."
+reference: "Class 12 Mathematics, Unit 2, printed page 44"
 ---
 
-## Solution
+### Part (i)
 
-### Question\n\nFind $\dfrac{dy}{dx}$ if:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## Differentiate the logarithm of a difference
+
+Put $u=e^x-e^{-x}$. Then $u'=e^x+e^{-x}$.
+
+$$
+\boxed{\frac{dy}{dx}=\frac{e^x+e^{-x}}{e^x-e^{-x}}}.
+$$
+
+The logarithm requires $e^x>e^{-x}$, or $x>0$.
+
+### Part (ii)
+
+## Expand the logarithm before differentiating
+
+The radicand must be positive, so $-1<x<1$.
+
+$$
+y=\frac12\left[\log_{10}(1-x^2)-\log_{10}(1+x^2)\right].
+$$
+
+Use the logarithm and chain rules:
+
+$$
+\begin{aligned}
+y'&=\frac1{2\ln10}\left(\frac{-2x}{1-x^2}-\frac{2x}{1+x^2}\right)\\
+&=\boxed{-\frac{2x}{(1-x^4)\ln10}}.
+\end{aligned}
+$$
+
+### Part (iii)
+
+## Simplify the logarithm by using its inner derivative
+
+The square root is real for $|x|\ge1$, but the logarithm additionally requires a positive argument. This gives $x\ge1$; use $x>1$ for the derivative.
+
+Let $u=x-\sqrt{x^2-1}$. Then
+
+$$
+u'=1-\frac{x}{\sqrt{x^2-1}}
+=\frac{\sqrt{x^2-1}-x}{\sqrt{x^2-1}}.
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+y'&=\frac{u'}u\\
+&=\frac{-(x-\sqrt{x^2-1})}{\sqrt{x^2-1}(x-\sqrt{x^2-1})}\\
+&=\boxed{-\frac1{\sqrt{x^2-1}}}.
+\end{aligned}
+$$
+
+:::details{title="See the same simplification using conjugates"}
+![Multiplying x minus square root by its conjugate gives 1, making the logarithms negatives of each other.](/academy/12th/math/02-further-differentiation/figures/log-conjugate.svg)
+
+The product of the two positive conjugates is 1. Thus $y=-\ln(x+\sqrt{x^2-1})$. Differentiating that expression also produces $-1/\sqrt{x^2-1}$.
+:::
+
+### Part (iv)
+
+## Use the trigonometric identity
+
+Since $1-\cos^2x=\sin^2x$,
+
+$$
+y=\ln(\sin^2x).
+$$
+
+Differentiate the inner square:
+
+$$
+\begin{aligned}
+y'&=\frac{2\sin x\cos x}{\sin^2x}\\
+&=\boxed{2\cot x}.
+\end{aligned}
+$$
+
+The original logarithm requires $\sin x\ne0$. We do not write $2\ln(\sin x)$ unless sine is positive; $2\ln|\sin x|$ works on the whole original domain.
+
+### Part (v)
+
+## Use the quotient rule
+
+For $u=\ln x$ and $v=x^2$, we have $u'=1/x$ and $v'=2x$.
+
+$$
+\begin{aligned}
+y'&=\frac{x^2(1/x)-2x\ln x}{x^4}\\
+&=\boxed{\frac{1-2\ln x}{x^3}}.
+\end{aligned}
+$$
+
+The real domain is $x>0$.
+
+### Part (vi)
+
+## Use logarithmic differentiation to separate the factors
+
+The expression is
+
+$$
+y=\frac{(x^2-1)^{1/2}(2x+1)}{(x^3-1)^{3/2}}.
+$$
+
+For real values, the denominator must be positive and nonzero, so $x>1$. All factors are positive there and we may take the natural logarithm.
+
+$$
+\ln y=\frac12\ln(x^2-1)+\ln(2x+1)-\frac32\ln(x^3-1).
+$$
+
+Differentiate each term:
+
+$$
+\frac{y'}y=\frac{x}{x^2-1}+\frac2{2x+1}-\frac{9x^2}{2(x^3-1)}.
+$$
+
+Multiply by the original $y$:
+
+$$
+\boxed{y'=\frac{\sqrt{x^2-1}(2x+1)}{(x^3-1)^{3/2}}\left(\frac{x}{x^2-1}+\frac2{2x+1}-\frac{9x^2}{2(x^3-1)}\right)}.
+$$
+
+:::details{title="Why take a logarithm first?"}
+A logarithm changes multiplication into addition, division into subtraction, and powers into constant factors. That lets us differentiate three simple terms instead of applying nested product and quotient rules to the original expression. The derivative of $\ln y$ is $y'/y$, so multiplying by $y$ at the end returns the derivative we need.
+:::

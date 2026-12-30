@@ -1,8 +1,25 @@
 ---
-title: "Exercise 2 7 — Question 5 (Solution)"
-description: "Worked solution for question 5."
+title: "Exercise 2.7 — Question 5 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 70"
 ---
 
-## Solution
+## Differentiate to find the turning times
 
-### Question\n\nA team of environmental scientists is monitoring the oxygen level in a lake over time to ensure the water quality remains suitable for aquatic life. The oxygen level in the lake, measured in milligrams per liter (mg/L), is modeled by the equation: $O(t) = t^3 - 18t^2 + 81t + 100$ Where $O(t)$ is the oxygen level at time $t$ (in days after monitoring began). Scientists want to determine when during the monitoring period the oxygen level is at its lowest, as low oxygen levels can be harmful to fish and other aquatic organisms. Find the time $t$ when the oxygen level is at its minimum.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+$$
+O'=3t^2-36t+81=3(t-3)(t-9),
+$$
+
+so the stationary times are 3 and 9 days. Because $O''=6t-36$, the stationary point at 3 is a local maximum; 9 is a local minimum.
+
+Check the whole nonnegative time domain:
+
+$$
+O(t)=100+t(t-9)^2\ge100\quad(t\ge0).
+$$
+
+Equality holds at $t=0$ and $t=9$. Thus the global minimum is $100\,\mathrm{mg/L}$ at **both** the initial reading and day 9, while the first interior minimum occurs on day 9.
+
+$$
+\boxed{t=9\text{ days (interior minimum)}}
+$$

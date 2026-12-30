@@ -1,112 +1,59 @@
 ---
-title: "2.12 Differentials and Error Analysis"
-description: "Independent differential dx, dependent differential dy, comparison between Delta y and dy, and error propagation."
+title: "2.12 Differentials"
+description: "Independent differential dx, dependent differential dy, and using dy to approximate the actual change."
 order: 12
 exercise: "exercise-2-6"
 ---
 
-## 2.12 Differentials and Error Analysis
+## 2.12 Differentials
 
-Let $y = f(x)$ be a differentiable function:
-- The **independent differential** $dx$ is an arbitrary change in the input: $dx = \Delta x$.
-- The **dependent differential** $dy$ is defined by:
+In linearization we estimated the new value by adding a tangent-line change to a known value. Instead of repeatedly writing that whole expression, we give its small change a name: the differential.
 
-$$
-dy = f'(x) \, dx
-$$
-
----
-
-### Comparison Between $\Delta y$ and $dy$
-
-- **$\Delta y = f(x + \Delta x) - f(x)$:** Represents the **exact actual change** in the function value as the input moves from $x$ to $x + \Delta x$.
-- **$dy = f'(x) \, dx$:** Represents the **linear approximation of the change** along the tangent line.
-
-For sufficiently small increments $\Delta x$:
+Let $y=f(x)$ be differentiable at $x$. We choose a small input change $dx$. The dependent differential is
 
 $$
-\Delta y \approx dy = f'(x) \, dx
+\boxed{dy=f'(x)\,dx}.
 $$
 
----
+If $dx\ne0$, division gives $dy/dx=f'(x)$.
 
-### Measurement Errors and Percentage Errors
+### Example 24
 
-In physical experiments and engineering measurements, a measured value $x$ contains an uncertainty/error $dx = \Delta x$. Differentials quantify how this measurement error propagates into a calculated quantity $y = f(x)$.
+(a) Find $dy$ for $y=x^4+7x$. (b) Find its value when $x=1$ and $dx=0.1$.
 
-#### Error Definitions
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-24-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 24. No derivative or solution is labeled."}
 
-1. **Absolute Error:**
-   $$
-   \Delta y \approx |dy| = |f'(x) \, dx|
-   $$
+**Solution**
 
-2. **Relative Error:**
-   $$
-   \text{Relative Error} = \frac{dy}{y} = \frac{f'(x) \, dx}{f(x)}
-   $$
+Differentiate first, then multiply by the input change:
 
-3. **Percentage Error:**
-   $$
-   \text{Percentage Error} = \frac{dy}{y} \times 100\%
-   $$
-
----
-
-### Illustrative Examples
-
-#### Example 1: Approximation Using Differentials
-Use differentials to find an approximate value of $\sqrt[3]{126}$.
-
-**Solution:**
-
-Let $y = f(x) = x^{1/3}$. Choose nearby perfect cube $x = 125$ with increment $dx = 126 - 125 = 1$.
-
-1. Compute $f(125)$:
-   $$
-   f(125) = (125)^{1/3} = 5
-   $$
-
-2. Compute the differential $dy$:
-   $$
-   dy = f'(x) \, dx = \frac{1}{3x^{2/3}} \, dx = \frac{1}{3(125)^{2/3}}(1) = \frac{1}{3(25)} = \frac{1}{75} \approx 0.0133
-   $$
-
-3. Approximate:
-   $$
-   \sqrt[3]{126} = f(125 + 1) \approx f(125) + dy = 5 + \frac{1}{75} \approx 5.0133
-   $$
-
----
-
-#### Example 2: Volume Error Propagation in a Sphere
-
-The radius of a sphere is measured as $r = 10\text{ cm}$ with a possible error of $dr = \pm 0.02\text{ cm}$. Estimate the percentage error in the calculated volume of the sphere.
-
-**Solution:**
-
-The volume of a sphere is:
 $$
-V = \frac{4}{3}\pi r^3
+f'(x)=4x^3+7\implies\boxed{dy=(4x^3+7)dx}.
 $$
 
-Differentiating with respect to $r$:
+At the specified values,
+
 $$
-dV = 4\pi r^2 \, dr
+dy=(4(1)^3+7)(0.1)=\boxed{1.1}.
 $$
 
-The relative error in volume is:
+### 2.12.1 Using dy to approximate the actual change
+
+The exact change is $\Delta y=f(x+\Delta x)-f(x)$. Choose $dx=\Delta x$ so the tangent and curve receive the same change of input.
+
+![A curve, tangent and three points show actual vertical rise Δy compared with tangent rise dy for the same horizontal input change.](/academy/12th/math/02-further-differentiation/figures/differentials-actual-approx.svg)
+
+The slope of the secant is $\Delta y/\Delta x$ and the tangent slope is $f'(x)$. As $\Delta x$ becomes very small, the two slopes approach each other.
+
 $$
-\frac{dV}{V} = \frac{4\pi r^2 \, dr}{\frac{4}{3}\pi r^3} = 3\left(\frac{dr}{r}\right)
+\frac{\Delta y}{\Delta x}\approx f'(x)
+\implies \Delta y\approx f'(x)dx=dy.
 $$
 
-Substitute the given values:
+Consequently,
+
 $$
-\frac{dV}{V} = 3\left(\frac{0.02}{10}\right) = 3(0.002) = 0.006
+\boxed{f(x+\Delta x)\approx f(x)+dy}.
 $$
 
-The percentage error in volume is:
-$$
-\text{Percentage Error} = 0.006 \times 100\% = 0.6\%
-$$
-*(Note that the percentage error in volume is three times the percentage error in radius, reflecting the cubic relationship $V \propto r^3$.)*
+:::practice-question{group="exercise-2-6" number="2"}

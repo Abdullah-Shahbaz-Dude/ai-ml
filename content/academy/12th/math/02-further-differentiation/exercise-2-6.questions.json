@@ -4,37 +4,81 @@
       "number": 1,
       "statement": "Find the differential $dy$ in the following cases:",
       "parts": [
-        { "label": "i", "text": "$y = x^3 - 3\\sqrt{x}$" },
-        { "label": "ii", "text": "$y = \\cos x^2$" }
-      ]
+        {
+          "label": "i",
+          "text": "$y = x^3 - 3\\sqrt{x}$"
+        },
+        {
+          "label": "ii",
+          "text": "$y = \\cos x^2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-6-q1-prompt.svg",
+        "alt": "Given function and input values for this question; no derivative or solution is shown."
+      }
     },
     {
       "number": 2,
       "statement": "Use $dy$ to approximate $\\Delta y$ for the following functions:",
       "parts": [
-        { "label": "i", "text": "$y = x^3 - x$ when $x$ changes from 3 to 3.02." },
-        { "label": "ii", "text": "$y = \\sin x + \\cos x$ when $x$ changes from $30^\\circ$ to $29^\\circ$." },
-        { "label": "iii", "text": "$y = \\dfrac{1}{x}$ when $x = 0.5$ and $dx = -0.1$" }
-      ]
+        {
+          "label": "i",
+          "text": "$y = x^3 - x$ when $x$ changes from 3 to 3.02."
+        },
+        {
+          "label": "ii",
+          "text": "$y = \\sin x + \\cos x$ when $x$ changes from $30^\\circ$ to $29^\\circ$."
+        },
+        {
+          "label": "iii",
+          "text": "$y = \\dfrac{1}{x}$ when $x = 0.5$ and $dx = -0.1$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-6-q2-prompt.svg",
+        "alt": "Given function and input values for this question; no derivative or solution is shown."
+      }
     },
     {
       "number": 3,
       "statement": "Use differentials to approximate the value of:",
       "parts": [
-        { "label": "i", "text": "$\\sqrt{26}$" },
-        { "label": "ii", "text": "$(33)^{1/5}$" },
-        { "label": "iii", "text": "$\\tan 46^\\circ$" }
-      ]
+        {
+          "label": "i",
+          "text": "$\\sqrt{26}$"
+        },
+        {
+          "label": "ii",
+          "text": "$(33)^{1/5}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\tan 46^\\circ$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-6-q3-prompt.svg",
+        "alt": "Given function and input values for this question; no derivative or solution is shown."
+      }
     },
     {
       "number": 4,
       "statement": "The side of a cube is measured to be 30 cm with a maximum error of 0.14 cm in its measurement. Find the maximum error in the calculated volume of the cube.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/cube-error-prompt.svg",
+        "alt": "Given cube side 30 cm and measurement error 0.14 cm; find volume error."
+      }
     },
     {
       "number": 5,
       "statement": "The radius of a sphere is measured as $100 \\pm 0.5$ cm and the volume is calculated from this measurement. Estimate the percentage error in the volume calculation.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/sphere-error-prompt.svg",
+        "alt": "Sphere radius 100 cm with possible error of 0.5 cm; estimate percentage volume error."
+      }
     }
   ]
 }

@@ -1,8 +1,10 @@
 ---
 title: "Exercise 4.3 — Question 1 (ii)"
-description: "Coming soon."
+description: "Original applications solution."
 ---
 
-## Solution
+Integrating signed velocity gives position relative to its initial value: $S(t)=t^3/3-7t^2/2+10t$. The book calls this distance, but velocity changes sign at 2 and 5 s. For actual accumulated distance integrate $|v|$ and split at those times.
 
-Coming soon.
+$$
+\boxed{s_{\rm position}(t)=S(t)},\qquad d(t)=\begin{cases}S(t)&0\le t\le2\\2S(2)-S(t)&2\le t\le5\\2S(2)-2S(5)+S(t)&t\ge5\end{cases}
+$$

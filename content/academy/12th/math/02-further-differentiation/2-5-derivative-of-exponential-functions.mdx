@@ -17,6 +17,14 @@ If $a = e \approx 2.71828$ then $f(x) = e^x$, is called natural exponential func
 
 ---
 
+### Notice what changes when the base is fixed
+
+Unlike the power function $x^n$, the variable is now in the exponent. For $e^x$, the tangent gets steeper at exactly the same rate as the height grows.
+
+![Natural exponential and logarithm graphs with orange tangent segments; e^x has slopes 1 and e, ln x has slopes 1, one-half and one-quarter.](/academy/12th/math/02-further-differentiation/figures/exponential-log-slopes.svg)
+
+The graph suggests a special feature of the natural exponential: at every point its slope equals its current value. The general derivation tells us why the base matters.
+
 ### Recall!
 $$
 \lim_{h \to 0} \frac{a^h - 1}{h} = \ln a
@@ -52,10 +60,17 @@ Hence, we have proved that $\frac{d}{dx}(a^x) = a^x \ln a$.
 
 ---
 
+The remembered limit is $\ln a$, so a base larger than 1 produces positive slopes; a base between 0 and 1 produces negative slopes. The base $e$ is special because $\ln e=1$.
+
 ### Example 7
+
 Find $\frac{dy}{dx}$ if (i) $y = e^{\sin^2 x}$ (ii) $a^{x^3}$
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-7-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 7. No derivative or solution is labeled."}
+
+**Solution**
+
+
 
 (i) Differentiate $y = e^{\sin^2 x}$ w.r.t. $x$ and apply the Chain Rule, to obtain:
 
@@ -84,3 +99,6 @@ $$
 $$
 = 3x^2 a^{x^3} \ln a
 $$
+
+
+:::practice-question{group="exercise-2-2" number="1"}

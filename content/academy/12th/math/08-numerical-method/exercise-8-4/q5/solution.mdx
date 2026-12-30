@@ -1,8 +1,41 @@
 ---
 title: "Exercise 8.4 — Question 5 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f'(\theta)=\cos\theta
+$$
 
-Coming soon.
+$$
+f(x)=\sin x-0.5
+$$
+
+$$
+f(0)\approx-0.5,\quad f(1)\approx0.341471
+$$
+
+$$
+x_0=0.5,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&0.5000000&0.5234445&-0.0001336\\2&0.5234445&0.5235988&-0.0000000\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(0.5235)\,f(0.5245)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 0.524}
+$$
+
+Here x denotes the phase angle in radians. This is a selected mathematical root, not proof of actual encrypted-signal synchronization.

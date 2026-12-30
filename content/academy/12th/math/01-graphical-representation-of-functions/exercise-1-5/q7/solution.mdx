@@ -1,15 +1,31 @@
 ---
-title: "Exercise 1 5 — Question 7 (Solution)"
-description: "Worked solution for question 7."
+title: "Exercise 1.5 — Question 7"
+description: "Step-by-step worked solution."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+## Part (i)
 
-### Explanation
+At $t=5$, the amount is 250:
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+$$
+250=500e^{5k}\quad\Longrightarrow\quad e^{5k}=\frac12.
+$$
 
-*Add the detailed solution here.*
-:::
+Thus
+
+$$
+k=\frac{\ln(1/2)}5\approx-0.138629.
+$$
+
+**Answer:** $k\approx-0.13863$ per unit time.
+
+## Part (ii)
+
+From part (i), $e^{5k}=1/2$. At $t=10$,
+
+$$
+N=500e^{10k}=500(e^{5k})^2
+=500\left(\frac12\right)^2=125.
+$$
+
+**Answer:** $N=125$.

@@ -1,8 +1,37 @@
 ---
-title: "Exercise 8.2 — Question 3 (v)"
-description: "Coming soon."
+title: "Exercise 8.2 — Question 3 (Part v)"
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=\tan x-x
+$$
 
-Coming soon.
+$$
+f(4.3)\approx-2.014152,\quad f(4.6)\approx4.260175
+$$
+
+$$
+x_0=4.3,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&4.3000000&4.6854762&32.4626808\\2&4.6854762&4.6619523&15.1480792\\3&4.6619523&4.6233523&6.5782821\\4&4.6233523&4.5709260&2.4508420\\5&4.5709260&4.5212184&0.6458330\\6&4.5212184&4.4970285&0.0743387\\7&4.4970285&4.4934712&0.0012461\\8&4.4934712&4.4934095&0.0000004\end{array}
+$$
+
+The last residual is below the textbook tolerance 5e-05. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(4.49335)\,f(4.49345)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 4.4934}
+$$
+
+The bracket lies inside $(\pi,3\pi/2)$ without crossing a tangent pole.

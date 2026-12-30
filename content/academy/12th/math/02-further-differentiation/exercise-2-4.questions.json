@@ -4,48 +4,111 @@
       "number": 1,
       "statement": "Determine the intervals on which $f$ is increasing or decreasing for the domain mentioned in each case.",
       "parts": [
-        { "label": "i", "text": "$f(x) = \\sin x$; $x \\in (0, 2\\pi)$" },
-        { "label": "ii", "text": "$f(x) = 4 - x^2$; $x \\in \\mathbb{R} = (-\\infty, \\infty)$" },
-        { "label": "iii", "text": "$f(x) = x^2 + 3x + 2$; $x \\in [-4, 1]$" },
-        { "label": "iv", "text": "$f(x) = \\sin x + \\dfrac{1}{4} \\cos 2x$; $x \\in [0, 2\\pi]$" }
-      ]
+        {
+          "label": "i",
+          "text": "$f(x) = \\sin x$; $x \\in (0, 2\\pi)$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = 4 - x^2$; $x \\in \\mathbb{R} = (-\\infty, \\infty)$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x) = x^2 + 3x + 2$; $x \\in [-4, 1]$"
+        },
+        {
+          "label": "iv",
+          "text": "$f(x) = \\sin x + \\dfrac{1}{4} \\cos 2x$; $x \\in [0, 2\\pi]$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-4-q1-prompt.svg",
+        "alt": "Original plots of the 4 given functions for Question 1. No derivative, critical point or extremum is labeled."
+      }
     },
     {
       "number": 2,
       "statement": "Using the Second Derivative Test, find local extreme values of the following functions:",
       "parts": [
-        { "label": "i", "text": "$f(x) = 8 - 2x^2$" },
-        { "label": "ii", "text": "$f(x) = x^2 - x - 2$" },
-        { "label": "iii", "text": "$f(x) = x^4 - 8x^2 + 2$" },
-        { "label": "iv", "text": "$f(x) = (x + 2)^2(x - 3)$" },
-        { "label": "v", "text": "$f(x) = (x^2 - 2x)e^x$" }
-      ]
+        {
+          "label": "i",
+          "text": "$f(x) = 8 - 2x^2$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = x^2 - x - 2$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x) = x^4 - 8x^2 + 2$"
+        },
+        {
+          "label": "iv",
+          "text": "$f(x) = (x + 2)^2(x - 3)$"
+        },
+        {
+          "label": "v",
+          "text": "$f(x) = (x^2 - 2x)e^x$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-4-q2-prompt.svg",
+        "alt": "Original plots of the 5 given functions for Question 2. No derivative, critical point or extremum is labeled."
+      }
     },
     {
       "number": 3,
       "statement": "Discuss the global extrema of the following functions over specified domains.",
       "parts": [
-        { "label": "i", "text": "$f(x) = \\sin x + \\cos x$ on $[0, 2\\pi]$" },
-        { "label": "ii", "text": "$f(x) = x^{4/3}$ on $[-1, 8]$" }
-      ]
+        {
+          "label": "i",
+          "text": "$f(x) = \\sin x + \\cos x$ on $[0, 2\\pi]$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = x^{4/3}$ on $[-1, 8]$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-4-q3-prompt.svg",
+        "alt": "Original plots of the 2 given functions for Question 3. No derivative, critical point or extremum is labeled."
+      }
     },
     {
       "number": 4,
       "statement": "Find the global and local extrema of the following functions over the specified domains. (Hint: Use the increasing and decreasing behavior of the functions including the end points).",
       "parts": [
-        { "label": "i", "text": "$f(x) = 4 - x^2$ on $[-1, 2]$" },
-        { "label": "ii", "text": "$f(x) = \\cos x - \\sin x$ on $[0, 2\\pi]$" }
-      ]
+        {
+          "label": "i",
+          "text": "$f(x) = 4 - x^2$ on $[-1, 2]$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = \\cos x - \\sin x$ on $[0, 2\\pi]$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-4-q4-prompt.svg",
+        "alt": "Original plots of the 2 given functions for Question 4. No derivative, critical point or extremum is labeled."
+      }
     },
     {
       "number": 5,
       "statement": "Prove that $f(x) = \\dfrac{\\ln(2x)}{x^2}$ has local maximum at $x = \\dfrac{\\sqrt{e}}{2}$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-4-q5-prompt.svg",
+        "alt": "Original plots of the 1 given function for Question 5. No derivative, critical point or extremum is labeled."
+      }
     },
     {
       "number": 6,
-      "statement": "Show that $f(x) = x^x$ has a relative minimum at $x = \\dfrac{1}{\\sqrt{e}}$.",
-      "parts": []
+      "statement": "Show that $f(x)=x^{x^2}$ has a relative minimum at $x=\\dfrac{1}{\\sqrt e}$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/02-further-differentiation/figures/exercise-2-4-q6-prompt.svg",
+        "alt": "Original plots of the 1 given function for Question 6. No derivative, critical point or extremum is labeled."
+      }
     }
   ]
 }

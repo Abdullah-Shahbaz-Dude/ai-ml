@@ -1,15 +1,27 @@
 ---
-title: "Exercise 1 3 — Question 2 (Solution)"
-description: "Worked solution for question 2."
+title: "Exercise 1.3 — Question 2"
+description: "Step-by-step worked solution."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+## Part (i)
 
-### Explanation
+For $f(x)=\sin^{-1}x$ (principal arcsine),
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+| Function | Domain | Range |
+| :--- | :--- | :--- |
+| $f(x)=\sin^{-1}x$ | $[-1,1]$ | $[-\pi/2,\pi/2]$ |
+| $f^{-1}(x)=\sin x$ | $[-\pi/2,\pi/2]$ | $[-1,1]$ |
 
-*Add the detailed solution here.*
-:::
+The sine in the inverse must be restricted to the principal interval.
+
+## Part (ii)
+
+Mark $(-1,-\pi/2),(0,0),(1,\pi/2)$. Arcsine is strictly increasing on $[-1,1]$, so the horizontal line test holds on the whole domain. The teal curve below is the arcsine graph.
+
+![Principal arcsine and restricted sine, shown on one-to-one mirrored branches.](/academy/12th/math/01-graphical-representation-of-functions/figures/exercise-1-3-q2.svg)
+
+## Part (iii)
+
+Reflect the endpoints and the origin: $(-1,-\pi/2)\mapsto(-\pi/2,-1)$, and $(1,\pi/2)\mapsto(\pi/2,1)$. The blue restricted sine curve in the diagram is the reflection of the teal arcsine curve in $y=x$.
+
+Thus $f^{-1}(x)=\sin x$ for $-\pi/2\le x\le\pi/2$.

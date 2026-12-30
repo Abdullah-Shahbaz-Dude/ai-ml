@@ -1,41 +1,299 @@
 ---
-title: "3.1 Indefinite Integrals"
-description: "The anti-derivative, constant of integration, linearity properties, and standard integration rules."
+title: "3.1 Antiderivatives and the Indefinite Integral"
+description: "Discover the inverse relationship between differentiation and integration, constants of integration, fundamental rules and formulas."
 order: 1
+exercise: "exercise-3-1"
 ---
 
-## Introduction
+## 3.1 Antiderivatives and the Indefinite Integral
 
-Integration is the reverse process of differentiation. If $\dfrac{d}{dx}[F(x)] = f(x)$, then $F(x)$ is an antiderivative of $f(x)$, denoted:
+In Chapter 2 we used derivatives to measure change. Now reverse the question: if we know how a quantity changes, can we recover the quantity itself? For example, knowing the velocity of an object lets us reconstruct its position up to an unknown starting position.
+
+Consider $f(x)=2x$. Both $F(x)=x^2$ and $G(x)=x^2+10$ have the same derivative, $2x$. Their graphs sit at different heights, but their slopes at the same input agree.
+
+![Three vertically shifted parabolas each have the same derivative, 2x. The parallel tangent segments demonstrate that the constant disappears on differentiation.](/academy/12th/math/03-integration/figures/antiderivative-family.svg)
+
+A function $F$ is an antiderivative of $f$ on an interval $I$ if $F'(x)=f(x)$ throughout that interval. Any constant added to $F$ disappears when we differentiate. The whole family of antiderivatives is called the **indefinite integral**.
 
 $$
-\int f(x) \, dx = F(x) + C
+\boxed{\int f(x)\,dx=F(x)+C,\quad F'(x)=f(x)}.
 $$
 
-where $C$ is an arbitrary constant of integration.
+![Integral notation highlighting the integral sign, integrand and variable of integration.](/academy/12th/math/03-integration/figures/integration-notation.svg)
 
-## 3.1 Fundamental Integration Formulas
+The integral sign is $\int$, $f(x)$ is the integrand, $dx$ specifies the variable of integration, $F(x)$ is an antiderivative, and $C$ is an arbitrary constant. On disconnected domains the constant may differ from one connected interval to another.
 
+### 3.1.1 Basic Rules of Integration
+
+**Rule 1 — Constant multiple:** A fixed number may move outside the integral:
+$$
+\int kf(x)\,dx=k\int f(x)\,dx.
+$$
+
+**Rule 2 — Sum and difference:** Integrate each term independently, then add one overall arbitrary constant.
+$$
+\int[f(x)\pm g(x)]\,dx=\int f(x)\,dx\pm\int g(x)\,dx.
+$$
+
+**Rule 3 — Power rule:** Reverse the derivative by raising the exponent by one and dividing by the new exponent.
+$$
+\boxed{\int x^n\,dx=\frac{x^{n+1}}{n+1}+C},\qquad n\ne-1.
+$$
+
+![The derivative arrow sends x to the fifth power to five x to the fourth power, and the reverse integral arrow reconstructs the power plus an arbitrary constant.](/academy/12th/math/03-integration/figures/power-rule-reverse.svg)
+
+For a composite function, the chain rule yields the general power rule:
+$$
+\int [f(x)]^n f'(x)\,dx=\frac{[f(x)]^{n+1}}{n+1}+C,\quad n\ne-1.
+$$
+
+**Rule 4 — Logarithmic rule:**
+$$
+\int\frac{f'(x)}{f(x)}\,dx=\ln|f(x)|+C,\quad f(x)\ne0.
+$$
+
+This is also why the power-rule exception $n=-1$ must be treated as $\int dx/x=\ln|x|+C$.
+
+**Rule 5 — Linear substitution:** If $F'=f$, then for constants $a\ne0,b$,
+$$
+\int f(ax+b)\,dx=\frac{F(ax+b)}a+C.
+$$
+
+The division by $a$ compensates for the factor $a$ introduced by differentiation.
+
+### 3.1.2 Some Useful Formulae
+
+Read each row in reverse: differentiating the expression on the right gives the integrand on the left.
+
+| Integrand | Antiderivative (plus $C$) |
+|---|---|
+| $0$ | $C$ |
+| $1$ | $x+C$ |
+| $x^n$, $n\ne-1$ | $\dfrac{x^{n+1}}{n+1}+C$ |
+| $1/x$ | $\ln|x|+C$ |
+| $e^x$ | $e^x+C$ |
+| $a^x$, $a>0$, $a\ne1$ | $\dfrac{a^x}{\ln a}+C$ |
+| $\cos x$ | $\sin x+C$ |
+| $\sin x$ | $-\cos x+C$ |
+| $\sec^2x$ | $\tan x+C$ |
+| $\csc^2x$ | $-\cot x+C$ |
+| $\sec x\tan x$ | $\sec x+C$ |
+| $\csc x\cot x$ | $-\csc x+C$ |
+| $1/\sqrt{1-x^2}$ | $\sin^{-1}x+C$ |
+| $1/(x\sqrt{x^2-1})$ | $\sec^{-1}|x|+C$ |
+| $1/(1+x^2)$ | $\tan^{-1}x+C$ |
+
+Apply each rule where its integrand is real and defined. In particular the inverse sine row requires $|x|<1$, and the inverse secant row uses $|x|>1$. Check an unfamiliar result by differentiating.
+
+### Example 1
+
+Integrate (i) $\int x^{99}\,dx$ and (ii) $\int -98x^{-99}\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-1-prompt.svg" alt="Given integrands for Example 1; the antiderivative is unknown."}
+
+**Solution**
+
+(i) Raise the exponent from 99 to 100 and divide by 100.
+$$
+\int x^{99}\,dx=\boxed{\frac{x^{100}}{100}+C}.
+$$
+Check: differentiating gives $x^{99}$, because the derivative of $C$ is zero.
+
+(ii) Keep the constant factor $-98$ and apply the power rule:
+$$
+-98\int x^{-99}\,dx=-98\frac{x^{-98}}{-98}+C=\boxed{\frac1{x^{98}}+C},\qquad x\ne0.
+$$
+
+:::practice-question{group="exercise-3-1" number="1"}
+
+### Example 2
+
+Integrate $\int(8x^7-6x^5+4x^3-2x-3)\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-2-prompt.svg" alt="Given integrands for Example 2; the antiderivative is unknown."}
+
+**Solution**
+
+Apply linearity to each term:
 $$
 \begin{aligned}
-\int x^n \, dx &= \frac{x^{n+1}}{n+1} + C, \quad (n \neq -1) \\[8pt]
-\int \frac{1}{x} \, dx &= \ln|x| + C \\[8pt]
-\int e^x \, dx &= e^x + C \\[8pt]
-\int a^x \, dx &= \frac{a^x}{\ln a} + C \\[8pt]
-\int \cos x \, dx &= \sin x + C \\[8pt]
-\int \sin x \, dx &= -\cos x + C \\[8pt]
-\int \sec^2 x \, dx &= \tan x + C \\[8pt]
-\int \frac{1}{\sqrt{1 - x^2}} \, dx &= \arcsin x + C \\[8pt]
-\int \frac{1}{1 + x^2} \, dx &= \arctan x + C
+\int(8x^7-6x^5+4x^3-2x-3)\,dx
+&=8\frac{x^8}{8}-6\frac{x^6}{6}+4\frac{x^4}{4}-2\frac{x^2}{2}-3x+C\\
+&=\boxed{x^8-x^6+x^4-x^2-3x+C}.
 \end{aligned}
 $$
 
-#### Example 1
+### Example 3
 
-Evaluate $\int (3x^4 - 5x^2 + 7) \, dx$.
+Integrate (i) $\int 7/\sqrt{x}\,dx$ and (ii) $\int(1+x^2)^2/x^4\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-3-prompt.svg" alt="Given integrands for Example 3; the antiderivative is unknown."}
 
 **Solution**
-Applying linearity:
+
+(i) Rewrite the reciprocal root as a power:
 $$
-\int (3x^4 - 5x^2 + 7) \, dx = 3\left(\frac{x^5}{5}\right) - 5\left(\frac{x^3}{3}\right) + 7x + C = \frac{3}{5}x^5 - \frac{5}{3}x^3 + 7x + C
+7\int x^{-1/2}\,dx=7\frac{x^{1/2}}{1/2}+C=\boxed{14\sqrt x+C},\quad x>0.
 $$
+(ii) Expand and divide each term by $x^4$:
+$$
+\int\frac{(1+x^2)^2}{x^4}\,dx=\int(x^{-4}+2x^{-2}+1)\,dx.
+$$
+$$
+=\boxed{-\frac1{3x^3}-\frac2x+x+C},\quad x\ne0.
+$$
+
+:::practice-question{group="exercise-3-1" number="2"}
+
+### Example 4
+
+Integrate (i) $\int(5x^2+7x-3)^7(10x+7)\,dx$ and (ii) $\int(x+1/x)(1-1/x^2)\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-4-prompt.svg" alt="Given integrands for Example 4; the antiderivative is unknown."}
+
+**Solution**
+
+(i) The derivative of $5x^2+7x-3$ is precisely $10x+7$. Use the general power rule:
+$$
+\boxed{\frac{(5x^2+7x-3)^8}{8}+C}.
+$$
+(ii) The derivative of $x+1/x$ is $1-1/x^2$, hence
+$$
+\boxed{\frac12(x+1/x)^2+C},\quad x\ne0.
+$$
+
+### Example 5
+
+Evaluate $\int\tan x\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-5-prompt.svg" alt="Given integrands for Example 5; the antiderivative is unknown."}
+
+**Solution**
+
+Write tangent as a derivative divided by a function:
+$$
+\tan x=\frac{\sin x}{\cos x}=-\frac{(\cos x)'}{\cos x}.
+$$
+Thus
+$$
+\boxed{\int\tan x\,dx=-\ln|\cos x|+C=\ln|\sec x|+C}.
+$$
+
+### Example 6
+
+Evaluate $\int\sec x\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-6-prompt.svg" alt="Given integrands for Example 6; the antiderivative is unknown."}
+
+**Solution**
+
+The secant alone is not immediately the derivative of a familiar expression. Multiply by a carefully chosen expression divided by itself:
+$$
+\int\sec x\,dx
+=\int\frac{\sec x(\sec x+\tan x)}{\sec x+\tan x}\,dx.
+$$
+The numerator equals the derivative of $\sec x+\tan x$:
+$$
+\boxed{\ln|\sec x+\tan x|+C}.
+$$
+The textbook prints $-\ln|\cos x|$ at the end of this example. Its derivative is tangent, not secant; the corrected expression above differentiates to the original secant.
+
+### Example 7
+
+Evaluate $\int\tan^2 x\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-7-prompt.svg" alt="Given integrands for Example 7; the antiderivative is unknown."}
+
+**Solution**
+
+Use $1+\tan^2x=\sec^2x$, so
+$$
+\int\tan^2x\,dx=\int(\sec^2x-1)\,dx=\boxed{\tan x-x+C}.
+$$
+
+### Example 8
+
+Evaluate $\int\cos^2 x\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-8-prompt.svg" alt="Given integrands for Example 8; the antiderivative is unknown."}
+
+**Solution**
+
+Use $\cos^2x=(1+\cos2x)/2$. Integrate each term and account for the inner factor 2:
+$$
+\int\cos^2x\,dx=\frac12\left(x+\frac{\sin2x}{2}\right)+C=\boxed{\frac x2+\frac{\sin2x}{4}+C}.
+$$
+
+### Example 9
+
+Evaluate $\int\dfrac{\tan x-\sec x}{1+\tan^2x}\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-9-prompt.svg" alt="Given integrands for Example 9; the antiderivative is unknown."}
+
+**Solution**
+
+The denominator is $\sec^2x$. Rewrite:
+$$
+\frac{\tan x-\sec x}{\sec^2x}=\sin x\cos x-\cos x.
+$$
+Since the derivative of $\sin^2x$ is $2\sin x\cos x$,
+$$
+\boxed{\int\frac{\tan x-\sec x}{1+\tan^2x}\,dx=\frac{\sin^2x}{2}-\sin x+C}.
+$$
+This is on intervals where the original expression is defined.
+
+### Example 10
+
+Evaluate $\int\sin3x\cos7x\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-10-prompt.svg" alt="Given integrands for Example 10; the antiderivative is unknown."}
+
+**Solution**
+
+Apply the product-to-sum identity:
+$$
+\sin3x\cos7x=\tfrac12[\sin10x+\sin(-4x)]=\tfrac12[\sin10x-\sin4x].
+$$
+$$
+\boxed{\int\sin3x\cos7x\,dx=-\frac{\cos10x}{20}+\frac{\cos4x}{8}+C}.
+$$
+
+### Example 11
+
+Evaluate $\int\dfrac{\sin(x+a)}{\sin(x+b)}\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-11-prompt.svg" alt="Given integrands for Example 11; the antiderivative is unknown."}
+
+**Solution**
+
+Rewrite $x+a=(x+b)+(a-b)$ and use the sine addition formula:
+$$
+\sin(x+a)=\sin(x+b)\cos(a-b)+\cos(x+b)\sin(a-b).
+$$
+Divide by $\sin(x+b)$ wherever nonzero and integrate:
+$$
+\boxed{x\cos(a-b)+\sin(a-b)\ln|\sin(x+b)|+C}.
+$$
+
+:::practice-question{group="exercise-3-1" number="4"}
+
+### Example 12
+
+Evaluate $\int\dfrac{a^{2x}-b^{2x}}{(ab)^x}\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-12-prompt.svg" alt="Given integrands for Example 12; the antiderivative is unknown."}
+
+**Solution**
+
+Assume $a,b>0$ and $a\ne b$. Since $(ab)^x=a^xb^x$,
+$$
+\frac{a^{2x}-b^{2x}}{(ab)^x}=\left(\frac ab\right)^x-\left(\frac ba\right)^x.
+$$
+$$
+\boxed{\frac{(a/b)^x}{\ln(a/b)}-\frac{(b/a)^x}{\ln(b/a)}+C}.
+$$
+If $a=b$, the integrand is zero and an antiderivative is just $C$.
+
+:::practice-question{group="exercise-3-1" number="3"}
+
+*Textbook alignment: Unit 3, printed pp.71–77, Examples 1–12 and Exercise 3.1.*

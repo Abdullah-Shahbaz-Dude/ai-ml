@@ -1,12 +1,26 @@
 ---
-title: "Exercise 2 2 — Question 1 (iv)"
-description: "Solution for question 1 part iv."
+title: "Exercise 2.2 — Question 1 (iv)"
+description: "Worked solution for part iv."
+reference: "Class 12 Mathematics, Unit 2, printed page 44"
 ---
 
-### (iv)
+## Differentiate a quotient of exponentials
 
-$f(x) = \dfrac{e^x + e^{-x}}{e^x - e^{-x}}$
+Let $u=e^x+e^{-x}$ and $v=e^x-e^{-x}$. Their derivatives exchange the sums and differences:
 
-## Solution
+$$
+u'=v,\qquad v'=u.
+$$
 
-Content coming soon. Replace this with the worked solution for this part.
+Hence
+
+$$
+\begin{aligned}
+f'(x)&=\frac{v^2-u^2}{v^2}\\
+&=\frac{(v-u)(v+u)}{v^2}\\
+&=\frac{(-2e^{-x})(2e^x)}{(e^x-e^{-x})^2}\\
+&=\boxed{-\frac4{(e^x-e^{-x})^2}}.
+\end{aligned}
+$$
+
+The denominator is nonzero for $x\ne0$.

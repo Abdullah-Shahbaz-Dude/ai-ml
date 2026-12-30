@@ -1,15 +1,105 @@
 ---
-title: "Exercise 1 4 — Question 1 (Solution)"
-description: "Worked solution for question 1."
+title: "Exercise 1.4 — Question 1"
+description: "Step-by-step worked solution."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+## Part (i)
 
-### Explanation
+The arguments $3x-2$ and $(x-2)(x-3)$ must be positive. Thus the domain is $(2/3,2)\cup(3,\infty)$.
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+Equating the arguments gives
 
-*Add the detailed solution here.*
-:::
+$$
+3x-2=x^2-5x+6
+\quad\Longrightarrow\quad x^2-8x+8=0.
+$$
+
+The quadratic formula gives $x=4\pm2\sqrt2$. Both values belong to the original domain.
+
+**Solution set:** $\{4-2\sqrt2,4+2\sqrt2\}$.
+
+## Part (ii)
+
+Since $x^2-1>0$ and $3x-2>0$, the combined domain is $x>1$.
+
+$$
+x^2-1=3x-2\quad\Longrightarrow\quad x^2-3x+1=0.
+$$
+
+The candidates are $(3\pm\sqrt5)/2$. The smaller candidate is below one, so it must be rejected.
+
+**Solution set:** $\left\{\dfrac{3+\sqrt5}{2}\right\}$.
+
+## Part (iii)
+
+The original arguments require $x>0$ and $x^2-5x+7>0$. The latter quadratic is always positive because its discriminant is $-3<0$ and its leading coefficient is positive. Thus the domain is $x>0$.
+
+Using the product law,
+
+$$
+\log[x(x^2-5x+7)]=\log3
+\quad\Longrightarrow\quad x^3-5x^2+7x-3=0.
+$$
+
+Factor:
+
+$$
+(x-1)^2(x-3)=0.
+$$
+
+Both $1$ and $3$ are positive and satisfy the original equation.
+
+**Solution set:** $\{1,3\}$.
+
+## Part (iv)
+
+Rewrite $9^x=(3^x)^2$ and set $u=3^x>0$. The equation becomes
+
+$$
+3u-2u^2+9=0
+\quad\Longrightarrow\quad (2u+3)(u-3)=0.
+$$
+
+Thus $u=-3/2$ or $u=3$. Reject $-3/2$ since $3^x$ is positive. The valid value gives $3^x=3$, hence $x=1$.
+
+**Solution set:** $\{1\}$.
+
+## Part (v)
+
+The actual printed equation is $x\log_{1/e}4=\log_{1/e}(16^3-3)$. Both arguments are positive and the base $1/e$ is valid.
+
+Divide by the nonzero constant $\log_{1/e}4$ and apply change of base:
+
+$$
+x=\frac{\log_{1/e}(16^3-3)}{\log_{1/e}4}
+=\frac{\ln4093}{\ln4}.
+$$
+
+**Solution set:** $\{\log_4 4093\}$, with $x\approx5.99947$.
+
+The printed answer key gives a different expression that does not satisfy this printed equation; the result here follows directly from the equation and the change-of-base rule.
+
+## Part (vi)
+
+Set $u=2^x>0$. The reciprocal $2^{-x}=1/u$, so
+
+$$
+u+\frac1u=5\quad\Longrightarrow\quad u^2-5u+1=0.
+$$
+
+The roots are $u=(5\pm\sqrt{21})/2$. Both are positive because $\sqrt{21}<5$.
+
+Taking logarithms to base 2 gives
+
+$$
+x=\log_2\left(\frac{5\pm\sqrt{21}}2\right).
+$$
+
+**Solution set:**
+
+$$
+\left\{\log_2\frac{5+\sqrt{21}}2,
+\log_2\frac{5-\sqrt{21}}2\right\}.
+$$
+
+The two approximate values are $2.26041$ and $-2.26041$.

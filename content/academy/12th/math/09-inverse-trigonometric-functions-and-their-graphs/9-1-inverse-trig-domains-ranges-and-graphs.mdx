@@ -1,38 +1,212 @@
 ---
-title: "9.1 Inverse Trigonometric Functions and Graphs"
-description: "Restricted domains, principal values, ranges, and graphs of inverse trigonometric functions."
+title: "9.1 Inverse Trigonometric Functions and their Graph"
+description: "Principal branches and original visual explanations of inverse trigonometric functions."
 order: 1
+exercise: "exercise-9-1"
 ---
 
-## Introduction
+## 9.1 Inverse Trigonometric Functions and their Graph
 
-Since trigonometric functions are periodic, they are not one-to-one over their entire natural domains. To define their inverses, their domains must be restricted to standard principal value intervals.
+A function has an inverse when it is one-to-one and onto its specified codomain. The inverse reverses input and output:
 
-## 9.1 Principal Value Branches
+$$
+y=f(x)\iff x=f^{-1}(y),\qquad f^{-1}(f(x))=x.
+$$
 
-| Function | Domain | Range (Principal Value) |
-|---|---|---|
-| $y = \arcsin x$ | $[-1, 1]$ | $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ |
-| $y = \arccos x$ | $[-1, 1]$ | $[0, \pi]$ |
-| $y = \arctan x$ | $(-\infty, \infty)$ | $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right]$ |
-| $y = \operatorname{arccot} x$ | $(-\infty, \infty)$ | $(0, \pi)$ |
-| $y = \operatorname{arcsec} x$ | $(-\infty, -1] \cup [1, \infty)$ | $[0, \pi] \setminus \{\frac{\pi}{2}\}$ |
-| $y = \operatorname{arccsc} x$ | $(-\infty, -1] \cup [1, \infty)$ | $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right] \setminus \{0\}$ |
+For trigonometry, a known ratio may correspond to infinitely many angles. For instance $\sin\theta=1/2$ occurs more than once. We choose a branch (a restricted interval) so each accepted ratio corresponds to a unique angle. The inverse's domain is the original branch's range, and its range is the original branch's domain.
 
-### 9.1.1 Fundamental Identities
-- $\sin(\arcsin x) = x$ for $x \in [-1, 1]$
-- $\arcsin(-x) = -\arcsin x$
-- $\arccos(-x) = \pi - \arccos x$
-- $\arctan(-x) = -\arctan x$
-- $\arcsin x + \arccos x = \dfrac{\pi}{2}$
+![The unrestricted sine graph crosses a horizontal line repeatedly.](/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/repeated-sine.svg)
 
-#### Example 1
+Do not confuse $\sin^{-1}x$ with $1/\sin x=\csc x$. The first returns an angle, the second is a reciprocal ratio. The same distinction applies to the other inverse trigonometric functions. Angles below are measured in radians.
 
-Find the principal value of $\arccos\left(-\dfrac{1}{2}\right)$.
+### 9.1.1 Inverse sine
+
+![The restricted sine curve and inverse sine mirror across y=x.](/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/sine-reflection.svg)
+
+Choose $\sin:[-\pi/2,\pi/2]\to[-1,1]$, strictly increasing. Thus $y=\sin^{-1}x$ means $\sin y=x$ with
+
+$$
+-1\le x\le1,\qquad -\frac\pi2\le y\le\frac\pi2.
+$$
+
+Other length-$\pi$ monotonic branches are $[n\pi-\pi/2,n\pi+\pi/2]$, but the principal inverse uses the central branch. Reflecting the restricted graph across $y=x$ gives its inverse graph; the original graph alone is not symmetric across this line.
+
+### 9.1.2 Inverse cosine
+
+![Cosine restricted to 0 to π and inverse cosine reflected across y=x.](/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/cosine-reflection.svg)
+
+Choose $\cos:[0,\pi]\to[-1,1]$, strictly decreasing. Therefore
+
+$$
+y=\cos^{-1}x\iff \cos y=x,\qquad -1\le x\le1,\quad 0\le y\le\pi.
+$$
+
+The alternate monotonic intervals are $[n\pi,(n+1)\pi]$.
+
+### 9.1.3 Inverse tangent
+
+![Principal tangent and arctangent swap horizontal and vertical coordinates.](/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/tangent-reflection.svg)
+
+Tangent is undefined at $(2n+1)\pi/2$; it repeats every $\pi$. Restrict to $(-\pi/2,\pi/2)$ to obtain a strictly increasing bijection onto $\mathbb R$.
+
+$$
+y=\tan^{-1}x\iff\tan y=x,\qquad x\in\mathbb R,\quad -\frac\pi2<y<\frac\pi2.
+$$
+
+Unlike sine and cosine, these range endpoints are never attained. Other branches have intervals $(n\pi-\pi/2,n\pi+\pi/2)$.
+
+### Example 1
+
+Find the principal values of (i) $\sin^{-1}(1/2)$, (ii) $\cos^{-1}(-\sqrt3/2)$, (iii) $\tan^{-1}(-1/\sqrt3)$.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-1-prompt.svg" alt="Given angle or input relationships for Example 1; identify the unknown on its principal branch."}
 
 **Solution**
-We seek $\theta \in [0, \pi]$ such that $\cos\theta = -\dfrac{1}{2}$.
-Since cosine is negative in Quadrant II:
+
 $$
-\theta = \pi - \frac{\pi}{3} = \frac{2\pi}{3}
+\boxed{\text{(i) }\frac\pi6\quad\text{(ii) }\frac{5\pi}6\quad\text{(iii) }-\frac\pi6}
 $$
+
+Each angle lies in its selected principal interval and gives the stated ratio.
+
+### 9.1.4 Inverse cosecant
+
+![Two branches are separated by the undefined input zero.](/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/cosecant-reflection.svg)
+
+Cosecant is undefined at $n\pi$. Restrict it to $[-\pi/2,0)\cup(0,\pi/2]$. Since $|\csc y|\ge1$, the inverse has
+
+$$
+\operatorname{Dom}(\csc^{-1})=(-\infty,-1]\cup[1,\infty),\quad
+\operatorname{Ran}(\csc^{-1})=[-\pi/2,0)\cup(0,\pi/2].
+$$
+
+### 9.1.5 Inverse secant
+
+![Secant uses two monotone pieces on either side of π/2.](/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/secant-reflection.svg)
+
+Secant is undefined at $(2n+1)\pi/2$. Restrict it to $[0,\pi/2)\cup(\pi/2,\pi]$. The inverse satisfies
+
+$$
+\operatorname{Dom}(\sec^{-1})=(-\infty,-1]\cup[1,\infty),\quad
+\operatorname{Ran}(\sec^{-1})=[0,\pi/2)\cup(\pi/2,\pi].
+$$
+
+Both reciprocal inverses accept $-1$ and $1$.
+
+### 9.1.6 Inverse cotangent
+
+![Principal cotangent and its inverse decrease on their respective domains.](/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/cotangent-reflection.svg)
+
+Cotangent is undefined at $n\pi$. On $(0,\pi)$ it decreases from arbitrarily large positive values to arbitrarily large negative values. The inverse therefore takes any real input and returns an angle strictly between $0$ and $\pi$.
+
+$$
+y=\cot^{-1}x\iff \cot y=x,\qquad x\in\mathbb R,\quad0<y<\pi.
+$$
+
+### Example 2
+
+Find (i) $\sec[\tan^{-1}(-\sqrt3)]$, (ii) $\cot[\cos^{-1}(-1/2)]$, (iii) $\csc[\sin^{-1}(\sqrt3/2)]$.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-2-prompt.svg" alt="Given angle or input relationships for Example 2; identify the unknown on its principal branch."}
+
+**Solution**
+
+$$
+\tan^{-1}(-\sqrt3)=-\pi/3,\quad\cos^{-1}(-1/2)=2\pi/3,\quad\sin^{-1}(\sqrt3/2)=\pi/3
+$$
+
+$$
+\boxed{\text{(i) }2\quad\text{(ii) }-\frac1{\sqrt3}\quad\text{(iii) }\frac2{\sqrt3}}
+$$
+
+### Choose the allowed input before evaluating
+
+For a composition such as $\sin^{-1}(g(x))$, the inside expression must first exist as a real number, then lie within $[-1,1]$. Secant or cosecant inverses need $|g(x)|\ge1$. This means square roots and logarithms impose their own restrictions before we apply the inverse.
+
+### Example 3
+
+Find the domains of (i) $\cos^{-1}(3x-1)$, (ii) $\sin^{-1}((x^2-5)/4)$, (iii) $\sec^{-1}(\ln x)$.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-3-prompt.svg" alt="Given angle or input relationships for Example 3; identify the unknown on its principal branch."}
+
+**Solution**
+
+$$
+-1\le3x-1\le1\Rightarrow\boxed{x\in[0,2/3]}
+$$
+
+$$
+-1\le\frac{x^2-5}4\le1\Rightarrow1\le x^2\le9\Rightarrow\boxed{x\in[-3,-1]\cup[1,3]}
+$$
+
+$$
+x>0,\quad\ln x\le-1\text{ or }\ln x\ge1
+$$
+
+$$
+\boxed{x\in(0,e^{-1}]\cup[e,\infty)}
+$$
+
+Negative and zero x cannot enter the logarithm, even though the printed answer accidentally includes negative values.
+
+### Example 4
+
+Prove (i) $\csc^{-1}x=\sin^{-1}(1/x)$, (ii) $\sec^{-1}x=\cos^{-1}(1/x)$ for $|x|\ge1$, and (iii) $\cot^{-1}x=\tan^{-1}(1/x)$ for $x>0$.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-4-prompt.svg" alt="Given angle or input relationships for Example 4; identify the unknown on its principal branch."}
+
+**Solution**
+
+Let $y=\csc^{-1}x$. Then $\sin y=1/x$ and the chosen angle lies in the principal sine interval. Hence $y=\sin^{-1}(1/x)$. Similarly $y=\sec^{-1}x$ implies $\cos y=1/x$ with $y\in[0,\pi]$. For positive x, $y=\cot^{-1}x$ is acute, so $\tan y=1/x$ implies the stated principal arctangent. For negative x, add $\pi$ to the reciprocal arctangent; at zero, $\cot^{-1}0=\pi/2$.
+
+### Example 5
+
+Prove (i) $\sin^{-1}x+\cos^{-1}x=\pi/2$, (ii) $\csc^{-1}x+\sec^{-1}x=\pi/2$, (iii) $\tan^{-1}x+\cot^{-1}x=\pi/2$ on their common domains.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-5-prompt.svg" alt="Given angle or input relationships for Example 5; identify the unknown on its principal branch."}
+
+**Solution**
+
+Let $a=\sin^{-1}x$. Since $a\in[-\pi/2,\pi/2]$, $\pi/2-a\in[0,\pi]$ and $\cos(\pi/2-a)=\sin a=x$. Thus $\cos^{-1}x=\pi/2-a$. Apply the first identity to $1/x$ when $|x|\ge1$ for (ii). For (iii), $b=\tan^{-1}x$ lies strictly between $-\pi/2$ and $\pi/2$; hence $\pi/2-b\in(0,\pi)$ and $\cot(\pi/2-b)=\tan b=x$. The chosen branches prove all three identities.
+
+### Example 6
+
+Show that $\cos^{-1}(7/25)=\csc^{-1}(25/24)$.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-6-prompt.svg" alt="Given angle or input relationships for Example 6; identify the unknown on its principal branch."}
+
+**Solution**
+
+Let $\alpha=\cos^{-1}(7/25)$. The positive cosine and its principal range make $\alpha$ acute.
+
+$$
+\sin\alpha=\sqrt{1-(7/25)^2}=24/25\Rightarrow\csc\alpha=25/24
+$$
+
+As the angle also lies in the cosecant inverse range, $\alpha=\csc^{-1}(25/24)$.
+
+### Example 7
+
+Without a calculator find $\sin[\frac12\tan^{-1}(4/3)]$.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-7-prompt.svg" alt="Given angle or input relationships for Example 7; identify the unknown on its principal branch."}
+
+**Solution**
+
+$$
+\tan\alpha=4/3,\quad\sin\alpha=4/5,\quad\cos\alpha=3/5
+$$
+
+The principal angle is acute, so its half is also acute.
+
+$$
+\boxed{\sin\frac\alpha2=\sqrt{\frac{1-3/5}{2}}=\frac1{\sqrt5}}
+$$
+
+:::practice-question{group="exercise-9-1" number="1"}
+
+:::practice-question{group="exercise-9-1" number="2"}
+
+:::practice-question{group="exercise-9-1" number="3"}
+
+:::practice-question{group="exercise-9-1" number="4"}

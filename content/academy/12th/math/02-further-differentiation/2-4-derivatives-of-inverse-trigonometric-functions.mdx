@@ -7,6 +7,12 @@ exercise: "exercise-2-1"
 
 ## 2.4 Derivatives of Inverse Trigonometric Functions
 
+From Chapter 1, recall that an inverse function swaps the input and the output. The same happens to a tangent's rise and run: they exchange roles, so the new slope is the reciprocal of the original slope, whenever the original slope is nonzero.
+
+![Restricted tangent and inverse tangent reflected across y=x, paired points with reciprocal slopes; secant inverse signs on both branches.](/academy/12th/math/02-further-differentiation/figures/inverse-derivative-reflection.svg)
+
+We can obtain the inverse trigonometric derivatives by using this idea in implicit differentiation. Inverse functions are not reciprocals: for example, $\sin^{-1}x$ is an angle, while $1/\sin x=\csc x$.
+
 Here, we will prove that:
 
 (i) $\frac{d}{dx}(\sin^{-1} x) = \frac{1}{\sqrt{1 - x^2}}$, for $x \in (-1, 1)$  
@@ -48,7 +54,7 @@ $$
 \cot y = x \quad \dots(2)
 $$
 
-We differentiate equation (1) w.r.t. $x$,
+We differentiate equation (2) w.r.t. $x$,
 
 $$
 -\csc^2 y \frac{dy}{dx} = 1 \qquad \left((\cot y)' = -\csc^2 y\right)
@@ -99,16 +105,10 @@ $$
 \tan y = \begin{cases} \sqrt{x^2 - 1}, & x \in (1, \infty) \\ -\sqrt{x^2 - 1}, & x \in (-\infty, -1) \end{cases}
 $$
 
+The sign of $\tan y$ agrees with the sign of $x=\sec y$ on these two principal branches. Therefore their product is positive and can be written as $|x|\sqrt{x^2-1}$.
+
 #### Challenge!
-Prove formulae (2), (3) and (5).
-
-$$
-\tan y = \begin{cases} \sqrt{x^2 - 1}, & x \in (1, \infty) \\ -\sqrt{x^2 - 1}, & x \in (-\infty, -1) \end{cases} \qquad \left(\because \sec y = x, \text{ and } x \in (1, \infty) \text{ when } y \in \left(0, \frac{\pi}{2}\right)\right.
-$$
-
-$$
-\text{while } x \in (-\infty, -1) \text{ when } y \in \left(\frac{\pi}{2}, \pi\right)
-$$
+Use implicit differentiation to prove the formulas for inverse cosine, inverse tangent and inverse cosecant.
 
 Substitute the value of $\tan y$ in equation (2):
 
@@ -125,17 +125,22 @@ Hence, $\frac{d}{dx}(\sec^{-1} x) = \frac{1}{|x|\sqrt{x^2 - 1}}$, where $x \in (
 
 ---
 
-#### Example 6
-Find $\frac{dy}{dx}$ if $y = x \cos^{-1}\left(\frac{x}{a}\right) - \sqrt{a^2 - x^2}$.
+### Example 6
 
-**Solution:** Differentiate $y = x \cos^{-1}\left(\frac{x}{a}\right) - \sqrt{a^2 - x^2}$ w.r.t. $x$ to obtain:
+Find $\frac{dy}{dx}$ if $y = x \cos^{-1}\left(\frac{x}{a}\right) - \sqrt{a^2 - x^2}$, assuming $a>0$ and $|x|<a$.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-6-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 6. No derivative or solution is labeled."}
+
+**Solution**
+
+Differentiate $y = x \cos^{-1}\left(\frac{x}{a}\right) - \sqrt{a^2 - x^2}$ w.r.t. $x$ to obtain:
 
 $$
 \frac{dy}{dx} = \cos^{-1}\left(\frac{x}{a}\right) + x \left(-\frac{1}{\sqrt{1 - (x/a)^2}} \frac{d}{dx}\left(\frac{x}{a}\right)\right) - \frac{1}{2}(a^2 - x^2)^{-1/2} \frac{d}{dx}(a^2 - x^2)
 $$
 
 $$
-= \cos^{-1}\left(\frac{x}{a}\right) - \frac{x}{\sqrt{a^2 - x^2}} \cdot \frac{1}{a} - \frac{1}{2} \cdot \frac{1}{\sqrt{a^2 - x^2}} (-2x)
+= \cos^{-1}\left(\frac{x}{a}\right) - \frac{x}{\sqrt{1-(x/a)^2}} \cdot \frac{1}{a} - \frac{1}{2} \cdot \frac{1}{\sqrt{a^2 - x^2}} (-2x)
 $$
 
 $$
@@ -145,4 +150,14 @@ $$
 ---
 
 #### Point to Note
-$\left|\frac{x^2+1}{x^2-1}\right| = \frac{x^2+1}{x^2-1} > 1$ for $x \in (-\infty, -1) \cup (1, \infty)$, and $\frac{x^2+1}{x^2-1} < -1$ has no solution.
+
+The absolute value is essential in the inverse secant and cosecant formulas. For example,
+
+$$
+\left|\frac{x^2+1}{x^2-1}\right|>1
+\quad\text{when }x\ne 0,\pm1.
+$$
+
+When $0<|x|<1$, the fraction itself is less than $-1$, so both positive and negative inverse-cosecant branches occur. The printed textbook note incorrectly excludes that negative branch. The Exercise 2.1 solution uses the full real domain.
+
+:::practice-question{group="exercise-2-1" number="16"}

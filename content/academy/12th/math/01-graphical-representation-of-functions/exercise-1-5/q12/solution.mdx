@@ -1,15 +1,20 @@
 ---
-title: "Exercise 1 5 — Question 12 (Solution)"
-description: "Worked solution for question 12."
+title: "Exercise 1.5 — Question 12"
+description: "Step-by-step worked solution."
 ---
 
-::: {.callout-note collapse="true"}
 ## Solution
 
-### Explanation
+With $P=2000$, $A=3320.12$ and $r=0.06$,
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+$$
+3320.12=2000e^{0.06t}
+\quad\Longrightarrow\quad
+t=\frac{\ln(3320.12/2000)}{0.06}.
+$$
 
-*Add the detailed solution here.*
-:::
+Using the given numbers, $t\approx8.447562$ years.
+
+**Final answer:** approximately 8.45 years.
+
+The book's rounded key says 8.42 years, but direct substitution into the stated continuous-compounding equation gives approximately 8.45 years.

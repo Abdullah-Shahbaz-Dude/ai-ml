@@ -1,8 +1,37 @@
 ---
 title: "Exercise 3.7 — Question 13 (Solution)"
-description: "Coming soon."
+description: "Original real-life integration solution."
+reference: "Class 12 Mathematics, Unit 3, printed pages 121–123"
 ---
 
-## Solution
+### Part (a)
 
-Coming soon.
+In this idealized model the time since each given start must be used, and a future contribution is zero. This is not real dosing guidance.
+
+$$
+C_1(10)=12e^{-2},\quad C_2(10)=12e^{-0.4},\quad C_3(10)=0,\quad\boxed{C_{\rm total}(10)\approx9.67\text{ mg/L}}
+$$
+
+### Part (b)
+
+The value 1.624 is only the contribution from the first start. The second contribution began at time 8 and has elapsed time 2.
+
+$$
+\boxed{\text{The second contribution was omitted.}}
+$$
+
+### Part (c)
+
+At time 16 just before the third start, the first two contributions have elapsed times 16 and 8. In the mathematical model the third adds 12 immediately.
+
+$$
+\begin{aligned}C(16^-)&=12e^{-3.2}+12e^{-1.6}\approx\boxed{2.91}\text{ mg/L}\\C(16^+)&=C(16^-)+12\approx\boxed{14.91}\text{ mg/L}\end{aligned}
+$$
+
+### Part (d)
+
+Sum the three elapsed-time exponential contributions for the specified interval (before any additional contribution).
+
+$$
+\boxed{C_{\rm total}(t)=12e^{-0.2t}+12e^{-0.2(t-8)}+12e^{-0.2(t-16)},\quad16\le t\le24}
+$$

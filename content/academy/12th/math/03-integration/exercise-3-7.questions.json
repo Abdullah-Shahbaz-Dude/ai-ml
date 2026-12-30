@@ -3,12 +3,20 @@
     {
       "number": 1,
       "statement": "Find the moment of inertia $I$ of a uniform rectangular plate $ABCD$ about the edge $AD$ when $AD = 3$, $AB = 8$, $BC = 3$, $CD = 8$ and the mass per unit area is 4.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q1-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 1; requested result not shown."
+      }
     },
     {
       "number": 2,
       "statement": "Find the moment of inertia of a uniform triangular lamina about its base.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q2-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 2; requested result not shown."
+      }
     },
     {
       "number": 3,
@@ -26,17 +34,29 @@
           "label": "c",
           "text": "Find the distance traveled during this time period."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q3-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 3; requested result not shown."
+      }
     },
     {
       "number": 4,
       "statement": "A particle moving along a coordinate line at time $t = 0$ is at a position $2\\text{ cm}$ from the origin and traveling at a velocity of $5\\text{ cm/sec}$. If the acceleration of the particle is given by $a(t) = 3 - 4(t + 2)^{-3}$, find the velocity and the position of the particle as functions of $t$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q4-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 4; requested result not shown."
+      }
     },
     {
       "number": 5,
       "statement": "A projectile is launched vertically upward from an initial height of $s_0$ feet with an initial velocity of $v_0$ ft/s. Neglecting air resistance, show that its height $s(t)$ above the ground at time $t$ is given by $s(t) = -\\dfrac{1}{2}gt^2 + v_0 t + s_0$ where $g > 0$ is the magnitude of the acceleration due to gravity.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q5-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 5; requested result not shown."
+      }
     },
     {
       "number": 6,
@@ -50,7 +70,11 @@
           "label": "b",
           "text": "How many bacteria will there be after 4 hours?"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q6-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 6; requested result not shown."
+      }
     },
     {
       "number": 7,
@@ -68,27 +92,47 @@
           "label": "c",
           "text": "Calculate the total population growth from 2028 to 2033."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q7-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 7; requested result not shown."
+      }
     },
     {
       "number": 8,
       "statement": "Find the integer $b$ such that the average value of $f(x) = 2 + 4x - 3x^2$ on the interval $[2, b]$ equals $-7$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q8-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 8; requested result not shown."
+      }
     },
     {
       "number": 9,
-      "statement": "Let $f$ be continuous, $\\int_0^2 f(x)\\,dx = 5$. If the average value of $f$ on $[0, 4]$ is twice the average value of $f$ on $[0, 2]$, find $\\int_0^4 f(x)\\,dx$.",
-      "parts": []
+      "statement": "Let $f$ be continuous, $\\int_0^2 f(x)dx=5$. If the average on $[0,4]$ is twice the average on $[0,2]$, find $\\int_2^4 f(x)dx$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q9-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 9; requested result not shown."
+      }
     },
     {
       "number": 10,
-      "statement": "Let $f$ be continuous, and suppose $\\int_1^3 f(x)\\,dx = 8$. If the average value of $f$ on $[1, 4]$ is three times the average value on $[3, 4]$, find $\\int_1^4 f(x)\\,dx$.",
-      "parts": []
+      "statement": "Let $f$ be continuous and $\\int_1^3 f(x)dx=8$. If the average on $[1,4]$ is three times the average on $[3,4]$, find $\\int_3^4 f(x)dx$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q10-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 10; requested result not shown."
+      }
     },
     {
       "number": 11,
-      "statement": "Let $f$ be continuous and suppose $\\int_0^2 f(x)\\,dx = 10$ and $\\int_2^4 f(x)\\,dx = 6$. If the average value of $f$ on $[0, 3]$ equals the average value on $[3, 4]$, find $\\int_0^4 f(x)\\,dx$.",
-      "parts": []
+      "statement": "Let $f$ be continuous, $\\int_0^2f(x)dx=10$, $\\int_2^4f(x)dx=6$. If the average on $[0,3]$ equals the average on $[3,4]$, find $\\int_3^4f(x)dx$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q11-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 11; requested result not shown."
+      }
     },
     {
       "number": 12,
@@ -106,7 +150,11 @@
           "label": "c",
           "text": "Determine if one dose provides enough total AUC over 24 hours. If not, how many doses (given at intervals of $T$ hours) are needed in 24 hours to meet the requirement?"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q12-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 12; requested result not shown."
+      }
     },
     {
       "number": 13,
@@ -128,7 +176,11 @@
           "label": "d",
           "text": "General Formula: Write the general formula for $C_{\\text{total}}(t)$ for $16 \\leq t \\leq 24$, i.e., after 3 doses have been given."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-7-q13-prompt.svg",
+        "alt": "Given physical setup, rate or time interval for Question 13; requested result not shown."
+      }
     }
   ]
 }

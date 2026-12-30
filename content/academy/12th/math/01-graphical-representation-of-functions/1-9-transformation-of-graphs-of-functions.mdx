@@ -1,0 +1,116 @@
+---
+title: "1.9 Transformation of Graphs of Functions"
+description: "Discover horizontal and vertical shifts and scaling using point mappings; work through textbook Examples 13–14 and Exercise 1.3."
+order: 9
+exercise: "exercise-1-3"
+---
+
+## 1.9 Transformation of Graphs of Functions
+
+Instead of plotting an entirely new curve, can we move or resize the one we already know? Look at the same parabola before and after two translations.
+
+![Three identical parabola shapes: parent, shifted right, shifted down.](/academy/12th/math/01-graphical-representation-of-functions/figures/transform-shifts.svg)
+
+The curves have identical shapes. Only their locations change. A transformation is easier to understand if you track one point first, then apply the same rule to every point.
+
+### (i) Shifting of graphs
+
+If $(u,v)$ lies on $y=f(x)$, we can move it to $(u+h,v+k)$ by shifting horizontally by $h$ and vertically by $k$.
+
+| Transformation | Formula | Point movement |
+| :--- | :--- | :--- |
+| Horizontal shift | $y=f(x-h)$ | $(u,v)\mapsto(u+h,v)$ |
+| Vertical shift | $y=f(x)+k$ | $(u,v)\mapsto(u,v+k)$ |
+
+Why does a right shift use a minus sign inside the function? At the new horizontal coordinate $x=u+h$, the input $x-h$ equals the old $u$. Hence $f(x-h)$ reproduces the old height at a point $h$ units to the right.
+
+The general shift rule is
+
+$$
+y=f(x-h)+k.
+$$
+
+Positive $h$ moves right, negative $h$ moves left; positive $k$ moves up and negative $k$ moves down.
+
+For the textbook challenge, $y=(x-2)^2-2$ is the parent $x^2$ shifted two units right and two down, so its vertex is $(2,-2)$.
+
+### (ii) Scaling of graphs
+
+Scaling changes horizontal distances or vertical heights. The graph's general shape is retained, but its width or height changes.
+
+![Vertical compression and horizontal compression of a shifted parabola have different effects on the vertex.](/academy/12th/math/01-graphical-representation-of-functions/figures/transform-scale.svg)
+
+The original shifted parabola $(x-2)^2$ has vertex $(2,0)$. When we replace the input by $3x$, the vertex occurs where $3x-2=0$, so it moves to $(2/3,0)$. Dividing the output by $50$ instead leaves the vertex where it was and compresses heights.
+
+**Vertical scaling:** $y=af(x)$ with $a>0$ maps $(u,v)$ to $(u,av)$. When $a>1$ it stretches vertically; when $0<a<1$ it compresses vertically by factor $1/a$ (heights are multiplied by $a$).
+
+**Horizontal scaling:** $y=f(bx)$ with $b>0$ maps $(u,v)$ to $(u/b,v)$. When $b>1$ it compresses horizontally by factor $b$; when $0<b<1$ it stretches horizontally by factor $1/b$.
+
+The general scaling formula is
+
+$$
+y=af(bx),\qquad a>0,\quad b>0.
+$$
+
+Negative factors additionally reflect the graph: $-f(x)$ across the horizontal axis and $f(-x)$ across the vertical axis. The textbook's scaling examples use positive factors so no reflection occurs.
+
+:::important
+
+**Order matters:** Apply each transformation to the function obtained in the previous step. For example, shifting right by 6 and then horizontally compressing by 3 gives $f(3x-6)$, not $f(3(x-6))$.
+
+:::
+
+## Worked examples
+
+### Example 13 — Vertical stretch followed by a shift
+
+Given $f(x)=\ln(x^2+1)$, stretch vertically by two, then shift one unit left.
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-13-prompt.svg" alt="Original setup for Example 13, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+First multiply the output by two:
+
+$$
+g(x)=2\ln(x^2+1).
+$$
+
+Next replace the input of $g$ by $x+1$:
+
+$$
+g(x+1)=2\ln((x+1)^2+1).
+$$
+
+:::important
+
+**Final answer:** $y=2\ln(x^2+2x+2)$, with all real inputs allowed.
+
+:::
+
+### Example 14 — Four successive transformations
+
+Given $f(x)=\dfrac{x}{x+1}$, perform vertical stretch by 2, horizontal stretch by 3, shift right by 2, and shift downward by 1, in that order.
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-14-prompt.svg" alt="Original setup for Example 14, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+| Step | Result |
+| :--- | :--- |
+| Vertical stretch by 2 | $g(x)=2x/(x+1)$ |
+| Horizontal stretch by 3 | $s(x)=g(x/3)=2x/(x+3)$ |
+| Shift right by 2 | $t(x)=s(x-2)=2(x-2)/(x+1)$ |
+| Shift down by 1 | $t(x)-1=(x-5)/(x+1)$ |
+
+:::important
+
+**Final answer:** $y=\dfrac{x-5}{x+1}$, where $x\ne-1$.
+
+:::
+
+:::practice-question{group="exercise-1-3" number="4"}
+
+:::practice-question{group="exercise-1-3" number="7"}
+
+*Textbook alignment: Unit 1, printed pp. 19–23, Examples 13–14 and Figures 1.14–1.18 (original redrawings).*

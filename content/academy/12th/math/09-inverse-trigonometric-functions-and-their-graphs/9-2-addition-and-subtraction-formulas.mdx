@@ -1,196 +1,196 @@
 ---
-title: "9.2 Addition and Subtraction Formulas for Inverse Trig"
-description: "Algebraic addition identities for inverse sine, cosine, and tangent functions, double-angle substitutions, and algebraic equation solving."
+title: "9.2 Sum and Difference Formulas for Inverse Trigonometric Functions"
+description: "Principal branches and original visual explanations of inverse trigonometric functions."
 order: 2
-exercise: exercise-9-2
+exercise: "exercise-9-2"
 ---
 
-## 9.2 Key Addition and Subtraction Identities
+## 9.2 Sum and Difference Formulas for Inverse Trigonometric Functions
 
-Identities connecting inverse trigonometric functions allow algebraic simplification of complicated expressions and the analytical solution of trigonometric equations.
+We already know how to turn a ratio into its principal angle. Suppose we know two such angles separately and want their sum or difference. The ordinary angle-sum identities combine their ratios. However, reversing that new ratio into an angle requires a fresh range check.
 
----
+![Two individually principal angles may have a sum outside the principal branch.](/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/sum-branch.svg)
 
-### 9.2.1 Inverse Tangent Formulas
+### Addition and subtraction of inverse sine
 
-1. **Sum of Two Inverse Tangents ($xy < 1$):**
-   $$
-   \tan^{-1} x + \tan^{-1} y = \tan^{-1}\left(\frac{x + y}{1 - xy}\right)
-   $$
+Let $\alpha=\sin^{-1}x$ and $\beta=\sin^{-1}y$, with $x,y\in[-1,1]$. Then $\sin\alpha=x$, $\sin\beta=y$. Their cosines are nonnegative on the principal branch:
 
-2. **Difference of Two Inverse Tangents ($xy > -1$):**
-   $$
-   \tan^{-1} x - \tan^{-1} y = \tan^{-1}\left(\frac{x - y}{1 + xy}\right)
-   $$
-
-3. **Three-Term Inverse Tangent Sum:**
-   $$
-   \tan^{-1} x + \tan^{-1} y + \tan^{-1} z = \tan^{-1}\left(\frac{x + y + z - xyz}{1 - (xy + yz + zx)}\right)
-   $$
-
----
-
-### 9.2.2 Inverse Sine and Cosine Formulas
-
-1. **Inverse Sine Addition & Subtraction:**
-   $$
-   \sin^{-1} x \pm \sin^{-1} y = \sin^{-1}\left(x\sqrt{1 - y^2} \pm y\sqrt{1 - x^2}\right)
-   $$
-
-2. **Inverse Cosine Addition & Subtraction:**
-   $$
-   \cos^{-1} x \pm \cos^{-1} y = \cos^{-1}\left(xy \mp \sqrt{1 - x^2}\sqrt{1 - y^2}\right)
-   $$
-
----
-
-### 9.2.3 Double-Angle Transformations via $2\tan^{-1} x$
-
-Let $x = \tan\theta \implies \theta = \tan^{-1} x$:
-
-1. **Sine Representation ($-1 \le x \le 1$):**
-   $$
-   2\tan^{-1} x = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)
-   $$
-   *Proof:* $\sin 2\theta = \frac{2\tan\theta}{1 + \tan^2\theta} = \frac{2x}{1 + x^2} \implies 2\theta = \sin^{-1}\left(\frac{2x}{1 + x^2}\right) \implies 2\tan^{-1} x = \sin^{-1}\left(\frac{2x}{1 + x^2}\right)$.
-
-2. **Cosine Representation ($x \ge 0$):**
-   $$
-   2\tan^{-1} x = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)
-   $$
-   *Proof:* $\cos 2\theta = \frac{1 - \tan^2\theta}{1 + \tan^2\theta} = \frac{1 - x^2}{1 + x^2} \implies 2\theta = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right) \implies 2\tan^{-1} x = \cos^{-1}\left(\frac{1 - x^2}{1 + x^2}\right)$.
-
-3. **Tangent Representation ($-1 < x < 1$):**
-   $$
-   2\tan^{-1} x = \tan^{-1}\left(\frac{2x}{1 - x^2}\right)
-   $$
-
----
-
-## Solved Proofs and Equations (Textbook Selected Problems)
-
-### Problem 18: Sum of Three Angles Equaling $\pi$
-
-**If $\tan^{-1}x + \tan^{-1}y + \tan^{-1}z = \pi$, show that $x + y + z = xyz$.**
-
-**Proof:**
-
-Let $\tan^{-1}x = A$, $\tan^{-1}y = B$, and $\tan^{-1}z = C$, such that:
 $$
-x = \tan A, \quad y = \tan B, \quad z = \tan C
+\cos\alpha=\sqrt{1-x^2},\qquad\cos\beta=\sqrt{1-y^2}.
 $$
 
-Given:
+Substitute into the ordinary sum/difference identity:
+
 $$
-A + B + C = \pi \implies A + B = \pi - C
+\sin(\alpha\pm\beta)=x\sqrt{1-y^2}\pm y\sqrt{1-x^2}.
 $$
 
-Taking the tangent of both sides:
+Thus, **only when $\alpha\pm\beta\in[-\pi/2,\pi/2]$**,
+
 $$
-\tan(A + B) = \tan(\pi - C) = -\tan C
+\boxed{\sin^{-1}x\pm\sin^{-1}y=\sin^{-1}(x\sqrt{1-y^2}\pm y\sqrt{1-x^2})}.
 $$
 
-Applying the tangent addition formula:
+For example, $\sin^{-1}1+\sin^{-1}1=\pi$, not zero.
+
+### Addition and subtraction of inverse cosine
+
+Let $\alpha=\cos^{-1}x$, $\beta=\cos^{-1}y$. On $[0,\pi]$, sine is nonnegative; use $\sin\alpha=\sqrt{1-x^2}$, $\sin\beta=\sqrt{1-y^2}$.
+
 $$
-\frac{\tan A + \tan B}{1 - \tan A \tan B} = -\tan C
+\cos(\alpha\pm\beta)=xy\mp\sqrt{(1-x^2)(1-y^2)}.
 $$
 
-Substituting $x, y, z$:
+Therefore, when the resulting angle belongs to $[0,\pi]$,
+
 $$
-\frac{x + y}{1 - xy} = -z
+\boxed{\cos^{-1}x\pm\cos^{-1}y=\cos^{-1}(xy\mp\sqrt{(1-x^2)(1-y^2)})}.
 $$
 
-Multiplying through by $(1 - xy)$:
+For a difference where $\alpha<\beta$, the cosine of the difference is unchanged by negating it; the principal inverse cosine returns the positive magnitude, not the negative angle.
+
+### Addition and subtraction of inverse tangent
+
+Let $\alpha=\tan^{-1}x$, $\beta=\tan^{-1}y$. Then
+
 $$
-x + y = -z(1 - xy) = -z + xyz
+\tan(\alpha\pm\beta)=\frac{x\pm y}{1\mp xy}.
 $$
 
-Rearranging:
+If the denominator is nonzero and $\alpha\pm\beta\in(-\pi/2,\pi/2)$, equivalently $1\mp xy>0$, we can conclude
+
 $$
-x + y + z = xyz
+\boxed{\tan^{-1}x\pm\tan^{-1}y=\tan^{-1}\frac{x\pm y}{1\mp xy}}.
 $$
 
----
+If the denominator is zero, the resulting angle is $\pm\pi/2$. If it is negative, correct the principal arctangent by adding or subtracting $\pi$ according to the quadrant.
 
-### Problem 19: Solving an Inverse Tangent Equation
+### Double-angle forms
 
-**Find the value of $x$ if:**
-$$
-\tan^{-1}\left(\frac{2x - 1}{3x - 1}\right) + \tan^{-1}\left(\frac{2x + 1}{3x + 1}\right) = \frac{\pi}{4}
-$$
+Set $y=x$ in each addition formula. The branch restrictions become particularly clear:
 
-**Solution:**
-
-Let $\alpha = \frac{2x - 1}{3x - 1}$ and $\beta = \frac{2x + 1}{3x + 1}$.
-Using $\tan^{-1}\alpha + \tan^{-1}\beta = \tan^{-1}\left(\frac{\alpha + \beta}{1 - \alpha\beta}\right) = \frac{\pi}{4}$:
 $$
-\frac{\alpha + \beta}{1 - \alpha\beta} = \tan\left(\frac{\pi}{4}\right) = 1
-$$
-$$
-\alpha + \beta = 1 - \alpha\beta
+2\sin^{-1}x=\sin^{-1}(2x\sqrt{1-x^2}),\quad |x|\le1/\sqrt2,
 $$
 
-Substitute $\alpha$ and $\beta$:
 $$
-\frac{2x - 1}{3x - 1} + \frac{2x + 1}{3x + 1} = 1 - \left(\frac{2x - 1}{3x - 1}\right)\left(\frac{2x + 1}{3x + 1}\right)
-$$
-
-Combine with a common denominator $(3x - 1)(3x + 1) = 9x^2 - 1$:
-$$
-\frac{(2x - 1)(3x + 1) + (2x + 1)(3x - 1)}{9x^2 - 1} = \frac{(9x^2 - 1) - (4x^2 - 1)}{9x^2 - 1}
+2\cos^{-1}x=\cos^{-1}(2x^2-1),\quad 0\le x\le1,
 $$
 
-Expanding numerators:
 $$
-(6x^2 - x - 1) + (6x^2 + x - 1) = 9x^2 - 1 - 4x^2 + 1
-$$
-$$
-12x^2 - 2 = 5x^2
-$$
-$$
-7x^2 = 2 \implies x^2 = \frac{2}{7} \implies x = \pm\sqrt{\frac{2}{7}}
+2\tan^{-1}x=\tan^{-1}\frac{2x}{1-x^2},\quad |x|<1.
 $$
 
----
+Outside these ranges, the ordinary double-angle identities still hold, but applying a principal inverse directly can change the angle.
 
-### Problem 20: Double-Angle Parameter Substitution
+### Example 8
 
-**If $\sin^{-1}\left(\frac{2p}{1 + p^2}\right) + \cos^{-1}\left(\frac{1 - q^2}{1 + q^2}\right) = \tan^{-1}\left(\frac{2y}{1 - y^2}\right)$, show that $y = \frac{p + q}{1 - pq}$.**
+Prove that $\cos^{-1}x=\sin^{-1}\sqrt{1-x^2}$.
 
-**Proof:**
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-8-prompt.svg" alt="Given angle or input relationships for Example 8; identify the unknown on its principal branch."}
 
-Using the double-angle substitution identities:
-1. $\sin^{-1}\left(\frac{2p}{1 + p^2}\right) = 2\tan^{-1} p$
-2. $\cos^{-1}\left(\frac{1 - q^2}{1 + q^2}\right) = 2\tan^{-1} q$
-3. $\tan^{-1}\left(\frac{2y}{1 - y^2}\right) = 2\tan^{-1} y$
+**Solution**
 
-Substituting these into the given equation:
+This equality needs $0\le x\le1$, which the printed question omits. Let $\alpha=\cos^{-1}x$. Then $\sin\alpha=\sqrt{1-x^2}$. For nonnegative x, $\alpha\in[0,\pi/2]$, so applying inverse sine gives the desired equality. If $-1\le x<0$, the correct expression is $\pi-\sin^{-1}\sqrt{1-x^2}$. For example x = −1 gives left side $\pi$ and right side zero.
+
+### Example 9
+
+Prove $\sin^{-1}(5/13)+\sin^{-1}(12/13)=\pi/2$.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-9-prompt.svg" alt="Given angle or input relationships for Example 9; identify the unknown on its principal branch."}
+
+**Solution**
+
+Let $\alpha=\sin^{-1}(5/13)$, $\beta=\sin^{-1}(12/13)$. Both angles are acute. Then $\cos\alpha=12/13$, $\cos\beta=5/13$.
+
 $$
-2\tan^{-1} p + 2\tan^{-1} q = 2\tan^{-1} y
-$$
-
-Dividing by 2:
-$$
-\tan^{-1} p + \tan^{-1} q = \tan^{-1} y
-$$
-
-Applying the inverse tangent addition identity to the left side:
-$$
-\tan^{-1}\left(\frac{p + q}{1 - pq}\right) = \tan^{-1} y
+\sin(\alpha+\beta)=\frac{25+144}{169}=1
 $$
 
-Taking the tangent of both sides:
+The sum lies in $(0,\pi)$ and its sine is one only at $\pi/2$.
+
 $$
-y = \frac{p + q}{1 - pq}
+\boxed{\alpha+\beta=\pi/2}
 $$
 
----
+### Example 10
 
-## Exercise 9.2 Curriculum Alignment
+Prove $\tan^{-1}(x/y)-\tan^{-1}((x-y)/(x+y))=\pi/4$.
 
-The proofs and algebraic identities above provide the analytical foundation for all 20 problems in [Exercise 9.2](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/exercise-9-2.mdx):
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-10-prompt.svg" alt="Given angle or input relationships for Example 10; identify the unknown on its principal branch."}
 
-* **Questions 1–8:** Numerical addition proofs involving inverse sines, cosines, and tangents (e.g. $\sin^{-1}\frac{7}{25} + \sin^{-1}\frac{15}{17} = \cos^{-1}\frac{87}{425}$).
-* **Questions 9–11:** Multi-term sums and reciprocal square identities $\sec^2(\tan^{-1}\frac{1}{4}) + \csc^2(\cot^{-1}\frac{2}{5}) = \frac{889}{400}$.
-* **Questions 12–17:** Transformation identities $2\tan^{-1}x = \sin^{-1}(\frac{2x}{1+x^2})$, $\tan(\sin^{-1}x) = \frac{x}{\sqrt{1-x^2}}$, and half-angle forms.
-* **Questions 18–20:** Triple-angle identity $x + y + z = xyz$, algebraic root extraction, and double-angle rational substitutions.
+**Solution**
+
+The denominators require $y\ne0$ and $x+y\ne0$. Let the two principal angles be A and B. Using the ordinary tangent difference formula,
+
+$$
+\tan(A-B)=\frac{x/y-(x-y)/(x+y)}{1+(x/y)((x-y)/(x+y))}=\frac{x^2+y^2}{x^2+y^2}=1
+$$
+
+When $y(x+y)>0$, the denominator of the tangent difference is positive, so $A-B\in(-\pi/2,\pi/2)$ and $A-B=\pi/4$. If $y(x+y)<0$, the same tangent corresponds instead to $-3\pi/4$; the printed equality requires the first branch.
+
+### Example 11
+
+Solve $\tan^{-1}((x-1)/(x+1))+\tan^{-1}(2x/(x+1))=\pi/4$.
+
+:::question-visual{src="/academy/12th/math/09-inverse-trigonometric-functions-and-their-graphs/figures/example-11-prompt.svg" alt="Given angle or input relationships for Example 11; identify the unknown on its principal branch."}
+
+**Solution**
+
+Require $x\ne-1$. Taking the tangent of both sides yields
+
+$$
+\frac{(3x-1)(x+1)}{-x^2+4x+1}=1
+$$
+
+$$
+2x^2-x-1=0\Rightarrow(x-1)(2x+1)=0
+$$
+
+Check both candidates in the original equation. At x = 1 the sum is $0+\pi/4$. At x = −1/2 the ratios are −3 and −2, so their principal angles are both negative and cannot sum to positive $\pi/4$.
+
+$$
+\boxed{x=1}
+$$
+
+:::practice-question{group="exercise-9-2" number="1"}
+
+:::practice-question{group="exercise-9-2" number="2"}
+
+:::practice-question{group="exercise-9-2" number="3"}
+
+:::practice-question{group="exercise-9-2" number="4"}
+
+:::practice-question{group="exercise-9-2" number="5"}
+
+:::practice-question{group="exercise-9-2" number="6"}
+
+:::practice-question{group="exercise-9-2" number="7"}
+
+:::practice-question{group="exercise-9-2" number="8"}
+
+:::practice-question{group="exercise-9-2" number="9"}
+
+:::practice-question{group="exercise-9-2" number="10"}
+
+:::practice-question{group="exercise-9-2" number="11"}
+
+:::practice-question{group="exercise-9-2" number="12"}
+
+:::practice-question{group="exercise-9-2" number="13"}
+
+:::practice-question{group="exercise-9-2" number="14"}
+
+:::practice-question{group="exercise-9-2" number="15"}
+
+:::practice-question{group="exercise-9-2" number="16"}
+
+:::practice-question{group="exercise-9-2" number="21"}
+
+:::practice-question{group="exercise-9-2" number="17"}
+
+:::practice-question{group="exercise-9-2" number="18"}
+
+:::practice-question{group="exercise-9-2" number="19"}
+
+:::practice-question{group="exercise-9-2" number="20"}

@@ -1,15 +1,34 @@
 ---
-title: "Exercise 1 3 — Question 7 (Solution)"
-description: "Worked solution for question 7."
+title: "Exercise 1.3 — Question 7"
+description: "Step-by-step worked solution."
 ---
 
-::: {.callout-note collapse="true"}
 ## Solution
 
-### Explanation
+With $f(x)=\sqrt{\dfrac{2x-1}{x+3}}$, perform each transformation on the preceding formula.
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+1. Left shift by two:
 
-*Add the detailed solution here.*
+   $$g(x)=f(x+2)=\sqrt{\frac{2x+3}{x+5}}.$$
+
+2. Compress horizontally by three:
+
+   $$h(x)=g(3x)=\sqrt{\frac{6x+3}{3x+5}}.$$
+
+3. Compress vertically by two and then shift down one:
+
+   $$y=\frac12\sqrt{\frac{6x+3}{3x+5}}-1.$$
+
+The radical is real only when its fractional argument is non-negative and its denominator is nonzero. The critical inputs are $-5/3$ and $-1/2$. Checking the signs of the numerator and denominator gives a non-negative ratio for $x<-5/3$ or $x\ge-1/2$.
+
+:::important
+
+**Final answer**
+
+$$
+y=\frac12\sqrt{\frac{6x+3}{3x+5}}-1,
+$$
+
+with domain $(-\infty,-5/3)\cup[-1/2,\infty)$.
+
 :::

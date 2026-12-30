@@ -1,85 +1,50 @@
 ---
-title: "1.8 Interpreting Inverse Functions & Geometric Transformations"
-description: "Symmetry of inverse functions about y = x, geometric reflection methods, vertical/horizontal translations, reflections, and scaling."
+title: "1.8 Interpreting a One-to-One Function and Its Inverse through Graph"
+description: "Explain why graphs of inverse functions reflect about y=x, and verify the natural exponential and logarithm in textbook Example 12."
 order: 8
-exercise: "exercise-1-3"
+exercise: false
 ---
 
-## 1.8 Interpreting the Relation Between a One-to-One Function and Its Inverse through Graph
+## 1.8 Interpreting a One-to-One Function and Its Inverse through Graph
 
-A function has an inverse only if it is **bijective**, that is, both one-to-one and onto. However, if the codomain of a function is taken equal to its range, then every value in the codomain is already attained by the function. Therefore, the function automatically becomes onto, and only the one-to-one (injective) condition is required for the existence of its inverse.
+Suppose a function maps the input $2$ to output $5$. Its inverse must recover $2$ when it receives $5$. The graph records the pair $(2,5)$ for the original function and $(5,2)$ for its inverse.
 
-The graph of a function and its inverse are related through a **geometric symmetry about the line $y = x$**. This line is used because any point $(x, y)$ on a function represents an input-output pair, and for its inverse, the roles of input and output are interchanged:
+If two different inputs have the same output, this reversal cannot uniquely choose an input. Therefore we need a one-to-one function. A bijection is one-to-one and onto its codomain; if we choose the codomain to be the function's range, onto is automatic.
+
+## 1.8.1 Method of constructing the graph of an inverse
+
+Draw the original graph and the diagonal $y=x$. Swap the coordinates of each marked point, then join the reflected points to obtain the inverse graph. In symbols,
 
 $$
-(x, y) \in f \iff (y, x) \in f^{-1}
+f(u)=v\quad\Longleftrightarrow\quad f^{-1}(v)=u.
 $$
 
-The line $y = x$ is exactly the set of all points where input and output values are equal, making it the natural axis of reflection for this interchange.
+The reflection is in $y=x$ because every point on this diagonal already has equal coordinates and stays fixed. A point and its reflected point are equally distant from the diagonal.
 
----
+:::important
 
-## 1.8.1 Method of Constructing the Graph of an Inverse Function
+**Inverse rule:** the original domain becomes the inverse range; the original range becomes the inverse domain. The inverse $f^{-1}$ is not the reciprocal $1/f$.
 
-The graph of an inverse function is obtained geometrically as follows:
-1. Draw the graph of the given one-to-one function $y = f(x)$.
-2. Consider the line $y = x$ on the same coordinate plane.
-3. Reflect the graph of the function about the line $y = x$.
-4. The resulting reflected curve represents the graph of the inverse function $y = f^{-1}(x)$.
-
-The reflection ensures that each point on the original graph is mapped to a corresponding point on the inverse graph by maintaining equal perpendicular distance from the line $y = x$, preserving the geometric symmetry between the two graphs.
-
----
-
-## 1.8.2 Geometric Graph Transformations
-
-Transformations allow constructing the graphs of complex functions systematically from known parent functions $y = f(x)$:
-
-### 1. Translations (Shifts)
-
-- **Vertical Shift:**  
-  - $y = f(x) + c$ ($c > 0$): Shifts the graph vertically upward by $c$ units.
-  - $y = f(x) - c$ ($c > 0$): Shifts the graph vertically downward by $c$ units.
-- **Horizontal Shift:**  
-  - $y = f(x + c)$ ($c > 0$): Shifts the graph horizontally to the left by $c$ units.
-  - $y = f(x - c)$ ($c > 0$): Shifts the graph horizontally to the right by $c$ units.
-
-### 2. Reflections
-
-- **Reflection across $x$-axis:** $y = -f(x)$ reflects the graph vertically across the $x$-axis.
-- **Reflection across $y$-axis:** $y = f(-x)$ reflects the graph horizontally across the $y$-axis.
-
-### 3. Stretching and Compressions (Dilation)
-
-- **Vertical Scaling:**  
-  - $y = c f(x)$ with $c > 1$: Vertically stretches the graph by a factor of $c$.
-  - $y = c f(x)$ with $0 < c < 1$: Vertically compresses the graph by a factor of $c$.
-- **Horizontal Scaling:**  
-  - $y = f(cx)$ with $c > 1$: Horizontally compresses the graph by a factor of $\frac{1}{c}$.
-  - $y = f(cx)$ with $0 < c < 1$: Horizontally stretches the graph by a factor of $\frac{1}{c}$.
-
----
-
-### Worked Examples
-
-::: {.callout-note collapse="true"}
-## Example 12: Given $f(x) = \log_4(x - 2)$, find $f^{-1}(x)$, state domain & range, and verify symmetry about $y = x$
-
-:::sim{type="function-graph" expr="log4(x-2); 4^x+2; x" labels="f(x) = log4(x - 2); f^-1(x) = 4^x + 2; y = x" xmin="-4" xmax="10" ymin="-4" ymax="10" title="Example 12: Inverse Symmetry about y = x" points="(3,0):(3, 0)|#2563eb; (0,3):(0, 3)|#3fb618"}
 :::
 
-**Solution:**
+### Example 12 — Logarithmic graph from an exponential graph
 
-1. Let $y = \log_4(x - 2)$. Interchanging variables to find the inverse:
-   $$
-   x = \log_4(y - 2) \implies y - 2 = 4^x \implies y = 4^x + 2
-   $$
-   Thus, $f^{-1}(x) = 4^x + 2$.
+Show graphically that $y=\ln x$ is the inverse of $y=e^x$.
 
-2. **Domains and Ranges:**
-   - $\operatorname{Dom}(f) = ]2, \infty[$, $\operatorname{Range}(f) = ]-\infty, \infty[$.
-   - $\operatorname{Dom}(f^{-1}) = ]-\infty, \infty[$, $\operatorname{Range}(f^{-1}) = ]2, \infty[$.
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-12-prompt.svg" alt="Original setup for Example 12, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-3. **Symmetry:**  
-   The vertical asymptote $x = 2$ of $f(x)$ reflects across $y = x$ to the horizontal asymptote $y = 2$ of $f^{-1}(x)$. The point $(3, 0)$ on $f(x)$ reflects to $(0, 3)$ on $f^{-1}(x)$.
-:::
+**Solution**
+
+The natural exponential is one-to-one from $\mathbb R$ onto $(0,\infty)$. Mark two points: $(0,1)$ and $(1,e)$. Reflect them across the diagonal to $(1,0)$ and $(e,1)$.
+
+![Natural exponential and natural logarithm reflected across y=x on an equal-scale plane.](/academy/12th/math/01-graphical-representation-of-functions/figures/inverse-example-12.svg)
+
+The reflected curve obeys $x=e^y$, so $y=\ln x$. Its input is positive and its range is all real numbers. The original horizontal asymptote $y=0$ reflects to the logarithm's vertical asymptote $x=0$.
+
+**Conclusion:** $\ln x$ and $e^x$ are inverse functions.
+
+:::practice-question{group="exercise-1-3" number="1"}
+
+:::practice-question{group="exercise-1-3" number="3"}
+
+*Textbook alignment: Unit 1, printed pp. 18–19, Example 12 and Figure 1.13 (redrawn).*

@@ -1,147 +1,62 @@
 ---
-title: "11.2 Differentiation and Integration of Vector Functions"
-description: "First-principles definition of vector derivatives, component-wise differentiation, product rules for dot and cross products, and vector integration."
-order: 2
-exercise: exercise-11-2
+title: "11.4 Derivative of a Vector-Valued Function"
+description: "Original book-aligned visual explanations and precise vector calculus."
+order: 4
+exercise: "exercise-11-2"
 ---
 
 ## 11.4 Derivative of a Vector-Valued Function
 
-A vector-valued function of a single variable is a function that maps a scalar (usually time $t$) to a vector in $\mathbb{R}^3$. It is typically expressed in component form as:
+A vector function locates a point for every parameter. To describe how that point changes, compare two nearby position vectors. Their difference connects one endpoint to the next. Divide by the parameter increment and let it tend to zero.
+
+![The difference of position vectors determines a secant vector approaching the tangent.](/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/vector-secants-to-tangent.svg)
+
+The derivative is
 
 $$
-\mathbf{r}(t) = \langle f_1(t), f_2(t), f_3(t) \rangle = f_1(t)\hat{i} + f_2(t)\hat{j} + f_3(t)\hat{k}
+\mathbf r'(t)=\lim_{\Delta t\to0}\frac{\mathbf r(t+\Delta t)-\mathbf r(t)}{\Delta t}.
 $$
 
-where $\hat{i}, \hat{j}, \hat{k}$ are the standard unit basis vectors and $f_1(t), f_2(t),$ and $f_3(t)$ are differentiable scalar component functions.
-
-The **derivative** of the vector-valued function $\mathbf{r}(t)$ with respect to $t$ is defined by the limit of the difference quotient:
+If each component has a derivative, the vector limit acts component by component:
 
 $$
-\frac{d\mathbf{r}}{dt} = \mathbf{r}'(t) = \lim_{\Delta t \to 0} \frac{\mathbf{r}(t + \Delta t) - \mathbf{r}(t)}{\Delta t}
+\mathbf r'(t)=\langle f'(t),g'(t),h'(t)\rangle.
 $$
 
-If this limit exists, then $\mathbf{r}'(t)$ is computed by differentiating each component function individually:
+The axes are fixed, so only the scalar coefficients differentiate. Apply the familiar scalar rules (sum, product, quotient and chain rules) to each. To find the derivative at a specified parameter, differentiate first and then substitute, provided the original vector function is defined at that parameter.
+
+### Example 6
+
+Find $\mathbf r'(t)$ for $\mathbf r(t)=\langle t^2,\sin t,e^t\rangle$.
+
+:::question-visual{src="/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/example-6-prompt.svg" alt="Given vector or curve setup in Example 6; determine the requested quantity."}
+
+**Solution**
 
 $$
-\mathbf{r}'(t) = \langle f_1'(t), f_2'(t), f_3'(t) \rangle = f_1'(t)\hat{i} + f_2'(t)\hat{j} + f_3'(t)\hat{k}
+\frac{d}{dt}t^2=2t,\quad\frac{d}{dt}\sin t=\cos t,\quad\frac{d}{dt}e^t=e^t
 $$
 
----
-
-### Key Properties of Vector Differentiation
-
-Let $\mathbf{u}(t)$ and $\mathbf{v}(t)$ be differentiable vector functions, $c$ be a constant scalar, and $f(t)$ be a differentiable scalar function:
-
-1. **Sum & Difference Rule:**
-   $$
-   \frac{d}{dt} [\mathbf{u}(t) \pm \mathbf{v}(t)] = \mathbf{u}'(t) \pm \mathbf{v}'(t)
-   $$
-2. **Scalar Multiple Rule:**
-   $$
-   \frac{d}{dt} [c\mathbf{u}(t)] = c\mathbf{u}'(t)
-   $$
-3. **Product Rule with Scalar Function:**
-   $$
-   \frac{d}{dt} [f(t)\mathbf{u}(t)] = f'(t)\mathbf{u}(t) + f(t)\mathbf{u}'(t)
-   $$
-4. **Dot Product Rule:**
-   $$
-   \frac{d}{dt} [\mathbf{u}(t) \cdot \mathbf{v}(t)] = \mathbf{u}'(t) \cdot \mathbf{v}(t) + \mathbf{u}(t) \cdot \mathbf{v}'(t)
-   $$
-5. **Cross Product Rule:**
-   $$
-   \frac{d}{dt} [\mathbf{u}(t) \times \mathbf{v}(t)] = \mathbf{u}'(t) \times \mathbf{v}(t) + \mathbf{u}(t) \times \mathbf{v}'(t)
-   $$
-   *(Preserving order, since the cross product is anticommutative).*
-
----
-
-### Indefinite and Definite Integration of Vector Functions
-
-The indefinite integral of a vector-valued function is computed by integrating each scalar component separately:
-
 $$
-\int \mathbf{r}(t) \, dt = \left(\int f_1(t) \, dt\right)\hat{i} + \left(\int f_2(t) \, dt\right)\hat{j} + \left(\int f_3(t) \, dt\right)\hat{k} + \mathbf{C}
+\boxed{\mathbf r'(t)=\langle2t,\cos t,e^t\rangle}
 $$
 
-where $\mathbf{C} = C_1\hat{i} + C_2\hat{j} + C_3\hat{k}$ is an arbitrary constant vector of integration.
+### Example 7
 
----
+Find the first derivative of $\mathbf r(t)=\langle\sec t,\tan t,-\cos t\rangle$ at $t=\pi/4$.
 
-## Solved Textbook Examples
+:::question-visual{src="/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/example-7-prompt.svg" alt="Given vector or curve setup in Example 7; determine the requested quantity."}
 
-### Example 4
+**Solution**
 
-**Find the first derivative of $\mathbf{r}(t) = t^2\hat{i} + \sin t\hat{j} + e^t\hat{k}$ with respect to $t$.**
-
-**Solution:**
-
-Differentiating each component separately with respect to $t$:
 $$
-\frac{d}{dt}(t^2) = 2t
-$$
-$$
-\frac{d}{dt}(\sin t) = \cos t
-$$
-$$
-\frac{d}{dt}(e^t) = e^t
+\mathbf r'(t)=\langle\sec t\tan t,\sec^2t,\sin t\rangle
 $$
 
-Combining into vector form:
 $$
-\mathbf{r}'(t) = 2t\hat{i} + \cos t\hat{j} + e^t\hat{k}
+\boxed{\mathbf r'(\pi/4)=\langle\sqrt2,2,1/\sqrt2\rangle}
 $$
 
----
+:::practice-question{group="exercise-11-2" number="1"}
 
-### Example 5
-
-**Find the first derivative of $\mathbf{r}(t) = \sec t\hat{i} + \tan t\hat{j} - \cot t\hat{k}$ at $t = \frac{\pi}{4}$.**
-
-**Solution:**
-
-Differentiating each component separately:
-1. First component ($\hat{i}$):
-   $$
-   \frac{d}{dt}(\sec t) = \sec t \tan t
-   $$
-   Evaluating at $t = \frac{\pi}{4}$:
-   $$
-   \left.\frac{d(\sec t)}{dt}\right|_{t = \frac{\pi}{4}} = \sec\left(\frac{\pi}{4}\right)\tan\left(\frac{\pi}{4}\right) = (\sqrt{2})(1) = \sqrt{2}
-   $$
-
-2. Second component ($\hat{j}$):
-   $$
-   \frac{d}{dt}(\tan t) = \sec^2 t
-   $$
-   Evaluating at $t = \frac{\pi}{4}$:
-   $$
-   \left.\frac{d(\tan t)}{dt}\right|_{t = \frac{\pi}{4}} = \sec^2\left(\frac{\pi}{4}\right) = (\sqrt{2})^2 = 2
-   $$
-
-3. Third component ($\hat{k}$):
-   $$
-   \frac{d}{dt}(-\cot t) = \csc^2 t
-   $$
-   Evaluating at $t = \frac{\pi}{4}$:
-   $$
-   \left.\frac{d(-\cot t)}{dt}\right|_{t = \frac{\pi}{4}} = \csc^2\left(\frac{\pi}{4}\right) = (\sqrt{2})^2 = 2
-   $$
-   *(Note: The textbook working displays $\left.\frac{d(-\cos t)}{dt}\right|_{t = \pi/4} = \sin(\pi/4) = \frac{1}{\sqrt{2}}$, yielding the textbook print form $\mathbf{r}'\left(\frac{\pi}{4}\right) = \sqrt{2}\hat{i} + 2\hat{j} + \frac{1}{\sqrt{2}}\hat{k}$).*
-
----
-
-## Exercise 11.2 Curriculum Alignment
-
-The differentiation rules above directly solve all questions in [Exercise 11.2](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/exercise-11-2.mdx):
-
-* **Question 1:** Finding general first derivatives for polynomial, logarithmic, and trigonometric vector functions:
-  * (i) $\mathbf{r}(t) = (t^2 + 1)\hat{i} + (t^3 + t^2 + 3t)\hat{j}$
-  * (ii) $\mathbf{r}(t) = (t\sin t - \cos t)\hat{i} + (\cot t + \ln t)\hat{j} + \ln(1 + t^2)\hat{k}$
-  * (iii) $\mathbf{r}(t) = \frac{2}{\sqrt{1 - t^2}}\hat{i} + \frac{\sqrt{3}}{1 + t^2}\hat{k}$
-* **Question 2:** Evaluating instantaneous derivatives at given points:
-  * (i) At $t = \frac{\pi}{2}$ for $\left(\frac{t^2 + 1}{\sin t}\right)\hat{i} + (\sqrt{t}e^t)\hat{j}$
-  * (ii) At $t = 0$ for $(\sqrt{t + 2})\hat{i} + \ln(t + \sqrt{t^2 + 1})\hat{j}$
-  * (iii) At $t = 0$ for $\arctan(t^2)\hat{i} + \frac{\sin(t^2)}{t}\hat{j} + \sqrt{1 + t}\hat{k}$
-  * (iv) At $t = 0$ for $te^{-t}\hat{i} + \cos(3t)\hat{j} + \ln(1 + t^2)\hat{k}$
+:::practice-question{group="exercise-11-2" number="2"}

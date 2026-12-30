@@ -1,140 +1,102 @@
 ---
-title: "11.3 Tangent Vectors, Velocity, Acceleration, and Curvature"
-description: "Velocity and acceleration vectors, physical motion along space curves, unit tangent vectors, and curvature."
-order: 3
-exercise: exercise-11-3
+title: "11.5 Velocity and Acceleration"
+description: "Original book-aligned visual explanations and precise vector calculus."
+order: 5
+exercise: "exercise-11-3"
 ---
 
 ## 11.5 Velocity and Acceleration
 
-If $\mathbf{r}(t)$ is the position vector of a particle moving along a smooth curve in space, then:
-* The first derivative $\frac{d}{dt}\mathbf{r}(t)$ represents the **velocity vector** of the particle, which is always tangent to the curve at the point of motion:
-  $$
-  \mathbf{v}(t) = \frac{d\mathbf{r}}{dt} = \mathbf{r}'(t)
-  $$
-* The magnitude of the velocity vector is the scalar **speed** of the particle:
-  $$
-  v(t) = \|\mathbf{v}(t)\| = \sqrt{[f'(t)]^2 + [g'(t)]^2 + [h'(t)]^2}
-  $$
-* The derivative of the velocity vector with respect to time $t$ is the **acceleration vector** of the particle, denoted by $\mathbf{a}(t)$:
-  $$
-  \mathbf{a}(t) = \frac{d\mathbf{v}}{dt} = \frac{d^2\mathbf{r}}{dt^2} = \mathbf{r}''(t)
-  $$
-
----
-
-### Example 6: Vibrating Conveyor Belt in a Factory Sorting System
-
-**A small metal part moves on a conveyor belt in a factory. The belt transports the part eastward ($x$-direction) at a constant speed $v_0$ while simultaneously vibrating sideways (north-south, $y$-direction) in simple harmonic motion with amplitude $A$ and angular frequency $\omega$.**
-
-1. **Position Vector:**
-   Taking eastward as the positive $x$-axis and northward as the positive $y$-axis:
-   $$
-   \mathbf{r}(t) = (v_0 t)\hat{i} + (A \sin \omega t)\hat{j}
-   $$
-
-2. **Velocity Vector:**
-   Differentiating $\mathbf{r}(t)$ with respect to time:
-   $$
-   \mathbf{v}(t) = \mathbf{r}'(t) = v_0\hat{i} + (A\omega \cos \omega t)\hat{j}
-   $$
-   * The eastward component of velocity is constant: $v_x = v_0$.
-   * The transverse vibration velocity oscillates with maximum speed $A\omega$ at the centerline ($y = 0$).
-
-3. **Speed:**
-   $$
-   \|\mathbf{v}(t)\| = \sqrt{v_0^2 + A^2\omega^2\cos^2(\omega t)}
-   $$
-
-4. **Acceleration Vector:**
-   Differentiating $\mathbf{v}(t)$ with respect to time:
-   $$
-   \mathbf{a}(t) = \mathbf{v}'(t) = 0\hat{i} - (A\omega^2 \sin \omega t)\hat{j} = -(A\omega^2 \sin \omega t)\hat{j}
-   $$
-   Notice that the acceleration is purely directed transverse to the belt's motion, proportional to the displacement and directed back toward the centerline (restoring acceleration).
-
----
-
-## Geometric Quantities of Space Curves
-
-### Unit Tangent Vector $\mathbf{T}(t)$
-
-The **unit tangent vector** $\mathbf{T}(t)$ points in the instantaneous direction of motion and has a constant magnitude of $1$:
+When the parameter t represents time, the vector derivative is velocity and its derivative is acceleration.
 
 $$
-\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|} = \frac{\mathbf{v}(t)}{v(t)}
+\mathbf v(t)=\mathbf r'(t),\qquad\mathbf a(t)=\mathbf v'(t)=\mathbf r''(t).
 $$
 
----
-
-### Curvature $\kappa(t)$
-
-The **curvature** $\kappa$ measures the rate at which the curve changes direction per unit of arc length:
+Velocity describes the instantaneous direction and rate of position change. Speed is its nonnegative magnitude; when speed is nonzero the direction of motion is the unit tangent:
 
 $$
-\kappa(t) = \frac{\|\mathbf{T}'(t)\|}{\|\mathbf{r}'(t)\|} = \frac{\|\mathbf{r}'(t) \times \mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3}
+s=\|\mathbf v\|,\qquad \hat{\mathbf v}=\frac{\mathbf v}{\|\mathbf v\|}.
 $$
 
-For a straight line, $\kappa = 0$; for a circle of radius $R$, $\kappa = \frac{1}{R}$.
+Acceleration may change speed, direction, or both. For nonzero speed its component along velocity determines whether speed increases or decreases:
 
----
-
-### Example 1 (Helical Space Curve)
-
-**Find the unit tangent vector $\mathbf{T}(t)$ and curvature $\kappa(t)$ for the circular helix:**
 $$
-\mathbf{r}(t) = 3\cos t \,\hat{i} + 3\sin t \,\hat{j} + 4t \,\hat{k}
+\frac{ds}{dt}=\frac{\mathbf v\cdot\mathbf a}{\|\mathbf v\|}.
 $$
 
-**Solution:**
+A positive dot product means speed is increasing; negative means decreasing; zero means the instantaneous rate of speed change is zero, not necessarily constant speed for all time. The perpendicular component changes the direction of motion. Its direction is toward the instantaneous bend of the curve.
 
-1. **Velocity vector:**
-   $$
-   \mathbf{r}'(t) = -3\sin t \,\hat{i} + 3\cos t \,\hat{j} + 4\,\hat{k}
-   $$
+### Example 8
 
-2. **Speed:**
-   $$
-   \|\mathbf{r}'(t)\| = \sqrt{(-3\sin t)^2 + (3\cos t)^2 + 4^2} = \sqrt{9(\sin^2 t + \cos^2 t) + 16} = \sqrt{9 + 16} = \sqrt{25} = 5
-   $$
+A small metal part follows $\mathbf r(t)=3t^2\hat i+2\sin t\hat j$. At $t=\pi/2$, find velocity, acceleration, speed and direction of motion.
 
-3. **Unit tangent vector:**
-   $$
-   \mathbf{T}(t) = \frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|} = -\frac{3}{5}\sin t \,\hat{i} + \frac{3}{5}\cos t \,\hat{j} + \frac{4}{5}\,\hat{k}
-   $$
+:::question-visual{src="/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/example-8-prompt.svg" alt="Given vector or curve setup in Example 8; determine the requested quantity."}
 
-4. **Acceleration vector:**
-   $$
-   \mathbf{r}''(t) = -3\cos t \,\hat{i} - 3\sin t \,\hat{j} + 0\,\hat{k}
-   $$
+**Solution**
 
-5. **Cross product $\mathbf{r}'(t) \times \mathbf{r}''(t)$:**
-   $$
-   \mathbf{r}'(t) \times \mathbf{r}''(t) = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ -3\sin t & 3\cos t & 4 \\ -3\cos t & -3\sin t & 0 \end{vmatrix}
-   $$
-   $$
-   = \hat{i}(0 - (-12\sin t)) - \hat{j}(0 - (-12\cos t)) + \hat{k}(9\sin^2 t - (-9\cos^2 t))
-   $$
-   $$
-   = 12\sin t \,\hat{i} - 12\cos t \,\hat{j} + 9\,\hat{k}
-   $$
+$$
+\mathbf v=\langle6t,2\cos t\rangle,\quad\mathbf a=\langle6,-2\sin t\rangle
+$$
 
-   Magnitude:
-   $$
-   \|\mathbf{r}'(t) \times \mathbf{r}''(t)\| = \sqrt{(12\sin t)^2 + (-12\cos t)^2 + 9^2} = \sqrt{144 + 81} = \sqrt{225} = 15
-   $$
+$$
+\boxed{\mathbf v(\pi/2)=\langle3\pi,0\rangle\text{ m/s}}
+$$
 
-6. **Curvature:**
-   $$
-   \kappa = \frac{\|\mathbf{r}'(t) \times \mathbf{r}''(t)\|}{\|\mathbf{r}'(t)\|^3} = \frac{15}{5^3} = \frac{15}{125} = \frac{3}{25} = 0.12
-   $$
+$$
+\boxed{\mathbf a(\pi/2)=\langle6,-2\rangle\text{ m/s}^2}
+$$
 
----
+$$
+\boxed{s=3\pi\approx9.425\text{ m/s},\quad\hat{\mathbf v}=\langle1,0\rangle}
+$$
 
-## Exercise 11.3 Curriculum Alignment
+The motion is eastward, speeding up because the acceleration has a positive eastward component; its southward component bends the path toward negative y.
 
-The motion and curvature formulations developed in this lesson apply directly to all problems in [Exercise 11.3](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/exercise-11-3.mdx):
+### Example 9
 
-* **Questions 1–4:** Calculating velocity, acceleration, and speed for 2D and 3D paths at specified times.
-* **Questions 5–8:** Unit tangent vectors $\mathbf{T}(t)$ and principal unit normal vectors $\mathbf{N}(t)$.
-* **Questions 9–13:** Evaluating the curvature $\kappa(t)$ and radius of curvature $\rho = 1/\kappa$ for space curves and planar trajectories.
+**Independent concept practice (adapted motion context).** A small classroom robot follows a programmed path given by the position vector $\mathbf r(t)=3t\,\mathbf i+2t^2\,\mathbf j$, in metres, where $t$ is time in seconds. Find its velocity vector, acceleration vector, and speed at $t=1\,\mathrm s$.
+
+:::question-visual{src="/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/example-9-prompt.svg" alt="Coordinate plane showing an illustrative curved robot path with position law r(t) = 3t i + 2t squared j and evaluation time t = 1 s. No velocity, acceleration or speed answer is shown."}
+
+**Solution**
+
+Differentiate each component of the position vector to obtain velocity.
+
+$$\begin{aligned}\mathbf v(t)&=\frac{d\mathbf r}{dt}\\&=3\mathbf i+4t\mathbf j.\end{aligned}$$
+
+At $t=1$,
+
+$$\boxed{\mathbf v(1)=3\mathbf i+4\mathbf j\;\mathrm{m/s}}.$$
+
+Differentiate velocity to obtain acceleration.
+
+$$\boxed{\mathbf a(t)=\frac{d\mathbf v}{dt}=4\mathbf j\;\mathrm{m/s^2}}.$$
+
+Speed is the magnitude of velocity.
+
+$$\boxed{\lVert\mathbf v(1)\rVert=\sqrt{3^2+4^2}=5\;\mathrm{m/s}}.$$
+
+The horizontal component of velocity is constant, while the vertical coordinate changes quadratically with time in this illustrative mathematical path. Velocity and acceleration are vectors; speed is a scalar.
+
+:::practice-question{group="exercise-11-3" number="1"}
+
+:::practice-question{group="exercise-11-3" number="2"}
+
+:::practice-question{group="exercise-11-3" number="3"}
+
+:::practice-question{group="exercise-11-3" number="4"}
+
+:::practice-question{group="exercise-11-3" number="5"}
+
+:::practice-question{group="exercise-11-3" number="6"}
+
+:::practice-question{group="exercise-11-3" number="7"}
+
+:::practice-question{group="exercise-11-3" number="8"}
+
+:::practice-question{group="exercise-11-3" number="9"}
+
+:::practice-question{group="exercise-11-3" number="10"}
+
+:::practice-question{group="exercise-11-3" number="11"}

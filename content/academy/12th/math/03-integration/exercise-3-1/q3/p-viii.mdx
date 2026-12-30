@@ -1,8 +1,18 @@
 ---
 title: "Exercise 3.1 — Question 3 (viii)"
-description: "Coming soon."
+description: "Original step-by-step integration solution."
+reference: "Class 12 Mathematics, Unit 3, printed pages 76–77"
 ---
 
-## Solution
-
-Coming soon.
+Choose $u=1+\sqrt x$. Then $x=(u-1)^2$ and $dx=2(u-1)du$.
+$$
+\begin{aligned}
+\int x\sqrt{1+\sqrt x}\,dx
+&=2\int(u-1)^3u^{1/2}\,du\\
+&=2\int(u^{7/2}-3u^{5/2}+3u^{3/2}-u^{1/2})\,du.
+\end{aligned}
+$$
+$$
+\boxed{\frac49u^{9/2}-\frac{12}7u^{7/2}+\frac{12}5u^{5/2}-\frac43u^{3/2}+C},
+$$
+where $u=1+\sqrt x$. The substitution calculation applies for $x>0$ and extends continuously to zero.

@@ -1,0 +1,26 @@
+---
+title: "Exercise 1.2 — Question 8 (iii)"
+description: "Step-by-step worked solution."
+---
+
+## Part (iii)
+
+Let $y=\operatorname{sech}^{-1}x$ with $0<x\le1$ and the principal inverse value $y\ge0$. Then
+
+$$
+x=\operatorname{sech}y=\frac1{\cosh y}
+\quad\Longrightarrow\quad
+\cosh y=\frac1x.
+$$
+
+Apply the inverse hyperbolic cosine formula from Example 11:
+
+$$
+\begin{aligned}
+y&=\cosh^{-1}\left(\frac1x\right)\\
+&=\ln\left(\frac1x+\sqrt{\frac1{x^2}-1}\right)\\
+&=\ln\left(\frac{1+\sqrt{1-x^2}}{x}\right).
+\end{aligned}
+$$
+
+The last step uses $x>0$, so $\sqrt{x^2}=x$. This proves the identity, including $x=1$ where $y=0$.

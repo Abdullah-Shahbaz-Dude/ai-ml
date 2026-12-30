@@ -1,8 +1,32 @@
 ---
-title: "Exercise 2 7 — Question 4 (Solution)"
-description: "Worked solution for question 4."
+title: "Exercise 2.7 — Question 4 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 70"
 ---
 
-## Solution
+## Decide whether both pieces must be positive
 
-### Question\n\nA wire of 20 meters is cut into two pieces. One piece is bent into a square and the other into a circle. How should the wire be cut to maximize the total area enclosed?\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Let $x$ metres be used for the square and $20-x$ for the circle. Then
+
+$$
+A(x)=\frac{x^2}{16}+\frac{(20-x)^2}{4\pi}.
+$$
+
+$$
+A'=\frac x8-\frac{20-x}{2\pi},
+\qquad A''=\frac18+\frac1{2\pi}>0.
+$$
+
+The stationary point is a minimum, not a maximum. A convex function reaches its largest value on the closed interval $[0,20]$ at an endpoint.
+
+$$
+A(0)=\frac{100}{\pi},\qquad A(20)=25.
+$$
+
+Since $100/\pi>25$, the largest area is obtained by using the whole wire for the circle and none for the square.
+
+$$
+\boxed{\text{Circle: 20 m; square: 0 m}}
+$$
+
+If both pieces must be strictly positive, there is **no attained maximum**: the total area approaches $100/\pi$ as the square's piece approaches zero. The textbook wording does not specify a minimum positive cut size.

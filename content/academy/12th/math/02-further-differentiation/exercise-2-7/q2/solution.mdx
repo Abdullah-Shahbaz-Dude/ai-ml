@@ -1,8 +1,33 @@
 ---
-title: "Exercise 2 7 — Question 2 (Solution)"
-description: "Worked solution for question 2."
+title: "Exercise 2.7 — Question 2 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 70"
 ---
 
-## Solution
+## Model the volume of the folded sheet
 
-### Question\n\nA rectangular sheet of metal with dimensions 40 cm by 25 cm is to be made into an open box by cutting equal squares from the corners and folding up the sides. Find the size of the squares that maximize the volume.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Cut squares of side $x$ from all corners. Height is $x$; the base dimensions are $40-2x$ and $25-2x$.
+
+$$
+V(x)=x(40-2x)(25-2x)=4x^3-130x^2+1000x.
+$$
+
+The feasible interval is $0<x<12.5$.
+
+$$
+V'=12x^2-260x+1000=4(3x^2-65x+250).
+$$
+
+$$
+3x^2-65x+250=(x-5)(3x-50)=0.
+$$
+
+The roots are 5 and $50/3$. Reject the second because it exceeds $12.5$.
+
+At $x=5$, $V''=24(5)-260=-140<0$. The volume tends to zero at both endpoints and there is only one interior critical point, so this is the global maximum.
+
+$$
+\boxed{x=5\,\mathrm{cm}}
+$$
+
+The box dimensions are $30\times15\times5\,\mathrm{cm}$ and the maximum volume is $2250\,\mathrm{cm^3}$.

@@ -1,8 +1,35 @@
 ---
-title: "Exercise 8.2 — Question 2 (iii)"
-description: "Coming soon."
+title: "Exercise 8.2 — Question 2 (Part iii)"
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=xe^x-2
+$$
 
-Coming soon.
+$$
+f(0)\approx-2,\quad f(1)\approx0.7182818
+$$
+
+$$
+c=\frac{af(b)-bf(a)}{f(b)-f(a)}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&0.0000000&1.0000000&0.7357589&-0.4644232\\2&0.7357589&1.0000000&0.8395208&-0.0562935\\3&0.8395208&1.0000000&0.8511839&-0.0061714\\4&0.8511839&1.0000000&0.8524516&-0.0006689\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(0.845)\,f(0.855)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 0.85}
+$$

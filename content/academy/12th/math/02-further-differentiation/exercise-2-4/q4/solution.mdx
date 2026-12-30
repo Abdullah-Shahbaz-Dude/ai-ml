@@ -1,8 +1,39 @@
 ---
-title: "Exercise 2 4 — Question 4 (Solution)"
-description: "Worked solution for question 4."
+title: "Exercise 2.4 — Question 4 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 55–56"
 ---
 
-## Solution
+### Part (i)
 
-### Question\n\nFind the global and local extrema of the following functions over the specified domains. (Hint: Use the increasing and decreasing behavior of the functions including the end points).\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## Include one-sided behavior at the endpoints
+$f'(x)=-2x$, so the function increases from $-1$ to $0$ and decreases from $0$ to $2$.
+
+$$
+f(-1)=3,\quad f(0)=4,\quad f(2)=0.
+$$
+The **global maximum** is $4$ at $0$, and **global minimum** is $0$ at $2$.
+
+Under the textbook's relative-extrema definition on the restricted domain, $0$ is the local maximum, while both endpoints $-1$ and $2$ are local minima (one-sided).
+
+### Part (ii)
+
+## Separate local and global comparisons
+$$
+f'=-\sin x-\cos x=0
+\implies x=\frac{3\pi}{4},\frac{7\pi}{4}.
+$$
+Compare values at these stationary points and the endpoints.
+
+![Cosine minus sine on the restricted domain, showing both endpoints at height 1 and interior global minimum and maximum.](/academy/12th/math/02-further-differentiation/figures/exercise-2-4-q4ii.svg)
+
+| $x$ | $f(x)$ |
+|---|---|
+| $0$ | $1$ |
+| $3\pi/4$ | $-\sqrt2$ |
+| $7\pi/4$ | $\sqrt2$ |
+| $2\pi$ | $1$ |
+
+The global maximum is $\sqrt2$ at $7\pi/4$ and global minimum is $-\sqrt2$ at $3\pi/4$.
+
+The function initially decreases, then increases, then decreases. Including one-sided endpoints, local maxima occur at $0$ and $7\pi/4$; local minima at $3\pi/4$ and $2\pi$.

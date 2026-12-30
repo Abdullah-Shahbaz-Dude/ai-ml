@@ -1,0 +1,117 @@
+---
+title: "6.3 Parabola"
+description: "Equidistant locus, standard forms, focus, directrix, tangents and normals."
+order: 3
+exercise: "exercise-6-3"
+---
+
+## 6.3 Parabola
+
+![A variable point is equally far from the focus and the perpendicular foot on the directrix.](/academy/12th/math/06-conic-section/figures/parabola-distance.svg)
+
+### 6.3.1 Standard equation
+
+A parabola is the locus of points equally distant from a given focus and a given directrix. Let the focus be $(a,0)$, $a>0$, and the directrix be $x=-a$. The vertex is midway between the focus and directrix, at $(0,0)$.
+
+For any point $P(x,y)$, its distance to the focus is $\sqrt{(x-a)^2+y^2}$, and its perpendicular distance to the directrix is $|x+a|$. Equating and squaring the nonnegative distances gives
+
+$$
+(x-a)^2+y^2=(x+a)^2\quad\Longrightarrow\quad y^2=4ax.
+$$
+
+### 6.3.2 Elements of the parabola
+
+The axis passes through the focus perpendicular to the directrix. Its intersection with the parabola is the vertex. A chord joins two curve points; a focal chord passes through the focus. The particular focal chord perpendicular to the axis is the latus rectum. For $y^2=4ax$, set $x=a$ to get endpoints $(a,\pm2a)$; its length is $4a$.
+
+Set $y=2at$. Substitution gives $x=at^2$ and therefore the parametric point $(at^2,2at)$ for every real $t$.
+
+### 6.3.3 Other standard forms
+
+![Four orientations arise by reversing the focus/directrix placement or swapping axes.](/academy/12th/math/06-conic-section/figures/parabola-directions.svg)
+
+For positive $a$, the four standard forms are
+
+- Right: $y^2=4ax$, focus $(a,0)$, directrix $x=-a$.
+- Left: $y^2=-4ax$, focus $(-a,0)$, directrix $x=a$.
+- Up: $x^2=4ay$, focus $(0,a)$, directrix $y=-a$.
+- Down: $x^2=-4ay$, focus $(0,-a)$, directrix $y=a$.
+
+The horizontal forms have axis $y=0$; vertical forms have axis $x=0$. All four have vertex at the origin and latus rectum of length $4a$. Translating the vertex to $(h,k)$ replaces $x,y$ by $x-h,y-k$.
+
+### Example 17
+
+Analyze the parabola $x^2-4x-4y-2=0$ and sketch its graph.
+
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-17-prompt.svg" alt="Given circle geometry for Example 17; determine the requested equation."}
+
+**Solution**
+
+$$
+(x-2)^2=4\left(y+\frac32\right)
+$$
+
+This is the upward form with $a=1$ and vertex $(2,-3/2)$. Move up one unit for the focus and down one for the directrix.
+
+$$
+\boxed{V=\left(2,-\frac32\right),\quad F=\left(2,-\frac12\right)}
+$$
+
+$$
+\boxed{\text{axis }x=2,\quad\text{directrix }y=-\frac52}
+$$
+
+The latus rectum length is 4.![The solved parabola on equal-scale axes.](/academy/12th/math/06-conic-section/figures/example-17-solved.svg)
+
+:::practice-question{group="exercise-6-3" number="1"}
+
+:::practice-question{group="exercise-6-3" number="2"}
+
+:::practice-question{group="exercise-6-3" number="3"}
+
+:::practice-question{group="exercise-6-3" number="4"}
+
+:::practice-question{group="exercise-6-3" number="5"}
+
+:::practice-question{group="exercise-6-3" number="6"}
+
+:::practice-question{group="exercise-6-3" number="7"}
+
+### 6.3.4 Condition of tangency
+
+![The tangent follows the local curve direction and the normal is perpendicular.](/academy/12th/math/06-conic-section/figures/parabola-tangent-normal.svg)
+
+For $y^2=4ax$ and a nonhorizontal finite-slope line $y=mx+c$, substitution gives
+
+$$
+m^2x^2+2(mc-2a)x+c^2=0.
+$$
+
+Tangency requires a repeated root, so the discriminant vanishes: $(mc-2a)^2-m^2c^2=0$, hence $mc=a$. Thus
+
+$$
+y=mx+\frac{a}{m},\qquad m\ne0.
+$$
+
+The vertical tangent at the vertex is $x=0$; no horizontal tangent exists for this orientation. A horizontal line intersects at a single point but is not tangent, demonstrating why a single intersection alone is insufficient for a general curve.
+
+### 6.3.5 Tangent and normal formulas
+
+Differentiate $y^2=4ax$ to obtain $dy/dx=2a/y$. At $P(x_1,y_1)$ on the curve, the tangent is
+
+$$
+yy_1=2a(x+x_1).
+$$
+
+The normal is
+
+$$
+y-y_1=-\frac{y_1}{2a}(x-x_1).
+$$
+
+At $y_1=0$ the tangent formula directly gives $x=0$ and the normal is $y=0$. For other orientations, swap coordinates, reflect as needed, or differentiate the shifted equation directly.
+
+:::practice-question{group="exercise-6-3" number="8"}
+
+:::practice-question{group="exercise-6-3" number="9"}
+
+:::practice-question{group="exercise-6-3" number="10"}

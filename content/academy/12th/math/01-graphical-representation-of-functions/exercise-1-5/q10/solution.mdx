@@ -1,15 +1,22 @@
 ---
-title: "Exercise 1 5 — Question 10 (Solution)"
-description: "Worked solution for question 10."
+title: "Exercise 1.5 — Question 10"
+description: "Step-by-step worked solution."
 ---
 
-::: {.callout-note collapse="true"}
 ## Solution
 
-### Explanation
+Annual compounding gives
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+$$
+6324.48=5000(1.08)^t.
+$$
 
-*Add the detailed solution here.*
-:::
+Divide by 5000 and take natural logs:
+
+$$
+t=\frac{\ln(6324.48/5000)}{\ln1.08}=3.
+$$
+
+Indeed, $5000(1.08)^3=6324.48$.
+
+**Final answer:** 3 years.

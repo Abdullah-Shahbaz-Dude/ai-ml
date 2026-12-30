@@ -1,8 +1,41 @@
 ---
 title: "Exercise 8.4 — Question 6 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f'(x)=-0.2x+2
+$$
 
-Coming soon.
+$$
+f(x)=-0.1x^2+2x+1
+$$
+
+$$
+f(15)\approx8.5,\quad f(25)\approx-11.5
+$$
+
+$$
+x_0=15,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&15.0000000&23.5000000&-7.2250000\\2&23.5000000&20.8240741&-0.7160580\\3&20.8240741&20.4933031&-0.0109409\\4&20.4933031&20.4880898&-0.0000027\end{array}
+$$
+
+The last residual is below the textbook tolerance 5e-05. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(20.48805)\,f(20.48815)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 20.4881}
+$$
+
+No precision is prescribed, so four decimal places are shown. A zero net change does not itself prove dynamical stability.

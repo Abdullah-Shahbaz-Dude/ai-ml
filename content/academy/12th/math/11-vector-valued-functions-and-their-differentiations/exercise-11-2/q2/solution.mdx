@@ -1,8 +1,47 @@
 ---
 title: "Exercise 11.2 — Question 2 (Solution)"
-description: "Coming soon."
+description: "Original vector calculus explanation."
+reference: "Class 12 Mathematics, Unit 11, printed pages 286–296"
 ---
 
-## Solution
+Differentiate first and evaluate at the specified parameter. A derivative at a point requires the original function to be defined there.
 
-Coming soon.
+### Part (i)
+
+$$
+\mathbf r'(t)=\left\langle\frac{2t\sin t-(t^2+1)\cos t}{\sin^2t},e^t\left(\sqrt t+\frac1{2\sqrt t}\right)\right\rangle
+$$
+
+$$
+\boxed{\mathbf r'(\pi/2)=\left\langle\pi,e^{\pi/2}\frac{\pi+1}{\sqrt{2\pi}}\right\rangle}
+$$
+
+### Part (ii)
+
+$$
+\mathbf r'(t)=\left\langle\sqrt{t+2}+\frac{t}{2\sqrt{t+2}},\frac1{\sqrt{1+t^2}}\right\rangle
+$$
+
+$$
+\boxed{\mathbf r'(0)=\langle\sqrt2,1\rangle}
+$$
+
+### Part (iii)
+
+The original middle component $\sin(t^2)/t$ is undefined at t=0, so the given vector function has no value or derivative there.
+
+$$
+\boxed{\mathbf r'(0)\text{ does not exist as given}}
+$$
+
+If explicitly extended by defining that middle component to be zero at t=0, it becomes continuous and its derivative is $\lim_{h\to0}\sin(h^2)/h^2=1$. The extended derivative vector would then be $\langle1,1,1/3\rangle$. This is a different, extended function, not the original answer.
+
+### Part (iv)
+
+$$
+\mathbf r'(t)=\left\langle e^{-t}(1-t),-3\sin3t,\frac{2t}{1+t^2}\right\rangle
+$$
+
+$$
+\boxed{\mathbf r'(0)=\langle1,0,0\rangle}
+$$

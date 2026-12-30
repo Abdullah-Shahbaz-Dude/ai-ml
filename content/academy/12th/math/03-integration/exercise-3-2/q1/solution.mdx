@@ -1,8 +1,108 @@
 ---
 title: "Exercise 3.2 — Question 1 (Solution)"
-description: "Coming soon."
+description: "Original substitution solutions."
 ---
 
-## Solution
+### Part (i)
 
-Coming soon.
+Let $u=7x^2+8$, so $du=14x\,dx$.
+
+$$
+\frac1{14}\int u^9\,du=\boxed{\frac{(7x^2+8)^{10}}{140}+C}
+$$
+
+### Part (ii)
+
+$u=x^3+2$, $du=3x^2\,dx$.
+
+$$
+\frac13\int u^{-5}\,du=\boxed{-\frac1{12(x^3+2)^4}+C}
+$$
+
+### Part (iii)
+
+$u=1+1/x$, $du=-dx/x^2$.
+
+$$
+-\int u^{-2}\,du=\boxed{\frac1{1+1/x}+C}
+$$
+
+### Part (iv)
+
+$u=1+\sqrt{x}$, $du=dx/(2\sqrt{x})$.
+
+$$
+2\int u^5\,du=\boxed{\frac{(1+\sqrt{x})^6}{3}+C}
+$$
+
+### Part (v)
+
+$u=7-x^5$, $du=-5x^4\,dx$.
+
+$$
+-\frac15\int u^4\,du=\boxed{-\frac{(7-x^5)^5}{25}+C}
+$$
+
+### Part (vi)
+
+$u=t^3-3t^2+5$, $du=3(t^2-2t)\,dt$.
+
+$$
+\frac13\int u^{-4}\,du=\boxed{-\frac1{9(t^3-3t^2+5)^3}+C}
+$$
+
+### Part (vii)
+
+$u=\ln(\tan x)$, $du=\sec^2x\,dx/\tan x$.
+
+$$
+\int\frac{du}{u}=\boxed{\ln|\ln(\tan x)|+C}
+$$
+
+### Part (viii)
+
+$1+\sin2x=(\sin x+\cos x)^2$. Let $u=\sin x+\cos x$, so $du=(\cos x-\sin x)\,dx$. On each interval with $u\ne0$, its sign is constant.
+
+$$
+-\int\frac{du}{|u|}=\boxed{-\operatorname{sgn}(u)\ln|u|+C,\quad u=\sin x+\cos x}
+$$
+
+### Part (ix)
+
+Multiply numerator and denominator by $\cos^4x$. The integrand is $\sin^3x\cos x/(1+\sin^4x)$. Let $u=1+\sin^4x$; $du=4\sin^3x\cos x\,dx$.
+
+$$
+\frac14\int\frac{du}{u}=\boxed{\frac14\ln(1+\sin^4x)+C}
+$$
+
+### Part (x)
+
+Multiply numerator and denominator by $\cos x$; the new denominator $u=\cos x+x\sin x$ has derivative $u\prime=x\cos x$.
+
+$$
+\int\frac{du}{u}=\boxed{\ln|\cos x+x\sin x|+C}
+$$
+
+### Part (xi)
+
+$u=\ln(\sec x)$, $du=\tan x\,dx$. Also $1/\cot x=\tan x$ where defined.
+
+$$
+\int u\,du=\boxed{\tfrac12[\ln(\sec x)]^2+C}
+$$
+
+### Part (xii)
+
+$u=\ln(\sin x)$, $du=\cot x\,dx$.
+
+$$
+\int u\,du=\boxed{\tfrac12[\ln(\sin x)]^2+C}
+$$
+
+### Part (xiii)
+
+$u=2+e^{2x}$, $du=2e^{2x}\,dx$.
+
+$$
+\frac12\int u^{-2}\,du=\boxed{-\frac1{2(2+e^{2x})}+C}
+$$

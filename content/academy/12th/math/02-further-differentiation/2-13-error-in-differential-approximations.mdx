@@ -1,0 +1,138 @@
+---
+title: "2.13 Error in Differential Approximations"
+description: "Exact and approximate changes, error, relative error, and measurement uncertainty."
+order: 13
+exercise: "exercise-2-6"
+---
+
+## 2.13 Error in Differential Approximations
+
+We now have two quantities for the same change: the true change $\Delta y$ and the estimate $dy$. Compare them rather than confuse the error in an estimate with the error in a physical measurement.
+
+$$
+E=\Delta y-dy
+$$
+
+For $\Delta y\ne0$,
+
+$$
+\text{relative error}=\frac{\Delta y-dy}{\Delta y},
+\qquad
+\text{percentage error}=\left|\frac{\Delta y-dy}{\Delta y}\right|100\%.
+$$
+
+### Example 25
+
+Find $dy$ and $\Delta y$ for $f(x)=x^3$ at $x=1$ and $dx=0.1$.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-25-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 25. No derivative or solution is labeled."}
+
+**Solution**
+
+$$
+dy=3x^2dx=3(1)^2(0.1)=\boxed{0.3}.
+$$
+
+The true difference is
+
+$$
+\Delta y=f(1.1)-f(1)=1.331-1=\boxed{0.331}.
+$$
+
+The estimate is smaller than the actual change by $0.031$; its percentage error relative to the actual change is approximately $9.37\%$.
+
+### Example 26
+
+Use differentials to approximate $\sqrt{24}$.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-26-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 26. No derivative or solution is labeled."}
+
+**Solution**
+
+Choose the nearby perfect square $x=25$, so $dx=24-25=-1$.
+
+$$
+dy=\frac1{2\sqrt{25}}(-1)=-0.1.
+$$
+
+$$
+\sqrt{24}\approx5-0.1=\boxed{4.9}.
+$$
+
+### Example 27
+
+Use differentials to approximate $\cos61^\circ$.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-27-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 27. No derivative or solution is labeled."}
+
+**Solution**
+
+Choose $x=60^\circ$ because its cosine is known. The change is one degree, which is $\pi/180$ radians.
+
+$$
+dy=-\sin60^\circ\frac\pi{180}=-\frac{\sqrt3\pi}{360}\approx-0.015115.
+$$
+
+$$
+\cos61^\circ\approx0.5-0.015115=\boxed{0.4849}.
+$$
+
+### Measurement uncertainty
+
+A measured input may have a maximum possible error $|dx|$. The estimated maximum absolute error in the calculated value $y=f(x)$ is $|dy|=|f'(x)dx|$. For $y\ne0$, its estimated percentage error is
+
+$$
+\left|\frac{dy}{y}\right|100\%.
+$$
+
+This differs from comparing the tangent estimate to the actual change: here the denominator is the measured quantity itself.
+
+### Example 28
+
+A cube has measured side $25\,\mathrm{cm}$ with a possible error of $\pm1\,\mathrm{cm}$. Estimate the volume error and percentage errors in side and volume.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-28-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 28. No derivative or solution is labeled."}
+
+**Solution**
+
+$$
+V=x^3,\qquad dV=3x^2dx.
+$$
+
+$$
+dV=3(25)^2(\pm1)=\boxed{\pm1875\,\mathrm{cm^3}}.
+$$
+
+Percentage error in the side:
+
+$$
+\left|\frac{dx}{x}\right|100=\frac1{25}100=\boxed{4\%}.
+$$
+
+In the volume, $|dV/V|=3|dx/x|$, so the estimated error is $\boxed{12\%}$.
+
+### Example 29
+
+A circle's radius has at most 2% error. Estimate the errors in circumference and area.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-29-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 29. No derivative or solution is labeled."}
+
+**Solution**
+
+For the circumference $C=2\pi r$, $dC=2\pi\,dr$, so
+
+$$
+\left|\frac{dC}{C}\right|100=\left|\frac{dr}{r}\right|100=\boxed{2\%}.
+$$
+
+For area $A=\pi r^2$, $dA=2\pi r\,dr$. Therefore
+
+$$
+\left|\frac{dA}{A}\right|100=2\left|\frac{dr}{r}\right|100=\boxed{4\%}.
+$$
+
+The power of the input determines the factor by which its small relative error is amplified.
+
+:::practice-question{group="exercise-2-6" number="4"}
+
+:::practice-question{group="exercise-2-6" number="5"}

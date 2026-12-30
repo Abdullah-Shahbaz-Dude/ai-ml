@@ -1,12 +1,24 @@
 ---
-title: "Exercise 2 2 — Question 1 (i)"
-description: "Solution for question 1 part i."
+title: "Exercise 2.2 — Question 1 (i)"
+description: "Worked solution for part i."
+reference: "Class 12 Mathematics, Unit 2, printed page 44"
 ---
 
-### (i)
+## Product rule with an exponential factor
 
-$f(x) = (x^3 + 4x)e^{1/x}$
+The two factors both depend on $x$. Set $u=x^3+4x$ and $v=e^{1/x}$.
 
-## Solution
+$$
+u'=3x^2+4,\qquad v'=e^{1/x}\left(-\frac1{x^2}\right).
+$$
 
-Content coming soon. Replace this with the worked solution for this part.
+Combine them using $f'=u'v+uv'$:
+
+$$
+\begin{aligned}
+f'(x)&=(3x^2+4)e^{1/x}-(x^3+4x)\frac{e^{1/x}}{x^2}\\
+&=\boxed{e^{1/x}\left(3x^2+4-x-\frac4x\right)}.
+\end{aligned}
+$$
+
+The original function requires $x\ne0$.

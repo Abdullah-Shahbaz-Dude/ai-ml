@@ -1,20 +1,33 @@
 ---
 title: "Exercise 1.1 — Question 2 (i)"
-description: "Reconstructing the quadratic function from Figure 2(i)."
+description: "Reconstruct the quadratic from Figure 2(i)."
 ---
 
-### Step-by-Step Solution
+### Step-by-step solution
 
-1. **Extract Intercepts from Graph 2(i):**
-   The graph intersects the $x$-axis at $x = -2$ and $x = 1$.  
-   Therefore, the factor form is:
-   $$ y = a(x - (-2))(x - 1) = a(x + 2)(x - 1) $$
+![The textbook graph has roots −2 and 1 and marked point (3/2, −7/4).](/academy/12th/math/01-graphical-representation-of-functions/figures/q2-i.svg)
 
-2. **Substitute Known Coordinate Point:**
-   The graph passes through $(-3, -2)$ (and has vertex at $(-0.5, -1.125)$).  
-   Substitute $x = -3, y = -2$:
-   $$ -2 = a(-3 + 2)(-3 - 1) = a(-1)(-4) = 4a \implies a = -\frac{2}{4} = -\frac{1}{2} $$
-   *(Alternatively, testing with the vertex or known points gives the scale factor $a = -\frac{1}{2}$).*
+There are two distinct roots, $h=-2$ and $k=1$, so the equation has the form
 
-3. **Expand into Standard Form:**
-   $$ y = -\frac{1}{2}(x^2 + x - 2) = \mathbf{-\frac{1}{2}x^2 - \frac{1}{2}x + 1} $$
+$$
+y=a(x+2)(x-1).
+$$
+
+Use the actual labeled point $\left(\frac32,-\frac74\right)$:
+
+$$
+-\frac74=a\left(\frac32+2\right)\left(\frac32-1\right)
+=\frac74a\quad\Longrightarrow\quad a=-1.
+$$
+
+:::important
+
+**Final answer**
+
+$$
+y=-(x+2)(x-1)=-x^2-x+2.
+$$
+
+:::
+
+**Check:** its roots are $-2,1$; at $x=3/2$ it equals $-7/4$, and it opens downward.

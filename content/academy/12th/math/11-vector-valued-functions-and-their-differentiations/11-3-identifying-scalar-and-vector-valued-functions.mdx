@@ -1,0 +1,52 @@
+---
+title: "11.3 Identifying Scalar and Vector Valued Functions"
+description: "Original book-aligned visual explanations and precise vector calculus."
+order: 3
+exercise: "exercise-11-1"
+---
+
+## 11.3 Identifying Scalar and Vector Valued Functions
+
+Whether a function is scalar-valued or vector-valued depends on its output, not how many input variables it takes. A temperature field may accept three coordinates but still return just one temperature. A parametric path may take one time variable but return a vector.
+
+Notation often signals the distinction (bold letters, arrows or tuples for vectors), but the actual output determines it.
+
+### Example 4
+
+Identify the type of function $T(x,y,z)=100-x^2-y^2-z^2$, a temperature field.
+
+:::question-visual{src="/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/example-4-prompt.svg" alt="Given vector or curve setup in Example 4; determine the requested quantity."}
+
+**Solution**
+
+Each spatial point goes to one real temperature value. There is no output vector, so T is scalar-valued even though it has three input coordinates.
+
+### Example 5
+
+Identify $\mathbf r(t)=\langle\cos t,\sin t,t\rangle$ and evaluate at $t=\pi/2$.
+
+:::question-visual{src="/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/example-5-prompt.svg" alt="Given vector or curve setup in Example 5; determine the requested quantity."}
+
+**Solution**
+
+$$
+\boxed{\mathbf r(\pi/2)=\langle0,1,\pi/2\rangle}
+$$
+
+The output is a three-dimensional vector. The horizontal components give a circle and the third coordinate increases with t, so the curve is a helix.
+
+:::practice-question{group="exercise-11-1" number="1"}
+
+:::practice-question{group="exercise-11-1" number="2"}
+
+:::practice-question{group="exercise-11-1" number="3"}
+
+:::practice-question{group="exercise-11-1" number="4"}
+
+:::practice-question{group="exercise-11-1" number="5"}
+
+:::practice-question{group="exercise-11-1" number="6"}
+
+:::practice-question{group="exercise-11-1" number="7"}
+
+:::practice-question{group="exercise-11-1" number="8"}

@@ -1,8 +1,35 @@
 ---
-title: "Exercise 8.2 — Question 3 (ii)"
-description: "Coming soon."
+title: "Exercise 8.2 — Question 3 (Part ii)"
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=e^x-4x
+$$
 
-Coming soon.
+$$
+f(2)\approx-0.6109439,\quad f(3)\approx8.085537
+$$
+
+$$
+x_0=2,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&2.0000000&2.1802696&0.1276133\\2&2.1802696&2.1539505&0.0030380\\3&2.1539505&2.1532928&0.0000019\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(2.1525)\,f(2.1535)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 2.153}
+$$

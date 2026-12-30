@@ -1,141 +1,103 @@
 ---
-title: "4.1 Definition, Order, Degree & Modeling First-Order Differential Equations"
-description: "Classification of differential equations by order and degree, and constructing mathematical models for population growth, Newton cooling, inflation, and RC/RL circuits."
+title: "4.1 Differential Equations: Definition, Order and Degree"
+description: "From changing quantities to differential equations and first-order mathematical models."
 order: 1
+exercise: "exercise-4-1"
 ---
 
-## INTRODUCTION
+## 4.1 Differential Equations: Definition, Order and Degree
 
-The idea of differential equations was first proposed by Isaac Newton and Gottfried Leibniz during the development of calculus. The term "differential equation" was introduced by Leibniz in 1676. In the $18^{\text{th}}$ century, mathematicians like Euler and Lagrange made significant contributions to the theory of these equations. Over the centuries, research conducted by hundreds of mathematicians, physicists, economists, chemists and other scientists around the world has broadened the range of applications and methods to solve differential equations.
+Differentiation calculates a rate from a known function. Now imagine that the rate is described but the function itself is unknown. For motion, $v=ds/dt$ and $a=dv/dt$ relate position, velocity and acceleration.
 
-For example, if a particle covers a distance $s$ in time $t$, then its velocity $v$ and acceleration $a$ can be represented by the differential equations as follows:
+An **ordinary differential equation (ODE)** relates an unknown function of one independent variable and at least one of its derivatives.
 
-$$
-v = \frac{ds}{dt} \qquad \text{and} \qquad a = \frac{dv}{dt}
-$$
+### Order and degree
 
-To begin our study with this important topic, we will first define differential equation and classify their various types.
+![The derivative's order and its exponent are distinct features of an equation.](/academy/12th/math/04-differential-equations/figures/order-degree-distinction.svg)
 
----
+The **order** is the highest derivative present. The **degree**, when defined, is the exponent of that highest derivative after expressing the equation as a polynomial in derivatives (with any necessary domain restrictions retained).
 
-## 4.1 Differential equations: Definition, Order and Degree
+The six textbook illustrations:
 
-An equation that involves at least one derivative of a dependent variable with respect to an independent variable is called a **differential equation**, and this is particularly called an **ordinary differential equation (ODE)**.
+1. $y'+y\cos y=\sin x$: order 1, degree 1.
+2. $y''+xy(y')^2=0$: order 2, degree 1.
+3. $\sqrt{y'}=y''$: order 2; squaring gives $y'=(y'')^2$, hence degree 2, retaining $y''\ge0$.
+4. $y''+1=\cos(y''')$: order 3, degree undefined.
+5. $\sqrt{xy}y'+(y')^2=\sin y$: order 1, degree 2.
+6. $y''+y'=0$: order 2, degree 1.
 
-### Examples of Differential Equations
+:::practice-question{group="exercise-4-1" number="1"}
 
-1. $\dfrac{dy}{dx} + y \cos y = \sin x$
-2. $\dfrac{d^2y}{dx^2} + xy\left(\dfrac{dy}{dx}\right)^2 = 0$
-3. $\sqrt{\dfrac{dy}{dx}} = \dfrac{d^2y}{dx^2}$
-4. $\dfrac{d^2y}{dx^2} + 1 = \cos\left(\dfrac{d^3y}{dx^3}\right)$
-5. $\sqrt{xy}\dfrac{dy}{dx} + \left(\dfrac{dy}{dx}\right)^2 = \sin y$
-6. $\dfrac{d^2y}{dx^2} + \dfrac{dy}{dx} = 0$
+### 4.1.1 Construction of First-Order Differential Equations from Practical Situations
 
-### Order of a Differential Equation
+Before solving, translate the description into a rate law. Choose the changing quantity, identify what controls its rate, determine the sign and introduce any necessary constant.
 
-The **order** of a differential equation is the order of the highest derivative that appears in the differential equation:
-- Equations (1) and (5) have **order 1** (first-order differential equations).
-- Equations (2), (3), and (6) have **order 2** (second-order differential equations).
-- Equation (4) has **order 3** (third-order differential equation).
+### Example 1
 
-### Degree of a Differential Equation
+Construct a model for population growth or decay when the rate is proportional to the current population.
 
-The **degree** of a differential equation is the greatest exponent of the highest-order derivative appearing in the equation when it can be expressed as a polynomial in its derivatives:
-- In equation (2), the highest derivative is $\frac{d^2y}{dx^2}$ with exponent $1$, so its degree is **1**.
-- In equation (5), the equation is a polynomial in $\frac{dy}{dx}$ with highest exponent $2$, so its degree is **2**.
-- In equation (4), the derivative $\frac{d^3y}{dx^3}$ is enclosed inside a cosine function, so the equation is not a polynomial in its derivatives; its degree is **undefined**.
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-1-prompt.svg" alt="Given relationship or circuit setup for Example 1; construct the differential equation."}
 
----
+**Solution**
 
-## 4.1.1 Construction of First-Order Differential Equations from Practical Situations
-
-First-order differential equations model problems where the rate of change of a quantity depends on the quantity itself or on time:
-
----
-
-#### Example 1: Population Growth / Decay
-
-The rate of change of population is proportional to the population itself.
-
-**Mathematical Model:**  
-Let $P$ represent the population at time $t$. Since the rate of change of population is proportional to the population at that time:
+Let $P(t)$ be the population. Proportionality means $dP/dt=kP$ for a constant $k$.
 
 $$
-\frac{dP}{dt} \propto P \implies \frac{dP}{dt} = kP
+\boxed{\frac{dP}{dt}=kP}
 $$
 
-where $k$ is the constant of proportionality.
+If $P>0$, positive $k$ means growth, negative $k$ means decay, and $k=0$ means no change.
 
-**Observations:**
-1. If $k > 0$, the population increases (**growth**).
-2. If $k < 0$, the population decreases (**decay**).
-3. If $k = 0$, the population remains constant.
+:::practice-question{group="exercise-4-1" number="2"}
 
----
+### Example 2
 
-#### Example 2: Temperature Problem (Newton's Law of Cooling / Heating)
+Construct the Newton cooling/heating model for a body at temperature $T$ in surroundings at constant temperature $T_s$.
 
-Let $T$ represent the temperature of a body at time $t$, and let $T_s$ be the constant temperature of the surrounding medium. According to Newton's law of cooling (or heating), the rate of change of the body's temperature with respect to time is proportional to the difference between the body's temperature and the surrounding temperature.
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-2-prompt.svg" alt="Given relationship or circuit setup for Example 2; construct the differential equation."}
 
-**Mathematical Model:**
+**Solution**
 
-$$
-\frac{dT}{dt} \propto (T_s - T) \implies \frac{dT}{dt} = k(T_s - T) \quad (k > 0)
-$$
-
-**Observations:**
-1. If $T < T_s$, the body is warming up and $\frac{dT}{dt} > 0$.
-2. If $T > T_s$, the body is cooling down and $\frac{dT}{dt} < 0$.
-
----
-
-#### Example 3: Inflation / Deflation Problem in Economics
-
-**Inflation** means the price of goods is increasing over time, while **deflation** means the price of goods is decreasing over time.
-
-**Mathematical Model:**  
-Let $P$ represent the price of a good at time $t$. Assuming the rate of change of price is proportional to the current price:
+When the body is warmer than its surroundings it cools; when colder it warms. The difference $T_s-T$ therefore gives the correct sign. For $k>0$,
 
 $$
-\frac{dP}{dt} \propto P \implies \frac{dP}{dt} = kP
+\boxed{\frac{dT}{dt}=k(T_s-T)}
 $$
 
-where $k > 0$ represents the rate of inflation and $k < 0$ represents the rate of deflation.
+At $T=T_s$ temperature is steady.
 
----
+:::practice-question{group="exercise-4-1" number="3"}
 
-#### Example 4: Flow of Electricity in Series Circuits
+### Example 3
 
-#### (i) Charging a Capacitor Through a Resistor (RC Circuit Model)
+Construct a differential equation for inflation or deflation when price change is proportional to the current price.
 
-An RC circuit consists of a resistor of resistance $R$ ohms and a capacitor of capacitance $C$ farads connected in series with a DC voltage source of constant emf $V_s$ volts.
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-3-prompt.svg" alt="Given relationship or circuit setup for Example 3; construct the differential equation."}
 
-At time $t = 0$, the switch is closed. Let $q$ be the charge on the capacitor at time $t$ and $I$ the current flowing through the circuit.
-- Voltage across the capacitor: $V_C = \frac{q}{C}$
-- Voltage across the resistor (Ohm's Law): $V_R = IR$
+**Solution**
 
-By Kirchhoff's voltage law:
+Take $P(t)$ as price and $k$ as a signed proportionality constant.
 
 $$
-V_s = V_R + V_C = IR + \frac{q}{C}
+\boxed{\frac{dP}{dt}=kP}
 $$
 
-Since $I = \frac{dq}{dt}$:
+This is an idealized continuous model, not a forecast of actual prices.
+
+### Example 4
+
+Construct differential equations for (i) capacitor charging through a resistor from a constant DC source, and (ii) current growth in a resistor–inductor series circuit.
+
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-4-prompt.svg" alt="Given relationship or circuit setup for Example 4; construct the differential equation."}
+
+**Solution**
+
+**(i) RC circuit.** Capacitor voltage $q/C$, resistor voltage $RI$ and $I=dq/dt$ give $V_s=RI+q/C$. Therefore $RC\,dq/dt=CV_s-q$. An initially uncharged ideal capacitor has $q(0)=0$ and current immediately after closing $V_s/R$, not zero. **(ii) RL circuit.** Inductor voltage is $L\,dI/dt$, resistor voltage $RI$, so $V_s=L\,dI/dt+RI$.
 
 $$
-R\frac{dq}{dt} + \frac{q}{C} = V_s \iff RC\frac{dq}{dt} = CV_s - q
+\boxed{L\frac{dI}{dt}=V_s-RI}
 $$
 
-#### (ii) Charging an Inductor Through a Resistor (RL Circuit Model)
+For an initially unenergized inductor, $I(0)=0$.
 
-An RL circuit consists of a resistor of resistance $R$ ohms and an inductor of inductance $L$ henries connected in series with a DC voltage source of constant emf $V_s$ volts.
-
-At time $t = 0$, the switch is closed. Let $I$ be the current flowing through the circuit at time $t$.
-- Voltage across the inductor: $V_L = L\frac{dI}{dt}$
-- Voltage across the resistor: $V_R = RI$
-
-By Kirchhoff's voltage law:
-
-$$
-V_s = V_L + V_R = L\frac{dI}{dt} + RI \implies L\frac{dI}{dt} = V_s - RI
-$$
+:::practice-question{group="exercise-4-1" number="6"}

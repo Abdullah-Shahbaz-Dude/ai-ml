@@ -1,0 +1,28 @@
+---
+title: "Exercise 1.2 — Question 8 (ii)"
+description: "Step-by-step worked solution."
+---
+
+## Part (ii)
+
+**Textbook correction:** The printed exercise repeats the inverse-tanh ratio $(1+x)/(1-x)$. That ratio is negative for $|x|>1$, the real domain of inverse coth. The proper denominator is $x-1$, as in the textbook's table of inverse hyperbolic functions.
+
+Let $y=\coth^{-1}x$, where $|x|>1$. Then
+
+$$
+x=\coth y=\frac{e^{2y}+1}{e^{2y}-1}.
+$$
+
+Rearrange:
+
+$$
+x(e^{2y}-1)=e^{2y}+1
+\quad\Longrightarrow\quad
+(x-1)e^{2y}=x+1.
+$$
+
+The ratio $(x+1)/(x-1)$ is positive when $|x|>1$. Hence
+
+$$
+\coth^{-1}x=y=\frac12\ln\left(\frac{x+1}{x-1}\right).
+$$

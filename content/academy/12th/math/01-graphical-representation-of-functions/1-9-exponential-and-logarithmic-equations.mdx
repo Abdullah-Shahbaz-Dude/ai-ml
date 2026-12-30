@@ -1,289 +1,242 @@
 ---
-title: "1.9 Exponential and Logarithmic Equations and Inequalities"
-description: "Techniques for solving exponential equations, quadratic-form substitution, logarithmic equations with domain validation, and exponential/logarithmic inequalities."
-order: 9
+title: "1.10 Solving Exponential and Logarithmic Equations and Inequalities"
+description: "Solve equations by matching bases, applying logarithms and filtering allowed inputs; solve inequalities by preserving or reversing order according to the base."
+order: 10
 exercise: "exercise-1-4"
 ---
 
-## 1.9 Exponential and Logarithmic Equations and Inequalities
+## 1.10 Solving Problems Involving Exponential and Logarithmic Equations and Inequalities
 
-Exponential and logarithmic equations arise naturally when modeling physical, financial, and biological processes. Because logarithmic functions have restricted domains ($x > 0$) and exponential functions are strictly positive ($a^x > 0$), solving these equations and inequalities requires strict attention to valid domains and extraneous roots.
+The graphs we learned earlier tell us something important: every exponential with valid fixed base has exactly one output for every input, and its inverse logarithm reverses that correspondence. We can use this to solve equations. But a logarithm cannot accept zero or a negative argument.
 
----
+![The original log domain excludes x≤3; candidate −2 is rejected and 5 is accepted.](/academy/12th/math/01-graphical-representation-of-functions/figures/equation-domain-filter.svg)
 
-## 1.9.1 Solving Logarithmic Equations
+When you solve a transformed algebraic equation, an algebraic root is only a candidate. Keep it if it still satisfies the original expression. The picture previews Example 18.
 
-A **logarithmic equation** contains the variable within the argument of a logarithm.
+### A practical solving method
 
-### Core Principles
+1. Write the restrictions before manipulating the equation. A real logarithm requires a positive argument; a variable base must be positive and unequal to one.
+2. Simplify using exponent and logarithm laws. Match a common base if possible, or take logarithms.
+3. Solve the resulting algebraic equation and intersect its candidate solutions with the original domain.
 
-1. **One-to-One Property:**
-   $$
-   \log_a u = \log_a v \iff u = v \quad (u > 0, \; v > 0)
-   $$
-
-2. **Conversion to Exponential Form:**
-   $$
-   \log_a u = c \iff u = a^c \quad (u > 0)
-   $$
-
-3. **Domain Verification (Extraneous Roots):**
-   Every potential solution must be verified in the original equation to ensure that all logarithmic arguments remain strictly positive ($u > 0$). Any solution producing $\log(\le 0)$ must be rejected as an **extraneous root**.
-
----
-
-::: {.callout-note collapse="true"}
-## Example 1: Solve the logarithmic equation $\log(3x - 2) = \log(x^2 - 5x + 6)$
-
-**Solution:**
-
-By the one-to-one property of logarithms:
+Useful rules for $a>0$, $a\ne1$:
 
 $$
-3x - 2 = x^2 - 5x + 6
+a^u=a^v\iff u=v,
+\qquad
+\log_a u=\log_a v\iff u=v\quad(u,v>0).
 $$
 
-Rearranging into standard quadratic form:
+If the equation contains $a^{2x}$ and $a^x$, use $z=a^x>0$ so that the equation becomes a quadratic in $z$. Reject any non-positive value of $z$ before taking logarithms.
+
+## Worked examples: Exponential and logarithmic equations
+
+### Example 15 — Solve $4^{x-1}=8$
+
+Solve $4^{x-1}=8$
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-15-prompt.svg" alt="Original setup for Example 15, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+The domain is all real numbers. Express both sides in base 2:
 
 $$
-x^2 - 8x + 8 = 0
+(2^2)^{x-1}=2^3
+\quad\Longrightarrow\quad
+2x-2=3.
 $$
 
-Applying the quadratic formula:
+:::important
 
-$$
-x = \frac{-(-8) \pm \sqrt{(-8)^2 - 4(1)(8)}}{2(1)} = \frac{8 \pm \sqrt{64 - 32}}{2} = \frac{8 \pm \sqrt{32}}{2} = 4 \pm 2\sqrt{2}
-$$
+**Solution set:** $\{5/2\}$.
 
-**Domain Check:**
-- For $x_1 = 4 + 2\sqrt{2} \approx 6.828$:
-  - $3x - 2 \approx 3(6.828) - 2 = 18.48 > 0$
-  - $x^2 - 5x + 6 > 0$
-  This root is valid.
-- For $x_2 = 4 - 2\sqrt{2} \approx 1.172$:
-  - $3(1.172) - 2 = 3.516 - 2 = 1.516 > 0$
-  - $(1.172)^2 - 5(1.172) + 6 = 1.37 - 5.86 + 6 = 1.51 > 0$
-  This root is also valid.
-
-Thus, the solution set is:
-
-$$
-x = 4 \pm 2\sqrt{2}
-$$
 :::
 
-::: {.callout-note collapse="true"}
-## Example 2: Solve for $x$: $\ln(x^2 - 1) = \ln(3x - 2)$
+### Example 16 — Solve $2^{2x}-3^{5x+3}=0$
 
-**Solution:**
+Solve $2^{2x}-3^{5x+3}=0$
 
-Equating the arguments:
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-16-prompt.svg" alt="Original setup for Example 16, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-$$
-x^2 - 1 = 3x - 2 \implies x^2 - 3x + 1 = 0
-$$
+**Solution**
 
-Using the quadratic formula:
+Rearrange to $2^{2x}=3^{5x+3}$. Both sides are positive for every real input, so take natural logs:
 
 $$
-x = \frac{3 \pm \sqrt{9 - 4}}{2} = \frac{3 \pm \sqrt{5}}{2}
+2x\ln2=(5x+3)\ln3.
 $$
 
-- For $x = \frac{3 + \sqrt{5}}{2} \approx 2.618$:
-  - $x^2 - 1 \approx 5.85 > 0$ and $3x - 2 \approx 5.85 > 0$ (Valid).
-- For $x = \frac{3 - \sqrt{5}}{2} \approx 0.382$:
-  - $x^2 - 1 \approx 0.146 - 1 = -0.854 < 0$ (Invalid, argument is negative!).
-
-Hence, the only valid solution is:
+Collect the $x$ terms:
 
 $$
-x = \frac{3 + \sqrt{5}}{2}
+x(2\ln2-5\ln3)=3\ln3.
 $$
+
+:::important
+
+$$
+x=\frac{\ln27}{\ln(4/243)}=\log_{4/243}27\approx-0.80254.
+$$
+
 :::
 
----
+### Example 17 — Solve $\log_x(x^2-3x+2)=2$
 
-## 1.9.2 Solving Exponential Equations
+Solve $\log_x(x^2-3x+2)=2$
 
-An **exponential equation** has the unknown variable in the exponent.
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-17-prompt.svg" alt="Original setup for Example 17, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-### Methods of Solution
+**Solution**
 
-1. **Equating Bases:** If $a^u = a^v$ with $a > 0, a \neq 1$, then $u = v$.
-2. **Quadratic-Form Substitution:** If equations involve terms like $a^{2x}$ and $a^x$, set $u = a^x$ to transform the equation into a standard quadratic:
-   $$
-   A(a^x)^2 + B(a^x) + C = 0 \implies A u^2 + B u + C = 0
-   $$
-   Solve for $u$, reject $u \le 0$ (since $a^x > 0$), and solve $a^x = u$ for $x$.
-3. **Taking Logarithms on Both Sides:** When bases cannot be made equal, take natural or common logarithms on both sides and apply the power law $\ln(a^x) = x \ln a$.
-
----
-
-::: {.callout-note collapse="true"}
-## Example 3: Solve the exponential equation $3^{x+1} - 2 \cdot 9^x + 9 = 0$
-
-**Solution:**
-
-Rewrite $9^x = (3^2)^x = (3^x)^2$ and $3^{x+1} = 3 \cdot 3^x$:
+The variable base requires $x>0$, $x\ne1$, and the argument must satisfy $x^2-3x+2>0$. Rewrite as an exponential relation:
 
 $$
-3 \cdot 3^x - 2(3^x)^2 + 9 = 0
+x^2=x^2-3x+2
+\quad\Longrightarrow\quad x=\frac23.
 $$
 
-Let $u = 3^x$ (where $u > 0$):
+At $x=2/3$ the base is positive and unequal to one, and the argument equals $4/9>0$. The solution is valid.
 
-$$
-3u - 2u^2 + 9 = 0 \implies 2u^2 - 3u - 9 = 0
-$$
+:::important
 
-Factor the quadratic equation:
+**Solution set:** $\{2/3\}$.
 
-$$
-(2u + 3)(u - 3) = 0
-$$
-
-This gives two candidates:
-1. $2u + 3 = 0 \implies u = -\frac{3}{2}$.  
-   Since $u = 3^x > 0$ for all real $x$, $3^x = -\frac{3}{2}$ has no real solution (rejected).
-2. $u - 3 = 0 \implies u = 3$.  
-   $$
-   3^x = 3^1 \implies x = 1
-   $$
-
-Thus, the unique real solution is **$x = 1$**.
 :::
 
-::: {.callout-note collapse="true"}
-## Example 4: Solve the exponential equation $2^x + 2^{-x} = 5$
+### Example 18 — Solve $\log x+\log(x-3)=1$
 
-**Solution:**
+Solve $\log x+\log(x-3)=1$
 
-Multiply the entire equation by $2^x$:
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-18-prompt.svg" alt="Original setup for Example 18, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-$$
-(2^x)^2 + 1 = 5 \cdot 2^x \implies (2^x)^2 - 5(2^x) + 1 = 0
-$$
+**Solution**
 
-Let $u = 2^x > 0$:
+*The printed page 25 repeats the label “Example 16” for this problem. We use the missing Example 18 number to keep the sequence unique.*
 
-$$
-u^2 - 5u + 1 = 0
-$$
+Both arguments must be positive: $x>0$ and $x-3>0$, so the original domain is $x>3$.
 
-Using the quadratic formula:
+Use the product rule and convert the common logarithm:
 
 $$
-u = \frac{5 \pm \sqrt{25 - 4}}{2} = \frac{5 \pm \sqrt{21}}{2}
+\log[x(x-3)]=1
+\quad\Longrightarrow\quad x(x-3)=10.
 $$
 
-Since both values are positive ($\sqrt{21} \approx 4.58 \implies \frac{5 \pm 4.58}{2} > 0$):
-
 $$
-2^x = \frac{5 \pm \sqrt{21}}{2}
+x^2-3x-10=(x-5)(x+2)=0.
 $$
 
-Taking base-2 logarithms (or natural logarithms):
+The candidates are $5$ and $-2$. Only $5$ belongs to $x>3$, as illustrated at the start of the lesson.
 
-$$
-x = \log_2\left(\frac{5 \pm \sqrt{21}}{2}\right) = \frac{\ln\left(\frac{5 \pm \sqrt{21}}{2}\right)}{\ln 2}
-$$
+:::important
+
+**Solution set:** $\{5\}$.
+
 :::
 
----
+## Exponential and logarithmic inequalities
 
-## 1.9.3 Solving Exponential and Logarithmic Inequalities
+A strictly increasing function preserves order: applying it to two ordered inputs does not change which is greater. A strictly decreasing function reverses order.
 
-### Monotonicity Rule for Inequalities
+| Base condition | Exponential inequality | Logarithmic inequality for $u,v>0$ |
+| :--- | :--- | :--- |
+| $a>1$ | $a^u\ge a^v\iff u\ge v$ | $\log_a u\ge\log_a v\iff u\ge v$ |
+| $0<a<1$ | $a^u\ge a^v\iff u\le v$ | $\log_a u\ge\log_a v\iff u\le v$ |
 
-When solving inequalities involving $a^x$ or $\log_a x$, the base $a$ determines whether the inequality sign is preserved or reversed:
+The same order rules apply to strict inequalities. If multiplying or dividing both sides by a negative number, also reverse the inequality sign. Always preserve original domain restrictions.
 
-- **When $a > 1$ (Increasing functions):**  
-  $$
-  a^u \le a^v \iff u \le v
-  $$
-  $$
-  \log_a u \le \log_a v \iff 0 < u \le v
-  $$
-  *(The inequality sign is **preserved**).*
+### Example 19 — Solve $2^{x+1}>5^x$
 
-- **When $0 < a < 1$ (Decreasing functions):**  
-  $$
-  a^u \le a^v \iff u \ge v
-  $$
-  $$
-  \log_a u \le \log_a v \iff u \ge v > 0
-  $$
-  *(The inequality sign is **reversed**).*
+Solve $2^{x+1}>5^x$
 
----
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-19-prompt.svg" alt="Original setup for Example 19, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-::: {.callout-note collapse="true"}
-## Example 5: Solve the inequality $\log_2(x - 1) \ge \log_2(5 - x)$
+**Solution**
 
-**Solution:**
+Both exponential expressions are defined and positive for every real $x$. Divide by $2^x>0$:
 
-1. **Find Domain Restrictions:** Both arguments must be strictly positive:
-   $$
-   x - 1 > 0 \implies x > 1
-   $$
-   $$
-   5 - x > 0 \implies x < 5
-   $$
-   Thus, the permissible domain is $x \in ]1, 5[$.
+$$
+2>\left(\frac52\right)^x.
+$$
 
-2. **Apply Inequality Property:** Since the base is $a = 2 > 1$, the function is strictly increasing, so the inequality sign is preserved:
-   $$
-   x - 1 \ge 5 - x \implies 2x \ge 6 \implies x \ge 3
-   $$
+Taking logs preserves the order because base 10 is increasing. Since $\log(5/2)>0$, dividing by it also preserves order:
 
-3. **Intersect with the Domain:**
-   $$
-   (x \ge 3) \cap (1 < x < 5) \implies 3 \le x < 5
-   $$
+$$
+\log2>x\log(5/2)
+\quad\Longrightarrow\quad
+x<\frac{\log2}{\log(5/2)}.
+$$
 
-Thus, the solution is **$x \in [3, 5[$**.
+:::important
+
+**Solution set:** $(-\infty,\log_{5/2}2)$, where the excluded endpoint is approximately $0.75647$.
+
 :::
 
-::: {.callout-note collapse="true"}
-## Example 6: Solve the inequality $2^x + 2^{1-x} \le 3$
+### Example 20 — Solve $\log(2x-1)\ge\log(5-3x)$
 
-**Solution:**
+Solve $\log(2x-1)\ge\log(5-3x)$
 
-Rewrite $2^{1-x} = \frac{2}{2^x}$:
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-20-prompt.svg" alt="Original setup for Example 20, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-$$
-2^x + \frac{2}{2^x} \le 3
-$$
+**Solution**
 
-Multiply both sides by $2^x > 0$:
+For real logarithms,
 
 $$
-(2^x)^2 + 2 \le 3 \cdot 2^x \implies (2^x)^2 - 3(2^x) + 2 \le 0
+2x-1>0,\quad 5-3x>0
+\quad\Longrightarrow\quad \frac12<x<\frac53.
 $$
 
-Let $u = 2^x$:
+The common logarithm increases, so the inequality becomes $2x-1\ge5-3x$, or $x\ge6/5$. Intersect with the domain.
 
-$$
-u^2 - 3u + 2 \le 0 \implies (u - 1)(u - 2) \le 0
-$$
+:::important
 
-The roots of the quadratic are $u = 1$ and $u = 2$. For the product to be non-positive, $u$ must lie between the roots:
+**Solution set:** $[6/5,5/3)$.
 
-$$
-1 \le u \le 2
-$$
-
-Substitute back $u = 2^x$:
-
-$$
-1 \le 2^x \le 2 \implies 2^0 \le 2^x \le 2^1
-$$
-
-Since base $2 > 1$, the inequality signs are preserved:
-
-$$
-0 \le x \le 1
-$$
-
-Thus, the solution is **$x \in [0, 1]$**.
 :::
+
+### Example 21 — Solve $\log_{7/9}(x^2-3x+2)\ge\log_{7/9}(2x-1)$
+
+Solve $\log_{7/9}(x^2-3x+2)\ge\log_{7/9}(2x-1)$
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-21-prompt.svg" alt="Original setup for Example 21, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+The first argument is $(x-1)(x-2)$; it is positive when $x<1$ or $x>2$. The second argument requires $x>1/2$. Therefore,
+
+$$
+D=(1/2,1)\cup(2,\infty).
+$$
+
+Because the base $7/9$ lies between zero and one, the logarithm decreases. Reverse the inequality:
+
+$$
+x^2-3x+2\le2x-1
+\quad\Longrightarrow\quad x^2-5x+3\le0.
+$$
+
+The quadratic has two roots, $r_-=\frac{5-\sqrt{13}}2$ and $r_+=\frac{5+\sqrt{13}}2$. It is non-positive between these roots, including the endpoints.
+
+![The common intervals of the original domain and quadratic solution produce the final inequality answer.](/academy/12th/math/01-graphical-representation-of-functions/figures/inequality-domain-intersection.svg)
+
+:::important
+
+**Solution set:**
+
+$$
+\left[\frac{5-\sqrt{13}}2,1\right)\cup
+\left(2,\frac{5+\sqrt{13}}2\right].
+$$
+
+:::
+
+The roots of the quadratic inequality remain allowed where the original logarithms exist, but $1$ and $2$ must remain excluded.
+
+:::practice-question{group="exercise-1-4" number="1"}
+
+:::practice-question{group="exercise-1-4" number="2"}
+
+*Textbook alignment: Unit 1, printed pp. 24–28, all seven worked problems 15–21 (second printed Example 16 normalized to 18).*

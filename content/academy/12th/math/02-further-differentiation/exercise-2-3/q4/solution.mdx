@@ -1,8 +1,40 @@
 ---
-title: "Exercise 2 3 — Question 4 (Solution)"
-description: "Worked solution for question 4."
+title: "Exercise 2.3 — Question 4 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 47–48"
 ---
 
-## Solution
+## Use the condition for a horizontal tangent
 
-### Question\n\nFind all points on the ellipse $x^2 - xy + y^2 = 1$ at which the tangent line is horizontal.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Implicit differentiation of $x^2-xy+y^2=1$ gives
+
+$$
+2x-y-xy'+2yy'=0.
+$$
+
+Collect the derivative terms:
+
+$$
+y'=\frac{y-2x}{2y-x}.
+$$
+
+For a horizontal tangent, the numerator is zero and the denominator is not:
+
+$$
+y=2x.
+$$
+
+Substitute in the original ellipse:
+
+$$
+x^2-2x^2+4x^2=1
+\implies 3x^2=1.
+$$
+
+So $x=\pm1/\sqrt3$ and $y=2x$. At both points $2y-x=3x\ne0$.
+
+![Rotated ellipse x squared minus xy plus y squared equals one, with two horizontal tangents at its highest and lowest points.](/academy/12th/math/02-further-differentiation/figures/ellipse-horizontal-tangents.svg)
+
+$$
+\boxed{\left(\frac1{\sqrt3},\frac2{\sqrt3}\right),\quad\left(-\frac1{\sqrt3},-\frac2{\sqrt3}\right)}.
+$$

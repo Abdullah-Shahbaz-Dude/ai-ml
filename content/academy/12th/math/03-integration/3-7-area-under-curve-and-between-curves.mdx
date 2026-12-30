@@ -1,251 +1,158 @@
 ---
-title: "3.8 Real-Life Applications of Definite Integrals"
-description: "Moment of inertia, rectilinear motion (displacement vs distance), average value of a function, and pharmacokinetic drug concentration AUC."
-order: 7
+title: "3.8 Applying Concepts of Integration to Real-Life World Problems"
+description: "Moment of inertia, rectilinear motion, average value and hypothetical concentration models."
+order: 8
+exercise: "exercise-3-7"
 ---
 
-## 3.8 Applications of Integration
+## 3.8 Applying Concepts of Integration to Real-Life World Problems
 
-Definite integration extends far beyond calculating static geometric areas. It is an indispensable tool in mechanics, biology, physics, and medicine to accumulate continuously varying rates of change.
+### 3.8.1 Moment of Inertia
 
----
+Distance from the rotation axis matters: a mass farther away contributes more rotational inertia.
 
-### 3.8.1 Moment of Inertia of Laminas
+![Two equal masses at different perpendicular distances from an axis; the contribution increases with squared distance.](/academy/12th/math/03-integration/figures/inertia-mass-strip.svg)
 
-The **moment of inertia** measures an object's resistance to rotational acceleration about a given axis.
+A particle of mass $m$ at perpendicular distance $r$ contributes $I=mr^2$. For a discrete system $I=\sum_i m_i r_i^2$; for continuous mass,
+$$
+\boxed{I=\int r^2\,dm}.
+$$
+If a body of mass $M$ has $I=MR^2$, then $R$ is its radius of gyration about that axis.
 
-For a uniform rectangular lamina of mass $M$ with dimensions $2a$ and $2b$, its moment of inertia about the line $OX$ (a line through its center and parallel to the side of length $2a$) is obtained by summing infinitesimal strips:
+### Example 66
+
+Find the moment of inertia of a uniform rod of length $2a$ and mass $M$ about a line through one end perpendicular to the rod.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-66-prompt.svg" alt="Given physical setup or quantity for Example 66; requested result unknown."}
+
+**Solution**
+
+The linear density is $M/(2a)$. A slice of length $dx$ at distance $x$ from the axis has mass $dm=Mdx/(2a)$.
 
 $$
-I = \int_{-a}^a \frac{M}{2a} \cdot \frac{b^2}{3} \, dx = \frac{Mb^2}{6a} \int_{-a}^a 1 \, dx = \frac{Mb^2}{6a}[x]_{-a}^a = \frac{Mb^2}{6a}(2a) = \frac{1}{3}Mb^2
-$$
-
-Hence, the moment of inertia of the rectangular lamina about a line through the centre and parallel to the side with length $2a$ is **$\frac{1}{3}Mb^2$**.
-
----
-
-### 3.8.2 Distance, Velocity, and Acceleration
-
-Suppose a particle moves along a straight coordinate line with position function $s(t)$, velocity function $v(t)$, and acceleration function $a(t)$.
-
-1. Since $s'(t) = v(t)$, the Fundamental Theorem of Calculus gives the **displacement**:
-   $$
-   \text{Displacement} = \int_{t_1}^{t_2} v(t) \, dt = [s(t)]_{t_1}^{t_2} = s(t_2) - s(t_1) \quad \dots (1)
-   $$
-
-2. Since $v'(t) = a(t)$, the Fundamental Theorem gives the **velocity change**:
-   $$
-   \int_{t_1}^{t_2} a(t) \, dt = v(t_2) - v(t_1) \quad \dots (2)
-   $$
-
-3. **Displacement vs. Total Distance:**
-   - When $v(t) \ge 0$, the particle moves forward (to the right).
-   - When $v(t) \le 0$, the particle moves backward (to the left).
-   
-   To compute the **total distance traveled**, we must integrate the particle's speed $|v(t)|$:
-   $$
-   \text{Total Distance} = \int_{t_1}^{t_2} |v(t)| \, dt
-   $$
-
-In terms of the areas bounded by the velocity curve and the time axis:
-$$
-\text{Displacement} = \int_{t_1}^{t_2} v(t) \, dt = A_1 - A_2 + A_3
-$$
-$$
-\text{Total Distance} = \int_{t_1}^{t_2} |v(t)| \, dt = A_1 + A_2 + A_3
+I=\frac{M}{2a}\int_0^{2a}x^2dx=\boxed{\tfrac43 Ma^2}
 $$
 
----
+### Example 67
 
-#### Example 68
+Find the moment of inertia of a uniform rectangular lamina about a line through its centre and parallel to a side.
 
-A particle moves along a straight line with acceleration $a(t) = 6t - 18\text{ m/s}^2$ and initial velocity $v(0) = 15\text{ m/s}$.
-1. Find the velocity function $v(t)$.
-2. Find the displacement of the particle during $0 \le t \le 3$.
-3. Find the total distance traveled during $0 \le t \le 3$.
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-67-prompt.svg" alt="Given physical setup or quantity for Example 67; requested result unknown."}
 
-**Solution:**
+**Solution**
 
-**(a) Find $v(t)$:**  
-Velocity is the indefinite integral of acceleration:
+For sides $2a,2b$ and mass $M$, choose the central axis parallel to the $2a$ side. A horizontal strip at distance $y$ has mass $dm=(M/(4ab))(2a)dy=Mdy/(2b)$.
+
 $$
-v(t) = \int a(t) \, dt = \int (6t - 18) \, dt = 3t^2 - 18t + c
-$$
-Using the initial condition $v(0) = 15$:
-$$
-15 = 3(0)^2 - 18(0) + c \implies c = 15
-$$
-Hence:
-$$
-v(t) = 3t^2 - 18t + 15
+I=\frac M{2b}\int_{-b}^b y^2dy=\boxed{\tfrac13Mb^2}
 $$
 
-**(b) Displacement on $0 \le t \le 3$:**
-$$
-\begin{aligned}
-S &= \int_0^3 (3t^2 - 18t + 15) \, dt \\
-&= [t^3 - 9t^2 + 15t]_0^3 \\
-&= [27 - 9(9) + 15(3)] - 0 \\
-&= 27 - 81 + 45 = -9\text{ m}
-\end{aligned}
-$$
-*This means the particle's net position is $9\text{ m}$ to the left of its starting location.*
+:::practice-question{group="exercise-3-7" number="1"}
 
-**(c) Total distance traveled on $0 \le t \le 3$:**  
-Factor the velocity expression to locate directional turning points:
-$$
-v(t) = 3(t^2 - 6t + 5) = 3(t - 1)(t - 5)
-$$
-- On $[0, 1]$: $v(t) \ge 0$ (moving to the right).
-- On $[1, 3]$: $v(t) \le 0$ (moving to the left).
 
-Split the integral at $t = 1$:
+### 3.8.2 Distance, Velocity, Acceleration
+
+A rate integrated over time gives the total change. Initial conditions recover the original function rather than only its change.
 $$
-\begin{aligned}
-\text{Distance} &= \int_0^3 |v(t)| \, dt = \int_0^1 v(t) \, dt + \int_1^3 (-v(t)) \, dt \\
-&= [t^3 - 9t^2 + 15t]_0^1 - [t^3 - 9t^2 + 15t]_1^3 \\
-&= [(1 - 9 + 15) - 0] - [(27 - 81 + 45) - (1 - 9 + 15)] \\
-&= 7 - [(-9) - 7] = 7 - (-16) = 7 + 16 = 23\text{ m}
-\end{aligned}
+s(t_2)-s(t_1)=\int_{t_1}^{t_2}v(t)dt,\qquad v(t_2)-v(t_1)=\int_{t_1}^{t_2}a(t)dt.
+$$
+![A signed velocity curve shows why displacement and distance differ.](/academy/12th/math/03-integration/figures/velocity-distance-sign.svg)
+
+Velocity can be negative, but speed is always nonnegative. Thus distance is $\int_{t_1}^{t_2}|v(t)|dt$, not just the signed integral.
+
+### Example 68
+
+A particle moves along a straight line with acceleration $a(t)=6t-18\ \mathrm{m/s^2}$ and initial velocity $v(0)=15\ \mathrm{m/s}$. (a) Find velocity. (b) Find displacement on $0\le t\le3$. (c) Find total distance on that interval.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-68-prompt.svg" alt="Given physical setup or quantity for Example 68; requested result unknown."}
+
+**Solution**
+
+Integrate acceleration with initial value; $v(t)=3t^2-18t+15=3(t-1)(t-5)$. For displacement integrate velocity. For distance split at its zero $t=1$ in the given interval.
+
+$$
+\begin{aligned}v(t)&=\boxed{3t^2-18t+15}\\\Delta s&=[t^3-9t^2+15t]_0^3=\boxed{-9\text{ m}}\\d&=[t^3-9t^2+15t]_0^1-[t^3-9t^2+15t]_1^3=\boxed{23\text{ m}}\end{aligned}
 $$
 
----
+:::practice-question{group="exercise-3-7" number="3"}
 
-#### Example 69: Growth Rate of Population
+### Example 69
 
-A town's population growth rate (in people per year) is given by:
-$$
-P'(t) = 5000 + 200t
-$$
-where $t$ is the number of years after 2020. In 2020 ($t = 0$), the population was $100,000$.
-1. Find the population function $P(t)$.
-2. What will the population be in 2030?
-3. Find the total population increase from 2022 to 2028.
+A town has population growth rate $P\prime(t)=5000+200t$ people/year, $t$ years after 2020. Initially the population is 100,000. (a) Find $P(t)$. (b) Find population in 2030. (c) Find increase from 2022 to 2028.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-69-prompt.svg" alt="Given physical setup or quantity for Example 69; requested result unknown."}
 
-**(a) Population function $P(t)$:**
+**Solution**
+
+Integrate the rate and use the initial population. Convert calendar years to time since 2020.
+
 $$
-P(t) = \int (5000 + 200t) \, dt = 5000t + 100t^2 + C
-$$
-Using $P(0) = 100,000$:
-$$
-100,000 = 0 + 0 + C \implies C = 100,000
-$$
-$$
-P(t) = 100,000 + 5000t + 100t^2
+\begin{aligned}P(t)&=\boxed{100000+5000t+100t^2}\\P(10)&=\boxed{160000}\\P(8)-P(2)&=146400-110400=\boxed{36000}\end{aligned}
 $$
 
-**(b) Population in 2030 ($t = 10$):**
-$$
-\begin{aligned}
-P(10) &= 100,000 + 5000(10) + 100(10)^2 \\
-&= 100,000 + 50,000 + 10,000 = 160,000\text{ people}
-\end{aligned}
-$$
-
-**(c) Population increase from 2022 ($t_1 = 2$) to 2028 ($t_2 = 8$):**
-$$
-\text{Increase} = P(8) - P(2) = \int_2^8 P'(t) \, dt
-$$
-$$
-P(8) = 100,000 + 5000(8) + 100(64) = 100,000 + 40,000 + 6,400 = 146,400
-$$
-$$
-P(2) = 100,000 + 5000(2) + 100(4) = 100,000 + 10,000 + 400 = 110,400
-$$
-$$
-\text{Increase} = 146,400 - 110,400 = 36,000\text{ people}
-$$
-
----
 
 ### 3.8.3 Average Value of a Function
 
-> **Definition:** If $f$ is continuous on $[a, b]$, its **average value** (or mean value) on $[a, b]$ is:
-> $$
-> f_{\text{av}} = \frac{1}{b - a} \int_a^b f(x) \, dx
-> $$
+The average height is the constant height of a rectangle with the same signed area over the interval.
 
----
+![A rectangle and variable-height region have equal area over the same width.](/academy/12th/math/03-integration/figures/average-value-equivalent-rectangle.svg)
 
-#### Example 70
-
-Find the average value of the function $f(x) = x^2 + 2$ over the interval $[-1, 2]$.
-
-**Solution:**
-
-Here $a = -1$ and $b = 2$:
-
+For continuous $f$ and $a<b$,
 $$
-\begin{aligned}
-f_{\text{av}} &= \frac{1}{2 - (-1)} \int_{-1}^2 (x^2 + 2) \, dx \\
-&= \frac{1}{3} \left[\frac{x^3}{3} + 2x\right]_{-1}^2 \\
-&= \frac{1}{3} \left[\left(\frac{8}{3} + 4\right) - \left(-\frac{1}{3} - 2\right)\right] \\
-&= \frac{1}{3} \left[\frac{8}{3} + \frac{1}{3} + 4 + 2\right] \\
-&= \frac{1}{3}(3 + 6) = 3
-\end{aligned}
+\boxed{f_{\mathrm{av}}=\frac1{b-a}\int_a^b f(x)dx}.
 $$
 
-Thus, the average value of $f(x) = x^2 + 2$ over $[-1, 2]$ is **$3$**.
+### Example 70
 
----
+Find the average value of $f(x)=x^2+2$ on $[-1,2]$.
 
-#### Example 71
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-70-prompt.svg" alt="Given physical setup or quantity for Example 70; requested result unknown."}
 
-A temperature sensor moves slowly along a $10$-meter track, continuously measuring temperature. The temperature at position $x$ is given by $T(x) = 20 + x$ ($^\circ\text{C}$). Find the average temperature measured by the sensor from $x = 0$ to $x = 10$ meters.
+**Solution**
 
-**Solution:**
+Divide the integral by the interval length 3.
 
 $$
-\begin{aligned}
-T_{\text{av}} &= \frac{1}{10 - 0} \int_0^{10} (20 + x) \, dx \\
-&= \frac{1}{10} \left[20x + \frac{x^2}{2}\right]_0^{10} \\
-&= \frac{1}{10} \left[20(10) + \frac{100}{2} - 0\right] \\
-&= \frac{1}{10}(200 + 50) = 25^\circ\text{C}
-\end{aligned}
+\frac13[x^3/3+2x]_{-1}^2=\boxed{3}
 $$
 
----
+### Example 71
+
+A temperature sensor moves along a 10-metre track, measuring $T(x)=20+x$ in degrees Celsius. Find the average temperature on $0\le x\le10$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-71-prompt.svg" alt="Given physical setup or quantity for Example 71; requested result unknown."}
+
+**Solution**
+
+Average with respect to position (uniform spatial weighting).
+
+$$
+\frac1{10}[20x+x^2/2]_0^{10}=\boxed{25\ ^\circ\mathrm C}
+$$
+
+:::practice-question{group="exercise-3-7" number="8"}
+
 
 ### 3.8.4 Drug Dosage Required by Integrating Concentration
 
-In pharmacokinetics, administering a medication creates a blood plasma drug concentration $C(t)$ that varies over time:
-- **Drug Concentration $C(t)$:** The concentration of active drug in the bloodstream at time $t$.
-- **Minimum Inhibitory Concentration (MIC):** The minimum concentration threshold required to suppress bacterial proliferation.
-- **Area Under the Curve (AUC):** The definite integral of drug concentration over time, representing **total drug exposure**:
-  $$
-  \text{AUC} = \int_{t_1}^{t_2} C(t) \, dt
-  $$
-
----
-
-#### Example 72: Basic AUC Calculation
-
-A patient is given an intravenous dose of an antibiotic. The blood concentration over time is modeled by:
+In the textbook's hypothetical model, concentration $C(t)$ decreases after a dose. The **area under the curve (AUC)** measures integrated concentration over a time interval:
 $$
-C(t) = 8e^{-0.15t}\text{ mg/L}, \quad \text{where } t \text{ is in hours}
+AUC=\int_{t_1}^{t_2} C(t)dt.
 $$
-1. Find the total drug exposure (AUC) from $t = 0$ to $t = 6$ hours.
-2. Find the AUC from $t = 0$ to infinity ($\infty$).
-3. If the minimum required total exposure over the first $6$ hours is $40\text{ mg}\cdot\text{hr/L}$, is the exposure from this dose sufficient?
+Its units are concentration multiplied by time, such as mg·h/L. A stated threshold can be compared to a modeled quantity. AUC alone does not determine whether a medicine is clinically effective or safe; real dose and interval decisions require a qualified healthcare professional. The following problems are mathematical examples using invented parameters.
 
-**Solution:**
+### Example 72
 
-**(a) AUC from $t = 0$ to $t = 6$:**
+A textbook model for blood concentration following an intravenous dose is $C(t)=8e^{-0.15t}$ mg/L, time in hours. (a) Calculate AUC over 0–6 hours. (b) Calculate AUC to infinity. (c) Compare the first result with a stated threshold of 40 mg·h/L.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-72-prompt.svg" alt="Given physical setup or quantity for Example 72; requested result unknown."}
+
+**Solution**
+
+In this hypothetical arithmetic model, integrate concentration over time. For the infinite limit, the exponential tends to zero. This is a mathematics exercise, not a treatment decision.
+
 $$
-\begin{aligned}
-\text{AUC}_{0 \to 6} &= \int_0^6 8e^{-0.15t} \, dt \\
-&= 8 \left[\frac{e^{-0.15t}}{-0.15}\right]_0^6 = \frac{8}{-0.15}(e^{-0.9} - e^0) \\
-&= \frac{8}{0.15}(1 - e^{-0.9}) \approx 53.333 \times (1 - 0.4066) \approx 31.65\text{ mg}\cdot\text{hr/L}
-\end{aligned}
+\begin{aligned}AUC_{0,6}&=\frac8{0.15}(1-e^{-0.9})\approx\boxed{31.65\ \mathrm{mg\,h/L}}\\AUC_{0,\infty}&=\frac8{0.15}\approx\boxed{53.33\ \mathrm{mg\,h/L}}\\31.65&<40\quad\text{(model threshold not met)}\end{aligned}
 $$
 
-**(b) AUC from $t = 0$ to $\infty$:**
-$$
-\text{AUC}_{0 \to \infty} = \int_0^\infty 8e^{-0.15t} \, dt = \frac{8}{0.15}(1 - 0) \approx 53.33\text{ mg}\cdot\text{hr/L}
-$$
-
-**(c) Sufficiency evaluation:**  
-The actual AUC over the first $6$ hours ($31.65\text{ mg}\cdot\text{hr/L}$) is strictly less than the required minimum of $40\text{ mg}\cdot\text{hr/L}$.  
-**Conclusion:** No, this single dose is insufficient for a $6$-hour treatment.
+:::practice-question{group="exercise-3-7" number="12"}

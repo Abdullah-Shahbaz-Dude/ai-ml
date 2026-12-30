@@ -1,8 +1,135 @@
 ---
 title: "Exercise 8.2 — Question 1 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+Apply bisection and verify three-decimal rounding.
 
-Coming soon.
+### Part (i)
+
+$$
+f(x)=x^2\sin x-1
+$$
+
+$$
+f(1)\approx-0.158529,\quad f(2)\approx2.63719
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&1.0000000&2.0000000&1.5000000&1.2443637\\2&1.0000000&1.5000000&1.2500000&0.4827885\\3&1.0000000&1.2500000&1.1250000&0.1419324\\4&1.0000000&1.1250000&1.0625000&-0.0138158\\5&1.0625000&1.1250000&1.0937500&0.0627294\\6&1.0625000&1.0937500&1.0781250&0.0241177\\7&1.0625000&1.0781250&1.0703125&0.0050654\\8&1.0625000&1.0703125&1.0664062&-0.0043967\\9&1.0664062&1.0703125&1.0683594&0.0003290\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(1.0675)\,f(1.0685)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 1.068}
+$$
+
+### Part (ii)
+
+$$
+f(x)=3x-\cos x-1
+$$
+
+$$
+f(0)\approx-2,\quad f(1)\approx1.459698
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&0.0000000&1.0000000&0.5000000&-0.3775826\\2&0.5000000&1.0000000&0.7500000&0.5183111\\3&0.5000000&0.7500000&0.6250000&0.0640369\\4&0.5000000&0.6250000&0.5625000&-0.1584245\\5&0.5625000&0.6250000&0.5937500&-0.0475985\\6&0.5937500&0.6250000&0.6093750&0.0081191\\7&0.5937500&0.6093750&0.6015625&-0.0197649\\8&0.6015625&0.6093750&0.6054688&-0.0058292\\9&0.6054688&0.6093750&0.6074219&0.0011434\\10&0.6054688&0.6074219&0.6064453&-0.0023433\\11&0.6064453&0.6074219&0.6069336&-0.0006000\\12&0.6069336&0.6074219&0.6071777&0.0002717\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(0.6065)\,f(0.6075)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 0.607}
+$$
+
+### Part (iii)
+
+$$
+f(x)=x^4-2x-10
+$$
+
+$$
+f(1)\approx-11,\quad f(2)\approx2
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&1.0000000&2.0000000&1.5000000&-7.9375000\\2&1.5000000&2.0000000&1.7500000&-4.1210938\\3&1.7500000&2.0000000&1.8750000&-1.3903809\\4&1.8750000&2.0000000&1.9375000&0.2168121\\5&1.8750000&1.9375000&1.9062500&-0.6080770\\6&1.9062500&1.9375000&1.9218750&-0.2010431\\7&1.9218750&1.9375000&1.9296875&0.0065209\\8&1.9218750&1.9296875&1.9257812&-0.0976006\\9&1.9257812&1.9296875&1.9277344&-0.0456249\\10&1.9277344&1.9296875&1.9287109&-0.0195733\\11&1.9287109&1.9296875&1.9291992&-0.0065315\\12&1.9291992&1.9296875&1.9294434&-0.0000067\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(1.9285)\,f(1.9295)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 1.929}
+$$
+
+### Part (iv)
+
+$$
+f(x)=x^3-3x-10
+$$
+
+$$
+f(2)\approx-8,\quad f(3)\approx8
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&2.0000000&3.0000000&2.5000000&-1.8750000\\2&2.5000000&3.0000000&2.7500000&2.5468750\\3&2.5000000&2.7500000&2.6250000&0.2128906\\4&2.5000000&2.6250000&2.5625000&-0.8610840\\5&2.5625000&2.6250000&2.5937500&-0.3316956\\6&2.5937500&2.6250000&2.6093750&-0.0613136\\7&2.6093750&2.6250000&2.6171875&0.0753093\\8&2.6093750&2.6171875&2.6132812&0.0068782\\9&2.6093750&2.6132812&2.6113281&-0.0272476\\10&2.6113281&2.6132812&2.6123047&-0.0101922\\11&2.6123047&2.6132812&2.6127930&-0.0016589\\12&2.6127930&2.6132812&2.6130371&0.0026092\\13&2.6127930&2.6130371&2.6129150&0.0004751\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(2.6125)\,f(2.6135)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 2.613}
+$$

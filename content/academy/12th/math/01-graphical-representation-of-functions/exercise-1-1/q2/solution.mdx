@@ -1,15 +1,65 @@
 ---
-title: "Exercise 1 1 — Question 2 (Solution)"
-description: "Worked solution for question 2."
+title: "Exercise 1.1 — Question 2"
+description: "Recover the functions in both textbook diagrams."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+## Part (i)
 
-### Explanation
+### Step-by-step solution
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
+![The textbook graph has roots −2 and 1 and marked point (3/2, −7/4).](/academy/12th/math/01-graphical-representation-of-functions/figures/q2-i.svg)
+
+There are two distinct roots, $h=-2$ and $k=1$, so the equation has the form
+
+$$
+y=a(x+2)(x-1).
+$$
+
+Use the actual labeled point $\left(\frac32,-\frac74\right)$:
+
+$$
+-\frac74=a\left(\frac32+2\right)\left(\frac32-1\right)
+=\frac74a\quad\Longrightarrow\quad a=-1.
+$$
+
+:::important
+
+**Final answer**
+
+$$
+y=-(x+2)(x-1)=-x^2-x+2.
+$$
+
 :::
 
-*Add the detailed solution here.*
+**Check:** its roots are $-2,1$; at $x=3/2$ it equals $-7/4$, and it opens downward.
+
+## Part (ii)
+
+### Step-by-step solution
+
+![The textbook graph has repeated root 2 and point (1, 1).](/academy/12th/math/01-graphical-representation-of-functions/figures/q2-ii.svg)
+
+The curve touches the axis at $(2,0)$ without crossing, so $2$ is a repeated root.
+
+$$
+y=a(x-2)^2.
+$$
+
+Substitute the indicated point $(1,1)$:
+
+$$
+1=a(1-2)^2=a\quad\Longrightarrow\quad a=1.
+$$
+
+:::important
+
+**Final answer**
+
+$$
+y=(x-2)^2=x^2-4x+4.
+$$
+
 :::
+
+**Check:** $f(2)=0$ and $f(1)=1$. The square and positive coefficient give the upward opening.

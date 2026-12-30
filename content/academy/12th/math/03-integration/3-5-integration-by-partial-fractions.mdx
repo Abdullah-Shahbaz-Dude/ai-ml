@@ -1,26 +1,33 @@
 ---
 title: "3.5 Integration by Using Partial Fractions"
-description: "Decomposition into linear and quadratic factors across the four rational cases."
+description: "Choose the appropriate integration rule after partial-fraction decomposition."
 order: 5
+exercise: "exercise-3-4"
 ---
 
 ## 3.5 Integration by Using Partial Fractions
 
-If $P(x), Q(x)$ are polynomial functions and the denominator $Q(x)$ ($x \neq 0$), in the rational function $\frac{P(x)}{Q(x)}$, can be factorized into linear and quadratic (irreducible) factors, then the rational function $\frac{P(x)}{Q(x)}$ is written as a sum of simpler rational functions, each of which can be integrated by methods already known to us.
+In Class 11 Chapter 5 we decomposed complicated rational expressions into simpler fractions. Now each simpler fraction becomes a familiar integral.
 
-Here, we will give examples of the following four cases when the denominator $Q(x)$ contains:
-- **Case-I:** Non-repeated linear factors.
-- **Case-II:** Repeated and non-repeated linear factors.
-- **Case-III:** Linear and non-repeated irreducible quadratic factors.
-- **Case-IV:** Linear and repeated irreducible quadratic factors.
+![A linear denominator leads to a logarithm; a quadratic denominator can lead to a logarithm and an arctangent.](/academy/12th/math/03-integration/figures/partial-fraction-integration-flow.svg)
+
+For $P(x)/Q(x)$, start where $Q(x)\ne0$. Divide first if the numerator degree is at least the denominator degree. Factor the remaining denominator over the reals; use a constant numerator above each linear power and a linear numerator above each irreducible quadratic power. Then integrate term by term. Denominator zeros stay outside the original domain even when a common factor cancels.
+
+- Case I: Non-repeated linear factors.
+- Case II: Repeated and non-repeated linear factors.
+- Case III: Linear and non-repeated irreducible quadratic factors.
+- Case IV: Linear and repeated irreducible quadratic factors.
 
 **Case-I:** Integration of $\int \frac{P(x)}{Q(x)} dx$ where $Q(x)$ has non-repeated linear factors
 
-#### Example 40
+### Example 40
 
 Integrate $\int \frac{3x - 2}{x(x - 1)(x - 2)} dx$
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-40-prompt.svg" alt="Given integrand on a representative interval for Example 40, before decomposition."}
+
+**Solution**
+
 $$
 \int \frac{3x - 2}{x(x - 1)(x - 2)} dx
 $$
@@ -53,13 +60,19 @@ $$
 = -\int \frac{1}{x} dx - \int \frac{1}{x - 1} dx + 2 \int \frac{1}{x - 2} dx = -\ln|x| - \ln|x - 1| + 2\ln|x - 2| + c
 $$
 
+:::practice-question{group="exercise-3-4" number="6"}
+
 **Case-II:** Integration of $\int \frac{P(x)}{Q(x)} dx$ where $Q(x)$ has repeated linear factors:
 
-#### Example 41
+### Example 41
 
 Evaluate $\int \frac{6x - 10}{(x + 1)(x - 3)^2} dx$
 
-**Solution:** Let $\frac{6x - 10}{(x + 1)(x - 3)^2} = \frac{A}{x + 1} + \frac{B}{x - 3} + \frac{C}{(x - 3)^2}$.
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-41-prompt.svg" alt="Given integrand on a representative interval for Example 41, before decomposition."}
+
+**Solution**
+
+Let $\frac{6x - 10}{(x + 1)(x - 3)^2} = \frac{A}{x + 1} + \frac{B}{x - 3} + \frac{C}{(x - 3)^2}$.
 
 Multiplying both sides by $(x + 1)(x - 3)^2$:
 $$
@@ -96,13 +109,18 @@ $$
 = \ln|x - 3| - \ln|x + 1| + 2 \frac{(x - 3)^{-1}}{-1} + c = \ln\left|\frac{x - 3}{x + 1}\right| - \frac{2}{x - 3} + c
 $$
 
+:::practice-question{group="exercise-3-4" number="9"}
+
 **Case-III:** Integration of $\int \frac{P(x)}{Q(x)} dx$ where $Q(x)$ has at least one non-repeated irreducible quadratic factor.
 
-#### Example 42
+### Example 42
 
 Find $\int \frac{5x^2 + 3x + 2}{(x + 1)(x^2 + 1)} dx$
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-42-prompt.svg" alt="Given integrand on a representative interval for Example 42, before decomposition."}
+
+**Solution**
+
 $$
 \frac{5x^2 + 3x + 2}{(x + 1)(x^2 + 1)} = \frac{A}{x + 1} + \frac{Bx + C}{x^2 + 1}
 $$
@@ -137,13 +155,18 @@ $$
 = 2\ln|x + 1| + \frac{3}{2} \ln|x^2 + 1| + c = 2\ln|x + 1| + \frac{3}{2} \ln(x^2 + 1) + c
 $$
 
+:::practice-question{group="exercise-3-4" number="11"}
+
 **Case-IV:** Integration of $\int \frac{P(x)}{Q(x)} dx$ where $Q(x)$ has repeated irreducible quadratic factors:
 
-#### Example 43
+### Example 43
 
 Evaluate $\int \frac{x^3 + 2x + 1}{(x^2 + 1)^2} dx$
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-43-prompt.svg" alt="Given integrand on a representative interval for Example 43, before decomposition."}
+
+**Solution**
+
 $$
 \frac{x^3 + 2x + 1}{(x^2 + 1)^2} = \frac{x^3 + x + x + 1}{(x^2 + 1)^2} = \frac{x(x^2 + 1) + x + 1}{(x^2 + 1)^2} = \frac{x(x^2 + 1)}{(x^2 + 1)^2} + \frac{x + 1}{(x^2 + 1)^2}
 $$
@@ -183,3 +206,5 @@ $$
 $$
 = \frac{1}{2} \ln(x^2 + 1) + \frac{1}{2} \tan^{-1} x + \frac{x - 1}{2(x^2 + 1)} + c
 $$
+
+:::practice-question{group="exercise-3-4" number="13"}

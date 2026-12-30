@@ -46,8 +46,8 @@ export function collectAcademicCatalog(topics: ChapterTopicBundle[] = [], extra:
 }
 
 type Identity = { gradeLabel: string; subject: string; chapter: string };
-function Heading({ identity, title, description }: { identity: Identity; title: string; description?: string }) {
-  return <header className={styles.studioHeader}><p className={styles.breadcrumb}>Academy <span>›</span> Class {identity.gradeLabel} <span>›</span> {identity.subject} <span>›</span> {identity.chapter}</p><h1 className={styles.studioTitle}>{title}</h1>{description && <p className={styles.meta}>{description}</p>}</header>;
+function Heading({ identity, title, description, anchorId }: { identity: Identity; title: string; description?: string; anchorId?: string }) {
+  return <header className={styles.studioHeader}><p className={styles.breadcrumb}>Academy <span>›</span> Class {identity.gradeLabel} <span>›</span> {identity.subject} <span>›</span> {identity.chapter}</p><h1 id={anchorId} className={styles.studioTitle + " scroll-mt-24"}>{title}</h1>{description && <p className={styles.meta}>{description}</p>}</header>;
 }
 function Md({ markdown }: { markdown: string }) {
   return <AcademyLessonMarkdownClient variant="academic" markdown={markdown} />;
@@ -95,6 +95,19 @@ function ExamplesInFlow({ markdown, catalog, basePath, topic }: { markdown: stri
 export function AcademicChapterReader({ identity, chapterTopics, topic, markdown, examples, explanationMarkdown, exerciseSlug, exerciseQuestions, exerciseMarkdown, basePath, navigateSection, onOpenPractice, canPractice, lab, questionCatalog }: { identity: Identity; chapterTopics: ChapterTopicBundle[]; topic: string; markdown: string; examples: AcademyWorkedExample[]; explanationMarkdown?: string | null; exerciseSlug?: string | null; exerciseQuestions?: ExerciseQuestion[] | null; exerciseMarkdown?: string | null; basePath: string; navigateSection: (slug: string, href: string) => boolean; onOpenPractice: () => void; canPractice: boolean; lab?: ReactNode; questionCatalog?: AcademicCatalog }) {
   const index = chapterTopics.findIndex(item => item.slug === topic);
   const current = chapterTopics[index];
+  const sectionTitle = current?.title ?? topic;
+  // Suppress only a leading heading that repeats the reader title, allowing a printed section number on one side. Keep its original anchor on the H1.
+  const leadingHeading = markdown.match(/^\s*#{1,6}[ \t]+([^\r\n]+)\r?\n/);
+  const printedTitle = leadingHeading?.[1]?.trim() ?? "";
+  const sectionNumber = /^\d+(?:\.\d+)+[ \t]+/;
+  const withoutNumber = (value: string) => slugifyHeading(value.replace(sectionNumber, ""));
+  const matchingHeading = !!leadingHeading && (
+    slugifyHeading(printedTitle) === slugifyHeading(sectionTitle) ||
+    (sectionNumber.test(printedTitle) !== sectionNumber.test(sectionTitle) && withoutNumber(printedTitle) === withoutNumber(sectionTitle))
+  );
+  const title = matchingHeading && sectionNumber.test(printedTitle) ? printedTitle : sectionTitle;
+  const lessonMarkdown = matchingHeading && leadingHeading ? markdown.slice(leadingHeading[0].length) : markdown;
+  const titleAnchor = matchingHeading ? slugifyHeading(printedTitle) : undefined;
   const previous = chapterTopics[index-1], next = chapterTopics[index+1];
   const externalExamples = !/^#{2,4}\s+Example[s]?\b/im.test(markdown) ? examples : [];
   const hasInlineExercises = /^#{1,4}\s+(?:Complete\s+Solutions\s+to\s+)?(?:Review\s+)?Exercise/i.test(markdown);
@@ -105,8 +118,8 @@ export function AcademicChapterReader({ identity, chapterTopics, topic, markdown
     return () => {cancelAnimationFrame(frame); window.removeEventListener("hashchange", sync);};
   }, [topic]);
   return <section className={styles.studio} aria-label="Academic lesson guide">
-    <Heading identity={identity} title={current?.title ?? topic} description={index >= 0 ? `Section ${index+1} of ${chapterTopics.length}` : undefined}/>
-    <article id="unified-theory" className="quarto-cosmo-article w-full max-w-none break-words"><ExamplesInFlow markdown={markdown} catalog={questionCatalog} basePath={basePath} topic={topic}/></article>
+    <Heading identity={identity} title={title} anchorId={titleAnchor} description={index >= 0 ? `Section ${index+1} of ${chapterTopics.length}` : undefined}/>
+    <article id="unified-theory" className="quarto-cosmo-article w-full max-w-none break-words"><ExamplesInFlow markdown={lessonMarkdown} catalog={questionCatalog} basePath={basePath} topic={topic}/></article>
     {explanationMarkdown && <details id="unified-explanation" className={styles.optionalTheory}><summary><span className={styles.optionalTitle}>Further understanding</span><span className={styles.optionalTag}>Optional</span><Chevron/></summary><div className={styles.optionalTheoryContent}><Md markdown={explanationMarkdown}/></div></details>}
     {lab && <section id="unified-lab"><h2 className={styles.sectionHeading}>Interactive simulation</h2>{lab}</section>}
     {externalExamples.length > 0 && <section id="unified-examples" className={styles.sectionExercise}><h2 className={styles.sectionHeading}>Worked examples</h2>{externalExamples.map(ex => <Row key={ex.id} id={ex.id} label={ex.title} statement={ex.solution ? ex.statement : ""} kind="example" visual={ex.questionVisual}><Md markdown={ex.solution ?? ex.fullMarkdown}/></Row>)}</section>}

@@ -1,276 +1,119 @@
 ---
-title: "10.2 General and Graphical Solutions of Trigonometric Equations"
-description: "Graphical solutions of transcendental trigonometric equations, visual approximations of roots, and real-life modeling of optical angles and projectile trajectories."
+title: "10.2 Graphical Solution of Trigonometric Equation"
+description: "Trigonometric equations, visual interpretation and verified solutions."
 order: 2
-exercise: exercise-10-2
 ---
 
-## 10.2 Graphical Solution of Trigonometric Equations
+## 10.2 Graphical Solution of Trigonometric Equation
 
-The graphical solution of trigonometric equations involves plotting the graphs of both sides of the equation on the same coordinate axes and identifying their **points of intersection**. Each point where the curves intersect represents a valid solution to the equation.
+In the previous section, we isolated ratios and used identities. Some equations combine an angle with a trigonometric value, such as $\sin x=x/2$, and do not simplify to an elementary exact expression.
 
-When dealing with trigonometric equations of the form:
-$$
-f(x) = g(x)
-$$
-it can be challenging to find exact analytical solutions using elementary algebra, especially when algebraic terms (such as $x, x^2,$ or linear functions) are mixed with transcendental circular functions (e.g., $\sin x = \frac{x}{2}$ or $\cos x = \frac{x}{8}$). 
+Draw the two sides as curves on the same coordinate axes: $y=f(x)$ and $y=g(x)$. At each intersection, they have equal height for the same input x, so the x-coordinate solves the equation. An x-intercept is not required unless one side is zero.
 
-In these cases, graphical methods serve as a valuable alternative:
-* By plotting $y = f(x)$ and $y = g(x)$ on the coordinate plane, we visually observe their points of intersection.
-* The $x$-coordinates of these intersection points are the real roots that satisfy $f(x) = g(x)$.
-* This graphical approach not only determines the exact number of real solutions in a given interval, but also provides intuitive geometric insight into the behavior of the functions.
-
----
-
-## Solved Graphical Examples
+Select the given interval. If there is no interval, use known bounds of sine and cosine to restrict the search where possible. Draw separate branches at tangent or secant poles; a vertical asymptote cannot be a solution. Numerical refinement may then improve the graph's read-off precision.
 
 ### Example 4
 
-**Solve the equation $\sin x = \frac{x}{2}$ graphically over the interval $[-\pi, \pi]$.**
+Solve $\sin x=x/2$ graphically on $[-\pi,\pi]$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-4-prompt.svg" alt="Given equation or geometric setup in Example 4; determine the requested solution."}
 
-To find the values of $x$ that satisfy $\sin x = \frac{x}{2}$, we identify the points where the graphs of $y = \sin x$ and $y = \frac{x}{2}$ intersect.
+**Solution**
 
-```
-       y ^
-         |          /  y = x/2
-       1 +         / . 
-         |  _.-""-._/ 
-       0 +-(---*---)----> x
-         |  "-._.-" \
-      -1 +       /   \   y = sin(x)
-         |      /
-```
+Plot sine and the line with slope 1/2 (not slope 1).
 
-From the graph over the interval $[-\pi, \pi]$, we observe that the line $y = \frac{x}{2}$ and the sine wave $y = \sin x$ intersect at three distinct points:
-1. $x \approx -1.89\text{ radians}$
-2. $x = 0\text{ radians}$ (the origin)
-3. $x \approx 1.89\text{ radians}$
+![Original coordinate plot with intersections labelled.](/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-4-intersections.svg)
 
-Thus, the solutions to $\sin x = \frac{x}{2}$ in $[-\pi, \pi]$ are:
+Read the intersection x-coordinates in radians; independent numerical refinement gives
+
 $$
-x = -1.89, \quad 0, \quad \text{or} \quad 1.89\text{ radians}
+\boxed{x\approx -1.895,\ 0.000,\ 1.895}
 $$
-
-> **Note**
-> The exact values can be refined using numerical methods (e.g. Newton-Raphson), but the graphical approach provides a clear visual approximation and confirms the root count.
-
----
 
 ### Example 5
 
-**Solve the equation $\cos x = \frac{x}{8}$ graphically.**
+Solve $\cos x=x/8$ graphically.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-5-prompt.svg" alt="Given equation or geometric setup in Example 5; determine the requested solution."}
 
-To find the values of $x$ that satisfy $\cos x = \frac{x}{8}$, we identify the points where the graphs of $y = \cos x$ and $y = \frac{x}{8}$ intersect.
+**Solution**
 
-First, determine the relevant domain from the range of the cosine function:
+Since $|\cos x|\le1$, any root satisfies $|x|\le8$. The origin is not an intersection: $\cos0=1\ne0$.
+
+![Original coordinate plot with intersections labelled.](/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-5-intersections.svg)
+
+Read the intersection x-coordinates in radians; independent numerical refinement gives
+
 $$
--1 \le \cos x \le 1 \implies -1 \le \frac{x}{8} \le 1 \implies -8 \le x \le 8
+\boxed{x\approx -4.165,\ -1.797,\ 1.395,\ 5.464,\ 6.831}
 $$
-
-Since $|x/8| > 1$ for $|x| > 8$, no intersection can exist outside $[-8, 8]$.
-
-Plotting both functions over the interval $[-8, 8]$, we observe that the line $y = \frac{x}{8}$ cuts the oscillating cosine curve at **six distinct points**:
-$$
-x \approx -4.16, \quad -1.8, \quad 0, \quad 1.39, \quad 5.46, \quad \text{and} \quad 6.82\text{ radians}
-$$
-
----
 
 ### Example 6
 
-**Solve the equation $\tan x = \frac{x}{2}$ graphically in $\left[-\frac{3\pi}{2}, \frac{3\pi}{2}\right]$.**
+Solve $\tan x=x/2$ graphically on $[-3\pi/2,3\pi/2]$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-6-prompt.svg" alt="Given equation or geometric setup in Example 6; determine the requested solution."}
 
-We plot $y = \tan x$ and $y = \frac{x}{2}$ across the three branches of the tangent function in the interval $\left[-\frac{3\pi}{2}, \frac{3\pi}{2}\right]$ (with vertical asymptotes at $x = \pm \frac{\pi}{2}$).
+**Solution**
 
-The curves intersect at **three points** within the interval:
+The endpoints and internal poles are excluded. Do not draw a connecting curve across them.
+
+![Original coordinate plot with intersections labelled.](/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-6-intersections.svg)
+
+Vertical dashed lines mark excluded asymptotes. Read the intersection x-coordinates in radians; independent numerical refinement gives
+
 $$
-x \approx -4.27, \quad 0, \quad \text{and} \quad 4.27\text{ radians}
+\boxed{x\approx -4.275,\ 0.000,\ 4.275}
 $$
-
----
 
 ### Example 7
 
-**Solve the equation $3\cos x = 2\sin x - 1$ graphically in $[-2\pi, 2\pi]$.**
+Solve $3\cos x=2\sin x-1$ graphically on $[-2\pi,2\pi]$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-7-prompt.svg" alt="Given equation or geometric setup in Example 7; determine the requested solution."}
 
-To find the values of $x$ that satisfy $3\cos x = 2\sin x - 1$, we plot:
-$$
-y = 3\cos x \quad \text{and} \quad y = 2\sin x - 1
-$$
-over the interval $[-2\pi, 2\pi]$.
+**Solution**
 
-The two sinusoidal waves intersect at **four points** within $[-2\pi, 2\pi]$:
-$$
-x \approx -5.02, \quad -2.43, \quad 1.26, \quad \text{and} \quad 3.84\text{ radians}
-$$
+Both curves repeat every full turn. Plot the two periods.
 
----
+![Original coordinate plot with intersections labelled.](/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-7-intersections.svg)
+
+Read the intersection x-coordinates in radians; independent numerical refinement gives
+
+$$
+\boxed{x\approx -5.019,\ -2.440,\ 1.264,\ 3.843}
+$$
 
 ### Example 8
 
-**Solve the equation $2\sin^2 x = 1 - 3\cos x$ graphically in $[0, 2\pi]$.**
+Solve $2\sin^2x=1-3\cos x$ graphically on $[0,2\pi]$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-8-prompt.svg" alt="Given equation or geometric setup in Example 8; determine the requested solution."}
 
-We plot $y = 2\sin^2 x$ and $y = 1 - 3\cos x$ over the interval $[0, 2\pi]$.
+**Solution**
 
-The curves intersect at **two points** in $[0, 2\pi]$:
-$$
-x \approx 1.855 \quad \text{and} \quad 4.427\text{ radians}
-$$
+As an independent check, $2(1-\cos^2x)=1-3\cos x$ gives $2\cos^2x-3\cos x-1=0$. Only $(3-\sqrt{17})/4$ is in $[-1,1]$, and it produces two angles. The printed text mistakenly says four intersections.
 
----
+![Original coordinate plot with intersections labelled.](/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-8-intersections.svg)
 
-## 10.3 Real-Life Applications of Trigonometric Equations
-
-Trigonometric equations model diverse phenomena in navigation, architectural surveying, projectile mechanics, and optical geometry.
-
----
-
-### Example 9: Lighthouse and Buoy Subtended Angles
-
-**A lighthouse with a $15\text{-meter}$ tall lantern stands atop a cliff. From a ship $120\text{ meters}$ offshore, the lantern subtends the same angle as a $1.5\text{-meter}$ buoy placed at the base of the cliff.**
-**(a) Find the exact height of the cliff.**
-**(b) Calculate the subtended angle ($\theta_2$).**
-
-**Solution:**
-
-Let $h$ be the height of the cliff.
-* From triangle $ABD$ (angle to top of cliff):
-  $$
-  \tan \theta_1 = \frac{h}{120} \implies \theta_1 = \tan^{-1}\left(\frac{h}{120}\right)
-  $$
-* From triangle $ABC$ (angle to top of lantern):
-  $$
-  \tan \theta = \frac{h + 15}{120} \implies \theta = \tan^{-1}\left(\frac{h + 15}{120}\right)
-  $$
-* The subtended angle for the lantern is:
-  $$
-  \theta_2 = \theta - \theta_1 = \tan^{-1}\left(\frac{h + 15}{120}\right) - \tan^{-1}\left(\frac{h}{120}\right)
-  $$
-* For the buoy of height $1.5\text{ m}$ at the base of the cliff:
-  $$
-  \tan \theta_3 = \frac{1.5}{120} \implies \theta_3 = \tan^{-1}\left(\frac{1.5}{120}\right) = \tan^{-1}(0.0125)
-  $$
-
-Given that the lantern subtends the same angle as the buoy ($\theta_2 = \theta_3$):
-$$
-\tan^{-1}\left(\frac{h + 15}{120}\right) - \tan^{-1}\left(\frac{h}{120}\right) = \tan^{-1}\left(\frac{1.5}{120}\right)
-$$
-
-Using the inverse tangent subtraction identity:
-$$
-\tan^{-1}\alpha - \tan^{-1}\beta = \tan^{-1}\left(\frac{\alpha - \beta}{1 + \alpha\beta}\right)
-$$
+Read the intersection x-coordinates in radians; independent numerical refinement gives
 
 $$
-\tan^{-1}\left(\frac{\frac{h + 15}{120} - \frac{h}{120}}{1 + \left(\frac{h + 15}{120}\right)\left(\frac{h}{120}\right)}\right) = \tan^{-1}(0.0125)
+\boxed{x\approx 1.855,\ 4.428}
 $$
 
-$$
-\frac{\frac{15}{120}}{\frac{14400 + h^2 + 15h}{14400}} = 0.0125
-$$
+:::practice-question{group="exercise-10-2" number="1"}
 
-$$
-\frac{15}{120} \cdot \frac{14400}{h^2 + 15h + 14400} = 0.0125
-$$
+:::practice-question{group="exercise-10-2" number="2"}
 
-$$
-\frac{1800}{h^2 + 15h + 14400} = 0.0125 \implies h^2 + 15h + 14400 = \frac{1800}{0.0125} = 144000
-$$
+:::practice-question{group="exercise-10-2" number="3"}
 
-$$
-h^2 + 15h - 129600 = 0
-$$
+:::practice-question{group="exercise-10-2" number="4"}
 
-Applying the quadratic formula:
-$$
-h = \frac{-15 \pm \sqrt{15^2 - 4(1)(-129600)}}{2(1)} = \frac{-15 \pm \sqrt{225 + 518400}}{2}
-$$
-$$
-= \frac{-15 \pm \sqrt{518625}}{2} = \frac{-15 \pm 720.2}{2}
-$$
+:::practice-question{group="exercise-10-2" number="5"}
 
-Taking the positive physical height:
-$$
-h = \frac{705.2}{2} = 352.6\text{ m}
-$$
+:::practice-question{group="exercise-10-2" number="6"}
 
-**(b) Calculating the Subtended Angle:**
-$$
-\theta_2 = \tan^{-1}\left(\frac{352.6 + 15}{120}\right) - \tan^{-1}\left(\frac{352.6}{120}\right) = \tan^{-1}\left(\frac{367.6}{120}\right) - \tan^{-1}\left(\frac{352.6}{120}\right)
-$$
-$$
-= 71.93^\circ - 71.21^\circ = 0.72^\circ
-$$
+:::practice-question{group="exercise-10-2" number="7"}
 
----
-
-### Example 10: Projectile Range Optimization
-
-**A projectile is launched from the ground with an initial velocity $v_0 = 30\text{ m/s}$. The horizontal range $R$ of the projectile is given by:**
-$$
-R = \frac{v_0^2}{g}\sin 2\theta
-$$
-**where $\theta$ is the launch angle to the horizontal and $g = 9.8\text{ m/s}^2$ is the acceleration due to gravity.**
-**(a) Find the angle $\theta$ (in degrees) required for the projectile to hit a target exactly $80\text{ meters}$ away.**
-**(b) If the maximum range achievable is $R_{\max} = \frac{v_0^2}{g}$, determine the angle $\theta$ that gives the maximum range. Justify your answer mathematically.**
-
-**Solution:**
-
-**(a) Angle $\theta$ for $R = 80\text{ m}$:**
-Substitute $v_0 = 30\text{ m/s}$, $R = 80\text{ m}$, and $g = 9.8\text{ m/s}^2$:
-$$
-80 = \frac{(30)^2 \sin 2\theta}{9.8} \implies 80 \times 9.8 = 900\sin 2\theta
-$$
-$$
-784 = 900\sin 2\theta \implies \sin 2\theta = \frac{784}{900} \approx 0.8711
-$$
-
-Taking the inverse sine:
-$$
-2\theta = \sin^{-1}(0.8711) \approx 60.5^\circ \implies \theta = \frac{60.5^\circ}{2} = 30.25^\circ
-$$
-
-Since $\sin(180^\circ - \phi) = \sin\phi$, a second valid launch angle exists in $[0, 90^\circ]$:
-$$
-2\theta = 180^\circ - 60.5^\circ = 119.5^\circ \implies \theta = \frac{119.5^\circ}{2} = 59.75^\circ
-$$
-
-Thus, the projectile hits the $80\text{-meter}$ target at complementary launch angles:
-$$
-\theta = 30.25^\circ \quad \text{or} \quad \theta = 59.75^\circ
-$$
-
-**(b) Maximum Range Angle:**
-The range $R = \frac{v_0^2}{g}\sin 2\theta$ is maximized when the factor $\sin 2\theta$ reaches its absolute maximum value of $1$:
-$$
-\sin 2\theta = 1 \implies 2\theta = \sin^{-1}(1) = 90^\circ \implies \theta = 45^\circ
-$$
-
-The maximum range is:
-$$
-R_{\max} = \frac{(30)^2}{9.8} = \frac{900}{9.8} \approx 91.84\text{ m}
-$$
-
-Thus, the maximum range is achieved at $\theta = 45^\circ$.
-
----
-
-## Exercise 10.2 Curriculum Alignment
-
-The graphical and applied methods presented in this lesson directly solve all 11 problems in [Exercise 10.2](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/10-solution-of-trigonometric-equations/exercise-10-2.mdx):
-
-* **Questions 1–6 (Graphical Roots):** Solving $3\sin x = \frac{x}{2} + 1$, $\cos(2x - 1) = \frac{x}{5}$, $3\tan x = 2x + 1$, $\sec(x + 3) = -2x + \frac{1}{3}$, $2\cos x = x^2 + 2x - 1$, and $\sin 3x = \frac{x}{2}$.
-* **Questions 7–8 (Wave Interactions):** Finding intersection roots for $\sin 2x = 2\cos 3x$ and $\sin x + \cos x = -2\cos x$ over $[0, \pi]$.
-* **Question 9 (Mechanical Work Angle):** Determining rope angle from $W = F \cdot d \cos\theta$ ($1200\text{ J} = (80\text{ N})(25\text{ m})\cos\theta$).
-* **Question 10 (Radio Tower & Antenna):** Calculating tower height and subtended angles using inverse tangent subtractions.
-* **Question 11 (Surveying Elevation):** Tree height calculation from $30^\circ$ elevation at $20\text{ m}$, and finding the new angle after advancing $10\text{ m}$.
+:::practice-question{group="exercise-10-2" number="8"}

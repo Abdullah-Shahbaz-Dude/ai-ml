@@ -1,8 +1,35 @@
 ---
-title: "Exercise 8.2 — Question 1 (i)"
-description: "Coming soon."
+title: "Exercise 8.2 — Question 1 (Part i)"
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=x^2\sin x-1
+$$
 
-Coming soon.
+$$
+f(1)\approx-0.158529,\quad f(2)\approx2.63719
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&1.0000000&2.0000000&1.5000000&1.2443637\\2&1.0000000&1.5000000&1.2500000&0.4827885\\3&1.0000000&1.2500000&1.1250000&0.1419324\\4&1.0000000&1.1250000&1.0625000&-0.0138158\\5&1.0625000&1.1250000&1.0937500&0.0627294\\6&1.0625000&1.0937500&1.0781250&0.0241177\\7&1.0625000&1.0781250&1.0703125&0.0050654\\8&1.0625000&1.0703125&1.0664062&-0.0043967\\9&1.0664062&1.0703125&1.0683594&0.0003290\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(1.0675)\,f(1.0685)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 1.068}
+$$

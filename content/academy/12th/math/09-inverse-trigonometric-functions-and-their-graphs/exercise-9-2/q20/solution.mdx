@@ -1,8 +1,27 @@
 ---
 title: "Exercise 9.2 — Question 20 (Solution)"
-description: "Coming soon."
+description: "Original inverse trigonometry solution."
+reference: "Class 12 Mathematics, Unit 9, printed pages 254–273"
 ---
 
-## Solution
+As printed, no domain conditions are given, and the conclusion is not always true. For example $p=0$, $q=1/2$, $y=-2$: both sides of the given equation are $\tan^{-1}(4/3)$, yet the claimed formula gives $1/2$, not −2. Under the intended restrictions $|p|\le1$, $q\ge0$, $|y|<1$, and with the stated equation holding on the principal branches, use
 
-Coming soon.
+$$
+\sin^{-1}\frac{2p}{1+p^2}=2\tan^{-1}p,\quad\cos^{-1}\frac{1-q^2}{1+q^2}=2\tan^{-1}q
+$$
+
+$$
+\tan^{-1}\frac{2y}{1-y^2}=2\tan^{-1}y
+$$
+
+$$
+\tan^{-1}p+\tan^{-1}q=\tan^{-1}y
+$$
+
+Taking tangent (the sum is principal under the given equation) gives
+
+$$
+\boxed{y=\frac{p+q}{1-pq}}
+$$
+
+The denominator is nonzero because that angle sum is principal. Without the restrictions, alternate branches must be considered.

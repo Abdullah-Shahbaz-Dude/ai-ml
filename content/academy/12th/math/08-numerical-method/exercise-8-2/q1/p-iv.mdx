@@ -1,8 +1,35 @@
 ---
-title: "Exercise 8.2 — Question 1 (iv)"
-description: "Coming soon."
+title: "Exercise 8.2 — Question 1 (Part iv)"
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=x^3-3x-10
+$$
 
-Coming soon.
+$$
+f(2)\approx-8,\quad f(3)\approx8
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&2.0000000&3.0000000&2.5000000&-1.8750000\\2&2.5000000&3.0000000&2.7500000&2.5468750\\3&2.5000000&2.7500000&2.6250000&0.2128906\\4&2.5000000&2.6250000&2.5625000&-0.8610840\\5&2.5625000&2.6250000&2.5937500&-0.3316956\\6&2.5937500&2.6250000&2.6093750&-0.0613136\\7&2.6093750&2.6250000&2.6171875&0.0753093\\8&2.6093750&2.6171875&2.6132812&0.0068782\\9&2.6093750&2.6132812&2.6113281&-0.0272476\\10&2.6113281&2.6132812&2.6123047&-0.0101922\\11&2.6123047&2.6132812&2.6127930&-0.0016589\\12&2.6127930&2.6132812&2.6130371&0.0026092\\13&2.6127930&2.6130371&2.6129150&0.0004751\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(2.6125)\,f(2.6135)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 2.613}
+$$

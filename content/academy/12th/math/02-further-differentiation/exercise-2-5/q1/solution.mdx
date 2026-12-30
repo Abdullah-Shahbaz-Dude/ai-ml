@@ -1,8 +1,31 @@
 ---
-title: "Exercise 2 5 — Question 1 (Solution)"
-description: "Worked solution for question 1."
+title: "Exercise 2.5 — Question 1 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 59"
 ---
 
-## Solution
+## Match the target radicand to the given function
 
-### Question\n\nFind the linear approximation of $f(x) = \sqrt{x+1}$ at $x = 3$, and use it to approximate $\sqrt{3.1}$ and $\sqrt{2.9}$.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+For $f(x)=\sqrt{x+1}$ at $a=3$,
+
+$$
+f(3)=2,\quad f'(3)=\frac1{2\sqrt4}=\frac14.
+$$
+
+$$
+L(x)=2+\frac14(x-3)=\boxed{\frac{x+5}{4}}.
+$$
+
+To estimate $\sqrt{3.1}$, we need $x+1=3.1$, so $x=2.1$.
+
+$$
+\sqrt{3.1}\approx L(2.1)=\boxed{1.775}.
+$$
+
+Similarly $x=1.9$ for $\sqrt{2.9}$:
+
+$$
+\sqrt{2.9}\approx L(1.9)=\boxed{1.725}.
+$$
+
+The book gives these targets and centre together, although the targets are not particularly close to the centre. A calculator gives approximately 1.76068 and 1.70294. Treat the resulting errors as a reminder that this is a local approximation.

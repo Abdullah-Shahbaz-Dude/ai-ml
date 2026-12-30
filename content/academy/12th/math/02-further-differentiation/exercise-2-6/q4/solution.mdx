@@ -1,8 +1,21 @@
 ---
-title: "Exercise 2 6 — Question 4 (Solution)"
-description: "Worked solution for question 4."
+title: "Exercise 2.6 — Question 4 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 64"
 ---
 
-## Solution
+## Estimate how the side error propagates
 
-### Question\n\nThe side of a cube is measured to be 30 cm with a maximum error of 0.14 cm in its measurement. Find the maximum error in the calculated volume of the cube.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+For side $s=30\,\mathrm{cm}$, the maximum measurement error is $|ds|=0.14\,\mathrm{cm}$.
+
+$$
+V=s^3,\qquad dV=3s^2ds.
+$$
+
+The maximum error magnitude estimated by differentials is
+
+$$
+|dV|=3(30)^2(0.14)=\boxed{378\,\mathrm{cm^3}}.
+$$
+
+This is the differential estimate requested, not an exact upper bound. The exact increase at $s=30.14$ is about $379.767\,\mathrm{cm^3}$.

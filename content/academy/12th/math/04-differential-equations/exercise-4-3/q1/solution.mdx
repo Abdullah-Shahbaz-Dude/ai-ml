@@ -1,8 +1,21 @@
 ---
 title: "Exercise 4.3 — Question 1 (Solution)"
-description: "Coming soon."
+description: "Original applications solution."
+reference: "Class 12 Mathematics, Unit 4, printed page 139"
 ---
 
-## Solution
+### Part (i)
 
-Coming soon.
+Integrate acceleration $2t-7$ with respect to time. The initial velocity fixes the constant.
+
+$$
+\boxed{v=t^2-7t+10\text{ m/s}}
+$$
+
+### Part (ii)
+
+Integrating signed velocity gives position relative to its initial value: $S(t)=t^3/3-7t^2/2+10t$. The book calls this distance, but velocity changes sign at 2 and 5 s. For actual accumulated distance integrate $|v|$ and split at those times.
+
+$$
+\boxed{s_{\rm position}(t)=S(t)},\qquad d(t)=\begin{cases}S(t)&0\le t\le2\\2S(2)-S(t)&2\le t\le5\\2S(2)-2S(5)+S(t)&t\ge5\end{cases}
+$$

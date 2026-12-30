@@ -191,6 +191,20 @@ const nextConfig: NextConfig = {
         destination: "https://www.theoryofintelligence.com/:path*",
         statusCode: 301,
       },
+      // Class 12 Exercise 1.2: the four former Q6 identity subparts
+      // are now Q7 under the corrected textbook numbering. Preserve only
+      // the old subpart URLs (Q6 and Q7 question URLs themselves remain valid).
+      ...["i", "ii", "iii", "iv"].flatMap((roman, index) => {
+        const n = index + 1;
+        const base = "/academy/12th/math/graphical-representation-of-functions/exercise-1-2";
+        const destination = `${base}/q7/p${n}`;
+        return [
+          { source: `${base}/q6/p${n}`, destination, permanent: true as const },
+          { source: `${base}/q6/p${roman}`, destination, permanent: true as const },
+          { source: `${base}/q/6/p/${n}`, destination, permanent: true as const },
+          { source: `${base}/q/6/p/${roman}`, destination, permanent: true as const },
+        ];
+      }),
       // Old question routes are aliases of the canonical qN paths. Route-level
       // redirects avoid generating thousands of identical HTML pages.
       {

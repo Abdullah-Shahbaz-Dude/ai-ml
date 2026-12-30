@@ -9,9 +9,9 @@ exercise: "exercise-2-5"
 
 When zooming in closely on the graph of a differentiable function $y = f(x)$ near a point $(a, f(a))$, the curve closely resembles its tangent line. We use this tangent line as a **local linear approximation** (or **linearization**) of $f(x)$ for values of $x$ close to $a$.
 
----
+![Two plots compare the curve x squared and tangent line 2x minus one at x=1 in a wider view and zoomed near the tangent.](/academy/12th/math/02-further-differentiation/figures/linearization-zoom.svg)
 
-### Linearization Formula
+### 2.11.1 Linearization
 
 The point-slope equation of the tangent line to $y = f(x)$ at $x = a$ is:
 
@@ -33,69 +33,68 @@ $$
 
 ---
 
-### Illustrative Examples
+### See how the approximation improves near the centre
 
-#### Example 1: Linear Approximation of Square Root
+For $f(x)=x^2$ and $a=1$, the tangent is $L(x)=2x-1$. The difference is exactly $(x-1)^2$.
 
-Find the linear approximation of $f(x) = \sqrt{x}$ at $a = 25$, and use it to estimate $\sqrt{26}$ and $\sqrt{24.8}$.
+| $x$ | $f(x)$ | $L(x)$ | $f(x)-L(x)$ |
+|---|---|---|---|
+| 0.7 | 0.49 | 0.4 | 0.09 |
+| 0.8 | 0.64 | 0.6 | 0.04 |
+| 0.9 | 0.81 | 0.8 | 0.01 |
+| 1.0 | 1.00 | 1.0 | 0 |
+| 1.1 | 1.21 | 1.2 | 0.01 |
+| 1.2 | 1.44 | 1.4 | 0.04 |
+| 1.3 | 1.69 | 1.6 | 0.09 |
 
-**Solution:**
+The tangent is accurate near the centre but the difference grows farther away. A linearization is not a replacement for the entire function.
 
-1. Compute $f(a)$ at $a = 25$:
-   $$
-   f(25) = \sqrt{25} = 5
-   $$
+### Example 22
 
-2. Compute the derivative $f'(x)$:
-   $$
-   f'(x) = \frac{1}{2\sqrt{x}} \implies f'(25) = \frac{1}{2\sqrt{25}} = \frac{1}{10} = 0.1
-   $$
+(a) Find the local linear approximation to $f(x)=\sqrt{2x-1}$ at $x=5$. (b) Estimate $\sqrt{9.2}$ and compare to a calculator.
 
-3. Construct the linearization $L(x)$:
-   $$
-   L(x) = f(25) + f'(25)(x - 25) = 5 + 0.1(x - 25)
-   $$
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-22-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 22. No derivative or solution is labeled."}
 
-4. Evaluate the approximations:
-   - For $\sqrt{26}$ ($x = 26$):
-     $$
-     \sqrt{26} \approx L(26) = 5 + 0.1(26 - 25) = 5 + 0.1 = 5.1
-     $$
-     *(Exact value: $\approx 5.0990$, relative error $< 0.02\%$)*
+**Solution**
 
-   - For $\sqrt{24.8}$ ($x = 24.8$):
-     $$
-     \sqrt{24.8} \approx L(24.8) = 5 + 0.1(24.8 - 25) = 5 - 0.02 = 4.98
-     $$
+$$
+f'(x)=\frac1{\sqrt{2x-1}},\quad f(5)=3,\quad f'(5)=\frac13.
+$$
 
----
+$$
+L(x)=3+\frac{x-5}{3}=\boxed{\frac{x+4}{3}}.
+$$
 
-#### Example 2: Linear Approximation of Trigonometric Function
+To estimate $\sqrt{9.2}$ using this function, make its radicand equal to 9.2: $2x-1=9.2$, so $x=5.1$.
 
-Find the linear approximation of $f(x) = \sin x$ at $a = 0$, and approximate $\sin(2^\circ)$.
+$$
+\sqrt{9.2}=f(5.1)\approx L(5.1)=\frac{9.1}{3}\approx\boxed{3.0333}.
+$$
 
-**Solution:**
+A calculator gives approximately $3.03315$.
 
-1. Values at $a = 0$:
-   $$
-   f(0) = \sin 0 = 0
-   $$
-   $$
-   f'(x) = \cos x \implies f'(0) = \cos 0 = 1
-   $$
+### Example 23
 
-2. Construct $L(x)$:
-   $$
-   L(x) = f(0) + f'(0)(x - 0) = 0 + 1(x) = x
-   $$
-   Thus, for small angles near zero in radians, $\sin x \approx x$.
+(a) Find the linearization of $f(x)=\cos x$ at $x=\pi/2$. (b) Approximate $\cos91^\circ$ and compare with a calculator.
 
-3. Convert $2^\circ$ to radians:
-   $$
-   2^\circ = 2 \times \frac{\pi}{180} = \frac{\pi}{90} \approx 0.034907 \text{ rad}
-   $$
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-23-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 23. No derivative or solution is labeled."}
 
-4. Approximate:
-   $$
-   \sin(2^\circ) \approx \frac{\pi}{90} \approx 0.0349
-   $$
+**Solution**
+
+At the centre, $f(\pi/2)=0$ and $f'(\pi/2)=-1$.
+
+$$
+L(x)=0-(x-\pi/2)=\boxed{-x+\pi/2}.
+$$
+
+Convert $91^\circ$ to $91\pi/180$ radians. Substituting,
+
+$$
+\cos91^\circ\approx -\frac{91\pi}{180}+\frac\pi2=-\frac\pi{180}\approx\boxed{-0.01745329}.
+$$
+
+Calculator: approximately $-0.01745241$.
+
+:::practice-question{group="exercise-2-5" number="1"}
+
+:::practice-question{group="exercise-2-5" number="2"}

@@ -1,108 +1,99 @@
 ---
-title: "5.2 Slope, Equations of Straight Lines, and Area of Triangle"
-description: "Slope, standard forms of linear equations, and area of a triangular region whose vertices are given."
+title: "5.2 A Linear Equation in Two Variables Represents a Straight Line"
+description: "Textbook-aligned analytical geometry with original coordinate diagrams and worked examples."
 order: 2
+exercise: false
 ---
 
-## Introduction
+## 5.2 A Linear Equation in Two Variables Represents a Straight Line
 
-A straight line is the simplest geometric locus in the plane, represented algebraically by a first-degree equation in two variables.
+![Different coefficient patterns produce horizontal, vertical and oblique lines.](/academy/12th/math/05-analytical-geometry/figures/line-directions.svg)
 
-## 5.2 Forms of Straight Line Equations
+### Theorem 1
 
-### 5.2.1 Slope (Gradient)
-For a line with inclination angle $\theta$:
+The equation $ax+by+c=0$ with $a,b$ not both zero represents a straight line.
 
-$$
-m = \tan\theta = \frac{y_2 - y_1}{x_2 - x_1}, \quad (x_1 \neq x_2)
-$$
-
-- Parallel lines have equal slopes: $m_1 = m_2$.
-- Perpendicular lines satisfy: $m_1 m_2 = -1 \implies m_2 = -\dfrac{1}{m_1}$.
-
-### 5.2.2 Standard Forms
-1. **Slope-Intercept Form:** $y = mx + c$ ($m =$ slope, $c = y$-intercept)
-2. **Point-Slope Form:** $y - y_1 = m(x - x_1)$
-3. **Two-Point Form:** $\dfrac{y - y_1}{y_2 - y_1} = \dfrac{x - x_1}{x_2 - x_1}$
-4. **Intercept Form:** $\dfrac{x}{a} + \dfrac{y}{b} = 1$ ($a = x$-intercept, $b = y$-intercept)
-5. **General Linear Form:** $Ax + By + C = 0$ (slope $m = -A/B$)
-6. **Normal Form:** $x\cos\alpha + y\sin\alpha = p$ ($p =$ perpendicular distance from origin, $\alpha =$ normal angle)
-
-#### Example 1
-
-Find the equation of the line passing through $(2, 3)$ and perpendicular to $4x + 3y = 7$.
-
-**Solution**
-The slope of $4x + 3y = 7$ is $m_1 = -\dfrac{4}{3}$.
-The perpendicular slope is $m_2 = -\dfrac{1}{-4/3} = \dfrac{3}{4}$.
-Using point-slope form:
-$$
-y - 3 = \frac{3}{4}(x - 2) \implies 4y - 12 = 3x - 6 \implies 3x - 4y + 6 = 0
-$$
-
-## 5.7 Area of a Triangular Region Whose Vertices are Given
-
-To find the area of triangular region whose vertices are: $P(x_1, y_1)$, $Q(x_2, y_2)$ and $R(x_3, y_3)$.
-
-Draw perpendiculars $\overline{PL}$, $\overline{QN}$ and $\overline{RM}$ on the $x$-axis.
+If $a=0$, every point has the same height $y=-c/b$. If $b=0$, every point has the same horizontal coordinate $x=-c/a$. Otherwise
 
 $$
-\text{Area of triangular region } PQR = \text{Area of trapezoidal region } PLMR + \text{Area of trapezoidal region } RMNQ - \text{Area of trapezoidal region } PLNQ
+y=-\frac ab x-\frac cb,
 $$
 
-> **Note**
-> A trapezium is a quadrilateral having two parallel and two non-parallel sides.
-> $$
-> \text{Area of trapezoidal region} = \frac{1}{2}(\text{sum of } \parallel \text{ sides})(\text{distance between } \parallel \text{ sides})
-> $$
+a line with slope $-a/b$ and intercept $-c/b$.
+
+### 5.2.1 Transformation of a general linear equation to standard forms
+
+Theorem 2: rearrange the same equation; no new line is being created. For $a,b\ne0$, the intercepts are $A=(-c/a,0)$ and $B=(0,-c/b)$. When $c\ne0$, they are distinct. The six forms may be read off as follows:
 
 $$
 \begin{aligned}
-\text{Area} &= \frac{1}{2} \left( |\overline{PL}| + |\overline{RM}| \right) (|\overline{LM}|) + \frac{1}{2} \left( |\overline{RM}| + |\overline{QN}| \right) (|\overline{MN}|) - \frac{1}{2} \left( |\overline{PL}| + |\overline{QN}| \right) (|\overline{LN}|) \\[8pt]
-&= \frac{1}{2} \left[ (y_1 + y_3)(x_3 - x_1) + (y_3 + y_2)(x_2 - x_3) - (y_1 + y_2)(x_2 - x_1) \right] \\[8pt]
-&= \frac{1}{2} (x_3y_1 + x_3y_3 - x_1y_1 - x_1y_3 + x_2y_3 + x_2y_2 - x_3y_3 - x_3y_2 - x_2y_1 - x_2y_2 + x_1y_1 + x_1y_2) \\[8pt]
-&= \frac{1}{2} (x_3y_1 - x_1y_3 + x_2y_3 - x_3y_2 - x_2y_1 + x_1y_2)
+\text{Slope intercept: }&y=-\frac abx-\frac cb\\
+\text{Point slope: }&y-y_1=-\frac ab(x-x_1)\\
+\text{Two point: }&(y-y_1)(x_2-x_1)=(x-x_1)(y_2-y_1)\\
+\text{Two intercept: }&\frac{x}{-c/a}+\frac{y}{-c/b}=1.
 \end{aligned}
 $$
 
-Thus, the required area is given by:
+For symmetric form, the direction vector $(b,-a)$ lies along the line. Normalize it so its length is one: $\mathbf u=(b,-a)/\sqrt{a^2+b^2}$.
 
 $$
-\Delta = \frac{1}{2}[x_1(y_2 - y_3) + x_2(y_3 - y_1) + x_3(y_1 - y_2)] = \frac{1}{2} \begin{vmatrix} x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \\ x_3 & y_3 & 1 \end{vmatrix}
+\frac{x-x_1}{u_x}=\frac{y-y_1}{u_y}=r.
 $$
 
-**Corollary:** If the points $P, Q$ and $R$ are collinear, then $\Delta = 0$.
+If one component is zero, use the parametric equations $x=x_1+ru_x$, $y=y_1+ru_y$ instead of division by zero. For normal form, normalize the perpendicular vector $(a,b)$ and choose the sign so the distance is nonnegative:
 
-#### Example 14
+$$
+\frac{ax+by}{\pm\sqrt{a^2+b^2}}=\frac{-c}{\pm\sqrt{a^2+b^2}}.
+$$
 
-Find the area of the region bounded by the triangle with vertices $A(a, b)$, $B(-a, b)$ and $C(0, -b)$.
+### Example 6
+
+Transform $3x-10y+13=0$ to slope-intercept, two-intercept, normal, point-slope, two-point and symmetric forms.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-6-prompt.svg" alt="Given geometry for Example 6; construct the requested equation or relation."}
 
 **Solution**
 
-$$
-\begin{aligned}
-\Delta &= \frac{1}{2} \begin{vmatrix} a & b & 1 \\ -a & b & 1 \\ 0 & -b & 1 \end{vmatrix} \\[8pt]
-&= \frac{1}{2} [a(b + b) - b(-a - 0) + 1(ab + ab)] \\[8pt]
-&= \frac{1}{2} [2ab + ab + ab] = 2ab
-\end{aligned}
-$$
-
-Thus, the area of $\Delta ABC$ is $2ab$.
-
-#### Example 15
-
-Find the area of the region bounded by the triangle with vertices $A(1, 2)$, $B(3, 6)$ and $C(5, 10)$.
-
-**Solution**
-
-Area $(\Delta)$ of the region bounded by the triangle $ABC$ is:
+Start from $3x-10y+13=0$. Isolate $y$ and calculate the two intercepts $\left(-\frac{13}{3},0\right)$ and $\left(0,\frac{13}{10}\right)$.
 
 $$
-\begin{aligned}
-\Delta &= \frac{1}{2} \begin{vmatrix} 1 & 2 & 1 \\ 3 & 6 & 1 \\ 5 & 10 & 1 \end{vmatrix} \\[8pt]
-&= \frac{1}{2} \begin{vmatrix} 1 & 2 & 1 \\ 2 & 4 & 0 \\ 4 & 8 & 0 \end{vmatrix} \quad \text{by } \begin{pmatrix} R_2 - R_1 \\ R_3 - R_1 \end{pmatrix} \\[8pt]
-&= \frac{1}{2} [16 - 16] \text{ (Expanding by } 3^{\text{rd}} \text{ column)} = 0
-\end{aligned}
+m=\frac{3}{10},\quad a_x=-\frac{13}{3},\quad a_y=\frac{13}{10}
 $$
 
-Thus, the given points are collinear.
+**Slope-intercept:**
+
+$$
+\boxed{y=\frac{3}{10}x+\frac{13}{10}}
+$$
+
+**Two-point:**
+
+$$
+\boxed{\frac{x+\frac{13}{3}}{\frac{13}{3}}=\frac{y}{\frac{13}{10}}}
+$$
+
+**Intercept:**
+
+$$
+\boxed{\frac{x}{-\frac{13}{3}}+\frac{y}{\frac{13}{10}}=1}
+$$
+
+**Point-slope:**
+
+$$
+\boxed{y=\frac{3}{10}\left(x+\frac{13}{3}\right)}
+$$
+
+**Normal:** divide by $-\sqrt{109}$ so the right side is positive.
+
+$$
+\boxed{\frac{-3x+10y}{\sqrt{109}}=\frac{13}{\sqrt{109}}}
+$$
+
+**Symmetric:** use the unit direction, whose components are perpendicular to $\left(3,-10\right)$.
+
+$$
+\boxed{\frac{x+\frac{13}{3}}{\frac{10}{\sqrt{109}}}=\frac{y}{\frac{3}{\sqrt{109}}}=r}
+$$
+
+:::practice-question{group="exercise-5-1" number="7"}

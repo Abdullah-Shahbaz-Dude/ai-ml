@@ -1,8 +1,27 @@
 ---
 title: "Exercise 8.3 — Question 7 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+![The integrand with signed trapezium regions.](/academy/12th/math/08-numerical-method/figures/exercise-8-3-q7-trapezia.svg)
 
-Coming soon.
+$$
+f(x)=x^4-x+1
+$$
+
+$$
+h=\frac{1-(-1)}{10}\approx 0.2
+$$
+
+$$
+\begin{array}{rrr}i&x_i&f(x_i)\\\hline 0&-1&3\\1&-0.8&2.2096\\2&-0.6&1.7296\\3&-0.4&1.4256\\4&-0.2&1.2016\\5&0&1\\6&0.2&0.8016\\7&0.4&0.6256\\8&0.6&0.5296\\9&0.8&0.6096\\10&1&1\end{array}
+$$
+
+$$
+T=\frac{0.2}2\left[3+2(10.1328)+1\right]
+$$
+
+$$
+\boxed{T\approx2.4266}
+$$

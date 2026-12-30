@@ -6,7 +6,7 @@
       "parts": [
         {
           "label": "i",
-          "text": "$\\int_{0}^{\\pi/4} (x^2 + x)\\, dx$"
+          "text": "$\\int_1^2(x^2+x)\\,dx$"
         },
         {
           "label": "ii",
@@ -30,17 +30,21 @@
         },
         {
           "label": "vii",
-          "text": "$\\int_{0}^{\\ln(1+x)} \\dfrac{1}{1 + x^2}\\, dx$"
+          "text": "$\\int_0^1\\frac{\\ln(1+x)}{1+x^2}\\,dx$"
         },
         {
           "label": "viii",
-          "text": "$\\int_{0}^{\\pi/2} \\tan^{-1} x\\, dx$"
+          "text": "$\\int_0^1\\tan^{-1}x\\,dx$"
         },
         {
           "label": "ix",
-          "text": "$\\int_{0}^{\\pi/2} \\dfrac{\\sin^2 x}{1 + e^{\\cos x}}\\, dx$"
+          "text": "$\\int_0^{2\\pi}\\frac{\\sin^2x}{1+e^{\\cos x}}\\,dx$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q1-prompt.svg",
+        "alt": "Given function or interval setup for Question 1, before evaluation."
+      }
     },
     {
       "number": 2,
@@ -58,12 +62,20 @@
           "label": "iii",
           "text": "$\\int_{-3}^{4} |4 - x^2|\\, dx$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q2-prompt.svg",
+        "alt": "Given function or interval setup for Question 2, before evaluation."
+      }
     },
     {
       "number": 3,
       "statement": "Let $f(x) = \\begin{cases} x^2 & \\text{if } 0 \\leq x \\leq 2 \\\\ 2x + 1 & \\text{if } 2 < x \\leq 4 \\end{cases}$. Here $g(x)$ is defined as $g(x) = f(x) + f(4 - x)$. Compute $\\int_{0}^{4} g(x)\\, dx$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q3-prompt.svg",
+        "alt": "Given function or interval setup for Question 3, before evaluation."
+      }
     },
     {
       "number": 4,
@@ -71,18 +83,26 @@
       "parts": [
         {
           "label": "i",
-          "text": "$\\int_{0}^{1} f(x)\\, dx - \\int_{0}^{2} f(x)\\, dx - \\int_{0}^{3} f(x)\\, dx + \\int_{0}^{3} f(x)\\, dx$"
+          "text": "$\\int_0^1 f(x)dx-\\int_0^2 f(x)dx-\\int_3^1f(x)dx+\\int_3^2 f(x)dx$"
         },
         {
           "label": "ii",
-          "text": "$\\int_{0}^{3} 5f(x)\\, dx - \\int_{0}^{3} 5f(4 - x)\\, dx - \\int_{0}^{5} 5f(x)\\, dx - \\int_{0}^{5} 4f(5 - x)\\, dx$"
+          "text": "$\\int_0^3 5f(x)dx-\\int_1^3 5f(4-x)dx-\\int_1^5 5f(x)dx-\\int_0^5 4f(5-x)dx$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q4-prompt.svg",
+        "alt": "Given function or interval setup for Question 4, before evaluation."
+      }
     },
     {
       "number": 5,
       "statement": "Prove that $\\int_{0}^{1} x^m (1-x)^n\\, dx = \\int_{0}^{1} x^n (1-x)^m\\, dx$ and hence evaluate $\\int_{0}^{1} x(1-x)^{10}\\, dx$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q5-prompt.svg",
+        "alt": "Given function or interval setup for Question 5, before evaluation."
+      }
     },
     {
       "number": 6,
@@ -100,47 +120,83 @@
           "label": "iii",
           "text": "$\\int_{-1}^{1} \\dfrac{e^x - 1}{e^x + 1}\\, dx$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q6-prompt.svg",
+        "alt": "Given function or interval setup for Question 6, before evaluation."
+      }
     },
     {
       "number": 7,
       "statement": "Let $f(x)$ be a function satisfying $f(x) + f(-x) = x^2 + x^3$ for all $x$. Evaluate the definite integral $\\int_{-2}^{2} f(x)\\, dx$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q7-prompt.svg",
+        "alt": "Given function or interval setup for Question 7, before evaluation."
+      }
     },
     {
       "number": 8,
-      "statement": "Let $\\int_{0}^{3} f(x)\\, dx = 20$, $\\int_{0}^{3} f(x)\\, dx = 45$. Evaluate $\\int_{0}^{3} f(x)\\, dx$.",
-      "parts": []
+      "statement": "Let $\\int_0^3 f(x)dx=20$, $\\int_0^{10} f(x)dx=45$. Evaluate $\\int_3^{10} f(x)dx$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q8-prompt.svg",
+        "alt": "Given function or interval setup for Question 8, before evaluation."
+      }
     },
     {
       "number": 9,
-      "statement": "Given that $\\int_{0}^{3} f(x)\\, dx = 16$ and $\\int_{0}^{3} f(x)\\, dx = 12$. Evaluate the integral $\\int_{0}^{3} (2f(x) + 5)\\, dx$.",
-      "parts": []
+      "statement": "Given that $\\int_0^9 f(x)dx=16$ and $\\int_0^3 f(x)dx=12$. Evaluate $\\int_3^9(2f(x)+5)dx$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q9-prompt.svg",
+        "alt": "Given function or interval setup for Question 9, before evaluation."
+      }
     },
     {
       "number": 10,
       "statement": "If $f(4-x) = f(x)$, show that $\\int_{0}^{2} f(2x)\\, dx = \\int_{0}^{2} f(x)\\, dx$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q10-prompt.svg",
+        "alt": "Given function or interval setup for Question 10, before evaluation."
+      }
     },
     {
       "number": 11,
       "statement": "Show that $\\int_{-1}^{1} (1-x)f\\left(1-x^2\\right)dx = \\int_{-1}^{1} f\\left(1-x^2\\right)dx$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q11-prompt.svg",
+        "alt": "Given function or interval setup for Question 11, before evaluation."
+      }
     },
     {
       "number": 12,
       "statement": "If $f(a+x) + f(a-x) = 0$, show that $\\int_{0}^{2a} f(x)\\, dx = 0$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q12-prompt.svg",
+        "alt": "Given function or interval setup for Question 12, before evaluation."
+      }
     },
     {
       "number": 13,
       "statement": "Show that $\\int_{-a}^{a} \\dfrac{f(x)}{1+e^x}\\, dx = \\int_{0}^{a} f(x)\\, dx$, where $f(x)$ is an even function. Hence or otherwise evaluate $\\int_{-a}^{a} \\dfrac{x^2}{1+e^x}\\, dx$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q13-prompt.svg",
+        "alt": "Given function or interval setup for Question 13, before evaluation."
+      }
     },
     {
       "number": 14,
-      "statement": "Given the function $f(x)$ satisfies: (i) $\\int_{0}^{4} f(x)\\, dx = 12$, (ii) $f(4-x) = f(x)$, (iii) $f(x+2) = f(x)$. Evaluate $\\int_{0}^{5} f(x)\\, dx$.",
-      "parts": []
+      "statement": "Given $\\int_0^4 f(x)dx=12$, $f(4-x)=f(x)$, and $f(x+2)=f(x)$. Evaluate $\\int_{-1}^5 f(x)dx$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q14-prompt.svg",
+        "alt": "Given function or interval setup for Question 14, before evaluation."
+      }
     },
     {
       "number": 15,
@@ -156,13 +212,17 @@
         },
         {
           "label": "iii",
-          "text": "$\\int_{0}^{\\pi} x(x - \\pi) \\cos(x - \\pi)\\, dx = 0$"
+          "text": "$\\int_0^\\pi x(\\pi-x)\\cos(\\pi-x)\\,dx=0$"
         },
         {
           "label": "iv",
           "text": "$\\int_{1}^{3} \\dfrac{(x - 2)^3 + 4(x - 2)}{1 + e^{(x - 2)^2}}\\, dx = 0$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q15-prompt.svg",
+        "alt": "Given function or interval setup for Question 15, before evaluation."
+      }
     },
     {
       "number": 16,
@@ -176,7 +236,11 @@
           "label": "ii",
           "text": "$\\int_{0}^{\\ln 2} \\dfrac{e^x}{e^x + 2e^{-x}}\\, dx$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q16-prompt.svg",
+        "alt": "Given function or interval setup for Question 16, before evaluation."
+      }
     },
     {
       "number": 17,
@@ -184,13 +248,17 @@
       "parts": [
         {
           "label": "i",
-          "text": "$\\dfrac{d}{dt} \\int_{1}^{t} \\dfrac{\\sin y}{1 + \\sqrt{y}}\\, dy$"
+          "text": "$\\frac{d}{dt}\\int_\\pi^t\\frac{\\sin y}{1+\\sqrt y}\\,dy$"
         },
         {
           "label": "ii",
-          "text": "$\\dfrac{d}{dx} \\int_{a}^{b} \\dfrac{1}{1 + t^2}\\, dt$"
+          "text": "$\\frac{d}{dx}\\int_{ax}^{bx}\\frac{1}{1+t^2}\\,dt$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/03-integration/figures/exercise-3-5-q17-prompt.svg",
+        "alt": "Given function or interval setup for Question 17, before evaluation."
+      }
     }
   ]
 }

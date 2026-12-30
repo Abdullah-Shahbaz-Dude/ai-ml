@@ -1,150 +1,169 @@
 ---
-title: "2.13 Applied Optimization Problems"
-description: "Formulating and solving practical geometric, physical, and engineering optimization problems using differential calculus."
-order: 13
+title: "2.14 Applying Extrema to Real-World Problems"
+description: "Original diagrams and derivative-based models for finding feasible maxima and minima."
+order: 14
 exercise: "exercise-2-7"
 ---
 
-## 2.13 Applied Optimization Problems
+## 2.14 Applying Extrema to Real-World Problems
 
-Applied optimization uses differential calculus to maximize efficiency, volume, or profit, and minimize material cost, time, or environmental hazards under real-world constraints.
+Optimization means finding the best feasible outcome, not simply setting a derivative equal to zero. First decide what is changing, what is fixed, and which quantity you want to maximize or minimize.
 
----
+1. Identify the objective.
+2. Choose the variables and sketch the problem.
+3. Form an objective function.
+4. Use the constraints to write that function in one variable and find its feasible domain.
+5. Locate critical points.
+6. Check extrema using derivative signs, the second derivative when applicable, and endpoints.
+7. Interpret the result with the correct units and physical meaning.
 
-### Optimization Modeling Strategy
+### Example 30
 
-1. **Identify the Objective:** Determine the quantity to be maximized or minimized (e.g., area $A$, volume $V$, cost $C$, oxygen level $O$).
-2. **Assign Variables & Draw Diagrams:** Define primary variables and draw a clear diagram illustrating the geometry or physical system.
-3. **State Constraints:** Formulate algebraic equations relating the variables from physical constraints (e.g., fixed perimeter, available material).
-4. **Reduce to a Single Variable:** Use the constraint equation to eliminate extra variables, expressing the objective function in terms of one independent variable: $Q = f(x)$.
-5. **Determine Feasible Domain:** Establish the physical bounds of the variable $x$ (e.g., lengths must be strictly positive).
-6. **Apply Derivative Tests:** Find critical points by setting $f'(x) = 0$ and verify the extremum using the **Second Derivative Test** ($f''(x) < 0$ for maximum, $f''(x) > 0$ for minimum).
+A rectangular garden uses 100 m of fencing on three sides; the fourth lies against an existing wall. Find dimensions giving the largest area.
 
----
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-30-garden.svg" alt="A rectangular garden with existing wall on top, three fenced sides labeled x and y, and total fencing 100 m."}
 
-### Geometric Optimization
+**Solution**
 
-#### Example 1: The Norman Window
-
-A window has the shape of a rectangle surmounted by a semicircle. If the total perimeter of the window is $21\text{ meters}$, find the dimensions that maximize the area of the window.
-
-**Solution:**
-
-1. Let $x$ be the radius of the semicircle, so the width of the rectangular base is $2x$. Let $y$ be the vertical height of the rectangle.
-2. The perimeter consists of:
-   - Base: $2x$
-   - Two vertical sides: $2y$
-   - Semicircular top: $\pi x$
-   $$
-   P = 2x + 2y + \pi x = 21 \implies 2y = 21 - (2 + \pi)x \implies y = \frac{21 - (2 + \pi)x}{2}
-   $$
-
-3. The total area $A$ is the sum of rectangular and semicircular areas:
-   $$
-   A = (2x)y + \frac{1}{2}\pi x^2
-   $$
-
-4. Substitute $y$ into the area equation:
-   $$
-   A(x) = x\left(21 - (2 + \pi)x\right) + \frac{1}{2}\pi x^2 = 21x - 2x^2 - \pi x^2 + \frac{1}{2}\pi x^2 = 21x - \left(2 + \frac{\pi}{2}\right)x^2
-   $$
-
-5. Differentiate with respect to $x$:
-   $$
-   A'(x) = 21 - 2\left(2 + \frac{\pi}{2}\right)x = 21 - (4 + \pi)x
-   $$
-   Setting $A'(x) = 0$:
-   $$
-   (4 + \pi)x = 21 \implies x = \frac{21}{4 + \pi}\text{ meters}
-   $$
-
-6. Second Derivative Test:
-   $$
-   A''(x) = -(4 + \pi) < 0 \quad \text{for all } x
-   $$
-   Since $A''(x) < 0$, this critical point strictly maximizes the area.
-
-7. Compute dimensions:
-   - Width: $2x = \frac{42}{4 + \pi}\text{ meters}$
-   - Height: $y = \frac{21 - (2 + \pi)\frac{21}{4 + \pi}}{2} = \frac{21}{4 + \pi}\text{ meters} = x$
-   The height of the rectangle equals the radius of the semicircle.
-
----
-
-#### Example 2: Open Box from Sheet Metal
-
-A rectangular sheet of metal measuring $40\text{ cm}$ by $25\text{ cm}$ is to be made into an open box by cutting equal squares of side $x$ from each corner and folding up the sides. Find the value of $x$ that maximizes the volume of the box.
-
-**Solution:**
-
-1. Dimensions of the open box:
-   - Length: $40 - 2x$
-   - Width: $25 - 2x$
-   - Height: $x$  
-   Physical domain: $0 < x < 12.5\text{ cm}$.
-
-2. Volume function:
-   $$
-   V(x) = x(40 - 2x)(25 - 2x) = x(1000 - 130x + 4x^2) = 4x^3 - 130x^2 + 1000x
-   $$
-
-3. Differentiate with respect to $x$:
-   $$
-   V'(x) = 12x^2 - 260x + 1000
-   $$
-   Set $V'(x) = 0$ and divide by $4$:
-   $$
-   3x^2 - 65x + 250 = 0
-   $$
-
-4. Solve using the quadratic formula:
-   $$
-   x = \frac{65 \pm \sqrt{(-65)^2 - 4(3)(250)}}{2(3)} = \frac{65 \pm \sqrt{4225 - 3000}}{6} = \frac{65 \pm 35}{6}
-   $$
-   - $x_1 = \frac{100}{6} = \frac{50}{3} \approx 16.67\text{ cm}$ (Outside domain $x < 12.5$, rejected)
-   - $x_2 = \frac{30}{6} = 5\text{ cm}$ (Feasible)
-
-5. Check concavity:
-   $$
-   V''(x) = 24x - 260 \implies V''(5) = 24(5) - 260 = 120 - 260 = -140 < 0
-   $$
-   Thus, cutting squares of side **$x = 5\text{ cm}$** maximizes the volume.
-
----
-
-### Environmental & Physical Applications
-
-#### Example 3: Lake Oxygen Level Monitoring
-
-The dissolved oxygen concentration $O(t)$ in a lake (in $\text{mg/L}$) over $t$ days is modeled by:
+Let $x$ be the side opposite the wall and $y$ each side perpendicular to it.
 
 $$
-O(t) = t^3 - 18t^2 + 81t + 100 \quad (t \ge 0)
+x+2y=100\implies y=\frac{100-x}{2}.
 $$
 
-Find the time $t$ when the oxygen level reaches its minimum during the initial monitoring period.
+$$
+A=xy=\frac{x(100-x)}2.
+$$
 
-**Solution:**
+The feasible interval is $0<x<100$. Differentiate:
 
-1. Differentiate $O(t)$ with respect to $t$:
-   $$
-   O'(t) = 3t^2 - 36t + 81
-   $$
-   Set $O'(t) = 0$ and divide by $3$:
-   $$
-   t^2 - 12t + 27 = 0 \implies (t - 3)(t - 9) = 0
-   $$
-   Critical points are $t = 3\text{ days}$ and $t = 9\text{ days}$.
+$$
+A'=50-x=0\implies x=50,
+\qquad A''=-1<0.
+$$
 
-2. Second Derivative Test:
-   $$
-   O''(t) = 6t - 36
-   $$
-   - At $t = 3$: $O''(3) = 6(3) - 36 = -18 < 0 \implies$ Local Maximum.
-   - At $t = 9$: $O''(9) = 6(9) - 36 = +18 > 0 \implies$ Local Minimum.
+As the area is a concave quadratic and tends to zero at the endpoints, this is the global maximum.
 
-3. Thus, the oxygen concentration drops to its minimum at **$t = 9\text{ days}$**.  
-   The minimum oxygen level is:
-   $$
-   O(9) = 9^3 - 18(9^2) + 81(9) + 100 = 729 - 1458 + 729 + 100 = 100\text{ mg/L}
-   $$
+$$
+\boxed{x=50\,\mathrm m,\quad y=25\,\mathrm m,\quad A_{\max}=1250\,\mathrm{m^2}}.
+$$
+
+### Example 31
+
+Find dimensions of the rectangle of maximum area under the curve $y=4-x^2$ and above the x-axis.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-31-parabola-rectangle.svg" alt="Parabola with inscribed rectangle, vertices at negative and positive x and common height y, width 2x."}
+
+**Solution**
+
+Use one positive horizontal coordinate $x$, so width is $2x$ and height is $y=4-x^2$, where $0<x<2$.
+
+$$
+A=2x(4-x^2)=8x-2x^3,
+\qquad A'=8-6x^2.
+$$
+
+$$
+A'=0\implies x=\frac2{\sqrt3}.
+$$
+
+$A''=-12x<0$ for the feasible interval, so the stationary point maximizes area.
+
+$$
+\boxed{\text{width}=\frac4{\sqrt3},\quad\text{height}=\frac83}.
+$$
+
+### Example 32
+
+A closed cylindrical can holds $500\,\mathrm{cm^3}$ of liquid. Find radius and height minimizing material cost, assuming constant cost per unit area.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-32-cylinder.svg" alt="Closed cylinder with radius r, height h and volume 500 cubic centimeters."}
+
+**Solution**
+
+The volume constraint gives
+
+$$
+\pi r^2h=500\implies h=\frac{500}{\pi r^2}.
+$$
+
+The surface area includes two circular ends and a curved surface:
+
+$$
+S=2\pi r^2+2\pi rh=2\pi r^2+\frac{1000}{r},\qquad r>0.
+$$
+
+$$
+S'=4\pi r-\frac{1000}{r^2}=0
+\implies r^3=\frac{250}{\pi}.
+$$
+
+As $S''=4\pi+2000/r^3>0$ everywhere and the area tends to infinity at both ends of the feasible range, this is its minimum.
+
+$$
+\boxed{r=\sqrt[3]{250/\pi}\,\mathrm{cm},\quad h=2r}.
+$$
+
+:::practice-question{group="exercise-2-7" number="3"}
+
+### Example 33
+
+A car moves along the road $y=4-x^2$, with a mobile tower at the origin. Assuming stronger signal means smaller distance from the tower, find the closest positions.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-33-car-road.svg" alt="Parabolic road with a tower at the origin, a car at an arbitrary point, and the distance joining them."}
+
+**Solution**
+
+$$
+D=\sqrt{x^2+y^2},\qquad x^2=4-y.
+$$
+
+Minimizing the nonnegative distance is equivalent to minimizing its square:
+
+$$
+D^2=4-y+y^2.
+$$
+
+This quadratic is defined for $y\le4$. Its derivative is $2y-1$, zero at $y=1/2$, with positive second derivative 2.
+
+$$
+x^2=4-\frac12=\frac72.
+$$
+
+$$
+\boxed{P=\left(\pm\sqrt{\frac72},\frac12\right)}.
+$$
+
+There are two equally close positions because the road is symmetric.
+
+### Example 34
+
+A data processing algorithm has model runtime in milliseconds $T(n)=n^3-12n^2+36n$, where $n$ is the number of transactions in a batch. Find the positive integer batch size minimizing the modeled runtime.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-34-runtime.svg" alt="Runtime-versus-batch-size model with integer batch sizes indicated as dots."}
+
+**Solution**
+
+Treat $n$ as continuous first.
+
+$$
+T'=3(n-2)(n-6),\qquad T''=6n-24.
+$$
+
+At $n=2$, $T''=-12$ (local maximum); at $n=6$, $T''=12$ (local minimum). The feasible batch sizes are positive integers. Factor the original model:
+
+$$
+T(n)=n(n-6)^2\ge0
+$$
+
+for $n\ge1$, and $T(6)=0$. Therefore the model attains its global minimum at
+
+$$
+\boxed{n=6\text{ transactions}}.
+$$
+
+A real algorithm will not have exactly zero runtime; this is the minimum of the given mathematical model.
+
+:::practice-question{group="exercise-2-7" number="2"}
+
+:::practice-question{group="exercise-2-7" number="7"}

@@ -1,12 +1,25 @@
 ---
-title: "Exercise 2 3 — Question 6 (i)"
-description: "Solution for question 6 part i."
+title: "Exercise 2.3 — Question 6 (i)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 47–48"
 ---
 
-### (i)
+## Follow the four-step trigonometric cycle
 
-$y = \sin \left( \dfrac{x}{2} \right)$
+For $y=\sin(x/2)$,
 
-## Solution
+$$
+\begin{aligned}
+y_1&=\tfrac12\cos(x/2),\\
+y_2&=-\tfrac14\sin(x/2),\\
+y_3&=-\tfrac18\cos(x/2),\\
+y_4&=\boxed{\tfrac1{16}\sin(x/2)}.
+\end{aligned}
+$$
 
-Content coming soon. Replace this with the worked solution for this part.
+Every differentiation shifts the sine argument by $\pi/2$ and multiplies by $1/2$. Thus $y_n=2^{-n}\sin(x/2+n\pi/2)$. The requested unevaluated forms are
+
+$$
+\boxed{y_{10}=2^{-10}\sin(x/2+10\pi/2),\quad
+y_{11}=2^{-11}\sin(x/2+11\pi/2)}.
+$$

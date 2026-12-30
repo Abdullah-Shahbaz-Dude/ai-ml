@@ -1,8 +1,29 @@
 ---
-title: "Exercise 2 7 — Question 6 (Solution)"
-description: "Worked solution for question 6."
+title: "Exercise 2.7 — Question 6 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 70"
 ---
 
-## Solution
+## Express the triangle area in terms of one side
 
-### Question\n\nThe perimeter of a triangle is 16 cm. If one side is of length 6 cm, what are the lengths of the other sides for maximum area of the triangle.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Let the other sides be $x$ and $10-x$. The semiperimeter is $s=16/2=8$.
+
+The triangle inequalities require $2<x<8$. Heron's formula gives
+
+$$
+A^2=8(8-6)(8-x)(8-(10-x))=16(8-x)(x-2).
+$$
+
+Maximize the square of the nonnegative area:
+
+$$
+(A^2)'=16(10-2x)=0\implies x=5.
+$$
+
+The second derivative is $-32<0$, giving the maximum. The other side is also $10-5=5$.
+
+$$
+\boxed{5\,\mathrm{cm},\quad5\,\mathrm{cm}}
+$$
+
+The altitude to the base of 6 cm is 4 cm, so the maximum area is $12\,\mathrm{cm^2}$.

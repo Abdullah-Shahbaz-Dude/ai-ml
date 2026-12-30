@@ -1,8 +1,110 @@
 ---
 title: "Exercise 3.2 — Question 2 (Solution)"
-description: "Coming soon."
+description: "Original substitution solutions."
 ---
 
-## Solution
+### Part (i)
 
-Coming soon.
+$u=e^x$, $du=e^x\,dx$. Apply the difference-of-squares logarithm formula.
+
+$$
+\int\frac{du}{9-u^2}=\boxed{\frac16\ln\left|\frac{3+e^x}{3-e^x}\right|+C}
+$$
+
+### Part (ii)
+
+$u=\sin x$, $du=\cos x\,dx$.
+
+$$
+\int\frac{du}{u^2-4}=\boxed{\frac14\ln\left|\frac{\sin x-2}{\sin x+2}\right|+C}
+$$
+
+### Part (iii)
+
+$u=e^x$, $du=e^x\,dx$.
+
+$$
+\int\frac{du}{1+u^2}=\boxed{\tan^{-1}(e^x)+C}
+$$
+
+### Part (iv)
+
+$u=\ln x$, $du=dx/x$. The real domain has $|u|<2$.
+
+$$
+\int\frac{du}{\sqrt{4-u^2}}=\boxed{\sin^{-1}\left(\frac{\ln x}{2}\right)+C}
+$$
+
+### Part (v)
+
+$u=3x$, $du=3dx$.
+
+$$
+\frac13\int\frac{du}{u^2-25}=\boxed{\frac1{30}\ln\left|\frac{3x-5}{3x+5}\right|+C}
+$$
+
+### Part (vi)
+
+Factor $\sqrt{3x^2-12}=\sqrt3\sqrt{x^2-4}$, and use the inverse-sec antiderivative with $|x|>2$.
+
+$$
+\frac1{\sqrt3}\int\frac{dx}{x\sqrt{x^2-4}}=\boxed{\frac1{2\sqrt3}\sec^{-1}\left|\frac{x}{2}\right|+C}
+$$
+
+### Part (vii)
+
+Write $x^2=(x^2+a^2)-a^2$. For $a\ne0$, the arctangent formula applies; if $a=0$, the integrand is 1 wherever defined.
+
+$$
+\int\left(1-\frac{a^2}{x^2+a^2}\right)dx=\boxed{x-a\tan^{-1}(x/a)+C}
+$$
+
+For $a=0$ the answer is $x+C$ on each interval of the original domain.
+
+### Part (viii)
+
+$u=\ln x$, $du=dx/x$.
+
+$$
+\int\frac{du}{1+u^2}=\boxed{\tan^{-1}(\ln x)+C}
+$$
+
+### Part (ix)
+
+Let $u=\sqrt{x^2+4}/x$ for $x\ne0$. The quotient rule gives $du=-4dx/(x^2\sqrt{x^2+4})$.
+
+$$
+-\frac14\int du=\boxed{-\frac{\sqrt{x^2+4}}{4x}+C}
+$$
+
+### Part (x)
+
+$x=\tan\theta$, $dx=\sec^2\theta\,d\theta$, $-\pi/2<\theta<\pi/2$. Then $(1+x^2)^{3/2}=\sec^3\theta$.
+
+$$
+\int\cos\theta\,d\theta=\sin\theta+C=\boxed{\frac{x}{\sqrt{1+x^2}}+C}
+$$
+
+### Part (xi)
+
+Use the inverse secant formula on each interval $|x|>3$. The absolute value gives the correct sign on both branches.
+
+$$
+\int\frac{dx}{x\sqrt{x^2-9}}=\boxed{\frac13\sec^{-1}\left|\frac{x}{3}\right|+C}
+$$
+
+### Part (xii)
+
+For $-1<x<1$, multiply inside the radical by $(1+x)/(1+x)$. Then $\sqrt{(1+x)/(1-x)}=(1+x)/\sqrt{1-x^2}$.
+
+$$
+\int\frac{dx}{\sqrt{1-x^2}}+\int\frac{x\,dx}{\sqrt{1-x^2}}=\boxed{\sin^{-1}x-\sqrt{1-x^2}+C}
+$$
+
+### Part (xiii)
+
+Let $u=\sqrt{a^2-x^2}$, so $x\,dx=-u\,du$. Rewrite $u/x\,dx=-u^2/(a^2-u^2)\,du=(1-a^2/(a^2-u^2))\,du$.
+
+$$
+\int\left(1-\frac{a^2}{a^2-u^2}\right)du=u-\frac a2\ln\left|\frac{a+u}{a-u}\right|+C=\boxed{\sqrt{a^2-x^2}+a\ln\left|\frac{x}{a+\sqrt{a^2-x^2}}\right|+C}
+$$

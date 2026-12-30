@@ -1,8 +1,23 @@
 ---
-title: "Exercise 2 7 — Question 8 (Solution)"
-description: "Worked solution for question 8."
+title: "Exercise 2.7 — Question 8 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 70"
 ---
 
-## Solution
+## Optimize continuously, then check the integer condition
 
-### Question\n\nFind two positive integers whose sum is 12 and the product of one with the square of the other will be maximum.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Let the squared factor be $y$ and the other positive integer $x=12-y$. The product is
+
+$$
+P=xy^2=(12-y)y^2=12y^2-y^3.
+$$
+
+$$
+P'=24y-3y^2=3y(8-y).
+$$
+
+On $0<y<12$, the product increases until $y=8$ and decreases thereafter. Since 8 is already an integer, the optimum is feasible.
+
+$$
+\boxed{y=8,\quad x=4,\quad P_{\max}=4(8^2)=256}.
+$$

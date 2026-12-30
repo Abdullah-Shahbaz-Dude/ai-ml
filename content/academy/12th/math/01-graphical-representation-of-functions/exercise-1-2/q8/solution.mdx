@@ -1,0 +1,93 @@
+---
+title: "Exercise 1.2 — Question 8"
+description: "Step-by-step worked solution."
+---
+
+## Part (i)
+
+Let $y=\tanh^{-1}x$ for $-1<x<1$. By the definition of inverse,
+
+$$
+x=\tanh y=\frac{e^{2y}-1}{e^{2y}+1}.
+$$
+
+Rearrange:
+
+$$
+x(e^{2y}+1)=e^{2y}-1
+\quad\Longrightarrow\quad
+(1-x)e^{2y}=1+x.
+$$
+
+Both $1-x$ and $1+x$ are positive on the required domain, so taking logarithms gives
+
+$$
+\tanh^{-1}x=y=\frac12\ln\left(\frac{1+x}{1-x}\right).
+$$
+
+## Part (ii)
+
+**Textbook correction:** The printed exercise repeats the inverse-tanh ratio $(1+x)/(1-x)$. That ratio is negative for $|x|>1$, the real domain of inverse coth. The proper denominator is $x-1$, as in the textbook's table of inverse hyperbolic functions.
+
+Let $y=\coth^{-1}x$, where $|x|>1$. Then
+
+$$
+x=\coth y=\frac{e^{2y}+1}{e^{2y}-1}.
+$$
+
+Rearrange:
+
+$$
+x(e^{2y}-1)=e^{2y}+1
+\quad\Longrightarrow\quad
+(x-1)e^{2y}=x+1.
+$$
+
+The ratio $(x+1)/(x-1)$ is positive when $|x|>1$. Hence
+
+$$
+\coth^{-1}x=y=\frac12\ln\left(\frac{x+1}{x-1}\right).
+$$
+
+## Part (iii)
+
+Let $y=\operatorname{sech}^{-1}x$ with $0<x\le1$ and the principal inverse value $y\ge0$. Then
+
+$$
+x=\operatorname{sech}y=\frac1{\cosh y}
+\quad\Longrightarrow\quad
+\cosh y=\frac1x.
+$$
+
+Apply the inverse hyperbolic cosine formula from Example 11:
+
+$$
+\begin{aligned}
+y&=\cosh^{-1}\left(\frac1x\right)\\
+&=\ln\left(\frac1x+\sqrt{\frac1{x^2}-1}\right)\\
+&=\ln\left(\frac{1+\sqrt{1-x^2}}{x}\right).
+\end{aligned}
+$$
+
+The last step uses $x>0$, so $\sqrt{x^2}=x$. This proves the identity, including $x=1$ where $y=0$.
+
+## Part (iv)
+
+Let $y=\operatorname{csch}^{-1}x$, where $x\ne0$. Then
+
+$$
+x=\operatorname{csch}y=\frac1{\sinh y}
+\quad\Longrightarrow\quad
+\sinh y=\frac1x.
+$$
+
+Apply Example 10, the inverse hyperbolic sine formula:
+
+$$
+\begin{aligned}
+y&=\sinh^{-1}\left(\frac1x\right)\\
+&=\ln\left(\frac1x+\sqrt{\frac1{x^2}+1}\right).
+\end{aligned}
+$$
+
+The logarithm argument is positive even if $x<0$, because $\sqrt{1/x^2+1}>|1/x|$. Thus the formula holds for every real nonzero $x$.

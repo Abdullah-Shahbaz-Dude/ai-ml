@@ -1,198 +1,235 @@
 ---
-title: "1.10 Real-Life Applications of Exponential and Logarithmic Functions"
-description: "Mathematical modeling of natural population growth, radioactive decay, acoustic sound intensity in decibels, and compound interest."
-order: 10
+title: "1.11 Applications of Exponential and Logarithmic Functions in Real-Life Situations"
+description: "Understand exponential growth and decay, sound intensity in decibels, and discrete or continuous compound interest with textbook Examples 22–28."
+order: 11
 exercise: "exercise-1-5"
 ---
 
-## 1.10 Real-Life Applications of Exponential and Logarithmic Functions
+## 1.11 Applications of Exponential and Logarithmic Functions in Real-Life Situations
 
-Exponential and logarithmic functions serve as the primary mathematical language for processes involving rapid multiplication, proportional decay, wide-range sensory measurements, and continuous financial accumulation.
+When a quantity changes by a fixed proportion rather than by a fixed amount, its growth or decay is exponential. A logarithm is useful when the unknown is time, rate, or a ratio spanning many powers of ten. We will use three standard models: growth and decay, sound level, and compound interest.
 
----
+### (i) Growth and decay
 
-## 1.10.1 Exponential Growth and Population Models
+Imagine two quantities with the same initial amount. One grows by a fixed proportion; the other decays by a fixed proportion. Their curves diverge as time passes.
 
-When the rate of growth of a population is proportional to its current size, the population $N(t)$ after time $t$ follows the **law of natural exponential growth**:
+![Growth and decay curves from the same normalized starting amount.](/academy/12th/math/01-graphical-representation-of-functions/figures/growth-decay-model.svg)
+
+Both use the model
 
 $$
-N(t) = N_0 e^{kt}
+N(t)=N_0e^{kt}.
 $$
 
-where:
-- $N_0$ is the **initial population** at time $t = 0$.
-- $k > 0$ is the **growth constant** (or growth rate per unit time).
-- $t$ is the elapsed time.
+Here $N_0$ is the amount at $t=0$, $N(t)$ is the amount at time $t$, and $k$ is a constant measured per unit time used for $t$. The sign of $k$ determines the direction: $k>0$ means growth, $k<0$ means decay, and $k=0$ means no change.
 
----
+To determine an unknown rate or time, divide by the initial amount and apply natural logs:
 
-::: {.callout-note collapse="true"}
-## Example 1: Bacteria population $N = 300 e^{0.02t}$ — find time to reach $600$
-
-**Solution:**
-
-Set $N(t) = 600$:
 $$
-600 = 300 e^{0.02t} \implies e^{0.02t} = 2
+\ln\left(\frac{N}{N_0}\right)=kt.
 $$
 
-Take the natural logarithm of both sides:
+This is a convenient calculation rule; the model itself is taken as given in this chapter.
+
+### Example 22 — Growth
+
+A population follows $N=200e^{0.04t}$. Find when it reaches $400$, with time in hours.
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-22-prompt.svg" alt="Original setup for Example 22, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
 $$
-0.02t = \ln 2 \implies t = \frac{\ln 2}{0.02} \approx \frac{0.69315}{0.02} \approx 34.66\text{ hours}
+400=200e^{0.04t}\quad\Longrightarrow\quad e^{0.04t}=2.
 $$
 
-Thus, the population doubles to $600$ after approximately **$34.66$ hours**.
+Taking natural logs gives $0.04t=\ln2$.
+
+:::important
+
+$$
+t=\frac{\ln2}{0.04}\approx17.33\ \text{hours}.
+$$
+
 :::
 
-::: {.callout-note collapse="true"}
-## Example 2: Culture $N = 150 e^{kt}$ reaches $250$ after $10$ hours — find $k$
+### Example 23 — Decay
 
-**Solution:**
+A radioactive substance follows $N=500e^{kt}$. After 20 hours its amount is 300. Find $k$.
 
-Substitute $t = 10$ and $N = 250$ into the model:
-$$
-250 = 150 e^{10k} \implies e^{10k} = \frac{250}{150} = \frac{5}{3}
-$$
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-23-prompt.svg" alt="Original setup for Example 23, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-Take the natural logarithm of both sides:
+**Solution**
+
 $$
-10k = \ln\left(\frac{5}{3}\right) \implies k = \frac{\ln(1.6667)}{10} \approx \frac{0.5108}{10} \approx 0.0511\text{ hr}^{-1}
+300=500e^{20k}\quad\Longrightarrow\quad e^{20k}=\frac35.
 $$
 
-Thus, the growth constant is **$k \approx 0.0511$**.
+:::important
+
+$$
+k=\frac{\ln(3/5)}{20}\approx-0.02554\ \text{h}^{-1}.
+$$
+
 :::
 
----
+The negative sign agrees with the fact that the amount has decreased.
 
-## 1.10.2 Radioactive Decay Models
+:::practice-question{group="exercise-1-5" number="2"}
 
-Radioactive decay describes the reduction of an unstable isotope over time, modeled by:
+### (ii) Sound intensity (decibels)
+
+Sound intensity is the rate of sound energy transfer per unit area. It is measured in watts per square metre, $\mathrm{W/m^2}$. Its values span many orders of magnitude, so we use a logarithmic scale rather than list very large intensity ratios.
+
+![Each ten decibels correspond to a tenfold multiplier of reference intensity.](/academy/12th/math/01-graphical-representation-of-functions/figures/sound-level-scale.svg)
+
+The sound intensity level is
 
 $$
-N(t) = N_0 e^{-kt} \quad (k > 0)
+L=10\log_{10}\left(\frac{I}{I_0}\right),
+\qquad I_0=10^{-12}\ \mathrm{W/m^2}.
 $$
 
-where $N_0$ is the initial quantity and $k$ is the **decay constant**.
+The reference intensity $I_0$ is conventionally close to the threshold of human hearing under standard conditions. For a sound of intensity $I$, the ratio $I/I_0$ is dimensionless, and the level $L$ is given in decibels (dB).
 
----
+When two sound levels differ by $L_1-L_2$, their intensity ratio is
 
-::: {.callout-note collapse="true"}
-## Example 3: Radioactive decay $N = 800 e^{-0.05t}$ — find time to reduce to $200$
-
-**Solution:**
-
-Set $N = 200$:
 $$
-200 = 800 e^{-0.05t} \implies e^{-0.05t} = \frac{200}{800} = \frac{1}{4} = 0.25
+\frac{I_1}{I_2}=10^{(L_1-L_2)/10}.
 $$
 
-Take natural logarithms:
+A 10 dB difference means a tenfold intensity ratio, not ten times the perceived loudness.
+
+### Example 24 — Finding sound level
+
+Find the sound level for $I=10^{-4}\ \mathrm{W/m^2}$ and $I_0=10^{-12}\ \mathrm{W/m^2}$.
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-24-prompt.svg" alt="Original setup for Example 24, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
 $$
--0.05t = \ln(0.25) = -\ln 4 \implies t = \frac{\ln 4}{0.05} \approx \frac{1.3863}{0.05} \approx 27.73\text{ hours}
+L=10\log\left(\frac{10^{-4}}{10^{-12}}\right)
+=10\log(10^8)=80\ \text{dB}.
 $$
 
-Thus, the substance reduces to $200$ after approximately **$27.73$ hours**.
+### Example 25 — Finding intensity
+
+A sound has level $60\ \text{dB}$ and the same reference $I_0=10^{-12}\ \mathrm{W/m^2}$. Find $I$.
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-25-prompt.svg" alt="Original setup for Example 25, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+$$
+60=10\log(I/I_0)
+\quad\Longrightarrow\quad
+I/I_0=10^6.
+$$
+
+:::important
+
+$$
+I=10^6\cdot10^{-12}=10^{-6}\ \mathrm{W/m^2}.
+$$
+
 :::
 
----
+### Example 26 — Comparing a pair of sounds
 
-## 1.10.3 Sound Intensity and the Decibel Scale
+Find the intensity ratio for sound levels $L_1=90\ \text{dB}$ and $L_2=60\ \text{dB}$.
 
-Human hearing responds logarithmically to sound pressure rather than linearly. The **sound level $L$** in **decibels (dB)** is defined by:
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-26-prompt.svg" alt="Original setup for Example 26, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-$$
-L = 10 \log_{10}\left(\frac{I}{I_0}\right)
-$$
+**Solution**
 
-where:
-- $I$ is the sound intensity in watts per square metre ($\text{W/m}^2$).
-- $I_0 = 10^{-12}\text{ W/m}^2$ is the **threshold of hearing** (the reference intensity).
-
-### Comparing Two Sounds
-
-If two sounds have intensity levels $L_1$ and $L_2$ with intensities $I_1$ and $I_2$:
+Subtract the sound levels:
 
 $$
-L_1 - L_2 = 10 \log_{10}\left(\frac{I_1}{I_0}\right) - 10 \log_{10}\left(\frac{I_2}{I_0}\right) = 10 \log_{10}\left(\frac{I_1}{I_2}\right)
+90-60=10\log\left(\frac{I_1}{I_2}\right).
 $$
 
-Hence:
+Thus $\log(I_1/I_2)=3$.
+
+:::important
 
 $$
-\frac{I_1}{I_2} = 10^{\frac{L_1 - L_2}{10}}
+\frac{I_1}{I_2}=10^3=1000.
 $$
 
----
-
-::: {.callout-note collapse="true"}
-## Example 4: Find the sound level in dB for $I = 10^{-6}\text{ W/m}^2$ ($I_0 = 10^{-12}\text{ W/m}^2$)
-
-**Solution:**
-
-Using the decibel formula:
-$$
-L = 10 \log_{10}\left(\frac{10^{-6}}{10^{-12}}\right) = 10 \log_{10}(10^6) = 10 \times 6 = 60\text{ dB}
-$$
-
-Thus, the sound level is **$60\text{ dB}$**.
 :::
 
-::: {.callout-note collapse="true"}
-## Example 5: Two sounds have $L_1 = 85\text{ dB}$ and $L_2 = 65\text{ dB}$ — find $\frac{I_1}{I_2}$
+The first sound has 1000 times the intensity of the second, using the same reference.
 
-**Solution:**
+:::practice-question{group="exercise-1-5" number="6"}
+
+### (iii) Compound interest
+
+In compound interest, accumulated interest joins the original principal. This means later interest is calculated on the enlarged balance. Annual compounding increases the balance at fixed intervals; continuous compounding is the ideal limit of increasingly frequent compounding.
+
+![Yearly compounding is stepwise, while continuous compounding increases smoothly from the same principal.](/academy/12th/math/01-graphical-representation-of-functions/figures/compound-interest-model.svg)
+
+#### Discrete compound interest
+
+For initial principal $P$, annual rate $r$ in decimal form, $n$ compounding periods per year and time $t$ years, the standard amount is
 
 $$
-85 - 65 = 20 = 10 \log_{10}\left(\frac{I_1}{I_2}\right) \implies \log_{10}\left(\frac{I_1}{I_2}\right) = 2 \implies \frac{I_1}{I_2} = 10^2 = 100
+A=P\left(1+\frac rn\right)^{nt}.
 $$
 
-Thus, the first sound is **$100$ times more intense** than the second sound.
+The factor $1+r/n$ is applied once per period, and $nt$ counts the periods. For example, quarterly means $n=4$, and 8% means $r=0.08$. Use consistent units for the rate and time.
+
+#### Continuous compound interest
+
+When the compounding intervals become arbitrarily short, the model becomes
+
+$$
+A=Pe^{rt}.
+$$
+
+The same variables $A,P,r,t$ are used, but there is no period count.
+
+### Example 27 — Continuous compounding
+
+Rs. 1000 is invested at an annual rate of 5%, compounded continuously for three years. Find the final amount.
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-27-prompt.svg" alt="Original setup for Example 27, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+Here $P=1000$, $r=0.05$ and $t=3$.
+
+$$
+A=1000e^{0.05\times3}=1000e^{0.15}\approx1161.83.
+$$
+
+:::important
+
+**Final amount:** approximately Rs. 1161.83.
+
 :::
 
----
+### Example 28 — Quarterly compounding
 
-## 1.10.4 Compound Interest Models
+Rs. 5000 is invested at 8% per year, compounded quarterly for three years. Find the final amount.
 
-### Periodic Compounding
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-28-prompt.svg" alt="Original setup for Example 28, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-If a principal $P$ is invested at an annual interest rate $r$ (in decimal form) compounded $n$ times per year for $t$ years:
+**Solution**
 
-$$
-A = P\left(1 + \frac{r}{n}\right)^{nt}
-$$
-
-### Continuous Compounding
-
-When compounding occurs continuously ($n \to \infty$):
+With $P=5000$, $r=0.08$, $n=4$ and $t=3$, there are twelve compounding periods.
 
 $$
-A = \lim_{n \to \infty} P\left(1 + \frac{r}{n}\right)^{nt} = P e^{rt}
+A=5000\left(1+\frac{0.08}{4}\right)^{12}
+=5000(1.02)^{12}\approx6341.21.
 $$
 
----
+:::important
 
-::: {.callout-note collapse="true"}
-## Example 6: $\text{Rs. } 4000$ at $6\%$ compounded annually for $3$ years — find final amount
+**Final amount:** approximately Rs. 6341.21.
 
-**Solution:**
-
-Here $P = 4000$, $r = 0.06$, $n = 1$, and $t = 3$:
-$$
-A = 4000(1 + 0.06)^3 = 4000(1.06)^3 = 4000 \times 1.191016 \approx \text{Rs. } 4764.06
-$$
-
-Thus, the final amount is **$\text{Rs. } 4764.06$**.
 :::
 
-::: {.callout-note collapse="true"}
-## Example 7: $\text{Rs. } 3000$ at $5\%$ compounded continuously for $4$ years — find final amount
+:::practice-question{group="exercise-1-5" number="11"}
 
-**Solution:**
-
-Here $P = 3000$, $r = 0.05$, and $t = 4$:
-$$
-A = P e^{rt} = 3000 e^{0.05 \times 4} = 3000 e^{0.20} \approx 3000 \times 1.22140 \approx \text{Rs. } 3664.21
-$$
-
-Thus, the continuously compounded final amount is **$\text{Rs. } 3664.21$**.
-:::
+*Textbook alignment: Unit 1, printed pp. 28–32, Examples 22–28. Calculations are rounded only at the final step.*

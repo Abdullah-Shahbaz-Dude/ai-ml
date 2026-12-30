@@ -1,8 +1,29 @@
 ---
 title: "Exercise 8.3 — Question 10 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+![The integrand with signed trapezium regions.](/academy/12th/math/08-numerical-method/figures/exercise-8-3-q10-trapezia.svg)
 
-Coming soon.
+$$
+f(x)=e^{x^2}
+$$
+
+$$
+h=\frac{4-(0)}{8}\approx 0.5
+$$
+
+$$
+\begin{array}{rrr}i&x_i&f(x_i)\\\hline 0&0&1\\1&0.5&1.2840254\\2&1&2.7182818\\3&1.5&9.4877358\\4&2&54.59815\\5&2.5&518.01282\\6&3&8103.0839\\7&3.5&208981.29\\8&4&8886110.5\end{array}
+$$
+
+$$
+T=\frac{0.5}2\left[1+2(217670.47)+8886110.5\right]
+$$
+
+$$
+\boxed{T\approx2330363.1170}
+$$
+
+The upper endpoint grows extremely rapidly; a coarse mesh yields a large approximation, not a precise exact area.

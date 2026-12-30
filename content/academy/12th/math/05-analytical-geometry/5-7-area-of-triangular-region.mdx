@@ -1,0 +1,74 @@
+---
+title: "5.7 Area of a Triangular Region Whose Vertices are Given"
+description: "Textbook-aligned analytical geometry with original coordinate diagrams and worked examples."
+order: 7
+exercise: "exercise-5-2"
+---
+
+## 5.7 Area of a Triangular Region Whose Vertices are Given
+
+![Trapezoids below the given triangle help derive its area.](/academy/12th/math/05-analytical-geometry/figures/triangle-area-projections.svg)
+
+The textbook projects the three vertices onto the horizontal axis. Since trapezoid area is half the sum of the parallel sides times their separation, adding the two upper trapezoids and subtracting the lower one gives, for the displayed order of vertices,
+
+$$
+\frac12[(y_1+y_3)(x_3-x_1)+(y_3+y_2)(x_2-x_3)-(y_1+y_2)(x_2-x_1)].
+$$
+
+Expand and take the magnitude to make the area independent of vertex ordering:
+
+$$
+\Delta=\frac12|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)|.
+$$
+
+Equivalently,
+
+$$
+\Delta=\frac12\left|\begin{vmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{vmatrix}\right|.
+$$
+
+The determinant measures the parallelogram spanned by two triangle sides. Dividing by two gives the triangle area. In particular three collinear points have area zero, and conversely area zero implies collinearity (including repeated points).
+
+### Example 14
+
+Find the area of the triangle with vertices $A(a,b)$, $B(-a,b)$ and $C(0,-b)$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-14-prompt.svg" alt="Given geometry for Example 14; construct the requested equation or relation."}
+
+**Solution**
+
+$$
+\Delta=\frac12|a(b+b)-a(-b-b)|=\frac12|4ab|
+$$
+
+$$
+\boxed{\Delta=2|ab|}
+$$
+
+For positive $a,b$, this is $2ab$ as in the book.
+
+### Example 15
+
+Find the area bounded by the triangle with vertices $A(1,2)$, $B(3,6)$ and $C(5,10)$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-15-prompt.svg" alt="Given geometry for Example 15; construct the requested equation or relation."}
+
+**Solution**
+
+Use the determinant of the two side vectors issuing from the first vertex.
+
+$$
+2\Delta=\left|\begin{vmatrix}2&4\\4&8\end{vmatrix}\right|=|0|
+$$
+
+$$
+\boxed{\Delta=0\text{ square units}}
+$$
+
+The area is zero, so these three points are actually collinear.
+
+:::practice-question{group="exercise-5-2" number="8"}
+
+:::practice-question{group="exercise-5-2" number="9"}
+
+:::practice-question{group="exercise-5-2" number="10"}

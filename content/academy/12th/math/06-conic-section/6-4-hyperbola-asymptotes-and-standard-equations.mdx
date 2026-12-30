@@ -1,743 +1,234 @@
 ---
-title: "6.4 The Hyperbola"
-description: "Standard equations of a hyperbola, first-principles derivation, asymptotes, rectangular hyperbola, translated forms, tangency conditions, and solved textbook examples."
-order: 4
-exercise: exercise-6-5
+title: "6.5 Hyperbola"
+description: "Focal-distance difference, two branches, asymptotes, translated forms, and tangents."
+order: 5
+exercise: "exercise-6-5"
 ---
 
 ## 6.5 Hyperbola
 
-The definition of a hyperbola is similar to that of an ellipse. For an ellipse, the sum of the distances between the foci and a point on the ellipse is fixed, whereas for a hyperbola, the absolute value of the difference between these distances is fixed. One distinguishing feature of a hyperbola is that its graph has two separate branches.
+![The two separate branches approach slant asymptotes.](/academy/12th/math/06-conic-section/figures/hyperbola-two-branches.svg)
 
----
-
-### Derivation of the Standard Equation of Hyperbola
-
-A **hyperbola** is the set of all points $(x, y)$ for which the absolute value of the difference between the distances from two distinct fixed points called **foci** is constant. The hyperbolas with simplest equations are those with foci on one of the coordinate axes.
-
-To obtain the simplest equation for a hyperbola, we place the foci on the $x$-axis at the points $F'(-c, 0)$ and $F(c, 0)$, so that the origin is the midpoint of the segment joining them.
-
-Let the absolute value of constant difference of distances from any point $P(x, y)$ on the hyperbola to the foci be $2a$, where $a > 0$. Thus:
+An ellipse has constant sum of focal distances; a hyperbola instead has constant absolute difference $2a$ from its two foci. Put the foci at $(-c,0),(c,0)$ with $c>a>0$.
 
 $$
-|PF'| - |PF| = 2a \quad \text{or} \quad |PF'| - |PF| = \pm 2a
+\left|\sqrt{(x+c)^2+y^2}-\sqrt{(x-c)^2+y^2}\right|=2a.
 $$
 
-Using the distance formula:
+Isolate a radical, square twice and simplify (retaining the absolute-difference condition):
 
 $$
-\sqrt{(x + c)^2 + y^2} - \sqrt{(x - c)^2 + y^2} = \pm 2a
+(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2).
 $$
 
-To simplify, isolate one radical and square both sides:
+Now $c>a$, so set $b^2=c^2-a^2>0$. Dividing yields
 
 $$
-\sqrt{(x + c)^2 + y^2} = \pm 2a + \sqrt{(x - c)^2 + y^2}
+\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,\qquad c^2=a^2+b^2.
 $$
 
-Squaring:
+### 6.5.1 Key features
+
+The centre is the midpoint of the foci; vertices $(\pm a,0)$ determine transverse length $2a$. Conjugate points $(0,\pm b)$ are not on the hyperbola, and the conjugate axis has length $2b$. Foci $(\pm c,0)$ have eccentricity $e=c/a>1$, directrices $x=\pm a/e$, and focal latus rectum length $2b^2/a$ along $x=\pm c$.
+
+From $x^2/a^2=1+y^2/b^2$, real points require $|x|\ge a$, giving two branches. The parameterization $x=a\sec\theta$, $y=b\tan\theta$ holds whenever $\cos\theta\ne0$.
+
+An asymptote is a line which the branch approaches: $y=\pm(b/a)x$. This follows by factoring the difference between $|y|$ and $(b/a)|x|$, which tends to zero as $|x|$ grows. Replacing the right-hand side 1 by 0 gives the joint equation of the asymptotes, not the hyperbola itself. If $a=b$, the asymptotes are perpendicular, and the hyperbola is rectangular. The focus-to-directrix distance ratio is $e>1$.
+
+### 6.5.2 Horizontal and vertical standard forms
+
+![When the positive term is y², branches open upward and downward.](/academy/12th/math/06-conic-section/figures/hyperbola-vertical.svg)
+
+A vertical hyperbola has $y^2/a^2-x^2/b^2=1$, vertices $(0,\pm a)$, foci $(0,\pm c)$, directrices $y=\pm a/e$, and asymptotes $y=\pm(a/b)x$. Length formulas are unchanged.
+
+Translate a horizontal hyperbola by replacing $x,y$ with $x-h,y-k$:
 
 $$
-(x + c)^2 + y^2 = 4a^2 \pm 4a\sqrt{(x - c)^2 + y^2} + (x - c)^2 + y^2
+\frac{(x-h)^2}{a^2}-\frac{(y-k)^2}{b^2}=1.
 $$
 
-Expanding the squares:
-
-$$
-x^2 + 2cx + c^2 + y^2 = 4a^2 \pm 4a\sqrt{(x - c)^2 + y^2} + x^2 - 2cx + c^2 + y^2
-$$
-
-Cancelling the common terms $x^2, c^2,$ and $y^2$ from both sides:
-
-$$
-2cx = 4a^2 \pm 4a\sqrt{(x - c)^2 + y^2} - 2cx
-$$
-
-Bring the terms involving $cx$ together:
-
-$$
-4cx = 4a^2 \pm 4a\sqrt{(x - c)^2 + y^2}
-$$
-
-Divide by 4 and isolate the remaining radical:
-
-$$
-\pm a\sqrt{(x - c)^2 + y^2} = a^2 - cx
-$$
-
-Now we square both sides again:
-
-$$
-a^2[(x - c)^2 + y^2] = a^4 - 2a^2cx + c^2x^2
-$$
-
-Expanding the left side:
-
-$$
-a^2(x^2 - 2cx + c^2 + y^2) = a^4 - 2a^2cx + c^2x^2
-$$
-
-$$
-a^2x^2 - 2a^2cx + a^2c^2 + a^2y^2 = a^4 - 2a^2cx + c^2x^2
-$$
-
-Adding $2a^2cx$ to both sides:
-
-$$
-a^2x^2 + a^2c^2 + a^2y^2 = a^4 + c^2x^2
-$$
-
-Rearranging:
-
-$$
-a^2x^2 - c^2x^2 + a^2y^2 = a^4 - a^2c^2
-$$
-
-$$
-(a^2 - c^2)x^2 + a^2y^2 = a^2(a^2 - c^2)
-$$
-
-From triangle $PF'F$, we note that $|PF'| - |PF| < |F'F|$, that is, $2a < 2c$, so $a < c$ and thus $a^2 - c^2 < 0$. For convenience, we define a new constant $b$ such that:
-
-$$
--b^2 = a^2 - c^2 \iff c^2 = a^2 + b^2
-$$
-
-Substituting, the equation of the hyperbola becomes:
-
-$$
-(-b^2)x^2 + a^2y^2 = a^2(-b^2)
-$$
-
-Finally, dividing both sides by $-a^2b^2$ gives the standard form of the equation of a hyperbola:
-
-$$
-\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \quad \text{where } c^2 = a^2 + b^2
-$$
-
----
-
-### 6.5.1 Key Features of the Hyperbola
-
-* **Vertices:** Setting $y = 0$ in the equation of the hyperbola gives $x = \pm a$. The points $A'(-a, 0)$ and $A(a, 0)$ are the **vertices** of the hyperbola.
-* **Transverse Axis:** The line segment $A'A$ connecting the vertices is the **transverse axis** (or **focal axis**) of the hyperbola. Length of the transverse axis is $2a$.
-* **Conjugate Axis:** A line passing through the centre and perpendicular to the transverse axis is called the conjugate axis. Setting $x = 0$ in the equation gives $y^2 = -b^2$, which is impossible for real $y$, so the hyperbola does not meet the $y$-axis in real points. If we take two points $B'(0, -b)$ and $B(0, b)$ on the $y$-axis, then the line segment $B'B$ is called the **conjugate axis** of the hyperbola. Length of the conjugate axis is $2b$.
-* **Foci:** The foci are at $(\pm c, 0)$; they always lie on the transverse axis. In the case of a hyperbola, $c^2 = a^2 + b^2$, so unlike the ellipse, we may have $a > b$, $a < b$, or $a = b$.
-* **Centre:** The midpoint $C(0, 0)$ of the segment joining the foci is called the **centre** of the hyperbola. It is also the midpoint of the transverse axis.
-* **Symmetry:** The equation is unchanged if $x$ is replaced by $-x$ and $y$ by $-y$; hence the hyperbola is symmetric with respect to both coordinate axes and the origin.
-* **Eccentricity:** The **eccentricity** $e$ of a hyperbola is defined as:
-  $$
-  e = \frac{c}{a} = \frac{\sqrt{a^2 + b^2}}{a}
-  $$
-  Since $c > a$, we have $e > 1$.
-* **Directrices:** For the hyperbola $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$, there are two directrices given by the vertical lines:
-  $$
-  x = \pm \frac{a}{e}
-  $$
-* **Latus Rectum:** Each of the focal chords perpendicular to the transverse axis is called a **latus rectum** (plural: latera recta). The length of each latus rectum is:
-  $$
-  \text{Length of Latus Rectum} = \frac{2b^2}{a}
-  $$
-* **Parametric Equations:** For all real $\theta$ such that $\theta \neq (2n + 1)\frac{\pi}{2}$ (where $n$ is an integer), the point $(a \sec \theta, b \tan \theta)$ lies on the hyperbola $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$. Thus, the **parametric equations** of the hyperbola are:
-  $$
-  x = a \sec \theta, \quad y = b \tan \theta
-  $$
-* **Foci on the $y$-axis:** If the foci are on the $y$-axis at $(0, \pm c)$, the roles of $x$ and $y$ are interchanged, and the standard equation becomes:
-  $$
-  \frac{y^2}{a^2} - \frac{x^2}{b^2} = 1, \quad \text{with vertices } (0, \pm a)
-  $$
-* **Relation between $a, b,$ and $c$:** Since $b^2 = c^2 - a^2$, setting $c = ae$ gives:
-  $$
-  b^2 = a^2e^2 - a^2 \implies b^2 = a^2(e^2 - 1)
-  $$
-* **Branches:** To analyze the hyperbola further, we write:
-  $$
-  \frac{x^2}{a^2} = 1 + \frac{y^2}{b^2} \ge 1
-  $$
-  This shows that $x^2 \ge a^2$, so $|x| \ge a$. Therefore, we have $x \ge a$ or $x \le -a$. This means that the hyperbola consists of two separate parts, called its **branches**. Note that no portion of the curve lies between $-a < x < a$, because in this interval $y$ is imaginary.
-
----
-
-### Asymptotes of the Hyperbola
-
-An important feature of the hyperbola that is not shared by ellipses is the presence of **asymptotes**. An asymptote of a curve $y = f(x)$ is a line $y = g(x)$ such that:
-
-$$
-\lim_{x \to \pm\infty} [f(x) - g(x)] = 0
-$$
-
-For the hyperbola $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$, we have:
-
-$$
-\frac{y^2}{b^2} = \frac{x^2}{a^2} - 1 \quad \text{or} \quad y^2 = \frac{b^2}{a^2}x^2 - b^2
-$$
-
-Notice that:
-
-$$
-\lim_{x \to \pm\infty} \frac{y^2}{x^2} = \lim_{x \to \pm\infty} \left( \frac{b^2}{a^2} - \frac{b^2}{x^2} \right) = \frac{b^2}{a^2}
-$$
-
-That is, as $x \to \pm\infty$, $\frac{y^2}{x^2} \to \frac{b^2}{a^2}$, so that $\frac{y}{x} \to \pm\frac{b}{a}$. Hence:
-
-$$
-y = \pm\frac{b}{a}x
-$$
-
-are the **slant asymptotes** of the hyperbola. The asymptotes do not meet the curve, but the distance of any point on the curve from either of the two lines approaches zero as the point moves infinitely far along the branch.
-
-> **Joint Equation of the Asymptotes**
-> The combined equation of the two asymptotes is:
-> $$
-> \left(y + \frac{b}{a}x\right)\left(y - \frac{b}{a}x\right) = 0 \implies y^2 - \frac{b^2}{a^2}x^2 = 0 \implies \frac{x^2}{a^2} - \frac{y^2}{b^2} = 0
-> $$
-> Notice that this is obtained simply by replacing the constant term $1$ with $0$ in the standard equation.
-
-#### Rectangular Hyperbola (A Special Case)
-If in $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ the lengths $a$ and $b$ become equal ($a = b$), the resulting hyperbola:
-
-$$
-x^2 - y^2 = a^2
-$$
-
-is called a **rectangular hyperbola** (or **equilateral hyperbola**). In this case, the asymptotes are $y = \pm x$, which are perpendicular to each other ($m_1 m_2 = (1)(-1) = -1$).
-
----
-
-### Second Definition of Hyperbola
-
-The hyperbola can also be defined using the general focal-directrix ratio:
-If a point $P$ moves so that the ratio of its distance from a fixed point $F$ (the focus) to its perpendicular distance from a fixed straight line (the directrix) is equal to a constant $e$ (greater than 1), the locus of $P$ is a hyperbola of eccentricity $e$:
-
-$$
-\frac{|PF|}{|PM|} = e, \quad (e > 1)
-$$
-
----
-
-## 6.5.2 Summary of Important Results
-
-| Feature | Hyperbola in Horizontal Standard Form | Hyperbola in Vertical Standard Form |
-| :--- | :--- | :--- |
-| **Standard Equation** | $\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1$ | $\dfrac{y^2}{a^2} - \dfrac{x^2}{b^2} = 1$ |
-| **Centre** | $(0, 0)$ | $(0, 0)$ |
-| **Equation of Transverse Axis** | $y = 0, \quad -a \le x \le a$ | $x = 0, \quad -a \le y \le a$ |
-| **Length of Transverse Axis** | $2a$ | $2a$ |
-| **Equation of Conjugate Axis** | $x = 0, \quad -b \le y \le b$ | $y = 0, \quad -b \le x \le b$ |
-| **Length of Conjugate Axis** | $2b$ | $2b$ |
-| **Vertices** | $(\pm a, 0)$ | $(0, \pm a)$ |
-| **Conjugate Points** | $(0, \pm b)$ | $(\pm b, 0)$ |
-| **Foci** | $(\pm c, 0), \quad c = ae$ | $(0, \pm c), \quad c = ae$ |
-| **Eccentricity** | $e = \dfrac{c}{a} = \dfrac{\sqrt{a^2 + b^2}}{a} > 1$ | $e = \dfrac{c}{a} = \dfrac{\sqrt{a^2 + b^2}}{a} > 1$ |
-| **Equations of Directrices** | $x = \pm \dfrac{a}{e}$ | $y = \pm \dfrac{a}{e}$ |
-| **Equations of Latera Recta** | $x = \pm ae = \pm c$ | $y = \pm ae = \pm c$ |
-| **Length of Latus Rectum** | $\dfrac{2b^2}{a}$ | $\dfrac{2b^2}{a}$ |
-| **Equations of Asymptotes** | $y = \pm \dfrac{b}{a}x$ | $y = \pm \dfrac{a}{b}x$ |
-
----
-
-## Translated Forms of Hyperbolas
-
-### Theorem 1: Translated Horizontal Hyperbola
-
-The equation:
-
-$$
-\frac{(x - h)^2}{a^2} - \frac{(y - k)^2}{b^2} = 1
-$$
-
-describes a hyperbola with:
-* **Centre:** $C(h, k)$
-* **Foci:** $F'(h - c, k)$ and $F(h + c, k)$, where $c = \sqrt{a^2 + b^2}$
-* **Vertices:** $(h \pm a, k)$
-* **Asymptotes:** $y - k = \pm\frac{b}{a}(x - h) \implies y = \pm\frac{b}{a}(x - h) + k$
-
----
-
-### Theorem 2: Translated Vertical Hyperbola
-
-The equation:
-
-$$
-\frac{(y - k)^2}{a^2} - \frac{(x - h)^2}{b^2} = 1
-$$
-
-describes a hyperbola with:
-* **Centre:** $C(h, k)$
-* **Foci:** $F'(h, k - c)$ and $F(h, k + c)$, where $c = \sqrt{a^2 + b^2}$
-* **Vertices:** $(h, k \pm a)$
-* **Asymptotes:** $x - h = \pm\frac{b}{a}(y - k) \implies x = \pm\frac{b}{a}(y - k) + h$
-
----
-
-## Solved Textbook Examples
+Its asymptotes are $y-k=\pm(b/a)(x-h)$. For vertical hyperbolas, the equation is $(y-k)^2/a^2-(x-h)^2/b^2=1$, with asymptotes $y-k=\pm(a/b)(x-h)$. All vertices, foci and directrices shift by the centre coordinates.
 
 ### Example 23
 
-**A hyperbola has a horizontal transverse axis of length 12, centre at $(-2, 5)$, and eccentricity $\frac{5}{3}$. Find the equation of the hyperbola.**
+A hyperbola has horizontal transverse axis length 12, centre $(-2,5)$ and eccentricity $5/3$. Find its equation.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-23-prompt.svg" alt="Given circle geometry for Example 23; determine the requested equation."}
 
-Since the transverse axis is horizontal, the hyperbola opens left and right.
-The standard form is:
-$$
-\frac{(x - h)^2}{a^2} - \frac{(y - k)^2}{b^2} = 1
-$$
-where $(h, k)$ is the centre.
+**Solution**
 
-Given centre: $(h, k) = (-2, 5)$.
-Length of transverse axis $= 2a = 12 \implies a = 6$.
-Eccentricity:
 $$
-e = \frac{c}{a} = \frac{5}{3} \implies \frac{c}{6} = \frac{5}{3} \implies c = 10
+a=6,\quad c=ae=10,\quad b^2=100-36=64
 $$
 
-Using the relationship $c^2 = a^2 + b^2$:
 $$
-100 = 36 + b^2 \implies b^2 = 64
+\boxed{\frac{(x+2)^2}{36}-\frac{(y-5)^2}{64}=1}
 $$
-
-Substitute $h = -2, k = 5, a^2 = 36, b^2 = 64$ into the standard form:
-$$
-\frac{(x + 2)^2}{36} - \frac{(y - 5)^2}{64} = 1
-$$
-
----
 
 ### Example 24
 
-**Find an equation of the hyperbola with given data and sketch the graph:**
-**(i) Foci: $(-3, 5 \pm 5\sqrt{2})$**
-**(ii) Length of transverse axis $= 6$.**
+Find and sketch the hyperbola with foci $(-3,5\pm5\sqrt2)$ and transverse axis length 6.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-24-prompt.svg" alt="Given circle geometry for Example 24; determine the requested equation."}
 
-Midpoint of the foci $(-3, 5 + 5\sqrt{2})$ and $(-3, 5 - 5\sqrt{2})$ is the centre:
-$$
-C = \left(-3, \frac{(5 + 5\sqrt{2}) + (5 - 5\sqrt{2})}{2}\right) = C(-3, 5)
-$$
+**Solution**
 
-The transverse axis is vertical (since both foci have the same $x$-coordinate $x = -3$), so the hyperbola has the form:
 $$
-\frac{(y - k)^2}{a^2} - \frac{(x - h)^2}{b^2} = 1
+C=(-3,5),\quad a=3,\quad c=5\sqrt2,\quad b^2=50-9=41
 $$
 
-Given length of transverse axis:
 $$
-2a = 6 \implies a = 3 \implies a^2 = 9
-$$
-
-Distance between foci:
-$$
-2c = (5 + 5\sqrt{2}) - (5 - 5\sqrt{2}) = 10\sqrt{2} \implies c = 5\sqrt{2} \implies c^2 = 50
+\boxed{\frac{(y-5)^2}{9}-\frac{(x+3)^2}{41}=1}
 $$
 
-Using $c^2 = a^2 + b^2$:
-$$
-50 = 9 + b^2 \implies b^2 = 41
-$$
-
-Required equation:
-$$
-\frac{(y - 5)^2}{9} - \frac{(x + 3)^2}{41} = 1
-$$
-
----
+![Solved vertical hyperbola.](/academy/12th/math/06-conic-section/figures/example-24-solved.svg)
 
 ### Example 25
 
-**Find an equation of the hyperbola with given data and sketch the graph:**
-**(i) Foci $(4, -3), (4, 7)$ and (ii) one vertex $(4, 5)$.**
+Find and sketch the hyperbola with foci $(4,-3),(4,7)$ and one vertex $(4,5)$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-25-prompt.svg" alt="Given circle geometry for Example 25; determine the requested equation."}
 
-Centre $(h, k)$ is the midpoint of foci $(4, -3)$ and $(4, 7)$:
-$$
-h = \frac{4 + 4}{2} = 4, \quad k = \frac{-3 + 7}{2} = \frac{4}{2} = 2
-$$
-So the centre is $(4, 2)$.
+**Solution**
 
-Both foci have the same $x$-coordinate ($x = 4$), which implies the transverse axis is vertical.
-The distance from the centre $(4, 2)$ to a focus $(4, 7)$ is:
 $$
-c = 7 - 2 = 5
-$$
-
-Given vertex $(4, 5)$, the distance from centre $(4, 2)$ to the vertex $(4, 5)$ is:
-$$
-a = 5 - 2 = 3
-$$
-
-Using $c^2 = a^2 + b^2$:
-$$
-5^2 = 3^2 + b^2 \implies b^2 = 25 - 9 = 16
-$$
-
-Thus, the required equation of the hyperbola is:
-$$
-\frac{(y - 2)^2}{9} - \frac{(x - 4)^2}{16} = 1
-$$
-
----
-
-### Example 29
-
-**Find the centre, foci, eccentricity, vertices and equations of the directrices of the hyperbola:**
-$$
-9x^2 - 36x - 4y^2 + 8y - 4 = 0. \quad \text{Also sketch the graph.}
-$$
-
-**Solution:**
-
-Given equation:
-$$
-9x^2 - 36x - 4y^2 + 8y - 4 = 0
-$$
-
-Group $x$ and $y$ terms:
-$$
-9x^2 - 36x - 4y^2 + 8y = 4
-$$
-
-Factor out coefficients:
-$$
-9(x^2 - 4x) - 4(y^2 - 2y) = 4
-$$
-
-Complete the square inside parentheses:
-$$
-9(x^2 - 4x + 4 - 4) - 4(y^2 - 2y + 1 - 1) = 4
+C=(4,2),\quad a=3,\quad c=5,\quad b^2=16
 $$
 
 $$
-9[(x - 2)^2 - 4] - 4[(y - 1)^2 - 1] = 4
+\boxed{\frac{(y-2)^2}{9}-\frac{(x-4)^2}{16}=1}
 $$
 
-Distribute:
-$$
-9(x - 2)^2 - 36 - 4(y - 1)^2 + 4 = 4
-$$
+![Solved vertical hyperbola.](/academy/12th/math/06-conic-section/figures/example-25-solved.svg)
+
+### Example 26
+
+Find centre, foci, eccentricity, vertices and directrices of $9x^2-36x-4y^2+8y-4=0$. Sketch it.
+
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-26-prompt.svg" alt="Given circle geometry for Example 26; determine the requested equation."}
+
+**Solution**
 
 $$
-9(x - 2)^2 - 4(y - 1)^2 = 36
-$$
-
-Divide both sides by 36:
-$$
-\frac{9(x - 2)^2}{36} - \frac{4(y - 1)^2}{36} = 1 \implies \frac{(x - 2)^2}{4} - \frac{(y - 1)^2}{9} = 1
-$$
-
-This is a horizontal hyperbola of the form:
-$$
-\frac{(x - h)^2}{a^2} - \frac{(y - k)^2}{b^2} = 1
-$$
-
-Here:
-$$
-h = 2, \quad k = 1, \quad a^2 = 4 \implies a = 2, \quad b^2 = 9 \implies b = 3
-$$
-
-Using the relation $c^2 = a^2 + b^2$:
-$$
-c^2 = 4 + 9 = 13 \implies c = \sqrt{13}
-$$
-
-* **Centre:** $(h, k) = (2, 1)$
-* **Vertices:** For a horizontal hyperbola, vertices are $(h \pm a, k)$:
-  $$
-  A(2 + 2, 1) = (4, 1), \quad A'(2 - 2, 1) = (0, 1)
-  $$
-* **Foci:** $(h \pm c, k)$:
-  $$
-  F(2 + \sqrt{13}, 1), \quad F'(2 - \sqrt{13}, 1)
-  $$
-* **Eccentricity:**
-  $$
-  e = \frac{c}{a} = \frac{\sqrt{13}}{2}
-  $$
-* **Directrices:** For a horizontal hyperbola, $x = h \pm \frac{a}{e}$:
-  $$
-  \frac{a}{e} = \frac{2}{\frac{\sqrt{13}}{2}} = \frac{4}{\sqrt{13}} = \frac{4\sqrt{13}}{13}
-  $$
-  So directrices are:
-  $$
-  x = 2 \pm \frac{4\sqrt{13}}{13}
-  $$
-
----
-
-## 6.5.3 Tangents and Normals to Hyperbola
-
-We are given the hyperbola:
-$$
-\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \qquad \dots(1)
-$$
-and the line:
-$$
-y = mx + c \qquad \dots(2)
-$$
-
-We want to find their **points of intersection** and the **condition for tangency**.
-
-Substitute $y = mx + c$ into the hyperbola equation:
-$$
-\frac{x^2}{a^2} - \frac{(mx + c)^2}{b^2} = 1
-$$
-
-Multiplying through by $a^2b^2$ to clear denominators:
-$$
-b^2x^2 - a^2(mx + c)^2 = a^2b^2
-$$
-
-Expand:
-$$
-b^2x^2 - a^2(m^2x^2 + 2mcx + c^2) = a^2b^2
+9(x-2)^2-4(y-1)^2=36
 $$
 
 $$
-b^2x^2 - a^2m^2x^2 - 2a^2mcx - a^2c^2 - a^2b^2 = 0
+\frac{(x-2)^2}{4}-\frac{(y-1)^2}{9}=1
 $$
 
 $$
-(b^2 - a^2m^2)x^2 - 2a^2mcx - a^2(c^2 + b^2) = 0 \qquad \dots(3)
-$$
-
-The equation is quadratic in $x$ and it gives the $x$-coordinates of the two points where the line and hyperbola intersect. The corresponding values of $y$ are obtained by substituting $x$ into $y = mx + c$.
-
----
-
-### Tangency Condition
-
-Tangency occurs when the quadratic in $x$ has equal roots (discriminant $D = 0$):
-
-$$
-(-2a^2mc)^2 - 4(b^2 - a^2m^2)[-a^2(c^2 + b^2)] = 0
+\boxed{C=(2,1),\quad e=\frac{\sqrt{13}}2}
 $$
 
 $$
-4a^4m^2c^2 + 4a^2(b^2 - a^2m^2)(c^2 + b^2) = 0
-$$
-
-Factor out $4a^2$ ($a \neq 0$):
-
-$$
-a^2m^2c^2 + (b^2 - a^2m^2)(c^2 + b^2) = 0
-$$
-
-Expand the second term:
-
-$$
-a^2m^2c^2 + b^2c^2 + b^4 - a^2m^2c^2 - a^2m^2b^2 = 0
+\boxed{V=(0,1),(4,1),\quad F=(2\pm\sqrt{13},1)}
 $$
 
 $$
--a^2m^2b^2 + b^2c^2 + b^4 = 0
+\boxed{\text{Directrices }x=2\pm\frac4{\sqrt{13}}}
 $$
 
-Divide through by $b^2$ ($b \neq 0$):
+![Translated hyperbola.](/academy/12th/math/06-conic-section/figures/example-26-solved.svg)
+
+:::practice-question{group="exercise-6-5" number="1"}
+
+:::practice-question{group="exercise-6-5" number="2"}
+
+:::practice-question{group="exercise-6-5" number="3"}
+
+:::practice-question{group="exercise-6-5" number="4"}
+
+:::practice-question{group="exercise-6-5" number="5"}
+
+:::practice-question{group="exercise-6-5" number="6"}
+
+:::practice-question{group="exercise-6-5" number="7"}
+
+:::practice-question{group="exercise-6-5" number="8"}
+
+:::practice-question{group="exercise-6-5" number="10"}
+
+:::practice-question{group="exercise-6-5" number="11"}
+
+:::practice-question{group="exercise-6-5" number="12"}
+
+:::practice-question{group="exercise-6-5" number="13"}
+
+:::practice-question{group="exercise-6-5" number="14"}
+
+:::practice-question{group="exercise-6-5" number="16"}
+
+:::practice-question{group="exercise-6-5" number="17"}
+
+:::practice-question{group="exercise-6-5" number="18"}
+
+### 6.5.3 Tangents and normals to a hyperbola
+
+Substitute $y=mx+c_0$ into the horizontal standard form:
 
 $$
--a^2m^2 + c^2 + b^2 = 0
+(b^2-a^2m^2)x^2-2a^2mc_0x-a^2(c_0^2+b^2)=0.
 $$
 
-So the tangency condition is:
+For a repeated finite intersection root, set the discriminant to zero to get $c_0^2=a^2m^2-b^2$ with the strict requirement $a^2m^2>b^2$. The finite-slope tangent formula is
 
 $$
-\boxed{c^2 = a^2m^2 - b^2} \implies c = \pm\sqrt{a^2m^2 - b^2} \quad (\text{provided } a^2m^2 > b^2)
+y=mx\pm\sqrt{a^2m^2-b^2}.
 $$
 
-Substituting $c$ into $y = mx + c$, we obtain the equations of the tangents to the hyperbola:
-
-$$
-y = mx \pm \sqrt{a^2m^2 - b^2}
-$$
-
----
-
-### Points of Contact
-
-The $x$-coordinates of the points of intersection/contact are given by the quadratic formula applied to equation (3):
-
-$$
-x = \frac{-(-2a^2mc) \pm \sqrt{(2a^2mc)^2 - 4(b^2 - a^2m^2)[-a^2(c^2 + b^2)]}}{2(b^2 - a^2m^2)}
-$$
-
-$$
-= \frac{2a^2mc \pm \sqrt{4a^4m^2c^2 + 4a^2(b^2 - a^2m^2)(c^2 + b^2)}}{2(b^2 - a^2m^2)}
-$$
-
-$$
-= \frac{a^2mc \pm \sqrt{a^4m^2c^2 + a^2(b^2 - a^2m^2)(c^2 + b^2)}}{b^2 - a^2m^2}
-$$
-
-At the point of tangency (where discriminant $= 0$):
-
-$$
-x = \frac{a^2mc}{b^2 - a^2m^2} = -\frac{a^2m}{c}, \quad y = -\frac{b^2}{c}
-$$
-
----
+If $a^2m^2=b^2$, the putative line is an asymptote rather than a tangent at a finite point. For tangent intercept $c_0\ne0$, the repeated root gives $T=(-a^2m/c_0,-b^2/c_0)$. Vertical tangents are $x=\pm a$ at the vertices.
 
 ### Example 27
 
-**Find equation of the tangent and normal to the hyperbola $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ at the point $(x_1, y_1)$.**
+Find the tangent and normal to $x^2/a^2-y^2/b^2=1$ at the point $(x_1,y_1)$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-27-prompt.svg" alt="Given circle geometry for Example 27; determine the requested equation."}
 
-Equation of the hyperbola is:
-$$
-\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1
-$$
+**Solution**
 
-Differentiating implicitly with respect to $x$:
 $$
-\frac{2x}{a^2} - \frac{2y}{b^2}\frac{dy}{dx} = 0 \implies \frac{dy}{dx} = \frac{b^2}{a^2}\frac{x}{y}
+\frac{x}{a^2}-\frac{y}{b^2}\frac{dy}{dx}=0
 $$
 
-Thus, the slope at $(x_1, y_1)$ is:
+The tangent slope is $b^2x_1/(a^2y_1)$ for $y_1\ne0$. Use the point-slope form and that the contact lies on the curve.
+
 $$
-\left(\frac{dy}{dx}\right)_{(x_1, y_1)} = \frac{b^2x_1}{a^2y_1}
+\boxed{\frac{xx_1}{a^2}-\frac{yy_1}{b^2}=1}
 $$
 
-#### Equation of the Tangent:
 $$
-y - y_1 = \frac{b^2x_1}{a^2y_1}(x - x_1)
-$$
-
-Multiplying through by $\frac{y_1}{b^2}$:
-$$
-\frac{yy_1}{b^2} - \frac{y_1^2}{b^2} = \frac{xx_1}{a^2} - \frac{x_1^2}{a^2}
+\boxed{b^2x_1(y-y_1)=-a^2y_1(x-x_1)}
 $$
 
-Rearranging:
-$$
-\frac{xx_1}{a^2} - \frac{yy_1}{b^2} = \frac{x_1^2}{a^2} - \frac{y_1^2}{b^2}
-$$
-
-Since $(x_1, y_1)$ lies on the hyperbola:
-$$
-\frac{x_1^2}{a^2} - \frac{y_1^2}{b^2} = 1
-$$
-
-Hence, the equation of the tangent is:
-$$
-\frac{xx_1}{a^2} - \frac{yy_1}{b^2} = 1
-$$
-
-#### Equation of the Normal:
-The slope of the normal is the negative reciprocal of the tangent slope:
-$$
-m_{\text{normal}} = -\frac{a^2y_1}{b^2x_1}
-$$
-
-Thus:
-$$
-y - y_1 = -\frac{a^2y_1}{b^2x_1}(x - x_1)
-$$
-
-Multiplying:
-$$
-b^2x_1y - b^2x_1y_1 = -a^2y_1x + a^2x_1y_1
-$$
-
-Rearranging:
-$$
-a^2y_1x + b^2x_1y = x_1y_1(a^2 + b^2)
-$$
-
-Dividing both sides by $x_1y_1$ (assuming $x_1 \neq 0, y_1 \neq 0$):
-$$
-\frac{a^2x}{x_1} + \frac{b^2y}{y_1} = a^2 + b^2
-$$
-
----
+At a vertex the tangent is vertical and the normal horizontal; the cross-multiplied formulas still hold.
 
 ### Example 28
 
-**Find the equations of the tangents to the hyperbola $2x^2 - 3y^2 = 24$ that pass through the point $(2, -4)$.**
+Find the tangents to $2x^2-3y^2=24$ through $(2,-4)$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-28-prompt.svg" alt="Given circle geometry for Example 28; determine the requested equation."}
 
-Given equation:
-$$
-2x^2 - 3y^2 = 24
-$$
+**Solution**
 
-Divide through by 24:
 $$
-\frac{x^2}{12} - \frac{y^2}{8} = 1 \implies a^2 = 12, \quad b^2 = 8
-$$
-
-For $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$, the tangent with slope $m$ is:
-$$
-y = mx \pm \sqrt{a^2m^2 - b^2}
-$$
-
-Substitute $a^2 = 12, b^2 = 8$:
-$$
-y = mx \pm \sqrt{12m^2 - 8}
-$$
-
-Since the tangent passes through $(2, -4)$, substitute $x = 2, y = -4$:
-$$
--4 = 2m \pm \sqrt{12m^2 - 8} \implies -4 - 2m = \pm\sqrt{12m^2 - 8}
-$$
-
-Square both sides:
-$$
-(-4 - 2m)^2 = 12m^2 - 8
+a^2=12,\quad b^2=8,\quad (-4-2m)^2=12m^2-8
 $$
 
 $$
-16 + 16m + 4m^2 = 12m^2 - 8
+m^2-2m-3=(m-3)(m+1)=0
 $$
 
+For $m=3$, $c_0=-10$; for $m=-1$, $c_0=-2$. Both satisfy the point and the strict tangency condition.
+
 $$
-8m^2 - 16m - 24 = 0 \implies m^2 - 2m - 3 = 0
+\boxed{y=3x-10,\quad y=-x-2}
 $$
 
-Factorizing:
-$$
-(m - 3)(m + 1) = 0 \implies m = 3 \quad \text{or} \quad m = -1
-$$
+:::practice-question{group="exercise-6-5" number="9"}
 
-#### For $m = 3$:
-$$
-y = 3x \pm \sqrt{12(9) - 8} = 3x \pm \sqrt{108 - 8} = 3x \pm \sqrt{100} = 3x \pm 10
-$$
+:::practice-question{group="exercise-6-5" number="15"}
 
-Check which sign satisfies $(2, -4)$:
-* Check $y = 3x + 10$: At $x = 2$, $y = 3(2) + 10 = 16 \neq -4$ (does not lie on the line).
-* Check $y = 3x - 10$: At $x = 2$, $y = 3(2) - 10 = -4$ (satisfies $(2, -4)$).
+:::practice-question{group="exercise-6-5" number="19"}
 
-So the first tangent is:
-$$
-3x - y - 10 = 0
-$$
-
-#### For $m = -1$:
-$$
-y = -x \pm \sqrt{12(1) - 8} = -x \pm \sqrt{12 - 8} = -x \pm \sqrt{4} = -x \pm 2
-$$
-
-Check which sign satisfies $(2, -4)$:
-* Check $y = -x + 2$: At $x = 2$, $y = -2 + 2 = 0 \neq -4$ (does not lie on the line).
-* Check $y = -x - 2$: At $x = 2$, $y = -2 - 2 = -4$ (satisfies $(2, -4)$).
-
-So the second tangent is:
-$$
-x + y + 2 = 0
-$$
-
----
-
-## Exercise 6.5 Curriculum Mapping
-
-This section prepares students to solve all 20 problems in [Exercise 6.5](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/06-conic-section/exercise-6-5.mdx):
-
-* **Question 1:** Finding hyperbola equations with given centre, focus, vertex, or directrices.
-* **Question 2:** Identifying centre, foci, vertices, directrices, and sketching graphs for $\frac{x^2}{36} - \frac{y^2}{64} = 1$, $\frac{(x+3)^2}{5} - \frac{(y-2)^2}{4} = 1$, and $\frac{y^2}{25} - \frac{x^2}{16} = 1$.
-* **Questions 3–8:** Constructing hyperbolas from axis lengths, given points $(\sqrt{80}, 4)$ and $(\sqrt{32}, 2)$, latus rectum, and eccentricity.
-* **Questions 9–10:** Tangents and normals at $(a\sec\theta, b\tan\theta)$ and latus rectum length of $9x^2 - 16y^2 = 144$.
-* **Questions 11–18:** Eccentricity of rectangular hyperbolas ($e = \sqrt{2}$ when asymptotes are perpendicular), shared foci with ellipses, and normal lines parallel to $2x - y = 5$.
-* **Questions 19–20:** Tangents to $7x^2 - 3y^2 = 105$ through $(3, 1)$ and the tangency condition for $lx + my = 1$.
+:::practice-question{group="exercise-6-5" number="20"}

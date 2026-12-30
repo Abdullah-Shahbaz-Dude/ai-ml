@@ -1,8 +1,80 @@
 ---
-title: "Exercise 2 4 — Question 2 (Solution)"
-description: "Worked solution for question 2."
+title: "Exercise 2.4 — Question 2 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 55–56"
 ---
 
-## Solution
+### Part (i)
 
-### Question\n\nUsing the Second Derivative Test, find local extreme values of the following functions:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## A downward parabola
+$f'(x)=-4x=0$ at $x=0$. Since $f''(x)=-4<0$, this is a local maximum.
+
+$$
+\boxed{f(0)=8\text{ (local maximum)}}
+$$
+There is no local minimum.
+
+### Part (ii)
+
+## An upward parabola
+$f'(x)=2x-1=0$ at $x=1/2$. Since $f''=2>0$, it is a local minimum.
+
+$$
+\boxed{f(1/2)=-9/4\text{ (local minimum)}}
+$$
+There is no local maximum.
+
+### Part (iii)
+
+## Find all three stationary points
+$$
+f'=4x(x^2-4)=4x(x-2)(x+2),\qquad f''=12x^2-16.
+$$
+The stationary points are $-2,0,2$.
+
+| $x$ | $f''(x)$ | $f(x)$ | Type |
+|---|---|---|---|
+| $-2$ | $32$ | $-14$ | Local minimum |
+| $0$ | $-16$ | $2$ | Local maximum |
+| $2$ | $32$ | $-14$ | Local minimum |
+
+### Part (iv)
+
+## Retain the factored structure
+$$
+\begin{aligned}
+f'&=2(x+2)(x-3)+(x+2)^2\\
+&=(x+2)(3x-4).
+\end{aligned}
+$$
+Thus $x=-2$ or $x=4/3$. Since $f''=6x+2$, the second derivative is negative at $-2$ and positive at $4/3$.
+
+$$
+\boxed{f(-2)=0\text{ (local maximum)}}
+$$
+
+$$
+\boxed{f(4/3)=-500/27\text{ (local minimum)}}
+$$
+
+### Part (v)
+
+## Use the positivity of the exponential
+$$
+f'=e^x[(2x-2)+(x^2-2x)]=e^x(x^2-2).
+$$
+Since $e^x>0$, the stationary points are $x=\pm\sqrt2$.
+
+$$
+f''=e^x(x^2+2x-2).
+$$
+
+At the stationary points, $f''=2xe^x$, which is negative at $-\sqrt2$ and positive at $\sqrt2$.
+
+$$
+\boxed{f(-\sqrt2)=(2+2\sqrt2)e^{-\sqrt2}\text{ (local maximum)}}
+$$
+
+$$
+\boxed{f(\sqrt2)=(2-2\sqrt2)e^{\sqrt2}\text{ (local minimum)}}
+$$

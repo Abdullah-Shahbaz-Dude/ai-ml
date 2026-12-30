@@ -1,15 +1,21 @@
 ---
-title: "Exercise 1 5 — Question 3 (Solution)"
-description: "Worked solution for question 3."
+title: "Exercise 1.5 — Question 3"
+description: "Step-by-step worked solution."
 ---
 
-::: {.callout-note collapse="true"}
 ## Solution
 
-### Explanation
+Set $N=200$:
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+$$
+200=800e^{-0.05t}\quad\Longrightarrow\quad e^{-0.05t}=\frac14.
+$$
 
-*Add the detailed solution here.*
-:::
+Take natural logs and rearrange:
+
+$$
+-0.05t=\ln(1/4)=-\ln4
+\quad\Longrightarrow\quad t=\frac{\ln4}{0.05}.
+$$
+
+**Final answer:** $t\approx27.73\ \text{hours}$.

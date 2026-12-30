@@ -1,15 +1,32 @@
 ---
 title: "Exercise 1.1 — Question 4"
-description: "Find an equation of the graph which touches x-axis at x = -1 and cuts y-axis at y = -2."
+description: "Recover the quadratic from a repeated root and y-intercept."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+### Step-by-step solution
 
-### Explanation
+Touching the axis at $x=-1$ requires a repeated factor:
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
+$$
+y=a(x+1)^2.
+$$
+
+The $y$-intercept $-2$ identifies the point $(0,-2)$. Substitute:
+
+$$
+-2=a(0+1)^2\quad\Longrightarrow\quad a=-2.
+$$
+
+:::important
+
+**Final answer**
+
+$$
+y=-2(x+1)^2=-2x^2-4x-2.
+$$
+
 :::
 
-*Add the detailed solution here.*
-:::
+![The downward-opening parabola touches (−1, 0) and passes (0, −2).](/academy/12th/math/01-graphical-representation-of-functions/figures/q4.svg)
+
+The curve stays at or below zero and touches the horizontal axis at its maximum $(-1,0)$.

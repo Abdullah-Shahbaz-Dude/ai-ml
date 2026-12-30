@@ -1,0 +1,25 @@
+---
+title: "Exercise 1.2 — Question 8 (iv)"
+description: "Step-by-step worked solution."
+---
+
+## Part (iv)
+
+Let $y=\operatorname{csch}^{-1}x$, where $x\ne0$. Then
+
+$$
+x=\operatorname{csch}y=\frac1{\sinh y}
+\quad\Longrightarrow\quad
+\sinh y=\frac1x.
+$$
+
+Apply Example 10, the inverse hyperbolic sine formula:
+
+$$
+\begin{aligned}
+y&=\sinh^{-1}\left(\frac1x\right)\\
+&=\ln\left(\frac1x+\sqrt{\frac1{x^2}+1}\right).
+\end{aligned}
+$$
+
+The logarithm argument is positive even if $x<0$, because $\sqrt{1/x^2+1}>|1/x|$. Thus the formula holds for every real nonzero $x$.

@@ -1,8 +1,201 @@
 ---
 title: "Exercise 8.2 — Question 3 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+Use the derivative and the Newton correction. Check the root closest to the requested initial estimate.
 
-Coming soon.
+### Part (i)
+
+$$
+f(x)=x^3+x^2-3(x+1)
+$$
+
+$$
+f(1)\approx-4,\quad f(2)\approx3
+$$
+
+$$
+x_0=1,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&1.0000000&3.0000000&24.0000000\\2&3.0000000&2.2000000&5.8880000\\3&2.2000000&1.8301508&0.9890012\\4&1.8301508&1.7377955&0.0545726\\5&1.7377955&1.7320723&0.0002033\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(1.725)\,f(1.735)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 1.73}
+$$
+
+### Part (ii)
+
+$$
+f(x)=e^x-4x
+$$
+
+$$
+f(2)\approx-0.6109439,\quad f(3)\approx8.085537
+$$
+
+$$
+x_0=2,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&2.0000000&2.1802696&0.1276133\\2&2.1802696&2.1539505&0.0030380\\3&2.1539505&2.1532928&0.0000019\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(2.1525)\,f(2.1535)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 2.153}
+$$
+
+### Part (iii)
+
+$$
+f(x)=x^3+2x-5
+$$
+
+$$
+f(1)\approx-2,\quad f(2)\approx7
+$$
+
+$$
+x_0=1.5,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&1.5000000&1.3428571&0.1072420\\2&1.3428571&1.3283841&0.0008408\\3&1.3283841&1.3282689&0.0000001\end{array}
+$$
+
+The last residual is below the textbook tolerance 5e-05. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(1.32825)\,f(1.32835)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 1.3283}
+$$
+
+### Part (iv)
+
+$$
+f(x)=3x+\sin x-e^x
+$$
+
+$$
+f(0)\approx-1,\quad f(1)\approx1.123189
+$$
+
+$$
+x_0=0.5,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&0.5000000&0.3516264&-0.0220732\\2&0.3516264&0.3603945&-0.0000681\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(0.3595)\,f(0.3605)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 0.360}
+$$
+
+The other positive root is found with a new starting estimate.
+
+$$
+f(x)=3x+\sin x-e^x
+$$
+
+$$
+f(1)\approx1.123189,\quad f(3)\approx-10.94442
+$$
+
+$$
+x_0=2,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&2.0000000&1.9001585&-0.0402299\\2&1.9001585&1.8901271&-0.0003830\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(1.8895)\,f(1.8905)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 1.890}
+$$
+
+### Part (v)
+
+$$
+f(x)=\tan x-x
+$$
+
+$$
+f(4.3)\approx-2.014152,\quad f(4.6)\approx4.260175
+$$
+
+$$
+x_0=4.3,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&4.3000000&4.6854762&32.4626808\\2&4.6854762&4.6619523&15.1480792\\3&4.6619523&4.6233523&6.5782821\\4&4.6233523&4.5709260&2.4508420\\5&4.5709260&4.5212184&0.6458330\\6&4.5212184&4.4970285&0.0743387\\7&4.4970285&4.4934712&0.0012461\\8&4.4934712&4.4934095&0.0000004\end{array}
+$$
+
+The last residual is below the textbook tolerance 5e-05. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(4.49335)\,f(4.49345)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 4.4934}
+$$
+
+The bracket lies inside $(\pi,3\pi/2)$ without crossing a tangent pole.

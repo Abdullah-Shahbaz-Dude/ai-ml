@@ -1,208 +1,58 @@
 ---
-title: "11.1 Vector-Valued Functions and Space Curves"
-description: "Scalar versus vector functions, trajectory construction, finding domains and ranges as component intersections, and 2D/3D kinematic modeling."
+title: "11.1 Scalar and Vector-Valued Functions of a Single Variable"
+description: "Original book-aligned visual explanations and precise vector calculus."
 order: 1
-exercise: exercise-11-1
----
-
-## INTRODUCTION
-
-Vector-valued functions return vectors with both **magnitude and direction** to model multidimensional quantities such as position, velocity, or force in two-dimensional or three-dimensional space, unlike scalar functions which output a single numerical value.
-
-Their derivative provides the **instantaneous rate of change**, yielding the velocity vector essential for analyzing motion. These functions have widespread applications across engineering, computer graphics, robotics, and aerospace astrophysics:
-
-1. **Two-Dimensional Trajectory:**
-   A particle moving along a planar path might have its position at time $t$ given by:
-   $$
-   \mathbf{r}(t) = t\hat{i} + t^2\hat{j}
-   $$
-   This means at any time $t$, the particle is located at the coordinates $(t, t^2)$, tracing out a parabolic path.
-
-2. **Three-Dimensional Satellite Orbit:**
-   A satellite orbiting Earth can be described by a vector function of time $t$ (in hours):
-   $$
-   \mathbf{r}(t) = (4000\cos t)\hat{i} + (4000\sin t)\hat{j} + 3000t\hat{k}
-   $$
-   * The $x$- and $y$-components model a circular orbit in the $xy$-plane with a radius of $4000\text{ km}$.
-   * The $z$-component indicates a constant linear ascent along the $z$-axis at a rate of $3000\text{ km/h}$.
-   * Together, this function maps time to a position vector describing a 3D helical trajectory, which is fundamental for orbital tracking and telemetry in aerospace engineering.
-
 ---
 
 ## 11.1 Scalar and Vector-Valued Functions of a Single Variable
 
-### 11.1.1 Scalar Function
+A scalar function maps an input to one real number: for example $f(t)=3t+2\cos t$. A vector-valued function gives an ordered collection of numbers, such as the coordinates of an object at a given time. Both can have a single input t.
 
-A **scalar function** is a function that assigns a single real number (a scalar) to each point in its domain. Think of it as a rule that assigns one value to a position or time, such as measuring temperature at a specific location.
+![As t changes, the position tuple (t,t²) traces a parabola.](/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/parameter-parabola.svg)
 
-Mathematically, if to each value of a scalar variable $t$ in the domain of a function $f(t)$, there corresponds a unique scalar $f$, then $f$ is called a **scalar function** of $t$. A real-valued function is commonly called a scalar function. 
-
-For example:
-$$
-f(t) = 3t + 2\cos t
-$$
-is a scalar function.
-
----
-
-### 11.1.2 Vector-Valued Function (Vector Function)
-
-A **vector-valued function** in a single variable is a function that takes one scalar variable as input and returns a vector as output. Each component of the output vector is itself a scalar function of the input.
-
-Typically, a vector-valued function in three-dimensional space is written as:
-$$
-\mathbf{r}(t) = \langle f(t), g(t), h(t) \rangle = f(t)\hat{i} + g(t)\hat{j} + h(t)\hat{k}
-$$
-where $\hat{i}, \hat{j}, \hat{k}$ are standard unit vectors along the coordinate axes, and $f(t), g(t), h(t)$ are scalar functions of $t$ called the **components** of $\mathbf{r}(t)$.
-
----
-
-### 11.1.3 Constructing a Vector-Valued Function
-
-To model a physical trajectory or curve with a vector function, follow these three steps:
-
-* **Step 1: Determine the Components:** Identify how each coordinate ($x, y, z$) changes with respect to the parameter $t$.
-* **Step 2: Combine into Vector Form:** Express the components as a single vector using either component notation $\mathbf{r}(t) = \langle f(t), g(t), h(t) \rangle$ or unit vectors $\mathbf{r}(t) = f(t)\hat{i} + g(t)\hat{j} + h(t)\hat{k}$.
-* **Step 3: Specify the Domain:** Define the range of $t$ where the function is physically valid (e.g., $t \ge 0$ for time-dependent motion).
-
----
-
-### Example 1: Projectile Motion
-
-When a ball is thrown at an angle, its position over time follows a parabolic path under the influence of gravity. If the initial velocity is $v_0$ at an angle $\theta$, the position vector is:
+A curve in two dimensions can be written $\mathbf r(t)=\langle f(t),g(t)\rangle$. In three dimensions,
 
 $$
-\mathbf{r}(t) = (v_0 \cos \theta)t\hat{i} + \left( (v_0 \sin \theta)t - \frac{1}{2}gt^2 \right)\hat{j}
+\mathbf r(t)=\langle f(t),g(t),h(t)\rangle
+=f(t)\hat i+g(t)\hat j+h(t)\hat k.
 $$
 
-where:
-* $(v_0 \cos \theta)t = x$-component (horizontal motion at constant speed)
-* $(v_0 \sin \theta)t - \frac{1}{2}gt^2 = y$-component (vertical motion with gravitational deceleration)
+The unit basis vectors $\hat i,\hat j,\hat k$ point along the fixed coordinate axes. Each coefficient is a scalar function, but together they specify a single vector.
 
-This vector equation simulates the trajectories of soccer balls, arrows, or rockets in a 2D vertical plane.
+![One shared parameter sets all coordinate components together.](/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/scalar-versus-vector.svg)
 
----
+### Constructing a vector-valued function
 
-### Example 2: Flight Path of a Drone
+Identify the coordinate functions separately. Combine them into the ordered vector, then specify the common parameter domain. An abstract helix, for example, has a circular horizontal projection while its height changes linearly.
 
-A drone taking off and moving in a helical search pattern can be modeled as:
+![The horizontal motion repeats as the height increases, creating a helix.](/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/abstract-space-helix.svg)
+
+### Example 1
+
+For ideal ball motion with initial speed $v_0$ at angle $\theta$, construct the position vector assuming constant downward gravity and origin at launch.
+
+:::question-visual{src="/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/example-1-prompt.svg" alt="Given vector or curve setup in Example 1; determine the requested quantity."}
+
+**Solution**
+
+The horizontal component is constant-velocity motion; the vertical component has constant acceleration $-g$. Combine them:
 
 $$
-\mathbf{r}(t) = 5\cos t\hat{i} + 5\sin t\hat{j} + 0.5t\hat{k}
+\boxed{\mathbf r(t)=\langle v_0t\cos\theta,\ v_0t\sin\theta-\tfrac12gt^2\rangle}
 $$
 
-* The $x$- and $y$-components ($5\cos t, 5\sin t$) represent horizontal circular motion with a $5\text{-meter}$ radius.
-* The $z$-component ($0.5t$) represents steady vertical ascent at $0.5\text{ m/s}$.
+The mathematical model is valid during the idealized ball flight.
 
-This models real-world applications in surveillance, search-and-rescue missions, and aerial cinematography.
+### Example 2
 
----
+Interpret the vector function $\mathbf r(t)=5\cos t\hat i+5\sin t\hat j+0.5t\hat k$ describing a helical path.
 
-## 11.2 Domain and Range of a Vector-Valued Function
+:::question-visual{src="/academy/12th/math/11-vector-valued-functions-and-their-differentiations/figures/example-2-prompt.svg" alt="Given vector or curve setup in Example 2; determine the requested quantity."}
 
-The **domain** of a vector-valued function:
+**Solution**
+
 $$
-\mathbf{r}(t) = f(t)\hat{i} + g(t)\hat{j} + h(t)\hat{k}
-$$
-is the set of all real numbers $t$ for which **every** component function $f(t), g(t),$ and $h(t)$ is defined simultaneously.
-
-### 11.2.1 Steps to Find the Domain
-
-* **Step 1:** Determine the domain of each component separately: $\text{Dom}(f)$, $\text{Dom}(g)$, and $\text{Dom}(h)$.
-* **Step 2:** Find the intersection of these individual domains:
-  $$
-  \text{Domain of } \mathbf{r}(t) = \text{Dom}(f) \cap \text{Dom}(g) \cap \text{Dom}(h)
-  $$
-
-The **range** of a vector-valued function is the set of all possible output vectors $\mathbf{r}(t)$ as $t$ varies over its domain, tracing a curve in 2D or 3D space.
-
----
-
-### Example 1 (Textbook)
-
-**Find the domain and range of the vector-valued function:**
-$$
-\mathbf{r}(t) = \sqrt{4 - t^2}\hat{i} + \frac{1}{t - 1}\hat{j}
+x^2+y^2=25(\cos^2t+\sin^2t)=25
 $$
 
-**Solution:**
-
-#### Step 1: Finding the Domain
-The domain is the set of all $t$ for which both components are simultaneously defined:
-1. For the first component $\sqrt{4 - t^2}$, the square root requires non-negative radicands:
-   $$
-   4 - t^2 \ge 0 \implies t^2 \le 4 \implies -2 \le t \le 2 \implies t \in [-2, 2]
-   $$
-2. For the second component $\frac{1}{t - 1}$, the denominator cannot be zero:
-   $$
-   t - 1 \neq 0 \implies t \neq 1
-   $$
-
-Taking the intersection:
-$$
-\text{Domain} = [-2, 1) \cup (1, 2]
-$$
-
-#### Step 2: Finding the Range
-The range is the set of all output points $(x, y)$ such that:
-$$
-x(t) = \sqrt{4 - t^2}, \quad y(t) = \frac{1}{t - 1}
-$$
-
-* For $t \in [-2, 2]$, $4 - t^2 \in [0, 4]$, so the range of $x(t)$ is $[0, 2]$.
-* When $t = 1$, $x(1) = \sqrt{3}$, but $t = 1$ is excluded from the domain; thus $x \neq \sqrt{3}$.
-* The component $y(t) = \frac{1}{t - 1}$ can take any non-zero real number ($y \neq 0$).
-
-Hence, the range is:
-$$
-\text{Range} = \left\{(x, y) \mid 0 \le x \le 2, \, x \neq \sqrt{3}, \, y \in \mathbb{R}, \, y \neq 0\right\}
-$$
-
----
-
-## 11.3 Identifying Scalar and Vector-Valued Functions
-
-Understanding the distinction between scalar and vector-valued functions is fundamental across calculus, physics, and engineering.
-
-### 11.3.1 Key Identification Criteria
-
-| Criteria | Scalar-Valued Function | Vector-Valued Function |
-| :--- | :--- | :--- |
-| **Output Type** | Produces a single numerical value (real number). | Produces an ordered tuple or vector with components. |
-| **Notation** | Typically lowercase italic letters: $f(x), g(t), T(x, y, z)$. | Boldface or arrow notation: $\mathbf{r}(t), \mathbf{v}(t), \vec{f}(t)$. |
-| **Physical Quantities** | Temperature, density, speed, mass, potential energy. | Position, velocity, acceleration, force, electric fields. |
-
----
-
-### Example 2: Heat Distribution (Scalar-Valued)
-
-In a heat transfer problem, the temperature distribution is modeled by:
-$$
-T(x, y, z) = 100 - x^2 - y^2 - z^2
-$$
-**Identification:** The function takes a position $(x, y, z)$ in 3D space and outputs a single real number $T$ (temperature in degrees), making it **scalar-valued**. Engineers use such scalar fields to design electronic cooling heatsinks.
-
----
-
-### Example 3: Circular Helix (Vector-Valued)
-
-Consider the function:
-$$
-\mathbf{r}(t) = \langle \cos t, \sin t, t \rangle
-$$
-**Identification:** The input is a single scalar variable $t$ (time), and the output is a 3-dimensional vector. For instance, at $t = \frac{\pi}{2}$:
-$$
-\mathbf{r}\left(\frac{\pi}{2}\right) = \left\langle \cos\frac{\pi}{2}, \sin\frac{\pi}{2}, \frac{\pi}{2} \right\rangle = \left\langle 0, 1, \frac{\pi}{2} \right\rangle
-$$
-Because the output is a directed vector indicating position in 3D space, it is **vector-valued**, tracing out a circular helix.
-
----
-
-## Exercise 11.1 Curriculum Alignment
-
-The concepts developed here prepare students for all 8 problems in [Exercise 11.1](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/exercise-11-1.mdx):
-
-* **Questions 1–4:** Formulating vector functions for circular motion ($\mathbf{r}(t) = R\cos t\hat{i} + R\sin t\hat{j}$), parabolic paths ($x(t) = t, y(t) = at^2$), and 3D spiral climbs.
-* **Questions 5–6:** Assembling vector functions from given scalar components $x(t), y(t), z(t)$.
-* **Question 7:** Finding domain and range for $\sqrt{t}\hat{i} + \ln t\hat{j}$, $\cos t\hat{i} + \sin t\hat{j}$, and $t\hat{i} + t^2\hat{j} + e^t\hat{k}$.
-* **Question 8:** Classifying scalar functions vs. vector functions with mathematical justifications.
+The horizontal projection is a circle of radius 5, while the height increases by 0.5 units per unit t. Therefore the path is an abstract circular helix.

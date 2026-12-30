@@ -1,0 +1,72 @@
+---
+title: "10.3 Real Life Problems"
+description: "Trigonometric equations, visual interpretation and verified solutions."
+order: 3
+exercise: "exercise-10-2"
+---
+
+## 10.3 Real Life Problems
+
+The equations in this section describe idealized geometric or physical models. Identify the requested angle, draw the right triangles, and decide whether the angle is an elevation from horizontal or a difference between two elevations. For measurements, use the appropriate degree or radian units.
+
+### Example 9
+
+A lighthouse has a 15 m lantern atop a cliff. From a ship 120 m offshore, the lantern subtends the same angle as a 1.5 m buoy at the cliff base. (a) Find the exact cliff height. (b) Find the subtended angle.
+
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-9-prompt.svg" alt="Given equation or geometric setup in Example 9; determine the requested solution."}
+
+**Solution**
+
+Let h be the cliff height. The lantern angle is the difference between the elevation to its top and the elevation to its bottom. The buoy angle is $\tan^{-1}(1.5/120)$.
+
+$$
+\tan^{-1}\frac{h+15}{120}-\tan^{-1}\frac h{120}=\tan^{-1}\frac{1.5}{120}
+$$
+
+$$
+\frac{15/120}{1+h(h+15)/14400}=1.5/120\Rightarrow h^2+15h-129600=0
+$$
+
+$$
+\boxed{h=\frac{-15+\sqrt{518625}}2\text{ m}\approx352.58\text{ m}}
+$$
+
+The negative quadratic root is not a height.
+
+$$
+\boxed{\theta=\tan^{-1}(1.5/120)\approx0.716^\circ}
+$$
+
+### Example 10
+
+In the textbook ideal projectile model (a classroom ball moving without air resistance and landing at launch height), $v_0=30$ m/s, $g=9.8$ m/s² and $R=(v_0^2/g)\sin2\theta$. (a) Find the angles for $R=80$ m. (b) Find the angle at maximum range.
+
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-10-prompt.svg" alt="Given equation or geometric setup in Example 10; determine the requested solution."}
+
+**Solution**
+
+For the ideal mathematical model, substitute the given range.
+
+$$
+\sin2\theta=80(9.8)/900=196/225
+$$
+
+$$
+2\theta\approx60.588^\circ\text{ or }119.412^\circ
+$$
+
+$$
+\boxed{\theta\approx30.29^\circ\text{ or }59.71^\circ}
+$$
+
+For a fixed speed, the range expression is largest when $\sin2\theta=1$ in the mathematical interval $0\le\theta\le90^\circ$.
+
+$$
+\boxed{\theta=45^\circ,\quad R_{\max}=900/9.8\approx91.84\text{ m}}
+$$
+
+:::practice-question{group="exercise-10-2" number="9"}
+
+:::practice-question{group="exercise-10-2" number="10"}
+
+:::practice-question{group="exercise-10-2" number="11"}

@@ -1,0 +1,114 @@
+---
+title: "5.5 Equation of Lines Through the Point of Intersection of Two Lines"
+description: "Textbook-aligned analytical geometry with original coordinate diagrams and worked examples."
+order: 5
+exercise: "exercise-5-1"
+---
+
+## 5.5 Equation of Lines Through the Point of Intersection of Two Lines
+
+![Different linear combinations of two nonparallel lines pass through their shared intersection.](/academy/12th/math/05-analytical-geometry/figures/line-pencil.svg)
+
+At the intersection both expressions $L_1$ and $L_2$ are zero. Multiplying either by a number and adding cannot change that fact.
+
+$$
+L_1+kL_2=0
+$$
+
+Every finite $k$ yields a line through the intersection, including $L_1$ for $k=0$. To include $L_2$ itself as well, write $uL_1+vL_2=0$, with $(u,v)\ne(0,0)$. This is the full family. An extra slope or point condition selects a member.
+
+### Example 11
+
+Find the family through the intersection of $2x-3y-14=0$ and $2x+y-10=0$. Find the member parallel to a line of slope $-1/2$ and the member perpendicular to $2x-3y+2=0$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-11-prompt.svg" alt="Given geometry for Example 11; construct the requested equation or relation."}
+
+**Solution**
+
+For $L_1=2x-3y-14$ and $L_2=2x+y-10$, the entire pencil is $uL_1+vL_2=0$ with $(u,v)\ne(0,0)$.
+
+$$
+L_1+kL_2=0
+$$
+
+Expanding this family gives
+
+$$
+(2+2k)x+(k-3)y-14-10k=0
+$$
+
+Applied to its slope, $m=-(a_1+ka_2)/(b_1+kb_2)$, the two direction conditions give
+
+$$
+k=-\frac73 \text{ (parallel)},\quad k=-13 \text{ (perpendicular)}
+$$
+
+The common point is
+
+$$
+\left(\frac{11}{2},-1\right)
+$$
+
+It stays on every member because both original expressions vanish there.**(a) Parallel:**
+
+Required slope is $-\frac{1}{2}$. Apply the point-slope form at the common point.
+
+$$
+y+1=-\frac{1}{2}\left(x-\frac{11}{2}\right)
+$$
+
+$$
+\boxed{2x+4y-7=0}
+$$
+
+**(b) Perpendicular:**
+
+Required slope is $-\frac{3}{2}$. Apply the point-slope form at the common point.
+
+$$
+y+1=-\frac{3}{2}\left(x-\frac{11}{2}\right)
+$$
+
+$$
+\boxed{6x+4y-29=0}
+$$
+
+:::practice-question{group="exercise-5-1" number="8"}
+
+:::practice-question{group="exercise-5-1" number="9"}
+
+### Theorem 4: Altitudes of a triangle are concurrent
+
+![Three perpendicular altitudes meet at the orthocenter.](/academy/12th/math/05-analytical-geometry/figures/theorem-altitude.svg)
+
+For a position vector $\mathbf r$ and the triangle vertices $\mathbf A,\mathbf B,\mathbf C$, the altitude from $A$ satisfies $(\mathbf r-\mathbf A)\cdot(\mathbf B-\mathbf C)=0$. The other two cyclic equations have the same form.
+
+Adding all three expressions gives zero identically: the coefficients of $\mathbf r$ cancel, and the constant dot products cancel in pairs. Thus the intersection of any two altitudes lies on the third. For a nondegenerate triangle the first two altitudes are not parallel.
+
+### Theorem 5: Right bisectors of a triangle are concurrent
+
+![Three perpendicular bisectors meet at the circumcenter.](/academy/12th/math/05-analytical-geometry/figures/theorem-bisector.svg)
+
+Any point on the right bisector of $AB$ is equidistant from $A$ and $B$. At the intersection of the right bisectors of $AB$ and $BC$, we have $PA=PB=PC$. Therefore it lies on the right bisector of $CA$ as well. This also matches the textbook determinant method: each equation can be written as
+
+$$
+2\mathbf r\cdot(\mathbf B-\mathbf A)=|\mathbf B|^2-|\mathbf A|^2.
+$$
+
+The three cyclic equations sum to an identity, so their determinant is zero.
+
+### Theorem 6: Medians of a triangle are concurrent
+
+![Three medians meet at the centroid.](/academy/12th/math/05-analytical-geometry/figures/theorem-median.svg)
+
+The centroid $\mathbf G=(\mathbf A+\mathbf B+\mathbf C)/3$ satisfies
+
+$$
+\mathbf G=\mathbf A+\frac23\left(\frac{\mathbf B+\mathbf C}{2}-\mathbf A\right).
+$$
+
+Hence it lies on the median joining $A$ to the midpoint of $BC$. By cyclic symmetry it lies on the other two medians. This construction makes the $2:1$ ratio on each median visible; equivalently the three linear equations sum to zero when written with consistent coefficients.
+
+:::practice-question{group="exercise-5-1" number="4"}
+
+:::practice-question{group="exercise-5-1" number="5"}

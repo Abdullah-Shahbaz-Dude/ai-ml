@@ -1,0 +1,46 @@
+---
+title: "8.2 Graphical Method for Approximating Real Roots"
+description: "Book-aligned numerical methods, diagrams and original explanations."
+order: 2
+exercise: "exercise-8-1"
+---
+
+## 8.2 Graphical Method for Approximating Real Roots
+
+Once an interval is known, draw $y=f(x)$. Every x-intercept is a real root. A coarse graph locates the crossing; a smaller horizontal range lets us estimate more decimal places. Use radians when plotting trigonometric functions.
+
+A graph gives a numerical estimate, not a proof of exact equality. Check the signs at the two edges of the rounding interval to justify the requested precision.
+
+### Example 2
+
+Find the real root of $x-\cos x=0$ in $[0,1]$ graphically, correct to two decimal places.
+
+:::question-visual{src="/academy/12th/math/08-numerical-method/figures/example-2-prompt.svg" alt="Given numerical-method setup in Example 2; identify the requested root or integral."}
+
+**Solution**
+
+$$
+f(x)=x-\cos x
+$$
+
+$$
+f(0)\approx-1,\quad f(1)\approx0.459698
+$$
+
+![Graph crossing the x-axis on the selected interval.](/academy/12th/math/08-numerical-method/figures/example-2-graph.svg)
+
+![Enlarged graph for two decimal place reading.](/academy/12th/math/08-numerical-method/figures/example-2-graph-zoom.svg)
+
+$$
+f(0.735)\,f(0.745)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx0.74}
+$$
+
+:::practice-question{group="exercise-8-1" number="1"}
+
+:::practice-question{group="exercise-8-1" number="2"}

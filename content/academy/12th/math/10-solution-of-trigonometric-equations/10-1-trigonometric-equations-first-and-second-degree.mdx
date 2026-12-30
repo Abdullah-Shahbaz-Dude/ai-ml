@@ -1,222 +1,149 @@
 ---
-title: "10.1 First and Second Degree Trigonometric Equations"
-description: "Definitions of trigonometric equations, principal and general solutions, quadrant analysis, and verifying extraneous roots in algebraic equations."
+title: "10.1 Trigonometric Equation"
+description: "Trigonometric equations, visual interpretation and verified solutions."
 order: 1
-exercise: exercise-10-1
----
-
-## INTRODUCTION
-
-Trigonometric equations involve trigonometric functions like $\sin \theta$, $\cos \theta$, and $\tan \theta$, and are solved to find the specific angle(s) that satisfy a given mathematical or physical condition. Unlike a trigonometric identity, which holds true for every angle in the domain, a trigonometric equation is satisfied only by particular values of the angle.
-
-In this unit, we explore both analytical and visual methods to solve these equations:
-
-1. **Analytical and Algebraic Methods:**
-   Using the periodic, even/odd, and quadrant properties of circular functions. For instance, basic equations such as $\sin \theta = k$, $\cos \theta = k$, or $\tan \theta = k$ are solved by identifying reference angles, placing them in their respective quadrants within $[0, 2\pi]$ (the **principal solutions**), and incorporating the function's fundamental period to generate the **general solution**.
-
-2. **Extraneous Roots & Verification:**
-   When algebraic solutions involve squaring both sides or clearing reciprocal denominators (such as converting $\cot x$ and $\csc x$ to sine and cosine), **extraneous roots** can be inadvertently introduced. Every candidate solution must be verified against the original equation.
-
-3. **Graphical Methods:**
-   For transcendental or hybrid equations where an analytical closed form is challenging or impossible—such as $\sin \theta = \frac{\theta}{2}$, $\cos \theta = \frac{\theta}{8}$, $\tan \theta = \frac{\theta}{2}$, or $3\cos \theta = 2\sin \theta - 1$—we plot $y = f(x)$ and $y = g(x)$ over a specified interval. The $x$-coordinates of their points of intersection give the roots of the equation.
-
-4. **Real-Life Applications:**
-   Applying circular and inverse trigonometric functions to practical situations in architectural design, optical subtended angles (lighthouses and radio towers), projectile range optimization in ballistics, and mechanical work.
-
+exercise: "exercise-10-1"
 ---
 
 ## 10.1 Trigonometric Equation
 
-A **trigonometric equation** is an equation that involves one or more trigonometric functions (such as sine, cosine, tangent, cotangent, secant, cosecant) or their inverses. 
+A trigonometric equation contains a trigonometric function of an unknown angle. For example, $\cos x=1/2$. We want all angles for which the two sides have the same value, not merely a single inverse-function value.
 
-For example:
+![The same cosine level meets several cycles at repeating angles.](/academy/12th/math/10-solution-of-trigonometric-equations/figures/cosine-period.svg)
+
+Within one full turn, $\cos x=1/2$ at $\pi/3$ and $5\pi/3$. These are the principal solutions in $[0,2\pi]$. General solutions add any integer multiple of the period:
+
 $$
-\sin x = \frac{1}{\sqrt{2}}, \quad 2\cos^2 \theta - 5\cos \theta + 1 = 0, \quad 2\tan^{-1}x = \frac{\pi}{2}, \quad \text{and} \quad \sqrt{3}\cot x - \sec x - 1 = 0
-$$
-are all trigonometric equations.
-
-* **Solution:** An unknown value of the angle that satisfies the given trigonometric equation is called a **solution** of the equation.
-* **Principal Solutions:** The solutions that lie within the fundamental interval $[0, 2\pi]$ are called the **principal solutions**.
-* **General Solution:** Due to the periodic nature of trigonometric functions, trigonometric equations have infinitely many solutions. Once a solution is found within one period, adding or subtracting integral multiples of the period generates all possible solutions, which is termed the **general solution**.
-
----
-
-### Demonstrative Formulation: Solving $\cos x = \frac{1}{2}$
-
-Consider the equation:
-$$
-\cos x = \frac{1}{2}
+x=2n\pi+\frac\pi3\quad\text{or}\quad x=2n\pi+\frac{5\pi}3,\qquad n\in\mathbb Z.
 $$
 
-1. **Quadrant Analysis:** Since cosine is positive, $x$ must lie in Quadrants **I** and **IV**, with acute reference angle $\alpha = \frac{\pi}{3}$.
-2. **Principal Roots in $[0, 2\pi]$:**
-   * In Quadrant I: $x = \frac{\pi}{3}$
-   * In Quadrant IV: $x = 2\pi - \frac{\pi}{3} = \frac{5\pi}{3}$
-   So, $\frac{\pi}{3}$ and $\frac{5\pi}{3}$ are the principal solutions of $\cos x = \frac{1}{2}$.
-3. **General Solution:** Since $2\pi$ is the period of $\cos x$, all possible solutions are $\frac{\pi}{3} + 2n\pi$ and $\frac{5\pi}{3} + 2n\pi$ for $n \in \mathbb{Z}$.
-   Hence, the general solution is:
-   $$
-   x = \left\{\frac{\pi}{3} + 2n\pi\right\} \cup \left\{\frac{5\pi}{3} + 2n\pi\right\}, \quad n \in \mathbb{Z}
-   $$
+The endpoint angles $0$ and $2\pi$ represent the same direction; we can use $[0,2\pi)$ without duplicate representatives.
 
----
+### A systematic way to solve
 
-## Solved Textbook Examples
+1. Record any denominators that cannot be zero.
+2. Isolate the ratio (or substitute a single ratio into a quadratic).
+3. Find every solution in one cycle, then add the correct period.
+4. If squaring, clearing denominators or using an inverse, substitute back into the original equation.
+
+For real $a,b,c$ with $|a|,|b|\le1$,
+
+$$
+\sin x=a:\ x=n\pi+(-1)^n\sin^{-1}a,
+$$
+
+$$
+\cos x=b:\ x=2n\pi\pm\cos^{-1}b,
+$$
+
+$$
+\tan x=c:\ x=n\pi+\tan^{-1}c.
+$$
+
+All use $n\in\mathbb Z$. If a sine or cosine value lies outside $[-1,1]$, there is no real angle.
 
 ### Example 1
 
-**Solve $\sin x = -\frac{\sqrt{3}}{2}$.**
+Solve $\sin x=-\sqrt3/2$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-1-prompt.svg" alt="Given equation or geometric setup in Example 1; determine the requested solution."}
 
-Since sine is negative, $x$ lies in Quadrants **III** and **IV** with reference angle $\alpha = \frac{\pi}{3}$.
+**Solution**
 
-Hence, within $[0, 2\pi]$:
-$$
-x = \pi + \frac{\pi}{3} = \frac{4\pi}{3} \quad \text{and} \quad x = 2\pi - \frac{\pi}{3} = \frac{5\pi}{3}
-$$
-
-Since $2\pi$ is the period of $\sin x$, all possible solutions are $\frac{4\pi}{3} + 2n\pi$ and $\frac{5\pi}{3} + 2n\pi$ for $n \in \mathbb{Z}$.
+Sine is negative in quadrants III and IV and its reference angle is $\pi/3$. The angles in a full turn are $4\pi/3$ and $5\pi/3$.
 
 $$
-\text{General Solution} = \left\{\frac{4\pi}{3} + 2n\pi\right\} \cup \left\{\frac{5\pi}{3} + 2n\pi\right\}, \quad n \in \mathbb{Z}
+\boxed{x=\frac{4\pi}3+2n\pi\quad\text{or}\quad\frac{5\pi}3+2n\pi}
 $$
-
----
 
 ### Example 2
 
-**Solve $2\sec^2 x - \frac{8}{3} = 0$.**
+Solve $2\sec^2x-8/3=0$.
 
-**Solution:**
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-2-prompt.svg" alt="Given equation or geometric setup in Example 2; determine the requested solution."}
 
-$$
-2\sec^2 x - \frac{8}{3} = 0 \implies 2\sec^2 x = \frac{8}{3} \implies \sec^2 x = \frac{4}{3}
-$$
-$$
-\implies \sec x = \pm\frac{2}{\sqrt{3}} \implies \cos x = \pm\frac{\sqrt{3}}{2}
-$$
-
-#### Case 1: When $\cos x = \frac{\sqrt{3}}{2}$
-Since cosine is positive, $x$ lies in Quadrants **I** and **IV** with reference angle $\alpha = \frac{\pi}{6}$.
-* In Quadrant I: $x = \frac{\pi}{6}$
-* In Quadrant IV: $x = 2\pi - \frac{\pi}{6} = \frac{11\pi}{6}$ where $x \in [0, 2\pi]$.
-
-Period of $\cos x$ is $2\pi$. All possible solutions for this case are:
-$$
-\frac{\pi}{6} + 2n\pi \quad \text{and} \quad \frac{11\pi}{6} + 2n\pi, \quad n \in \mathbb{Z}
-$$
-
-#### Case 2: When $\cos x = -\frac{\sqrt{3}}{2}$
-Since cosine is negative, $x$ lies in Quadrants **II** and **III** with reference angle $\alpha = \frac{\pi}{6}$.
-* In Quadrant II: $x = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$
-* In Quadrant III: $x = \pi + \frac{\pi}{6} = \frac{7\pi}{6}$
-
-Period of $\cos x$ is $2\pi$. All possible solutions for this case are:
-$$
-\frac{5\pi}{6} + 2n\pi \quad \text{and} \quad \frac{7\pi}{6} + 2n\pi, \quad n \in \mathbb{Z}
-$$
-
-#### Combined General Solution:
-$$
-\text{General Solution} = \left\{\frac{\pi}{6} + 2n\pi\right\} \cup \left\{\frac{5\pi}{6} + 2n\pi\right\} \cup \left\{\frac{7\pi}{6} + 2n\pi\right\} \cup \left\{\frac{11\pi}{6} + 2n\pi\right\}, \quad n \in \mathbb{Z}
-$$
-
----
-
-### Example 3: Handling Extraneous Roots
-
-**Solve $\sqrt{3}\cot x - \csc x - 1 = 0$.**
-
-**Solution:**
+**Solution**
 
 $$
-\sqrt{3}\cot x - \csc x - 1 = 0 \qquad \dots(1)
+\sec^2x=4/3\Rightarrow\sec x=\pm2/\sqrt3\Rightarrow\cos x=\pm\sqrt3/2
 $$
 
-Convert to sines and cosines:
+The four angles within a full turn are $\pi/6,5\pi/6,7\pi/6,11\pi/6$. Equivalently,
+
 $$
-\sqrt{3}\frac{\cos x}{\sin x} - \frac{1}{\sin x} - 1 = 0
+\boxed{x=n\pi\pm\pi/6}
 $$
 
-Multiplying through by $\sin x$ (with condition $\sin x \neq 0$):
-$$
-\sqrt{3}\cos x - 1 - \sin x = 0 \implies \sqrt{3}\cos x - 1 = \sin x
-$$
+### Example 3
 
-Taking the square of both sides:
-$$
-(\sqrt{3}\cos x - 1)^2 = \sin^2 x
-$$
-$$
-3\cos^2 x + 1 - 2\sqrt{3}\cos x = \sin^2 x
-$$
+Solve $\sqrt3\cot x-\csc x-1=0$.
 
-Using the Pythagorean identity $\sin^2 x = 1 - \cos^2 x$:
+:::question-visual{src="/academy/12th/math/10-solution-of-trigonometric-equations/figures/example-3-prompt.svg" alt="Given equation or geometric setup in Example 3; determine the requested solution."}
+
+**Solution**
+
+First $\sin x\ne0$. Multiply by $\sin x$:
+
 $$
-3\cos^2 x + 1 - 2\sqrt{3}\cos x = 1 - \cos^2 x
-$$
-$$
-4\cos^2 x - 2\sqrt{3}\cos x = 0
+\sqrt3\cos x-1=\sin x
 $$
 
-Factorizing:
-$$
-2\cos x (2\cos x - \sqrt{3}) = 0
-$$
+Square both sides and use $\sin^2x=1-\cos^2x$.
 
-This gives two branches:
 $$
-2\cos x = 0 \implies \cos x = 0 \quad \text{or} \quad 2\cos x - \sqrt{3} = 0 \implies \cos x = \frac{\sqrt{3}}{2}
+4\cos^2x-2\sqrt3\cos x=0\Rightarrow\cos x(2\cos x-\sqrt3)=0
 $$
 
-> [!WARNING]
-> **Remember! Extraneous Roots Alert**
-> Sometimes it is necessary to square both sides of a trigonometric equation to solve it. However, this operation can introduce **extraneous roots**—solutions that satisfy the squared equation but do not satisfy the original equation. Therefore, it is essential to verify every potential solution by substituting it back into original equation (1).
+The candidates in a full turn are $\pi/2,3\pi/2,\pi/6,11\pi/6$. The unsquared equation requires $\sqrt3\cos x-1=\sin x$. Only $3\pi/2$ and $\pi/6$ satisfy this; the others are extraneous.
 
-#### Verification for Branch 1: $\cos x = 0$
-For $\cos x = 0$ in $[0, 2\pi]$, candidate solutions are $x = \frac{\pi}{2}$ and $x = \frac{3\pi}{2}$.
-
-1. **Test $x = \frac{\pi}{2}$ in (1):**
-   $$
-   \text{L.H.S.} = \sqrt{3}\cot\frac{\pi}{2} - \csc\frac{\pi}{2} - 1 = \sqrt{3}(0) - 1 - 1 = -2 \neq 0 = \text{R.H.S.}
-   $$
-   $\implies x = \frac{\pi}{2}$ does not satisfy the equation. Thus, $\frac{\pi}{2}$ is an **extraneous root**.
-
-2. **Test $x = \frac{3\pi}{2}$ in (1):**
-   $$
-   \text{L.H.S.} = \sqrt{3}\cot\frac{3\pi}{2} - \csc\frac{3\pi}{2} - 1 = \sqrt{3}(0) - (-1) - 1 = 1 - 1 = 0 = \text{R.H.S.}
-   $$
-   $\implies x = \frac{3\pi}{2}$ is a valid solution. With period $2\pi$, its general form is $\frac{3\pi}{2} + 2n\pi, n \in \mathbb{Z}$.
-
-#### Verification for Branch 2: $\cos x = \frac{\sqrt{3}}{2}$
-Since cosine is positive, candidate solutions in $[0, 2\pi]$ are $x = \frac{\pi}{6}$ (Quadrant I) and $x = 2\pi - \frac{\pi}{6} = \frac{11\pi}{6}$ (Quadrant IV).
-
-1. **Test $x = \frac{\pi}{6}$ in (1):**
-   $$
-   \text{L.H.S.} = \sqrt{3}\cot\frac{\pi}{6} - \csc\frac{\pi}{6} - 1 = \sqrt{3}(\sqrt{3}) - 2 - 1 = 3 - 3 = 0 = \text{R.H.S.}
-   $$
-   $\implies x = \frac{\pi}{6}$ is a valid solution. General form: $\frac{\pi}{6} + 2n\pi, n \in \mathbb{Z}$.
-
-2. **Test $x = \frac{11\pi}{6}$ in (1):**
-   $$
-   \text{L.H.S.} = \sqrt{3}\cot\frac{11\pi}{6} - \csc\frac{11\pi}{6} - 1 = \sqrt{3}(-\sqrt{3}) - (-2) - 1 = -3 + 2 - 1 = -2 \neq 0 = \text{R.H.S.}
-   $$
-   $\implies x = \frac{11\pi}{6}$ does not satisfy the original equation; it is an **extraneous root**.
-
-#### Final General Solution:
 $$
-\text{General Solution} = \left\{\frac{3\pi}{2} + 2n\pi\right\} \cup \left\{\frac{\pi}{6} + 2n\pi\right\}, \quad n \in \mathbb{Z}
+\boxed{x=\frac{3\pi}2+2n\pi\quad\text{or}\quad\frac\pi6+2n\pi}
 $$
 
----
+:::practice-question{group="exercise-10-1" number="1"}
 
-## Exercise 10.1 Curriculum Alignment
+:::practice-question{group="exercise-10-1" number="2"}
 
-The techniques covered above enable students to solve all 24 problems in [Exercise 10.1](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/10-solution-of-trigonometric-equations/exercise-10-1.mdx):
+:::practice-question{group="exercise-10-1" number="3"}
 
-* **Questions 1–4 (Direct Linear Ratios):** $\sin x = \frac{1}{\sqrt{2}}$, $2\cos x = -1$, $3\tan^2 x = 1$, and $9 - 3\csc^2 x = 5$.
-* **Questions 5–8 (Quadratic Forms):** Factoring $2\cos^2 x - 3\cos x + 1 = 0$, homogeneous $\sin^2 x - 3\cos^2 x = 0$, and products like $\sqrt{2}\cos x\sin x - \sin x = 0$.
-* **Questions 9–14 (Multiple Angles & Square Roots):** Solving $\sin 2x - \sqrt{3}\cos x = 0$, $\cos 2x = \cos x$, $\sin 3x = \cos 2x$, and checking extraneous roots for $\sqrt{2\sin^2 x + 1} = \sin x + \cos x$.
-* **Questions 15–18 (Sum-to-Product & Compound Angles):** Using $\sin(A \pm B)$ expansions on $\sin^3 x\cos x + \cos^3 x\sin x = \frac{1}{2}$ and $\sin 3x\cos x + \cos 3x\sin x = \frac{1}{\sqrt{2}}$.
-* **Questions 19–24 (Advanced Identities & Sum-Product Conversions):** Tangent addition formulas $\frac{\tan(7x + \pi/6) + \tan 3x}{1 - \tan(7x + \pi/6)\tan 3x} = 1$ and sum-to-product conversions for $\sin 3x - \sin 5x + \sin 7x = 0$.
+:::practice-question{group="exercise-10-1" number="4"}
+
+:::practice-question{group="exercise-10-1" number="5"}
+
+:::practice-question{group="exercise-10-1" number="6"}
+
+:::practice-question{group="exercise-10-1" number="7"}
+
+:::practice-question{group="exercise-10-1" number="8"}
+
+:::practice-question{group="exercise-10-1" number="9"}
+
+:::practice-question{group="exercise-10-1" number="10"}
+
+:::practice-question{group="exercise-10-1" number="11"}
+
+:::practice-question{group="exercise-10-1" number="12"}
+
+:::practice-question{group="exercise-10-1" number="13"}
+
+:::practice-question{group="exercise-10-1" number="14"}
+
+:::practice-question{group="exercise-10-1" number="15"}
+
+:::practice-question{group="exercise-10-1" number="16"}
+
+:::practice-question{group="exercise-10-1" number="17"}
+
+:::practice-question{group="exercise-10-1" number="18"}
+
+:::practice-question{group="exercise-10-1" number="19"}
+
+:::practice-question{group="exercise-10-1" number="20"}
+
+:::practice-question{group="exercise-10-1" number="21"}
+
+:::practice-question{group="exercise-10-1" number="22"}
+
+:::practice-question{group="exercise-10-1" number="23"}
+
+:::practice-question{group="exercise-10-1" number="24"}

@@ -1,12 +1,32 @@
 ---
-title: "Exercise 2 2 — Question 2 (iii)"
-description: "Solution for question 2 part iii."
+title: "Exercise 2.2 — Question 2 (iii)"
+description: "Worked solution for part iii."
+reference: "Class 12 Mathematics, Unit 2, printed page 44"
 ---
 
-### (iii)
+## Simplify the logarithm by using its inner derivative
 
-$y = \ln(x - \sqrt{x^2 - 1})$
+The square root is real for $|x|\ge1$, but the logarithm additionally requires a positive argument. This gives $x\ge1$; use $x>1$ for the derivative.
 
-## Solution
+Let $u=x-\sqrt{x^2-1}$. Then
 
-Content coming soon. Replace this with the worked solution for this part.
+$$
+u'=1-\frac{x}{\sqrt{x^2-1}}
+=\frac{\sqrt{x^2-1}-x}{\sqrt{x^2-1}}.
+$$
+
+Therefore,
+
+$$
+\begin{aligned}
+y'&=\frac{u'}u\\
+&=\frac{-(x-\sqrt{x^2-1})}{\sqrt{x^2-1}(x-\sqrt{x^2-1})}\\
+&=\boxed{-\frac1{\sqrt{x^2-1}}}.
+\end{aligned}
+$$
+
+:::details{title="See the same simplification using conjugates"}
+![Multiplying x minus square root by its conjugate gives 1, making the logarithms negatives of each other.](/academy/12th/math/02-further-differentiation/figures/log-conjugate.svg)
+
+The product of the two positive conjugates is 1. Thus $y=-\ln(x+\sqrt{x^2-1})$. Differentiating that expression also produces $-1/\sqrt{x^2-1}$.
+:::

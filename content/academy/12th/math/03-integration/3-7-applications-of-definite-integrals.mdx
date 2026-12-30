@@ -1,0 +1,201 @@
+---
+title: "3.7 Application of Definite Integrals"
+description: "Geometric areas, consumer and producer surplus, and volumes of solids."
+order: 7
+exercise: "exercise-3-6"
+---
+
+## 3.7 Application of Definite Integrals
+
+### 3.7.1 Area Under the Curve
+
+The integral counts signed area. A region below the axis is counted negatively, but its physical size is positive.
+
+![The positive and negative sections of a curve produce different signed and physical area calculations.](/academy/12th/math/03-integration/figures/signed-total-area.svg)
+
+For $f\ge0$ on $[a,b]$, $A=\int_a^b f(x)dx$. For $f\le0$, use $-\int_a^b f(x)dx$. In general
+$$
+\boxed{A=\int_a^b|f(x)|dx}.
+$$
+Split at every sign change. If using horizontal slices, $x=g(y)$ measured from the $y$-axis gives $A=\int_c^d|g(y)|dy$.
+
+![One vertical strip between two curves shows upper minus lower as its height.](/academy/12th/math/03-integration/figures/between-curves-slices.svg)
+
+If the upper curve is $f$ and the lower is $g$ over $[a,b]$, the strip height is $f(x)-g(x)$, giving
+$$
+\boxed{A=\int_a^b[f(x)-g(x)]dx}.
+$$
+For horizontal slices use right minus left. Find where curves meet before integrating; split if their order changes.
+
+### Example 57
+
+Find the area bounded by the parabola $y=x^2-5x+4$ and the $x$-axis.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-57-prompt.svg" alt="Given curves or physical setup for Example 57; requested area or volume not shown."}
+
+**Solution**
+
+Solve $(x-1)(x-4)=0$ to locate the intercepts. The parabola lies below the axis between 1 and 4, so use axis minus curve.
+
+$$
+A=\int_1^4(-x^2+5x-4)dx=[-x^3/3+5x^2/2-4x]_1^4=\boxed{9/2}\text{ square units}
+$$
+
+:::practice-question{group="exercise-3-6" number="2"}
+
+### Example 58
+
+Find the area bounded by $y=13-x^2$ and $y=2x+5$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-58-prompt.svg" alt="Given curves or physical setup for Example 58; requested area or volume not shown."}
+
+**Solution**
+
+Intersections solve $x^2+2x-8=0$, giving $-4,2$. At zero the parabola is above the line. Subtract the lower curve.
+
+$$
+A=\int_{-4}^2(8-x^2-2x)dx=[8x-x^3/3-x^2]_{-4}^2=\boxed{36}\text{ square units}
+$$
+
+### Example 59
+
+Find the area bounded by $y=4-x^2$ and $y=x^2-2x$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-59-prompt.svg" alt="Given curves or physical setup for Example 59; requested area or volume not shown."}
+
+**Solution**
+
+Solve $x^2-x-2=0$, giving $-1,2$. The upper curve is $4-x^2$ (test at zero).
+
+$$
+A=\int_{-1}^2(4-2x^2+2x)dx=[4x-2x^3/3+x^2]_{-1}^2=\boxed{9}\text{ square units}
+$$
+
+:::practice-question{group="exercise-3-6" number="10"}
+
+
+### 3.7.2 Consumer and Producer Surplus
+
+A demand price function $D(x)$ describes what buyers are willing to pay for quantity $x$; a supply price function $S(x)$ describes what producers require to provide it. Their intersection is equilibrium $(x_e,p_e)$, where $D(x_e)=S(x_e)=p_e$.
+
+![Demand and supply meet at equilibrium; consumer surplus is above the equilibrium price and producer surplus is below it.](/academy/12th/math/03-integration/figures/market-surplus-regions.svg)
+
+The horizontal price line separates the two benefits:
+$$
+CS=\int_0^{x_e}(D(x)-p_e)dx,\qquad PS=\int_0^{x_e}(p_e-S(x))dx.
+$$
+The sum is $TS=\int_0^{x_e}[D(x)-S(x)]dx$.
+
+The same regions can be sliced horizontally, integrating with respect to price. Let $x_d(p)=D^{-1}(p)$, $x_s(p)=S^{-1}(p)$, $p_{\max}=D(0)$, $p_{\min}=S(0)$ for the relevant invertible functions. Then
+$$
+CS=\int_{p_e}^{p_{\max}}x_d(p)dp,\qquad PS=\int_{p_{\min}}^{p_e}x_s(p)dp.
+$$
+Choose the orientation that simplifies the integral.
+
+### Example 60
+
+Given the supply curve $p_s=\sqrt{16+x}$, and a linear demand curve with vertical intercept 73 passing through the equilibrium point. If $x_e=33$, find the demand curve $p_d$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-60-prompt.svg" alt="Given curves or physical setup for Example 60; requested area or volume not shown."}
+
+**Solution**
+
+Insert 33 into supply to obtain $p_e=7$. The demand line passes through $(0,73)$ and $(33,7)$, so its slope is $(7-73)/33=-2$.
+
+$$
+\boxed{p_d=73-2x}
+$$
+
+### Example 61
+
+If supply is $25p=(x+10)^2$ and market price is Rs. 64, find producer surplus by integrating with respect to (i) $x$, (ii) $p$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-61-prompt.svg" alt="Given curves or physical setup for Example 61; requested area or volume not shown."}
+
+**Solution**
+
+At $p_e=64$, use the nonnegative quantity root $x_e=30$. For price integration, $x=5\sqrt p-10$, and the minimum supply price at zero quantity is 4.
+
+$$
+\begin{aligned}PS&=\int_0^{30}[64-(x+10)^2/25]dx=[64x-(x+10)^3/75]_0^{30}=1080\\PS&=\int_4^{64}(5\sqrt p-10)dp=[10p^{3/2}/3-10p]_4^{64}=\boxed{1080\text{ Rs.}}\end{aligned}
+$$
+
+:::practice-question{group="exercise-3-6" number="14"}
+
+
+### 3.7.3 Solids of Revolution
+
+When a plane region rotates about an axis, a thin perpendicular slice sweeps a circular disk. Its area is $\pi r^2$, so the volume accumulates the areas of the disks.
+
+![A plane region rotates around its axis to form a solid; a single perpendicular disk has radius r.](/academy/12th/math/03-integration/figures/revolution-disc.svg)
+
+For rotation about the $x$-axis,
+$$
+V=\pi\int_a^b[f(x)]^2dx.
+$$
+For rotation about the $y$-axis, use radius $g(y)$:
+$$
+V=\pi\int_c^d[g(y)]^2dy.
+$$
+The general cross-sectional method works for any shape with area $A(x)$:
+$$
+V=\int_a^b A(x)dx.
+$$
+
+### Example 62
+
+A solid has a circular base of radius 2. Parallel cross-sections perpendicular to its base are equilateral triangles. Find the volume.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-62-prompt.svg" alt="Given curves or physical setup for Example 62; requested area or volume not shown."}
+
+**Solution**
+
+For $x^2+y^2=4$ the chord at $x$ is $2\sqrt{4-x^2}$. The area of an equilateral triangle with side $s$ is $\sqrt3s^2/4$, so $A(x)=\sqrt3(4-x^2)$.
+
+$$
+V=\sqrt3\int_{-2}^2(4-x^2)dx=\boxed{32\sqrt3/3}\text{ cubic units}
+$$
+
+### Example 63
+
+Find the volume obtained by rotating the region bounded by $y=x^3$, $y=64$, and $x=0$ around the $y$-axis.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-63-prompt.svg" alt="Given curves or physical setup for Example 63; requested area or volume not shown."}
+
+**Solution**
+
+Rewrite $x=y^{1/3}$. A horizontal disk at height $y$ has radius $y^{1/3}$.
+
+$$
+V=\pi\int_0^{64}y^{2/3}dy=\pi[3y^{5/3}/5]_0^{64}=\boxed{3072\pi/5}\text{ cubic units}
+$$
+
+### Example 64
+
+A cone is formed by rotating $y=2x$ around the $x$-axis from $x=0$ to $x=5$ cm. Find its volume.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-64-prompt.svg" alt="Given curves or physical setup for Example 64; requested area or volume not shown."}
+
+**Solution**
+
+The disk radius at position $x$ is $2x$; square it to turn radius into cross-sectional area.
+
+$$
+V=\pi\int_0^5(2x)^2dx=\boxed{500\pi/3}\text{ cm}^3
+$$
+
+### Example 65
+
+A mug is designed by rotating $y=3x+1$ around the $x$-axis from $x=0$ to $x=4$ cm. Find the volume.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-65-prompt.svg" alt="Given curves or physical setup for Example 65; requested area or volume not shown."}
+
+**Solution**
+
+The textbook models the solid region between the line and axis, not the wall material of a hollow mug. The disk radius is $3x+1$.
+
+$$
+V=\pi\int_0^4(3x+1)^2dx=\pi[3x^3+3x^2+x]_0^4=\boxed{244\pi}\text{ cm}^3
+$$
+
+:::practice-question{group="exercise-3-6" number="15"}

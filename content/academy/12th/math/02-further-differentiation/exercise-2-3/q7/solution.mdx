@@ -1,8 +1,26 @@
 ---
-title: "Exercise 2 3 — Question 7 (Solution)"
-description: "Worked solution for question 7."
+title: "Exercise 2.3 — Question 7 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 47–48"
 ---
 
-## Solution
+## Differentiate the circle twice
 
-### Question\n\nIf $x^2 + y^2 = 25$, show that $y^3 \dfrac{d^2 y}{dx^2} + 25 = 0$.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+From $x^2+y^2=25$,
+
+$$
+2x+2yy'=0\implies y'=-\frac{x}{y}.
+$$
+
+For $y\ne0$, differentiate again:
+
+$$
+\begin{aligned}
+y''&=-\frac{y-xy'}{y^2}\\
+&=-\frac{y+x^2/y}{y^2}
+=-\frac{x^2+y^2}{y^3}
+=-\frac{25}{y^3}.
+\end{aligned}
+$$
+
+Thus $\boxed{y^3y''+25=0}$.

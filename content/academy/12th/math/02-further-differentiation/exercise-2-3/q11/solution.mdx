@@ -1,8 +1,33 @@
 ---
-title: "Exercise 2 3 — Question 11 (Solution)"
-description: "Worked solution for question 11."
+title: "Exercise 2.3 — Question 11 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 47–48"
 ---
 
-## Solution
+## Differentiate while keeping the logarithmic argument visible
 
-### Question\n\nIf $y = a \cos(\ln x) + b \sin(\ln x)$, show that $x^2 y_2 + xy_1 + y = 0$.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Let $u=\ln x$, so $u'=1/x$. Define
+
+$$
+A=-a\sin u+b\cos u.
+$$
+
+Then $y'=A/x$. Differentiating $A$,
+
+$$
+A'=\frac{-a\cos u-b\sin u}{x}=-\frac yx.
+$$
+
+Now apply the quotient rule:
+
+$$
+y''=\frac{xA'-A}{x^2}=\frac{-y-A}{x^2}.
+$$
+
+As $A=xy'$, we have
+
+$$
+x^2y''=-y-xy'\implies\boxed{x^2y''+xy'+y=0}.
+$$
+
+The logarithm requires $x>0$.

@@ -21,6 +21,8 @@ $$
 
 is called the natural logarithm of $x$.
 
+The earlier exponential graph and its inverse explain the new shape: the natural logarithm rises rapidly near zero, then gradually flattens as the input increases. Its tangent slope is $1$ at $x=1$, $1/2$ at $x=2$ and $1/4$ at $x=4$.
+
 Now, we will find the derivative of $f(x) = \log_a x$, using the definition.
 
 Let $f(x) = \log_a x \quad \dots(1)$
@@ -63,9 +65,14 @@ $$
 ---
 
 ### Example 8
+
 Find $\frac{dy}{dx}$ if $y = \frac{a^x}{\log_a x}$.
 
-**Solution:** Differentiate $y = \frac{a^x}{\log_a x}$ with respect to '$x$', and apply the Quotient Rule to obtain:
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-8-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 8. No derivative or solution is labeled."}
+
+**Solution**
+
+Differentiate $y = \frac{a^x}{\log_a x}$ with respect to '$x$', and apply the Quotient Rule to obtain:
 
 $$
 \frac{dy}{dx} = \frac{(a^x)' \log_a x - a^x (\log_a x)'}{(\log_a x)^2}
@@ -81,10 +88,17 @@ $$
 
 ---
 
+The quotient requires $x>0$ and $x\ne1$, since $\log_a1=0$.
+
 ### Example 9
+
 Find $\frac{dy}{dx}$ if $y = \ln(\cos(e^x))$.
 
-**Solution:** Differentiate $y = \ln(\cos(e^x))$ with respect to '$x$', and apply the Chain Rule to obtain:
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-9-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 9. No derivative or solution is labeled."}
+
+**Solution**
+
+Differentiate $y = \ln(\cos(e^x))$ with respect to '$x$', and apply the Chain Rule to obtain:
 
 $$
 \frac{dy}{dx} = \frac{1}{\cos(e^x)} \frac{d}{dx}(\cos(e^x))
@@ -104,8 +118,17 @@ $$
 
 ---
 
+This derivative holds on the real intervals where $\cos(e^x)>0$, not wherever tangent happens to be defined.
+
 ### Challenge!
 Prove that
 $$
 \frac{d}{dx}(\ln x) = \frac{1}{x}
 $$
+
+
+:::details{title="Why the inverse relation gives the same derivative"}
+For $y=\ln x$, write the equivalent relation $e^y=x$. Differentiating implicitly gives $e^y y'=1$. Substituting $e^y=x$ leads directly to $y'=1/x$ for $x>0$.
+:::
+
+:::practice-question{group="exercise-2-2" number="2"}

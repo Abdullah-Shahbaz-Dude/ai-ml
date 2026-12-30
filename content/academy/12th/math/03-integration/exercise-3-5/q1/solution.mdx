@@ -1,8 +1,77 @@
 ---
 title: "Exercise 3.5 — Question 1 (Solution)"
-description: "Coming soon."
+description: "Original definite integral solution."
+reference: "Class 12 Mathematics, Unit 3, printed pages 101–103"
 ---
 
-## Solution
+### Part (i)
 
-Coming soon.
+Use the power rule and subtract endpoints.
+
+$$
+[x^3/3+x^2/2]_1^2=\boxed{23/6}
+$$
+
+### Part (ii)
+
+Integrate each term.
+
+$$
+[x^4+x^3+x^2]_{-2}^3=117-12=\boxed{105}
+$$
+
+### Part (iii)
+
+Use $\sin^2x=(1-\cos2x)/2$.
+
+$$
+[x/2-\sin2x/4]_0^{\pi/2}=\boxed{\pi/4}
+$$
+
+### Part (iv)
+
+Rationalize the denominator to $\sec^2x-\sec x\tan x$.
+
+$$
+[\tan x-\sec x]_0^{\pi/4}=\boxed{2-\sqrt2}
+$$
+
+### Part (v)
+
+Write $\cos^3\theta=(1-\sin^2\theta)\cos\theta$; set $u=\sin\theta$.
+
+$$
+\int_0^1(1-u^2)du=\boxed{2/3}
+$$
+
+### Part (vi)
+
+Set $u=\sqrt{x}$, then $dx=2u\,du$.
+
+$$
+2\int_0^1\left(1-\frac1{1+u^2}\right)du=\boxed{2-\pi/2}
+$$
+
+### Part (vii)
+
+Set $x=\tan t$, $0\le t\le\pi/4$. Reflect $t\mapsto\pi/4-t$; $1+\tan(\pi/4-t)=2/(1+\tan t)$. The two logarithms sum to $\ln2$.
+
+$$
+2I=\int_0^{\pi/4}\ln2\,dt\quad\Rightarrow\quad\boxed{I=\frac\pi8\ln2}
+$$
+
+### Part (viii)
+
+Use integration by parts.
+
+$$
+[x\tan^{-1}x-\tfrac12\ln(1+x^2)]_0^1=\boxed{\pi/4-\tfrac12\ln2}
+$$
+
+### Part (ix)
+
+Shift by $\pi$ over the second half-period: $\cos(x+\pi)=-\cos x$, $\sin^2(x+\pi)=\sin^2x$. Add the two reciprocal exponential factors, which total 1.
+
+$$
+I=\int_0^\pi\sin^2x\,dx=\boxed{\pi/2}
+$$

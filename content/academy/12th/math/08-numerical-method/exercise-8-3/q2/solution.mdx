@@ -1,8 +1,27 @@
 ---
 title: "Exercise 8.3 — Question 2 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+![The integrand with signed trapezium regions.](/academy/12th/math/08-numerical-method/figures/exercise-8-3-q2-trapezia.svg)
 
-Coming soon.
+$$
+f(x)=e^x
+$$
+
+$$
+h=\frac{1-(0)}{7}\approx 0.1428571
+$$
+
+$$
+\begin{array}{rrr}i&x_i&f(x_i)\\\hline 0&0&1\\1&0.1428571&1.153565\\2&0.2857143&1.3307122\\3&0.4285714&1.535063\\4&0.5714286&1.770795\\5&0.7142857&2.0427271\\6&0.8571429&2.3564184\\7&1&2.7182818\end{array}
+$$
+
+$$
+T=\frac{0.14285714}2\left[1+2(10.189281)+2.7182818\right]
+$$
+
+$$
+\boxed{T\approx1.7212}
+$$

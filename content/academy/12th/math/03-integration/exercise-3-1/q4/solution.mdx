@@ -1,8 +1,99 @@
 ---
 title: "Exercise 3.1 — Question 4 (Solution)"
-description: "Coming soon."
+description: "Original step-by-step integration solution."
+reference: "Class 12 Mathematics, Unit 3, printed pages 76–77"
 ---
 
-## Solution
+### Part (i)
 
-Coming soon.
+Multiply by $(\csc x-\cot x)/(\csc x-\cot x)$:
+$$
+\int\csc x\,dx=\int\frac{\csc^2x-\csc x\cot x}{\csc x-\cot x}\,dx.
+$$
+The numerator is the derivative of the denominator.
+$$
+\boxed{\ln|\csc x-\cot x|+C}.
+$$
+
+### Part (ii)
+
+Since $\cot^2x=\csc^2x-1$,
+$$
+\int\cot^2x\,dx=\int(\csc^2x-1)\,dx=\boxed{-\cot x-x+C}.
+$$
+
+### Part (iii)
+
+Write $\sec^4x=(1+\tan^2x)\sec^2x$. Let $u=\tan x$, $du=\sec^2x\,dx$.
+$$
+\int(1+u^2)du=u+\frac{u^3}3+C
+=\boxed{\tan x+\frac{\tan^3x}3+C}.
+$$
+
+### Part (iv)
+
+Use the product-to-sum identity:
+$$
+\sin x\cos7x=\tfrac12(\sin8x-\sin6x).
+$$
+$$
+\boxed{-\frac{\cos8x}{16}+\frac{\cos6x}{12}+C}.
+$$
+
+### Part (v)
+
+Factor the difference of cubes as $(a-b)(a^2+ab+b^2)$ and cancel on the original domain:
+$$
+\frac{\cos^3x-\sin^3x}{\cos x-\sin x}=1+\sin x\cos x.
+$$
+Thus
+$$
+\boxed{x+\frac12\sin^2x+C}.
+$$
+The excluded points $\cos x=\sin x$ remain outside the original domain.
+
+### Part (vi)
+
+Factor $\cos2x=(\cos x+\sin x)(\cos x-\sin x)$, so
+$$
+\int\frac{\cos2x}{\sin x+\cos x}\,dx
+=\int(\cos x-\sin x)\,dx
+=\boxed{\sin x+\cos x+C}.
+$$
+Use only intervals where the original denominator is nonzero.
+
+### Part (vii)
+
+The double-angle identity gives $1-\cos2x=2\sin^2x$, but $\sqrt{\sin^2x}=|\sin x|$, not always $\sin x$.
+$$
+\int\sqrt{1-\cos2x}\,dx=\sqrt2\int|\sin x|\,dx.
+$$
+On intervals where $\sin x\ge0$, the antiderivative is $-\sqrt2\cos x+C$; where $\sin x\le0$, it is $\sqrt2\cos x+C$.
+
+$$
+\boxed{\begin{cases}-\sqrt2\cos x+C,&\sin x\ge0,\\ \sqrt2\cos x+C,&\sin x\le0.\end{cases}}
+$$
+Each open interval uses its own integration constant; a global continuous antiderivative requires matching constants at the zeros.
+
+### Part (viii)
+
+Use $1+\cos x=2\cos^2(x/2)$:
+$$
+\int\frac{dx}{1+\cos x}=\frac12\int\sec^2(x/2)\,dx
+=\boxed{\tan(x/2)+C}.
+$$
+
+### Part (ix)
+
+Let $u=1+\sin^2x$. Then $du=2\sin x\cos x\,dx=\sin2x\,dx$.
+$$
+\int u^{-1/2}\,du=\boxed{2\sqrt{1+\sin^2x}+C}.
+$$
+
+### Part (x)
+
+Use $1-\cos2x=2\sin^2x$ and $1+\cos2x=2\cos^2x$:
+$$
+\int\frac{1-\cos2x}{1+\cos2x}\,dx=\int\tan^2x\,dx=\boxed{\tan x-x+C},
+$$
+where the original denominator is not zero.

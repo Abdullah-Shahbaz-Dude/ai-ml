@@ -4,25 +4,69 @@
       "number": 1,
       "statement": "Solve the following equations.",
       "parts": [
-        { "label": "i", "text": "$\\log(3x - 2) = \\log(x^2 - 5x + 6)$" },
-        { "label": "ii", "text": "$\\ln(x^2 - 1) = \\ln(3x - 2)$" },
-        { "label": "iii", "text": "$\\log(x) + \\log(x^2 - 5x + 7) = \\log(3)$" },
-        { "label": "iv", "text": "$3^{(x+1)} - 2 \\cdot 9^x + 9 = 0$" },
-        { "label": "v", "text": "$x \\log_1 \\dfrac{4}{\\varepsilon} = \\log_1(16^3 - 3)$" },
-        { "label": "vi", "text": "$2^x + 2^{-x} = 5$" }
-      ]
+        {
+          "label": "i",
+          "text": "$\\log(3x - 2) = \\log(x^2 - 5x + 6)$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\ln(x^2 - 1) = \\ln(3x - 2)$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\log(x) + \\log(x^2 - 5x + 7) = \\log(3)$"
+        },
+        {
+          "label": "iv",
+          "text": "$3^{(x+1)} - 2 \\cdot 9^x + 9 = 0$"
+        },
+        {
+          "label": "v",
+          "text": "$x\\log_{1/e}4=\\log_{1/e}(16^3-3)$"
+        },
+        {
+          "label": "vi",
+          "text": "$2^x + 2^{-x} = 5$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/01-graphical-representation-of-functions/figures/exercise-1-4-q1-prompt.svg",
+        "alt": "Original setup for Exercise 1.4, Question 1: the given expressions, points or quantities. No final equation or solution is labeled."
+      }
     },
     {
       "number": 2,
       "statement": "Solve the following inequalities (if its solution exists).",
       "parts": [
-        { "label": "i", "text": "$2^x + 2^{1-x} \\leq 3$" },
-        { "label": "ii", "text": "$2^x \\geq \\log_2(16)$" },
-        { "label": "iii", "text": "$\\log_2(x - 1) \\geq \\log_2(5 - x)$" },
-        { "label": "iv", "text": "$\\log_1 \\dfrac{x^2 - 4x + 3}{3} \\geq \\log_1(2x - 1)$" },
-        { "label": "v", "text": "$\\log_2(x - 2) + \\log_2(x - 3) \\geq 3$" },
-        { "label": "vi", "text": "$\\log(x) + \\log(x - 3) \\geq \\log(2x) + \\log(x - 1)$" }
-      ]
+        {
+          "label": "i",
+          "text": "$2^x + 2^{1-x} \\leq 3$"
+        },
+        {
+          "label": "ii",
+          "text": "$2^x \\geq \\log_2(16)$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\log_2(x - 1) \\geq \\log_2(5 - x)$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\log_{1/3}(x^2-4x+3)>\\log_{1/3}(2x-1)$"
+        },
+        {
+          "label": "v",
+          "text": "$\\log_2(x - 2) + \\log_2(x - 3) \\geq 3$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\log(x) + \\log(x - 3) \\geq \\log(2x) + \\log(x - 1)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/math/01-graphical-representation-of-functions/figures/exercise-1-4-q2-prompt.svg",
+        "alt": "Original setup for Exercise 1.4, Question 2: the given expressions, points or quantities. No final equation or solution is labeled."
+      }
     }
   ]
 }

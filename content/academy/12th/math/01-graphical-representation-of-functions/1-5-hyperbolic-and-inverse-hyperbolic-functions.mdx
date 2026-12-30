@@ -15,6 +15,8 @@ Inverse hyperbolic functions are the inverse functions of hyperbolic functions, 
 
 ## 1.5.1 Hyperbolic Functions
 
+In the previous section we saw that $e^x$ and $e^{-x}$ are mirror-image exponential curves. We can combine them in two ways: their half-difference gives $\sinh x$; their half-sum gives $\cosh x$. The difference changes sign when $x$ changes sign, while the sum does not. The other four hyperbolic functions are ratios and reciprocals of these two.
+
 The six hyperbolic functions are defined as follows:
 
 | Function | Definition | Domain | Range |
@@ -34,10 +36,15 @@ $$
 
 ---
 
-::: {.callout-note collapse="true"}
-## Example 9: Prove that $\cosh^2 x - \sinh^2 x = 1$
+### Example 9: Prove that $\cosh^2 x - \sinh^2 x = 1$
 
-**Solution:**
+Prove that $\cosh^2 x - \sinh^2 x = 1$
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-9-prompt.svg" alt="Original setup for Example 9, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+
 
 We know:
 $$
@@ -58,13 +65,14 @@ Hence:
 $$
 \cosh^2 x - \sinh^2 x = 1
 $$
-:::
 
 ---
 
 ## 1.5.2 Graphs of Hyperbolic Functions
 
 ### (i) Graph of $\sinh x$
+
+![Hyperbolic sine is strictly increasing and passes through the origin.](/academy/12th/math/01-graphical-representation-of-functions/figures/hyperbolic-sinh.svg)
 
 We know that:
 
@@ -86,6 +94,8 @@ At $x = 0$, $\sinh 0 = \frac{e^0 - e^{-0}}{2} = 0$, so the graph passes through 
 ---
 
 ### (ii) Graph of $\cosh x$
+
+![Hyperbolic cosine is symmetric about the vertical axis, with minimum (0,1).](/academy/12th/math/01-graphical-representation-of-functions/figures/hyperbolic-cosh.svg)
 
 We know that:
 
@@ -123,16 +133,21 @@ The formulas, domains, and ranges of all inverse hyperbolic functions are:
 
 ### (i) Inverse Hyperbolic Sine Function
 
-From the graph of $y = \sinh x$, it is clear by the Horizontal Line Test that the function is bijective. Hence, its inverse function exists:
+From the graph of $y=\sinh x$, the horizontal line test shows it is injective. Its range is all of $\mathbb R$, so it is also surjective onto $\mathbb R$ and hence bijective. Hence, its inverse function exists:
 
 $$
 x = \sinh^{-1} y \iff y = \sinh x
 $$
 
-::: {.callout-note collapse="true"}
-## Example 10: Prove that $\sinh^{-1} x = \ln\left(x + \sqrt{x^2 + 1}\right)$
+### Example 10: Prove that $\sinh^{-1} x = \ln\left(x + \sqrt{x^2 + 1}\right)$
 
-**Solution:**
+Prove that $\sinh^{-1} x = \ln\left(x + \sqrt{x^2 + 1}\right)$
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-10-prompt.svg" alt="Original setup for Example 10, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+
 
 Let $y = \sinh^{-1} x$, where $x, y \in ]-\infty, \infty[$.
 $$
@@ -156,7 +171,6 @@ Hence:
 $$
 \sinh^{-1} x = \ln\left(x + \sqrt{x^2 + 1}\right)
 $$
-:::
 
 ---
 
@@ -165,13 +179,18 @@ $$
 From the graph of $y = \cosh x$, the function fails the horizontal line test on $(-\infty, \infty)$. However, restricting its domain to $[0, \infty)$ without disturbing the range set $[1, \infty)$ makes $y = \cosh x$ one-to-one and therefore bijective. Thus:
 
 $$
-x = \cosh^{-1} y \iff y = \cosh x \quad (y \ge 0, \; x \ge 1)
+x = \cosh^{-1} y \iff y = \cosh x \quad (x\ge0,\ y\ge1)
 $$
 
-::: {.callout-note collapse="true"}
-## Example 11: Prove that $\cosh^{-1} x = \ln\left(x + \sqrt{x^2 - 1}\right)$ for $x \in [1, \infty)$
+### Example 11: Prove that $\cosh^{-1} x = \ln\left(x + \sqrt{x^2 - 1}\right)$ for $x \in [1, \infty)$
 
-**Solution:**
+Prove that $\cosh^{-1} x = \ln\left(x + \sqrt{x^2 - 1}\right)$ for $x \in [1, \infty)$
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-11-prompt.svg" alt="Original setup for Example 11, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+
 
 Let $y = \cosh^{-1} x \implies x = \cosh y$:
 $$
@@ -186,20 +205,25 @@ $$
 y = \ln\left(x \pm \sqrt{x^2 - 1}\right)
 $$
 
-Since $0 < x - \sqrt{x^2 - 1} \le 1$ for all $x \ge 1$, $\ln\left(x - \sqrt{x^2 - 1}\right) \le 0$. But $y \ge 0$, which is satisfied only by the positive root:
+Since $0 < x - \sqrt{x^2 - 1} \le 1$ for all $x \ge 1$, $\ln\left(x - \sqrt{x^2 - 1}\right) \le 0$. At $x>1$ the minus root gives a negative logarithm and is excluded by $y\ge0$. At $x=1$ both roots give $y=0$. Thus the principal branch uses the plus sign:
 $$
 y = \ln\left(x + \sqrt{x^2 - 1}\right) \implies \cosh^{-1} x = \ln\left(x + \sqrt{x^2 - 1}\right)
 $$
-:::
 
 ---
 
-## EXERCISE 1.2 Summary
+:::practice-question{group="exercise-1-2" number="7"}
+
+:::practice-question{group="exercise-1-2" number="8"}
+
+## Exercise 1.2 Summary
 
 Exercise 1.2 tests the classification of algebraic and transcendental functions, graphs of $3^x$ and $(1/3)^x$, and proofs of hyperbolic and inverse hyperbolic identities:
 - $1 - \tanh^2 x = \operatorname{sech}^2 x$
 - $\operatorname{csch}^2 x = \coth^2 x - 1$
-- $\sinh 2x = 2 \sinh x \cosh x$
-- $\cosh 2x = \cosh^2 x + \sinh^2 x$
+- $\sinh(2x) = 2 \sinh x \cosh x$
+- $\cosh(2x) = \cosh^2 x + \sinh^2 x$
 - $\tanh^{-1} x = \frac{1}{2}\ln\left(\frac{1+x}{1-x}\right)$
 - $\operatorname{sech}^{-1} x = \ln\left(\frac{1+\sqrt{1-x^2}}{x}\right)$
+
+*Textbook alignment: Unit 1, printed pp. 9–14, Examples 9–11. The inverse cosine branch conditions are stated with the correct input and output restrictions.*

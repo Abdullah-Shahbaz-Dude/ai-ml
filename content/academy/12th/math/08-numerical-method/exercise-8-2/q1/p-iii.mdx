@@ -1,8 +1,35 @@
 ---
-title: "Exercise 8.2 — Question 1 (iii)"
-description: "Coming soon."
+title: "Exercise 8.2 — Question 1 (Part iii)"
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=x^4-2x-10
+$$
 
-Coming soon.
+$$
+f(1)\approx-11,\quad f(2)\approx2
+$$
+
+$$
+c=\frac{a+b}{2}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&1.0000000&2.0000000&1.5000000&-7.9375000\\2&1.5000000&2.0000000&1.7500000&-4.1210938\\3&1.7500000&2.0000000&1.8750000&-1.3903809\\4&1.8750000&2.0000000&1.9375000&0.2168121\\5&1.8750000&1.9375000&1.9062500&-0.6080770\\6&1.9062500&1.9375000&1.9218750&-0.2010431\\7&1.9218750&1.9375000&1.9296875&0.0065209\\8&1.9218750&1.9296875&1.9257812&-0.0976006\\9&1.9257812&1.9296875&1.9277344&-0.0456249\\10&1.9277344&1.9296875&1.9287109&-0.0195733\\11&1.9287109&1.9296875&1.9291992&-0.0065315\\12&1.9291992&1.9296875&1.9294434&-0.0000067\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(1.9285)\,f(1.9295)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 1.929}
+$$

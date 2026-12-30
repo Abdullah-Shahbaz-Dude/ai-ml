@@ -1,8 +1,64 @@
 ---
-title: "Exercise 2 3 — Question 6 (Solution)"
-description: "Worked solution for question 6."
+title: "Exercise 2.3 — Question 6 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 47–48"
 ---
 
-## Solution
+### Part (i)
 
-### Question\n\nFind $y_4$ and write expressions for $y_{10}$ and $y_{11}$ without evaluating them:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## Follow the four-step trigonometric cycle
+
+For $y=\sin(x/2)$,
+
+$$
+\begin{aligned}
+y_1&=\tfrac12\cos(x/2),\\
+y_2&=-\tfrac14\sin(x/2),\\
+y_3&=-\tfrac18\cos(x/2),\\
+y_4&=\boxed{\tfrac1{16}\sin(x/2)}.
+\end{aligned}
+$$
+
+Every differentiation shifts the sine argument by $\pi/2$ and multiplies by $1/2$. Thus $y_n=2^{-n}\sin(x/2+n\pi/2)$. The requested unevaluated forms are
+
+$$
+\boxed{y_{10}=2^{-10}\sin(x/2+10\pi/2),\quad
+y_{11}=2^{-11}\sin(x/2+11\pi/2)}.
+$$
+
+### Part (ii)
+
+## Split the logarithm into linear factors
+
+On $|x|>|a|$, using absolute values preserves both branches:
+
+$$
+y=\ln|x-a|+\ln|x+a|.
+$$
+
+Successive differentiation gives
+
+$$
+\begin{aligned}
+y_1&=\frac1{x-a}+\frac1{x+a},\\
+y_2&=-\frac1{(x-a)^2}-\frac1{(x+a)^2},\\
+y_3&=\frac2{(x-a)^3}+\frac2{(x+a)^3},\\
+y_4&=\boxed{-\frac6{(x-a)^4}-\frac6{(x+a)^4}}.
+\end{aligned}
+$$
+
+In general,
+
+$$
+y_n=(-1)^{n-1}(n-1)!\left[(x-a)^{-n}+(x+a)^{-n}\right].
+$$
+
+Therefore the unevaluated expressions are
+
+$$
+\boxed{y_{10}=(-1)^9 9!\left[(x-a)^{-10}+(x+a)^{-10}\right]}
+$$
+
+$$
+\boxed{y_{11}=(-1)^{10}10!\left[(x-a)^{-11}+(x+a)^{-11}\right]}.
+$$

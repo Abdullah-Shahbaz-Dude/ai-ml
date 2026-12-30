@@ -1,8 +1,48 @@
 ---
-title: "Exercise 2 4 — Question 1 (Solution)"
-description: "Worked solution for question 1."
+title: "Exercise 2.4 — Question 1 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 55–56"
 ---
 
-## Solution
+### Part (i)
 
-### Question\n\nDetermine the intervals on which $f$ is increasing or decreasing for the domain mentioned in each case.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+## Use cosine to determine the slope
+$f'(x)=\cos x$, with critical points $\pi/2$ and $3\pi/2$ inside $(0,2\pi)$.
+
+| Interval | Sign | Behavior |
+|---|---|---|
+| $(0,\pi/2)$ | $+$ | Increasing |
+| $(\pi/2,3\pi/2)$ | $-$ | Decreasing |
+| $(3\pi/2,2\pi)$ | $+$ | Increasing |
+
+The function increases on the first and third intervals and decreases on the middle interval.
+
+### Part (ii)
+
+## Differentiate the quadratic
+$$
+f'(x)=-2x.
+$$
+It is positive when $x<0$ and negative when $x>0$. Thus the function is **increasing** on $(-\infty,0)$ and **decreasing** on $(0,\infty)$. Its slope is zero at $x=0$.
+
+### Part (iii)
+
+## Find the vertex inside the domain
+$$
+f'(x)=2x+3=0\implies x=-\frac32.
+$$
+The derivative is negative to the left and positive to the right. Restricting to $[-4,1]$, the function decreases on $[-4,-3/2]$ and increases on $[-3/2,1]$.
+
+### Part (iv)
+
+## Factor the derivative instead of expanding trigonometric equations
+$$
+\begin{aligned}
+f'(x)&=\cos x-\tfrac12\sin2x\\
+&=\cos x-\sin x\cos x\\
+&=\cos x(1-\sin x).
+\end{aligned}
+$$
+Since $1-\sin x\ge0$, the derivative's sign is determined by cosine except where a factor is zero. The critical points are $\pi/2$ and $3\pi/2$.
+
+Thus within $[0,2\pi]$, $f$ increases on $[0,\pi/2]$ and $[3\pi/2,2\pi]$, and decreases on $[\pi/2,3\pi/2]$.

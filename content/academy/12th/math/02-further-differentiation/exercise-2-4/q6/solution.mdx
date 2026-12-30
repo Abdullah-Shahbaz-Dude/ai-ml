@@ -1,8 +1,29 @@
 ---
-title: "Exercise 2 4 — Question 6 (Solution)"
-description: "Worked solution for question 6."
+title: "Exercise 2.4 — Question 6 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 55–56"
 ---
 
-## Solution
+## The exponent is x squared, not just x
 
-### Question\n\nShow that $f(x) = x^x$ has a relative minimum at $x = \dfrac{1}{\sqrt{e}}$.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+The printed function is $x^{x^2}$. For $x>0$, let $f=x^{x^2}$.
+
+$$
+\ln f=x^2\ln x.
+$$
+
+Differentiate:
+
+$$
+\frac{f'}f=2x\ln x+x=x(2\ln x+1).
+$$
+
+Since $f>0$ and $x>0$, the stationary condition becomes $2\ln x+1=0$.
+
+$$
+x=e^{-1/2}=\frac1{\sqrt e}.
+$$
+
+If $g=x(2\ln x+1)$, then $f'=fg$ and $f''=f(g^2+g')$, with $g'=2\ln x+3$. At the stationary point $g=0$ and $g'=2$, so $f''=2f>0$.
+
+Therefore $\boxed{x=1/\sqrt e}$ is a relative minimum, with value $e^{-1/(2e)}$.

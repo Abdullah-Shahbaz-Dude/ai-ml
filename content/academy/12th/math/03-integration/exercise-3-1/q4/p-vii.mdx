@@ -1,8 +1,16 @@
 ---
 title: "Exercise 3.1 — Question 4 (vii)"
-description: "Coming soon."
+description: "Original step-by-step integration solution."
+reference: "Class 12 Mathematics, Unit 3, printed pages 76–77"
 ---
 
-## Solution
+The double-angle identity gives $1-\cos2x=2\sin^2x$, but $\sqrt{\sin^2x}=|\sin x|$, not always $\sin x$.
+$$
+\int\sqrt{1-\cos2x}\,dx=\sqrt2\int|\sin x|\,dx.
+$$
+On intervals where $\sin x\ge0$, the antiderivative is $-\sqrt2\cos x+C$; where $\sin x\le0$, it is $\sqrt2\cos x+C$.
 
-Coming soon.
+$$
+\boxed{\begin{cases}-\sqrt2\cos x+C,&\sin x\ge0,\\ \sqrt2\cos x+C,&\sin x\le0.\end{cases}}
+$$
+Each open interval uses its own integration constant; a global continuous antiderivative requires matching constants at the zeros.

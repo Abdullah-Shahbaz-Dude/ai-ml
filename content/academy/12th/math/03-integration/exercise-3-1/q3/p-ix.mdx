@@ -1,8 +1,15 @@
 ---
 title: "Exercise 3.1 — Question 3 (ix)"
-description: "Coming soon."
+description: "Original step-by-step integration solution."
+reference: "Class 12 Mathematics, Unit 3, printed pages 76–77"
 ---
 
-## Solution
-
-Coming soon.
+For $b\ne0$, set $u=a+bx$, so $dx=du/b$ and $x=(u-a)/b$.
+$$
+\int\frac{x}{(a+bx)^3}\,dx
+=\frac1{b^2}\int(u^{-2}-au^{-3})\,du.
+$$
+$$
+\boxed{\frac1{b^2}\left[-\frac1{a+bx}+\frac{a}{2(a+bx)^2}\right]+C}.
+$$
+The denominator must be nonzero. If $b=0$ and $a\ne0$, the integral instead equals $x^2/(2a^3)+C$.

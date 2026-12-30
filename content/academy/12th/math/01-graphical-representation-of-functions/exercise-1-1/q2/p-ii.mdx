@@ -1,19 +1,32 @@
 ---
 title: "Exercise 1.1 — Question 2 (ii)"
-description: "Reconstructing the quadratic function from Figure 2(ii)."
+description: "Reconstruct the quadratic from Figure 2(ii)."
 ---
 
-### Step-by-Step Solution
+### Step-by-step solution
 
-1. **Extract Intercepts from Graph 2(ii):**
-   The curve crosses the $x$-axis at $x = -2$ and $x = 1$.  
-   Factored form:
-   $$ y = a(x + 2)(x - 1) $$
+![The textbook graph has repeated root 2 and point (1, 1).](/academy/12th/math/01-graphical-representation-of-functions/figures/q2-ii.svg)
 
-2. **Substitute Given Characteristic Point:**
-   The curve opens upward and passes through $(3/2, -4/2) = (1.5, -2)$ or the specified point:
-   $$ -2 = a\left(\frac{3}{2} + 2\right)\left(\frac{3}{2} - 1\right) = a\left(\frac{7}{2}\right)\left(\frac{1}{2}\right) = \frac{7}{4}a \implies a = -\frac{8}{7} $$
-   Or when using the peak/valley vertex, we solve for the exact scale factor $a$.
+The curve touches the axis at $(2,0)$ without crossing, so $2$ is a repeated root.
 
-3. **Standard Form Expression:**
-   $$ y = a(x^2 + x - 2) $$
+$$
+y=a(x-2)^2.
+$$
+
+Substitute the indicated point $(1,1)$:
+
+$$
+1=a(1-2)^2=a\quad\Longrightarrow\quad a=1.
+$$
+
+:::important
+
+**Final answer**
+
+$$
+y=(x-2)^2=x^2-4x+4.
+$$
+
+:::
+
+**Check:** $f(2)=0$ and $f(1)=1$. The square and positive coefficient give the upward opening.

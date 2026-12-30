@@ -1,15 +1,174 @@
 ---
-title: "Exercise 1 1 — Question 1 (Solution)"
-description: "Worked solution for question 1."
+title: "Exercise 1.1 — Question 1"
+description: "Six complete sketches using factorization."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+## Part (i)
 
-### Explanation
+### Step-by-Step Solution
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
-:::
+1. **Find $x$-intercepts:**
+   Set $y = 0$:
+   $$ 3(x + 1)(x - 1) = 0 \implies x + 1 = 0 \quad \text{or} \quad x - 1 = 0 $$
+   $$ x = -1 \quad \text{and} \quad x = 1 $$
+   The parabola cuts the $x$-axis at **$(-1, 0)$** and **$(1, 0)$**.
 
-*Add the detailed solution here.*
-:::
+2. **Determine the Vertex & Axis of Symmetry:**
+   The axis of symmetry is the midpoint between the two $x$-intercepts:
+   $$ x_v = \frac{h + k}{2} = \frac{-1 + 1}{2} = 0 $$
+   Substitute $x = 0$ into the equation to find the $y$-coordinate of the vertex:
+   $$ y_v = 3(0 + 1)(0 - 1) = 3(1)(-1) = -3 $$
+   Therefore, the vertex is at **$(0, -3)$**.
+
+3. **Determine End Behavior:**
+   The leading coefficient is $a = 3 > 0$.
+   Since $a > 0$, the parabola **opens upward** ($\cup$).
+   As $x \to \pm\infty$, $y \to +\infty$.
+
+4. **Find $y$-intercept:**
+   Set $x = 0$:
+   $$ y = 3(0 + 1)(0 - 1) = -3 \implies (0, -3) $$
+   *(The $y$-intercept coincides with the vertex).*
+
+5. **Standard Form:**
+   $$ y = 3(x^2 - 1) = \mathbf{3x^2 - 3} $$
+
+![Accurate sketch with roots, vertex and y-intercept for Exercise 1.1 Q1 part i](/academy/12th/math/01-graphical-representation-of-functions/figures/q1-i.svg)
+
+## Part (ii)
+
+### Step-by-Step Solution
+
+1. **Find $x$-intercepts:**
+   Set $f(x) = 0$:
+   $$ -2(x - 1)(x - 2) = 0 \implies x - 1 = 0 \quad \text{or} \quad x - 2 = 0 $$
+   $$ x = 1 \quad \text{and} \quad x = 2 $$
+   The parabola cuts the $x$-axis at **$(1, 0)$** and **$(2, 0)$**.
+
+2. **Determine the Vertex & Axis of Symmetry:**
+   Midpoint between the roots:
+   $$ x_v = \frac{1 + 2}{2} = 1.5 = \frac{3}{2} $$
+   Substitute $x = 1.5$ into the function:
+   $$ f(1.5) = -2(1.5 - 1)(1.5 - 2) = -2(0.5)(-0.5) = 0.5 = \frac{1}{2} $$
+   The vertex is an absolute maximum at **$(1.5, 0.5)$** or **$\left(\frac{3}{2}, \frac{1}{2}\right)$**.
+
+3. **Determine End Behavior:**
+   Leading coefficient $a = -2 < 0$.
+   Since $a < 0$, the parabola **opens downward** ($\cap$).
+   As $x \to \pm\infty$, $y \to -\infty$.
+
+4. **Find $y$-intercept:**
+   Set $x = 0$:
+   $$ f(0) = -2(0 - 1)(0 - 2) = -2(-1)(-2) = -4 \implies (0, -4) $$
+
+5. **Standard Form Expansion:**
+   $$ f(x) = -2(x^2 - 3x + 2) = \mathbf{-2x^2 + 6x - 4} $$
+
+![Accurate sketch with roots, vertex and y-intercept for Exercise 1.1 Q1 part ii](/academy/12th/math/01-graphical-representation-of-functions/figures/q1-ii.svg)
+
+## Part (iii)
+
+### Step-by-Step Solution
+
+1. **Find $x$-intercepts:**
+   Set $y = 0$:
+   $$ (2x - 1)(2x + 1) = 0 \implies 2x - 1 = 0 \quad \text{or} \quad 2x + 1 = 0 $$
+   $$ x = \frac{1}{2} \quad \text{and} \quad x = -\frac{1}{2} $$
+   The parabola crosses the $x$-axis at **$\left(-\frac{1}{2}, 0\right)$** and **$\left(\frac{1}{2}, 0\right)$**.
+
+2. **Determine the Vertex & Axis of Symmetry:**
+   Midpoint:
+   $$ x_v = \frac{-\frac{1}{2} + \frac{1}{2}}{2} = 0 $$
+   Substitute $x = 0$:
+   $$ y_v = (2(0) - 1)(2(0) + 1) = (-1)(1) = -1 $$
+   The vertex is at **$(0, -1)$**.
+
+3. **Determine End Behavior:**
+   Factor form is $4\left(x - \frac{1}{2}\right)\left(x + \frac{1}{2}\right)$, so leading coefficient $a = 4 > 0$.
+   The parabola **opens upward** ($\cup$).
+   As $x \to \pm\infty$, $y \to +\infty$.
+
+4. **Find $y$-intercept:**
+   Set $x = 0 \implies y = -1$, giving **$(0, -1)$** (coincides with the vertex).
+
+5. **Standard Form:**
+   $$ y = (2x)^2 - (1)^2 = \mathbf{4x^2 - 1} $$
+
+![Accurate sketch with roots, vertex and y-intercept for Exercise 1.1 Q1 part iii](/academy/12th/math/01-graphical-representation-of-functions/figures/q1-iii.svg)
+
+## Part (iv)
+
+### Step-by-Step Solution
+
+1. **Factor the Quadratic Expression:**
+   Product $= 2 \times (-3) = -6$, Sum $= +1$.
+   Split middle term into $+3x - 2x$:
+   $$ 2x^2 + 3x - 2x - 3 = x(2x + 3) - 1(2x + 3) = \mathbf{(2x + 3)(x - 1)} $$
+
+2. **Find $x$-intercepts:**
+   Set $y = 0$:
+   $$ (2x + 3)(x - 1) = 0 \implies x = -\frac{3}{2} = -1.5 \quad \text{and} \quad x = 1 $$
+   Crosses the $x$-axis at **$(-1.5, 0)$** and **$(1, 0)$**.
+
+3. **Determine the Vertex:**
+   Midpoint:
+   $$ x_v = \frac{-1.5 + 1}{2} = -0.25 = -\frac{1}{4} $$
+   Substitute $x = -\frac{1}{4}$:
+   $$ y_v = 2\left(-\frac{1}{4}\right)^2 + \left(-\frac{1}{4}\right) - 3 = 2\left(\frac{1}{16}\right) - \frac{1}{4} - 3 = \frac{1}{8} - \frac{2}{8} - \frac{24}{8} = -\frac{25}{8} = -3.125 $$
+   Vertex is at **$(-0.25, -3.125)$** or **$\left(-\frac{1}{4}, -\frac{25}{8}\right)$**.
+
+4. **Determine End Behavior:**
+   $a = 2 > 0 \implies$ opens upward ($\cup$). As $x \to \pm\infty$, $y \to +\infty$.
+
+5. **Find $y$-intercept:**
+   Set $x = 0 \implies y = -3 \implies (0, -3)$.
+
+![Accurate sketch with roots, vertex and y-intercept for Exercise 1.1 Q1 part iv](/academy/12th/math/01-graphical-representation-of-functions/figures/q1-iv.svg)
+
+## Part (v)
+
+### Step-by-Step Solution
+
+1. **Factorize:**
+   Recognize perfect square trinomial:
+   $$ f(x) = (x + 1)^2 $$
+
+2. **Identify Repeated Factor (Case II):**
+   Setting $f(x) = 0 \implies (x + 1)^2 = 0 \implies x = -1$.
+   Since the factor is repeated, the parabola **touches the $x$-axis tangentially** at **$(-1, 0)$**.
+
+3. **Vertex:**
+   For a repeated factor $a(x - h)^2$, the point of tangency is the **vertex**:
+   $$ \text{Vertex} = (-1, 0) $$
+
+4. **Determine End Behavior:**
+   Leading coefficient $a = 1 > 0 \implies$ opens upward ($\cup$). As $x \to \pm\infty$, $y \to +\infty$.
+
+5. **Find $y$-intercept:**
+   Set $x = 0 \implies f(0) = (0 + 1)^2 = 1 \implies \mathbf{(0, 1)}$.
+
+![Accurate sketch with roots, vertex and y-intercept for Exercise 1.1 Q1 part v](/academy/12th/math/01-graphical-representation-of-functions/figures/q1-v.svg)
+
+## Part (vi)
+
+### Step-by-Step Solution
+
+1. **Identify Repeated Factor (Case II):**
+   The equation is already in factored form:
+   $$ y = 3(x - 1)^2 $$
+   Setting $y = 0 \implies x - 1 = 0 \implies x = 1$ (repeated root).
+
+2. **Vertex & Tangency:**
+   The parabola touches the $x$-axis at **$(1, 0)$**, which is the **vertex**.
+
+3. **Determine End Behavior:**
+   $a = 3 > 0 \implies$ opens upward ($\cup$). As $x \to \pm\infty$, $y \to +\infty$.
+
+4. **Find $y$-intercept:**
+   Set $x = 0$:
+   $$ y = 3(0 - 1)^2 = 3(1) = 3 \implies \mathbf{(0, 3)} $$
+
+5. **Standard Form Expansion:**
+   $$ y = 3(x^2 - 2x + 1) = \mathbf{3x^2 - 6x + 3} $$
+
+![Accurate sketch with roots, vertex and y-intercept for Exercise 1.1 Q1 part vi](/academy/12th/math/01-graphical-representation-of-functions/figures/q1-vi.svg)

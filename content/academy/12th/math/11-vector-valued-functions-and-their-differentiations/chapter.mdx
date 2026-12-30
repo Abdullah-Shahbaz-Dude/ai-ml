@@ -1,37 +1,9 @@
 ---
-title: "Vector Valued Functions and Their Differentiations"
-description: "Parametric curves, vector-valued functions of a single variable, differentiation, domains, velocity, and acceleration vectors in aerospace engineering and physics."
+title: "Unit 11: Vector Valued Functions and Their Derivatives"
+description: "Scalar and vector outputs, parameter-linked domain and range, vector derivatives, velocity and acceleration."
 order: 11
 ---
 
-## Introduction to Vector-Valued Functions
+## Introduction
 
-Vector-valued functions return vectors with both **magnitude and direction** to model multidimensional quantities such as position, velocity, or force in two-dimensional or three-dimensional space, unlike scalar functions which output a single numerical value.
-
-Their derivative provides the **instantaneous rate of change**, yielding the velocity vector essential for analyzing motion. These functions have widespread applications across engineering, computer graphics, robotics, and aerospace astrophysics:
-
-1. **Two-Dimensional Trajectory:**
-   A particle moving along a planar path might have its position at time $t$ given by:
-   $$
-   \mathbf{r}(t) = t\hat{i} + t^2\hat{j}
-   $$
-   This means at any time $t$, the particle is located at the coordinates $(t, t^2)$, tracing out a parabolic path.
-
-2. **Three-Dimensional Satellite Orbit:**
-   A satellite orbiting Earth can be described by a vector function of time $t$ (in hours):
-   $$
-   \mathbf{r}(t) = (4000\cos t)\hat{i} + (4000\sin t)\hat{j} + 3000t\hat{k}
-   $$
-   * The $x$- and $y$-components model a circular orbit in the $xy$-plane with a radius of $4000\text{ km}$.
-   * The $z$-component indicates a constant linear ascent along the $z$-axis at a rate of $3000\text{ km/h}$.
-   * Together, this function maps time to a position vector describing a 3D helical trajectory, which is fundamental for orbital tracking and telemetry in aerospace engineering.
-
----
-
-### Curriculum Overview & Lesson Roadmap
-
-| Lesson | Focus & Core Concepts | Solved Textbook Examples | Associated Practice |
-| :--- | :--- | :--- | :--- |
-| **11.1** | [Vector-Valued Functions and Space Curves](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/11-1-vector-valued-functions-and-curves.mdx) | Scalar vs. vector functions, constructing vector functions, domain and range as component intersections, and trajectory modeling. | Examples 1–3 (projectile motion, drone flight path, domain of $\sqrt{4-t^2}\hat{i} + \frac{1}{t-1}\hat{j}$, 3D helix) | [Exercise 11.1](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/exercise-11-1.mdx) (Q1–Q8) |
-| **11.2** | [Differentiation of Vector Functions](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/11-2-differentiation-and-integration-of-vector-functions.mdx) | Definition of the derivative of $\mathbf{r}(t)$ from first principles, component-wise differentiation, and evaluating derivatives at specific parameters. | Examples 4 & 5 (differentiation of $t^2\hat{i} + \sin t\hat{j} + e^t\hat{k}$ and trigonometric vector at $t = \pi/4$) | [Exercise 11.2](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/exercise-11-2.mdx) (Q1–Q2) |
-| **11.3** | [Velocity, Acceleration, and Tangents](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/11-3-tangent-velocity-acceleration-and-curvature.mdx) | Velocity vector $\mathbf{v}(t) = \mathbf{r}'(t)$, acceleration $\mathbf{a}(t) = \mathbf{r}''(t)$, speed, tangential motion, and industrial vibration systems. | Example 6 (vibrating conveyor belt sorting system) | [Exercise 11.3](file:///home/abdullah-shahbaz/Downloads/workspcae/theoryof-intelligence/content/academy/12th/math/11-vector-valued-functions-and-their-differentiations/exercise-11-3.mdx) (Q1–Q13) |
+A single time parameter can describe motion along a plane or space curve. A vector function combines the coordinates at that instant. Its derivative gives velocity, while the second derivative gives acceleration. The magnitude and direction of velocity then explain how fast and where the motion proceeds.

@@ -1,8 +1,27 @@
 ---
 title: "Exercise 8.3 — Question 6 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+![The integrand with signed trapezium regions.](/academy/12th/math/08-numerical-method/figures/exercise-8-3-q6-trapezia.svg)
 
-Coming soon.
+$$
+f(x)=e^{-x^2}
+$$
+
+$$
+h=\frac{1-(-1)}{5}\approx 0.4
+$$
+
+$$
+\begin{array}{rrr}i&x_i&f(x_i)\\\hline 0&-1&0.36787944\\1&-0.6&0.69767633\\2&-0.2&0.96078944\\3&0.2&0.96078944\\4&0.6&0.69767633\\5&1&0.36787944\end{array}
+$$
+
+$$
+T=\frac{0.4}2\left[0.36787944+2(3.3169315)+0.36787944\right]
+$$
+
+$$
+\boxed{T\approx1.4739}
+$$

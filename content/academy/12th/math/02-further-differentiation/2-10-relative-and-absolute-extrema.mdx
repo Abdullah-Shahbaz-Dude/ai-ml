@@ -26,6 +26,9 @@ The global maximum and minimum of a function are collectively called its global 
 ---
 
 ### Example:
+
+![Three parabolas showing absolute maximum/minimum values on the closed interval [0,2], the entire upward parabola and entire downward parabola.](/academy/12th/math/02-further-differentiation/figures/absolute-extrema-comparison.svg)
+
 (a) Let $f(x) = x^2$ be defined on the interval $[0, 2]$.  
 The function $f$ has a global maximum at $x = 2$ and a global minimum at $x = 0$. The corresponding maximum and minimum values of the function are:  
 $f(2) = 4$ (global maximum value)  
@@ -36,6 +39,10 @@ and $f(0) = 0$ (global minimum value).
 (c) The function $f(x) = -x^2 + 2$ defined on $(-\infty, \infty)$ has an absolute maximum value at $x = 0$, where $f(0) = 2$. It has no absolute minimum value.
 
 ---
+
+![A curve on a closed interval with absolute minimum and maximum, a smaller local peak, an interior local valley and an endpoint local minimum.](/academy/12th/math/02-further-differentiation/figures/local-global-extrema.svg)
+
+The word local means compare only points close to the chosen point; global means compare the entire specified domain. The book's definition includes endpoints when the nearby points are restricted to that domain.
 
 | Local (Relative) Maxima | Local (Relative) Minima |
 | :--- | :--- |
@@ -49,10 +56,15 @@ and $f(0) = 0$ (global minimum value).
 2.  Find values of the function at critical points and at end points of the interval.
 3.  The largest of these values is the global maximum value, and the smallest is the global minimum value.
 
-#### Example 20
+### Example 20
+
 Find the global extreme values of $f(x) = x^4 - 4x$ on $[-2, 3]$.
 
-**Solution:** We are given: $f(x) = x^4 - 4x \quad \dots(1)$
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-20-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 20. No derivative or solution is labeled."}
+
+**Solution**
+
+We are given: $f(x) = x^4 - 4x \quad \dots(1)$
 
 We differentiate equation (1) with respect to '$x$' to get:
 
@@ -94,21 +106,28 @@ From the values $-3, 24, 69$:
 
 ---
 
+:::practice-question{group="exercise-2-4" number="3"}
+
 ### 2.10.4 Second Derivative Test
 
 Let $f$ be a twice differentiable function at $x = c$, where $c$ lies in the domain of $f$. Suppose that $f'(c) = 0$. Then:
 
 1.  $f$ has relative maximum at $c$ if $f''(c) < 0$.
 2.  $f$ has relative minimum at $c$, if $f''(c) > 0$.
-3.  If $f''(c) = 0$, then the test is inclusive, and the nature of the critical point cannot be determined using the second derivative test alone.
+3.  If $f''(c) = 0$, then the test is inconclusive, and the nature of the critical point cannot be determined using the second derivative test alone.
 
 #### Point to Note
-If first derivative is not defined at a critical point, we can apply second derivative test at that critical point.
+If the first derivative is not defined at a critical point, the second derivative test cannot be applied there. Instead, examine the signs of the first derivative on each side, or compare nearby values. The textbook incorrectly says the second derivative test can be applied.
 
-#### Example 21
+### Example 21
+
 Examine the function $f(x) = \frac{1}{2}x^4 - \frac{4}{3}x^3 - x^2 + 4x + 1$ for relative extreme values.
 
-**Solution:** We are given: $f(x) = \frac{1}{2}x^4 - \frac{4}{3}x^3 - x^2 + 4x + 1 \quad \dots(1)$
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-21-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 21. No derivative or solution is labeled."}
+
+**Solution**
+
+We are given: $f(x) = \frac{1}{2}x^4 - \frac{4}{3}x^3 - x^2 + 4x + 1 \quad \dots(1)$
 
 Differentiating w.r.t. $x$:
 
@@ -135,4 +154,9 @@ Evaluating at each critical point:
 
 3.  **At $x = 2$:**  
     $f''(2) = 6(2)^2 - 8(2) - 2 = 6 > 0 \implies f$ has relative minimum at $x = 2$:
-    $$f(2) = \frac{1}{2}(2)^4 - \frac{4}{3}(2)^3 - (2)^2 + 4(2) + 1 = -\frac{17}{3}$$
+    $$f(2) = \frac{1}{2}(2)^4 - \frac{4}{3}(2)^3 - (2)^2 + 4(2) + 1 = \frac{7}{3}$$
+
+
+:::practice-question{group="exercise-2-4" number="2"}
+
+:::practice-question{group="exercise-2-4" number="4"}

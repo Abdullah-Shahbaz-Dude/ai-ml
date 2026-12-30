@@ -1,349 +1,172 @@
 ---
-title: "8.2 Numerical Methods for Nonlinear Equations"
-description: "Bisection, Regula-Falsi, and Newton-Raphson iterative methods for solving nonlinear equations."
-order: 2
+title: "8.3 Numerical Methods for Solving Nonlinear Equations"
+description: "Book-aligned numerical methods, diagrams and original explanations."
+order: 3
+exercise: "exercise-8-2"
 ---
 
 ## 8.3 Numerical Methods for Solving Nonlinear Equations
 
-To find roots accurate to two or more decimal places, we need systematic numerical methods. These methods use the concept of intervals where the function changes sign to progressively narrow down the root. In this section, we will study three important numerical techniques: the **Bisection Method**, the **Regula-Falsi Method**, and the **Newton-Raphson Method**.
+The goal is no longer merely to see where a curve crosses zero. We need a repeatable calculation that improves an estimate.
 
-### 8.3.1 General Rule of Accuracy, Tolerance and Calculator Setup
+### Bisection method
 
-Before applying any numerical method for solving nonlinear equations, it is important to decide the desired accuracy of the root. This is done using a tolerance value, which determines how close the approximate root should be to the actual root to achieve the required number of decimal places.
+![A sign-change interval can be divided into two halves.](/academy/12th/math/08-numerical-method/figures/bisection-method.svg)
 
-**Decide tolerance based on desired decimal places:**
+Start with a continuous function and opposite signs at $a,b$. Test the midpoint $c=(a+b)/2$. If $f(c)=0$ stop. Otherwise retain the half with opposite endpoint signs. After $k$ halvings the interval length is $(b-a)/2^k$.
 
-There are several methods to check the accuracy of a root in numerical methods, such as reducing the interval length and checking the function value. In this chapter, we will follow the function value criterion and consider the root accurate when $|f(x)|$ is sufficiently close to zero.
+The textbook residual rule is $|f(c)|<0.5\times 10^{-d}$ for $d$ decimal places. However a residual describes the vertical error, not the horizontal distance from the root. We also verify the rounding interval independently, and keep full precision during iteration.
 
-If $n$ is the number of decimal places required for the root $c$ of the function $f(x)$, then:
+### Example 3
 
-$$
-|f(c)| \le \frac{10^{-n}}{2}
-$$
+Use bisection to find the root of $x^3-3x-10=0$ in $[2,3]$, correct to two decimal places.
 
-**Examples:**
-- For 2 decimal places ($n = 2$): $|f(c)| < 0.005 \approx 0.01$
-- For 3 decimal places ($n = 3$): $|f(c)| < 0.0005 \approx 0.001$
-
-**Calculator Setup:**
-- To obtain a root correct to $n$ decimal places, fix the calculator to at least $n + 1$ decimal places through all the intermediate calculations and round the final answer to the required accuracy.
-- Use radian mode if trigonometric functions are involved.
-
-### 8.3.2 Bisection Method
-
-The Bisection Method is a simple and reliable numerical technique to find roots of nonlinear equations in one variable. It is based on the Location of Root Theorem (LRT): if a continuous function $f(x)$ changes sign over an interval $[a, b]$, that is, $f(a)f(b) < 0$, then at least one root exists within that interval. The method systematically halves the interval to narrow down the location of the root until the desired accuracy is reached.
-
-#### Steps of Bisection Method
-
-1. Check the continuity of $f$ on $[a, b]$ and the condition $f(a)f(b) < 0$.
-2. Compute the midpoint:
-   $$
-   c = \frac{a + b}{2}
-   $$
-3. Check the function value $f(c)$:
-   - If $|f(c)| \approx 0$, then $c$ is the desired root.
-   - Otherwise, determine the subinterval containing the root:
-     - If $f(a) \cdot f(c) < 0$, the root lies in $[a, c]$. Set $b = c$.
-     - If $f(c) \cdot f(b) < 0$, the root lies in $[c, b]$. Set $a = c$.
-4. Repeat Steps 2–3 until $|f(c)|$ is near zero.
-
-> **Note**
-> The Bisection Method guarantees that, after a finite number of steps, there must exist $c \in ]a, b[$ such that $|f(c)| \approx 0$ up to the desired accuracy.
-
-#### Example 3
-
-Use bisection method to find a root of $f(x) = x^3 - 3x - 10$ within the interval $[2, 3]$ accurate up to two decimal places.
+:::question-visual{src="/academy/12th/math/08-numerical-method/figures/example-3-prompt.svg" alt="Given numerical-method setup in Example 3; identify the requested root or integral."}
 
 **Solution**
 
-**Check Initial Interval and Continuity:**
-
 $$
-f(c) = \lim_{x \to c}(x^3 - 3x - 10) \quad \forall c \in [2, 3]
-$$
-
-$\implies f$, being a polynomial in $x$, is continuous on $[2, 3]$.
-
-$$
-f(2) = 2^3 - 3(2) - 10 = -8 < 0
+f(x)=x^3-3x-10
 $$
 
 $$
-f(3) = 3^3 - 3(3) - 10 = 8 > 0
-$$
-
-Sign change occurs: $f(2)f(3) < 0 \implies$ root exists in $[2, 3]$.
-
-**Apply Bisection Method:** (Intermediate values rounded to 4 decimal places)
-
-- **Iteration 1:** $a = 2, b = 3$
-  $$
-  c = \frac{2 + 3}{2} = 2.5, \quad f(2.5) = (2.5)^3 - 3(2.5) - 10 = 15.625 - 7.5 - 10 = -1.875 < 0
-  $$
-  Since $f(2.5) < 0$ and $f(3) = 8 > 0$, the root lies in $]2.5, 3[$. Set $a = c = 2.5$.
-
-- **Iteration 2:** $a = 2.5, b = 3$
-  $$
-  c = \frac{2.5 + 3}{2} = 2.75, \quad f(2.75) = 20.7969 - 8.25 - 10 = 2.5469 > 0
-  $$
-  Root lies in $]2.5, 2.75[$. Set $b = c = 2.75$.
-
-- **Iteration 3:** $a = 2.5, b = 2.75$
-  $$
-  c = \frac{2.5 + 2.75}{2} = 2.625, \quad f(2.625) = 18.087 - 7.875 - 10 = 0.212 > 0
-  $$
-  Root lies in $[2.5, 2.625]$. Set $b = c = 2.625$.
-
-Continuing the same process, the results are summarized in the following table:
-
-| Iteration | $a$ | $b$ | $c = \frac{a+b}{2}$ | $f(c)$ | New Interval |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | $2\ (-)$ | $3\ (+)$ | $2.50\ (-)$ | $-1.875$ | $[2.5, 3]$ |
-| 2 | $2.5\ (-)$ | $3\ (+)$ | $2.75\ (+)$ | $2.547$ | $[2.5, 2.75]$ |
-| 3 | $2.5\ (-)$ | $2.75\ (+)$ | $2.625\ (+)$ | $0.212$ | $[2.5, 2.625]$ |
-| 4 | $2.5\ (-)$ | $2.625\ (+)$ | $2.5625\ (-)$ | $-0.8611$ | $[2.5625, 2.625]$ |
-| 5 | $2.5625\ (-)$ | $2.625\ (+)$ | $2.5938\ (-)$ | $-0.3308$ | $[2.5938, 2.625]$ |
-| 6 | $2.5938\ (-)$ | $2.625\ (+)$ | $2.6094\ (-)$ | $-0.0609$ | $[2.6094, 2.625]$ |
-| 7 | $2.6094\ (-)$ | $2.625\ (+)$ | $2.6172\ (+)$ | $0.0755$ | $[2.6094, 2.6172]$ |
-| 8 | $2.6094\ (-)$ | $2.6172\ (+)$ | $2.6133\ (+)$ | $0.0072$ | Stop |
-
-**Approximate Root:** $|f(2.6133)| = 0.0072 \approx 0.01$
-
-$$
-x \approx 2.61 \text{ (correct to 2 decimal places)}
-$$
-
-### 8.3.3 Regula-Falsi Method (False Position Method)
-
-The Regula-Falsi Method (False Position) is a numerical method used to find a real root of a nonlinear equation $f(x) = 0$. Like the Bisection Method, this method is based directly on the Location of Root Theorem (LRT).
-
-Suppose the function $y = f(x)$ is continuous on an interval $[a, b]$ and $f(a)f(b) < 0$, then there exists at least one root in $[a, b]$. Without loss of generality, we assume that $f(a) < 0$ and $f(b) > 0$. The idea of Regula-Falsi is to approximate the root by drawing a straight line through the points $(a, f(a))$ and $(b, f(b))$ (called **secant line**) and finding where this line crosses the $x$-axis. This intersection is often a better approximation of the root than the simple midpoint $c = \frac{a+b}{2}$ used in the Bisection Method.
-
-Slope of the secant line passing through the points $(a, f(a))$ and $(b, f(b))$ is:
-
-$$
-m = \frac{f(b) - f(a)}{b - a}
-$$
-
-Thus, the equation of the secant line is:
-
-$$
-y - f(a) = \frac{f(b) - f(a)}{b - a}(x - a)
-$$
-
-For the $x$-intercept of the secant line, substitute $y = 0$ and $x = c$:
-
-$$
-0 - f(a) = \frac{f(b) - f(a)}{b - a}(c - a)
+f(2)\approx-8,\quad f(3)\approx8
 $$
 
 $$
-c = a - \frac{f(a)(b - a)}{f(b) - f(a)}
+c=\frac{a+b}{2}
 $$
 
-On simplifying:
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
 
 $$
-c = \frac{a f(b) - b f(a)}{f(b) - f(a)}
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&2.0000000&3.0000000&2.5000000&-1.8750000\\2&2.5000000&3.0000000&2.7500000&2.5468750\\3&2.5000000&2.7500000&2.6250000&0.2128906\\4&2.5000000&2.6250000&2.5625000&-0.8610840\\5&2.5625000&2.6250000&2.5937500&-0.3316956\\6&2.5937500&2.6250000&2.6093750&-0.0613136\\7&2.6093750&2.6250000&2.6171875&0.0753093\\8&2.6093750&2.6171875&2.6132812&0.0068782\\9&2.6093750&2.6132812&2.6113281&-0.0272476\\10&2.6113281&2.6132812&2.6123047&-0.0101922\\11&2.6123047&2.6132812&2.6127930&-0.0016589\end{array}
 $$
 
-#### Steps of the Regula-Falsi Method
+The last residual is below the textbook tolerance 0.005. A small residual alone does not guarantee the rounded coordinate.
 
-1. Check the continuity of $f$ on $[a, b]$ and the condition $f(a)f(b) < 0$.
-2. Compute the value of $c$ using the Regula-Falsi formula:
-   $$
-   c = \frac{a f(b) - b f(a)}{f(b) - f(a)}
-   $$
-3. Check the function value $f(c)$:
-   - If $|f(c)| \approx 0$, then $c$ is the desired root.
-   - Otherwise, determine the subinterval containing the root:
-     - If $f(a) \cdot f(c) < 0$, the root lies in $[a, c]$. Set $b = c$.
-     - If $f(c) \cdot f(b) < 0$, the root lies in $[c, b]$. Set $a = c$.
-4. Repeat Steps 2–3 until $|f(c)|$ is less than the desired tolerance.
+$$
+f(2.605)\,f(2.615)<0
+$$
 
-> **Note**
-> The Regula-Falsi method guarantees that, after a finite number of steps, there exists some $c \in ]a, b[$ such that $|f(c)| \approx 0$ up to the desired accuracy.
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
 
-#### Example 4
+$$
+\boxed{x\approx 2.61}
+$$
 
-Use Regula-Falsi method to find a root of $f(x) = x^3 - 3x - 10$ within the interval $[2, 3]$ accurate up to two decimal places.
+### Regula-Falsi (false position)
+
+Instead of cutting the interval exactly in half, draw the straight chord between $(a,f(a))$ and $(b,f(b))$. Its equation is
+
+$$
+y-f(a)=\frac{f(b)-f(a)}{b-a}(x-a).
+$$
+
+At the horizontal axis, $y=0$. Rearrangement gives
+
+$$
+c=\frac{af(b)-bf(a)}{f(b)-f(a)}.
+$$
+
+![The chord between opposite endpoint values estimates an x-intercept.](/academy/12th/math/08-numerical-method/figures/false-position-method.svg)
+
+Retain the opposite-sign pair as in bisection. This can improve estimates quickly, but one endpoint may remain fixed for many iterations. A small residual by itself does not establish a bound on the interval length.
+
+### Example 4
+
+Use false position to find the root of $x^3-3x-10=0$ in $[2,3]$, correct to two decimal places.
+
+:::question-visual{src="/academy/12th/math/08-numerical-method/figures/example-4-prompt.svg" alt="Given numerical-method setup in Example 4; identify the requested root or integral."}
 
 **Solution**
 
-We set $a = 2, b = 3$:
-- $f(2) = -8 < 0$
-- $f(3) = 8 > 0 \implies f$ has a root in $[2, 3]$.
-
-**Continuity:**
-
 $$
-f(c) = \lim_{x \to c}(x^3 - 3x - 10) \quad \forall c \in [2, 3] \implies f \text{ is continuous on } [2, 3].
-$$
-
-- **Iteration 1:** $a = 2, b = 3$
-  $$
-  f(a) = f(2) = -8, \quad f(b) = f(3) = 8
-  $$
-  $$
-  c = \frac{(2)(8) - (3)(-8)}{8 - (-8)} = \frac{16 + 24}{16} = 2.5
-  $$
-  $$
-  f(c) = f(2.5) = (2.5)^3 - 3(2.5) - 10 = -1.8750 < 0
-  $$
-  Since $f(2.5)f(3) < 0$, the root lies in $[2.5, 3]$. Set $a = 2.5$.
-
-- **Iteration 2:** $a = 2.5, b = 3$
-  $$
-  f(a) = -1.8750, \quad f(b) = 8
-  $$
-  $$
-  c = \frac{(2.5)(8) - (3)(-1.875)}{8 - (-1.875)} = \frac{20 + 5.625}{9.875} = 2.5949
-  $$
-  $$
-  f(c) = f(2.5949) = -0.3119 < 0
-  $$
-  Since $f(2.5949)f(3) < 0$, the root lies in $[2.5949, 3]$. Set $a = 2.5949$.
-
-- **Iteration 3:** $a = 2.5949, b = 3$
-  $$
-  f(a) = -0.3119, \quad f(b) = 8
-  $$
-  $$
-  c = \frac{(2.5949)(8) - (3)(-0.3119)}{8 - (-0.3119)} = 2.6101
-  $$
-  $$
-  f(c) = f(2.6101) = -0.0487 < 0
-  $$
-  Since $f(2.6101)f(3) < 0$, the root lies in $[2.6101, 3]$. Set $a = 2.6101$.
-
-- **Iteration 4:** $a = 2.6101, b = 3$
-  $$
-  f(a) = -0.0487, \quad f(b) = 8
-  $$
-  $$
-  c = \frac{(2.6101)(8) - (3)(-0.0487)}{8 - (-0.0487)} = 2.6125
-  $$
-  $$
-  f(c) = f(2.6125) = -0.0068 < 0
-  $$
-
-Since $|f(2.6125)| = |-0.0068| = 0.0068 < 0.01$, $2.6125$ is the root.
-
-$$
-x \approx 2.61 \text{ (correct to 2 decimal places)}
-$$
-
-### 8.3.4 Newton-Raphson Method
-
-The Newton-Raphson Method is a numerical method used to find an approximate real root of a nonlinear equation $f(x) = 0$. This method works by drawing a tangent to the curve $y = f(x)$ at a point near the root and using the point where this tangent crosses the $x$-axis as a better approximation of the root. The initial guess chosen is based on a sign-change interval.
-
-Since this method requires the function to be differentiable (having a slope of tangent), it usually reaches a good approximation faster than the Bisection or Regula-Falsi methods. The derivative of $f$ should not be zero near the root. This method does not rely directly on the Location of Root Theorem (LRT).
-
-Suppose $x_0$ is an initial guess for the root of $f(x) = 0$, where:
-1. $f$ is differentiable near $x_0$, and
-2. $f'(x) \neq 0$ near $x_0$.
-
-The slope of the tangent line to the curve $y = f(x)$ at the point $(x_0, f(x_0))$ is given by $f'(x_0)$. The equation of the tangent line is:
-
-$$
-y - f(x_0) = f'(x_0)(x - x_0)
-$$
-
-This tangent intersects the $x$-axis at $x = x_1$. Substituting $y = 0$ and $x = x_1$:
-
-$$
-0 - f(x_0) = f'(x_0)(x_1 - x_0)
+f(x)=x^3-3x-10
 $$
 
 $$
-x_1 = x_0 - \frac{f(x_0)}{f'(x_0)}
+f(2)\approx-8,\quad f(3)\approx8
 $$
 
-Similarly, if we draw a tangent at $x = x_1$, its $x$-intercept $x_2$ is:
-
 $$
-x_2 = x_1 - \frac{f(x_1)}{f'(x_1)}
+c=\frac{af(b)-bf(a)}{f(b)-f(a)}
 $$
 
-Repeating this process produces a sequence of $x$-intercepts:
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
 
 $$
-x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \quad n = 0, 1, 2, \dots, \quad (f'(x_n) \neq 0)
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&2.0000000&3.0000000&2.5000000&-1.8750000\\2&2.5000000&3.0000000&2.5949367&-0.3112938\\3&2.5949367&3.0000000&2.6101081&-0.0485344\\4&2.6101081&3.0000000&2.6124592&-0.0074921\\5&2.6124592&3.0000000&2.6128218&-0.0011547\end{array}
 $$
 
-This is the **Newton-Raphson formula**. Each new approximation $x_{n+1}$ is closer to the root $x = c$ than the previous one $x_n$.
+The last residual is below the textbook tolerance 0.005. A small residual alone does not guarantee the rounded coordinate.
 
-#### Steps of Newton-Raphson Method
+$$
+f(2.605)\,f(2.615)<0
+$$
 
-1. **Prepare the equation:** Write the given equation in the form $f(x) = 0$. Choose an initial approximation $x_0$ from the interval where the function changes sign and ensure that:
-   - $f(x)$ is differentiable within this interval.
-   - $f'(x) \neq 0$ near $x_0$.
-2. **Set up the formula:**
-   $$
-   x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \quad n = 0, 1, 2, \dots
-   $$
-   Use this to compute successive approximations.
-3. **Check for convergence:** If $|f(x_{n+1})| \approx 0$, then stop.
-4. **Conclude the root:** $x = x_{n+1}$ is the root correct to the desired accuracy.
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
 
-#### Example 5
+$$
+\boxed{x\approx 2.61}
+$$
 
-Use Newton-Raphson method to find a root of $f(x) = x^3 + 2x^2 + 10x - 20$ correct to two decimal places.
+### Newton–Raphson method
+
+![A tangent uses the local slope and current point to estimate a new root.](/academy/12th/math/08-numerical-method/figures/newton-method.svg)
+
+At $x_n$ the tangent is $y=f(x_n)+f'(x_n)(x-x_n)$. Setting $y=0$ gives
+
+$$
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.
+$$
+
+Each estimate supplies the next tangent. A good initial estimate and nonzero derivative are important; iteration can fail, diverge or lead to a different root. Check the convergence and the requested interval rather than relying solely on the stopping rule.
+
+### Example 5
+
+Use Newton–Raphson to solve $x^3+2x^2+10x-20=0$ with $x_0=1.5$, correct to two decimal places.
+
+:::question-visual{src="/academy/12th/math/08-numerical-method/figures/example-5-prompt.svg" alt="Given numerical-method setup in Example 5; identify the requested root or integral."}
 
 **Solution**
 
-Given:
-
 $$
-f(x) = x^3 + 2x^2 + 10x - 20
+f'(x)=3x^2+4x+10
 $$
 
-**Choose initial approximation:**
-- $f(1) = 1 + 2 + 10 - 20 = -7 < 0$
-- $f(2) = 8 + 8 + 20 - 20 = 16 > 0$
-
-$\implies f$ has a root in $[1, 2]$.
-
-Take initial guess: $x_0 = 1.500$. Calculator fixed to 3 decimal places.
-
-**Derivative:**
-
 $$
-f'(x) = 3x^2 + 4x + 10
+f(x)=x^3+2x^2+10x-20
 $$
 
-Note that $f'(x) \neq 0$ around $x_0 = 1.5$. Newton-Raphson method can be applied.
-
-- **Initial Evaluation:**
-  $$
-  f(1.5) = (1.5)^3 + 2(1.5)^2 + 10(1.5) - 20 = 3.375 + 4.500 + 15 - 20 = 2.875
-  $$
-
-- **Iteration 1:**
-  $$
-  f'(1.5) = 3(1.5)^2 + 4(1.5) + 10 = 6.750 + 6 + 10 = 22.750
-  $$
-  $$
-  x_1 = 1.500 - \frac{2.875}{22.750} = 1.374
-  $$
-  $$
-  f(x_1) = f(1.374) \approx (1.374)^3 + 2(1.374)^2 + 10(1.374) - 20 \approx 0.110
-  $$
-
-- **Iteration 2:**
-  $$
-  f'(1.374) \approx 3(1.374)^2 + 4(1.374) + 10 \approx 21.160
-  $$
-  $$
-  x_2 = 1.374 - \frac{0.110}{21.160} = 1.369
-  $$
-  $$
-  f(x_2) = f(1.369) \approx 1.369^3 + 2(1.369)^2 + 10(1.369) - 20 \approx 0.002
-  $$
-
-**Stop iterations:** $|f(1.369)| \approx 0.002 < 0.01$.
+$$
+f(1)\approx-7,\quad f(2)\approx16
+$$
 
 $$
-x \approx 1.37 \text{ (accurate to two decimal places)}
+x_0=1.5,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
 $$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&1.5000000&1.3736264&0.1017887\\2&1.3736264&1.3688148&0.0001416\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(1.365)\,f(1.375)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 1.37}
+$$
+
+:::practice-question{group="exercise-8-2" number="1"}
+
+:::practice-question{group="exercise-8-2" number="2"}
+
+:::practice-question{group="exercise-8-2" number="3"}

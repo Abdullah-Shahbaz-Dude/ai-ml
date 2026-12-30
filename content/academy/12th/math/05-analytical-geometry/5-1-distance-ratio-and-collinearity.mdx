@@ -1,53 +1,149 @@
 ---
-title: "5.1 Coordinate Systems and Distance Formula"
-description: "Cartesian coordinates, Euclidean distance, internal and external division of line segments, and collinearity."
+title: "5.1 Equation of Straight Lines"
+description: "Textbook-aligned analytical geometry with original coordinate diagrams and worked examples."
 order: 1
+exercise: false
 ---
 
-## Introduction
+## 5.1 Equation of Straight Lines
 
-Analytical geometry combines algebra with Cartesian coordinates to analyze geometric figures quantitatively.
+The shape of a straight line does not change when we rewrite its equation. What changes is the information that is easy to read: its slope, a point, its intercepts or its perpendicular distance from the origin.
 
-## 5.1 Basic Metric Formulas
+![A single straight line with two points, two intercepts and rise/run shown.](/academy/12th/math/05-analytical-geometry/figures/line-forms.svg)
 
-### 5.1.1 Distance Formula
-The distance $d$ between two points $P(x_1, y_1)$ and $Q(x_2, y_2)$ in the Cartesian plane is:
-
-$$
-d(P, Q) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}
-$$
-
-### 5.1.2 Ratio Formula (Section Formula)
-The coordinates of a point $R(x, y)$ dividing the segment $P(x_1, y_1)Q(x_2, y_2)$ in the ratio $m_1 : m_2$:
-- **Internal Division:**
-  $$
-  x = \frac{m_1 x_2 + m_2 x_1}{m_1 + m_2}, \quad y = \frac{m_1 y_2 + m_2 y_1}{m_1 + m_2}
-  $$
-- **Midpoint Formula ($m_1 = m_2 = 1$):**
-  $$
-  M\left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)
-  $$
-
-### 5.1.3 Collinearity Condition
-Three points $A(x_1, y_1)$, $B(x_2, y_2)$, and $C(x_3, y_3)$ are collinear if and only if the area of the triangle formed by them is zero:
+For a general line,
 
 $$
-\begin{vmatrix}
-x_1 & y_1 & 1 \\
-x_2 & y_2 & 1 \\
-x_3 & y_3 & 1
-\end{vmatrix} = 0
+ax+by+c=0,qquad (a,b)
+e(0,0).
 $$
 
-#### Example 1
+### 5.1.1 Slope-intercept form
 
-Find the coordinates of the point dividing the segment joining $A(1, -2)$ and $B(4, 7)$ internally in the ratio $2 : 1$.
+When the line is not vertical, describe the constant rate of change $m=\tan\theta$ and the height $c$ at $x=0$.
+
+$$
+y=mx+c
+$$
+
+A vertical line is instead $x=k$; it has undefined slope.
+
+### Example 1
+
+Find the equation of a line with slope $3$ and $y$-intercept $7$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-1-prompt.svg" alt="Given geometry for Example 1; construct the requested equation or relation."}
 
 **Solution**
+
+Start with $y=mx+c$. Substitute $m=3$ and $c=7$.
+
 $$
-x = \frac{2(4) + 1(1)}{2 + 1} = \frac{8 + 1}{3} = 3
+\boxed{y=3x+7}
 $$
+
+### 5.1.2 Point-slope form
+
+A known point $(x_1,y_1)$ anchors the line. For another point, the ratio of rise to run is the same fixed slope.
+
 $$
-y = \frac{2(7) + 1(-2)}{2 + 1} = \frac{14 - 2}{3} = 4
+m=\frac{y-y_1}{x-x_1}\quad\Longrightarrow\quad y-y_1=m(x-x_1).
 $$
-The point is $(3, 4)$.
+
+### Example 2
+
+Find the equation of the line through $(-4,3)$ with slope $-5$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-2-prompt.svg" alt="Given geometry for Example 2; construct the requested equation or relation."}
+
+**Solution**
+
+$$
+y-3=-5(x+4)
+$$
+
+$$
+\boxed{5x+y+17=0}
+$$
+
+### 5.1.3 Two-point form
+
+Two distinct points determine the direction. Rather than dividing by a possibly zero difference, the cross-multiplied version works even for a vertical line.
+
+$$
+(y-y_1)(x_2-x_1)=(x-x_1)(y_2-y_1).
+$$
+
+### Example 3
+
+Find the equation of the straight line through $(-3,-2)$ and $(5,4)$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-3-prompt.svg" alt="Given geometry for Example 3; construct the requested equation or relation."}
+
+**Solution**
+
+$$
+8(y+2)=6(x+3)
+$$
+
+$$
+\boxed{3x-4y+1=0}
+$$
+
+### 5.1.4 Two-intercept form
+
+A line that crosses both axes at nonzero intercepts $(a,0)$ and $(0,b)$ satisfies
+
+$$
+\frac{x}{a}+\frac{y}{b}=1.
+$$
+
+This follows by substituting the two axis points into the two-point form. Do not use this formula if an intercept is zero.
+
+### Example 4
+
+Find the line whose intercepts are $(3,0)$ and $(0,-6)$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-4-prompt.svg" alt="Given geometry for Example 4; construct the requested equation or relation."}
+
+**Solution**
+
+$$
+\frac{x}{3}+\frac{y}{-6}=1
+$$
+
+$$
+\boxed{2x-y-6=0}
+$$
+
+### 5.1.5 Normal form
+
+Instead of following the line, move from the origin straight toward it. The distance along this perpendicular is $p\geq0$ and its angle with the positive $x$-axis is $\theta$.
+
+![The origin-to-line normal is perpendicular to the line.](/academy/12th/math/05-analytical-geometry/figures/normal-form.svg)
+
+The projection of any position vector $(x,y)$ onto the unit normal $(\cos\theta,\sin\theta)$ is $p$:
+
+$$
+x\cos\theta+y\sin\theta=p.
+$$
+
+### Example 5
+
+Find the equation of the line whose normal from the origin has length $3$ and inclination $120^\circ$.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-5-prompt.svg" alt="Given geometry for Example 5; construct the requested equation or relation."}
+
+**Solution**
+
+$$
+x\cos120^\circ+y\sin120^\circ=3
+$$
+
+$$
+-\frac x2+\frac{\sqrt3}2y=3
+$$
+
+$$
+\boxed{x-\sqrt3y+6=0}
+$$

@@ -1,8 +1,37 @@
 ---
 title: "Exercise 8.4 — Question 3 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=x^3-4x+2
+$$
 
-Coming soon.
+$$
+f(0)\approx2,\quad f(1)\approx-1
+$$
+
+$$
+c=\frac{af(b)-bf(a)}{f(b)-f(a)}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&0.0000000&1.0000000&0.6666667&-0.3703704\\2&0.0000000&0.6666667&0.5625000&-0.0720215\\3&0.0000000&0.5625000&0.5429480&-0.0117351\\4&0.0000000&0.5429480&0.5397808&-0.0018510\\5&0.0000000&0.5397808&0.5392817&-0.0002904\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(0.5385)\,f(0.5395)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 0.539}
+$$
+
+Here the root variable x in the general formula denotes q, the modeled charge.

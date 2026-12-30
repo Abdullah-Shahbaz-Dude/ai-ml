@@ -8,7 +8,17 @@ const releasePhysicsModules: Record<string, ReadonlySet<string>> = {
   "12th": new Set(["thermal-physics","simple-harmonic-motion","physical-optics","electrostatics","alternating-current","quantum-physics","nuclear-and-particle-physics","medical-physics","space-and-environment"]),
 };
 
+// The separately reviewed Class 12 Mathematics book is the only additional
+// subject enabled in this release; previously held Physics remains unchanged.
+const releaseMath12Modules = new Set([
+  "graphical-representation-of-functions", "further-differentiation",
+  "integration", "differential-equations", "analytical-geometry", "conic-section",
+  "kinematics", "numerical-method", "inverse-trigonometric-functions-and-their-graphs",
+  "solution-of-trigonometric-equations", "vector-valued-functions-and-their-differentiations",
+]);
+
 export function isNationalBoardReader(grade: string, subject: string, module: string) {
-  return subject === "physics" &&
-    !!releasePhysicsModules[grade]?.has(module.replace(/^\d+-/, ""));
+  const slug = module.replace(/^\d+-/, "");
+  if (subject === "math" && grade === "12th") return releaseMath12Modules.has(slug);
+  return subject === "physics" && !!releasePhysicsModules[grade]?.has(slug);
 }

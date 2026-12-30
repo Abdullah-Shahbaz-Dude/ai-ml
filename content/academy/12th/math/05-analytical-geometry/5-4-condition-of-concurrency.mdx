@@ -1,0 +1,52 @@
+---
+title: "5.4 Condition of Concurrency of Three Straight Lines"
+description: "Textbook-aligned analytical geometry with original coordinate diagrams and worked examples."
+order: 4
+exercise: false
+---
+
+## 5.4 Condition of Concurrency of Three Straight Lines
+
+![All three different lines pass through one shared point.](/academy/12th/math/05-analytical-geometry/figures/concurrent-theory.svg)
+
+### Theorem 3
+
+For three lines $a_ix+b_iy+c_i=0$, if at least two are nonparallel, concurrency is equivalent to
+
+$$
+\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}=0.
+$$
+
+Why? The first two nonparallel lines determine exactly one point, obtained by elimination:
+
+$$
+x=\frac{b_1c_2-b_2c_1}{a_1b_2-a_2b_1},\qquad y=\frac{a_2c_1-a_1c_2}{a_1b_2-a_2b_1}.
+$$
+
+Substituting this point in the third equation and multiplying by the nonzero denominator yields the displayed determinant. A zero determinant alone cannot guarantee a finite intersection if all three lines are parallel.
+
+### Example 10
+
+Check whether $3x-2y-2=0$, $x+y-4=0$ and $2x-y-2=0$ are concurrent. Find the common point if it exists.
+
+:::question-visual{src="/academy/12th/math/05-analytical-geometry/figures/example-10-prompt.svg" alt="Given geometry for Example 10; construct the requested equation or relation."}
+
+**Solution**
+
+$$
+\begin{vmatrix}3&-2&-2\\1&1&-4\\2&-1&-2\end{vmatrix}=-18+12+6=0
+$$
+
+Add the last two equations: $3x-6=0$, hence $x=2$. Substitution gives $y=2$. All three left sides vanish.
+
+$$
+\boxed{P=(2,2)}
+$$
+
+:::practice-question{group="exercise-5-1" number="10"}
+
+:::practice-question{group="exercise-5-1" number="11"}
+
+:::practice-question{group="exercise-5-1" number="12"}
+
+:::practice-question{group="exercise-5-1" number="13"}

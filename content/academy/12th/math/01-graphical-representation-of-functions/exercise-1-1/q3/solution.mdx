@@ -1,15 +1,32 @@
 ---
 title: "Exercise 1.1 — Question 3"
-description: "Find an equation of the graph whose x-intercepts are x = -1 and x = -2 and which passes through (-3, 2)."
+description: "Recover the quadratic using roots −1 and −2 and the point (−3, 2)."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+### Step-by-step solution
 
-### Explanation
+Roots $-1,-2$ give
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
+$$
+y=a(x+1)(x+2).
+$$
+
+Since the curve contains $(-3,2)$,
+
+$$
+2=a(-3+1)(-3+2)=2a\quad\Longrightarrow\quad a=1.
+$$
+
+:::important
+
+**Final answer**
+
+$$
+y=(x+1)(x+2)=x^2+3x+2.
+$$
+
 :::
 
-*Add the detailed solution here.*
-:::
+![A parabola crossing at −2 and −1 and passing through (−3, 2).](/academy/12th/math/01-graphical-representation-of-functions/figures/q3.svg)
+
+The graph crosses the axis at both specified roots and gives $y=2$ at $x=-3$.

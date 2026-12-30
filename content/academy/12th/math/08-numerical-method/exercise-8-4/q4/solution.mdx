@@ -1,8 +1,41 @@
 ---
 title: "Exercise 8.4 — Question 4 (Solution)"
-description: "Coming soon."
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+d'(v)=\frac{v(v+40)}{(v+20)^2}
+$$
 
-Coming soon.
+$$
+f(x)=\frac{x^2}{20+x}-50
+$$
+
+$$
+f(50)\approx-14.28571,\quad f(100)\approx33.33333
+$$
+
+$$
+x_0=35,\quad x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+Newton iterates (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrr}n&x_n&x_{n+1}&f(x_{n+1})\\\hline 1&35.0000000&66.9523810&1.5526000\\2&66.9523810&65.3130522&0.0016665\\3&65.3130522&65.3112887&0.0000000\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.0005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(65.3105)\,f(65.3115)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 65.311}
+$$
+
+Here x denotes v. The positive root satisfies the toy delay equation, not a real system security guarantee.

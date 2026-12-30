@@ -23,6 +23,10 @@ $$
 
 ---
 
+The value of $x$ first changes the inner expression $u=x^2-x$. That changed value then becomes the input to sine. We cannot differentiate just the sine and ignore what happened to its input.
+
+![Three stages x, u=x²−x and y=sin u, with each derivative on its arrow and their product below.](/academy/12th/math/02-further-differentiation/figures/chain-rule-flow.svg)
+
 ### Theorem 1: (The Chain Rule)
 
 If $f(u)$ is differentiable at the point $u = g(x)$ and $g(x)$ is differentiable at $x$, then the composite function $f \circ g(x) = f(g(x))$ is differentiable at $x$, and $(f \circ g)'(x) = f'(g(x)) \cdot g'(x)$.
@@ -36,12 +40,21 @@ $$
 #### Critical Thinking
 Suppose $f(x) = x^2$ and $g(x) = |x|$. Then the composition $(f \circ g)(x) = x^2$ is differentiable at $x = 0$, although $g(x)$ is not differentiable at $x = 0$. Does this contradict the Chain Rule?
 
+:::details{title="Why the composition can still be differentiable"}
+The theorem guarantees differentiability if both component functions satisfy its hypotheses. It does not say that differentiability of each component is necessary. Here $f(g(x))=|x|^2=x^2$, which has derivative zero at the origin.
+:::
+
 ---
 
-#### Example 3
+### Example 3
+
 Differentiate $y = \sin(x^2 - x)$ w.r.t '$x$'.
 
-**Solution:** Let $u = x^2 - x \quad \dots(1)$
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-3-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 3. No derivative or solution is labeled."}
+
+**Solution**
+
+Let $u = x^2 - x \quad \dots(1)$
 
 Substituting $u = x^2 - x$ into $y = \sin(x^2 - x)$, we have $y = \sin u$.
 
@@ -68,6 +81,10 @@ $$
 
 ---
 
+:::practice-question{group="exercise-2-1" number="7"}
+
+:::practice-question{group="exercise-2-1" number="12"}
+
 ### 2.3.2 Derivative of a Function Given in the Form of Parametric Equations
 
 Let a function be represented by parametric equations:
@@ -75,6 +92,8 @@ Let a function be represented by parametric equations:
 $$
 x = f(t) \quad \text{and} \quad y = g(t)
 $$
+
+As $t$ varies, it moves a point horizontally and vertically at the same time. The slope of its path is the vertical rate divided by the horizontal rate, provided the horizontal rate is not zero. Locally, when $dx/dt\ne0$, the parameter can be expressed as a function of $x$.
 
 From $x = f(t)$, we have:
 
@@ -92,10 +111,15 @@ $$
 \frac{dy}{dx} = \frac{\frac{dy}{dt}}{\frac{dx}{dt}} \qquad \left(\because \frac{dt}{dx} = \frac{1}{\frac{dx}{dt}}\right)
 $$
 
-#### Example 4
+### Example 4
+
 Find $\frac{dy}{dx}$ if $y = a \cos t$ and $x = a \sin t$.
 
-**Solution:** Differentiate $y = a \cos t$ and $x = a \sin t$ w.r.t '$t$':
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-4-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 4. No derivative or solution is labeled."}
+
+**Solution**
+
+Differentiate $y = a \cos t$ and $x = a \sin t$ w.r.t '$t$':
 
 $$
 \frac{dy}{dt} = -a \sin t \quad \text{and} \quad \frac{dx}{dt} = a \cos t
@@ -108,7 +132,11 @@ $$
 
 ---
 
+:::practice-question{group="exercise-2-1" number="13"}
+
 ### 2.3.3 Implicit Differentiation
+
+In a relation such as $x^2+y^2=1$, a change in $x$ generally forces $y$ to change as well. Differentiating $y^2$ with respect to $x$ therefore means differentiating an outer square and multiplying by $dy/dx$, not treating $y$ as a constant.
 
 When an implicit relation cannot be easily solved for $y$ (or when multiple explicit functions are involved), we can still compute $\frac{dy}{dx}$ using implicit differentiation. The steps are as follows:
 
@@ -116,10 +144,15 @@ When an implicit relation cannot be easily solved for $y$ (or when multiple expl
 2.  Apply the Chain Rule to terms containing $y$.
 3.  Solve the resulting equation for $\frac{dy}{dx}$.
 
-#### Example 5
+### Example 5
+
 Find $\frac{dy}{dx}$ if $x + y^2 + \sin(xy^2) = 0$.
 
-**Solution:** Differentiate $x + y^2 + \sin(xy^2) = 0$ with respect to $x$ to obtain:
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-5-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 5. No derivative or solution is labeled."}
+
+**Solution**
+
+Differentiate $x + y^2 + \sin(xy^2) = 0$ with respect to $x$ to obtain:
 
 $$
 \frac{d}{dx}(x) + \frac{d}{dx}(y^2) + \frac{d}{dx}(\sin(xy^2)) = 0
@@ -144,3 +177,7 @@ $$
 $$
 \frac{dy}{dx} = -\frac{1 + y^2 \cos(xy^2)}{2y\{1 + x \cos(xy^2)\}}
 $$
+
+This formula applies where its denominator is nonzero.
+
+:::practice-question{group="exercise-2-1" number="15"}

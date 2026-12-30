@@ -1,127 +1,243 @@
 ---
-title: "3.6 The Definite Integral & Properties"
-description: "Definition of the definite integral, Fundamental Theorems of Calculus, substitution, parts, and properties."
+title: "3.6 The Definite Integral"
+description: "Evaluate bounded integrals, use the fundamental theorems and exploit symmetry."
 order: 6
+exercise: "exercise-3-5"
 ---
 
 ## 3.6 The Definite Integral
 
-**Definition:** Let $f$ be a continuous function on the closed interval $[a, b]$. The **definite integral** of $f$ from $a$ to $b$ is defined as:
-$$
-\int_a^b f(x) dx = F(b) - F(a)
-$$
-where $F'(x) = f(x)$.  
-Here, $a$ is the **lower limit** and $b$ the **upper limit** of the integration.
+Earlier we found an entire family $F(x)+C$. Now specify two endpoints. The unknown constant cancels when we subtract the antiderivative's values.
 
-**Remark:** The value of a definite integral is a real number, not a family of functions, as is the case for indefinite integrals. The numbers $a$ and $b$ are the **limits of integration**.
+![A function on a finite interval, with the two endpoints and signed area marked.](/academy/12th/math/03-integration/figures/definite-integral-bounds.svg)
 
-**Theorem 3.2: First Fundamental Theorem of Calculus (FTC)**  
-If $f$ is continuous on $[a, b]$ and $F(x) = \int_a^x f(t) dt$ for every $x$ in $[a, b]$, then $F'(x) = f(x)$, on $[a, b]$.  
-The derivative with respect to upper limit of the integral of $f$ is just $f(x)$.
+For continuous $f$ on $[a,b]$ and $F'=f$,
+$$
+\boxed{\int_a^b f(x)\,dx=F(b)-F(a)=[F(x)]_a^b}.
+$$
+The lower limit is $a$, upper limit is $b$. The value is a number rather than a family of functions.
 
-**Theorem 3.3: Second Fundamental Theorem of Calculus (FTC)**  
-If $f$ is continuous on $[a, b]$ and $F'(x) = f(x)$ on $[a, b]$, then:
-$$
-\int_a^b f(x) dx = F(b) - F(a).
-$$
+**Theorem 3.2 — First Fundamental Theorem of Calculus.** If $f$ is continuous and $G(x)=\int_a^x f(t)\,dt$, then $G'(x)=f(x)$ in the interior.
 
-#### Example 44
+**Theorem 3.3 — Second Fundamental Theorem of Calculus.** If $F'=f$ on the interval, then $\int_a^b f(x)\,dx=F(b)-F(a)$.
 
-Evaluate: $\int_{-1}^1 (x^5 + 1) dx$
+### Example 44
 
-**Solution:**
+Evaluate $\int_{-1}^1(x^{1/5}+1)\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-44-prompt.svg" alt="Given function or interval for Example 44, before evaluation."}
+
+**Solution**
+
+The real fifth root is defined on both sides of zero. The antiderivative is $5x^{6/5}/6+x$. Evaluate at the two endpoints.
+
 $$
-\int_{-1}^1 (x^5 + 1) dx = \left( \frac{x^{5+1}}{5+1} + x \right)_{-1}^1 = \left( \frac{x^6}{6} + x \right)_{-1}^1
-$$
-$$
-= \left( \frac{(1)^6}{6} + 1 \right) - \left( \frac{(-1)^6}{6} + (-1) \right) = \frac{1}{6} + 1 - \frac{1}{6} + 1 = 2
+\left[\tfrac56x^{6/5}+x\right]_{-1}^1=(\tfrac56+1)-(\tfrac56-1)=\boxed{2}
 $$
 
-#### Example 45
+### Example 45
 
-Evaluate $\int_0^{\pi/4} \frac{\sec \theta}{\sin \theta + \cos \theta} d\theta$
+Evaluate $\int_0^{\pi/4}\frac{\sec\theta}{\sin\theta+\cos\theta}\,d\theta$.
 
-**Solution:**
-$$
-\int_0^{\pi/4} \frac{\sec \theta}{\sin \theta + \cos \theta} d\theta = \int_0^{\pi/4} \frac{\sec \theta}{\cos \theta(\tan \theta + 1)} d\theta = \int_0^{\pi/4} \frac{\sec^2 \theta}{1 + \tan \theta} d\theta
-$$
-$$
-= \left[ \ln|1 + \tan \theta| \right]_0^{\pi/4} = \ln\left|1 + \tan\frac{\pi}{4}\right| - \ln|1 + 0| = \ln|1 + 1| - 0 = \ln 2
-$$
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-45-prompt.svg" alt="Given function or interval for Example 45, before evaluation."}
 
-#### Example 46
+**Solution**
 
-Evaluate $\int_0^{\sqrt{7}} \frac{x}{\sqrt{x^2 + 9}} dx$
+Divide the denominator by $\cos\theta$ to produce $1+\tan\theta$; the new numerator is $\sec^2\theta$.
 
-**Solution:** Let $f(x) = x^2 + 9$, then $f'(x) = 2x$, so:
 $$
-\int_0^{\sqrt{7}} \frac{x}{\sqrt{x^2 + 9}} dx = \frac{1}{2} \int_0^{\sqrt{7}} (x^2 + 9)^{-\frac{1}{2}} (2x) dx = \frac{1}{2} \left[ \frac{(x^2 + 9)^{\frac{1}{2}}}{\frac{1}{2}} \right]_0^{\sqrt{7}}
-$$
-$$
-= \left[ \sqrt{x^2 + 9} \right]_0^{\sqrt{7}} = \left[ \sqrt{7 + 9} - \sqrt{0 + 9} \right] = \sqrt{16} - \sqrt{9} = 4 - 3 = 1
+\left[\ln|1+\tan\theta|\right]_0^{\pi/4}=\boxed{\ln2}
 $$
 
-**Substitution in a Definite Integral (Change of variables)**
+### Example 46
 
-Suppose that $g$ is differentiable function on $[a, b]$. Also suppose that $f$ is continuous on the range of $g$. Then:
+Evaluate $\int_0^{\sqrt7}\frac{x}{\sqrt{x^2+9}}\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-46-prompt.svg" alt="Given function or interval for Example 46, before evaluation."}
+
+**Solution**
+
+The inner derivative of $x^2+9$ is $2x$. Apply the composite power rule.
+
 $$
-\int_a^b f(g(x))g'(x) dx = \int_{g(a)}^{g(b)} f(u) du
-$$
-
-#### Example 47
-
-Evaluate $\int_0^2 2x e^{x^2} dx$
-
-**Solution:** Let $g(x) = x^2$. Then $g'(x) = 2x$.  
-The integrand is $e^{x^2} \cdot 2x = f(g(x)) \cdot g'(x)$ with $f(u) = e^u$.  
-When $x = 0$, $u = g(0) = 0^2 = 0$.  
-When $x = 2$, $u = g(2) = 2^2 = 4$.  
-Therefore,
-$$
-\int_0^2 2x e^{x^2} dx = \int_0^4 e^u du = \left[ e^u \right]_0^4 = e^4 - e^0 = e^4 - 1
+\left[\sqrt{x^2+9}\right]_0^{\sqrt7}=4-3=\boxed{1}
 $$
 
-**Integration by Parts Formula for Definite Integrals**
+:::practice-question{group="exercise-3-5" number="1"}
 
-Let $f(x)$ and $g(x)$ be functions with continuous derivatives on the interval $[a, b]$. Then the integration by parts formula for definite integrals is:
+**Substitution in definite integrals.** Changing variable changes the limits too.
 $$
-\int_a^b f(x)g(x) dx = \left[ f(x) \int g(x) dx \right]_a^b - \int_a^b \left( \int g(x) dx \right) f'(x) dx
-$$
-
-#### Example 48
-
-If $f(0) = f(\pi) = 0$, show that $\int_0^\pi f(x) \sin x dx = -\int_0^\pi f''(x) \sin x dx$
-
-**Solution:** $\int_0^\pi f(x) \sin x dx$ Applying integration by parts:
-$$
-= \left[ f(x)(-\cos x) \right]_0^\pi - \int_0^\pi f'(x)(-\cos x) dx = -f(\pi)\cos \pi + f(0)\cos 0 + \int_0^\pi f'(x) \cos x dx
-$$
-$$
-= -(0)(-1) + (0)(1) + \left[ f'(x) \sin x \right]_0^\pi - \int_0^\pi \sin x \cdot f''(x) dx
-$$
-$$
-= 0 + 0 + f'(\pi)\sin(\pi) - f'(0)\sin(0) - \int_0^\pi f''(x) \sin x dx
-$$
-$$
-= f'(\pi)(0) - f'(0)(0) - \int_0^\pi f''(x) \sin x dx = -\int_0^\pi f''(x) \sin x dx
+\int_a^b f(g(x))g'(x)dx=\int_{g(a)}^{g(b)}f(u)du.
 $$
 
-## 3.6.1 Properties of the Definite Integrals
+### Example 47
 
-Throughout this section, assume $f$ is a continuous function on the given interval.
+Evaluate $\int_0^2 2xe^{x^2}\,dx$.
 
-**Property-I:** $\int_a^b f(x) dx = \int_a^b f(t) dt$.
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-47-prompt.svg" alt="Given function or interval for Example 47, before evaluation."}
 
-**Property-II:** $\int_a^b f(x) dx = -\int_b^a f(x) dx$.
+**Solution**
 
-**Property-III:** $\int_a^b f(x) dx = \int_a^c f(x) dx + \int_c^b f(x) dx$, where $a < c < b$.  
-This result can be generalized as follows:
+Substitute $u=x^2$, $du=2x\,dx$. The new limits are $u=0$ and $u=4$.
+
 $$
-\int_a^b f(x) dx = \int_{c_0}^{c_1} f(x) dx + \int_{c_1}^{c_2} f(x) dx + \dots + \int_{c_{n-1}}^{c_n} f(x) dx + \int_{c_n}^b f(x) dx
+\int_0^4e^u\,du=[e^u]_0^4=\boxed{e^4-1}
 $$
-where $a < c_1 < c_2 < c_3 < \dots < c_{n-1} < c_n < b$.
 
-**Remember!**
+**Integration by parts for definite integrals.**
 $$
-\int_a^a f(x) dx = 0
+\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du.
 $$
+
+### Example 48
+
+If $f(0)=f(\pi)=0$, show that $\int_0^\pi f(x)\sin x\,dx=-\int_0^\pi f\prime\prime(x)\sin x\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-48-prompt.svg" alt="Given function or interval for Example 48, before evaluation."}
+
+**Solution**
+
+Assume $f$ has continuous second derivative. Apply parts twice. The first boundary term vanishes by the given conditions, and the second vanishes because $\sin0=\sin\pi=0$.
+
+$$
+\int_0^\pi f(x)\sin x\,dx=[-f(x)\cos x]_0^\pi+\int_0^\pi f\prime(x)\cos x\,dx=[f\prime(x)\sin x]_0^\pi-\int_0^\pi f\prime\prime(x)\sin x\,dx=\boxed{-\int_0^\pi f\prime\prime(x)\sin x\,dx}
+$$
+
+
+### 3.6.1 Properties of the Definite Integrals
+
+For continuous functions (and also piecewise continuous integrands), the definite integral obeys these identities.
+
+1. Dummy variable: $\int_a^b f(x)\,dx=\int_a^b f(t)\,dt$.
+2. Reverse limits: $\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx$; identical limits give zero.
+3. Split an interval: $\int_a^b f=\int_a^c f+\int_c^b f$; repeat at every change of formula.
+4. Reflection: $\int_a^b f(x)dx=\int_a^b f(a+b-x)dx$. Special cases are $a=0$ and $a=-b$. If reflection swaps $f,g$ and $f+g$ never vanishes, then adding the two reflected fractions gives $1$:
+$$
+\int_a^b\frac{f(x)}{f(x)+g(x)}\,dx=\frac{b-a}{2}.
+$$
+5. Symmetry: $\int_{-a}^a f(x)dx=\int_0^a[f(x)+f(-x)]dx$. Even functions double; odd functions cancel.
+6. Midpoint reflection: $\int_0^a f(x)dx=\int_0^{a/2}[f(x)+f(a-x)]dx$. Opposite mirrored values cancel; matching values double.
+7. If $f\ge0$ on $[a,b]$, its integral is nonnegative; if $f\le0$, the integral is nonpositive.
+8. If $f\le g$ throughout $[a,b]$, then $\int_a^b f\le\int_a^b g$.
+9. Linearity: $\int_a^b(\alpha f+\beta g)=\alpha\int_a^b f+\beta\int_a^b g$.
+
+![Even and odd functions on symmetric limits: matching areas versus cancellation of opposite signed areas.](/academy/12th/math/03-integration/figures/definite-integral-symmetry.svg)
+
+
+### Example 49
+
+Let $f(x)=\begin{cases}x^2&0\le x<2\\4-x&2\le x\le4\end{cases}$. Compute $\int_0^4 f(x)\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-49-prompt.svg" alt="Given function or interval for Example 49, before evaluation."}
+
+**Solution**
+
+Split at $x=2$, where the formula changes. The isolated jump value does not affect the integral.
+
+$$
+\int_0^2 x^2dx+\int_2^4(4-x)dx=[x^3/3]_0^2+[4x-x^2/2]_2^4=\boxed{14/3}
+$$
+
+### Example 50
+
+Evaluate $\int_{-6}^4 f(x)\,dx$, where $f(x)=|x-1|+|x+2|$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-50-prompt.svg" alt="Given function or interval for Example 50, before evaluation."}
+
+**Solution**
+
+The absolute values change sign at $-2,1$. The three expressions on the consecutive intervals are $-2x-1$, $3$, and $2x+1$.
+
+$$
+[-x^2-x]_{-6}^{-2}+[3x]_{-2}^1+[x^2+x]_1^4=28+9+18=\boxed{55}
+$$
+
+:::practice-question{group="exercise-3-5" number="2"}
+
+### Example 51
+
+Evaluate $\int_0^1x^2(1-x)^{3/2}\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-51-prompt.svg" alt="Given function or interval for Example 51, before evaluation."}
+
+**Solution**
+
+Reflect with $u=1-x$ and expand the integer power $(1-u)^2$.
+
+$$
+\int_0^1(1-2u+u^2)u^{3/2}du=\left[\tfrac25u^{5/2}-\tfrac47u^{7/2}+\tfrac29u^{9/2}\right]_0^1=\boxed{16/315}
+$$
+
+### Example 52
+
+Evaluate $\int_0^{2\pi}\cos^5x\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-52-prompt.svg" alt="Given function or interval for Example 52, before evaluation."}
+
+**Solution**
+
+Over a full period, values at $x$ and $x+\pi$ have opposite sign. Split at $\pi$ and shift the second interval.
+
+$$
+\int_0^\pi\cos^5x\,dx+\int_0^\pi\cos^5(x+\pi)\,dx=\boxed{0}
+$$
+
+### Example 53
+
+Show that $\int_{\pi/5}^{3\pi/10}\frac{\sqrt{\sin x}-\sqrt{\cos x}}{\sqrt2+\sin^2x\cos^2x}\,dx=0$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-53-prompt.svg" alt="Given function or interval for Example 53, before evaluation."}
+
+**Solution**
+
+The reflected input is $\pi/2-x$. Sine and cosine exchange, so the numerator changes sign while the denominator is unchanged.
+
+$$
+I=-I\quad\Rightarrow\quad\boxed{I=0}
+$$
+
+### Example 54
+
+Given $\int_{-3}^3\frac{f(x)}{1+e^x}\,dx=4$ and $\int_{-3}^3 f(x)\,dx=10$, evaluate $\int_{-3}^3\frac{f(x)}{1+e^{-x}}\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-54-prompt.svg" alt="Given function or interval for Example 54, before evaluation."}
+
+**Solution**
+
+Use $1/(1+e^x)+1/(1+e^{-x})=1$. Multiply by $f(x)$ and integrate.
+
+$$
+4+\int_{-3}^3\frac{f(x)}{1+e^{-x}}dx=10\quad\Rightarrow\quad\boxed{6}
+$$
+
+:::practice-question{group="exercise-3-5" number="9"}
+
+### Example 55
+
+Evaluate $\int_{-a}^a\frac{x^3\sin^2x}{x^4+2x^2+1}\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-55-prompt.svg" alt="Given function or interval for Example 55, before evaluation."}
+
+**Solution**
+
+The cubic factor is odd, sine squared and the denominator are even. Their ratio is odd over symmetric limits.
+
+$$
+\boxed{0}
+$$
+
+### Example 56
+
+Given $\int_0^2f(x)\,dx=4$ and $f(2-x)=f(x)=f(-x)$, evaluate $\int_1^3f(x)\,dx$.
+
+:::question-visual{src="/academy/12th/math/03-integration/figures/example-56-prompt.svg" alt="Given function or interval for Example 56, before evaluation."}
+
+**Solution**
+
+The source gives the conditions in the solution. Symmetry about 1 gives $\int_0^1 f=2$. Reflect $x\mapsto2-x$ on the requested interval, then use evenness.
+
+$$
+\int_1^3 f(x)dx=\int_{-1}^1 f(2-t)dt=2\int_0^1f(t)dt=\boxed{4}
+$$
+
+:::practice-question{group="exercise-3-5" number="14"}

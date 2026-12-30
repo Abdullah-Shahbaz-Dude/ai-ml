@@ -1,8 +1,35 @@
 ---
-title: "Exercise 8.2 — Question 2 (i)"
-description: "Coming soon."
+title: "Exercise 8.2 — Question 2 (Part i)"
+description: "Original numerical method working."
+reference: "Class 12 Mathematics, Unit 8, printed pages 232–253"
 ---
 
-## Solution
+$$
+f(x)=3x^3-9x^2+8
+$$
 
-Coming soon.
+$$
+f(2)\approx-4,\quad f(3)\approx8
+$$
+
+$$
+c=\frac{af(b)-bf(a)}{f(b)-f(a)}
+$$
+
+Successive brackets (radians for trigonometric functions; computations use unrounded values).
+
+$$
+\begin{array}{rrrrr}n&a&b&c&f(c)\\\hline 1&2.0000000&3.0000000&2.3333333&-2.8888889\\2&2.3333333&3.0000000&2.5102041&-1.2587952\\3&2.5102041&3.0000000&2.5767951&-0.4300801\\4&2.5767951&3.0000000&2.5983859&-0.1346245\\5&2.5983859&3.0000000&2.6050324&-0.0409795\\6&2.6050324&3.0000000&2.6070453&-0.0123678\\7&2.6070453&3.0000000&2.6076519&-0.0037230\end{array}
+$$
+
+The last residual is below the textbook tolerance 0.005. A small residual alone does not guarantee the rounded coordinate.
+
+$$
+f(2.605)\,f(2.615)<0
+$$
+
+The continuous function changes sign inside the rounding interval; this confirms the requested decimal rounding.
+
+$$
+\boxed{x\approx 2.61}
+$$

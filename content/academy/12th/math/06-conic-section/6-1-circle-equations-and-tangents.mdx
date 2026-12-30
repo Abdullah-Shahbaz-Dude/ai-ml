@@ -1,671 +1,323 @@
 ---
 title: "6.1 Circle"
-description: "Standard and general equations of a circle, parametric equations, diameter form, and circles determined by geometric conditions."
+description: "Circle as a locus, parametric equations and conditions giving its equation."
 order: 1
+exercise: "exercise-6-1"
 ---
-
-## Introduction
-
-The Greek mathematicians **Apollonius** (260–200 B.C.) and **Pappus** (early fourth century A.D.) made significant contributions to the study of conic sections using Euclidean geometry. Here, we will employ the methods of **analytic geometry** to investigate their properties.
-
-The theory of conics has important applications in various fields, including **space mechanics**, **oceanography**, and many other branches of science and technology.
-
-Consider a circle, with its centre $C$, draw a line $RS$ passing through $C$ and perpendicular to the circle's plane. Choose a fixed point $A$ on this line. Now, from $A$, draw every possible straight line that touches some point on the circle. These lines together form a surface known as a **right circular cone**. Each of these straight lines is called a **generator** (or a **ruling**) of the cone. The complete surface has two separate parts, called **nappes**, which meet only at point $A$. This meeting point is the **vertex** of the cone and the original line $RS$ is the **axis** of the cone.
-
-When you slice this cone with a plane, the intersection curve is called a **conic section** (or simply **conics**).
-
-There are also special cases called **degenerate conics**. These happen when the slicing plane passes through the vertex $A$. Instead of getting a nice curve, the intersection might be just a single point, a single straight line, or a pair of intersecting lines.
-
-Depending on the angle and position of the plane, you can get a circle, an ellipse, a parabola, or a hyperbola.
-
-When this cone is intersected by a plane, different curves are obtained depending on the angle and position of the cutting plane:
-* If the cutting plane is perpendicular to the axis, the section is a **circle** (Figure 6.1a).
-* If the plane is slightly inclined and cuts only one nappe, the resulting curve is an **ellipse** (Figure 6.1b).
-* If the plane is parallel to a generator and cuts only one nappe, the curve is a **parabola** (Figure 6.1c).
-* If the plane is parallel to the axis and cuts both nappes, the curve is a **hyperbola** (Figure 6.1d).
-
-We will begin our study with the circle. Other conic sections will be discussed in subsequent sections.
 
 ## 6.1 Circle
 
-A circle is the set of all points in a plane that are at a fixed distance from a given fixed point. The fixed point is called the centre, and the fixed distance is called the radius of the circle.
+A conic is the intersection of a plane with a double cone. A cut perpendicular to the axis is a circle; an oblique cut through one nappe can be an ellipse or a parabola (when parallel to a generator); a cut through both nappes gives a hyperbola. Passing through the vertex can give a point, a line or intersecting lines.
 
-#### Theorem 1
+![Original schematic of four conic sections formed by different plane orientations.](/academy/12th/math/06-conic-section/figures/conic-slices.svg)
 
-Equation of a circle with centre at the point $(h, k)$ and radius $r$ is:
+### A circle as a fixed-distance locus
 
-$$
-(x - h)^2 + (y - k)^2 = r^2
-$$
+![All shown points are the same distance from the centre.](/academy/12th/math/06-conic-section/figures/circle-radius-locus.svg)
 
-**Proof**
-
-Let $C(h, k)$ be the centre of the circle and $r$ be its radius. Let $P(x, y)$ be any point on the circle. Then by definition, the distance $|\overline{CP}|$ is equal to $r$. Using the distance formula between the points $P(x, y)$ and $C(h, k)$, we obtain:
+**Theorem 1.** A circle with centre $(h,k)$ and radius $r>0$ consists exactly of the points $P(x,y)$ whose distance from the centre is $r$. Square the distance formula to obtain
 
 $$
-\sqrt{(x - h)^2 + (y - k)^2} = r
+(x-h)^2+(y-k)^2=r^2.
 $$
 
-Squaring both sides gives:
+If $h=k=0$, this becomes $x^2+y^2=r^2$. If $r=0$, it describes only the centre (a point circle).
+
+### 6.1.1 Parametric equations of a circle
+
+![The two perpendicular components of a radius determine a point on the circle.](/academy/12th/math/06-conic-section/figures/circle-parametric.svg)
+
+For a circle centred at the origin, rotating a radius through angle $\theta$ produces
 
 $$
-(x - h)^2 + (y - k)^2 = r^2 \qquad \dots(1)
+x=r\cos\theta,\qquad y=r\sin\theta.
 $$
 
-which is the required equation of the circle.
+To centre it at $(h,k)$, translate both coordinates: $x=h+r\cos\theta$, $y=k+r\sin\theta$.
 
-> **Note**
-> 1. Equation (1) is known as the **standard form** of the equation of a circle.
-> 2. If $r = 0$, equation (1) reduces to $(x - h)^2 + (y - k)^2 = 0$. This represents a **point circle** centered at $(h, k)$.
-> 3. If $(h, k) = (0, 0)$, then equation (1) reduces to $x^2 + y^2 = r^2$. This equation represents a circle whose centre is at the origin.
+### Example 1
 
-### 6.1.1 Parametric Equations of a Circle
+Write the equation of the circle with centre $(-2,1)$ and radius $5$.
 
-Let $P(x, y)$ be any point on the circle $x^2 + y^2 = r^2$ and let the inclination of $\overline{OP}$ be $\theta$. Draw $\overline{PM}$ perpendicular to the $x$-axis. From right triangle $OMP$, we have:
-
-$$
-\cos \theta = \frac{|\overline{OM}|}{|\overline{OP}|}, \quad \sin \theta = \frac{|\overline{PM}|}{|\overline{OP}|}
-$$
-
-Since $|\overline{OM}| = x$ and $|\overline{PM}| = y$, and $|\overline{OP}| = r$, it follows that:
-
-$$
-\cos \theta = \frac{x}{r}, \quad \sin \theta = \frac{y}{r}
-$$
-
-Thus, the parametric equations of the circle are:
-
-$$
-x = r \cos \theta, \quad y = r \sin \theta
-$$
-
-The point $P(r \cos \theta, r \sin \theta)$ lies on the circle $x^2 + y^2 = r^2$ for all values of $\theta$.
-
-#### Example 1
-
-Write an equation of the circle with centre $(-2, 1)$ and radius 5.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-1-prompt.svg" alt="Given circle geometry for Example 1; determine the requested equation."}
 
 **Solution**
 
-Using the standard form $(x - h)^2 + (y - k)^2 = r^2$ with $h = -2, k = 1$, and $r = 5$, we have:
-
 $$
-(x - (-2))^2 + (y - 1)^2 = 5^2
+(x+2)^2+(y-1)^2=25
 $$
 
 $$
-(x + 2)^2 + (y - 1)^2 = 25
+\boxed{x^2+y^2+4x-2y-20=0}
 $$
 
-$$
-x^2 + 4x + 4 + y^2 - 2y + 1 = 25
-$$
+### Example 2
 
-Hence, the required equation is $x^2 + y^2 + 4x - 2y - 20 = 0$.
+Prove that the intersection of $x\cos\theta+y\sin\theta=a$ and $x\sin\theta-y\cos\theta=b$ traces a circle with centre $(0,0)$ and radius $\sqrt{a^2+b^2}$ as $\theta$ varies.
 
-#### Example 2
-
-Prove that the locus of the point of intersection of the lines
-
-$$
-x \cos \theta + y \sin \theta = a, \quad x \sin \theta - y \cos \theta = b
-$$
-
-is a circle with centre at $(0, 0)$ and radius $\sqrt{a^2 + b^2}$, where $\theta$ is a parameter.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-2-prompt.svg" alt="Given circle geometry for Example 2; determine the requested equation."}
 
 **Solution**
 
-The locus of the point of intersection of the given lines is obtained by eliminating $\theta$ between the two equations. To eliminate $\theta$, we square both equations and add them:
-
 $$
-(x \cos \theta + y \sin \theta)^2 + (x \sin \theta - y \cos \theta)^2 = a^2 + b^2
+(x\cos\theta+y\sin\theta)^2+(x\sin\theta-y\cos\theta)^2=a^2+b^2
 $$
 
-Expanding:
+The mixed terms cancel, and $\cos^2\theta+\sin^2\theta=1$.
 
 $$
-(x^2 \cos^2 \theta + 2xy \cos \theta \sin \theta + y^2 \sin^2 \theta) + (x^2 \sin^2 \theta - 2xy \sin \theta \cos \theta + y^2 \cos^2 \theta) = a^2 + b^2
+\boxed{x^2+y^2=a^2+b^2}
 $$
 
-Simplifying:
+The equations also give $x=a\cos\theta+b\sin\theta$, $y=a\sin\theta-b\cos\theta$, so all points of the circle are reached as the angle varies; $a=b=0$ gives only the origin.
+
+### 6.1.2 General form of an equation of a circle
+
+Theorem 2: the general equation has equal nonzero coefficients of $x^2,y^2$ and no $xy$ term. Divide by their common coefficient first:
 
 $$
-x^2 (\cos^2 \theta + \sin^2 \theta) + y^2 (\sin^2 \theta + \cos^2 \theta) = a^2 + b^2
+x^2+y^2+2gx+2fy+c=0.
 $$
 
-Since $\cos^2 \theta + \sin^2 \theta = 1$, we obtain:
+Complete both squares:
 
 $$
-x^2(1) + y^2(1) = a^2 + b^2 \quad \text{or} \quad x^2 + y^2 = \left(\sqrt{a^2 + b^2}\right)^2
+(x+g)^2+(y+f)^2=g^2+f^2-c.
 $$
 
-This is the equation of a circle with centre $(0, 0)$ and radius $\sqrt{a^2 + b^2}$.
+If the right side is positive, the centre is $(-g,-f)$ and radius $\sqrt{g^2+f^2-c}$. Zero gives a point and a negative value gives no real locus.
 
-### 6.1.2 General Form of an Equation of a Circle
+### 6.1.3 Working rule
 
-#### Theorem 2
+Normalize the squared terms, take the negative half of each linear coefficient as the centre, and compute the squared radius from the completed equation.
 
-The equation
+### Example 3
 
-$$
-x^2 + y^2 + 2gx + 2fy + c = 0 \qquad \dots(1)
-$$
+Find the centre and radius of $5x^2+5y^2+20x+25y+10=0$.
 
-where $g, f, c \in \mathbb{R}$ represents a circle.
-
-**Proof**
-
-Equation (1) can be written as:
-
-$$
-x^2 + 2gx + y^2 + 2fy = -c
-$$
-
-Completing the square for $x$ and $y$, we add $g^2 + f^2$ to both sides:
-
-$$
-(x^2 + 2gx + g^2) + (y^2 + 2fy + f^2) = g^2 + f^2 - c
-$$
-
-$$
-(x + g)^2 + (y + f)^2 = g^2 + f^2 - c
-$$
-
-Alternatively, this can be written as:
-
-$$
-[x - (-g)]^2 + [y - (-f)]^2 = \left(\sqrt{g^2 + f^2 - c}\right)^2
-$$
-
-which is the general form of the equation of a circle with centre $(-g, -f)$ and radius $r = \sqrt{g^2 + f^2 - c}$, provided $g^2 + f^2 - c > 0$.
-
-Hence equation (1) represents a circle under the condition $g^2 + f^2 - c > 0$.
-
-> **Note**
-> 1. If $g^2 + f^2 - c = 0$, equation (1) represents a **point circle** with centre $(-g, -f)$.
-> 2. If $g^2 + f^2 - c < 0$, equation (1) represents no real locus (an **imaginary circle**).
-
-### 6.1.3 Working Rule to Find the Centre and Radius of a Circle in General Form
-
-To find the centre and radius of a circle from its general equation, follow these steps:
-
-- **Step 1:** If necessary, make the coefficients of $x^2$ and $y^2$ equal to 1 by dividing the entire equation by the common coefficient of $x^2$ and $y^2$.
-- **Step 2:**
-  $$
-  \text{Centre of the circle} = \left(-\frac{\text{coefficient of } x}{2}, -\frac{\text{coefficient of } y}{2}\right) = (-g, -f)
-  $$
-- **Step 3:**
-  $$
-  \text{Radius of the circle} = \sqrt{\left(\frac{\text{coefficient of } x}{2}\right)^2 + \left(\frac{\text{coefficient of } y}{2}\right)^2 - \text{constant term}} = \sqrt{g^2 + f^2 - c}
-  $$
-
-#### Example 3
-
-Equation $5x^2 + 5y^2 + 20x + 25y + 10 = 0$ represents a circle. Find its centre and radius.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-3-prompt.svg" alt="Given circle geometry for Example 3; determine the requested equation."}
 
 **Solution**
 
-Dividing both sides by 5:
-
 $$
-x^2 + y^2 + 4x + 5y + 2 = 0 \qquad \dots(i)
+x^2+y^2+4x+5y+2=0
 $$
 
-Equation $(i)$ is the general form of the equation of a circle. Comparing with the standard general form:
-
 $$
-x^2 + y^2 + 2gx + 2fy + c = 0 \qquad \dots(ii)
+(x+2)^2+\left(y+\frac52\right)^2=\frac{33}{4}
 $$
 
-we obtain:
-
 $$
-2g = 4 \implies g = 2, \quad 2f = 5 \implies f = \frac{5}{2}, \quad c = 2
+\boxed{C=\left(-2,-\frac52\right),\quad r=\frac{\sqrt{33}}2}
 $$
 
-Therefore, the centre is:
+:::practice-question{group="exercise-6-1" number="2"}
 
-$$
-(-g, -f) = \left(-2, -\frac{5}{2}\right)
-$$
+### Example 4
 
-The radius is given by:
+A moving point has sum of squared distances from $A(1,1)$ and $B(2,2)$ equal to $4$. Prove that its locus is a circle.
 
-$$
-\text{Radius} = \sqrt{g^2 + f^2 - c} = \sqrt{(2)^2 + \left(\frac{5}{2}\right)^2 - 2} = \sqrt{4 + \frac{25}{4} - 2} = \sqrt{2 + \frac{25}{4}} = \sqrt{\frac{33}{4}} = \frac{\sqrt{33}}{2}
-$$
-
-Thus, the given equation represents a circle with centre $\left(-2, -\frac{5}{2}\right)$ and radius $\frac{\sqrt{33}}{2}$.
-
-#### Example 4
-
-A point moves so that the sum of the squares of its distances from two points $A(1, 1)$ and $B(2, 2)$ is equal to 4. Prove that its locus is a circle.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-4-prompt.svg" alt="Given circle geometry for Example 4; determine the requested equation."}
 
 **Solution**
 
-Let the moving point be $P(x, y)$. Then the geometric condition is:
-
 $$
-|\overline{PA}|^2 + |\overline{PB}|^2 = 4
-$$
-
-Using the distance formula:
-
-$$
-\left(\sqrt{(x - 1)^2 + (y - 1)^2}\right)^2 + \left(\sqrt{(x - 2)^2 + (y - 2)^2}\right)^2 = 4
+(x-1)^2+(y-1)^2+(x-2)^2+(y-2)^2=4
 $$
 
 $$
-(x - 1)^2 + (y - 1)^2 + (x - 2)^2 + (y - 2)^2 = 4 \qquad \text{(Simplifying)}
-$$
-
-Expanding:
-
-$$
-(x^2 - 2x + 1) + (y^2 - 2y + 1) + (x^2 - 4x + 4) + (y^2 - 4y + 4) = 4
-$$
-
-Collecting like terms:
-
-$$
-2x^2 + 2y^2 - 6x - 6y + 10 = 4
-$$
-
-Dividing both sides by 2:
-
-$$
-x^2 + y^2 - 3x - 3y + 5 = 2
-$$
-
-Subtracting 2 from both sides:
-
-$$
-x^2 + y^2 - 3x - 3y + 3 = 0
-$$
-
-Comparing with the general equation: $2g = -3 \implies g = -\frac{3}{2}$, $2f = -3 \implies f = -\frac{3}{2}$, $c = 3$.
-
-It represents a circle with centre $\left(\frac{3}{2}, \frac{3}{2}\right)$ and radius:
-
-$$
-r = \sqrt{\left(-\frac{3}{2}\right)^2 + \left(-\frac{3}{2}\right)^2 - 3} = \sqrt{\frac{9}{4} + \frac{9}{4} - 3} = \sqrt{\frac{18 - 12}{4}} = \frac{\sqrt{6}}{2}
-$$
-
-### 6.1.4 Equation of a Circle with Given End points of a Diameter
-
-Let $A(x_1, y_1)$ and $B(x_2, y_2)$ be the end points of the diameter. Let $P(x, y)$ be any point on the circle.
-
-From plane geometry, the angle subtended by a diameter at any point on the circle is a right angle. Therefore:
-
-$$
-\angle APB = 90^\circ
-$$
-
-Thus, the lines $\overline{AP}$ and $\overline{BP}$ are perpendicular to each other.
-
-The slope of $\overline{AP}$ is $m_1 = \dfrac{y - y_1}{x - x_1}$ and the slope of $\overline{BP}$ is $m_2 = \dfrac{y - y_2}{x - x_2}$.
-
-Using the condition for perpendicularity of two lines, $m_1 \cdot m_2 = -1$, we obtain:
-
-$$
-\frac{y - y_1}{x - x_1} \cdot \frac{y - y_2}{x - x_2} = -1
-$$
-
-Multiplying both sides by $(x - x_1)(x - x_2)$ gives:
-
-$$
-(y - y_1)(y - y_2) = -(x - x_1)(x - x_2)
+x^2+y^2-3x-3y+3=0
 $$
 
 $$
-(x - x_1)(x - x_2) + (y - y_1)(y - y_2) = 0
+\boxed{\left(x-\frac32\right)^2+\left(y-\frac32\right)^2=\frac32}
 $$
 
-This is the required equation of the circle.
+### 6.1.4 Equation from endpoints of a diameter
 
-> **Do You Know?**
-> A circle has the maximum area for a given perimeter among all closed shapes.
+![The angle subtended by the diameter is a right angle.](/academy/12th/math/06-conic-section/figures/circle-diameter.svg)
 
-### 6.1.5 Equations of Circles Determined by Given Conditions
+Let endpoints be $A(x_1,y_1), B(x_2,y_2)$. The dot product $(P-A)\cdot(P-B)=0$ holds at every circle point, including the endpoints, giving
 
-The general equation of a circle $x^2 + y^2 + 2gx + 2fy + c = 0$ contains three independent constants $g, f$ and $c$. These can be determined if the equation satisfies three given conditions. We will discuss four different cases.
+$$
+(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0.
+$$
 
-#### Case-1: A Circle Passing through Three Non-collinear Points
+Equivalently use the midpoint as centre and half the endpoint distance as radius.
 
-If three non-collinear points through which a circle passes are given, we can find the three independent constants $g, f$ and $c$ in the general equation.
+:::practice-question{group="exercise-6-1" number="1"}
 
-> **Do You Know?**
-> Infinitely many circles can pass through two points, but exactly one circle passes through three non-collinear points.
-> The equation of the circle in case of 3 non-collinear points $(x_1, y_1)$, $(x_2, y_2)$ and $(x_3, y_3)$ is given by the determinant:
-> $$
-> \begin{vmatrix} x^2 + y^2 & x & y & 1 \\ x_1^2 + y_1^2 & x_1 & y_1 & 1 \\ x_2^2 + y_2^2 & x_2 & y_2 & 1 \\ x_3^2 + y_3^2 & x_3 & y_3 & 1 \end{vmatrix} = 0
-> $$
+### 6.1.5 Equations of circles determined by given conditions
 
-#### Example 5
+Three independent conditions determine the three unknown general-form coefficients, but tangency conditions may lead to multiple circles.
 
-Find the equation of the circle passing through the points $(-3, 3), (-1, 5)$ and $(5, 1)$.
+#### Case 1: Three noncollinear points
+
+The centre must be the intersection of the perpendicular bisectors of two chords. This can be calculated by equating squared distances, which cancels the quadratic terms in the unknown centre.
+
+### Example 5
+
+Find the circle passing through $(-3,3)$, $(-1,5)$ and $(5,1)$.
+
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-5-prompt.svg" alt="Given circle geometry for Example 5; determine the requested equation."}
 
 **Solution**
 
-Let the equation of the circle be:
+Let $C(h,k)$ be the centre. Equating its squared distances to all three given points eliminates $h^2+k^2$.
 
 $$
-x^2 + y^2 + 2gx + 2fy + c = 0 \quad \dots(A)
+\begin{cases}4h+4k=8\\16h-4k=8\end{cases}
 $$
 
-Since the circle passes through $(-3, 3)$:
+Solve the simultaneous equations, then calculate the squared distance to any given point.
 
 $$
-(-3)^2 + (3)^2 + 2g(-3) + 2f(3) + c = 0 \implies -6g + 6f + c + 18 = 0 \quad \dots(1)
-$$
-
-Since the circle passes through $(-1, 5)$:
-
-$$
-(-1)^2 + (5)^2 + 2g(-1) + 2f(5) + c = 0 \implies -2g + 10f + c + 26 = 0 \quad \dots(2)
-$$
-
-Since the circle passes through $(5, 1)$:
-
-$$
-(5)^2 + (1)^2 + 2g(5) + 2f(1) + c = 0 \implies 10g + 2f + c + 26 = 0 \quad \dots(3)
-$$
-
-Subtracting equation (2) from equation (1):
-
-$$
-(-6g + 6f + c + 18) - (-2g + 10f + c + 26) = 0
+C=\left(\frac{4}{5},\frac{6}{5}\right),\quad r^2=\frac{442}{25}
 $$
 
 $$
--4g - 4f - 8 = 0 \implies g + f + 2 = 0 \quad \dots(4)
-$$
-
-Subtracting equation (3) from equation (2):
-
-$$
-(-2g + 10f + c + 26) - (10g + 2f + c + 26) = 0
+\boxed{\left(x-\frac{4}{5}\right)^2+\left(y-\frac{6}{5}\right)^2=\frac{442}{25}}
 $$
 
 $$
--12g + 8f = 0 \implies 3g - 2f = 0 \quad \dots(5)
+\boxed{5x^2+5y^2-8x-12y-78=0}
 $$
 
-From equation (4), $g = -f - 2$. Substituting into equation (5):
+:::practice-question{group="exercise-6-1" number="3"}
 
-$$
-3(-f - 2) - 2f = 0 \implies -3f - 6 - 2f = 0 \implies -5f = 6 \implies f = -\frac{6}{5}
-$$
+:::practice-question{group="exercise-6-1" number="4"}
 
-Substituting $f = -\frac{6}{5}$ into equation (5):
+#### Case 2: Two points and the centre on a given line
 
-$$
-3g - 2\left(-\frac{6}{5}\right) = 0 \implies 3g = -\frac{12}{5} \implies g = -\frac{4}{5}
-$$
+The centre is on the given line and on the perpendicular bisector of the chord. Those two line equations determine it whenever they intersect uniquely.
 
-Substituting $g = -\frac{4}{5}$ and $f = -\frac{6}{5}$ into equation (1):
+### Example 6
 
-$$
--6\left(-\frac{4}{5}\right) + 6\left(-\frac{6}{5}\right) + c + 18 = 0 \implies \frac{24}{5} - \frac{36}{5} + c + 18 = 0
-$$
+A circle with centre on the y-axis passes through the origin and $(a,b)$. Find its equation.
 
-$$
--\frac{12}{5} + c + 18 = 0 \implies c = \frac{12}{5} - 18 = -\frac{78}{5}
-$$
-
-Thus, the required equation of the circle is:
-
-$$
-x^2 + y^2 + 2\left(-\frac{4}{5}\right)x + 2\left(-\frac{6}{5}\right)y - \frac{78}{5} = 0
-$$
-
-Multiplying both sides by 5:
-
-$$
-5x^2 + 5y^2 - 8x - 12y - 78 = 0
-$$
-
-#### Case-2: A Circle Passing through Two Points and Having its Centre on a Given Line
-
-#### Example 6
-
-A circle with its centre on $y$-axis passes through the origin and the point $(a, b)$. Find its equation.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-6-prompt.svg" alt="Given circle geometry for Example 6; determine the requested equation."}
 
 **Solution**
 
-Since the circle passes through the origin and has its centre on the $y$-axis, the centre is of the form $(0, r)$, where $r$ is the radius (distance from centre to origin).
-
-The circle also passes through $(a, b)$. Therefore, the distance from the centre $(0, r)$ to $(a, b)$ equals the radius $r$:
+Write centre $(0,k)$, so $r=|k|$. Equate $k^2=a^2+(b-k)^2$.
 
 $$
-r = \sqrt{(a - 0)^2 + (b - r)^2}
+2bk=a^2+b^2\quad\Longrightarrow\quad k=\frac{a^2+b^2}{2b}\quad (b\ne0).
 $$
 
-Squaring both sides:
-
 $$
-r^2 = a^2 + (b - r)^2 = a^2 + b^2 - 2br + r^2 \implies 2br = a^2 + b^2 \implies r = \frac{a^2 + b^2}{2b}, \quad (b \neq 0)
+\boxed{b(x^2+y^2)-(a^2+b^2)y=0}
 $$
 
-The equation of the circle with centre $(0, r)$ and radius $r$ is:
+If $b=0$ and $a
+e0$, no such circle exists. If $a=b=0$, the two supplied points are identical and the centre is not uniquely determined.
 
-$$
-(x - 0)^2 + (y - r)^2 = r^2 \implies x^2 + y^2 - 2yr = 0
-$$
+:::practice-question{group="exercise-6-1" number="5"}
 
-Substituting $r = \dfrac{a^2 + b^2}{2b}$:
+:::practice-question{group="exercise-6-1" number="9"}
 
-$$
-x^2 + y^2 - 2y\left(\frac{a^2 + b^2}{2b}\right) = 0
-$$
+#### Case 3: Two points and a tangent at one of them
 
-Multiplying through by $b$:
+![The centre-to-contact radius is perpendicular to the tangent.](/academy/12th/math/06-conic-section/figures/circle-tangency-condition.svg)
 
-$$
-b(x^2 + y^2) - (a^2 + b^2)y = 0
-$$
+The normal at the contact point must pass through the centre. Intersect that normal with the chord's perpendicular bisector.
 
-#### Case 3: A Circle Passing through Two Points and having Tangent at One of These Points
+### Example 7
 
-#### Example 7
+Find the circle passing through $(1,2)$ and touching $x-2y+4=0$ at $(2,3)$.
 
-Find the equation of the circle passing through $(1, 2)$ and touching the line $x - 2y + 4 = 0$ at $(2, 3)$.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-7-prompt.svg" alt="Given circle geometry for Example 7; determine the requested equation."}
 
 **Solution**
 
-Let the equation of the circle be:
+Write centre $(h,k)$. The normal at $(2,3)$ is $2h+k=7$, and equal squared distances give $h+k=4$.
 
 $$
-x^2 + y^2 + 2gx + 2fy + c = 0 \quad \dots(A)
+h=3,\quad k=1
 $$
 
-Through $(1, 2)$:
+The squared distance from the centre to the given point determines the radius.
 
 $$
-1^2 + 2^2 + 2g(1) + 2f(2) + c = 0 \implies 2g + 4f + c + 5 = 0 \quad \dots(1)
+C=\left(3,1\right),\quad r^2=5
 $$
 
-Through $(2, 3)$:
-
 $$
-2^2 + 3^2 + 2g(2) + 2f(3) + c = 0 \implies 4g + 6f + c + 13 = 0 \quad \dots(2)
+\boxed{\left(x-3\right)^2+\left(y-1\right)^2=5}
 $$
 
-The given line $x - 2y + 4 = 0$ has slope $m = \frac{1}{2}$. The normal through $(2, 3)$ has slope $m' = -2$.
-
-Equation of normal line:
-
 $$
-y - 3 = -2(x - 2) \implies y - 3 = -2x + 4 \implies 2x + y - 7 = 0
+\boxed{x^2+y^2-6x-2y+5=0}
 $$
 
-This line being a normal through $(2, 3)$ passes through the centre $(-g, -f)$ of the circle. Therefore:
+:::practice-question{group="exercise-6-1" number="6"}
+
+:::practice-question{group="exercise-6-1" number="8"}
+
+:::practice-question{group="exercise-6-1" number="12"}
+
+#### Case 4: Two points and an unspecified contact point on a tangent line
+
+For centre $(h,k)$ and tangent $Ax+By+C=0$, its distance from the tangent equals the radius:
 
 $$
-2(-g) + (-f) - 7 = 0 \implies 2g + f = -7 \quad \dots(3)
+\frac{|Ah+Bk+C|}{\sqrt{A^2+B^2}}=r.
 $$
 
-Subtracting (2) from (1):
+Combine this with the equal-distance condition from the two points. A quadratic may give two valid centres; test each.
 
-$$
-[2g + 4f + c + 5] - [4g + 6f + c + 13] = 0 \implies -2g - 2f - 8 = 0 \implies g + f = -4 \implies f = -4 - g \quad \dots(4)
-$$
+### Example 8
 
-Substituting $f$ in (3):
+Find the circles through $A(3,4),B(3,-4)$ touching $x+2y+9=0$.
 
-$$
-2g + (-4 - g) = -7 \implies g - 4 = -7 \implies g = -3
-$$
-
-Then from (4):
-
-$$
-f = -4 - (-3) = -1
-$$
-
-Substituting the values of $f$ and $g$ in (1):
-
-$$
-2(-3) + 4(-1) + c + 5 = 0 \implies -6 - 4 + c + 5 = 0 \implies c = 5
-$$
-
-Substituting $g = -3, f = -1, c = 5$ into $(A)$, the required equation of the circle is:
-
-$$
-x^2 + y^2 - 6x - 2y + 5 = 0
-$$
-
-#### Case 4: A Circle Passing through Two Points and Touching a Given Line
-
-#### Example 8
-
-Find the equations of the circles passing through the points $A(3, 4)$ and $B(3, -4)$ and touching the line $x + 2y + 9 = 0$.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-8-prompt.svg" alt="Given circle geometry for Example 8; determine the requested equation."}
 
 **Solution**
 
-Let $O(h, k)$ be the centre of the required circle.
-
-Since $|\overline{OA}| = |\overline{OB}| \implies |\overline{OA}|^2 = |\overline{OB}|^2$:
+Equating distances to $A,B$ gives $k=0$. The squared radius is $(h-3)^2+16$.
 
 $$
-(h - 3)^2 + (k - 4)^2 = (h - 3)^2 + (k + 4)^2
+\frac{(h+9)^2}{5}=(h-3)^2+16
 $$
 
 $$
-(k - 4)^2 = (k + 4)^2 \implies k^2 - 8k + 16 = k^2 + 8k + 16 \implies 16k = 0 \implies k = 0
-$$
-
-Thus, the centre is $O(h, 0)$. The radius is:
-
-$$
-r = |\overline{OA}| = \sqrt{(h - 3)^2 + (0 - 4)^2} = \sqrt{(h - 3)^2 + 16}
-$$
-
-The distance from the centre $(h, 0)$ to the line $x + 2y + 9 = 0$ is:
-
-$$
-d = \frac{|h + 2(0) + 9|}{\sqrt{1^2 + 2^2}} = \frac{|h + 9|}{\sqrt{5}}
-$$
-
-Since the circle touches the line, this distance equals the radius $r$:
-
-$$
-\frac{|h + 9|}{\sqrt{5}} = \sqrt{(h - 3)^2 + 16}
-$$
-
-Squaring both sides:
-
-$$
-\frac{(h + 9)^2}{5} = (h - 3)^2 + 16
+(h-1)(h-11)=0
 $$
 
 $$
-h^2 + 18h + 81 = 5(h^2 - 6h + 9 + 16) = 5(h^2 - 6h + 25) = 5h^2 - 30h + 125
+\boxed{(x-1)^2+y^2=20}
 $$
 
 $$
-4h^2 - 48h + 44 = 0 \implies h^2 - 12h + 11 = 0
+\boxed{(x-11)^2+y^2=80}
 $$
 
-$$
-(h - 11)(h - 1) = 0 \implies h = 1 \quad \text{or} \quad h = 11
-$$
+![Two circles satisfying the same given point and tangent conditions.](/academy/12th/math/06-conic-section/figures/example-8-solved.svg)
 
-Thus, the centres of two circles are at $(1, 0)$ and $(11, 0)$.
+### Example 9
 
-- **For centre $(1, 0)$:**
-  $$
-  r = \sqrt{(1 - 3)^2 + 16} = \sqrt{4 + 16} = \sqrt{20}
-  $$
-  Equation of the circle:
-  $$
-  (x - 1)^2 + y^2 = 20
-  $$
+Find the equation of the circle touching the y-axis at a distance $3$ from the origin and cutting off an intercept of $8$ on the x-axis.
 
-- **For centre $(11, 0)$:**
-  $$
-  r = \sqrt{(11 - 3)^2 + 16} = \sqrt{64 + 16} = \sqrt{80}
-  $$
-  Equation of the circle:
-  $$
-  (x - 11)^2 + y^2 = 80
-  $$
-
-#### Example 9
-
-Find the equation of the circle which touches the $y$-axis at a distance of 3 units from the origin and cuts off an intercept of 8 units on the $x$-axis.
+:::question-visual{src="/academy/12th/math/06-conic-section/figures/example-9-prompt.svg" alt="Given circle geometry for Example 9; determine the requested equation."}
 
 **Solution**
 
-Let the point of tangency be $(0, 3)$. Since the circle touches the $y$-axis at this point, the centre lies on the horizontal line $y = 3$, and its $x$-coordinate is $\pm r$ where $r$ is the radius.
-
-Taking the centre to the right of the $y$-axis:
-Centre $C = (r, 3)$, radius $r$.
-
-Equation of the circle:
+Its centre has coordinates $(\pm r,\pm3)$ independently. The chord on the x-axis has half-length $4$; perpendicular distance from the centre to this axis is $3$.
 
 $$
-(x - r)^2 + (y - 3)^2 = r^2
+r^2=4^2+3^2=25
 $$
 
 $$
-(x^2 - 2rx + r^2) + (y^2 - 6y + 9) = r^2 \implies x^2 + y^2 - 2rx - 6y + 9 = 0
+\boxed{(x\pm5)^2+(y\pm3)^2=25}
 $$
 
-For intercept on the $x$-axis, set $y = 0$:
+There are four independent sign combinations.
 
-$$
-x^2 - 2rx + 9 = 0
-$$
+![The four possible centres by symmetry.](/academy/12th/math/06-conic-section/figures/example-9-solved.svg)
 
-Let the roots be $x_1, x_2$. Then:
+:::practice-question{group="exercise-6-1" number="7"}
 
-$$
-x_1 + x_2 = 2r, \quad x_1 x_2 = 9
-$$
+:::practice-question{group="exercise-6-1" number="10"}
 
-The intercept length is:
-
-$$
-|x_1 - x_2| = \sqrt{(x_1 + x_2)^2 - 4x_1x_2} = \sqrt{4r^2 - 36}
-$$
-
-Given that the intercept length is 8:
-
-$$
-\sqrt{4r^2 - 36} = 8 \implies 4r^2 - 36 = 64 \implies 4r^2 = 100 \implies r^2 = 25 \implies r = 5
-$$
-
-Thus, one circle with centre $(5, 3)$ and radius 5 is:
-
-$$
-(x - 5)^2 + (y - 3)^2 = 25
-$$
-
-By symmetry (tangency at $(0, -3)$ and centre on the left side of the $y$-axis), we obtain four circles:
-
-$$
-(x \pm 5)^2 + (y \pm 3)^2 = 25
-$$
-
-where the $\pm$ signs are independent.
+:::practice-question{group="exercise-6-1" number="11"}

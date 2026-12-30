@@ -1,8 +1,16 @@
 ---
 title: "Exercise 3.1 — Question 3 (xiii)"
-description: "Coming soon."
+description: "Original step-by-step integration solution."
+reference: "Class 12 Mathematics, Unit 3, printed pages 76–77"
 ---
 
-## Solution
-
-Coming soon.
+Let $u=\sqrt{x+2}$. Then $x=u^2-2$ and $dx=2u\,du$.
+$$
+\int\frac{1}{1+\sqrt{x+2}}\,dx
+=2\int\frac{u}{1+u}\,du
+=2\int\left(1-\frac1{1+u}\right)du.
+$$
+$$
+\boxed{2\sqrt{x+2}-2\ln(1+\sqrt{x+2})+C}.
+$$
+The real domain is $x\ge-2$, with the calculation on its interior.

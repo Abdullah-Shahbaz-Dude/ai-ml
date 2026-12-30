@@ -1,15 +1,32 @@
 ---
 title: "Exercise 1.1 — Question 5"
-description: "Find an equation of the function whose graph cuts x-axis at x = -1 and x = 1, and whose vertex is at (0, -2)."
+description: "Recover the quadratic from the two roots and vertex."
 ---
 
-::: {.callout-note collapse="true"}
-## Solution
+### Step-by-step solution
 
-### Explanation
+The two roots give
 
-:::sim{type="function-graph" expr="x^2" xmin="-5" xmax="5" ymin="-5" ymax="5" title="Graph"}
+$$
+y=a(x+1)(x-1).
+$$
+
+Use the specified vertex $(0,-2)$:
+
+$$
+-2=a(1)(-1)=-a\quad\Longrightarrow\quad a=2.
+$$
+
+:::important
+
+**Final answer**
+
+$$
+y=2(x+1)(x-1)=2x^2-2.
+$$
+
 :::
 
-*Add the detailed solution here.*
-:::
+![The parabola has roots −1 and 1, and a minimum at (0, −2).](/academy/12th/math/01-graphical-representation-of-functions/figures/q5.svg)
+
+The axis is halfway between $-1$ and $1$, hence $x=0$. With $a=2>0$, $(0,-2)$ is the minimum.

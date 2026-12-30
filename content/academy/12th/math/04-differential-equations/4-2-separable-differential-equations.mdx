@@ -1,140 +1,106 @@
 ---
-title: "4.2 Separable Differential Equations & Initial Value Problems"
-description: "General forms, initial value problems, separation of variables, and integration techniques for first-order first-degree differential equations."
+title: "4.2 Solution of First-Order and First-Degree Differential Equations"
+description: "Solutions, initial conditions, separable and homogeneous differential equations."
 order: 2
+exercise: "exercise-4-2"
 ---
 
 ## 4.2 Solution of First-Order and First-Degree Differential Equations
 
-The general form of a first-order, first-degree differential equation is:
+The equation $dy/dx=f(x,y)$ specifies the slope at each admissible point. One solution is a function whose derivative matches that slope for every input in an interval.
+
+![A family of curves satisfies the same derivative rule; a specified initial point selects one.](/academy/12th/math/04-differential-equations/figures/separable-slope-family.svg)
+
+A first-order, first-degree equation may be written as $M(x,y)dx+N(x,y)dy=0$. For example, $dy/dx=(x+y)/(y-x)$ becomes $(x+y)dx+(x-y)dy=0$; $dy/dx=-x/y$ becomes $x\,dx+y\,dy=0$ where the quotient is defined.
+
+An **initial value problem** includes a condition $y(x_0)=y_0$. A general solution contains an arbitrary constant; the initial value helps select a particular solution, where one exists.
+
+### 4.2.1 Separable Differential Equation
+
+If $y'=g(x)h(y)$, the variables can be separated:
+$$
+\frac{dy}{h(y)}=g(x)dx.
+$$
+Integrate both sides:
+$$
+\boxed{\int\frac{dy}{h(y)}=\int g(x)dx+C}.
+$$
+Before dividing by $h(y)$, check its zeros; any corresponding constant solution may be lost. The equation $y'=-x/y$ is separable, while $(x+y)/(y-x)$ is not.
+
+### Example 5
+
+Find the general solution of $x\,dx+y\,dy=0$.
+
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-5-prompt.svg" alt="Given direction field for Example 5; solution curve is not drawn."}
+
+**Solution**
+
+Move the $x$ term to the other side. Integrate $y\,dy=-x\,dx$, giving $y^2/2=-x^2/2+C_1$. Rename $2C_1$ as $C$.
 
 $$
-\frac{dy}{dx} = f(x, y)
+\boxed{x^2+y^2=C}
 $$
 
-where $f$ is a function of two variables $x$ and $y$, defined on some region of the $xy$-plane.
+:::practice-question{group="exercise-4-2" number="2"}
 
-It is always possible to write the equation in **differential form**:
+### Example 6
 
-$$
-M(x, y) \, dx + N(x, y) \, dy = 0
-$$
+Find the general solution of $x^2(2y+1)\dfrac{dy}{dx}-1=0$.
 
-where $M(x, y)$ and $N(x, y)$ are functions of $x$ and $y$.
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-6-prompt.svg" alt="Given direction field for Example 6; solution curve is not drawn."}
 
-*Examples:*
-1. $\dfrac{dy}{dx} = \dfrac{x+y}{y-x} \iff (x+y) \, dx + (x-y) \, dy = 0$
-2. $\dfrac{dy}{dx} = -\dfrac{x}{y} \iff x \, dx + y \, dy = 0$
+**Solution**
 
-### Solutions and Initial Value Problems (IVP)
-
-A **solution** of a differential equation is a function defined on an interval $I$ that satisfies the equation identically.
-
-- A condition specifying the value of the solution at a specific point:
-  $$
-  y = y_0 \quad \text{at } x = x_0, \quad \text{written as } y(x_0) = y_0
-  $$
-  is called an **initial value condition** (or one-point boundary condition).
-- A differential equation accompanied by an initial condition is called an **Initial Value Problem (IVP)**.
-
----
-
-## 4.2.1 Separable Differential Equation
-
-A first-order, first-degree differential equation is called **separable** if it can be written as:
+For admissible points $x\ne0$, $2y+1\ne0$, separate $(2y+1)dy=dx/x^2$. Integrate to give $y^2+y=-1/x+C$.
 
 $$
-\frac{dy}{dx} = g(x)h(y) \quad \text{or} \quad \frac{1}{h(y)} \, dy = g(x) \, dx
+\boxed{y^2+y+1/x=C}
 $$
 
-*Examples:*
-- $\dfrac{dy}{dx} = -\dfrac{x}{y}$ is separable because it can be written as $y \, dy = -x \, dx$.
-- $\dfrac{dy}{dx} = \dfrac{x+y}{y-x}$ is **not** separable.
+:::practice-question{group="exercise-4-2" number="6"}
 
-### Method to Solve a Separable Differential Equation
+### 4.2.2 Homogeneous Differential Equation
 
-1. Separate the variables so all $y$-terms and $dy$ are on one side, and all $x$-terms and $dx$ are on the other:
-   $$
-   \frac{1}{h(y)} \, dy = g(x) \, dx
-   $$
-2. Integrate both sides:
-   $$
-   \int \frac{1}{h(y)} \, dy = \int g(x) \, dx
-   $$
-3. Simplify and combine constants of integration into a single arbitrary constant $C$ to obtain the **general solution**.
+A homogeneous first-order equation can be written as $y'=F(y/x)$. At points on the same ray from the origin, the slope depends on the common ratio, not absolute distance.
 
----
+![Two points on each ray from the origin share the ratio y/x.](/academy/12th/math/04-differential-equations/figures/homogeneous-ratio-rays.svg)
 
-#### Example 2
+For instance, $(x^3+xy^2)/(y^3-x^2y)=[1+(y/x)^2]/[(y/x)^3-(y/x)]$. In contrast, $x+y$ cannot be expressed solely in terms of $y/x$.
 
-Find the general solution of the differential equation:
+Put $v=y/x$, or $y=vx$. Differentiation gives $y'=v+xv'$. Then
+$$
+v+xv'=F(v),\qquad \frac{dv}{F(v)-v}=\frac{dx}{x}.
+$$
+Integrate and substitute back. First keep any constant ratios $F(v)=v$ separately; they correspond to straight-line solutions $y=vx$. Use intervals where the original equation and the substitution are defined.
+
+### Example 7
+
+Find the general solution of $\dfrac{dy}{dx}=\dfrac{x+y}{y-x}$.
+
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-7-prompt.svg" alt="Given direction field for Example 7; solution curve is not drawn."}
+
+**Solution**
+
+Use $v=y/x$ for $x\ne0$. Then $v+xv\prime=(1+v)/(v-1)$, hence $xv\prime=(-v^2+2v+1)/(v-1)$. Separating and integrating gives $-\tfrac12\ln|-v^2+2v+1|=\ln|x|+C_1$. Multiply after exponentiating and restore $v=y/x$. The constant can be zero too: when $v=1\pm\sqrt2$, the omitted straight-line solutions satisfy the original equation.
 
 $$
-x \, dx + y \, dy = 0
+\boxed{x^2+2xy-y^2=C}
 $$
 
-**Solution:**
+:::practice-question{group="exercise-4-2" number="14"}
 
-The given differential equation is separable. Separate the variables:
+### Example 8
 
-$$
-y \, dy = -x \, dx
-$$
+Solve $x\sin(y/x)dy-[y\sin(y/x)-x]dx=0$.
 
-Integrating both sides:
+:::question-visual{src="/academy/12th/math/04-differential-equations/figures/example-8-prompt.svg" alt="Given direction field for Example 8; solution curve is not drawn."}
 
-$$
-\int y \, dy = -\int x \, dx
-$$
-$$
-\frac{y^2}{2} = -\frac{x^2}{2} + c \implies y^2 = -x^2 + 2c
-$$
+**Solution**
 
-Since the constant $c$ is arbitrary, renaming $2c = C$:
+Let $v=y/x$. Divide by $x\sin v$ on admissible intervals to get $v+xv\prime=v-1/\sin v$. Thus $-\sin v\,dv=dx/x$. Integrate and restore the original variables.
 
 $$
-x^2 + y^2 = C
+\boxed{\cos(y/x)=\ln|x|+C}
 $$
 
-Hence, the general solution represents a family of concentric circles centered at the origin.
-
----
-
-#### Example 3
-
-Find the general solution for the differential equation:
-
-$$
-x^2(2y + 1)\frac{dy}{dx} - 1 = 0
-$$
-
-**Solution:**
-
-Isolate $\frac{dy}{dx}$:
-
-$$
-\frac{dy}{dx} = \frac{1}{x^2(2y + 1)}
-$$
-
-Separating variables:
-
-$$
-(2y + 1) \, dy = \frac{1}{x^2} \, dx = x^{-2} \, dx
-$$
-
-Integrating both sides:
-
-$$
-\int (2y + 1) \, dy = \int x^{-2} \, dx
-$$
-$$
-2\frac{y^2}{2} + y = \frac{x^{-1}}{-1} + C \implies y^2 + y = -\frac{1}{x} + C
-$$
-
-Rearranging:
-
-$$
-y^2 + y + \frac{1}{x} = C
-$$
-
-where $C$ is an arbitrary constant.
+:::practice-question{group="exercise-4-2" number="13"}

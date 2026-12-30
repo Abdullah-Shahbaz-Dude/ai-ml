@@ -1,8 +1,31 @@
 ---
-title: "Exercise 2 7 — Question 3 (Solution)"
-description: "Worked solution for question 3."
+title: "Exercise 2.7 — Question 3 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed page 70"
 ---
 
-## Solution
+## Use consistent units and minimize surface area
 
-### Question\n\nA closed cylindrical tank is to be constructed to hold $54\pi$ liters of water. Find the dimensions that minimize the construction cost of the tank.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+One litre is one cubic decimetre, so the volume is $54\pi\,\mathrm{dm^3}$. Let $r,h$ be measured in decimetres.
+
+$$
+\pi r^2h=54\pi\implies h=\frac{54}{r^2}.
+$$
+
+For a closed cylinder at uniform cost per area,
+
+$$
+S=2\pi r^2+2\pi rh=2\pi r^2+\frac{108\pi}{r}.
+$$
+
+$$
+S'=4\pi r-\frac{108\pi}{r^2}=0\implies r^3=27.
+$$
+
+The second derivative is $4\pi+216\pi/r^3>0$ for all $r>0$. The surface area also tends to infinity as $r$ becomes very small or very large, so the critical point is the minimum.
+
+$$
+\boxed{r=3\,\mathrm{dm},\quad h=6\,\mathrm{dm}}
+$$
+
+Equivalently, radius 30 cm and height 60 cm.

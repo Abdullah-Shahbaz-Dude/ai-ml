@@ -9,6 +9,12 @@ exercise: "exercise-2-1"
 
 ### Derivative of the Sine Function
 
+We already understand a derivative as the slope of a tangent. A sine curve rises through zero, flattens at its crest, falls through zero, and flattens again at its trough. Its slope is therefore not fixed: it changes with the angle.
+
+![Sine and cosine on the same axes, with small tangent segments on sine at x=0, π/2 and π showing slopes 1, 0 and −1.](/academy/12th/math/02-further-differentiation/figures/sine-and-derivative.svg)
+
+Notice that the heights of the cosine curve agree with these slopes. We will now prove why this agreement holds everywhere, not just at three selected angles.
+
 While finding derivatives of trigonometric functions, we assume that the angle is measured in radians. To calculate the derivative of $f(x) = \sin x$.
 
 Here, $f(x+h) = \sin(x+h)$, and
@@ -45,6 +51,16 @@ $$
 \frac{d}{dx}(\cos x) = -\sin x.
 $$
 
+:::details{title="Check your cosine proof"}
+Use the identity $\cos(x+h)-\cos x=-2\sin(x+h/2)\sin(h/2)$ in the difference quotient:
+
+$$
+\lim_{h\to0}\frac{\cos(x+h)-\cos x}{h}
+=-\lim_{h\to0}\sin(x+h/2)\frac{\sin(h/2)}{h/2}
+=-\sin x.
+$$
+:::
+
 #### The derivative of the sine function is the cosine function
 $$
 \frac{d}{dx}(\sin x) = \cos x
@@ -56,10 +72,17 @@ $$
 
 After finding derivatives of $\sin x$ and $\cos x$ by definition, the derivatives of the remaining trigonometric functions can be found using product rule and quotient rule of differentiation.
 
-#### Example 1
-Find $f'(x)$ if $f(x) = \tan x$ (By using definition)
+### Example 1
 
-**Solution:** $f(x) = \tan x = \frac{\sin x}{\cos x}$
+Find $f'(x)$ if $f(x)=\tan x$.
+
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-1-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 1. No derivative or solution is labeled."}
+
+**Solution**
+
+The textbook uses the quotient rule, writing tangent as sine divided by cosine.
+
+$f(x) = \tan x = \frac{\sin x}{\cos x}$
 
 Differentiating w.r.t. '$x$', we have
 
@@ -92,15 +115,26 @@ Thus, $\frac{d}{dx}(\tan x) = \sec^2 x$.
 (v) $\frac{d}{dx}(\sec x) = \sec x \tan x$  
 (vi) $\frac{d}{dx}(\csc x) = -\csc x \cot x$
 
+These formulas hold wherever the original trigonometric function is defined.
+
+:::practice-question{group="exercise-2-1" number="1"}
+
 ---
 
-#### Example 2
+### Example 2
+
 Find $\frac{dy}{dx}$ if $y = x^2 \csc x$
 
-**Solution:** $y = x^2 \csc x$
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-2-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 2. No derivative or solution is labeled."}
+
+**Solution**
+
+$y = x^2 \csc x$
 
 Differentiating w.r.t. '$x$'
 
 $$
 \frac{dy}{dx} = (x^2)' \csc x + x^2 (\csc x)' = 2x \csc x + x^2 (-\csc x \cot x) = x \csc x(2 - x \cot x)
 $$
+
+:::practice-question{group="exercise-2-1" number="2"}

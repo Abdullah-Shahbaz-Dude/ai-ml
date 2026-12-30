@@ -1,746 +1,191 @@
 ---
 title: "1.1 Graph of Quadratic Function Using Factors"
-description: "The Master Guide to Quadratic Functions & Graphical Analysis: Method to sketch using linear factors, axis of symmetry, vertex determination, discriminant analysis, worked examples, and complete exercise solutions."
+description: "Sketch a parabola using its factors, intercepts, vertex and end behaviour. Includes textbook Examples 1–2 and visual reasoning."
 order: 1
-exercise: "exercise-1-1"
+exercise: false
 ---
 
-::: {.callout-note}
+## 1.1 Graph of Quadratic Function Using Factors
 
-### Interactive Pedagogical Layout
+You know that a quadratic function $f(x)=ax^2+bx+c$, where $a\ne0$, has a parabolic graph. But what if you could sketch it without calculating many points? A factorized equation already tells you where the curve reaches the horizontal axis.
 
-In this guide:
+Start with
 
-- **The Interactive Graphs and visual coordinate models are displayed directly** on the page so you can immediately inspect the curvature, vertex, roots, and symmetry of each parabola.
-- **The detailed step-by-step solutions are placed inside collapsible dropdown boxes** (`collapse="true"`). This allows you to work through each problem independently first, and then expand to check your derivation.
-  :::
+$$
+f(x)=a(x-h)(x-k),\qquad a\ne0,\quad h\le k.
+$$
 
----
+The condition $h\le k$ is only a convention: name the smaller root first. Swapping the factors does not change their product or the curve.
 
-# MODULE 1: Foundations of Quadratic Functions
+### Why do the factors give the roots?
 
-## 1.1 What is a Quadratic Function?
+Every point on the $x$-axis has height $f(x)=0$. Because a product of nonzero real numbers cannot equal zero, one of the linear factors must vanish:
 
-A **quadratic function** is a polynomial function of degree **2**. The name originates from the Latin word **_quadratus_** (meaning "square") because the variable is squared ($x^2$).
+$$
+a(x-h)(x-k)=0
+\quad\Longrightarrow\quad x=h\quad\text{or}\quad x=k.
+$$
 
-### Basic Formula
+**Can the same factor occur twice?** Compare these two graphs. On the left the factors have different roots; on the right both factors have the same root. Look at what happens where each curve meets the $x$-axis.
 
-$$ \boxed{f(x) = ax^2 + bx + c \quad \text{or} \quad y = ax^2 + bx + c} \quad (a \neq 0) $$
+![A parabola with roots 1 and 3 crosses the horizontal axis twice; a parabola with repeated root 2 touches without crossing.](/academy/12th/math/01-graphical-representation-of-functions/figures/root-cases.svg)
 
-- **Leading Coefficient $a$:** Determines opening direction ($a > 0 \implies \cup$ opens upward; $a < 0 \implies \cap$ opens downward) and vertical stretch/compression ($|a| > 1$ narrower; $|a| < 1$ wider).
-- **Linear Coefficient $b$:** In combination with $a$, shifts the parabola horizontally and vertically.
-- **Constant Term $c$:** The **$y$-intercept** $(0, c)$, where $x = 0$.
+The first graph crosses the axis at two distinct roots ($h<k$). In the second, the two roots coincide ($h=k$), so the function has the form $f(x)=a(x-h)^2$. The square is never negative, and the function cannot change sign as it passes through its repeated root; the curve only touches the axis there. Reversing the sign of $a$ reflects either graph across the horizontal axis.
 
----
+This observation gives us two cases for sketching the quadratic: distinct linear factors and a repeated linear factor.
 
-## 1.2 Anatomy of a Parabola $(x^2)$
+### Case I: Two distinct linear factors ($h<k$)
 
-The graph of every quadratic function is a smooth, symmetric curve called a **parabola**.
+Read the quadratic in four steps:
 
-$$ \boxed{ax^2 + bx + c } \quad (a \neq 0) $$
+1. **Intercepts on the $x$-axis:** $(h,0)$ and $(k,0)$.
+2. **Vertex:** because a parabola is symmetric, its turning point lies halfway between its roots. Let $m=\dfrac{h+k}{2}$. The vertex is $(m,f(m))$ and the vertical axis of symmetry is $x=m$.
+3. **Opening and end behaviour:** if $a>0$, both ends rise as $x\to\pm\infty$; if $a<0$, both fall.
+4. **Intercept on the $y$-axis:** substitute $x=0$ to obtain $(0,ahk)$.
 
-:::sim{type="quadratic-anatomy"}
-:::
+:::details{title="Why is the axis of symmetry the midpoint?"}
 
----
+Let $m=\dfrac{h+k}{2}$ and $d=\dfrac{k-h}{2}$, so $h=m-d$ and $k=m+d$. For any real displacement $t$,
 
-### The Three Outfits of a Parabola
+$$
+f(m+t)=a(t+d)(t-d)=a(t^2-d^2)=f(m-t).
+$$
 
-Every quadratic function is the **exact same parabola** wearing one of three different algebraic outfits—each outfit is built to make a different feature effortless to read:
-
-| Form                 | Equation              | Instant Superpower (What You Read at a Glance)                                   |
-| :------------------- | :-------------------- | :------------------------------------------------------------------------------- |
-| **1. Standard Form** | $y = ax^2 + bx + c$   | Direction & width ($a$), **$y$-intercept $(0, c)$**, ready for Quadratic Formula |
-| **2. Vertex Form**   | $y = a(x - h)^2 + k$  | **Vertex $(h, k)$**, axis of symmetry $x = h$, max/min value $k$                 |
-| **3. Factored Form** | $y = a(x - h)(x - k)$ | **$x$-intercepts $(h, 0)$ & $(k, 0)$**, midpoint axis $x_v = \frac{h+k}{2}$      |
-
----
-
-## Standard Form: $y = ax^2 + bx + c$
-
-**What it tells you immediately:**
-
-- **$a$ (Leading Coefficient):** Opens upward ($\cup$) if $a > 0$, downward ($\cap$) if $a < 0$; larger $|a|$ makes it narrower.
-- **$c$ (Constant Term):** Plugging $x = 0$ kills the $x$ terms, so **$(0, c)$ is always the $y$-intercept**.
-- **Best used for:** Finding $y$-intercepts, using the Quadratic Formula $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, or computing the discriminant $\Delta = b^2 - 4ac$.
-
-**Example:**
-If you have the equation $3x^2 = 5x - 2$, rewrite it in standard form by moving all terms to one side so it equals zero:
-
-$$ 3x^2 - 5x + 2 = 0 $$
-
-Here, $a = 3$, $b = -5$, and $c = 2$.
-
-::: {.callout-note collapse="true"}
-
-### Why Does $x^2$ Curve Into a U-Shape Instead of a Straight Line? (Intuition & Analogy)
-
-With a straight line like $y = 2x$, doubling $x$ just doubles $y$ at a steady pace.  
-With $y = x^2$, **two magical things happen**:
-
-1. **Squaring erases minus signs:** $(-3)^2 = +9$ and $(+3)^2 = +9$. So $3$ steps left and $3$ steps right sit at the **exact same height**! That's why every parabola is **mirror-symmetric**.
-2. **Growth speeds up as you walk away from the center:** Walking from $x=0$ to $1$ raises height by $1$, from $1$ to $2$ raises it by $3$, from $2$ to $3$ raises it by $5$. That accelerating climb bends the line into a smooth curve!
-
-> **Real-World Analogy — Basketball Shot vs. Suspension Bridge:**
->
-> - **Negative $a$ ($a < 0$, $\cap$ shape):** Throw a basketball toward a hoop. Gravity pulls it back down, so it rises to a **peak** (maximum height) and curves back to the ground.
-> - **Positive $a$ ($a > 0$, $\cup$ shape):** Hang a heavy chain between two poles (or look at a satellite dish). It dips to a **lowest valley** (minimum height) and curves back up on both sides.
+Equal distances to the left and right of $m$ give equal heights. Also, $f(m)=-ad^2$, so this is the minimum when $a>0$ and the maximum when $a<0$.
 
 :::
 
-::: {.callout-proof collapse="true"}
+### Case II: One repeated linear factor ($h=k$)
 
-### Standard Form Tool 1: Axis of Symmetry $x = -\frac{b}{2a}$ (Mirror Line & 3 Proofs)
+$$
+f(x)=a(x-h)^2.
+$$
 
-In Standard Form ($y = ax^2 + bx + c$), you don't have to factorize first to find the center line of the parabola—the formula **$x = -\frac{b}{2a}$** jumps straight to the vertical mirror line that splits the curve into two identical halves!
+The only $x$-intercept is $(h,0)$, which is also the vertex. The axis of symmetry is $x=h$ and the $y$-intercept is $(0,ah^2)$. Choose the opening by the sign of $a$ as before.
 
-:::sim{type="function-graph" expr="x^2-4\*x+3" labels="y = x^2 - 4x + 3" xmin="-1" xmax="5" ymin="-2" ymax="5" xsym="2" color="#0284c7" title="Mirror Line Example: y = x² − 4x + 3 → x = -(-4)/2(1) = 2" points="(1,0):(1, 0)|#dc2626; (3,0):(3, 0)|#dc2626; (2,-1):Vertex (2, -1)|#2563eb"}
+:::tip
+
+**Practical habit.** Read the sign inside a factor by setting the factor equal to zero: $x+2=0$ gives $x=-2$, not $x=2$.
+
 :::
 
-**Proof 1 — Midpoint of the Two Roots (Algebra):**
-$$ x*1 = \frac{-b + \sqrt{b^2 - 4ac}}{2a}, \qquad x_2 = \frac{-b - \sqrt{b^2 - 4ac}}{2a} $$
-$$ x*{\text{mid}} = \frac{x_1 + x_2}{2} = \frac{1}{2}\left(\frac{-2b}{2a}\right) = \boxed{-\frac{b}{2a}} $$
+A quadratic with no real roots has neither of these factor forms over the reals. We can still sketch it from its vertex and opening direction.
 
-**Proof 2 — Completing the Square (Vertex Form):**
-$$ y = a\left(x + \frac{b}{2a}\right)^2 + \left(c - \frac{b^2}{4a}\right) \implies x + \frac{b}{2a} = 0 \implies \boxed{x = -\frac{b}{2a}} $$
+## Worked examples
 
-**Proof 3 — Zero Slope at the Turning Point (Calculus):**
-$$ \frac{dy}{dx} = 2ax + b = 0 \implies \boxed{x = -\frac{b}{2a}} $$
+### Example 1 — Sketch a parabola with distinct roots
+
+Sketch $y=2(x-1)(x-3)$.
+
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-1-prompt.svg" alt="Original setup for Example 1, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
+
+**Solution**
+
+1. Set each factor equal to zero to obtain the points $(1,0)$ and $(3,0)$.
+2. The midpoint is $m=(1+3)/2=2$. Substitution gives $f(2)=2(1)(-1)=-2$, hence vertex $(2,-2)$.
+3. Since $a=2>0$, the curve opens upward.
+4. At $x=0$, $f(0)=2(-1)(-3)=6$, so the $y$-intercept is $(0,6)$.
+
+![The graph of y = 2(x − 1)(x − 3) has roots 1 and 3, vertex (2, −2), and y-intercept 6.](/academy/12th/math/01-graphical-representation-of-functions/figures/example-1.svg)
+
+:::important
+
+**Final answer:** sketch an upward-opening parabola through $(1,0)$, $(3,0)$ and $(0,6)$, with minimum at $(2,-2)$ and axis $x=2$.
+
 :::
 
-::: {.callout-note collapse="true"}
+### Example 2 — Sketch a parabola with a repeated root
 
-### Standard Form Tool 2: The Discriminant $\Delta = b^2 - 4ac$ (Root Traffic Light & Lab)
+Sketch $y=-4x^2-8x-4$.
 
-Look inside the square root of the Quadratic Formula:
+:::question-visual{src="/academy/12th/math/01-graphical-representation-of-functions/figures/example-2-prompt.svg" alt="Original setup for Example 2, illustrating given quantities, mathematical structure or graph. No final answer is labeled."}
 
-$$ x = \frac{-b \pm \sqrt{\color{#0284c7}{b^2 - 4ac}}}{2a} $$
+**Solution**
 
-That single number inside the root—called the **discriminant** ($\Delta = b^2 - 4ac$)—tells you **before factoring** how many times the parabola meets the $x$-axis:
+First factorize:
 
-| Value of $\Delta = b^2 - 4ac$ | What $\pm\sqrt{\Delta}$ Does         | Number of $x$-Intercepts   | Graph Behavior                                               |
-| :---------------------------- | :----------------------------------- | :------------------------- | :----------------------------------------------------------- |
-| **$\Delta > 0$ (Positive)**   | Adds & subtracts a real number       | **2 distinct real roots**  | Cuts across the $x$-axis at two separate points (**Case-I**) |
-| **$\Delta = 0$ (Zero)**       | $\pm\sqrt{0} = 0$ (both roots merge) | **1 repeated double root** | Vertex kisses the $x$-axis tangentially (**Case-II**)        |
-| **$\Delta < 0$ (Negative)**   | Square root of a negative            | **0 real roots**           | Floats completely above or below the $x$-axis                |
+$$
+y=-4(x^2+2x+1)=-4(x+1)^2.
+$$
 
-Drag the slider below to watch $\Delta$ move the parabola across all three cases in real time:
+The repeated root is $x=-1$, so the vertex and point of tangency are $(-1,0)$. Since $a=-4<0$, this is a maximum and both ends of the parabola fall. Substituting $x=0$ gives $y=-4$.
 
-:::sim{type="quadratic-discriminant"}
+![The graph of y = −4(x + 1)² touches at (−1, 0) and passes through (0, −4).](/academy/12th/math/01-graphical-representation-of-functions/figures/example-2.svg)
+
+:::important
+
+**Final answer:** sketch a downward-opening parabola touching the $x$-axis at $(-1,0)$ and passing through $(0,-4)$, with axis $x=-1$.
+
 :::
+
+## Extend the method
+
+These ideas also help with higher-degree polynomials expressed as products of linear factors. Their leading term determines what happens far to the left and far to the right. In general,
+
+$$
+P(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n,\qquad a_0\ne0.
+$$
+
+:::details{title="Textbook challenge: how do the ends of a cubic behave?"}
+
+For $y=a(x-h_1)(x-h_2)(x-h_3)$, the highest-degree term is $ax^3$. Odd powers have opposite signs on opposite ends of the real axis.
+
+- If $a>0$, $y\to-\infty$ as $x\to-\infty$ and $y\to+\infty$ as $x\to+\infty$.
+- If $a<0$, these directions reverse.
+
+In general, even-degree polynomial ends point in the same direction, and odd-degree polynomial ends point in opposite directions.
+
 :::
 
----
+## Optional deeper understanding
 
-## 1.4 Vertex Form & Transformations: $y = a(x - h)^2 + k$
+:::details{title="Recall the three forms of a quadratic and how to convert them"}
 
-A **vertex** is the turning point of a parabola—the exact spot where the U-shaped curve changes direction. Depending on which way the parabola opens, it is either the absolute lowest point (minimum) or the absolute highest point (maximum) on the graph.
+The same parabola can be written in different forms. Each form exposes a different feature:
 
-:::media{src="/academy/math/12/chapter-1/vertex-form.png" alt="Vertex Form of a Quadratic Function" side="right"}
-**What it tells you immediately:**
+| Form | Equation | Most useful information |
+| --- | --- | --- |
+| Standard | $y=ax^2+bx+c$ | $a$ gives opening and width; $(0,c)$ is the $y$-intercept. |
+| Vertex | $y=a(x-u)^2+v$ | Vertex $(u,v)$ and axis $x=u$. |
+| Factored (real roots) | $y=a(x-h)(x-k)$ | $x$-intercepts and midpoint axis. |
 
-- **Vertex $(h, k)$:** The exact turning point (peak or valley) sits right in front of you!
-- **Axis of Symmetry:** $x = h$ splits the parabola into two mirror halves.
-- **Maximum / Minimum Value:** Because $(x - h)^2 \ge 0$, the smallest (if $a > 0$) or largest (if $a < 0$) possible output is **$y = k$**.
-- **Sign-Flip Rule:** Inside the bracket, **flip the sign** ($x - 3 \implies h = +3$, while $x + 2 \implies h = -2$). Outside, **$k$ keeps its sign**!
-
-**Example:**
-For $y = 2(x - 3)^2 - 5$:
-
-- Vertex is **$(3, -5)$** (not $(-3, -5)$!).
-- Since $a = 2 > 0$, the parabola opens upward, so its **minimum value is $y = -5$** at $x = 3$.
-  :::
-
-:::media{src="/academy/math/12/chapter-1/vertex-transformations.png" alt="Vertical and Horizontal Parabola Transformations" side="left"}
-
-### How Each Parameter Moves the Curve
-
-In **vertex form**, $y = a(x - h)^2 + k$, changing $h$ and $k$ literally slides the entire parabola in straight lines—horizontally and vertically—without bending or reshaping the curve at all.
-
-Think of the basic parabola $y = x^2$ sitting at the origin $(0, 0)$. Vertex form treats the curve like a **rigid wire frame** that you slide across the grid:
-
-- **$h$ (Horizontal Straight Line):** Moves the vertex strictly left or right along the $x$-axis ($(x - 3)^2$ shifts **3 right**, $(x + 3)^2$ shifts **3 left**).
-- **$k$ (Vertical Straight Line):** Moves the vertex strictly up or down along the $y$-axis ($+ 5$ shifts **5 up**, $- 5$ shifts **5 down**).
-- **$a$ (The Only Shape Changer):** Controls the width and direction—stretching it narrower, compressing it wider, or flipping it upside down.
-  :::
-
-### Why Standard Form Feels Less Direct
-
-In **standard form** ($y = ax^2 + bx + c$), the parameters are coupled together. Changing the linear coefficient $b$ doesn't just move the parabola in a straight horizontal line—it actually drags the vertex along a curved parabolic path downward as it moves sideways.
-
-Vertex form untangles that geometry by isolating the **translation vector** $(h, k)$, letting you place the turning point directly anywhere on the plane using two perpendicular straight-line steps.
+For $y=x^2$, squaring makes opposite inputs the same height, while successive increases in height are $1,3,5,\ldots$. The second difference is constant, which explains the curved shape rather than a straight line. In vertex form, increasing $u$ shifts the curve right, increasing $v$ shifts it up, and changing $a$ reshapes or reflects it.
 
 :::sim{type="quadratic-vertex-transform"}
 :::
 
-### How to Find the Vertex
+Starting with standard form, complete the square:
 
-1. **From Vertex Form** $y = a(x - h)^2 + k$: Read $h$ and $k$ directly from the equation. For $y = 2(x - 3)^2 + 5$, the vertex is **$(3, 5)$**. _(Watch the sign inside the parentheses: $(x + 3)$ means $h = -3$.)_
-2. **From Standard Form** $y = ax^2 + bx + c$:
+$$
+\begin{aligned}
+y&=a\left(x^2+\frac ba x+\frac ca\right)\\
+ &=a\left(x+\frac b{2a}\right)^2-\frac{b^2-4ac}{4a}.
+\end{aligned}
+$$
 
-- Find the $x$-coordinate using $h = -\frac{b}{2a}$.
-- Plug $h$ back into the equation for $x$ to calculate $k$.
+This proves that the axis is $x=-b/(2a)$. The same result follows from averaging the two real roots when they exist, and also from setting the slope $dy/dx=2ax+b$ to zero (a later calculus method).
 
----
+Put $\Delta=b^2-4ac$. When $\Delta\ge0$, difference of squares gives
 
-## Factored (Intercept) Form: $y = a(x - p)(x - q)$
+$$
+\begin{aligned}
+y&=a\left(x+\frac b{2a}-\frac{\sqrt\Delta}{2a}\right)
+\left(x+\frac b{2a}+\frac{\sqrt\Delta}{2a}\right)\\
+ &=a(x-r_1)(x-r_2),
+\end{aligned}
+$$
 
-The **intercept form** (also called factored form) writes a quadratic equation as a product of two linear factors so you can immediately see where the parabola crosses the horizontal $x$-axis:
+where $r_1,r_2=\dfrac{-b\pm\sqrt\Delta}{2a}$. Label them $h=\min(r_1,r_2)$ and $k=\max(r_1,r_2)$. If $\Delta<0$, no real linear factorization exists.
 
-$$ y = a(x - p)(x - q) $$
+The discriminant tells us whether the parabola crosses the axis twice ($\Delta>0$), touches it once ($\Delta=0$), or misses it ($\Delta<0$).
 
-_(Note: Textbooks also commonly write these roots as $h, k$ or $r_1, r_2$ instead of $p$ and $q$.)_
+:::sim{type="quadratic-discriminant"}
+:::
 
-:::media{src="/academy/math/12/chapter-1/intercept-form.png" alt="Intercept (Factored) Form: y = a(x - p)(x - q)" side="right"}
-
-### What Each Part Tells You
-
-- **The $x$-intercepts $(p, 0)$ and $(q, 0)$:** Setting $y = 0$ makes one of the parentheses equal zero, pinning down the exact points where the curve hits the $x$-axis. Just like in vertex form, watch the signs:
-  - $(x - 4)$ means an intercept at **$x = 4$**.
-  - $(x + 2)$ means an intercept at **$x = -2$**.
-- **The Axis of Symmetry $x = \frac{p + q}{2}$:** Because a parabola is symmetrical, its center line sits halfway between the two $x$-intercepts. Averaging $p$ and $q$ gives you the $x$-coordinate of the vertex immediately.
-- **The Stretch Factor $a$:** Plays the exact same role as in standard and vertex forms—controls how narrow or wide the parabola is and whether it opens upward ($a > 0$) or downward ($a < 0$).
-  :::
-
-### Geometric Intuition: Pinning the Anchors
-
-While vertex form slides a rigid curve around by its turning point, intercept form **pins two anchor points on the $x$-axis** at $p$ and $q$. Changing $a$ then pulls the vertex up or down like a rubber band stretched between those two fixed pegs on the horizontal axis.
-
-### Example
-
-Consider the equation:
-
-$$ y = 2(x - 1)(x - 5) $$
-
-1. **Find the $x$-intercepts:** The curve crosses the $x$-axis at **$(1, 0)$** and **$(5, 0)$**.
-2. **Find the vertex's $x$-coordinate:** Take the midpoint of $1$ and $5$:
-   $$ x = \frac{1 + 5}{2} = 3 $$
-3. **Find the vertex's $y$-coordinate:** Plug $x = 3$ back into the equation:
-   $$ y = 2(3 - 1)(3 - 5) = 2(2)(-2) = -8 $$
-
-The vertex sits at **$(3, -8)$**, and because $a = 2$ (positive), the parabola opens upward through those two intercepts.
-
-::: {.callout-note collapse="true"}
-
-### Why Does Factoring $(x - h)(x - k)$ Instantly Reveal the Roots? (Intuition & Conversion)
-
-Suppose someone tells you: _"I multiplied two secret numbers $A$ and $B$ together, and the answer is **zero**: $A \times B = 0$."_  
-What do you know for 100% certainty? **At least one of those numbers MUST be $0$!** (You can never multiply two non-zero numbers and get $0$.)
-
-That's the entire secret of **Factored Form** $y = a(x - h)(x - k)$:
-
-- Where does the graph cross the $x$-axis? Everywhere the height $y = 0$.
-- Setting $a(x - h)(x - k) = 0$ forces either $x - h = 0$ (so **$x = h$**) or $x - k = 0$ (so **$x = k$**).
-- **Folding-Paper Analogy for the Vertex:** Imagine printing the parabola on paper and folding the paper so the two $x$-intercepts $(h, 0)$ and $(k, 0)$ land right on top of each other. The crease MUST run straight through the **exact midpoint**:
-  $$ x_v = \frac{h + k}{2} $$
-  Plug that midpoint $x_v$ back into the equation, and you get the exact height of the peak or valley!
-
-> **How to Convert Between All 3 Forms:**
->
-> - **Vertex or Factored $\longrightarrow$ Standard:** Just expand (multiply out) the brackets and collect like terms.
-> - **Standard $\longrightarrow$ Factored:** Factorize $ax^2 + bx + c$ (splitting the middle term or quadratic roots).
-> - **Standard $\longrightarrow$ Vertex:** Complete the square (or compute $h = -\frac{b}{2a}$ and $k = f(h)$).
+To return to standard form, expand the factors and collect like terms.
 
 :::
 
-### 4. Common Student Traps ("Watch Out!")
+:::practice-question{group="exercise-1-1" number="1"}
 
-::: {.callout-warning}
-
-1. **The Sign-Flip Trap:** If the factor is $(x - 3)$, the $x$-intercept is **$+3$** (because $3 - 3 = 0$). If the factor is $(x + 2)$, rewrite it as $(x - (-2))$, so the $x$-intercept is **$-2$**!
-2. **Touching vs. Crossing:** If you only have ONE repeated factor like $y = 3(x - 1)^2$, $(x-1)^2$ can **never become negative**. It drops down, gently **kisses** the $x$-axis at $(1, 0)$, and bounces right back up!
-3. **Never Forget $a$:** Two completely different parabolas—one tall and skinny, one upside-down—can share the exact same $x$-intercepts $(1, 0)$ and $(3, 0)$. The number $a$ in front is the **"stretch & flip dial"** that locks in the exact curve!
-
-:::
-
----
-
-::: {.callout-proof collapse="true"}
-
-### Derivation: Convert $y = ax^2 + bx + c$ into Factored Form $y = a(x - h)(x - k)$
-
-#### Step 1: Factor out $a$
-
-Factor $a$ out of every term so the coefficient of $x^2$ is $1$:
-
-$$y = a\left(x^2 + \frac{b}{a}x + \frac{c}{a}\right)$$
-
-#### Step 2: Complete the Square
-
-Take half of the $x$-coefficient $\left(\frac{b}{2a}\right)$, square it to get $\frac{b^2}{4a^2}$, and both add and subtract it inside the parentheses:
-
-$$y = a\left[\left(x^2 + \frac{b}{a}x + \frac{b^2}{4a^2}\right) - \frac{b^2}{4a^2} + \frac{c}{a}\right]$$
-
-#### Step 3: Simplify into a Squared Binomial
-
-Group the first three terms as a perfect square, and combine the remaining two fractions over a common denominator of $4a^2$:
-
-$$y = a\left[\left(x + \frac{b}{2a}\right)^2 - \frac{b^2 - 4ac}{4a^2}\right]$$
-
-#### Step 4: Apply Difference of Squares
-
-Rewrite the second term as a square so the expression matches $A^2 - B^2 = (A - B)(A + B)$:
-
-$$y = a\left[\left(x + \frac{b}{2a}\right)^2 - \left(\frac{\sqrt{b^2 - 4ac}}{2a}\right)^2\right]$$
-
-Split into two linear factors:
-
-$$y = a\left(x + \frac{b}{2a} - \frac{\sqrt{b^2 - 4ac}}{2a}\right)\left(x + \frac{b}{2a} + \frac{\sqrt{b^2 - 4ac}}{2a}\right)$$
-
-#### Step 5: Write in Final Factored Form
-
-Factor out a negative sign inside each bracket to match $y = a(x - h)(x - k)$:
-
-$$y = a\left(x - \frac{-b + \sqrt{b^2 - 4ac}}{2a}\right)\left(x - \frac{-b - \sqrt{b^2 - 4ac}}{2a}\right)$$
-
-where the two $x$-intercepts (roots) are:
-
-$$h = \frac{-b + \sqrt{b^2 - 4ac}}{2a} \quad \text{and} \quad k = \frac{-b - \sqrt{b^2 - 4ac}}{2a}$$
-:::
-
----
-
-### Why Does the Textbook Say $h \le k$? (The "Name Tag" & "Slice vs. Bounce" Rule)
-
-Think of $h$ and $k$ as **empty name tags** that you hand out to the two points where the graph hits the $x$-axis.
-
-#### 1. Why $h > k$ is Never Needed (The "Name Tag" Rule)
-
-Suppose you solve a quadratic equation and find that the curve crosses the $x$-axis at **$2$** and **$5$**. Because multiplication doesn't care about order ($3 \times 4 = 4 \times 3$), these two equations are 100% identical:
-
-$$ y = (x - 2)(x - 5) \quad \text{and} \quad y = (x - 5)(x - 2) $$
-
-Now you decide which number gets the tag **$h$** and which gets **$k$**:
-
-- **Choice A ($h < k$):** Give the smaller number ($2$) the tag **$h$** (on the **left**) and the bigger number ($5$) the tag **$k$** (on the **right**).
-- **Choice B ($h > k$):** Give the bigger number ($5$) the tag **$h$** and the smaller number ($2$) the tag **$k$**.
-
-Choice B doesn't create a new graph—it's the **exact same parabola** with swapped name tags! To stay organized and avoid duplicate rules, mathematicians make one simple rule upfront: **"Always name the smaller number $h$ and the bigger number $k$ ($h \le k$)."**
-
-#### 2. What the Two Remaining Cases Actually Mean Visually
-
-- **Case-I: $h < k$ (Two Separate Points — The "Slice"):**  
-  $h$ is strictly smaller than $k$ (for example, $h = 1, k = 3$). The parabola drops down, **slices straight through** the $x$-axis at $h$, reaches its turning point in the gap between them at $x = \frac{h+k}{2}$, and **slices back through** at $k$.
-- **Case-II: $h = k$ (One Repeated Point — The "Bounce"):**  
-  Slide $h$ and $k$ closer until they collide into the **exact same number** (e.g., $h = -1, k = -1$). You get $(x - h)(x - h) = (x - h)^2$. Since $(x - h)^2 \ge 0$ can never change sign to cross through, the curve **kisses (touches) the $x$-axis at one single point** and bounces right back! With no gap between $h$ and $k$, that touching point $(h, 0)$ _is_ the vertex itself.
-
-#### 3. The Secret "Third" Case (Not in This Section)
-
-- **No real $x$-intercepts:** A parabola can float completely above or stay completely below the $x$-axis without ever touching it. In that case, it cannot be factored into real numbers $a(x - h)(x - k)$, which is why this section only looks at equations that factor.
-
-# MODULE 2: Textbook Curriculum (Unit 1: Mathematics-12)
-
-::: {.callout-note}
-
-### Unit 01: Graphical Representation of Functions — Introduction
-
-This unit introduces students to the fundamental ideas of graphical representation of functions, enabling them to visualize and interpret mathematical relationships effectively. Students begin by learning how to draw graphs using factor form and how to predict equations from given graphs, particularly for quadratic functions. The unit further develops understanding by classifying functions into algebraic and transcendental types, followed by a detailed study of important transcendental functions such as exponential, hyperbolic, and logarithmic functions, along with modulus functions, inverse functions, and graphical transformations.
-:::
-
-## Section 1.1: Graph of Quadratic Function Using Factors
-
-We have already sketched the graph of the quadratic function $y = ax^2 + bx + c$ ($a \neq 0$) in Grade-XI. We know that its graph is a parabola, which has a vertex and opens either upward or downward depending on the value of $a$.
-
-Now, we will learn how to sketch its graph when it is expressed in **factorized form** as a product of linear factors. This approach will also help you in higher classes to sketch the graphs of higher-degree polynomials that can be factorized into linear factors.
-
-### Method to Sketch the Graph
-
-Suppose, after factorizing $y = f(x) = ax^2 + bx + c$, we obtain:
-
-$$ \boxed{y = a(x - h)(x - k)} \quad \text{where } h \le k $$
-
-#### Case I: Distinct Linear Factors ($h < k$)
-
-To sketch the graph, follow these **four systematic steps**:
-
-1. **Step 1 ($x$-intercepts):** Set $y = 0 \implies x = h$ and $x = k$. The graph will cut the $x$-axis at **$(h, 0)$** and **$(k, 0)$**.
-2. **Step 2 (The Vertex):** Find the value of $y$ at the midpoint $x_v = \frac{h+k}{2}$. The point $\left(\frac{h+k}{2}, \; f\left(\frac{h+k}{2}\right)\right)$ represents the **vertex** of the parabola (see Figure 1.1).
-3. **Step 3 (End Behavior):** Determine the behaviour of $y$ as $x \to \pm\infty$:
-   - If $a > 0$, then $y \to +\infty$ (both arms rise indefinitely $\cup$).
-   - If $a < 0$, then $y \to -\infty$ (both arms fall indefinitely $\cap$).
-     _(This statement means the graph behaves the **same way on both ends**, left and right)._
-4. **Step 4 ($y$-intercept):** Put $x = 0$ in the function $y = a(x - h)(x - k)$; the graph will cut the $y$-axis at $y = ahk \implies$ **$(0, ahk)$**.
-
-:::sim{type="function-graph" expr="0.6*(x-1)*(x-5)" labels="f(x) = a(x - h)(x - k), a > 0" xmin="-1" xmax="6.5" ymin="-3.5" ymax="5" xsym="3" color="#0284c7" title="Figure 1.1: Case I — Distinct Factors f(x) = a(x - h)(x - k), a > 0" points="(1,0):(h, 0)|#dc2626; (5,0):(k, 0)|#dc2626; (3,-2.4):Vertex ((h+k)/2, f((h+k)/2))|#2563eb; (0,3):(0, ahk)|#9333ea"}
-:::
-
-#### Case II: Repeated Linear Factor ($h = k$)
-
-If $h = k$, then the function becomes:
-$$ y = a(x - h)^2 $$
-
-To sketch the graph, follow these steps:
-functions, enabling them to visualize and interpret mathematical relationships effectively. Students begin by learning how to draw graphs using factor form and how to predict equations from given graphs, particularly for quadratic functions. The unit further develops understanding by classifying functions into algebraic and transcendental types, followed by a detailed study of important transcendental functions such as exponential, hyperbolic, and logarithmic functions, along with modulus functions, inverse functions, and graphical transformations.
-:::
-
-## Section 1.1: Graph of Quadratic Function Using Factors
-
-We have already sketched the graph of the quadratic function $y = ax^2 + bx + c$ ($a \neq 0$) in Grade-XI. We know that its graph is a parabola, which has a vertex and opens either upward or downward depending on the value of $a$.
-
-Now, we will learn how to sketch its graph when it is expressed in **factorized form** as a product of linear factors. This approach will also help you in higher classes to sketch the graphs of higher-degree polynomials that can be factorized into linear factors.
-
-### Method to Sketch the Graph
-
-Suppose, after factorizing $y = f(x) = ax^2 + bx + c$, we obtain:
-
-$$ \boxed{y = a(x - h)(x - k)} \quad \text{where } h \le k $$
-
-#### Case I: Distinct Linear Factors ($h < k$)
-
-To sketch the graph, follow these **four systematic steps**:
-
-1. **Step 1 ($x$-intercepts):** Set $y = 0 \implies x = h$ and $x = k$. The graph will cut the $x$-axis at **$(h, 0)$** and **$(k, 0)$**.
-2. **Step 2 (The Vertex):** Find the value of $y$ at the midpoint $x_v = \frac{h+k}{2}$. The point $\left(\frac{h+k}{2}, \; f\left(\frac{h+k}{2}\right)\right)$ represents the **vertex** of the parabola (see Figure 1.1).
-3. **Step 3 (End Behavior):** Determine the behaviour of $y$ as $x \to \pm\infty$:
-   - If $a > 0$, then $y \to +\infty$ (both arms rise indefinitely $\cup$).
-   - If $a < 0$, then $y \to -\infty$ (both arms fall indefinitely $\cap$).
-     _(This statement means the graph behaves the **same way on both ends**, left and right)._
-4. **Step 4 ($y$-intercept):** Put $x = 0$ in the function $y = a(x - h)(x - k)$; the graph will cut the $y$-axis at $y = ahk \implies$ **$(0, ahk)$**.
-
-:::sim{type="function-graph" expr="0.6*(x-1)*(x-5)" labels="f(x) = a(x - h)(x - k), a > 0" xmin="-1" xmax="6.5" ymin="-3.5" ymax="5" xsym="3" color="#0284c7" title="Figure 1.1: Case I — Distinct Factors f(x) = a(x - h)(x - k), a > 0" points="(1,0):(h, 0)|#dc2626; (5,0):(k, 0)|#dc2626; (3,-2.4):Vertex ((h+k)/2, f((h+k)/2))|#2563eb; (0,3):(0, ahk)|#9333ea"}
-:::
-
-#### Case II: Repeated Linear Factor ($h = k$)
-
-If $h = k$, then the function becomes:
-$$ y = a(x - h)^2 $$
-
-To sketch the graph, follow these steps:
-
-1. **Step 1:** The graph **touches** the $x$-axis tangentially at $x = h$, therefore **$(h, 0)$** is the **vertex** (see Figure 1.2).
-2. **Step 2:** Then follow Steps 3 and 4 of Case I to complete the sketch of the graph. The $y$-intercept is **$(0, ah^2)$**.
-
-:::sim{type="function-graph" expr="0.8\*(x-2)^2" labels="f(x) = a(x - h)^2, a > 0" xmin="-1" xmax="5" ymin="-1" ymax="6" xsym="2" color="#0284c7" title="Figure 1.2: Case II — Repeated Factor f(x) = a(x - h)², a > 0" points="(2,0):Vertex (h, 0)|#dc2626; (0,3.2):(0, ah²)|#9333ea"}
-:::
-
-> **Note:** Following Steps 1, 3, and 4, and by taking some points between the two $x$-intercepts, we can draw the graph of a polynomial of higher degree that can be factorized into linear factors.
-
-::: {.callout-warning}
-
-### Recall! (Polynomial of Degree $n$)
-
-$$ P(x) = a*0 x^n + a_1 x^{n-1} + \dots + a*{n-1} x + a_n $$
-is a **polynomial of degree $n$\*\*, where $n$ is a non-negative integer and $a_0 \neq 0$.
-:::
-
----
-
-## Textbook Challenge: Cubic Polynomial End Behavior
-
-::: {.callout-important}
-
-### Challenge from Textbook (Page 2)
-
-**Question:** If $y = a(x - h_1)(x - h_2)(x - h_3)$, what will be the behaviour of $y$ as $x \to -\infty$ and $x \to +\infty$?
-
-::: {.callout-note collapse="true"}
-
-### Step-by-Step Mathematical Explanation
-
-1. Expanding gives $y = a x^3 + (\dots)$, which is a **degree 3 (odd degree) polynomial**.
-2. **If $a > 0$:**
-   - As $x \to +\infty$: $y \to +\infty$.
-   - As $x \to -\infty$: $y \to -\infty$.
-     _(Falls on the left, rises on the right)._
-3. **If $a < 0$:**
-   - As $x \to +\infty$: $y \to -\infty$.
-   - As $x \to -\infty$: $y \to +\infty$.
-     _(Rises on the left, falls on the right)._
-4. **General Principle:** Even degree polynomials have identical ends on both sides ($\pm\infty \to \pm\infty$); odd degree polynomials have **opposite** ends.
-   :::
-   :::
-
----
-
-# Textbook Examples
-
-### Example 1
-
-Sketch the graph of $y = 2(x - 1)(x - 3)$.
-
-**Solution:** To find the $x$-intercepts, set each factor equal to zero:
-
-$$ x - 1 = 0 \quad \text{and} \quad x - 3 = 0 $$
-$$ x = 1 \quad \text{and} \quad x = 3 $$
-
-Hence, the graph meets the $x$-axis at the points $(1, 0)$ and $(3, 0)$.
-
-To find $y$ component of the vertex, put $x = \frac{1 + 3}{2} = 2$ into the equation:
-
-$$ y = 2(2 - 1)(2 - 3) = -2 $$
-
-So, the vertex of the graph is $(2, -2)$.  
-Since $a = 2 > 0$, so $y \to +\infty$ as $x \to -\infty$ or $x \to +\infty$.  
-The graph cuts the $y$-axis at $x = 0$ and $y = 2(-1)(-3) = 6$.  
-So, the $y$-intercept is $(0, 6)$.
-
-Using the intercepts and the vertex, we can sketch the graph of the parabola as shown in Figure 1.3.
-
-:::sim{type="function-graph" expr="2*(x-1)*(x-3)" labels="y = 2(x - 1)(x - 3)" xmin="-1" xmax="5" ymin="-3" ymax="8.5" xsym="2" color="#0284c7" title="Figure 1.3: y = 2(x - 1)(x - 3)" points="(1,0):(1, 0)|#dc2626; (3,0):(3, 0)|#dc2626; (2,-2):(2, -2)|#2563eb; (0,6):(0, 6)|#9333ea"}
-:::
-
----
-
-### Example 2
-
-Sketch the graph of $y = -4x^2 - 8x - 4$.
-
-**Solution:** First, we factorize $y = -4x^2 - 8x - 4$.
-
-$$ y = -4(x^2 + 2x + 1) $$
-$$ y = -4(x + 1)^2 $$
-
-To find the $x$-intercepts, set $x + 1$ equal to zero:
-
-$$ x + 1 = 0 \quad \Rightarrow \quad x = -1 $$
-
-Hence, the graph meets the $x$-axis at the point $(-1, 0)$.  
-Since the function is of the form $a(x - h)^2$, that is, $y = -4(x + 1)^2$, so $(-1, 0)$ is its vertex.  
-Since $a = -4 < 0$, so $y \to -\infty$ as $x \to -\infty$ or $x \to +\infty$.  
-The graph cuts the $y$-axis at $x = 0$:
-
-$$ y = -4(0 + 1)^2 = -4 $$
-
-So, the $y$-intercept is $(0, -4)$.  
-The sketch of the graph is shown in Figure 1.4.
-
-:::sim{type="function-graph" expr="-4\*(x+1)^2" labels="y = -4(x + 1)^2" xmin="-3" xmax="1.5" ymin="-6" ymax="1.5" xsym="-1" color="#0284c7" title="Figure 1.4: y = -4(x + 1)²" points="(-1,0):(-1, 0)|#dc2626; (0,-4):(0, -4)|#9333ea"}
-:::
-
----
-
-## 1.2 Predicting a Quadratic Function from its Graph
-
-A quadratic function $f(x) = ax^2 + bx + c$ can be determined from its graph by using the **factor form** if the $x$-intercepts and one additional point on the curve are known.  
-If the graph crosses the $x$-axis at $x = h$ and $x = k$, then the function can be written as:
-
-$$ f(x) = a(x - h)(x - k) $$
-
-Here, $a$ is a constant that determines the shape and direction of the parabola. To find $a$, substitute the coordinates of a third known point into the equation.
-
-### Example 3
-
-Find the function whose graph is shown in Figure 1.5.
-
-:::sim{type="function-graph" expr="-4\*x^2+4" labels="y = -4x^2 + 4" xmin="-2.5" xmax="2.5" ymin="-2" ymax="5.5" xsym="0" color="#0284c7" title="Figure 1.5" points="(-1,0):(-1, 0)|#dc2626; (1,0):(1, 0)|#dc2626; (0,4):(0, 4)|#2563eb"}
-:::
-
-**Solution:** From figure it is clear that $x$-intercepts of the graph are $h = -1$ and $k = 1$.  
-Therefore, the function can be written as:
-
-$$ y = a(x - (-1))(x - 1) = a(x + 1)(x - 1) \quad \dots (1) $$
-
-To find the value of $a$, substitute the point $(0, 4)$ into equation (1):
-
-$$ 4 = a(0 + 1)(0 - 1) $$
-$$ 4 = -a \quad \Rightarrow \quad a = -4 $$
-
-Substituting the value of $a$ into the equation (1):
-
-$$ y = -4(x + 1)(x - 1) = -4(x^2 - 1) $$
-$$ y = -4x^2 + 4 $$
-
----
-
-### Example 4
-
-Find an equation of the graph whose $x$-intercepts are $x = 1$ and $x = 2$ and passes through the point $(3, 4)$.
-
-**Solution:** Since the $x$-intercepts are $x = 1$ and $x = 2$, the function can be written in factorized form as:
-
-$$ y = a(x - 1)(x - 2) \quad \dots (1) $$
-
-To find $a$, use the point $(3, 4)$:
-
-$$ 4 = a(3 - 1)(3 - 2) = 2a \quad \Rightarrow \quad a = \frac{4}{2} = 2 $$
-
-Substituting the value of $a$ into the equation (1):
-
-$$ y = 2(x - 1)(x - 2) $$
-$$ y = 2(x^2 - 3x + 2) = 2x^2 - 6x + 4 $$
-
----
-
-## EXERCISE 1.1
-
-1. Sketch the graph of the following functions using the method of factorization.
-   - (i) $y = 3(x + 1)(x - 1)$
-   - (ii) $f(x) = -2(x - 1)(x - 2)$
-   - (iii) $y = (2x - 1)(2x + 1)$
-   - (iv) $y = 2x^2 + x - 3$
-   - (v) $f(x) = x^2 + 2x + 1$
-   - (vi) $y = 3(x - 1)^2$
-2. Find the functions whose graphs are shown in the figures below (**Figure 2(i)** and **Figure 2(ii)**).
-3. Find an equation of the graph whose $x$-intercepts are $x = -1$ and $x = -2$ and which passes through the point $(-3, 2)$.
-4. Find an equation of the graph which touches $x$-axis at $x = -1$ and cuts $y$-axis at $y = -2$.
-5. Find an equation of the function whose graph cuts $x$-axis at $x = -1$ and $x = 1$, and whose vertex is at $(0, -2)$.
-
----
-
-# MODULE 3: Complete Exercise Solutions & Master Summary
-
-# Worked Examples (Textbook Examples 1–2)
-
-::: {.callout-note collapse="true"}
-
-### Example 1: Sketch the graph of $y = 2(x - 1)(x - 3)$
-
-:::sim{type="function-graph" expr="2*(x-1)*(x-3)" labels="y = 2(x - 1)(x - 3)" xmin="-1" xmax="5" ymin="-3" ymax="8.5" xsym="2" color="#0284c7" title="Figure 1.3: y = 2(x - 1)(x - 3)" points="(1,0):(1, 0)|#dc2626; (3,0):(3, 0)|#dc2626; (2,-2):(2, -2)|#2563eb; (0,6):(0, 6)|#9333ea"}
-:::
-
-**Solution:** To find the $x$-intercepts, set each factor equal to zero:
-
-$$ x - 1 = 0 \quad \text{and} \quad x - 3 = 0 $$
-$$ x = 1 \quad \text{and} \quad x = 3 $$
-
-Hence, the graph meets the $x$-axis at the points **$(1, 0)$** and **$(3, 0)$**.
-
-To find the $y$-component of the vertex, put $x = \frac{1 + 3}{2} = 2$ into the equation:
-
-$$ y = 2(2 - 1)(2 - 3) = -2 $$
-
-So, the vertex of the graph is **$(2, -2)$**.  
-Since $a = 2 > 0$, $y \to +\infty$ as $x \to -\infty$ or $x \to +\infty$.  
-The graph cuts the $y$-axis at $x = 0$ and $y = 2(-1)(-3) = 6$, so the $y$-intercept is **$(0, 6)$**.
-:::
-
-::: {.callout-note collapse="true"}
-
-### Example 2: Sketch the graph of $y = -4x^2 - 8x - 4$
-
-:::sim{type="function-graph" expr="-4*(x+1)^2" labels="y = -4(x + 1)^2" xmin="-3" xmax="1.5" ymin="-6" ymax="1.5" xsym="-1" color="#0284c7" title="Figure 1.4: y = -4(x + 1)²" points="(-1,0):(-1, 0)|#dc2626; (0,-4):(0, -4)|#9333ea"}
-:::
-
-**Solution:** First, factorize $y = -4x^2 - 8x - 4$:
-
-$$ y = -4(x^2 + 2x + 1) = -4(x + 1)^2 $$
-
-To find the $x$-intercepts, set $x + 1$ equal to zero:
-
-$$ x + 1 = 0 \implies x = -1 $$
-
-Hence, the graph meets the $x$-axis at the point **$(-1, 0)$**.  
-Since the function is of the form $a(x - h)^2$, that is, $y = -4(x + 1)^2$, **$(-1, 0)$** is its vertex.  
-Since $a = -4 < 0$, $y \to -\infty$ as $x \to -\infty$ or $x \to +\infty$.  
-The graph cuts the $y$-axis at $x = 0$:
-
-$$ y = -4(0 + 1)^2 = -4 $$
-
-So, the $y$-intercept is **$(0, -4)$**. The sketch of the graph is shown in Figure 1.4.
-:::
-
----
-
-# Complete Solutions to EXERCISE 1.1
-
-## Question 1: Sketch the graph of the following functions using the method of factorization.
-
-::: {.callout-tip collapse="true"}
-
-### Q1 (i): Sketch $y = 3(x + 1)(x - 1)$
-
-:::sim{type="function-graph" expr="3*(x+1)*(x-1)" labels="y = 3(x + 1)(x - 1)" xmin="-3" xmax="3" ymin="-4" ymax="7" xsym="0" color="#2563eb" title="Q1 (i): y = 3(x + 1)(x - 1)" points="(-1,0):Root (-1, 0)|#dc2626; (1,0):Root (1, 0)|#dc2626; (0,-3):Vertex (0, -3)|#2563eb"}
-:::
-
-1. **Find $x$-intercepts:** Set factors equal to zero: $x + 1 = 0 \implies x = -1$; $x - 1 = 0 \implies x = 1$. The curve crosses at **$(-1, 0)$** and **$(1, 0)$**.
-2. **Find the Vertex:**
-   - Axis of symmetry is midpoint: $x_v = \frac{-1 + 1}{2} = 0$.
-   - $y$-coordinate: $y_v = 3(0 + 1)(0 - 1) = -3$. Vertex is **$(0, -3)$**.
-3. **End Behavior:** Leading coefficient $a = 3 > 0 \implies$ opens upward. As $x \to \pm\infty, y \to +\infty$.
-4. **$y$-intercept:** Set $x = 0 \implies y = -3 \implies$ **$(0, -3)$** (coincides with the vertex).
-5. **Standard Form:** $y = 3(x^2 - 1) = 3x^2 - 3$.
-   :::
-
-::: {.callout-tip collapse="true"}
-
-### Q1 (ii): Sketch $f(x) = -2(x - 1)(x - 2)$
-
-:::sim{type="function-graph" expr="-2*(x-1)*(x-2)" labels="f(x) = -2(x - 1)(x - 2)" xmin="-1" xmax="3.5" ymin="-6" ymax="2" xsym="1.5" color="#dc2626" title="Q1 (ii): f(x) = -2(x - 1)(x - 2)" points="(1,0):Root (1, 0)|#dc2626; (2,0):Root (2, 0)|#dc2626; (1.5,0.5):Vertex (1.5, 0.5)|#2563eb; (0,-4):y-int (0, -4)|#9333ea"}
-:::
-
-1. **Find $x$-intercepts:** Factors are $x - 1 = 0 \implies x = 1$ and $x - 2 = 0 \implies x = 2$. Crosses at **$(1, 0)$** and **$(2, 0)$**.
-2. **Find the Vertex:**
-   - Midpoint: $x_v = \frac{1 + 2}{2} = 1.5$.
-   - $y_v = -2(1.5 - 1)(1.5 - 2) = -2(0.5)(-0.5) = 0.5$. Vertex is **$(1.5, 0.5)$** (absolute maximum).
-3. **End Behavior:** Leading coefficient $a = -2 < 0 \implies$ opens downward. As $x \to \pm\infty, y \to -\infty$.
-4. **$y$-intercept:** Set $x = 0 \implies y = -2(-1)(-2) = -4 \implies$ **$(0, -4)$**.
-5. **Standard Form:** $y = -2(x^2 - 3x + 2) = -2x^2 + 6x - 4$.
-   :::
-
-::: {.callout-tip collapse="true"}
-
-### Q1 (iii): Sketch $y = (2x - 1)(2x + 1)$
-
-:::sim{type="function-graph" expr="(2*x-1)*(2\*x+1)" labels="y = (2x - 1)(2x + 1)" xmin="-2" xmax="2" ymin="-2" ymax="5" xsym="0" color="#2563eb" title="Q1 (iii): y = (2x - 1)(2x + 1)" points="(-0.5,0):Root (-0.5, 0)|#dc2626; (0.5,0):Root (0.5, 0)|#dc2626; (0,-1):Vertex (0, -1)|#2563eb"}
-:::
-
-1. **Factor Form:** $y = 4\left(x - \frac{1}{2}\right)\left(x + \frac{1}{2}\right)$.
-2. **Find $x$-intercepts:** $2x - 1 = 0 \implies x = \frac{1}{2} = 0.5$; $2x + 1 = 0 \implies x = -\frac{1}{2} = -0.5$. Crosses at **$(-0.5, 0)$** and **$(0.5, 0)$**.
-3. **Find the Vertex:**
-   - Midpoint: $x_v = \frac{-0.5 + 0.5}{2} = 0$.
-   - $y_v = (2(0) - 1)(2(0) + 1) = (-1)(1) = -1$. Vertex is **$(0, -1)$**.
-4. **End Behavior:** Leading coefficient $a = 4 > 0 \implies$ opens upward. As $x \to \pm\infty, y \to +\infty$.
-5. **$y$-intercept:** **$(0, -1)$** (coincides with vertex).
-6. **Standard Form:** $y = 4x^2 - 1$.
-   :::
-
-::: {.callout-tip collapse="true"}
-
-### Q1 (iv): Sketch $y = 2x^2 + x - 3$
-
-:::sim{type="function-graph" expr="2\*x^2+x-3" labels="y = 2x^2 + x - 3" xmin="-3" xmax="2.5" ymin="-4.5" ymax="5" xsym="-0.25" color="#2563eb" title="Q1 (iv): y = 2x² + x - 3" points="(-1.5,0):Root (-1.5, 0)|#dc2626; (1,0):Root (1, 0)|#dc2626; (-0.25,-3.125):Vertex (-0.25, -3.125)|#2563eb; (0,-3):y-int (0, -3)|#9333ea"}
-:::
-
-1. **Factorize by Splitting the Middle Term:** Product is $2 \times (-3) = -6$, Sum is $+1$. Factors are $+3$ and $-2$:
-   $$ 2x^2 + 3x - 2x - 3 = x(2x + 3) - 1(2x + 3) = (2x + 3)(x - 1) = 2\left(x + \frac{3}{2}\right)(x - 1) $$
-2. **Find $x$-intercepts:** $x = -\frac{3}{2} = -1.5$ and $x = 1$. Points: **$(-1.5, 0)$** and **$(1, 0)$**.
-3. **Find the Vertex:**
-   - Midpoint: $x_v = \frac{-1.5 + 1}{2} = -0.25 = -\frac{1}{4}$.
-   - $y_v = 2\left(-\frac{1}{4}\right)^2 + \left(-\frac{1}{4}\right) - 3 = \frac{1}{8} - \frac{2}{8} - \frac{24}{8} = -\frac{25}{8} = -3.125$.
-   - Vertex is **$(-0.25, -3.125)$**.
-4. **End Behavior:** $a = 2 > 0 \implies$ opens upward. As $x \to \pm\infty, y \to +\infty$.
-5. **$y$-intercept:** Set $x = 0 \implies y = -3 \implies$ **$(0, -3)$**.
-   :::
-
-::: {.callout-tip collapse="true"}
-
-### Q1 (v): Sketch $f(x) = x^2 + 2x + 1$
-
-:::sim{type="function-graph" expr="(x+1)^2" labels="f(x) = (x + 1)^2" xmin="-3.5" xmax="1.5" ymin="-1" ymax="5" xsym="-1" color="#2563eb" title="Q1 (v): f(x) = (x + 1)²" points="(-1,0):Vertex (-1, 0)|#dc2626; (0,1):y-int (0, 1)|#9333ea"}
-:::
-
-1. **Factorize:** $f(x) = (x + 1)^2$. This is **Case II** with repeated root $h = -1$.
-2. **Vertex & Tangency:** The parabola touches the $x$-axis at **$(-1, 0)$**, which is the vertex.
-3. **End Behavior:** $a = 1 > 0 \implies$ opens upward. As $x \to \pm\infty, y \to +\infty$.
-4. **$y$-intercept:** Set $x = 0 \implies y = (0 + 1)^2 = 1 \implies$ **$(0, 1)$**.
-   :::
-
-::: {.callout-tip collapse="true"}
-
-### Q1 (vi): Sketch $y = 3(x - 1)^2$
-
-:::sim{type="function-graph" expr="3\*(x-1)^2" labels="y = 3(x - 1)^2" xmin="-1.5" xmax="3.5" ymin="-1" ymax="6" xsym="1" color="#2563eb" title="Q1 (vi): y = 3(x - 1)²" points="(1,0):Vertex (1, 0)|#dc2626; (0,3):y-int (0, 3)|#9333ea"}
-:::
-
-1. **Form:** $y = 3(x - 1)^2$ (Case II with repeated root $h = 1$).
-2. **Vertex & Tangency:** The parabola touches the $x$-axis at **$(1, 0)$**, which is the vertex.
-3. **End Behavior:** $a = 3 > 0 \implies$ opens upward. As $x \to \pm\infty, y \to +\infty$.
-4. **$y$-intercept:** Set $x = 0 \implies y = 3(0 - 1)^2 = 3 \implies$ **$(0, 3)$**.
-   :::
-
----
-
-# Master Summary Cheat Sheet
-
-| Concept                    | Equation / Formula                       | Practical Meaning                                                       |
-| :------------------------- | :--------------------------------------- | :---------------------------------------------------------------------- |
-| **Standard Form**          | $y = ax^2 + bx + c$                      | Leading coefficient $a$, $y$-intercept $(0, c)$                         |
-| **Vertex Form**            | $y = a(x - h)^2 + k$                     | Directly shows vertex $(h, k)$ and axis $x = h$                         |
-| **Factor Form (Distinct)** | $y = a(x - h)(x - k)$                    | Cuts $x$-axis at $(h, 0)$ and $(k, 0)$                                  |
-| **Factor Form (Repeated)** | $y = a(x - h)^2$                         | Touches $x$-axis at vertex $(h, 0)$                                     |
-| **Axis of Symmetry**       | $x = -\frac{b}{2a} = \frac{h+k}{2}$      | Vertical mirror line halfway between roots                              |
-| **Quadratic Formula**      | $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ | Works for all quadratic equations                                       |
-| **Discriminant**           | $\Delta = b^2 - 4ac$                     | $\Delta > 0$: 2 roots; $\Delta = 0$: 1 root; $\Delta < 0$: 0 real roots |
-| **End Behavior ($a > 0$)** | As $x \to \pm\infty, y \to +\infty$      | Both ends shoot upwards $\cup$                                          |
-| **End Behavior ($a < 0$)** | As $x \to \pm\infty, y \to -\infty$      | Both ends shoot downwards $\cap$                                        |
-| **Odd Degree ($n = 3$)**   | Opposite end behavior                    | Rises on one side, falls on other                                       |
+**Next:** in Section 1.2 we reverse this procedure: read an equation from a graph. The textbook practice set 1.1 follows both sections.

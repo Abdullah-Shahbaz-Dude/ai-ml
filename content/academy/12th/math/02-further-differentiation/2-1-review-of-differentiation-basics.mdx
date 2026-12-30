@@ -13,6 +13,14 @@ Differentiation, a fundamental concept in calculus introduced by Newton and Leib
 
 ## 2.1 Review of Differentiation Basics
 
+### From average change to instantaneous change
+
+Suppose the height of a rising object is represented by $f(x)=x^2$. A slope between two points measures its average change. Keep $P=(1,1)$ fixed, then move the second point $Q=(1+h,(1+h)^2)$ towards it.
+
+![Three secants on the same parabola approaching a tangent as h decreases from 1 to 0.5 to 0.15. The slopes approach 2.](/academy/12th/math/02-further-differentiation/figures/secant-to-tangent.svg)
+
+The slopes become $3$, $2.5$ and $2.15$. Their limit is $2$. This limiting slope is the instantaneous rate of change at $P$.
+
 **Definition:** The derivative of the function $y = f(x)$ is denoted by $\frac{dy}{dx}$ or $f'(x)$ and is defined as:
 
 $$
@@ -23,7 +31,7 @@ The derivative gives the instantaneous rate of change of the function at a point
 
 ### Recall!
 
-*   **Power Rule:** $\frac{d}{dx}(x^n) = nx^{n-1}$ where $n \in \mathbb{R}$.
+*   **Power Rule:** $\frac{d}{dx}(x^n) = nx^{n-1}$ where $n \in \mathbb{R}$ and the power is defined and differentiable. For instance, arbitrary real powers are well-defined for $x>0$.
 *   **Constant Rule:** $\frac{d}{dx}(c) = 0$, for any $c \in \mathbb{R}$.
 
 In the following rules $u = u(x)$, $v = v(x)$ are differentiable functions and $c$ is any arbitrary constant.

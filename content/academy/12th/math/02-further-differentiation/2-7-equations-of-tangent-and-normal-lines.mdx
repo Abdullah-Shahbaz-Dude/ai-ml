@@ -7,6 +7,10 @@ exercise: "exercise-2-3"
 
 ## 2.7 Equations of Tangent and Normal Lines to a Curve
 
+In the opening section we saw secant slopes approach the tangent slope. Here we use that slope to write the actual equation of a straight line. A second line, the normal, goes through the same point but meets the tangent at a right angle.
+
+![Secant curve with tangent and normal at π/4, showing the slopes √2 and −1/√2.](/academy/12th/math/02-further-differentiation/figures/secant-tangent-normal.svg)
+
 **Tangent Line:** Suppose that $x_0$ is a point in the domain of the function $f(x)$. The tangent line to the curve $y = f(x)$ at the point $(x_0, f(x_0))$ is the line with equation
 
 $$
@@ -19,14 +23,14 @@ where $m = f'(x_0) = \left.\frac{dy}{dx}\right|_{x=x_0}$, provided $f'(x_0)$ exi
 
 ### Need to Know!
 #### Vertical Tangent
-If $m$ is $\infty$ or $-\infty$ at $x = x_0$, then $x = x_0$ is tangent to the curve $y = f(x)$ is called vertical tangent.
+A vertical tangent occurs when nearby secant lines approach the vertical line $x=x_0$; its slope is not a finite real number. The usual point-slope formula with a finite $m$ does not apply.
 
 ---
 
 ### Normal Line:
 A line through point $(x_0, f(x_0))$ of the curve $y = f(x)$ and perpendicular to tangent line is called normal line to the curve $y = f(x)$.
 
-If $m = f'(x_0)$ is non zero, then equation of the normal line is $y - y_0 = -\frac{1}{m}(x - x_0)$ and if $m = f'(x_0) = 0$, then $x = x_0$ is the equation of the normal line.
+If $m = f'(x_0)$ is non zero, then equation of the normal line is $y - y_0 = -\frac{1}{m}(x - x_0)$ and if $m = f'(x_0) = 0$, then $x = x_0$ is the equation of the normal line. At a vertical tangent, the normal is the horizontal line $y=y_0$.
 
 ---
 
@@ -36,9 +40,14 @@ Slope of tangent line to a curve at a point is also known as slope of the curve 
 ---
 
 ### Example 10
+
 Find the equations of the tangent and normal to the curve $y = \sec x$ at the point where $x = \frac{\pi}{4}$.
 
-**Solution:** Here, $y = \sec x \quad \dots(1)$
+:::question-visual{src="/academy/12th/math/02-further-differentiation/figures/example-10-prompt.svg" alt="Original graph or structure of the given mathematical prompt for Example 10. No derivative or solution is labeled."}
+
+**Solution**
+
+Here, $y = \sec x \quad \dots(1)$
 
 Differentiating (1) with respect to $x$:
 
@@ -79,3 +88,12 @@ $$
 $$
 4\sqrt{2}y - 8 = -4x + \pi \implies 4x + 4\sqrt{2}y - 8 - \pi = 0
 $$
+
+
+The book prints the coefficient of $x$ as 1 in the final normal equation, but multiplying the correct point-slope form by 4 gives the coefficient 4 above.
+
+:::practice-question{group="exercise-2-3" number="2"}
+
+:::practice-question{group="exercise-2-3" number="3"}
+
+:::practice-question{group="exercise-2-3" number="4"}

@@ -1,8 +1,30 @@
 ---
-title: "Exercise 2 3 — Question 8 (Solution)"
-description: "Worked solution for question 8."
+title: "Exercise 2.3 — Question 8 (Solution)"
+description: "Original worked solution or supporting theory."
+reference: "Class 12 Mathematics, Unit 2, printed pages 47–48"
 ---
 
-## Solution
+## Find both derivatives before substituting
 
-### Question\n\nIf $y = e^{\sin x} \cos bx$, show that $\dfrac{d^2 y}{dx^2} - 2a \dfrac{dy}{dx} + (a^2 + b^2)y = 0$.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+For $y=e^{ax}\cos bx$, use the product and chain rules:
+
+$$
+y'=e^{ax}(a\cos bx-b\sin bx).
+$$
+
+Differentiate once more:
+
+$$
+y''=e^{ax}[(a^2-b^2)\cos bx-2ab\sin bx].
+$$
+
+Now substitute $y,y',y''$ into the requested left-hand side and factor out $e^{ax}$:
+
+$$
+\begin{aligned}
+&y''-2ay'+(a^2+b^2)y\\
+&=e^{ax}\big[(a^2-b^2-2a^2+a^2+b^2)\cos bx\\
+&\qquad+(-2ab+2ab)\sin bx\big]\\
+&=\boxed{0}.
+\end{aligned}
+$$
