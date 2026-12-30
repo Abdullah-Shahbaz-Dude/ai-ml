@@ -71,7 +71,7 @@ const SUBJECT_OPTIONS: { id: SubjectId; label: string; icon: string }[] = [
   { id: "cs", label: "Computer Science", icon: "terminal" },
 ];
 
-export function ExamPrepPortal() {
+export function ExamPrepPortal({ hasOriginalMockPapers = false }: { hasOriginalMockPapers?: boolean }) {
   const [selectedBoard, setSelectedBoard] = useState<BoardRegion>("fbise");
   const [selectedClass, setSelectedClass] = useState<ClassLevel>("9");
   const [selectedSubject, setSelectedSubject] = useState<SubjectId>("math");
@@ -478,6 +478,7 @@ export function ExamPrepPortal() {
                 and past-paper guess questions for FBISE, Punjab, Sindh & KPK STEM students.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
+                {hasOriginalMockPapers && <Link href="/academy/exam-prep/mock-papers" className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white">Original mock papers · printable + timed <span>→</span></Link>}
                 <Link
                   href="/test-session"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-xs font-bold text-white"

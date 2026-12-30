@@ -26,6 +26,7 @@ import {
 } from "@/lib/ai-lab/catalog";
 import { getAllMilestoneIds } from "@/app/roadmap/data/roadmapData";
 import { getCanonicalSiteUrl } from "@/lib/seo";
+import { listPublishedMockPapers, MOCK_PAPERS_PATH } from "@/lib/mock-papers/catalog";
 
 export const dynamic = "force-static";
 
@@ -95,6 +96,11 @@ export async function GET() {
   add("/", 1.0, "daily");
   add("/academy", 0.95, "daily");
   add("/academy/exam-prep", 0.9, "weekly");
+  const originalMocks = listPublishedMockPapers();
+  if (originalMocks.length) {
+    add(MOCK_PAPERS_PATH, 0.85, "weekly");
+    for (const paper of originalMocks) add(`${MOCK_PAPERS_PATH}/${paper.slug}`, 0.75, "monthly");
+  }
   add("/ai-ml", 0.95, "daily");
   add("/ai-lab", 0.9, "weekly");
   add("/ai-tutor", 0.9, "weekly");

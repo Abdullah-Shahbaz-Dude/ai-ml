@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo";
 import { ExamPrepPortal } from "./ExamPrepPortal";
+import { listPublishedMockPapers } from "@/lib/mock-papers/catalog";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Board Exam Prep, Pairing Schemes & MCQs (Class 9–12)",
@@ -27,7 +28,7 @@ export default function ExamPrepPage() {
         </div>
       }
     >
-      <ExamPrepPortal />
+      <ExamPrepPortal hasOriginalMockPapers={listPublishedMockPapers().length > 0} />
     </Suspense>
   );
 }

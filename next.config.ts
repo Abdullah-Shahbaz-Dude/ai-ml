@@ -33,9 +33,14 @@ const nextConfig: NextConfig = {
       "./generated/academy-lesson-map.json",
       "./generated/academy/**/*",
     ],
-    "/sitemap.xml": ["./content/academy/**/*"],
-    "/test-session": ["./content/academy/**/*"],
-    "/test-session/**": ["./content/academy/**/*"],
+    // Original board mock data is separate from academy lesson content.
+    "/academy/exam-prep/mock-papers": ["./content/mock-papers/**/*", "./public/mock-papers/**/*"],
+    "/academy/exam-prep/mock-papers/**": ["./content/mock-papers/**/*", "./public/mock-papers/**/*"],
+    "/api/mock-papers/**": ["./content/mock-papers/**/*", "./public/mock-papers/**/*"],
+    "/sitemap.xml": ["./content/academy/**/*", "./content/mock-papers/**/*", "./public/mock-papers/**/*"],
+    "/test-session": ["./content/academy/**/*", "./content/mock-papers/**/*", "./public/mock-papers/**/*"],
+    "/test-session/**": ["./content/academy/**/*", "./content/mock-papers/**/*", "./public/mock-papers/**/*"],
+    "/dashboard/tools/**": ["./content/mock-papers/**/*", "./public/mock-papers/**/*"],
     "/api/test-session": ["./content/academy/**/*"],
     "/api/test-session/**": ["./content/academy/**/*"],
     "/ai-ml/math-for-ai": [
