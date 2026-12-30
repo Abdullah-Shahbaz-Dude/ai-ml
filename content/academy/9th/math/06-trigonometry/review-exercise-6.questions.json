@@ -2,8 +2,148 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Review content as provided in your paste.",
-      "parts": []
+      "statement": "Four options are given against each statement. Encircle the correct one.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\tan^{-1}2$ in radians: (a) $\\pi/2$ (b) $3\\pi/2$ (c) $1.11\\pi$ (d) $1.11$"
+        },
+        {
+          "label": "ii",
+          "text": "Hypotenuse 13 units, angle $30^\\circ$. Opposite side: (a) 6.5 (b) 7.5 (c) 6 (d) 5 units"
+        },
+        {
+          "label": "iii",
+          "text": "Observer 50 m from building; elevation $45^\\circ$. Height: (a) 50 (b) 25 (c) 35 (d) 70 m"
+        },
+        {
+          "label": "iv",
+          "text": "$\\sec^2\\theta-\\tan^2\\theta=$ (a) $\\sin^2\\theta$ (b) 1 (c) $\\cos^2\\theta$ (d) $\\cot^2\\theta$"
+        },
+        {
+          "label": "v",
+          "text": "If $\\sin\\theta=3/5$, acute $\\theta$, $\\cos^2\\theta=$ (a) $7/25$ (b) $24/25$ (c) $16/25$ (d) $4/25$"
+        },
+        {
+          "label": "vi",
+          "text": "$5\\pi/24$ rad in degrees: (a) 30° (b) 37.5° (c) 45° (d) 52.5°"
+        },
+        {
+          "label": "vii",
+          "text": "$292.5^\\circ$ in radians: (a) $17\\pi/6$ (b) $17\\pi/4$ (c) $1.6\\pi$ (d) $1.625\\pi$"
+        },
+        {
+          "label": "viii",
+          "text": "Valid identity: (a) $\\cos(\\pi/2-\\theta)=\\sin\\theta$ (b) $\\cos(\\pi/2-\\theta)=\\cos\\theta$ (c) $\\cos(\\pi/2-\\theta)=\\sec\\theta$ (d) $\\cos(\\pi/2-\\theta)=\\csc\\theta$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\sin60^\\circ=$ (a) 1 (b) $1/2$ (c) $\\sqrt{(3)^2}$ (d) $\\sqrt3/2$"
+        },
+        {
+          "label": "x",
+          "text": "$\\cos^2(100\\pi)+\\sin^2(100\\pi)=$ (a) 1 (b) 2 (c) 3 (d) 4"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/qr6-1.svg",
+        "alt": "qr6 1 unsolved setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Convert the given angles from degrees to radians in terms of π, and radians to degrees in degrees and minutes.",
+      "parts": [
+        {
+          "label": "a-i",
+          "text": "$255^\\circ$"
+        },
+        {
+          "label": "a-ii",
+          "text": "$75^\\circ45\\prime$"
+        },
+        {
+          "label": "a-iii",
+          "text": "$142.5^\\circ$"
+        },
+        {
+          "label": "b-i",
+          "text": "$17\\pi/24$"
+        },
+        {
+          "label": "b-ii",
+          "text": "$7\\pi/12$"
+        },
+        {
+          "label": "b-iii",
+          "text": "$11\\pi/16$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/qr6-2.svg",
+        "alt": "qr6 2 unsolved setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Prove the following trigonometric identities:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\frac{\\sin\\theta}{1-\\cos\\theta}=\\frac{1+\\cos\\theta}{\\sin\\theta}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\sin\\theta(\\csc\\theta-\\sin\\theta)=\\frac1{\\sec^2\\theta}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac{\\csc\\theta-\\sec\\theta}{\\csc\\theta+\\sec\\theta}=\\frac{1-\\tan\\theta}{1+\\tan\\theta}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\tan\\theta+\\cot\\theta=\\frac1{\\sin\\theta\\cos\\theta}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\frac{\\cos\\theta+\\sin\\theta}{\\cos\\theta-\\sin\\theta}+\\frac{\\cos\\theta-\\sin\\theta}{\\cos\\theta+\\sin\\theta}=\\frac2{1-2\\sin^2\\theta}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\frac{1+\\cos\\theta}{1-\\cos\\theta}=(\\csc\\theta+\\cot\\theta)^2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/qr6-3.svg",
+        "alt": "qr6 3 unsolved setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "If $\\tan\\theta=3/\\sqrt2$ then find the remaining trigonometric ratios when $\\theta$ lies in first quadrant.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/qr6-4.svg",
+        "alt": "qr6 4 unsolved setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "From a point on the ground, the angle of elevation to the top of a 30 m high building is 28°. How far is the point from the base of the building?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/qr6-5.svg",
+        "alt": "qr6 5 unsolved setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "A ladder leaning against a wall forms an angle of 65° with the ground. If the ladder is 10 m long, how high does it reach on the wall?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/qr6-6.svg",
+        "alt": "qr6 6 unsolved setup"
+      }
     }
   ]
 }

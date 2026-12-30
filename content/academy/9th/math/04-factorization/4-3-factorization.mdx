@@ -6,263 +6,135 @@ order: 3
 
 ## 4.3 Highest Common Factor (HCF) and Least Common Multiple (LCM) of Algebraic Expressions
 
+The HCF divides every given polynomial exactly. The LCM is a polynomial divisible by every given polynomial. We use the textbook convention of including the usual integer coefficient gcd/lcm and positive leading sign. If working over a field, nonzero constant multiples are units and an HCF may be normalized differently.
+
 ### 4.3.1 Highest Common Factor (HCF)
 
-The HCF of two or more algebraic expressions refers to the greatest algebraic expression which divides them without leaving a remainder.
+Factor each polynomial; keep only factors shared by all expressions, each at its lowest occurring exponent.
 
-We can find HCF of given expressions by the following two methods:
 
-(a) By factorization (b) By division
+![Original factor lists show which powers are shared and which differ](/academy/9th/math/04-factorization/figures/factor-powers.svg)
 
-#### (a) HCF by Factorization Method
 
-##### Example 19
 
-Find the HCF of $6x^2y, 9xy^2$
+### Example 19
 
-**Solution:** $6x^2y = 2 \times 3 \times x \times x \times y$
+Find HCF of $6x^2y,9xy^2$.
 
-$9xy^2 = 3 \times 3 \times x \times y \times y$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex19.svg" alt="Original textbook example 19 mathematical setup"}
 
-$\therefore \text{HCF} = 3 \times x \times y$ (Product of common factors)
+**Solution**
 
-$= 3xy$
+The integer HCF is 3, and both contain x and y. Hence $\boxed{3xy}$.
 
-##### Example 20
 
-Find the HCF by factorization method $x^3 - 27, x^2 + 6x - 27, x^2 - 9$
 
-**Solution:** $x^3 - 27 = x^3 - 3^3$
+### Example 20
 
-$$
-= (x - 3)[(x)^2 + (3)(x) + (3)^2]
-$$
+Find HCF by factorization of $x^3-27,x^2+6x-27,x^2-9$.
 
-$$
-= (x - 3)(x^2 + 3x + 9)
-$$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex20.svg" alt="Original textbook example 20 mathematical setup"}
 
-$x^2 + 6x - 27 = x^2 + 9x - 3x - 27$
+**Solution**
 
-$$
-= x(x + 9) - 3(x + 9)
-$$
+$$x^3-27=(x-3)(x^2+3x+9),$$ $$x^2+6x-27=(x-3)(x+9),\qquad x^2-9=(x-3)(x+3).$$ Their only common nonconstant factor is $\boxed{x-3}$.
 
-$$
-= (x + 9)(x - 3)
-$$
 
-$x^2 - 9 = x^2 - 3^2$
 
-$$
-= (x - 3)(x + 3)
-$$
+:::practice-question{group="exercise-4-3" number="1"}
 
-Hence, HCF $= x - 3$
 
-#### (b) HCF by Division Method
+### Division method: why the Euclidean algorithm works
 
-##### Example 21
+If $P=QK+R$, a common divisor of P and Q also divides $R=P-QK$. Conversely, a common divisor of Q and R divides P. Thus the same HCF belongs to the pair Q,R.
 
-Find HCF of $6x^3 - 17x^2 - 5x + 6$ and $6x^3 - 5x^2 - 3x + 2$ by using division method.
 
-**Solution:**
+![Polynomial Euclidean algorithm replaces dividend and divisor with divisor and remainder](/academy/9th/math/04-factorization/figures/euclid-flow.svg)
 
-$$
-\begin{array}{r}
-1 \\
-6x^3 - 5x^2 - 3x + 2 \overline{) 6x^3 - 17x^2 - 5x + 6} \\
-\underline{6x^3 \mp 5x^2 \mp 3x \pm 2} \\
-12x^2 + 2x - 4
-\end{array}
-$$
 
-Here, $12x^2 + 2x - 4 = 2(6x^2 + x - 2)$
+Repeat until remainder zero; the last nonzero remainder gives the common factor, normalized appropriately.
 
-$2$ is not common in both the given polynomials, so we ignore it and consider only $6x^2 + x - 2$.
 
-$$
-\begin{array}{r}
-x - 3 \\
-6x^2 + x - 2 \overline{) 6x^3 - 17x^2 - 5x + 6} \\
-\underline{6x^3 \pm x^2 \mp 2x} \\
--18x^2 - 3x + 6 \\
-\underline{\mp 18x^2 \mp 3x \pm 6} \\
-0
-\end{array}
-$$
+### Example 21
 
-Hence, HCF $= 6x^2 + x - 2$
+Find HCF by division of $6x^3-17x^2-5x+6$ and $6x^3-5x^2-3x+2$.
+
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex21.svg" alt="Original textbook example 21 mathematical setup"}
+
+**Solution**
+
+Let P,Q be the respective polynomials. Divide P by Q: quotient 1, remainder $-12x^2-2x+4=-2(6x^2+x-2)$. Removing the noncommon constant, divide Q by $6x^2+x-2$: quotient $x-1$, remainder zero. P is also $(x-3)(6x^2+x-2)$. Thus $\boxed{6x^2+x-2}$.
+
+
+
+:::practice-question{group="exercise-4-3" number="2"}
+
 
 ### 4.3.2 Least Common Multiple (LCM)
 
-The LCM of two or more algebraic expressions is the smallest expression that is divisible by each of the given expressions.
+For LCM, take each distinct prime/polynomial factor at its **largest** exponent in any given expression. This covers every given polynomial as a divisor.
 
-To find the LCM by factorization, we use the formula.
 
-$$
-\text{LCM} = \text{Common factors} \times \text{Non-common factors}
-$$
+### Example 22
 
-##### Example 22
+Find LCM of $4x^2y,8x^3y^2$.
 
-Find the LCM of $4x^2y, 8x^3y^2$.
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex22.svg" alt="Original textbook example 22 mathematical setup"}
 
-**Solution:** $4x^2y = 2 \times 2 \times x \times x \times y$
+**Solution**
 
-$8x^3y^2 = 2 \times 2 \times 2 \times x \times x \times x \times y \times y$
+Largest coefficient multiple is 8; highest variable powers are $x^3,y^2$. The first divides the second, so $\boxed{8x^3y^2}$.
 
-Common factors $= 2 \times 2 \times x \times x \times y = 4x^2y$
 
-Non-common factors $= 2 \times x \times y = 2xy$
 
-$$
-\text{LCM} = \text{Common factors} \times \text{Non-common factors}
-$$
+### Example 23
 
-$$
-= 4x^2y \times 2xy = 8x^3y^2
-$$
+Find LCM of $x^2-3x+2,x^2-1,x^2-5x+4$.
 
-##### Example 23
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex23.svg" alt="Original textbook example 23 mathematical setup"}
 
-Find the LCM of the polynomials $x^2 - 3x + 2, x^2 - 1$ and $x^2 - 5x + 4$.
+**Solution**
 
-**Solution:** As $x^2 - 3x + 2 = x^2 - 2x - x + 2$
+The factorizations are $(x-1)(x-2)$, $(x-1)(x+1)$ and $(x-1)(x-4)$. Keep every distinct factor once: $\boxed{(x-1)(x-2)(x+1)(x-4)}$.
 
-$$
-= x(x - 2) - 1(x - 2)
-$$
 
-$$
-= (x - 2)(x - 1)
-$$
 
-And $x^2 - 1 = (x - 1)(x + 1)$
+:::practice-question{group="exercise-4-3" number="3"}
 
-$x^2 - 5x + 4 = x^2 - 4x - x + 4$
 
-$$
-= x(x - 4) - 1(x - 4)
-$$
+### 4.3.3 Relationship between LCM and HCF
 
-$$
-= (x - 4)(x - 1)
-$$
+For two nonzero polynomials, use consistent normalizations. For each factor, the sum of the smaller and larger exponents equals the sum of the original two exponents. Therefore
 
-Common factors $= x - 1$
+$$\boxed{\operatorname{HCF}(P,Q)\operatorname{LCM}(P,Q)=PQ}.$$
 
-Non-common factors $= (x + 1)(x - 2)(x - 4)$
 
-$$
-\text{LCM} = \text{Common factors} \times \text{Non-common factors}
-$$
+### Example 24
 
-$$
-= (x - 1) \times (x + 1)(x - 2)(x - 4)
-$$
+LCM is $x^3-10x^2+11x+70$ and HCF is $x-7$. One polynomial is $x^2-12x+35$. Find the other.
 
-$$
-= (x - 1)(x + 1)(x - 2)(x - 4)
-$$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex24.svg" alt="Original textbook example 24 mathematical setup"}
 
-### 4.3.3 Relationship Between LCM and HCF
+**Solution**
 
-The relationship between LCM and HCF can be expressed as follows:
+$$Q=\frac{(x-7)(x-5)(x+2)(x-7)}{(x-7)(x-5)}=\boxed{(x-7)(x+2)=x^2-5x-14}.$$
 
-$$
-\text{LCM} \times \text{HCF} = p(x) \times q(x)
-$$
 
-Where, $p(x) = 1^{\text{st}} \text{ polynomial}$  
-$q(x) = 2^{\text{nd}} \text{ polynomial}$
 
-##### Example 24
+### Example 25
 
-LCM and HCF of two polynomials are $x^3 - 10x^2 + 11x + 70$ and $x - 7$. If one of the polynomials is $x^2 - 12x + 35$, find the other polynomial.
+The LCM of $x^2y+xy^2$ and $x^2+xy$ is $xy(x+y)$. Find HCF.
 
-**Solution:** Given that: $\text{LCM} = x^3 - 10x^2 + 11x + 70$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex25.svg" alt="Original textbook example 25 mathematical setup"}
 
-$\text{HCF} = x - 7$
+**Solution**
 
-$p(x) = x^2 - 12x + 35$
+Factor $P=xy(x+y),Q=x(x+y)$. Then $$\operatorname{HCF}=\frac{PQ}{xy(x+y)}=\boxed{x(x+y)}.$$
 
-As we know that: $q(x) = \dfrac{\text{LCM} \times \text{HCF}}{p(x)}$
 
-$$
-= \dfrac{(x^3 - 10x^2 + 11x + 70)(x - 7)}{x^2 - 12x + 35}
-$$
 
-$$
-\begin{array}{r}
-x + 2 \\
-x^2 - 12x + 35 \overline{) x^3 - 10x^2 + 11x + 70} \\
-\underline{x^3 \mp 12x^2 \pm 35x} \\
-2x^2 - 24x + 70 \\
-\underline{2x^2 \mp 24x \pm 70} \\
-0
-\end{array}
-$$
+:::practice-question{group="exercise-4-3" number="4"}
 
-So, $q(x) = (x + 2)(x - 7)$
+:::practice-question{group="exercise-4-3" number="5"}
 
-$$
-= x^2 - 7x + 2x - 14
-$$
-
-$$
-= x^2 - 5x - 14
-$$
-
-##### Example 25
-
-The LCM of $x^2y + xy^2$ and $x^2 + xy$ is $xy(x + y)$. Find the HCF.
-
-**Solution:** Given that: $\text{LCM} = xy(x + y)$
-
-$\text{HCF} = ?$
-
-$1^{\text{st}} \text{ polynomial} = x^2y + xy^2$
-
-$2^{\text{nd}} \text{ polynomial} = x^2 + xy$
-
-As we know that: $\text{LCM} \times \text{HCF} = \text{Product of two polynomials}$
-
-$$
-\text{HCF} = \dfrac{\text{Product of two polynomials}}{\text{LCM}}
-$$
-
-$$
-= \dfrac{(x^2y + xy^2)(x^2 + xy)}{xy(x + y)}
-$$
-
-$$
-= \dfrac{xy(x + y)x(x + y)}{xy(x + y)}
-$$
-
-$$
-= x(x + y)
-$$
-
-## EXERCISE 4.3
-
-1. Find HCF by factorization method.  
-   (i) $21x^2y, 35xy^2$ (ii) $4x^2 - 9y^2, 2x^2 - 3xy$  
-   (iii) $x^3 - 1, x^2 + x + 1$ (iv) $a^3 + 2a^2 - 3a, 2a^3 + 5a^2 - 3a$  
-   (v) $t^2 - 3t - 4, t^2 + 5t + 4, t^2 - 1$ (vi) $x^2 + 15x + 56, x^2 + 5x - 24, x^2 + 8x$
-
-2. Find HCF of the following expressions by using division method:  
-   (i) $27x^3 + 9x^2 - 3x - 10, 3x - 2$ (ii) $x^3 - 9x^2 + 23x - 15, x^2 - 4x + 3$  
-   (iii) $2x^3 + 2x^2 + 2x + 2, 6x^3 + 12x^2 + 6x + 12$  
-   (iv) $2x^3 - 4x^2 - 16x, x^3 - 4x, 3x^2 - 6x$
-
-3. Find LCM of the following expressions by using prime factorization method.  
-   (i) $2a^2b, 4ab^2, 6ab$ (ii) $x^2 + x, x^3 + x^2$  
-   (iii) $a^2 - 4a + 4, a^2 - 2a$ (iv) $x^4 - 16, x^3 - 4x$  
-   (v) $16 - 4x^2, x^2 + x - 6, 4 - x^2$
-
-4. The HCF of two polynomials is $y - 7$ and their LCM is $y^3 - 10y^2 + 11y + 70$. If one of the polynomials is $y^2 - 5y - 14$, find the other.
-
-5. The LCM and HCF of two polynomial $p(x)$ and $q(x)$ are $36x^3(x + a)(x^3 - a^3)$ and $x^2(x - a)$ respectively. If $p(x) = 4x^2(x^2 - a^2)$, find $q(x)$.
-
-6. The HCF and LCM of two polynomials is $(x + a)$ and $12x^2(x + a)(x^2 - a^2)$ respectively. Find the product of the two polynomials.
+:::practice-question{group="exercise-4-3" number="6"}

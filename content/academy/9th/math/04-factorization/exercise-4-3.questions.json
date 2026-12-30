@@ -2,8 +2,120 @@
   "questions": [
     {
       "number": 1,
-      "statement": "HCF/LCM questions as provided in your paste.",
-      "parts": []
+      "statement": "Find HCF by factorization method.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$21x^2y,35xy^2$"
+        },
+        {
+          "label": "ii",
+          "text": "$4x^2-9y^2,2x^2-3xy$"
+        },
+        {
+          "label": "iii",
+          "text": "$x^3-1,x^2+x+1$"
+        },
+        {
+          "label": "iv",
+          "text": "$a^3+2a^2-3a,2a^3+5a^2-3a$"
+        },
+        {
+          "label": "v",
+          "text": "$t^2-3t-4,t^2+5t+4,t^2-1$"
+        },
+        {
+          "label": "vi",
+          "text": "$x^2+15x+56,x^2+5x-24,x^2+8x$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-hcf.svg",
+        "alt": "hcf question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Find HCF using the division method.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$27x^3+9x^2-3x-10,3x-2$"
+        },
+        {
+          "label": "ii",
+          "text": "$x^3-9x^2+23x-15,x^2-4x+3$"
+        },
+        {
+          "label": "iii",
+          "text": "$2x^3+2x^2+2x+2,6x^3+12x^2+6x+12$"
+        },
+        {
+          "label": "iv",
+          "text": "$2x^3-4x^2-16x,x^3-4x,3x^2-6x$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-division.svg",
+        "alt": "division question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Find LCM by prime factorization method.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$2a^2b,4ab^2,6ab$"
+        },
+        {
+          "label": "ii",
+          "text": "$x^2+x,x^3+x^2$"
+        },
+        {
+          "label": "iii",
+          "text": "$a^2-4a+4,a^2-2a$"
+        },
+        {
+          "label": "iv",
+          "text": "$x^4-16,x^3-4x$"
+        },
+        {
+          "label": "v",
+          "text": "$16-4x^2,x^2+x-6,4-x^2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-lcm.svg",
+        "alt": "lcm question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "HCF of two polynomials is $y-7$ and LCM is $y^3-10y^2+11y+70$. One polynomial is $y^2-5y-14$. Find the other.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-other-poly.svg",
+        "alt": "other poly question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "The LCM and HCF of $p(x)$ and $q(x)$ are $36x^3(x+a)(x^3-a^3)$ and $x^2(x-a)$ respectively. If $p(x)=4x^2(x^2-a^2)$, find $q(x)$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-other2.svg",
+        "alt": "other2 question setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "The HCF and LCM of two polynomials are $(x+a)$ and $12x^2(x+a)(x^2-a^2)$ respectively. Find their product.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-product2.svg",
+        "alt": "product2 question setup"
+      }
     }
   ]
 }

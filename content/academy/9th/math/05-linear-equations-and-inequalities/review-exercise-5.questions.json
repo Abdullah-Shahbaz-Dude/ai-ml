@@ -2,8 +2,115 @@
   "questions": [
     {
       "number": 1,
-      "statement": "MCQ as provided in your paste.",
-      "parts": []
+      "statement": "Choose the correct option.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Which is a linear equation? (a) $5x>7$; (b) $4x-2<1$; (c) $2x+1=1$; (d) $4=1+3$."
+        },
+        {
+          "label": "ii",
+          "text": "Solution of $5x-10=10$: (a) 0; (b) 50; (c) 4; (d) −4."
+        },
+        {
+          "label": "iii",
+          "text": "If $7x+4<6x+6$, then x belongs to: (a) $(2,\\infty)$; (b) $[2,\\infty)$; (c) $(-\\infty,2)$; (d) $(-\\infty,2]$."
+        },
+        {
+          "label": "iv",
+          "text": "A vertical line divides the plane into: (a) left half-plane; (b) right half-plane; (c) full plane; (d) two half-planes."
+        },
+        {
+          "label": "v",
+          "text": "The equation formed from a linear inequality is called: (a) cubic equation; (b) associated equation; (c) quadratic equation; (d) feasible region."
+        },
+        {
+          "label": "vi",
+          "text": "$3x+4<0$ is: (a) equation; (b) inequality; (c) not inequality; (d) identity."
+        },
+        {
+          "label": "vii",
+          "text": "Corner point is also called: (a) code; (b) vertex; (c) curve; (d) region."
+        },
+        {
+          "label": "viii",
+          "text": "$(0,0)$ is solution of: (a) $4x+5y>8$; (b) $3x+y>6$; (c) $-2x+3y<0$; (d) $x+y>4$."
+        },
+        {
+          "label": "ix",
+          "text": "The solution region restricted to the first quadrant is called: (a) objective region; (b) feasible region; (c) solution region; (d) constraints region."
+        },
+        {
+          "label": "x",
+          "text": "A function to be maximized or minimized is called: (a) solution function; (b) objective function; (c) feasible function; (d) none of these."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-review-mcq.svg",
+        "alt": "review mcq unsolved question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Solve and represent solutions on the real line.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\frac{x+5}3=1-x$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\frac{2x+1}3+\\frac12=1-\\frac{x-1}3$"
+        },
+        {
+          "label": "iii",
+          "text": "$3x+7<16$"
+        },
+        {
+          "label": "iv",
+          "text": "$5(x-3)\\ge26x-(10x+4)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-review-line.svg",
+        "alt": "review line unsolved question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Find the solution regions of the following systems.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$3x-4y\\le12,\\quad 3x+2y\\ge3$"
+        },
+        {
+          "label": "ii",
+          "text": "$2x+y\\le4,\\quad x+2y\\le6$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-review-systems.svg",
+        "alt": "review systems unsolved question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Find the maximum of $g(x,y)=x+4y$ subject to $x+y\\le4$, $x\\ge0$, $y\\ge0$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-review-lp4.svg",
+        "alt": "review lp4 unsolved question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Find the minimum of $f(x,y)=3x+5y$ subject to $x+3y\\ge3$, $x+y\\ge2$, $x\\ge0$, $y\\ge0$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-review-lp5.svg",
+        "alt": "review lp5 unsolved question setup"
+      }
     }
   ]
 }

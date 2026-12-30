@@ -2,8 +2,231 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Slopes and line equations as provided in your paste.",
-      "parts": []
+      "statement": "Find slope and inclination of the line joining each pair.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(-2,4),(5,11)$"
+        },
+        {
+          "label": "ii",
+          "text": "$(3,-2),(2,7)$"
+        },
+        {
+          "label": "iii",
+          "text": "$(4,6),(4,8)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q1-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 1; determine the requested result."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "By slopes show that the given points lie on the same line.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(-1,-3),(1,5),(2,9)$"
+        },
+        {
+          "label": "ii",
+          "text": "$(4,-5),(7,5),(10,15)$"
+        },
+        {
+          "label": "iii",
+          "text": "$(-4,6),(3,8),(10,10)$"
+        },
+        {
+          "label": "iv",
+          "text": "$X(a,2b),Y(c,a+b),Z(2c-a,2a)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q2-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 2; determine the requested result."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Find k such that $A(7,3),B(k,-6)$ and $C(-4,5),D(-6,4)$ determine lines which are:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Parallel."
+        },
+        {
+          "label": "ii",
+          "text": "Perpendicular."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q3-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 3; determine the requested result."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Using slopes, show triangle $A(6,1),B(2,7),C(-6,-7)$ is right-angled.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q4-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 4; determine the requested result."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Classify the two lines in each pair as parallel, perpendicular or neither.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "$(1,-2),(2,4)$ and $(4,1),(-8,2)$"
+        },
+        {
+          "label": "b",
+          "text": "$(-3,4),(6,2)$ and $(4,5),(-2,-7)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q5-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 5; determine the requested result."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Find an equation of each line.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Horizontal through (7,−9)."
+        },
+        {
+          "label": "b",
+          "text": "Vertical through (−5,3)."
+        },
+        {
+          "label": "c",
+          "text": "Through A(−6,5), slope 7."
+        },
+        {
+          "label": "d",
+          "text": "Through (8,−3), slope zero."
+        },
+        {
+          "label": "e",
+          "text": "Through (−8,−5), undefined slope."
+        },
+        {
+          "label": "f",
+          "text": "Through (−5,−3) and (9,−1)."
+        },
+        {
+          "label": "g",
+          "text": "y-intercept −7 and slope −5."
+        },
+        {
+          "label": "h",
+          "text": "x-intercept −3 and y-intercept 4."
+        },
+        {
+          "label": "i",
+          "text": "x-intercept −9 and slope −4."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q6-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 6; determine the requested result."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Find the perpendicular bisector of $A(3,5),B(9,8)$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q7-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 7; determine the requested result."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "Find line through $(-4,-6)$ perpendicular to slope $-3/2$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q8-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 8; determine the requested result."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "Find line through $(11,-5)$ parallel to slope $-24$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q9-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 9; determine the requested result."
+      }
+    },
+    {
+      "number": 10,
+      "statement": "Convert each general equation to slope-intercept, two-intercept and normal forms.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "$2x-4y+11=0$"
+        },
+        {
+          "label": "b",
+          "text": "$4x+7y-2=0$"
+        },
+        {
+          "label": "c",
+          "text": "$15y-8x+3=0$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q10-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 10; determine the requested result."
+      }
+    },
+    {
+      "number": 11,
+      "statement": "Decide whether each pair is parallel, perpendicular or neither.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "$2x+y-3=0;4x+2y+5=0$"
+        },
+        {
+          "label": "b",
+          "text": "$3y=2x+5;3x+2y-8=0$"
+        },
+        {
+          "label": "c",
+          "text": "$4y+2x-1=0; x-2y-7=0$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q11-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 11; determine the requested result."
+      }
+    },
+    {
+      "number": 12,
+      "statement": "Find the line through $(-4,7)$ parallel to $2x-7y+4=0$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q12-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 12; determine the requested result."
+      }
+    },
+    {
+      "number": 13,
+      "statement": "Find the line through $(5,-8)$ perpendicular to the join of $A(-15,-8),B(10,7)$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/07-coordinate-geometry/figures/exercise-7-2-q13-prompt.svg",
+        "alt": "Given coordinate geometry setup for exercise-7-2, question 13; determine the requested result."
+      }
     }
   ]
 }

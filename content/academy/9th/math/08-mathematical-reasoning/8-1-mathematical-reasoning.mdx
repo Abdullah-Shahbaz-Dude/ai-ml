@@ -1,395 +1,307 @@
 ---
-title: "8.1 Logic, Statements and Proof"
-description: "Statements, logical operators, theorems, conjectures, axioms, and deductive proofs."
+title: "8.1 Statement and Logic"
+description: "Original visual explanation of logical statements, truth tables, axioms, conjectures, theorems and proof."
 order: 1
+exercise: "exercise-8"
 ---
-
-## Students' Learning Outcomes
-
-At the end of the unit, the students will be able to:
-
-- Understand a mathematical statement and its proof
-- Differentiate between an axiom, conjecture and theorem.
-- Formulate simple deductive proofs [algebraic proofs that require showing the LHS to be equal to the RHS. e.g., showing $(x - 3)^2 + 5 = x^2 - 6x + 14$]
-
-## INTRODUCTION
-
-Logic is a systematic method of reasoning that enables one to interpret the meanings of statements, examine their truth, and deduce new information from existing facts. Logic plays a key role in problem-solving and decision-making.
-
-We generally use logic in our daily life while engaging in mathematics. For example, we often draw general conclusions from a limited number of observations or experiences. A person gets a penicillin injection once or twice and experiences a reaction soon afterward. He generalises that he is allergic to penicillin. This way of drawing conclusions is called induction. Inductive reasoning is helpful in natural sciences, where we must depend upon repeated experiments or observations. In fact greater part of our knowledge is based on induction. On many occasions, we have to adopt the opposite course. We have to conclude from accepted or well-known facts. We often consult lawyers or doctors based on their good reputation. This way of reasoning i.e., drawing conclusions from premises believed to be true, is called **deduction**. One usual example of deduction is: All men are mortal. We are men. Therefore, we are also mortal. To study logic, we start with a statement.
-
-> **History**  
-> The history of logic began with **Aristotle**, who is considered the father of formal logic. He developed a system of deductive reasoning known as syllogistic logic, which became the foundation of logical thought. The **Stoics** followed, contributing to propositional logic and exploring paradoxes such as the Liar Paradox. During the medieval period, scholars like **Peter Abelard** and **William of Ockham** expanded Aristotle's work, introducing theories of semantics and consequences. In the **19th century**, logic advanced through the works of **George Boole**, who developed Boolean algebra, and **Gottlob Frege**, who formalized modern predicate logic. **Bertrand Russell** and **Alfred North Whitehead** attempted to reduce mathematics to logic in their seminal work, Principia Mathematica. The **20th century** saw significant progress with **Kurt Gödel**, who introduced his incompleteness theorems, reshaping our understanding of mathematical logic.  
-> (history-of-logic: http://individual.utoronto.ca/pking/miscellaneous/history-of-logic.pdf).
 
 ## 8.1 Statement
 
-A sentence or mathematical expression which may be true or false but not both is called a statement. This is correct so far as mathematics and other sciences are concerned. For instance, the statement $a = b$ can be either true or false. Similarly, any physical or chemical theory can be either true or false. However, in statistical or social sciences, it is sometimes impossible to divide all statements into two mutually exclusive classes. Some statements may be, for instance, undecided.
+Logic helps us distinguish an observation, a claim and a conclusion. Suppose several pairs of odd integers have an even sum. The examples suggest a pattern, but they do not establish it for every possible pair. This is the difference between induction and deduction.
 
-We can think of a mathematical statement as a unit of information that is either accurate or inaccurate.
+![Observations suggest a conjecture; deduction establishes a conclusion from accepted facts.](/academy/9th/math/08-mathematical-reasoning/figures/induction-deduction.svg)
 
-Here, we discuss some examples of mathematical statements that are all true.
+**Induction** proposes a general claim from particular observations. **Deduction** uses accepted facts and valid reasoning to derive a conclusion. Unlike mathematical induction (a separate proof technique), everyday induction does not guarantee the proposed claim.
 
-(i) For a non-zero real number $x$ and integers $m$ and $n$, we have: $x^m \cdot x^n = x^{m+n}$  
-(ii) The sum of the measures of the interior angles of a triangle is $180^\circ$  
-(iii) The circumference of a circle with radius $r$ is $2\pi r$  
-(iv) $Q \subseteq R$ (The set of rational numbers is a subset of the set of real numbers)  
-(v) $\dfrac{22}{7} \notin Q'$  
-(vi) The sum of two odd integers is an even integer  
-(vii) $x^2 - 5x + 6 = 0$, for $x = 2$ or $x = 3$
+Logic grew from classical reasoning, including Aristotle, later Boolean algebra and modern mathematical logic.
 
-Further, we discuss some examples of mathematical statements that are all false.
+### 8.1 Statement
 
-(i) $3 + 4 = 8$  
-(ii) $Z \subseteq W$  
-(iii) All isosceles triangle are equilateral triangle  
-(iv) Between any two real numbers, there is no real number  
-(v) $\{1, 2, 3, 4\} \cap \{-1, -2, -3, -4\} = \{1, 2, 3, 4\}$  
-(vi) If $a$ and $b$ are the length and width of a rectangle, then the area of a rectangle is $\dfrac{1}{2}(a \times b)$.  
-(vii) The sum of interior angle of an $n$-sided polygon is $(n - 1) \times 180^\circ$  
-(viii) The sum of the interior angles of any quadrilateral is always $180^\circ$.  
-(ix) The set of integers is finite.
+A mathematical statement is a declarative expression with a definite truth value, true or false, in the context of classical logic. Examples: $3+4=7$ is true, $3+4=8$ false. The sum of the angles of a Euclidean triangle is $180^\circ$. The integers are not a subset of the whole numbers because negative integers are excluded from the latter. A question or command is not a proposition, and an expression such as $x=2$ is open until x is specified or quantified.
 
-The following section will discuss various standard methods for combining statements to create new statements.
+Other examples: the circumference of a circle is $2\pi r$; rational numbers form a subset of real numbers; $22/7$ is rational, so not in the irrational complement $\mathbb Q'$. The product law $x^m x^n=x^{m+n}$ holds for nonzero real x and integer exponents. The sum of two odd integers is even. A quadrilateral's interior angles sum to $360^\circ$, not $180^\circ$; an n-sided polygon has $(n-2)180^\circ$ for a simple Euclidean polygon. Not every isosceles triangle is equilateral.
 
-### 8.1.1 Logical Operators
+### 8.1.1 Logical operators
 
-The letters $p, q$ etc., will use to donate the statements. A brief list of the symbols which will be used is given below:
+Use letters p, q to denote statements. We combine them with the following connectives:
 
-| Symbols | How to be read | Symbolic expression | How to be read |
-| :---: | :---: | :---: | :---: |
-| $\sim$ | Not | $\sim p$ | Not $p$, negation of $p$ |
-| $\wedge$ | And | $p \wedge q$ | $p$ and $q$ |
-| $\vee$ | Or | $p \vee q$ | $p$ or $q$ |
-| $\rightarrow$ | If . . . then, implies | $p \rightarrow q$ | If $p$ then $q$, $p$ implies $q$ |
-| $\leftrightarrow$ | Is equivalent to, if and only if | $p \leftrightarrow q$ | $p$ if and only if $q$, $p$ is equivalent to $q$ |
+- $\sim p$ or $\neg p$: not p.
+- $p\wedge q$: p and q (conjunction).
+- $p\vee q$: p or q (inclusive disjunction).
+- $p\to q$: if p then q (implication).
+- $p\leftrightarrow q$: p if and only if q (biconditional).
 
-### 8.1.2 Explanation of the Use of the Symbols
+### 8.1.2 Explanation of logical symbols
 
-#### 1. Negation
+#### Negation, conjunction and disjunction
 
-If $p$ is any statement, its negation is denoted by $\sim p$, read 'not $p$'. It follows from this definition that if $p$ is true, $\sim p$ is false, and if $p$ is false, $\sim p$ is true. The possible truth values of $p$ and $\sim p$ are given in table:1, which is called a truth table, where the true value is denoted by T and the false value is denoted by F.
+![Negation swaps true and false.](/academy/9th/math/08-mathematical-reasoning/figures/negation.svg)
 
-**Table 1**
+![Four possible truth rows show how AND and OR differ.](/academy/9th/math/08-mathematical-reasoning/figures/and-or.svg)
 
-| $p$ | $\sim p$ |
-| :---: | :---: |
-| T | F |
-| F | T |
+Negation reverses truth values. A conjunction is true only when both statements are true. An inclusive disjunction is true whenever at least one is true, including when both are true. Truth tables enumerate every possible input, so no case is missed.
 
-#### 2. Conjunction
+### Example 1
 
-The conjunction of two statements $p$ and $q$ is symbolically written as $p \wedge q$ ($p$ and $q$). A conjunction is considered to be true only if both statements are true. So, the truth table of $p \wedge q$ is given in Table: 2.
+Find truth values: (i) Lahore is capital of Punjab and Quetta is capital of Balochistan; (ii) $4<5\wedge8<10$; (iii) $2+2=3\wedge6+6=10$.
 
-**Table 2**
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-1-prompt.svg" alt="Given statements or proof setup for Example 1; determine the requested result."}
 
-| $p$ | $q$ | $p \wedge q$ |
-| :---: | :---: | :---: |
-| T | T | T |
-| T | F | F |
-| F | T | F |
-| F | F | F |
+**Solution**
 
-#### Example 1
+(i) Both true, conjunction true. (ii) Both inequalities true, conjunction true. (iii) Both equations false, conjunction false.
 
-Whether the following statements are true or false.  
-(i) Lahore is the capital of the Punjab and Quetta is the capital of Balochistan.  
-(ii) $4 < 5 \wedge 8 < 10$  
-(iii) $2 + 2 = 3 \wedge 6 + 6 = 10$
+### Example 2
 
-**Solution:**  
-Clearly conjunctions (i) and (ii) are true whereas (iii) is false.
+10 is a positive integer or 0 is rational. Find truth value.
 
-#### 3. Disjunction
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-2-prompt.svg" alt="Given statements or proof setup for Example 2; determine the requested result."}
 
-The disjunction of $p$ and $q$ is symbolically written as $p \vee q$ ($p$ or $q$). The disjunction $p \vee q$ is considered to be true when at least one of the statements is true. It is false when both of them are false. The truth table $p \vee q$ is given in Table: 3.
+**Solution**
 
-**Table 3**
+Both are true, and inclusive OR accepts either or both. The disjunction is true.
 
-| $p$ | $q$ | $p \vee q$ |
-| :---: | :---: | :---: |
-| T | T | T |
-| T | F | T |
-| F | T | T |
-| F | F | F |
+### Example 3
 
-#### Example 2
+A triangle can have two right angles or Lahore is the capital of Sindh. Find truth value.
 
-$10$ is a positive integer or $0$ is a rational number. Find truth value of this disjunction.
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-3-prompt.svg" alt="Given statements or proof setup for Example 3; determine the requested result."}
 
-**Solution:** Since both statements are true, the disjunction is true.
+**Solution**
 
-#### Example 3
+Both are false in Euclidean geometry and the stated geographic context. OR is false.
 
-Triangle can have two right angles or Lahore is the capital of Sindh. Find the truth value of this disjunction.
+#### Implication
 
-**Solution:** Both statements are false, the disjunction is false.
+If $p\to q$, p is the hypothesis (antecedent) and q the conclusion (consequent). The implication says there must not be a case where p is true and q is false.
 
-#### 4. Implication or conditional
+![Only the row p true and q false breaks an implication.](/academy/9th/math/08-mathematical-reasoning/figures/conditional.svg)
 
-A compound statement of the form if $p$ then $q$ ($p \rightarrow q$) also written as $p$ implies $q$ is called a **conditional** or an **implication**. $p$ is called the **antecedent** or **hypothesis** and $q$ is called the **consequent** or the **conclusion**.
+For example, "If a person lives in Lahore, then they live in Pakistan." When p is false, they may still live elsewhere in Pakistan or outside Pakistan. Neither case contradicts the stated condition. This is why a false antecedent makes the material implication true; it does not prove that q itself is true.
 
-A conditional is regarded as false only when the antecedent is true and the consequent is false. In all other cases conditional is considered to be true. So, the truth table of $p \rightarrow q$ is given in Table: 4.
+#### Biconditional
 
-**Table 4**
+![Equivalent statements imply each other.](/academy/9th/math/08-mathematical-reasoning/figures/biconditional.svg)
 
-| $p$ | $q$ | $p \rightarrow q$ |
-| :---: | :---: | :---: |
-| T | T | T |
-| T | F | F |
-| F | T | T |
-| F | F | T |
+The statement $p\leftrightarrow q$ means $(p\to q)\wedge(q\to p)$. It is true exactly when both have the same truth value.
 
-We attempt to clear the position with the help of an example. Consider the conditional:  
-If person A lives in Lahore, then he lives in Pakistan.
+#### Converse, inverse and contrapositive
 
-If the antecedent is false, i.e., A does not live in Lahore, he may still be living in Pakistan. We have no reason to say that he does not live in Pakistan.
+Switch the directions to form the converse, negate both statements to form the inverse, and both switch and negate to form the contrapositive.
 
-We cannot, therefore, say that the conditional is false. So we must regard it as true. Similarly, when both the antecedent and consequent of the conditional under consideration are false, then is no justification for quarrelling with the statement.
+$$
+\text{Original: }p\to q,
+\quad\text{Converse: }q\to p,
+$$
 
-#### 5. Biconditional $p \leftrightarrow q$
+$$
+\text{Inverse: }\sim p\to\sim q,
+\quad\text{Contrapositive: }\sim q\to\sim p.
+$$
 
-The statement $p \rightarrow q \wedge q \rightarrow p$ is shortly written as $p \leftrightarrow q$ and is called the **biconditional** or **equivalence**. It is read $p$ iff $q$ (iff stands for "if and only if")
+![The equal truth columns show which statements are logically equivalent.](/academy/9th/math/08-mathematical-reasoning/figures/conditional-family.svg)
 
-We draw up its truth table.
+The original and contrapositive are equivalent. The converse and inverse are also equivalent to each other, but they need not agree with the original. A theorem may be proven through its contrapositive.
 
-From the Table 5 it appears that $p \leftrightarrow q$ is true only when both statements $p$ and $q$ are true or both statements $p$ and $q$ are false.
+### Example 4
 
-**Table 5**
+Prove that the empty set $\varnothing$ is a subset of every set A in a universal set U.
 
-| $p$ | $q$ | $p \rightarrow q$ | $q \rightarrow p$ | $p \leftrightarrow q$ |
-| :---: | :---: | :---: | :---: | :---: |
-| T | T | T | T | T |
-| T | F | F | T | F |
-| F | T | T | F | F |
-| F | F | T | T | T |
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-4-prompt.svg" alt="Given statements or proof setup for Example 4; determine the requested result."}
 
-#### 6. Conditionals related with a given conditional.
+**Solution**
 
-Let $p$ and $q$ be the statements and $p \rightarrow q$ be a given conditional, then  
-(i) $q \rightarrow p$ is called the **converse** of $p \rightarrow q$;  
-(ii) $\sim p \rightarrow \sim q$ is called the **inverse** of $p \rightarrow q$;  
-(iii) $\sim q \rightarrow \sim p$ is called the **contrapositive** of $p \rightarrow q$.
+For each $x\in U$, membership in the empty set is false. Thus the implication $x\in\varnothing\to x\in A$ is true for every x, because there is no counterexample.
 
-The truth values of these new conditionals are given below in Table 6.
+$$
+\boxed{\varnothing\subseteq A}
+$$
 
-**Table 6**
+### Example 5
 
-| | | | | **Given conditional** | **Converse** | **Inverse** | **Contrapositive** |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| $p$ | $q$ | $\sim p$ | $\sim q$ | $p \rightarrow q$ | $q \rightarrow p$ | $\sim p \rightarrow \sim q$ | $\sim q \rightarrow \sim p$ |
-| T | T | F | F | T | T | T | T |
-| T | F | F | T | F | T | T | F |
-| F | T | T | F | T | F | F | T |
-| F | F | T | T | T | T | T | T |
+Construct the truth table of $(p\to q)\wedge p$ and $[(p\to q)\wedge p]\to q$.
 
-From the table 6, it appears that  
-(i) Any conditional and its contrapositive are equivalent; therefore, any theorem may be proved by proving its contrapositive.  
-(ii) The converse and inverse are equivalent to each other.
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-5-prompt.svg" alt="Given statements or proof setup for Example 5; determine the requested result."}
 
-#### Example 4
+**Solution**
 
-Prove that in any universal set, the empty set $\phi$ is a subset of any set $A$.
-
-**Solution:** Let $U$ be the universal set. Consider the conditional:  
-$\forall x \in U, x \in \phi \rightarrow x \in A$ ...(i)
-
-The antecedent of this conditional is false because no $x \in U$, is a member of $\phi$.  
-Hence, the conditional is true.
-
-#### Example 5
-
-Construct the truth table of $[(p \rightarrow q) \wedge p]$ and $[(p \rightarrow q) \wedge p] \rightarrow q$
-
-**Solution:**  
-The desired truth Table 7 is given below:
-
-**Table 7**
-
-| $p$ | $q$ | $p \rightarrow q$ | $(p \rightarrow q) \wedge p$ | $[(p \rightarrow q) \wedge p] \rightarrow q$ |
-| :---: | :---: | :---: | :---: | :---: |
+| $p$ | $q$ | $p\to q$ | $(p\to q)\wedge p$ | $[(p\to q)\wedge p]\to q$ |
+| --- | --- | --- | --- | --- |
 | T | T | T | T | T |
 | T | F | F | F | T |
 | F | T | T | F | T |
 | F | F | T | F | T |
 
-### 8.1.3 Mathematical Proof
+The last column is always true. If both the implication and its hypothesis hold, its conclusion must hold (modus ponens).
 
-Suppose Fayyaz is a student in Grade 9. One day, he arrived home late due to heavy traffic in a city. His father, however, suspected that Fayyaz had not gone to school and instead spent the day elsewhere. To address his concerns, his father asked, "Tell me the truth, did you go to school today? Fayyaz responded, saying, "Yes, I did." Still doubtful, his father asked, "What proof do you have that you attended school? To satisfy his father's concern, Fayyaz says that my classmate Ahmad went to school with me and could confirm with him. But his father was still not convinced by his words. Now, how will he prove his father's claim that he went to school or not? To prove his father's claim, Fayyaz would need to present some evidence, like his attendance for that day, which was recorded in the school attendance register, or CCTV footage from the school to prove that he was indeed present that day.
+:::practice-question{group="exercise-8" number="2"}
 
-Consider another situation, you have bought a mobile phone with a warranty of about one year. After using the mobile phone for a few days, your mobile phone breaks down, so you take it to the mobile company or service provider. The customer support representative will ask you for proof if you want to claim your mobile phone's warranty. To claim the warranty on the mobile phone, you must present the warranty card as documented proof to the customer service representative. Generally, we have to prove and disprove many claims and statements in our daily routine. In mathematics, proofs provides the evidence that a statement is correct, demonstrating a logical sequence of steps that lead to the final conclusion.
+:::practice-question{group="exercise-8" number="3"}
 
-#### Example 6
+### 8.1.3 Mathematical proof
 
-Prove the following mathematical statements.  
-(a) If $x$ is an odd integer, then $x^2$ is also an odd integer  
-(b) The sum of two odd numbers is an even number
+![A proof links assumptions and established facts to a justified conclusion.](/academy/9th/math/08-mathematical-reasoning/figures/proof-structure.svg)
 
-**Solution:**
+Evidence in daily life may support a particular claim. Mathematical proof is stricter: it must show that the conclusion follows for every object satisfying the hypotheses. Testing examples suggests a pattern; a single counterexample disproves a universal claim.
 
-(a) Let $x$ be an odd integer. Then by definition of an odd integer, we can express $x$ as:  
-$x = 2k + 1$ for some $k \in Z$
+![Pairing dots gives the intuition for even and odd integer algebra.](/academy/9th/math/08-mathematical-reasoning/figures/odd-even-pairs.svg)
 
-Now $x^2 = (2k + 1)^2 = 4k^2 + 4k + 1$  
-$= 2(2k^2 + 2k) + 1$  
-$= 2m + 1$, where $m = 2k^2 + 2k \in Z$
+An integer is even if $x=2k$ for some integer k, and odd if $x=2k+1$. The symbols k and n can represent arbitrary integers, so algebra using them covers all even or odd integers, not only examples.
 
-Thus, $x^2 = 2m + 1$ for some $m \in Z$  
-Therefore, $x^2$ is an odd integer, by definition of an odd integer.
+### Example 6
 
-> **Note:**  
-> If $x$ is odd, then $x$ can be expressed in the form: $x = 2k + 1$ for some $k \in Z$
+Prove (a) the square of an odd integer is odd; (b) the sum of two odd integers is even.
 
-(b) Let $x$ and $y$ be odd integers. Then by definition of an odd integer, we can express $x$ and $y$ as:  
-$x = 2k + 1$ and $y = 2n + 1$ for some $k$ and $n \in Z$.
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-6-prompt.svg" alt="Given statements or proof setup for Example 6; determine the requested result."}
 
-Thus, $x + y = (2k + 1) + (2n + 1)$  
-$= 2k + 2n + 1 + 1$  
-$= 2(k + n + 1) = 2m$, where $k + n + 1 = m \in Z$
+**Solution**
 
-So, $x + y = 2m$ for some $m \in Z$.  
-Therefore, $x + y$ is an even integer, by definition of an even integer.
+For (a), write $x=2k+1$ with $k\in\mathbb Z$.
 
-> **Note:**  
-> If $x$ is an even integer, then $x$ can be expressed in the form: $x = 2k$ for some $k \in Z$
+$$
+x^2=(2k+1)^2=4k^2+4k+1=2(2k^2+2k)+1
+$$
 
-#### Example 7
+The bracket is an integer; hence x² is odd. For (b), let $x=2k+1,y=2n+1$.
 
-Prove that for any two non-empty sets $A$ and $B$, $(A \cup B)' = A' \cap B'$.
+$$
+x+y=2(k+n+1)
+$$
 
-**Proof:** Let $x \in (A \cup B)'$  
-$\Rightarrow x \notin (A \cup B)$  
-$\Rightarrow x \notin A$ and $x \notin B$  
-$\Rightarrow x \in A'$ and $x \in B'$  
-$\Rightarrow x \in A' \cap B'$
+The bracket is an integer, so the sum is even.
 
-But $x \in (A \cup B)'$ is an arbitrary element  
-Therefore, $(A \cup B)' \subseteq A' \cap B'$ ... (i)
+![Outside the union means outside A and outside B simultaneously.](/academy/9th/math/08-mathematical-reasoning/figures/de-morgan-union.svg)
 
-Now, suppose that $y \in A' \cap B'$  
-$\Rightarrow y \in A'$ and $y \in B'$  
-$\Rightarrow y \notin A$ and $y \notin B$  
-$\Rightarrow y \notin (A \cup B)$  
-$\Rightarrow y \in (A \cup B)'$
+### Example 7
 
-Thus $A' \cap B' \subseteq (A \cup B)'$ ...(ii)
+Prove $(A\cup B)\prime=A\prime\cap B\prime$.
 
-From equations (i) and (ii) we conclude that  
-$(A \cup B)' = A' \cap B'$, hence proved.
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-7-prompt.svg" alt="Given statements or proof setup for Example 7; determine the requested result."}
 
-> **Note:**  
-> A set $B$ is a subset of a set $A$ if every element of set $B$ is also an element of a set $A$.  
-> Mathematically, we write it as:  
-> $B \subseteq A$ if $\forall x \in B \Rightarrow x \in A$
+**Solution**
 
-### 8.1.4 Theorem, Conjecture and Axiom
+Let x be any element of the universal set. Membership in a complement is negation; membership in the union is OR.
 
-In previous sections, we have explored mathematical statements and their corresponding proofs. We will now move on to a more advanced concept known as theorems. A **theorem** is a mathematical statement that has been proved true based on previously known facts. For example, the following statements are theorem:
+$$
+x\in(A\cup B)'\iff x\notin A\cup B\iff(x\notin A\text{ and }x\notin B)
+$$
 
-(i) **Theorem:** The sum of the interior angles of a quadrilateral is $360$ degrees.  
-(ii) **The Fundamental Theorem of Arithmetic:** Every integer greater than $1$ can be uniquely expressed as a product of prime numbers up to the order of the factors.  
-(iii) **Fermat's Last Theorem:** There are no three positive integers $a, b, c$, which satisfy the equation $a^n + b^n = c^n$, where $n \in N$ and $n > 2$
+$$
+\iff x\in A'\cap B'
+$$
 
-One of the famous theorems was named after the $17$th-century French mathematician Pierre Fermat. Let's examine Fermat's Last Theorem for specific values of $n$ and see how they apply. For $n = 2$, the statement simplifies to $a^2 + b^2 = c^2$ which does have solutions. This is the well-known Pythagorean theorem. For instance, $3^2 + 4^2 = 5^2$ holds true because $9 + 16 = 25$.
+Each implication is reversible, proving both inclusions. Therefore the two sets are equal.
 
-Now, let's examine the statement for $n = 3$. The statement becomes $a^3 + b^3 = c^3$.  
-After centuries of searching, no such integer solution has been found, and Wiles' proof confirmed that no such numbers exist. For example, $3^3 + 4^3 \neq 5^3$ because $91 \neq 125$.
+:::practice-question{group="exercise-8" number="4"}
 
-Fermat claimed he could prove this theorem but noted that the margin of his book was too small for such a meaningful explanation. Despite his assertion, many mathematicians found it challenging to prove the theorem for centuries. The theorem remained unproven for over $350$ years and became one of the most famous problems in mathematics. In $1993$, Andrew Wiles from Princeton University announced a proof after working on it for over seven years, spanning hundreds of pages. This illustrates that some factual statements are not immediately evident.
+:::practice-question{group="exercise-8" number="6"}
 
-**Conjecture:** A **conjecture** is a mathematical statement or hypothesis that is believed to be true based on observations but has not yet been proved. In mathematics, conjectures often serve as hypotheses, and if a conjecture is proven to be true, it becomes a theorem. Conversely, if evidence is found that disproves it, the conjecture is shown to be false. Here, is another well-known statement that has gained enough recognition to be named: First proposed in the $18$th century by the German mathematician Christian Goldbach, it is known as the Goldbach Conjecture. The Goldbach Conjecture states that:
+:::practice-question{group="exercise-8" number="10"}
 
-**Statement:** Every even integer greater than $2$ is a sum of two prime numbers.
+:::practice-question{group="exercise-8" number="11"}
 
-We must agree that the conjecture is either true or false. It appears to be true based on empirical evidence, as many even numbers greater than $2$ can indeed be written as the sum of two prime numbers: for example, $4 = 2 + 2$, $6 = 3 + 3$, $12 = 5 + 7$, among others. However, this does not preclude the possibility that some large even number may exist that cannot be expressed as the sum of two primes. The conjecture would be proven false if such a number is found. Despite extensive efforts since Goldbach first posed the problem over $260$ years ago, no proof has been found to determine whether the conjecture is true or false. Nevertheless, conjecture is a valid mathematical statement, as it must be either true or false.
+:::practice-question{group="exercise-8" number="12"}
 
-In mathematics, we frequently encounter situations where it is necessary to determine the truth of a given statement without proving it. Next, we will study the same statement, which is known as axiom.
+:::practice-question{group="exercise-8" number="13"}
 
-An **axiom** is a mathematical statement that we believe to be true without any evidence or requiring any proof. In other words, these statements are basic facts that form the starting point for further ideas and are based on everyday experiences. Moreover, there is no evidence contradicting these statements. For example, the following are the statements of axioms.
+### 8.1.4 Theorem, conjecture and axiom
 
-**Axiom:** Through a given point, infinitely many lines can pass.  
-**Euclid Axioms:** A straight line can be drawn between any two points.  
-**Peano Axioms:** Every natural number has a successor, which is also a natural number.  
-**Axiom of Extensionality:** Two sets are equal if they have the same elements.  
-**Axiom of Power Set:** Any set has a set of all its subsets.
+An **axiom** is accepted as a starting assumption within a mathematical system. Euclidean geometry assumes a straight line can be drawn between any two distinct points; Peano arithmetic includes a natural-number successor principle; set theory includes extensionality and power set axioms. An axiom need not be self-evident in every mathematical system.
 
-Considering the above example, we will find that there is no need to prove these statements. For example, our intuition recognizes that infinitely many lines can pass through a point, so there is no need to prove it.
+A **conjecture** is a proposed claim supported by evidence but not yet proven. Goldbach's conjecture in the textbook is that every **even** integer greater than 2 is a sum of two primes. For example $12=5+7$; these instances do not prove the universal claim.
 
-Axioms are sometimes referred to as postulates. Both Axioms and Postulates describe statements that are accepted as true without requiring proof. However, postulates are associated explicitly with geometry, while axioms can pertain to broader mathematical contexts.
+A **theorem** is a claim proved from accepted assumptions and prior results. The sum of a quadrilateral's angles, unique prime factorization, and Fermat's Last Theorem are examples. Fermat's theorem says that positive integers cannot satisfy $a^n+b^n=c^n$ for integer $n>2$; for $n=2$ the familiar Pythagorean triples such as 3,4,5 do exist. The theorem illustrates why a convincing pattern still needs proof.
 
-Next, we are going to prove the statement of a theorem.
+### Example 8
 
-#### Example 8
+Prove $\frac ab+\frac cd=\frac{ad+bc}{bd}$ for nonzero real a,b,c,d.
 
-Prove that $\dfrac{a}{b} + \dfrac{c}{d} = \dfrac{ad + bc}{bd}$ where $a, b, c$ and $d$ are non-zero real numbers.
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-8-prompt.svg" alt="Given statements or proof setup for Example 8; determine the requested result."}
 
-**Solution:** L.H.S $= \dfrac{a}{b} + \dfrac{c}{d} = \dfrac{a}{b} \times 1 + \dfrac{c}{d} \times 1$ ($\because$ Multiplicative identity)  
-$= \dfrac{a}{b} \times \left(d \times \dfrac{1}{d}\right) + \dfrac{c}{d} \times \left(b \times \dfrac{1}{b}\right)$ ($\because$ Multiplicative inverse)  
-$= \dfrac{a}{b} \times \dfrac{d}{d} + \dfrac{c}{d} \times \dfrac{b}{b}$ ($\because a \times \dfrac{1}{b} = \dfrac{a}{b}$)  
-$= \dfrac{ad}{bd} + \dfrac{cb}{db}$ ($\because$ Rule of production of fraction $\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{ac}{bd}$)  
-$= \dfrac{ad}{bd} + \dfrac{bc}{bd}$ ($\because$ Commutative law of multiplication $ab = ba$)  
-$= ad \times \dfrac{1}{bd} + bc \times \dfrac{1}{bd}$ ($\because a \times \dfrac{1}{b} = \dfrac{a}{b}$)  
-$= (ad + bc) \cdot \dfrac{1}{bd}$ ($\because$ Distributive property)  
-$= \dfrac{(ad + bc)}{bd} =$ R.H.S  
-$\Rightarrow$ L.H.S $=$ R.H.S  
-Thus, $\dfrac{a}{b} + \dfrac{c}{d} = \dfrac{ad + bc}{bd}$  
-Hence proved.
+**Solution**
 
-### 8.1.5 Deductive Proof
+Since b,d are nonzero, $d/d=b/b=1$ (multiplicative inverse and identity). Multiply each fraction by the needed form of one.
 
-As discussed earlier, deductive reasoning is a way of drawing conclusions from premises believed to be true. If the premises are true, then the conclusion must also be true. For example: All human beings need to breathe to live. Ahmad is a human. Therefore, Ahmad is also breathing to live.
+$$
+\frac ab\cdot\frac dd+\frac cd\cdot\frac bb=\frac{ad}{bd}+\frac{bc}{db}
+$$
 
-Similarly, in mathematics, deductive proof in an algebraic expression is a technique to show the validity of a mathematical statement through logical reasoning based on known rules, theorems, axioms, or previously proven statements. Deductive reasoning is broadly used in algebra to validate identities and solve equations.
+$$
+=\frac{ad}{bd}+\frac{bc}{bd}=\frac{ad+bc}{bd}
+$$
 
-#### Example 9
+Use commutativity of multiplication and the distributive law to combine the numerators.
 
-Prove that: $(x + 1)^2 + 7 = x^2 + 2x + 8$
+:::practice-question{group="exercise-8" number="5"}
 
-**Solution: Proof:** L.H.S $= (x + 1)^2 + 7$  
-$= (x + 1)(x + 1) + 7$ ($\because x^m \cdot x^n = x^{m+n}$)  
-$= x.(x + 1) + 1.(x + 1) + 7$ ($\because$ Right distributive law)  
-$= x \cdot x + x \cdot 1 + 1 \cdot x + 1 \cdot 1 + 7$ ($\because$ Right distributive law)  
-$= x^2 + 1 \cdot x + 1 \cdot x + 1 + 7$ ($\because$ Commutative law & $x^m \cdot x^n = x^{m+n}$)  
-$= x^2 + (1 + 1)x + 8$ ($\because$ Left distributive law)  
-$= x^2 + 2x + 8$ $=$ R.H.S  
-$\Rightarrow$ L.H.S $=$ R.H.S  
-Thus, $(x + 1)^2 + 7 = x^2 + 2x + 8$. Hence proved
+:::practice-question{group="exercise-8" number="7"}
 
-#### Example 10
+:::practice-question{group="exercise-8" number="16"}
 
-Prove that $\dfrac{45x + 15}{15} = 3x + 1$ by justifying each step.
+### 8.1.5 Deductive proof
 
-**Solution: Proof:** L.H.S $= \dfrac{45x + 15}{15}$  
-$= \dfrac{1}{15} \times (45x + 15)$ ($\because \dfrac{a}{b} = \dfrac{1}{b} \times a$)  
-$= \dfrac{1}{15} \times (15 \times 3x + 15 \times 1)$ ($\because$ Multiplicative Identity)  
-$= \dfrac{1}{15} \times 15(3x + 1)$ ($\because$ Distributive Law)  
-$= \left(\dfrac{1}{15} \times 15\right)(3x + 1)$ ($\because$ Associative Law)  
-$= 1 \cdot (3x + 1)$ ($\because$ Multiplicative Inverse)  
-$= 3x + 1$ $=$ R.H.S ($\because$ Multiplicative Identity)  
-$\Rightarrow$ L.H.S $=$ R.H.S  
-Thus, $\dfrac{45x + 15}{15} = 3x + 1$ hence proved.
+A deductive algebraic proof often starts from the left-hand expression and changes it through valid equalities until it equals the right-hand expression. Each step preserves the original expression's value, so the final equality holds wherever the original expressions are defined. Factoring, distributivity, the associative law and nonzero multiplicative inverses are typical justifications.
 
-## EXERCISE 8
+### Example 9
 
-1. Four options are given against each statement. Encircle the correct option.
+Prove $(x+1)^2+7=x^2+2x+8$.
 
-(i) Which of the following expressions is often related to inductive reasoning?  
-(a) based on repeated experiments  
-(b) if and only if statements  
-(c) Statement is proven by a theorem  
-(d) based on general principles
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-9-prompt.svg" alt="Given statements or proof setup for Example 9; determine the requested result."}
 
-(ii) Which of the following sentences describe deductive reasoning?  
-(a) general conclusions from a limited number of observations  
-(b) based on repeated experiments  
-(c) based on units of information that are accurate  
-(d) draw conclusion from well-known facts
+**Solution**
 
-(iii) Which one of the following statements is true?  
-(a) The set of integers is finite  
-(b) The sum of the interior angles of any quadrilateral is always $180^\circ$  
-(c) $\dfrac{22}{7} \notin Q'$  
-(d) All isosceles triangles are equilateral triangles
+$$
+(x+1)^2+7=(x+1)(x+1)+7
+$$
 
-(iv) Which of the following statements is the best to represent the negation of the statement "The stove is burning"?  
-(a) the stove is not burning.
+Definition of the square.
+
+$$
+=x(x+1)+1(x+1)+7=x^2+x+x+1+7
+$$
+
+Distributive law.
+
+$$
+\boxed{=x^2+2x+8}
+$$
+
+Combine like terms and use addition.
+
+### Example 10
+
+Prove $\frac{45x+15}{15}=3x+1$ and justify each step.
+
+:::question-visual{src="/academy/9th/math/08-mathematical-reasoning/figures/example-10-prompt.svg" alt="Given statements or proof setup for Example 10; determine the requested result."}
+
+**Solution**
+
+$$
+\frac{45x+15}{15}=\frac1{15}(45x+15)
+$$
+
+Division by nonzero 15 is multiplication by its reciprocal.
+
+$$
+=\frac1{15}\,15(3x+1)
+$$
+
+Distributive law (factor the common 15).
+
+$$
+\boxed{=1(3x+1)=3x+1}
+$$
+
+Associative, inverse and identity laws.
+
+:::practice-question{group="exercise-8" number="8"}
+
+:::practice-question{group="exercise-8" number="9"}
+
+:::practice-question{group="exercise-8" number="14"}
+
+:::practice-question{group="exercise-8" number="15"}
+
+:::practice-question{group="exercise-8" number="16"}
+
+:::practice-question{group="exercise-8" number="1"}

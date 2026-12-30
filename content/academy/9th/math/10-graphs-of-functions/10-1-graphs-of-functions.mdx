@@ -1,329 +1,334 @@
 ---
 title: "10.1 Functions and their Graphs"
-description: "Linear, quadratic, cubic, reciprocal, exponential graphs; EXERCISE 10.1."
+description: "Original graphing explanation and worked solution."
 order: 1
+reference: "Grade 9 Mathematics Unit 10, printed pages 185–199"
 ---
-
-## Students' Learning Outcomes
-
-At the end of the unit, the students will be able to:
-
-- Recall sketch graphs of linear functions (e.g. $y = ax + b$)
-- Plot and interpret the graphs of quadratic, cubic, reciprocal and exponential functions.
-  - Graph $y = ax^n$ where $n$ is $+ve$ integer, $-ve$ integer, rational number for $x > 0$ and $a$ is any real number.
-  - Graph $y = ka^x$, where $x$ is real $a > 1$.
-- Discover exponential growth/decay of a practical phenomenon through its graph.
-- Determine the gradients of curves by drawing tangents.
-- Apply concepts of sketching and interpreting graphs to real-life problems (such as in tax payment, income and salary problems and cost and profit analysis)
-
-## INTRODUCTION
-
-Graphs are powerful tools for visualizing and analyzing relationships between variables, making them essential in understanding various mathematical functions and their applications. In this unit, we will explore the graphs of linear, quadratic, cubic, reciprocal and exponential functions. We will also examine how to determine the gradient of curves by drawing tangents. Finally, we will connect these concepts to real-life scenarios, learning how to sketch and interpret graphs to solve practical problems.
 
 ## 10.1 Functions and their Graphs
 
-Functions are essential tools for representing real-world phenomena using mathematical concepts. A function can be expressed in various forms, including an equation, a graph, a numerical table or a verbal description. For example, the area of a circle depends on its radius.
-
-In such cases, one variable $y$ depends on another variable $x$. This relationship is expressed as:
-
-$$
-y = f(x)
-$$
-
-Here, $f$ denotes the function, $x$ is the independent variable (input) and $y$ is the dependent variable (output) determined by the value of $x$.
+A function assigns exactly one output to each allowed input. We write $y=f(x)$, where the input is independent and the output depends on it. A graph is the collection of points $(x,f(x))$. First calculate a few points, then use the function's behavior to connect them. Never join across an undefined input.
 
 ### 10.1.1 Graph of Linear Functions
 
-A linear function is a mathematical expression that represents a straight-line relationship between two variables. Its general form is $f(x) = mx + c$, where "$m$" is the slope or gradient of the line, indicating how steep it is and "$c$" is the $y$-intercept (the point where the line crosses the $y$-axis). It can also be written as $y = mx + c$.
+![A straight line with constant rise over run.](/academy/9th/math/10-graphs-of-functions/figures/linear-slope.svg)
 
-#### Example 1
+For $y=mx+c$, $m$ is the gradient and $c$ is the vertical intercept. A nonvertical line is determined by any two distinct points. When $m=0$, choose two convenient x values rather than looking for an x-intercept.
 
-Sketch the graph of $y = 2x - 1$.
+### Example 1
 
-**Solution:** To sketch the graph of linear function, we can find its $x$ and $y$ intercepts.
+Sketch $y=2x-1$.
 
-Put $x = 0$, we get $y = -1$. So $(0, -1)$ is the $y$-intercept.
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-1-prompt.svg" alt="Blank coordinate grid and given function for Example 1."}
 
-Put $y = 0$, we get $x = \dfrac{1}{2}$. So $\left(\dfrac{1}{2}, 0\right)$ is the $x$-intercept.
+**Solution**
 
-The graph is a straight line that rises to the right because slope is positive.
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
+
+| x | y |
+|---|---|
+| -2 | -5 |
+| -1 | -3 |
+| 0 | -1 |
+| 0.5 | 0 |
+| 1 | 1 |
+| 2 | 3 |
+| 3 | 5 |
+
+![Calculated graph of y = 2x − 1](/academy/9th/math/10-graphs-of-functions/figures/example-1-solution.svg)
+
+The line crosses y-axis at (0,−1) and x-axis at (0.5,0). Its slope is 2.
+
+
+:::practice-question{group="exercise-10-1" number="1"}
 
 ### 10.1.2 Graph of Quadratic Functions
 
-A quadratic function is a type of polynomial function that involves $x^2$ term. Its general form is:
+![Opposite leading coefficients reflect the parabola across the horizontal axis.](/academy/9th/math/10-graphs-of-functions/figures/quadratic-reflection.svg)
 
-$$
-y = ax^2 + bx + c
-$$
+A quadratic $y=ax^2+bx+c$, $a\ne0$, is a parabola. A positive leading coefficient opens upward, while a negative one opens downward. Compute points on both sides of the turning point, use symmetry around its vertical axis, and mark intercepts only when they exist.
 
-Where $a, b, c$ are constants and $a \neq 0$.
+### Example 2
 
-> **Keep in mind!**  
-> The graph of a quadratic function is always a **parabola**.  
-> - If $a > 0$, then the parabola opens upward like "$\cup$".  
-> - If $a < 0$, then the parabola opens downward like "$\cap$".
+Plot $y=x^2$ and $y=-x^2$ on the same diagram.
 
-#### Example 2
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-2-prompt.svg" alt="Blank coordinate grid and given function for Example 2."}
 
-Plot the graphs of $y = x^2$ and $y = -x^2$ on the same diagram.
+**Solution**
 
-**Solution:** The following table shows several values of $x$ and the given functions are evaluated at those values:
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-| $x$ | $y = x^2$ | $y = -x^2$ |
+| x | y=x² | y=−x² |
 | --- | --- | --- |
-| $-3$ | $(-3)^2 = 9$ | $-9$ |
-| $-2$ | $(-2)^2 = 4$ | $-4$ |
-| $-1$ | $(-1)^2 = 1$ | $-1$ |
-| $0$ | $(0)^2 = 0$ | $0$ |
-| $1$ | $(1)^2 = 1$ | $-1$ |
-| $2$ | $(2)^2 = 4$ | $-4$ |
-| $3$ | $(3)^2 = 9$ | $-9$ |
+| -3 | 9 | -9 |
+| -2 | 4 | -4 |
+| -1 | 1 | -1 |
+| 0 | 0 | 0 |
+| 1 | 1 | -1 |
+| 2 | 4 | -4 |
+| 3 | 9 | -9 |
 
-(i) Graph of $y = x^2$ represents parabola, passing through origin and opens upward.  
-(ii) Graph of $y = -x^2$ represents parabola, passing through origin and opens downward.
+![Calculated graph of y = x² and y = −x²](/academy/9th/math/10-graphs-of-functions/figures/example-2-solution.svg)
 
-#### Example 3
+The second curve reflects the first across the x-axis. Both pass through the origin.
+For each table input, the second output is the negative of the first.
 
-Sketch the graph of $y = 2x^2 - 7x - 9$ for $-3 \le x \le 6$.
+### Example 3
 
-**Solution:** The values of $x$ and $y$ are given in the table and sketched in figure below:
+Sketch $y=2x^2-7x-9$ for $-3\le x\le6$.
 
-| $x$ | $y$ |
-| --- | --- |
-| $-3$ | $30$ |
-| $-2$ | $13$ |
-| $-1$ | $0$ |
-| $0$ | $-9$ |
-| $1$ | $-14$ |
-| $2$ | $-15$ |
-| $3$ | $-12$ |
-| $4$ | $-5$ |
-| $5$ | $6$ |
-| $6$ | $21$ |
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-3-prompt.svg" alt="Blank coordinate grid and given function for Example 3."}
 
-Graph of $y = 2x^2 - 7x - 9$ represents parabola and opens upward. It intersects the $y$-axis at $(0, -9)$ and $x$-axis at $(-1, 0)$ and $(4.5, 0)$.
+**Solution**
+
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
+
+| x | y |
+|---|---|
+| -3 | 30 |
+| -2 | 13 |
+| -1 | 0 |
+| 0 | -9 |
+| 1 | -14 |
+| 2 | -15 |
+| 3 | -12 |
+| 4 | -5 |
+| 5 | 6 |
+| 6 | 21 |
+
+![Calculated graph of y = 2x² − 7x − 9](/academy/9th/math/10-graphs-of-functions/figures/example-3-solution.svg)
+
+The factors are $(x+1)(2x-9)$; roots are $-1,4.5$. The vertex lies at $x=7/4$.
+
 
 ### 10.1.3 Graph of Cubic Functions
 
-A cubic function is a type of polynomial function of degree $3$. Its standard form is:
+A cubic function $y=ax^3+bx^2+cx+d$ has degree three, with $a\ne0$. Its graph may have up to two turning points; positive and negative leading coefficients give opposite end behavior. A cubic need not have two turning points.
 
-$$
-y = ax^3 + bx^2 + cx + d
-$$
+### Example 4
 
-Where $a, b, c, d$ are constants and $a \neq 0$.
+Plot $y=-x^3$ for $-3\le x\le3$.
 
-> **Remember!**  
-> - The graph of a cubic function is a curve that can have at most two turning points.  
-> - It has a general "S-shaped" appearance and depending on the coefficients, the shape may vary.  
-> - Such functions are much more complicated and show more varied behaviour than linear and quadratic ones.
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-4-prompt.svg" alt="Blank coordinate grid and given function for Example 4."}
 
-#### Example 4
+**Solution**
 
-Plot the graph of the following cubic function for $-3 \le x \le 3$:
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-$$
-y = -x^3
-$$
+| x | y |
+|---|---|
+| -3 | 27 |
+| -2 | 8 |
+| -1 | 1 |
+| 0 | 0 |
+| 1 | -1 |
+| 2 | -8 |
+| 3 | -27 |
 
-**Solution:** The following table shows several values of $x$ and the given function is evaluated at those values:
+![Calculated graph of y = −x³](/academy/9th/math/10-graphs-of-functions/figures/example-4-solution.svg)
 
-| $x$ | $y = -x^3$ |
-| --- | --- |
-| $-3$ | $27$ |
-| $-2$ | $8$ |
-| $-1$ | $1$ |
-| $0$ | $0$ |
-| $1$ | $-1$ |
-| $2$ | $-8$ |
-| $3$ | $-27$ |
+The cubic decreases from left to right and passes through (0,0).
 
-The curve passes through the origin.
 
-#### Example 5
+### Example 5
 
-Plot the graph of $y = 2x^3 - 3x^2 - 5$ for $-2 \le x \le 3$.
+Plot $y=2x^3-3x^2+x-5$ for $-2\le x\le3$.
 
-**Solution:**
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-5-prompt.svg" alt="Blank coordinate grid and given function for Example 5."}
 
-The following table shows several values of $x$ and the given function is evaluated at those values:
+**Solution**
 
-| $x$ | $y$ |
-| --- | --- |
-| $-2$ | $-35$ |
-| $-1$ | $-11$ |
-| $0$ | $-5$ |
-| $1$ | $-5$ |
-| $2$ | $1$ |
-| $3$ | $25$ |
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-The graph tells us that when $x = 0$, the function's value is $-5$.
+| x | y |
+|---|---|
+| -2 | -35 |
+| -1 | -11 |
+| 0 | -5 |
+| 1 | -5 |
+| 2 | 1 |
+| 3 | 25 |
+
+![Calculated graph of y = 2x³ − 3x² + x − 5](/academy/9th/math/10-graphs-of-functions/figures/example-5-solution.svg)
+
+The value at x=0 is −5. The +x term is present in the source equation and is required for every computed point.
+
+
+:::practice-question{group="exercise-10-1" number="2"}
 
 ### 10.1.4 Graph of Reciprocal Functions
 
-A reciprocal function is a function of the form:
+![The reciprocal graph has separate branches because zero is not allowed.](/academy/9th/math/10-graphs-of-functions/figures/reciprocal-branches.svg)
 
-$$
-y = \dfrac{a}{x}
-$$
+For $y=a/x$ with $a\ne0$, zero is excluded. A shift such as $y=1/(x-h)+k$ gives the excluded input $x=h$ and horizontal asymptote $y=k$. This is not a gap to join across: the function really is undefined there.
 
-Where $a$ is any real number and $x \neq 0$.
+### Example 6
 
-#### Example 6
+Sketch $y=1/(x-0.5)$, $x\ne0.5$.
 
-Sketch the graph of the following reciprocal function:
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-6-prompt.svg" alt="Blank coordinate grid and given function for Example 6."}
 
-$$
-y = \dfrac{1}{x - 0.5}, \quad x \neq 0.5
-$$
+**Solution**
 
-**Solution:** The following table shows several values of $x$ and the given function is evaluated at those values:
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-| $x$ | $y$ |
-| --- | --- |
-| $-1$ | $-0.67$ |
-| $-0.5$ | $-1$ |
-| $-0.2$ | $-1.43$ |
-| $0$ | $-2$ |
-| $0.2$ | $-3.3$ |
-| $0.5$ | undefined |
-| $1$ | $2$ |
-| $1.2$ | $1.43$ |
-| $1.5$ | $1$ |
-| $2$ | $0.67$ |
-| $2.2$ | $0.59$ |
-| $2.5$ | $0.5$ |
-| $3$ | $0.4$ |
+| x | y |
+|---|---|
+| -1 | -0.6667 |
+| -0.5 | -1 |
+| -0.2 | -1.429 |
+| 0 | -2 |
+| 0.2 | -3.333 |
+| 1 | 2 |
+| 1.2 | 1.429 |
+| 1.5 | 1 |
+| 2 | 0.6667 |
+| 2.2 | 0.5882 |
+| 2.5 | 0.5 |
+| 3 | 0.4 |
 
-> **Remember!**  
-> An asymptote is a line that a graph approaches but never touches.
+![Calculated graph of y = 1/(x − 0.5)](/academy/9th/math/10-graphs-of-functions/figures/example-6-solution.svg)
 
-### 10.1.5 Graph of Exponential Functions ($y = ka^x$ where $x$ is real number, $a > 1$)
+$x=0.5$ is excluded. The vertical asymptote is $x=0.5$ and horizontal asymptote is $y=0$. Draw two separate branches; never connect across the excluded input.
 
-An exponential function is a mathematical function of the form:
 
-$$
-y = ka^x
-$$
+### 10.1.5 Graph of Exponential Functions
 
-Where $a, k$ are constants, $x$ is variable and $a > 1$.
+For $y=ka^x$, $a>1$, a positive k gives growth. For decay we may write $ka^{-x}$ with $k>0$. With the exponent changing by one, the positive growth curve multiplies by a; the decay curve multiplies by its reciprocal. The natural exponential uses base $e$.
 
-#### Example 7
+![Growth and decay curves have opposite changes but the same initial value.](/academy/9th/math/10-graphs-of-functions/figures/growth-decay.svg)
 
-Plot the graph of the exponential function $y = 2^x$ for $-6 \le x \le 6$.
+### Example 7
 
-**Solution:** The function $y = 2^x$ has base $2$ and variable exponent $x$. Values of $(x, y)$ are given in the table below:
+Plot $y=2^x$, $-6\le x\le6$.
 
-| $x$ | $-6$ | $-4$ | $-2$ | $0$ | $2$ | $4$ | $6$ |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| $y = 2^x$ | $0.02$ | $0.06$ | $0.25$ | $1$ | $4$ | $16$ | $64$ |
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-7-prompt.svg" alt="Blank coordinate grid and given function for Example 7."}
 
-Graph of the above points is given in the figure below:  
-*[Graph of $y = 2^x$ showing exponential growth curve]*
+**Solution**
 
-The graph of $y = 2^x$ represents the growth curve.
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-#### Example 8
+| x | y |
+|---|---|
+| -6 | 0.01562 |
+| -4 | 0.0625 |
+| -2 | 0.25 |
+| 0 | 1 |
+| 2 | 4 |
+| 4 | 16 |
+| 6 | 64 |
 
-Plot the graph of the exponential function, $y = e^x$.
+![Calculated graph of y = 2ˣ](/academy/9th/math/10-graphs-of-functions/figures/example-7-solution.svg)
 
-**Solution:** The function $y = e^x$ has base $e$ and variable power $x$. We know $e = 2.7182818$, correct to two decimal places $e = 2.72$. Table of $x$ and $y$ values is given below:
+As x increases by 1, the value doubles. The graph is positive and approaches y=0 towards the left.
 
-| $x$ | $y = e^x$ |
-| --- | --- |
-| $-3$ | $0.05$ |
-| $-2$ | $0.14$ |
-| $-1$ | $0.37$ |
-| $0$ | $1$ |
-| $1$ | $2.72$ |
-| $2$ | $7.40$ |
-| $3$ | $20.09$ |
 
-*[Graph of $y = e^x$ showing exponential growth curve]*
+### Example 8
 
-### 10.1.6 Graphs of $y = ax^n$ (where $n$ is $+ve$ integer, $-ve$ integer or rational number for $x > 0$ and $a$ is any real number)
+Plot $y=e^x$.
 
-The graph of the function $y = ax^n$, where $n$ is a positive integer, negative integer or rational number for $x > 0$ and $a$ is any real number, exhibits distinct behaviours depending on the value of $n$. Following are the examples of these cases:
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-8-prompt.svg" alt="Blank coordinate grid and given function for Example 8."}
 
-**(i) When $n$ is positive integer ($n = 3$)**
+**Solution**
 
-#### Example 9
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-Plot the graph of $y = x^3$ for $-3 \le x \le 3$.
+| x | y |
+|---|---|
+| -3 | 0.04979 |
+| -2 | 0.1353 |
+| -1 | 0.3679 |
+| 0 | 1 |
+| 1 | 2.718 |
+| 2 | 7.389 |
+| 3 | 20.09 |
 
-**Solution:** The table shows several values of $x$ and the given function is evaluated at those values:
+![Calculated graph of y = eˣ](/academy/9th/math/10-graphs-of-functions/figures/example-8-solution.svg)
 
-| $x$ | $y = x^3$ |
-| --- | --- |
-| $-3$ | $-27$ |
-| $-2$ | $-8$ |
-| $-1$ | $-1$ |
-| $0$ | $0$ |
-| $1$ | $1$ |
-| $2$ | $8$ |
-| $3$ | $27$ |
+This is exponential growth with base e ≈ 2.71828.
 
-The curve passes through the origin.  
-*[Graph of $y = x^3$]*
 
-**(ii) When $n$ is negative integer ($n = -1$)**
+### 10.1.6 Graphs of Powers $y=ax^n$
 
-#### Example 10
+![Different exponents give power, reciprocal and root shapes.](/academy/9th/math/10-graphs-of-functions/figures/power-family.svg)
 
-Plot the graph of $y = x^{-1}$.
+Positive integer powers are defined for all real x. Negative integer powers exclude zero. Rational powers can require restricted domains: even roots require nonnegative input, odd roots permit negative input. The textbook uses positive x to compare the general family.
 
-**Solution:** $y = x^{-1} = \dfrac{1}{x}$
+### Example 9
 
-The following table shows several values of $x$ and the given function is evaluated at those values:
+Plot $y=x^3$ for $-3\le x\le3$.
 
-| $x$ | $y = \dfrac{1}{x}$ |
-| --- | --- |
-| $-3$ | $-0.3$ |
-| $-2$ | $-0.5$ |
-| $-1$ | $-1$ |
-| $-0.5$ | $-2$ |
-| $-0.1$ | $-10$ |
-| $0.1$ | $10$ |
-| $0.5$ | $2$ |
-| $1$ | $1$ |
-| $2$ | $0.5$ |
-| $3$ | $0.3$ |
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-9-prompt.svg" alt="Blank coordinate grid and given function for Example 9."}
 
-The above graph consists of two branches, one in the first quadrant and the other in the third quadrant. Both branches approach but never touch the $x$-axis or the $y$-axis.  
-*[Graph of $y = 1/x$]*
+**Solution**
 
-**(iii) When $n$ is rational number ($n = \dfrac{1}{5}$)**
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-#### Example 11
+| x | y |
+|---|---|
+| -3 | -27 |
+| -2 | -8 |
+| -1 | -1 |
+| 0 | 0 |
+| 1 | 1 |
+| 2 | 8 |
+| 3 | 27 |
 
-Plot the graph of $y = 2x^{\frac{1}{5}}$.
+![Calculated graph of y = x³](/academy/9th/math/10-graphs-of-functions/figures/example-9-solution.svg)
 
-**Solution:** $y = 2x^{\frac{1}{5}}$
+The graph passes through the origin and is increasing.
 
-The following table shows several values of $x$ and the given function is evaluated at those values.
 
-| $x$ | $y$ |
-| --- | --- |
-| $0$ | $0$ |
-| $0.01$ | $0.80$ |
-| $0.5$ | $1.74$ |
-| $1$ | $2$ |
-| $16$ | $3.48$ |
-| $32$ | $4$ |
+### Example 10
 
-*[Graph of $y = 2x^{1/5}$]*
+Plot $y=x^{-1}$.
 
-## EXERCISE 10.1
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-10-prompt.svg" alt="Blank coordinate grid and given function for Example 10."}
 
-1. Sketch the graph of the following linear functions:  
-   (i) $y = 3x - 5$ (ii) $y = -2x + 8$  
-   (iii) $y = 0.5x - 1$
+**Solution**
 
-2. Plot the graph of the following quadratic and cubic functions:  
-   (i) $y = x^3 + 2x^2 - 5x - 6; -3.5 \le x \le 2.5$ (ii) $y = x^2 + x - 2$  
-   (iii) $y = x^3 + 3x^2 + 2x; -2.5 \le x \le 0.5$ (iv) $y = 5x^2 - 2x - 3$
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-3. Plot the graph of the following functions:  
-   (i) $y = 4^x$ (ii) $y = 5^{-x}$ (iii) $y = \dfrac{1}{x - 3} \quad x \neq 3$  
-   (iv) $y = \dfrac{2}{x} + 3, x \neq 0$ (v) $y = x^{\frac{1}{2}}$ (vi) $y = 3x^{\frac{1}{3}}$  
-   (vii) $y = 2x^{-2}$
+| x | y |
+|---|---|
+| -3 | -0.3333 |
+| -2 | -0.5 |
+| -1 | -1 |
+| -0.5 | -2 |
+| -0.1 | -10 |
+| 0.1 | 10 |
+| 0.5 | 2 |
+| 1 | 1 |
+| 2 | 0.5 |
+| 3 | 0.3333 |
+
+![Calculated graph of y = x⁻¹ = 1/x](/academy/9th/math/10-graphs-of-functions/figures/example-10-solution.svg)
+
+The two branches lie in quadrants I and III. x=0 is undefined; both axes are asymptotes.
+
+
+### Example 11
+
+Plot $y=2x^{1/5}$.
+
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-11-prompt.svg" alt="Blank coordinate grid and given function for Example 11."}
+
+**Solution**
+
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
+
+| x | y |
+|---|---|
+| 0 | 0 |
+| 0.01 | 0.7962 |
+| 0.5 | 1.741 |
+| 1 | 2 |
+| 16 | 3.482 |
+| 32 | 4 |
+
+![Calculated graph of y = 2x^(1/5)](/academy/9th/math/10-graphs-of-functions/figures/example-11-solution.svg)
+
+The textbook plots the nonnegative domain; the real fifth-root function also extends to negative x with odd symmetry.
+
+
+:::practice-question{group="exercise-10-1" number="3"}

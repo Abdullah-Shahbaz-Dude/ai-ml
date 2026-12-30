@@ -2,65 +2,97 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Plot the graph of y = 2x^2 - 4x + 3 for x from -1 to 3. Draw tangent at (2, 3) and find the gradient.",
-      "parts": []
+      "statement": "Plot $y=2x^2-4x+3$, $-1\\le x\\le3$. Draw tangent at (2,3) and find gradient.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/10-graphs-of-functions/figures/exercise-10-2-q1-prompt.svg",
+        "alt": "Blank plotting grid and given function or model for question 1."
+      }
     },
     {
       "number": 2,
-      "statement": "Plot the graph of y = 3x^2 + x + 1 and draw tangent at (1, 5). Also find gradient of the tangent line at this point.",
-      "parts": []
+      "statement": "Plot $y=3x^2+x+1$ and draw tangent at (1,5). Find gradient.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/10-graphs-of-functions/figures/exercise-10-2-q2-prompt.svg",
+        "alt": "Blank plotting grid and given function or model for question 2."
+      }
     },
     {
       "number": 3,
-      "statement": "Strength decay: S = 1000 e^{-t}.",
+      "statement": "School strength 1000 in 2016, $S=1000e^{-t}$.",
       "parts": [
         {
           "label": "a",
-          "text": "Graph for t = 0 to 9."
+          "text": "Graph t=0 to t=9 (2016–2025)."
         },
         {
           "label": "b",
-          "text": "Estimate strength in 2019 and 2023."
+          "text": "Estimate student strength in 2019 and 2023."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/10-graphs-of-functions/figures/exercise-10-2-q3-prompt.svg",
+        "alt": "Blank plotting grid and given function or model for question 3."
+      }
     },
     {
       "number": 4,
-      "statement": "Demand and supply: P_d = 400 - 5Q, P_s = 3Q + 24. Plot for Q = 0 to 300.",
-      "parts": []
+      "statement": "Plot demand $P_d=400-5Q$ and supply $P_s=3Q+24$ for $0\\le Q\\le300$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/10-graphs-of-functions/figures/exercise-10-2-q4-prompt.svg",
+        "alt": "Blank plotting grid and given function or model for question 4."
+      }
     },
     {
       "number": 5,
-      "statement": "Salary: S(x) = 45000 + 4500x. Sketch for 0 ≤ x ≤ 5.",
-      "parts": []
+      "statement": "Shahid salary $S(x)=45000+4500x$, where x is years worked. Sketch and interpret on $0\\le x\\le5$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/10-graphs-of-functions/figures/exercise-10-2-q5-prompt.svg",
+        "alt": "Blank plotting grid and given function or model for question 5."
+      }
     },
     {
       "number": 6,
-      "statement": "Bags: C(x) = 1200 + 20x, R(x) = 50x.",
+      "statement": "A school bag company has cost $C(x)=1200+20x$, revenue $R(x)=50x$.",
       "parts": [
         {
           "label": "a",
-          "text": "Break-even."
+          "text": "Find break-even."
         },
         {
           "label": "b",
-          "text": "Profit/loss at x = 250."
+          "text": "Profit/loss at 250 bags."
         },
         {
           "label": "c",
-          "text": "Plot and identify break-even."
+          "text": "Plot both and identify break-even."
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/10-graphs-of-functions/figures/exercise-10-2-q6-prompt.svg",
+        "alt": "Blank plotting grid and given function or model for question 6."
+      }
     },
     {
       "number": 7,
-      "statement": "Newspaper: p(x) = 10x - 70. Plot and find profit for 500 newspapers.",
-      "parts": []
+      "statement": "Newspaper agency fixed cost Rs 70, marginal cost Rs 40 per copy. Profit $p(x)=10x-70$; plot and find profit for 500 newspapers.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/10-graphs-of-functions/figures/exercise-10-2-q7-prompt.svg",
+        "alt": "Blank plotting grid and given function or model for question 7."
+      }
     },
     {
       "number": 8,
-      "statement": "Shirts: C(x) = 1500 + 10x + 0.2x^2, 0 ≤ x ≤ 150. Plot and find cost of 200 shirts.",
-      "parts": []
+      "statement": "Shirt cost $C(x)=1500+10x+0.2x^2$, $0\\le x\\le150$. Plot and find cost of 200 shirts.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/10-graphs-of-functions/figures/exercise-10-2-q8-prompt.svg",
+        "alt": "Blank plotting grid and given function or model for question 8."
+      }
     }
   ]
 }

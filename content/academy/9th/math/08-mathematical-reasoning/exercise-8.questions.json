@@ -2,8 +2,279 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Logic and proofs questions as provided in your paste.",
-      "parts": []
+      "statement": "Choose the correct option for each printed statement.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Expression often related to inductive reasoning: (a) repeated experiments (b) if and only if statements (c) statement proven by a theorem (d) based on general principles."
+        },
+        {
+          "label": "ii",
+          "text": "Sentence describing deductive reasoning: (a) general conclusions from limited observations (b) repeated experiments (c) accurate information units (d) draw conclusions from well-known facts."
+        },
+        {
+          "label": "iii",
+          "text": "True statement: (a) integers finite (b) quadrilateral angles sum to $180^\\circ$ (c) $22/7\\notin Q\\prime$ (d) all isosceles triangles equilateral."
+        },
+        {
+          "label": "iv",
+          "text": "Negation of “The stove is burning”: (a) not burning (b) dim (c) turned to low heat (d) both burning and not burning."
+        },
+        {
+          "label": "v",
+          "text": "Conjunction true when: (a) both false (b) both true (c) only q true (d) only p true."
+        },
+        {
+          "label": "vi",
+          "text": "Conditional false only when: (a) antecedent true, consequent false (b) consequent true, antecedent false (c) antecedent true only (d) consequent false only."
+        },
+        {
+          "label": "vii",
+          "text": "Contrapositive of $q\\to p$: (a) $q\\to\\sim p$ (b) $\\sim q\\to p$ (c) $\\sim p\\to\\sim q$ (d) $\\sim q\\to\\sim p$."
+        },
+        {
+          "label": "viii",
+          "text": "Printed statement “Every integer greater than 2 is a sum of two prime numbers” is: (a) theorem (b) conjecture (c) axiom (d) postulate."
+        },
+        {
+          "label": "ix",
+          "text": "“A straight line can be drawn between any two points” is: (a) theorem (b) conjecture (c) axiom (d) logic."
+        },
+        {
+          "label": "x",
+          "text": "“Sum of interior angles of a triangle is 180°” is: (a) converse (b) theorem (c) axiom (d) conditional."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q1-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 1; determine the requested result."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Write the converse, inverse and contrapositive of each conditional.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\sim p\\to q$"
+        },
+        {
+          "label": "ii",
+          "text": "$q\\to p$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\sim p\\to\\sim q$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\sim q\\to\\sim p$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q2-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 2; determine the requested result."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Write the truth table of each expression.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\sim(p\\vee q)\\vee(\\sim q)$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\sim(\\sim q\\vee\\sim p)$"
+        },
+        {
+          "label": "iii",
+          "text": "$(p\\vee q)\\leftrightarrow(p\\wedge q)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q3-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 3; determine the requested result."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Differentiate between a mathematical statement and its proof. Give two examples.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q4-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 4; determine the requested result."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "What is the difference between an axiom and a theorem? Give examples of each.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q5-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 5; determine the requested result."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Explain importance of logical reasoning in mathematical proofs and give an example.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q6-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 6; determine the requested result."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Classify each as axiom, conjecture or theorem and explain.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Exactly one straight line through any two distinct points."
+        },
+        {
+          "label": "ii",
+          "text": "Every even integer greater than 2 is a sum of two primes."
+        },
+        {
+          "label": "iii",
+          "text": "Sum of angles of a triangle is 180°."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q7-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 7; determine the requested result."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "Formulate simple deductive proofs that LHS = RHS.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(x-4)^2+9=x^2-8x+25$"
+        },
+        {
+          "label": "ii",
+          "text": "$(x+1)^2-(x-1)^2=4x$"
+        },
+        {
+          "label": "iii",
+          "text": "$(x+5)^2-(x-5)^2=20x$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q8-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 8; determine the requested result."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "Prove each equality, justifying each step.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(4+16x)/4=1+4x$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\frac{6x^2+18x}{3x^2-27}=\\frac{2x}{x-3}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac{x^2+7x+10}{x^2-3x-10}=\\frac{x+5}{x-5}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q9-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 9; determine the requested result."
+      }
+    },
+    {
+      "number": 10,
+      "statement": "Suppose x is an integer. If x is odd, prove $9x+4$ is odd.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q10-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 10; determine the requested result."
+      }
+    },
+    {
+      "number": 11,
+      "statement": "Suppose x is an integer. If x is odd, prove $7x+5$ is even.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q11-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 11; determine the requested result."
+      }
+    },
+    {
+      "number": 12,
+      "statement": "Prove the following statements.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "If x is odd, then $x^2-4x+6$ is odd."
+        },
+        {
+          "label": "ii",
+          "text": "If x is even, then $x^2+2x+4$ is even."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q12-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 12; determine the requested result."
+      }
+    },
+    {
+      "number": 13,
+      "statement": "Prove $(A\\cap B)\\prime=A\\prime\\cup B\\prime$ for any two nonempty sets A,B.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q13-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 13; determine the requested result."
+      }
+    },
+    {
+      "number": 14,
+      "statement": "If x and y are positive real numbers and $x^2<y^2$, show $x<y$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q14-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 14; determine the requested result."
+      }
+    },
+    {
+      "number": 15,
+      "statement": "Prove that the sum of a triangle’s interior angles is 180°.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q15-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 15; determine the requested result."
+      }
+    },
+    {
+      "number": 16,
+      "statement": "For nonzero real a,b,c (and nonzero d where it occurs), prove the following.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\frac ab=\\frac cd\\leftrightarrow ad=bc$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\frac ab\\cdot\\frac cd=\\frac{ac}{bd}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac ab+\\frac cb=\\frac{a+c}{b}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/08-mathematical-reasoning/figures/exercise-8-q16-prompt.svg",
+        "alt": "Given logical relationship or mathematical proof setup for Exercise 8 Question 16; determine the requested result."
+      }
     }
   ]
 }

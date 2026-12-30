@@ -1,502 +1,274 @@
 ---
 title: "7.2 Equations of Straight Lines"
-description: "Slope, parallel/perpendicular lines, and standard forms of the line equation."
+description: "Original textbook-aligned coordinate geometry explanations and diagrams."
 order: 2
+exercise: "exercise-7-2"
 ---
 
 ## 7.2 Equations of Straight Lines
 
-**Inclination of a Line:** The angle $\alpha$ ($0^\circ < \alpha < 180^\circ$) is measured counterclockwise from positive $x$-axis to a non-horizontal straight line $\ell$ is called the inclination of $\ell$.
+A line's inclination is measured counterclockwise from the positive x-axis. Use $0\le\alpha<180^\circ$; horizontal corresponds to zero, vertical to $90^\circ$. Slope expresses steepness and direction.
 
-*[Diagram showing inclination of line]*
+![Signed rise divided by run measures gradient.](/academy/9th/math/07-coordinate-geometry/figures/rise-run.svg)
 
-Observe that the angle $\alpha$ in the different positions of the line $\ell$ is $\alpha, 0^\circ$ and $90^\circ$ respectively.
-
-> **Note:**  
-> (i) If $\ell$ is parallel to $x$-axis, then $\alpha = 0^\circ$  
-> (ii) If $\ell$ is parallel to $y$-axis, then $\alpha = 90^\circ$
-
-### Slope or Gradient of a Line
-
-When we walk on an inclined plane, we cover horizontal distance (run) as well as vertical distance (rise) at the same time.
-
-It is harder to climb a steeper inclined plane. The measure of steepness (ratio of rise to the run) is termed as slope or gradient of the inclined path and is denoted by $m$.
+For two distinct points with $x_2\ne x_1$,
 
 $$
-m = \dfrac{\text{rise}}{\text{run}} = \dfrac{y}{x} = \tan \alpha
+\boxed{m=\frac{y_2-y_1}{x_2-x_1}=\tan\alpha}.
 $$
 
-In analytical geometry, **slope or gradient** $m$ of a non-vertical straight line with as its inclination is defined by: $m = \tan \alpha$.
+Positive slope rises to the right, negative slope falls. Horizontal lines have slope zero. Vertical lines have undefined slope because the denominator is zero. If two finite slopes agree, the lines have parallel direction; if their product is $-1$, their directions are perpendicular. A horizontal and vertical line are also perpendicular.
 
-If $\ell$ is horizontal, its slope is zero and if $\ell$ is vertical then its slope is undefined.
+![Parallel and perpendicular directions on the same coordinate plane.](/academy/9th/math/07-coordinate-geometry/figures/parallel-perpendicular.svg)
 
-If $0^\circ < \alpha < 90^\circ, m$ is positive and if $90^\circ < \alpha < 180^\circ$, then $m$ is negative.
+Three points are collinear if the connecting segments have equal slope (or all share the same x-coordinate for a vertical line).
 
-### 7.2.1 Slope or Gradient of a Straight Line Joining Two Points
+### Example 5
 
-**Theorem 1:** If a non-vertical line $\ell$ with inclination $\alpha$ passes through two points $P(x_1, y_1)$ and $Q(x_2, y_2)$, then the slope or gradient $m$ of $\ell$ is given by
+Show $A(-3,6),B(3,2),C(6,0)$ are collinear.
 
-$$
-m = \dfrac{y_2 - y_1}{x_2 - x_1} = \tan \alpha
-$$
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-5-prompt.svg" alt="Given coordinate geometry setup for Example 5; determine the requested quantity."}
 
-**Proof:** Let $m$ be the slope of the line $\ell$.
-
-Draw perpendiculars $\overline{PM}$ and $\overline{QM'}$ on $x$-axis and a perpendicular $\overline{PR}$ on $\overline{QM'}$.
-
-Then $m\angle RPQ = \alpha, m\overline{PR} = x_2 - x_1$ and $m\overline{QR} = y_2 - y_1$
-
-The slope or gradient of $\ell$ is defined as:
+**Solution**
 
 $$
-m = \tan \alpha = \dfrac{y_2 - y_1}{x_2 - x_1}
+m_{AB}=-4/6=-2/3,\quad m_{BC}=-2/3
 $$
 
-> **Why are slopes important?**  
-> The concept of slope is widely used in engineering, architecture, and even sports like skiing, where understanding the steepness of a hill or ramp is essential.
+The slopes agree and both lines share B.
 
-**Case (i). When $0 < \alpha < \dfrac{\pi}{2}$**
+### Example 6
 
-In the right triangle $PRQ$, we have
+Show the triangle $A(1,1),B(4,5),C(12,-1)$ is right-angled.
 
-$$
-m = \tan \alpha = \dfrac{y_2 - y_1}{x_2 - x_1}
-$$
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-6-prompt.svg" alt="Given coordinate geometry setup for Example 6; determine the requested quantity."}
 
-**Case (ii). When $\dfrac{\pi}{2} < \alpha < \pi$**
-
-In the right triangle $PRQ$,
+**Solution**
 
 $$
-\tan(\pi - \alpha) = \dfrac{y_2 - y_1}{x_1 - x_2}
+m_{AB}=4/3,\quad m_{BC}=-6/8=-3/4
 $$
 
-or $-\tan \alpha = \dfrac{y_2 - y_1}{x_1 - x_2}$
-
-or $\tan \alpha = \dfrac{y_2 - y_1}{x_2 - x_1}$ or $m = \dfrac{y_2 - y_1}{x_2 - x_1}$
-
-Thus if $P(x_1, y_1)$ and $Q(x_2, y_2)$ are two points on a line, then slope of $\overleftrightarrow{PQ}$ is given by:
-
 $$
-m = \dfrac{y_2 - y_1}{x_2 - x_1} \quad \text{or} \quad m = \dfrac{y_1 - y_2}{x_1 - x_2}
+m_{AB}m_{BC}=-1
 $$
 
-> **Note:**  
-> (i) $m \neq \dfrac{y_2 - y_1}{x_1 - x_2}$ and $m \neq \dfrac{y_1 - y_2}{x_2 - x_1}$  
-> (ii) $\ell$ is horizontal iff $m = 0$ ($\because \alpha = 0^\circ$)  
-> (iii) $\ell$ is vertical iff $m$ is not defined ($\because \alpha = 90^\circ$)  
-> (iv) If slope of $\overline{AB} =$ slope of $\overline{BC}$, then the points $A, B$ and $C$ are collinear.
+The right angle is at B.
 
-**Theorem 2:** The two lines $\ell_1$ and $\ell_2$ with slopes $m_1$ and $m_2$ respectively are:  
-(i) parallel iff $m_1 = m_2$  
-(ii) perpendicular iff $m_1 = -\dfrac{1}{m_2}$ or $m_1 m_2 = -1$
+### 7.2.2 and 7.2.3 Horizontal and vertical lines
 
-> **Remember!**  
-> The symbol:  
-> (i) $||$ stands for "parallel".  
-> (ii) $\nparallel$ stands for "not parallel".  
-> (iii) $\perp$ stands for "perpendicular"
+![Horizontal and vertical lines keep one coordinate constant.](/academy/9th/math/07-coordinate-geometry/figures/horizontal-vertical.svg)
 
-#### Example 5
+A horizontal line at y=a is $y=a$. A vertical line at x=b is $x=b$. A horizontal line at zero is the x-axis, and the vertical line at zero is the y-axis.
 
-Show that the points $A(-3, 6), B(3, 2)$ and $C(6, 0)$ are collinear.
+### 7.2.4 Standard forms of a line
 
-**Solution:** We know that the points $A, B$ and $C$ are collinear if the line $AB$ and $BC$ have the same slopes.
+The same line can be expressed in several forms. Choose the one matching the information supplied.
 
-Here slope of $\overline{AB} = \dfrac{2 - 6}{3 - (-3)} = \dfrac{-4}{3 + 3} = \dfrac{-4}{6} = -\dfrac{2}{3}$ and slope of $\overline{BC} = \dfrac{0 - 2}{6 - 3} = \dfrac{-2}{3}$
-
-$\because$ Slope of $AB =$ Slope of $BC$
-
-Thus $A, B$ and $C$ are collinear.
-
-#### Example 6
-
-Show that the triangle with vertices $A(1, 1), B(4, 5)$ and $C(12, -1)$ is a right triangle.
-
-**Solution:** Slope of $\overline{AB} = m_1 = \dfrac{5 - 1}{4 - 1} = \dfrac{4}{3}$ and slope of $\overline{BC} = m_2 = \dfrac{-1 - 5}{12 - 4} = \dfrac{-6}{8} = -\dfrac{3}{4}$
-
-Since $m_1 \cdot m_2 = \left(\dfrac{4}{3}\right)\left(-\dfrac{3}{4}\right) = -1$, therefore, $\overline{AB} \perp \overline{BC}$
-
-So $\Delta ABC$ is a right triangle.
-
-### 7.2.2 Equation of a Straight Line Parallel to the $x$-axis (or perpendicular to the $y$-axis)
-
-*[Diagram showing horizontal line]*
-
-All the points on the line $\ell$ parallel to $x$-axis remain at a constant distance (say $a$) from $x$-axis. Therefore, each point on the line has its distance from $x$-axis equal to $a$, which is its $y$-coordinate (ordinate). So, all the points on this line satisfy the equation: $y = a$
-
-> **Note:**  
-> If $a > 0$, then the line $\ell$ is above the $x$-axis.  
-> If $a < 0$, then the line $\ell$ is below the $x$-axis.  
-> If $a = 0$, then the line $\ell$ becomes the $x$-axis.  
-> Thus the equation of $x$-axis is $y = 0$
-
-### 7.2.3 Equation of a straight Line Parallel to the $y$-axis (or perpendicular to the $x$-axis)
-
-*[Diagram showing vertical line]*
-
-All the points on the line $\ell$ parallel to $y$-axis remain at a constant distance (say $b$) from $y$-axis. Each point on the line has its distance from $y$-axis equal to $b$, which is its $x$-coordinate (abscissa). So, all the points on this line satisfy the equation: $x = b$
-
-### 7.2.4 Standard Forms of Equation of Straight Line
-
-**Intercepts of a line**
-
-- If a line intersects $x$-axis at $(a, 0)$, then $a$ is called **$x$-intercept** of the line.
-- If a line intersects $y$-axis at $(0, b)$, then $b$ is called **$y$-intercept** of the line.
-
-#### 1. Slope-Intercept form of Equation of a Straight Line
-
-**Theorem 3:** Equation of a non-vertical straight line with slope $m$ and $y$-intercept $c$ is given by:
+**Slope-intercept form.** The y-intercept $(0,c)$ and finite slope m give
 
 $$
-y = mx + c
+y=mx+c.
 $$
 
-**Proof:** Let $P(x, y)$ be an arbitrary point of the straight line $\ell$ with slope $m$ and $y$-intercept $c$. As $C(0, c)$ and $P(x, y)$ lie on the line, so the slope of the line is:
+### Example 7
 
-$m = \dfrac{y - c}{x - 0}$ or $y - c = mx$ or $y = mx + c$ is an equation of $\ell$.
+Find the line (a) slope 2 and y-intercept 5; (b) perpendicular to slope −6 with y-intercept 4/3.
 
-The equation of the line for which $c = 0$ is $y = mx$
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-7-prompt.svg" alt="Given coordinate geometry setup for Example 7; determine the requested quantity."}
 
-In this case the line passes through the origin.
-
-#### Example 7
-
-Find an equation of the straight line if  
-(a) its slope is $2$ and $y$-intercept is $5$  
-(b) it is perpendicular to a line with slope $-6$ and its $y$-intercept is $\dfrac{4}{3}$
-
-**Solution:** (a) The slope and $y$-intercept of the line are respectively:  
-$m = 2$ and $c = 5$
-
-Thus $y = 2x + 5$ (Slope-intercept form: $y = mx + c$) is the required equation.
-
-(b) The slope of the given line is  
-$m_1 = -6$
-
-$\therefore$ The slope of the required line is: $m_2 = -\dfrac{1}{m_1} = \dfrac{1}{6}$
-
-The slope and $y$-intercept of the required line are respectively:  
-$m_2 = \dfrac{1}{6}$ and $c = \dfrac{4}{3}$
-
-Thus, $y = \dfrac{1}{6}x + \dfrac{4}{3}$ or $6y = x + 8$ is the required equation.
-
-#### 2. Point-slope Form of Equation of a Straight Line
-
-**Theorem 4:** Equation of a non-vertical straight line $\ell$ with slope $m$ and passing through a point $Q(x_1, y_1)$ is given by:
+**Solution**
 
 $$
-y - y_1 = m(x - x_1)
+\boxed{y=2x+5}
 $$
 
-**Proof:** Let $P(x, y)$ be an arbitrary point of the straight line with slope $m$ and passing through $Q(x_1, y_1)$.
-
-As $Q(x_1, y_1)$ and $P(x, y)$ both lie on the line, so the slope of the line is:
-
-$m = \dfrac{y - y_1}{x - x_1}$ or $y - y_1 = m(x - x_1)$
-
-which is an equation of the straight line passing through $Q(x_1, y_1)$ with slope $m$.
-
-#### 3. Symmetric Form of Equation of a Straight Line
-
-We have $m = \dfrac{y - y_1}{x - x_1} = \tan \alpha$, where $\alpha$ is the inclination of the line.
-
 $$
-\dfrac{y - y_1}{x - x_1} = \dfrac{\sin \alpha}{\cos \alpha} \quad \text{or} \quad \dfrac{x - x_1}{\cos \alpha} = \dfrac{y - y_1}{\sin \alpha} = r \text{ (say)}
+\boxed{y=\tfrac16x+\tfrac43}
 $$
 
-This is called **symmetric** form of equation of the line.
-
-#### Example 8
-
-Write down an equation of the straight line passing through $(5, 1)$ and parallel to a line passing through the points $(0, -1), (7, -15)$.
-
-**Solution:** Let $m$ be the slope of the required straight line, then
-
-$m = \dfrac{-15 - (-1)}{7 - 0}$ ($\because$ Slopes of parallel lines are equal)
-
-$= -2$
-
-As the point $(5, 1)$ lies on the required line having slope $-2$ so, by point-slope form of equation of the straight line, we have
-
-$y - 1 = -2(x - 5)$
-
-or $y = -2x + 11$
-
-or $2x + y - 11 = 0$
-
-is an equation of the required line.
-
-#### 4. Two-point Form of Equation of a Straight Line
-
-**Theorem 5:** Equation of a non-vertical straight line passing through two points $Q(x_1, y_1)$ and $R(x_2, y_2)$ is:
+**Point-slope form.** If $(x_1,y_1)$ is known and the slope is finite, rearrange the slope formula:
 
 $$
-y - y_1 = \dfrac{y_2 - y_1}{x_2 - x_1}(x - x_1)
+y-y_1=m(x-x_1).
 $$
 
-or
+**Symmetric form.** Direction angle $\alpha$ gives unit direction $(\cos\alpha,\sin\alpha)$. A signed distance r along that direction gives $x=x_1+r\cos\alpha$, $y=y_1+r\sin\alpha$. When both direction components are nonzero,
 
 $$
-y - y_2 = \dfrac{y_2 - y_1}{x_2 - x_1}(x - x_2)
+\frac{x-x_1}{\cos\alpha}=\frac{y-y_1}{\sin\alpha}=r.
 $$
 
-**Proof:** Let $P(x, y)$ be an arbitrary point of the line passing through $Q(x_1, y_1)$ and $R(x_2, y_2)$.
+Use the parameter form when either component is zero.
 
-So, $\dfrac{y - y_1}{x - x_1} = \dfrac{y - y_2}{x - x_2} = \dfrac{y_2 - y_1}{x_2 - x_1}$ ($P, Q$ and $R$ are collinear points)
+### Example 8
 
-We take
+Find the line passing through $(5,1)$ parallel to the line joining $(0,-1),(7,-15)$.
 
-$\dfrac{y - y_1}{x - x_1} = \dfrac{y_2 - y_1}{x_2 - x_1}$
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-8-prompt.svg" alt="Given coordinate geometry setup for Example 8; determine the requested quantity."}
 
-or $y - y_1 = \dfrac{y_2 - y_1}{x_2 - x_1}(x - x_1)$, the required equation of the line $PQ$.
-
-or $(y_2 - y_1)x - (x_2 - x_1)y + (x_1y_2 - x_2y_1) = 0$
-
-We may write this equation in determinant form as: $\begin{vmatrix} x & y & 1 \\ x_1 & y_1 & 1 \\ x_2 & y_2 & 1 \end{vmatrix} = 0$
-
-$y - y_2 = \dfrac{y_2 - y_1}{x_2 - x_1}(x - x_2)$ can be derived similarly.
-
-#### Example 9
-
-Find an equation of line through the points $(-2, 1)$ and $(6, -4)$.
-
-**Solution:** Using two-points form of the equation of straight line, the required equation is:
-
-$y - 1 = \dfrac{-4 - 1}{6 - (-2)}[x - (-2)]$ or $y - 1 = \dfrac{-5}{8}(x + 2)$ or $5x + 8y + 2 = 0$
-
-#### 5. Intercept Form of Equation of a Straight Line
-
-**Theorem 6:** Equation of a line whose non-zero $x$ and $y$-intercepts are $a$ and $b$ respectively is:
+**Solution**
 
 $$
-\dfrac{x}{a} + \dfrac{y}{b} = 1
+m=\frac{-15+1}{7-0}=-2
 $$
 
-**Proof:** Let $P(x, y)$ be an arbitrary point of the line whose non-zero $x$ and $y$-intercepts are $a$ and $b$ respectively. Obviously, the points $A(a, 0)$ and $B(0, b)$ lie on the required line. So, by the two-point form of the equation of line, we have
-
-$y - 0 = \dfrac{b - 0}{0 - a}(x - a)$ ($P, A$ and $B$ are collinear)
-
-or $-ay = b(x - a)$ or $bx + ay = ab$
-
-or $\dfrac{x}{a} + \dfrac{y}{b} = 1$ (dividing by $ab$)
-
-Hence the result.
-
-#### Example 10
-
-Write down an equation of the line which cuts the $x$-axis at $(2, 0)$ and $y$-axis at $(0, -4)$.
-
-**Solution:** As $2$ and $-4$ are respectively $x$ and $y$-intercepts of the required line, so by two-intercepts form of equation of a straight line, we have
-
-$\dfrac{x}{2} + \dfrac{y}{-4} = 1$ or $2x - y - 4 = 0$
-
-Which is the required equation.
-
-#### Example 11
-
-Find an equation of the line through the point $P(2, 3)$ which forms an isosceles triangle with the coordinate axes in the first quadrant.
-
-**Solution:** Let $OAB$ be an isosceles triangle so that the line $AB$ passes through $A(a, 0)$ and $B(0, a)$, where $a$ is some positive real number.
-
-Slope of $\overline{AB} = \dfrac{a - 0}{0 - a} = -1$. But $\overline{AB}$ passes through $P(2, 3)$.
-
-Equation of the line through $P(2, 3)$ with slope $-1$ is
-
-$y - 3 = -1(x - 2)$ or $x + y - 5 = 0$
-
-#### 6. Normal Form of Equation of a Straight Line
-
-**Theorem 7:** An equation of a non-vertical straight-line $\ell$, such that length of the perpendicular from the origin to $\ell$ is $p$ and $\alpha$ is the inclination of this perpendicular, is
-
 $$
-x \cos \alpha + y \sin \alpha = p
+\boxed{y-1=-2(x-5)\Rightarrow2x+y-11=0}
 $$
 
-**Proof:** Let the line $\ell$ meet the $x$-axis and $y$-axis at the points $A$ and $B$ respectively. Let $P(x, y)$ be an arbitrary point of line $AB$ and let $\overline{OR}$ be perpendicular to the line $\ell$. Then $|\overline{OR}| = p$
-
-From the right triangles $ORA$ and $ORB$, we have
-
-$\cos \alpha = \dfrac{p}{|\overline{OA}|}$ or $|\overline{OA}| = \dfrac{p}{\cos \alpha}$
-
-and $\cos(90^\circ - \alpha) = \dfrac{p}{|\overline{OB}|}$ or $|\overline{OB}| = \dfrac{p}{\sin \alpha}$
-
-[$\because \cos(90^\circ - \alpha) = \sin \alpha$]
-
-As $|\overline{OA}|$ and $|\overline{OB}|$ are the $x$ and $y$-intercepts of the line $AB$, so equation of line $AB$ is:
-
-$\dfrac{x}{p/\cos \alpha} + \dfrac{y}{p/\sin \alpha} = 1$ (Two-intercept form)
-
-That is $x \cos \alpha + y \sin \alpha = p$ is the required equation.
-
-#### Example 12
-
-The length of perpendicular from the origin to a line is $5$ units and the inclination of this perpendicular is $120^\circ$. Find the slope and $y$-intercept of the line.
-
-**Solution.** Here $p = 5, \alpha = 120^\circ$.
-
-Equation of the line in normal form is
-
-$x \cos 120^\circ + y \sin 120^\circ = 5$
-
-$\Rightarrow -\dfrac{1}{2}x + \dfrac{\sqrt{3}}{2}y = 5$
-
-$\Rightarrow x - \sqrt{3}y + 10 = 0$ ...(i)
-
-To find the slope of the line, we re-write (i) as: $y = \dfrac{x}{\sqrt{3}} + \dfrac{10}{\sqrt{3}}$
-
-which is slope-intercept form of the equation.
-
-Here $m = \dfrac{1}{\sqrt{3}}$ and $c = \dfrac{10}{\sqrt{3}}$
-
-### 7.2.5 A Linear Equation in two Variables Represents a Straight Line
-
-**Theorem 8:**  
-A linear equation in two variables $x$ and $y$ is:
+**Two-point form.** Compute slope from two distinct points and substitute it into point-slope form:
 
 $$
-ax + by + c = 0 \quad \text{...(i)}
+y-y_1=\frac{y_2-y_1}{x_2-x_1}(x-x_1).
 $$
 
-where $a, b$ and $c$ are constants and $a$ and $b$ are not simultaneously zero.
+If $x_2=x_1$, the line is vertical.
 
-> **Remember!**  
-> The equation (i) represents a straight line and is called the general equation of a straight line.
+### Example 9
 
-**Proof:** Here $a$ and $b$ cannot be both zero. So the following cases arise:
+Find the line through $(-2,1),(6,-4)$.
 
-**Case I:** $a \neq 0, b = 0$  
-In this case equation (i) takes the form:  
-$ax + c = 0$ or $x = -\dfrac{c}{a}$  
-which is an equation of the straight line parallel to the $y$-axis at a directed distance $-\dfrac{c}{a}$ from the $y$-axis.
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-9-prompt.svg" alt="Given coordinate geometry setup for Example 9; determine the requested quantity."}
 
-**Case II:** $a = 0, b \neq 0$  
-In this case equation (i) takes the form:  
-$by + c = 0$ or $y = -\dfrac{c}{b}$  
-which is an equation of the straight line parallel to $x$-axis at a directed distance $-\dfrac{c}{b}$ from the $x$-axis.
+**Solution**
 
-**Case III:** $a \neq 0, b \neq 0$  
-In this case equation (i) takes the form:  
-$by = -ax - c$ or $y = \dfrac{-a}{b}x - \dfrac{c}{b} = mx + c$  
-which is the slope-intercept form of the straight line with slope $\dfrac{-a}{b}$ and $y$-intercept $\dfrac{-c}{b}$
+$$
+m=-5/8
+$$
 
-Thus, the equation $ax + by + c = 0$, always represents a straight line.
+$$
+\boxed{y-1=-\tfrac58(x+2)\Rightarrow5x+8y+2=0}
+$$
 
-### 7.2.6 Transform the General Linear Equation to Standard Forms
+**Intercept form.** A line through $(a,0)$ and $(0,b)$ with nonzero intercepts gives
 
-Let's transform the equation $ax + by + c = 0$ into the standard forms:
+![The two axis crossings determine an intercept form.](/academy/9th/math/07-coordinate-geometry/figures/intercepts.svg)
 
-**i. Slope-Intercept Form**  
-We have: $by = -ax - c$ or $y = \dfrac{-a}{b}x - \dfrac{c}{b} = mx + c_1$ ...(i)  
-where $m = \dfrac{-a}{b}, c_1 = \dfrac{-c}{b}$
+$$
+\frac xa+\frac yb=1.
+$$
 
-**ii. Point - Slope Form**  
-We note from (i) above that slope of the line $ax + by + c = 0$ is $\dfrac{-a}{b}$. A point on the line is $\left(\dfrac{-c}{a}, 0\right)$.  
-Equation of the line becomes $y - 0 = -\dfrac{a}{b}\left(x + \dfrac{c}{a}\right)$  
-which is in the point-slope form.
+### Example 10
 
-**iii. Symmetric Form**  
-$m = \tan \alpha = \dfrac{-a}{b}, \sin \alpha = \dfrac{a}{\pm\sqrt{a^2 + b^2}}, \cos \alpha = \dfrac{b}{\pm\sqrt{a^2 + b^2}}$  
-A point on $ax + by + c = 0$ is $\left(\dfrac{-c}{a}, 0\right)$  
-Equation of the line symmetric form becomes  
-$\dfrac{x - \left(-\dfrac{c}{a}\right)}{b/\pm\sqrt{a^2 + b^2}} = \dfrac{y - 0}{a/\pm\sqrt{a^2 + b^2}} = r(say)$  
-is the required transformed equation. Sign of the radical to be chosen properly.
+Find the line through intercepts $(2,0),(0,-4)$.
 
-**iv. Two - Point Form**  
-We choose two arbitrary points on $ax + by + c = 0$. Two such points are $\left(\dfrac{-c}{a}, 0\right)$ and $\left(0, \dfrac{-c}{b}\right)$. Equation of the line through these points is:  
-$\dfrac{y - 0}{0 + \dfrac{c}{b}} = \dfrac{x + \dfrac{c}{a}}{\dfrac{-c}{a} - 0}$ i.e. $y - 0 = \dfrac{-a}{b}\left(x + \dfrac{c}{a}\right)$
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-10-prompt.svg" alt="Given coordinate geometry setup for Example 10; determine the requested quantity."}
 
-**v. Intercept Form**  
-$ax + by = -c$ or $\dfrac{ax}{-c} + \dfrac{by}{-c} = 1$ i.e., $\dfrac{x}{-c/a} + \dfrac{y}{-c/b} = 1$  
-which is an equation in two intercepts form.
+**Solution**
 
-**vi. Normal Form**  
-The equation: $ax + by + c = 0$ ...(i)  
-can be written in the normal form as:  
-$\dfrac{ax + by}{\pm\sqrt{a^2 + b^2}} = \dfrac{-c}{\pm\sqrt{a^2 + b^2}}$ ...(ii)  
-The sign of the radical to be such that the right hand side of (ii) is positive.
+$$
+\boxed{\frac x2-\frac y4=1\Rightarrow2x-y-4=0}
+$$
 
-**Proof:** We know that an equation of a line in normal form is  
-$x \cos \alpha + y \sin \alpha = p$ ... (iii)  
-If (i) and (iii) are identical, we must have  
-$\dfrac{a}{\cos \alpha} = \dfrac{b}{\sin \alpha} = \dfrac{-c}{p}$  
-i.e., $\dfrac{p}{-c} = \dfrac{\cos \alpha}{a} = \dfrac{\sin \alpha}{b} = \dfrac{\sqrt{\cos^2 \alpha + \sin^2 \alpha}}{\pm\sqrt{a^2 + b^2}} = \dfrac{1}{\pm\sqrt{a^2 + b^2}}$  
-Hence, $\cos \alpha = \dfrac{a}{\pm\sqrt{a^2 + b^2}}, \sin \alpha = \dfrac{b}{\pm\sqrt{a^2 + b^2}}$ and $p = \dfrac{-c}{\pm\sqrt{a^2 + b^2}}$  
-Substituting for $\cos \alpha, \sin \alpha$ and $p$ into (iii), we have  
-$\dfrac{ax + by}{\pm\sqrt{a^2 + b^2}} = \dfrac{-c}{\pm\sqrt{a^2 + b^2}}$  
-Thus (i) can be reduced to the form (ii) by dividing it by $\pm\sqrt{a^2 + b^2}$. The sign of the radical to be chosen so that the right hand side of (ii) is positive.
+### Example 11
 
-#### Example 13
+Find the line through $P(2,3)$ which forms an isosceles triangle with the axes in the first quadrant.
 
-Transform the equation $5x - 12y + 39 = 0$ into  
-(i) Slope intercept form (ii) Two-intercept form  
-(iii) Normal form (iv) Point-slope form  
-(v) Two-point form (vi) Symmetric form
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-11-prompt.svg" alt="Given coordinate geometry setup for Example 11; determine the requested quantity."}
 
-**Solution:**
+**Solution**
 
-(i) We have $12y = 5x + 39$ or $y = \dfrac{5}{12}x + \dfrac{39}{12}$. $m = \dfrac{5}{12}, y$-intercept $c = \dfrac{39}{12}$
+Equal perpendicular legs require equal positive intercepts a.
 
-(ii) $5x - 12y = -39$ or $\dfrac{5x}{-39} + \dfrac{12y}{39} = 1$ or $\dfrac{x}{-39/5} + \dfrac{y}{39/12} = 1$ is the required equation.
+$$
+x/a+y/a=1\Rightarrow 2+3=a=5
+$$
 
-(iii) $5x - 12y = -39$. Divide both sides by $\pm\sqrt{5^2 + 12^2} = \pm 13$. Since R.H.S is to be positive, we have to take negative sign.  
-Hence $\dfrac{5x}{-13} + \dfrac{12y}{13} = 3$ is the normal form of the equation.
+$$
+\boxed{x+y=5}
+$$
 
-(iv) A point on the line is $\left(\dfrac{-39}{5}, 0\right)$ and its slope is $\dfrac{5}{12}$.  
-Equation of the line can be written as: $y - 0 = \dfrac{5}{12}\left(x + \dfrac{39}{5}\right)$
+**Normal form.** The perpendicular segment from origin to the line has length $p\ge0$ and inclination $\alpha$. The normal direction is $(\cos\alpha,\sin\alpha)$.
 
-(v) Another point on the line is $\left(0, \dfrac{39}{12}\right)$. Line through $\left(\dfrac{-39}{5}, 0\right)$ and $\left(0, \dfrac{39}{12}\right)$ is  
-$\dfrac{y - 0}{0 - \dfrac{39}{12}} = \dfrac{x + \dfrac{39}{5}}{\dfrac{-39}{5} - 0}$
+![The normal points from the origin to its nearest point on the line.](/academy/9th/math/07-coordinate-geometry/figures/normal-line.svg)
 
-(vi) We have $\tan \alpha = \dfrac{5}{12} = m$, so $\sin \alpha = \dfrac{5}{13}, \cos \alpha = \dfrac{12}{13}$. A point of the line is $\left(\dfrac{-39}{5}, 0\right)$  
-Equation of the line in symmetric form is  
-$\dfrac{x + \dfrac{39}{5}}{\dfrac{12}{13}} = \dfrac{y - 0}{\dfrac{5}{13}} = r \text{ (say)}$
+The projection of every point on the line onto this direction is p:
 
-## EXERCISE 7.2
+$$
+x\cos\alpha+y\sin\alpha=p.
+$$
 
-1. Find the slope and inclination of the line joining the points:  
-   (i) $(-2, 4) ; (5, 11)$ (ii) $(3, -2) ; (2, 7)$ (iii) $(4, 6) ; (4, 8)$
+### Example 12
 
-2. By means of slopes, show that the following points lie on the same line:  
-   (i) $A(-1, -3) ; B(1, 5) ; C(2, 9)$ (ii) $P(4, -5) ; Q(7, 5) ; R(10, 15)$  
-   (iii) $L(-4, 6) ; M(3, 8) ; N(10, 10)$ (iv) $X(a, 2b) ; Y(c, a + b) ; Z(2c - a, 2a)$
+Perpendicular distance is 5 and its inclination is $120^\circ$. Find slope and y-intercept.
 
-3. Find $k$ so that the line joining $A(7, 3) ; B(k, -6)$ and the line joining $C(-4, 5) ; D(-6, 4)$ are:  
-   (i) parallel (ii) perpendicular.
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-12-prompt.svg" alt="Given coordinate geometry setup for Example 12; determine the requested quantity."}
 
-4. Using slopes, show that the triangle with its vertices $A(6, 1), B(2, 7)$ and $C(-6, -7)$ is a right triangle.
+**Solution**
 
-5. Two pairs of points are given. Find whether the two lines determined by these points are:  
-   (i) parallel (ii) perpendicular (iii) none.  
-   (a) $(1, -2), (2, 4)$ and $(4, 1), (-8, 2)$  
-   (b) $(-3, 4), (6, 2)$ and $(4, 5), (-2, -7)$
+$$
+-\frac12x+\frac{\sqrt3}{2}y=5
+$$
 
-6. Find an equation of:  
-   (a) the horizontal line through $(7, -9)$ (b) the vertical line through $(-5, 3)$  
-   (c) through $A(-6, 5)$ having slope $7$ (d) through $(8, -3)$ having slope $0$  
-   (e) through $(-8, -5)$ having slope undefined  
-   (f) through $(-5, -3)$ and $(9, -1)$  
-   (g) $y$-intercept: $-7$ and slope: $-5$  
-   (h) $x$-intercept: $-3$ and $y$-intercept: $4$  
-   (i) $x$-intercept: $-9$ and slope: $-4$
+$$
+\boxed{y=\frac{x}{\sqrt3}+\frac{10}{\sqrt3}}
+$$
 
-7. Find an equation of the perpendicular bisector of the segment joining the points $A(3, 5)$ and $B(9, 8)$.
+Slope $1/\sqrt3$ and y-intercept $10/\sqrt3$.
 
-8. Find an equation of the line through $(-4, -6)$ and perpendicular to a line having slope $\dfrac{-3}{2}$.
+### 7.2.5 General linear equation
 
-9. Find an equation of the line through $(11, -5)$ and parallel to a line with slope $-24$.
+A linear equation $ax+by+c=0$ with a and b not both zero represents a straight line. If b is nonzero, solve for y to obtain $y=-(a/b)x-c/b$. If b=0, it becomes the vertical line $x=-c/a$.
 
-10. Convert each of the following equations into slope intercept form, two intercept form and normal form:  
-    (a) $2x - 4y + 11 = 0$  
-    (b) $4x + 7y - 2 = 0$  
-    (c) $15y - 8x + 3 = 0$
+### 7.2.6 Convert general form to standard forms
 
-11. In each of the following check whether the two lines are  
-    (i) parallel (ii) perpendicular (iii) neither parallel nor perpendicular  
-    (a) $2x + y - 3 = 0$ ; $4x + 2y + 5 = 0$  
-    (b) $3y = 2x + 5$ ; $3x + 2y - 8 = 0$  
-    (c) $4y + 2x - 1 = 0$ ; $x - 2y - 7 = 0$
+Read slope and intercepts from the coefficients if their denominators are nonzero; choose points on the line for point-slope or two-point forms. Divide coefficients by $\sqrt{a^2+b^2}$ for normal form, and reverse all signs when necessary to make the right side p nonnegative.
 
-12. Find an equation of the line through $(-4, 7)$ and parallel to the line $2x - 7y + 4 = 0$
+### Example 13
 
-13. Find an equation of the line through $(5, -8)$ and perpendicular to the join of $A(-15, -8)$, $B(10, 7)$.
+Convert $5x-12y+39=0$ into slope-intercept, intercept, normal, point-slope, two-point and symmetric forms.
+
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-13-prompt.svg" alt="Given coordinate geometry setup for Example 13; determine the requested quantity."}
+
+**Solution**
+
+$$
+\boxed{y=\frac5{12}x+\frac{13}4}
+$$
+
+$$
+\boxed{\frac{x}{-39/5}+\frac{y}{13/4}=1}
+$$
+
+$$
+\boxed{-\frac5{13}x+\frac{12}{13}y=3}
+$$
+
+$$
+\boxed{y=\frac5{12}(x+39/5)}
+$$
+
+$$
+\frac{y-0}{13/4-0}=\frac{x+39/5}{0+39/5}
+$$
+
+$$
+\boxed{\frac{x+39/5}{12/13}=\frac{y}{5/13}=r}
+$$
+
+:::practice-question{group="exercise-7-2" number="1"}
+
+:::practice-question{group="exercise-7-2" number="2"}
+
+:::practice-question{group="exercise-7-2" number="3"}
+
+:::practice-question{group="exercise-7-2" number="4"}
+
+:::practice-question{group="exercise-7-2" number="5"}
+
+:::practice-question{group="exercise-7-2" number="6"}
+
+:::practice-question{group="exercise-7-2" number="7"}
+
+:::practice-question{group="exercise-7-2" number="8"}
+
+:::practice-question{group="exercise-7-2" number="9"}
+
+:::practice-question{group="exercise-7-2" number="10"}
+
+:::practice-question{group="exercise-7-2" number="11"}
+
+:::practice-question{group="exercise-7-2" number="12"}
+
+:::practice-question{group="exercise-7-2" number="13"}

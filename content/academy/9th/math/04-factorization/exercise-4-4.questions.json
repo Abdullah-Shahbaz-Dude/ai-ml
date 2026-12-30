@@ -2,8 +2,99 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Square roots and applications as provided in your paste.",
-      "parts": []
+      "statement": "Find square roots by factorization method.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$x^2-8x+16$"
+        },
+        {
+          "label": "ii",
+          "text": "$9x^2+12x+4$"
+        },
+        {
+          "label": "iii",
+          "text": "$36a^2+84a+49$"
+        },
+        {
+          "label": "iv",
+          "text": "$64y^2-32y+4$"
+        },
+        {
+          "label": "v",
+          "text": "$200t^2-120t+18$"
+        },
+        {
+          "label": "vi",
+          "text": "$40x^2+120x+90$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-square-root.svg",
+        "alt": "square root question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Find square roots by division method.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$4x^4-28x^3+37x^2+42x+9$"
+        },
+        {
+          "label": "ii",
+          "text": "$121x^4-198x^3-183x^2+216x+144$"
+        },
+        {
+          "label": "iii",
+          "text": "$x^4-10x^3y+27x^2y^2-10xy^3+y^4$"
+        },
+        {
+          "label": "iv",
+          "text": "$4x^4-12x^3+37x^2-42x+49$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-long-root.svg",
+        "alt": "long root question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "An investor’s return $R(x)$ in rupees after investing $x$ thousand rupees is $R(x)=-x^2+6x-8$. Factorize and find levels giving zero return.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-return.svg",
+        "alt": "return question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "A company’s profit from selling $x$ units is $P(x)=x^3-15x^2+75x-125$. Find break-even points.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-break-even.svg",
+        "alt": "break even question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Potential energy is modelled by $V(x)=2x^3-6x^2+4x$. Where is it zero?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-potential.svg",
+        "alt": "potential question setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Beam deflection is modelled by $Y(x)=2x^2-8x+6$. Find zero-deflection points.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-beam.svg",
+        "alt": "beam question setup"
+      }
     }
   ]
 }

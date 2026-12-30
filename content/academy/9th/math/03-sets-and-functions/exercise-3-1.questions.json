@@ -2,8 +2,207 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Set builder notation, tabular forms, subsets, power sets questions as provided in your paste.",
-      "parts": []
+      "statement": "Write the following sets in set-builder notation.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\{1,4,9,16,25,36,\\ldots,484\\}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\{2,4,8,16,\\ldots,256\\}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\{0,\\pm1,\\pm2,\\ldots,\\pm1000\\}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\{6,12,18,\\ldots,120\\}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\{100,102,104,\\ldots,400\\}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\{1,3,9,27,81,\\ldots\\}$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\{1,2,4,5,10,20,25,50,100\\}$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\{5,10,15,\\ldots,100\\}$"
+        },
+        {
+          "label": "ix",
+          "text": "The set of all integers between −100 and 1000."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-setbuilder.svg",
+        "alt": "setbuilder question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Write each set in tabular form.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\{x:x\\text{ is a multiple of }3\\land x\\le36\\}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\{x:x\\in\\mathbb R\\land2x+1=0\\}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\{x:x\\in P\\land x<12\\}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\{x:x\\text{ is a divisor of }128\\}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\{x:x=2^n,\\ n\\in\\mathbb N\\land n<8\\}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\{x:x\\in\\mathbb N\\land x+4=0\\}$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\{x:x\\in\\mathbb N\\land x=x\\}$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\{x:x\\in\\mathbb Z\\land3x+1=0\\}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-roster.svg",
+        "alt": "roster question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Write two proper subsets of each of the following sets.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\{a,b,c\\}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\{0,1\\}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\mathbb N$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\mathbb Z$"
+        },
+        {
+          "label": "v",
+          "text": "$\\mathbb Q$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\mathbb R$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\{x:x\\in\\mathbb Q\\land0<x\\le2\\}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-subsets.svg",
+        "alt": "subsets question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Is there any set which has no proper subset? If so, name that set.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-empty.svg",
+        "alt": "empty question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "What is the difference between $\\{a,b\\}$ and $\\{\\{a,b\\}\\}$?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-nested.svg",
+        "alt": "nested question setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "What is the number of elements of the power set of each set?",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\{\\}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\{0,1\\}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\{1,2,3,4,5,6,7\\}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\{0,1,2,3,4,5,6,7\\}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\{a,\\{b,c\\}\\}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\{\\{a,b\\},\\{b,c\\},\\{d,e\\}\\}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-power-count.svg",
+        "alt": "power count question setup"
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Write down the power set of each of the following sets.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\{9,11\\}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\{+,-,\\times,\\div\\}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\{\\varnothing\\}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\{a,\\{b,c\\}\\}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-power-list.svg",
+        "alt": "power list question setup"
+      }
     }
   ]
 }

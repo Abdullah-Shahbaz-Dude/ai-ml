@@ -2,7 +2,7 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Find characteristic",
+      "statement": "Find the characteristic of the following numbers.",
       "parts": [
         {
           "label": "i",
@@ -28,11 +28,15 @@
           "label": "vi",
           "text": "145000"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-characteristic.svg",
+        "alt": "characteristic question setup"
+      }
     },
     {
       "number": 2,
-      "statement": "Find logarithm",
+      "statement": "Find the logarithm of the following numbers.",
       "parts": [
         {
           "label": "i",
@@ -58,55 +62,67 @@
           "label": "vi",
           "text": "0.000354"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-log-table.svg",
+        "alt": "log table question setup"
+      }
     },
     {
       "number": 3,
-      "statement": "If log 3.177 = 0.5019, find",
+      "statement": "If $\\log3.177=0.5019$, find:",
       "parts": [
         {
           "label": "i",
-          "text": "log 3177"
+          "text": "$\\log3177$"
         },
         {
           "label": "ii",
-          "text": "log 31.77"
+          "text": "$\\log31.77$"
         },
         {
           "label": "iii",
-          "text": "log 0.03177"
+          "text": "$\\log0.03177$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-scale-invariance.svg",
+        "alt": "scale invariance question setup"
+      }
     },
     {
       "number": 4,
-      "statement": "Find x",
+      "statement": "Find the value of $x$ in each of the following.",
       "parts": [
         {
           "label": "i",
-          "text": "log x = 0.0065"
+          "text": "$\\log x=0.0065$"
         },
         {
           "label": "ii",
-          "text": "log x = 1.192"
+          "text": "$\\log x=1.192$"
         },
         {
           "label": "iii",
-          "text": "log x = -3.434"
+          "text": "$\\log x=-3.434$"
         },
         {
           "label": "iv",
-          "text": "log x = -1.5726"
+          "text": "$\\log x=-1.5726$"
         },
         {
           "label": "v",
-          "text": "log x = 4.3561"
+          "text": "$\\log x=4.3561$"
         },
         {
           "label": "vi",
-          "text": "log x = -2.0184"
+          "text": "$\\log x=-2.0184$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-antilog.svg",
+        "alt": "antilog question setup"
+      }
     }
   ]
 }

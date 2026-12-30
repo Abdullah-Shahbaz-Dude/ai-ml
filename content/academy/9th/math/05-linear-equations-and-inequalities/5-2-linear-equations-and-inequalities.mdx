@@ -4,202 +4,89 @@ description: "Feasible regions, corner points, and maximizing/minimizing objecti
 order: 2
 ---
 
-# MODULE 1: Zero-Knowledge Intuition & Detailed Guide
-
-## 1. Feasible Region: The "Fenced Playground" Analogy
-
-In real-world problems (like running a factory or planning a budget), you can't use negative quantities ($x \ge 0, y \ge 0$ keep everything in the **1st quadrant**), and you have resource limits (**constraints**).
-
-- **Constraints:** Each inequality acts like a **fence** cutting off invalid choices.
-- **Feasible Region:** The leftover 1st-quadrant area where **every** fence rule is satisfied at the same time. Every point inside it is a **feasible solution**.
-- **Objective Function ($f(x, y) = ax + by$):** The quantity you want to **maximize** (e.g., profit) or **minimize** (e.g., cost).
-
-::: {.callout-note collapse="true"}
-### Why Does the Best Answer Always Sit at a Corner Point (Vertex)?
-Imagine tilting a flat ruler ($ax + by = k$) across the fenced playground until it's as high (maximum) or as low (minimum) as possible while still touching the region. The very last point it touches before leaving the polygon is **always a sharp corner** (vertex)!  
-So you only need to:
-1. Find the **corner points** where boundary lines meet.
-2. Plug each corner into $f(x, y)$.
-3. Pick the **largest** (max) or **smallest** (min) value!
-:::
-
----
-
-# Worked Examples (Examples 6–7)
-
-::: {.callout-note collapse="true"}
-### Example 6: Shade the feasible region and find corner points for $x - y \le 3$, $x + 2y \le 6$, $x \ge 0$, $y \ge 0$
-
-:::sim{type="function-graph" expr="(6-x)/2" labels="x + 2y = 6" xmin="-1" xmax="7" ymin="-4" ymax="4" color="#0284c7" title="Fig. 5.7(d): Feasible Region Corner Points: (0,0), (3,0), (4,1), (0,3)" points="(0,0):(0, 0)|#16a34a; (3,0):(3, 0)|#dc2626; (4,1):(4, 1)|#dc2626; (0,3):(0, 3)|#dc2626"}
-:::
-
-**Solution:**
-1. **Boundary Lines:**
-   - $x - y = 3$ joins **$(3, 0)$** and **$(0, -3)$**. Origin $(0, 0)$ gives $0 \le 3$ ✅ (origin side).
-   - $x + 2y = 6$ joins **$(6, 0)$** and **$(0, 3)$**. Origin $(0, 0)$ gives $0 \le 6$ ✅ (origin side).
-   - $x \ge 0, y \ge 0$ restrict the region to the **1st quadrant**.
-2. **Intersection of $x - y = 3$ and $x + 2y = 6$:** Subtracting gives $3y = 3 \implies y = 1, x = 4 \implies$ **$(4, 1)$**.
-3. **Corner Points:** **$(0, 0)$, $(3, 0)$, $(4, 1)$, and $(0, 3)$**.
-:::
-
-::: {.callout-note collapse="true"}
-### Example 7: Maximize and minimize $f(x, y) = 2x + 3y$ subject to $x - y \le 2$, $x + y \le 4$, $x \ge 0$, $y \ge 0$
-
-:::sim{type="function-graph" expr="4-x" labels="x + y = 4" xmin="-1" xmax="5" ymin="-3" ymax="5" color="#0284c7" title="Fig. 5.8(e): Feasible Region Corner Points: (0,0), (2,0), (3,1), (0,4)" points="(0,0):(0, 0) → f=0|#16a34a; (2,0):(2, 0) → f=4|#dc2626; (3,1):(3, 1) → f=9|#dc2626; (0,4):(0, 4) → f=12 (Max)|#9333ea"}
-:::
-
-**Solution:**
-1. **Boundary Lines:**
-   - $x - y = 2$ passes through $(2, 0)$ and $(0, -2)$ (origin satisfies $0 \le 2$ ✅).
-   - $x + y = 4$ passes through $(4, 0)$ and $(0, 4)$ (origin satisfies $0 \le 4$ ✅).
-   - Intersection of $x - y = 2$ and $x + y = 4$: adding gives $2x = 6 \implies x = 3, y = 1 \implies$ **$(3, 1)$**.
-2. **Evaluate $f(x, y) = 2x + 3y$ at each corner point:**
-   - $f(0, 0) = 2(0) + 3(0) = \mathbf{0}$ *(Minimum)*
-   - $f(2, 0) = 2(2) + 3(0) = 4$
-   - $f(3, 1) = 2(3) + 3(1) = 9$
-   - $f(0, 4) = 2(0) + 3(4) = \mathbf{12}$ *(Maximum)*
-:::
-
----
-
-# MODULE 2: Textbook Curriculum (Unit 5: Mathematics-9)
-
 ## 5.3 Feasible Solution
 
-While tackling a certain problem from everyday life each linear inequality concerning the problem is named as **problem constraint**. The system of linear inequalities involved in the problem concerned is called **problem constraints**. The variables used in the system of linear inequalities relating to the problems of everyday life are non-negative and are called **non-negative constraints**. These non-negative constraints play an important role for taking decision. So, these variables are called **decision variables**. A region which is restricted to the first quadrant is referred to as a **feasible region** for the set of given constraints. Each point of the feasible region is called a **feasible solution** of the system of linear inequalities (or for the set of a given constraints).
+A problem constraint limits allowed choices. The decision variables typically describe quantities, and nonnegativity constraints such as $x\ge0,y\ge0$ prevent impossible negative quantities in this textbook setting.
 
-#### Example 6
+The **feasible region** is the intersection of all given constraints. Every point in it is a feasible solution. Nonnegative variables restrict the region to the first quadrant, but a feasible region in general need not be in that quadrant.
 
-Shade the feasible region and find the corner points for:
-$$ x - y \le 3, \quad x + 2y \le 6, \quad x \ge 0, \quad y \ge 0 $$
 
-**Solution:** Associated equations are $x - y = 3$ through $(3, 0), (0, -3)$ and $x + 2y = 6$ through $(6, 0), (0, 3)$. Origin $(0, 0)$ satisfies both, and $x \ge 0, y \ge 0$ restrict to the first quadrant (Fig. 5.7). Corner points are $(0, 0), (3, 0), (4, 1),$ and $(0, 3)$.
+### Example 6
 
-> **Remember!**  
-> A point of a solution region where two of its boundary lines intersect, is called a **corner point** or **vertex** of the solution region.
+Shade the feasible region and find corner points subject to $x-y\le3,\ x+2y\le6,\ x\ge0,\ y\ge0$.
+
+:::question-visual{src="/academy/9th/math/05-linear-equations-and-inequalities/figures/q-ex6.svg" alt="Four associated boundary lines, unshaded"}
+
+**Solution**
+
+
+First plot the boundary $x-y=3$ (through $(3,0),(0,-3)$) and shade $y\ge x-3$. Then plot $x+2y=6$ (through $(6,0),(0,3)$), shading below it. Keep only the first-quadrant overlap.
+
+Intersection: $x-y=3$ implies $x=y+3$; substitute into $x+2y=6$ to obtain $3y=3$, so $(x,y)=(4,1)$. Axis intersections satisfying both constraints are $(0,0),(3,0),(0,3)$. The four feasible corner points are
+
+$$\boxed{(0,0),\ (3,0),\ (4,1),\ (0,3)}.$$
+
+
+![Accurate shaded polygon and four feasible vertices](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex6.svg)
+
+
+
 
 ### 5.3.2 Maximum and Minimum Values of a Function in the Feasible Solution
 
-A function which is to be maximized or minimized is called an **objective function**. The feasible solution which maximizes or minimizes the objective function is called the **optimal solution**.
+An objective function is a quantity to maximize or minimize, often $f(x,y)=ax+by$. For a nonempty closed bounded feasible polygon, a linear objective achieves its extrema, and at least one optimum is at a vertex. The optimum may be achieved along an entire edge if objective lines are parallel to that edge; it need not be a unique corner.
 
-**Procedure for determining optimal solution**
-(i) Graph the solution set of linear inequality constraints to determine feasible region.  
-(ii) Find the corner points of the feasible region.  
-(iii) Evaluate the objective function at each corner point to find the optimal solution.
+Why? The level sets $ax+by=c$ are parallel straight lines. As c increases, the level line moves across the region. The last line meeting a bounded polygon touches a vertex or a whole edge.
 
-#### Example 7
 
-Find the maximum and minimum values of $f(x, y) = 2x + 3y$ subject to $x - y \le 2, \; x + y \le 4, \; x \ge 0, \; y \ge 0$.
+![Parallel objective level lines slide across a polygon until last contact at a vertex](/academy/9th/math/05-linear-equations-and-inequalities/figures/objective-slide.svg)
 
-**Solution:** $x - y = 2$ joins $(2, 0), (0, -2)$ and $x + y = 4$ joins $(4, 0), (0, 4)$ (Fig. 5.8). Corner points are $(0, 0), (2, 0), (3, 1), (0, 4)$, giving $f(0,0)=0$, $f(2,0)=4$, $f(3,1)=9$, $f(0,4)=12$. Minimum is $0$ at $(0,0)$ and maximum is $12$ at $(0,4)$.
 
-## EXERCISE 5.2
+Procedure:
 
-1. Maximize $f(x, y) = 2x + 5y$; subject to $2y - x \le 8 ; \; x - y \le 4 ; \; x \ge 0 ; \; y \ge 0$
-2. Maximize $f(x, y) = x + 3y$; subject to $2x + 5y \le 30 ; \; 5x + 4y \le 20 ; \; x \ge 0 ; \; y \ge 0$
-3. Maximize $z = 2x + 3y$; subject to $2x + y \le 4 ; \; 4x - y \le 2 ; \; x \ge 0 ; \; y \ge 0$
-4. Minimize $z = 2x + y$; subject to $x + y \ge 3 ; \; 7x + 5y \le 35 ; \; x \ge 0 ; \; y \ge 0$
-5. Maximize $f(x, y) = 2x + 3y$; subject to $2x + y \le 10 ; \; x + 2y \le 14 ; \; x \ge 0 ; \; y \ge 0$
-6. Find minimum and maximum values of $z = 3x + y$; subject to $3x + 5y \ge 15 ; \; x + 3y \le 9 ; \; x \ge 0 ; \; y \ge 0$
+1. Draw the common solution region.
+2. Find all feasible corner points, checking intersections against every constraint.
+3. Evaluate the objective function at those points.
+4. Compare the values. If the region is unbounded or boundaries are strict, check whether the requested extremum exists and is attained.
 
-## REVIEW EXERCISE 5
 
-1. Four options are given against each statement. Encircle the correct one:
-   - i. In the following, linear equation is: (a) $5x > 7$ (b) $4x - 2 < 1$ (c) $2x + 1 = 1$ (d) $4 = 1 + 3$
-   - ii. Solution of $5x - 10 = 10$ is: (a) $0$ (b) $50$ (c) $4$ (d) $-4$
-   - iii. If $7x + 4 < 6x + 6$, then $x$ belongs to: (a) $(2, \infty)$ (b) $[2, \infty)$ (c) $(-\infty, 2)$ (d) $(-\infty, 2]$
-   - iv. A vertical line divides the plane into: (a) left half plane (b) right half plane (c) full plane (d) two half planes
-   - v. The equation formed from the linear inequality is called: (a) cubic equation (b) associated equation (c) quadratic equation (d) feasible region
-   - vi. $3x + 4 < 0$ is: (a) equation (b) inequality (c) not inequality (d) identity
-   - vii. Corner point is also called: (a) code (b) vertex (c) curve (d) region
-   - viii. $(0,0)$ is solution of inequality: (a) $4x + 5y > 8$ (b) $3x + y > 6$ (c) $-2x + 3y < 0$ (d) $x + y > 4$
-   - ix. The solution region restricted to the first quadrant is called: (a) objective region (b) feasible region (c) solution region (d) constraints region
-   - x. A function that is to be maximized or minimized is called: (a) solution function (b) objective function (c) feasible function (d) none of these
-2. Solve and represent on real line: (i) $\frac{x + 5}{3} = 1 - x$ (ii) $\frac{2x + 1}{3} + \frac{1}{2} = 1 - \frac{x - 1}{3}$ (iii) $3x + 7 < 16$ (iv) $5(x - 3) \ge 26x - (10x + 4)$
-3. Find the solution region of: (i) $3x - 4y \le 12 ; \; 3x + 2y \ge 3$ (ii) $2x + y \le 4 ; \; x + 2y \le 6$
-4. Find the maximum value of $g(x, y) = x + 4y$ subject to $x + y \le 4, \; x \ge 0, \; y \ge 0$.
-5. Find the minimum value of $f(x, y) = 3x + 5y$ subject to $x + 3y \ge 3, \; x + y \ge 2, \; x \ge 0, \; y \ge 0$.
+### Example 7
 
----
+Find maximum and minimum of $f(x,y)=2x+3y$ subject to $x-y\le2,\ x+y\le4,\ x\ge0,\ y\ge0$.
 
-# MODULE 3: Complete Solutions to EXERCISE 5.2 & REVIEW EXERCISE 5
+:::question-visual{src="/academy/9th/math/05-linear-equations-and-inequalities/figures/q-ex7.svg" alt="Unshaded boundary lines for the stated objective and constraints"}
 
-## EXERCISE 5.2 Solutions
+**Solution**
 
-::: {.callout-tip collapse="true"}
-### Ex 5.2 Q1: Maximize $f(x, y) = 2x + 5y$ ($2y - x \le 8, \; x - y \le 4, \; x, y \ge 0$)
 
-- Boundary $2y - x = 8$ meets axes at $(0, 4)$ and $(-8, 0)$. Boundary $x - y = 4$ meets axes at $(4, 0)$ and $(0, -4)$.
-- Intersection of $2y - x = 8$ and $x - y = 4$: adding gives $y = 12, x = 16 \implies (16, 12)$.
-- **Corner Points:** $(0, 0), (4, 0), (0, 4), (16, 12)$.
-- **Evaluate:** $f(0,0)=0, \; f(4,0)=8, \; f(0,4)=20, \; f(16,12) = 32 + 60 = \mathbf{92}$ *(Maximum at $(16, 12)$)*.
-:::
+The first boundary gives $y\ge x-2$; the second gives $y\le4-x$. Keep the overlap satisfying nonnegativity. Solve both equalities: $x-y=2,\ x+y=4$, hence $(x,y)=(3,1)$. The polygon vertices are $(0,0),(2,0),(3,1),(0,4)$.
 
-::: {.callout-tip collapse="true"}
-### Ex 5.2 Q2: Maximize $f(x, y) = x + 3y$ ($2x + 5y \le 30, \; 5x + 4y \le 20, \; x, y \ge 0$)
 
-- $2x + 5y = 30 \implies (15, 0), (0, 6)$; $5x + 4y = 20 \implies (4, 0), (0, 5)$.
-- Notice $(4, 0)$ and $(0, 5)$ already lie inside $2x + 5y \le 30$, so the feasible triangle has corners **$(0, 0), (4, 0), (0, 5)$**.
-- **Evaluate:** $f(0,0)=0, \; f(4,0)=4, \; f(0,5)=\mathbf{15}$ *(Maximum at $(0, 5)$)*.
-:::
+![Accurate shaded feasible polygon with all four labeled vertices](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex7.svg)
 
-::: {.callout-tip collapse="true"}
-### Ex 5.2 Q3: Maximize $z = 2x + 3y$ ($2x + y \le 4, \; 4x - y \le 2, \; x, y \ge 0$)
 
-- Intersection of $2x + y = 4$ and $4x - y = 2$: adding gives $6x = 6 \implies x = 1, y = 2 \implies (1, 2)$.
-- **Corner Points:** $(0, 0), (0.5, 0), (1, 2), (0, 4)$.
-- **Evaluate:** $z(0,0)=0, \; z(0.5,0)=1, \; z(1,2)=8, \; z(0,4)=\mathbf{12}$ *(Maximum at $(0, 4)$)*.
-:::
+Evaluate the objective:
 
-::: {.callout-tip collapse="true"}
-### Ex 5.2 Q4: Minimize $z = 2x + y$ ($x + y \ge 3, \; 7x + 5y \le 35, \; x, y \ge 0$)
+$$f(0,0)=0,\quad f(2,0)=4,\quad f(3,1)=9,\quad f(0,4)=12.$$
 
-- **Corner Points:** $(3, 0), (5, 0), (0, 7), (0, 3)$.
-- **Evaluate:** $z(3,0)=6, \; z(5,0)=10, \; z(0,7)=7, \; z(0,3)=\mathbf{3}$ *(Minimum at $(0, 3)$)*.
-:::
+Minimum $\boxed0$ at $(0,0)$; maximum $\boxed{12}$ at $(0,4)$.
 
-::: {.callout-tip collapse="true"}
-### Ex 5.2 Q5: Maximize $f(x, y) = 2x + 3y$ ($2x + y \le 10, \; x + 2y \le 14, \; x, y \ge 0$)
 
-- Intersection of $2x + y = 10$ and $x + 2y = 14$: $x = 2, y = 6 \implies (2, 6)$.
-- **Corner Points:** $(0, 0), (5, 0), (2, 6), (0, 7)$.
-- **Evaluate:** $f(0,0)=0, \; f(5,0)=10, \; f(2,6)=4+18=\mathbf{22}$ *(Maximum at $(2, 6)$)*, $f(0,7)=21$.
-:::
 
-::: {.callout-tip collapse="true"}
-### Ex 5.2 Q6: Min & Max of $z = 3x + y$ ($3x + 5y \ge 15, \; x + 3y \le 9, \; x, y \ge 0$)
 
-- $3x + 5y = 15$ meets axes at $(5, 0), (0, 3)$; $x + 3y = 9$ meets axes at $(9, 0), (0, 3)$.
-- **Corner Points:** $(0, 3), (5, 0), (9, 0)$.
-- **Evaluate:** $z(0,3)=\mathbf{3}$ *(Minimum)*, $z(5,0)=15$, $z(9,0)=\mathbf{27}$ *(Maximum)*.
-:::
+:::practice-question{group="exercise-5-2" number="1"}
 
-## REVIEW EXERCISE 5 Solutions
+:::practice-question{group="exercise-5-2" number="2"}
 
-::: {.callout-tip collapse="true"}
-### Review Q1: Multiple Choice Answer Key (i–x)
+:::practice-question{group="exercise-5-2" number="3"}
 
-- **i.** (c) $2x + 1 = 1$
-- **ii.** (c) $4$
-- **iii.** (c) $(-\infty, 2)$
-- **iv.** (d) two half planes
-- **v.** (b) associated equation
-- **vi.** (b) inequality
-- **vii.** (b) vertex
-- **viii.** *(Note: $0 \not< 0$, none strictly hold at $(0,0)$ if strict `<`)*
-- **ix.** (b) feasible region
-- **x.** (b) objective function
-:::
+:::practice-question{group="exercise-5-2" number="4"}
 
-::: {.callout-tip collapse="true"}
-### Review Q2–Q5: Equations, Regions & Optimization
+:::practice-question{group="exercise-5-2" number="5"}
 
-- **Q2 (i):** $x + 5 = 3 - 3x \implies 4x = -2 \implies \boxed{x = -\dfrac{1}{2}}$
-- **Q2 (ii):** Multiply by $6$: $2(2x + 1) + 3 = 6 - 2(x - 1) \implies 4x + 5 = 8 - 2x \implies 6x = 3 \implies \boxed{x = \dfrac{1}{2}}$
-- **Q2 (iii):** $3x < 9 \implies \boxed{x < 3}$, i.e., $(-\infty, 3)$
-- **Q2 (iv):** $5x - 15 \ge 16x - 4 \implies -11 \ge 11x \implies \boxed{x \le -1}$, i.e., $(-\infty, -1]$
-- **Q3 (i):** $3x - 4y = 12$ through $(4,0),(0,-3)$ (origin side) $\cap$ $3x + 2y = 3$ through $(1,0),(0,1.5)$ (non-origin side); corner $(2, -1.5)$.
-- **Q3 (ii):** $2x + y = 4$ through $(2,0),(0,4)$ (origin side) $\cap$ $x + 2y = 6$ through $(6,0),(0,3)$ (origin side); corner $\left(\frac{2}{3}, \frac{8}{3}\right)$.
-- **Q4:** Corners $(0, 0), (4, 0), (0, 4) \implies g(0, 4) = 0 + 4(4) = \mathbf{16}$ *(Maximum)*.
-- **Q5:** Intersection of $x + 3y = 3$ and $x + y = 2$ is $(1.5, 0.5)$. Corners $(3, 0), (1.5, 0.5), (0, 2) \implies f(3,0)=9, \; f(1.5,0.5)=\mathbf{7}$ *(Minimum)*, $f(0,2)=10$.
-:::
+:::practice-question{group="exercise-5-2" number="6"}
+
+
+### Review the whole unit
+
+The complete textbook Review Exercise 5 is available in Practice. It includes linear equations and inequalities, their graphical solution regions, and both bounded and unbounded examples of optimization.

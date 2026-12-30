@@ -1,799 +1,381 @@
 ---
 title: "12.2 Measures of Location (Central Tendency)"
-description: "Mean, median, mode, weighted mean; EXERCISE 12.2 and REVIEW EXERCISE 12."
+description: "Original statistical explanation and worked calculations."
 order: 2
+reference: "Grade 9 Mathematics Unit 12, printed pages 215–242"
 ---
 
 ## 12.2 Measures of Location (Central Tendency)
 
-The measure that gives the centre of the data is called measure of central tendency. Therefore, measure of central tendency is used to find out the middle or central value of a data set.
+A single measure can summarize a typical value. Mean uses all values, median depends on order, mode depends on repetition, and weighted mean accounts for unequal importance. Choose the one that answers the actual question.
 
-We have seen that when the raw data has been condensed into a frequency distribution, the information was easily understood. The information given in the data can be further condensed to a single representative value for the entire distribution. It is more or less the central value around which the data appear to be crowded. For example, usually, we make statements such as:
+### 12.2.1 Arithmetic Mean
 
-(i) Hassan studies $6$ hours daily.  
-(ii) The monthly expenditure of Ayesha's house is Rs.$50,000$.  
-(iii) The speed of Maham's car is $72$ km per hour.  
-(iv) In a country, yearly income is $70,000$ rupees per head.  
-(v) The price of onion in the market is Rs.$150$ per kg etc.
+![Equal redistribution of a fixed total makes the meaning of average visible.](/academy/9th/math/12-statistics/figures/mean-balance.svg)
 
-If we look at the first statement, we come to know that Hassan does not study exactly $6$ hours daily. Sometimes, he studies more than $6$ hours and sometimes less. But still why do we say that he studies $6$ hours daily? As he studies about $6$ hours daily so in his study time, $6$ hours becomes an important figure because of its approximated statement, which we call Average. Such an average value is known a measure of central tendency because it is a representative value of the daily study time. Similarly, other statements can also be treated as representative values. As each statement locates the centre of a distribution so it is also known as a measure of central tendency.
+For raw observations, $\bar x=\sum x/n$. Adding a large value can shift the mean because every numerical value contributes.
 
-The following measure of central tendency will be discussed in this section:
+### Example 4
 
-(i) Arithmetic Mean (A.M.)  
-(ii) Median  
-(iii) Mode  
-(iv) Weighted mean
+Student examination marks 64, 75, 81, 87, 90. Find arithmetic mean.
 
-### 12.2.1 Arithmetic Mean (A.M.)
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-4-prompt.svg" alt="Given source data for Example 4, without computed answer."}
 
-It is defined as a value of variable which is obtained by dividing the sum of all the values (observations) by their number of observations. Thus, the arithmetic mean of a set of values $x_1, x_2, x_3, ..., x_n$ is denoted by $\overline{X}$ (read as $\overline{X}$-bar) and is calculated as:
+**Solution**
 
-$$
-\overline{X} = \dfrac{x_1 + x_2 + x_3 + \cdots + x_n}{n} = \dfrac{\Sigma x}{n} \quad \text{(Direct method)}
-$$
+Sum = 397; number of observations = 5. Therefore mean = 397/5 = **79.4**.
 
-where, the sign $\Sigma$ stands for the sum and $n$ is the number of observations.
+### Example 5
 
-#### Example 4
+School funds: library 35,000; sports 25,000; parking 40,000; renovation 45,000; furniture 55,000 rupees. Find average allocation.
 
-The marks of a student in five examinations were $64, 75, 81, 87, 90$. Find the arithmetic mean of the marks.
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-5-prompt.svg" alt="Given source data for Example 5, without computed answer."}
 
-**Solution:**
+**Solution**
 
-A.M. $= \overline{X} = \dfrac{\Sigma x}{n}$
+Sum = 2e+05; number of observations = 5. Therefore mean = 2e+05/5 = **40000**. rupees.
 
-$$
-= \dfrac{64 + 75 + 81 + 87 + 90}{5}
-$$
+:::practice-question{group="exercise-12-2" number="1"}
 
-or $\overline{X} = \dfrac{397}{5} = 79.4$ marks
+:::practice-question{group="exercise-12-2" number="7"}
 
-> **Try Yourself !**  
-> The mean of $10, 30, 40, x, 67$ and $81$ is $50$. Find the value of the $x$.
+:::practice-question{group="exercise-12-2" number="19"}
 
-#### Example 5
+For grouped observations, approximate all observations in each interval by its class mark. Then $\bar x=\sum fx/\sum f$. The result is usually an estimate, because raw values inside classes are unknown.
 
-A government allocates funds of Rs.$200,000$ to five sectors of a school i.e.,
+### Example 6
 
-(i) School Library: Rs. $35,000$  
-(ii) Sports facilities: Rs. $25,000$  
-(iii) Parking area: Rs. $40,000$  
-(iv) Room renovation: Rs. $45,000$  
-(v) Furniture: Rs. $55,000$
+Marks of 100 students, classes 30–35, 35–40, 40–45, 45–50, 50–55, 55–60 with frequencies 14, 16, 18, 23, 18, 11. Find mean.
 
-Find the average of fund allocation in each sector of a school.
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-6-prompt.svg" alt="Given source data for Example 6, without computed answer."}
 
-**Solution:** To find out the average of each sector, we will find the mean of the given data.
+**Solution**
 
-$$
-\overline{X} = \dfrac{35,000 + 25,000 + 40,000 + 45,000 + 55,000}{5}
-$$
+| Class | f | Midpoint x | fx | Cumulative f |
+| --- | --- | --- | --- | --- |
+| 30–35 | 14 | 32.5 | 455 | 14 |
+| 35–40 | 16 | 37.5 | 600 | 30 |
+| 40–45 | 18 | 42.5 | 765 | 48 |
+| 45–50 | 23 | 47.5 | 1092.5 | 71 |
+| 50–55 | 18 | 52.5 | 945 | 89 |
+| 55–60 | 11 | 57.5 | 632.5 | 100 |
 
-$$
-\overline{X} = \dfrac{200,000}{5}
-$$
+Mean = 4490/100 = **44.9**.
 
-$$
-\overline{X} = \text{Rs. } 40,000
-$$
+**Assumed mean and short method**
 
-On average, each sector takes Rs.$40,000$ in funding.
+Let $D=x-A$, where A is a convenient assumed mean. Since $x=A+D$, the mean equals $A+\sum D/n$ for raw data and $A+\sum fD/\sum f$ for frequencies. Coding further reduces arithmetic: if $u=(x-A)/h$, then $\bar x=A+h\sum fu/\sum f$ (or $A+h\sum u/n$ without frequencies).
 
-> **Try Yourself !**  
-> The mean of $15$ values was $50$. It was found on rechecking that the value $25$ was wrongly copied as $52$. Find the correct mean.
+### Example 7
 
-**Method of finding Arithmetic Mean for Grouped Data**
+Batsman’s runs: 40, 45, 50, 52, 50, 60, 56, 70. Find mean by short formula.
 
-Let $x_1, x_2, x_3, ..., x_n$ be the midpoints of the class limits with corresponding frequencies say $f_1, f_2, f_3, ..., f_n$. Then the arithmetic mean is obtained by dividing sum of the products of $f$ and $x$ by the sum of all the frequencies.
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-7-prompt.svg" alt="Given source data for Example 7, without computed answer."}
 
-$$
-\overline{X} = \dfrac{f_1x_1 + f_2x_2 + \cdots + f_nx_n}{f_1 + f_2 + \cdots + f_n} = \dfrac{\Sigma fx}{\Sigma f}
-$$
+**Solution**
 
-#### Example 6
-
-Given below are the marks out of $100$ obtained by $100$ students in a examination. Find the average marks of the students.
-
-| Marks | $30$ – $35$ | $35$ – $40$ | $40$ – $45$ | $45$ – $50$ | $50$ – $55$ | $55$ – $60$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| No. of students | $14$ | $16$ | $18$ | $23$ | $18$ | $11$ |
-
-**Solution:**
-
-| Marks | Midpoint ($x$) | Frequency ($f$) | $fx$ |
-| --- | --- | --- | --- |
-| $30$ – $35$ | $32.5$ | $14$ | $455.0$ |
-| $35$ – $40$ | $37.5$ | $16$ | $600.0$ |
-| $40$ – $45$ | $42.5$ | $18$ | $765.0$ |
-| $45$ – $50$ | $47.5$ | $23$ | $1092.5$ |
-| $50$ – $55$ | $52.5$ | $18$ | $945.0$ |
-| $55$ – $60$ | $57.5$ | $11$ | $632.5$ |
-| **Total** | --- | **$\Sigma f = 100$** | **$\Sigma fx = 4490$** |
-
-$$
-\overline{X} = \dfrac{\Sigma fx}{\Sigma f} = \dfrac{4490}{100}
-$$
-
-or $\overline{X} = 44.9$ marks
-
-Hence, the average marks is $44.9$ of the surdents.
-
-**Short Formula for Computing Arithmetic Mean**
-
-The computation of arithmetic mean using direct method for ungrouped data as well as for grouped data is no doubt easy for small values. If $x$ and $f$ become very large, it becomes difficult to deal with the problems so to minimize our time and calculations we take deviations from an assumed or provisional mean. Let $A$ be considered as assumed or provisional mean (may be any value from the values of $x$ or any number) and $D$ denotes the deviations of $x$ from $A$ i.e., $D = x - A$. For $x = D + A$, the formula of arithmetic mean becomes;
-
-$$
-\overline{X} = A + \dfrac{\Sigma D}{n} \quad \text{(for ungrouped data)} \quad \ldots\text{(i)}
-$$
-
-$$
-\overline{X} = A + \dfrac{\Sigma fD}{\Sigma f} \quad \text{(for grouped data)} \quad \ldots\text{(ii)}
-$$
-
-#### Example 7
-
-Find the arithmetic mean using short formula for the runs made by a batsman.
-
-Runs: $40, 45, 50, 52, 50, 60, 56, 70$.
-
-**Solution:** Taking deviations from $A = 52$ (assumed mean)
-
-> **Try Yourself !**  
-> If $\overline{X} = 120$ ; $A = 85$ and $n = 25$, then can you find the value of $\Sigma D$?
-
-| $x$ | $40$ | $45$ | $50$ | $52$ | $50$ | $60$ | $56$ | $70$ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| $D = x - A$ | $-12$ | $-7$ | $-2$ | $0$ | $-2$ | $8$ | $4$ | $18$ |
-
-Now: $\Sigma D = -23 + 30 = 7$
-
-$$
-\therefore \overline{X} = A + \dfrac{\Sigma D}{n}
-$$
-
-So, $\overline{X} = 52 + \dfrac{7}{8}$
-
-$= 52 + 0.875 = 52.88$ or $53$ runs.
-
-#### Example 8
-
-Deviations from $12.5$ of ten different values are $6, -2, 3.5, 9, 8.7, -5.5, 14, 11.3, -6.8, -4.2$, find the arithmetic mean.
-
-**Solution:** Deviations from $12.5$ are:  
-$6, -2, 3.5, 9, 8.7, -5.5, 14, 11.3, -6.8, -4.2$
-
-Now, $\Sigma D = 34$. Also, $A = 12.5$, using the formula we have.
-
-$$
-\overline{X} = A + \dfrac{\Sigma D}{n} = 12.5 + \dfrac{34}{10}
-$$
-
-or $\overline{X} = 12.5 + 3.4 = 15.9$
-
-#### Example 9
-
-The heights (in inches) of $200$ students are recorded in the following frequency distribution. Find the mean height of the student by short formula.
-
-| Height ($x$) (in inches) | $51$ | $52$ | $53$ | $54$ | $55$ | $56$ | $57$ | $58$ | $59$ | $60$ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Frequency ($f$) | $2$ | $5$ | $8$ | $24$ | $55$ | $45$ | $38$ | $16$ | $6$ | $1$ |
-
-**Solution:**
-
-| Heights ($x$) (in inches) | Frequency ($f$) | $A = 55$ $D = x - A$ | $fD$ |
-| --- | --- | --- | --- |
-| $51$ | $2$ | $-4$ | $-8$ |
-| $52$ | $5$ | $-3$ | $-15$ |
-| $53$ | $8$ | $-2$ | $-16$ |
-| $54$ | $24$ | $-1$ | $-24$ |
-| $A \leftarrow 55$ | $55$ | $0$ | $0$ |
-| $56$ | $45$ | $1$ | $45$ |
-| $57$ | $38$ | $2$ | $76$ |
-| $58$ | $16$ | $3$ | $48$ |
-| $59$ | $6$ | $4$ | $24$ |
-| $60$ | $1$ | $5$ | $5$ |
-| **Total** | **$\Sigma f = 200$** | | **$\Sigma fD = 135$** |
-
-Now, using the formula (ii), we get
-
-$$
-\overline{X} = A + \dfrac{\Sigma fD}{\Sigma f} = 55 + \dfrac{135}{200}
-$$
-
-or $\overline{X} = 55 + 0.675$
-
-$\therefore \overline{X} = 55.68$ inches approx.
-
-Hence, the mean height of the students is $55.68$ inches.
-
-#### Example 10
-
-Ten students each from Grade-V section A and B of a well reputed school were taken randomly. Their weights were measured in kg, and recorded as given below:
-
-| Weights (kg) Section A | $30$ | $28$ | $32$ | $29.5$ | $35$ | $34$ | $31$ | $33$ | $40$ | $37.5$ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Weights (kg) Section B | $35$ | $31.5$ | $34.5$ | $35$ | $32.8$ | $38$ | $29.5$ | $36$ | $36.5$ | $34$ |
-
-(i) Compute the mean weight for section $A$ and $B$.  
-(ii) Conclude which section is better on Average?
-
-**Solution:** (i) We find arithmetic mean for both the sections by direct method. (Any method can be applied).
-
-As number of observations $n = 10$
-
-and $\overline{X}_{(A)} = \dfrac{\Sigma X_{(A)}}{n}$
-
-$\therefore \overline{X}_{(A)} = \dfrac{330}{10} = 33$ kg
-
-and $\overline{X}_{(B)} = \dfrac{\Sigma X_{(B)}}{n}$
-
-$\therefore \overline{X}_{(B)} = \dfrac{342.8}{10} = 34.28$ kg
-
-| $X_{(A)}$ | $X_{(B)}$ |
+| x | D=x−A |
 | --- | --- |
-| $30$ | $35$ |
-| $28$ | $31.5$ |
-| $32$ | $34.5$ |
-| $29.5$ | $35$ |
-| $35$ | $32.8$ |
-| $34$ | $38$ |
-| $31$ | $29.5$ |
-| $33$ | $36$ |
-| $40$ | $36.5$ |
-| $37.5$ | $34$ |
-| **$\Sigma X_{(A)} = 330$** | **$\Sigma X_{(B)} = 342.8$** |
+| 40 | -12 |
+| 45 | -7 |
+| 50 | -2 |
+| 52 | 0 |
+| 50 | -2 |
+| 60 | 8 |
+| 56 | 4 |
+| 70 | 18 |
 
-(ii) We have seen from the results that $\overline{X}_{(B)}$ is greater than $\overline{X}_{(A)}$. Therefore, we conclude that section $B$ is better on the average.
+Using A=52, sum D=7; mean = 52+(7)/8 = **52.875**.
+
+### Example 8
+
+Deviations from 12.5 of ten values: 6, -2, 3.5, 9, 8.7, -5.5, 14, 11.3, -6.8, -4.2. Find arithmetic mean.
+
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-8-prompt.svg" alt="Given source data for Example 8, without computed answer."}
+
+**Solution**
+
+Sum D=34; A=12.5; n=10. Mean =12.5+34/10=**15.9**.
+
+### Example 9
+
+Heights in inches 51, 52, 53, 54, 55, 56, 57, 58, 59, 60 of 200 students; frequencies 2, 5, 8, 24, 55, 45, 38, 16, 6, 1. Find mean by short method.
+
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-9-prompt.svg" alt="Given source data for Example 9, without computed answer."}
+
+**Solution**
+
+| Height | f | D=x−55 | fD |
+| --- | --- | --- | --- |
+| 51 | 2 | -4 | -8 |
+| 52 | 5 | -3 | -15 |
+| 53 | 8 | -2 | -16 |
+| 54 | 24 | -1 | -24 |
+| 55 | 55 | 0 | 0 |
+| 56 | 45 | 1 | 45 |
+| 57 | 38 | 2 | 76 |
+| 58 | 16 | 3 | 48 |
+| 59 | 6 | 4 | 24 |
+| 60 | 1 | 5 | 5 |
+
+Mean=55+135/200=**55.675 inches**.
+
+### Example 10
+
+Section A weights (kg): 30, 28, 32, 29.5, 35, 34, 31, 33, 40, 37.5. Section B: 35, 31.5, 34.5, 35, 32.8, 38, 29.5, 36, 36.5, 34. Find each mean and compare.
+
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-10-prompt.svg" alt="Given source data for Example 10, without computed answer."}
+
+**Solution**
+
+A: Sum = 330; number of observations = 10. Therefore mean = 330/10 = **33**.
+
+B: Sum = 342.8; number of observations = 10. Therefore mean = 342.8/10 = **34.28**.
+
+Section B has higher mean weight; “better” depends on what is being evaluated, and heavier is not necessarily better.
+
+:::practice-question{group="exercise-12-2" number="12"}
+
+:::practice-question{group="exercise-12-2" number="13"}
+
+:::practice-question{group="exercise-12-2" number="14"}
+
+:::practice-question{group="exercise-12-2" number="15"}
+
+:::practice-question{group="exercise-12-2" number="16"}
 
 ### 12.2.2 Median
 
-Median is the middle most value in an arranged (ascending or descending order) data set. Median is the value which divides the data into two equal parts i.e., $50\%$ data is before the median and $50\%$ data after it. Median is denoted by $\widetilde{X}$.
+![The median is the central position after sorting observations.](/academy/9th/math/12-statistics/figures/median-position.svg)
 
-**Median for ungrouped data**
+For odd n, choose the $(n+1)/2$th ordered observation. For even n, average the $n/2$th and $(n/2+1)$th observations.
 
-The median of $n$ observations $x_1, x_2, ..., x_n$ is obtained as:
+### Example 11
 
-$$
-\text{Median } (\widetilde{X}) = \left(\dfrac{n + 1}{2}\right)^{th} \text{observation} \quad \text{(when $n$ is odd number)}
-$$
+Batsman’s scores 8, 12, 18, 13, 16, 5, 20. Find median.
 
-$$
-\text{Median } (\widetilde{X}) = \dfrac{1}{2} \left\{ \left(\dfrac{n}{2}\right)^{th} \text{observation} + \left(\dfrac{n + 2}{2}\right)^{th} \text{observation} \right\} \quad \text{(when $n$ is even number)}
-$$
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-11-prompt.svg" alt="Given source data for Example 11, without computed answer."}
 
-#### Example 11
+**Solution**
 
-The following are the scores made by a batsman. Find the median of the data.  
-$8, 12, 18, 13, 16, 5, 20$.
+Order the data: 5, 8, 12, 13, 16, 18, 20. The middle observation(s) give median **13**.
 
-**Solution:** Writing the scores in an ascending order, we have  
-$5, 8, 12, 13, 16, 18, 20$
+### Example 12
 
-Since, number of observations is odd i.e., $n = 7$
+English marks of ten students: 23, 15, 35, 48, 41, 5, 8, 9, 11, 51. Find median.
 
-$$
-\text{Median } (\widetilde{X}) = \left(\dfrac{n + 1}{2}\right)^{th} \text{observation}
-$$
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-12-prompt.svg" alt="Given source data for Example 12, without computed answer."}
 
-$$
-= \left(\dfrac{7 + 1}{2}\right)^{th} \text{observation} = 4^{th} \text{observation} = 13
-$$
+**Solution**
 
-Hence, $13$ is the median of the given data.
+Order the data: 5, 8, 9, 11, 15, 23, 35, 41, 48, 51. The middle observation(s) give median **19**.
 
-#### Example 12
+:::practice-question{group="exercise-12-2" number="2"}
 
-Following are the marks out of $100$ obtained by $10$ students in English.  
-$23, 15, 35, 48, 41, 5, 8, 9, 11, 51$. Find the median of the data.
+For grouped values, cumulative frequency locates the class containing the middle position. Linear interpolation within that class estimates the median:
 
-**Solution:** Arranging the data in an ascending order.  
-$5, 8, 9, 11, 15, 23, 35, 41, 48, 51$
+$$\widetilde x=L+\frac{h}{f}\left(\frac{N}{2}-c\right)$$
 
-Since, number of observation is even, i.e., $n = 10$
+where L is the lower boundary, h the width, f the median-class frequency, c the cumulative frequency before that class, and N the total.
 
-$$
-\therefore \text{Median } (\widetilde{X}) = \dfrac{1}{2} \left[ \left(\dfrac{n}{2}\right)^{th} \text{observation} + \left(\dfrac{n + 2}{2}\right)^{th} \text{observation} \right]
-$$
+### Example 13
 
-As, $\dfrac{n}{2} = \dfrac{10}{2} = 5$ and $\dfrac{n + 2}{2} = \dfrac{12}{2} = 6$
+Heights of 100 athletes (inches), classes 62.5–63.5, 63.5–64.5, 64.5–65.5, 65.5–66.5, 66.5–67.5, 67.5–68.5, 68.5–69.5, 69.5–70.5, 70.5–71.5; frequencies 4, 6, 10, 20, 30, 13, 12, 3, 2. Find median.
 
-$$
-\therefore \text{Median } = \dfrac{1}{2} \left[ 5^{th} \text{observation} + 6^{th} \text{observation} \right]
-$$
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-13-prompt.svg" alt="Given source data for Example 13, without computed answer."}
 
-or $\text{Median } = \dfrac{1}{2} [15 + 23] = \dfrac{38}{2} = 19$
+**Solution**
 
-Hence, $19$ is the median of the data.
+| Class | f | Midpoint x | fx | Cumulative f |
+| --- | --- | --- | --- | --- |
+| 62.5–63.5 | 4 | 63 | 252 | 4 |
+| 63.5–64.5 | 6 | 64 | 384 | 10 |
+| 64.5–65.5 | 10 | 65 | 650 | 20 |
+| 65.5–66.5 | 20 | 66 | 1320 | 40 |
+| 66.5–67.5 | 30 | 67 | 2010 | 70 |
+| 67.5–68.5 | 13 | 68 | 884 | 83 |
+| 68.5–69.5 | 12 | 69 | 828 | 95 |
+| 69.5–70.5 | 3 | 70 | 210 | 98 |
+| 70.5–71.5 | 2 | 71 | 142 | 100 |
 
-**Median for Grouped Data**
+Median class 66.5–67.5: N/2=50, L=66.5, h=1, f=30, previous cumulative frequency=40. Median = 66.5 + (1/30) × (50−40) = **66.833**.
 
-The median for grouped data is obtained by the following formula:
+### Example 14
 
-$$
-\text{Median } (\widetilde{X}) = \ell + \dfrac{h}{f} \left(\dfrac{n}{2} - c\right)
-$$
+Weights of 50 men (kg), classes 110–114, 115–119, 120–124, 125–129, 130–134; frequencies 5, 12, 23, 6, 4. Find median.
 
-Where, $\ell =$ Lower class boundary of median class,  
-$h =$ The size of class limits of median class,  
-$f =$ Frequency of the median class,  
-$n =$ Total frequency i.e., $\Sigma f$.  
-and $c =$ Cumulative frequency preceding the median class.
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-14-prompt.svg" alt="Given source data for Example 14, without computed answer."}
 
-Remember the following points:
+**Solution**
 
-(i) The groups of classes must be in a continuous form i.e., we need class boundaries.  
-(ii) Make the column of cumulative frequencies ($c.f.$) from the column of frequencies.  
-(iii) Locate median class i.e., $\left(\dfrac{n}{2}\right)^{th}$ see value in c.f. column wherever it lies.  
-(iv) Underline the median class, then take the values of $f$ and $h$ of the median class thus obtained
+| Class | f | Midpoint x | fx | Cumulative f |
+| --- | --- | --- | --- | --- |
+| 110–114 | 5 | 112 | 560 | 5 |
+| 115–119 | 12 | 117 | 1404 | 17 |
+| 120–124 | 23 | 122 | 2806 | 40 |
+| 125–129 | 6 | 127 | 762 | 46 |
+| 130–134 | 4 | 132 | 528 | 50 |
 
-#### Example 13
+Median class 120–124: N/2=25, L=119.5, h=5, f=23, previous cumulative frequency=17. Median = 119.5 + (5/23) × (25−17) = **121.24**.
 
-The heights of $100$ athletes, measured to the nearest (inches) are given in the following table. Find the median.
-
-| Heights (in inches) | $62.5$ – $63.5$ | $63.5$ – $64.5$ | $64.5$ – $65.5$ | $65.5$ – $66.5$ | $66.5$ – $67.5$ | $67.5$ – $68.5$ | $68.5$ – $69.5$ | $69.5$ – $70.5$ | $70.5$ – $71.5$ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| No. of Students | $4$ | $6$ | $10$ | $20$ | $30$ | $13$ | $12$ | $3$ | $2$ |
-
-**Solution:** In the above data, class boundaries have already been given:
-
-| Heights (inches) | Frequency ($f$) | $c.f.$ |
-| --- | --- | --- |
-| $62.5$ – $63.5$ | $4$ | $4$ |
-| $63.5$ – $64.5$ | $6$ | $6 + 4 = 10$ |
-| $64.5$ – $65.5$ | $10$ | $10 + 10 = 20$ |
-| $65.5$ – $66.5$ | $20$ | $20 + 20 = 40 \rightarrow c$ |
-| $66.5$ – $67.5$ | $30$ | $30 + 40 = 70 \rightarrow$ **Median class** |
-| $67.5$ – $68.5$ | $13$ | $13 + 70 = 83$ |
-| $68.5$ – $69.5$ | $12$ | $12 + 83 = 95$ |
-| $69.5$ – $70.5$ | $3$ | $3 + 95 = 98$ |
-| $70.5$ – $71.5$ | $2$ | $2 + 98 = 100 \rightarrow n$ |
-| **Total** | **$\Sigma f = 100$** | --- |
-
-Here, $n = 100$  
-so, $\dfrac{n}{2} = \dfrac{100}{2} = 50$  
-$50^{th}$ item lies in the class boundaries $66.5$ – $67.5$.  
-$\ell = 66.5, h = 1, f = 30, c = 40$
-
-$$
-\text{Median } = \ell + \dfrac{h}{f} \left(\dfrac{n}{2} - c\right)
-$$
-
-$$
-= 66.5 + \dfrac{1}{30} (50 - 40) \quad \text{(Putting the values)}
-$$
-
-$$
-= 66.5 + \dfrac{10}{30} = 66.5 + 0.33
-$$
-
-$\therefore \text{Median } = 66.83$ inches
-
-#### Example 14
-
-Following are the weights (in kg) of $50$ men. Find the median weight.
-
-| Weights (kg) | $110$ – $114$ | $115$ – $119$ | $120$ – $124$ | $125$ – $129$ | $130$ – $134$ |
-| --- | --- | --- | --- | --- | --- |
-| No. of men | $5$ | $12$ | $23$ | $6$ | $4$ |
-
-**Solution:** As class boundaries are not given so, first of all we make class boundaries by the usual procedure.
-
-| Weight (kg) | Frequency($f$) | Class Boundaries | $c.f.$ |
-| --- | --- | --- | --- |
-| $110$ – $114$ | $5$ | $109.5$ – $114.5$ | $5$ |
-| $115$ – $119$ | $12$ | $114.5$ – $119.5$ | $17 \rightarrow c$ |
-| $120$ – $124$ | $23$ | $119.5$ – $124.5$ | $40 \rightarrow$ **Median class** |
-| $125$ – $129$ | $6$ | $124.5$ – $129.5$ | $46$ |
-| $130$ – $134$ | $4$ | $129.5$ – $134.5$ | $50 \rightarrow n$ |
-| **Total** | **$\Sigma f = 50$** | --- | --- |
-
-Here $n = 50$ so, $\dfrac{n}{2} = \dfrac{50}{2} = 25$. $25^{th}$ item lies in $119.5$ – $124.5$.  
-$\ell = 119.5, h = 5, f = 23, c = 17$
-
-$$
-\text{Median } = \ell + \dfrac{h}{f} \left(\dfrac{n}{2} - c\right)
-$$
-
-$$
-= 119.5 + \dfrac{5}{23} (25 - 17) \quad \text{(Putting the values)}
-$$
-
-$$
-= 119.5 + \dfrac{40}{23} = 119.5 + 1.74
-$$
-
-$\therefore \text{Median } = 121.24$ kg
+:::practice-question{group="exercise-12-2" number="4"}
 
 ### 12.2.3 Mode
 
-In a data the values (observation) which appears or occurs most often is called mode of the data. It is the most common value. Mode is denoted by $\widehat{X}$.
+Mode is the most common observation. A data set may have no mode (when all observations occur once) or multiple tied modes. For categorical data, mode is often the sensible typical category.
 
-**Mode for Ungrouped Data**
+### Example 15
 
-#### Example 15
+Jamal’s eight test marks 75, 76, 80, 80, 82, 82, 82, 85. Find mode.
 
-The marks in mathematics of Jamal in eight monthly tests were $75, 76, 80, 80, 82, 82, 82, 85$. Find the mode of the marks.
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-15-prompt.svg" alt="Given source data for Example 15, without computed answer."}
 
-**Solution:** As $82$ is repeated more than any other number so, clearly mode is $82$.
+**Solution**
 
-#### Example 16
+Most frequent value(s): **82**, each occurs 3 times.
 
-Ten students were asked about the number of questions they have solved out of $20$ questions last week. Records were $13, 14, 15, 11, 16, 10, 19, 20, 18, 17$. Find the mode of the data.
+### Example 16
 
-**Solution:** It is obvious that the given data contains no mode. It is ill-defined. Sometimes data contains several modes. If the data is: $10, 15, 15, 15, 20, 20, 20, 25, 32$, then data contains two modes i.e., $15$ and $20$.
+Questions solved by ten students: 13, 14, 15, 11, 16, 10, 19, 20, 18, 17. Find mode.
 
-#### Example 17
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-16-prompt.svg" alt="Given source data for Example 16, without computed answer."}
 
-A survey was conducted from the $15$ students of a school and asked the students about their favourite colour.
+**Solution**
 
-The responses are: purple, yellow, purple, yellow, yellow, red, blue, green, yellow, yellow, red, blue, yellow, purple, green. Find mode of the data.
+No mode: each value occurs once. A different data set can have multiple modes when highest frequencies tie.
 
-**Solution:** Mode is the most frequent colour.  
-Mode = yellow  
-So, the colour "yellow" is the mode of the given data.
+### Example 17
 
-> **Remember!**  
-> A data can has more than one mode. A data may or may not have a mode.
+Favourite colours of fifteen students: purple, yellow, purple, yellow, yellow, red, blue, green, yellow, yellow, red, blue, yellow, purple, green. Find mode.
 
-**Mode for Grouped Data**
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-17-prompt.svg" alt="Given source data for Example 17, without computed answer."}
 
-Mode can be calculated by the following formula:
+**Solution**
 
-$$
-\text{Mode} = \ell + \dfrac{(f_m - f_1)}{(f_m - f_1) + (f_m - f_2)} \times h
-$$
-
-Where, $\ell =$ Lower class boundary of the modal class.  
-$f =$ Frequency of the modal class.  
-$f_1 =$ Frequency preceding the modal class.  
-$f_2 =$ Frequency following the modal class and  
-$h =$ Size of the modal class.
-
-**Note:**  
-Mode cannot be easily calculated from the data presented in a frequency distribution. As it has no individual values, so we do not know which value appears most frequently. We only assume the class with the highest frequency as a modal class.
-
-#### Example 18
-
-Following are the heights in (inches) of $40$ students in Grade - $8$.
-
-| Heights (inches) | $48$ – $50$ | $50$ – $52$ | $52$ – $54$ | $54$ – $56$ | $56$ – $58$ | $58$ – $60$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| No. of students | $5$ | $7$ | $10$ | $9$ | $6$ | $3$ |
-
-Find mode of the above data.
-
-**Solution:**
-
-| Heights (inches) | Frequency ($f$) |
+| Colour | Count |
 | --- | --- |
-| $48$ – $50$ | $5$ |
-| $50$ – $52$ | $7 \rightarrow f_1$ |
-| $52$ – $54$ | $10 \rightarrow f_m$ |
-| $54$ – $56$ | $9 \rightarrow f_2$ |
-| $56$ – $58$ | $6$ |
-| $58$ – $60$ | $3$ |
-| **Total** | **$\Sigma f = 40$** |
+| purple | 3 |
+| yellow | 6 |
+| red | 2 |
+| blue | 2 |
+| green | 2 |
 
-> **Activity**  
-> Collect data of weights of $50$ students. Make a frequency distribution and find mean, median and mode of the data.
+Most frequent value(s): **yellow**, each occurs 6 times.
 
-In the above data, class boundaries have already been given. Using the formula for grouped data we find mode as:  
-$\ell = 52, h = 2, f_m = 10, f_1 = 7, f_2 = 9$
+:::practice-question{group="exercise-12-2" number="3"}
 
-$$
-\text{Mode} = \ell + \dfrac{(f_m - f_1) \times h}{(f_m - f_1) + (f_m - f_2)}
-$$
+:::practice-question{group="exercise-12-2" number="6"}
 
-or $\text{Mode} = 52 + \dfrac{(10 - 7) \times 2}{(10 - 7) + (10 - 9)}$
+:::practice-question{group="exercise-12-2" number="8"}
 
-or $\text{Mode} = 52 + \dfrac{3 \times 2}{3 + 1} = 52 + \dfrac{6}{4}$
+:::practice-question{group="exercise-12-2" number="9"}
 
-or $\text{Mode} = 52 + 1.5 = 53.5$ (inches)
+:::practice-question{group="exercise-12-2" number="10"}
 
-> **Skill practice!**  
-> Find the mean, median and mode of the first twenty whole numbers.
+For equal-width grouped classes, the highest-frequency class is the modal class. Estimate mode using its lower boundary L, width h, modal frequency $f_m$, preceding $f_1$ and following $f_2$:
+
+$$\widehat x=L+h\frac{f_m-f_1}{(f_m-f_1)+(f_m-f_2)}.$$
+
+For unequal widths compare density rather than raw frequency; the interpolation assumes a smooth distribution and is not an exact observation.
+
+### Example 18
+
+Heights of 40 students, classes 48–50, 50–52, 52–54, 54–56, 56–58, 58–60; frequencies 5, 7, 10, 9, 6, 3. Find mode.
+
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-18-prompt.svg" alt="Given source data for Example 18, without computed answer."}
+
+**Solution**
+
+| Class | f | Midpoint x | fx | Cumulative f |
+| --- | --- | --- | --- | --- |
+| 48–50 | 5 | 49 | 245 | 5 |
+| 50–52 | 7 | 51 | 357 | 12 |
+| 52–54 | 10 | 53 | 530 | 22 |
+| 54–56 | 9 | 55 | 495 | 31 |
+| 56–58 | 6 | 57 | 342 | 37 |
+| 58–60 | 3 | 59 | 177 | 40 |
+
+Modal class 52–54; L=52, h=2, fₘ=10, preceding=7, following=9. Mode = 52+2×(10−7)/((10−7)+(10−9)) = **53.5**.
+
+:::practice-question{group="exercise-12-2" number="5"}
+
+:::practice-question{group="exercise-12-2" number="11"}
 
 ### 12.2.4 Weighted Mean
 
-Arithmetic Mean is used when all the observations are given equal importance / weight but there are certain situations in which the different observations get different weights.
+![When one value has greater weight, it contributes more to the total.](/academy/9th/math/12-statistics/figures/weighted-mean.svg)
 
-In this situation, weighted mean denoted by $\overline{X}_w$ is preferred. The weighted mean of $X_1, X_2, X_3, ..., X_n$ with corresponding weights $W_1, W_2, W_3, ..., W_n$ is calculated as:
+If values have different quantities or importance, multiply each value by its weight and divide the weighted total by the sum of weights: $\bar x_w=\sum wx/\sum w$.
 
-$$
-\overline{X}_w = \dfrac{W_1X_1 + W_2X_2 + W_3X_3 + \cdots + W_nX_n}{W_1 + W_2 + W_3 + \cdots + W_n} = \dfrac{\sum_{i=1}^n W_iX_i}{\sum_{i=1}^n W_i} = \dfrac{\Sigma WX}{\Sigma W}
-$$
+### Example 19
 
-#### Example 19
+Marks 74, 78, 74, 90 weighted 4, 3, 5, 6. Find weighted mean.
 
-The following data describes the marks of a student in different subjects and weights assigned to these subjects are also given:
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-19-prompt.svg" alt="Given source data for Example 19, without computed answer."}
 
-| Mark($X$) | $74$ | $78$ | $74$ | $90$ |
+**Solution**
+
+| Item | Value | Weight | Product |
+| --- | --- | --- | --- |
+| 1 | 74 | 4 | 296 |
+| 2 | 78 | 3 | 234 |
+| 3 | 74 | 5 | 370 |
+| 4 | 90 | 6 | 540 |
+
+Sum of products = 1440; sum of weights = 18. Weighted mean = **80**.
+
+### Example 20
+
+Medicine sample packets in areas A–G: 15, 25, 18, 23, 15, 10, 8; demand weights 5, 4, 3, 4, 2, 1, 2. Find mean and weighted mean.
+
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-20-prompt.svg" alt="Given source data for Example 20, without computed answer."}
+
+**Solution**
+
+Sum = 114; number of observations = 7. Therefore mean = 114/7 = **16.286**.
+
+| Item | Value | Weight | Product |
+| --- | --- | --- | --- |
+| A | 15 | 5 | 75 |
+| B | 25 | 4 | 100 |
+| C | 18 | 3 | 54 |
+| D | 23 | 4 | 92 |
+| E | 15 | 2 | 30 |
+| F | 10 | 1 | 10 |
+| G | 8 | 2 | 16 |
+
+Sum of products = 377; sum of weights = 21. Weighted mean = **17.952**.
+
+:::practice-question{group="exercise-12-2" number="17"}
+
+:::practice-question{group="exercise-12-2" number="18"}
+
+:::practice-question{group="exercise-12-2" number="20"}
+
+### 12.2.5 Real Life Applications
+
+For sales and marketing, each average describes a different feature. The mean measures total sales divided by count, the median represents the middle position, and the modal class tells which interval occurs most frequently.
+
+### Example 21
+
+Toy sales by class 10–20, 20–30, 30–40, 40–50, 50–60; frequencies 15, 28, 45, 29, 20. (i) Find mean, median, mode; (ii) identify modal class.
+
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-21-prompt.svg" alt="Given source data for Example 21, without computed answer."}
+
+**Solution**
+
+| Class | f | Midpoint x | fx | Cumulative f |
 | --- | --- | --- | --- | --- |
-| Weights($W$) | $4$ | $3$ | $5$ | $6$ |
+| 10–20 | 15 | 15 | 225 | 15 |
+| 20–30 | 28 | 25 | 700 | 43 |
+| 30–40 | 45 | 35 | 1575 | 88 |
+| 40–50 | 29 | 45 | 1305 | 117 |
+| 50–60 | 20 | 55 | 1100 | 137 |
 
-Find its weighted mean.
+Mean = 4905/137 = **35.803**.
 
-**Solution:** Weighted mean $(\overline{X}_w) = \dfrac{\Sigma WX}{\Sigma W}$
+Median class 30–40: N/2=68.5, L=30, h=10, f=45, previous cumulative frequency=43. Median = 30 + (10/45) × (68.5−43) = **35.667**.
 
-$$
-\overline{X}_w = \dfrac{4(74) + 3(78) + 5(74) + 6(90)}{4 + 3 + 5 + 6}
-$$
+Modal class 30–40; L=30, h=10, fₘ=45, preceding=28, following=29. Mode = 30+10×(45−28)/((45−28)+(45−29)) = **35.152**.
 
-$$
-= \dfrac{296 + 234 + 370 + 540}{18} = \dfrac{1440}{18}
-$$
-
-$$
-\overline{X}_w = 80
-$$
-
-#### Example 20
-
-A medicine company started marketing of a sample of medicine in seven different areas of a city. The company distributed the packets of medicine in each area of the city and the weight of each area based on the demand of the medicine. Find the mean and weighted mean of the given data.
-
-| Areas of a city | Number of packets ($X$) | Weights ($W$) |
-| --- | --- | --- |
-| A | $15$ | $5$ |
-| B | $25$ | $4$ |
-| C | $18$ | $3$ |
-| D | $23$ | $4$ |
-| E | $15$ | $2$ |
-| F | $10$ | $1$ |
-| G | $8$ | $2$ |
-
-**Solution:** $\text{Mean} = \dfrac{\Sigma X}{n}$
-
-$$
-= \dfrac{15 + 25 + 18 + 23 + 15 + 10 + 8}{7} = \dfrac{114}{7} = 16.29 \approx 16 \text{ packets}
-$$
-
-So, the average number of packets of the medicine distributed by the company per area is $16$.
-
-$$
-\text{Weighted mean} = \dfrac{\Sigma WX}{\Sigma W}
-$$
-
-$$
-= \dfrac{15(5) + 25(4) + 18(3) + 23(4) + 15(2) + 10(1) + 8(2)}{5 + 4 + 3 + 4 + 2 + 1 + 2}
-$$
-
-$$
-= \dfrac{377}{21} = 17.95 \approx 18
-$$
-
-### 12.2.5 Real Life Situations Involving Mean, Weighted Mean, Median and Mode
-
-**Sales and Marketing**
-
-#### Example 21
-
-A toy factory sold toys in a month. Consider the following data:
-
-| Class limits | $10$ – $20$ | $20$ – $30$ | $30$ – $40$ | $40$ – $50$ | $50$ – $60$ |
-| --- | --- | --- | --- | --- | --- |
-| $f$ | $15$ | $28$ | $45$ | $29$ | $20$ |
-
-(i) Calculate mean, median and mode of the number of toys sold by the factory.  
-(ii) Also tell the modal class of the distribution.
-
-**Solution:** (i) For mean
-
-| Class limits | $f$ | $X$ | $fX$ | $c.f.$ |
-| --- | --- | --- | --- | --- |
-| $10$ – $20$ | $15$ | $15$ | $225$ | $15$ |
-| $20$ – $30$ | $28$ | $25$ | $700$ | $28 + 15 = 43$ |
-| $30$ – $40$ | $45$ | $35$ | $1575$ | $45 + 43 = 88$ |
-| $40$ – $50$ | $29$ | $45$ | $1305$ | $29 + 88 = 117$ |
-| $50$ – $60$ | $20$ | $55$ | $1100$ | $20 + 117 = 137$ |
-| **Total** | **$\Sigma f = 137$** | | **$4905$** | |
-
-$$
-\text{Mean } (\overline{X}) = \dfrac{\Sigma fX}{\Sigma f} = \dfrac{4905}{137} = 35.8 \approx 36
-$$
-
-Average sale of the toys is $36$.
-
-**For median:** Here, $n = 137$, so, $\dfrac{137}{2} = 68.5$ ; $68.5$ lies in $30$ – $40$.  
-$\ell = 30, h = 10, f = 45, n = 137, c = 43$
-
-$$
-\text{Median } (\widetilde{X}) = \ell + \dfrac{h}{f} \left(\dfrac{n}{2} - c\right)
-$$
-
-$$
-= 30 + \dfrac{10}{45} \left(\dfrac{137}{2} - 43\right) = 30 + \dfrac{10}{45} (68.5 - 43) = 30 + \dfrac{10}{45} (25.5) = 30 + 5.67
-$$
-
-$\text{Median } = 35.67 \approx 36$
-
-Thus, median of the sold toys by the factory is $36$.
-
-**For mode:** $\ell = 30, h = 10, f_m = 45, f_1 = 28, f_2 = 29$
-
-$$
-\text{Mode } (\widehat{X}) = \ell + \dfrac{(f_m - f_1)}{(f_m - f_1) + (f_m - f_2)} \times h
-$$
-
-$$
-= 30 + \dfrac{(45 - 28)}{(45 - 28) + (45 - 29)} \times 10 = 30 + \dfrac{17}{17 + 16} \times 10 = 30 + \dfrac{17}{33} \times 10 = 30 + 5.15
-$$
-
-$\text{Mode } (\widehat{X}) = 35.15 \approx 35$
-
-Thus, mode of the sold toys by the factory is $35$.
-
-(ii) The modal class of sold toys by the factory is ($30$ – $40$).
-
-## EXERCISE 12.2
-
-1. Find the arithmetic mean in each of the following:  
-   (i) $4, 6, 10, 12, 15, 20, 25, 28, 30$.  
-   (ii) $12, 18 19, 0, -19, -18, -12$  
-   (iii) $6.5, 11, 12.3, 9, 8.1, 16, 18, 20.5, 25$  
-   (iv) $8, 10, 12, 14, 16, 20, 22$
-
-2. Following are the heights in (inches) of $12$ students. Find the median height.  
-   $55, 53, 54, 58, 60, 61, 62, 56, 57, 52, 51, 63$.
-
-3. Following are the earnings (in Rs.) of ten workers:  
-   $88, 70, 72, 125, 115, 95, 81, 90, 95, 90$. Calculate  
-   (i) Arithmetic Mean  
-   (ii) Median  
-   (iii) Mode
-
-4. The Marks obtained by the students in the subject of English are given below.
-
-| Marks obtained | $15$ – $19$ | $20$ – $24$ | $25$ – $29$ | $30$ – $34$ | $35$ – $39$ |
-| --- | --- | --- | --- | --- | --- |
-| Frequency | $9$ | $18$ | $35$ | $17$ | $5$ |
-
-Find: (i) Arithmetic mean of their marks by direct and short formula.  
-(ii) Median of their marks.
-
-5. Given below is a frequency distribution.
-
-| Class Interval | $5$ – $9$ | $10$ – $14$ | $15$ – $19$ | $20$ – $24$ | $25$ – $29$ |
-| --- | --- | --- | --- | --- | --- |
-| Frequency | $1$ | $8$ | $18$ | $11$ | $2$ |
-
-Find the mode of the frequency distribution.
-
-6. Ten boys work on a petrol pump station. They get weekly wages as follows:  
-   Wages (in Rs.) $4250, 4350, 4400, 4250, 4350, 4410,4500, 4300, 4500, 4390$.  
-   Find the arithmetic mean by short formula, median and mode of their wages.
-
-## REVIEW EXERCISE 12
-
-1. Four options are given against each statement. Encircle the correct option.
-
-   (i) Which data takes only some specific values?  
-   (a) continuous data  
-   (b) discrete data  
-   (c) grouped data  
-   (d) ungrouped data
-
-   (ii) The number of times a value occurs in a data is called:  
-   (a) frequency  
-   (b) relative frequency  
-   (c) class limit  
-   (d) class boundaries.
-
-   (iii) Midpoint is also known as:  
-   (a) mean  
-   (b) median  
-   (c) class limit  
-   (d) class mark
-
-   (iv) Frequency polygon is also drawn /constructed by using:  
-   (a) histogram  
-   (b) bar graph  
-   (c) class boundaries  
-   (d) class limit
-
-   (v) The difference between the greatest value and the smallest value is called:  
-   (a) class limits  
-   (b) midpoint  
-   (c) relative frequency  
-   (d) range
-
-   (vi) Measure of central tendency is used to find out the _________ of a data set.  
-   (a) class boundaries  
-   (b) cumulative frequency  
-   (c) middle or centre value  
-   (d) frequency
-
-   (vii) If the mean of $5, 7, 8, 9$ and $x$ is $7.5$, what will be the value of $x$?  
-   (a) $10$  
-   (b) $8$  
-   (c) $8.5$  
-   (d) $5.8$
-
-   (viii) Find the mode of the given data: $2, 5, 8, 9, 0, 1, 3, 7$ and $10$  
-   (a) $5$  
-   (b) $7$  
-   (c) $0$  
-   (d) no mode
-
-   (ix) In a data the values (observations) which appears or occurs most often is called:  
-   (a) mean  
-   (b) mode  
-   (c) median  
-   (d) weighted mean
-
-   (x) Find the median of the given data: $110, 125, 122, 130, 124, 127$ and $120$  
-   (a) $124$  
-   (b) $120$  
-   (c) $125$  
-   (d) $127$
-
-2. Define the following:  
-   (i) frequency distribution  
-   (ii) histogram (unequal class limits)  
-   (iii) mean  
-   (iv) median
-
-3. Following are the weights of $40$ students recorded to the nearest (lbs).  
-   $138, 164, 150, 132, 144, 125, 149, 157, 146, 158, 140, 147, 136, 148, 152, 144, 168, 126, 138, 176, 163, 119, 154, 165, 146, 173, 142, 147, 135, 153, 140, 135, 161, 145, 1 3 5 , 142, 150, 156, 145, 128$.  
-   (a) Make a frequency table by taking number of classes as $6$  
-   (b) Draw histogram  
-   (c) Draw a frequency polygon of the given data.
-
-4. From the table given below. Draw a frequency polygon on histogram for the given frequency distribution.
-
-| Weight (kg) | $50$ – $56$ | $57$ – $59$ | $60$ – $64$ | $65$ – $72$ | $73$ – $75$ | $76$ – $80$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| Frequency ($f$) | $25$ | $32$ | $40$ | $30$ | $15$ | $8$ |
-
-5. Given below are marks obtained by $45$ students in the monthly test of Biology:
-
-| Marks | $20$ – $24$ | $25$ – $29$ | $30$ – $34$ | $35$ – $39$ | $40$ – $44$ | $45$ – $49$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| No. of students | $05$ | $08$ | $12$ | $15$ | $03$ | $02$ |
-
-With reference to the above table find the following:  
-(i) upper class boundary of the $5^{th}$ class.  
-(ii) lower class boundaries of all the classes.  
-(iii) midpoint of all the classes.  
-(iv) the class interval with the least frequency.
-
-6. Given below is frequency distribution.  
-   Draw frequency polygon and histogram for the distribution.
-
-| Class limits | $5$ – $9$ | $10$ – $14$ | $15$ – $19$ | $20$ – $24$ | $25$ – $29$ | $30$ – $34$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| Frequency | $1$ | $8$ | $18$ | $11$ | $2$ | $5$ |
-
-7. For the following data, find the weighted mean.
-
-| Item | Quantity | Cost of item (Rs.) |
-| --- | --- | --- |
-| Chair | $20$ | $500$ |
-| Table | $20$ | $400$ |
-| Black board | $10$ | $750$ |
-| Tube light | $25$ | $230$ |
-| Cupboard | $09$ | $950$ |
-
-8. A principal of a school allocates funds of Rs.$50, 000$ to five different sectors:  
-   (i) chairs: Rs. $15000$  
-   (ii) tables: Rs. $12,000$  
-   (iii) black boards: Rs.$6,000$  
-   (iv) room renovation: Rs. $10,000$  
-   (v) gardening: Rs. $7,000$  
-   Find the average of funds allocation in each sector of the school.
-
-9. The marks of a student Saad in six tests were $84, 91, 72, 68, 87, 78$. Find the arithmetic mean of his marks.
-
-10. Adjoining distribution showed maximum load (in kg) supported by certain ropes. Find the mean load using short method.
-
-| Max-Load kg | $93$ – $97$ | $98$ – $102$ | $103$ – $107$ | $108$ – $112$ | $113$ – $117$ | $118$ – $122$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| No. of ropes | $2$ | $5$ | $8$ | $12$ | $6$ | $2$ |
-
-11. Usman rolled a fair dice eight times. Each time their sum was recorded as $8, 5, 6, 6, 9, 4, 3, 11$. Find the median and mode of the sum.
-
-12. Two partners Mr. Aslam and Mrs. Kalsoom run a company. In the following data the weekly wages (in Rs.) of employees who work in the company are given:
-
-| Wages (Rs.) | $600$ – $700$ | $700$ – $800$ | $800$ – $900$ | $900$ – $1000$ | $1000$ – $1100$ |
-| --- | --- | --- | --- | --- | --- |
-| Employees | $3$ | $5$ | $7$ | $21$ | $11$ |
+Modal class is 30–40.

@@ -2,8 +2,143 @@
   "questions": [
     {
       "number": 1,
-      "statement": "MCQ as provided in your paste.",
-      "parts": []
+      "statement": "Choose the correct option.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Factorization of $12x+36$: (a) $12(x+3)$; (b) $12(3x)$; (c) $12(3x+1)$; (d) $x(12+36x)$."
+        },
+        {
+          "label": "ii",
+          "text": "Factors of $4x^2-12x+9$: (a) $(2x+3)^2$; (b) $(2x-3)^2$; (c) $(2x-3)(2x+3)$; (d) $(2+3x)(2-3x)^2$."
+        },
+        {
+          "label": "iii",
+          "text": "HCF of $a^3b^3$ and $ab^2$: (a) $a^3b^3$; (b) $ab^2$; (c) $a^4b^5$; (d) $a^2b$."
+        },
+        {
+          "label": "iv",
+          "text": "LCM of $16x^2,4x,30xy$: (a) $480x^3y$; (b) $240xy$; (c) $240x^2y$; (d) $120x^4y$."
+        },
+        {
+          "label": "v",
+          "text": "Product of LCM and HCF is ____ of two polynomials: (a) sum; (b) difference; (c) product; (d) quotient."
+        },
+        {
+          "label": "vi",
+          "text": "Square roots of $x^2-6x+9$: (a) $\\pm(x-3)$; (b) $\\pm(x+3)$; (c) $x-3$; (d) $x+3$."
+        },
+        {
+          "label": "vii",
+          "text": "LCM of $(a-b)^2$ and $(a-b)^4$: (a) $(a-b)^2$; (b) $(a-b)^3$; (c) $(a-b)^4$; (d) $(a-b)^6$."
+        },
+        {
+          "label": "viii",
+          "text": "Factorization of $x^3+3x^2+3x+1$: (a) $(x+1)^3$; (b) $(x-1)^3$; (c) $(x+1)(x^2+x+1)$; (d) $(x-1)(x^2-x+1)$."
+        },
+        {
+          "label": "ix",
+          "text": "Cubic polynomial has degree: (a) 1; (b) 2; (c) 3; (d) 4."
+        },
+        {
+          "label": "x",
+          "text": "One factor of $x^3-27$: (a) $x-3$; (b) $x+3$; (c) $x^2-3x+9$; (d) both a and c."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-review-mcq.svg",
+        "alt": "review mcq question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Factorize.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$4x^3+18x^2-12x$"
+        },
+        {
+          "label": "ii",
+          "text": "$x^3+64y^3$"
+        },
+        {
+          "label": "iii",
+          "text": "$x^3y^3-8$"
+        },
+        {
+          "label": "iv",
+          "text": "$-x^2-23x-60$"
+        },
+        {
+          "label": "v",
+          "text": "$2x^2+7x+3$"
+        },
+        {
+          "label": "vi",
+          "text": "$x^4+64$"
+        },
+        {
+          "label": "vii",
+          "text": "$x^4+2x^2+9$"
+        },
+        {
+          "label": "viii",
+          "text": "$(x+3)(x+4)(x+5)(x+6)-360$"
+        },
+        {
+          "label": "ix",
+          "text": "$(x^2+6x+3)(x^2+6x-9)+36$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-review-factor.svg",
+        "alt": "review factor question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Find LCM and HCF.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$4x^3+12x^2,\\ 8x^2+16x$"
+        },
+        {
+          "label": "ii",
+          "text": "$x^3+3x^2-4x,\\ x^2-4x+3$"
+        },
+        {
+          "label": "iii",
+          "text": "$x^2+8x+16,\\ x^2-16$"
+        },
+        {
+          "label": "iv",
+          "text": "$x^3-9x,\\ x^2-x-6$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-review-hcf-lcm.svg",
+        "alt": "review hcf lcm question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Find the square root by factorization and division methods of $16x^4+8x^2+1$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-review-root.svg",
+        "alt": "review root question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Huria models total loan cost by $C(x)=x^2-8x+15$, where $x$ is repayment years. What is the optimal repayment period?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-review-cost.svg",
+        "alt": "review cost question setup"
+      }
     }
   ]
 }

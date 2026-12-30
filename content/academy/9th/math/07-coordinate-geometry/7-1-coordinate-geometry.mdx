@@ -1,221 +1,112 @@
 ---
-title: "7.1 Coordinate Plane, Distance and Midpoint"
-description: "Cartesian plane, distance formula, midpoint formula."
+title: "7.1 Coordinate Plane"
+description: "Original textbook-aligned coordinate geometry explanations and diagrams."
 order: 1
+exercise: "exercise-7-1"
 ---
-
-## Students' Learning Outcomes
-
-At the end of the unit, the students will be able to:
-
-- Derive distance formula by locating the position of two points in coordinate plane.
-- Calculate the midpoint of a line segment.
-- Find the gradient of a straight line when coordinates of two points are given.
-- Find the equation of a straight line in the form $y = mx + c$.
-- Find the gradient of parallel and perpendicular lines.
-- Apply distance and midpoint formulas to solve real-life situations such as physical measurements or distances between locations.
-- Apply concepts from coordinate geometry to real world problems (such as, aviation and navigation, landscaping, map reading, longitude and latitude).
-- Derive equation of a straight line in:
-  - slope-intercept form
-  - point-slope form
-  - two-point form
-  - intercepts form
-  - symmetric form
-  - normal form.
-- Show that a linear equation in two variables represents a straight line and reduce the general form of the equation of a straight line to the other standard forms.
-
-## INTRODUCTION
-
-**Geometry** is one of the most ancient branches of mathematics. The Greeks systematically studied it about four centuries B.C. Most of the geometry taught in schools is due to Euclid who expounded thirteen books on the subject (300 B.C.). A French philosopher and mathematician Rene Descartes (1596-1650 A.D.) introduced algebraic methods in geometry which gave birth to analytic geometry (or coordinate geometry). Our aim is to present fundamentals of the subject in this book.
 
 ## 7.1 Coordinate Plane
 
-Draw in a plane two mutually perpendicular number lines $x'x$ and $y'y$, one horizontal and the other vertical. Let $O$ be their point of intersection, called origin and the real number $0$ of both the lines is represented by $O$. The two lines are called **coordinate axes**. The horizontal line $x'Ox$ is called the **x-axis** and the vertical line $y'Oy$ is called the **y-axis**.
+Coordinate geometry links algebra and geometry. A number line gives one coordinate; two perpendicular number lines give an ordered pair in a plane. The horizontal x-axis and vertical y-axis meet at the origin.
 
-> **Important information:**  
-> The Cartesian coordinate system or the rectangular coordinate system was invented by French mathematician René Descartes, when he tried to describe the path of a fly crawling along criss-cross beams on the ceiling while he lay on his bed. The Cartesian coordinate system created a link between algebra and geometry. Geometric shapes could now be described algebraically using the coordinates of the points that make up the shapes.
+![Signs of coordinates distinguish the four quadrants.](/academy/9th/math/07-coordinate-geometry/figures/coordinate-quadrants.svg)
 
-The points lying on $Ox$ are $+ve$ and on $Ox'$ are $-ve$.  
-The points lying on $Oy$ are $+ve$ and $Oy'$ are $-ve$.
+The point $(x,y)$ has horizontal coordinate x (abscissa), and vertical coordinate y (ordinate). Signs give direction. Axis points do not belong to an open quadrant.
 
-Suppose $P$ is any point in the plane. Then $P$ can be located by using an ordered pair of real numbers. Through $P$ draw lines parallel to the coordinates axes meeting $x$-axis at $R$ and $y$-axis at $S$.
+### 7.1.1 Distance formula
 
-Let the directed distance $\overline{OR} = x$ and the directed distance $\overline{OS} = y$.
+![The horizontal and vertical legs form a right triangle.](/academy/9th/math/07-coordinate-geometry/figures/distance-right-triangle.svg)
 
-The ordered pair $(x, y)$ gives us enough information to locate the point $P$. Thus, $P$ has coordinates $(x, y)$. The first component of the ordered pair $(x, y)$ is called **x-coordinate** or **abscissa** and the second component is called **y-coordinate** or **ordinate** of $P$. The reverse of this technique also provides a method for associating exactly one point in the plane with any ordered pair $(x, y)$ of real numbers. This method of pairing off in a one-to-one fashion the points in a plane with ordered pairs of real numbers is called the **two dimensional rectangular (or Cartesian) coordinate system**.
-
-The coordinate axes divide the plane into four equal parts called **quadrants**. They are defined as follows:
-
-**Quadrant I:** All points $(x, y)$ with $x > 0, y > 0$  
-**Quadrant II:** All points $(x, y)$ with $x < 0, y > 0$  
-**Quadrant III:** All points $(x, y)$ with $x < 0, y < 0$  
-**Quadrant IV:** All points $(x, y)$ with $x > 0, y < 0$
-
-The point $P$ in the plane that corresponds to an ordered pair $(x, y)$ is called the graph.
-
-Thus, given a set of ordered pairs of real numbers, the graph of the set is the aggregate of all points in the plane that correspond to ordered pairs of the set.
-
-> **Need to know!**  
-> The points on $x$-axis are of the form $(a, 0)$ and the points on $y$-axis are of the form $(0, b)$.
-
-> **Challenges!**  
-> (i) Write down the coordinates of the points if not mentioned in the adjacent figure.  
-> (ii) Locate $(0, -1), (2, 2), (-4, 7)$ and $(-3, -3)$
-
-*[Image/Diagram: coordinate plane with labeled points]*
-
-### 7.1.1 The Distance Formula
-
-Let $A (x_1, y_1)$ and $B (x_2, y_2)$ be two points in the plane. To find the distance $d = |\overline{AB}|$, we draw a horizontal line from $A$ to a point $C$ lies directly below $B$, forming a right triangle $ABC$.
-
-So that $|\overline{AC}| = |x_2 - x_1|$ and $|\overline{BC}| = |y_2 - y_1|$
-
-By using Pythagoras Theorem, we have
+For points $A(x_1,y_1),B(x_2,y_2)$, the perpendicular legs have directed changes $x_2-x_1$ and $y_2-y_1$. Pythagoras gives
 
 $$
-d^2 = |\overline{AB}|^2 = |\overline{AC}|^2 + |\overline{BC}|^2
+\boxed{AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}}.
+$$
+
+The length is nonnegative; swapping endpoints changes signs but not squares. When a segment is horizontal or vertical, one difference is zero.
+
+### Example 1
+
+Find the distances (i) $A(5,6),B(5,-2)$, (ii) $C(-4,-2),D(0,9)$.
+
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-1-prompt.svg" alt="Given coordinate geometry setup for Example 1; determine the requested quantity."}
+
+**Solution**
+
+$$
+\boxed{AB=\sqrt{(0)^2+(-8)^2}=8}
 $$
 
 $$
-= (x_2 - x_1)^2 + (y_2 - y_1)^2
+\boxed{CD=\sqrt{(4)^2+(11)^2}=\sqrt{137}}
 $$
 
-or $d = |\overline{AB}| = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$ ...(i)
+### Example 2
 
-The distance is always taken to be non-negative. It is not a directed distance from $A$ to $B$.
+Show that $A(-1,2),B(7,5),C(2,-6)$ form a right triangle.
 
-If $A$ and $B$ lie on a line parallel to one of the coordinate axes, then by the formula(i), the distance $\overline{AB}$ is absolute value of the directed distance $\overline{AB}$.
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-2-prompt.svg" alt="Given coordinate geometry setup for Example 2; determine the requested quantity."}
 
-The formula (i) shows that any of the two points can be taken as first point.
-
-#### Example 1
-
-Find the distance between the points:  
-(i) $A(5, 6), B(5, -2)$ (ii) $C(-4, -2), D(0, 9)$
-
-**Solution:** By the distance formula, we have
-
-(i) $d = |\overline{AB}| = \sqrt{(5 - 5)^2 + (-2 - 6)^2}$  
-$d = |\overline{AB}| = \sqrt{(0)^2 + (-8)^2}$  
-$d = |\overline{AB}| = \sqrt{0 + 64} = 8$
-
-(ii) $d = |\overline{CD}| = \sqrt{(0 - (-4))^2 + (9 - (-2))^2}$  
-$d = |\overline{CD}| = \sqrt{(0 + 4)^2 + (9 + 2)^2}$  
-$d = |\overline{CD}| = \sqrt{4^2 + 11^2}$  
-$d = |\overline{CD}| = \sqrt{16 + 121} = \sqrt{137}$
-
-> **Note:**  
-> $|\overline{AB}|$ stands for $m\overline{AB}$
-
-#### Example 2
-
-Show that the points $A(-1, 2), B(7, 5)$ and $C(2, -6)$ are vertices of a right triangle.
-
-**Solution:** Let $a, b$ and $c$ denote the lengths of the sides $BC, CA$ and $AB$ respectively.
-
-By using the distance formula, we have
-
-$c = |\overline{AB}| = \sqrt{(7 - (-1))^2 + (5 - 2)^2} = \sqrt{73}$  
-$a = |\overline{BC}| = \sqrt{(2 - 7)^2 + (-6 - 5)^2} = \sqrt{146}$  
-$b = |\overline{CA}| = \sqrt{(2 - (-1))^2 + (-6 - 2)^2} = \sqrt{73}$
-
-Clearly: $a^2 = b^2 + c^2$
-
-Therefore, $ABC$ is a right triangle with right angle at $A$.
-
-#### Example 3
-
-The point $C(-5, 3)$ is the centre of a circle and $P(7, -2)$ lies on the circle. What is the radius of the circle?
-
-**Solution:** The radius of the circle is the distance from the points $C$ to $P$. By the using distance formula, we have
+**Solution**
 
 $$
-\text{Radius} = |\overline{CP}| = \sqrt{(7 - (-5))^2 + (-2 - 3)^2}
+AB^2=8^2+3^2=73,\quad AC^2=3^2+(-8)^2=73,\quad BC^2=(-5)^2+(-11)^2=146
 $$
 
-$$
-= \sqrt{144 + 25} = \sqrt{169}
-$$
+By the converse of Pythagoras, the triangle has a right angle at A.
+
+### Example 3
+
+Centre $C(-5,3)$ and point $P(7,-2)$ on a circle. Find its radius.
+
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-3-prompt.svg" alt="Given coordinate geometry setup for Example 3; determine the requested quantity."}
+
+**Solution**
 
 $$
-= 13 \text{ units}
+\boxed{CP=\sqrt{(12)^2+(-5)^2}=13\text{ units}}
 $$
 
-### 7.1.2 Mid Point Formula
+### 7.1.2 Midpoint formula
 
-The midpoint formula is used in geometry to find central point between two given points in a coordinate plane. This formula is particularly useful when you need to divide a line segment into two equal halves or parts.
+![Halve each coordinate displacement to locate the midpoint.](/academy/9th/math/07-coordinate-geometry/figures/midpoint-halves.svg)
 
-**Derivation of the Midpoint Formula**
-
-Consider two points $A(x_1, y_1)$ and $B(x_2, y_2)$ on a two-dimensional plane. The line segment joining these two points has a midpoint $M(x, y)$, where $x$ and $y$ are the coordinates of the midpoint.
-
-To derive the formula for $M(x, y)$ we need to find the average of the $x$-coordinates and $y$-coordinates of points $A$ and $B$ separately.
-
-1. **$x$-Coordinate of the Midpoint**  
-The $x$-coordinate of the midpoint is the average of the $x$-coordinates of points $A$ and $B$.  
-i.e., $x = \dfrac{x_1 + x_2}{2}$
-
-2. **$y$-Coordinate of the Midpoint**  
-Similarly, the $y$-coordinate of the midpoint is the average of the $y$-coordinates of points $A$ and $B$.  
-i.e., $y = \dfrac{y_1 + y_2}{2}$
-
-Thus, the coordinates of the midpoint $M(x, y)$ are:
+Starting at A and moving half the directed variation gives $x=x_1+(x_2-x_1)/2$, $y=y_1+(y_2-y_1)/2$. Thus
 
 $$
-M(x, y) = \left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)
+\boxed{M=\left(\frac{x_1+x_2}{2},\frac{y_1+y_2}{2}\right)}.
 $$
 
-#### Example 4
+Keep signs when averaging.
 
-Find the midpoint of the line segment joining the points $A(2, 3)$ and $B(8, 7)$.
+### Example 4
 
-**Solution:** Using the midpoint formula:
+Find the midpoint of $A(2,3),B(8,7)$.
 
-$$
-M(x, y) = \left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)
-$$
+:::question-visual{src="/academy/9th/math/07-coordinate-geometry/figures/example-4-prompt.svg" alt="Given coordinate geometry setup for Example 4; determine the requested quantity."}
 
-Substitute $x_1 = 2, y_1 = 3, x_2 = 8$ and $y_2 = 7$, into the midpoint formula
+**Solution**
 
 $$
-M(x, y) = \left(\dfrac{2 + 8}{2}, \dfrac{3 + 7}{2}\right)
+\boxed{M=\left(\frac{2+(8)}{2},\frac{3+(7)}{2}\right)=(5,5)}
 $$
 
-$$
-M(x, y) = \left(\dfrac{10}{2}, \dfrac{10}{2}\right) = (5, 5)
-$$
+:::practice-question{group="exercise-7-1" number="1"}
 
-## EXERCISE 7.1
+:::practice-question{group="exercise-7-1" number="2"}
 
-1. Describe the location in the plane of the point $P(x, y)$, for which  
-   (i) $x \ge 0$ (ii) $x > 0$ and $y > 0$ (iii) $x = 0$ (iv) $y = 0$  
-   (v) $x > 0$ and $y \le 0$ (vi) $y = 0, x = 0$ (vii) $x = y$  
-   (viii) $x \ge 3$ (ix) $y > 0$ (x) $x$ and $y$ have opposite signs.
+:::practice-question{group="exercise-7-1" number="3"}
 
-2. Find the distance between the points:  
-   (i) $A(6, 7), B(0, -2)$ (ii) $C(-5, -2), D(3, 2)$  
-   (iii) $L(0, 3), M(-2, -4)$ (iv) $P(-8, -7), Q(0, 0)$
+:::practice-question{group="exercise-7-1" number="4"}
 
-3. Find in each of the following:  
-   (i) The distance between the two given points  
-   (ii) Midpoint of the line segment joining the two points:  
-   (a) $A(3, 1), B(-2, -4)$ (b) $A(-8, 3), B(2, -1)$  
-   (c) $A(-\sqrt{5}, -\dfrac{1}{3}), B(-3\sqrt{5}, 5)$
+:::practice-question{group="exercise-7-1" number="5"}
 
-4. Which of the following points are at a distance of $15$ units from the origin?  
-   (i) $(\sqrt{176}, 7)$ (ii) $(10, -10)$ (iii) $(1, 15)$
+:::practice-question{group="exercise-7-1" number="6"}
 
-5. Show that:  
-   (i) the points $A(0, 2), B(\sqrt{3}, 1)$ and $C(0, -2)$ are vertices of a right triangle.  
-   (ii) the points $A(3, 1), B(-2, -3)$ and $C(2, 2)$ are vertices of an isosceles triangle.  
-   (iii) the points $A(5, 2), B(-2, 3), C(-3, -4)$ and $D(4, -5)$ are vertices of a parallelogram.
+:::practice-question{group="exercise-7-1" number="7"}
 
-6. Find $h$ such that the points $A(\sqrt{3}, -1), B(0, 2)$ and $C(h, -2)$ are vertices of a right triangle with right angle at the vertex $A$.
+:::practice-question{group="exercise-7-1" number="8"}
 
-7. Find $h$ such that $A(-1, h), B(3, 2)$ and $C(7, 3)$ are collinear.
+:::practice-question{group="exercise-7-1" number="9"}
 
-8. The points $A(-5, -2)$ and $B(5, -4)$ are ends of a diameter of a circle. Find the centre and radius of the circle.
-
-9. Find $h$ such that the points $A(h, -1), B(2, 7)$ and $C(-6, -7)$ are vertices of a right triangle with right angle at the vertex $A$.
-
-10. A quadrilateral has the points $A(9, 3), B(-7, 7), C(-3, -7)$ and $D(5, -5)$ as its vertices. Find the midpoints of its sides. Show that the figure formed by joining the midpoints consecutively is a parallelogram.
+:::practice-question{group="exercise-7-1" number="10"}

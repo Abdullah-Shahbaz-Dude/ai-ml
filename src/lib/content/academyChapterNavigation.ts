@@ -1,5 +1,6 @@
 import type { AcademyTopicMeta } from "./academy";
 import { isNationalBoardReader } from "./academicReader";
+import { academyExists, academyReadUtf8Sync } from "./academyPaths";
 
 export type ChapterDestination = {
   number: number;
@@ -23,6 +24,30 @@ function chapterTitle(slug: string) {
   return slug.split(/[-_]/g).filter(Boolean).map((word, i) =>
     i && smallWords.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)
   ).join(" ");
+}
+
+// Chapter summaries are not lesson routes, but their explicit display title
+// is preferred for hover/accessible labels. Cache only production reads;
+// editing a local chapter title remains immediately visible in development.
+const chapterTitleCache = new Map<string, string>();
+function chapterDisplayTitle(grade: string, subject: string, folder: string, slug: string) {
+  const key = `${grade}/${subject}/${folder}`;
+  if (process.env.NODE_ENV === "production" && chapterTitleCache.has(key)) return chapterTitleCache.get(key)!;
+  let title = "";
+  if (academyExists(grade, subject, folder, "chapter.mdx")) {
+    try {
+      const raw = academyReadUtf8Sync(grade, subject, folder, "chapter.mdx");
+      const frontmatter = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/)?.[1];
+      title = frontmatter?.match(/^title:\s*(.+?)\s*$/m)?.[1]?.trim() ?? "";
+      if ((title.startsWith('"') && title.endsWith('"')) || (title.startsWith("'") && title.endsWith("'"))) title = title.slice(1, -1);
+      // Number is already supplied independently from the printed lesson
+      // code; remove only an explicit heading prefix, not title words.
+      title = title.replace(/^(?:chapter|unit)\s+\d+\s*[:.·–—-]\s*/i, "").trim();
+    } catch { /* Slug title is a safe fallback. */ }
+  }
+  title = title || chapterTitle(slug);
+  if (process.env.NODE_ENV === "production") chapterTitleCache.set(key, title);
+  return title;
 }
 
 /**
@@ -68,7 +93,7 @@ export function getAcademyChapterNavigation(
       slug: chapter.slug,
       destination: {
         number: printedChapter ? Number(printedChapter[1]) : chapter.order,
-        title: chapterTitle(chapter.slug),
+        title: chapterDisplayTitle(grade, subject, folder, chapter.slug),
         href: `${baseHref}/${chapter.slug}/${first.slug}`,
       },
     };

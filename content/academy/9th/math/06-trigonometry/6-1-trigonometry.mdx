@@ -4,237 +4,187 @@ description: "Degrees, radians, DMS conversion, arc length and area of a sector.
 order: 1
 ---
 
-## Students' Learning Outcomes
-
-At the end of the unit, the students will be able to:
-
-- Identify angles in standard positions expressed in degrees and radian.
-- Apply Pythagoras theorem and the sine, the cosine and tangent ratios for acute angles of a right angle.
-- Solve real life trigonometric problems in 2-D involving angles of elevation and depression.
-- Prove the trigonometric identities and apply them to draw different trigonometric relations.
-- Solve real life problems involving trigonometric identities.
-
-## INTRODUCTION
-
-Trigonometry is a branch of mathematics that deals with the relationships between the angles and sides of a triangle, especially right-angled triangle. It plays a vital role in various fields such as physics, engineering, architecture and astronomy. The trigonometric concepts can solve problems involving angles and distances that appear in real-life situations such as calculating the height of buildings, distance between objects and angle measurements in navigation.
-
 ## 6.1 Identifying Angles in Standard Position (Degrees and Radians)
 
-A plane figure which is formed by two rays sharing a common end point is called an angle. The two rays are known as the sides of the angle. The common end point is known as vertex. The amount of rotation or measure of opening between these rays is called an angle. $\overrightarrow{OA}$ and $\overrightarrow{OB}$ are rays and angle is $AOB$. Written as $\angle AOB$ or $\angle \widehat{AOB}$.
+Trigonometry connects angles with lengths. It helps estimate heights, distances and positions that cannot be measured directly; later it also describes waves and rotations.
 
-The angle is said to be in standard position if:
+An angle measures a rotation around a vertex. In standard position, the vertex is at the origin, the initial ray points along the positive horizontal axis, and the terminal ray indicates the final direction. Counterclockwise rotations are positive; clockwise rotations are negative.
 
-(a) Its vertex is located at the origin of the coordinate plane.  
-(b) One of its rays (the initial side) lies along the positive $x$-axis.
+![Angle in standard position with initial and terminal rays](/academy/9th/math/06-trigonometry/figures/standard-angle.svg)
 
-> **Brain teaser!**  
-> The plane geometry is the study of two dimensional figures. What is Euclidean geometry?
+An acute angle is between 0° and 90°, a right angle is 90°, an obtuse angle lies between 90° and 180°, a straight angle is 180°, a reflex angle is between 180° and 360°, and a complete turn is 360°.
 
-**Types of angles are:**
+### Co-terminal angles
 
-- Acute angle $0 < \theta < 90^\circ$
-- Obtuse angle $90^\circ < \theta < 180^\circ$
-- Right angle $\theta = 90^\circ$
-- Straight angle $\theta = 180^\circ$
-- Reflex angle $180^\circ < \theta < 360^\circ$
-- Full rotation $\theta = 360^\circ$
+Adding any integer multiple of $360^\circ$ leaves the terminal ray unchanged. The quadrant is determined by the terminal ray, not the sign of the angle. Angles on an axis do not belong to any quadrant.
 
-(c) The other ray (the terminal side) determines the direction of the angle.
+![A positive and a negative rotation have the same terminal ray](/academy/9th/math/06-trigonometry/figures/coterminal.svg)
 
-An angle is measured from the initial side to the terminal side. It is usually represented by Greek letters $\theta, \alpha, \beta, \gamma$ etc.
 
-**Positive angles**  
-The angle will be positive if the terminal side is rotated counterclockwise from the initial side. The given angle is in $1^{\text{st}}$ quadrant.
 
-**Negative angles**  
-The angle will be negative if the terminal side is rotated clockwise from the initial side. The given angle is in $4^{\text{th}}$ quadrant.
-
-*[Image/Diagram: positive and negative angles in standard position]*
-
-### Co-Terminal Angles
-
-Co-terminal angles are angles that share the same initial side and terminal side in standard position, but they may have different measures. These angles differ by a multiple of $360^\circ$ or $2\pi$ rad. For example, $45^\circ, 405^\circ$ and $-315^\circ$ are co-terminal angles because $405^\circ = 45^\circ + 360^\circ$ and $-315^\circ = 45^\circ - 360^\circ$.
+:::practice-question{group="exercise-6-1" number="1"}
 
 ### 6.1.1 Degree Measurement
 
-A degree ($^\circ$) is a unit of measurement of an angle. It represents $\left(\dfrac{1}{360}\right)^{\text{th}}$ of a full rotation around a point. In simpler terms, a degree is the measure of an angle, with a complete circle being $360^\circ$.
-
-**Why $360^\circ$ Historically?** The choice of $360^\circ$ to divide a circle dates back to the **Babylonians**, who used a base-60 number system (sexagesimal system). They were among the first to formalize the concept of angle measurement, and $360$ was chosen likely because it is a highly composite number (it can be divided by $2, 3, 4, 5, 6, 9, 10, 12, 15$, and more), making calculations easier. This system persisted throughout ancient times and degrees became entrenched in various cultures and mathematical traditions.
-
-**Full Circle**  
-A full rotation around a central point forms an angle of $360^\circ$.
-
-**Right Angle**  
-One-quarter of a full rotation, or a $90^\circ$ angle, is called a right angle.
-
-**Half Circle**  
-A straight angle, or half of a full rotation, measures $180^\circ$. The degree measure is further divided into minutes ($'$) and seconds ($''$).
-
-$$
-1^\circ = 60' \quad (60 \text{ minutes})
-$$
-
-$$
-1' = 60'' \quad (60 \text{ seconds})
-$$
-
-$$
-1^\circ = 3600'' \quad (60 \times 60 \text{ seconds})
-$$
+One revolution is $360^\circ$, a half turn is $180^\circ$ and a quarter turn is $90^\circ$. Each degree contains 60 minutes and each minute contains 60 seconds, so $1^\circ=3600''$.
 
 ### 6.1.2 Converting Degrees to Minutes and Seconds
 
-To convert decimal degrees to degrees, minutes and seconds (DMS), follow the steps:
+The whole-number part gives degrees. Convert only the fractional part into minutes, and only the remaining minute fraction into seconds.
 
-- Separate the whole number part (degrees) of the decimal.
-- Multiply the decimal part by $60$ to get the minutes.
-- The whole number part of the result is the minutes. Multiply the decimal part of the minutes by $60$ to get the seconds.
+![Degree, minute and second conversion steps](/academy/9th/math/06-trigonometry/figures/dms-flow.svg)
 
-#### Example 1
+
+
+### Example 1
 
 Convert $73.12^\circ$ to degrees, minutes, and seconds.
 
-**Solution:**  
-Degrees: The whole number part is $73^\circ$.  
-Minutes: Take the decimal part ($0.12$) and multiply by $60$: $0.12 \times 60 = 7.2'$. The whole number part is $7$, so it's $7$ minutes.  
-Seconds: Now take the decimal part ($0.2$) and multiply by $60$: $0.2 \times 60 = 12''$. So, it's $12$ seconds.  
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex1.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+
+Degrees: The whole number part is $73^\circ$.
+Minutes: Take the decimal part ($0.12$) and multiply by $60$: $0.12 \times 60 = 7.2'$. The whole number part is $7$, so it's $7$ minutes.
+Seconds: Now take the decimal part ($0.2$) and multiply by $60$: $0.2 \times 60 = 12''$. So, it's $12$ seconds.
 Final result: $73^\circ 7' 12''$.
 
-#### Example 2
+
+### Example 2
 
 Convert $109.42^\circ$ to degrees, minutes, and seconds.
 
-**Solution:**  
-Degrees: The whole number part is $109^\circ$.  
-Minutes: Take the decimal part ($0.42$) and multiply by $60$: $0.42 \times 60 = 25.2'$. The whole number part is $25$, so it's $25$ minutes.  
-Seconds: Now take the decimal part ($0.2$) and multiply by $60$: $0.2 \times 60 = 12''$. So, it's $12$ seconds.  
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex2.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+
+Degrees: The whole number part is $109^\circ$.
+Minutes: Take the decimal part ($0.42$) and multiply by $60$: $0.42 \times 60 = 25.2'$. The whole number part is $25$, so it's $25$ minutes.
+Seconds: Now take the decimal part ($0.2$) and multiply by $60$: $0.2 \times 60 = 12''$. So, it's $12$ seconds.
 Final result: $109^\circ 25' 12''$.
+
+
+:::practice-question{group="exercise-6-1" number="2"}
 
 ### 6.1.3 Converting from Degrees, Minutes and Seconds to Decimal Degrees
 
-To convert from degrees, minutes and seconds (DMS) to decimal degrees, follow the steps:
+Reverse the conversion: $d^\circ m' s''=(d+m/60+s/3600)^\circ$ for nonnegative angles. The sign of a negative angle applies to the entire magnitude.
 
-- Keep the degrees as they are.
-- Convert minutes to decimal degrees: Divide the number of minutes by $60$.
-- Convert seconds to decimal degrees: Divide the number of seconds by $3600$.
-- Add all the values together.
-
-#### Example 3
+### Example 3
 
 Convert $45^\circ 45' 45''$ to decimal degrees.
 
-**Solution:** Degrees: Keep $45$.  
-Minutes to decimal: $\dfrac{45}{60} = 0.75$; Seconds to decimal: $\dfrac{45}{3600} = 0.0125$  
-Add them together: $45 + 0.75 + 0.0125 = 45.7625$  
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex3.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+Degrees: Keep $45$.
+Minutes to decimal: $\dfrac{45}{60} = 0.75$; Seconds to decimal: $\dfrac{45}{3600} = 0.0125$
+Add them together: $45 + 0.75 + 0.0125 = 45.7625$
 Final result: $45.7625^\circ$
 
-#### Example 4
+
+### Example 4
 
 Convert $94^\circ 27' 54''$ to decimal degrees.
 
-**Solution:** Degrees: Keep $94$:  
-Minutes to decimal: $\dfrac{27}{60} = 0.45$; Seconds to decimal: $\dfrac{54}{3600} = 0.015$  
-Add them together: $94 + 0.45 + 0.015 = 94.465$  
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex4.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+Degrees: Keep $94$:
+Minutes to decimal: $\dfrac{27}{60} = 0.45$; Seconds to decimal: $\dfrac{54}{3600} = 0.015$
+Add them together: $94 + 0.45 + 0.015 = 94.465$
 Final result: $94.465^\circ$
+
+
+:::practice-question{group="exercise-6-1" number="3"}
 
 ### 6.1.4 Circular Measure (Radian)
 
-There is another system of angular measurement called circular system.
+Instead of dividing a revolution into 360 parts, compare arc length with radius. An arc equal to one radius subtends one radian.
 
-The radian, denoted by the symbol "rad", is the unit of angle in the International System of Units (SI) and is the standard unit of angular measure used in many areas of mathematics.
+![One radian is the angle whose arc length equals radius](/academy/9th/math/06-trigonometry/figures/radian-definition.svg)
 
-A radian is a unit of angular measure in mathematics, particularly in trigonometry. It is defined as, "the angle subtended at the centre of a circle by an arc whose length is equal to the radius of the circle". Unlike degrees, which are based on dividing a circle into $360$ parts, the radian is inherently related to the circle's geometry and arc length.
+The full circumference is $2\pi r$, so $2\pi\text{ rad}=360^\circ$ and $\pi\text{ rad}=180^\circ$. Multiply radians by $180^\circ/\pi$ to convert to degrees, or multiply degrees by $\pi/180$ to convert to radians.
 
-**Historical Background of the Radian**  
-The concept of radian measure, was first formalized by mathematicians in the $18$th century, but the principles behind it had been understood much earlier by Euclid and Archimedes.
+![Conversion between degree and radian measures](/academy/9th/math/06-trigonometry/figures/degree-radian-flow.svg)
 
-The word "radian" comes from the radius of a circle, as the radian is fundamentally related to the ratio between the arc length and the radius.
 
-The first known use of the term radian in the context of angular measurement was by Scottish mathematician James Thomson in $1873$. His brother, William Thomson, also known as Lord Kelvin, was made a prominent physicist and both were influential in establishing radians as a standard unit.
 
-If a circle of radius $r$, has an arc length equal to the radius of the circle, then the angle $\theta$ subtended by that arc is $1$ radian:
+### Example 5
 
-$$
-\theta = \dfrac{r}{r} = 1 \text{ radian} \quad \left(\because \theta = \dfrac{\text{Arc length}}{\text{Radius}} = \dfrac{\ell}{r}\right)
-$$
-
-A complete circle has an arc length equal to the circumference ($2\pi r$), so the angle subtended by the entire circle (the full rotation) is $2\pi$ radians. This means:
-
-- One full revolution of a circle is $2\pi$ radians, or $360^\circ$.
-- Therefore, $1$ radian $= \dfrac{360^\circ}{2\pi} \approx 57.2958^\circ$ and $1^\circ = \dfrac{2\pi}{360} = 0.01745 \text{ rad}$
-
-**Conversion between degrees and radians**
-
-Radians to degrees: $1$ rad $= \dfrac{180}{\pi}$ degrees  
-Degrees to radians: $1^\circ = \dfrac{\pi}{180} \text{ rad}$
-
-#### Example 5
-
-Convert radians to degrees  
+Convert radians to degrees
 (i) $\dfrac{5\pi}{3} \text{ rad}$ (ii) $\dfrac{7\pi}{6} \text{ rad}$ (iii) $\dfrac{11\pi}{6} \text{ rad}$ (iv) $1.2 \text{ rad}$
 
-**Solution:** (i) $\dfrac{5\pi}{3} \text{ rad} = \dfrac{5\pi}{3} \times \dfrac{180^\circ}{\pi} = 300^\circ$ ($1 \text{ rad} = \dfrac{180^\circ}{\pi}$)  
-(ii) $\dfrac{7\pi}{6} \text{ rad} = \dfrac{7\pi}{6} \times \dfrac{180^\circ}{\pi} = 210^\circ$  
-(iii) $\dfrac{11\pi}{6} \text{ rad} = \dfrac{11\pi}{6} \times \dfrac{180^\circ}{\pi} = 330^\circ$  
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex5.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+(i) $\dfrac{5\pi}{3} \text{ rad} = \dfrac{5\pi}{3} \times \dfrac{180^\circ}{\pi} = 300^\circ$ ($1 \text{ rad} = \dfrac{180^\circ}{\pi}$)
+(ii) $\dfrac{7\pi}{6} \text{ rad} = \dfrac{7\pi}{6} \times \dfrac{180^\circ}{\pi} = 210^\circ$
+(iii) $\dfrac{11\pi}{6} \text{ rad} = \dfrac{11\pi}{6} \times \dfrac{180^\circ}{\pi} = 330^\circ$
 (iv) $1.2 \text{ rad} = 1.2 \times \dfrac{180^\circ}{\pi} = 68.75^\circ$ ($\because \pi = 3.14159$)
 
-#### Example 6
 
-Convert degrees to radians  
+:::practice-question{group="exercise-6-1" number="5"}
+
+
+
+### Example 6
+
+Convert degrees to radians
 (i) $15^\circ$ (ii) $75^\circ$ (iii) $315^\circ$ (iv) $15^\circ 15'$
 
-**Solution:** (i) $15^\circ = 15 \times \dfrac{\pi}{180} = \dfrac{\pi}{12} \text{ rad}$ or $0.262 \text{ rad}$  
-(ii) $75^\circ = 75 \times \dfrac{\pi}{180} = \dfrac{5\pi}{12} \text{ rad}$ or $1.309 \text{ rad}$  
-(iii) $315^\circ = 315 \times \dfrac{\pi}{180} = \dfrac{7\pi}{4} \text{ rad}$ or $5.498 \text{ rad}$  
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex6.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+(i) $15^\circ = 15 \times \dfrac{\pi}{180} = \dfrac{\pi}{12} \text{ rad}$ or $0.262 \text{ rad}$
+(ii) $75^\circ = 75 \times \dfrac{\pi}{180} = \dfrac{5\pi}{12} \text{ rad}$ or $1.309 \text{ rad}$
+(iii) $315^\circ = 315 \times \dfrac{\pi}{180} = \dfrac{7\pi}{4} \text{ rad}$ or $5.498 \text{ rad}$
 (iv) $15^\circ 15' = 15^\circ + \left(\dfrac{15}{60}\right)^\circ = 15.25^\circ = 15.25 \times \dfrac{\pi}{180} \text{ rad} = 0.266 \text{ rad}$
 
-| Turns | $0$ turn | $\dfrac{1}{12}$ turn | $\dfrac{1}{8}$ turn | $\dfrac{1}{6}$ turn | $\dfrac{1}{4}$ turn | $\dfrac{1}{2}$ turn | $1$ turn |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Radians** | $0$ rad | $\dfrac{\pi}{6}$ rad | $\dfrac{\pi}{4}$ rad | $\dfrac{\pi}{3}$ rad | $\dfrac{\pi}{2}$ rad | $\pi$ rad | $2\pi$ rad |
-| **Degrees** | $0^\circ$ | $30^\circ$ | $45^\circ$ | $60^\circ$ | $90^\circ$ | $180^\circ$ | $360^\circ$ |
+
+:::practice-question{group="exercise-6-1" number="4"}
 
 ### Arc Length and Area of Sector
 
-If $r$ is radius and $\theta$ (rad) is the angle subtended by the arc of length '$\ell$', then
+A sector with radian angle $\theta$ occupies fraction $\theta/(2\pi)$ of a full circle. Multiplying that fraction by circumference and circle area gives
 
-Arc length of sector $= \ell = r\theta$  
-and area of sector $= A = \dfrac{1}{2}r^2\theta$
+$$\boxed{\ell=r\theta},\qquad \boxed{A=\frac12r^2\theta}.$$
 
-**Proof:** We know that:
+These formulas require the angle in radians.
 
-$$
-\ell = \dfrac{\theta}{360^\circ} \times 2\pi r
-$$
+![Arc length and area of a sector depend on radius and central angle](/academy/9th/math/06-trigonometry/figures/sector-formula.svg)
 
-$$
-= \dfrac{\theta}{2\pi} \times 2\pi r \quad (2\pi \text{ radians} = 360^\circ)
-$$
 
-$$
-= r\theta
-$$
 
-Hence arc length, $\ell = r\theta$ and area of sector, $A = \dfrac{1}{2}r^2\theta$
-
-**Proof:** We know that
-
-$$
-A = \dfrac{\theta}{360^\circ} \times \pi r^2
-$$
-
-$$
-= \dfrac{\theta}{2\pi} \times \pi r^2 \quad (2\pi \text{ radians} = 360^\circ)
-$$
-
-$$
-= \dfrac{1}{2}r^2\theta
-$$
-
-#### Example 7
+### Example 7
 
 Find the arc length of a sector with radius $r = 10 \text{ cm}$ and central angle $\theta = 60^\circ$.
 
-**Solution:** Convert $\theta = 60^\circ$ to radians: $\theta = 60 \times \dfrac{\pi}{180} = \dfrac{\pi}{3} \text{ radians}$.
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex7.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+Convert $\theta = 60^\circ$ to radians: $\theta = 60 \times \dfrac{\pi}{180} = \dfrac{\pi}{3} \text{ radians}$.
 
 $$
 \ell = r\theta = 10 \times \dfrac{\pi}{3} \approx 10.47 \text{ cm}
@@ -242,23 +192,37 @@ $$
 
 The arc length is approximately $10.47 \text{ cm}$
 
-#### Example 8
+
+### Example 8
 
 Find the area of a sector with radius $r = 8 \text{ cm}$ and central angle $\theta = 45^\circ$.
 
-**Solution:** Convert $\theta = 45^\circ$ to radians: $\theta = 45 \times \dfrac{\pi}{180} = \dfrac{\pi}{4} \text{ radians}$.
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex8.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+Convert $\theta = 45^\circ$ to radians: $\theta = 45 \times \dfrac{\pi}{180} = \dfrac{\pi}{4} \text{ radians}$.
 
 $$
-A = \dfrac{1}{2}r^2\theta = \dfrac{1}{2} \times 8^2 \times \dfrac{\pi}{4} = 8\pi \text{ cm}^2 \approx 25.12 \text{ cm}^2.
+A = \dfrac{1}{2}r^2\theta = \dfrac{1}{2} \times 8^2 \times \dfrac{\pi}{4} = 8\pi \text{ cm}^2 \approx 25.13 \text{ cm}^2.
 $$
 
-The area of the sector is approximately $25.12 \text{ cm}^2$.
+The area of the sector is approximately $25.13 \text{ cm}^2$.
 
-#### Example 9
+
+### Example 9
 
 If arc length of a sector of radius $5$ cm is $11$ cm, find the angle subtended by the arc in radians and degrees.
 
-**Solution:** $r = 5 \text{ cm}$ ; $\ell = 11 \text{ cm}$, ; $\theta = ?$
+
+
+:::question-visual{src="/academy/9th/math/06-trigonometry/figures/ex9.svg" alt="Given quantities before solving"}
+
+**Solution**
+
+$r = 5 \text{ cm}$ ; $\ell = 11 \text{ cm}$, ; $\theta = ?$
 
 $$
 \because \ell = r\theta
@@ -274,30 +238,17 @@ $$
 
 Thus, the angle subtended by the arc in radians is $2.2$ rad and degrees is $126.1^\circ$
 
-## EXERCISE 6.1
 
-1. Find in which quadrant the following angles lie. Write a co-terminal angle for each:  
-   (i) $65^\circ$ (ii) $135^\circ$ (iii) $-40^\circ$ (iv) $210^\circ$ (v) $-150^\circ$
+:::practice-question{group="exercise-6-1" number="6"}
 
-2. Convert the following into degrees, minutes, and seconds:  
-   (i) $123.456^\circ$ (ii) $58.7891^\circ$ (iii) $90.5678^\circ$
 
-3. Convert the following into decimal degrees:  
-   (i) $65^\circ 32' 15''$ (ii) $42^\circ 18' 45''$ (iii) $78^\circ 45' 36''$
 
-4. Convert the following into radians:  
-   (i) $36^\circ$ (ii) $22.5^\circ$ (iii) $67.5^\circ$
+:::practice-question{group="exercise-6-1" number="7"}
 
-5. Convert the following into degrees:  
-   (i) $\dfrac{\pi}{16} \text{ rad}$ (ii) $\dfrac{11\pi}{5} \text{ rad}$ (iii) $\dfrac{7\pi}{6} \text{ rad}$
 
-6. Find the arc length and area of a sector if:  
-   (i) $r = 6 \text{ cm}$ and central angle $\theta = \dfrac{\pi}{3} \text{ radians}$.  
-   (ii) $r = \dfrac{4.8}{\pi} \text{ cm}$ and central angle $\theta = \dfrac{5\pi}{6} \text{ radians}$.
 
-7. If the central angle of a sector is $60^\circ$ and the radius of the circle is $12$ cm, find the area of the sector and the percentage of the total area of the circle it represents.
+:::practice-question{group="exercise-6-1" number="8"}
 
-8. Find the percentage of the area of sector subtending an angle $\dfrac{\pi}{8} \text{ radians}$.
 
-9. A circular sector of radius $r = 12 \text{ cm}$ has an angle of $150^\circ$. This sector is cut out and then bent to form a cone. What is the slant height and the radius of the base of this cone?  
-   Hint: Arc length of sector = circumference of cone.
+
+:::practice-question{group="exercise-6-1" number="9"}

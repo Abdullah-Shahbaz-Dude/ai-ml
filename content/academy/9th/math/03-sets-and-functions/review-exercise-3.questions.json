@@ -2,8 +2,365 @@
   "questions": [
     {
       "number": 1,
-      "statement": "MCQ as provided in your paste.",
-      "parts": []
+      "statement": "Choose the correct option.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Set-builder form of $\\{1,1/3,1/5,1/7,\\ldots\\}$: (a) $\\{x:x=1/n,n\\in W\\}$; (b) $\\{x:x=1/(2n+1),n\\in W\\}$; (c) $\\{x:x=1/(n+1),n\\in W\\}$; (d) $\\{x:x=2n+1,n\\in W\\}$."
+        },
+        {
+          "label": "ii",
+          "text": "If $A=\\{\\}$, then $P(A)$ is: (a) $\\{\\}$; (b) $\\{1\\}$; (c) $\\{\\{\\}\\}$; (d) $\\varnothing$."
+        },
+        {
+          "label": "iii",
+          "text": "If $U=\\{1,2,3,4,5\\},A=\\{1,2,3\\},B=\\{3,4,5\\}$, find $U-(A\\cap B)$: (a) $\\{1,2,4,5\\}$; (b) $\\{2,3\\}$; (c) $\\{1,3,4,5\\}$; (d) $\\{1,2,3\\}$."
+        },
+        {
+          "label": "iv",
+          "text": "For overlapping sets, $n(A-B)$ equals: (a) $n(A)$; (b) $n(B)$; (c) $A\\cap B$; (d) $n(A)-n(A\\cap B)$."
+        },
+        {
+          "label": "v",
+          "text": "If $A\\subseteq B$ and $B-A\\ne\\varnothing$, then $n(B-A)$ equals: (a) 0; (b) $n(B)$; (c) $n(A)$; (d) $n(B)-n(A)$."
+        },
+        {
+          "label": "vi",
+          "text": "If $n(A\\cup B)=50,n(A)=30,n(B)=35$, then $n(A\\cap B)$ is: (a) 23; (b) 15; (c) 9; (d) 40."
+        },
+        {
+          "label": "vii",
+          "text": "If $A=\\{1,2,3,4\\}, B=\\{x,y,z\\}$, number of elements of $A\\times B$: (a) 13; (b) 12; (c) 10; (d) 6."
+        },
+        {
+          "label": "viii",
+          "text": "If $f(x)=x^2-3x+2$, then $f(a+1)$ is: (a) $a^2-1$; (b) $a^2+1$; (c) $a^2+2a+1$; (d) $a^2-a$."
+        },
+        {
+          "label": "ix",
+          "text": "If $f(x)=3x+1$ and $f(x)=28$, then $x$: (a) 9; (b) 27; (c) 3; (d) 18."
+        },
+        {
+          "label": "x",
+          "text": "For $A=\\{1,2,3\\},B=\\{a,b\\}, f=\\{(1,a),(2,b),(3,b)\\}$, which is true? (a) injective; (b) surjective; (c) bijective; (d) into only."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-mcq.svg",
+        "alt": "review mcq question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Write each set in tabular form.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\{x:x=2n,n\\in\\mathbb N\\}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\{x:x=2m+1,m\\in\\mathbb N\\}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\{x:x=11n,n\\in\\mathbb W,n<11\\}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\{x:x\\in E\\land4<x<6\\}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\{x:x\\in O\\land5<x<7\\}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\{x:x\\in\\mathbb Q\\land x^2=2\\}$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\{x:x\\in\\mathbb Q\\land x=-x\\}$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\{x:x\\in\\mathbb R\\land x\\notin\\mathbb Q^c\\}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-roster.svg",
+        "alt": "review roster question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Let $U=\\{1,2,3,4,5,6,7,8,9,10\\}$, $A=\\{2,4,6,8,10\\}$, $B=\\{1,2,3,4,5\\}$, $C=\\{1,3,5,7,9\\}$. List members:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A^c$"
+        },
+        {
+          "label": "ii",
+          "text": "$B^c$"
+        },
+        {
+          "label": "iii",
+          "text": "$A\\cup B$"
+        },
+        {
+          "label": "iv",
+          "text": "$A-B$"
+        },
+        {
+          "label": "v",
+          "text": "$A\\cap C$"
+        },
+        {
+          "label": "vi",
+          "text": "$A^c\\cup C^c$"
+        },
+        {
+          "label": "vii",
+          "text": "$A^c\\cup C$"
+        },
+        {
+          "label": "viii",
+          "text": "$U^c$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-three.svg",
+        "alt": "review three question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Using Venn diagrams if necessary, simplify to a single set.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A^c$"
+        },
+        {
+          "label": "ii",
+          "text": "$A\\cap U$"
+        },
+        {
+          "label": "iii",
+          "text": "$A\\cup U$"
+        },
+        {
+          "label": "iv",
+          "text": "$A\\cup\\varnothing$"
+        },
+        {
+          "label": "v",
+          "text": "$\\varnothing\\cap\\varnothing$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-single.svg",
+        "alt": "review single question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Use Venn diagrams to verify the following.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A-B=A\\cup B^c$"
+        },
+        {
+          "label": "ii",
+          "text": "$(A-B)^c\\cap B=B$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-laws.svg",
+        "alt": "review laws question setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Verify associativity of union, associativity of intersection, distributivity of union over intersection, and distributivity of intersection over union for the sets below.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "$A=\\{1,2,3,4\\}, B=\\{3,4,5,6,7,8\\}, C=\\{5,6,7,9,10\\}$"
+        },
+        {
+          "label": "b",
+          "text": "$A=\\varnothing,B=\\{0\\},C=\\{0,1,2\\}$"
+        },
+        {
+          "label": "c",
+          "text": "$A=\\mathbb N,B=\\mathbb Z,C=\\mathbb Q$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-property.svg",
+        "alt": "review property question setup"
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Verify De Morgan’s laws for $U=\\{1,\\ldots,20\\}, A=\\{2,4,\\ldots,20\\}, B=\\{1,3,\\ldots,19\\}$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-demorgan.svg",
+        "alt": "review demorgan question setup"
+      }
+    },
+    {
+      "number": 8,
+      "statement": "Consider $P=\\{x:x=5m,m\\in\\mathbb N\\}$ and $Q=\\{x:x=2m,m\\in\\mathbb N\\}$. Find $P\\cap Q$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-multiples.svg",
+        "alt": "review multiples question setup"
+      }
+    },
+    {
+      "number": 9,
+      "statement": "From suitable properties of union and intersection, deduce:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A\\cap(A\\cup B)=A\\cup(A\\cap B)$"
+        },
+        {
+          "label": "ii",
+          "text": "$A\\cup(A\\cap B)=A\\cap(A\\cup B)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-absorb.svg",
+        "alt": "review absorb question setup"
+      }
+    },
+    {
+      "number": 10,
+      "statement": "If $g(x)=7x-2$ and $s(x)=8x^2-3$, find:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$g(0)$"
+        },
+        {
+          "label": "ii",
+          "text": "$g(-1)$"
+        },
+        {
+          "label": "iii",
+          "text": "$g(-5/3)$"
+        },
+        {
+          "label": "iv",
+          "text": "$s(1)$"
+        },
+        {
+          "label": "v",
+          "text": "$s(-9)$"
+        },
+        {
+          "label": "vi",
+          "text": "$s(7/2)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-eval.svg",
+        "alt": "review eval question setup"
+      }
+    },
+    {
+      "number": 11,
+      "statement": "If $f(x)=ax+b$ with $f(-2)=3, f(4)=10$, find $a,b$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-fit.svg",
+        "alt": "review fit question setup"
+      }
+    },
+    {
+      "number": 12,
+      "statement": "Consider $k(x)=7x-5$. If $k(x)=100$, find $x$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-k.svg",
+        "alt": "review k question setup"
+      }
+    },
+    {
+      "number": 13,
+      "statement": "Consider $g(x)=mx^2+n$. If $g(4)=20$ and $g(0)=5$, find $m,n$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-g.svg",
+        "alt": "review g question setup"
+      }
+    },
+    {
+      "number": 14,
+      "statement": "A mall has 100 products numbered 1–100. A: 30 electronics numbered 1–30; B: 25 clothing numbered 31–55; C: 25 beauty products numbered 76–100. Write each set in tabular form and find their union.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-mall.svg",
+        "alt": "review mall question setup"
+      }
+    },
+    {
+      "number": 15,
+      "statement": "180 students took exams; 120 passed mathematics, 90 passed science, and 60 passed both.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "How many passed either test?"
+        },
+        {
+          "label": "b",
+          "text": "How many passed neither?"
+        },
+        {
+          "label": "c",
+          "text": "How many passed science but not mathematics?"
+        },
+        {
+          "label": "d",
+          "text": "How many failed science?"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-pass.svg",
+        "alt": "review pass question setup"
+      }
+    },
+    {
+      "number": 16,
+      "statement": "A survey of 300 developers: 150 like Python, 130 Java, 120 PHP; 70 Python and Java, 60 Python and PHP, 50 Java and PHP, 40 all three.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "How many like at least one language?"
+        },
+        {
+          "label": "b",
+          "text": "How many like only one?"
+        },
+        {
+          "label": "c",
+          "text": "How many like none?"
+        },
+        {
+          "label": "d",
+          "text": "How many like only PHP?"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-review-langs.svg",
+        "alt": "review langs question setup"
+      }
     }
   ]
 }

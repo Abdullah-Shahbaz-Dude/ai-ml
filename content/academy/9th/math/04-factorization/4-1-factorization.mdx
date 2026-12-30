@@ -4,268 +4,149 @@ description: "Identify common factors and factorize quadratic expressions concre
 order: 1
 ---
 
-## Students' Learning Outcomes
-
-At the end of the unit, the students will be able to:
-
-- Identify common factors, trinomial factoring, concretely, pictorially and symbolically.
-- Factorize quadratic and cubic algebraic expressions:
-  - $a^4 + a^2b^2 + b^4$ or $a^4 + b^4$
-  - $ax^2 + bx + c$
-  - $(x + a)(x + b)(x + c)(x + d) + k$
-  - $(ax^2 + bx + c)(ax^2 + bx + d) + k$
-  - $a^3 + 3a^2b + 3ab^2 + b^3$
-  - $a^3 - 3a^2b + 3ab^2 - b^3$
-  - $a^3 \pm b^3$
-- Find highest common factor and least common multiple of algebraic expressions and know relationship of LCM and HCF.
-- Find square root of algebraic expression by factorization and division.
-- Apply the concepts of factorization of quadratic and cubic algebraic expression to real-world problems (such as engineering, physics, and finance.)
-
-## INTRODUCTION
-
-Algebraic factorization is not just a mathematical technique limited to the classroom, it plays an important role in solving practical problems across various real-world scenarios. By breaking down complex algebraic expressions into simpler factors, we can make calculations more manageable and conceal important insights. Algebraic factorization has practical applications in finance, engineering science, business and daily life. This unit will explore the techniques of algebraic factorization and demonstrate how these methods can be applied to real-world situations, making math a valuable asset in various aspects of life.
-
 ## 4.1 Identifying Common Factors and Trinomials Concretely, Pictorially and Symbolically
+
+Factorization reverses expansion. Instead of seeing a sum of algebraic terms, we ask which multiplication created it. Factoring helps simplify expressions, find roots of equations and study real-world models.
 
 ### 4.1.1 Common Factors
 
-In algebra, a common factor is an expression that divides two or more expressions exactly. For example,
+The largest common factor of $2x$ and $6$ is 2, hence $2x+6=2(x+3)$. Every term must be divided by the chosen factor; multiply back to check.
 
-$$
-2x - 6 = 2(x - 3)
-$$
+Algebra tiles make this idea visible. A unit tile represents $1$, an x-tile represents $x$, and a square tile represents $x^2$. Negative tiles model additive inverses; a positive and a negative tile of the same type make a zero pair. Negative tiles do not literally have negative geometric lengths.
 
-Here $2$ is the common factor which exactly divides both terms $2x$ and $6$.
 
-*[Diagram: Expression $2ab^2 + 6ab$ branches to Terms $2ab^2$ and $6ab$, then to Factors $2, a, b, b$ and $2, 3, a, b$]*
+![One x-squared tile and two x-tiles make a rectangle of common height x and width x+2](/academy/9th/math/04-factorization/figures/common-tile.svg)
 
-To represent trinomials concretely, we arrange unit tiles, rectangular tiles and the squared tiles into a rectangle. The factors of the trinomial are represented by the lengths of the sides of the rectangle.
 
-**Unit Tiles**  
-Here one grey unit tile represents $1$ and one white unit tile represents $-1$. Both grey and white unit tiles form a zero pair.
 
-**Rectangular Tiles**  
-The grey rectangular tile represents $x$ and the white rectangular tile represents $-x$. Both grey and white rectangular tiles also form a zero pair.
+### Example 1
 
-**Squared Tiles**  
-The grey squared tile measure $x$ units on each side and it has an area of $x \times x = x^2$ units. This tile is labelled as $x^2$ tile. The white squared tile represents $-x^2$. Both grey and white squared tiles form a zero pair.
+Find the common factor of $x^2+2x$ concretely, pictorially and symbolically.
 
-#### Example 1
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex1.svg" alt="Original textbook example 1 mathematical setup"}
 
-Find common factor of $x^2 + 2x$ concretely, pictorially and symbolically
+**Solution**
 
-**Solution:** We arrange one $x^2$ tile and two $x$ tiles into a rectangle.
+Arrange the positive tiles with common height $x$. Both terms contain $x$, giving $$\boxed{x^2+2x=x(x+2)}.$$
 
-| Concretely | Pictorially | Symbolically |
-| :--- | :--- | :--- |
-| *[Diagram of tiles: $x$ by $x$, $1$, $1$]* | *[Diagram of rectangle with sides $x$ and $x+2$, area $x^2 + 2x$]* | $x^2 + 2x = x(x + 2)$ |
+
+
+:::practice-question{group="exercise-4-1" number="1"}
+
 
 ### 4.1.2 Trinomial Factoring
 
-Trinomial factoring is converting trinomial expression as a product of two binomial expressions. A trinomial is an expression with three terms and binomial is an expression with two terms.
+A trinomial contains three terms. If a monic quadratic factors as $(x+m)(x+n)$, expansion gives $x^2+(m+n)x+mn$.
 
-For example, $x^2 + 4x + 4$ and $3x^2 - x - 2$ are trinomials whereas $x + 2$ and $3x - 1$ are binomials.
 
-> **Activity:**  
-> Divide students into groups. Divide some trinomial expressions and algebraic tiles of different sizes made from the cardboard among the students. Ask students to factorize the given expressions concretely.
+![Rectangle area decomposes into squared term, two cross terms and constant term](/academy/9th/math/04-factorization/figures/trinomial-area.svg)
 
-#### Example 2
 
-Factorize $x^2 - 5x + 4$ concretely, pictorially and symbolically.
+To factor $x^2+bx+c$, look for $m+n=b$ and $mn=c$. Signed algebra tiles can model the cross terms even when factor coefficients are negative.
 
-**Solution:**
 
-| Concretely | Pictorially | Symbolically |
-| :--- | :--- | :--- |
-| We arrange one $x^2$ tile, five $-x$ tiles and four unit tiles into a rectangle. | *[Diagram of rectangle with sides $x-1$ and $x-4$, showing areas $x^2, -4x, -x, 4$]* | $x^2 - 5x + 4 = (x - 1)(x - 4)$ |
+### Example 2
 
-#### Example 3
+Factorize $x^2-5x+4$ concretely, pictorially and symbolically.
 
-Factorize $x^2 - 3x - 10$ concretely, pictorially and symbolically.
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex2.svg" alt="Original textbook example 2 mathematical setup"}
 
-**Solution:**  
-Concretely we arrange one $x^2$ tile, three $-x$ tiles and ten $-1$ tiles into rectangle.
+**Solution**
 
-We see that there are not enough rectangular tiles to make a larger rectangle. To fix this issue, we add zero pair. Adding two $x$ tiles and two $-x$ tiles does not change the given expression because $2x - 2x = 0$.
+Choose numbers with sum $-5$ and product $4$: $-1,-4$. One squared tile, five negative x-tiles, four positive unit tiles correspond to $$\boxed{x^2-5x+4=(x-1)(x-4)}.$$
 
-| Pictorially | Symbolically |
-| :--- | :--- |
-| *[Diagram of rectangle with sides $x+2$ and $x-5$, showing areas $x^2, -5x, 2x, -10$]* | $x^2 - 3x - 10 = (x + 2)(x - 5)$ |
 
-### 4.1.3 Factorizing Quadratic and Cubic Algebraic Expressions
 
-#### Type – I: Factorization of expression of the types $x^2 + px + q$ and $ax^2 + bx + c$
+### Example 3
 
-The procedure is explained in the following examples to factorize the above type of expressions:
+Factorize $x^2-3x-10$ concretely, pictorially and symbolically.
 
-#### Example 4
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex3.svg" alt="Original textbook example 3 mathematical setup"}
 
-Factorize: $x^2 + 9x + 14$
+**Solution**
 
-**Solution:** Two numbers whose product is $+14$ and their sum is $9$ are $+2, +7$.
+We need a negative product and negative sum. Choose $-5$ and $2$. Add zero pairs if using tiles to split the middle term as $-5x+2x$. $$x^2-5x+2x-10=x(x-5)+2(x-5)=\boxed{(x-5)(x+2)}.$$
 
-So, $x^2 + 9x + 14$
 
-$$
-= x^2 + 2x + 7x + 14
-$$
 
-$$
-= x(x + 2) + 7(x + 2)
-$$
+:::practice-question{group="exercise-4-1" number="2"}
 
-$$
-= (x + 2)(x + 7)
-$$
 
-| Product of factors | Sum of factors |
-| :--- | :--- |
-| $14 \times 1 = 14$ | $14 + 1 = 15$ |
-| $7 \times 2 = 14$ | $7 + 2 = 9$ |
+### 4.1.3 Factoring Quadratic and Cubic Algebraic Expressions
 
-#### Example 5
+#### Type I: expressions of the form $x^2+bx+c$ and $ax^2+bx+c$
 
-Factorize: $x^2 - 11x + 24$
+For monic quadratics, use the sum and product relationship before selecting factors. A positive constant and positive middle coefficient requires two positive factors; a positive constant and negative middle coefficient requires two negatives. A negative constant requires opposite signs.
 
-**Solution:** Two numbers whose product is $+24$ and their sum is $-11$ are $-8, -3$.
 
-So, $x^2 - 11x + 24$
+### Example 4
 
-$$
-= x^2 - 8x - 3x + 24
-$$
+Factorize $x^2+9x+14$.
 
-$$
-= x(x - 8) - 3(x - 8)
-$$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex4.svg" alt="Original textbook example 4 mathematical setup"}
 
-$$
-= (x - 8)(x - 3)
-$$
+**Solution**
 
-| Product of factors | Sum of factors |
-| :--- | :--- |
-| $24 \times 1 = 24$ | $24 + 1 = 25$ |
-| $8 \times 3 = 24$ | $8 + 3 = 11$ |
-| $(-8) \times (-3) = 24$ | $-8 - 3 = -11$ |
-| $6 \times 4 = 24$ | $6 + 4 = 10$ |
-| $12 \times 2 = 24$ | $12 + 2 = 14$ |
+Factors of 14 with sum 9 are 2 and 7. $$\boxed{(x+2)(x+7)}.$$
 
-#### Example 6
 
-Factorize: $p^2 + 11p + 18$
 
-**Solution:** $p^2 + 11p + 18$
+### Example 5
 
-$$
-= p^2 + 9p + 2p + 18 \quad \because 9 + 2 = 11,\ 9 \times 2 = 18
-$$
+Factorize $x^2-11x+24$.
 
-$$
-= p(p + 9) + 2(p + 9)
-$$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex5.svg" alt="Original textbook example 5 mathematical setup"}
 
-$$
-= (p + 9)(p + 2)
-$$
+**Solution**
 
-In all quadratic trinomials factorized so far, the coefficient of $x^2$ was $1$. We will now consider cases where the coefficient of $x^2$ is not $1$.
+Factors of 24 with sum $-11$ are $-8,-3$. $$\boxed{(x-8)(x-3)}.$$
 
-#### Example 7
 
-Factorize: $2x^2 + 17x + 26$
 
-**Solution:**
+### Example 6
 
-**Step – I:** Multiply the coefficient of $x^2$ with constant term. i.e.,
+Factorize $p^2+11p+18$.
 
-$$
-2 \times 26 = 52
-$$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex6.svg" alt="Original textbook example 6 mathematical setup"}
 
-**Step – II:** List all the factors of $52$:
+**Solution**
 
-$1, 52$  
-$-1, -52$  
-$2, 26$  
-$-2, -26$  
-$4, 13$  
-$-4, -13$
+Factors of 18 with sum 11 are 9 and 2. $$\boxed{(p+9)(p+2)}.$$
 
-> **Remember!**  
-> An expression having degree $2$ is called a quadratic expression.
 
-**Step – III:** Sum of factors equals middle term ($17$)
 
-$1 + 52 = 53$  
-$-1 - 52 = -53$  
-$2 + 26 = 28$  
-$-2 - 26 = -28$  
-$4 + 13 = 17$  
-$-4 - 13 = -17$
+:::practice-question{group="exercise-4-1" number="3"}
 
-> **Try Yourself!**  
-> Factorize the following expressions:  
-> (i) $x^2 + 7x - 18$  
-> (ii) $t^2 - 5t - 24$  
-> (iii) $6y^2 - y - 12$
 
-**Step – IV:** Change the middle term in the given expression
+When $a\ne1$, the sum/product conditions become $m+n=b,\ mn=ac$. Split the middle term and group into two pairs. The shared binomial is the desired factor.
 
-$$
-2x^2 + 17x + 26
-$$
 
-$$
-= 2x^2 + 4x + 13x + 26
-$$
+![Split the middle coefficient b into m and n with sum b, product ac](/academy/9th/math/04-factorization/figures/split-middle.svg)
 
-**Step – V:** Take common from first two terms and last two terms
 
-$$
-= 2x(x + 2) + 13(x + 2)
-$$
 
-**Step – VI:** Again, take common from both terms
+### Example 7
 
-$$
-= (x + 2)(2x + 13)
-$$
+Factorize $2x^2+17x+26$.
 
-#### Example 8
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex7.svg" alt="Original textbook example 7 mathematical setup"}
 
-Factorize: $3x^2 - 4x - 4$
+**Solution**
 
-**Solution:** $3x^2 - 4x - 4$
+Product $ac=52$; 4 and 13 multiply to 52 and add to 17. $$2x^2+4x+13x+26=2x(x+2)+13(x+2)=\boxed{(x+2)(2x+13)}.$$
 
-$$
-= 3x^2 + 2x - 6x - 4 \quad \because 2 \times (-6) = -12,\ +2 - 6 = -4
-$$
 
-$$
-= x(3x + 2) - 2(3x + 2)
-$$
 
-$$
-= (3x + 2)(x - 2)
-$$
+### Example 8
 
-## EXERCISE 4.1
+Factorize $3x^2-4x-4$.
 
-1. Factorize by identifying common factors.  
-   (i) $6x + 12$ (ii) $15y^2 + 20y$ (iii) $-12x^2 - 3x$  
-   (iv) $4a^2b + 8ab^2$ (v) $xy - 3x^2 + 2x$ (vi) $3a^2b - 9ab^2 + 15ab$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex8.svg" alt="Original textbook example 8 mathematical setup"}
 
-2. Factorize:  
-   (i) $5x + 15$ (ii) $x^2 + 4x + 3$ (iii) $x^2 + 6x + 8$  
-   (iv) $x^2 + 4x + 4$
+**Solution**
 
-3. Factorize:  
-   (i) $x^2 + x - 12$ (ii) $x^2 + 7x + 10$ (iii) $x^2 - 6x + 8$  
-   (iv) $x^2 - x - 56$ (v) $x^2 - 10x - 24$ (vi) $y^2 + 4y - 12$  
-   (vii) $y^2 + 13y + 36$ (viii) $x^2 - x - 2$
+Product $-12$; choose 2 and $-6$. $$3x^2+2x-6x-4=x(3x+2)-2(3x+2)=\boxed{(3x+2)(x-2)}.$$
 
-4. Factorize:  
-   (i) $2x^2 + 7x + 3$ (ii) $2x^2 + 11x + 15$ (iii) $4x^2 + 13x + 3$  
-   (iv) $3x^2 + 5x + 2$ (v) $3y^2 - 11y + 6$ (vi) $2y^2 - 5y + 2$  
-   (vii) $4z^2 - 11z + 6$ (viii) $6 + 7x - 3x^2$
+
+
+:::practice-question{group="exercise-4-1" number="4"}

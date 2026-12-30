@@ -2,43 +2,192 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Evaluate without calculator",
-      "parts": []
+      "statement": "Without using a calculator, evaluate the following.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\log_2 18-\\log_2 9$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\log_2 64+\\log_2 2$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac13\\log_3 8-\\log_3 18$"
+        },
+        {
+          "label": "iv",
+          "text": "$2\\log2+\\log25$"
+        },
+        {
+          "label": "v",
+          "text": "$\\frac13\\log_4 64+2\\log_5 25$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\log_3 12+\\log_3 0.25$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-evaluate.svg",
+        "alt": "evaluate question setup"
+      }
     },
     {
       "number": 2,
-      "statement": "Write as a single logarithm",
-      "parts": []
+      "statement": "Write the following as a single logarithm.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\frac12\\log25+2\\log3$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\log9-\\log\\frac13$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\log_5 b^2\\cdot\\log_a 5^3$"
+        },
+        {
+          "label": "iv",
+          "text": "$2\\log_3x+\\log_3y$"
+        },
+        {
+          "label": "v",
+          "text": "$4\\log_5x-\\log_5y+\\log_5z$"
+        },
+        {
+          "label": "vi",
+          "text": "$2\\ln a+3\\ln b-4\\ln c$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-combine.svg",
+        "alt": "combine question setup"
+      }
     },
     {
       "number": 3,
-      "statement": "Expand using laws of logarithms",
-      "parts": []
+      "statement": "Expand the following using laws of logarithms.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\log\\left(\\frac{11}5\\right)$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\log_5\\sqrt{8a^6}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\ln\\left(\\frac{a^2b}c\\right)$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\log\\left(\\frac{xy}z\\right)^{1/9}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\ln\\sqrt[3]{16x^3}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\log_2\\left(\\frac{1-a}b\\right)^5$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-expand.svg",
+        "alt": "expand question setup"
+      }
     },
     {
       "number": 4,
-      "statement": "Find x",
-      "parts": []
+      "statement": "Find the value of $x$ in each equation.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\log2+\\log x=1$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\log_2x+\\log_2 8=5$"
+        },
+        {
+          "label": "iii",
+          "text": "$81^x=243^{x+2}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\left(\\frac1{27}\\right)^{x-6}=27$"
+        },
+        {
+          "label": "v",
+          "text": "$\\log(5x-10)=2$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\log_2(x+1)-\\log_2(x-4)=2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-equations.svg",
+        "alt": "equations question setup"
+      }
     },
     {
       "number": 5,
-      "statement": "Use log table",
-      "parts": []
+      "statement": "Find the values of the following with the help of the logarithm table.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\frac{3.68\\times4.21}{5.234}$"
+        },
+        {
+          "label": "ii",
+          "text": "$4.67\\times2.11\\times2.397$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac{(20.46)^2(2.4122)}{754.3}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\frac{\\sqrt[3]{9.364}\\times21.64}{3.21}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-table-values.svg",
+        "alt": "table values question setup"
+      }
     },
     {
       "number": 6,
-      "statement": "Earthquake magnitude problem",
-      "parts": []
+      "statement": "The formula for earthquake magnitude is $M=\\log_{10}(A/A_0)$. If amplitude $A=10000$ and reference amplitude $A_0=10$, find magnitude.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-quake.svg",
+        "alt": "quake question setup"
+      }
     },
     {
       "number": 7,
-      "statement": "Investment doubling problem",
-      "parts": []
+      "statement": "Abdullah invested Rs. 100,000 in a savings scheme at 5% per annum, modelled by $y=100000(1.05)^t$ for $t\\ge0$. After how many years will the investment double?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-investment.svg",
+        "alt": "investment question setup"
+      }
     },
     {
       "number": 8,
-      "statement": "Temperature decrease with altitude",
-      "parts": []
+      "statement": "Huria is hiking up a mountain where temperature decreases by 3% per 100 m in altitude. With initial temperature $T_i=20^\\circ C$, use $T=T_i(0.97)^{h/100}$ to calculate temperature at 500 m.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-mountain.svg",
+        "alt": "mountain question setup"
+      }
     }
   ]
 }

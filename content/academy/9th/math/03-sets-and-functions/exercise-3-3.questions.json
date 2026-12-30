@@ -2,8 +2,125 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Relations and functions questions as provided in your paste.",
-      "parts": []
+      "statement": "For $A=\\{1,2,3,4\\}$, find each relation in A and state its domain and range.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\{(x,y):y=x\\}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\{(x,y):y+x=5\\}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\{(x,y):x+y<5\\}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\{(x,y):x+y>5\\}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-relation.svg",
+        "alt": "relation question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Which of the following four diagrams represent functions, and of which type?",
+      "parts": [
+        {
+          "label": "1",
+          "text": "Figure (1)"
+        },
+        {
+          "label": "2",
+          "text": "Figure (2)"
+        },
+        {
+          "label": "3",
+          "text": "Figure (3)"
+        },
+        {
+          "label": "4",
+          "text": "Figure (4)"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-function-maps.svg",
+        "alt": "function maps question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "If $g(x)=3x+2$ and $h(x)=x^2+1$, find:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$g(0)$"
+        },
+        {
+          "label": "ii",
+          "text": "$g(-3)$"
+        },
+        {
+          "label": "iii",
+          "text": "$g(2/3)$"
+        },
+        {
+          "label": "iv",
+          "text": "$h(1)$"
+        },
+        {
+          "label": "v",
+          "text": "$h(-4)$"
+        },
+        {
+          "label": "vi",
+          "text": "$h(-1/2)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-evaluate.svg",
+        "alt": "evaluate question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Given $f(x)=ax+b+1$, $f(3)=8$, $f(6)=14$, find $a,b$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-linear-fit.svg",
+        "alt": "linear fit question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Given $g(x)=ax+b+5$, $g(-1)=0$, $g(2)=10$, find $a,b$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-linear-fit2.svg",
+        "alt": "linear fit2 question setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "For $f(x)=5x+2$, if $f(x)=32$, find $x$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-inverse-input.svg",
+        "alt": "inverse input question setup"
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Given $f(x)=cx^2+d$, $f(1)=6$, $f(-2)=10$, find $c,d$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-quadratic-fit.svg",
+        "alt": "quadratic fit question setup"
+      }
     }
   ]
 }

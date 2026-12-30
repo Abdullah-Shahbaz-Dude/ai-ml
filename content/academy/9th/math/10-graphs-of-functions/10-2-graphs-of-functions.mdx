@@ -1,232 +1,146 @@
 ---
-title: "10.2 Exponential Growth/Decay and Applications"
-description: "Growth/decay graphs, gradients by tangents, real-life applications, REVIEW EXERCISE 10."
+title: "10.2 Exponential Growth/Decay of a Practical Phenomenon through its Graph"
+description: "Original graphing explanation and worked solution."
 order: 2
+reference: "Grade 9 Mathematics Unit 10, printed pages 185–199"
 ---
 
 ## 10.2 Exponential Growth/Decay of a Practical Phenomenon through its Graph
 
-Exponential growth and decay are widely observed in real-world phenomenon and their graphical representations offer critical insights into these processes. In exponential growth, such as population expansion, compound interest in finance or the spread of infectious diseases, the graph starts slowly but accelerates rapidly as time progresses. The curve increases steeply, showcasing how growth becomes more pronounced with time due to constant proportional changes. Conversely, in exponential decay, observed in cooling of objects or depreciation of assets, the graph starts high and decreases sharply before levelling off, indicating a gradual reduction over time. These graphs are essential for interpreting trends, making predictions and informing decision-making in diverse fields.
+![A growing curve and a decreasing curve show repeated proportional changes.](/academy/9th/math/10-graphs-of-functions/figures/growth-decay.svg)
 
-#### Example 12
+An exponential model has constant proportional change over equal time intervals, not constant absolute change. In a positive growth model $P=P_0e^{kt}$, $k>0$ gives increasing values; in a decay model $k<0$. When a model is used for people, round approximate counts responsibly and avoid presenting the model as a guaranteed prediction.
 
-The population of a village was $753$ in $2010$. If the population grows according to the equation $p = 753e^{0.03t}$, where $p$ is the number of persons in the population at time $t$,
+### Example 12
 
-(a) Graph the population equation for $t = 0$ (in $2010$) to $t = 30$ (in $2040$).  
-(b) From the graph, estimate the population (i) in $2020$ and (ii) in $2030$.
+A village population was 753 in 2010; $p=753e^{0.03t}$. Plot for $0\le t\le30$ and estimate population in 2020 and 2030.
 
-**Solution:** (a) The general shape of the exponential is known; however, since the graph is being used for estimations, an accurate graph over the required interval, $t = 0$ to $t = 30$, is required.
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-12-prompt.svg" alt="Blank coordinate grid and given function for Example 12."}
 
-Calculate a table of values for different time periods and sketched in below figure:
+**Solution**
 
-| $t$ | $p$ |
-| --- | --- |
-| $0$ | $753$ |
-| $5$ | $874.9$ |
-| $10$ | $1016.4$ |
-| $15$ | $1180.9$ |
-| $20$ | $1372.1$ |
-| $25$ | $1594.1$ |
-| $30$ | $1852.1$ |
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-*[Graph of population growth over time]*
+| x | Population |
+|---|---|
+| 0 | 753 |
+| 5 | 874.9 |
+| 10 | 1016 |
+| 15 | 1181 |
+| 20 | 1372 |
+| 25 | 1594 |
+| 30 | 1852 |
 
-(b) From graph,  
-(i) In $2020$ ($t = 10$) the population is $1016$ persons.  
-(ii) In $2030$ ($t = 20$) the population is $1372$ persons.
+![Calculated graph of p = 753e^(0.03t)](/academy/9th/math/10-graphs-of-functions/figures/example-12-solution.svg)
+
+In 2020, $t=10$ gives approximately 1016 people; in 2030, $t=20$ gives about 1372 people.
+
+
+:::practice-question{group="exercise-10-2" number="3"}
 
 ### 10.2.1 Gradients of Curves by Drawing Tangents
 
-The gradient or slope of a graph at any point is equal to the gradient of the tangent to the curve at that point. Remember that a tangent is a line that just touches a curve only at one point (and doesn't cross it).
+![A secant line through two points and a local tangent at one point.](/academy/9th/math/10-graphs-of-functions/figures/local-tangent.svg)
 
-The gradient between two points is defined as:
+A tangent line follows the direction of a smooth curve at a chosen point. It need not merely touch without crossing, particularly on cubic curves. To estimate gradient, draw the tangent, select two clearly separated points on that line, and calculate
 
-$$
-\text{Gradient} = \dfrac{\text{Change in } y}{\text{Change in } x} = \dfrac{\Delta y}{\Delta x} = \dfrac{y_2 - y_1}{x_2 - x_1}
-$$
+$$m=\frac{y_2-y_1}{x_2-x_1}.$$
 
-#### Example 13
+Pick the points on the straight tangent, not two arbitrary points on the curve.
 
-Sketch the graph of $y = x^2 - 3x - 2$ for values of $x$ from $-8$ to $8$, draw a tangent line at $x = -6$ and determine the gradient.
+### Example 13
 
-**Solution:** Calculate the $y$-values for given values of $x$. The results are given in the table and sketched in below figure:
+Sketch $y=x^2-3x-2$ for $-8\le x\le8$, draw tangent at $x=-6$ and calculate gradient.
 
-| $x$ | $-8$ | $-6$ | $-4$ | $-2$ | $0$ | $2$ | $4$ | $6$ | $8$ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| $y$ | $86$ | $52$ | $26$ | $8$ | $-2$ | $-4$ | $2$ | $16$ | $38$ |
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-13-prompt.svg" alt="Blank coordinate grid and given function for Example 13."}
 
-*[Graph of $y = x^2 - 3x - 2$ with a tangent line at $x=-6$]*
+**Solution**
 
-Consider two points $(-3, 10)$ and $(-7, 70)$ on the tangent line.
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-So, $\text{gradient} = \dfrac{70 - 10}{-7 + 3} = -15$. Since the gradient is negative, this indicates that the height of the graph decreases as the value of $x$ increases.
+| x | y |
+|---|---|
+| -8 | 86 |
+| -6 | 52 |
+| -4 | 26 |
+| -2 | 8 |
+| 0 | -2 |
+| 2 | -4 |
+| 4 | 2 |
+| 6 | 16 |
+| 8 | 38 |
 
-### 10.2.2 Applications of Graph in Real-Life
+![Calculated graph of y = x² − 3x − 2](/academy/9th/math/10-graphs-of-functions/figures/example-13-solution.svg)
 
-Applying concepts of sketching and interpreting graphs to real-life problems enables individuals to visualize and analyse complex relationships, make informed decisions and optimize solutions. In tax payment scenarios, graphing concepts help identify optimal income levels, tax brackets, and liability. In income and salary problems, graphing facilitates analysis of compensation packages and income growth. By sketching salary against experience, patterns or anomalies in compensation structures become apparent. In cost and profit analysis, graphing enables businesses to visualize cost-profit relationships, determine break-even points, and optimize production levels.
+At $x=-6$, the point is $(-6,52)$. Draw a tangent through that point. Its equation is $y=-15x-38$; using two points on the tangent $(-7,67),(-3,7)$, slope $(7-67)/(-3+7)=-15$. The textbook’s printed pair lies on a parallel offset line; the intended slope is correct. An algebraic check: subtract the tangent from the curve; $x^2-3x-2-(-15x-38)=(x+6)^2$. They have a repeated intersection at $x=-6$.
 
-#### Example 14
 
-Majid's salary $S(x)$ in rupees is based on the following formula:
+:::practice-question{group="exercise-10-2" number="1"}
 
-$$
-S(x) = 25000+1500x
-$$
+:::practice-question{group="exercise-10-2" number="2"}
 
-where $x$ is the number of years he worked. Sketch and interpret the graph of salary function for $0 \le x \le 10$.
+### 10.2.2 Applications of Graphs in Real Life
 
-**Solution:** Table values and graph are given below:
+![Cost and revenue intersect at the point where profit is zero.](/academy/9th/math/10-graphs-of-functions/figures/break-even.svg)
 
-| $x$ | $S(x)$ |
-| --- | --- |
-| $0$ | $25000$ |
-| $2$ | $28000$ |
-| $4$ | $31000$ |
-| $6$ | $34000$ |
-| $8$ | $37000$ |
-| $10$ | $40000$ |
+A graph can visualize changes in salary, costs, revenue, demand and supply. Read the physical or business meaning of each axis. Profit is revenue minus cost; break-even occurs where the two curves intersect. A model is only justified over its stated domain.
 
-Majid's salary increases linearly with years of service and rises by Rs. $1500$ for every year.
+### Example 14
 
-#### Example 15
+Majid earns $S(x)=25000+1500x$ rupees, where x is years worked. Sketch and interpret for $0\le x\le10$.
 
-A company manufactures footballs. The cost of manufacturing $x$ footballs is $C(x) = 90,000 + 600x$. The revenue from selling $x$ footballs is $R(x) = 1,800x$. Find the break-even point and determine the profit or loss when $200$ footballs are sold. Draw the graphs of both the functions and identify the break-even point.
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-14-prompt.svg" alt="Blank coordinate grid and given function for Example 14."}
 
-**Solution:** Given that
+**Solution**
 
-Cost function: $C(x) = 90,000 + 600x$  
-Revenue function: $R(x) = 1,800x$
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-The break-even point occurs when $R(x) = C(x)$
+| x | Salary (Rs) |
+|---|---|
+| 0 | 2.5e+04 |
+| 2 | 2.8e+04 |
+| 4 | 3.1e+04 |
+| 6 | 3.4e+04 |
+| 8 | 3.7e+04 |
+| 10 | 4e+04 |
 
-$$
-1800x = 90000 + 600x
-$$
+![Calculated graph of S = 25000 + 1500x](/academy/9th/math/10-graphs-of-functions/figures/example-14-solution.svg)
 
-$$
-1200x = 90000
-$$
+Starting salary is Rs 25,000. Each additional year adds Rs 1,500; at ten years salary is Rs 40,000.
 
-$$
-\Rightarrow x = \dfrac{90000}{1200} = 75
-$$
 
-So, at the break-even point, $75$ footballs are produced or sold.
+:::practice-question{group="exercise-10-2" number="5"}
 
-Next, we find the profit for $150$ footballs
+### Example 15
 
-When $x = 150$, revenue:
+Football manufacturer: $C(x)=90000+600x$, $R(x)=1800x$. Find break-even, profit/loss when 200 footballs are sold, and identify break-even graphically.
 
-$$
-R(150) = 1,800(150) = \text{Rs. } 270,000
-$$
+:::question-visual{src="/academy/9th/math/10-graphs-of-functions/figures/example-15-prompt.svg" alt="Blank coordinate grid and given function for Example 15."}
 
-and $C(150) = 90,000 + 600(150) = \text{Rs. } 180,000$
+**Solution**
 
-Now profit: $P(x) = R(x) - C(x)$
+Choose input values in the stated domain, substitute into the formula and mark the resulting ordered pairs.
 
-Substitute $x = 150$
-
-$$
-P(150) = R(150) - C(150) = \text{Rs. } 270,000 - \text{Rs. } 180,000 = \text{Rs. } 90,000
-$$
-
-Thus, a company earns a profit of Rs. $90,000$ when selling $150$ footballs.
-
-Table values and graph are given below:
-
-| $x$ | $C(x)$ | $R(x)$ |
+| x | Cost (Rs) | Revenue (Rs) |
 | --- | --- | --- |
-| $0$ | $90000$ | $0$ |
-| $30$ | $108000$ | $54000$ |
-| $60$ | $126000$ | $108000$ |
-| $90$ | $144000$ | $162000$ |
-| $120$ | $162000$ | $216000$ |
-| $150$ | $180000$ | $270000$ |
-| $180$ | $198000$ | $324000$ |
-| $210$ | $216000$ | $378000$ |
+| 0 | 90000 | 0 |
+| 30 | 108000 | 54000 |
+| 60 | 126000 | 108000 |
+| 90 | 144000 | 162000 |
+| 120 | 162000 | 216000 |
+| 150 | 180000 | 270000 |
+| 180 | 198000 | 324000 |
+| 210 | 216000 | 378000 |
 
-## REVIEW EXERCISE 10
+![Calculated graph of C = 90000 + 600x; R = 1800x](/academy/9th/math/10-graphs-of-functions/figures/example-15-solution.svg)
 
-1. Four options are given against each statement. Encircle the correct option.
+The intersection is found by $90000+600x=1800x$, so $x=75$, with both amounts Rs 135,000. At the **asked** 200 footballs, revenue is Rs 360,000 and cost Rs 210,000; profit is Rs 150,000. The source solution instead uses 150 footballs, whose profit is Rs 90,000.
 
-   (i) $x = 5$ represents:  
-   (a) $x$-axis  
-   (b) $y$-axis  
-   (c) line $\parallel$ to $x$-axis  
-   (d) line $\parallel$ to $y$-axis
 
-   (ii) Slope of the line $y = 5x + 3$ is:  
-   (a) $3$  
-   (b) $-3$  
-   (c) $5$  
-   (d) $\dfrac{1}{5}$
+:::practice-question{group="exercise-10-2" number="4"}
 
-   (iii) The $y$- intercepts of $y = -2x - 1$ is:  
-   (a) $-2$  
-   (b) $2$  
-   (c) $-1$  
-   (d) $1$
+:::practice-question{group="exercise-10-2" number="6"}
 
-   (iv) The graph of $y = x^3$, cuts the $x$-axis at:  
-   (a) $x = 0$  
-   (b) $x = 1$  
-   (c) $x = -1$  
-   (d) $x = 2$
+:::practice-question{group="exercise-10-2" number="7"}
 
-   (v) The graph of $3^x$ represents:  
-   (a) growth  
-   (b) decay  
-   (c) both (a)and(b)  
-   (d) a line
-
-   (vi) The graph of $y = -x^2 + 5$ opens:  
-   (a) upward  
-   (b) downward  
-   (c) left side  
-   (d) right side
-
-   (vii) The graph of $y = x^2 - 9$ opens:  
-   (a) upward  
-   (b) downward  
-   (c) left side  
-   (d) right side
-
-   (viii) $y = 5^x$ is _________ function.  
-   (a) linear  
-   (b) quadratic  
-   (c) cubic  
-   (d) exponential
-
-   (ix) Reciprocal function is:  
-   (a) $y = 7^x$  
-   (b) $y = \dfrac{2}{x}$  
-   (c) $y = 2x^2$  
-   (d) $y = 5x^3$
-
-   (x) $y = -3x^3 + 7$ is _________ function.  
-   (a) exponential  
-   (b) cubic  
-   (c) linear  
-   (d) reciprocal
-
-2. Plot the graph of the following functions:  
-   (i) $y = 3^{-x}$ for $x$ from $-2$ to $4$  
-   (ii) $y = \dfrac{2}{x}, x \neq 0$
-
-3. Sales for a new magazine are expected to grow according to the equation:  
-   $S = 200000 (1 - e^{-0.05t})$, where $t$ is given in weeks.  
-   (a) Plot graph of sales for the first $50$ weeks.  
-   (b) Calculate the number of magazines sold, when $t = 5$ and $t = 35$.
-
-4. Plot the graph of following for $x$ from $-5$ to $5$:  
-   (i) $y = x^2 - 3$  
-   (ii) $y = 15 - x^2$
-
-5. Plot the graph of $y = \dfrac{1}{2}(x + 4)(x - 1)(x - 3)$ for $x$ from $-5$ to $4$.
-
-6. The supply and demand functions for a particular market are given by the equations:  
-   $P_s = Q^2 + 5$ and $P_d = Q^2 - 10Q$, where $P$ represents price and $Q$ represents quantity,  
-   Sketch the graph of each function over the interval $Q = -20$ to $Q = 20$.
-
-7. A television manufacturer company make $40$ inches LEDs. The cost of manufacturing $x$ LEDs is $C(x) = 60,000 + 250x$ and the revenue from selling $x$ LEDs is $R(x) = 1200x$. Find the break-even point and find the profit or loss when $100$ LEDs are sold. Identify the break-even point graphically.
+:::practice-question{group="exercise-10-2" number="8"}

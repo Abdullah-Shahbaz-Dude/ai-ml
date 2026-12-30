@@ -2,8 +2,205 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Trigonometric ratios questions as provided in your paste.",
-      "parts": []
+      "statement": "For each of the following right-angled triangles, find the trigonometric ratios.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\sin\\theta$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\cos\\theta$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\tan\\theta$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\sec\\theta$"
+        },
+        {
+          "label": "v",
+          "text": "$\\csc\\theta$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\cot\\phi$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\tan\\phi$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\csc\\phi$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\sec\\phi$"
+        },
+        {
+          "label": "x",
+          "text": "$\\cos\\phi$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/q62-1.svg",
+        "alt": "q62 1 unsolved setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "For the following right-angled triangle $ABC$, find the trigonometric ratios for which $m\\angle A=\\phi$ and $m\\angle C=\\theta$.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\sin\\theta$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\cos\\theta$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\tan\\theta$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\sin\\phi$"
+        },
+        {
+          "label": "v",
+          "text": "$\\cos\\phi$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\tan\\phi$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/q62-2.svg",
+        "alt": "q62 2 unsolved setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Considering the adjoining triangle $ABC$, verify that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\sin\\theta\\csc\\theta=1$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\cos\\theta\\sec\\theta=1$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\tan\\theta\\cot\\theta=1$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/q62-3.svg",
+        "alt": "q62 3 unsolved setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Fill in the blanks.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\sin30^\\circ=\\sin(90^\\circ-60^\\circ)=\\underline{\\quad}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\cos30^\\circ=\\cos(90^\\circ-60^\\circ)=\\underline{\\quad}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\tan30^\\circ=\\tan(90^\\circ-60^\\circ)=\\underline{\\quad}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\tan60^\\circ=\\tan(90^\\circ-30^\\circ)=\\underline{\\quad}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\sin60^\\circ=\\sin(90^\\circ-30^\\circ)=\\underline{\\quad}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\cos60^\\circ=\\cos(90^\\circ-30^\\circ)=\\underline{\\quad}$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\sin45^\\circ=\\sin(90^\\circ-45^\\circ)=\\underline{\\quad}$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\tan45^\\circ=\\tan(90^\\circ-45^\\circ)=\\underline{\\quad}$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\cos45^\\circ=\\cos(90^\\circ-45^\\circ)=\\underline{\\quad}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/q62-4.svg",
+        "alt": "q62 4 unsolved setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "In a right angled triangle $ABC$, $m\\angle B=90^\\circ$ and $C=60^\\circ$. Also $\\sin m\\angle A=a/b$, then find the following trigonometric ratios:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\frac{mBC}{mAB}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\cos60^\\circ$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\tan60^\\circ$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\csc(\\pi/3)$"
+        },
+        {
+          "label": "v",
+          "text": "$\\cot60^\\circ$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\sin30^\\circ$"
+        },
+        {
+          "label": "vii",
+          "text": "$\\cos30^\\circ$"
+        },
+        {
+          "label": "viii",
+          "text": "$\\tan(\\pi/6)$"
+        },
+        {
+          "label": "ix",
+          "text": "$\\sec30^\\circ$"
+        },
+        {
+          "label": "x",
+          "text": "$\\cot30^\\circ$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/06-trigonometry/figures/q62-5.svg",
+        "alt": "q62 5 unsolved setup"
+      }
     }
   ]
 }

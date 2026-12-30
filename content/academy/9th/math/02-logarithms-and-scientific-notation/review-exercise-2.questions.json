@@ -2,8 +2,238 @@
   "questions": [
     {
       "number": 1,
-      "statement": "MCQ: The standard form of 5.2 \\times 10^6 is (options a-d).",
-      "parts": []
+      "statement": "Choose the correct option.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "The ordinary form of $5.2\\times10^6$ is: (a) 52000; (b) 520000; (c) 5200000; (d) 52000000."
+        },
+        {
+          "label": "ii",
+          "text": "Scientific notation of 0.00034: (a) $3.4\\times10^3$; (b) $3.4\\times10^{-4}$; (c) $3.4\\times10^4$; (d) $3.4\\times10^{-3}$."
+        },
+        {
+          "label": "iii",
+          "text": "The base of common logarithm is: (a) 2; (b) 10; (c) 5; (d) e."
+        },
+        {
+          "label": "iv",
+          "text": "$\\log_2 2^3=$ (a) 1; (b) 2; (c) 5; (d) 3."
+        },
+        {
+          "label": "v",
+          "text": "$\\log100=$ (a) 2; (b) 3; (c) 10; (d) 1."
+        },
+        {
+          "label": "vi",
+          "text": "If $\\log2=0.3010$, then $\\log200$ is: (a) 1.3010; (b) 0.6010; (c) 2.3010; (d) 2.6010."
+        },
+        {
+          "label": "vii",
+          "text": "$\\log0=$ (a) positive; (b) negative; (c) zero; (d) undefined."
+        },
+        {
+          "label": "viii",
+          "text": "$\\log10000=$ (a) 2; (b) 3; (c) 4; (d) 5."
+        },
+        {
+          "label": "ix",
+          "text": "$\\log5+\\log3=$ (a) $\\log0$; (b) $\\log2$; (c) $\\log(5/3)$; (d) $\\log15$."
+        },
+        {
+          "label": "x",
+          "text": "$3^4=81$ in logarithmic form: (a) $\\log_3 4=81$; (b) $\\log_4 3=81$; (c) $\\log_3 81=4$; (d) $\\log_4 81=3$."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-mcq.svg",
+        "alt": "review mcq question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Express in scientific notation.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "0.000567"
+        },
+        {
+          "label": "ii",
+          "text": "734"
+        },
+        {
+          "label": "iii",
+          "text": "$0.33\\times10^3$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-scientific.svg",
+        "alt": "review scientific question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Express in ordinary notation.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$2.6\\times10^3$"
+        },
+        {
+          "label": "ii",
+          "text": "$8.794\\times10^{-4}$"
+        },
+        {
+          "label": "iii",
+          "text": "$6\\times10^{-6}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-ordinary.svg",
+        "alt": "review ordinary question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Express each in logarithmic form.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$3^7=2187$"
+        },
+        {
+          "label": "ii",
+          "text": "$a^b=c$"
+        },
+        {
+          "label": "iii",
+          "text": "$12^2=144$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-exp.svg",
+        "alt": "review exp question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Express each in exponential form.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\log_4 8=x$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\log_9 729=3$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\log_4 1024=5$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-log.svg",
+        "alt": "review log question setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Find the value of $x$.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\log_9x=0.5$"
+        },
+        {
+          "label": "ii",
+          "text": "$(1/9)^{3x}=27$"
+        },
+        {
+          "label": "iii",
+          "text": "$(1/32)^{2x}=64$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-x.svg",
+        "alt": "review x question setup"
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Write as a single logarithm.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$7\\log x-3\\log y^2$"
+        },
+        {
+          "label": "ii",
+          "text": "$3\\log4-\\log32$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac13(\\log_5 8+\\log_5 27)-\\log_5 3$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-combine.svg",
+        "alt": "review combine question setup"
+      }
+    },
+    {
+      "number": 8,
+      "statement": "Expand using laws of logarithms.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\log(xyz^6)$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\log_3\\sqrt[6]{m^5n^3}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\log\\sqrt{8x^3}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-expand.svg",
+        "alt": "review expand question setup"
+      }
+    },
+    {
+      "number": 9,
+      "statement": "Find the values using the logarithm table.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\sqrt[3]{68.24}$"
+        },
+        {
+          "label": "ii",
+          "text": "$319.8\\times3.543$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac{36.12\\times750.9}{113.2\\times9.98}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-tables.svg",
+        "alt": "review tables question setup"
+      }
+    },
+    {
+      "number": 10,
+      "statement": "In 2016 the population of a city was 22 million, growing at 2.5% per year. The model $p(t)=22(1.025)^t$ gives population in millions, $t$ years after 2016. Determine which year reaches 35 million, rounded to nearest year.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-review-population.svg",
+        "alt": "review population question setup"
+      }
     }
   ]
 }

@@ -1,316 +1,128 @@
 ---
 title: "12.1 Ungrouped and Grouped Data"
-description: "Information handling, discrete and continuous data, frequency distribution; Example 1."
+description: "Original statistical explanation and worked calculations."
 order: 1
+reference: "Grade 9 Mathematics Unit 12, printed pages 215–242"
 ---
-
-## Students' Learning Outcomes
-
-At the end of the unit, the students will be able to:
-
-- Construct a grouped frequency table, histogram (with unequal class interval) and frequency polygon.
-- Calculate the mean, modal class and median of a grouped frequency distribution.
-- Solve real life situations involving mean, weighted mean, median and mode for given data (such as allocation of funds in different projects, forecasting future demographics, marketing, forecasting government budgets).
-
-## INTRODUCTION
-
-Before knowing about information let us think how can we answer the question like how many students were there in each class of a particular school. How many patients visited in a hospital within a particular week.
-
-To answer these questions, we need to have quantitative information and it can be obtained by counting.
-
-It should be kept in mind that simple numbers $85, 96, 70, 80, 73, 70, 65, 83, 89,75$ are not data but if we say that the above data indicates the marks of students of different classes, the above figures are considered as data and have precise meaning.
-
-Hence, to know about something is known as "Information" and to represent that information in a manageable way so that useful conclusions can be drawn is called information handling. So, the collection of meaningful information in the form of facts and numerical figures is known as data.
-
-The numerical figures are obtained from any field of study e. g., the mass of the students of your class, the number of pair of shoes sold by a shopkeeper in a month etc. Data can be obtained from existing sources i.e., office records, published papers or the same can be obtained directly from the field according to needs.
-
-> **History**  
-> In statistics, information handling is also known as data handling. "Data Handling" plays vital role to represent the information in a manageable way.  
-> The word "Data Handling" was first used by Sir Ronald Fisher.  
-> Sir Ronald Aylmer Fisher  
-> ($17$ February $1890$ – $29$ July $1962$)
 
 ## Information Handling
 
-Information handling is the process of collecting, organizing, summarizing, analyzing and interpreting numerical data.
-
-Data is further classified into two categories.
-
-(i) **Discrete data:** It can take only some specific values. whole numbers are used to write discrete data. e.g., number of books sold by a shopkeeper, number of patients visited a hospital in a week etc. This data is only obtained by counting.
-
-(ii) **Continuous data:** It can take every possible value in a given interval. Decimal numbers are used to write continuous data. The data is only obtained by measuring e.g., the mass of students in class i.e., $28.5$ kg, $26.5$ kg, $27.5$ kg etc.
+Statistics is the process of collecting, organizing, summarizing, analyzing and interpreting data. Use discrete data for counted outcomes (number of calls, heads), continuous data for measured quantities (mass or height).
 
 ## 12.1 Ungrouped and Grouped Data
 
-Data which is not arranged in any systematic order (groups or classes) is called ungrouped data. For example, the number of toys sold by a shopkeeper in a month is given below:
+A raw list preserves every observation but makes patterns harder to see. Grouping assigns each observation exactly once to a class. Consider the textbook's thirty sales counts:
 
-$10, 5, 8, 12, 15, 20, 25, 30, 23, 15, 23, 21, 18, 15, 17, 23, 22, 15, 20, 21, 24, 18, 16, 21, 23, 21, 17, 19, 21, 23$. This data is called ungrouped data.
+10, 5, 8, 12, 15, 20, 25, 30, 23, 15, 23, 21, 18, 15, 17, 23, 22, 15, 20, 21, 24, 18, 16, 21, 23, 21, 17, 19, 21, 23.
 
-If we arrange the above given data in groups or classes, then it is called grouped data.
+![Repeated raw observations become counts in adjacent class intervals.](/academy/9th/math/12-statistics/figures/toy-raw-grouped.svg)
 
-> **Do you know?**  
-> Ungrouped data is also known as raw data.
-
-| Classes | Tally marks | No. of toys sold |
-| --- | --- | --- |
-| $5$ – $9$ | $\|\|$ | $2$ |
-| $10$ – $14$ | $\|\|$ | $2$ |
-| $15$ – $19$ | $\cancel{\|\|\|\|}$ $\cancel{\|\|\|\|}$ | $10$ |
-| $20$ – $24$ | $\cancel{\|\|\|\|}$ $\cancel{\|\|\|\|}$ $\|\|\|$ | $14$ |
-| $25$ – $29$ | $\|$ | $1$ |
-| $30$ – $34$ | $\|$ | $1$ |
-
-In above grouped data, $5, 10, 15, 20, 25$ and $30$ are lower class limits and $9, 14, 19, 24, 29$ and $34$ are upper class limits.
-
-> **Teachers' note!**  
-> By using more examples, clear the concept of grouped data and ungrouped data to the students.
+| Class | Tally | Frequency | Boundaries | Midpoint |
+| --- | --- | --- | --- | --- |
+| 5–9 | ││ | 2 | 4.5–9.5 | 7 |
+| 10–14 | ││ | 2 | 9.5–14.5 | 12 |
+| 15–19 | ││││/ ││││/  | 10 | 14.5–19.5 | 17 |
+| 20–24 | ││││/ ││││/ ││││ | 14 | 19.5–24.5 | 22 |
+| 25–29 | │ | 1 | 24.5–29.5 | 27 |
+| 30–34 | │ | 1 | 29.5–34.5 | 32 |
 
 ### 12.1.1 Frequency Distribution
 
-A distribution or table that represents classes or groups along with their respective class frequencies is called frequency distribution. In other words, the various items of data are classified into certain groups or classes and the number of items lying in each group or class is put against that group or class. The data organised and summarized in this way is known as frequency distribution.
+Choose a number of classes, find the range (greatest minus smallest), then select a width that covers every observation. For integer data, rounding up $(\text{range}+1)/k$ is a reliable rule for k classes. Tally each observation exactly once; the sum of frequencies must equal the sample size.
 
-> **Think!**  
-> If the size of class limits is $6$. The greatest value is $80$ and the smallest value is $25$. Can you find the number of class limits for the data?
+![Adjacent limits are converted to boundaries halfway between measurements.](/academy/9th/math/12-statistics/figures/class-boundaries.svg)
 
-**Formation of Frequency distribution**
+Class limits give the first and last recorded values. For integer data, subtract and add 0.5 to make continuous boundaries. For data already given as adjoining continuous boundaries, do not subtract 0.5 again.
 
-In this method, the raw data or the ungrouped data is presented into a grouped data. Choice is yours to select the number of classes.
+### Example 1
 
-Generally, the size of class limits is determined on the basis of the greatest value, smallest value and the desired number of groups or classes.
+Telephone calls made to 30 teachers: 5, 8, 11, 25, 13, 16, 20, 17, 15, 16, 30, 21, 14, 18, 19, 6, 22, 26, 15, 19, 35, 29, 31, 23, 25, 20, 10, 9, 7, 26. Construct frequency distribution with seven classes.
 
-Following are the major steps to construct frequency distribution:
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-1-prompt.svg" alt="Given source data for Example 1, without computed answer."}
 
-(i) Find the range of the data. Range is the difference between the greatest value and the smallest value i.e., Range $= X_{max} - X_{min}$
+**Solution**
 
-(ii) Find the size of the class by dividing the range by the number of classes or groups you wish to make.
+Range = 35−5=30. To cover all integer values from 5 to 35 in seven classes, choose width 5. Tick each observation once as you tally its class. Boundaries are halfway between adjacent integer limits; subtract/add 0.5.
 
-For example, the greatest value is $136$, the smallest value is $30$ and if we have to make $10$ classes or groups, then the size of class limits is found by the given formula.
+| Class | Tally | Frequency | Boundaries | Midpoint |
+| --- | --- | --- | --- | --- |
+| 5–9 | ││││/  | 5 | 4.5–9.5 | 7 |
+| 10–14 | ││││ | 4 | 9.5–14.5 | 12 |
+| 15–19 | ││││/ │││ | 8 | 14.5–19.5 | 17 |
+| 20–24 | ││││/  | 5 | 19.5–24.5 | 22 |
+| 25–29 | ││││/  | 5 | 24.5–29.5 | 27 |
+| 30–34 | ││ | 2 | 29.5–34.5 | 32 |
+| 35–39 | │ | 1 | 34.5–39.5 | 37 |
 
-$$
-\text{Size of class} = \dfrac{\text{Range}}{\text{Number of classes}} = \dfrac{\text{Greatest Value} - \text{Smallest Value}}{\text{Number of classes}}
-$$
+The total frequency is 30.
 
-$$
-= \dfrac{136 - 30}{10} = \dfrac{106}{10} = 10.6 \approx 11
-$$
+:::practice-question{group="exercise-12-1" number="1"}
 
-So, size of class limits $= 11$
+:::practice-question{group="exercise-12-1" number="2"}
 
-> **Keep in mind!**  
-> The number of times a value occurs in a data is called the frequency of that value. It is denoted by "$f$".
-
-(iii) Prepare four columns.  
-(a) Class limits  
-(b) Tally marks  
-(c) Frequencies  
-(d) Class Boundaries
-
-(iv) Make classes having size of $11$. Start from the smallest value.  
-For example, $30$ – $40$, $41$ – $51$, $52$ – $62$ and so on.
-
-(v) Look for the class in which each element of ungrouped data falls. Draw a small tally mark ($|$) against that class and also tick the element concerned with a sign ($\checkmark$). In this way you can remember that you have counted for the element. Continue this way with the next element that upto the last element of the data set. If $5$ or more tallies appear in any class, mark every $5^{th}$ tally diagonally as $\cancel{\|\|\|\|}$.
-
-(vi) Class boundaries usually are found by the following method:  
-- Chose the upper class limit of the $1^{st}$ class and lower class limit of the $2^{nd}$ class.  
-- Find the difference between these two limits.  
-- The difference is divided by $2$ and subtract it from the lower class limit and add it to the upper class limit.
-
-> **Do you know?**  
-> Class boundaries may also be obtained from the midpoints ($x$) as $\left[x \pm \dfrac{h}{2}\right]$, where $h$ is the difference between any two consecutive values of $x$.
-
-#### Example 1
-
-Following are the number of telephone calls made in a week to $30$ teachers of a high school.
-
-$5$ $8$ $11$ $25$ $13$ $16$ $20$ $17$ $15$ $16$ $30$ $21$ $14$ $18$ $19$  
-$6$ $22$ $26$ $15$ $19$ $35$ $29$ $31$ $23$ $25$ $20$ $10$ $9$ $7$ $26$
-
-Construct a frequency distribution with number of classes $7$.
-
-**Solution:** (i) Find range  
-Greatest value (maximum value) $= 35$, Smallest value (minimum value) $= 5$  
-Range $= X_{max} - X_{min} = 35 - 5 = 30$.
-
-(ii) Size of class limits $= \dfrac{\text{Range}}{\text{Number of classes}} = \dfrac{30}{7} = 4.28 \approx 5$
-
-(iii) Make classes having size $5$. For example, $5$ – $9$, $10$ – $14$, $15$ – $19$ and so on. (see $1^{st}$ column of table: $1$).
-
-(iv) Tally marks are used to count the values, fall in the given class limits. (See $2^{nd}$ column of table: $1$).
-
-(v) Now, count the number of tally marks and write the number as frequency in the third column (see $3^{rd}$ column of table: $1$).
-
-(vi) **Class boundaries**  
-The difference between lower class limit of the second class and upper class limit of the first class is $1$. i.e., $10 - 9 = 1$. Now, divide the difference of the limits by $2$ i.e. $\dfrac{1}{2} = 0.5$.
-
-Lower class boundaries are obtained by "subtracting $0.5$" from the lower class limits.  
-Upper class boundaries are obtained by "adding $0.5$" to the upper class limits.
-
-| Lower class boundaries | Upper class boundaries |
-| --- | --- |
-| $5 - 0.5$ | $9 + 0.5$ |
-| $4.5$ and so on. | $9.5$ and so on. |
-
-(see $4^{th}$ column of the table: $1$)
-
-**Table 1**
-
-| Class limits | Tally marks | Frequency ($f$) | Class Boundaries (C.B) |
-| --- | --- | --- | --- |
-| $5$ – $9$ | $\|\|$ | $5$ | $4.5$ – $9.5$ |
-| $10$ – $14$ | $\|\|\|\|$ | $4$ | $9.5$ – $14.5$ |
-| $15$ – $19$ | $\cancel{\|\|\|\|}$ $\|\|\|$ | $8$ | $14.5$ – $19.5$ |
-| $20$ – $24$ | $\cancel{\|\|\|\|}$ | $5$ | $19.5$ – $24.5$ |
-| $25$ – $29$ | $\cancel{\|\|\|\|}$ | $5$ | $24.5$ – $29.5$ |
-| $30$ – $34$ | $\|\|$ | $2$ | $29.5$ – $34.5$ |
-| $35$ – $39$ | $\|$ | $1$ | $34.5$ – $39.5$ |
-
-> **Activity**  
-> Collect data of height of $50$ students in your class, and convert the data into grouped data.
+:::practice-question{group="exercise-12-1" number="6"}
 
 ### 12.1.2 Graph of Frequency Distribution
 
-The following are the types of graphs which can be used to represent a frequency distribution on a graph.
+![Equal-width histogram of Example 1 telephone-call data.](/academy/9th/math/12-statistics/figures/equal-histogram.svg)
 
-(a) Histogram  
-(b) Frequency polygon
+In a histogram the rectangles touch because intervals are continuous. Their **area** represents frequency. With equal widths, height may be the frequency; with unequal widths use density.
 
-**(a) Histogram (with equal class limits)**
+### 12.1.3 Histogram with Unequal Class Widths
 
-This is a graph of adjacent rectangles constructed on $xy$ plane. A histogram is similar to bar graph but it is constructed for a frequency distribution. In a histogram, the values of the data (classes) are represented along the horizontal axis and the frequencies are shown by bars perpendicular to the horizontal axis. Bars of equal width are used to represent individual classes of frequency table. The procedure for making histogram is explained below:
+If one interval is wider, drawing the same height for the same frequency makes its area larger. Correct this by using $\text{density}=f/\text{width}$. Then area is width times density, equal to frequency.
 
-(i) Draw lines as $x$ – axis and $y$ – axis on a graph paper perpendicular to each other.  
-(ii) Class boundaries are marked on $x$ – axis and a rectangle is made against each group with its width proportional to the size of the class limits and height proportional to the class frequencies.  
-(iii) Setting a scale, draw frequencies on $y$ – axis. The resulting figure is called histogram.
+### Example 2
 
-Histogram of table: $1$ is given below:
+Ages of 76 members: classes 2–4, 4–9, 9–12, 12–17, 17–20, 20–27, 27–30; frequencies 7, 10, 18, 20, 10, 7, 4. Draw histogram.
 
-**Title** Histogram of telephone calls made in a week
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-2-prompt.svg" alt="Given source data for Example 2, without computed answer."}
 
-> **Do you know?**  
-> Continuous data is mostly represented by using histogram and frequency polygon.
+**Solution**
 
-**Title** Histogram of telephone calls made in a week
+| Class | Boundary | Width | Midpoint | Frequency | Plot height |
+| --- | --- | --- | --- | --- | --- |
+| 2–4 | 2–4 | 2 | 3 | 7 | 3.5 |
+| 4–9 | 4–9 | 5 | 6.5 | 10 | 2 |
+| 9–12 | 9–12 | 3 | 10.5 | 18 | 6 |
+| 12–17 | 12–17 | 5 | 14.5 | 20 | 4 |
+| 17–20 | 17–20 | 3 | 18.5 | 10 | 3.3333 |
+| 20–27 | 20–27 | 7 | 23.5 | 7 | 1 |
+| 27–30 | 27–30 | 3 | 28.5 | 4 | 1.3333 |
 
-**In Scale In**  
-On $x$-axis: $1$ box $= 1$ unit  
-On $y$-axis: $1$ box $= 1$ teacher
+Widths differ, so plot frequency density f/width; each rectangle area equals its frequency. ![Computed histogram or frequency polygon from given classes.](/academy/9th/math/12-statistics/figures/example-2-solution.svg)
 
-### 12.1.3 Histogram (with unequal class limits)
+:::practice-question{group="exercise-12-1" number="4"}
 
-The procedure for making histogram is explained below:
-
-i. Draw lines as $x$ – axis and $y$ – axis on a graph paper perpendicular to each other.  
-ii. Class boundaries are marked on $x$ – axis and a rectangle is made against each group with its width proportional to the size of class limits and height proportional to the class frequencies.  
-iii. This can be achieved by adjusting the heights of rectangle. The height of each rectangle is obtained by dividing each class frequency on its class limit size.
-
-**Title** Histogram of unequal class limits
-
-#### Example 2
-
-The frequency distribution of ages (in years) of $76$ members of a locality is available. Draw a histogram for this data.
-
-| Class limits | $2$ – $4$ | $4$ – $9$ | $9$ – $12$ | $12$ – $17$ | $17$ – $20$ | $20$ – $27$ | $27$ – $30$ |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Frequency ($f$) | $7$ | $10$ | $18$ | $20$ | $10$ | $7$ | $4$ |
-
-**Solution:** Look at the table, indicates that the width of the class limits is not equal as first class has width $2$, second has $5$, the third has $3$, the fourth has $5$, the fifth has $3$, sixth class has $7$, seventh class has width $3$. So, there is need to adjust the heights of the rectangles i.e., for the first class we have $2$ as width of class and $7$ as a frequency, so the height of the first class is $\dfrac{7}{2} = 3.5$, similarly for the other $\dfrac{10}{5} = 2, \dfrac{18}{3} = 6, \dfrac{20}{5} = 4, \dfrac{10}{3} = 3.3, \dfrac{7}{7} = 1, \dfrac{4}{3} = 1.3$.
-
-These proportional heights are also called adjusted frequencies.
-
-| Class limits | Frequency ($f$) | Width of Class | Height of rectangle (Adjusted frequency) |
-| --- | --- | --- | --- |
-| $2$ – $4$ | $7$ | $4 - 2 = 2$ | $\dfrac{7}{2} = 3.5$ |
-| $4$ – $9$ | $10$ | $9 - 4 = 5$ | $\dfrac{10}{5} = 2$ |
-| $9$ – $12$ | $18$ | $12 - 9 = 3$ | $\dfrac{18}{3} = 6$ |
-| $12$ – $17$ | $20$ | $17 - 12 = 5$ | $\dfrac{20}{5} = 4$ |
-| $17$ – $20$ | $10$ | $20 - 17 = 3$ | $\dfrac{10}{3} = 3.3$ |
-| $20$ – $27$ | $7$ | $27 - 20 = 7$ | $\dfrac{7}{7} = 1$ |
-| $27$ – $30$ | $4$ | $30 - 27 = 3$ | $\dfrac{4}{3} = 1.3$ |
-
-Taking class boundaries along $x$ – axis and corresponding adjusted frequencies along $y$ – axis, rectangles are drawn and the histogram is given below.
-
-**Title** Histogram of ages (in years) of $76$ members
-
-**In Scale In**  
-On $x$-axis: $1$ box $= 2$ units  
-On $y$-axis: $1$ box $= 1$ unit
+:::practice-question{group="exercise-12-1" number="7"}
 
 ### 12.1.4 Frequency Polygon
 
-A frequency polygon is a closed geometrical figure used to display a frequency distribution graphically. A line graph of a frequency distribution is known as frequency polygon in which frequencies are plotted against their midpoints.
+Calculate each class mark $x=(L+U)/2$. Plot frequency at class marks for equal widths; for a polygon on an unequal-width histogram plot the density instead. Join consecutive points and extend to zero at neighbouring class marks.
 
-Midpoint is the average value of the lower and upper class limits. Midpoint is also known as class mark. Midpoint is calculated by the given formula:
+### Example 3
 
-$$
-\text{Midpoint} = \dfrac{\text{Lower class limit} + \text{Upper class limit}}{2}
-$$
+Mathematics marks of 30 students: 45–49, 50–54, 55–59, 60–64, 65–69, 70–74; frequencies 2, 9, 4, 7, 3, 5. Construct a frequency polygon.
 
-The following steps are followed to draw a frequency polygon for a frequency distribution:
+:::question-visual{src="/academy/9th/math/12-statistics/figures/example-3-prompt.svg" alt="Given source data for Example 3, without computed answer."}
 
-(i) Draw lines as $x$ – axis and $y$ – axis perpendicular to each other.  
-(ii) Take midpoints on $x$ – axis and class frequencies on $y$ – axis.  
-(iii) Put a dot mark against each midpoint corresponding to its class frequency. Join all the dotted marks by straight lines to get the required frequency polygon.  
-(iv) The lines at both ends are joined together with the next midpoints to touch the bases of $x$ – axis.
+**Solution**
 
-#### Example 3
+| Class | Boundary | Width | Midpoint | Frequency | Plot height |
+| --- | --- | --- | --- | --- | --- |
+| 45–49 | 44.5–49.5 | 5 | 47 | 2 | 2 |
+| 50–54 | 49.5–54.5 | 5 | 52 | 9 | 9 |
+| 55–59 | 54.5–59.5 | 5 | 57 | 4 | 4 |
+| 60–64 | 59.5–64.5 | 5 | 62 | 7 | 7 |
+| 65–69 | 64.5–69.5 | 5 | 67 | 3 | 3 |
+| 70–74 | 69.5–74.5 | 5 | 72 | 5 | 5 |
 
-The following are the marks obtained by $30$ students out of $100$ in the subject of Mathematics at their final examination. Construct frequency polygon for the following frequency table.
+Widths are equal, so use frequency as height. Connect class midpoint heights and extend both ends to zero. ![Computed histogram or frequency polygon from given classes.](/academy/9th/math/12-statistics/figures/example-3-solution.svg)
 
-| Marks | $45$ – $49$ | $50$ – $54$ | $55$ – $59$ | $60$ – $64$ | $65$ – $69$ | $70$ – $74$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| Frequency | $2$ | $9$ | $4$ | $7$ | $3$ | $5$ |
+![Connecting midpoint heights gives the polygon on the unequal-width histogram.](/academy/9th/math/12-statistics/figures/density-polygon.svg)
 
-**Solution:**
+:::practice-question{group="exercise-12-1" number="3"}
 
-| Marks | $f$ | Midpoints |
-| --- | --- | --- |
-| $45$ – $49$ | $2$ | $\dfrac{45 + 49}{2} = 47$ |
-| $50$ – $54$ | $9$ | $\dfrac{50 + 54}{2} = 52$ |
-| $55$ – $59$ | $4$ | $\dfrac{55 + 59}{2} = 57$ |
-| $60$ – $64$ | $7$ | $\dfrac{60 + 64}{2} = 62$ |
-| $65$ – $69$ | $3$ | $\dfrac{65 + 69}{2} = 67$ |
-| $70$ – $74$ | $5$ | $\dfrac{70 + 74}{2} = 72$ |
+:::practice-question{group="exercise-12-1" number="5"}
 
-**Frequency polygon**
-
-**In Scale In**  
-On $x$-axis: $1$ box $= 5$ unit  
-On $y$-axis: $1$ box $= 2$ units
-
-> **Remember!**  
-> **Frequency polygon on histogram:** In histogram, we mark the midpoints on the top of rectangles and join all the points. To touch the base of $x$ – axis, we extend the line at both ends to the next midpoints. The resulting (Example $2$) graph is a frequency polygon.
-
-**Title** Frequency Polygon on Histogram of ages (in years) of $76$ members
-
-**In Scale In**  
-On $x$-axis: $1$ box $= 2$ units  
-On $y$-axis: $1$ box $= 1$ unit
-
-## EXERCISE 12.1
-
-1. The following distribution represents the scores achieved by a group of chemistry students in the chemistry laboratory.
-
-| Scores | $24$ – $28$ | $29$ – $33$ | $34$ – $38$ | $39$ – $43$ | $44$ – $48$ | $49$ – $53$ | Total |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| No. of students | $3$ | $6$ | $12$ | $23$ | $15$ | $6$ | $65$ |
-
-Answer the following questions.  
-(i) What is the upper limit of the last class?  
-(ii) What is the lower limit of the class $39$ – $43$?
-
-tossing a coin $5$ times. Make a discrete frequency distribution from the information.  
-$3, 3, 4, 0, 5, 4, 3, 3, 1, 2, 4, 5, 0, 3, 2, 4, 4, 0, 0, 0, 5, 5, 3, 2, 1, 4, 3, 2, 5, 3, 2, 1, 3, 5, 4, 3, 2, 1, 3, 2, 1, 3, 1, 3, 1, 4, 3, 2, 2, 4$
-
-7. The marks obtained by the students of Grade - $10$ in mathematics test were grouped into the following frequency distribution.
-
-| Marks | $35$ – $37$ | $38$ – $44$ | $45$ – $54$ | $55$ – $61$ | $62$ – $67$ | $68$ – $72$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| Frequency | $2$ | $12$ | $16$ | $13$ | $9$ | $3$ |
-
-Draw a histogram for the above distribution.
-
-8. Make a frequency polygon on histogram for the following grouped data:
-
-| Class limits | $5$ – $8$ | $8$ – $12$ | $12$ – $20$ | $20$ – $25$ | $25$ – $27$ | $27$ – $32$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| Frequency ($f$) | $2$ | $12$ | $25$ | $32$ | $14$ | $5$ |
+:::practice-question{group="exercise-12-1" number="8"}

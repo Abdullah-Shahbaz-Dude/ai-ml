@@ -2,8 +2,139 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Linear equations and inequalities questions as provided in your paste.",
-      "parts": []
+      "statement": "Solve and represent the solution on a real line.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$12x+30=-6$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\frac x3+6=-12$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac x2-\\frac{3x}4=\\frac1{12}$"
+        },
+        {
+          "label": "iv",
+          "text": "$2=7(2x+4)+12x$"
+        },
+        {
+          "label": "v",
+          "text": "$\\frac{2x-1}3-\\frac{3x}4=\\frac56$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\frac{-5x}{10}=9-\\frac{10}5x$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-eq.svg",
+        "alt": "eq unsolved question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Solve each inequality and represent the solution on a real line.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$x-6\\le-2$"
+        },
+        {
+          "label": "ii",
+          "text": "$-9>-16+x$"
+        },
+        {
+          "label": "iii",
+          "text": "$3+2x\\ge3$"
+        },
+        {
+          "label": "iv",
+          "text": "$6(x+10)\\le0$"
+        },
+        {
+          "label": "v",
+          "text": "$\\frac53x-\\frac34<-\\frac1{12}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\frac14x-\\frac12\\le-1+\\frac12x$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-ineq.svg",
+        "alt": "ineq unsolved question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Shade the solution region of each linear inequality in the xy-plane.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$2x+y\\le6$"
+        },
+        {
+          "label": "ii",
+          "text": "$3x+7y\\ge21$"
+        },
+        {
+          "label": "iii",
+          "text": "$3x-2y\\ge6$"
+        },
+        {
+          "label": "iv",
+          "text": "$5x-4y\\le20$"
+        },
+        {
+          "label": "v",
+          "text": "$2x+1\\ge0$"
+        },
+        {
+          "label": "vi",
+          "text": "$3y-4\\le0$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-plane.svg",
+        "alt": "plane unsolved question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Indicate the common solution region of each pair of inequalities by shading.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$2x-3y\\le6,\\quad 2x+3y\\le12$"
+        },
+        {
+          "label": "ii",
+          "text": "$x+y\\ge5,\\quad -y+x\\le1$"
+        },
+        {
+          "label": "iii",
+          "text": "$3x+7y\\ge21,\\quad x-y\\le2$"
+        },
+        {
+          "label": "iv",
+          "text": "$4x-3y\\le12,\\quad x\\ge-3/2$"
+        },
+        {
+          "label": "v",
+          "text": "$3x+7y\\ge21,\\quad y\\le4$"
+        },
+        {
+          "label": "vi",
+          "text": "$5x+7y\\le35,\\quad x-2y\\le2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/05-linear-equations-and-inequalities/figures/q-systems.svg",
+        "alt": "systems unsolved question setup"
+      }
     }
   ]
 }

@@ -2,63 +2,107 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Express in scientific notation",
+      "statement": "Express the following numbers in scientific notation.",
       "parts": [
         {
           "label": "i",
-          "text": "2000000"
+          "text": "$2000000$"
         },
         {
           "label": "ii",
-          "text": "48900"
+          "text": "$48900$"
         },
         {
           "label": "iii",
-          "text": "0.0042"
+          "text": "$0.0042$"
         },
         {
           "label": "iv",
-          "text": "0.0000009"
+          "text": "$0.0000009$"
         },
         {
           "label": "v",
-          "text": "73 \\times 10^3"
+          "text": "$73\\times10^3$"
         },
         {
           "label": "vi",
-          "text": "0.65 \\times 10^2"
+          "text": "$0.65\\times10^2$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-ordinary-to-sci.svg",
+        "alt": "ordinary to sci question setup"
+      }
     },
     {
       "number": 2,
-      "statement": "Express in ordinary notation",
+      "statement": "Express the following numbers in ordinary notation.",
       "parts": [
         {
           "label": "i",
-          "text": "8.04 \\times 10^2"
+          "text": "$8.04\\times10^2$"
         },
         {
           "label": "ii",
-          "text": "3 \\times 10^5"
+          "text": "$3\\times10^5$"
         },
         {
           "label": "iii",
-          "text": "1.5 \\times 10^{-2}"
+          "text": "$1.5\\times10^{-2}$"
         },
         {
           "label": "iv",
-          "text": "1.77 \\times 10^7"
+          "text": "$1.77\\times10^7$"
         },
         {
           "label": "v",
-          "text": "5.5 \\times 10^{-6}"
+          "text": "$5.5\\times10^{-6}$"
         },
         {
           "label": "vi",
-          "text": "4 \\times 10^{-5}"
+          "text": "$4\\times10^{-5}$"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-sci-to-ordinary.svg",
+        "alt": "sci to ordinary question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "The speed of light is approximately $3\\times10^8$ metres per second. Express it in standard (ordinary) form.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-light-speed.svg",
+        "alt": "light speed question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "The circumference of the Earth at the equator is about 40,075,000 metres. Express this number in scientific notation.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-earth-circ.svg",
+        "alt": "earth circ question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "The diameter of Mars is $6.779\\times10^3$ km. Express this number in standard (ordinary) form.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-mars-diameter.svg",
+        "alt": "mars diameter question setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "The diameter of Earth is about $1.2756\\times10^4$ km. Express this number in standard (ordinary) form.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-earth-diameter.svg",
+        "alt": "earth diameter question setup"
+      }
     }
   ]
 }

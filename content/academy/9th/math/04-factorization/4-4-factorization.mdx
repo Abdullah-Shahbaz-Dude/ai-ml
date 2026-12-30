@@ -6,209 +6,118 @@ order: 4
 
 ## 4.4 Square Root of an Algebraic Expression
 
-The square root of an algebraic expression refers to a value that, when multiplied by itself, gives the original expression. Just like finding the square root of a number, taking the square root of an algebraic expression involves determining what expression, when squared, results in the given expression.
+If $P(x)=Q(x)^2$, a square-root polynomial is Q (and its negative is also a square-root solution). For the real principal square-root function,
 
-For example, square root of $4a^2$ is $\pm 2a$ because $2a \times 2a = 4a^2$ and $(-2a) \times (-2a) = 4a^2$
+$$\boxed{\sqrt{Q(x)^2}=|Q(x)|}.$$
 
-There are following two methods for finding the square root of an algebraic expression:
+The textbook often gives a polynomial root without absolute values. Distinguish the two algebraic roots from the nonnegative principal root.
 
-(a) By factorization method (b) By division method
+### (a) Factorization method
 
-### (a) Square Root by Factorization Method
+Recognize a perfect square by checking the square of the first and last terms and twice their product.
 
-#### Example 26
 
-Find the square root of the expression $36x^4 - 36x^2 + 9$
+### Example 26
 
-**Solution:** $36x^4 - 36x^2 + 9$
+Find square root of $36x^4-36x^2+9$.
 
-$$
-= 9(4x^4 - 4x^2 + 1)
-$$
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex26.svg" alt="Original textbook example 26 mathematical setup"}
 
-$$
-= 9[(2x^2)^2 - 2(2x^2)(1) + (1)^2]
-$$
+**Solution**
 
-$$
-= 3^2(2x^2 - 1)^2
-$$
+$$36x^4-36x^2+9=(6x^2-3)^2,\qquad \boxed{\sqrt{36x^4-36x^2+9}=|6x^2-3|}.$$ The two algebraic roots are $\pm(6x^2-3)$.
 
-Taking square root on both sides
 
-$$
-\sqrt{36x^4 - 36x^2 + 9} = \sqrt{3^2(2x^2 - 1)^2}
-$$
 
-$$
-= \sqrt{3^2} \cdot \sqrt{(2x^2 - 1)^2}
-$$
+:::practice-question{group="exercise-4-4" number="1"}
 
-$$
-= \pm 3(2x^2 - 1)
-$$
 
-### (b) Square Root by Division Method
+### (b) Division method
 
-When the degree of the polynomial is higher, division method in finding the square root is very useful.
+The polynomial square root algorithm starts with the square root of the leading term. After subtracting its square, use the leading term of the remainder divided by twice the current root's leading term to obtain the next term. Subtract the incremental square contribution and repeat.
 
-#### Example 27
 
-Find the square root of the polynomial $x^4 - 12x^3 + 42x^2 - 36x + 9$.
+![After subtracting A squared, the next leading term 2AB determines B](/academy/9th/math/04-factorization/figures/root-division.svg)
 
-**Solution:** Multiply $x^2$ by $x^2$ to get $x^4$
 
-Multiply the quotient $(x^2)$ by $2$, so we get $2x^2$. By dividing $-12x^3$ by $2x^2$, we get $-6x$. By continuing in this way, we get the remainder.
 
-Hence, square root of $x^4 - 12x^3 + 42x^2 - 36x + 9$ is $\pm (x^2 - 6x + 3)$
+### Example 27
 
-$$
-\begin{array}{r}
-x^2 - 6x + 3 \\
-x^2 \overline{) x^4 - 12x^3 + 42x^2 - 36x + 9} \\
-\underline{x^4} \\
-2x^2 - 6x \overline{) -12x^3 + 42x^2} \\
-\underline{-12x^3 \pm 36x^2} \\
-6x^2 - 36x + 9 \\
-2x^2 - 12x + 3 \overline{) 6x^2 - 36x + 9} \\
-\underline{6x^2 \mp 36x \pm 9} \\
-0
-\end{array}
-$$
+Find square root of $x^4-12x^3+42x^2-36x+9$ by division.
 
-### 4.4.1 Real World Problems of Factorization
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex27.svg" alt="Original textbook example 27 mathematical setup"}
 
-In this section, we will apply the concept of factorization of quadratic and cubic algebraic expressions to real world problems such as engineering, physics and finance.
+**Solution**
 
-#### Example 28
+First term $x^2$; subtraction leaves $-12x^3+42x^2-36x+9$. The next term is $-12x^3/(2x^2)=-6x$. Subtract $(2x^2-6x)(-6x)$, leaving $6x^2-36x+9$. Next term 3; subtract $(2x^2-12x+3)3$ to obtain zero. Root polynomial $x^2-6x+3$; principal root $\boxed{|x^2-6x+3|}$.
 
-Cost function for producing a part is modeled by:
 
-$$
-C(x) = 5x^2 - 25x + 30
-$$
 
-Where $x$ is the width of the component and $C(x)$ is the cost. Find the value of $x$ where $C(x)$ is minimum.
+:::practice-question{group="exercise-4-4" number="2"}
 
-**Solution:** $C(x) = 5x^2 - 25x + 30$
 
-$$
-= 5(x^2 - 5x + 6)
-$$
+### 4.4.1 Real-World Problems of Factorization
 
-$$
-= 5(x^2 - 2x - 3x + 6)
-$$
+Factoring reveals **where an expression is zero**. This matters for break-even points, zero deflection, or zero return. A minimum or maximum, however, is a different question: for a quadratic, complete the square or use its vertex. A cubic generally is not bounded above or below on the whole real line.
 
-$$
-= 5[x(x - 2) - 3(x - 2)]
-$$
 
-$$
-= 5(x - 2)(x - 3)
-$$
+### Example 28
 
-Thus, the minimum cost occurs when $x = 2$ or $x = 3$.
+Cost of producing a part is modelled by $C(x)=5x^2-25x+30$. Determine x for minimum cost.
 
-#### Example 29
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex28.svg" alt="Original textbook example 28 mathematical setup"}
 
-The potential energy $U(x)$ of a particle moving in a cubic potential is expressed as:
+**Solution**
 
-$$
-U(x) = x^3 - 6x^2 + 12x - 8
-$$
+Factoring gives $C(x)=5(x-2)(x-3)$, hence zeros at 2 and 3. These are not minima. Complete the square: $$C(x)=5(x-2.5)^2-1.25.$$ The actual mathematical minimum is at $\boxed{x=2.5}$. If only integer values were permitted, 2 and 3 would both give the best integer result; the printed question does not state that restriction.
 
-Factorize the expression to find the points where the energy in minimized.
 
-**Solution:** $U(x) = x^3 - 6x^2 + 12x - 8$
 
-$$
-= (x)^3 - 3(x)^2(2) + 3(x)(2)^2 - (2)^3
-$$
+![Upward quadratic with roots 2 and 3 and minimum at 2.5](/academy/9th/math/04-factorization/figures/cost-vertex.svg)
 
-$$
-= (x - 2)^3
-$$
 
-$$
-= (x - 2)(x - 2)(x - 2)
-$$
 
-The factorized form of the potential energy function shows that the energy is minimized at $x = 2$.
+### Example 29
 
-#### Example 30
+Potential energy of a particle is $U(x)=x^3-6x^2+12x-8$. Factorize and find where energy is minimized.
 
-A company's profit $P(x)$ is modeled by the quadratic equation:
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex29.svg" alt="Original textbook example 29 mathematical setup"}
 
-$$
-P(x) = -5x^2 + 50x - 120
-$$
+**Solution**
 
-Where $x$ represents the number of units produced and $P(x)$ represents the profit in dollars. Find how many units should be produced to maximize profit.
+$$U(x)=(x-2)^3.$$ At $x=2$ the energy is zero and the graph has a stationary inflection. The cubic is strictly increasing on the real line, so it has **no unconstrained minimum**. A minimum could only be assigned if a bounded domain or other condition were provided. The printed claim of an energy minimum at 2 is incorrect.
 
-**Solution:** $P(x) = -5x^2 + 50x - 120$
 
-$$
-= -5(x^2 - 10x + 24)
-$$
 
-$$
-= -5[x^2 - 4x - 6x + 24]
-$$
+![Increasing cubic with stationary inflection near x=2, no unconstrained minimum](/academy/9th/math/04-factorization/figures/cubic-inflection.svg)
 
-$$
-= -5[x(x - 4) - 6(x - 4)]
-$$
 
-$$
-= -5(x - 4)(x - 6)
-$$
 
-We can see that profit will be $0$ when $x = 4$ or $x = 6$. As coefficients of $x^2$ is negative, the maximum profit occurs at the midpoint between $4$ and $6$.
+### Example 30
 
-Which is: $x = \dfrac{4 + 6}{2} = \dfrac{10}{2} = 5$
+A company models profit by $P(x)=-5x^2+50x-120$, where x is number of units. How many units maximize profit?
 
-Thus, the company should produce $5$ units to maximize profit.
+:::question-visual{src="/academy/9th/math/04-factorization/figures/q-ex30.svg" alt="Original textbook example 30 mathematical setup"}
 
-## EXERCISE 4.4
+**Solution**
 
-1. Find the square root of the following polynomials by factorization method:  
-   (i) $x^2 - 8x + 16$ (ii) $9x^2 + 12x + 4$  
-   (iii) $36a^2 + 84a + 49$ (iv) $64y^2 - 32y + 4$  
-   (v) $200t^2 - 120t + 18$ (vi) $40x^2 + 120x + 90$
+$$P(x)=-5(x-4)(x-6)=-5(x-5)^2+5.$$ The parabola opens downward, and its maximum is at the midpoint of the roots. Thus $\boxed{x=5}$ units.
 
-2. Find the square root of the following polynomials by division method:  
-   (i) $4x^4 - 28x^3 + 37x^2 + 42x + 9$  
-   (ii) $121x^4 - 198x^3 - 183x^2 + 216x + 144$  
-   (iii) $x^4 - 10x^3y + 27x^2y^2 - 10xy^3 + y^4$  
-   (iv) $4x^4 - 12x^3 + 37x^2 - 42x + 49$
 
-3. An investor's return $R(x)$ in rupees after investing $x$ thousand rupees is given by quadratic expression:  
-   $R(x) = -x^2 + 6x - 8$  
-   Factorize the expression and find the investment levels that result in zero return.
 
-4. A company's profit $P(x)$ in rupees from selling $x$ units of a product is modeled by the cubic expression:  
-   $P(x) = x^3 - 15x^2 + 75x - 125$  
-   Find the break-even point(s), where the profit is zero.
+![Downward parabola with roots 4 and 6 and maximum at 5](/academy/9th/math/04-factorization/figures/profit-vertex.svg)
 
-5. The potential energy $V(x)$ in an electric field varies as a cubic function of distance $x$, given by:  
-   $V(x) = 2x^3 - 6x^2 + 4x$  
-   Determine where the potential energy is zero.
 
-6. In structural engineering, the deflection $Y(x)$ of a beam is given by:  
-   $Y(x) = 2x^2 - 8x + 6$  
-   This equation gives the vertical deflection at any point $x$ along the beam. Find the points of zero deflection.
 
-## REVIEW EXERCISE 4
+:::practice-question{group="exercise-4-4" number="3"}
 
-1. Four options are given against each statement. Encircle the correct option.
+:::practice-question{group="exercise-4-4" number="4"}
 
-i. The factorization of $12x + 36$ is:  
-(a) $12(x + 3)$ (b) $12(3x)$ (c) $12(3x + 1)$ (d) $x(12 + 36x)$
+:::practice-question{group="exercise-4-4" number="5"}
 
-ii. The factors of $4x^2 - 12x + 9$ are:  
-(a) $(2x + 3)^2$ (b) $(2x - 3)^2$  
-(c) $(2x - 3)(2x + 3)$ (d) $(2 + 3x)(2 - 3x)^2$
+:::practice-question{group="exercise-4-4" number="6"}
 
-iii. The HCF of $a^3b^3$ and $ab^2$ is:  
-(a) $a^3b^3$ (b) $ab^2$ (c) $a^4b^5$ (d) $a^2b$
+
+### Review the whole unit
+
+Review Exercise 4 in Practice includes the authentic multiple-choice items, factorization, HCF/LCM, square-root algorithms and repayment-period model. Remember to verify factorization by expansion and distinguish roots from extrema.

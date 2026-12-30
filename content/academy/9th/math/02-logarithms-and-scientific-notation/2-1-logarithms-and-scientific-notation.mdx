@@ -4,131 +4,91 @@ description: "Express numbers in scientific notation and convert to ordinary not
 order: 1
 ---
 
-## Students' Learning Outcomes
-
-At the end of the unit, the students will be able to:
-
-- Express a number in scientific notation and vice versa.
-- Describe logarithm of a number
-- Differentiate between common and natural logarithm
-
-## INTRODUCTION
-
-Logarithms are powerful mathematical tools used to simplify complex calculations, particularly those involving exponential growth or decay. They are widely applicable across various fields, including banking, science, engineering, and information technology. In chemistry, the pH scale, which measures the acidity or alkalinity of a solution, is based on logarithms. They help in transforming non-linear data into linear form for analysis, solving exponential equations and managing calculations involving very large or small numbers efficiently.
-
 ## 2.1 Scientific Notation
 
-A method used to express very large or very small numbers in a more manageable form is known as Scientific notation. It is commonly used in science, engineering and mathematics to simplify complex calculations.
+Numbers such as the distance across a planet or the size of a molecule often have many digits. Scientific notation separates the significant digits from the order of magnitude. This is useful when comparing scale, converting units and eventually working with logarithms.
 
-A number in scientific notation is written as:
+A positive nonzero number has the form
 
-$$
-a \times 10^n, \quad \text{where } 1 \le a < 10 \text{ and } n \in Z
-$$
+$$\boxed{N=a\times10^n,\quad 1\le a<10,\quad n\in\mathbb Z}.$$
 
-Here "$a$" is called the coefficient or base number.
+The coefficient $a$ contains the significant digits; $n$ indicates the power of ten. For a negative number, use $1\le|a|<10$ and retain its sign. Zero is written simply as zero.
 
-> **Remember!**  
-> If the number is greater than 1 then $n$ is positive and if the number is less than 1 then $n$ is negative.
+### 2.1.1 Ordinary to Scientific Notation
 
-### 2.1.1 Conversion of Numbers from Ordinary Notation to Scientific Notation
+Move the decimal to after the first nonzero digit. Compensate by multiplying by a power of ten so the value is unchanged.
 
-#### Example 1
 
-Convert $78{,}000{,}000$ to scientific notation.
+![Move decimal seven places left, compensate with factor ten to the seventh](/academy/9th/math/02-logarithms-and-scientific-notation/figures/decimal-places.svg)
 
-**Solution:**
 
-**Step 1:** Move the decimal to get a number between 1 and 10:  
-$7.8$
+Large numbers (at least 10) have positive exponents; numbers between 1 and 10 have exponent zero. Positive numbers below 1 have negative exponents.
 
-**Step 2:** Count the number of places you moved the decimal:  
-$7$ places
+### Example 1
 
-**Step 3:** Write in scientific notation:
+Convert 78,000,000 to scientific notation.
 
-$$
-78{,}000{,}000 = 7.8 \times 10^7
-$$
 
-Since we moved the decimal to the **left**, the exponent is **positive**.
+:::question-visual{src="/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-ex1.svg" alt="Ordinary number 78,000,000 to convert"}
 
-#### Example 2
+**Solution**
 
-Convert $0.0000000315$ to scientific notation.
 
-**Solution:**
+The coefficient is 7.8; the decimal must move seven places left. $$78{,}000{,}000=\boxed{7.8\times10^7}.$$
 
-**Step 1:** Move the decimal to get a number between 1 and 10:  
-$3.15$
+### Example 2
 
-**Step 2:** Count the number of places you moved the decimal:  
-$8$ places
+Convert 0.0000000315 to scientific notation.
 
-**Step 3:** Write in scientific notation:
 
-$$
-0.0000000315 = 3.15 \times 10^{-8}
-$$
+:::question-visual{src="/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-ex2.svg" alt="Small ordinary decimal to convert"}
 
-Since we moved the decimal to the **right**, the exponent is **negative**.
+**Solution**
 
-> **Try Yourself!**  
-> Convert the following into scientific notation:  
-> (i) $29{,}000{,}000$  
-> (ii) $0.000006$
 
-### 2.1.2 Conversion of Numbers from Scientific Notation to Ordinary Notation
+The coefficient is 3.15; move the decimal eight places right, so the compensating exponent is negative. $$0.0000000315=\boxed{3.15\times10^{-8}}.$$
 
-#### Example 3
 
-Convert $3.47 \times 10^6$ to ordinary notation.
+:::practice-question{group="exercise-2-1" number="1"}
 
-**Solution:**
+:::practice-question{group="exercise-2-1" number="4"}
 
-**Step 1:** Identify the parts:  
-Coefficient: $3.47$  
-Exponent: $10^6$
 
-**Step 2:** Since the exponent is **positive** $6$, move the decimal point $6$ places to the right.
+### 2.1.2 Scientific to Ordinary Notation
 
-$$
-3.47 \times 10^6 = 3{,}470{,}000
-$$
+Multiplying by $10^n$ moves the decimal $n$ places to the right if $n>0$ and $|n|$ places to the left if $n<0$. Add zeros when necessary.
 
-> **Remember!**  
-> If exponent is positive then the decimal will move to the right.  
-> If exponent is negative then the decimal will move to the left.
+### Example 3
 
-#### Example 4
+Convert $3.47\times10^6$ to ordinary notation.
 
-Convert $6.23 \times 10^{-4}$ to ordinary notation.
 
-**Solution:**
+:::question-visual{src="/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-ex3.svg" alt="Scientific notation 3.47 × 10⁶, unknown ordinary value"}
 
-**Step 1:** Identify the parts:  
-Coefficient: $6.23$  
-Exponent: $10^{-4}$
+**Solution**
 
-**Step 2:** Since the exponent is **negative** $4$, move the decimal point $4$ places to the **left**.
 
-$$
-6.23 \times 10^{-4} = 0.000623
-$$
+$$3.47\times10^6=\boxed{3{,}470{,}000}.$$
 
-> **Try Yourself!**  
-> Convert the following into ordinary notation:  
-> (i) $5.63 \times 10^3$  
-> (ii) $6.6 \times 10^{-5}$
+### Example 4
 
-## EXERCISE 2.1
+Convert $6.23\times10^{-4}$ to ordinary notation.
 
-1. Express the following numbers in scientific notation:  
-   (i) $2000000$ (ii) $48900$ (iii) $0.0042$  
-   (iv) $0.0000009$ (v) $73 \times 10^3$ (vi) $0.65 \times 10^2$
 
-2. Express the following numbers in ordinary notation:
+:::question-visual{src="/academy/9th/math/02-logarithms-and-scientific-notation/figures/q-ex4.svg" alt="Scientific notation 6.23 × 10⁻⁴, unknown ordinary value"}
 
-5. The diameter of Mars is $6.779 \times 10^3$ km. Express this number in standard form.
+**Solution**
 
-6. The diameter of Earth is about $1.2756 \times 10^4$ km. Express this number in standard form.
+
+$$6.23\times10^{-4}=\boxed{0.000623}.$$
+
+These same place-value ideas explain the characteristic of a common logarithm later in the unit.
+
+
+:::practice-question{group="exercise-2-1" number="2"}
+
+:::practice-question{group="exercise-2-1" number="3"}
+
+:::practice-question{group="exercise-2-1" number="5"}
+
+:::practice-question{group="exercise-2-1" number="6"}

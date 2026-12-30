@@ -2,8 +2,216 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Set operations and word problems as provided in your paste.",
-      "parts": []
+      "statement": "Consider $U=\\{x:x\\text{ is a multiple of }2,\\ 0<x\\le30\\}$, $A=\\{x:x\\text{ is a multiple of }6\\}$, $B=\\{x:x\\text{ is a multiple of }8\\}$, within $U$.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "List elements of A and B in tabular form."
+        },
+        {
+          "label": "ii",
+          "text": "Find $A\\cap B$."
+        },
+        {
+          "label": "iii",
+          "text": "Draw a Venn diagram."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-multiples.svg",
+        "alt": "multiples question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Let $U=\\{x:x\\in\\mathbb Z,\\ 0<x\\le150\\}$, $G=\\{x:x=2^m,\\ m\\in\\mathbb Z\\}$ and $H=\\{x:x\\text{ is a square}\\}$, within $U$.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "List G and H in tabular form."
+        },
+        {
+          "label": "ii",
+          "text": "Find $G\\cup H$."
+        },
+        {
+          "label": "iii",
+          "text": "Find $G\\cap H$."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-squares.svg",
+        "alt": "squares question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Consider $P=\\{x:x\\text{ is prime},\\ 0<x\\le20\\}$ and $Q=\\{x:x\\text{ is a divisor of }210,\\ 0<x\\le20\\}$.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Find $P\\cap Q$."
+        },
+        {
+          "label": "ii",
+          "text": "Find $P\\cup Q$."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-primes.svg",
+        "alt": "primes question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Verify the commutative properties of union and intersection for the following pairs.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A=\\{1,2,3,4,5\\}, B=\\{4,6,8,10\\}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\mathbb N,\\mathbb Z$"
+        },
+        {
+          "label": "iii",
+          "text": "$A=\\{x:x\\in\\mathbb R\\land x\\ge0\\}, B=\\mathbb R$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-commute.svg",
+        "alt": "commute question setup"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Let $U=\\{a,b,c,d,e,f,g,h,i,j\\}, A=\\{a,b,c,d,g,h\\}, B=\\{c,d,e,f,j\\}$. Verify De Morgan’s laws for these sets. Draw Venn diagrams.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-demorgan.svg",
+        "alt": "demorgan question setup"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "If $U=\\{1,2,3,\\ldots,20\\}$ and $A=\\{1,3,5,\\ldots,19\\}$, verify:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A\\cup A^c=U$"
+        },
+        {
+          "label": "ii",
+          "text": "$A\\cap U=A$"
+        },
+        {
+          "label": "iii",
+          "text": "$A\\cap A^c=\\varnothing$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-oddeven.svg",
+        "alt": "oddeven question setup"
+      }
+    },
+    {
+      "number": 7,
+      "statement": "In a class of 55 students, 34 like cricket and 30 like hockey; every student likes at least one. How many like both?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-cricket.svg",
+        "alt": "cricket question setup"
+      }
+    },
+    {
+      "number": 8,
+      "statement": "In 500 employees, 250 can speak Urdu, 150 English, 50 Punjabi; 40 both Urdu and English, 30 both English and Punjabi, 10 both Urdu and Punjabi. How many can speak all three?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-languages.svg",
+        "alt": "languages question setup"
+      }
+    },
+    {
+      "number": 9,
+      "statement": "In a sports event, 19 people wear blue shirts, 15 green shirts, 3 both blue and green; 4 wear a cap and blue shirt, 2 a cap and green shirt. Total wearing either shirt or a cap is 34. How many wear caps?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-sports-clothes.svg",
+        "alt": "sports clothes question setup"
+      }
+    },
+    {
+      "number": 10,
+      "statement": "In a training session, 17 participants have laptops, 11 tablets, 9 laptops and tablets, 6 laptops and books, 4 tablets and books, and 8 all three items. Total with at least one item is 35. How many have books?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-items.svg",
+        "alt": "items question setup"
+      }
+    },
+    {
+      "number": 11,
+      "statement": "A mall has $U=\\{1,\\ldots,150\\}$ employees. Set A: 40 employees labelled 50–89; B: 50 labelled 101–150; C: 60 labelled 1–49 and 90–100.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Find $(A\\cup B)\\cap C$."
+        },
+        {
+          "label": "b",
+          "text": "Find $n(A\\cap(B^c\\cap C^c))$."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-employee-ranges.svg",
+        "alt": "employee ranges question setup"
+      }
+    },
+    {
+      "number": 12,
+      "statement": "125 students participate in at least one of cricket, football and hockey. 60 play cricket, 70 football, 40 hockey; 25 cricket and football, 15 football and hockey, 10 cricket and hockey.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "How many play all three sports?"
+        },
+        {
+          "label": "b",
+          "text": "Draw a Venn diagram of the distribution."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-three-sports.svg",
+        "alt": "three sports question setup"
+      }
+    },
+    {
+      "number": 13,
+      "statement": "130 people were surveyed about foods: 40 like nihari, 65 biryani, 50 korma; 20 nihari and biryani, 35 biryani and korma, 27 nihari and korma, 12 all three.",
+      "parts": [
+        {
+          "label": "a",
+          "text": "How many like at least one?"
+        },
+        {
+          "label": "b",
+          "text": "How many like none?"
+        },
+        {
+          "label": "c",
+          "text": "How many like only one?"
+        },
+        {
+          "label": "d",
+          "text": "Draw a Venn diagram."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/03-sets-and-functions/figures/q-food.svg",
+        "alt": "food question setup"
+      }
     }
   ]
 }

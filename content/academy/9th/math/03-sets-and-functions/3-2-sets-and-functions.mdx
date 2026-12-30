@@ -6,269 +6,180 @@ order: 2
 
 ## 3.2 Operations on Sets
 
-Just as operations of addition, subtraction etc., are performed on numbers, the operations of union, intersection etc., are performed on sets. We are already familiar with them. A review of the main rules is given below:
+A Venn diagram represents a universal set with a boundary and each subset with a region. To understand any operation, ask whether an object belongs to one set, both sets or neither set.
 
-### Union of Two Sets
+### Union, intersection, difference and complement
 
-The union of two sets $A$ and $B$, denoted by $A \cup B$, is the set of all elements which belong to $A$ or $B$. Symbolically;
+For sets $A,B\subseteq U$,
 
-$$
-A \cup B = \{x \mid x \in A \lor x \in B\}.
-$$
+$$A\cup B=\{x:x\in A\ \text{or}\ x\in B\},$$
+$$A\cap B=\{x:x\in A\ \text{and}\ x\in B\},$$
+$$A-B=\{x:x\in A\ \text{and}\ x\notin B\}=A\cap B^c,$$
+$$A^c=U-A.$$
 
-Thus if $A = \{1, 2, 3\}$, $B = \{2, 3, 4, 5\}$, then $A \cup B = \{1, 2, 3, 4, 5\}$
+Union is inclusive “or,” including objects in both sets. Disjoint sets have no common elements; overlapping sets share at least one element.
 
-### Intersection of Two Sets
 
-The intersection of two sets $A$ and $B$, denoted by $A \cap B$, is the set of all elements that belong to both $A$ and $B$. Symbolically:
+![Three independently shaded Venn diagrams: union, intersection, and A minus B](/academy/9th/math/03-sets-and-functions/figures/operations.svg)
 
-$$
-A \cap B = \{x \mid x \in A \land x \in B\}.
-$$
 
-Thus, for the above sets $A$ and $B$, $A \cap B = \{2, 3\}$.
 
-> **Remember!**  
-> The symbol $\lor$ means or.  
-> The symbol $\land$ means and.
+:::practice-question{group="exercise-3-2" number="1"}
 
-### Disjoint Sets
+:::practice-question{group="exercise-3-2" number="2"}
 
-If the intersection of two sets is the empty set, the sets are said to be disjoint. For example, if  
-$S_1$ = The set of odd natural numbers and $S_2$ = The set of even natural numbers, then $S_1$ and $S_2$ are disjoint sets. Similarly, the set of arts students and the set of science students of a college are disjoint sets.
+:::practice-question{group="exercise-3-2" number="3"}
 
-### Overlapping Sets
 
-If the intersection of two sets is non-empty but neither is a subset of the other, the sets are called overlapping sets, e.g., if  
-$L = \{2, 3, 4, 5, 6\}$ and $M = \{5, 6, 7, 8, 9, 10\}$, then $L$ and $M$ are overlapping sets.
+### 3.2.1 Identification of Sets Using Venn Diagrams
 
-### Difference of Two Sets
-
-The difference between the sets $A$ and $B$ denoted by $A - B$, consists of all the elements that belong to $A$ but do not belong to $B$.
-
-Symbolically, $A - B = \{x \mid x \in A \land x \notin B\}$ and $B - A = \{x \mid x \in B \land x \notin A\}$
-
-For example, if $A = \{1, 2, 3, 4, 5\}$ and  
-$B = \{4, 5, 6, 7, 8, 9, 10\}$,  
-then $A - B = \{1, 2, 3\}$ and $B - A = \{6, 7, 8, 9, 10\}$.
-
-Notice that: $A - B \neq B - A$.
-
-### Complement of a Set
-
-The complement of a set $A$, denoted by $A'$ or $A^c$ relative to the universal set $U$ is the set of all elements of $U$, which do not belong to $A$. Symbolically:
-
-$$
-A' = \{x \mid x \in U \land x \notin A\}
-$$
-
-For example, if $U = Z$, then $E' = O$ and $O' = E$
-
-For example, If $U$ = Set of alphabets of English language, $C$ = Set of consonants, $W$ = Set of vowels, then $C' = W$ and $W' = C$.
-
-> **Note:**  
-> In view of the definition of complement and difference sets it is evident that for any set $A$, $A' = U - A$
-
-### 3.2.1 Identification of Sets Using Venn Diagram
-
-Venn diagrams are very useful in depicting visually the basic concepts of sets and relationships between sets. These diagrams were first used by an English logician and mathematician John Venn (1834 to 1883 A.D).
-
-In the adjoining figures, the rectangle represents the universal set $U$ and the lined circular region represents a set $A$ and the remaining portion of the rectangle represents the $A'$ or $U - A$.
-
-Below are given some more diagrams illustrating basic operations on two sets in different cases (the lined region represents the result of the relevant operation in each case shown below).
-
-**Disjoint sets**  
-$A \cup B$
-
-- $A \cap B = \emptyset$
-- $n(A \cup B) = n(A) + n(B)$
-
-**Overlapping sets**  
-$A \cup B$
-
-- $A \cap B \neq \emptyset$
-- $n(A \cup B) = n(A) + n(B) - n(A \cap B)$
-
-$A \subseteq B$  
-$A \cup B$
-
-- $A \cup B = B$
-- $n(A \cup B) = n(B)$
-
-$B \subseteq A$  
-$A \cup B$
-
-- $A \cup B = A$
-- $n(A \cup B) = n(A)$
-
-$A \cap B$
-
-- $A \cap B = \emptyset$
-- $n(A \cap B) = 0$
-
-$A \cap B$
-
-- $A \cap B \neq \emptyset$
-
-$A \cap B$
-
-- $A \cap B = A$
-- $n(A \cap B) = n(A)$
-
-$A \cap B$
-
-- $A \cap B = B$
-- $n(A \cap B) = n(B)$
-
-$A - B$
-
-- $A - B = A$
-- $n(A - B) = n(A)$
-
-$A - B$
-
-- $n(A - B) = n(A) - n(A \cap B)$
-
-$A - B$
-
-- $A - B = \emptyset$
-- $n(A - B) = 0$
-
-$A - B$
-
-- $A - B \neq \emptyset$
-- $n(A - B) = n(A) - n(B)$
-
-$B - A$
-
-- $B - A = B$
-- $n(B - A) = n(B)$
-
-$B - A$
-
-- $n(B - A) = n(B) - n(A \cap B)$
-
-$B - A$
-
-- $B - A \neq \emptyset$
-- $n(B - A) = n(B) - n(A)$
-
-$B - A$
-
-- $B - A = \emptyset$
-- $n(B - A) = 0$
-
-*[Image/Diagram: Venn diagrams for the cases above — disjoint, overlapping, subset, union, intersection, difference]*
+The entire rectangle is $U$; the region outside A is $A^c$. A region may contain one set, an overlap, or part of a difference. If a set is a subset of another, its circle is contained inside the other's region. Two sets can overlap, be disjoint or be equal.
 
 ### 3.2.2 Operations on Three Sets
 
-If $A$, $B$ and $C$ are three given sets, operations of union and intersection can be performed on them in the following ways:
+Parentheses specify which operation is performed first. Several laws show how to reorganize expressions without changing membership:
 
-(i) $A \cup (B \cup C)$ (ii) $(A \cup B) \cup C$ (iii) $A \cap (B \cup C)$  
-(iv) $(A \cap B) \cap C$ (v) $A \cup (B \cap C)$ (vi) $(A \cap C) \cup (B \cap C)$  
-(vii) $(A \cup B) \cap C$ (viii) $(A \cap B) \cup C$ (ix) $(A \cup C) \cap (B \cup C)$
+**Commutative:**
+$$A\cup B=B\cup A,\quad A\cap B=B\cap A.$$
 
-#### 3.2.2.1 Properties of union and intersection
+**Associative:**
+$$(A\cup B)\cup C=A\cup(B\cup C),\qquad (A\cap B)\cap C=A\cap(B\cap C).$$
 
-We now state the fundamental properties of union and intersection of two or three sets.
+**Distributive:**
+$$A\cup(B\cap C)=(A\cup B)\cap(A\cup C),$$
+$$A\cap(B\cup C)=(A\cap B)\cup(A\cap C).$$
 
-**Properties**
+**De Morgan:**
+$$(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c.$$
 
-(i) $A \cup B = B \cup A$ (Commutative property of Union)  
-(ii) $A \cap B = B \cap A$ (Commutative property of Intersection)  
-(iii) $A \cup (B \cup C) = (A \cup B) \cup C$ (Associative property of Union)  
-(iv) $A \cap (B \cap C) = (A \cap B) \cap C$ (Associative property of Intersection)  
-(v) $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ (Distributivity of Union over intersection)  
-(vi) $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ (Distributivity of intersection over Union)  
-(vii) $(A \cup B)' = A' \cap B'$ (De Morgan's Laws)  
-(viii) $(A \cap B)' = A' \cup B'$
+To verify a law, compare which disjoint Venn regions are selected on each side, or verify membership using a general element $x$. For instance $x\notin A\cup B$ means it belongs to neither A nor B, precisely $x\in A^c\cap B^c$. The converse is also true.
 
-#### Verification of the Properties Using Sets
 
-Let $A = \{1, 2, 3\}$, $B = \{2, 3, 4, 5\}$ and $C = \{3, 4, 5, 6, 7, 8\}$
+:::practice-question{group="exercise-3-2" number="4"}
 
-(i) $A \cup B = \{1, 2, 3\} \cup \{2, 3, 4, 5\}$ ; $B \cup A = \{2, 3, 4, 5\} \cup \{1, 2, 3\}$  
-$= \{1, 2, 3, 4, 5\}$ ; $= \{1, 2, 3, 4, 5\}$  
-$\therefore A \cup B = B \cup A$
+:::practice-question{group="exercise-3-2" number="5"}
 
-(ii) $A \cap B = \{1, 2, 3\} \cap \{2, 3, 4, 5\}$ ; $B \cap A = \{2, 3, 4, 5\} \cap \{1, 2, 3\}$  
-$= \{2, 3\}$ ; $= \{2, 3\}$  
-$\therefore A \cap B = B \cap A$
+:::practice-question{group="exercise-3-2" number="6"}
 
-(iii) and (iv) Verify yourself.
 
-(v) $A \cup (B \cap C) = \{1, 2, 3\} \cup [\{2, 3, 4, 5\} \cap \{3, 4, 5, 6, 7, 8\}]$  
-$= \{1, 2, 3\} \cup \{3, 4, 5\}$  
-$= \{1, 2, 3, 4, 5\}$ ...(i)
+### Example 1
 
-$(A \cup B) \cap (A \cup C) = [\{1, 2, 3\} \cup \{2, 3, 4, 5\}] \cap [\{1, 2, 3\} \cup \{3, 4, 5, 6, 7, 8\}]$  
-$= \{1, 2, 3, 4, 5\} \cap \{1, 2, 3, 4, 5, 6, 7, 8\}$  
-$= \{1, 2, 3, 4, 5\}$ ...(ii)
+The Venn diagram gives two nonempty sets A and B. Find (a) the number of common elements, (b) all B-only elements, (c) their union.
 
-From (i) and (ii), $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$
 
-(vi) Verify yourself.
+:::question-visual{src="/academy/9th/math/03-sets-and-functions/figures/q-ex1.svg" alt="Original diagram of the given two set membership regions, with no requested results stated"}
 
-(vii) Let the universal set be $U = \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$  
-$A \cup B = \{1, 2, 3\} \cup \{2, 3, 4, 5\} = \{1, 2, 3, 4, 5\}$  
-$(A \cup B)' = U - (A \cup B) = \{6, 7, 8, 9, 10\}$ ...(i)
+**Solution**
 
-$A' = U - A = \{4, 5, 6, 7, 8, 9, 10\}$  
-$B' = U - B = \{1, 6, 7, 8, 9, 10\}$  
-$A' \cap B' = \{4, 5, 6, 7, 8, 9, 10\} \cap \{1, 6, 7, 8, 9, 10\}$  
-$= \{6, 7, 8, 9, 10\}$ ...(ii)
 
-From (i) and (ii), $(A \cup B)' = A' \cap B'$
+The overlap contains $\{5,6,8\}$, so there are 3 common elements. B-only is $\{7,9,10,12\}$. The union is $\{1,2,3,4,5,6,7,8,9,10,12\}$.
 
-(viii) Verify yourself.
+### Example 2
 
-#### Verification of the properties with the help of Venn diagrams
+A Venn diagram represents learners enrolled in Applied Robotics (A), Game Development (G) and Web Designing (W). Find counts in A, G, G and W, W but not A, the total enrolment, and all three.
 
-(i) and (ii): Verification is very simple, therefore, do it by yourself.
 
-(iii): In Fig. (1), set $A$ is represented by a vertically lined region and $B \cup C$ is represented by a horizontally lined region. The set $A \cup (B \cup C)$ is represented by the region lined either in one way or both.
+:::question-visual{src="/academy/9th/math/03-sets-and-functions/figures/q-ex2.svg" alt="Seven given enrollment region counts: 370,425,336,205,240,270,125"}
 
-In Fig. (2) $A \cup B$ is represented by a horizontally lined region and $C$ by a vertically lined region. $(A \cup B) \cup C$ is represented by the region lined in either one or both ways.
+**Solution**
 
-From Fig (1) and (2) we can see that
 
-$$
-A \cup (B \cup C) = (A \cup B) \cup C
-$$
+- A: $370+205+240+125=940$.
+- G: $425+205+270+125=1025$.
+- G and W: $270+125=395$.
+- W but not A: $336+270=606$.
+- Total inside the three circles: $370+425+336+205+240+270+125=1971$.
+- All three: 125.
 
-*[Image/Diagram: Fig. (1) and Fig. (2) — associative property of union]*
+The regions are exclusive, so each number is counted once.
 
-(iv) In Fig. (3), the doubly lined region represents $A \cap (B \cap C)$
+### 3.2.2 Real-World Applications
 
-In Fig. (4), the doubly lined region represents $(A \cap B) \cap C$
+The cardinality $n(A)$ means the number of elements of finite set $A$. If two counts include the same objects, adding them double-counts the overlap, so remove it once.
 
-Since in Fig. (3) and Fig. (4), these regions are the same, therefore, $A \cap (B \cap C) = (A \cap B) \cap C$.
 
-*[Image/Diagram: Fig. (3) and Fig. (4) — associative property of intersection]*
+![Two set counts contain an exact shared region that should be counted once](/academy/9th/math/03-sets-and-functions/figures/inclusion-two.svg)
 
-(v) In Fig. (5), $A \cup (B \cap C)$ is represented by the region which is lined horizontally or vertically or both ways.
 
-In Fig. (6), $(A \cup B) \cap (A \cup C)$ is represented by the doubly lined region.
+$$\boxed{n(A\cup B)=n(A)+n(B)-n(A\cap B)}.$$
 
-Since the two regions in Fig (5) and (6) are the same, therefore.
+For three sets, adding individual counts counts the triple region three times. Subtracting three pair intersections removes it three times. Restore it once.
 
-$$
-A \cup (B \cap C) = (A \cup B) \cap (A \cup C)
-$$
 
-(vi) Verify yourselves.
+![Seven exact disjoint Venn regions including the triple region](/academy/9th/math/03-sets-and-functions/figures/inclusion-three.svg)
 
-*[Image/Diagram: Fig. (5) and Fig. (6) — distributivity of union over intersection]*
 
-(vii) In Fig. (7), $(A \cup B)'$ is represented by a vertically lined region.
+$$n(A\cup B\cup C)=n(A)+n(B)+n(C)-n(A\cap B)-n(A\cap C)-n(B\cap C)+n(A\cap B\cap C).$$
 
-In Fig. (8), the doubly lined region represents $A' \cap B'$.
+### Example 3
 
-The two regions in Fig. (7) and (8) are the same, therefore, $(A \cup B)' = A' \cap B'$
+Of 98 students in a sports club, 58 join swimming and 50 join tug-of-war. Assuming each is in at least one, find the overlap.
 
-(viii) Verify yourselves.
 
-*[Image/Diagram: Fig. (7) and Fig. (8) — De Morgan's law]*
+:::question-visual{src="/academy/9th/math/03-sets-and-functions/figures/q-ex3.svg" alt="Swimming total 58, tug-of-war total 50, union 98; overlap unknown"}
 
-> **Note:**  
-> Only overlapping sets have been considered in the Venn diagrams above. Verification for other cases can be conducted similarly.
+**Solution**
+
+
+$$n(A\cap B)=58+50-98=\boxed{10}.$$
+
+### Example 4
+
+Mr Saleem has 150 books, 70 Islamic and 90 science, with 15 neither. How many are in both categories?
+
+
+:::question-visual{src="/academy/9th/math/03-sets-and-functions/figures/q-ex4.svg" alt="150 books, 70 Islamic, 90 science, 15 neither"}
+
+**Solution**
+
+
+The union is $150-15=135$. Therefore $70+90-135=\boxed{25}$ are in both.
+
+
+:::practice-question{group="exercise-3-2" number="7"}
+
+
+### Example 5
+
+45 teachers teach mathematics or physics or chemistry. 18 teach mathematics, 12 physics, 8 chemistry, 6 mathematics and physics, 4 physics and chemistry, and 2 mathematics and chemistry. How many teach all three?
+
+
+:::question-visual{src="/academy/9th/math/03-sets-and-functions/figures/q-ex5.svg" alt="Original textbook teacher counts shown without inferred region values"}
+
+**Solution**
+
+
+Set $t=n(M\cap P\cap C)$. Inclusion-exclusion gives
+
+$$45=18+12+8-6-4-2+t=26+t,\quad t=19.$$
+
+However, the given data are **inconsistent**. The union 45 already exceeds the sum of individual counts (38), and the triple intersection cannot exceed the smallest pairwise intersection (2). The printed calculation 19 is not a possible teacher count. The source figures must be corrected before the problem can have a valid answer.
+
+### Example 6
+
+130 customers were surveyed: 57 purchased garments, 50 cosmetics, 46 electronics; 31 garments and cosmetics, 25 garments and electronics, 21 cosmetics and electronics, and 12 purchased all three. Find those who bought at least one, exactly one, and none.
+
+
+:::question-visual{src="/academy/9th/math/03-sets-and-functions/figures/q-ex6.svg" alt="Original survey group totals, pair intersections and triple count"}
+
+**Solution**
+
+
+$$n(G\cup C\cup E)=57+50+46-31-25-21+12=\boxed{88}.$$
+
+The exact individual-only counts are $57-31-25+12=13$, $50-31-21+12=10$, and $46-25-21+12=12$. Thus exactly one is $13+10+12=\boxed{35}$, and none is $130-88=\boxed{42}$.
+
+Always check that intersection sizes do not exceed their parent sets and that disjoint region counts are nonnegative.
+
+
+:::practice-question{group="exercise-3-2" number="8"}
+
+:::practice-question{group="exercise-3-2" number="9"}
+
+:::practice-question{group="exercise-3-2" number="10"}
+
+:::practice-question{group="exercise-3-2" number="11"}
+
+:::practice-question{group="exercise-3-2" number="12"}
+
+:::practice-question{group="exercise-3-2" number="13"}

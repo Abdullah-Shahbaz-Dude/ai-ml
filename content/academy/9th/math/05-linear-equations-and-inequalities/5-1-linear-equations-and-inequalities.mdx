@@ -4,339 +4,173 @@ description: "Master linear equations, inequalities, half-planes, and systems of
 order: 1
 ---
 
-# MODULE 1: Zero-Knowledge Intuition & Detailed Guide
-
-## 1. Linear Equations: The "Balance Scale" Analogy
-
-A **linear equation** in one variable has the form:
-
-$$ \boxed{ax + b = 0} \qquad (a \neq 0) $$
-
-Think of the `=` sign as the center pivot of a **two-pan balance scale**:
-- Both sides hold the exact same weight.
-- Whatever you add, subtract, multiply, or divide on the left pan, you **must** do the exact same thing on the right pan so the scale stays level.
-- Your single goal is to **peel away numbers around $x$** in reverse order (undo `+`/`-` first, then undo `*`/`/`), leaving $x$ alone on one side!
-
-::: {.callout-note collapse="true"}
-### Intuition: Why Does Every Linear Equation Have Only ONE Solution?
-Because the highest power of $x$ is $1$, the expression $y = ax + b$ graphs as a **straight, non-horizontal line** ($a \neq 0$). A slanted straight line can cross the $x$-axis ($y = 0$) at **one and only one point**!
-:::
-
----
-
-## 2. Linear Inequalities: The "Negative Flip" Rule
-
-Inequalities compare two sides using `$<$`, `$>$`, `$\le$`, or `$\ge$`. You solve them almost identically to equations—with **one golden rule**:
-
-::: {.callout-warning}
-### Watch Out: Flip the Sign When Multiplying or Dividing by a Negative!
-Notice that $2 < 5$ is true. Now multiply both sides by $-1$:
-$$ -2 \quad ? \quad -5 $$
-On a number line, $-2$ is to the **right** of $-5$, so **$-2 > -5$**!  
-Multiplying or dividing by a **negative number** flips the number line like a mirror, so **always reverse the inequality symbol**.
-:::
-
-| Symbol | Meaning | Number Line Dot | Boundary Line (2 Variables) |
-| :--- | :--- | :--- | :--- |
-| **$< \text{ or } >$** | Strictly less / greater (boundary **excluded**) | Open circle $\bigcirc$ | **Dashed line** (`- - -`) |
-| **$\le \text{ or } \ge$** | Less / greater or equal (boundary **included**) | Solid dot $\bullet$ | **Solid line** (`───`) |
-
----
-
-## 3. Two-Variable Inequalities: "Fence + Test Point $(0, 0)$"
-
-To graph any linear inequality like $x + 2y < 6$:
-1. **Build the Fence:** Replace `$<$` with `$=$` ($x + 2y = 6$), find the $x$- and $y$-intercepts, and draw a **dashed** (`<, >`) or **solid** (`<=, >=`) line.
-2. **Test $(0, 0)$:** Plug $(0, 0)$ into the inequality.
-   - If **true** (e.g., $0 + 0 < 6$ ✅), shade the side **containing $(0, 0)$**.
-   - If **false**, shade the **opposite side** away from $(0, 0)$.
-
----
-
-# Worked Examples (Examples 1–5)
-
-::: {.callout-note collapse="true"}
-### Example 1: Solve (i) $3x - 5 = 7$ and (ii) $\dfrac{x - 2}{5} - \dfrac{x - 4}{2} = 2$
-
-**Solution (i):** $3x - 5 = 7$
-1. Add $5$ to both sides:
-   $$ 3x - 5 + 5 = 7 + 5 \implies 3x = 12 $$
-2. Divide both sides by $3$:
-   $$ \frac{3x}{3} = \frac{12}{3} \implies \boxed{x = 4} $$
-3. **Check:** $3(4) - 5 = 12 - 5 = 7$ ✅
-
----
-
-**Solution (ii):** $\dfrac{x - 2}{5} - \dfrac{x - 4}{2} = 2$
-1. Combine over common denominator $10$:
-   $$ \frac{2(x - 2) - 5(x - 4)}{10} = 2 \implies \frac{2x - 4 - 5x + 20}{10} = 2 \implies \frac{-3x + 16}{10} = 2 $$
-2. Multiply both sides by $10$:
-   $$ -3x + 16 = 20 \implies -3x = 4 \implies \boxed{x = -\frac{4}{3}} $$
-3. **Check:** $\dfrac{-\frac{4}{3} - 2}{5} - \dfrac{-\frac{4}{3} - 4}{2} = -\frac{2}{3} + \frac{8}{3} = \frac{6}{3} = 2$ ✅
-:::
-
-::: {.callout-note collapse="true"}
-### Example 2: Solve $\dfrac{2}{3}x - 1 < 0$ and represent on a real line
-
-**Solution:**
-1. Add $1$ to both sides:
-   $$ \frac{2}{3}x < 1 $$
-2. Multiply both sides by $3$ (positive, so sign stays the same):
-   $$ 2x < 3 $$
-3. Divide by $2$:
-   $$ \boxed{x < \frac{3}{2}} $$
-4. **Interval Notation:** $\left(-\infty, \frac{3}{2}\right)$ (open circle at $\frac{3}{2} = 1.5$, shaded to the left).
-:::
-
-::: {.callout-note collapse="true"}
-### Example 3: Graph the inequality $x + 2y < 6$
-
-:::sim{type="function-graph" expr="(6-x)/2" labels="Boundary: x + 2y = 6 (dashed)" xmin="-2" xmax="8" ymin="-2" ymax="5" color="#0284c7" title="Fig. 5.4(a): x + 2y < 6 — Shade Below Dashed Line (Origin Side)" points="(6,0):(6, 0)|#dc2626; (0,3):(0, 3)|#dc2626; (0,0):Test (0, 0) True|#16a34a"}
-:::
-
-**Solution:**
-1. **Associated Equation:** $x + 2y = 6 \implies y = \frac{6 - x}{2}$. Intercepts are **$(6, 0)$** and **$(0, 3)$**.
-2. **Line Style:** Strict `$<$` means boundary points are excluded $\implies$ draw a **dashed line**.
-3. **Test Point $(0, 0)$:** $0 + 2(0) = 0 < 6$ is **true** ✅ $\implies$ shade the **origin side (below the line)**.
-:::
-
-::: {.callout-note collapse="true"}
-### Example 4: Graph (i) $2x \ge -3$ and (ii) $y \le 2$
-
-:::sim{type="function-graph" expr="2" labels="Boundary: y = 2 (solid)" xmin="-4" xmax="4" ymin="-2" ymax="5" xsym="-1.5" color="#0284c7" title="Fig. 5.5: Boundaries x = -1.5 (vertical) and y = 2 (horizontal)" points="(-1.5,0):x = -3/2|#dc2626; (0,2):y = 2|#9333ea; (0,0):Origin (0, 0)|#16a34a"}
-:::
-
-**Solution:**
-- **(i) $2x \ge -3 \implies x \ge -\frac{3}{2}$:** Solid vertical boundary line at $x = -1.5$; shade the **closed half-plane to the right**.
-- **(ii) $y \le 2$:** Solid horizontal boundary line at $y = 2$; shade the **closed half-plane below**.
-:::
-
-::: {.callout-note collapse="true"}
-### Example 5: Graph the system $x - 2y \le 6$ and $2x + y \ge 2$
-
-:::sim{type="function-graph" expr="(x-6)/2" labels="x - 2y = 6" xmin="-2" xmax="8" ymin="-4" ymax="5" color="#0284c7" title="Fig. 5.6: Boundary x - 2y = 6 (Shade Above) & 2x + y = 2 (Shade Right/Above)" points="(6,0):(6, 0)|#dc2626; (0,-3):(0, -3)|#dc2626; (1,0):(1, 0)|#9333ea; (0,2):(0, 2)|#9333ea; (2,-2):Corner (2, -2)|#16a34a"}
-:::
-
-**Solution:**
-1. **Inequality (i): $x - 2y \le 6$**
-   - Associated line $x - 2y = 6$ passes through **$(6, 0)$** and **$(0, -3)$**.
-   - Test $(0, 0)$: $0 - 0 = 0 \le 6$ ✅ $\implies$ shade **upper (origin) side**.
-2. **Inequality (ii): $2x + y \ge 2$**
-   - Associated line $2x + y = 2$ passes through **$(1, 0)$** and **$(0, 2)$**.
-   - Test $(0, 0)$: $0 + 0 = 0 \not\ge 2$ ❌ $\implies$ shade **non-origin side (above/right)**.
-3. **Intersection:** The overlapping region (with corner at $(2, -2)$) is the solution region.
-:::
-
----
-
-# MODULE 2: Textbook Curriculum (Unit 5: Mathematics-9)
-
-## Students' Learning Outcomes
-
-At the end of the unit, the students will be able to:
-
-- Solve linear equations and inequalities with rational coefficients and represent the solution set on a real line.
-- Solve two linear inequalities with two unknowns simultaneously.
-- Interpret and identify regions in plane bounded by two linear inequalities in two unknowns.
-- Find maximum and minimum values of a function using points in the feasible solution.
-
-## INTRODUCTION
-
-Linear equations and inequalities are widely used in various fields to model and solve real-world problems. They help in understanding relationships between variables and making decisions. In this unit, our main goal will be to optimize (maximum or minimum) a quantity under consideration subject to certain constraint restrictions.
-
 ## 5.1 Linear Equation
 
-An equation of the form $ax + b = 0$ where '$a$' and '$b$' are constants, $a \neq 0$ and '$x$' is a variable, is called a linear equation in one variable. In linear equation, the highest power of the variable is always $1$.
-
-> **Remember!**  
-> $ax + b = 0$ and $a \neq 0$ is also called the general form of linear equation in one variable.
+An equation states that two expressions have equal value. A linear equation in one variable can be rearranged into $ax+b=0$ with $a\ne0$, so it has one solution $x=-b/a$. If the variable cancels completely, the remaining statement may be an identity (every real input) or a contradiction (none); these are degenerate cases rather than a nonzero-degree linear equation.
 
 ### 5.1.1 Solving a Linear Equation in One Variable
 
-Solving a linear equation in one variable means finding the value of the variable that makes the equation true. To solve the equation, the goal is to isolate the variable on one side of the equation and determine its value.
+Think of equality as a balance: add, subtract, multiply or divide **both sides** by the same quantity (division requires nonzero divisor). The solution set is preserved. Simplify both sides, collect variable terms, isolate the variable, and substitute the result back to check.
 
-**Steps to Solve a Linear Equation in One Variable**
 
-**Simplify Both Sides (if necessary)**
-- Combine like terms on each side of the equation.
-- Simplify expressions, including distributing any multiplication over parentheses.
+### Example 1
 
-**Isolate the Variable Term**
-- Move all terms containing the variable to one side of the equation and all constant terms numbers to the other side. We can do this by adding or subtracting terms from both sides of the equation.
+Solve (i) $3x-5=7$, (ii) $\frac{x-2}5-\frac{x-4}2=2$. Represent both on a real line.
 
-**Solve for the Variable**
-- Once the variable term is isolated, solve for the variable by dividing or multiplying both sides of the equation by the co-efficient of the variable.
+:::question-visual{src="/academy/9th/math/05-linear-equations-and-inequalities/figures/q-ex1.svg" alt="Two given equations and blank number line"}
 
-**Check Your Solution**
-- Substitute the solution into the original equation to ensure that solution is correct.
+**Solution**
 
-#### Example 1
-Solve the following equations and represent their solutions on real line:  
-(i) $3x - 5 = 7$ (ii) $\dfrac{x - 2}{5} - \dfrac{x - 4}{2} = 2$
 
-**Solution:** (i) $3x - 5 = 7$
-$$ 3x - 5 + 5 = 7 + 5 \implies 3x = 12 \implies \dfrac{3x}{3} = \dfrac{12}{3} \implies x = 4 $$
+(i) Add 5 to both sides: $3x=12$; divide by 3 to obtain $\boxed{x=4}$. Check $3(4)-5=7$.
 
-**Check:** Substitute $x = 4$: $3(4) - 5 = 12 - 5 = 7 \implies 7 = 7$.  
-So, $x = 4$ is a solution because it makes the original equation true (Fig. 5.1).
 
-(ii) $\dfrac{x - 2}{5} - \dfrac{x - 4}{2} = 2$
-$$ \dfrac{2(x - 2) - 5(x - 4)}{10} = 2 \implies \dfrac{2x - 4 - 5x + 20}{10} = 2 \implies \dfrac{-3x + 16}{10} = 2 $$
-$$ -3x + 16 = 20 \implies -3x = 4 \implies x = -\dfrac{4}{3} $$
+![Single filled point at 4 on number line](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex1a.svg)
 
-**Check:** Substitute $x = -\dfrac{4}{3}$: $\dfrac{-\frac{4}{3} - 2}{5} - \dfrac{-\frac{4}{3} - 4}{2} = -\dfrac{2}{3} + \dfrac{8}{3} = \dfrac{6}{3} = 2$.  
-So, $x = -\dfrac{4}{3}$ is the solution of given equation (Fig. 5.2).
+
+(ii) Multiply both sides by common denominator 10:
+
+$$2(x-2)-5(x-4)=20,$$
+$$2x-4-5x+20=20\Rightarrow -3x=4\Rightarrow\boxed{x=-4/3}.$$
+
+Check: $(-4/3-2)/5-(-4/3-4)/2=-2/3+8/3=2$.
+
+
+![Single filled point at negative four thirds](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex1b.svg)
+
+
+
+
+
+:::practice-question{group="exercise-5-1" number="1"}
+
 
 ## 5.2 Linear Inequalities
 
-Inequalities are expressed by the following four symbols:  
-$>$ (greater than), $<$ (less than), $\ge$ (greater than or equal to), $\le$ (less than or equal to)
+An inequality describes values that are greater than, less than, or equal to a bound. In one variable it often has infinitely many solutions rather than a single point.
 
-For example, (i) $ax < b$ (ii) $ax + b \ge c$ (iii) $ax + by > c$ (iv) $ax + by \le c$ are inequalities.  
-The following operations will not affect the order of inequality:
-(i) Adding or subtracting a constant to each side of it.  
-(ii) Multiplying or dividing each side by a positive constant.
+Adding or subtracting the same real number preserves order. Multiplying or dividing by a positive number preserves order; multiplying or dividing by a negative reverses it because the number line is reflected. For example $2<3$ but $-2>-3$.
 
-> **Do you know?**  
-> The order of an inequality is changed by multiplying or dividing each side by a negative constant.
+Open endpoints represent strict $<$ or $>$; filled endpoints represent inclusive $\le$ or $\ge$.
 
-#### Example 2
-Find solution of $\dfrac{2}{3}x - 1 < 0$ and also represent it on a real line.
 
-**Solution:**
-$$ \dfrac{2}{3}x - 1 < 0 \implies \dfrac{2}{3}x < 1 \implies 2x < 3 \implies x < \dfrac{3}{2} $$
-Thus, the interval $\left(-\infty, \dfrac{3}{2}\right)$ or $-\infty < x < \dfrac{3}{2}$ is the solution (Fig. 5.3).
+![Open circle at 1 with ray to the right for x greater than 1](/academy/9th/math/05-linear-equations-and-inequalities/figures/strict-ray.svg)
 
-| Inequality | Solution | Representation on real line |
-| :--- | :--- | :--- |
-| $x > 1$ | $(1, \infty)$ or $1 < x < \infty$ | Open circle at $1$, shading right |
-| $x < 1$ | $(-\infty, 1)$ or $-\infty < x < 1$ | Open circle at $1$, shading left |
-| $x \ge 1$ | $[1, \infty)$ or $1 \le x < \infty$ | Closed circle at $1$, shading right |
-| $x \le 1$ | $(-\infty, 1]$ or $-\infty < x \le 1$ | Closed circle at $1$, shading left |
+
+
+![Filled circle at 1 and ray to right for x greater than or equal to 1](/academy/9th/math/05-linear-equations-and-inequalities/figures/inclusive-ray.svg)
+
+
+The notation $(-\infty,a)$ means all real numbers less than a; $(-\infty,a]$ also includes a. Similarly $(a,\infty)$ and $[a,\infty)$ describe rightward rays. Infinity is not a real endpoint, so always use a parenthesis there.
+
+
+### Example 2
+
+Find the solution of $\frac23x-1<0$ and represent it on a real line.
+
+:::question-visual{src="/academy/9th/math/05-linear-equations-and-inequalities/figures/q-ex2.svg" alt="Inequality with blank number line"}
+
+**Solution**
+
+
+Add 1 to both sides, then multiply by positive 3/2, preserving the inequality:
+
+$$\frac23x<1\Rightarrow\boxed{x<3/2}.$$
+
+Interval $(-\infty,3/2)$; endpoint excluded.
+
+
+![Open endpoint at 3/2 and solution ray toward negative infinity](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex2.svg)
+
+
+
+
+
+:::practice-question{group="exercise-5-1" number="2"}
+
 
 ### 5.2.1 Solution of a Linear Inequality in Two Variables
 
-Generally, a linear inequality in two variables $x$ and $y$ can be one of: $ax + by < c$, $ax + by > c$, $ax + by \le c$, $ax + by \ge c$.  
-The line $ax + by = c$ divides the plane into two **half planes**. A **vertical line** divides the plane into **left and right half planes** while a **non-vertical line** divides the plane into **upper and lower half planes**.
+A linear equation $ax+by=c$ with at least one of a,b nonzero describes a straight line. It divides the plane into two half-planes. The associated line is the boundary of the linear inequality.
 
-**Procedure for Graphing a Linear Inequality in Two Variables**
-1. Graph the associated equation using **dashes** for $>$ or $<$ and a **solid line** for $\ge$ or $\le$.
-2. Choose a **test point** (usually $(0, 0)$) to determine which side of the boundary line is the solution region.
+1. Replace the inequality by equality and plot the boundary.
+2. Draw it dashed for strict $<$ or $>$, solid for inclusive $\le$ or $\ge$.
+3. Test any point not on the boundary. The origin is convenient only if it is not on the line.
+4. Shade the half-plane containing the test point if the inequality is true there; otherwise shade the other side.
 
-#### Example 3
-Solve the inequality $x + 2y < 6$.
 
-**Solution:** Associated equation is $x + 2y = 6$, intersecting the axes at $(6, 0)$ and $(0, 3)$ (dashed line). Testing $(0, 0)$: $0 + 2(0) = 0 < 6$ (true). Thus, the solution is the open half plane below the line (Fig. 5.4).
+![Solid boundary x+2y=6 and correctly shaded origin-side half-plane](/academy/9th/math/05-linear-equations-and-inequalities/figures/boundary-test.svg)
 
-#### Example 4
-Solve in $xy$-plane: (i) $2x \ge -3$ (ii) $y \le 2$.
 
-**Solution:** (i) $x \ge -\frac{3}{2}$: solid vertical line $2x = -3$ and half-plane to the right. (ii) $y \le 2$: solid horizontal line $y = 2$ and half-plane below (Fig. 5.5).
+
+### Example 3
+
+Solve the inequality $x+2y<6$ in the xy-plane.
+
+:::question-visual{src="/academy/9th/math/05-linear-equations-and-inequalities/figures/q-ex3.svg" alt="Unshaded boundary x+2y=6"}
+
+**Solution**
+
+
+The boundary is $x+2y=6$, passing through $(6,0)$ and $(0,3)$. Because the sign is strict, use a dashed line. The origin gives $0<6$, so shade its side (below the line). Boundary points are not included.
+
+
+![Dashed boundary with green solution half-plane below it](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex3.svg)
+
+
+
+
+
+### Example 4
+
+Solve separately (i) $2x\ge-3$ and (ii) $y\le2$ in the xy-plane.
+
+:::question-visual{src="/academy/9th/math/05-linear-equations-and-inequalities/figures/q-ex4.svg" alt="Two given inequalities to graph separately"}
+
+**Solution**
+
+
+(i) $x\ge-3/2$ is a closed right half-plane; its boundary is vertical.
+
+
+![Solid vertical line x=-3/2 and shaded right half-plane](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex4a.svg)
+
+
+(ii) $y\le2$ is a closed lower half-plane; its boundary is horizontal.
+
+
+![Solid horizontal line y=2 and shaded region below](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex4b.svg)
+
+
+
+
+
+:::practice-question{group="exercise-5-1" number="3"}
+
 
 ### 5.2.2 Solution of Two Linear Inequalities in Two Variables
 
-Draw each inequality on the same axes and take the intersection of the shaded regions.
+A point is a solution of a system only if it satisfies **every** inequality. Draw each boundary and shade only the intersection of the corresponding half-planes. The intersection may be bounded, unbounded, empty, or a lower-dimensional set.
 
-#### Example 5
-Find the solution region of $x - 2y \le 6$ and $2x + y \ge 2$.
 
-**Solution:** $x - 2y = 6$ passes through $(6, 0), (0, -3)$ (origin test true $\implies$ upper half-plane). $2x + y = 2$ passes through $(1, 0), (0, 2)$ (origin test $0 \not\ge 2$ $\implies$ non-origin half-plane). Their intersection is the shaded solution region (Fig. 5.6).
+### Example 5
 
-## EXERCISE 5.1
+Find the solution region of $x-2y\le6$ and $2x+y\ge2$.
 
-1. Solve and represent the solution on a real line: (i) $12x + 30 = -6$ (ii) $\frac{x}{3} + 6 = -12$ (iii) $\frac{x}{2} - \frac{3x}{4} = \frac{1}{12}$ (iv) $2 = 7(2x + 4) + 12x$ (v) $\frac{2x - 1}{3} - \frac{3x}{4} = \frac{5}{6}$ (vi) $\frac{-5x}{10} = 9 - \frac{10}{5}x$
-2. Solve each inequality and represent on a real line: (i) $x - 6 \le -2$ (ii) $-9 > -16 + x$ (iii) $3 + 2x \ge 3$ (iv) $6(x + 10) \le 0$ (v) $\frac{5}{3}x - \frac{3}{4} < -\frac{1}{12}$ (vi) $\frac{1}{4}x - \frac{1}{2} \le -1 + \frac{1}{2}x$
-3. Shade the solution region: (i) $2x + y \le 6$ (ii) $3x + 7y \ge 21$ (iii) $3x - 2y \ge 6$ (iv) $5x - 4y \le 20$ (v) $2x + 1 \ge 0$ (vi) $3y - 4 \le 0$
-4. Indicate the solution region of: (i) $2x - 3y \le 6; 2x + 3y \le 12$ (ii) $x + y \ge 5; -y + x \le 1$ (iii) $3x + 7y \ge 21; x - y \le 2$ (iv) $4x - 3y \le 12; x \ge -\frac{3}{2}$ (v) $3x + 7y \ge 21; y \le 4$ (vi) $5x + 7y \le 35; x - 2y \le 2$
+:::question-visual{src="/academy/9th/math/05-linear-equations-and-inequalities/figures/q-ex5.svg" alt="Two unshaded associated lines"}
 
----
+**Solution**
 
-# MODULE 3: Complete Solutions to EXERCISE 5.1
 
-## Question 1: Solve Linear Equations
+First inequality gives $y\ge x/2-3$ (reverse the sign when dividing by -2). Its boundary intercepts are $(6,0),(0,-3)$. The second gives $y\ge2-2x$, with intercepts $(1,0),(0,2)$. Both lines are solid.
 
-::: {.callout-tip collapse="true"}
-### Q1 (i)–(iii): $12x + 30 = -6$, $\dfrac{x}{3} + 6 = -12$, $\dfrac{x}{2} - \dfrac{3x}{4} = \dfrac{1}{12}$
+The lines meet at $(2, -2)$, since $x-2y=6$ and $2x+y=2$. The common solution is above both boundaries.
 
-- **(i)** $12x + 30 = -6 \implies 12x = -36 \implies \boxed{x = -3}$ *(solid dot at $-3$)*
-- **(ii)** $\dfrac{x}{3} + 6 = -12 \implies \dfrac{x}{3} = -18 \implies \boxed{x = -54}$ *(solid dot at $-54$)*
-- **(iii)** $\dfrac{x}{2} - \dfrac{3x}{4} = \dfrac{1}{12} \implies \dfrac{2x - 3x}{4} = \dfrac{1}{12} \implies -\dfrac{x}{4} = \dfrac{1}{12} \implies \boxed{x = -\dfrac{1}{3}}$ *(solid dot at $-\frac{1}{3}$)*
-:::
 
-::: {.callout-tip collapse="true"}
-### Q1 (iv)–(vi): $2 = 7(2x + 4) + 12x$, $\dfrac{2x - 1}{3} - \dfrac{3x}{4} = \dfrac{5}{6}$, $\dfrac{-5x}{10} = 9 - \dfrac{10}{5}x$
+![Common region above two solid boundaries](/academy/9th/math/05-linear-equations-and-inequalities/figures/sol-ex5.svg)
 
-- **(iv)** $2 = 14x + 28 + 12x = 26x + 28 \implies 26x = -26 \implies \boxed{x = -1}$
-- **(v)** Multiply by $12$: $4(2x - 1) - 9x = 10 \implies 8x - 4 - 9x = 10 \implies -x = 14 \implies \boxed{x = -14}$
-- **(vi)** Simplify fractions: $-\dfrac{x}{2} = 9 - 2x \implies 2x - \dfrac{x}{2} = 9 \implies \dfrac{3}{2}x = 9 \implies \boxed{x = 6}$
-:::
 
-## Question 2: Solve Linear Inequalities
 
-::: {.callout-tip collapse="true"}
-### Q2 (i)–(iii): $x - 6 \le -2$, $-9 > -16 + x$, $3 + 2x \ge 3$
 
-- **(i)** $x - 6 \le -2 \implies \boxed{x \le 4}$, i.e., $(-\infty, 4]$ *(solid dot at $4$, shade left)*
-- **(ii)** $-9 + 16 > x \implies \boxed{x < 7}$, i.e., $(-\infty, 7)$ *(open circle at $7$, shade left)*
-- **(iii)** $2x \ge 0 \implies \boxed{x \ge 0}$, i.e., $[0, \infty)$ *(solid dot at $0$, shade right)*
-:::
 
-::: {.callout-tip collapse="true"}
-### Q2 (iv)–(vi): $6(x + 10) \le 0$, $\dfrac{5}{3}x - \dfrac{3}{4} < -\dfrac{1}{12}$, $\dfrac{1}{4}x - \dfrac{1}{2} \le -1 + \dfrac{1}{2}x$
-
-- **(iv)** Divide by $6$: $x + 10 \le 0 \implies \boxed{x \le -10}$, i.e., $(-\infty, -10]$ *(solid dot at $-10$, shade left)*
-- **(v)** Multiply by $12$: $20x - 9 < -1 \implies 20x < 8 \implies \boxed{x < \dfrac{2}{5}}$, i.e., $\left(-\infty, \frac{2}{5}\right)$ *(open circle at $\frac{2}{5}$, shade left)*
-- **(vi)** Subtract $\frac{1}{4}x$ and add $1$: $\dfrac{1}{2} \le \dfrac{1}{4}x \implies \boxed{x \ge 2}$, i.e., $[2, \infty)$ *(solid dot at $2$, shade right)*
-:::
-
-## Question 3: Shade Half-Plane Regions
-
-::: {.callout-tip collapse="true"}
-### Q3 (i)–(iii): $2x + y \le 6$, $3x + 7y \ge 21$, $3x - 2y \ge 6$
-
-- **(i) $2x + y \le 6$:** Solid line through $(3, 0)$ and $(0, 6)$. Test $(0, 0)$: $0 \le 6$ ✅ $\implies$ shade **below (origin side)**.
-- **(ii) $3x + 7y \ge 21$:** Solid line through $(7, 0)$ and $(0, 3)$. Test $(0, 0)$: $0 \not\ge 21$ ❌ $\implies$ shade **above (non-origin side)**.
-- **(iii) $3x - 2y \ge 6$:** Solid line through $(2, 0)$ and $(0, -3)$. Test $(0, 0)$: $0 \not\ge 6$ ❌ $\implies$ shade **below/right (non-origin side)**.
-:::
-
-::: {.callout-tip collapse="true"}
-### Q3 (iv)–(vi): $5x - 4y \le 20$, $2x + 1 \ge 0$, $3y - 4 \le 0$
-
-- **(iv) $5x - 4y \le 20$:** Solid line through $(4, 0)$ and $(0, -5)$. Test $(0, 0)$: $0 \le 20$ ✅ $\implies$ shade **upper/left (origin side)**.
-- **(v) $2x + 1 \ge 0 \implies x \ge -\dfrac{1}{2}$:** Solid vertical line at $x = -0.5$; shade **to the right**.
-- **(vi) $3y - 4 \le 0 \implies y \le \dfrac{4}{3}$:** Solid horizontal line at $y = \frac{4}{3}$; shade **below**.
-:::
-
-## Question 4: Systems of Two Linear Inequalities
-
-::: {.callout-tip collapse="true"}
-### Q4 (i)–(iii): Systems (i), (ii), and (iii)
-
-- **(i) $2x - 3y \le 6$ and $2x + 3y \le 12$:**
-  - $2x - 3y = 6$ through $(3, 0), (0, -2)$; origin true ✅ (upper side).
-  - $2x + 3y = 12$ through $(6, 0), (0, 4)$; origin true ✅ (lower side).
-  - Corner intersection: $(4.5, 1)$. Shade common wedge on the left.
-- **(ii) $x + y \ge 5$ and $-y + x \le 1$:**
-  - $x + y = 5$ through $(5, 0), (0, 5)$; origin false ❌ (above).
-  - $x - y = 1$ through $(1, 0), (0, -1)$; origin true ✅ (above/left).
-  - Corner intersection: $(3, 2)$. Shade upper wedge.
-- **(iii) $3x + 7y \ge 21$ and $x - y \le 2$:**
-  - $3x + 7y = 21$ through $(7, 0), (0, 3)$; origin false ❌ (above).
-  - $x - y = 2$ through $(2, 0), (0, -2)$; origin true ✅ (above/left).
-  - Corner intersection: $(3.5, 1.5)$. Shade upper common region.
-:::
-
-::: {.callout-tip collapse="true"}
-### Q4 (iv)–(vi): Systems (iv), (v), and (vi)
-
-- **(iv) $4x - 3y \le 12$ and $x \ge -\dfrac{3}{2}$:**
-  - $4x - 3y = 12$ through $(3, 0), (0, -4)$; origin true ✅ (upper/left side).
-  - $x = -1.5$ vertical line; shade right. Corner intersection: $(-1.5, -6)$.
-- **(v) $3x + 7y \ge 21$ and $y \le 4$:**
-  - $3x + 7y = 21$ through $(7, 0), (0, 3)$; origin false ❌ (above).
-  - $y = 4$ horizontal line; shade below. Corner intersection: $\left(-\frac{7}{3}, 4\right)$.
-- **(vi) $5x + 7y \le 35$ and $x - 2y \le 2$:**
-  - $5x + 7y = 35$ through $(7, 0), (0, 5)$; origin true ✅ (below).
-  - $x - 2y = 2$ through $(2, 0), (0, -1)$; origin true ✅ (above/left).
-  - Corner intersection: $\left(\frac{84}{17}, \frac{25}{17}\right)$.
-:::
+:::practice-question{group="exercise-5-1" number="4"}

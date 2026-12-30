@@ -2,8 +2,131 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Factorization questions as provided in your paste.",
-      "parts": []
+      "statement": "Factorize each expression.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$4x^4+81y^4$"
+        },
+        {
+          "label": "ii",
+          "text": "$a^4+64b^4$"
+        },
+        {
+          "label": "iii",
+          "text": "$x^4+4x^2+16$"
+        },
+        {
+          "label": "iv",
+          "text": "$x^4-14x^2+1$"
+        },
+        {
+          "label": "v",
+          "text": "$x^4-30x^2y^2+9y^4$"
+        },
+        {
+          "label": "vi",
+          "text": "$x^4-7x^2y^2+y^4$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-quartic.svg",
+        "alt": "quartic question setup"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Factorize each expression.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(x+1)(x+2)(x+3)(x+4)+1$"
+        },
+        {
+          "label": "ii",
+          "text": "$(x+2)(x-7)(x-4)(x-1)+17$"
+        },
+        {
+          "label": "iii",
+          "text": "$(2x^2+7x+3)(2x^2+7x+5)+1$"
+        },
+        {
+          "label": "iv",
+          "text": "$(3x^2+5x+3)(3x^2+5x+5)-3$"
+        },
+        {
+          "label": "v",
+          "text": "$(x+1)(x+2)(x+3)(x+6)-3x^2$"
+        },
+        {
+          "label": "vi",
+          "text": "$(x+1)(x-1)(x+2)(x-2)-16x^2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-product.svg",
+        "alt": "product question setup"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Factorize.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$8x^3+12x^2+6x+1$"
+        },
+        {
+          "label": "ii",
+          "text": "$27a^3+108a^2b+144ab^2+64b^3$"
+        },
+        {
+          "label": "iii",
+          "text": "$x^3+18x^2y+108xy^2+216y^3$"
+        },
+        {
+          "label": "iv",
+          "text": "$8x^3-125y^3+150xy^2-60x^2y$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-cubic.svg",
+        "alt": "cubic question setup"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Factorize.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$125a^3-1$"
+        },
+        {
+          "label": "ii",
+          "text": "$64x^3+125$"
+        },
+        {
+          "label": "iii",
+          "text": "$x^6-27$"
+        },
+        {
+          "label": "iv",
+          "text": "$1000a^3+1$"
+        },
+        {
+          "label": "v",
+          "text": "$343x^3+216$"
+        },
+        {
+          "label": "vi",
+          "text": "$27-512y^3$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/math/04-factorization/figures/q-cube-sum.svg",
+        "alt": "cube sum question setup"
+      }
     }
   ]
 }
