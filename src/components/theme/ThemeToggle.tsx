@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
@@ -15,9 +16,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Night Mode active (Click for Light Mode)" : "Light Mode active (Click for Night Mode)"}
     >
-      <span className="material-symbols-outlined text-[19px] transition-transform duration-300 group-hover:scale-110 text-slate-700 dark:text-[#00D2B4]">
-        {isDark ? "dark_mode" : "light_mode"}
-      </span>
+      {isDark ? <Moon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#00D2B4] transition-transform group-hover:scale-110" /> : <Sun aria-hidden="true" className="h-5 w-5 shrink-0 text-slate-700 transition-transform group-hover:scale-110" />}
     </button>
   );
 }

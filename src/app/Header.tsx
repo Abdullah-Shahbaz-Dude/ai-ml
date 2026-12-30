@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
+import { ChevronDown, Search, Sparkles, LogIn, X } from "lucide-react";
 import logo from "./logo.png";
 import { ThemeToggle, MobileThemeToggle } from "@/components/theme/ThemeToggle";
 import { getProStartingPriceLabel } from "@/lib/billing/plans";
@@ -1059,6 +1060,7 @@ export default function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const searchRef = useRef<HTMLDivElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
 
   const [aimlDropdownOpen, setAimlDropdownOpen] = useState(false);
   const [mobileAimlExpanded, setMobileAimlExpanded] = useState(false);
@@ -1208,6 +1210,9 @@ export default function Header() {
         setSearchOpen(true);
       }
       if (event.key === "Escape") {
+        if (searchRef.current?.contains(document.activeElement)) {
+          searchButtonRef.current?.focus();
+        }
         setSearchOpen(false);
       }
     };
@@ -1220,10 +1225,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 h-16 w-full overflow-x-clip border-b border-slate-200/70 dark:border-neutral-800 bg-[#f7f9fb]/90 dark:bg-black/90 backdrop-blur-md transition-colors px-3 sm:px-6">
-      <div className="mx-auto flex h-full w-full min-w-0 max-w-7xl items-center justify-between gap-2 sm:gap-4">
+      <div className="mx-auto flex h-full w-full min-w-0 max-w-7xl items-center justify-between gap-1.5 sm:gap-2.5">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3 group -ml-1.5 transition-all"
+          className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2 group transition-all"
           aria-label="Theory of Intelligence"
         >
           <Image
@@ -1231,11 +1236,11 @@ export default function Header() {
             alt="Theory of Intelligence logo"
             width={48}
             height={48}
-            className="h-11 w-11 sm:h-12 sm:w-12 object-contain group-hover:scale-105 transition-transform"
+            className="h-9 w-9 shrink-0 sm:h-11 sm:w-11 object-contain group-hover:scale-105 transition-transform"
             priority
           />
           <div className="flex flex-col">
-            <div className="flex items-center gap-1 text-sm sm:text-base font-black tracking-tight text-[#0F172A] leading-tight">
+            <div className="flex flex-col items-start gap-0 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-1 text-xs sm:text-sm font-black tracking-tight text-[#0F172A] dark:text-white leading-tight">
               <span>Theory of</span>
               <span className="text-[#00D2B4]">Intelligence</span>
             </div>
@@ -1247,56 +1252,38 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Global Search */}
-        <div
-          className="relative hidden min-w-0 max-w-[9.5rem] flex-1 xl:block"
-          ref={searchRef}
-        >
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="flex w-full items-center gap-2.5 rounded-full bg-white/90 border border-slate-200/80 px-3.5 py-1.5 text-xs text-slate-500 transition-all hover:border-[#00D2B4]/60 hover:bg-white shadow-2xs focus:outline-none focus:ring-2 focus:ring-[#00D2B4]/20 cursor-pointer"
-            >
-              <svg
-                className="h-3.5 w-3.5 text-slate-400"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
-              <span className="min-w-0 flex-1 truncate text-left font-sans text-xs">
-                Search 350+ lessons...
-              </span>
-              <kbd className="hidden 2xl:inline-flex items-center gap-0.5 rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 border border-slate-200">
-                <span>⌘</span>K
-              </kbd>
-            </button>
+        {/* Search trigger keeps its own space; the input opens below the header. */}
+        <div className="shrink-0" ref={searchRef}>
+          <button
+            ref={searchButtonRef}
+            type="button"
+            aria-label="Search site"
+            aria-expanded={searchOpen}
+            onClick={() => setSearchOpen((open) => !open)}
+            className="flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full border border-slate-200/90 bg-white text-slate-600 transition-colors hover:border-[#00D2B4] hover:text-[#0F766E] focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-[#27272A] dark:bg-[#121212] dark:text-slate-200 sm:h-10 sm:w-10 xl:w-auto xl:px-2.5 cursor-pointer"
+          >
+            <Search aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">Search</span>
+          </button>
 
-            {/* Search Input (when active) */}
-            {searchOpen && (
-              <div className="absolute top-0 left-0 right-0 z-50">
+          {searchOpen && (
+            <div className="absolute top-full inset-x-3 sm:left-auto sm:right-6 sm:w-[28rem] mt-2 z-50 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-neutral-800 dark:bg-[#121212]">
+              <div className="flex items-center gap-2 border-b border-slate-200 p-3 dark:border-neutral-800">
+                <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-[#0F766E] dark:text-[#00D2B4]" />
                 <input
-                  type="text"
+                  type="search"
+                  aria-label="Search lessons, labs and MCQs"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search 350+ lessons, labs, MCQs..."
-                  className="w-full rounded-full border-2 border-[#00D2B4] bg-white px-4 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none shadow-lg"
+                  placeholder="Search lessons, labs, MCQs..."
+                  className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm text-[#0F172A] placeholder-slate-400 focus:outline-none dark:text-white"
                   autoFocus
                 />
+                <button type="button" aria-label="Close search" onClick={() => { setSearchOpen(false); searchButtonRef.current?.focus(); }} className="shrink-0 rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-neutral-800">
+                  <X aria-hidden="true" className="h-4 w-4" />
+                </button>
               </div>
-            )}
-          </div>
-
-          {/* Search Results Dropdown */}
-          {searchOpen && (
-            <div className="absolute top-full left-0 right-0 mt-2 max-h-96 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg z-50">
+              <div className="max-h-[min(24rem,60vh)] overflow-y-auto">
               {searchQuery.trim() === "" ? (
                 <div className="p-4 text-center text-sm text-slate-500">
                   <div className="mb-2">
@@ -1330,14 +1317,14 @@ export default function Header() {
                         setSearchOpen(false);
                         setSearchQuery("");
                       }}
-                      className="block px-4 py-3 hover:bg-slate-50 border-b border-slate-50 last:border-b-0"
+                      className="block px-4 py-3 hover:bg-slate-50 border-b border-slate-50 last:border-b-0 dark:hover:bg-neutral-800 dark:border-neutral-800"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex-1 min-w-0">
-                          <div className="text-sm font-medium text-slate-900 mb-1">
+                          <div className="text-sm font-medium text-slate-900 dark:text-white mb-1">
                             {result.title}
                           </div>
-                          <div className="text-xs text-slate-600 mb-1 line-clamp-2">
+                          <div className="text-xs text-slate-600 dark:text-slate-300 mb-1 line-clamp-2">
                             {result.description}
                           </div>
                           <div className="flex items-center gap-2">
@@ -1381,13 +1368,14 @@ export default function Header() {
                   )}
                 </div>
               )}
+              </div>
             </div>
           )}
         </div>
 
         {/* Desktop nav: visible from lg up */}
         <nav
-          className="hidden items-center gap-3 text-xs font-semibold text-slate-600 lg:flex xl:gap-5"
+          className="hidden shrink-0 items-center gap-2.5 text-xs font-semibold text-slate-600 xl:flex"
           aria-label="Main navigation"
         >
           {PRIMARY_NAV_LINKS.map(({ href, label, isLab }) => {
@@ -1422,15 +1410,11 @@ export default function Header() {
                     }`}
                   >
                     <span>{label}</span>
-                    <span
-                      className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
+                    <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
                         aimlDropdownOpen
                           ? "rotate-180 text-[#00D2B4]"
                           : "text-slate-400"
-                      }`}
-                    >
-                      expand_more
-                    </span>
+                      }`} />
                   </Link>
 
                   {/* Flyout Mega Menu */}
@@ -1534,15 +1518,11 @@ export default function Header() {
                     }`}
                   >
                     <span>{label}</span>
-                    <span
-                      className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
+                    <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
                         stemDropdownOpen
                           ? "rotate-180 text-[#00D2B4]"
                           : "text-slate-400"
-                      }`}
-                    >
-                      expand_more
-                    </span>
+                      }`} />
                   </Link>
 
                   {/* Flyout Mega Menu */}
@@ -1744,15 +1724,11 @@ export default function Header() {
               }`}
             >
               <span>More</span>
-              <span
-                className={`material-symbols-outlined text-[15px] transition-transform duration-200 ${
+              <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
                   moreDropdownOpen
                     ? "rotate-180 text-[#00D2B4]"
                     : "text-slate-400"
-                }`}
-              >
-                expand_more
-              </span>
+                }`} />
             </button>
 
             {/* Flyout Mega Menu */}
@@ -1830,7 +1806,7 @@ export default function Header() {
         </nav>
 
         {/* Right Action: Live Class + Flagship TOI + Contact */}
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* Live Online Classes Button */}
           <Link
             href="/live-classes"
@@ -1844,12 +1820,11 @@ export default function Header() {
           {/* Flagship Prominent TOI Button (Vibrant Teal) */}
           <Link
             href="/ai-tutor"
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-xl bg-[#00D2B4] hover:bg-[#00c2a6] px-2.5 py-1.5 sm:px-4 sm:py-2 text-xs font-black uppercase tracking-wider text-[#0F172A] transition-all shadow-[0_2px_12px_rgba(0,210,180,0.35)] hover:shadow-[0_4px_16px_rgba(0,210,180,0.45)] hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
+            className="inline-flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-xl bg-[#00D2B4] hover:bg-[#00c2a6] px-2 py-1.5 sm:px-3 sm:py-2 text-xs font-black uppercase tracking-wider text-[#0F172A] transition-all shadow-[0_2px_12px_rgba(0,210,180,0.35)] hover:shadow-[0_4px_16px_rgba(0,210,180,0.45)] hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
+            aria-label="Ask TOI"
             title="Launch TOI "
           >
-            <span className="material-symbols-outlined text-[17px] text-[#0F172A] group-hover:rotate-12 transition-transform">
-              auto_awesome
-            </span>
+            <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-[#0F172A] group-hover:rotate-12 transition-transform" />
             <span className="hidden sm:inline">Ask TOI</span>
           </Link>
 
@@ -1858,13 +1833,13 @@ export default function Header() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="hidden lg:inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-white transition-all shadow-xs cursor-pointer border border-slate-800"
+              className="hidden xl:inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-white transition-all shadow-xs cursor-pointer border border-slate-800"
               title="Click to sign out"
             >
               <div className="h-4 w-4 rounded-full bg-[#00D2B4] text-[#0F172A] text-[10px] font-black flex items-center justify-center shrink-0">
                 {(user.name || "U").charAt(0).toUpperCase()}
               </div>
-              <span className="hidden sm:inline max-w-[80px] truncate text-slate-200">
+              <span className="hidden sm:inline max-w-[54px] truncate text-slate-200">
                 {user.name.split(" ")[0]}
               </span>
               <span className="text-slate-400 text-[10px] uppercase font-mono hover:text-rose-400">
@@ -1874,18 +1849,16 @@ export default function Header() {
           ) : (
             <Link
               href="/login"
-              className="hidden lg:inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900 group"
+              className="hidden xl:inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900 group"
               title="Sign in to Theory of Intelligence"
             >
-              <span className="material-symbols-outlined text-[16px] text-[#00D2B4] group-hover:scale-110 transition-transform">
-                login
-              </span>
+              <LogIn aria-hidden="true" className="h-4 w-4 shrink-0 text-[#00D2B4] group-hover:scale-110 transition-transform" />
               <span>Sign In</span>
             </Link>
           )}
 
           {/* Theme Switcher Toggle */}
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <ThemeToggle />
           </div>
         </div>
@@ -1894,7 +1867,7 @@ export default function Header() {
         <button
           type="button"
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200/80 dark:border-[#27272A] bg-white dark:bg-[#121212] text-slate-700 dark:text-[#F3F4F6] transition-colors hover:bg-slate-100 dark:hover:bg-[#1C1C1C] lg:hidden"
+          className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-slate-200/80 dark:border-[#27272A] bg-white dark:bg-[#121212] text-slate-700 dark:text-[#F3F4F6] transition-colors hover:bg-slate-100 dark:hover:bg-[#1C1C1C] xl:hidden"
           aria-expanded={menuOpen}
           aria-label="Toggle menu"
         >
@@ -1933,7 +1906,7 @@ export default function Header() {
       {/* Mobile nav: dropdown when menu open */}
       {menuOpen && (
         <nav
-          className="border-t border-slate-200/80 dark:border-neutral-800 bg-white dark:bg-black px-6 py-4 lg:hidden shadow-lg max-h-[85vh] overflow-y-auto"
+          className="border-t border-slate-200/80 dark:border-neutral-800 bg-white dark:bg-black px-6 py-4 xl:hidden shadow-lg max-h-[85vh] overflow-y-auto"
           aria-label="Mobile navigation"
         >
           <ul className="flex flex-col gap-2">
