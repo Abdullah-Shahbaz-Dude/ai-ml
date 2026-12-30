@@ -41,7 +41,7 @@ Sum $= A \oplus B$
 
 CARRY $= A \cdot B$
 
-**Table 3.8:** Half-Adder Circuit
+![Half-adder gate connections](/academy/9th/computer/03-digital-systems-and-logic-design/figures/half-adder.svg)
 
 #### 3.5.1.2 Full-adder Circuits
 
@@ -66,7 +66,7 @@ Sum $= A \oplus B \oplus \text{Cin}$
 
 Carry $= (A \cdot B) + (\text{Cin} \cdot (A \oplus B))$
 
-**Table 3.9:** Full-Adder Circuit
+![Full-adder gate connections](/academy/9th/computer/03-digital-systems-and-logic-design/figures/full-adder.svg)
 
 The sum output is high if the number of high inputs is odd whereas the carry output is high if the number of high inputs is at least 2.
 
@@ -114,7 +114,7 @@ To create a K-map, follow these steps:
 
 1. Create a grid based on the number of variables that exists in the system.
 2. Let us complete the grid using the output values in the truth table.
-3. Arrange the 1s in the grid in the largest possible groups of size 1, 2, 4, 8 and so on. Every group must have one or more 1s, must be a power of two, and they must be in a continuous rows or columns.
+3. Arrange the 1s in the grid in the largest possible groups of size 1, 2, 4, 8 and so on. Every group must have one or more 1s, must be a power of two, and they must be in a continuous rectangular groups. Adjacent opposite edges wrap; overlap is allowed; diagonal cells are not adjacent.
 
 **Example: Simplifying a Boolean Expression with a K-map**
 
@@ -126,9 +126,9 @@ To simplify the Boolean expression $A \cdot \overline{B} + \overline{A} \cdot B 
 
 For two variables A and B:
 
-| | $\overline{B} = 0$ | $B = 1$ |
+| | $B = 0$ | $B = 1$ |
 |---|---|---|
-| $\overline{A} = 0$ | 0 | 1 |
+| $A = 0$ | 0 | 1 |
 | $A = 1$ | 1 | 1 |
 
 **Step 2: Fill in the K-map**
@@ -142,11 +142,13 @@ Determine the output for each combination of A and B based on the expression:
 
 **Step 3: Group the 1s in the K-map**
 
+![K-map with overlapping groups](/academy/9th/computer/03-digital-systems-and-logic-design/figures/k-map.svg)
+
 Group adjacent 1s to simplify the expression
 
-| | $\overline{B} = 0$ | $B = 1$ |
+| | $B = 0$ | $B = 1$ |
 |---|---|---|
-| $\overline{A} = 0$ | 0 | 1 |
+| $A = 0$ | 0 | 1 |
 | $A = 1$ | 1 | 1 |
 
 **From the K-map, we can form the groups:**
@@ -166,6 +168,8 @@ $$F(A, B) = B + A$$
 **Practical Usage:**
 
 Karnaugh maps are extensively used in digital circuit design to minimize the number of gates needed for a given function. This leads to circuits that are faster, cheaper, and consume less power.
+
+![Four-bit ripple carry](/academy/9th/computer/03-digital-systems-and-logic-design/figures/ripple-adder.svg)
 
 **Class Activity**
 
@@ -189,3 +193,5 @@ Karnaugh maps are extensively used in digital circuit design to minimize the num
 - A full-adder is a more complex circuit that adds three single-bit numbers: two main bits and a carry bit from a previous addition.
 - A Karnaugh map (K-map) is a graphic aid that is employed in simplification of Boolean expressions and minimizing logic functions without the used for complex algebraic operations.
 - A minterm in Boolean algebra is a specific product (AND) form of a Boolean expression that includes all of the function's variables, either in their normal or complemented form.
+
+:::practice-question{group="questions-long" number="6"}

@@ -49,7 +49,7 @@ $$
 
 The above steps are graphically shown in Figure 2.1. If the remainders are read from bottom to top then it gives the required result in binary, which is $1010011$.
 
-**Figure 2.1:** Decimal to Binary conversion
+![decimal to binary](/academy/9th/computer/02-number-systems/figures/decimal-to-binary.svg)
 
 **Class activity**
 
@@ -61,7 +61,7 @@ The above steps are graphically shown in Figure 2.1. If the remainders are read 
 
 ### 2.1.3 Octal System
 
-Octal is a positional numeral system with base eight, which implies that a digit to be used ranges from 0 to 7. The last digit is a single digit power of 8 while the other digits are the coefficients. In the decimal system, the place values starting from the $8^0$, $8^1$, $8^2$ and so on. For example, the octal number 157 means, $1 \times 8^2 + 5 \times 8^1 + 7 \times 8^0 = 64 + 40 + 7 = 111_{10}$.
+Octal is a positional numeral system with base eight, which implies that a digit to be used ranges from 0 to 7. The last digit is a single digit power of 8 while the other digits are the coefficients. In the octal system, the place values start from $8^0$, $8^1$, $8^2$ and so on. For example, the octal number 157 means, $1 \times 8^2 + 5 \times 8^1 + 7 \times 8^0 = 64 + 40 + 7 = 111_{10}$.
 
 Each octal digit represents three binary digits (bits) because the octal system is base-8, and the binary system is base-2. This relationship arises from the fact that 8 is a power of 2 ($8 = 2^3$). So, each octal digit can be precisely represented by three binary digits (bits). This means that any value from 0 to 7 in octal can be converted into a 3-bit binary number. This relationship makes conversion between binary and octal straight forward. Table 2.1 shows the correspondence between octal and binary digits:
 
@@ -77,11 +77,11 @@ Each group of three bits corresponds to a single octal digit:
 - $101 = 5$
 - $011 = 3$
 
-**Table 2.1:** Correspondence between Octal and Binary Digits
+![Grouping bits into octal digits](/academy/9th/computer/02-number-systems/figures/binary-to-octal.svg)
 
 So, the binary number $110101011$ is equal to $653$ in octal.
 
-Note that the octal number system isn't actually used in modern computers to do their work. Therefore, we can say that the binary number $110101011$ is equal to $653$ in octal. Whenever you have a binary number that cannot be divided into groups of a three, you'll have to add zero up to the left end of it to make it appropriate.
+Octal is a compact notation for binary values and still appears in contexts such as Unix file permissions; hardware processes bit patterns. Whenever you have a binary number that cannot be divided into groups of a three, you'll have to add zero up to the left end of it to make it appropriate.
 
 #### 2.1.3.1 Conversion from Decimal to Octal
 
@@ -101,7 +101,7 @@ The algorithm below translates a decimal number into an octal.
 
 The above steps are graphically shown in Figure 2.2. Going up from bottom, the remainder reading will give the desired result, that is $123$ in the octal system.
 
-**Figure 2.2:** Conversion from Decimal to Octal.
+![decimal to octal](/academy/9th/computer/02-number-systems/figures/decimal-to-octal.svg)
 
 **Class activity**
 
@@ -123,7 +123,7 @@ The hexadecimal is a base 16 number system with digit number from 0 to 9 and alp
 
 $$1 \times 16^2 + A \times 16^1 + 3 \times 16^0 = 1 \times 256 + 10 \times 16 + 3 \times 1 = 256 + 160 + 3 = 419_{10}$$
 
-The hexadecimal number system is not directly used by computers either. However, it provides an even more compact representation than octal. This makes it easier for us to read and write large binary numbers.
+Hexadecimal is a compact human-readable notation for bit patterns used in programming, memory addresses and colors. However, it provides an even more compact representation than octal. This makes it easier for us to read and write large binary numbers.
 
 This is because the hexadecimal system is base-16 and the binary system is base-2, therefore every single hexadecimal digit equals four binary bits. This relationship stems from the fact that 16 is a power of 2 ($16 = 2^4$). This means that any hexadecimal number between 0 and 15 then it can be converted into 4-bit binary number.
 
@@ -135,7 +135,7 @@ Therefore, the binary number $1101011010110010$ equals to the hexadecimal number
 
 $$1101 \quad 0110 \quad 1011 \quad 0010$$
 
-**Table 2.2:** Correspondence between Hexadecimal and Binary Digits
+![Grouping bits into hex digits](/academy/9th/computer/02-number-systems/figures/binary-to-hex.svg)
 
 - $1101 = D$
 - $0110 = 6$
@@ -146,7 +146,7 @@ $$1101 \quad 0110 \quad 1011 \quad 0010$$
 
 The following algorithm converts a decimal number to hexadecimal:
 
-1. Convert the decimal number to an absolute value by dividing it by 16.
+1. For a nonnegative decimal integer, divide by 16.
 2. Record the quotient and the remainder.
 3. Continue dividing the quotient by 16 and write down the remainder until the quotient is zero.
 4. The hexadecimal number, as you might have guessed, is the remainder read from bottom to top.
@@ -161,7 +161,7 @@ $$
 \end{aligned}
 $$
 
-**Figure 2.3:** Decimal to Hexadecimal
+![decimal to hex](/academy/9th/computer/02-number-systems/figures/decimal-to-hex.svg)
 
 The above steps are graphically shown in Figure 2.3. Reading the remainders from bottom to top gives the required result, i.e., $8F9$ in hexadecimal.
 
@@ -174,3 +174,5 @@ Find the following values and express them in hexadecimal. Discuss your findings
 - Total Districts in Pakistan
 - Height of K2 (the second-highest mountain in the world)
 - Area of Pakistan.
+
+:::practice-question{group="questions-long" number="3"}

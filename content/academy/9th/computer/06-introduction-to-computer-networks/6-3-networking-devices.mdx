@@ -6,80 +6,32 @@ order: 603
 
 ## 6.3 Networking Devices
 
-Networking devices include hubs, switches, routers, and access points are responsible for the management and direction of network traffic.
+Networking devices have distinct functions. A hub repeats electrical signals toward its ports; a switch forwards frames among devices on a local network; a router forwards packets between networks; an access point provides wireless access to a wired network.
 
 ### 6.3.1 Switch
 
-Switch is a network device that connects multiple network devices such as computers, printers, and servers, within a network and allows these devices to communicate with each other efficiently. Switches play an important role in modern networks by efficiently managing data traffic and ensuring that information reaches the correct device.
+An Ethernet switch commonly operates at the data link layer. It learns associations between source MAC addresses and ports. When the destination MAC address is known, it forwards a unicast frame toward the appropriate port. Unknown unicast and broadcast traffic may be sent to several eligible ports; a switch does not always forward every frame to just one device.
 
-**How Does a Switch Work?**
-
-A switch is used at the Data Link layer which is called the Layer 2 of the OSI model (Section 6.6). It uses hardware address of a device called Media Access Control (MAC) addresses to forward data to the correct device. When a data packet reaches at the switch, it reads the destination MAC address and sends the packet only to the device with that address, rather than broadcasting it to all devices.
-
-**Figure 6.3:** A network switch connecting multiple devices.
-
-**Tidbits**
-
-First time, switch forwards or broadcast data to all connected devices. Once it has learned address of devices, it starts sending data to exact destination.
-
-**Did You Know**
-
-A switch is like a smart traffic conductor that directs data traffic only to the intended destination, making the network faster and more efficient.
-
-**Tidbits**
-
-Did you know that your home router often includes a switch and a wireless access point? This allows you to connect multiple devices both wired and wirelessly!
+![Ethernet switch with real port row and separate connected nodes; learned traffic goes to the destination](/academy/9th/computer/06-introduction-to-computer-networks/figures/switch-forward.svg)
 
 ### 6.3.2 Router
 
-A router is a networking device that interconnects networks or allows devices to connect to it. It directs data packets between different networks. Think of it as a traffic director on the internet, making sure that data gets from one place to another efficiently. Figure 6.2 illustrates how a mobile internet connection (via SIM card) integrates with a home network. Alternatively, an Ethernet cable can be used to obtain internet access and distribute it among home devices. In enterprise environments, different types of routers are employed, as depicted in Figure 6.2.
+A router connects distinct IP networks. It examines packet destination addresses and uses routing information to select the next hop. A mobile hotspot or typical home network can share a connection, but the router function is routing between networks; some products combine routing, switching and Wi-Fi.
 
-**Figure 6.2:** A typical home router
+![A router forwards packets across different networks](/academy/9th/computer/06-introduction-to-computer-networks/figures/router-networks.svg)
 
-**Did You Know**
 
-SIM stands for Subscriber Identity Module.
 
-A SIM card is a small card inserted into a mobile device that contains unique information to identify and authenticate the subscriber on a mobile network. It allows the device to connect to the network, make calls, send messages, and access Internet.
+:::practice-question{group="questions-multiple-choice" number="2"}
 
-**How Does a Router Work?**
 
-**Packets:** Each packet contains part of the data and the address of the destination. The main job of router is to find the best path for each data packet to deliver its destination.
 
-**Did You Know**
-
-Routers use something called a routing table to decide the best path for data packets. This table lists the possible paths and helps the router make efficient decisions!
-
-**Class activity**
-
-**Human Network Activity:** Create a simple network using the students in the class. Assign roles like computer, router, and data packet. Use strings to represent Ethernet cables and have students pass a ball (representing data) along the strings to simulate how a router directs data.
-
-**Tidbits**
-
-To keep your network running smoothly, always use high-quality Ethernet cables and ensure your switch is placed in a cool, ventilated area to prevent overheating.
+:::practice-question{group="questions-short-answer" number="2"}
 
 ### 6.3.3 Access Point
 
-An **Access Point (AP)** is a networking device that facilitates the connection of wireless devices to a wired network. It works as a link between your computers and smartphones or any other wireless device and the internet.
+A wireless access point bridges Wi-Fi devices with a wired local network. It transmits and receives radio signals, allowing nearby authorized wireless devices to exchange network data. Coverage and capacity depend on radio conditions, positioning, hardware and configuration.
 
-**Figure 6.4:** A typical Access Point
+![Access point uses a wired switch connection and wireless link to a phone](/academy/9th/computer/06-introduction-to-computer-networks/figures/access-point.svg)
 
-**How Does an Access Point Work?**
-
-An Access Point works by receiving data from the wired network and transmitting it wirelessly to your devices. It also receives data from your wireless devices and sends it to the wired network.
-
-**Did You Know**
-
-Access Points use radio waves to transmit data, similar to how your favorite radio station broadcasts music!
-
-**Class activity**
-
-Create a human network with students. Assign roles such as Access Point, Router, and Devices. Use ropes to represent connections. Show how data moves from the Access Point to the Router and then to another network.
-
-**Did You Know**
-
-Did you know that modern Access Points can connect hundreds of devices simultaneously, making them perfect for schools, offices, and even stadiums?
-
-**Tidbits**
-
-When setting up an Access Point, place it in a central location to ensure the best coverage and signal strength for all your devices!
+**Class activity:** use students, strings and a paper token to represent devices, Ethernet links and a packet passing through a switch or router. Distinguish traffic within one network from traffic between networks.

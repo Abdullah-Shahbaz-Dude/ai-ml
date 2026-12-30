@@ -6,7 +6,7 @@ order: 203
 
 ## 2.3 Storing Real Values in Computer Memory
 
-In computers, real values, also known as floating-point numbers, are used to represent number with fractions and/or decimals.
+In computers, floating-point formats approximate real values using a finite number of bits; not all real numbers can be exactly represented.
 
 ### 2.3.1 Understanding Floating-Point Representation
 
@@ -32,25 +32,27 @@ A floating-point number $= \text{sign} \times \text{mantissa} \times 2^{\text{ex
 
 $$0.375_{10} = 0.011_2$$
 
+![Repeated multiplication by two](/academy/9th/computer/02-number-systems/figures/fraction-to-binary.svg)
+
 In computing, it is critical to express real numbers in a binary form since it facilitates computing and storage. This process involves converting both the integer (decimal) and the fractional parts of a given number into binary. Two commonly use standards for this representation are "Single precision (32-bit)" and "Double Precision (64-bit)".
 
 #### 2.3.1.1 Single Precision (32-bit)
 
-In this standard, 4 bytes (or 32 bits) are assigned where the 1st bit is the sign bit, and the next 8 bits are for the exponent and the remaining 23 bits are for the mantissa.
+For IEEE 754 binary32, 4 bytes (or 32 bits) are assigned where the 1st bit is the sign bit, and the next 8 bits are for the exponent and the remaining 23 bits are for the fraction field (the leading 1 of a normal significand is implicit).
 
 Here the exponent can be ranged between $-126$ and $+127$.
 
-The approximate range of values from $1.4 \times 10^{-45}$ to $3.4 \times 10^{38}$.
+The smallest positive subnormal is $2^{-149} \approx 1.4 \times 10^{-45}$ and largest finite positive value is $(2-2^{-23})2^{127} \approx 3.4 \times 10^{38}$. Normal values start at $2^{-126}$; zero, negative values, infinities and NaNs have distinct encodings.
 
-**Table 2.3:** 32-bit Floating Point Representation
+![Corrected binary32 representation of 5.75](/academy/9th/computer/02-number-systems/figures/float32.svg)
 
 **Explanation:**
 
 Table 2.3 illustrates how 32-bit floating point values are represented in binary form. Each floating point value is broken down into three main components: the sign bit, the exponent, and the mantissa.
 
 1. **Grouping:** This row explains the bit allocation for the 32-bit floating point format: 1 bit for the sign, 8 bits for the exponent, and 23 bits for the mantissa.
-2. **$5.75$:** Representation: $1.4375 \times 2^2$ — Sign Bit: $0$ (positive) — Exponent: $2 + 127 = 129$, which is $10000001_2$ — Mantissa: The binary representation of $0.4375$ is $10111000000000000000000_2$
-3. **$-5.75$:** Representation: $-1.4375 \times 2^2$ — Sign Bit: $1$ (negative) — Exponent: $2 + 127 = 129$, which is $10000001_2$ — Mantissa: The binary representation of $0.4375$ is $10111000000000000000000_2$
+2. **$5.75$:** Representation: $1.4375 \times 2^2$ — Sign Bit: $0$ (positive) — Exponent: $2 + 127 = 129$, which is $10000001_2$ — Mantissa: The binary representation of $0.4375$ is $01110000000000000000000_2$
+3. **$-5.75$:** Representation: $-1.4375 \times 2^2$ — Sign Bit: $1$ (negative) — Exponent: $2 + 127 = 129$, which is $10000001_2$ — Mantissa: The binary representation of $0.4375$ is $01110000000000000000000_2$
 4. **$0.15625$:** Representation: $1.25 \times 2^{-3}$ — Sign Bit: $0$ (positive) — Exponent: $-3 + 127 = 124$, which is $01111100_2$ — Mantissa: The binary representation of $0.25$ is $01000000000000000000000_2$.
 5. **$-0.15625$:** Representation: $-1.25 \times 2^{-3}$ — Sign Bit: $1$ (negative) — Exponent: $-3 + 127 = 124$, which is $01111100_2$ — Mantissa: The binary representation of $0.25$ is $01000000000000000000000_2$.
 
@@ -58,7 +60,7 @@ This breakdown helps illustrate how floating point values are stored and manipul
 
 #### 2.3.1.2 Double Precision (64-bit)
 
-In double precision, the exponent is represented using 11 bits. The exponent is stored in a biased form, with a bias of 1023. The range of the actual exponent values can be determined as follows:
+Binary64 uses 1 sign bit, 11 exponent bits, and 52 fraction bits. The exponent is stored in a biased form, with a bias of 1023. The range of the actual exponent values can be determined as follows:
 
 - **Bias:** $1023$
 - **Exponent range:** The actual exponent values range from $-1022$ to $+1023$.
@@ -85,3 +87,7 @@ When performing computation with floating point values one should also consider 
 3. After completing this operation, discuss with classmates and yourself how the degree of accuracy of the representation differs based on the size of the number?
 
 The information about how real values is stored in computer memory help us understand the precision and limitations of digital computation. With this understanding of floating-point representation, it becomes possible to control and manipulate these numbers in different ways.
+
+**Accuracy check:** 5.7 has a repeating binary fraction, so its binary32 representation is rounded rather than exactly equal to decimal 5.7.
+
+:::practice-question{group="questions-short-answer" number="9"}

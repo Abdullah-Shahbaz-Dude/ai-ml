@@ -6,12 +6,22 @@ order: 115
 
 ## 1.15 Data Backup and Recovery
 
-Data backup means making a copy of important data. It helps protect data from loss or damage. Data can be lost due to viruses or hardware failure. Backup allows data to be restored easily. Recovery is the process of getting data back. Backup and recovery are very important for safety. Every user should back up data regularly.
+Data is valuable only if it remains accessible when needed. A backup is a separate copy of important information. Recovery is the process of restoring information after loss, corruption or failure.
+
+![Full, incremental and differential backups described as different change sets](/academy/12th/computer/01-computer-networks/figures/backup-timeline.svg)
 
 ### Types of Data Backup
 
-There are different types of data backup. Full backup saves all data at once. Incremental backup saves only changed data. Differential backup saves changes since last full backup. Backups can be stored on hard drives. Cloud storage is also used for backup.
+- **Full backup:** copies all selected data.
+- **Incremental backup:** copies changes since the most recent backup in the backup chain.
+- **Differential backup:** copies changes since the most recent full backup.
+
+Full backups are straightforward to restore but may take more storage. Incremental backups can be smaller, but restoration may require the chain of backups. Differential backups have different storage and restoration tradeoffs.
+
+Keep copies in separate locations, appropriately protected. Merely synchronizing files is not always a backup: deletions may sync too.
 
 ### Data Recovery Methods
 
-Data recovery is used to restore lost data. Backup files are used for recovery. Recovery software helps get deleted files. System restore can recover system data. Professionals can recover data from damaged devices. Recovery methods help reduce data loss.
+Restoration from a verified backup is often the preferred recovery route. Operating-system recovery tools can restore some system state; files damaged or deleted without a backup may require specialist help and recovery is not guaranteed.
+
+Check backups by periodically restoring a harmless test file. Never rely on a single copy of important information.

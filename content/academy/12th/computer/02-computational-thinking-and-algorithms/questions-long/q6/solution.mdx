@@ -1,8 +1,11 @@
 ---
-title: "Questions Long — Question 6 (Solution)"
-description: "Worked solution for question 6."
+title: "Solution"
 ---
 
 ## Solution
 
-### Question\n\nExplain propositional equivalence. Describe how equivalent logical expressions are identified and why equivalence is important.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Two propositional expressions are logically equivalent if they have the same truth value for every assignment of their variables. Compare the final columns in a truth table.
+
+For example, P AND Q and Q AND P are equivalent: both are true only in the row where both inputs are true. Another example is De Morgan's law: NOT(P AND Q) ≡ (NOT P) OR (NOT Q).
+
+Equivalence lets us simplify decision rules and replace one pure Boolean expression with another whose truth behavior is identical. In programming, consider side effects and evaluation order before treating expressions as interchangeable.

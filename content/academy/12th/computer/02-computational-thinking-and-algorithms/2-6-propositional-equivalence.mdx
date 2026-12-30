@@ -6,18 +6,25 @@ order: 106
 
 ## 2.6 Propositional Equivalence
 
-Propositional equivalence is a concept in propositional logic. It explains when two logical expressions have the same meaning. Even if expressions look different, they may give the same result. Propositional equivalence is checked using truth tables. If two expressions have the same truth values in all cases, they are equivalent. The symbol "$\equiv$" is used to show equivalence. Propositional equivalence improves clarity in reasoning (as shown in Figure 2.6).
+Two expressions may have different forms yet give exactly the same result for every truth assignment. This is logical equivalence, written with ≡ or ⇔ as appropriate.
 
-*(Figure 2.6: Propositional Equivalence Example)*
+![Compare outcomes of differently expressed rules](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/equivalence-comparison.svg)
 
-**TIDBIT**
+![Both columns match for the source example of exclusive or](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/xor-equivalence.svg)
 
-> Equivalent expressions may look different but always give the same result; they help simplify complex logic.
+The visible textbook example compares:
+
+- (A AND NOT B) OR (B AND NOT A)
+- (A OR B) AND (NOT A OR NOT B)
+
+Both are true exactly when one input, but not both, is true. This is exclusive OR.
 
 ### Identifying Equivalent Logical Expressions
 
-Equivalent logical expressions are identified using truth tables. Each expression is tested for all possible truth values. If the results match in every case, they are equivalent. Logical laws can also help identify equivalence. These laws simplify expressions. Identifying equivalence helps reduce complex expressions.
+Evaluate both expressions for every input case. If every corresponding final result matches, the expressions are equivalent. A single mismatch disproves equivalence.
 
 ### Importance of Equivalence in Logic
 
-Equivalence is important because it helps simplify logic problems. It allows us to replace complex expressions with simpler ones. This saves time and effort. In programming, equivalent expressions improve code efficiency. Equivalence helps avoid logical errors. It ensures correct reasoning and decisions. This concept is useful in mathematics and computer science. Understanding equivalence strengthens logical thinking.
+Equivalent expressions let us simplify logical rules while maintaining identical truth behavior. For example, NOT(P AND Q) is equivalent to (NOT P) OR (NOT Q). In programs, also consider evaluation order and possible side effects before replacing expressions.
+
+:::practice-question{group="questions-long" number="6"}

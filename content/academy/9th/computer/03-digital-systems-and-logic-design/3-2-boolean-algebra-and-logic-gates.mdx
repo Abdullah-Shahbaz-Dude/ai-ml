@@ -102,7 +102,7 @@ If A is equal to 0 and B is equal to 0 the output P is equal to 0. When A is zer
 
 **Did You Know**
 
-In binary logic, $1 + 1$ does not equal 2 but equals 1 in logical operation. This is because the OR operation returns a value of 1 if any or both of the inputs to this operator are 1.
+In Boolean OR, $1+1=1$; this is distinct from binary arithmetic addition, where $1+1=10_2$. This is because the OR operation returns a value of 1 if any or both of the inputs to this operator are 1.
 
 **NOT Operation:**
 
@@ -153,7 +153,7 @@ Consider a Boolean function with two inputs, A and B. We can construct a functio
 
 $$F(A, B) = A \cdot B$$
 
-**Figure 3.2:** Simple Boolean Function
+![AND logic symbol](/academy/9th/computer/03-digital-systems-and-logic-design/figures/gate-and.svg)
 
 The diagram shown above demonstrates a basic digital circuit, which is an AND gate. The box symbolizes the AND function $F(A, B) = A \cdot B$. This box has two inputs A and B. If both A and B are 1, the output will be 1. In any other case, the output will be 0. The input are shown at the entrance to the box, while the output is depicted at the exit of the block. The truth table for this function is as follows:
 
@@ -191,6 +191,8 @@ This function uses AND, OR and NOT at the same time. The truth table for this fu
 | 1 | 1 | 0 | 1 | 0 | 0 | 1 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
 
+![Circuit combining AND, NOT and OR](/academy/9th/computer/03-digital-systems-and-logic-design/figures/boolean-circuit.svg)
+
 **Table 3.5:** Detailed Truth Table for $F(A, B, C) = (A \cdot B) + (\overline{A} \cdot C)$
 
 **Usage in Computers:**
@@ -223,7 +225,7 @@ Logic gates are physical devices in electronic circuits that perform Boolean ope
 
 **AND Gate:** Implements the AND function. It outputs true only when both inputs are True (1)
 
-**Figure 3.3:** AND Gate
+![AND gate](/academy/9th/computer/03-digital-systems-and-logic-design/figures/gate-and.svg)
 
 Imagine a simple electronic circuit with an AND gate. If you press two switches (both must be ON), a light bulb will turn on.
 
@@ -235,15 +237,15 @@ If either switch is OFF, the light bulb will be OFF.
 
 **OR Gate:** Implements the OR function. It outputs true when at least one input is true.
 
-**Figure 3.4:** OR Gate
+![OR gate](/academy/9th/computer/03-digital-systems-and-logic-design/figures/gate-or.svg)
 
 **NOT Gate:** Implements the NOT function. It outputs the opposite of the input. See Figure 3.4
 
-**Figure 3.5:** NOT Gate
+![NOT gate](/academy/9th/computer/03-digital-systems-and-logic-design/figures/gate-not.svg)
 
 **NAND Gate:** This gate is achieved when an AND gate is combined with a NOT gate. It generates true when at least one of the inputs is false. In other words, it is the inverse of the AND gate, as presented in Figure 3.6.
 
-**Figure 3.6:** NAND Gate
+![NAND gate](/academy/9th/computer/03-digital-systems-and-logic-design/figures/gate-nand.svg)
 
 **Example:**
 
@@ -257,7 +259,7 @@ Imagine a safety system where an alarm should go on if either one of two sensors
 
 The XOR (Exclusive OR) gate outputs true only when exactly one of the inputs is true. It differs from the OR gate in that it does not output true when both inputs are true. It is shown in Figure 3.7.
 
-**Figure 3.7:** XOR Gate
+![XOR gate](/academy/9th/computer/03-digital-systems-and-logic-design/figures/gate-xor.svg)
 
 **Example:**
 
@@ -275,3 +277,5 @@ Let's make learning these logical functions fun with an activity!
 2. **OR Options:** Make a list of fun activities. If at least one activity is possible, the class gets extra playtime.
 3. **NOT Negatives:** Ask true/false questions and have students shout the opposite answer. For example, "Is the sky green?" Students should shout "No!" (NOT True).
 4. Construct a basic circuit using a breadboard, a battery, and LED lights to represent an AND gate. Connect two switches which will serve as, inputs A and B. In this experiment the LED will light up only when both switches are pressed.
+
+:::practice-question{group="questions-multiple-choice" number="3"}

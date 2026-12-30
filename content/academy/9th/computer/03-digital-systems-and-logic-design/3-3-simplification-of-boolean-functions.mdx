@@ -42,6 +42,10 @@ Here are some fundamental Boolean algebra rules used for simplification:
 10. **Double Negation Law**
     - $\overline{\overline{A}} = A$
 
+### Duality
+
+Swap AND and OR, and swap 0 and 1, leaving variable names and complements unchanged. For example, $A\cdot0=0$ has dual $A+1=1$.
+
 ### Simplification Examples
 
 **Example 1**
@@ -60,17 +64,18 @@ $$
 
 **Example 2**
 
-Simplify the expression $A \cdot B + A \cdot \overline{B}$.
+Simplify $\overline{A\cdot B}+\overline A\cdot B$.
 
 **Solution:**
 
 $$
 \begin{aligned}
-A \cdot B + A \cdot \overline{B} &= A \cdot (B + \overline{B}) && \text{(Distributive Law)} \\
-&= A \cdot 1 && \text{(Complement Law)} \\
-&= A && \text{(Identity Law)}
+\overline{AB}+\overline A B&=\overline A+\overline B+\overline A B\\
+&=\overline A+\overline B
 \end{aligned}
 $$
+
+De Morgan’s law gives the first line; absorption removes the redundant term.
 
 **Example 3**
 
@@ -88,15 +93,17 @@ $$
 
 **Example 4**
 
-Simplify the expression $\overline{A} + B \cdot (A + \overline{B})$
+Simplify $\overline{\overline A+B}\cdot(A+\overline B)$.
 
 **Solution:**
 
 $$
 \begin{aligned}
-\overline{A} + B \cdot (A + \overline{B}) &= (\overline{A} + B) \cdot (\overline{A} + \overline{B}) && \text{(Distributive Law)} \\
-&= \overline{A} + (B \cdot \overline{B}) && \text{(Distributive Law)} \\
-&= \overline{A} + 0 && \text{(Complement Law)} \\
-&= \overline{A} && \text{(Identity Law)}
+\overline{\overline A+B}(A+\overline B)&=A\overline B(A+\overline B)\\
+&=A\overline B
 \end{aligned}
 $$
+
+De Morgan’s law and absorption. The complement bar covers the whole first sum.
+
+:::practice-question{group="questions-long" number="8"}

@@ -1,8 +1,11 @@
 ---
-title: "Questions Long — Question 7 (Solution)"
-description: "Worked solution for question 7."
+title: "Solution"
 ---
 
 ## Solution
 
-### Question\n\nWhat is propositional satisfiability? Explain satisfiable and unsatisfiable propositions with examples.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+A formula is **satisfiable** if at least one assignment makes it true. P OR Q is satisfiable, since P=true makes it true regardless of Q. P AND Q is also satisfiable when both are true.
+
+A formula is **unsatisfiable** if no assignment makes it true. P AND NOT P is false for both possible values of P. A formula that is true for every assignment is a tautology and is also satisfiable.
+
+A truth table can classify an expression by examining its output column. One T suffices for satisfiability; all F indicates unsatisfiability.

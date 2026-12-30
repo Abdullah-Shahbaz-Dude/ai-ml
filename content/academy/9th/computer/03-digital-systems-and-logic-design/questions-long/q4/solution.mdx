@@ -1,8 +1,34 @@
 ---
-title: "Long Questions — Question 4 (Solution)"
-description: "Solution for long question 4."
+title: "Digital Logic — Long Questions Q4"
+description: "Textbook-aligned worked explanation."
 ---
 
 ## Solution
 
-Content coming soon.
+**Half-adder:** inputs A,B; $S=A\oplus B$, $C=AB$.
+
+| A | B | S | C |
+|---|---|---|---|
+|0|0|0|0|
+|0|1|1|0|
+|1|0|1|0|
+|1|1|0|1|
+
+![Half-adder circuit](/academy/9th/computer/03-digital-systems-and-logic-design/figures/half-adder.svg)
+
+**Full-adder:** inputs A,B and carry-in. $S=A\oplus B\oplus C_{in}$, $C_{out}=AB+C_{in}(A\oplus B)$.
+
+| A | B | Cin | S | Cout |
+|---|---|---|---|---|
+|0|0|0|0|0|
+|0|0|1|1|0|
+|0|1|0|1|0|
+|0|1|1|0|1|
+|1|0|0|1|0|
+|1|0|1|0|1|
+|1|1|0|0|1|
+|1|1|1|1|1|
+
+![Full-adder circuit](/academy/9th/computer/03-digital-systems-and-logic-design/figures/full-adder.svg)
+
+The full-adder incorporates carry from a previous column.

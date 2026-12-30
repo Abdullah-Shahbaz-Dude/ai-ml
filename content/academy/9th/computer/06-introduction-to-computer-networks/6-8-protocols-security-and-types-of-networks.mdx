@@ -8,232 +8,152 @@ order: 608
 
 ### 6.8.1 Introduction to Protocols
 
-Protocols are sets of rules that govern data communication. Common protocols include TCP/IP, HTTP, FTP and SMTP.
-
-**Example:** HyperText Transfer Protocol (HTTP) is used for transferring web pages over the internet.
+Protocols define agreed formats and behavior for exchanging information. HTTP supports web request/response communication; HTTPS protects such communication using TLS when correctly authenticated. FTP defines file transfer but traditional FTP is not encrypted; SMTP supports transferring email messages.
 
 ### 6.8.2 DNS and DHCP
 
-**Domain Name System (DNS)**
+DNS resolves names to records, including IP addresses, using distributed naming services. A browser can use a domain name rather than requiring the user to memorize an IP address.
 
-DNS translates domain names to IP addresses, making it easier for users to access websites.
+![Browser uses a name resolution service before accessing the relevant server](/academy/9th/computer/06-introduction-to-computer-networks/figures/dns-workflow.svg)
 
-**Example:** When you type www.example.com in a browser, DNS translates it to the corresponding IP address.
 
-**Dynamic Host Configuration Protocol (DHCP)**
 
-DHCP automatically assigns IP addresses to devices on a network, simplifying network management.
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-**Example:** When a device connects to a Wi-Fi network, DHCP assigns it an IP address.
+DHCP supplies network configuration automatically, such as an IP address, subnet information, gateway and DNS server settings, often through a lease.
+
+![A new device receives network configuration from the DHCP service](/academy/9th/computer/06-introduction-to-computer-networks/figures/dhcp-workflow.svg)
+
+
+
+:::practice-question{group="questions-short-answer" number="5"}
 
 ## 6.9 Network Security
 
-Network security involves measures to protect data and prevent unauthorized access to computer networks. Let's explore the importance of network security and some key concepts with examples.
-
 ### 6.9.1 Importance of Network Security
 
-Network security is important for several reasons:
-
-- **Data Protection:** Ensuring that sensitive information is not accessed or altered by unauthorized users.
-- **Preventing Attacks:** Defending against malicious attacks that can disrupt networks and steal data.
-- **Maintaining Privacy:** Safeguarding personal and confidential information from being compromised
-- **Ensuring Availability:** Ensuring that network resources are available and accessible to authorized users.
+Protect data confidentiality, integrity and availability; control access and reduce unintended disclosure or disruption.
 
 ### 6.9.2 Key Concepts in Network Security
 
-**Firewalls**
+A firewall monitors and controls network traffic according to configured rules. It can help separate network zones, but cannot prevent every attack.
 
-Firewalls are security systems that monitor and control incoming and outgoing network traffic based on predetermined security rules.
+![Firewall evaluates traffic between external and internal networks](/academy/9th/computer/06-introduction-to-computer-networks/figures/firewall-concept.svg)
 
-**Figure 6.14:** Firewall Concept
 
-**Did You Know**
 
-Firewalls act as barriers between trusted internal networks and untrusted external networks, like a security checkpoint.
+:::practice-question{group="questions-multiple-choice" number="8"}
 
-**Encryption**
 
-Encryption transforms data into a secure format that can only be read or understood by authorized parties with the correct decryption key. Decryption is the process of converting the encrypted data back to its original form.
 
-**Example:**
+:::practice-question{group="questions-short-answer" number="10"}
 
-Plain Text: Hello, World!
+Encryption converts readable data into ciphertext using a cryptographic method and key. Authorized decryption recovers the readable message. Authenticated encryption can also provide integrity protection.
 
-Encrypted Text (using a simple shift cipher): Khoor, Zruog! where each letter in the plaintext is replaced by the letter that is 3 positions down the alphabet.
+A Caesar shift cipher is a simple classroom demonstration. With shift +3, Hello, World! becomes Khoor, Zruog!; reverse the shift to decode. This is not secure modern encryption and must not be used to protect sensitive data.
 
-Decryption: Converting "Khoor, Zruog!" back to "Hello, World!" using the same shift cipher in reverse.
+![Conceptual progression from plaintext to ciphertext and authorized recovery](/academy/9th/computer/06-introduction-to-computer-networks/figures/encryption-concept.svg)
 
-**Ciphertext Exchanged Between Countries**
 
-Countries often exchange sensitive information securely using encryption. The encrypted data, known as ciphertext, can only be read by the intended recipient who has the decryption key. This ensures national security and protects classified information from being intercepted and read by unauthorized parties.
 
-**Class activity**
+:::practice-question{group="questions-short-answer" number="8"}
 
-Encrypt a simple message using a shift cipher with a key of 3 (each letter is shifted by 3 places in the alphabet). Then, exchange messages with a classmate and decrypt each other's messages.
 
-**Did You Know**
 
-During World War II, the Allies used the Enigma machine to encrypt their communications. The ability to decrypt German Enigma-encrypted messages significantly contributed to their victory.
+:::practice-question{group="questions-long" number="8"}
 
-**Tidbits**
-
-Use strong encryption algorithms to protect sensitive information, making it unreadable to unauthorized users.
-
-**Passwords and Authentication**
-
-Passwords and authentication methods ensure that only authorized users can access network resources.
-
-**Class activity**
-
-Discuss the importance of strong passwords and practice creating secure passwords using a password generator.
+Passwords and authentication help verify authorized users. Use unique strong passwords, appropriate multi-factor authentication and responsible access management.
 
 ### 6.9.3 Common Threats to Network Security
 
-- **Malware:** Malicious software such as viruses, worms, and ransomware that can damage or steal data.
-- **Phishing:** Attempts to trick users into revealing sensitive information through deceptive emails or websites.
-- **Denial of Service (DoS) Attacks:** Overwhelming a network with traffic to disrupt its normal operation and make it unavailable.
-- **Man-in-the-Middle Attacks:** Intercepting communication between two parties to steal information or alter messages.
+Malware can harm or misuse devices and data. Phishing deceives users into sharing information or taking harmful actions. Denial-of-service disrupts availability, and interception or alteration of communications can compromise confidentiality or integrity. These are defensive awareness concepts; use verified services, updates, secure authentication, appropriate encryption and reporting rather than interacting with suspicious content.
 
 ## 6.10 Types of Networks
 
-Networks are classified based on their size, range, and purpose. Let's explore some common types of networks and understand how they work.
-
 ### 6.10.1 Personal Area Network (PAN)
 
-A PAN is a small network used for communication between personal devices, such as smartphones, tablets, and laptops, within a short range. **Example:** Bluetooth connections between a smartphone and a wireless headset form a PAN.
+Connects nearby personal devices, such as a smartphone and Bluetooth accessory.
 
-**Figure 6.15:** Personal Area Network (PAN)
-
-**Did You Know**
-
-The range of a PAN is typically a few meters, perfect for personal device communication.
+![Short-range personal device connection](/academy/9th/computer/06-introduction-to-computer-networks/figures/pan-example.svg)
 
 ### 6.10.2 Local Area Network (LAN)
 
-A LAN is a network that connects computers and devices within a limited area, such as a home, school, or office building.
+Connects devices within a limited local area, such as a school lab, home or office.
 
-**Figure 6.16:** Local Area Network (LAN)
-
-**Example:** The computer network in your school that connects all the computers in the lab is a LAN.
-
-**Class activity**
-
-Draw a diagram of your school's computer network, labeling the different devices and connections.
+![A school lab computer and printer share a LAN](/academy/9th/computer/06-introduction-to-computer-networks/figures/lan-example.svg)
 
 ### 6.10.3 Metropolitan Area Network (MAN)
 
-A MAN is a network that spans a city or a large campus, connecting multiple LANs together.
+Connects networks over a city or metropolitan area; exact distances depend on the system.
 
-**Example:** The network that connects various branches of a university across a city is a MAN.
-
-**Figure 6.17:** Metropolitan Area Network (MAN)
-
-**Did You Know**
-
-A MAN can cover an area of up to 50 kilometers, making it ideal for city-wide connectivity.
+![City-wide connectivity between school and college networks](/academy/9th/computer/06-introduction-to-computer-networks/figures/man-example.svg)
 
 ### 6.10.4 Wide Area Network (WAN)
 
-A WAN covers a large geographical area, connecting multiple LANs and MANs. The internet is the largest example of a WAN.
+Connects networks across larger geographical areas; the Internet is a global interconnection of networks.
 
-**Example:** The network that connects different branch offices of a multinational company across countries is a WAN
-
-**Figure 6.18:** Wide Area Network (WAN)
-
-**Tidbits**
-
-Use a Virtual Private Network (VPN) to securely connect to a WAN and protect your data when accessing public networks.
+![Remote office LANs connected through a wide-area network](/academy/9th/computer/06-introduction-to-computer-networks/figures/wan-example.svg)
 
 ### 6.10.5 Campus Area Network (CAN)
 
-A CAN is a network that connects multiple LANs within a limited geographical area, such as a university campus or a business park.
+Connects LANs across buildings within a campus or organizational site, such as departments, library and laboratories.
 
-**Example:** The network that connects various departments and buildings within a university is a CAN.
-
-Understanding the different types of networks helps us comprehend how data travels from one device to another, whether within a single room or across the globe. Each network type serves a specific purpose and is designed to handle various ranges and sizes.
+![Campus network joins several building LANs](/academy/9th/computer/06-introduction-to-computer-networks/figures/can-example.svg)
 
 ## 6.11 Real-World Applications of Computer Networks
 
 ### 6.11.1 Business
 
-In business, networks enable efficient communication, resource sharing, and data management.
+Organizations use authorized network services for communication, shared resources, collaboration and information management.
 
-**Figure 6.19:** Campus Area Network (CAN)
-
-**Example:** Companies use intranets to share information and resources securely within the organization.
+:::practice-question{group="questions-multiple-choice" number="10"}
 
 ### 6.11.2 Education
 
-Educational institutions use networks to provide online learning platforms, virtual classrooms, and access to educational resources.
-
-**Example:** Universities use Learning Management Systems (LMS) like Blackboard and Moodle to deliver course content and assessments.
+Learning management systems provide course materials, assignments and virtual classrooms.
 
 ### 6.11.3 Healthcare
 
-Healthcare networks facilitate the sharing of patient information, telemedicine, and access to medical databases.
+Networks can support access to electronic health records and remote consultations under appropriate access controls and confidentiality protections.
 
-**Example:** Hospitals use Electronic Health Records (EHR) systems to store and retrieve patient data efficiently.
+:::practice-question{group="questions-long" number="6"}
 
 ## 6.12 Standard Protocols in TCP/IP Communications
 
 ### 6.12.1 Introduction to TCP/IP
 
-TCP/IP (Transmission Control Protocol/Internet Protocol) is the fundamental suite of protocols for internet communication.
+TCP/IP is the family of interoperating protocols used for Internet communication.
 
 ### 6.12.2 Key Protocols
 
-- **Transmission Control Protocol (TCP):** Ensures reliable data transfer.
-- **Internet Protocol (IP):** Handles addressing and routing of data packets.
-- **User Datagram Protocol (UDP):** Provides faster, but less reliable, data transfer.
-- **Domain Name System (DNS):** Translates domain names to IP addresses.
-- **Dynamic Host Configuration Protocol (DHCP):** Automatically assigns IP addresses.
+IP provides logical addressing and best-effort packet routing. TCP provides reliable ordered byte-stream delivery through acknowledgments, retransmissions, sequencing and flow control. UDP provides individual datagrams without those built-in reliability guarantees; applications can add their own reliability mechanisms. DNS resolves names, and DHCP provides network configuration. HTTP defines web request and response behavior.
+
+:::practice-question{group="questions-multiple-choice" number="7"}
+
+
+
+:::practice-question{group="questions-short-answer" number="7"}
+
+
+
+:::practice-question{group="questions-long" number="4"}
 
 ## 6.13 Network Security Methods
 
 ### 6.13.1 Firewalls
 
-Monitor and control incoming and outgoing network traffic.
+Control traffic according to policy; effectiveness depends on appropriate rules and maintenance.
 
 ### 6.13.2 Encryption
 
-Protects data by converting it into a secure format.
+Protect confidentiality and, with suitable authenticated mechanisms, help protect integrity. Keys, endpoints and authentication must also be protected.
 
 ### 6.13.3 Antivirus Software
 
-Detects and removes malicious software.
+Detects or blocks known and suspicious malicious software. It does not guarantee detection of every threat.
 
-**Example:** A combination of firewalls, encryption, and antivirus software provides robust network security.
+Layer these controls with updates, access management, backups, user awareness and monitoring.
 
-**Class activity**
+:::practice-question{group="questions-long" number="5"}
 
-Have students discuss the advantages and disadvantages of different network security methods.
-
-## Summary
-
-- A computer network is a system of interconnected computers and devices that communicate and share resources.
-- The primary objectives of computer networks are to enable resource sharing, data communication, and connectivity between devices.
-- Data communication involves the exchange of data between a sender and a receiver through a communication medium.
-- Protocols are sets of rules that govern data communication. Common protocols include TCP/IP, HTTP, FTP and SMTP.
-- A router is a device that connects different networks together and directs data packets between them.
-- When you send data over the internet, it gets broken down into smaller pieces called packets.
-- A switch is a network device that connects multiple devices (like computers, printers, and servers) within a Local Area Network (LAN).
-- An Access Point (AP) is a network device that allows wireless devices to connect to a wired network.
-- Network topologies refer to the arrangement of different elements (links, nodes, etc.) in a computer network.
-- In a Bus topology, all devices share a single communication line called a bus. Each device is connected to this central cable.
-- In a Star topology, all devices are connected to a central hub or switch. The hub acts as a repeater for data flow.
-- In a Ring topology, each device is connected to two other devices, forming a circular data path. Data travels in one direction, passing through each device.
-- In a Mesh topology, each device is connected to every other device. This provides high redundancy and reliability.
-- In Simplex communication, data transmission is unidirectional, meaning it flows in only one direction.
-- In Half-Duplex communication, data transmission can occur in both directions, but not simultaneously.
-- In Full-Duplex communication, data transmission can occur in both directions simultaneously.
-- The Open Systems Interconnection (OSI) Model is a framework used to understand how different networking protocols interact.
-- Internet Protocol (IP) addresses are unique identifiers assigned to devices connected to the Internet. There are two primary versions: IPv4 and IPv6.
-- DNS translates domain names to IP addresses, making it easier for users to access websites.
-- DHCP automatically assigns IP addresses to devices on a network, simplifying network management.
-- Network security involves measures to protect data and prevent unauthorized access to computer networks.
-- Encryption transforms data into a secure format that can only be read or understood by authorized parties with the correct decryption key.
-- A PAN is a small network used for communication between personal devices, such as smartphones, tablets, and laptops, within a short range.
-- A LAN is a network that connects computers and devices within a limited area, such as a home, school, or office building.
-- A MAN is a network that spans a city or a large campus, connecting multiple LANs together.
-- A WAN covers a large geographical area, connecting multiple LANs and MANs. The internet is the largest example of a WAN.
-- A CAN is a network that connects multiple LANs within a limited geographical area, such as a university campus or a business
+**Class activity:** compare advantages and limitations of firewalls, encryption and antivirus software in a hypothetical classroom network.

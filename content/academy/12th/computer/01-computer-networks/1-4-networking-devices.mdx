@@ -6,32 +6,42 @@ order: 104
 
 ## 1.4 Networking Devices
 
-Networking devices are used to connect computers and other devices in a network. These devices control the flow of data. Each device has a specific role in communication.
+A network needs more than one kind of equipment. Each device has a particular role, even when several roles are combined in one home gateway.
 
 ### Network Interface Card (NIC)
 
-A Network Interface Card allows a device to connect to a network (as shown in Figure 1.6). It can be wired or wireless. Each NIC has a unique address called MAC address. The NIC sends and receives data from the network. Without a NIC, a device cannot communicate on a network. NICs are built into most modern devices.
+![A network interface between a computer and its communication link](/academy/12th/computer/01-computer-networks/figures/nic-endpoint.svg)
 
-*(Figure 1.6: Network Interface Card)*
+A NIC lets a device send and receive data, either via a cable or wirelessly. Network interfaces normally have a link-layer address such as a MAC address; it is not the same as an IP address. A device can have multiple interfaces.
+
+:::practice-question{group="questions-multiple-choice" number="2"}
 
 ### Switch
 
-A switch connects devices and sends data to the correct device. Switches improve network speed and efficiency. Switches are common in modern networks.
+A switch connects devices in a local network. An Ethernet switch forwards frames toward appropriate ports based on learned link-layer addresses. This can reduce unnecessary traffic compared with broadcasting everything to all devices.
 
 ### Router
 
-A router connects different networks together. It directs data packets to their correct destination. Routers connect local networks to the Internet. They use IP addresses to send data. Routers improve network security and control. Home and office networks use routers widely.
+![A switch links local devices, then a router forwards traffic toward another network](/academy/12th/computer/01-computer-networks/figures/switch-router-difference.svg)
+
+A router connects different IP networks. It uses destination IP addresses and routing information to forward packets. Home routers commonly join the home LAN to the ISP or another outside network.
+
+:::practice-question{group="questions-multiple-choice" number="7"}
+
+:::practice-question{group="questions-short-answer" number="8"}
 
 ### Modem
 
-A modem connects a local network to an Internet Service Provider (ISP). It converts digital data into signals suitable for transmission. It also converts incoming signals back into digital form. Modems are used with cable, DSL, or fiber connections. Internet access depends on a modem. Modems often work with routers.
+![A provider-access device between the local network and provider connection](/academy/12th/computer/01-computer-networks/figures/modem-provider-link.svg)
 
-**CLASS ACTIVITY**
+A modem converts information into signals suitable for the provider's access medium and decodes incoming signals. Cable and DSL services use modems; fibre often uses an optical network terminal instead. Access arrangements vary.
 
-> Teacher explains modem using signal conversion example. Students summarize.
+:::practice-question{group="questions-multiple-choice" number="9"}
 
 ### Wireless access point
 
-A wireless access point provides Wi-Fi connectivity. It allows wireless devices to connect to a network (as shown in Figure 1.7). It extends wireless network coverage. Access points are used in large buildings and campuses. They improve signal strength and stability. Wireless access points support mobile connectivity.
+![Wireless clients connect to an access point which connects to the local network](/academy/12th/computer/01-computer-networks/figures/wireless-access-point.svg)
 
-*(Figure 1.7: Wireless Access Point)*
+An access point allows Wi-Fi devices to join a local network. A home gateway may combine a router, switch and wireless access point in one device, but their roles remain distinct.
+
+:::practice-question{group="questions-long" number="6"}

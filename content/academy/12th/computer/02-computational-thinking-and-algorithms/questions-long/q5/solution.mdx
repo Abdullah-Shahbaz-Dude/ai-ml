@@ -1,8 +1,18 @@
 ---
-title: "Questions Long — Question 5 (Solution)"
-description: "Worked solution for question 5."
+title: "Solution"
 ---
 
 ## Solution
 
-### Question\n\nWhat are truth tables? Explain how truth tables are created and used to evaluate logical expressions.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+A truth table exhaustively lists input truth assignments and evaluates an expression for each row. For n independent Boolean variables there are 2ⁿ rows.
+
+For example:
+
+| P | Q | P AND Q | P OR Q | NOT P |
+|---|---|---|---|---|
+| T | T | T | T | F |
+| T | F | F | T | F |
+| F | T | F | T | T |
+| F | F | F | F | T |
+
+Identify the variables, list each assignment exactly once, evaluate intermediate expressions from the innermost operations outward, and record the final result. Truth tables are useful for checking equivalence, satisfiability and program conditions.

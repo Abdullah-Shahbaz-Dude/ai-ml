@@ -6,52 +6,46 @@ order: 605
 
 ## 6.5 Transmission Modes
 
-Network communication modes describe how data is transmitted between devices. There are three primary modes: Simplex, Half-Duplex, and Full-Duplex as shown in Figure 6.13. Let's explore each mode with examples and real-life analogies!
+Transmission mode describes the direction and timing of communication.
 
 ### 6.5.1 Simplex Communication
 
-In Simplex communication, data transmission is unidirectional, meaning it flows in only one direction. A advice can either send or review data in this communication.
+Data flows only in one direction. A one-way broadcast or a simplified keyboard-to-computer input model illustrates simplex. Actual keyboards may also receive control signals, so the analogy is about the direction of the example data.
 
-**Figure 6.9:** Simplex Communication
+![One-way data transmission from sender to receiver](/academy/9th/computer/06-introduction-to-computer-networks/figures/simplex.svg)
 
-**Example:** Keyboard to computer is an example of simplex communication.
 
-**Did You Know**
 
-In Simplex communication, the direction of data flow is fixed, making it useful for applications where only one-way communication is needed!
+:::practice-question{group="questions-long" number="2"}
 
 ### 6.5.2 Half-Duplex Communication
 
-In Half-Duplex communication, data transmission can occur in both directions, but not simultaneously. One device must wait for the other to finish transmitting before it can start.
+Both devices can transmit, but not at the same time; they take turns. Walkie-talkies are a familiar example.
 
-**Figure 6.10:** Half-Duplex Communication
-
-**Class activity**
-
-Use walkie-talkies or toy telephones to demonstrate Half-Duplex communication. Let students take turns speaking and listening.
+![Two devices take turns sending in opposite directions](/academy/9th/computer/06-introduction-to-computer-networks/figures/half-duplex.svg)
 
 ### 6.5.3 Full-Duplex Communication
 
-Full-duplex communication allows for simultaneous data delivery in both directions. Both devices may transmit and receive data simultaneously at the same time.
+Both directions can carry data simultaneously. Ordinary two-way telephone conversation illustrates the idea.
 
-**Figure 6.11:** Full-Duplex Communication
+![Both callers send and receive at the same time](/academy/9th/computer/06-introduction-to-computer-networks/figures/full-duplex.svg)
 
-**Example:**
+### Packet switching and circuit switching
 
-Telephone conversations are an example of Full-Duplex communication. Both people can talk and listen at the same time without waiting for their turn.
+These describe how network capacity and routes are organized, rather than the direction of transmission. Circuit switching establishes a dedicated logical communication path or reserved resources during a session. Packet switching divides information into packets, which share links with other traffic and may take different routes. Modern IP networks commonly use packet switching.
 
-**Tidbits**
+![Dedicated circuit path compared with packets that can travel via distinct routes](/academy/9th/computer/06-introduction-to-computer-networks/figures/switching-modes.svg)
 
-Full-Duplex communication allows for more efficient data transmission, making it ideal for modern communication systems like internet browsing and video calls!
 
-**Did You Know**
 
-The first telephones were Half-Duplex, where only one person could speak at a time. Modern phones use Full-Duplex, allowing both people to talk and listen simultaneously!
+:::practice-question{group="questions-multiple-choice" number="5"}
 
-**Class activity**
 
-Draw a diagram of each communication mode and label the direction of data flow. Explain your diagrams to the class.
 
-**Did You Know**
+:::practice-question{group="questions-short-answer" number="4"}
 
-The first message sent over the ARPANET, the precursor to the internet, was "LO." It was meant to be "LOGIN," but the system crashed after the first two letters.
+
+
+:::practice-question{group="questions-long" number="3"}
+
+**Class activity:** illustrate each transmission mode with arrows, and then compare a reserved path with shared packet routes.

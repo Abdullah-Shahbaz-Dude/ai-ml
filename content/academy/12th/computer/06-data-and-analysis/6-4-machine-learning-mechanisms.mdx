@@ -1,25 +1,35 @@
 ---
 title: "Machine Learning Mechanisms"
 description: "Supervised, unsupervised, and reinforcement learning."
-order: 104
+order: 4
 ---
 
 ## 6.4 Machine Learning Mechanisms
 
-Machine learning mechanisms describe how systems learn from data. Different mechanisms are used for different problems. Some methods use labeled data, while others do not (as shown in Figure 6.4).
+Different learning methods use different kinds of evidence. The textbook compares labeled fruit examples with unlabeled fruit examples, and introduces learning through rewards and penalties.
 
-*(Figure 6.4: Labeled vs Unlabeled Data)*
-
-Certain methods are learned through feedback and experience. Each mechanism follows a different learning process. Choosing the correct mechanism is important. The quality of learning depends on the method used. These mechanisms support intelligent decision-making. Machine learning systems rely on proper mechanisms to work effectively. Some kinds of machine learning are discussed below:
+![Fruit examples with and without labels](/academy/12th/computer/06-data-and-analysis/figures/labelled-unlabelled-fruit.svg)
 
 ### Supervised Machine Learning
 
-Supervised machine learning uses labeled data for training. Each data item has an input and a correct output. The system learns by comparing its output with the correct answer. Supervised learning needs large labelled datasets, such as emails labelled as spam or not spam, images labelled as cat or dog, or medical scans labelled as normal or abnormal. Its accuracy usually improves when the model is trained on more high-quality examples. It is widely used in real applications, such as face recognition, disease detection, speech recognition, fraud detection, and recommendation systems. This method is used for prediction tasks. Examples include email spam detection and exam result prediction.
+Supervised learning trains on paired inputs and known target values (labels). Classification predicts categories, while regression predicts numerical values. Labeled fruit images can teach a classifier to distinguish fruit categories; labeled hours and scores can teach a regression model to estimate a score.
 
 ### Unsupervised Machine Learning
 
-Unsupervised machine learning works with unlabeled data. The system finds patterns without guidance. It groups similar data together and makes clusters. This method is useful for discovering hidden structures. No correct output is provided. Learning depends on data similarity. Unsupervised learning helps understand data behavior. It is useful for data exploration. Examples include customer grouping and data clustering.
+Unsupervised learning studies data without supplied target labels. For instance, images of fruit may contain similar colors and shapes that can be grouped. Clusters need interpretation: similarity alone does not guarantee that each cluster corresponds to one real-world category.
 
 ### Reinforcement Machine Learning
 
-Reinforcement machine learning learns through experience and mimics the human learning. The system interacts with an environment. It receives rewards or penalties for actions. Positive rewards encourage correct behavior. The system improves decision making over time. This method is used in robotics and games. Learning continues through trial and error. The goal is to maximize rewards. Examples of reinforcement learning include a robot learning to navigate a maze through rewards and penalties, AlphaGo improving its strategy by playing Go, an autonomous car optimizing its driving decisions, and a movie recommendation system adjusting its suggestions based on user feedback.
+Drill-based feedback can also guide behavior. An agent chooses actions, observes what changes in its environment, and receives reward feedback. It learns a policy aiming to improve cumulative reward. A maze game provides an ordinary teaching example.
+
+![Agent and environment](/academy/12th/computer/06-data-and-analysis/figures/reinforcement-learning-loop.svg)
+
+The printed long question also names rule-based learning. In this context, distinguish a rule-based system (explicit if–then rules) from learning a model from data; a system may use both approaches.
+
+:::practice-question{group="questions-multiple-choice" number="5"}
+
+:::practice-question{group="questions-multiple-choice" number="6"}
+
+:::practice-question{group="questions-short-answer" number="6"}
+
+:::practice-question{group="questions-long" number="3"}

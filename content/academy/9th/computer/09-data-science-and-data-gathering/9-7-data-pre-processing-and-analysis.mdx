@@ -8,7 +8,7 @@ order: 907
 
 ### 9.7.1 Data Pre-processing
 
-Data pre-processing is the first and most important step in working with data. It involves getting the data ready for analysis by cleaning and organizing it. Think of it like preparing ingredients before cooking a meal; you need to wash, chop, and measure everything so that the cooking process goes smoothly.
+After defining the problem and collecting the relevant records, data preprocessing prepares the data for analysis. It involves getting the data ready for analysis by cleaning and organizing it. Think of it like preparing ingredients before cooking a meal; you need to wash, chop, and measure everything so that the cooking process goes smoothly.
 
 #### 9.7.1.1 Data Pre-processing Techniques
 
@@ -42,6 +42,10 @@ In a list of test scores, if most students scored between 50 and 80, but one stu
 
 If a survey only includes answers from students in one school, it may not represent the opinions of all students in the city. Hence if you want to analyse opinion of entire city students then this data would be biased due to the limited sample.
 
+
+
+![Check data quality before choosing a correction](/academy/9th/computer/09-data-science-and-data-gathering/figures/data-cleaning.svg)
+
 ### 9.7.2 Implementing Data Validation and Cleaning Processes
 
 Once we identify issues, we need to fix them by validating and cleaning the data.
@@ -60,9 +64,9 @@ For Example making sure every student has a test score recorded.
 
 **Example**
 
-For example changing a score of 105 to a valid number like 95, or if the valid number is not known, deleting this record from data.
+A score of 105 is invalid if the maximum is 100. Verify the source and correct only to the documented value; never invent 95. If verification fails, flag as missing or exclude with a documented reason, preserving the original record.
 
-**To handle missing data,** decide how to deal with gaps for example if a student's test score is missing, you might use the average score of the class to fill in the gap.
+**To handle missing data,** decide how to deal with gaps for example if a student's test score is missing, mark the score as missing and seek the actual value. For aggregate statistical modeling, an imputed mean may be considered and documented, but it is never a real student grade.
 
 **To deal with Outliers,** decide whether to keep, change, or remove unusual values. **For example** investigating why a student scored 5 and determining if it's an error or a true value.
 
@@ -85,7 +89,7 @@ Quantitative analysis deals with numbers and measurable data. It helps us unders
 
   **Example**
 
-  For example, if five students have scores of 70, 80, 90, 100, and 110, the mean score is $(70+80+90+100+110) / 5 = 90$.
+  For example, for the textbook numerical scores 70, 80, 90, 100, and 110 (no 100-point scale is specified), the mean score is $(70+80+90+100+110) / 5 = 90$.
 
   The mean is useful when you want to find a single value that represents a typical data point in a dataset. It can only be applied on numeric data and works best when data lacks extreme values or outliers.
 
@@ -97,7 +101,7 @@ Quantitative analysis deals with numbers and measurable data. It helps us unders
 
   The median is useful when the dataset has outliers (extremely high or low values) that could distort the mean. It gives a better representation of the typical value in such cases.
 
-- **Mode:** The value that appears most frequently. There can be more than one modes if multiple values appear with the same frequency.
+- **Mode:** The value that appears most frequently. There can be more than one mode if they share the highest frequency.
 
   **Example**
 
@@ -121,11 +125,15 @@ Where:
 
 For example, for the dataset $[2, 4, 6]$, the mean is 4. The variance is calculated as $[(2-4)^2 + (4-4)^2 + (6-4)^2] / 2 = (4 + 0 + 4) / 2 = 8 / 2 = 4$.
 
-- **Standard Deviation:** This measures the amount of variation or spread in a set of data. A low standard deviation means that the data points are close to the mean, while a high standard deviation means that the data points are spread out over a wide range. Formula for standard deviation is:
+
+
+![Textbook dataset [2, 4, 6]: deviations from the mean](/academy/9th/computer/09-data-science-and-data-gathering/figures/sample-variance.svg)
+
+- **Standard Deviation:** This measures the amount of variation or spread in a set of data. A low standard deviation indicates smaller spread around the mean, while a high standard deviation means that the data points are spread out over a wide range. Formula for standard deviation is:
 
 $$S = \sqrt{\frac{\sum(x_i - \bar{x})^2}{n - 1}}$$
 
-Standard deviation is the square root of the variance. It provides a measure of the average distance of each data point from the mean. For example, for data set $[2,4,6]$, the variance is 4, So the standard deviation is $\sqrt{4} = 2$.
+Standard deviation is the square root of the variance. It measures spread in the original units; it is not the arithmetic mean of absolute distances. The displayed formula is sample standard deviation (n−1), not population standard deviation (n). For example, for data set $[2,4,6]$, the variance is 4, So the standard deviation is $\sqrt{4} = 2$.
 
 #### 9.7.3.2 Qualitative Analysis
 

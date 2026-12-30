@@ -21,7 +21,7 @@ Flowcharts are visual representations of the steps in a process or system, depic
 
 **Did You Know**
 
-The first standardized flowchart symbols were developed in 1947 by the American National Standards Institute (ANSI).
+The textbook discusses early standardization of flowchart notation. The important point is consistent meanings for the shapes.
 
 #### 7.3.1.2 Flowchart Symbols
 
@@ -35,11 +35,19 @@ Flowchart symbols are visual representations used to illustrate the steps and fl
 | Diamond | Diamond (Decision) | Represents a decision point in the process where the flow can branch based on a yes/no question or true/false condition. |
 | Arrows | Arrow (Flowline) | Shows the direction of flow within the flowchart, connecting the symbols to indicate the sequence of steps. |
 
+
+
+![Flowcharts communicate using standard shapes](/academy/9th/computer/07-computational-thinking/figures/flow-symbols.svg)
+
 **Table 7.1:** Flowchart symbols
 
 **Did You Know**
 
 Flowcharts were popularized by computer scientists such as John von Neumann and Herman Goldstine in the early days of computing.
+
+
+
+![Order processing: stock and payment decisions](/academy/9th/computer/07-computational-thinking/figures/shop-flow.svg)
 
 **Figure 7.4:** Flowchart of the Shop Order Process
 
@@ -53,7 +61,11 @@ Decisions are made regarding item availability and customer payment. If the cust
 
 **Enhancing Flowchart by Using Customer Rating**
 
-Note that while the customer rating is included in the flowchart shown in Figure 7.4, it is not utilized. Let's revise the flowchart to ensure only customers with a rating greater than 0 are attended to. The updated flowchart is shown in Figure 7.5.
+Note that while the customer rating is included in the flowchart shown in Figure 7.4, it is not utilized. Let's revise the flowchart to ensure the toy algorithm checks a supplied rating greater than 0; real service access requires transparent and fair policies. The updated flowchart is shown in Figure 7.5.
+
+
+
+![Textbook rating exercise: a constrained toy model](/academy/9th/computer/07-computational-thinking/figures/shop-rating.svg)
 
 **Figure 7.5:** Flowchart of the shop using customer's rating
 
@@ -61,7 +73,11 @@ Note that while the customer rating is included in the flowchart shown in Figure
 
 Modify Figure 7.5 to ensure that customer ratings are within the valid range of 0 to 5, inclusive. Ratings cannot be negative or exceed 5
 
-**Example:** A flowchart for a login system showing steps such as inputting a username and password, verifying credentials, and granting access shown in Figure 7.6. A user can make a maximum of five attempts.
+**Example:** A flowchart for a login system showing steps such as inputting a username and password, verifying credentials, and granting access shown in Figure 7.6. The classroom example limits input attempts to five; it is not a complete real authentication design. Use invented demonstration values only.
+
+
+
+![Toy classroom login logic with an attempt limit](/academy/9th/computer/07-computational-thinking/figures/login-demo.svg)
 
 **Figure 7.6:** Flowchart for a login system
 
@@ -107,6 +123,10 @@ Determining whether a number is even or odd is a fundamental task in programming
 7. **Odd Case:** If the condition is false, the procedure prints "Odd".
 8. **End:** Marks the end of the procedure.
 
+
+
+![Even or odd: one decision, two outcomes](/academy/9th/computer/07-computational-thinking/figures/even-odd-flow.svg)
+
 **Example-2**
 
 Determining whether a number is prime is a fundamental task in number theory and computer science. A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself. Below is the pseudocode for this process, followed by an explanation.
@@ -121,7 +141,7 @@ Determining whether a number is prime is a fundamental task in number theory and
 5: if (number <= 1) then
 6:   return False
 7: end if
-8: for i from 2 to sqrt(number) do
+8: for i from 2 to floor(sqrt(number)) do
 9:   if (number % i == 0) then
 10:    return False
 11:  end if
@@ -137,7 +157,7 @@ Determining whether a number is prime is a fundamental task in number theory and
 3. **Output:** The procedure will output 'True' if the number is prime, and 'False' otherwise.
 4. **Begin:** Mark the start of the procedure.
 5. **Initial Check:** The condition 'if (number <= 1)' checks if the number is less than or equal to 1. If true, the procedure returns 'False' because numbers less than or equal to 1 are not prime.
-6. **Loop Through Possible Divisors:** The 'for' loop iterates from 2 to the square root of the integer. This is because a greater factor of the number is a multiple of a previously tested smaller factor.
+6. **Loop Through Possible Divisors:** The 'for' loop iterates from 2 to the square root of the integer. This is because divisors occur in pairs: a divisor above the square root has a paired divisor below it.
 7. **Divisibility Check:** Inside the loop, the condition 'if (number % i == 0)' checks if the number is divisible by 'i' without a remainder. If true, the procedure returns 'False' because the number has a divisor other than 1 and itself.
 8. **Prime Confirmation:** If no divisors are found in the loop, the procedure returns 'True', confirming the number is prime.
 9. **End:** Marks the end of the procedure.
@@ -173,15 +193,15 @@ Flowcharts and pseudocode are both tools used to describe algorithms, but they d
 
 **Example-3**
 
-**Algorithm 3** presents the pseudocode for checking a valid username and password.
+**Algorithm 3** presents textbook pseudocode for checking two invented demonstration values. This is not production authentication design; never enter or store real credentials in an exercise.
 
 ```
 1. Procedure CheckCredentials(username, password)
 2. Input: username, password
 3. Output: Validity message
 4. Begin
-5. validUsername = "user123" {Replace with the actual valid username}
-6. validPassword = "pass123" {Replace with the actual valid password}
+5. validUsername = "user123" {Fictional demonstration value}
+6. validPassword = "demo-only" {Fictional demonstration value}
 7. if (username == validUsername) then
 8:   if (password == validPassword) then
 9:     print "Login successful"

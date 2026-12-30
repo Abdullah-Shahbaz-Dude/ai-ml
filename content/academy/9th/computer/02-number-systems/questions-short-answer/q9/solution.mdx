@@ -1,8 +1,8 @@
 ---
-title: "Short Answer Questions — Question 9 (Solution)"
-description: "How is the range of floating-point numbers calculated for single precision?"
+title: "Number Systems — Short Answer Questions Q9"
+description: "Source-aligned worked explanation."
 ---
 
 ## Solution
 
-Single precision uses 1 sign bit, 8 exponent bits, and 23 mantissa bits; with exponent bias, the approximate range is about $1.4 \times 10^{-45}$ to $3.4 \times 10^{38}$.
+IEEE binary32 has 8 exponent bits (bias 127) and 23 fraction bits. For normal values, exponent range is −126 to +127; smallest positive normal = 2⁻¹²⁶ ≈ 1.175×10⁻³⁸; largest finite = (2−2⁻²³)×2¹²⁷ ≈ 3.403×10³⁸. Subnormals reach 2⁻¹⁴⁹ ≈ 1.401×10⁻⁴⁵.

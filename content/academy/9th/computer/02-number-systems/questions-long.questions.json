@@ -3,37 +3,109 @@
     {
       "number": 1,
       "statement": "Explain how characters are encoded using Unicode. Provide examples of characters from different languages and their corresponding Unicode code points.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/02-number-systems/figures/questions-long-1.svg",
+        "alt": "Unicode code points and encodings: A, ب, α, 中"
+      }
     },
     {
       "number": 2,
       "statement": "Describe in detail how integers are stored in computer memory.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/02-number-systems/figures/questions-long-2.svg",
+        "alt": "Integer storage in memory: bit width, signed?, unsigned?"
+      }
     },
     {
       "number": 3,
       "statement": "Explain the process of converting a decimal integer to its binary representation and vice versa. Include examples of both positive and negative integers.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/02-number-systems/figures/questions-long-3.svg",
+        "alt": "Decimal and binary conversion: 13, ?, −5"
+      }
     },
     {
       "number": 4,
-      "statement": "Perform the following binary arithmetic operations:\na. Multiplication of 101 by 11.\nb. Division of 1100 by 10.",
-      "parts": []
+      "statement": "Perform the following binary arithmetic operations:",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Multiplication of 101 by 11."
+        },
+        {
+          "label": "b",
+          "text": "Division of 1100 by 10."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/02-number-systems/figures/questions-long-4.svg",
+        "alt": "Binary multiplication and division: 101 × 11, 1100 ÷ 10"
+      }
     },
     {
       "number": 5,
-      "statement": "Add the following binary numbers:\na) 101 + 110\nb) 1100 + 1011",
-      "parts": []
+      "statement": "(Printed textbook Q6; original site Q5) Add the following binary numbers:",
+      "parts": [
+        {
+          "label": "a",
+          "text": "101 + 110"
+        },
+        {
+          "label": "b",
+          "text": "1100 + 1011"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/02-number-systems/figures/questions-long-5.svg",
+        "alt": "Add binary values (printed Q6): 101 + 110, 1100 + 1011"
+      }
     },
     {
       "number": 6,
-      "statement": "Convert the following numbers to 4-bit binary and add them:\n(a) 7 + (-4)\n(b) -5 + 3",
-      "parts": []
+      "statement": "(Printed textbook Q7; original site Q6) Convert the following numbers to 4-bit binary and add them:",
+      "parts": [
+        {
+          "label": "a",
+          "text": "7 + (−4)"
+        },
+        {
+          "label": "b",
+          "text": "−5 + 3"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/02-number-systems/figures/questions-long-6.svg",
+        "alt": "Signed four-bit addition (printed Q7): 7 + (−4), −5 + 3"
+      }
     },
     {
       "number": 7,
-      "statement": "Solve the following\n(a) 1101_2 - 0100_2\n(b) 1010_2 - 0011_2\n(c) 1000_2 - 0110_2\n(d) 1110_2 - 100_2",
-      "parts": []
+      "statement": "(Printed textbook Q8; original site Q7) Solve the following:",
+      "parts": [
+        {
+          "label": "a",
+          "text": "1101₂ − 0100₂"
+        },
+        {
+          "label": "b",
+          "text": "1010₂ − 0011₂"
+        },
+        {
+          "label": "c",
+          "text": "1000₂ − 0110₂"
+        },
+        {
+          "label": "d",
+          "text": "1110₂ − 100₂"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/02-number-systems/figures/questions-long-7.svg",
+        "alt": "Binary subtraction (printed Q8): 1101 − 0100, 1010 − 0011, 1000 − 0110, 1110 − 100"
+      }
     }
   ]
 }

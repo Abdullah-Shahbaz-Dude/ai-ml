@@ -6,60 +6,42 @@ order: 604
 
 ## 6.4 Network Topologies
 
-Network topologies are methods used to define the arrangement of different devices in a computer network, where each device is called a node. The reliability and performance of a network are impacted by the way its devices are linked.
+A topology describes how network nodes and links are arranged. Different arrangements affect cost, reliability and troubleshooting.
 
 ### 6.4.1 Bus Topology
 
-In a Bus topology, all devices share a single communication line called a bus. Each device is connected to this central cable.
+All devices share a backbone communication line. The source compares it to a shared classroom chalkboard. A backbone fault can disrupt the network.
 
-**Figure 6.5:** Bus Topology
-
-**Example:** Imagine a chalkboard in a classroom where every student can see the notes written by the teacher. Here, the chalkboard represents the shared communication line.
-
-**Did You Know**
-
-Bus topology is easy to set up but if the main cable fails, the whole network goes down!
+![Bus topology with desktop computers attached to one shared backbone](/academy/9th/computer/06-introduction-to-computer-networks/figures/topology-bus.svg)
 
 ### 6.4.2 Star Topology
 
-In a star topology each node in network communicates with the others via a central switch or hub. The hub works as a data flow repeater.
+Each node has its own link to a central hub or switch. A single peripheral cable failure often affects only that node, but failure of the central device can disrupt the entire star.
 
-**Example:** Think of a school principal's office connected to all classrooms through intercoms. The principal's office is the hub, and the classrooms are the nodes.
+![Each desktop has a dedicated cable to one central switch](/academy/9th/computer/06-introduction-to-computer-networks/figures/topology-star.svg)
 
-**Figure 6.6:** Star Topology
 
-**Class activity**
 
-Create a star topology model using strings and paper cups to simulate the connections between a central switch and peripheral nodes.
+:::practice-question{group="questions-multiple-choice" number="9"}
 
-**Did You Know**
 
-Hub is a networking device used to connect multiple computing devices in LAN—It always broadcasts data.
+
+:::practice-question{group="questions-short-answer" number="9"}
 
 ### 6.4.3 Ring Topology
 
-In a Ring topology, each device is connected in a circular pathway with other devices. Data travels in one direction, passing through each device.
+Each node connects to two neighbors, forming a ring. Data may travel in one direction or both depending on design. Some ring networks have redundancy to tolerate particular failures.
 
-**Example:** Consider a relay race where each runner passes the baton to the next runner in a circle until it reaches the starting point again.
-
-**Figure 6.7:** Ring Topology
-
-**Tidbits**
-
-Ring topology can handle high traffic, but if one connection fails, the whole network is affected. Then 2-way ring can solve this issue to some extent.
+![Nodes in a closed circular communication path](/academy/9th/computer/06-introduction-to-computer-networks/figures/topology-ring.svg)
 
 ### 6.4.4 Mesh Topology
 
-In a Mesh topology, each device is connected to every other device. This provides high redundancy and reliability.
+A full mesh connects every pair of nodes directly. A partial mesh has only some of the possible links. Multiple paths can improve fault tolerance, but extra links increase cost and management complexity.
 
-**Figure 6.8:** Mesh Topology
+![Full mesh has direct connections among all five nodes](/academy/9th/computer/06-introduction-to-computer-networks/figures/topology-mesh.svg)
 
-**Example:** Imagine a city where every house is directly connected to every other house by roads. If one road is blocked, there are multiple alternative routes.
 
-**Did You Know**
 
-Mesh topology is very reliable because if one link fails, data can be rerouted through other links.
+:::practice-question{group="questions-long" number="7"}
 
-**Class activity**
-
-Draw your own network diagram using one of the topologies and explain how data travels from one device to another.
+**Class activity:** draw a small network using each topology and explain how a single broken link or central device could affect communication.

@@ -5,4 +5,4 @@ description: "Differentiate between TCP and UDP in terms of data transfer reliab
 
 ## Solution
 
-TCP provides reliable, ordered delivery; UDP is faster but less reliable and does not guarantee delivery.
+TCP provides a reliable ordered byte stream using sequence information, acknowledgments, flow control and retransmission. UDP sends individual datagrams without built-in delivery or order guarantees. UDP has less transport overhead; application behavior determines actual latency and reliability.

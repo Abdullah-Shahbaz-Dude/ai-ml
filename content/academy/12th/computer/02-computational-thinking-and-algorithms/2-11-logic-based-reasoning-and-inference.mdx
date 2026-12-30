@@ -6,12 +6,22 @@ order: 111
 
 ## 2.11 Logic-Based Reasoning and Inference
 
-Logic-based reasoning and inference are ways of thinking that help us draw conclusions from known facts. This method uses rules of logic to reach conclusions step by step. Reasoning helps us solve problems, make decisions, and verify information. Logical inference ensures that conclusions are correct and reliable. Understanding this concept improves critical thinking skills. Logic-based reasoning is essential for solving complex real-world problems.
+Inference uses facts and rules to derive conclusions. A conclusion is guaranteed by a valid deductive argument only when the premises are true.
 
 ### Logical Inference
 
-Logical inference is the process of deriving new facts from known information. It is a way of reasoning that follows logical rules. For example, if we know "All humans are mortal" and "Socrates is a human," we can infer that "Socrates is mortal." Logical inference ensures conclusions are true if the premises are true. It is used in mathematics, computer science, and artificial intelligence. Inference helps in making decisions based on evidence. It is a fundamental concept in logic and reasoning.
+For example, suppose the premises are “All students in the model have a library card” and “Ali is a student in the model.” Then “Ali has a library card” follows. If the rule or fact is inaccurate, the conclusion's truth is not guaranteed.
 
 ### Deduction Using Logical Rules
 
-Deduction is a type of reasoning that starts from general facts to reach a specific conclusion. Logical rules like "if-then" statements are used in deduction. For example, "If it rains, the ground gets wet" and "It is raining" lead to the conclusion "The ground is wet." Deduction is reliable because the conclusion is guaranteed to be true if the premises are true. Computers use deduction to solve problems and answer questions. Deduction helps in formal reasoning and problem-solving tasks.
+![An if-then rule and its true premise produce the corresponding conclusion](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/deduction-valid-inference.svg)
+
+The pattern P → Q, together with P, entails Q (**modus ponens**). The reverse direction, asserting P from Q alone, is not valid. For instance, the ground being wet does not prove rain; another cause may explain it.
+
+This distinction matters in computer programs and knowledge-based reasoning: apply valid rules to carefully checked facts, and do not infer more than the premises justify.
+
+### Chapter review
+
+Computational thinking organizes problems into manageable steps; propositional logic evaluates truth conditions; predicate logic expresses relationships and quantified rules. Truth tables help test equivalence and satisfiability, while valid inference supports conclusions.
+
+Practice contains all 28 printed questions. Sections 2.1–2.11 follow the complete official textbook sequence.

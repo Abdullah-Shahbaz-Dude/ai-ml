@@ -6,7 +6,7 @@
       "parts": [
         {
           "label": "a",
-          "text": "A \u00b7 B"
+          "text": "A · B"
         },
         {
           "label": "b",
@@ -14,17 +14,21 @@
         },
         {
           "label": "c",
-          "text": "\u0100"
+          "text": "$A$"
         },
         {
           "label": "d",
-          "text": "A \u2295 B"
+          "text": "A ⊕ B"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-multiple-choice-1.svg",
+        "alt": "Recognize OR notation: A · B, A + B, A, A ⊕ B"
+      }
     },
     {
       "number": 2,
-      "statement": "What is the dual of the Boolean expression A \u00b7 0 = 0?",
+      "statement": "What is the dual of the Boolean expression A · 0 = 0?",
       "parts": [
         {
           "label": "a",
@@ -36,13 +40,17 @@
         },
         {
           "label": "c",
-          "text": "A \u00b7 1 = A"
+          "text": "A · 1 = A"
         },
         {
           "label": "d",
-          "text": "A \u00b7 0 = 0"
+          "text": "A · 0 = 0"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-multiple-choice-2.svg",
+        "alt": "Find the dual: A · 0 = 0"
+      }
     },
     {
       "number": 3,
@@ -64,7 +72,11 @@
           "label": "d",
           "text": "NOT gate"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-multiple-choice-3.svg",
+        "alt": "Four combinations of A and B with blank F column"
+      }
     },
     {
       "number": 4,
@@ -86,7 +98,11 @@
           "label": "d",
           "text": "NOT operation"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-multiple-choice-4.svg",
+        "alt": "Half-adder block with inputs A and B, outputs sum and unknown carry operation"
+      }
     },
     {
       "number": 5,
@@ -108,7 +124,11 @@
           "label": "d",
           "text": "14"
         }
-      ]
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-multiple-choice-5.svg",
+        "alt": "Convert binary to decimal: 1 1 0 1"
+      }
     }
   ]
 }

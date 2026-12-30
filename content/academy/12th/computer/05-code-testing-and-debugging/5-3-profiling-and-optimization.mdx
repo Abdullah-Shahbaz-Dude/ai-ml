@@ -1,117 +1,83 @@
 ---
 title: "Profiling and Optimization"
 description: "Measuring performance, finding bottlenecks, cProfile, and timeit."
-order: 103
+order: 4
 ---
 
 ## 5.3 Profiling and Optimization
 
-Profiling and optimization help improve the speed and efficiency of a program. Profiling measures how much time and resources each part of the code uses. Optimization focuses on making slow or resource-heavy parts faster. These techniques are important for building high-performance applications. Regular profiling ensures that code remains efficient as it grows.
+Profiling measures how time is spent; optimization changes the code while preserving the intended result. Optimize the confirmed bottleneck rather than assuming which operation is slow.
 
-**DO YOU KNOW?**
+#### Example 4
 
-> Profiling helps identify slow parts of a program so they can be improved for better performance.
+Read the textbook nested loops and determine how many times the inner statement would execute.
 
-**Example:**
+:::question-visual{src="/academy/12th/computer/05-code-testing-and-debugging/figures/example-4-setup.svg" alt="Program setup; result not shown."}
 
-The following code shows a nested loop:
+**Solution**
 
 ```python
 for i in range(10000):
     for j in range(10000):
-        # Some repeated task
         pass
 ```
 
-In this code, the outer loop runs 10,000 times. For every single iteration of the outer loop, the inner loop also runs 10,000 times. Therefore, the total number of executions becomes:
-$10000 \times 10000 = 100{,}000{,}000$
-This means the inner statement may run one hundred million times, which can make the program very slow. Such a part of the code is called a performance bottleneck. Profiling tools help programmers identify these slow sections so that they can optimise the code and improve program efficiency.
+For each outer iteration the inner loop repeats 10,000 times, so the count would be 100,000,000. There is no need to run this large loop to demonstrate the multiplication.
+
 
 ### Measuring performance using profiling tools
 
-Profiling tools track the execution time and memory usage of different functions in a program. Python provides modules like cProfile and timeit for this purpose. These tools generate reports showing which parts of the code are slow or resource-intensive (as shown in Figure 5.3). Measuring performance helps prioritize areas for optimization.
+cProfile records function calls and execution time, including total time and cumulative time. timeit repeatedly times small expressions. These measure running time rather than memory consumption; memory profiling needs other appropriate tools.
 
-*(Figure 5.3: Diagram showing profiling output highlighting bottlenecks)*
+![Illustrative profiling chart](/academy/12th/computer/05-code-testing-and-debugging/figures/profiling-bottleneck.svg)
 
 ### Identifying and fixing performance bottlenecks
 
-Performance bottlenecks are sections of code that slow down the program. Profiling reports help locate these bottlenecks. Optimization techniques include improving algorithms, reducing unnecessary operations, or using efficient data structures. Fixing bottlenecks improves overall program speed and responsiveness (as shown in Figure 5.4).
+A performance bottleneck contributes disproportionately to runtime. First reproduce and measure, then improve a specific operation, and rerun correctness tests and timing measurements.
 
-*(Figure 5.4: Performance Test Cycle)*
+![Measure, improve and check again](/academy/12th/computer/05-code-testing-and-debugging/figures/profiling-cycle.svg)
 
-**Example:**
+#### Example 5
+
+Compare the textbook manual-sum loop against Python’s built-in sum on the same small practice list.
+
+:::question-visual{src="/academy/12th/computer/05-code-testing-and-debugging/figures/example-5-setup.svg" alt="Program setup; result not shown."}
+
+**Solution**
 
 ```python
 import cProfile
 import timeit
 
-# Slow code example
 def slow_sum(numbers):
     total = 0
-
-    # Adding numbers one by one using a loop
-    for num in numbers:
-        total = total + num
-
+    for number in numbers:
+        total += number
     return total
 
-# Fast code example
 def fast_sum(numbers):
-    # Python built-in sum() is faster and optimised
     return sum(numbers)
 
-# Main function
-def main():
-    numbers = list(range(1, 1000000))
+# Small practice dataset, same comparison as the textbook.
+numbers = list(range(1, 10001))
 
-    print("Slow code result:", slow_sum(numbers))
-    print("Fast code result:", fast_sum(numbers))
+def compare():
+    assert slow_sum(numbers) == fast_sum(numbers)
+    return slow_sum(numbers), fast_sum(numbers)
 
-    # Profiling the program using cProfile
-    print("Profiling Report:")
-    cProfile.run("main()")
+print("Results:", compare())
+profile = cProfile.Profile()
+profile.runcall(compare)
+profile.print_stats(sort="cumulative")
 
-    # Comparing execution time using timeit
-    numbers = list(range(1, 1000000))
-
-    slow_time = timeit.timeit(lambda: slow_sum(numbers), number=10)
-    fast_time = timeit.timeit(lambda: fast_sum(numbers), number=10)
-
-    print("\nTime Comparison Report:")
-    print("Slow code time:", slow_time)
-    print("Fast code time:", fast_time)
+slow_time = timeit.timeit(lambda: slow_sum(numbers), number=3)
+fast_time = timeit.timeit(lambda: fast_sum(numbers), number=3)
+print("Measured seconds:", slow_time, fast_time)
 ```
 
-- cProfile generates a profiling report that shows how much time each function takes during program execution.
-- `slow_sum()` is slower because it adds numbers manually using a loop.
-- `fast_sum()` is faster because it uses Python's built-in `sum()` function, which is already optimised.
-- The function taking more execution time is called the bottleneck.
-- timeit helps compare the execution time of slow and fast code.
+Both methods return 50,005,000. The book’s longer example uses numbers 1 through 999,999, whose sum is 499,999,500,000. The corrected profiler calls a separate compare() function, avoiding recursive profiling of main(). Timings depend on the machine; never present sample timings as measured results.
 
-**Output:** (The exact time values may be different on each computer, but the output will look like this)
 
-```
-Profiling Report:
-Slow code result: 499999500000
-Fast code result: 499999500000
+:::practice-question{group="questions-multiple-choice" number="10"}
 
-6 function calls in 0.080 seconds
-
-Ordered by: standard name
-
-ncalls tottime percall cumtime percall filename:lineno(function)
-1 0.060 0.060 0.080 0.080 <module>
-1 0.050 0.050 0.050 0.050 slow_sum
-1 0.010 0.010 0.010 0.010 {built-in sum}
-1 0.010 0.010 0.010 0.010 fast_sum
-1 0.000 0.000 0.080 0.080 main
-
-Time Comparison Report:
-Slow code time: 0.42
-Fast code time: 0.09
-```
-
-- Both functions give the same result: $499999500000$.
-- `slow_sum()` takes more time because it uses a manual loop.
-- `fast_sum()` takes less time because it uses Python's built-in `sum()` function.
-- Therefore, `slow_sum()` is the bottleneck in this program.
+:::practice-question{group="questions-short-answer" number="10"}

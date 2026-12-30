@@ -1,8 +1,17 @@
 ---
-title: "Questions Long — Question 4 (Solution)"
-description: "Worked solution for question 4."
+title: "Solution"
 ---
 
 ## Solution
 
-### Question\n\nDefine network topology. Explain bus, star, ring, and mesh topologies with advantages and disadvantages.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Topology means the arrangement of network connections, or the logical path followed by data.
+
+**Bus:** a shared backbone cable links devices. It uses less cabling but a main cable fault may disrupt the segment, and shared traffic can limit performance.
+
+**Star:** devices connect to a central switch or hub. It is easy to expand and isolate many endpoint faults; failure of the central device can affect the entire star.
+
+**Ring:** devices are linked in a loop. A simple single ring gives an orderly path, but a break can disrupt it unless protection or redundancy exists.
+
+**Mesh:** nodes have several possible paths. This can tolerate some link failures and improve availability, but needs more connections and complex management.
+
+Choose according to cost, scale, reliability and maintenance needs. A topology alone does not guarantee security.

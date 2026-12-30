@@ -1,30 +1,29 @@
 ---
 title: "Validation and Model Improvement"
 description: "Validation sets, robustness, and hyperparameter tuning."
-order: 108
+order: 8
 ---
 
 ## 6.8 Validation and Model Improvement
 
-Validation is used to check how well a model works on new data. It is done after training and testing to confirm model reliability. It prevents models from memorizing data. Validation supports fair evaluation. Model improvement uses feedback from validation results. Weak areas are identified and corrected. Validation is important before real use.
+![Training, validation and test roles](/academy/12th/computer/06-data-and-analysis/figures/train-validate-test.svg)
 
-**TIDBIT**
-
-> Validation checks how a model works on new data. It prevents overfitting. Model improvement uses tuning and adjustments. Good validation increases reliability. Strong models perform well in real conditions.
+A validation set helps choose model settings after or during candidate training. A held-out test set is reserved for final evaluation. Repeatedly choosing settings based on the test results would compromise its role as independent evidence.
 
 ### Validation Data Set Preparation
 
-A validation dataset is separate from training and testing data that is used to check model performance. Validation data must be clean and accurate to represent real conditions. The model does not learn from validation data. Validation helps detect overfitting and improves evaluation. Balanced data gives better results. This step increases model confidence.
+Prepare a validation subset representative of the intended conditions, checking for duplicates or leaked information. Cross-validation can repeat fitting and evaluation across folds when appropriate.
 
 ### Model Robustness and Reliability
 
-Robustness means a model performs well in different situations. A reliable model gives consistent results. Robust models handle noise in data. They do not fail easily with small changes. Reliability is important for real-world use. Testing under different conditions checks robustness. Strong models maintain accuracy. Reliability builds trust in systems. Robust models are more useful.
+Robustness refers to performance under changes such as noise or altered conditions. Reliability needs evidence from representative data, and performance is not guaranteed merely by using a particular split.
 
 ### Improving Models Using Hyperparameter Tuning
 
-Hyperparameter tuning adjusts model settings. These settings control learning behavior. It helps improve accuracy. It reduces errors in predictions. Parameters are tested with different values. Validation data guides tuning. Proper tuning improves performance. Poor tuning reduces effectiveness.
+Hyperparameters are settings chosen outside a particular fitting operation. Parameters, such as a linear regression slope, are learned from data. Compare candidate settings on validation data and choose a well-supported configuration. Then evaluate the selected model on the test set.
 
-### Simple Analogy: Adjusting the Volume of a Speaker
+![Speaker-volume analogy](/academy/12th/computer/06-data-and-analysis/figures/speaker-tuning-analogy.svg)
 
-Hyperparameter tuning is like adjusting the volume of a speaker. If the volume is too high, the sound becomes distorted and unclear. If the volume is too low, the sound cannot be heard properly. However, when the volume is set at the right level, the sound becomes clear and balanced.
-Similarly, in machine learning, if hyperparameters are not set properly, the model may perform poorly. The correct hyperparameter values help the model learn better and produce more accurate results.
+The book compares tuning to adjusting speaker volume: unsuitable settings can produce poor behavior, but a suitable setting must be selected by a meaningful evaluation process.
+
+:::practice-question{group="questions-long" number="7"}

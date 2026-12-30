@@ -1,24 +1,26 @@
 ---
 title: "Graphical User Interface (GUI) Development with Tkinter"
 description: "Windows, widgets, layout managers, event handling, and a login form."
-order: 101
+order: 1
 ---
 
 ## 4.1 Graphical User Interface (GUI) Development with Tkinter
 
-Graphical User Interface (GUI) development allows programs to interact with users through visual elements like windows, buttons, labels, and text boxes (as shown in Figure 4.1). GUIs make applications more user-friendly and easier to use compared to command-line interfaces. Python provides tools to create GUI applications efficiently. Tkinter is Python's built-in library for creating GUI programs. It is simple, widely used, and allows developers to design interactive applications quickly.
+Imagine a program that lets someone enter a name and click a button. The user should not need to remember a command to trigger the action. A graphical user interface (GUI) presents visible controls, handles input, and provides feedback.
 
-*(Figure 4.1: Graphical User Interface (GUI))*
+![A window contains interactive components](/academy/12th/computer/04-development-of-graphical-user-interface/figures/simple-gui-window.svg)
 
-### What is a GUI? Why is it important?
+A GUI makes applications more approachable: the available actions are visible through labels, buttons, menus, forms and lists. Python provides Tkinter, its standard interface to Tcl/Tk. Some Python distributions require a separate Tk installation, and graphical code needs a desktop display.
 
-A GUI, or Graphical User Interface, is a visual interface that allows users to interact with software using elements like buttons, menus, and forms. GUIs are important because they make programs easier to understand and operate, especially for non-technical users. They improve usability by providing visual feedback and reducing the need to remember complex commands. GUI applications are widely used in desktop software, web applications, and mobile apps.
+A Tkinter program starts by creating a main window with `tk.Tk()`. Then it creates widgets, arranges them, connects actions and runs the event loop.
 
-### Overview of Tkinter as Python's built-in GUI toolkit
+#### Example 1
 
-Tkinter is Python's standard GUI toolkit that comes pre-installed with the language. It provides a set of classes and functions to create windows, buttons, labels, entry fields, and other widgets. Tkinter is easy to learn, lightweight, and supports event-driven programming, where actions are triggered by user events. It is suitable for building small to medium-sized GUI applications quickly and efficiently.
+Create a window with a welcome label, entry and button. Change the label when the button is clicked.
 
-**Example:**
+:::question-visual{src="/academy/12th/computer/04-development-of-graphical-user-interface/figures/example-1-setup.svg" alt="Program setup; result not shown."}
+
+**Solution**
 
 ```python
 import tkinter as tk
@@ -48,26 +50,34 @@ button.pack(pady=10)
 window.mainloop()
 ```
 
-- `Tk()` → creates main window
-- Label → displays text
-- Entry → takes user input
-- Button → performs action
-- `command=on_click` → event handling (button click)
-- `mainloop()` → runs the GUI
+The window stays active because mainloop() processes events. command receives the function itself, not the result of calling it. Clicking changes label text.
+
+
+:::practice-question{group="questions-multiple-choice" number="1"}
+
+:::practice-question{group="questions-multiple-choice" number="2"}
+
+:::practice-question{group="questions-short-answer" number="1"}
+
+:::practice-question{group="questions-short-answer" number="2"}
+
+:::practice-question{group="questions-long" number="1"}
+
+:::practice-question{group="questions-long" number="2"}
 
 ### Tkinter Components and Widgets
 
-Tkinter provides many components, called widgets, that help build interactive graphical applications. A program can contain multiple visual elements such as windows, frames, buttons, and text fields. These widgets allow users to enter data, choose options, or perform actions. Each widget has its own purpose, and combining them creates a complete interface. Tkinter also supports layout management, so widgets can be arranged neatly on the screen.
+The main window contains components called widgets, and frames group widgets into regions. A Label displays text; a Button triggers an action; an Entry accepts a single line of text; a Menu offers choices; a Listbox presents selectable items.
 
-**CLASS ACTIVITY**
+![Frames group related controls](/academy/12th/computer/04-development-of-graphical-user-interface/figures/window-frames.svg)
 
-> Create a main window and divide it into two frames. Add different widgets in each frame to organize layout.
+#### Example 2
 
-### Creating Windows and Adding Frames
+Build a 400 × 300 window with a top frame and bottom frame, each containing a label.
 
-A Tkinter program begins by creating a main window, which serves as the base for all other elements. The window can be resized, given a title, and designed to hold different widgets. Frames are sections within the window that help organize content. Frames divide the window into smaller parts, making it easier to group related widgets. This structure improves clarity and keeps the interface well-arranged.
+:::question-visual{src="/academy/12th/computer/04-development-of-graphical-user-interface/figures/example-2-setup.svg" alt="Program setup; result not shown."}
 
-**Example:**
+**Solution**
 
 ```python
 import tkinter as tk
@@ -97,31 +107,39 @@ label_bottom.pack(pady=50)
 window.mainloop()
 ```
 
-- `Tk()` → creates main window
-- Frame → divides window into sections
-- `top_frame` and `bottom_frame` → organize layout
-- `pack()` → places frames and widgets
-- Frames help keep the GUI clean and well-structured
+Frames separate related controls. The bottom frame fills available space and expands with its parent.
 
-### Common Widgets: Labels, Buttons, Entry Fields, Menus, and List boxes
 
-Widgets are the basic elements used to build a graphical user interface. A Label is used to display text or messages on the screen. A Button allows the user to perform an action when it is clicked. An Entry field is used to enter text, such as a name or password. A Menu provides a list of options at the top of the window. A Listbox shows a list of items and allows selection from the list.
+> **Class activity:** Create two frames in a main window and add a different type of widget to each.
+
+:::practice-question{group="questions-multiple-choice" number="3"}
+
+:::practice-question{group="questions-multiple-choice" number="7"}
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+:::practice-question{group="questions-short-answer" number="4"}
+
+:::practice-question{group="questions-long" number="3"}
 
 ### Layout Management
 
-Layout management is used to arrange widgets inside a window in a proper way. It decides the position and size of each widget on the screen. Good layout management makes the interface clear and easy to use. It also helps in keeping the window organized. Tkinter provides different methods to manage layout. Each method has its own way of placing widgets.
+Layout managers decide where each widget goes. Good layout keeps labels and fields aligned, avoids crowded controls and makes space for changing window sizes.
 
-**TIDBIT**
+![Three geometry managers arrange the same three buttons](/academy/12th/computer/04-development-of-graphical-user-interface/figures/layout-manager-comparison.svg)
 
-> Proper layout management helps make applications look neat and work well on different screen sizes.
+- `pack()` places widgets relative to the available region, typically in a vertical or horizontal sequence.
+- `grid()` uses rows and columns; it is useful for forms.
+- `place()` positions widgets using coordinates or relative positions. Exact positions require extra care when the window resizes.
+- Do not mix pack and grid for children of the same parent. Separate frames may use different managers.
 
-### Organizing Elements using pack(), grid(), and place()
+#### Example 3
 
-The `pack()` method places widgets in a simple vertical or horizontal order. It is easy to use and works well for small applications. The `grid()` method arranges widgets in rows and columns like a table. It is useful for forms and structured layouts. The `place()` method positions widgets at exact locations on the window (as shown in Figure 4.2). It gives more control but needs careful adjustment.
+Arrange three equally sized buttons in a vertical sequence using pack().
 
-*(Figure 4.2: Diagram showing Tkinter Layout Managers: pack(), grid(), place())*
+:::question-visual{src="/academy/12th/computer/04-development-of-graphical-user-interface/figures/example-3-setup.svg" alt="Program setup; result not shown."}
 
-**Example pack():**
+**Solution**
 
 ```python
 import tkinter as tk
@@ -145,7 +163,16 @@ button3.pack(pady=10)
 window.mainloop()
 ```
 
-**Example grid():**
+The default pack side is top; pady gives vertical breathing room.
+
+
+#### Example 4
+
+Use grid() to place two buttons in the first row and a wider button spanning both columns in the second.
+
+:::question-visual{src="/academy/12th/computer/04-development-of-graphical-user-interface/figures/example-4-setup.svg" alt="Program setup; result not shown."}
+
+**Solution**
 
 ```python
 import tkinter as tk
@@ -175,7 +202,16 @@ window.grid_columnconfigure(1, weight=1)
 window.mainloop()
 ```
 
-**Example place():**
+Grid column weight lets columns expand as the window grows.
+
+
+#### Example 5
+
+Place three buttons at specified x and y coordinates.
+
+:::question-visual{src="/academy/12th/computer/04-development-of-graphical-user-interface/figures/example-5-setup.svg" alt="Program setup; result not shown."}
+
+**Solution**
 
 ```python
 import tkinter as tk
@@ -199,27 +235,40 @@ button3.place(x=30, y=140)
 window.mainloop()
 ```
 
+The exact positions are easy to control, but fixed coordinates do not automatically adjust to window size.
+
+
 ### Designing Clean and Responsive Interfaces
 
-A clean interface has well-arranged widgets and enough space between them. Text and buttons should be clear and easy to read. Responsive interfaces adjust their layout when the window size changes. This helps the program work well on different screen sizes. Proper alignment improves the overall look of the application. Simple design makes the interface user-friendly.
+Use readable text, alignment and adequate spacing. Set expansion and row or column weights where resizing is needed. Group related input fields and their labels. Avoid relying only on color to communicate status.
+
+:::practice-question{group="questions-multiple-choice" number="4"}
+
+:::practice-question{group="questions-multiple-choice" number="5"}
+
+:::practice-question{group="questions-multiple-choice" number="8"}
+
+:::practice-question{group="questions-short-answer" number="5"}
+
+:::practice-question{group="questions-short-answer" number="6"}
+
+:::practice-question{group="questions-long" number="4"}
+
+:::practice-question{group="questions-long" number="5"}
 
 ### Event Handling and Interactivity
 
-Event handling and interactivity allow a program to respond to user actions. An event is an action, such as clicking a button or typing text. The program waits for an event instead of running all the time. When an event occurs, a specific task is performed. This makes the application active and useful. Event handling is important in graphical programs. It helps control how the program behaves.
+![A user action triggers a callback](/academy/12th/computer/04-development-of-graphical-user-interface/figures/event-callback.svg)
 
-### Understanding Event-Driven Programming
+An event can be a click, key press or window resize. Tkinter's event loop waits for events and dispatches their callbacks. To read a text entry, call get(). A button's command option receives a callable; writing command=my_function() would call the function during setup instead of passing it for later execution.
 
-Event-driven programming is based on actions called events. The program remains idle until an event occurs. Common events include button clicks and key presses. Each event is linked to a specific function. The function runs only when the event happens. This approach saves system resources. It is widely used in graphical user interfaces.
+#### Example 6
 
-### Handling User Input and Connecting Widgets to Functions
+Build the textbook-style toy form with two entries and a button, using demonstration-only values to test success or error feedback.
 
-User input is given through widgets like entry fields and buttons. Widgets are connected to functions in the program. When the widget is used, the connected function executes. This allows the program to process the input. For example, a button click can display a message. Proper connections ensure correct program behavior. This interaction improves user experience.
+:::question-visual{src="/academy/12th/computer/04-development-of-graphical-user-interface/figures/example-6-setup.svg" alt="Program setup; result not shown."}
 
-### Example: Simple Login Form
-
-A simple login form allows a user to enter a username and password. Entry fields are used to take the input from the user. A button is provided to submit the information. When the button is clicked, the program checks the entered data. A message is then shown for success or error.
-
-**Example:**
+**Solution**
 
 ```python
 import tkinter as tk
@@ -235,8 +284,8 @@ def check_login():
     username = entry_user.get()
     password = entry_pass.get()
 
-    # simple check
-    if username == "admin" and password == "1234":
+    # Toy classroom check only; not real authentication
+    if username == "demo" and password == "sample":
         messagebox.showinfo("Success", "Login Successful!")
     else:
         messagebox.showerror("Error", "Invalid Username or Password")
@@ -258,12 +307,19 @@ tk.Button(window, text="Login", command=check_login).pack(pady=10)
 window.mainloop()
 ```
 
-- Entry → takes username and password
-- Button → submits data
-- `check_login()` → checks input
-- messagebox → shows success or error
-- Works on event-driven programming
+The mask only changes what appears on screen. The sample strings are classroom placeholders, not secure accounts. Real authentication requires server-side validation, securely hashed passwords and access controls; do not use or store real passwords in this example.
 
-**CLASS ACTIVITY**
 
-> Explain event-driven concepts and have students add a button that triggers a label update on click.
+> **Class activity:** Add a button and write a callback that updates a label when pressed.
+
+:::practice-question{group="questions-multiple-choice" number="6"}
+
+:::practice-question{group="questions-multiple-choice" number="9"}
+
+:::practice-question{group="questions-short-answer" number="7"}
+
+:::practice-question{group="questions-short-answer" number="8"}
+
+:::practice-question{group="questions-long" number="6"}
+
+:::practice-question{group="questions-long" number="7"}

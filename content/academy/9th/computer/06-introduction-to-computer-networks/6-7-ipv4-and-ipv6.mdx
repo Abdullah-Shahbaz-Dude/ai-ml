@@ -6,24 +6,26 @@ order: 607
 
 ## 6.7 IPv4 and IPv6
 
-Internet Protocol (IP) addresses are unique identifiers assigned to devices connected to the Internet. There are two primary versions: IPv4 and IPv6. Let's explore the differences between them with examples and relate them to daily life.
+Internet Protocol addresses identify network interfaces for packet delivery. Public addresses must be managed to avoid conflicts, while private addresses may be reused in separate networks.
 
 ### 6.7.1 Internet Protocol version 4 (IPv4)
 
-IPv4 is the fourth version of the Internet Protocol and the most widely used today. It uses a 32-bit address scheme, allowing for approximately 4.3 billion unique addresses. To find the total number of unique IPv4 addresses, we calculate $2^{32}$, which represents all possible combinations of 32 bits, i.e., $2^{32} = 4{,}294{,}967{,}296$.
+IPv4 uses 32 bits. Four octets are commonly displayed as decimal numbers from 0 to 255 separated by periods. The source example is 172.16.254.1.
 
-**Figure 6.13:** IPv4 Address Format
+![The source four octets and their exact eight-bit binary forms](/academy/9th/computer/06-introduction-to-computer-networks/figures/ipv4-address.svg)
 
-**Did You Know**
+Each bit has two possibilities. Therefore the number of possible bit patterns is
 
-IPv4 addresses are written in four sets of decimal numbers, each ranging from 0 to 255 (e.g., 192.168.1.1).
+$$2^{32}=4{,}294{,}967{,}296.$$
+
+This is the mathematical address space, not the number of freely assignable public host addresses; some ranges are reserved or have special uses.
+
+:::practice-question{group="questions-long" number="9"}
 
 ### 6.7.2 Internet Protocol version 6 (IPv6)
 
-IPv6 is the most recent version of the Internet Protocol designed to replace IPv4. It uses a 128-bit address scheme, allowing for an almost limitless number of unique addresses.
+IPv6 uses 128 bits, usually displayed as groups of hexadecimal digits. The source prints 2001:0000:130F:0000:0000:0900:876A:130B.
 
-**Example:** Imagine an IPv6 address like a digital fingerprint. It can provide a unique identifier not just for houses on a street, but for every grain of sand on a beach. e.g. $2001:0000:130F:0000:0000:0900:876A:130B$
+![Eight hexadecimal groups, each representing sixteen bits](/academy/9th/computer/06-introduction-to-computer-networks/figures/ipv6-address.svg)
 
-**Did You Know**
-
-IPv6 was developed to address the depletion of IPv4 addresses due to the rapid growth of the internet and connected devices.
+IPv6 supports $2^{128}$ possible bit patterns, vastly more than IPv4. Leading zeros and one contiguous run of zero groups may be shortened using standard IPv6 notation.

@@ -1,23 +1,39 @@
 ---
 title: "Importance of Testing and Debugging"
 description: "Why testing matters and common types of programming errors."
-order: 10201
+order: 2
 ---
 
-## 5.2.1 Importance of Testing and Debugging
+## 5.2 Testing and Debugging Techniques
 
-Testing and debugging are essential to ensure applications work correctly under all conditions. They help detect and remove errors before the software is released. Regular testing prevents unexpected failures during operation. Debugging locates the cause of errors and fixes them efficiently. Together, these practices increase reliability and user confidence.
+### 5.2.1 Importance of Testing and Debugging
 
-**CLASS ACTIVITY**
+Testing discovers whether a program satisfies its requirements on known inputs. A test that fails supplies evidence about a defect. Debugging investigates why the defect happened and changes the program. Repeat the test after the change so the original problem stays fixed.
 
-> Discuss scenarios where errors cause failure, and explain testing importance.
+![Testing and debugging are different steps](/academy/12th/computer/05-code-testing-and-debugging/figures/test-debug-cycle.svg)
 
 ### Why testing is essential for reliable applications
 
-Testing checks whether an application meets its requirements. It ensures that all functions produce correct results. Testing reduces the risk of crashes or incorrect outputs. It also helps verify that changes do not break existing features. Applications that are thoroughly tested are more trustworthy and stable.
+Tests reveal wrong results, crashes and missed requirements before release. Repeating tests after changes helps catch regressions. No finite test suite proves the absence of every possible bug, so choose meaningful normal, boundary, and invalid input cases.
 
 ### Common types of programming errors and bugs
 
-Syntax errors occur when code does not follow language rules. Logic errors happen when the program produces incorrect results. Runtime errors appear while the program is running. Other common bugs include data errors and resource leaks. Identifying these errors is key to building stable applications (as shown in Figure 5.1).
+- **Syntax error:** the parser cannot understand code, as with a missing colon after an if statement.
+- **Runtime error:** execution encounters a problem, such as division by zero.
+- **Logic error:** the program runs but gives an unintended result, for example adding when it should multiply.
 
-*(Figure 5.1: Example showing logic error, runtime error and syntax error)*
+![Errors can arise at different stages](/academy/12th/computer/05-code-testing-and-debugging/figures/error-categories.svg)
+
+> **Class activity:** Discuss an ordinary calculator mistake and decide whether it is syntax, runtime or logic related.
+
+:::practice-question{group="questions-multiple-choice" number="1"}
+
+:::practice-question{group="questions-multiple-choice" number="2"}
+
+:::practice-question{group="questions-short-answer" number="1"}
+
+:::practice-question{group="questions-short-answer" number="2"}
+
+:::practice-question{group="questions-long" number="1"}
+
+:::practice-question{group="questions-long" number="2"}

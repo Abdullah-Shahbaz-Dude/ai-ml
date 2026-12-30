@@ -1,26 +1,32 @@
 ---
 title: "Testing and Debugging Techniques"
 description: "Unit testing, breakpoints, watches, and exception handling."
-order: 102
+order: 3
 ---
 
-## 5.2 Testing and Debugging Techniques
-
-Advanced testing and debugging techniques help create reliable and efficient applications. They go beyond basic error fixing to ensure program quality. These techniques identify hidden problems that may affect functionality. Testing and debugging improve performance and user satisfaction. They also make future maintenance easier.
+## 5.2 Testing and Debugging Techniques (continued)
 
 ### Unit Testing
 
-Unit testing is the process of testing individual parts or units of a program to ensure they work correctly. It helps catch errors early and makes debugging easier. Python provides modules like unittest and pytest for writing and running tests. These modules allow automated testing of functions and methods. Unit tests check whether each component produces the expected output. Writing clear and simple test cases improves code reliability.
+A unit test checks one focused unit of behavior, often a function. Give the function specified input, run it and compare the actual result with the expected one.
 
-### Introduction to Python's unittest and pytest modules
+![A test compares expected and actual results](/academy/12th/computer/05-code-testing-and-debugging/figures/unit-test-structure.svg)
 
-The unittest module is built into Python and provides a framework for creating test cases. Pytest is an external module that simplifies writing and running tests. Both modules help verify that code behaves as expected. They can test individual functions, classes, or entire modules. Using these tools improves program stability and reduces errors in larger applications.
+#### Python unittest and pytest
+
+unittest is built into Python and provides TestCase classes, assertions and a test runner. pytest is a separate testing framework that discovers test functions and offers concise assert syntax. Both help run repeatable tests.
 
 ### Writing and executing test cases
 
-Test cases define specific inputs and the expected output for a function. For example, a calculator function can be tested for addition and subtraction results. Python executes these tests and reports failures or errors. Repeated testing ensures that changes in code do not break existing functionality. Automated test execution saves time and improves accuracy in development.
+Choose clear test names and inputs whose expected results can be checked independently. The textbook uses addition and multiplication functions and two pytest-style assertions.
 
-**Example:**
+#### Example 1
+
+Write and test simple addition and multiplication functions; use the input pair 2 and 3 for both.
+
+:::question-visual{src="/academy/12th/computer/05-code-testing-and-debugging/figures/example-1-setup.svg" alt="Program setup; result not shown."}
+
+**Solution**
 
 ```python
 # Function to test
@@ -51,27 +57,63 @@ def test_multiply():
     assert multiply(2, 3) == 6  # Test passes because 2 * 3 = 6
 ```
 
-pytest simplifies testing. It doesn't require test case classes or boilerplate code like unittest.
-The tests are written as simple functions, and assert is used to check if the output is correct.
-To run the tests, simply execute pytest in the command line in the directory where the file is located.
+Save in a test file such as test_calculator.py and run pytest in a practice project where pytest is installed. Both checks pass because the results equal the independent expectations. A failing assertion identifies a discrepancy.
+
+
+An additional unittest equivalent uses a TestCase and self.assertEqual; this is an enrichment, not an extra textbook exercise:
+
+```python
+import unittest
+
+class CalculatorTests(unittest.TestCase):
+    def test_add(self):
+        self.assertEqual(2 + 3, 5)
+
+if __name__ == "__main__":
+    unittest.main()
+```
+
+:::practice-question{group="questions-multiple-choice" number="3"}
+
+:::practice-question{group="questions-multiple-choice" number="4"}
+
+:::practice-question{group="questions-multiple-choice" number="5"}
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+:::practice-question{group="questions-short-answer" number="4"}
+
+:::practice-question{group="questions-short-answer" number="5"}
+
+:::practice-question{group="questions-long" number="3"}
+
+:::practice-question{group="questions-long" number="4"}
 
 ### Using Breakpoints and Watches
 
-Breakpoints and watches are tools used in debugging to analyze program behavior. They allow pausing program execution and examining data at specific points. These tools help identify errors and understand how code flows. Using breakpoints and watches makes debugging faster and more precise.
+A breakpoint pauses execution at a selected line in the debugger. A watch expression observes an expression in the current debugging context. A breakpoint does not remove or permanently skip the line; it gives the programmer time to inspect state.
+
+![Pause and inspect one execution step](/academy/12th/computer/05-code-testing-and-debugging/figures/debugger-flow.svg)
 
 ### Setting breakpoints in IDEs like PyCharm or VS Code
 
-Breakpoints are markers that pause program execution at a chosen line of code. IDEs like PyCharm and VS Code allow setting breakpoints with a simple click. When the program reaches a breakpoint, execution stops, and the current state can be examined. Breakpoints help focus on specific sections of code without running the entire program.
+Open the Python file and place a breakpoint in the margin beside the line. Start a debugging session instead of ordinary Run. When the selected line is reached, the debugger pauses and provides local variables and call stack information.
 
 ### Monitoring variable values with watch expressions
 
-Watch expressions track the values of variables while the program is running. They update automatically when variable values change. This helps identify incorrect or unexpected data during execution. Watches allow observing how data changes step by step in real time.
+Add a watch for a variable such as radius and examine its value at each pause where it is in scope. Watches normally observe rather than change state. Avoid expressions with side effects.
 
 ### Step-by-step debugging process
 
-Step-by-step debugging executes code one line or function at a time. It helps follow the program's logic and detect where errors occur. Developers can step into functions, step over lines, or continue execution after a breakpoint. This process makes it easier to locate and fix bugs accurately (as shown in Figure 5.2).
+Step Into enters a called function. Step Over executes the current statement, including any function call, and pauses at the next line in the current frame. Continue resumes until another breakpoint or completion.
 
-**Example:**
+#### Example 2
+
+Trace the circle-area program with radius 5 and then radius 10.
+
+:::question-visual{src="/academy/12th/computer/05-code-testing-and-debugging/figures/example-2-setup.svg" alt="Program setup; result not shown."}
+
+**Solution**
 
 ```python
 def calculate_area(radius):
@@ -92,79 +134,75 @@ if __name__ == "__main__":
     main()
 ```
 
-- The function `calculate_area(radius)` calculates the area of a circle using the formula `3.14 * radius ** 2` and returns the calculated value.
-- The `main()` function tests the area calculation twice by using two different radius values: 5 and 10.
-- Breakpoints can be placed inside `calculate_area()` and near the `print()` statements to check the value of radius, observe the calculated area, and understand step-by-step debugging.
+Set a breakpoint inside calculate_area() on the area assignment. Inspect radius before executing the line; after stepping over, area is 78.5 for radius 5 and 314.0 for radius 10. The debugger executes the line when stepping over it, not skips the calculation.
 
-#### 1. Setting Breakpoints in IDEs like PyCharm:
 
-- In PyCharm, you can set breakpoints by clicking the line number next to the code (in the margin).
-- When the program runs and reaches a breakpoint, it pauses. At this point, you can inspect variable values and see the current state of the program.
-- Example: Set breakpoints at `radius = 5` and `radius = 10` to pause the program execution at these lines.
+:::practice-question{group="questions-multiple-choice" number="6"}
 
-#### 2. Monitoring Variable Values with Watch Expressions:
+:::practice-question{group="questions-multiple-choice" number="7"}
 
-- In your IDE, you can use watch expressions to track variables like radius during execution.
-- When you run the debugger, watch expressions will display how the value of radius changes as the program runs.
-- Example: You can add a watch for radius and see its value change from 5 to 10 as the program progresses.
+:::practice-question{group="questions-multiple-choice" number="8"}
 
-#### 3. Step-by-Step Debugging Process:
+:::practice-question{group="questions-short-answer" number="6"}
 
-- Step-by-step debugging is available in PyCharm. You can choose to:
-  - Step Into: Go inside a function to see how it's working (`calculate_area` in the example).
-  - Step Over: Execute the current line and move to the next one without going inside any functions.
-  - Continue: Continue the execution until the next breakpoint.
-- Example: You can step over the line `area = 3.14 * radius ** 2` to skip calculating the area, or step into `calculate_area()` to examine how the area is calculated.
+:::practice-question{group="questions-short-answer" number="7"}
 
-*(Figure 5.2: Debugging in PyCharm)*
+:::practice-question{group="questions-short-answer" number="8"}
+
+:::practice-question{group="questions-long" number="5"}
+
+:::practice-question{group="questions-long" number="6"}
+
+:::practice-question{group="questions-long" number="7"}
 
 ### Exception Handling
 
-Exception handling is used to manage errors that occur during program execution. It prevents the program from crashing and allows it to respond gracefully to unexpected situations. Proper exception handling improves program reliability and user experience. Python provides built-in tools to catch and handle exceptions efficiently.
+Exceptions are signals of errors or other unusual situations at runtime. A try block contains code that may raise an exception; except handles matching exception types, and finally runs cleanup whether an exception was raised or not.
 
-**TIDBIT**
+![Normal and exceptional execution both need cleanup](/academy/12th/computer/05-code-testing-and-debugging/figures/exception-path.svg)
 
-> Exception handling helps programs manage unexpected problems without stopping suddenly.
+The printed database example demonstrates commit, rollback and cleanup. We use an isolated in-memory database so no real file is changed.
 
-**Example:**
+#### Example 3
+
+Insert one classroom sample student into a temporary database and handle any SQLite error while closing the connection.
+
+:::question-visual{src="/academy/12th/computer/05-code-testing-and-debugging/figures/example-3-setup.svg" alt="Program setup; result not shown."}
+
+**Solution**
 
 ```python
 import sqlite3
 
+connection = None
 try:
-    # Connect to database
-    connection = sqlite3.connect("school.db")
+    connection = sqlite3.connect(":memory:")
     cursor = connection.cursor()
-
-    # Insert data into table
-    cursor.execute("INSERT INTO students (ID, Name, Age) VALUES (?, ?, ?)", (1, "Ali", 20))
-
-    # Save changes (ensures data integrity)
+    cursor.execute("CREATE TABLE students (ID INTEGER PRIMARY KEY, Name TEXT, Age INTEGER)")
+    cursor.execute("INSERT INTO students VALUES (?, ?, ?)", (1, "Ali", 20))
     connection.commit()
-
     print("Data inserted successfully")
-
-except sqlite3.Error as e:
-    # Handle database errors
-    print("Error occurred:", e)
-    connection.rollback()  # Undo changes if error occurs
-
+except sqlite3.Error as error:
+    print("Database error:", error)
+    if connection is not None:
+        connection.rollback()
 finally:
-    # Close connection
-    if connection:
+    if connection is not None:
         connection.close()
         print("Connection closed")
 ```
 
-- try-except → handles errors and prevents crashes
-- `commit()` → saves correct data (ensures integrity)
-- `rollback()` → cancels changes if error occurs
-- `finally` → safely closes the database
+Initialize the connection reference before try because connection setup itself can fail. A matching SQLite error triggers rollback only if there is a connection. Finally closes an established connection. Successful output is “Data inserted successfully” followed by “Connection closed”.
 
-**CLASS ACTIVITY**
-
-> Class Activity: Write a Python program that takes two numbers from the user and uses exception handling to display an error message if the user enters invalid input or tries to divide by zero.
 
 ### Handling multiple exception types effectively
 
-A single program may encounter different types of exceptions. Python allows catching multiple exceptions in one try-except block. Each exception type can be handled with a specific response. This approach prevents unexpected crashes and ensures proper error recovery. Handling multiple exceptions improves program stability and control over errors.
+Use distinct handlers for conditions that need different responses. For example, invalid numeric text can raise ValueError, and an attempt to divide by zero raises ZeroDivisionError. Catch specific types. Unexpected problems should not be silently ignored.
+
+> **Class activity:** In an ordinary two-number division program, handle invalid input and division by zero with separate messages.
+
+:::practice-question{group="questions-multiple-choice" number="9"}
+
+:::practice-question{group="questions-short-answer" number="9"}
+
+:::practice-question{group="questions-long" number="8"}

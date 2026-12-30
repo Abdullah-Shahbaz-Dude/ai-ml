@@ -10,7 +10,7 @@ Have you ever wondered how your favorite photos, songs, and movies are stored on
 
 **Did You Know**
 
-Data size is usually expressed in byte and its multiples.
+Data size is expressed in bytes. The book uses the traditional binary convention 1 KB = 1024 B; precise IEC notation is 1 KiB = 1024 B, whereas decimal SI 1 kB = 1000 B. Similar distinctions apply to MiB/MB and GiB/GB.
 
 - 1 Byte (B) $= 8$ Bits
 - 1 Kilobyte (KB) $= 1024$ Bytes
@@ -23,6 +23,8 @@ Data size is usually expressed in byte and its multiples.
 - 1 Yottabyte (YB) $= 1024$ Zettabytes
 
 ### 2.6.1 Storing Images
+
+![Original pixel grid](/academy/9th/computer/02-number-systems/figures/pixel-grid.svg)
 
 Images are made up of tiny dots called **pixels**. Each pixel has a color, and the combination of all these pixels forms the complete picture. Computers store images using numbers to represent these colors.
 
@@ -47,17 +49,19 @@ Images are made up of tiny dots called **pixels**. Each pixel has a color, and t
 
 ### 2.6.2 Storing Audio
 
+![Sampling a sound wave](/academy/9th/computer/02-number-systems/figures/sampling.svg)
+
 Audio files are stored by capturing sound waves and converting them into digital data. This process involves sampling and quantization.
 
 **Sampling and Quantization:**
 
-- **Sampling:** Recording the sound wave at regular intervals. The number of samples per second is called the **sampling rate**. Higher sampling rates result in better quality.
+- **Sampling:** Recording the sound wave at regular intervals. The number of samples per second is called the **sampling rate**. Higher sample rates can capture higher-frequency content if the source and recording system support it; they are not the only determinant of quality.
 - **Quantization:** Converting each sample into a number. More bits per sample provide more accurate sound representation.
 
 **Audio File Formats:**
 
 - **Mp3:** A common format that compresses audio to save space but may lose some quality.
-- **WAV (Wave Audio File Format):** Uncompressed format that maintains high quality.
+- **WAV (Wave Audio File Format):** Container often holding uncompressed PCM audio that maintains high quality.
 - **AAC (Advanced Audio Coding):** Used by many streaming services for high-quality audio with efficient compression.
 
 **Did You Know**
@@ -73,6 +77,8 @@ To explain how these units are used, consider the following examples:
 
 ### 2.6.3 Storing Video
 
+![Video sequence](/academy/9th/computer/02-number-systems/figures/video-frames.svg)
+
 Videos are made up of many images shown rapidly in sequence, along with audio. Each image in a video is called a **frame**.
 
 **Frames and Frame Rate:**
@@ -81,8 +87,8 @@ Videos are made up of many images shown rapidly in sequence, along with audio. E
 
 **Video File Formats:**
 
-- **MP4:** A widely used format that efficiently compresses video while maintaining quality.
-- **AVI:** An older format that may result in larger file sizes.
+- **MP4:** A widely used container; compressed video/audio streams are encoded by codecs.
+- **AVI:** An older multimedia container; size depends on codec and settings.
 - **MKV:** Supports high-quality video and multiple audio tracks or subtitles.
 
 **Tidbits**
@@ -112,15 +118,17 @@ This leads us to an understanding and appreciation of how images, audio and vide
 - Binary is a base-2 number system that comprises of only the digits 0 and 1. Each digit represents a power of two.
 - The Octal number system is another number system that has eight as its base; thus, it has eight digits 0 to 7. Each digit represents a power of 8, this can be expressed as 8 digit.
 - The Hexadecimal numbering system is another type of number system with base of 16, where the number 0 to 9 and alphabets A–F are used.
-- Integers refers to the set of non-negative whole numbers, while whole numbers are the complete numbers. They include zero and all the positive integers, also positive zero.
+- Integers include negative numbers, zero and positive whole numbers; whole numbers are nonnegative integers.
 - To store negative values, computers employ a technique commonly known as two's complement.
 - In computers, real values, which are nicknamed as floating-point numbers are used to represent numbers with fraction or decimal point.
 - Arithmetic operations mean addition, subtraction multiplication, and division performed on numbers in given base. Binary arithmetic involves performing these operations on numbers in binary form, or base 2.
 - ASCII is an acronym for American Standard Code for Information Interchange. It is an industry standard used to encode text in computers and other devices.
 - All the letters, digits or symbols are given a unique number ranging from 0 to 127.
-- According to the standard ASCII table, there are both a basic version with 128 characters and an extending version with 256 characters.
+- According to the standard ASCII table, standard ASCII defines 128 codes; various incompatible 8-bit extensions provide up to 256 codes.
 - Unicode is a character encoding standard that aims to provide character codes for all the characters use a in the world's writing systems.
 - UTF-16 on the other hand is another variable character encoding technique in which characters are represented using either two or four bytes.
 - UTF-32 is a blocking encoding method of fixed block size, meaning that the size of each block is constant. Each single character is always represented using 4 bytes, regardless of its specific characteristics.
 - Images under digital context are composed of small points referred to as pixel. Each of them is of certain color and the combination of such pixels makes a complete image or picture.
 - Audio files are recorded using the human-computer interface to capture and then converting sound waves into digital form. Some of the key steps in this process include data sampling and quantization.
+
+:::practice-question{group="questions-multiple-choice" number="9"}

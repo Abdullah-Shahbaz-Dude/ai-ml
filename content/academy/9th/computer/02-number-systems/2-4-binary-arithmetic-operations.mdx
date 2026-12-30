@@ -41,13 +41,15 @@ In this example:
 - $1 + 0 + 1$ (carry) $= 0$ (carry $1$)
 - $1 + 1 + 1$ (carry) $= 1$ (carry $1$)
 
+![Binary addition and carry](/academy/9th/computer/02-number-systems/figures/binary-addition.svg)
+
 ### 2.4.2 Subtraction
 
-In binary arithmetic, subtraction can also be carried out by adding the two's complement or the value of the subtrahend to the minuend.
+In binary arithmetic, subtraction can also be carried out by adding the fixed-width two's complement of the subtrahend to the minuend.
 
 **Example: Subtract $6$ from $9$ in Binary**
 
-Minuend $= 9_{10} = 1001_2$
+For this unsigned 4-bit subtraction, minuend $= 9_{10} = 1001_2$
 
 Subtrahend $= 6_{10} = 0110_2$
 
@@ -68,6 +70,8 @@ $$10011_2 \text{ Discard carry } 0011_2 = 3_{10}$$
 
 So, $9 - 6 = 3$.
 
+![Fixed-width subtraction](/academy/9th/computer/02-number-systems/figures/binary-subtraction.svg)
+
 ### 2.4.3 Multiplication
 
 Binary numbers are base-2 numbers, consisting of only 0s and 1s. Multiplying binary numbers follows similar principles to multiplying decimal numbers, but with simpler rules. Here, we will learn how to multiply binary numbers with example.
@@ -83,17 +87,9 @@ Binary numbers are base-2 numbers, consisting of only 0s and 1s. Multiplying bin
 
 Let's multiply two binary numbers: $101_2$ and $11_2$.
 
-$$
-\begin{aligned}
-&101 \\
-\times&11 \\
-\hline
-&101 \\
-&101 \\
-\hline
-&1111
-\end{aligned}
-$$
+$$00101_2 + 01010_2 = 01111_2$$
+
+![Shifted partial products](/academy/9th/computer/02-number-systems/figures/binary-multiplication.svg)
 
 So, $101_2 \times 11_2 = 1111_2$.
 
@@ -136,6 +132,8 @@ $$
 
 Result: $1100_2 / 10_2 = 110_2$.
 
+![Binary division](/academy/9th/computer/02-number-systems/figures/binary-division.svg)
+
 **Class activity**
 
 **Practicing Binary Division**
@@ -151,3 +149,5 @@ Result: $1100_2 / 10_2 = 110_2$.
    - $100110_2 \div 101_2$
 3. Write down each step of your division process clearly.
 4. Present your solutions to the class, explaining each step and the reasoning behind it.
+
+:::practice-question{group="questions-long" number="6"}

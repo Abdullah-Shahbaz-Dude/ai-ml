@@ -6,25 +6,34 @@ order: 104
 
 ## 2.4 Propositional Logic
 
-Propositional logic is a basic form of logic used in computer science. It deals with statements that can be true or false. These statements are called propositions (as shown in Figure 2.3)
+Propositional logic treats a complete declarative statement as a unit that is true or false in a specified context.
 
-*(Figure 2.3: Propositional Logic Statements)*
-
-**DO YOU KNOW?**
-
-> Propositional logic is the simplest type of logic, but it forms the base of all computer reasoning!
+![Examples of true and false propositions and non-propositions](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/proposition-truth-examples.svg)
 
 ### Proposition
 
-A proposition is a statement that is either true or false. It cannot be both true and false at the same time. Questions and commands are not propositions. For example, "The sun rises in the east" is a proposition. A proposition must have a clear meaning. It should not be confusing. Propositions are the basic units of logic. They are used to form logical expressions. Understanding propositions is important in logic. A proposition is usually represented by a capital letter, such as $P$, $Q$, or $R$. For example, if $p$ represents the statement "The sky is blue", then we write:
-$P =$ "The sky is blue"
+A proposition has a definite truth value, T or F, under its intended interpretation. A question or command does not have such a truth value. A contextual statement such as "Today is Sunday" has a truth value once the day and context are specified.
+
+:::practice-question{group="questions-multiple-choice" number="5"}
+
+:::practice-question{group="questions-short-answer" number="6"}
 
 ### Simple and Compound Propositions
 
-A simple proposition contains only one statement. It cannot be broken into smaller parts. For example, "It is raining" is a simple proposition. A compound proposition is formed by combining two or more simple propositions. Logical connectives are used to join them. For example, "It is raining and it is cold" is a compound proposition. Compound propositions can express complex ideas. They are common in logical reasoning. Both types are important in propositional logic.
+A simple proposition represents one statement as a symbol, such as P. A compound proposition uses logical connectives to combine or modify propositions.
 
 ### Logical connectives: AND, OR, NOT
 
-Logical connectives are words used to connect propositions. AND is used when both statements must be true. OR is used when at least one statement is true. NOT is used to reverse the truth of a statement. These connectives help form compound propositions. They are commonly used in computer programs. Logical connectives help in decision-making (as shown in Figure 2.4). They make logical expressions clear. Understanding them is essential in logic.
+- AND (∧) is true only if both inputs are true.
+- Inclusive OR (∨) is true when at least one input is true, including when both are true.
+- NOT (¬) reverses the input truth value.
 
-*(Figure 2.4: Logical Connectives)*
+![Illustrated true and false input cases for AND, OR, and NOT](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/connectives-concrete.svg)
+
+![Truth values for conjunction, inclusive disjunction and negation](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/logical-connectives-cases.svg)
+
+:::practice-question{group="questions-multiple-choice" number="6"}
+
+:::practice-question{group="questions-short-answer" number="7"}
+
+:::practice-question{group="questions-long" number="4"}

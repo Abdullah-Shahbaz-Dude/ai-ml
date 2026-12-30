@@ -1,8 +1,14 @@
 ---
-title: "Questions Long — Question 8 (Solution)"
-description: "Worked solution for question 8."
+title: "Solution"
 ---
 
 ## Solution
 
-### Question\n\nExplain predicate logic and quantifiers. Discuss how predicate logic is applied to real-world problems.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Predicate logic describes properties or relationships using variables. A predicate such as Student(x) describes whether x is a student; Borrows(x,y) describes whether one object borrows another. Assigning values to all free variables gives a statement with a truth value.
+
+**Universal quantifier ∀:** applies to every object in a given domain.  
+**Existential quantifier ∃:** says at least one object satisfies the condition.
+
+For example, in a library model, ∀x (Student(x) → HasCard(x)) says every student has a library card. ∃y (Book(y) ∧ Available(y)) means at least one available book exists. A statement like ∀x (Student(x) → ∃y (Book(y) ∧ Borrows(x,y))) allows each student to borrow a different book.
+
+Such rules can represent relationships, check constraints and support logically valid inferences. State the domain and the scope of quantifiers clearly.

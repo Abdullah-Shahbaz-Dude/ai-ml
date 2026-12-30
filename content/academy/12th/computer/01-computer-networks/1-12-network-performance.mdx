@@ -6,20 +6,24 @@ order: 112
 
 ## 1.12 Network Performance
 
-Network performance means how well a network works. It shows the speed and quality of data transfer. Good performance allows fast and smooth communication. Poor performance causes slow internet and delays. Network performance depends on many factors, such as bandwidth and latency.
+A network that transfers many bytes per second may still respond slowly to an individual request. Two measurements help us separate these ideas.
+
+![A wide channel illustrates capacity; a journey time illustrates latency](/academy/12th/computer/01-computer-networks/figures/bandwidth-versus-latency.svg)
 
 ### Network Bandwidth
 
-Network bandwidth is the amount of data sent in a given time. It shows how much data a network can carry. Bandwidth is usually measured in Mbps. Higher bandwidth means faster data transfer. More devices use more bandwidth. Low bandwidth can cause slow internet speed.
+Bandwidth is the capacity of a communication link, commonly measured in bits per second (such as Mb/s). Actual achieved data rate is called throughput and may be lower.
+
+As a simple model, a 10-megabit file needs at least two seconds on an ideal 5 Mb/s connection. Real transfer time also depends on overhead and congestion.
 
 ### Network Latency
 
-Network latency is the time taken by data to travel. It is the delay between sending and receiving data. Latency is measured in milliseconds. Low latency means faster response. High latency causes lag and delay. Online games and video calls need low latency.
+Latency is the time a communication takes from one point to another, measured in milliseconds. Ping often shows round-trip time, which is not exactly the one-way delay.
 
 ### Causes of Network Delay
 
-Network delay happens due to many reasons. Too many users can slow the network. Poor quality cables can cause delay. Long distance between devices increases delay. Network congestion affects data speed. Hardware problems also cause network delay.
+Congestion can create queues; long distances add propagation time; interference, poor connections and retransmission may add further delay. Processing in intermediate devices also takes time.
 
-**CLASS ACTIVITY**
+Video calls and online interaction benefit from low delay as well as sufficient throughput. A large file transfer often benefits especially from high throughput.
 
-> Identify possible causes of delay in a given scenario.
+**Class activity:** Compare two imaginary connections: one transfers files quickly but responds late, the other responds promptly but transfers less data each second. Which would better suit a video call?

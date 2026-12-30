@@ -22,9 +22,18 @@ Some most commonly used operating systems are:
 
 **Android:** An OS for smartphones and tablets, developed by Google. It is used on many different devices from various manufacturers.
 
-**iOS:** An OS for iPhones and iPads, developed by Apple. It is known for its smooth performance. Let's study some key functions of an operating system.
+**iOS:** An OS for iPhones and iPads, developed by Apple. iPad devices use iPadOS; the textbook groups the closely related mobile systems together. Let's study some key functions of an operating system.
 
-**Figure 5.1:** Screenshot of a Windows desktop
+
+
+![An original schematic of windows desktop showing files, applications and a window.](/academy/9th/computer/05-software-system/figures/windows-desktop.svg)
+
+
+
+
+
+![Desktop applications share CPU, RAM and storage under OS control.](/academy/9th/computer/05-software-system/figures/os-resources.svg)
+
 
 #### 5.2.1.1 Managing Hardware Resources
 
@@ -47,15 +56,24 @@ There are two main types of user interfaces:
 
 **Command-Line Interface (CLI):** A CLI requires users to type text commands to perform specific tasks. This interface is more flexible and powerful, but it can be more difficult for beginners to use.
 
-**Figure 5.2:** Screenshot of a macOS desktop
 
-**Example:** Linux and Disk Operating System (DOS) provide CLIs. Use can type commands to copy files, run programs, and configure system settings.
+
+![An original schematic of macos desktop showing files, applications and a window.](/academy/9th/computer/05-software-system/figures/macos-desktop.svg)
+
+
+
+**Example:** Linux distributions commonly provide both GUI and CLI; DOS illustrates a command-line operating environment. Users can type commands to copy files, run programs, and configure system settings.
+
+
+
+![A graphical desktop and a terminal showing harmless read-only pwd and ls commands.](/academy/9th/computer/05-software-system/figures/gui-cli.svg)
+
 
 #### 5.2.1.3 Running Applications
 
 The operating system is responsible for running applications on a computer. It loads applications into memory, allocates the necessary resources, and manages their execution. The OS also ensures that applications do not interfere with each other and that they run efficiently.
 
-**Example:** When you open a word processor like Microsoft Word, the operating system loads the application into the computer's memory and allocates CPU time for it to run. If you open multiple applications, the OS manages the distribution of resources so that all applications can run simultaneously without performance issues.
+**Example:** When you open a word processor like Microsoft Word, the operating system loads the application into the computer's memory and allocates CPU time for it to run. If you open multiple applications, the OS manages the distribution of resources so that all applications can run simultaneously subject to available resources.
 
 **Tidbits**
 
@@ -65,11 +83,20 @@ To keep your operating system running smoothly, regularly update it to the lates
 
 Explore the task manager (Windows) or activity monitor (Mac) on your computer. Identify the different running applications and observe how much CPU and memory each application is using. Discuss why the operating system's role in managing these resources is crucial for the computer's performance.
 
+
+
+![Storage utilization and task monitor show storage and CPU/RAM usage.](/academy/9th/computer/05-software-system/figures/utilities-task-monitor.svg)
+
+
 ### 5.2.2 Utility Programs
 
 Utility programs are essential components of system software that enhance the functionality of a computer system. They perform various tasks to ensure smooth operation and efficient management of hardware, software, and data. Here are some common utility programs along with their functionalities in real-life scenarios.
 
-**Figure 5.3:** Screenshot of a Linux desktop
+
+
+![An original schematic of linux desktop showing files, applications and a window.](/academy/9th/computer/05-software-system/figures/linux-desktop.svg)
+
+
 
 #### 5.2.2.1 Disk Cleanup
 
@@ -81,7 +108,7 @@ Utility programs are essential components of system software that enhance the fu
 
 **Functionality:** Antivirus software scans files and incoming data for known viruses and malware signatures. It also provides real-time protection to prevent virus attacks.
 
-**Real-life Scenario:** You receive an email attachment from an unknown sender. Before opening it, you run your antivirus software to scan for any potential threats, ensuring your computer remains safe.
+**Real-life Scenario:** You receive an email attachment from an unknown sender. Do not open an unexpected attachment. Verify the sender separately and follow school security guidance. Antivirus is useful but cannot guarantee a file is safe.
 
 #### 5.2.2.3 Backup Software
 
@@ -93,11 +120,16 @@ Utility programs are essential components of system software that enhance the fu
 
 File compression tools reduce file size to save storage space and make file transfer faster.
 
+
+
+![A document copied from a laptop to an independent external storage device and verified.](/academy/9th/computer/05-software-system/figures/backup-copy.svg)
+
+
 #### 5.2.2.4 File Compression Tools
 
-**Functionality:** File compression tools compress one or multiple files into a single archive format (e.g., ZIP, RAR) while preserving data integrity. They also provide options for encryption and password protection.
+**Functionality:** File compression tools compress one or multiple files into a single archive format (e.g., ZIP, RAR) while preserving data integrity. Some archive formats and tools support encryption; compression does not itself encrypt files.
 
-**Real-life Scenario:** You need to send a large folder of high-resolution photos via email. Using a file compression tool, you create a ZIP archive to reduce file size, making it easier and quicker to upload and send.
+**Real-life Scenario:** You need to send a large folder of high-resolution photos via email. Using a file compression tool, you create a ZIP archive to bundle files for easier transfer; already-compressed photos may shrink very little.
 
 These utility programs are essential for maintaining the efficiency, security, and reliability of your computer system. Understanding their functionalities can help you better manage and optimize your computing experience.
 
@@ -108,6 +140,11 @@ Device drivers facilitate communication between hardware devices and the operati
 **Printer Driver:** Helps the computer send the correct signals to the printer, so it can print documents.
 
 - **Graphics Card Driver:** Makes sure the computer can display images and videos correctly on the screen.
+
+
+
+![Laptop document, print request, printer and printed page.](/academy/9th/computer/05-software-system/figures/driver-printer.svg)
+
 
 **How Device Drivers Work**
 
@@ -125,12 +162,12 @@ Think of a device driver like a TV remote control:
 
 **Did You Know**
 
-A Plug and Play (PnP) device automatically configures itself when connected to a computer, simplifying installation and use.
+A supported Plug and Play (PnP) device can be automatically detected and configured by the operating system when connected to a computer, simplifying installation and use.
 
 **Tidbits**
 
-When installing a new device, always check for the latest driver updates to ensure compatibility and optimal performance.
+When installing a new device, check for relevant compatible driver updates from the device or OS manufacturer to ensure compatibility and optimal performance.
 
 **Did You Know**
 
-The first operating system was created in the 1950s for IBM computers and was called GM-NAA I/O.
+The GM-NAA I/O is often cited as an early operating system for the IBM 704 in the 1950s.

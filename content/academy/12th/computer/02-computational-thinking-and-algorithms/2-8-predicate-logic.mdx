@@ -6,32 +6,20 @@ order: 108
 
 ## 2.8 Predicate Logic
 
-Predicate logic is an extension of propositional logic. It allows us to express more detailed statements about objects and their properties. In predicate logic, we can talk about individuals, groups, and relationships between them (as shown in Figure 2.7).
+Think of the statement “Ali borrows a book.” Propositional logic can call this one statement P. Predicate logic can instead identify the objects and the relationship between them.
 
-*(Figure 2.7: Predicate Logic Structure)*
-
-### Introduction to Predicate Logic
-
-Predicate logic studies statements that contain variables and predicates. A predicate is a statement that can be true or false depending on the values of the variables. For example, "$x$ is greater than $5$" is a predicate because it depends on $x$. Predicate logic allows expressing statements like "All students are hardworking" or "Some books are interesting." It is used to represent knowledge formally.
-
-### Difference Between Propositional and Predicate Logic
-
-Propositional logic deals with simple statements that are either true or false. It cannot describe properties of objects or relationships between them. Predicate logic, on the other hand, uses predicates and variables to express detailed statements. Predicate logic is more expressive and powerful than propositional logic. Propositional logic is easier to understand but less flexible. Predicate logic allows statements about many objects and conditions.
+![A predicate with two variable inputs representing a borrowing relationship](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/predicate-structure.svg)
 
 ### Predicates and Variables
 
-Predicates describe properties or relationships of objects. For example, "isEven($x$)" is true if $x$ is an even number. Variables represent objects or values in the domain of discourse. Using variables, we can write general statements like "For all $x$, $x > 0$." Predicates and variables together form predicate logic expressions. They help express complex ideas clearly and formally. Understanding predicates and variables is important for reasoning and problem-solving.
+A predicate describes a property or relationship. For example, Even(x) is true when the chosen integer x is even. Borrows(x,y) expresses a relationship between two objects. Variables range over a specified domain.
 
-**Propositional Logic**
+A predicate with a free variable is not necessarily a complete proposition until values are supplied or a quantifier binds the variable.
 
-$A =$ "Ali is Tall"
+### Difference Between Propositional and Predicate Logic
 
-- Cannot see inside ($A$)
-- Limited
+Propositional logic treats whole statements as indivisible units. Predicate logic represents their internal structure: variables, properties, relations and quantification. This makes it possible to reason about many objects without creating a separate unrelated symbol for each case.
 
-**Predicate Logic**
+:::practice-question{group="questions-multiple-choice" number="10"}
 
-Tall(Ali)
-
-- Can see subject Ali + property Tall
-- Much more expressive
+:::practice-question{group="questions-short-answer" number="10"}

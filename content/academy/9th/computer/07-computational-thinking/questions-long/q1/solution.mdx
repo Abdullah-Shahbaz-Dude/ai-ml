@@ -1,8 +1,21 @@
 ---
-title: "Long Questions — Question 1 (Solution)"
-description: "Solution for long question 1."
+title: "Computational Thinking Q1"
+description: "Textbook-aligned explanation."
 ---
 
 ## Solution
 
-Content coming soon.
+Read the mark. Test thresholds from highest to lowest; the first true condition determines the grade. Assume integer marks from 0 to 100; reject invalid input separately.
+
+```
+READ marks
+IF marks >= 90 THEN grade = "A+"
+ELSE IF marks >= 80 THEN grade = "A"
+ELSE IF marks >= 70 THEN grade = "B"
+ELSE IF marks >= 60 THEN grade = "C"
+ELSE grade = "F"
+END IF
+WRITE grade
+```
+
+Boundary checks: 90 → A+, 89 → A, 80 → A, 79 → B, 70 → B, 69 → C, 60 → C, 59 → F. Descending tests avoid overlap.

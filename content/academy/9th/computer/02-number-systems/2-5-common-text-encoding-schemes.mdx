@@ -32,11 +32,11 @@ For example, the ASCII code of the character 'n' is $110$.
 3. Convert each ASCII code to binary.
 4. Write down your name in binary!
 
-**Table 2.4:** ASCII codes
+**ASCII sample:** A = 65, P = 80, a = 97, n = 110; codes span 0–127. Use the supplied textbook’s full table for the activity.
 
 #### 2.5.1.1 Extended ASCII
 
-While the standard ASCII Table includes 128 characters, there is an extended version that includes 256 characters. This extended ASCII uses 8 bits and includes additional symbols, accented letters, and other characters. However, the original 128 characters are the most commonly used and serves as the basis for text representation in computers.
+While the standard ASCII Table includes 128 characters, there are multiple incompatible 8-bit extensions often called extended ASCII, with up to 256 codes. These encodings use 8 bits and includes additional symbols, accented letters, and other characters. However, the original 128 characters are the most commonly used and serves as the basis for text representation in computers.
 
 ### 2.5.2 Unicode
 
@@ -50,20 +50,26 @@ It is a variable-length encoding scheme, meaning it can use a different numbers 
 
 Let's look at how Urdu letters are represented in UTF-8:
 
-**Example:** The Urdu letter 'ا' is represented in Unicode as U+0628; its binary format is $11011000\ 10101000$, means it takes 2 bytes.
+**Example:** The Urdu letter 'ب' is represented in Unicode as U+0628; its binary format is $11011000\ 10101000$, means it takes 2 bytes.
 
 #### 2.5.2.2 UTF-16
 
-UTF-16 is another variable character encoding mechanism, although it uses either 2 bytes or 4 bytes per character at most. Unlike UTF-8, it is not compatible with ASCII, meaning it cannot translate ASCII code.
+UTF-16 is another variable character encoding mechanism, although it uses either 2 bytes or 4 bytes per character at most. Unlike UTF-8, UTF-16 represents ASCII code points too, but not with the same single-byte representation as ASCII.
 
 **Example:** The letter A in UTF-16 is equal to $00000000\ 01000001$ in binary or $65$ in decimal (2 bytes).
 
 **For Urdu:**
 
-**Example:** The right Urdu letter 'ا' in UTF-16 is represented as is $00000110\ 00101000$ in binary, which occupies 2 bytes of memory.
+**Example:** The right Urdu letter 'ب' in UTF-16 is represented as is $00000110\ 00101000$ in binary, which occupies 2 bytes of memory.
 
 #### 2.5.2.3 UTF-32
 
-UTF-32 is a method of encoding that uses a fixed length, with all characters stored in 4 bytes per character. This makes it very simple but at the same time it may look a little complicated when it comes to space usage.
+UTF-32 is a method of encoding that uses a fixed length, with each Unicode scalar value stored in 4 bytes. This makes it very simple but at the same time it may look a little complicated when it comes to space usage.
 
 **Example:** Alphabet letter 'A' in UTF-32 is represented in binary as $00000000\ 00000000\ 00000000\ 01000001$ which is 4 bytes.
+
+![Unicode code point to encoded bytes](/academy/9th/computer/02-number-systems/figures/text-encoding.svg)
+
+**Correction to the book:** U+0628 is ب; ا is U+0627 (UTF-8 D8 A7). UTF encodings operate on code points/code units, not necessarily one visible grapheme per code point.
+
+:::practice-question{group="questions-long" number="1"}

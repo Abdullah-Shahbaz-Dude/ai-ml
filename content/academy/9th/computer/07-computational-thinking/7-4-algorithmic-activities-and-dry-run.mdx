@@ -22,7 +22,7 @@ Time complexity is usually expressed using Big O notation, like $O(n)$, $O(\log 
 
 **Tidbits**
 
-When writing an algorithm, consider how many steps it takes to complete the task. Fewer steps means a faster algorithm!
+When writing an algorithm, consider how many steps it takes to complete the task. Fewer operations may help, but actual runtime also depends on implementation and hardware.
 
 **Class activity**
 
@@ -31,6 +31,10 @@ Think of a simple task, like finding the largest number in a list. Write down th
 **Did You Know**
 
 Some algorithms can perform the same task much faster than others. For example, sorting a list of 100 items might take one algorithm 1 second and another algorithm 10 seconds!
+
+
+
+![Input size and comparison count](/academy/9th/computer/07-computational-thinking/figures/complexity.svg)
 
 #### 7.4.1.2 Space Complexity
 
@@ -57,16 +61,20 @@ Consider the flowchart given in figure 7.7 for adding two numbers:
 3. Input the second number (e.g., 5)
 4. Add the two numbers ($3 + 5 = 8$)
 
+
+
+![Flowchart to calculate a sum](/academy/9th/computer/07-computational-thinking/figures/sum-flow.svg)
+
 **Figure 7.7:** Flowchart for adding two numbers
+
+5. Output the result (8)
+6. Stop
 
 **Class activity**
 
 **Dry Run a Flowchart**
 
 Draw a flowchart for finding the largest of two numbers. Perform a dry run for the numbers 7 and 4. Write down each step and the values of variables.
-
-5. Output the result (8)
-6. Stop
 
 ### 7.5.2 Dry Run of Pseudocode
 
@@ -81,6 +89,10 @@ Consider the pseudocode for finding the maximum of two numbers:
 **Did You Know**
 
 Did you know that different algorithms can solve the same problem more efficiently? For instance, one algorithm might quickly find the highest marks in a list, while another might take much longer. Learning how to evaluate and choose the best algorithm is a key skill in computer science!
+
+
+
+![Find the maximum of two numbers](/academy/9th/computer/07-computational-thinking/figures/max-flow.svg)
 
 **Figure 7.8:** Flowchart for finding maximum of two numbers
 
@@ -107,6 +119,8 @@ Did you know that different algorithms can solve the same problem more efficient
 
 - Dry running your code or algorithm helps catching errors early in the development process, saving time and effort.
 - Many professional programmers and computer scientists use dry running as a debugging technique to ensure their algorithms work correctly!
+
+:::practice-question{group="questions-long" number="9"}
 
 ### 7.5.3 Simulation
 

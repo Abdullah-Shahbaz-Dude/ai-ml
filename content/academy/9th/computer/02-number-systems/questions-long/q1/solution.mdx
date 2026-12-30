@@ -1,8 +1,19 @@
 ---
-title: "Long Questions — Question 1 (Solution)"
-description: "Solution for long question 1."
+title: "Number Systems — Long Questions Q1"
+description: "Source-aligned worked explanation."
 ---
 
 ## Solution
 
-Content coming soon.
+Unicode assigns abstract characters code points, not one universal byte pattern. Examples:
+
+| Character | Code point | UTF-8 bytes (hex) |
+|---|---|---|
+| A | U+0041 | 41 |
+| ب | U+0628 | D8 A8 |
+| α | U+03B1 | CE B1 |
+| 中 | U+4E2D | E4 B8 AD |
+
+![Code point and encoded bytes](/academy/9th/computer/02-number-systems/figures/text-encoding.svg)
+
+UTF-8 maps one code point to one to four bytes. UTF-16 uses one or two 16-bit code units and UTF-32 uses one 32-bit code unit for each Unicode scalar value. The letter ا is U+0627, not U+0628; the latter is ب.

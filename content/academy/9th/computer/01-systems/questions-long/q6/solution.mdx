@@ -1,8 +1,16 @@
 ---
-title: "Long Questions — Question 6 (Solution)"
-description: "Solution for long question 6."
+title: "Introduction to Systems — Long Questions Q6"
+description: "Textbook-aligned worked explanation."
 ---
 
 ## Solution
 
-Content coming soon.
+Von Neumann architecture is a stored-program model. A shared memory stores instructions and data; the CPU contains a control unit, ALU and registers. Input and output units exchange data, and buses carry addresses, data and control signals.
+
+![Architecture](/academy/9th/computer/01-systems/figures/von-neumann.svg)
+
+**Fetch:** program counter identifies next instruction; CPU obtains it from memory. **Decode:** control unit interprets operation and required operands. **Execute:** CPU performs the operation, e.g. addition. **Store:** record the result in a register or memory if required. Repeat.
+
+![Instruction cycle](/academy/9th/computer/01-systems/figures/instruction-cycle.svg)
+
+The shared memory simplifies design but limited CPU-memory transfer can cause the Von Neumann bottleneck. Modern caches, pipelines and memory protection improve practical implementations.

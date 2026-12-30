@@ -13,11 +13,11 @@ The Von Neumann architecture is a computer paradigm that delineates a system in 
 Now we will look at brief overview of the key parts that constitute the architecture of the von Neumann computer.
 
 1. **Memory:** Contains both input data and the instructions (program) required for CPU processing. For instance, consider the RAM of your computer: when a program starts it is loaded into RAM to enable faster execution compared to when it runs from the hard disk.
-2. **Central Processing Unit (CPU):** Performs addition and subtraction, and executes commands provided by the memory. The system has two main components: the Arithmetic Logic Unit (ALU) and the Control Unit (CU).
+2. **Central Processing Unit (CPU):** Performs addition and subtraction, and executes commands provided by the memory. The CPU includes the Arithmetic Logic Unit (ALU), Control Unit (CU), and registers that temporarily hold execution information.
 
    The Arithmetic Logic Unit (ALU) performs mathematical computations and logical operations.
 
-   A Control Unit (CU) is a peripheral that governs the activities of the CPU by instructing the ALU and memory to execute tasks according to the program instructions. It ensures the proper and timely execution of duties by all the other components.
+   The Control Unit (CU) is a CPU component that governs the activities of the CPU by instructing the ALU and memory to execute tasks according to the program instructions. It ensures the proper and timely execution of duties by all the other components.
 
    When doing the calculation $2 + 2$ on a calculator application, the Arithmetic Logic Unit (ALU) handles the numerical values while the control Unit (CU) supervises the whole procedure.
 
@@ -32,14 +32,16 @@ Now we will look at brief overview of the key parts that constitute the architec
 A system bus is a communication mechanism that facilitates the movement of data between components inside a computational system. It comprises:
 
 - **Data Bus:** Transports data.
-- **Address Bus:** Maintains data destination information.
+- **Address Bus:** Carries addresses identifying locations or devices.
 - **Control Bus:** Transports control electrical signals.
 
-**Figure 1.9:** Von Neumann computer Architecture
+![Von Neumann architecture](/academy/9th/computer/01-systems/figures/von-neumann.svg)
 
 ### 1.5.2 Working
 
-The Von Neumann architecture encompasses three essential stages for a CPU to carry out instructions, namely retrieval, interpretation, execution, and storage. To demonstrate this procedure, we will use the example two-digit addition with a basic calculator application.
+![Fetch, decode, execute and store](/academy/9th/computer/01-systems/figures/instruction-cycle.svg)
+
+The Von Neumann architecture encompasses four essential stages for a CPU to carry out instructions, namely retrieval, interpretation, execution, and storage. To demonstrate this procedure, we will use the example two-digit addition with a basic calculator application.
 
 - **Fetching:**
 
@@ -67,7 +69,7 @@ The Von Neumann architecture encompasses three essential stages for a CPU to car
 
 - **Storing:**
 
-  **Description:** The outcome of the computation is either returned to memory or sent to an output device.
+  **Description:** Depending on the instruction, a result is stored in a register or memory, or used in an output operation.
 
   **Involved Components:** Memory and Output Device.
 
@@ -78,8 +80,8 @@ The Von Neumann architecture encompasses three essential stages for a CPU to car
 Following are the key characteristics of the Von Neumann computer architecture
 
 1. **Single Memory Store:** Both program instructions and data are stored in the same memory space. For example in a computer game, both the game's code and the data (like scores and player positions) are stored in the same RAM.
-2. **Sequential Execution:** Instructions are processed one after another in a sequence. For example, when your computer runs a program, it follows the steps one by one in the order they are written.
-3. **Stored Program Concept:** Programs are stored in memory and can be changed by the computer. For example, when you update a software program, the new instructions replace the old ones in memory.
+2. **Sequential Execution:** The classical model presents instructions as a sequence (branches can change the next instruction); modern processors may overlap or execute independent instructions in parallel internally. For example, when your computer runs a program, it follows the steps one by one in the order they are written.
+3. **Stored Program Concept:** Programs are stored in memory and can be changed by the computer. For example, when you update a software program, the updated program may be loaded into memory for execution.
 
 ### 1.5.4 Advantages and Disadvantages
 
@@ -93,4 +95,8 @@ The advantages and disadvantages of Von Neumann computer architecture are discus
 **Disadvantages:**
 
 - **The Von Neumann bottleneck** occurs when a single memory area limits the CPU's ability to retrieve instructions and data quickly.
-- **Security Risks:** Having data and instructions stored in the same area poses a problem where one program can alter another's instructions in a manner that is security risk. The Von Neumann architecture is a key important aspect of the design and structure of many computers, serving as a central model on how they operate. It is like a recipe fed into the computer, which follows it exactly ensuring that both data and instructions are properly processed. However, this model has been essential in the evolution of computing technology, despite its limitation.
+- **Security Risks:** In a simple shared-memory model, executable instructions and data occupy the same memory. Modern operating systems and processors enforce permissions and process isolation; shared address space alone does not imply one program can freely modify another. The Von Neumann architecture is a key important aspect of the design and structure of many computers, serving as a central model on how they operate. It is like a recipe fed into the computer, which follows it exactly ensuring that both data and instructions are properly processed. However, this model has been essential in the evolution of computing technology, despite its limitation.
+
+**Important detail:** storing a result is the textbook’s fourth stage, but not every instruction writes to main memory; a result can stay in a register, change flags, or control the next instruction.
+
+:::practice-question{group="questions-long" number="6"}

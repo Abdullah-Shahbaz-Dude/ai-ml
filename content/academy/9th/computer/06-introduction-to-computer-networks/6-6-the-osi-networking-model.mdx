@@ -6,76 +6,52 @@ order: 606
 
 ## 6.6 The OSI Networking Model
 
-The Open Systems Interconnection (OSI) Model is a framework used to understand how different networking protocols interact. It has 7 layers, each with a specific function. Let's explore these layers with examples and relate them to daily life.
+The Open Systems Interconnection (OSI) reference model separates communication functions into seven conceptual layers. The lower layers address signals, local links and routing; upper layers describe transfer and application services. The TCP/IP suite is often represented by four or five layers, but the OSI model itself has seven.
 
-**Figure 6.12:** OSI Model
+![Seven layers from application to physical on sender and in reverse on receiver](/academy/9th/computer/06-introduction-to-computer-networks/figures/osi-layers.svg)
 
-**Layer 1: Physical Layer**
+### Layer 1 — Physical
 
-The Physical Layer is liable for the actual connection between devices. The process of sending unprocessed data bits via a physical medium is the focus here.
+Transmits bits through a medium using signals. Cables, connectors and radio signaling are examples.
 
-**Example:** Imagine the hardware that connects computers, like a Network interface cables, repeaters, hubs and connectors.
+### Layer 2 — Data link
 
-**Did You Know**
+Organizes local link communication into frames, handles local addressing and may detect transmission errors. Error detection does not mean every network guarantees error-free delivery.
 
-The Physical Layer includes everything from the cables to the voltage levels used to transmit data!
+:::practice-question{group="questions-multiple-choice" number="3"}
 
-**Layer 2: Data Link Layer**
+### Layer 3 — Network
 
-Error detection and correction, as well as node-to-node data transport, are handled by the Data Link Layer. It ensures error-free data transmission from the Physical Layer.
+Uses logical addressing and routing to move packets between networks. Routers use network-layer information to select next hops.
 
-**Example:** Think of the Data Link Layer as traffic lights at intersections, which manage the flow of cars (data) and prevent collisions.
+:::practice-question{group="questions-short-answer" number="3"}
 
-**Class activity**
+### Layer 4 — Transport
 
-Draw a simple network with devices and label the physical connections and data link layer responsibilities.
+Provides communication between processes using transport protocols. TCP supports reliable ordered delivery and flow control; UDP provides datagrams without built-in reliable ordered delivery.
 
-**Layer 3: Network Layer**
+### Layer 5 — Session
 
-The Network Layer is responsible for data transfer between different networks. It determines the best path for data to travel from the source to the destination.
+Describes coordination of communication sessions between applications, including establishment, management and termination.
 
-**Example:** Imagine a GPS system finding the best route for you to travel from home to school.
+### Layer 6 — Presentation
 
-**Tidbits**
+Describes representation, conversion, compression and possible encryption of data. Real protocol implementations do not always map neatly to one OSI layer.
 
-The Network Layer uses IP addresses to route data between networks!
+### Layer 7 — Application
 
-**Layer 4: Transport Layer**
+Provides network-related services used by applications, such as web requests, file transfer or email.
 
-The Transport Layer ensures that data is transferred from one process rerunning on source end system to a process souring on destination end system. It manages data flow control and error checking.
+### Encapsulation and decapsulation
 
-**Example:** Think of the Transport Layer as a delivery service that ensures your package arrives safely and on time.
+At the sender, layers add protocol information around payload data. Transport headers support process communication, IP headers support addressing and routing, and link-layer headers/trailers support local delivery. The receiver interprets and removes appropriate information in reverse.
 
-**Did You Know**
+![Data receives transport, IP and link-layer protocol information](/academy/9th/computer/06-introduction-to-computer-networks/figures/encapsulation.svg)
 
-The Transport Layer uses protocols like Transmission Control Protocol (TCP) to ensure reliable data transfer!
+Encapsulation makes structured delivery possible, but ordinary encapsulation does not itself encrypt data or guarantee security. Appropriate authentication, integrity protection and encryption are separate mechanisms.
 
-**Layer 5: Session Layer**
+:::practice-question{group="questions-multiple-choice" number="6"}
 
-The Session Layer manages sessions between applications. It establishes, maintains, and terminates connections between devices.
 
-**Example:** Imagine a phone call where the session layer sets up the call, keeps it connected, and ends it when you hang up.
 
-**Class activity**
-
-Role-play a phone call and discuss how the session is established, maintained, and terminated.
-
-**Layer 6: Presentation Layer**
-
-The Presentation Layer translates data between the application layer and the network. It formats and encrypts data to ensure it is readable by the receiving system.
-
-**Example:** Think of the Presentation Layer as a translator converting a book from one language to another so that more people can read it.
-
-**Did You Know**
-
-The Presentation Layer handles data encryption and compression!
-
-**Layer 7: Application Layer**
-
-The Application Layer is the closest to the end user. It provides network services directly to applications, such as email, web browsing, and file transfer.
-
-**Example:** Imagine the Application Layer as a waiter taking your order in a restaurant and bringing your food.
-
-**Class activity**
-
-List the applications you use daily and identify which rely on the Application Layer for network services.
+:::practice-question{group="questions-short-answer" number="6"}

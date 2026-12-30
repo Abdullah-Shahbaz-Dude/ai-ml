@@ -25,8 +25,8 @@ Computer output devices, such as monitors and printers, are used to present or g
 **Processing Components:**
 
 - The processing components of a computer consist of the CPU, which acts as the Central Processing Unit responsible for computations and executing command.
-- Random Access Memory (RAM) is a transient storage that stores data and instructions for the CPU, whereas Storage (Hard Drive or SSD) is a permanent storage for data and software needed for future processing.
-- The operating system is responsible for receiving information from interface components and determining the appropriate actions to take.
+- Random Access Memory (RAM) is a transient storage that stores data and instructions for the CPU, whereas Storage (Hard Drive or SSD) is nonvolatile storage for data and software needed for future processing.
+- The operating system handles input events and allocates resources while application software determines the task-specific actions.
 - Application software refers to programs that are executed by the operating system when required to perform one or more specified tasks.
 
 **Communication Components:**
@@ -34,16 +34,21 @@ Computer output devices, such as monitors and printers, are used to present or g
 Communication components in a computer refer to the physical elements that provide communication between different components of the computer.
 
 - In a computer, the motherboard serves as the primary circuit board that interconnects all components by using cables and circuits.
-- A system bus is a collection of electrically conductive cables that transmit data between the CPU and all other interconnected components. There are three distinct types of buses: data bus, address bus, and control bus. These buses provide the flow of data, the address of data or instructions, and control signals from the CPU to other components concurrently.
+- A system bus is a communication pathway carrying signals among components; it can use circuit-board traces and other interconnects. There are three distinct types of buses: data bus, address bus, and control bus. These buses provide the flow of data, the addressed location, and control signals between components.
 
-**Figure 1.8:** Computer System and its components
+![Computer system input, processing, storage and output](/academy/9th/computer/01-systems/figures/computer-components.svg)
 
 ### 1.4.3 Interactions among Components
 
 The components of a computer interact with each other to perform tasks. For example when you open a file using your mouse or keyboard, several components of your computer interact seamlessly to make this action happen. Here's a step-by-step explanation of the process:
 
 1. **User Action or Input:** You double-click on a file icon using your mouse or press a key combination to open a file. For example you double-click on a document named "report.docx" on your desktop.
-2. **Input Device:** The mouse or keyboard sends a signal to the computer indicating that you want to open the file. For example, the mouse sends sensory input to the computer's operating system through the USB connection.
+2. **Input Device:** The mouse or keyboard sends a signal to the computer indicating that you want to open the file. For example, the mouse sends an input event through its interface.
+3. **Locate and read:** the OS identifies the file using its file system, checks permissions, and coordinates reading from storage into RAM.
+4. **Process:** the application interprets its contents, and the CPU executes instructions on working data.
+5. **Display:** graphics software prepares output for the monitor. The file may remain saved on storage while its working copy is processed.
+
+![Opening a saved file: journey through components](/academy/9th/computer/01-systems/figures/file-journey.svg)
 
 ### Activity 05: The Journey of Data
 
@@ -71,6 +76,8 @@ A computer interacts with its environment to perform its functions. For examples
 - **Network Communication:** The computer sends and receives data over the internet to browse websites or download files.
 - **Power Supply:** The computer relies on a stable power supply to function correctly.
 
+![Computer environment: user, network and power](/academy/9th/computer/01-systems/figures/computer-environment.svg)
+
 ### Activity 06: Exploring Computer Components
 
 **Objective:** Students will learn about the different components of a computer and their functions.
@@ -82,3 +89,5 @@ A computer interacts with its environment to perform its functions. For examples
 **Activity Tasks Detail:** The teacher will start with an overview of key computer components. Students will then work in small groups identifying and labeling computer parts using worksheets. Groups will present their findings in a session, followed by a Q&A where the teacher clarifies any misunderstandings.
 
 **Output:** Labeled worksheets, enhanced presentation skills, and a deeper understanding of computer components.
+
+:::practice-question{group="questions-long" number="8"}

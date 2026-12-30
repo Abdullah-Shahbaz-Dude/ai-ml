@@ -17,6 +17,8 @@ const releaseMath12Modules = new Set([
 ]);
 
 const releaseComputerModules: Record<string, ReadonlySet<string>> = {
+  "9th": new Set(["systems","number-systems","digital-systems-and-logic-design","system-troubleshooting","software-system","introduction-to-computer-networks","computational-thinking","web-development-with-html-css-and-javascript","data-science-and-data-gathering","emerging-technologies-in-computer-science","ethical-social-and-legal-concerns-in-computer-usage","entrepreneurship-in-digital-age"]),
+  "12th": new Set(["computer-networks","computational-thinking-and-algorithms","object-oriented-programming-using-python","development-of-graphical-user-interface","code-testing-and-debugging","data-and-analysis","hypothesis-testing","applications-of-computer-science","cybersecurity-and-safe-digital-collaboration"]),
   "10th": new Set(["operating-systems","system-recovery","introduction-to-python","control-structures","introduction-to-data-science","introduction-to-ai-ml","applications-of-ai","digital-entrepreneurship"]),
   "11th": new Set(["introduction-to-software-development","python-programming","algorithms-and-problem-solving","computational-structures","data-analytics","emerging-technologies","legal-and-ethical-aspects-of-computing-system","online-research-and-digital-literacy","entrepreneurship-in-digital-age"]),
 };

@@ -5,4 +5,24 @@ description: "Theory notes for question 7."
 
 ## Theory
 
-Content coming soon.
+The button dispatches a click event. Its event listener calls a function that sets the background colour of the body. Place the script after the button so the element already exists when the listener is registered.
+
+```html
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Colour changer</title></head>
+<body>
+  <button id="change">Change background</button>
+  <script>
+    function changeColor() {
+      document.body.style.backgroundColor = "lightblue";
+    }
+    document.getElementById("change").addEventListener("click", changeColor);
+  </script>
+</body>
+</html>
+```
+
+
+
+![When the click reaches the handler, the page changes.](/academy/9th/computer/08-web-development-with-html-css-and-javascript/figures/event-click.svg)

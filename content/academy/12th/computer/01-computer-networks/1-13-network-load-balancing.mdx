@@ -6,12 +6,18 @@ order: 113
 
 ## 1.13 Network Load Balancing
 
-Network load balancing is used to manage network traffic. It distributes work among multiple servers or links. This helps prevent overloading of one device. Load balancing improves network speed and reliability. It is used in large networks and data centers. Proper load balancing ensures smooth performance. It helps networks handle more users.
+One server may become overloaded when many students visit a website simultaneously. Load balancing distributes ordinary incoming requests across suitable servers or links.
+
+![One load balancer routes normal service requests to three server instances](/academy/12th/computer/01-computer-networks/figures/load-balancing-requests.svg)
 
 ### Benefits of Load Balancing
 
-Load balancing improves network speed and response time. It reduces the risk of server failure. If one server fails, others continue working. It provides better user experience. Load balancing helps handle high traffic easily. It increases network reliability and availability.
+Distributing work can improve responsiveness and capacity. When a server is unavailable, a properly configured system may direct new requests to healthy alternatives. The balancer itself and the application also need suitable reliability measures.
 
 ### Basic Load Balancing Methods
 
-There are different methods of load balancing. Round Robin method sends requests one by one. Least Connection method sends traffic to less busy servers. IP Hash method uses IP address to decide traffic. These methods balance the network load. Simple methods are easy to implement.
+- **Round robin:** sends successive requests to servers in turn.
+- **Least connections:** prefers a server with fewer active connections.
+- **IP hash:** uses a client-address-derived value to select a server consistently in some deployments.
+
+The best method depends on the type of workload. Load balancing is not a guarantee of speed; it is a method for sharing work.

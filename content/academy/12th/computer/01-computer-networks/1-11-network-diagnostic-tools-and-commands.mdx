@@ -6,39 +6,28 @@ order: 111
 
 ## 1.11 Network Diagnostic Tools and Commands
 
-Network diagnostic tools are used to find network problems. They help check internet and network connections. These tools show whether devices can communicate properly. Commands are entered using the command prompt or terminal. It helps identify slow or broken connections.
-Network troubleshooting is done to find and fix network issues. It helps detect connection and speed problems. Troubleshooting checks cables, devices, and settings. It reduces network downtime and errors. It helps maintain smooth communication. Proper troubleshooting improves network performance.
+Troubleshooting means finding a problem systematically rather than guessing. A student can distinguish what is known from what is still uncertain: is the local interface working, is the network connected, and is the destination service available?
 
 ### Ping Command
 
-The ping command is used to test network connectivity. It checks if a device is reachable on the network. Ping sends small data packets to another device (as shown in Figure 1.16). It measures response time from the destination. This command helps detect network delays. It is commonly used to check internet connection.
+![Request and reply between a computer and an authorized endpoint](/academy/12th/computer/01-computer-networks/figures/ping-round-trip.svg)
 
-**Ping Command:**
+Ping sends an ICMP echo request and may receive a reply. It commonly reports round-trip time. A missing reply does not prove that a device is down, because networks may filter ICMP.
 
-```
-C:\> ping google.com
-```
+On a computer you control, a safe local classroom example is:
 
-**Sample Output:**
-
-```
-Pinging google.com [142.250.190.14] with 32 bytes of data:
-Reply from 142.250.190.14: bytes=32 time=25ms TTL=118
-Reply from 142.250.190.14: bytes=32 time=24ms TTL=118
-Reply from 142.250.190.14: bytes=32 time=26ms TTL=118
-Reply from 142.250.190.14: bytes=32 time=25ms TTL=118
+```text
+ping 127.0.0.1
 ```
 
-*(Figure 1.16: Ping Command)*
-
-**CLASS ACTIVITY**
-
-> Map packet paths between two locations.
+This checks the local loopback interface, not Internet access. An illustrative output may show a reply time in milliseconds. Do not test unfamiliar systems without authorization.
 
 ### Ipconfig and ifconfig Commands
 
-Ipconfig is used in Windows operating system. Ifconfig is used in Linux and macOS systems. These commands display network settings. They show IP address and subnet mask. They also show gateway and network status. These commands help in network troubleshooting.
+On Windows, `ipconfig` displays local IP configuration. On Linux or macOS, some systems have `ifconfig`; modern Linux environments often use `ip address`. These read-only views help identify local addresses and interface status; routes and gateways may be displayed separately depending on the operating system.
 
 ### Telnet, PuTTY, and Secure Shell (SSH)
 
-Telnet is used for remote device access. It sends data without encryption. PuTTY is a popular tool for remote login. SSH is a secure method for remote access. SSH encrypts data for safety. These tools help manage network devices.
+Telnet is an older remote terminal protocol and does not encrypt communication. PuTTY is a terminal client that can support several protocols, including SSH. SSH supports encrypted remote administration with authentication; it should only be used for systems the administrator has permission to access.
+
+**Class activity:** Draw a conceptual journey of a packet between two permitted locations and discuss which local observations would help identify a connectivity issue.

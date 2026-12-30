@@ -1,8 +1,17 @@
 ---
-title: "Questions Long — Question 3 (Solution)"
-description: "Worked solution for question 3."
+title: "Solution"
 ---
 
 ## Solution
 
-### Question\n\nWhat is the OSI model? Explain its layers and their functions.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+OSI is the Open Systems Interconnection model. It is a conceptual standard that separates communication into seven responsibilities, listed here from highest to lowest.
+
+1. **Application:** application-facing network services, for example the web.
+2. **Presentation:** data representation, encoding, compression and encryption functions.
+3. **Session:** establishing, managing and ending logical conversations.
+4. **Transport:** communication between processes, including segmentation. A reliable transport such as TCP can provide sequencing, error recovery and flow control.
+5. **Network:** logical addressing and routing between networks.
+6. **Data link:** local communication using frames and link-level addresses, with error detection.
+7. **Physical:** actual bits as electrical, optical or radio signals.
+
+At a sender, data moves toward the physical layer; at a receiver the process is interpreted in reverse. Real Internet implementations usually group some of these conceptual functions.

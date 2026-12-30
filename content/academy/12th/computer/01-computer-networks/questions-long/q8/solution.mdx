@@ -1,8 +1,16 @@
 ---
-title: "Questions Long — Question 8 (Solution)"
-description: "Worked solution for question 8."
+title: "Solution"
 ---
 
 ## Solution
 
-### Question\n\nExplain IP addressing. Describe IPv4, IPv6, the default gateway, and subnetting.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+An IP address is a logical address on an IP network interface used to identify a source or destination. A device can have several interfaces and addresses.
+
+**IPv4:** uses 32 bits, commonly represented as four decimal octets, each between 0 and 255.  
+**IPv6:** uses 128 bits, commonly represented in eight hexadecimal groups, with rules for abbreviating zeros.
+
+**Default gateway:** the next-hop router used when a destination is outside the local network (unless a more specific route exists).
+
+**Subnetting:** subdivides an address block into smaller logical networks. A prefix length specifies the network portion. In a simplified example, 192.0.2.0/24 can be split into two /25 subnets. This supports organization and traffic management; security also requires controls such as filtering.
+
+NAT is a related but distinct mechanism that can translate private IPv4 addresses to a public-side address.

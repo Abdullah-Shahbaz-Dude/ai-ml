@@ -1,87 +1,73 @@
 ---
 title: "Concepts in Hypothesis Testing"
 description: "Test statistics, critical region, significance level, and p-value."
-order: 103
+order: 3
 ---
 
 ## 7.3 Concepts in Hypothesis Testing
 
-Hypothesis testing uses several important concepts to make correct decisions. Each concept has a specific role in testing. Understanding them avoids confusion. They guide acceptance or rejection of hypotheses. These concepts are used together. Proper knowledge improves accuracy. They are applied in data analysis. Learning these concepts is essential.
+### Test statistics
 
-### Test Statistics
+A test statistic summarizes the departure of the sample from the null prediction. For a one-sample mean with unknown population standard deviation, the t statistic is
 
-Test statistics are numerical values. They are calculated from sample data. These values summarize data behavior. Test statistics help compare results and support decisions. They show how far results are from expectations. Different tests use different statistics. Examples include t-value and chi-square value.
+$$t=\frac{\bar x-\mu_0}{s/\sqrt n}.$$
 
-**T-value Test:**
+The numerator is the observed difference; the denominator is the estimated standard error of the mean. The reference Student t distribution has $n-1$ degrees of freedom if the assumptions hold.
 
-$$
-t = \frac{\bar{x} - \mu_0}{\frac{s}{\sqrt{n}}}
-$$
+#### Example 2: Sample mean
 
-**Where:**
+A sample of 25 students has average score 80 and sample standard deviation 10. Test against population mean 75. Calculate t.
 
-- $\bar{x}$: Sample mean
-- $\mu_0$: Population mean under the null hypothesis
-- $s$: Sample standard deviation
-- $n$: Sample size
+:::question-visual{src="/academy/12th/computer/07-hypothesis-testing/figures/sample-mean.svg" alt="Original setup with the given values or context; answer not shown."}
 
-**Example:**
+**Solution**
 
-Suppose we have a sample of $25$ students with an average score of $80$, and we want to test if the mean score is significantly different from the population mean of $75$. The sample standard deviation is $10$.
+$t=(80-75)/(10/\sqrt{25})=5/2=2.5$. With 24 degrees of freedom, the two-sided p-value is about 0.020. Compare with the preselected significance level before deciding.
 
-$$
-t = \frac{80 - 75}{\frac{10}{\sqrt{25}}} = \frac{5}{10/5} = \frac{5}{2} = 2.5
-$$
 
-**Chi-Square Test:**
+### Chi-square statistic
 
-$$
-x^2 = \sum \frac{(O_i - E_i)^2}{E_i}
-$$
+For categorical frequency data, compare observed counts $O_i$ with expected counts $E_i$ under the null model.
 
-**Where:**
+$$\chi^2=\sum_i\frac{(O_i-E_i)^2}{E_i}.$$
 
-- $O_i$ : Observed frequency in each category
-- $E_i$ : Expected frequency in each category
+#### Example 3: Testing die frequencies
 
-**Example:**
+A die is rolled 60 times; faces 1–6 appear 10, 12, 8, 14, 9, 7 times. Under fairness each expected count is 10.
 
-Suppose you roll a fair die $60$ times and observe the following frequencies:
+:::question-visual{src="/academy/12th/computer/07-hypothesis-testing/figures/die-rolls.svg" alt="Original setup with the given values or context; answer not shown."}
 
-| Face of Die | Observed Frequency (($O_i$)) | Expected Frequency (($E_i$)) |
-| --- | --- | --- |
-| 1 | 10 | 10 |
-| 2 | 12 | 10 |
-| 3 | 8 | 10 |
-| 4 | 14 | 10 |
-| 5 | 9 | 10 |
-| 6 | 7 | 10 |
+**Solution**
 
-$$
-x^2 = \frac{(10-10)^2}{10} + \frac{(12-10)^2}{10} + \frac{(8-10)^2}{10} + \frac{(14-10)^2}{10} + \frac{(9-10)^2}{10} + \frac{(7-10)^2}{10}
-$$
+$\chi^2=(0^2+2^2+(-2)^2+4^2+(-1)^2+(-3)^2)/10=3.4$. With five degrees of freedom, compare with 11.07 at 5% significance. Since 3.4 is below 11.07, fail to reject fairness. This does not prove the die is fair.
 
-$$
-x^2 = 0 + \frac{4}{10} + \frac{4}{10} + \frac{16}{10} + \frac{1}{10} + \frac{9}{10}
-$$
 
-$$
-x^2 = 0 + 0.4 + 0.4 + 1.6 + 0.1 + 0.9 = 3.4
-$$
+### Critical region and significance level
 
-Now, the calculated $x^{2}$ value is $3.4$, and we would compare this value against the critical value from the Chi-Square distribution table at a certain significance level (e.g., $\alpha = 0.05$) and degrees of freedom to make a decision.
+![A right-tail rejection region](/academy/12th/computer/07-hypothesis-testing/figures/critical-region.svg)
 
-### Critical Region
+The critical region is the set of statistic values that lead to rejection. The significance level $\alpha$ is chosen before analysis; it controls the chance of falsely rejecting a true null hypothesis under the model. A common value is 0.05. In a two-sided test the rejection probability is split across both tails.
 
-The critical region is a range of values. If test statistics fall in this region, the null hypothesis is rejected. It is defined before testing. The region depends on the significance level. It shows extreme outcomes. Critical regions help make decisions. They reduce uncertainty. Graphs often show critical regions. Understanding this concept is important.
+### P-value and its importance
 
-### Significance Level
+![Observed statistic and more extreme results](/academy/12th/computer/07-hypothesis-testing/figures/p-value-tail.svg)
 
-The significance level shows risk of error. It is written as alpha. Common values include $0.05$. It defines how strict a test is. Lower values mean stricter testing. It is chosen before analysis. Significance level controls false results and affects decision-making. Proper choice improves reliability.
+The p-value is the probability of a result at least as extreme as observed under the null model and the stated test. It is not the probability that the null is true. If $p<\alpha$, reject $H_0$; otherwise fail to reject it. A small p-value does not tell us how large or important the effect is.
 
-### P-value and its Importance
+For example, a fictional test of a new teaching method gives p = 0.03 and alpha = 0.05. The evidence is sufficient to reject the null under the assumptions. The textbook also gives an illustrative medical-study p-value of 0.01; it is only a statistical example, not evidence that a real treatment is safe or effective.
 
-The p-value shows the strength of evidence against the null hypothesis. It measures the probability of getting the observed results, or more extreme results, if the null hypothesis is true. A small p-value supports the rejection of the null hypothesis because it suggests that the result is unlikely to have occurred by chance. The p-value is compared with the significance level, such as ($0.05$), to make a decision.
-For example, suppose a teacher wants to test whether a new teaching method improves students' marks. The null hypothesis states that the new method has no effect. After analysing the test scores, the p-value is found to be ($0.03$). Since ($0.03 < 0.05$), the null hypothesis may be rejected. This means there is statistical evidence that the new teaching method may have improved students' performance.
-Similarly, in medicine, researchers may test whether a new drug is more effective than an old drug. If the p-value is ($0.01$), it gives strong evidence that the improvement is unlikely to be due to chance alone.
-P-values help simplify statistical decisions and support data-driven conclusions. A clear understanding of p-values helps avoid mistakes, such as rejecting or accepting a hypothesis without proper evidence.
+:::practice-question{group="questions-multiple-choice" number="4"}
+
+:::practice-question{group="questions-multiple-choice" number="5"}
+
+:::practice-question{group="questions-multiple-choice" number="6"}
+
+:::practice-question{group="questions-multiple-choice" number="7"}
+
+:::practice-question{group="questions-short-answer" number="4"}
+
+:::practice-question{group="questions-short-answer" number="5"}
+
+:::practice-question{group="questions-short-answer" number="6"}
+
+:::practice-question{group="questions-long" number="3"}

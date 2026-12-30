@@ -1,8 +1,12 @@
 ---
-title: "Long Questions — Question 5 (Solution)"
-description: "Solution for long question 5."
+title: "Digital Logic — Long Questions Q5"
+description: "Textbook-aligned worked explanation."
 ---
 
 ## Solution
 
-Content coming soon.
+For $F=A\overline B+\overline AB+AB$, evaluate 00→0, 01→1, 10→1, 11→1.
+
+![K-map and overlapping groups](/academy/9th/computer/03-digital-systems-and-logic-design/figures/k-map.svg)
+
+Group the bottom row (A=1, B changes) to get A. Group the right column (B=1, A changes) to get B. Thus $F=A+B$. Groups have power-of-two sizes, may overlap and wrap around edges, and may not include zero cells for sum-of-products minimization.

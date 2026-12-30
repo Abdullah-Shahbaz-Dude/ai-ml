@@ -6,12 +6,30 @@ order: 102
 
 ## 1.2 Network Architecture and Basic Concepts
 
-Network architecture is the overall design of a computer network. It shows how computers, servers, and other devices are arranged (as shown in Figure 1.2). It also defines how data is transmitted across the network. Network architecture includes hardware, software, and communication rules. A good architecture helps the network work efficiently. It also supports future expansion of the network.
+Architecture is the overall organization of a network: it describes the devices, links and rules that let information reach a destination.
 
-*(Figure 1.2: Network architecture shows how devices and components are organized in a network)*
+![An endpoint connected through intermediaries to another network](/academy/12th/computer/01-computer-networks/figures/architecture-components.svg)
 
-**CLASS ACTIVITY**
+Three questions help us understand an architecture:
 
-> Provide pictures or names of devices. Students match device names with functions. Discuss answers
+1. **What communicates?** End devices, such as laptops, phones and servers.
+2. **What carries the signals?** Cables, fibre or radio links.
+3. **What directs and interprets the data?** Networking devices and agreed protocols.
 
-A network works by sending data from one device to another. Data is broken into small packets before transmission. These packets travel through cables or wireless signals. Networking devices guide packets to the correct destination. The receiving device reassembles the packets into the original data. This process allows smooth and fast communication.
+The design also includes software, addressing and how services are managed. A well-planned network can be maintained and expanded more easily.
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+:::practice-question{group="questions-short-answer" number="4"}
+
+### How a message moves
+
+A long message is commonly divided into smaller units suitable for transmission. Each packet contains addressing and other control information as required by the protocol.
+
+![Several packets enter the destination from a conceptual network](/academy/12th/computer/01-computer-networks/figures/packet-journey.svg)
+
+Intermediary devices forward packets toward the intended destination. At the destination, the appropriate software interprets the data; reliable transport protocols can reassemble data in order and recover missing pieces. This is why routing and reliable delivery are separate responsibilities.
+
+**Class activity:** Match a computer, switch, router and link to their roles. Explain how information could travel from one computer to another.
+
+:::practice-question{group="questions-long" number="2"}

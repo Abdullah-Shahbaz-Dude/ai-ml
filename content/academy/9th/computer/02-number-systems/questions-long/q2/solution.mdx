@@ -1,8 +1,12 @@
 ---
-title: "Long Questions — Question 2 (Solution)"
-description: "Solution for long question 2."
+title: "Number Systems — Long Questions Q2"
+description: "Source-aligned worked explanation."
 ---
 
 ## Solution
 
-Content coming soon.
+An integer uses bits with place weights. In an n-bit unsigned type, the weights are 1,2,4,…,2ⁿ⁻¹, giving 0 to 2ⁿ−1. An n-bit two’s-complement signed integer gives its highest bit weight −2ⁿ⁻¹ and others positive weights; range −2ⁿ⁻¹ to 2ⁿ⁻¹−1.
+
+![Signed bit weights](/academy/9th/computer/02-number-systems/figures/signed-weight.svg)
+
+For 8 bits, 00000101 represents +5, and 11111011 represents −5. 2 or 4 bytes provide 16 or 32 bits, but type and platform govern the actual width. The OS and processor interpret data according to its type; bits by themselves do not state whether the number is signed.

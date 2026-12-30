@@ -5,4 +5,24 @@ description: "Theory notes for question 6."
 
 ## Theory
 
-Content coming soon.
+A responsive page adapts to available screen width. Use a viewport meta tag, flexible sizing, and a media query to change the layout. Here two columns stack on smaller screens.
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.layout { display: flex; gap: 1rem; }
+.layout > section { flex: 1; min-width: 0; }
+img { max-width: 100%; height: auto; }
+@media (max-width: 600px) {
+  .layout { flex-direction: column; }
+}
+</style>
+<main class="layout">
+  <section>First section</section>
+  <section>Second section</section>
+</main>
+```
+
+
+
+![A layout can adapt rather than overflow the screen.](/academy/9th/computer/08-web-development-with-html-css-and-javascript/figures/responsive.svg)

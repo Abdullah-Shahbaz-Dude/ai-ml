@@ -1,0 +1,54 @@
+---
+title: "Problem Solving Using Computational Thinking"
+description: "Identify a problem, decompose it, design a procedure, and evaluate the result."
+order: 102
+---
+
+## 2.2 Problem Solving Using Computational Thinking
+
+A large problem becomes manageable when we decide exactly what we need to produce and tackle each small piece. We will use a fictional attendance list to make these stages concrete.
+
+### Identifying a Problem Clearly
+
+![Given fictional attendance statuses and desired summary](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/identify-problem-output.svg)
+
+First decide what is provided and what the result should contain. In this example, the input is a list of attendance statuses and the output is the total present and absent. Names, phone numbers and other unrelated information are not required for this activity. A precise statement helps avoid solving the wrong problem.
+
+:::practice-question{group="questions-multiple-choice" number="2"}
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+### Breaking a Problem into Smaller Parts (Decomposition)
+
+![Attendance task split into reading records, counting, and checking](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/attendance-decomposition.svg)
+
+Split the task into parts: read one status, update the count for that status, repeat for each entry and check the totals. Each part has a purpose and can be checked by itself. Once the count-and-check process works for a tiny list, the same pattern can be applied to a larger list.
+
+:::practice-question{group="questions-multiple-choice" number="3"}
+
+:::practice-question{group="questions-short-answer" number="4"}
+
+### Creating Step-by-Step Solutions
+
+![A familiar tea-making sequence, original schematic](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/tea-procedure-original.svg)
+
+Making tea illustrates the importance of order: preparing the water precedes steeping, and serving comes last. Computing requires instructions that are more precise than ordinary conversation. An algorithm is a finite sequence of unambiguous steps that performs a defined task.
+
+For the fictional attendance list:
+
+1. Set present and absent counters to zero.
+2. Read each status; add one to the corresponding counter.
+3. When the list ends, report the counts.
+4. Check that the total matches the number of valid entries.
+
+:::practice-question{group="questions-multiple-choice" number="4"}
+
+### Evaluating and Improving Solutions
+
+![Check the output against a known fictional input](/academy/12th/computer/02-computational-thinking-and-algorithms/figures/evaluation-check.svg)
+
+Testing tells us whether the sequence produces the intended result. Try ordinary lists, an empty list, and unexpected entries. A good solution handles these situations deliberately rather than silently producing misleading totals. If a result is wrong, identify the step that caused the mismatch and improve it. After correctness, consider clarity, time and resource use.
+
+:::practice-question{group="questions-long" number="1"}
+
+:::practice-question{group="questions-long" number="2"}

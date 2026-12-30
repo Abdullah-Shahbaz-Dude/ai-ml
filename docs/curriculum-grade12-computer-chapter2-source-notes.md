@@ -1,0 +1,7 @@
+# Grade 12 Computer Science, Chapter 2 source verification
+
+- Original supplied local scan: Computer Science and Entrepreneurship (Punjab), 2026–27, computer/12.pdf (147 PDF pages). It omits printed p21, jumping from printed p20 to printed p22.
+- Official web textbook linked by PECTAA under Class-XII, Computer (27.08.2026): https://pectaa.edu.pk/curriculum-compliance/
+- Official publication: https://drive.google.com/file/d/1EYvLvQlb20T9ZGxL7wcxZhgVJtSf1Rlr/view?usp=sharing (Computer 12 for web.pdf, 144 PDF pages; Aug 24 2026 PDF creation metadata; experimental edition, based on Revised National Curriculum of Pakistan 2023; authors Dr Abdul Sattar and Mr Zulfiqar Ali Kullachi).
+- Official PDF pp23–25 correspond to printed pp20–22. The printed chapter title, section 2.1 and 2.3 surroundings, and all nine TOC chapter starts match the supplied scan. Printed p21 includes everyday computational-thinking uses and section 2.2 Problem Solving Using Computational Thinking: problem identification, decomposition, ordered algorithmic solutions; printed p22 concludes with evaluation and improvement.
+- Restored full section coverage in a new local route at order 102, separate from the existing 2.1 route. All explanations and four new illustrations are independently authored; no source graphics or full passages copied. The official web textbook bears a rights-reserved, not-for-sale notice. Keep curriculum work local and permission/publication review separate from source verification.

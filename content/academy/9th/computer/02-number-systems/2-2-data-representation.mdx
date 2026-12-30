@@ -14,7 +14,7 @@ When we store data in computers, especially numbers, it's important to understan
 
 ### 2.2.2 Whole Numbers ($\mathrm{W}$) and Integers ($\mathrm{Z}$)
 
-Integers, also known as whole numbers, are important elements in both mathematics and computer science. Knowledge of these concepts is important for primary computations, solving problems through programming, working with data and designing algorithms.
+Integers include negative values, zero and positive whole numbers, are important elements in both mathematics and computer science. Knowledge of these concepts is important for primary computations, solving problems through programming, working with data and designing algorithms.
 
 #### 2.2.2.1 Whole Numbers ($\mathrm{W}$)
 
@@ -36,7 +36,7 @@ Integers extend the concept of whole numbers to include negative numbers. In com
 
 $$\mathrm{Z} = \{\ldots, -3, -2, -1, 0, 1, 2, 3, \ldots\}$$
 
-To store both positive and negative values, one bit is reserved as the sign bit (the most significant bit). If the sign bit is ON($1$), the value is negative; otherwise, it is positive. Using this system, the maximum positive value that can be stored in a 1 byte signed integer is $(01111111)_2$, which is $127_{10}$. As the bits available to stored a value is $n-1$, hence the maximum value will be $2^{n-1} - 1$. We can use this formula to compute the maximum values for 2 and 4 bytes.
+To store both positive and negative values, one bit is reserved as the sign bit (the most significant bit). In two’s complement the most significant bit has negative weight; a leading 1 indicates a negative number and a leading 0 indicates a nonnegative number. Using this system, the maximum positive value that can be stored in a 1 byte signed integer is $(01111111)_2$, which is $127_{10}$. As the bits available to stored a value is $n-1$, hence the maximum value will be $2^{n-1} - 1$. We can use this formula to compute the maximum values for 2 and 4 bytes.
 
 Negative values are stored using two's complement, explained in the following section.
 
@@ -55,9 +55,13 @@ To store negative values, computers use a method called two's complement. To fin
 
 So, $-5$ in 8-bit two's complement is $11111011_2$.
 
+![Two’s complement conversion](/academy/9th/computer/02-number-systems/figures/twos-complement.svg)
+
 **Minimum Integer Value**
 
-For an 8-bit integer, we switch on the sign bit for the negative value and turn all bits ON. resulting in $11111111_2$. Except the first bit, we take two's complement and get $10000000$, which is $128_{10}$. Thus minimum value in 1-byte signed integer is $-128$, i.e., $-2^7$. The minimum value is computed using the formula $-2^{n-1}$, where $n$ is the total number of bits.
+In eight-bit two’s complement, the highest bit has weight −128 and all remaining weights are positive. The minimum is therefore 10000000₂ = −128, not 11111111₂ (which is −1). The signed range is −2ⁿ⁻¹ to 2ⁿ⁻¹−1.
+
+![Signed bit weights](/academy/9th/computer/02-number-systems/figures/signed-weight.svg)
 
 - 2-Byte Integer (16 bits): Minimum value $= -2^{15} = -32{,}768$
 - 4-Byte Integer (32 bits): Minimum value $= -2^{31} = -2{,}147{,}483{,}648$
@@ -69,3 +73,5 @@ The reason we use binary and these ranges is that computers use transistors that
 **Top Tip:** When working with different integer types, always check whether the data type is signed or unsigned to avoid unexpected results, especially when dealing with large values or negative numbers.
 
 Understanding how integers are stored in memory helps you appreciate the inner workings of computers and ensures you can effectively work with different data types in programming.
+
+:::practice-question{group="questions-long" number="2"}

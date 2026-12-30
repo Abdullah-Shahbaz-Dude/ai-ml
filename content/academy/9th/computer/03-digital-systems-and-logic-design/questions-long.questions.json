@@ -3,47 +3,104 @@
     {
       "number": 1,
       "statement": "Explain the usage of Boolean functions in computers.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-1.svg",
+        "alt": "Boolean functions in computers: Input bits, Logic, Output"
+      }
     },
     {
       "number": 2,
       "statement": "Describe how to construct a truth table for a Boolean expression with an example.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-2.svg",
+        "alt": "Four binary input combinations with blank output column"
+      }
     },
     {
       "number": 3,
       "statement": "Describe the concept of duality in Boolean algebra and provide an example to illustrate it.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-3.svg",
+        "alt": "Find a Boolean dual: AND / OR, 0 / 1"
+      }
     },
     {
       "number": 4,
       "statement": "Compare and contrast half-adders and full-adders, including their truth tables, Boolean expressions, and circuit diagrams.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-4.svg",
+        "alt": "Compare two types of adders: A, B, A, B, Cin, Sum and carry"
+      }
     },
     {
       "number": 5,
       "statement": "How do Karnaugh maps simplify Boolean expressions? Provide a detailed example with steps.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-5.svg",
+        "alt": "Blank two-variable Karnaugh map with A and B axes"
+      }
     },
     {
       "number": 6,
       "statement": "Design a 4-bit binary adder using both half-adders and full-adders. Explain each step with truth tables, Boolean expressions, and circuit diagrams.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-6.svg",
+        "alt": "Build a four-bit adder: A₃A₂A₁A₀, B₃B₂B₁B₀, Sum?"
+      }
     },
     {
       "number": 7,
-      "statement": "Simplify the following Boolean function using Boolean algebra rules:\nF (A, B) = A \u00b7 B + A \u00b7 B\u0305",
-      "parts": []
+      "statement": "Simplify the following Boolean function using Boolean algebra rules: $F(A,B)=A\\cdot B+A\\cdot\\overline{B}$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-7.svg",
+        "alt": "Simplify using Boolean algebra: AB + A·NOT(B)"
+      }
     },
     {
       "number": 8,
-      "statement": "Use De Morgan's laws to simplify the following function:\nF (A, B, C) = A + B + AC",
-      "parts": []
+      "statement": "Use De Morgan’s laws to simplify the following function: $F(A,B,C)=\\overline{A+B}+\\overline{AC}$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-8.svg",
+        "alt": "Apply De Morgan’s laws: NOT(A+B) + NOT(AC)"
+      }
     },
     {
       "number": 9,
-      "statement": "Simplify the following expressions\n(a) A + B \u00b7 (A + B)\n(b) (A + B\u0305) \u00b7 (A\u0305 + B)\n(c) A + A\u0305 \u00b7 (B + C)\n(d) A \u00b7 B\u0305 + A \u00b7 B\n(e) (A \u00b7 B) + (A\u0305 \u00b7 B\u0305)",
-      "parts": []
+      "statement": "Simplify the following expressions:",
+      "parts": [
+        {
+          "label": "a",
+          "text": "$\\overline{A+B}\\cdot(A+B)$"
+        },
+        {
+          "label": "b",
+          "text": "$(A+\\overline B)\\cdot(\\overline A+B)$"
+        },
+        {
+          "label": "c",
+          "text": "$A+\\overline A\\cdot(\\overline B+C)$"
+        },
+        {
+          "label": "d",
+          "text": "$\\overline{A\\cdot B}+A\\cdot B$"
+        },
+        {
+          "label": "e",
+          "text": "$(A\\cdot B)+(\\overline A\\cdot\\overline B)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/computer/03-digital-systems-and-logic-design/figures/questions-long-9.svg",
+        "alt": "Simplify the five expressions: (a) NOT(A+B)·(A+B), (b) (A+NOT B)(NOT A+B), (c) A+NOT A·(NOT B+C), (d) NOT(AB)+AB, (e) AB+NOT A·NOT B"
+      }
     }
   ]
 }

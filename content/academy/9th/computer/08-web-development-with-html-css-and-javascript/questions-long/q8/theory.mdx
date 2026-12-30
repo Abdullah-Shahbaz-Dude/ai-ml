@@ -5,4 +5,27 @@ description: "Theory notes for question 8."
 
 ## Theory
 
-Content coming soon.
+A transition interpolates a property when its value changes; an animation follows a named set of keyframes. Use duration and timing function for both; animations can additionally specify iteration count and direction.
+
+```css
+button {
+  background-color: #e3edf2;
+  transition: background-color 0.4s ease;
+}
+button:hover { background-color: #9cd3c9; }
+@keyframes move {
+  from { transform: translateX(0); }
+  to { transform: translateX(80px); }
+}
+.dot {
+  animation: move 2s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+  button { transition: none; }
+}
+```
+
+
+
+![Snapshots illustrate an interpolated movement over time.](/academy/9th/computer/08-web-development-with-html-css-and-javascript/figures/animation.svg)

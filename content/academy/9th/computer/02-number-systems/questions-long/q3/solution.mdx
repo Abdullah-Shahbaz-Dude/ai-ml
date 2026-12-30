@@ -1,8 +1,14 @@
 ---
-title: "Long Questions — Question 3 (Solution)"
-description: "Solution for long question 3."
+title: "Number Systems — Long Questions Q3"
+description: "Source-aligned worked explanation."
 ---
 
 ## Solution
 
-Content coming soon.
+**Positive decimal to binary:** repeatedly divide by 2, recording remainders, and read them from bottom to top. Example 13: remainders 1,0,1,1 → 1101₂.
+
+**Binary to decimal:** multiply each digit by its place weight: 1101₂ = 8+4+0+1 = 13.
+
+**Negative integer:** choose a fixed width. For −5 in 8 bits, write +5 (00000101), invert (11111010), add 1 (11111011). Decode using signed weights: −128+64+32+16+8+2+1 = −5.
+
+![Two’s complement steps](/academy/9th/computer/02-number-systems/figures/twos-complement.svg)

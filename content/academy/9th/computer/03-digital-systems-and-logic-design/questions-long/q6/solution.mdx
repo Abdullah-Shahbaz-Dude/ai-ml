@@ -1,8 +1,34 @@
 ---
-title: "Long Questions — Question 6 (Solution)"
-description: "Solution for long question 6."
+title: "Digital Logic — Long Questions Q6"
+description: "Textbook-aligned worked explanation."
 ---
 
 ## Solution
 
-Content coming soon.
+For two four-bit numbers, use a half-adder on the least significant bits: $S_0=A_0\oplus B_0$, $C_1=A_0B_0$. For k=1,2,3 use full-adders: $S_k=A_k\oplus B_k\oplus C_k$, $C_{k+1}=A_kB_k+C_k(A_k\oplus B_k)$.
+
+![Four-bit ripple carry](/academy/9th/computer/03-digital-systems-and-logic-design/figures/ripple-adder.svg)
+
+**Half-adder truth table**
+
+| A | B | S | C |
+|---|---|---|---|
+|0|0|0|0|
+|0|1|1|0|
+|1|0|1|0|
+|1|1|0|1|
+
+**Full-adder truth table**
+
+| A | B | Cin | S | Cout |
+|---|---|---|---|---|
+|0|0|0|0|0|
+|0|0|1|1|0|
+|0|1|0|1|0|
+|0|1|1|0|1|
+|1|0|0|1|0|
+|1|0|1|0|1|
+|1|1|0|0|1|
+|1|1|1|1|1|
+
+Example: 0101 + 0011. Bit 0: 1+1 gives S0=0,C1=1; bit 1: 0+1+1 gives S1=0,C2=1; bit 2: 1+0+1 gives S2=0,C3=1; bit 3: 0+0+1 gives S3=1,C4=0. The five-bit unsigned result C4S3S2S1S0 is 01000.

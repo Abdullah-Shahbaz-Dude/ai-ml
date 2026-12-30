@@ -6,52 +6,22 @@ order: 601
 
 ## 6.1 Network as a System
 
-A computer network is a system of linked devices and computers that may exchange data and operate together. Networks can range from small, Local Area Network (LANs, Local Area Networks) to large area network, WANs, including the Internet. Networks are arranged of various elements that work together to facilitate communication depicted in Figure 6.1.
+A computer network connects devices so they can exchange data and share resources. Nodes are the devices, links are physical cables or wireless connections, and networking devices help move data between them. A local network can connect a few computers; the Internet interconnects many networks.
 
-**Figure 6.1:** Network Diagram
+![Office computers, server and printer connect through a switch and router; wireless devices connect through an access point](/academy/9th/computer/06-introduction-to-computer-networks/figures/office-network.svg)
 
-**The primary components include:**
+A switch forwards link-layer frames inside a network; a router directs IP packets between networks. A home router may combine several functions, including a switch and wireless access point.
 
-- **Nodes:** Devices that are connected to the network, such as computers, smartphones, and printers.
-- **Links:** The connections between nodes, which can be wired (like Ethernet cables) or wireless (like Wi-Fi).
-- **Switches:** Devices that connect multiple nodes within a network to forward data.
-- **Routers:** Devices that connect different networks and direct data packets between them.
+For example, when an office computer sends a file to another computer on the same Ethernet network, network software divides the data into suitable units. The switch learns source MAC addresses and uses a known destination MAC address to forward the frame toward the corresponding port. The receiving system reconstructs the data as the protocols require.
 
-**Did You Know**
-
-The Internet is the largest network, connecting all the networks worldwide!
-
-**Example of Using Switches**
-
-- Imagine a file transfer in an office network. You send a file from your computer to a colleague's computer in another room.
-- The file is split into packets, and each packet has the destination MAC address (your colleague's computer).
-- The packets are sent to a network switch.
-- The switch examines the Media Access Control address and forwards the packets only to the port where your colleague's computer is connected.
-- Once all packets are received, your colleague's computer reassembles them into the original file.
-
-**Example: Air Travel System**
-
-Think of sending people via air travel. Here's how it relates:
-
-- When traveling, passengers (data) might be split into groups (packets) and assigned different flights (paths). In packet switching each group has a ticket with the final destination (IP address).
-- These groups might take different routes, through various airports (routers), to reach the final destination.
+The textbook compares packet movement through networks to groups of passengers traveling through airports: routes may differ, and routers move packets toward their destination.
 
 ### 6.1.1 Objectives of Computer Networks
 
-The primary objective of computer network is to enable resource sharing, data communication and collaboration:
+Resource sharing lets multiple computers use resources such as printers and storage. Data communication supports messages, email and video calls. Connectivity and collaboration allow people to work together on shared documents and access authorized services remotely.
 
-1. **Resource Sharing:** Computer networks allow devices to share resources, such as printers and storage, reducing costs and improving efficiency.
+:::practice-question{group="questions-multiple-choice" number="1"}
 
-   **Example:** In an office network, multiple computers can share a single printer, reducing the need for multiple printers.
 
-2. **Data Communication:** Networks facilitate data transfer, enabling communication through emails, instant messaging, and video conferencing.
 
-   **Example:** Employees in different locations can collaborate through video conferencing tools like Zoom or Microsoft Teams.
-
-3. **Connectivity and Collaboration:** Networks connect devices, allowing for remote access and collaboration, improving productivity and flexibility.
-
-   **Example:** A team can work on a shared document in real-time using cloud-based services like Google Drive.
-
-**Did You Know**
-
-The World Wide Web (WWW) was invented by Tim Berners-Lee in 1989, revolutionizing how we access and share information.
+:::practice-question{group="questions-long" number="1"}
