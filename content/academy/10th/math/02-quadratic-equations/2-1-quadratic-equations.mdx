@@ -47,11 +47,13 @@ For example, the following equations are quadratic equations:
 (iii) $3y^2 - 6y + 3 = 0$
 
 > **Note**  
-> If $a, b, c \in R, a \neq 0$ and $b \neq 0$, then equation $ax^2 + bx + c = 0$ is called the standard form of the quadratic equation in $x$.  
+> If $a, b, c \in R, a \neq 0$, then equation $ax^2 + bx + c = 0$ is called the standard form of the quadratic equation in $x$.  
 > If $a = 0$, the equation $ax^2 + bx + c = 0$ becomes $bx + c = 0$ which is a linear equation.  
 > If $b = 0$, the equation $ax^2 + bx + c = 0$ becomes $ax^2 + c = 0$ which is pure quadratic equation.
 
 ### 2.1.1 Solution of Quadratic Equation of the Form $ax^2 + bx + c = 0$, where $a, b, c \in R$ and $a \neq 0$
+
+:::practice-question{group="exercise-2-1" number="1"}
 
 #### a Factorization Method
 
@@ -62,6 +64,8 @@ If $(x + l)(x + m) = 0$, then $x + l = 0$ or $x + m = 0$, where $l, m \in R$. Th
 #### Example 1
 
 Solve by factorization method: $x^2 + \dfrac{7}{3}x = 2$
+
+:::question-visual{src="/academy/10th/math/02-quadratic-equations/figures/example-1-setup.svg" alt="Example 1 prompt setup without its answer."}
 
 **Solution** $x^2 + \dfrac{7}{3}x = 2$
 
@@ -95,6 +99,8 @@ Hence, solution set is $\left\{-3, \dfrac{2}{3}\right\}$.
 
 Solve by factorization method: $\dfrac{2x - 3}{2} = \dfrac{4x - 6}{x}, x \neq 0$.
 
+:::question-visual{src="/academy/10th/math/02-quadratic-equations/figures/example-2-setup.svg" alt="Example 2 prompt setup without its answer."}
+
 **Solution** $\dfrac{2x - 3}{2} = \dfrac{4x - 6}{x}$
 
 $\dfrac{2x(2x - 3)}{2} = \dfrac{(2x)(4x - 6)}{x}$ [Multiplying both sides by LCM of the denominators. i.e., $2x$ to eliminate denominator]
@@ -115,11 +121,19 @@ $x = \dfrac{3}{2}$ or $x = 4$
 
 Hence, solution set is $\left\{\dfrac{3}{2}, 4\right\}$.
 
+:::practice-question{group="exercise-2-1" number="2"}
+
 #### b Solution of a Quadratic Equation by Completing Square Method
+
+![An area model showing the missing corner](/academy/10th/math/02-quadratic-equations/figures/completing-square-area.svg)
+
+The two equal strips each have area $hx$. Adding the missing corner $h^2$ finishes a square of side $x+h$. This is why we add the square of half the linear coefficient. The algebraic identity works for every real $h$, even when the area picture is not literal.
 
 #### Example 3
 
 Solve by completing square method: $3x^2 - 32 = -10x$
+
+:::question-visual{src="/academy/10th/math/02-quadratic-equations/figures/example-3-setup.svg" alt="Example 3 prompt setup without its answer."}
 
 **Solution** $3x^2 - 32 = -10x$
 
@@ -161,8 +175,10 @@ Hence, solution set is $\left\{2, -5\dfrac{1}{3}\right\}$.
 > (ii) $2x^2 - 7x = -20$
 
 > **Challenge!**  
-> The square of every real quantity is non-negative and therefore greater than zero. Thus, $(a - b)^2$ is non-negative i.e., $a^2 - 2ab + b^2 \ge 0$. Do you agree:  
-> $\dfrac{x + y}{2} > \sqrt{xy}$
+> The square of every real quantity is nonnegative; it may equal zero. For nonnegative $x,y$, the arithmetic mean is at least the geometric mean. Thus, $(a - b)^2$ is non-negative i.e., $a^2 - 2ab + b^2 \ge 0$. Do you agree:  
+> $\dfrac{x + y}{2} \ge \sqrt{xy}$
+
+:::practice-question{group="exercise-2-1" number="3"}
 
 #### c Solution of a Quadratic Equation by Quadratic Formula
 
@@ -211,6 +227,8 @@ This is the quadratic formula.
 
 Solve by using quadratic formula: $3x^2 + 7x - 6 = 0$.
 
+:::question-visual{src="/academy/10th/math/02-quadratic-equations/figures/example-4-setup.svg" alt="Example 4 prompt setup without its answer."}
+
 **Solution** $3x^2 + 7x - 6 = 0$ (given)
 
 $ax^2 + bx + c = 0$ (standard form)
@@ -240,9 +258,11 @@ Hence, solution set is $\left\{\dfrac{2}{3}, -3\right\}$
 > **Activity**  
 > A rectangular garden is in front of Kiran's house, whose dimensions are $(2k + 4)$ metres and $k$ metres. A smaller rectangular portion of the garden of dimensions $k$ metres and $2$ metres is levelled. Find the area of unlevelled portion of the garden.
 
+:::practice-question{group="exercise-2-1" number="4"}
+
 #### d Solution of Quadratic Equation by Graphs
 
-To solve the quadratic equation graphically means to find the points where the graph of quadratic equation crosses the $x$-axis. The $x$-values of these points are the solution of the quadratic equation. If the coefficient of $x^2$ in the quadratic equation is positive, then the graph will be $\cup$ shaped and if the coefficient of $x^2$ in quadratic equation is negative, then the graph will be $\cap$ shaped. To sketch the graph of quadratic function, we find its vertex by completing square method. $a(x - h)^2 + k$ is called the vertex form of quadratic function having vertex $(h, k)$ and $a$ is the coefficient of $x^2$.
+To solve the quadratic equation graphically means to find the points where the graph of the quadratic function intersects (or touches) the $x$-axis. The $x$-values of these points are the solution of the quadratic equation. If the coefficient of $x^2$ in the quadratic equation is positive, then the graph will be $\cup$ shaped and if the coefficient of $x^2$ in quadratic equation is negative, then the graph will be $\cap$ shaped. To sketch the graph of quadratic function, we find its vertex by completing square method. $a(x - h)^2 + k$ is called the vertex form of quadratic function having vertex $(h, k)$ and $a$ is the coefficient of $x^2$.
 
 > **? Do you know?**  
 > The graph of a quadratic function is called parabola.
@@ -251,6 +271,8 @@ To solve the quadratic equation graphically means to find the points where the g
 
 (i) Sketch and interpret the graph of quadratic function $y = 2x^2 - x - 10$.  
 (ii) Solve the quadratic equation $2x^2 - x - 10 = 0$ graphically.
+
+:::question-visual{src="/academy/10th/math/02-quadratic-equations/figures/example-5-setup.svg" alt="Example 5 prompt setup without its answer."}
 
 **Solution** (i) Let us sketch the graph of $y = 2x^2 - x - 10$.
 
@@ -268,7 +290,7 @@ Compare it with $y = a(x - h)^2 + k$. So, the vertex is $(0.25, -10.13)$. To ske
 | --- | --- | --- | --- | --- |
 | $y$ | $5$ | $-7$ | $-9$ | $-4$ |
 
-*[Graph of parabola opening upwards with vertex at $(0.25, -10.13)$]*  
+![Original quadratic graph with roots and vertex](/academy/10th/math/02-quadratic-equations/figures/example-5-solution.svg)  
 **Figure 2.1**
 
 By plotting the points and vertex, graph is sketched above. The graph of the given quadratic function $y = 2x^2 - x - 10$ opens upwards and it intersects the $x$-axis at $(-2, 0)$ and $(2.5, 0)$.
@@ -280,28 +302,5 @@ Hence, solution set is $\{2.5, -2\}$.
 > **Remember!**  
 > For finding the solution of quadratic equation $ax^2 + bx + c = 0$ graphically, first of all we draw the graph of quadratic function $y = ax^2 + bx + c$.
 
-## EXERCISE 2.1
 
-1. Write the following quadratic equations in standard form:  
-   (i) $3x - 1 = 2x^2$ (ii) $2x(x + 1) = 4(2x + 3)$  
-   (iii) $2x^2 - 4x = 4x + 7$ (iv) $4(3x - 2) = 9x^2$  
-   (v) $2x + \dfrac{1}{x} = 5 - \dfrac{1}{x}, x \neq 0$ (vi) $\dfrac{6x + 6}{20 - x} = \dfrac{1}{x}, x \neq 0, 20$
-
-2. Solve the following quadratic equations by factorization method:  
-   (i) $x^2 - x - 6 = 0$ (ii) $x^2 + 3x - 28 = 0$  
-   (iii) $6x^2 + 13x - 5 = 0$ (iv) $x^2 - \dfrac{3}{2}x = \dfrac{9}{2}$  
-   (v) $\dfrac{3x - 8}{x - 2} = \dfrac{5x - 2}{x + 5}, x \neq 2, -5$ (vi) $\dfrac{1}{x - 1} - \dfrac{1}{x + 3} = \dfrac{1}{35}, x \neq 1, -3$
-
-3. Solve the following quadratic equations by completing square method:  
-   (i) $2x^2 + 5x + 2 = 0$ (ii) $x^2 + x = 42$  
-   (iii) $12x^2 + 7x = 12$ (iv) $\dfrac{x + 3}{2x - 7} = \dfrac{2x - 1}{x - 3}, x \neq \dfrac{7}{2}, 3$  
-   (v) $\dfrac{1}{1 + x} - \dfrac{1}{3 - x} = \dfrac{6}{35}, x \neq -1, 3$ (vi) $\dfrac{3x - 1}{4x + 7} = 1 - \dfrac{6}{x + 7}, x \neq \dfrac{-7}{4}, -7$
-
-4. Use quadratic formula to solve the following equations:  
-   (i) $2x^2 - 5x + 3 = 0$ (ii) $2x^2 - 7x - 15 = 0$  
-   (iii) $2x^2 + 7x = 15$ (iv) $x^2 + 11 = 7x$  
-   (v) $\dfrac{x + 4}{x - 4} + \dfrac{x - 2}{x - 3} = 6\dfrac{1}{3}, x \neq 4, 3$ (vi) $\dfrac{3x - 3}{x + 1} = \dfrac{2x - 1}{x - 1}, x \neq -1, 1$
-
-5. Solve the following quadratic equations graphically:  
-   (i) $x^2 - 3x - 18 = 0$ (ii) $x^2 - 5x - 14 = 0$  
-   (iii) $2x^2 + 13x + 6 = 0$ (iv) $4x^2 + 12x - 27 = 0$
+:::practice-question{group="exercise-2-1" number="5"}

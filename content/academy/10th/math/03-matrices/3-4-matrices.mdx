@@ -6,6 +6,8 @@ order: 7
 
 ## 3.4 Multiplication of Matrices
 
+![Row and column multiplication using shopping quantities](/academy/10th/math/03-matrices/figures/row-column-product.svg)
+
 A matrix $A$ is said to be conformable for multiplication with a matrix $B$ if the number of columns of $A$ is equal to the number of rows of $B$.
 
 Thus, if $A$ and $B$ are given two matrices of order $m$-by-$n$ and $n$-by-$p$ respectively, then the product of matrices $A$ and $B$ is denoted by $AB$ and its order will be $m$-by-$p$.
@@ -72,10 +74,29 @@ For example, $A = \begin{bmatrix} 9 & 7 \\ 4 & 3 \end{bmatrix}, B = \begin{bmatr
 
 Now, $AB = \begin{bmatrix} 9 & 7 \\ 4 & 3 \end{bmatrix} \begin{bmatrix} 2 & 6 \\ 5 & 8 \end{bmatrix}$
 
+#### Example 4
+
+If $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ and $B=\begin{bmatrix}l&m\\n&p\end{bmatrix}$, find (i) $AB$, (ii) $BA$, if possible.
+
+:::question-visual{src="/academy/10th/math/03-matrices/figures/example-4-setup.svg" alt="Original problem setup without its answer."}
+
+**Solution**
+
+Both products are defined because the inner dimensions are 2.
+
+$$AB=\begin{bmatrix}al+bn&am+bp\\cl+dn&cm+dp\end{bmatrix}$$
+
+$$BA=\begin{bmatrix}la+mc&lb+md\\na+pc&nb+pd\end{bmatrix}$$
+
+These are generally different: multiplication is not generally commutative.
+
+
 #### Example 5
 
 If $A = \begin{bmatrix} 2 & 0 \\ 5 & -3 \end{bmatrix}, B = \begin{bmatrix} -2 \\ 1 \end{bmatrix}$, then find:  
 (i) $AB$, if possible. (ii) $BA$, if possible.
+
+:::question-visual{src="/academy/10th/math/03-matrices/figures/example-5-setup.svg" alt="Original problem setup without its answer."}
 
 **Solution** (i) Number of columns in matrix $A = 2$
 
@@ -222,18 +243,10 @@ $= \begin{bmatrix} 2 + 0 & 3 + 0 \\ 0 + 4 & 0 + 1 \end{bmatrix} = \begin{bmatrix
 
 Hence, $I$ is multiplicative identity of a matrix $A$.
 
-## EXERCISE 3.4
+:::practice-question{group="exercise-3-4" number="1"}
 
-1. Find $AB$ and $BA$, if possible.  
-   (i) $A = \begin{bmatrix} 1 & 2 \\ -1 & 0 \end{bmatrix}, B = \begin{bmatrix} 3 & 2 \\ 1 & -1 \end{bmatrix}$ (ii) $A = [1 \quad -2], B = \begin{bmatrix} 3 \\ -4 \end{bmatrix}$  
-   (iii) $A = \begin{bmatrix} 4 \\ 4 \end{bmatrix}, B = [2 \quad 5]$ (iv) $A = \begin{bmatrix} 1 & 2 \\ -1 & 1 \\ 3 & 0 \end{bmatrix}, B = \begin{bmatrix} -1 & 4 & 1 \\ 2 & 3 & 1 \end{bmatrix}$  
-   (v) $A = \begin{bmatrix} 1 & 2 & 2 \\ 3 & 1 & 1 \end{bmatrix}, B = \begin{bmatrix} 1 & 5 \\ 2 & 4 \\ 1 & 6 \end{bmatrix}$
+:::practice-question{group="exercise-3-4" number="2"}
 
-2. Verify each statement, using $A = \begin{bmatrix} 5 & 1 \\ -1 & 4 \end{bmatrix}, B = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$ and $C = \begin{bmatrix} 5 & 1 \\ 1 & 4 \end{bmatrix}$.  
-   (i) $AB \neq BA$ (ii) $A(B - C) = AB - AC$  
-   (iii) $A(BC) = (AB)C$ (iv) $(BC)^t = C^t B^t$  
-   (v) $(B + C)A = BA + CA$
+:::practice-question{group="exercise-3-4" number="3"}
 
-3. If $\begin{bmatrix} 4 & a \\ b & 3 \end{bmatrix} \begin{bmatrix} 6 \\ 6 \end{bmatrix} = \begin{bmatrix} 6 \\ 6 \end{bmatrix}$, then find the values of $a$ and $b$.
-
-4. If $\begin{bmatrix} x & 1 \\ y & 2 \end{bmatrix} \begin{bmatrix} 1 & 0 \\ 3 & -1 \end{bmatrix} = \begin{bmatrix} 7 & -1 \\ 4 & -2 \end{bmatrix}$, then find the values of $x$ and $y$.
+:::practice-question{group="exercise-3-4" number="4"}

@@ -2,8 +2,131 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Content coming soon for Exercise 3.5.",
-      "parts": []
+      "statement": "Find the values of each of the determinant.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\begin{vmatrix} 10 & 5 \\\\ 4 & 6 \\end{vmatrix}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\begin{vmatrix} -5 & 8 \\\\ -3 & -7 \\end{vmatrix}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\begin{vmatrix} 3 & 8 \\\\ 0 & 2 \\end{vmatrix}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-5-q1-setup.svg",
+        "alt": "exercise-3-5 Question 1 given matrices or quantities, without the solution."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Find whether the following matrices are singular or non-singular. $A = \\begin{bmatrix} 5 & 3 \\\\ 3 & 2 \\end{bmatrix}, B = \\begin{bmatrix} 7 & 21 \\\\ 2 & 6 \\end{bmatrix}, C = \\begin{bmatrix} 13 & 5 \\\\ 7 & 3 \\end{bmatrix}, D = \\begin{bmatrix} 2 & 0 \\\\ 0 & 0 \\end{bmatrix}$",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-5-q2-setup.svg",
+        "alt": "exercise-3-5 Question 2 given matrices or quantities, without the solution."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Find the value of $x$ when $A = \\begin{bmatrix} x & 6 \\\\ 5 & 15 \\end{bmatrix}$ is a singular matrix.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-5-q3-setup.svg",
+        "alt": "exercise-3-5 Question 3 given matrices or quantities, without the solution."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Find the adjoint of the following matrices: $A = \\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}, B = \\begin{bmatrix} 5 & -2 \\\\ 3 & 7 \\end{bmatrix}, C = \\begin{bmatrix} -3 & 5 \\\\ -3 & 2 \\end{bmatrix}$",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-5-q4-setup.svg",
+        "alt": "exercise-3-5 Question 4 given matrices or quantities, without the solution."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Find multiplicative inverse of the following matrices:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\begin{bmatrix} 5 & 0 \\\\ 0 & 5 \\end{bmatrix}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\begin{bmatrix} -4 & 8 \\\\ 7 & 2 \\end{bmatrix}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\begin{bmatrix} 40 & 8 \\\\ 5 & 2 \\end{bmatrix}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\begin{bmatrix} 3 & 5 \\\\ 5 & -3 \\end{bmatrix}$"
+        },
+        {
+          "label": "v",
+          "text": "$\\begin{bmatrix} 10 & 8 \\\\ 3 & 3 \\end{bmatrix}$"
+        },
+        {
+          "label": "vi",
+          "text": "$\\begin{bmatrix} -2 & -3 \\\\ 4 & 5 \\end{bmatrix}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-5-q5-setup.svg",
+        "alt": "exercise-3-5 Question 5 given matrices or quantities, without the solution."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "If $A = \\begin{bmatrix} 5 & -3 \\\\ 2 & -1 \\end{bmatrix}$, then find $A^{-1}$ and prove that $AA^{-1} = A^{-1}A = I$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-5-q6-setup.svg",
+        "alt": "exercise-3-5 Question 6 given matrices or quantities, without the solution."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Show that the following matrices are multiplicative inverse of each other.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\begin{bmatrix} 2 & -1 \\\\ -3 & 2 \\end{bmatrix}, \\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\begin{bmatrix} 4 & 15 \\\\ 2 & 8 \\end{bmatrix}, \\begin{bmatrix} 4 & -\\dfrac{15}{2} \\\\ -1 & 2 \\end{bmatrix}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-5-q7-setup.svg",
+        "alt": "exercise-3-5 Question 7 given matrices or quantities, without the solution."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "Prove that $(AB)^{-1} = B^{-1}A^{-1}$, if",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A = \\begin{bmatrix} -3 & -2 \\\\ 5 & 6 \\end{bmatrix}, B = \\begin{bmatrix} 2 & -1 \\\\ -3 & 2 \\end{bmatrix}$"
+        },
+        {
+          "label": "ii",
+          "text": "$A = \\begin{bmatrix} 1 & 2 \\\\ 8 & 0 \\end{bmatrix}, B = \\begin{bmatrix} 0 & -1 \\\\ 5 & 2 \\end{bmatrix}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-5-q8-setup.svg",
+        "alt": "exercise-3-5 Question 8 given matrices or quantities, without the solution."
+      }
     }
   ]
 }

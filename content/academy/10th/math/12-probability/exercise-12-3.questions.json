@@ -2,8 +2,101 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Content coming soon for Exercise 12.3.",
-      "parts": []
+      "statement": "Two numbers are randomly chosen from $1$ to $10$ with replacement. Find the probability that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "both are prime"
+        },
+        {
+          "label": "ii",
+          "text": "their product is even"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-3-q1.svg",
+        "alt": "Two choices from 1–10; original question setup."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "One letter is chosen from the word PUNJAB and another from LAHORE. What is the probability that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "both are vowels"
+        },
+        {
+          "label": "ii",
+          "text": "one is consonant and other is vowel"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-3-q2.svg",
+        "alt": "Letters in the two words; original question setup."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "A single dice is rolled twice. Find the probability that one roll is a multiple of $3$ and the other is a $5$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-3-q3.svg",
+        "alt": "Two successive die rolls; original question setup."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Two dice are rolled. Find the probability of getting an odd number on one and a multiple of $2$ on other.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-3-q4.svg",
+        "alt": "Odd and even on two dice; original question setup."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "From a pack of well shuffled cards, two cards are drawn at random one by one with replacement. Find the probability that the first is heart and second is king.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-3-q5.svg",
+        "alt": "Two cards with replacement; original question setup."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "If two cards are selected from a standard deck of $52$ cards without replacement, find the probability that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Both are black."
+        },
+        {
+          "label": "ii",
+          "text": "Both are queens."
+        },
+        {
+          "label": "iii",
+          "text": "Both are spades."
+        },
+        {
+          "label": "iv",
+          "text": "Both are diamonds."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-3-q6.svg",
+        "alt": "Two cards without replacement; original question setup."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Saleem draws two cards one by one without replacement from a well shuffled pack of $52$ playing cards. What is the probability that first card is jack and the second card is queen.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-3-q7.svg",
+        "alt": "Jack then queen; original question setup."
+      }
     }
   ]
 }

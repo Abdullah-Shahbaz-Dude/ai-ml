@@ -2,8 +2,212 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Content coming soon for Exercise 12.1.",
-      "parts": []
+      "statement": "Find the sample space for tossing three coins using tree diagram.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q1.svg",
+        "alt": "Three coins; original question setup."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "A teacher randomly selects one boy and one girl from a group of $2$ boys (Hamid, Ahmad) and $2$ girls (Zainab, Samia). Draw a tree diagram and list the sample space for all possible outcomes.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q2.svg",
+        "alt": "Two choices at each selection; original question setup."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "If $A$ is an event of a random experiment such that $P(A):P(\\bar A)=17:15$ and $n(S)=640$, then find:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$P(\\bar A)$"
+        },
+        {
+          "label": "ii",
+          "text": "$n(A)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q3.svg",
+        "alt": "Probability ratio 17 : 15; original question setup."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "A coin is tossed thrice. What is the probability of getting two consecutive tails?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q4.svg",
+        "alt": "Three fair coins; original question setup."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "A dice is rolled and coin is tossed together.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Find sample space by drawing possibility diagram."
+        },
+        {
+          "label": "ii",
+          "text": "Find sample space by sketching tree diagram."
+        },
+        {
+          "label": "iii",
+          "text": "What is a probability of getting a tail and an even number?"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q5.svg",
+        "alt": "Die and coin; original question setup."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Two unbiased dice are rolled once.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Find sample space by sketching tree diagram."
+        },
+        {
+          "label": "ii",
+          "text": "Find sample space by drawing possibility diagram."
+        },
+        {
+          "label": "iii-a",
+          "text": "Find the probability of getting (a) same number on both dice."
+        },
+        {
+          "label": "iii-b",
+          "text": "(b) the product as a prime number."
+        },
+        {
+          "label": "iii-c",
+          "text": "(c) the sum as an even number."
+        },
+        {
+          "label": "iii-d",
+          "text": "(d) the sum as 13."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q6.svg",
+        "alt": "Two unbiased dice; original question setup."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Three fair coins are tossed together. Find the probability of getting:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "all tails"
+        },
+        {
+          "label": "ii",
+          "text": "at least one head"
+        },
+        {
+          "label": "iii",
+          "text": "at most two tails"
+        },
+        {
+          "label": "iv",
+          "text": "2 heads"
+        },
+        {
+          "label": "v",
+          "text": "at most 2 heads"
+        },
+        {
+          "label": "vi",
+          "text": "no head"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q7.svg",
+        "alt": "Three fair coins; original question setup."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "A bag contains $4$ red balls, $5$ white balls, $6$ green balls and $3$ black balls. Ali draws a ball at random from the bag. Find the probability that the ball drawn is:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "white"
+        },
+        {
+          "label": "ii",
+          "text": "red"
+        },
+        {
+          "label": "iii",
+          "text": "not white"
+        },
+        {
+          "label": "iv",
+          "text": "not black"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q8.svg",
+        "alt": "Bag of eighteen balls; original question setup."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "A number is selected at random from the set of whole numbers $1$ to $15$, both inclusive. Find the probability that the number selected is:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "odd"
+        },
+        {
+          "label": "ii",
+          "text": "a multiple of $5$"
+        },
+        {
+          "label": "iii",
+          "text": "the square of $2$"
+        },
+        {
+          "label": "iv",
+          "text": "prime"
+        },
+        {
+          "label": "v",
+          "text": "$20$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q9.svg",
+        "alt": "Numbers 1–15; original question setup."
+      }
+    },
+    {
+      "number": 10,
+      "statement": "If the probability of an event $A$ is $7/10$, then find the probability of the event \"not $A$\".",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q10.svg",
+        "alt": "Event and complement; original question setup."
+      }
+    },
+    {
+      "number": 11,
+      "statement": "A dice is rolled twice. Find the probability of having a number greater than $4$ on each roll.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-1-q11.svg",
+        "alt": "Two successive die rolls; original question setup."
+      }
     }
   ]
 }

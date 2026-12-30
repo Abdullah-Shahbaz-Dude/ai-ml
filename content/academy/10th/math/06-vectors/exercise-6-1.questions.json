@@ -2,8 +2,217 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Content coming soon for Exercise 6.1.",
-      "parts": []
+      "statement": "Name the quadrant in which each point lies.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$(4, 3)$"
+        },
+        {
+          "label": "ii",
+          "text": "$(5, -4)$"
+        },
+        {
+          "label": "iii",
+          "text": "$(-6, 2)$"
+        },
+        {
+          "label": "iv",
+          "text": "$(-4, -4)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q1-setup.svg",
+        "alt": "Question 1 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Plot the following points on the coordinate plane:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A(3, -3)$"
+        },
+        {
+          "label": "ii",
+          "text": "$B(-3, 3)$"
+        },
+        {
+          "label": "iii",
+          "text": "$C(5, 7)$"
+        },
+        {
+          "label": "iv",
+          "text": "$D(-2, -4)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q2-setup.svg",
+        "alt": "Question 2 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Name the tail and tip of the following vectors:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Vector (i) in the supplied exercise diagram."
+        },
+        {
+          "label": "ii",
+          "text": "Vector (ii) in the supplied exercise diagram."
+        },
+        {
+          "label": "iii",
+          "text": "Vector (iii) in the supplied exercise diagram."
+        },
+        {
+          "label": "iv",
+          "text": "Vector (iv) in the supplied exercise diagram."
+        },
+        {
+          "label": "v",
+          "text": "Vector (v) in the supplied exercise diagram."
+        },
+        {
+          "label": "vi",
+          "text": "Vector (vi) in the supplied exercise diagram."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q3-setup.svg",
+        "alt": "Question 3 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Write the vector $AB$ in the form of $x\\underline{i} + y\\underline{j}$:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$A(1, -7), B(-2, 4)$"
+        },
+        {
+          "label": "ii",
+          "text": "$A(8, 9), B(12, 3)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q4-setup.svg",
+        "alt": "Question 4 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Find the magnitude of the $\\underline{a}$:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\underline{a} = -3\\underline{i} + 2\\underline{j}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\underline{a} = 4\\underline{i} - 3\\underline{j}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\underline{a} = \\dfrac{1}{2}\\underline{i} + \\dfrac{3}{2}\\underline{j}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q5-setup.svg",
+        "alt": "Question 5 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Find a unit vector in the direction of the vector given below:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\underline{a} = -4\\underline{i} + 5\\underline{j}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\underline{a} = 6\\underline{i} + 8\\underline{j}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\underline{a} = \\dfrac{1}{\\sqrt{6}}\\underline{i} + \\dfrac{1}{\\sqrt{6}}\\underline{j}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\underline{a} = \\dfrac{1}{2}\\underline{i} - \\dfrac{3}{4}\\underline{j}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q6-setup.svg",
+        "alt": "Question 6 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "If $\\underline{a} = 5\\underline{i} - 7\\underline{j}, \\underline{b} = -\\underline{i} - \\underline{j}$ and $\\underline{c} = 2\\underline{i} + 3\\underline{j}$, then find unit vector parallel to $\\underline{a} + \\underline{b} - 3\\underline{c}$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q7-setup.svg",
+        "alt": "Question 7 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "If $\\underline{a} = 3\\underline{i} - \\underline{j}, \\underline{b} = -2\\underline{i} + 4\\underline{j}$ and $\\underline{c} = \\underline{i} + 2\\underline{j}$, then find unit vector parallel to $3\\underline{a} - 2\\underline{c} + 4\\underline{b}$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q8-setup.svg",
+        "alt": "Question 8 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "Which of the following vectors are parallel?",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$\\underline{a} = 6\\underline{i} + \\underline{j}, \\underline{b} = 12\\underline{i} + 2\\underline{j}$"
+        },
+        {
+          "label": "ii",
+          "text": "$\\underline{a} = -2\\underline{i} + 3\\underline{j}, \\underline{b} = 6\\underline{i} - 9\\underline{j}$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\underline{a} = 5\\underline{i} - 4\\underline{j}, \\underline{b} = 6\\underline{i} - 3\\underline{j}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\underline{a} = 3\\underline{i} - 7\\underline{j}, \\underline{b} = 6\\underline{i} - 14\\underline{j}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q9-setup.svg",
+        "alt": "Question 9 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 10,
+      "statement": "Find a vector thrice in length of $3\\underline{i} - 2\\underline{j}$, but opposite in direction.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q10-setup.svg",
+        "alt": "Question 10 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 11,
+      "statement": "Find two vectors that are double in magnitude of $3\\underline{i} - 5\\underline{j}$, one in the same direction of it and other in its opposite direction.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/06-vectors/figures/exercise-6-1-q11-setup.svg",
+        "alt": "Question 11 original setup, no answer shown."
+      }
     }
   ]
 }

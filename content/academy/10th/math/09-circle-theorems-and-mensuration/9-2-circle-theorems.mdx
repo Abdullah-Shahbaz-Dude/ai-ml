@@ -1,176 +1,57 @@
 ---
-title: "9.2 Area of Sector and Arc Length"
-description: "Arc length and sector area; EXERCISE 9.2 and REVIEW EXERCISE 9."
+title: "9.2 Area of Sector and Arc Length of a Circle"
+description: "Arc length and sector area using radian measure."
 order: 3
 ---
 
 ## 9.2 Area of Sector and Arc Length of a Circle
 
-### 9.2.1 Arc Length and Area of Sector
+![Sector geometry](/academy/10th/math/09-circle-theorems-and-mensuration/figures/arc-sector.svg)
 
-Let $\ell$ be the length of a circular arc $AB$ of a circle of radius $r$ and $\theta$ be its central angle measure in radians. Then
+### 9.2.1 Arc length
 
-Ratio of $\ell$ to the circumference $2\pi r$ = Ratio of $\theta$ to $2\pi$
+The central angle controls what fraction of the whole circle is covered. For a radian angle $\theta$, that fraction is $\theta/(2\pi)$. Multiply by the whole circumference:
 
-or $\ell : 2\pi r = \theta : 2\pi$
+$$\ell=\frac{\theta}{2\pi}(2\pi r)=r\theta.$$
 
-or $\dfrac{\ell}{2\pi r} = \dfrac{\theta}{2\pi}$
+Convert degrees to radians before using this formula: $\theta_{rad}=\theta_{deg}\pi/180$.
 
-$\ell = \dfrac{\theta}{2\pi} \times 2\pi r$
+### 9.2.2 Area of a sector
 
-$\ell = r\theta$ , where $\theta$ is in radian.
+The sector is bounded by two radial segments and an arc. Its area equals the same fraction of the disk area.
 
-### 9.2.2 Area of a Sector
+$$A=\frac{\theta}{2\pi}(\pi r^2)=\frac12r^2\theta.$$
 
-A sector of a circle is a region bounded by two radii and corresponding arc.
-
-A slice of Pizza and region between the hands of a watch are examples of a sector of circle.
-
-A pair of radii divides the circle into two regions namely major sector and minor sector.
-
-The area of a sector of a circular region of radius $r$ is $r^2\theta$ where $\theta$ is the central angle and it is measured in radians.
-
-**Proof:** As shown in adjoining figure,
-
-$\dfrac{\text{Area of sector}}{\text{Area of circle}} = \dfrac{\text{Central angle of sector}}{\text{Complete angle in circle}}$
-
-$\dfrac{A}{\pi r^2} = \dfrac{\theta}{2\pi}$
-
-$A = \dfrac{\pi r^2 \theta}{2\pi}$
-
-$\Rightarrow$ Area of sector $= \dfrac{1}{2}r^2\theta$, where $\theta$ is in radians.
-
-> **Note**  
-> $A = \dfrac{1}{2}r^2\theta$  
-> $\because \ell = r\theta$  
-> So, $A = \dfrac{1}{2}r(r\theta)$  
-> $A = \dfrac{1}{2}r\ell$
+Substitute $\ell=r\theta$ to obtain $A=\frac12r\ell$. The perimeter is $2r+\ell$; distinguish this from arc length alone. These relations work for minor and major sectors with radians between 0 and $2\pi$.
 
 #### Example 9
 
 Find the area of sector of a circle having central angle $60^\circ$ and radius $7$ cm. Also find the length of the arc.
 
-**Solution** Here $\theta = 60^\circ = \dfrac{60 \times \pi}{180} = 1.047$ rad, $r = 7$ cm
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-9.svg" alt="Original problem setup showing known information before the solution."}
 
-Area of sector $= \dfrac{1}{2}r^2\theta$
+**Solution**
 
-$= \dfrac{1}{2}(7)^2(1.047)$
-
-$= \dfrac{1}{2}(49)(1.047) = 25.65 \text{ cm}^2$
-
-Length of arc $AB = r\theta$
-
-$= (7)(1.047) = 7.33 \text{ cm}$
+$60^\circ=\pi/3$ rad. Arc length $\ell=7\pi/3\approx7.33$ cm; sector area $A=49\pi/6\approx25.66$ cm².
 
 #### Example 10
 
 The length of an arc and area of sector of a circle are $5$cm and $25\text{cm}^2$ respectively. Find radius and the central angle of sector.
 
-**Solution** $\ell = 5\text{cm}, A = 25\text{cm}^2, r = ?, \theta = ?$
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-10.svg" alt="Original problem setup showing known information before the solution."}
 
-As $\ell = r\theta \Rightarrow 5 = r\theta$
+**Solution**
 
-$\theta = \dfrac{5}{r}$ ......... (i)
+Since $A=r\ell/2$, $r=2A/\ell=50/5=10$ cm. Thus $\theta=\ell/r=5/10=0.5$ rad.
 
-and $A = \dfrac{1}{2}r^2\theta$
+:::practice-question{group="exercise-9-2" number="7"}
 
-$25 = \dfrac{1}{2}r^2\left(\dfrac{5}{r}\right)$ using eq. (i)
+:::practice-question{group="exercise-9-2" number="8"}
 
-$\dfrac{25 \times 2}{5} = r \Rightarrow r = 10\text{cm}$
+:::practice-question{group="exercise-9-2" number="9"}
 
-Put value of $r$ in (i), we have
+:::practice-question{group="exercise-9-2" number="10"}
 
-$\theta = \dfrac{5}{10} = \dfrac{1}{2}$ radian
+:::practice-question{group="exercise-9-2" number="11"}
 
-> **Skilled Practice!**  
-> If $\ell$ is the arc length and $r$ is the radius of the circle where $\ell = 14\text{m}, r = 4\text{m}$, then find the central angle. Also find the area of the sector of the circle.
-
-## EXERCISE 9.2
-
-1. $A, B, C$ and $D$ are points on circumference of a circle with centre at $O$ as shown in figure. Find the angle $x$.  
-   *[Diagram]*
-
-2. In the adjoining figure $m\angle BDC = 74^\circ$, find $m\angle BAC, m\angle BOC$ and $m\angle OBC$.  
-   *[Diagram]*
-
-3. Find the angles $x$ and $y$ in the following figures.  
-   (i) (ii) (iii)  
-   *[Diagrams]*
-
-4. Find the angle $x$ in the given figure.  
-   *[Diagram]*
-
-5. In a circular arch over a monument entrance, two spotlight fixtures are placed such that they each shine from two different points on the arch to the same chord $PQ$ on the base of the arch. If the angle formed at one light is $55^\circ$, what is the angle at the second light on the same side of chord $PQ$?
-
-6. A circular garden has a walking path forming a quadrilateral inscribed in it. If one angle is $87^\circ$, what is the opposite angle?
-
-7. A ferris wheel has a radius of $12$ m. If a passenger travels a distance of $18$ m along the circumference of the ferris wheel, what is the angle (in radians) swept by the passenger's position from the starting point?
-
-8. Find $\theta$, when  
-   (i) $\ell = 3 \text{ cm}, r = 2.2 \text{ cm}$ (ii) $\ell = 5.6 \text{ cm}, r = 2 \text{ cm}$
-
-9. Find $r$, when  
-   (i) $\ell = 5.5 \text{ cm}, \theta = 40^\circ 20'$ (ii) $\ell = 13 \text{ cm}, \theta = 70^\circ$
-
-10. Find $\ell$ and area of sector, when  
-    (i) $r = 1.7 \text{ cm}, \theta = 0.25 \text{ radian}$ (ii) $r = 3 \text{ cm}, \theta = 45^\circ$
-
-11. Uzma cut a pizza of radius $14$ cm into $8$ equal slices. What is the area of one slice (sector).
-
-12. The perimeter and area of a sector are $14$ cm and $10 \text{ cm}^2$ respectively. Find the radius of the circle and the central angle of the sector.
-
-## REVIEW EXERCISE 9
-
-1. Four possible answers are given for the following questions. Choose the correct answer.
-
-   (i) Tangent is a line that touches the circumference of the circle at:  
-   (a) many points (b) three points (c) two points (d) one point
-
-   (ii) __________ tangents can be drawn to a circle from a point outside the circle.  
-   (a) one (b) two (c) three (d) many
-
-   (iii) __________ tangents can be drawn to a circle from centre of the circle.  
-   (a) zero (b) one (c) two (d) three
-
-   (iv) In circle, radius and tangent are:  
-   (a) parallel (b) equal (c) perpendicular (d) zero
-
-   (v) An angle in a segment greater than a semicircle is __________ angle:  
-   (a) an acute (b) right (c) an obtuse (d) straight
-
-   (vi) The angle subtended by the arc at the centre of the circle is called:  
-   (a) acute angle (b) central angle (c) right angle (d) complete angle
-
-   (vii) What is the measure of an angle inscribed in a semi-circle?  
-   (a) $45^\circ$ (b) $60^\circ$ (c) $90^\circ$ (d) $120^\circ$
-
-   (viii) Any two angles in the same segment of the circle are:  
-   (a) supplementary (b) complementary (c) equal (d) zero
-
-   (ix) Area of the sector of the circle = __________  
-   (a) $\dfrac{1}{2}r\theta$ (b) $\dfrac{3}{2}r^2\theta$ (c) $\dfrac{1}{2}r^2\theta$ (d) $\dfrac{3}{2}r\theta$
-
-   (x) If $r = 6\text{cm}$ and $\theta = 2 \text{ radians}$, then arc length is:  
-   (a) $12 \text{ cm}$ (b) $8 \text{ cm}$ (c) $6 \text{ cm}$ (d) $3 \text{ cm}$
-
-2. In the adjoining figure, find the radius of the circle.  
-   *[Diagram]*
-
-3. Find the angles $a, b, c$ and $d$ in the given figure, if $O$ is the centre of the circle.  
-   *[Diagram]*
-
-4. Find the angles $a, b$ and $c$, if $\overleftrightarrow{ML}$ is a tangent line and $O$ is the centre of the circle.  
-   *[Diagram]*
-
-5. Find the angles marked in the given figure, where $O$ is the centre of the circle.  
-   *[Diagram]*
-
-6. Two round dining tables are arranged to touch at their edges. The radii of the two round dining tables are $10$ cm and $12$ cm. What is the distance between their centres if they touch externally?
-
-7. A circular mosaic pattern is laid on the floor beneath a modern pyramid structure. Two tiles are placed such that they both connect to the same chord $EF$ and reach two points $G$ and $H$ on the arc above $EF$. If $m\angle EGF = 65^\circ$, find $m\angle EHF$.
-
-8. A triangular frame within a semicircular gate joins the ends of the diameter to the peak. What is the angle formed at the peak?
-
-9. A circular birthday cake has a radius of $15$cm. A slice has an arc length of $10$cm. What is the area of this slice?
-
-10. A sector cut from a circle of radius $5$cm has a perimeter of $16$cm. Find area of this sector.
+:::practice-question{group="exercise-9-2" number="12"}

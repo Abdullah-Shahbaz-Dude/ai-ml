@@ -16,22 +16,22 @@ After completing this unit, the students will be able to:
 
 This unit explores the foundational principles and practical methods for calculating the probability of combined events, a critical concept in understanding uncertainty and decision-making. Students will learn to visualize and solve probability problems using sample space diagrams, possibility diagrams, tree diagrams and Venn diagrams. Emphasis will be placed on applying the addition law of probability to mutually exclusive events, situations where two outcomes cannot occur simultaneously, such as flipping a coin or choosing between left and right-hand turns. Additionally, the unit will cover the multiplication law of probability for both independent and dependent events, helping students analyze real-world scenarios like drawing cards with or without replacement and understanding outcomes in games or trade activities.
 
-> **History!**  
+> **History!**
 > The earliest exploration of probability as a science was undertaken by Girolamo Cardano (1501–1576), an Italian physician and mathematician.
 
 ## 12.1 Probability
 
 Probability helps us understand how likely something is to happen. We use it every day without even realizing it like guessing if it will rain, deciding whether to carry an umbrella or thinking about the chances of winning a game. It gives us a way to make smart guesses when we don't know for sure what will happen. Simply, probability is useful whenever we deal with uncertainty.
 
-> **Do you know?**  
-> A statistical experiment is a type of random experiment where the outcomes are numerically measured and analyzed using statistical methods.  
-> All statistical experiments are random experiments, but all random experiments are not statistical experiments.
+> **Do you know?**
+> A statistical experiment is a type of random experiment where the outcomes are numerically measured and analyzed using statistical methods.
+> Random experiments produce uncertain outcomes; statistics analyzes observed data. The fields overlap, but not every statistical study is a random experiment.
 
 ### 12.1.1 Random Experiment
 
 A random experiment is an experiment in which:
 
-(i) The set of all possible outcomes are known.  
+(i) The set of all possible outcomes are known.
 (ii) Exact outcome is not known.
 
 For example, tossing a coin, rolling a dice.
@@ -46,14 +46,17 @@ For example, when we roll a dice, the possible outcomes are the face numbers $1,
 
 Each element of a sample space is called a **sample point**.
 
+
+![Six dice faces](/academy/10th/math/12-probability/figures/sample-space.svg)
+
 ### 12.1.3 Event
 
-In a random experiment, each possible outcome is called an event. Thus, an event will be a subset of the sample space.
+An outcome is one result; an event is a subset of the sample space and can contain zero, one or several outcomes.
 
 For example, getting two heads is an event when we toss two coins.
 
-> **Remember!**  
-> Performing an experiment once is called a **trial**.  
+> **Remember!**
+> Performing an experiment once is called a **trial**.
 > When we toss a coin thrice, then each toss of a coin is a trial.
 
 | Events | Explanation | Example |
@@ -65,25 +68,28 @@ For example, getting two heads is an event when we toss two coins.
 | Exhaustive events | The collection of events whose union is the whole sample space is called exhaustive events. | When we toss a coin twice, the collection of events of getting two heads, exactly one head and no head are exhaustive events. |
 | Complementary events | The complement of an event $A$ is the event representing a collection of sample points not in $A$. It is denoted $A'$ or $A^c$ or $\bar{A}$. The event $A$ and its complement $A'$ are mutually exclusive and exhaustive. | When we toss a coin, the event 'Head' and the event 'Tail' are complementary events. |
 
-> **Remember!**  
+> **Remember!**
 > If an event $E$ consists of only one outcome, then it is called an elementary event.
 
-> **History!**  
+> **History!**
 > In 1713, Bernoulli was the first to recognize the wide-range applicability of probability in fields outside gambling.
 
 ### 12.1.4 Combined Events
 
-A combined event (or compound event) is an event that consists of two or more simple events happening together. Remember simple event is an event that has a single point of the sample space.
+A compound event contains several elementary outcomes or combines conditions using AND, OR or NOT. Remember simple event is an event that has a single point of the sample space.
 
 For example, flipping a coin twice and getting at least one head is a combined event.
 
 ### 12.1.5 Types of Combined Events
 
+
+![Four suits and 52 distinct cards](/academy/10th/math/12-probability/figures/cards-suits.svg)
+
 **a Independent Events**
 
 Two or more events are said to be independent, if the outcome of one does not affect the outcome of the other.
 
-For example, flipping a coin multiple times, each flip is independent of the others.
+For example, independently tossing a fair coin multiple times does not change the probabilities on later tosses. Independence differs from mutual exclusivity: two disjoint events with positive probabilities cannot be independent.
 
 **b Dependent Events**
 
@@ -111,19 +117,31 @@ A tree diagram is a visual representation used in probability to show all possib
 
 $S = \{1, 2, 3, 4, 5, 6\}$
 
-*[Figure 12.2]*
+
+![Six possible faces of a die](/academy/10th/math/12-probability/figures/sample-space.svg)
+
 
 (ii) When we toss two coins, then from the tree diagram (Figure 12.3), the sample space can be written as $S = \{HH, HT, TH, TT\}$
 
-*[Figure 12.3]*
+
+![Two coin branches](/academy/10th/math/12-probability/figures/two-coin-tree.svg)
+
 
 #### Example 1
 
 Express the sample space for rolling two dice using tree diagram.
 
-**Solution** When we roll two dice, since each dice contain $6$ faces marked with $1, 2, 3, 4, 5, 6$, the tree diagram will look like.
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex1.svg" alt="Original question setup for Example 1, before the solution."}
 
-Hence, the sample space can be written as
+**Solution**
+
+The first die has six possibilities and each first result has six second results. Follow every branch to obtain one ordered pair.
+
+
+![Original complete tree diagram for two dice](/academy/10th/math/12-probability/figures/two-dice-tree.svg)
+
+
+$S=\{(i,j):i,j\in\{1,2,3,4,5,6\}\}$, so $n(S)=6\times6=36$.
 
 ### 12.1.7 Sample Space Diagram
 
@@ -132,6 +150,9 @@ Sample space diagram is a representation that shows all possible outcomes of an 
 When we toss two coins, then the sample space can be written as
 
 $S = \{HH, HT, TH, TT\}$
+
+
+![Two coins organized in a sample-space grid](/academy/10th/math/12-probability/figures/coins-sample-space.svg)
 
 ### 12.1.8 Possibility Diagram
 
@@ -142,12 +163,14 @@ When we toss two coins, then the possibility diagram will look like
 | | **Coin 1** | |
 | :---: | :---: | :---: |
 | **Coin 2** | **H** | **T** |
-| **H** | HH | HT |
-| **T** | TH | TT |
+| **H** | HH | TH |
+| **T** | HT | TT |
 
 #### Example 2
 
 Hashim rolled a dice and tossed a coin simultaneously. Draw a possibility diagram.
+
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex2.svg" alt="Original question setup for Example 2, before the solution."}
 
 **Solution**
 
@@ -165,20 +188,24 @@ $$
 P(E) = \dfrac{\text{Number of outcomes favourable to occurrence of } E}{\text{Number of all possible outcomes}} = \dfrac{n(E)}{n(S)}
 $$
 
-This way of defining the probability is applicable only to finite sample spaces. So, in this unit, we will be dealing problems only with finite sample spaces.
+This count formula applies to finite **equally likely** outcomes. For unequal probabilities, sum the probabilities of the outcomes in the event. So, in this unit, we will be dealing problems only with finite sample spaces.
 
-> **Remember!**  
-> - $0 \le P(E) \le 1$ (The probability value always lies from $0$ to $1$).  
-> - If $P(E) = 1$, then the event is certain.  
-> - If $P(E) = 0$, then the event is impossible.  
-> - The complement event of $E$ is $\bar{E}$.  
+> **Remember!**
+> - $0 \le P(E) \le 1$ (The probability value always lies from $0$ to $1$).
+> - If $P(E) = 1$, then the event is certain.
+> - If $P(E) = 0$, then the event is impossible.
+> - The complement event of $E$ is $\bar{E}$.
 > $P(E) + P(\bar{E}) = 1$
 
 #### Example 3
 
 A bag contains $5$ blue balls and $4$ green balls. Abu Bakar draws a ball at random from the bag. Find the probability that the ball drawn is (i) blue (ii) not blue.
 
-**Solution** Total number of possible outcomes $n(S) = 5 + 4 = 9$
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex3.svg" alt="Original question setup for Example 3, before the solution."}
+
+**Solution**
+
+Total number of possible outcomes $n(S) = 5 + 4 = 9$
 
 (i) Let $A$ be the event of getting a blue ball.
 
@@ -190,17 +217,21 @@ Therefore, $P(A) = \dfrac{n(A)}{n(S)} = \dfrac{5}{9}$
 
 So $P(\bar{A}) = 1 - P(A) = 1 - \dfrac{5}{9} = \dfrac{4}{9}$
 
-> **Activity**  
-> - Divide students into groups.  
-> - Ask the students to take a coin, toss it $5$ times, $10$ times, $15$ times or $20$ times and record their observations.  
+> **Activity**
+> - Divide students into groups.
+> - Ask the students to take a coin, toss it $5$ times, $10$ times, $15$ times or $20$ times and record their observations.
 > - What proportion of the number of tosses shows heads? a tails? What is the probability that the outcome is head?
 
 #### Example 4
 
-Two dice are rolled. Find the probability that the sum of outcomes is  
+Two dice are rolled. Find the probability that the sum of outcomes is
 (i) equal to $4$ (ii) greater than $10$ (iii) less than $13$.
 
-**Solution** When we roll two dice, the sample space is given by:
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex4.svg" alt="Original question setup for Example 4, before the solution."}
+
+**Solution**
+
+When we roll two dice, the sample space is given by:
 
 $S = \{(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (4, 1), (4, 2), (4, 3), (4, 4), (4, 5), (4, 6), (5, 1), (5, 2), (5, 3), (5, 4), (5, 5), (5, 6), (6, 1), (6, 2), (6, 3), (6, 4), (6, 5), (6, 6)\};\ n(S) = 36$
 
@@ -220,22 +251,29 @@ Probability of getting the sum of outcomes greater than $10$ is
 
 $P(B) = \dfrac{n(B)}{n(S)} = \dfrac{3}{36} = \dfrac{1}{12}$
 
-> **Challenge!**  
-> What is the complement event of an impossible event?
+> **Challenge!**
+> What is the complement event of an impossible event? The sure event: its probability is 1.
 
 (iii) Let $C$ be the event of getting the sum of outcomes less than $13$.
 
-Here all the $36$ outcomes have the sum value less than $13$. Hence $C = S$.
+Here all the $36$ outcomes have sum at most 12, hence less than 13. Hence $C = S$.
 
 Therefore, $n(C) = n(S) = 36$
 
 Probability of getting the total value less than $13$ is $P(C) = \dfrac{n(C)}{n(S)} = \dfrac{36}{36} = 1$
 
+
+![Three highlighted events on two-die sum grids](/academy/10th/math/12-probability/figures/dice-sum-example.svg)
+
 #### Example 5
 
 Two coins are tossed together. What is the probability of getting different faces on the coins?
 
-**Solution** When two coins are tossed together, the sample space is
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex5.svg" alt="Original question setup for Example 5, before the solution."}
+
+**Solution**
+
+When two coins are tossed together, the sample space is
 
 $S = \{HH, HT, TH, TT\};\ n(S) = 4$
 
@@ -249,7 +287,11 @@ Probability of getting different faces on the coins is $P(A) = \dfrac{n(A)}{n(S)
 
 A dice is rolled and a coin is tossed simultaneously. Find the probability that the dice shows an odd number and the coin shows a head.
 
-**Solution** Sample space
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex6.svg" alt="Original question setup for Example 6, before the solution."}
+
+**Solution**
+
+Sample space
 
 $S = \{(1, H), (1, T), (2, H), (2, T), (3, H), (3, T), (4, H), (4, T), (5, H), (5, T), (6, H), (6, T)\}$;
 
@@ -261,17 +303,19 @@ $A = \{(1, H), (3, H), (5, H)\};\ n(A) = 3$
 
 $P(A) = \dfrac{n(A)}{n(S)} = \dfrac{3}{12} = \dfrac{1}{4}$
 
-> **Activity**  
-> Ask students to collect the details and find the probabilities of  
-> (i) selecting a boy from your class.  
-> (ii) selecting a girl from your class.  
-> (iii) selecting a boy from $10^{\text{th}}$ class in your school.  
+> **Activity**
+> Using fictional class totals or teacher-approved anonymous aggregate counts, find the probabilities of
+> (i) selecting a boy from your class.
+> (ii) selecting a girl from your class.
+> (iii) selecting a boy from $10^{\text{th}}$ class in your school.
 > (iv) selecting a girl from $10^{\text{th}}$ class in your school.
 
 #### Example 7
 
-A game of chance consists of spinning an arrow which is equally likely to come to rest pointing to one of the numbers $1, 2, 3, \ldots, 12$. What is the probability that it will point to:  
+A game of chance consists of spinning an arrow which is equally likely to come to rest pointing to one of the numbers $1, 2, 3, \ldots, 12$. What is the probability that it will point to:
 (i) $7$ (ii) a prime number (iii) a composite number?
+
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex7.svg" alt="Original question setup for Example 7, before the solution."}
 
 **Solution**
 
@@ -293,46 +337,10 @@ $C = \{4, 6, 8, 9, 10, 12\} ;\ n(C) = 6$
 
 $P(C) = \dfrac{n(C)}{n(S)} = \dfrac{6}{12} = \dfrac{1}{2}$
 
-> **Activity**  
-> There are four routes $R_1, R_2, R_3$ and $R_4$ from Huria's home to her place of work. There are three parking lots $P_1, P_2, P_3$ and two entrances $B_1, B_2$ into the office building. There are three elevators $E_1, E_2, E_3$ to her floor. Using the tree diagram explain how many ways can she reach her office.
+> **Activity**
+> There are four routes $R_1, R_2, R_3$ and $R_4$ from Huria's home to her place of work. There are three parking lots $P_1, P_2, P_3$ and two entrances $B_1, B_2$ into the office building. There are three elevators $E_1, E_2, E_3$ to her floor. Using the tree diagram explain how many ways can she reach her office. Assuming every choice of route, parking lot, entrance and elevator is available, multiply the branch counts: $4\times3\times2\times3=72$ ways.
 
-## EXERCISE 12.1
 
-1. Find the sample space for tossing three coins using tree diagram.
+**Practice:** Use the linked Exercise 12.1 solutions to test diagrams and event counts.
 
-2. A teacher randomly selects one boy and one girl from a group of $2$ boys (Hamid, Ahmad) and $2$ girls (Zainab, Samia). Draw a tree diagram and list the sample space for all possible outcomes.
-
-3. If $A$ is an event of a random experiment such that $P(A) : P(\bar{A}) = 17 : 15$ and $n(S) = 640$, then find (i) $P(\bar{A})$ (ii) $n(A)$
-
-4. A coin is tossed thrice. What is the probability of getting two consecutive tails?
-
-5. A dice is rolled and coin is tossed together.  
-(i) Find sample space by drawing possibility diagram.  
-(ii) Find sample space by sketching tree diagram.  
-(iii) What is a probability of getting a tail and an even number?
-
-6. Two unbiased dice are rolled once.  
-(i) Find sample space by sketching tree diagram.  
-(ii) Find sample space by drawing possibility diagram.  
-(iii) Find the probability of getting  
-(a) same number on both dice.  
-(b) the product as a prime number.  
-(c) the sum as an even number.  
-(d) the sum as $13$.
-
-7. Three fair coins are tossed together. Find the probability of getting  
-(i) all tails (ii) at least one head  
-(iii) at most two tails (iv) $2$ heads  
-(v) at most $2$ heads (vi) no head
-
-8. A bag contains $4$ red balls, $5$ white balls, $6$ green balls and $3$ black balls. Ali draws a ball at random from the bag. Find the probability that the ball drawn is  
-(i) white (ii) red  
-(iii) not white (iv) not black
-
-9. A number is selected at random from the set of whole numbers $1$ to $15$, both inclusive. Find the probability that the number selected is:  
-(i) odd (ii) a multiple of $5$ (iii) the square of $2$  
-(iv) prime (v) $20$
-
-10. If the probability of an event $A$ is $\dfrac{7}{10}$, then find the probability of the event "not $A$".
-
-11. A dice is rolled twice. Find the probability of having a number greater than $4$ on each roll.
+:::practice-question{group="exercise-12-1" number="5"}

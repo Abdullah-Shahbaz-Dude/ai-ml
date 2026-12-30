@@ -40,6 +40,9 @@ The symbol $f(x)$ is often used to briefly denote a function of $x$. If $y = f(x
 
 If $f(x) = x^2 + 3x + 1$, then evaluate
 (i) $f(0)$ (ii) $f(-2)$ (iii) $f(a)$ (iv) $f(x + 1)$
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-1-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** Given that $f(x) = x^2 + 3x + 1$
 (i) $f(0) = (0)^2 + 3(0) + 1 = 1$
 (ii) $f(-2) = (-2)^2 + 3(-2) + 1$
@@ -55,6 +58,9 @@ $= x^2 + 5x + 5$
 #### Example 2
 
 Find the domain and range of $f(x) = (x + 1)^2$.
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-2-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** As $f(0) = (0 + 1)^2 = 1; f(4) = (4 + 1)^2 = 25; f(-10) = (-10 + 1)^2 = 81;$
 $f\left(\frac{1}{2}\right) = \left(\frac{1}{2} + 1\right)^2 = \frac{9}{4}; f(\sqrt{3}) = (\sqrt{3} + 1)^2 = 7.46; f(-1) = 0$; so on
 For every real number $x, f(x) = (x + 1)^2$ is a non-negative real number. So,
@@ -72,6 +78,9 @@ $(f + g)(x) = f(x) + g(x)$
 #### Example 3
 
 Let $f(x) = 2x + 3$ and $g(x) = x^2 + x + 1$. Add $f(x)$ and $g(x)$.
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-3-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** $f(x) = 2x + 3$
 $g(x) = x^2 + x + 1$
 $(f + g)(x) = f(x) + g(x)$
@@ -85,6 +94,9 @@ $(f - g)(x) = f(x) - g(x)$
 #### Example 4
 
 Let $f(x) = 5x + 2, g(x) = x^2 - 3$. Find $f(x) - g(x)$
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-4-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** $f(x) = 5x + 2$
 $g(x) = x^2 - 3$
 $(f - g)(x) = f(x) - g(x)$
@@ -99,6 +111,9 @@ $(f \cdot g)(x) = f(x) \cdot g(x)$
 #### Example 5
 
 Let $f(x) = x + 1, g(x) = 2x - 3$, find $f(x) \cdot g(x)$.
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-5-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** $f(x) = x + 1$
 $g(x) = 2x - 3$
 $(f \cdot g)(x) = f(x) \cdot g(x)$
@@ -113,31 +128,41 @@ $\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}$ for $g(x) \neq 0$
 #### Example 6
 
 Let $f(x) = x^2 - 4, g(x) = x + 2$. Find $\left(\frac{f}{g}\right)(x)$, where $x \neq -2$
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-6-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** $f(x) = x^2 - 4$
 $g(x) = x + 2$
 $\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}$
 $= \frac{x^2 - 4}{x + 2}$
 $= \frac{(x + 2)(x - 2)}{(x + 2)} = x - 2$
 
+:::practice-question{group="exercise-4-1" number="1"}
+
+:::practice-question{group="exercise-4-1" number="2"}
+
 ### 4.1.2 Composition of Functions
 
 Composition of function is a process of combining two or more functions to produce a new single function.
 The composition operator "$o$" takes two functions $f$ and $g$ and results a new function.
 Let us have a look at its definition.
-Let $f : X \rightarrow Y$ and $g : Y \rightarrow Z$ be two functions. Then the composition of $f$ and $g$ denoted by $g \circ f$ is defined as the function $g \circ f : X \rightarrow Z$ given by $g \circ f(x) = g(f(x))$
-*[Diagram of function composition]*  
+Let $f : X \rightarrow Y$ and $g : Y \rightarrow Z$ be two functions. Then the composition of $f$ and $g$ denoted by $g \circ f$ is defined as the function $g \circ f : X \rightarrow Z$ given by $(g \circ f)(x) = g(f(x))$
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/composition-pipeline.svg)  
 **Figure 4.2**
-*[Diagram of function composition mapping]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/composition-map-1.svg)  
 **Figure 4.3**
-*[Diagram of function composition mapping]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/composition-map-2.svg)  
 **Figure 4.4**
-*[Diagram of function composition mapping]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/composition-map-3.svg)  
 **Figure 4.5**
 
 #### Example 7
 
 If $f(x) = 2x + 3, g(x) = x^2$, then find
 (i) $(f \circ g)(x)$ (ii) $(g \circ f)(x)$ (iii) $(f \circ f)(x)$ (iv) $(g \circ g)(x)$
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-7-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** $f(x) = 2x + 3, g(x) = x^2$
 (i) $(f \circ g)(x) = f(g(x))$
 $= f(x^2)$
@@ -158,6 +183,12 @@ $= 4x + 9$
 $= g(x^2)$
 $(g \circ g)(x) = (x^2)^2 = x^4$
 
+:::practice-question{group="exercise-4-1" number="3"}
+
+:::practice-question{group="exercise-4-1" number="4"}
+
+:::practice-question{group="exercise-4-1" number="5"}
+
 #### One-to-One Function
 
 A function $f$ is said to be one-to-one (or injective) if each input maps to a unique output.
@@ -176,7 +207,7 @@ A function $f$ takes an input $x$ from a set $X$ and maps it to an output $y$ in
 $f : X \rightarrow Y, f(x) = y$
 Then the inverse function of $f$ denoted by $f^{-1}$, reverses this process. It takes $y$ as input and gives $x$ as output:
 $f^{-1} : Y \rightarrow X, f^{-1}(y) = x$
-*[Diagram of inverse function]*
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/inverse-pipeline.svg)
 Domain of $f$ = Range of $f^{-1}$
 Range of $f$ = Domain of $f^{-1}$
 
@@ -186,25 +217,29 @@ Range of $f$ = Domain of $f^{-1}$
 Let us understand it with the help of an example:
 Consider $X = \{1, 2, 3\}, Y = \{a, b, c\}$
 and $f : \{(1, a), (2, b), (3, c)\}$, then $f^{-1} : \{(a, 1), (b, 2), (c, 3)\}$
-*[Diagram of function mapping]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/function-forward.svg)  
 **Figure 4.6**
-*[Diagram of inverse function mapping]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/function-backward.svg)  
 **Figure 4.7**
 $f(1) = a$ $f^{-1}(a) = 1$
 $f(2) = b$ $f^{-1}(b) = 2$
 $f(3) = c$ $f^{-1}(c) = 3$
 It is important to note that a function has an inverse if and only if it is one-to-one and onto (bijective).
 
+:::practice-question{group="exercise-4-1" number="6"}
+
+:::practice-question{group="exercise-4-1" number="7"}
+
 ### 4.1.4 Vertical Line Test
 
 A curve/line drawn in a graph represents a function, if every vertical line intersects the curve/line at most one point.
-*[Graph of a line]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/vertical-line-linear.svg)  
 **Figure 4.8**
 Vertical line intersects at one point
-*[Graph of a parabola]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/vertical-line-parabola.svg)  
 **Figure 4.9**
 Vertical line intersects at one point
-*[Graph of a circle]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/vertical-line-circle.svg)  
 **Figure 4.10**
 Vertical line intersects at two points
 Graphs of Figure 4.8 and Figure 4.9 represent graphs of functions and graph of Figure 4.10 does not represent the graph of a function.
@@ -213,12 +248,15 @@ Graphs of Figure 4.8 and Figure 4.9 represent graphs of functions and graph of F
 
 If every horizontal line intersects the curve at most one point, then the graph is a one-to-one function.
 The vertical line intersects the graph of $f(x) = x^2$ at only one point, so it is the graph of a function. It fails in horizontal test, so it is not a one to one function.
-*[Graph of parabola with horizontal and vertical lines]*  
+![Original explanatory map or graph](/academy/10th/math/04-functions/figures/horizontal-line-parabola.svg)  
 **Figure 4.11**
 
 #### Example 8
 
 Find the inverse of $f(x) = 2x + 3$. Also find domain and range of $f^{-1}(x)$.
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-8-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** $f(x) = 2x + 3$
 $y = 2x + 3$ [Replace $f(x)$ with $y$]
 $y - 3 = 2x$
@@ -231,6 +269,9 @@ $\begin{cases} \text{Domain } f^{-1}(x): & \text{All real numbers} \\ \text{Rang
 #### Example 9
 
 If $f(x) = x^3$, find $f^{-1}(x)$. Also verify that $f(f^{-1}(x)) = f^{-1}(f(x)) = x$.
+
+:::question-visual{src="/academy/10th/math/04-functions/figures/example-9-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution** $f(x) = x^3$
 $y = x^3$ [Replace $f(x)$ with $y$]
 $x^3 = y$
@@ -244,30 +285,10 @@ Hence $f(f^{-1}(x)) = f^{-1}(f(x)) = x$
 > **Challenge!**  
 > If $f(x) = -\frac{1}{4}x + 2$, then verify that $f(f^{-1}(x)) = f^{-1}(f(x)) = x$.
 
-## EXERCISE 4.1
 
-1. If $f(x) = 2x + 5, g(x) = 3x - 2$, then find
-(i) $f(x) + g(x)$ (ii) $f(x) - g(x)$
-2. If $f(x) = x + 2, g(x) = 2x + 4$, then find
-(i) $f(x) \cdot g(x)$ (ii) $g(x) \cdot f(x)$ (iii) $\frac{f(x)}{g(x)}$ (iv) $\frac{g(x)}{f(x)}$
-3. For the functions $f$ and $g$, find
-(a) $(f \circ g)(x)$ (b) $(g \circ f)(x)$ (c) $(f \circ f)(x)$ (d) $(g \circ g)(x)$
-Where,
-(i) $f(x) = 2x + 3$ ; $g(x) = x^3$ (ii) $f(x) = \frac{2}{x}, x \neq 0; g(x) = 2x^2 - 1$
-(iii) $f(x) = 2x - 1$ ; $g(x) = \frac{x + 1}{2}$
-4. Find the value of $k$, such that $(f \circ g)(x) = (g \circ f)(x)$, where $f(x) = 3x + 2, g(x) = 6x - k$.
-5. Given that $f(x) = 3x + 2$ and $g(x) = 2x + 3$. Find
-(i) $g(f(4))$ (ii) $f(f(3))$ (iii) $f(g(-2))$
-6. Find $f^{-1}(x)$ in each of the following:
-(i) $f(x) = 2x - 3$ (ii) $f(x) = 4x^3 - 1$
-(iii) $f(x) = \sqrt{x - 1}, x \geq 1$ (iv) $f(x) = \frac{x + 1}{3x - 2}, x \neq \frac{2}{3}$
-7. The functions $f$ and $g$ are defined such that $f(x) = 4x + 2$ and $g(x) = 6x - 18$.
-(i) Find $f^{-1}(x)$ and $g^{-1}(x)$. (ii) Find $x$ if $f^{-1}(x) = g^{-1}(x)$.
-8. Verify that $f(f^{-1}(x)) = f^{-1}(f(x)) = x$
-(i) $f(x) = x - 6$ (ii) $f(x) = 7x - 4$
-(iii) $f(x) = \frac{x - 3}{4}$ (iv) $f(x) = \frac{x - 4}{x + 2}, x \neq -2$
-9. Without finding $f^{-1}(x)$, find domain and range of $f^{-1}(x)$:
-(i) $f(x) = 12x - 3$ (ii) $f(x) = \frac{1}{2}x + 8$
-(iii) $f(x) = \frac{x}{1 + x}, x \neq -1$ (iv) $f(x) = \sqrt{x - 2}, x \geq 2$
-10. Given that $f(x) = x^2 + 9$ and $g(x) = x + 21$. Find the values of $a$ such that:
-$f(a) = g(a)$
+
+:::practice-question{group="exercise-4-1" number="8"}
+
+:::practice-question{group="exercise-4-1" number="9"}
+
+:::practice-question{group="exercise-4-1" number="10"}

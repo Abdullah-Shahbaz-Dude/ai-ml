@@ -1,0 +1,87 @@
+---
+title: "exercise-5-4 Question 1"
+---
+
+## Part (i)
+
+$5x^4 - 19x^2 + 12 = 0$
+
+Let $t=x^2$. Then $(5t-4)(t-3)=0$, so $t=\frac45$ or $t=3$. Return to $x$: $x=\pm\frac{2\sqrt5}{5},\pm\sqrt3$.
+
+
+## Part (ii)
+
+$4x^4 - 27x^2 + 18 = 0$
+
+Let $t=x^2$. Then $(4t-3)(t-6)=0$ gives $t=\frac34,6$. So $x=\pm\frac{\sqrt3}{2},\pm\sqrt6$.
+
+
+## Part (iii)
+
+$5x^4 - 22x^2 + 8 = 0$
+
+Set $t=x^2$. The equation is $(5t-2)(t-4)=0$, so $x=\pm\sqrt{\frac25},\pm2$.
+
+
+## Part (iv)
+
+$4 \cdot 2^{2x+1} - 9 \cdot 2^x + 1 = 0$
+
+Let $t=2^x>0$. Since $4\cdot2^{2x+1}=8t^2$, we obtain $(8t-1)(t-1)=0$. Then $2^x=\frac18$ or $1$, giving $x=-3,0$.
+
+
+## Part (v)
+
+$4^{1+x} + 4^{1-x} - 10 = 0$
+
+Let $t=4^x>0$. Then $4t+\frac4t=10$, or $2t^2-5t+2=(2t-1)(t-2)=0$. Thus $4^x=\frac12$ or $2$, giving $x=\pm\frac12$.
+
+
+## Part (vi)
+
+$3^x + 3^{1-x} - 12 = 0$
+
+Let $t=3^x>0$. Then $t+3/t=12$, hence $t^2-12t+3=0$. The quadratic formula gives $t=6\pm\sqrt{33}$, both positive. Thus $x=\log_3(6+\sqrt{33})$ or $\log_3(6-\sqrt{33})$.
+
+
+## Part (vii)
+
+$5^{1+3x} + 5^{2-3x} - 126 = 0$
+
+Let $t=5^{3x}>0$. Then $5t+25/t=126$, hence $5t^2-126t+25=(5t-1)(t-25)=0$. Thus $5^{3x}=5^{-1}$ or $5^2$; $x=-\frac13,\frac23$.
+
+
+## Part (viii)
+
+$\left(x^2 + \frac{1}{x^2}\right) + 2\left(x + \frac{1}{x}\right) - 33 = 0$
+
+For $x\ne0$ let $t=x+1/x$, so $x^2+1/x^2=t^2-2$. Then $t^2+2t-35=(t+7)(t-5)=0$. For $t=-7$, solve $x^2+7x+1=0$; for $t=5$, solve $x^2-5x+1=0$. Therefore $x=\frac{-7\pm3\sqrt5}{2}$ or $\frac{5\pm\sqrt{21}}2$.
+
+
+## Part (ix)
+
+$2\left(x^2 + \frac{1}{x^2}\right) - 25\left(x - \frac{1}{x}\right) - 17 = 0$
+
+Let $t=x-1/x$, $x\ne0$. Then $x^2+1/x^2=t^2+2$ and $(2t+1)(t-13)=0$. For $t=-1/2$, solve $2x^2+x-2=0$; for $t=13$, solve $x^2-13x-1=0$. Thus $x=\frac{-1\pm\sqrt{17}}4$ or $\frac{13\pm\sqrt{173}}2$.
+
+
+## Part (x)
+
+$2x^4 - 5x^3 - 14x^2 - 5x + 2 = 0$
+
+$x=0$ is not a root. Divide by $x^2$ and set $t=x+1/x$. The equation becomes $2(t^2-2)-5t-14=0$, so $(2t-9)(t+2)=0$. For $t=9/2$, solve $2x^2-9x+2=0$; for $t=-2$, $(x+1)^2=0$. Thus $x=\frac{9\pm\sqrt{65}}4,-1$.
+
+
+## Part (xi)
+
+$(x + 1)(x + 2)(x - 4)(x - 5) + 8 = 0$
+
+Regroup $(x+1)(x-4)$ and $(x+2)(x-5)$ so both contain $t=x^2-3x$. The equation becomes $(t-4)(t-10)+8=0$, or $(t-6)(t-8)=0$. Solve $x^2-3x=6$ or $8$: $x=\frac{3\pm\sqrt{33}}2$ or $\frac{3\pm\sqrt{41}}2$.
+
+
+## Part (xii)
+
+$(x + 3)(x + 4)(x + 5)(x + 6) = -1$
+
+Pair $(x+3)(x+6)$ and $(x+4)(x+5)$. Let $t=x^2+9x$. Then $(t+18)(t+20)=-1$, or $(t+19)^2=0$. Solve $x^2+9x+19=0$: $x=\frac{-9\pm\sqrt5}2$.
+

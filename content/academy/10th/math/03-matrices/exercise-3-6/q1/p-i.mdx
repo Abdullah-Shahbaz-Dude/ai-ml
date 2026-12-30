@@ -1,0 +1,25 @@
+---
+title: "Exercise 3.6 Q1 part i"
+---
+
+## Part (i)
+
+$2x + 5y=19$, $4x - 3y=-1$.
+
+Write the coefficient matrix and constant vector in the given equation order.
+
+$$A=\begin{bmatrix}2 & 5\\4 & -3\end{bmatrix},\quad B=\begin{bmatrix}19\\-1\end{bmatrix}$$
+
+The determinant is
+
+$$D=\begin{vmatrix}2 & 5\\4 & -3\end{vmatrix}=-26\ne0.$$
+
+The system has one solution.
+
+Use the inverse of the coefficient matrix, then multiply by the constant vector.
+
+$$A^{-1}=\frac{1}{-26}\begin{bmatrix}-3 & -5\\-4 & 2\end{bmatrix}$$
+
+$$X=A^{-1}B=\frac{1}{-26}\begin{bmatrix}-52\\-78\end{bmatrix}=\begin{bmatrix}2\\3\end{bmatrix}.$$
+
+**Check:** Substituting into the two original equations gives $19$ and $-1$ respectively. Thus the solution pair is $(2, 3)$.

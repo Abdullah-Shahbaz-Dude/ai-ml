@@ -1,325 +1,146 @@
 ---
 title: "8.1 Circles"
-description: "Circle components; theorems 8.1.1–8.1.5 on chords; EXERCISE 8.1."
+description: "Circle components and chord theorems 8.1.1–8.1.5."
 order: 1
 ---
 
-## Students' Learning Outcomes
+## Circle and its components
 
-**After completing this unit, the students will be able to:**
+![Circle components](/academy/10th/math/08-circles/figures/circle-components.svg)
 
-* Solve problems by using the properties of a circle:
-  * One and only one circle can pass through three non-collinear points.
-  * A straight line, drawn from the centre of a circle to bisect a chord (which is not a diameter) is perpendicular to the chord.
-  * Perpendicular from the centre of a circle on a chord bisects it.
-  * If two chords of a circle are congruent, then they will be equidistant from the centre.
-  * Two chords of a circle which are equidistant from the centre are congruent.
-  * If two arcs of a circle (or of congruent circles) are congruent, then the corresponding chords are equal.
-  * If two chords of a circle (or of congruent circles) are equal, then their corresponding arcs (minor, major or semi-circular) are congruent.
-  * Equal chords of a circle (or of congruent circles) subtend equal angles at the centre (at the corresponding centres).
-  * If the angles subtended by two chords of a circle (or congruent circles) at the centre (corresponding centres) are equal, then the chords are equal.
-* Apply concepts of chords and arcs of a circle to real life world problems (such as decorative features, rainbow, bridges, roller coaster track).
-
-## INTRODUCTION
-
-This unit explores the fascinating properties of circles and their practical applications in real-world contexts. Students will learn how to solve problems by understanding key geometric facts, such as the uniqueness of a circle passing through three non-collinear points and the relationships between chords, arcs and the centre of a circle. They will investigate how perpendiculars from the centre affect chords and how congruence in chords and arcs leads to equal distances and angles. These concepts are not only fundamental in geometry but also useful in analyzing and designing real-life structures and patterns like rainbows, bridges, roller coaster tracks and decorative elements. Through engaging activities and problem-solving tasks, students will deepen their understanding of circular geometry and its relevance in everyday life.
-
-## Circle and its Components
-
-**Circle** A circle is the set of all points that are at the same distance from a fixed point.
-
-**We also define circle as:**  
-A circle is the locus of a point in a plane which moves in such a way that its distance from a fixed point is always constant.
-
-**Radial segment**  
-The line segment joining any point of the circle to its centre is called **radial segment** and its measure is called **radius** of the circle.
-
-**Circumference**  
-The length of the boundary of a circle is called circumference.
-
-$$
-C = 2\pi r
-$$
-
-**Chord**  
-A line segment joining any two distinct points of a circle. In the below figure, $\overline{AB}$ is a chord of the circle.
-
-*[Diagram: circle with chord $\overline{AB}$]*
-
-**Diameter**  
-A chord passing through the centre of circle is called diameter.  
-$\overline{PQ}$ is diameter of the circle.
-
-*[Diagram: circle with diameter $\overline{PQ}$ through centre]*
-
-**Semi-Circle**  
-A semi-circle is half of the circle, that is a figure bounded by a diameter and circumference cut by the diameter.
-
-*[Diagram: semi-circle bounded by diameter and arc]*
-
-**Arc**  
-Any part of the circumference of a circle is called an arc. $ABC$ is an arc of the circle. Similarly, $AB$ and $BC$ are also arcs.
-
-*[Diagram: circle with arc $ABC$]*
-
-**Minor arc**  
-A minor arc is an arc which is smaller than the arc of a semi-circle. $ABC$ is a minor arc.
-
-*[Diagram: circle with minor arc $ABC$]*
-
-**Major arc**  
-A major arc is an arc which is greater than the arc of a semi-circle. $ABC$ is a major arc.
-
-*[Diagram: circle with major arc $ABC$]*
-
-**Segment**  
-The area (region) enclosed between a chord and the arc which it cuts off is called a segment of the circle.
-
-*[Diagram: circle segment between chord and arc]*
-
-**Sector**  
-The area (region) enclosed between two radial segments (Radii) and an arc of a circle is called sector of the circle.
-
-*[Diagram: circle sector between two radii and arc]*
-
-**Angle in the Segment**  
-If a point on the arc of a segment is joined with the end points of a chord, the angle formed by the line segments so drawn is called angle in the segment. $\angle ACB$ is an angle in the segment $ACB$. This is also called **circum angle**.
-
-*[Diagram: angle in the segment $\angle ACB$]*
-
-**Angle Standing upon an Arc**  
-If a point on the circumference of a circle is joined to the extremities of an arc, the angle so formed is said to angle stand upon the arc.
-
-*[Diagram: angle standing upon an arc]*
-
-**Secant**  
-A straight line cutting the circumference of a circle at two distinct points is called a secant. $\overleftrightarrow{AB}$ is a secant.
-
-*[Diagram: secant $\overleftrightarrow{AB}$ cutting circle at two points]*
-
-**Central Angle**  
-If the extremities of an arc or of a chord are joined with the centre of a circle, angle so formed is called a **central angle**. $\angle AOB$ is a central angle of chord $AB$ or of arc $ACB$.
-
-*[Diagram: central angle $\angle AOB$]*
-
-> **Key Concept**  
-> **Sum of central angles**  
-> The sum of the measures of the central angles of a circle with no interior points in common is $360^\circ$.  
-> i.e. $m\angle 1 + m\angle 2 + m\angle 3 = 360^\circ$
-
-*[Diagram: circle with three central angles summing to $360^\circ$]*
-
-> **Key Concept**
-
-| of Arc | Minor arc | Major arc | Semi-circle |
-| :---: | :---: | :---: | :---: |
-| | An arc whose central angle measures less than $180^\circ$. | An arc whose central angle measures greater than $180^\circ$. | An arc whose central angle measures $180^\circ$. |
-| | *[Diagram: Minor arc]* | *[Diagram: Major arc]* | *[Diagram: Semi-circle]* |
-
-> **Challenge!**  
-> What is the difference between chord and secant?
-
-> **Do you know?**  
-> (i) Circles with same centre are called concentric circles.  
-> (ii) Any two circles are similar.  
-> (iii) A circle whose radius is zero is called point circle.
+A circle is the set of points in a plane that are all the same distance from a fixed centre. That distance is the radius r. The circumference is the length of its boundary: $C=2\pi r$. A chord joins two distinct boundary points. A diameter is a chord through the centre, and has length 2r. A semicircle is the half-circle bounded by a diameter and its arc. An arc is part of the circumference: minor arcs measure less than 180°, major arcs more than 180°, and semicircular arcs exactly 180°. A segment is the region between a chord and its arc; a sector is bounded by two radii and an arc. A secant is a whole line that intersects the circle in two points, rather than the finite chord. An angle in a segment (inscribed angle) joins a circumference point to two chord endpoints and stands upon the intercepted arc. A central angle has its vertex at the centre. Non-overlapping central angles covering the full circle add to 360°.
 
 ## 8.1 Theorems (Properties) of a Circle
 
-### 8.1.1 One and Only One Circle Can Pass Through Any Three Non-Collinear Points.
+### 8.1.1 Unique circle through three non-collinear points
 
-If $A$, $B$ and $C$ are three points not in the same straight line, then one and only one circle can pass through $A$, $B$ and $C$.
+![Three points define a unique circle](/academy/10th/math/08-circles/figures/unique-circle.svg)
 
-> **Note**  
-> * A circle cannot be drawn through more than two points in a straight line.  
-> * If two circles have three points common, then they coincide.  
-> * Two circles cannot intersect in more than two points.
+Imagine fitting a circular hoop over three fixed points. Its centre must be equally far from A and B, so it lies on the perpendicular bisector of AB. It must also be equally far from B and C, so it lies on the perpendicular bisector of BC. Non-collinear points give two distinct, nonparallel bisectors; their unique intersection is the centre. The distance from that point to any of the three is the radius. Collinear points cannot lie on one circle.
 
 #### Example 1
 
 Prove that a unique circle can pass through the points $A(1, 1)$, $B(4, 2)$ and $C(3, 5)$.
 
-**Solution** We will check the points are non-collinear by using slope formula.
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex1.svg" alt="Original setup for textbook Example 1, before the solution."}
 
-$$
-\text{Slope of } \overline{AB} = \dfrac{2 - 1}{4 - 1} = \dfrac{1}{3}
-$$
+**Solution**
 
-$$
-\text{Slope of } \overline{BC} = \dfrac{5 - 2}{3 - 4} = \dfrac{3}{-1} = -3
-$$
+The slopes of AB and BC are $1/3$ and $-3$. Since these differ, the three points are not collinear. Exactly one circle can pass through them.
 
-$$
-\text{Slope of } \overline{AB} \neq \text{Slope of } \overline{BC}
-$$
 
-Hence, the given points are non-collinear and unique circle can pass through them.
+:::practice-question{group="exercise-8-1" number="2"}
 
-> **Remember!**  
-> If $A(x_1, y_1)$ and $B(x_2, y_2)$,  
-> then $\text{Slope of } \overline{AB} = \dfrac{y_2 - y_1}{x_2 - x_1}$ or $\dfrac{y_1 - y_2}{x_1 - x_2}$
+### 8.1.2 The line from the centre to a chord midpoint is perpendicular
 
-### 8.1.2 A Straight Line, Drawn from the Centre of a Circle to Bisect a Chord (which is not a diameter) is Perpendicular to the Chord.
+![Chord bisector](/academy/10th/math/08-circles/figures/chord-bisector.svg)
 
-If $\overline{AB}$ is any chord (not a diameter) and $\overline{OC}$ meets $\overline{AB}$ at $C$ such that $m\overline{CA} = m\overline{CB}$, then $\overline{OC} \perp \overline{AB}$
-
-*[Diagram: circle centre $O$, chord $\overline{AB}$ bisected at $C$ by $\overline{OC}$]*
+The endpoints of a chord are equally far from O. If M bisects AB, then OA = OB, AM = MB and OM is common. Triangles OAM and OBM are congruent by SSS. Their adjacent angles at M are equal and add to 180°, so each is 90°. The chord must not be a diameter because its midpoint is then O itself.
 
 #### Example 2
 
 In a circle, $m\overline{AB} = 8$ cm is bisected at point $P$ by a line segment from the centre $O$. Find $m\overline{OP}$ if radius is $5$ cm.
 
-**Solution** $m\overline{AB} = 8$ cm , $m\overline{OA} = 5$ cm , $m\overline{AP} = 4$ cm
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex2.svg" alt="Original setup for textbook Example 2, before the solution."}
 
-Since triangle $APO$ is right angled triangle.  
-So, by Pythagoras theorem
+**Solution**
 
-$$
-(m\overline{OA})^2 = (m\overline{OP})^2 + (m\overline{AP})^2
-$$
+Since P bisects AB, OP is perpendicular to AB. AP = 4 cm, and $OP=\sqrt{5^2-4^2}=3$ cm.
 
-$$
-5^2 = (m\overline{OP})^2 + 4^2
-$$
 
-$$
-25 = (m\overline{OP})^2 + 16
-$$
+:::practice-question{group="exercise-8-1" number="7"}
 
-$$
-(m\overline{OP})^2 = 25 - 16 = 9
-$$
+### 8.1.3 A perpendicular from the centre bisects a chord
 
-$$
-m\overline{OP} = 3 \text{ cm}
-$$
+![Right triangle inside circle](/academy/10th/math/08-circles/figures/right-triangle.svg)
 
-### 8.1.3 Perpendicular from the Centre of a Circle on a Chord Bisects it.
+Reverse the previous construction: draw OM perpendicular to chord AB. The two right triangles have a common leg OM and equal hypotenuses OA and OB. By right-triangle congruence, AM = MB. This lets us convert many circle questions into one right triangle. If chord length is c, radius r, and distance d, then
 
-If $\overline{OC} \perp \overline{AB}$, then $\overline{OC}$ bisects $\overline{AB}$  
-i.e. $m\overline{CA} = m\overline{CB}$
+$$r^2=d^2+\left(\frac c2\right)^2.$$
 
-*[Diagram: circle centre $O$, $\overline{OC} \perp \overline{AB}$ bisecting chord]*
+Read which quantity is known, halve the chord if needed, and use the Pythagorean theorem.
 
 #### Example 3
 
 In a circular fountain of radius $8$ m, a pipe $AB$ spans across the fountain. If $m\overline{AB} = 12$ m and $O$ is centre of the circle. Find the distance from $O$ to the chord $AB$.
 
-**Solution** Given that $m\overline{AB} = 12$ m  
-Distance from $O$ to chord $AB$ is perpendicular so by theorem, $M$ is the mid-point.
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex3.svg" alt="Original setup for textbook Example 3, before the solution."}
 
-$$
-m\overline{OM} = \sqrt{(m\overline{OB})^2 - (m\overline{BM})^2} \quad \text{[By Pythagoras theorem]}
-$$
+**Solution**
 
-$$
-= \sqrt{(8)^2 - (6)^2}
-$$
+The perpendicular from O bisects the pipe, so each half is 6 m. $OM=\sqrt{8^2-6^2}=\sqrt{28}\approx5.29$ m.
 
-$$
-= \sqrt{64 - 36} = \sqrt{28}
-$$
-
-$$
-= 5.29 \text{ m}
-$$
 
 #### Example 4
 
 Chord $AB$ of $24$ m is across a circular arch of radius $13$ m. Find the height of the chord from the centre.
 
-**Solution** $m\overline{AB} = 24$ m across a circular arch. $O$ is centre of the circle of the arch that $m\overline{OB} = 13$ m.  
-$\overline{OM} \perp \overline{AB}$, therefore, $m\overline{MA} = m\overline{MB} = \dfrac{24}{2} = 12$ m
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex4.svg" alt="Original setup for textbook Example 4, before the solution."}
 
-Now,
+**Solution**
 
-$$
-(m\overline{OM})^2 = (m\overline{OB})^2 - (m\overline{MB})^2 \quad \text{[By Pythagoras theorem]}
-$$
+The half-chord is 12 m, so $OM=\sqrt{13^2-12^2}=5$ m.
 
-$$
-(m\overline{OM})^2 = (13)^2 - (12)^2
-$$
 
-$$
-m\overline{OM} = \sqrt{(13)^2 - (12)^2}
-$$
+:::practice-question{group="exercise-8-1" number="1"}
 
-$$
-= \sqrt{169 - 144} = \sqrt{25} = 5 \text{ m}
-$$
+:::practice-question{group="exercise-8-1" number="3"}
 
-### 8.1.4 If Two Chords of a Circle Are Congruent, then they will be Equidistant from the Centre.
+:::practice-question{group="exercise-8-1" number="5"}
 
-If $\overline{AB}$ and $\overline{CD}$ are congruent (equal in measures) chords of a circle with centre $O$. i.e., $m\overline{AB} = m\overline{CD}$, $\overline{OM} \perp \overline{AB}$ and $\overline{ON} \perp \overline{CD}$, then $m\overline{OM} = m\overline{ON}$
+:::practice-question{group="exercise-8-1" number="6"}
 
-*[Diagram: congruent chords $\overline{AB}$, $\overline{CD}$ equidistant from centre $O$]*
+:::practice-question{group="exercise-8-1" number="9"}
+
+:::practice-question{group="exercise-8-1" number="10"}
+
+### 8.1.4 Equal chords are equidistant from the centre
+
+![Equal chords and perpendicular distances](/academy/10th/math/08-circles/figures/theorem-4.svg)
+
+Cut each equal chord into halves by perpendiculars from O. The resulting right triangles have equal radii and equal half-chords. Their remaining sides, the perpendicular distances, must therefore agree.
 
 #### Example 5
 
 Two equal-length ropes (chords) are tied in a circular playground. One is $8$ m from the centre. Where should the second be placed?
 
-**Solution** Since chords are congruent, they must be equidistant from the centre. So, the second chord must be $8$ m from the centre.
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex5.svg" alt="Original setup for textbook Example 5, before the solution."}
 
-### 8.1.5 Two Chords of a Circle which are Equidistant from the Centre of a Circle, are Congruent.
+**Solution**
 
-If $\overline{AB}$ and $\overline{CD}$ are chords of a circle with centre $O$, $\overline{OM} \perp \overline{AB}$, $\overline{ON} \perp \overline{CD}$ and $m\overline{OM} = m\overline{ON}$, then $\overline{AB} \cong \overline{CD}$ i.e; $m\overline{AB} = m\overline{CD}$
+Equal chords have the same perpendicular distance from the centre. Place the second rope 8 m from the centre.
 
-*[Diagram: equidistant chords $\overline{AB}$, $\overline{CD}$ from centre $O$]*
+
+:::practice-question{group="exercise-8-1" number="4"}
+
+### 8.1.5 Chords equidistant from the centre are equal
+
+![Equal distances and equal chords](/academy/10th/math/08-circles/figures/theorem-5.svg)
+
+Now begin with equal perpendicular distances. The right triangles have the same radius and the same perpendicular leg. Their other legs, the half-chords, agree. Doubling shows that the whole chords are equal.
 
 #### Example 6
 
 In a circle with centre at $F$, $m\overline{NP} = 12$ cm and $m\overline{EF} = m\overline{FM}$.  
 Find the length of $DE$.
 
-*[Diagram: circle centre $F$ with chords $NP$ and $DG$]*
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex6.svg" alt="Original setup for textbook Example 6, before the solution."}
 
-**Solution** As $m\overline{EF} = m\overline{FM}$  
-then $m\overline{DG} = m\overline{NP}$ (Two chord of a circle which are equidistant from the centre are congruent.)
+**Solution**
 
-$$
-m\overline{DG} = 12 \text{ cm} \quad \because m\overline{NP} = 12 \text{ cm}
-$$
+Equal distances give equal chords, so DG = NP = 12 cm. E is the midpoint of DG; therefore DE = 6 cm.
 
-Since the radius bisects $\overline{DG}$, so
-
-$$
-m\overline{GE} = m\overline{DE}
-$$
-
-$$
-\Rightarrow m\overline{DE} = \dfrac{1}{2}m\overline{DG} \Rightarrow \dfrac{1}{2}(12 \text{ cm}) = 6 \text{ cm}
-$$
 
 #### Example 7
 
 In a round table design, two decorations are placed symmetrically $4$ cm from the centre. One chord is $14$ cm. What is the length of the other?
 
-**Solution** Since both decorations are equidistant from the centre, therefore chords are congruent.  
-So, the length of second chord is $14$ cm.
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex7.svg" alt="Original setup for textbook Example 7, before the solution."}
 
-## EXERCISE 8.1
+**Solution**
 
-1. Calculate the length of a chord which stands at a distance of $5$ cm from the centre of a circle whose radius is $13$ cm.
+Both decorations are equally far from the centre, so their chord lengths agree: 14 cm.
 
-2. In construction, three steel rods are fixed at points $A$, $B$, and $C$ (not in a straight line). A circular hoop needs to pass through all three. How many hoops can be used?
 
-3. In a park, lamp posts are $14$ m apart on the edge of a circular part of radius $10$ m as shown in figure. Find the distance of the chord from the centre of the park.
+:::practice-question{group="exercise-8-1" number="8"}
 
-*[Diagram: circular park with lamp posts $14$ m apart, radius $10$ m]*
-
-4. In a circle, chords $AB$ and $CD$ both have length $10$ cm. If the distance from the centre to $\overline{AB}$ is $6$ cm, what is the distance from centre to $\overline{CD}$?
-
-5. Two holes $A$ and $B$ are drilled $12$ cm apart on a circular tabletop of radius $10$ cm. Find the perpendicular distance from the centre to $AB$.
-
-6. A chord $8$ cm long is at a distance of $3$ cm from the centre. Calculate the radius of the circle.
-
-7. In the given figure, $m\overline{CD} = 121$ units and $m\overline{BC} = 3x$ units. Find the value of $x$.
-
-*[Diagram: figure with $m\overline{CD} = 121$, $m\overline{BC} = 3x$]*
-
-8. In a circle with centre at $O$, the perpendicular distance of the each chord $PQ$ and $RS$ from the centre is $6$ cm. If the length of chord $PQ$ is $18$ cm, find the length of the other chord.
-
-9. A line from the centre of a circle cuts a $10$ cm chord at right angle where radius of the circle is $6$ cm. What is the length from the centre to the chord?
-
-10. In a circle, a perpendicular is drawn from the centre to chord $AB$. If $m\overline{AB} = 12$ cm, what is the length of each segment after bisecting?

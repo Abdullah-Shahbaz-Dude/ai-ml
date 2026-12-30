@@ -33,17 +33,29 @@ A rational expression is the quotient $\frac{P(x)}{Q(x)}$, where $Q(x) \neq 0$, 
 
 ### 5.1.2 Simplification of Rational Expressions
 
+The key difference between a term and a factor is that factors are multiplied. For example, $x(x+2)$ has two factors; $x+2$ is a sum, and its individual terms cannot be cancelled. If a common factor is nonzero, dividing the numerator and denominator by it changes the form but not the value.
+
+![Factor before cancelling](/academy/10th/math/05-rational-expressions/figures/factor-cancellation.svg)
+
+Keep the exclusions from the original denominator even when a factor disappears. For example, $\frac{x(x+2)}{x}=x+2$ only when $x\ne0$.
+
+
+
 Simplification of a rational expression means reducing the fraction to its lowest form by cancelling out the common factors of the numerator and the denominators.
 
 #### Example 1
 
 Reduce to lowest form $\frac{24a^3c^2x^2}{18a^3x^2 - 12a^2x^3}$
 
+:::question-visual{src="/academy/10th/math/05-rational-expressions/figures/example-1-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution**
 
 $\frac{24a^3c^2x^2}{18a^3x^2 - 12a^2x^3}$
 $= \frac{24a^3c^2x^2}{6a^2x^2(3a - 2x)} = \frac{4a^{3-2}c^2x^{2-2}}{3a - 2x}$
 $= \frac{4ac^2}{3a - 2x}$
+
+Original restrictions: $a\ne0$, $x\ne0$, and $3a-2x\ne0$.
 
 > **Note**  
 Factorise where possible because there might be a factor that will be cancelled.
@@ -52,17 +64,15 @@ Factorise where possible because there might be a factor that will be cancelled.
 
 Reduce to lowest form $\frac{6x^2 - 8xy}{9xy - 12y^2}$
 
+:::question-visual{src="/academy/10th/math/05-rational-expressions/figures/example-2-setup.svg" alt="Original problem setup; no answer shown."}
+
 **Solution**
 
 $\frac{6x^2 - 8xy}{9xy - 12y^2}$
 $= \frac{2x(3x - 4y)}{3y(3x - 4y)} = \frac{2x}{3y}$
 
-## EXERCISE 5.1
+Original restrictions: $y\ne0$ and $3x-4y\ne0$.
 
-1. Reduce the following rational expressions to lowest forms:
-(i) $\frac{3a^2 - 6ab}{2a^2b - 4ab^2}$ (ii) $\frac{abx + bx^2}{acx + cx^2}$ (iii) $\frac{ac}{a^2x^2 - ax}$
-(iv) $\frac{15a^2b^2c}{100(a^2 - a^2b)}$ (v) $\frac{4x^2 - 9y^2}{4x^2 + 6xy}$ (vi) $\frac{20(x^3 - y^3)}{5x^2 + 5xy + 5y^2}$
-(vii) $\frac{x(2a^2 - 3ax)}{a(4a^2x - 9x^3)}$ (viii) $\frac{x^2 - 5x}{x^2 - 4x - 5}$ (ix) $\frac{3x^2 + 6x}{x^2 + 4x + 4}$
 
-(x) $\frac{x^2 + xy - 2y^2}{x^3 - y^3}$ (xi) $\frac{2x^2 + 17x + 21}{3x^2 + 26x + 35}$
 
+:::practice-question{group="exercise-5-1" number="1"}

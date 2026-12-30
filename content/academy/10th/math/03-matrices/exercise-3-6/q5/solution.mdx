@@ -1,0 +1,25 @@
+---
+title: "Exercise 3.6 Question 5 solution"
+---
+
+Let $x$ and $y$ denote the two loads in this idealized classroom algebra problem. The given relations are $x+y=100$ and $2x+3y=240$. This is not a structural specification or load-bearing assessment.
+
+Write the coefficient matrix and constant vector in the given equation order.
+
+$$A=\begin{bmatrix}1 & 1\\2 & 3\end{bmatrix},\quad B=\begin{bmatrix}100\\240\end{bmatrix}$$
+
+The determinant is
+
+$$D=\begin{vmatrix}1 & 1\\2 & 3\end{vmatrix}=1\ne0.$$
+
+The system has one solution.
+
+Use the inverse of the coefficient matrix, then multiply by the constant vector.
+
+$$A^{-1}=\frac{1}{1}\begin{bmatrix}3 & -1\\-2 & 1\end{bmatrix}$$
+
+$$X=A^{-1}B=\frac{1}{1}\begin{bmatrix}60\\40\end{bmatrix}=\begin{bmatrix}60\\40\end{bmatrix}.$$
+
+**Check:** Substituting into the two original equations gives $100$ and $240$ respectively. Thus the solution pair is $(60, 40)$.
+
+The mathematical results are $x=60$ kN and $y=40$ kN under the stated assumptions.

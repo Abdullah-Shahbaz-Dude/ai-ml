@@ -1,0 +1,23 @@
+---
+title: "Exercise 3.6 Question 6 solution"
+---
+
+The first character’s line is $2x+y=5$. The second is $x=y+1$, or $x-y=1$. The crossing is the common solution of these two linear equations.
+
+Write the coefficient matrix and constant vector in the given equation order.
+
+$$A=\begin{bmatrix}2 & 1\\1 & -1\end{bmatrix},\quad B=\begin{bmatrix}5\\1\end{bmatrix}$$
+
+The determinant is
+
+$$D=\begin{vmatrix}2 & 1\\1 & -1\end{vmatrix}=-3\ne0.$$
+
+The system has one solution.
+
+Use the inverse of the coefficient matrix, then multiply by the constant vector.
+
+$$A^{-1}=\frac{1}{-3}\begin{bmatrix}-1 & -1\\-1 & 2\end{bmatrix}$$
+
+$$X=A^{-1}B=\frac{1}{-3}\begin{bmatrix}-6\\-3\end{bmatrix}=\begin{bmatrix}2\\1\end{bmatrix}.$$
+
+**Check:** Substituting into the two original equations gives $5$ and $1$ respectively. Thus the solution pair is $(2, 1)$.

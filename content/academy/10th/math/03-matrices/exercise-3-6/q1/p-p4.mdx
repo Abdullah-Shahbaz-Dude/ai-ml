@@ -1,0 +1,25 @@
+---
+title: "Exercise 3.6 Q1 part iv"
+---
+
+## Part (iv)
+
+$3x + 2y=2$, $x - 2y=-2$.
+
+Write the coefficient matrix and constant vector in the given equation order.
+
+$$A=\begin{bmatrix}3 & 2\\1 & -2\end{bmatrix},\quad B=\begin{bmatrix}2\\-2\end{bmatrix}$$
+
+The determinant is
+
+$$D=\begin{vmatrix}3 & 2\\1 & -2\end{vmatrix}=-8\ne0.$$
+
+The system has one solution.
+
+Use the inverse of the coefficient matrix, then multiply by the constant vector.
+
+$$A^{-1}=\frac{1}{-8}\begin{bmatrix}-2 & -2\\-1 & 3\end{bmatrix}$$
+
+$$X=A^{-1}B=\frac{1}{-8}\begin{bmatrix}0\\-8\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}.$$
+
+**Check:** Substituting into the two original equations gives $2$ and $-2$ respectively. Thus the solution pair is $(0, 1)$.

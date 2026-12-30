@@ -1,300 +1,169 @@
 ---
 title: "9.1 Tangent and Angles of a Circle"
-description: "Tangent properties, equal tangents, touching circles, central and inscribed angles; EXERCISE 9.1."
+description: "Circle tangent and angle properties 9.1.1–9.1.7."
 order: 1
 ---
 
-## Students' Learning Outcomes
-
-After completing this unit, the students will be able to:
-
-- Solve problems by using the tangent and angle properties of a circle:
-  - If a line is drawn perpendicular to a radial segment of a circle at its outer end point, it is tangent to the circle at that point.
-  - The tangent to a circle and the radial segment joining the point of contact and the centre are perpendicular to each other.
-  - The two tangents drawn to a circle from a point outside it, are equal in length.
-  - If two circles touch externally or internally, then the distance between their centres is respectively equal to the sum or difference of their radii.
-  - The measure of a central angle of a minor arc of a circle is double that of the angle subtended by the corresponding major arc.
-  - Any two angles in the same segment of a circle are equal.
-  - The angle in a semi-circle is a right angle, in a segment greater than a semi-circle is less than a right angle, in a segment less than a semi-circle is greater than a right angle.
-  - The opposite angles of any quadrilateral inscribed in a circle are supplementary.
-- Find the arc length and area of sector of a circle using angle in both degrees and radians.
-- Apply concepts of tangents and angles of a circle to real life world problems (such as architecture, monuments, pyramids).
-- Apply trigonometry to solve real life problems in arc length and area of the sector of circle.
-
-## INTRODUCTION
-
-This unit focuses on solving problems using the tangent and angle properties of a circle, which are essential for understanding the geometry of circular shapes in both mathematical and real-life contexts. Students will explore key concepts such as the perpendicular relationship between a radius and a tangent, the equality of tangents drawn from an external point and the geometric properties of angles formed within and around circles. The unit also examines how the positioning of angles affects their measures and how these properties relate to cyclic quadrilaterals. Practical applications include solving problems involving architecture, engineering structures, monuments and pyramids, where circular and angular relationships are commonly found. Students will also learn how to calculate arc lengths and areas of sectors using angles measured in both degrees and radians and apply trigonometric concepts to real-world scenarios involving sectors of a circle.
-
 ## 9.1 Tangent to a Circle
 
-In a plane, a line is a tangent to a circle that touches only one point on the circumference of a circle.  
-Here $\overleftrightarrow{AB}$ is a tangent at point $P$ on the circle. Point $P$ is called **point of tangency or point of contact**.
+A tangent line touches a circle at exactly one point, the point of contact. A secant intersects the boundary at two points. We will use the radius to that contact point to turn tangent problems into right-triangle problems.
 
-*[Diagram: tangent $\overleftrightarrow{AB}$ touching circle at $P$]*
+### 9.1.1 The tangent and the radial segment are perpendicular
 
-### 9.1.1 (a) If a Line is Drawn Perpendicular to a Radial Segment of a Circle at its Outer End Point, it is Tangent to the Circle at that Point
+![Radius and tangent](/academy/10th/math/09-circle-theorems-and-mensuration/figures/tangent-theorem.svg)
 
-If a circle with centre $O$ and $\overline{OC}$ is its radial segment. $\overleftrightarrow{AB} \perp \overline{OC}$ at $C$, then $\overleftrightarrow{AB}$ is tangent to the circle at point $C$.
-
-*[Diagram: circle centre $O$, radial segment $\overline{OC}$, line $\overleftrightarrow{AB} \perp \overline{OC}$ at $C$]*
-
-#### (b) The Tangent to a Circle and the Radial Segment Joining the Point of Contact and the Centre, are Perpendicular to Each Other.
-
-If a circle with centre $O$, $\overline{OC}$ is a radial segment. $\overleftrightarrow{MN}$ is a tangent at point $C$, then $\overline{OC} \perp \overleftrightarrow{MN}$.
-
-*[Diagram: circle centre $O$, tangent $\overleftrightarrow{MN}$ at $C$, radial segment $\overline{OC}$]*
+Imagine moving a point along the tangent away from contact. Its distance from the centre increases, because the perpendicular distance from centre to line is the shortest. Conversely, a line perpendicular to a radial segment at its outer endpoint cannot meet the circle at any other point: other points are farther than the radius. Therefore the tangent and radial segment are perpendicular.
 
 #### Example 1
 
 $\overline{QR}$ is a tangent to a circle with centre $P$ at point $Q$ of radius $4$ cm. It meets the line segment $PR$ such that $m\overline{PR} = 8$ cm. What is the length of $\overline{QR}$?
 
-**Solution** Since $\overline{QR}$ is tangent to the circle at $Q$ and it is perpendicular to the $\overline{PQ}$.  
-$\Delta PQR$ is a right-angled triangle and $\overline{PR}$ is its hypotenuse.  
-By using Pythagoras theorem,
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-1.svg" alt="Original problem setup showing known information before the solution."}
 
-$$
-(m\overline{PR})^2 = (m\overline{PQ})^2 + (m\overline{QR})^2
-$$
+**Solution**
 
-$$
-8^2 = 4^2 + (m\overline{QR})^2
-$$
+The tangent meets the radius at a right angle. Pythagoras gives $QR=\sqrt{8^2-4^2}=4\sqrt3$ cm.
 
-$$
-64 = 16 + (m\overline{QR})^2
-$$
+:::practice-question{group="exercise-9-1" number="1"}
 
-$$
-(m\overline{QR})^2 = 64 - 16 = 48
-$$
+:::practice-question{group="exercise-9-1" number="3"}
 
-$$
-m\overline{QR} = 6.93 \text{ cm}
-$$
+### 9.1.2 Two tangents drawn from an external point are equal
 
-**Real Life Examples of Tangents Perpendicular to Radius**
+![Equal tangents](/academy/10th/math/09-circle-theorems-and-mensuration/figures/equal-tangents.svg)
 
-1. The entry or exit roads of a roundabout are often designed tangential to the circular structure to allow smooth transitions and minimize turning effort.
-2. Each seating cabin on a Ferris wheel hangs such that its suspension arm is perpendicular to the wheel radius, ensuring the cabin stays tangent to the rotational path.
-3. The tip of a clock hand touches the circular perimeter of the clock and if a tangent is drawn at the tip, it is perpendicular to the radius (hand) at that point.
+The two radii to the contact points are equal, both triangles have a common hypotenuse from the centre to the external point, and both are right triangles. Right-triangle congruence gives equal tangent lengths. If d is the centre distance and r the radius, the tangent length is
 
-### 9.1.2 The Two Tangents Drawn to a Circle From a Point Outside it, are Equal in Length.
-
-If $\overline{PA}$ and $\overline{PB}$ are two tangents drawn from an external point $P$ to a circle having centre at $O$, where $A$ and $B$ are points of contact, then
-
-$$
-m\overline{PA} = m\overline{PB}.
-$$
-
-*[Diagram: two tangents from external point $P$ touching circle at $A$ and $B$]*
+$$t=\sqrt{d^2-r^2}.$$
 
 #### Example 2
 
 An architect designs a circular dome on a building. A lighting rod is placed $12$ m away from the centre of the dome which has a radius of $5$ m. Support cables are attached from the rod to the dome, touching the dome at two points. What is the length of each cable?
 
-**Solution** Suppose two tangents (cables) $\overline{PA}$ and $\overline{PB}$ are drawn to the circumference of the circle (dome) from the point $P$ (on the rod). Here,
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-2.svg" alt="Original problem setup showing known information before the solution."}
 
-$$
-m\overline{OP} = 12 \text{ m},\quad m\overline{OA} = m\overline{OB} = 5 \text{ m}
-$$
+**Solution**
 
-In the right triangle $OAP$, by Pythagoras theorem, we have
+Both cables are equal tangents. Their length is $\sqrt{12^2-5^2}=\sqrt{119}\approx10.91$ m.
 
-$$
-(m\overline{OP})^2 = (m\overline{OA})^2 + (m\overline{AP})^2
-$$
+:::practice-question{group="exercise-9-1" number="2"}
 
-$$
-12^2 = 5^2 + (m\overline{AP})^2
-$$
+:::practice-question{group="exercise-9-1" number="6"}
 
-$$
-144 = 25 + (m\overline{AP})^2
-$$
+:::practice-question{group="exercise-9-1" number="10"}
 
-$$
-(m\overline{AP})^2 = 144 - 25 = 119
-$$
+### 9.1.3 Externally and internally tangent circles
 
-$$
-m\overline{AP} = 10.91 \text{ m}
-$$
+![External contact](/academy/10th/math/09-circle-theorems-and-mensuration/figures/external-contact.svg)
 
-So, the length of each cable is $10.91$ m.
-
-**Real-Life Examples of Equal Tangents to a Circle**
-
-1. A lamp post is erected at a point outside a circular garden. Two paths are constructed from the lamp post to the edge of the circular garden such that they just touch the garden. These paths represent tangents to the circle.
-2. A security camera is placed such that it monitors a circular restricted zone. The lines of sight just touch the boundary of the zone.
-3. Two ropes from a peg outside a circular tent are tied to two points on the base circle of the tent.
-
-### 9.1.3 (a) If Two Circles Touch Externally, then the Distance Between Their Centres is Equal to the Sum of their Radii.
-
-If two circles with centres $O$ and $O'$ touch each other at point $P$ externally, $\overline{PO}$ and $\overline{PO'}$ are their radii respectively, then
-
-$$
-m\overline{OO'} = m\overline{OP} + m\overline{O'P}
-$$
-
-*[Diagram: two circles touching externally at $P$]*
+With external contact, the touching point lies between centres on the common centre line. Their separation is the sum $r_1+r_2$.
 
 #### Example 3
 
 The radii of the two circles are $4$ cm and $6$ cm. What is the distance between their centres if they touch externally?
 
-**Solution** Since the circles touch externally,  
-So, the distance between their centres $=$ sum of their radii  
-$= 4 + 6 = 10$ cm
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-3.svg" alt="Original problem setup showing known information before the solution."}
 
-#### (b) If Two Circles Touch Internally, Then the Distance Between Their Centres is Equal to the Difference of Their Radii.
+**Solution**
 
-If two circles with centres $O$ and $O'$ touch each other at point $P$ internally, $\overline{PO}$ and $\overline{PO'}$ are their radii respectively, then $m\overline{OO'} = m\overline{OP} - m\overline{O'P}$.
+External contact: $4+6=10$ cm.
 
-*[Diagram: two circles touching internally at $P$]*
+![Internal contact](/academy/10th/math/09-circle-theorems-and-mensuration/figures/internal-contact.svg)
+
+With internal contact, the smaller circle lies within the larger circle and the contact point is beyond the inner centre on the same line. The separation is $R-r$.
 
 #### Example 4
 
 An inner decorative circle touches the outer clock face internally. If the outer circle has radius $12$ cm and the inner has radius $7.5$ cm, find the distance between their centres.
 
-**Solution** Since, Radius of outer circle $= 12$ cm  
-Radius of inner circle $= 7.5$ cm  
-Thus, the distance between their centres $= 12 - 7.5 = 4.5$ cm
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-4.svg" alt="Original problem setup showing known information before the solution."}
 
-### 9.1.4 The Measure of a Central Angle of a Minor Arc of a Circle is Double that of the Angle Subtended by the Corresponding Major Arc.
+**Solution**
 
-In the circle with centre $O$, $\widehat{APB}$ is a minor arc. It subtends an angle $AOB$ at the centre and an angle $ACB$ is subtended by the major arc, then $m\angle AOB = 2m\angle ACB$
+Internal contact: $12-7.5=4.5$ cm.
 
-*[Diagram: circle centre $O$, minor arc $\widehat{APB}$, central angle $\angle AOB$, angle $\angle ACB$]*
+:::practice-question{group="exercise-9-1" number="7"}
+
+:::practice-question{group="exercise-9-1" number="8"}
+
+:::practice-question{group="exercise-9-1" number="9"}
+
+### 9.1.4 Central and inscribed angles on one arc
+
+![Central and inscribed angles](/academy/10th/math/09-circle-theorems-and-mensuration/figures/central-inscribed.svg)
+
+Join the arc endpoints to the centre and to a point on the other arc. The two radii form isosceles triangles when we add the line through the centre and the boundary vertex. The equal base angles combine so that the central angle on the intercepted arc is twice the inscribed angle. For a minor arc the inscribed vertex is on the major arc; a major intercepted arc instead gives a reflex central angle.
 
 #### Example 5
 
 A curved running track forms an arc that subtends $60^\circ$ at the centre of the circular ground. What angle does it subtend at a point on the boundary?
 
-**Solution** Since curved running track forms an arc that subtends $60^\circ$ at the centre of the circular ground.  
-As we know that the measure of an angle which an arc of a circle subtends at the centre is double that which it subtends at any point on the remaining part of the circumference.  
-Therefore, angle at circumference $= \dfrac{60^\circ}{2} = 30^\circ$
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-5.svg" alt="Original problem setup showing known information before the solution."}
 
-> **Skilled Practice!**  
-> A radar antenna scans an arc subtending $90^\circ$ at the centre. What is the angle subtended by the arc at the edge of its circular path?
+**Solution**
 
-## EXERCISE 9.1
+The boundary angle on the other arc is half the central angle: $60^\circ/2=30^\circ$.
 
-1. Find the value of $x$.  
-   *[Diagram for Q1]*
+:::practice-question{group="exercise-9-1" number="4"}
 
-2. Find the angle $ABC$.  
-   *[Diagram for Q2]*
+:::practice-question{group="exercise-9-1" number="5"}
 
-3. $A$, $B$ and $C$ are points on the circumference of a circle with centre at $O$. $\overline{AC}$ is the diameter of the circle and $\overleftrightarrow{DE}$ is the tangent to the circle at the point $C$ and $m\angle BCD = 62^\circ$. Find  
-   (i) $m\angle BCA$  
-   (ii) $m\angle BAC$  
-   *[Diagram for Q3]*
+### 9.1.5 Angles in the same segment are equal
 
-4. $D$, $E$ and $F$ are points on the circumference of a circle with centre at $O$ and $m\angle DOF = 130^\circ$. Find $m\angle DEF$.  
-   *[Diagram for Q4]*
+![Same segment](/academy/10th/math/09-circle-theorems-and-mensuration/figures/same-segment.svg)
 
-5. $X$, $Y$ and $Z$ are points on the circumference of a circle with centre at $O$ and $m\angle XYZ = 85^\circ$. Find $x$.  
-   *[Diagram for Q5]*
-
-6. In a historical monument, a circular fountain with a radius of $3$ m is built. A flagpole is erected $7$ m away from the centre of the fountain. Two ropes from the pole are tied to the edge of the fountain, just touching it. Find the length of each rope.
-
-7. Two circular gears touch each other externally for proper rotation in a machine. The radii of the two circular gears are $5$ cm and $7$ cm. What is the distance between their centres if they touch externally?
-
-8. A small sensor lies inside a satellite dish and touches its wall internally. If the dish has radius $15$ cm and the sensor has radius $2.5$ cm, find the distance between their centres.
-
-9. An inner holder touches the outer cylindrical container internally. If the outer container has radius $8$ cm and the inner holder has radius $6$ cm, find the distance between their centres.
-
-10. A pyramid-shaped sculpture is placed in the center of a circular plaza with a radius of $10$ m. A decorative pole stands $26$ m from the center of the circle. Two guide wires are attached from the pole to the plaza edge, just touching the circle. Find the length of each wire.
-
-### 9.1.5 Any Two Angles in the Same Segment of a Circle are Equal.
-
-If $\angle APB$ and $\angle AQB$ be angles in the same segment $APQB$, of a circle whose centre is $O$, then $m\angle APB = m\angle AQB$
-
-*[Diagram: angles $\angle APB$ and $\angle AQB$ in the same segment]*
+If two boundary vertices lie on the same side of one chord, their intercepted arc is the same. Both angles equal half its central angle, so they agree. If vertices are on different segments, the intercepted arcs add to 360°, and the angles are supplementary.
 
 #### Example 6
 
 In a large circular stained-glass window of a library, two decorative beams are drawn from the same chord $AB$ to two points $P$ and $Q$ on the arc opposite to $\widehat{AB}$ such that $\angle APB$ and $\angle AQB$ are formed. If $\angle APB$ is measured to be $40^\circ$, what is $m\angle AQB$?
 
-**Solution** According to the article $9.1.5$, angles in the same segment are equal.  
-Since $m\angle APB = 40^\circ$  
-Therefore, $m\angle AQB = 40^\circ$
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-6.svg" alt="Original problem setup showing known information before the solution."}
 
-> **Skilled Practice!**  
-> A projector casts an image over an arc on a circular wall. Two observers on the arc segment report one observing a $50^\circ$ angle. What is the other angle in the same segment?
+**Solution**
 
-### 9.1.6 (a) The Angle in a Semi-Circle is a Right Angle.
+The two angles stand on the same chord in the same segment, so AQB = $40^\circ$.
 
-#### (b) The Angle in a Segment Greater than a Semi-Circle is Less than a Right-Angle.
+:::practice-question{group="exercise-9-2" number="2"}
 
-#### (c) The Angle in a Segment Less than a Semi-Circle is Greater than a Right-Angle.
+:::practice-question{group="exercise-9-2" number="5"}
 
-A circle with centre at $O$ and $\overline{AC}$ is a chord of the circle.
+### 9.1.6 Angles in a semicircle and other segments
 
-(a) In Fig. I, $ABC$ segment is a semi-circle, then $m\angle ABC = 90^\circ$.
+![Semicircular angle](/academy/10th/math/09-circle-theorems-and-mensuration/figures/semicircle-angle.svg)
 
-(b) In Fig. II, $ABC$ segment is greater than a semi-circle, then $m\angle ABC < 90^\circ$.
-
-*[Diagram: Figure I — angle in a semi-circle]*  
-**Figure I**
-
-*[Diagram: Figure II — angle in a segment greater than a semi-circle]*  
-**Figure II**
-
-(c) In Fig. III, $ABC$ segment is less than a semi-circle, then $m\angle ABC > 90^\circ$.
-
-*[Diagram: Figure III — angle in a segment less than a semi-circle]*  
-**Figure III**
+A diameter intercepts a semicircular arc of 180°, giving an inscribed right angle of 90°. A vertex in a segment greater than a semicircle intercepts a minor arc, so its angle is acute; a vertex in a segment less than a semicircle intercepts a major arc, so its angle is obtuse.
 
 #### Example 7
 
 In the diagram $P$, $Q$ and $R$ are points on the circumference of a circle and the line segment $PQ$ is the diameter. Find the angles $x$ and $y$.
 
-*[Diagram: circle with diameter $PQ$, point $R$ on circumference, angles $x$ and $y$]*
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-7.svg" alt="Original problem setup showing known information before the solution."}
 
-**Solution** Since angle in semi-circle is $90^\circ$.  
-Therefore, $x = 90^\circ$  
-As we know that the sum of the interior angles of any triangle is $180^\circ$.
+**Solution**
 
-$$
-46^\circ + 90^\circ + y = 180^\circ
-$$
+Angle PRQ subtends diameter PQ, so $x=90^\circ$. Since the other given angle is 46°, $y=180^\circ-90^\circ-46^\circ=44^\circ$.
 
-i.e., $136^\circ + y = 180^\circ$
+:::practice-question{group="exercise-9-2" number="3"}
 
-$$
-y = 180^\circ - 136^\circ = 44^\circ
-$$
+:::practice-question{group="exercise-9-2" number="4"}
 
-> **Skilled Practice!**  
-> A cable in a semicircular bridge forms a triangle with the diameter of the arch. If the cable meets the endpoints of the diameter and the top of the arch, what is the angle at the top?
+### 9.1.7 Opposite angles of a cyclic quadrilateral
 
-### 9.1.7 The Opposite Angles of Any Quadrilateral Inscribed in a Circle are Supplementary.
+![Cyclic quadrilateral](/academy/10th/math/09-circle-theorems-and-mensuration/figures/cyclic-quadrilateral.svg)
 
-If a circle with centre at $O$ and $ABCD$ is an inscribed quadrilateral, then
-
-$$
-m\angle CBA + m\angle ADC = 180^\circ,\quad m\angle BAD + m\angle BCD = 180^\circ
-$$
-
-*[Diagram: cyclic quadrilateral $ABCD$]*
+A cyclic quadrilateral has all four vertices on one circle. Opposite inscribed angles intercept complementary arcs which together cover the whole boundary. Their sum is half of 360°, namely 180°. This works for either opposite pair.
 
 #### Example 8
 
 $S$, $T$, $U$ and $V$ are points on the circumference of a circle. Find the angles $x$ and $y$.
 
-*[Diagram: cyclic quadrilateral $STUV$ with angles $x$, $y$, $82^\circ$, $161^\circ$]*
+:::question-visual{src="/academy/10th/math/09-circle-theorems-and-mensuration/figures/example-8.svg" alt="Original problem setup showing known information before the solution."}
 
-**Solution** As we know that opposite angles of any quadrilateral inscribed in a circle are supplementary.  
-Therefore,
+**Solution**
 
-$$
-x + 82^\circ = 180^\circ \qquad y + 161^\circ = 180^\circ
-$$
+Opposite angles have sum 180°. Thus $x=180^\circ-82^\circ=98^\circ$, and $y=180^\circ-161^\circ=19^\circ$.
 
-$$
-x = 98^\circ \qquad y = 19^\circ
-$$
+:::practice-question{group="exercise-9-2" number="1"}
 
-> **Skilled Practice!**  
-> A round table has a decorative quadrilateral pattern inscribed on its surface. If one angle of the quadrilateral is $105^\circ$, what is the measure of the opposite angle?
+:::practice-question{group="exercise-9-2" number="6"}

@@ -1,12 +1,14 @@
 ---
 title: "3.5 Multiplicative Inverse of a Matrix"
-description: "Determinant, singular matrices, adjoint, inverse; EXERCISE 3.5."
+description: "Determinant, singular matrices, adjugate (classical adjoint), inverse; EXERCISE 3.5."
 order: 9
 ---
 
 ## 3.5 Multiplicative Inverse of a Matrix
 
 ### 3.5.1 Determinant of a Matrix of Order 2
+
+![Two diagonal products](/academy/10th/math/03-matrices/figures/determinant-diagonals.svg)
 
 Let $A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}$ be a matrix of order $2$. Then the determinant of $A$ is defined as:
 
@@ -17,6 +19,8 @@ $|A| = \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}
 #### Example 6
 
 Find value of the determinant of $B = \begin{bmatrix} 8 & 2 \\ 4 & 3 \end{bmatrix}$.
+
+:::question-visual{src="/academy/10th/math/03-matrices/figures/example-6-setup.svg" alt="Original problem setup without its answer."}
 
 **Solution** $|B| = \begin{vmatrix} 8 & 2 \\ 4 & 3 \end{vmatrix}$
 
@@ -46,6 +50,8 @@ $= 63 - 12 = 51 \neq 0$
 Thus, matrix $M$ is a non-singular matrix.
 
 ### 3.5.3 Adjoint of a Matrix
+
+![Adjugate transformation](/academy/10th/math/03-matrices/figures/adjugate-transform.svg)
 
 The adjoint of a square matrix is an important concept in matrix algebra, especially when finding the inverse of a matrix or solving system of linear equations.
 
@@ -77,6 +83,8 @@ i.e., $A^{-1} = \dfrac{1}{|A|} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}$
 #### Example 7
 
 If $A = \begin{bmatrix} 8 & 5 \\ 4 & 3 \end{bmatrix}$, then find multiplicative inverse of $A$ and verify that $AA^{-1} = A^{-1}A = I$
+
+:::question-visual{src="/academy/10th/math/03-matrices/figures/example-7-setup.svg" alt="Original problem setup without its answer."}
 
 **Solution** $A = \begin{bmatrix} 8 & 5 \\ 4 & 3 \end{bmatrix}$
 
@@ -122,6 +130,8 @@ Hence, $\begin{bmatrix} 8 & 5 \\ 4 & 3 \end{bmatrix}$ and $\begin{bmatrix} \dfra
 
 Prove that $A = \begin{bmatrix} 4 & -2 \\ -6 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 1 & \dfrac{1}{2} \\ \dfrac{3}{2} & 1 \end{bmatrix}$ are multiplicative inverse of each other.
 
+:::question-visual{src="/academy/10th/math/03-matrices/figures/example-8-setup.svg" alt="Original problem setup without its answer."}
+
 **Solution** Given that $A = \begin{bmatrix} 4 & -2 \\ -6 & 4 \end{bmatrix}, B = \begin{bmatrix} 1 & \dfrac{1}{2} \\ \dfrac{3}{2} & 1 \end{bmatrix}$
 
 Now,
@@ -147,6 +157,8 @@ Therefore, $A = \begin{bmatrix} 4 & -2 \\ -6 & 4 \end{bmatrix}$ and $B = \begin{
 
 If $A = \begin{bmatrix} x & 8 \\ 5 & 10 \end{bmatrix}$ is a singular matrix, then find the value of $x$.
 
+:::question-visual{src="/academy/10th/math/03-matrices/figures/example-9-setup.svg" alt="Original problem setup without its answer."}
+
 **Solution** If $A = \begin{bmatrix} x & 8 \\ 5 & 10 \end{bmatrix}$ is a singular matrix, then $|A| = 0$
 
 Now, $|A| = \begin{vmatrix} x & 8 \\ 5 & 10 \end{vmatrix}$
@@ -164,27 +176,18 @@ $\Rightarrow x = 4$
 > **Challenge!**  
 > Take any $2$ by $2$ matrix and check whether it is singular or non-singular. Also find its adjoint.
 
-## EXERCISE 3.5
+:::practice-question{group="exercise-3-5" number="1"}
 
-1. Find the values of each of the determinant.  
-   (i) $\begin{vmatrix} 10 & 5 \\ 4 & 6 \end{vmatrix}$ (ii) $\begin{vmatrix} -5 & 8 \\ -3 & -7 \end{vmatrix}$ (iii) $\begin{vmatrix} 3 & 8 \\ 0 & 2 \end{vmatrix}$
+:::practice-question{group="exercise-3-5" number="2"}
 
-2. Find whether the following matrices are singular or non-singular.  
-   $A = \begin{bmatrix} 5 & 3 \\ 3 & 2 \end{bmatrix}, B = \begin{bmatrix} 7 & 21 \\ 2 & 6 \end{bmatrix}, C = \begin{bmatrix} 13 & 5 \\ 7 & 3 \end{bmatrix}, D = \begin{bmatrix} 2 & 0 \\ 0 & 0 \end{bmatrix}$
+:::practice-question{group="exercise-3-5" number="3"}
 
-3. Find the value of $x$ when $A = \begin{bmatrix} x & 6 \\ 5 & 15 \end{bmatrix}$ is a singular matrix.
+:::practice-question{group="exercise-3-5" number="4"}
 
-4. Find the adjoint of the following matrices:  
-   $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}, B = \begin{bmatrix} 5 & -2 \\ 3 & 7 \end{bmatrix}, C = \begin{bmatrix} -3 & 5 \\ -3 & 2 \end{bmatrix}$
+:::practice-question{group="exercise-3-5" number="5"}
 
-5. Find multiplicative inverse of the following matrices:  
-   (i) $\begin{bmatrix} 5 & 0 \\ 0 & 5 \end{bmatrix}$ (ii) $\begin{bmatrix} -4 & 8 \\ 7 & 2 \end{bmatrix}$ (iii) $\begin{bmatrix} 40 & 8 \\ 5 & 2 \end{bmatrix}$  
-   (iv) $\begin{bmatrix} 3 & 5 \\ 5 & -3 \end{bmatrix}$ (v) $\begin{bmatrix} 10 & 8 \\ 3 & 3 \end{bmatrix}$ (vi) $\begin{bmatrix} -2 & -3 \\ 4 & 5 \end{bmatrix}$
+:::practice-question{group="exercise-3-5" number="6"}
 
-6. If $A = \begin{bmatrix} 5 & -3 \\ 2 & -1 \end{bmatrix}$, then find $A^{-1}$ and prove that $AA^{-1} = A^{-1}A = I$.
+:::practice-question{group="exercise-3-5" number="7"}
 
-7. Show that the following matrices are multiplicative inverse of each other.  
-   (i) $\begin{bmatrix} 2 & -1 \\ -3 & 2 \end{bmatrix}, \begin{bmatrix} 2 & 1 \\ 3 & 2 \end{bmatrix}$ (ii) $\begin{bmatrix} 4 & 15 \\ 2 & 8 \end{bmatrix}, \begin{bmatrix} 4 & -\dfrac{15}{2} \\ -1 & 2 \end{bmatrix}$
-
-8. Prove that $(AB)^{-1} = B^{-1}A^{-1}$, if  
-   (i) $A = \begin{bmatrix} -3 & -2 \\ 5 & 6 \end{bmatrix}, B = \begin{bmatrix} 2 & -1 \\ -3 & 2 \end{bmatrix}$ (ii) $A = \begin{bmatrix} 1 & 2 \\ 8 & 0 \end{bmatrix}, B = \begin{bmatrix} 0 & -1 \\ 5 & 2 \end{bmatrix}$
+:::practice-question{group="exercise-3-5" number="8"}

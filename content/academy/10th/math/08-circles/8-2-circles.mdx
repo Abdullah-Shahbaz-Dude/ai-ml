@@ -1,208 +1,88 @@
 ---
-title: "8.1 Circles (continued)"
-description: "Theorems 8.1.6–8.1.9 on arcs and central angles; EXERCISE 8.2; REVIEW EXERCISE 8."
+title: "8.2 Circles"
+description: "Arc and central-angle theorems 8.1.6–8.1.9."
 order: 3
 ---
 
-### 8.1.6 If Two Arcs of a Circle (or of Congruent Circles) are Congruent, then the Corresponding Chords are Equal.
+### 8.1.6 Congruent arcs have equal corresponding chords
 
-In the circle with centre $O$, $\widehat{APB} \cong \widehat{CQD}$ and $\overline{AB}$, $\overline{CD}$ are their corresponding chords, then $\overline{AB} \cong \overline{CD}$
+![Equal arcs and chords](/academy/10th/math/08-circles/figures/theorem-6.svg)
 
-*[Diagram: congruent arcs $\widehat{APB}$, $\widehat{CQD}$ with chords $\overline{AB}$, $\overline{CD}$]*
+In the same circle or congruent circles, congruent minor arcs have equal central angles. Joining each pair of endpoints to its centre creates triangles with two equal radii and equal included angles. By SAS the corresponding chords are equal.
 
 #### Example 8
 
 In a circular garden, two pair of decorative lights are placed such that the arcs between each pair ($A$ and $B$, $C$ and $D$) are equal in length. If the straight-line distance between points $A$ and $B$ is $8$ metres, what is the distance points $C$ and $D$?
 
-**Solution** Given that
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex8.svg" alt="Original setup for textbook Example 8, before the solution."}
 
-$$
-m\overline{AB} = 8 \text{ metres}
-$$
+**Solution**
 
-Since the arcs $AB$ and $CD$ are congruent, so their chords must be equal.
+Equal arcs have equal chords. Therefore CD = AB = 8 m.
 
-$$
-m\overline{AB} = m\overline{CD}
-$$
 
-Hence, $m\overline{CD} = 8$ m
+:::practice-question{group="exercise-8-2" number="5"}
 
-### 8.1.7 If Two Chords of a Circle (or of Congruent Circles) are Congruent (Equal in Measurement) then their Corresponding Arcs (Minor, Major) are Congruent.
+### 8.1.7 Equal chords have congruent corresponding arcs
 
-If circles with centre $O$ and $O'$ are congruent and  
-Chord $AB \cong$ Chord $CD$,  
-then $\widehat{APB} \cong \widehat{CQD}$
+![Equal chords and arcs](/academy/10th/math/08-circles/figures/theorem-7.svg)
 
-*[Diagram: congruent chords with corresponding congruent arcs]*
+Reverse that comparison: equal chords with equal radii form congruent central triangles by SSS, so they cut off equal central angles. Their corresponding minor arcs agree, and their major arcs agree because each is the remainder of a complete circle. Equal semicircular arcs have the same radius.
 
 #### Example 9
 
 Find the value of $x$ in the given figure.
 
-*[Diagram: figure for Example 9 with arcs and $x$]*
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex9.svg" alt="Original setup for textbook Example 9, before the solution."}
 
-**Solution** Given that:  
-Chord $PQ \cong$ Chord $QR \cong$ Chord $RS$  
-As, we know that equal chords have equal arcs.
+**Solution**
 
-$$
-\therefore \text{Arc } PQ \cong \text{Arc } QR \cong \text{Arc } RS
-$$
+The three equal chords cut off arcs of equal length. PQ is 3 cm, so QR and RS are each 3 cm. The marked arc QS is $3+3=6$ cm.
 
-But $\text{Arc } PQ = 3$ cm
 
-$$
-\therefore \text{Arc } QR = 3 \text{ cm and Arc } RS = 3 \text{ cm}
-$$
+:::practice-question{group="exercise-8-2" number="6"}
 
-From figure, we have
+:::practice-question{group="exercise-8-2" number="7"}
 
-$$
-\text{Arc } QR + \text{Arc } RS = x
-$$
+### 8.1.8 Equal chords subtend equal central angles
 
-$$
-3 \text{ cm} + 3 \text{ cm} = x
-$$
+![Equal central angles](/academy/10th/math/08-circles/figures/theorem-8.svg)
 
-$$
-x = 6 \text{ cm}
-$$
-
-### 8.1.8 Equal Chords of a Circle (or of Congruent Circles) Subtend Equal Angles at the Centre (at the corresponding Centres).
-
-In the circle with centre $O$, $m\overline{AB} = m\overline{CD}$, chord $AB$ and chord $CD$ subtended $\angle AOB$ and $\angle COD$ respectively at the centre $O$, then $m\angle AOB = m\angle COD$
-
-*[Diagram: equal chords subtending equal central angles]*
+Join both endpoints of each chord to the centre. The triangles have equal radii and equal chord bases. SSS congruence gives equal included central angles.
 
 #### Example 10
 
 In the given figure, $\overline{PT}$ is a diameter of circle. If $m\widehat{PQ} = m\widehat{QR} = m\widehat{RS} = m\widehat{ST}$, then find $a$.
 
-*[Diagram: diameter $\overline{PT}$ with equal arcs $PQ$, $QR$, $RS$, $ST$ and angle $a$]*
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex10.svg" alt="Original setup for textbook Example 10, before the solution."}
 
-**Solution** $m\widehat{PQ} = m\widehat{QR} = m\widehat{RS} = m\widehat{ST}$ (given)
+**Solution**
 
-$$
-\therefore m\angle POQ = m\angle QOR = m\angle ROS = m\angle SOT = a
-$$
+A diameter gives a semicircle of 180°. Four equal central angles partition it, so $4a=180^\circ$ and $a=45^\circ$.
 
-(equal chords have equal angles at the centre)
 
-But
+:::practice-question{group="exercise-8-2" number="1"}
 
-$$
-m\angle POQ + m\angle QOR + m\angle ROS + m\angle SOT = 180^\circ
-$$
+:::practice-question{group="exercise-8-2" number="2"}
 
-$$
-4a = 180^\circ
-$$
+:::practice-question{group="exercise-8-2" number="3"}
 
-$$
-a = 45^\circ
-$$
+### 8.1.9 Equal central angles subtend equal chords
 
-### 8.1.9 If the Angles Subtended by Two Chords of a Circle (or Congruent Circles) at the Centre (Corresponding Centres) are Equal, then the Chords are Equal.
+![Corresponding chords](/academy/10th/math/08-circles/figures/theorem-9.svg)
 
-In the circle with centre $O$, $\overline{AB}$ and $\overline{CD}$ are its chords, they subtend $\angle BOA$ and $\angle COD$ respectively at the centre $O$, of the circle such that $m\angle BOA = m\angle COD$, then $m\overline{AB} = m\overline{CD}$
-
-*[Diagram: equal central angles with equal corresponding chords]*
+If the central angles are equal and both circles have the same radius, the two central triangles have two equal sides and an equal included angle. SAS congruence makes the chords equal. Notice that arc, angle and chord comparisons always require the same radius.
 
 #### Example 11
 
 In the given figure, find the value of $x$.
 
-*[Diagram: figure for Example 11 with $x$ and central angles $85^\circ$]*
+:::question-visual{src="/academy/10th/math/08-circles/figures/ex11.svg" alt="Original setup for textbook Example 11, before the solution."}
 
-**Solution** From the given figure
+**Solution**
 
-$$
-m\angle AOB = m\angle COD = 85^\circ
-$$
+Equal central angles in the same circle correspond to equal chords. Thus $x=4$ cm.
 
-$\because$ If central angles are equal, then corresponding chords are also equal.
 
-$$
-m\overline{AB} = m\overline{CD}
-$$
+:::practice-question{group="exercise-8-2" number="4"}
 
-$$
-x = 4 \text{ cm}
-$$
-
-## EXERCISE 8.2
-
-1. In the given figure, if $m\widehat{PQ} = m\widehat{QR} = m\widehat{RS} = m\widehat{ST}$ and $m\angle POT = 70^\circ$, then find the value of $x$.
-
-*[Diagram: figure for Exercise 8.2 Q1]*
-
-2. In the given figure, find the values of $x$ and $y$.
-
-*[Diagram: figure for Exercise 8.2 Q2]*
-
-3. Find the values of $x$ and $y$ in the given figure, such that $m\widehat{AB} = m\widehat{BD}$
-
-*[Diagram: figure for Exercise 8.2 Q3]*
-
-4. Two congruent arcs in a circular track subtend angles of $60^\circ$ each at the centre. If the length of one chord of the circle is $10$ metres, what is the length of other chord?
-
-5. In a circular fountain, two water jets are installed such that they spray water along arcs of equal length. If one jet sprays between points $P$ and $Q$ and the straight-line distance (chord $PQ$) is $12$ metres, what is the straight-line distance (chord $RS$) covered by the second jet spraying along arc $RS$, which is congruent to arc $PQ$?
-
-6. In a circular park, two walkways $\overline{AB}$ and $\overline{CD}$ are both straight paths (chords) of length $14$ metres. What can be said about the minor arcs subtended by these walkways?
-
-7. In two congruent circular clocks, the minute hand points from the centre to the $3$ on both. A decorative string connects $3$ to $9$ on both clocks. Are the arcs from $3$ to $9$ on both clocks congruent?
-
-## REVIEW EXERCISE 8
-
-1. Four possible answers are given for the following questions. Choose the correct answer.
-
-   (i) Distance of a point on the circumference to the centre of the circle is called:  
-   (a) radius (b) arc (c) chord (d) tangent
-
-   (ii) Radii of same circles are:  
-   (a) all unequal (b) all equal  
-   (c) half of each chord (d) double of the diameter
-
-   (iii) The boundary of the circle is called:  
-   (a) chord (b) segment (c) circumference (d) diameter
-
-   (iv) Any part of a circumference is called:  
-   (a) chord (b) diameter (c) radius (d) arc
-
-   (v) A chord passing through the centre of the circle is called:  
-   (a) radius (b) diameter (c) secant (d) circumference
-
-   (vi) In the given figure, what is $AB$?  
-   (a) diameter (b) tangent (c) chord (d) arc
-
-   *[Diagram: figure for Review Exercise 8 Q1(vi)]*
-
-   (vii) In the given figure, major arc is:  
-   (a) $m\widehat{AB}$ (b) $m\widehat{BC}$ (c) $m\widehat{BDC}$ (d) $m\widehat{AD}$
-
-   *[Diagram: figure for Review Exercise 8 Q1(vii)]*
-
-   (viii) __________ circle(s) can pass through the three non-collinear points.  
-   (a) one (b) two (c) three (d) many
-
-   (ix) Perpendicular bisector of a chord always passes through the __________ of circle.  
-   (a) arc (b) radius (c) centre (d) circumference
-
-   (x) The sum of the measures of central angles of a circle is:  
-   (a) $90^\circ$ (b) $180^\circ$ (c) $270^\circ$ (d) $360^\circ$
-
-2. On a circular clock with a radius of $6$ cm, the points from $2$ to $10$ form a chord that is $10$ cm long. Find the perpendicular distance from the centre of clock to the chord.
-
-3. A chord $6$ cm long is at a distance of $4$ cm from the centre. Calculate the radius of the circle.
-
-4. In a circular park, two benches are placed so that the chords formed by their positions are both $10$ m long. What can you say about the angles subtended at the centre by each bench?
-
-5. Jannat is designing a triangular garden with corners at points $A(2, 1)$, $B(4, 4)$ and $C(1, 5)$. Can she install a circular fountain that touches all three corners?
-
-6. Two chords, $PQ$ and $RS$, each measure $18$ cm in length. If the distance of $PQ$ from the centre of circle is $7$ cm. Find the distance of $RS$ from the centre.
-
-7. A tree branch lies across a circular pond, forming a $20$ m chord. A measuring rod having length $10$ m is perpendicular to chord from the centre. What is the radius of the pond?
-
-8. A steel bar $6$ m long lies inside a circular structure with ends on the circle. It is bisected by a perpendicular rod from the centre. Find the radius of the circular structure if the perpendicular distance from the centre to the bar is $4$ m.

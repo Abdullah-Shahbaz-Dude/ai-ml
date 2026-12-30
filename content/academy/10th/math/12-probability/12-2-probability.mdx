@@ -14,32 +14,46 @@ $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
 
 $P(A \cup B) = P(A) + P(B)$
 
+
+![Two overlapping events](/academy/10th/math/12-probability/figures/venn-addition.svg)
+
 ### 12.2.1 Venn Diagram
 
 In a random experiment, let $S$ be the sample space. Let $A \subseteq S$ and $B \subseteq S$ be the events in $S$. we say that
 
-(i) $(A \cap B)$ is an event that occurs only when both $A$ and $B$ occurs.  
-(ii) $(A \cup B)$ is an event that occurs when either one of $A$ or $B$ occurs.  
+(i) $(A \cap B)$ is an event that occurs only when both $A$ and $B$ occurs.
+(ii) $(A \cup B)$ is an event that occurs when at least one of $A$ or $B$ occurs, including both.
 (iii) $\bar{A}$ is an event that occurs only when $A$ doesn't occur.
+
+
+![Intersection, union and complement regions](/academy/10th/math/12-probability/figures/venn-operations.svg)
 
 #### Example 8
 
 If $P(A) = 0.37,\ P(B) = 0.42,\ P(A \cap B) = 0.09$, then find $P(A \cup B)$.
 
-**Solution** Given that: $P(A) = 0.37,\ P(B) = 0.42,\ P(A \cap B) = 0.09$
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex8.svg" alt="Original question setup for Example 8, before the solution."}
+
+**Solution**
+
+Given that: $P(A) = 0.37,\ P(B) = 0.42,\ P(A \cap B) = 0.09$
 
 $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
 
 $P(A \cup B) = 0.37 + 0.42 - 0.09 = 0.7$
 
-> **Challenge!**  
-> What is addition of $P(A \cup B)$ and $P(A \cap B)$?
+> **Challenge!**
+> What is addition of $P(A \cup B)$ and $P(A \cap B)$? Rearrange the addition rule: $P(A\cup B)+P(A\cap B)=P(A)+P(B)=0.79$.
 
 #### Example 9
 
 A flower is selected at random from a basket containing $50$ yellow, $70$ red and $80$ white flowers. Find the probability of selecting a yellow or red flower?
 
-**Solution** Total number of flowers, $n(S) = 50 + 70 + 80 = 200$
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex9.svg" alt="Original question setup for Example 9, before the solution."}
+
+**Solution**
+
+Total number of flowers, $n(S) = 50 + 70 + 80 = 200$
 
 No. of yellow flowers, $n(Y) = 50$
 
@@ -59,7 +73,11 @@ $\therefore P(Y \cup R) = \dfrac{50}{200} + \dfrac{70}{200} = \dfrac{120}{200} =
 
 Two dice are rolled together. Find the probability of getting a same number on the both dice or sum of faces as $10$.
 
-**Solution** Let $S$ be the sample space, then $n(S) = 36$
+:::question-visual{src="/academy/10th/math/12-probability/figures/ex10.svg" alt="Original question setup for Example 10, before the solution."}
+
+**Solution**
+
+Let $S$ be the sample space, then $n(S) = 36$
 
 Let $A$ be the event of getting a same number on the both dice and $B$ be the event of getting face sum $10$.
 
@@ -83,38 +101,10 @@ $= P(A) + P(B) - P(A \cap B)$
 
 $= \dfrac{6}{36} + \dfrac{3}{36} - \dfrac{1}{36} = \dfrac{8}{36} = \dfrac{2}{9}$
 
+
+![Equal dice or a sum of ten; each highlighted cell counted once](/academy/10th/math/12-probability/figures/double-or-ten.svg)
+
 Hence, the required probability is $\dfrac{2}{9}$.
 
-## EXERCISE 12.2
 
-1. If $A$ and $B$ are two events such that $P(A) = \dfrac{1}{4},\ P(B) = \dfrac{1}{2}$ and $P(A \cap B) = \dfrac{1}{8}$, find $P(A \cup B)$.
-
-2. In an apartment, selecting a house from door numbers $1$ to $50$ randomly, find the probability of getting the door number of the house to be an even number or a perfect square number.
-
-3. The probability of a team winning any match is $\dfrac{3}{10}$ and the probability of losing any match is $\dfrac{2}{10}$. What is the probability that  
-(i) the team wins or loses a particular match.  
-(ii) the team neither wins nor loses a match.
-
-4. In a single throw of two dice, find the probability of having sum of $7$ or $11$.
-
-5. Find the probability of getting a sum of $5$ or $7$ in a throw of two dice.
-
-6. A card is taken out at random from a standard pack of $52$ cards. Find the probability of taking out.  
-(i) A king or a Jack. (ii) Neither a king nor a Jack.
-
-7. A dice is thrown twice. What is the probability that at least one of the two throws comes up with number $3$.
-
-8. There are $15$ cards in a bag marked as $1, 2, 3, \ldots, 15$. Find the probability of picking a card at random, the number written on which is a multiple of $5$ or of $7$.
-
-9. Two fair coins are tossed once. What is the probability of getting at least one head or two heads.
-
-10. At a busy intersection, $50\%$ of vehicles turn right, $30\%$ turn left and $20\%$ go straight. What is the probability that a randomly selected vehicle turn left or right?
-
-11. Two fair coins are tossed. What is the probability of getting either two heads or two tails?
-
-12. If $A$ and $B$ are two mutually exclusive events of a random experiment and $P(\text{not } A) = 0.45,\ P(A \cup B) = 0.65$, then find $P(B)$.
-
-13. If $P(A) = \dfrac{2}{3},\ P(B) = \dfrac{2}{5},\ P(A \cup B) = \dfrac{1}{3}$ then find $P(A \cap B)$.
-
-14. $A$ and $B$ are two events such that, $P(A) = 0.42,\ P(B) = 0.48$, and $P(A \cap B) = 0.16$.  
-Find: (i) $P(\bar{A})$ (ii) $P(\bar{B})$ (iii) $P(A \cup B)$
+:::practice-question{group="exercise-12-2" number="13"}

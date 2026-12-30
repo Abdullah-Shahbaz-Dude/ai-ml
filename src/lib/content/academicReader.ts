@@ -13,6 +13,10 @@ const releaseMath9Modules = new Set([
   "number-systems", "logarithms-and-scientific-notation", "sets-and-functions", "factorization", "linear-equations-and-inequalities", "trigonometry", "coordinate-geometry", "mathematical-reasoning", "similarity-and-mensuration", "graphs-of-functions", "construction-and-loci", "statistics", "probability",
 ]);
 
+const releaseMath10Modules = new Set([
+  "complex-numbers", "quadratic-equations", "matrices", "functions", "rational-expressions", "vectors", "trigonometry", "circles", "circle-theorems-and-mensuration", "constructions", "statistics", "probability",
+]);
+
 const releaseMath11Modules = new Set([
   "complex-numbers", "functions-and-graphs", "theory-of-quadratic-functions", "matrices-and-determinants", "sequences-and-series", "permutations-and-combinations", "mathematical-inductions-and-binomial-theorem", "division-of-polynomials", "trigonometric-identities", "trigonometric-functions-and-their-graphs", "limit-and-continuity", "differentiation", "vectors-in-space",
 ]);
@@ -34,6 +38,7 @@ const releaseComputerModules: Record<string, ReadonlySet<string>> = {
 export function isNationalBoardReader(grade: string, subject: string, module: string) {
   const slug = module.replace(/^\d+-/, "");
   if (subject === "math" && grade === "9th") return releaseMath9Modules.has(slug);
+  if (subject === "math" && grade === "10th") return releaseMath10Modules.has(slug);
   if (subject === "math" && grade === "11th") return releaseMath11Modules.has(slug);
   if (subject === "math" && grade === "12th") return releaseMath12Modules.has(slug);
   if (subject === "computer") return !!releaseComputerModules[grade]?.has(slug);

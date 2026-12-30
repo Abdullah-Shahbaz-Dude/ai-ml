@@ -12,17 +12,17 @@ If we consider $x$-axis as real axis and $y$-axis as imaginary axis to represent
 
 A complex number is represented not only by a point, but also by a position vector pointing from the origin to the point. The complex number, the corresponding point and the vector are all typically denoted by the same symbol, $z$. Geometrically, a complex number can be interpreted either as a point in the complex plane $C$ or as a vector in the Argand plane.
 
-*[Diagram of complex plane with point $a+ib$]*  
+![Original complex-plane diagram](/academy/10th/math/01-complex-numbers/figures/argand-point.svg)  
 Complex number as a point.  
 **Figure 1.8**
 
-*[Diagram of complex plane with vector $a+ib$]*  
+![Original complex-plane diagram](/academy/10th/math/01-complex-numbers/figures/argand-vector.svg)  
 Complex number by a position vector pointing from origin to the point.  
 **Figure 1.9**
 
 Here some complex numbers are plotted on the complex plane.
 
-*[Graph of complex plane with points $-3+4i$, $4+i$, $-3i$, $3-4i$]*  
+![Original complex-plane diagram](/academy/10th/math/01-complex-numbers/figures/argand-points.svg)  
 **Figure 1.10**
 
 ### 1.3.1 Conjugate of a Complex Number
@@ -35,10 +35,10 @@ For example, $(1 + 2i)(1 - 2i) = (1)^2 - (2i)^2 = 1 + 4 = 5$
 
 Geometrically, the conjugate of $z$ is obtained by reflecting $z$ on the real axis.
 
-*[Graph showing reflection of $-4+4i$ to $-4-4i$]*  
+![Original complex-plane diagram](/academy/10th/math/01-complex-numbers/figures/conjugate-left.svg)  
 **Figure 1.11**
 
-*[Graph showing reflection of $3+3i$ to $3-3i$]*  
+![Original complex-plane diagram](/academy/10th/math/01-complex-numbers/figures/conjugate-right.svg)  
 **Figure 1.12**
 
 > **Note**  
@@ -71,6 +71,8 @@ $$
 #### Example 11
 
 If $z_1 = 4 + 3i, z_2 = 5 + 2i$, then prove that $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$.
+
+:::question-visual{src="/academy/10th/math/01-complex-numbers/figures/example-11-setup.svg" alt="Example 11 setup, no answer shown."}
 
 **Solution** $z_1 + z_2 = 4 + 3i + 5 + 2i = 9 + 5i$
 
@@ -105,6 +107,8 @@ From (i) and (ii), we get $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z
 #### Example 12
 
 If $z_1 = 3 + 4i, z_2 = 2 + 3i$, then prove that $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$.
+
+:::question-visual{src="/academy/10th/math/01-complex-numbers/figures/example-12-setup.svg" alt="Example 12 setup, no answer shown."}
 
 **Solution** Now, $z_1 z_2 = (3 + 4i)(2 + 3i)$
 
@@ -150,6 +154,8 @@ From (i) and (ii), we get $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\ov
 
 If $z_1 = 5 + 4i, z_2 = 3 + 2i$, then prove that $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$.
 
+:::question-visual{src="/academy/10th/math/01-complex-numbers/figures/example-13-setup.svg" alt="Example 13 setup, no answer shown."}
+
 **Solution** $\dfrac{z_1}{z_2} = \dfrac{5 + 4i}{3 + 2i}$
 
 $$
@@ -188,6 +194,8 @@ $\overline{\overline{z}} = x + iy = z$
 
 If $z = 7 + 3i$, then prove that $\overline{\overline{z}} = z$.
 
+:::question-visual{src="/academy/10th/math/01-complex-numbers/figures/example-14-setup.svg" alt="Example 14 setup, no answer shown."}
+
 **Solution** $z = 7 + 3i$
 
 Then $\overline{z} = 7 - 3i$
@@ -202,11 +210,13 @@ Hence, proved $\overline{\overline{z}} = z$
 > (ii) $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$  
 > (iii) $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$, $(z_2 \neq 0)$
 
+:::practice-question{group="exercise-1-3" number="2"}
+
 ## 1.4 Modulus of a Complex Number
 
 Just as the absolute value of a real number measures its distance from the origin on the real number line, the modulus of a complex number measures the distance from the origin in the complex plane. Notice that the distance from the origin to the point $P(x, y)$ lies along a radial line and forms the hypotenuse of a right triangle, where the horizontal and vertical sides have length $x$ and $y$ respectively.
 
-*[Diagram of complex plane with point $P(x,y)$ and modulus]*  
+![Original complex-plane diagram](/academy/10th/math/01-complex-numbers/figures/modulus-triangle.svg)  
 **Figure 1.13**
 
 **Definition**
@@ -234,6 +244,8 @@ From (i) and (ii), we get $|z| = |\overline{z}|$
 #### Example 15
 
 If $z = 5 + 4i$, then show that $|z| = |\overline{z}|$.
+
+:::question-visual{src="/academy/10th/math/01-complex-numbers/figures/example-15-setup.svg" alt="Example 15 setup, no answer shown."}
 
 **Solution** $z = 5 + 4i$
 
@@ -287,6 +299,8 @@ Hence, $z\overline{z} = |z|^2$
 
 If $z = 5 + 3i$, then show that $z\overline{z} = |z|^2$.
 
+:::question-visual{src="/academy/10th/math/01-complex-numbers/figures/example-16-setup.svg" alt="Example 16 setup, no answer shown."}
+
 **Solution** $z = 5 + 3i$
 
 $\therefore \overline{z} = 5 - 3i$
@@ -303,19 +317,11 @@ $|z|^2 = [\sqrt{(5)^2 + (3)^2}]^2 = 25 + 9 = 34$ ... (ii)
 
 From (i) and (ii), we get $z\overline{z} = |z|^2$
 
-## EXERCISE 1.3
 
-1. Find the modulus of the following complex numbers:  
-   (i) $4 + 3i$ (ii) $-5 - 4i$ (iii) $\dfrac{3}{5} - \dfrac{4}{5}i$ (iv) $-\sqrt{2} - \sqrt{3}i$
+:::practice-question{group="exercise-1-3" number="1"}
 
-2. If $z_1 = 2 + 7i$ and $z_2 = 4 - 3i$, then verify that  
-   (i) $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$ (ii) $\overline{z_1 z_2} = \overline{z_1} \cdot \overline{z_2}$ (iii) $\overline{\left(\dfrac{z_1}{z_2}\right)} = \dfrac{\overline{z_1}}{\overline{z_2}}$
+:::practice-question{group="exercise-1-3" number="3"}
 
-3. If $z = 5 - 2i$, then verify that  
-   (i) $\overline{\overline{z}} = z$ (ii) $|z| = |\overline{z}|$ (iii) $|z| = |-z|$  
-   (iv) $z\overline{z} = |z|^2$ (v) $|z| = |-\overline{z}|$
+:::practice-question{group="exercise-1-3" number="4"}
 
-4. If $z = 4 - 3i$, then verify that $|z| = |-z| = |\overline{z}| = |-\overline{z}|$.
-
-5. If $z_1 = 2 + 3i, z_2 = -1 + i$, then evaluate:  
-   (i) $Re(z_1 z_2)$ (ii) $Im(z_1 z_2)$
+:::practice-question{group="exercise-1-3" number="5"}

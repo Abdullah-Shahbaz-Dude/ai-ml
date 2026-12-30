@@ -2,8 +2,119 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Content coming soon for Exercise 11.1.",
-      "parts": []
+      "statement": "The following frequency distribution represents the achievement of a student's group upon a memory test:\n\n| Scores | 44 – 48 | 49 – 53 | 54 – 58 | 59 – 63 | 64 – 68 | 69 – 73 | 74 – 78 |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| No. of Students | 3 | 12 | 15 | 23 | 12 | 8 | 7 |",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Plot the cumulative frequency graph of group scores."
+        },
+        {
+          "label": "ii",
+          "text": "Determine median, lower and upper quartiles, $D_3$, $P_{90}$ and IQR graphically; give whole-number answers."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q1-setup.svg",
+        "alt": "Question 1 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Construct an ogive for the following distribution of scores:\n\n| Scores | 69 – 79 | 79 – 89 | 89 – 99 | 99 – 109 | 109 – 119 |\n| :---: | :---: | :---: | :---: | :---: | :---: |\n| $f$ | 4 | 10 | 13 | 8 | 5 |\n\nDetermine median, lower and upper quartiles, $D_6, P_{80}$ and interquartile range graphically.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q2-setup.svg",
+        "alt": "Question 2 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Find $Q_1, Q_3$, median, range and $IQR$ for the dataset given below:\n3, 6, 8, 4, 7, 5, 10, 11, 13, 9, 14, 12, 15, 16, 17\nAlso draw a box-and-whisker plot.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q3-setup.svg",
+        "alt": "Question 3 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Find $Q_1, Q_3$, median, range, $IQR$ and extreme values plot for the following data:\n102, 98, 95, 100, 93, 110, 108, 104, 97, 96, 92, 101, 99, 105, 107\nAlso draw a box-and-whisker plot.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q4-setup.svg",
+        "alt": "Question 4 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Find $Q_1$, $Q_3$, median, minimum and maximum values for the given box-and-whisker plot.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q5-given.svg",
+        "alt": "Question 5 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Draw the box-and-whisker plot, if min. value = 12, max. value = 26, median = 19, $Q_1 = 14$ and $Q_3 = 24$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q6-setup.svg",
+        "alt": "Question 6 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Construct a scatter diagram and draw a line of best fit for the following quiz scores for 8 students in a class:\n\n| 1$^{\\text{st}}$ quiz | 14 | 28 | 34 | 36 | 43 | 45 | 46 | 49 |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| 2$^{\\text{nd}}$ quiz | 16 | 20 | 33 | 35 | 38 | 39 | 42 | 43 |\n\nDescribe correlation between 1$^{\\text{st}}$ and 2$^{\\text{nd}}$ quiz scores also.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q7-setup.svg",
+        "alt": "Question 7 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "The following table shows the test scores (one measuring speed and the other measuring strength) of football players out of 200:\n\n| 1$^{\\text{st}}$ Test | 20 | 38 | 70 | 40 | 100 | 110 | 50 | 136 | 150 | 80 |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| 2$^{\\text{nd}}$ Test | 160 | 142 | 130 | 120 | 70 | 50 | 140 | 44 | 36 | 100 |",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Construct a scatter diagram and draw a line of best fit."
+        },
+        {
+          "label": "ii",
+          "text": "Describe correlation between the two tests."
+        },
+        {
+          "label": "iii",
+          "text": "Abdullah scores 60 in the second test. Estimate his score in the first test."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q8-setup.svg",
+        "alt": "Question 8 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "The following table shows the number of daily social media hours and GPA of university students.\n\n| Social Media Hours | 0.5 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| GPA | 4.0 | 3.9 | 3.7 | 3.5 | 3.3 | 3.1 | 2.9 | 2.8 | 2.6 | 2.5 |",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Construct a scatter diagram and draw a line of best fit."
+        },
+        {
+          "label": "ii",
+          "text": "Identify the nature of correlation."
+        },
+        {
+          "label": "iii",
+          "text": "Estimate the GPA for a student who spends 6.5 hours on social media."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/11-statistics/figures/ex111-q9-setup.svg",
+        "alt": "Question 9 original setup, no answer shown."
+      }
     }
   ]
 }

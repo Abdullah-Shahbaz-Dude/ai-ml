@@ -2,8 +2,205 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Content coming soon for Exercise 4.1.",
-      "parts": []
+      "statement": "If $f(x) = 2x + 5, g(x) = 3x - 2$, then find",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$f(x) + g(x)$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) - g(x)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q1-setup.svg",
+        "alt": "Question 1 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "If $f(x) = x + 2, g(x) = 2x + 4$, then find",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$f(x) \\cdot g(x)$"
+        },
+        {
+          "label": "ii",
+          "text": "$g(x) \\cdot f(x)$"
+        },
+        {
+          "label": "iii",
+          "text": "$\\frac{f(x)}{g(x)}$"
+        },
+        {
+          "label": "iv",
+          "text": "$\\frac{g(x)}{f(x)}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q2-setup.svg",
+        "alt": "Question 2 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "For the functions $f$ and $g$, find (a) $(f \\circ g)(x)$ (b) $(g \\circ f)(x)$ (c) $(f \\circ f)(x)$ (d) $(g \\circ g)(x)$ Where,",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$f(x) = 2x + 3$ ; $g(x) = x^3$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = \\frac{2}{x}, x \\neq 0; g(x) = 2x^2 - 1$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x) = 2x - 1$ ; $g(x) = \\frac{x + 1}{2}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q3-setup.svg",
+        "alt": "Question 3 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Find the value of $k$, such that $(f \\circ g)(x) = (g \\circ f)(x)$, where $f(x) = 3x + 2, g(x) = 6x - k$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q4-setup.svg",
+        "alt": "Question 4 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Given that $f(x) = 3x + 2$ and $g(x) = 2x + 3$. Find",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$g(f(4))$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(f(3))$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(g(-2))$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q5-setup.svg",
+        "alt": "Question 5 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Find $f^{-1}(x)$ in each of the following:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$f(x) = 2x - 3$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = 4x^3 - 1$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x) = \\sqrt{x - 1}, x \\geq 1$"
+        },
+        {
+          "label": "iv",
+          "text": "$f(x) = \\frac{x + 1}{3x - 2}, x \\neq \\frac{2}{3}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q6-setup.svg",
+        "alt": "Question 6 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "The functions $f$ and $g$ are defined such that $f(x) = 4x + 2$ and $g(x) = 6x - 18$.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Find $f^{-1}(x)$ and $g^{-1}(x)$."
+        },
+        {
+          "label": "ii",
+          "text": "Find $x$ if $f^{-1}(x) = g^{-1}(x)$."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q7-setup.svg",
+        "alt": "Question 7 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "Verify that $f(f^{-1}(x)) = f^{-1}(f(x)) = x$",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$f(x) = x - 6$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = 7x - 4$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x) = \\frac{x - 3}{4}$"
+        },
+        {
+          "label": "iv",
+          "text": "$f(x) = \\frac{x - 4}{x + 2}, x \\neq -2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q8-setup.svg",
+        "alt": "Question 8 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "Without finding $f^{-1}(x)$, find domain and range of $f^{-1}(x)$:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$f(x) = 12x - 3$"
+        },
+        {
+          "label": "ii",
+          "text": "$f(x) = \\frac{1}{2}x + 8$"
+        },
+        {
+          "label": "iii",
+          "text": "$f(x) = \\frac{x}{1 + x}, x \\neq -1$"
+        },
+        {
+          "label": "iv",
+          "text": "$f(x) = \\sqrt{x - 2}, x \\geq 2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q9-setup.svg",
+        "alt": "Question 9 original setup, no answer shown."
+      }
+    },
+    {
+      "number": 10,
+      "statement": "Given that $f(x) = x^2 + 9$ and $g(x) = x + 21$. Find the values of $a$ such that: $f(a) = g(a)$",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/04-functions/figures/exercise-4-1-q10-setup.svg",
+        "alt": "Question 10 original setup, no answer shown."
+      }
     }
   ]
 }

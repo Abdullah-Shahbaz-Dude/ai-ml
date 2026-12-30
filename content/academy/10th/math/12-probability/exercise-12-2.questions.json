@@ -2,8 +2,160 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Content coming soon for Exercise 12.2.",
-      "parts": []
+      "statement": "If $A$ and $B$ are two events such that $P(A)=\\frac14$, $P(B)=\\frac12$ and $P(A\\cap B)=\\frac18$, find $P(A\\cup B)$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q1.svg",
+        "alt": "Two overlapping events; original question setup."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "In an apartment, selecting a house from door numbers $1$ to $50$ randomly, find the probability of getting the door number of the house to be an even number or a perfect square number.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q2.svg",
+        "alt": "House numbers 1–50; original question setup."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "The probability of a team winning any match is $3/10$ and the probability of losing any match is $2/10$. What is the probability that:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "the team wins or loses a particular match."
+        },
+        {
+          "label": "ii",
+          "text": "the team neither wins nor loses a match."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q3.svg",
+        "alt": "Match outcomes; original question setup."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "In a single throw of two dice, find the probability of having sum of $7$ or $11$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q4.svg",
+        "alt": "Two dice sum conditions; original question setup."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Find the probability of getting a sum of $5$ or $7$ in a throw of two dice.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q5.svg",
+        "alt": "Two dice sum conditions; original question setup."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "A card is taken out at random from a standard pack of $52$ cards. Find the probability of taking out:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "A king or a Jack."
+        },
+        {
+          "label": "ii",
+          "text": "Neither a king nor a Jack."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q6.svg",
+        "alt": "Standard card pack; original question setup."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "A dice is thrown twice. What is the probability that at least one of the two throws comes up with number $3$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q7.svg",
+        "alt": "Two rolls, at least one 3; original question setup."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "There are $15$ cards in a bag marked as $1,2,3,\\ldots,15$. Find the probability of picking a card at random, the number written on which is a multiple of $5$ or of $7$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q8.svg",
+        "alt": "Fifteen numbered cards; original question setup."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "Two fair coins are tossed once. What is the probability of getting at least one head or two heads.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q9.svg",
+        "alt": "Two coins; original question setup."
+      }
+    },
+    {
+      "number": 10,
+      "statement": "At a busy intersection, $50\\%$ of vehicles turn right, $30\\%$ turn left and $20\\%$ go straight. What is the probability that a randomly selected vehicle turn left or right?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q10.svg",
+        "alt": "Three possible directions; original question setup."
+      }
+    },
+    {
+      "number": 11,
+      "statement": "Two fair coins are tossed. What is the probability of getting either two heads or two tails?",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q11.svg",
+        "alt": "Two fair coins; original question setup."
+      }
+    },
+    {
+      "number": 12,
+      "statement": "If $A$ and $B$ are two mutually exclusive events of a random experiment and $P(\\text{not }A)=0.45$, $P(A\\cup B)=0.65$, then find $P(B)$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q12.svg",
+        "alt": "Disjoint probabilities; original question setup."
+      }
+    },
+    {
+      "number": 13,
+      "statement": "If $P(A)=\\frac23$, $P(B)=\\frac25$, $P(A\\cup B)=\\frac13$, then find $P(A\\cap B)$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q13.svg",
+        "alt": "Check whether the stated probabilities are possible; original question setup."
+      }
+    },
+    {
+      "number": 14,
+      "statement": "$A$ and $B$ are two events such that $P(A)=0.42$, $P(B)=0.48$, $P(A\\cap B)=0.16$. Find:",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$P(\\bar A)$"
+        },
+        {
+          "label": "ii",
+          "text": "$P(\\bar B)$"
+        },
+        {
+          "label": "iii",
+          "text": "$P(A\\cup B)$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/12-probability/figures/exercise-12-2-q14.svg",
+        "alt": "Overlapping events; original question setup."
+      }
     }
   ]
 }

@@ -2,8 +2,118 @@
   "questions": [
     {
       "number": 1,
-      "statement": "Content coming soon for Exercise 3.6.",
-      "parts": []
+      "statement": "Solve by matrix inversion method, if possible.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$2x + 5y=19$, $4x - 3y=-1$."
+        },
+        {
+          "label": "ii",
+          "text": "$3x + 2y=7$, $5x - y=16$."
+        },
+        {
+          "label": "iii",
+          "text": "$x - 2y=9$, $2x + 7y=-4$."
+        },
+        {
+          "label": "iv",
+          "text": "$3x + 2y=2$, $x - 2y=-2$."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q1-setup.svg",
+        "alt": "Original exercise 3.6 question 1 setup with given information, without its answer."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Use Cramer’s rule to solve the following pair of linear equations, if possible.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "$x + 4y=4$, $2x - y=5$."
+        },
+        {
+          "label": "ii",
+          "text": "$x + 2y=7$, $3x - 2y=-3$."
+        },
+        {
+          "label": "iii",
+          "text": "$2x - 5y=-6$, $4x - 3y=-12$."
+        },
+        {
+          "label": "iv",
+          "text": "$3x + 2y=-1$, $5x + 6y=5$."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q2-setup.svg",
+        "alt": "Original exercise 3.6 question 2 setup with given information, without its answer."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "An electrical engineer wants to determine the current in two branches A and B of a simple electrical circuit. The system of the equations is: $x+y=7$, $2x-y=2$ where $x$ is the current in branch A and $y$ is the current in branch B. Find $x$ and $y$ by using matrices.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q3-setup.svg",
+        "alt": "Original exercise 3.6 question 3 setup with given information, without its answer."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Three forces act on a particle and must be in equilibrium i.e. $F_1+F_2+F_3=0$, where $F_1=\\begin{bmatrix}8\\\\x\\end{bmatrix}$, $F_2=\\begin{bmatrix}-2\\\\-7\\end{bmatrix}$, $F_3=\\begin{bmatrix}y\\\\-1\\end{bmatrix}$. Find the value of $x$ and $y$.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q4-setup.svg",
+        "alt": "Original exercise 3.6 question 4 setup with given information, without its answer."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Two support beams, A and B are holding up a combined load of 100 kN. Twice the load on beam A and three times the load on beam B equals 240 kN. Find the load of beam A and beam B by using matrices.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q5-setup.svg",
+        "alt": "Original exercise 3.6 question 5 setup with given information, without its answer."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "In a 2D game world, two characters are moving along straight paths. One character moves along a line where the total of twice their horizontal position and vertical position is 5, while the other moves along a line where their horizontal position is one more than their vertical position. Find their point of intersection by using matrices.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q6-setup.svg",
+        "alt": "Original exercise 3.6 question 6 setup with given information, without its answer."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Two years ago a man was 5 times as old as his son was. After 6 years he will be 3 times as old as his son. Find their present ages by using matrices.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q7-setup.svg",
+        "alt": "Original exercise 3.6 question 7 setup with given information, without its answer."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "Two cyclists are 44 km apart and start out at the same time. If they go towards one another they meet in 2 hours, but if they go in the same direction the faster overtakes the slower in $7\\frac12$ hours. Find their speeds by using matrices.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q8-setup.svg",
+        "alt": "Original exercise 3.6 question 8 setup with given information, without its answer."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "The numerator of a fraction is 7 less than the denominator. If the numerator is increased by 3, the new fraction can be cancelled down to $\\frac34$. Find the original fraction by using matrices.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/math/03-matrices/figures/exercise-3-6-q9-setup.svg",
+        "alt": "Original exercise 3.6 question 9 setup with given information, without its answer."
+      }
     }
   ]
 }
