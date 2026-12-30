@@ -6,48 +6,34 @@ order: 208
 
 ## 2.8 Object-Oriented Programming in Python
 
-Object-Oriented Programming (OOP) is a way of designing and organizing code to make it easier to manage and understand.
+Object-oriented programming organizes data and operations around objects.
 
 ### 2.8.1 Class and Objects
 
-A class is like a template for creating things, and an object is an actual thing created from that template. Imagine you want to make a toy car. You first need a blueprint or a template that describes how the toy car should look and function. This template includes details like:
+Imagine a toy-car blueprint describing its possible color, size and wheels. The class describes the structure and behavior, while each object is an actual instance with its particular state.
 
-- Color
-- Size
-- Number of wheels
-- Type of material
+![One ToyCar class gives rise to two objects with different attributes](/academy/11th/computer/02-python-programming/figures/toycar-instances.svg)
 
-The template is not an actual toy car; it's just a plan and it represents a class. Using the template, you can create multiple toy cars. Each object is an instance of the class, meaning it follows the plan to have its own specific characteristics.
+### 2.8.1.1 Defining Classes and Creating Objects
 
-#### 2.8.1.1 Defining Classes and Creating Objects
-
-In programming, we use classes as concepts to define what an object should be like.
+When you call the class to create an instance, its __init__ method initializes instance attributes. The conventional name self refers to the receiving instance. Methods define behavior associated with the class.
 
 ```python
-# Define a class called ToyCar
 class ToyCar:
-    # The __init__ method initializes the object with specific attributes
     def __init__(self, color, size, wheels):
-        self.color = color   # Color of the toy car
-        self.size = size     # Size of the toy car
-        self.wheels = wheels # Number of wheels in the toy car
+        self.color = color
+        self.size = size
+        self.wheels = wheels
 
-    # Method to describe the toy car
     def describe(self):
         return f"This toy car is {self.color}, size {self.size}, and has {self.wheels} wheels."
 
-# Create objects of the ToyCar class
 car1 = ToyCar("red", "small", 4)
 car2 = ToyCar("blue", "large", 6)
-
-# Print descriptions of the toy cars
 print(car1.describe())
 print(car2.describe())
 ```
 
-**Explanation:**
+Each instance holds its own attributes and the method uses self to retrieve the correct values.
 
-- **Class Definition:** The "ToyCar" class is like the template for making toy cars. It describes what attributes a toy car should have: color, size, and wheels.
-- **Creating Objects:** "car1" and "car2" are specific toy cars object created using the ToyCar template. Each has its own unique attributes.
-- **Using Methods:** The `describe()` method allows us to get a description of the toy car.
-- **Self:** `self` is a convention used in Object-Oriented Programming (OOP) to represent the instance of a class within its methods.
+:::practice-question{group="questions-short-answer" number="8"}

@@ -4,7 +4,7 @@ description: "Analyzing and interpreting data, and the importance of data visual
 order: 505
 ---
 
-## 5.5 Analyzing and Interpreting Data
+## 5.2.4 Analyzing Data
 
 Now that our data is collected and cleaned properly, we can move on to the analysis step. This is where we look at the data to find patterns, trends, and answers to the questions we asked in Step 1.
 
@@ -35,7 +35,9 @@ You can start analyzing data with simple tools such as Google Sheets, Microsoft 
 | Hockey | 4 |
 | Badminton | 1 |
 
-From this data, we can observe that **most students prefer cricket**.
+From this data, we can observe that Cricket is the largest category: 10 of 20 responses (50%, not a strict majority).
+
+![Source Table 5.4 frequency chart](/academy/10th/computer/05-introduction-to-data-science/figures/sports-frequency.svg)
 
 > **Activity: Data Analysis**
 > **Objective:** Learn how to analyze data by identifying trends and drawing basic conclusions from a frequency table.
@@ -56,7 +58,7 @@ From this data, we can observe that **most students prefer cricket**.
 > - Write **one reason** why each sport might be most or least popular in your class.
 > - Present your findings in your notebook using simple sentences.
 
-### 5.6 Interpreting Data
+### 5.2.5 Interpreting Data
 
 This step is to find meaning from data — identifying trends and patterns.
 
@@ -66,13 +68,13 @@ After summarizing the data, we may ask ourselves:
 - Why are some options more popular?
 - Are there any surprises or patterns?
 
-**Example:** If we find that most late students live far from the school, we can recommend providing transport support as a solution.
+**Example:** If many late students live far from school, distance may be associated with lateness. Investigate other possible explanations before recommending transport support.
 
-### 5.7 Visualizing and Communicating Results
+### 5.2.6 Visualizing and Communicating Results
 
 After analyzing the data, the final step is to share the results in a way that others can understand easily. People usually understand pictures better than numbers, which is why we use **data visualizations**.
 
-Remember that in the previous step we found that cricket was the most popular sport. In this step, we will create a chart that shows this clearly. This makes it easy to present our findings to classmates, teachers, or others.
+Remember that in the previous step we found that cricket was the most popular category. In this step, we will create a chart that shows this clearly. This makes it easy to present our findings to classmates, teachers, or others.
 
 #### Importance of Data Visualization
 
@@ -96,13 +98,15 @@ Always choose a chart that **matches your data**. Table 5.6 shows commonly used 
 | Pie Chart | Showing parts of a whole | Percentage of favorite snacks |
 | Line Chart | Showing changes over time | Number of students arriving late each week |
 
-> **Tidbit:** Keep your charts simple, clean, and properly labeled.
+![Bar, pie and line chart comparison](/academy/10th/computer/05-introduction-to-data-science/figures/chart-types.svg)
+
+> **Tidbit:** Keep charts simple, properly labeled and appropriate to the data.
 
 #### Communicating Results
 
 Once the chart is ready, explain your findings. You can write 2-3 lines:
 
-"Most students (10) like cricket, followed by football (6). Very few students like badminton (1)."
+"Cricket is the most popular category (10), followed by football (5), hockey (4) and badminton (1)." The source sentence prints football 6, which conflicts with Table 5.4; the separate activity Table 5.5 uses football 6 and cricket 7.
 
 > **Tidbits:** Use visuals and words together to tell a **data story** (clear, short, and useful).
 
@@ -111,3 +115,5 @@ Once the chart is ready, explain your findings. You can write 2-3 lines:
 > - It makes data easier to understand and share.
 > - Use the right chart for your data type.
 > - Always label and explain your visuals.
+
+:::practice-question{group="questions-long" number="2"}

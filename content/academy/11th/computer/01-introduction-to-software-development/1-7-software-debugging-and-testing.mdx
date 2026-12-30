@@ -1,37 +1,29 @@
 ---
 title: "Software Debugging and Testing"
 description: "The testing hierarchy from unit to acceptance tests."
-order: 107
+order: 114
 ---
 
-## 1.7 Software Debugging and Testing
+## 1.7.2 Testing
 
-Debugging and testing are important steps to make sure that software works correctly. They help find and fix errors so the software meets requirements and run as expected.
+Testing evaluates software behavior against requirements. Each level asks a different question about the same application. Imagine a library system that calculates borrowing limits, connects a database and provides an interface for patrons.
 
-### 1.7.2 Testing
+![Progress from one unit to connected components, whole system and user acceptance](/academy/11th/computer/01-introduction-to-software-development/figures/testing-levels.svg)
 
-Testing is the process of evaluating the software to ensure it meets the requirements and works as expected. The testing process typically follows a hierarchy that begins with smaller components and gradually progresses to the entire system, including user acceptance. The main types of testing in this hierarchy are given below.
+### 1.7.2.1 Unit Testing
 
-#### 1.7.2.1 Unit Testing
+Test an isolated function or component, such as whether a borrowing-limit function returns the expected number.
 
-Unit Testing is the first level of testing, where individual components or modules of the software are tested in isolation. Each "unit" is a small, testable part of the software, such as a function or method. The primary goal of unit testing is to verify that each component works correctly according to its design and performs as expected.
+**Class activity:** write a unit test for a simple function using a familiar language. For example, if a function adds two integers, verify the result for several inputs, including zero.
 
-**Class Activity**
+### 1.7.2.2 Integration Testing
 
-Try writing a unit test for a simple function in your favorite programming language.
+Check whether components exchange data correctly; for example, a successful borrow request should update the database and return the expected status.
 
-#### 1.7.2.2 Integration Testing
+### 1.7.2.3 System Testing
 
-After unit testing, Integration Testing is performed to evaluate the interaction between different components or modules. While unit testing focuses on isolated units, integration testing ensures that these units work together correctly when combined. This type of testing checks for interface errors, data flow between modules, and other integration-related issues.
+Evaluate the complete system against the specified requirements, including appropriate functionality, performance and security.
 
-#### 1.7.2.3 System Testing
+### 1.7.2.4 Acceptance Testing
 
-System Testing is a higher level of testing where the entire software system is tested as a whole. At this stage, the software is treated as a complete entity, and testers evaluate its overall functionality, performance, security, and compliance with specified requirements.
-
-#### 1.7.2.4 Acceptance Testing
-
-Acceptance Testing is conducted to determine whether the software is ready for release. It is often performed by the end-users or clients to ensure that the software meets their expectations and requirements.
-
-**DO YOU KNOW?**
-
-> Acceptance testing is sometimes called User Acceptance Testing (UAT) because it is often done by the end-users of the software.
+Users or clients determine whether the completed system meets their agreed needs and is ready for use. User Acceptance Testing (UAT) is one form of acceptance testing. Passing a few tests does not prove the absence of every defect.

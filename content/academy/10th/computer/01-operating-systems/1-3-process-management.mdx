@@ -6,6 +6,9 @@ order: 103
 
 ## 1.3 Process Management in Operating System (OS)
 
+![A process changes state](/academy/10th/computer/01-operating-systems/figures/process-life.svg)
+
+
 The operating system is responsible for managing all the programs that run on a computer. In this context, these running programs are called **processes**. Process management ensures that each process gets the **resources** it needs, even when multiple processes are active. Process management is one of the most important jobs of an operating system because it ensures all processes run smoothly without disturbing each other.
 
 ### 1.3.1 Process Life Cycle
@@ -29,12 +32,12 @@ Modern operating systems can manage many processes so efficiently that it appear
 - **Multitasking:** The operating system allows more than one program to be open and usable by a single user at the same time. You can easily switch between them whenever you need.
   - **Example:** You can listen to music, keep a document open, and browse the internet, moving between them as needed.
 
-- **Concurrency:** More than one process is active at the same time in an OS, but the CPU processes them one by one in extremely fast cycles.
+- **Concurrency:** More than one process is active at the same time in an OS, and on a single core the CPU processes them in rapidly switched turns.
   - **Example:** Like a chef preparing three dishes, working on one for a short time, then moving to the next, and repeating, the CPU switches between processes so rapidly that the user does not notice any delay.
 
 ### 1.3.3 Process Scheduling Concepts
 
-Many processes can be in progress during the same time period, but the CPU works on them one at a time in very fast turns. Since the CPU cannot run all processes at the same time, the operating system must decide:
+On a single CPU core, runnable processes take turns; multiple cores can execute threads in parallel. The scheduler decides:
 
 - Which process should run first?
 - How long each process should run.
@@ -45,13 +48,13 @@ In the **FCFS** method, the CPU processes tasks in the exact order they arrive. 
 
 **Example:** Like a queue at a shop counter, the first customer in line is served first, then the next, and so on.
 
-**Numerical Example:**
+### Example 1 (textbook numerical example)
 
-| Process ID | Arrival Time | Time Needed |
-| :--------: | :----------: | :---------: |
-| **P1**     | 0 seconds    | 5 seconds   |
-| **P2**     | 1 second     | 3 seconds   |
-| **P3**     | 2 seconds    | 2 seconds   |
+Given processes P1, P2 and P3, arriving at 0, 1 and 2 seconds and requiring 5, 3 and 2 seconds of CPU time respectively, determine their FCFS execution order and completion times.
+
+:::question-visual{src="/academy/10th/computer/01-operating-systems/figures/fcfs-example-setup.svg" alt="Three processes with arrival and CPU burst times"}
+
+**Solution**
 
 **Step-by-Step Explanation:**
 
@@ -63,20 +66,17 @@ In the **FCFS** method, the CPU processes tasks in the exact order they arrive. 
 
 **Execution Timeline:**
 
-```
-0      5      8      10
-| P1   | P2   | P3   |
-```
+![FCFS CPU timeline](/academy/10th/computer/01-operating-systems/figures/fcfs-example.svg)
 
 **Observation:** Even though **P3** has the shortest duration (only 2 seconds), it must still wait until **P1** and **P2** have finished because they arrived earlier. This is one of the main characteristics of FCFS; shorter tasks can be delayed if they arrive after longer ones.
 
-**Advantages and Disadvantages of FCFS:**
+### Advantages and Disadvantages of FCFS
 
 - **Advantages:** Easy to understand and implement, as processes are served in the exact order they arrive. No process is skipped.
 - **Disadvantages:** Short processes may have to wait a long time if they are queued behind longer processes (known as the "convoy effect"), which can affect the overall efficiency of the system.
 
 > **Do You Know?**
-> The CPU in your computer can switch between processes **millions of times** in just one second. This happens so fast that you can play music, browse the web, and download files all at once.
+> The CPU can switch between threads rapidly; actual context-switch frequency depends on the workload and scheduler. This happens so fast that you can play music, browse the web, and download files all at once.
 
 > **Activity:** Use the **First Come, First Served (FCFS)** method to determine the order and completion time of processes.
 > Consider the following processes:
@@ -93,3 +93,7 @@ In the **FCFS** method, the CPU processes tasks in the exact order they arrive. 
 > **Answer the questions:**
 > - What is the total time taken for all processes to finish?
 > - Which process had to wait the longest?
+
+**Activity check:** P1: 0–4 s; P2: 4–9 s; P3: 9–12 s. Total completion time is 12 s, and P3 waits longest (7 s).
+
+:::practice-question{group="questions-long" number="5"}

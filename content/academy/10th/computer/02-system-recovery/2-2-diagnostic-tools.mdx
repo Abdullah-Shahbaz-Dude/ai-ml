@@ -6,6 +6,9 @@ order: 202
 
 ## 2.2 Using Built-in Diagnostic Tools
 
+![Diagnostic tools](/academy/10th/computer/02-system-recovery/figures/diagnostic-tools.svg)
+
+
 In addition to basic troubleshooting steps, modern operating systems provide built-in tools to help users monitor system performance in more detail. These tools give useful information about the computer's current state and help identify problems related to memory, storage, processing power, and system errors.
 
 This section introduces three important diagnostic tools available in Microsoft Windows:
@@ -32,7 +35,7 @@ II. Or right-click on the taskbar and select Task Manager from the menu.
 Task Manager is helpful when your computer is slow, or an application stops responding. It allows you to:
 
 - See how much processing power and memory are being used by each program.
-- Select a program from the Processes tab and click **End Task** to close it if it is not working properly.
+- After saving work, close a known application normally where possible. Use End Task only for an unresponsive application you own; do not stop unknown system, update, or security processes.
 - View programs running silently in the background.
 - View real-time graphs and data showing how your computer is performing.
 
@@ -63,10 +66,14 @@ Press **Windows + R**, type the command **eventvwr**, and press Enter.
 > **Activity:** Use **Task Manager** to identify and end an unnecessary background program.
 > 1. Open **Task Manager** using **Ctrl + Shift + Esc**.
 > 2. Go to the **Processes** tab.
-> 3. Find a program running in the background that you are not using (e.g., Music app, update service).
+> 3. Find a program running in the background that you are not using (e.g., a music app you opened for the exercise, never an update, system or security service).
 > 4. Select it and click **End Task** (only if you're sure it is safe to close).
 > 5. Observe if your computer's speed improves.
 >
 > **Answer the questions:**
 > - Did ending the task improve system performance?
 > - Why do you think that happened?
+
+**Reading the tools:** a high CPU, memory or disk reading gives a clue, not necessarily a fault. Event Viewer may contain harmless warnings; compare timestamps with the actual symptom. Do not delete logs simply because an error is listed.
+
+:::practice-question{group="questions-long" number="1"}

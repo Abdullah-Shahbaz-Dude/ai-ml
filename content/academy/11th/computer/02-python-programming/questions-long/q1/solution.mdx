@@ -5,54 +5,20 @@ description: "Evaluation of four Python expressions."
 
 ## Solution
 
+Evaluate each expression in the printed order; part (a) contains a source error.
+
 ### (a)
 
-$$
-(18 / 3 + 4 ** 2) - (2 * (7 - 3)) / (9, 7, 4)
-$$
-
-$18 / 3 = 6$ and $4 ** 2 = 16$, so $18 / 3 + 4 ** 2 = 22$.
-
-$7 - 3 = 4$ and $2 * 4 = 8$.
-
-$(9, 7, 4)$ is a tuple in Python. Division of an integer by a tuple is not defined, so the full expression cannot be evaluated as written.
+As printed, (9 7, 4) contains adjacent numeric literals with no operator and is invalid Python syntax. Therefore there is no numerical result. Even replacing the missing separator by a comma would produce a tuple, which cannot be used as a numeric divisor. The intended correction is not specified in the source.
 
 ### (b)
 
-$$
-(25 + 3 ** 4 ** 2 - 6) / (2 ** 3 + 1) - 7
-$$
-
-In Python, `**` is right-associative, so $3 ** 4 ** 2 = 3 ** (4 ** 2) = 3^{16} = 43046721$.
-
-$25 + 43046721 - 6 = 43046740$
-
-$2 ** 3 + 1 = 8 + 1 = 9$
-
-$43046740 / 9 - 7 = 4782964.111111111$
+First evaluate `4 ** 2` = 16 and `2 ** 3` = 8. Then (25 + 48 - 6) / 9 - 7 = 67/9 - 7 = 4/9, approximately 0.4444444444444446 as a Python float.
 
 ### (c)
 
-$$
-(12 + 6 * (5 - 2)) ** 2 / ((4 ** 2 - 7) + 10)
-$$
-
-$5 - 2 = 3$, so $12 + 6 * 3 = 12 + 18 = 30$
-
-$30 ** 2 = 900$
-
-$4 ** 2 - 7 + 10 = 16 - 7 + 10 = 19$
-
-$900 / 19 = 47.36842105263158$
+The numerator is (12 + 6 * 3) ** 2 = `30 ** 2` = 900. The denominator is 16 - 7 + 10 = 19. Result: 900/19 ≈ 47.36842105263158.
 
 ### (d)
 
-$$
-45 / (2 ** 2 + 3 ** 4) + 8 * (7 - 3)
-$$
-
-$2 ** 2 + 3 ** 4 = 4 + 81 = 85$
-
-$7 - 3 = 4$ and $8 * 4 = 32$
-
-$45 / 85 + 32 = 32.529411764705884$
+The denominator is `2 ** 2` + 3 * 4 = 16; the final product is 8 * 4 = 32. Therefore 45/16 + 32 = 34.8125.

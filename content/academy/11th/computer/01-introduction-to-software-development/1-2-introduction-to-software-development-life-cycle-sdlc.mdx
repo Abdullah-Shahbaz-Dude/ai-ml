@@ -6,111 +6,75 @@ order: 102
 
 ## 1.2 Introduction to Software Development Life Cycle (SDLC)
 
-Software Development Life Cycle (SDLC) is a framework that defines the processes used by organizations to build an application from its initial conception to its deployment and maintenance. The primary purpose of SDLC is to deliver high-quality software that meets customer expectations, reaches completion within time and cost estimates, and works efficiently.
+The Software Development Life Cycle organizes work from the initial idea to delivery and continued improvement. Instead of beginning with disconnected coding tasks, a team clarifies the need, plans a design, implements, tests, deploys and maintains the software. Its purpose is to deliver useful, high-quality software meeting agreed requirements within realistic time and cost estimates.
+
+
+![Six lifecycle phases with maintenance feedback returning to requirements](/academy/11th/computer/01-introduction-to-software-development/figures/sdlc-cycle.svg)
+
+
+
+:::practice-question{group="questions-multiple-choice" number="1"}
+
 
 ### 1.2.1 Framework in Software Development
 
-In software engineering, a framework is a standardized and reusable set of concepts, practices, and tools that provides a structured foundation for developing software applications. It offers predefined components and architectures that facilitate the implementation of specific software functionalities, allowing developers to focus on writing code specific to their application rather than reinventing common solutions. Frameworks promote efficiency, consistency, and code reusability, that improve the overall quality and maintainability of software systems.
+A software framework provides reusable conventions, components and architecture. It is different from the lifecycle itself: the lifecycle organizes development work, while an application framework helps implement software.
 
-**Example:** Imagine you want to create a website. Instead of writing all the code from scratch, you can use a framework like Django (for websites). Django comes with ready-made features like user login, database management, and page templates.
+The textbook uses Django as its example of a website framework. It provides tools for routing, database-related work, authentication and templates; developers still write the code and configure the application's own features.
 
-### 1.2.2 Stages involved in SDLC
 
-The SDLC is an organized method for developing software that ensures it meets quality standards and functions properly. The SDLC consists of several steps as shown in Figure 1.1. Each step has distinct tasks and goals.
+![Application-specific website logic rests on reusable framework services](/academy/11th/computer/01-introduction-to-software-development/figures/framework.svg)
 
-**Figure 1.1:** System development life cycle stages
 
-- SDLC
-  - Requirement
-  - Design
-  - Development
-  - Testing
-  - Deployment
-  - Maintenance
+
+:::practice-question{group="questions-multiple-choice" number="3"}
+
+
+### 1.2.2 Stages Involved in SDLC
 
 #### 1.2.2.1 Requirement Gathering
 
-In this initial phase, the goal is to understand and collect what the software needs to achieve. This involves talking to the people who will use the software, as well as other stakeholders, to find out their needs and expectations.
+Ask stakeholders what their task involves. Interviews, surveys, observing existing workflows and reviewing relevant documents reveal needs, problems and constraints. Turn these into clear requirements that developers and users can review.
 
-Key activities in this phase include:
+**Functional requirements** describe what the system should do. **Non-functional requirements** describe quality attributes and constraints such as performance, reliability, accessibility and security.
 
-- **Interviews and Surveys**: Asking questions and collecting feedback from potential users to understand their needs and preferences.
-- **Observations**: Watching how users interact with current systems to identify problems and opportunities for improvement.
-- **Document Review**: Looking at existing documents, such as reports and user manuals, to gather additional information about the requirements.
+The source uses a Library Management System. Functional examples include registering a user, finding or borrowing a book, and managing inventory. Non-functional examples include supporting an agreed concurrent load (the book suggests 1,000 users), agreed availability (99.9%), protecting user data and controlling access. The numbers are illustrative requirements, not measured results.
 
-**Functional and Non-Functional Requirements**
 
-Requirements are generally categorized into two types, functional and non-functional requirements.
+![Actual library functions contrasted with quality and performance requirements](/academy/11th/computer/01-introduction-to-software-development/figures/library-requirements.svg)
 
-**Functional Requirements**
 
-Functional requirements describe the specific behaviors or functions of a system. These requirements outline what the system should do and include tasks, services, and functionalities that the system must perform. They define the interactions between the system and its users or other systems.
 
-**Example:**
+:::practice-question{group="questions-multiple-choice" number="2"}
 
-Some functional requirements for a Library Management System are:
 
-- **User Registration**: The system should allow users (students and faculty) to register and create an account.
-- **Book Borrowing**: The system should enable users to search for books and borrow them.
-- **Inventory Management**: Librarians should be able to add, update, and remove books from the inventory.
 
-**Non-Functional Requirements**
+:::practice-question{group="questions-short-answer" number="1"}
 
-Non-functional requirements define the quality attributes, performance criteria, and constraints of the system. These requirements specify how the system performs a function rather than what the system should do.
-
-**Example:**
-
-Some non-functional requirements for a Library Management System are:
-
-- **Performance**: The system should handle up to $1000$ simultaneous users without performance degradation.
-- **Reliability**: The system should be available $99.9\%$ of the time, ensuring high availability and minimal downtime.
-- **Security**: User data should be encrypted, and access should be controlled through secure authentication mechanisms.
-
-**Differentiating Functional and Non Functional Requirements:**
-
-| Functional Requirements | Non-Functional Requirements |
-|---|---|
-| Define specific behaviors or functions of the system | Define the quality attributes and constraints of the system |
-| What the system should do | How the system should perform |
-| Directly related to user interactions and system tasks | Related to system performance, usability, reliability, etc. |
-
-**Table 1.1: Comparison between Functional and Non-Functional Requirements**
 
 #### 1.2.2.2 Design
 
-In the design phase, we plan out how the software will look and work. During this phase, we:
-
-- **Create Diagrams:** To show how different parts of the software will connect and work together. For example, we draw a flowchart to map out the steps the program will take to complete a task.
-- **Develop Models:** To represent the software's structure. This could include creating mockups of the user interface, showing what the program will look like, and how users will interact with it.
-- **Plan the Architecture:** To decide the overall structure of the software, including how different components will interact. This helps ensure that the program is organized and functions smoothly.
-- **Specify Requirements:** To define clearly what each part of the software needs to do, ensuring that all features are planned out and nothing is overlooked.
-
-These steps help to ensure that the final software is well-organized, user-friendly, and meets the needs of its users.
-
-**Tidbits**
-
-> Think of this phase like designing a new house. You need blueprints to show where the rooms and furniture will go before you start building.
+Plan how requirements become software. Create interface mockups, flowcharts, architecture and data models; specify how parts interact. A design is a plan to clarify implementation choices, not just a picture of the screen.
 
 #### 1.2.2.3 Coding / Development
 
-Based on the design specifications, which outline what the software should do and how it should look, programmers translate these specifications into a programming language.
+Write code to implement the design. Divide the system into manageable components and review how each behaves.
 
 #### 1.2.2.4 Testing
 
-Testing is the process of checking software to identify any bugs, errors, or issues. Think of it as a quality check to make sure everything works as expected. This includes:
+Compare actual behavior with expected behavior. Functional tests check features; performance tests assess behavior under specified load; compatibility tests check intended environments and devices. Tests help detect defects before release, but do not guarantee that all possible defects are absent.
 
-- **Functionality Testing**: Ensuring all features of the software work according to the specifications.
-- **Performance Testing**: Checking if the software performs well under different conditions, such as high traffic or heavy data.
-- **Compatibility Testing**: Making sure the software works well on various devices and operating systems.
+
+:::practice-question{group="questions-short-answer" number="2"}
+
 
 #### 1.2.2.5 Deployment
 
-Deployment is the process of making software available for users to access and use. This often involves several steps:
-
-- **Installation**: The software is installed on the user's system or server. This may involve running an installation program that copies files and sets up necessary configurations.
-- **Configuration**: The software is adjusted to fit the specific needs of the user or organization. It can include setting up user preferences, network settings, and database connections.
-- **Testing in the Real-World**: After installation, the software is tested in its real-world environment to ensure it works correctly with other systems and meets user needs.
+Make an approved software version available for users. Activities include installation, required configuration and checking the software in its intended environment before broad use.
 
 #### 1.2.2.6 Maintenance
 
-The final phase involves ongoing maintenance and updates. This ensures the software continues to function correctly and adapts to any changes in user needs or technology.
+After release, monitor problems and changing needs, fix defects and implement justified improvements. Maintenance feedback often leads to another requirement and design cycle.
+
+
+![Design, implementation, checks and deployment linked by their outputs](/academy/11th/computer/01-introduction-to-software-development/figures/design-to-release.svg)

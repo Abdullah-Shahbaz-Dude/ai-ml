@@ -1,12 +1,14 @@
 ---
 title: "Translators"
 description: "Interpreters and compilers that convert source code into machine language."
-order: 10802
+order: 116
 ---
 
 ## 1.8.2 Translators
 
-Translators are tools that convert code written in one programming language into another language that the computer can understand. Translators convert high-level programming languages (like Python) into machine language (binary code) that computers can execute. It has two types:
+A computer cannot directly execute every high-level description. A translator converts one representation of a program into another.
 
-- **Interpreters**: Translate code line-by-line (e.g., Python interpreter).
-- **Compilers**: Translate the entire code at once (e.g., GCC for C/C++).
+- **Compiler:** translates source code to a target representation, such as machine code or bytecode. GCC is a textbook example for C and C++. Compilation can happen before execution or during execution in some implementations.
+- **Interpreter:** executes a program through an interpreting runtime. It need not literally translate one source line at a time. CPython, for example, compiles Python source to bytecode and executes it using a virtual machine.
+
+The distinction describes how an implementation prepares and executes code; a programming language is not fundamentally limited to just one implementation technique.

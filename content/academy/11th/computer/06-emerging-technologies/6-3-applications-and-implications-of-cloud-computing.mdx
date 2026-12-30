@@ -6,60 +6,40 @@ order: 603
 
 ## 6.3 Applications and Implications of Cloud Computing
 
-This section explores key applications of cloud computing and discusses its implications.
-
 ### 6.3.1 Applications of Cloud Computing
 
-Cloud computing has revolutionized the way businesses and individuals manage, process, and store data. Its diverse applications span various sectors, offering scalable and cost-effective solutions that enhance efficiency and innovation.
+### 6.3.1.1 Data Storage
 
-#### 6.3.1.1 Data Storage
+Cloud storage preserves files on remote systems and can support backup, sharing and synchronization. The textbook mentions Google Drive and Dropbox. Shared access and backups still require appropriate settings.
 
-Cloud storage allows users to save data on remote servers rather than on local devices. This makes it easier to access data from anywhere and share it with others.
+### 6.3.1.2 Web Hosting and Content Delivery
 
-**Example:** Services like Google Drive and Dropbox provide cloud storage solutions that let users store and share files online. Businesses can use cloud storage to keep backups of their data, ensuring it is safe from local hardware failures or other issues.
+Web servers can host applications in remote data centers. A content delivery network (CDN) caches suitable content at locations nearer readers, reducing repeated trips to the origin server.
 
-#### 6.3.1.2 Web Hosting and Content Delivery
+![A nearby cache can serve repeated requests from a distant origin](/academy/11th/computer/06-emerging-technologies/figures/cdn-route.svg)
 
-Cloud computing provides the infrastructure needed to host websites and deliver content efficiently to users around the world.
+### 6.3.1.3 Machine Learning and AI in the Cloud
 
-**Example:** Platforms like Amazon Web Services (AWS) and Microsoft Azure offer web hosting services that allow businesses to run their websites on cloud servers. Content delivery networks (CDNs) such as Cloudflare help deliver website content quickly by caching it on servers close to the end-users.
-
-#### 6.3.1.3 Machine Learning and AI in the Cloud
-
-Cloud computing offers powerful tools for developing and running machine learning models and artificial intelligence applications.
-
-**Example:** Google Cloud AI and AWS SageMaker provide cloud-based platforms for building, training, and deploying machine learning models. These services make it easier for data scientists and developers to create AI solutions without needing extensive local computing resources.
+Cloud services can provide computing resources and managed tools for developing, training and serving models without owning all local hardware. The textbook names Google Cloud AI and AWS SageMaker as examples.
 
 ### 6.3.2 Implications of Cloud Computing
 
-While cloud computing offers numerous benefits, it also brings various implications that need to be considered.
+### 6.3.2.1 Data Security
 
-#### 6.3.2.1 Data Security
+Security is shared: the provider secures components it manages, while the customer must configure access properly, protect credentials and data, and review backups and permissions.
 
-Security is a significant concern in cloud computing. Storing sensitive data on remote servers introduces risks such as data breaches and loss.
+![Users, network and remote storage have distinct security responsibilities](/academy/11th/computer/06-emerging-technologies/figures/cloud-security.svg)
 
-- **Security Challenges:** Cloud providers implement robust security measures, but users must also take steps to protect their data. Issues such as data breaches, unauthorized access, and loss of data can occur.
-- **Security Measures:** To mitigate risks, users should use encryption, strong authentication methods, and regularly review their security policies. Providers often offer tools to help manage and secure data.
+### 6.3.2.2 Scalability and Resource Management
 
-#### 6.3.2.2 Scalability and Resource Management
+Monitoring utilization helps allocate enough capacity while reducing unused resources. Scaling requires appropriate limits and workload design.
 
-Cloud computing allows for scalability, meaning resources can be adjusted according to demand. However, effective resource management is essential to avoid unnecessary costs and ensure optimal performance.
+### 6.3.2.3 Cost Considerations
 
-- **Scalability:** Cloud services can automatically scale resources up or down based on demand, such as adding more servers during peak times and reducing them when demand decreases.
-- **Resource Management:** Proper management practices, such as monitoring resource usage and optimizing performance, help control costs and ensure efficient use of cloud resources.
+Charges can depend on compute time, storage, data transfer, requests and service plans. Cloud services can be cost-effective but are not automatically cheaper. Monitor usage and spending, choose appropriate capacity and avoid unintended resource consumption.
 
-#### 6.3.2.3 Cost Considerations
+### 6.3.2.4 Compliance and Regulatory Issues
 
-While cloud computing can be cost-effective, it requires careful financial management. Users pay for what they use, and costs can quickly add up if not monitored.
+Organizations must evaluate applicable privacy, data location, security and industry requirements. Tools provided by a service do not by themselves guarantee compliance.
 
-- **Cost Management:** To manage costs, users should regularly review their cloud usage and spending, optimize resource allocation, and take advantage of pricing plans that fit their needs.
-
-#### 6.3.2.4 Compliance and Regulatory Issues
-
-Organizations must ensure that their use of cloud services complies with legal and regulatory requirements, which can vary by region and industry.
-
-- **Compliance:** Organizations need to adhere to regulations related to data privacy, security, and industry-specific standards. Cloud providers often offer tools and features to help meet these requirements.
-
-**Class Activity**
-
-Create a list of cloud-based services you use or are familiar with. For each service, describe how it benefits you or your organization and any security measures you use to protect your data.
+**Class activity:** list familiar cloud-based services and explain their benefits and the privacy/security precautions appropriate for each.

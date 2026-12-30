@@ -1,29 +1,41 @@
 ---
 title: "Commonly Used Design Patterns"
 description: "Singleton, Factory, Observer, and Strategy patterns."
-order: 10601
+order: 112
 ---
 
 ## 1.6.1 Commonly Used Design Patterns
 
-Below are some of the most widely recognized design patterns:
+### 1.6.1.1 Singleton Pattern
 
-#### 1.6.1.1 Singleton Pattern
+A Singleton ensures a class has a single controlled instance and provides access to it. A program might share one configuration manager instead of creating inconsistent copies. Shared mutable state can make tests harder, so do not introduce a Singleton unnecessarily.
 
-The Singleton Design Pattern is a way to make sure that a specific object or resource is created only once in a program and reused whenever needed.
+![Two callers use a single shared instance](/academy/11th/computer/01-introduction-to-software-development/figures/pattern-singleton.svg)
 
-#### 1.6.1.2 Factory Pattern
+### 1.6.1.2 Factory Pattern
 
-The Factory Design Pattern is like having a special workshop that knows how to create different products, but you don't need to worry about the details of how those products are made. Instead, you just tell the factory what you need, and it gives you the finished product.
+A factory separates the caller's request for an object from the details of constructing it. Instead of every caller choosing a concrete class, the factory handles that choice.
 
-#### 1.6.1.3 Observer Pattern
+![Caller requests a type; factory chooses creation and returns an object](/academy/11th/computer/01-introduction-to-software-development/figures/pattern-factory.svg)
 
-The Observer Design Pattern is like having a group of people who are interested in getting updates from one particular source. Whenever something important happens, the source automatically notifies all the interested people. It's a way to keep things in sync without everyone constantly checking for updates.
+For example, an application requests an email or SMS notification object using a factory. The caller needs only the common notification interface. The factory can centralize the creation rules.
 
-#### 1.6.1.4 Strategy Pattern
+:::practice-question{group="questions-short-answer" number="7"}
 
-The Strategy Design Pattern is like having a toolbox full of different tools, each designed for a specific job. When you face a problem, you can pick the right tool from the box based on the task at hand.
+### 1.6.1.3 Observer Pattern
 
-**Class Activity**
+When a source changes, interested observers can receive notifications. For example, a weather-display program updates its subscribed displays when new temperature data arrives.
 
-Identify a real-world scenario around you where you can apply one of these design patterns. Share your examples in the next class.
+![A publisher notifies subscribed components when an event occurs](/academy/11th/computer/01-introduction-to-software-development/figures/pattern-observer.svg)
+
+### 1.6.1.4 Strategy Pattern
+
+A strategy puts alternative algorithms behind a common interface. An application can select a sorting or delivery-cost algorithm without changing the caller's entire workflow.
+
+![A task chooses an interchangeable strategy to obtain a result](/academy/11th/computer/01-introduction-to-software-development/figures/pattern-strategy.svg)
+
+**Class activity:** identify a recurring design problem in ordinary software and choose which of these patterns, if any, makes the design simpler.
+
+### 1.6.2 Applications of Design Patterns in Software Design
+
+Well-chosen patterns give developers a common vocabulary, organize complex code, support reuse and make systems easier to maintain or extend. They are not compulsory. The textbook also mentions Model–View–Controller (MVC), an architectural pattern that separates data and behavior, presentation and input coordination. It is widely used in web frameworks, including Ruby on Rails; some frameworks use related architectural approaches rather than implementing identical MVC roles.

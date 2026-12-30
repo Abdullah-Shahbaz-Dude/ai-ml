@@ -19,6 +19,11 @@ A **confusion matrix** is a simple table that shows how many predictions/classif
 | **Actual: Pass** | True Positive (TP) | False Negative (FN) |
 | **Actual: Fail** | False Positive (FP) | True Negative (TN) |
 
+
+
+![Labeled confusion matrix with actual rows and predicted columns.](/academy/10th/computer/06-introduction-to-ai-ml/figures/confusion-matrix.svg)
+
+
 - **TP** = Model predicted pass, and the student actually passed.
 - **TN** = Model predicted fail, and the student actually failed.
 - **FP** = Model predicted pass, but the student actually failed.
@@ -48,6 +53,16 @@ Using the formula:
 ```
 A = (7 + 5) / (7 + 5 + 2 + 1) = 12 / 15 = 0.80 or 80%
 ```
+
+### 6.5.3 Precision
+
+The exercise also asks for **precision**: among all positive predictions, what fraction is genuinely positive?
+
+$$\text{Precision}=\frac{TP}{TP+FP}.$$
+
+For the same 15 students, precision is $7/9\approx77.8\%$. Accuracy uses every prediction; precision uses predicted positives only. The denominator must be nonzero. Evaluate on data not used for training and consider the kinds of mistakes, not just one score.
+
+:::practice-question{group="questions-long" number="3"}
 
 ## Summary
 

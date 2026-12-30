@@ -6,6 +6,9 @@ order: 205
 
 ## 2.5 Data Recovery Techniques
 
+![File recovery](/academy/10th/computer/02-system-recovery/figures/file-recovery.svg)
+
+
 Sometimes, we delete files by mistake or lose them due to system problems. In many cases, it is possible to recover lost files using built-in tools or with the help of special third-party software. This section explains basic methods for file recovery and how to avoid permanent data loss.
 
 There are two main ways to recover deleted files:
@@ -31,16 +34,16 @@ This feature allows you to recover an earlier version of a file or folder. Right
 
 ### 2.5.2 Third-Party Tools
 
-Sometimes, deleted files are not found in the Recycle Bin or Previous Versions. In such cases, you can try using third-party recovery software. **Tenorshare** is a free and easy-to-use file recovery program. It can scan your hard drive, USB, or memory card to find files that were recently deleted. You can then choose which files to recover.
+Sometimes, deleted files are not found in the Recycle Bin or Previous Versions. In such cases, you can try using third-party recovery software. **Tenorshare** is a brand offering recovery software; licensing and free limits may vary. It can scan your hard drive, USB, or memory card to find files that were recently deleted. You can then choose which files to recover.
 
 **How to Use Tenorshare:**
 
 1. Open Tenorshare and select the location from which you want to recover a file, such as a specific drive or folder.
 2. Choose the type of file to recover (e.g., pictures, documents).
 3. Click **Scan** to start searching for lost files.
-4. Select the files you want to recover and click **Recover** to restore them.
+4. Select recoverable files and save them to a physically separate drive, never the source drive. Only recover files you own or are explicitly authorized to access.
 
-Recovery success depends on how recently the file was deleted and whether new data has overwritten it.
+Recovery success depends on the filesystem, available metadata, whether data was overwritten, SSD discard behavior and the storage condition. If important files are lost, avoid unnecessary writes.
 
 ### 2.5.3 Limitations of Recovery and Best Practices
 
@@ -54,13 +57,6 @@ While data recovery tools can be helpful, they have the following limitations:
 > 1. Never install recovery software on the same drive where your lost file was stored. This may reduce the chance of successful recovery.
 > 2. Always check the Recycle Bin first before trying advanced recovery tools. It is the easiest and safest way to restore deleted files.
 
-> **Activity:** To help students understand how file recovery works by using Tenorshare on a test file.
-> 1. Create a text file named "TestFile.txt" on the Desktop.
-> 2. Delete it and empty the Recycle Bin.
-> 3. Open Tenorshare -> Select All Files -> Choose Desktop as location.
-> 4. Click Scan -> When the file appears, select and click Recover.
-> 5. Save it to another folder (e.g., Documents).
->
-> **Answer the questions:**
-> - Were you able to recover the file?
-> - Why should you avoid saving new files to the same drive after deletion?
+> **Safe classroom activity:** Use a teacher-prepared disposable sample directory or a demonstration of the Recycle Bin. Restore a harmless test file from the Recycle Bin or a known backup. Do not empty the real Recycle Bin, install recovery software on an affected drive, scan private storage, or delete actual personal files. Discuss why overwriting blocks can make recovery impossible.
+
+:::practice-question{group="questions-long" number="4"}

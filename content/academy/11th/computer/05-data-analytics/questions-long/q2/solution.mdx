@@ -5,21 +5,6 @@ description: "Steps in building a basic statistical model."
 
 ## Solution
 
-Building a statistical model (for example linear regression) involves these steps:
+Define a question and response variable, collect representative relevant data, clean and prepare it, split data to distinguish training and evaluation, choose a suitable model, fit parameters, and evaluate on unseen observations. For the source example, customers X and earnings Y form pairs (10,500),(15,700),(20,900),(25,1100),(30,1300). The change of 200 rupees for five additional customers gives slope 40; $500-40(10)=100$ gives intercept. Thus $\widehat Y=100+40X$. For X=22 predict 980. On the new test case X=28, actual 1250, predicted 1220: absolute error 30 rupees. Assess model fit, limitations and possible extrapolation; do not assume the model guarantees actual revenue.
 
-**Step 1: Define the Problem**
-Understand what you want to predict and which factors matter. Example: grocery expenses may depend on family size, location, or income. For a fruit stall, customers (independent variable $X$) affect daily earnings (dependent variable $Y$).
-
-**Step 2: Collect Data**
-Gather related data. For the stall, record customers and earnings for several days (Table 5.3). Data should later be cleaned and prepared so errors and missing values do not mislead the model.
-
-**Step 3: Choose an Algorithm**
-Choose a method that fits the problem. Linear regression is used when one numeric variable is predicted from another. Logistic regression is used for yes/no outcomes.
-
-**Step 4: Train the Model**
-The model learns from the collected data. For simple linear regression the line is $Y = \beta_{0} + \beta_{1} X + \epsilon$. In the stall example, every $5$ extra customers add $200$ Rs, so $\beta_{1} = 40$, and $\beta_{0} = 100$, giving $\text{Earnings} = 100 + 40 \times \text{Customers}$.
-
-**Step 5: Evaluate the Model**
-Test on new or unseen data. If $28$ customers visit and actual earnings are $1{,}250$ Rs, the model predicts $1{,}220$ Rs; the error is $-30$ Rs. Error metrics measure how far predictions are from actual values; accuracy metrics measure how often classifications are correct.
-
-Use more data, relevant extra factors, and regular updates to improve the model.
+![The source model fitted to its five training points](/academy/11th/computer/05-data-analytics/figures/regression-fruit.svg)

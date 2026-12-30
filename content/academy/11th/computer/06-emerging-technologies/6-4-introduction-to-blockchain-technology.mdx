@@ -6,71 +6,58 @@ order: 604
 
 ## 6.4 Introduction to Blockchain Technology
 
-Blockchain technology is a revolutionary concept that enables secure and transparent transactions through a distributed ledger system. This section introduces the fundamentals of blockchain technology, including its core principles and key components.
-
 ### 6.4.1 Fundamentals of Blockchain
 
-Blockchain is like a digital notebook that's shared with everyone in a group. Imagine a group of friends keeping track of who owes whom money. Instead of writing it down on a piece of paper that one person keeps, they all write it down in a notebook that everyone has a copy of. Every time someone makes a change, like paying back money, it gets recorded in all the notebooks at the same time. The notebook as a blockchain network is shown in Figure 6.2.
+Imagine several participants maintaining synchronized copies of a record rather than keeping one notebook in a single person's possession. A blockchain is a form of distributed ledger that groups records into linked blocks and updates them according to agreed protocol rules.
 
-Now, this digital notebook, or blockchain, has some special features:
+![Blocks contain records and references to preceding hashes](/academy/11th/computer/06-emerging-technologies/figures/block-chain.svg)
 
-- **Transparency:** Everyone in the group can see what's written in the notebook, so it's hard for anyone to cheat or change the information without others noticing.
-- **Security:** Once something is written in the notebook, it's almost impossible to erase or change it. This is because it's protected by a special kind of math called cryptography, which locks the information in place.
-- **Decentralization:** There is no single person or computer in charge of the notebook. Instead, everyone has an equal copy, and changes are only made when the majority agree, making it fair and trustworthy.
+### 6.4.1.1 Core Principles
 
-In simple terms, blockchain is a secure and transparent way for people to share and keep track of information without needing to rely on one person or company to keep it safe.
+Decentralization distributes responsibilities among nodes, though control can be concentrated depending on the network. Immutability is better described as tamper evidence and resistance to rewriting accepted history; it is not absolute impossibility of change. Consensus protocols specify how participants agree on accepted records; unanimity is not required by every protocol.
 
-#### 6.4.1.1 Core Principles
+![An altered block changes its hash, breaking the expected link to the following block](/academy/11th/computer/06-emerging-technologies/figures/tamper-evidence.svg)
 
-Blockchain technology is built on several core principles that ensure its functionality and security:
 
-**Decentralization:** Unlike traditional databases that are controlled by a central authority, a blockchain is maintained by a network of computers (nodes) that work together to validate and record transactions. This decentralized nature reduces the risk of a single point of failure and enhances security.
 
-- **Immutability:** Once a block is added to the blockchain, it cannot be altered or deleted. This immutability ensures that the transaction history is permanent and tamper-proof, providing a reliable and unchangeable record of all transactions.
+:::practice-question{group="questions-short-answer" number="2"}
 
-- **Consensus Mechanisms:** Blockchain networks use consensus mechanisms to agree on the validity of transactions. These mechanisms ensure that all nodes in the network reach a unanimous decision before adding a new block to the chain.
 
-**Figure 6.2: Architecture of Blockchain**
 
-- Blockchain network with nodes
-- Transaction blocks with timestamps
-- Blockchain database
+:::practice-question{group="questions-multiple-choice" number="3"}
 
-#### 6.4.1.2 Blockchain Components
+### 6.4.1.2 Blockchain Components
 
-Several key components make up a blockchain system:
+A node participates in the network; a ledger records accepted entries; a block contains a group of transactions or records and typically refers to the preceding block's hash. A transaction is an individual record of an agreed change or transfer. A protocol specifies validation and how updates are accepted. Some nodes maintain full histories; others may store less. Transparency depends on access permission and the chosen network.
 
-- **Node:** A node is a computer that participates in the blockchain network. Each node maintains a copy of the blockchain and helps validate transactions and blocks.
-- **Ledger:** The ledger is a shared digital record of all transactions that have occurred on the blockchain.
-- **Block:** A block is a collection of transactions that are bundled together. Each block contains a unique identifier (hash), a reference to the previous block (parent hash), and a list of transactions.
-- **Transaction:** A transaction is an individual entry in the blockchain. It represents the transfer of assets or information between participants in the network.
-- **Blockchain Protocol:** The blockchain protocol defines the rules and procedures for how transactions are validated, how blocks are added to the chain, and how consensus is achieved. It ensures the integrity and security of the blockchain network.
+:::practice-question{group="questions-multiple-choice" number="5"}
 
-#### 6.4.1.3 Peer-to-Peer Network and Its Usage in Blockchain
+### 6.4.1.3 Peer-to-Peer Network and Its Usage in Blockchain
 
-A peer-to-peer (P2P) network is a system where computers, called nodes, communicate and share resources directly with each other without relying on a central server. Each node in the network can act as both a client and a server, making the network more robust and decentralized.
+A peer-to-peer network allows nodes to communicate and exchange data without relying on one central server for all activity. Nodes may relay, validate and store relevant records according to the protocol.
 
-For example, in a file-sharing network, users can download files directly from each other's computers rather than from a single central server. This makes the process faster and more efficient, as multiple users can share parts of the file simultaneously.
+![Connected peer computers exchange data without a single central hub](/academy/11th/computer/06-emerging-technologies/figures/peer-network.svg)
+
+
+
+:::practice-question{group="questions-short-answer" number="1"}
 
 ### 6.4.2 Use Cases of Blockchain Technology
 
-Blockchain technology has a wide range of applications beyond cryptocurrency. Some notable use cases include:
-
-- **Cryptocurrencies:** Blockchain is the underlying technology for cryptocurrencies like Bitcoin and Ethereum. It enables secure, decentralised digital transactions without the need for intermediaries.
-- **Supply Chain Management:** Blockchain can be used to track and verify the movement of goods through the supply chain. This transparency helps prevent fraud, reduce errors, and ensure the authenticity of products.
-- **Healthcare:** In healthcare, blockchain can securely store patient records, manage medical data, and ensure that only authorised individuals have access to sensitive information.
-- **Voting Systems:** Blockchain can be used to create secure and transparent voting systems, ensuring that votes are accurately recorded and counted, and reducing the risk of election fraud.
+Potential applications include tracking supply chains, shared record verification, digital assets and financial settlement. Healthcare record systems require strict privacy and authorization; sensitive data should not simply be published to an immutable ledger. Blockchain voting proposals must address privacy, access, verification and coercion risks; blockchain alone does not guarantee fair elections.
 
 ### 6.4.3 Cryptocurrencies and Smart Contracts
 
-Cryptocurrencies and smart contracts have brought major changes to digital finance and decentralized applications. Cryptocurrencies are digital currencies that work without traditional banks, allowing direct transactions between people worldwide. Smart contracts are automated agreements written in code that execute themselves when certain conditions are met.
+### 6.4.3.1 Role of Cryptocurrencies
 
-#### 6.4.3.1 Role of Cryptocurrencies
+Some blockchain networks maintain digitally transferred units or assets, such as Bitcoin. These systems employ network validation and cryptographic signatures; they can still have economic, technical and legal risks. This is a technical definition, not investment advice.
 
-Cryptocurrencies are important in the digital economy because they offer a secure and decentralized way to exchange money. Unlike traditional money issued by banks, cryptocurrencies use blockchain technology to keep transactions safe and transparent. This technology ensures that transactions are recorded in a way that cannot be changed, without needing middlemen.
+### 6.4.3.2 Smart Contracts
 
-#### 6.4.3.2 Smart Contracts
+Smart contracts are programs deployed to a blockchain that can execute predefined actions when specified conditions are met. They are not necessarily legal contracts, do not automatically know facts outside the network, and may contain defects. Ethereum is a textbook example of a platform supporting decentralized applications and smart contracts, often described as Blockchain 2.0.
 
-Smart contracts are digital agreements that automatically carry out the terms written into them when specific conditions are met. These contracts run on blockchain technology, removing the need for intermediaries and reducing the risk of errors and fraud. Platforms like Ethereum enable developers to create decentralized applications (DApps) using smart contracts.
+![A validated event activates agreed program rules and produces a recorded result](/academy/11th/computer/06-emerging-technologies/figures/smart-contract.svg)
 
-However, they also have challenges, such as the need for error-free code and legal systems to resolve disputes related to these contracts.
+
+
+:::practice-question{group="questions-multiple-choice" number="8"}

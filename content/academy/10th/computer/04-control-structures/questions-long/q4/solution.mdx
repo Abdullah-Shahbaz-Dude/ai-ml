@@ -1,0 +1,22 @@
+---
+title: "Control Structures — Long Questions Q4"
+description: "Textbook-aligned worked Python explanation."
+---
+
+## Solution
+
+**Testing** compares expected and observed behavior. Unit testing checks individual functions; integration testing checks components together, functional tests check intended behavior and regression tests protect previous behavior.
+
+**Debugging** locates and fixes causes of failures. Read tracebacks, insert temporary print calls, inspect variables with a debugger, isolate a small example and rerun tests.
+
+```python
+def add(a, b):
+    return a + b
+assert add(2, 3) == 5
+assert add(-1, 1) == 0
+print("Tests passed")
+```
+
+![Test-debug cycle](/academy/10th/computer/04-control-structures/figures/debug-cycle.svg)
+
+Passing these tests supports the examples; it does not prove every possible input is correct.

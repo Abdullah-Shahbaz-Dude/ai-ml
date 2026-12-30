@@ -1,0 +1,70 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Describe the architecture of an operating system, explaining kernel, shell, and layered design with examples.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-long-1.svg",
+        "alt": "Operating-system architecture: User interface, OS layers, Hardware"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Explain the process lifecycle in detail with examples.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-long-2.svg",
+        "alt": "A browser process: Start, Use browser, Close"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Differentiate between RAM and virtual memory, and explain how multithreading improves performance.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-long-3.svg",
+        "alt": "Memory and execution: RAM, Virtual memory, Threads"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Describe system calls, their purpose, and give examples of at least three types.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-long-4.svg",
+        "alt": "System service types: File access, I/O, Process creation"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "A computer system uses the First-Come, First-Served (FCFS) scheduling method to manage processes. The following table shows the arrival time and the CPU burst time (time needed for execution) of three processes: P1 — arrival 0 s, burst 4 s; P2 — arrival 1 s, burst 3 s; P3 — arrival 2 s, burst 1 s.",
+      "parts": [
+        {
+          "label": "i",
+          "text": "Arrange the processes in the order they will be executed according to the FCFS scheduling method."
+        },
+        {
+          "label": "ii",
+          "text": "Show the execution sequence of all processes."
+        },
+        {
+          "label": "iii",
+          "text": "Calculate the start time and completion time for each process."
+        },
+        {
+          "label": "iv",
+          "text": "Find the waiting time for each process."
+        },
+        {
+          "label": "v",
+          "text": "Calculate the average waiting time for all processes."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/fcfs-exercise-setup.svg",
+        "alt": "FCFS schedule: P1, P2, P3"
+      }
+    }
+  ]
+}

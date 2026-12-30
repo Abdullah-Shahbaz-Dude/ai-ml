@@ -6,6 +6,9 @@ order: 101
 
 ## 1.1 Introduction to Operating System (OS)
 
+![From a click to a result](/academy/10th/computer/01-operating-systems/figures/os-request.svg)
+
+
 An Operating System (OS) is a type of system software that manages hardware, runs application software, and provides a user interface like Windows, macOS, Linux, Android, and iOS. This section focuses on how the operating system works as the central controller of the computer system, ensuring smooth and secure interaction between the user and the hardware, especially in multi-user environments.
 
 ### 1.1.1 Operating System (OS) as the Central System Controller
@@ -14,15 +17,15 @@ An operating system works like a traffic controller for the computer. It decides
 
 ### 1.1.2 Role in User-Hardware Interaction
 
-Computer hardware cannot understand human language directly. The operating system acts as a translator between the user and the hardware system.
+Computer hardware cannot understand human language directly. The OS coordinates requests from applications and shell interfaces to hardware through the kernel and drivers. It is not a natural-language translator.
 
 **Example:** When you click an icon or type something, the OS changes those actions into instructions that the hardware can understand. This allows people to use computers easily without learning how the hardware works.
 
 > **Do You Know?**
 > Humans speak languages like Urdu or English, whereas computers understand only binary language, or ON and OFF switch i.e. 0 and 1.
 > **Example:** When you press the letter **A** on a keyboard, the operating system converts it into a special binary code:
-> - The letter **A** in binary is **(01000001)₂**.
-> - This code is then sent to the computer screen, which displays **A** on the screen.
+> - In ASCII and UTF-8, uppercase **A** is encoded as **(01000001)₂**. The keyboard generates a key event which software interprets as a character.
+> - Display software renders the character using a font; the screen receives pixel data, not simply the ASCII byte.
 > - This process happens so quickly that it feels instant to the user.
 
 ### 1.1.3 Responsibilities in Multi-User Environments
@@ -30,8 +33,8 @@ Computer hardware cannot understand human language directly. The operating syste
 In places like schools, offices, or online systems, many people may use the same computer. The operating system ensures:
 
 - The creation and management of separate **user accounts**.
-- Each user's files and information remain **private**.
-- The computer's resources are shared **fairly** so that no one slows down the system.
+- Each user’s files can be kept **private** by appropriate access permissions.
+- The computer’s resources are shared according to scheduling and access policies.
 - Shared resources are protected from **unauthorized access**.
 
 ### 1.1.4 Creating and Managing User Accounts
@@ -39,3 +42,5 @@ In places like schools, offices, or online systems, many people may use the same
 The operating system allows separate accounts for different users, each with its own desktop, files, settings, and passwords.
 
 **Example:** In a computer lab, students log in with a username and password provided by the school. This keeps each student's work separate and private. In most modern OS like Windows, a new account can be created through Settings or Control Panel by selecting User Accounts, choosing Add New User, and entering details like username, password, and account type (Standard, Administrative, Guest).
+
+:::practice-question{group="questions-short-answer" number="1"}

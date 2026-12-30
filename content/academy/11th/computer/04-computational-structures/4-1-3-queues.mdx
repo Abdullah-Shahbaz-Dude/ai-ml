@@ -6,46 +6,51 @@ order: 40103
 
 ## 4.1.3 Queues
 
-A queue is like a line in front of a bank or a ticket counter. The first person to get in line is the first person to be served. In a computer, a queue works the same way. It keeps track of things so that the first item added is the first one to be taken out. Just like in a bank line, you add things to the back and remove them from the front, following the FIFO (First-In, First-Out) principle, as shown in Figure 4.2.
+A queue resembles a line of people waiting to be served. The first person to arrive is normally served first. A basic FIFO queue adds new items at the rear and removes them at the front.
 
-**Figure 4.2: Queue of persons in front of the bank**
-
-- Front of the line (served first)
-- People waiting in order
-- Back of the line (new arrivals)
+![People enter the rear of a queue and are served from its front](/academy/11th/computer/04-computational-structures/figures/queue-line.svg)
 
 ### 4.1.3.1 Queue Operations
 
-Queues support two primary operations:
+Enqueue adds an item at the rear. Dequeue removes and returns the front item. Peek reads the front element without removing it; an empty check prevents removal when there is no item.
 
-- **Enqueue (Add an Item):** This is like adding a person to the end of the line. In a queue, you add items to the back.
-- **Dequeue (Remove an Item):** This is like serving the person at the front of the line. In a queue, you take items out from the front. Additional operations might include checking if the queue is empty, retrieving the element at the front without removing it, and determining the size of the queue.
+:::practice-question{group="questions-short-answer" number="4"}
+
+
+
+:::practice-question{group="questions-multiple-choice" number="4"}
+
+Python provides queue.Queue for synchronized queues. Its public put and get operations implement insertion and removal. The textbook also peeks into the underlying queue attribute, which is an implementation detail. The public synchronized queue operations can be demonstrated as follows:
 
 ```python
-# Built-in module to implement queues in Python
 from queue import Queue
-
-# Create a new queue
 q = Queue()
-
-# Add people to the queue (Enqueue)
-q.put("Ahmed") # Adds Ahmed to the end of the queue
-q.put("Fatima") # Adds Fatima to the end of the queue
-
-# View the person at the front of the queue (Peek)
-front_person = q.queue[0] # Looks at the person at the front without removing them
-print(front_person)
-
-# Remove a person from the front of the queue(Dequeue)
-removed_person = q.get() # Removes and returns the person at the front of the queue
-print(removed_person)
-
-# Add another person to the queue (Enqueue)
-q.put("Sara") # Adds Sara to the end of the queue
-
-# View the updated queue
-updated_queue = list(q.queue)
-print(updated_queue)
+q.put("Ahmed")
+q.put("Fatima")
+print(q.get())  # Ahmed
+q.put("Sara")
+print(q.get())  # Fatima
+print(q.get())  # Sara
 ```
 
-The code manages a line of people using a queue. It adds people to the end of the line, checks who is at the front without removing them, and then serves (removes) the person at the front. Finally, it adds another person to the end and shows the updated line.
+For a simple classroom FIFO that supports explicit peek and display, collections.deque is more suitable.
+
+```python
+from collections import deque
+q = deque()
+q.append("Ahmed")
+q.append("Fatima")
+print("Front:", q[0])
+if q:
+    print("Served:", q.popleft())
+q.append("Sara")
+print(list(q))
+```
+
+Ahmed arrived first and is served first; the final queue is Fatima, Sara.
+
+:::practice-question{group="questions-long" number="3"}
+
+
+
+:::practice-question{group="questions-short-answer" number="6"}

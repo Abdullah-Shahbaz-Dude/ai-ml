@@ -6,6 +6,9 @@ order: 204
 
 ## 2.4 BIOS/UEFI and Boot Process Awareness
 
+![Boot sequence](/academy/10th/computer/02-system-recovery/figures/boot-sequence.svg)
+
+
 When you press the power button on your computer, several hidden steps take place before the operating system (like Windows) appears on the screen. These early steps are controlled by special built-in software called **firmware**.
 
 ### 2.4.1 Role of BIOS / UEFI in Computer Startup
@@ -14,8 +17,8 @@ All computers have special software built into the motherboard called **firmware
 
 Two common types of firmware are:
 
-- **BIOS** — older firmware software that shows a basic, text-only menu and works with the keyboard only.
-- **UEFI** — newer type of firmware software that supports a graphical menu using both mouse and keyboard, and larger hard drives.
+- **BIOS** — older firmware interface commonly associated with legacy boot.
+- **UEFI** — modern firmware interface supporting UEFI boot and functions such as Secure Boot. It may have a text or graphical setup interface.
 
 **Role of BIOS/UEFI in Starting the Computer:**
 
@@ -30,9 +33,9 @@ Two common types of firmware are:
 
 POST stands for **Power-On Self-Test**. It is the first thing the firmware does after the computer is turned on. POST checks the most important hardware to make sure everything is working properly. If all parts are fine, the computer continues to load the operating system. If something is wrong, it may beep or show an error message on the screen.
 
-**Example:** If the RAM is missing, the computer will beep continuously.
+**Example:** If the RAM is missing, the computer may report a memory error via beeps, LEDs or screen messages, depending on its firmware.
 
-### 2.4.3 Accessing BIOS and Resetting to Defaults
+### Accessing BIOS and Resetting to Defaults
 
 Sometimes you need to enter BIOS/UEFI to change settings or fix problems.
 
@@ -44,17 +47,16 @@ Sometimes you need to enter BIOS/UEFI to change settings or fix problems.
 
 **Resetting to Default Settings:**
 
-If the wrong settings are saved, you can restore the system to its original state by selecting "Load Setup Defaults" or "Reset to Default" inside BIOS/UEFI settings.
+Firmware defaults restore manufacturer-defined configuration, not personal files or the OS. Defaults can change storage mode, boot selection and security settings. Inspect settings under teacher supervision; do not change them on a working or school-managed computer without permission and recovery preparation.
 
-### 2.4.4 Boot Order and Boot Repair
+### 2.4.3 Boot Order and Boot Repair
 
 Boot order means the sequence in which the computer looks for a device to load the operating system. For example, it may try the USB drive first, then the hard drive.
 
 **How to Change Boot Order:**
 
-1. Enter BIOS/UEFI settings.
-2. Go to the Boot tab or menu.
-3. Move your desired device (e.g., USB) to the top of the list.
-4. Save changes and exit.
+Understand the boot-device list conceptually. On an authorized recovery task, the manufacturer’s one-time boot menu can select an approved recovery USB without permanently changing firmware. Do not bypass Secure Boot, passwords, disk encryption, or device-management controls.
 
 Sometimes the computer cannot start due to missing files or errors. This can be fixed by using **Startup Repair** from a Windows recovery USB or DVD.
+
+:::practice-question{group="questions-short-answer" number="4"}

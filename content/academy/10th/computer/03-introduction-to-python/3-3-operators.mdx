@@ -17,12 +17,15 @@ a = 10
 b = 3
 
 print(a, "+", b, "=", a + b)     # Output: 10 + 3 = 13
+print(a, "-", b, "=", a - b)     # Output: 10 - 3 = 7
 print(a, "*", b, "=", a * b)     # Output: 10 * 3 = 30
 print(a, "/", b, "=", a / b)     # Output: 10 / 3 = 3.3333333333333335
 print(a, "//", b, "=", a // b)   # Output: 10 // 3 = 3
 print(a, "%", b, "=", a % b)     # Output: 10 % 3 = 1
 print(a, "**", b, "=", a ** b)   # Output: 10 ** 3 = 1000
 ```
+
+![Floor quotient and remainder](/academy/10th/computer/03-introduction-to-python/figures/quotient-remainder.svg)
 
 ### 3.3.2 Comparison Operators
 
@@ -62,9 +65,11 @@ a **= b; print("a after exponentiation =", a) # Output: a = 32.0
 
 The above code illustrates the use of compound assignment operators in Python. It starts by assigning a value to a variable `a`, then demonstrates various assignment operations. Each operation updates the value of `a` and the results are printed.
 
+![Augmented assignment](/academy/10th/computer/03-introduction-to-python/figures/assignment.svg)
+
 ### 3.3.4 Logical Operators
 
-Logical operators are used to combine multiple conditions or expressions. The most common logical operators are `and`, `or`, and `not`. They are used to perform logical operations and return Boolean values based on the evaluation of the expressions involved.
+Logical operators are used to combine multiple conditions or expressions. The most common logical operators are `and`, `or`, and `not`. With Boolean operands, they give the truth results shown. In general, and/or return one of their operands and short-circuit; not always returns a Boolean.
 
 ```python
 x = True
@@ -83,14 +88,18 @@ logical_not_y = not y
 print("not", y, "=", logical_not_y)    # Output: not False = True
 ```
 
+![Combining conditions](/academy/10th/computer/03-introduction-to-python/figures/logical.svg)
+
 ### 3.3.5 Operator Precedence in Python
+
+![Multiplication before addition](/academy/10th/computer/03-introduction-to-python/figures/precedence.svg)
 
 Operator precedence determines the order in which operations are performed in an expression. In Python as well as in Mathematics, certain operators have higher precedence and are evaluated before others.
 
-- **Parentheses `()`:** Highest precedence. Operations inside parentheses are performed first. `(3 + 2) * 4` evaluates to `20`.
+- **Parentheses `()`:** Group expressions explicitly; technically grouping punctuation, not an arithmetic operator. Operations inside parentheses are performed first. `(3 + 2) * 4` evaluates to `20`.
 - **Exponentiation `**`:** Performs power operations next. `2 ** 3 * 4` evaluates to `32`.
-- **Multiplication `*`, Division `/`, and Modulus `%`:** These operations come next.
-- **Addition `+` and Subtraction `-`:** These have lower precedence compared to multiplication and division.
+- **Multiplication `*`, Division `/`, Floor division `//`, and Modulus `%`:** Equal precedence; group left to right.
+- **Addition `+` and Subtraction `-`:** Lower precedence. Comparisons follow arithmetic, then not, and, or.
 
 **Example:**
 
@@ -137,6 +146,8 @@ print(f"17 % 5 * 2   = {17 % 5 * 2}")  # Modulo before multiplication
 - Online Option: Google Colab (cloud-based, no installation).
 - Arithmetic: `+`, `-`, `*`, `/`, `//`, `%`, `**`
 - Comparison: `>`, `<`, `==`, `!=`, `>=`, `<=`
-- Assignment: `=`, `+=`, `-=`, `*=`, `/=`, `//=`, `%=`
+- Assignment: `=`, `+=`, `-=`, `*=`, `/=`, `//=`, `%=`, `**=`
 - Logical: `and`, `or`, `not`
 - Comments are used to improve code readability: `#`
+
+:::practice-question{group="questions-long" number="8"}

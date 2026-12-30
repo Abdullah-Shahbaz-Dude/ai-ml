@@ -6,38 +6,40 @@ order: 304
 
 ## 3.4 Algorithm Analysis
 
-Algorithm analysis is the process of determining the computational complexity of algorithms, which includes their time and space complexity. This analysis helps predict the algorithm's performance and is crucial for selecting the best algorithm for a particular task.
+Algorithm analysis estimates how resource requirements scale for larger inputs, independently of the details of one computer.
 
 ### 3.4.1 Time Complexity
 
-Time complexity is a measure of how the running time of an algorithm increases as the size of the input data grows. It helps us understand how efficiently an algorithm performs when dealing with larger amounts of data.
+Time complexity describes how the number of basic operations or running time grows with input size. For example, a sorting algorithm's comparisons can provide a meaningful measure of work.
 
-**Example:** Consider the task of sorting a list of numbers. If the list contains only a few numbers, the task might be quick. However, as the volume of numbers increases, the time required to sort them also increases. Time complexity allows us to predict how this runtime scale with the input size.
+### 3.4.1.1 Big O Notation
 
-#### 3.4.1.1 Big O Notation
+Big O is an asymptotic upper bound, not an exact runtime or automatically a worst-case statement. We often apply it to worst-case runtime. Constants and smaller terms are omitted when considering large input sizes.
 
-Big O notation is a mathematical way to describe the time complexity of an algorithm. It provides an upper bound on the time an algorithm will take to complete as the input size grows. This notation helps in comparing the efficiency of different algorithms by giving a clear picture of their performance.
+- O(1): bounded independent of input size, such as accessing an array index.
+- O(log n): repeatedly reduce the search interval by a fixed fraction, as in binary search.
+- O(n): scan n items once.
+- O(n²): inspect all pairs, with n(n−1)/2 distinct pairs.
+- O(n log n): typical efficient comparison sorting, such as merge sort.
 
-**How Big O Notation Works**
+![Actual representative functions with different asymptotic growth rates](/academy/11th/computer/03-algorithms-and-problem-solving/figures/growth-curves.svg)
 
-Big O notation uses symbols to describe how the runtime of an algorithm changes with the size of the input. Here are some common examples:
+A particular computer, implementation and input can affect wall-clock time; complexity focuses on scaling.
 
-- **$O(1)$-Constant Time:** The runtime remains the same regardless of the input size.
-- **$O(n)$-Linear Time:** The runtime grows linearly with the input size. For example, suppose there are $n$ students in a college, each with a unique student ID. If we need to find a specific student by searching through the list of all $n$ students, the time it takes depends on the number of students, hence it is linear.
-- **$O(n^{2})$-Quadratic Time:** The runtime increases with the square of the input size. For instance, consider a scenario where $n$ students in a college are participating in a programming competition, and we want to compare the performance of each pair of students to determine the best team. To do this, we must compare each student with every other student. The number of comparisons required is the sum of the first $n - 1$ integers, which can be approximated as $n(n - 1)$, a quadratic growth.
-- **$O(\log n)$-Logarithmic Time:** The runtime grows logarithmically, meaning it increases very slowly relative to the input size. Imagine you are thinking a number between $1$ and $100$, and I want to guess it. I can only ask yes/no questions like "Is it greater than $50$?", "Is it less than $25$?", "Is it equal to $37$?". Every time I ask a question, I cut the range half this process (binary search) take logarithmic time.
+:::practice-question{group="questions-multiple-choice" number="9"}
 
-**Figure 3.5: Growth of asymptotic notations**
 
-- $O(n^{2})$ - Steep curve
-- $O(n)$ - Linear line
-- $O(\log n)$ - Slow growth curve
-- $O(1)$ - Flat line
 
-When comparing different time complexities, it's essential to understand how the time required for an algorithm grows as the size of the input $n$ increases. Constant time, represented as $O(1)$, remains unchanged regardless of the size of $n$. This means that no matter how large the input is, the time taken will be the same, as seen by the flat line in the graph.
+:::practice-question{group="questions-multiple-choice" number="10"}
 
 ### 3.4.2 Space Complexity
 
-Space complexity measures how the amount of memory or space an algorithm uses changes as the size of the input data increases. It helps us understand how efficiently an algorithm uses memory when handling large datasets.
+Space complexity describes how memory requirements grow. An algorithm that stores one extra value may have constant auxiliary space, while storing an additional array of n items requires linear auxiliary space. Be explicit about whether input storage is counted.
 
-**Example:** If an algorithm needs to store a list of numbers, its space complexity tells us how much memory will be required as the volume of numbers increases.
+Time and space often trade off. A stored lookup structure can use more memory but avoid repeated work.
+
+:::practice-question{group="questions-short-answer" number="8"}
+
+
+
+:::practice-question{group="questions-long" number="5"}

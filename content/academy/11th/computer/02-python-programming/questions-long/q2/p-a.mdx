@@ -5,8 +5,4 @@ description: "Translate 5x(3 + 2^2) to Python."
 
 ## Solution
 
-$5x(3 + 2^{2})$
-
-```python
-5 * x * (3 + 2 ** 2)
-```
+The first printed line translates to `5 * (3 + 2 ** 2)` and the second to `6 - 2 * 3`. The source places the lines vertically without a clear division bar. If the intended expression is their quotient, write `(5 * (3 + 2 ** 2)) / (6 - 2 * 3)`, but its denominator is zero and evaluating it raises ZeroDivisionError. Do not silently assume a missing operator.

@@ -1,0 +1,32 @@
+---
+title: "Operating Systems — Long Questions Q5"
+description: "Textbook-aligned worked explanation."
+---
+
+## Solution
+
+### Step 1: Execution order
+
+Arrival order gives P1 → P2 → P3. Assume a single CPU, no extra switching overhead, and no interruption.
+
+### Step 2: Execution sequence
+
+![FCFS solved timeline](/academy/10th/computer/01-operating-systems/figures/fcfs-exercise-solution.svg)
+
+P1 runs from 0 to 4 s; P2 runs from 4 to 7 s; P3 runs from 7 to 8 s.
+
+### Step 3: Start, completion and waiting times
+
+Waiting time = start time − arrival time.
+
+| Process | Arrival (s) | Start (s) | Completion (s) | Waiting (s) |
+|---|---:|---:|---:|---:|
+| P1 | 0 | 0 | 4 | 0 |
+| P2 | 1 | 4 | 7 | 3 |
+| P3 | 2 | 7 | 8 | 5 |
+
+### Step 4: Average waiting time
+
+$$\frac{0+3+5}{3}=\frac83\approx2.67\,\text{s}$$
+
+**Final answer:** P1 → P2 → P3; average waiting time = 2.67 seconds.

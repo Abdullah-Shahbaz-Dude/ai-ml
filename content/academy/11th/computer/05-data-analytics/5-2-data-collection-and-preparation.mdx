@@ -6,84 +6,50 @@ order: 502
 
 ## 5.2 Data Collection and Preparation
 
-In order to carry out any research or analysis, data collection and preparation are crucial steps. The quality and relevance of the data directly impact the results and insights drawn from the study. This section discusses various methods of data collection and how the collected data is prepared for further analysis.
+A useful analysis begins with a clear question and relevant, reliable observations.
 
 ### 5.2.1 Data Collection Methods
 
-Data collection refers to the process of gathering relevant information for a particular purpose. Depending on the nature of the research, different methods can be used for data collection. These methods include surveys, observations, and experiments, each having its own strengths and appropriate contexts. Choosing the right method depends on the research objective and the type of data required.
+Three methods support different questions.
 
-#### 5.2.1.1 Surveys
+![Survey asks, observation watches and experiment changes a factor](/academy/11th/computer/05-data-analytics/figures/survey-observe-experiment.svg)
 
-Surveys are a commonly used method for collecting large amounts of data in a structured way. They involve asking a predefined set of questions to a sample group. Surveys can be conducted using various means such as online forms, telephone calls, or face-to-face interviews.
+### 5.2.1.1 Surveys
 
-**Example:** A small local grocery store in Islamabad wants to know customer preferences regarding which products they would like to see more frequently. The store creates a short survey consisting of five questions as shown below and distributes it to $50$ customers over the weekend. The collected responses are then analyzed to stock products that align with customer demand, helping improve business operations.
+A survey gathers structured responses from a sample. The textbook example is an Islamabad grocery shop surveying 50 customers over a weekend. It asks about commonly purchased products, desired additions, shopping frequency, factors affecting purchasing and suggestions. A weekend sample may not represent all customers, so consider sampling and response bias.
 
-**Customer Preference Survey**
+### 5.2.1.2 Observations
 
-1. Which product categories do you buy most often? (e.g., fruits, vegetables, dairy)
-2. Are there any products you would like to see more often?
-3. How often do you shop at this grocery store? (e.g., daily, weekly, monthly)
-4. What influences your purchasing decisions the most? (e.g., price, quality, availability)
-5. Any additional comments or suggestions?
+Researchers record behavior without deliberately changing the conditions. A restaurant might observe seating choices during lunchtime over one week to understand table preferences. Observation can reveal patterns but does not establish a causal effect.
 
-#### 5.2.1.2 Observations
+### 5.2.1.3 Experiments
 
-Observation involves collecting data by watching or monitoring subjects in their natural environment. This method is useful when researchers want to gather data on behaviors or phenomena without interference.
+An experiment changes an explanatory factor and compares outcomes while attempting to control other influences. The textbook example compares two groups of students, with and without printed notes, then measures performance after one month. A well-designed study should consider random assignment where appropriate, comparable testing, consent and fair treatment; this is a hypothetical study, not a completed experiment.
 
-**Example:** A restaurant is interested in knowing which tables are most frequently chosen by customers during lunchtime. A staff member observes the seating choices over a period of one week. Based on these observation, the restaurant arranges its seating to optimize the customer comfort and traffic flow, which helps in improving customer satisfaction and service efficiency.
+:::practice-question{group="questions-multiple-choice" number="2"}
 
-#### 5.2.1.3 Experiments
 
-Experiments involve manipulating one or more variables to determine their effect on another variable. This method is particularly useful in scientific and engineering fields where controlled environments are necessary for accurate measurement.
 
-**Example:** A school teacher wants to test whether providing students with printed notes helps improve their performance in exams. The teacher conducts an experiment with two groups of students, one receiving printed notes and the other relying solely on lectures. After one month, both groups took the same test, and the teacher compared the results to see if printed notes had a positive impact on academic performance.
+:::practice-question{group="questions-long" number="4"}
 
 ### 5.2.2 Data Preparation
 
-Once data has been collected, it is important to prepare it for analysis. This includes cleaning the data to remove errors or inconsistencies, organizing it in a meaningful way, and converting it into a format suitable for analysis. In cases where data is missing or incorrect, researchers may need to employ techniques such as interpolation or statistical adjustments to ensure the accuracy and reliability of the results.
-
-**Example:** If survey responses contain incomplete information, missing values can be estimated based on the available data. Proper data preparation ensures that the analysis leads to reliable and valid results.
+Organize raw data into a usable format, check completeness, distinguish measurement units and retain records of any transformations.
 
 ### 5.2.3 Data Cleaning and Transformation
 
-Data cleaning and transformation are important steps to prepare data for analysis. Raw data often has errors, missing values, or may be in an incorrect format. To ensure accurate results in analysis, it is important to fix these issues before moving forward.
+### 5.2.3.1 Data Cleaning
 
-#### 5.2.3.1 Data Cleaning
+Identify invalid values, inconsistent spellings and potential duplicates. The book's example gives Ali = 84, Alie = 90 and Sara missing, all in class 10A. Verify a suspected name correction against a reliable identifier; identical names do not establish duplicate records.
 
-Data cleaning means correcting or removing any problems in the data. These problems can include incorrect entries, missing values, or duplicate results. If these errors are not fixed, the results of the analysis will be misleading.
+### 5.2.3.2 Data Transformation
 
-**Example:** Imagine a school collecting data on student scores. Some students may have entered their names incorrectly, or a few scores may be missing from the records. In this case, data cleaning would involve correcting any wrong names and including in the missing grades to complete the dataset.
+Transform data into consistent units or formats and aggregate only when appropriate. For example, group verified scores into a class average or distribution.
 
-**Table 5.1: Original Data with errors**
+### 5.2.3.3 Handling Missing Data
 
-| Name | Scores | Class | Section |
-|---|---|---|---|
-| Ali | $84$ | $10$ | A |
-| Alie | $90$ | $10$ | A |
-| Sara | $87$ | $10$ | A |
+When a score is missing, check whether the actual value can be recovered. For statistical analysis, flag it, exclude it when justified, or impute an estimated value with clear documentation. The source gives a hypothetical class mean of 87 as an imputation example; 87 is not an actual verified score for Sara and must not replace an official grade.
 
-**Table 5.2: Cleaned data after removing errors**
+![Check provenance before choosing a transparent missing-value method](/academy/11th/computer/05-data-analytics/figures/missing-data.svg)
 
-| Name | Grade | Class | Section |
-|---|---|---|---|
-| Ali | $84$ | $10$ | A |
-| Alie | $90$ | $10$ | A |
-| Sara | $87$ | $10$ | A |
-
-#### 5.2.3.2 Data Transformation
-
-Once the data is clean, it often needs to be transformed into a format that is easier to work with. This transformation may include converting data into different formats, creating new columns, or organizing data in a different way. These changes help make the data more suitable for analysis or modeling.
-
-**Example:** After cleaning the student grade records, it may be necessary to transform this data for better analysis. For instance, instead of displaying grades for each individual student, the data might be aggregated or summarized to show class-level statistics such as average scores or grade distribution.
-
-#### 5.2.3.3 Handling Missing Data
-
-Sometimes, data is incomplete or has missing values. There are different techniques to handle missing data. One option is to remove the rows with missing values if they are very few. Another option is to fill in the missing values with an average or with data from similar cases. The choice depends on the type of data and the amount of missing information.
-
-**Example:** In the dataset of student grades, if Sara's grade is missing, this creates a challenge in assessing her performance. To address this issue, several strategies can be employed:
-
-1. **Imputation:** One common method is to estimate the missing value using existing data. **Example:** The school can calculate the average score of all students in Sara's class. If the average score is $87$, the school may assign this value to Sara's record temporarily. This approach allows the school to maintain a complete dataset while making a reasonable assumption about Sara's performance.
-
-2. **Flagging:** The school can also keep track of Sara's missing score by adding a note in the dataset. This method indicates that Sara's score is not available, making analysts aware of the incomplete data. This approach ensures transparency while allowing the analysis to proceed without filling in the gap.
-
-3. **Removal:** If the number of missing entries is small, the school might choose to exclude Sara's record from specific analyses. This decision is acceptable if it does not significantly impact the overall understanding of student performance. However, it risks losing valuable information about Sara.
+The best method depends on why values are missing and how analysis may be biased.

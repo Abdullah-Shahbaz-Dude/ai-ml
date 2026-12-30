@@ -7,24 +7,8 @@ description: "Translate mathematical expressions to Python syntax."
 
 ### (a)
 
-$5x(3 + 2^{2})$
-
-```python
-5 * x * (3 + 2 ** 2)
-```
+The first printed line translates to `5 * (3 + 2 ** 2)` and the second to `6 - 2 * 3`. The source places the lines vertically without a clear division bar. If the intended expression is their quotient, write `(5 * (3 + 2 ** 2)) / (6 - 2 * 3)`, but its denominator is zero and evaluating it raises ZeroDivisionError. Do not silently assume a missing operator.
 
 ### (b)
 
-$6 - 2x3$
-
-```python
-6 - 2 * 3
-```
-
-### (c)
-
-$7 + 2^{2}$
-
-```python
-7 + 2 ** 2
-```
+Write `7 + 2 ** 2`; the result is 11.

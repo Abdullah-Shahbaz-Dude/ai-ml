@@ -5,20 +5,13 @@ description: "The concept of variables in Python."
 
 ## Solution
 
-A variable is a storage container in a computer's memory, that allows storage, retrieval and manipulation of data. The value of a variable can change throughout the execution of a program:
+Variables are names bound to Python objects. What a name refers to can change through assignment.
 
 ```python
 age = 71
-print("Ahmad lived for", age, "years")
+print(age)
 age = 60
-print("Iqbal lived for", age, "years")
+print(age)
 ```
 
-Variable names in Python must begin with a letter or an underscore. Later characters can be letters, digits, or underscores. Names are case-sensitive, and reserved keywords such as `for`, `while`, and `if` cannot be used as variable names.
-
-Common types include:
-
-- **Integer (`int`):** whole numbers, for example `age = 17`
-- **Floating-point (`float`):** decimal numbers, for example `price = 19.99`
-- **String (`str`):** text, for example `name = "Ali"`
-- **Boolean (`bool`):** `True` or `False`, for example `is_student = True`
+The first print displays 71; the second displays 60. Python values have types, and the name is not restricted to one type. Use clear identifiers.

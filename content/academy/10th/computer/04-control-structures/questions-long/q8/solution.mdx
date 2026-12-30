@@ -1,0 +1,24 @@
+---
+title: "Control Structures — Long Questions Q8"
+description: "Textbook-aligned worked Python explanation."
+---
+
+## Solution
+
+### Program
+
+```python
+dishes = ["Biryani", "Nihari", "Karahi", "Seekh Kababs"]
+dishes.append("Qorma")
+dishes[2] = "Chicken Karahi"
+dishes.remove("Nihari")
+print(dishes)
+```
+
+**Output:**
+
+```text
+['Biryani', 'Chicken Karahi', 'Seekh Kababs', 'Qorma']
+```
+
+The index 2 refers to the third item before removal. remove then deletes Nihari and shifts subsequent items left.

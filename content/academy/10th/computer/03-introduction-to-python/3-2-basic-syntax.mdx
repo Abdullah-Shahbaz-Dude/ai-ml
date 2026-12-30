@@ -16,14 +16,14 @@ In this example, the `print` function is utilized to output the message enclosed
 
 ### Python Comments
 
-Comments are lines that are not executed by the Python interpreter. They are used to provide explanations or notes for the programmer. Single-line comments start with the `#` symbol.
+Comments begin with # outside string literals and are not executed as code. They are used to provide explanations or notes for the programmer. Single-line comments start with the `#` symbol.
 
 ```python
 # This is a single-line comment
 print("K2 is the second-highest mountain in the world")
 
 '''
-This is a comment.
+This is a triple-quoted string literal.
 '''
 print("Edhi Foundation operates the world's largest volunteer ambulance network.")
 ```
@@ -35,11 +35,11 @@ K2 is the second-highest mountain in the world
 Edhi Foundation operates the world's largest volunteer ambulance network.
 ```
 
-> **Interesting Information:** We can use `""" ... """` (Triple Quotes) in Python for multiline comments, but actually they are multiline string literals which are ignored at runtime.
+> **Interesting Information:** Triple quotes define multiline strings, not comments. An unassigned string expression may have no visible effect, and a string at the beginning of a module, class or function can be a docstring. Use # for real comments.
 
 ### 3.2.1 Variables in Python
 
-A variable in programming functions as a storage container within a computer's memory. It allows the storage of data that can be retrieved later in the code. In the example below, the variable `age` is utilized to hold numerical data. The value of a variable can change throughout the execution of a program, which is why it is referred to as a "variable":
+A Python variable is a name bound to a value/object. Reassigning the name can make it refer to another value. In the example below, the variable `age` is utilized to hold numerical data. The value of a variable can change throughout the execution of a program, which is why it is referred to as a "variable":
 
 ```python
 age = 71
@@ -57,11 +57,13 @@ Iqbal lived for 60 years
 
 This example illustrates how the variable "age" is assigned different values to represent the ages of Azam and Iqbal, which are then printed as part of the output.
 
+![A variable name can refer to a different value](/academy/10th/computer/03-introduction-to-python/figures/variable-rebind.svg)
+
 ### Variable Naming Rules in Python
 
 Variable names in Python must adhere to the following rules:
 
-- The name must begin with a letter (a-z, A-Z) or an underscore (`_`).
+- For ordinary ASCII names, the name must begin with a letter (a-z, A-Z) or an underscore (`_`).
 - Subsequent characters can include letters, digits (0-9), or underscores (`_`).
 - Variable names are case-sensitive, meaning `age` and `Age` are considered two different variables.
 - Python's reserved keywords, such as `for`, `while`, `if`, etc., cannot be used as variable names.
@@ -78,6 +80,8 @@ In Python, you can create variables of different types to store various kinds of
 - **Floating-point (float):** Stores decimal numbers. Example: `price = 19.99`
 - **String (str):** Stores text. Example: `name = "Ali"`
 - **Boolean (bool):** Stores True or False. Example: `is_student = True`
+
+![Four common value types](/academy/10th/computer/03-introduction-to-python/figures/types.svg)
 
 ### Input and Output Operations in Python
 
@@ -101,9 +105,11 @@ This line of code asks the user to enter their name and stores it in the variabl
 
 **Output:** Use the `print()` function to display information on the screen. The `print()` function takes one or more arguments and displays them.
 
+![Typed digits start as text](/academy/10th/computer/03-introduction-to-python/figures/input-conversion.svg)
+
 ### Handling Integer and Float Inputs
 
-To handle numeric inputs, you use the `int()` or `float()` functions to convert input strings to integers or floating-point numbers.
+To handle numeric inputs, you use the `int()` or `float()` functions to convert suitable input strings to numbers. An invalid conversion raises ValueError.
 
 **Integer Inputs:**
 
@@ -134,3 +140,5 @@ Your height is 1.5 meters
 ```
 
 > **Important:** In Python, indentation defines the structure and scope of your code. Incorrect indentation may cause errors in your code.
+
+:::practice-question{group="questions-long" number="6"}

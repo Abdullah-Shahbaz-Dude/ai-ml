@@ -6,222 +6,87 @@ order: 503
 
 ## 5.3 Building Statistical Models
 
-In this section, we will explore the basic building blocks of statistical models, including different types of models, how they are developed, and how to evaluate their performance. We'll also look at real-world examples to make the concepts easy to understand.
-
 ### 5.3.1 Introduction to Statistical Modeling
 
-Statistical modeling is introduced to analyze data to make sense of the real-world and to predict what will happen in the future. Think of it like this: if you want to know how much money you'll spend on groceries next month, you can look at your past expenses. By analyzing that data, you can create a model to help you estimate your future grocery expenses.
+A model is a simplified mathematical or statistical relationship fitted to data. It can describe patterns and help forecast future outcomes, subject to uncertainty and assumptions. Historical grocery expenses, for example, might help estimate future costs.
 
-#### 5.3.1.1 Model Development
+:::practice-question{group="questions-short-answer" number="1"}
 
-Building a statistical model involves several steps. Let's break them down:
 
-- **Step 1: Define the Problem**
-  First, we need to understand the problem. **Example:** If we are trying to predict grocery expenses, we need to identify the factors that influence them (e.g., family size, location, or income).
 
-- **Step 2: Collect Data**
-  Next, we gather data related to the problem. In our example, we will collect data on past spending habits, number of family members, and any other factors that may affect grocery costs.
+:::practice-question{group="questions-long" number="1"}
 
-- **Step 3: Choose an Algorithm**
-  Based on the problem and the data, we choose an appropriate algorithm. Algorithms are methods that help us build models. Some popular algorithms are linear regression and logistic regression, which we will later discuss in this section.
 
-- **Step 4: Train the Model**
-  The model is then trained using the collected data. This means the model learns from the data to make predictions.
 
-- **Step 5: Evaluate the Model**
-  Finally, we test the model to see how well it works by using new or unseen data. This step is very important to ensure the model makes accurate predictions.
+:::practice-question{group="questions-multiple-choice" number="5"}
 
-#### 5.3.1.2 Linear Regression
+### 5.3.1.1 Model Development
 
-Linear regression is a widely used statistical model that helps understand the relationship between two variables. It is often used to predict one variable based on another. Let's go through a practical example to explain how it works.
+Define the question, collect relevant data, select a suitable model, train it on the development data and evaluate it on data not used for fitting. Interpret predictions in context; use validation and test data without leakage.
 
-**Example:** Imagine you run a small fruit stall in your town, and you want to predict how much money you will make each day based on the number of customers who visit your stall. The number of customers is the independent variable (the cause), and the money you earn is the dependent variable (the effect). We will use linear regression to understand this relationship and help you forecast future earnings.
+![Define, collect, train, evaluate and interpret the model](/academy/11th/computer/05-data-analytics/figures/model-development.svg)
 
-- **Step 1: Collecting Data**
-  To build a linear regression model, we need historical data. Let's assume you've recorded the number of customers and your daily earnings for the past $5$ days:
 
-| Number of Customers | Daily Earnings (Rs.) |
-|---|---|
-| $10$ | $500$ |
-| $15$ | $700$ |
-| $20$ | $900$ |
-| $25$ | $1{,}100$ |
-| $30$ | $1{,}300$ |
 
-**Table 5.3: Customer's data**
+:::practice-question{group="questions-long" number="2"}
 
-Here, the number of customers is our independent variable ($X$), and the daily earnings are the dependent variable ($Y$).
+### 5.3.1.2 Linear Regression
 
-- **Step 2: Understanding the Linear Regression Formula**
-  The formula for simple linear regression is:
+Linear regression estimates a continuous response using a straight-line relationship. The book's fruit-stall data pairs customers and earnings (rupees): (10, 500), (15, 700), (20, 900), (25, 1100), (30, 1300).
 
-$$
-Y = \beta_{0} + \beta_{1} X + \epsilon
-$$
+![The exact source fruit stall points sit on a straight line with intercept 100 and slope 40](/academy/11th/computer/05-data-analytics/figures/regression-fruit.svg)
 
-Where:
 
-- $Y$ is the dependent variable (in our case, daily earnings),
-- $X$ is the independent variable (the number of customers),
-- $\beta_{0}$ is the intercept, which is the value of $Y$ when $X = 0$,
-- $\beta_{1}$ is the slope of the line, which shows how much $Y$ changes with each unit change in $X$,
-- $\epsilon$ is the error term, which accounts for the difference between the predicted and actual values.
+$$Y=\beta_0+\beta_1X+\varepsilon.$$
 
-- **Step 3: Building the Linear Regression Model**
+Here $Y$ is earnings, $X$ number of customers, $\beta_0$ intercept, $\beta_1$ slope and $\varepsilon$ an error term. For these perfectly aligned training points, slope is $(700-500)/(15-10)=40$ rupees per customer; intercept $500-40(10)=100$ rupees (not the source's mistaken introductory 300).
 
-When building a linear regression model, our goal is to find the best line that explains how two things are related in this case, the number of customers and daily earnings. Here's how we get the values for the slope ($40$) and intercept ($100$):
+$$\widehat Y=100+40X.$$
 
-**Understanding the Slope ($\beta_{1} = 40$)**
+For 22 customers, predicted earnings are 980 rupees. This is a prediction, not a guaranteed 100-rupee minimum or evidence of causality. Zero customers is outside observed training inputs.
 
-The slope shows how much extra money we make for every new customer. Let's use our data to figure it out:
+Test with a new day of 28 customers and actual earnings 1250 rupees. Prediction is 1220 rupees; prediction minus actual equals −30 rupees, absolute error 30. The usual residual actual minus predicted is +30.
 
-If you notice, for every $5$ extra customers, earnings go up by $200$ rupees. So, for each new customer:
+:::practice-question{group="questions-multiple-choice" number="1"}
 
-$$
-\beta_{1} = 200 / 5 = 40
-$$
 
-This means every new customer adds $40$ rupees to our earnings.
 
-**Understanding the Intercept ($\beta_{0} = 100$)**
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-The intercept ($\beta_{0}$) represents the earnings when no customers visit. To find this value, we look at where the line crosses the vertical axis when the number of customers is zero. In simpler terms, it tells us what the base earnings are, even if no one shows up.
 
-Now, to find the intercept, we need to consider how much we earn when there are no customers. We can use the equation:
 
-Earnings = $\beta_{0} + \beta_{1} \times$ Customers
+:::practice-question{group="questions-short-answer" number="2"}
 
-If we take any data point, say when there are $10$ customers, the earnings are $500$ rupees.
+### 5.3.1.3 Logistic Regression
 
-Substituting these values into the equation:
+For binary outcomes, logistic regression models a probability between 0 and 1. The textbook example considers study hours and a hypothetical pass/fail outcome. The illustrative curve shows possible behavior, not a fitted model or an actual person's predicted chance.
 
-$$
-500 = \beta_{0} + (40 \times 10)
-$$
+![An illustrative logistic curve produces probabilities between zero and one](/academy/11th/computer/05-data-analytics/figures/logistic-curve.svg)
 
-$$
-500 = \beta_{0} + 400
-$$
+### 5.3.1.4 Clustering Techniques
 
-Solving this gives:
+Clustering groups unlabeled observations by a similarity criterion. The source provides hypothetical Math/English scores for Basim (85,70), Umer (90,65), Anie (50,80), Tallat (40,85), and Maliha (60,60).
 
-$$
-\beta_{0} = 500 - 400 = 100
-$$
+![Five source score pairs on a scatterplot, with illustrative grouping](/academy/11th/computer/05-data-analytics/figures/cluster-scores.svg)
 
-This means that, based on the data, if no customers show up, you'd still expect to make $100$ rupees, maybe from regular customers or other fixed earnings. So, the intercept value of $100$ rupees represents the minimum amount you'd make on a day with zero customers.
+K-means selects a number K of groups, initializes centers, assigns points to their nearest centers, and recomputes centers until stable or stopped. It minimizes within-cluster squared distance locally. Results depend on scaling and initialization; two clusters are not predefined subject categories and do not justify permanent student labels.
 
-- **Final Equation:**
+:::practice-question{group="questions-multiple-choice" number="7"}
 
-$$
-\text{Earnings} = 100 + 40 \times \text{Customers}
-$$
 
-This equation means:
 
-- You'll always earn $100$ rupees, even if no one comes.
-- Each new customer adds $40$ Rs to your total.
-
-- **Step 4: Interpreting the Model**
-
-Once the model is built, we can use it to predict future earnings. For example, if you expect $22$ customers tomorrow, the predicted earnings would be:
-
-$$
-\text{Earnings} = 100 + (40 \times 22) = 100 + 880 = 980 \, \text{Rs}
-$$
-
-This means that with $22$ customers, you can expect to earn around $980$ rupees.
-
-- **Step 5: Testing the Model**
-
-After building the model, it's important to test it using new data. Let's say on the $6$th day, $28$ customers visited your stall, and you earned $1{,}250$ Rs. Using the model, we can predict the earnings for $28$ customers:
-
-$$
-\text{Predicted Earnings} = 100 + (40 \times 28) = 100 + 1{,}120 = 1{,}220 \, \text{Rs}
-$$
-
-However, you actually earned $1{,}250$ Rs. The difference between the predicted and actual earnings is called the error:
-
-$$
-\text{Error} = 1{,}220 - 1{,}250 = -30 \, \text{Rs}
-$$
-
-While the prediction was close, it is not perfect, showing that real-world data often has some variation.
-
-**Tidbits**
-
-> To improve your statistical model, consider these suggestions:
-> 1. Use more data points for better accuracy.
-> 2. Include relevant factors such as family size or special events that may affect spending's.
-> 3. Regularly update your model with new data to keep it relevant.
-> 4. Test your predictions against actual spending to refine your approach.
-
-#### 5.3.1.3 Logistic Regression
-
-Logistic regression is a powerful tool used when we want to predict an outcome that can be categorized as "yes" or "no".
-
-**Example:** Let's say we want to determine whether a student will pass or fail an exam based on the number of hours they study. Instead of predicting a specific score, logistic regression helps us find the probability of passing.
-
-Logistic regression is different from linear regression because it does not predict exact numbers. Instead, it provides a probability value between $0$ and $1$. This means it tells us how likely something is to happen.
-
-#### 5.3.1.4 Clustering Techniques
-
-Clustering is a way of grouping similar things together based on their characteristics. Imagine you have a group of students in your class, and you want to divide them into groups based on their performance in different subjects like math, science, and English. Clustering helps us do that by creating groups of students who perform similarly.
-
-**Example: Clustering of Students by Performance**
-
-Let's say we have data for five students, showing their scores in math and English:
-
-| Student | Math Score | English Score |
-|---|---|---|
-| Basim | $85$ | $70$ |
-| Umer | $90$ | $65$ |
-| Anie | $50$ | $80$ |
-| Tallat | $40$ | $85$ |
-| Maliha | $60$ | $60$ |
-
-**Table 5.4: Data for Clustering Techniques**
-
-We can use clustering to group these students based on their performance in these two subjects.
-
-**K-means Clustering**
-
-K-means clustering is one of the simplest and most popular techniques to group data. In K-means, we need to decide how many groups (clusters) we want. For this example, let's say we want to divide the students into two clusters: one for students who are strong in math and one for students who are strong in English. The algorithm will group students with similar performance in math and English together by calculating the distance between their scores and finding patterns. It will assign students like Basim and Umer (who are good at math) to one group and students like Anie and Tallat (who are good at English) to another group.
+:::practice-question{group="questions-multiple-choice" number="8"}
 
 ### 5.3.2 Evaluating and Interpreting Models
 
-Once a model is built, it is important to check how well it performs and to understand the results it provides. This is called model evaluation.
+### 5.3.2.1 Performance Metrics
 
-#### 5.3.2.1 Performance Metrics
+Error metrics measure deviations for continuous outcomes. For an estimated grocery bill of 8,000 rupees with actual 10,000, absolute error is 2,000. Classification accuracy is the fraction correctly classified, but it can be misleading when classes are imbalanced.
 
-Performance metrics help us measure how well a model is doing. Some common metrics include:
+### 5.3.2.2 Interpreting Outputs
 
-- **Error Metrics**
-  Error metrics measure how much the model's predictions differ from the actual values. In our grocery example, if the model predicts a monthly grocery bill of $8{,}000$ rupees but the actual bill is $10{,}000$ rupees, the difference is the error.
+Interpret the direction, size and uncertainty of relationships. A connection between study hours and exam scores does not by itself show that one causes the other; other factors may contribute.
 
-- **Accuracy Metrics**
-  Accuracy metrics tell us how many of the model's predictions were correct. For example, if a model predicts whether a student will pass or fail an exam, accuracy measures the percentage of correct predictions made by the model.
+### 5.3.2.3 Ethical Considerations
 
-#### 5.3.2.2 Interpreting Outputs
-
-Interpreting a model's output means understanding what the results reveal.
-
-**Drawing Conclusions from Insights**
-
-For example, if our linear regression model shows that number of hours studied strongly affects exam scores, we can conclude that students should study more hours to improve their scores.
-
-#### 5.3.2.3 Ethical Considerations
-
-When building models, it is important to consider the ethical implications, such as fairness and privacy.
-
-**Fairness and Bias**
-
-A model should be fair and unbiased. For example, if a model is used to decide who gets a loan, it should not unfairly favor one group of people over another.
-
-**Data Privacy**
-
-When using personal data to build models, it is important to respect privacy. For example, if a company is using customer data to build models, they should ensure the data is secure and not shared without permission.
-
-**Tidbits**
-
-> Always visualize your data before building models and test your results on new data for better accuracy.
+Respect privacy, collect only appropriate data, document uncertainty, and check model performance across relevant groups. A high-stakes model such as a lending model must not unfairly disadvantage groups; prediction accuracy alone is not enough. These are conceptual examples rather than advice about an individual decision.

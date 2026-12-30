@@ -5,13 +5,12 @@ description: "How insert() works in Python lists."
 
 ## Solution
 
-The `insert()` function adds a new item at a chosen position in a list. You give the index where the item should go, then the item itself. Existing items at that index and after it shift to the right.
+insert(index, item) places an element before the specified index; later elements shift right.
 
 ```python
-party_list = ["Buy drinks", "Buy decorations", "Buy snacks", "Buy cold drinks"]
-party_list.insert(0, "Invite friends") # add Invite friends at start
-print(party_list)
-# Output: ["Invite friends", "Buy drinks", "Buy decorations", "Buy snacks", "Buy cold drinks"]
+items = ["A", "C"]
+items.insert(1, "B")
+print(items)
 ```
 
-Here `"Invite friends"` is inserted at index $0$, so it becomes the first item.
+The result is ["A", "B", "C"].

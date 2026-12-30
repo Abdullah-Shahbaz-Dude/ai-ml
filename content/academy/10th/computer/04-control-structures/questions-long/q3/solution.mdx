@@ -1,0 +1,23 @@
+---
+title: "Control Structures — Long Questions Q3"
+description: "Textbook-aligned worked Python explanation."
+---
+
+## Solution
+
+A list is mutable, ordered and zero-indexed.
+
+```python
+fruits = ["Mango", "Apple", "Banana"]
+print(fruits[1])
+fruits.append("Orange")
+fruits[0] = "Guava"
+fruits.remove("Banana")
+print(fruits)
+```
+
+Outputs Apple and [Guava, Apple, Orange] (Python displays string quotes).
+
+![List indices](/academy/10th/computer/04-control-structures/figures/list-index.svg)
+
+append adds one item, remove removes first matching value, and indexing accesses or updates the selected position.

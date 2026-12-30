@@ -5,13 +5,6 @@ description: "Serverless architectures and application development."
 
 ## Solution
 
-Serverless architectures allow developers to build and deploy applications without managing servers. The cloud provider automatically allocates resources as needed, and developers pay only for actual usage.
+Serverless architecture uses provider-managed compute resources, often activated by an event or request. Providers operate the underlying infrastructure, allocating capacity to workloads according to service behavior. Developers write application logic instead of configuring each server. Benefits include less routine server administration, flexible allocation and potentially cost-effective intermittent processing. Limitations include cold starts, runtime limits, observability complexity, provider dependency and usage charges. The textbook example is AWS Lambda. Servers still exist; choosing this architecture does not remove security and design responsibilities.
 
-**Impact on development:**
-
-- Developers focus on writing code rather than provisioning infrastructure.
-- Scalability is handled by the provider.
-- Operational complexity is reduced.
-- Cost can be lower because unused idle servers are not paid for (cost savings).
-
-**Example:** AWS Lambda lets developers run code without provisioning or managing servers. This is the service model that enables application deployment without server management.
+![An application request invokes managed computing capacity](/academy/11th/computer/06-emerging-technologies/figures/serverless-event.svg)

@@ -1,0 +1,18 @@
+---
+title: "Control Structures — Multiple Choice Questions Q2"
+description: "Textbook-aligned worked Python explanation."
+---
+
+## Solution
+
+**Source code (intended indentation):**
+
+```python
+count = 0
+for i in range(2):
+    for j in range(3):
+        count += 1
+print(count)
+```
+
+**(c) 6**, with the intended nested indentation: the outer loop runs 2 times and the inner loop runs 3 times for each outer iteration, so count increases 2 × 3 = 6. The printed book code does not indent the inner for loop correctly; taken literally it would raise IndentationError rather than produce any option.

@@ -6,16 +6,17 @@ order: 207
 
 ## 2.7 Modular Programming in Python
 
-Modular programming is a technique used to divide a program into smaller, manageable, and reusable pieces called modules. By breaking a program into modules, developers can work on different parts independently and reuse code efficiently. This approach simplifies managing complex programs and promotes code reuse.
+Divide a program into smaller files and functions with clear responsibilities. This makes code easier to understand, test, maintain and reuse.
 
 ### The main Function
 
-The main function in Python defines where the program should start. It's usually placed in a block that checks if the script is being run directly or imported as a module.
+Python does not require a function named main. Developers often define one as the entry point. When a file runs directly, its __name__ is "__main__"; when imported, __name__ identifies the module. The guard prevents the main function from running merely because another module imports the file.
 
-**Example:** Here's a simple example:
+![The main guard checks whether the file was run directly](/academy/11th/computer/02-python-programming/figures/module-main.svg)
+
+
 
 ```python
-# main.py
 def main():
     print("This is the main function.")
 
@@ -23,26 +24,8 @@ if __name__ == "__main__":
     main()
 ```
 
-**Explanation:** In this example, the `main()` function will only run if the script is executed directly, not when it's imported elsewhere. This setup is useful in larger projects that have multiple modules.
 
-**Tidbits**
 
-> Using the `main` function with modules helps keep your code organized, making it easier to maintain. Always use the `main` function to define the starting point of your program, and use modules to separate different parts of your code.
+:::practice-question{group="questions-short-answer" number="7"}
 
-**DO YOU KNOW?**
-
-> Python's standard library is made up of hundreds of modules that you can be used to perform common tasks, like working with dates, generating random numbers, or reading files.
-
-**Class Activity**
-
-Create a Python module named `calculator.py` that includes two functions:
-
-1. `add(a, b)` - This function should return the sum of two numbers.
-2. `subtract(a, b)` - This function should return the difference between two numbers.
-
-Then, write a script named `main.py` that imports your calculator module and uses these functions to perform the following:
-
-- Print the result of adding $15$ and $8$.
-- Print the result of subtracting $10$ from $25$.
-
-Make sure to run your `main.py` script and verify that the output is correct.
+**Class activity:** create calculator.py with add(a, b) and subtract(a, b), then import it in a separate main.py. Print the sum of 15 and 8 and the difference of 25 and 10. Check that the resulting numbers are 23 and 15.

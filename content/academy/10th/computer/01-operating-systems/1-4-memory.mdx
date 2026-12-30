@@ -6,6 +6,9 @@ order: 104
 
 ## 1.4 Memory
 
+![RAM and virtual memory](/academy/10th/computer/01-operating-systems/figures/ram-pages.svg)
+
+
 **Memory** is a fundamental component of a computer system, used to store data and instructions required for processing. It ensures that the CPU can access information quickly during program execution.
 
 ### 1.4.1 Primary Memory (RAM)
@@ -16,9 +19,11 @@ Primary memory, also called Random Access Memory (RAM), is the main working area
 
 ### 1.4.2 Virtual Memory
 
-When the RAM is full, the operating system uses part of the computer's storage drive (like Hard drives, solid-state drives (SSD), or Non-Volatile Memory Express (NVMe)) as virtual memory. This extra space acts like temporary RAM, allowing more programs to run at the same time. Storage drives operate at lower data transfer speeds and have higher access times as compared to RAM; that's why the use of virtual memory can result in reduced system performance.
+Virtual memory gives each process its own virtual address space. The OS maps virtual pages into RAM; when needed and configured, less-used pages may be backed by storage (swap or page file). Storage drives operate at lower data transfer speeds and have higher access times as compared to RAM; that's why the use of virtual memory can result in reduced system performance.
 
-When several programs are open simultaneously, the operating system may transfer data from less active programs to virtual memory. This frees up space in RAM for the programs you are currently using, but may make those less active programs slower to respond.
+When memory pressure increases, the OS may move eligible pages out of RAM into storage. This frees up space in RAM for the programs you are currently using, but may make those less active programs slower to respond.
 
 > **Do You Know?**
 > The first personal computer, the **IBM 5150** (1981), was equipped with only **16 KB** of RAM. In contrast, modern DDR5 RAM can transfer data at speeds exceeding **50 GB** per second, enabling the copying of a full high-definition movie in less than **one** second.
+
+:::practice-question{group="questions-short-answer" number="7"}

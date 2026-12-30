@@ -6,6 +6,8 @@ order: 604
 
 ## 6.4 Supervised and Unsupervised Algorithms
 
+*The supplied textbook repeats heading 6.3 here, but its next subsection is 6.4.1. The numbering is normalized to 6.4 without changing the order or topic.*
+
 As stated in the previous chapter, Data Science uses various algorithms to find patterns, make predictions, or analyze large data. Choosing the right algorithm depends on the type of data and the kind of problem you are trying to solve.
 
 Some common data science algorithms are:
@@ -14,9 +16,16 @@ Some common data science algorithms are:
 - **Decision Trees:** Uses a tree-like model to make decisions based on yes/no questions (e.g., predicting if a customer will buy or not).
 - **K-Means (Clustering):** Groups similar items together (e.g., grouping students with similar interests).
 
+Linear regression predicts a numeric target and decision trees may predict classes or numbers. K-means is an unsupervised method: choose the number of groups, assign each point to its nearest centre, recompute each centre, and repeat until the assignments stabilise. A grouping is not a known correct class and should be interpreted with care.
+
 These algorithms help organizations solve real-world problems such as predicting exam results, grouping customers for better marketing, and identifying patterns in fraud or health data.
 
 > **Tidbit:** Think of an algorithm like a recipe in the kitchen. It tells the computer what ingredients (data) to use and what steps to follow to get the final dish (prediction or group).
+
+
+
+![A binary feature test branches to two possible classes.](/academy/10th/computer/06-introduction-to-ai-ml/figures/decision-tree.svg)
+
 
 ### 6.4.1 Linear Regression
 
@@ -41,8 +50,13 @@ Predicting sales, temperature, or student performance based on past data are amo
 | 9 | 75 |
 | 10 | 80 |
 
-In this graph, blue dots are actual student scores, while the blue line shows the predicted trend. If a student studies for 6.5 hours, the model can predict their score using the line.
+
+
+![Ten textbook points, straight fitted line y = 30 + 5x and predicted point 6.5 hours, 62.5 marks.](/academy/10th/computer/06-introduction-to-ai-ml/figures/regression-plot.svg)
+
+
+In this graph, blue dots are actual student scores, while the blue line shows the predicted trend. For the textbook data, the line is $y=30+5x$. At $x=6.5$, the prediction is $30+5(6.5)=62.5$. A prediction is not a guaranteed actual score.
 
 > **Do You Know?**
 > - Simple linear regression uses just one independent variable (input) to predict one outcome.
-> - In real life, outcomes usually depend on many things. Multiple linear regression helps the computer understand more complex patterns and improve prediction accuracy.
+> - In real life, outcomes usually depend on many things. Multiple linear regression uses several inputs; extra features do not guarantee better prediction accuracy.

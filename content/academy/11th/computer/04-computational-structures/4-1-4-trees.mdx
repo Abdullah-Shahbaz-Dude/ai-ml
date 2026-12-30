@@ -6,26 +6,28 @@ order: 40104
 
 ## 4.1.4 Trees
 
-A tree data structure organizes information in a way that spreads out from a main point called the root node. In a tree, each piece of information, called a node, can connect to other pieces, which are also nodes, forming a branching structure. This branching structure is different from a list, where items are organized one after the other in a straight line.
+A tree is a connected acyclic graph. A rooted tree has a chosen root from which parent-child relationships are described. A file hierarchy is a familiar rooted tree. A family tree can illustrate hierarchy, although a full biological genealogy with multiple parents may not form a strict mathematical tree.
 
-**Example:** In a family tree, the oldest ancestors represent the root node, serving as the starting point of the hierarchy. Each individual in the tree may have descendants, forming subsequent levels of the hierarchy, as illustrated in Figure 4.3. This hierarchical structure is not suitable for storage in a linear format, such as a list, due to the complex parent-child relationships. Therefore, a tree data structure is employed to efficiently store and access such hierarchical data, enabling clear representation and retrieval of information.
-
-**Figure 4.3: Family Tree**
-
-- Root: oldest ancestors
-- Branches: descendants at later levels
-- Parent-child relationships
+![A rooted folder structure branches into related subfolders and files](/academy/11th/computer/04-computational-structures/figures/folder-tree.svg)
 
 ### 4.1.4.1 Properties of Trees
 
-1. **Root Node:** The root is the very first or top node in a tree, like the main folder in a computer where all other folders and files are contained.
-2. **Edges and Nodes:** Nodes are the individual elements in the tree, and they are connected by lines called edges. A node without any child nodes is called a leaf, similar to a file in a folder that doesn't contain any other files.
-3. **Height:** The height of a tree is the longest path from the root node down to the farthest leaf. It tells us how deep or tall the tree is.
-4. **Balanced Trees:** A tree is considered balanced if the branches on the left and right sides are nearly the same height.
+- A node stores a value; an edge connects a pair of nodes.
+- The root is the chosen starting node; every nonroot node has one parent in a rooted tree.
+- A leaf has no children.
+- Height is the longest root-to-leaf path measured in edges under the textbook convention. A single-node tree has height zero.
+- Balance describes how depths or subtree heights compare; in an AVL binary tree, for example, heights differ by at most one at every node. Other balance definitions exist.
+
+![A root with two levels of children; the deepest leaf is two edges away](/academy/11th/computer/04-computational-structures/figures/tree-properties.svg)
+
+
+
+:::practice-question{group="questions-multiple-choice" number="5"}
+
+
+
+:::practice-question{group="questions-long" number="4"}
 
 ### 4.1.4.2 Applications of Trees
 
-1. **File Systems:** Pre-order tree traversal is useful for creating backups of file systems. By visiting the root first and then recursively backing up each directory, it ensures that directories are backed up before their contents.
-2. **File System Deletion:** In file systems, Post-order traversal ensures that files and directories are deleted in the correct order; by first deleting all sub directories and files before deleting the parent directory.
-3. **Hierarchical Data Representation:** Trees are used in representing data with a clear hierarchical relationship, such as organisational charts and family trees.
-4. **Decision Making:** Trees, such as decision trees, are used in algorithms to make decisions based on various conditions and outcomes.
+Trees represent file systems, organizational structures and decision trees. Preorder traversal visits a node before its descendants, useful when creating an abstract directory hierarchy. Postorder visits descendants before their parent, which helps explain why children must precede their parent in hierarchical removal. This is an explanation of ordering, not an instruction to modify real files.

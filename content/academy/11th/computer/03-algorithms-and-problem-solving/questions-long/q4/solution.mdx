@@ -5,28 +5,8 @@ description: "Bubble Sort process, complexity, and comparison."
 
 ## Solution
 
-**Bubble Sort** repeatedly steps through the list, comparing adjacent elements and swapping them if they are in the wrong order, until the list is sorted.
+Bubble Sort moves left to right through adjacent pairs, swapping any inverted pair; after one pass, the largest remaining item is at the end. Repeat across the unsorted portion until a pass makes no swaps. For [5,3,8,4,2], the sorted result is [2,3,4,5,8]. In the worst case the comparisons grow as n(n−1)/2, giving O(n²) time; the optimized algorithm takes O(n) on already sorted input and O(1) auxiliary space if implemented in place.
 
-**Process:**
+![First bubble sort pass](/academy/11th/computer/03-algorithms-and-problem-solving/figures/bubble-pass.svg)
 
-- Start from the beginning of the list.
-- Compare each pair of adjacent elements.
-- Swap them if they are in the wrong order.
-- Continue until no more swaps are needed.
-
-**Example:** For $[5,3,8,4,2]$, Bubble Sort first compares $5$ and $3$ and swaps them, then compares the next pair ($5$ and $8$), and so on. After several passes the list becomes $[2,3,4,5,8]$.
-
-**Time complexity:** $O(n^{2})$. This makes Bubble Sort inefficient for large datasets. It is easy to understand and implement, so it is useful for teaching and for small lists.
-
-**Comparison with Merge Sort**
-
-Merge Sort uses divide and conquer: the list is split into smaller parts, each part is sorted, and the sorted parts are combined. Its time complexity is $O(n \log n)$, a polynomial (tractable) bound. Sorting with Merge Sort or Quick Sort is treated as efficiently solvable in this chapter.
-
-| | Bubble Sort | Merge Sort |
-|---|---|---|
-| **Method** | Adjacent swaps, repeated passes | Divide, sort parts, combine |
-| **Time complexity** | $O(n^{2})$ | $O(n \log n)$ |
-| **Large datasets** | Poor | Much better |
-| **Use** | Teaching, small lists | Practical sorting of larger data |
-
-For larger datasets, more efficient algorithms such as Merge Sort or Quick Sort save time and resources.
+Selection Sort chooses a minimum from the unsorted portion and swaps it into the next position. Both have O(n²) worst-case comparisons and O(1) auxiliary space, but selection sort generally uses O(n) swaps while bubble sort may use O(n²). Merge Sort instead achieves O(n log n) worst-case time at the expense of extra storage in a standard array implementation.

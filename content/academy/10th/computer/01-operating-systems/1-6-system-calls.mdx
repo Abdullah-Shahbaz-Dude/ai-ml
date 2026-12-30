@@ -6,6 +6,9 @@ order: 106
 
 ## 1.6 System Calls
 
+![A program requests an OS service](/academy/10th/computer/01-operating-systems/figures/system-call.svg)
+
+
 A **system call** is a request made by a program to the operating system to perform a specific task that the program cannot do directly. They act as a bridge between **user programs** and the **kernel**, allowing applications to access hardware and core OS functions safely. Without system calls, programs that directly control hardware can be unsafe and complex.
 
 **Example:** When you save a file in a text editor, the program uses a system call to tell the operating system to write the data to the storage drive (like a Hard drive).
@@ -21,7 +24,8 @@ The main types of system calls include:
 3. **write** — Sends data to a file or output device.
    - *Example:* Saving an image to the computer.
 4. **fork** — Creates a new process by duplicating an existing one.
-   - *Example:* Opening a new browser tab, where the OS may use fork to create another process.
+   - *Example:* A Unix-like program may call fork to start a child process.
 
-> **Do You Know?**
-> **Linux** and **macOS** have a few hundred system calls, while **Windows** uses nearly **2,000**. These calls handle everything from opening files to running apps and showing graphics in the background while you work.
+> **Note:** System call names and counts differ across operating systems and releases; open, read, write and fork are familiar Unix-like examples.
+
+:::practice-question{group="questions-long" number="4"}

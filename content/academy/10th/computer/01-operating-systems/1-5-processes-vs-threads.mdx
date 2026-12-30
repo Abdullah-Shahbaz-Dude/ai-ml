@@ -6,13 +6,16 @@ order: 105
 
 ## 1.5 Processes vs Threads
 
+![One process, multiple threads](/academy/10th/computer/01-operating-systems/figures/threads.svg)
+
+
 A **process** is an independent program that is currently being executed by the computer. It has its own memory space, CPU time, and other resources (such as files or network connections). Processes are isolated from one another to ensure stability and security; a problem in one process generally does not affect another.
 
 A **thread**, on the other hand, is the smallest unit of execution within a process. Multiple threads can exist inside a single process, each performing a different task. All threads in the same process share the same memory and resources, but operate independently.
 
 **Example:** Consider a web browser:
 
-- The entire browser application is one **process**.
+- A simplified browser could be one **process**; modern browsers often use multiple processes for isolation.
 - Within this process, different **threads** are responsible for:
   - Loading and rendering a webpage.
   - Playing audio or video content.
@@ -33,5 +36,7 @@ Multithreading offers several advantages:
 - **Enhanced Performance:** Tasks can be divided into multiple threads and executed in parallel, allowing complex operations to complete more quickly and improving overall system efficiency.
 - **Improved Responsiveness:** Applications remain responsive even when one thread is busy with a specific task.
   - **Example:** A word processor enables continuous typing while another thread checks spelling in the background.
-- **Support for Concurrent (Parallel) Operations:** Multiple tasks can progress during the same period, which is particularly important in applications such as games, video editing, and real-time communication tools.
+- **Support for Concurrent Operations:** Multiple tasks can progress during the same period, which is particularly important in applications such as games, video editing, and real-time communication tools.
 - **Efficient Use of Resources:** Threads share the same memory space and resources of their parent process, requiring fewer system resources compared to creating separate processes.
+
+:::practice-question{group="questions-multiple-choice" number="7"}

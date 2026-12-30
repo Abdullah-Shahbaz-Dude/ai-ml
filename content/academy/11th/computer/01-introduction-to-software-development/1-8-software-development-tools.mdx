@@ -1,37 +1,27 @@
 ---
 title: "Software Development Tools"
 description: "Debuggers, IDEs, platforms, and source code repositories."
-order: 108
+order: 117
 ---
 
-## 1.8 Software Development Tools
+## 1.8.3 Debuggers
 
-Software development tools are programs or applications that assist in various stages of software creation. They are used to write, edit, test, debug, and manage code, ensuring that software functions correctly and efficiently.
-
-### 1.8.3 Debuggers
-
-Debuggers are tools that help developers find and fix errors (bugs) in their code. The purpose of debuggers is to allow developers to test their code and identify where errors occur. Examples include:
-
-- **GDB**: GNU Debugger for C/C++.
-- **Visual Studio Debugger**: Integrated with Visual Studio IDE.
+Debuggers help developers inspect a running program. They can stop at breakpoints, step through instructions and examine variables to locate the source of an error. GDB and Visual Studio Debugger are the examples in the book.
 
 ### 1.8.4 Integrated Development Environments (IDEs)
 
-IDEs are comprehensive software suites that provide all the tools needed for software development in one place. IDE integrates various development tools like editors, compilers, debuggers, and version control systems to streamline the development process. An IDE offers a unified interface where developers can write, test, and debug their code efficiently. Examples include:
-
-- **Visual Studio**: Popular for .NET and C++ development.
-- **PyCharm**: Preferred for Python development.
+An IDE brings editing, running, building, testing, debugging and often version-control functions into a unified environment. Visual Studio supports many .NET and C++ workflows; PyCharm is oriented toward Python.
 
 ### 1.8.5 Online and Offline Computing Platforms
 
-These platforms provide environments where developers can write, run, and test their code.
-
-- **Online Platforms**: Cloud-based platforms accessible via the internet (e.g., Repl.it, Gitpod).
-- **Offline Platforms**: Local development environments on a computer (e.g., local installations of IDEs).
+Online development environments run through internet-accessible services. The textbook mentions Repl.it and Gitpod as examples available in its edition. Offline environments are installed locally and can often work without internet access. Available features and service names can change.
 
 ### 1.8.6 Source Code Repositories
 
-Source code repositories are platforms where developers can store, manage, and track changes to their code. Repositories help in version control, allowing multiple developers to work on the same project without conflicts. Examples include:
+A repository stores source files and version history. Git records revisions and supports branching and merging; services such as GitHub and Bitbucket host repositories for collaboration. A shared repository makes conflicting edits manageable, but developers may still need to resolve merge conflicts.
 
-- **GitHub**: Popular platform for open-source projects.
-- **Bitbucket**: Used for both private and public repositories.
+![A working copy becomes a committed revision shared in a repository for review](/academy/11th/computer/01-introduction-to-software-development/figures/version-control.svg)
+
+
+
+:::practice-question{group="questions-long" number="5"}

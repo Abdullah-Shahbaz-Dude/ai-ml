@@ -6,137 +6,80 @@ order: 306
 
 ## 3.6 Commonly Used Algorithms
 
-Algorithms are essential tools in computer science and are applied to a wide range of problems, from sorting data to searching for information in large datasets. Some algorithms are foundational, serving as building blocks for more complex operations. This section explores some of the most commonly used algorithms, including sorting, searching, and graph traversal algorithms.
-
 ### 3.6.1 Sorting Algorithms
 
-Sorting algorithms are used to arrange data in a particular order, such as ascending or descending. Sorting is a fundamental operation that often serves as a prerequisite for other tasks like searching and data analysis.
+Sorting rearranges records into a desired order, such as increasing numeric values.
 
-#### 3.6.1.1 Bubble Sort
+### 3.6.1.1 Bubble Sort
 
-Bubble Sort is one of the simplest sorting algorithms. It works by repeatedly stepping through the list, comparing adjacent elements, and swapping them if they are in the wrong order. This process is repeated until the list is sorted.
+Scan adjacent pairs, swapping those in the wrong order. A left-to-right pass moves the largest remaining value to the right. Repeat until sorted; an optimized version stops early if no swaps occur.
 
-**Process:**
+![First left-to-right bubble sort pass on 5, 3, 8, 4, 2](/academy/11th/computer/03-algorithms-and-problem-solving/figures/bubble-pass.svg)
 
-- Start from the beginning of the list.
-- Compare each pair of adjacent elements.
-- Swap them if they are in the wrong order.
-- Continue the process until no more swaps are needed.
+The textbook input [5, 3, 8, 4, 2] becomes [2, 3, 4, 5, 8] after the necessary passes. Worst-case time is O(n²), optimized best-case time O(n); auxiliary space is O(1) for an in-place implementation.
 
-**Example:** Consider the list $[5,3,8,4,2]$. Bubble Sort will first compare $5$ and $3$, swap them, then move to the next pair ($5$ and $8$), and so on. After several passes through the list, the algorithm will sort the list as $[2,3,4,5,8]$.
+:::practice-question{group="questions-multiple-choice" number="7"}
 
-**Complexity:** The time complexity of Bubble Sort is $O(n^{2})$, making it inefficient for large datasets. However, it is easy to understand and implement, making it useful for educational purposes and small datasets.
+### 3.6.1.2 Selection Sort
 
-**Tidbits**
+Find the smallest item in the unsorted suffix, swap it into the first unsorted position, and advance the boundary.
 
-> While Bubble Sort is easy to implement, consider using more efficient sorting algorithms like Quick Sort or Merge Sort for larger datasets to save time and resources.
+![Selection sort on 29, 10, 14, 37, 13](/academy/11th/computer/03-algorithms-and-problem-solving/figures/selection-pass.svg)
 
-#### 3.6.1.2 Selection Sort
+The sorted result is [10, 13, 14, 29, 37]. Standard selection sort uses O(n²) comparisons, even on already sorted data, and O(1) auxiliary space. It typically performs fewer swaps than bubble sort.
 
-Selection Sort is another simple sorting algorithm. It works by selecting the smallest (or largest, depending on the desired order) element from the unsorted part of the list and swapping it with the first element of the unsorted part. This process is repeated for the remaining unsorted portion of the list.
+:::practice-question{group="questions-long" number="4"}
 
-**Process:**
 
-- Find the minimum element in the unsorted part of the list.
-- Swap it with the first unsorted element.
-- Move the boundary of the sorted and unsorted sections by one element.
-- Repeat the process for the remaining elements.
 
-**Example:** For the list $[29,10,14,37,13]$, Selection Sort will first find the smallest element, $10$, and swap it with $29$. The list becomes $[10,29,14,37,13]$. The process continues until the list is fully sorted.
-
-**Complexity:** The time complexity of Selection Sort is $O(n^{2})$. Like Bubble Sort, it is not efficient for large datasets but is straightforward to implement.
+:::practice-question{group="questions-multiple-choice" number="5"}
 
 ### 3.6.2 Search Algorithms
 
-Search algorithms are designed to find specific elements or a set of elements within a dataset. They are critical for tasks such as information retrieval, database queries, and decision-making processes.
+Searching identifies an item meeting a criterion, or reports that no such item was found.
 
-#### 3.6.2.1 Linear Search
+### 3.6.2.1 Linear Search
 
-A linear search is a straightforward method for finding an item in a list. You check each item one by one until you find what you're looking for. Here's how it works:
+Check items sequentially. On the textbook list Karachi, Lahore, Islamabad, Faisalabad, searching for Islamabad checks the first three items.
 
-1. **Start at the Beginning:** Look at the first item in the list.
-2. **Check Each Item:** Compare the item you are looking for with the current item.
-3. **Move to the Next:** If they don't match, move to the next item in the list.
-4. **Repeat:** Continue this process until you find the item or reach the end of the list.
+![Linear search for Islamabad in the list of four cities](/academy/11th/computer/03-algorithms-and-problem-solving/figures/linear-search.svg)
 
-**Example:** Suppose you have a list of city names: [Karachi, Lahore, Islamabad, Faisalabad] And you want to find out if Islamabad is in the list.
+The worst case examines n items, taking O(n) time. Linear search works even if the items are unsorted.
 
-1. Start with Karachi. Since Karachi isn't Islamabad, move to the next city.
-2. Next is Lahore. Lahore is not Islamabad, so move to the next city.
-3. Now you have Islamabad. This is the city you're looking for!
+### 3.6.2.2 Binary Search
 
-In this case, you've found Islamabad in the list. If Islamabad weren't in the list, you would check all the cities one by one and then conclude that it's not there. This method is called a linear search because you check each item in a straight line, from start to finish.
+On a sorted random-access sequence, compare the target with the middle item. If the target is lower, discard the upper half; if higher, discard the lower half. Repeat until found or the interval is empty.
 
-#### 3.6.2.2 Binary Search
+On [1, 3, 5, 7, 9, 11, 13], a target of 7 is found immediately. The book also illustrates finding 78 in a longer sequence.
 
-Binary Search is an efficient algorithm for finding an item in a sorted list. It works by repeatedly dividing the search interval in half and discarding the half where the item cannot be, until the item is found or the interval is empty.
+![Search for 78 by discarding halves after comparing 43 and 66](/academy/11th/computer/03-algorithms-and-problem-solving/figures/binary-search.svg)
 
-**Process:**
+Worst-case binary search takes O(log n) comparisons. If the data is unsorted and will be searched only once, sorting just to search may cost more than a linear scan.
 
-- Start with the middle element of the sorted list.
-- If the middle element is the target, return its position.
-- If the target is smaller than the middle element, repeat the search on the left half.
-- If the target is larger, repeat the search on the right half.
-
-**Example:** Suppose you have a sorted list $[1,3,5,7,9,11,13]$ and you are searching for a number.
-
-- Binary Search will start at the middle element ($7$) and find the target immediately.
-
-**Complexity:** The time complexity of Binary Search is $O(\log n)$, making it much faster than linear search algorithms, especially for large datasets. Figure 3.6 illustrates the binary search process, showing how the search interval is halved at each step, making the search more efficient.
-
-**Figure 3.6: Binary Search Process**
-
-**DO YOU KNOW?**
-
-> Binary Search is only effective on sorted lists. If your data isn't sorted, consider using a sorting algorithm like Merge Sort before applying Binary Search!
+:::practice-question{group="questions-long" number="2"}
 
 ### 3.6.3 Graph Algorithms
 
-Graph algorithms are used to explore and analyze graphs, which are data structures made up of nodes (vertices) connected by edges. These algorithms are essential for network analysis, route planning, and social network analysis.
+A graph consists of vertices connected by edges. Traversal visits reachable vertices from a starting vertex. Mark visited vertices to avoid repeated visits and cycles.
 
-#### 3.6.3.1 Breadth-First Search (BFS)
+### 3.6.3.1 Breadth-First Search (BFS)
 
-Breadth-First Search (BFS) is a graph traversal algorithm that explores all the nodes of a graph level by level, starting from a given node (often called the root). It uses a queue to keep track of the nodes that need to be explored.
+Use a first-in, first-out queue. Visit the start vertex, then all its unvisited immediate neighbors, then their neighbors. Mark when enqueuing to avoid duplicates.
 
-**Process:**
+![BFS visits levels of the example graph in order](/academy/11th/computer/03-algorithms-and-problem-solving/figures/bfs.svg)
 
-- Start from the root node and enqueue it.
-- Dequeue a node, process it, and enqueue all its unvisited neighbors.
-- Repeat the process until the queue is empty.
+BFS finds minimum-edge paths in an unweighted graph. In adjacency-list form, time is O(V + E) for traversing the graph.
 
-**Example:** In a social network graph, where each node represents a person and edges represent friendships, BFS can be used to find the shortest path between two people (e.g., finding the degree of separation between two users).
+### 3.6.3.2 Depth-First Search (DFS)
 
-**Complexity:** The time complexity of BFS is $O(V + E)$, where $V$ is the number of vertices and $E$ is the number of edges. This makes it efficient for exploring large graphs.
+Use a stack or recursion to follow a branch as far as possible before returning and trying another. The exact order depends on the order in which neighbors are considered.
 
-#### 3.6.3.2 Depth-First Search (DFS)
+![DFS follows each branch before returning in the example graph](/academy/11th/computer/03-algorithms-and-problem-solving/figures/dfs.svg)
 
-Depth-First Search (DFS) is another graph traversal algorithm that explores as far down a branch as possible before backtracking to explore other branches. It uses a stack to manage the nodes to be explored.
+DFS also takes O(V + E) time with adjacency lists; both methods may need O(V) additional space for visited vertices and their frontier or stack. DFS often uses less frontier space in broad trees, whereas BFS can be efficient for finding a shallow goal. Neither always uses less memory. DFS is useful in maze exploration and cycle detection.
 
-**Process:**
+:::practice-question{group="questions-multiple-choice" number="8"}
 
-- Start from the root node and push it onto the stack.
-- Pop a node, process it, and push all its unvisited neighbors onto the stack.
-- Repeat the process until the stack is empty.
 
-**Figure 3.7: Comparison of BFS and DFS**
 
-**Layers:**
-
-- Layer $0$
-- Layer $1$
-- Layer $2$
-- Layer $3$
-- Layer $4$
-- Layer $5$
-- Layer $6$
-- Layer $7$
-
-**Source Node:** Source Node
-
-**BFS Output:** $0, 1, 2, 3, 4, 5, 6, 7$
-
-**DFS Output:** $0, 1, 4, 5, 2, 6, 3, 7$
-
-**Example:** DFS can be used in solving puzzles like mazes, where the algorithm explores one possible path to the end, and if it hits a dead end, it backtracks and tries another path.
-
-**Complexity:** The time complexity of DFS is $O(V + E)$, similar to BFS. However, DFS is more memory-efficient for deep graphs, while BFS is more suited for shallow graphs.
+:::practice-question{group="questions-short-answer" number="6"}

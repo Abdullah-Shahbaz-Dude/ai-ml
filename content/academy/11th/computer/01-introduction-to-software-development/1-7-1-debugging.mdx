@@ -1,17 +1,17 @@
 ---
 title: "Debugging"
 description: "Finding and fixing bugs with debuggers, print statements, and code reviews."
-order: 10701
+order: 113
 ---
 
-## 1.7.1 Debugging
+## 1.7 Software Debugging and Testing
 
-Debugging is the process of finding and fixing bugs or errors in a software. Bugs are errors or mistakes in the software that cause it to behave unexpectedly. Identifying bugs involves observing the software's behavior and finding the source of the problem. Once identified, bugs requires making changes to the code to correct the error.
+Tests reveal whether observed behavior matches expectations. Debugging investigates why an unexpected behavior occurs and corrects its cause.
 
-**Tools and Best Practices**
+### 1.7.1 Debugging
 
-There are various tools and best practices for debugging, including:
+A bug is an error or defect that causes incorrect or unexpected software behavior. First reproduce it with a specific input. Then inspect the program's state, locate the cause, correct it and rerun the relevant tests.
 
-- **Debuggers**: Software tools that help programmers find bugs by allowing them to step through code, inspect variables, and monitor program execution.
-- **Print Statements**: Adding print statements in the code to display the values of variables at different points in the program.
-- **Code Reviews**: Having other developers review your code to spot potential errors.
+![Four debugging steps: reproduce, inspect, fix, retest](/academy/11th/computer/01-introduction-to-software-development/figures/debug-cycle.svg)
+
+A debugger can pause at breakpoints, step through execution and inspect variables. Print statements or logs can reveal values throughout execution. Code reviews help colleagues identify defects and questionable assumptions. These practices complement one another.

@@ -15,8 +15,34 @@ The **if** statement lets us make decisions based on conditions. If the conditio
 ```python
 # Syntax of if statement
 if condition:
-    # code to run if the condition is true
+    pass  # replace with code to run if true
 ```
+
+**Example: simple if**
+
+```python
+temperature = 35
+if temperature > 30:
+    print("It is a hot day")
+```
+
+### 4.1.2 if-else Statement
+
+When the condition is false, the else block provides an alternative. Indentation determines the branch body.
+
+![Decision paths](/academy/10th/computer/04-control-structures/figures/decision-branch.svg)
+
+```python
+temperature = 15
+if temperature > 30:
+    print("It is a hot day")
+else:
+    print("It is not a hot day")
+```
+
+**Output:** It is not a hot day.
+
+The book next illustrates a nested choice: one condition can contain another decision.
 
 ```python
 weather = "rainy"
@@ -38,3 +64,5 @@ Wear a raincoat
 ```
 
 **Explanation:** In this example, the code checks if the weather is rainy. If it is, it then checks if the temperature is below 15 degrees. If both conditions are true, it prints "Wear a raincoat". If the weather is rainy but the temperature is not below 15 degrees, it prints "Take an umbrella". If the weather is not rainy, it prints "Enjoy your day!".
+
+:::practice-question{group="questions-long" number="1"}

@@ -10,12 +10,14 @@ Loops help us repeat actions, making our code more efficient and easier to read.
 
 ### 4.2.1 while Loop
 
+![While loop flow](/academy/10th/computer/04-control-structures/figures/while-loop.svg)
+
 A **while** loop runs as long as a condition is true. It checks the condition before each iteration and stops running when the condition is no longer true.
 
 ```python
 # Syntax of while loop
 while condition:
-    # code to run while the condition is true
+    pass  # replace with an updating loop body
 ```
 
 **Example:** Add 1 to a number until it reaches 10.
@@ -45,12 +47,12 @@ while number < 10:
 
 ### 4.2.2 for Loop
 
-A **for** loop repeats a block of code a specific number of times. It is commonly used to iterate over a sequence (like a list, tuple, or string).
+A **for** loop iterates over the items of an iterable; with range the number of iterations is predictable. It is commonly used to iterate over a sequence (like a list, tuple, or string).
 
 ```python
 # Syntax of for loop
 for variable in sequence:
-    # code to run for each element in the sequence
+    pass  # replace with the intended action
 ```
 
 **Example:** Say "As-Salaam-Alaikum" to each friend in a list of friends.
@@ -71,6 +73,8 @@ Welcome to Moosa
 
 ### 4.2.3 range() Function
 
+![Stop endpoint excluded](/academy/10th/computer/04-control-structures/figures/range-endpoint.svg)
+
 We can use the **range()** function to generate a sequence of numbers, which is often used in **for** loops.
 
 ```python
@@ -79,6 +83,8 @@ range(stop)
 range(start, stop)
 range(start, stop, step)
 ```
+
+The stop is excluded. Start defaults to 0 and step defaults to 1; step cannot be zero.
 
 **Example:** Print first 5 whole numbers.
 
@@ -129,6 +135,8 @@ for i in range(1, 6):
 > 2. Write a Python program that prints the first 10 multiples of 3 using a **for** loop and the **range()** function.
 
 ### 4.2.4 Nested Loops
+
+![Outer and inner loop grid](/academy/10th/computer/04-control-structures/figures/nested-loop-grid.svg)
 
 Nested loops are loops inside other loops. For each iteration of the outer loop, the inner loop runs completely. We use nested loops when we need to perform repetitive tasks within tasks.
 
@@ -183,3 +191,7 @@ for i in range(1, n + 1):
 * * * *
 * * * * *
 ```
+
+**Activity check:** `range(2, 11, 2)` generates 2,4,6,8,10; `range(3, 31, 3)` generates the first ten positive multiples of 3.
+
+:::practice-question{group="questions-long" number="9"}

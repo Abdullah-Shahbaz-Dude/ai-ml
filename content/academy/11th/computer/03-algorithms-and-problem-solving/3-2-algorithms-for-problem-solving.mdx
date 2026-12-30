@@ -6,31 +6,14 @@ order: 302
 
 ## 3.2 Algorithms for Problem Solving
 
-Algorithms are step-by-step procedures for solving problems, much like a recipe provides steps for cooking a dish. Understanding algorithms is essential because they provide the logic behind software operations, allowing us to solve complex problems, optimize performance, and ensure accuracy in various applications.
-
-**DO YOU KNOW?**
-
-> The Google search engine uses a complex algorithm called PageRank to determine the relevance of web pages. This algorithm considers various factors, including the number of links to a page and the quality of those links, to rank pages in search results.
-
-**Tidbits**
-
-> When learning about algorithms, try to relate them to real-life tasks you already know.
-> This will help you understand how algorithms work and why they are important.
+Like a recipe, an algorithm specifies an ordered procedure. Its clarity, correctness and efficiency matter. A problem may have several different algorithms.
 
 ### 3.2.1 Generate-and-Test Method
 
-This method works by generating potential solutions to a problem and then testing each one to determine if it meets the required conditions. The process continues until a satisfactory solution is found or all possible solutions have been exhausted.
+Generate a candidate, test whether it satisfies the conditions and either return it or repeat. If no candidates remain, report that no solution was found. A complete finite generator can establish absence of a solution after exhaustion.
 
-The Generate-and-Test method is particularly useful in scenarios where:
+![A candidate is generated, tested, and either returned or replaced by another](/academy/11th/computer/03-algorithms-and-problem-solving/figures/generate-test.svg)
 
-- The problem space is small, making it feasible to generate and test all possible solutions.
-- There is no clear strategy for finding a solution, and an exhaustive search is necessary.
-- Heuristics or rules can be applied to reduce the number of generated solutions, making the process more efficient.
+This approach is useful when the search space is manageable or no direct construction method is known. Heuristics can reduce work, but careless pruning may discard valid solutions. The technique also occurs in puzzle solving and AI. Search systems such as Google's historically developed PageRank use algorithms for distinct tasks; ranking a page is not simply exhaustive generate-and-test.
 
-**Figure 3.2: Flowchart of the Generate and Test Method**
-
-- **GENERATOR** → Possible Solution → **TESTER** → Correct Solution → **STOP**
-
-**DO YOU KNOW?**
-
-> The Generate-and-Test method is often used in AI applications, such as game playing and problem-solving, where the solution space is large, and the best approach is to try different possibilities until one works!
+:::practice-question{group="questions-short-answer" number="2"}

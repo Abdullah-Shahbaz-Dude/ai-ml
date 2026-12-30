@@ -1,0 +1,20 @@
+---
+title: "Data Science — Long Questions Q4"
+description: "Textbook-aligned worked explanation."
+---
+
+## Solution
+
+**SQL query**
+
+```sql
+SELECT *
+FROM student
+WHERE roll_number = 15;
+```
+
+SELECT * retrieves every column; FROM student selects the table; WHERE restricts matching rows to roll_number 15. The query is read-only. If roll_number is unique, one row is returned; if not, all matching rows are returned.
+
+![Example query and result](/academy/10th/computer/05-introduction-to-data-science/figures/sql-filter.svg)
+
+The illustrated result uses fictional sample records.

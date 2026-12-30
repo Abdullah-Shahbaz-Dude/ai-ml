@@ -6,114 +6,111 @@ order: 205
 
 ## 2.5 Python Modules and Built-in Data Structures
 
-Python offers an extensive standard library that includes numerous built-in modules and data structures. A data structure refers to a particular format or method for organizing and storing data. For example, a list is a data structure that we have previously utilized. In this section, we will examine the utilization of functions, modules, and libraries within Python.
+As programs grow, reuse meaningful blocks instead of copying instructions. Functions group reusable behavior, modules organize related Python definitions, and data structures organize stored values.
 
 ### 2.5.1 Functions and Modules
 
-Functions and modules in Python are key to writing efficient and organized code. Functions allow you to encapsulate reusable blocks of code, while modules help you structure your program by grouping related functions together.
+### 2.5.1.1 Defining and Invoking Functions
 
-#### 2.5.1.1 Defining and Invoking Functions
+A function definition gives that function a name and a body. Calling it executes the body with the supplied arguments.
 
-Functions are defined using the `def` keyword, followed by the function name and parentheses which may include parameters. The body of the function contains the code to be executed and must be indented.
+![Arguments enter a function and an optional return value comes back to the caller](/academy/11th/computer/02-python-programming/figures/function-call.svg)
 
-```python
-def function_name(parameters):
-    # code to be executed
-```
 
-**Example:** Define a function to greet a person.
 
 ```python
 def greet(name):
     print("Hello", name)
 
-# Function invoking means call the function by name and perform the required task
-greet('Ali')
+greet("Ali")
 ```
 
-#### 2.5.1.2 Function Parameters and Return Values
 
-Functions can take multiple parameters and return values.
 
-**Example:** Define a function to add two numbers.
+:::practice-question{group="questions-multiple-choice" number="7"}
+
+### 2.5.1.2 Function Parameters and Return Values
+
+A parameter is the name defined in the function signature; an argument is the actual value supplied when called. A return statement sends a value back to the caller.
 
 ```python
 def add(a, b):
     return a + b
+
+print(add(15, 8))
 ```
 
-**DO YOU KNOW?**
+### 2.5.1.3 Default Parameters
 
-> You can call a function multiple times with different arguments to reuse the same code for different inputs.
+A parameter can have a default value used when the caller omits that argument. Supplying an explicit argument takes precedence over the default.
 
-#### 2.5.1.3 Default Parameters
+![Calling greet without an argument uses its default name](/academy/11th/computer/02-python-programming/figures/default-parameter.svg)
 
-Functions can have default parameter values, which are used if no argument is provided during the function call.
 
-**Example:** Define a function with a default parameter.
 
 ```python
 def greet(name="Student"):
     return "Hello, " + name + "!"
 
-print(greet())           # Output: Hello, Student!
-print(greet("Umer"))     # Output: Hello, Umer!
+print(greet())
+print(greet("Umer"))
 ```
 
-**Class Activity**
 
-Define a function that takes a list of numbers and returns the maximum value.
+
+:::practice-question{group="questions-short-answer" number="6"}
+
+**Class activity:** define a function that accepts a list of numbers and returns its maximum; decide how to handle an empty list.
 
 ### 2.5.2 Using Libraries and Modules
 
-In Python, libraries and modules are like toolboxes, full of useful tools that help you solve different problems without having to build everything from scratch. In this section, we will explain how to import and use both standard and third-party libraries in your Python programs.
+Python's standard library includes modules for common tasks. External packages may also be installed separately when needed.
 
 ### 2.5.3 Importing and Using Libraries
 
-Libraries are like pre-built toolkits that you can use without having to write all the code yourself.
-
-**Example:** Import the random library to generate random numbers.
+The import statement makes a module available to the program. The textbook uses examples of random integers, date and time, and arithmetic mean.
 
 ```python
 import random
-# Generate a random number between 1 and 10
 number = random.randint(1, 10)
-print("The random number is:", number)
-
-import datetime
-# Get the current date and time
-current_time = datetime.datetime.now()
-print("Current date and time:", current_time)
-
-import statistics
-# Calculate the mean of a list of numbers
-data = [23, 45, 67, 89, 12, 44, 56]
-mean_value = statistics.mean(data)
-print("The mean value is:", mean_value)
+print("Random number:", number)
 ```
 
-#### 2.5.3.1 Package Structure
 
-To manage large projects, you can organize modules into packages. A package is simply a directory containing related modules. For example, if you're building an e-commerce platform, you could create a package named `ecommerce` with modules like `products.py`, `customers.py`, and `orders.py`.
 
-**Example:** In `ecommerce/products.py`:
+```python
+import datetime
+current_time = datetime.datetime.now()
+print("Current date and time:", current_time)
+```
+
+
+
+```python
+import statistics
+data = [23, 45, 67, 89, 12, 44, 56]
+print("Mean:", statistics.mean(data))
+```
+
+### 2.5.3.1 Package Structure
+
+A package groups related modules under a name. In a simple e-commerce package, products.py can hold product functions, while customers.py and orders.py handle their respective responsibilities.
+
+![An ecommerce package groups products, customers and orders modules](/academy/11th/computer/02-python-programming/figures/package-tree.svg)
+
+In ecommerce/products.py:
 
 ```python
 def list_products():
     return ["Laptop", "Mobile", "Tablet"]
 ```
 
-In your main Script:
+In the main script:
 
 ```python
 from ecommerce import products
 available_products = products.list_products()
 print(available_products)
-# Output: ['Laptop', 'Mobile', 'Tablet']
 ```
 
-**Explanation:** In this case, `ecommerce` is the package, and `products.py` is the module. This structure helps you keep your code organized and manageable.
-
-**Tidbits**
-
-> Organizing your modules into packages is like organizing books into sections of a library—it makes finding and maintaining your code much easier.
+This prints the product list. A regular package has an __init__.py file; namespace packages can work without one in appropriate layouts.

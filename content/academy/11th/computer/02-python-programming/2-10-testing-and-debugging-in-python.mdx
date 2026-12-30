@@ -6,25 +6,33 @@ order: 210
 
 ## 2.10 Testing and Debugging in Python
 
-In Python programming, testing and debugging are essential practices to ensure that your code works correctly and efficiently.
-
 ### 2.10.1 Testing
 
-Testing is the process of running your code with various inputs to check if it behaves as expected. The goal is to find and fix any issues before the code is used in real-world applications.
+Testing compares observed behavior with the expected behavior for specific inputs. Debugging locates the cause of a mismatch and corrects it.
 
-#### 2.10.1.1 Types of Testing
+![Predict result, run test, compare, correct and retest](/academy/11th/computer/02-python-programming/figures/testing-loop.svg)
 
-- **Unit Testing**: Tests individual parts of the code (like functions or classes) in isolation. Python's `unittest` module is commonly used for this.
-- **Integration Testing**: Checks how different parts of the code work together.
-- **Functional Testing**: Validates that the software behaves as expected from the user's perspective.
-- **Regression Testing**: Ensures that new changes don't break existing functionality.
+### 2.10.1.1 Types of Testing
+
+Unit tests check an individual function or class in isolation; Python's unittest module provides a standard framework. Integration tests check components working together. Functional tests check user-facing requirements. Regression tests detect unintended changes to previously working behavior. These categories can overlap.
+
+For a simple addition function, test ordinary inputs and edge cases:
+
+```python
+def add(a, b):
+    return a + b
+
+assert add(15, 8) == 23
+assert add(0, 0) == 0
+assert add(-4, 3) == -1
+```
+
+Assertions are a small illustration, not a substitute for a full test suite.
 
 ### 2.10.1.2 Debugging
 
-Debugging is the process of finding and fixing errors (bugs) in your code. It involves identifying the root cause of problems and making the necessary changes.
+Reproduce a failure, identify its root cause, make a targeted change and rerun relevant tests.
 
 ### 2.10.1.3 Common Debugging Techniques
 
-- **Print Statements**: Adding print statements to check the values of variables at different stages of the code.
-- **Debugging Tools**: Using tools like `pdb` (Python Debugger) to step through the code, inspect variables, and understand the flow of execution.
-- **Error Messages**: Reading and interpreting error messages to locate the source of the problem.
+Print statements can display the values of variables at important steps. A dedicated debugger such as pdb can pause execution and inspect state. Read error messages and tracebacks from the reported location, then trace the cause through the preceding execution. A passing set of tests increases confidence but cannot prove that every possible defect is absent.

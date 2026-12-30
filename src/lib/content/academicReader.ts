@@ -1,5 +1,5 @@
-// Only the Physics chapters included in this reviewed release candidate get
-// the new generic guided reader or newly expanded chapter-question routes.
+// Only reviewed release chapters get the generic guided reader or expanded
+// chapter-question routes.
 // Other chapters and subjects keep their existing reader/routes.
 const releasePhysicsModules: Record<string, ReadonlySet<string>> = {
   "9th": new Set(["physical-quantities-and-measurements","kinematics","dynamics","turning-effects-of-force","work-energy-and-power","mechanical-properties-of-matter","thermal-properties-of-matter","magnetism","nature-of-science"]),
@@ -8,9 +8,7 @@ const releasePhysicsModules: Record<string, ReadonlySet<string>> = {
   "12th": new Set(["thermal-physics","simple-harmonic-motion","physical-optics","electrostatics","alternating-current","quantum-physics","nuclear-and-particle-physics","medical-physics","space-and-environment"]),
 };
 
-// The separately reviewed Class 12 Mathematics book is the only additional
-// non-Physics subject enabled in this release; all Physics chapters now use
-// the reviewed reader.
+// The separately reviewed Class 12 Mathematics book remains enabled.
 const releaseMath12Modules = new Set([
   "graphical-representation-of-functions", "further-differentiation",
   "integration", "differential-equations", "analytical-geometry", "conic-section",
@@ -18,8 +16,14 @@ const releaseMath12Modules = new Set([
   "solution-of-trigonometric-equations", "vector-valued-functions-and-their-differentiations",
 ]);
 
+const releaseComputerModules: Record<string, ReadonlySet<string>> = {
+  "10th": new Set(["operating-systems","system-recovery","introduction-to-python","control-structures","introduction-to-data-science","introduction-to-ai-ml","applications-of-ai","digital-entrepreneurship"]),
+  "11th": new Set(["introduction-to-software-development","python-programming","algorithms-and-problem-solving","computational-structures","data-analytics","emerging-technologies","legal-and-ethical-aspects-of-computing-system","online-research-and-digital-literacy","entrepreneurship-in-digital-age"]),
+};
+
 export function isNationalBoardReader(grade: string, subject: string, module: string) {
   const slug = module.replace(/^\d+-/, "");
   if (subject === "math" && grade === "12th") return releaseMath12Modules.has(slug);
+  if (subject === "computer") return !!releaseComputerModules[grade]?.has(slug);
   return subject === "physics" && !!releasePhysicsModules[grade]?.has(slug);
 }

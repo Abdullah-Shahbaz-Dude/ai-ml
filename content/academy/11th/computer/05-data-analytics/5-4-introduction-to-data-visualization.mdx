@@ -6,48 +6,50 @@ order: 504
 
 ## 5.4 Introduction to Data Visualization
 
-Data visualization is the process of representing data in a visual format, such as graphs or charts. It helps us to quickly identify patterns, trends, and insights from the data.
+Visualizations make patterns and comparisons easier to see. Pick a chart suited to the question and avoid misleading scales or decorative effects.
+
+:::practice-question{group="questions-multiple-choice" number="6"}
 
 ### 5.4.1 Types of Visualizations
 
-Data visualization is a powerful way to understand complex information. Different types of visualizations serve various purposes, making it easier to interpret and analyze data. Below are some common types of visualizations explained in detail:
+### 5.4.1.1 Bar Charts
 
-#### 5.4.1.1 Bar Charts
+Compare categories with separate bars. Use an appropriate common baseline (normally zero) and consistent units. The book illustrates product sales across groups.
 
-Bar charts are ideal for comparing different categories. Each bar represents a category, and the height (or length) of the bar indicates the value associated with that category.
+![Grouped bar chart comparing the source sales patterns of two products](/academy/11th/computer/05-data-analytics/figures/bar-sales.svg)
 
-**Example:** Imagine you want to compare the sales figures for different products in a store. A bar chart can visually represent this data.
+### 5.4.1.2 Line Graphs
 
-**Figure 5.1: A bar chart showing sales figures of different products**
+Plot observations in chronological or another meaningful order and connect them, such as temperature observations during a day. Lines help reveal changes and trends; they do not supply new measurements between points.
 
-#### 5.4.1.2 Line Graphs
+![Illustrative recreation of the textbook temperature pattern over time](/academy/11th/computer/05-data-analytics/figures/temperature-line.svg)
 
-Line graphs are used to show trends over time. They plot data points and connect them with a line, making it easy to observe changes.
+### 5.4.1.3 Histograms
 
-**Example:** If you track the temperature over a week, a line graph will show how the temperature rises and falls each day.
+A histogram summarizes the distribution of numerical observations across intervals. Bars touch because bins cover adjacent ranges. With equal-width bins, heights indicate frequency; for unequal widths, use frequency density so area represents frequency. This illustration uses equal-width bins to show the source frequency pattern.
 
-**Figure 5.2: Line graph showing temperature changes over time**
+![Histogram with touching equal-width score bins and frequency heights](/academy/11th/computer/05-data-analytics/figures/histogram.svg)
 
-#### 5.4.1.3 Histograms
+### 5.4.1.4 Scatterplots
 
-Histograms are used to show the distribution of a dataset. They group data into bins or intervals, allowing you to see how frequently values occur within those ranges.
+Each point represents paired observations of two numerical variables. A scatterplot can reveal an association such as study hours and examination scores, but it does not establish cause and effect.
 
-**Example:** If you want to analyze how students performed in math exam, a histogram can show the distribution of scores.
+![Illustrative study-hours and score scatter, based on the source graph pattern](/academy/11th/computer/05-data-analytics/figures/study-scatter.svg)
 
-**Figure 5.3: Example of a Histogram showing the distribution of exam scores**
+### 5.4.1.5 Boxplots
 
-#### 5.4.1.4 Scatterplots
+A box represents the first and third quartiles; the median divides the box. Whiskers summarize spread under a specified convention, commonly extending to extreme points within 1.5 times the interquartile range. Additional points can be shown as potential outliers. The textbook compares three classes; this visual is an illustrative recreation of the pattern, not a recovered raw dataset.
 
-Scatterplots are used to display the relationships between two variables. Each point on the graph represents an observation, and the position indicates values for both variables.
+![Three illustrative class score boxplots compare center, spread and potential outliers](/academy/11th/computer/05-data-analytics/figures/boxplot.svg)
 
-**Example:** A scatterplot can be used to explore the relationship between the number of hours studied and exam scores.
 
-**Figure 5.4: Scatterplot showing the relationship between hours studied and exam scores**
 
-#### 5.4.1.5 Boxplots
+:::practice-question{group="questions-short-answer" number="3"}
 
-Boxplots, or whisker plots, summarize data distribution by displaying the median, quartiles, and potential outliers. They provide a visual summary of data variability and spread.
 
-**Example:** A boxplot can be used to compare the exam scores of different classes to see which class performed better overall.
 
-**Figure 5.5: A Boxplot showing class scores performance of three classes**
+:::practice-question{group="questions-short-answer" number="4"}
+
+
+
+:::practice-question{group="questions-long" number="3"}

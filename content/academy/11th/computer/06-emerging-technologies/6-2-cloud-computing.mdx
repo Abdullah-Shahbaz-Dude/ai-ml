@@ -6,88 +6,86 @@ order: 602
 
 ## 6.2 Cloud Computing
 
-Cloud computing is a model that allows easy and convenient access to computing resources like servers, storage, and applications over the internet. These resources can be quickly provided and released with minimal management effort or service provider interaction. Cloud computing is like having a powerful computer that you can access over the internet. Instead of buying and maintaining your own expensive computers and storage devices, you can use cloud services to store data, run applications, and manage your computing needs. This makes it easier and cheaper to get things done, as you can use as much or as little of the service as you need, and you only pay for what you use. It is like renting a supercomputer that you can use whenever you need it, from anywhere in the world.
+Instead of maintaining every computing resource locally, a user can obtain network-accessible capacity from a cloud provider. Services can include storage, applications and computing power.
+
+![A laptop accesses remote computing and storage through a network](/academy/11th/computer/06-emerging-technologies/figures/cloud-access.svg)
 
 ### 6.2.1 Basic Concepts of Cloud Computing
 
-Cloud computing encompasses several basic concepts that are foundational to its functionality and benefits.
+### 6.2.1.1 Virtualization
 
-#### 6.2.1.1 Virtualization
+Virtualization allows one physical machine to host separate virtual machines, each with its own operating environment, using a hypervisor or other virtualization mechanism. Some cloud services also use other isolation methods.
 
-Virtualization is a technology that allows a single physical machine to run multiple virtual machines. It is like having a magic trick that lets one physical computer act, like many separate computers. Imagine you have a single powerful computer, but with virtualization, you can create several "virtual" computers inside it. Each of these virtual computers can run its own operating system and applications as if they were independent machines.
+![Three virtual machines share a physical host](/academy/11th/computer/06-emerging-technologies/figures/virtualization.svg)
 
-#### 6.2.1.2 Scalability and Elasticity
+### 6.2.1.2 Scalability and Elasticity
 
-Scalability and elasticity are important concepts in cloud computing that help manage resources efficiently.
+Scalability is capacity to handle larger workloads by adding or improving resources. Elasticity is the ability to adjust resources up and down in response to demand, often automatically. A shop's website may experience increased traffic during Eid or an Independence Day sale, requiring more instances temporarily.
 
-**Scalability** means you can add more resources when you need them. For example, imagine you run an online store that usually has a steady number of visitors. However, during busy times like Eid or 14th August sales, you get a huge spike in traffic. With scalability, you can add more servers to handle this increased traffic, ensuring your website runs smoothly without slowing down or crashing.
+![A normal workload and a temporary peak with additional computing instances](/academy/11th/computer/06-emerging-technologies/figures/elastic-servers.svg)
 
-**Elasticity** refers to the ability of a cloud system to automatically scale resources, such as computing power, storage, or network bandwidth, up or down based on current demand. Such as if an e-commerce website experiences a surge in traffic during a sale, a cloud platform can automatically allocate more servers to handle the load, and scale back down afterward.
+### 6.2.1.3 On-Demand Access
 
-#### 6.2.1.3 On-Demand Access
+On-demand access means requesting available resources through the cloud service when needed without a long manual provisioning process. For example, a school project may need additional storage. This differs from elasticity, which describes matching allocated resources to changing demand.
 
-On-demand access means that you can use computing resources whenever you need them, without waiting for a long setup process. This is like being able to turn on a tap to get water whenever you want, instead of having to dig a well first.
-
-**Example:** Imagine you are working on a school project and suddenly need extra storage space to save your files. With on-demand access, you can instantly rent additional storage from a cloud provider and start using it right away. This saves time and effort, allowing you to focus on your project instead of worrying about storage.
+:::practice-question{group="questions-short-answer" number="7"}
 
 ### 6.2.2 Types of Cloud Services
 
-There are different types of cloud services that cater to various needs. Cloud services are typically categorized into three main types: Infrastructure as a Service (IaaS), Platform as a Service (PaaS), and Software as a Service (SaaS). Each type offers different levels of control, flexibility, and management.
+IaaS, PaaS and SaaS describe different responsibilities between customer and service provider.
 
-#### 6.2.2.1 Infrastructure as a Service (IaaS)
+![Different cloud service layers shift responsibility from the customer to the provider](/academy/11th/computer/06-emerging-technologies/figures/cloud-services.svg)
 
-IaaS offers basic computing infrastructure such as servers, storage, and networking on a pay-as-you-go basis. Users have control over the operating systems, applications, and storage, but not the underlying physical infrastructure.
+### 6.2.2.1 Infrastructure as a Service (IaaS)
 
-**Example:** Amazon Web Services (AWS) allows users to rent virtual servers to run their applications. Microsoft Azure and Google Compute Engine are other popular IaaS providers.
+The provider manages physical infrastructure and exposes resources such as virtual machines, networks and storage. The customer generally manages the guest operating system, application and relevant settings. Textbook examples include AWS virtual servers, Azure and Google Compute Engine.
 
-#### 6.2.2.2 Platform as a Service (PaaS)
+### 6.2.2.2 Platform as a Service (PaaS)
 
-PaaS offers a complete development and deployment environment in the cloud. It includes infrastructure (servers, storage, and networking), middleware, development tools, and management services. Developers can focus on coding and deploying applications without managing the hardware and software layers.
+The provider manages the infrastructure and platform/runtime support; developers focus on code and deployment. The book mentions Google App Engine, Azure App Service and Heroku as illustrative services rather than current pricing claims.
 
-**Example:** Google App Engine allows developers to build and deploy applications using a variety of programming languages. Other examples include Microsoft Azure App Services and Heroku.
+:::practice-question{group="questions-multiple-choice" number="6"}
 
-#### 6.2.2.3 Software as a Service (SaaS)
+### 6.2.2.3 Software as a Service (SaaS)
 
-SaaS provides access to software applications that are hosted and managed by the service provider. Users simply subscribe to the service and use it over the internet. This model is convenient for end-users as it requires no hardware management or software updates.
+The provider hosts and manages the application, which users access as a service. The book gives Google Workspace, Microsoft Office 365 and Salesforce as examples. Customers still need responsible configuration and access management.
 
-**Figure 6.1:** Types of Cloud Services
-
-- IaaS: servers, storage, networking
-- PaaS: development and deployment environment
-- SaaS: hosted applications such as Gmail and Google Drive
-
-**Example:** Google Workspace (formerly G Suite) includes applications like Gmail, Google Docs, and Google Drive. Other examples are Microsoft Office 365 and Salesforce.
+:::practice-question{group="questions-long" number="2"}
 
 ### 6.2.3 Cloud Deployment Models
 
-Cloud deployment models define how cloud services are made available and used. Each model offers different levels of control, security, and flexibility. The main cloud deployment models are Public, Private, Hybrid, and Multi-Cloud.
+Deployment models describe who can use the environment and how services are arranged, rather than which software service layer is provided.
 
-#### 6.2.3.1 Public Cloud
+![Public, private, hybrid and multi-cloud arrangements involve different shared or dedicated resources](/academy/11th/computer/06-emerging-technologies/figures/deployment-models.svg)
 
-A public cloud is a cloud service offered over the internet that is shared among multiple organizations. It is managed by a third-party cloud service provider.
+### 6.2.3.1 Public Cloud
 
-**Example:** Amazon Web Services (AWS) is a popular public cloud provider. Businesses of all sizes can use AWS to access computing resources like virtual servers and storage without having to manage the physical hardware themselves.
+A provider offers cloud capacity for multiple customers, usually with logical isolation. This can reduce ownership overhead and allow flexible scaling.
 
-#### 6.2.3.2 Private Cloud
+### 6.2.3.2 Private Cloud
 
-A private cloud is a cloud environment used exclusively by one organization. It can be hosted on-premises or by a third-party provider, but it is not shared with other organizations.
+A cloud environment is dedicated to one organization, either on premises or hosted by a third party. A bank may choose dedicated infrastructure for some workloads, subject to governance and security requirements.
 
-**Example:** A large bank may use a private cloud to handle sensitive customer data securely. This private cloud can be hosted within the bank's own data centers or managed by a third-party provider, but only the bank has access to it.
+### 6.2.3.3 Hybrid Cloud
 
-#### 6.2.3.3 Hybrid Cloud
+Connect distinct public and private cloud environments so workloads or data can move or work together as appropriate. A company might keep a sensitive workload in its private environment and use public services for suitable web-facing demand.
 
-A hybrid cloud combines public and private clouds, allowing data and applications to be shared between them. This model provides greater flexibility and control.
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-**Example:** A company may use a public cloud for everyday operations and a private cloud for sensitive data. During busy periods, they can move less sensitive data and applications to the public cloud to handle increased load, while keeping critical data secure in the private cloud.
+### 6.2.3.4 Multi-cloud
 
-#### 6.2.3.4 Multi-cloud
+Use more than one cloud provider, for example different providers for hosting, enterprise applications and analytics. Multi-cloud may reduce reliance on one provider, but increases integration and management complexity.
 
-A multi-cloud model is a cloud computing strategy where an organization uses services from multiple cloud providers, such as AWS, Microsoft Azure, and Google Cloud simultaneously to meet different business or technical needs.
+The exercise also mentions a community cloud: shared by organizations with common requirements or concerns, such as a consortium of research institutions.
 
-**Example:** A global retail company uses Amazon Web Services (AWS) to host its e-commerce website due to its robust global content delivery and scalability, Microsoft Azure for running its internal enterprise applications like ERP and productivity tools, and Google Cloud Platform (GCP) for advanced data analytics and machine learning services.
+:::practice-question{group="questions-multiple-choice" number="2"}
 
 ### 6.2.4 Comparing Deployment Models
 
-Each cloud deployment model has its own advantages and disadvantages, depending on the specific needs and goals of the organization.
+Public cloud offers shared provider capacity; private cloud offers dedicated organizational control; hybrid joins public and private environments; multi-cloud uses several providers; community cloud serves a defined shared community. Security and costs depend on actual implementation, configuration, compliance and workload rather than being automatically better or worse for any one model.
 
-- **Comparison:** Public clouds are cost-effective but less secure. Private clouds are more secure but expensive. Hybrid clouds offer flexibility, while multi-clouds provide resilience.
+:::practice-question{group="questions-long" number="1"}
+
+
+
+:::practice-question{group="questions-long" number="5"}

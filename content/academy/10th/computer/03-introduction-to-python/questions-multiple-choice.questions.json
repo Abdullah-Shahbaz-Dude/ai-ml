@@ -4,101 +4,261 @@
       "number": 1,
       "statement": "Which of the following steps is NOT part of the basic programming process?",
       "parts": [
-        { "label": "a", "text": "Write Code" },
-        { "label": "b", "text": "Compile/Interpret" },
-        { "label": "c", "text": "Execute" },
-        { "label": "d", "text": "Ignore Errors" }
-      ]
+        {
+          "label": "a",
+          "text": "Write Code"
+        },
+        {
+          "label": "b",
+          "text": "Compile/Interpret"
+        },
+        {
+          "label": "c",
+          "text": "Execute"
+        },
+        {
+          "label": "d",
+          "text": "Ignore Errors"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-1.svg",
+        "alt": "Recognize the programming steps: Write → run → check — Choose the exception"
+      }
     },
     {
       "number": 2,
       "statement": "What should you do when installing Python to run it from the command line more easily?",
       "parts": [
-        { "label": "a", "text": "Uncheck \"Add Python to PATH\"" },
-        { "label": "b", "text": "Choose a different IDE" },
-        { "label": "c", "text": "Check \"Add Python to PATH\"" },
-        { "label": "d", "text": "Install only the IDE" }
-      ]
+        {
+          "label": "a",
+          "text": "Uncheck \"Add Python to PATH\""
+        },
+        {
+          "label": "b",
+          "text": "Choose a different IDE"
+        },
+        {
+          "label": "c",
+          "text": "Check \"Add Python to PATH\""
+        },
+        {
+          "label": "d",
+          "text": "Install only the IDE"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-2.svg",
+        "alt": "Python executable at command line: python --version — Setup choice"
+      }
     },
     {
       "number": 3,
       "statement": "What will be the output of: print(10 // 3)?",
       "parts": [
-        { "label": "a", "text": "3.333" },
-        { "label": "b", "text": "3" },
-        { "label": "c", "text": "1" },
-        { "label": "d", "text": "4" }
-      ]
+        {
+          "label": "a",
+          "text": "3.333"
+        },
+        {
+          "label": "b",
+          "text": "3"
+        },
+        {
+          "label": "c",
+          "text": "1"
+        },
+        {
+          "label": "d",
+          "text": "4"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-3.svg",
+        "alt": "Predict floor division: print(10 // 3) — Output?"
+      }
     },
     {
       "number": 4,
       "statement": "What does the input() function return?",
       "parts": [
-        { "label": "a", "text": "Integer" },
-        { "label": "b", "text": "Float" },
-        { "label": "c", "text": "String" },
-        { "label": "d", "text": "Boolean" }
-      ]
+        {
+          "label": "a",
+          "text": "Integer"
+        },
+        {
+          "label": "b",
+          "text": "Float"
+        },
+        {
+          "label": "c",
+          "text": "String"
+        },
+        {
+          "label": "d",
+          "text": "Boolean"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-4.svg",
+        "alt": "What type does input return?: value = input(\"…\") — Type?"
+      }
     },
     {
       "number": 5,
       "statement": "Which operator has the highest precedence in Python?",
       "parts": [
-        { "label": "a", "text": "Addition (+)" },
-        { "label": "b", "text": "Multiplication (*)" },
-        { "label": "c", "text": "Exponentiation (**)" },
-        { "label": "d", "text": "Parentheses ()" }
-      ]
+        {
+          "label": "a",
+          "text": "Addition (+)"
+        },
+        {
+          "label": "b",
+          "text": "Multiplication (*)"
+        },
+        {
+          "label": "c",
+          "text": "Exponentiation (**)"
+        },
+        {
+          "label": "d",
+          "text": "Parentheses ()"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-5.svg",
+        "alt": "Compare operator precedence: +   *   **   () — Highest?"
+      }
     },
     {
       "number": 6,
       "statement": "What is the result of 5 > 3 and 2 < 1?",
       "parts": [
-        { "label": "a", "text": "True" },
-        { "label": "b", "text": "False" },
-        { "label": "c", "text": "Error" },
-        { "label": "d", "text": "None" }
-      ]
+        {
+          "label": "a",
+          "text": "True"
+        },
+        {
+          "label": "b",
+          "text": "False"
+        },
+        {
+          "label": "c",
+          "text": "Error"
+        },
+        {
+          "label": "d",
+          "text": "None"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-6.svg",
+        "alt": "Evaluate two conditions: 5 > 3 and 2 < 1 — Result?"
+      }
     },
     {
       "number": 7,
       "statement": "What does the += operator do?",
       "parts": [
-        { "label": "a", "text": "Adds two numbers" },
-        { "label": "b", "text": "Compares values" },
-        { "label": "c", "text": "Adds and assigns" },
-        { "label": "d", "text": "Multiplies values" }
-      ]
+        {
+          "label": "a",
+          "text": "Adds two numbers"
+        },
+        {
+          "label": "b",
+          "text": "Compares values"
+        },
+        {
+          "label": "c",
+          "text": "Adds and assigns"
+        },
+        {
+          "label": "d",
+          "text": "Multiplies values"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-7.svg",
+        "alt": "Interpret augmented assignment: x += 2 — Behavior?"
+      }
     },
     {
       "number": 8,
       "statement": "Which function converts a string to an integer?",
       "parts": [
-        { "label": "a", "text": "str()" },
-        { "label": "b", "text": "int()" },
-        { "label": "c", "text": "float()" },
-        { "label": "d", "text": "input()" }
-      ]
+        {
+          "label": "a",
+          "text": "str()"
+        },
+        {
+          "label": "b",
+          "text": "int()"
+        },
+        {
+          "label": "c",
+          "text": "float()"
+        },
+        {
+          "label": "d",
+          "text": "input()"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-8.svg",
+        "alt": "Convert a numeric string: \"25\" — Function?"
+      }
     },
     {
       "number": 9,
-      "statement": "What is the output of the below code: age = 25; print(\"Age:\", age)?",
+      "statement": "What is the output of the below code? age = 25; print(\" Age : \", age)",
       "parts": [
-        { "label": "a", "text": "Age: 25" },
-        { "label": "b", "text": "25" },
-        { "label": "c", "text": "Age" },
-        { "label": "d", "text": "age" }
-      ]
+        {
+          "label": "a",
+          "text": "Age: 25"
+        },
+        {
+          "label": "b",
+          "text": "25"
+        },
+        {
+          "label": "c",
+          "text": "Age"
+        },
+        {
+          "label": "d",
+          "text": "age"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-9.svg",
+        "alt": "Predict printed output: age = 25; print(\" Age : \", age) — Output?"
+      }
     },
     {
       "number": 10,
       "statement": "Which symbol is used for comments in Python?",
       "parts": [
-        { "label": "a", "text": "//" },
-        { "label": "b", "text": "/*" },
-        { "label": "c", "text": "#" },
-        { "label": "d", "text": "--" }
-      ]
+        {
+          "label": "a",
+          "text": "//"
+        },
+        {
+          "label": "b",
+          "text": "/*"
+        },
+        {
+          "label": "c",
+          "text": "#"
+        },
+        {
+          "label": "d",
+          "text": "--"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/03-introduction-to-python/figures/questions-multiple-choice-10.svg",
+        "alt": "Identify comment syntax: //    /*    #    -- — Which one?"
+      }
     }
   ]
 }

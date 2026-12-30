@@ -5,14 +5,13 @@ description: "Issues when two variables reference the same list."
 
 ## Solution
 
-If two variables refer to the **same** list, a change made through one name also appears through the other. Insertion, deletion, or replacement is not copied; both names point to one object in memory. This can cause unexpected results when you meant to keep an independent copy.
+Assignment of one list to another variable does not copy it. If both names refer to the same mutable list, a change through one is visible through the other.
 
 ```python
-party_list = ["Invite friends", "Buy decorations", "Buy snacks"]
-another_list = party_list
-another_list.remove("Buy snacks")
-print(party_list)
-# Output: ['Invite friends', 'Buy decorations']
+a = [1, 2]
+b = a
+b.append(3)
+print(a)
 ```
 
-`another_list` does not create a new list. After `remove()`, `party_list` is also changed. To avoid this, make a copy, for example `another_list = party_list.copy()`, before modifying.
+The result is [1, 2, 3]. To create a shallow independent list, use b = a.copy(); nested mutable elements can still be shared.

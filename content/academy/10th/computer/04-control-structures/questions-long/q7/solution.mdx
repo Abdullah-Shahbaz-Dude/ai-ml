@@ -1,0 +1,22 @@
+---
+title: "Control Structures — Long Questions Q7"
+description: "Textbook-aligned worked Python explanation."
+---
+
+## Solution
+
+### Program (both parts)
+
+```python
+import random
+import statistics
+values = []
+for i in range(5):
+    values.append(random.randint(1, 20))
+print(values)
+print("Mean:", statistics.mean(values))
+```
+
+randint includes both endpoints, so each value is between 1 and 20; repeated values are allowed. Five calls append five numbers. The mean depends on the generated values. For an example sample [4, 7, 9, 13, 17], mean is 50/5 = 10.
+
+![Random and statistics workflow](/academy/10th/computer/04-control-structures/figures/library-workflow.svg)

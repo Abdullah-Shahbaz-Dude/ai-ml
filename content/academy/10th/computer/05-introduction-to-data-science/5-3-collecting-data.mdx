@@ -4,7 +4,7 @@ description: "Data collection methods, sources, data quality, and avoiding bias.
 order: 503
 ---
 
-## 5.3 Collecting Data
+## 5.2.2 Collecting Data
 
 Once we understand the problem and set clear goals, the next step in DSLC is to collect the required data. Data is like raw material, and we must gather the right kind of data before we can clean, store, or analyze it.
 
@@ -15,6 +15,8 @@ Step 2 is about collecting information that can help us answer these questions. 
 1. Data collection methods
 2. Where to collect data from (sources)
 3. How to make sure it is useful and fair (data quality)
+
+![Survey, sensor and software collection tools](/academy/10th/computer/05-introduction-to-data-science/figures/collection-devices.svg)
 
 ### (i) Methods of Data Collection
 
@@ -35,7 +37,7 @@ Surveys are the easiest and most common method. We ask people questions and reco
 
 **APIs and Online Sources:**
 
-Application Programmer Interfaces (APIs) allow software to collect data from websites or applications automatically.
+Application Programming Interfaces (APIs) allow software to collect data from websites or applications automatically.
 
 **Example:** A school may use an attendance API to pull daily attendance data into a report (used more by developers).
 
@@ -49,7 +51,7 @@ Internet of Things (IoT) devices like smartwatches, water dispensers, or tempera
 
 **Web Scraping:**
 
-It is the process of programmatically collecting public data from websites.
+Web scraping is programmatically extracting data from a webpage. Only use authorized/permitted sources, respect access restrictions, and avoid collecting personal data. For classroom exercises use a supplied sample page or dataset.
 
 **Example:** A business student may extract prices of snacks from online stores to compare them with school canteen prices.
 
@@ -66,6 +68,8 @@ Not all data is useful. We must choose **reliable, accurate, and relevant** sour
 **Example:** If we want to know favorite snacks of students in 2025, we should avoid using a survey done in 2020.
 
 > **Tidbit:** Always collect fresh and problem-related data.
+
+![Sampling and bias](/academy/10th/computer/05-introduction-to-data-science/figures/sample-bias.svg)
 
 ### (iii) Assessing Data Quality and Bias
 
@@ -88,7 +92,7 @@ Not all data is useful. We must choose **reliable, accurate, and relevant** sour
 > **Instructions:**
 > 1. **Design Your Survey:** Think of 3 to 5 questions to ask your classmates.
 > 2. **Prepare to Collect Responses:** Choose a method (e.g., paper based or Google online form).
-> 3. **Collect Data:** Ask at least 5 classmates to answer your survey and write down their responses clearly.
+> 3. **Collect Data:** Ask at least 5 consenting classmates to answer a harmless survey, without collecting names or sensitive information. Record only relevant responses.
 > 4. **Store the Data:**
 >    - If you are using paper, keep it neat and organized in columns.
 >    - If using digital tools, save the file with a clear name like `FreeTime_YourName.xlsx`.
@@ -99,3 +103,5 @@ Not all data is useful. We must choose **reliable, accurate, and relevant** sour
 > - There are different methods of data collection such as surveys, APIs, sensors, and web scraping.
 > - We should always check for data quality and fairness (bias) before moving to the next step.
 > - Data that is incomplete or biased can lead to wrong decisions.
+
+:::practice-question{group="questions-short-answer" number="2"}

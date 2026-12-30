@@ -6,24 +6,56 @@ order: 606
 
 ## 6.6 Future Trends and Innovations
 
-Emerging technologies continue to evolve, with future trends and innovations shaping the landscape of cloud computing and blockchain. This section explores some of the most promising advancements in these fields, highlighting how they are transforming our technological ecosystem.
+Cloud computing and blockchain continue to develop. Two major cloud approaches highlighted by the book are edge computing and serverless architectures.
 
 ### 6.6.1 Evolving Technologies in Cloud Computing
 
-Cloud computing is advancing with new technologies that enhance its capabilities and applications, making it more efficient, scalable, and accessible.
+### 6.6.1.1 Edge Computing
 
-#### 6.6.1.1 Edge Computing
+Edge computing processes data nearer its source, instead of sending every measurement to a distant data center. This reduces network travel time and can lower bandwidth use and dependence on a continuous connection. Edge devices have limited resources and still need reliable maintenance and security.
 
-Edge computing brings processing power closer to data sources, reducing latency and improving efficiency. Instead of relying solely on centralized data centers, edge computing processes data at the "edge" of the network, near the data source. This approach minimizes the time it takes for data to travel, leading to faster decision-making and real-time data processing.
+The textbook's example is autonomous vehicles: cameras and sensors generate data, local computing supports time-sensitive interpretation, and the remote cloud may support non-time-critical updates. This is a conceptual illustration, not a vehicle control design or safety guarantee.
 
-**Example:** In autonomous vehicles, edge computing allows data from sensors and cameras to be processed locally in the vehicle, enabling quick responses to changing road conditions and enhancing safety.
+![Vehicle sensor data can be processed nearby instead of waiting for a remote round trip](/academy/11th/computer/06-emerging-technologies/figures/edge-processing.svg)
 
-**Tidbits**
 
-> Edge computing is especially beneficial for applications requiring real-time processing and low latency, such as smart cities, healthcare monitoring, and industrial automation.
 
-#### 6.6.1.2 Serverless Architectures
+:::practice-question{group="questions-multiple-choice" number="1"}
 
-Serverless architectures allow developers to build and deploy applications without managing servers, enhancing scalability and reducing operational complexity. In a serverless model, cloud providers automatically allocate resources as needed, and developers only pay for the actual usage of computing resources.
 
-**Example:** Amazon Web Services (AWS) Lambda is a serverless computing service that lets developers run code without provisioning or managing servers. This enables developers to focus on writing code and building applications rather than managing infrastructure.
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+
+
+:::practice-question{group="questions-short-answer" number="6"}
+
+
+
+:::practice-question{group="questions-long" number="3"}
+
+### 6.6.1.2 Serverless Architectures
+
+Serverless does not mean there are no servers. The provider manages underlying infrastructure and can allocate computing resources when work arrives. Developers concentrate on code, events and application logic rather than provisioning individual servers.
+
+![An application event invokes managed provider computing resources](/academy/11th/computer/06-emerging-technologies/figures/serverless-event.svg)
+
+AWS Lambda is the textbook example. Serverless can reduce operational effort and may reduce costs when workloads are intermittent; it can also introduce latency from cold starts, execution limits, dependency and pricing tradeoffs. Applications must still be designed and secured responsibly.
+
+:::practice-question{group="questions-short-answer" number="4"}
+
+
+
+:::practice-question{group="questions-short-answer" number="5"}
+
+
+
+:::practice-question{group="questions-multiple-choice" number="7"}
+
+
+
+:::practice-question{group="questions-multiple-choice" number="9"}
+
+
+
+:::practice-question{group="questions-long" number="4"}

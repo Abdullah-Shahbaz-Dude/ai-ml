@@ -19,11 +19,35 @@ In Python programming, testing and debugging are essential practices to ensure t
 - **Functional Testing:** Validates that the software behaves as expected from the user's perspective.
 - **Regression Testing:** Ensures that new changes don't affect existing functionality.
 
+**Example: unit test the add function**
+
+```python
+import unittest
+
+def add(a, b):
+    return a + b
+
+class TestAdd(unittest.TestCase):
+    def test_positive(self):
+        self.assertEqual(add(2, 3), 5)
+    def test_cancel(self):
+        self.assertEqual(add(-1, 1), 0)
+
+suite = unittest.defaultTestLoader.loadTestsFromTestCase(TestAdd)
+unittest.TextTestRunner().run(suite)
+```
+
+Both tests pass when add is implemented correctly. This checks two cases, not every possible input.
+
 ### 4.5.2 Debugging
+
+![Testing and debugging cycle](/academy/10th/computer/04-control-structures/figures/debug-cycle.svg)
 
 **Debugging** is the process of finding and fixing errors in a program. Common techniques include:
 
 - Reading error messages carefully.
 - Using `print()` statements to check variable values.
-- Testing code step by step.
+- Using a debugger (for example pdb) to step through code and inspect variables.
 - Checking for syntax and indentation mistakes.
+
+:::practice-question{group="questions-long" number="4"}

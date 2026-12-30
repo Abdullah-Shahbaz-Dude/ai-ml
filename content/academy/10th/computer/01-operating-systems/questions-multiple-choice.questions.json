@@ -4,81 +4,209 @@
       "number": 1,
       "statement": "Which is NOT an example of an operating system?",
       "parts": [
-        { "label": "a", "text": "Linux" },
-        { "label": "b", "text": "Windows" },
-        { "label": "c", "text": "Photoshop" },
-        { "label": "d", "text": "macOS" }
-      ]
+        {
+          "label": "a",
+          "text": "Linux"
+        },
+        {
+          "label": "b",
+          "text": "Windows"
+        },
+        {
+          "label": "c",
+          "text": "Photoshop"
+        },
+        {
+          "label": "d",
+          "text": "macOS"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-multiple-choice-1.svg",
+        "alt": "Identify the software type: Linux, Windows, Photoshop, macOS"
+      }
     },
     {
       "number": 2,
       "statement": "In multi-user environments, the OS ensures:",
       "parts": [
-        { "label": "a", "text": "Equal access and data privacy" },
-        { "label": "b", "text": "All users share the same files" },
-        { "label": "c", "text": "Hardware is never used" },
-        { "label": "d", "text": "Internet speed is increased" }
-      ]
+        {
+          "label": "a",
+          "text": "Equal access and data privacy"
+        },
+        {
+          "label": "b",
+          "text": "All users share the same files"
+        },
+        {
+          "label": "c",
+          "text": "Hardware is never used"
+        },
+        {
+          "label": "d",
+          "text": "Internet speed is increased"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-multiple-choice-2.svg",
+        "alt": "Several user accounts: Student A, Student B, School computer"
+      }
     },
     {
       "number": 3,
       "statement": "In Windows, user accounts can be created via:",
       "parts": [
-        { "label": "a", "text": "Task Manager" },
-        { "label": "b", "text": "Control Panel or Settings" },
-        { "label": "c", "text": "Disk Management" },
-        { "label": "d", "text": "BIOS settings" }
-      ]
+        {
+          "label": "a",
+          "text": "Task Manager"
+        },
+        {
+          "label": "b",
+          "text": "Control Panel or Settings"
+        },
+        {
+          "label": "c",
+          "text": "Disk Management"
+        },
+        {
+          "label": "d",
+          "text": "BIOS settings"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-multiple-choice-3.svg",
+        "alt": "Windows user setup: Current account, Add a user, Which menu?"
+      }
     },
     {
       "number": 4,
       "statement": "The core part of the OS that interacts directly with hardware is the:",
       "parts": [
-        { "label": "a", "text": "Shell" },
-        { "label": "b", "text": "Kernel" },
-        { "label": "c", "text": "Device Driver" },
-        { "label": "d", "text": "System Library" }
-      ]
+        {
+          "label": "a",
+          "text": "Shell"
+        },
+        {
+          "label": "b",
+          "text": "Kernel"
+        },
+        {
+          "label": "c",
+          "text": "Device Driver"
+        },
+        {
+          "label": "d",
+          "text": "System Library"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-multiple-choice-4.svg",
+        "alt": "OS components: Application, OS component?, Hardware"
+      }
     },
     {
       "number": 5,
       "statement": "A graphical shell allows the user to:",
       "parts": [
-        { "label": "a", "text": "Type commands only" },
-        { "label": "b", "text": "Click icons and use menus" },
-        { "label": "c", "text": "Interact only via code" },
-        { "label": "d", "text": "Access only the BIOS" }
-      ]
+        {
+          "label": "a",
+          "text": "Type commands only"
+        },
+        {
+          "label": "b",
+          "text": "Click icons and use menus"
+        },
+        {
+          "label": "c",
+          "text": "Interact only via code"
+        },
+        {
+          "label": "d",
+          "text": "Access only the BIOS"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-multiple-choice-5.svg",
+        "alt": "Graphical shell: Window, Menu, Icon"
+      }
     },
     {
       "number": 6,
       "statement": "In the FCFS scheduling method, processes are served:",
       "parts": [
-        { "label": "a", "text": "Randomly" },
-        { "label": "b", "text": "Shortest job first" },
-        { "label": "c", "text": "In the order they arrive" },
-        { "label": "d", "text": "By priority only" }
-      ]
+        {
+          "label": "a",
+          "text": "Randomly"
+        },
+        {
+          "label": "b",
+          "text": "Shortest job first"
+        },
+        {
+          "label": "c",
+          "text": "In the order they arrive"
+        },
+        {
+          "label": "d",
+          "text": "By priority only"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-multiple-choice-6.svg",
+        "alt": "Scheduling choices: P1 arrives 0s, P2 arrives 1s, P3 arrives 2s"
+      }
     },
     {
       "number": 7,
       "statement": "Threads in the same process:",
       "parts": [
-        { "label": "a", "text": "Have separate memory spaces" },
-        { "label": "b", "text": "Share the same memory and resources" },
-        { "label": "c", "text": "Run on different OS" },
-        { "label": "d", "text": "Cannot run simultaneously" }
-      ]
+        {
+          "label": "a",
+          "text": "Have separate memory spaces"
+        },
+        {
+          "label": "b",
+          "text": "Share the same memory and resources"
+        },
+        {
+          "label": "c",
+          "text": "Run on different OS"
+        },
+        {
+          "label": "d",
+          "text": "Cannot run simultaneously"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-multiple-choice-7.svg",
+        "alt": "Threads within one process: Thread A, Thread B, Memory?"
+      }
     },
     {
       "number": 8,
       "statement": "Which system call is used to create a new process?",
       "parts": [
-        { "label": "a", "text": "Open" },
-        { "label": "b", "text": "read" },
-        { "label": "c", "text": "Write" },
-        { "label": "d", "text": "fork" }
-      ]
+        {
+          "label": "a",
+          "text": "Open"
+        },
+        {
+          "label": "b",
+          "text": "read"
+        },
+        {
+          "label": "c",
+          "text": "Write"
+        },
+        {
+          "label": "d",
+          "text": "fork"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/01-operating-systems/figures/questions-multiple-choice-8.svg",
+        "alt": "System call roles: open, read, write, fork"
+      }
     }
   ]
 }

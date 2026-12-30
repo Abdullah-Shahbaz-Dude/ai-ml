@@ -1,0 +1,16 @@
+---
+title: "Operating Systems — Long Questions Q1"
+description: "Textbook-aligned worked explanation."
+---
+
+## Solution
+
+**Kernel:** central component managing CPU time, memory, and devices.
+
+**Shell:** interface that receives user requests (desktop icons or terminal commands).
+
+**Layered model:** user applications and libraries above kernel services, device drivers and hardware below. Each layer exposes relevant services rather than requiring every application to control hardware directly.
+
+![Layered OS architecture](/academy/10th/computer/01-operating-systems/figures/os-layers.svg)
+
+For example, a photo application asks to open an image through a file API; the kernel checks permissions, manages storage I/O via a driver and returns data.

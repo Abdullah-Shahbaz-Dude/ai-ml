@@ -6,52 +6,30 @@ order: 40105
 
 ## 4.1.5 Introduction to Graphs
 
-A Graph is a data structure that consists of a set of vertices (or nodes) connected by edges. Graphs are used to represent networks of connections, where each connection is a relationship between two vertices. These vertices can represent anything, like cities, people, or even abstract concepts, and the edges represent the relationships or pathways between them.
-
-Imagine you are mapping out all the cities in Pakistan and the roads that connect them. Each city is a vertex, and each road between two cities is an edge. Unlike a tree, a graph does not have a single "root" and does not follow a hierarchical structure. In a graph, any two vertices can be connected, creating a complex web of relationships.
-
-**Example**: In a social network, each person can be connected to many others, forming a graph. There is no single starting point, and people (vertices) can have multiple connections (edges) that do not follow a strict parent-child relationship like in a tree.
-
-**Difference from a Tree**: While both graphs and trees are used to represent relationships between objects, a tree is a special kind of graph with some important differences:
-
-- A Tree is hierarchical, meaning it has a single root node from which all other nodes branch out. In contrast, a Graph does not necessarily have a hierarchy or a root.
-- In a Tree, there is exactly one path between any two nodes, ensuring no cycles (loops). However, in a Graph, there can be multiple paths between nodes, and cycles are allowed.
-- Trees are often used to represent structured data like family trees or organizational charts. Graphs are more flexible and can represent a broader range of connections, such as networks, web links, or transport systems.
+A graph consists of vertices and edges. Vertices can represent cities or people and edges represent relationships or connections. A general graph may contain cycles, disconnected components or multiple paths. A tree is a special connected acyclic graph: any two vertices have exactly one simple path between them.
 
 ### 4.1.5.1 Characteristics of Graphs
 
-Graphs have several defining features that help us understand and use them effectively:
+Graphs represent general connections rather than only a strict parent–child hierarchy.
 
 ### 4.1.5.2 Properties of Graphs
 
-Graphs also have specific details that describe their structure:
-
-- **Degree**: This is the number of edges connected to a vertex. For instance, if a city is connected to three other cities, the degree of that city's vertex is $3$.
-- **Weight**: In some graphs, edges have weights that represent values like distances or costs. For example, if a road between two cities is $50$ kilometres long, its edge might have a weight of $50$.
-- **Direction**: Edges can be either directed or undirected. Directed edges have a one-way connection, meaning a road from city A to city B does not necessarily have a return road from B to A. Undirected edges represent a two-way connection.
+Degree counts incident edges in an undirected graph (a loop contributes two). Directed graphs distinguish in-degree and out-degree. An edge weight may represent numerical cost, distance or time. Directed edges have an orientation; undirected edges do not.
 
 ### 4.1.5.3 Types of Graphs
 
-Graphs can be classified into several types based on their structure and properties. The main types of graphs are directed, undirected, and weighted. Each type has its own characteristics, which can be better understood through simple examples.
+A directed edge allows movement or association in its marked direction. In the textbook's directed weighted graph, A can reach C directly with weight 12, but B points toward A, not the reverse.
 
-- **Directed Graphs**: In a directed graph, edges have a direction, which means they go from one vertex to another in a specific way as shown in Figure 4.4.
+![Original directed weighted graph with exact source vertices, directions and weights](/academy/11th/computer/04-computational-structures/figures/directed-weighted.svg)
 
-**Figure 4.4: Directed Weighted Graph**
+An undirected edge represents a symmetric connection, such as mutual friendship.
 
-- Vertices connected by one-way edges
-- Edges may carry weights (distance or cost)
+![Original undirected graph with the textbook’s five connected vertices](/academy/11th/computer/04-computational-structures/figures/undirected-network.svg)
 
-**Example**: Consider a graph shown in Figure 4.4. If you want to travel from city A to city B, you can only go in the direction permitted by the city's sign. If there's no one-way street going from city A to city B, you cannot travel directly from city A to B.
+A weighted graph assigns a number to an edge; it may be directed or undirected. In a map, weight might record travel distance or time. The best route depends on the objective and permissible direction of travel.
 
-- **Undirected Graphs**: In an undirected graph, edges do not have a direction. This means that if there is a connection between two vertices, you can travel in both directions.
+:::practice-question{group="questions-multiple-choice" number="6"}
 
-**Example**: Consider a graph shown in Figure 4.5, if Person A is friends with Person B, then Person B is also friends with Person A. There is no restriction on the direction of the friendship, so you can move freely between friends.
 
-**Figure 4.5: Undirected Graph**
 
-- Vertices connected by two-way edges
-- Friendship-style relationships
-
-- **Weighted Graphs**: In a weighted graph, each edge has a weight or cost associated with it. This weight represents the distance, time, or cost required to travel from one vertex to another as shown in Figure 4.4.
-
-**Example**: Imagine a map of a city where each road has a different distance or travel time. If you want to travel from one landmark to another, the map provides the distance or travel time for each road. This information helps you determine the shortest or quickest route between landmarks.
+:::practice-question{group="questions-long" number="5"}

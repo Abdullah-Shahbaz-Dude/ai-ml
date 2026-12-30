@@ -4,35 +4,72 @@
       "number": 1,
       "statement": "Evaluate the following Python expressions.",
       "parts": [
-        { "label": "a", "text": "$(18 / 3 + 4 ** 2) - (2 * (7 - 3)) / (9, 7, 4)$" },
-        { "label": "b", "text": "$(25 + 3 ** 4 ** 2 - 6) / (2 ** 3 + 1) - 7$" },
-        { "label": "c", "text": "$(12 + 6 * (5 - 2)) ** 2 / ((4 ** 2 - 7) + 10)$" },
-        { "label": "d", "text": "$45 / (2 ** 2 + 3 ** 4) + 8 * (7 - 3)$" }
-      ]
+        {
+          "label": "a",
+          "text": "`(18 / 3 + 4 ** 2) - (2 * (7 - 3)) / (9 7, 4)`"
+        },
+        {
+          "label": "b",
+          "text": "`(25 + 3 * 4 ** 2 - 6) / (2 ** 3 + 1) - 7`"
+        },
+        {
+          "label": "c",
+          "text": "`(12 + 6 * (5 - 2)) ** 2 / ((4 ** 2 - 7) + 10)`"
+        },
+        {
+          "label": "d",
+          "text": "`45 / (2 ** 2 + 3 * 4) + 8 * (7 - 3)`"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/computer/02-python-programming/figures/q-long1.svg",
+        "alt": "q long1 question setup"
+      }
     },
     {
       "number": 2,
       "statement": "Translating the following mathematical expressions to Python syntax",
       "parts": [
-        { "label": "a", "text": "$5x(3 + 2^{2})$" },
-        { "label": "b", "text": "$6 - 2x3$" },
-        { "label": "c", "text": "$7 + 2^{2}$" }
-      ]
+        {
+          "label": "a",
+          "text": "$5\\times(3+2^2)$; second printed line $6-2\\times3$ (layout ambiguous)."
+        },
+        {
+          "label": "b",
+          "text": "$7+2^2$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/11th/computer/02-python-programming/figures/q-long2.svg",
+        "alt": "q long2 question setup"
+      }
     },
     {
       "number": 4,
       "statement": "Explain the concept of variables in Python.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/computer/02-python-programming/figures/q-long4.svg",
+        "alt": "q long4 question setup"
+      }
     },
     {
       "number": 5,
       "statement": "Write a Python program that takes a number as input and checks whether it is positive, negative, or zero using an if-elif-else statement.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/computer/02-python-programming/figures/q-long5.svg",
+        "alt": "q long5 question setup"
+      }
     },
     {
       "number": 6,
       "statement": "Write a Python program using a while loop that prints all the odd numbers between 1 and 100. Also, count and print the total number of odd numbers.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/11th/computer/02-python-programming/figures/q-long6.svg",
+        "alt": "q long6 question setup"
+      }
     }
   ]
 }

@@ -1,0 +1,16 @@
+---
+title: "AI and ML — questions-long Q2"
+description: "Textbook-aligned explanation."
+---
+
+## Solution
+
+A confusion matrix counts TP, TN, FP and FN by comparing actual versus predicted classes. With positive class stated, accuracy is
+
+$$A=\frac{TP+TN}{TP+TN+FP+FN}$$
+
+Precision is
+
+$$P=\frac{TP}{TP+FP}$$
+
+Accuracy measures overall correct predictions; precision measures reliability of predicted positives. Use held-out data and check class imbalance; if a denominator is zero, that metric is undefined.

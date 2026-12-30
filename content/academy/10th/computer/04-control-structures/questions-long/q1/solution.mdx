@@ -1,0 +1,42 @@
+---
+title: "Control Structures — Long Questions Q1"
+description: "Textbook-aligned worked Python explanation."
+---
+
+## Solution
+
+### if statement
+
+```python
+score = 60
+if score >= 50:
+    print("Pass")
+```
+
+Only runs when true.
+
+### if-else
+
+```python
+score = 40
+if score >= 50:
+    print("Pass")
+else:
+    print("Try again")
+```
+
+![Decision paths](/academy/10th/computer/04-control-structures/figures/decision-branch.svg)
+
+### if-elif-else
+
+```python
+score = 75
+if score >= 80:
+    print("A")
+elif score >= 60:
+    print("B")
+else:
+    print("C")
+```
+
+Output B; only the first true branch runs. The textbook presents if and if-else; elif is a useful extension.

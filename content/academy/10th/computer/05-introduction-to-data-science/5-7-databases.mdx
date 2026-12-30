@@ -4,7 +4,7 @@ description: "Spreadsheets vs databases, database terminology, and basic SQL que
 order: 507
 ---
 
-## 5.7 Databases and Storing Data
+## 5.4 Databases and Storing Data
 
 After cleaning a messy survey table, there is a need to store the cleaned data in a proper format (either in a spreadsheet or a database), so that it is organized, searchable, and ready to analyze. Let us explore how and where to store data.
 
@@ -24,9 +24,11 @@ The difference between both is provided in Table 5.7.
 
 > **Tidbit:** Spreadsheets are good for small projects. Databases are better for big or multi-user data systems.
 
-### 5.7.1 What is a Database?
+### 5.4.1 What is a Database?
 
-A **database** is an organized collection of data. It stores data in the form of tables. Each table is like a mini spreadsheet with rows and columns. Databases help in storing, retrieving, and updating data efficiently.
+A **database** is an organized collection of data. A relational database stores related information in tables; other database models use different structures. Each table is like a mini spreadsheet with rows and columns. Databases help in storing, retrieving, and updating data efficiently.
+
+![Original database and record interface](/academy/10th/computer/05-introduction-to-data-science/figures/database-table.svg)
 
 **Table 5.8: Database Terms — Meanings and Examples**
 
@@ -55,6 +57,10 @@ Some basic SQL queries are:
 - `SELECT Name FROM Sports WHERE Favorite_Sport = 'Cricket';` — This query shows names of students who like cricket.
 - `INSERT INTO Sports (Name, Favorite_Sport) VALUES ('Ali', 'Football');` — This query adds a new entry.
 
+Use a fictional classroom dataset and authorized database only. SELECT is read-only; INSERT changes stored data.
+
+![SQL filter example](/academy/10th/computer/05-introduction-to-data-science/figures/sql-filter.svg)
+
 These basic SQL statements help in managing and retrieving specific data from large databases efficiently.
 
 > **Remember:**
@@ -72,3 +78,5 @@ These basic SQL statements help in managing and retrieving specific data from la
 - **Record:** A single entry (row) in a table
 - **Field:** A specific piece of information (column) in a table
 - **SQL:** Language used to work with data in relational databases
+
+:::practice-question{group="questions-long" number="4"}

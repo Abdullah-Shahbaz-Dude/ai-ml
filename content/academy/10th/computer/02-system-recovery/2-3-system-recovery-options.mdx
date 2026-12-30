@@ -6,7 +6,10 @@ order: 203
 
 ## 2.3 System Recovery Options
 
-In some cases, basic troubleshooting is not enough to fix a problem. The computer may crash, become unresponsive, or fail to start. To handle such situations, operating systems like Microsoft Windows provide special tools known as **system recovery options**. These recovery options help restore the computer to a working state without losing important data in most cases.
+![Recovery options](/academy/10th/computer/02-system-recovery/figures/recovery-options.svg)
+
+
+In some cases, basic troubleshooting is not enough to fix a problem. The computer may crash, become unresponsive, or fail to start. To handle such situations, operating systems like Microsoft Windows provide special tools known as **system recovery options**. Some recovery options are intended to preserve personal files, but no recovery tool guarantees this. Back up essential data first where possible; encryption may require the legitimate recovery key.
 
 ### 2.3.1 Safe Mode
 
@@ -48,7 +51,7 @@ System Restore allows you to take your computer back to an earlier state without
 
 **What are Restore Points?**
 
-A restore point is like a saved snapshot of your system's settings and files. It helps you return your computer to an earlier, working condition if something goes wrong, such as after installing a faulty program or driver. Restore points are made automatically before system updates or driver installations, or manually by the user when needed.
+A restore point is like a saved snapshot of your system's settings and files. It helps you return your computer to an earlier, working condition if something goes wrong, such as after installing a faulty program or driver. When System Protection is enabled and configured, restore points may be created automatically or manually. They are not personal-file backups.
 
 **Steps to Create a Restore Point:**
 
@@ -70,7 +73,7 @@ A restore point is like a saved snapshot of your system's settings and files. It
 
 ### 2.3.3 Bootable Recovery Media
 
-Sometimes, a computer may stop working completely and fail to start. In such cases, normal recovery options like Safe Mode and Restore Points may not work. In this case, we use bootable recovery media to recover the system.
+Sometimes the operating system may fail to start even though the hardware still powers on. In such cases, normal recovery options like Safe Mode and Restore Points may not work. In this case, we use bootable recovery media to recover the system.
 
 **Understanding Bootable Media and Its Uses:**
 
@@ -79,7 +82,7 @@ Bootable recovery media is a *USB flash drive* or *DVD* that contains important 
 - **Startup Repair** to fix problems that prevent Windows from loading.
 - **System Restore** to go back to a working state using a restore point.
 - **Command Prompt** for advanced troubleshooting.
-- **System Reset or Reinstallation** to reinstall the operating system if needed.
+- **System Reset or Reinstallation** are last-resort options that may remove apps or data; use only after a verified backup and explicit owner approval.
 
 **When We Use Bootable Media:**
 
@@ -90,17 +93,15 @@ We use this media in such cases where:
 
 **How to Create and Use a Bootable USB:**
 
-1. Download the system image or installer from the official website of your operating system provider (e.g., Windows ISO, Linux ISO, or macOS installer).
-2. Download Rufus (a free USB tool) from its official site (https://rufus.ie/en/) for Windows. For macOS, you can use built-in tools like Terminal or Disk Utility.
-3. Plug in a USB drive (16 GB or more).
-4. Open Rufus, select the USB and the ISO file.
-5. For Windows or Linux systems, choose **GUID Partition Table (GPT)** for modern PCs and **Master Boot Record (MBR)** for older systems. Then click Start to create the bootable USB.
+![Recovery media preparation](/academy/10th/computer/02-system-recovery/figures/boot-media.svg)
 
-> **Do You Know?**
-> GPT and MBR are two different ways of organizing data on a storage drive (Hard drive or SSD).
-> - **MBR** is the older system. It supports up to **2 TB** of disk size and a maximum of 4 primary partitions.
-> - **GPT** is the modern standard. It supports disks larger than 2 TB, allows over 100 partitions, and is required for UEFI-based systems.
-> That's why new computers and operating systems now prefer GPT over MBR!
+1. Obtain an official, trusted operating-system or recovery image.
+2. Choose reputable media-creation software; the textbook uses Rufus for Windows.
+3. Back up the USB and use an empty removable drive of adequate capacity. **Creating bootable media generally erases the selected USB.**
+4. Select the correct USB and image. Choose a configuration compatible with the target firmware and OS.
+5. Verify the target and erase warning before an authorized teacher or owner confirms creation.
+
+> **Partition style:** MBR is an older disk partition layout; GPT supports larger disks and many partitions. For a typical modern UEFI Windows installation, GPT is commonly used. A compatible UEFI removable USB image does not invariably require GPT. Partition layout, filesystem and firmware boot mode are separate concepts.
 
 **How to Check the Partition Style (MBR or GPT):**
 
@@ -111,14 +112,16 @@ We use this media in such cases where:
 5. Look at **Partition Style**. It will show either GUID Partition Table (GPT) or Master Boot Record (MBR).
 
 > **Smart Tips:**
-> - If your computer uses GPT, but you create the USB in MBR format, it might not boot at all.
-> - The same happens if your system uses MBR and you use a GPT USB.
+> - A recovery USB must have a compatible boot image and layout for the firmware; an incompatible mode may prevent booting.
+> - Do not convert or repartition the internal disk merely to match the recovery USB.
 
 > **Activity:** Learn how to create a bootable recovery drive using built-in Windows tools.
 > **Requirements:** A Windows 10 or 11 PC and an empty USB drive (at least 16 GB).
 > 1. Insert the USB into the computer.
 > 2. Press the Windows key, type **Recovery Drive**, and open it.
 > 3. Check "Backup system files to the recovery drive" and click Next.
-> 4. Select your USB drive and click Next (Do not click "Create" in class unless permitted).
+> 4. Select the known empty USB drive and review the warning. Do not click Create in class unless the teacher has approved the device and verified its backup.
 >
 > **Answer the question:** What does Windows say this recovery drive will help you with?
+
+:::practice-question{group="questions-long" number="2"}

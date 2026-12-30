@@ -4,7 +4,7 @@ description: "Raw data, common errors, validation techniques, and cleaning metho
 order: 504
 ---
 
-## 5.4 Cleaning and Validating Data
+## 5.2.3 Cleaning and Validating Data
 
 After collecting data, the next important step is to clean and validate it. Raw data is often messy. It may contain errors, missing values, or even wrong entries. If we use this data without checking it, our analysis will give wrong results. This step ensures that the data we analyze later is trustworthy.
 
@@ -18,8 +18,8 @@ After collecting data, the next important step is to clean and validate it. Raw 
 | :-: | :--- | :--- | :--- | :--- |
 | 1 | Ahmad | cricket | Daily | Evening |
 | 2 | Ali | | Weekly | Afternoon |
-| 3 | Sara | Football | Daily | |
-| 4 | Sana | Footbal | Daliy | Evening |
+| 3 | Sara | Footbal | Daily | |
+| 4 | Sana | Football | Daliy | Evening |
 
 Table 5.2 contains:
 
@@ -28,6 +28,8 @@ Table 5.2 contains:
 - Mixed capitalizations (e.g., cricket, Football)
 
 Such data needs cleaning.
+
+![Source rows and cleaned values](/academy/10th/computer/05-introduction-to-data-science/figures/clean-survey.svg)
 
 ### Common Data Errors (Missing, Duplicate, Outliers)
 
@@ -47,7 +49,7 @@ Such data needs cleaning.
 
 - Follows correct rules (e.g., only valid sport names)
 - Has the right type of values (e.g., numbers where numbers are expected)
-- Is not fake or silly
+- Passes reasonable domain and range checks (this does not prove truth)
 
 **Example Validation Rule:** Only allow one of these values for "Favorite Sport": Football, Cricket, Badminton, Hockey.
 
@@ -67,18 +69,31 @@ The following are a few basic steps to clean data:
 
 - Fix spelling errors: "Footbal" -> "Football"
 - Standardize formats: "CRICKET" -> "Cricket"
-- Remove duplicates: Delete repeated entries for the same student.
-- Handle missing values: Ask the person again OR remove the row.
-- Fix invalid data: If frequency is written as "ten hundred", fix it or remove it.
+- Remove duplicates only after verifying that records truly refer to the same response; keep a record of changes.
+- Handle missing values: ask again where appropriate, mark unknown, or exclude only with a documented reason. Never guess a student’s response.
+- Flag invalid data, verify against the source and document any correction or exclusion.
 
 ### Why Cleaning Data Matters
 
 Suppose we skip this step and analyze data that includes:
 
-- Misspelled sports ("Cricket" and "Cricket")
+- Inconsistent capitalization ("Cricket" and "cricket")
 - Missing study times
 - Duplicates
 
-Our result might say: "Football: 3 votes, Cricket: 1 vote, Cricket: 2 votes" — this gives the wrong picture, because "Cricket" and "Cricket" are the same sport!
+Our result might say: "Football: 3 votes, Cricket: 1 vote, cricket: 2 votes" — this gives the wrong picture, because "Cricket" and "cricket" represent the same sport!
 
 In summary, clean data leads to smart decisions. Dirty data leads to incorrect results.
+
+### Textbook cleaning activity (PDF 75–76)
+
+| ID | Name | Sport | Frequency | Time |
+|---|---|---|---|---|
+|1|Sadiq|Cricket|Daliy|Evening|
+|2|Noor|Cricket|Weekly| |
+|3|Maryam|Football| |morning|
+|4|Zara|football|Daily|Afternoon|
+
+Find five issues: Daliy → Daily; row 2 missing time; row 3 missing frequency; morning → Morning; football → Football. Leave missing responses unknown until verified. These are the textbook’s sample names, not collected student records.
+
+:::practice-question{group="questions-short-answer" number="7"}

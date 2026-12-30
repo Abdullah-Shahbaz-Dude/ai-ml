@@ -1,0 +1,120 @@
+{
+  "questions": [
+    {
+      "number": 1,
+      "statement": "Explain the different types of decision-making statements in Python with examples for each.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-1.svg",
+        "alt": "Compare conditional statements: if condition:;     ... — Branches?"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Compare `while` loops and `for` loops.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-2.svg",
+        "alt": "Compare while and for loops: while condition:;     ...; for item in values:;     ... — Difference?"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Describe how to work with Python lists, including creation and modification. Provide code examples for adding items, removing items, and accessing elements.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-3.svg",
+        "alt": "Create and modify a list: fruits = [\"Mango\", \"Apple\"] — Operations?"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Explain the importance of testing and debugging in programming. Discuss different debugging techniques.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-4.svg",
+        "alt": "Test and debug a function: expected != observed — Next step?"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "How do Python libraries enhance programming efficiency? Provide an example.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-5.svg",
+        "alt": "Use library functions: import statistics — Purpose?"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Write a Python program using a loop that prints all the odd numbers between 1 and 20.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-6.svg",
+        "alt": "Print odd values from 1 to 20: 1, 3, 5, ..., 19 — Loop code?"
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Write a Python program that performs the following tasks:",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Generates a list of 5 random numbers between 1 and 20."
+        },
+        {
+          "label": "b",
+          "text": "Uses the statistics library to calculate and print the mean of the generated numbers."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-7.svg",
+        "alt": "Generate five random values and mean: 5 values in [1, 20] — Program?"
+      }
+    },
+    {
+      "number": 8,
+      "statement": "Write a Python program that performs the following operations:",
+      "parts": [
+        {
+          "label": "a",
+          "text": "Create a list of popular Pakistani dishes: [\"Biryani\", \"Nihari\", \"Karahi\", \"Seekh Kababs\"]."
+        },
+        {
+          "label": "b",
+          "text": "Add a new dish \"Qorma\" to the list."
+        },
+        {
+          "label": "c",
+          "text": "Change \"Karahi\" to \"Chicken Karahi\"."
+        },
+        {
+          "label": "d",
+          "text": "Remove \"Nihari\" from the list."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-8.svg",
+        "alt": "Modify the dishes list: Biryani, Nihari, Karahi, Seekh Kababs — Operations?"
+      }
+    },
+    {
+      "number": 9,
+      "statement": "Write code to print stars (asterisk) in a rectangular pattern using nested loops with three rows and five columns.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-9.svg",
+        "alt": "Create a rectangle of stars: 3 rows × 5 columns — Nested loop?"
+      }
+    },
+    {
+      "number": 10,
+      "statement": "Write the output of the source program headed “=== Multiplication Table (1-5) ===” with outer range(2, 4), inner range(1, 11), and print(f\"{i} x {j} = {i*j:2d}\", end=\" \") in the inner loop, followed by print() after each outer iteration.",
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/10th/computer/04-control-structures/figures/questions-long-10.svg",
+        "alt": "Predict the multiplication-table output; print(\"=== Multiplication Table (1-5) ===\"); for i in range(2, 4):  # Outer: 1 to 5;     for j in range(1, 11):  # Inner: 1 to 10;         print(f\"{i} x {j} = {i*j:2d}\", end=\" \");     print()  # New line after each table"
+      }
+    }
+  ]
+}
