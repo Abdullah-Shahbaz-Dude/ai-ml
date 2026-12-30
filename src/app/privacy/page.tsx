@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-sm font-mono text-slate-500 mt-2">
-            Last updated: October 25, 2026 • Effective immediately
+            Last updated: December 30, 2026 • Effective immediately
           </p>
         </header>
 
@@ -62,7 +62,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-slate-900">4. Cookies &amp; Tracking</h2>
             <p>
-              We do not use tracking or advertising cookies. Any session tokens or cookies utilized are strictly functional and essential for site security and CSRF prevention.
+              We do not use advertising cookies. Functional cookies support site security and authentication. Adults may choose to allow optional Google Analytics for public learning pages. When enabled, Google Analytics uses cookies and pseudonymous identifiers to measure visits; it is not used for advertising or to send student names, account details, quiz answers, or form contents. Analytics is off unless you opt in. Visitors under 18 should decline. You may change your choice using Cookie preferences on this page at any time. For more information, see <a href="https://policies.google.com/technologies/partner-sites" className="text-teal-700 underline">how Google uses information from sites that use its services</a>.
             </p>
           </section>
 

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { generateAcademyQuestionLegacyPartParams } from "@/lib/content/academyRouteIndex";
 import { buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
@@ -16,7 +15,8 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return generateAcademyQuestionLegacyPartParams();
+  // Legacy URL is redirected by next.config.ts before entering this route.
+  return [];
 }
 
 type Params = {

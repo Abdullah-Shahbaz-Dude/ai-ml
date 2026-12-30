@@ -5,6 +5,7 @@ import "./globals.css";
 import SiteChrome from "./SiteChrome";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { Analytics } from "@vercel/analytics/next";
+import GoogleSiteAnalytics from "@/components/GoogleSiteAnalytics";
 import { getCanonicalSiteUrl } from "@/lib/seo";
 
 const uiFont = Inter({ subsets: ["latin"], variable: "--font-ui" });
@@ -184,6 +185,7 @@ export default function RootLayout({
           <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>
         <Analytics />
+        <GoogleSiteAnalytics />
       </body>
     </html>
   );

@@ -17,7 +17,10 @@ export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return generateAcademyQuestionSlugPartParams();
+  // All unique numeric/letter canonical parts remain static. Roman aliases
+  // are redirected to the equivalent numeric static page by next.config.ts.
+  const romanAliases = new Set(["pi","pii","piii","piv","pv","pvi","pvii","pviii","pix","px","pxi","pxii","pxiii","pxiv","pxv"]);
+  return generateAcademyQuestionSlugPartParams().filter(route => !romanAliases.has(route.pSlug));
 }
 
 export async function generateMetadata(props: {

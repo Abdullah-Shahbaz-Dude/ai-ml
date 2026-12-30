@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
 
   experimental: {
     mdxRs: true,
+    // Optional local worker cap for a lightweight verification build.
+    // Production retains Next/Vercel's default CPU settings.
+    ...(process.env.TOI_LOCAL_BUILD_CPUS === "2" ? { cpus: 2 } : {}),
   },
 
   // Academy MDX/JSON is read from disk at request time (ISR + dynamicParams).
@@ -188,6 +191,36 @@ const nextConfig: NextConfig = {
         destination: "https://www.theoryofintelligence.com/:path*",
         statusCode: 301,
       },
+      // Old question routes are aliases of the canonical qN paths. Route-level
+      // redirects avoid generating thousands of identical HTML pages.
+      {
+        source: "/academy/:grade/:subject/:module/:lesson/q/:q(\\d+)/theory",
+        destination: "/academy/:grade/:subject/:module/:lesson/q:q/theory",
+        permanent: true,
+      },
+      // Directly normalize Roman-numbered legacy parts in a single hop.
+      ...["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv"].map((roman, index) => ({
+        source: `/academy/:grade/:subject/:module/:lesson/q/:q(\\d+)/p/${roman}`,
+        destination: `/academy/:grade/:subject/:module/:lesson/q:q/p${index + 1}`,
+        permanent: true as const,
+      })),
+      {
+        source: "/academy/:grade/:subject/:module/:lesson/q/:q(\\d+)/p/:part",
+        destination: "/academy/:grade/:subject/:module/:lesson/q:q/p:part",
+        permanent: true,
+      },
+      {
+        source: "/academy/:grade/:subject/:module/:lesson/q/:q(\\d+)",
+        destination: "/academy/:grade/:subject/:module/:lesson/q:q",
+        permanent: true,
+      },
+      // The content catalog supplies numeric and Roman-label equivalents.
+      // Preserve ambiguous letter labels (e.g. c, d) as authored.
+      ...["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv"].map((roman, index) => ({
+        source: `/academy/:grade/:subject/:module/:lesson/:qSlug(q\\d+)/p${roman}`,
+        destination: `/academy/:grade/:subject/:module/:lesson/:qSlug/p${index + 1}`,
+        permanent: true as const,
+      })),
       {
         source: "/learn",
         destination: "/ai-ml",
