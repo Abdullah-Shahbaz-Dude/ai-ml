@@ -107,7 +107,7 @@ export default function AuthoredMockSession({ paper, paperPdfHref, keyPdfHref }:
     {state === "idle" && <section className={panel}>
       <h2 className="text-xl font-bold">Instructions</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700 dark:text-slate-300">{paper.instructions.map((line, i) => <li key={i}>{renderMockMath(line)}</li>)}</ul>
-      <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">The timer runs in this browser. {paper.objectiveMinutes ? "The objective section is timed separately; once time expires or you continue, its answers lock and the written timer begins. " : ""}Multiple-choice answers are marked automatically; written answers are self-marked with the worked rubric after finishing. No AI grading is used.</p>
+      <p className="mt-4 text-sm text-slate-600 dark:text-slate-300">The timer runs in this browser. {paper.objectiveMinutes ? "The objective section is timed separately; once time expires or you continue, its answers lock and the written timer begins. " : "One continuous timer covers the whole paper; move between objective and written questions at your own pace. "}Multiple-choice answers are marked automatically; written answers are self-marked with the worked rubric after finishing. No AI grading is used.</p>
       <button type="button" onClick={start} className={primary + " mt-5"}>Start timed mock</button>
     </section>}
 
@@ -115,10 +115,11 @@ export default function AuthoredMockSession({ paper, paperPdfHref, keyPdfHref }:
       <div className="sticky top-16 z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
         <div><p className="text-xs font-semibold text-slate-500 dark:text-slate-300">{phase === "objective" ? "Objective" : phase === "written" ? "Written" : "Paper"} time remaining</p><p role="timer" className="font-mono text-xl font-bold">{clock(remaining)}</p></div>
         <span className="text-sm text-slate-600 dark:text-slate-300">{selectedTotal} question(s) selected</span>
+        {phase === "all" && state === "running" && <a href="#mock-written" className={secondary}>Go to written questions</a>}
         <button type="button" disabled={state === "submitting"} onClick={() => phase === "objective" && state === "running" ? beginWritten() : void finish()} className={primary}>{state === "submitting" ? "Marking…" : state === "failed" ? "Retry marking" : phase === "objective" ? "Finish objective & continue" : "Finish attempt"}</button>
       </div>
       {error && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error} Your answers are retained; retry marking.</p>}
-      {paper.sections.filter(s => phase === "all" || s.groups.some(g => g.questions.some(q => Boolean(q.options)) === (phase === "objective"))).map(s => <section key={s.id} className={panel}>
+      {paper.sections.filter(s => phase === "all" || s.groups.some(g => g.questions.some(q => Boolean(q.options)) === (phase === "objective"))).map(s => <section key={s.id} id={phase === "all" && s.id === "B" ? "mock-written" : undefined} className={panel + " scroll-mt-44"}>
         <h2 className="text-xl font-bold">{s.title}</h2><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{s.rule}</p>
         <div className="mt-5 space-y-6">{s.groups.filter(g => phase === "all" || g.questions.some(q => Boolean(q.options)) === (phase === "objective")).map(g => {
           const chosen = selectedIds(g, attempt), optional = g.attempt < g.questions.length;
