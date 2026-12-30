@@ -1,27 +1,35 @@
 ---
 title: "Kinetic Theory and Statistical Physics"
-description: "Boltzmann distribution, energy states, and average kinetic energy of a large number of molecules."
+description: "Understand molecular energy distributions and the Boltzmann population ratio."
 order: 105
 ---
 
 ## 13.5 Kinetic Theory and Statistical Physics
 
-So far we know that kinetic theory of gases is used to determine the pressure of the ideal gas using the gas laws assuming the thermal or random motion of molecules. For large number of molecule, we use statistical physics. It is the branch of physics that uses probability theory. Accordingly, atoms and molecules of a system may exist in different energy states (levels) $E_{1}, E_{2}, E_{3}, \dots$ etc due to different speeds. Boltzmann derived the Boltzmann kinetic equation. This equation describes the dynamic processes in gases having large number of molecules. Boltzmann constant is also related to the population of atoms in two levels.
+### A distribution, rather than one speed
+
+A sample at one temperature contains a huge number of particles. Collisions constantly exchange energy: some particles are moving quickly at a particular instant, some slowly. Statistical physics uses probability instead of trying to follow each individual particle.
+
+![Two energy states separated by an energy difference, with different populations.](/academy/12th/physics/01-thermal-physics/figures/boltzmann-levels.svg)
+
+Consider two possible energy states at thermal equilibrium, with equal degeneracy (the same number of ways to occupy each state). Let $E_1$ and $E_2$ be their energies and $N_1$ and $N_2$ their populations. The Boltzmann distribution gives
 
 $$
-\frac{N_{2}}{N_{1}} = e^{-\Delta E/k_{B}T} \quad \ldots (13.19)
+\boxed{\frac{N_2}{N_1}=e^{-\Delta E/(k_BT)}},\quad \Delta E=E_2-E_1
 $$
 
-where $(e^{-\Delta E/k_{B}T} = \text{Boltzmann factor})$ $N_{1}$ and $N_{2}$ are the population of lower and higher energy states, $\Delta E = (E_{2} - E_{1})$ is the energy difference between these states. The number density is directly proportional to the pressure. This equation is known as the Boltzmann distribution law and is important in describing the statistical mechanics of a large number of molecules. It states that the probability of finding the molecules in a particular energy state varies exponentially as the negative of the energy divided by $k_{B}T$; therefore, more particles reside in lower energy states than in higher ones.
+For $E_2>E_1$, the exponent is negative; the higher-energy state is less populated. At higher temperature the exponent becomes less negative for fixed $\Delta E$, so the relative population of the higher state increases.
 
-In a gas container, a molecule undergoes billions of collisions every second. Each collision changes the speed of molecule thereby changing the kinetic energy, but kinetic theory concludes that average kinetic energy at temperature $T$ is:
+These are statistical populations, not a claim that a particular molecule stays forever at one energy.
 
-$$
-E_{\mathrm{av}} = \frac{3}{2}k_{B}T \quad \ldots (13.20)
-$$
+:::practice-question{group="questions-comprehensive" number="3"}
 
-where $k_{B}$ is effectively the gas constant per molecule.
+The average translational energy of an ideal gas molecule still satisfies
 
-**For your information**
+$$\langle K_T\rangle=\frac32k_BT.$$
 
-> In 1860 James Clark Maxwell (1831–1879) derived an expression that describes the distribution of molecular speeds within the system at thermal equilibrium. About 60 years later, experiments were performed to confirm Maxwell's predictions.
+Maxwell's distribution describes the spread of molecular speeds. The most probable speed is the speed at the peak, while the rms speed weights larger speeds more strongly:
+
+$$v_{mp}=\sqrt{\frac{2k_BT}{m}},\qquad v_{rms}=\sqrt{\frac{3k_BT}{m}}.$$
+
+:::practice-question{group="questions-comprehensive" number="2"}

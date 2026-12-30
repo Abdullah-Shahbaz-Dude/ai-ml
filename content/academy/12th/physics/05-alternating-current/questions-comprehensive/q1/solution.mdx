@@ -5,4 +5,12 @@ description: "Worked solution for question 1."
 
 ## Solution
 
-### Question\n\nExplain the behaviour of a capacitor is an AC circuit. Derive the expression for capacitive reactance and discuss why current leads the voltage by $90^{\circ}$ or $\pi/2$ rad.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Charge is $q=Cv$. With $v=V_0\sin\omega t$,
+
+$$i=C\frac{dv}{dt}=\omega CV_0\cos\omega t=I_0\sin(\omega t+\pi/2).$$
+
+Thus current leads voltage by $90^\circ$. The peak current is $I_0=\omega CV_0$, so
+
+$$X_C=\frac{V_0}{I_0}=\frac1{\omega C}=\frac1{2\pi fC}.$$
+
+The same ratio applies to rms values. The ideal capacitor's average power over a full cycle is zero.

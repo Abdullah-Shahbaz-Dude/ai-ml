@@ -1,34 +1,124 @@
 ---
 title: "Half-Life and Carbon Dating"
-description: "Activity, half-life, carbon dating, and radioactive decay curves."
+description: "Activity, radioactive decay curves, half-life calculations and carbon dating, with Example 20.4."
 order: 2007
 ---
 
 ## 20.8 Half-Life
 
-The activity of a radioactive material is the rate at which its atoms decay. It is measured in Becquerels (Bq), where 1 Bq = 1 disintegration per second, or in Curies (Ci), where 1 Ci = 3.7 × 10¹⁰ disintegrations per second.
+The exact decay time of a single nucleus is random. But if we consider many identical radioactive nuclei, the fraction that remains follows a predictable statistical pattern. This permits us to estimate how old a sample is or how quickly its activity will decrease.
 
-The half-life of a radioactive isotope is the time it takes for half of the radioactive atoms in a sample to decay into a more stable form. Each isotope has a unique half-life that does not change.
+### Activity: how many decays occur per second?
 
-```
-N = N₀ × (1/2)ⁿ
-```
+The activity of a sample is its rate of nuclear decay, measured in becquerels (Bq).
 
-where n = Δt / T₁/₂
+$$
+1\,\mathrm{Bq}=1\ \text{decay per second}
+$$
 
-### Carbon Dating
+An older unit is the curie: $1\,\mathrm{Ci}=3.7\times10^{10}\,\mathrm{Bq}$. Radiation detectors such as Geiger counters and scintillation detectors register radiation events; measured count rate is related to activity, but not every disintegration is detected. Background radiation and detector efficiency affect the measured count rate.
 
-Carbon dating is a scientific method used to determine the age of ancient organic materials like wood, bones, and shells up to 50,000 years old. It is based on the radioactive decay of carbon-14.
+For the same number of undecayed nuclei, the isotope with a shorter half-life generally has greater activity.
 
-Living organisms constantly absorb carbon-14 while they are alive. When an organism dies, it stops absorbing carbon, and the carbon-14 starts to decay at a fixed rate, with a half-life of about 5,730 years.
+### Why do samples halve instead of losing a fixed amount?
+
+The **half-life**, $T_{1/2}$, is the time required for half the undecayed nuclei of a given radioactive isotope to decay. It is a characteristic property of the nuclide and is largely independent of everyday physical or chemical conditions.
+
+![A decay curve starts at 100 percent and reaches 50, 25, 12.5 and 6.25 percent at successive half-lives; a small sample icon sequence shows half of the remaining nuclei, rather than half of the initial amount, disappearing each interval.](/academy/10th/physics/20-atomic-and-nuclear-physics/figures/half-life-curve.svg)
+
+*Figure 20.14 — A smooth curve represents the expected behaviour of a large sample, not the exact history of a few individual nuclei.*
+
+Let $N_0$ be the original number of radioactive nuclei and $N$ the number of undecayed nuclei remaining.
+
+| Elapsed half-lives | Fraction left | Percentage left |
+|---|---|---|
+| 0 | 1 | 100% |
+| 1 | 1/2 | 50% |
+| 2 | 1/4 | 25% |
+| 3 | 1/8 | 12.5% |
+| 4 | 1/16 | 6.25% |
+
+After $n$ half-lives,
+
+$$
+\boxed{N=N_0\left(\frac12\right)^n}
+$$
+
+where the number of half-lives is
+
+$$
+\boxed{n=\frac{\Delta t}{T_{1/2}}}\quad(20.6)
+$$
+
+The same fraction applies to the mass of the original radioactive isotope (not the total mass of all daughter products) and, in ideal conditions, to its activity.
+
+:::practice-question{group="questions-numerical-problems" number="3"}
+
+### Reading an unknown half-life from a graph
+
+To read the half-life from a decay curve, find a value of the undecayed amount or activity, then identify the time at which it has fallen to half that value. The horizontal distance between these points is one half-life. It should be the same for any starting point on an ideal exponential decay curve.
+
+:::details{title="Why a short observation can estimate a long half-life"}
+For a large sample, activity $A$ is related to the number of parent nuclei by $A=\lambda N$, where $\lambda$ is the decay constant. The half-life is $T_{1/2}=\ln(2)/\lambda$. Scientists can estimate the decay constant from measured activity and number of atoms, or from a fitted decay curve, without waiting an entire half-life. Long half-lives imply very small fractional changes, making accurate professional measurements essential.
+:::
+
+:::practice-question{group="questions-numerical-problems" number="6"}
+
+### Half-lives of selected isotopes
+
+| Isotope | Approximate half-life | Familiar context |
+|---|---|---|
+| Carbon-14 | 5,730 years | Dating organic remains |
+| Uranium-238 | 4.5 billion years | Geological dating |
+| Potassium-40 | 1.25 billion years | Geological dating |
+| Thorium-232 | 14 billion years | Geological studies |
+| Radon-222 | 3.8 days | Environmental radiation monitoring |
+| Iodine-131 | 8 days | Thyroid medicine |
+| Cobalt-60 | 5.27 years | Radiotherapy and industrial radiography |
+| Tritium | 12.3 years | Scientific tracing |
+| Polonium-210 | 138 days | Specialized scientific applications |
+| Strontium-90 | 28.8 years | Environmental monitoring and scientific research |
+
+The textbook table prints days for cobalt-60, tritium and strontium-90; the correct unit for those three entries is years. The textbook's polonium numerical uses given hypothetical values, which may differ slightly from the rounded tabulated physical half-life.
+
+### Carbon dating: using radioactive decay as a clock
+
+Cosmic-ray interactions in the atmosphere continually produce carbon-14. It becomes part of atmospheric carbon dioxide, enters plants through photosynthesis, and passes along the food chain. Living organisms exchange carbon with their environment, so their carbon-14 abundance is related to that of the environment.
+
+![Conceptual carbon dating pathway: atmospheric carbon-14 enters living plants and animals; after death the carbon-14 fraction decreases as time passes, and its remaining abundance provides an age estimate.](/academy/10th/physics/20-atomic-and-nuclear-physics/figures/carbon-dating.svg)
+
+*Figure 20.15 — The age estimate comes from the decay of the original carbon-14 after carbon exchange ends.*
+
+When an organism dies, it stops exchanging carbon with its environment. Carbon-14 continues to decay with a half-life of about 5,730 years. The remaining carbon-14 relative to the original ratio can be used to estimate when the organism died.
+
+:::practice-question{group="questions-numerical-problems" number="2"}
+
+Radiocarbon dating is valuable for suitable organic remains such as wood and bone, generally up to about 50,000 years. It does not directly date most mineral rocks or very old geological fossils. Initial atmospheric carbon-14 has varied, and contamination or exchange with other carbon sources can affect results; scientists use calibration and uncertainty estimates rather than treating every measured age as exact.
 
 ### Example 20.4
 
-We have a 50 mg sample of lead-212. It decays by beta and gamma emission with a half-life of 10.6 hours. How much of the pure sample is left after 53 hours?
+A sample initially contains 50 mg of lead-212 with half-life 10.6 hours. Find the mass of lead-212 remaining after 53 hours.
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/20-atomic-and-nuclear-physics/figures/question-example-half-life.svg" alt="Example 20.4: half-life calculation; setup and requested quantity."}
 
-```
-n = 53 / 10.6 = 5 half-lives
-N = 50 × (1/2)⁵ = 1.56 mg
-```
+**Solution**
+
+First find how many half-lives have passed:
+
+$$
+n=\frac{53}{10.6}=5
+$$
+
+Then calculate the remaining mass of the original isotope:
+
+$$
+m=50\left(\frac12\right)^5\,\mathrm{mg}
+=\frac{50}{32}\,\mathrm{mg}
+\approx\boxed{1.56\,\mathrm{mg}}
+$$
+
+The remaining lead-212 is only part of the material: other nuclei formed by the decay also remain or decay further.
+
+:::practice-question{group="questions-numerical-problems" number="7"}
+
+Continue with the remaining numerical questions in Practice. Always distinguish the quantity that has decayed from the quantity that remains.

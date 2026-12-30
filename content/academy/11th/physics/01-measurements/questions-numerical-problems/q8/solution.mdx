@@ -1,10 +1,12 @@
 ---
-title: "Numerical Problems — Question 8 (Solution)"
-description: "Book answer for the time period of a simple pendulum."
+title: "Measurements — Numerical Problems Q8"
+description: "Textbook-aligned answer with reasoning. Where the supplied scan is unclear, the limitation is identified."
 ---
 
 ## Solution
 
-$$
-T = \mathrm{constant}\,\sqrt{\ell/g}
-$$
+Assume $T=k\ell^a m^b g^c f(\theta)$, where angle is dimensionless and $f$ is a dimensionless function. Then $$T=L^a M^b(LT^{-2})^c=M^bL^{a+c}T^{-2c}.$$ Match powers: $b=0$, $a+c=0$, $-2c=1$. Thus $c=-\frac12$, $a=\frac12$.
+
+$$T=k f(\theta)\sqrt{\ell/g}.$$
+
+For small oscillations $kf(\theta)=2\pi$, from dynamical analysis, giving $T=2\pi\sqrt{\ell/g}$. Dimensional analysis alone cannot determine the angle dependence or constant.

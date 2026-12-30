@@ -369,6 +369,10 @@
 .questionSummary:focus-visible{outline:2px solid var(--studio-green);outline-offset:3px}
 .questionNumber{flex:none;font-size:.78rem;font-weight:750;color:var(--studio-green);background:var(--studio-soft);border-radius:.42rem;padding:.38rem .55rem;white-space:nowrap}
 .questionStatement{flex:1;min-width:0;font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+/* The visual setup is the first item of the expanded question body. */
+.questionVisual{display:block;width:100%;max-width:680px;margin:.15rem auto 1.1rem;line-height:0}
+.questionVisual img{display:block;width:100%;height:auto;max-width:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+
 .questionSummary .chevron{color:var(--studio-green);flex:none}
 .questionCard[open]>.questionSummary{border-bottom:1px solid var(--studio-line);background:var(--studio-soft);border-radius:.65rem .65rem 0 0}
 .questionCard[open]>.questionSummary .chevron{transform:rotate(180deg)}
@@ -1499,4 +1503,162 @@ a.caseRoadmapNode:hover,a.caseRoadmapNode:focus-visible{border-color:var(--case-
 @media(max-width:1023px){
  .videoNotesContent{max-height:55vh}
  .videoStudio[data-video-notes-open="true"] .videoNotesPanel{grid-column:1/-1}
+}
+
+
+/* Generic academic Practice category accents. The data attribute is emitted
+   exclusively by AcademicPractice, not the Chapter 5 reader or Video Lessons. */
+.studio.practiceStudio :global([data-academic-practice-category="questions-comprehensive"]) {
+  --practice-accent: #5543a2;
+}
+.studio.practiceStudio :global([data-academic-practice-category="questions-constructed-response"]) {
+  --practice-accent: #986018;
+}
+.studio.practiceStudio :global([data-academic-practice-category="questions-multiple-choice"]) {
+  --practice-accent: #2866a5;
+}
+.studio.practiceStudio :global([data-academic-practice-category="questions-short-answer"]) {
+  --practice-accent: #22776b;
+}
+.studio.practiceStudio :global([data-academic-practice-category="questions-numerical-problems"]) {
+  --practice-accent: #a64769;
+}
+:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-comprehensive"]),
+:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-comprehensive"]) {
+  --practice-accent: #b9aaf0;
+}
+:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-constructed-response"]),
+:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-constructed-response"]) {
+  --practice-accent: #e3b875;
+}
+:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-multiple-choice"]),
+:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-multiple-choice"]) {
+  --practice-accent: #93c5f7;
+}
+:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-short-answer"]),
+:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-short-answer"]) {
+  --practice-accent: #80d3bc;
+}
+:global(.dark) .studio.practiceStudio :global([data-academic-practice-category="questions-numerical-problems"]),
+:global(.reader-theme-midnight) .studio.practiceStudio :global([data-academic-practice-category="questions-numerical-problems"]) {
+  --practice-accent: #e4a4bd;
+}
+.studio.practiceStudio .practiceTab:global([data-academic-practice-category]) {
+  color: var(--practice-accent);
+}
+.studio.practiceStudio .practiceTab:global([data-academic-practice-category])[aria-selected="true"] {
+  border-bottom-color: var(--practice-accent);
+  background: color-mix(in srgb, var(--practice-accent) 5%, var(--studio-bg));
+}
+.studio.practiceStudio .practiceTab:global([data-academic-practice-category]) .practiceTabCount {
+  color: var(--practice-accent);
+  background: color-mix(in srgb, var(--practice-accent) 11%, var(--studio-bg));
+}
+.studio.practiceStudio .practiceTab:global([data-academic-practice-category]):focus-visible {
+  outline-color: var(--practice-accent);
+}
+.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"]) {
+  --question-accent: var(--practice-accent);
+}
+.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"]) > .questionSummary {
+  background: color-mix(in srgb, var(--practice-accent) 6%, var(--studio-bg));
+}
+.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"]) > .questionSummary:hover,
+.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"])[open] > .questionSummary {
+  background: color-mix(in srgb, var(--practice-accent) 12%, var(--studio-bg));
+}
+.studio.practiceStudio :global([role="tabpanel"][data-academic-practice-category]) .questionCard:global([data-chapter5-question="exercise"]) .questionNumber {
+  color: var(--practice-accent);
+  background: color-mix(in srgb, var(--practice-accent) 13%, var(--studio-bg));
+}
+
+/* Shared, generic lesson navigation: stronger solid panel separation, no
+   changes to body, video or practice palettes and no layout changes. */
+.readerSidebarTint {
+  --nav-paper: #f3f8f7;
+  --nav-line: #bccfce;
+  --nav-ink: #263e49;
+  --nav-heading: #163d43;
+  --nav-hover: #e8f2f0;
+  --nav-active: #e0efec;
+  --nav-active-ink: #115e59;
+  --nav-accent: #0f766e;
+  background-color: var(--nav-paper);
+  border-color: var(--nav-line);
+  color: var(--nav-ink);
+}
+:global(.reader-theme-sepia) .readerSidebarTint {
+  --nav-paper: #f1e6d0;
+  --nav-line: #c8b899;
+  --nav-ink: #423b31;
+  --nav-heading: #2d4a40;
+  --nav-hover: #e5dec9;
+  --nav-active: #dce5d1;
+  --nav-active-ink: #18594f;
+  --nav-accent: #0f766e;
+}
+:global(.reader-theme-midnight) .readerSidebarTint {
+  --nav-paper: #20343d;
+  --nav-line: #42636a;
+  --nav-ink: #d9e6e9;
+  --nav-heading: #a7e1dc;
+  --nav-hover: #2a4650;
+  --nav-active: #254f50;
+  --nav-active-ink: #b3f4e8;
+  --nav-accent: #5eead4;
+}
+.readerSidebarTint [data-reader-sidebar-heading] {
+  color: var(--nav-heading);
+  border-color: var(--nav-line);
+}
+.readerSidebarTint [data-reader-sidebar-heading] :is(a, h5, span) {
+  color: inherit;
+}
+.readerSidebarTint nav :is(a, button) { color: var(--nav-ink); }
+.readerSidebarTint nav a > span { color: inherit; }
+.readerSidebarTint nav :is(a, button):hover {
+  background-color: var(--nav-hover);
+  color: var(--nav-active-ink);
+}
+.readerSidebarTint nav :is([aria-current="page"], [aria-current="location"], [data-sidebar-active="true"]) {
+  background-color: var(--nav-active);
+  color: var(--nav-active-ink);
+  border-left-color: var(--nav-accent);
+}
+.readerSidebarTint nav [data-sidebar-active="true"] :is(a, button) {
+  color: var(--nav-active-ink);
+}
+.readerSidebarTint nav [data-sidebar-active="true"] a > span { color: inherit; }
+
+/* Center within the actual, possibly max-width constrained reading column.
+   Add back half the space consumed by the adjacent desktop outline only when
+   present, then bias 40px left. The overlay drawer never affects this math. */
+@media (min-width: 1024px) {
+  .centeredGenericLesson {
+    --lesson-outline-reserve: 0px;
+  }
+  .centeredGenericLesson:has(+ aside[aria-label="Current section outline"]) {
+    --lesson-outline-reserve: calc(185px + .75rem);
+  }
+  .centeredGenericLesson > .studio {
+    margin-inline-start: clamp(0px, calc((100% - 830px + var(--lesson-outline-reserve)) / 2 - 40px), max(0px, calc(100% - 830px)));
+    margin-inline-end: auto;
+  }
+}
+@media (min-width: 1536px) {
+  .centeredGenericLesson:has(+ aside[aria-label="Current section outline"]) {
+    --lesson-outline-reserve: calc(185px + 2rem);
+  }
+}
+
+/* More title space in the desktop Lessons panel; mobile and right outline
+   retain their existing padding/indentation. */
+.genericDesktopChapterOutline > nav { padding-inline: .25rem; }
+.genericDesktopChapterOutline .simpleChapterLink {
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: .2rem;
+  padding-inline: .3rem;
+}
+.genericDesktopChapterOutline > :is([data-reader-sidebar-heading], a) {
+  padding-inline: .5rem;
 }

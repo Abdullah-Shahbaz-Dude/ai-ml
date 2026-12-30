@@ -6,60 +6,79 @@ order: 1602
 
 ## 16.2 Electromotive Force and Potential Difference
 
-Electromotive force (e.m.f.) and potential difference (p.d.) are two important concepts, both measured in volts (V). One volt is defined as one joule of energy per coulomb of charge:
+A battery converts stored chemical energy into electrical energy. Generators and thermocouples use different energy sources. The source does work to maintain a potential difference across its terminals, which can sustain current when there is a complete circuit.
 
-```
-1 V = 1 J C⁻¹
-```
+### Energy transferred per unit charge
 
-### Electromotive Force (e.m.f.)
+Electromotive force (emf) is energy supplied per unit charge by the source; it is not a mechanical force.
 
-A source of e.m.f. converts non-electrical energy, like chemical, thermal, or mechanical energy, into electrical energy. Examples include batteries, thermocouples, and generators.
+$$\mathcal E=\frac{W_{\rm supplied}}Q.$$
 
-> Electromotive force is the electric potential energy supplied by a battery to a unit positive charge when it flows through the closed circuit.
+Electric potential is electric potential energy per unit charge relative to a reference. Potential difference between two points equals the energy transferred per unit charge through a component:
 
-```
-E = W / Q
-```
+$$V=\frac WQ,\qquad 1\,\mathrm V=1\,\mathrm{J\,C^{-1}}.$$
 
-where E is e.m.f., W is energy converted, and Q is charge.
-
-### Potential Difference (p.d.)
-
-Electric potential is the amount of electric potential energy per unit charge at a specific point in an electric field:
-
-```
-V = W / Q
-```
-
-The potential difference is the difference in electric potential between two points in a circuit.
-
-### Voltmeters
-
-A voltmeter measures potential difference. It is always connected in parallel across the component whose voltage is to be measured. Both analog and digital voltmeters are available with different ranges.
-
-### Total e.m.f. of Series Connected Sources
-
-When voltage sources are connected in series, their total e.m.f. is the sum of their individual e.m.f.s:
-
-```
-E_total = E₁ + E₂ + ... + Eₙ
-```
-
-### E.m.f. of Identical Sources Connected In Parallel
-
-When identical sources are connected in parallel, the total e.m.f. remains equal to the e.m.f. of one source. The total current supplied increases because additional paths are available.
-
-```
-E_total = E₁ = E₂ = ... = Eₙ
-```
+A voltmeter is connected in parallel across the component. It has very high resistance to minimize the current it draws. A battery's emf is approximately its open-circuit voltage, while the terminal voltage under load may be smaller due to internal resistance.
 
 ### Example 16.1
 
 A battery does 120 J of work to move a charge of 20 C through a circuit. What is the potential difference across the circuit?
 
-**Solution:**
 
-```
-V = W / Q = 120 / 20 = 6 V
-```
+:::question-visual{src="/academy/10th/physics/16-electricity/figures/q-example1.svg" alt="Battery supplies 120 J to 20 C; find potential difference"}
+
+**Solution**
+
+
+$$V=\frac WQ=\frac{120}{20}=\boxed{6\,\mathrm V}.$$
+
+
+:::practice-question{group="questions-multiple-choice" number="4"}
+
+
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+
+
+:::practice-question{group="questions-constructed-response" number="1"}
+
+
+
+:::practice-question{group="questions-comprehensive" number="2"}
+
+
+### Combine sources
+
+For cells aligned in series, each transfers more energy per charge, so their emfs add.
+
+$$\mathcal E_{\rm total}=\mathcal E_1+\mathcal E_2+\cdots+\mathcal E_n.$$
+
+### Example 5 (unnumbered textbook illustration)
+
+Four batteries, each with emf 1.5 V, are aligned in series. Find the total emf.
+
+
+:::question-visual{src="/academy/10th/physics/16-electricity/figures/q-num4.svg" alt="Four aligned 1.5 V batteries, find total emf"}
+
+**Solution**
+
+
+$$\mathcal E_{\rm total}=4(1.5)=6\,\mathrm V.$$
+
+Identical compatible sources connected in parallel share the two terminal potentials. The emf remains that of one source, but the combination can supply more current or run for longer depending on source properties and load. Real sources must be compatible and approved for parallel operation.
+
+### Example 6 (unnumbered textbook illustration)
+
+Four identical 1.5 V batteries are connected in parallel. Find the combination emf.
+
+
+:::question-visual{src="/academy/10th/physics/16-electricity/figures/q-example-parallel.svg" alt="Four identical 1.5 V batteries connected across the same two nodes"}
+
+**Solution**
+
+
+$$\mathcal E_{\rm total}=1.5\,\mathrm V.$$
+
+
+:::practice-question{group="questions-numerical-problems" number="4"}

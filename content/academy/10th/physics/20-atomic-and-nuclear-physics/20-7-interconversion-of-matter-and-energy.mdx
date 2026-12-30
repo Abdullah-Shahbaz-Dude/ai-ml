@@ -1,52 +1,92 @@
 ---
 title: "Interconversion of Matter and Energy"
-description: "Einstein's equation E = mc², mass defect, and energy calculation in nuclear reactions."
+description: "Einstein's mass-energy relation, atomic mass units and textbook Example 20.3."
 order: 2006
 ---
 
 ## 20.7 Interconversion of Matter and Energy
 
-Matter and energy can be converted into each other, a concept explained by Einstein's equation:
+In a nuclear reaction, the total rest mass of the final particles can be less than that of the initial particles. The difference does not disappear: it is accounted for by other forms of energy.
 
-```
-E = mc²
-```
+### Einstein's mass-energy equation
 
-where:
+Einstein's relation between rest mass and rest energy is
 
-- E = energy
-- m = mass
-- c = speed of light (3 × 10⁸ m s⁻¹)
+$$
+\boxed{E=mc^2}
+$$
 
-A small amount of mass can turn into a huge amount of energy, as seen in nuclear fission and fusion. In nuclear reactions, the total mass of the products is slightly less than the mass of the reactants. This missing mass is called **mass defect (Δm)**.
+where $m$ is mass in kilograms and $c=3.0\times10^8\,\mathrm{m\,s^{-1}}$ is the speed of light in vacuum. The rest energy is measured in joules. The same relation allows energy to become particle rest mass in processes such as pair production, provided all conservation laws are satisfied.
+
+![A conceptual energy-balance illustration showing the initial rest energy and final rest energy plus released kinetic or radiation energy, with the total conserved.](/academy/10th/physics/20-atomic-and-nuclear-physics/figures/mass-energy-balance.svg)
+
+*Figure 20.13 — Energy is conserved when all forms, including rest energy, are included. The bars are schematic, not measured data.*
+
+For a reaction releasing energy, calculate the difference in total reactant and product rest masses:
+
+$$
+\Delta m=m_{\mathrm{reactants}}-m_{\mathrm{products}}
+$$
+
+$$
+\boxed{E_{\mathrm{released}}=\Delta m\,c^2}
+$$
+
+If $\Delta m$ is positive, the rest-energy decrease appears as kinetic energy, radiation and other energy carried by the products. When a reaction requires energy, the input energy may increase the total rest mass of the final particles.
+
+:::practice-question{group="questions-multiple-choice" number="6"}
+
+### Using atomic mass units
+
+The unified atomic mass unit $\mathrm u$ is defined as one-twelfth of the mass of a neutral carbon-12 atom in its ground state.
+
+$$
+1\,\mathrm u\approx1.6605\times10^{-27}\,\mathrm{kg}
+$$
+
+The corresponding rest energy is
+
+$$
+1\,\mathrm u\,c^2\approx931.5\,\mathrm{MeV}
+$$
+
+This lets us find the energy directly in megaelectronvolts when the rest-mass difference is given in atomic mass units.
 
 ### Example 20.3
 
-Calculate the energy released in the fission reaction:
+The textbook gives masses for one fission transformation with uranium-235 and a neutron as reactants, and barium-141, krypton-92 and three neutrons as products. Calculate the energy released in this individual nuclear transformation using the tabulated values.
 
-```
-²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹₀n + Energy
-```
+:::question-visual{src="/academy/10th/physics/20-atomic-and-nuclear-physics/figures/question-example-mass-difference.svg" alt="Example 20.3: mass-energy calculation; setup and requested quantity."}
 
-Given masses:
+**Solution**
 
-- Mass of ²³⁵₉₂U = 235.0439 u
-- Mass of neutron = 1.0087 u
-- Mass of ¹⁴¹₅₆Ba = 140.9144 u
-- Mass of ⁹²₃₆Kr = 91.9262 u
-- Mass of 3 neutrons = 3 × 1.0087 = 3.0261 u
+Use the mass difference, not the mass number. The reactant masses and product masses must be added separately.
 
-**Solution:**
+$$
+m_{\mathrm r}=235.0439+1.0087=236.0526\,\mathrm u
+$$
 
-```
-Mass defect Δm = (235.0439 + 1.0087) - (140.9144 + 91.9262 + 3.0261)
-Δm = 236.0526 - 235.8667 = 0.1859 u
-Energy E = Δm × 931.5 MeV/u
-E = 0.1859 × 931.5 = 173.2 MeV
-```
+$$
+m_{\mathrm p}=140.9144+91.9262+3(1.0087)=235.8667\,\mathrm u
+$$
 
-### Atomic Mass Unit
+$$
+\Delta m=236.0526-235.8667=0.1859\,\mathrm u
+$$
 
-```
-1 u = 1/12 the mass of a carbon-12 atom ≈ 1.6605 × 10⁻²⁷ kg
-```
+The energy equivalent of this rest-mass difference is
+
+$$
+E=0.1859\times931.5\,\mathrm{MeV}
+\approx\boxed{173.2\,\mathrm{MeV}}
+$$
+
+The result is the energy associated with this one specified product channel using the textbook's rounded masses, not a universal value for every nuclear transformation.
+
+:::practice-question{group="questions-numerical-problems" number="5"}
+
+:::note
+
+When the mass difference is given in kilograms, use $c^2$ in SI units to obtain joules. When it is given in $\mathrm u$, use the equivalent $931.5\,\mathrm{MeV/u}$ conversion.
+
+:::

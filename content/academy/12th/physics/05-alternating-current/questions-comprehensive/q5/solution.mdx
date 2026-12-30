@@ -5,4 +5,12 @@ description: "Worked solution for question 5."
 
 ## Solution
 
-### Question\n\nDefine full-wave rectification? Draw circuit, input and output signal phasor diagrams to explain how full-wave rectification is achieved by use of full wave bridge rectifier.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Full-wave rectification converts both half-cycles of AC to unidirectional load current.
+
+![Conceptual full-wave bridge diode circuit.](/academy/12th/physics/05-alternating-current/figures/bridge-rectifier-concept.svg)
+
+In the positive half-cycle one diode pair conducts; the opposite pair conducts in the negative half-cycle, but load current retains the same direction.
+
+![AC input and both half-wave and full-wave output waveforms.](/academy/12th/physics/05-alternating-current/figures/rectifier-waveforms.svg)
+
+For ideal diodes the unsmoothed output is proportional to $|\sin\omega t|$, with ripple frequency $2f$. Smoothing filters can reduce the variation in the DC output.

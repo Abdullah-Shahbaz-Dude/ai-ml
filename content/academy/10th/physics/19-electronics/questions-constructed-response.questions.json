@@ -1,9 +1,44 @@
 {
   "questions": [
-    { "number": 1, "statement": "Why would a diode be damaged if it is connected in reverse bias with a very high voltage? What does this tell us about the diode's physical limits?" },
-    { "number": 2, "statement": "What makes an LED glow brighter or dimmer depending on the voltage applied? How is this property used in adjustable display brightness?" },
-    { "number": 3, "statement": "Why are digital systems more reliable than analog systems when transmitting signals over long distances?" },
-    { "number": 4, "statement": "Why is the NOT gate also called an inverter, and how can such a simple function have a major role in digital decision-making?" },
-    { "number": 5, "statement": "Why would a security system use NAND gates instead of OR or AND gates for certain logical conditions?" }
+    {
+      "number": 1,
+      "statement": "Why would a diode be damaged if it is connected in reverse bias with a very high voltage? What does this tell us about the diode's physical limits?",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-constructed-response-1-reverse-bias-limits.svg",
+        "alt": "A diode under reverse bias; High reverse voltage, Physical limits?"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "What makes an LED glow brighter or dimmer depending on the voltage applied? How is this property used in adjustable display brightness?",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-constructed-response-2-led-display-brightness.svg",
+        "alt": "LED brightness; Brightness changes, What controls the change?"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Why are digital systems more reliable than analog systems when transmitting signals over long distances?",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-constructed-response-3-digital-transmission.svg",
+        "alt": "Compare signal representations; Transmission over long distance, Why reliability differs?"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Why is the NOT gate also called an inverter, and how can such a simple function have a major role in digital decision-making?",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-constructed-response-4-not-inverter.svg",
+        "alt": "NOT gate decision; Input and output relation, Role in decisions?"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Why would a security system use NAND gates instead of OR or AND gates for certain logical conditions?",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-constructed-response-5-nand-logic-choice.svg",
+        "alt": "Digital decision in a security system; NAND, OR or AND, Which logical relation is needed?"
+      }
+    }
   ]
 }

@@ -1,42 +1,162 @@
 ---
 title: "Transformer"
-description: "Principle, construction, step-up and step-down transformers, and solved example."
+description: "How changing magnetic flux transfers energy between coils, step-up and step-down transformers, the turns-ratio equation, and worked example 18.2."
 order: 1803
 ---
 
 ## 18.3 Transformer
 
-A transformer is a device used to increase or decrease the voltage in an alternating current (A.C) circuit. It works without any electrical connection between its input and output coils.
+An electricity line may carry thousands of volts, but equipment in a home generally requires a much lower voltage. How can we change the voltage of an alternating supply without electrically joining the high-voltage and low-voltage circuits?
+
+A **transformer** changes the voltage of an alternating current (AC) supply through **mutual electromagnetic induction**. Two separate coils are linked by a changing magnetic field.
+
+![Primary and secondary coils wound around a common soft iron core. The AC input produces changing magnetic flux, which links the secondary winding and induces a voltage in its separate load circuit.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/transformer-construction.svg)
+
+*Figure 18.7 — The windings are electrically insulated from one another and from the core. The dashed line shows the magnetic flux path at one instant; its direction reverses as the AC alternates.*
 
 ### Construction
 
-A simple transformer consists of:
+- The **primary winding** has $N_p$ turns and receives the input AC voltage $V_p$.
+- The **secondary winding** has $N_s$ turns and supplies the output AC voltage $V_s$.
+- A **soft iron core** provides an effective magnetic path linking both windings. It is easily magnetised and demagnetised as the alternating field changes.
 
-1. **Primary coil (N_p turns):** connected to the input A.C. voltage.
-2. **Secondary coil (N_s turns):** connected to the output circuit.
-3. **Soft iron core:** links the two coils magnetically.
+Iron couples the changing magnetic flux much more effectively than wood or plastic. The core transfers magnetic flux, not electric current, from one winding to the other.
 
-### Working
+:::practice-question{group="questions-constructed-response" number="2"}
 
-When an alternating voltage V_p is applied to the primary coil, an alternating current I_p flows. This produces a changing magnetic field in the iron core. The changing magnetic field passes through the secondary coil and induces an alternating voltage V_s, causing current I_s to flow. Energy is transferred from the primary to the secondary coil through the magnetic field.
+### Working: from one coil to the other
 
-### Step-up and Step-down Transformers
+1. An alternating voltage applied to the primary produces an alternating current $I_p$.
+2. The current creates magnetic flux in the iron core. As the current changes, the flux changes too.
+3. This changing flux links the secondary winding. According to Faraday's law, an alternating electromotive force (e.m.f.) is induced across its terminals.
+4. When a load completes the secondary circuit, the induced voltage drives an alternating current $I_s$ through that load.
 
-- **Step-up transformer:** Secondary coil has more turns than primary, so output voltage is increased.
-- **Step-down transformer:** Secondary coil has fewer turns than primary, so output voltage is reduced.
+Thus energy is transferred magnetically between the two electrically separate circuits. An output voltage can be present even when the secondary circuit is open; a load is required for continuous secondary current.
 
-### Turns-Ratio Equation
+**Why not steady DC?** After any brief switching transient, steady direct current does not produce changing flux, so the secondary has no sustained induced voltage. An ordinary AC transformer should not be connected to a DC supply because excessive primary current can overheat it.
 
-```
-V_s / V_p = N_s / N_p
-```
+:::practice-question{group="questions-constructed-response" number="4"}
+
+### Step-up and step-down transformers
+
+The shared magnetic flux passes through every turn. Since the induced voltages from successive turns add, changing the number of turns changes the output voltage.
+
+![A step-up transformer has five primary turns and ten secondary turns, so it doubles the voltage. A step-down transformer has ten primary turns and five secondary turns, so it halves the voltage.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/transformer-step-up-down.svg)
+
+*Figure 18.8 — Both types rely on the same induction principle. Only the ratio of secondary turns to primary turns changes.*
+
+When $N_s>N_p$, the transformer is **step-up** and the output voltage is greater than the input voltage. When $N_s<N_p$, it is **step-down** and the output voltage is lower. If the turns are equal, an ideal transformer supplies the same voltage.
+
+### Turns-ratio equation
+
+In the ideal-transformer model, the changing flux linking each turn is the same. The output-to-input voltage ratio therefore equals the turns ratio:
+
+$$
+\boxed{\frac{V_s}{V_p}=\frac{N_s}{N_p}}\quad\ldots(18.3)
+$$
+
+Solving for the secondary voltage,
+
+$$
+V_s=V_p\frac{N_s}{N_p}
+$$
+
+Here, $V_p$ and $V_s$ are measured in volts, while $N_p$ and $N_s$ are the numbers of turns on the primary and secondary windings. Use the same kind of voltage value on both sides (both rms or both peak).
+
+:::details{title="Why the turns-ratio equation works"}
+Faraday's law tells us that the instantaneous induced e.m.f. in a winding is proportional to its number of turns $N$:
+
+$$
+\mathcal{E}=-N\frac{\mathrm{d}\Phi}{\mathrm{d}t}
+$$
+
+With ideal magnetic coupling, both windings have the same linked flux per turn $\Phi(t)$. Compare their e.m.f. magnitudes:
+
+$$
+\frac{|\mathcal{E}_s|}{|\mathcal{E}_p|}
+=\frac{N_s|\mathrm{d}\Phi/\mathrm{d}t|}{N_p|\mathrm{d}\Phi/\mathrm{d}t|}
+=\frac{N_s}{N_p}
+$$
+
+With negligible losses and voltage drops, the applied primary voltage and induced secondary terminal voltage obey this relation. The shared rate of flux change cancels, leaving only the number of turns.
+:::
+
+For example, if the primary has 5 turns and the secondary has 10 turns, then
+
+$$
+\frac{V_s}{V_p}=\frac{10}{5}=2
+$$
+
+The output voltage is twice the input voltage. A transformer with the same two winding counts reversed has a voltage ratio of $5/10=1/2$.
+
+:::note
+
+**Easy intuition:** Compare the turns before doing any arithmetic. If the answer says a transformer with fewer secondary turns raises the voltage, the ratio was inverted.
+
+:::
+
+:::practice-question{group="questions-numerical-problems" number="3"}
+
+:::practice-question{group="questions-numerical-problems" number="4"}
+
+:::practice-question{group="questions-numerical-problems" number="5"}
+
+### Why transformers are useful in electricity transmission
+
+Power is lost as heat when current passes through a cable with resistance $R$. For a cable carrying rms current $I$, the heating power is
+
+$$
+P_{\mathrm{loss}}=I^2R
+$$
+
+Transmission systems use step-up transformers near generating stations to raise voltage and thereby reduce the current required for a given transmitted power. A smaller current means a much smaller resistive loss. Before electricity reaches consumers, step-down transformers reduce the voltage to a suitable level.
+
+**The important distinction:** Raising voltage does not create energy. The ideal transformer conserves power; real transformers have small losses.
+
+:::details{title="Why a higher transmission voltage reduces heating"}
+For a fixed transmitted power (assuming unity power factor), $P=VI$. If the voltage is doubled while the power stays the same, the current is halved. For the same cable resistance,
+
+$$
+P_{\mathrm{loss,new}}=\left(\frac{I}{2}\right)^2R=\frac{P_{\mathrm{loss,old}}}{4}
+$$
+
+Therefore doubling the transmission voltage reduces the cable heating loss to one-quarter. The square in $I^2R$ is why reducing current is so useful.
+:::
 
 ### Example 18.2
 
-Electricity is transmitted at a voltage of 20,000 V with a current of 5 A through power cables that have a resistance of 10 Ω. Calculate the power loss in the cables.
+A transmission cable carries $5\,\mathrm{A}$ at $20{,}000\,\mathrm{V}$. Its resistance is $10\,\Omega$. Find the power dissipated as heat in the cable.
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/question-example-18-2.svg" alt="A transmission cable is shown with supply voltage 20,000 volts, current 5 amperes and resistance 10 ohms. Power dissipated as heat is unknown."}
 
-```
-P_loss = I²R = (5)² × 10 = 250 W
-```
+**Given**
+
+$$
+V=20{,}000\,\mathrm{V},\qquad I=5\,\mathrm{A},\qquad R=10\,\Omega
+$$
+
+**Solution**
+
+The question asks for the heating loss in the cable, not the total power being transmitted. Use $I^2R$, rather than multiplying the transmission voltage by current:
+
+$$
+P_{\mathrm{loss}}=I^2R
+=(5)^2(10)=25\times10
+$$
+
+**Final answer**
+
+$$
+\boxed{P_{\mathrm{loss}}=250\,\mathrm{W}}
+$$
+
+The cable resistance and current determine this heating loss. The given voltage describes the supply but is not needed when current is already known.
+
+### Practice this concept
+
+Use the chapter's original exercise numbers to check your understanding:
+
+- [MCQ 18.5: How does energy cross the transformer?](/academy/10th/physics/electromagnetic-induction-and-em-waves/questions-multiple-choice/q5)
+- [Short answer 18.5: Definition and principle](/academy/10th/physics/electromagnetic-induction-and-em-waves/questions-short-answer/q5)
+- [Constructed response 18.2: Purpose of the iron core](/academy/10th/physics/electromagnetic-induction-and-em-waves/questions-constructed-response/q2) and [18.4: AC versus DC](/academy/10th/physics/electromagnetic-induction-and-em-waves/questions-constructed-response/q4)
+- [Comprehensive 18.2: Step-up versus step-down](/academy/10th/physics/electromagnetic-induction-and-em-waves/questions-comprehensive/q2)

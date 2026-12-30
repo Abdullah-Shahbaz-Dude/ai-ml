@@ -6,27 +6,24 @@ order: 111
 
 ## 1.11 Significant Figures
 
-We can count the number of candies in a jar and know it exactly by counting, but we cannot measure the height of the jar exactly. All measurements include uncertainties depending upon the refinement of the instrument which is used for measurement.
+Counting 10 objects can be exact. Measuring a length with a ruler introduces uncertainty. Significant figures describe the reported meaningful digits of that measurement, including the last estimated digit.
 
-It is important to reflect the degree of uncertainty in a measurement by recording the observation in **significant figures**. The significant figures or digits are the digits of a measurement which are reliably known.
+![Leading zeros act as placeholders, whereas a zero between nonzero digits or after a decimal can convey measurement precision.](/academy/9th/physics/01-physical-quantities-and-measurements/figures/theory-significant-figures.svg)
 
-Consider a rod whose length is measured with a ruler. The measurement shows the length in between 4.6 cm and 4.7 cm. Since the length of the rod is slightly more than 4.6 cm but less than 4.7 cm, one student estimates it to be 4.6 cm while another student takes it as 4.7 cm. The first student thinks that the edge is nearer to the 6 mm mark, whereas the second student considers the edge of the rod nearer to the 7 mm mark. It is difficult to decide what the true length is.
+| Rule | Example |
+|---|---|
+| Nonzero digits count | 4.67 has 3 significant figures |
+| Internal zeros count | 5.06 has 3 |
+| Initial placeholder zeros do not count | 0.0034 has 2 |
+| Trailing zeros after a decimal count | 2.40 has 3 |
+| In scientific notation, count coefficient digits only | 3.50 × 10⁷ has 3 |
 
-Both students agree on the digit 4, but the next digit is doubtful, which has been determined by estimation only and has a probability of error. Therefore, it is known as a **doubtful digit**. In any measurement, the accurately known digits and the first doubtful digit are known as **significant figures**.
+Whole-number trailing zeros may be ambiguous, so scientific notation clarifies them: $1.0\times10^3$ has two significant figures, while $1.000\times10^3$ has four.
 
-## Rules for Determining Significant Figures
+:::practice-question{group="questions-numerical-problems" number="6"}
 
-The following points are to be kept in mind while determining the number of significant figures in any data:
+In addition or subtraction, round the result to the least precise decimal place among the input measurements. In multiplication or division, measured inputs usually limit the number of significant figures. Keep extra digits in intermediate calculations and round once at the end.
 
-- All digits from 1 to 9 are significant.
-- Zeros may or may not be significant.
+:::practice-question{group="questions-multiple-choice" number="8"}
 
-**Rules for zeros:**
-
-(a) A zero between two digits is considered significant. For example, in **5.06 m**, the number of significant figures is 3.
-(b) Zeros on the left side of the measured value are not significant. For example, in **0.0034 m**, the number of significant figures is 2.
-(c) Zeros on the right side of a decimal are considered significant. For example, in **2.40 mm**, the significant digits are 3.
-(d) If numbers are recorded in scientific notation, then all the digits before the exponent are significant. For example, in **3.50 × 10⁷ m**, the significant figures are 3.
-
-> **Quick Quiz:** How many significant figures are there in each of the following?
-> (a) 1.25 × 10² m <br> (b) 12.5 cm <br> (c) 0.125 m <br> (d) 0.000125 km
+:::practice-question{group="questions-multiple-choice" number="9"}

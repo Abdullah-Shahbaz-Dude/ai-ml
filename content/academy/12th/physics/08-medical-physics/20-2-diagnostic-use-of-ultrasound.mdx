@@ -6,24 +6,24 @@ order: 102
 
 ## 20.2 Diagnostic Use of Ultrasound in Medical Imaging
 
-Ultrasound is a widely used medical imaging technique that allows doctors to view internal body structures in real time. The labelled diagram of ultrasound machine is shown in Fig. 20.2. It operates by sending high frequency sound waves, typically in the range of $1\,\mathrm{MHz}$–$15\,\mathrm{MHz}$, into the body using a device called a transducer. These waves travel through the body and reflect off boundaries between different tissues. The reflected echoes are then collected and analyzed to create an image. One of the key advantages of ultrasound is that it does not use ionizing radiation and making it a safe, non-invasive, and repeatable imaging method. The functioning of ultrasound imaging is based on several physical principles. First, the piezoelectric transducer emits pulses of ultrasound waves, which travel at different speeds depending on the type of tissue they pass through. When these waves encounter a boundary between two tissues with different acoustic impedances (determined by tissue density and sound speed), part of the wave is reflected. The transducer then switches to receive mode and detects these reflected waves using the direct piezoelectric effect. These echoes are converted into electrical signals and processed by the machine. Finally, a computer calculates the time delay and intensity of the returning echoes to construct a visual image. Areas with stronger reflections appear brighter in the image, helping to reveal the internal structures of organs and tissues.
+![A pulse encounters a boundary; part reflects as an echo and part passes into the second tissue.](/academy/12th/physics/08-medical-physics/figures/ultrasound-echo.svg)
 
-*(Fig. 20.2: Ultrasound machine)*
+Ultrasound imaging uses returned echoes. The speed of sound in a medium depends on its physical properties. If a pulse travels to a reflecting boundary and comes back, the total path is twice the depth. In a simple uniform-medium model,
 
-**Do you know?**
+$$d=\frac{ct}{2},$$
 
-> The crystals in an ultrasound probe are smaller than a grain of rice, but they can both send and detect sound waves.
+where $c$ is sound speed in that medium and $t$ is the round-trip echo time.
 
-### Factors Affecting Image Quality
+Acoustic impedance is $Z=\rho c$. Different acoustic impedances at tissue boundaries cause partial reflection. The returning signal contains information about echo timing and strength. A large mismatch between air and soft tissue produces strong reflection, limiting transmission through air-filled areas.
 
-- **Acoustic Impedance Difference:** A higher difference between two tissues (e.g., soft tissue and bone) causes stronger echoes, producing clearer boundaries in the image.
-- **Frequency of Ultrasound:** Higher frequency ultrasound offers better resolution but less penetration; lower frequency waves penetrate deeper but have lower image clarity.
-- **Use of Gel:** A special gel is applied between the transducer and the skin to remove air gaps and improve sound waves transmission.
+A computer organizes echo information into a representation of tissue structures. Ultrasound can examine soft tissues and abdominal organs and has obstetric uses, but suitability depends on the clinical question. It uses non-ionizing sound; an examination and interpretation still require trained personnel.
 
-**Tidbit!**
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-> Ultrasound can even measure blood flow speed using the Doppler effect detecting shifts in sound frequency.
+:::practice-question{group="questions-short-answer" number="3"}
 
-### Applications
+:::practice-question{group="questions-short-answer" number="6"}
 
-Ultrasound imaging is extensively used across various medical specialties for diagnostic purposes. In obstetrics, it helps monitor fetal growth, estimate gestational age, and identify abnormalities during pregnancy. In the abdominal region, ultrasound is used to examine vital organs such as the liver, kidneys, gallbladder, pancreas, and bladder. In cardiology, echo cardiography allows doctors to evaluate the heart's structure and function in real time. The field of urology also benefits from ultrasound for examining the prostate, testicles, and urinary system. Additionally, in the musculoskeletal system, it aids in detecting ligament injuries, joint inflammation, and other soft tissue conditions.
+:::practice-question{group="questions-constructed-response" number="2"}
+
+:::practice-question{group="questions-comprehensive" number="2"}

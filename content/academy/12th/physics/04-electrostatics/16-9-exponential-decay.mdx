@@ -4,114 +4,44 @@ description: "$x = x_{o}e^{-t/RC}$, the time constant as $0.37 Q_{o}$, half-life
 order: 109
 ---
 
-## 16.9 Exponential Decay of Discharging Capacitor Through Resistor
+## 16.9 Exponential Decay
 
-An RC circuit for the discharging capacitor through a resistor was shown in Fig. 16.13(a) in the previous section. A graph charge vs time for that is shown in Fig. 16.14. The charge ($Q$) decreases exponentially overtime ($t$). In general, exponential means increasing or decreasing very rapidly. It can also refer to a mathematical functions involving exponents where a variable appears as an exponent. We can write this function in the form,
-$f(x) = a^{x}$
-where $a$ is a constant and $x$ is the exponent (variable). The general exponential decay formula for a discharging capacitor in an RC circuit is of the form;
+![Charge rises toward equilibrium during charging and falls exponentially during discharge.](/academy/12th/physics/04-electrostatics/figures/rc-charge-curves.svg)
 
-$$
-x = x_{o} \left[ \exp \left( \frac{-t}{RC} \right) \right] \quad \ldots (16.43)
-$$
+A resistor limits how quickly charge changes; a capacitor determines how much charge is associated with its voltage.
 
-or $x = x_{o} e^{\frac{-t}{RC}}$
+The characteristic time is
 
-*(Fig. 16.14)*
+$$\boxed{\tau=RC}.$$
 
-where $x$ = quantity (such as charge, voltage or current) at time $t$.
+During discharge, current magnitude is $I=V/R=Q/(RC)$. Since charge decreases, $dQ/dt=-Q/(RC)$, which integrates to
 
-$x_{o}$ = initial value of the quantity at $t = 0$.
+$$Q(t)=Q_0e^{-t/RC},\quad V(t)=V_0e^{-t/RC}.$$
 
-$R$ = resistance in ohms ($\Omega$).
+For charging from zero through $R$ from an ideal constant source $V_s$,
 
-$C$ = capacitance in farads (F).
+$$Q(t)=CV_s(1-e^{-t/RC}),\quad V_C(t)=V_s(1-e^{-t/RC}).$$
 
-$t$ = time in seconds.
+After one time constant, the discharge retains $e^{-1}\approx0.368$ of its initial charge; the charging process reaches $1-e^{-1}\approx0.632$ of its final charge. A half-life is $t_{1/2}=RC\ln2$.
 
-$RC$ = time constant ($\tau$) which determines how quickly the capacitor discharges.
+:::practice-question{group="questions-short-answer" number="7"}
 
-$e$ = a mathematical constant called Euler's constant which is also used as of the natural logarithm ($\log_{e}$). Its value is approximately $2.718$.
+:::practice-question{group="questions-multiple-choice" number="6"}
 
-The negative exponent ($-t/RC$) in the formula indicates that the quantity decreases exponentially over time.
+:::practice-question{group="questions-multiple-choice" number="10"}
 
-Using Eq. 16.43, the decrease in charge, voltage and current at any time $t$, can be described by the following equations.
+:::practice-question{group="questions-comprehensive" number="5"}
 
-$Q = Q_{o} e^{-t/RC}$, $V = V_{o} e^{-t/RC}$ and $I = I_{o} e^{-t/RC}$.
-
-In the graph for the decrease in all the three quantities, they start with a steep slope (fast discharge) and gradually flattens out as the time progresses, indicating a slower discharge rate. This is shown in Fig. 16.15 by the charge decay graph.
-
-*(Fig. 16.15)*
-
-The initial charge is $Q_{o}$ at $t = 0$ and it drops to $Q$ after a time interval $t$. Now, if at another stage during the discharging of capacitor, let the charge be $Q'$. After the same interval of time $t$, it drops to $Q''$. We can see that the rate of decrease of charge in the beginning was $(Q_{o} - Q)$, but as the process goes on, the rate of decrease of charge becomes $(Q' - Q'')$ which is less than $(Q_{o} - Q)$.
-
-The decay of charge is very much similar to flow of water out of a tank through a narrow pipe. When the tank is full of water, its level and pressure is analogous to charge and voltage, and flow rate of water analogous to the current. In the beginning, the water level is high and it decreases rapidly and the flow of water through the pipe is fast. As the water level comes down, the rate of flow slows down. This flowing down is due to the decreasing pressure.
-
-**For your information**
-
-> Exponential functions frequently and quantitatively describe a number of phenomena in physics, such as radioactive decay, in which the rate of change of a process or substance depends directly on its current value.
-
-### Role of Time Constant
-
-The time constant $RC = \tau$ plays very important role in charging and discharge a capacitor through a resistance. Consider the exponential decay of the charge stored in a capacitor. It is given by the equation
-
-$Q = Q_{o} e^{-t/RC}$
-
-If we put $t = RC$, we will get the quantity of charge remained after $1$ time constant.
-
-Therefore, $Q = Q_{o} e^{-RC/RC} = Q_{o} e^{-1} = Q_{o} \times 1/e$
-
-Substituting the value of $e$, we get
-
-$Q = Q_{o} \times \dfrac{1}{2.718} = 0.37 Q_{o}$
-
-This gives the definition of time constant;
-
-**The time constant ($\tau$) is the duration of time in which, the initial charge $Q_{o}$ drops to about $0.37 Q_{o}$.**
-
-This means that after one time constant, the charge drops to $37\%$ of its initial value. Likewise the voltage and current also drops to the same extent. The exponential decay equation also shows that a smaller time constant ($\tau = RC$) means the circuit responds faster, while a larger time constant means, it responds more slowly. This effect is shown in Fig. 16.16. Let us now determine ($t_{1/2}$) taken in terms of time constant ($RC$) during which the charge $Q_{o}$ drops to one half of its initial value. Putting the value of $Q = \tfrac{1}{2} Q_{o}$ in the exponential decay equation of the charge, we get
-
-$\dfrac{1}{2}Q_{o} = Q_{o} e^{\frac{-t_{1/2}}{RC}}$
-
-or $\dfrac{1}{2} = e^{\frac{-t_{1/2}}{RC}}$
-
-By definition of natural logarithm,
-
-$\ln\left(\dfrac{1}{2}\right) = \dfrac{-t_{1/2}}{RC}$
-
-or $-(RC) \left[ \ln\left(\dfrac{1}{2}\right) \right] = t_{1/2} \quad \ldots (16.44)$
-
-Now $\ln\left(\dfrac{1}{2}\right) = \ln(1) - \ln(2)$
-
-$= 0 - \ln(2)$
-
-From calculator, the value of $-\ln (2) = - 0.6$
-
-Putting the value of $\ln (1/2)$ in Eq. 4.45, we get
-
-$- RC (- 0.69) = t_{1/2}$
-
-or $t_{1/2} = 0.69 RC \quad \ldots (16.45)$
-
-we can show this in the graph of Fig. 4.17.
-
-*(Fig. 16.16)*
+:::practice-question{group="questions-numerical-problems" number="9"}
 
 ### Example 16.10
 
 In an RC circuit $R = 1\,\mathrm{k}\Omega$, $C = 100\,\mu\mathrm{F}$ and $V_{o} = 10\,\mathrm{V}$. Determine the voltage across the capacitor after $0.2\,\mathrm{s}$.
 
+:::question-visual{src="/academy/12th/physics/04-electrostatics/figures/question-example-16-10.svg" alt="Example 10 setup; given quantities and requested unknown."}
+
 **Solution**
 
-The constant $\tau = RC = 1000\,\Omega \times 100 \times 10^{-6}\,\mathrm{F}$
+$$\tau=RC=(1000)(100\times10^{-6})=0.100\,\mathrm s.$$
 
-$= 0.1\,\mathrm{s}$
-
-Voltage after $0.2\,\mathrm{s} = V(t) = ?$
-
-Using exponential decay equation for voltage,
-
-$V = V_{o} e^{\frac{-t}{RC}}$
-
-$V = 10 \times e^{\frac{-0.2}{0.1}} = 10 \times e^{-2} = 10 \times \dfrac{1}{e^{2}}$
-
-or $V = 10 \times \dfrac{1}{(2.718)^{2}} = 1.35\,\mathrm{V}$
+$$V(0.2)=V_0e^{-t/\tau}=10e^{-2}\approx1.35\,\mathrm V.$$

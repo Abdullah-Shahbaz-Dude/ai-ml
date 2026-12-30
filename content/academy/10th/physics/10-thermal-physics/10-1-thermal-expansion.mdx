@@ -10,60 +10,134 @@ Thermal expansion is the change in length, area, or volume of a substance when i
 
 Conversely, when a substance is cooled, its particles lose energy and move closer together, causing the material to contract. This phenomenon is known as **thermal contraction**.
 
+### Start with the particles
+
+A metal rod can change length without gaining or losing atoms. Heating increases vibrational energy, and in most solids the average spacing grows because interatomic forces are asymmetric. Cooling reverses the change.
+
+![The same number of atoms with larger average spacing at higher temperature](/academy/10th/physics/10-thermal-physics/figures/solid-particles.svg)
+
+
+:::practice-question{group="questions-multiple-choice" number="1"}
+
 ### Thermal Expansion in Solids
 
 When solids are heated, they expand, and this expansion remains almost consistent over a broad temperature range. If the length of a solid changes upon heating, it is called **linear thermal expansion**.
 
 Consider a metal rod with an initial length L₀ at a temperature T₀. When heated to a temperature T, its new length becomes L. Thus:
 
-```
-ΔL = L - L₀
-ΔT = T - T₀
-```
+
+
+![Aligned rods showing initial length, final length and change](/academy/10th/physics/10-thermal-physics/figures/linear-expansion.svg)
+
+$$
+\Delta L=L-L_0,\qquad \Delta T=T-T_0
+$$
 
 It has been observed that the change in length ΔL of a solid is directly proportional to its original length L₀ and the temperature change ΔT. Thus:
 
-```
-ΔL ∝ L₀ ΔT
-ΔL = α L₀ ΔT
-α = ΔL / (L₀ ΔT)
-L = L₀ (1 + α ΔT)
-```
+$$
+\Delta L\propto L_0\Delta T
+$$
 
-Here α is called the **coefficient of linear expansion** of the material.
+$$
+\boxed{\Delta L=\alpha L_0\Delta T}
+$$
+
+$$
+\alpha=\frac{\Delta L}{L_0\Delta T},\qquad L=L_0(1+\alpha\Delta T)
+$$
+
+Here $\alpha$ is called the **coefficient of linear expansion** of the material, the fractional change in length per unit temperature change. Its SI unit is $\mathrm{K}^{-1}$. A temperature difference of 1 °C has the same magnitude as 1 K.
+
+
+
+:::practice-question{group="questions-multiple-choice" number="2"}
+
+
+:::practice-question{group="questions-short-answer" number="1"}
+
+### Compare materials
+
+For the same rod length and temperature change, different materials expand by different amounts. Textbook Table 10.1 lists these approximate coefficients:
+
+| Material | Linear coefficient (per K) |
+| --- | ---: |
+| Aluminium | 2.4 × 10⁻⁵ |
+| Brass | 1.9 × 10⁻⁵ |
+| Copper | 1.7 × 10⁻⁵ |
+| Steel | 1.2 × 10⁻⁵ |
+| Silver | 1.93 × 10⁻⁵ |
+| Gold | 1.3 × 10⁻⁵ |
+| Platinum (corrected) | approximately 0.9 × 10⁻⁵ |
+| Tungsten | 0.4 × 10⁻⁵ |
+| Pyrex glass | 0.4 × 10⁻⁵ |
+| Ordinary glass | 0.9 × 10⁻⁵ |
+| Concrete | 1.2 × 10⁻⁵ |
+
+These approximate values vary with material composition and temperature. The textbook platinum entry appears to contain a factor-of-ten error: measurements near room temperature give approximately $9\times10^{-6}\,\mathrm{K^{-1}}$, not $8.6\times10^{-5}\,\mathrm{K^{-1}}$ (see [NIST thermal expansion measurements](https://nvlpubs.nist.gov/nistpubs/jres/091/jresv91n6p333_A1b.pdf)).
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+### Volume expansion
 
 The volume of a solid also increases when its temperature rises. This is known as **volume thermal expansion**. If a solid has an initial volume V₀ at T₀ and new volume V at T:
 
-```
-ΔV = V - V₀
-ΔV = β V₀ ΔT
-V = V₀ (1 + β ΔT)
-β = ΔV / (V₀ ΔT)
-```
+$$
+\Delta V=V-V_0
+$$
 
-Here β is the **coefficient of volume expansion**, which determines how much a material expands with temperature.
+$$
+\boxed{\Delta V=\beta V_0\Delta T}
+$$
 
-> In solids, atoms are arranged in a tight, regular pattern. As the temperature rises, each atom pushes slightly harder against its neighbours due to increased vibration. Since there is no room to move inwards, the structure expands outward instead.
+$$
+V=V_0(1+\beta\Delta T),\qquad \beta=\frac{\Delta V}{V_0\Delta T}
+$$
+
+Here $\beta$ is the **coefficient of volume expansion**, the fractional volume change per unit temperature change. Its SI unit is $\mathrm{K}^{-1}$.
+
+<details><summary>Why is the volume coefficient about three times the linear coefficient?</summary>
+
+For an isotropic cube, each side grows by the same fraction. Its new volume is $V_0(1+\alpha\Delta T)^3$. For a small fractional change, retaining the first-order term yields $V\approx V_0(1+3\alpha\Delta T)$, so $\beta\approx 3\alpha$.
+
+</details>
 
 ### Thermal Expansion in Liquids
 
 When a liquid is heated, its volume increases because heat energy makes the liquid molecules move faster, causing them to spread apart. Unlike solids, liquids do not have a definite shape, so they expand freely in all directions when their temperature rises.
 
-```
-ΔV = β V₀ ΔT
-```
+$$
+\Delta V=\beta V_0\Delta T
+$$
 
-A common example of thermal expansion in liquid is seen in a flask. When the flask is heated, the glass expands, leading to a decrease in the liquid level from A to B, which is known as expansion of the flask. As the liquid heats up, it expands and the level rises from B to C, which is known as **real expansion**. The total rise AC is called **apparent expansion**.
+Water is an exception near freezing: between approximately 0 °C and 4 °C it contracts as it warms. Most liquids expand when heated. A common example of thermal expansion in liquid is seen in a flask. When the flask is heated, the glass expands, leading to a decrease in the liquid level from A to B, which is known as expansion of the flask. As the liquid heats up, it expands and the level rises from B to C, which is known as **real expansion**. The total rise AC is called **apparent expansion**.
 
-```
-BC = AC + AB
-real expansion = apparent expansion + expansion of flask
-```
+
+
+![Three flask stages A initial B flask expands C liquid expands](/academy/10th/physics/10-thermal-physics/figures/liquid-flask.svg)
+$$
+BC=AC+AB
+$$
+
+Real expansion = apparent expansion + expansion of flask.
+
+:::practice-question{group="questions-numerical-problems" number="2"}
+
 
 ### Thermal Expansion in Gases
 
 When the temperature of a gas increases, its volume increases as long as the pressure remains the same. This is called thermal expansion of the gas. As the temperature of a gas increases, the kinetic energy of its particles also increases. This causes the gas molecules to move faster and collide more frequently and forcefully with the walls of the container, exerting pressure.
 
-If a gas is in a non-flexible container, the increased collisions lead to a rise in pressure. However, in a flexible container, the volume can expand instead, allowing pressure to remain constant. This behaviour aligns with **Charles's law**, which states that the volume of a gas is directly proportional to its temperature at constant pressure.
+
+
+![Heated gas in a rigid container compared with gas under a movable piston](/academy/10th/physics/10-thermal-physics/figures/gas-pressure.svg)
+Pressure is force per unit area, $p=F/A$. In a rigid container, faster collisions transfer greater momentum per unit time to the walls and the pressure rises. However, a movable piston under constant external pressure allows the gas volume to expand. This behaviour aligns with **Charles's law**, which states that the volume of a gas is directly proportional to its absolute temperature in kelvin at constant pressure, for a fixed amount of gas.
 
 The expansion of gases plays an important role in daily life and various industries. For example, in a hot air balloon, the air inside is heated, causing it to expand and become lighter than the cooler air outside, making the balloon rise.
+
+For comparable temperature changes under ordinary conditions, gases at constant pressure generally expand more than liquids, and liquids more than solids. This order has material-specific exceptions.
+
+:::practice-question{group="questions-comprehensive" number="1"}
+
+
+:::practice-question{group="questions-comprehensive" number="4"}

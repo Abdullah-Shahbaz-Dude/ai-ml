@@ -1,20 +1,54 @@
 ---
 title: "PN Junction and Semiconductor Diode"
-description: "PN junction, depletion region, forward and reverse bias, and I-V characteristics."
+description: "How the depletion region forms and how forward bias, reverse bias and the I–V characteristic explain diode action."
 order: 1902
 ---
 
-## 19.2 PN Junction and Semiconductor Diode
+## PN Junction and Semiconductor Diode (19.1 continued)
 
-When an N-type and a P-type semiconductor are joined together, they form a **PN junction semiconductor diode**. At the junction, electrons from the N-side and holes from the P-side recombine, creating a region without free charge carriers called the **depletion region**. This region acts as a barrier that prevents further movement of charges. To allow current to flow, an external voltage is applied to overcome this barrier. For silicon-based diodes, the required voltage is about 0.7 V, and for germanium-based diodes, it is about 0.3 V.
+The previous lesson gave us two kinds of semiconductor: one with many mobile electrons and the other with many holes. What happens when we create a boundary between them in a single crystal?
 
-> A diode is like a one-way road for current — allowing it to flow in only one direction and blocking it in the opposite direction.
+### Build the junction
 
-### Working of a Semiconductor Diode
+Electrons initially diffuse from the N-region, where they are abundant, into the P-region, where they can recombine with holes. Holes diffuse in the opposite direction. This removes mobile carriers near the junction and leaves behind fixed ionised dopant atoms: negative acceptor ions on the P-side and positive donor ions on the N-side.
 
-A semiconductor diode, also known as a PN junction, allows current to flow in only one direction.
+These fixed charges create an electric field and a potential barrier that opposes further diffusion. At equilibrium, the opposing currents balance and there is no net current through the unconnected diode.
 
-- **Forward bias:** The P-side is connected to the positive terminal and the N-side to the negative terminal of a battery. The applied voltage reduces the potential barrier at the junction and narrows the depletion region. This enables charge carriers (electrons and holes) to easily cross the junction, causing current to flow through the diode.
-- **Reverse bias:** The P-side is connected to the negative terminal and the N-side to the positive terminal. The depletion region widens, increasing the potential barrier and preventing the flow of majority charge carriers. However, a very small current, known as **leakage current**, still flows due to the movement of minority carriers from both sides of the junction.
+![P-type and N-type regions meet: mobile holes and electrons recombine near the junction, leaving fixed negative ions on the P side and fixed positive ions on the N side.](/academy/10th/physics/19-electronics/figures/diode-junction.svg)
 
-The diode conducts a significant current only in forward bias, whereas in reverse bias, it blocks the current almost completely. This property makes diodes useful in rectifiers, voltage regulators, and electronic switches.
+*Figure 19.2 — The depleted region contains few mobile carriers, not an absence of all electric charge. Its fixed ions create the potential barrier.*
+
+The resulting **PN junction diode** has a P-side called the anode and an N-side called the cathode.
+
+### How a battery can open or close the barrier
+
+Connect a battery one way, then reverse the connections. The PN junction is the same device, but the width of its depletion region changes.
+
+![Forward bias connects P to battery positive and N to negative, narrowing the depletion region; reverse bias connects P to negative and N to positive, widening the depletion region.](/academy/10th/physics/19-electronics/figures/diode-bias.svg)
+
+*Figure 19.4 — Forward bias supplies carriers to the junction and reduces the barrier. Reverse bias increases separation and suppresses majority-carrier current.*
+
+- **Forward bias:** P connects to positive and N to negative. The applied field reduces the potential barrier, narrowing the depletion region. A sufficiently large forward voltage produces significant current. Conventional current flows from anode to cathode.
+- **Reverse bias:** P connects to negative and N to positive. The applied field increases the barrier and widens the depletion region. Majority carriers cannot cross readily. A very small leakage current may flow due to minority carriers.
+
+### Circuit symbol and current–voltage graph
+
+![Diode circuit symbol with anode P on the left and cathode N at the vertical bar on the right; schematic current-voltage curve with small reverse leakage, rapid forward-current rise, and reverse breakdown at a high negative voltage.](/academy/10th/physics/19-electronics/figures/diode-iv.svg)
+
+*Figures 19.3 and 19.5 — The plotted curve is qualitative, not measured data. The horizontal axis is anode-to-cathode voltage; forward current is positive.*
+
+The small reverse current is almost zero compared with normal forward current. In forward bias, the current increases rapidly as voltage rises. Typical silicon diodes are often approximated as dropping about $0.7\,\mathrm{V}$ when conducting, and germanium diodes about $0.3\,\mathrm{V}$. These are useful approximate values, not absolute on/off thresholds; the actual voltage varies with current, temperature and diode type.
+
+:::details{title="Why can high reverse voltage damage a diode?"}
+When reverse voltage exceeds the diode's breakdown rating, the electric field in the junction becomes strong enough to allow a large reverse current. Without current limiting, this can cause overheating and permanent damage. Ordinary diodes are designed to remain below their specified reverse-voltage rating. Special breakdown-rated diodes, such as Zener diodes, are designed for controlled operation in this region.
+:::
+
+:::note
+
+**One-way current is an approximation:** a normal diode conducts strongly in forward bias, blocks almost all reverse current below its breakdown rating, and does not block unlimited reverse voltage.
+
+:::
+
+Rectifiers use this asymmetry to turn alternating current into a one-directional current. Diodes are also used as switches and in protection and voltage-regulation circuits.
+
+Practise Multiple Choice 19.1, Short Answer 19.1–19.2, Constructed Response 19.1 and Comprehensive 19.1.

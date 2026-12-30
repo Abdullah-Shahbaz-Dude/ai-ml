@@ -6,27 +6,25 @@ order: 101
 
 ## 19.1 Mass Defect and Binding Energy
 
-The results of experiments on the masses of different nuclei show that the mass of the nucleus is always less than the total mass of all the protons and neutrons making up the nucleus. The lost or missing mass is called mass defect $\Delta m$ given by the equation:
+![The mass of a bound nucleus is less than the total mass of its separated constituent nucleons.](/academy/12th/physics/07-nuclear-and-particle-physics/figures/mass-defect-concept.svg)
 
-$$
-\Delta m = [Zm_{p} + (A - Z)m_{n}] - m_{\mathrm{nucleus}} \quad \ldots (19.1)
-$$
+A nucleus contains protons and neutrons (nucleons). The mass of a bound nucleus is less than the combined rest masses of the separated nucleons, because binding releases energy.
 
-where $m_{p}$ is the mass of a proton, $m_{n}$ is the mass of a neutron and $m_{\mathrm{nucleus}}$ is the mass of the entire nucleus. The missing mass is converted to energy, used in the formation of the nucleus. This energy can be calculated from Einstein's mass-energy relation:
+For a nucleus with Z protons and N neutrons,
 
-$$
-\Delta E = (\Delta m)c^{2} \quad \ldots (19.2)
-$$
+$$\boxed{\Delta m=Zm_p+Nm_n-m_{nucleus}}.$$
 
-this energy is the potential energy called the Binding Energy (B.E) of the nucleus. It is defined as:
+The corresponding binding energy is
 
-**The work done on the nucleus to break it into constituents neutrons and protons.**
-Binding energy is considered to have negative value similar to absolute gravitational potential value taken as zero on the surface of the Earth. A better measure is the building energy per nucleon. It can be considered as the average energy needed to separate a nucleus into its individual nucleons (neutrons and protons).
+$$\boxed{B=\Delta mc^2}.$$
 
-We usually use the masses of sub-atomic particles in atomic mass unit (amu or u) which is $1/12$th of the mass of an unbound natural atom of $_{6}^{12}\mathrm{C}$.
-$1\,\mathrm{u} = 1.66 \times 10^{-27}\,\mathrm{g}$
-or
-$1\,\mathrm{u} = 1.66 \times 10^{-27}\,\mathrm{kg}$
+Binding energy is the energy needed to separate the nucleus into free nucleons. When using atomic masses rather than bare nuclear masses, ensure that electron masses cancel consistently. The conversion $1\,\mathrm u\,c^2\approx931.5\,\mathrm{MeV}$ is useful.
+
+:::practice-question{group="questions-short-answer" number="1"}
+
+:::practice-question{group="questions-multiple-choice" number="6"}
+
+:::practice-question{group="questions-numerical-problems" number="1"}
 
 ### Example 19.1
 
@@ -35,46 +33,24 @@ Mass of proton $m_{p} = 1.672623 \times 10^{-27}\,\mathrm{kg}$
 Mass of neutron $m_{n} = 1.674929 \times 10^{-27}\,\mathrm{kg}$
 Mass of nucleus $= 6.646786 \times 10^{-27}\,\mathrm{kg}$
 
+:::question-visual{src="/academy/12th/physics/07-nuclear-and-particle-physics/figures/question-example-19-1.svg" alt="Abstract example data and requested unknown; no material handling instructions."}
+
 **Solution**
 
-Using mass defect equation:
-$\Delta m = 2m_{p} + 2m_{n} - m_{\mathrm{nucleus}}$
-$= 2(1.672623) \times 10^{-27}\,\mathrm{kg} + 2(1.674929) \times 10^{-27}\,\mathrm{kg} - 6.646786 \times 10^{-27}\,\mathrm{kg}$
-$= 6.695104 \times 10^{-27}\,\mathrm{kg} - 6.646786 \times 10^{-27}\,\mathrm{kg}$
-$\Delta m = 0.048318 \times 10^{-27}\,\mathrm{kg}$
-Using Einstein's Equation:
-$B.E = \Delta m c^{2}$
-$= 0.048318 \times 10^{-27}\,\mathrm{kg} \times (3.0 \times 10^{8}\,\mathrm{m\,s^{-1}})^{2}$
-$B.E = 4.34862 \times 10^{-12}\,\mathrm{J}$
-Changing into $\mathrm{eV}$
-$B.E = (4.34862 \times 10^{-12}\,\mathrm{J}) / (1.6 \times 10^{-19}\,\mathrm{J\,(eV)^{-1}}) = 27\,\mathrm{MeV}$
+Helium has two protons and two neutrons. With the given nuclear masses,
 
-**For your Information**
+$$\Delta m=2m_p+2m_n-m_{nucleus}=(6.695104-6.646786)\times10^{-27}=4.8318\times10^{-29}\,\mathrm{kg}.$$
 
-> Energy must be supplied to break the nucleus apart into its constituent protons and neutrons.
+$$B=\Delta mc^2\approx4.35\times10^{-12}\,\mathrm J\approx27.1\,\mathrm{MeV}.$$
 
-**Some Atomic Masses**
+### Binding energy per nucleon
 
-| Particle | Mass (u) |
-| --- | --- |
-| Neutron | $0.008665$ |
-| Proton | $1.008665$ |
-| $^{1}\mathrm{H}$ | $1.007276$ |
-| $^{2}\mathrm{H}$ | $2.014102$ |
-| $^{3}\mathrm{H}$ | $3.01605$ |
-| $^{3}\mathrm{He}$ | $3.01603$ |
-| $^{4}\mathrm{He}$ | $4.002603$ |
-| $^{7}\mathrm{Li}$ | $7.016004$ |
-| $^{10}\mathrm{B}$ | $10.013534$ |
-| $^{14}\mathrm{N}$ | $14.0031$ |
-| $^{17}\mathrm{O}$ | $16.9991$ |
+![Qualitative binding energy per nucleon rises for light nuclei, peaks near medium-mass nuclei and slowly declines for heavy nuclei.](/academy/12th/physics/07-nuclear-and-particle-physics/figures/binding-energy-trend.svg)
 
-### Binding Energy per Nucleon
+The average binding energy $B/A$ indicates how tightly the nucleons are bound. It is high near the iron-group region, lower for many very light nuclei, and gradually lower for heavy nuclei. This trend explains why some light nuclei release energy by fusion and some heavy nuclei by fission. It does not determine every isotope's stability: many light nuclei are stable.
 
-It is useful to draw a graphical curve of binding energy per nucleon against the nucleon number 'A'. The position of a nucleus on this curve gives information about the stability of the nucleus and whether or not we can get energy by their fission or by fusion. Figure 19.1 shows that initially the hydrogen nucleus with just one proton has a binding energy zero. The fall from hydrogen to helium is large, and suggests a large energy release when hydrogen is converted to helium.
+:::practice-question{group="questions-multiple-choice" number="7"}
 
-*(Fig. 19.1: Average binding energy per nucleon against nucleon number)*
+:::practice-question{group="questions-comprehensive" number="1"}
 
-The curve reaches a maximum value of about $8.7\,\mathrm{MeV}$ for that of iron $_{26}^{56}\mathrm{Fe}$ which is the most stable nuclide. The region of most stable nuclei is between nucleon number 'A' equal to $50$ and $80$. Then, there is a steady decrease in binding energy per nucleon up to the end of the curve.
-Thus binding energy per nucleon is less for very light and very heavy nuclei. This is very significant. If a heavy nucleus is split into two nuclei that lie near the lowest part of the curve would be more tightly bound (stable). Such a process we call nuclear fission. The mankind is already benefiting from this process getting huge amount of power production.
-Similarly, the nucleons in any pair of neighboring nuclei on the lighter side of the curve would be more tightly bound (stable) if the pair combine to form a single nucleus. If a deuterium and tritium fuse to form a more stable helium nucleus, huge amount of energy is released. But such a process is not easy to initiate and needs extremely high temperature such as occurring naturally in our Sun and other stars where tremendous amount of energy is released by fusion processes. In fact, energy is obtained from any nuclear reaction in which the binding energy per nucleon of the products increases.
+:::practice-question{group="questions-constructed-response" number="6"}

@@ -1,82 +1,124 @@
 ---
 title: "Terms and Parameters of Waves"
-description: "Crest, trough, compression, rarefaction, amplitude, wavelength, frequency, period, wave front, and wave speed."
+description: "Read wave graphs, distinguish period and wavelength, and calculate speed."
 order: 1203
 ---
 
 ## 12.3 Terms and Parameters of Waves
 
-### Crest
+A wave drawing can describe two different measurements. A snapshot of displacement against **position** tells us distance along the wave. A graph of displacement against **time** at a fixed point tells us how long oscillations take. Read the horizontal axis before interpreting the spacing.
 
-The crest is the region of a transverse wave above the mean position. It is the upper part of a wave.
+### Displacement, crest, trough and wavelength
 
-### Trough
 
-The trough is the region of a transverse wave below the mean position. It is the lower part of a wave.
 
-### Compression
+![Displacement against position, showing crest, trough, amplitude and crest-to-crest wavelength](/academy/10th/physics/12-waves/figures/wave-parameters.svg)
 
-A compression is a region in a longitudinal wave where the particles of the medium are close together, resulting in high pressure.
+- **Crest:** greatest positive displacement of a transverse wave.
+- **Trough:** greatest negative displacement.
+- **Amplitude** $A$: maximum displacement from equilibrium, not the entire crest-to-trough distance.
+- **Wavelength** $\lambda$: the shortest distance between successive points at the same phase, such as crest to crest or trough to trough. Unit: metre.
 
-### Rarefaction
+For a longitudinal wave, a compression is a region of closer particles (higher pressure in sound), and a rarefaction is a region of more widely spaced particles (lower pressure). Adjacent compressions are one wavelength apart.
 
-A rarefaction is a region in a longitudinal wave where the particles are spread apart, resulting in low pressure.
 
-### Amplitude
 
-The amplitude of a wave is the maximum displacement of a point on the wave from its undisturbed (rest) position. It indicates the energy carried by the wave.
+:::practice-question{group="questions-multiple-choice" number="2"}
 
-### Wavelength (λ)
 
-The wavelength is the distance between two corresponding points on adjacent waves (e.g., crest to crest or trough to trough in transverse waves, or compression to compression in longitudinal waves). Its SI unit is metre (m).
+:::practice-question{group="questions-short-answer" number="5"}
 
-### Frequency (f)
+For comparable waves in the same medium at equal frequency, a larger amplitude means greater energy transport. Many linear wave models have energy or average power proportional to $A^2$; amplitude alone is not enough to compare arbitrary waves with different media or frequencies.
 
-The frequency of a wave is the number of complete wave cycles that pass a fixed point in one second. It is measured in hertz (Hz), where 1 Hz = 1 wave per second.
 
-### Wave Period (T)
 
-The time required for one complete wave to pass a fixed point is called the wave period. It is the inverse of frequency:
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-```
-T = 1 / f
-```
 
-It is measured in seconds (s).
+:::practice-question{group="questions-constructed-response" number="3"}
 
-### Wave Front
+### Frequency and time period
 
-A wave front is an imaginary surface on which all the points have the same phase of vibration. It represents the leading edge of the wave as it travels through a medium.
 
-### Wave Speed (v) / Wave Equation
 
-The wave speed is the rate at which the wave propagates through a medium. As speed = distance travelled / time taken, for a wave:
+![Displacement against time at a fixed location; time period spans one cycle](/academy/10th/physics/12-waves/figures/wave-period.svg)
 
-```
-v = λ / T
-```
+**Frequency** $f$ is the number of complete cycles passing a point per second. Unit: hertz (Hz). **Period** $T$ is the time taken for one cycle, measured in seconds.
 
-Since 1/T = f:
+$$
+\boxed{f=\frac1T,\qquad T=\frac1f}
+$$
 
-```
-v = f × λ
-```
+For a fixed number of cycles $N$ counted during an elapsed time $t$, $f=N/t$.
 
-This is the wave equation, where v is wave speed in m s⁻¹, f is frequency in Hz, and λ is wavelength in m.
 
-### Example
 
-A wave takes 5 seconds to complete 10 cycles. If the wavelength of the wave is 1.2 m, calculate:
-(a) the frequency of the wave
-(b) the speed of the wave
+:::practice-question{group="questions-short-answer" number="6"}
 
-**Solution:**
 
-```
-Number of cycles = 10
-Time = 5 s
-Wavelength λ = 1.2 m
+:::practice-question{group="questions-numerical-problems" number="4"}
 
-f = number of cycles / time = 10 / 5 = 2 Hz
-v = f × λ = 2 × 1.2 = 2.4 m s⁻¹
-```
+
+:::practice-question{group="questions-numerical-problems" number="6"}
+
+### Wavefront
+
+A wavefront is a surface joining points at the same phase. In a two-dimensional diagram a wavefront is a line. Wavefronts of plane waves appear parallel, while wavefronts from a point source spread as circles on water. In a uniform isotropic medium the local propagation direction is perpendicular to the front.
+
+
+
+![Plane and circular wavefronts with local propagation perpendicular to fronts](/academy/10th/physics/12-waves/figures/wavefronts.svg)
+
+
+:::practice-question{group="questions-multiple-choice" number="5"}
+
+### Derive the wave equation
+
+In one period $T$ a travelling wave advances one wavelength $\lambda$. Speed is distance divided by time.
+
+$$
+v=\frac{\lambda}{T}
+$$
+
+Using $1/T=f$ gives:
+
+$$
+\boxed{v=f\lambda}
+$$
+
+Here $v$ is in metres per second, $f$ in hertz, and $\lambda$ in metres.
+
+### Example 1 (unnumbered in the textbook)
+
+A wave takes 5 seconds to complete 10 cycles. If the wavelength of the wave is 1.2 m, calculate: (a) the frequency of the wave (b) the speed of the wave.
+
+:::question-visual{src="/academy/10th/physics/12-waves/figures/q-example-12-1.svg" alt="Ten complete cycles in five seconds, wavelength 1.2 metres; frequency and speed unknown."}
+
+**Solution**
+
+$$
+f=\frac Nt=\frac{10}{5}=\boxed{2\,\mathrm{Hz}}
+$$
+
+$$
+v=f\lambda=2(1.2)=\boxed{2.4\,\mathrm{m\,s^{-1}}}
+$$
+
+
+
+:::practice-question{group="questions-numerical-problems" number="1"}
+
+
+:::practice-question{group="questions-numerical-problems" number="2"}
+
+
+:::practice-question{group="questions-numerical-problems" number="3"}
+
+
+:::practice-question{group="questions-numerical-problems" number="5"}
+
+### Check the relationship
+
+If two waves travel at the same speed, the higher-frequency wave must have the shorter wavelength, because $\lambda=v/f$.
+
+Scientific reference: [OpenStax, travelling waves](https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves) and [wave energy](https://openstax.org/books/university-physics-volume-1/pages/16-4-energy-and-power-of-a-wave).

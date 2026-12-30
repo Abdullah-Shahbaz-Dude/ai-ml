@@ -5,4 +5,12 @@ description: "Worked solution for question 2."
 
 ## Solution
 
-### Question\n\nShow that motion of the projection of a particle moving around a circle with constant speed is S.H.M and derive a relation for its instantaneous velocity.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+A point on a circle of radius $A$ rotates through angle $\theta=\omega t$. Its horizontal projection is $x=A\cos\theta=A\cos\omega t$.
+
+$$v=\frac{dx}{dt}=-A\omega\sin\omega t.$$
+
+Using $\sin^2\theta=1-\cos^2\theta$ gives
+
+$$|v|=\omega\sqrt{A^2-x^2}.$$
+
+The acceleration is $a=dv/dt=-A\omega^2\cos\omega t=-\omega^2x$. Thus the projection's acceleration is proportional to displacement and opposite in direction: it executes SHM.

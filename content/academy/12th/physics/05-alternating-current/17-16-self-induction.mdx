@@ -6,117 +6,36 @@ order: 115
 
 ## 17.16 Self Induction
 
-Consider a circuit in which a coil is connected in series with a battery, a switch and a rheostat as shown in Fig. 17.18. If we move the rheostat quickly, the primary current through the coil will change. The magnetic flux through the coil will also change, which finally induces an emf in the coil itself.
+![Changing current in one coil changes its own magnetic flux linkage.](/academy/12th/physics/05-alternating-current/figures/induction-coils.svg)
 
-**The phenomenon, in which changing current induces an emf inside the coil itself, is called self-induction.**
-Let $\phi$ represents flux passing through one loop of the coil. The flux passing through the coil of $N$ turns would be $N\phi$. As this flux $\phi$ is proportional to the magnetic field produced which is in turn proportional to the current $I$, therefore,
-$N\phi \propto I$
+When current in a coil changes, the magnetic flux linking its turns changes. Faraday's and Lenz's laws give an induced emf that opposes the change. For a linear inductor of constant inductance $L$,
 
-$$
-N\phi = LI \quad \ldots (17.29)
-$$
+$$N\Phi=LI,\qquad \mathcal E=-L\frac{dI}{dt}.$$
 
-where $L$ is proportionality constant and is called self-inductance of the coil.
-The self-inductance $L$ depends upon the following factors:
-1. Number of turns of the coil.
-2. Area of cross-section of the coil.
-3. Core material, by winding the coil around ferromagnetic iron core, the magnetic flux and hence inductance can be increased significantly relative to that for an air core.
+Self-inductance is measured in henries, with $1\,\mathrm H=1\,\mathrm{V\,s\,A^{-1}}$. Coil geometry, number of turns and core permeability influence inductance.
 
-*(Fig. 17.18: A coil showing production of induced current and induced emf in itself.)*
+When current increases, the induced emf opposes the increase; when it decreases, induced emf tends to sustain it. Work stored in the magnetic field is
 
-By Faraday's law, the emf induced in the coil is given by
+$$U=\int_0^I Li'\,di'=\boxed{\frac12LI^2}.$$
 
-$$
-\epsilon_{i} = -N \frac{\Delta\phi}{\Delta t} \quad \ldots (17.30)
-$$
+For a magnetic field in vacuum, energy density is $u_B=B^2/(2\mu_0)$. The form of $U$ resembles kinetic energy $mv^2/2$.
 
-$\epsilon_{i} = - \dfrac{\Delta(N\phi)}{\Delta t}$
-Using Eq. (17.28);
-$\epsilon_{i} = - \dfrac{\Delta(LI)}{\Delta t}$
+:::practice-question{group="questions-constructed-response" number="5"}
 
-$$
-\epsilon_{i} = -L \frac{\Delta I}{\Delta t} \quad \ldots (17.31)
-$$
+:::practice-question{group="questions-constructed-response" number="2"}
 
-or
+:::practice-question{group="questions-multiple-choice" number="7"}
 
-$$
-L = \frac{-\epsilon_{i}}{\dfrac{\Delta I}{\Delta t}} \quad \ldots (17.32)
-$$
-
-Here $L$ is self-inductance of the coil and minus sign indicates that the induced emf opposes the applied voltage. In the above expression, If we take $\epsilon_{i} = 1$ volt and $\Delta I/\Delta t = 1\,\mathrm{A\,s^{-1}}$, then $L = 1$ henry ($\mathrm{H}$), defined as:
-
-**If the emf induced in the coil is $1\,\mathrm{V}$ when the current flowing through it changes at the rate of $1\,\mathrm{A\,s^{-1}}$, the coil has self-induce in a coil of $1$ henry ($\mathrm{H}$).**
-The self-inductance of the coil can also be defined as ratio of the emf to the rate of change of current in the same coil. The SI unit of self-inductance $L$ is $\mathrm{Vs\,A^{-1}}$ having dimensions $[\mathrm{ML^{2}T^{-2}A^{-2}}]$.
-By equating Eqs.17.30 and 17.31, we have
-$-N \dfrac{\Delta\phi}{\Delta t} = -L \dfrac{\Delta I}{\Delta t}$
-
-$$
-L = N \frac{\Delta\phi}{\Delta I} \quad \ldots (17.33)
-$$
-
-which gives another form of equation for self-inductance of the coil.
+:::practice-question{group="questions-numerical-problems" number="5"}
 
 ### Example 17.8
 
 A coil has an inductance reactance of $160\,\Omega$ at a frequency of $50\,\mathrm{Hz}$. Calculate self-inductance of the coil.
 
+:::question-visual{src="/academy/12th/physics/05-alternating-current/figures/question-example-17-8.svg" alt="Example 8 circuit setup with given and unknown values."}
+
 **Solution**
 
-Induced reaction $X_{L} = 160\,\Omega$, Frequency $f = 59\,\mathrm{Hz}$
-We know that; $X_{L} = 2\pi f L$
-or $L = X_{L} / 2\pi f$
-$L = 160\Omega / (2 \times 3.14 \times 50\,\mathrm{Hz}) = 0.509\,\mathrm{H}$
+Use the given frequency 50 Hz (not 59 Hz as mistakenly written in the solution).
 
-### Energy Stored in an Inductor
-
-Consider a coil connected to a battery and a switch in series as shown in Fig.17.19. When the switch is turned ON, voltage is applied across the ends of coil and current increases from zero to maximum value. Due to change of current, an emf is induced, which is opposite to that of battery. Work is done by battery to move charges against the induced emf.
-Work done by battery in moving a small charge $\Delta q$ is given by
-
-$$
-W = \Delta q \epsilon_{i} \quad \ldots (17.34)
-$$
-
-where $\epsilon_{i}$ is the magnitude of self-induced emf and is given by
-$\epsilon_{i} = L \dfrac{\Delta I}{\Delta t}$
-So, putting values in Eq. 17.34, we have
-
-$$
-W = \Delta q L \frac{\Delta I}{\Delta t} = \frac{\Delta q}{\Delta t} L \Delta I \ldots (17.35)
-$$
-
-where $\dfrac{\Delta q}{\Delta t}$ represents average current and is given by
-$\dfrac{\Delta q}{\Delta t} = \left(\dfrac{0 + I}{2}\right) = \dfrac{1}{2} I$
-And $\Delta I = I - 0 = I$
-Putting the values in Eq. 17.35, we have
-
-$$
-W = \left(\frac{1}{2}\right) LI = \frac{1}{2} LI^{2} \ldots (17.36)
-$$
-
-This work is stored as potential energy in the inductor. Hence,
-
-$$
-U_{m} = \frac{1}{2} LI^{2} \quad \ldots (17.37)
-$$
-
-It is to be noted that in an inductor, energy is stored in the magnetic field and can never be negative because it is proportional to square of current. The inductor stores energy while absorbing power, returns the previous stored energy when delivering power, so the net energy transfer can never be negative. Using the Eq. 17.37 expressed in terms of magnetic field $B$ of solenoid can be found having:
-$n$ = number of turns per unit length
-$A$ = Area of cross section of coil
-$B$ = Magnetic field strength $= \mu_{o} n I$ (Negative field due to solenoid)
-$I$ = current in solenoid $= \dfrac{B}{\mu_{o} n}$
-$L$ = Self Inductance $= \mu_{o} n^{2} Al$ where $l$ is the length of solenoid
-Putting the values in Eq. 17.37 we have
-$U_{m} = \dfrac{1}{2}\mu_{o} n^{2} Al \left(\dfrac{B}{\mu_{o} n}\right)^{2}$
-$U_{m} = \dfrac{B^{2}}{2\mu_{o}} (Al)$
-As $Al$ = volume, so
-$U_{m} = B^{2} \dfrac{1}{2\mu_{o}} (\text{volume})$
-or $\dfrac{U_{m}}{\text{volume}} = \dfrac{1}{2\mu_{o}} B^{2}$
-
-*(Fig. 17.19: Circuit designed to calculate energy stored in an inductor.)*
-
-The energy stored $U_{m}$ per unit volume inside the solenoid is called energy density, and for an inductor it is given by
-
-$$
-\text{Energy density} = B^{2} \frac{1}{2\mu_{o}} \quad \ldots (17.38)
-$$
+$$L=\frac{X_L}{2\pi f}=\frac{160}{2\pi(50)}\approx0.509\,\mathrm H.$$

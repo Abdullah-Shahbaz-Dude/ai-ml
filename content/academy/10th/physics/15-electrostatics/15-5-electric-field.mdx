@@ -6,35 +6,49 @@ order: 1505
 
 ## 15.5 Electric Field
 
-One charge exerts a force on another charge. This force is present everywhere around the charge, theoretically extending to infinity. However, the strength of the force decreases with distance.
+### Describe the source before adding a second charge
 
-> An electric field is the region around a charge where it exerts a force on other charges.
+A charged body changes the space around it. At any point a sufficiently small positive test charge $q_0$ would experience an electric force $\vec F$. The electric field intensity is force per unit positive test charge:
 
-The electric field strength decreases with distance from the charge, following an inverse square law for point charges:
+$$\boxed{\vec E=\frac{\vec F}{q_0}}$$
 
-```
-E = k q / r²
-```
+The field's SI unit is $\mathrm{N\,C^{-1}}$. Its direction is the direction in which a positive test charge would be pushed. For a point source charge $Q$, insert Coulomb's law and divide by the test charge; the test charge cancels.
 
-The electrostatic force per unit positive charge when brought into the electric field of a source charge is called electric field intensity.
+$$E=\frac{k|Qq_0|/r^2}{q_0}=\frac{k|Q|}{r^2}$$
 
-### Electric Field Patterns
+The field belongs to the source charge and the observation point, although a test charge lets us measure it.
 
-- **Around a point charge:** Electric field lines radiate outward from a positive charge and inward toward a negative charge.
-- **Around a charged conducting sphere:** Electric field lines are similar to a point charge outside the sphere. Inside a charged conducting sphere, the electric field is zero.
-- **Between two oppositely charged parallel conducting plates:** A uniform electric field is created between them, commonly used in capacitors. The electric field lines point from the positive plate to the negative plate and are parallel and equally spaced.
+### Read the field lines
 
-### Example
 
-A point charge q = 10 μC is placed in air. Calculate the electric field at a distance of 0.5 m from the charge.
+![Field lines point out from positive charge, into negative charge, and from positive to negative parallel plate](/academy/10th/physics/15-electrostatics/figures/field-lines.svg)
 
-**Solution:**
 
-```
-k = 9.0 × 10⁹ N m² C⁻²
-q = 10 × 10⁻⁶ C
-r = 0.5 m
+The tangent to a line indicates electric field direction. Closer lines indicate a stronger field in a given representation. Lines never cross, because the electric field has one direction at each nonzero-field point. Outside an isolated uniformly charged conducting sphere the field behaves like that of a point charge at its centre; inside the conducting material it is zero in electrostatic equilibrium.
 
-E = kq / r² = (9.0 × 10⁹ × 10 × 10⁻⁶) / (0.5)²
-E = 3.6 × 10⁵ N C⁻¹
-```
+Two large oppositely charged parallel plates give an approximately uniform central field: parallel, equally spaced lines from positive to negative. Edge fields are less uniform.
+
+### Example 1 (unnumbered in the textbook)
+
+A point charge $q=10\,\mathrm{\mu C}$ is placed in air. Calculate the electric field at a distance of $0.5\,\mathrm m$ from the charge.
+
+:::question-visual{src="/academy/10th/physics/15-electrostatics/figures/q-num4.svg" alt="10 microcoulomb source charge and observation point 0.5 m away"}
+
+**Solution**
+
+$$E=\frac{k|q|}{r^2}=\frac{(9.0\times10^9)(10\times10^{-6})}{(0.50)^2}=\boxed{3.6\times10^5\,\mathrm{N\,C^{-1}}}.$$
+
+The field points away from the positive source charge.
+
+
+:::practice-question{group="questions-short-answer" number="2"}
+
+
+
+:::practice-question{group="questions-comprehensive" number="3"}
+
+
+
+:::practice-question{group="questions-numerical-problems" number="1"}
+
+:::practice-question{group="questions-numerical-problems" number="4"}

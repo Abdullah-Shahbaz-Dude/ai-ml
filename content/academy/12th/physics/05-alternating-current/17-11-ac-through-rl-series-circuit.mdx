@@ -6,49 +6,12 @@ order: 111
 
 ## 17.11 AC Through RL-Series Circuit
 
-Consider an AC circuit containing a resistor $R$ and inductor $L$ connected in series with an AC source $V$ as shown in Fig. 17.10(a). As $R$ and $L$ are in series, therefore, same current $I$ flows through both $R$ and $L$.
-$I = I_{o} \sin\theta$
+![The RL impedance triangle has a positive inductive reactance component.](/academy/12th/physics/05-alternating-current/figures/series-impedance-triangles.svg)
 
-*(Fig. 17.10 (a): RL series circuit connected with A.C. supply)*
+In a series RL circuit, $V_R=IR$ is in phase with current and $V_L=IX_L$ leads current by $90^\circ$. Therefore
 
-*(Fig. 17.10 (b): Voltage and Current waveform in of RL series circuit.)*
+$$|Z|=\sqrt{R^2+X_L^2},\quad I=V/|Z|.$$
 
-Let rms value of current through $R$ is $I$. Then rms value of voltage $V_{R}$ across $R$ will be:
-$V_{R} = I_{\mathrm{rms}} R$
-$V$ will be in phase with the current $I$ in the circuit, as $R$ is shown vectorially by line OA in Fig. 17.10(c). The value of rms voltage $V_{L}$ across $L$ will be:
-$V_{L} = I_{\mathrm{rms}} X_{L}$
-Voltage $V$ across $L$ is ahead of current $I$ through $L$ by $90^{\circ}$ as shown in Fig. 17.10 (b) and vectorially by line OB in Fig. 17.10(c). The resultant voltage $V$ will be the vector sum of $V_{R}$ and $V_{L}$ shown vectorially by line OP, thus in Fig. 17.10(c):
-$V_{\mathrm{rms}} = \sqrt{V_{R}^{2} + V_{L}^{2}}$
-$V_{\mathrm{rms}} = \sqrt{(I_{\mathrm{rms}} R^{2}) + (I_{\mathrm{rms}} X_{L}^{2})}$
-As $X_{L} = \omega L$ , so
-$V_{\mathrm{rms}} = I_{\mathrm{rms}}\sqrt{R^{2} + (\omega L)^{2}}$
-Impedance
+The supply voltage leads current by $\phi=\tan^{-1}(X_L/R)$. Mean power is $I_{rms}^2R$, because ideal inductive reactance does not consume average energy.
 
-$$
-Z = \frac{V_{\mathrm{rms}}}{I_{\mathrm{rms}}} = \sqrt{R^{2} + (\omega L)^{2}} \ldots (17.23)
-$$
-
-Angle $\theta = \tan^{-1}\left(\dfrac{\omega L}{R}\right)$
-The angle $\theta$ which $Z$ makes with $R$ line, gives the phase difference between the applied voltage and current.
-
-*(Fig. 17.10 (c): Vector diagram of $V_{R}$ and $V_{L}$ in of RL series circuit.)*
-
-**For your information**
-
-> Electric Eels create powerful shocks by its $3$ main organs consisting of $80\%$ of Eel's body length through specialized cells called electrolytes.
-
-### Power dissipation in RL-Series circuit
-
-Power consumed in RL- series circuit is primarily due to the resistor, as the inductor stores energy but ideally does not dissipate it. The power consumed by the resistor is given by the formula:
-$P = I^{2} R = VI \cos\theta$
-where $I$, $R$ and $V$ represents current, resistance, and voltage respectively whereas $\theta$ is the phase angle between voltage and current. The factor $\cos \theta$ is known as power factor.
-It is to be noted that when we convert DC power $P_{\mathrm{dc}}$, into AC power $P_{\mathrm{ac}}$ we have to take an account of a quantity known as inverter efficiency. It usually may be $85\,\%$ to $90\%$. So, we can find AC power from DC power by using the following conversion as:
-$P_{\mathrm{ac}} = (\text{Inverter efficiency}) \times P_{\mathrm{dc}}$
-
-**Do you know?**
-
-> The electricity consumption of a $1.5$ ton A.C is approximately $1.2$ to $1.5$ units per hour.
-
-**Brain teaser**
-
-> How much AC power will be received from a DC solar panel rating $575$ DC watt-$75\%$ inverting efficiency?
+:::practice-question{group="questions-comprehensive" number="4"}

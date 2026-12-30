@@ -1,12 +1,30 @@
 ---
-title: "Procedures of Solution of Circuit Problems"
+title: "Kirchhoff’s Rules and Circuit Problem Solving"
 description: "Loop currents, Kirchhoff's second rule, and Example 9.11."
 order: 916
 ---
 
-## 9.16 Procedures of Solution of Circuit Problems
+## 9.16 Kirchhoff’s Rules
 
-After solving the above problem, we are in a position to apply the same procedure to analyse other direct current complex networks. While using Kirchhoff's rules in other problems, it is worthwhile to follow the approach given below:
+![Kirchhoff's rules. Junction currents. Loop potential changes. Conserve charge and energy](/academy/11th/physics/09-electrostatics-and-current-electricity/figures/theory-16.svg)
+
+Kirchhoff’s rules extend Ohm's law to connected networks. At any junction, current entering equals current leaving because charge is conserved:
+
+$$
+\sum I=0.
+$$
+
+Around a closed DC loop, energy conservation gives
+
+$$
+\sum\Delta V=0.
+$$
+
+Cross a battery from negative to positive for a rise in potential, and from positive to negative for a fall. Cross a resistor in the assumed current direction for a drop of $IR$, or opposite for a rise. The original textbook's printed sign sentences contradict its diagrams; these are the consistent physical conventions.
+
+### Procedures of Solution of Circuit Problems
+
+Use the following procedure for multi-loop circuits:
 
 1. Draw the circuit diagram.
 2. The choice of loops should be such that each resistance is included at least once in the selected loops.
@@ -15,11 +33,13 @@ After solving the above problem, we are in a position to apply the same procedur
 
 ### Example 9.11
 
-Calculate the currents in the three resistances of the circuit shown in Fig. 9.30.
+Calculate the currents through the three resistances in the textbook circuit, Fig. 9.30: right branch $E_1=40$ V and $R_1=10$ Ω, middle $E_2=60$ V and $R_2=30$ Ω, left $E_3=50$ V and $R_3=15$ Ω; each source has its positive terminal above its resistor.
 
-**Solution:**
+:::question-visual{src="/academy/11th/physics/09-electrostatics-and-current-electricity/figures/example-11.svg" alt="Three-branch electric circuit. E₁=40 V; R₁=10 Ω. E₂=60 V; R₂=30 Ω; E₃=50 V; R₃=15 Ω. Find currents through resistances"}
 
-First we select two loops **abcd** and **ebfc**. The choice of loops is quite arbitrary, but it should be such that each resistance is included at least once in the selected loops.
+**Solution**
+
+First we select two loops **abcd** and **ebfc**. The diagram links a right and a left loop through the middle resistance. The choice of loops is quite arbitrary, but it should be such that each resistance is included at least once in the selected loops.
 
 After selecting the loops, suppose a current $I_{1}$ is flowing in the first loop and $I_{2}$ in the second loop, all flowing in the same sense. These currents are called loop currents. The actual currents will be calculated with their help. It should be noted that the sense of the current flowing in all loops should essentially be the same. It may be clockwise or anticlockwise. Here we have assumed it to be clockwise.
 
@@ -78,3 +98,6 @@ The current through $R_{1} = I_{1} = \tfrac{2}{3}\,\mathrm{A} = 0.66\,\mathrm{A}
 The current through $R_{2} = I_{1} - I_{2} = \tfrac{2}{3}\,\mathrm{A} - \tfrac{2}{9}\,\mathrm{A} = \tfrac{4}{9}\,\mathrm{A} = 0.44\,\mathrm{A}$ flowing in the direction of $I_{1}$ i.e., from c to b.
 
 The current through $R_{3} = I_{2} = \tfrac{2}{9}\,\mathrm{A} = 0.22\,\mathrm{A}$ flowing in the direction of $I_{2}$ i.e., from f to e.
+
+
+:::practice-question{group="questions-comprehensive" number="2"}

@@ -1,20 +1,77 @@
 ---
 title: "Waveform on Oscilloscope"
-description: "Cathode Ray Oscilloscope (CRO), its components, and uses."
+description: "How a cathode-ray oscilloscope uses an electron beam, deflection plates and a time base to display waveforms."
 order: 1805
 ---
 
 ## 18.5 Waveform on Oscilloscope
 
-A Cathode Ray Oscilloscope (CRO) is an electronic instrument used to display, observe, and measure how electrical signals change with time. The main component is a cathode ray tube (CRT), which includes:
+An ordinary voltmeter gives us a number. What if we want to see how a voltage changes every moment, perhaps how an AC generator's voltage rises, falls and reverses?
 
-1. **Electron gun:** generates a focused beam of electrons.
-2. **Deflecting system:** consists of Y-plates (vertical deflection) and X-plates (horizontal deflection).
-3. **Fluorescent screen:** glows when struck by the electron beam, creating a visible trace.
+A **cathode-ray oscilloscope (CRO)** is an instrument that displays and measures electrical signals as they vary with time. Its traditional display uses a cathode-ray tube (CRT) containing an electron gun, deflection plates and a fluorescent screen.
 
-### Working
+### Inside the cathode-ray tube
 
-- The Y-plates control vertical movement based on the input signal.
-- The X-plates control horizontal movement using a saw-tooth waveform, which sweeps the electron beam from left to right at a constant rate.
+![A conceptual cutaway of a CRT showing a heated cathode, control grid, accelerating and focusing anodes, two perpendicular deflecting plate pairs, electron beam, vacuum tube and fluorescent screen.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/cro-construction.svg)
 
-When a signal is applied to the Y-plates and a saw-tooth voltage to the X-plates, the beam traces the waveform of the signal on the screen. CROs are used to measure amplitude, time period, frequency, and phase difference between signals.
+*Figure 18.11 — The CRT directs a narrow electron beam onto a fluorescent screen. The two sets of plates steer the beam horizontally and vertically.*
+
+The electron gun contains a heated filament that warms the cathode, releasing electrons by thermionic emission. A negatively biased control grid regulates how many electrons reach the screen and thus controls the brightness. Positive anodes accelerate and focus the electrons into a narrow beam. The tube is evacuated so the beam travels without frequent collisions with air molecules.
+
+Two independent deflecting systems steer the beam:
+
+- **Y-plates:** move the spot up or down according to the input voltage. Larger voltage produces a greater vertical deflection.
+- **X-plates:** move the spot from left to right according to the time-base voltage.
+
+The fluorescent coating glows when electrons strike it. Rapidly repeating the beam's movement makes the separate illuminated spots appear as one continuous trace.
+
+### How do the two movements create a waveform?
+
+Imagine the input voltage is a sine wave. If only the Y-plates receive that signal, the spot moves up and down on the same vertical line. We still cannot see how the signal changes with time.
+
+The X-plates receive a different voltage: a **sawtooth time-base**. It increases steadily during the forward sweep so the spot moves horizontally at constant speed, then rapidly returns to its starting value for the next sweep.
+
+![The input sine wave drives vertical position, the rising sawtooth voltage drives horizontal position, and their simultaneous action produces the familiar sine-shaped trace on the oscilloscope screen.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/cro-waveform.svg)
+
+*Figure 18.12 — The steady ramp makes time advance uniformly across the display; the rapid return resets the spot. The return trace is normally blanked.*
+
+With both voltages applied, each instant has a horizontal position representing time and a vertical position representing input voltage. The screen therefore displays the input voltage against time. Other periodic signals create square, sawtooth and more complicated shapes.
+
+For the trace to appear stationary, successive sweeps must start at the same phase of the repeating input signal. A triggered oscilloscope synchronizes the sweep to the input. With an untriggered, free-running sweep, an exact whole number of signal periods per sweep also gives a stable trace.
+
+:::note
+
+**Important:** The horizontal time-base voltage is not the signal being measured. It determines where the spot is along the time axis.
+
+:::
+
+:::practice-question{group="questions-comprehensive" number="4"}
+
+### Reading a waveform
+
+The screen has a grid so we can measure distances in divisions.
+
+- The vertical scale is volts per division. Multiply the height from the zero level to a peak by this scale to find the peak amplitude.
+- The horizontal scale is seconds per division. Multiply the width of one complete cycle by this scale to find the period $T$.
+- Calculate frequency using $f=1/T$.
+- Compare the timing of two signals to determine their relative phase; identical sine waves with one peak corresponding to the other's trough are $180^\circ$ out of phase.
+
+:::details{title="Try reading a simple waveform"}
+Suppose one positive peak is 2 divisions above zero at $3\,\mathrm{V/div}$, and one complete cycle spans 4 horizontal divisions at $5\,\mathrm{ms/div}$.
+
+$$
+V_{\mathrm{peak}}=2\times3=6\,\mathrm V
+$$
+
+$$
+T=4(5\,\mathrm{ms})=20\,\mathrm{ms}=0.020\,\mathrm s
+$$
+
+$$
+f=\frac{1}{0.020}=50\,\mathrm{Hz}
+$$
+
+Do not measure peak-to-peak height as the peak amplitude; for a centred sine wave it is twice the amplitude.
+:::
+
+Oscilloscopes help scientists, technicians and medical equipment specialists inspect electrical waveforms. In Practice, try Comprehensive Question 18.4.

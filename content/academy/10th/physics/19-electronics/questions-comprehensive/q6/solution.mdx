@@ -1,0 +1,22 @@
+---
+title: "Solution"
+---
+
+## Solution
+
+A conceptual burglar alarm can combine an LDR sensor and a pressure-switch input using a NAND gate.
+
+![Active-low push-button and LDR inputs combined with a NAND gate.](/academy/10th/physics/19-electronics/figures/nand-alarm.svg)
+
+The LDR's resistance is low when illuminated, so in the illustrated voltage divider its input $B$ is high (1). If the light beam is blocked, resistance increases and input $B$ goes low (0). A released switch has input $A=1$ through a pull-up resistor; pressing it takes the input low (0).
+
+The required output is $X=\overline{A\cdot B}$.
+
+| A (switch) | B (light) | Alarm X |
+|---|---|---|
+| 0 | 0 | 1 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+Under normal conditions both inputs are 1, so the output is low. When either warning condition occurs or both occur, the output becomes high and indicates an alarm. Actual alarm systems use appropriate sensor conditioning and output drivers; the illustration models the logic only.

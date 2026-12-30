@@ -6,65 +6,80 @@ order: 104
 
 ## 1.4 Scientific Notation
 
-Scientific notation is a short way of representing very large or very small numbers. Writing the values of these quantities in ordinary form takes up much space. They are difficult to read, their relative sizes are difficult to visualize, and they are awkward to use in calculations. Their decimal places are more conveniently expressed as powers of 10.
+A very large or tiny number can be difficult to compare with another. Scientific notation separates its significant digits from its scale:
 
-The numerical part of the quantity is written as a number from 1 to 9 multiplied by whole number powers of 10. To write numbers using scientific notation, move the decimal point until only one non-zero digit remains on the left. Then count the number of places through which the decimal point is moved and use this number as the power or exponent of 10.
+$$
+a\times10^n,\qquad 1\le |a|<10
+$$
 
-The average distance from the Sun to the Earth is 138,000,000 km. In scientific notation, this distance would be written as **1.38 × 10⁸ km**. The number of places the decimal moved to the left is expressed as a positive exponent of 10.
+![Two examples demonstrate moving a decimal point and compensating with a positive or negative power of ten.](/academy/9th/physics/01-physical-quantities-and-measurements/figures/theory-scientific-notation.svg)
 
-The diameter of a hydrogen atom is about 0.000000000052 m. To write this number in scientific notation, the decimal point is moved 11 places to the right. As a result, the diameter is written as **5.2 × 10⁻¹¹ m**. The number of places moved by the decimal to the right is expressed as a negative exponent of 10.
+Moving the decimal left produces a positive exponent when the original magnitude exceeds one. Moving it right gives a negative exponent for a magnitude below one. For notation practice, the book's number 138,000,000 km becomes $1.38\times10^8\,\mathrm{km}$; $0.000000000052\,\mathrm m$ becomes $5.2\times10^{-11}\,\mathrm m$.
 
-> **Quick Quiz:** Express the following into scientific notation:
-> (a) 0.00534 m <br> (b) 2574.32 kg <br> (c) 0.45 m <br> (d) 0.004 kg <br> (e) 186000 s
+:::details{title="Try these conversions before checking your work"}
+The textbook quick quiz gives 0.00534 m, 2574.32 kg, 0.45 m, 0.004 kg and 186000 s. Write each in scientific notation.
 
-## Examples
+Answers: $5.34\times10^{-3}\,\mathrm m$, $2.57432\times10^3\,\mathrm{kg}$, $4.5\times10^{-1}\,\mathrm m$, $4\times10^{-3}\,\mathrm{kg}$ and $1.86\times10^5\,\mathrm s$.
+:::
 
-**Example 1.1:** Solve the following:
+### Example 1.1
 
-(a) 5.123 × 10⁴ m + 3.28 × 10⁵ m
+Solve (a) $5.123\times10^4\,\mathrm m+3.28\times10^5\,\mathrm m$ and (b) $2.57\times10^{-2}\,\mathrm{mm}-3.43\times10^{-3}\,\mathrm{mm}$.
 
-Solution:
+:::question-visual{src="/academy/9th/physics/01-physical-quantities-and-measurements/figures/example-1-1.svg" alt="Both exact given addition and subtraction expressions, with no result displayed."}
 
-```
-= 5.123 × 10⁴ m + 32.8 × 10⁴ m
-= (5.123 + 32.8) × 10⁴ m
-= 37.923 × 10⁴ m
-= 3.7923 × 10⁵ m
-```
+**Solution**
 
-(b) 2.57 × 10⁻² mm − 3.43 × 10⁻³ mm
+Before adding or subtracting, express the two terms using the same power.
 
-Solution:
+**(a)**
 
-```
-= 2.57 × 10⁻² mm − 0.343 × 10⁻² mm
-= (2.57 − 0.343) × 10⁻² mm
-= 2.227 × 10⁻² mm
-= 2.227 × 10⁻² × 10³ m
-= 2.227 × 10⁻⁵ m
-```
+$$
+\begin{aligned}
+5.123\times10^4+3.28\times10^5
+&=(5.123+32.8)10^4\\
+&=37.923\times10^4\\
+&=\boxed{3.7923\times10^5\,\mathrm m}.
+\end{aligned}
+$$
 
-**Example 1.2:** Find the value of each of the following quantities:
+**(b)**
 
-(a) (4 × 10³ kg) (6 × 10⁶ m)
+$$
+\begin{aligned}
+2.57\times10^{-2}-3.43\times10^{-3}
+&=(2.57-0.343)10^{-2}\\
+&=2.227\times10^{-2}\,\mathrm{mm}.
+\end{aligned}
+$$
 
-Solution:
+Since 1 mm = $10^{-3}$ m, the second result may also be expressed as $\boxed{2.227\times10^{-5}\,\mathrm m}$.
 
-```
-= (4 × 6) × 10³⁺⁶ kg m
-= 24 × 10⁹ kg m
-= 2.4 × 10¹⁰ kg m
-```
+### Try a similar calculation
 
-(b) (6 × 10⁶ m³) / (2 × 10⁻² m²)
+:::practice-question{group="questions-numerical-problems" number="3"}
 
-Solution:
+### Example 1.2
 
-```
-= 6/2 × 10⁶⁻⁽⁻²⁾ m³⁻²
-= 3 × 10⁸ m
-```
+Calculate (a) $(4\times10^3\,\mathrm{kg})(6\times10^6\,\mathrm m)$ and (b) $\frac{6\times10^6\,\mathrm m^3}{2\times10^{-2}\,\mathrm m^2}$.
 
-> **For Your Information!**
-> - The negative exponents have values less than one. For example, 1 × 10⁻² = 0.01.
-> - Addition and subtraction of numbers is only possible if they have the same exponents. If they do not have the same exponents, make them equal by the displacement of the position of the decimal point.
+:::question-visual{src="/academy/9th/physics/01-physical-quantities-and-measurements/figures/example-1-2.svg" alt="The given product and quotient from the textbook, before calculating."}
+
+**Solution**
+
+For multiplication combine coefficients and add exponents; for division divide coefficients and subtract exponents.
+
+$$
+(4\times6)10^{3+6}\,\mathrm{kg\,m}=24\times10^9\,\mathrm{kg\,m}=\boxed{2.4\times10^{10}\,\mathrm{kg\,m}}
+$$
+
+$$
+\frac62\times10^{6-(-2)}\,\mathrm m^{3-2}
+=\boxed{3\times10^8\,\mathrm m}
+$$
+
+### Practice the notation
+
+:::practice-question{group="questions-numerical-problems" number="4"}
+
+:::practice-question{group="questions-numerical-problems" number="7"}

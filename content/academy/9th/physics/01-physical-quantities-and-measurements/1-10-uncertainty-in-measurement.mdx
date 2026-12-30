@@ -6,14 +6,18 @@ order: 110
 
 ## 1.10 Uncertainty in a Measurement
 
-There is no such thing as a perfect measurement. Whenever a physical quantity is measured (except counting), there is inevitably some uncertainty about its determined value due to the instrument used. This uncertainty may be due to a number of reasons. One reason is the type of instrument being used. Every measuring instrument is calibrated to a certain smallest division, and this fact puts a limit to the degree of accuracy which can be achieved while measuring with it.
+No ordinary measurement has infinite precision. A smallest displayed or graduated step limits the detail we can report.
 
-Suppose we want to measure the length of a straight line with the help of a metre rule calibrated in millimetres. Let the end point of the line lie between 10.3 cm and 10.4 cm marks. By convention, if the end of the line does not touch or cross the midpoint of the smallest division, the reading is confined to the previous division. If the end of the line seems to be touching or has crossed the midpoint, the reading is extended to the next division. Thus, in this example, the maximum uncertainty is **±0.05 cm**. It is equivalent to an uncertainty of 0.1 cm, equal to the least count of the instrument divided into two parts — half above and half below the recorded reading.
+![A ruler graduation from 10.3 to 10.4 cm shows the midpoint and half-division estimates.](/academy/9th/physics/01-physical-quantities-and-measurements/figures/theory-uncertainty.svg)
 
-The uncertainty in small lengths, such as the diameter of a wire, or short intervals of time can be reduced further by taking multiple readings and then finding the average value. For example, the average time of one oscillation of a simple pendulum is usually found by measuring the time for thirty oscillations.
+For a metre rule with 1 mm graduations, a reading rounded to the nearest graduation has a resolution contribution of approximately half a division.
 
-The uncertainty or accuracy in the value of a measured quantity can be indicated conveniently by using **significant figures**.
+$$
+\Delta L=\frac{0.1\,\mathrm{cm}}{2}=0.05\,\mathrm{cm}
+$$
 
-## Uncertainty in Digital Instruments
+A result such as $10.3\pm0.05\,\mathrm{cm}$ describes that rounding uncertainty only. Other effects, such as parallax or calibration, can increase total measurement uncertainty.
 
-Some modern measuring instruments have a digital scale. We usually estimate one digit beyond what is certain. With a digital scale, this is reflected in the fluctuation of the last digit.
+Digital instruments display discrete steps. The last displayed digit may fluctuate; use the manufacturer's specification and repeated measurements rather than assuming every device has precisely half a count of uncertainty.
+
+For a row of similar small objects or several pendulum oscillations, measure the total and divide by the count. This reduces relative effects of the scale or stopwatch resolution.

@@ -5,4 +5,12 @@ description: "Worked solution for question 6."
 
 ## Solution
 
-### Question\n\nWhat is half-life? Derive the relation between number of half-lives and time. How we can, calculate the remaining and decayed quantity after several half-lives?\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Radioactive half-life is the time for an expected undecayed population or activity to halve. The differential equation is $dN/dt=-\lambda N$, giving $N=N_0e^{-\lambda t}$. At $t=T_{1/2}$, $N=N_0/2$, so
+
+$$\lambda T_{1/2}=\ln2.$$
+
+If n half-lives have passed, $n=t/T_{1/2}$ and
+
+$$\boxed{N=N_0(1/2)^n},\qquad N_{decayed}=N_0-N.$$
+
+For example three half-lives leave one eighth of the expected initial population. Activity follows the same fractional decrease.

@@ -1,66 +1,83 @@
 ---
 title: "Radioactive Decay Equations"
-description: "Alpha, beta, and gamma decay equations using nuclide notation."
+description: "Balance alpha, beta-minus and gamma decay equations, including Example 20.2."
 order: 2004
 ---
 
 ## 20.5 Radioactive Decay
 
-Radioactive decay is the process in which unstable atoms release radiation to become stable. This radiation can be in the form of particles (alpha and beta) or waves (gamma rays).
+We have identified three common emissions from unstable nuclei. Now ask: after an emission, how do the numbers beside the element symbol change?
 
-### Alpha (α) Decay
+The original nucleus is called the parent; the resulting nucleus is the daughter. The daughter may itself be radioactive.
 
-In alpha decay, an unstable nucleus emits an alpha particle (⁴₂He), reducing its atomic number by 2 and mass number by 4.
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-```
-ᴬ_Z X → ᴬ⁻⁴_Z₋₂ Y + ⁴₂He
-```
+### Alpha decay: four nucleons leave
 
-Example (Decay of Uranium-238):
+An alpha particle carries two protons and two neutrons. The daughter has two fewer protons and four fewer nucleons.
 
-```
-²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He + Energy
-```
+![Three decay bookkeeping diagrams compare the changes in proton and nucleon numbers in alpha, beta-minus and gamma emission.](/academy/10th/physics/20-atomic-and-nuclear-physics/figures/decay-bookkeeping.svg)
 
-### Beta (β) Decay
+*Figures 20.8–20.10 — Count the change in the nucleus; the boxes represent changes in nucleon and proton numbers.*
 
-In beta decay, a neutron converts into a proton and emits a beta particle (electron).
-
-```
-ᴬ_Z X → ᴬ_Z₊₁ Y + ⁰₋₁β + Energy
-```
-
-Example (Decay of Carbon-14):
-
-```
-¹⁴₆C → ¹⁴₇N + ⁰₋₁β + Energy
-```
-
-### Gamma (γ) Decay
-
-In gamma decay, the nucleus releases excess energy as a gamma ray without changing the number of protons or neutrons.
-
-```
-ᴬ_Z X* → ᴬ_Z X + γ
-```
-
-Example (Decay of Cobalt-60):
-
-```
-⁶⁰₂₇Co* → ⁶⁰₂₇Co + γ
-```
+$$
+{}^{A}_{Z}X\rightarrow{}^{A-4}_{Z-2}Y+{}^{4}_{2}\mathrm{He}\quad(20.1)
+$$
 
 ### Example 20.2
 
-Find the atomic mass and atomic number of the nuclei that come after alpha decay of Uranium-238.
+Find the mass number and atomic number of the daughter after alpha decay of uranium-238, ${}^{238}_{92}\mathrm U$.
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/20-atomic-and-nuclear-physics/figures/question-example-alpha-decay.svg" alt="Example 20.2: alpha decay bookkeeping; setup and requested quantity."}
 
-```
-²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He + Energy
-```
+**Solution**
 
-Atomic number of the new nucleus = 90
-Mass number = 234
+The parent has $A=238$ and $Z=92$. Emitting an alpha particle removes four nucleons and two protons:
 
-The new element is Thorium (Th).
+$$
+A_{\mathrm d}=238-4=234,\qquad Z_{\mathrm d}=92-2=90
+$$
+
+Element 90 is thorium. The balanced equation is
+
+$$
+{}^{238}_{92}\mathrm U\rightarrow{}^{234}_{90}\mathrm{Th}+{}^{4}_{2}\mathrm{He}
+$$
+
+The daughter is **thorium-234**, with $A=234$ and $Z=90$. The nucleon-number check is $238=234+4$; the charge-number check is $92=90+2$. Energy is released in the decay.
+
+:::practice-question{group="questions-short-answer" number="8"}
+
+### Beta-minus decay: a neutron becomes a proton
+
+In beta-minus decay a neutron transforms into a proton and emits an electron and an electron antineutrino. Since the neutron becomes a proton rather than leaving as a nucleon, $A$ is unchanged while $Z$ increases by one.
+
+$$
+{}^{A}_{Z}X\rightarrow{}^{A}_{Z+1}Y+{}^{0}_{-1}\mathrm e+\bar\nu_e\quad(20.2)
+$$
+
+For carbon-14,
+
+$$
+{}^{14}_{6}\mathrm C\rightarrow{}^{14}_{7}\mathrm N+{}^{0}_{-1}\mathrm e+\bar\nu_e
+$$
+
+The antineutrino carries some energy but has no electric charge or nucleon number. The simplified textbook equation omits it when checking mass and charge numbers. Beta-plus is a distinct transformation with a positron emitted and proton number decreasing by one.
+
+### Gamma decay: only excess nuclear energy leaves
+
+An excited nucleus can emit a gamma photon and enter a lower-energy state. No protons or neutrons leave, so both numbers are unchanged.
+
+$$
+{}^{A}_{Z}X^*\rightarrow{}^{A}_{Z}X+\gamma\quad(20.3)
+$$
+
+The asterisk indicates an excited nucleus. The textbook's example ${}^{60}_{27}\mathrm{Co}^*$ depicts a gamma transition of an excited cobalt-60 nucleus. Ground-state cobalt-60 ordinarily undergoes beta-minus decay, followed by gamma emission from excited daughter nickel-60.
+
+:::practice-question{group="questions-comprehensive" number="3"}
+
+:::note
+
+Balance the total nucleon numbers (upper numbers) and total charge numbers (lower numbers) in a nuclear equation. Mass number is a count, not the exact measured mass of a nucleus, which may change as energy is emitted.
+
+:::

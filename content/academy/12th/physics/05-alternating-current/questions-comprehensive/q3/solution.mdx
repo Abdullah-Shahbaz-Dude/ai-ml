@@ -5,4 +5,8 @@ description: "Worked solution for question 3."
 
 ## Solution
 
-### Question\n\nDefine RLC-parallel circuit. Also write its key properties.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+In parallel RLC, each branch is connected across the same AC voltage V. Branch currents have magnitudes $I_R=V/R$, $I_L=V/X_L$ and $I_C=V/X_C$. The resistive current is in phase with voltage, inductive lags by 90°, capacitive leads by 90°. Phasor addition gives
+
+$$I=\sqrt{I_R^2+(I_C-I_L)^2}.$$
+
+At ideal parallel resonance $X_L=X_C$, the reactive branch currents cancel in the total current, making input current minimum and impedance maximum. Real losses modify this ideal behavior.

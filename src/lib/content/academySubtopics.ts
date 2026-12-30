@@ -1,3 +1,4 @@
+import { resolveAcademyInteractiveLab, type AcademyLabContext } from "./academyInteractiveLabs";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 import type { ExerciseQuestion } from "@/app/academy/components/exerciseQuestions";
 import type { AcademyWorkedExample } from "@/lib/content/academyUnitContent";
@@ -47,47 +48,6 @@ function cleanHeadingTitle(raw: string): { title: string; shortTitle: string } {
 function calculateReadTime(text: string): number {
   const wordCount = text.split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(wordCount / 180));
-}
-
-function resolveInteractiveLab(title: string, content: string): string | undefined {
-  const lower = (title + " " + content).toLowerCase();
-  if (lower.includes("argand") || lower.includes("complex plane") || lower.includes("modulus of a complex")) {
-    return "ArgandPlaneLab";
-  }
-  if (lower.includes("vector projection") || (lower.includes("vector") && lower.includes("dot product"))) {
-    return "VectorProjectionLab";
-  }
-  if (lower.includes("matrix") || lower.includes("determinant") || lower.includes("transformation")) {
-    return "MatrixTransformLab";
-  }
-  if (lower.includes("tangent") || lower.includes("derivative") || lower.includes("differentiation")) {
-    return "CalculusTangentLab";
-  }
-  if (lower.includes("riemann") || lower.includes("integral") || lower.includes("integration")) {
-    return "RiemannIntegralLab";
-  }
-  if (lower.includes("projectile") || lower.includes("kinematics") || lower.includes("trajectory")) {
-    return "KinematicsSimulator";
-  }
-  if (lower.includes("wave optics") || lower.includes("interference") || lower.includes("diffraction")) {
-    return "WaveOpticsLab";
-  }
-  if (lower.includes("electromagnetism") || lower.includes("magnetic field") || lower.includes("lorentz")) {
-    return "ElectromagnetismLab";
-  }
-  if (lower.includes("reaction rate") || lower.includes("chemical kinetics")) {
-    return "ChemicalKineticsLab";
-  }
-  if (lower.includes("mendel") || lower.includes("genetics") || lower.includes("allele")) {
-    return "MendelianGeneticsLab";
-  }
-  if (lower.includes("binary tree") || lower.includes("tree traversal")) {
-    return "BinaryTreeLab";
-  }
-  if (lower.includes("logic gate") || lower.includes("boolean algebra") || lower.includes("truth table")) {
-    return "LogicCircuitLab";
-  }
-  return undefined;
 }
 
 /**
@@ -156,6 +116,7 @@ export function splitMarkdownSubtopics(
   allExamples?: AcademyWorkedExample[],
   subject?: string,
   explanationMarkdown?: string | null,
+  labContext?: AcademyLabContext,
 ): SubtopicSection[] {
   if (!markdown || !markdown.trim()) return [];
 
@@ -260,7 +221,7 @@ export function splitMarkdownSubtopics(
 
   if (filtered.length <= 1) {
     const { title, shortTitle } = cleanHeadingTitle(filtered[0]?.headingLine || "Overview");
-    const labId = resolveInteractiveLab(title, markdown);
+    const labId = resolveAcademyInteractiveLab(labContext, title, 0);
     return [
       {
         id: slugifyHeading(title || "overview"),
@@ -404,7 +365,7 @@ export function splitMarkdownSubtopics(
       }
     }
 
-    const interactiveLabId = resolveInteractiveLab(title, content);
+    const interactiveLabId = resolveAcademyInteractiveLab(labContext, title, idx);
 
     return {
       id,

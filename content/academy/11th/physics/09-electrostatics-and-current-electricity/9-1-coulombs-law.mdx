@@ -1,0 +1,38 @@
+---
+title: "Coulomb's Law"
+description: "Textbook-aligned conceptual explanation, key relations and examples."
+order: 901
+---
+
+## 9.1 Coulomb's Law
+
+![Coulomb force and charge separation. Charge q₁. Charge q₂. Forces equal and opposite](/academy/11th/physics/09-electrostatics-and-current-electricity/figures/theory-1.svg)
+
+Electric charge is a conserved property carried in integer multiples of the elementary charge, $q=ne$ with $e=1.602\times10^{-19}\,\mathrm C$. Like charges repel; unlike charges attract. For two stationary point charges separated by $r$ in vacuum,
+
+$$F=\frac{1}{4\pi\epsilon_0}\frac{|q_1q_2|}{r^2}=k\frac{|q_1q_2|}{r^2},\qquad k\approx9.0\times10^9\,\mathrm{Nm^2/C^2}.$$
+
+The two forces are equal and opposite. Their directions lie on the line connecting the charges. In a uniform dielectric the magnitude is reduced by relative permittivity $\epsilon_r$. Several charges contribute independently by vector superposition; add the components, not merely their magnitudes.
+
+### Example 9.1
+
+Three point charges lie in one plane. The book diagram specifies $q_1=+40\,\mu\mathrm C$, $q_2=-60\,\mu\mathrm C$ at 0.15 m horizontally to the right, and $q_3=-50\,\mu\mathrm C$ at 0.12 m making $60^\circ$ above the horizontal. Find the magnitude and direction of the net force on $q_1$.
+
+:::question-visual{src="/academy/11th/physics/09-electrostatics-and-current-electricity/figures/example-1.svg" alt="Three point charges. q₁=+40 μC; q₂=−60 μC. q₃=−50 μC; angle 60°. Find vector resultant on q₁"}
+
+**Solution**
+
+Both interactions attract the positive charge.
+
+$$F_{12}=\frac{9\times10^9(40\times10^{-6})(60\times10^{-6})}{0.15^2}=960\,\mathrm N$$
+
+$$F_{13}=\frac{9\times10^9(40\times10^{-6})(50\times10^{-6})}{0.12^2}=1250\,\mathrm N$$
+
+$$F_x=960+1250\cos60^\circ=1585\,\mathrm N,\qquad F_y=1250\sin60^\circ=1082.5\,\mathrm N$$
+
+$$F=\sqrt{F_x^2+F_y^2}\approx1.92\times10^3\,\mathrm N,\qquad \theta=\tan^{-1}(F_y/F_x)\approx34.3^\circ.$$
+
+The book's printed resultant 1975 N is inconsistent with its own components. Keeping the stated geometry gives approximately 1920 N.
+
+
+:::practice-question{group="questions-numerical-problems" number="1"}

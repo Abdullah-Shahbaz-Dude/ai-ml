@@ -1,70 +1,135 @@
 ---
 title: "Thin Lenses"
-description: "Types of lenses, image formation, lens formula, power, and solved example."
+description: "Trace converging and diverging rays, image formation, signed mirror/lens equation and power."
 order: 1405
 ---
 
-## 14.5 Thin Lenses
+## 14.4 Thin Lenses
 
-A lens is a transparent material with two surfaces, at least one of which is curved. It bends (refracts) light in a way that forms an image of an object. Lenses come in different types and are widely used in optical devices such as cameras, eyeglasses, microscopes, telescopes, and projectors.
+A lens uses two transparent surfaces, at least one curved, to change the directions of transmitted rays. In an ordinary glass lens in air, a convex converging lens is thicker near its centre; a concave diverging lens is thinner at its centre.
 
-### Types of Lenses
 
-- **Convex (converging) lens:** Brings parallel light rays together at a point. Thicker in the centre and thinner at the edges.
-- **Concave (diverging) lens:** Causes parallel light rays to spread out. Thinner in the centre and thicker at the edges.
 
-### Important Terms
+![Parallel incident light converges after a convex lens and diverges after a concave lens as if originating from a virtual focus](/academy/10th/physics/14-light/figures/convex-concave-parallel.svg)
 
-- **Focal length (f):** The distance from the lens to the principal focus.
-- **Principal axis:** A straight imaginary line passing through the centre of the lens.
-- **Principal focus:** The point where parallel rays converge (convex) or appear to diverge from (concave).
-- **Optical centre:** The geometrical midpoint of the lens through which light passes without bending.
-- **Centre of curvature:** The centre of the imaginary sphere from which the lens surface is made.
+### The vocabulary needed for ray diagrams
 
-### Lens Formula
+- **Principal axis:** straight reference line through the optical centre.
+- **Optical centre** $O$: in a thin-lens approximation, a ray through it continues nearly undeviated.
+- **Principal focus** $F$: parallel near-axis rays converge at this point for a convex lens, or seem to diverge from it for a concave lens.
+- **Focal length** $f$: signed distance from the optical centre to the focus. Positive for converging lenses, negative for diverging lenses.
+- **Centre of curvature:** centre of the sphere defining a curved surface. A lens can have two different surface curvature centres. The point marked $2F$ is twice the focal distance, but is not generally the lens surface centre of curvature. For a spherical mirror, $R\approx2f$ in the paraxial approximation.
 
-```
-1/f = 1/p + 1/q
-```
+### Construct the image using rays
 
-where f is focal length, p is object distance, and q is image distance.
+For a convex lens, a ray parallel to the axis refracts through the far focus. A ray through the optical centre continues straight. A ray directed through the near focus leaves parallel to the axis. Two rays are enough to locate the image.
 
-### Power of a Lens
 
-The reciprocal of focal length is called the power of a lens:
 
-```
-P = 1/f
-```
+![Object beyond twice the focal length forms a real inverted smaller image on the opposite side of the converging lens](/academy/10th/physics/14-light/figures/convex-real-image.svg)
 
-The SI unit is dioptre (D), where 1 D = 1 m⁻¹.
+When the object is inside the focus, the emerging rays diverge. Extend them backwards with dashed lines to locate an apparent intersection on the object side.
+
+
+
+![Real object inside the focal distance produces a virtual upright magnified image](/academy/10th/physics/14-light/figures/convex-virtual-image.svg)
+
+A diverging lens makes parallel incident rays spread outward as if from the near focus. A real object in front of an ordinary concave lens forms an upright, virtual, reduced image between lens and near focus.
+
+
+
+![Diverging lens creates a virtual upright reduced image of a real object](/academy/10th/physics/14-light/figures/concave-virtual-image.svg)
+
+
+:::practice-question{group="questions-short-answer" number="4"}
+
+### Convex lens image positions
+
+| Object position | Image position | Image character |
+| --- | --- | --- |
+| Very far away | At or near far F | Real, inverted, highly reduced |
+| Beyond 2F | Between far F and 2F | Real, inverted, reduced |
+| At 2F | At far 2F | Real, inverted, same size |
+| Between F and 2F | Beyond far 2F | Real, inverted, enlarged |
+| At F | No finite image; outgoing rays are parallel | Image at infinity |
+| Inside F | Object side | Virtual, upright, enlarged |
+
+A real image is formed where actual rays converge and can be received on a screen. A virtual image is formed at an apparent intersection of backward extensions and cannot be formed directly on a screen at that apparent location. Orientation is not the definition of real or virtual: the familiar upright or inverted outcomes depend on the particular optical arrangement.
+
+### Lens and mirror formula: use one sign convention
+
+The textbook uses the real-is-positive convention. The same relation applies to thin lenses and spherical mirrors in the paraxial approximation:
+
+$$
+\boxed{\frac1f=\frac1p+\frac1q}
+$$
+
+For ordinary real objects, $p>0$. A real image has $q>0$ and a virtual image has $q<0$. Converging lenses and concave mirrors have $f>0$, while diverging lenses and convex mirrors have $f<0$. Real image location is opposite the object for a lens and in front of the mirror for a mirror. Virtual image location is on the object side for a lens and behind a mirror for a mirror.
+
+Do not combine this convention with the alternative Cartesian signed-coordinate convention without transforming the equations.
+
+### Power of a lens
+
+The power is the reciprocal of focal length in metres.
+
+$$
+\boxed{P=\frac1f}
+$$
+
+The dioptre (D) is the unit, equivalent to inverse metres. Positive power means convergence; negative power means divergence. Larger absolute power corresponds to shorter absolute focal length.
+
+
+
+:::practice-question{group="questions-short-answer" number="5"}
 
 ### Example 14.4
 
 A concave lens has a focal length of -25 cm. Find its power.
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/14-light/figures/q-example-14-4.svg" alt="Concave lens focal length minus 25 centimetres, power unknown."}
 
-```
-f = -25 cm = -0.25 m
-P = 1/f = 1/(-0.25) = -4.0 D
-```
+**Solution**
 
-### Image Formation by Converging Lens
+Convert $f=-25\,\mathrm{cm}=-0.25\,\mathrm m$.
 
-| Position of the Object | Position of the Image | Size | Nature |
-| :--- | :--- | :--- | :--- |
-| At infinity | At F | Highly diminished | Real and inverted |
-| Beyond 2F | Between F and 2F | Diminished | Real and inverted |
-| At 2F | At 2F | Same as object | Real and inverted |
-| Between F and 2F | Beyond 2F | Enlarged | Real and inverted |
-| At F | At infinity | Highly enlarged | Real and inverted |
-| Between lens and F | Same side as object | Enlarged | Virtual and erect |
+$$
+P=\frac1{-0.25}=\boxed{-4.0\,\mathrm D}
+$$
 
-### Difference between Real and Virtual Images
+### Linear magnification
 
-| Real Image | Virtual Image |
-| :--- | :--- |
-| Can be displayed on a screen | Cannot be projected on a screen |
-| Always inverted | Always upright |
-| Formed by actual light rays meeting | Formed by apparent meeting of rays |
+Magnification compares signed image height $h_i$ with object height $h_o$.
+
+$$
+\boxed{M=\frac{h_i}{h_o}=-\frac qp}
+$$
+
+Positive magnification indicates an upright image relative to the object; negative magnification indicates inversion.
+
+### Example 14.5
+
+An object 8 cm tall is placed in front of a concave mirror. The linear magnification is -2. Find the height of the image.
+
+:::question-visual{src="/academy/10th/physics/14-light/figures/q-example-14-5.svg" alt="Concave mirror with object height eight centimetres and magnification minus two, image height unknown."}
+
+**Solution**
+
+$$
+h_i=Mh_o=(-2)(8) =\boxed{-16\,\mathrm{cm}}
+$$
+
+The negative sign indicates an inverted image of height 16 cm, twice the object's size.
+
+### Apply the mirror and lens sign convention
+
+
+
+:::practice-question{group="questions-numerical-problems" number="7"}
+
+
+:::practice-question{group="questions-numerical-problems" number="8"}
+
+
+:::practice-question{group="questions-numerical-problems" number="9"}
+
+Scientific sources: [OpenStax thin lenses](https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses), [OpenStax spherical mirrors](https://openstax.org/books/university-physics-volume-3/pages/2-2-spherical-mirrors).

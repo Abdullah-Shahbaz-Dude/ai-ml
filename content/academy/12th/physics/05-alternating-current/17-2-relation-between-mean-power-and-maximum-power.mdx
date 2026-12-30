@@ -6,60 +6,32 @@ order: 102
 
 ## 17.2 Relation Between Mean Power and Maximum Power for an Alternating Current
 
-An alternating current is a current that periodically reverses direction, causing the voltage and current to fluctuate sinusoidally. A resistive load is one that does not store energy (like a capacitor or inductor) and simply dissipates energy as heat.
+![In a resistor the power is nonnegative and its average is half its peak sinusoidal power.](/academy/12th/physics/05-alternating-current/figures/alternating-power.svg)
 
-**The instantaneous power $P$ in a circuit is the power at any given moment in time $t$.**
+For an ideal resistor supplied with sinusoidal voltage $v=V_0\sin\omega t$, current is $i=I_0\sin\omega t$ with $V_0=I_0R$. Instantaneous power is
 
-$$
-P = VI \quad \ldots (17.5)
-$$
+$$p=vi=V_0I_0\sin^2\omega t.$$
 
-where $V$ is the instantaneous voltage and $I$ is the instantaneous current. The maximum or peak $P_{\max}$ occurs when the current and voltage are at their peak values, $I_{o}$ and $V_{o}$ respectively. Also the mean power $P_{\mathrm{mean}}$ is the average power over one complete cycle of the AC waveform as shown in Fig. 17.4.
+Over a cycle, the average of $\sin^2$ is $1/2$. Thus
 
-*(Fig. 17.4: Mean power is exactly half the maximum power)*
+$$P_{mean}=\frac12V_0I_0=V_{rms}I_{rms}=I_{rms}^2R=\frac{V_{rms}^2}{R}.$$
 
-For a sinusoidal AC, let $I_{o}$ be the maximum or peak value of the current while voltage $V_{o}$ is the maximum or peak value of the voltage, then the maximum or peak power $P_{\max}$ is given by
+If voltage and current are separated by phase angle $\phi$, the general average power is $V_{rms}I_{rms}\cos\phi$. The factor $\cos\phi$ is called power factor. An ideal purely reactive circuit stores and returns energy rather than consuming net average power.
 
-$$
-P_{\max} = I_{o}^{2} R \quad \ldots (17.6)
-$$
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-Also we have expression for the mean power $P_{\mathrm{mean}}$ represented by
-
-$$
-P_{\mathrm{mean}} = I_{\mathrm{rms}}^{2} R \quad \ldots (17.7)
-$$
-
-As $I_{o} = \sqrt{2}\, I_{\mathrm{rms}}$, so, using Eq. 17.6 becomes:
-$P_{\max} = (\sqrt{2} I_{\mathrm{rms}})^{2} R = 2 I_{\mathrm{rms}}^{2} R$
-From Eq. 17.7 ; $I R_{\mathrm{rms}}^{2} = P_{\mathrm{mean}}$ , thus
-$P_{\max} = 2 P_{\mathrm{mean}}$
-or
-
-$$
-P_{\mathrm{mean}} = \frac{P_{\max}}{2} \quad \ldots (17.8)
-$$
-
-Therefore, it can be concluded that the mean power in a resistive load is half the maximum power for a sinusoidal alternating current or voltage because the instantaneous power in an AC circuit varies over time. While the instantaneous power reaches at maximum value at certain points in the cycle, it spends significant time at zero or lower values, resulting in an average power that is half the peak value.
-
-**Interesting Information**
-
-> Digital Clamp Meter For Measuring AC and DC
+:::practice-question{group="questions-constructed-response" number="1"}
 
 ### Example 17.2
 
 An alternating voltage supplied across a resistor of $50\,\Omega$ has a voltage of $220\,\mathrm{V}$. Calculate the mean power in kilo watt of the system.
 
+:::question-visual{src="/academy/12th/physics/05-alternating-current/figures/question-example-17-2.svg" alt="Example 2 setup with given quantities and unknown."}
+
 **Solution**
 
-$R = 50\,\Omega$ and $V = 220\,\mathrm{V}$
-We know that;
-$P_{\max} = \dfrac{V^{2}}{R}$
-Putting the values $P_{\max} = \dfrac{(220\,\mathrm{V})^{2}}{50\,\Omega} = 968\,\mathrm{W}$
-As the mean power is half of the maximum (peak) power,
-$P_{\mathrm{mean}} = \dfrac{P_{\max}}{2} = \dfrac{968\,\mathrm{W}}{2}$
-$= 484\,\mathrm{W}$ or $0.484\,\mathrm{kW}$
+The question gives 220 V but does not specify peak or rms. In keeping with the textbook's intended peak interpretation, $P_{max}=V_0^2/R=220^2/50=968\,\mathrm W$, and
 
-**Fascinating Fact**
+$$P_{mean}=P_{max}/2=484\,\mathrm W=0.484\,\mathrm{kW}.$$
 
-> Scientists have converted human blood sugar into electricity
+If 220 V instead denotes the ordinary rms supply rating, the mean power is $V_{rms}^2/R=968\,\mathrm W=0.968\,\mathrm{kW}$. The distinction matters.

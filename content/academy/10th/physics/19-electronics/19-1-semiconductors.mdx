@@ -1,21 +1,41 @@
 ---
 title: "Semiconductors"
-description: "Introduction to semiconductors, N-type and P-type semiconductors, and doping."
+description: "Discover how silicon bonds, doping, electrons and holes let us control electrical conductivity."
 order: 1901
 ---
 
 ## 19.1 Semiconductors
 
-Semiconductors are materials whose electrical conductivity lies between that of conductors and insulators. They are widely used in electronic devices because their conductivity can be controlled. The most common semiconductors are silicon (Si) and germanium (Ge).
+A copper wire conducts electricity easily. A plastic coating keeps it from reaching places where we do not want current to flow. But a mobile phone needs something more useful: a material whose ability to conduct can be controlled.
 
-### Doping
+**Semiconductors** have electrical conductivity between that of typical conductors and insulators. Silicon (Si) and germanium (Ge) are common examples. Their conductivity can be controlled through temperature, illumination, and carefully added impurities.
 
-The conductivity of a semiconductor can be increased by adding a small amount of impurity. This process is known as **doping**.
+### Why is silicon special?
 
-### N-Type Semiconductor
+A silicon atom has four outer (valence) electrons. In a silicon crystal, it shares those electrons with four neighbouring atoms, forming covalent bonds. Most of the electrons stay in these bonds, but thermal energy can free some. Each freed electron leaves an unoccupied position, called a **hole**. Both mobile electrons and holes can carry current.
 
-In an N-type semiconductor, a small amount of a pentavalent impurity such as phosphorus or arsenic is added to silicon. These elements have five valence electrons. Four of these electrons form covalent bonds with silicon atoms, while the fifth electron remains free to move. These free electrons are the majority charge carriers, which increase the conductivity of the semiconductor.
+### Doping: deliberately change one atom
 
-### P-Type Semiconductor
+Instead of changing the whole crystal, replace a small fraction of silicon atoms with carefully selected atoms having a different number of valence electrons. This process is called **doping**.
 
-In a P-type semiconductor, a trivalent impurity such as boron or gallium is added to silicon. These atoms have only three valence electrons, so one bond remains incomplete, creating a **hole** (a missing electron). Holes act as positive charge carriers, moving through the crystal and helping in current conduction.
+![Three schematic silicon lattices: pure silicon with four complete bonds; a phosphorus dopant with four complete bonds and one extra electron; a boron dopant with one incomplete bond containing a hole.](/academy/10th/physics/19-electronics/figures/semiconductor-doping.svg)
+
+*Figure 19.1 — The central atom is replaced, while its four silicon neighbours remain. The bond diagrams represent a small part of the crystal, not the entire atomic arrangement.*
+
+**N-type semiconductor:** A pentavalent impurity such as phosphorus (P) or arsenic (As) has five valence electrons. Four are used in bonds with surrounding silicon. The extra electron is weakly bound and can move through the crystal. Electrons are the majority charge carriers.
+
+**P-type semiconductor:** A trivalent impurity such as boron (B) or gallium (Ga) has three valence electrons. One of the four bonds is short of an electron. This hole can move through a series of neighbouring bonds and behaves like a positive charge carrier. Holes are the majority charge carriers.
+
+:::details{title="How can a hole move if it is only a missing electron?"}
+Imagine three occupied seats and one empty seat in a row. When the person beside the empty seat moves into it, a new empty seat appears where that person was sitting. The vacancy has moved in the opposite direction to the person.
+
+Similarly, a valence electron filling a neighbouring hole leaves a hole behind. A sequence of these moves makes the hole act like a mobile positive charge. It is not a proton travelling through the crystal.
+:::
+
+:::note
+
+N-type and P-type indicate the **majority mobile charge carrier**, not a net negative or positive material. The doped crystal remains electrically neutral overall.
+
+:::
+
+The next step combines N-type and P-type material within one crystal. The resulting boundary gives us a device that conducts easily in only one direction.

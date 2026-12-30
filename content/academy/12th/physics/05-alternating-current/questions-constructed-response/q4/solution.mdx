@@ -5,4 +5,8 @@ description: "Worked solution for question 4."
 
 ## Solution
 
-### Question\n\nWhen the frequency is at "off resonance" in LCR-series circuit, the voltages across the inductor and capacitor can be significantly larger than the source voltage? Justify.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Yes, near resonance in a low-resistance series circuit, current may be large. Then $V_L=IX_L$ and $V_C=IX_C$ can each exceed $V_s$ because they oppose one another in the phasor sum:
+
+$$V_s^2=V_R^2+(V_L-V_C)^2.$$
+
+This is possible even somewhat off resonance, but not guaranteed for all frequencies or resistances.

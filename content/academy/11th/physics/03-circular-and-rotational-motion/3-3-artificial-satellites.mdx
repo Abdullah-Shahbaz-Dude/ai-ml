@@ -6,6 +6,8 @@ order: 303
 
 ## 3.3 Artificial Satellites
 
+![Circular orbit and weightlessness. Gravity provides orbital acceleration; astronaut and spacecraft fall together.; satellite; r](/academy/11th/physics/03-circular-and-rotational-motion/figures/theory-3.svg)
+
 Satellites are objects that orbit in nearly circular path around the Earth. They are put into orbit by rockets and are held in orbits by the gravitational pull of the Earth. The low flying Earth satellites have acceleration $g = 9.8\,\mathrm{m/s^{2}}$ towards the centre of the Earth. If there is no gravitational pull, they would fly off in a straight line along tangent to the orbit. When the satellite is moving in a circle, it has an acceleration $v^{2}/R$. In a circular orbit around the Earth, the centripetal acceleration is supplied by gravity and we have:
 
 $$
@@ -26,7 +28,7 @@ $$
 = 7.9 \times 10^{3}\,\mathrm{m/s} = 7.9\,\mathrm{km/s}
 $$
 
-This is the minimum velocity necessary to put a satellite into the orbit, called the **critical velocity**. The period $T$ is given by:
+This is the ideal circular orbital speed near Earth's surface, called **critical velocity** in the textbook. A real orbit must be above the dense atmosphere and the terrain. The period $T$ is given by:
 
 $$
 T = \frac{2\pi R}{v} = \frac{(2 \times 3.14 \times 6400\,\mathrm{km})}{(7.9\,\mathrm{km/s})}
@@ -54,39 +56,38 @@ $$
 v = \sqrt{\frac{GM}{r}} \quad \ldots (3.15)
 $$
 
-This shows that the mass of the satellite is unimportant in describing the satellite's orbit. Thus, any satellite orbiting at distance $r$ from the Earth's centre must have the orbital speed given by Eq. 3.15. Any speed less than this will bring the satellite tumbling back to the Earth.
+This shows that the mass of the satellite is unimportant in describing the satellite's orbit. Thus, any satellite orbiting at distance $r$ from the Earth's centre must have the orbital speed given by Eq. 3.15. A different speed or direction generally changes the orbit's shape; a sufficiently low speed may produce an orbit intersecting Earth or its atmosphere.
 
 ### Example 3.4
 
 An Earth satellite is in circular orbit at distance of $384{,}000\,\mathrm{km}$ from the Earth's surface. What is its period of one revolution in days? Take mass of the Earth as $M = 6.0 \times 10^{24}\,\mathrm{kg}$ and its radius as $R = 6400\,\mathrm{km}$.
 
+:::question-visual{src="/academy/11th/physics/03-circular-and-rotational-motion/figures/example-4.svg" alt="Satellite period. Altitude 384,000 km; Earth radius 6400 km; period unknown.; satellite; r = R+h"}
+
 **Solution**
 
-As
+Convert the given altitude and Earth radius to one consistent unit:
 
 $$
-r = R + h = (6400 + 384000)\,\mathrm{km} = 390400\,\mathrm{km}
+r=R+h=(6400+384000)\,\mathrm{km}=3.904\times10^8\,\mathrm m.
 $$
 
-Using
+Calculate the speed using the stated Earth mass:
 
 $$
-v = \sqrt{\frac{GM}{r}} = \sqrt{\frac{(6.67 \times 10^{-11}\,\mathrm{N\,m^{2}\,kg^{-2}} \times 6 \times 10^{24}\,\mathrm{kg})}{(390400\,\mathrm{km})}}
+v=\sqrt{\frac{(6.67\times10^{-11})(6.0\times10^{24})}{3.904\times10^8}}
+\approx1.012\times10^3\,\mathrm{m\,s^{-1}}.
 $$
 
-$$
-= 1.025\,\mathrm{km\,s^{-1}}
-$$
-
-Also
+Then
 
 $$
-T = \frac{2\pi r}{v} = \frac{2 \times 3.14 \times (390400\,\mathrm{km})}{(1.025\,\mathrm{km\,s^{-1}})} \times \left(\frac{1\,\mathrm{day}}{60 \times 60 \times 24\,\mathrm{s}}\right)
+T=\frac{2\pi r}{v}\approx2.423\times10^6\,\mathrm s
+=\frac{2.423\times10^6}{86400}\,\mathrm{days}
+\approx28.0\,\mathrm{days}.
 $$
 
-$$
-\mathbf{= 27.7\,\mathrm{days}}
-$$
+**Answer:** approximately 28.0 days. The printed 27.7 days results from a slightly inconsistent intermediate orbital speed. The altitude is specified from Earth's surface, so include Earth's radius.
 
 ### Weightlessness in Satellites
 
@@ -134,7 +135,7 @@ This shows that the supporting force which is acting on a body inside the satell
 
 ### Artificial Gravity
 
-In a gravity free space, there will be no force that will push anybody to any side of the spacecraft. If this spacecraft is to stay in the orbit over an extended period of time, the weightlessness may affect the performance of the astronauts present in that spacecraft. To overcome this difficulty, an **artificial gravity** can be created in the spacecraft. This could enable the crew of the space ships to function in an almost normal manner. For this situation to prevail, the spaceship is set into rotation around its own axis. The astronaut then is pressed towards the outer rim and exerts a force on the 'floor' of the spaceship in much the same way as on the Earth.
+Inside a freely falling, nonrotating spacecraft, the occupants have nearly zero apparent weight even though gravity may still act. If this spacecraft is to stay in the orbit over an extended period of time, the weightlessness may affect the performance of the astronauts present in that spacecraft. To overcome this difficulty, an **artificial gravity** can be created in the spacecraft. This could enable the crew of the space ships to function in an almost normal manner. For this situation to prevail, the spaceship is set into rotation around its own axis. The astronaut then is pressed towards the outer rim and exerts a force on the 'floor' of the spaceship in much the same way as on the Earth.
 
 Consider a spacecraft of the shape as shown in Fig. 3.14. The outer radius of the spacecraft is $R$ and it rotates around its own central axis with angular speed $\omega$, then its centripetal acceleration $a_{c}$ is:
 
@@ -175,3 +176,12 @@ f = \frac{1}{2\pi}\sqrt{\frac{g}{R}}
 $$
 
 When the spacecraft rotates with this frequency, the artificial gravity like the Earth is provided to the inhabitants of the spacecraft.
+
+
+### Apply the idea
+
+Try these actual textbook questions after reading the explanation.
+
+:::practice-question{group="questions-numerical-problems" number="7"}
+
+:::practice-question{group="questions-numerical-problems" number="8"}

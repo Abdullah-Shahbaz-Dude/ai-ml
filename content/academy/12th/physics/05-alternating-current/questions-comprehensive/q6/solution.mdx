@@ -5,4 +5,14 @@ description: "Worked solution for question 6."
 
 ## Solution
 
-### Question\n\nState and explain in detail RLC-series circuit?\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+The series RLC components share current $I$. $V_R=IR$ is in phase with it, $V_L=IX_L$ leads by 90° and $V_C=IX_C$ lags by 90°. Therefore
+
+$$V^2=I^2[R^2+(X_L-X_C)^2],\qquad Z=\sqrt{R^2+(X_L-X_C)^2}.$$
+
+$$\tan\phi=(X_L-X_C)/R.$$
+
+At resonance $X_L=X_C$, $Z=R$ is minimum and current is maximum for fixed supply voltage. From $2\pi fL=1/(2\pi fC)$,
+
+$$f_0=1/(2\pi\sqrt{LC}).$$
+
+Above resonance the net circuit is inductive; below it capacitive. Average power in the ideal series circuit is $I_{rms}^2R$.

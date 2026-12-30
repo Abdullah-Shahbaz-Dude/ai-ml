@@ -4,57 +4,50 @@ description: "Power, Joule's law, kilowatt-hour, and cost calculation."
 order: 1606
 ---
 
-## 16.6 Electric Power and Energy
+## 16.8 Common Use of Electricity
 
-### Electric Power
+Electrical energy can be transformed into heat (heaters), light (lamps), chemical energy (battery charging), mechanical energy (motors), and the signals used by computers and communication systems.
 
-Electric power is the rate at which electrical energy is transferred or consumed in a circuit. The SI unit of power is watt (W).
+## 16.9 Electric Power
 
-```
-P = IV
-```
+Power measures how quickly energy is transferred, not the total energy consumed.
 
-Since V = IR, power can also be expressed as:
+$$P=\frac Wt,\qquad P=IV.$$
 
-```
-P = I²R
-P = V² / R
-```
+For an ohmic resistor, substitute either $V=IR$ or $I=V/R$.
 
-### Joule's Law
+$$\boxed{P=IV=I^2R=\frac{V^2}R}.$$
 
-The heat energy produced in a resistance is equal to the product of the square of the current, resistance, and time:
+A watt is one joule per second.
 
-```
-H = I²Rt
-H = P × t
-```
+### Joule's law
+
+For a resistor, energy dissipated as heat is
+
+$$H=I^2Rt=Pt.$$
+
+An appliance rated 100 W operating for 10 s transfers $1000\,\mathrm J$ of energy. A lamp may transfer part as light, so this is total electrical energy, not necessarily solely heat.
 
 ### Kilowatt-hour
 
-Electrical energy is commonly consumed in very large quantities. The unit used to measure large amounts of electrical energy is the **kilowatt-hour (kWh)**.
+A kilowatt-hour measures energy: $1\,\mathrm{kWh}=1000\,\mathrm W\times3600\,\mathrm s=3.6\times10^6\,\mathrm J$. A meter records electrical energy in kWh. The textbook unit cost calculation is
 
-```
-1 kWh = 1000 W × 1 hour
-1 kWh = 3.6 × 10⁶ J = 3.6 MJ
-```
+$$W_{\rm kWh}=P_{\rm kW}t_{\rm hours},\qquad \text{cost}=\text{kWh}\times\text{unit price}.$$
 
-The electric meter installed in houses measures energy consumption in kilowatt-hours.
-
-```
-Cost of electricity = Number of units consumed × Cost of one unit
-```
+Actual bills may include taxes and other charges. Choose components with power ratings appropriate to the intended circuit and operating conditions.
 
 ### Example 16.4
 
-Calculate the one-month cost of using a 100 W ceiling fan for 10 hours daily. Assume the price of one unit is Rs. 25.
+Calculate the one-month cost of using a 100 W ceiling fan for 10 hours daily. Assume one unit costs Rs. 25 and the month has 30 days.
 
-**Solution:**
 
-```
-Power = 100 W = 0.1 kW
-Time per day = 10 h
-Days = 30
-Units consumed = 0.1 × 10 × 30 = 30 kWh
-Cost = 30 × 25 = Rs. 750
-```
+:::question-visual{src="/academy/10th/physics/16-electricity/figures/q-example4.svg" alt="100 W ceiling fan, 10 hours per day for 30 days, given textbook unit price Rs 25; unknown cost"}
+
+**Solution**
+
+
+$$W_{\rm kWh}=0.100(10)(30)=30\,\mathrm{kWh}.$$
+$$\text{cost}=30(25)=\boxed{\mathrm{Rs.\ }750}.$$
+
+
+:::practice-question{group="questions-numerical-problems" number="5"}

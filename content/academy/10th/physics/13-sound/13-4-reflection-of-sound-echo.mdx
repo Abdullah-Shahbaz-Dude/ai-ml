@@ -1,30 +1,80 @@
 ---
 title: "Reflection of Sound (Echo)"
-description: "Echo, measuring speed of sound by echo method, and applications."
+description: "Discover reflected sound and distinguish round-trip echo timing from one-way thunder."
 order: 1304
 ---
 
 ## 13.4 Reflection of Sound (Echo)
 
-When we clap or shout near a tall building or mountain, we hear the sound return after a brief delay. This repeated sound is called an **echo**, caused by the reflection of sound waves from a surface.
+A clap near a large wall may be heard twice. The first sound travels directly to the ears; some sound travels to the wall and returns. Reflection occurs when a sound wave reaches a boundary and part of its energy travels back into its original medium.
 
-> When sound waves hit a surface and bounce back into the same medium, the phenomenon is called an echo or reflection of sound.
+**An echo** is a reflected sound heard distinctly from the original.
 
-The human brain retains sound for about 0.1 seconds, so to hear a distinct echo, the reflected sound must reach us after at least 0.1 seconds. Given the speed of sound in air (340 m s⁻¹), the minimum distance for an echo to form is 34 metres (total distance travelled by sound), meaning the reflecting surface must be at least 17 metres away. Echoes can also repeat multiple times due to successive reflections.
 
-### Activity: Reflection of Sound
 
-Take two identical plastic tubes of appropriate length and position them on a table near a wall. Place a clock close to the open end of one tube and listen for its sound through the other tube. Adjust the alignment of the tubes until the sound of the clock is distinctly heard. Measure the angles of incidence and reflection and analyze their relationship.
+![Outgoing and returning paths, each of distance d, total round trip 2d](/academy/10th/physics/13-sound/figures/echo-roundtrip.svg)
 
-### Measuring Speed of Sound by Echo Method
+If the reflecting surface lies at distance $d$, the sound travels $2d$ before returning. With sound speed $v$ and measured delay $t$,
 
-**Apparatus:** Measuring tape, stopwatch, flat wall that can produce a good echo.
+$$
+2d=vt
+$$
 
-**Procedure:**
+$$
+\boxed{d=\frac{vt}{2}}
+$$
 
-1. Use a measuring tape to mark a 50 m distance from a wall.
-2. Stand at this point and clap your hands, listening carefully for the echo from the wall. The time interval between the clap and its echo represents the time taken for sound to travel 100 m.
-3. Begin clapping rhythmically and start a stopwatch with the first clap. Count each clap and stop both the clapping and the stopwatch upon hearing the echo of the 10th clap.
-4. Determine the average time for 10 claps. By calculating the time interval t between consecutive claps and applying the formula S = vt, the speed of sound can be computed.
+The reflected sound should arrive after approximately 0.1 s to be distinguished from the original, depending on the sound and listener. At $340\,\mathrm{m\,s^{-1}}$ the round-trip distance is $34\,\mathrm m$ and the one-way distance about $17\,\mathrm m$.
 
-> **How bats use echo to find food:** Bats send out sound waves using their mouth or nose. When the sound hits an object, an echo comes back. The bat can identify an object by the sound of the echo. They can even tell the size, shape, and texture of a tiny insect from its echo.
+
+
+:::practice-question{group="questions-multiple-choice" number="2"}
+
+
+:::practice-question{group="questions-short-answer" number="2"}
+
+
+:::practice-question{group="questions-short-answer" number="4"}
+
+
+:::practice-question{group="questions-constructed-response" number="3"}
+
+
+:::practice-question{group="questions-comprehensive" number="4"}
+
+### Activity 13.3: sound reflection with two tubes
+
+Point two tubes towards a flat reflecting wall. Place a ticking clock at the open end of one and listen through the other. When the tubes are aligned for strong reflected sound, measure their angles from the normal to the wall. The strongest reflection is consistent with angle of incidence equalling angle of reflection.
+
+
+
+![Two tubes lead to and away from a reflecting wall at equal angles to the normal](/academy/10th/physics/13-sound/figures/reflection-tubes.svg)
+
+Changing the alignment reduces the received sound. This is a classroom demonstration using a quiet source.
+
+### Measuring sound speed using echoes
+
+At a measured distance $d$ from a suitable isolated reflecting wall, record the time interval between a clap and its echo. Use $v=2d/t$. Repeating and averaging direct pulse delays reduces random timing error. If using rhythmic claps, synchronize each clap to the preceding echo and carefully count the number of complete intervals, rather than ambiguously dividing the total time by the number of claps.
+
+
+
+:::practice-question{group="questions-constructed-response" number="6"}
+
+
+:::practice-question{group="questions-numerical-problems" number="6"}
+
+### Example 13.2
+
+Flash of lightning is seen 2 seconds earlier than the thunder. How far away is the cloud in which the flash has occurred? (Speed of sound = 332 m/s)
+
+:::question-visual{src="/academy/10th/physics/13-sound/figures/q-example-13-2.svg" alt="Lightning observed two seconds before thunder, sound speed 332 metres per second; cloud distance unknown."}
+
+**Solution**
+
+Light reaches the observer much more quickly than sound, so approximately $t=2\,\mathrm s$ is the sound's one-way travel time. This is not an echo and does not require dividing by two.
+
+$$
+d=vt=332(2)=\boxed{664\,\mathrm m}
+$$
+
+This is an approximate distance to the sound source, not an instruction to remain outdoors during a thunderstorm.

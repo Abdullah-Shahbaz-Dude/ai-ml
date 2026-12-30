@@ -6,57 +6,18 @@ order: 116
 
 ## 17.17 Mutual Induction
 
-Consider two coils close to each other as shown in Fig. (17.20). One coil connected with a battery through a switch S and a rheostat, is called Primary coil and the other one connected to the galvanometer is called Secondary coil. If the current in the primary is changed by varying the resistance of the rheostat, the magnetic flux in the surrounding region changes. Since the secondary coil is in magnetic field of the primary, the changing flux also links with the secondary. This causes an induced emf in the secondary.
+![A changing current in the primary coil induces emf in a second linked coil.](/academy/12th/physics/05-alternating-current/figures/induction-coils.svg)
 
-**The phenomenon in which a changing current in one coil induces an emf in another coil is called mutual induction.**
-According to Faraday's law, the emf induced in the secondary coil $\epsilon_{s}$ is proportional to the rate of change of flux $\Delta\phi_{s} / \Delta t$ passing through it and is given by
+When the current in one coil changes, some of its changing magnetic flux can link a neighbouring coil. This produces mutual induction. The induced emf in the second coil is
 
-$$
-\epsilon_{s} = -N_{s} \frac{\Delta\phi_{s}}{\Delta t} \quad \ldots (17.39)
-$$
+$$\boxed{\mathcal E_2=-M\frac{dI_1}{dt}}.$$
 
-where $N_{s}$ is the number of turns in the secondary coil.
-Let $\phi_{s}$ represents flux passing through the secondary coil. The net flux passing through the secondary coil of $N_{s}$ loops is $N_{s} \phi_{s}$. As this net flux is proportional to the magnetic field produced by the current $I_{p}$ in the primary and the magnetic field itself is proportional to $I_{p}$, therefore
-$N_{s} \phi_{s} \propto I_{p}$
+Mutual inductance $M$ depends on coil geometry, orientation, separation, number of turns and magnetic material. Its unit is henry. The negative sign indicates Lenz's law, with sign convention depending on winding orientation.
 
-$$
-N_{s} \phi_{s} = M I_{p} \quad \ldots (17.40)
-$$
+The principle supports transformers, contactless sensing and other inductively coupled devices. With more than two coils, several mutual inductance terms can contribute to the induced emf.
 
-where $M$ is proportionality constant and is called Mutual inductance of the two coils, given by
-$M = N_{s} \dfrac{\phi_{s}}{I_{p}}$
-The mutual inductance $M$ depends upon the following factors,
-1. Number of turns of both the primary and secondary coils.
-2. Area of cross-section of the two coils.
-3. Magnetic permeability of medium between the coils.
-4. Nature of material on which two coils are wound.
-5. Distance between two coils.
-6. Orientation between the primary and secondary coils.
+:::practice-question{group="questions-constructed-response" number="6"}
 
-*(Fig. (17.20): Circuit diagram to find Mutual induction between two coils.)*
+:::practice-question{group="questions-multiple-choice" number="10"}
 
-By Faraday's law, the emf in the secondary coil is given by the rate of change of flux through the secondary coil r as:
-$\epsilon_{s} = -N \dfrac{\Delta\phi_{s}}{\Delta t}$
-Using Eq. (17.40), we have:
-$\epsilon_{s} = - \dfrac{\Delta N_{s} \phi_{s}}{\Delta t}$
-$\epsilon_{s} = - \dfrac{\Delta M I_{p}}{\Delta t}$
-
-$$
-\epsilon_{s} = -M \frac{\Delta I_{p}}{\Delta t} \quad \ldots (17.41)
-$$
-
-Which shows that emf induced in the secondary coil is proportional to time rate of change of current in the primary. The negative sign indicates the fact that the induced emf is in such a direction that it opposes the change of current in the primary coil. The magnitude of mutual induction $M$ is
-
-$$
-M = \frac{\epsilon_{s}}{\dfrac{\Delta I_{p}}{\Delta t}} \quad \ldots (17.42)
-$$
-
-Mutual induction can be defined as ratio of average emf induced in the secondary to the time rate of change of current in the primary.
-The SI unit of mutual inductance $M$ is $\mathrm{V\,s\,A^{-1}}$, which is called henry after Joseph Henry. One henry is the mutual inductance of the pair of coils in which the rate of change of current of one ampere per second in the primary causes an induced emf of one volt in the secondary.
-Mutual inductance finds many applications in various devices such as transformers, electric motors, and generators etc. It also plays a key role in digital signal processing and is utilized in devices like pacemakers and metal detectors.
-
-*(Fig. 17.21: Human heart)*
-
-**Brain teaser**
-
-> Do you have an idea how a pacemaker works?
+:::practice-question{group="questions-numerical-problems" number="3"}

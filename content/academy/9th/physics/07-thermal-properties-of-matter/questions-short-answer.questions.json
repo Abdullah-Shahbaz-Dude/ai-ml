@@ -1,19 +1,124 @@
 {
   "questions": [
-    { "number": 1, "statement": "Why do solids have a fixed volume and shape according to the particle theory of matter?" },
-    { "number": 2, "statement": "What are the reasons that gases have neither a fixed volume nor a fixed shape?" },
-    { "number": 3, "statement": "Compare the spacing of molecules in the solid, liquid, and gaseous states." },
-    { "number": 4, "statement": "What is the effect of raising the temperature of a liquid?" },
-    { "number": 5, "statement": "What is meant by the temperature of a body?" },
-    { "number": 6, "statement": "Define heat as 'energy in transit'." },
-    { "number": 7, "statement": "What is meant by the thermometric property of a substance? Enlist some thermometric properties." },
-    { "number": 8, "statement": "State the main scales used for the measurement of temperature." },
-    { "number": 9, "statement": "What is meant by the sensitivity of a thermometer?" },
-    { "number": 10, "statement": "What do you mean by the linearity of a thermometer?" },
-    { "number": 11, "statement": "What makes the scale reading of a thermometer accurate?" },
-    { "number": 12, "statement": "What determines the direction of heat flow?" },
-    { "number": 13, "statement": "Distinguish between heat and internal energy." },
-    { "number": 14, "statement": "When you touch a cold surface, does cold travel from the surface to your hand or does energy travel from your hand to the cold surface?" },
-    { "number": 15, "statement": "Can you feel your fever by touching your own forehead? Explain." }
+    {
+      "number": 1,
+      "statement": "Why do solids have a fixed volume and shape according to the particle theory of matter?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-solid-particles.svg",
+        "alt": "Particles closely packed in an ordered solid; motion not indicated."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "What are the reasons that gases have neither a fixed volume nor a fixed shape?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-gas-particles.svg",
+        "alt": "Gas particles distributed far apart in a container with no motion arrows."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Compare the spacing of molecules in the solid, liquid, and gaseous states.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-particle-states.svg",
+        "alt": "Particle arrangement sketches for solid, liquid, gas; compare spacing and mobility."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "What is the effect of raising the temperature of a liquid?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-heating-liquid.svg",
+        "alt": "Liquid receiving energy from below; particle behavior unknown."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "What is meant by the temperature of a body?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-temperature.svg",
+        "alt": "Two samples with labelled temperature as unknown; compare hotness or coldness."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Define heat as 'energy in transit'.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-hot-cold.svg",
+        "alt": "A warmer body next to a cooler body; direction of energy transfer left unknown."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "What is meant by the thermometric property of a substance? Enlist some thermometric properties.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-liquid-choice.svg",
+        "alt": "A glass thermometer with a liquid column; consider useful properties without choosing one."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "State the main scales used for the measurement of temperature.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-three-scales.svg",
+        "alt": "Three equal physical temperature levels represented on three scales; labels only."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "What is meant by the sensitivity of a thermometer?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-capillary-width.svg",
+        "alt": "Two liquid-in-glass thermometers of different bore diameter; equal bulb volume."
+      }
+    },
+    {
+      "number": 10,
+      "statement": "What do you mean by the linearity of a thermometer?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-linearity.svg",
+        "alt": "Two marked scales, one evenly spaced and one nonuniform; compare linear response."
+      }
+    },
+    {
+      "number": 11,
+      "statement": "What makes the scale reading of a thermometer accurate?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-calibration.svg",
+        "alt": "Thermometer with graduations and line of sight demonstrating calibration and reading."
+      }
+    },
+    {
+      "number": 12,
+      "statement": "What determines the direction of heat flow?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-hot-cold.svg",
+        "alt": "A warmer body next to a cooler body; direction of energy transfer left unknown."
+      }
+    },
+    {
+      "number": 13,
+      "statement": "Distinguish between heat and internal energy.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-internal-energy.svg",
+        "alt": "Moving particles and a pair of interacting particles represent microscopic energy."
+      }
+    },
+    {
+      "number": 14,
+      "statement": "When you touch a cold surface, does cold travel from the surface to your hand or does energy travel from your hand to the cold surface?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-cold-surface.svg",
+        "alt": "A warmer hand contacting a cooler surface; direction of energy transfer not given."
+      }
+    },
+    {
+      "number": 15,
+      "statement": "Can you feel your fever by touching your own forehead? Explain.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-forehead.svg",
+        "alt": "A hand touching its owner’s forehead, without temperature readings."
+      }
+    }
   ]
 }

@@ -1,25 +1,68 @@
 ---
 title: "Applications of Logic Gates"
-description: "Burglar alarm and fire alarm systems using logic gates."
+description: "Use truth tables to understand a NAND-based burglar alarm and conceptual OR-based fire-warning logic."
 order: 1907
 ---
 
-## 19.7 Applications of Logic Gates
+## 19.5 Applications of Logic Gates
 
-### Burglar Alarm
+A logic gate can combine electrical signals into a decision. Instead of turning on a lamp by hand, sensors can provide input conditions to a circuit. The output can then indicate whether a warning is needed.
 
-A simple burglar alarm can be created using a single NAND gate, an LDR (Light-Dependent Resistor), a push-button switch (S), and an alarm.
+### Burglar alarm: warn if either condition becomes unsafe
 
-The LDR is connected between one input (B) of the NAND gate and the positive terminal of the battery, while the push-button switch is connected to the other input (A). The alarm is connected to the output of the NAND gate.
+Imagine a light beam falling on a light-dependent resistor (LDR) and a pressure switch placed on a floor mat. We want an alarm to sound if the light is interrupted, the switch is pressed, or both happen.
 
-- When light falls on the LDR, its resistance is low, causing input B to be high (1).
-- If the burglar interrupts the light, the LDR's resistance becomes high, causing input B to be low (0).
-- If the burglar steps on the push-button switch, input A becomes low (0).
+An **LDR** has lower resistance in bright light and higher resistance in darkness. To turn this change into a logic voltage, a fixed resistor and the LDR form a voltage divider. A push-button switch uses a pull-up resistor so its input is high when released and low when pressed.
 
-The NAND gate outputs low (0) only when both inputs are high (1); otherwise, it outputs high (1). This means the alarm will sound if either the light is blocked, the switch is pressed, or both events occur simultaneously.
+![Educational NAND alarm logic. Input A is high with the floor switch released and low when pressed; input B is high when the LDR is illuminated and low when the beam is blocked. NAND outputs a high alarm signal if one or both inputs become low.](/academy/10th/physics/19-electronics/figures/nand-alarm.svg)
 
-### Fire Alarm System
+*Figure 19.19 — The inputs are active-low warning conditions. The circuit shown is an idealized logic demonstration, not a complete security installation.*
 
-A fire alarm system detects fire at an early stage by sensing smoke and heat, triggering an alarm. It consists of alarm-starting devices (smoke detectors and heat sensors), alarm devices (sirens), fire control systems (sprinklers), and power supplies.
+In normal conditions, the switch is released ($A=1$) and the light reaches the LDR ($B=1$). NAND produces 0, so the alarm signal stays inactive. If a warning condition makes either input 0, the NAND output becomes 1.
 
-A fire alarm system can be constructed using basic logic gates. For instance, a circuit with logic gates can process inputs from smoke and heat sensors, triggering the alarm when either of the conditions is met, providing an efficient fire detection solution.
+$$
+X=\overline{A\cdot B}
+$$
+
+| A (switch) | B (light) | Alarm X |
+|---|---|---|
+| 0 (pressed) | 0 (blocked) | 1 |
+| 0 (pressed) | 1 (present) | 1 |
+| 1 (released) | 0 (blocked) | 1 |
+| 1 (released) | 1 (present) | 0 |
+
+The NAND gate suits these particular active-low inputs. If the sensors were designed to produce high levels when they detect a problem, OR would express the same warning condition instead. Gate choice depends on how the inputs encode the conditions.
+
+:::practice-question{group="questions-comprehensive" number="6"}
+
+
+### Fire alarm: warn if smoke or heat is detected
+
+A conceptual fire-warning system receives input $A$ from a smoke detector and input $B$ from a heat detector. Here a detector sends a high level (1) when it detects a warning condition.
+
+![Two conceptual logic operations using smoke and heat sensor inputs: an OR gate produces a warning if either is high, and an AND gate produces a separate indication only when both are high.](/academy/10th/physics/19-electronics/figures/fire-alarm-logic.svg)
+
+The required early warning condition is
+
+$$
+Q=A+B
+$$
+
+An OR gate activates the warning if smoke is detected, heat is detected, or both are detected. An AND gate instead expresses the separate condition that both detectors are active.
+
+| Smoke A | Heat B | OR: either detected | AND: both detected |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 |
+
+:::note
+
+**Read the textbook diagram carefully:** Figure 19.20 connects the OR gate to its extinguisher output P and the AND gate to its alarm output Q, whereas the surrounding text asks for an alarm when *either* detector is active. Those two statements cannot describe the same alarm rule. For an educational question that says the alarm should sound if either smoke or heat is detected, the correct logical operation is OR. For a question that asks you to read the diagram exactly as drawn, its outputs are $P=A+B$ and $Q=A\cdot B$.
+
+:::
+
+This is a lesson about Boolean decisions, not instructions for constructing a real fire-safety system. Certified alarms, detectors and suppression systems have additional safety requirements and must be properly installed and maintained. A simple experimental circuit must not replace them.
+
+Practise Constructed Response 19.5 and Comprehensive 19.6. You can now practise the entire chapter, from semiconductor carriers to digital logic.

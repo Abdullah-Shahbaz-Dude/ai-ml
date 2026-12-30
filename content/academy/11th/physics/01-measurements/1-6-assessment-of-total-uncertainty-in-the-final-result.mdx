@@ -6,7 +6,9 @@ order: 106
 
 ## 1.6 Assessment of Total Uncertainty in the Final Result
 
-Knowing the uncertainties in all the factors involved in a calculation, the maximum possible uncertainty or error in the final result can be found as follows:
+![Length and diameter measurements feed a volume calculation; the diameter is squared, so its fractional uncertainty contributes twice.](/academy/11th/physics/01-measurements/figures/theory-uncertainty-propagation.svg)
+
+Knowing the uncertainties in all the factors involved in a calculation, the conservative estimated uncertainty (first-order propagation for small uncertainties) in the final result can be found as follows:
 
 ### 1. For addition and subtraction
 
@@ -50,7 +52,7 @@ Hence, **$R = 5.0 \pm 0.5\,\mathrm{ohms}$**, uncertainty being an estimate only,
 
 **For your information — Travel time of light**
 
-- Moon to Earth: $1\,\mathrm{min}\,20\,\mathrm{s}$
+- Moon to Earth: about $1.3\,\mathrm{s}$ (corrected: the printed value appears to contain a unit/number error)
 - Sun to Earth: $8\,\mathrm{min}\,20\,\mathrm{s}$
 - Pluto to Earth: $5\,\mathrm{h}\,20\,\mathrm{s}$
 
@@ -58,7 +60,7 @@ Hence, **$R = 5.0 \pm 0.5\,\mathrm{ohms}$**, uncertainty being an estimate only,
 
 The percentage uncertainty is **multiplied by the power factor** in the formula.
 
-For example, the calculation of cross-sectional area of a cylinder of radius $r = 1.25\,\mathrm{cm}$ using formula for Area $A = \pi r^{2}$ is given by the %age uncertainty which is **$A = 2 \times$ %age uncertainty in radius $r$**. As uncertainty is multiplied by power factor, it increases the precision demand of measurement.
+For example, the calculation of cross-sectional area of a cylinder of radius $r = 1.25\,\mathrm{cm}$ using formula for Area $A = \pi r^{2}$ is given by the %age uncertainty which is **Percentage uncertainty in $A$ is twice the percentage uncertainty in $r$.**. As uncertainty is multiplied by power factor, it increases the precision demand of measurement.
 
 When the radius of a small sphere is measured as $1.25\,\mathrm{cm}$ by Vernier Callipers with least count $0.01\,\mathrm{cm}$, then:
 
@@ -89,6 +91,8 @@ Thus, the result should be recorded as **$A = 4.91 \pm 0.08\,\mathrm{cm}^{2}$**
 
 The length, breadth and thickness of a metal sheet are $2.03\,\mathrm{m}$, $1.22\,\mathrm{m}$ and $0.95\,\mathrm{cm}$ respectively. Calculate the volume of the sheet correct up to the appropriate significant digits.
 
+:::question-visual{src="/academy/11th/physics/01-measurements/figures/example-1-metal-sheet.svg" alt="A metal sheet has length 2.03 m, breadth 1.22 m and thickness 0.95 cm; find its volume."}
+
 **Solution**
 
 **Given:**
@@ -107,6 +111,8 @@ As the factor $0.95\,\mathrm{cm}$ has minimum number of significant figures equa
 
 The mass of a metal box measured by a lever balance is $3.25\,\mathrm{kg}$. Two silver coins of masses $10.01\,\mathrm{g}$ and $10.02\,\mathrm{g}$ measured by a beam balance are added to it. What is now the total mass of the box correct up to the appropriate precision?
 
+:::question-visual{src="/academy/11th/physics/01-measurements/figures/example-2-box-coins.svg" alt="A box of 3.25 kg and two coins of masses 10.01 g and 10.02 g; find the combined mass."}
+
 **Solution**
 
 Total mass when silver coins are added to box
@@ -122,6 +128,8 @@ Thus **Total mass = $3.27\,\mathrm{kg}$**
 ### Example 1.3
 
 The diameter and length of a metal cylinder measured with the help of Vernier Callipers of least count $0.01\,\mathrm{cm}$ are $1.25\,\mathrm{cm}$ and $3.35\,\mathrm{cm}$, respectively. Calculate the volume $V$ of the cylinder and uncertainty in it.
+
+:::question-visual{src="/academy/11th/physics/01-measurements/figures/example-3-cylinder.svg" alt="Cylinder diameter 1.25 cm, length 3.35 cm, Vernier least count 0.01 cm; find volume and uncertainty."}
 
 **Solution**
 
@@ -142,7 +150,7 @@ Volume: $V = \pi r^{2}\ell = \pi(d^{2}/4)\ell$
 
 Total uncertainty in $V$:
 
-$V = 2$(%age uncertainty in diameter) + (%age uncertainty in length)
+Percentage uncertainty in volume = 2 × percentage uncertainty in diameter + percentage uncertainty in length
 
 $= 2 \times 0.8\% + 0.3\%$ = **$1.9\%$**
 
@@ -151,3 +159,14 @@ Then: $V = 3.14 \times (1.25\,\mathrm{cm})^{2} \times 3.35\,\mathrm{cm} / 4 = 4.
 Thus: **$V = (4.11 \pm 0.08)\,\mathrm{cm}^{3}$**
 
 where $4.11\,\mathrm{cm}^{3}$ is calculated volume and $0.08\,\mathrm{cm}^{3}$ is the uncertainty in it.
+
+
+### Apply the idea
+
+Try these textbook questions when you have understood the explanation.
+
+:::practice-question{group="questions-numerical-problems" number="3"}
+
+:::practice-question{group="questions-numerical-problems" number="4"}
+
+:::practice-question{group="questions-numerical-problems" number="5"}

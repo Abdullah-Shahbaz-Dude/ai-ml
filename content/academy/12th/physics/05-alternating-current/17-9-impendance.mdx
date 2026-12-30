@@ -1,30 +1,25 @@
 ---
-title: "Impendance"
+title: "Impedance"
 description: "Opposition $Z = V_{\\mathrm{rms}}/I_{\\mathrm{rms}}$ from resistance and reactance, and Example 17.5."
 order: 109
 ---
 
-## 17.9 Impendance
+## 17.9 Impedance
 
-In AC circuits, the opposition to current flow is called impedance denoted by $Z$, which includes both resistance $R$ and reactance $X$. The resistance $R$ is the opposition to current flow due to resistors. Reactance is the opposition to current flow due to capacitors (capacitive reactance $X_{C}$) and inductors (inductive reactance $X_{L}$). A pure resistive circuit has only resistance $R$ and no reactance.
+The total opposition to sinusoidal current is **impedance**. Its magnitude is $|Z|=V_{rms}/I_{rms}$ (or ratio of peak values). In phasor notation it also specifies phase: a pure resistor contributes $R$, an inductor contributes $jX_L$, and a capacitor contributes $-jX_C$.
 
-**The combined effect of resistance and reactances in such circuits is known as impedance.**
-It is the ratio of the rms value of the voltage to the rms value of the current. Thus,
+![Series RC and RL circuits illustrate orthogonal resistance and reactance.](/academy/12th/physics/05-alternating-current/figures/series-impedance-triangles.svg)
 
-$$
-Z = \frac{V_{\mathrm{rms}}}{I_{\mathrm{rms}}} \quad \ldots (17.20)
-$$
-
-This SI unit of impedance is ohm.
+Here $j^2=-1$; the imaginary term represents the quarter-cycle phase shift rather than a negative resistance.
 
 ### Example 17.5
 
 An AC circuit operates by a peak voltage of $200\,\mathrm{V}$ and $10\,\mathrm{A}$ as peak input current. Find the impedance of the circuit.
 
+:::question-visual{src="/academy/12th/physics/05-alternating-current/figures/question-example-17-5.svg" alt="Example 5 circuit setup with given and unknown values."}
+
 **Solution**
 
-Peak voltage $V_{o} = 200\,\mathrm{V}$, Peak current $I_{o} = 10\,\mathrm{A}$
-We know that; $V_{\mathrm{rms}} = V_{o} \times 0.707 = 200\,\mathrm{V} \times 0.707 = 141.4\,\mathrm{V}$
-and $I_{\mathrm{rms}} = I_{o} \times 0.707 = 10\,\mathrm{A} \times 0.707 = 7.07\,\mathrm{A}$
-As impedance $Z = \dfrac{V_{\mathrm{rms}}}{I_{\mathrm{rms}}}$ , therefore,
-$Z = \dfrac{141.4\,\mathrm{V}}{7.07\,\mathrm{A}} = 20\,\Omega$
+Both quantities are peak values, so their ratio equals the rms ratio:
+
+$$|Z|=\frac{V_0}{I_0}=\frac{200}{10}=20\,\Omega.$$

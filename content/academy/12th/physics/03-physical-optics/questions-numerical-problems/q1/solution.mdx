@@ -5,4 +5,16 @@ description: "Worked solution for question 1."
 
 ## Solution
 
-### Question\n\nCoherent light of wavelength $500\,\mathrm{nm}$ is incident on two very narrow and closely spaced slits. The interference pattern is observed on a very tall screen that is $2.00\,\mathrm{m}$ from the slits. Near the center of the screen the separation between two adjacent interference maxima is $3.53\,\mathrm{cm}$. What is the distance on the screen between the $m = 49$ and $m = 50$ maxima?\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+Near the centre, $\Delta y\approx\lambda L/d$, so
+
+$$\frac\lambda d\approx\frac{0.0353}{2.00}=0.01765.$$
+
+At orders 49 and 50 the small-angle approximation is not valid. Use $\sin\theta_m=m\lambda/d$ and $y_m=L\tan\theta_m$.
+
+$$y_{49}=2\tan(\arcsin(49\times0.01765)),\qquad y_{50}=2\tan(\arcsin(50\times0.01765)).$$
+
+The separation is
+
+$$\boxed{y_{50}-y_{49}\approx0.307\,\mathrm m=30.7\,\mathrm{cm}}.$$
+
+The fringes spread apart at these large angles.

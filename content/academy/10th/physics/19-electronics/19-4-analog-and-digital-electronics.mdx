@@ -1,27 +1,47 @@
 ---
 title: "Analog and Digital Electronics"
-description: "Analog and digital signals, ADC, and conversion from analog to digital data."
+description: "Compare continuous and binary signals; discover sampling, quantization, encoding and digital transmission."
 order: 1904
 ---
 
-## 19.4 Analog and Digital Electronics
+## 19.2 Analog and Digital Electronics
 
-Electronic circuits, devices, or systems are mainly divided into analog and digital types.
+Speak into a microphone. Your voice changes continuously, but a computer stores the recording as a sequence of numbers. How does a continuously changing sound become binary data?
 
-### Analog Electronics
+### Analog and digital signals
 
-In analog circuits, voltages and currents can vary smoothly and continuously within a certain range. For example, an analogue meter uses a pointer moving over a continuous scale to display readings. Analog circuits are used in devices like amplifiers and variable resistors, which allow a wide range of adjustments, such as dimming a lamp to various brightness levels.
+An analog signal can vary smoothly through a range of voltage values. A pointer meter, amplifier or variable lamp dimmer works with continuous changes.
 
-### Digital Electronics
+A binary digital signal represents two logical states: low (0) and high (1). A common illustrative circuit uses near $0\,\mathrm{V}$ for low and near $5\,\mathrm{V}$ for high. Actual logic voltages depend on the circuit technology, and input thresholds recognize ranges of voltages, not just two exact values.
 
-In digital circuits, voltages have only two values: "high" (e.g., 5 V) or "low" (e.g., near 0 V). These circuits are used in switching systems, like a simple ON/OFF switch for a lamp. Digital electronics are now widely used in modern telephones, radar systems, industrial machines, medical equipment, and household appliances.
+![A smooth analog voltage waveform compared with a binary digital signal consisting of low and high levels.](/academy/10th/physics/19-electronics/figures/analog-digital.svg)
 
-### Analog-to-Digital Converter (ADC)
+*Figure 19.8 — Analog voltage changes continuously; binary digital information is represented by distinct logic states.*
 
-The quantities we perceive in daily life, such as sound or light, are analog and cannot be directly processed by digital circuits. To bridge this gap, an **analog-to-digital converter (ADC)** is used. It converts analog signals into digital binary form for processing by computers. The ADC works by:
+Digital circuits process and combine binary states for computers, telephones, radar, medical equipment, appliances and industrial control. Physical quantities such as sound and light can first be converted into an analog electrical signal by a sensor.
 
-1. **Sampling:** The continuous analog signal is measured at regular intervals.
-2. **Quantization:** Each sampled value is rounded to the nearest predefined level.
-3. **Encoding:** The quantized values are converted into binary numbers (0s and 1s).
+### How do we turn an analog signal into binary numbers?
 
-Once processed, a digital-to-analog converter (DAC) can convert the binary data back into an analog signal for output, such as playing sound through a speaker.
+An **analog-to-digital converter (ADC)** performs three linked operations: it samples the voltage, rounds each sampled value to an available numerical level (quantization), and assigns that level a binary code (encoding).
+
+![Three aligned ADC stages using an illustrative four-level converter: the original wave is sampled at equal time intervals, each sample is rounded to a nearby level 0 through 3, and the resulting levels are encoded as 00, 01, 10 or 11.](/academy/10th/physics/19-electronics/figures/adc-steps.svg)
+
+*Figures 19.9–19.10 — This small two-bit example uses four equally spaced levels and nearest-level rounding (halfway values rounded upward). Actual ADCs often use many more levels and samples.*
+
+1. **Sampling:** measure the voltage at evenly spaced moments. The samples retain continuous possible voltages but are no longer continuous in time.
+2. **Quantization:** round each sampled voltage to the nearest available level. This introduces a small approximation error.
+3. **Encoding:** write each level as a binary number. With four levels, the codes can be 00, 01, 10 and 11.
+
+A digital-to-analog converter (DAC) performs the reverse conversion from digital codes to an analog signal. A sound playback system uses a DAC and filtering to recreate an analog waveform for the speaker.
+
+### Why digital signals are useful over long distances
+
+Small noise and distortion can accumulate as an analog signal travels and is amplified. A digital receiver can distinguish low and high levels within its allowed noise margins, and a repeater can regenerate clean logical states. Errors are still possible if noise is large; error detection and correction may also be used.
+
+:::note
+
+**Key distinction:** Sampling determines *when* a signal is measured, quantization determines *which numerical level* represents each measurement, and encoding writes that level as bits.
+
+:::
+
+Practise Short Answer 19.5–19.6 and Constructed Response 19.3. The next lesson introduces the logic that processes individual bits.

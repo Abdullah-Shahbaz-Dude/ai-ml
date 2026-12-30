@@ -6,34 +6,33 @@ order: 113
 
 ## 1.13 Rounding off the Digits
 
-When rounding off numbers to a certain number of significant figures, do so to the nearest value. If the last digit is more than 5, the retained digit is increased by one, and if it is less than 5, it is retained as such.
+Round a measurement only after identifying which digit you intend to retain. Rounding chooses the nearest representable value at the requested precision.
 
-**Examples:**
+- If the discarded part begins with a digit less than 5, retain the last significant digit.
+- If it begins with a digit greater than 5, increase the last significant digit by one.
+- If the discarded part is exactly halfway (5 followed only by zeros or no further digits), the textbook uses the **ties-to-even** rule: choose the retained digit that is even.
 
-(i) Round off to 2 significant figures: **2.512 × 10³ m**
+The original textbook practice values:
 
-Answer: **2.5 × 10³ m**
+$$
+2.512\times10^3\,\mathrm m\ \longrightarrow\ 2.5\times10^3\,\mathrm m
+$$
 
-(ii) Round off to 3 significant figures: **3.4567 × 10⁴ kg**
+$$
+3.4567\times10^4\,\mathrm{kg}\ \longrightarrow\ 3.46\times10^4\,\mathrm{kg}
+$$
 
-Answer: **3.46 × 10⁴ kg**
+For two significant figures, $4.45\times10^2$ rounds to $4.4\times10^2$ (exact tie and retained 4 even), whereas $4.55\times10^2$ rounds to $4.6\times10^2$ (retained 5 odd).
 
-### Arbitrary Rule for the Integer 5
+The value $4.452\times10^2$ is not exactly halfway; it is closer to $4.5\times10^2$ than $4.4\times10^2$ and rounds upward.
 
-If the number before the 5 is odd, one is added to the last digit retained.
-If the number before the 5 is even, it remains the same.
+![Two measured lengths have different recorded decimal precision; their difference must respect the poorer resolution.](/academy/9th/physics/01-physical-quantities-and-measurements/figures/question-rod-difference.svg)
 
-**Examples:**
+Apply these rules after arithmetic, not to the intermediate numbers. Choose significant figures consistent with the instrument and data rather than reporting digits merely produced by a calculator.
 
-(i) Round off to 2 significant figures: **4.45 × 10² m**
 
-Answer: **4.4 × 10² m**
+:::note
 
-(ii) Round off to 2 significant figures: **4.55 × 10² m**
+**Chapter checkpoint:** Use Practice to revisit the original textbook questions. Select a question, understand the setup visual, then open the worked explanation. Check units, scale resolution and sensible rounding before trusting a numerical result.
 
-Answer: **4.6 × 10² m**
-
-Sometimes, logic is applied to decide the fate of a digit. If we round off to 2 significant figures **4.452 × 10² m**, the answer should be **4.5 × 10² m**, since 4.452 × 10² m is closer to 4.5 × 10² m than to 4.4 × 10² m.
-
-> **Do You Know?**
-> An electronic timer can measure time intervals as short as one-ten-thousandth (1/10,000) of a second.
+:::

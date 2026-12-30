@@ -5,4 +5,14 @@ description: "Worked solution for question 1."
 
 ## Solution
 
-### Question\n\nDerive the expression of pressure exerted by the gas on the walls of the container.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+A molecule with velocity component $v_x$ rebounds from a wall, reversing its momentum component. The wall receives impulse $2mv_x$. It returns to the same wall after $2L/v_x$.
+
+$$F_x=\frac{2mv_x}{2L/v_x}=\frac{mv_x^2}{L}.$$
+
+For $N$ molecules, add the forces and divide by wall area $L^2$:
+
+$$P=\frac{Nm\langle v_x^2\rangle}{L^3}=\frac{Nm\langle v_x^2\rangle}{V}.$$
+
+Random isotropic motion gives $\langle v_x^2\rangle=\langle v^2\rangle/3$, hence
+
+$$\boxed{PV=\frac13Nm\langle v^2\rangle},\qquad P=\frac13\rho v_{rms}^2.$$

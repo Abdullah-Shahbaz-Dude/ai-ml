@@ -4,38 +4,54 @@ description: "Resistivity, effect of temperature on resistance, thermistors, and
 order: 1604
 ---
 
-## 16.4 Electrical Resistivity
+## 16.5 Electrical Resistivity
 
-The opposition to the flow of electric current is called resistance. Resistance is directly proportional to the length of the conductor and inversely proportional to its cross-sectional area:
+A long, narrow wire offers more resistance than a short, thick wire of the same material at the same temperature. This separates the role of shape from the material itself.
 
-```
-R = ρ L / A
-```
 
-where ρ is the electrical resistivity of the material. The SI unit of resistivity is the ohm-metre (Ω m).
+![Uniform wire with length, cross-sectional area and material resistivity labeled](/academy/10th/physics/16-electricity/figures/wire-geometry.svg)
 
-### Effect of Temperature on Resistance
 
-In most conductors such as metals, electrical resistance increases with temperature because atomic vibrations resist electron flow. For example, in a filament lamp, when the temperature of the filament increases, its resistance also increases.
+$$R=\rho\frac LA,\qquad \boxed{\rho=\frac{RA}{L}}.$$
 
-In semiconductors and insulators, resistance may decrease with temperature due to an increase in the mobility of free charge carriers. A **thermistor** is a type of resistor whose resistance decreases as its temperature increases.
+Resistivity $\rho$, in ohm-metres, is a material property at a given temperature. It equals the measured resistance numerically for an ideal one-metre-long uniform specimen of cross-sectional area one square metre, not the resistance of an arbitrary cubic volume. Copper and aluminium have low resistivities; many insulators have much higher values. Approximate room-temperature resistivities (in $10^{-8}\,\Omega\,\mathrm m$) include copper 1.69, aluminium 2.75, tungsten 5.25, iron 9.8 and nichrome 100.
 
-### Negative Temperature Coefficient (NTC) Thermistors
 
-An NTC thermistor is a resistor whose resistance decreases as the temperature increases. It is widely used in temperature-sensing circuits, thermometers, temperature monitoring circuits, and overcurrent protection.
+:::practice-question{group="questions-short-answer" number="4"}
 
-### Light-Dependent Resistors (LDRs)
 
-An LDR is a resistor whose resistance decreases as the intensity of light increases. It is used in light-sensing circuits, automatic lighting systems, and brightness sensors in cameras.
+
+:::practice-question{group="questions-constructed-response" number="2"}
+
+
+### Why resistance changes with temperature
+
+
+![Metal resistance usually increases with temperature; an NTC semiconductor falls](/academy/10th/physics/16-electricity/figures/temperature-graph.svg)
+
+
+Higher temperatures cause stronger lattice vibrations in metals. Conduction electrons scatter more often, raising resistance. In some semiconductors, heating creates more mobile charge carriers, which can lower resistance despite scattering. A filament lamp therefore has a higher resistance when hot than when cold.
+
+
+:::practice-question{group="questions-multiple-choice" number="6"}
+
+
+
+:::practice-question{group="questions-short-answer" number="6"}
+
+
+
+:::practice-question{group="questions-comprehensive" number="5"}
+
 
 ### Example 16.3
 
-An aluminium wire has a length of 15 m, a cross-sectional area of 3 × 10⁻⁶ m², and a resistivity of 2.82 × 10⁻⁸ Ω m. Calculate its resistance.
+An aluminium wire has length 15 m, cross-sectional area $3\times10^{-6}\,\mathrm{m^2}$ and resistivity $2.82\times10^{-8}\,\Omega\,\mathrm m$. Find its resistance.
 
-**Solution:**
 
-```
-R = ρ L / A
-R = (2.82 × 10⁻⁸ × 15) / (3 × 10⁻⁶)
-R = 0.141 Ω
-```
+:::question-visual{src="/academy/10th/physics/16-electricity/figures/q-example3.svg" alt="Aluminium wire 15 m long, area 3 × 10⁻⁶ m², specified resistivity; find resistance"}
+
+**Solution**
+
+
+$$R=\rho\frac LA=\frac{(2.82\times10^{-8})15}{3\times10^{-6}}=\boxed{0.141\,\Omega}.$$

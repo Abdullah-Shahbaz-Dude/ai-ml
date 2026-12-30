@@ -1,19 +1,82 @@
 ---
 title: "A.C. Generator"
-description: "Principle, construction, working, and e.m.f. graph of an A.C. generator."
+description: "How rotation changes magnetic flux to generate alternating voltage, slip rings and brushes, and the e.m.f. waveform."
 order: 1802
 ---
 
 ## 18.2 A.C. Generator
 
-An alternating current (A.C) generator is a device that converts mechanical energy into electrical energy using electromagnetic induction. It consists of a rectangular coil placed between the poles of a permanent magnet. The coil is connected to two slip rings, which rotate along with the coil, while carbon brushes remain fixed and maintain contact with the slip rings.
+In the previous experiment, repeatedly moving a magnet towards and away from a coil reversed the induced current. A generator makes that change continuous by rotating a coil in a magnetic field.
 
-### Working
+An **alternating-current (AC) generator** converts mechanical energy into electrical energy through electromagnetic induction.
 
-As the coil rotates, it moves through the magnetic field, cutting the magnetic lines of force. This motion induces a voltage across the ends of the coil. The faster the coil rotates, the larger the induced voltage.
+### Construction: how do we collect electricity from a spinning coil?
 
-- When the coil is vertical, it moves along the field lines, and no magnetic flux is cut. The induced voltage is zero.
-- When the coil is horizontal, it cuts the magnetic field lines at the maximum rate, producing the maximum voltage.
-- After a half-turn, the direction of the coil's movement through the field reverses, causing the polarity of the voltage to switch.
+![Schematic of a rectangular coil between magnetic poles, mounted on a turning shaft. Each coil end connects to a separate continuous slip ring, contacted by a stationary carbon brush. The brushes connect to the external load.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/generator-construction.svg)
 
-This continuous change in direction creates an alternating voltage and alternating current in the external circuit. The graph of e.m.f. against time is a sine wave. In many countries, including Pakistan, the frequency of A.C. mains is 50 Hz.
+*Figure 18.5 — The coil and slip rings rotate with the shaft. The brushes remain fixed and touch the rings.*
+
+- A permanent magnet (or electromagnet) supplies the magnetic field.
+- A wire coil rotates in that field on a shaft driven by mechanical energy.
+- Each coil end is connected to its own **slip ring**, an unbroken conducting ring rotating with the coil.
+- Two fixed **carbon brushes** press against the rings, connecting the moving coil to the stationary external circuit.
+
+Slip rings maintain electrical contact during rotation. They do not change the current direction; the reversing induced e.m.f. does that. Some generators instead rotate a magnet beside stationary coils; output brushes and rings are not needed for the stationary coils.
+
+:::practice-question{group="questions-short-answer" number="2"}
+
+### From one rotation to one waveform
+
+As the coil turns at constant speed, the angle between its area normal and the magnetic field changes. This causes the flux through the coil to vary continuously. The induced e.m.f. depends on how quickly that flux changes, not on how large it is at a particular instant.
+
+![One complete turn, with five coil orientations above a voltage versus time graph. The e.m.f. is zero at times 0, T/2 and T, rises to a positive maximum at T/4 and falls to a negative maximum at 3T/4. The dashed flux curve is greatest when e.m.f. is zero.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/generator-waveform.svg)
+
+*Figure 18.6 — The dashed curve shows normalised flux and the solid curve shows normalised e.m.f. for uniform rotation. The coil angle begins at zero when its normal is parallel to the magnetic field.*
+
+- **Start (0°):** the coil surface is perpendicular to the field. Flux is at its maximum, but its rate of change is zero, so e.m.f. is zero.
+- **Quarter-turn (90°):** the surface is parallel to the field. Flux is zero, but it is changing most rapidly. E.m.f. reaches a positive maximum for the chosen voltage terminals.
+- **Half-turn (180°):** flux reaches its negative maximum. Its rate of change is again zero.
+- **Three-quarter turn (270°):** the flux is changing most rapidly in the opposite direction. E.m.f. reaches its negative maximum.
+- **Full turn (360°):** the coil returns to the start and the cycle repeats.
+
+The induced voltage changes sign every half-turn. A closed load circuit carries an alternating current; the direction reverses as the voltage changes sign for a resistive load.
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+:::note
+
+**Do not confuse flux with induced e.m.f.** A coil cutting the field most effectively has the greatest *rate of flux change*, even when its instantaneous flux is zero.
+
+:::
+
+:::details{title="Where does the sine wave come from?"}
+For a coil turning with constant angular speed $\omega$, the angle is $\theta=\omega t$. Its flux per turn is
+
+$$
+\Phi=BA\cos(\omega t)
+$$
+
+Faraday's law says the e.m.f. is minus the rate of change of the total flux linkage. Differentiating gives
+
+$$
+\mathcal E=-N\frac{\mathrm d\Phi}{\mathrm dt}=NBA\omega\sin(\omega t)
+$$
+
+This explains both the sine-shaped voltage and why increasing the rotational speed raises its peak value. The sign depends on the chosen voltage terminals and starting phase.
+:::
+
+### Frequency and mechanical speed
+
+For this simple two-pole generator, one full revolution produces one complete electrical cycle. If the period is $T$, then the frequency is
+
+$$
+f=\frac{1}{T}
+$$
+
+One revolution each second produces $1\,\mathrm{Hz}$. Fifty revolutions each second produce $50\,\mathrm{Hz}$, the frequency of AC mains in Pakistan. Real generators may use several magnetic pole pairs to obtain the desired output frequency at a lower shaft speed.
+
+Spinning a coil is not a source of free energy: a turbine, engine or hand crank supplies the mechanical work. Increasing the electrical load increases the mechanical work needed to maintain the speed.
+
+### Practise this concept
+
+Try Short Answer 18.2 and 18.3, then Multiple Choice 18.2. The printed MCQ has no physically correct option: continuous contact is the job of slip rings, not periodically reversing the current. The worked answer explains this distinction.

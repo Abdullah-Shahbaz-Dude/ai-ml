@@ -6,80 +6,42 @@ order: 112
 
 ## 17.12 Navigating AC Through RLC-Series Circuit
 
-Consider a RLC-series circuit having an alternating voltage source with variable frequency as shown in Fig. 17.11(a). The impedance diagram of RLC-series circuit is shown in Fig. 17.11(b) in which inductive reactance $X_{L} = \omega L$ and capacitive reactance $X_{C} = 1/\omega C$ are directed opposite to each other.
-The impedance of the RLC-series circuit is:
+![Series RLC voltage phasors: inductive and capacitive components oppose one another.](/academy/12th/physics/05-alternating-current/figures/rlc-series-resonance.svg)
 
-$$
-Z = \sqrt{R^{2} + (X_{L} - X_{C})^{2}} \quad \ldots (17.24)
-$$
+A series resistor, inductor and capacitor carry the same current. The voltage across the resistor is horizontal in a current-reference phasor diagram. Inductive and capacitive voltages are oppositely directed perpendicular components.
 
-or
+$$|Z|=\sqrt{R^2+(X_L-X_C)^2},\quad \tan\phi=\frac{X_L-X_C}{R}.$$
 
-$$
-Z = \sqrt{R^{2} + \left(\omega L - \frac{1}{\omega C}\right)^{2}} \quad \ldots (17.25)
-$$
+At resonance $X_L=X_C$, total reactance vanishes and impedance is $R$. The resonant frequency is
 
-*(Fig. 17.11(a): RLC-series circuit with its AC source phasor diagram)*
+$$\boxed{f_0=\frac1{2\pi\sqrt{LC}}}.$$
 
-*(Fig. 17.11 (b): The impedance vector diagram of RLC-series circuit.)*
+Current magnitude is maximum for fixed source voltage. Even off resonance, individual reactive voltages can be greater than supply voltage if current and reactance are large enough; the supply is a vector sum, not an arithmetic sum.
 
-When frequency is high, then $X_{L} = \omega L$ is much greater than $X_{C} = 1/\omega C$, and hence the inductance $X_{L}$ dominates at high frequency, so RLC-series circuit behaves as RL-series circuit.
-When frequency is low, then $X_{C} = 1 / \omega C$ is much greater than $X_{L} = \omega L$, and hence the capacitance $X_{C}$ dominates at low frequency, hence RLC series circuit behaves as RC series circuit as shown in Fig.17.11(b).
-In between these frequencies, there will be a frequency $\omega_{r}$ at which $X_{L} = X_{C}$. At this condition, RLC-series circuit behaves as pure resistive $R$-circuit as shown in Fig.17.11(c).
-This condition is called resonance. Thus, at resonance, the inductive reactance $X_{L}$ being equal and opposite to capacitive reactance $X_{C}$, cancel each other. The value of resonance frequency $f_{r}$ can be obtained by applying the condition:
-$X_{L} = X_{C}$
-$\omega_{r} L = \dfrac{1}{\omega_{r} C}$
-$\omega_{r}^{2} = \dfrac{1}{LC}$
-$\omega_{r} = \dfrac{1}{\sqrt{LC}}$ As $\omega_{r} = 2\pi f_{r}$ , so
-$2\pi f_{r} = \dfrac{1}{\sqrt{LC}}$
+Series resonance is used for frequency selection, tuning and filters. Resistance limits the resonant response.
 
-$$
-f_{r} = \frac{1}{2\pi\sqrt{LC}} \quad \ldots (17.26)
-$$
+:::practice-question{group="questions-comprehensive" number="6"}
 
-*(Fig. 17.11(c): Vector diagram of RLC-series circuit showing that it behaves as pure resistive $R$-circuit.at $X_{L} = X_{C}$)*
+:::practice-question{group="questions-multiple-choice" number="6"}
 
-*(Fig. 17.11 (d): Phasor diagram of RLC-series circuit resonance frequency at $X_{L} = X_{C}$)*
+:::practice-question{group="questions-multiple-choice" number="9"}
 
-**Brain teaser**
+:::practice-question{group="questions-short-answer" number="7"}
 
-> Guess the name of the AC circuit used in the ceiling fan?
-
-### Key Properties of RLC Series Circuit
-
-In essence, the series RLC-circuit is a versatile circuit element that can be designed to exhibit specific behaviour at different frequencies, making it important in various electronic applications.
-
-1. **Impedance and Resonance:** At resonance impedance, is minimum ($Z = R$) and at resonance, the resonant frequency can be calculated by using the formula:
-$f_{r} = \dfrac{1}{2\pi\sqrt{LC}}$
-2. **Current:** At resonance, the current in the circuit reaches its maximum value due to the minimum impedance (Fig. 17.11-d).
-3. **Phase Angle:** At resonance, the phase angle is zero, indicating that the voltage and current are in phase and have power factor equal to $1$.
-4. **Damping:** The resistor in the circuit introduces damping, which affects the oscillations of the current. A higher resistance leads to more damping, causing the oscillations to decay faster. The forced but damped motion of the wheel on the car spring is analogous to an RLC-series AC circuit. The shock absorber damps the motion and dissipates energy, analogous to the resistance in an RLC-series circuit. The mass and spring determine the resonant frequency as shown in Fig. 17.11 (e).
-
-*(Fig. 17.11 (e): On a car, the shock absorber damps motion and dissipates energy. This is much like the resistance in an RLC-circuit. The mass and spring determine the resonant frequency.)*
-
-5. **Tuning and Filtering:** RLC-series circuits, especially at resonance, are widely used for tuning in radio receivers and other communication devices. They can be used as band-pass filters, allowing signals within a specific frequency range to pass while attenuating others.
-6. **Voltage Amplification:** At resonance, the voltage across the inductor and capacitor can be significantly higher than the applied voltage due to the circulating current. This phenomenon is known as voltage amplification.
-7. **Power Dissipation:** The power dissipation in RLC-series circuit is given by
-
-$$
-P = VI \cos\theta \quad \ldots (17.27)
-$$
-
-which is known as a true power in RLC-series circuit and it shows that a maximum power will be dissipated when $\theta = 0$, which is only possible in resistor. However, the power dissipation in impedance is called apparent power and is equal to $VI \cos\theta$.
+:::practice-question{group="questions-constructed-response" number="4"}
 
 ### Example 17.7
 
 In a LCR-circuit, an inductor having inductive voltage $20\,\mathrm{V}$, capacitor with capacitive voltage $11\,\mathrm{V}$ and a resistance with voltage $12\,\mathrm{V}$ are connected in series. Find phase difference between resultant voltage and current in the circuit. Also calculate the $V_{\mathrm{rms}}$ value of voltage of AC source.
 
+:::question-visual{src="/academy/12th/physics/05-alternating-current/figures/question-example-17-7.svg" alt="Example 7 circuit setup with given and unknown values."}
+
 **Solution**
 
-$V_{L} = 20\,\mathrm{V}, V_{C} = 11\,\mathrm{V}$ and $V_{R} = 12\,\mathrm{V}$
-We know that; Phase difference for RLC-series circuit is given by
-$\tan\theta = \dfrac{(V_{L} - V_{C})}{V_{R}}$
-$\tan\theta = \dfrac{20\,\mathrm{V} - 11\,\mathrm{V}}{12\,\mathrm{V}} = 0.75$
-or $\theta = \tan^{-1}(0.75) = 36.8^{\circ}$
-Also we know that;
-$V_{\mathrm{rms}} = \sqrt{(V_{R})^{2} + (V_{L} - V_{C})^{2}}$
-$V_{\mathrm{rms}} = \sqrt{(12\,\mathrm{V})^{2} + (20\,\mathrm{V} - 11\,\mathrm{V})^{2}}$
-$V_{\mathrm{rms}} = \sqrt{144\,\mathrm{V}^{2} + 81\,\mathrm{V}^{2}}$
-$V_{\mathrm{rms}} = \sqrt{225\,\mathrm{V}^{2}} = 15\,\mathrm{V}$
+The net reactive voltage is $V_L-V_C=20-11=9\,\mathrm V$, so
+
+$$\phi=\tan^{-1}(9/12)\approx36.9^\circ.$$
+
+The circuit is inductive: voltage leads current.
+
+$$V_{rms}=\sqrt{12^2+9^2}=15\,\mathrm V.$$

@@ -6,41 +6,16 @@ order: 103
 
 ## 17.3 Phase of A.C.
 
-The angle $\theta$ which specifies the instantaneous value of the alternating voltage or current is called the phase. The instantaneous values of voltage and current are given by
-$V = V_{o} \sin\omega t$
-or $V = V_{o} \sin\theta$
-$I = I_{o} \sin\omega t$
-or $I = I_{o} \sin\theta$
-The angle which gives the value of alternating quantity is known as phase.
-The phase of points A, B, C, D and E are $0$, $\pi/2$, $\pi$, $3\pi/2$ and $2\pi$ respectively as shown in Fig. 17.5(a), Thus each point of A.C cycle corresponds to a phase.
+![Current peaks a quarter-cycle later than voltage in the illustrated waveform.](/academy/12th/physics/05-alternating-current/figures/ac-phase-comparison.svg)
 
-*(Fig. 17.5: (a) AC cycle corresponds to a phase.)*
+Two sinusoidal quantities of the same frequency may have their maxima at different times. The **phase difference** describes this time offset.
 
-### Phase Lag and Phase Lead
+$$v=V_0\sin\omega t,\qquad i=I_0\sin(\omega t-\phi).$$
 
-Referring to the Figs. 17.5 (b) and 17.5(c), at $t = 0$, the angle $\theta$ is also $0^{\circ}$, the value of the phase angle $\theta$ at $t$ equals to zero is called the initial phase of AC quantity. Thus, according to equations:
+When $\phi>0$, the current peak occurs later: current lags voltage. When $\phi<0$, current leads. A phase difference of $90^\circ=\pi/2$ radians is one quarter of a period.
 
-$$
-V = V_{o} \sin\theta \quad \text{and} \quad I = I_{o} \sin\theta \quad \ldots (17.9)
-$$
+A phasor represents sinusoidal amplitude and phase as a rotating vector. In circuit analysis, its length may be chosen as rms magnitude. The time-domain sinusoid is a projection; the angle between two phasors equals their relative phase.
 
-which correspond to Figs 17.5(b) and 17.5(c) respectively, the initial phase of both voltage $V$ and current $I$ is zero. There are situations when current $I$ and voltage $V$ are not in phase i.e; they differ in phase. For example, the initial phase of current $I$ may be positive or negative as compared to the initial phase of voltage $V$, which is zero. Consider a situation in which the initial phase of voltage $V$ is zero and initial phase of current $I$ is $\phi$ as shown in Fig. 17.5 (b). This situation can be represented by the following equations:
-$V = V_{o} \sin\theta$ and $I = I_{o} \sin(\theta + \phi)$
-At $t = 0$; voltage $V = 0$, but the current is positive and $I = I_{o} \sin\phi$. It means that the current had its zero value earlier by an angle $\phi$ than voltage. Thus, we can say that the current is leading the voltage by an angle $\phi$ in this situation (Fig. 17.5-b). The angle $\phi$ is the phase difference between the voltage and the current.
+An ideal resistor has voltage and current in phase. An ideal inductor's voltage leads current by $90^\circ$; an ideal capacitor's current leads voltage by $90^\circ$.
 
-Similarly, the initial phase of current $I$ is negative as compared to the initial phase of voltage $V$, which is zero as shown in Fig. 17.5(c). This situation can be represented by the following equations:
-$V = V_{o} \sin\theta$ and $I = I_{o} \sin(\theta - \phi)$
-It means the value of $V$ is zero, but the current $I$ has some negative value $(I - \sin\phi)$. It means that the current $I$ will reach its zero value later on by an angle $\phi$ than the voltage $V$. Thus, we can say that current $I$ is lagging behind the voltage $V$ by an angle $\phi$. The angle $\phi$ is called the phase difference between $V$ and $I$.
-
-*(Fig. 17.5: (b) Graphical representation showing current lead the voltage.)*
-
-*(Fig. 17.5:(c) Graphical representation showing current lags behinds voltage.)*
-
-### Vector Representation of an Alternating Quantity
-
-An alternating quantity can be represented by an anticlockwise rotating vector if it satisfies the conditions: (i) Its length on a certain scale represents the peak value or rms value of alternating quantity. (ii) It is in horizontal position at the instant. When the alternating quantity is zero and is increasing positively (iii) The angular frequency of the rotating vector is same as the angular frequency of alternating quantity. Fig. 17.5 (d) shows an alternating voltage waveform leading the current wave form by $90^{\circ}$ or $\pi/2$ rad.
-In Fig. 17.5(e), vector **OI** represents peak or rms value of current which is taken as reference quantity. Similarly, **OV** represents peak or rms value of alternating voltage, which is leading the current by $\pi/2$ rad or $90^{\circ}$. Both vectors are rotating in anitclockwise direction with angular frequency.
-
-*(Fig. 17.5 (d): Graphical representation showing voltage $V$ leads current $I$ by $\pi/2$)*
-
-*(Fig. 17.5 (e): Vector diagram OI & OV showing $V$ leads $I$ by $90^{\circ}$ or $\pi/2$ rad)*
+:::practice-question{group="questions-multiple-choice" number="5"}

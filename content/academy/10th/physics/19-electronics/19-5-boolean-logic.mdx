@@ -1,21 +1,62 @@
 ---
 title: "Boolean Logic"
-description: "Binary variables, Boolean algebra, AND, OR, and NOT operations."
+description: "Understand binary states, bits, bytes and logical decisions using ordinary switches."
 order: 1905
 ---
 
-## 19.5 Boolean Logic
+## 19.3 Boolean Logic
 
-A binary variable has only two possible states, like a switch that is either ON (closed) or OFF (open). These states are represented by 1 and 0 respectively.
+A lamp can be dimmed through a continuous range of brightness levels, but it can also be controlled by a simple ON/OFF switch. If we care only whether the lamp is on or off, we do not need every intermediate value. Two states are enough.
 
-To understand how inputs affect outputs, George Boole developed **Boolean algebra**, the foundation of digital electronics and computing. Boolean algebra uses binary values called **bits**, where each bit is either 0 or 1. A **byte** is formed using eight bits.
+### From a switch to a bit
 
-Boolean algebra is used in ADCs which convert analog data into digital data. It also forms the basis for designing digital systems.
+An open switch breaks a circuit and the lamp is off. A closed switch completes the circuit and the lamp is on. We can represent these two states by 0 and 1.
 
-There are three basic logic operations: AND, OR, and NOT.
+![A battery-and-lamp circuit compared with its switch open and closed: input 0 produces an off lamp and input 1 produces a lit lamp.](/academy/10th/physics/19-electronics/figures/boolean-switch.svg)
 
-- **AND gate:** Output is 1 only if all inputs are 1.
-- **OR gate:** Output is 1 if at least one input is 1.
-- **NOT gate:** Inverts the input (1 becomes 0, and 0 becomes 1).
+*Figure 19.11 — A simple switch provides a concrete example of a binary variable.*
 
-These simple logic gates can be combined to perform complex operations, forming the backbone of modern digital systems, from computers to smartphones.
+A **bit** (binary digit) is the smallest unit of digital data and has one of two values, 0 or 1. Eight bits form a **byte**. For example, 10110010 is a sequence of eight bits.
+
+:::practice-question{group="questions-multiple-choice" number="5"}
+
+An ADC converts analog measurements into binary codes, as we saw in the previous lesson. Once data is represented with bits, digital circuits can apply logical operations to it.
+
+### Combining switches to make decisions
+
+Suppose now that we have two switches, $A$ and $B$. Can we choose how they control the lamp?
+
+![Series switches require both A and B to close before the lamp glows; parallel switches allow a complete path through either closed switch.](/academy/10th/physics/19-electronics/figures/boolean-series-parallel.svg)
+
+*Figures 19.12–19.13 — The switch arrangement determines the condition that turns the lamp on. The example uses A closed and B open in both circuits.*
+
+If two switches are in **series**, current can reach the lamp only if both switches are closed. This is the AND operation.
+
+If two switches are in **parallel**, current can reach the lamp through either closed switch. This is the OR operation. Either switch may be closed, or both may be closed.
+
+We can also require the output to be the opposite of an input (NOT). For instance, a light can turn on when a room is dark rather than when a sensor detects light.
+
+### Boolean algebra
+
+George Boole developed Boolean algebra, a system for reasoning about variables with two states. It describes how conditions combine into a true or false result. The three basic operations are AND, OR and NOT.
+
+A **truth table** lists every possible input combination and the resulting output. For two input bits there are four combinations:
+
+| A | B | Lamp with series switches (AND) | Lamp with parallel switches (OR) |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+A digital circuit can implement these rules electronically rather than using mechanical switches. The next lesson gives the standard circuit symbols and logic equations.
+
+:::practice-question{group="questions-comprehensive" number="3"}
+
+:::note
+
+**Key idea:** A logic operation evaluates a condition, rather than performing ordinary arithmetic. For OR, the two inputs 1 and 1 produce a single high output 1, not the arithmetic sum 2.
+
+:::
+
+Practise Multiple Choice 19.5, Short Answer 19.7 and Comprehensive 19.3.

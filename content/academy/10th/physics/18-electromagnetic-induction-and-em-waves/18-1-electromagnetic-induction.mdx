@@ -1,62 +1,118 @@
 ---
 title: "Electromagnetic Induction"
-description: "Electromagnetic induction, magnetic flux, Faraday's law, and Lenz's law."
+description: "Discover electromagnetic induction through experiments, magnetic flux, Faraday's law and Lenz's law, with Example 18.1."
 order: 1801
 ---
 
 ## 18.1 Electromagnetic Induction
 
-Electromagnetic induction is the process by which a changing magnetic field produces an electric current in a conductor. This principle was first discovered by Michael Faraday and Joseph Henry in 1831.
+A magnet does not need a battery to produce an electric current. But simply placing a magnet beside a coil is not enough. What must change for electricity to appear?
 
-### Experiment
+### Try moving a magnet
 
-Take a coil of conducting wire connected to a galvanometer. When a magnet is kept still near the coil, no current is produced. When the magnet is moved towards the coil, the galvanometer needle deflects in one direction. When the magnet is moved away, the needle deflects in the opposite direction.
+Connect a coil of wire to a sensitive galvanometer (a meter that detects small currents). Bring the north pole of a bar magnet near the coil, then hold it still, push it closer, and pull it away.
 
-### Magnetic Flux
+![A coil connected to a galvanometer in three experiments: stationary magnet with zero deflection, approaching north pole with a deflection, and retreating north pole with the opposite deflection. The induced facing pole is N for approach and S for retreat.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/induction-experiment.svg)
 
-> Magnetic flux is the number of magnetic field lines passing through a certain area.
+*Figure 18.1 — The same magnet and coil produce different meter readings depending on how the magnet moves. Actual left or right deflection depends on how the meter is connected.*
 
-```
-Φ = B A cos θ
-```
+The magnet's field is present in all three experiments, but it is the **change** in the magnetic field passing through the coil that induces a voltage. A closed circuit lets the voltage drive a current.
 
-where:
+**Electromagnetic induction** is the production of an electromotive force (e.m.f.) when the magnetic flux linking a conductor changes. Faraday and Henry independently discovered this phenomenon in 1831.
 
-- B = magnetic field strength
-- A = area of the coil
-- θ = angle between magnetic field and normal to the coil
+### Another way: move a wire through a magnetic field
 
-The unit of magnetic flux is the weber (Wb).
+Imagine a conducting rod forming one side of a closed loop, with the remaining sides fixed. Sliding the rod across a uniform magnetic field changes the area of the loop inside the field, so it produces an induced e.m.f. The current reverses when the rod moves in the opposite direction. If the circuit is open, an e.m.f. can still be present but there is no sustained current.
 
-### Faraday's Law of Electromagnetic Induction
+At a fixed e.m.f., increasing the circuit resistance reduces the current:
 
-The average e.m.f. induced in a conducting coil of N turns is equal to the negative of the rate at which the magnetic flux is changing with time:
+$$
+I=\frac{|\mathcal E|}{R}
+$$
 
-```
-ε = -N ΔΦ / Δt
-```
+To obtain a greater induced current without changing the resistance, increase the field strength, move the magnet or conductor faster, or use more turns linking the changing flux.
 
-where:
+### What actually changes? Magnetic flux
 
-- ε = induced e.m.f.
-- N = number of turns in the coil
-- ΔΦ/Δt = rate of change of magnetic flux
+Imagine a loop as an opening through which a magnetic field passes. If the opening faces the field, the magnetic flux is greatest. If the opening turns sideways, no field crosses its surface.
 
-The negative sign indicates that the induced e.m.f. opposes the change in magnetic flux that produces it.
+![Two identical loops in the same magnetic field: the surface perpendicular to the field has its normal parallel to the field and maximum flux; the surface parallel to the field has its normal perpendicular and zero flux.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/induction-flux-angle.svg)
 
-### Lenz's Law
+*Figure 18.3 — The angle is measured between the magnetic field and the area normal, not between the field and the surface itself.*
 
-> The direction of induced current is always such that it opposes the cause which produces it.
+For a flat coil in a uniform magnetic field,
 
-Lenz's law is a direct consequence of the conservation of energy. If the induced current were to reinforce the change instead of opposing it, it would lead to a perpetual increase in energy, which is impossible.
+$$
+\boxed{\Phi=BA\cos\theta}\quad\ldots(18.1)
+$$
+
+Here $\Phi$ is the magnetic flux through one turn, $B$ is the magnetic field strength in tesla (T), $A$ is the coil area in square metres, and $\theta$ is the angle between the field and the normal (a line perpendicular to the surface).
+
+The SI unit of flux is the weber (Wb): $1\,\mathrm{Wb}=1\,\mathrm{T\,m^2}$. Flux is $BA$ when $\theta=0^\circ$ and zero when $\theta=90^\circ$. It changes if the field, area or orientation changes.
+
+### Faraday's law of electromagnetic induction
+
+Now return to the coil experiment. Moving the magnet quickly produces a greater deflection than moving it slowly, even if it travels between the same two positions.
+
+The same flux change in a shorter time means a larger rate of change. More turns also mean more induced e.m.f., as the contributions from the turns add.
+
+Faraday's law gives the average induced e.m.f. for $N$ identical turns:
+
+$$
+\boxed{\mathcal E=-N\frac{\Delta\Phi}{\Delta t}}\quad\ldots(18.2)
+$$
+
+$\mathcal E$ is the induced e.m.f. in volts, $\Delta\Phi$ is the change in flux per turn in webers, and $\Delta t$ is the time interval in seconds. The negative sign gives the direction according to Lenz's law; use the magnitude when a question asks only how large the voltage is.
+
+:::practice-question{group="questions-constructed-response" number="1"}
 
 ### Example 18.1
 
-A coil with 25 turns experiences an induced e.m.f. of 2.5 V for 0.20 s. Assuming the e.m.f. is constant, calculate the total change in magnetic flux ΔΦ through the coil.
+A 25-turn coil has a constant induced e.m.f. of magnitude $2.5\,\mathrm{V}$ for $0.20\,\mathrm{s}$. Find the magnitude of the flux change through each turn.
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/question-example-18-1.svg" alt="A 25-turn coil has induced electromotive-force magnitude 2.5 volts over 0.20 seconds. The magnitude of flux change per turn is unknown."}
 
-```
-ε = N ΔΦ / Δt
-ΔΦ = ε Δt / N = (2.5 × 0.20) / 25 = 0.02 Wb
-```
+**Solution**
+
+Given $N=25$, $|\mathcal E|=2.5\,\mathrm{V}$ and $\Delta t=0.20\,\mathrm{s}$.
+
+Rearrange Faraday's law for the flux change:
+
+$$
+|\Delta\Phi|=\frac{|\mathcal E|\Delta t}{N}
+$$
+
+$$
+=\frac{2.5\times0.20}{25}
+=\boxed{0.020\,\mathrm{Wb}}
+$$
+
+The direction of the flux change is not specified, so the result is its magnitude, as in the textbook.
+
+:::practice-question{group="questions-numerical-problems" number="1"}
+
+### Lenz's law: why does the direction reverse?
+
+Return to the magnet experiment. When its north pole approaches, the coil's induced current creates a north pole on the facing side. The poles repel, opposing the approach. When the same pole retreats, the facing side becomes south, attracting the magnet and opposing its retreat.
+
+This is **Lenz's law**: the induced current creates a magnetic field that opposes the change in magnetic flux that caused it. It does not necessarily oppose the original field. If that field weakens, the induced field instead supports it, opposing the decrease.
+
+:::details{title="Why Lenz's law is a consequence of conservation of energy"}
+When the approaching magnet is repelled, the person moving it must do mechanical work against the magnetic force. That work supplies electrical energy to the circuit, some of which becomes heat. If induction reinforced the approach instead, the magnet would accelerate and produce electrical energy without an external energy supply. The opposition prevents that contradiction.
+
+A bicycle dynamo is a practical example: producing electricity for a lamp requires additional pedalling work.
+:::
+
+:::practice-question{group="questions-comprehensive" number="1"}
+
+:::practice-question{group="questions-numerical-problems" number="2"}
+
+:::note
+
+**Key idea:** A large, steady magnetic flux does not induce an e.m.f. A changing flux does. Faraday's law gives its size; Lenz's law gives its direction.
+
+:::
+
+### Practise this concept
+
+In the chapter's Practice tab, try Multiple Choice 18.1, Short Answer 18.1, Constructed Response 18.1, Comprehensive 18.1 and Numerical Problems 18.1–18.2. The next section uses these ideas to produce a continuously alternating voltage.

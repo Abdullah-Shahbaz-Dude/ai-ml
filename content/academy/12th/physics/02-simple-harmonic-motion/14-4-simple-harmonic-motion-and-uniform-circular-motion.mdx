@@ -6,123 +6,35 @@ order: 104
 
 ## 14.4 Simple Harmonic Motion and Uniform Circular Motion
 
-In order to get an insight into simple S.H.M, we will co-relate it with uniform circular motion which we have already studied. The different parameters such as displacement, velocity, acceleration and time period of simple harmonic motion (S.H.M) can be understood by relating it with uniform circular motion. It has been observed that when a particle moves in a circular path, its projection on diameter of the circle executes S.H.M.
+### A rotating point and its shadow
 
-To study the simple harmonic motion, consider a turntable of radius $r$ with a ball attached to its rim. A beam of light casts a shadow of the ball on the screen (Fig 14.4). When the turntable rotates with constant angular speed $\omega$, then the ball also moves along with it uniform circular motion. Its shadow on the screen oscillates executing to and fro motion across the screen in the form of simple harmonic motion, like a body attached to a spring.
+![The horizontal projection of a point on a circle oscillates around the centre.](/academy/12th/physics/02-simple-harmonic-motion/figures/circle-projection.svg)
 
-*(Fig. 14.4: The oscillation of the shadow of ball on screen. The ball is attached with uniformly rotating turn table.)*
+Imagine a ball rotating uniformly along a circle of radius $A$. Its projection onto a horizontal diameter moves back and forth. The circle itself is not SHM, but its projection is.
 
-### Quantitative Analysis
+At angular frequency $\omega$, the angle from the rightmost point is $\theta=\omega t$. From the right triangle,
 
-Consider a motion of particle P along the circumference of circle of radius $x_{o}$ with uniform angular velocity $\omega$. Its linear velocity at point P is along the tangent ($v_{o} = r\omega$). Let Q be the projection which oscillates along the diameter of circle about the mean position O. When the body is at point P its projection is at distance $x$ from the mean position.
+$$x=A\cos\theta=A\cos\omega t.$$
 
-### Instantaneous Displacement
+Differentiate with respect to time:
 
-If A is the initial position of particle P, then the angle which the radius OP sweeps out in time $t$ is $\theta = \omega t$ with OQ as shown in Fig. 14.5.
+$$v=\frac{dx}{dt}=-A\omega\sin\omega t.$$
 
-Considering triangle POQ:
+The minus sign shows that the projection initially moves left after starting at the positive extreme. Since $\sin^2\theta=1-\cos^2\theta$,
 
-$$
-\frac{\overline{OQ}}{\overline{OP}} = \cos\theta
-$$
+$$|v|=\omega\sqrt{A^2-x^2}.$$
 
-or
+A second derivative gives
 
-$$
-\frac{x}{x_{o}} = \cos\omega t
-$$
+$$a=-A\omega^2\cos\omega t=-\omega^2x.$$
 
-$$
-x = x_{o}\cos\omega t \quad \ldots (14.11)
-$$
+The projection thus satisfies the definition of SHM. Speed is greatest at equilibrium and zero at either extreme; acceleration magnitude behaves oppositely.
 
-Equation (14.11) gives the instantaneous displacement of point Q which is executing simple harmonic motion.
+:::practice-question{group="questions-comprehensive" number="2"}
 
-*(Fig. 14.5: A point P moving on circular path at constant angular velocity)*
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-### Instantaneous Velocity
-
-Considering Fig. 14.6, the line PR is the horizontal component of velocity $v_{o}$ of the particle and it is parallel to the diameter AB of the circle. Therefore, as Q vibrates horizontally, so instantaneous velocity of the point Q is horizontal component of velocity $v_{o}$.
-
-$$
-v = (v_{o})_{x}
-$$
-
-$$
-v = v_{o}\cos(90 - \theta)
-$$
-
-*(Fig. 14.6: Velocity of the point P and its horizontal component)*
-
-Since $v_{o} = x_{o}\omega$ and $\cos(90 - \theta) = \sin\theta$
-
-$$
-v = x_{o}\omega\sin\theta \quad \text{or} \quad v = x_{o}\omega\sin\omega t \quad \ldots (14.12)
-$$
-
-But $\sin^{2}\theta + \cos^{2}\theta = 1$
-
-Therefore, equation 14.12 becomes:
-
-$$
-\sin\theta = \sqrt{1 - \cos^{2}\theta}
-$$
-
-$$
-v = x_{o}\omega\sqrt{1 - \cos^{2}\theta}
-$$
-
-$$
-v = x_{o}\omega\sqrt{1 - \frac{x^{2}}{x_{o}^{2}}} \qquad \left(\because \cos\theta = \frac{x}{x_{o}}\right)
-$$
-
-$$
-v = \omega\sqrt{x_{o}^{2} - x^{2}} = \sqrt{\frac{k}{m}(x_{o}^{2} - x^{2})} \quad \ldots (14.13)
-$$
-
-It may be noted that at mean position $x = 0$ and velocity is maximum. Thus,
-
-$$
-v_{\mathrm{max}} = v_{o} = x_{o}\omega = \sqrt{\frac{k}{m}}x_{o} \quad \ldots (14.14)
-$$
-
-**Interesting Information**
-
-> The expressions such as time period, displacement, velocity and acceleration which are true for projection of a particle are also applicable for particle moving in a circle.
-
-### Instantaneous Acceleration
-
-Acceleration $a_{c}$ of the particle at point P is directed towards the centre of the circle as shown in Fig. 14.7. The horizontal component of $a_{c}$ is along the diameter. Thus, the acceleration of projection Q is equal to the horizontal component of $a_{c}$.
-
-$$
-a = (a_{c})_{x}
-$$
-
-$$
-a = a_{c}\cos\theta
-$$
-
-As $a_{c} = -x_{o}\omega^{2}$ (centripetal acceleration) and $\cos\theta = x/x_{o}$.
-
-The negative sign indicates that the direction of acceleration is always directed towards the mean position.
-
-$$
-a = -x_{o}\omega^{2}\left(\frac{x}{x_{o}}\right) = -\omega^{2}x
-$$
-
-$$
-a = -\omega^{2}x \quad \ldots (14.15)
-$$
-
-As particle is moving in the circle with uniform angular frequency $\omega$, therefore, Eq. (14.15) can be rewritten as;
-
-$$
-a \propto -x
-$$
-
-This expression is the mathematical condition of S.H.M i.e., acceleration is directly proportional to the displacement and negative sign shows that its direction is towards mean position, therefore, it is concluded that when a particle is moving along a circumference of a circle then its projection executes S.H.M.
-
-*(Fig. 14.7: Acceleration of the point P and its horizontal component)*
+:::practice-question{group="questions-multiple-choice" number="6"}
 
 ### Example 14.3
 
@@ -132,44 +44,12 @@ A $0.2\,\mathrm{kg}$ mass is attached to a spring with a spring constant of $10\
 
 (b) velocity at $x = 0.05\,\mathrm{m}$
 
+:::question-visual{src="/academy/12th/physics/02-simple-harmonic-motion/figures/question-example-14-3.svg" alt="Example 14.3: oscillator setup; given and unknown quantities."}
+
 **Solution**
 
-$m = 0.2\,\mathrm{kg}$
+Here $\omega=\sqrt{k/m}=\sqrt{10/0.2}=\sqrt{50}\,\mathrm{rad\,s^{-1}}$.
 
-$k = 10\,\mathrm{N\,m^{-1}}$
+(a) $a=-\omega^2x=-50(0.05)=-2.50\,\mathrm{m\,s^{-2}}$.
 
-$x_{o} = 0.1\,\mathrm{m}$
-
-Angular frequency $\omega = ?$
-
-$\omega = \sqrt{\dfrac{k}{m}} = \sqrt{\dfrac{10\,\mathrm{N\,m^{-1}}}{0.2\,\mathrm{kg}}} = \sqrt{50} = 5\sqrt{2}\,\mathrm{rad\,s^{-1}} \approx 7.07\,\mathrm{rad\,s^{-1}}.$
-
-(a) Acceleration at $x = 0.05\,\mathrm{m}$
-
-$a = -\omega^{2}x$
-
-$= -(7.07\,\mathrm{rad\,s^{-1}})^{2} \times 0.05\,\mathrm{m}$
-
-$= -50 \times 0.05$
-
-$= -2.5\,\mathrm{m\,s^{-2}}$
-
-(b) Velocity at $x = 0.05\,\mathrm{m}$
-
-$v = \omega\sqrt{(x_{o}^{2} - x^{2})}$
-
-$v = 7.07\,\mathrm{rad\,s^{-1}}\sqrt{(0.1\,\mathrm{m})^{2} - (0.05\,\mathrm{m})^{2}}$
-
-$= 7.07\sqrt{(0.01) - (0.0025)}$
-
-$= \sqrt{0.0075}$
-
-$\approx 7.07 \times 0.0866$
-
-$v \approx 0.612\,\mathrm{ms^{-1}}$
-
-The results are:
-
-$a \approx -2.5\,\mathrm{ms^{-2}}$
-
-$v \approx 0.612\,\mathrm{ms^{-1}}$
+(b) The speed is $\omega\sqrt{A^2-x^2}=\sqrt{50(0.10^2-0.05^2)}=0.612\,\mathrm{m\,s^{-1}}$. On its first passage from the positive extreme toward equilibrium, velocity is negative, $-0.612\,\mathrm{m\,s^{-1}}$. On the return passage it is positive.

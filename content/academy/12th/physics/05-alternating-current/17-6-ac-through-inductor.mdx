@@ -6,78 +6,30 @@ order: 106
 
 ## 17.6 AC Through Inductor
 
-An inductor, also called a coil, or choke is a passive two terminal electrical component having a large value of self-inductance and negligible resistance that stores energy in a magnetic field when electric current flows through it. The inductor is used to slow down current surges or spikes by temporarily storing energy in an electromagnetic field and then releasing it back into the circuit.
-Suppose an inductor of inductance $L$ is connected with an AC source of frequency $f$ with a negligible resistance as shown in Fig. 17.7 (a). Suppose the current is:
+![Ideal inductor current lags voltage by one quarter-cycle.](/academy/12th/physics/05-alternating-current/figures/inductive-waveforms.svg)
 
-$$
-I = I_{o} \sin\omega t \quad \ldots (17.13)
-$$
+An inductor resists changes in current through self-induced emf. Using the passive sign convention for an ideal inductor, its terminal voltage is $v=L\,di/dt$. Take $i=I_0\sin\omega t$:
 
-If $L$ is the inductance of the coil, then changing current sets up a back emf in the coil of magnitude:
-$V = L \dfrac{\Delta I}{\Delta t}$
-To maintain a constant current, the applied voltage must be equal to the back emf . The magnitude of applied voltage across the coil must have value given by
-As $I = I_{o} \sin\omega t$; so
-$V = L \dfrac{\Delta}{\Delta t} (I_{o} \sin\omega t)$
+$$v=\omega L I_0\cos\omega t=V_0\sin(\omega t+\pi/2).$$
 
-$$
-V = L I_{o} \frac{\Delta}{\Delta t} \sin\omega t \quad \ldots (7.14)
-$$
+Voltage leads current by $90^\circ$. The ratio $V_0/I_0$ is inductive reactance,
 
-As $\dfrac{\Delta}{\Delta t} \sin(\omega t) = \omega \cos(\omega t)$ , therefore,
-$V = \omega L I_{o} \cos(\omega t)$
-As $\omega L I_{o} = V_{o}$ , so
-$V = V_{o} \cos(\omega t)$
-As $\cos\omega t = \sin(\omega t + \dfrac{\pi}{2})$ , so
+$$\boxed{X_L=\omega L=2\pi fL}.$$
 
-$$
-V = V_{o} \sin\left(\omega t + \frac{\pi}{2}\right) \quad \ldots (17.15)
-$$
+It increases with frequency. Because average power is $V_{rms}I_{rms}\cos90^\circ=0$, an ideal inductor stores magnetic energy during part of the cycle and returns it during another. Real coils also have resistance.
 
-*(Fig. 17.7 (a): Inductor $L$ is connected with an AC source.)*
-
-*(Fig. 17.7(b): Graphically showing voltage is leading current in an inductor)*
-
-It is seen from Eq. 17.15, the voltage across the inductor $L$ is leading the current, or in other words, current is lagging behind the voltage in AC circuit containing an inductor as shown graphically in Figs. 17.7(b) and 17.7 (c). The current in an inductor always lags behind the voltage by $90^{\circ}$ or $\pi/2$ rad. The resistance offered by an inductor is called inductive reactance denoted by $X_{L}$ and is given as
-
-$$
-X_{L} = \frac{V_{\mathrm{rms}}}{I_{\mathrm{rms}}} \quad \ldots (17.16)
-$$
-
-where $V_{\mathrm{rms}}$ is the rms value of alternating voltage in the inductor and $I_{\mathrm{rms}}$ is the rms current passing through it.
-As $V_{\mathrm{rms}} = 0.707 V_{o}$ and $I_{\mathrm{rms}} = 0.707 I_{o}$, so
-$X_{L} = \dfrac{0.707 V_{o}}{0.707 I_{o}} = \dfrac{V_{o}}{I_{o}}$
-As $V_{o} = \omega L I_{o}$,
-so $X_{L} = \dfrac{\omega L I_{o}}{I_{o}}$
-Hence
-
-$$
-X_{L} = \omega L = 2\pi f L \quad \ldots (17.17)
-$$
-
-*(Fig. 17.7(c): vector representation of $V$ and $I$ in an inductor.)*
-
-It shows that inductive reactance $X_{L}$ is directly proportional to both, frequency of current and the inductance $L$ of the inductor. In case of DC, $f = 0$, so $X_{L} = 0$, while in case of large AC frequency, $X_{L}$ is also large. Thus, we conclude that an inductor allows DC but blocks the AC. The unit of $X_{L}$ is ohm.
-
-### Power dissipation in an inductor
-
-The average power dissipated in a pure inductor is zero. This is because the inductor does not consume power in the traditional sense, as it stores energy in the magnetic field and returns it to the source during demagnetisation. The instantaneous power in the inductive circuit is zero and the average power dissipated per cycle is also zero. This behaviour is due to the phase difference between the voltage and current in an AC circuit, which is $90^{\circ}$. Therefore, the average power dissipated in a pure inductor is zero. Since inductor does not consume energy, it is used for controlling AC without consuming energy.
-
-**For your information**
-
-> Types of chokes
-> Filter choke, High frequency Choke, Radio frequency Choke, A.C controlling Choke
+:::practice-question{group="questions-comprehensive" number="2"}
 
 ### Example 17.4
 
 A $400\,\mathrm{mH}$ coil of negligible resistance is connected to an AC circuit in which a current having its rms value of $6\,\mathrm{mA}$ is flowing. Find out the value of rms voltage across the coil if its frequency is $1\,\mathrm{kHz}$.
 
+:::question-visual{src="/academy/12th/physics/05-alternating-current/figures/question-example-17-4.svg" alt="Example 4 circuit setup with given and unknown values."}
+
 **Solution**
 
-Inductance of the coil $L = 400\,\mathrm{mH} = 400 \times 10^{-3}\,\mathrm{H}$
-and $I_{\mathrm{rms}} = 6\,\mathrm{mA} = 6 \times 10^{-3}\,\mathrm{A}$
-Frequency $f = 1\,\mathrm{kHz} = 1000\,\mathrm{Hz}$
-Voltage across coil $V_{\mathrm{rms}} = ?$
-We know that; $V_{\mathrm{rms}} = I_{\mathrm{rms}} X_{L}$
-As $X_{L} = 2\pi f L$ therefore,
-So $V_{\mathrm{rms}} = I_{\mathrm{rms}} (2\pi f L)$
-$V_{\mathrm{rms}} = 6 \times 10^{-3}\,\mathrm{A} \times (2 \times 3.14 \times 1000\,\mathrm{Hz} \times 400 \times 10^{-3}\,\mathrm{H}) = 15\,\mathrm{V}$
+With $L=0.400\,\mathrm H$, $I_{rms}=0.006\,\mathrm A$ and $f=1000\,\mathrm{Hz}$,
+
+$$X_L=2\pi f L\approx2513\,\Omega,$$
+
+$$V_{rms}=I_{rms}X_L\approx15.1\,\mathrm V.$$

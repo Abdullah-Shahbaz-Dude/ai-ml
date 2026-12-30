@@ -1,49 +1,124 @@
 ---
 title: "Logic Gates"
-description: "AND, OR, NOT, NAND, and NOR gates with symbols and truth tables."
+description: "AND, OR, NOT, NAND and NOR operation, symbols, truth tables, and combinations."
 order: 1906
 ---
 
-## 19.6 Logic Gates
+## 19.4 Logic Gates
 
-A logic gate is a basic component of digital circuits that performs logical operations like AND, OR, and NOT. Most logic gates have two inputs and one output. The NOT gate has one input and one output. These gates enable digital devices to process binary data and make decisions.
+In the previous lesson we used switches to choose whether a lamp turns on. Now imagine microscopic electronic circuits that implement the same logical conditions thousands or millions of times inside a computer.
 
-### AND Gate
+A **logic gate** is a digital circuit whose output is determined by a logical rule applied to its inputs. Here we use high (1) and low (0) states. A gate symbol describes its logical operation, regardless of the details of the electronic components inside it.
 
-The AND gate has two inputs. The output is 1 only if both inputs are 1.
+### The three basic gates
 
-```
-X = A · B
-```
+![Standard AND, OR and NOT gate symbols with input terminals and output labels, and a small inversion bubble at the NOT output.](/academy/10th/physics/19-electronics/figures/logic-basic-gates.svg)
 
-### OR Gate
+*Figures 19.14–19.16 — AND and OR have two inputs in these examples; NOT has only one.*
 
-The OR gate has two inputs. The output is 0 only if both inputs are 0; otherwise, the output is 1.
+**AND gate:** Its output is 1 exactly when both inputs are 1.
 
-```
-X = A + B
-```
+$$
+X=A\cdot B
+$$
 
-### NOT Gate
+:::practice-question{group="questions-short-answer" number="9"}
 
-The NOT gate has a single input. It is also called an inverter because it inverts the input signal. If input is 1, output is 0, and vice versa.
 
-```
-X = Ā
-```
+**OR gate:** Its output is 1 whenever at least one input is 1.
 
-### NAND Gate
+$$
+X=A+B
+$$
 
-A NAND gate is a combination of an AND gate and a NOT gate. The output is 0 only when both inputs are 1; otherwise, the output is 1.
+In these equations the dot means logical AND and the plus sign means logical OR, not ordinary arithmetic.
 
-```
-X = A · B
-```
+**NOT gate:** The output is the opposite of its single input. It is also called an inverter.
 
-### NOR Gate
+$$
+X=\overline A
+$$
 
-A NOR gate is an OR gate with a NOT gate at its output. The output is 1 only when both inputs are 0; otherwise, the output is 0.
+| A | NOT A |
+|---|---|
+| 0 | 1 |
+| 1 | 0 |
 
-```
-X = A + B
-```
+
+
+:::practice-question{group="questions-short-answer" number="8"}
+
+### What if we invert the output of a gate?
+
+If we connect the output of AND or OR to a NOT gate, the final output is the opposite of the original result. Rather than draw two symbols each time, we place a small circle (inversion bubble) at the output of the AND or OR gate.
+
+![An AND gate followed by NOT becomes NAND; an OR gate followed by NOT becomes NOR. Each combined gate has a small inversion bubble on its output.](/academy/10th/physics/19-electronics/figures/logic-inverted-gates.svg)
+
+*Figures 19.17–19.18 — The bubble negates the whole preceding operation.*
+
+**NAND (NOT AND):** AND gives 1 only for inputs 1 and 1, so NAND gives 0 only for that combination.
+
+$$
+X=\overline{A\cdot B}
+$$
+
+:::practice-question{group="questions-multiple-choice" number="4"}
+
+
+**NOR (NOT OR):** OR gives 0 only for inputs 0 and 0, so NOR gives 1 only for that combination.
+
+$$
+X=\overline{A+B}
+$$
+
+:::practice-question{group="questions-multiple-choice" number="3"}
+
+
+### Compare every two-input combination
+
+| A | B | AND | OR | NAND | NOR |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 0 |
+
+Notice that NAND is the complement of AND in every row, and NOR is the complement of OR in every row. These tables also let you check whether a combination of gates behaves as expected.
+
+:::practice-question{group="questions-comprehensive" number="4"}
+
+
+:::details{title="How can NOR make all the other basic gates?"}
+If we join the two inputs of a NOR gate to the same bit, it behaves as NOT:
+
+$$
+\overline{A+A}=\overline A
+$$
+
+To obtain OR, invert the output of the NOR operation using another NOR gate connected as NOT:
+
+$$
+\overline{\overline{A+B}}=A+B
+$$
+
+To obtain AND, invert both inputs individually, then feed the inverted bits into a NOR gate. This is De Morgan's law:
+
+$$
+\overline{\overline A+\overline B}=A\cdot B
+$$
+
+![Three NOR-only circuits: join inputs to invert a bit; invert NOR's output to obtain OR; invert both inputs then NOR them to obtain AND.](/academy/10th/physics/19-electronics/figures/nor-universal.svg)
+
+Since NOR alone can make all three basic gates, it is a universal gate. The two textbook brain teasers follow the same idea: NOR then NOT makes OR, and NOT on both inputs followed by NOR makes AND.
+:::
+
+:::practice-question{group="questions-comprehensive" number="5"}
+
+
+:::note
+
+When you see a bubble on the gate's output, first work out what the ordinary gate would give, and then reverse that result. Do not forget the bar above the entire NAND or NOR expression.
+
+:::
+
+Practise Multiple Choice 19.3–19.4, Short Answer 19.8–19.9, Constructed Response 19.4, and Comprehensive 19.4–19.5.

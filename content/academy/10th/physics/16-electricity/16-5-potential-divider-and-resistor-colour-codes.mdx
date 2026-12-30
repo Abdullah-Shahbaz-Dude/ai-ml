@@ -4,41 +4,70 @@ description: "Potential dividers and resistor colour code system."
 order: 1605
 ---
 
-## 16.5 Potential Divider Circuit
+## 16.6 Potential Divider Circuit
 
-A potential or voltage divider is a circuit that divides a voltage into smaller parts using resistors. It consists of two or more resistors connected in series across a voltage source.
+Two series resistors receive the same current but can have different voltage drops. From Ohm's law,
 
-Consider two resistors R₁ and R₂ connected in series. The voltage across each resistor is given by:
+$$V_1=IR_1,\quad V_2=IR_2,\quad V_{\rm total}=V_1+V_2.$$
 
-```
-R₁ / R₂ = V₁ / V₂
-V_total = V₁ + V₂
-V₁ = V_total × R₁ / (R₁ + R₂)
-V₂ = V_total × R₂ / (R₁ + R₂)
-```
 
-## Resistor Colour Codes
+![Two series resistors divide the source voltage in proportion to resistance](/academy/10th/physics/16-electricity/figures/voltage-divider.svg)
 
-The resistor colour code is a system of coloured bands printed on resistors to indicate their resistance value and tolerance. Each colour represents a specific digit and multiplier.
 
-In a four-band resistor:
-- First band: first digit
-- Second band: second digit
-- Third band: multiplier
-- Fourth band: tolerance
+Divide the equations by each other to cancel the current:
 
-| Colour | Number | Multiplier | Tolerance |
-| :--- | :--- | :--- | :--- |
-| Black | 0 | 10⁰ | - |
-| Brown | 1 | 10¹ | - |
-| Red | 2 | 10² | - |
-| Orange | 3 | 10³ | - |
-| Yellow | 4 | 10⁴ | - |
-| Green | 5 | 10⁵ | - |
-| Blue | 6 | 10⁶ | - |
-| Violet | 7 | 10⁷ | - |
-| Grey | 8 | 10⁸ | - |
-| White | 9 | 10⁹ | - |
-| Gold | - | 10⁻¹ | ± 5 % |
-| Silver | - | 10⁻² | ± 10 % |
-| Colourless | - | - | ± 20 % |
+$$\frac{R_1}{R_2}=\frac{V_1}{V_2}.$$
+
+The common current is $I=V_{\rm total}/(R_1+R_2)$, so with no additional load connected at the midpoint,
+
+$$V_1=V_{\rm total}\frac{R_1}{R_1+R_2},\qquad V_2=V_{\rm total}\frac{R_2}{R_1+R_2}.$$
+
+A variable resistor or sensor changes one resistance and therefore changes the output voltage. This is the basis of many low-voltage sensing circuits.
+
+## 16.7 Resistor Colour Codes
+
+The bands of a four-band resistor identify its nominal resistance and tolerance. The first two bands are digits, the third is the multiplier and the fourth gives allowed variation.
+
+
+![Brown black brown gold bands identify two digits, multiplier and tolerance](/academy/10th/physics/16-electricity/figures/resistor-bands.svg)
+
+
+Brown, black, brown, gold gives $10\times10^1=100\,\Omega$ with ±5% tolerance.
+
+| Colour | Digit | Multiplier |
+| --- | ---: | ---: |
+| Black | 0 | 1 |
+| Brown | 1 | 10 |
+| Red | 2 | 100 |
+| Orange | 3 | 1,000 |
+| Yellow | 4 | 10,000 |
+| Green | 5 | 100,000 |
+| Blue | 6 | 1,000,000 |
+| Violet | 7 | 10,000,000 |
+| Grey | 8 | 100,000,000 |
+| White | 9 | 1,000,000,000 |
+| Gold | — | 0.1 |
+| Silver | — | 0.01 |
+
+Gold tolerance ±5%, silver ±10%, no tolerance band ±20%. The textbook table 16.2 appears to interchange gold and silver multipliers; the values above follow the [manufacturer's standard reference](https://www.vishay.com/docs/49411/resistor_color_code_calculator.pdf).
+
+### Example 7 (unnumbered textbook colour-code illustration)
+
+A resistor has red, violet, yellow and gold bands. Find its resistance and tolerance.
+
+
+:::question-visual{src="/academy/10th/physics/16-electricity/figures/q-example-bands.svg" alt="Four bands red, violet, yellow and gold"}
+
+**Solution**
+
+
+$$R=27\times10^4=\boxed{270\,\mathrm{k}\Omega},\qquad \text{tolerance}=\pm5\%.$$
+
+### NTC thermistors and LDRs
+
+
+
+![Temperature-sensitive NTC thermistor and light-sensitive LDR](/academy/10th/physics/16-electricity/figures/sensor-inputs.svg)
+
+
+An NTC thermistor has resistance that decreases as temperature increases. Thermometers and temperature-monitoring circuits exploit this; some approved NTC components limit inrush current. An LDR's resistance decreases as illumination increases because absorbed light creates additional mobile charge carriers. Both can form part of a potential divider whose output changes with the environment. LDR applications include automatic streetlight controls and camera brightness sensing.

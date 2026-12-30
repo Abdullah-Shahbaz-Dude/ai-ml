@@ -1,10 +1,52 @@
 {
   "questions": [
-    { "number": 1, "statement": "How can you identify whether an object is a magnet or a magnetic material?" },
-    { "number": 2, "statement": "Describe the strength of a magnetic field in terms of magnetic lines of force. Explain it by drawing a few diagrams for the fields as examples." },
-    { "number": 3, "statement": "What is a circuit breaker? Describe its working with the help of a diagram." },
-    { "number": 4, "statement": "A magnet attracts only a magnet. Explain the statement." },
-    { "number": 5, "statement": "Differentiate between paramagnetic, diamagnetic, and ferromagnetic materials with reference to the domain theory." },
-    { "number": 6, "statement": "Why are ferromagnetic materials suitable for making magnets?" }
+    {
+      "number": 1,
+      "statement": "How can you identify whether an object is a magnet or a magnetic material?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-test-magnet.svg",
+        "alt": "Known N–S magnet beside an object with unknown poles; compare each end."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Describe the strength of a magnetic field in terms of magnetic lines of force. Explain it by drawing a few diagrams for the fields as examples.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-strength.svg",
+        "alt": "A horseshoe magnet and a bar magnet shown without field lines; sketch and compare their field strengths."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "What is a circuit breaker? Describe its working with the help of a diagram.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-breaker.svg",
+        "alt": "A schematic breaker enclosure between supply and load, with its switching mechanism to explain."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "A magnet attracts only a magnet. Explain the statement.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-induced.svg",
+        "alt": "A permanent bar magnet near an unmagnetised iron object; explain the attraction."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Differentiate between paramagnetic, diamagnetic, and ferromagnetic materials with reference to the domain theory.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-classification.svg",
+        "alt": "Three material samples are exposed to the same magnet; compare their response."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Why are ferromagnetic materials suitable for making magnets?",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-domains.svg",
+        "alt": "A sample magnified into unlabelled regions; explain the microscopic magnetic structure."
+      }
+    }
   ]
 }

@@ -1,25 +1,39 @@
 ---
 title: "Light-Emitting Diode (LED)"
-description: "LED construction, working, forward and reverse bias, and applications."
+description: "How recombination in an LED releases photons, how to read its current-voltage curve, and why current limiting matters."
 order: 1903
 ---
 
-## 19.3 Light-Emitting Diode (LED)
+## Light-Emitting Diode (19.1 continued)
 
-A Light-Emitting Diode (LED) is a semiconductor device that allows electric current to flow in one direction, like a typical diode, and emits light when electrons recombine with holes.
+A semiconductor diode can steer current in one direction. Choose a suitable semiconductor material, and the same junction can turn electrical energy into light.
 
-### Construction
+A **light-emitting diode (LED)** is a PN-junction device that emits light when current flows through it in forward bias.
 
-An LED consists of a PN-junction made from P-type and N-type materials. A simple LED circuit includes a resistor to limit the current, a voltmeter to measure voltage across the LED, and an ammeter in series to measure the current.
+### Where does the light come from?
 
-### Working
+Forward bias reduces the junction barrier, allowing electrons and holes to be supplied to the junction. When an electron recombines with a hole in an appropriate light-emitting semiconductor, some of its energy is released as a photon.
 
-When the LED is connected in forward bias, the applied voltage reduces the depletion region and allows the flow of charge carriers across the junction. As electrons from the N-type material move across and recombine with holes in the P-type material, energy is released in the form of photons, creating visible light.
+![Conceptual LED junction showing electrons and holes approaching, recombining and emitting photons; LEDs made from different materials emit different wavelengths.](/academy/10th/physics/19-electronics/figures/led-recombination.svg)
 
-In reverse bias, the depletion region widens, preventing the flow of current. As a result, no light is emitted. Therefore, LEDs are designed to function only under forward bias condition.
+In reverse bias the depletion region widens and normal conduction is suppressed, so there is no normal light emission. LEDs generally have relatively low reverse-voltage ratings and should not be exposed to excessive reverse voltage.
 
-The current-voltage (I-V) characteristic graph shows that initially a small current flows as voltage increases. After a certain threshold voltage, a sudden sharp increase in current occurs, resulting in light emission.
+### Circuit and current–voltage characteristic
 
-The colour of the light produced by an LED depends on the materials used during its manufacture, affecting the wavelength of the emitted light. LEDs are highly efficient, durable, and energy-saving. They are used in radios, lamps, digital clocks, calculators, video displays, remote controls, and modern lighting systems.
+![Forward-biased LED measurement circuit with a series resistor and ammeter, a voltmeter across the LED, and a schematic curve showing rapid forward current rise.](/academy/10th/physics/19-electronics/figures/led-circuit-iv.svg)
 
-> Unlike normal bulbs, LEDs do not waste much energy as heat. They instantly glow by simply letting current flow across a special junction.
+*Figures 19.6–19.7 — The outward arrows identify the light-emitting diode symbol. The ammeter measures the current in series and the voltmeter measures the LED voltage in parallel. The curve is illustrative, not a measurement of a particular LED.*
+
+A series resistor limits the current. At a small forward voltage, little current flows. As the voltage rises into the conducting region, the current grows rapidly and the LED becomes brighter. The current must remain within the rated limit. Increasing the voltage directly without controlling the current can damage an LED.
+
+### Why are LEDs different colours?
+
+The semiconductor material determines the energy released when an electron and hole recombine. That energy determines the photon's wavelength and thus its colour. A larger energy gap generally produces shorter-wavelength light, and a smaller energy gap produces longer-wavelength light.
+
+:::details{title="Why brightness is controlled by current"}
+Brighter LEDs generally have more recombinations per second and therefore emit more photons. Real brightness control uses a regulated current or rapidly switches the LED on and off, varying the fraction of time it is on (pulse-width modulation). The voltage-current curve is steep, so setting voltage alone is a poor way to control LED current safely.
+:::
+
+In comparison with incandescent lamps, LEDs usually convert a greater fraction of electrical energy into visible light. They are used in indicators, lamps, displays, calculators, clocks and remote controls (often using infrared LEDs). Although they are efficient, they still generate heat.
+
+Practise Multiple Choice 19.2, Short Answer 19.3–19.4, Constructed Response 19.2 and Comprehensive 19.2.

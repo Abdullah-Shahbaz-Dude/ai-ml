@@ -6,41 +6,28 @@ order: 101
 
 ## 21.1 Luminosity of a Star
 
-Luminosity is the total amount of energy emitted by a star per unit time in the form of electromagnetic radiations. It is a fundamental property that defines the intrinsic brightness of a star. Luminosity is represented by the symbol $L$ and is measured in watts, indicating the total power of radiation emitted by a star. Luminosity of a star primarily depends on its radius and surface temperature. Larger stars have more surface area to emit radiations and therefore, tend to be more luminous. Similarly, for stars of equal size, the one with the higher surface temperature will radiate more energy and hence, exhibits greater luminosity. The luminosity of a star can be represented as the product of its surface area ($A=4\pi r^{2}$) and radiant intensity ($I = \sigma T^{4}$).
+![Total power emitted by a star differs from apparent brightness at a distant observer.](/academy/12th/physics/09-space-and-environment/figures/star-luminosity.svg)
 
-$$
-L = 4\pi r^{2} \sigma T^{4} \quad \ldots (21.1)
-$$
+A star radiates energy in every direction. Its **luminosity** $L$ is its total emitted radiant energy per second, measured in watts. A star that emits more power has greater intrinsic luminosity, but it may appear dim if very far away.
 
-Equation (21.1) is called Stefan-Boltzmann law. It states that;
+For an approximately spherical star treated as a blackbody,
 
-**The total output power of a star is proportional to the product of its surface area and the fourth power of its temperature.**
-where $\sigma$ is Stefan-Boltzmann constant. Its value is $5.67 \times 10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}}$, $T$ is the surface temperature and $r$ is the radius of the star.
+$$L=4\pi R^2\sigma T^4.$$
 
-*(Fig. 21.1: The Sun)*
+Here R is radius and T is effective surface temperature. A hot large star has high luminosity because both area and emitted radiant power per unit area are large. The later lessons explain the temperature law.
 
-**Tidbit!**
+:::practice-question{group="questions-short-answer" number="1"}
 
-> The Sun shines with an immense luminosity of about $4\times 10^{26}$ watts that is equivalent to billions of nuclear explosions happening every second.
-
-**Do you know?**
-
-> Stefan-Boltzmann's law helps astronomers estimate the size and brightness of stars just by knowing their temperature.
+:::practice-question{group="questions-multiple-choice" number="1"}
 
 ### Example 21.1
 
 The luminosity of a star is given as $2.5 \times 10^{26}\,\mathrm{W}$, and its surface temperature is $6000\,\mathrm{K}$. Estimate the radius of the star.
 
+:::question-visual{src="/academy/12th/physics/09-space-and-environment/figures/question-example-21-1.svg" alt="Example 1: star with given and requested quantities."}
+
 **Solution**
 
-Luminosity of the star $L = 2.5 \times 10^{26}\,\mathrm{W}$
-Surface temperature of the star $T = 6000\,\mathrm{K}$
-Radius of the star $r = ?$
-Using Stefan-Boltzmann law; $L = 4\pi r^{2} \sigma T^{4}$
-or $r = \sqrt{L / (4\pi\sigma T^{4})}$
-$= \sqrt{2.5 \times 10^{26}\,\mathrm{W} / (4 \times 3.14 \times 5.67 \times 10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}} \times (6000\mathrm{K})^{4})}$
-$r = 5.2 \times 10^{8}\,\mathrm{m}$
+Assume the star behaves approximately as a spherical blackbody. Use $L=4\pi R^2\sigma T^4$, where $\sigma=5.67\times10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}}$.
 
-**Brain Teaser**
-
-> If a star becomes twice as hot, how many times more energy will it radiate?
+$$R=\sqrt{\frac{L}{4\pi\sigma T^4}}=\sqrt{\frac{2.5\times10^{26}}{4\pi(5.67\times10^{-8})(6000)^4}}\approx5.20\times10^8\,\mathrm m.$$

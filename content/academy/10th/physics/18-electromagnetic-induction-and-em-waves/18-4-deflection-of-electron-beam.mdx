@@ -1,17 +1,55 @@
 ---
 title: "Deflection of Electron Beam in Electric and Magnetic Fields"
-description: "How electron beams are deflected by electric and magnetic fields."
+description: "Predict how electric and magnetic fields change the path of an electron beam."
 order: 1804
 ---
 
 ## 18.4 Deflection of Electron Beam in Electric and Magnetic Fields
 
-The direction of an electron beam or cathode rays can be changed by electric and magnetic fields.
+A beam of light travels straight through empty space. A beam of electrons, however, carries electric charge. Can we use a field to steer it without touching it?
 
-### Deflection by Electric Field
+Cathode rays are fast-moving electrons emitted and accelerated in an electron gun. Each electron carries a negative charge. A beam of these electrons travels through a vacuum tube.
 
-Cathode rays generated from an electron gun are negatively charged electrons moving with high speed. Each negatively charged electron in the beam is attracted by the positive electrode and repelled by the negative electrode. Thus, cathode rays are deflected toward the positive electrode in the presence of an electric field.
+### Deflection by an electric field
 
-### Deflection by Magnetic Field
+Place two charged metal plates above and below the electron beam. The electric field points from the positive plate to the negative plate, but an electron experiences a force in the opposite direction because its charge is negative.
 
-A magnetic field exerts force on electrically charged particles that are in motion. Cathode rays are a stream of negatively charged electrons. Electrons passing through a magnetic field are deflected. The direction of force and deflection can be determined using Fleming's left-hand rule.
+![Electron deflection between charged plates: downward electric field, upward force on the negatively charged electron and upward curved path. A beam entering an inward magnetic field follows a downward circular arc.](/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/electron-deflections.svg)
+
+*Figures 18.9–18.10 — Electric and magnetic fields both steer the electron beam, but their force directions are determined differently. The crosses represent a magnetic field pointing into the page.*
+
+In the left illustration, the upper plate is positive and the lower plate is negative. The electron is attracted towards the upper plate and repelled from the lower plate. The beam curves upward while it is between the plates. Reversing the plate polarity reverses its deflection.
+
+### Deflection by a magnetic field
+
+An electron moving across a magnetic field experiences a magnetic force. In the right illustration, the electron travels to the right while the magnetic field points into the page. The force on the negative electron acts downward initially.
+
+Use **Fleming's left-hand rule** with the direction of conventional current, opposite to the electron's motion:
+
+- First finger: magnetic field.
+- Second finger: conventional current (opposite to electron velocity).
+- Thumb: force on the electron.
+
+As the electron turns, its velocity direction changes. The magnetic force remains perpendicular to its instantaneous velocity. If the electron is moving at right angles to a uniform magnetic field, the force turns its path into a circle. It does not increase the electron's speed.
+
+If it moves exactly along or opposite the magnetic field, there is no magnetic deflection.
+
+:::details{title="Why a magnetic field bends the path without speeding up the electron"}
+A magnetic force is perpendicular to the velocity, so the magnetic force does no work on the electron. It changes the direction of the velocity, not its magnitude. At right angles to a uniform field, the force supplies the centripetal acceleration:
+
+$$
+evB=\frac{mv^2}{r}
+$$
+
+Thus $r=mv/(eB)$ for non-relativistic electrons, where $e$ is the magnitude of the electron charge, $m$ its mass, $v$ its speed and $B$ the field strength. A stronger field bends the same electron into a smaller circle.
+:::
+
+:::practice-question{group="questions-comprehensive" number="5"}
+
+:::note
+
+**Key distinction:** A negative electron accelerates opposite to an electric field. In a magnetic field, use its motion and the field direction together. The force is perpendicular to both.
+
+:::
+
+The next section uses electric deflection to turn an electrical signal into a visible line on a screen. In Practice, try Comprehensive Question 18.5.

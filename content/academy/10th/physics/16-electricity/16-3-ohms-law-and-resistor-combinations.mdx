@@ -6,41 +6,84 @@ order: 1603
 
 ## 16.3 Ohm's Law
 
-In 1826, George Simon Ohm investigated the relationship between electric potential difference across a conductor and the current flowing through it.
+Georg Simon Ohm investigated how current responds to a potential difference. At constant temperature and unchanged physical conditions, increasing the voltage across an ohmic conductor increases current in direct proportion.
 
-> According to Ohm's law, the current flowing through a conductor is directly proportional to the potential difference V across its two ends, provided the physical state of the conductor remains the same.
+$$I\propto V,\qquad V=IR,\qquad R=\frac VI.$$
 
-```
-V = I R
-R = V / I
-```
+Resistance is the opposition to current; one ohm is one volt per ampere.
 
-where R is the resistance of the conductor.
 
-## Series Combination of Resistors
+![Current plotted vertically against voltage: straight line and slope reciprocal resistance](/academy/10th/physics/16-electricity/figures/ohm-graph.svg)
 
-When resistors are connected end-to-end so that the same current flows through each, they are in series. The equivalent resistance is:
 
-```
-R_eq = R₁ + R₂ + R₃ + ...
-```
+The slope of an $I$ against $V$ graph is $1/R$. A filament that heats substantially may produce a curved graph instead because its resistance changes.
 
-## Parallel Combination of Resistors
 
-When resistors are connected across the same two points, providing multiple paths for current, they are in parallel. The equivalent resistance is:
+:::practice-question{group="questions-multiple-choice" number="5"}
 
-```
-1 / R_eq = 1 / R₁ + 1 / R₂ + 1 / R₃ + ...
-```
+
+
+:::practice-question{group="questions-comprehensive" number="3"}
+
+
+## 16.4 Combination of Resistances
+
+Equivalent resistance is a single resistance that would draw the same total current at the same applied voltage.
+
+### Series: just one path
+
+
+![Three series resistors share one path and the same current](/academy/10th/physics/16-electricity/figures/series.svg)
+
+
+The current $I$ is the same through every resistor. Since voltage drops add,
+
+$$V=V_1+V_2+V_3=IR_1+IR_2+IR_3.$$
+
+Divide by the common current and compare with $V=IR_{\rm eq}$.
+
+$$\boxed{R_{\rm eq}=R_1+R_2+R_3}.$$
+
+
+:::practice-question{group="questions-short-answer" number="5"}
+
+
+
+:::practice-question{group="questions-numerical-problems" number="2"}
+
+
+### Parallel: several paths
+
+
+![Three parallel branches connected across the same two nodes](/academy/10th/physics/16-electricity/figures/parallel.svg)
+
+
+All branches share voltage $V$. The total current is the sum of branch currents.
+
+$$I=I_1+I_2+I_3=\frac V{R_1}+\frac V{R_2}+\frac V{R_3}.$$
+
+Divide by the common voltage.
+
+$$\boxed{\frac1{R_{\rm eq}}=\frac1{R_1}+\frac1{R_2}+\frac1{R_3}}.$$
+
+Extra parallel paths give a lower equivalent resistance than any individual positive resistance.
 
 ### Example 16.2
 
-Two resistors of 8 Ω and 24 Ω are connected in parallel across a 30 V power supply. Calculate the total resistance and the current drawn from the power supply.
+Two resistors of 8 Ω and 24 Ω are connected in parallel across a 30 V power supply. Calculate the total resistance and current drawn from the power supply.
 
-**Solution:**
 
-```
-1/R_eq = 1/8 + 1/24 = 3/24 + 1/24 = 4/24
-R_eq = 6 Ω
-I = V / R_eq = 30 / 6 = 5 A
-```
+:::question-visual{src="/academy/10th/physics/16-electricity/figures/q-example2.svg" alt="8 and 24 ohm resistors in parallel with 30 V supply"}
+
+**Solution**
+
+
+$$\frac1{R_{\rm eq}}=\frac18+\frac1{24}=\frac4{24},\quad R_{\rm eq}=\boxed{6\,\Omega}.$$
+$$I=\frac{30}{6}=\boxed{5\,\mathrm A}.$$
+
+
+:::practice-question{group="questions-comprehensive" number="4"}
+
+
+
+:::practice-question{group="questions-numerical-problems" number="3"}

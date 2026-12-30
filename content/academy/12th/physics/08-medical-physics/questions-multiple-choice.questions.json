@@ -4,91 +4,235 @@
       "number": 1,
       "statement": "What kind of radiation is detected in a PET scan after positron annihilation?",
       "parts": [
-        { "label": "a", "text": "Beta particle" },
-        { "label": "b", "text": "Gamma rays" },
-        { "label": "c", "text": "X-rays" },
-        { "label": "d", "text": "Alpha particles" }
-      ]
+        {
+          "label": "a",
+          "text": "Beta particle"
+        },
+        {
+          "label": "b",
+          "text": "Gamma rays"
+        },
+        {
+          "label": "c",
+          "text": "X-rays"
+        },
+        {
+          "label": "d",
+          "text": "Alpha particles"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-pet-annihilation-rays.svg",
+        "alt": "PET annihilation event; Which detected radiation follows annihilation?"
+      }
     },
     {
       "number": 2,
       "statement": "What is the role of coincidence detection in PET-scanning?",
       "parts": [
-        { "label": "a", "text": "To control the temperature of the scanner" },
-        { "label": "b", "text": "To detect gamma rays arriving simultaneously" },
-        { "label": "c", "text": "To block unwanted radiation" },
-        { "label": "d", "text": "To generate X-rays" }
-      ]
+        {
+          "label": "a",
+          "text": "To control the temperature of the scanner"
+        },
+        {
+          "label": "b",
+          "text": "To detect gamma rays arriving simultaneously"
+        },
+        {
+          "label": "c",
+          "text": "To block unwanted radiation"
+        },
+        {
+          "label": "d",
+          "text": "To generate X-rays"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-pet-coincidence.svg",
+        "alt": "Two PET detector signals; What is coincidence detection for?"
+      }
     },
     {
       "number": 3,
       "statement": "Which principle allows ultrasound transducers to emit and detect sound waves?",
       "parts": [
-        { "label": "a", "text": "Piezoelectric effect" },
-        { "label": "b", "text": "Doppler effect" },
-        { "label": "c", "text": "Photoelectric effect" },
-        { "label": "d", "text": "Thermoelectric effect" }
-      ]
+        {
+          "label": "a",
+          "text": "Piezoelectric effect"
+        },
+        {
+          "label": "b",
+          "text": "Doppler effect"
+        },
+        {
+          "label": "c",
+          "text": "Photoelectric effect"
+        },
+        {
+          "label": "d",
+          "text": "Thermoelectric effect"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-transducer-principle.svg",
+        "alt": "Piezoelectric transducer; Electrical and mechanical signals, Which principle connects them?"
+      }
     },
     {
       "number": 4,
       "statement": "Which body part is commonly examined using ultrasound imaging?",
       "parts": [
-        { "label": "a", "text": "Skull" },
-        { "label": "b", "text": "Bones" },
-        { "label": "c", "text": "Abdomen" },
-        { "label": "d", "text": "Teeth" }
-      ]
+        {
+          "label": "a",
+          "text": "Skull"
+        },
+        {
+          "label": "b",
+          "text": "Bones"
+        },
+        {
+          "label": "c",
+          "text": "Abdomen"
+        },
+        {
+          "label": "d",
+          "text": "Teeth"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-ultrasound-area.svg",
+        "alt": "Typical ultrasound application; Skull, bones, abdomen, teeth, Common examination area?"
+      }
     },
     {
       "number": 5,
       "statement": "In X-ray imaging, what does \"contrast\" mainly depend on?",
       "parts": [
-        { "label": "a", "text": "Density and thickness of tissues" },
-        { "label": "b", "text": "Heartbeat rate" },
-        { "label": "c", "text": "Distance from the detector" },
-        { "label": "d", "text": "Surface temperature of the body" }
-      ]
+        {
+          "label": "a",
+          "text": "Density and thickness of tissues"
+        },
+        {
+          "label": "b",
+          "text": "Heartbeat rate"
+        },
+        {
+          "label": "c",
+          "text": "Distance from the detector"
+        },
+        {
+          "label": "d",
+          "text": "Surface temperature of the body"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-xray-contrast.svg",
+        "alt": "Projection through different tissues; Density and thickness vary, What affects image contrast?"
+      }
     },
     {
       "number": 6,
       "statement": "What advantage does a CT scan have over a standard X-ray image?",
       "parts": [
-        { "label": "a", "text": "Less radiation exposure" },
-        { "label": "b", "text": "Simpler equipment" },
-        { "label": "c", "text": "Produces 3D images from 2D slices" },
-        { "label": "d", "text": "Uses sound waves instead of X-rays" }
-      ]
+        {
+          "label": "a",
+          "text": "Less radiation exposure"
+        },
+        {
+          "label": "b",
+          "text": "Simpler equipment"
+        },
+        {
+          "label": "c",
+          "text": "Produces 3D images from 2D slices"
+        },
+        {
+          "label": "d",
+          "text": "Uses sound waves instead of X-rays"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-ct-advantage.svg",
+        "alt": "CT slices versus a projection; Which is a structural imaging advantage?"
+      }
     },
     {
       "number": 7,
       "statement": "What kind of wave is used in ultrasound imaging?",
       "parts": [
-        { "label": "a", "text": "Longitudinal sound wave" },
-        { "label": "b", "text": "Transverse sound wave" },
-        { "label": "c", "text": "Electromagnetic wave" },
-        { "label": "d", "text": "Ionizing radiation wave" }
-      ]
+        {
+          "label": "a",
+          "text": "Longitudinal sound wave"
+        },
+        {
+          "label": "b",
+          "text": "Transverse sound wave"
+        },
+        {
+          "label": "c",
+          "text": "Electromagnetic wave"
+        },
+        {
+          "label": "d",
+          "text": "Ionizing radiation wave"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-ultrasound-wave-type.svg",
+        "alt": "Ultrasound in tissue; Type of wave?"
+      }
     },
     {
       "number": 8,
       "statement": "Characteristic X-rays are produced due to:",
       "parts": [
-        { "label": "a", "text": "nuclear reactions" },
-        { "label": "b", "text": "inner shell electronic transitions" },
-        { "label": "c", "text": "outer shell transitions" },
-        { "label": "d", "text": "ion collisions" }
-      ]
+        {
+          "label": "a",
+          "text": "nuclear reactions"
+        },
+        {
+          "label": "b",
+          "text": "inner shell electronic transitions"
+        },
+        {
+          "label": "c",
+          "text": "outer shell transitions"
+        },
+        {
+          "label": "d",
+          "text": "ion collisions"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-characteristic-mechanism.svg",
+        "alt": "Atomic inner-shell vacancy; Electron transitions, What produces characteristic X-rays?"
+      }
     },
     {
       "number": 9,
       "statement": "What does CT stand for in medical imaging?",
       "parts": [
-        { "label": "a", "text": "Combined Tomography" },
-        { "label": "b", "text": "Computed Telemetry" },
-        { "label": "c", "text": "Computed Tomography" },
-        { "label": "d", "text": "Centralized Therapy" }
-      ]
+        {
+          "label": "a",
+          "text": "Combined Tomography"
+        },
+        {
+          "label": "b",
+          "text": "Computed Telemetry"
+        },
+        {
+          "label": "c",
+          "text": "Computed Tomography"
+        },
+        {
+          "label": "d",
+          "text": "Centralized Therapy"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/08-medical-physics/figures/question-ct-expansion.svg",
+        "alt": "The imaging abbreviation CT; What does CT stand for?"
+      }
     }
   ]
 }

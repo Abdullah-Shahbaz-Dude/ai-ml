@@ -1,52 +1,79 @@
 ---
 title: "Atomic Nucleus and Isotopes"
-description: "Proton number, mass number, nuclide notation, and isotopes."
+description: "Read a nuclide symbol, count nucleons, interpret isotopes and work through Example 20.1."
 order: 2002
 ---
 
 ## 20.2 Atomic Nucleus
 
-The atomic nucleus is the central part of an atom which holds most of its mass. It is made up of protons and neutrons, which together are known as **nucleons**. Protons and neutrons are held together by the strong nuclear force. The size of the nucleus is very small compared to the entire atom.
+The nucleus is the tiny central region of an atom. It contains protons (positive) and, except for ordinary hydrogen, neutrons (neutral). Together these particles are called **nucleons**. The nucleus contains almost all an atom's mass.
 
-### Charge Number and Mass Number
+Protons repel one another electrically, but the attractive nuclear interaction between nucleons acts over very short distances and can bind them together.
 
-- **Atomic number (Z):** The number of protons in the nucleus. It is unique for each element.
-- **Mass number (A):** The total count of protons and neutrons in the nucleus.
-- **Number of neutrons (N):** N = A - Z
+### Charge number and mass number
 
-A nuclide is represented by:
+Every element has a characteristic number of protons. Neutral atoms have equal numbers of electrons and protons, but gaining or losing electrons makes an ion without changing its element.
 
-```
-ᴬ_Z X
-```
+![Nuclide notation A above Z beside an element symbol, with a schematic nucleus showing protons and neutrons.](/academy/10th/physics/20-atomic-and-nuclear-physics/figures/nuclide-notation.svg)
 
-where X is the chemical symbol, A is the mass number, and Z is the atomic number.
+The **atomic number** or proton number $Z$ is the number of protons. The **mass number** or nucleon number $A$ is the total number of protons and neutrons. Electrons are not included in that count.
+
+A specific nuclear species, called a **nuclide**, is written as
+
+$$
+{}^{A}_{Z}X
+$$
+
+where $X$ is the element symbol. The neutron number is
+
+$$
+\boxed{N=A-Z}
+$$
+
+:::practice-question{group="questions-multiple-choice" number="2"}
 
 ### Example 20.1
 
-Find the number of protons and neutrons in the nuclide ¹⁵₇X.
+Find the number of protons and neutrons in the nuclide ${}^{15}_{7}X$.
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/20-atomic-and-nuclear-physics/figures/question-example-nuclide.svg" alt="Example 20.1: nuclide notation; setup and requested quantity."}
 
-```
-Z = 7 (protons)
-A = 15
-N = A - Z = 15 - 7 = 8 neutrons
-```
+**Solution**
 
-The element is nitrogen, written as ¹⁵₇N.
+The lower number is proton number, so $Z=7$. The upper number is nucleon number, so $A=15$.
+
+$$
+N=A-Z=15-7=\boxed{8}
+$$
+
+There are **7 protons and 8 neutrons**. Element 7 is nitrogen. The nuclide is nitrogen-15, ${}^{15}_{7}\mathrm N$, where the name refers to its mass number (15), not its atomic number (7).
+
+:::practice-question{group="questions-numerical-problems" number="1"}
 
 ## 20.3 Isotopes
 
-Isotopes are atoms of an element that have the same number of protons but different numbers of neutrons.
+If the proton number determines the element, can a nucleus contain a different number of neutrons without changing the element?
 
-Examples:
+**Isotopes** are nuclides of the same element with the same proton number but different neutron numbers and therefore different mass numbers.
 
-- Hydrogen isotopes:
-  - ¹₁H: 1 proton, 0 neutrons
-  - ²₁H: 1 proton, 1 neutron
-  - ³₁H: 1 proton, 2 neutrons
-- Carbon isotopes:
-  - ¹²₆C, ¹³₆C, ¹⁴₆C
+![Protium, deuterium and tritium each have one proton and one electron, but respectively zero, one and two neutrons.](/academy/10th/physics/20-atomic-and-nuclear-physics/figures/hydrogen-isotopes.svg)
 
-Even though isotopes have different masses, they still behave chemically in the same way.
+*Figure 20.3 — The proton number remains one. Only the number of neutrons changes.*
+
+| Isotope | Nuclide | Protons | Neutrons |
+|---|---|---|---|
+| Protium | ${}^{1}_{1}\mathrm H$ | 1 | 0 |
+| Deuterium | ${}^{2}_{1}\mathrm H$ | 1 | 1 |
+| Tritium | ${}^{3}_{1}\mathrm H$ | 1 | 2 |
+
+Carbon isotopes ${}^{12}_{6}\mathrm C$, ${}^{13}_{6}\mathrm C$ and ${}^{14}_{6}\mathrm C$ each have six protons and respectively six, seven and eight neutrons.
+
+Neutral isotopes have the same electron number and electron arrangement, so their chemical properties are very similar. Different nuclear masses affect physical behaviour and can produce small differences in chemical reaction rates. Their nuclear stability can also differ; carbon-14 is radioactive while carbon-12 is stable.
+
+:::practice-question{group="questions-comprehensive" number="4"}
+
+:::note
+
+**Key distinction:** Change the proton number and the element changes. Change the neutron number alone and you have another isotope of the same element.
+
+:::

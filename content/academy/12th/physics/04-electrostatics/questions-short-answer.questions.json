@@ -3,40 +3,74 @@
     {
       "number": 1,
       "statement": "If the absolute potential at a point is zero, what can you say about the electric intensity at that point?",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/04-electrostatics/figures/question-potential-zero.svg",
+        "alt": "Two charges and a point P; V at P = 0, What about E at P?"
+      }
     },
     {
       "number": 2,
       "statement": "Is electron-volt a unit of potential difference or energy? Explain briefly.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/04-electrostatics/figures/question-electron-volt.svg",
+        "alt": "Electron crossing two potentials; Potential difference 1 V, What quantity is eV?"
+      }
     },
     {
       "number": 3,
       "statement": "Define capacitance. Give its units.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/04-electrostatics/figures/question-define-capacitance.svg",
+        "alt": "A capacitor connected to a source; Charge on a plate Q, Potential difference V, Define C and its unit"
+      }
     },
     {
       "number": 4,
       "statement": "Define dielectric constant. Give its mathematical form.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/04-electrostatics/figures/question-relative-permittivity.svg",
+        "alt": "A capacitor with and without dielectric; Same plate geometry, Compare capacitance C and C₀, Define relative permittivity"
+      }
     },
     {
       "number": 5,
       "statement": "How does the capacitance of a capacitor change if the separation between its plates is increased?",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/04-electrostatics/figures/question-gap-increases.svg",
+        "alt": "Parallel plate capacitor; Area and dielectric fixed, Plate spacing increases, Capacitance?"
+      }
     },
     {
       "number": 6,
       "statement": "When will the energy stored in three capacitors be greater?",
       "parts": [
-        { "label": "i", "text": "They are connected in series." },
-        { "label": "ii", "text": "They are connected in parallel." }
-      ]
+        {
+          "label": "i",
+          "text": "They are connected in series."
+        },
+        {
+          "label": "ii",
+          "text": "They are connected in parallel."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/04-electrostatics/figures/question-three-capacitors-energy.svg",
+        "alt": "Three capacitors in two configurations; (i) series, (ii) parallel, Compare at fixed voltage"
+      }
     },
     {
       "number": 7,
       "statement": "What is time constant? Give its definition.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/04-electrostatics/figures/question-time-constant.svg",
+        "alt": "Capacitor discharging through resistor; R and C, Initial charge Q₀, Define time constant"
+      }
     }
   ]
 }

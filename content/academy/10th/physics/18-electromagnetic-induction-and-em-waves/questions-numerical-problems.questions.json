@@ -1,9 +1,44 @@
 {
   "questions": [
-    { "number": 1, "statement": "A coil consisting of 50 tightly wound turns experiences a change in magnetic flux from 0.3 Wb to 0.8 Wb over a time interval of 0.4 s. Determine the average induced electromotive force (e.m.f.) generated in the coil during this time. [Ans: -62.5 V]" },
-    { "number": 2, "statement": "A circular loop of radius 0.2 m and resistance 5 Ω is placed perpendicular to a magnetic field of 0.5 T. If the field drops to zero in 0.1 s, calculate: (a) the induced emf (b) the induced current and its direction (assuming the field points into the page) [Ans: 0.63 V, 0.126 A]" },
-    { "number": 3, "statement": "A transformer has 500 primary turns and 100 secondary turns. If the primary voltage is 220 V, find: (a) secondary voltage (b) is this a step-up or step-down transformer? [Ans: 44 V, Step-down (V_s < V_p)]" },
-    { "number": 4, "statement": "A step-up transformer has a turns ratio of 2:100. If an alternating voltage of 25 V is applied to the primary coil, what will be the secondary voltage? [Ans: 1250 V]" },
-    { "number": 5, "statement": "A step-down transformer has a turns ratio of 100:5. If an A.C voltage of 190 V is applied to the primary coil, what is the voltage across the secondary coil? [Ans: 9.5 V]" }
+    {
+      "number": 1,
+      "statement": "A coil consisting of 50 tightly wound turns experiences a change in magnetic flux from 0.3 Wb to 0.8 Wb over a time interval of 0.4 s. Determine the average induced electromotive force (e.m.f.) generated in the coil during this time. [Ans: -62.5 V]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/numerical-1-flux-change.svg",
+        "alt": "A tightly wound 50-turn coil experiences magnetic flux changing from 0.3 Wb to 0.8 Wb in 0.4 s. Find the average induced electromotive force."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "A circular loop of radius 0.2 m and resistance 5 Ω is placed perpendicular to a magnetic field of 0.5 T. If the field drops to zero in 0.1 s, calculate: (a) the induced emf (b) the induced current and its direction (assuming the field points into the page) [Ans: 0.63 V, 0.126 A]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/numerical-2-circular-loop.svg",
+        "alt": "Front view of a circular loop of radius 0.2 m and resistance 5 ohms. Crosses indicate the initial magnetic field of 0.5 T into the page; it drops to zero in 0.1 s. Find induced emf, current and its direction."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "A transformer has 500 primary turns and 100 secondary turns. If the primary voltage is 220 V, find: (a) secondary voltage (b) is this a step-up or step-down transformer? [Ans: 44 V, Step-down (V_s < V_p)]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/numerical-3-transformer-turns.svg",
+        "alt": "A transformer has 500 primary turns, 100 secondary turns and 220 V primary voltage. Secondary voltage and transformer type are unknown. Winding counts are labelled; the sketch is not to scale."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "A step-up transformer has a turns ratio of 2:100. If an alternating voltage of 25 V is applied to the primary coil, what will be the secondary voltage? [Ans: 1250 V]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/numerical-4-step-up-transformer.svg",
+        "alt": "A step-up transformer has primary to secondary turns ratio 2 to 100, with AC primary voltage 25 V. Secondary voltage is unknown. Winding counts are schematic."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "A step-down transformer has a turns ratio of 100:5. If an A.C voltage of 190 V is applied to the primary coil, what is the voltage across the secondary coil? [Ans: 9.5 V]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/18-electromagnetic-induction-and-em-waves/figures/numerical-5-step-down-transformer.svg",
+        "alt": "A step-down transformer has primary to secondary turns ratio 100 to 5, with AC primary voltage 190 V. Secondary voltage is unknown. Winding counts are schematic."
+      }
+    }
   ]
 }

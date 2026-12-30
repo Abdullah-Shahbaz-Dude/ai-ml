@@ -1,0 +1,13 @@
+---
+title: "Solution"
+---
+
+## Solution
+
+If a security system uses active-low inputs, 1 means normal and 0 indicates a warning. The alarm must be 0 only when both inputs are normal (1), and must become 1 if either input becomes 0.
+
+$$
+X=\overline{A\cdot B}
+$$
+
+NAND expresses exactly this condition, whereas AND would give a high output in normal conditions, and OR would remain high for most combinations. This gate choice depends on the sensor polarity: if sensors instead output 1 on detection, OR would express the corresponding warning condition.

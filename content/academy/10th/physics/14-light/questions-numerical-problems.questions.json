@@ -1,13 +1,76 @@
 {
   "questions": [
-    { "number": 1, "statement": "The speed of light in water is 2.25 × 10⁸ m s⁻¹. Calculate the refractive index of water. [Ans: 1.33]" },
-    { "number": 2, "statement": "A light ray in air (n₁=1.0) strikes a glass surface (n₂=1.5) at an angle of incidence 30°. Find the angle of refraction inside the glass. [Ans: 19.5°]" },
-    { "number": 3, "statement": "A beam of light in air hits a glass slab at an incidence angle of 40°. Find the angle of refraction inside the glass. [Ans: 25°]" },
-    { "number": 4, "statement": "A ray of light travels from air into an unknown liquid. The angle of incidence in air is 45°, and the angle of refraction in the liquid is 30°. Calculate the refractive index of the liquid. [Ans: 1.41]" },
-    { "number": 5, "statement": "A ray of light passes from air into a liquid. The angle of incidence in air is 50°, and the angle of refraction inside the liquid is 32°. Calculate (a) the refractive index of the liquid, (b) the speed of light in the liquid. [Ans: (a) 1.45, (b) 2.08 × 10⁸ m s⁻¹]" },
-    { "number": 6, "statement": "Light travels inside a glass block of refractive index n = 1.6. It strikes the glass-air boundary. Calculate the critical angle for total internal reflection. [Ans: 38.68°]" },
-    { "number": 7, "statement": "An object is placed 15.0 cm in front of a convex mirror, forming a virtual image 7.5 cm behind the mirror. What is the focal length of the mirror? [Ans: -15 cm]" },
-    { "number": 8, "statement": "An object 30 cm tall is located 10.5 cm from a concave mirror with focal length 16 cm. (a) Where is the image located? (b) How high is it? [Ans: (a) -30.6 cm, (b) 87.3 cm]" },
-    { "number": 9, "statement": "An object is placed at 30 cm to the left of a concave lens with focal length -15 cm. Find the image distance and describe the image. [Ans: -30 cm, image is virtual and upright formed on the same side of the object]" }
+    {
+      "number": 1,
+      "statement": "The speed of light in water is 2.25 × 10⁸ m s⁻¹. Calculate the refractive index of water. [Ans: 1.33]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num1.svg",
+        "alt": "Water light speed 2.25 times 10 to the 8 metres per second, index unknown."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "A light ray in air (n₁=1.0) strikes a glass surface (n₂=1.5) at an angle of incidence 30°. Find the angle of refraction inside the glass. [Ans: 19.5°]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num2.svg",
+        "alt": "Air n1=1, glass n2=1.5, incidence 30 degrees, refraction unknown."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "A beam of light in air hits a glass slab at an incidence angle of 40°. Find the angle of refraction inside the glass. [Ans: 25°]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num3.svg",
+        "alt": "Incident ray 40 degrees from air entering glass; glass index unspecified; refraction unknown."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "A ray of light travels from air into an unknown liquid. The angle of incidence in air is 45°, and the angle of refraction in the liquid is 30°. Calculate the refractive index of the liquid. [Ans: 1.41]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num4.svg",
+        "alt": "Air to liquid, incidence 45 degrees, refraction 30 degrees; index unknown."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "A ray of light passes from air into a liquid. The angle of incidence in air is 50°, and the angle of refraction inside the liquid is 32°. Calculate (a) the refractive index of the liquid, (b) the speed of light in the liquid. [Ans: (a) 1.45, (b) 2.08 × 10⁸ m s⁻¹]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num5.svg",
+        "alt": "Air to liquid, incidence 50 degrees and refraction 32 degrees; refractive index and light speed unknown."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "Light travels inside a glass block of refractive index n = 1.6. It strikes the glass-air boundary. Calculate the critical angle for total internal reflection. [Ans: 38.68°]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num6.svg",
+        "alt": "Glass n=1.6 to air; critical angle unknown."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "An object is placed 15.0 cm in front of a convex mirror, forming a virtual image 7.5 cm behind the mirror. What is the focal length of the mirror? [Ans: -15 cm]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num7.svg",
+        "alt": "Convex mirror with real object 15 cm in front and virtual image 7.5 cm behind; focal length unknown."
+      }
+    },
+    {
+      "number": 8,
+      "statement": "An object 30 cm tall is located 10.5 cm from a concave mirror with focal length 16 cm. (a) Where is the image located? (b) How high is it? [Ans: (a) -30.6 cm, (b) 87.3 cm]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num8.svg",
+        "alt": "Object 30 cm tall, 10.5 cm from concave mirror with focal length 16 cm; image distance and height unknown."
+      }
+    },
+    {
+      "number": 9,
+      "statement": "An object is placed at 30 cm to the left of a concave lens with focal length -15 cm. Find the image distance and describe the image. [Ans: -30 cm, image is virtual and upright formed on the same side of the object]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/14-light/figures/q-num9.svg",
+        "alt": "Object 30 cm to left of concave lens, focal length minus 15 cm; image distance unknown."
+      }
+    }
   ]
 }

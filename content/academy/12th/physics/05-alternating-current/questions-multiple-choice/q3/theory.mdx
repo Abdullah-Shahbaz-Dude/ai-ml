@@ -1,8 +1,16 @@
 ---
-title: "Questions Multiple Choice — Question 3 (Theory)"
-description: "Theory notes for question 3."
+title: "RC charging time constant"
+description: "The physical meaning of the RC charging time constant."
 ---
 
 ## Theory
 
-Content coming soon.
+For a resistor and an initially uncharged capacitor connected in series to a constant voltage source, the time constant is $\tau=RC$.
+
+The capacitor voltage rises according to
+
+$$V_C(t)=V_s(1-e^{-t/RC}).$$
+
+After one time constant, $V_C$ reaches about $63.2\%$ of $V_s$. Increasing either $R$ or $C$ increases the charging time. The supply voltage sets the final voltage, not the time constant.
+
+For the given circuit, $\tau=0.5\,\mathrm{ms}$.

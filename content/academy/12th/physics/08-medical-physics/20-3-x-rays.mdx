@@ -6,60 +6,41 @@ order: 103
 
 ## 20.3 X-Rays
 
-The transitions of electrons in the hydrogen or other light elements result in the emission of spectral lines in the infrared, visible or ultraviolet region of electromagnetic spectrum due to small energy differences in the transition levels.
-In heavy atoms, the electrons are assumed to be arranged in concentric shells labelled as K, L, M, N, O, etc. The K-shell being closest to the nucleus, the L-shell next, and so on (Fig. 20.3). The inner shell electrons are tightly bound and large amount of energy is required for their displacement from their normal energy levels. After excitation, when an atom returns to its normal state, photons of larger energy are emitted. Thus transition of inner shell electrons in heavy atoms gives rise to the emission of high energy photons or X-rays. These X-rays consist of series of specific wavelengths or frequencies and hence are called characteristic X-rays. The study of characteristic X-rays spectra has played a very important role in the study of atomic structure and the periodic table of elements (Fig. 20.4).
+![An electron moves to an inner-shell vacancy, emitting a photon equal to the energy-level difference.](/academy/12th/physics/08-medical-physics/figures/xray-transitions.svg)
 
-*(Fig. 20.3: Concentric energy shells)*
+X-rays are photons of electromagnetic radiation with high frequency and relatively short wavelength. They are ionizing radiation, unlike ultrasound. There are two common physical mechanisms that explain their spectra:
 
-*(Fig. 20.4: Electromagnetic spectrum)*
+- **Characteristic X-rays:** when an inner-shell vacancy is filled by an electron from a higher shell, a photon can carry the energy difference $hf=E_i-E_f$. For the K-series, transitions end at the first shell: $K_\alpha$ from L to K, $K_\beta$ from M to K, and $K_\gamma$ from N to K.
+- **Bremsstrahlung:** an electron losing kinetic energy through interaction with a charged system may emit radiation with a continuous distribution of photon energies. In a theoretical energy-conservation calculation, photon energy cannot exceed the incoming electron's kinetic energy.
 
-### Production of X-rays
+These are academic mechanisms, not operating instructions. Radiation-generating equipment must be used only under professional licensing, approved safety systems and institutional protocols.
 
-Fig. 20.5 shows an arrangement of producing X-rays. It consists of a high vacuum tube called X-ray tube. When the cathode is heated by the filament F, it emits electrons which are accelerated towards the anode T. If $V$ is the potential difference between C and T, the $(K.E.)_{\max}$ with which the electron strikes the target is given by
+### Why different tissues appear differently
 
-$$
-(K.E.)_{\max} = Ve \quad \ldots (20.1)
-$$
+![Tissues that attenuate X-rays differently produce different intensities at the detector.](/academy/12th/physics/08-medical-physics/figures/xray-attenuation.svg)
 
-Suppose that these fast moving electrons of energy $Ve$ strike a target made of tungsten or any other heavy element. It is possible that in collision, the electrons in the innermost shells, such as K or L, will be knocked out. Suppose that one of the electrons in the K-shell is removed, thereby producing a vacancy or hole in that shell. The electron from the L-shell jumps to occupy the hole in the K-shell, thereby emitting a photon of energy $hf$, called the $K_{\alpha}$ X-ray given by
+The detected intensity depends on attenuation by matter. In a simple uniform-material model $I=I_0e^{-\mu x}$, where $x$ is thickness and $\mu$ the attenuation coefficient. Materials of different density and composition attenuate photons differently, creating image contrast. A conventional radiograph is a two-dimensional projection of overlapping structures.
 
-$$
-hf_{K_{\alpha}} = E_{L} - E_{K} \quad \ldots (20.2)
-$$
+Clinical experts select and interpret imaging based on the medical question, image quality and radiation protection. The textbook energy calculations below are isolated photon-energy exercises, not guidance about clinical exposure or device settings.
 
-It is also possible that the electron from the M-shell might also jump to occupy the hole in the K-shell. The photons emitted are $K_{\beta}$ X-ray with energies these photons give rise to $K_{\beta}$ X-ray and so on.
+:::practice-question{group="questions-multiple-choice" number="5"}
 
-$$
-hf_{K_{\beta}} = E_{M} - E_{K} \quad \ldots (20.3)
-$$
+:::practice-question{group="questions-multiple-choice" number="8"}
 
-The photons emitted in such transitions i.e., inner shell transitions are called characteristic X-rays, because their energies depend upon the type of target material.
-The holes created in the L and M shells are occupied by transitions of electrons from higher states creating more X-rays. The characteristic X-rays appear as discrete lines on a continuous spectrum as shown in Fig. 20.6.
+:::practice-question{group="questions-short-answer" number="4"}
 
-*(Fig. 20.5: Arrangement for producing X-rays)*
+:::practice-question{group="questions-short-answer" number="8"}
 
-*(Fig. 20.6)*
+:::practice-question{group="questions-constructed-response" number="3"}
 
-### The Continuous X-ray Spectrum
+:::practice-question{group="questions-comprehensive" number="3"}
 
-The continuous spectrum is due to an effect known as bremsstrahlung or braking radiation. When the fast moving electrons bombard the target, they are suddenly slowed down on impact with the target. We know that an accelerating charge emits electromagnetic radiation. Hence, these impacting electrons emit radiation as they are strongly decelerated by the target. Since the rate of deceleration is so large, the emitted radiation correspond to short wavelength and so the bremsstrahlung is in the X-ray region. In the case when the electrons lose all their kinetic energy in the first collision, the entire kinetic energy appears as a X-ray photon of energy $hf_{\max}$ i.e.,
+:::practice-question{group="questions-comprehensive" number="6"}
 
-$$
-(K.E.)_{\max} = h f_{\max}
-$$
+:::practice-question{group="questions-numerical-problems" number="1"}
 
-The wavelength $\lambda_{\min}$ in Fig. 20.6 corresponds to frequency $f_{\max}$. Other electrons do not lose all their energy in the first collision. They may suffer a number of collisions before coming to rest. This will give rise to photons of smaller energy or X-rays of longer wavelength. Thus the continuous spectrum is obtained due to deceleration of impacting electrons.
+:::practice-question{group="questions-numerical-problems" number="2"}
 
-### X-Ray Imaging
+:::practice-question{group="questions-numerical-problems" number="3"}
 
-As X-rays travel through the body, they lose energy because they interact with atoms. This process is called attenuation. X-rays can ionize atoms; it means that they knock out electrons which is how energy is transferred. The intensity of the X-ray beam decreases gradually as it passes through a material. This drop follows an exponential pattern. The formula for this is:
-
-$$
-I = I_{o} xe^{-\mu x}
-$$
-
-where $I_{o}$ = Initial intensity
-$I$ = intensity after passing through material
-$x$ = thickness of the material (in metres)
-$\mu$ = attenuation coefficient (depends on the material and X-ray energy)
-Image intensifiers are used in real-time X-ray imaging (fluoroscopy). They help reduce radiation exposure by brightening the image, making it easier to see. Contrast in X-ray images means how clearly, we can tell different tissues apart. Contrast depends on X-rays energy. Hard X-rays (high energy) are used for bone imaging. Soft X-rays (low energy) are better for soft tissues like the breast. Contrast media are basically special substances like iodine ($Z = 53$) or barium ($Z = 56$) that absorb X-rays well. They are injected or swallowed to highlight certain parts of the body. Since they have high atomic numbers, they increase X-ray absorption and make tissues stand out more clearly.
+:::practice-question{group="questions-numerical-problems" number="4"}

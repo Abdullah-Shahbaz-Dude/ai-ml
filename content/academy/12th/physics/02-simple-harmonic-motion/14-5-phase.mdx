@@ -6,55 +6,19 @@ order: 105
 
 ## 14.5 Phase
 
-**The angle $\theta = \omega t$ which specifies the displacements $x$ as well as the direction of motion of the point oscillating S.H.M. is called phase.**
+![Three oscillations differ only in their initial phase.](/academy/12th/physics/02-simple-harmonic-motion/figures/phase-comparison.svg)
 
-Phase is the quantity which shows the state of motion of an oscillator. In circular motion, the displacement of the projection of the body moving in a circle, executing S.H.M. on the diameter of the circle, is given by: $x = x_{o}\cos\theta$
+Two oscillators with the same amplitude and period may start at different points in their cycles. Their **phase** tells where each one is in its cycle.
 
-or $x = x_{o}\cos(\omega t + 180^{\circ}) \quad \ldots (14.17)$
+$$x=A\cos(\omega t+\phi).$$
 
-Where $x$ is instantaneous displacement, $x_{o}$ is maximum displacement; $\omega$ is the angular velocity its graphical representation is shown in Fig. 14.8 (a). The general way of showing this equation is:
+The quantity $\omega t+\phi$ is the instantaneous phase; $\phi$ is its initial value. At $t=0$, phase zero starts at the positive extreme, $\pi/2$ at equilibrium moving in the negative direction, and $\pi$ at the negative extreme. Two equal-frequency oscillations are in phase if their phase difference is an integer multiple of $2\pi$. A difference of $\pi$ makes them opposite in phase.
 
-$$
-x = x_{o}\cos(\omega t + \phi) \quad \ldots (14.18)
-$$
+$$v=-A\omega\sin(\omega t+\phi),\quad a=-A\omega^2\cos(\omega t+\phi).$$
 
-The time varying quantity $(\omega t + \phi)$, is called the phase of the motion. It describes the state of motion at a given time. The constant $\phi$ is called the phase constant (or phase angle). The value of the $\phi$ depends on displacement and velocity of the particle at $t = 0$.
+Phase helps describe synchronization, interference and timing.
 
-The quantity $\phi$ represents the phase difference between the states of motion of two oscillators. Let us explain, with the help of graph plotted between $x$ and $t$.
-
-If $\phi = 0^{\circ}$, then Eq. (14.18) becomes:
-
-$x = x_{o}\cos\omega t$
-
-Putting $t = 0, T/4, T/2, 3T/4, \dots$, we obtain a graph, as shown in Fig. 14.8 (a). This graph shown that;
-
-at $t = 0, T/2$ and $T$ (corresponding to $\theta = 0, \pi$ and $2\pi$), the point is at the extreme positions. At $t = T/4$ and $3T/4$ (corresponding to $\theta = \pi/2$ and $3\pi/2$), the point is at mean position.
-
-*(Fig. 14.8 (a): Graph of $x = x_{o} \cos(\omega t + \phi)$ for $\phi = 0^{\circ}$)*
-
-If $\phi = 90^{\circ}$, then Eq. (14.18) becomes:
-
-$x = x_{o}\cos(\omega t + 90^{\circ})$
-
-Putting $t = 0, T/4, T/2, 3T/4, T, \dots$, we obtain graph, as shown in Fig. 14.8 (b). This graph shows that;
-
-at $t = 0, T/2$ and $T$ (corresponding to $\theta = 0, \pi$ and $2\pi$), the point is at mean positions.
-
-At $t = T/4$ and $3T/4$ (corresponding to $\theta = \pi/2$ and $3\pi/2$), the point is at extreme position.
-
-*(Fig. 14.8 (b): Graph of $x = x_{o} \cos(\omega t + \phi)$ for $\phi = 90^{\circ}$)*
-
-If $\phi = 180^{\circ}$, then Eq. (14.18) becomes:
-
-$x = x_{o}\cos(\omega t + 180^{\circ})$
-
-Putting $t = 0, T/4, T/2, 3T/4, T, \dots$, we obtain a graph, as shown in Fig. 14.8 (c). It can be noted that:
-
-When the phase difference between two oscillating systems is $180^{\circ}$, they are said to be oscillating out of phase.
-
-When phase difference between oscillating systems is $0^{\circ}$ or $360^{\circ}$, they are said to be oscillating in phase.
-
-*(Fig. 14.8 (c): Graph of $x = x_{o} \cos(\omega t + \phi)$ for $\phi = 180^{\circ}$)*
+:::practice-question{group="questions-comprehensive" number="6"}
 
 ### Example 14.4
 
@@ -66,46 +30,16 @@ A $0.5\,\mathrm{kg}$ mass is attached to a spring with a spring constant of $200
 
 (c) Acceleration at $t = 0.5\,\mathrm{s}$
 
+:::question-visual{src="/academy/12th/physics/02-simple-harmonic-motion/figures/question-example-14-4.svg" alt="Example 14.4: oscillator setup; given and unknown quantities."}
+
 **Solution**
 
-Mass $m = 0.5\,\mathrm{kg}$
+The mass is initially displaced positively and released from rest, so $\phi=0$. Then $\omega=\sqrt{200/0.5}=20\,\mathrm{rad\,s^{-1}}$. At $t=0.5\,\mathrm s$, $\omega t=10$ **radians**.
 
-Spring constant $k = 200\,\mathrm{N\,m^{-1}}$
+$$x=0.2\cos10\approx-0.1678\,\mathrm m.$$
 
-Amplitude $x_{o} = 0.2\,\mathrm{m}$
+$$v=-0.2(20)\sin10\approx+2.176\,\mathrm{m\,s^{-1}}.$$
 
-Angular frequency $\omega = ?$
+$$a=-400x\approx+67.13\,\mathrm{m\,s^{-2}}.$$
 
-$\omega = \sqrt{\dfrac{k}{m}} = \sqrt{\dfrac{200\,\mathrm{N\,m^{-1}}}{0.5\,\mathrm{kg}}} = 20\,\mathrm{rad\,s^{-1}}$
-
-(a) Displacement at $t = 0.5\,\mathrm{s}$
-
-$x(t) = x_{o}\cos(\omega t)$
-
-$= 0.2 \cos(20 \times 0.5)$
-
-$= 0.2 \cos(10)$
-
-$= 0.2 \times 0.839$
-
-$= 0.168\,\mathrm{m}$
-
-(b) Velocity at $t = 0.5\,\mathrm{s}$
-
-$v(t) = x_{o}\omega\sin(\omega t)$
-
-$= 0.2 \times 20 \sin(20 \times 0.5)$
-
-$= 4 \sin(10)$
-
-$v(t) = 4 \times 0.544 = 2.176\,\mathrm{m\,s^{-1}}$
-
-(c) Acceleration at $t = 0.5\,\mathrm{s}$
-
-$a(t) = -x_{o}\omega^{2}\cos(\omega t)$
-
-$= -0.2 \times (20)^{2} \cos(20 \times 0.5)$
-
-$= -80 \cos(10) = -80(0.8391)$
-
-$a(t) = -67.12\,\mathrm{m\,s^{-2}}$
+The printed values for displacement and acceleration have sign errors. The acceleration must point toward equilibrium when displacement is negative.

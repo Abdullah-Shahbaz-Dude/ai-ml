@@ -3,58 +3,110 @@
     {
       "number": 1,
       "statement": "A photon has wavelength $350\\,\\mathrm{nm}$. What is its energy in joules and also in $\\mathrm{eV}$?",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-photon-350nm.svg",
+        "alt": "A photon of ultraviolet wavelength; λ = 350 nm, Energy in J and eV?"
+      }
     },
     {
       "number": 2,
       "statement": "A certain atom has a separation in energy of $3 \\times 10^{-19}\\,\\mathrm{J}$ between two of its energy levels. What frequency photon is required to make the atom change from the lower state to higher state?",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-atomic-gap-frequency.svg",
+        "alt": "Two atomic energy levels; ΔE = 3 × 10⁻¹⁹ J, Required photon frequency?"
+      }
     },
     {
       "number": 3,
       "statement": "What is the wavelength of photon with an energy of $10 \\times 10^{-19}\\,\\mathrm{J}$? ($124\\,\\mathrm{nm}$)",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-photon-energy-10e-19.svg",
+        "alt": "Given photon energy; E = 10 × 10⁻¹⁹ J, Find wavelength"
+      }
     },
     {
       "number": 4,
       "statement": "Calculate the threshold frequency for sodium metal whose work function is $2.28\\,\\mathrm{eV}$ and the value of $h$ is $6.63 \\times 10^{-34}\\,\\mathrm{J\\,s}$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-sodium-threshold.svg",
+        "alt": "Sodium photoelectric threshold; φ = 2.28 eV, h = 6.63 × 10⁻³⁴ J s, Threshold frequency?"
+      }
     },
     {
       "number": 5,
       "statement": "What can be the longest wavelength for photoelectric emission from tungsten if its work function is $4.54\\,\\mathrm{eV}$.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-tungsten-longest-wave.svg",
+        "alt": "Tungsten threshold wavelength; φ = 4.54 eV, Longest wavelength causing emission?"
+      }
     },
     {
       "number": 6,
       "statement": "An electron is accelerated in an evacuated tube from rest through a potential difference of $550\\,\\mathrm{V}$. What will be its final momentum? Calculate the wavelength associate with this electron.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-electron-550v.svg",
+        "alt": "Electron gains energy from potential difference; V = 550 V, Initially at rest, Final momentum and wavelength?"
+      }
     },
     {
       "number": 7,
       "statement": "The position of a free electron is determined with an uncertainty of $10^{-7}\\,\\mathrm{m}$. What is the uncertainty in its velocity? What would be the position of an electron after one second?",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-electron-position-uncertainty.svg",
+        "alt": "Electron localized within uncertainty; Δx = 10⁻⁷ m, Electron mass mₑ, Δv and position after 1 s?"
+      }
     },
     {
       "number": 8,
       "statement": "A stationary nickel nucleus of mass $9.95 \\times 10^{-26}\\,\\mathrm{kg}$ emits a photon of energy $1.17\\,\\mathrm{MeV}$. Find:",
       "parts": [
-        { "label": "i", "text": "the wavelength of the photon and its momentum." },
-        { "label": "ii", "text": "the speed of the nucleus after the emission of photon." }
-      ]
+        {
+          "label": "i",
+          "text": "the wavelength of the photon and its momentum."
+        },
+        {
+          "label": "ii",
+          "text": "the speed of the nucleus after the emission of photon."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-nickel-photon-recoil.svg",
+        "alt": "A stationary nucleus emits one photon; Nucleus mass = 9.95 × 10⁻²⁶ kg, Photon energy = 1.17 MeV, Wavelength, momentum and recoil speed?"
+      }
     },
     {
       "number": 9,
       "statement": "The work function of a metal is $3.5\\,\\mathrm{eV}$. Light of wavelength $450\\,\\mathrm{nm}$ is incident on the surface. Find out whether electrons will be emitted by the photoelectric effect, from the surface.",
-      "parts": []
+      "parts": [],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-photoelectric-no-emission.svg",
+        "alt": "Light on a metal; φ = 3.5 eV, λ = 450 nm, Will electrons be emitted?"
+      }
     },
     {
       "number": 10,
       "statement": "A $90\\,\\mathrm{keV}$ X-ray photon is fired at a carbon target and Compton scattering occurs. Find the wavelength of the incident photon and the wavelength of the scattered photon for scattering angle of",
       "parts": [
-        { "label": "a", "text": "$30^{\\circ}$" },
-        { "label": "b", "text": "$60^{\\circ}$." }
-      ]
+        {
+          "label": "a",
+          "text": "$30^{\\circ}$"
+        },
+        {
+          "label": "b",
+          "text": "$60^{\\circ}$."
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/06-quantum-physics/figures/question-xray-90kev.svg",
+        "alt": "Compton scattering at two angles; Incident photon energy 90 keV, (a) θ = 30°; (b) θ = 60°, Incident and scattered λ?"
+      }
     }
   ]
 }

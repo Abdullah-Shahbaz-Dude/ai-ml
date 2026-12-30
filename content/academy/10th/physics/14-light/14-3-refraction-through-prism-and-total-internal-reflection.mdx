@@ -1,57 +1,86 @@
 ---
 title: "Refraction Through a Prism and Total Internal Reflection"
-description: "Prism refraction, critical angle, total internal reflection, and solved example."
+description: "Explore two refractions, critical incidence and the total reflection condition."
 order: 1403
 ---
 
-## 14.3 Refraction Through Prism
+## Refraction through Prism and Total Internal Reflection (14.2 continued)
 
-A prism is a transparent optical object with at least two polished plane surfaces inclined towards each other. In the case of a triangular prism, light passing through it does not emerge parallel to its original path but instead changes direction.
+### A slab versus a prism
 
-When an incident ray strikes the prism, it bends towards the normal as it enters and bends again as it exits. The emergent ray is not parallel to the incident ray but is deviated by an angle D, known as the **angle of deviation**.
+Light can bend at entry into glass and bend again at exit. In a parallel-sided glass block in air, the emergent ray is parallel to its original direction but displaced sideways. In a prism, the two faces are not parallel and the final ray is generally deviated.
 
-## Total Internal Reflection
 
-When a light ray is incident at a boundary between two different media, it splits into reflected and refracted rays. If the angle of incidence increases, the angle of refraction also increases. At a particular angle, the refracted ray no longer enters the second medium but travels along the boundary. This angle is called the **critical angle**.
 
-> The angle of incidence for which the angle of refraction is 90° is called the critical angle.
+![A parallel slab shifts the direction path laterally and a prism causes overall angular deviation](/academy/10th/physics/14-light/figures/slab-prism.svg)
 
-If the angle of incidence is increased beyond the critical angle, the light ray reflects entirely back into the same medium. This phenomenon is called **total internal reflection**.
+The angle between the extended incident direction and the emergent direction is the angle of deviation. A prism can also separate colours because the indices depend on wavelength; we return to this in Section 14.8.
 
-### Derivation of Formula
+### Discovering total internal reflection
 
-From Snell's law:
+Start with light travelling inside a higher-index material toward air. At a small incidence angle, part of the light refracts out. As incidence increases, the angle of refraction grows. At one special incidence angle, the transmitted ray is directed along the boundary.
 
-```
-n₁ sin i = n₂ sin r
-```
 
-At the critical angle, i = C and r = 90°, so sin r = 1:
 
-```
-n sin C = 1
-n = 1 / sin C
-```
+![Below critical incidence transmission occurs, at critical incidence transmitted ray grazes surface, above it reflection remains inside](/academy/10th/physics/14-light/figures/tir-three-cases.svg)
+
+**Critical angle** $C$ is the incidence angle for which the transmitted ray would have a refraction angle of $90^\circ$. For larger incidence angles there is no propagating transmitted ray across the boundary: total internal reflection occurs.
+
+Both conditions are needed:
+
+- Light travels from a higher refractive index to a lower index.
+- Its incidence angle exceeds the critical angle.
+
+
+
+:::practice-question{group="questions-multiple-choice" number="3"}
+
+
+:::practice-question{group="questions-constructed-response" number="3"}
+
+
+:::practice-question{group="questions-comprehensive" number="2"}
+
+### Derive the critical angle
+
+At the critical incidence use Snell's law with $i=C$, $r=90^\circ$:
+
+$$
+n_1\sin C=n_2\sin90^\circ=n_2
+$$
+
+$$
+\boxed{\sin C=\frac{n_2}{n_1}},\qquad C=\sin^{-1}\left(\frac{n_2}{n_1}\right)
+$$
+
+For a material with refractive index $n$ meeting air ($n_2\approx1$),
+
+$$
+\boxed{n=\frac1{\sin C}}
+$$
+
+This simplified expression is not the general formula for arbitrary pairs of media.
+
+
+
+:::practice-question{group="questions-comprehensive" number="3"}
+
+### Experiments with transparent blocks
+
+In class, a teacher can use a ray box, protractor, paper and transparent rectangular, triangular and semicircular blocks to trace rays and compare incidence and refraction angles. Use the normal at each boundary. For a semicircular block, a ray directed radially through its curved face meets that face normally, allowing refraction and total internal reflection to be studied at the flat face. Never direct a light beam into an eye.
 
 ### Example 14.3
 
-Find the critical angle for water. The refractive index of water is 1.33.
+Find the value of the critical angle for water (refracted angle = 90°). The refractive index of water is 1.33 and that of air is 1.
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/14-light/figures/q-example-14-3.svg" alt="Water n=1.33 to air n=1, critical incidence unknown and grazing refracted angle 90 degrees."}
 
-```
-C = sin⁻¹(1 / 1.33) = sin⁻¹(0.752) = 48.8°
-```
+**Solution**
 
-### Table: Refractive Index, Speed of Light, and Critical Angle
+$$
+C=\sin^{-1}\left(\frac1{1.33}\right)\approx\boxed{48.8^\circ}
+$$
 
-| Medium | Refractive Index | Speed of Light (× 10⁸ m s⁻¹) | Critical Angle |
-| :--- | :--- | :--- | :--- |
-| Diamond | 2.42 | 1.25 | 24.4° |
-| Glass (flint) | 1.66 | 1.81 | 37.0° |
-| Glass (crown) | 1.52 | 2.01 | 41.2° |
-| Perspex | 1.49 | 2.00 | 42.0° |
-| Water | 1.33 | 2.25 | 48.8° |
-| Ice | 1.31 | 2.30 | 49.8° |
-| Air | 1.00 | 2.99 | 88.6° |
-| Vacuum | 1.00 | 3.00 | 90.0° |
+
+
+:::practice-question{group="questions-numerical-problems" number="6"}

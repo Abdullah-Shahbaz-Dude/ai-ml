@@ -5,4 +5,12 @@ description: "Worked solution for question 2."
 
 ## Solution
 
-### Question\n\nExplain the behaviour of an inductor is an AC circuit. Derive the expression for inductive reactance and explain why current lags behind the voltage by $90^{\circ}$ or $\pi/2$ rad.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+The terminal voltage of an ideal inductor in the passive sign convention is $v=L\,di/dt$. For $i=I_0\sin\omega t$,
+
+$$v=\omega LI_0\cos\omega t=V_0\sin(\omega t+\pi/2).$$
+
+Voltage leads current by 90°, hence current lags voltage. The ratio of magnitudes is
+
+$$X_L=V_0/I_0=\omega L=2\pi fL.$$
+
+The same ratio applies to rms values, and the ideal inductor consumes zero net average power.

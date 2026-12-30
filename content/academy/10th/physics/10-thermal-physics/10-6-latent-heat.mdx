@@ -1,49 +1,92 @@
 ---
 title: "Latent Heat"
-description: "Latent heat of fusion and vaporization, experiments, and a solved example."
+description: "Understand constant-temperature phase changes, calculate latent heat and interpret experiments."
 order: 1006
 ---
 
-## 10.6 Latent Heat
+## 10.5 Latent Heat
 
-Latent heat is the heat energy required to change the state of a substance without changing its temperature. This heat is used to break or form bonds between particles instead of increasing their movement.
+Heating ice at its melting point does not immediately warm it. Where does the supplied energy go? It changes the particle arrangement from solid to liquid. At the boiling point the energy similarly changes liquid into gas.
 
-### Latent Heat of Fusion
+**Latent heat** is energy transferred during a change of state without a temperature change for a pure substance at fixed pressure. Specific latent heat $L$ is the energy per kilogram.
 
-Latent heat of fusion is the heat energy required to convert 1 kg of a solid into a liquid at its melting point while keeping the temperature constant. When a solid melts into a liquid, it absorbs heat without a rise in temperature. This heat is used to break the strong bonds between solid particles, allowing them to move more freely as a liquid.
+$$
+Q=mL
+$$
 
-```
-Q = m L_f
-```
+The unit of $L$ is $\mathrm{J\,kg^{-1}}$.
 
-where L_f is the latent heat of fusion, Q is heat energy, and m is mass.
 
-Ice at 0 °C absorbs heat but remains at 0 °C until it completely melts into water. The latent heat of fusion of ice is 3.36 × 10⁵ J kg⁻¹.
+
+:::practice-question{group="questions-constructed-response" number="4"}
+
+
+:::practice-question{group="questions-comprehensive" number="3"}
+
+### Specific latent heat of fusion
+
+Specific latent heat of fusion $L_f$ is the energy required to change one kilogram of solid into liquid at melting temperature. For ice, the textbook uses $L_f=3.36\times10^5\,\mathrm{J\,kg^{-1}}$.
+
+$$
+\boxed{Q=mL_f}
+$$
+
+During freezing, the same magnitude of energy is released for the reverse process.
+
+
+
+:::practice-question{group="questions-short-answer" number="2"}
 
 ### Example 10.2
 
 How much heat is required to melt 600 g of ice at 0 °C into water at 0 °C? (Latent heat of fusion of ice = 3.36 × 10⁵ J kg⁻¹)
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/10-thermal-physics/figures/q-example-10-2.svg" alt="600 g of ice at zero degrees Celsius melting to water at the same temperature, with latent heat given and total heat unknown."}
 
-```
-m = 600 g = 0.600 kg
-L_f = 3.36 × 10⁵ J kg⁻¹
-Q = m × L_f
-Q = 0.600 × 3.36 × 10⁵
-Q = 201,600 J = 201.6 kJ
-```
+**Solution**
 
-### Experiment to Determine Latent Heat of Fusion
+Convert $m=0.600\,\mathrm{kg}$.
 
-This involves placing small ice pieces in a beaker over a stand, suspending a thermometer to measure temperature. Heating the beaker causes the ice to melt, keeping the mixture at 0 °C until all ice melts. Note the time taken for complete melting. Further heating causes water temperature to rise from 0 °C to 100 °C. Record the time for this increase. Plot a temperature-time graph and calculate the latent heat of fusion of ice using collected data.
+$$
+Q=mL_f=0.600(3.36\times10^5)=201600\,\mathrm J
+=\boxed{201.6\,\mathrm{kJ}}
+$$
 
-### Latent Heat of Vaporization
 
-Latent heat of vaporization is the heat energy needed to change 1 kg of a liquid into gas at its boiling point without changing the temperature. When a liquid changes into gas, it absorbs heat, but its temperature remains constant until the entire liquid has evaporated. This heat is used to break the bonds between liquid molecules, allowing them to escape as gas.
 
-```
-Q = m L_v
-```
+:::practice-question{group="questions-numerical-problems" number="6"}
 
-where L_v is the latent heat of vaporization. The latent heat of vaporization of water is 2.26 × 10⁶ J kg⁻¹.
+### Specific latent heat of vaporization
+
+Specific latent heat of vaporization $L_v$ is the energy needed to change one kilogram of liquid to gas at its boiling point. For water, the textbook value is $2.26\times10^6\,\mathrm{J\,kg^{-1}}$.
+
+$$
+\boxed{Q=mL_v}
+$$
+
+The temperature stays approximately constant during boiling at fixed pressure, provided liquid and vapour coexist.
+
+
+
+:::practice-question{group="questions-short-answer" number="5"}
+
+
+:::practice-question{group="questions-numerical-problems" number="7"}
+
+### Experiment: discover the flat parts of the heating curve
+
+A teacher can heat ice in a beaker, monitor temperature and record elapsed time. The temperature first increases to 0 °C, then remains approximately constant while the ice melts. Once all ice melts, water warms to 100 °C at normal atmospheric pressure. Continued heating produces another plateau as water changes to steam.
+
+
+
+![Idealized temperature versus time curve with plateaus at melting and boiling](/academy/10th/physics/10-thermal-physics/figures/heating-curve.svg)
+
+At approximately constant absorbed power $P$, energy transferred over time $\Delta t$ is $Q=P\Delta t$. Estimate the latent heat from a plateau:
+
+$$
+L_f=\frac{P\Delta t_f}{m},\qquad L_v=\frac{P\Delta t_v}{m}
+$$
+
+An actual experiment also has heat losses to the surroundings and energy absorbed by the apparatus. If using electrical input power, the absorbed power needs correction for these losses. The boiling plateau is usually much longer for equal mass and absorbed power because water's vaporization latent heat is much greater than its fusion latent heat. This second plateau measures **vaporization**, not fusion, correcting the wording beneath textbook Figure 10.13.
+
+The diagram is schematic, not a measured data set. Hot liquids and steam are hazardous; experiments should only be conducted under teacher supervision.

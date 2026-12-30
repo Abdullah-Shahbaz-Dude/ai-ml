@@ -1,11 +1,60 @@
 {
   "questions": [
-    { "number": 1, "statement": "A metal rod of length 1 m expands by 0.02 m when heated from 20 °C to 120 °C. Calculate its coefficient of linear expansion. [Ans: 2.0 × 10⁻⁴ K⁻¹]" },
-    { "number": 2, "statement": "A container holds 1 litre of water at 20 °C. What will be its volume at 80 °C, assuming water's coefficient of volume expansion is 2.1 × 10⁻⁴ per °C? [Ans: 1012.6 cm³]" },
-    { "number": 3, "statement": "A steel rod initially measures 2 m at 20 °C. If its coefficient of linear expansion is 1.2 × 10⁻⁵ °C⁻¹, what will be its length at 100 °C? [Ans: 2.002 m]" },
-    { "number": 4, "statement": "A steel bridge expands by 5 cm on a hot summer day. If the bridge originally spanned 100 m, what is the temperature change? [Ans: 41.67 °C]" },
-    { "number": 5, "statement": "How much heat is required to raise the temperature of a 2 kg iron bar from 20 °C to 100 °C, given that the specific heat capacity of iron is 450 J kg⁻¹ K⁻¹? [Ans: 72 kJ]" },
-    { "number": 6, "statement": "How much heat is required to melt 500 g of ice at 0 °C into water at 0 °C? (Latent heat of fusion of ice = 3.36 × 10⁵ J kg⁻¹) [Ans: 168 kJ]" },
-    { "number": 7, "statement": "Calculate the heat required to completely vaporize 1 kg of water at 100 °C. (Latent heat of vaporization of water = 2.26 × 10⁶ J kg⁻¹) [Ans: 2.26 MJ]" }
+    {
+      "number": 1,
+      "statement": "A metal rod of length 1 m expands by 0.02 m when heated from 20 °C to 120 °C. Calculate its coefficient of linear expansion. [Ans: 2.0 × 10⁻⁴ K⁻¹]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/10-thermal-physics/figures/q-num1.svg",
+        "alt": "Metal rod initially 1 m at 20 degrees Celsius, heated to 120 degrees with 0.02 m extra length; coefficient unknown."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "A container holds 1 litre of water at 20 °C. What will be its volume at 80 °C, assuming water's coefficient of volume expansion is 2.1 × 10⁻⁴ per °C? [Ans: 1012.6 cm³]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/10-thermal-physics/figures/q-num2.svg",
+        "alt": "1 litre of water at 20 degrees Celsius, heated to 80 degrees, given volume coefficient; final volume unknown."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "A steel rod initially measures 2 m at 20 °C. If its coefficient of linear expansion is 1.2 × 10⁻⁵ °C⁻¹, what will be its length at 100 °C? [Ans: 2.002 m]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/10-thermal-physics/figures/q-num3.svg",
+        "alt": "2 m steel rod at 20 degrees Celsius, heated to 100 degrees, coefficient given; new length unknown."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "A steel bridge expands by 5 cm on a hot summer day. If the bridge originally spanned 100 m, what is the temperature change? [Ans: 41.67 °C]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/10-thermal-physics/figures/q-num4.svg",
+        "alt": "100 m steel bridge expands by 5 cm; temperature increase unknown."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "How much heat is required to raise the temperature of a 2 kg iron bar from 20 °C to 100 °C, given that the specific heat capacity of iron is 450 J kg⁻¹ K⁻¹? [Ans: 72 kJ]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/10-thermal-physics/figures/q-num5.svg",
+        "alt": "2 kg iron from 20 to 100 degrees Celsius, c is 450 joules per kilogram kelvin, heat unknown."
+      }
+    },
+    {
+      "number": 6,
+      "statement": "How much heat is required to melt 500 g of ice at 0 °C into water at 0 °C? (Latent heat of fusion of ice = 3.36 × 10⁵ J kg⁻¹) [Ans: 168 kJ]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/10-thermal-physics/figures/q-num6.svg",
+        "alt": "500 g ice melts at zero degrees; fusion latent heat given, heat unknown."
+      }
+    },
+    {
+      "number": 7,
+      "statement": "Calculate the heat required to completely vaporize 1 kg of water at 100 °C. (Latent heat of vaporization of water = 2.26 × 10⁶ J kg⁻¹) [Ans: 2.26 MJ]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/10-thermal-physics/figures/q-num7.svg",
+        "alt": "1 kg liquid water becomes vapour at 100 degrees; vaporization latent heat given, heat unknown."
+      }
+    }
   ]
 }

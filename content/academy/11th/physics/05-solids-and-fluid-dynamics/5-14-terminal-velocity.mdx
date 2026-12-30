@@ -6,6 +6,10 @@ order: 514
 
 ## 5.14 Terminal Velocity
 
+![Terminal speed. Gravity. Buoyancy + drag. Balanced forces at constant speed](/academy/11th/physics/05-solids-and-fluid-dynamics/figures/theory-14.svg)
+
+Terminal speed is reached when the net vertical force is zero. Include both buoyancy and drag. The Stokes formula applies to a small sphere at low Reynolds number; it cannot reliably predict the speed of a larger raindrop.
+
 Consider a water droplet having radius $r$ such as that of fog falling vertically, the air drag on the water droplet increases with speed. The droplet accelerates rapidly under the over powering force of gravity which pulls the droplet rapidly downward due to force of gravity. However, the upward drag force on it increases as the speed of the droplet increases. The net force on the droplet is:
 
 $$
@@ -36,7 +40,9 @@ $$
 
 A tiny water droplet of radius $0.010\,\mathrm{cm}$ descends through air from a high building. Calculate its terminal velocity. Given that $\eta$ for air $= 19 \times 10^{-6}\,\mathrm{kg\,m^{-1}\,s^{-1}}$ and density of water $\rho = 1000\,\mathrm{kg\,m^{-3}}$.
 
-**Solution:**
+:::question-visual{src="/academy/11th/physics/05-solids-and-fluid-dynamics/figures/example-5.svg" alt="Tiny droplet in air. r = 0.010 cm. η = 19 × 10⁻⁶ Pa·s. Density 1000 kg/m³; Stokes speed ?"}
+
+**Solution**
 
 $r = 1.0 \times 10^{-4}\,\mathrm{m}$, $\rho = 1000\,\mathrm{kg\,m^{-3}}$, $\eta = 19 \times 10^{-6}\,\mathrm{kg\,m^{-1}\,s^{-1}}$
 
@@ -49,3 +55,8 @@ $$
 $$
 \text{Terminal velocity} = 1.1\,\mathrm{m\,s^{-1}}
 $$
+
+**Model caution:** the example uses the textbook Stokes formula. At the predicted speed, its Reynolds number is not much smaller than one, so the numerical result is a model estimate, not a precise real-world terminal speed.
+
+
+:::practice-question{group="questions-numerical-problems" number="8"}

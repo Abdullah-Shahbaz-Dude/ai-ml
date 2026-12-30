@@ -8,13 +8,15 @@ order: 103
 
 ### Mass Attached to An Elastic Spring
 
+![The extension x is measured from equilibrium, while the spring force points back toward equilibrium.](/academy/12th/physics/02-simple-harmonic-motion/figures/spring-mass-oscillation.svg)
+
 Consider a body of mass '$m$' attached with a spring of spring constant '$k$' lying on smooth horizontal surface (Fig. 14.2). Initially the body is at rest position O called mean position. Now we apply some force $F$ on the body and we displace the body from O to A through displacement $x$ towards right. According to Hooke's law, the applied force is proportional to displacement, i.e.;
 
 $$
 F \propto x \quad \text{or} \quad F = kx \quad \ldots (14.1)
 $$
 
-The spring will exert the force on the body due to elastic restoring force at the same time which is equal in magnitude and opposite in direction to the applied force.
+When the mass is held at a fixed extension, the spring force is equal and opposite to the applied force. After release, the spring force accelerates the mass.
 
 $$
 F = -kx \quad \ldots (14.2)
@@ -28,7 +30,7 @@ $$
 F = ma \quad \ldots (14.3)
 $$
 
-*(Fig. 14.2: Mass attached with spring performing S.H.M)*
+
 
 Comparing Eqs. (14.2) and (14.3), we have
 
@@ -99,9 +101,15 @@ $$
 > Real world applications that utilize S.H.M principle include:
 > - Pendulum clocks, musical instruments, and vehicle suspension system etc.
 
+:::practice-question{group="questions-comprehensive" number="1"}
+
+:::practice-question{group="questions-numerical-problems" number="2"}
+
 ### Example 14.1
 
 A particle executing simple harmonic motion has an angular frequency of $2\,\mathrm{rad\,s^{-1}}$. Determine its frequency and time period.
+
+:::question-visual{src="/academy/12th/physics/02-simple-harmonic-motion/figures/question-example-14-1.svg" alt="Particle in SHM; given and unknown quantities."}
 
 **Solution**
 
@@ -127,7 +135,7 @@ $T = \pi$
 
 $T \approx 3.14\,\mathrm{s}$
 
-The frequency is approximately $0.318\,\mathrm{Hz}$, and the time period is approximately $3$ seconds.
+The frequency is approximately $0.318\,\mathrm{Hz}$ and the time period is approximately $3.14\,\mathrm{s}$.
 
 **Interesting Information**
 
@@ -135,11 +143,13 @@ The frequency is approximately $0.318\,\mathrm{Hz}$, and the time period is appr
 
 ### Simple Pendulum
 
+![The pendulum weight has a tangential component that acts toward equilibrium.](/academy/12th/physics/02-simple-harmonic-motion/figures/pendulum-force-components.svg)
+
 A simple pendulum consists of a small heavy solid bob of mass $m$ suspended from a rigid support through a light inextensible string of certain length.
 
 When the pendulum is displaced from its mean position O through an angle to the extreme position P and released, then a restoring force acts on the pendulum towards the mean position. Due to this restoring force, the pendulum starts oscillation and to and fro under the action of gravity along a curved path about the mean position O (Fig. 14.3-b).
 
-At extreme position P, the weight of the body makes an angle $\theta$ with the direction of the string. We can resolve weight into its rectangular components. As the pendulum has no motion along the direction of the string, therefore, the component $mg\cos\theta$ and tension $T$ are along the same line but in opposite direction, so they cancels the effects of each other. The component $mg\sin\theta$ provides the necessary restoring force towards mean position and is responsible for the motion of simple pendulum. Thus:
+At extreme position P, the weight of the body makes an angle $\theta$ with the direction of the string. We can resolve weight into its rectangular components. The radial component $mg\cos\theta$ and string tension act along the string. Their difference supplies centripetal acceleration during motion; only at a turning point do they balance. The component $mg\sin\theta$ provides the necessary restoring force towards mean position and is responsible for the motion of simple pendulum. Thus:
 
 $$
 F = -mg\sin\theta
@@ -165,7 +175,7 @@ $$
 
 **Brain teaser**
 
-> All vibrating bodies produce sound. Why a vibrating simple pendulum does not produce sound?
+> A slowly vibrating pendulum does not normally produce audible sound because its vibration frequency is far below the typical human hearing range.
 
 If the angle of the simple pendulum is small then the $\sin\theta$ can be replaced by the angle ($\theta$) itself, expressed in radians. That is, for small angles:
 
@@ -235,7 +245,7 @@ $$
 T = \frac{1}{f} = 2\pi\sqrt{\frac{\ell}{g}} \quad \ldots (14.10)
 $$
 
-*(Table 14.1: Values of $\theta$ and $\sin\theta$ for small angle)*
+For example, at $5^\circ$, $\theta\approx0.08727$ radians and $\sin\theta\approx0.08716$; at $10^\circ$, they are approximately $0.17453$ and $0.17365$.
 
 **Brain teaser**
 
@@ -245,9 +255,15 @@ $$
 
 > Pendulum is derived from Latin word Pendulus means hanging.
 
-The above expression shows that the time period of simple pendulum is directly proportional to the square root of the length of the string and inversely proportional to the square root of acceleration due to gravity. The time period of motion of the pendulum is independent of the mass $m$ of the bob and amplitude.
+The above expression shows that the time period of simple pendulum is directly proportional to the square root of the length of the string and inversely proportional to the square root of acceleration due to gravity. For small-angle oscillations, the period is independent of the mass $m$ of the bob and approximately independent of amplitude.
 
 A pendulum that completes one vibration in two seconds, i.e., its time period is two seconds is known as a second pendulum.
+
+:::practice-question{group="questions-comprehensive" number="3"}
+
+:::practice-question{group="questions-multiple-choice" number="1"}
+
+:::practice-question{group="questions-constructed-response" number="2"}
 
 ### Using simple pendulum to measure $g$
 
@@ -260,6 +276,8 @@ $$
 ### Example 14.2
 
 What is the length of a second pendulum? Also find its frequency at a place where the value of $g$ is taken to be $9.8\,\mathrm{m\,s^{-2}}$.
+
+:::question-visual{src="/academy/12th/physics/02-simple-harmonic-motion/figures/question-example-14-2.svg" alt="A seconds pendulum; given and unknown quantities."}
 
 **Solution**
 
@@ -275,7 +293,9 @@ or $\ell = \dfrac{gT^{2}}{4\pi^{2}} = \dfrac{(9.8\,\mathrm{m\,s^{-2}})(2\,\mathr
 
 $= 0.994\,\mathrm{m}$
 
-or $\ell = 99.4\,\mathrm{cm}$
+or $\ell = 99.4\,\mathrm{cm}$.
+
+The frequency is $f=1/T=0.5\,\mathrm{Hz}$.
 
 **Brain teaser**
 
@@ -284,3 +304,5 @@ or $\ell = 99.4\,\mathrm{cm}$
 **Brain teaser**
 
 > While measuring the time period of a simple pendulum it is recommended to take small amplitude, why?
+
+:::practice-question{group="questions-numerical-problems" number="5"}

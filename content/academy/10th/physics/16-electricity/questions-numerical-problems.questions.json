@@ -1,9 +1,44 @@
 {
   "questions": [
-    { "number": 1, "statement": "A charge of 25 coulombs passes through a circuit in 10 seconds. Calculate the current flowing through the circuit. [Ans: 2.5 A]" },
-    { "number": 2, "statement": "Three resistors of 4 Ω, 6 Ω, and 8 Ω are connected in series to a 24 V battery. Find the total resistance and the current flowing through the circuit. [Ans: 18 Ω, 1.33 A]" },
-    { "number": 3, "statement": "Two resistors of 10 Ω and 30 Ω are connected in parallel across a 20 V power supply. Calculate the total resistance and the current drawn from the power supply. [Ans: 7.5 Ω, 2.67 A]" },
-    { "number": 4, "statement": "Four 1.5 V batteries are connected in series in a flashlight. Determine the total electromotive force (e.m.f.) supplied to the circuit. [Ans: 6 V]" },
-    { "number": 5, "statement": "A circuit has a 5 A current passing through a 7 Ω resistor. Calculate the power dissipated in the resistor and the energy consumed in 10 minutes. [Ans: 175 W, 105 kJ]" }
+    {
+      "number": 1,
+      "statement": "A charge of 25 coulombs passes through a circuit in 10 seconds. Calculate the current flowing through the circuit. [Ans: 2.5 A]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/16-electricity/figures/q-num1.svg",
+        "alt": "25 C passes through a cross section in 10 seconds, unknown current"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Three resistors of 4 Ω, 6 Ω, and 8 Ω are connected in series to a 24 V battery. Find the total resistance and the current flowing through the circuit. [Ans: 18 Ω, 1.33 A]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/16-electricity/figures/q-num2.svg",
+        "alt": "4, 6 and 8 ohm resistors in series with 24 V supply"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Two resistors of 10 Ω and 30 Ω are connected in parallel across a 20 V power supply. Calculate the total resistance and the current drawn from the power supply. [Ans: 7.5 Ω, 2.67 A]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/16-electricity/figures/q-num3.svg",
+        "alt": "10 and 30 ohm resistors in parallel with 20 V supply"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Four 1.5 V batteries are connected in series in a flashlight. Determine the total electromotive force (e.m.f.) supplied to the circuit. [Ans: 6 V]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/16-electricity/figures/q-num4.svg",
+        "alt": "Four aligned 1.5 V batteries"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "A circuit has a 5 A current passing through a 7 Ω resistor. Calculate the power dissipated in the resistor and the energy consumed in 10 minutes. [Ans: 175 W, 105 kJ]",
+      "questionVisual": {
+        "src": "/academy/10th/physics/16-electricity/figures/q-num5.svg",
+        "alt": "7 ohm resistor, 5 A current, 10 minutes; unknown power and energy"
+      }
+    }
   ]
 }

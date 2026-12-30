@@ -1,5 +1,6 @@
+import { resolveAcademyInteractiveLab, type AcademyLabContext } from "./academyInteractiveLabs";
 import { academyTryReadUtf8 } from "./academyPaths";
-import type { ExerciseQuestion } from "@/app/academy/components/exerciseQuestions";
+import { isQuestionVisual, splitExampleQuestionVisual, type ExerciseQuestion, type QuestionVisual } from "@/app/academy/components/exerciseQuestions";
 
 export type AcademyWorkedExample = {
   id: string;
@@ -7,6 +8,7 @@ export type AcademyWorkedExample = {
   statement: string;
   solution?: string;
   fullMarkdown: string;
+  questionVisual?: QuestionVisual;
 };
 
 /**
@@ -72,6 +74,17 @@ export function extractExamplesFromMarkdown(
 
   return rawExamples.map((ex) => {
     const text = ex.lines.join("\n").trim();
+    const visual = splitExampleQuestionVisual(text);
+    if (visual && visual.before && visual.after) {
+      return {
+        id: ex.id,
+        title: ex.title,
+        statement: visual.before,
+        solution: visual.after,
+        fullMarkdown: visual.before + "\n\n" + visual.after,
+        questionVisual: visual.questionVisual,
+      };
+    }
     // Split into statement and solution if **Solution** exists
     const solMatch = text.match(/\*\*(Solution|Proof)\*\*([\s\S]*)$/i);
     if (solMatch && solMatch.index !== undefined) {
@@ -350,6 +363,7 @@ async function resolveAssociatedExerciseUncached(
 
               return {
                 ...q,
+                questionVisual: isQuestionVisual(q.questionVisual) ? q.questionVisual : undefined,
                 parts: loadedParts,
                 solutionMarkdown,
                 theoryMarkdown,
@@ -429,6 +443,7 @@ export function parseSubtopicsFromMarkdown(
   exerciseQuestions?: ExerciseQuestion[] | null,
   allExamples?: AcademyWorkedExample[],
   subject?: string,
+  labContext?: AcademyLabContext,
 ): SubtopicMetadata[] {
   if (!markdown) return [];
 
@@ -569,76 +584,8 @@ export function parseSubtopicsFromMarkdown(
       }
     }
 
-    // 3. Interactive STEM Lab Association
-    let interactiveLabId: string | undefined = undefined;
-    const lowerSec = (sec.title + " " + sectionText).toLowerCase();
-
-    if (lowerSec.includes("argand") || lowerSec.includes("complex plane")) {
-      interactiveLabId = "ArgandPlaneLab";
-    } else if (
-      lowerSec.includes("vector projection") ||
-      (lowerSec.includes("vector") && lowerSec.includes("dot product"))
-    ) {
-      interactiveLabId = "VectorProjectionLab";
-    } else if (
-      lowerSec.includes("matrix") ||
-      lowerSec.includes("determinant") ||
-      lowerSec.includes("transformation")
-    ) {
-      interactiveLabId = "MatrixTransformLab";
-    } else if (
-      lowerSec.includes("tangent") ||
-      lowerSec.includes("derivative") ||
-      lowerSec.includes("differentiation")
-    ) {
-      interactiveLabId = "CalculusTangentLab";
-    } else if (
-      lowerSec.includes("riemann") ||
-      lowerSec.includes("integral") ||
-      lowerSec.includes("integration")
-    ) {
-      interactiveLabId = "RiemannIntegralLab";
-    } else if (
-      lowerSec.includes("projectile") ||
-      lowerSec.includes("kinematics") ||
-      lowerSec.includes("trajectory")
-    ) {
-      interactiveLabId = "KinematicsSimulator";
-    } else if (
-      lowerSec.includes("wave optics") ||
-      lowerSec.includes("interference") ||
-      lowerSec.includes("diffraction")
-    ) {
-      interactiveLabId = "WaveOpticsLab";
-    } else if (
-      lowerSec.includes("electromagnetism") ||
-      lowerSec.includes("magnetic field") ||
-      lowerSec.includes("lorentz")
-    ) {
-      interactiveLabId = "ElectromagnetismLab";
-    } else if (
-      lowerSec.includes("reaction rate") ||
-      lowerSec.includes("chemical kinetics")
-    ) {
-      interactiveLabId = "ChemicalKineticsLab";
-    } else if (
-      lowerSec.includes("mendel") ||
-      lowerSec.includes("genetics") ||
-      lowerSec.includes("allele")
-    ) {
-      interactiveLabId = "MendelianGeneticsLab";
-    } else if (
-      lowerSec.includes("binary tree") ||
-      lowerSec.includes("tree traversal")
-    ) {
-      interactiveLabId = "BinaryTreeLab";
-    } else if (
-      lowerSec.includes("logic gate") ||
-      lowerSec.includes("boolean algebra") ||
-      lowerSec.includes("truth table")
-    ) {
-      interactiveLabId = "LogicCircuitLab";
-    }
+    // 3. Interactive STEM Lab Association (explicit curriculum placement)
+    const interactiveLabId = resolveAcademyInteractiveLab(labContext, sec.title, idx);
 
     return {
       id: cleanId,

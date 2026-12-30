@@ -4,211 +4,259 @@ description: "Derivation of $PV = \\tfrac{1}{3}Nm\\langle v^{2}\\rangle$, rms sp
 order: 103
 ---
 
-## 13.3 Pressure in a Gas and Derivation of $PV = \tfrac{1}{3}Nm\langle v^{2}\rangle$
+## 13.3 Pressure in a Gas
 
-We can use the kinetic theory of the gas to derive an equation which relates the macroscopic properties of a gas (pressure and volume) to the microscopic properties of its molecules (mass and speed). It is assumed that a single molecule is moving in a cube-like box of each side $L$ (Fig. 13.2). This molecule has mass $m$, and is moving with speed "$v$". It moves back and forth, colliding at regular intervals with the walls and therefore, it contributes to the pressure of the gas. We are going to work out the pressure exerted by this one molecule on the wall of the box and then deduce the total pressure produced by all the molecules.
+Press the plunger of a sealed syringe. Even though you cannot see the individual air molecules, you can feel the gas resisting compression. Where does that force come from?
 
-According to the kinetic theory of gases, a gas consists of a large number of tiny particles (atoms or molecules) that are in constant random motion. These particles move freely in all directions and frequently collide with one another and with the walls of the container. When gas molecules strike the walls, they exert a force on them due to the change in momentum during each collision. The pressure of a gas is defined as the force exerted per unit area of the container walls as a result of these collisions. Since the collisions are elastic, no energy is lost, and the average kinetic energy of the molecules is directly proportional to the absolute temperature of the gas i.e., $\langle\mathrm{K.E.}\rangle \propto T$. Thus, an increase in temperature increases the speed of the molecules, leading to more collisions, and consequently, a higher pressure.
-
-The ideal gas obeys the gas law which would relate the gas temperature with other parameters and the gas law is:
+Gas molecules travel rapidly in random directions. Each time a molecule collides with a wall and rebounds, its momentum changes. The molecule transfers an impulse to the wall. Many such impacts over time produce a steady average force. The pressure is the average normal force per unit wall area:
 
 $$
-PV = nRT \quad \ldots (13.1)
+P=\frac{F}{A}
 $$
 
-where $P$ is the pressure, $n$ is number of moles, $R$ is general gas constant equals to $N_{A}k_{B}$, $k_{B} = 1.38 \times 10^{-23}\,\mathrm{J\,K^{-1}}$ is the Boltzmann constant, ($N_{A} = 6.02 \times 10^{23}$ molecules) is the Avogadro number and $T$ is the temperature of the gas. Therefore,
+Here we will build the pressure equation from a single collision, then extend it to all the molecules in a three-dimensional container. That connects a quantity we can measure, pressure, to molecular mass and speed.
+
+### The ideal gas law in two forms
+
+The macroscopic equation of state for an ideal gas is
 
 $$
-PV = nN_{A}k_{B}T
+PV=nRT \quad \ldots (13.1)
 $$
 
-The number of moles in terms of number of particle $N$ is defined as; $n = \dfrac{N}{N_{A}}$, then
+where $P$ is absolute pressure, $V$ is volume, $n$ is the amount of gas in moles, and $T$ is the absolute temperature in kelvin.
+
+The amount in moles tells us how many particles are present: $N=nN_A$, where $N$ is the number of gas molecules and $N_A\approx 6.02\times10^{23}\,\mathrm{mol^{-1}}$ is the Avogadro constant. Because $R=N_Ak_B$, with $k_B\approx1.38\times10^{-23}\,\mathrm{J\,K^{-1}}$, substitution gives
 
 $$
-PV = Nk_{B}T \quad \ldots (13.2)
+PV=\frac{N}{N_A}(N_Ak_B)T=Nk_BT \quad \ldots (13.2)
 $$
 
-As pressure is force per unit area, exerted on walls of the container, therefore, each time a gas particle (molecule or atom) collides with walls of the container, and exerts a force on the walls of the container. This force spreads over whole wall area of the container.
+Both equations describe the same gas. The second is especially useful for the molecular model, since it uses the actual number of particles.
 
-**Brain teaser**
+:::details{title="Moles and Avogadro's constant"}
+A mole is a unit for the amount of substance; one mole contains exactly $6.02214076\times10^{23}$ specified entities. Avogadro's constant is that number per mole. Neither its value nor the number of particles in a mole changes when matter changes from solid to liquid or gas.
+:::
 
-> What is the difference between mole (gram-molecule) and Avogadro's number? Does Avogadro's number depend on state of the substance?
+### Step 1: One molecule collides with one wall
 
-Consider a collision in which the molecule with velocity $v_{x}$ strikes one face of the cube along x-axis. It rebounds elastically in the opposite direction having velocity $-v$, its momentum changes from $mv$ to $-mv$.
-Change in momentum along x-axis;
+Imagine a cubic container of side length $L$, with perfectly elastic walls. Its volume is $V=L^3$, and each wall has area $A=L^2$. Consider a molecule of mass $m$ whose velocity component normal to the right wall is $+v_x$.
 
-$$
-\Delta p = -mv_{x} - (mv_{x}) = -mv_{x} - mv_{x} = -2mv_{x}
-$$
+![A molecule rebounds from the right wall, transferring momentum of magnitude two m v x to the wall. Between successive impacts on that wall it travels the distance L twice.](/academy/12th/physics/01-thermal-physics/figures/gas-wall-collision.svg)
 
-The molecule travels a distance $2L$ between the consecutive collisions with the same wall of the cube. Hence, time between two consecutive collisions with one side of the cube is:
+*Figure 13.2 — A collision supplies momentum to the wall; the round-trip time determines the average rate at which that momentum is transferred. The drawing isolates the normal component of motion.*
 
-$$
-\frac{2L}{v_{x}} \quad \ldots (13.3)
-$$
-
-*(Fig. 13.2: Molecule moving with velocity $v$)*
-
-The average force exerted by the wall of cube on the molecule can be found using Newton's second law of motion. We know that force is equal to the rate of change of momentum. The area of the wall is $L^{2}$. Thus,
+For an elastic collision with a stationary wall, the normal velocity reverses from $+v_x$ to $-v_x$. The tangential velocity components remain unchanged. Therefore the molecule's change in momentum is
 
 $$
-F = \frac{\text{Change in momentum}}{\text{Time}} = \frac{|\Delta p|}{\Delta t} = \frac{+2mv_{x}}{\dfrac{2L}{v_{x}}} = \frac{mv_{x}^{2}}{L} \quad \ldots (13.4)
+\Delta p_{x,\mathrm{molecule}}=(-mv_x)-(mv_x)=-2mv_x
 $$
 
-This expression represents the force exerted on the container wall by one molecule in the x-direction. The positive sign in the change of momentum is due to the force of the molecule by the wall which is in opposite direction to the change in momentum as a result of the Newton's third law of motion.
+By Newton's third law, the wall receives the opposite impulse, so its momentum changes by $+2mv_x$. The signs tell us the direction: the molecule rebounds to the left, while it pushes the right wall outward to the right.
+
+### Step 2: How frequently does the molecule hit the same wall?
+
+In the simple one-dimensional model, the molecule travels across the box and back before striking the right wall again. Its normal component travels a total distance $2L$. Thus the time between consecutive impacts on the same wall is
 
 $$
-\text{Pressure} = \frac{\text{Force}}{\text{Area}} = \frac{F}{L^{2}}
+\Delta t=\frac{2L}{|v_x|} \quad \ldots (13.3)
 $$
 
-Using equation,
+We use the magnitude of velocity because time is positive. The average force on that wall is the momentum transferred per interval. Therefore,
 
 $$
-P = \frac{\dfrac{mv_{x}^{2}}{L}}{L^{2}}
+F_x=\frac{2m|v_x|}{2L/|v_x|}=\frac{mv_x^2}{L} \quad \ldots (13.4)
 $$
 
-$$
-P = \frac{mv_{x}^{2}}{L^{3}} = \frac{mv_{x}^{2}}{V} \quad \ldots (13.5)
-$$
-
-This is the pressure exerted on container wall by one molecule.
-
-The total force, we must add up the contributions of all the molecules that strike the wall, allowing for the possibility that they all have different speeds. Dividing the magnitude of the total force $F_{x}$ along x-axis by the area of the wall ($L^{2}$), then gives the pressure $P$ on that wall:
+The molecule's contribution to the pressure on the wall is
 
 $$
-P = \frac{m}{V}(v_{1x}^{2} + v_{2x}^{2} + v_{3x}^{2} + \dots + v_{Nx}^{2}) \quad \ldots (13.6)
+P_1=\frac{F_x}{L^2}=\frac{mv_x^2}{L^3}=\frac{mv_x^2}{V} \quad \ldots (13.5)
 $$
 
-where $v_{1x}^{2}$ is the velocity of particle 1 in the x-direction, and $v_{2x}^{2}$ the velocity of particle 2 in the x-direction and so on. If there are $N$ number of particles in the container, then total mass is the number of particles times mass of the particle (i.e. $M = mN$).
+Notice why the velocity is squared: a faster molecule transfers more momentum per collision **and** hits the wall more frequently.
 
-**Brain teaser**
+### Step 3: Add the contributions of all the molecules
 
-> How does the Kinetic theory of gases relate to the Boyle's law and Charles's law?
-
-As we know that velocity striking the wall is $v_{x}$ and after striking the wall it is $-v_{x}$ which would result in average velocity zero. This means simple average does not work here. In order to avoid this zero, we need to do the square of the velocities before averaging.
+For $N$ molecules of the same mass, moving with different normal velocity components, their average pressure contributions add:
 
 $$
-\langle v_{x}^{2}\rangle = \frac{v_{1x}^{2} + v_{2x}^{2} + v_{3x}^{2} + \dots + v_{Nx}^{2}}{N} = \frac{\sum_{i=1}^{N}v_{ix}^{2}}{N}
+P=\frac{m}{V}\left(v_{1x}^2+v_{2x}^2+\cdots+v_{Nx}^2\right)
+\quad \ldots (13.6)
 $$
 
-If we take the square root of the average square of the velocities, it is known as the root mean square (rms) velocity and is written as:
+Define the mean-square velocity component,
 
 $$
-(v_{\mathrm{rms}})_{x} = \sqrt{\langle v_{x}^{2}\rangle} \quad \ldots (13.8)
+\langle v_x^2\rangle=\frac{1}{N}\sum_{i=1}^{N}v_{ix}^2
 $$
 
-Since the molecules are moving randomly in all directions, only one-third of their total velocity will be directed along any one Cartesian axis. So,
+so that
 
 $$
-\langle v^{2}\rangle = \langle v_{x}^{2}\rangle + \langle v_{y}^{2}\rangle + \langle v_{z}^{2}\rangle \quad \ldots (13.9)
+P=\frac{Nm}{V}\langle v_x^2\rangle
 $$
 
-Since gas molecules are moving randomly and have the same average speed in all three directions. This means that;
+The ordinary average of the normal velocity may be zero in a gas at rest, because positive and negative velocity components cancel. Their squares, however, are non-negative; they retain the magnitude of the motion. Taking the square root gives the root-mean-square (rms) normal velocity component:
 
 $$
-\langle v_{x}^{2}\rangle = \langle v_{y}^{2}\rangle + \langle v_{z}^{2}\rangle \Rightarrow 3\langle v_{x}^{2}\rangle \quad \ldots (13.10)
+(v_{\mathrm{rms}})_x=\sqrt{\langle v_x^2\rangle}\quad\ldots(13.8)
 $$
 
-Total average velocity is:
+### Step 4: Extend from one direction to three dimensions
+
+The speed of any molecule combines its three perpendicular velocity components. From the vector magnitude,
 
 $$
-\langle v_{x}^{2}\rangle = \frac{\langle v^{2}\rangle}{3} \quad \ldots (13.11)
+\langle v^2\rangle=\langle v_x^2\rangle+\langle v_y^2\rangle+\langle v_z^2\rangle
+\quad \ldots (13.9)
 $$
 
-The pressure is written as:
+At thermal equilibrium, an ideal gas at rest has no preferred direction. The three **mean squares** are equal:
 
 $$
-P = \frac{N}{3V}m\langle v^{2}\rangle \quad \ldots (13.12)
+\langle v_x^2\rangle=\langle v_y^2\rangle=\langle v_z^2\rangle\quad\ldots(13.10)
 $$
 
-Then
+Hence,
 
 $$
-PV = \frac{1}{3}Nm\langle v^{2}\rangle \quad \ldots (13.13)
+\langle v_x^2\rangle=\frac{\langle v^2\rangle}{3}\quad\ldots(13.11)
 $$
 
-This is the pressure of the gas molecules on the walls. The pressure in terms of density can be written as:
+This is a statistical average over the gas. It does not mean that every molecule has exactly one-third of its speed along each axis.
+
+Substitute this result into the pressure expression:
 
 $$
-\rho = \frac{\text{Total mass}}{\text{Volume}} = \frac{M}{V}
+P=\frac{Nm}{3V}\langle v^2\rangle\quad\ldots(13.12)
 $$
 
-Rearranging the pressure, Eq. (13.13) for $P$, and substituting the density
+Multiplying by the volume gives the kinetic-theory equation:
 
 $$
-PV = \frac{1}{3}\rho\langle v^{2}\rangle \quad \ldots (13.14)
+\boxed{PV=\frac13 Nm\langle v^2\rangle}\quad\ldots(13.13)
 $$
 
-This is the pressure of the gas which depends on the density and root mean square of velocity.
+We have related the measurable pressure and volume to the molecular mass, number of molecules and mean-square speed.
 
-Since
+### Pressure, density and rms speed
 
-$$
-\rho = \frac{mN}{V}
-$$
+Let the total mass of the gas be $M=Nm$. Its density is
 
 $$
-P = \frac{mN}{3V}\langle v^{2}\rangle \quad \text{or} \quad PV = \frac{1}{3}Nm\langle v^{2}\rangle
+\rho=\frac{M}{V}=\frac{Nm}{V}
 $$
 
-$$
-P = \frac{2N}{3V} \left\langle \frac{1}{2}mv^{2} \right\rangle
-$$
+Since $v_{\mathrm{rms}}=\sqrt{\langle v^2\rangle}$, the pressure can be written as
 
 $$
-P = \frac{2}{3}N_{o} \left\langle \frac{1}{2}mv^{2} \right\rangle \quad \left(\text{Here } \frac{N}{V} = N_{o}\right)
+\boxed{P=\frac13\rho v_{\mathrm{rms}}^2}\quad\ldots(13.14)
 $$
 
+The units provide an important check: $(\mathrm{kg\,m^{-3}})(\mathrm{m^2\,s^{-2}})=\mathrm{kg\,m^{-1}\,s^{-2}}=\mathrm{Pa}$.
+
+This equation also links pressure to the mean translational kinetic energy per molecule, $\langle E_T\rangle=\frac12m\langle v^2\rangle$. Thus
+
 $$
-P = \frac{2}{3}N_{o}\langle\mathrm{K.E.}_{T}\rangle
+P=\frac{2N}{3V}\langle E_T\rangle
+=\frac23N_o\langle E_T\rangle
 $$
+
+where $N_o=N/V$ is the number of molecules per unit volume. At a fixed volume and particle number, faster molecular motion produces greater pressure.
+
+:::details{title="Connect the molecular model to Boyle's and Charles's laws"}
+From the equation $PV=Nk_BT$, keeping $N$ and $T$ fixed gives $PV=\text{constant}$: increasing the volume decreases the pressure (Boyle's law). At fixed $N$ and $P$, the volume is proportional to absolute temperature (Charles's law). At fixed $N$ and $V$, increasing absolute temperature raises the pressure. The microscopic explanation is that increased temperature means greater average translational kinetic energy.
+:::
 
 ### Example 13.1
 
-An ideal gas has a density of $4.5\,\mathrm{kg\,m^{-3}}$ at a pressure of $9.3 \times 10^{5}\,\mathrm{Pa}$ and a temperature of $504\,\mathrm{K}$. Determine the root-mean-square speed of the gas atoms.
+An ideal gas at $504\,\mathrm{K}$ has density $4.5\,\mathrm{kg\,m^{-3}}$ and pressure $9.3\times10^5\,\mathrm{Pa}$. Determine its root-mean-square molecular speed.
+
+:::question-visual{src="/academy/12th/physics/01-thermal-physics/figures/question-example-13-1.svg" alt="Example 1 gas setup with known quantities and unknown rms speed."}
 
 **Solution**
 
-$\rho = 4.5\,\mathrm{kg\,m^{-3}}$, $P = 9.3 \times 10^{5}\,\mathrm{Pa}$, $v_{\mathrm{rms}} = ?$
-
-Pressure is defined as; $P = \dfrac{1}{3}\rho\langle v^{2}\rangle$
-
-or
+Use the pressure-density relation, since the pressure and density are given directly. The temperature is not required for this calculation.
 
 $$
-\langle v^{2}\rangle = \frac{3P}{\rho}
+P=\frac13\rho v_{\mathrm{rms}}^2
+\quad\Longrightarrow\quad
+v_{\mathrm{rms}}=\sqrt{\frac{3P}{\rho}}
 $$
 
 $$
-\langle v^{2}\rangle = \frac{3 \times (9.3 \times 10^{5}\,\mathrm{Pa})}{4.5\,\mathrm{kg\,m^{-3}}} = 6.2 \times 10^{5}\,\mathrm{m^{2}\,s^{-2}}
+v_{\mathrm{rms}}=\sqrt{\frac{3(9.3\times10^5)}{4.5}}
+=\sqrt{6.2\times10^5}\,\mathrm{m\,s^{-1}}
 $$
 
-To find the rms value, take the square root of the mean-square-speed, thus
+**Final answer**
 
 $$
-v_{\mathrm{rms}} = \sqrt{\langle v^{2}\rangle} = \sqrt{6.2 \times 10^{5}\,\mathrm{m^{2}\,s^{-2}}} = 787\,\mathrm{m\,s^{-1}} \approx 7.9 \times 10^{2}\,\mathrm{m\,s^{-1}}
+\boxed{v_{\mathrm{rms}}\approx787\,\mathrm{m\,s^{-1}}\approx7.9\times10^2\,\mathrm{m\,s^{-1}}}
 $$
 
 ### Example 13.2
 
-What is the rms speed of air molecules ($\mathrm{O}_{2}$ and $\mathrm{N}_{2}$) at room temperature e.g. $25^{\circ}\mathrm{C}$?
+Calculate the rms speeds of oxygen ($\mathrm{O}_2$) and nitrogen ($\mathrm{N}_2$) molecules at a room temperature of $25^\circ\mathrm{C}$.
+
+:::question-visual{src="/academy/12th/physics/01-thermal-physics/figures/question-example-13-2.svg" alt="Example 2 gas setup with known quantities and unknown rms speed."}
 
 **Solution**
 
-Mass of oxygen $\mathrm{O}_{2} = 32\,\mathrm{u}$ and Mass of nitrogen $\mathrm{N}_{2} = 28\,\mathrm{u}$
-
-$1\,\mathrm{u} = 1.66 \times 10^{-27}\,\mathrm{kg}$; $k_{B} = 1.38 \times 10^{-23}\,\mathrm{J\,K^{-1}}$; $T = 25^{\circ}\mathrm{C} = 298\,\mathrm{K}$
-
-Mass of oxygen $\mathrm{O}_{2} = 32 \times 1.66 \times 10^{-27}\,\mathrm{kg} = 5.3 \times 10^{-26}\,\mathrm{kg}$
-
-Mass of Nitrogen $\mathrm{N}_{2} = 28 \times 1.66 \times 10^{-27}\,\mathrm{kg} = 4.6 \times 10^{-26}\,\mathrm{kg}$
-
-The rms speed of oxygen is:
+Here the temperature and molecular masses are known. From the ideal gas law and kinetic-theory relation,
 
 $$
-v_{\mathrm{rms}} = \sqrt{\frac{3k_{B}T}{m}} = \sqrt{\frac{3 \times (1.38 \times 10^{-23}\,\mathrm{J\,K^{-1}}) \times 298\,\mathrm{K}}{5.3 \times 10^{-26}\,\mathrm{kg}}} = 481\,\mathrm{m\,s^{-1}} \approx 4.81 \times 10^{2}\,\mathrm{m\,s^{-1}}
+Nk_BT=\frac13Nm v_{\mathrm{rms}}^2
+\quad\Longrightarrow\quad
+v_{\mathrm{rms}}=\sqrt{\frac{3k_BT}{m}}
 $$
 
-Similarly, the rms speed of nitrogen is $v_{\mathrm{rms}} = 515\,\mathrm{m\,s^{-1}} \approx 5.15 \times 10^{2}\,\mathrm{m\,s^{-1}}$
+Convert temperature to kelvin and molecular mass to kilograms:
 
-The speed of air molecules is much greater than the speed of sound which is about $340\,\mathrm{m\,s^{-1}}$.
+$$
+T=25+273=298\,\mathrm{K},\quad
+1\,\mathrm{u}\approx1.66\times10^{-27}\,\mathrm{kg}
+$$
+
+Oxygen: $m_{\mathrm{O}_2}=32(1.66\times10^{-27})=5.312\times10^{-26}\,\mathrm{kg}$.
+
+$$
+v_{\mathrm{rms},\mathrm{O}_2}
+=\sqrt{\frac{3(1.38\times10^{-23})(298)}{5.312\times10^{-26}}}
+\approx482\,\mathrm{m\,s^{-1}}
+$$
+
+Nitrogen: $m_{\mathrm{N}_2}=28(1.66\times10^{-27})=4.648\times10^{-26}\,\mathrm{kg}$.
+
+$$
+v_{\mathrm{rms},\mathrm{N}_2}
+=\sqrt{\frac{3(1.38\times10^{-23})(298)}{4.648\times10^{-26}}}
+\approx515\,\mathrm{m\,s^{-1}}
+$$
+
+**Final answer**
+
+$$
+\boxed{v_{\mathrm{rms},\mathrm{O}_2}\approx4.82\times10^2\,\mathrm{m\,s^{-1}}}
+$$
+
+$$
+\boxed{v_{\mathrm{rms},\mathrm{N}_2}\approx5.15\times10^2\,\mathrm{m\,s^{-1}}}
+$$
+
+The textbook reports about $481\,\mathrm{m\,s^{-1}}$ for oxygen; the small difference is due to rounding. The smaller mass of nitrogen gives it a greater rms speed at the same temperature. These individual molecular speeds exceed the speed of sound in air (about $340\,\mathrm{m\,s^{-1}}$); sound is a collective pressure disturbance and is not the flight of a single molecule.
+
+### Apply the pressure relationship
+
+:::practice-question{group="questions-numerical-problems" number="1"}
+
+:::practice-question{group="questions-numerical-problems" number="2"}
+
+### Check your understanding
+
+:::practice-question{group="questions-comprehensive" number="1"}
+
+:::practice-question{group="questions-short-answer" number="3"}
+
+:::practice-question{group="questions-multiple-choice" number="5"}

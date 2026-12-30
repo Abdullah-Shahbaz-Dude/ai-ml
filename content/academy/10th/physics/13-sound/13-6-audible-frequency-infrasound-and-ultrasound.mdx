@@ -1,62 +1,75 @@
 ---
 title: "Audible Frequency, Infrasound, and Ultrasound"
-description: "Human hearing range, infrasound, ultrasound, and their applications."
+description: "Explore human hearing, infrasound, ultrasound, medical imaging and sonar."
 order: 1306
 ---
 
 ## 13.6 Audible Frequency
 
-The human ear can detect sounds within the 20 Hz to 20,000 Hz range, known as the **audible frequency range**. Sounds below 20 Hz or above 20,000 Hz are inaudible to humans. Hearing ability declines with age. Young children can hear up to 20,000 Hz, while older individuals may struggle with sounds above 15,000 Hz.
+Frequency determines whether a sound is usually audible to humans.
 
-## Infrasound
 
-**Infrasound** refers to waves below 20 Hz, which humans cannot hear but may feel as vibrations. Many animals, like elephants and whales, use infrasound for communication. It is produced by natural events (earthquakes, volcanoes), industrial processes, and human activities (machinery, explosions). Due to its ability to travel long distances, infrasound is used for monitoring natural disasters.
 
-### Uses of Infrasound
+![Infrasound below 20 Hz, approximate human hearing from 20 Hz to 20 kHz, ultrasound above 20 kHz](/academy/10th/physics/13-sound/figures/audible-spectrum.svg)
 
-- **Elephant Communication:** Elephants use infrasound to communicate over long distances. Their deep rumbles travel far through air and ground.
-- **Earthquake Detection:** Scientists use infrasound to detect earthquakes before the strong shaking starts.
-- **Volcano Monitoring:** When a volcano erupts, it creates unique infrasound waves. Scientists study these waves to predict eruptions.
-- **Nuclear Explosion Detection:** Special sensors track infrasound waves from nuclear explosions.
+The typical human audible range is approximately **20 Hz to 20,000 Hz**. The upper limit often declines with age; hearing also varies between individuals.
 
-## Ultrasound
 
-Sounds with frequencies above 20,000 Hz, which are inaudible to humans, are called **ultrasound** or ultrasonics.
 
-### Uses of Ultrasound
+:::practice-question{group="questions-multiple-choice" number="7"}
 
-#### Medical Applications
+### Infrasound
 
-Ultrasound is widely used in medical diagnostics and treatments. When ultrasonic waves pass through the body, they reflect differently from various tissues and organs. These reflected waves are then captured and converted into images on a screen, a process known as ultrasonography. This helps in visualizing organs such as the heart, liver, and kidneys, as well as in monitoring pregnancies.
+Sound below 20 Hz is called infrasound. Some low-frequency vibrations may be felt rather than heard. Elephants and whales can use low frequencies for long-distance communication. Volcanoes, earthquakes and other large natural disturbances can produce low-frequency signals measured by monitoring stations. Earthquake early warning generally detects seismic waves after an earthquake begins; it is not a reliable prediction before the event.
 
-#### Underwater Exploration (SONAR)
+### Ultrasound
 
-Ultrasound is used to measure ocean depth and locate objects on the seabed. SONAR (Sound Navigation and Ranging) works by sending ultrasonic waves into water; the reflected waves help determine the distance and shape of an object.
+Sound with frequency above 20 kHz is called ultrasound. Bats can use high-frequency sound and echoes in navigation. Ultrasound is also used in:
 
-```
-Distance = (Speed of Sound in Water × Time) / 2
-```
+- Medical imaging: a transducer sends pulses and detects echoes from tissue boundaries; a computer constructs an image. Diagnostic ultrasound uses non-ionizing sound waves and is generally considered safe when used prudently by trained professionals, but it is not risk-free or intended for unsupervised use.
+- Ultrasonic cleaning: vibration in liquid helps remove contaminants from suitable objects.
+- Industrial inspection: echoes can reveal cracks or interfaces within solid components.
+- Underwater civilian exploration: sonar sends sound pulses and receives echoes to estimate distance or water depth. Some sonar systems use ultrasonic frequencies; others use lower frequencies.
 
-where the speed of sound in water is approximately 1500 m s⁻¹ at room temperature. The distance is divided by 2 because the pulse travels to the object and then returns to the source.
 
-#### Industrial Applications
 
-Ultrasound helps to detect cracks in machines like turbines, ship engines, and airplane parts. Ultrasound waves reflect from damaged areas, revealing hidden defects. It is also used to destroy bacteria in liquids through high-intensity waves.
+:::practice-question{group="questions-short-answer" number="5"}
+
+
+:::practice-question{group="questions-comprehensive" number="6"}
+
+### SONAR: why the echo distance is divided by two
+
+
+
+![A boat sends a sound pulse downward and receives a returned seabed echo](/academy/10th/physics/13-sound/figures/sonar-depth.svg)
+
+The measured echo time includes the outward and return journey. If the sound speed in water is $v$ and the time is $t$,
+
+$$
+\boxed{d=\frac{vt}{2}}
+$$
+
+A typical sound speed in water is about 1500 m/s, although it varies with temperature, salinity and pressure. Use the specified value in each exercise.
 
 ### Example 13.3
 
-A sonar device on a ship sends out a sound pulse that returns after 3.2 seconds. If the speed of sound in water is 1600 m s⁻¹, what is the distance from the ship to the seafloor?
+A sonar device on a ship sends out a sound pulse that returns after 3.2 seconds. If the speed of sound in water is 1600 m/s, what is the distance from the ship to the seafloor?
 
-**Solution:**
+:::question-visual{src="/academy/10th/physics/13-sound/figures/q-example-13-3.svg" alt="Boat sounding seabed, echo return after 3.2 seconds, speed 1600 metres per second; depth unknown."}
 
-```
-Time = 3.2 s
-Speed = 1600 m s⁻¹
-d = v × t = 1600 × 3.2 = 5120 m
-```
+**Solution**
 
-Since the distance covered is twice the actual distance to the seafloor:
+$$
+2d=vt=1600(3.2)=5120\,\mathrm m
+$$
 
-```
-Distance to seafloor = 5120 / 2 = 2560 m
-```
+$$
+d=\frac{5120}{2}=\boxed{2560\,\mathrm m}
+$$
+
+
+
+:::practice-question{group="questions-numerical-problems" number="5"}
+
+Scientific reference: [FDA ultrasound imaging safety](https://www.fda.gov/radiation-emitting-products/medical-imaging/ultrasound-imaging).

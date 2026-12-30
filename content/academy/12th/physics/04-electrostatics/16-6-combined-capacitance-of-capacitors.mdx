@@ -6,101 +6,41 @@ order: 106
 
 ## 16.6 Combined Capacitance of Capacitors
 
-When more than one capacitor are connected together in a circuit, it is known as combination of capacitors. It is done to obtain a desired capacitance. In this process, multiple connections of capacitors behave as a single equivalent capacitor. Usually it is named as combined capacitance. Two common types of combination are;
+![Series and parallel circuit geometries.](/academy/12th/physics/04-electrostatics/figures/capacitor-connections.svg)
 
-(i) Parallel combination (ii) Series combination
+### Parallel combination
 
-### Parallel Combination
+Every capacitor is connected across the same two nodes, so all share the voltage $V$. Charges add: $Q=C_1V+C_2V+C_3V$. Therefore
 
-In this method, the plates of one side of all the capacitors are connected to the negative terminal and plates of the other side to the positive terminal of the battery as shown in Fig. 16.8. The plates are charged by the battery. In this combination the potential difference $V$ across the plates of each capacitor is the same. The charge on each will be different depending upon its capacitance. If $Q_{1}$, $Q_{2}$, and $Q_{3}$ are the charges on the capacitors $C_{1}$, $C_{2}$, and $C_{3}$ respectively then the amount of charge $Q$ on equivalent capacitor $C_{e}$ would be the same as all the three capacitors hold together under the same potential difference $V$ 16.8(b). So;
-
-$$
-Q = Q_{1} + Q_{2} + Q_{3}
-$$
-
-Putting $Q_{1} = C_{1}V$, $Q_{2} = C_{2}V$,
-$Q_{3} = C_{3}V$ and $Q = C_{e}V$,
-we get
-$C_{e}V = C_{1}V + C_{2}V + C_{3}V$
-or
-
-$$
-C_{e} = C_{1} + C_{2} + C_{3} \quad \ldots (16.35)
-$$
-
-Thus
-
-**When capacitors are connected in parallel, their combined capacitance is equal to the sum of their individual capacitances.**
-
-*(Fig. 16.8)*
+$$\boxed{C_e=C_1+C_2+C_3}. $$
 
 ### Example 16.5
 
 A capacitor of $80\,\mathrm{pF}$ capacitance is charged to potential difference of $48$ volts. Its plates are then connected in parallel to another capacitor. The potential difference across the combination is found to be $30$ volts. What is the capacitance of the second capacitor?
 
+:::question-visual{src="/academy/12th/physics/04-electrostatics/figures/question-example-16-5.svg" alt="Example 5 setup; given quantities and requested unknown."}
+
 **Solution**
 
-Before connecting the capacitor $C_{1}$ to $C_{2}$, using formula $Q = CV$
+Assume the second capacitor was initially uncharged and the first capacitor disconnected from the battery before they are joined. Conservation of charge gives
 
-Charge on $C_{1} = Q_{1} = C_{1}V_{1} = 80 \times 10^{-12}\,\mathrm{F} \times 48\,\mathrm{V}$
+$$C_1V_i=(C_1+C_2)V_f.$$
 
-or $Q_{1} = 3840 \times 10^{-12}\,\mathrm{C}$
+$$C_2=C_1\left(\frac{V_i}{V_f}-1\right)=80\left(\frac{48}{30}-1\right)\,\mathrm{pF}=48\,\mathrm{pF}.$$
 
-After connecting $C_{2}$ in parallel to $C_{1}$, $V_{2} = 30\,\mathrm{V}$
+### Series combination
 
-Now charge on $C_{1}= Q'_{1} = C_{1}V_{2}$
+Ideal initially uncharged capacitors in a series chain carry equal charge magnitude $Q$; the potential differences add:
 
-$= 80 \times 10^{-12}\,\mathrm{F} \times 30\,\mathrm{V}$
+$$V=V_1+V_2+V_3=Q/C_1+Q/C_2+Q/C_3.$$
 
-$= 2400 \times 10^{-12}\,\mathrm{C}$
+Using $V=Q/C_e$ and dividing by $Q$,
 
-As total charge remains constant, so charge shifted to $C_{2}$ is
+$$\boxed{\frac1{C_e}=\frac1{C_1}+\frac1{C_2}+\frac1{C_3}}.$$
 
-$Q_{2} = Q_{1} - Q'_{1} = 3840 \times 10^{-12}\,\mathrm{C} - 2400 \times 10^{-12}\,\mathrm{C}$
+:::practice-question{group="questions-comprehensive" number="3"}
 
-$Q_{2} = 1440 \times 10^{-12}\,\mathrm{C}$
-
-To determine the capacitance $C_{2}$ of the second capacitor,
-
-Using formula $C = \dfrac{Q}{V}$
-
-We get $C_{2} = \dfrac{Q_{2}}{V_{2}}$
-
-or $C_{2} = \dfrac{1440 \times 10^{-12}\,\mathrm{C}}{30\,\mathrm{V}} = 48 \times 10^{-12}\,\mathrm{F} = 48\,\mathrm{pF}$
-
-### Series Combination
-
-The series combination is one after the other in a line. The circuit is shown in Fig. 16.9 (a). We can see that the second plate of capacitor $C_{1}$ is connected to the first plate of $C_{2}$. Likewise, the second plate of $C_{2}$ is connected to the first plate of $C_{3}$. The first plate of $C_{1}$ and the second plate of $C_{3}$ are connected to the battery.
-
-*(Fig. 16.9)*
-
-The battery sends positive charge $Q$ to the first plate of capacitor $C_{1}$. As the second plate of $C_{1}$ is insulated from the first plate, so it cannot draw any charge from the battery. But the positive of the first plate induces an equal negative charge $-Q$ on the second plate. Since the first plate of capacitor $C_{2}$ is connected to the second plate of $C_{1}$, therefore a charge $+Q$ appears on the first plate of $C_{2}$. Similarly the capacitor $C_{3}$ is also charged. Thus each capacitor receives a charge of magnitude $Q$ on each of its plates.
-
-Fig. 16.9(b) shows that the potential difference across the combination of three capacitors is equal to that of battery terminals ($V$). As $C_{1}$, $C_{2}$, and $C_{3}$ are connected in series, so potential difference across each of them will not be $V$. It will be different across each of them depending upon its capacitance. If $V_{1}$, $V_{2}$ and $V_{3}$ are the values of potential difference across them, then
-
-$$
-V = V_{1} + V_{2} + V_{3} \quad \ldots (16.36)
-$$
-
-If $C_{e}$ is the capacitance of equivalent capacitor, the charge on it will also be equal to $Q$. Also the potential difference across $C_{e}$ will be $V$ which is the potential difference across the combination.
-
-Using the formula $C = \dfrac{Q}{V}$ or $V = \dfrac{Q}{C}$ we have
-
-$V = \dfrac{Q}{C_{e}}, \quad V_{1} = \dfrac{Q}{C_{1}}, \quad V_{2} = \dfrac{Q}{C_{2}} \quad \text{and} \quad V_{3} = \dfrac{Q}{C_{3}}$
-
-Putting these values in equation (16.36), we get
-
-$\dfrac{Q}{C_{e}} = \dfrac{Q}{C_{1}} + \dfrac{Q}{C_{2}} + \dfrac{Q}{C_{3}}$
-
-or
-
-$$
-\frac{1}{C_{e}} = \frac{1}{C_{1}} + \frac{1}{C_{2}} + \frac{1}{C_{3}} \quad \ldots (16.37)
-$$
-
-Thus,
-
-**The reciprocal of equivalent capacitance is equal to the sum of the reciprocals of individual capacitances of the capacitors connected in series.**
+:::practice-question{group="questions-numerical-problems" number="6"}
 
 ### Example 16.6
 
@@ -110,30 +50,12 @@ Two capacitors of capacitances $12\,\mu\mathrm{F}$ and $4\,\mu\mathrm{F}$ are co
 
 (ii) What is the potential difference across each capacitor?
 
+:::question-visual{src="/academy/12th/physics/04-electrostatics/figures/question-example-16-6.svg" alt="Example 6 setup; given quantities and requested unknown."}
+
 **Solution**
 
-For series combination;
+Series equivalent capacitance is $C_e=12(4)/(12+4)=3\,\mu\mathrm F$. Then
 
-$\dfrac{1}{C_{e}} = \dfrac{1}{C_{1}} + \dfrac{1}{C_{2}}$
+$$Q=C_eV=(3\times10^{-6})(80)=2.40\times10^{-4}\,\mathrm C.$$
 
-Putting the values of $C_{1}$, and $C_{2}$, we get
-
-$\dfrac{1}{C_{e}} = \dfrac{1}{12 \times 10^{-6}\,\mathrm{F}} + \dfrac{1}{4 \times 10^{-6}\,\mathrm{F}}$
-
-$= \dfrac{1 + 3}{12 \times 10^{-6}\,\mathrm{F}} = \dfrac{4}{12 \times 10^{-6}\,\mathrm{F}} = \dfrac{1}{3 \times 10^{-6}\,\mathrm{F}}$
-
-$C_{e} = 3 \times 10^{-6}\,\mathrm{F}$
-
-(i) Total charge on $C_{e}$ will be given by the formula $Q = CV$,
-
-Therefore, $Q = C_{e}V = 3 \times 10^{-6}\,\mathrm{F} \times 80\,\mathrm{V}$
-
-$Q = 2.4 \times 10^{-4}\,\mathrm{C}$
-
-(ii) In series combination charge on each capacitor will be the same $Q$. Therefore, potential difference across $C_{1}$ will be;
-
-$V_{1} = \dfrac{Q}{C_{1}} = \dfrac{2.4 \times 10^{-4}\,\mathrm{C}}{12 \times 10^{-6}\,\mathrm{F}} = 20\,\mathrm{V}$
-
-Potential difference across $C_{2}$ will be;
-
-$V_{2} = \dfrac{Q}{C_{2}} = \dfrac{2.4 \times 10^{-4}\,\mathrm{C}}{4 \times 10^{-6}\,\mathrm{F}} = 60\,\mathrm{V}$
+Both capacitors carry this charge magnitude. Their potential differences are $V_1=Q/C_1=20\,\mathrm V$ and $V_2=Q/C_2=60\,\mathrm V$, which add to 80 V.

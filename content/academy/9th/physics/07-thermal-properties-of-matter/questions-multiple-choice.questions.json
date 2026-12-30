@@ -4,111 +4,287 @@
       "number": 1,
       "statement": "How do the molecules in a solid behave?",
       "parts": [
-        { "label": "a", "text": "move randomly" },
-        { "label": "b", "text": "vibrate about their mean positions" },
-        { "label": "c", "text": "rotate and vibrate randomly at their own positions" },
-        { "label": "d", "text": "move in a straight line from hot to cold ends" }
-      ]
+        {
+          "label": "a",
+          "text": "move randomly"
+        },
+        {
+          "label": "b",
+          "text": "vibrate about their mean positions"
+        },
+        {
+          "label": "c",
+          "text": "rotate and vibrate randomly at their own positions"
+        },
+        {
+          "label": "d",
+          "text": "move in a straight line from hot to cold ends"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-solid-particles.svg",
+        "alt": "Particles closely packed in an ordered solid; motion not indicated."
+      }
     },
     {
       "number": 2,
       "statement": "What type of motion is of the molecules in a gas?",
       "parts": [
-        { "label": "a", "text": "linear motion" },
-        { "label": "b", "text": "random motion" },
-        { "label": "c", "text": "vibratory motion" },
-        { "label": "d", "text": "rotatory motion" }
-      ]
+        {
+          "label": "a",
+          "text": "linear motion"
+        },
+        {
+          "label": "b",
+          "text": "random motion"
+        },
+        {
+          "label": "c",
+          "text": "vibratory motion"
+        },
+        {
+          "label": "d",
+          "text": "rotatory motion"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-gas-particles.svg",
+        "alt": "Gas particles distributed far apart in a container with no motion arrows."
+      }
     },
     {
       "number": 3,
       "statement": "Temperature of a substance is:",
       "parts": [
-        { "label": "a", "text": "the total amount of heat contained in it" },
-        { "label": "b", "text": "the total number of molecules in it" },
-        { "label": "c", "text": "degree of hotness or coldness" },
-        { "label": "d", "text": "dependent upon the intermolecular distance" }
-      ]
+        {
+          "label": "a",
+          "text": "the total amount of heat contained in it"
+        },
+        {
+          "label": "b",
+          "text": "the total number of molecules in it"
+        },
+        {
+          "label": "c",
+          "text": "degree of hotness or coldness"
+        },
+        {
+          "label": "d",
+          "text": "dependent upon the intermolecular distance"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-temperature.svg",
+        "alt": "Two samples with labelled temperature as unknown; compare hotness or coldness."
+      }
     },
     {
       "number": 4,
       "statement": "Heat is the:",
       "parts": [
-        { "label": "a", "text": "total kinetic energy of the molecules" },
-        { "label": "b", "text": "internal energy" },
-        { "label": "c", "text": "work done by the molecules" },
-        { "label": "d", "text": "energy in transit" }
-      ]
+        {
+          "label": "a",
+          "text": "total kinetic energy of the molecules"
+        },
+        {
+          "label": "b",
+          "text": "internal energy"
+        },
+        {
+          "label": "c",
+          "text": "work done by the molecules"
+        },
+        {
+          "label": "d",
+          "text": "energy in transit"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-hot-cold.svg",
+        "alt": "A warmer body next to a cooler body; direction of energy transfer left unknown."
+      }
     },
     {
       "number": 5,
       "statement": "In Kelvin scale, the temperature corresponding to the melting point of ice is:",
       "parts": [
-        { "label": "a", "text": "zero" },
-        { "label": "b", "text": "32" },
-        { "label": "c", "text": "-273" },
-        { "label": "d", "text": "+273" }
-      ]
+        {
+          "label": "a",
+          "text": "zero"
+        },
+        {
+          "label": "b",
+          "text": "32"
+        },
+        {
+          "label": "c",
+          "text": "-273"
+        },
+        {
+          "label": "d",
+          "text": "+273"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-ice-point.svg",
+        "alt": "An ice-water mixture at standard pressure and a Kelvin thermometer with unknown reading."
+      }
     },
     {
       "number": 6,
       "statement": "The temperature which has the same value on Celsius and Fahrenheit scales is:",
       "parts": [
-        { "label": "a", "text": "-40" },
-        { "label": "b", "text": "+40" },
-        { "label": "c", "text": "+45" },
-        { "label": "d", "text": "-45" }
-      ]
+        {
+          "label": "a",
+          "text": "-40"
+        },
+        {
+          "label": "b",
+          "text": "+40"
+        },
+        {
+          "label": "c",
+          "text": "+45"
+        },
+        {
+          "label": "d",
+          "text": "-45"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-same-reading.svg",
+        "alt": "Celsius and Fahrenheit thermometers; find temperature at which numeric readings match."
+      }
     },
     {
       "number": 7,
       "statement": "Which one is a better choice for a liquid-in-glass thermometer?",
       "parts": [
-        { "label": "a", "text": "is colourless" },
-        { "label": "b", "text": "is a bad conductor" },
-        { "label": "c", "text": "expands linearly" },
-        { "label": "d", "text": "wets glass" }
-      ]
+        {
+          "label": "a",
+          "text": "is colourless"
+        },
+        {
+          "label": "b",
+          "text": "is a bad conductor"
+        },
+        {
+          "label": "c",
+          "text": "expands linearly"
+        },
+        {
+          "label": "d",
+          "text": "wets glass"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-liquid-choice.svg",
+        "alt": "A glass thermometer with a liquid column; consider useful properties without choosing one."
+      }
     },
     {
       "number": 8,
       "statement": "One disadvantage of using alcohol in a liquid-in-glass thermometer:",
       "parts": [
-        { "label": "a", "text": "it has large expansivity" },
-        { "label": "b", "text": "it has low freezing point (-112°C)" },
-        { "label": "c", "text": "it wets the glass tube" },
-        { "label": "d", "text": "its expansion is linear" }
-      ]
+        {
+          "label": "a",
+          "text": "it has large expansivity"
+        },
+        {
+          "label": "b",
+          "text": "it has low freezing point (-112°C)"
+        },
+        {
+          "label": "c",
+          "text": "it wets the glass tube"
+        },
+        {
+          "label": "d",
+          "text": "its expansion is linear"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-liquid-glass.svg",
+        "alt": "Mercury and alcohol in glass tubes, no preferred option indicated."
+      }
     },
     {
       "number": 9,
       "statement": "Water is not used as a thermometric liquid mainly due to:",
       "parts": [
-        { "label": "a", "text": "colourless" },
-        { "label": "b", "text": "being a bad conductor of heat" },
-        { "label": "c", "text": "non-linear expansion" },
-        { "label": "d", "text": "a low boiling point (100°C)" }
-      ]
+        {
+          "label": "a",
+          "text": "colourless"
+        },
+        {
+          "label": "b",
+          "text": "being a bad conductor of heat"
+        },
+        {
+          "label": "c",
+          "text": "non-linear expansion"
+        },
+        {
+          "label": "d",
+          "text": "a low boiling point (100°C)"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-water-expansion.svg",
+        "alt": "Water container and temperature measuring tube; evaluate expansion behavior."
+      }
     },
     {
       "number": 10,
       "statement": "A thermometer has a narrow capillary tube so that it:",
       "parts": [
-        { "label": "a", "text": "quickly responds to temperature changes" },
-        { "label": "b", "text": "can read the maximum temperature" },
-        { "label": "c", "text": "gives a large change for a given temperature rise" },
-        { "label": "d", "text": "can measure a large range of temperature" }
-      ]
+        {
+          "label": "a",
+          "text": "quickly responds to temperature changes"
+        },
+        {
+          "label": "b",
+          "text": "can read the maximum temperature"
+        },
+        {
+          "label": "c",
+          "text": "gives a large change for a given temperature rise"
+        },
+        {
+          "label": "d",
+          "text": "can measure a large range of temperature"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-capillary-width.svg",
+        "alt": "Two liquid-in-glass thermometers of different bore diameter; equal bulb volume."
+      }
     },
     {
       "number": 11,
       "statement": "Which thermometer is most suitable for recording rapidly varying temperature?",
       "parts": [
-        { "label": "a", "text": "thermocouple thermometer" },
-        { "label": "b", "text": "mercury-in-glass laboratory thermometer" },
-        { "label": "c", "text": "alcohol-in-glass thermometer" },
-        { "label": "d", "text": "mercury-in-glass clinical thermometer" }
-      ]
+        {
+          "label": "a",
+          "text": "thermocouple thermometer"
+        },
+        {
+          "label": "b",
+          "text": "mercury-in-glass laboratory thermometer"
+        },
+        {
+          "label": "c",
+          "text": "alcohol-in-glass thermometer"
+        },
+        {
+          "label": "d",
+          "text": "mercury-in-glass clinical thermometer"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/9th/physics/07-thermal-properties-of-matter/figures/question-rapid-temperature.svg",
+        "alt": "Temperature-time graph fluctuates rapidly; choose a suitable thermometer."
+      }
     }
   ]
 }

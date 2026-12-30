@@ -1,13 +1,14 @@
+import { isNationalBoardReader } from "@/lib/content/academicReader";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { generateAcademyQuestionSlugParams } from "@/lib/content/academyRouteIndex";
+import { hasAuthoredQuestionSolution } from "@/lib/content/academySolutionStatus";
 import { buildAcademyQuestionMetadata } from "@/lib/content/academyQuestionSeo";
 import Link from "next/link";
 
 import AcademyLessonPageLayout from "@/app/academy/components/AcademyLessonPageLayout";
 import { getAcademySubjectTopics } from "@/lib/content/academy";
 import {
-  academyAbs,
   academyTryReadUtf8,
   resolveAcademyLessonSlug,
   resolveAcademyModuleDir,
@@ -59,14 +60,25 @@ export async function generateMetadata(props: {
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { grade, subject, module, lesson, qSlug } = await props.params;
-  return buildAcademyQuestionMetadata({
+  const qNum = parseQuestionNumber(qSlug);
+  const metadata = await buildAcademyQuestionMetadata({
     grade,
     subject,
     module,
     lesson,
-    qNum: parseQuestionNumber(qSlug),
+    qNum,
     kind: "solution",
   });
+  // Manifest-backed exercise prompts are accessible before the worked
+  // solution is published, but don't index placeholder pages.
+  if (isNationalBoardReader(grade, subject, module) && lesson.startsWith("questions-") && qNum !== null) {
+    const moduleDir = await resolveAcademyModuleDir(grade, subject, module);
+    const solution = await academyTryReadUtf8(grade, subject, moduleDir, lesson, `q${qNum}`, "solution.mdx");
+    if (!hasAuthoredQuestionSolution(solution)) {
+      return { ...metadata, robots: { index: false, follow: true } };
+    }
+  }
+  return metadata;
 }
 
 export default async function Page(props: { params: Promise<Params> }) {
@@ -118,14 +130,22 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   const question = (manifest?.questions ?? []).find((x) => x.number === qNum);
   const parts = question?.parts ?? [];
+  const isChapterExercise = isNationalBoardReader(grade, subject, onDiskModule) && onDiskLesson.startsWith("questions-");
+  if (isChapterExercise && !question) notFound();
 
   const headerTitle = `Question ${qNum}`;
   const headerDescription = String(question?.statement ?? "").trim();
 
-  const questionNumbers = (manifest?.questions ?? [])
+  const manifestQuestionNumbers = (manifest?.questions ?? [])
     .map((q) => q.number)
     .filter((n): n is number => Number.isFinite(n) && n > 0)
     .sort((a, b) => a - b);
+  const questionNumbers = isChapterExercise
+    ? (await Promise.all(manifestQuestionNumbers.map(async num => ({
+        num,
+        published: hasAuthoredQuestionSolution(await academyTryReadUtf8(grade, subject, onDiskModule, onDiskLesson, `q${num}`, "solution.mdx")),
+      })))).filter(item => item.published).map(item => item.num)
+    : manifestQuestionNumbers;
   const qIndex = questionNumbers.indexOf(qNum);
   const prevQ = qIndex > 0 ? questionNumbers[qIndex - 1] : null;
   const nextQ =
@@ -177,7 +197,7 @@ export default async function Page(props: { params: Promise<Params> }) {
 
   const sideNavTitle = `Question ${qNum}`;
   const sideNavItems: SideNavItem[] =
-    parts.length > 0
+    parts.length > 0 && !isChapterExercise
       ? parts.map((p) => {
           const preview = String(p.text ?? "").trim();
           const short = preview ? preview.replace(/\s+/g, " ") : "";
@@ -192,15 +212,6 @@ export default async function Page(props: { params: Promise<Params> }) {
           active: num === qNum,
         }));
 
-  const mdxPath = academyAbs(
-    grade,
-    subject,
-    onDiskModule,
-    onDiskLesson,
-    `q${qNum}`,
-    "solution.mdx",
-  );
-
   const raw = await academyTryReadUtf8(
     grade,
     subject,
@@ -209,8 +220,10 @@ export default async function Page(props: { params: Promise<Params> }) {
     `q${qNum}`,
     "solution.mdx",
   );
-  if (raw === null) {
-    const missingMarkdown = `## Solution coming soon\n\nThis material has not been published yet. You can return to the exercise to continue practising.`;
+  const body = raw?.replace(/^---[\s\S]*?---\s*/m, "").trim();
+  const isMissingChapterSolution = isChapterExercise &&
+    !hasAuthoredQuestionSolution(body);
+  if (raw === null && !isChapterExercise) {
     return (
       <AcademyLessonPageLayout
         grade={grade}
@@ -218,13 +231,21 @@ export default async function Page(props: { params: Promise<Params> }) {
         categorySlug={module}
         topicsInCategory={topicsInCategory}
         currentTopicSlug={onDiskLesson}
-        markdown={missingMarkdown}
+        markdown={"## Solution coming soon\n\nThis material has not been published yet. You can return to the exercise to continue practising."}
+        headerTitle={headerTitle}
+        headerDescription={headerDescription}
         video={video}
       />
     );
   }
 
-  const content = raw.replace(/^---[\s\S]*?---\s*/m, "");
+  // MCQ choices and ordinary exercise subparts remain on the canonical
+  // question page instead of linking to duplicate answer-choice URLs.
+  const partsMarkdown = isChapterExercise && parts.length
+    ? `## ${onDiskLesson === "questions-multiple-choice" ? "Answer choices" : "Question parts"}\n\n${parts.map(part => `- (${part.label}) ${part.text}`).join("\n")}\n\n`
+    : "";
+  const content = partsMarkdown +
+    (isMissingChapterSolution ? "## Solution not available yet\n\nTry the question using the chapter notes. The worked solution will be added when it has been reviewed." : body ?? "");
 
   const footerNav =
     prevQ || nextQ ? (

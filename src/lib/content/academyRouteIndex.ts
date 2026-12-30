@@ -1,8 +1,10 @@
+import { isNationalBoardReader } from "./academicReader";
 import {
   academyExists,
   academyReadUtf8Sync,
   academyReaddirSync,
 } from "@/lib/content/academyPaths";
+import { hasAuthoredQuestionSolution } from "./academySolutionStatus";
 import { isAcademyAuxiliaryMdx } from "@/lib/content/academy";
 import { ACADEMY_TRACKS, type AcademyTrackId } from "@/lib/content/academyTracks";
 import {
@@ -169,7 +171,7 @@ function buildAcademyRouteCatalog(): AcademyRouteCatalog {
           (f) =>
             f.isFile() &&
             f.name.endsWith(".mdx") &&
-            !isAcademyAuxiliaryMdx(f.name),
+            (!isAcademyAuxiliaryMdx(f.name) || (isNationalBoardReader(grade, subject, unit.name) && f.name.startsWith("questions-"))),
         );
 
         for (const file of lessonFiles) {
@@ -180,7 +182,6 @@ function buildAcademyRouteCatalog(): AcademyRouteCatalog {
             module: moduleUrl,
             lesson: lessonSlug,
           };
-          lessons.push(route);
 
           const manifest = readQuestionsManifest(
             grade,
@@ -188,9 +189,28 @@ function buildAcademyRouteCatalog(): AcademyRouteCatalog {
             unit.name,
             lessonSlug,
           );
-          const questionNumbers = (manifest?.questions ?? [])
+          const questionNumbers = [...new Set((manifest?.questions ?? [])
             .map((q) => q.number)
-            .filter((n): n is number => Number.isFinite(n) && n > 0);
+            .filter((n): n is number => Number.isInteger(n) && n > 0))];
+
+          // Chapter-end question groups are auxiliary to the theory outline,
+          // but their real manifests are used by Practice and direct question links.
+          // Register canonical group/question URLs only: do not expand every
+          // MCQ option into a separate page or generate legacy aliases.
+          if (lessonSlug.startsWith("questions-")) {
+            const publishedNumbers = questionNumbers.filter(qNum => {
+              const path = [grade, subject, unit.name, lessonSlug, `q${qNum}`, "solution.mdx"];
+              return academyExists(...path) && hasAuthoredQuestionSolution(academyReadUtf8Sync(...path));
+            });
+            if (publishedNumbers.length === 0) continue;
+            lessons.push(route);
+            for (const qNum of publishedNumbers) {
+              questionsSlug.push({ ...route, qSlug: `q${qNum}` });
+            }
+            continue;
+          }
+
+          lessons.push(route);
 
           for (const qNum of questionNumbers) {
             const qStr = String(qNum);

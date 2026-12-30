@@ -1,0 +1,30 @@
+---
+title: "Solution"
+---
+
+## Solution
+
+A two-input NOR gate is an OR operation followed by inversion. Its expression is
+
+$$
+X=\overline{A+B}
+$$
+
+| A | B | X |
+|---|---|---|
+| 0 | 0 | 1 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+The output is 1 only if both inputs are 0.
+
+![NOR circuits used to make NOT, OR and AND.](/academy/10th/physics/19-electronics/figures/nor-universal.svg)
+
+**NOT:** Tie the two NOR inputs together, giving $\overline{A+A}=\overline A$.
+
+**OR:** Invert the NOR output using another NOR gate wired as NOT, giving $\overline{\overline{A+B}}=A+B$.
+
+**AND:** Invert each input first with separate NOR gates, then feed them into a third NOR gate, giving $\overline{\overline A+\overline B}=A\cdot B$.
+
+Because NOR gates alone can implement all three basic operations, NOR is called a universal gate.

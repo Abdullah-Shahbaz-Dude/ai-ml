@@ -5,4 +5,12 @@ description: "Worked solution for question 5."
 
 ## Solution
 
-### Question\n\nExplain the charging and discharging of a capacitor by drawing circuit diagrams and graphs between charge versus time. What is a time constant for a capacitor discharging through a resistor?\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+![Idealized charging and discharge circuits.](/academy/12th/physics/04-electrostatics/figures/rc-circuits.svg)
+
+During charging from zero, charge and voltage increase toward their final values while current falls. During discharge, charge and voltage decrease as energy is dissipated through resistance.
+
+$$Q_{charge}=CV_s(1-e^{-t/RC}),\qquad Q_{discharge}=Q_0e^{-t/RC}.$$
+
+![Charge–time curves for charging and discharging.](/academy/12th/physics/04-electrostatics/figures/rc-charge-curves.svg)
+
+The time constant $\tau=RC$ is the time for the discharging charge to fall to $1/e$ of its original value (about 37%). Charging reaches about 63% of its final charge in the same time.

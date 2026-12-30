@@ -5,4 +5,8 @@ description: "Worked solution for question 1."
 
 ## Solution
 
-### Question\n\nDerive an expression for the absolute electric potential at a point due to a point charge $q$.\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+The radial field of an isolated point charge is $E_r=kq/r^2$. Potential difference follows $dV=-E_rdr$. Choose $V(\infty)=0$, then
+
+$$V(r)=-\int_\infty^r\frac{kq}{r'^2}dr'=\left[\frac{kq}{r'}\right]_\infty^r=\boxed{\frac{kq}{r}}.$$
+
+Here $k=1/(4\pi\epsilon_0)$. The sign comes from the charge itself.

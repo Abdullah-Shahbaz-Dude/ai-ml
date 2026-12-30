@@ -1,10 +1,8 @@
 ---
-title: "Numerical Problems — Question 8 (Solution)"
-description: "Book answer for terminal velocity of the raindrop."
+title: "Solids and Fluid Dynamics — Numerical Problems Q8"
+description: "Source-aligned answer and checked reasoning."
 ---
 
 ## Solution
 
-$$
-28.65\,\mathrm{m\,s^{-1}}
-$$
+Convert $r=0.5\,\mathrm{mm}=5\times10^{-4}\,\mathrm m$. Neglect air density as the textbook does. The Stokes model gives $$v_t=\frac{2r^2\rho g}{9\eta}=\frac{2(5\times10^{-4})^2(1000)(9.8)}{9(19\times10^{-6})}\approx28.65\,\mathrm{m/s}.$$ **Model limitation:** this is the textbook substitution, not a realistic terminal speed for a 1-mm-diameter raindrop; at that size and predicted speed the creeping-flow assumption fails. A realistic solution needs an appropriate drag law.

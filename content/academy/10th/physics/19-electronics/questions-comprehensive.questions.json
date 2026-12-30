@@ -1,10 +1,52 @@
 {
   "questions": [
-    { "number": 1, "statement": "Explain how the depletion region of a diode changes in forward and reverse bias. What effect does this have on current flow?" },
-    { "number": 2, "statement": "Describe how an LED produces light. Also explain how the type of semiconductor material affects the colour of the light." },
-    { "number": 3, "statement": "What is Boolean logic? Discuss its importance in solving complex digital problems with examples." },
-    { "number": 4, "statement": "What are logic gates? Describe the working of NAND and OR gates with the help of truth tables and circuit symbols." },
-    { "number": 5, "statement": "How does a NOR gate work, and how can it be used to build other basic logic gates?" },
-    { "number": 6, "statement": "How can a burglar alarm be designed using a NAND gate and an LDR? Explain." }
+    {
+      "number": 1,
+      "statement": "Explain how the depletion region of a diode changes in forward and reverse bias. What effect does this have on current flow?",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-comprehensive-1-depletion-region.svg",
+        "alt": "PN junction under different bias; Compare forward and reverse bias, Depletion region and current?"
+      }
+    },
+    {
+      "number": 2,
+      "statement": "Describe how an LED produces light. Also explain how the type of semiconductor material affects the colour of the light.",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-comprehensive-2-led-colour.svg",
+        "alt": "LED and semiconductor material; Explain light emission, How does material affect colour?"
+      }
+    },
+    {
+      "number": 3,
+      "statement": "What is Boolean logic? Discuss its importance in solving complex digital problems with examples.",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-comprehensive-3-boolean-complex-decisions.svg",
+        "alt": "Boolean logic; Inputs A and B, Build logical decisions"
+      }
+    },
+    {
+      "number": 4,
+      "statement": "What are logic gates? Describe the working of NAND and OR gates with the help of truth tables and circuit symbols.",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-comprehensive-4-nand-or-gates.svg",
+        "alt": "Logic gate comparison; NAND and OR, Truth tables and symbols?"
+      }
+    },
+    {
+      "number": 5,
+      "statement": "How does a NOR gate work, and how can it be used to build other basic logic gates?",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-comprehensive-5-nor-other-gates.svg",
+        "alt": "NOR gate; How can gates be combined?, Explain Boolean relationships"
+      }
+    },
+    {
+      "number": 6,
+      "statement": "How can a burglar alarm be designed using a NAND gate and an LDR? Explain.",
+      "questionVisual": {
+        "src": "/academy/10th/physics/19-electronics/figures/question-comprehensive-6-alarm-nand-ldr.svg",
+        "alt": "Conceptual sensor and logic system; LDR input, NAND logic, Alarm output relation?"
+      }
+    }
   ]
 }

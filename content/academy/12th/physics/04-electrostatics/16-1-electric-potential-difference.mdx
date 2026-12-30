@@ -6,54 +6,40 @@ order: 101
 
 ## 16.1 Electric Potential Difference
 
-The electric potential difference is the work done per unit charge in moving a charge between two points, and is expressed as:
+![The electric field points from higher toward lower potential; a graph of potential slopes downward in the field direction.](/academy/12th/physics/04-electrostatics/figures/potential-gradient.svg)
 
-$$
-V = V_{B} - V_{A} = \frac{W_{AB}}{q_{o}} = \frac{\Delta U}{q_{o}} \quad \ldots (16.1)
-$$
+Think of a positive test charge moving through an electric field. The field can transfer energy to the charge or oppose its motion. The potential difference between A and B is the change in electric potential energy per unit test charge,
 
-The SI unit is the volt, where
+$$\boxed{V_B-V_A=\frac{U_B-U_A}{q}}.$$
 
-$$
-1\,\mathrm{V} = \frac{1\,\mathrm{J}}{1\,\mathrm{C}} \quad \ldots (16.2)
-$$
+A volt is one joule per coulomb. For quasi-static movement, external work equals $\Delta U$, whereas the work done by the electric field is $W_{field}=-\Delta U$.
 
-It can be converted into other units such as kilovolts or millivolts by simple scaling. The relationship between electric potential difference and the electric field:
+### Field as potential gradient
 
-$$
-\Delta V = E.\Delta d \quad \ldots (16.3)
-$$
+For a small displacement along the electric field in one dimension,
 
-It is given by the fact that the electric field represents the rate of change of potential with distance, expressed as:
+$$E_x=-\frac{dV}{dx}.$$
 
-$$
-E = -\frac{\Delta V}{\Delta d} \quad \ldots (16.4)
-$$
+The minus sign means the field points toward decreasing potential. In a uniform field along the displacement, the magnitude is $E=|\Delta V|/d$. A positive charge tends to accelerate toward lower potential; a negative charge does the opposite.
 
-Where the negative sign indicates that the field points from higher to lower potential. In the case of a uniform electric field, this relation simplifies to:
+:::practice-question{group="questions-constructed-response" number="3"}
 
-$$
-E = \frac{V}{d} \quad \ldots (16.5)
-$$
+:::practice-question{group="questions-multiple-choice" number="5"}
 
-Showing that the potential difference between two points is directly proportional to the electric field strength and the distance between them; thus, a stronger electric field causes a more rapid decrease in potential, providing a clear physical link between field intensity and voltage variation in space.
+:::practice-question{group="questions-numerical-problems" number="1"}
 
-*(Fig. 16.1)*
+:::practice-question{group="questions-numerical-problems" number="3"}
 
 ### Example 16.1
 
 A $6$ volts battery is connected to two parallel copper plates separated by a distance of $0.3\,\mathrm{cm}$. Find the electric field intensity between them.
 
+:::question-visual{src="/academy/12th/physics/04-electrostatics/figures/question-example-16-1.svg" alt="Example 1 setup with given values and requested unknown."}
+
 **Solution**
 
-Potential difference between the plates $\Delta V = 6\,\mathrm{V}$
+The plates have potential difference magnitude $6\,\mathrm V$ and separation $d=0.003\,\mathrm m$. Neglect edge effects.
 
-Distance between the plates $= \Delta d = 0.3\,\mathrm{cm} = 0.003\,\mathrm{m}$
+$$E=\frac{|\Delta V|}{d}=\frac6{0.003}=2000\,\mathrm{N\,C^{-1}}.$$
 
-Using, $E = \dfrac{\Delta V}{\Delta d}$
-
-Putting the values, $E = \dfrac{6\,\mathrm{V}}{0.003\,\mathrm{m}} = 2000\,\mathrm{NC^{-1}}$
-
-**For your information**
-
-> Although we have assumed that the points at infinity are at zero potential, yet the Earth is assumed to be at zero potential practically. Therefore, absolute value of the electric potential at a point is measured with respect to the Earth.
+The field points from the positive plate toward the negative plate.

@@ -1,8 +1,36 @@
 ---
-title: "Questions Multiple Choice — Question 3 (Solution)"
-description: "Worked solution for question 3."
+title: "RC time constant — MCQ 17.3"
+description: "Calculate the RC charging time constant for a 10 kΩ resistor and 0.05 μF capacitor; the textbook options contain a discrepancy."
 ---
 
 ## Solution
 
-### Question\n\nIn an RC-circuit a $10\,\mathrm{k}\Omega$ resistance is connected in series to a capacitor of $0.05\,\mu\mathrm{F}$. The applied voltage for charging is $36\,\mathrm{V}$, the RC-time constant to charge capacitor is:\n\nContent coming soon. Write the full solution here, or use the part files (p-i.mdx, p-ii.mdx, …) for each part.
+**Given**
+
+$$R=10\,\mathrm{k}\Omega=10^4\,\Omega$$
+
+$$C=0.05\,\mu\mathrm{F}=5\times10^{-8}\,\mathrm{F}$$
+
+**1. Use the charging time constant**
+
+$$\tau=RC$$
+
+**2. Substitute and convert to milliseconds**
+
+$$\begin{aligned}
+\tau&=(10^4)(5\times10^{-8})\,\mathrm{s}\\
+&=5\times10^{-4}\,\mathrm{s}\\
+&=0.5\,\mathrm{ms}
+\end{aligned}$$
+
+**Final answer: $0.5\,\mathrm{ms}$.**
+
+The printed MCQ 17.3 (PDF page 115) gives options $0.0578$, $0.009$, $0.549$ and $5.49\,\mathrm{ms}$. None equals the calculated value. Option (c) is the closest, but it is not mathematically correct for the stated resistance and capacitance.
+
+### Why does the supply voltage not appear?
+
+The time constant describes the **speed** of an RC charging process, rather than its final voltage. In one time constant, an initially uncharged capacitor reaches about $63.2\%$ of its final voltage:
+
+$$V_C(\tau)=36(1-e^{-1})\approx22.8\,\mathrm{V}.$$
+
+A larger resistance or capacitance makes charging slower. Changing the applied voltage changes the final capacitor voltage, not $\tau$.

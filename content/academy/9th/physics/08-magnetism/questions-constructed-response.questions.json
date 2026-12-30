@@ -1,9 +1,44 @@
 {
   "questions": [
-    { "number": 1, "statement": "Two bar magnets are stored in a wooden box. Label the poles of the magnets and identify P and Q objects." },
-    { "number": 2, "statement": "A steel bar has to be magnetised by placing it inside a solenoid such that end A of the bar becomes the N-pole and end B becomes the S-pole. Draw a circuit diagram of the solenoid showing the steel bar inside it." },
-    { "number": 3, "statement": "Two bar magnets are lying as shown in the figure. A compass is placed at the middle of the gap. Its needle settles in the north-south direction. Label the N and S poles of the magnets. Justify your answer by drawing field lines." },
-    { "number": 4, "statement": "Electric current or motion of electrons produces a magnetic field. Is the reverse process true, that is, does a magnetic field give rise to electric current? If yes, give an example and describe it briefly." },
-    { "number": 5, "statement": "Four similar solenoids are placed in a circle as shown in the figure. The magnitude of current in all of them should be the same. Show by diagram the direction of current in each solenoid such that when the current in any one solenoid is switched OFF, the net magnetic field at the centre O is directed towards that solenoid. Explain your answer." }
+    {
+      "number": 1,
+      "statement": "Two bar magnets are stored in a wooden box. Label the poles of the magnets and identify P and Q objects.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-keepers.svg",
+        "alt": "Wooden box with two vertical magnets coloured oppositely and top P and bottom Q strips, as in source."
+      }
+    },
+    {
+      "number": 2,
+      "statement": "A steel bar has to be magnetised by placing it inside a solenoid such that end A of the bar becomes the N-pole and end B becomes the S-pole. Draw a circuit diagram of the solenoid showing the steel bar inside it.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-steel-bar.svg",
+        "alt": "Given unmagnetised steel bar AB; requested final north pole at A and south at B."
+      }
+    },
+    {
+      "number": 3,
+      "statement": "Two bar magnets are lying as shown in the figure. A compass is placed at the middle of the gap. Its needle settles in the north-south direction. Label the N and S poles of the magnets. Justify your answer by drawing field lines.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-compass-gap.svg",
+        "alt": "Two horizontal unlabeled magnets on either side of the compass, needle north–south as printed."
+      }
+    },
+    {
+      "number": 4,
+      "statement": "Electric current or motion of electrons produces a magnetic field. Is the reverse process true, that is, does a magnetic field give rise to electric current? If yes, give an example and describe it briefly.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-induction.svg",
+        "alt": "A magnet beside a wire coil connected to a meter; investigate the reverse of current creating a field."
+      }
+    },
+    {
+      "number": 5,
+      "statement": "Four similar solenoids are placed in a circle as shown in the figure. The magnitude of current in all of them should be the same. Show by diagram the direction of current in each solenoid such that when the current in any one solenoid is switched OFF, the net magnetic field at the centre O is directed towards that solenoid. Explain your answer.",
+      "questionVisual": {
+        "src": "/academy/9th/physics/08-magnetism/figures/question-four-solenoids.svg",
+        "alt": "Four identical coils A left, B bottom, C right, D top around centre O; equal current magnitudes, directions not given."
+      }
+    }
   ]
 }

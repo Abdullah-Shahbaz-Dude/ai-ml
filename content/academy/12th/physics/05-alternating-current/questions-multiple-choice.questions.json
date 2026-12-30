@@ -4,101 +4,261 @@
       "number": 1,
       "statement": "Name of device that is used as a part of charging circuit for mobile phones is:",
       "parts": [
-        { "label": "a", "text": "full-wave bridge rectifier" },
-        { "label": "b", "text": "half-wave rectifier" },
-        { "label": "c", "text": "AC generator" },
-        { "label": "d", "text": "battery" }
-      ]
+        {
+          "label": "a",
+          "text": "full-wave bridge rectifier"
+        },
+        {
+          "label": "b",
+          "text": "half-wave rectifier"
+        },
+        {
+          "label": "c",
+          "text": "AC generator"
+        },
+        {
+          "label": "d",
+          "text": "battery"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-charger-component.svg",
+        "alt": "Conceptual charger rectification; AC input, DC output, Which component converts the waveform?"
+      }
     },
     {
       "number": 2,
       "statement": "A $10\\,\\mu\\mathrm{F}$ capacitor is plugged into a $110\\,\\mathrm{V}$, $60\\,\\mathrm{Hz}$ voltage source, with an ammeter in series. The value of $I_{\\mathrm{rms}}$ that passes through the capacitor is:",
       "parts": [
-        { "label": "a", "text": "$0.0415\\,\\mathrm{A}$" },
-        { "label": "b", "text": "$0.415\\,\\mathrm{A}$" },
-        { "label": "c", "text": "$415\\,\\mathrm{A}$" },
-        { "label": "d", "text": "$0.0415\\,\\mathrm{Ma}$" }
-      ]
+        {
+          "label": "a",
+          "text": "$0.0415\\,\\mathrm{A}$"
+        },
+        {
+          "label": "b",
+          "text": "$0.415\\,\\mathrm{A}$"
+        },
+        {
+          "label": "c",
+          "text": "$415\\,\\mathrm{A}$"
+        },
+        {
+          "label": "d",
+          "text": "$0.0415\\,\\mathrm{Ma}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-ac-capacitor-10uf.svg",
+        "alt": "Capacitor on AC source; C = 10 μF, V_rms = 110 V; f = 60 Hz, I_rms?"
+      }
     },
     {
       "number": 3,
       "statement": "In an RC-circuit a $10\\,\\mathrm{k}\\Omega$ resistance is connected in series to a capacitor of $0.05\\,\\mu\\mathrm{F}$. The applied voltage for charging is $36\\,\\mathrm{V}$, the RC-time constant to charge capacitor is:",
       "parts": [
-        { "label": "a", "text": "$0.0578\\,\\mathrm{ms}$" },
-        { "label": "b", "text": "$0.009\\,\\mathrm{ms}$" },
-        { "label": "c", "text": "$0.549\\,\\mathrm{ms}$" },
-        { "label": "d", "text": "$5.49\\,\\mathrm{ms}$" }
-      ]
+        {
+          "label": "a",
+          "text": "$0.0578\\,\\mathrm{ms}$"
+        },
+        {
+          "label": "b",
+          "text": "$0.009\\,\\mathrm{ms}$"
+        },
+        {
+          "label": "c",
+          "text": "$0.549\\,\\mathrm{ms}$"
+        },
+        {
+          "label": "d",
+          "text": "$5.49\\,\\mathrm{ms}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-rc-time-constant.svg",
+        "alt": "Series RC charging circuit, R 10 kΩ, C 0.05 μF, applied 36 V, time constant unknown."
+      }
     },
     {
       "number": 4,
       "statement": "In a purely inductive or capacitive circuit, the average power consumed is:",
       "parts": [
-        { "label": "a", "text": "equal to apparent power" },
-        { "label": "b", "text": "minimum" },
-        { "label": "c", "text": "maximum" },
-        { "label": "d", "text": "zero" }
-      ]
+        {
+          "label": "a",
+          "text": "equal to apparent power"
+        },
+        {
+          "label": "b",
+          "text": "minimum"
+        },
+        {
+          "label": "c",
+          "text": "maximum"
+        },
+        {
+          "label": "d",
+          "text": "zero"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-reactive-power.svg",
+        "alt": "Ideal reactive AC circuit; Purely inductive or capacitive, Average power consumed?"
+      }
     },
     {
       "number": 5,
       "statement": "Through which of the AC-circuit elements both emf and current are in phase?",
       "parts": [
-        { "label": "a", "text": "resistance" },
-        { "label": "b", "text": "inductor" },
-        { "label": "c", "text": "capacitor" },
-        { "label": "d", "text": "LED" }
-      ]
+        {
+          "label": "a",
+          "text": "resistance"
+        },
+        {
+          "label": "b",
+          "text": "inductor"
+        },
+        {
+          "label": "c",
+          "text": "capacitor"
+        },
+        {
+          "label": "d",
+          "text": "LED"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-in-phase-element.svg",
+        "alt": "Three ideal AC elements; R, L, C, Which has voltage and current in phase?"
+      }
     },
     {
       "number": 6,
       "statement": "An inductor with a reactance of $120\\,\\Omega$, a capacitor with a reactance of $150\\,\\Omega$ and a $24\\,\\Omega$ resistance are connected in series across a $220\\,\\mathrm{V}$ source. When the circuit is at resonance, then voltage across the inductor is:",
       "parts": [
-        { "label": "a", "text": "$1030\\,\\mathrm{V}$" },
-        { "label": "b", "text": "$1.1\\,\\mathrm{KV}$" },
-        { "label": "c", "text": "$1200\\,\\mathrm{V}$" },
-        { "label": "d", "text": "$11\\,\\mathrm{kV}$" }
-      ]
+        {
+          "label": "a",
+          "text": "$1030\\,\\mathrm{V}$"
+        },
+        {
+          "label": "b",
+          "text": "$1.1\\,\\mathrm{KV}$"
+        },
+        {
+          "label": "c",
+          "text": "$1200\\,\\mathrm{V}$"
+        },
+        {
+          "label": "d",
+          "text": "$11\\,\\mathrm{kV}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-series-resonance-inconsistent.svg",
+        "alt": "RLC series circuit; X_L = 120 Ω; X_C = 150 Ω, R = 24 Ω; V = 220 V, Voltage across L at resonance?"
+      }
     },
     {
       "number": 7,
       "statement": "If magnetic field is doubled in an inductor, then, magnetic energy density becomes:",
       "parts": [
-        { "label": "a", "text": "$6$ times" },
-        { "label": "b", "text": "half" },
-        { "label": "c", "text": "$4$ times" },
-        { "label": "d", "text": "constant" }
-      ]
+        {
+          "label": "a",
+          "text": "$6$ times"
+        },
+        {
+          "label": "b",
+          "text": "half"
+        },
+        {
+          "label": "c",
+          "text": "$4$ times"
+        },
+        {
+          "label": "d",
+          "text": "constant"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-magnetic-energy-density.svg",
+        "alt": "Inductor magnetic field changes; Initial field B, Final field 2B, Energy density ratio?"
+      }
     },
     {
       "number": 8,
       "statement": "RC-time constant is measured in:",
       "parts": [
-        { "label": "a", "text": "ohm" },
-        { "label": "b", "text": "henry" },
-        { "label": "c", "text": "volts" },
-        { "label": "d", "text": "second" }
-      ]
+        {
+          "label": "a",
+          "text": "ohm"
+        },
+        {
+          "label": "b",
+          "text": "henry"
+        },
+        {
+          "label": "c",
+          "text": "volts"
+        },
+        {
+          "label": "d",
+          "text": "second"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-rc-unit.svg",
+        "alt": "RC circuit; Product RC, What is its unit?"
+      }
     },
     {
       "number": 9,
       "statement": "Resonance frequency of RLC-series circuit is $f$. If the capacitance is made $4$ time the initial value, then the resonance frequency becomes:",
       "parts": [
-        { "label": "a", "text": "half" },
-        { "label": "b", "text": "one third" },
-        { "label": "c", "text": "twice" },
-        { "label": "d", "text": "four times" }
-      ]
+        {
+          "label": "a",
+          "text": "half"
+        },
+        {
+          "label": "b",
+          "text": "one third"
+        },
+        {
+          "label": "c",
+          "text": "twice"
+        },
+        {
+          "label": "d",
+          "text": "four times"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-resonance-capacitance-quad.svg",
+        "alt": "Series RLC resonant circuit; C → 4C, L fixed, New resonant frequency?"
+      }
     },
     {
       "number": 10,
       "statement": "The magnitude of mutual inductance $M$ between two coils when current changes at $20\\,\\mathrm{A\\,s^{-1}}$ in one coil induces an emf of $50\\,\\mathrm{mV}$ in the other is:",
       "parts": [
-        { "label": "a", "text": "$5\\,\\mathrm{mH}$" },
-        { "label": "b", "text": "$2.5\\,\\mathrm{mH}$" },
-        { "label": "c", "text": "$0.0025\\,\\mu\\mathrm{H}$" },
-        { "label": "d", "text": "$25\\,\\mathrm{mH}$" }
-      ]
+        {
+          "label": "a",
+          "text": "$5\\,\\mathrm{mH}$"
+        },
+        {
+          "label": "b",
+          "text": "$2.5\\,\\mathrm{mH}$"
+        },
+        {
+          "label": "c",
+          "text": "$0.0025\\,\\mu\\mathrm{H}$"
+        },
+        {
+          "label": "d",
+          "text": "$25\\,\\mathrm{mH}$"
+        }
+      ],
+      "questionVisual": {
+        "src": "/academy/12th/physics/05-alternating-current/figures/question-mutual-inductance-50mv.svg",
+        "alt": "Two coupled coils; dI₁/dt = 20 A/s, Induced emf = 50 mV, Mutual inductance?"
+      }
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { splitExampleQuestionVisual, type QuestionVisual } from "@/app/academy/components/exerciseQuestions";
 import { slugifyHeading } from "@/lib/slugifyHeading";
 
 /** The authored Chapter 5 Markdown remains the single source of truth.
@@ -130,14 +131,14 @@ export function splitChapter5SolutionBlocks(markdown: string): Chapter5ReadingBl
  * Non-example headings and theory are preserved verbatim. */
 export type Chapter5ExampleBlock =
   | { kind: "markdown"; markdown: string }
-  | { kind: "example"; title: string; number: string; statement: string; body: string };
+  | { kind: "example"; title: string; number: string; statement: string; body: string; questionVisual?: QuestionVisual };
 
 export function splitChapter5ExampleCards(markdown: string): Chapter5ExampleBlock[] {
   const lines = markdown.split("\n");
   const blocks: Chapter5ExampleBlock[] = [];
   let cursor = 0;
   for (let i = 0; i < lines.length; i++) {
-    const heading = lines[i].match(/^### (Example (\d+)\b.*)$/);
+    const heading = lines[i].match(/^### (Example (\d+(?:\.\d+)*)\b.*)$/);
     if (!heading) continue;
     let end = i + 1;
     while (end < lines.length && !/^#{1,3}\s+/.test(lines[end])) end++;
@@ -149,7 +150,13 @@ export function splitChapter5ExampleCards(markdown: string): Chapter5ExampleBloc
     if (!statement || !lines.slice(statementEnd, end).some(line => /^\s*\*\*Solution\*\*\s*$/.test(line))) continue;
     const prefix = lines.slice(cursor, i).join("\n");
     if (prefix.trim()) blocks.push({ kind: "markdown", markdown: prefix });
-    blocks.push({ kind: "example", title: heading[1], number: heading[2], statement, body: lines.slice(statementEnd, end).join("\n") });
+    const body = lines.slice(statementEnd, end).join("\n");
+    const visual = splitExampleQuestionVisual(body);
+    blocks.push({
+      kind: "example", title: heading[1], number: heading[2], statement,
+      body: visual ? [visual.before, visual.after].filter(Boolean).join("\n\n") : body,
+      questionVisual: visual?.questionVisual,
+    });
     cursor = end;
     i = end - 1;
   }

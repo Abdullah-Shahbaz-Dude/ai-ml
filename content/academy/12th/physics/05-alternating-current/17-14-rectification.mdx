@@ -6,61 +6,18 @@ order: 114
 
 ## 17.14 Rectification
 
-**Rectification is the process of converting alternating current into direct current.**
-Diodes allow current to flow in one direction (forward bias) but block it in the opposite direction (reverse bias).Rectification is of two types, half wave rectification and full wave rectification. Rectification is commonly used in electronic devices that require a stable DC power source, such as computers and smartphones, as most household and commercial power is AC.
+![AC input, half-wave rectified output, and full-wave rectified output.](/academy/12th/physics/05-alternating-current/figures/rectifier-waveforms.svg)
 
-*(Fig. 17.13: Working of a half-wave rectifier, showing graphically its input and output wave forms.)*
+A diode conducts more readily in one direction than the other. **Rectification** converts AC into unidirectional current. Half-wave rectification uses one half-cycle; full-wave rectification uses both halves.
 
-**Brain teaser**
+![Conceptual bridge rectifier: two diagonal diode paths alternate as the AC polarity reverses.](/academy/12th/physics/05-alternating-current/figures/bridge-rectifier-concept.svg)
 
-> Cell phones store AC or DC?
-> Cell phone batteries store DC in them, since it is easier to store DC than AC. DC is also safer compared to AC. The electric grid provides AC only. Therefore, the AC is converted to DC using a rectifier before charging the cell phones or any other portable devices such as laptops, flashlights, etc.
+A full-wave bridge has four diodes. During each half-cycle, a different pair conducts, keeping the load current in one direction. The idealized output follows $|V_0\sin\omega t|$. Its ripple frequency is twice the supply frequency.
 
-### Diode as a Rectifier
+A smoothing capacitor across the load charges near peaks and discharges between them, reducing ripple. Under small-ripple conditions a useful estimate is $\Delta V\approx I_{load}/(2fC)$ for full-wave rectification.
 
-A diode allows large current to flow when forward biased. However, the current through a reverse biased diode is practically zero. It is due to this important property of the diode that it can be used for rectification i.e., to convert alternating current into unidirectional current or direct current.
+A typical charger employs rectification and regulated conversion; realistic power supplies also use isolation and protection. This is a conceptual diagram, not mains wiring guidance.
 
-### Half-Wave Rectifier
+:::practice-question{group="questions-comprehensive" number="5"}
 
-In a half-wave rectification, an AC signal is converted into pulsating direct current DC by passing one half-cycle of waveform and blocking the other half. In Fig. 17.13, alternating voltage of period $T$ called input voltage is supplied to a diode D which is connected in series with a load resistance $R_{L}$. The working of half-wave rectifier is based on the fact that the diode allows the current flow only in one direction. Thus, it converts the AC signal into DC signal. Figure 17.13 shows the circuit of half-wave rectification and it is working showing graphically its input and output wave forms.
-
-During positive half-cycle of the input alternating voltage i.e., during the interval $0\rightarrow T/2$, the diode D is forward bias, so it offers a very low resistance and current flows through $R_{L}$. The flow of current through $R_{L}$ causes a potential drop across it which varies in accordance with the alternating input (Fig. 17.13).
-During negative half cycle, during the interval $T/2\rightarrow T$, the diode becomes reverse bias and offers a very high resistance, so practically no current flows through $R_{L}$ and potential drop across it is almost zero (Fig. 17.13). The same events repeat during the next cycle and so on. The current across $R_{L}$ flows in only one direction which means it is direct current. However, this current flows in pulses. The voltage which appears across load resistance $R_{L}$ is known as output voltage.
-
-**For your information**
-
-> A circuit board view of half-wave rectifier with its different components
-> RECTIFIERS ARE USED IN UPS AT HOMES FOR BACKUP POWER.
-
-### Full0-Wave Rectification
-
-Rectification during which both halves of alternating input voltage are converted into unidirectional current through a resistance is called full-wave rectification. Full-wave rectification is achieved by a bridge rectifier in which four individual rectifying diodes are connected in a closed loop “bridge” configuration to produce the desired output. The single secondary winding is connected to one side of the diode bridge network and the load to the other side. The four diodes labelled diodes D₁ to D₄ are arranged in “series pairs” with only two diodes conducting current during each half-cycle as shown in Fig. 17.15(a)
-
-*(Fig. 17.15(a): Full-wave bridge rectifier circuit showing 4 diode network with load resistance.)*
-
-**The Positive Half-cycle:** We know that diode conducts only when it is forward bias. During the positive half-cycle of the supply i.e., during the time $0 \rightarrow T/2$, the terminal A of the bridge is positive w.r.t. its other terminal B. Now the diodes D₁ and D₃, become forward biased and conduct in series while diodes D₂ and D₄ are reverse biased and the current flows through the load resistance R as shown in Fig. 17.15 (b)
-
-*(Fig. 17.15(b) ,Figure 17.15 (c): Full-wave bridge rectifier circuit showing its working during its positive and negative half cycles and also representing graphically its input and output waveforms.)*
-
-**The Negative Half-cycle:** During the negative half cycle of the supply, during the time $T/2 \rightarrow T$, terminal A is negative and B is positive. Now the diodes D₂ and D₄, conduct in series, but diodes D₁ and D₂, switch “OFF” as they are now reverse biased. The current flowing through the load is the same direction as before as shown in Fig. 17.15 (c). If we take a comparison of Figs. 17.15(b) and 17.15(c), it can be seen that direction of current flow through the load resistance is same in both half of the cycle. Thus, both halves of the alternating input voltage send a unidirectional current through load resistance R. The output voltage is not smooth but pulsating. It can be made smooth using a circuit called filter which may consist of capacitors. Mobile phone chargers typically use full-wave bridge rectifier as part of their circuitry. The rectifier converts the alternating current from the wall outlet into direct current, which is necessary to charge the phone's battery.
-
-*(Fig. 17.16(a): Circuit diagram showing the use of Full wave Bridge Rectifier in mobile charger circuit.)*
-
-### Full-Wave Bridge Rectifier with Single Smoothing Capacitor
-
-In AC to DC conversion, smoothing filters are used to reduce the ripple voltage after rectification. When AC is rectified, the output is pulsating DC, which is not suitable for most electronic devices. Smoothing filters help to produce a more stable DC voltage by filtering the AC components (ripples). They are of different types. In capacitor filter, a capacitor is connected in parallel with the load. It charges when the rectified voltage increases and discharges when the voltage decreases, thereby smoothing the output.
-
-*(Fig. 17.16(b): A Compact Full wave Bridge Rectifier used in electronics.)*
-
-Smoothing or reservoir capacitors connected in parallel with the load across the output of the full-wave bridge rectifier circuit, increase the average DC output level even higher as the capacitor acts like a storage device as shown in Fig. 17.17. The smoothing capacitor converts the full-wave rippled output of the rectifier into a more smooth DC output voltage. We can see the effect it has on the rectified output waveform with different values of smoothing capacitor installed.
-
-*(Fig. 17.17: The smoothing capacitor converts the full-wave rippled output of the rectifier into a more smooth DC output voltage.)*
-
-The maximum ripple voltage present in a full-wave rectifier bridge circuit is not determined by the value of the smoothing capacitor but by the frequency and load current, and is calculated as:
-$V_{\mathrm{ripple}} = \dfrac{I_{\mathrm{DC}}}{f_{\mathrm{ripple}} C}$ or $V_{\mathrm{ripple}} = \dfrac{I_{\mathrm{DC}}}{2fC}$
-where $I_{\mathrm{DC}}$ is the load current in ampere, $f$ is input frequency and $C$ is capacitance in farad ($\mathrm{F}$). It is to be noted that ripple frequency $f_{\mathrm{ripple}}$ is twice that of the input frequency, i.e.,
-$f_{\mathrm{ripple}} = 2f$
-
-**Brain teaser**
-
-> Our heart is driven by electric pulses; the high electric frequency of AC current can affect the frequency of the heart and can lead to a heart attack.
+:::practice-question{group="questions-multiple-choice" number="1"}

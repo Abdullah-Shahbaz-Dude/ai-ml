@@ -8,6 +8,7 @@ import {
 } from "@/lib/content/academy";
 import {
   academyTryReadUtf8,
+  academyReaddir,
   publicExists,
   publicReaddir,
   resolveAcademyLessonSlug,
@@ -23,6 +24,8 @@ import {
   resolveAssociatedTheorySlug,
   type AcademyWorkedExample,
 } from "@/lib/content/academyUnitContent";
+import { isNationalBoardReader } from "@/lib/content/academicReader";
+import type { AcademicExerciseGroup } from "./AcademicChapterReader";
 import { splitMarkdownSubtopics } from "@/lib/content/academySubtopics";
 import AcademyLessonPageLayout, {
   type AcademyReaderTab,
@@ -260,7 +263,7 @@ async function getChapterTopicBundle(
     );
     const chapter5Bundle = grade === "11th" && subject === "math" && academyModuleUrlSlug(onDiskModule) === "partial-fractions";
     let tExplanation: string | null = null;
-    if (chapter5Bundle) {
+    if (chapter5Bundle || isNationalBoardReader(grade, subject, onDiskModule)) {
       for (const file of [`${t.slug}-explanation.mdx`, "explanation.mdx", `explanation-${t.slug}.mdx`]) {
         const explanation = await academyTryReadUtf8(grade, subject, onDiskModule, file);
         if (explanation) {
@@ -275,6 +278,7 @@ async function getChapterTopicBundle(
       tExamples,
       subject,
       tExplanation,
+      { grade, subject, module: onDiskModule, lesson: t.slug },
     );
 
     return {
@@ -287,7 +291,7 @@ async function getChapterTopicBundle(
       exerciseQuestions: tExercise.questions,
       exerciseMarkdown: tExercise.exerciseMarkdown,
       exerciseSlug: tExercise.exerciseSlug,
-      ...(chapter5Bundle ? {
+      ...(chapter5Bundle || isNationalBoardReader(grade, subject, onDiskModule) ? {
         explanationMarkdown: tExplanation,
         video: getAcademyLessonVideo(grade, subject, academyModuleUrlSlug(onDiskModule), t.slug, String(t.frontmatter.title ?? t.slug)),
       } : {}),
@@ -397,8 +401,8 @@ export default async function AcademyLessonView({
     grade,
     subject,
     onDiskModule,
-    theoryLessonSlug,
-    theoryFileRaw ?? undefined,
+    isExerciseUrl ? onDiskLesson : theoryLessonSlug,
+    isExerciseUrl ? undefined : theoryFileRaw ?? undefined,
   );
 
   // Extract or load worked examples
@@ -500,6 +504,7 @@ export default async function AcademyLessonView({
     examples,
     subject,
     explanationMarkdown,
+    { grade, subject, module: onDiskModule, lesson: theoryLessonSlug },
   );
 
   // Load all theory topics in the chapter/unit so the Unified Guide scrolls through the entire chapter
@@ -573,6 +578,20 @@ export default async function AcademyLessonView({
     }),
   );
 
+  // Discover remaining chapter-level exercise manifests (e.g. physics short answers and numerical problems).
+  // Reuse already-associated groups rather than serializing their solutions twice.
+  const chapterExercises: AcademicExerciseGroup[] = [];
+  if (isNationalBoardReader(grade, subject, onDiskModule) && !(grade === "11th" && subject === "math" && academyModuleUrlSlug(onDiskModule) === "partial-fractions") && initialTab !== "exercise") {
+    const seen = new Set(chapterTopics.map(topic => topic.exerciseSlug).filter(Boolean));
+    const entries = await academyReaddir(grade, subject, onDiskModule).catch(() => []);
+    const slugs = entries.filter(entry => entry.isFile() && entry.name.endsWith(".questions.json")).map(entry => entry.name.replace(/\.questions\.json$/, ""));
+    const results = await Promise.all(slugs.filter(slug => !seen.has(slug)).map(async slug => {
+      const item = await resolveAssociatedExercise(grade, subject, onDiskModule, slug);
+      return { slug, label: /^exercise-\d+-\d+$/.test(slug) ? "Exercise " + slug.slice(9).replace(/-/g, ".") : slug.replace(/^questions-/, "").split("-").map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(" "), questions: item.questions ?? [], markdown: item.exerciseMarkdown };
+    }));
+    chapterExercises.push(...results.filter(item => item.questions.length || item.markdown));
+  }
+
   const lessonClean =
     meta?.frontmatter.title ||
     lesson.replaceAll("-", " ").replace(/\b\w/g, (c) => c.toUpperCase());
@@ -628,6 +647,7 @@ export default async function AcademyLessonView({
         topicsInCategory={topicsInCategory}
         currentTopicSlug={theoryLessonSlug}
         chapterTopics={chapterTopics}
+        chapterExercises={chapterExercises}
         meta={meta}
         markdown={theoryContent}
         explanationMarkdown={explanationMarkdown}

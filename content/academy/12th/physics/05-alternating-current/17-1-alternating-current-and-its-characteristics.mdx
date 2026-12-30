@@ -6,117 +6,44 @@ order: 101
 
 ## 17.1 Alternating Current and its Characteristics
 
-An alternating current AC means a sinusoidally varying current which can be represented by time dependent sine or cosine functions. The emf of an AC generator is given by the following equation, for voltage:
+![A sinusoidal current alternates above and below zero; peak and peak-to-peak values differ.](/academy/12th/physics/05-alternating-current/figures/ac-characteristics.svg)
 
-$$
-V = V_{o} \sin \omega t \quad \ldots (17.1)
-$$
+Direct current (DC) has a fixed direction, while alternating current (AC) reverses periodically. A sinusoidal AC has instantaneous current
 
-where $V$ represents magnitude of alternating current or voltage corresponding to time $t$, $V_{o}$ represents maximum value of voltage and $\omega$ is the angular frequency of alternating voltage as shown in Fig 17.1. We can write Eq. 17.1 for current as:
-$I = I_{o} \sin \omega t$
-where $I$ is instantaneous value of alternating current at time $t$, $I_{o}$ is its maximum or peak value $\omega$ is its angular frequency.
+$$I=I_0\sin(\omega t+\phi).$$
 
-**A periodically varying current or voltage is termed as alternating if every cycle corresponds to one time period ($T$) with two exactly symmetrical half cycles having one half is positive and remaining half is negative.**
-In case of current, the direction of current reverses after every half-cycle and in case of voltages, the polarity of potential difference reverses after every half cycle. The second condition to be an alternating one is that amplitude or the peak value of current or voltage i.e., the maximum value on both positive and negative sides remains constant in all cycles but changes occur most rapidly at the zero (crossover) points and most slowly at its peak (Fig. 17.1).
+Here $I_0$ is its peak magnitude, $\omega=2\pi f$, $T=1/f$ and $\phi$ is the starting phase. Similar notation applies to voltage.
 
-*(Fig. 17.1: Waveform of alternating voltage)*
+**Peak-to-peak** current is the span from $-I_0$ to $+I_0$, so it equals $2I_0$. Over a complete sinusoidal cycle, mean signed current is zero. The mean magnitude over a half-cycle is $2I_0/\pi$.
 
-Some important terms related to alternating quantities are:
+### Root mean square (rms)
 
-**Waveform:** The path traced by an alternating quantity, such as the voltage in Fig. 17.1 plotted as a function of some variable such as time.
+A resistor heats regardless of the direction of current. The effective DC current that gives the same average resistor heating is called the rms current.
 
-**Cycle:** One complete set of positive and negative values of an alternating quantity is called a cycle. Figure 17.1 shows one cycle of an alternating voltage.
+$$I_{rms}=\sqrt{\langle I^2\rangle}=\frac{I_0}{\sqrt2},\qquad V_{rms}=\frac{V_0}{\sqrt2}.$$
 
-**Time period ($T$):** The time taken to complete one cycle of an alternating quantity is called its time period and is measured in seconds.
+The last equalities hold for sine waves. Ordinary AC supply ratings are given as rms unless stated otherwise.
 
-**Frequency ($f$):** The number of cycles that occur in one second is called its frequency. The unit of frequency is hertz ($\mathrm{Hz}$); where $1\,\mathrm{Hz} = 1$ cycle per second and $f = 1/T$.
+:::practice-question{group="questions-short-answer" number="3"}
 
-**Do you know?**
+:::practice-question{group="questions-short-answer" number="6"}
 
-> Why is AC better than DC?
-> AC is easy to be transferred over longer distances even between two cities without much energy loss. DC cannot be transferred over a very long distance. It loses electric power.
-
-### Average or Mean Value of AC Waveform
-
-**The Average Value of an AC waveform is the arithmetic mean of all instantaneous values over a specific portion of the cycle.**
-
-If we calculate the average of a complete sine wave over a full cycle ($0$ to $2\pi$), the result is **zero** (Fig. 17.2). This happens because the positive half-cycle and the negative half-cycle are mirror images of each other. They cancel out perfectly. That is not very useful. So, when we talk about the average value of an AC waveform, we usually mean the average over one half-cycle ($0$ to $\pi$).
-The average value is used in situations involving rectification. When an AC signal passes through a rectifier (such as in a power supply), the output is a pulsating DC signal. The average of this pulsating DC is what matters for many applications. For a full-wave rectified sine wave, the average values of current and voltage are given by
-$I_{\mathrm{av}} = 0.637 I_{o}$ and $V_{\mathrm{av}} = 0.637 V_{o}$
-where $I_{\mathrm{av}}$ and $V_{\mathrm{av}}$ represent average value of alternating current and alternating voltage respectively whereas $I_{o}$ and $V_{o}$ represents maximum or peak values of alternating current and voltage respectively (Fig. 17.3).
-
-*(Fig. 17.2: Average value of alternating voltage)*
-
-**Instantaneous Value:** The value of an AC quantity at any instant of time is known as instantaneous value. The value of instantaneous voltage is given as:
-$V = V_{o} \sin (\omega t)$
-As $\omega = \dfrac{2\pi}{T}$
-therefore, $V = V_{o} \sin \dfrac{2\pi}{T} t$
-Also $f = \dfrac{1}{T}$
-So $V = V_{o} \sin (2\pi f t)$
-The value of instantaneous current is:
-$I = I_{o} \sin (\omega t)$
-or
-
-$$
-I = I_{o} \sin (2\pi f t) \quad \ldots (17.2)
-$$
-
-*(Fig. 17.3: Graphically showing the rms value, average or mean value, peak value, and p-p value of alternating quantities-voltage.)*
-
-**Brain teaser**
-
-> How can we detect the presence of AC under a carpet?
-> we can use a non-contact voltage detector, known as a pen tester or a multi-meter with AC voltage setting. Non-contact detectors will sense the electromagnetic field generated by the current and indicate its presence with a light or sound. A multi-meter can provide a more precise measurement by directly detecting the voltage.
-
-**Peak or Maximum Value:** It is the highest value that an AC waveform reaches during one cycle. It is the topmost point on the positive half-cycle or the bottommost point on the negative half-cycle (Figs. 17.1 and 17.2). It is written by $V_{o}$ and $I_{o}$ for voltage and current respectively.
-
-**Peak to Peak Value:** This is the total distance from the positive peak to the negative peak of the waveform. For a symmetrical sine wave:
-$V_{p-p} = 2 \times V_{o}$
-The p-p value of the voltage waveform shown in Fig.17.2 is $2 V_{o}$.
-
-**Root-mean-square (rms) or Effective Value of Current and Voltage:**
-Root-mean- square (rms) values of current, or voltage, are a useful way of comparing alternating current, or voltage, to its equivalent direct current, or voltage. The rms values represent the direct current, or voltage, values that will produce the same heating effect, or power dissipation as the alternating current or voltage. The rms value of an alternating current is defined as:
-The value of a constant current that produces the same power in a resistor as the alternating current.
-
-$$
-I_{\mathrm{rms}} = \frac{I_{o}}{\sqrt{2}} \quad \text{or} \quad I_{\mathrm{rms}} = 0.707 I_{o} \quad \ldots (17.3)
-$$
-
-The rms value of an alternating voltage is defined as:
-The value of a constant voltage that produces the same power in a resistor as the alternating voltage.
-
-$$
-V_{\mathrm{rms}} = \frac{V_{o}}{\sqrt{2}} \quad \text{or} \quad V_{\mathrm{rms}} = 0.707 V_{o} \quad \ldots (17.4)
-$$
-
-where $I_{o}$ = Peak or maximum current
-$V_{o}$ = Peak or maximum voltage
-So, rms current, $I_{\mathrm{rms}}$ is equal to $0.707 I_{o}$, which is about $70\%$ of the peak current $I_{o}$.
-
-**Point to ponder!**
-
-> Why do high voltage power lines crackle and hiss?
-> The hissing sound often heard near high voltage power lines is primarily caused by corona discharge, an electrical phenomenon where the air surrounding the conductor becomes ionized due to a strong electric field. This ionization creates a discharge that can produce a visible glow, radio noise, and audible hissing or crackling sounds, particularly when the voltage exceeds the breakdown strength of the air.
+:::practice-question{group="questions-numerical-problems" number="2"}
 
 ### Example 17.1
 
 The steady direct current, or voltage that delivers the same average power in a resistor as the alternating current, or voltage. Using the graph as shown in the figure and the equation for alternating current, calculate the value of the current at a time $0.67\,\mathrm{s}$.
 
+:::question-visual{src="/academy/12th/physics/05-alternating-current/figures/question-example-17-1.svg" alt="Example 1 setup with given quantities and unknown."}
+
 **Solution**
 
-We know that for AC circuits;
-$I = I_{o} \sin (\omega t)$ and $\omega = \dfrac{2\pi}{T}$
-The time period $T$ is the time taken for one full cycle, and peak current $I_{o}$ from the graph are:
-$T = 0.10\,\mathrm{s}$ and $I_{o} = 17\,\mathrm{A}$
-Using the equation $I = I_{o} \sin (\omega t)$
-As $\omega = \dfrac{2\pi}{T}$ , therefore, $I = I_{o} \sin \dfrac{2\pi}{T} t$
-$\left( I = 17\,\mathrm{A} \times \sin \dfrac{2 \times 3.14 \times 0.67\,\mathrm{s}}{0.1\,\mathrm{s}} \right)$
-$I = 17\,\mathrm{A} \times \sin 42^{\circ}$
-$I = 17\,\mathrm{A} \times (0.917) = 15.58\,\mathrm{A}$
+Using the graph data, $I_0=17\,\mathrm A$, $T=0.10\,\mathrm s$. Assuming $I=I_0\sin(2\pi t/T)$,
 
-**Do you know?**
+$$I(0.67)=17\sin\left(2\pi\frac{0.67}{0.10}\right)=17\sin(13.4\pi).$$
 
-> How can you tell if a current is alternating?
-> **Step 1:** Determine the direction of the electric current.
-> **Step 2:** Determine whether the current's direction changes or stays the same.
-> **Step 3:** If the current periodically reverses direction, it is alternating current. If the current flows in a single direction, it is direct current.
+This angle is measured in radians and is equivalent modulo $2\pi$ to $1.4\pi$ (252°). Therefore
+
+$$I\approx17(-0.9511)=-16.17\,\mathrm A.$$
+
+The negative sign means current is flowing opposite to the chosen positive direction. The printed conversion to 42° is incorrect.

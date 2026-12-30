@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="498" viewBox="0 0 760 498" role="img" aria-labelledby="title description">
+  <title id="title">How one molecule transfers momentum to a container wall</title>
+  <desc id="description">A molecule moving right with normal velocity plus v x rebounds left with minus v x. The right wall receives positive x momentum of magnitude two m v x. To hit the same wall again the molecule must cross the distance L twice, so the interval is two L divided by v x.</desc>
+  <defs>
+    <marker id="tealArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L9 5 L0 10Z" fill="#0f766e"/></marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L9 5 L0 10Z" fill="#2563eb"/></marker>
+    <marker id="amberArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L9 5 L0 10Z" fill="#b45309"/></marker>
+    <marker id="axisArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8Z" fill="#64748b"/></marker>
+    <pattern id="wallHatch" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#e1f0ed"/><path d="M-2 12L12 -2M4 16L16 4" stroke="#8cbcb2" stroke-width="2"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="758" height="496" rx="15" fill="#fff" stroke="#d6e3df" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#172d30">
+    <text x="28" y="37" font-size="22" font-weight="700">1. Momentum changes at the wall</text>
+    <text x="56" y="74" font-size="17" fill="#475569">Gas inside</text>
+    <rect x="54" y="92" width="476" height="138" rx="2" fill="#f2faf8" stroke="#8cbcb2" stroke-width="2"/>
+    <rect x="530" y="80" width="24" height="162" fill="url(#wallHatch)" stroke="#0f766e" stroke-width="2"/>
+    <text x="542" y="71" font-size="16" text-anchor="middle">Right wall</text>
+    <circle cx="337" cy="126" r="16" fill="#0f766e" stroke="#075e56" stroke-width="2"/>
+    <text x="337" y="131" font-size="15" fill="white" text-anchor="middle" font-weight="700">m</text>
+    <path d="M360 126H513" stroke="#0f766e" stroke-width="4" marker-end="url(#tealArrow)"/>
+    <text x="423" y="113" font-size="20" fill="#0f766e" text-anchor="middle" font-weight="600">+vₓ</text>
+    <circle cx="508" cy="183" r="16" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+    <path d="M484 183H324" stroke="#2563eb" stroke-width="4" marker-end="url(#blueArrow)"/>
+    <text x="403" y="169" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="600">−vₓ</text>
+    <path d="M558 143H683" stroke="#b45309" stroke-width="4" marker-end="url(#amberArrow)"/>
+    <text x="620" y="129" font-size="17" fill="#b45309" text-anchor="middle" font-weight="600">+2mvₓ</text>
+    <text x="621" y="172" font-size="15" fill="#92400e" text-anchor="middle">Impulse to wall</text>
+    <path d="M73 204H130" stroke="#64748b" stroke-width="2" marker-end="url(#axisArrow)"/><text x="138" y="210" font-size="15" fill="#475569">+x</text>
+    <text x="28" y="260" font-size="18" font-weight="600">Molecule: Δpₓ = −2mvₓ</text>
+    <text x="397" y="260" font-size="18" font-weight="600" fill="#92400e">Wall: Δpₓ = +2mvₓ</text>
+    <path d="M28 279H732" stroke="#d6e3df" stroke-width="2"/>
+    <text x="28" y="314" font-size="22" font-weight="700">2. Return time determines the average force</text>
+    <text x="80" y="347" font-size="16" fill="#475569" text-anchor="middle">Opposite wall</text>
+    <text x="680" y="347" font-size="16" fill="#475569" text-anchor="middle">Same wall</text>
+    <rect x="74" y="357" width="14" height="81" fill="url(#wallHatch)" stroke="#8cbcb2"/>
+    <rect x="672" y="357" width="14" height="81" fill="url(#wallHatch)" stroke="#0f766e"/>
+    <path d="M663 375H96" stroke="#2563eb" stroke-width="4" marker-end="url(#blueArrow)"/>
+    <text x="380" y="369" font-size="17" fill="#1e40af" text-anchor="middle" font-weight="600">First journey: L</text>
+    <path d="M96 422H663" stroke="#0f766e" stroke-width="4" marker-end="url(#tealArrow)"/>
+    <text x="380" y="415" font-size="17" fill="#115e59" text-anchor="middle" font-weight="600">Return journey: L</text>
+    <text x="380" y="472" font-size="21" text-anchor="middle" font-weight="700">Total distance = 2L, so Δt = 2L / |vₓ|</text>
+  </g>
+</svg>

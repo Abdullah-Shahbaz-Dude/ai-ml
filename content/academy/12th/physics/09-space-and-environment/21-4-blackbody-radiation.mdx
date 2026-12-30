@@ -6,71 +6,48 @@ order: 104
 
 ## 21.4 Blackbody Radiation
 
-When an object is heated, it starts to glow and releases energy in the form of radiation. This radiation depends only on the temperature of the object, not on its material or shape. As the temperature increases, the colour of the object changes from dull red to bright yellow and then to white, indicating that the radiation is shifting from longer wavelengths (infrared) to shorter ones (ultraviolet). However, real objects do not absorb or emit all the radiation completely, which makes it difficult to study their behaviour accurately. To understand this better, scientists consider an ideal object, called a blackbody.
+![As temperature rises, the spectral peak moves to shorter wavelength and intensity increases.](/academy/12th/physics/09-space-and-environment/figures/blackbody-curves.svg)
 
-**A blackbody is one that absorbs all the radiations falling on it and also emits radiations at all wavelengths perfectly.**
-In real life, a good example of a blackbody is a hollow cavity with a small hole and blackened inner walls as shown in Fig. 21.3. The inner walls of the cavity are coated with black carbon soot to help them absorb radiation effectively and reflect it internally.
+An ideal blackbody absorbs all incident electromagnetic radiation, and its thermal emission spectrum depends on temperature. Stars are often approximately described by a blackbody model, although real spectra contain features caused by atmospheric gases.
 
-*(Fig. 21.3: Perfect or an ideal blackbody)*
+### Wien's displacement law
 
-**Brain Teaser**
+The wavelength at maximum spectral intensity per unit wavelength is inversely related to absolute temperature:
 
-> Two stars appear equally bright in the sky. One is a standard candle whose true brightness is well known. The other is not. If the standard candle is farther away, what can you say about the true brightness of the second star?
+$$\boxed{\lambda_{max}T=b},\qquad b\approx2.898\times10^{-3}\,\mathrm{m\,K}.$$
 
-When radiation enters through the small hole, it bounces around inside and gets trapped. If the cavity is heated to a high enough temperature, it starts to emit radiation of all wavelengths. This is known as blackbody radiation. The pattern of this radiation depends only on the temperature of the blackbody. As the temperature increases, the energy it gives off also increases. When we plot the intensity of this radiation against its wavelength (Fig. 21.4), we find that the peak of the curve shifts to shorter wavelengths with rising temperature. This means hotter blackbodies emit more energy at shorter wavelengths.
+Hot stars peak at shorter wavelengths than cooler stars. The observed spectral colour reflects the overall distribution, not a single wavelength.
 
-*(Fig. 21.4: Blackbody radiation spectra)*
+### Stefan–Boltzmann law
 
-**Do you know?**
+The radiant power per unit emitting area of an ideal blackbody is
 
-> A blackbody is a perfect absorber and emitter of radiation. Surprisingly, both microwave oven and the cosmic microwave exhibit blackbody characteristics. Even we emit blackbody radiation—in the infrared range—which is why night-vision bat can detect us in the dark!
+$$F_{surface}=\sigma T^4,$$
 
-**Brain Teaser**
+where $\sigma\approx5.67\times10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}}$. Thus an approximately blackbody spherical star radiates $L=4\pi R^2\sigma T^4$. A real surface can be represented by an effective temperature or emissivity where appropriate.
 
-> Two objects are heated to different temperatures. One glows red-hot, and the other glows white-hot. Which one is hotter, and why?
+:::practice-question{group="questions-multiple-choice" number="3"}
 
-### Stars as Black Body Radiators
+:::practice-question{group="questions-multiple-choice" number="4"}
 
-Stars such as Sun behave like blackbody radiator. They generate and emit their own energy due to nuclear fusion and this energy spreads into space in the form of electromagnetic radiation. The radiation emitted by a star covers a wide range of wavelengths and forms a continuous spectrum without any gaps. This spectrum is similar to a blackbody spectrum. By studying the spectrum, scientists can estimate the surface temperature of the star accurately. As each star has its own spectrum, so its surface temperature is also different.
+:::practice-question{group="questions-short-answer" number="4"}
 
-**Tidbit!**
+:::practice-question{group="questions-comprehensive" number="3"}
 
-> The moment you switch on your mobile phone, your location can be tracked immediately by global positioning system.
+:::practice-question{group="questions-numerical-problems" number="3"}
 
-### Wien's Displacement Law
-
-Wien's Displacement law describes the relationship between the surface temperature $T$ of a blackbody and the wavelength $\lambda_{\max}$ at which it emits radiation most intensely. According to this law;
-
-**The wavelength corresponding to the radiation of maximum intensity emitted by a blackbody is inversely proportional to its surface temperature.**
-i.e., $\lambda_{\max} \propto 1/T$
-or
-
-$$
-\lambda_{\max} T = b \quad \ldots (21.3)
-$$
-
-where $b$ is a constant called Wien's constant whose value is $2.9 \times 10^{-3}\,\mathrm{mK}$. This law demonstrates that, as the temperature of a blackbody increases, the maximum wavelength of its emitted radiation shifts towards shorter values. In simple words, hotter objects emit radiation with shorter wavelengths (appearing blue or violet), while cooler objects emit radiation with longer wavelengths (appearing red or infrared). This shift explains the change in colour of heated objects and helps to determine the temperature of stars and other radiating bodies.
+:::practice-question{group="questions-numerical-problems" number="4"}
 
 ### Example 21.3
 
 The surface temperature of a star is $6000\,\mathrm{K}$, and its peak wavelength of emitted radiation is $480\,\mathrm{nm}$. Another star has a peak wavelength of $320\,\mathrm{nm}$. Calculate the surface temperature of this second star.
 
+:::question-visual{src="/academy/12th/physics/09-space-and-environment/figures/question-example-21-3.svg" alt="Example 3: star with given and requested quantities."}
+
 **Solution**
 
-Surface temperature a star-$1$ $T_{1} = 5800\,\mathrm{K}$
-Wavelength at peak intensity of star-$1$ $\lambda_{\max 1} = 480\,\mathrm{nm}$
-Wavelength at peak intensity of star-$2$ $\lambda_{\max 2} = 320\,\mathrm{nm}$
-Surface temperature of star-$2$ $T_{2} = ?$
-Using the relationship for Wien's displacement law;
-$\lambda_{\max} T = b$
-i.e.; $\lambda_{\max 1} T_{1} = \lambda_{\max 2} T_{2}$ or $T_{2} = (\lambda_{\max 1} T_{1})/\lambda_{\max 2}$
-$T_{2} = (480 \times 10^{-9}\,\mathrm{m} \times 6000\,\mathrm{K}) / (320 \times 10^{-9}\,\mathrm{m}) = 9000\,\mathrm{K}$
-So, the surface temperature of star-$2$ is $9000\,\mathrm{K}$
+Wien’s law gives $\lambda_{max}T=\text{constant}$. Comparing the supplied two stars,
 
-**Brain Teaser**
+$$T_2=T_1\frac{\lambda_1}{\lambda_2}=6000\frac{480}{320}=9000\,\mathrm K.$$
 
-> If a star's peak wavelength is shorter, what does that tell us about its temperature?
-
-**Tidbit!**
-
-> Every star has its own light signature by studying the emission and absorption spectra, scientists can determine what elements a star is made of.
+The printed solution inconsistently substitutes 5800 K. Using the given 6000 K yields 9000 K; using the rounded Wien constant directly with 320 nm gives approximately 9050 K.

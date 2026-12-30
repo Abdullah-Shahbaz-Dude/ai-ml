@@ -2,6 +2,7 @@
 
 import { memo, useEffect } from "react";
 import AcademyLessonMarkdownClient from "@/app/academy/components/AcademyLessonMarkdownClient";
+import { isNationalBoardReader } from "@/lib/content/academicReader";
 import { renderMathLabel } from "@/lib/renderMathLabel";
 import type {
   ExerciseQuestion,
@@ -34,7 +35,7 @@ function cleanInlineLabel(raw: string): string {
 const ExerciseQuestionList = memo(function ExerciseQuestionList({
   questions, grade, subject, module,
 }: Props) {
-  const academic = grade === "11th" && subject === "math" && module === "partial-fractions";
+  const academic = isNationalBoardReader(grade, subject, module);
   // Sync with window.location.hash on mount or hash change to scroll to target
   useEffect(() => {
     const handleHash = () => {
