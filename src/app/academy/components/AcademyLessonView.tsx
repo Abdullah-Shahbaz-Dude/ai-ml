@@ -26,6 +26,7 @@ import {
   type AcademyWorkedExample,
 } from "@/lib/content/academyUnitContent";
 import { isNationalBoardReader } from "@/lib/content/academicReader";
+import { isPublishedAcademySource } from "@/lib/content/academyIndexability";
 import type { AcademicExerciseGroup } from "./AcademicChapterReader";
 import { splitMarkdownSubtopics } from "@/lib/content/academySubtopics";
 import AcademyLessonPageLayout, {
@@ -286,6 +287,7 @@ async function getChapterTopicBundle(
       slug: t.slug,
       title: String(t.frontmatter.title ?? t.slug),
       description: t.frontmatter.description,
+      printableNotesPublished: isPublishedAcademySource(raw, "lesson"),
       markdown: tMd,
       subtopics: tSubtopics,
       examples: tExamples,
@@ -559,6 +561,7 @@ export default async function AcademyLessonView({
           slug: t.slug,
           title: String(t.frontmatter.title ?? t.slug),
           description: t.frontmatter.description,
+          printableNotesPublished: isPublishedAcademySource(theoryFileRaw, "lesson"),
           markdown: theoryContent,
           subtopics,
           examples,
@@ -666,6 +669,17 @@ export default async function AcademyLessonView({
         subtopics={subtopics}
         baseHref={baseHref}
         gradeLabel={gradeLabel}
+        printableNotesOrigin={
+          !isExerciseUrl &&
+          !/^(?:textbook(?:-|$)|explanation(?:-|$))/.test(theoryLessonSlug) &&
+          !/-(?:textbook|explanation)$/.test(theoryLessonSlug) &&
+          baseHref === `/academy/${grade}/${subject}` &&
+          (isNationalBoardReader(grade, subject, onDiskModule) ||
+            (grade === "11th" && subject === "math" && videoModuleSlug === "partial-fractions")) &&
+          isPublishedAcademySource(theoryFileRaw, "lesson")
+            ? siteUrl
+            : undefined
+        }
       />
     </>
   );

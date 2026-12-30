@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import katex from "katex";
+import { FileDown } from "lucide-react";
 import { renderMathLabel } from "@/lib/renderMathLabel";
 import logo from "@/app/logo.png";
 import AcademyTextbookPanel from "./AcademyTextbookPanel";
@@ -29,6 +31,8 @@ import { AcademicChapterReader, AcademicPractice, AcademicVideoLessons, collectA
 import { isNationalBoardReader } from "@/lib/content/academicReader";
 import type { AcademyChapterNavigation, ChapterDestination } from "@/lib/content/academyChapterNavigation";
 import { chapter5Transition } from "@/lib/chapter5Transition";
+
+const PrintableNotesDialog = dynamic(() => import("./PrintableNotesDialog"), { ssr: false });
 
 export type ReaderTheme = "paper" | "sepia" | "midnight";
 export type ReaderFontSize = "compact" | "normal" | "large";
@@ -219,6 +223,8 @@ export type ChapterTopicBundle = {
   exerciseSlug?: string | null;
   explanationMarkdown?: string | null;
   video?: LessonVideoProp | null;
+  /** Server-confirmed printable source, including for locally switched topics. */
+  printableNotesPublished?: boolean;
 };
 
 type Props = {
@@ -257,6 +263,8 @@ type Props = {
   baseHref?: string;
   /** Overrides the grade shown in the breadcrumb and back label. */
   gradeLabel?: string;
+  /** Set only for published, reviewed Academy theory routes, never practice or private material. */
+  printableNotesOrigin?: string;
 };
 
 function ChapterDirection({
@@ -341,6 +349,7 @@ export default function AcademyLessonPageLayout({
   children,
   baseHref = `/academy/${grade}/${subject}`,
   gradeLabel = grade,
+  printableNotesOrigin,
 }: Props) {
   const { resolvedTheme } = useTheme();
   const chapter5Academic = grade === "11th" && subject === "math" && categorySlug === "partial-fractions";
@@ -363,6 +372,7 @@ export default function AcademyLessonPageLayout({
   const guidedReader = specialChapter5Guided || genericGuided;
   const identity = { gradeLabel: grade.replace(/\D/g, ""), subject: subjectDisplayName(subject), chapter: titleFromSlug(categorySlug) };
   const [activeTab, setActiveTab] = useState<AcademyReaderTab>(initialTab);
+  const [notesPreviewOpen, setNotesPreviewOpen] = useState(false);
   const [theme, setTheme] = useState<ReaderTheme>(() => {
     if (typeof window !== "undefined") {
       const savedTheme = localStorage.getItem("academy_reader_theme") as ReaderTheme;
@@ -616,6 +626,11 @@ export default function AcademyLessonPageLayout({
   const displayTitle = normalizeExerciseTitle(
     headerTitle ?? meta?.frontmatter.title ?? titleFromSlug(currentTopicSlug),
   );
+
+  const canPrintNotes = !!printableNotesOrigin && !meta?.frontmatter.hidden &&
+    (!chapterBundle || chapterBundle.printableNotesPublished === true) && !!markdown?.trim() &&
+    !/^(?:exercise|questions-|review-exercise|textbook(?:-|$)|explanation(?:-|$))/.test(currentTopicSlug) &&
+    !/-(?:textbook|explanation)$/.test(currentTopicSlug);
 
   // Split markdown into bite-sized subtopics with question and example mapping
   const subtopics: SubtopicSection[] = useMemo(() => {
@@ -1559,6 +1574,21 @@ export default function AcademyLessonPageLayout({
             : "bg-white text-[#373a3c]"
       }`}
     >
+      {canPrintNotes && notesPreviewOpen && <PrintableNotesDialog
+        key={currentTopicSlug}
+        title={displayTitle}
+        gradeLabel={grade.replace(/\D/g, "")}
+        subject={subjectDisplayName(subject)}
+        chapter={chapterNavigation ? `Chapter ${chapterNavigation.current.number}: ${chapterNavigation.current.title}` :
+          `${chapter5Academic ? "Chapter 5: " : ""}${titleFromSlug(categorySlug)}`}
+        sourceUrl={`${printableNotesOrigin}${baseHref}/${categorySlug}/${currentTopicSlug}`}
+        chapterUrl={`${printableNotesOrigin}${baseHref}/${categorySlug}`}
+        markdown={markdown}
+        explanationMarkdown={explanationMarkdown}
+        examples={examples}
+        chapter5={chapter5Academic}
+        onClose={() => setNotesPreviewOpen(false)}
+      />}
       {/* Reader Top Header Bar */}
       <header
         className={`sticky top-0 z-40 border-b backdrop-blur-md shrink-0 w-full transition-colors ${guidedReader ? readingStyles.quietReaderToolbar : ""} ${
@@ -1681,6 +1711,19 @@ export default function AcademyLessonPageLayout({
 
           {/* Right Controls */}
           <div className="flex items-center gap-1.5 shrink-0 z-10">
+            {canPrintNotes && <button
+              type="button"
+              onClick={() => setNotesPreviewOpen(true)}
+              aria-label="Print or save lesson notes as PDF"
+              title="Print or save lesson notes as PDF"
+              data-reader-toolbar-control
+              data-print-notes-trigger
+              className="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg border border-teal-200 bg-white px-2 text-xs font-semibold text-teal-800 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-teal-600 dark:border-teal-900 dark:bg-[#121212] dark:text-teal-300 dark:hover:bg-[#18312f]"
+            >
+              <FileDown size={17} className="hidden 2xl:inline-block" aria-hidden="true" />
+              <span className="2xl:hidden" aria-hidden="true">PDF</span>
+              <span className="hidden 2xl:inline whitespace-nowrap">Print / Save PDF</span>
+            </button>}
             {/* Global Light/Night 1-Click Toggle */}
             <ThemeToggle className={`!h-8 !w-8 !rounded-lg ${guidedReader ? readingStyles.quietToolbarIcon : ""}`} />
 
