@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Layers } from "lucid
 import { getAcademySubjectModules } from "@/lib/content/academy";
 import { getAcademySubjectMeta } from "@/lib/content/academyMetadata";
 import DashboardToolHeading from "./DashboardToolHeading";
+import DashboardChapterHero from "./DashboardChapterHero";
 
 type Props = {
   grade: string;
@@ -10,6 +11,11 @@ type Props = {
   /** Board- and class-scoped dashboard subject path, without a trailing slash. */
   baseHref: string;
   backHref?: string;
+};
+
+const samplePhysicsHeroes: Record<string,{src:string;alt:string}> = {
+  "measurements": {src:"/images/dashboard-chapters/11th-physics-measurements.svg",alt:"Precision measurements using marked instruments, a caliper and a stopwatch."},
+  "force and motion": {src:"/images/dashboard-chapters/11th-physics-force-and-motion.svg",alt:"A dynamics cart pushed along a track, with applied force, velocity and successive positions illustrated."},
 };
 
 const actionStyle = "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-500 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-teal-500 dark:border-neutral-700 dark:text-slate-200 dark:hover:text-[#00D2B4]";
@@ -35,7 +41,9 @@ export default function DashboardAcademySubject({ grade, subject, baseHref, back
         </div>
       ) : (
         <div className="space-y-3">
-          {modules.map((module, index) => (
+          {modules.map((module, index) => {
+            const hero = grade === "11th" && subject === "physics" ? samplePhysicsHeroes[module.title.trim().toLowerCase()] : undefined;
+            return (
             <details key={module.numberLabel + module.title} open={index === 0} className="group overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d]">
               <summary className="flex cursor-pointer list-none items-center gap-3 p-4 outline-none hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-500 dark:hover:bg-neutral-900 [&::-webkit-details-marker]:hidden">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#00D2B4] text-sm font-black text-[#0F172A]">{module.numberLabel}</span>
@@ -45,6 +53,7 @@ export default function DashboardAcademySubject({ grade, subject, baseHref, back
                 </div>
                 <ChevronDown aria-hidden className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
               </summary>
+              {hero && <DashboardChapterHero hero={hero} initiallyOpen={index === 0} />}
               <ul className="divide-y divide-slate-100 border-t border-slate-100 dark:divide-neutral-800 dark:border-neutral-800">
                 {module.lessons.map(lesson => (
                   <li key={lesson.href} className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -62,7 +71,7 @@ export default function DashboardAcademySubject({ grade, subject, baseHref, back
                 ))}
               </ul>
             </details>
-          ))}
+          );})}
         </div>
       )}
     </section>
