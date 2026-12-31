@@ -6,6 +6,7 @@ import Image from "next/image";
 import logo from "@/app/logo.png";
 import CustomPracticeBuilder from "./CustomPracticeBuilder";
 import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
+import { dashboardMockPapersHref } from "@/lib/dashboard/toolRoutes";
 import { getProStartingPriceLabel, getProUpgradeCtaLabel } from "@/lib/billing/plans";
 import {
   BOARD_OPTIONS,
@@ -241,7 +242,7 @@ export function TestSessionClient({
       </section>}
 
       <div className={scopeLocked ? "space-y-5" : "mx-auto max-w-7xl space-y-6 px-4 pt-6 sm:px-6"}>
-        {view === "radar" && originalMockScopes.some(item => item.board === board && item.grade === grade && item.subject === subject) && <Link href="/academy/exam-prep/mock-papers" className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-900 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-100"><span>Original printable and timed practice papers available</span><span>Browse papers →</span></Link>}
+        {view === "radar" && originalMockScopes.some(item => item.board === board && item.grade === grade && (scopeLocked || item.subject === subject)) && <Link href={scopeLocked ? dashboardMockPapersHref({grade,board}) : "/academy/exam-prep/mock-papers"} prefetch={false} className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-900 dark:border-teal-800 dark:bg-teal-950/40 dark:text-teal-100"><span>Original printable and timed practice papers available</span><span>Browse papers →</span></Link>}
         {error && (
           <div className="no-print rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">
             {error}

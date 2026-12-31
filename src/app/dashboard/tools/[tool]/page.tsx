@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import "../tool-surface.css";
 import Link from "next/link";
 import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
+import DashboardMockPapers from "@/components/dashboard/DashboardMockPapers";
 import { listAcademySubjects } from "@/lib/test-session/subjects";
 import { Suspense } from "react";
 import { getAuthenticatedUser } from "@/lib/auth/session";
@@ -48,7 +49,7 @@ export default async function DashboardToolPage({params,searchParams}: {params:P
     <div className={tool==="ai-tutor"?"dashboard-tool-surface h-full":"dashboard-tool-surface"}><Suspense fallback={<PageSkeleton label="Loading study tool" />}>
       {tool === "ai-tutor" && <AiTutorWorkstationClient studyScope={scope} />}
       {tool === "focus-rooms" && <FocusRoomsClient studyGrade={scope.grade} />}
-      {tool === "test-session" && <TestSessionExperience scope={scope} practicePreview={preview} />}
+      {tool === "test-session" && (queryValues.view === "mock-papers" ? <DashboardMockPapers scope={scope} paperSlug={typeof queryValues.paper === "string" ? queryValues.paper : undefined} /> : <TestSessionExperience scope={scope} practicePreview={preview} />)}
       {tool === "parent-report" && <ParentReportClient embedded scope={scope} previewMode={preview} displayNameOverride={preview ? "Ayesha Khan" : user?.name} />}
       {tool === "mistakes" && <MistakeBankClient scope={scope} />}
       {tool === "academy" && <><DashboardToolHeading title="Academy" description={"Class "+scope.grade.replace("th","")+" · "+(scope.board==="fbise"?"Federal Board":"Punjab BISE")} actions={<Link href="/academy" className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold dark:border-neutral-800">Browse all classes ↗</Link>}/><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{listAcademySubjects(scope.grade).map(subject=><Link key={subject.slug} href={"/academy/"+scope.grade+"/"+subject.slug} className="rounded-xl border border-slate-200 bg-white p-5 font-bold transition hover:border-teal-500 dark:border-neutral-800 dark:bg-[#0d0d0d]">{subject.label}<p className="mt-2 text-sm font-medium text-teal-700 dark:text-teal-300">Open lessons →</p></Link>)}</div></>}

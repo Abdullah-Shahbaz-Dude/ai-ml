@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
 import type { AuthoredPaper, PaperFigure, PaperGroup } from "@/lib/mock-papers/schema";
 import { clampRubricMark, initialPhase, phaseDurationSeconds, remainingSeconds, writtenDeadline, type MockPhase, type AttemptResult, type PaperAttempt } from "@/lib/mock-papers/score";
 import { renderMockMath } from "@/lib/mock-papers/math";
@@ -24,8 +26,8 @@ function selectedIds(group: PaperGroup, attempt: PaperAttempt) {
   return group.attempt === group.questions.length ? group.questions.map(q => q.id) : attempt.selections[group.id] ?? [];
 }
 
-export default function AuthoredMockSession({ paper, paperPdfHref, keyPdfHref }: {
-  paper: AuthoredPaper; paperPdfHref: string; keyPdfHref: string;
+export default function AuthoredMockSession({ paper, paperPdfHref, keyPdfHref, dashboardBackHref }: {
+  paper: AuthoredPaper; paperPdfHref: string; keyPdfHref: string; dashboardBackHref?: string;
 }) {
   const [state, setState] = useState<State>("idle");
   const [phase, setPhase] = useState<MockPhase>(() => initialPhase(paper));
@@ -92,11 +94,16 @@ export default function AuthoredMockSession({ paper, paperPdfHref, keyPdfHref }:
   };
   const writtenAwarded = useMemo(() => Object.values(rubricMarks).reduce((a, b) => a + b, 0), [rubricMarks]);
   const selectedTotal = paper.sections.flatMap(s => s.groups).reduce((n, g) => n + selectedIds(g, attempt).length, 0);
+  const paperDescription = `Class ${paper.grade} · ${paper.timeMinutes} minutes · ${paper.totalMarks} marks${paper.objectiveMinutes ? ` · Objective ${paper.objectiveMinutes} min + written ${paper.timeMinutes - paper.objectiveMinutes} min` : ""}`;
   return <>
+    {dashboardBackHref && <DashboardToolHeading inFlow title={paper.title} description={paperDescription} actions={state === "idle" || state === "results" ? <Link href={dashboardBackHref} prefetch={false} className={secondary}>← Back to papers</Link> : undefined} />}
     <header className={panel}>
       <p className="text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300">Original practice paper · Punjab BISE · {paper.year}</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{paper.title}</h1>
-      <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Class {paper.grade} · {paper.timeMinutes} minutes · {paper.totalMarks} marks{paper.objectiveMinutes ? ` · Objective ${paper.objectiveMinutes} min + written ${paper.timeMinutes - paper.objectiveMinutes} min` : ""}</p>
+      {!dashboardBackHref && <>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{paper.title}</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{paperDescription}</p>
+      </>}
+      {dashboardBackHref && state === "running" && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Keep this page open until you finish; leaving during an attempt will discard its unsaved answers.</p>}
       <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Independently authored by Theory of Intelligence for revision, not an official board paper or predicted questions. <a className="underline text-teal-700 dark:text-teal-300" href={paper.patternSource.url} target="_blank" rel="noreferrer">{paper.patternSource.title}</a> (pattern checked {paper.patternSource.verifiedDate}).</p>
       {state === "idle" && <div className="mt-4 flex flex-wrap gap-2">
         <a href={paperPdfHref} download className={secondary}>Download question paper (PDF)</a>
@@ -112,7 +119,7 @@ export default function AuthoredMockSession({ paper, paperPdfHref, keyPdfHref }:
     </section>}
 
     {(state === "running" || state === "submitting" || state === "failed") && <>
-      <div className="sticky top-16 z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+      <div className={`sticky ${dashboardBackHref ? "top-0" : "top-16"} z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/95`}>
         <div><p className="text-xs font-semibold text-slate-500 dark:text-slate-300">{phase === "objective" ? "Objective" : phase === "written" ? "Written" : "Paper"} time remaining</p><p role="timer" className="font-mono text-xl font-bold">{clock(remaining)}</p></div>
         <span className="text-sm text-slate-600 dark:text-slate-300">{selectedTotal} question(s) selected</span>
         {phase === "all" && state === "running" && <a href="#mock-written" className={secondary}>Go to written questions</a>}
