@@ -6,9 +6,9 @@ import type { ToolReadiness } from "@/lib/dashboard/types";
 import { dashboardToolHref, type StudyScope } from "@/lib/dashboard/toolRoutes";
 
 const groups = [
-  {title:"Learn & understand", description:"Get unstuck, explore a chapter, or build your understanding.", ids:["ai-tutor","academy","study-packs","derivations"]},
-  {title:"Practice & exams", description:"Put your knowledge to the test before exam day.", ids:["test-session","practicals","paper-grader","flashcards"]},
-  {title:"Focus & reflect", description:"Build a study routine, review errors and share your progress.", ids:["focus","mistakes","parent-report"]},
+  {title:"Learn & understand", description:"Get unstuck, explore a chapter, or build your understanding.", tone:"teal", ids:["ai-tutor","academy","study-packs","derivations"]},
+  {title:"Practice & exams", description:"Put your knowledge to the test before exam day.", tone:"indigo", ids:["test-session","practicals","paper-grader","flashcards"]},
+  {title:"Focus & reflect", description:"Build a study routine, review errors and share your progress.", tone:"amber", ids:["focus","mistakes","parent-report"]},
 ] as const;
 
 const features:Record<string,{icon:LucideIcon;title:string;purpose:string;action:string}> = {
@@ -25,9 +25,15 @@ const features:Record<string,{icon:LucideIcon;title:string;purpose:string;action
   "parent-report":{icon:UsersRound,title:"Parent Report",purpose:"Preview your weekly progress card and manage your parent link.",action:"Open report"},
 };
 
+const tones = {
+  teal:"bg-[#00D2B4] text-[#0F172A]",
+  indigo:"bg-indigo-700 text-white",
+  amber:"bg-amber-500 text-[#0F172A]",
+} as const;
+
 export default function StudyToolDirectory({tools,scope,signedIn}:{tools:ToolReadiness[];scope:StudyScope;signedIn:boolean}) {
   const known = new Set<string>(groups.flatMap(group=>[...group.ids]));
-  const categories = [...groups.map(group=>({title:group.title,description:group.description,tools:group.ids.flatMap(id=>tools.filter(tool=>tool.id===id))})),{title:"More tools",description:"Explore additional study options.",tools:tools.filter(tool=>!known.has(tool.id))}];
+  const categories = [...groups.map(group=>({title:group.title,description:group.description,tone:group.tone,tools:group.ids.flatMap(id=>tools.filter(tool=>tool.id===id))})),{title:"More tools",description:"Explore additional study options.",tone:"teal" as const,tools:tools.filter(tool=>!known.has(tool.id))}];
   return <section aria-label="Study tools directory" className="space-y-7">
     {categories.filter(category=>category.tools.length).map(category=><section key={category.title} aria-label={category.title}>
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-1">
@@ -38,15 +44,15 @@ export default function StudyToolDirectory({tools,scope,signedIn}:{tools:ToolRea
         {category.tools.map(tool=>{
           const spec=features[tool.id]??{icon:BookOpen,title:tool.title,purpose:tool.summary,action:"Open tool"};
           const Icon=spec.icon;
-          return <Link key={tool.id} href={dashboardToolHref(tool.href,signedIn,scope)} className="group flex min-h-[166px] flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-[#00D2B4] focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-neutral-800 dark:bg-[#0d0d0d]">
+          return <Link key={tool.id} href={dashboardToolHref(tool.href,signedIn,scope)} className="group flex min-h-[166px] flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-teal-400 focus-visible:outline-2 focus-visible:outline-teal-500 dark:border-neutral-800 dark:bg-[#0d0d0d] dark:hover:border-teal-400">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-[#0F172A] transition-colors group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] dark:bg-[#161616] dark:text-white"><Icon size={24} strokeWidth={1.8} aria-hidden/></span>
+              <span className={"inline-flex h-11 w-11 items-center justify-center rounded-xl "+tones[category.tone]}><Icon size={24} strokeWidth={1.8} aria-hidden/></span>
               {tool.status==="preview"&&<span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600 dark:bg-neutral-800 dark:text-slate-200">Preview</span>}
             </div>
             <h3 className="text-lg font-black tracking-tight">{spec.title}</h3>
             <p className="mt-2 flex-1 text-sm text-slate-600 dark:text-slate-400">{spec.purpose}</p>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-1.5">
-              <span className="flex items-center gap-1 text-sm font-bold text-teal-700 dark:text-[#00D2B4]">{spec.action}<ArrowUpRight size={13} aria-hidden/></span>
+              <span className="flex items-center gap-1 text-sm font-bold text-teal-700 dark:text-teal-300">{spec.action}<ArrowUpRight size={13} aria-hidden/></span>
               {tool.metric && !["Ready","Preview"].includes(tool.metric) && <span className="text-[11px] text-slate-500 dark:text-slate-400" title={tool.summary}>{tool.metric}</span>}
             </div>
           </Link>;
