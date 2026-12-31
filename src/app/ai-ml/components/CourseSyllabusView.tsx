@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useId, useState } from "react";
 import publicStyles from "../../academy/components/PublicSubjectTabs.module.css";
 import type {
   SyllabusAccent,
@@ -91,6 +92,8 @@ function FlowArrow({ publicBrand = false, direction = "down" }: { publicBrand?: 
 
 function PhaseBlock({ phase, publicBrand = false, publicArt }: { phase: SyllabusPhase; publicBrand?: boolean; publicArt?: Record<string, { src: string; alt: string }> }) {
   const a = ACCENT[phase.accent];
+  const [activeChapter, setActiveChapter] = useState(0);
+  const roadmapId = useId();
   return (
     <section
       className={`w-full overflow-hidden rounded-2xl border-2 ${a.shell} p-5 sm:p-6`}
@@ -130,9 +133,9 @@ function PhaseBlock({ phase, publicBrand = false, publicArt }: { phase: Syllabus
                 <h3
                   className={`mb-3 text-center text-sm font-bold sm:text-base ${a.sectionTitle}`}
                 >
-                  {publicBrand ? <><span className={publicStyles.roadmapTitle}><span className={publicStyles.roadmapNumber}>{section.number}</span>{section.title}</span>{artwork && <img className={publicStyles.roadmapArt} src={artwork.src.replace("/dashboard-chapters/", "/curriculum-chapters/")} alt={artwork.alt} width="220" height="74" loading="lazy" decoding="async" />}</> : <>{section.number}. {section.title}</>}
+                  {publicBrand ? <button type="button" className={publicStyles.roadmapChapterToggle} aria-expanded={activeChapter === sIdx} aria-controls={`${roadmapId}-${sIdx}`} onClick={() => setActiveChapter(activeChapter === sIdx ? -1 : sIdx)}><span className={publicStyles.roadmapTitle}><span className={publicStyles.roadmapNumber}>{section.number}</span>{section.title}</span>{artwork && <img className={publicStyles.roadmapArt} src={artwork.src.replace("/dashboard-chapters/", "/curriculum-chapters/")} alt={artwork.alt} width="220" height="74" loading="lazy" decoding="async" />}<svg className={publicStyles.roadmapChevron} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="2"/></svg></button> : <>{section.number}. {section.title}</>}
                 </h3>
-                <div className={publicBrand ? publicStyles.roadmapNodes : "flex flex-wrap items-center justify-center gap-2"}>
+                <div id={publicBrand ? `${roadmapId}-${sIdx}` : undefined} hidden={publicBrand && activeChapter !== sIdx} className={publicBrand ? publicStyles.roadmapNodes : "flex flex-wrap items-center justify-center gap-2"}>
                   {section.nodes.map((node, nIdx) => (
                     <div
                       key={`${section.number}-${node.label}-${nIdx}`}
