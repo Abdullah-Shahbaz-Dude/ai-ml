@@ -3,9 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import katex from "katex";
-import { ArrowLeft, BookOpen, FileDown, Focus, ListTree, Menu, Palette } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronLeft, FileDown, Focus, ListTree, Menu, Palette, PanelLeftOpen } from "lucide-react";
 import { renderMathLabel } from "@/lib/renderMathLabel";
 import logo from "@/app/logo.png";
 import AcademyTextbookPanel from "./AcademyTextbookPanel";
@@ -437,6 +437,20 @@ export default function AcademyLessonPageLayout({
 
   const [fontSize, setFontSize] = useState<ReaderFontSize>("normal");
   const [leftNavOpen, setLeftNavOpen] = useState<boolean>(() => embeddedDashboard ? false : cachedAcademyLeftNavOpen);
+  // Reuse the desktop reader's original outline, open by default; phones keep the
+  // existing responsive drawer and independent toggle so content is never covered on entry.
+  const [nativeDesktopContentsOpen,setNativeDesktopContentsOpen] = useState(true);
+  const [nativeDesktopViewport,setNativeDesktopViewport] = useState(false);
+  useLayoutEffect(() => {
+    if (!embeddedDashboard) return;
+    const media = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setNativeDesktopViewport(media.matches);
+    sync();
+    media.addEventListener("change",sync);
+    return () => media.removeEventListener("change",sync);
+  }, [embeddedDashboard]);
+  const nativeDesktopContents = embeddedDashboard && nativeDesktopViewport;
+  const lessonDrawerOpen = nativeDesktopContents ? nativeDesktopContentsOpen : leftNavOpen;
   const [rightTocOpen, setRightTocOpen] = useState(false);
   const [textbookOpen, setTextbookOpen] = useState(false);
   const [splitTextbookOpen, setSplitTextbookOpen] = useState(false);
@@ -587,6 +601,16 @@ export default function AcademyLessonPageLayout({
     });
   };
 
+  const wasNativeDrawerOpen = useRef(false);
+  useEffect(() => {
+    if (!embeddedDashboard) return;
+    if (leftNavOpen) {
+      document.querySelector<HTMLElement>('[data-dashboard-reader-lessons-drawer] button[aria-label="Close lessons drawer"]')?.focus({preventScroll:true});
+    } else if (wasNativeDrawerOpen.current) {
+      document.querySelector<HTMLElement>('[data-dashboard-reader-lessons-toggle]')?.focus({preventScroll:true});
+    }
+    wasNativeDrawerOpen.current = leftNavOpen;
+  }, [embeddedDashboard, leftNavOpen]);
   const mainRef = useRef<HTMLElement>(null);
   const switchReaderMode = (tab: AcademyReaderTab) => {
     if (tab === activeTab) return;
@@ -597,6 +621,7 @@ export default function AcademyLessonPageLayout({
   const changeChapterSection = (slug: string, href: string) => {
     if (!localChapterNavigation || !chapterTopics?.some(topic => topic.slug === slug)) return false;
     if (slug === currentTopicSlug && activeTab === "unified") {
+      if (embeddedDashboard) updateLeftNavOpen(false);
       mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
       return true;
     }
@@ -605,7 +630,7 @@ export default function AcademyLessonPageLayout({
       if (slug !== currentTopicSlug) window.history.pushState(null, "", href);
       setSelectedChapterSlug(slug);
       setActiveTab("unified");
-      if (window.innerWidth < 1024) updateLeftNavOpen(false);
+      if (embeddedDashboard || window.innerWidth < 1024) updateLeftNavOpen(false);
       mainRef.current?.scrollTo({ top: 0, behavior: "instant" });
     });
     return true;
@@ -1409,7 +1434,7 @@ export default function AcademyLessonPageLayout({
                     aria-current={active ? "page" : undefined}
                     onClick={e => {
                       if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && changeChapterSection(slug, item.href)) e.preventDefault();
-                      else if (window.innerWidth < 1024) updateLeftNavOpen(false);
+                      else if (embeddedDashboard || window.innerWidth < 1024) updateLeftNavOpen(false);
                     }}
                     className={`${readingStyles.simpleChapterLink} ${active ? readingStyles.simpleChapterLinkActive : ""}`}>
                     <span className={readingStyles.chapterNumber}>{label[0]}</span>
@@ -1647,18 +1672,21 @@ export default function AcademyLessonPageLayout({
             >
               {embeddedDashboard ? <ArrowLeft size={17} aria-hidden="true" /> : <span aria-hidden="true" className="material-symbols-outlined text-[18px]">arrow_back</span>}<span className="hidden xl:inline text-xs font-semibold whitespace-nowrap">Back to chapters</span>
             </Link>
-            {!(guidedReader && activeTab === "lecture") && <><div className="h-4 w-px bg-slate-200 dark:bg-neutral-800" aria-hidden="true" />
+            {(embeddedDashboard || !(guidedReader && activeTab === "lecture")) && <><div className="h-4 w-px bg-slate-200 dark:bg-neutral-800" aria-hidden="true" />
             <button
               type="button"
-              onClick={() => updateLeftNavOpen((v) => !v)}
+              onClick={() => nativeDesktopContents ? setNativeDesktopContentsOpen(v => !v) : updateLeftNavOpen(v => !v)}
               data-reader-toolbar-control
-              aria-pressed={leftNavOpen}
+              aria-pressed={lessonDrawerOpen}
+              aria-expanded={embeddedDashboard ? lessonDrawerOpen : undefined}
+              aria-controls={embeddedDashboard ? (nativeDesktopContents && compactChapterOutline && !hasRightSplitPane && activeTab !== "lecture" ? "dashboard-reader-chapter-contents" : "dashboard-reader-lessons") : undefined}
+              data-dashboard-reader-lessons-toggle={embeddedDashboard || undefined}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
-                leftNavOpen
+                lessonDrawerOpen
                   ? "border-slate-400 bg-slate-100 text-[#0F172A] dark:border-neutral-700 dark:bg-[#1C1C1C] dark:text-white"
                   : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50 dark:border-neutral-800 dark:bg-[#121212] dark:text-neutral-300 dark:hover:bg-[#1C1C1C]"
               }`}
-              aria-label={leftNavOpen ? "Close lessons drawer" : "Open lessons drawer"}
+              aria-label={lessonDrawerOpen ? "Close lessons drawer" : "Open lessons drawer"}
             >
               {embeddedDashboard ? <Menu size={17} aria-hidden="true" /> : <span className="material-symbols-outlined text-[16px] text-slate-500">menu</span>}
               <span>Lessons</span>
@@ -1856,12 +1884,12 @@ export default function AcademyLessonPageLayout({
             <button
               type="button"
               onClick={() => nativeFocus ? dashboardFocus.setMode(dashboardFocus.active ? "visible" : "focused") : setZenMode(true)}
-              title={nativeFocus ? (dashboardFocus.active ? "Exit focus" : "Focus reading") : "Zen Focus Mode"}
+              title={nativeFocus ? (dashboardFocus.active ? "Show navigation" : "Focus mode") : "Zen Focus Mode"}
               data-reader-toolbar-control
               data-dashboard-reader-focus-toggle={nativeFocus || undefined}
               aria-pressed={nativeFocus ? dashboardFocus.active : undefined}
-              aria-label={nativeFocus ? (dashboardFocus.active ? "Exit focus" : "Focus reading") : "Zen Focus Mode"}
-              className={`${nativeFocus ? "inline-flex w-8 sm:w-auto sm:gap-1 sm:px-2" : "hidden sm:inline-flex w-8"} h-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
+              aria-label={nativeFocus ? (dashboardFocus.active ? "Show navigation" : "Focus mode") : "Zen Focus Mode"}
+              className={`${nativeFocus ? "order-first sm:order-none inline-flex w-9 px-0 min-[380px]:w-auto min-[380px]:gap-1 min-[380px]:px-1.5 sm:px-2" : "hidden sm:inline-flex w-8"} h-8 items-center justify-center rounded-lg border text-xs font-semibold transition-all shadow-2xs shrink-0 cursor-pointer ${
                 theme === "midnight"
                   ? "border-[#1e293b] bg-[#111827] text-slate-300 hover:border-slate-500 hover:text-white"
                   : theme === "sepia"
@@ -1869,7 +1897,7 @@ export default function AcademyLessonPageLayout({
                     : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-[#0F172A] hover:bg-slate-50"
               }`}
             >
-              {embeddedDashboard ? <><Focus size={17} aria-hidden="true" /><span className="hidden sm:inline whitespace-nowrap">{dashboardFocus.active ? "Exit focus" : "Focus"}</span></> : <span className="material-symbols-outlined text-[17px]">center_focus_strong</span>}
+              {embeddedDashboard ? <>{dashboardFocus.active ? <PanelLeftOpen size={17} aria-hidden="true" /> : <Focus size={17} aria-hidden="true" />}<span aria-hidden="true" className="hidden min-[380px]:inline sm:hidden whitespace-nowrap">{dashboardFocus.active ? "Nav" : "Focus"}</span><span className="hidden sm:inline whitespace-nowrap">{dashboardFocus.active ? "Show navigation" : "Focus mode"}</span></> : <span className="material-symbols-outlined text-[17px]">center_focus_strong</span>}
             </button>
 
             {/* Split Screen Textbook Companion Button */}
@@ -1976,9 +2004,9 @@ export default function AcademyLessonPageLayout({
       {/* Symmetrical 3-Column Body Below Header */}
       <div className="flex flex-1 min-h-0 w-full overflow-hidden relative">
         {/* Left Drawer Backdrop (Mobile only) */}
-        {leftNavOpen && !(guidedReader && activeTab === "lecture") ? (
+        {leftNavOpen && (embeddedDashboard || !(guidedReader && activeTab === "lecture")) ? (
           <div
-            className={`${embeddedDashboard ? "absolute inset-0" : "fixed inset-0 top-[56px] lg:hidden"} z-40 bg-black/5`}
+            className={`${embeddedDashboard ? "absolute inset-0 lg:hidden" : "fixed inset-0 top-[56px] lg:hidden"} z-40 bg-black/5`}
             onClick={() => updateLeftNavOpen(false)}
             aria-hidden="true"
           />
@@ -1986,8 +2014,8 @@ export default function AcademyLessonPageLayout({
 
         {/* Left Navigation Sidebar / Drawer */}
         <aside
-          className={`${readerSidebarTint} ${embeddedDashboard ? "absolute left-0 top-0 h-full" : "fixed lg:absolute left-0 top-[56px] lg:top-0 h-[calc(100vh-56px)] lg:h-full"} z-50 lg:z-30 flex flex-col justify-between border-r transition-transform duration-200 ease-in-out shrink-0 overflow-hidden ${
-            zenMode || guidedReader && activeTab === "lecture" ? "hidden!" : compactChapterOutline && !hasRightSplitPane ? (genericGuided ? "lg:hidden" : "xl:hidden") : ""
+          className={`${readerSidebarTint} ${embeddedDashboard ? "absolute left-0 top-0 h-full z-50 lg:z-30" : "fixed lg:absolute left-0 top-[56px] lg:top-0 h-[calc(100vh-56px)] lg:h-full z-50 lg:z-30"} flex flex-col justify-between border-r transition-transform duration-200 ease-in-out shrink-0 overflow-hidden ${
+            (zenMode || guidedReader && activeTab === "lecture") && !embeddedDashboard ? "hidden!" : compactChapterOutline && !hasRightSplitPane && (!embeddedDashboard || activeTab !== "lecture") ? (genericGuided ? "lg:hidden" : "xl:hidden") : ""
           } ${
             theme === "sepia"
               ? "border-[#e5d8be] bg-[#fbf7ee]"
@@ -1995,11 +2023,17 @@ export default function AcademyLessonPageLayout({
                 ? "border-[#1F1F1F] bg-[#212529] text-neutral-200"
                 : guidedReader ? "border-slate-200 bg-white text-slate-600" : "border-[#e1e1e2] bg-[#f8f9fa]"
           } ${
-            leftNavOpen
+            lessonDrawerOpen
               ? `translate-x-0 ${guidedReader ? "w-[228px]" : "w-72 sm:w-80"} shadow-xl`
               : `-translate-x-full ${guidedReader ? "w-[228px]" : "w-72 sm:w-80"} shadow-none pointer-events-none`
           }`}
           data-chapter5-sidebar={guidedReader || undefined}
+          id={embeddedDashboard ? "dashboard-reader-lessons" : undefined}
+          data-dashboard-reader-lessons-drawer={embeddedDashboard || undefined}
+          data-open={embeddedDashboard ? String(leftNavOpen) : undefined}
+          aria-hidden={embeddedDashboard && !lessonDrawerOpen ? true : undefined}
+          inert={embeddedDashboard && !lessonDrawerOpen ? true : undefined}
+          onClick={embeddedDashboard ? (event) => { if (event.target instanceof Element && event.target.closest("a") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) updateLeftNavOpen(false); } : undefined}
           aria-label="Lessons navigation drawer"
         >
           <div className={`${guidedReader ? "w-[228px]" : "w-72 sm:w-80"} h-full flex flex-col justify-between shrink-0`}>
@@ -2021,12 +2055,12 @@ export default function AcademyLessonPageLayout({
               )}
               <button
                 type="button"
-                onClick={() => updateLeftNavOpen(false)}
+                onClick={() => nativeDesktopContents ? setNativeDesktopContentsOpen(false) : updateLeftNavOpen(false)}
                 className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-[#121212] text-slate-500 dark:text-neutral-400 hover:bg-slate-100 dark:hover:bg-[#1C1C1C] hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                 aria-label="Close lessons drawer"
                 title="Collapse sidebar"
               >
-                <span className="material-symbols-outlined text-[16px]">chevron_left</span>
+                {embeddedDashboard ? <ChevronLeft size={17} aria-hidden="true" /> : <span className="material-symbols-outlined text-[16px]">chevron_left</span>}
               </button>
             </div>
 
@@ -2169,9 +2203,9 @@ export default function AcademyLessonPageLayout({
         </aside>
 
         {/* Desktop chapter outline overlays the reader without reflowing its column. */}
-          {compactChapterOutline && activeTab !== "lecture" && leftNavOpen && !zenMode && !hasRightSplitPane ? (
-            <aside aria-label="Chapter contents" className={`${readerSidebarTint} ${genericGuided ? readingStyles.genericDesktopChapterOutline : ""} ${genericGuided ? "hidden lg:block lg:absolute w-[220px] left-0 ml-3 2xl:ml-8" : "hidden xl:block xl:absolute w-[260px] left-0 ml-8"} top-6 z-30 max-h-[calc(100%_-_3rem)] overflow-y-auto border rounded-md shadow-lg ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
-              <div data-reader-sidebar-heading className="flex items-center justify-between gap-2 border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide"><span>{specialChapter5Guided ? "Chapter 5 · Partial Fractions" : identity.chapter}</span><button type="button" onClick={() => updateLeftNavOpen(false)} className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/15 hover:bg-slate-100/60 dark:hover:bg-neutral-800 cursor-pointer" aria-label="Close chapter contents" title="Close chapter contents"><span aria-hidden="true" className="material-symbols-outlined text-[16px]">chevron_left</span></button></div>
+          {compactChapterOutline && activeTab !== "lecture" && (embeddedDashboard ? nativeDesktopContentsOpen : leftNavOpen) && !zenMode && !hasRightSplitPane ? (
+            <aside id={embeddedDashboard ? "dashboard-reader-chapter-contents" : undefined} aria-label="Chapter contents" className={`${readerSidebarTint} ${genericGuided ? readingStyles.genericDesktopChapterOutline : ""} ${genericGuided ? "hidden lg:block lg:absolute w-[220px] left-0 ml-3 2xl:ml-8" : "hidden xl:block xl:absolute w-[260px] left-0 ml-8"} top-6 z-30 max-h-[calc(100%_-_3rem)] overflow-y-auto border rounded-md shadow-lg ${theme === "midnight" ? "border-slate-700 bg-[#212529] text-slate-300" : theme === "sepia" ? "border-[#e5d8be] bg-[#fbf7ee] text-slate-700" : "border-slate-200 bg-white text-slate-600"}`}>
+              <div data-reader-sidebar-heading className="flex items-center justify-between gap-2 border-b border-current/10 px-3 py-2 text-[11px] font-semibold tracking-wide"><span>{specialChapter5Guided ? "Chapter 5 · Partial Fractions" : identity.chapter}</span><button type="button" onClick={() => embeddedDashboard ? setNativeDesktopContentsOpen(false) : updateLeftNavOpen(false)} className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/15 hover:bg-slate-100/60 dark:hover:bg-neutral-800 cursor-pointer" aria-label="Close chapter contents" title="Close chapter contents"><span aria-hidden="true" className="material-symbols-outlined text-[16px]">chevron_left</span></button></div>
               <nav aria-label="Chapter sections" className="px-2 py-1.5">{renderChapterLinks()}</nav>
               {(!chapterNavigation || backHref) && <Link href={effectiveBackHref} className="block border-t border-current/10 px-3 py-2 text-[11px] hover:text-teal-700">‹ {effectiveBackLabel}</Link>}
               {chapterNavigation && <ChapterContentsNavigation navigation={chapterNavigation} />}

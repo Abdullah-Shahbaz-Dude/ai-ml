@@ -10,9 +10,10 @@ export const useDashboardReaderFocus = () => useContext(DashboardReaderFocusCont
 
 /** Reading focus changes only by an explicit click or Escape, never by scrolling. */
 export function useDashboardReaderFocusController(enabled: boolean, container: RefObject<HTMLDivElement | null>) {
-  const [mode,setModeState] = useState<ReaderFocusMode>("visible");
+  const [mode,setModeState] = useState<ReaderFocusMode>(() => enabled ? "focused" : "visible");
   const active = enabled && mode === "focused";
   const setMode = (next:ReaderFocusMode) => { if (enabled) setModeState(next); };
+  useLayoutEffect(() => { setModeState(enabled ? "focused" : "visible"); },[enabled]);
 
   useLayoutEffect(() => {
     if (!enabled) return;
@@ -31,12 +32,13 @@ export function useDashboardReaderFocusController(enabled: boolean, container: R
   useEffect(() => {
     if (!active) return;
     const escape = (event:KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || document.querySelector('[data-dashboard-reader-lessons-drawer][data-open="true"]')) return;
       setModeState("visible");
       container.current?.querySelector<HTMLElement>("[data-dashboard-reader-focus-toggle]")?.focus({preventScroll:true});
     };
-    window.addEventListener("keydown",escape);
-    return () => window.removeEventListener("keydown",escape);
+    // Capture runs before the local drawer Escape handler can close its drawer.
+    window.addEventListener("keydown",escape,true);
+    return () => window.removeEventListener("keydown",escape,true);
   },[active,container]);
 
   return {enabled,active,mode,setMode};
