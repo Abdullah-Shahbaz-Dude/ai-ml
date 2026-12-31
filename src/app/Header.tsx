@@ -1212,8 +1212,8 @@ export default function Header() {
             className="h-9 w-9 shrink-0 sm:h-11 sm:w-11 object-contain group-hover:scale-105 transition-transform"
             priority
           />
-          <div className="flex flex-col">
-            <div className="flex flex-col items-start gap-0 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-1 text-xs sm:text-sm font-black tracking-tight text-[#0F172A] dark:text-white leading-tight">
+          <div className="hidden min-[360px]:flex flex-col">
+            <div className="flex flex-col items-start gap-0 sm:flex-row sm:items-center sm:gap-1 text-xs sm:text-sm font-black tracking-tight text-[#0F172A] dark:text-white leading-tight">
               <span>Theory of</span>
               <span className="text-[#00D2B4]">Intelligence</span>
             </div>
@@ -1787,7 +1787,7 @@ export default function Header() {
           {/* Flagship Prominent TOI Button (Vibrant Teal) */}
           <Link
             href="/ai-tutor"
-            className="inline-flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-xl bg-[#00D2B4] hover:bg-[#00c2a6] px-2 py-1.5 sm:px-3 sm:py-2 text-xs font-black uppercase tracking-wider text-[#0F172A] transition-all shadow-[0_2px_12px_rgba(0,210,180,0.35)] hover:shadow-[0_4px_16px_rgba(0,210,180,0.45)] hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
+            className="hidden min-[420px]:inline-flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-xl bg-[#00D2B4] hover:bg-[#00c2a6] px-2 py-1.5 sm:px-3 sm:py-2 text-xs font-black uppercase tracking-wider text-[#0F172A] transition-all shadow-[0_2px_12px_rgba(0,210,180,0.35)] hover:shadow-[0_4px_16px_rgba(0,210,180,0.45)] hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap group"
             aria-label="Ask TOI"
             title="Launch TOI "
           >
@@ -1806,7 +1806,7 @@ export default function Header() {
                 title={`Dashboard · ${user.name}`}
               >
                 <LayoutDashboard aria-hidden="true" className="h-4 w-4 shrink-0 text-[#00D2B4]" />
-                <span className="hidden min-[420px]:inline">Dashboard</span>
+                <span className="hidden sm:inline">Dashboard</span>
               </Link>
               <button
                 type="button"
@@ -1824,7 +1824,7 @@ export default function Header() {
               className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] px-2 text-xs font-bold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-[#00D2B4] whitespace-nowrap border border-slate-900 sm:px-3 dark:border-neutral-700 dark:bg-[#121212] dark:hover:bg-neutral-800"
               title="Sign in to Theory of Intelligence"
             >
-              <LogIn aria-hidden="true" className="hidden h-4 w-4 shrink-0 text-[#00D2B4] min-[420px]:block" />
+              <LogIn aria-hidden="true" className="hidden h-4 w-4 shrink-0 text-[#00D2B4] sm:block" />
               <span>Sign in</span>
             </Link>
           )}
