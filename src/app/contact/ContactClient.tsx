@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import WhatsAppSupportLink from "@/components/WhatsAppSupportLink";
+import ContactFallback from "@/components/ContactFallback";
+import { sendContactRequest } from "@/lib/contactRequest";
 import {
   Mail,
   Copy,
@@ -83,27 +85,18 @@ export default function ContactClient() {
         ? `[Theory of Intelligence - ${formData.topic}] ${formData.subject.trim()}`
         : `[Theory of Intelligence - ${formData.topic}] Inquiry from ${formData.name.trim()}`;
 
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          subject: emailSubject,
-          message: formData.message.trim(),
-        }),
+      const result = await sendContactRequest({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: emailSubject,
+        message: formData.message.trim(),
       });
 
-      const data = await res.json().catch(() => null);
-
-      if (res.ok && data?.success) {
+      if (result.accepted) {
         setStatus({
           type: "success",
           message:
-            "Thank you! Your message was delivered directly to Abdullah Shahbaz's inbox. You will receive a thoughtful reply shortly.",
+            "Thank you! Your message was accepted for delivery. Abdullah will review it when received.",
         });
         setFormData({
           name: "",
@@ -116,8 +109,7 @@ export default function ContactClient() {
         setStatus({
           type: "error",
           message:
-            data?.message ||
-            "Unable to deliver automatically. Please email directly to abdullah1shahbaz12@gmail.com",
+            result.error,
         });
       }
     } catch {
@@ -276,17 +268,17 @@ export default function ContactClient() {
               Send a Message to Abdullah
             </h2>
             <p className="text-slate-600 text-sm leading-relaxed max-w-2xl">
-              Describe your question, curriculum suggestion, or erratum in detail below. Messages are delivered directly to Abdullah Shahbaz&apos;s primary inbox.
+              Describe your question, curriculum suggestion, or erratum in detail below. Messages are forwarded for delivery to Abdullah Shahbaz.
             </p>
           </div>
 
           {status.type === "success" ? (
-            <div className="p-8 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 space-y-4 text-center">
+            <div role="status" className="p-8 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 space-y-4 text-center">
               <div className="w-14 h-14 mx-auto rounded-2xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-extrabold text-teal-900">
-                Message Dispatched Successfully!
+                Message accepted for delivery
               </h3>
               <p className="text-sm text-teal-800 max-w-md mx-auto leading-relaxed">
                 {status.message}
@@ -305,9 +297,12 @@ export default function ContactClient() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               {status.type === "error" && (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2.5">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{status.message}</span>
+                <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <div>
+                    <span>{status.message}</span>
+                    <ContactFallback />
+                  </div>
                 </div>
               )}
 

@@ -1,5 +1,7 @@
 "use client";
 
+import NewsletterRequestForm from "@/components/NewsletterRequestForm";
+
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { 
@@ -484,29 +486,7 @@ export default function BlogHubClient() {
             </div>
 
             <div className="w-full lg:w-auto">
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  alert("Thank you for joining Weekly First Principles!");
-                }}
-                className="flex flex-col sm:flex-row gap-2.5"
-              >
-                <input
-                  type="email"
-                  required
-                  placeholder="name@university.edu"
-                  className="rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-xs text-white placeholder:text-slate-500 focus:border-[#00D2B4] focus:outline-none sm:w-72"
-                />
-                <button
-                  type="submit"
-                  className="rounded-xl bg-[#00D2B4] px-6 py-3 text-xs font-bold text-[#0F172A] transition-all hover:bg-teal-300 active:scale-95 whitespace-nowrap cursor-pointer"
-                >
-                  Join Free
-                </button>
-              </form>
-              <div className="mt-2 font-mono text-[10px] text-slate-400">
-                No spam, ever. Unsubscribe anytime with one click.
-              </div>
+              <NewsletterRequestForm variant="blog" />
             </div>
           </div>
         </section>

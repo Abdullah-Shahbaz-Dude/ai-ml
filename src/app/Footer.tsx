@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import NewsletterRequestForm from "@/components/NewsletterRequestForm";
 import logo from "./logo.png";
 
 const SOCIAL_LINKS = [
@@ -109,30 +109,6 @@ export default function Footer() {
     return null;
   }
 
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim()) {
-      const subscriberEmail = email.trim();
-      setSubscribed(true);
-      try {
-        fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            name: "Newsletter Subscriber",
-            email: subscriberEmail,
-            subject: "New Theory of Intelligence Newsletter Subscriber",
-            message: `New student/reader subscribed to the Theory of Intelligence newsletter: ${subscriberEmail}`,
-          }),
-        }).catch(() => {});
-      } catch {}
-      setEmail("");
-    }
-  };
-
   return (
     <footer className="w-full bg-[#f7f9fb] text-slate-700 border-t border-slate-200/80 pt-16 pb-28 sm:pb-16 relative z-10 font-sans">
       <div className="mx-auto max-w-7xl px-6">
@@ -206,32 +182,7 @@ export default function Footer() {
               research breakdowns. No spam, ever.
             </p>
 
-            {subscribed ? (
-              <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2.5 rounded-xl">
-                <span>✓</span>
-                <span>You&apos;re subscribed to the weekly drop!</span>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleSubscribe}
-                className="flex flex-col sm:flex-row gap-2"
-              >
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address..."
-                  required
-                  className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#00D2B4] focus:bg-white transition-colors"
-                />
-                <button
-                  type="submit"
-                  className="rounded-xl bg-[#0F172A] hover:bg-slate-800 px-5 py-2.5 text-xs font-mono font-bold uppercase tracking-wider text-white transition-all shrink-0 cursor-pointer shadow-xs"
-                >
-                  Join Free
-                </button>
-              </form>
-            )}
+            <NewsletterRequestForm />
           </div>
         </div>
 

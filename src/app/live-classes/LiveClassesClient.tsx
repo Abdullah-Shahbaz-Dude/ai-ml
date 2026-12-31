@@ -3,6 +3,8 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import WhatsAppSupportLink from "@/components/WhatsAppSupportLink";
+import ContactFallback from "@/components/ContactFallback";
+import { sendContactRequest } from "@/lib/contactRequest";
 import {
   Users,
   Video,
@@ -87,35 +89,25 @@ export default function LiveClassesClient() {
       const emailSubject = `Class Waitlist: [${track}] - ${formData.name.trim()} (${formData.studentClass}, ${formData.city.trim()})`;
       const detailedMessage = `New Online Class Waitlist Signup:\n\nStudent: ${formData.name.trim()}\nWhatsApp / Phone: ${formData.phone.trim()}\nEmail: ${formData.email.trim() || "Not given"}\nClass: ${formData.studentClass}\nCity: ${formData.city.trim()}\nSubject / Track: ${track}\n\nWants to learn:\n${formData.note.trim() || "Not specified"}\n\nSubmitted on: ${new Date().toISOString()}`;
 
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          subject: emailSubject,
-          message: detailedMessage,
-        }),
+      const result = await sendContactRequest({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: emailSubject,
+        message: detailedMessage,
       });
 
-      const data = await res.json().catch(() => null);
-
-      if (res.ok && data?.success) {
+      if (result.accepted) {
         setStatus({
           type: "success",
           message:
-            "You're on the waitlist! We'll contact you on WhatsApp when the first batch opens. Seats in the first batch are limited, and waitlist members are invited first.",
+            "Thank you! Your waitlist request was accepted for delivery. We'll contact you on WhatsApp when seats open, once your request is reviewed.",
         });
         setFormData(emptyForm);
       } else {
         setStatus({
           type: "error",
           message:
-            data?.message ||
-            "Unable to deliver automatically. Please email directly to abdullah1shahbaz12@gmail.com",
+            result.error,
         });
       }
     } catch {
@@ -274,12 +266,12 @@ export default function LiveClassesClient() {
           </div>
 
           {status.type === "success" ? (
-            <div className="p-8 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 space-y-4 text-center">
+            <div role="status" className="p-8 rounded-2xl bg-teal-50 border border-teal-200 text-teal-800 space-y-4 text-center">
               <div className="w-14 h-14 mx-auto rounded-2xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-extrabold text-teal-900">
-                You&apos;re on the Waitlist!
+                Waitlist request accepted
               </h3>
               <p className="text-sm text-teal-800 max-w-md mx-auto leading-relaxed">
                 {status.message}
@@ -299,9 +291,12 @@ export default function LiveClassesClient() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-7">
               {status.type === "error" && (
-                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2.5">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{status.message}</span>
+                <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <div>
+                    <span>{status.message}</span>
+                    <ContactFallback context="classes" />
+                  </div>
                 </div>
               )}
 

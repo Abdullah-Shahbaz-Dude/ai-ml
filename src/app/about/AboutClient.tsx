@@ -1,5 +1,7 @@
 "use client";
 
+import NewsletterRequestForm from "@/components/NewsletterRequestForm";
+
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -611,22 +613,7 @@ export default function AboutClient() {
               </p>
             </div>
 
-            <form
-              onSubmit={(e) => e.preventDefault()}
-              className="flex w-full max-w-md flex-col gap-2.5 sm:flex-row"
-            >
-              <input
-                type="email"
-                placeholder="Enter your email address..."
-                className="flex-1 rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 shadow-inner focus:border-[#00D2B4] focus:outline-none focus:ring-1 focus:ring-[#00D2B4]"
-              />
-              <button
-                type="submit"
-                className="rounded-xl bg-[#00D2B4] px-5 py-3 text-xs font-bold text-[#0F172A] hover:bg-[#00BF9A] transition-all shadow-xs cursor-pointer whitespace-nowrap"
-              >
-                Join Free
-              </button>
-            </form>
+            <NewsletterRequestForm variant="about" />
           </div>
         </section>
       </main>
