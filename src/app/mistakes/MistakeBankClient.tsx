@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { BookOpen, Camera, ChevronDown, Filter, Plus, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import DashboardToolHeading from "@/components/dashboard/DashboardToolHeading";
 import { classMatches, boardMatches, type StudyScope } from "@/lib/dashboard/toolRoutes";
@@ -143,6 +144,10 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
   const [form, setForm] = useState(scopedForm);
   const [formError, setFormError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+  const [entryMode, setEntryMode] = useState<"text" | "photo">("text");
+  const [confirmRemove,setConfirmRemove] = useState<string | null>(null);
+  const addPanel = useRef<HTMLFormElement>(null);
   const [filterSubject, setFilterSubject] = useState("all");
   const [filterError, setFilterError] = useState("all");
   const [drill, setDrill] = useState<DrillState | null>(null);
@@ -154,7 +159,7 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
   function refreshFromStorage() {
     const nextMeta = loadMistakeBankMeta();
     setMeta(nextMeta);
-    setMistakes(getVisibleMistakes());
+    setMistakes(getVisibleMistakes({includeDemo: !scope}));
   }
 
   useEffect(() => {
@@ -178,7 +183,8 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
   const mistakes = useMemo(() => scope ? allMistakes.filter(item => classMatches(item.classLevel,scope.grade) && boardMatches(item.board,scope.board)) : allMistakes,[allMistakes,scope]);
   const analytics = useMemo(() => buildMistakeAnalytics(mistakes), [mistakes]);
   const savedCount = ready ? countSavedMistakes() : 0;
-  const showingDemo = meta.demoMode && savedCount === 0;
+  const showingDemo = !scope && meta.demoMode && savedCount === 0;
+  const reviewAvailable = pickDrillQueue(mistakes, 8).length > 0;
   const atFreeLimit = !isPro && savedCount >= FREE_MISTAKE_LIMIT;
 
   const filtered = useMemo(() => {
@@ -188,6 +194,10 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
       return true;
     });
   }, [mistakes, filterSubject, filterError]);
+
+  useEffect(() => {
+    if (scope && addOpen) addPanel.current?.querySelector<HTMLTextAreaElement>("textarea[data-mistake-question]")?.focus({preventScroll:true});
+  }, [addOpen, scope]);
 
   function handleToggleDemo() {
     const next = { ...meta, demoMode: !meta.demoMode };
@@ -269,6 +279,7 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
       if (!loadMistakes().some((item) => item.id === result.mistake.id)) throw new Error("Mistake storage is full or unavailable.");
       setForm(scopedForm); setPhoto(null); setExtractedText(""); setPhotoError(null);
       setNotice("Mistake saved. It is due for review today.");
+      if (scope) { setAddOpen(false); setEntryMode("text"); setFilterSubject("all"); setFilterError("all"); }
       refreshFromStorage();
     } catch (error) {
       if (attachmentId && photoOwner) await removeMistakePhoto(photoOwner, attachmentId).catch(() => {});
@@ -282,6 +293,7 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
     try {
       if (entry?.attachmentId && photoOwner) await removeMistakePhoto(photoOwner, entry.attachmentId);
       deleteMistake(id);
+      setConfirmRemove(null);
       refreshFromStorage();
     } catch { setNotice("Could not remove the saved photo. Try again."); }
   }
@@ -289,9 +301,10 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
   function startDrill() {
     const queue = pickDrillQueue(mistakes, 8);
     if (queue.length === 0) {
-      setNotice("No due or unmastered mistakes yet. Add a mistake or turn demo mode on.");
+      setNotice(scope ? "No mistakes to review yet. Add a mistake or return when your next review is due." : "No due or unmastered mistakes yet. Add a mistake or turn demo mode on.");
       return;
     }
+    if (scope) setAddOpen(false);
     setDrill({
       queue,
       index: 0,
@@ -374,11 +387,278 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
 
   const currentDrill = drill?.queue[drill.index] ?? null;
 
+  const questionField = (<label className="sm:col-span-2 text-xs font-bold text-slate-600">
+                Question / topic prompt
+                <textarea
+                  data-mistake-question
+                  required={!photo}
+                  disabled={extracting || saving}
+                  value={form.question}
+                  onChange={(event) => setForm({ ...form, question: event.target.value })}
+                  rows={3}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                />
+              </label>);
+  const topicField = (<label className="text-xs font-bold text-slate-600">
+                Chapter / topic
+                <input
+                  value={form.topic}
+                  onChange={(event) => setForm({ ...form, topic: event.target.value })}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                />
+              </label>);
+  const errorField = (<label className="text-xs font-bold text-slate-600">
+                Error type
+                <select
+                  value={form.errorType}
+                  onChange={(event) => setForm({ ...form, errorType: event.target.value as ErrorType })}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                >
+                  {ERROR_TYPES.map((tag) => (
+                    <option key={tag} value={tag}>
+                      {tag}
+                    </option>
+                  ))}
+                </select>
+              </label>);
+  const subjectField = (<label className="text-xs font-bold text-slate-600">
+                Subject
+                <select
+                  value={form.subject}
+                  onChange={(event) => setForm({ ...form, subject: event.target.value })}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                >
+                  {SUBJECT_OPTIONS.map((subject) => (
+                    <option key={subject} value={subject}>
+                      {subject}
+                    </option>
+                  ))}
+                </select>
+              </label>);
+  const classField = (<label className="text-xs font-bold text-slate-600">
+                Class
+                <select
+                  value={form.classLevel}
+                  onChange={(event) => setForm({ ...form, classLevel: event.target.value })}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                >
+                  {CLASS_LEVELS.filter(level => !scope || level === scope.grade).map((level) => (
+                    <option key={level} value={level}>
+                      {level}
+                    </option>
+                  ))}
+                </select>
+              </label>);
+  const boardField = (<label className="text-xs font-bold text-slate-600">
+                Board
+                <select
+                  value={form.board}
+                  onChange={(event) => setForm({ ...form, board: event.target.value })}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                >
+                  {BOARD_OPTIONS.filter(board => !scope || boardMatches(board,scope.board)).map((board) => (
+                    <option key={board} value={board}>
+                      {board}
+                    </option>
+                  ))}
+                </select>
+              </label>);
+  const wrongField = (<label className="text-xs font-bold text-slate-600">
+                Your wrong answer
+                <input
+                  value={form.wrongAnswer}
+                  onChange={(event) => setForm({ ...form, wrongAnswer: event.target.value })}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                />
+              </label>);
+  const correctField = (<label className="sm:col-span-2 text-xs font-bold text-slate-600">
+                Correct answer / explanation
+                <textarea
+                  value={form.correctAnswer}
+                  onChange={(event) => setForm({ ...form, correctAnswer: event.target.value })}
+                  rows={2}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                />
+              </label>);
+  const explanationField = (<label className="sm:col-span-2 text-xs font-bold text-slate-600">
+                Why the mark was lost
+                <textarea
+                  value={form.explanation}
+                  onChange={(event) => setForm({ ...form, explanation: event.target.value })}
+                  rows={2}
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
+                />
+              </label>);
+  const photoPanel = (<div className="mt-4 rounded-2xl border border-dashed border-slate-300 p-4 dark:border-slate-600">
+              <label className="block text-sm font-bold text-slate-700 dark:text-slate-200">Attach a photo of your mistake
+                <input type="file" accept={MISTAKE_PHOTO_ACCEPT} disabled={photoBusy || extracting || saving}
+                  onChange={(event) => { void choosePhoto(event.target.files?.[0]); event.target.value = ""; }}
+                  className="mt-2 block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-teal-50 file:px-3 file:py-2 file:font-bold file:text-teal-800" />
+              </label>
+              <p className="mt-2 text-xs text-slate-500">JPEG, PNG or WebP up to 12 MB. Original stays on this browser, not synced. Extract Text sends a compressed copy to Gemini; crop out personal information first.</p>
+              {photoBusy && <p className="mt-2 text-xs text-slate-500" role="status">Preparing photo…</p>}
+              {photo && <div className="mt-3 flex flex-wrap items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo.prepared.previewUrl} alt="Selected mistake photo" className="max-h-32 max-w-full rounded-lg border border-slate-200 object-contain" />
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" disabled={extracting || saving} onClick={extractPhotoText} className="rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 disabled:opacity-50" >{extracting ? "Extracting…" : "Extract text"}</button>
+                  <button type="button" disabled={extracting || saving} onClick={() => { setPhoto(null); setExtractedText(""); setPhotoError(null); }} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">Remove photo</button>
+                </div>
+              </div>}
+              {extractedText && <div className="mt-3 space-y-2"><label className="block text-xs font-bold">Extracted text<textarea value={extractedText} onChange={(e) => setExtractedText(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></label><button type="button" onClick={() => { setForm((prev) => ({ ...prev, question: extractedText })); setExtractedText(""); }} className="rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800">Use extracted text as question</button></div>}
+              {photoError && <p role="alert" className="mt-2 text-xs font-semibold text-rose-600">{photoError}</p>}
+            </div>);
+  const addForm = (
+    <form ref={addPanel} onSubmit={handleAdd} className={scope ? "rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className={scope ? "text-lg font-black tracking-tight" : "text-xl font-black"}>Add a mistake</h2>
+        {scope && <button type="button" disabled={saving || extracting || photoBusy} onClick={()=>setAddOpen(false)} className="text-sm font-bold text-slate-600 hover:text-teal-700 dark:text-slate-300">Cancel</button>}
+      </div>
+      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Log a past-paper slip, numerical, or short-question miss. Auto-capture also runs after wrong MCQs.</p>
+      {scope ? <>
+        <div className="mt-4 flex flex-wrap gap-2" aria-label="How to add your mistake">
+          <button type="button" onClick={()=>setEntryMode("text")} aria-pressed={entryMode==="text"} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold ${entryMode==="text" ? "border-teal-500 bg-[#e0f7f3] text-[#0f766e] dark:bg-[#1c3732] dark:text-[#00D2B4]" : "border-slate-200 dark:border-neutral-700"}`}><BookOpen size={16} aria-hidden/>Type question</button>
+          <button type="button" onClick={()=>setEntryMode("photo")} aria-pressed={entryMode==="photo"} className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold ${entryMode==="photo" ? "border-teal-500 bg-[#e0f7f3] text-[#0f766e] dark:bg-[#1c3732] dark:text-[#00D2B4]" : "border-slate-200 dark:border-neutral-700"}`}><Camera size={16} aria-hidden/>Attach photo</button>
+        </div>
+        {(entryMode==="photo" || photo || photoBusy || photoError) && photoPanel}
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {questionField}
+          {subjectField}
+          <p className="self-end rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600 dark:border-neutral-700 dark:text-slate-400">Class {scope.grade.replace("th","")} · {scope.board==="fbise"?"FBISE":"Punjab BISE"}</p>
+          {correctField}
+        </div>
+        <details className="mt-4 rounded-lg border border-slate-200 p-3 dark:border-neutral-800">
+          <summary className="cursor-pointer text-sm font-bold">More details (optional)</summary>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">{topicField}{errorField}{wrongField}{explanationField}</div>
+        </details>
+      </> : <>
+        {photoPanel}
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">{questionField}{topicField}{errorField}{subjectField}{classField}{boardField}{wrongField}{correctField}{explanationField}</div>
+      </>}
+            {formError && <p className="mt-3 text-sm font-semibold text-rose-700">{formError}</p>}
+            {atFreeLimit && (
+              <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                Free tier is full at {FREE_MISTAKE_LIMIT} mistakes.{" "}
+                <Link href="/pricing" className="font-bold underline">
+                  Upgrade to AI Tutor Pro
+                </Link>{" "}
+                for unlimited capacity.
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={atFreeLimit || saving || photoBusy || extracting}
+              className="mt-4 rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+            >
+              {saving ? "Saving…" : "Save to Mistake Bank"}
+            </button>
+
+    </form>
+  );
+
+  const insightCards = (<aside className={scope ? "space-y-4" : "lg:col-span-5 space-y-6"}>
+          <div className={scope ? "rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"}>
+            <h2 className="text-xl font-black">Weak-topic breakdown</h2>
+            <p className="mt-1 text-sm text-slate-600">See why marks are leaking: subject, chapter, and error type.</p>
+            <div className="mt-5 space-y-6">
+              <div>
+                <h3 className="mb-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">By subject</h3>
+                <BarList rows={analytics.bySubject} empty="No subject pattern yet." />
+              </div>
+              <div>
+                <h3 className="mb-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">By chapter</h3>
+                <BarList rows={analytics.byChapter} empty="No chapter pattern yet." />
+              </div>
+              <div>
+                <h3 className="mb-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">By error type</h3>
+                <BarList rows={analytics.byErrorType} empty="No error-type pattern yet." />
+              </div>
+            </div>
+          </div>
+
+          <div className={scope ? "rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"}>
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-xl font-black">Cross-subject heatmap</h2>
+              {!isPro && (
+                <span className="rounded-full bg-[#0F172A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#00D2B4]">
+                  Pro
+                </span>
+              )}
+            </div>
+            {isPro ? (
+              <div className="mt-4 grid grid-cols-2 gap-2">
+                {analytics.heatmap.slice(0, 12).map((cell) => (
+                  <div
+                    key={`${cell.subject}-${cell.chapter}`}
+                    className="rounded-xl border border-slate-200 p-3"
+                    style={{ backgroundColor: `rgba(0, 210, 180, ${Math.min(0.45, 0.08 + cell.count * 0.08)})` }}
+                  >
+                    <p className="text-[10px] font-mono uppercase text-slate-500">{cell.subject}</p>
+                    <p className="text-xs font-bold">{cell.chapter}</p>
+                    <p className="mt-1 text-lg font-black">{cell.count}</p>
+                  </div>
+                ))}
+                {analytics.heatmap.length === 0 && <p className="text-sm text-slate-500">No heatmap cells yet.</p>}
+              </div>
+            ) : (
+              <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                Automatic cross-subject weak-topic heatmaps unlock with AI Tutor Pro.{" "}
+                <Link href="/pricing" className="font-bold underline">
+                  View pricing
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <div className={scope ? "rounded-xl border border-[#00D2B4]/40 bg-[#0F172A] p-5 text-white" : "rounded-3xl border border-[#00D2B4]/40 bg-[#0F172A] p-6 text-white shadow-lg"}>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#00D2B4]">Pro diagnosis</p>
+            <h2 className="mt-2 text-xl font-black">AI 7-day error-pattern fix plan</h2>
+            <p className="mt-2 text-sm text-slate-300">
+              Gemini reads your top mistakes and writes a board-exam repair plan. If the model is unavailable, a local
+              fallback plan is returned.
+            </p>
+            {isPro ? (
+              <button
+                type="button"
+                onClick={requestDiagnosis}
+                disabled={diagnosing}
+                className="mt-4 rounded-xl bg-[#00D2B4] px-4 py-2.5 text-sm font-black text-[#0F172A] disabled:opacity-70"
+              >
+                {diagnosing ? "Diagnosing…" : "Generate 7-day fix plan"}
+              </button>
+            ) : (
+              <div className="mt-4 space-y-3">
+                <p className="text-sm text-slate-300">
+                  {signedIn
+                    ? "Your account is on the free plan. Upgrade to generate the AI fix plan."
+                    : "Sign in, then upgrade to AI Tutor Pro to generate the AI fix plan."}
+                </p>
+                <Link
+                  href="/pricing"
+                  className="inline-flex rounded-xl bg-[#00D2B4] px-4 py-2.5 text-sm font-black text-[#0F172A]"
+                >
+                  Upgrade to Pro
+                </Link>
+              </div>
+            )}
+            {diagnoseError && <p className="mt-3 text-sm text-rose-300">{diagnoseError}</p>}
+            {plan && (
+              <div className="mt-4 rounded-2xl bg-white/5 p-4 text-sm leading-relaxed text-slate-100 whitespace-pre-wrap">
+                {planSource && <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#00D2B4]">{planSource}</p>}
+                {plan}
+              </div>
+            )}
+          </div>
+        </aside>);
+
   return (
     <div className={scope ? "w-full" : "w-full bg-[#f7f9fb] pb-24 text-[#0F172A]"}>
       <section className={scope?"mb-5":"border-b border-slate-200/70 px-6 pt-10 pb-10"}>
         <div className={scope?"":"mx-auto max-w-7xl"}>
-          {scope ? <DashboardToolHeading title="Mistake Bank" description="Review and practise mistakes from your selected class." /> : <>
+          {scope ? <DashboardToolHeading title="Mistake Bank" description="Keep your mistakes in one place, and review them when they are due." actions={<>
+            <button type="button" onClick={()=>{setAddOpen(true);setEntryMode("text");}} className="inline-flex items-center gap-2 rounded-xl bg-[#00D2B4] px-4 py-2.5 text-sm font-bold text-[#0F172A] focus-visible:outline-2 focus-visible:outline-teal-600"><Plus size={17} aria-hidden/>Add mistake</button>
+            <button type="button" onClick={startDrill} disabled={!ready || !reviewAvailable || !!drill} className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-teal-600"><RotateCcw size={16} aria-hidden/>{analytics.dueToday ? `Review due (${analytics.dueToday})` : "Review mistakes"}</button>
+          </>} /> : <>
           <div className="mb-4 flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-500">
             <Link href="/academy" className="hover:text-[#0F172A]">
               STEM Academy
@@ -394,7 +674,7 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
             Capture every lost mark from FBISE and Punjab BISE practice, tag why it happened, and
             repair it with a 10-minute spaced-repetition drill before the board paper.
           </p></>}
-          <div className={scope?"flex flex-wrap gap-3":"mt-6 flex flex-wrap gap-3"}>
+          {!scope && <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={startDrill}
@@ -415,12 +695,14 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
             >
               Practise board MCQs
             </Link>
-          </div>
+          </div>}
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-7xl gap-6 px-6 pt-8 lg:grid-cols-12">
-        <div className="grid gap-3 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-5">
+      <div className={scope ? "space-y-4" : "mx-auto grid max-w-7xl gap-6 px-6 pt-8 lg:grid-cols-12"}>
+        {scope ? <section aria-label="Mistake Bank summary" className="grid grid-cols-2 gap-3">
+          {[["Saved mistakes",String(mistakes.length)],["Due today",String(analytics.dueToday)]].map(([label,value]) => <div key={label} className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"><p className="text-sm font-semibold text-slate-600 dark:text-slate-400">{label}</p><p className="mt-2 text-2xl font-black">{value}</p></div>)}
+        </section> : <div className="grid gap-3 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-5">
           {[
             { label: "Saved mistakes", value: showingDemo ? `${mistakes.length} demo` : String(scope ? mistakes.length : savedCount) },
             { label: "Due today", value: String(analytics.dueToday) },
@@ -433,16 +715,16 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
               <p className="mt-1 text-2xl font-black">{card.value}</p>
             </div>
           ))}
-        </div>
+        </div>}
 
         {notice && (
-          <div className="lg:col-span-12 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900">
+          <div role="status" className="lg:col-span-12 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900">
             {notice}
           </div>
         )}
 
         {drill && currentDrill && (
-          <section className="lg:col-span-12 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className={scope ? "rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "lg:col-span-12 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#0F766E]">
@@ -506,15 +788,16 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
           </section>
         )}
 
-        <section className="lg:col-span-7 space-y-6">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        {scope && addOpen && addForm}
+        <section className={scope ? "space-y-4" : "lg:col-span-7 space-y-6"}>
+          <div className={scope ? "rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]" : "rounded-3xl border border-slate-200 bg-white p-6 shadow-sm"}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-xl font-black">Saved mistakes</h2>
               <p className="text-xs font-mono text-slate-400">
                 {isPro ? "Pro · unlimited" : `Free · ${savedCount}/${FREE_MISTAKE_LIMIT}`}
               </p>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2">
+            {scope ? (mistakes.length > 0 && <details className="mt-3 rounded-lg border border-slate-200 p-3 dark:border-neutral-800"><summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold [&::-webkit-details-marker]:hidden"><Filter size={15} aria-hidden/>Filter mistakes{filterSubject!=="all" || filterError!=="all" ? " · active" : ""}</summary>            <div className="mt-3 flex flex-wrap gap-2">
               <select
                 value={filterSubject}
                 onChange={(event) => setFilterSubject(event.target.value)}
@@ -539,9 +822,48 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
                   </option>
                 ))}
               </select>
-            </div>
+            </div></details>) :             <div className="mt-4 flex flex-wrap gap-2">
+              <select
+                value={filterSubject}
+                onChange={(event) => setFilterSubject(event.target.value)}
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold"
+              >
+                <option value="all">All subjects</option>
+                {SUBJECT_OPTIONS.map((subject) => (
+                  <option key={subject} value={subject}>
+                    {subject}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={filterError}
+                onChange={(event) => setFilterError(event.target.value)}
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold"
+              >
+                <option value="all">All error types</option>
+                {ERROR_TYPES.map((tag) => (
+                  <option key={tag} value={tag}>
+                    {tag}
+                  </option>
+                ))}
+              </select>
+            </div>}
             <div className="mt-4 space-y-3">
-              {filtered.map((item) => (
+              {scope ? filtered.map(item => <details key={item.id} className="group overflow-hidden rounded-lg border border-slate-200 dark:border-neutral-800">
+                <summary className="flex cursor-pointer list-none items-center gap-3 p-4 focus-visible:outline-2 focus-visible:outline-[#00D2B4] [&::-webkit-details-marker]:hidden">
+                  <span className="min-w-0 flex-1"><span className="block break-words text-sm font-bold">{item.question}</span><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">{item.subject}{item.topic && item.topic !== item.question ? " · "+item.topic : ""}</span></span>
+                  <span className={`shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-bold ${statusClass(item.status)}`}>{item.status}</span>
+                  <ChevronDown size={16} className="shrink-0 text-slate-500 group-open:rotate-180" aria-hidden />
+                </summary>
+                <div className="space-y-2 border-t border-slate-200 p-4 text-sm dark:border-neutral-800">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{item.errorType} · Class {item.classLevel.replace("th","")} · {item.board}</p>
+                  {item.wrongAnswer && <p className="text-rose-700 dark:text-rose-300"><strong>Your answer:</strong> {item.wrongAnswer}</p>}
+                  {item.correctAnswer && <p className="text-emerald-700 dark:text-emerald-300"><strong>Correct answer:</strong> {item.correctAnswer}</p>}
+                  {item.explanation && <p className="text-slate-600 dark:text-slate-400">{item.explanation}</p>}
+                  {item.attachmentId && photoOwner && <OriginalMistakePhoto key={photoOwner + item.attachmentId} owner={photoOwner} attachmentId={item.attachmentId} />}
+                  {confirmRemove===item.id ? <div className="flex flex-wrap items-center gap-3 pt-2 text-xs"><span>Remove this saved mistake?</span><button type="button" onClick={()=>setConfirmRemove(null)} className="font-bold">Cancel</button><button type="button" onClick={()=>handleDelete(item.id)} className="font-bold text-rose-700 dark:text-rose-300">Confirm remove</button></div> : <button type="button" onClick={()=>setConfirmRemove(item.id)} className="pt-2 text-xs font-bold text-slate-500 hover:text-rose-600">Remove</button>}
+                </div>
+              </details>) : filtered.map((item) => (
                 <article key={item.id} className="rounded-2xl border border-slate-200 p-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${statusClass(item.status)}`}>
@@ -575,255 +897,39 @@ export function MistakeBankClient({scope}: {scope?:StudyScope} = {}) {
                   )}
                 </article>
               ))}
-              {filtered.length === 0 && (
-                <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
+              {filtered.length === 0 && (scope ? (
+                <div className="rounded-lg border border-dashed border-slate-300 p-6 text-center dark:border-neutral-700">
+                  <p className="font-bold">{mistakes.length ? "No mistakes match these filters." : ready ? "No saved mistakes yet." : "Loading your mistakes…"}</p>
+                  {!mistakes.length && ready && <><p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Add a question or a photo, or let incorrect practice answers be saved automatically.</p><button type="button" onClick={()=>setAddOpen(true)} className="mt-3 text-sm font-bold text-teal-700 dark:text-[#00D2B4]">Add your first mistake →</button></>}
+                  {!!mistakes.length && <button type="button" onClick={()=>{setFilterSubject("all");setFilterError("all");}} className="mt-3 text-sm font-bold text-teal-700 dark:text-[#00D2B4]">Clear filters</button>}
+                </div>
+              ) : <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
                   No mistakes match these filters. Add one below, or miss an MCQ in exam prep to auto-capture it.
-                </p>
-              )}
+                </p>)}
             </div>
           </div>
 
-          <form onSubmit={handleAdd} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-black">Add a mistake</h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Log a past-paper slip, numerical, or short-question miss. Auto-capture also runs after wrong MCQs.
-            </p>
-            <div className="mt-4 rounded-2xl border border-dashed border-slate-300 p-4 dark:border-slate-600">
-              <label className="block text-sm font-bold text-slate-700 dark:text-slate-200">Attach a photo of your mistake
-                <input type="file" accept={MISTAKE_PHOTO_ACCEPT} disabled={photoBusy || extracting || saving}
-                  onChange={(event) => { void choosePhoto(event.target.files?.[0]); event.target.value = ""; }}
-                  className="mt-2 block w-full text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-teal-50 file:px-3 file:py-2 file:font-bold file:text-teal-800" />
-              </label>
-              <p className="mt-2 text-xs text-slate-500">JPEG, PNG or WebP up to 12 MB. Original stays on this browser, not synced. Extract Text sends a compressed copy to Gemini; crop out personal information first.</p>
-              {photoBusy && <p className="mt-2 text-xs text-slate-500" role="status">Preparing photo…</p>}
-              {photo && <div className="mt-3 flex flex-wrap items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo.prepared.previewUrl} alt="Selected mistake photo" className="max-h-32 max-w-full rounded-lg border border-slate-200 object-contain" />
-                <div className="flex flex-wrap gap-2">
-                  <button type="button" disabled={extracting || saving} onClick={extractPhotoText} className="rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 disabled:opacity-50" >{extracting ? "Extracting…" : "Extract text"}</button>
-                  <button type="button" disabled={extracting || saving} onClick={() => { setPhoto(null); setExtractedText(""); setPhotoError(null); }} className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">Remove photo</button>
-                </div>
-              </div>}
-              {extractedText && <div className="mt-3 space-y-2"><label className="block text-xs font-bold">Extracted text<textarea value={extractedText} onChange={(e) => setExtractedText(e.target.value)} rows={3} className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></label><button type="button" onClick={() => { setForm((prev) => ({ ...prev, question: extractedText })); setExtractedText(""); }} className="rounded-lg bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800">Use extracted text as question</button></div>}
-              {photoError && <p role="alert" className="mt-2 text-xs font-semibold text-rose-600">{photoError}</p>}
-            </div>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <label className="sm:col-span-2 text-xs font-bold text-slate-600">
-                Question / topic prompt
-                <textarea
-                  required={!photo}
-                  disabled={extracting || saving}
-                  value={form.question}
-                  onChange={(event) => setForm({ ...form, question: event.target.value })}
-                  rows={3}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                />
-              </label>
-              <label className="text-xs font-bold text-slate-600">
-                Chapter / topic
-                <input
-                  value={form.topic}
-                  onChange={(event) => setForm({ ...form, topic: event.target.value })}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                />
-              </label>
-              <label className="text-xs font-bold text-slate-600">
-                Error type
-                <select
-                  value={form.errorType}
-                  onChange={(event) => setForm({ ...form, errorType: event.target.value as ErrorType })}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                >
-                  {ERROR_TYPES.map((tag) => (
-                    <option key={tag} value={tag}>
-                      {tag}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="text-xs font-bold text-slate-600">
-                Subject
-                <select
-                  value={form.subject}
-                  onChange={(event) => setForm({ ...form, subject: event.target.value })}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                >
-                  {SUBJECT_OPTIONS.map((subject) => (
-                    <option key={subject} value={subject}>
-                      {subject}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="text-xs font-bold text-slate-600">
-                Class
-                <select
-                  value={form.classLevel}
-                  onChange={(event) => setForm({ ...form, classLevel: event.target.value })}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                >
-                  {CLASS_LEVELS.filter(level => !scope || level === scope.grade).map((level) => (
-                    <option key={level} value={level}>
-                      {level}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="text-xs font-bold text-slate-600">
-                Board
-                <select
-                  value={form.board}
-                  onChange={(event) => setForm({ ...form, board: event.target.value })}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                >
-                  {BOARD_OPTIONS.filter(board => !scope || boardMatches(board,scope.board)).map((board) => (
-                    <option key={board} value={board}>
-                      {board}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="text-xs font-bold text-slate-600">
-                Your wrong answer
-                <input
-                  value={form.wrongAnswer}
-                  onChange={(event) => setForm({ ...form, wrongAnswer: event.target.value })}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                />
-              </label>
-              <label className="sm:col-span-2 text-xs font-bold text-slate-600">
-                Correct answer / explanation
-                <textarea
-                  value={form.correctAnswer}
-                  onChange={(event) => setForm({ ...form, correctAnswer: event.target.value })}
-                  rows={2}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                />
-              </label>
-              <label className="sm:col-span-2 text-xs font-bold text-slate-600">
-                Why the mark was lost
-                <textarea
-                  value={form.explanation}
-                  onChange={(event) => setForm({ ...form, explanation: event.target.value })}
-                  rows={2}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium"
-                />
-              </label>
-            </div>
-            {formError && <p className="mt-3 text-sm font-semibold text-rose-700">{formError}</p>}
-            {atFreeLimit && (
-              <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                Free tier is full at {FREE_MISTAKE_LIMIT} mistakes.{" "}
-                <Link href="/pricing" className="font-bold underline">
-                  Upgrade to AI Tutor Pro
-                </Link>{" "}
-                for unlimited capacity.
-              </p>
-            )}
-            <button
-              type="submit"
-              disabled={atFreeLimit || saving || photoBusy || extracting}
-              className="mt-4 rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-bold text-white disabled:opacity-50"
-            >
-              {saving ? "Saving…" : "Save to Mistake Bank"}
-            </button>
-          </form>
+          {!scope && addForm}
         </section>
 
-        <aside className="lg:col-span-5 space-y-6">
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-xl font-black">Weak-topic breakdown</h2>
-            <p className="mt-1 text-sm text-slate-600">See why marks are leaking: subject, chapter, and error type.</p>
-            <div className="mt-5 space-y-6">
-              <div>
-                <h3 className="mb-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">By subject</h3>
-                <BarList rows={analytics.bySubject} empty="No subject pattern yet." />
+        {scope ? (
+          <details className="rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-bold focus-visible:outline-2 focus-visible:outline-[#00D2B4] [&::-webkit-details-marker]:hidden">
+              <span><span className="block text-lg font-black">Insights & advanced tools</span><span className="mt-1 block text-sm font-normal text-slate-500 dark:text-slate-400">Weak topics, mastery, streaks and a personalized fix plan.</span></span><ChevronDown size={20} className="shrink-0" aria-hidden />
+            </summary>
+            <div className="space-y-4 border-t border-slate-200 p-4 sm:p-5 dark:border-neutral-800">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {[
+                  ["Needs review", String(analytics.needsReview)],
+                  ["Mastered", String(analytics.mastered)],
+                  ["Drill streak", `${meta.drillStreak}d`],
+                ].map(([label,value]) => <div key={label} className="rounded-lg border border-slate-200 p-3 dark:border-neutral-800"><p className="text-sm text-slate-500 dark:text-slate-400">{label}</p><p className="mt-1 text-lg font-black">{value}</p></div>)}
               </div>
-              <div>
-                <h3 className="mb-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">By chapter</h3>
-                <BarList rows={analytics.byChapter} empty="No chapter pattern yet." />
-              </div>
-              <div>
-                <h3 className="mb-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">By error type</h3>
-                <BarList rows={analytics.byErrorType} empty="No error-type pattern yet." />
-              </div>
+              <Link href={"/academy/exam-prep?grade="+scope.grade+"&board="+scope.board} className="inline-flex items-center gap-2 text-sm font-bold text-teal-700 dark:text-[#00D2B4]"><BookOpen size={16} aria-hidden/>Practise board MCQs →</Link>
+              {insightCards}
             </div>
-          </div>
-
-          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-black">Cross-subject heatmap</h2>
-              {!isPro && (
-                <span className="rounded-full bg-[#0F172A] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#00D2B4]">
-                  Pro
-                </span>
-              )}
-            </div>
-            {isPro ? (
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                {analytics.heatmap.slice(0, 12).map((cell) => (
-                  <div
-                    key={`${cell.subject}-${cell.chapter}`}
-                    className="rounded-xl border border-slate-200 p-3"
-                    style={{ backgroundColor: `rgba(0, 210, 180, ${Math.min(0.45, 0.08 + cell.count * 0.08)})` }}
-                  >
-                    <p className="text-[10px] font-mono uppercase text-slate-500">{cell.subject}</p>
-                    <p className="text-xs font-bold">{cell.chapter}</p>
-                    <p className="mt-1 text-lg font-black">{cell.count}</p>
-                  </div>
-                ))}
-                {analytics.heatmap.length === 0 && <p className="text-sm text-slate-500">No heatmap cells yet.</p>}
-              </div>
-            ) : (
-              <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-                Automatic cross-subject weak-topic heatmaps unlock with AI Tutor Pro.{" "}
-                <Link href="/pricing" className="font-bold underline">
-                  View pricing
-                </Link>
-              </div>
-            )}
-          </div>
-
-          <div className="rounded-3xl border border-[#00D2B4]/40 bg-[#0F172A] p-6 text-white shadow-lg">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#00D2B4]">Pro diagnosis</p>
-            <h2 className="mt-2 text-xl font-black">AI 7-day error-pattern fix plan</h2>
-            <p className="mt-2 text-sm text-slate-300">
-              Gemini reads your top mistakes and writes a board-exam repair plan. If the model is unavailable, a local
-              fallback plan is returned.
-            </p>
-            {isPro ? (
-              <button
-                type="button"
-                onClick={requestDiagnosis}
-                disabled={diagnosing}
-                className="mt-4 rounded-xl bg-[#00D2B4] px-4 py-2.5 text-sm font-black text-[#0F172A] disabled:opacity-70"
-              >
-                {diagnosing ? "Diagnosing…" : "Generate 7-day fix plan"}
-              </button>
-            ) : (
-              <div className="mt-4 space-y-3">
-                <p className="text-sm text-slate-300">
-                  {signedIn
-                    ? "Your account is on the free plan. Upgrade to generate the AI fix plan."
-                    : "Sign in, then upgrade to AI Tutor Pro to generate the AI fix plan."}
-                </p>
-                <Link
-                  href="/pricing"
-                  className="inline-flex rounded-xl bg-[#00D2B4] px-4 py-2.5 text-sm font-black text-[#0F172A]"
-                >
-                  Upgrade to Pro
-                </Link>
-              </div>
-            )}
-            {diagnoseError && <p className="mt-3 text-sm text-rose-300">{diagnoseError}</p>}
-            {plan && (
-              <div className="mt-4 rounded-2xl bg-white/5 p-4 text-sm leading-relaxed text-slate-100 whitespace-pre-wrap">
-                {planSource && <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-[#00D2B4]">{planSource}</p>}
-                {plan}
-              </div>
-            )}
-          </div>
-        </aside>
+          </details>
+        ) : insightCards}
       </div>
     </div>
   );
