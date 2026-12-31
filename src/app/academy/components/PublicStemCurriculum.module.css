@@ -217,12 +217,10 @@
 .videoSurface{border:1px solid #e2e8f0;border-radius:8px;background:#fff;scrollbar-gutter:stable;}
 :global(.dark) .videoSurface{background:#0d0d0d;border-color:#1f1f1f;}
 
-.toolbarNavigation{gap:4px;overflow:visible;flex-wrap:wrap;}
-.toolbarNavigation>button{padding:10px 10px;gap:6px;white-space:nowrap;font-size:13px;line-height:20px;}
-.toolbarNavigation>button>span:first-child{width:18px;min-width:18px;overflow:hidden;flex:none;font-size:17px;line-height:18px;}
+.toolbarNavigation{overflow:visible;flex-wrap:wrap;}
+.toolbarNavigation>button>span:first-child{width:16px;min-width:16px;overflow:hidden;flex:none;}
 .publicToolbar>button[aria-label=Overview]{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;font-size:18px;padding:6px;}
-@media(min-width:1150px){.toolbarNavigation{flex-wrap:nowrap;}}
-@media(max-width:639px){.publicToolbar{gap:4px;}.toolbarNavigation{flex-basis:100%;}.toolbarNavigation>button{font-size:12px;padding:7px 8px;}.toolbarBookPicker{flex:1 1 auto;}}
+@media(max-width:639px){.publicToolbar{gap:4px;}.toolbarNavigation{flex-basis:100%;}.toolbarBookPicker{flex:1 1 auto;}}
 .toolbarBookPicker .subjectSwitchLink[aria-current=page]{background:#0f172a;color:white;}
 .toolbarBookPicker .subjectSwitchLink:hover:not([aria-current=page]){background:#f8fafc;color:#0f172a;}
 :global(.dark) .toolbarBookPicker .subjectSwitchLink:hover:not([aria-current=page]){background:#1e293b;color:white;}
