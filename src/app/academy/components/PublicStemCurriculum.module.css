@@ -223,3 +223,6 @@
 .publicToolbar>button[aria-label=Overview]{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;font-size:18px;padding:6px;}
 @media(min-width:1150px){.toolbarNavigation{flex-wrap:nowrap;}}
 @media(max-width:639px){.publicToolbar{gap:4px;}.toolbarNavigation{flex-basis:100%;}.toolbarNavigation>button{font-size:12px;padding:7px 8px;}.toolbarBookPicker{flex:1 1 auto;}}
+.toolbarBookPicker .subjectSwitchLink[aria-current=page]{background:#0f172a;color:white;}
+.toolbarBookPicker .subjectSwitchLink:hover:not([aria-current=page]){background:#f8fafc;color:#0f172a;}
+:global(.dark) .toolbarBookPicker .subjectSwitchLink:hover:not([aria-current=page]){background:#1e293b;color:white;}

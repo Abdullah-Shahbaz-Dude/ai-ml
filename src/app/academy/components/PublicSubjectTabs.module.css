@@ -78,3 +78,19 @@ a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
 :global(.dark) .syllabusWireframe section [class*="border-indigo-200"]{background:#0f172a;border-color:#303743;}
 :global(.dark) .syllabusWireframe section a{background:#171b23;border-color:#475569;color:#cbd5e1;}
 @media(max-width:639px){.syllabusWireframe>header{padding:14px 16px;}.syllabusWireframe>header h1{font-size:1.25rem;}.syllabusWireframe section{padding:10px;}}
+/* Ordered textbook roadmap, not prerequisite assertions. Solid directional connectors. */
+.roadmapDown,.roadmapRight{display:block;flex:none;color:#0f766e;width:26px;height:26px;}
+.roadmapRight{transform:rotate(-90deg);}
+.roadmapChapter>h3{display:flex;align-items:center;justify-content:center;gap:10px;}
+.roadmapNumber{display:grid;place-items:center;min-width:29px;height:29px;border-radius:5px;background:#0f172a;color:white;font-weight:700;font-size:13px;}
+.roadmapNodes{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 3px;}
+.roadmapStep{display:flex;align-items:center;gap:3px;max-width:100%;}
+.roadmapStep a{min-width:0;overflow-wrap:anywhere;}
+:global(.dark) .roadmapRight,:global(.dark) .roadmapDown{color:#00d2b4;}
+@media(max-width:639px){
+ .roadmapNodes{flex-direction:column;align-items:stretch;gap:0;}
+ .roadmapStep{flex-direction:column;align-items:center;gap:0;}
+ .roadmapStep a,.roadmapStep>span{width:100%;justify-content:center;text-align:center;}
+ .roadmapRight{transform:none;height:22px;}
+ .roadmapChapter>h3{justify-content:flex-start;text-align:left;}
+}

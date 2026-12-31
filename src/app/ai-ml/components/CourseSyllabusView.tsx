@@ -76,7 +76,8 @@ function NodeChip({ node }: { node: SyllabusNode }) {
   return <span className={className}>{node.label}</span>;
 }
 
-function FlowArrow() {
+function FlowArrow({ publicBrand = false, direction = "down" }: { publicBrand?: boolean; direction?: "down" | "right" } = {}) {
+  if (publicBrand) return <svg aria-hidden="true" className={direction === "right" ? publicStyles.roadmapRight : publicStyles.roadmapDown} width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 1v24m-5-5 5 6 5-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg>;
   return (
     <span
       className="material-symbols-outlined shrink-0 text-slate-400"
@@ -87,7 +88,7 @@ function FlowArrow() {
   );
 }
 
-function PhaseBlock({ phase }: { phase: SyllabusPhase }) {
+function PhaseBlock({ phase, publicBrand = false }: { phase: SyllabusPhase; publicBrand?: boolean }) {
   const a = ACCENT[phase.accent];
   return (
     <section
@@ -104,7 +105,7 @@ function PhaseBlock({ phase }: { phase: SyllabusPhase }) {
               key={`${phase.id}-${node.label}-${i}`}
               className="flex w-full flex-col items-center gap-3"
             >
-              {i > 0 ? <FlowArrow /> : null}
+              {i > 0 ? <FlowArrow publicBrand={publicBrand} /> : null}
               <div className="w-full [&_a]:w-full [&_a]:justify-center [&_span]:w-full [&_span]:justify-center">
                 <NodeChip node={node} />
               </div>
@@ -120,20 +121,20 @@ function PhaseBlock({ phase }: { phase: SyllabusPhase }) {
               key={`${phase.id}-${section.number}-${section.title}`}
               className="flex flex-col items-center gap-3"
             >
-              {sIdx > 0 ? <FlowArrow /> : null}
-              <div className={`w-full rounded-xl border ${a.section} p-4`}>
+              {sIdx > 0 ? <FlowArrow publicBrand={publicBrand} /> : null}
+              <div className={`w-full rounded-xl border ${a.section} p-4 ${publicBrand ? publicStyles.roadmapChapter : ""}`}>
                 <h3
                   className={`mb-3 text-center text-sm font-bold sm:text-base ${a.sectionTitle}`}
                 >
-                  {section.number}. {section.title}
+                  {publicBrand ? <><span className={publicStyles.roadmapNumber}>{section.number}</span>{section.title}</> : <>{section.number}. {section.title}</>}
                 </h3>
-                <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className={publicBrand ? publicStyles.roadmapNodes : "flex flex-wrap items-center justify-center gap-2"}>
                   {section.nodes.map((node, nIdx) => (
                     <div
                       key={`${section.number}-${node.label}-${nIdx}`}
-                      className="flex flex-wrap items-center gap-2"
+                      className={publicBrand ? publicStyles.roadmapStep : "flex flex-wrap items-center gap-2"}
                     >
-                      {nIdx > 0 ? (
+                      {nIdx > 0 ? (publicBrand ? <FlowArrow publicBrand direction="right" /> :
                         <span
                           className="material-symbols-outlined text-base text-slate-400"
                           aria-hidden
@@ -268,8 +269,8 @@ export default function CourseSyllabusView({
       <div className="flex flex-col items-stretch gap-6">
         {active.phases.map((phase, phaseIdx) => (
           <div key={phase.id} className="flex flex-col items-center gap-3">
-            {phaseIdx > 0 ? <FlowArrow /> : null}
-            <PhaseBlock phase={phase} />
+            {phaseIdx > 0 ? <FlowArrow publicBrand={publicBrand} /> : null}
+            <PhaseBlock phase={phase} publicBrand={publicBrand} />
           </div>
         ))}
       </div>

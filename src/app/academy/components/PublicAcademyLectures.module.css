@@ -142,3 +142,14 @@
 .pendingArea,.selectedVideo,.playlist,.videoStatus { background-image:none; }
 :global(.dark) .explorer { background:#0d0d0d; }
 @media(max-width:767px){.filterBar,.watchLayout,.empty{margin-inline:10px;}}
+/* Neutral video filter counters, with existing navy selection instead of decorative tints. */
+.categories button,.categories button.category_example,.categories button.category_exercise{color:#475569;}
+.categories button span,.categories button.category_example span,.categories button.category_exercise span{color:#64748b;background:#f1f5f9;}
+.categories button[aria-pressed=true]{color:#0f172a;border-color:#0f172a;}
+.chapterChoices button:hover{background:#f8fafc;color:#0f172a;}
+.chapterChoices button[aria-pressed=true]{background:#0f172a;color:#fff;}
+:global(.dark) .categories button,:global(.dark) .categories button.category_example,:global(.dark) .categories button.category_exercise{color:#cbd5e1;}
+:global(.dark) .categories button span,:global(.dark) .categories button.category_example span,:global(.dark) .categories button.category_exercise span{color:#cbd5e1;background:#1e293b;}
+:global(.dark) .categories button[aria-pressed=true]{color:white;border-color:#00d2b4;}
+:global(.dark) .chapterChoices button:hover{background:#1e293b;color:white;}
+:global(.dark) .chapterChoices button[aria-pressed=true]{background:#0f172a;color:white;}
