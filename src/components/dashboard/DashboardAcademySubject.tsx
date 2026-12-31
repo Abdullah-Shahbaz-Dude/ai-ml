@@ -16,6 +16,11 @@ type Props = {
 };
 
 const chapterHeroes: Record<string,{src:string;alt:string}> = chapterHeroManifest;
+const subjectArtwork: Record<string,{src:string;alt:string}> = {
+  physics: {src:"/images/dashboard-subjects/physics.svg",alt:"Pendulum motion, prism refraction and a wave trace"},
+  math: {src:"/images/dashboard-subjects/math.svg",alt:"A geometric right triangle, parabola and circle"},
+  computer: {src:"/images/dashboard-subjects/computer.svg",alt:"A laptop displaying code, connected server, desktop and phone"},
+};
 
 const actionStyle = "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-500 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-teal-500 dark:border-neutral-700 dark:text-slate-200 dark:hover:text-[#00D2B4]";
 
@@ -24,6 +29,7 @@ export default function DashboardAcademySubject({ grade, subject, baseHref, back
   const modules = getAcademySubjectModules(grade, subject, baseHref.replace(/\/$/, "")).filter(module => module.lessons.length > 0);
   const { title } = getAcademySubjectMeta(grade, subject);
   const lessonCount = modules.reduce((sum, module) => sum + module.lessons.length, 0);
+  const overviewArt = subjectArtwork[subject];
 
   return (
     <section aria-label={`${title} curriculum`} className="space-y-4">
@@ -31,8 +37,7 @@ export default function DashboardAcademySubject({ grade, subject, baseHref, back
         eyebrow="Academy"
         title={title}
         description="Explore textbook lessons, worked examples and practice in chapter order."
-        illustration={subject === "physics" ? <Image src="/images/dashboard-subjects/physics.svg" alt="Pendulum motion, prism refraction and a wave trace" width={360} height={132} unoptimized className="h-auto w-[100px] shrink-0 sm:w-36 xl:w-44" data-dashboard-subject-hero /> : undefined}
-        actions={<>{backHref && <Link href={backHref} prefetch={false} className={actionStyle}>← Academy subjects</Link>}<span className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-neutral-800 dark:bg-[#0d0d0d] dark:text-slate-300"><BookOpen size={16} aria-hidden />{modules.length} {modules.length === 1 ? "chapter" : "chapters"} · {lessonCount} {lessonCount === 1 ? "lesson" : "lessons"}</span></>}
+        actions={<>{backHref && <Link href={backHref} prefetch={false} className={actionStyle}>← Academy subjects</Link>}<span data-dashboard-subject-summary className="inline-flex min-w-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 dark:border-neutral-800 dark:bg-[#0d0d0d] dark:text-slate-300"><span className="inline-flex min-w-0 items-center gap-2"><BookOpen size={16} className="shrink-0" aria-hidden />{modules.length} {modules.length === 1 ? "chapter" : "chapters"} · {lessonCount} {lessonCount === 1 ? "lesson" : "lessons"}</span>{overviewArt && <span className="ml-1 shrink-0 border-l border-slate-200 pl-2 dark:border-neutral-700"><Image src={overviewArt.src} alt={overviewArt.alt} width={360} height={132} unoptimized className="h-auto w-28 sm:w-36" data-dashboard-subject-hero /></span>}</span></>}
       />
       {modules.length === 0 ? (
         <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">

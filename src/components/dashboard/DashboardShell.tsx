@@ -62,7 +62,7 @@ export default function DashboardShell({ role, guest, name, children, initialSec
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00D2B4] text-sm font-black text-[#0F172A]">{guest ? "G" : (name || "U").charAt(0).toUpperCase()}</span>
               <div className="min-w-0"><p className="truncate text-sm font-bold">{guest ? "Guest preview" : name || "Your workspace"}</p><p className="text-xs capitalize text-slate-500 dark:text-slate-400">{guest ? "Explore for free" : role + " account"}</p>{role === "student" && scope && <p className="mt-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300">Class {scope.grade.replace("th","")} · {scope.board === "fbise" ? "FBISE" : "BISE"}</p>}</div>
             </div>
-            {role === "student" && scope && academySubject && <DashboardSubjectSwitcher scope={scope} subject={academySubject} />}
+            {role === "student" && scope && academySubject && <DashboardSubjectSwitcher scope={scope} subject={academySubject} onNavigate={()=>setMobileOpen(false)} />}
             <nav aria-label="Dashboard tools" className="space-y-5">
               {role === "student" && <div>
                 <p className="mb-2 px-2 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Your study companion</p>
