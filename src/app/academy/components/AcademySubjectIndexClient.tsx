@@ -762,6 +762,7 @@ export default function AcademySubjectIndexClient({
                   ]}
                   activeTrackId="main"
                   publicBrand={Boolean(currentPublicBook)}
+                  publicArt={currentPublicBook ? chapterHeroManifest : undefined}
                 />
               </div>
             ) : showLecturesGallery ? (

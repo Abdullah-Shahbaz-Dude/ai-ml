@@ -94,3 +94,13 @@ a.resourceRow:focus-visible{outline:2px solid #126450;outline-offset:-2px;}
  .roadmapRight{transform:none;height:22px;}
  .roadmapChapter>h3{justify-content:flex-start;text-align:left;}
 }
+/* Each syllabus group is an actual illustrated textbook chapter node. */
+.roadmapChapter>h3{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #cbd5e1;padding:0 2px 9px;margin-bottom:10px;}
+.roadmapTitle{display:flex;align-items:center;gap:8px;text-align:left;font-weight:700;}
+.roadmapArt{width:min(35%,220px);height:54px;object-fit:contain;flex:none;}
+.roadmapNumber{background:#0f172a;color:#fff;}
+.syllabusWireframe .roadmapChapter{background:#fff;border-color:#cbd5e1;}
+.roadmapNodes a{border-color:#cbd5e1;background:#f8fafc;}
+:global(.dark) .syllabusWireframe .roadmapChapter{background:#0f172a;border-color:#303743;}
+:global(.dark) .roadmapChapter>h3{border-color:#303743;}
+@media(max-width:639px){.roadmapArt{width:min(35%,120px);height:44px;}.roadmapChapter>h3{gap:7px;}}

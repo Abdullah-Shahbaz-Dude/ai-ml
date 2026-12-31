@@ -20,6 +20,7 @@ type Props = {
   trackHrefBase?: string;
   continuous?: boolean;
   publicBrand?: boolean;
+  publicArt?: Record<string, { src: string; alt: string }>;
 };
 
 const ACCENT: Record<
@@ -88,7 +89,7 @@ function FlowArrow({ publicBrand = false, direction = "down" }: { publicBrand?: 
   );
 }
 
-function PhaseBlock({ phase, publicBrand = false }: { phase: SyllabusPhase; publicBrand?: boolean }) {
+function PhaseBlock({ phase, publicBrand = false, publicArt }: { phase: SyllabusPhase; publicBrand?: boolean; publicArt?: Record<string, { src: string; alt: string }> }) {
   const a = ACCENT[phase.accent];
   return (
     <section
@@ -116,7 +117,10 @@ function PhaseBlock({ phase, publicBrand = false }: { phase: SyllabusPhase; publ
 
       {phase.sections.length > 0 ? (
         <div className="flex flex-col gap-4">
-          {phase.sections.map((section, sIdx) => (
+          {phase.sections.map((section, sIdx) => {
+            const key = section.nodes[0]?.href?.split("/").slice(2, 5).join("/") ?? "";
+            const artwork = publicBrand ? publicArt?.[key] : undefined;
+            return (
             <div
               key={`${phase.id}-${section.number}-${section.title}`}
               className="flex flex-col items-center gap-3"
@@ -126,7 +130,7 @@ function PhaseBlock({ phase, publicBrand = false }: { phase: SyllabusPhase; publ
                 <h3
                   className={`mb-3 text-center text-sm font-bold sm:text-base ${a.sectionTitle}`}
                 >
-                  {publicBrand ? <><span className={publicStyles.roadmapNumber}>{section.number}</span>{section.title}</> : <>{section.number}. {section.title}</>}
+                  {publicBrand ? <><span className={publicStyles.roadmapTitle}><span className={publicStyles.roadmapNumber}>{section.number}</span>{section.title}</span>{artwork && <img className={publicStyles.roadmapArt} src={artwork.src.replace("/dashboard-chapters/", "/curriculum-chapters/")} alt={artwork.alt} width="220" height="74" loading="lazy" decoding="async" />}</> : <>{section.number}. {section.title}</>}
                 </h3>
                 <div className={publicBrand ? publicStyles.roadmapNodes : "flex flex-wrap items-center justify-center gap-2"}>
                   {section.nodes.map((node, nIdx) => (
@@ -148,7 +152,7 @@ function PhaseBlock({ phase, publicBrand = false }: { phase: SyllabusPhase; publ
                 </div>
               </div>
             </div>
-          ))}
+          ); })}
         </div>
       ) : null}
     </section>
@@ -163,6 +167,7 @@ export default function CourseSyllabusView({
   trackHrefBase,
   continuous = false,
   publicBrand = false,
+  publicArt,
 }: Props) {
   if (continuous) {
     return (
@@ -270,7 +275,7 @@ export default function CourseSyllabusView({
         {active.phases.map((phase, phaseIdx) => (
           <div key={phase.id} className="flex flex-col items-center gap-3">
             {phaseIdx > 0 ? <FlowArrow publicBrand={publicBrand} /> : null}
-            <PhaseBlock phase={phase} publicBrand={publicBrand} />
+            <PhaseBlock phase={phase} publicBrand={publicBrand} publicArt={publicArt} />
           </div>
         ))}
       </div>
