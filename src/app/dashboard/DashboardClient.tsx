@@ -11,13 +11,8 @@ import RolePicker from "@/components/dashboard/RolePicker";
 import StudentDashboardView from "@/components/dashboard/StudentDashboardView";
 import TeacherDashboardView from "@/components/dashboard/TeacherDashboardView";
 import { buildLiveDashboard } from "@/lib/dashboard/aggregate";
-import { DEMO_DASHBOARD, sampleDashboardForScope } from "@/lib/dashboard/demo";
 import { isDashboardRole, type DashboardRole } from "@/lib/dashboard/roles";
-import {
-  persistBoardClass,
-  readSampleViewPreference,
-  writeSampleView,
-} from "@/lib/dashboard/storage";
+import { persistBoardClass } from "@/lib/dashboard/storage";
 import type { DashboardBoardId, DashboardGradeId, DashboardSnapshot } from "@/lib/dashboard/types";
 
 type SessionPayload = {
@@ -39,7 +34,6 @@ export default function DashboardClient({initialSection = "overview"}: {initialS
   const [session, setSession] = useState<SessionPayload | null>(null);
   const [share, setShare] = useState<SharePayload | null>(null);
   const [live, setLive] = useState<DashboardSnapshot | null>(null);
-  const [sampleView, setSampleView] = useState(false);
   const [grade, setGrade] = useState<DashboardGradeId>("9th");
   const [board, setBoard] = useState<DashboardBoardId>("punjab");
   const [message, setMessage] = useState<string | null>(null);
@@ -51,18 +45,7 @@ export default function DashboardClient({initialSection = "overview"}: {initialS
   const signedIn = Boolean(session?.user);
   const role = session?.user?.role ?? null;
   const isPro = Boolean(session?.entitlements?.isPaid || share?.isPro);
-  const snapshot = useMemo(() => sampleView ? sampleDashboardForScope({grade,board}) : live, [sampleView, live, grade, board]);
-
-  const refreshLive = (nameFallback?: string) => {
-    const next = buildLiveDashboard({
-      signedIn: Boolean(session?.user),
-      displayNameFallback: nameFallback || session?.user?.name,
-    });
-    setLive(next);
-    setGrade(next.grade);
-    setBoard(next.board);
-    return next;
-  };
+  const snapshot = live;
 
   useEffect(() => {
     let cancelled = false;
@@ -88,10 +71,8 @@ export default function DashboardClient({initialSection = "overview"}: {initialS
         persistBoardClass(savedScope.grade,savedScope.board);
         const liveSnapshot = buildLiveDashboard({ signedIn: true, displayNameFallback: sessionJson.user.name });
         setLive(liveSnapshot);
-        const showSample = readSampleViewPreference() ?? false;
-        setSampleView(showSample);
-        setGrade(showSample ? DEMO_DASHBOARD.grade : liveSnapshot.grade);
-        setBoard(showSample ? DEMO_DASHBOARD.board : liveSnapshot.board);
+        setGrade(liveSnapshot.grade);
+        setBoard(liveSnapshot.board);
         const shareRes = await fetch("/api/parent-report", { cache: "no-store" }).catch(() => null);
         if (shareRes?.ok) {
           const shareJson = (await shareRes.json()) as SharePayload;
@@ -110,13 +91,13 @@ export default function DashboardClient({initialSection = "overview"}: {initialS
   }, []);
 
   const parentSnapshot = useMemo(() => {
-    if (!ready || !signedIn || role !== "student" || !snapshot || sampleView) return null;
+    if (!ready || !signedIn || role !== "student" || !snapshot) return null;
     try {
       return buildLocalParentSnapshot(snapshot.displayName || "Student", {grade:snapshot.grade,board:snapshot.board});
     } catch {
       return null;
     }
-  }, [ready, snapshot, sampleView, signedIn, role]);
+  }, [ready, snapshot, signedIn, role]);
 
   const startCheckout = async (provider: "paddle" | "safepay") => {
     setError(null);
@@ -142,21 +123,8 @@ export default function DashboardClient({initialSection = "overview"}: {initialS
     }
   };
 
-  const toggleSample = () => {
-    if (!signedIn) return;
-    const next = !sampleView;
-    setSampleView(next);
-    writeSampleView(next);
-    if (next) {
-      setGrade(DEMO_DASHBOARD.grade);
-      setBoard(DEMO_DASHBOARD.board);
-    } else {
-      refreshLive(session?.user?.name);
-    }
-  };
-
   const generateParentLink = async () => {
-    if (!signedIn || role !== "student" || sampleView || !isPro || !parentSnapshot) return;
+    if (!signedIn || role !== "student" || !isPro || !parentSnapshot) return;
     setShareBusy(true);
     setError(null);
     try {
@@ -231,15 +199,13 @@ export default function DashboardClient({initialSection = "overview"}: {initialS
             snapshot={snapshot}
             grade={grade}
             board={board}
-            sampleView={sampleView}
             signedIn={signedIn}
             isPro={isPro}
             locked={!isPro}
-            shareUrl={isPro && !sampleView ? share?.shareUrl ?? null : null}
+            shareUrl={isPro ? share?.shareUrl ?? null : null}
             shareBusy={shareBusy}
             upgrading={upgrading}
             assignmentBanner={assignmentBanner}
-            onToggleSample={toggleSample}
             onUpgrade={startCheckout}
             onGenerateShare={() => void generateParentLink()}
             onCopyShare={() => void copyParentLink()}

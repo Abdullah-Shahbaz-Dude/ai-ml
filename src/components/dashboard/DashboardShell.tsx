@@ -71,7 +71,6 @@ export default function DashboardShell({ role, guest, name, children, initialSec
             {pathname === "/dashboard/tools/ai-tutor" && <div data-dashboard-tutor-history ref={setTutorSidebarTarget} className="mt-5 border-t border-slate-200 pt-4 dark:border-neutral-800" />}
             <div className="mt-6 border-t border-slate-200 pt-4 dark:border-neutral-800">
               <Link href={settingsHref} className="block rounded-lg bg-[#00D2B4] px-3 py-2 text-center text-sm font-bold text-[#09221f]">{guest ? "Create free account" : "Account settings"}</Link>
-              <Link href="/" className="mt-3 block px-2 text-xs text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-white">Back to website ↗</Link>
             </div>
           </div>
         </aside>

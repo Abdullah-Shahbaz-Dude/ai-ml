@@ -44,7 +44,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   if(section==="settings") redirect("/dashboard/account?" + new URLSearchParams({...(previewValue ? {preview: previewValue} : {}),...(gradeValue ? {grade: gradeValue} : {}),...(boardValue ? {board: boardValue} : {})}));
   const initialSection = isStudentSection(section) ? section : "overview";
   if (devPreview) {
-    return <DashboardRolePreview key={previewValue ?? "student"} role={previewValue === "account" ? null : isDashboardRole(previewValue) ? previewValue : "student"} initialSection={initialSection} initialScope={readStudyScope(gradeValue,boardValue)} />;
+    return <DashboardRolePreview key={previewValue ?? "student"} role={previewValue === "account" ? null : isDashboardRole(previewValue) ? previewValue : "student"} initialSection={initialSection} initialScope={readStudyScope(gradeValue,boardValue)} showControls={params.previewControls === "1"} />;
   }
   return <DashboardClient initialSection={initialSection} />;
 }

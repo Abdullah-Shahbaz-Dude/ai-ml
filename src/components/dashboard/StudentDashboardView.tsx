@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { FlaskConical, Calculator, Monitor } from "lucide-react";
 import { dashboardToolHref } from "@/lib/dashboard/toolRoutes";
 import { useStudentSection } from "./DashboardShell";
 import StudyToolDirectory from "./StudyToolDirectory";
@@ -14,6 +15,40 @@ function pillTone(subject: string): string {
   if (key.includes("chem")) return "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/40 dark:text-teal-200";
   if (key.includes("bio")) return "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200";
   return "bg-slate-50 text-slate-700 border-slate-200 dark:bg-neutral-900 dark:text-slate-300";
+}
+
+const STUDY_SUBJECTS = [
+  { slug: "physics", title: "Physics", icon: FlaskConical, description: "Concepts, numericals, and solved exercises." },
+  { slug: "math", title: "Mathematics", icon: Calculator, description: "Lessons, worked examples, and practice problems." },
+  { slug: "computer", title: "Computer Science", icon: Monitor, description: "Fundamentals, theory, and practice questions." },
+] as const;
+
+function StudentSubjectTiles({ grade }: { grade: DashboardGradeId }) {
+  return (
+    <section aria-label="My subjects">
+      <h2 className="text-lg font-black">My subjects</h2>
+      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {STUDY_SUBJECTS.map(subject => {
+          const Icon = subject.icon;
+          return (
+            <Link
+              key={subject.slug}
+              href={`/academy/${grade}/${subject.slug}`}
+              prefetch={false}
+              className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-[#00D2B4] focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-neutral-800 dark:bg-[#0d0d0d]"
+            >
+              <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-[#0F172A] transition-colors group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] dark:bg-[#161616] dark:text-white">
+                <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
+              </div>
+              <h3 className="text-lg font-black tracking-tight">{subject.title}</h3>
+              <p className="mt-2 flex-1 text-sm text-slate-600 dark:text-slate-400">{subject.description}</p>
+              <span className="mt-4 text-sm font-bold text-teal-700 dark:text-[#00D2B4]">Open subject <span aria-hidden="true">→</span></span>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
 
 function milestoneLabel(streak: number): string {
@@ -109,7 +144,7 @@ export default function StudentDashboardView({
   snapshot,
   grade,
   board,
-  sampleView,
+  sampleView = false,
   signedIn,
   isPro,
   locked,
@@ -117,7 +152,6 @@ export default function StudentDashboardView({
   shareBusy,
   upgrading,
   assignmentBanner,
-  onToggleSample,
   onUpgrade,
   onGenerateShare,
   onCopyShare,
@@ -126,7 +160,7 @@ export default function StudentDashboardView({
   snapshot: DashboardSnapshot;
   grade: DashboardGradeId;
   board: DashboardBoardId;
-  sampleView: boolean;
+  sampleView?: boolean;
   signedIn: boolean;
   isPro: boolean;
   locked: boolean;
@@ -134,7 +168,6 @@ export default function StudentDashboardView({
   shareBusy: boolean;
   upgrading: "paddle" | "safepay" | null;
   assignmentBanner: string | null;
-  onToggleSample: () => void;
   onUpgrade: (provider: "paddle" | "safepay") => void;
   onGenerateShare: () => void;
   onCopyShare: () => void;
@@ -154,17 +187,6 @@ export default function StudentDashboardView({
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{snapshot.gradeLabel} · {snapshot.boardLabel} <Link href={settingsHref} className="ml-2 font-bold text-teal-700 dark:text-[#00D2B4]">Change class</Link></p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {signedIn && <button
-            type="button"
-            onClick={onToggleSample}
-            className={`rounded-xl border px-3 py-2 text-xs font-bold ${
-              sampleView
-                ? "border-[#00D2B4] bg-[#0F172A] text-white dark:bg-[#00D2B4] dark:text-[#0F172A]"
-                : "border-slate-200 bg-white text-slate-700 dark:border-neutral-800 dark:bg-[#0d0d0d]"
-            }`}
-          >
-            {sampleView ? "Sample student view on" : "Show sample student"}
-          </button>}
           {!signedIn ? (
             <Link href="/login?redirect=/dashboard" className="rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-bold text-white">
               Sign in
@@ -186,13 +208,9 @@ export default function StudentDashboardView({
           {assignmentBanner}
         </p>
       ) : null}
-      {sampleView && signedIn ? (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
-          Sample data only. Turn sample view off to see this device’s actual study progress.
-        </p>
-      ) : null}
-
-      {section === "overview" && <><div className="grid gap-4 lg:grid-cols-12">
+      {section === "overview" && <>
+        <StudentSubjectTiles grade={grade} />
+        <div className="grid gap-4 lg:grid-cols-12">
         <div className="rounded-xl border border-[#00D2B4]/40 bg-[#0F172A] p-6 text-white lg:col-span-7">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#00D2B4]">
             Today’s next best action · {snapshot.nextAction.minutes} min
