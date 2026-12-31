@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader, JetBrains_Mono, Source_Sans_3 } from "next/font/google";
+import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "./fonts/source-sans-3/source-sans-3.css";
 import SiteChrome from "./SiteChrome";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { Analytics } from "@vercel/analytics/next";
@@ -17,11 +18,6 @@ const serifFont = Newsreader({
 const monoFont = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-});
-const cosmoFont = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-cosmo",
-  weight: ["300", "400", "600", "700"],
 });
 
 const siteUrl = getCanonicalSiteUrl();
@@ -178,7 +174,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${uiFont.variable} ${serifFont.variable} ${monoFont.variable} ${cosmoFont.variable} flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)] antialiased`}
+        className={`${uiFont.variable} ${serifFont.variable} ${monoFont.variable} flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)] antialiased`}
       >
         <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_#f8fafc_0,_#f1f5f9_40%,_#fff_100%)] dark:bg-[radial-gradient(circle_at_top,_#0f0f11_0%,_#050505_50%,_#000000_100%)]" />
         <ThemeProvider>
