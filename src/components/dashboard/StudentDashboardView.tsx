@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FlaskConical, Calculator, Monitor } from "lucide-react";
+import { FlaskConical, Calculator, Monitor, LockKeyhole, ArrowRight } from "lucide-react";
 import { dashboardToolHref } from "@/lib/dashboard/toolRoutes";
 import { useStudentSection } from "./DashboardShell";
 import StudyToolDirectory from "./StudyToolDirectory";
@@ -93,14 +93,44 @@ function ProGate({
   children,
   onUpgrade,
   upgrading,
+  parentReport = false,
 }: {
   locked: boolean;
   title: string;
   children: ReactNode;
   onUpgrade: (provider: "paddle" | "safepay") => void;
   upgrading: "paddle" | "safepay" | null;
+  parentReport?: boolean;
 }) {
   if (!locked) return <>{children}</>;
+  if (parentReport) return (
+    <div className="relative grid overflow-hidden rounded-xl border border-slate-200 dark:border-neutral-800">
+      <div className="col-start-1 row-start-1 pointer-events-none select-none blur-[7px] saturate-50" aria-hidden="true" inert>
+        {children}
+      </div>
+      <div className="col-start-1 row-start-1 z-10 flex items-center justify-center bg-white/70 p-3 sm:p-6 dark:bg-black/70">
+        <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A] dark:bg-neutral-800 dark:text-white"><LockKeyhole size={20} aria-hidden="true" /></span>
+            <div>
+              <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">AI Tutor Pro</p>
+              <h3 className="mt-0.5 text-lg font-black leading-tight text-[#0F172A] dark:text-white">{title}</h3>
+            </div>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Unlock detailed score history, full analytics, and the live parent share link. Safepay for Pakistan, Paddle for international cards.</p>
+          <button type="button" disabled={upgrading !== null} onClick={() => onUpgrade("safepay")} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-black text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] disabled:opacity-60 dark:bg-[#00D2B4] dark:text-[#0F172A]">
+            {upgrading === "safepay" ? "Starting Safepay…" : "Upgrade with Safepay"} <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-neutral-800">
+            <button type="button" disabled={upgrading !== null} onClick={() => onUpgrade("paddle")} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#00D2B4] disabled:opacity-60 dark:border-neutral-700">
+              {upgrading === "paddle" ? "Starting Paddle…" : "Upgrade with Paddle"}
+            </button>
+            <Link href="/pricing" className="text-xs font-bold text-[#0F766E] hover:underline dark:text-[#00D2B4]">Compare Free and Pro</Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
   return (
     <div className="relative overflow-hidden rounded-xl">
       <div className="pointer-events-none select-none blur-[7px] saturate-50" aria-hidden="true">
@@ -352,7 +382,7 @@ export default function StudentDashboardView({
         </section>
       </ProGate></>}
 
-      {section === "parent" && <ProGate locked={locked} title="Parent Weekly Progress Report link" onUpgrade={onUpgrade} upgrading={upgrading}>
+      {section === "parent" && <ProGate locked={locked} title="Parent Weekly Progress Report link" parentReport onUpgrade={onUpgrade} upgrading={upgrading}>
         <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Parent read-only link</p>
           <h2 className="mt-1 text-xl font-black">Share this week’s card</h2>
