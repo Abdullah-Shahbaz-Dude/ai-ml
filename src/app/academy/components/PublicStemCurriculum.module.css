@@ -156,3 +156,14 @@
 :global(.dark) .editorial .exerciseList > li + li { border-color:#3c4a42; }
 :global(.dark) .editorial .exerciseList [data-curriculum-item=exercise] { color:#cbd5e1; }
 :global(.dark) .editorial .exerciseList [data-curriculum-item=exercise]:hover, :global(.dark) .editorial .exerciseList [data-curriculum-item=exercise] > span:first-child, :global(.dark) .editorial [data-curriculum-chip=exercise] { color:#c2e6b5; }
+/* Align the chapter rail visually to the chosen right pane without redesigning
+   the actual chapter control, numbering, active identity or behavior. */
+.chapterRail { border-radius:8px; box-shadow:none; }
+.chapterRail .chapterRow { border-radius:6px; padding-block:11px; box-shadow:none; }
+.chapterRail .chapterRow:not([aria-current=true]) { background:#fff; border-color:#e2e8f0; }
+.chapterRail .chapterRow:not([aria-current=true]):hover { background:#f8fafc; border-color:#cbd5e1; }
+.chapterRail .chapterRow[aria-current=true] { background:#0F172A; border-color:#0F172A; }
+.chapterRail .chapterRow h4 { font-size:14px; font-weight:700; line-height:1.4; }
+.chapterRail .chapterRow:focus-visible { outline:2px solid #126450; outline-offset:2px; }
+:global(.dark) .chapterRail .chapterRow:not([aria-current=true]) { background:#121212; border-color:#303743; }
+:global(.dark) .chapterRail .chapterRow:not([aria-current=true]):hover { background:#1e293b; border-color:#475569; }

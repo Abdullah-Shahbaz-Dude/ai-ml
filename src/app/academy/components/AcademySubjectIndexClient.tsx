@@ -751,7 +751,7 @@ export default function AcademySubjectIndexClient({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full min-h-0 items-stretch" data-public-stem-curriculum={redesignedCurriculum ? `${grade}/${subjectSlug}` : undefined}>
                 {/* Left Chapter Selector (Matching Card Shell) */}
                 <div className="lg:col-span-4 h-full min-h-0">
-                  <div className="h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 shadow-2xs">
+                  <div className={`h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 shadow-2xs ${redesignedCurriculum ? styles.chapterRail : ""}`}>
                     {/* Active Chapter Header matching Right Card */}
                     <div className="shrink-0 pb-3 mb-2 border-b border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between">
                       <div>
@@ -772,7 +772,7 @@ export default function AcademySubjectIndexClient({
                       {modules.map((m, idx) => {
                         const isActive = idx === activeModuleIdx;
                         const appendix = isAnswersAppendix(m);
-                        const chapterClass = `min-w-0 flex-1 text-left py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
+                        const chapterClass = `${redesignedCurriculum ? styles.chapterRow : ""} min-w-0 flex-1 text-left py-2.5 px-3.5 rounded-xl border transition-all cursor-pointer ${
                               isActive
                                 ? "bg-[#0F172A] dark:bg-[#181818] border-[#0F172A] dark:border-[#333333] text-white shadow-sm"
                                 : "bg-slate-50/70 dark:bg-[#121212] border-slate-200/70 dark:border-[#1F1F1F] hover:bg-slate-100/80 dark:hover:bg-[#181818] hover:border-slate-300 dark:hover:border-[#2A2A2A] text-slate-700 dark:text-slate-300"
@@ -1038,7 +1038,7 @@ export default function AcademySubjectIndexClient({
                                                   </span>
                                                 </button>
                                               );
-                                  const solverLink = hasExercise && (
+                                  const solverLink = hasExercise && !redesignedCurriculum && (
                                               <Link
                                                 href={`${lesson.href}?tab=exercise`}
                                                 prefetch={false}
@@ -1103,18 +1103,18 @@ export default function AcademySubjectIndexClient({
                                                   <span className="material-symbols-outlined text-teal-600 dark:text-[#00D2B4] text-sm">quiz</span>
                                                   {lesson.exerciseTitle || "Textbook Exercise"} Questions
                                                 </span>
-                                                <Link
+                                                {!redesignedCurriculum && <Link
                                                   href={`${lesson.href}?tab=exercise`}
                                                   prefetch={false}
                                                   className="text-[11px] font-mono font-medium text-teal-600 dark:text-[#00D2B4] hover:underline flex items-center gap-1"
                                                 >
                                                   <span>Launch interactive solver</span>
                                                   <span className="material-symbols-outlined text-[11px]">arrow_forward</span>
-                                                </Link>
+                                                </Link>}
                                               </div>
 
-                                              {/* Quick-Jump Question Numbers */}
-                                              {lesson.questions && lesson.questions.length > 0 && (
+                                              {/* Legacy views keep the original quick-jump controls; the approved public list already has direct numbered links. */}
+                                              {!redesignedCurriculum && lesson.questions && lesson.questions.length > 0 && (
                                                 <div>
                                                   <div className="text-[10px] uppercase font-mono font-bold tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
                                                     Jump to question
@@ -1159,7 +1159,7 @@ export default function AcademySubjectIndexClient({
                                                     return redesignedCurriculum ? <li key={questionKey}>{questionLink}</li> : questionLink;
                                                   })
                                                 ) : (redesignedCurriculum ? (
-                                                  <li><Link href={`${lesson.href}?tab=exercise`} prefetch={false} className="text-sm text-slate-600 hover:underline">Solve textbook exercise</Link></li>
+                                                  <li><Link href={`${lesson.href}?tab=exercise`} prefetch={false} className="text-sm text-slate-600 hover:underline">Open Practice</Link></li>
                                                 ) : (
                                                   <Link href={`${lesson.href}?tab=exercise`} prefetch={false} className="text-xs text-slate-500 hover:underline">Solve textbook exercise</Link>
                                                 ))}
