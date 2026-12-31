@@ -34,8 +34,11 @@ export default async function DashboardToolPage({params,searchParams}: {params:P
       if (typeof value === "string") query.append(key,value);
       else if (Array.isArray(value)) value.forEach(v=>query.append(key,v));
     }
+    if (!user) {
+      redirect("/login?redirect=" + encodeURIComponent("/dashboard/tools/" + tool + (query.size ? "?" + query.toString() : "")));
+    }
     if (tool === "parent-report") {
-      redirect(user ? "/dashboard" : "/login?redirect=" + encodeURIComponent("/dashboard/tools/parent-report" + (query.size ? "?" + query.toString() : "")));
+      redirect("/dashboard");
     }
     redirect(DASHBOARD_TOOL_PATHS[tool] + (query.size ? "?" + query.toString() : ""));
   }
@@ -48,7 +51,7 @@ export default async function DashboardToolPage({params,searchParams}: {params:P
       {tool === "test-session" && <TestSessionExperience scope={scope} practicePreview={preview} />}
       {tool === "parent-report" && <ParentReportClient embedded scope={scope} previewMode={preview} displayNameOverride={preview ? "Ayesha Khan" : user?.name} />}
       {tool === "mistakes" && <MistakeBankClient scope={scope} />}
-      {tool === "academy" && <><DashboardToolHeading title="Academy" description={"Class "+scope.grade.replace("th","")+" · "+(scope.board==="fbise"?"Federal Board":"Punjab BISE")} actions={<Link href="/academy" className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold dark:border-slate-700">Browse all classes ↗</Link>}/><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{listAcademySubjects(scope.grade).map(subject=><Link key={subject.slug} href={"/academy/"+scope.grade+"/"+subject.slug} className="rounded-2xl border border-slate-200 bg-white p-5 font-bold transition hover:border-teal-500 dark:border-slate-700 dark:bg-[#14212b]">{subject.label}<p className="mt-2 text-sm font-medium text-teal-700 dark:text-teal-300">Open lessons →</p></Link>)}</div></>}
+      {tool === "academy" && <><DashboardToolHeading title="Academy" description={"Class "+scope.grade.replace("th","")+" · "+(scope.board==="fbise"?"Federal Board":"Punjab BISE")} actions={<Link href="/academy" className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold dark:border-neutral-800">Browse all classes ↗</Link>}/><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{listAcademySubjects(scope.grade).map(subject=><Link key={subject.slug} href={"/academy/"+scope.grade+"/"+subject.slug} className="rounded-xl border border-slate-200 bg-white p-5 font-bold transition hover:border-teal-500 dark:border-neutral-800 dark:bg-[#0d0d0d]">{subject.label}<p className="mt-2 text-sm font-medium text-teal-700 dark:text-teal-300">Open lessons →</p></Link>)}</div></>}
     </Suspense></div>
   </DashboardShell>
   </div>;

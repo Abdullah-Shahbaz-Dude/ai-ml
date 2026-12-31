@@ -101,7 +101,7 @@ export default function AcademyHomePage() {
             <p className="text-slate-600 mt-2">
               National Curriculum, FBISE Federal Board & Punjab Boards Solved Syllabi
             </p>
-            {mockPaperLink && <Link href={mockPaperLink.href} prefetch={false} className="mt-4 inline-flex rounded-xl bg-teal-700 px-4 py-3 text-sm font-bold text-white">2027 Punjab Board Mock Papers · PDF + timed →</Link>}
+            {mockPaperLink && <Link href={mockPaperLink.href} prefetch={false} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] transition-colors hover:border-[#00D2B4] hover:bg-slate-50 dark:border-neutral-700 dark:bg-[#121212] dark:text-white dark:hover:border-[#00D2B4] dark:hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-[#00D2B4]">2027 Punjab Board Mock Papers · PDF + timed <span aria-hidden="true" className="text-[#00D2B4] font-mono">→</span></Link>}
           </header>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {CRAWLER_GRADES.map((g) => (

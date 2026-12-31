@@ -44,13 +44,13 @@ export default function DashboardShell({ role, guest, name, children, initialSec
   const settingsHref=guest ? "/login?tab=signup&redirect=/dashboard/account" : isPreview ? "/dashboard/account?" + new URLSearchParams({preview:role,...(scope ?? {})}).toString() : "/dashboard/account";
   const groups = role === "parent" ? parentGroups : role === "teacher" ? teacherGroups : studentGroups;
   return (
-    <div className="min-h-[calc(100vh-3rem)] flex-1 bg-[#f7f9fb] lg:flex lg:min-h-0 lg:overflow-hidden text-slate-900 dark:bg-[#0b1118] dark:text-slate-100">
+    <div className="min-h-[calc(100vh-3rem)] flex-1 bg-[#f7f9fb] lg:flex lg:min-h-0 lg:overflow-hidden text-slate-900 dark:bg-black dark:text-slate-100">
       <div className="flex w-full flex-col lg:min-h-0 lg:flex-row lg:overflow-hidden">
-        <button type="button" aria-expanded={mobileOpen} className="flex items-center justify-between border-b border-slate-200 bg-white dark:border-slate-700 dark:bg-[#101923] px-4 py-3 text-sm font-semibold lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}><span className="capitalize">{guest ? "Guest preview" : role + " workspace"}</span><span className="text-teal-700 dark:text-[#00D2B4]">{mobileOpen ? "Close tools" : "Browse tools"} ▾</span></button>
-        <aside className={`${mobileOpen ? "block" : "hidden"} border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-[#101923] lg:block lg:h-full lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain`}>
+        <button type="button" aria-expanded={mobileOpen} className="flex items-center justify-between border-b border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] px-4 py-3 text-sm font-semibold lg:hidden" onClick={() => setMobileOpen(!mobileOpen)}><span className="capitalize">{guest ? "Guest preview" : role + " workspace"}</span><span className="text-teal-700 dark:text-[#00D2B4]">{mobileOpen ? "Close tools" : "Browse tools"} ▾</span></button>
+        <aside className={`${mobileOpen ? "block" : "hidden"} border-r border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] lg:block lg:h-full lg:w-64 lg:shrink-0 lg:overflow-y-auto lg:overscroll-contain`}>
           <div className="px-4 py-5">
-            <div className="mb-6 flex items-center gap-3 rounded-xl border border-slate-200 bg-[#eef8f7] dark:border-slate-700/70 dark:bg-[#17232d] p-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00D2B4]/15 text-sm font-black text-teal-700 dark:text-[#00D2B4]">{guest ? "G" : (name || "U").charAt(0).toUpperCase()}</span>
+            <div className="mb-6 flex items-center gap-3 rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#121212] p-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00D2B4] text-sm font-black text-[#0F172A]">{guest ? "G" : (name || "U").charAt(0).toUpperCase()}</span>
               <div className="min-w-0"><p className="truncate text-sm font-bold">{guest ? "Guest preview" : name || "Your workspace"}</p><p className="text-xs capitalize text-slate-500 dark:text-slate-400">{guest ? "Explore for free" : role + " account"}</p>{role === "student" && scope && <p className="mt-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300">Class {scope.grade.replace("th","")} · {scope.board === "fbise" ? "FBISE" : "BISE"}</p>}</div>
             </div>
             <nav aria-label="Dashboard tools" className="space-y-5">
@@ -62,14 +62,14 @@ export default function DashboardShell({ role, guest, name, children, initialSec
                   const destination = role === "student" ? dashboardToolHref(href, !guest, scope) : href;
                   const active = target ? (!isTool && section === target) || (target === "parent" && pathname === "/dashboard/tools/parent-report") : pathname === destination.split(/[?#]/)[0];
                   const brandTool = href === "/ai-tutor";
-                  const style = `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition ${active ? "bg-[#00D2B4]/12 text-teal-800 dark:text-[#00D2B4]" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"}`;
-                  const content = brandTool ? <><Icon size={19} strokeWidth={2.2} className="shrink-0 text-emerald-500 drop-shadow-[0_0_3px_rgba(16,185,129,0.55)] dark:text-emerald-300" aria-hidden />{label}</> : <><Icon size={17} strokeWidth={1.8} className="shrink-0" aria-hidden />{label}</>;
+                  const style = `flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition ${active ? "bg-[#0F172A] text-white font-bold dark:bg-[#00D2B4] dark:text-[#0F172A]" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-neutral-800 dark:hover:text-white"}`;
+                  const content = brandTool ? <><Icon size={19} strokeWidth={2.2} className={`shrink-0 ${active ? "text-[#00D2B4] dark:text-[#0F172A]" : "text-[#0F766E] dark:text-[#00D2B4]"}`} aria-hidden />{label}</> : <><Icon size={17} strokeWidth={1.8} className="shrink-0" aria-hidden />{label}</>;
                   return target && isTool ? <Link key={href} href={"/dashboard?" + new URLSearchParams({section:target,...(isPreview ? {preview:role} : {}),...(scope ?? {})}).toString()} className={style} aria-current={active ? "page" : undefined}>{content}</Link> : target ? <button key={href} type="button" className={style} aria-current={active ? "page" : undefined} onClick={() => {setSection(target);setMobileOpen(false);}}>{content}</button> : <Link key={href} href={destination} aria-label={brandTool ? "TOI" : undefined} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={style}>{content}</Link>;
                 })}
               </div>)}
             </nav>
-            {pathname === "/dashboard/tools/ai-tutor" && <div data-dashboard-tutor-history ref={setTutorSidebarTarget} className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-700" />}
-            <div className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-700">
+            {pathname === "/dashboard/tools/ai-tutor" && <div data-dashboard-tutor-history ref={setTutorSidebarTarget} className="mt-5 border-t border-slate-200 pt-4 dark:border-neutral-800" />}
+            <div className="mt-6 border-t border-slate-200 pt-4 dark:border-neutral-800">
               <Link href={settingsHref} className="block rounded-lg bg-[#00D2B4] px-3 py-2 text-center text-sm font-bold text-[#09221f]">{guest ? "Create free account" : "Account settings"}</Link>
               <Link href="/" className="mt-3 block px-2 text-xs text-slate-600 hover:text-teal-700 dark:text-slate-400 dark:hover:text-white">Back to website ↗</Link>
             </div>

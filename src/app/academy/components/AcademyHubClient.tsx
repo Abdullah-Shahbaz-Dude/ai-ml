@@ -399,8 +399,8 @@ export default function AcademyHubClient({ mockPaperLink = null }: { mockPaperLi
                 </Link>
                 {mockPaperLink && (
                   <Link href={mockPaperLink.href} prefetch={false}
-                    className="inline-flex items-center gap-2 rounded-xl border border-teal-300 bg-teal-50 px-5 py-3.5 text-sm font-bold text-teal-900 transition-colors hover:bg-teal-100">
-                    2027 Punjab Board Mock Papers · PDF + timed <span aria-hidden="true">→</span>
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-[#0F172A] transition-colors hover:border-[#00D2B4] hover:bg-slate-50 dark:border-neutral-700 dark:bg-[#121212] dark:text-white dark:hover:border-[#00D2B4] dark:hover:bg-neutral-900 focus-visible:outline-2 focus-visible:outline-[#00D2B4]">
+                    2027 Punjab Board Mock Papers · PDF + timed <span aria-hidden="true" className="text-[#00D2B4] font-mono">→</span>
                   </Link>
                 )}
                 <Link

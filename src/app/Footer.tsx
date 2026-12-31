@@ -257,12 +257,6 @@ export default function Footer() {
               AI LAB
             </Link>
             <Link
-              href="/dashboard"
-              className="hover:text-[#00D2B4] transition-colors font-bold text-[#0F766E] dark:text-[#00D2B4]"
-            >
-              DASHBOARD
-            </Link>
-            <Link
               href="/academy"
               className="hover:text-[#00D2B4] transition-colors"
             >

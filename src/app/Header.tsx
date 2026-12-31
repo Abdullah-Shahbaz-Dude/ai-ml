@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown, Search, Sparkles, LogIn, X } from "lucide-react";
+import { ChevronDown, Search, Sparkles, LogIn, LogOut, LayoutDashboard, X } from "lucide-react";
 import logo from "./logo.png";
 import { ThemeToggle, MobileThemeToggle } from "@/components/theme/ThemeToggle";
 import { getProStartingPriceLabel } from "@/lib/billing/plans";
@@ -16,7 +16,6 @@ interface PrimaryNavLink {
 }
 
 const PRIMARY_NAV_LINKS: PrimaryNavLink[] = [
-  { href: "/dashboard", label: "Dashboard" },
   { href: "/ai-ml", label: "AI & ML" },
   { href: "/academy", label: "STEM Academy" },
   { href: "/focus-rooms", label: "Focus Rooms" },
@@ -72,13 +71,6 @@ const MORE_DROPDOWN_SECTIONS = [
   {
     category: "Academic & Board Prep",
     items: [
-      {
-        title: "Student Dashboard",
-        desc: "Student launchpad, parent weekly card, and teacher class hub",
-        href: "/dashboard",
-        icon: "dashboard",
-        badge: "Home",
-      },
       {
         title: "Concept Book Index",
         desc: "First-principles A–Z index of definitions, theorems & formulas",
@@ -403,25 +395,6 @@ function getStemSubjectHref(
 
 // Comprehensive search data - all content across the website
 const SEARCH_DATA = [
-  {
-    title: "Unified Student Dashboard",
-    description:
-      "Student, Parent, and Teacher hub for Matric and FSc board prep: streak, weak topics, next best action, and class assignments",
-    category: "Dashboard",
-    url: "/dashboard",
-    keywords: [
-      "dashboard",
-      "streak",
-      "progress",
-      "weak topics",
-      "matric",
-      "fsc",
-      "bise",
-      "fbise",
-      "parent",
-      "teacher",
-    ],
-  },
   {
     title: "Study With Me Focus Rooms",
     description:
@@ -1117,7 +1090,7 @@ export default function Header() {
       if (!res.ok) return;
       setUser(null);
       window.dispatchEvent(new Event("aiml_auth_changed"));
-      window.location.assign("/dashboard");
+      window.location.assign("/");
     } catch {
       // Preserve the visible account when logout cannot be confirmed.
     }
@@ -1661,19 +1634,14 @@ export default function Header() {
 
             const active =
               pathname === href || (href !== "/" && pathname.startsWith(href));
-            const isDashboard = href === "/dashboard";
             return (
               <Link
                 key={href}
                 href={href}
                 className={`whitespace-nowrap transition-colors flex items-center gap-1.5 ${
-                  isDashboard
-                    ? active
-                      ? "rounded-full bg-[#0F172A] px-3 py-1.5 text-white font-bold dark:bg-[#00D2B4] dark:text-[#0F172A]"
-                      : "rounded-full border border-[#00D2B4]/50 bg-teal-50 px-3 py-1.5 font-bold text-[#0F766E] hover:bg-[#00D2B4] hover:text-[#0F172A] dark:bg-[#00D2B4]/10 dark:text-[#00D2B4]"
-                    : active
-                      ? "text-[#0F172A] font-bold"
-                      : "text-slate-700 hover:text-[#00D2B4]"
+                  active
+                    ? "text-[#0F172A] dark:text-white font-bold"
+                    : "text-slate-700 dark:text-slate-300 hover:text-[#00D2B4]"
                 }`}
               >
                 {isLab && (
@@ -1717,8 +1685,7 @@ export default function Header() {
                 pathname.startsWith("/paper-grader") ||
                 pathname.startsWith("/derivations") ||
                 pathname.startsWith("/mistakes") ||
-                pathname.startsWith("/parent-report") ||
-                pathname.startsWith("/dashboard")
+                pathname.startsWith("/parent-report")
                   ? "text-[#0F172A] font-bold"
                   : "text-slate-700 hover:text-[#00D2B4]"
               }`}
@@ -1828,32 +1795,37 @@ export default function Header() {
             <span className="hidden sm:inline">Ask TOI</span>
           </Link>
 
-          {/* Black Sign In / User Profile Button */}
+          {/* Account area: Dashboard is available only after session verification. */}
           {user ? (
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="hidden xl:inline-flex items-center gap-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs font-bold text-white transition-all shadow-xs cursor-pointer border border-slate-800"
-              title="Click to sign out"
-            >
-              <div className="h-4 w-4 rounded-full bg-[#00D2B4] text-[#0F172A] text-[10px] font-black flex items-center justify-center shrink-0">
-                {(user.name || "U").charAt(0).toUpperCase()}
-              </div>
-              <span className="hidden sm:inline max-w-[54px] truncate text-slate-200">
-                {user.name.split(" ")[0]}
-              </span>
-              <span className="text-slate-400 text-[10px] uppercase font-mono hover:text-rose-400">
-                Exit
-              </span>
-            </button>
+            <>
+              <Link
+                href="/dashboard"
+                aria-label="Dashboard"
+                aria-current={pathname.startsWith("/dashboard") ? "page" : undefined}
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-900 bg-[#0F172A] px-2 text-xs font-bold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-[#00D2B4] sm:px-3 dark:border-neutral-700 dark:bg-[#121212] dark:hover:bg-neutral-800"
+                title={`Dashboard · ${user.name}`}
+              >
+                <LayoutDashboard aria-hidden="true" className="h-4 w-4 shrink-0 text-[#00D2B4]" />
+                <span className="hidden min-[420px]:inline">Dashboard</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="hidden xl:inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-neutral-800 dark:bg-[#121212] dark:text-slate-200 dark:hover:bg-neutral-800"
+                title="Sign out"
+                aria-label="Sign out"
+              >
+                <LogOut aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+              </button>
+            </>
           ) : (
             <Link
               href="/login"
-              className="hidden xl:inline-flex items-center gap-1.5 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap border border-slate-900 group"
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] px-2 text-xs font-bold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-[#00D2B4] whitespace-nowrap border border-slate-900 sm:px-3 dark:border-neutral-700 dark:bg-[#121212] dark:hover:bg-neutral-800"
               title="Sign in to Theory of Intelligence"
             >
-              <LogIn aria-hidden="true" className="h-4 w-4 shrink-0 text-[#00D2B4] group-hover:scale-110 transition-transform" />
-              <span>Sign In</span>
+              <LogIn aria-hidden="true" className="hidden h-4 w-4 shrink-0 text-[#00D2B4] min-[420px]:block" />
+              <span>Sign in</span>
             </Link>
           )}
 
@@ -1947,13 +1919,13 @@ export default function Header() {
             {/* Mobile Auth Status / Sign In Button */}
             <li className="pb-2">
               {user ? (
-                <div className="flex items-center justify-between rounded-xl bg-slate-100 px-4 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2.5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
                   <div className="flex items-center gap-2.5">
                     <div className="h-6 w-6 rounded-full bg-[#00D2B4] text-[#0F172A] text-xs font-bold flex items-center justify-center">
                       {(user.name || "U").charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-slate-800 truncate max-w-[140px]">
+                      <div className="text-xs font-bold text-slate-800 dark:text-white truncate max-w-[140px]">
                         {user.name}
                       </div>
                       <div className="text-[10px] text-slate-500 truncate max-w-[140px]">
@@ -1961,6 +1933,9 @@ export default function Header() {
                       </div>
                     </div>
                   </div>
+                  <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-bold text-white dark:bg-[#00D2B4] dark:text-[#0F172A]">
+                    <LayoutDashboard aria-hidden="true" className="h-4 w-4" /> Dashboard
+                  </Link>
                   <button
                     type="button"
                     onClick={() => {
@@ -2160,11 +2135,7 @@ export default function Header() {
                   <Link
                     href={href}
                     onClick={() => setMenuOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold transition-colors hover:bg-slate-50 hover:text-[#00D2B4] ${
-                      href === "/dashboard"
-                        ? "bg-teal-50 text-[#0F766E] dark:bg-[#00D2B4]/10 dark:text-[#00D2B4]"
-                        : "text-slate-800"
-                    }`}
+                    className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-50 hover:text-[#00D2B4] dark:text-slate-200 dark:hover:bg-neutral-900"
                   >
                     <span className="flex items-center gap-2">
                       {isLab && (

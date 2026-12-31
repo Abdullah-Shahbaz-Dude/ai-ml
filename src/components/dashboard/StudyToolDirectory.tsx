@@ -26,9 +26,9 @@ const features:Record<string,{icon:LucideIcon;title:string;purpose:string;action
 };
 
 const tones = {
-  teal:"bg-teal-50 text-teal-700 dark:bg-teal-950/50 dark:text-teal-300",
-  indigo:"bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300",
-  amber:"bg-amber-50 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300",
+  teal:"bg-[#00D2B4] text-[#0F172A]",
+  indigo:"bg-indigo-700 text-white",
+  amber:"bg-amber-500 text-[#0F172A]",
 } as const;
 
 export default function StudyToolDirectory({tools,scope,signedIn}:{tools:ToolReadiness[];scope:StudyScope;signedIn:boolean}) {
@@ -44,14 +44,14 @@ export default function StudyToolDirectory({tools,scope,signedIn}:{tools:ToolRea
         {category.tools.map(tool=>{
           const spec=features[tool.id]??{icon:BookOpen,title:tool.title,purpose:tool.summary,action:"Open tool"};
           const Icon=spec.icon;
-          return <Link key={tool.id} href={dashboardToolHref(tool.href,signedIn,scope)} className="group flex min-h-[166px] flex-col rounded-2xl border border-slate-200 bg-white p-4 outline-none transition hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-slate-700 dark:bg-[#14212b] dark:hover:border-teal-400">
+          return <Link key={tool.id} href={dashboardToolHref(tool.href,signedIn,scope)} className="group flex min-h-[166px] flex-col rounded-xl border border-slate-200 bg-white p-4 outline-none transition hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-neutral-800 dark:bg-[#0d0d0d] dark:hover:border-teal-400">
             <div className="flex items-center justify-between gap-2">
               <span className={"flex h-10 w-10 items-center justify-center rounded-xl "+tones[category.tone]}><Icon size={21} strokeWidth={1.8} aria-hidden/></span>
-              {tool.status==="preview"&&<span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600 dark:bg-slate-700 dark:text-slate-200">Preview</span>}
+              {tool.status==="preview"&&<span className="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-600 dark:bg-neutral-800 dark:text-slate-200">Preview</span>}
             </div>
             <h3 className="mt-3 text-[15px] font-extrabold">{spec.title}</h3>
             <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{spec.purpose}</p>
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-1.5 border-t border-slate-100 pt-3 dark:border-slate-700">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-1.5 border-t border-slate-100 pt-3 dark:border-neutral-800">
               <span className="flex items-center gap-1 text-xs font-bold text-teal-700 dark:text-teal-300">{spec.action}<ArrowUpRight size={13} aria-hidden/></span>
               {tool.metric && !["Ready","Preview"].includes(tool.metric) && <span className="text-[11px] text-slate-500 dark:text-slate-400" title={tool.summary}>{tool.metric}</span>}
             </div>

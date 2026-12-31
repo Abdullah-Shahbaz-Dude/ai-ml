@@ -17,7 +17,7 @@ export async function getAuthenticatedUser(): Promise<AuthUser | null> {
   try {
     const supabase = await createServerSupabaseClient();
     const { data, error } = await supabase.auth.getUser();
-    if (error || !data.user) return null;
+    if (error || !data.user || data.user.is_anonymous) return null;
 
     const metadata = data.user.user_metadata ?? {};
     const name =

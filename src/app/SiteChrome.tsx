@@ -82,10 +82,10 @@ function DashboardHeader() {
     window.addEventListener("keydown",dismiss);
     return ()=>window.removeEventListener("keydown",dismiss);
   },[]);
-  return <div className="sticky top-0 z-[60] h-12 shrink-0 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#101923]">
+  return <div className="sticky top-0 z-[60] h-12 shrink-0 border-b border-slate-200 bg-white dark:border-neutral-800 dark:bg-black">
     <div className="flex h-full items-center justify-between px-3 sm:px-5">
       <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Theory of Intelligence <span className="ml-2 hidden text-xs font-medium text-slate-500 sm:inline">Workspace</span></span>
-      <div className="flex items-center gap-2"><ThemeToggle className="!h-8 !w-8"/><button type="button" aria-expanded={open} aria-controls="dashboard-website-nav" onClick={()=>setOpen(!open)} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"><PanelTop size={15} aria-hidden/>Website menu<ChevronDown size={13} className={open?"rotate-180":""} aria-hidden/></button></div>
+      <div className="flex items-center gap-2"><ThemeToggle className="!h-8 !w-8"/><button type="button" aria-expanded={open} aria-controls="dashboard-website-nav" onClick={()=>setOpen(!open)} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-neutral-800 dark:text-slate-200 dark:hover:bg-neutral-800"><PanelTop size={15} aria-hidden/>Website menu<ChevronDown size={13} className={open?"rotate-180":""} aria-hidden/></button></div>
     </div>
     <div id="dashboard-website-nav" className={open?"absolute inset-x-0 top-full shadow-lg":"hidden"}><Header/></div>
   </div>;

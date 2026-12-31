@@ -1,9 +1,9 @@
 /* Scoped to tools embedded in the dashboard, not their marketing pages. */
 .dashboard-tool-surface { color: inherit; font-family: inherit; }
 .dashboard-tool-surface h1,.dashboard-tool-surface h2,.dashboard-tool-surface h3 {font-family:inherit;}
-.dark .dashboard-tool-surface :is(.bg-white,.bg-\[\#f7f9fb\],.bg-\[\#fbfcfd\]) {background-color:#14212b;}
-.dark .dashboard-tool-surface :is(.bg-slate-50,.bg-slate-100) {background-color:#17232d;}
-.dark .dashboard-tool-surface :is(.text-\[\#0F172A\],.text-slate-900,.text-slate-800,.text-slate-700) {color:#e2e8f0;}
-.dark .dashboard-tool-surface :is(.text-slate-600,.text-slate-500) {color:#94a3b8;}
-.dark .dashboard-tool-surface :is(.border-slate-100,.border-slate-200,.border-slate-300) {border-color:#334155;}
-.dark .dashboard-tool-surface :is(input,textarea,select) {background-color:#0b1118;color:#e2e8f0;border-color:#334155;}
+.dark .dashboard-tool-surface :is(.bg-white,.bg-\[\#f7f9fb\],.bg-\[\#fbfcfd\]) {background-color:#0d0d0d;}
+.dark .dashboard-tool-surface :is(.bg-slate-50,.bg-slate-100) {background-color:#121212;}
+.dark .dashboard-tool-surface :is(.text-\[\#0F172A\],.text-slate-900,.text-slate-800,.text-slate-700) {color:#f9fafb;}
+.dark .dashboard-tool-surface :is(.text-slate-600,.text-slate-500) {color:#9ca3af;}
+.dark .dashboard-tool-surface :is(.border-slate-100,.border-slate-200,.border-slate-300) {border-color:#27272a;}
+.dark .dashboard-tool-surface :is(input,textarea,select) {background-color:#000000;color:#f9fafb;border-color:#27272a;}

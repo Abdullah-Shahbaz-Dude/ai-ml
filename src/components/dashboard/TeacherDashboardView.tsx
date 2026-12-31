@@ -100,16 +100,16 @@ export default function TeacherDashboardView({ userId, preview = false }: { user
       </div>
 
       {showingSample ? (
-        <p className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           Sample class only. Create your own roster below. Real classes and assignments are saved on this device for this account, not synchronized across devices.
         </p>
       ) : null}
 
       {!showingSample && <p className="text-xs text-slate-500 dark:text-slate-400">This roster is stored on this device. Student progress is not automatically linked or synced.</p>}
       <section aria-label="Class statistics" className="grid gap-3 sm:grid-cols-3">
-        {[["Students", visibleClass.students.length.toString()], ["Average mock score", classAverage === null ? "—" : classAverage + "%"], ["Assignments", assignments.length.toString()]].map(([label, value]) => <div key={label} className="rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-[#14212b] p-4"><p className="text-xs text-slate-500 dark:text-slate-400">{label}</p><p className="mt-2 text-2xl font-bold">{value}</p></div>)}
+        {[["Students", visibleClass.students.length.toString()], ["Average mock score", classAverage === null ? "—" : classAverage + "%"], ["Assignments", assignments.length.toString()]].map(([label, value]) => <div key={label} className="rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] p-4"><p className="text-xs text-slate-500 dark:text-slate-400">{label}</p><p className="mt-2 text-2xl font-bold">{value}</p></div>)}
       </section>
-      <section id="class-roster" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+      <section id="class-roster" className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Class roster</p>
@@ -158,7 +158,7 @@ export default function TeacherDashboardView({ userId, preview = false }: { user
       </section>
 
       <section id="class-management" className="scroll-mt-24 grid gap-4 lg:grid-cols-2">
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Class management</p>
           <h2 className="mt-1 text-xl font-black">{classroom ? "Add a student" : "Create your class"}</h2>
           {!classroom ? (
@@ -188,7 +188,7 @@ export default function TeacherDashboardView({ userId, preview = false }: { user
           )}
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Assign to whole class</p>
           <h2 className="mt-1 text-xl font-black">One click, one WhatsApp link</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -246,14 +246,14 @@ export default function TeacherDashboardView({ userId, preview = false }: { user
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+      <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]">
         <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 scroll-mt-24" id="class-assignments">Recent assignments</p>
         <div className="mt-3 space-y-3">
           {assignments.length === 0 ? (
             <p className="text-sm text-slate-500">No assignments yet. Create one above to get a copyable class code.</p>
           ) : (
             assignments.map((assignment) => (
-              <div key={assignment.id} className="flex flex-col gap-2 rounded-2xl bg-slate-50 p-4 dark:bg-neutral-900 sm:flex-row sm:items-center sm:justify-between">
+              <div key={assignment.id} className="flex flex-col gap-2 rounded-xl bg-slate-50 p-4 dark:bg-neutral-900 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-black">{assignment.chapter}</p>
                   <p className="text-xs text-slate-500">
