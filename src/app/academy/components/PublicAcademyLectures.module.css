@@ -22,7 +22,7 @@
 .selectedHeader h3 { font-size:20px; font-weight:700; color:#0F172A; line-height:1.35; margin:0; }
 .selectedHeader p { font-size:13px; color:#64748b; margin:4px 0 0; }
 .videoStatus { flex:none; font-size:12px; font-weight:600; color:#475569; background:#f1f5f9; border-radius:5px; padding:5px 8px; }
-.pendingArea { display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; gap:8px; min-height:230px; padding:22px; margin:16px 0 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; color:#64748b; }
+.pendingArea { display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; gap:8px; width:100%; aspect-ratio:16/9; min-height:0; padding:22px; margin:16px 0 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; color:#64748b; }
 .pendingArea strong { color:#0F172A; font-size:17px; }
 .pendingArea p { font-size:13px; margin:0; }
 .readNotes { display:inline-block; color:#126450; font-size:13px; font-weight:700; margin-top:6px; text-decoration:none; }
@@ -69,7 +69,7 @@
  .searchLabel,.chapterLabel { flex:1 1 100%; }
  .selectedVideo { padding:14px; }
  .selectedHeader h3 { font-size:17px; }
- .pendingArea { min-height:180px; padding:14px; }
+ .pendingArea { padding:10px; }
 }
 /* Dashboard-consistent material categories: use actual study item classes. */
 .categories { display:flex; gap:8px 14px; flex-wrap:wrap; border-bottom:1px solid #dce6df; }
@@ -107,3 +107,30 @@
 :global(.dark) .chapterChooser summary,:global(.dark) .chapterChoices { background:#0d0d0d; border-color:#303743; color:#edf3f0; }
 :global(.dark) .chapterChoices button { color:#cbd5e1; border-color:#303743; }
 :global(.dark) .chapterChoices button:hover,:global(.dark) .chapterChoices button[aria-pressed=true] { background:#29362f; color:#94d8bf; }
+
+/* Keep the player useful without forcing a large scroll in a laptop-height workstation. */
+.explorer { gap:10px; }
+.watchLayout { grid-template-columns:minmax(0, min(62%,780px)) minmax(0,1fr); }
+.selectedVideo { padding:12px 16px; }
+.pendingArea { margin:10px 0 7px; }
+.playlistRows { max-height:min(42vh,420px); }
+@media(min-width:768px) and (max-height:800px) {
+ .watchLayout { grid-template-columns:minmax(0,min(62%,754px)) minmax(0,1fr); }
+ .selectedHeader h3 { font-size:17px; }
+}
+@media(max-width:767px) {
+ .watchLayout { grid-template-columns:minmax(0,1fr); }
+ .playlistRows { max-height:none; }
+}
+
+.filterBar { display:flex; align-items:flex-end; gap:12px; min-width:0; flex-wrap:wrap; }
+.filterBar .filters { flex:1 1 440px; }
+.filterBar .categories { flex:0 0 auto; border-bottom:0; align-items:center; }
+@media(min-width:768px) {
+ .searchLabel > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .selectedVideo { padding:9px 12px; }
+ .selectedHeader h3 { font-size:17px; }
+ .videoNav { padding:0 4px; }
+ .watchMain { gap:7px; }
+}
+@media(max-width:767px) { .filterBar .filters { flex-basis:100%; } }

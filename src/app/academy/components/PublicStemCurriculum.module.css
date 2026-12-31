@@ -201,3 +201,12 @@
 :global(.dark) .editorial .lessonHeader[aria-expanded=true] .lessonTitle { color:#94d8bf; }
 /* Reserve desktop scroll gutter before expansion; title/content never jump when the right pane overflows. */
 @media(min-width:1024px) { .editorial .lessonList { scrollbar-gutter:stable; } }
+
+/* One same-class book switcher in the common subject tab bar. */
+.toolbarBookPicker { position:relative; z-index:35; flex:0 0 170px; min-width:0; }
+.toolbarBookPicker .subjectSwitch { margin:0; padding:0; border:0; display:flex; align-items:center; gap:6px; }
+.toolbarBookPicker .subjectSwitch > span { display:none; }
+.toolbarBookPicker .subjectSwitchDetails { width:100%; position:relative; }
+.toolbarBookPicker .subjectSwitchLinks { position:absolute; inset-inline:0; top:100%; background:white; box-shadow:0 4px 12px rgb(15 23 42 / .09); }
+:global(.dark) .toolbarBookPicker .subjectSwitchLinks { background:#171b23; }
+@media(max-width:639px) { .toolbarBookPicker { flex:1 1 100%; } .toolbarBookPicker .subjectSwitch > span { display:inline; white-space:nowrap; } }

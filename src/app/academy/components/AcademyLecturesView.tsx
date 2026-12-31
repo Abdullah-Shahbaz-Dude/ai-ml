@@ -122,6 +122,7 @@ export default function AcademyLecturesView({
           </div>
           {channelUrl && <a className={styles.youtube} href={channelUrl} target="_blank" rel="noopener noreferrer">YouTube channel <span aria-hidden="true">↗</span></a>}
         </header>
+        <div className={styles.filterBar}>
         <div className={styles.filters}>
           <label className={styles.searchLabel}>
             <span>Search topics</span>
@@ -138,6 +139,7 @@ export default function AcademyLecturesView({
         <nav className={styles.categories} aria-label="Lecture material categories">
           {categoryCounts.filter(category => category.count > 0 || category.id === videoCategory).map(category => <button key={category.id} type="button" aria-pressed={videoCategory === category.id} disabled={category.count === 0} onClick={() => setVideoCategory(videoCategory === category.id ? "all" : category.id)} className={styles[`category_${category.id}`]}>{category.label} <span>{category.count}</span></button>)}
         </nav>
+        </div>
         {selected && <div className={styles.watchLayout}>
           <div className={styles.watchMain}>
             <article className={styles.selectedVideo} aria-label="Selected lecture">

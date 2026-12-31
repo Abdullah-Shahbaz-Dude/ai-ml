@@ -406,9 +406,27 @@ export default function AcademySubjectIndexClient({
   const activeModule = modules[activeModuleIdx] || modules[0];
   // Public numbered STEM books only; unrelated subjects and non-curriculum views remain unchanged.
   const redesignedCurriculum = /^(9|10|11|12)th$/.test(grade) && ["physics", "math", "computer"].includes(subjectSlug) && rawActiveView === "theory" && baseHref === `/academy/${grade}/${subjectSlug}` && modules.some(module => module.lessons.length > 0);
-  const currentPublicBook = rawActiveView === "theory" && baseHref === `/academy/${grade}/${subjectSlug}`
+  const currentPublicBook = baseHref === `/academy/${grade}/${subjectSlug}`
     ? publicSubjectBooks.find(book => book.slug === subjectSlug)
     : undefined;
+  const publicBookSelector = currentPublicBook && publicSubjectBooks.length > 1 && (
+                      <nav aria-label={`Class ${grade.replace("th", "")} subject books`} data-public-subject-switch className={styles.subjectSwitch}>
+                        <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Class {grade.replace("th", "")} books</span>
+                        <details className={styles.subjectSwitchDetails}>
+                          <summary className={styles.subjectSwitchSummary}>
+                            <span className="min-w-0 truncate">{currentPublicBook.label}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
+                          </summary>
+                          <div className={styles.subjectSwitchLinks}>
+                            {publicSubjectBooks.map(book => (
+                              <Link key={book.slug} href={activeView === "theory" ? book.href : `${book.href.split("#")[0]}?view=${activeView}#chapters-curriculum`} prefetch={false} aria-current={book.slug === subjectSlug ? "page" : undefined} className={styles.subjectSwitchLink} onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
+                                {book.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </details>
+                      </nav>
+                    );
   const chapterSlug = activeModule?.lessons[0]?.href.split("/")[4];
   const chapterArt = redesignedCurriculum && chapterSlug
     ? (chapterHeroManifest as Record<string, { src: string; alt: string }>)[`${grade}/${subjectSlug}/${chapterSlug}`]
@@ -570,8 +588,8 @@ export default function AcademySubjectIndexClient({
         <section id="chapters-curriculum" className="lg:h-screen lg:max-h-screen flex flex-col overflow-hidden bg-[#f7f9fb] dark:bg-[#000000]">
           {/* Top: Navigation Tabs Bar */}
           <div className="shrink-0 px-4 sm:px-6 lg:px-8 pt-3 pb-2.5 bg-[#f7f9fb]/95 dark:bg-[#000000]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-[#1F1F1F]">
-            <div className="mx-auto max-w-7xl flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 overflow-x-auto scrollbar-none min-w-0">
+            <div className="mx-auto max-w-7xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+              <div className="flex flex-1 items-center gap-2 overflow-x-auto scrollbar-none min-w-0 max-sm:basis-full">
               <button
                 type="button"
                 onClick={() => selectView("theory")}
@@ -670,11 +688,12 @@ export default function AcademySubjectIndexClient({
               </button>
                 </div>
 
+                {publicBookSelector && <div className={styles.toolbarBookPicker}>{publicBookSelector}</div>}
                 {/* Quick Return to Overview */}
                 <button
                   type="button"
                   onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                  className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200/80 dark:border-[#1F1F1F] bg-white/80 dark:bg-[#111111]/80 text-[11px] font-mono text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors shrink-0 shadow-2xs cursor-pointer"
+                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/60 dark:text-slate-400 dark:hover:text-white dark:hover:bg-[#141414] transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
                   title="Scroll back to Overview"
                 >
                   <span>↑</span>
@@ -759,24 +778,6 @@ export default function AcademySubjectIndexClient({
                 <div className="lg:col-span-4 h-full min-h-0">
                   <div className={`h-full flex flex-col min-h-0 bg-white dark:bg-[#0D0D0D] rounded-2xl border border-slate-200/80 dark:border-[#1F1F1F] p-4 sm:p-5 shadow-2xs ${redesignedCurriculum ? styles.chapterRail : ""}`}>
                     {/* Active Chapter Header matching Right Card */}
-                    {currentPublicBook && publicSubjectBooks.length > 1 && (
-                      <nav aria-label={`Class ${grade.replace("th", "")} subject books`} data-public-subject-switch className={styles.subjectSwitch}>
-                        <span className="text-xs font-bold text-slate-600 dark:text-slate-300">Class {grade.replace("th", "")} books</span>
-                        <details className={styles.subjectSwitchDetails}>
-                          <summary className={styles.subjectSwitchSummary}>
-                            <span className="min-w-0 truncate">{currentPublicBook.label}</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg>
-                          </summary>
-                          <div className={styles.subjectSwitchLinks}>
-                            {publicSubjectBooks.map(book => (
-                              <Link key={book.slug} href={book.href} prefetch={false} aria-current={book.slug === subjectSlug ? "page" : undefined} className={styles.subjectSwitchLink} onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
-                                {book.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </details>
-                      </nav>
-                    )}
                     <div className="shrink-0 pb-3 mb-2 border-b border-slate-100 dark:border-[#1F1F1F] flex items-center justify-between">
                       <div>
                         <h2 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
