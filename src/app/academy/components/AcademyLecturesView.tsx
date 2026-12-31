@@ -111,13 +111,13 @@ export default function AcademyLecturesView({
             <span>Search topics</span>
             <input type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Search lectures by topic or chapter" />
           </label>
-          <label className={styles.chapterLabel}>
-            <span>Chapter</span>
-            <select aria-label="Filter lectures by chapter" value={selectedChapterIdx === null ? "all" : String(selectedChapterIdx)} onChange={event => { setSelectedChapterIdx(event.target.value === "all" ? null : Number(event.target.value)); setVideoCategory("all"); }}>
-              <option value="all">All chapters ({totalLessons})</option>
-              {modules.map((mod, idx) => <option key={idx} value={idx}>{mod.numberLabel} {mod.title} ({mod.lessons.length})</option>)}
-            </select>
-          </label>
+          <details className={styles.chapterChooser}>
+            <summary><span>{selectedChapterIdx === null ? "Select Chapter" : modules[selectedChapterIdx]?.title ?? "Select Chapter"}</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div aria-label="Choose a chapter" className={styles.chapterChoices}>
+              <button type="button" aria-pressed={selectedChapterIdx === null} onClick={event => { setSelectedChapterIdx(null); setVideoCategory("all"); setSelectedVideoKey(null); event.currentTarget.closest("details")?.removeAttribute("open"); }}>Whole subject ({totalLessons})</button>
+              {modules.map((module, index) => <button key={index} type="button" aria-pressed={selectedChapterIdx === index} onClick={event => { setSelectedChapterIdx(index); setVideoCategory("all"); setSelectedVideoKey(null); event.currentTarget.closest("details")?.removeAttribute("open"); }}>{module.numberLabel} {module.title} ({module.lessons.length})</button>)}
+            </div>
+          </details>
           {recordedCount > 0 && <button type="button" className={styles.recordedFilter} aria-pressed={onlyAvailable} onClick={() => setOnlyAvailable(!onlyAvailable)}>Only recorded ({recordedCount})</button>}
         </div>
         <nav className={styles.categories} aria-label="Lecture material categories">
@@ -142,7 +142,7 @@ export default function AcademyLecturesView({
             </nav>
           </div>
           <aside className={styles.playlist} aria-label="Lecture playlist">
-            <header><strong>{selectedChapterIdx === null ? "All chapters" : modules[selectedChapterIdx]?.title}</strong><span>{filteredItems.length} items</span></header>
+            <header><strong>{selectedChapterIdx === null ? "Lecture playlist" : modules[selectedChapterIdx]?.title}</strong><span>{filteredItems.length} items</span></header>
             <div className={styles.playlistRows}>
               {filteredItems.map((item, index) => <button key={item.key} type="button" aria-pressed={item.key === selected.key} className={styles.playlistRow} onClick={() => setSelectedVideoKey(item.key)}>
                 <span className={styles.playlistIndex}>{index + 1}</span>
