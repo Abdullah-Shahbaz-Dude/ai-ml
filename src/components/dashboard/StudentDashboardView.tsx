@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { FlaskConical, Calculator, Monitor, LockKeyhole, ArrowRight } from "lucide-react";
-import { dashboardAcademySubjectHref, dashboardToolHref } from "@/lib/dashboard/toolRoutes";
+import { LockKeyhole, ArrowRight } from "lucide-react";
+import { dashboardToolHref } from "@/lib/dashboard/toolRoutes";
 import { useStudentSection } from "./DashboardShell";
 import StudyToolDirectory from "./StudyToolDirectory";
 import DashboardToolHeading from "./DashboardToolHeading";
+import DashboardSubjectTiles from "./DashboardSubjectTiles";
 import type { ReactNode } from "react";
 import type { DashboardBoardId, DashboardGradeId, DashboardSnapshot } from "@/lib/dashboard/types";
 
@@ -16,40 +17,6 @@ function pillTone(subject: string): string {
   if (key.includes("chem")) return "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/40 dark:text-teal-200";
   if (key.includes("bio")) return "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-200";
   return "bg-slate-50 text-slate-700 border-slate-200 dark:bg-neutral-900 dark:text-slate-300";
-}
-
-const STUDY_SUBJECTS = [
-  { slug: "physics", title: "Physics", icon: FlaskConical, description: "Concepts, numericals, and solved exercises." },
-  { slug: "math", title: "Mathematics", icon: Calculator, description: "Lessons, worked examples, and practice problems." },
-  { slug: "computer", title: "Computer Science", icon: Monitor, description: "Fundamentals, theory, and practice questions." },
-] as const;
-
-function StudentSubjectTiles({ grade, board }: { grade: DashboardGradeId; board: DashboardBoardId }) {
-  return (
-    <section aria-label="My subjects">
-      <h2 className="text-lg font-black">My subjects</h2>
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {STUDY_SUBJECTS.map(subject => {
-          const Icon = subject.icon;
-          return (
-            <Link
-              key={subject.slug}
-              href={dashboardAcademySubjectHref({grade,board},subject.slug)}
-              prefetch={false}
-              className="group flex flex-col rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-[#00D2B4] focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-neutral-800 dark:bg-[#0d0d0d]"
-            >
-              <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-[#0F172A] transition-colors group-hover:bg-[#0F172A] group-hover:text-[#00D2B4] dark:bg-[#161616] dark:text-white">
-                <Icon size={24} strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <h3 className="text-lg font-black tracking-tight">{subject.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-slate-600 dark:text-slate-400">{subject.description}</p>
-              <span className="mt-4 text-sm font-bold text-teal-700 dark:text-[#00D2B4]">Open subject <span aria-hidden="true">→</span></span>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
-  );
 }
 
 function milestoneLabel(streak: number): string {
@@ -238,7 +205,7 @@ export default function StudentDashboardView({
       {section === "tools" && <StudyToolDirectory tools={sampleView ? snapshot.tools.map(tool=>({...tool,metric:null})) : snapshot.tools} scope={{grade,board}} signedIn={signedIn} />}
 
       {section === "overview" && <>
-        <StudentSubjectTiles grade={grade} board={board} />
+        <DashboardSubjectTiles grade={grade} board={board} />
         <div className="grid gap-4 lg:grid-cols-12">
         <div className="rounded-xl border border-[#00D2B4]/40 bg-[#0F172A] p-6 text-white lg:col-span-7">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#00D2B4]">
