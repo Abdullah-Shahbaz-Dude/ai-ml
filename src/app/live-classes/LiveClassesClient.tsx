@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import WhatsAppSupportLink from "@/components/WhatsAppSupportLink";
 import {
   Users,
   Video,
@@ -284,15 +285,8 @@ export default function LiveClassesClient() {
                 {status.message}
               </p>
               <div className="pt-3 flex flex-wrap justify-center gap-3">
-                <a
-                  href="https://wa.me/?text=Hi%20Abdullah,%20I%20just%20joined%20the%20waitlist%20for%20online%20classes%20on%20Theory%20of%20Intelligence!"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 text-xs font-bold transition-all shadow-xs"
-                >
-                  <span>Connect via WhatsApp</span>
-                  <span>↗</span>
-                </a>
+                <WhatsAppSupportLink label="Connect via WhatsApp" context="classes"
+                  className="inline-flex bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-800 transition-colors" />
                 <button
                   type="button"
                   onClick={() => setStatus({ type: null, message: "" })}

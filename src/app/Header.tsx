@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Search, Sparkles, LogIn, LogOut, LayoutDashboard, X } from "lucide-react";
 import logo from "./logo.png";
+import WhatsAppSupportLink from "@/components/WhatsAppSupportLink";
 import { ThemeToggle, MobileThemeToggle } from "@/components/theme/ThemeToggle";
 import { getProStartingPriceLabel } from "@/lib/billing/plans";
 
@@ -1829,6 +1830,9 @@ export default function Header() {
             </Link>
           )}
 
+          <WhatsAppSupportLink label="Help" labelClassName="hidden min-[1360px]:inline 2xl:hidden"
+            className="hidden xl:inline-flex h-9 min-w-9 gap-1.5 border border-emerald-200 bg-emerald-50 px-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300" />
+
           {/* Theme Switcher Toggle */}
           <div className="hidden xl:block">
             <ThemeToggle />
@@ -1959,6 +1963,11 @@ export default function Header() {
                   <span>Sign In</span>
                 </Link>
               )}
+            </li>
+
+            <li className="pb-2">
+              <WhatsAppSupportLink onClick={() => setMenuOpen(false)}
+                className="flex w-full border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300" />
             </li>
 
             {/* Mobile Live Classes Link */}

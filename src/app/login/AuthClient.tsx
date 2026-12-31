@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import WhatsAppSupportLink from "@/components/WhatsAppSupportLink";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import React, { useState } from "react";
@@ -407,6 +408,11 @@ export default function AuthClient() {
               </button>
             </div>
           </div>
+        </div>
+
+        <div className="mt-5 flex flex-col items-center gap-2 text-center text-sm text-slate-600 dark:text-slate-400">
+          <span>Need help signing in or creating an account?</span>
+          <WhatsAppSupportLink className="inline-flex border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300" />
         </div>
 
         <p className="mt-8 text-center text-xs text-slate-500 font-sans">

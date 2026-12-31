@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import WhatsAppSupportLink from "@/components/WhatsAppSupportLink";
 import { usePathname } from "next/navigation";
 import { dashboardToolHref, type StudentSection, type StudyScope } from "@/lib/dashboard/toolRoutes";
 import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -97,6 +98,8 @@ export default function DashboardShell({ role, guest, name, children, initialSec
             {pathname === "/dashboard/tools/ai-tutor" && <div data-dashboard-tutor-history ref={setTutorSidebarTarget} className="mt-5 border-t border-slate-200 pt-4 dark:border-neutral-800" />}
             <div className="mt-6 border-t border-slate-200 pt-4 dark:border-neutral-800">
               <Link href={settingsHref} className="block rounded-lg bg-[#00D2B4] px-3 py-2 text-center text-sm font-bold text-[#09221f]">{guest ? "Create free account" : "Account settings"}</Link>
+              <WhatsAppSupportLink onClick={() => setMobileOpen(false)}
+                className="mt-2 flex w-full border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300" />
             </div>
           </div>
         </aside>

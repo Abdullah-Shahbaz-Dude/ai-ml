@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import WhatsAppSupportLink from "@/components/WhatsAppSupportLink";
 import {
   Mail,
   Copy,
@@ -210,6 +211,8 @@ export default function ContactClient() {
                 <span>Open Mail Client</span>
                 <span className="text-[#00D2B4]">↗</span>
               </a>
+              <WhatsAppSupportLink label="Chat on WhatsApp"
+                className="inline-flex border border-emerald-200 bg-emerald-50 px-5 py-3 text-xs font-bold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300" />
             </div>
           </div>
         </div>
