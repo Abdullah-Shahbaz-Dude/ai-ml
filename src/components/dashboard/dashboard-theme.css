@@ -1,0 +1,33 @@
+/* Dashboard-only dark surfaces. Preserve the existing light theme, CTA colors,
+   semantic accents, and standalone curriculum/marketing palettes. */
+.dark [data-dashboard-topbar] {
+  background-color: #14191f !important;
+  border-color: #2b333d !important;
+}
+.dark [data-dashboard-shell] {
+  --background: #101418;
+  --card-bg: #171c22;
+  --card-border: #2b333d;
+  --card-hover: #1b2128;
+  background-color: #101418 !important;
+}
+.dark [data-dashboard-shell] :where([class~="dark:bg-black"], [class~="dark:bg-[#000000]"], [class~="bg-[#f7f9fb]"]:not([class*="dark:bg-"])) {
+  background-color: #101418 !important;
+}
+.dark [data-dashboard-shell] :where([class~="dark:bg-[#0d0d0d]"], [class~="dark:bg-[#0D0D0D]"], [class~="bg-white"]:not([class*="dark:bg-"])) {
+  background-color: #171c22 !important;
+}
+.dark [data-dashboard-shell] :where([class~="dark:bg-[#121212]"], [class~="dark:bg-neutral-900"], [class~="bg-slate-50"]:not([class*="dark:bg-"])) {
+  background-color: #1b2128 !important;
+}
+.dark [data-dashboard-shell] :where([class~="dark:border-neutral-800"]) {
+  border-color: #2b333d !important;
+}
+/* The public site's fallback dark-aside rules use !important. Scope this
+   override to the dashboard navigation, not lesson-specific side panels. */
+.dark [data-dashboard-shell] [data-dashboard-chrome],
+.dark [data-dashboard-shell] aside[data-dashboard-chrome] > div,
+.dark [data-dashboard-shell] aside[data-dashboard-chrome] nav {
+  background-color: #14191f !important;
+  border-color: #2b333d !important;
+}

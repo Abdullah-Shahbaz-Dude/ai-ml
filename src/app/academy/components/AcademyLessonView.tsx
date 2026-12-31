@@ -43,6 +43,7 @@ type Props = {
   lesson: string;
   /** Subject index URL; lesson URLs are `${baseHref}/${module}/${lesson}`. */
   baseHref?: string;
+  embeddedDashboard?: boolean;
   /** Grade text shown in the reader breadcrumb and back label. */
   gradeLabel?: string;
   /** Breadcrumbs above the subject level (defaults to Home → Academy → Class). */
@@ -321,6 +322,7 @@ export default async function AcademyLessonView({
   module,
   lesson,
   baseHref = `/academy/${grade}/${subject}`,
+  embeddedDashboard = false,
   gradeLabel = grade,
   parentCrumbs = [
     { name: "Home", path: "/" },
@@ -643,10 +645,10 @@ export default async function AcademyLessonView({
 
   return (
     <>
-      <script
+      {!embeddedDashboard && <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      />}
       <AcademyLessonPageLayout
         grade={grade}
         subject={subject}
@@ -671,12 +673,13 @@ export default async function AcademyLessonView({
         textbookScanFolderHint={textbookScanFolderHint}
         subtopics={subtopics}
         baseHref={baseHref}
+        embeddedDashboard={embeddedDashboard}
         gradeLabel={gradeLabel}
         printableNotesOrigin={
           !isExerciseUrl &&
           !/^(?:textbook(?:-|$)|explanation(?:-|$))/.test(theoryLessonSlug) &&
           !/-(?:textbook|explanation)$/.test(theoryLessonSlug) &&
-          baseHref === `/academy/${grade}/${subject}` &&
+          (baseHref === `/academy/${grade}/${subject}` || embeddedDashboard) &&
           (isNationalBoardReader(grade, subject, onDiskModule) ||
             (grade === "11th" && subject === "math" && videoModuleSlug === "partial-fractions")) &&
           isPublishedAcademySource(theoryFileRaw, "lesson")

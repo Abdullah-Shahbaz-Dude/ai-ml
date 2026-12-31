@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { LockKeyhole, ArrowRight } from "lucide-react";
 import { dashboardToolHref } from "@/lib/dashboard/toolRoutes";
 import { useStudentSection } from "./DashboardShell";
 import StudyToolDirectory from "./StudyToolDirectory";
+import DashboardToolHeading from "./DashboardToolHeading";
+import DashboardSubjectTiles from "./DashboardSubjectTiles";
 import type { ReactNode } from "react";
 import type { DashboardBoardId, DashboardGradeId, DashboardSnapshot } from "@/lib/dashboard/types";
 
@@ -58,20 +61,50 @@ function ProGate({
   children,
   onUpgrade,
   upgrading,
+  parentReport = false,
 }: {
   locked: boolean;
   title: string;
   children: ReactNode;
   onUpgrade: (provider: "paddle" | "safepay") => void;
   upgrading: "paddle" | "safepay" | null;
+  parentReport?: boolean;
 }) {
   if (!locked) return <>{children}</>;
-  return (
-    <div className="relative overflow-hidden rounded-xl">
-      <div className="pointer-events-none select-none blur-[7px] saturate-50" aria-hidden="true">
+  if (parentReport) return (
+    <div className="relative grid overflow-hidden rounded-xl border border-slate-200 dark:border-neutral-800">
+      <div className="col-start-1 row-start-1 pointer-events-none select-none blur-[7px] saturate-50" aria-hidden="true" inert>
         {children}
       </div>
-      <div className="absolute inset-0 flex items-center justify-center bg-white/70 p-4 dark:bg-black/70">
+      <div className="col-start-1 row-start-1 z-10 flex items-center justify-center bg-white/70 p-3 sm:p-6 dark:bg-black/70">
+        <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-[#0F172A] dark:bg-neutral-800 dark:text-white"><LockKeyhole size={20} aria-hidden="true" /></span>
+            <div>
+              <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">AI Tutor Pro</p>
+              <h3 className="mt-0.5 text-lg font-black leading-tight text-[#0F172A] dark:text-white">{title}</h3>
+            </div>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Unlock detailed score history, full analytics, and the live parent share link. Safepay for Pakistan, Paddle for international cards.</p>
+          <button type="button" disabled={upgrading !== null} onClick={() => onUpgrade("safepay")} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-black text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F766E] disabled:opacity-60 dark:bg-[#00D2B4] dark:text-[#0F172A]">
+            {upgrading === "safepay" ? "Starting Safepay…" : "Upgrade with Safepay"} <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4 dark:border-neutral-800">
+            <button type="button" disabled={upgrading !== null} onClick={() => onUpgrade("paddle")} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-[#00D2B4] disabled:opacity-60 dark:border-neutral-700">
+              {upgrading === "paddle" ? "Starting Paddle…" : "Upgrade with Paddle"}
+            </button>
+            <Link href="/pricing" className="text-xs font-bold text-[#0F766E] hover:underline dark:text-[#00D2B4]">Compare Free and Pro</Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+  return (
+    <div className="relative grid overflow-hidden rounded-xl">
+      <div className="col-start-1 row-start-1 pointer-events-none select-none blur-[7px] saturate-50" aria-hidden="true" inert>
+        {children}
+      </div>
+      <div className="col-start-1 row-start-1 z-10 flex items-center justify-center bg-white/70 p-4 dark:bg-black/70">
         <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-5 text-center shadow-lg dark:border-neutral-800 dark:bg-[#0d0d0d]">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">AI Tutor Pro</p>
           <h3 className="mt-1 text-lg font-black">{title}</h3>
@@ -109,7 +142,7 @@ export default function StudentDashboardView({
   snapshot,
   grade,
   board,
-  sampleView,
+  sampleView = false,
   signedIn,
   isPro,
   locked,
@@ -117,7 +150,6 @@ export default function StudentDashboardView({
   shareBusy,
   upgrading,
   assignmentBanner,
-  onToggleSample,
   onUpgrade,
   onGenerateShare,
   onCopyShare,
@@ -126,7 +158,7 @@ export default function StudentDashboardView({
   snapshot: DashboardSnapshot;
   grade: DashboardGradeId;
   board: DashboardBoardId;
-  sampleView: boolean;
+  sampleView?: boolean;
   signedIn: boolean;
   isPro: boolean;
   locked: boolean;
@@ -134,37 +166,21 @@ export default function StudentDashboardView({
   shareBusy: boolean;
   upgrading: "paddle" | "safepay" | null;
   assignmentBanner: string | null;
-  onToggleSample: () => void;
   onUpgrade: (provider: "paddle" | "safepay") => void;
   onGenerateShare: () => void;
   onCopyShare: () => void;
   whatsappLink: string | null;
 }) {
   const { section, setSection, settingsHref } = useStudentSection();
-  if (section === "tools") return <StudyToolDirectory tools={sampleView ? snapshot.tools.map(tool=>({...tool,metric:null})) : snapshot.tools} scope={{grade,board}} signedIn={signedIn} />;
-  const titles = {progress:"My progress",parent:"Parent report",overview:"Overview"};
+  const titles = {progress:"My progress",parent:"Parent report",overview:"Overview",tools:"Study tools"};
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="font-sans text-xs font-bold uppercase tracking-widest text-[#0F766E] dark:text-[#00D2B4]">Student launchpad</p>
-          <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
-            {section !== "overview" ? titles[section] : snapshot.displayName === "Student" ? "Today’s board prep" : `${snapshot.displayName}’s board prep`}
-          </h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{snapshot.gradeLabel} · {snapshot.boardLabel} <Link href={settingsHref} className="ml-2 font-bold text-teal-700 dark:text-[#00D2B4]">Change class</Link></p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {signedIn && <button
-            type="button"
-            onClick={onToggleSample}
-            className={`rounded-xl border px-3 py-2 text-xs font-bold ${
-              sampleView
-                ? "border-[#00D2B4] bg-[#0F172A] text-white dark:bg-[#00D2B4] dark:text-[#0F172A]"
-                : "border-slate-200 bg-white text-slate-700 dark:border-neutral-800 dark:bg-[#0d0d0d]"
-            }`}
-          >
-            {sampleView ? "Sample student view on" : "Show sample student"}
-          </button>}
+      <DashboardToolHeading
+        inFlow
+        title={section !== "overview" ? titles[section] : snapshot.displayName === "Student" ? "Today’s board prep" : `${snapshot.displayName}’s board prep`}
+        description={<>{snapshot.gradeLabel} · {snapshot.boardLabel} <Link href={settingsHref} className="ml-2 font-bold text-teal-700 dark:text-[#00D2B4]">Change class</Link></>}
+        actions={<>
+          {section === "overview" && <button type="button" onClick={() => setSection("progress")} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-teal-700 hover:border-teal-500 focus-visible:outline-2 focus-visible:outline-[#00D2B4] dark:border-neutral-800 dark:text-[#00D2B4]">View my progress →</button>}
           {!signedIn ? (
             <Link href="/login?redirect=/dashboard" className="rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-bold text-white">
               Sign in
@@ -177,8 +193,8 @@ export default function StudentDashboardView({
           ) : (
             <span className="rounded-xl bg-[#0F172A] px-3 py-2 text-xs font-black text-white">Pro unlocked</span>
           )}
-        </div>
-      </div>
+        </>}
+      />
 
       {signedIn && !sampleView && <p className="text-xs text-slate-500 dark:text-slate-400">Study progress comes from this browser, not a synced account. On shared devices, verify the records before sharing a parent report.</p>}
       {assignmentBanner ? (
@@ -186,13 +202,11 @@ export default function StudentDashboardView({
           {assignmentBanner}
         </p>
       ) : null}
-      {sampleView && signedIn ? (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-200">
-          Sample data only. Turn sample view off to see this device’s actual study progress.
-        </p>
-      ) : null}
+      {section === "tools" && <StudyToolDirectory tools={sampleView ? snapshot.tools.map(tool=>({...tool,metric:null})) : snapshot.tools} scope={{grade,board}} signedIn={signedIn} />}
 
-      {section === "overview" && <><div className="grid gap-4 lg:grid-cols-12">
+      {section === "overview" && <>
+        <DashboardSubjectTiles grade={grade} board={board} />
+        <div className="grid gap-4 lg:grid-cols-12">
         <div className="rounded-xl border border-[#00D2B4]/40 bg-[#0F172A] p-6 text-white lg:col-span-7">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-[#00D2B4]">
             Today’s next best action · {snapshot.nextAction.minutes} min
@@ -231,7 +245,6 @@ export default function StudentDashboardView({
           {snapshot.tools.filter(tool => ["ai-tutor","test-session","focus","mistakes"].includes(tool.id)).map(tool => <Link key={tool.id} href={dashboardToolHref(tool.href, signedIn, {grade,board})} className="rounded-xl border border-slate-200 bg-white p-4 text-sm font-bold transition hover:border-teal-500 dark:border-neutral-800 dark:bg-[#0d0d0d]">{tool.title} ↗</Link>)}
         </div>
       </section>
-      <button type="button" onClick={() => setSection("progress")} className="self-start rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-teal-700 dark:border-neutral-800 dark:text-[#00D2B4]">View my progress →</button>
       </>}
       {section === "progress" &&       <section aria-label="Weekly activity and study stats" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
@@ -239,14 +252,14 @@ export default function StudentDashboardView({
           ["Quiz average", snapshot.analytics.quizAveragePercent === null ? "—" : snapshot.analytics.quizAveragePercent + "%"],
           ["Mock average", snapshot.analytics.mockAveragePercent === null ? "—" : snapshot.analytics.mockAveragePercent + "%"],
           ["Focus today", snapshot.todayMinutes + " min"],
-        ].map(([label, value]) => <div key={label} className="rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] p-4"><p className="text-xs text-slate-500 dark:text-slate-400">{label}</p><p className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{value}</p></div>)}
+        ].map(([label, value]) => <div key={label} className="rounded-xl border border-slate-200 bg-white p-5 dark:border-neutral-800 dark:bg-[#0d0d0d]"><p className="text-sm font-semibold text-slate-600 dark:text-slate-400">{label}</p><p className="mt-2 text-2xl font-black text-slate-900 dark:text-white">{value}</p></div>)}
         <div className="rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] p-5 sm:col-span-2">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Study activity · this week</p>
+          <h2 className="text-lg font-black tracking-tight">Study activity · this week</h2>
           <div className="mt-4 grid grid-cols-7 gap-2">{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, index) => <div key={day} className="flex flex-col items-center gap-2"><span className={`h-8 w-full rounded-md border border-slate-200 dark:border-neutral-800 ${snapshot.weeklyActivity[index] ? "bg-[#00D2B4]" : "bg-slate-100 dark:bg-neutral-800"}`} aria-label={day + (snapshot.weeklyActivity[index] ? " active" : " no activity")} title={day + (snapshot.weeklyActivity[index] ? " active" : " no activity")}/><span className="text-[10px] text-slate-500 dark:text-slate-400">{day}</span></div>)}</div>
           <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{snapshot.weeklyActivity.filter(Boolean).length}/7 active days • {sampleView ? "sample" : "this device"}</p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white dark:border-neutral-800 dark:bg-[#0d0d0d] p-5 sm:col-span-2">
-          <p className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Recent accuracy trend</p>
+          <h2 className="text-lg font-black tracking-tight">Recent accuracy trend</h2>
           {snapshot.accuracyTrend.length ? <div className="mt-3 flex h-20 items-end gap-2">{snapshot.accuracyTrend.map((score, index) => <div key={index} className="flex h-full flex-1 flex-col items-center justify-end gap-1"><span className="text-[10px] text-slate-600 dark:text-slate-300">{score}%</span><div className="w-full rounded-t-md bg-[#00D2B4]" style={{height: Math.max(2, Math.min(100, score)) + "%"}} /></div>)}</div> : <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">Complete a test or drill to start your trend.</p>}
         </div>
       </section>}
@@ -334,7 +347,7 @@ export default function StudentDashboardView({
         </section>
       </ProGate></>}
 
-      {section === "parent" && <ProGate locked={locked} title="Parent Weekly Progress Report link" onUpgrade={onUpgrade} upgrading={upgrading}>
+      {section === "parent" && <ProGate locked={locked} title="Parent Weekly Progress Report link" parentReport onUpgrade={onUpgrade} upgrading={upgrading}>
         <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-neutral-800 dark:bg-[#0d0d0d]">
           <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Parent read-only link</p>
           <h2 className="mt-1 text-xl font-black">Share this week’s card</h2>

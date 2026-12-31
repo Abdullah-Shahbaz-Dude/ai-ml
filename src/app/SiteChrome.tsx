@@ -1,13 +1,18 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import Header from "./Header";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { ChevronDown, PanelTop } from "lucide-react";
+import { LogOut } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import logo from "./logo.png";
 import Footer from "./Footer";  
 import { rememberNavPath } from "./components/SidebarBackLink";
 import { FloatingChatWidget } from "@/components/FloatingChatWidget";
+import { DASHBOARD_READER_FOCUS_EVENT } from "@/components/dashboard/DashboardReaderFocus";
+import "@/components/dashboard/dashboard-theme.css";
 
 export function isLearnPath(pathname: string) {
   return pathname === "/ai-ml" || pathname.startsWith("/ai-ml/");
@@ -75,24 +80,76 @@ export function isLoginPath(pathname: string) {
   );
 }
 
-function DashboardHeader() {
-  const [open,setOpen]=useState(false);
-  useEffect(()=>{
-    const dismiss=(event:KeyboardEvent)=>{if(event.key==="Escape") setOpen(false);};
-    window.addEventListener("keydown",dismiss);
-    return ()=>window.removeEventListener("keydown",dismiss);
-  },[]);
-  return <div className="sticky top-0 z-[60] h-12 shrink-0 border-b border-slate-200 bg-white dark:border-neutral-800 dark:bg-black">
-    <div className="flex h-full items-center justify-between px-3 sm:px-5">
-      <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Theory of Intelligence <span className="ml-2 hidden text-xs font-medium text-slate-500 sm:inline">Workspace</span></span>
-      <div className="flex items-center gap-2"><ThemeToggle className="!h-8 !w-8"/><button type="button" aria-expanded={open} aria-controls="dashboard-website-nav" onClick={()=>setOpen(!open)} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-neutral-800 dark:text-slate-200 dark:hover:bg-neutral-800"><PanelTop size={15} aria-hidden/>Website menu<ChevronDown size={13} className={open?"rotate-180":""} aria-hidden/></button></div>
-    </div>
-    <div id="dashboard-website-nav" className={open?"absolute inset-x-0 top-full shadow-lg":"hidden"}><Header/></div>
-  </div>;
+function DashboardHeader({readingFocused = false, animateReading = false}: {readingFocused?:boolean; animateReading?:boolean}) {
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState(false);
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    setLogoutError(false);
+    try {
+      const res = await fetch("/api/auth/logout", { method: "POST" });
+      if (!res.ok) throw new Error("Sign out failed");
+      window.dispatchEvent(new Event("aiml_auth_changed"));
+      window.location.assign("/");
+    } catch {
+      setLogoutError(true);
+      setSigningOut(false);
+    }
+  };
+
+  return (
+    <header data-dashboard-topbar data-dashboard-chrome aria-hidden={readingFocused || undefined} inert={readingFocused} className={`sticky top-0 z-[60] shrink-0 border-slate-200 bg-[#f7f9fb] dark:border-neutral-800 dark:bg-black ${animateReading ? "motion-safe:transition-[height,opacity] motion-safe:duration-200 motion-reduce:transition-none" : ""} ${readingFocused ? "h-0 overflow-hidden border-b-0 pointer-events-none opacity-0" : "h-12 border-b"}`}>
+      <div className="flex h-full min-w-0 items-center justify-between gap-2 px-3 sm:px-5">
+        <Link href="/" aria-label="Theory of Intelligence" className="group flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
+          <Image src={logo} alt="Theory of Intelligence logo" width={34} height={34} className="h-8 w-8 shrink-0 object-contain transition-transform group-hover:scale-105" />
+          <div className="flex flex-col items-start gap-0 text-xs font-black leading-tight tracking-tight text-[#0F172A] sm:flex-row sm:items-center sm:gap-1 sm:text-sm dark:text-white">
+            <span>Theory of</span>
+            <span className="text-[#00D2B4]">Intelligence</span>
+          </div>
+        </Link>
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle className="!h-8 !w-8" />
+          <button type="button" title="Sign out" aria-label="Sign out" onClick={handleSignOut} disabled={signingOut} className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-bold text-slate-700 transition-colors hover:border-[#00D2B4] focus-visible:outline-2 focus-visible:outline-[#00D2B4] disabled:opacity-60 dark:border-neutral-800 dark:bg-[#121212] dark:text-slate-200">
+            <LogOut size={14} aria-hidden="true" />
+            <span className="hidden sm:inline">{signingOut ? "Signing out…" : "Sign out"}</span>
+          </button>
+        </div>
+      </div>
+      {logoutError && <p role="alert" className="absolute right-3 top-full mt-2 rounded-lg border border-rose-200 bg-white p-2 text-xs text-rose-700 shadow-sm dark:bg-[#121212] dark:text-rose-300">Could not sign out. Try again.</p>}
+    </header>
+  );
 }
 
 export default function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const isDashboardReader = /^\/dashboard\/tools\/academy\/[^/]+\/[^/]+\/[^/]+\/[^/]+\/[^/]+/.test(pathname);
+  const [readerState, setReaderState] = useState(() => ({inReader:isDashboardReader, active:isDashboardReader, animate:false}));
+  // Reset before rendering a newly entered reader, rather than collapsing the
+  // prior dashboard chrome after the first frame. Manual toggles animate.
+  if (readerState.inReader !== isDashboardReader) {
+    setReaderState({inReader:isDashboardReader, active:isDashboardReader, animate:false});
+  }
+  const sameReader = readerState.inReader === isDashboardReader;
+  const readingFocused = sameReader ? readerState.active : isDashboardReader;
+  const animateReading = isDashboardReader && sameReader && readerState.animate;
+  useLayoutEffect(() => {
+    const onFocus = (event:Event) => {
+      const active = Boolean((event as CustomEvent<{active:boolean}>).detail?.active);
+      setReaderState(previous => previous.active === active ? previous : {...previous, active});
+    };
+    window.addEventListener(DASHBOARD_READER_FOCUS_EVENT,onFocus);
+    return () => window.removeEventListener(DASHBOARD_READER_FOCUS_EVENT,onFocus);
+  },[]);
+  useEffect(() => {
+    if (!isDashboardReader) return;
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => setReaderState(previous =>
+        previous.inReader ? {...previous, animate:true} : previous));
+    });
+    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
+  },[isDashboardReader]);
   const isAiTutor = isAiTutorPath(pathname);
   const isDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
   const isReader = isLessonReaderPath(pathname);
@@ -123,14 +180,16 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {isDashboard ? <DashboardHeader key={pathname} /> : <Header />}
+      {isDashboard ? <DashboardHeader key={pathname} readingFocused={isDashboardReader && readingFocused} animateReading={animateReading} /> : <Header />}
       <main
         className={
           isFullScreenApp
             ? "flex min-h-0 w-full flex-1 flex-col overflow-hidden"
-            : isDashboard
-              ? "flex min-h-0 w-full flex-1 flex-col lg:h-[calc(100dvh-3rem)] lg:flex-none lg:overflow-hidden"
-              : "flex min-h-0 w-full flex-1 flex-col"
+            : isDashboardReader
+              ? `flex min-h-0 w-full flex-none flex-col overflow-hidden ${animateReading ? "motion-safe:transition-[height] motion-safe:duration-200 motion-reduce:transition-none" : ""} ${readingFocused ? "h-dvh" : "h-[calc(100dvh-3rem)]"}`
+              : isDashboard
+                ? "flex min-h-0 w-full flex-1 flex-col lg:h-[calc(100dvh-3rem)] lg:flex-none lg:overflow-hidden"
+                : "flex min-h-0 w-full flex-1 flex-col"
         }
       >
         {children}
