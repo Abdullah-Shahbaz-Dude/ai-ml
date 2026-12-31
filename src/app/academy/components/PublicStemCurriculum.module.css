@@ -196,3 +196,8 @@
 :global(.dark) .subjectSwitch, :global(.dark) .subjectSwitchLinks, :global(.dark) .subjectSwitchLink { border-color:#303743; }
 :global(.dark) .subjectSwitchLink { color:#cbd5e1; }
 :global(.dark) .subjectSwitchLink:hover, :global(.dark) .subjectSwitchLink[aria-current=page] { background:#1e293b; color:#94d8bf; }
+/* Keep expanded content flat; only the active title uses the existing brand cue. */
+.editorial .lessonHeader[aria-expanded=true] .lessonTitle { color:#0f766e; }
+:global(.dark) .editorial .lessonHeader[aria-expanded=true] .lessonTitle { color:#94d8bf; }
+/* Reserve desktop scroll gutter before expansion; title/content never jump when the right pane overflows. */
+@media(min-width:1024px) { .editorial .lessonList { scrollbar-gutter:stable; } }
