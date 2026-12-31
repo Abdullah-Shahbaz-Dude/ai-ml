@@ -1,6 +1,6 @@
 "use client";
 
-import {useEffect,useState} from "react";
+import {useEffect,useState,type ReactNode} from "react";
 import {Maximize2,Timer} from "lucide-react";
 import {formatClock} from "@/lib/focus/clock";
 import {cycleDurations,getFocusRoom} from "@/lib/focus/rooms";
@@ -11,10 +11,10 @@ import type {FocusCycleKind,FocusRoomId} from "@/lib/focus/types";
 
 type Props={
  owner:string;roomId:FocusRoomId;scope:string;defaultCycle:FocusCycleKind;ready:boolean;
- active:boolean;logging:boolean;fullFocus:boolean;onFullFocus:()=>void;onComplete:(block:CompletedFocusBlock)=>void;
+ active:boolean;logging:boolean;fullFocus:boolean;goalsPanel?:ReactNode;onFullFocus:()=>void;onComplete:(block:CompletedFocusBlock)=>void;
 };
 
-export default function PersonalFocusTimer({owner,roomId,scope,defaultCycle,ready,active,logging,fullFocus,onFullFocus,onComplete}:Props){
+export default function PersonalFocusTimer({owner,roomId,scope,defaultCycle,ready,active,logging,fullFocus,goalsPanel,onFullFocus,onComplete}:Props){
  const [sound,setSound]=useState(true);
  const [resetPending,setResetPending]=useState(false);
  const timer=useDualFocusTimer({owner,roomId,scope,defaultCycle,ready,onComplete,onChime:()=>{if(sound)playFocusChime();}});
@@ -52,6 +52,6 @@ export default function PersonalFocusTimer({owner,roomId,scope,defaultCycle,read
    {resetPending&&<div role="alert" className="mt-3 rounded-xl border border-amber-200 p-3 text-sm">Reset this unfinished block? It will not count toward progress.<div className="mt-2 flex gap-2"><button onClick={()=>{timer.reset();setResetPending(false);}} className="rounded-lg bg-[#0F172A] px-3 py-1.5 text-white">Reset block</button><button onClick={()=>setResetPending(false)} className="px-3 py-1.5">Cancel</button></div></div>}
    <p className="mt-3 text-center text-xs text-slate-500">{logging?"Saving completed block…":"Enter focus mode to begin. Exiting pauses your timer; only completed study blocks count toward progress."}</p>
    <div className="mt-3 text-center"><button type="button" aria-pressed={sound} aria-label="Play a sound when study or break ends" onClick={()=>setSound(v=>!v)} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-neutral-700">Timer sound: {sound?"On":"Off"}</button></div>
-   {fullFocus&&<TimerOnlyOverlay title={getFocusRoom(roomId)?.title??"Personal focus"} subtitle="Personal study" phase={personal.status==="complete"?"Block complete":personal.status==="paused"?"Paused":personal.status==="idle"?"Ready to start":personal.phase==="focus"?"Focus block":"Short break"} time={timer.ready?formatClock(personal.remainingMs):"--:--"} detail={`${durations.focusMinutes} min focus · ${durations.breakMinutes} min break · Your timer`} progress={progress} sound={sound} onSound={()=>setSound(v=>!v)} onExit={()=>{if(personal.status==="running")timer.pause();onFullFocus();}}/>}
+   {fullFocus&&<TimerOnlyOverlay title={getFocusRoom(roomId)?.title??"Personal focus"} subtitle="Personal study" phase={personal.status==="complete"?"Block complete":personal.status==="paused"?"Paused":personal.status==="idle"?"Ready to start":personal.phase==="focus"?"Focus block":"Short break"} time={timer.ready?formatClock(personal.remainingMs):"--:--"} detail={`${durations.focusMinutes} min focus · ${durations.breakMinutes} min break · Your timer`} progress={progress} sound={sound} onSound={()=>setSound(v=>!v)} onExit={()=>{if(personal.status==="running")timer.pause();onFullFocus();}}>{goalsPanel}</TimerOnlyOverlay>}
  </div>;
 }

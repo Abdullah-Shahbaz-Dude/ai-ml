@@ -282,6 +282,73 @@ export default function FocusRoomsClient({studyGrade,studyBoard}: {studyGrade?: 
 
   const compact = Boolean(studyGrade);
   const dashboardMode = compact;
+  const goalsPanel=(
+<div className={dashboardMode ? "mt-4 border-t border-slate-100 pt-4 dark:border-neutral-800" : "mt-8"}>
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
+                  Session goals
+                </h3>
+                <span className="text-xs font-bold text-slate-500">{goalProgress}% complete</span>
+              </div>
+              <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-neutral-800">
+                <div
+                  className="h-full bg-[#00D2B4]"
+                  style={{ width: `${goalProgress}%` }}
+                />
+              </div>
+              <form
+                className="flex min-w-0 gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  addGoal();
+                }}
+              >
+                <input
+                  aria-label="Session goal"
+                  value={goalDraft}
+                  onChange={(event) => {
+                    setGoalDraft(event.target.value);
+                  }}
+                  placeholder='e.g. Finish Chapter 3 numericals'
+                  className={`min-w-0 flex-1 rounded-xl border px-3 py-2 text-sm outline-none focus:border-[#00D2B4] ${
+                    "border-slate-200 bg-slate-50 dark:border-neutral-700 dark:bg-[#121212] dark:text-white"
+                  }`}
+                />
+                <button
+                  type="submit"
+                  className={`shrink-0 rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white`}
+                >
+                  Add
+                </button>
+              </form>
+              <ul className="mt-3 space-y-2">
+                {goals.length === 0 && (
+                  <li className="text-xs text-slate-500">{dashboardMode ? "Add a goal for this focus block." : <>Add a quiet checklist for this sitting, such as “Revise Ohm&apos;s Law derivation”.</>}</li>
+                )}
+                {goals.map((goal) => (
+                  <li key={goal.id}>
+                    <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-slate-100 px-3 py-2 text-sm dark:border-neutral-800">
+                      <input
+                        type="checkbox"
+                        checked={goal.done}
+                        onChange={() =>
+                          persistGoals(
+                            goals.map((item) =>
+                              item.id === goal.id ? { ...item, done: !item.done } : item,
+                            ),
+                          )
+                        }
+                        className="mt-0.5"
+                      />
+                      <span className={goal.done ? "text-slate-400 line-through" : "text-slate-700 dark:text-slate-200"}>
+                        {goal.text}
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+  );
   const shell = (
     <div>
       <div className={studyGrade ? "w-full" : "mx-auto max-w-7xl px-4 py-10 sm:px-6"}>
@@ -358,72 +425,9 @@ export default function FocusRoomsClient({studyGrade,studyBoard}: {studyGrade?: 
               <button type="button" aria-pressed={mode==="personal"} onClick={()=>setMode("personal")} className={`rounded-lg px-3 py-2 text-sm font-bold ${mode==="personal"?"bg-[#0F172A] text-white":"text-slate-600 dark:text-slate-200"}`}>Personal timer</button>
               <button type="button" aria-pressed={mode==="shared"} onClick={()=>{setMode("shared");setFullFocus(false);}} className={`rounded-lg px-3 py-2 text-sm font-bold ${mode==="shared"?"bg-[#0F172A] text-white":"text-slate-600 dark:text-slate-200"}`}>Group study</button>
             </div>
-            <PersonalFocusTimer owner={owner} roomId={roomId} scope={(studyGrade??"public")+":"+(studyBoard??"none")} defaultCycle={room.defaultCycle} ready={authReady} active={mode==="personal"} logging={logging} fullFocus={fullFocus} onFullFocus={()=>setFullFocus(v=>!v)} onComplete={block=>void completeSession(block)}/>
+            <PersonalFocusTimer owner={owner} roomId={roomId} scope={(studyGrade??"public")+":"+(studyBoard??"none")} defaultCycle={room.defaultCycle} ready={authReady} active={mode==="personal"} logging={logging} fullFocus={fullFocus} goalsPanel={goalsPanel} onFullFocus={()=>setFullFocus(v=>!v)} onComplete={block=>void completeSession(block)}/>
             {mode==="shared"&&<div className="mt-4"><GroupFocusRoom user={user} isPro={isPro} authReady={authReady}/></div>}
-            <div className={dashboardMode ? "mt-4 border-t border-slate-100 pt-4 dark:border-neutral-800" : "mt-8"}>
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
-                  Session goals
-                </h3>
-                <span className="text-xs font-bold text-slate-500">{goalProgress}% complete</span>
-              </div>
-              <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-neutral-800">
-                <div
-                  className="h-full bg-[#00D2B4]"
-                  style={{ width: `${goalProgress}%` }}
-                />
-              </div>
-              <form
-                className={studyGrade ? "flex min-w-0 gap-2" : "flex gap-2"}
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  addGoal();
-                }}
-              >
-                <input
-                  value={goalDraft}
-                  onChange={(event) => {
-                    setGoalDraft(event.target.value);
-                  }}
-                  placeholder='e.g. Finish Chapter 3 numericals'
-                  className={`flex-1 ${studyGrade ? "min-w-0" : ""} rounded-xl border px-3 py-2 text-sm outline-none focus:border-[#00D2B4] ${
-                    "border-slate-200 bg-slate-50 dark:border-neutral-700 dark:bg-[#121212] dark:text-white"
-                  }`}
-                />
-                <button
-                  type="submit"
-                  className={`${studyGrade ? "shrink-0" : ""} rounded-xl bg-[#0F172A] px-4 py-2 text-xs font-bold text-white`}
-                >
-                  Add
-                </button>
-              </form>
-              <ul className="mt-3 space-y-2">
-                {goals.length === 0 && (
-                  <li className="text-xs text-slate-500">{dashboardMode ? "Add a goal for this focus block." : <>Add a quiet checklist for this sitting, such as “Revise Ohm&apos;s Law derivation”.</>}</li>
-                )}
-                {goals.map((goal) => (
-                  <li key={goal.id}>
-                    <label className="flex cursor-pointer items-start gap-2 rounded-xl border border-slate-100 px-3 py-2 text-sm dark:border-neutral-800">
-                      <input
-                        type="checkbox"
-                        checked={goal.done}
-                        onChange={() =>
-                          persistGoals(
-                            goals.map((item) =>
-                              item.id === goal.id ? { ...item, done: !item.done } : item,
-                            ),
-                          )
-                        }
-                        className="mt-0.5"
-                      />
-                      <span className={goal.done ? "text-slate-400 line-through" : "text-slate-700 dark:text-slate-200"}>
-                        {goal.text}
-                      </span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {!fullFocus&&goalsPanel}
           </section>
 
             <aside className={dashboardMode ? "flex min-w-0 flex-col gap-3" : "space-y-6"}>

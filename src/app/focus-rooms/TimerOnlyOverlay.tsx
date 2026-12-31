@@ -1,16 +1,16 @@
 "use client";
 
-import {useEffect,useRef} from "react";
+import {useEffect,useRef,type ReactNode} from "react";
 import {createPortal} from "react-dom";
 
 type Props={
  title:string;subtitle:string;phase:string;time:string;detail:string;progress:number;
  sound:boolean;onSound:()=>void;onExit:()=>void;actionLabel?:string;onAction?:()=>void;
- actionDisabled?:boolean;actionPressed?:boolean;
+ actionDisabled?:boolean;actionPressed?:boolean;children?:ReactNode;
 };
 
 /** Distraction-free timer card matching the original Focus Room's presentation. */
-export default function TimerOnlyOverlay({title,subtitle,phase,time,detail,progress,sound,onSound,onExit,actionLabel,onAction,actionDisabled,actionPressed}:Props){
+export default function TimerOnlyOverlay({title,subtitle,phase,time,detail,progress,sound,onSound,onExit,actionLabel,onAction,actionDisabled,actionPressed,children}:Props){
  const dialog=useRef<HTMLDialogElement>(null);
  const exitButton=useRef<HTMLButtonElement>(null);
  useEffect(()=>{
@@ -41,6 +41,7 @@ export default function TimerOnlyOverlay({title,subtitle,phase,time,detail,progr
                {actionLabel&&onAction&&<button type="button" onClick={onAction} disabled={actionDisabled} aria-pressed={actionPressed} className={secondary}>{actionLabel}</button>}
              </div>
            </div>
+           {children}
          </section>
        </div>
    </dialog>,document.body);
