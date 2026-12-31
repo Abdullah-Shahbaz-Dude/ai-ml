@@ -1,7 +1,6 @@
 import { getPublished2027MockLink } from "@/lib/mock-papers/catalog";
 import type { Metadata } from "next";
 import AcademySubjectIndexClient from "../../components/AcademySubjectIndexClient";
-import { getAcademyBookConceptIndex } from "@/lib/content/academyBookConcepts";
 import { getPublishedAcademyBooks } from "@/lib/content/academyPublishedBooks";
 import { generateAcademyGradeShortcutParams } from "@/lib/content/academyRouteIndex";
 import { getAcademySubjectModules } from "@/lib/content/academy";
@@ -45,7 +44,6 @@ export default async function AcademyPhysicsPage({ params }: Props) {
       subjectKicker={kicker}
       subjectTitle={title}
       heroLine={heroLine}
-      bookConceptIndex={await getAcademyBookConceptIndex(grade, "physics", allModules)}
       allModules={allModules}
       moduleFilter="physics"
       videos={getAcademyVideos(grade, "physics")}
